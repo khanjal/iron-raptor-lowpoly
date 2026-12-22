@@ -146,7 +146,7 @@ def _bird_eyes(ctx, sp):
     r = 0.36 * rx
     cx, cy, cz = rx - 0.35 * r, y - 0.2 * ry, z + 0.25 * ry
     ctx.make("eyes", lambda bm: [qb._ball(bm, (s * cx, cy, cz), r) for s in (-1, 1)], lambda c, n: "paint_white", ["Head"], sub=0, smooth=False)
-    ctx.make("pupils", lambda bm: [qb._ball(bm, (s * (cx + 0.5 * r), cy - 0.3 * r, cz), 0.62 * r) for s in (-1, 1)], lambda c, n: "black", ["Head"], sub=0, smooth=False)
+    ctx.make("pupils", lambda bm: [qb._ball(bm, (s * (cx + 0.5 * r), cy - 0.3 * r, cz), 0.62 * r) for s in (-1, 1)], lambda c, n: sp.get("pupil", "black"), ["Head"], sub=0, smooth=False)
 
 
 def _chicken_extras(ctx):
@@ -211,6 +211,7 @@ CHICKEN_HEN = {
     "coat": lambda c, n: "brown_coat",
     "tail_coat": lambda c, n: "black",
     "neck_coat": lambda c, n: "brown_coat",
+    "pupil": "shadow",                 # not the tail's black: a coat paints the tail
     "extras": _chicken_extras,
 }
 

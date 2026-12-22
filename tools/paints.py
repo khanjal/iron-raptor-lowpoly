@@ -58,12 +58,12 @@ def colour(value, entries):
 
 def part_swaps(name, given, parts, entries):
     """{swatch index: hex} of the colours a preset gives to the model's parts."""
-    index = {row["part"]: row["swatch"] for row in parts}
+    index = {row["part"]: [row["swatch"], *row.get("with", ())] for row in parts}
     swap = {}
     for part, value in given.items():
         if part not in index:
             raise ValueError(f"preset {name}: {part} is not a part of the model")
-        swap[str(index[part])] = colour(value, entries)
+        swap.update({str(i): colour(value, entries) for i in index[part]})
     return swap
 
 
@@ -79,15 +79,27 @@ def also_swaps(name, also, parts, entries):
     return swap
 
 
-def resolve(spec, entries):
-    """One catalog.PAINTS entry -> (paintable, paints) as the manifest stores them.
-    paintable: [{part, swatch, hex}]; paints: [{name, hex (the chip), swap {swatch index: hex}, was?}], the model's own paint first with an empty swap."""
-    names = [n for n, _ in entries]
-    parts = []
-    for part, swatch in spec["parts"].items():
+def part_row(part, value, names, entries):
+    """The paintable entry of one part of a catalog.PAINTS entry."""
+    swatches = (value,) if isinstance(value, str) else value
+    for swatch in swatches:
         if swatch not in names:
             raise ValueError(f"part {part}: no swatch named {swatch}")
-        parts.append({"part": part, "swatch": names.index(swatch), "hex": entries[names.index(swatch)][1]})
+    first, *others = (names.index(swatch) for swatch in swatches)
+    row = {"part": part, "swatch": first, "hex": entries[first][1]}
+    if others:
+        row["with"] = others
+    return row
+
+
+def resolve(spec, entries):
+    """One catalog.PAINTS entry -> (paintable, paints) as the manifest stores them. A part is a swatch name, or several as a tuple: its box paints them all
+    (the first is the part's `swatch`, the others its `with`; a preset's `also` may give one of those a colour of its own).
+    paintable: [{part, swatch, hex, with?}]; paints: [{name, hex (the chip), swap {swatch index: hex}, was?}], the model's own paint first with an empty swap."""
+    names = [n for n, _ in entries]
+    parts = []
+    for part, value in spec["parts"].items():
+        parts.append(part_row(part, value, names, entries))
     out = [{"name": spec["base"], "hex": parts[0]["hex"], "swap": {}}]
     for name, p in spec["presets"].items():
         swap = {**part_swaps(name, p["set"], parts, entries), **also_swaps(name, p.get("also", {}), parts, entries)}

@@ -20,6 +20,7 @@ DEER_WINTER = "Winter grey-brown"
 DEER_PALE = "Belly, throat and muzzle"
 DEER_MARKS = "Face and ear markings"
 CAT_TYPE = "animals/pet/cat"
+BLACK_AND_WHITE, BLACK_AND_TAN, BROWN_AND_WHITE, RED_AND_WHITE = "Black and white", "Black and tan", "Brown and white", "Red and white"
 DOG_TYPE = "animals/pet/dog"
 DEER_TYPE = "animals/wild/deer"
 BOULDER_TYPE = "nature/rocks/boulder"
@@ -193,6 +194,7 @@ BUILD = {
                            "nordic": "GP_Nordic_01", "shadow": "GP_Shadow_01", "reptilian": "GP_Reptilian_01"}},
     "animals": {"kind": "animals", "clips": ["Idle", "Walk"], "dog_clips": ["Trot", "Run"],
                     "animals": {"cow": "GN_Cow_faceted_01", "horse": "GN_Horse_faceted_01", "dog_collie": "GN_DogCollie_faceted_01",
+                             "dog_collie_merle": "GN_DogCollieMerle_faceted_01", "dog_collie_brindle": "GN_DogCollieBrindle_faceted_01",
                              "dog_husky": "GN_DogHusky_faceted_01", "cat_tabby": "GN_CatTabby_faceted_01",
                              "cat_tuxedo": "GN_CatTuxedo_faceted_01", "cat_calico": "GN_CatCalico_faceted_01", "cat_siamese": "GN_CatSiamese_faceted_01",
                              "cat_kitten": "GN_CatKitten_faceted_01",
@@ -279,6 +281,16 @@ BUILD["nature_clutter"] = {"script": "nature_clutter.py",
 # id -> name, type (ONE primary category path), tags (space separated: the setting, colour, condition, and whatever helps a search),
 # group (models in one group are variants of each other: the same model in another skin, style or colour).
 ASSETS = {}
+
+def _coat_paints(base, parts, presets):
+    """A PAINTS entry of a coat: each preset is (the colours of the parts in their order, None to leave one as built[, the `also` swatches])."""
+    out = {}
+    for name, (colours, *also) in presets.items():
+        out[name] = {"set": {part: colour for part, colour in zip(parts, colours) if colour}}
+        if also:
+            out[name]["also"] = also[0]
+    return {"base": base, "parts": parts, "presets": out}
+
 
 # Colour variants that are not models of their own, per base model: `parts` are its paintable parts (a part = a palette swatch the model uses only for
 # that part), `presets` the named paints. A preset's `set` gives a swatch name or a #RRGGBB per part; `was` is the id of the GLB that used to be built for
@@ -392,6 +404,181 @@ PAINTS = {
     "GN_Raccoon_faceted_01": {"base": "Grey", "parts": {"Coat": "fur_grey", "Mask, feet and tail rings": "black", "Face": "paint_white"}, "presets": {"Pale": {"set": {"Coat": "#C4BEB0"}}, "Dark": {"set": {"Coat": "#55534F"}}}},
     "GN_Opossum_faceted_01": {"base": "Grey", "parts": {"Coat": "grey_cat", "Face": "paint_white", "Legs": "alien_dark", "Nose, feet and tail": "pink"}, "presets": {"Pale": {"set": {"Coat": "#C9C6BE"}}, "Dark": {"set": {"Coat": "#4A4A4E"}}}},
     "GN_Skunk_faceted_01": {"base": "Black", "parts": {"Coat": "black", "Stripes, blaze and tail": "paint_white"}, "presets": {"Brown": {"set": {"Coat": "#5A3A28"}}, "Pale": {"set": {"Coat": "#9A8A72"}}}},
+    # coats of the pets and the farm animals: real ones, palette swatches only (the game's export bakes them)
+    "GN_DogCollie_faceted_01": _coat_paints("Tricolor",
+        {"Coat": ("black", "black_b", "black_c"), "Legs": "tan_b", "Ruff, blaze and tail tip": "white_b", "Chest, feet and jaw": "paint_white", "Tan trim": ("tan", "tan_c", "tan_d")},
+        {
+            BLACK_AND_TAN: (("hair_black", "tan", "hair_black", "tan", "tan"),),
+            BROWN_AND_WHITE: (("brown_coat", "paint_white", "paint_white", "paint_white", "paint_white"), {"tan_c": "brown_coat", "tan_d": "brown_coat", "rubber_b": "pink"}),
+            "Golden": (("golden", "golden", "golden", "cream", "cream"), {"black_c": "tan", "tan_d": "golden", "rubber_b": "tan"}),
+            "Sable": (("leather_brown", "paint_white", "paint_white", "paint_white", "golden"), {"black_c": "dark_brown", "rubber_b": "dark_brown"}),
+            "Dark sable": (("dark_brown", "tan", "cream", "cream", "tan"),),
+            "White with sable head": (("paint_white", "paint_white", "paint_white", "paint_white", "paint_white"), {"black_b": "leather_brown", "black_c": "leather_brown", "tan_d": "golden"}),
+        }),
+    "GN_DogCollieMerle_faceted_01": _coat_paints("Blue merle",
+        {"Coat": "grey_cat", "Patches and ears": "black", "White trim": "paint_white", "Tan points": "tan"},
+        {
+            "Red merle": (("tan", "leather_brown", None, "golden"), {"grey_suit": "rust_dark"}),
+            "Slate merle": (("office_dark", "hair_black", None, None),),
+            "Light blue merle": (("hair_grey", "grey_suit", None, None), {"grey_suit": "fur_grey"}),
+        }),
+    "GN_DogCollieBrindle_faceted_01": _coat_paints("Tan brindle",
+        {"Coat": ("tan", "tan_b"), "Stripes, ears and muzzle": "dark_brown", "White trim": "paint_white", "Belly": "cream"},
+        {
+            "Dark brindle": (("dark_brown", "hair_black", None, "fabric_brown"), {"brown_coat": "dark_brown"}),
+            "Red brindle": (("copper", "rust_dark", None, "tan"), {"brown_coat": "rust_dark"}),
+            "Gray brindle": (("fur_grey", "grey_suit", None, "linen"), {"brown_coat": "grey_suit"}),
+        }),
+    "GN_DogHusky_faceted_01": _coat_paints("Gray and white",
+        {"Back and mask": "grey_suit", "Face and underside": "paint_white"},
+        {
+            BLACK_AND_WHITE: (("hair_black", None),),
+            RED_AND_WHITE: (("copper", None),),
+            "Sable and white": (("brown_coat", "cream"),),
+            "Agouti": (("wood_grey", "linen"),),
+            "White": (("paint_white", "enamel_white"),),
+        }),
+    "GN_DogRetriever_faceted_01": _coat_paints("Golden",
+        {"Coat": "golden", "Belly and chest": "cream", "Ears": "tan"},
+        {
+            "Light cream": (("cream", "linen", "hair_blond"),),
+            "Dark gold": (("crust", "golden", "leather_brown"),),
+            "Red": (("copper", "crust", "rust_dark"),),
+            "Black": (("hair_black", "hair_black", "black"),),
+            "Chocolate": (("dark_brown", "dark_brown", "hair_black"),),
+        }),
+    "GN_DogShepherd_faceted_01": _coat_paints(BLACK_AND_TAN,
+        {"Coat": "tan", "Saddle and muzzle": "black"},
+        {
+            "Black and red": (("copper", None),),
+            "Sable": (("wood_grey", "dark_brown"),),
+            "Black": (("hair_black", "hair_black"),),
+            "White": (("linen", "cream"),),
+        }),
+    "GN_DogBeagle_faceted_01": _coat_paints("Tricolor",
+        {"Saddle": "black", "Head": "tan", "Ears": "brown_coat", "White": "paint_white"},
+        {
+            "Lemon and white": (("golden", "golden", "hair_blond", None),),
+            RED_AND_WHITE: (("copper", "copper", "rust_dark", None),),
+            "Chocolate tri": (("dark_brown", None, "fabric_brown", None),),
+            "Blue tri": (("grey_suit", None, None, None),),
+        }),
+    "GN_DogBulldog_faceted_01": _coat_paints("Fawn and white",
+        {"Patches": "tan", "White": "paint_white"},
+        {
+            RED_AND_WHITE: (("copper", None),),
+            "Brindle and white": (("dark_brown", None),),
+            "White": (("enamel_white", "enamel_white"),),
+            "Fawn": (("tan", "tan"),),
+            BLACK_AND_WHITE: (("hair_black", None),),
+        }),
+    "GN_DogDachshund_faceted_01": _coat_paints("Chocolate and tan",
+        {"Coat": "dark_brown", "Tan points": "copper"},
+        {
+            BLACK_AND_TAN: (("hair_black", None),),
+            "Red": (("copper", "leather_brown"),),
+            "Cream": (("cream", "linen"),),
+            "Blue and tan": (("grey_suit", "tan"),),
+        }),
+    "GN_DogStray_faceted_01": _coat_paints("Tan",
+        {"Coat": "tan", "Belly and muzzle": "cream", "Patches": "dark_brown"},
+        {
+            "Black": (("hair_black", "dark_brown", "black"),),
+            "Brown": (("brown_coat", None, None),),
+            "Gray": (("fur_grey", "linen", "grey_suit"),),
+            "Yellow": (("golden", None, "tan"),),
+        }),
+    "GN_CatTuxedo_faceted_01": _coat_paints(BLACK_AND_WHITE,
+        {"Coat": "black", "Bib and paws": "paint_white"},
+        {
+            "Gray and white": (("grey_cat", None),),
+            "Orange and white": (("orange_cat", None),),
+            BROWN_AND_WHITE: (("brown_coat", None),),
+            "Lilac and white": (("wood_grey", None),),
+        }),
+    "GN_CatCalico_faceted_01": _coat_paints("Calico",
+        {"Orange patches": "orange_cat", "Black patches": "black", "White": "paint_white"},
+        {
+            "Dilute calico": (("tan", "grey_cat", None),),
+            "Chocolate calico": (("golden", "dark_brown", None),),
+            BLACK_AND_WHITE: (("black", "black", None),),
+        }),
+    "GN_CatSiamese_faceted_01": _coat_paints("Seal point",
+        {"Points": "dark_brown", "Coat": "cream"},
+        {
+            "Chocolate point": (("brown_coat", "linen"),),
+            "Blue point": (("grey_cat", "linen"),),
+            "Lilac point": (("wood_grey", "enamel_white"),),
+            "Flame point": (("orange_cat", "linen"),),
+        }),
+    "GN_CatKitten_faceted_01": _coat_paints("Cream tabby",
+        {"Coat": "cream", "Stripes": "tan", "Belly and paws": "paint_white"},
+        {
+            "Orange tabby": (("orange_cat", "rust_dark", None),),
+            "Gray tabby": (("grey_cat", "grey_suit", None),),
+            "Brown tabby": (("fabric_brown", "dark_brown", None),),
+            "Black": (("hair_black", "black", "grey_suit"),),
+        }),
+    "GN_Horse_faceted_01": _coat_paints("Bay",
+        {"Coat": "brown_coat", "Mane and tail": "black", "Lower legs": "black_b"},
+        {
+            "Chestnut": (("leather_brown", "rust_dark", "leather_brown"), {"wood_dark": "rust_dark"}),
+            "Black": (("hair_black", "black", "black"), {"wood_dark": "rubber"}),
+            "Gray": (("hair_grey", "fur_grey", "fur_grey"), {"wood_dark": "fur_grey"}),
+            "Palomino": (("golden", "cream", "golden"), {"wood_dark": "tan"}),
+            "Buckskin": (("tan", None, None), {"wood_dark": "teddy"}),
+        }),
+    "GN_Cow_faceted_01": _coat_paints(BLACK_AND_WHITE,
+        {"Coat": "paint_white", "Patches, head and tail tip": "black", "Muzzle and udder": "pink"},
+        {
+            "Black": (("hair_black", "black", "rubber"),),
+            RED_AND_WHITE: ((None, "rust_dark", None),),
+            "Red": (("leather_brown", "rust_dark", None),),
+            "Brown": (("fabric_brown", "dark_brown", "linen"),),
+            "Cream": (("cream", "linen", None),),
+        }),
+    "GN_Pig_faceted_01": _coat_paints("Pink",
+        {"Coat": "pink", "Ears and snout": "fabric_pink"},
+        {
+            "Black": (("rubber", "grey_suit"),),
+            "Red": (("copper", "rust_dark"),),
+            "Sandy": (("tan", "fabric_brown"),),
+            "White": (("linen", "pink"),),
+        }),
+    "GN_Goat_faceted_01": _coat_paints(BROWN_AND_WHITE,
+        {"Coat": "brown_coat", "Sides, stripes, muzzle and beard": "paint_white"},
+        {
+            "White": (("enamel_white", "linen"),),
+            BLACK_AND_WHITE: (("hair_black", None),),
+            "Black": (("hair_black", "rubber"),),
+            "Chocolate": (("dark_brown", "tan"),),
+            "Golden": (("golden", "cream"),),
+        }),
+    "GN_Sheep_faceted_01": _coat_paints("White with black face",
+        {"Wool": "paint_white", "Face and legs": "black"},
+        {
+            "White face": (("linen", "cream"),),
+            "Black": (("rubber", "black"),),
+            "Brown": (("fabric_brown", "dark_brown"),),
+            "Gray": (("fur_grey", "black"),),
+        }),
+    "GN_ChickenHen_faceted_01": _coat_paints("Brown",
+        {"Body": "brown_coat", "Tail": "black"},
+        {
+            "White": (("paint_white", "linen"),),
+            "Black": (("hair_black", None),),
+            "Buff": (("tan", "leather_brown"),),
+            "Red": (("rust_dark", None),),
+            "Lavender": (("hair_grey", "fur_grey"),),
+        }),
+    "GN_Fox_faceted_01": _coat_paints("Red",
+        {"Coat": "orange_cat", "Belly, muzzle and tail tip": "paint_white", "Stockings and ear tips": "black"},
+        {
+            "Silver": (("alien_dark", "concrete", None),),
+            "Cross": (("brown_coat", "tan", None),),
+            "Platinum": (("hair_grey", None, "grey_suit"),),
+            "Marble": (("linen", None, None),),
+        }),
 }
 
 import json  # noqa: E402
@@ -909,7 +1096,9 @@ _a("GN_Goat_faceted_01", "Goat", "animals/farm/goat", "rural farm livestock horn
 _a("GN_ChickenHen_faceted_01", "Hen", "animals/farm/hen", "rural farm poultry bird chicken animal")
 _a("GN_TurkeyTom_faceted_01", "Turkey, tom", "animals/farm/turkey", "rural farm wild poultry bird turkey tom gobbler fan display brown animal", "turkey")
 _a("GN_TurkeyHen_faceted_01", "Turkey, hen", "animals/farm/turkey", "rural farm wild poultry bird turkey hen brown animal", "turkey")
-_a("GN_DogCollie_faceted_01", "Dog, collie", DOG_TYPE, "rural farm pet dog animal quadruped collie")
+_a("GN_DogCollie_faceted_01", "Dog, collie", DOG_TYPE, "rural farm pet dog animal quadruped collie", "collie")
+_a("GN_DogCollieMerle_faceted_01", "Dog, collie, blue merle", DOG_TYPE, "rural farm pet dog animal quadruped collie merle grey blotched", "collie")
+_a("GN_DogCollieBrindle_faceted_01", "Dog, collie, brindle", DOG_TYPE, "rural farm pet dog animal quadruped collie brindle striped", "collie")
 _a("GN_DogHusky_faceted_01", "Dog, husky", DOG_TYPE, "pet dog animal quadruped husky grey white")
 _a("GN_DogRetriever_faceted_01", "Dog, golden retriever", DOG_TYPE, "pet dog animal quadruped retriever golden yellow")
 _a("GN_DogShepherd_faceted_01", "Dog, German shepherd", DOG_TYPE, "pet dog animal quadruped shepherd police guard black tan")

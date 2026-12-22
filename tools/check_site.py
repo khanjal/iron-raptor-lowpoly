@@ -130,7 +130,7 @@ def check_paints(a, err):
         return
     if len({p["swatch"] for p in parts}) != len(parts) or len({p["part"] for p in parts}) != len(parts):
         err("paintable: parts and swatches should all differ")
-    swatches = {str(p["swatch"]) for p in parts}
+    swatches = {str(i) for p in parts for i in (p["swatch"], *p.get("with", ()))}
     if paint_entries_ok(ps or [], swatches, err) and ps and len({p["name"] for p in ps}) != len(ps):
         err("paints: names should all differ")
 
@@ -257,9 +257,10 @@ def check_swatches_used(a, glb, err):
     """Every paintable swatch is one the GLB uses."""
     if a.get("paintable") and isinstance(a["paintable"], list):
         used = paints.used_swatches(glb)
-        for p in a["paintable"]:
-            if isinstance(p, dict) and p.get("swatch") not in used:
-                err(f"paintable {p.get('part')}: swatch {p.get('swatch')} is not used by the GLB")
+        for p in (p for p in a["paintable"] if isinstance(p, dict)):
+            for swatch in (p.get("swatch"), *p.get("with", ())):
+                if swatch not in used:
+                    err(f"paintable {p.get('part')}: swatch {swatch} is not used by the GLB")
         for swatch in sorted({i for p in a.get("paints", ()) for i in p.get("also", ())} - set(used)):
             err(f"paints: swatch {swatch} of `also` is not used by the GLB")
 

@@ -13,13 +13,15 @@ import pet_shapes as ps
 import species_farm_dog
 from pet_shapes import ring
 
-DOGS = species_farm_dog.DOGS
+# the two of the collie's coats that are models of their own on the site, with its bones and clips; their markings are cut into the skin (collie_marks.py)
+_PATTERNS = {"dog_collie_" + skin: species_farm_dog.make_farm_dog("DogCollie" + skin.capitalize(), skin) for skin in ("merle", "brindle")}
+DOGS = {**species_farm_dog.DOGS, **_PATTERNS}
 
 # The farm dog's other coats (issue #275): the same mesh with the faces painted differently, one FBX each (GN_DogCollie<Coat>_faceted_01.fbx, the model only: the game swaps its mesh
 # onto the dog that is in the scene, which keeps the one skeleton and the one set of clips). They are not in DOGS, and gn_animal_clips.py skips them: no clips are made for them.
 DOG_SKINS = {
     "dog_collie_" + skin: species_farm_dog.make_farm_dog("DogCollie" + "".join(w.capitalize() for w in skin.split("_")), skin)
-    for skin in species_farm_dog.SKINS if skin != species_farm_dog.DEFAULT_SKIN
+    for skin in species_farm_dog.SKINS if skin != species_farm_dog.DEFAULT_SKIN and "dog_collie_" + skin not in _PATTERNS
 }
 
 
