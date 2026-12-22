@@ -22,6 +22,10 @@ WHITE, PUPIL = "label_white", "shadow"
 # what makes one face unlike another, as factors (tilt: metres the outer end of a brow rises)
 FACE = {"width": 1.0, "eyes": 1.0, "apart": 1.0, "brow": 1.0, "tilt": 0.0, "nose": 1.0, "mouth": 1.0, "smile": 1.0}
 
+# every person's eyes, as a factor about each eye's own centre: white, iris, catch light and both lids with their line, and how far the eye slides;
+# the brows come down with the upper lid, so the skin between them stays the same
+EYE_SIZE = 1.0
+
 # head rings: (z above the chin, [seven (x, y, dz)] from the front centre to the back centre). The brow stands out only a little, so no shadow hides the eyes.
 FACE_HEAD = [
     (0.000, [(0, -.076, .006), (.030, -.073, .008), (.058, -.048, .024), (.080, -.004, .050), (.068, .034, .060), (.038, .056, .062), (0, .064, .062)]),
@@ -446,7 +450,8 @@ class Figure(Body):
             apart = own["apart"]
             self.calm_eye(hit, (sgn * .046 * w * apart, chin + .148), (.023 * big, .0115 * big), look)
             thick, rise = own["brow"], own["tilt"]
-            inner, middle, outer = (sgn * .022 * w * apart, chin + .181 - rise), (sgn * .050 * w * apart, chin + .189), (sgn * .075 * w * apart, chin + .182 + rise)
+            brows = chin - (.0115 * big + .0075) * (1.0 - EYE_SIZE)          # down with the upper lid's top edge
+            inner, middle, outer = (sgn * .022 * w * apart, brows + .181 - rise), (sgn * .050 * w * apart, brows + .189), (sgn * .075 * w * apart, brows + .182 + rise)
             self.bar(hit, *inner, *middle, .0042 * thick, look["brow"])
             self.bar(hit, *middle, *outer, .0036 * thick, look["brow"])
         self.nose(hit, head, look["skin"], own["nose"])
@@ -463,15 +468,16 @@ class Figure(Body):
         """A narrow almond of white, an iris that reaches both lids, and the upper lid over its top, so no white shows above it."""
         x, z = centre
         w, h = size
+        k = EYE_SIZE                 # on every offset from the centre in the face's plane; how far each layer stands proud stays
         skin, pupil = look["skin"], look.get("eye", PUPIL)
 
-        turns = self.turns(hit, x, z, w)
+        turns = self.turns(hit, x, z, w * k, travel=k)
         # the eye is one flat plane, leaning as the face does there, so the iris stays on the white wherever it slides
-        slope = (hit(x + w, z, hit(x, z)) - hit(x - w, z, hit(x, z))) / (2 * w)
-        front = min(hit(x + u, z + v, hit(x, z)) - slope * u for u in (-w, -w * .5, 0.0, w * .5, w) for v in (-h, 0.0, h))
+        slope = (hit(x + w * k, z, hit(x, z)) - hit(x - w * k, z, hit(x, z))) / (2 * w * k)
+        front = min(hit(x + k * u, z + k * v, hit(x, z)) - slope * k * u for u in (-w, -w * .5, 0.0, w * .5, w) for v in (-h, 0.0, h))
 
         def lay(points, lift, colour, bone=HEAD):
-            pts = [Vector((x + u, front + slope * u - lift, z + v)) for u, v in points]
+            pts = [Vector((x + k * u, front + slope * k * u - lift, z + k * v)) for u, v in points]
             self.s.plate(pts, (0, lift + .010, 0), colour, bone)
 
         # the white is flat-ended, so that the iris can slide a centimetre to either side and stay on it; the lids cover what slides up or down
@@ -483,7 +489,7 @@ class Figure(Body):
         low = ((-w * 1.10, -.0006), (-w * .70, .0012 - h), (w * .70, .0012 - h), (w * 1.10, -.0006), (w * .72, -h - .0075), (-w * .74, -h - .0075))
         lay(low, .0064, skin)
         for (u0, v0), (u1, v1) in zip(lid[:3], lid[1:4]):
-            self.bar(lambda at, _z: front + slope * (at - x), x + u0, z + v0, x + u1, z + v1, .0017, PUPIL, proud=.0070)
+            self.bar(lambda at, _z: front + slope * (at - x), x + k * u0, z + k * v0, x + k * u1, z + k * v1, .0017 * k, PUPIL, proud=.0070)
 
     def nose(self, hit, head, colour, size=1.0):
         """A short nose with a blunt tip."""
