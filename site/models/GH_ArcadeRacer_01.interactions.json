@@ -2,7 +2,52 @@
  "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
  "id": "GH_ArcadeRacer_01",
  "space": "blender",
- "parts": {},
+ "parts": {
+  "Wheel": {
+   "kind": "hinge",
+   "axis": "y",
+   "pivot": [
+    0.0,
+    -0.08,
+    0.9
+   ],
+   "limit": 90,
+   "rest": 0.0
+  },
+  "PedalL": {
+   "kind": "hinge",
+   "axis": "x",
+   "pivot": [
+    -0.12,
+    0.087,
+    0.116
+   ],
+   "limit": -8,
+   "rest": 0.0
+  },
+  "PedalR": {
+   "kind": "hinge",
+   "axis": "x",
+   "pivot": [
+    0.1,
+    0.087,
+    0.116
+   ],
+   "limit": -8,
+   "rest": 0.0
+  },
+  "Shifter": {
+   "kind": "hinge",
+   "axis": "x",
+   "pivot": [
+    0.33,
+    -0.045,
+    0.79
+   ],
+   "limit": 20,
+   "rest": 0.0
+  }
+ },
  "slots": {
   "Seat_1": {
    "position": [

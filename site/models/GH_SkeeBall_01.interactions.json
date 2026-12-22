@@ -2,7 +2,63 @@
  "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
  "id": "GH_SkeeBall_01",
  "space": "blender",
- "parts": {},
+ "parts": {
+  "Ball1": {
+   "kind": "spin",
+   "axis": "x",
+   "pivot": [
+    0.258,
+    -1.3975,
+    0.7008
+   ],
+   "limit": 360,
+   "rest": 0.0
+  },
+  "Ball2": {
+   "kind": "spin",
+   "axis": "x",
+   "pivot": [
+    0.258,
+    -1.3195,
+    0.7049
+   ],
+   "limit": 360,
+   "rest": 0.0
+  },
+  "Ball3": {
+   "kind": "spin",
+   "axis": "x",
+   "pivot": [
+    0.258,
+    -1.2415,
+    0.7089
+   ],
+   "limit": 360,
+   "rest": 0.0
+  },
+  "Ball4": {
+   "kind": "spin",
+   "axis": "x",
+   "pivot": [
+    0.258,
+    -1.1635,
+    0.713
+   ],
+   "limit": 360,
+   "rest": 0.0
+  },
+  "Ball5": {
+   "kind": "spin",
+   "axis": "x",
+   "pivot": [
+    0.258,
+    -1.0855,
+    0.717
+   ],
+   "limit": 360,
+   "rest": 0.0
+  }
+ },
  "slots": {
   "CoinSlot": {
    "position": [

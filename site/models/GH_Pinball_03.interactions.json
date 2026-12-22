@@ -14,6 +14,28 @@
    "limit": 75,
    "rest": 0.0
   },
+  "FlipperL": {
+   "kind": "hinge",
+   "axis": "z",
+   "pivot": [
+    -0.112,
+    -0.49,
+    0.8369
+   ],
+   "limit": 50,
+   "rest": 0.0
+  },
+  "FlipperR": {
+   "kind": "hinge",
+   "axis": "z",
+   "pivot": [
+    0.068,
+    -0.49,
+    0.8369
+   ],
+   "limit": -50,
+   "rest": 0.0
+  },
   "Plunger": {
    "kind": "slide",
    "axis": "y",

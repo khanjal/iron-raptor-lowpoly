@@ -395,7 +395,7 @@ def sink_kitchen():
          [STEEL, STEEL, STEEL, DARK, DARK])                                                               # an open bowl with a floor
     for role, side in (("DoorL", -1), ("DoorR", 1)):
         _sink_door(p, role, side)
-    p.slot("Cabinet", (0.0, 0.0, 0.092), (1.0, 0.46, 0.55))
+    p.slot("Cabinet", (0.0, 0.0, 0.092), (1.0, 0.46, 0.5))
     for k in range(4):
         p.box(STEEL, (0.18 + 0.1 * k, 0.0, 0.892), (0.035, 0.36, 0.008))                                # drainer ribs
     disc(p, STEEL, (-0.2, 0.25, 0.91), 0.035, 0.05, n=8, axis="z")

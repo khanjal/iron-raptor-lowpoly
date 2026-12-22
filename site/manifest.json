@@ -4298,8 +4298,8 @@
     "video"
    ],
    "rigged": false,
-   "interactive": false,
-   "triangles": 1742,
+   "interactive": true,
+   "triangles": 1766,
    "size": [
     0.922,
     0.84,
@@ -4307,7 +4307,38 @@
    ],
    "glb": "models/GH_ArcadeCocktail_01.glb",
    "thumb": "thumbs/GH_ArcadeCocktail_01.png",
-   "parts": {},
+   "parts": {
+    "StickL": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.42,
+      0.761,
+      -0.08
+     ],
+     "limit": 18,
+     "rest": 0.0
+    },
+    "StickR": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.42,
+      0.761,
+      0.08
+     ],
+     "limit": 18,
+     "rest": 0.0
+    }
+   },
    "clips": [],
    "variants": [],
    "interactions": "models/GH_ArcadeCocktail_01.interactions.json",
@@ -4357,8 +4388,8 @@
     "video"
    ],
    "rigged": false,
-   "interactive": false,
-   "triangles": 1876,
+   "interactive": true,
+   "triangles": 1888,
    "size": [
     0.646,
     1.75,
@@ -4366,7 +4397,23 @@
    ],
    "glb": "models/GH_ArcadeUpright_01.glb",
    "thumb": "thumbs/GH_ArcadeUpright_01.png",
-   "parts": {},
+   "parts": {
+    "Stick": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.17,
+      0.9327,
+      0.3
+     ],
+     "limit": 18,
+     "rest": 0.0
+    }
+   },
    "clips": [],
    "variants": [],
    "interactions": "models/GH_ArcadeUpright_01.interactions.json",
@@ -4415,8 +4462,8 @@
     "two"
    ],
    "rigged": false,
-   "interactive": false,
-   "triangles": 1844,
+   "interactive": true,
+   "triangles": 1868,
    "size": [
     0.86,
     1.74,
@@ -4424,7 +4471,38 @@
    ],
    "glb": "models/GH_ArcadeUpright_02.glb",
    "thumb": "thumbs/GH_ArcadeUpright_02.png",
-   "parts": {},
+   "parts": {
+    "StickL": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.3,
+      0.978,
+      0.33
+     ],
+     "limit": 18,
+     "rest": 0.0
+    },
+    "StickR": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.08,
+      0.978,
+      0.33
+     ],
+     "limit": 18,
+     "rest": 0.0
+    }
+   },
    "clips": [],
    "variants": [],
    "interactions": "models/GH_ArcadeUpright_02.interactions.json",
@@ -4468,8 +4546,8 @@
     "shooter"
    ],
    "rigged": false,
-   "interactive": false,
-   "triangles": 2028,
+   "interactive": true,
+   "triangles": 2052,
    "size": [
     0.74,
     1.86,
@@ -4477,7 +4555,38 @@
    ],
    "glb": "models/GH_ArcadeUpright_03.glb",
    "thumb": "thumbs/GH_ArcadeUpright_03.png",
-   "parts": {},
+   "parts": {
+    "GunL": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.19,
+      1.0283,
+      0.3
+     ],
+     "limit": 0.08,
+     "rest": 0.0
+    },
+    "GunR": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.19,
+      1.0283,
+      0.3
+     ],
+     "limit": 0.08,
+     "rest": 0.0
+    }
+   },
    "clips": [],
    "variants": [],
    "interactions": "models/GH_ArcadeUpright_03.interactions.json",
@@ -4520,8 +4629,8 @@
     "trackball"
    ],
    "rigged": false,
-   "interactive": false,
-   "triangles": 1576,
+   "interactive": true,
+   "triangles": 1604,
    "size": [
     0.64,
     1.66,
@@ -4529,7 +4638,38 @@
    ],
    "glb": "models/GH_ArcadeUpright_04.glb",
    "thumb": "thumbs/GH_ArcadeUpright_04.png",
-   "parts": {},
+   "parts": {
+    "Trackball": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.04,
+      0.9523,
+      0.3
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Spinner": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.2,
+      0.9533,
+      0.3
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
    "clips": [],
    "variants": [],
    "interactions": "models/GH_ArcadeUpright_04.interactions.json",
@@ -4572,8 +4712,8 @@
     "small"
    ],
    "rigged": false,
-   "interactive": false,
-   "triangles": 1132,
+   "interactive": true,
+   "triangles": 1144,
    "size": [
     0.54,
     1.45,
@@ -4581,7 +4721,23 @@
    ],
    "glb": "models/GH_ArcadeUpright_05.glb",
    "thumb": "thumbs/GH_ArcadeUpright_05.png",
-   "parts": {},
+   "parts": {
+    "Stick": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.12,
+      0.9022,
+      0.21
+     ],
+     "limit": 18,
+     "rest": 0.0
+    }
+   },
    "clips": [],
    "variants": [],
    "interactions": "models/GH_ArcadeUpright_05.interactions.json",
@@ -4625,8 +4781,8 @@
     "seat"
    ],
    "rigged": false,
-   "interactive": false,
-   "triangles": 1622,
+   "interactive": true,
+   "triangles": 1746,
    "size": [
     0.83,
     1.68,
@@ -4634,7 +4790,68 @@
    ],
    "glb": "models/GH_ArcadeRacer_01.glb",
    "thumb": "thumbs/GH_ArcadeRacer_01.png",
-   "parts": {},
+   "parts": {
+    "Wheel": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.0,
+      0.9,
+      0.08
+     ],
+     "limit": 90,
+     "rest": 0.0
+    },
+    "PedalL": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.12,
+      0.116,
+      -0.087
+     ],
+     "limit": -8,
+     "rest": 0.0
+    },
+    "PedalR": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.1,
+      0.116,
+      -0.087
+     ],
+     "limit": -8,
+     "rest": 0.0
+    },
+    "Shifter": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.33,
+      0.79,
+      0.045
+     ],
+     "limit": 20,
+     "rest": 0.0
+    }
+   },
    "clips": [],
    "variants": [],
    "interactions": "models/GH_ArcadeRacer_01.interactions.json",
@@ -4683,7 +4900,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 2838,
+   "triangles": 2850,
    "size": [
     0.82,
     1.9,
@@ -4810,6 +5027,21 @@
       0.312
      ],
      "limit": -30,
+     "rest": 0.0
+    },
+    "Stick": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.08,
+      0.859,
+      0.5
+     ],
+     "limit": 18,
      "rest": 0.0
     }
    },
@@ -5047,7 +5279,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 3190,
+   "triangles": 3270,
    "size": [
     0.728,
     1.93,
@@ -5069,6 +5301,36 @@
       -0.226
      ],
      "limit": 75,
+     "rest": 0.0
+    },
+    "FlipperL": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.112,
+      0.8369,
+      0.49
+     ],
+     "limit": 50,
+     "rest": 0.0
+    },
+    "FlipperR": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.068,
+      0.8369,
+      0.49
+     ],
+     "limit": -50,
      "rest": 0.0
     },
     "Plunger": {
@@ -5150,7 +5412,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 3552,
+   "triangles": 3716,
    "size": [
     0.728,
     1.93,
@@ -5172,6 +5434,36 @@
       -0.226
      ],
      "limit": 75,
+     "rest": 0.0
+    },
+    "FlipperL": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.112,
+      0.8369,
+      0.49
+     ],
+     "limit": 50,
+     "rest": 0.0
+    },
+    "FlipperR": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.068,
+      0.8369,
+      0.49
+     ],
+     "limit": -50,
      "rest": 0.0
     },
     "Plunger": {
@@ -5253,7 +5545,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 3202,
+   "triangles": 3282,
    "size": [
     0.728,
     1.93,
@@ -5275,6 +5567,36 @@
       -0.226
      ],
      "limit": 75,
+     "rest": 0.0
+    },
+    "FlipperL": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.112,
+      0.8369,
+      0.49
+     ],
+     "limit": 50,
+     "rest": 0.0
+    },
+    "FlipperR": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.068,
+      0.8369,
+      0.49
+     ],
+     "limit": -50,
      "rest": 0.0
     },
     "Plunger": {
@@ -5355,7 +5677,7 @@
     "skee"
    ],
    "rigged": false,
-   "interactive": false,
+   "interactive": true,
    "triangles": 3396,
    "size": [
     0.78,
@@ -5364,7 +5686,83 @@
    ],
    "glb": "models/GH_SkeeBall_01.glb",
    "thumb": "thumbs/GH_SkeeBall_01.png",
-   "parts": {},
+   "parts": {
+    "Ball1": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.258,
+      0.7008,
+      1.3975
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Ball2": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.258,
+      0.7049,
+      1.3195
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Ball3": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.258,
+      0.7089,
+      1.2415
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Ball4": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.258,
+      0.713,
+      1.1635
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Ball5": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.258,
+      0.717,
+      1.0855
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
    "clips": [],
    "variants": [],
    "interactions": "models/GH_SkeeBall_01.interactions.json",
@@ -11556,11 +11954,11 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 2008,
+   "triangles": 1984,
    "size": [
     2.04,
     1.3,
-    0.854
+    0.84
    ],
    "glb": "models/GH_LabBench_01.glb",
    "thumb": "thumbs/GH_LabBench_01.png",
@@ -12911,7 +13309,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 920,
+   "triangles": 896,
    "size": [
     0.55,
     1.045,
@@ -13103,11 +13501,11 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 1280,
+   "triangles": 1256,
    "size": [
     1.24,
     1.12,
-    0.705
+    0.671
    ],
    "glb": "models/GH_Sink_Kitchen_01.glb",
    "thumb": "thumbs/GH_Sink_Kitchen_01.png",

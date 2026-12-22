@@ -117,7 +117,7 @@ def _bear(p, x, y, z, colour):
     for s in (-1, 1):
         p.box(colour, (x + s * 0.034, y - 0.01, z + 0.128), (0.028, 0.02, 0.028), rot=(0, s * 30, 0))
         p.box(colour, (x + s * 0.05, y - 0.045, z - 0.01), (0.034, 0.055, 0.034), rot=(0, 0, s * 25))
-    p.box(BLACK, (x, y - 0.06, z + 0.085), (0.016, 0.006, 0.014))
+    p.box(BLACK, (x, y - 0.049, z + 0.085), (0.016, 0.022, 0.014))                                       # the nose, out of the face
 
 
 HOME = (-0.22, -0.27)            # the claw's resting place, over the chute
@@ -164,7 +164,7 @@ def _claw(p):
             props_lib.rod(p, CHROME, (-0.342, hy + s * 0.028, 1.561), (0.342, hy + s * 0.028, 1.561), w=0.016)
     with p.part("Trolley", (hx, hy, 1.578), "slide", "x", 0.48, on="Carriage"):
         hole = rrect(hx - 0.017, hx + 0.017, hy - 0.017, hy + 0.017, 0.008, seg=1)
-        frame(p, RED, rrect(hx - 0.06, hx + 0.06, hy - 0.055, hy + 0.055, 0.015, seg=1), hole, "z", 1.586, 1.5695, bev=0.004)
+        frame(p, RED, rrect(hx - 0.06, hx + 0.06, hy - 0.055, hy + 0.055, 0.015, seg=1), hole, "z", 1.586, 1.5685, bev=0.004)
     with p.part("Claw", (hx, hy, 1.45), "slide", "z", -0.3, on="Trolley"):
         disc(p, BLACK, (hx, hy, 1.622), 0.007, 0.5, n=6, axis="z")
         disc(p, CHROME, (hx, hy, 1.363), 0.0295, 0.05, n=8, axis="z")
@@ -266,7 +266,7 @@ def _targets(p):
 
 def _lane(p):
     """The bed rising gently to the hump, between two rails, over the cabinet, with the ball return open down its right side."""
-    bed = [(-1.45, 0.66), (0.3, 0.78), (0.52, 0.85), (0.68, 0.99), (0.66, 1.0), (0.5, 0.875), (0.29, 0.805), (-1.45, 0.685)]
+    bed = [(-1.45, 0.66), (0.3, 0.78), (0.52, 0.85), (0.64, 0.955), (0.62, 0.965), (0.5, 0.875), (0.29, 0.805), (-1.45, 0.685)]
     skin(p, [ring("x", x, bed) for x in (-0.31, 0.17)], OAK)
     body = [(-1.45, 0.45), (1.36, 0.45), (1.36, 0.8), (0.68, 0.8), (0.3, 0.77), (-1.45, 0.655)]
     skin(p, [ring("x", x, body) for x in (-0.345, 0.186)], RED)
@@ -280,7 +280,9 @@ def _lane(p):
     skin(p, [ring("x", x, gutter) for x in (0.186, 0.33)], DARK)
     for k in range(5):
         y = -1.3975 + 0.078 * k
-        props_lib.ball(p, WALNUT, (0.258, y, _gutter(y) + 0.0375), 0.0375, n=8, rings=3)
+        rest = (0.258, y, _gutter(y) + 0.0381)
+        with p.part(f"Ball{k + 1}", rest, "spin", "x", 360):                                                  # the player picks them up
+            props_lib.ball(p, WALNUT, rest, 0.0375, n=8, rings=3)
     for s in (-1, 1):
         for y, z in ((-1.3, 0.45), (0.8, 0.45)):
             p.box(DARK, (s * 0.29, y, z / 2), (0.09, 0.09, z), taper=1.2)
@@ -293,8 +295,8 @@ def _gutter(y):
 def _catch(p):
     """The dark box behind the board: its floor slopes to the right, so every ball runs off it into the return."""
     floor = [(-0.343, 0.79), (0.184, 0.79), (0.184, 0.8145), (-0.343, 0.8725)]
-    skin(p, [ring("y", y, floor) for y in (0.7, 1.36)], DARK)
-    p.box(DARK, (-0.0795, 0.702, 0.888), (0.531, 0.012, 0.16))                                        # closes the front, under the hump
+    skin(p, [ring("y", y, floor) for y in (0.64, 1.36)], DARK)                                        # reaches under the gap before the board
+    p.box(DARK, (-0.0795, 0.642, 0.88), (0.531, 0.012, 0.145))                                        # closes the front, under the hump
 
 
 def _cage(p):

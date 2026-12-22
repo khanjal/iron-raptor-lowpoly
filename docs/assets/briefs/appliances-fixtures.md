@@ -18,10 +18,10 @@ Shapes were drawn from general reference photographs of each kind of thing; no p
 | GI_BreadBox_01 | rounded cream bin with a lift lid and knob | 0.4 x 0.255 x 0.262 | 372 | Lid |
 | GI_Washer_01 | white front loader with a round porthole and soap drawer | 0.6 x 0.9 x 0.761 | 1722 | Detergent, Door |
 | GI_Dryer_01 | cream front loader with a porthole, dials and a vent grille | 0.6 x 0.9 x 0.828 | 1558 | Door |
-| GH_Sink_Kitchen_01 | two doors on an open cupboard, an 18 cm steel bowl in the worktop, gooseneck tap | 1.24 x 1.12 x 0.705 | 1280 | DoorL, DoorR |
+| GH_Sink_Kitchen_01 | two doors on an open cupboard, an 18 cm steel bowl in the worktop, gooseneck tap | 1.24 x 1.12 x 0.705 | 1256 | DoorL, DoorR |
 | GH_Toilet_01 | porcelain bowl, tank and hinged lid | 0.42 x 0.656 x 0.582 | 924 | Lid |
 | GH_Tub_01 | built-in bath with a tiled wall, or a claw-foot tub (Style option) | 1.7 x 0.74 x 0.75 | 660 | - |
-| GH_Sink_Bath_01 | pedestal basin with a single tap | 0.55 x 1.045 x 0.428 | 920 | - |
+| GH_Sink_Bath_01 | pedestal basin with a single tap | 0.55 x 1.045 x 0.428 | 896 | - |
 | GH_Shower_01 | tiled corner with painted grout, tray, shower head, a glass door that opens, supply stubs | 0.92 x 2.0 x 0.954 | 888 | Door |
 | GH_Mirror_01 | framed mirror | 0.5 x 0.7 x 0.036 | 256 | - |
 | GH_TowelRail_01 | striped towel over a chrome rail | 0.7 x 0.382 x 0.123 | 252 | - |
@@ -38,10 +38,10 @@ Shapes were drawn from general reference photographs of each kind of thing; no p
 | GI_TrashCan_01 | ribbed steel can with a hinged lid | 0.54 x 0.658 x 0.551 | 680 | Lid |
 | GH_CoffeeMachine_01 | filter machine with a glass pot of coffee on a hot plate | 0.3 x 0.43 x 0.358 | 1144 | Basket, Carafe |
 | GH_Jukebox_01 | full round arch of lit tubes, record changer under a dome, fan grille | 0.852 x 1.5 x 0.705 | 2251 | - |
-| GH_ArcadeUpright_01 | notched side profile, lit marquee, stick and six buttons | 0.646 x 1.75 x 0.851 | 1876 | - |
-| GH_ArcadeCocktail_01 | low wood table, screen under glass, a player at each end | 0.922 x 0.84 x 0.546 | 1742 | - |
-| GH_Pinball_01 | playfield 0.51 x 1.07 m for a 27 mm ball: walls, shooter lane, arch with one-way flap, rollovers, bumpers, slingshots, in and out lanes, flippers, drain and trough | 0.728 x 1.93 x 1.408 | 3190 | Flap, Plunger, Ball |
-| GH_LabBench_01 | two cupboards with doors, a drawer, dark worktop, sink with a gooseneck | 2.04 x 1.3 x 0.854 | 2008 | DoorL1, DoorL2, Drawer, DoorR1, DoorR2 |
+| GH_ArcadeUpright_01 | notched side profile, lit marquee, stick and six buttons | 0.646 x 1.75 x 0.851 | 1888 | Stick |
+| GH_ArcadeCocktail_01 | low wood table, screen under glass, a player at each end | 0.922 x 0.84 x 0.546 | 1766 | StickL, StickR |
+| GH_Pinball_01 | playfield 0.51 x 1.07 m for a 27 mm ball: walls, shooter lane, arch with one-way flap, rollovers, bumpers, slingshots, in and out lanes, flippers, drain and trough | 0.728 x 1.93 x 1.408 | 3270 | Flap, FlipperL, FlipperR, Plunger, Ball |
+| GH_LabBench_01 | two cupboards with doors, a drawer, dark worktop, sink with a gooseneck | 2.04 x 1.3 x 0.854 | 1984 | DoorL1, DoorL2, Drawer, DoorR1, DoorR2 |
 | GH_ServerRack_01 | black rack of server fronts with lamps | 0.6 x 2.0 x 0.842 | 1492 | - |
 | GH_Microscope_01 | curved arm, stage, objective turret and eyepiece | 0.18 x 0.381 x 0.28 | 596 | - |
 | GO_Copier_01 | office copier with three trays and a lifting scanner lid | 0.866 x 0.982 x 0.74 | 1644 | Tray1, Tray2, Tray3, Lid |
@@ -55,16 +55,16 @@ Shapes were drawn from general reference photographs of each kind of thing; no p
 | GL_UtilityPole_01 | wood pole with a crossarm and insulators | 2.0 x 8.215 x 0.431 | 584 | - |
 | GL_UtilityPoleCorner_01 | the pole with two crossarms at right angles | 2.0 x 8.215 x 2.0 | 968 | - |
 | GL_UtilityPoleTransformer_01 | the pole with a can transformer | 2.0 x 8.215 x 0.446 | 1232 | - |
-| GH_ArcadeUpright_02 | wide two-player cabinet, two sticks, twelve buttons | 0.86 x 1.74 x 0.898 | 1844 | - |
-| GH_ArcadeUpright_03 | tall hooded cabinet with two holstered light guns | 0.74 x 1.86 x 0.828 | 2028 | - |
-| GH_ArcadeUpright_04 | raked cabinet with a trackball and spinner | 0.64 x 1.66 x 0.88 | 1576 | - |
-| GH_ArcadeUpright_05 | small wood-sided cabaret cabinet | 0.54 x 1.45 x 0.618 | 1132 | - |
-| GH_ArcadeRacer_01 | bucket seat, steering wheel, pedals, shifter and wide screen | 0.83 x 1.68 x 1.678 | 1622 | - |
-| GH_Pinball_02 | space table on the same layout: wire ramp over the bumpers into the left in-lane, rocket, blue backglass | 0.728 x 1.93 x 1.408 | 3552 | Flap, Plunger, Ball |
-| GH_Pinball_03 | haunted table: pumpkin bumpers, gravestones, house backglass | 0.728 x 1.93 x 1.408 | 3202 | Flap, Plunger, Ball |
+| GH_ArcadeUpright_02 | wide two-player cabinet, two sticks, twelve buttons | 0.86 x 1.74 x 0.898 | 1868 | StickL, StickR |
+| GH_ArcadeUpright_03 | tall hooded cabinet with two holstered light guns | 0.74 x 1.86 x 0.828 | 2052 | GunL, GunR |
+| GH_ArcadeUpright_04 | raked cabinet with a trackball and spinner | 0.64 x 1.66 x 0.88 | 1604 | Trackball, Spinner |
+| GH_ArcadeUpright_05 | small wood-sided cabaret cabinet | 0.54 x 1.45 x 0.618 | 1144 | Stick |
+| GH_ArcadeRacer_01 | bucket seat, steering wheel, pedals, shifter and wide screen | 0.83 x 1.68 x 1.678 | 1746 | Wheel, PedalL, PedalR, Shifter |
+| GH_Pinball_02 | space table on the same layout: wire ramp over the bumpers into the left in-lane, rocket, blue backglass | 0.728 x 1.93 x 1.408 | 3716 | Flap, FlipperL, FlipperR, Plunger, Ball |
+| GH_Pinball_03 | haunted table: pumpkin bumpers, gravestones, house backglass | 0.728 x 1.93 x 1.408 | 3282 | Flap, FlipperL, FlipperR, Plunger, Ball |
 | GH_AirHockey_01 | white field with painted lines and air holes, blue rails, a goal pocket at each end open for taking the puck out, score bar | 2.261 x 1.4 x 1.25 | 3180 | MalletL, MalletR, Puck |
-| GH_ClawMachine_01 | glass box of prizes, four-prong claw on a front-back and side-side gantry, home over the chute | 0.82 x 1.9 x 1.028 | 2838 | Flap, Carriage, Trolley, Claw, Prong1, Prong2, Prong3, Prong4 |
-| GH_SkeeBall_01 | long sloping lane, hump, seven open holes (10-50 and two 100s), box behind the board, open return down the side to the tray, score head | 0.78 x 2.1 x 3.015 | 3396 | - |
+| GH_ClawMachine_01 | glass box of prizes, four-prong claw on a front-back and side-side gantry, home over the chute | 0.82 x 1.9 x 1.028 | 2850 | Flap, Carriage, Trolley, Claw, Prong1, Prong2, Prong3, Prong4, Stick |
+| GH_SkeeBall_01 | long sloping lane, hump, seven open holes (10-50 and two 100s), box behind the board, open return down the side to the tray, score head | 0.78 x 2.1 x 3.015 | 3396 | Ball1, Ball2, Ball3, Ball4, Ball5 |
 
 ## Room inside (slot boxes, cm: wide x deep x high)
 

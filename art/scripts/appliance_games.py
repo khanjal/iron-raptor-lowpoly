@@ -149,10 +149,13 @@ def jukebox():
 
 
 # ===== Video games ================================================================================================
-def stick(p, x, y, z, colour=RED):
+def stick(p, x, y, z, colour=RED, role="Stick"):
+    """A joystick: the shaft and its knob are a part that tilts on the base plate."""
     disc(p, DARK, (x, y, z + 0.004), 0.024, 0.008, n=8, axis="z")
-    disc(p, CHROME, (x, y, z + 0.035), 0.007, 0.06, n=6, axis="z")
-    props_lib.ball(p, colour, (x, y, z + 0.066), 0.022, n=8, rings=3)
+    with p.part(role, (x, y, z + 0.009), "hinge", "x", 18):
+        skin(p, [ring("z", z + h, [(x + r * cos(pi * k / 3), y + r * sin(pi * k / 3)) for k in range(6)])
+                 for h, r in ((0.0085, 0.0008), (0.0145, 0.007), (0.063, 0.007))], CHROME)    # pointed at the foot, so it tilts clear
+        props_lib.ball(p, colour, (x, y, z + 0.066), 0.022, n=8, rings=3)
 
 
 # a little game on a screen: (x, y, width, height, colour) in the screen's own plane
@@ -192,7 +195,7 @@ def _screen(p):
     slope = atan2(0.14, 0.56)
 
     def on_face(x, along, out):
-        return (x, -0.075 - cos(slope) * out + sin(slope) * along, 1.21 + sin(slope) * out + cos(slope) * along)
+        return (x, -0.07 - cos(slope) * out + sin(slope) * along, 1.21 + sin(slope) * out + cos(slope) * along)
 
     marks = screen_marks([(c, x, y + 0.02, w, h) for x, y, w, h, c in MAZE])
     marks += screen_marks([(RED, -0.245, 0.0, 0.035, 0.46), (YELLOW, 0.245, 0.0, 0.035, 0.46)])
@@ -251,7 +254,7 @@ def arcade_cocktail():
     for s in (-1, 1):                                                                       # one player at each short end
         block(p, BLACK, (s * 0.405 - 0.055, -0.17, 0.69), (s * 0.405 + 0.055, 0.17, 0.752), r=0.025, axis="z")
         p.box(RED, (s * 0.405, 0.0, 0.688), (0.112, 0.3, 0.014))
-        stick(p, s * 0.42, -0.08 * s, 0.752)
+        stick(p, s * 0.42, -0.08 * s, 0.752, role="StickL" if s < 0 else "StickR")
         for y, colour in ((0.035, YELLOW), (0.105, BLUE)):
             disc(p, colour, (s * 0.41, y * s, 0.758), 0.022, 0.016, n=8, axis="z")
     for y in (-0.217, 0.217):

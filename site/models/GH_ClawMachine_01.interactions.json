@@ -90,6 +90,17 @@
    ],
    "limit": -30,
    "rest": 0.0
+  },
+  "Stick": {
+   "kind": "hinge",
+   "axis": "x",
+   "pivot": [
+    0.08,
+    -0.5,
+    0.859
+   ],
+   "limit": 18,
+   "rest": 0.0
   }
  },
  "slots": {

@@ -48,18 +48,21 @@ def standing(p, colour, outline, low=0.0, high=0.022):
 
 def bumper(p, x, y, cap):
     disc(p, WHITE, field(x, y, 0.011), 0.018, 0.022, n=8, axis="z")
-    disc(p, cap, field(x, y, 0.027), 0.032, 0.014, n=10, axis="z")
+    disc(p, cap, field(x, y, 0.027), 0.032, 0.014, n=12, axis="z")               # a corner uphill: no flat to rest on
 
 
 def _flipper(p, colour, sign):
-    """A 75 mm flipper on a post, its tip drooping 30 degrees to the middle."""
+    """A 75 mm flipper, its tip drooping 30 degrees to the middle: a part turning 50 degrees up on an axle at its round end. It rides
+    8 mm clear of the bed, so the raised tip does not dig into the slope."""
     px, py = MID + sign * 0.09, -0.49
     tx, ty = px - sign * 0.075 * cos(pi / 6), py - 0.075 * sin(pi / 6)
     nx, ny = -sign * 0.5, cos(pi / 6)                                    # square to the flipper, up the table
     outline = [(px + nx * 0.009, py + ny * 0.009), (tx + nx * 0.005, ty + ny * 0.005), (tx - nx * 0.005, ty - ny * 0.005),
                (px - nx * 0.009, py - ny * 0.009)]
-    standing(p, colour, outline, 0.004, 0.022)
-    disc(p, colour, field(px, py, 0.013), 0.009, 0.026, n=10, axis="z")
+    disc(p, DARK, field(px, py, 0.00375), 0.004, 0.0075, n=8, axis="z")     # the axle
+    with p.part("FlipperL" if sign < 0 else "FlipperR", field(px, py, 0.008), "hinge", "z", -sign * 50):
+        standing(p, colour, outline, 0.008, 0.024)
+        disc(p, colour, field(px, py, 0.017), 0.009, 0.018, n=10, axis="z")
 
 
 def _trough(p):
@@ -105,7 +108,7 @@ def _playfield(p, look):
         def at(d, y, sign=sign):
             return (MID + sign * d, y)
         standing(p, look["sling"], [at(0.148, -0.30), at(0.148, -0.40), at(0.104, -0.43)])
-        fence(p, CHROME, (at(0.191, -0.30), at(0.191, -0.435), at(0.096, -0.488)))                     # out-lane beyond, in-lane within
+        fence(p, CHROME, (at(0.191, -0.30), at(0.191, -0.435), at(0.1015, -0.4815)))                   # out-lane beyond, in-lane within
         fence(p, CHROME, (at(0.236, -0.529), at(0.024, -0.60)))                                        # the apron, down to the drain
         _flipper(p, look["flipper"], sign)
     for y in (0.0, 0.04, 0.08):                                                                        # drop targets flat on the walls
@@ -124,6 +127,26 @@ def _square_to(a, b):
     return (-(b[1] - a[1]) / run, (b[0] - a[0]) / run)
 
 
+CLEAR = 0.036                   # m: under a ramp lower than this a ball would wedge, so it is closed off
+
+
+def _skirt(p, low, high):
+    """The sides of a ramp's leg down to the bed, where the ramp is too low for a ball to pass under it; at the upper end a pointed
+    closing piece turns a ball aside. `low` and `high` are two of the ramp's points, the second the higher."""
+    x0, y0, h0, ax, _ = low
+    x1, y1, h1, bx, _ = high
+    if h0 >= CLEAR:
+        return
+    share = min(1.0, (CLEAR - h0) / (h1 - h0))
+    x, y, h, a = x0 + (x1 - x0) * share, y0 + (y1 - y0) * share, h0 + (h1 - h0) * share, ax + (bx - ax) * share
+    for s in (-1, 1):
+        ends = [[field(u + s * w - 0.0015, v, 0.0), field(u + s * w + 0.0015, v, 0.0), field(u + s * w + 0.0015, v, top_h),
+                 field(u + s * w - 0.0015, v, top_h)] for u, v, w, top_h in ((x0, y0, ax, max(h0 - 0.001, 0.001)), (x, y, a, h - 0.001))]
+        skin(p, ends, CHROME)
+    if share < 1.0:
+        standing(p, CHROME, [(x - abs(a) - 0.0015, y), (x + abs(a) + 0.0015, y), (x, y + (0.026 if y1 > y0 else -0.026))], high=0.022)
+
+
 def _ramp(p):
     """A wire ramp: in on the right, over the top bumpers 40 mm clear of a ball on them, down the left into the in-lane."""
     points = [(MID + x, y, h) for x, y, h in RAMP]
@@ -135,6 +158,8 @@ def _ramp(p):
     for (x0, y0, h0, ax, ay), (x1, y1, h1, bx, by) in zip(points, points[1:]):
         for s in (-1, 1):
             props_lib.rod(p, CHROME, field(x0 + s * ax, y0 + s * ay, h0), field(x1 + s * bx, y1 + s * by, h1), w=0.0036)
+    for low, high in ((0, 1), (9, 8), (8, 7)):
+        _skirt(p, points[low], points[high])
     for k in (1, 2, 6, 7):                                                                             # posts with a tie under the wires
         x, y, h, nx, ny = points[k]
         props_lib.rod(p, DARK, field(x - nx, y - ny, h - 0.0055), field(x + nx, y + ny, h - 0.0055), w=0.0036)

@@ -36,15 +36,14 @@ def _pipe(colour, w, *points):
     return ("pipe", (colour, w, points))
 
 
-def _trap(x, y, z):
-    """A sink's waste trap, short, against the back."""
-    return _pipe(METAL, 0.028, (x, y, z), (x, y + 0.04, z), (x, y + 0.04, z - 0.12), (x + 0.07, y + 0.04, z - 0.12),
-                 (x + 0.07, y + 0.04, z - 0.03), (x + 0.07, y, z - 0.03))
+def _trap(x, y, z, back):
+    """A sink's waste trap inside its cupboard: down from the bowl's floor at (x, y, z), a U, then out through the back panel at y = back."""
+    return _pipe(METAL, 0.028, (x, y, z), (x, y, z - 0.09), (x + 0.07, y, z - 0.09), (x + 0.07, y, z - 0.04), (x + 0.07, back, z - 0.04))
 
 
 def _stubs(x, y, z):
-    """Hot and cold water out of the wall behind a cupboard."""
-    return tuple(_pipe(BRASS, 0.018, (x + dx, y, z), (x + dx, y + 0.025, z)) for dx in (0.0, 0.06))
+    """Hot and cold water in through the back panel of a cupboard, whose inner face is at y."""
+    return tuple(_pipe(BRASS, 0.018, (x + dx, y, z), (x + dx, y - 0.03, z)) for dx in (0.0, 0.06))
 
 
 FRIDGE = (_lead(0.15, 0.348, 0.25, 0.055),)
@@ -63,10 +62,10 @@ BACKS = {
                      _pipe(METAL, 0.036, (0.2, 0.333, 0.16), (0.2, 0.358, 0.16), (0.2, 0.358, 0.46), (0.14, 0.358, 0.46), (0.14, 0.333, 0.46))),
     "GI_Dryer_01": (_lead(-0.19, 0.333, 0.62, 0.05),
                     ("duct", (0.1, 0.333, 0.27, 0.52))),
-    "GH_Sink_Kitchen_01": (_trap(0.0, 0.3, 0.55),) + _stubs(-0.14, 0.3, 0.5),
-    "GH_Sink_Bath_01": (_trap(0.0, 0.106, 0.62),) + tuple(_pipe(BRASS, 0.016, (x, 0.135, 0.0), (x, 0.135, 0.76), (x, 0.11, 0.76))
+    "GH_Sink_Kitchen_01": (_trap(-0.2, 0.0, 0.704, 0.275),) + _stubs(-0.14, 0.275, 0.5),
+    "GH_Sink_Bath_01": (_trap(0.0, 0.106, 0.62, 0.135),) + tuple(_pipe(BRASS, 0.016, (x, 0.135, 0.0), (x, 0.135, 0.76), (x, 0.11, 0.76))
                                                        for x in (-0.05, 0.09)),           # the supplies rise from the floor
-    "GH_LabBench_01": (_trap(0.6, 0.38, 0.55),) + _stubs(0.46, 0.38, 0.5),
+    "GH_LabBench_01": (_trap(0.63, 0.02, 0.709, 0.348),) + _stubs(0.46, 0.348, 0.5),
     "GH_AirConditioner_01": (_lead(0.15, 0.233, 0.09, 0.04),),
     "GH_Toilet_01": (_pipe(BRASS, 0.016, (-0.14, 0.275, 0.45), (-0.14, 0.292, 0.45), (-0.14, 0.292, 0.15), (-0.14, 0.302, 0.15)),
                      _pipe(CHROME, 0.05, (-0.14, 0.298, 0.15), (-0.14, 0.306, 0.15))),

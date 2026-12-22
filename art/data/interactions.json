@@ -4596,7 +4596,30 @@
    ]
   },
   "GH_ArcadeCocktail_01": {
-   "parts": {},
+   "parts": {
+    "StickL": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      -0.42,
+      0.08,
+      0.761
+     ],
+     "limit": 18,
+     "rest": 0.0
+    },
+    "StickR": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.42,
+      -0.08,
+      0.761
+     ],
+     "limit": 18,
+     "rest": 0.0
+    }
+   },
    "slots": {
     "CoinSlot": {
      "position": [
@@ -4618,7 +4641,7 @@
      "position": [
       0.0,
       -0.0,
-      0.7812
+      0.7124
      ],
      "colour": "cool",
      "range": 3,
@@ -4632,7 +4655,7 @@
      "position": [
       0.0,
       -0.0,
-      0.504
+      0.4596
      ],
      "event": "arcade",
      "loop": true,
@@ -4646,7 +4669,52 @@
    ]
   },
   "GH_ArcadeRacer_01": {
-   "parts": {},
+   "parts": {
+    "Wheel": {
+     "kind": "hinge",
+     "axis": "y",
+     "pivot": [
+      0.0,
+      -0.08,
+      0.9
+     ],
+     "limit": 90,
+     "rest": 0.0
+    },
+    "PedalL": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      -0.12,
+      0.087,
+      0.116
+     ],
+     "limit": -8,
+     "rest": 0.0
+    },
+    "PedalR": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.1,
+      0.087,
+      0.116
+     ],
+     "limit": -8,
+     "rest": 0.0
+    },
+    "Shifter": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.33,
+      -0.045,
+      0.79
+     ],
+     "limit": 20,
+     "rest": 0.0
+    }
+   },
    "slots": {
     "Seat_1": {
      "position": [
@@ -4726,7 +4794,19 @@
    ]
   },
   "GH_ArcadeUpright_01": {
-   "parts": {},
+   "parts": {
+    "Stick": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      -0.17,
+      -0.3,
+      0.9327
+     ],
+     "limit": 18,
+     "rest": 0.0
+    }
+   },
    "slots": {
     "CoinSlot": {
      "position": [
@@ -4776,7 +4856,30 @@
    ]
   },
   "GH_ArcadeUpright_02": {
-   "parts": {},
+   "parts": {
+    "StickL": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      -0.3,
+      -0.33,
+      0.978
+     ],
+     "limit": 18,
+     "rest": 0.0
+    },
+    "StickR": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.08,
+      -0.33,
+      0.978
+     ],
+     "limit": 18,
+     "rest": 0.0
+    }
+   },
    "slots": {
     "CoinSlot": {
      "position": [
@@ -4826,7 +4929,30 @@
    ]
   },
   "GH_ArcadeUpright_03": {
-   "parts": {},
+   "parts": {
+    "GunL": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      -0.19,
+      -0.3,
+      1.0283
+     ],
+     "limit": 0.08,
+     "rest": 0.0
+    },
+    "GunR": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.19,
+      -0.3,
+      1.0283
+     ],
+     "limit": 0.08,
+     "rest": 0.0
+    }
+   },
    "slots": {
     "CoinSlot": {
      "position": [
@@ -4847,7 +4973,7 @@
      "kind": "light",
      "position": [
       0.0,
-      -0.3373,
+      -0.3348,
       1.302
      ],
      "colour": "cool",
@@ -4861,7 +4987,7 @@
      "kind": "sound",
      "position": [
       0.0,
-      -0.1717,
+      -0.1697,
       1.116
      ],
      "event": "arcade",
@@ -4876,7 +5002,30 @@
    ]
   },
   "GH_ArcadeUpright_04": {
-   "parts": {},
+   "parts": {
+    "Trackball": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -0.04,
+      -0.3,
+      0.9523
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Spinner": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      -0.2,
+      -0.3,
+      0.9533
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
    "slots": {
     "CoinSlot": {
      "position": [
@@ -4926,7 +5075,19 @@
    ]
   },
   "GH_ArcadeUpright_05": {
-   "parts": {},
+   "parts": {
+    "Stick": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      -0.12,
+      -0.21,
+      0.9022
+     ],
+     "limit": 18,
+     "rest": 0.0
+    }
+   },
    "slots": {
     "CoinSlot": {
      "position": [
@@ -5152,6 +5313,17 @@
       1.35
      ],
      "limit": -30,
+     "rest": 0.0
+    },
+    "Stick": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.08,
+      -0.5,
+      0.859
+     ],
+     "limit": 18,
      "rest": 0.0
     }
    },
@@ -6483,6 +6655,28 @@
      "limit": 75,
      "rest": 0.0
     },
+    "FlipperL": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.112,
+      -0.49,
+      0.8369
+     ],
+     "limit": 50,
+     "rest": 0.0
+    },
+    "FlipperR": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.068,
+      -0.49,
+      0.8369
+     ],
+     "limit": -50,
+     "rest": 0.0
+    },
     "Plunger": {
      "kind": "slide",
      "axis": "y",
@@ -6567,6 +6761,28 @@
      "limit": 75,
      "rest": 0.0
     },
+    "FlipperL": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.112,
+      -0.49,
+      0.8369
+     ],
+     "limit": 50,
+     "rest": 0.0
+    },
+    "FlipperR": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.068,
+      -0.49,
+      0.8369
+     ],
+     "limit": -50,
+     "rest": 0.0
+    },
     "Plunger": {
      "kind": "slide",
      "axis": "y",
@@ -6649,6 +6865,28 @@
       0.9294
      ],
      "limit": 75,
+     "rest": 0.0
+    },
+    "FlipperL": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.112,
+      -0.49,
+      0.8369
+     ],
+     "limit": 50,
+     "rest": 0.0
+    },
+    "FlipperR": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.068,
+      -0.49,
+      0.8369
+     ],
+     "limit": -50,
      "rest": 0.0
     },
     "Plunger": {
@@ -7306,7 +7544,7 @@
      "size": [
       1.0,
       0.46,
-      0.55
+      0.5
      ],
      "part": null
     },
@@ -7329,7 +7567,7 @@
      "kind": "sound",
      "position": [
       -0.248,
-      0.0804,
+      0.06,
       1.008
      ],
      "event": "tap_water",
@@ -7341,7 +7579,7 @@
      "kind": "switch",
      "position": [
       -0.248,
-      0.2172,
+      0.19,
       1.064
      ],
      "controls": [
@@ -7472,7 +7710,63 @@
    ]
   },
   "GH_SkeeBall_01": {
-   "parts": {},
+   "parts": {
+    "Ball1": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.258,
+      -1.3975,
+      0.7008
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Ball2": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.258,
+      -1.3195,
+      0.7049
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Ball3": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.258,
+      -1.2415,
+      0.7089
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Ball4": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.258,
+      -1.1635,
+      0.713
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Ball5": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.258,
+      -1.0855,
+      0.717
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
    "slots": {
     "CoinSlot": {
      "position": [
