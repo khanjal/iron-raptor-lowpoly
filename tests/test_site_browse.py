@@ -35,8 +35,8 @@ class Logic(unittest.TestCase):
         self.assertEqual((2, 4, "b", "d"), self.place([], "c"))
 
     def test_the_arrows_move_on_except_in_fields_and_with_modifiers(self):
-        self.assertEqual([-1, 1, 0, 0, 0], self.run_js(
-            "[{key:'ArrowLeft'}, {key:'ArrowRight'}, {key:'ArrowDown'}, {key:'ArrowLeft', altKey:true},"
+        self.assertEqual([-1, 1, 0, 0, 0, 0], self.run_js(
+            "[{key:'ArrowLeft'}, {key:'ArrowRight'}, {key:'ArrowDown'}, {key:'ArrowLeft', altKey:true}, {key:'ArrowRight', repeat:true},"
             " {key:'ArrowRight', target:{closest:(s) => s.includes('input') && s.includes('select')}}].map(keyStep)"))
 
     def test_a_swipe_is_long_and_sideways(self):
@@ -61,6 +61,10 @@ class Page(unittest.TestCase):
         self.assertIn("history.replaceState(", body)
         self.assertNotIn("pushState", body)
         self.assertNotIn("location.hash =", body)
+
+    def test_colours_asked_for_by_a_link_stay_with_its_model(self):
+        body = re.search(r"\nfunction browse\(step\) \{(.*?)\n\}", APP, re.S)[1]
+        self.assertIn("state.wantPaint = state.wantTheme = null", body)
 
     def test_an_overtaken_load_shows_nothing(self):
         body = re.search(r"\nasync function loadModel\(a\) \{(.*?)\n\}", APP, re.S)[1]

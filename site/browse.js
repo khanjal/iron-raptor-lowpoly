@@ -11,8 +11,9 @@ export function placeIn(list, all, id) {
 }
 
 // -1, 1 or 0 for a key press. Arrows with a modifier are the browser's (Alt+Left goes back), and a field or a slider keeps its own.
+// A key held down counts once: every step loads a model.
 export function keyStep(e) {
-  if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.target?.closest?.('input, select, textarea, [contenteditable]')) return 0;
+  if (e.repeat || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.target?.closest?.('input, select, textarea, [contenteditable]')) return 0;
   return { ArrowLeft: -1, ArrowRight: 1 }[e.key] || 0;
 }
 

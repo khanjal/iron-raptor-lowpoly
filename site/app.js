@@ -375,6 +375,7 @@ function browse(step) {
   const to = step < 0 ? place().prev : place().next;
   if (!to) return;
   state.browsed = true;
+  state.wantPaint = state.wantTheme = null; // colours asked for by a link belong to that link's model
   history.replaceState(null, '', location.pathname + location.search + '#' + to.id);
   show(to, true);
   $('v-announce').textContent = `${to.name}, ${$('v-place').textContent}`;
