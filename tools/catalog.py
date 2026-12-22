@@ -1681,3 +1681,12 @@ BUILD.update(catalog_farm.BUILD_FARM)
 PAINTS.update(catalog_farm.PAINTS_FARM)
 for _id, _r in catalog_farm.ASSETS_FARM.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
+
+# ===== Alien devices (tools/catalog_alien_tech.py) ===================================================================
+import catalog_alien_tech  # noqa: E402
+
+BUILD.update(catalog_alien_tech.BUILD_ALIEN_TECH)
+PAINTS.update(catalog_alien_tech.PAINTS_ALIEN_TECH)
+for _id, _r in catalog_alien_tech.ASSETS_ALIEN_TECH.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])

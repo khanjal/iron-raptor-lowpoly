@@ -1,6 +1,849 @@
 {
  "about": "What can be done with each prop (interactive.py, emitters.py). Coordinates are Blender space (X right, Y back, Z up, front is -Y), metres. parts: hinge turns about `axis` through `pivot`, `limit` degrees to open (sign = direction); slide moves along `axis`, `limit` metres to open; spin (a wheel) turns freely about `axis` through `pivot`, `limit` is 360; `rest` is the exported pose (0 = shut); `under` names the parts lying over this one, which must be open before it can swing. slots: where loose items go; one with a `part` rides on that moving part. emitters: lights, sounds and switches (Light_/Sound_/Switch_ empties) with what they do; traits: power, possess, jam, blackout, noisy (what the alien abilities can do with it). See emitters.py for the fields.",
  "props": {
+  "AD_EnergyConsole_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Rods": {
+     "kind": "light",
+     "position": [
+      -0.005,
+      -0.066,
+      0.69
+     ],
+     "colour": "cool",
+     "range": 0.781,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    },
+    "Sound_Chime": {
+     "kind": "sound",
+     "position": [
+      0.0,
+      0.0,
+      0.7
+     ],
+     "event": "harp_chime",
+     "loop": false,
+     "loudness": 0.4,
+     "when": "trigger"
+    }
+   }
+  },
+  "AD_EnergyGate_01": {
+   "parts": {
+    "Field": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      1.2
+     ],
+     "limit": -2.86,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Field": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.025,
+      1.4
+     ],
+     "colour": "cool",
+     "range": 1.982,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    },
+    "Sound_Hum": {
+     "kind": "sound",
+     "position": [
+      0.0,
+      0.0,
+      1.2
+     ],
+     "event": "gate_hum",
+     "loop": true,
+     "loudness": 0.3,
+     "when": "on"
+    }
+   }
+  },
+  "AD_EnergyLamp_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Crystal": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.125,
+      0.86
+     ],
+     "colour": "cool",
+     "range": 0.841,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "AD_EnergyShard_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Shard": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.05,
+      0.23
+     ],
+     "colour": "cool",
+     "range": 0.192,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "AD_EnergyVessel_01": {
+   "parts": {
+    "Cap": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.066,
+      0.566
+     ],
+     "limit": -100,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Flame": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.16,
+      0.25
+     ],
+     "colour": "cool",
+     "range": 0.511,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "AD_GreyCase_01": {
+   "parts": {
+    "Lid": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.147,
+      0.165
+     ],
+     "limit": -105,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "AD_GreyConsole_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Pad": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.107,
+      0.912
+     ],
+     "colour": "cool",
+     "range": 0.581,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "AD_GreyPod_01": {
+   "parts": {
+    "Front": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.3048,
+      1.853
+     ],
+     "limit": -55,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Bed": {
+     "kind": "light",
+     "position": [
+      -0.0,
+      -0.2198,
+      1.3609
+     ],
+     "colour": "cool",
+     "range": 1.125,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    },
+    "Sound_Hum": {
+     "kind": "sound",
+     "position": [
+      0.0,
+      0.0,
+      0.5
+     ],
+     "event": "pod_hum",
+     "loop": true,
+     "loudness": 0.2,
+     "when": "on"
+    }
+   }
+  },
+  "AD_GreyProbe_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Bead": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.18,
+      0.103
+     ],
+     "colour": "cool",
+     "range": 0.175,
+     "intensity": 0.2,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "AD_GreyTable_01": {
+   "parts": {
+    "Arm": {
+     "kind": "hinge",
+     "axis": "y",
+     "pivot": [
+      0.385,
+      0.1,
+      0.66
+     ],
+     "limit": 50,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Lamp": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.1,
+      1.425
+     ],
+     "colour": "cool",
+     "range": 1.14,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "AD_InsectoidBeacon_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Comb": {
+     "kind": "light",
+     "position": [
+      -0.014,
+      -0.122,
+      1.299
+     ],
+     "colour": "warm",
+     "range": 1.034,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "AD_InsectoidConsole_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Cells": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.141,
+      0.901
+     ],
+     "colour": "warm",
+     "range": 0.725,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "AD_InsectoidCradle_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Resin": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.115,
+      0.36
+     ],
+     "colour": "warm",
+     "range": 0.659,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "AD_InsectoidResinJar_01": {
+   "parts": {
+    "Cap": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.052,
+      0.282
+     ],
+     "limit": -105,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Resin": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.1
+     ],
+     "colour": "warm",
+     "range": 0.203,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "AD_NordicBed_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Drop": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.17
+     ],
+     "colour": "cool",
+     "range": 1.26,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    },
+    "Sound_Hum": {
+     "kind": "sound",
+     "position": [
+      0.0,
+      0.0,
+      1.2
+     ],
+     "event": "heal_hum",
+     "loop": true,
+     "loudness": 0.2,
+     "when": "on"
+    }
+   }
+  },
+  "AD_NordicConsole_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Strings": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.075,
+      1.104
+     ],
+     "colour": "cool",
+     "range": 0.901,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    },
+    "Sound_Chime": {
+     "kind": "sound",
+     "position": [
+      0.0,
+      0.1,
+      1.1
+     ],
+     "event": "harp_chime",
+     "loop": false,
+     "loudness": 0.3,
+     "when": "trigger"
+    }
+   }
+  },
+  "AD_NordicGate_01": {
+   "parts": {
+    "Field": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      1.3
+     ],
+     "limit": -2.8,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Drop": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.12,
+      2.9
+     ],
+     "colour": "cool",
+     "range": 2.029,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    },
+    "Sound_Hum": {
+     "kind": "sound",
+     "position": [
+      0.0,
+      0.0,
+      1.2
+     ],
+     "event": "gate_hum",
+     "loop": true,
+     "loudness": 0.3,
+     "when": "on"
+    }
+   }
+  },
+  "AD_NordicLamp_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Drop": {
+     "kind": "light",
+     "position": [
+      0.061,
+      0.057,
+      1.36
+     ],
+     "colour": "warm",
+     "range": 0.96,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "AD_NordicMedallion_01": {
+   "parts": {
+    "Lid": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.059,
+      0.042
+     ],
+     "limit": -100.0,
+     "rest": -100.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Disc": {
+     "kind": "light",
+     "position": [
+      -0.012,
+      -0.008,
+      0.045
+     ],
+     "colour": "cool",
+     "range": 0.108,
+     "intensity": 0.2,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "AD_ReptilianBlaster_01": {
+   "parts": {
+    "Trigger": {
+     "kind": "slide",
+     "axis": "y",
+     "pivot": [
+      0.0,
+      0.0,
+      0.12
+     ],
+     "limit": 0.012,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Muzzle": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.28,
+      0.185
+     ],
+     "colour": "warm",
+     "range": 0.304,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "AD_ReptilianBrazier_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Fire": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.07,
+      1.3
+     ],
+     "colour": "flame",
+     "range": 0.96,
+     "intensity": 0.25,
+     "flicker": true,
+     "when": "on",
+     "shape": "point"
+    },
+    "Sound_Crackle": {
+     "kind": "sound",
+     "position": [
+      0.0,
+      0.0,
+      1.2
+     ],
+     "event": "fire_crackle",
+     "loop": true,
+     "loudness": 0.35,
+     "when": "on"
+    }
+   }
+  },
+  "AD_ReptilianConsole_01": {
+   "parts": {
+    "LeverLeft": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      -0.55,
+      0.0,
+      1.032
+     ],
+     "limit": 40,
+     "rest": 0
+    },
+    "LeverRight": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.55,
+      0.0,
+      1.032
+     ],
+     "limit": 40,
+     "rest": 14
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Map": {
+     "kind": "light",
+     "position": [
+      -0.008,
+      -0.156,
+      0.945
+     ],
+     "colour": "red",
+     "range": 0.973,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "AD_ReptilianGate_01": {
+   "parts": {
+    "Field": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      1.2
+     ],
+     "limit": -2.4,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Field": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.025,
+      1.3
+     ],
+     "colour": "warm",
+     "range": 1.803,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    },
+    "Sound_Hum": {
+     "kind": "sound",
+     "position": [
+      0.0,
+      0.0,
+      1.2
+     ],
+     "event": "gate_hum",
+     "loop": true,
+     "loudness": 0.3,
+     "when": "on"
+    }
+   }
+  },
+  "AD_ReptilianIncubator_01": {
+   "parts": {
+    "Hood": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.36,
+      0.5
+     ],
+     "limit": -85,
+     "rest": -30
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Stones": {
+     "kind": "light",
+     "position": [
+      -0.14,
+      0.18,
+      0.37
+     ],
+     "colour": "warm",
+     "range": 0.751,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "AD_ShadowCoffin_01": {
+   "parts": {
+    "Lid": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.415,
+      -0.15,
+      1.0
+     ],
+     "limit": -105,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Slit": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.22,
+      1.2
+     ],
+     "colour": "cool",
+     "range": 1.394,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "AD_ShadowConsole_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Slits": {
+     "kind": "light",
+     "position": [
+      0.013,
+      -0.082,
+      0.959
+     ],
+     "colour": "cool",
+     "range": 0.9,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "AD_ShadowGate_01": {
+   "parts": {
+    "Field": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      1.2
+     ],
+     "limit": -2.4,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Field": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.035,
+      1.3
+     ],
+     "colour": "cool",
+     "range": 1.987,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    },
+    "Sound_Hum": {
+     "kind": "sound",
+     "position": [
+      0.0,
+      0.0,
+      1.2
+     ],
+     "event": "gate_hum",
+     "loop": true,
+     "loudness": 0.3,
+     "when": "on"
+    }
+   }
+  },
+  "AD_ShadowLantern_01": {
+   "parts": {
+    "Bail": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.0,
+      0.42
+     ],
+     "limit": 65,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Slit": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.07,
+      0.27
+     ],
+     "colour": "cool",
+     "range": 0.358,
+     "intensity": 0.25,
+     "flicker": true,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
   "CP_Carabiner_01": {
    "parts": {
     "Gate": {

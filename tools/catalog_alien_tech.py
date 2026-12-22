@@ -1,0 +1,170 @@
+"""Alien devices (art/scripts/alien_dev_*.py; docs/assets/briefs/alien-devices.md): how they are built, described and painted.
+
+Plain data like catalog_camp.py; catalog.py merges BUILD_ALIEN_TECH, ASSETS_ALIEN_TECH and PAINTS_ALIEN_TECH.
+"""
+
+INSECTOID = "sci-fi/insectoid-tech/"
+NORDIC = "sci-fi/nordic-tech/"
+ENERGY = "sci-fi/energy-tech/"
+GREY = "sci-fi/grey-tech/"
+REPTILIAN = "sci-fi/reptilian-tech/"
+SHADOW = "sci-fi/shadow-tech/"
+COMMON_TAGS = "sci-fi alien device"
+# section names used by several models
+VEINS, STONES, INNER = "Leaf veins", "Touch stones", "Inner shell"
+RESIN = "Cells and resin"
+
+BUILD_ALIEN_TECH, ASSETS_ALIEN_TECH, PAINTS_ALIEN_TECH = {}, {}, {}
+
+
+def _group(name, script, tags, rows):
+    """One build group. Each row is (id, name, type, extra tags, variant group or None); `tags` go on every model of the group."""
+    BUILD_ALIEN_TECH[name] = {"script": script, "ids": [row[0] for row in rows]}
+    for aid, label, type_, extra, group in rows:
+        words = f"{COMMON_TAGS} {tags} {extra}".split()
+        ASSETS_ALIEN_TECH[aid] = {"name": label, "type": type_, "tags": " ".join(dict.fromkeys(words)), "group": group}
+
+
+_group("alien_dev_nordic", "alien_dev_nordic.py", "nordic", (
+    ("AD_NordicConsole_01", "Nordic harp console", NORDIC + "console", "new harp lyre strings leaf desk light", None),
+    ("AD_NordicBed_01", "Nordic healing bed", NORDIC + "bed", "new healing leaf medical arches light", None),
+    ("AD_NordicLamp_01", "Nordic leaf lamp", NORDIC + "lamp", "new leaf lamp light drop floor", None),
+    ("AD_NordicMedallion_01", "Nordic medallion in a case", NORDIC + "medallion", "new medallion amulet sun leaf case chain", None),
+    ("AD_NordicGate_01", "Nordic leaf gateway", NORDIC + "gateway", "new leaf portal door arch light", None),
+))
+
+_group("alien_dev_insectoid", "alien_dev_insectoid.py", "insectoid", (
+    ("AD_InsectoidCradle_01", "Insectoid egg cradle", INSECTOID + "cradle", "new egg larva hive nest light", None),
+    ("AD_InsectoidConsole_01", "Insectoid cell console", INSECTOID + "console", "new hive honeycomb cells shell legs desk light", None),
+    ("AD_InsectoidResinJar_01", "Insectoid resin sample jar", INSECTOID + "jar", "new resin amber seed pod specimen lid", None),
+    ("AD_InsectoidStinger_01", "Insectoid stinger injector", INSECTOID + "injector", "new sting syringe handheld tool claw", None),
+    ("AD_InsectoidBeacon_01", "Insectoid hive beacon", INSECTOID + "beacon", "new hive comb wings signal light", None),
+))
+
+_group("alien_dev_energy", "alien_dev_energy.py", "energy being", (
+    ("AD_EnergyLamp_01", "Energy light cradle", ENERGY + "lamp", "new crystal ribs flame floor light", None),
+    ("AD_EnergyVessel_01", "Energy traveling vessel", ENERGY + "vessel", "new flask flame lantern carry glass lid", None),
+    ("AD_EnergyConsole_01", "Energy light harp", ENERGY + "console", "new harp lyre rods crystal horns", None),
+    ("AD_EnergyShard_01", "Energy hand shard", ENERGY + "shard", "new crystal handheld wand tool grip", None),
+    ("AD_EnergyGate_01", "Energy flame gateway", ENERGY + "gateway", "new crystal flames portal door arch light", None),
+))
+
+_group("alien_dev_grey", "alien_dev_grey.py", "grey", (
+    ("AD_GreyTable_01", "Grey examination table", GREY + "table", "new medical exam bed lamp arm tools egg", None),
+    ("AD_GreyConsole_01", "Grey palm console", GREY + "console", "new hand pad egg screen terminal", None),
+    ("AD_GreyProbe_01", "Grey probe in its rest", GREY + "probe", "new handheld medical tool bead egg cup", None),
+    ("AD_GreyCase_01", "Grey sample egg", GREY + "case", "new vials specimen case lid glass", None),
+    ("AD_GreyPod_01", "Grey sleeping egg", GREY + "pod", "new sleep stasis capsule sleeper glass", None),
+))
+
+_group("alien_dev_reptilian", "alien_dev_reptilian.py", "reptilian", (
+    ("AD_ReptilianConsole_01", "Reptilian war console", REPTILIAN + "console", "new levers map desk fangs scales stone", None),
+    ("AD_ReptilianBrazier_01", "Reptilian signal brazier", REPTILIAN + "brazier", "new fire bowl coals flame fangs signal", None),
+    ("AD_ReptilianIncubator_01", "Reptilian egg warmer", REPTILIAN + "incubator", "new eggs nest heat hood trough stones", None),
+    ("AD_ReptilianBlaster_01", "Reptilian claw-guard blaster", REPTILIAN + "blaster", "new weapon gun claws fangs stand handheld", None),
+    ("AD_ReptilianGate_01", "Reptilian stepped gateway", REPTILIAN + "gateway", "new portal door steps fangs scales light", None),
+))
+
+_group("alien_dev_shadow", "alien_dev_shadow.py", "shadow entity", (
+    ("AD_ShadowLantern_01", "Shadow dark lantern", SHADOW + "lantern", "new thorns shard slit carry handle light", None),
+    ("AD_ShadowCoffin_01", "Shadow rest coffin", SHADOW + "coffin", "new thorns mirror lid sarcophagus sleep", None),
+    ("AD_ShadowConsole_01", "Shadow broken-mirror console", SHADOW + "console", "new mirror shards thorns desk slit", None),
+    ("AD_ShadowGate_01", "Shadow thorn gateway", SHADOW + "gateway", "new thorns portal door arch slit light", None),
+))
+
+
+def _paint(aid, base, parts, **presets):
+    """The PAINTS entry of `aid`: `parts` is {name: swatch as built}, a preset is its swatches in that order, underscores in its
+    name read as spaces."""
+    PAINTS_ALIEN_TECH[aid] = {"base": base, "parts": parts, "presets": {
+        name.replace("_", " "): {"set": dict(zip(parts, swatches))} for name, swatches in presets.items()}}
+
+
+# the family's houses: frame, trim, inlay, light, stones
+NORDIC_BUILT = ("enamel_white", "alien_gold", "siding_blue", "glow_white", "glow_cyan")
+NORDIC_HOUSES = {
+    "Silver": ("metal_galv", "porcelain", "office_grey", "glow_white", "glow_cyan"),
+    "Green": ("fabric_green", "copper", "linen", "glow_white", "glow_green"),
+    "Navy": ("navy", "alien_gold", "book_blue", "glow_white", "glow_violet"),
+    "Rose": ("pink", "copper", "egg_white", "glow_white", "glow_amber"),
+    "Unlit": ("enamel_white", "alien_gold", "siding_blue", "alien_dark", "screen"),
+}
+for _aid, _frame, _inlay, _stones in (("AD_NordicConsole_01", "Frame", VEINS, STONES),
+                                      ("AD_NordicBed_01", "Shell", "Soft leaf", STONES),
+                                      ("AD_NordicLamp_01", "Stems", VEINS, "Touch stone"),
+                                      ("AD_NordicMedallion_01", "Case", "Lining", "Disc gem"),
+                                      ("AD_NordicGate_01", "Leaves", VEINS, STONES)):
+    _paint(_aid, "White and gold", dict(zip((_frame, "Trim", _inlay, "Light", _stones), NORDIC_BUILT)), **NORDIC_HOUSES)
+_paint("AD_InsectoidCradle_01", "Green shell", {"Shell": "beetle_green", INNER: "leaf_dark", "Claws": "horn_cream", "Larva": "cream", RESIN: "glow_amber"},
+       Rust=("rust", "rust_dark", "horn_cream", "cream", "glow_amber"),
+       Blue=("book_blue", "navy", "office_grey", "alien_grey", "glow_cyan"),
+       Bone=("tan", "fabric_brown", "dark_brown", "egg_white", "glow_amber"),
+       Violet=("alien_violet", "grape_purple", "horn_cream", "alien_grey", "glow_green"))
+# the family's houses: shell, inner shell, claws, light
+INSECTOID_HOUSES = {
+    "Rust": ("rust", "rust_dark", "horn_cream", "glow_amber"),
+    "Blue": ("book_blue", "navy", "office_grey", "glow_cyan"),
+    "Bone": ("tan", "fabric_brown", "dark_brown", "glow_amber"),
+    "Violet": ("alien_violet", "grape_purple", "horn_cream", "glow_green"),
+    "Unlit": ("beetle_green", "leaf_dark", "horn_cream", "screen"),
+}
+PAINTS_ALIEN_TECH["AD_InsectoidCradle_01"]["presets"]["Unlit"] = {"set": {
+    "Shell": "beetle_green", INNER: "leaf_dark", "Claws": "horn_cream", "Larva": "cream", RESIN: "screen"}}
+for _aid, _claws, _light in (("AD_InsectoidConsole_01", "Claws", "Cells"), ("AD_InsectoidResinJar_01", "Claws", RESIN),
+                             ("AD_InsectoidStinger_01", "Claws and sting", "Sac"),
+                             ("AD_InsectoidBeacon_01", "Claws", "Comb")):
+    _paint(_aid, "Green shell", {"Shell": "beetle_green", INNER: "leaf_dark", _claws: "horn_cream", _light: "glow_amber"},
+           **INSECTOID_HOUSES)
+
+# the family's houses: ribs, rib stripes, crystal, crystal tips, deep faces
+ENERGY_BUILT = ("metal_galv", "truck_blue", "glow_cyan", "glow_white", "water_blue")
+ENERGY_HOUSES = {
+    "Violet": ("paint_white", "alien_violet", "glow_violet", "glow_white", "clear_violet"),
+    "Amber": ("paint_white", "rust_dark", "glow_amber", "glow_white", "food_orange"),
+    "Green": ("metal_galv", "roof_green", "glow_green", "glow_white", "tile_green"),
+    "Graphite": ("office_dark", "black", "glow_cyan", "glow_white", "book_blue"),
+    "Unlit": ("metal_galv", "truck_blue", "screen", "office_grey", "office_dark"),
+}
+for _aid, _ribs, _crystal in (("AD_EnergyLamp_01", "Ribs", "Crystals"), ("AD_EnergyVessel_01", "Ribs and loop", "Flame"),
+                              ("AD_EnergyConsole_01", "Horns", "Crystals and rods"), ("AD_EnergyShard_01", "Ribs", "Crystal"),
+                              ("AD_EnergyGate_01", "Ribs", "Crystals")):
+    _paint(_aid, "Silver and blue", dict(zip((_ribs, "Stripes and base", _crystal, "Bright tips", "Deep facets"), ENERGY_BUILT)),
+           **ENERGY_HOUSES)
+
+# the family's houses: shell, seams and legs, pad, light
+GREY_BUILT = ("alien_grey", "office_dark", "siding_grey", "glow_green")
+GREY_HOUSES = {
+    "White": ("porcelain", "office_grey", "metal_galv", "glow_cyan"),
+    "Graphite": ("office_dark", "black", "metal_dark", "glow_green"),
+    "Sand": ("linen", "fabric_brown", "tan", "glow_amber"),
+    "Blue": ("siding_blue", "navy", "office_grey", "glow_white"),
+    "Unlit": ("alien_grey", "office_dark", "siding_grey", "screen"),
+}
+for _aid, _shell, _pad in (("AD_GreyTable_01", "Shell", "Pad and feet"), ("AD_GreyConsole_01", "Shell", "Palm pad"),
+                           ("AD_GreyProbe_01", "Handle and cup", "Feet and base"), ("AD_GreyCase_01", "Shell", "Lining and feet"),
+                           ("AD_GreyPod_01", "Shell", "Bed and feet")):
+    _paint(_aid, "Sage", dict(zip((_shell, "Seams and legs", _pad, "Lights"), GREY_BUILT)), **GREY_HOUSES)
+
+# the family's houses: hide, scales, gold, fangs, footing
+REPTILIAN_BUILT = ("leaf_dark", "fabric_green", "alien_gold", "horn_cream", "rust_dark")
+REPTILIAN_HOUSES = {
+    "Sand": ("tan", "fabric_brown", "copper", "egg_white", "dark_brown"),
+    "Black": ("alien_dark", "metal_dark", "copper", "horn_cream", "black"),
+    "Red": ("barn_red", "rust", "gold", "horn_cream", "dark_brown"),
+    "Teal": ("trailer_teal", "roof_green", "alien_gold", "linen", "navy"),
+}
+for _aid in ("AD_ReptilianConsole_01", "AD_ReptilianBrazier_01", "AD_ReptilianIncubator_01", "AD_ReptilianBlaster_01",
+             "AD_ReptilianGate_01"):
+    _paint(_aid, "Green and gold", dict(zip(("Stonework", "Scales", "Bands", "Fangs", "Footing"), REPTILIAN_BUILT)), **REPTILIAN_HOUSES)
+
+# the family's houses: plates, thorns, edges, deep faces, slit
+SHADOW_BUILT = ("alien_dark", "shadow", "metal_dark", "black", "glow_white")
+SHADOW_HOUSES = {
+    "Purple": ("grape_purple", "navy", "alien_violet", "shadow", "glow_violet"),
+    "Dark red": ("book_red", "dark_brown", "barn_red", "shadow", "glow_red"),
+    "Navy": ("navy", "screen", "book_blue", "shadow", "glow_cyan"),
+    "Gray": ("office_grey", "office_dark", "siding_grey", "screen", "glow_white"),
+    "Unlit": ("alien_dark", "shadow", "metal_dark", "black", "screen"),
+}
+for _aid in ("AD_ShadowLantern_01", "AD_ShadowCoffin_01", "AD_ShadowConsole_01", "AD_ShadowGate_01"):
+    _paint(_aid, "Black", dict(zip(("Plates", "Thorns", "Edges", "Deep facets", "Slit"), SHADOW_BUILT)), **SHADOW_HOUSES)
