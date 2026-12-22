@@ -125,10 +125,10 @@ The owner chose the saucer as the Grey shuttle (2026-12-22); the earlier eggs, r
 
 - Outline: thin rim 18 m across, shallow upper cone, slightly tinted dome (5.4 m), a softly lit band under the rim, one smooth skin with one seam on the rim and few openings. It must read as a saucer from the side, from below and at 256 px.
 - Lift: the rim, with a coil ring under it; reactor in the space around the pod well.
-- Bridge: two couches and palm pads in the dome. The disc hides the ground from there, so lenses under the front rim feed the screens. A 1.2 m lift disc, off the clear path, carries one up from the room through the pod roof.
+- Bridge: two couches and palm pads in the dome. The disc hides the ground from there, so sensors under the skin feed the screens. A 1.2 m lift disc, off the clear path, carries one up from the room through the pod roof.
 - Crew room: the round middle section is a pod (8.0 m room, 3.0 m high) that lowers 2.75 m to the ground; doorway aft with a 2.4 m ramp. Beam from the center of the pod's floor, used with the pod up.
 - Gear: three legs under the rim that swing up into grooves, with flat round foot pads.
-- Sensors: lenses under the front rim. Heat: a flush dark arc on the rear upper skin.
+- Sensors: none show on the skin (flat dark lenses read as holes). Heat: five small finned vents in one arc aft.
 - Size: 18 m, not 16, so that the 8.6 m round pod and a slim outline both fit; 8.3 m high landed, 5.4 m in flight.
 - Outside variations (flat and wide, tall dome with a stepped hat rim) take the same pod, so a game can mix them.
 - Small craft: a saucer of 6 to 7 m with the same parts, to be drawn.
@@ -140,7 +140,7 @@ The owner chose the saucer as the Grey shuttle (2026-12-22); the earlier eggs, r
 | Part | What it is |
 |---|---|
 | body | disc with a step ring round the dome, a seam ring, five finned vents aft, 16 flush portholes, a clear dome over the bridge (two seats, curved console), leg grooves and pad wells |
-| `ShipPod` | the round room, narrower at the floor; 12 ribs, four fold-down seats, two framed terminal niches with a screen; slides 2.75 down |
+| `ShipPod` | the round room, narrower at the floor; 12 ribs, four fold-down seats shaped like the pilots', two framed terminal niches with a screen; slides 2.75 down |
 | `ShipRamp` | the door, on the pod; 2.4 x 2.3, about 10 degrees when down; its round foot rolls in a trough |
 | `LiftDisc` | on the pod; from the room floor to the dome floor |
 | `ShipLeg_1` to `_3` | cylinder and piston with a flap that closes the groove |
