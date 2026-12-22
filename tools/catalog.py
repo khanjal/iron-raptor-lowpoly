@@ -1331,3 +1331,12 @@ BUILD.update(catalog_sea.BUILD_SEA)
 PAINTS.update(catalog_sea.PAINTS_SEA)
 for _id, _r in catalog_sea.ASSETS_SEA.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
+
+# ===== Camping (tools/catalog_camp.py) ===============================================================================
+import catalog_camp  # noqa: E402
+
+BUILD.update(catalog_camp.BUILD_CAMP)
+PAINTS.update(catalog_camp.PAINTS_CAMP)
+for _id, _r in catalog_camp.ASSETS_CAMP.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])

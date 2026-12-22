@@ -1,0 +1,81 @@
+{
+ "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
+ "id": "CP_Stove_02",
+ "space": "blender",
+ "parts": {
+  "Lid": {
+   "kind": "hinge",
+   "axis": "x",
+   "pivot": [
+    0.0,
+    0.176,
+    0.1
+   ],
+   "limit": -105,
+   "rest": -105
+  }
+ },
+ "slots": {},
+ "emitters": {
+  "Light_FlameLeft": {
+   "kind": "light",
+   "position": [
+    -0.13,
+    0.0,
+    0.077
+   ],
+   "colour": "flame",
+   "range": 1.0,
+   "intensity": 1.0,
+   "flicker": true,
+   "when": "on",
+   "shape": "point"
+  },
+  "Switch_ValveLeft": {
+   "kind": "switch",
+   "position": [
+    -0.13,
+    -0.182,
+    0.055
+   ],
+   "controls": [
+    "FlameLeft"
+   ],
+   "action": "toggle",
+   "by": [
+    "human",
+    "alien"
+   ]
+  },
+  "Light_FlameRight": {
+   "kind": "light",
+   "position": [
+    0.13,
+    0.0,
+    0.077
+   ],
+   "colour": "flame",
+   "range": 1.0,
+   "intensity": 1.0,
+   "flicker": true,
+   "when": "on",
+   "shape": "point"
+  },
+  "Switch_ValveRight": {
+   "kind": "switch",
+   "position": [
+    0.13,
+    -0.182,
+    0.055
+   ],
+   "controls": [
+    "FlameRight"
+   ],
+   "action": "toggle",
+   "by": [
+    "human",
+    "alien"
+   ]
+  }
+ }
+}

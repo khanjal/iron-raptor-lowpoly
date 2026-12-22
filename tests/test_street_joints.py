@@ -6,11 +6,12 @@ import itertools
 import json
 import math
 import unittest
+from bisect import bisect_left, bisect_right
 
 from tests.test_containers_street import CHAIN_GATE, HUNG, PICKET_GATE, PITCHES, RIDERS, SUNK, mesh_of, pieces
 from tests.test_flush_marks import triangles as coloured
 from tests.test_furniture_hinges import ROOT, dot, near, sub
-from tests.test_outdoor_doors import THROUGH, meet, pierces, posed, prepared, shifted
+from tests.test_outdoor_doors import THROUGH, direction, meet, pierces, posed, prepared, shifted
 from tools import paints
 
 TOUCH = 0.001                       # m: pieces nearer than this are joined, and so is what is this near the floor
@@ -163,21 +164,37 @@ def off_hinge(point, entry):
     """How far a point is from the hinge line; a slide has none."""
     if entry["kind"] != "hinge":
         return math.inf
-    axis = "xyz".index(entry["axis"])
-    return math.dist(*[[p[k] for k in range(3) if k != axis] for p in (point, entry["pivot"])])
+    along = direction(entry["axis"])
+    off = sub(point, entry["pivot"])
+    on = dot(off, along)
+    return math.hypot(*(o - on * a for o, a in zip(off, along)))
 
 
 def crossings(part, others, entry):
     """How far along its travel (0..1) the part goes through what is round it, its knuckles about their own pin aside."""
-    found = []
-    for step in (*early(part, entry), *STEPS):
-        mine = [t for t in map(prepared, posed(part, entry, step)) if t]
-        zone = [tuple(pick(t[side][k] for t in mine) for k in range(3)) for side, pick in enumerate((min, max))]
-        theirs = [t for t in map(prepared, beside(others, zone)) if t]
-        pairs = [(s, t) for s, t in itertools.product(mine, theirs) if meet(s, t)]
-        if any(off_hinge(at, entry) > KNUCKLE for s, t in pairs for at in cuts(s, t) + cuts(t, s)):
-            found.append(step)
-    return found
+    still = sorted((t for t in map(prepared, others) if t), key=low_x)     # prepared once for every step
+    lows = [low_x(t) for t in still]
+    return [step for step in (*early(part, entry), *STEPS) if crosses(posed(part, entry, step), still, lows, entry)]
+
+
+def low_x(triangle):
+    """The low x of a prepared triangle's box."""
+    return triangle[0][0]
+
+
+def crosses(tris, still, lows, entry):
+    """Whether the part's triangles, where they are now, go through any of `still` (prepared, in order of their low x)."""
+    mine = [t for t in map(prepared, tris) if t]
+    zone = [tuple(pick(t[side][k] for t in mine) for k in range(3)) for side, pick in enumerate((min, max))]
+    theirs = [t for t in still[:bisect_right(lows, zone[1][0])] if meet_or_touch(t, zone)]
+    keys = [low_x(t) for t in theirs]
+    return any(off_hinge(at, entry) > KNUCKLE
+               for s in mine for t in theirs[:bisect_left(keys, s[1][0])] if meet(s, t) for at in cuts(s, t) + cuts(t, s))
+
+
+def meet_or_touch(triangle, zone):
+    """Whether a prepared triangle's box reaches into a box."""
+    return all(triangle[0][k] <= zone[1][k] and triangle[1][k] >= zone[0][k] for k in range(3))
 
 
 def colour_at(tris, x, y):

@@ -1,6 +1,864 @@
 {
  "about": "What can be done with each prop (interactive.py, emitters.py). Coordinates are Blender space (X right, Y back, Z up, front is -Y), metres. parts: hinge turns about `axis` through `pivot`, `limit` degrees to open (sign = direction); slide moves along `axis`, `limit` metres to open; spin (a wheel) turns freely about `axis` through `pivot`, `limit` is 360; `rest` is the exported pose (0 = shut); `under` names the parts lying over this one, which must be open before it can swing. slots: where loose items go; one with a `part` rides on that moving part. emitters: lights, sounds and switches (Light_/Sound_/Switch_ empties) with what they do; traits: power, possess, jam, blackout, noisy (what the alien abilities can do with it). See emitters.py for the fields.",
  "props": {
+  "CP_Carabiner_01": {
+   "parts": {
+    "Gate": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.028,
+      -0.032,
+      0.0075
+     ],
+     "limit": 30,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "CP_Compass_01": {
+   "parts": {
+    "Lid": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.036,
+      0.016
+     ],
+     "limit": -120,
+     "rest": -120
+    }
+   },
+   "slots": {}
+  },
+  "CP_Creel_01": {
+   "parts": {
+    "Lid": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.076,
+      0.2
+     ],
+     "limit": -105,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "CP_FireGrate_01": {
+   "parts": {
+    "LegLeft": {
+     "kind": "hinge",
+     "axis": "y",
+     "pivot": [
+      -0.278,
+      0.0,
+      0.2175
+     ],
+     "limit": -90,
+     "rest": 0.0
+    },
+    "LegRight": {
+     "kind": "hinge",
+     "axis": "y",
+     "pivot": [
+      0.278,
+      0.0,
+      0.2175
+     ],
+     "limit": 90,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "CP_FireLay_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Fire": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.3
+     ],
+     "colour": "flame",
+     "range": 6,
+     "intensity": 1.0,
+     "flicker": true,
+     "when": "on",
+     "shape": "point"
+    },
+    "Sound_Crackle": {
+     "kind": "sound",
+     "position": [
+      0.0,
+      0.0,
+      0.1
+     ],
+     "event": "fire_crackle",
+     "loop": true,
+     "loudness": 0.2,
+     "when": "on"
+    }
+   },
+   "traits": [
+    "noisy"
+   ]
+  },
+  "CP_FireLay_02": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Fire": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.26
+     ],
+     "colour": "flame",
+     "range": 6,
+     "intensity": 1.0,
+     "flicker": true,
+     "when": "on",
+     "shape": "point"
+    },
+    "Sound_Crackle": {
+     "kind": "sound",
+     "position": [
+      0.0,
+      0.0,
+      0.1
+     ],
+     "event": "fire_crackle",
+     "loop": true,
+     "loudness": 0.2,
+     "when": "on"
+    }
+   },
+   "traits": [
+    "noisy"
+   ]
+  },
+  "CP_FireLay_03": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Fire": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.25
+     ],
+     "colour": "flame",
+     "range": 6,
+     "intensity": 1.0,
+     "flicker": true,
+     "when": "on",
+     "shape": "point"
+    },
+    "Sound_Crackle": {
+     "kind": "sound",
+     "position": [
+      0.0,
+      0.0,
+      0.1
+     ],
+     "event": "fire_crackle",
+     "loop": true,
+     "loudness": 0.2,
+     "when": "on"
+    }
+   },
+   "traits": [
+    "noisy"
+   ]
+  },
+  "CP_FirePit_01": {
+   "parts": {
+    "Grate": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.475,
+      0.33
+     ],
+     "limit": 110,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Fire": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.2
+     ],
+     "colour": "flame",
+     "range": 5,
+     "intensity": 1.0,
+     "flicker": true,
+     "when": "on",
+     "shape": "point"
+    },
+    "Sound_Crackle": {
+     "kind": "sound",
+     "position": [
+      0.0,
+      0.0,
+      0.1
+     ],
+     "event": "fire_crackle",
+     "loop": true,
+     "loudness": 0.2,
+     "when": "on"
+    }
+   },
+   "traits": [
+    "noisy"
+   ]
+  },
+  "CP_FireRing_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Fire": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.3
+     ],
+     "colour": "flame",
+     "range": 6,
+     "intensity": 1.0,
+     "flicker": true,
+     "when": "on",
+     "shape": "point"
+    },
+    "Sound_Crackle": {
+     "kind": "sound",
+     "position": [
+      0.0,
+      0.0,
+      0.1
+     ],
+     "event": "fire_crackle",
+     "loop": true,
+     "loudness": 0.2,
+     "when": "on"
+    }
+   },
+   "traits": [
+    "noisy"
+   ]
+  },
+  "CP_FireRing_02": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Fire": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.3
+     ],
+     "colour": "flame",
+     "range": 8,
+     "intensity": 1.0,
+     "flicker": true,
+     "when": "on",
+     "shape": "point"
+    },
+    "Sound_Crackle": {
+     "kind": "sound",
+     "position": [
+      0.0,
+      0.0,
+      0.1
+     ],
+     "event": "fire_crackle",
+     "loop": true,
+     "loudness": 0.3,
+     "when": "on"
+    }
+   },
+   "traits": [
+    "noisy"
+   ]
+  },
+  "CP_FireRing_03": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Fire": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.12
+     ],
+     "colour": "flame",
+     "range": 3,
+     "intensity": 1.0,
+     "flicker": true,
+     "when": "on",
+     "shape": "point"
+    },
+    "Sound_Crackle": {
+     "kind": "sound",
+     "position": [
+      0.0,
+      0.0,
+      0.1
+     ],
+     "event": "fire_crackle",
+     "loop": true,
+     "loudness": 0.1,
+     "when": "on"
+    }
+   },
+   "traits": [
+    "noisy"
+   ]
+  },
+  "CP_FireRing_04": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Fire": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.1
+     ],
+     "colour": "flame",
+     "range": 2,
+     "intensity": 1.0,
+     "flicker": true,
+     "when": "on",
+     "shape": "point",
+     "working": false
+    },
+    "Sound_Crackle": {
+     "kind": "sound",
+     "position": [
+      0.0,
+      0.0,
+      0.1
+     ],
+     "event": "fire_crackle",
+     "loop": true,
+     "loudness": 0.0,
+     "when": "on",
+     "working": false
+    }
+   },
+   "traits": [
+    "noisy"
+   ]
+  },
+  "CP_FireRing_05": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Fire": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.1
+     ],
+     "colour": "flame",
+     "range": 4,
+     "intensity": 1.0,
+     "flicker": true,
+     "when": "on",
+     "shape": "point",
+     "working": false
+    },
+    "Sound_Crackle": {
+     "kind": "sound",
+     "position": [
+      0.0,
+      0.0,
+      0.1
+     ],
+     "event": "fire_crackle",
+     "loop": true,
+     "loudness": 0.2,
+     "when": "on",
+     "working": false
+    }
+   },
+   "traits": [
+    "noisy"
+   ]
+  },
+  "CP_FoldingSaw_01": {
+   "parts": {
+    "Blade": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.0125
+     ],
+     "limit": -180,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "CP_FoodLocker_01": {
+   "parts": {
+    "DoorLeft": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.586,
+      -0.37,
+      0.5
+     ],
+     "limit": -110,
+     "rest": 0.0
+    },
+    "DoorRight": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.586,
+      -0.37,
+      0.5
+     ],
+     "limit": 110,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "CP_FryingPan_02": {
+   "parts": {
+    "Handle": {
+     "kind": "hinge",
+     "axis": "y",
+     "pivot": [
+      -0.123,
+      0.0,
+      0.046
+     ],
+     "limit": 176,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "CP_Headlamp_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Lamp": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.15,
+      0.023
+     ],
+     "colour": "warm",
+     "range": 8,
+     "intensity": 1.0,
+     "flicker": false,
+     "when": "on",
+     "shape": "spot"
+    }
+   }
+  },
+  "CP_LanternElectric_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Lamp": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.11
+     ],
+     "colour": "warm",
+     "range": 5,
+     "intensity": 1.0,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "CP_LanternElectric_02": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Lamp": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.06
+     ],
+     "colour": "warm",
+     "range": 3,
+     "intensity": 1.0,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "CP_LanternGas_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Lamp": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.162
+     ],
+     "colour": "warm",
+     "range": 6,
+     "intensity": 1.0,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "CP_ScreenHouse_01": {
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.422,
+      -1.47,
+      0.0
+     ],
+     "limit": -100,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "CP_Stove_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Flame": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.172
+     ],
+     "colour": "flame",
+     "range": 1.0,
+     "intensity": 1.0,
+     "flicker": true,
+     "when": "on",
+     "shape": "point"
+    },
+    "Switch_Valve": {
+     "kind": "switch",
+     "position": [
+      0.0695,
+      0.0,
+      0.106
+     ],
+     "controls": [
+      "Flame"
+     ],
+     "action": "toggle",
+     "by": [
+      "human",
+      "alien"
+     ]
+    }
+   }
+  },
+  "CP_Stove_02": {
+   "parts": {
+    "Lid": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.176,
+      0.1
+     ],
+     "limit": -105,
+     "rest": -105
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_FlameLeft": {
+     "kind": "light",
+     "position": [
+      -0.13,
+      0.0,
+      0.077
+     ],
+     "colour": "flame",
+     "range": 1.0,
+     "intensity": 1.0,
+     "flicker": true,
+     "when": "on",
+     "shape": "point"
+    },
+    "Switch_ValveLeft": {
+     "kind": "switch",
+     "position": [
+      -0.13,
+      -0.182,
+      0.055
+     ],
+     "controls": [
+      "FlameLeft"
+     ],
+     "action": "toggle",
+     "by": [
+      "human",
+      "alien"
+     ]
+    },
+    "Light_FlameRight": {
+     "kind": "light",
+     "position": [
+      0.13,
+      0.0,
+      0.077
+     ],
+     "colour": "flame",
+     "range": 1.0,
+     "intensity": 1.0,
+     "flicker": true,
+     "when": "on",
+     "shape": "point"
+    },
+    "Switch_ValveRight": {
+     "kind": "switch",
+     "position": [
+      0.13,
+      -0.182,
+      0.055
+     ],
+     "controls": [
+      "FlameRight"
+     ],
+     "action": "toggle",
+     "by": [
+      "human",
+      "alien"
+     ]
+    }
+   }
+  },
+  "CP_TackleBox_01": {
+   "parts": {
+    "Tray": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.052,
+      0.098
+     ],
+     "limit": 0.06,
+     "rest": 0.06,
+     "under": [
+      "Lid"
+     ]
+    },
+    "Lid": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.12,
+      0.14
+     ],
+     "limit": -105,
+     "rest": -105
+    }
+   },
+   "slots": {}
+  },
+  "CP_TentCabin_01": {
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.46,
+      -1.3556,
+      0.0
+     ],
+     "limit": -105,
+     "rest": 0.0
+    },
+    "ZipPull": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.452,
+      -1.3636,
+      0.12
+     ],
+     "limit": 1.65,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "CP_TentDome_01": {
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": [
+      0.16254734,
+      0.32509467,
+      0.93160713
+     ],
+     "pivot": [
+      -0.585,
+      -1.1982,
+      0.0
+     ],
+     "limit": -120,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "CP_TentDome_02": {
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": [
+      0.16254734,
+      0.32509467,
+      0.93160713
+     ],
+     "pivot": [
+      -0.585,
+      -0.7982,
+      0.0
+     ],
+     "limit": -54,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "CP_TentRidge_01": {
+   "parts": {
+    "DoorLeft": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.3,
+      -1.0556,
+      0.0
+     ],
+     "limit": -105,
+     "rest": 0.0
+    },
+    "DoorRight": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.3,
+      -1.0556,
+      0.0
+     ],
+     "limit": 105,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "CP_TentSolo_01": {
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.27,
+      -1.1056,
+      0.0
+     ],
+     "limit": -105,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "CP_TentTorn_01": {
+   "parts": {
+    "DoorRight": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.3,
+      -1.0556,
+      0.0
+     ],
+     "limit": 105,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "CP_TentWall_01": {
+   "parts": {
+    "DoorLeft": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.4,
+      -1.2056,
+      0.0
+     ],
+     "limit": -105,
+     "rest": 0.0
+    },
+    "DoorRight": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.4,
+      -1.2056,
+      0.0
+     ],
+     "limit": 105,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
   "FD_EggCarton_01": {
    "parts": {
     "Lid": {

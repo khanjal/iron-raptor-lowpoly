@@ -49,20 +49,28 @@ def load(model):
     return parts, body, spec
 
 
+def direction(axis):
+    """A part's axis as a unit vector: "x", "y", "z" or three numbers for a slanted hinge line."""
+    if isinstance(axis, str):
+        return tuple(float(n == "xyz".index(axis)) for n in range(3))
+    long = math.hypot(*axis)
+    return tuple(v / long for v in axis)
+
+
 def posed(tris, entry, fraction):
     """The part's triangles at `fraction` of its travel; they were exported `rest` of the way along."""
     amount = entry["limit"] * fraction - entry.get("rest", 0.0)
-    axis = "xyz".index(entry["axis"])
+    along = direction(entry["axis"])
     if entry["kind"] == "slide":
-        return [tuple(tuple(c + (amount if n == axis else 0.0) for n, c in enumerate(p)) for p in t) for t in tris]
-    i, j = (axis + 1) % 3, (axis + 2) % 3
+        return [tuple(tuple(c + amount * a for c, a in zip(p, along)) for p in t) for t in tris]
     c, s, pivot = math.cos(math.radians(amount)), math.sin(math.radians(amount)), entry["pivot"]
+    x, y, z = along
 
     def turn(p):
-        a, b = p[i] - pivot[i], p[j] - pivot[j]
-        q = list(p)
-        q[i], q[j] = pivot[i] + a * c - b * s, pivot[j] + a * s + b * c
-        return tuple(q)
+        v = [p[n] - pivot[n] for n in range(3)]
+        across = (y * v[2] - z * v[1], z * v[0] - x * v[2], x * v[1] - y * v[0])
+        on = (x * v[0] + y * v[1] + z * v[2]) * (1 - c)
+        return tuple(pivot[n] + v[n] * c + across[n] * s + along[n] * on for n in range(3))
 
     return [tuple(turn(p) for p in t) for t in tris]
 
