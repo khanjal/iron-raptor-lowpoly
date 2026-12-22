@@ -1,6 +1,7 @@
 """Which limbs of an alien pass through one another: every pair of parts of different limbs, at every key of a clip and half way to the next."""
 import json
 import math
+import os
 import unittest
 from itertools import combinations
 from pathlib import Path
@@ -11,6 +12,9 @@ from tests import glbrig
 TRUNK = {"Root", "Body", "Hips", "Spine", "Torso", "Neck", "Neck2", "Haunch", "Mid", "Rear", "Core", "Heart", "Skirt"}
 LEGS = ("Thigh_", "Shin_", "Foot_")
 SITE = Path(__file__).resolve().parents[1] / "site"
+# keys from one look to the next: half a key, every key and half way to the next; on GitHub's runner (CI is set), which has five minutes for all the
+# tests, every sixth key. The full check is the one run here before a push.
+STEP = 6.0 if os.environ.get("CI") else 0.5
 # the races, dealt out over the test files so that they run side by side in about the same time
 GROUPS = {"walkers": ("Insectoid", "Crawler"), "energy": ("EnergyBeing",), "watchers": ("Watcher",), "others": ("SyntheticBiologic", "SignalIntelligence", "PhaseEntity")}
 
@@ -103,7 +107,7 @@ def pairs(model):
     return [(i, j) for i, j in out if not rest.touch(i, j, seen)]
 
 
-def crossings(model, clip, held, step=0.5):
+def crossings(model, clip, held, step=STEP):
     """{(bone of one, bone of the other): the first key where they pass through each other} over a clip."""
     box = [corners(p) for p in model.parts]
     found, seen = {}, {}

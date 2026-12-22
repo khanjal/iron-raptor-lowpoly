@@ -3,11 +3,13 @@ planted feet moving back at one speed, every
 way of moving really moving (and the fast one unlike the slow one), and the Signal Intelligences' rings clear of each other."""
 import json
 import math
+import os
 import unittest
 from itertools import combinations
 from pathlib import Path
 
 from tests import glbrig
+from tests.alienlimbs import STEP
 from tests.glbflicker import flicker
 from tests.test_clean_mesh import shape
 from tests.test_flush_marks import triangles
@@ -22,7 +24,7 @@ CLEARS = 0.03                    # metres a swinging foot gets off the floor
 HOVERS = 0.05                    # metres a floating model keeps between itself and the floor
 FLAT = 1e-10                     # m2: a triangle with no area to speak of
 SAMPLES = 3                      # poses of each clip looked at for parts coming apart
-KEY_STEP = 4                     # every how many keys of a clip the rings are looked at (the files have 60 a second)
+KEY_STEP = 12 if os.environ.get("CI") else 4 # every how many keys of a clip the rings are looked at (the files have 60 a second)
 CELLS = 32                       # the grid a silhouette is drawn on
 STRIDE = 0.08                    # a walking foot travels at least this share of the body's largest measure
 FASTER = 1.25                    # a running foot travels at least this many times as far as a walking one
@@ -73,8 +75,8 @@ def covered(tri):
 
 
 def moments(model, clip):
-    """Every key of a clip and half way to the next."""
-    return [k / 2 for k in range(2 * model.keys(clip) - 1)]
+    """Every key of a clip and half way to the next (coarser on GitHub: alienlimbs.STEP)."""
+    return [n * STEP for n in range(int((model.keys(clip) - 1) / STEP) + 1)]
 
 
 def planted_steps(model, feet, clip):

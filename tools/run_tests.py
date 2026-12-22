@@ -16,7 +16,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # The longest ones start first, so that none of them is left running alone at the end.
-SLOW = ("test_tails_and_hooves", "test_food_glb", "test_vehicle_seams", "test_paw_slide", "test_check_site")
+SLOW = ("test_limbs_others", "test_limbs_watchers", "test_limbs_walkers", "test_aliens", "test_tails_and_hooves", "test_food_glb", "test_vehicle_seams", "test_paw_slide", "test_check_site")
 
 
 def modules(folder):
