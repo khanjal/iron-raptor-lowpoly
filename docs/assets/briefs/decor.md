@@ -7,10 +7,10 @@ Every decor model was redrawn from scratch. The aim for each is that it reads on
 - Flames and lamp light are warm (`glow_amber`, `food_orange`), never cyan.
 - Glass with something behind it is see-through (`clear_*`): the vase, the lantern chimney, the jukebox front. Screens, mirrors and glass over a picture stay solid. One outward face per pane.
 - Paper and wall pieces have thickness; printing is large shapes, each a single face at least 0.6 mm in front of what it covers.
-- No decor model has moving parts.
+- Four open: the first aid kit and suitcase doors, the lunchbox lid and the two picnic basket flaps. Each is hollow with an `Inside` slot and turns on a hinge line with knuckles on it (`art/scripts/decor_hinge.py`).
 
 ## Code
-Shared shapes and colour names are in `art/scripts/decor_shapes.py`; the builders in `decor_lamps.py`, `decor_electronics.py`, `decor_wall.py`, `decor_things.py`, `decor_clutter.py`, with a few in `household.py`, `office.py` and `home_styles.py` (themed entries).
+Shared shapes and colour names are in `art/scripts/decor_shapes.py`; the builders in `decor_lamps.py`, `decor_electronics.py`, `decor_wall.py`, `decor_things.py`, `decor_clutter.py`, `decor_hinge.py`, with a few in `household.py`, `office.py` and `home_styles.py` (themed entries).
 
 ## Models
 Sizes are width x height x depth in centimetres, from `site/manifest.json`; the parts column is what each is built from.
