@@ -118,9 +118,9 @@ outline.
 
 | id | parts | size (m) | triangles near / far |
 |---|---|---|---|
-| Bush_01, BushFar_01 | form, leaves | about 1.7 x 1.8, 1.65 high | 800 / 80 |
-| Bush_02, BushFar_02 | form leaning the other way, leaves | about 1.7 x 1.65, 1.55 high | 800 / 80 |
-| Bush_03, BushFar_03 | form, leaves, twelve small lilac spikes in twos and threes | about 1.7 x 1.7, 1.7 high | 800 / 80 |
+| Bush_01, BushFar_01 | bulging form, leaves, three shoots | about 1.5 x 1.5; 1.25 high, shoots to 1.45 | 800 / 80 |
+| Bush_02, BushFar_02 | bulging form, leaves, four shoots | about 1.4 x 1.4; 1.35 high, shoots to 1.6 | 800 / 80 |
+| Bush_03, BushFar_03 | bulging form, leaves, three shoots, 29 blossoms in groups of three and four | about 1.5 x 1.5; 1.5 high, shoots to 1.7 | 800 / 80 |
 | Hedge_01, HedgeFar_01 | four columns, flat top, ends cut square to repeat | 2.0 long, 1.25 high | 900 / 100 |
 | Hedge_02, HedgeFar_02 | the same, taller | 2.0 long, 2.0 high | 900 / 100 |
 

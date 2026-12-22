@@ -87292,9 +87292,9 @@
    "interactive": false,
    "triangles": 62,
    "size": [
-    1.666,
-    1.51,
-    1.731
+    1.484,
+    1.251,
+    1.474
    ],
    "glb": "models/NT_BushFar_01.glb",
    "thumb": "thumbs/NT_BushFar_01.png",
@@ -87309,6 +87309,11 @@
    ],
    "paintable": [
     {
+     "part": "Dark leaves",
+     "swatch": 52,
+     "hex": "#2F5A3A"
+    },
+    {
      "part": "Leaves",
      "swatch": 78,
      "hex": "#3F7A3A"
@@ -87322,21 +87327,23 @@
    "paints": [
     {
      "name": "Green",
-     "hex": "#3F7A3A",
+     "hex": "#2F5A3A",
      "swap": {}
     },
     {
      "name": "Autumn",
-     "hex": "#9A5A3A",
+     "hex": "#6B3A28",
      "swap": {
+      "52": "#6B3A28",
       "78": "#9A5A3A",
       "48": "#D9A441"
      }
     },
     {
      "name": "Dry",
-     "hex": "#C49A5E",
+     "hex": "#B79A6A",
      "swap": {
+      "52": "#B79A6A",
       "78": "#C49A5E",
       "48": "#D9B957"
      }
@@ -87370,9 +87377,9 @@
    "interactive": false,
    "triangles": 62,
    "size": [
-    1.7,
-    1.45,
-    1.628
+    1.397,
+    1.388,
+    1.353
    ],
    "glb": "models/NT_BushFar_02.glb",
    "thumb": "thumbs/NT_BushFar_02.png",
@@ -87387,6 +87394,11 @@
    ],
    "paintable": [
     {
+     "part": "Dark leaves",
+     "swatch": 52,
+     "hex": "#2F5A3A"
+    },
+    {
      "part": "Leaves",
      "swatch": 78,
      "hex": "#3F7A3A"
@@ -87400,21 +87412,23 @@
    "paints": [
     {
      "name": "Green",
-     "hex": "#3F7A3A",
+     "hex": "#2F5A3A",
      "swap": {}
     },
     {
      "name": "Autumn",
-     "hex": "#9A5A3A",
+     "hex": "#6B3A28",
      "swap": {
+      "52": "#6B3A28",
       "78": "#9A5A3A",
       "48": "#D9A441"
      }
     },
     {
      "name": "Dry",
-     "hex": "#C49A5E",
+     "hex": "#B79A6A",
      "swap": {
+      "52": "#B79A6A",
       "78": "#C49A5E",
       "48": "#D9B957"
      }
@@ -87450,9 +87464,9 @@
    "interactive": false,
    "triangles": 62,
    "size": [
-    1.623,
-    1.64,
-    1.571
+    1.376,
+    1.475,
+    1.369
    ],
    "glb": "models/NT_BushFar_03.glb",
    "thumb": "thumbs/NT_BushFar_03.png",
@@ -87467,11 +87481,6 @@
    ],
    "paintable": [
     {
-     "part": "Dark leaves",
-     "swatch": 52,
-     "hex": "#2F5A3A"
-    },
-    {
      "part": "Leaves",
      "swatch": 78,
      "hex": "#3F7A3A"
@@ -87485,30 +87494,28 @@
    "paints": [
     {
      "name": "Green",
-     "hex": "#2F5A3A",
+     "hex": "#3F7A3A",
      "swap": {}
     },
     {
      "name": "Autumn",
-     "hex": "#6B3A28",
+     "hex": "#9A5A3A",
      "swap": {
-      "52": "#6B3A28",
       "78": "#9A5A3A",
       "81": "#7A5A44"
      }
     },
     {
      "name": "Dry",
-     "hex": "#B79A6A",
+     "hex": "#C49A5E",
      "swap": {
-      "52": "#B79A6A",
       "78": "#C49A5E",
       "81": "#7A7064"
      }
     },
     {
      "name": "White blossom",
-     "hex": "#2F5A3A",
+     "hex": "#3F7A3A",
      "swap": {
       "81": "#F2EBDD"
      }
@@ -87537,11 +87544,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 755,
+   "triangles": 713,
    "size": [
-    1.67,
-    1.66,
-    1.794
+    1.513,
+    1.433,
+    1.503
    ],
    "glb": "models/NT_Bush_01.glb",
    "thumb": "thumbs/NT_Bush_01.png",
@@ -87627,11 +87634,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 754,
+   "triangles": 742,
    "size": [
-    1.721,
-    1.562,
-    1.65
+    1.418,
+    1.593,
+    1.428
    ],
    "glb": "models/NT_Bush_02.glb",
    "thumb": "thumbs/NT_Bush_02.png",
@@ -87719,11 +87726,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 798,
+   "triangles": 735,
    "size": [
-    1.697,
-    1.708,
-    1.696
+    1.531,
+    1.724,
+    1.495
    ],
    "glb": "models/NT_Bush_03.glb",
    "thumb": "thumbs/NT_Bush_03.png",
@@ -88085,11 +88092,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 877,
+   "triangles": 867,
    "size": [
     2.0,
     2.0,
-    1.13
+    1.058
    ],
    "glb": "models/NT_Hedge_02.glb",
    "thumb": "thumbs/NT_Hedge_02.png",

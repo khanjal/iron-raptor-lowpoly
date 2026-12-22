@@ -233,8 +233,8 @@ _PAINTS_BUSHES = {
     **{f"NT_Bush_0{n}": _foliage(_DARK, _MID, _LIGHT, _NEW) for n in (1, 2)},
     "NT_Bush_03": _foliage(_DARK, _MID, _LIGHT, flowers=_LILAC),
     **{f"NT_HedgeFar_0{n}": _foliage(_DARK, _MID) for n in (1, 2)},
-    **{f"NT_BushFar_0{n}": _foliage(_MID, _LIGHT) for n in (1, 2)},
-    "NT_BushFar_03": _foliage(_DARK, _MID, flowers=_LILAC[:1]),
+    **{f"NT_BushFar_0{n}": _foliage(_DARK, _MID, _LIGHT) for n in (1, 2)},
+    "NT_BushFar_03": _foliage(_MID, flowers=_LILAC[:1]),
 }
 
 PAINTS_FARM = {

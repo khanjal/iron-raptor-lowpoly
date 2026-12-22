@@ -7,7 +7,7 @@ wider a third of the way up; a 2 m piece of hedge is soft lobes of leaf tufts on
 
 import sys
 from dataclasses import dataclass, replace
-from math import cos, pi, sin
+from math import atan2, cos, pi, sin
 from pathlib import Path
 from random import Random
 
@@ -18,25 +18,25 @@ from fresh_lib import Prop
 
 GREENS = ("pine", "plant_green", "corn_green", "corn_leaf")
 BLOSSOM = ("alien_violet", "fabric_pink")
-SIDES = 10
+SIDES = 12
 # a bush's dark form, ring by ring up it: (share of the height, share of the radius); the top is one point
-PROFILE = ((0.0, 0.80), (0.16, 0.93), (0.34, 1.0), (0.62, 0.94), (0.84, 0.72))
-FAR_PROFILE = ((0.0, 0.82), (0.34, 1.0), (0.62, 0.94), (0.84, 0.72))
+PROFILE = ((0.0, 0.78), (0.16, 0.93), (0.36, 1.0), (0.68, 0.96), (0.93, 0.81))
+FAR_PROFILE = ((0.0, 0.8), (0.36, 1.0), (0.68, 0.96), (0.93, 0.81))
 PROUD = 0.07                    # m: how far outside the form the tufts sit
-BUDS = (3, 2, 3, 2, 2)          # flowers in each group
+BUDS = (4, 4, 3, 4, 3, 4, 4, 3)     # blossoms in each group
 
 PIECES, piece = lib.registry()
 
 
 @dataclass(frozen=True)
 class Shrub:
-    radius: float               # of the dark form, at its widest
-    high: float                 # of the dark form
-    lean: tuple                 # where its top point stands, (x, y): off the middle, so that the top is uneven
+    radius: float               # of the dark form, at its widest, before its bulges
+    humps: tuple                # (degrees round it, height of the form there): the bulges and the dips between them, in order
     tufts: int
     seed: int
     far: tuple                  # the distant outline: (radius added, height added, the share of the height that is dark,
-    flowers: bool = False       #                       (n, k): every face k of n is dark or, on a flowering one, blossom)
+    shoots: tuple = ()          #   (n, k): every face k of n is light or, on a flowering one, blossom)
+    flowers: bool = False       # shoots: (x, y, height of the tip), twigs standing above the rest
 
 
 @dataclass(frozen=True)
@@ -54,33 +54,49 @@ def column(x, z, rx, rz):
 
 LEAVES = leaf.Foliage(length=0.26, width=0.19, leaves=3, tones=GREENS)
 SHRUBS = {
-    "Bush_01": Shrub(0.69, 1.36, (0.12, -0.05), 200, 5, (0.09, 0.15, 0.0, (4, 2))),
-    "Bush_02": Shrub(0.69, 1.30, (-0.22, 0.10), 200, 18, (0.09, 0.15, 0.0, (4, 0))),
-    "Bush_03": Shrub(0.68, 1.44, (0.08, 0.12), 182, 6, (0.06, 0.2, 0.4, (17, 0)), flowers=True),
+    "Bush_01": Shrub(0.57, ((10, 1.17), (70, 1.035), (125, 1.11), (185, 1.065), (240, 1.19), (310, 1.035)), 165, 5,
+                     (0.13, 0.15, 0.8, (3, 1)), ((0.44, 0.08, 1.30), (-0.22, -0.38, 1.33), (-0.36, 0.26, 1.24))),
+    "Bush_02": Shrub(0.55, ((0, 1.09), (55, 1.31), (115, 1.09), (175, 1.23), (250, 1.125), (315, 1.18)), 170, 18,
+                     (0.13, 0.2, 0.8, (3, 1)), ((0.24, 0.38, 1.49), (-0.46, 0.02, 1.42), (0.38, -0.24, 1.34), (-0.1, -0.32, 1.33))),
+    "Bush_03": Shrub(0.56, ((20, 1.22), (80, 1.16), (145, 1.40), (210, 1.18), (275, 1.33), (330, 1.14)), 136, 6,
+                     (0.1, 0.2, 0.0, (17, 0)), ((-0.38, 0.28, 1.62), (0.04, -0.42, 1.55), (0.4, 0.18, 1.45)), flowers=True),
 }
 HEDGES = {
     "Hedge_01": Hedge(tuple(column(x, .62, .37, .62) for x in (-.78, -.27, .27, .78)),
                       leaf.Foliage(count=90, length=.31, width=.21, tones=GREENS, stem_count=4, top=1.25, half=1.0),
                       (1.0, 1.12), 9, (1.22, 1.08, 0.0, (5, 0))),
     "Hedge_02": Hedge(tuple(column(x, 1.0, .39, 1.0) for x in (-.76, -.26, .26, .76)),
-                      leaf.Foliage(count=98, length=.40, width=.27, tones=GREENS, stem_count=4, top=2.0, half=1.0, core_sides=4),
-                      (1.0, 1.78), 11, (1.42, 1.14, 0.4, (4, 0))),
+                      leaf.Foliage(count=86, length=.40, width=.27, tones=GREENS, stem_count=4, top=2.0, half=1.0, core_sides=4),
+                      (1.0, 1.95), 11, (1.42, 1.14, 0.4, (4, 0))),
 }
 
 
+def hump(humps, degrees):
+    """The height of the form in the direction `degrees`, smoothly from one hump to the next."""
+    for k, (at, high) in enumerate(humps):
+        after, next_high = humps[(k + 1) % len(humps)]
+        span, into = (after - at) % 360, (degrees - at) % 360
+        if into < span:
+            return high + (next_high - high) * (1 - cos(pi * into / span)) / 2
+    return humps[0][1]
+
+
 def form(shrub, profile, sides, rng, wider=0.0, taller=0.0):
-    """The rings and the top point of a bush's uneven form. No ring is narrower than the profile says, so it hides what it should."""
+    """The rings and the top point of a bush's uneven form: it bulges where it is high and draws in between."""
     turn = rng.uniform(0, 2 * pi)
-    bumps = [1.0 + 0.07 * (1 + cos(4 * pi * k / sides + turn)) * 0.5 + rng.uniform(0.0, 0.07) for k in range(sides)]
+    tops = [hump(shrub.humps, 360 * k / sides) for k in range(sides)]
+    low, high = min(h for _, h in shrub.humps), max(h for _, h in shrub.humps)
+    bumps = [0.9 + 0.24 * (top - low) / (high - low) + rng.uniform(0.0, 0.04) + 0.02 * (1 + cos(4 * pi * k / sides + turn))
+             for k, top in enumerate(tops)]
     rings = []
     for j, (up, share) in enumerate(profile):
         ring = []
         for k in range(sides):
             r = (shrub.radius + wider) * share * (bumps[k] if j else 1.0 + (bumps[k] - 1.0) * 0.4)
-            z = up * (shrub.high + taller) + (rng.uniform(-0.05, 0.09) if up > 0.8 else 0.0)
+            z = up * (tops[k] + taller)
             ring.append((r * cos(2 * pi * k / sides), r * sin(2 * pi * k / sides), z))
         rings.append(ring)
-    return rings, (shrub.lean[0], shrub.lean[1], shrub.high + taller)
+    return rings, (0.0, 0.0, sum(tops) / sides + taller)
 
 
 def between(a, b, share):
@@ -114,23 +130,9 @@ def surface_spots(rings, apex, count, rng):
         point = on_form(rings, apex, band, share / areas[band], (n * leaf.GOLDEN / (2 * pi) + rng.uniform(-0.03, 0.03)) % 1.0)
         rise = 0.1 if band < len(rings) - 2 else 0.5 + 0.4 * (band == len(rings) - 1)
         way = leaf.unit((*leaf.unit((point[0], point[1], 0.0))[:2], rise if band else -0.1))
-        proud = PROUD + (rng.uniform(0.0, 0.1) if band == len(rings) - 1 else 0.0)
+        proud = PROUD + (rng.uniform(0.0, 0.05) if band == len(rings) - 1 else 0.0)
         out.append((leaf.plus(point, way, proud), way))
     return out
-
-
-def bud(at, up, size, colours):
-    """A small closed flower spike of eight triangles from `at` along `up`."""
-    first = leaf.unit(leaf.cross(up, (0.0, 1.0, 0.01)))
-    second = leaf.cross(up, first)
-    middle = leaf.plus(at, up, size * 0.4)
-    ring = [leaf.plus(middle, way, sign * size * 0.24) for way, sign in ((first, 1), (second, 1), (first, -1), (second, -1))]
-    tip = leaf.plus(at, up, size)
-    faces = []
-    for k in range(4):
-        a, b = ring[k], ring[(k + 1) % 4]
-        faces += [(colours[k % 2], [a, b, tip]), (colours[1 - k % 2], [b, a, at])]
-    return faces
 
 
 def sprig(spot, style, high, rng):
@@ -157,21 +159,51 @@ def sprig(spot, style, high, rng):
     return faces
 
 
+def blossom(at, size, colour, shade, rng):
+    """A small closed blossom of four triangles."""
+    turn = rng.uniform(0, 2 * pi)
+    ring = [leaf.plus(at, (cos(turn + 2 * pi * k / 3), sin(turn + 2 * pi * k / 3), -0.35), size * 0.62) for k in range(3)]
+    top = leaf.plus(at, (0.0, 0.0, 1.0), size * 0.55)
+    faces = [(colour, [ring[0], ring[2], ring[1]])]
+    return faces + [(shade if k == 0 else colour, [ring[k], ring[(k + 1) % 3], top]) for k in range(3)]
+
+
 def flower_groups(spots, high, rng):
-    """Buds in twos and threes, lying among the leaves of the upper half."""
-    upper = [spot for spot in spots if spot[0][2] > high * 0.5]
+    """Blossoms in groups of three to five, all round the upper two thirds, standing just clear of the leaves."""
+    upper = [spot for spot in spots if high * 0.4 < spot[0][2] < high * 0.85]
     rng.shuffle(upper)
     chosen = []
-    for spot in upper:
-        if len(chosen) < len(BUDS) and all(leaf.length_of(leaf.plus(spot[0], other[0], -1.0)) > 0.42 for other in chosen):
-            chosen.append(spot)
+    for k in range(len(BUDS)):              # one group to each part of the way round
+        for at, out in upper:
+            angle = (atan2(at[1], at[0]) + pi / len(BUDS)) % (2 * pi)
+            if int(angle / (2 * pi) * len(BUDS)) == k and all(leaf.length_of(leaf.plus(at, o, -1.0)) > 0.3 for o, _ in chosen):
+                chosen.append((at, out))
+                break
     faces = []
     for (at, out), number in zip(chosen, BUDS):
         side = leaf.unit(leaf.cross(out, (0.0, 0.0, 1.0)))
+        up = leaf.cross(side, out)
         for k in range(number):
-            start = leaf.plus(leaf.plus(at, side, (k - (number - 1) / 2) * 0.08), (0.0, 0.0, 0.05 * (k % 2)), 1.0)
-            up = leaf.unit(leaf.plus(out, (0.0, 0.0, rng.uniform(0.6, 1.1))))
-            faces += bud(leaf.plus(start, out, -0.01), up, rng.uniform(0.13, 0.16), BLOSSOM)
+            angle = 2 * pi * k / number + rng.uniform(-0.3, 0.3)
+            spread = 0.075 if k else 0.02
+            place = leaf.plus(leaf.plus(leaf.plus(at, side, spread * cos(angle)), up, spread * sin(angle)), out, 0.11 + 0.006 * k)
+            faces += blossom(place, rng.uniform(0.085, 0.1), BLOSSOM[1] if k % 3 else BLOSSOM[0], BLOSSOM[0], rng)
+    return faces
+
+
+def shoot(tip, rng):
+    """A twig standing out of the top of a bush, with leaves in turn up it."""
+    foot = (tip[0] * 0.7, tip[1] * 0.7, tip[2] - 0.5)
+    faces = leaf.loft([leaf.around(foot, 0.014, 0.014, foot[2], 3), leaf.around(tip, 0.006, 0.006, tip[2] - 0.05, 3)], GREENS[0])
+    turn = rng.uniform(0, 2 * pi)
+    for k in range(9):
+        share = 0.46 + 0.06 * k
+        start = between(foot, (tip[0], tip[1], tip[2] - 0.08), share)
+        way = leaf.unit((cos(turn + 2.4 * k), sin(turn + 2.4 * k), 0.75 if k < 8 else 3.0))
+        side = leaf.unit(leaf.cross(way, (0.0, 0.0, 1.0)))
+        stalk = leaf.plus(start, way, 0.03)
+        points = [leaf.plus(start, way, 0.22), leaf.plus(stalk, side, 0.09), leaf.plus(stalk, side, -0.09)]
+        faces.append((GREENS[1 + (k > 3) + (k % 2)], points))
     return faces
 
 
@@ -185,6 +217,11 @@ def shrub(name, plant):
     high = max(spot[0][2] for spot in spots)
     for spot in spots:
         leaf.add(p, sprig(spot, style, high, rng))
+    for tip in plant.shoots:
+        twig = shoot(tip, rng)
+        if plant.flowers:               # no fourth green on the flowering one
+            twig = [(GREENS[min(GREENS.index(c), 2)], points) for c, points in twig]
+        leaf.add(p, twig)
     if plant.flowers:
         leaf.add(p, flower_groups(spots, high, Random(plant.seed + 1)))
     leaf.double_sided(p)
@@ -209,11 +246,22 @@ def skirt(p, plant, rng):
             leaf.add(p, sprig((at, (0.0, side, 0.0)), style, plant.style.top, rng))
 
 
+def fringe(p, plant, rng):
+    """Leaves closing the slits under the top fringe of a tall hedge."""
+    style = replace(plant.style, leaves=3)
+    for side in (-1.0, 1.0):
+        for k in range(8):
+            at = (-0.875 + 0.25 * k + rng.uniform(-0.04, 0.04), side * (0.18 + 0.03 * (k % 2)), rng.uniform(1.74, 1.88))
+            leaf.add(p, sprig((at, (0.0, side, 0.0)), style, plant.style.top * 0.82, rng))
+
+
 def hedge(name, plant):
     p = Prop(f"NT_{name}")
     leaf.heap(p, plant.lobes, Random(plant.seed), plant.style)
     leaf.add(p, sheet(*plant.heart, limit=plant.style.half))
     skirt(p, plant, Random(plant.seed + 1))
+    if plant.style.top > 1.5:
+        fringe(p, plant, Random(plant.seed + 2))
     return p
 
 
@@ -222,7 +270,7 @@ def outline(name, plant):
     if name in SHRUBS:
         wider, taller, dark, step = plant.far
         rings, apex = form(plant, FAR_PROFILE, 8, Random(plant.seed), wider, taller)
-        shell, high = leaf.loft(rings, GREENS[0], apex=apex), plant.high + taller
+        shell, high = leaf.loft(rings, GREENS[0], apex=apex), apex[2]
     else:
         wide, tall, dark, step = plant.far
         lobes = tuple((x, y, z, rx * wide, ry * wide, rz * tall) for x, y, z, rx, ry, rz in plant.lobes)

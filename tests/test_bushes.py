@@ -19,6 +19,9 @@ ENDS = (((1, 0, 0), (0, 0, -1)), ((-1, 0, 0), (0, 0, 1)))
 CLOSE, TINT, OVERLAP = 0.05, 0.07, 0.85       # outline and area cast the shadow; a flat outline's colour is looser
 
 
+CORNERS = tuple(((x * 0.7071, 0, z * 0.7071), (z * 0.7071, 0, -x * 0.7071)) for x in (-1, 1) for z in (-1, 1))
+
+
 def far_of(name):
     kind, number = name.split("_")
     return f"NT_{kind}Far_{number}"
@@ -81,7 +84,7 @@ class Bushes(unittest.TestCase):
     def test_no_gap_to_look_through(self):
         for name in NAMES:
             with self.subTest(name):
-                self.assertEqual(gaps(triangles(f"NT_{name}"), FRONT_AND_BACK + (() if name in HEDGES else ENDS)), [])
+                self.assertEqual(gaps(triangles(f"NT_{name}"), FRONT_AND_BACK + (() if name in HEDGES else ENDS + CORNERS)), [])
 
     def test_a_grass_clump_leaves_gaps(self):
         self.assertTrue(gaps(triangles("NT_CarrotRow_01"), FRONT_AND_BACK))
@@ -93,6 +96,22 @@ class Bushes(unittest.TestCase):
                 self.assertAlmostEqual(max(p[1] for p in points), high, delta=0.02)
                 self.assertAlmostEqual(min(p[0] for p in points), -1.0, delta=1e-4)
                 self.assertAlmostEqual(max(p[0] for p in points), 1.0, delta=1e-4)
+
+    def test_no_sky_under_the_top_of_the_tall_hedge(self):
+        tris = triangles("NT_Hedge_02")
+        slits = [(x, y) for x in ((i - 39) / 40 for i in range(79)) for y in (1.6 + j * 0.02 for j in range(16))
+                 if not any(0 < (hit((x, y, 5.0), (0.0, 0.0, -1.0), tri) or -1) for tri in tris)]
+        self.assertEqual(slits, [])
+
+    def test_bushes_differ_in_height_and_the_flowering_one_is_in_flower(self):
+        highs = [max(p[1] for tri in triangles(f"NT_{name}") for p in tri) for name in BUSHES]
+        for high, wanted in zip(highs, (1.38, 1.52, 1.66)):
+            self.assertAlmostEqual(high, wanted, delta=0.08)
+        for name in BUSHES:
+            xs = [p[0] for tri in triangles(f"NT_{name}") for p in tri]
+            self.assertTrue(1.2 <= max(xs) - min(xs) <= 1.6, (name, max(xs) - min(xs)))
+        parts = solids(welded(triangles("NT_Bush_03")))
+        self.assertTrue(25 <= sum(len(part) == 4 and closed(part) for part in parts) <= 30)
 
     def test_distant_versions_pass_for_the_near_ones(self):
         for name in NAMES:
