@@ -436,7 +436,7 @@ CAST = {
 
 
 def key_clip(rig, name, pose, frames):
-    """Key one of the shared clips on this rig (as tools/build_site_assets.py does)."""
+    """Key one of the shared clips on this rig."""
     bpy.context.view_layer.objects.active = rig
     bpy.ops.object.mode_set(mode="POSE")
     gp_clips.reset(rig)

@@ -2,7 +2,7 @@
 
 from kit_body import ARM, LEG, NECK, TORSO
 from kit_pieces import LAYERS, OUTER_EASE, SHIRT_EASE, SPINE, TOP_EASE, UNDER_EASE, Piece, armholes, piece, square, steps, torso_tube
-from kit_wardrobe_bottoms import skirt_rows, tube, worn_over
+from kit_wardrobe_bottoms import skirt_rows, skirt_weights, tube, worn_over
 
 
 def gap(z):
@@ -33,6 +33,15 @@ def edges(f, rows, inside, paints):
         turned(f, rows[row], inside[row], AROUND, paint)
         f.s.aim(start, (0, 0, way))
 
+LAP = .995                 # below this height a coat rides on the thighs
+
+
+def ride(f, first):
+    """The tails of a coat, below the hips, ride on the thighs like a skirt, so that sitting and running do not bring a leg through them."""
+    for i in range(first, len(f.s.verts)):
+        if f.s.verts[i].z < LAP:
+            f.s.weights[i] = skirt_weights(f.s.verts[i])
+
 
 def coat(f, colour, look):
     """An open coat: look is (hem, sleeve end or 0 for none, the hem band's swatch or None, the edges' swatch or None). One shell a constant distance
@@ -40,7 +49,7 @@ def coat(f, colour, look):
     hem, end, band_colour, facing = look
     zs = steps([1.07, 1.20, 1.33, 1.43, 1.505], hem, 1.525)
     out = OUTER_EASE + (.008 if worn_over(f) else 0.0)      # a loose top underneath wants more room
-    start = len(f.s.faces)
+    start, first = len(f.s.faces), len(f.s.verts)
     body = torso_tube(f, zs, out, lambda z: band_colour if band_colour and z < 1.07 else colour, gap)
     hit = f.s.surface(start)
     heights, rows, group = body
@@ -51,6 +60,7 @@ def coat(f, colour, look):
         f.sleeves(body, end, lambda x: out - .006 if x < .3 else out - .018, lambda x: (facing or colour) if x > end - .045 else colour)
     else:
         armholes(f, body, colour)
+    ride(f, first)
     return hit
 
 
@@ -90,7 +100,7 @@ def cardigan(colour="grey_suit", trim="grey_suit"):
 def hivis_vest(colour="hi_vis", stripe="metal_galv"):
     """A sleeveless open vest with two reflective bands, part of its own shell."""
     def draw(f, _head):
-        zs = [1.00, 1.035, 1.07, 1.20, 1.235, 1.33, 1.43, 1.505, 1.525]
+        zs = [1.03, 1.035, 1.07, 1.20, 1.235, 1.33, 1.43, 1.505, 1.525]
         body = torso_tube(f, zs, OUTER_EASE, lambda z: stripe if z < 1.035 or 1.20 < z < 1.235 else colour, gap)
         heights, rows, group = body
         inside = f.upper(heights, UNDER_EASE, colour, gap, shown=lambda _a, _b: False)[1]       # down to the skin: no slot between vest and shirt
@@ -118,7 +128,8 @@ def robe(colour="linen", sash="straw"):
         f.sleeves(body, end, lambda x: .012 + .055 * max(0.0, x - wrist) / (end - wrist), lambda x: sash if x > end - .04 else colour)
         collar = [f.torso_skin(z, ease) for z, ease in ((1.515, TOP_EASE + .004), (1.565, SHIRT_EASE + .006), (1.590, SHIRT_EASE + .008))]
         f.s.loft(collar, colour, SPINE, caps=(False, False))
-        tube(f, skirt_rows(f, hem, (1.085, TOP_EASE - .002)), [colour, colour, colour, colour, sash], sash)
+        skirt = skirt_rows(f, hem, (1.085, TOP_EASE - .002))
+        tube(f, skirt, [colour] * (len(skirt) - 3) + [sash, sash], sash)
         f.s.inlay(start, square(-.018, .018, hem, 1.53), sash, lambda middle: middle.y < f.lean(middle.z))
         belt = [f.torso_skin(z, ease) for z, ease in ((1.050, SHIRT_EASE), (1.050, TOP_EASE + .010), (1.112, TOP_EASE + .010), (1.112, SHIRT_EASE))]
         rows = f.s.loft(belt, sash, f.torso_weights, caps=(False, False))

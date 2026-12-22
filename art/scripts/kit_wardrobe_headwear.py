@@ -6,6 +6,13 @@ from fresh_people import HEAD
 from kit_pieces import LAYERS, Piece, lip, piece, laid
 
 
+def lining(f, ring, colour):
+    """The underside of a hat's crown, facing down: without it one looks up past the hair into the hat and out through it."""
+    start = len(f.s.faces)
+    f.s.face([f.s.vert(p, HEAD) for p in ring], colour)
+    f.s.aim(start, (0, 0, -1))
+
+
 @piece
 def cap(colour="flannel", badge="straw"):
     """A feed cap: a tall front panel and a short peak tipped up, so it does not shade the eyes."""
@@ -17,6 +24,7 @@ def cap(colour="flannel", badge="straw"):
         start = len(f.s.faces)
         f.s.loft(rings, colour, HEAD, caps=(False, True))
         front = f.s.surface(start)
+        lining(f, rings[0], colour)
         lip(f, rings[0], (0, y0, chin + .228), .012, (0, 0, .018), colour, HEAD)
         peak = [(-.082, -.100, .234), (-.070, -.168, .244), (-.030, -.190, .247), (.030, -.190, .247), (.070, -.168, .244), (.082, -.100, .234), (0, -.112, .244)]
         f.s.plate([(x * w, y + y0, chin + z) for x, y, z in peak], (0, 0, -.012), colour, HEAD)
@@ -39,6 +47,7 @@ def brim_hat(colour="straw", band="wood_dark"):
 
         brim = [ring(.228, 1.01, .15), ring(.224, 1.62, .15), ring(.236, 1.62, .15), ring(.242, 1.04, .15)]
         f.s.loft(brim, colour, HEAD, caps=(False, False))
+        lining(f, ring(.230, 1.02, .15), colour)
         crown = [ring(.228, 1.03, .15), ring(.272, 1.02, .08), ring(.315, .92), ring(.345, .60)]
         f.s.loft(crown, lambda row, _s: band if row == 0 else colour, HEAD, caps=(False, True))
 
@@ -61,6 +70,7 @@ def crowned(f, head, colour, band, brim, rows):
         f.s.loft(disc, colour, HEAD, caps=(False, False))
     crown = [shaped(head, scale, z, tip if z < .26 else 0.0) for scale, z in rows]
     f.s.loft(crown, lambda row, _s: band if row == 0 else colour, HEAD, caps=(False, True))
+    lining(f, shaped(head, rows[0][0], rows[0][1] + .002, tip), colour)
 
 
 def hat(brim, rows, colour, band):

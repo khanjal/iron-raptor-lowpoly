@@ -6,7 +6,7 @@ from fresh_people import HEAD
 from kit_body import HAND
 from kit_hands import hand
 from kit_pieces import LAYERS, OUTER_EASE, SHIRT_EASE, SIDES, TOP_EASE, UNDER_EASE, Piece, laid, piece
-from kit_wardrobe_bottoms import skirt_rows, skirt_waist, skirt_wall, skirt_weights
+from kit_wardrobe_bottoms import PART, skirt_rows, skirt_waist, skirt_wall, skirt_weights
 
 
 def stroke(f, start, end, thick, colour):
@@ -99,12 +99,14 @@ def apron(colour="paint_white"):
         # the skirt's own front columns, a few millimetres out, weighted the same way and cut along the same diagonals, so it stays on the lap and
         # hangs over the knee with the skirt
         f.s.part()
-        front, back = ([[f.s.vert((x, y0 + bend - out, z), skirt_weights(Vector((x, y0 + bend, z)))) for x, bend in ((-w, .004), (0.0, 0.0), (w, .004))]
+        front, back = ([[f.s.vert((x, y0 + bend - out, z), skirt_weights(Vector((x, y0 + bend, z)))) for x, bend in ((-w, .004), (-PART, .001), (PART, .001), (w, .004))]
                         for z, w, y0 in rows] for out in (.009, .002))
         for wall in (front, back):
             skirt_wall(f.s, wall, [colour] * (len(rows) - 1), closed=False)
-        round_edge = [(0, k) for k in range(3)] + [(i, 2) for i in range(1, len(rows))] + [(len(rows) - 1, k) for k in (1, 0)] + [(i, 0) for i in
-                                                                                                             range(len(rows) - 2, 0, -1)]
+        across = range(len(front[0]))
+        down = range(1, len(rows))
+        round_edge = ([(0, k) for k in across] + [(i, across[-1]) for i in down] + [(len(rows) - 1, k) for k in reversed(across[:-1])]
+                      + [(i, 0) for i in reversed(down[:-1])])
         for (i, k), (j, m) in zip(round_edge, round_edge[1:] + round_edge[:1]):
             f.s.face((front[i][k], front[j][m], back[j][m], back[i][k]), colour)
         # a closed band round the outside of the skirt whose inside is buried in the dress, so nothing is seen between them

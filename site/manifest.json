@@ -33266,11 +33266,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2952,
+   "triangles": 3288,
    "size": [
     0.861,
     2.108,
-    0.402
+    0.418
    ],
    "glb": "models/GP_Nordic_01.glb",
    "thumb": "thumbs/GP_Nordic_01.png",
@@ -33506,7 +33506,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2906,
+   "triangles": 2914,
    "size": [
     0.681,
     1.931,
@@ -33704,7 +33704,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 3030,
+   "triangles": 3038,
    "size": [
     0.647,
     1.8,
@@ -34072,11 +34072,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2960,
+   "triangles": 3176,
    "size": [
     0.607,
     1.69,
-    0.318
+    0.332
    ],
    "glb": "models/GP_FarmerSpouse_01.glb",
    "thumb": "thumbs/GP_FarmerSpouse_01.png",
@@ -34243,11 +34243,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 3075,
+   "triangles": 3315,
    "size": [
     0.623,
     1.728,
-    0.365
+    0.372
    ],
    "glb": "models/GP_Waitress_01.glb",
    "thumb": "thumbs/GP_Waitress_01.png",
@@ -34416,7 +34416,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2760,
+   "triangles": 2768,
    "size": [
     0.671,
     1.917,
@@ -35315,7 +35315,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2841,
+   "triangles": 2849,
    "size": [
     0.72,
     2.064,

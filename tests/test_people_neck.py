@@ -10,10 +10,51 @@ import glbrig  # noqa: E402
 from peoplerig import people  # noqa: E402
 
 
+HATS = ("GP_Sheriff_01", "GP_Grandparent_01", "GP_Farmer_01", "GP_Worker_01")
+
+
+def under_the_hat(model):
+    """The places, looking up at a hat from the front round to the sides, where only the backs of faces are met, so that one sees through."""
+    head = [f for f in model.faces if model.lead[f[0]] in ("Head", "neck_01")]
+    brow = model.at("Head")[1]
+    top = max(model.points[i][1] for f in head for i in f)
+    found = []
+    for around in (-90, -60, -30, 0, 30, 60, 90):
+        for up in (25, 40, 55):
+            found += [(around, up, spot) for spot in seen_through(model.points, head, around, up, (brow + .45 * (top - brow), top), model.at("Head")[2])]
+    return found
+
+
+def seen_through(points, faces, around, up, heights, depth):
+    """Rays of one view, on a grid across the band of the hat, that meet the backs of faces and nothing else."""
+    a, e = math.radians(around), math.radians(up)
+    way = (-math.sin(a) * math.cos(e), math.sin(e), -math.cos(a) * math.cos(e))
+    screen = Screen(points, faces, way)
+    out = []
+    for column in range(-24, 25):
+        for row in range(25):
+            aim = (column * .0075 * math.cos(a), heights[0] + (heights[1] - heights[0]) * row / 24, depth - column * .0075 * math.sin(a))
+            origin = tuple(t - 2.0 * w for t, w in zip(aim, way))
+            met = [face for face in screen.near(origin) if (glbrig.hit(origin, way, [points[i] for i in face]) or 0) > 0]
+            if met and all(away([points[i] for i in face], way) for face in met):
+                out.append((column, row))
+    return out
+
+
+def away(tri, way):
+    """Whether the triangle faces along the ray, so that it is not drawn and one sees past it."""
+    return glbrig.dot(glbrig.cross(glbrig.sub(tri[1], tri[0]), glbrig.sub(tri[2], tri[0])), way) > 0
+
+
 class PeopleNeck(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.models = people()
+
+    def test_nothing_is_seen_through_between_hair_and_hat(self):
+        for name, model in self.models.items():
+            if name.split("#")[0] in HATS:
+                self.assertEqual(under_the_hat(model)[:4], [], name)
 
     def test_no_background_between_collar_neck_and_skull(self):
         for name, model in self.models.items():

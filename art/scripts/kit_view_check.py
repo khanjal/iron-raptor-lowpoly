@@ -86,6 +86,9 @@ def capped(rims, points):
     return BVHTree.FromPolygons(verts, fans) if fans else None
 
 
+MOMENTS = 8                 # how many moments of each clip are looked at
+
+
 def poses():
     """(name, fn(rig)) of every pose looked at."""
     def arms(axis, degrees):
@@ -101,7 +104,8 @@ def poses():
     for name, (axis, degrees) in ARM_POSES.items():
         yield name, arms(axis, degrees)
     for name, (run, _frames) in kit_check.CHECKED.items():
-        yield name, clip(run, .25)
+        for at in range(MOMENTS):
+            yield f"{name} {at}/{MOMENTS}", clip(run, at / MOMENTS)
 
 
 def rays(points, way):

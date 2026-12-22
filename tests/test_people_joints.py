@@ -8,7 +8,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import glbrig  # noqa: E402
-from peoplerig import ROOT, EYES, ALIENS, SKIRTED, HEAD_REST, people  # noqa: E402
+from peoplerig import surfaces, ROOT, EYES, ALIENS, SKIRTED, HEAD_REST, people  # noqa: E402
 
 
 class PeopleJoints(unittest.TestCase):
@@ -97,25 +97,6 @@ class PeopleJoints(unittest.TestCase):
         doc = glbrig.read(ROOT / "site" / "models" / "GP_Grandparent_01.glb")[0]
         glass = [p for m in doc["meshes"] for p in m["primitives"] if doc["materials"][p["material"]].get("alphaMode") == "BLEND"]
         self.assertTrue(glass, "the glasses hide the eyes")
-
-
-def surfaces(model, key):
-    """The connected surfaces of the faces, as sets of vertex numbers; key(i) says which vertices are one."""
-    root = {}
-
-    def find(a):
-        while root.setdefault(a, a) != a:
-            root[a] = root[root[a]]
-            a = root[a]
-        return a
-
-    for f in model.faces:
-        root[find(key(f[1]))] = find(key(f[0]))
-        root[find(key(f[2]))] = find(key(f[0]))
-    found = {}
-    for i in range(len(model.points)):
-        found.setdefault(find(key(i)), set()).add(i)
-    return list(found.values())
 
 
 def components(model):

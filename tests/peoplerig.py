@@ -110,6 +110,25 @@ class Skinned:
         return self.skinned(matrices)
 
 
+def surfaces(model, key):
+    """The connected surfaces of the faces, as sets of vertex numbers; key(i) says which vertices are one."""
+    root = {}
+
+    def find(a):
+        while root.setdefault(a, a) != a:
+            root[a] = root[root[a]]
+            a = root[a]
+        return a
+
+    for f in model.faces:
+        root[find(key(f[1]))] = find(key(f[0]))
+        root[find(key(f[2]))] = find(key(f[0]))
+    found = {}
+    for i in range(len(model.points)):
+        found.setdefault(find(key(i)), set()).add(i)
+    return list(found.values())
+
+
 def about(centre, yaw, pitch):
     """A turn of pitch about the sideways axis and then yaw about the upright one, both through centre."""
     a, b = math.radians(yaw), math.radians(pitch)

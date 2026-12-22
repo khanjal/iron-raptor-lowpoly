@@ -96,35 +96,12 @@ def build_static(g):
     return g["ids"]
 
 
-def key_person_clip(rig, name, pose, frames):
-    import gp_clips
-    importlib.reload(gp_clips)
-    bpy.context.view_layer.objects.active = rig
-    bpy.ops.object.mode_set(mode="POSE")
-    gp_clips.reset(rig)
-    gp_clips.REST_LOW = gp_clips.lowest_foot(rig)
-    frames = gp_clips.frames_of(rig, name, frames)
-    action = bpy.data.actions.new(f"{rig.name}:{name}")
-    rig.animation_data_create()
-    rig.animation_data.action = action
-    for frame in range(1, frames + 2):
-        gp_clips.reset(rig)
-        pose(rig, ((frame - 1) % frames) / frames)
-        for pb in rig.pose.bones:
-            pb.keyframe_insert("rotation_quaternion", frame=frame)
-            if pb.name in gp_clips.SLIDES:
-                pb.keyframe_insert("location", frame=frame)
-    gp_clips.straighten(action)
-    gp_clips.reset(rig)
-    bpy.ops.object.mode_set(mode="OBJECT")
-    common.stash_clip(rig, action, name, fps=gp_clips.FPS)
-
-
 def build_people(g):
     import fresh_people
     import gp_clips
     import kit_people
     importlib.reload(gp_clips)
+    importlib.reload(fresh_people)
     done = []
     for key, pid in g["people"].items():
         if ONLY and key not in ONLY:
@@ -139,7 +116,7 @@ def build_people(g):
             rig.location = (0, 0, 0)
             for clip in g["clips"]:
                 pose, frames = gp_clips.CLIPS[clip]
-                key_person_clip(rig, clip, pose, frames)
+                fresh_people.key_clip(rig, clip, pose, frames)
             common.export_glb(coll, pid)
             purge_collection(coll)
         common.configure(reset=True)

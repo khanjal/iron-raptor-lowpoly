@@ -6,7 +6,7 @@ from mathutils import Vector
 
 from fresh_mesh import blend
 from fresh_people import TORSO_STOPS
-from kit_body import LEG, PELVIS, THIGH, TORSO
+from kit_body import LEG, LEG_STOPS, PELVIS, THIGH, TORSO, interpolate
 from kit_pieces import LAYERS, SIDES, TROUSER_EASE, Piece, laid, lip, piece, square, steps
 
 
@@ -107,32 +107,54 @@ def leggings(colour="metal_dark"):
     return legwear(.19, draw)
 
 
+KNEE, BEHIND = (.485, .580), .03        # the stops the knee bends between, and how far up they move at the back
+PART = .045                 # half the width of the strip of a skirt that both legs share
+
+
 def skirt_waist(f):
     """(height, how far off the skin) of a skirt's top: lower and closer under a top that hangs over it."""
     return (1.03, .016) if worn_over(f) else (1.085, .026)
 
 
 def skirt_rows(f, hem, top=None):
-    """(z, half width, front y, back y) from the waist down."""
+    """(z, half width, front y, back y) from the waist down, a row at each height where a leg bends, so that the cloth bends where the leg in it does."""
     wide = f.factor["torsoWidth"][0]
     waist, out = top or skirt_waist(f)
     w, front, back = f.torso_at(waist)
     hip_w, hip_front, hip_back = f.torso_at(.94)
-    return [(waist, w + out, front - out, back + out), (.95, hip_w + .030, hip_front - .032, hip_back + .026),
-            (.76, .200 * wide, -.150, .165), (.57, .240 * wide, -.158, .178), (.49, .254 * wide, -.160, .182),
-            (hem, .268 * wide, -.162, .186)]
+    shape = [(hem, .29 * wide, -.178, .202), (.49, .262 * wide, -.166, .198), (.57, .245 * wide, -.160, .190), (.76, .205 * wide, -.152, .168),
+             (.95, hip_w + .030, hip_front - .032, hip_back + .026), (waist, w + out, front - out, back + out)]
+    heights = [waist, .95, .90, .76, .66, .58, .53, .485, *[z for z in (.39,) if z > hem + .04], hem]
+    return [(z, *interpolate(z, shape)) for z in heights]
+
+
+def parted(ring):
+    """A skirt's ring with its front and back middle points drawn apart to each side, so that all but a narrow strip between the legs goes with one of them."""
+    def toward(at, other):
+        return ring[at].lerp(ring[other], PART / abs(ring[other].x))
+
+    return [toward(0, 1), *ring[1:6], toward(6, 5), toward(6, 7), *ring[7:], toward(0, 11)]
+
+
+def skirt_stops(p):
+    """The leg's own stops; behind the knee the cloth goes with the shin from a little higher, so a heel kicked up does not come through it."""
+    if p.y <= 0:
+        return LEG_STOPS
+    return [(z + BEHIND if z in KNEE else z, name) for z, name in LEG_STOPS]
 
 
 def skirt_weights(p, _i=0):
-    """Above the knee a skirt lies on the thighs, below it hangs with the shins."""
-    drop = .9 * max(0.0, min(1.0, (1.03 - p.z) / .30))       # part stays with the hips, so a stride does not fold it
-    shin = .30 * max(0.0, min(1.0, (.62 - p.z) / .12))              # part way only: a running knee must not fold the hem back through itself
-    left = max(0.0, min(1.0, .5 + p.x / .60))
-    out = {bone: share * (1.0 - drop) for bone, share in blend(p.z, TORSO_STOPS).items()}
+    """The cloth on each side goes with that side's leg, weighted as the leg is at the same height, so the leg cannot pass through it; across the
+    middle it is shared between the two."""
+    left = max(0.0, min(1.0, .5 + p.x / (2 * PART)))
+    out = {}
     for side, share in (("l", left), ("r", 1.0 - left)):
-        out[f"thigh_{side}"] = drop * (1 - shin) * share
-        out[f"calf_{side}"] = drop * shin * share
-    return out
+        for bone, part in blend(max(p.z, .2), [(z, name.format(side)) for z, name in skirt_stops(p)]).items():
+            if bone != PELVIS:
+                out[bone] = out.get(bone, 0.0) + share * part
+    for bone, part in blend(p.z, TORSO_STOPS).items():           # what the leg leaves to the hips
+        out[bone] = out.get(bone, 0.0) + part * (1.0 - sum(v for name, v in out.items() if name.startswith(("thigh", "calf", "foot"))))
+    return {bone: share for bone, share in out.items() if share > 0}
 
 
 def skirt_wall(s, ids, paints, closed=True):
@@ -185,9 +207,9 @@ def short_skirt(colour="denim", belt="leather_brown"):
 
 def tube(f, rows, paints, border):
     """A skirt's two walls and the strips that close them at the waist and hem."""
-    outer = [f.torso_ring(*row) for row in rows]
+    outer = [parted(f.torso_ring(*row)) for row in rows]
     walls = [.022] + [.012] * (len(rows) - 1)         # deeper at the waist, so the top edge reaches into whatever is worn inside it
-    inner = [f.torso_ring(z, a - d, b + d, c - d) for (z, a, b, c), d in zip(rows, walls)]
+    inner = [parted(f.torso_ring(z, a - d, b + d, c - d)) for (z, a, b, c), d in zip(rows, walls)]
     outer_ids = [[f.s.vert(p, skirt_weights(p)) for p in ring] for ring in outer]
     # an inner vertex moves exactly as the outer one beside it, so the two walls never cross
     inner_ids = [[f.s.vert(p, skirt_weights(q)) for p, q in zip(ring, twin)] for ring, twin in zip(inner, outer)]
