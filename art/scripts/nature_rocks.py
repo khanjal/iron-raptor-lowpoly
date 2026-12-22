@@ -204,7 +204,7 @@ def flagstones():
 
 def pebble(p, centre, size, turn, colour, seed, band=False):
     """A smooth flattened oval lying on the floor, lofted along its length; `band` puts a ring of quartz round it."""
-    length, width, height = size
+    length = size[0]
     shape = nat.outline(6, Random(seed), 0.09)
     stations = [(-1.0, 0.42), (-0.64, 0.83), (0.0, 1.0), (0.66, 0.8), (1.0, 0.4)]
     if length < 0.06:
@@ -368,33 +368,65 @@ def stalactite_group():
     return p
 
 
-def curtain_point(u, drop, side):
-    """A point of the folded sheet: u runs 0..1 along it, drop is metres below the ceiling, side is -1 front, 1 back."""
-    fold = 0.105 * sin(u * 2 * pi * 1.75 + 0.5) * (0.45 + 0.55 * min(1.0, drop / 0.4))
-    half = 0.022 - 0.014 * min(1.0, drop / 0.6)
-    return Vector((-0.45 + 0.9 * u + 0.012 * sin(drop * 17), fold + side * half, -drop))
+# the curtain's columns: (share of the way along, how far down the sheet reaches there). Six drips of different length hang from its
+# lower edge.
+CURTAIN = ((0.0, 0.22), (0.07, 0.37), (0.13, 0.31), (0.21, 0.34), (0.27, 0.48), (0.33, 0.39), (0.42, 0.43), (0.5, 0.62), (0.57, 0.47),
+           (0.64, 0.45), (0.7, 0.55), (0.76, 0.42), (0.81, 0.39), (0.86, 0.47), (0.92, 0.33), (1.0, 0.23))
+# the rows from the root to the edge, as shares of the drop, and the bands between them: (colour, first and last column it runs over).
+# Where a band stops, its colour ends in a point. The upper rows follow the edge smoothed, only the lowest ones every drip.
+CURTAIN_ROWS = (0.0, 0.2, 0.36, 0.42, 0.61, 0.65, 0.85, 0.89, 1.0)
+CURTAIN_BANDS = ((PALE, 0, 15), (CREAM, 1, 9), (CREAM, 5, 15), (PALE, 0, 15), (RUST, 4, 15), (CREAM, 0, 15), (RUST, 0, 11), (CREAM, 0, 15))
+
+
+def curtain_point(u, drop, share, side, shake):
+    """A point of the sheet: `share` of the way down to its edge; thick at the root and thin below, folded once and a half."""
+    fold = 0.055 * sin(u * 2 * pi * 1.4 + 0.7) * (0.45 + 0.55 * share) + 0.012 * sin(u * 17 + 1.0) * share
+    thick = 0.043 * (1 - 0.72 * share) + 0.004 * shake
+    return Vector((-0.44 + 0.88 * u + 0.014 * sin(share * 5) * share, fold + side * thick / 2, -0.025 - share * (drop - 0.025)))
+
+
+def curtain_lip(p):
+    """The ledge of ceiling the curtain grew from: flat on top at z = 0, 4 to 6 cm thick, uneven."""
+    rng = Random(131)
+    rings = []
+    for k in range(9):
+        u = k / 8
+        y = 0.055 * sin(u * 2 * pi * 1.4 + 0.7) * 0.45
+        deep, thick = rng.uniform(0.055, 0.085), rng.uniform(0.042, 0.06)
+        x = -0.47 + 0.94 * u + (rng.uniform(-0.02, 0.02) if 0 < k < 8 else 0)
+        rings.append([Vector((x, y - deep, 0.0)), Vector((x, y + deep * 0.8, 0.0)), Vector((x, y + deep, -thick * 0.45)),
+                      Vector((x, y + deep * 0.4, -thick)), Vector((x, y - deep * 0.45, -thick * 0.92)),
+                      Vector((x, y - deep * 1.05, -thick * 0.5))])
+    nat.Shell().loft(rings, lambda s, k: DAMP if k in (3, 4) and s % 3 else PALE, caps=(PALE, PALE)).commit(p)
 
 
 @piece("Stalactite02")
 def curtain():
-    """Cave bacon: a thin folded sheet banded cream and rust, with a wavy lower edge."""
+    """Cave bacon: a folded sheet hanging from a lip of rock, thick above and thin below, its rust bands following the wavy lower edge,
+    which ends in six drips."""
     p = Prop("NT_Stalactite_02")
-    drops = (0.17, 0.33, 0.49, 0.58, 0.6, 0.53, 0.57, 0.46, 0.34, 0.14)
-    levels = (0.0, 0.3, 0.45, 0.66, 0.8, 1.0)
-    colours = (PALE, RUST, CREAM, RUST, CREAM)
+    curtain_lip(p)
+    rng = Random(132)
+    last, rows = len(CURTAIN) - 1, len(CURTAIN_ROWS) - 1
+    wander = [[rng.uniform(-0.035, 0.035) if 0 < j < rows else 0.0 for j in range(rows + 1)] for _ in CURTAIN]
+    shake = [rng.uniform(-1, 1) for _ in CURTAIN]
+    drops = [drop for _u, drop in CURTAIN]
+    calm = [sum(drops[max(0, i - 2):i + 3]) / len(drops[max(0, i - 2):i + 3]) * 0.94 for i in range(len(drops))]
     shell = nat.Shell()
-    last = len(drops) - 1
-    front, back = ([[shell.vert(curtain_point(i / last, t * drop, side)) for t in levels] for i, drop in enumerate(drops)]
-                   for side in (-1, 1))
+    front, back = ([[shell.vert(curtain_point(u, calm[i] + (drop - calm[i]) * t ** 3, t + wander[i][j], side, shake[i]))
+                     for j, t in enumerate(CURTAIN_ROWS)] for i, (u, drop) in enumerate(CURTAIN)] for side in (-1, 1))
     for i in range(last):
-        for j, colour in enumerate(colours):
+        for j, (colour, first, end) in enumerate(CURTAIN_BANDS):
+            near = colour if first <= i < end else PALE
             for sheet in (front, back):
-                shell.face((sheet[i][j], sheet[i + 1][j], sheet[i + 1][j + 1], sheet[i][j + 1]), colour)
-        for j in (0, len(levels) - 1):
-            shell.face((front[i][j], front[i + 1][j], back[i + 1][j], back[i][j]), colours[min(j, len(colours) - 1)])
+                a, b, c, d = sheet[i][j], sheet[i + 1][j], sheet[i + 1][j + 1], sheet[i][j + 1]
+                shell.face((a, b, c), near if i != first or first == 0 else PALE)
+                shell.face((a, c, d), near if i != end - 1 or end == last else PALE)
+        for j in (0, rows):
+            shell.face((front[i][j], front[i + 1][j], back[i + 1][j], back[i][j]), CREAM)
     for i in (0, last):
-        for j, colour in enumerate(colours):
-            shell.face((front[i][j], front[i][j + 1], back[i][j + 1], back[i][j]), colour)
+        for j, (colour, _first, _end) in enumerate(CURTAIN_BANDS):
+            shell.face((front[i][j], front[i][j + 1], back[i][j + 1], back[i][j]), PALE)
     shell.commit(p)
     return p
 
@@ -471,16 +503,27 @@ def icicle_row():
     return p
 
 
+def icicle(p, centre, stations, n, seed):
+    """An icicle straight down along `centre` through (z, radius) stations, rounded off at both ends."""
+    rings = nat.cone_rings(stations, n, seed, rough=0.16, centre=centre)
+    nat.Shell().loft(rings, ICE).commit(p)
+
+
 @piece("Icicles02")
 def frozen_drip():
-    """A bunch of eight icicles grown together: their thick upper parts fused in one curtain, their points apart."""
+    """A frozen drip: a thick column grown from several icicles, ringed where the water froze in steps and ending in two points,
+    with four icicles hanging straight down beside its upper part."""
     p = Prop("NT_Icicles_02")
-    eave_lip(p, ((-0.2, 0.12, 0.025), (-0.08, 0.21, 0.05), (0.07, 0.2, 0.04), (0.2, 0.12, 0.022)))
-    # (x, y, lowest point, radius at the top)
-    drips = ((-0.135, 0.005, 0.37, 0.055), (-0.085, -0.033, 0.56, 0.062), (-0.045, 0.032, 0.3, 0.06), (-0.002, -0.012, 0.8, 0.072),
-             (0.045, 0.035, 0.47, 0.062), (0.075, -0.035, 0.64, 0.06), (0.125, 0.018, 0.4, 0.056), (0.155, -0.012, 0.25, 0.043))
-    for i, (x, y, reach, radius) in enumerate(drips):
-        hanging(p, (x, y, -0.008 - 0.001 * i), reach - 0.008 - 0.001 * i, radius, 162 + i, (ICE,), ((0, 1.0), (0.34, 0.66), (1.0, 0.08)), n=5)
+    eave_lip(p, ((-0.2, 0.11, 0.025), (-0.09, 0.22, 0.05), (0.08, 0.21, 0.045), (0.2, 0.11, 0.022)))
+    icicle(p, (0.0, 0.0), ((-0.012, 0.125), (-0.09, 0.09), (-0.16, 0.107), (-0.25, 0.082), (-0.33, 0.096), (-0.45, 0.07),
+                           (-0.53, 0.088), (-0.66, 0.06), (-0.8, 0.014)), 8, 161)
+    icicle(p, (0.078, -0.04), ((-0.24, 0.03), (-0.36, 0.05), (-0.46, 0.04), (-0.55, 0.044), (-0.68, 0.008)), 6, 162)
+    # (x, y, where it starts inside the column, its lowest point, radius)
+    sides = ((-0.104, -0.01, -0.07, -0.47, 0.04), (0.106, 0.018, -0.05, -0.34, 0.036), (-0.038, 0.094, -0.09, -0.4, 0.033),
+             (0.03, -0.098, -0.11, -0.3, 0.03))
+    for i, (x, y, top, low, radius) in enumerate(sides):
+        span = top - low
+        icicle(p, (x, y), ((top, radius * 0.45), (top - span * 0.14, radius), (top - span * 0.55, radius * 0.6), (low, 0.006)), 5, 163 + i)
     return p
 
 

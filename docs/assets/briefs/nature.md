@@ -23,16 +23,16 @@ Sizes w x d x h in metres. Budget in triangles.
 | `NT_RockCluster_02` | broken outcrop, 1.6 x 1.2 x 1.3 | upright angular shards from one root, fanning out | 300 |
 | `NT_FlatStone_01` | stepping stone, 0.55 x 0.42 x 0.07 | irregular rounded outline, flat worn top | 60 |
 | `NT_FlatStone_02` | three flagstones stacked, 0.6 x 0.5 x 0.2 | different outlines, each turned and set back | 150 |
-| `NT_Pebbles_01` | river pebbles, patch 0.45 wide, stones 4-11 cm | nine smooth flattened ovals, four stone colours, one with a quartz band | 500 |
+| `NT_Pebbles_01` | river pebbles, patch 0.42 wide, stones 4-11 cm | nine smooth flattened ovals, four stone colours, one with a quartz band | 500 |
 | `NT_Pebbles_02` | balanced cairn, 0.22 x 0.2 x 0.36 | five flattened stones, big to small, each resting on the one below | 350 |
 | `NT_Stalagmite_01` | single, 0.45 wide, 1.1 high | slender, blunt drip-cup top, swelling rings, wide splash foot | 200 |
 | `NT_Stalagmite_02` | group, 0.9 x 0.7 x 0.8 | one stout and three smaller, feet merged in one flowstone mound | 350 |
-| `NT_Stalactite_01` | group, 0.8 x 0.5, 0.9 long | five carrot-shaped cones of different length from one ceiling plate | 300 |
-| `NT_Stalactite_02` | curtain ("cave bacon"), 0.9 x 0.25 x 0.6 | a thin folded sheet, banded cream and rust across, with a wavy lower edge | 250 |
+| `NT_Stalactite_01` | group, 0.86 x 0.5, 0.9 long | five carrot-shaped cones of different length from one ceiling plate | 300 |
+| `NT_Stalactite_02` | curtain ("cave bacon"), 0.9 x 0.2 x 0.6 | a folded sheet under a 5 cm lip of rock, 4 cm thick at the top and thinning, rust bands of uneven width that follow the wavy lower edge and fade out sideways, six drips | 700 |
 | `NT_IceBlock_01` | sawn 300 lb block, 1.02 x 0.51 x 0.25 | clean slab, chipped corners, see-through with a cloudy white core | 120 |
 | `NT_IceBlock_02` | natural chunk, 0.7 x 0.5 x 0.45 | jagged, clear, snow lying on its top planes | 120 |
 | `NT_Icicles_01` | row under an eave, 1.0 wide, up to 0.55 long | seven narrow cones of uneven length from an ice lip | 250 |
-| `NT_Icicles_02` | frozen drip, 0.4 wide, 0.8 long | a thick fused column with four side icicles | 250 |
+| `NT_Icicles_02` | frozen drip, 0.4 wide, 0.8 long | a thick ringed column grown from two icicles, with four side icicles hanging straight down from its upper part | 400 |
 | `NT_Log_01` | fallen trunk, 2.4 long, 0.36 thick | bark with long ridges, sawn ends with rings, two branch stubs | 300 |
 | `NT_Log_02` | rotting trunk, 1.7 long, 0.42 thick | splintered end, bent in the middle, moss along the top, broken stub | 300 |
 | `NT_HollowLog_01` | hollow, 1.6 long, 0.55 thick, 0.38 opening | open right through, thin uneven rims, dark inside | 350 |
@@ -41,8 +41,8 @@ Sizes w x d x h in metres. Budget in triangles.
 | `NT_Stump_02` | storm-snapped, 0.5 wide, 1.0 high | tall splinters on one side, pale torn wood, roots | 300 |
 | `NT_Branch_01` | fallen limb, 1.5 long | crooked, forks twice, rests on three points | 250 |
 | `NT_Branch_02` | forked limb with twigs, 1.0 long | Y fork, five twigs, broken pale butt | 250 |
-| `NT_LogPile_01` | firewood rounds, 1.3 x 0.42 x 0.75 | pyramid 4-3-2 of 16 inch rounds, each a different thickness | 700 |
-| `NT_LogPile_02` | split firewood, 1.2 x 0.74 x 0.6 with one piece leaning in front | wedges split from rounds, point up and point down in turn, pale faces, bark backs, a heap sloping in at both ends | 950 |
+| `NT_LogPile_01` | firewood rounds, 1.3 x 0.42 x 0.75 | pyramid 4-3-2 of 16 inch rounds, each a different thickness | 850 |
+| `NT_LogPile_02` | split firewood, a loose heap 1.2 x 0.8 x 0.5 | 16 quarters, sixths and halves mostly end on with one across, rings on both ends, dark gaps, three more fallen round the foot | 950 |
 | `NT_Driftwood_01` | bleached branch, 1.3 long | silver, tapered worn points, a long S curve, no bark | 200 |
 | `NT_Driftwood_02` | root end, 0.9 x 0.7 x 0.65 | worn root wad, arms reaching up and out from a short trunk | 350 |
 | `NT_FlyAgaric_01` | grown, cap 0.15, 0.17 high | flat red cap with white patches, white and grey gills below, skirt ring, bulb with rings | 400 |
@@ -67,8 +67,8 @@ Sizes w x d x h in metres. Budget in triangles.
 | `NT_Cactus_Saguaro_02` | young, 1.6 high | a single ribbed club, widest above the middle | 650 |
 | `NT_Cactus_PricklyPear_01` | Engelmann type, 1.1 wide, 0.9 high, pads 0.25 | upright oval pads growing from the rims of others, spine dots, red fruit on the rims | 1400 |
 | `NT_Cactus_PricklyPear_02` | low creeping one, 0.8 wide, 0.35 high | six pads leaning along the ground, no fruit | 850 |
-| `NT_Tumbleweed_01` | round, 0.7 | a globe of forking dry stems one can see through | 1900 |
-| `NT_Tumbleweed_02` | wind-flattened, 0.9 x 0.7 x 0.45 | lopsided, broken stem at one side | 1850 |
+| `NT_Tumbleweed_01` | round, 0.7 | a globe of forking dry stems one can see through | 2000 |
+| `NT_Tumbleweed_02` | wind-blown, 0.82 x 0.76 x 0.62 | a ball tumbled over, flattened on the side it lies on, the snapped root out to one side | 1850 |
 
 53 models of 26 kinds: every kind has two shapes, boulders three.
 
@@ -95,6 +95,8 @@ Positions are derived from the neighbour, never typed twice; every joint is sunk
 - **Layered boulder**: beds stacked along a tilted axis, each sunk 1 cm in the bed below; foot cut at z = 0.
 - **Clusters**: every stone stands on the floor (its own flat foot) and overlaps a neighbour by 2 cm or more.
 - **Cairn and flagstones**: each stone's lowest plane rests on the top plane of the one below, sunk 2 mm.
+- **Curtain**: a lip of rock flat on top at z = 0; the sheet's top edge is inside it.
+- **Heap of split firewood**: each piece is a convex wedge of a round; the resting places were settled once by simulation and are kept as a table.
 - **Stalagmite**: a lathe with an uneven radius; foot at z = 0. **Stalactite, icicle**: cones whose wide end is sunk 2 cm in the ceiling plate or lip, whose top is at z = 0.
 - **Ice block**: outer clear solid, inner white solid at least 3 cm inside it on every side.
 - **Log**: tube of 10-12 sides along X resting on the floor; the end face is split in rings in the same plane; stubs start at the trunk's axis.

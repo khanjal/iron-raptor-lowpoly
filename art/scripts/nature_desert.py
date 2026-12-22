@@ -309,7 +309,7 @@ class Weed:
             z = -0.93 + 1.93 * (k + 0.5) / count                  # bottom up, so the wood climbs with the twigs
             angle = k * GOLDEN + rng.uniform(-0.3, 0.3)
             target = self.point(angle, pi - acos(z), rng.uniform(*shell))
-            start, anchor = rng.choice(sorted(self.wood, key=lambda w: abs((w[0] - target).length - 0.19))[:4])
+            start, anchor = rng.choice(sorted(self.wood, key=lambda w, to=target: abs((w[0] - to).length - 0.19))[:4])
             way = (target - start).normalized()
             end = start + way * rng.uniform(*lengths)
             end *= min(1.0, 1.04 / end.length)
@@ -412,24 +412,25 @@ def tumbleweed_round():
 
 @piece("Tumbleweed02")
 def tumbleweed_flattened():
-    """A wind-flattened tumbleweed: lopsided, one side pressed in, the snapped root showing."""
+    """A wind-flattened tumbleweed: a ball of forking stems pressed in on one side, the snapped root showing."""
     p = Prop("NT_Tumbleweed_02")
-    weed = Weed(11, 144, 767)
-    turn = Matrix.Rotation(radians(48), 3, "Y")
+    weed = Radial(13, 76, 58, 764)
+    turn = Matrix.Rotation(radians(105), 3, "Y")                  # tumbled over: the snapped root is out to one side
 
     def shape(pt):
         out = turn @ pt
-        if out.x > 0.35:
-            out.x = 0.35 + (out.x - 0.35) * 0.3
-        return Vector((out.x * 1.05 + out.z * 0.22, out.y, out.z * 0.66))
-    shells = weed.shells(shape, -0.55)
+        if out.z < -0.45:                                        # the side it has lain on is pressed flat
+            out.z = -0.45 + (out.z + 0.45) * 0.3
+        return out
+    shells = weed.shells(shape, -0.6)
     start = shape(Vector((0, 0, -0.82)))
-    shells.append(root(start + Vector((-0.012, 0.014, 0.009)), Vector((-1.0, -0.35, -0.1)), 0.24, 0.065, 763))
+    way = start.normalized()
+    shells.append(root(start - way * 0.01, way + Vector((0, -0.2, -0.1)), 0.2, 0.05, 763))
     low = min(v.z for shell in shells for v in shell.verts)
     for shell in shells:
         for v in shell.verts:
             v.z -= low
-    return wood.place(p, shells, (0.9, 0.7, 0.45))
+    return wood.place(p, shells, (0.82, 0.76, 0.62))
 
 
 if __name__ == "__main__":
