@@ -105,8 +105,8 @@ class Paints(unittest.TestCase):
     def test_manifest_lists_the_paints_on_the_base(self):
         doc = json.loads((ROOT / "site" / "manifest.json").read_text())
         apple = next(a for a in doc["assets"] if a["id"] == "FD_Apple_01")
-        self.assertEqual([p["name"] for p in apple["paints"]], ["Red", "Green", "Yellow", "Rotten"])
-        self.assertEqual([p["part"] for p in apple["paintable"]], ["Skin", "Leaf"])
+        self.assertEqual([p["name"] for p in apple["paints"]], ["Red", "Green", "Yellow"])
+        self.assertEqual([p["part"] for p in apple["paintable"]], ["Skin", "Blush", "Leaf", "Stalk"])
         self.assertIn("rotten", apple["tags"])
         self.assertFalse(any(a["id"] == "FD_Apple_Green_01" for a in doc["assets"]))
 

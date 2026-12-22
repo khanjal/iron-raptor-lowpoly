@@ -45,90 +45,101 @@
   "black": "Legs"
  },
  "GV_Pickup_01": {
-  "rubber": "Tyres",
-  "black": "Frame and trim",
-  "metal_galv": "Bumpers and chrome",
-  "office_dark": "Seats"
- },
- "GV_Motorcycle_01": {
-  "rubber": "Tyres",
-  "metal_galv": "Forks, rims and exhaust",
-  "metal_dark": "Engine and mechanics",
-  "black": "Frame and seat"
+  "$main": "Body",
+  "black": "Trim",
+  "metal_dark": "Frame and engine",
+  "office_dark": "Cabin",
+  "fabric_grey": "Seats"
  },
  "GV_Police_Sheriff_01": {
-  "rubber": "Tyres",
-  "metal_galv": "Bumpers and chrome",
-  "paint_white": "Body",
-  "tan_uniform": "Stripe"
+  "$main": "Body",
+  "paint_white": "Doors and roof",
+  "metal_dark": "Engine and trim",
+  "office_dark": "Cabin",
+  "fabric_grey": "Seats"
  },
  "GV_Taxi_Yellow_01": {
-  "rubber": "Tyres",
-  "black": "Underbody and trim",
-  "metal_galv": "Bumpers and chrome"
+  "$main": "Body",
+  "black": "Trim",
+  "metal_dark": "Engine",
+  "office_dark": "Cabin",
+  "fabric_grey": "Seats"
  },
  "GV_Van_01": {
-  "rubber": "Tyres",
-  "black": "Underbody and trim",
-  "metal_galv": "Bumpers and chrome",
-  "metal_dark": "Engine, cargo floor and exhaust"
+  "$main": "Body",
+  "black": "Trim",
+  "metal_dark": "Floor and engine",
+  "metal_galv": "Bumpers",
+  "office_dark": "Cabin"
  },
  "GV_Sedan_Damaged_01": {
-  "rubber": "Tyres",
-  "screen": "Windows",
-  "rust": "Bumpers and trim"
+  "$main": "Body",
+  "black": "Trim",
+  "metal_dark": "Engine",
+  "office_dark": "Cabin",
+  "fabric_grey": "Seats"
  },
  "GI_Microwave_01": {
-  "glass": "Door window",
-  "metal_dark": "Inside and window frame",
-  "fabric_grey": "Control panel"
+  "$main": "Body",
+  "metal_dark": "Inside, handle and buttons",
+  "metal_galv": "Turntable and control panel"
  },
  "GI_Washer_01": {
-  "glass": "Door window",
-  "metal_dark": "Inside",
-  "paint_white": "Door"
+  "$main": "Body",
+  "metal_dark": "Drum",
+  "paint_white": "Door",
+  "metal_galv": "Trim and drum ribs"
  },
  "GI_Dryer_01": {
-  "glass": "Door window",
-  "metal_dark": "Inside",
-  "paint_white": "Door"
+  "$main": "Body",
+  "metal_dark": "Drum",
+  "paint_white": "Door",
+  "metal_galv": "Trim and drum ribs"
  },
  "GI_Stove_01": {
-  "glass": "Oven window",
+  "$main": "Body",
   "metal_dark": "Burner rings and oven inside",
   "black": "Hob top, knobs and window frame",
   "metal_galv": "Oven rack"
  },
  "GI_VendingMachine_01": {
-  "glass": "Display window",
-  "metal_galv": "Shelves and handle",
-  "metal_dark": "Inside"
+  "$main": "Cabinet",
+  "metal_dark": "Inside",
+  "metal_galv": "Shelves and handle"
  },
  "GH_ArcadeUpright_01": {
+  "$main": "Cabinet",
   "label_blue": "Side art",
-  "metal_dark": "Bezel and coin door",
   "cloth_red": "Control panel and stripe",
-  "screen": "Screen"
+  "metal_dark": "Bezel and coin door",
+  "paint_yellow": "Art stripes"
  },
  "GH_ArcadeCocktail_01": {
+  "$main": "Cabinet",
+  "wood_dark": "Rim and legs",
   "screen": "Screen",
-  "cloth_red": "Control panels"
+  "cloth_red": "Control panels",
+  "black": "Control boxes"
  },
  "GH_Pinball_01": {
-  "label_blue": "Playfield",
+  "$main": "Head and playfield",
+  "black": "Cabinet",
   "metal_galv": "Legs and rails",
-  "metal_dark": "Coin door and speaker"
+  "metal_dark": "Coin door and speaker",
+  "paint_yellow": "Art"
  },
  "GH_Jukebox_01": {
+  "$main": "Wooden case",
   "black": "Plinth, record and buttons",
-  "fabric_mustard": "Speaker cloth",
   "metal_galv": "Chrome trim and grille",
+  "fabric_mustard": "Speaker cloth",
   "metal_dark": "Window backing"
  },
  "GO_Copier_01": {
-  "glass": "Scanner glass",
+  "$main": "Body",
   "office_grey": "Trays, scanner deck and output tray",
-  "office_dark": "Tray insides and control panel"
+  "office_dark": "Tray insides and control panel",
+  "glass": "Scanner glass"
  },
  "GH_Bed_Bunk_01": {
   "$main": "Boards and rails",
@@ -217,13 +228,10 @@
   "horn_cream": "Muzzle, belly and paws"
  },
  "GH_Toilet_01": {
-  "$main": "Porcelain"
+  "$main": "Bowl and tank"
  },
  "GH_Radiator_01": {
-  "$main": "Body"
- },
- "FD_Lemon_01": {
-  "$main": "Skin"
+  "$main": "Radiator"
  },
  "GH_Bench_01": {
   "$main": "Bench"
@@ -250,117 +258,11 @@
   "$main": "Body"
  },
  "GV_Ambulance_White_01": {
-  "black": "Underbody and trim",
-  "metal_galv": "Bumpers and chrome",
-  "metal_dark": "Engine, cargo floor and exhaust",
-  "cloth_red": "Stripe and cross"
- },
- "FD_CookieJar_01": {
-  "crust": "Cookies"
- },
- "FD_MilkCarton_01": {
-  "label_blue": "Label"
- },
- "FD_MilkBottle_01": {
-  "metal_galv": "Cap"
- },
- "FD_EggCarton_01": {
-  "egg_white": "White eggs",
-  "egg_brown": "Brown eggs",
-  "label_red": "Label"
- },
- "FD_JuiceBox_01": {
-  "label_white": "Label"
- },
- "FD_PizzaBox_01": {
-  "$main": "Box"
- },
- "FD_TVDinner_01": {
-  "metal_galv": "Foil",
-  "food_orange": "Carrots",
-  "plant_green": "Peas"
- },
- "FD_BeerCan_01": {
-  "metal_galv": "Can",
-  "metal_dark": "Lid"
- },
- "FD_BeerBottle_01": {
-  "metal_galv": "Cap"
- },
- "FD_WaterBottle_01": {
-  "$main": "Label and cap"
- },
- "FD_WineBottle_01": {
-  "cloth_red": "Capsule"
- },
- "FD_WhiskeyBottle_01": {
-  "label_white": "Label",
-  "black": "Cap"
- },
- "FD_CoffeeCan_01": {
-  "label_white": "Label",
-  "black": "Lid"
- },
- "FD_Can_Soup_01": {
-  "metal_galv": "Can",
-  "metal_dark": "Lid"
- },
- "FD_Can_Beans_01": {
-  "metal_galv": "Can",
-  "metal_dark": "Lid"
- },
- "FD_Jar_Pickles_01": {
-  "label_white": "Label",
-  "metal_galv": "Lid"
- },
- "FD_Jar_Jam_01": {
-  "cloth_red": "Lid"
- },
- "FD_Ketchup_01": {
-  "label_white": "Cap"
- },
- "FD_Mustard_01": {
-  "cloth_red": "Cap"
- },
- "FD_PeanutButter_01": {
-  "label_white": "Label",
-  "cloth_red": "Lid"
- },
- "FD_CerealBox_01": {
-  "paint_yellow": "Front panel",
-  "label_blue": "Title band"
- },
- "FD_PastaBox_01": {
-  "glass": "Window",
-  "dough": "Pasta"
- },
- "FD_CrackerBox_01": {
-  "crust": "Front panel"
- },
- "FD_FlourSack_01": {
-  "label_blue": "Label"
- },
- "FD_SugarBag_01": {
-  "label_blue": "Label"
- },
- "FD_ChipsBag_01": {
-  "cloth_red": "Label"
- },
- "FD_CandyBar_01": {
-  "cloth_red": "Wrapper"
- },
- "FD_DogBone_01": {
-  "$main": "Bone"
- },
- "FD_CatFoodTin_01": {
-  "metal_galv": "Tin",
-  "metal_dark": "Lid"
- },
- "FD_HayFlake_01": {
-  "wood_dark": "Band"
- },
- "FD_SeedBag_01": {
-  "plant_green": "Label"
+  "$main": "Body",
+  "black": "Trim",
+  "metal_dark": "Floor and engine",
+  "metal_galv": "Bumpers",
+  "office_dark": "Cabin"
  },
  "FD_Shirt_Hanger_01": {
   "$main": "Fabric"
@@ -526,9 +428,12 @@
   "metal_dark": "Box"
  },
  "GL_BareBulb_01": {
-  "metal_dark": "Socket"
+  "$main": "Cord",
+  "metal_dark": "Socket",
+  "metal_galv": "Contact"
  },
  "GL_PoleLamp_01": {
+  "$main": "Pole",
   "metal_dark": "Lamp shade"
  },
  "GE_LandlinePhone_01": {
@@ -536,25 +441,30 @@
   "metal_galv": "Keys"
  },
  "GL_UtilityPole_01": {
+  "$main": "Pole",
   "wood_dark": "Crossarms, butt and cap",
   "metal_galv": "Braces"
  },
  "GL_UtilityPoleCorner_01": {
+  "$main": "Pole",
   "wood_dark": "Crossarms, butt and cap",
   "metal_galv": "Braces"
  },
  "GL_UtilityPoleTransformer_01": {
+  "$main": "Pole",
   "wood_dark": "Crossarms, butt and cap",
   "metal_galv": "Braces and transformer",
   "metal_dark": "Straps and racks"
  },
  "GL_ServiceEntry_01": {
-  "metal_dark": "Meter ring, hub and fittings",
-  "glass": "Meter glass"
+  "$main": "Conduit and meter box",
+  "metal_dark": "Meter ring, hub and fittings"
  },
  "GL_FloodlightStand_01": {
+  "$main": "Lamp housing",
+  "metal_galv": "Mast",
   "paint_white": "Lens",
-  "metal_galv": "Mast"
+  "black": "Feet and grips"
  },
  "FM_Generator_01": {
   "$main": "Frame and engine",
@@ -567,55 +477,69 @@
   "wood_dark": "Straps"
  },
  "GI_BreadBox_01": {
+  "$main": "Body and lid",
   "paint_white": "Inside"
  },
  "GI_Counter_Kitchen_01": {
+  "$main": "Cabinet",
   "wood_dark": "Drawer and door fronts, inside",
   "concrete": "Worktop"
  },
  "GI_Fridge_01": {
-  "paint_white": "Inside",
-  "metal_dark": "Base"
+  "$main": "Body and doors",
+  "paint_white": "Liner and shelves",
+  "metal_dark": "Toe kick"
  },
  "GI_Fridge_Damaged_01": {
-  "concrete": "Inside",
-  "rust_dark": "Base"
+  "$main": "Body and doors",
+  "concrete": "Liner and shelves",
+  "rust_dark": "Toe kick"
  },
  "GI_Fridge_Dispenser_01": {
-  "paint_white": "Inside",
+  "$main": "Body and doors",
+  "paint_white": "Liner and shelves",
   "black": "Base, handles and dispenser recess"
  },
  "GI_Fridge_Modern_01": {
-  "paint_white": "Inside",
+  "$main": "Body and doors",
+  "paint_white": "Liner and shelves",
   "black": "Base and handles"
  },
  "GI_Fridge_Retro_01": {
-  "cream": "Inside",
-  "metal_galv": "Handle, trim and feet"
+  "$main": "Body and door",
+  "cream": "Liner and shelves"
  },
  "GI_Toaster_01": {
-  "metal_dark": "Base plate",
-  "black": "Slots and lever"
+  "$main": "Body",
+  "metal_dark": "End caps and dial",
+  "black": "Base, slots and lever"
  },
  "GI_Cooler_01": {
+  "$main": "Body",
   "paint_white": "Lid and inside"
  },
  "GO_Printer_Desktop_01": {
-  "office_grey": "Tray and top cover",
+  "$main": "Body",
   "black": "Inside and output ramp",
+  "office_grey": "Tray and top cover",
   "paper": "Printed sheet"
  },
  "GO_Shredder_01": {
-  "black": "Cabinet and bin"
+  "$main": "Head",
+  "black": "Cabinet and bin",
+  "paper": "Paper"
  },
  "GO_WaterCooler_01": {
+  "$main": "Cabinet",
   "office_grey": "Door and inside",
   "office_dark": "Base, top plate and tap panel",
-  "label_white": "Jug label"
+  "label_white": "Bottle label"
  },
  "GH_CoffeeMachine_01": {
+  "$main": "Body",
   "metal_dark": "Top plate",
-  "fabric_grey": "Back panel"
+  "fabric_grey": "Back panel",
+  "fabric_brown": "Coffee"
  },
  "GN_CatTuxedo_faceted_01": {
   "paint_white": "Chest, belly, paws and muzzle"
@@ -1687,6 +1611,278 @@
   "truck_blue": "First umbrella",
   "cloth_red": "Second umbrella",
   "copper": "Bands"
+ },
+ "GH_Sink_Kitchen_01": {
+  "$main": "Cabinet",
+  "wood_dark": "Door fronts",
+  "metal_dark": "Toe kick and basin inside",
+  "concrete": "Worktop",
+  "metal_galv": "Tap and handles"
+ },
+ "GH_Tub_01": {
+  "$main": "Tub",
+  "tile_blue": "Wall tiles",
+  "metal_galv": "Taps"
+ },
+ "GH_Sink_Bath_01": {
+  "$main": "Basin and pedestal",
+  "metal_galv": "Tap"
+ },
+ "GH_Shower_01": {
+  "$main": "Wall tiles",
+  "porcelain": "Tray",
+  "metal_galv": "Fittings"
+ },
+ "GH_Mirror_01": {
+  "$main": "Frame",
+  "glass": "Mirror"
+ },
+ "GH_TowelRail_01": {
+  "$main": "Towel",
+  "metal_galv": "Rail",
+  "cream": "Towel stripe"
+ },
+ "GH_Fireplace_01": {
+  "$main": "Brickwork",
+  "concrete": "Hearth and lintel",
+  "black": "Firebox",
+  "wood_dark": "Mantel"
+ },
+ "GH_WoodStove_01": {
+  "$main": "Top, base and lining",
+  "black": "Stove body, door and legs"
+ },
+ "GH_Boiler_01": {
+  "$main": "Casing",
+  "metal_dark": "Base and fittings",
+  "copper": "Pipes"
+ },
+ "GH_WaterHeater_01": {
+  "$main": "Tank",
+  "copper": "Pipes",
+  "black": "Controls"
+ },
+ "GH_AirConditioner_01": {
+  "$main": "Casing",
+  "metal_dark": "Vents"
+ },
+ "GI_FuseBox_01": {
+  "$main": "Box and door",
+  "fabric_grey": "Breaker panel",
+  "black": "Switches",
+  "metal_galv": "Latch"
+ },
+ "GI_Dumpster_01": {
+  "$main": "Container",
+  "metal_dark": "Lids and frame",
+  "black": "Wheels and grips"
+ },
+ "GI_TrashCan_01": {
+  "$main": "Bin and lid"
+ },
+ "GH_LabBench_01": {
+  "$main": "Worktop and inside",
+  "metal_galv": "Fittings",
+  "black": "Feet and sink",
+  "metal_dark": "Cupboards"
+ },
+ "GH_ServerRack_01": {
+  "$main": "Cabinet",
+  "metal_dark": "Server fronts",
+  "metal_galv": "Handles and rails"
+ },
+ "GH_Microscope_01": {
+  "$main": "Body",
+  "metal_dark": "Stage and eyepiece",
+  "metal_galv": "Knobs and lenses"
+ },
+ "GH_ArcadeUpright_02": {
+  "$main": "Side panels",
+  "black": "Cabinet",
+  "metal_dark": "Control panel and bezel",
+  "paint_yellow": "Side art"
+ },
+ "GH_ArcadeUpright_03": {
+  "$main": "Side panels",
+  "black": "Cabinet",
+  "metal_dark": "Bezel and control panel",
+  "rust": "Side art"
+ },
+ "GH_ArcadeUpright_04": {
+  "$main": "Side panels",
+  "black": "Cabinet",
+  "label_blue": "Side art",
+  "metal_dark": "Bezel and control panel"
+ },
+ "GH_ArcadeUpright_05": {
+  "$main": "Wood sides",
+  "black": "Cabinet",
+  "rust": "Art and panel",
+  "metal_dark": "Bezel and coin door"
+ },
+ "GH_ArcadeRacer_01": {
+  "$main": "Cabinet and base",
+  "metal_dark": "Dashboard and bezel",
+  "cloth_red": "Seat",
+  "label_blue": "Side panels",
+  "paint_white": "Trim"
+ },
+ "GH_Pinball_02": {
+  "$main": "Cabinet",
+  "black": "Art background",
+  "metal_dark": "Head",
+  "metal_galv": "Legs and rails",
+  "label_blue": "Screen art"
+ },
+ "GH_Pinball_03": {
+  "$main": "Cabinet",
+  "black": "Head and drain",
+  "fabric_green": "Playfield and ground art",
+  "metal_galv": "Legs and rails",
+  "metal_dark": "Coin door and speaker"
+ },
+ "GH_AirHockey_01": {
+  "$main": "Cabinet",
+  "enamel_white": "Playfield",
+  "label_blue": "Rails",
+  "metal_dark": "Legs",
+  "paint_yellow": "Stripes"
+ },
+ "GH_ClawMachine_01": {
+  "$main": "Cabinet",
+  "metal_dark": "Chute and chamber floor",
+  "black": "Trim",
+  "metal_galv": "Chrome posts and claw",
+  "paint_yellow": "Panel art"
+ },
+ "GH_SkeeBall_01": {
+  "$main": "Cabinet and cage",
+  "label_blue": "Rails and head",
+  "wood_light": "Lane",
+  "metal_dark": "Legs, gutter and back",
+  "paint_yellow": "Front panel"
+ },
+ "FD_Orange_01": {
+  "$main": "Skin",
+  "plant_green": "Leaf",
+  "basket_orange": "Pores"
+ },
+ "FD_Banana_01": {
+  "$main": "Skin",
+  "corn_green": "Neck",
+  "bark": "Stalk end",
+  "black": "Tip"
+ },
+ "FD_BananaBunch_01": {
+  "$main": "Skin",
+  "banana_green": "Stem",
+  "black": "Tips"
+ },
+ "FD_Carrot_01": {
+  "$main": "Root",
+  "plant_green": "Leaves"
+ },
+ "FD_Tomato_01": {
+  "$main": "Skin",
+  "plant_green": "Stalk and calyx"
+ },
+ "FD_Potato_01": {
+  "$main": "Skin",
+  "fabric_brown": "Skin patches",
+  "dirt": "Eyes"
+ },
+ "FD_Onion_01": {
+  "$main": "Skin",
+  "crust": "Papery stripes",
+  "dead_wood": "Roots and neck"
+ },
+ "FD_Corn_01": {
+  "$main": "Kernels",
+  "corn_cob": "Light kernels",
+  "corn_green": "Husk",
+  "corn_leaf": "Outer husk"
+ },
+ "FD_Lettuce_01": {
+  "$main": "Frilly edge",
+  "corn_leaf": "Leaves",
+  "lettuce_heart": "Midribs",
+  "cream": "Cut stem"
+ },
+ "FD_Cabbage_01": {
+  "$main": "Outer leaves",
+  "siding_green": "Top",
+  "roof_green": "Lower leaves",
+  "lettuce_heart": "Veins"
+ },
+ "FD_Pumpkin_01": {
+  "$main": "Skin",
+  "plant_green": "Stalk"
+ },
+ "FD_Watermelon_01": {
+  "$main": "Rind",
+  "plant_green": "Stripes",
+  "lettuce_heart": "Field spot"
+ },
+ "FD_Baguette_01": {
+  "$main": "Crust",
+  "dough": "Slashes",
+  "rust_dark": "Browning"
+ },
+ "FD_Cake_01": {
+  "$main": "Frosting",
+  "fabric_pink": "Pink icing",
+  "metal_galv": "Stand",
+  "paint_yellow": "Candle flames",
+  "cloth_red": "Cherry"
+ },
+ "FD_Butter_01": {
+  "$main": "Butter",
+  "paint_white": "Wrapper",
+  "label_red": "Label",
+  "golden": "Score marks"
+ },
+ "FD_Steak_01": {
+  "$main": "Meat",
+  "paint_white": "Plate",
+  "label_white": "Fat",
+  "cream": "Bone",
+  "dark_brown": "Grill marks"
+ },
+ "FD_Sausages_01": {
+  "$main": "Sausages",
+  "paint_white": "Plate",
+  "dark_brown": "Grill marks"
+ },
+ "FD_Drumstick_01": {
+  "$main": "Skin",
+  "horn_cream": "Bone",
+  "rust_dark": "Browning"
+ },
+ "FD_TurkeyRoast_01": {
+  "$main": "Skin",
+  "metal_galv": "Platter",
+  "plant_green": "Garnish",
+  "paint_white": "Paper frills",
+  "berry_red": "Berries"
+ },
+ "FD_Fish_01": {
+  "$main": "Back",
+  "metal_galv": "Sides and fins",
+  "label_white": "Belly",
+  "dark_brown": "Gills",
+  "paint_white": "Eyes"
+ },
+ "FD_HotDog_01": {
+  "$main": "Bun",
+  "brick": "Sausage",
+  "cream": "Crumb"
+ },
+ "FD_Sandwich_01": {
+  "$main": "Bread",
+  "meat_red": "Meat",
+  "plant_green": "Lettuce",
+  "berry_red": "Tomato",
+  "cheese_cut": "Cheese"
  },
  "GP_Farmer_01": {
   "$parts": [

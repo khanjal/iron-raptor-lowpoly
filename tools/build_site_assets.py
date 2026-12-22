@@ -227,6 +227,7 @@ if __name__ == "__main__":
     for name in wanted:
         g = catalog.BUILD[name]
         kind = g.get("kind", "static")
-        ids = {"static": build_static, "people": build_people, "animals": build_animals, "critters": build_critters}[kind](g)
-        ids = rename_glb.rename_group(ids, catalog.SITE_IDS)         # the generator's name -> the browser's id
+        with rename_glb.keeping(catalog.KEPT_OLD):
+            ids = {"static": build_static, "people": build_people, "animals": build_animals, "critters": build_critters}[kind](g)
+            ids = rename_glb.rename_group(ids, catalog.SITE_IDS, kept_ids=catalog.KEPT_OLD)  # the generator's name -> the browser's id
         print("built", name, len(ids), "models")

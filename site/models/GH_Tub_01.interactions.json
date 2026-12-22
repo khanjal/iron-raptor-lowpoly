@@ -3,7 +3,21 @@
  "id": "GH_Tub_01",
  "space": "blender",
  "parts": {},
- "slots": {},
+ "slots": {
+  "Plug": {
+   "position": [
+    0,
+    0,
+    0.23
+   ],
+   "size": [
+    0.07,
+    0.07,
+    0.02
+   ],
+   "part": null
+  }
+ },
  "emitters": {
   "Sound_Water": {
    "kind": "sound",

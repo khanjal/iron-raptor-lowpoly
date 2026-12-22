@@ -394,6 +394,46 @@ See-through glass looked like frosted plastic: the exporter gave it roughness 0.
 
 ## People: paint parts (2026-12-21)
 A person (`GP_*`) may offer up to 8 colour boxes (`paints.MAX_PEOPLE_PARTS`; other models keep 5), so that shoes, a beard or a tie can be painted apart from the clothes. Their parts are listed in `art/data/part_names.json` (`$parts`, plain names), and each has a swatch of its own on that person (`beard_grey`, `tash_black`, `cap_red`, `hat_brown`, `shoe_black`). `art/scripts/kit_view_check.py` casts rays at a dressed person in the clips and arm poses and counts faces seen from behind and cloth showing through cloth; it also counts looking into a sleeve or trouser end, so its numbers are not zero on a sound model.
+
+## Food redrawn from scratch (2026-12-21, branch `fresh/food`)
+The owner compared three versions and chose the fresh drawing as the base for all food. The existing food models were redrawn (ids, origins, the egg carton's `Lid` kept) and new ones added: filled donut, long john, twist, cruller, donut holes, a box of donuts, croissants, cereal bowl, loose cereal and bag, cut apple, orange, lemon and watermelon, watermelon slices, bread slices, peppers, and loaded fries in a tray, on a plate and in a clear clamshell with a hinged `Lid`. The clothes are unchanged. `food_shapes.py` is gone; brief: `docs/assets/briefs/food.md`.
+**Options:** `Condition` (Fresh, Rotten) on food that rots; `Topping` on the hot dog, donut and the three loaded fries; `Box` on the pizza box; `Top` on the cereal box. The old "Rotten" paint presets are gone (their old ids are aliases, and open the fresh choice); the other colour presets stay.
+**Paint parts:** every food lists its parts by plain name, main colour first (`art/data/part_lists.json` for which parts, `part_names.json` for their names, or `catalog.PAINTS` where it has presets). A colour only a topping or the rotten choice adds is not paintable: the site cannot tie a colour box to a choice.
+**Changed sizes:** corn and carrot now lie flat; steak is lower (4 cm).
+**Glass:** bottles and jars are see-through with solid contents inside. Ketchup and mustard are squeeze bottles and stay solid.
+**Back faces:** checked by casting rays with back-face culling. No solid is wound inside out; what is left is the hairline edge of two-sheet leaves, wrappers and foil, and the backs of labels seen through glass.
+**Held together:** `tests/test_food_glb.py` checks every food GLB in every choice: no piece more than 0.75 mm from everything (unless resting on the floor or held by glass), nothing under the floor, no closed shell inside out. Labels are wrapped on the pack's facets (`Food.decal`); rot patches stay on one piece of food and never on a dish.
+**Known weak:** corn is the plainest of the produce; the pizza box thumbnail was rendered without its hidden open lid (the viewer frames hidden choices too), and a full thumbnail run would undo that; `audit.py` still reports coplanar faces on some cans, the cookie jar, juice box and milk bottle.
+
+## Food: after the first review of the redraw (2026-12-21)
+- **Markings are part of the surface.** Labels, printed pictures, sear marks, marbling and the pizza-box print are cut into the faces under them (`Food.paint`, seen from the front, top, bottom or an end), so they have no height and cannot flicker.
+- **Rotten shapes of their own** for the four fries, the banana bunch and the bread slices; the other foods still go off by slump, colour and mould patches.
+- **Fries "Plain"** draws one fry buried at the foot of the heap (an option group needs a default node); the last three fries on top are now part of each condition.
+- Glass jars with a label painted on the glass show no label from inside. The mould patches on the other rotten foods are still rounded blobs, and the lettuce and cabbage are still over the 800-triangle budget.
+
+
+
+
+
+
+## Road vehicles drawn from scratch (2026-12-21, branch `fresh/vehicles-2`)
+The nine road and farm vehicles of the browser are now built by `fresh_sedans.py` (sedan, taxi, police), `fresh_wreck.py`, `fresh_vehicles.py` (the other five) and `engines.py`, through `catalog.BUILD["cars_fresh"]` (`fresh_site.py`), which `build_all.py` runs for their FBX. `cars.py` still builds the other colour and condition variants as FBX with the **old** shapes; the nine it and `vehicles.py` used to make under the redrawn ids are skipped (`cars.REDRAWN`). Brief: `docs/assets/briefs/road-vehicles.md`.
+
+- **The driver changed sides.** These are American cars: a model faces -Y, so the driver's left is **+X**. Wheel, pedals, gauges, `Seat_1` and the police spotlight are now at +X, the glove box and passenger at -X (before, they were at -X). A game that stored a seat position has to read it again.
+- **People fit.** `drive_pose.py` poses the shared skeleton (driving, riding, upright, motorcycle) with the hip at the rig's origin: put the rig on `Seat_N` and turn it by the slot's `facing` (degrees about Z from -Y, in the `interactions` files). A people builder can make a Drive clip from it; **no Drive clip is in the people GLBs yet**.
+- **Rear bench** of sedan, taxi, police and pickup: two adults (`Seat_3`, `Seat_5`) and a middle place for a child (`Seat_4`).
+- **Head clearance measured** (cm, seats 1 to 5, farmer, spouse and the others posed): sedan 3.0 / 16.3 / 3.0 / 28.5 / 14.4; taxi 4.2 / 17.5 / 4.2 / 29.7 / 15.6; pickup 3.2 / 16.5 / 3.2 / 28.7 / 14.6; police 3.6 (bareheaded sheriff) / 3.0 / 3.0 / 28.5 / 14.4; van cab 18.4 / 32.0; ambulance cab 27.2 / 44.6; tractor 22.1. A tall hat (the sheriff's) has to come off in the car: people get separate hats.
+- **New parts:** van `SideDoor` (slides back on three rails), ambulance `CabinetDoor_1` / `CabinetDoor_2`. New slots: `Cargo_2` (ambulance cupboard; van), `Cargo_3` (van).
+- **The wreck** keeps its hood standing open: shut, the buckled hood cuts the buckled nose. Its front-left tyre is flat, so `Wheel_FL` sits 9 cm lower.
+- **Van side door** slides 0.85 m and stops short of the rear wheel (a real one also moves outward first; a slide has one axis).
+- **Pickup sills** are at the running board (about 0.4 m), not the cars' 17-20 cm.
+- **Budget:** at most 6,000 triangles each with engine and interior (`tests/test_vehicles.py`); faces buried inside other solids are culled at build time.
+- **Old-named files:** `site/models/` and `site/thumbs/` keep `GV_Sedan_Blue_01`, `GV_Sedan_Red_Damaged_01`, `GV_Van_Brown_01`, `GV_Motorcycle_Red_01` and `GV_Pickup_Blue_01` exactly as on `main`: the old shapes, not in the manifest, so the browser never lists them. They are only there so that a direct link to one of those files still loads; delete them when nothing needs that. A rebuild leaves them alone (`catalog.KEPT_OLD`, `rename_glb.keeping`).
+- **After review:** jambs behind every door seam (`tests/test_vehicle_seams.py`), lamps and grille bars with closed sides, painted markings cut into the panels (`inlay`), flat pieces held along an edge (`tests/test_vehicle_flat_parts.py`), spare wheels strapped to the wall. `office.py` is still not in `build_all.py`, so a full build drops its eight `interactions.json` entries.
+- **After the final review:** windscreen pillars with fixed quarter glass (`screen_pillar`), one straight edge where windscreen meets roof, doors flush, sills and steps closed, hips 7-9 cm above every cushion, the van's fuel flap low behind the driver's door.
+- **At rest:** seat belts hang at the pillar or lie on the cushion (no buckled pose); the spare is in the sedans' boot side, under the pickup's bed and on the van's wheel box; the motorcycle's side stand is folded.
+- **Not checked:** Unity, Godot or Unreal; the vehicles' moving parts clicked one by one in the site's viewer.
+
 ## Insect markings are colour in the surface (2026-12-21)
 The orb-weaver's cross and other markings were separate cones and blocks standing on the body, and several per-face patterns landed on one side only (the top face of an n-sided ring is n-1, not 0). All 27 were rebuilt: marks are cut into the surface (`insect_marks.py`), per-side patterns use `side(n, j)`, wing covers lie on the back (`cover()`), the fuzz of furry bodies is mirrored, and the moth got the third pair of legs it never had (its foot count had been met by body parts). `tests/test_insect_markings.py` checks mirrored colour areas and places, that no marking stands off a body (as its own piece or as part of the skin) and that every surface is closed; it fails on the models before and on bad copies of the orb-weaver and ladybug that it makes itself. Looked at from above, three-quarter and side in headless Blender Workbench, the orb-weaver also in the site's viewer. Not done: clips were not watched one by one (the tests sample them); ladybug spots are facet-shaped rather than round; grasshopper (698), moth (698) and scorpion (698) are close to the 720-triangle limit.
 
@@ -427,6 +467,11 @@ Sizes that differ by more than 15 % on an axis from before the redraw, all kept:
 
 Weak or unchecked: the barn's cupolas are small at thumbnail size, because the height is fixed at 11 m; its upper roof slope is shallow (about 8 degrees) for the same reason. Engine exports were not opened in a game engine; most references were not viewed.
 
+## Appliances, fixtures and arcade machines redrawn (2026-12-21)
+
+49 appliances, fixtures and pieces of equipment were redrawn from scratch in `art/scripts/appliance_*.py` (real hinge lines, drawers on runners, glass over real interiors, slots for what a game puts in), and ten arcade machines added (five cabinets counting the racer, two pinball tables, air hockey, claw machine, skee-ball). Brief with sizes, parts and room inside: `docs/assets/briefs/appliances-fixtures.md`. The site goes to 514 models. `Prop.part(..., on=role)` hangs one moving part from another (the claw from its trolley, the trolley from its carriage). **Not done:** nothing was checked in Unity, Godot or Unreal; the game's FBX exports were not regenerated; a blender and a dishwasher have no model; the lab bench's sink-side front is fixed, as the bowl is behind it. The pinball tables, air hockey and skee-ball are laid out so that a ball or puck can travel; `tests/test_arcade_paths.py` rolls one through the built GLBs. Leads, hoses, ducts and pipes are in one table, `appliance_kit.BACKS`; art and lines are painted into faces with `appliance_kit.painted()`.
+
+
 ## Tools and sports equipment drawn again from scratch (2026-12-21, branch `fresh/tools`)
 
 All `tools/*` models, the toolbox, the hockey puck, the sports equipment and the goals and nets (52 models) were drawn again in `art/scripts/fresh_*.py`; ids, names and origins are kept. The flashlight and the wheelbarrow belong to other branches. The eight balls (`fresh_balls.py`, 420 to 1,620 triangles, seams following the real patterns) came over unchanged in shape from the earlier refresh; `sports.py` is gone too. `hand_tools.py`, `tools_more.py` and `tools_extra.py` are gone (the batch notes above describe what they built).
@@ -439,6 +484,14 @@ All `tools/*` models, the toolbox, the hockey puck, the sports equipment and the
 - Not done: nothing was tried in a game engine; the old batch briefs in `docs/assets/briefs/` were not rewritten; `.claude/skills/blender-assets` still names `sports.py`.
 
 ## Report links in the viewer (2026-12-21, branch `site/report-links`)
+Each model's panel links to the problem and suggestion issue forms, and the footer to the site form, prefilled by field id (`tests/test_site_report_links.py` fails if a form or field is renamed). A report carries the id plus what was changed from how the model loads (options, style, colours, clip, parts opened, closed or turning), read from the page's state when the link is used and capped at 600 characters (`site/report.js`). The footer link sends the address without its query, so no search text goes along. A hash that does not decode is treated as an unknown id. Not checked: the forms as GitHub fills them (nothing was opened or submitted).
+
+## Food: second review (2026-12-21)
+- **Gone off is a shape.** The shared `condition()` shrivels, wrinkles, bends and caves in everything that is not a dish, lets small pieces ride on the surface under them, dulls most faces and lays flat ragged mould. The hot dog has its own split bun and shrivelled grey-green sausage; the donut keeps its shape on top so its toppings still sit on it.
+- **Spots are cut into the skin** (`Food.spot`): banana, pear, potato eyes and patches, strawberry seeds.
+- Jars and bottles already held their contents; the glass is checked with see-through renders.
+
+
 Each model's panel links to the problem and suggestion issue forms, and the footer to the site form, prefilled by field id (`tests/test_site_report_links.py` fails if a form or field is renamed). A report carries the id plus what was changed from how the model loads (options, style, colours, clip, parts opened, closed or turning), read from the page's state when the link is used and capped at 600 characters (`site/report.js`). The footer link sends the address without its query, so no search text goes along. A hash that does not decode is treated as an unknown id. The owner opened a prefilled problem form on GitHub and its title and model were filled in; the other two forms were not opened there.
 
 ## Back from an expanded model (2026-12-21, branch `fix/viewer-back`)
