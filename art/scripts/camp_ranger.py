@@ -9,10 +9,12 @@ import importlib
 import sys
 from pathlib import Path
 
+import bpy
+
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import common
 import props_lib
-import big_parts
+import big_parts as bp
 import big_building
 import fresh_inlay
 import house_parts as hp
@@ -24,7 +26,7 @@ import house_building as hb
 import house_plan
 import camp_build as cb
 
-for _m in (common, props_lib, big_parts, big_building, fresh_inlay, hp, hc, house_porch, house_roof, house_trim, hb, house_plan, cb):
+for _m in (common, props_lib, bp, big_building, fresh_inlay, hp, hc, house_porch, house_roof, house_trim, hb, house_plan, cb):
     importlib.reload(_m)
 
 from house_plan import BACK, BATH, EAST, FRONT, FRONT_LEAF, K_GROUND, K_OUTER, LIVING, PANEL, ROOM, WEST, door, plan, style, window
@@ -54,12 +56,20 @@ BREAST = ((0.1, 0.55), (2.55, 4.05))
 NICHE = ((2.9, 3.7), 0.8)
 CHIMNEY_BREAST = ((0.1, 0.42), (2.8, 3.8))
 BOARD_HIGH = 0.29            # an inside wall board
-FLOOR_BOARD = 0.3
+FLOOR_BOARD = 0.2
 BOARDS = ("wood_light", "tan")
-FLOOR_TONES = ("fabric_brown", "wood_dark")
+FLOOR_TONES = ("wood_dark", "bark")
+CEILING_TONES = ("tan_uniform", "khaki_dark")
+CEILING_BOARD = 0.25
+BEAMS = (1.3, 2.55, 4.05, 5.3)          # the middles of the office's ceiling beams, clear of the chimney breast
+BEAM = (0.14, 0.18)                     # across, deep
+# the two looks of the fireplace, the one shown first
+FIRE, FIRE_OUT, BURNING = "Fire", "Out", "Burning"
+FIRE_AT = (0.36, 3.36, 0.3)             # the middle of the flames, over the floor
 SIGN = (2.2, (2.62, 2.98))   # its width and the heights it covers on the porch's eave
 K_STONE, K_STONE_B, K_PLINTH, K_POST = "stone", "stone_b", "plinth", "post"
 K_LOG, K_SAWN, K_BOARD, K_TRIM = "log", "log_end", "sign", "trim"
+K_BOARD_BEAM = "beam"
 
 
 def _ground():
@@ -79,7 +89,7 @@ PLAN = plan((9.0, 6.6), FLOOR, {K_GROUND: _ground()}, [K_GROUND], {"kind": "gabl
             porch_steps=[(BACK, 1.5)], board=cb.ROW, trim_proud=BUCK, inside_doors={PANEL: LEAF, FRONT_LEAF: LEAF})
 STYLE = style(FLOOR, {"wall": "stucco", K_TRIM: "dark_brown", "roof": "roof_green", "front_door": "pine", K_PLINTH: "rock",
                       K_POST: "teddy", "deck": "wood_grey", K_LOG: "teddy", K_SAWN: "hair_blond", K_BOARD: "rust_dark", "letter": "cream",
-                      "mortar": "grey_suit", K_STONE_B: "concrete", "stone_c": "dead_wood"}, inside="wallpaper", floor=FLOOR_TONES[0])
+                      "mortar": "grey_suit", K_BOARD_BEAM: "teddy", K_STONE_B: "concrete", "stone_c": "dead_wood"}, inside="wallpaper", floor=FLOOR_TONES[0])
 STYLE["inside"].update(dict.fromkeys((LIVING, ROOM), BOARDS[0]))
 
 
@@ -274,9 +284,8 @@ class Cabin(hb.House):
         outline = [(-hb.HALF - deep, SHOULDER), (-hb.HALF - slim, SHOULDER), (-hb.HALF - slim, rise)]
         hp.prism_y(soup, outline, (y0, y1), stone)
 
-    def _cap(self):
-        super()._cap()
-        body, low = self.levels[self.n], self.floor_z(self.n)
+    def _chimney_top(self, body):
+        low = self.floor_z(self.n)
         top = self.gable.over_top(self.depth / 2) + CHIMNEY_ABOVE
         deep, (y0, y1) = SHAFT
         x = (-hb.HALF - deep, -hb.HALF)
@@ -311,19 +320,43 @@ class Cabin(hb.House):
         body.box((x[0], x[0] + 0.05), (a, b), (z, head), soot)
 
     def _fire(self, body, z):
-        """The stone slabs of the hearth, two logs on the fire and its flames."""
+        """The stone slabs of the hearth and two logs on the fire."""
         (x0, x1), (y0, y1) = HEARTH
         front = BREAST[0][1]
         (a, b), _ = NICHE
         body.box((front - 0.03, x1), (y0, y1), (z, z + 0.07), self.colours[K_STONE_B])
         body.box((BREAST[0][0] + 0.05, front - 0.03), (a, b), (z, z + 0.05), self.colours["soot"])
         for x, high, lean in ((0.27, 0.1, 0.05), (0.42, 0.1, -0.05)):
-            cb.pole(body, ((x - lean, a + 0.1, z + high), (x + lean, b - 0.1, z + high)), 0.055, "bark", self.colours[K_SAWN], n=6)
+            cb.pole(body, ((x - lean, a + 0.1, z + high), (x + lean, b - 0.1, z + high)), 0.055, "log", self.colours[K_SAWN], n=6)
+
+    def _flames(self, soup, z):
         for x, y, high, radius, colour in ((0.33, 3.18, 0.34, 0.09, "food_orange"), (0.36, 3.36, 0.46, 0.11, "glow_amber"),
                                            (0.32, 3.52, 0.3, 0.08, "food_orange")):
             rings = [[(x + radius * u, y + radius * v, z + 0.09) for u, v in ((0.7, 0), (0, 1), (-0.7, 0), (0, -1))],
                      [(x + 0.004 * u, y + 0.004 * v, z + high) for u, v in ((1, 0), (0, 1), (-1, 0), (0, -1))]]
-            hp.solid(body, rings, colour)
+            hp.solid(soup, rings, colour)
+
+    def _ash(self, soup, z):
+        """What lies under the logs while nothing burns."""
+        (a, b), _ = NICHE
+        soup.box((0.2, 0.5), (a + 0.08, b - 0.08), (z + 0.045, z + 0.062), "grey_suit")
+
+    # ----- the ceiling ---------------------------------------------------------------------------------------------------
+    def _ceiling_boards(self, body, z):
+        """Boards under the ceiling at z over the office and the bunk room, and beams across the office from wall to wall."""
+        for x, y in (((0.05, 5.5), (0.05, self.depth - 0.05)), ((5.5, self.width - 0.05), (0.05, 3.7))):
+            joints = [x[0] + CEILING_BOARD * i for i in range(1, int((x[1] - x[0]) / CEILING_BOARD) + 1)]
+
+            def paint(_normal, centre, joints=joints):
+                return CEILING_TONES[sum(j < centre[0] for j in joints) % 2]
+            body.box(x, y, (z - 0.012, z + 0.004), paint, cuts=(joints, (), ()))
+        for y in BEAMS:
+            body.box((0.05, 5.5), (y - BEAM[0] / 2, y + BEAM[0] / 2), (z - BEAM[1], z - 0.008), self.colours[K_BOARD_BEAM])
+
+    def _cap(self):
+        super()._cap()
+        self._ceiling_boards(self.levels[self.n], self.floor_z(0) + self.ceiling)
+        self._chimney_top(self.levels[self.n])
 
     def storey(self, k):
         super().storey(k)
@@ -334,6 +367,37 @@ class Cabin(hb.House):
         mantel = z + NICHE[1] + 0.34 + 0.08
         cb.pole(body, ((x1 + 0.02, y[0] - 0.15, mantel), (x1 + 0.02, y[1] + 0.15, mantel)), 0.1, self.colours[K_LOG], self.colours[K_SAWN])
         self.slot("Fireplace", (x1 + 0.3 - self.width / 2, sum(y) / 2 - self.depth / 2, z + 0.07), (0.4, 1.4, 0.5))
+
+    # ----- the fire, which can be shown or hidden ------------------------------------------------------------------------
+    def finish(self, collection_name=None):
+        root, coll = super().finish(collection_name)
+        pre = common.name_prefix()
+        storey = next(o for o in coll.all_objects if o.get("storey") == 0)
+        z = self.floor_z(0)
+        for order, (choice, draw) in enumerate(((FIRE_OUT, self._ash), (BURNING, self._flames))):
+            soup = bp.Solids()
+            draw(soup, z)
+            obj, _ = self._object(f"{FIRE}_{choice}", soup, (self.width / 2, self.depth / 2, z), coll)
+            obj.parent, obj.location = storey, (0.0, 0.0, 0.0)
+            obj["option_group"], obj["option"], obj["option_default"], obj["option_order"] = FIRE, choice, choice == FIRE_OUT, order
+        self._fire_markers(root, coll, pre)
+        return root, coll
+
+    def _fire_markers(self, root, coll, pre):
+        """The light and the crackle on the flames; `option` says which look they belong to."""
+        x, y, high = FIRE_AT
+        at = (round(x - self.width / 2, 4), round(y - self.depth / 2, 4), round(self.floor_z(0) + high, 4))
+        common_fields = {"position": list(at), "when": "on", "option": [FIRE, BURNING]}
+        emitters = {"Light_Fire": {"kind": "light", "colour": "flame", "range": 5, "intensity": 1.0, "flicker": True, "shape": "point",
+                                   **common_fields},
+                    "Sound_Crackle": {"kind": "sound", "event": "fire_crackle", "loop": True, "loudness": 0.2, **common_fields}}
+        for name in emitters:
+            marker = bpy.data.objects.new(pre + name, None)
+            marker.empty_display_size = 0.05
+            coll.objects.link(marker)
+            marker.parent, marker.location = root, at
+        reg = props_lib.INTERACTIONS[self.name]
+        reg["emitters"], reg["traits"] = emitters, ["noisy"]
 
 
 def build():

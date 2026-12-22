@@ -101,5 +101,44 @@
    ],
    "part": null
   }
- }
+ },
+ "emitters": {
+  "Light_Fire": {
+   "kind": "light",
+   "colour": "flame",
+   "range": 5,
+   "intensity": 1.0,
+   "flicker": true,
+   "shape": "point",
+   "position": [
+    -4.14,
+    0.06,
+    0.66
+   ],
+   "when": "on",
+   "option": [
+    "Fire",
+    "Burning"
+   ]
+  },
+  "Sound_Crackle": {
+   "kind": "sound",
+   "event": "fire_crackle",
+   "loop": true,
+   "loudness": 0.2,
+   "position": [
+    -4.14,
+    0.06,
+    0.66
+   ],
+   "when": "on",
+   "option": [
+    "Fire",
+    "Burning"
+   ]
+  }
+ },
+ "traits": [
+  "noisy"
+ ]
 }

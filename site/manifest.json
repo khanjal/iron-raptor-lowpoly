@@ -14034,6 +14034,197 @@
    ]
   },
   {
+   "id": "GB_LookoutTower_01",
+   "name": "Fire lookout tower",
+   "type": "building/camp/lookout",
+   "tags": [
+    "brown-timber-brown-roof",
+    "brown-timber-green-roof",
+    "brown-timber-rust-roof",
+    "cab",
+    "campground",
+    "camping",
+    "catwalk",
+    "enterable",
+    "fire",
+    "forest",
+    "gray-timber-brown-roof",
+    "gray-timber-green-roof",
+    "gray-timber-rust-roof",
+    "grey-timber-brown-roof",
+    "grey-timber-green-roof",
+    "grey-timber-rust-roof",
+    "lookout",
+    "new",
+    "park",
+    "rural",
+    "stairs",
+    "tower",
+    "walk-through",
+    "watchtower"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 7660,
+   "size": [
+    7.84,
+    13.75,
+    10.84
+   ],
+   "glb": "models/GB_LookoutTower_01.glb",
+   "thumb": "thumbs/GB_LookoutTower_01.png",
+   "parts": {
+    "CabDoor": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.64,
+      9.0,
+      -2.18
+     ],
+     "limit": -95.0,
+     "rest": 0.0,
+     "label": "Cab door",
+     "short": "Cab",
+     "group": "Doors"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "storeys": [
+    {
+     "name": "Floor 1",
+     "node": "Storey1"
+    },
+    {
+     "name": "Roof",
+     "node": "Roof"
+    }
+   ],
+   "interactions": "models/GB_LookoutTower_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Timber",
+     "swatch": 80,
+     "hex": "#A9784A"
+    },
+    {
+     "part": "Braces",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    },
+    {
+     "part": "Stair treads",
+     "swatch": 146,
+     "hex": "#C49A5E"
+    },
+    {
+     "part": "Roof",
+     "swatch": 91,
+     "hex": "#3F5F46"
+    },
+    {
+     "part": "Cab walls",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    },
+    {
+     "part": "Trim",
+     "swatch": 36,
+     "hex": "#4A3322"
+    },
+    {
+     "part": "Shutters and door",
+     "swatch": 52,
+     "hex": "#2F5A3A"
+    },
+    {
+     "part": "Deck and floor",
+     "swatch": 139,
+     "hex": "#6B4A2E",
+     "with": [
+      51
+     ]
+    },
+    {
+     "part": "Inside walls",
+     "swatch": 0,
+     "hex": "#C9A06A",
+     "with": [
+      35
+     ]
+    },
+    {
+     "part": "Ceiling",
+     "swatch": 21,
+     "hex": "#B79A6A",
+     "with": [
+      143
+     ]
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown timber, green roof",
+     "hex": "#A9784A",
+     "swap": {}
+    },
+    {
+     "name": "Brown timber, brown roof",
+     "hex": "#A9784A",
+     "swap": {
+      "91": "#5A4630"
+     }
+    },
+    {
+     "name": "Brown timber, rust roof",
+     "hex": "#A9784A",
+     "swap": {
+      "91": "#8A4A30"
+     }
+    },
+    {
+     "name": "Gray timber, green roof",
+     "hex": "#8B8578",
+     "swap": {
+      "80": "#8B8578",
+      "1": "#6E685E",
+      "146": "#A8A196",
+      "139": "#77716A",
+      "51": "#77716A"
+     }
+    },
+    {
+     "name": "Gray timber, brown roof",
+     "hex": "#8B8578",
+     "swap": {
+      "80": "#8B8578",
+      "1": "#6E685E",
+      "146": "#A8A196",
+      "139": "#77716A",
+      "51": "#77716A",
+      "91": "#5A4630"
+     }
+    },
+    {
+     "name": "Gray timber, rust roof",
+     "hex": "#8B8578",
+     "swap": {
+      "80": "#8B8578",
+      "1": "#6E685E",
+      "146": "#A8A196",
+      "139": "#77716A",
+      "51": "#77716A",
+      "91": "#8A4A30"
+     }
+    }
+   ]
+  },
+  {
    "id": "GB_RangerCabin_01",
    "name": "Ranger station",
    "type": "building/camp/ranger-station",
@@ -14067,7 +14258,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 14118,
+   "triangles": 14574,
    "size": [
     10.45,
     6.31,
@@ -14151,6 +14342,23 @@
    },
    "clips": [],
    "variants": [],
+   "options": [
+    {
+     "name": "Fire",
+     "default": "Out",
+     "none": null,
+     "choices": [
+      {
+       "name": "Out",
+       "node": "Fire_Out"
+      },
+      {
+       "name": "Burning",
+       "node": "Fire_Burning"
+      }
+     ]
+    }
+   ],
    "storeys": [
     {
      "name": "Floor 1",
@@ -14162,6 +14370,7 @@
     }
    ],
    "interactions": "models/GB_RangerCabin_01.interactions.json",
+   "lights": 1,
    "paintable": [
     {
      "part": "Logs",
@@ -14208,10 +14417,18 @@
     },
     {
      "part": "Room floors",
-     "swatch": 58,
-     "hex": "#7A5A44",
+     "swatch": 1,
+     "hex": "#6B4A2E",
      "with": [
-      1
+      51
+     ]
+    },
+    {
+     "part": "Ceiling",
+     "swatch": 21,
+     "hex": "#B79A6A",
+     "with": [
+      143
      ]
     }
    ],

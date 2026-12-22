@@ -1,6 +1,7 @@
 """GB_RangerCabin_01: floors, roof, panes, faces, doorways 1.20 x 2.20 clear with the leaf open, and a walker 1.0 m wide to every room over
 steps of 0.20 at most (docs/assets/briefs/campground-buildings.md)."""
 import contextlib
+import json
 import unittest
 
 from tests import building_checks as checks
@@ -87,6 +88,19 @@ class RangerCabin(unittest.TestCase):
                     last = here
                 self.assertLessEqual(max(rises), STEP_MAX)
                 self.assertAlmostEqual(last, FLOOR, delta=0.01)
+
+    def test_the_flames_are_an_option_hidden_at_first(self):
+        fire = big.manifest_entry(MODEL)["options"][0]
+        self.assertEqual(("Fire", "Out", ["Out", "Burning"]), (fire["name"], fire["default"], [c["name"] for c in fire["choices"]]))
+        emitters = json.loads((MODELS / (MODEL + ".interactions.json")).read_text(encoding="utf-8"))["emitters"]
+        self.assertEqual(["Fire", "Burning"], emitters["Light_Fire"]["option"])
+
+    def test_the_beams_leave_headroom(self):
+        heights = checks.columns(checks.body_of(MODEL))
+        for x, y in ((x / 2 - 3.5, y) for x in range(9) for y in (-2.0, -0.75, 0.75, 2.0)):      # the office, clear of the mantel
+            with self.subTest((x, y)):
+                above = min(h for h, _ in heights(x + 0.013, y + 0.013) if h > FLOOR + 0.5)
+                self.assertGreaterEqual(above - FLOOR, 2.3)
 
     def test_it_is_within_its_budget(self):
         glass, solid = checks.surfaces(MODEL)
