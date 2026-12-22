@@ -102,6 +102,8 @@ REALISTIC = {
     "sci-fi": ["Grey", "White", "Blue", "Black", "Green", "Purple"],
     "nature": ["Green", "Brown", "Grey", "Yellow"],
     "equipment": ["Grey", "Black", "Red", "Yellow", "Blue"],
+    "containers": ["Blue", "Black", "Red", "Green", "Grey", "White", "Brown", "Orange", "Yellow"],
+    "street": ["Yellow", "Orange", "Red", "Black", "Green", "Grey", "White"],
 }
 MAX_PARTS = 5          # a model offers at most this many colour boxes
 MIN_SHARE = 0.03       # a swatch that covers less of the surface than this is not offered
