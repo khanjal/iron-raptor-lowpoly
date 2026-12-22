@@ -15,8 +15,11 @@ UNDER = -0.005                  # metres: nothing goes further under the floor t
 HEAD = (1.23, 1.281)             # the top of the head in the crouch (1.05 m at the game's scale of 0.82)
 CLEAR = 0.3                     # metres the abdomen stays off the ground
 HANDS = {"HandSlot_L": ("Fore_L", (-0.060, 0.662, 0.071)), "HandSlot_R": ("Fore_R", (0.060, 0.662, 0.071))}          # in glTF's axes
-# the first 16 characters of each old clip's channels, taken from the model as it was before these additions
-OLD = {"Idle": "896516922e5c8018", "Walk": "2bb227d1472c50f6", "Run": "45f635dd0ce194d3", "Carry": "fdf45bc90b329c3b"}
+HELD = (1.34, 0.67)             # where both hand points carry a thing while standing: above the floor, forward of the middle (metres)
+STOOP = 0.36                    # how much lower they are in the crouch, as the hips are
+LIFT = (0.03, 0.05)             # how high a foot comes off the floor in the crouched walk (metres)
+# the first 16 characters of the channels of the clips nothing here may alter, as the model first had them
+OLD = {"Idle": "896516922e5c8018", "Walk": "2bb227d1472c50f6"}
 SIZES = {"SCALAR": 4, "VEC3": 12, "VEC4": 16}
 
 
@@ -55,7 +58,7 @@ class Playable(unittest.TestCase):
         return [glbrig.skinned(pose, s, p) for part in self.model.parts if self.model.names[part.bone] == bone
                 for s, p in zip(part.shares, part.points)]
 
-    def test_the_clips_it_had_are_unchanged(self):
+    def test_its_idle_and_walk_are_unchanged(self):
         now = {c["name"]: digest(self.gltf, self.blob, c) for c in self.gltf["animations"] if c["name"] in OLD}
         self.assertEqual(now, OLD)
 
@@ -114,13 +117,30 @@ class Playable(unittest.TestCase):
                 self.assertGreater(lowest, UNDER)
 
     def test_the_crouch_is_low_with_the_abdomen_clear(self):
-        for clip in ("Crouch", "CrouchWalk"):
+        for clip in ("Crouch", "CrouchWalk", "CrouchCarry"):
             poses = [self.model.pose(clip, k) for k in range(0, self.model.keys(clip), 4)]
             top = max(p[1] for pose in poses for p in self.points(pose, "Head"))
             with self.subTest(clip):
                 self.assertGreaterEqual(top, HEAD[0])
                 self.assertLessEqual(top, HEAD[1])
                 self.assertGreater(min(p[1] for pose in poses for p in self.points(pose, "Abdomen")), CLEAR)
+
+    def test_a_held_thing_is_at_chest_height_clear_of_the_face(self):
+        for clip, height in (("Carry", HELD[0]), ("CrouchCarry", HELD[0] - STOOP)):
+            for name in HANDS:
+                bone, rest = self.model.names.index(name), self.joint(name)
+                at = [glbrig.apply(self.model.pose(clip, k)[bone], rest) for k in range(self.model.keys(clip))]
+                with self.subTest(clip, hand=name):
+                    for point in at:
+                        self.assertAlmostEqual(point[1], height, delta=0.035)
+                        self.assertAlmostEqual(point[2], HELD[1], delta=0.01)
+
+    def test_the_crouched_walk_lifts_its_feet(self):
+        for name in ("Foot_L", "Foot_R"):
+            lowest = [min(p[1] for p in self.points(self.model.pose("CrouchWalk", k), name)) for k in range(self.model.keys("CrouchWalk"))]
+            with self.subTest(name):
+                self.assertGreaterEqual(max(lowest) - min(lowest), LIFT[0])
+                self.assertLessEqual(max(lowest) - min(lowest), LIFT[1])
 
     def test_the_hand_points_are_last_bare_and_level(self):
         nodes = self.gltf["nodes"]

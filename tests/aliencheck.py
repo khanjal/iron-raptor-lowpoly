@@ -4,7 +4,7 @@ import math
 import unittest
 from itertools import combinations
 
-from tests import alienlimbs, glbrig
+from tests import aliendepth, alienlimbs, glbrig
 from tests.glbflicker import flicker
 from tests.test_clean_mesh import shape
 from tests.test_flush_marks import triangles
@@ -95,6 +95,15 @@ class Race(Models):
 
     def test_three_models(self):
         self.assertEqual(len(self.models), 3)
+
+    def test_no_limb_sinks_into_another_or_the_body(self):
+        """Every clip over its whole loop, as deep as DEEP or what aliendepth.MEANT allows."""
+        for aid, model in self.models.items():
+            depths = aliendepth.Depths(model)
+            for clip in model.clips:
+                with self.subTest(aid, clip=clip):
+                    found = depths.clip(clip, known=aliendepth.DEEP)
+                    self.assertEqual({f"{a}>{b}": round(deep, 3) for (a, b), (deep, _) in found.items() if deep > aliendepth.allowed(aid, a, b)}, {})
 
     def test_no_part_of_a_walker_comes_loose(self):
         for aid, model, _ in self.walking():

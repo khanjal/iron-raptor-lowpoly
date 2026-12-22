@@ -66397,7 +66397,8 @@
     "Scuttle",
     "Sprint",
     "Crouch",
-    "CrouchWalk"
+    "CrouchWalk",
+    "CrouchCarry"
    ],
    "gaits": {
     "Walk": {
