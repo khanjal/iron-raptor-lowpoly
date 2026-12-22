@@ -112,8 +112,7 @@ class Playable(unittest.TestCase):
     def test_nothing_goes_under_the_floor(self):
         for clip in self.model.clips:
             with self.subTest(clip):
-                lowest = min(p[1] for k in range(self.model.keys(clip)) for part in self.model.parts
-                             for p in self.points(self.model.pose(clip, k), self.model.names[part.bone]))
+                lowest = min(self.model.lowest_under(self.model.pose(clip, k), UNDER + 0.001) for k in range(self.model.keys(clip)))
                 self.assertGreater(lowest, UNDER)
 
     def test_the_crouch_is_low_with_the_abdomen_clear(self):

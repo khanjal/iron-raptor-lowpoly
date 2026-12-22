@@ -6,7 +6,7 @@ as far from the joint as the limb is buried in the body at rest and then as far 
 a joint dips by up to its own half width), never past SOCKET of the limb's length."""
 import math
 
-from tests import alienlimbs, glbrig
+from tests import alienlimbs, fastskin, glbrig
 
 SOCKET = 0.3              # of a limb's length: the most of its root end that may work inside what it grows from
 DEEP = 0.01               # metres one part may go into another
@@ -22,7 +22,7 @@ MEANT = (
     ("GA_Watcher_03", "Head", "Neck", 0.030, "the hood hangs over the neck"),
 )
 SLOW = 150                # keys: a clip longer than this moves slowly
-CELL = 0.0025             # a part that has moved less than this against another (rounded matrix) is as deep in it as before
+CELL = 0.00001            # a part that has not moved against another (its matrix rounded to this) is as deep in it as before
 
 
 def _weights():
@@ -119,6 +119,49 @@ class _Solid:
         return known
 
 
+def step_of(model, clip):
+    """Every other key is looked at, or every fourth of a long (slow) clip."""
+    return 4 if model.keys(clip) > SLOW else 2
+
+
+def last_of(model, clip):
+    """One past the last key to look at: the last key of a loop is its first again."""
+    return max(model.keys(clip) - 1, 1)
+
+
+class _Moment:
+    """A model in one pose: each part's box in the world, and what else is asked for more than once."""
+
+    def __init__(self, model, pose):
+        self.model, self.pose = model, pose
+        self.boxes, self.backs, self.points, self.taken = {}, {}, {}, {}
+
+    def placed(self, i):
+        """Where the pose takes the corners of soft part i."""
+        if i not in self.points:
+            part = self.model.parts[i]
+            self.points[i] = fastskin.Skinning(part.points, part.shares, range(len(part.points))).place(self.pose)
+        return self.points[i]
+
+    def samples(self, i):
+        if i not in self.taken:
+            self.taken[i] = _samples(self.model.parts[i], self.placed(i))
+        return self.taken[i]
+
+    def box(self, i):
+        if i not in self.boxes:
+            still = self.model.still[i]
+            self.boxes[i] = alienlimbs._bounds(self.placed(i)) if still is None else alienlimbs._moved(self.pose[self.model.parts[i].bone], still)
+        return self.boxes[i]
+
+    def back(self, j):
+        """From the world to rigid part j's rest place."""
+        bone = self.model.parts[j].bone
+        if bone not in self.backs:
+            self.backs[bone] = alienlimbs._inverse(self.pose[bone])
+        return self.backs[bone]
+
+
 class Depths:
     """The sinking of one model's limbs, at any pose."""
 
@@ -179,32 +222,34 @@ class Depths:
 
     def at(self, pose, known=0.0):
         """{(part, the part it is in): depth} for those deeper than `known`."""
-        out, parts, soft = {}, self.model.parts, {}
+        out, moment = {}, _Moment(self.model, pose)
         for i, j, free, box in self.pairs:
-            solid = self.solids[j]
-            back = alienlimbs._inverse(pose[parts[j].bone])
-            if parts[i].soft:
-                if i not in soft:
-                    soft[i] = _samples(parts[i], [glbrig.skinned(pose, s, p) for s, p in zip(parts[i].shares, parts[i].points)])
-                deep = solid.deepest((glbrig.apply(back, soft[i][n]) for n in free), known)
-            else:
-                move = glbrig.times(back, pose[parts[i].bone])
-                if not alienlimbs._meet(alienlimbs._moved(move, box), solid.box):
-                    continue
-                place = (i, j) + tuple(round(v / CELL) for row in move for v in row)
-                if place not in self.seen:
-                    self.seen[place] = solid.deepest((glbrig.apply(move, self.rest[i][n]) for n in free), known)
-                deep = self.seen[place]
+            if not alienlimbs._meet(moment.box(i), moment.box(j)):          # apart in the world: nothing of the one is in the other
+                continue
+            deep = self._soft(moment, i, j, free, known) if self.model.parts[i].soft else self._rigid(moment, i, j, free, box, known)
             if deep > known:
                 out[(i, j)] = deep
         return out
 
-    def clip(self, clip, step=None, known=0.0):
-        """{(bone of the one, bone of the other): (the deepest, at which key)} over a whole clip: every other key, or every fourth of a long
-        (slow) one."""
+    def _soft(self, moment, i, j, free, known):
+        back, points = moment.back(j), moment.samples(i)
+        return self.solids[j].deepest((glbrig.apply(back, points[n]) for n in free), known)
+
+    def _rigid(self, moment, i, j, free, box, known):
+        solid, move = self.solids[j], glbrig.times(moment.back(j), moment.pose[self.model.parts[i].bone])
+        if not alienlimbs._meet(alienlimbs._moved(move, box), solid.box):
+            return 0.0
+        place = (i, j) + tuple(round(v / CELL) for row in move for v in row)
+        if place not in self.seen:
+            self.seen[place] = solid.deepest((glbrig.apply(move, self.rest[i][n]) for n in free), known)
+        return self.seen[place]
+
+    def clip(self, clip, step=None, known=0.0, span=None):
+        """{(bone of the one, bone of the other): (the deepest, at which key)} over a whole clip (or the keys from span[0] to before span[1]):
+        every step_of(clip) keys."""
         out, names = {}, [self.model.names[p.bone] for p in self.model.parts]
-        step = step or (4 if self.model.keys(clip) > SLOW else 2)
-        for key in range(0, max(self.model.keys(clip) - 1, 1), step):
+        step = step or step_of(self.model, clip)
+        for key in range(*(span or (0, last_of(self.model, clip))), step):
             for (i, j), deep in self.at(self.model.pose(clip, key), known).items():
                 pair = names[i], names[j]
                 if deep > out.get(pair, (0.0, 0))[0]:

@@ -644,7 +644,7 @@ Up to 62 rem wide the viewer sheet does not scroll any more: the model keeps the
 
 ## Alien clips: nothing sinks into anything (2026-12-22)
 
-Every clip of all 21 aliens is measured on the exported GLB: no part goes more than 1 cm into another limb or the body (`tests/aliendepth.py`, run per race by `tests/aliencheck.py`). Not counted: what is already inside at rest, and the socket round a limb's first joint. Overlaps that are meant are listed with their reason and depth in `aliendepth.MEANT`: energy beings (light), the signal iris, blade roots and threaded rings, one phasing body, the synthetic biologics' hoses, one watcher's hood.
+Every clip of all 21 aliens is measured on the exported GLB: no part goes more than 1 cm into another limb or the body (`tests/aliendepth.py`, run per race by `tests/aliencheck.py`, in worker processes: `tests/inworkers.py`). Not counted: what is already inside at rest, and the socket round a limb's first joint. Overlaps that are meant are listed with their reason and depth in `aliendepth.MEANT`: energy beings (light), the signal iris, blade roots and threaded rings, one phasing body, the synthetic biologics' hoses, one watcher's hood.
 
 Clips changed to pass: crawler 1 and 2 (walk or run), the three insectoids, the three synthetic biologics (idle turn smaller, head 1 cm forward, the brute's run arm out), watcher 1 (head held forward). Stride and stance times are untouched, so travel speeds are the same. Insectoid_01 also: Carry brought down to chest height, CrouchWalk lifts its feet 4 to 5 cm, new CrouchCarry. **Looked at:** the worst frame before and after, front and side. **Not done:** tried in an engine.
 
