@@ -7,7 +7,7 @@ import common
 import wrecks
 from bldg_parts import (Plan, Roof, SLOT_BASE, SLOT_DOOR, SLOT_FLOOR, SLOT_ROOF, SLOT_TRIM, SLOT_WALL, chimney, corner_boards, door, dress, face,
                         floors, gable, porch, rail, steps, walls, win, window)
-from shapes import (BLACK, HINGE, above_ground, hinge_barrel, CLOTH_RED, CONCRETE, METAL_DARK, METAL_GALV, PAINT_WHITE, RUBBER, WOOD_GREY, WOOD_LIGHT, chamfer_box, hull,
+from shapes import (BLACK, CLEAR_GLASS, HINGE, above_ground, hinge_barrel, CLOTH_RED, CONCRETE, METAL_DARK, METAL_GALV, PAINT_WHITE, RUBBER, WOOD_GREY, WOOD_LIGHT, chamfer_box, hull,
                     prism_x, prism_y, tube)
 
 Prop = props_lib.Prop
@@ -22,14 +22,14 @@ def slab(p, w, d, z0, z1):
 def trailer_shell(p, plan):
     """Raised body with rounded eaves, a coloured stripe and a skirt."""
     sides = {"front": [(2.0, 1.0, 0, 2.06), win(5.0, 1.2), win(9.0, 1.2), win(12.0, 0.9)],
-             "back": [win(2.0, 1.0), win(6.0, 1.2), win(10.0, 1.2)], "left": [win(1.0, 1.0, 1.0, 1.0)], "right": [(1.2, 0.9, 0, 2.0)]}
+             "back": [win(2.0, 1.0), win(6.0, 1.2), win(10.0, 1.2)], "left": [win(1.0, 1.0, 1.0, 1.0)], "right": [win(1.35, 0.9)]}
     walls(p, plan, 2.5, sides)
     dress(p, plan, sides, floor=0.01, front=("trailer", "porcelain"))
     floors(p, plan, (0.01, 2.5))
     hw, hd = plan.w / 2, plan.d / 2
     for y in (-hd - 0.13, hd + 0.13):
         for x0, x1 in ((-hw - 0.12, -hw + 1.9), (-hw + 3.1, hw + 0.12)) if y < 0 else ((-hw - 0.12, hw + 0.12),):
-            p.box(CLOTH_RED, ((x0 + x1) / 2, y, plan.z0 + 0.45), (x1 - x0, 0.03, 0.22))
+            p.box(CLOTH_RED, ((x0 + x1) / 2, y * (hd + 0.127) / (hd + 0.13), plan.z0 + 0.45), (x1 - x0, 0.004, 0.22))
     trailer_skirt(p, plan)
     top = plan.z0 + 2.5
     trailer_roof(p, top)
@@ -103,49 +103,75 @@ def trailer():
     return p
 
 
+# The garage door is one rigid panel behind the jambs. Two arms carry it on pins inside the garage: it swings up about them, most of it out over the
+# drive, and ends flat under the lintel.
+DOOR_X = (-2.397, 2.597)
+DOOR_Y = (-2.872, -2.832)                                                  # just inside the wall's inner face
+ARM_PIN = (-2.452, 1.81)                                                   # (y, z) of the pins the arms turn on
+LIGHTS = tuple((-1.75 + i * 1.23 - 0.39, -1.75 + i * 1.23 + 0.39) for i in range(4))
+LIGHT_Z = (1.88, 2.08)
+
+
 def rollup_door(p):
-    """The garage door: one ribbed panel with a row of lights, hinged along its top inside the lintel, that tilts in and up."""
-    pin, top = 0.012, 2.3
-    y, z = -2.875 + pin, top - pin
+    """The one-piece tilt-up door with its row of windows, on two sprung arms."""
     wrecked = wrecks.ACTIVE.get("rollup")
     lows = (0.95, 1.5) if wrecked else (0.105, 0.105)
-    hinge_barrel(p, METAL_GALV, (-2.39, y, z), (2.59, y, z), pin, False, knuckles=9)
-    with p.part("Door", pivot=(0.1, y, z), kind=HINGE, axis="x", limit=90.0):
-        hinge_barrel(p, METAL_GALV, (-2.39, y, z), (2.59, y, z), pin, True, knuckles=9)
-        hull(p, SLOT_DOOR, [(x, d, h) for x, low in ((-2.397, lows[0]), (2.597, lows[1])) for d in (-2.935, -2.875) for h in (low, z - 0.0015)])
-        for joint in (0.66, 1.21, 1.76):                                   # the lines between its sections
-            if joint > max(lows):
-                p.box(METAL_DARK, (0.1, -2.9365, joint), (4.99, 0.005, 0.022))
-        for x, way in ((-2.397, -1), (2.597, 1)):                          # a roller on a stub axle at each section
-            for level in (0.3, 0.93, 1.48, 2.05):
-                if level > max(lows):
-                    p.box(METAL_GALV, (x, -2.849, level), (0.07, 0.0515, 0.03))
-                    p.cyl(RUBBER, (x + way * 0.05, -2.832, level), 0.034, 0.032, n=8, axis="x")
-        for i in range(4):
-            x = -1.75 + i * 1.23
-            p.box(SLOT_TRIM, (x, -2.945, 2.0), (0.9, 0.024, 0.3))
-            p.box(BLACK, (x, -2.962, 2.0), (0.78, 0.016, 0.2))
+    (y0, y1), (py, pz), (x0, x1) = DOOR_Y, ARM_PIN, DOOR_X
+    pins = [(x + way * 0.073, way) for x, way in ((x0, -1), (x1, 1))]
+    for x, way in pins:
+        arm_stand(p, x, way)
+    with p.part("Door", pivot=(0.1, py, pz), kind=HINGE, axis="x", limit=-90.0):
+        hull(p, SLOT_DOOR, [(x, d, h) for x, low in ((x0, lows[0]), (x1, lows[1])) for d in (y0, y1) for h in (low, LIGHT_Z[0])])
+        door_lights(p)
+        p.box(SLOT_DOOR, (0.1, (y0 + y1) / 2, (LIGHT_Z[1] + 2.34) / 2), (x1 - x0, y1 - y0, 2.34 - LIGHT_Z[1]))
+        for x, way in pins:
+            sprung_arm(p, x, way)
         if not wrecked:
-            p.box(METAL_GALV, (0.1, -2.95, 0.6), (0.3, 0.04, 0.06))
+            p.box(METAL_GALV, (0.1, y0 - 0.02, 0.6), (0.3, 0.04, 0.06))
     if wrecked:                                                            # the torn-off foot of the door, propped beside the doorway
         rod(p, SLOT_DOOR, (-3.0, -4.2, 0.12), (-2.95, -3.14, 1.7), 0.5, 0.08)
-    for x, way in ((-2.397, -1), (2.597, 1)):
-        garage_track(p, x + way * 0.085, way)
-    for x in (-2.47, 2.67):
+    for x in (-2.52, 2.72):
         p.box(SLOT_TRIM, (x, -3.1, 1.16), (0.18, 0.14, 2.32))
-    p.box(SLOT_TRIM, (0.1, -3.11, 2.41), (5.4, 0.15, 0.2))
+    p.box(SLOT_TRIM, (0.1, -3.11, 2.41), (5.5, 0.15, 0.2))
 
 
-def garage_track(p, x, way):
-    """The rail the rollers run beside: up the inside of the jamb, then back under the roof, braced to the side wall."""
-    p.box(METAL_GALV, (x, -2.832, 1.19), (0.016, 0.088, 2.18))
-    p.box(METAL_GALV, (x, -1.75, 2.321), (0.016, 2.26, 0.088))
+def door_lights(p):
+    """The band of the door that holds its windows: the wood between them, a closed pane in each and a frame round it outside."""
+    (y0, y1), (low, high), mid = DOOR_Y, LIGHT_Z, sum(LIGHT_Z) / 2
+    edges = [DOOR_X[0], *[x for pair in LIGHTS for x in pair], DOOR_X[1]]
+    for a, b in zip(edges[::2], edges[1::2]):
+        p.box(SLOT_DOOR, ((a + b) / 2, (y0 + y1) / 2, mid), (b - a, y1 - y0, high - low))
+    for a, b in LIGHTS:
+        p.box(CLEAR_GLASS, ((a + b) / 2, (y0 + y1) / 2, mid), (b - a + 0.01, 0.008, high - low + 0.01))
+        for z in (low, high):
+            p.box(SLOT_TRIM, ((a + b) / 2, y0 - 0.005, z), (b - a + 0.12, 0.012, 0.05))
+        for x in (a - 0.035, b + 0.035):
+            p.box(SLOT_TRIM, (x, y0 - 0.005, mid), (0.05, 0.012, high - low - 0.05))
+
+
+def arm_stand(p, x, way):
+    """The post inside the jamb that holds an arm's pin, braced back to the side wall, and the pin's two fixed knuckles."""
+    py, pz = ARM_PIN
+    post = x + way * 0.06
+    p.box(METAL_DARK, (post, py, (pz + 0.14) / 2), (0.06, 0.08, pz - 0.06))
     wall = way * 3.08 + 0.0
-    p.box(METAL_GALV, ((x + wall) / 2, -0.7, 2.321), (abs(wall - x), 0.05, 0.04))
+    p.box(METAL_DARK, ((post + wall) / 2, py, 1.2), (abs(wall - post), 0.05, 0.06))
+    hinge_barrel(p, METAL_GALV, (x - 0.03, py, pz), (x + 0.03, py, pz), 0.012, False, knuckles=3)
+
+
+def sprung_arm(p, x, way):
+    """The arm from the pin to the door's edge, its lug on the back of the door and the coil spring wound along it."""
+    py, pz = ARM_PIN
+    y1 = DOOR_Y[1]
+    hinge_barrel(p, METAL_GALV, (x - 0.03, py, pz), (x + 0.03, py, pz), 0.012, True, knuckles=3)
+    p.box(METAL_GALV, (x, (py + y1) / 2, pz), (0.018, py - y1, 0.04))
+    p.box(METAL_GALV, (x - way * 0.044, y1 + 0.008, pz), (0.106, 0.016, 0.09))
+    for k in range(6):
+        p.cyl(METAL_DARK, (x, y1 + 0.07 + k * 0.045, pz), 0.031, 0.028, n=8, axis="y")
 
 
 def garage():
-    """A one-car detached garage: gable to the street, a ribbed sectional door with windows and a lamp over it."""
+    """A one-car detached garage: gable to the street, a one-piece tilt-up door with windows and a lamp over it."""
     p = Prop("GB_Garage")
     plan = Plan(6.4, 6.0, 0.0)
     slab(p, 6.8, 6.4, -0.3, 0.1)
@@ -156,7 +182,8 @@ def garage():
     corner_boards(p, plan, 2.8)
     gable(p, plan, Roof(2.8, 1.2, 0.4, "y"))
     p.box(SLOT_TRIM, (0, -3.14, 3.25), (0.7, 0.06, 0.4))
-    p.box(BLACK, (0, -3.18, 3.25), (0.55, 0.03, 0.27))
+    for z in (3.15, 3.25, 3.35):                                          # louvres
+        p.box(METAL_DARK, (0, -3.175, z), (0.56, 0.02, 0.05))
     tube(p, METAL_DARK, [(0.1, -3.11, 2.7), (0.1, -3.32, 2.76), (0.1, -3.36, 2.66)], [0.03] * 3)
     hull(p, METAL_DARK, [(0.1 + x, -3.34 + y, 2.56) for x in (-0.06, 0.06) for y in (-0.05, 0.05)] + [(0.1, -3.36, 2.68)])
     p.slot(FLOOR, (0, 0, 0.1), (6.0, 5.6, 2.7))
@@ -265,7 +292,7 @@ def diner():
     sides = {"front": [(7.8, 1.6, 0, 2.2), win(1.0, 2.5, 0.8, 1.8), win(3.8, 3.0, 0.8, 1.8), win(10.2, 3.0, 0.8, 1.8), win(13.6, 3.0, 0.8, 1.8)],
              "back": [(3.0, 1.2, 0, 2.2), win(8.0, 1.0)], "left": [win(3.0, 1.2)], "right": [win(3.0, 1.2)]}
     walls(p, plan, 3.4, sides)
-    dress(p, plan, sides, trim=METAL_GALV, floor=0.15, front=("diner", "office_grey"))
+    dress(p, plan, sides, trim=METAL_GALV, floor=0.15, front=("diner", "office_grey", 0.95))
     p.box(CONCRETE, (-0.4, -4.35, 0.075), (1.9, 0.3, 0.15))
     floors(p, plan, (0.15,))
     diner_roof(p)

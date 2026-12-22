@@ -78,7 +78,7 @@ def window(p, plan, side, opening, thick=THICK, trim=SLOT_TRIM):
         p.box(trim, at((u0 + u1) / 2, t - 0.061, (z0 + z1) / 2), size(u1 - u0, 0.01, z1 - z0))
 
 
-def door(p, plan, side, opening, thick=THICK, colour=SLOT_DOOR, trim=SLOT_TRIM, floor=0.15, design=None):
+def door(p, plan, side, opening, thick=THICK, colour=SLOT_DOOR, trim=SLOT_TRIM, floor=0.15, design=None, leaf=None):
     """A doorway in its frame: the front one opens (doors.swing_door), the others are closed leaves with two raised panels and a knob."""
     off, w, _, h = opening
     at, size, _ = face(plan, side)
@@ -93,6 +93,9 @@ def door(p, plan, side, opening, thick=THICK, colour=SLOT_DOOR, trim=SLOT_TRIM, 
             doors.threshold(p, at, size, off, w, floor, thick, trim)
         return
     if side == "front":
+        if leaf:
+            side_light(p, at, size, (off + leaf, w - leaf, h), floor, trim, thick)
+            opening = (off, leaf, opening[2], h)
         doors.swing_door(p, at, size, opening, floor, thick, colour, trim, detail=SLOT_FLOOR, design=design, broken=state == "hanging")
         return
     p.box(colour, at(mid, t - 0.08, h / 2), size(w - 0.02, 0.06, h - 0.02))
@@ -101,21 +104,37 @@ def door(p, plan, side, opening, thick=THICK, colour=SLOT_DOOR, trim=SLOT_TRIM, 
     p.box(METAL_GALV, at(off + w * 0.86, t - 0.025, h * 0.48), size(0.07, 0.06, 0.07))
 
 
+def side_light(p, at, size, span, floor, trim, thick):
+    """The fixed glazing that fills the rest of a wide doorway beside its leaf: a mullion, a low panel and a closed pane."""
+    off, w, h = span
+    p.box(trim, at(off + 0.03, 0.0, h / 2 + 0.002), size(0.06, thick - 0.01, h - 0.004))
+    p.box(trim, at(off + 0.06 + (w - 0.06) / 2, 0.0, (floor + 0.5) / 2 + 0.001), size(w - 0.06, thick - 0.06, floor + 0.5))
+    p.box(CLEAR_GLASS, at(off + 0.06 + (w - 0.06) / 2, 0.0, (floor + 0.5 + h) / 2), size(w - 0.055, 0.008, h - floor - 0.495))
+
+
 def dress(p, plan, sides, thick=THICK, trim=SLOT_TRIM, door_colour=SLOT_DOOR, floor=0.15, front=None):
     """Fill every opening of a floor: a door where the sill is 0 (floor is the inside floor's height there), else a window."""
     for side, openings in sides.items():
         for opening in openings:
             if opening[2] == 0:
-                design, colour = front if front and side == "front" else (None, door_colour)
-                door(p, plan, side, opening, thick=thick, colour=colour, trim=trim, floor=floor, design=design)
+                design, colour, *leaf = front if front and side == "front" else (None, door_colour)
+                door(p, plan, side, opening, thick=thick, colour=colour, trim=trim, floor=floor, design=design, leaf=leaf[0] if leaf else None)
             else:
                 window(p, plan, side, opening, thick=thick, trim=trim)
 
 
-def floors(p, plan, heights, colour=SLOT_FLOOR):
-    """Slabs inside the walls, one with its top at each height, so a room seen through a window has a floor and a ceiling."""
+def floors(p, plan, heights, colour=SLOT_FLOOR, holes=None):
+    """Slabs inside the walls, one with its top at each height, so a room seen through a window has a floor and a ceiling.
+    `holes` maps a height to the (x0, x1, y0, y1) of a stair opening in that floor."""
+    hw, hd = (plan.w - THICK / 2) / 2, (plan.d - THICK / 2) / 2
     for z in heights:
-        p.box(colour, (0, 0, plan.z0 + z - 0.0605), (plan.w - THICK / 2, plan.d - THICK / 2, 0.117))      # its top 2 mm shy of the wall tops
+        hole = (holes or {}).get(z)
+        pieces = [(-hw, hw, -hd, hd)]
+        if hole:
+            x0, x1, y0, y1 = hole
+            pieces = [(-hw, x0, -hd, hd), (x1, hw, -hd, hd), (x0, x1, -hd, y0), (x0, x1, y1, hd)]
+        for a, b, c, d in pieces:
+            p.box(colour, ((a + b) / 2, (c + d) / 2, plan.z0 + z - 0.0605), (b - a, d - c, 0.117))              # its top 2 mm shy of the wall tops
 
 
 def corner_boards(p, plan, height, width=0.24, colour=SLOT_TRIM):

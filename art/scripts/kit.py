@@ -87,7 +87,6 @@ def wall_window(sk):
     for x in (-0.523, 0.523):                                              # jambs lap 4 mm into the opening, so no face shares a reveal's plane
         p.box(sk["trim"], (x, 0, 1.5), (0.054, deep, 1.2))
     p.box(sk["trim"], (0, 0, 0.874), (1.1, sk["thick"] + 0.1, 0.06))
-    p.box(sk["trim"], (0, 0, 1.5), (0.04, 0.06, 1.2))
     for y in (-1, 1):
         p.box(sk["trim"], (0, y * (face + 0.012), 2.17), (1.3, 0.03, 0.13))
         for x in (-0.66, 0.66):

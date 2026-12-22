@@ -28,8 +28,8 @@ None of these existed in the game's art either, so they are new work, not import
 - `audit.py` (floating parts, run on the imported GLBs, one per model): clean for 14 of 21. Still listed: Damaged barn, farmhouse and town house (broken window glass panes left hanging, by design of the damage pass), windmill (tail vane), trailer and Damaged trailer (hitch jack and steps). The silo's ladder floated 0.07 m off the wall; fixed.
 - Fences, gates, signs and the other farm structures (mailbox, doghouse) are in `props_farm.py` / `interactive.py`, not here.
 
-- The auto-detected "Main" paint part is the floor for the farmhouse and the mobile home and the roof for the diner (white or neutral walls lose to a coloured swatch), so the viewer's common-colour presets repaint those, not the walls. Fix with `PAINTS` entries when presets are wanted.
-- Windows use the solid `glass` swatch (not `clear_glass`): they render as opaque pale-blue panes, as in the game.
+- The houses, workshop, diner, trailer, barn and shed have `catalog.PAINTS` entries, so the walls are offered first.
+- Windows are closed panes of `clear_glass` with a room behind them, seen from both sides.
 - `make_manifest.py --catalog-only` would change six unrelated entries (caterpillar, ambulance, sheriff car, van, sedan, tractor) because the manifest on main predates their rebuilt GLBs; they were left as on main. Whoever runs it next will flip them.
 
 ## The redraw: what reads at 256 px
@@ -45,4 +45,4 @@ Footprints, openings, floor levels and heights are unchanged. Windows with a roo
 
 ## Triangle limits
 
-Buildings: up to 3,200 triangles; the farmhouse: up to 5,500. Higher than the 2,500 and 3,600 used before, because a building is walked up to and into: every front door is a modelled door (panels, panes, handles on both faces), every window pane and glazing bar is a closed solid seen from both sides, and there is an interior behind it. One building is on screen far less often than a prop.
+Buildings: up to 3,200 triangles; the farmhouse: up to 6,000. Higher than the 2,500 and 3,600 used before (the farmhouse also has its stair), because a building is walked up to and into: every front door is a modelled door (panels, panes, handles on both faces), every window pane and glazing bar is a closed solid seen from both sides, and there is an interior behind it. One building is on screen far less often than a prop.

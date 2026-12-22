@@ -4781,7 +4781,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 5302,
+   "triangles": 6094,
    "size": [
     25.424,
     10.1,
@@ -4891,7 +4891,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 5350,
+   "triangles": 6142,
    "size": [
     26.657,
     9.4,
@@ -5689,7 +5689,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 180,
+   "triangles": 168,
    "size": [
     3.0,
     2.7,
@@ -5738,7 +5738,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 180,
+   "triangles": 168,
    "size": [
     3.0,
     2.7,
@@ -5781,7 +5781,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 2784,
+   "triangles": 2820,
    "size": [
     18.6,
     7.4,
@@ -5881,7 +5881,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 2956,
+   "triangles": 2992,
    "size": [
     18.98,
     7.837,
@@ -5977,7 +5977,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 1536,
+   "triangles": 1648,
    "size": [
     7.224,
     4.3,
@@ -5995,10 +5995,10 @@
      ],
      "pivot": [
       0.1,
-      2.288,
-      2.863
+      1.81,
+      2.452
      ],
-     "limit": 90.0,
+     "limit": -90.0,
      "rest": 0.0
     }
    },
@@ -6053,7 +6053,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 1442,
+   "triangles": 1818,
    "size": [
     8.323,
     4.3,
@@ -6071,10 +6071,10 @@
      ],
      "pivot": [
       0.1,
-      2.288,
-      2.863
+      1.81,
+      2.452
      ],
-     "limit": 90.0,
+     "limit": -90.0,
      "rest": 0.0
     }
    },
@@ -6331,7 +6331,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 2484,
+   "triangles": 2508,
    "size": [
     17.7,
     3.95,
@@ -6373,7 +6373,7 @@
      "hex": "#EDEDE8"
     },
     {
-     "part": "Roof and skirt",
+     "part": "Roof",
      "swatch": 88,
      "hex": "#9EA3A6"
     },
@@ -6439,7 +6439,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 2850,
+   "triangles": 2874,
    "size": [
     17.7,
     4.224,
@@ -6481,7 +6481,7 @@
      "hex": "#E6DFCF"
     },
     {
-     "part": "Roof and skirt",
+     "part": "Roof",
      "swatch": 88,
      "hex": "#9EA3A6"
     },
@@ -10430,7 +10430,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 892,
+   "triangles": 904,
    "size": [
     0.536,
     0.5,
@@ -10486,11 +10486,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 164,
+   "triangles": 256,
    "size": [
     0.42,
     0.65,
-    0.222
+    0.213
    ],
    "glb": "models/GT_FeedSack_01.glb",
    "thumb": "thumbs/GT_FeedSack_01.png",
@@ -10504,14 +10504,14 @@
      "hex": "#E9DCC0"
     },
     {
-     "part": "Label",
-     "swatch": 13,
-     "hex": "#B8443B"
-    },
-    {
      "part": "Tie",
      "swatch": 1,
      "hex": "#6B4A2E"
+    },
+    {
+     "part": "Label",
+     "swatch": 13,
+     "hex": "#B8443B"
     }
    ]
   },
@@ -10530,11 +10530,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 240,
+   "triangles": 200,
    "size": [
-    0.685,
-    0.4,
-    0.72
+    0.593,
+    0.464,
+    0.469
    ],
    "glb": "models/GT_FirewoodPile_Loose_01.glb",
    "thumb": "thumbs/GT_FirewoodPile_Loose_01.png",
@@ -10568,7 +10568,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 808,
+   "triangles": 960,
    "size": [
     1.6,
     0.92,
@@ -10612,10 +10612,10 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 224,
+   "triangles": 280,
    "size": [
-    0.841,
-    0.57,
+    0.82,
+    0.556,
     0.454
    ],
    "glb": "models/GT_FirewoodStack_Small_01.glb",
@@ -10650,10 +10650,10 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 424,
+   "triangles": 508,
    "size": [
-    1.12,
-    0.854,
+    1.101,
+    0.832,
     0.494
    ],
    "glb": "models/GT_FirewoodStack_Triangle_01.glb",
@@ -10889,7 +10889,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 784,
+   "triangles": 896,
    "size": [
     1.284,
     2.04,

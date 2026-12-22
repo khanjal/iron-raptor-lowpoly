@@ -21,6 +21,48 @@ def slab(p, w, d, z0, z1):
     chamfer_box(p, SLOT_BASE, (0, 0, (z0 + z1) / 2), (w, d, z1 - z0), 0.06)
 
 
+# The farmhouse stair, rising toward +x in the middle of the house: where it starts, its near edge, and the two floors it joins.
+STAIR_X, STAIR_Y, STAIR_W = -5.0, 0.4, 0.9
+RISERS, TREAD = 14, 0.265
+FOOT, LANDING = 0.248, 2.758
+RISE = (LANDING - FOOT) / RISERS
+OPEN_FROM = 2                                                              # the step where the upper floor opens: 2.0 m of headroom above it
+
+
+def stair_hole():
+    """The opening in the upper floor over the stair: (x0, x1, y0, y1)."""
+    return (STAIR_X + OPEN_FROM * TREAD, STAIR_X + (RISERS - 1) * TREAD, STAIR_Y, STAIR_Y + STAIR_W)
+
+
+def stairs(p):
+    """Thirteen treads up to the upper floor, a railing on both sides of the flight and round three sides of the opening."""
+    for i in range(1, RISERS):
+        x, top = STAIR_X + (i - 0.5) * TREAD, FOOT + i * RISE
+        p.box(SLOT_TRIM, (x, STAIR_Y + STAIR_W / 2, (FOOT - 0.01 + top - 0.04) / 2), (TREAD, STAIR_W - 0.02, top - FOOT - 0.03))
+        p.box(WOOD_LIGHT, (x, STAIR_Y + STAIR_W / 2, top - 0.02), (TREAD + 0.004, STAIR_W, 0.04))
+    end = STAIR_X + (RISERS - 1) * TREAD
+    for y in (STAIR_Y + 0.05, STAIR_Y + STAIR_W - 0.05):
+        for i in (1, 5, 9, 13):
+            x = STAIR_X + (i - 0.5) * TREAD
+            p.box(WOOD_DARK, (x, y, FOOT + i * RISE + 0.44), (0.07, 0.07, 0.9))
+        for i in (3, 7, 11):
+            x = STAIR_X + (i - 0.5) * TREAD
+            p.box(WOOD_DARK, (x, y, FOOT + i * RISE + 0.44), (0.035, 0.035, 0.88))
+        rod(p, WOOD_DARK, (STAIR_X + 0.5 * TREAD, y, FOOT + RISE + 0.9), (end - 0.5 * TREAD, y, FOOT + 13 * RISE + 0.9), 0.06, 0.06)
+    x0, x1, y0, y1 = stair_hole()
+    for a, b in (((x0 - 0.05, y0 - 0.05), (x1, y0 - 0.05)), ((x0 - 0.05, y1 + 0.05), (x1, y1 + 0.05)), ((x0 - 0.05, y0 - 0.05), (x0 - 0.05, y1 + 0.05))):
+        guard_rail(p, a, b)
+
+
+def guard_rail(p, a, b):
+    """A waist-high rail on posts along an edge of the upper floor."""
+    n = max(int((abs(b[0] - a[0]) + abs(b[1] - a[1])) / 0.4 + 0.5), 1)
+    for i in range(n + 1):
+        x, y = a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n
+        p.box(WOOD_DARK, (x, y, LANDING + 0.46), (0.05, 0.05, 0.93))
+    rod(p, WOOD_DARK, (a[0], a[1], LANDING + 0.95), (b[0], b[1], LANDING + 0.95), 0.07, 0.06)
+
+
 def farmhouse():
     """American I-house: two storeys under one gable, a deep porch across the west half and a tall brick chimney."""
     p = Prop("FM_Farmhouse")
@@ -34,7 +76,8 @@ def farmhouse():
     for level, sides in ((plan, low), (up, high)):
         walls(p, level, 2.7, sides)
         dress(p, level, sides, floor=0.25, front=("farmhouse", "barn_red"))
-    floors(p, plan, (0.25, 2.76, 5.4))
+    floors(p, plan, (0.25, 2.76, 5.4), holes={2.76: stair_hole()})
+    stairs(p)
     corner_boards(p, plan, 5.4)
     gable(p, plan, Roof(5.4, 3.6, 0.7, "x"))
     porch(p, -12.45, 0.5, -9.12, 2.9, (-12.0, -10.1, -7.6, -5.0, -2.4, 0.0), 2.95)
@@ -114,8 +157,8 @@ def barn_doors(p):
     if wrecks.ACTIVE.get("barn_door"):
         fallen_leaf(p, -8.6, -4.6)
     else:
-        doors.slide_door(p, "DoorL", (-2.055, -15.26, 2.5), -4.0, lambda: hung_leaf(p, -4.1, -0.01))
-    doors.slide_door(p, "DoorR", (2.055, -15.26, 2.5), 4.0, lambda: hung_leaf(p, 0.01, 4.1))
+        doors.slide_door(p, "DoorL", (-2.055, -15.26, 2.5), -4.0, lambda: hung_leaf(p, -4.1, -0.0005))
+    doors.slide_door(p, "DoorR", (2.055, -15.26, 2.5), 4.0, lambda: hung_leaf(p, 0.0005, 4.1))
 
 
 def barn_shell(p, plan):
@@ -180,7 +223,7 @@ def barn_trim(p):
     barn_doors(p)
     p.box(METAL_DARK, (0, -15.27, 5.11), (16.4, 0.32, 0.2))
     if not wrecks.ACTIVE.get("barn_door"):
-        braced_leaf(p, -1.08, 1.08, 5.26, 7.02, -15.19)
+        braced_leaf(p, -1.08, 1.08, 5.21, 7.02, -15.19)
     p.box(SLOT_TRIM, (0, -15.17, 7.12), (2.5, 0.14, 0.2))
     p.box(SLOT_DOOR, (0, 15.06, 1.5), (2.04, 0.1, 3.0))
     for x in (-1.08, 1.08):
@@ -369,7 +412,7 @@ def crescent(p, cx, cz, y, r):
         thin = r * 0.34 * math.sin(math.pi * i / n) + 0.004
         arc.append(((cx + r * math.cos(a), cz + r * math.sin(a)), (cx + (r - thin) * math.cos(a) + thin * 0.5, cz + (r - thin) * math.sin(a))))
     for (o0, i0), (o1, i1) in zip(arc, arc[1:]):
-        prism_y(p, BLACK, [o0, o1, i1, i0], y - 0.012, y)
+        prism_y(p, BLACK, [o0, o1, i1, i0], y - 0.0015, y)
 
 
 def outhouse_walls(p):

@@ -217,6 +217,7 @@ def crate_lid(p):
     r = 0.012
     y, z = 0.26 + r, 0.4644
     hinge_barrel(p, METAL_DARK, (-0.255, y, z), (0.255, y, z), r, False)
+    p.box(METAL_DARK, (0, 0.2578, z - 0.018), (0.5, 0.0038, 0.036))           # the leaf the fixed knuckles are on
     with p.part("Lid", pivot=(0.0, y, z), kind=HINGE, axis="x", limit=-110):
         hinge_barrel(p, METAL_DARK, (-0.255, y, z), (0.255, y, z), r, True)
         for x in (-0.172, 0.0, 0.172):
@@ -293,16 +294,48 @@ def jerrycan():
     return p
 
 
+def refine(cuts, lo, hi):
+    """lo, hi and whatever of `cuts` lies between them, in order."""
+    return [lo, *sorted(c for c in cuts if lo < c < hi), hi]
+
+
+def marked_skin(p, rings_, cuts_z, cuts_u, colour_of):
+    """A closed lofted skin whose faces are coloured by where they are, so a marking is part of the surface and not a block on it.
+    rings_ are loops of points, one per height; every side of them is split at the fractions cuts_u[side] and every band at the heights
+    cuts_z, without changing the shape. colour_of(side, fraction, z) picks each face's colour."""
+    sides = len(rings_[0])
+    for low, high in zip(rings_, rings_[1:]):
+        za, zb = low[0].z, high[0].z
+        for z0, z1 in zip(*[refine(cuts_z, za, zb)[k:] for k in (0, 1)]):
+            for side in range(sides):
+                us = refine(cuts_u.get(side, ()), 0.0, 1.0)
+                for u0, u1 in zip(us, us[1:]):
+                    pts = []
+                    for u, z in ((u0, z0), (u1, z0), (u1, z1), (u0, z1)):
+                        f = (z - za) / (zb - za)
+                        a_, b_ = low[side].lerp(low[(side + 1) % sides], u), high[side].lerp(high[(side + 1) % sides], u)
+                        pts.append(a_.lerp(b_, f))
+                    mid = sum(pts[1:], pts[0]) / 4
+                    p.poly(colour_of(side, (u0 + u1) / 2, (z0 + z1) / 2), pts, away_from=(0.0, 0.0, mid.z))
+    for ring, way in ((rings_[0], -1), (rings_[-1], 1)):
+        p.poly(colour_of(0, 0.0, ring[0].z), list(ring), facing=(0, 0, way))
+
+
+def sack_colour(side, u, z):
+    """The red label on the front of the sack, with its white stripe."""
+    if side != 7 or not 0.18 < z < 0.36:
+        return "cream"
+    return PAINT_WHITE if 0.245 < z < 0.295 and 0.15 < u < 0.85 else CLOTH_RED
+
+
 def feed_sack():
     """A full paper feed sack: a plump belly, a stitched flat top with two ears and a red label."""
     p = Prop("GT_FeedSack_01")
     levels = ((0.0, 0.18, 0.08), (0.06, 0.21, 0.108), (0.26, 0.205, 0.11), (0.45, 0.18, 0.09), (0.57, 0.17, 0.035), (0.6, 0.175, 0.016))
-    p.loft_rings("cream", [common.ring_z(z, 0, 0, w, d, n=10, p=3.2) for z, w, d in levels])
+    marked_skin(p, [common.ring_z(z, 0, 0, w, d, n=10, p=3.2) for z, w, d in levels], (0.18, 0.245, 0.295, 0.36), {7: (0.15, 0.85)}, sack_colour)
     for s in (-1, 1):
         hull(p, "cream", [(s * 0.14, -0.012, 0.58), (s * 0.14, 0.012, 0.58), (s * 0.205, 0, 0.65), (s * 0.18, -0.01, 0.57), (s * 0.09, 0, 0.6)])
     p.box(WOOD_DARK, (0, 0, 0.585), (0.33, 0.045, 0.008))
-    hull(p, CLOTH_RED, [(x, y, z) for x in (-0.11, 0.11) for y, z in ((-0.114, 0.18), (-0.097, 0.18), (-0.108, 0.36), (-0.09, 0.36))])
-    p.box(PAINT_WHITE, (0, -0.109, 0.27), (0.13, 0.012, 0.05))
     return p
 
 
@@ -372,14 +405,31 @@ def split_log(p, colour, centre, radius, length, turn=0.0, yaw=0.0, lie=False):
     hull(p, colour, pts)
 
 
+def billet(p, colour, centre, outline, length, yaw=0.0):
+    """A split log: the given cross-section (x, z) drawn out along Y and turned by yaw."""
+    cx, cy, cz = centre
+    c, s = math.cos(math.radians(yaw)), math.sin(math.radians(yaw))
+    pts = []
+    for end in (-1, 1):
+        for x, z in outline:
+            y = end * length / 2
+            pts.append((cx + x * c - y * s, cy + x * s + y * c, cz + z))
+    hull(p, colour, pts)
+
+
 def log_rows(p, rows, radius, length):
-    """Stacked billets: `rows` is the count of each row from the bottom, each row bedded on the one below."""
+    """Stacked billets: `rows` is the count of each row from the bottom. Each is the hexagon of room its place in the stack leaves it,
+    with one corner split away, so neighbours touch and never pass through each other."""
+    half, side, tip = 0.962 * radius, 0.52 * radius, 1.09 * radius
     for row, count in enumerate(rows):
         for i in range(count):
             x = (i - (count - 1) / 2) * 1.93 * radius
             z = radius * 0.9 + row * radius * 1.62
             colour = WOOD_DARK if (i + row) % 2 else WOOD_LIGHT
-            split_log(p, colour, (x, 0.006 * ((i + 2 * row) % 5 - 2), z), radius * 1.08, length, turn=37 * (i + 2 * row), lie=row == 0)
+            cell = [(half, -side), (half, side), (0.0, tip), (-half, side), (-half, -side), (0.0, -tip if row else -0.9 * radius)]
+            split = 2 if i in (0, count - 1) else (2 * i + row) % 5       # the end billets keep their flanks, against the stakes
+            cell[split] = (cell[split][0] * 0.72, cell[split][1] * 0.72)
+            billet(p, colour, (x, 0.006 * ((i + 2 * row) % 5 - 2), z), cell, length)
 
 
 def firewood_stack():
@@ -398,7 +448,7 @@ def firewood_triangle():
     """A self-standing triangular pile of billets with a short stake at each foot."""
     p = Prop("GT_FirewoodStack_Triangle_01")
     log_rows(p, (6, 5, 4, 3, 2, 1), 0.085, 0.47)
-    for x in (-0.53, 0.53):
+    for x in (-0.5205, 0.5205):
         chamfer_box(p, WOOD_GREY, (x, 0, 0.3), (0.06, 0.07, 0.6), 0.012)
     return grounded(p)
 
@@ -414,13 +464,17 @@ def firewood_loose():
     """A heap of billets thrown down crosswise, each resting on those below."""
     p = Prop("GT_FirewoodPile_Loose_01")
     rng = random.Random(7)  # NOSONAR
-    layers = ((6, 0.2, 0.068), (5, 0.14, 0.16), (3, 0.08, 0.25), (1, 0.0, 0.335))
-    for count, spread, z in layers:
+    wide, high = 0.066, 0.058
+    hexagon = [(wide, 0.0), (wide / 2, high), (-wide / 2, high), (-wide, 0.0), (-wide / 2, -high), (wide / 2, -high)]
+    layers = ((4, 0.0), (3, 90.0), (2, 0.0), (1, 90.0))                     # each layer lies across the one below
+    for level, (count, heading) in enumerate(layers):
         for k in range(count):
-            a = math.tau * k / count + z * 20
-            colour = WOOD_DARK if rng.random() < 0.4 else WOOD_LIGHT
-            split_log(p, colour, (spread * math.cos(a), spread * math.sin(a), z), 0.072, rng.uniform(0.36, 0.44), turn=rng.uniform(0, 70),
-                      yaw=math.degrees(a) + rng.uniform(-30, 30), lie=z < 0.1)
+            off = (k - (count - 1) / 2) * 0.15
+            turn = math.radians(heading)
+            slide = rng.uniform(-0.03, 0.03)
+            centre = (off * math.cos(turn) - slide * math.sin(turn), off * math.sin(turn) + slide * math.cos(turn), high + 2 * high * level)
+            colour = WOOD_DARK if (level + k) % 3 == 1 else WOOD_LIGHT
+            billet(p, colour, centre, hexagon, rng.uniform(0.36, 0.44), yaw=heading + rng.uniform(-3, 3))
     return grounded(p)
 
 
@@ -520,6 +574,16 @@ def scarecrow_arm(p, s, rng):
         tube(p, HAY, [(s * 0.52, y * 0.3, 1.45 + z * 0.3), (s * 0.64, y, 1.45 + z)], [0.022, 0.004], n=4)
 
 
+def face_colour(side, u, z):
+    """Two button eyes and a straight mouth, the same on each half of the face."""
+    if side not in (5, 6):
+        return "cream"
+    across = u if side == 5 else 1.0 - u                                    # 1 at the middle of the face
+    eye = 1.72 < z < 1.758 and 0.35 < across < 0.65
+    mouth = 1.652 < z < 1.668 and across > 0.5
+    return BLACK if eye or mouth else "cream"
+
+
 def scarecrow():
     """A field scarecrow: cross pole, red shirt with braces, denim legs, a sack head under a wide hat, straw at every cuff."""
     p = Prop("FM_Scarecrow_01")
@@ -537,10 +601,8 @@ def scarecrow():
         for k in range(5):
             a = math.tau * k / 5
             tube(p, HAY, [(s * 0.14, 0.01, 0.46), (s * 0.14 + 0.06 * math.cos(a), 0.07 * math.sin(a), 0.3)], [0.025, 0.004], n=4)
-    rings(p, "cream", ((1.55, 0.06), (1.62, 0.145), (1.76, 0.155), (1.86, 0.09)), n=8)
-    for x in (-0.055, 0.055):
-        p.box(BLACK, (x, -0.147, 1.74), (0.035, 0.022, 0.04))
-    p.box(BLACK, (0, -0.145, 1.66), (0.11, 0.022, 0.016))
+    head = [common.ring_z(z, 0, 0, r, r, n=8) for z, r in ((1.55, 0.06), (1.62, 0.145), (1.76, 0.155), (1.86, 0.09))]
+    marked_skin(p, head, (1.652, 1.668, 1.72, 1.758), {5: (0.35, 0.5, 0.65), 6: (0.35, 0.5, 0.65)}, face_colour)
     rings(p, WOOD_DARK, ((1.83, 0.22), (1.855, 0.23), (1.87, 0.125), (1.98, 0.105), (2.04, 0.06)), n=10)
     hoop(p, CLOTH_RED, 1.885, 0.123, 0.035, n=10)
     return p

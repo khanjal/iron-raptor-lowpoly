@@ -10,17 +10,18 @@ from shapes import CONCRETE, RUST, WOOD_GREY
 
 
 FRONT, LEFT = "front", "left"
+WALL, ROOF = "@wall", "@roof"
 
 
 def farmhouse_extras(p):
     house = Plan(24.0, 18.0, 0.0)
-    wrecks.heap(p, house, FRONT, 15.5, 2.2, 1.1, 1.8, "@wall", 3)
+    wrecks.heap(p, house, FRONT, 15.5, 2.2, 1.1, 1.8, WALL, 3)
     wrecks.heap(p, house, LEFT, 14.5, 1.8, 1.3, 1.6, "brick", 5)
 
 
 def barn_extras(p):
     barn = Plan(26.0, 30.0, 0.0)
-    wrecks.heap(p, barn, LEFT, 23.3, 2.0, 0.9, 1.9, "@wall", 8)
+    wrecks.heap(p, barn, LEFT, 23.3, 2.0, 0.9, 1.9, WALL, 8)
     wrecks.heap(p, barn, FRONT, 1.5, 1.2, 1.0, 2.0, WOOD_GREY, 9)
 
 
@@ -29,24 +30,24 @@ def workshop_extras(p):
     wrecks.rust_on_wall(p, shop, FRONT, ((0.3, 1.6, 0.15, 1.1), (4.3, 0.9, 1.6, 1.5), (11.2, 0.6, 0.15, 2.0)), 0.25)
     wrecks.rust_on_wall(p, shop, LEFT, ((1.0, 2.4, 0.15, 0.9), (6.5, 1.3, 1.4, 1.7)), 0.25)
     at_u = 8.4
-    wrecks.heap(p, shop, FRONT, at_u + 1.6, 1.0, 0.6, 1.1, "@roof", 11)
-    wrecks.rod(p, "@wall", (at_u - 3.6, -6.7, 0.1), (at_u - 3.0, -5.14, 2.2), 1.5, 0.06)
+    wrecks.heap(p, shop, FRONT, at_u + 1.6, 1.0, 0.6, 1.1, ROOF, 11)
+    wrecks.rod(p, WALL, (at_u - 3.6, -6.7, 0.1), (at_u - 3.0, -5.14, 2.2), 1.5, 0.06)
 
 
 def shed_extras(p):
     shed = Plan(3.2, 4.0, 0.0)
-    wrecks.heap(p, shed, LEFT, 3.2, 0.7, 0.55, 0.8, "@wall", 13)
-    wrecks.heap(p, shed, FRONT, 0.35, 0.5, 0.4, 0.7, "@roof", 14)
+    wrecks.heap(p, shed, LEFT, 3.2, 0.7, 0.55, 0.8, WALL, 13)
+    wrecks.heap(p, shed, FRONT, 0.35, 0.5, 0.4, 0.7, ROOF, 14)
 
 
 def trailer_extras(p):
     home = Plan(14.0, 3.6, 0.5)
-    wrecks.heap(p, home, FRONT, 10.3, 1.4, 0.8, 1.3, "@roof", 17)
+    wrecks.heap(p, home, FRONT, 10.3, 1.4, 0.8, 1.3, ROOF, 17)
 
 
 def garage_extras(p):
     garage = Plan(6.4, 6.0, 0.0)
-    wrecks.heap(p, garage, LEFT, 4.6, 1.2, 0.8, 1.2, "@wall", 19)
+    wrecks.heap(p, garage, LEFT, 4.6, 1.2, 0.8, 1.2, WALL, 19)
     wrecks.rod(p, WOOD_GREY, (3.0, -4.3, 0.08), (3.05, -3.1, 1.2), 0.16, 0.06)
 
 
