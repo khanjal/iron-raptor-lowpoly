@@ -24,8 +24,9 @@ const LIGHT_COLOURS = { warm: 0xffc97a, cool: 0xcfe4ff, flame: 0xff9a3c, red: 0x
 export function optionNodes(root, asset) {
   const groups = new Map();
   for (const g of asset.options || []) {
-    const nodes = new Map(g.choices.map((c) => [c.name, root.getObjectByName(c.node)]));
-    for (const [name, node] of nodes) if (node) node.visible = name === g.default;
+    // a choice is one node, or several shown together (`with`: the Earth's storms)
+    const nodes = new Map(g.choices.map((c) => [c.name, [c.node, ...(c.with || [])].map((n) => root.getObjectByName(n)).filter(Boolean)]));
+    for (const [name, shown] of nodes) for (const node of shown) node.visible = name === g.default;
     groups.set(g.name, nodes);
   }
   return groups;
@@ -426,7 +427,7 @@ export class Viewer {
 
   // Lights on: the room gets dim enough for them to show. Lights off: back to the even light the palette colours are judged in.
   _applyLights() {
-    const there = (l) => !l.option || !!this.options[l.option[0]]?.nodes.get(l.option[1])?.visible; // a fire's lamp goes with its flames
+    const there = (l) => !l.option || !!this.options[l.option[0]]?.nodes.get(l.option[1])?.some((n) => n.visible); // a fire's lamp goes with its flames
     const dim = this.lightsOn && !this.evenLight && this.lights.some(there) ? 0.28 : 1;
     for (const [l, v] of this.ambient) l.intensity = v * dim;
     const open = Object.values(this.parts).some((p) => p.kind !== 'spin' && p.target > 0.5);
@@ -446,7 +447,7 @@ export class Viewer {
   setOption(group, choice) {
     const st = this.options[group];
     if (!st) return;
-    for (const [name, node] of st.nodes) if (node) node.visible = name === choice;
+    for (const [name, shown] of st.nodes) for (const node of shown) node.visible = name === choice;
     this._applyLights();
   }
 

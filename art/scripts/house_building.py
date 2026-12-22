@@ -183,7 +183,7 @@ class House(Building):
         under_roof = self.under_roof(self._level_of(z))
         hp.window_trim(body, loc, (width, h), self.colours, head=not under_roof, proud=self._proud())
         if under_roof:                                          # the window reaches the cut: its head goes with the roof
-            hp.window_head(self.levels[self.n], bp.Local(loc.origin, loc.du, loc.dv, low), (width, h), self.colours)
+            hp.window_head(self.levels[self.n], bp.Local(loc.origin, loc.du, loc.dv, low), (width, h), self.colours, self._proud())
         head = self.levels[self.n] if under_roof else body
         ht.casing(body, head, loc, -2 * HALF, (width, h), self.colours[K_FRAME])
         if side == K_BACK and self.plan.get(K_LINTELS):
