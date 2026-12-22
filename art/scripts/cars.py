@@ -559,6 +559,12 @@ def families():
     return f
 
 
+# the (variant id, condition) pairs drawn from scratch: fresh_site.py builds and exports these, this script no longer does
+REDRAWN = {("GV_Pickup_Blue_01", "New"), ("GV_Tractor_Green_01", "New"), ("GV_Sedan_Blue_01", "New"), ("GV_Sedan_Red_01", "Damaged"),
+           ("GV_Van_Brown_01", "New"), ("GV_Taxi_Yellow_01", "New"), ("GV_Police_Sheriff_01", "New"), ("GV_Ambulance_White_01", "New"),
+           ("GV_Motorcycle_Red_01", "New")}
+
+
 def build(family, label, kind, kw):
     name = f"GV_{family}_{label}_01"
     if kind == "special":
@@ -710,6 +716,11 @@ def _wanted_variants(family, variants, only, only_variants):
     return [v for v in variants if not only_variants or v[0] in only_variants]
 
 
+def _conditions_of(family, label, conds):
+    """The conditions this script still builds of one variant."""
+    return [c for c in conds if (f"GV_{family}_{label}_01", c) not in REDRAWN]
+
+
 def run():
     only = globals().get("CAR_LIST")
     only_variants = globals().get("VARIANT_LIST")   # build only these variants of the families (their labels, e.g. "FBI_Van"): the rest of a family is left as it is
@@ -717,7 +728,7 @@ def run():
     count, x = 0, 0.0
     for family, variants in families().items():
         for label, kind, kw in _wanted_variants(family, variants, only, only_variants):
-            for cond in conds:
+            for cond in _conditions_of(family, label, conds):
                 prop = _build_car(family, label, kind, kw, cond)
                 obj, coll = prop.finish()
                 common.export_fbx(coll, f"Assets/Art/Global/Vehicles/{family}/{prop.name}.fbx")

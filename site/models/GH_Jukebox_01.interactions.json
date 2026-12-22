@@ -3,13 +3,27 @@
  "id": "GH_Jukebox_01",
  "space": "blender",
  "parts": {},
- "slots": {},
+ "slots": {
+  "CoinSlot": {
+   "position": [
+    0.19,
+    -0.282,
+    0.68
+   ],
+   "size": [
+    0.03,
+    0.02,
+    0.05
+   ],
+   "part": null
+  }
+ },
  "emitters": {
   "Light_Glow": {
    "kind": "light",
    "position": [
     0.0,
-    -0.3708,
+    -0.346,
     0.9
    ],
    "colour": "warm",
@@ -23,7 +37,7 @@
    "kind": "sound",
    "position": [
     0.0,
-    -0.1666,
+    -0.1345,
     0.75
    ],
    "event": "jukebox",
