@@ -1173,7 +1173,7 @@ def shot(cam, name, size=900, eye=(0, -4.0, 1.6), target=None, frame=2.5, mid=1.
         data.lens = 36.0 * d.length / frame
     sc = bpy.context.scene
     sc.render.resolution_x = sc.render.resolution_y = size
-    sc.render.filepath = str(OUT / "shots" / f"{name}.png")
+    sc.render.filepath = str((OUT / "shots" / f"{name}.png").resolve())
     bpy.context.view_layer.update()
     bpy.ops.render.render(write_still=True)
     beams = [o for o in STAGE.objects if o.name.startswith("Beam") and not o.hide_render]

@@ -696,4 +696,7 @@ A branch whose models were measured the old way: `python tools/make_manifest.py 
 
 `docs/assets/briefs/ship-interior.md`. Trophies: a cow in a tractor beam, a tinfoil hat and a golden ear of corn
 (`art/scripts/ship_trophies.py`), each with bronze, silver, gold and alien paints (only the rank metal changes). The site goes
-to 1,608 models. The cow is thinned from `GN_Cow_faceted_01.glb`, so that file has to be built first.
+to 1,625 models. The cow is thinned from `GN_Cow_faceted_01.glb`, so that file has to be built first.
+
+Trophy cases: twelve open (four styles, one to three rings) and four carousels (`art/scripts/ship_case.py`). Not done: nothing was
+tried in a game engine; the game's reach and camera were not tried at the case; the niche lamps are not separate parts.
