@@ -18,6 +18,17 @@ import common
 import props_lib
 
 ROOT = "Root"
+SIDES = (("L", 1), ("R", -1))          # the two sides of a body, and which way x goes on each
+
+
+def walking(idle, walk, run):
+    """The clips of a race on its feet, each given as (move, frames)."""
+    return [("Idle", *idle), ("Walk", *walk), ("Run", *run)]
+
+
+def hovering(idle, hover, dash):
+    """The clips of a race off the floor, each given as (move, frames)."""
+    return [("Idle", *idle), ("Hover", *hover), ("Dash", *dash)]
 FPS = 24
 
 HINGE = 0.8                 # a limb whose bending axis is this close to side-to-side swings as a hinge

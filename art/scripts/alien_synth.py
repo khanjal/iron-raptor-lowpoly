@@ -5,11 +5,10 @@ from math import pi, sin
 
 from mathutils import Vector
 
-from alien_rig import Body, plant, stand, wave
+from alien_rig import SIDES, Body, plant, stand, walking, wave
 from alien_shapes import ball, flow, path, skin, slab, spike, stack, strand, torus
 
 MUSCLE, DEEP, BONE, SKIN, TUBE, LIGHT, DARK = "meat_red", "fabric_red", "horn_cream", "pink", "rubber", "glow_green", "black"
-SIDES = (("L", 1), ("R", -1))
 
 
 def _muscle(p, a, b, fat, spread=1.0, n=5):
@@ -179,7 +178,7 @@ def _gait(weights, stride, lift, duty, lean, drop, bob, swing, raised, out):
 
 
 def _clips(weights, walk, run, out=0.0):
-    return [("Idle", _idle(weights), 96), ("Walk", _gait(weights, *walk, out), 36), ("Run", _gait(weights, *run, out), 20)]
+    return walking((_idle(weights), 96), (_gait(weights, *walk, out), 36), (_gait(weights, *run, out), 20))
 
 
 # ----------------------------------------------------------------------------------------------------------------------

@@ -6,7 +6,7 @@ from math import cos, radians, sin
 
 from mathutils import Euler, Vector
 
-from alien_rig import Body, wave
+from alien_rig import SIDES, Body, hovering, wave
 from alien_shapes import ball, eye, path, slab, torus
 
 FRAME, DARK, LIGHT, PUPIL = "metal_galv", "metal_dark", "glow_amber", "black"
@@ -58,9 +58,9 @@ def _mover(rings, blades, lean, bob, times, sway, spread):
 
 
 def _clips(rings, blades, spread=4.0):
-    return [("Idle", _mover(rings, blades, 0.0, 0.035, 1, 3.0, spread), 96),
-            ("Hover", _mover(rings, blades, 9.0, 0.05, 2, 5.0, spread * 1.4), 64),
-            ("Dash", _mover(rings, blades, 24.0, 0.025, 3, 7.0, spread * 1.8), 36)]
+    return hovering((_mover(rings, blades, 0.0, 0.035, 1, 3.0, spread), 96),
+                    (_mover(rings, blades, 9.0, 0.05, 2, 5.0, spread * 1.4), 64),
+                    (_mover(rings, blades, 24.0, 0.025, 3, 7.0, spread * 1.8), 36))
 
 
 # ----------------------------------------------------------------------------------------------------------------------
@@ -126,7 +126,7 @@ def signal_2():
     def leads(inner):
         def run(pose, t):
             inner(pose, t)
-            for side, s in (("L", 1), ("R", -1)):
+            for side, s in SIDES:
                 pose.turn(f"Lead_{side}", x=12.0 * wave(t, 2, 0.1 * s) + 8.0, y=s * 6.0 * wave(t))
         return run
     return b, [(n, leads(f), k) for n, f, k in move]

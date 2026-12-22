@@ -4,11 +4,10 @@ from math import cos, pi, radians, sin
 
 from mathutils import Vector
 
-from alien_rig import Body, plant, smooth, stand, step, wave
+from alien_rig import SIDES, Body, plant, smooth, stand, step, walking, wave
 from alien_shapes import ball, eye, flow, path, skin, spike
 
 SKIN, LIGHT, PUPIL = "linen", "glow_amber", "black"
-SIDES = (("L", 1), ("R", -1))
 FOLDS = 16
 FULL = 0.11                     # metres the lower robe is fuller than the body above, mostly to the front
 CLOSED = 0.0                    # radians of front opening below the thighs: the two edges of the cloth meet
@@ -31,7 +30,7 @@ def _sheet(p, colour, rows, folds=FOLDS, thick=0.022, cols=None):
 
 def _robe(body, colour, trim, under, rows, hem=0.09):
     """The skirt: one closed length of folded cloth, with a hem band and a darker under-robe inside. The cloth is shared
-    between the body and four hem bones (front and back, left and right), so that it goes with the legs and streams without ever splitting."""
+    between the body and two hem bones (front and back), so that it goes with the legs and streams without ever splitting."""
     rows = [(*row[:4], CLOSED, row[5]) for row in rows[:-2]] + rows[-2:]          # a closed skirt: shins never cut through an edge
     full = [FULL if z < 0.3 else 0.5 * FULL if z < 0.9 else 0.0 for z, *_ in rows]          # room for the knees, most at the hem
     rows = [(z, cy - 0.2 * f, rx + 0.2 * f, ry + f, gap, deep) for f, (z, cy, rx, ry, gap, deep) in zip(full, rows)]
@@ -184,7 +183,7 @@ def _run(eyes, hang):
 
 
 def _clips(eyes, hang=0.0):
-    return [("Idle", _idle(eyes, hang), 120), ("Walk", _walk(eyes, hang), 80), ("Run", _run(eyes, hang), 16)]
+    return walking((_idle(eyes, hang), 120), (_walk(eyes, hang), 80), (_run(eyes, hang), 16))
 
 
 # ----------------------------------------------------------------------------------------------------------------------

@@ -4,11 +4,10 @@ from math import pi, radians, sin
 
 from mathutils import Euler, Vector
 
-from alien_rig import Body, plant, stand, wave
+from alien_rig import SIDES, Body, plant, stand, walking, wave
 from alien_shapes import ball, flow, path, skin, spike
 
 EYE, MOUTH, TOOTH = "glow_red", "black", "horn_cream"
-SIDES = (("L", 1), ("R", -1))
 
 
 def _hand(p, at, s, forward, colour, size, fingers=4, claws=True):
@@ -142,8 +141,8 @@ def _gait(legs, tails, jaws, spine, pace):
 def _clips(legs, tails, jaws, spine, walk, run, run_order, breathe=0.014):
     """`run_order`: the phase of each leg when running (walking uses the phases in `legs`)."""
     fast = [(u, low, hand, o) for (u, low, hand, _), o in zip(legs, run_order)]
-    return [("Idle", _idle(legs, tails, jaws, spine, breathe), 96), ("Walk", _gait(legs, tails, jaws, spine, walk), 36),
-            ("Run", _gait(fast, tails, jaws, spine, run), 20)]
+    return walking((_idle(legs, tails, jaws, spine, breathe), 96), (_gait(legs, tails, jaws, spine, walk), 36),
+                   (_gait(fast, tails, jaws, spine, run), 20))
 
 
 def _legs(limbs, offsets):

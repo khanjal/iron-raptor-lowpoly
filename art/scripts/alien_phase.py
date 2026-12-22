@@ -4,7 +4,7 @@ from math import cos, pi, radians, sin
 
 from mathutils import Vector
 
-from alien_rig import Body, smooth, wave
+from alien_rig import Body, hovering, smooth, wave
 from alien_shapes import ball, eye, path, ring, skin, spike
 
 SOLID, MID, VEIL, LIGHT, PUPIL = "alien_violet", "clear_violet", "clear_white", "glow_white", "black"
@@ -79,8 +79,8 @@ def _mover(slices, lean, bob, stray, spread, times):
 
 
 def _clips(slices, lean=14.0, spread=1.0):
-    return [("Idle", _mover(slices, 0.0, 0.03, 0.09, 0.45 * spread, 1), 72), ("Hover", _mover(slices, lean * 0.4, 0.05, 0.17, spread, 1), 48),
-            ("Dash", _mover(slices, lean, 0.02, 0.24, 1.7 * spread, 1), 24)]
+    return hovering((_mover(slices, 0.0, 0.03, 0.09, 0.45 * spread, 1), 72), (_mover(slices, lean * 0.4, 0.05, 0.17, spread, 1), 48),
+                    (_mover(slices, lean, 0.02, 0.24, 1.7 * spread, 1), 24))
 
 
 # ----------------------------------------------------------------------------------------------------------------------

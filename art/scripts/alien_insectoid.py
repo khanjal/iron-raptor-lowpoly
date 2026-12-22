@@ -5,11 +5,10 @@ from math import pi, sin
 
 from mathutils import Vector
 
-from alien_rig import Body, plant, stand, wave
+from alien_rig import SIDES, Body, plant, stand, walking, wave
 from alien_shapes import ball, eye, flow, path, skin, spike
 
 CLAW, EYE = "horn_cream", "paint_yellow"
-SIDES = (("L", 1), ("R", -1))
 
 
 def _plate(p, colour, centre, rx, ry, tall, tilt=0.0, n=8):
@@ -209,7 +208,8 @@ def _cradle(pose, t, upper, fore, inward):
 
 
 def _clips(walk, run, raised=0.0, cradle=(-22.0, 62.0, 1.0)):
-    return [("Idle", _idle(raised), 96), ("Walk", _gait(*walk, raised=raised), 32), ("Run", _gait(*run, raised=raised, running=1.0), 16), ("Carry", _carry(*cradle), 96)]
+    moves = walking((_idle(raised), 96), (_gait(*walk, raised=raised), 32), (_gait(*run, raised=raised, running=1.0), 16))
+    return moves + [("Carry", _carry(*cradle), 96)]
 
 
 # ----------------------------------------------------------------------------------------------------------------------

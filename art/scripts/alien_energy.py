@@ -4,7 +4,7 @@ from math import cos, radians, sin
 
 from mathutils import Vector
 
-from alien_rig import Body, wave
+from alien_rig import SIDES, Body, hovering, wave
 from alien_shapes import ball, flow, lens, shard, stack, strand, torus
 
 GLOW, CORE, VEIL, TRAIL, EYES = "glow_cyan", "glow_white", "clear_cyan", "clear_white", "black"
@@ -104,7 +104,7 @@ def _mover(shards, orbit, flames, lean, arms_back, tail_back, bob, times, flick,
             pose.turn("Heart", z=360.0 * t)
         for i, name in enumerate(("Tail1", "Tail2", "Tail3")):
             pose.turn(name, x=tail_back + (5.0 + i * 4.0) * wave(t, times, 0.12 * i + 0.1), y=(6.0 + i * 5.0) * wave(t, times, 0.18 * i))
-        for side, s in (("L", 1), ("R", -1)):
+        for side, s in SIDES:
             other = 0.5 if times > 1 else 0.15
             lag = 0.0 if s > 0 else other
             pose.turn(f"Arm_{side}", x=arms_back + 7.0 * wave(t, times, lag), y=-s * 7.0 * wave(t, times, lag + 0.2))
@@ -115,9 +115,9 @@ def _mover(shards, orbit, flames, lean, arms_back, tail_back, bob, times, flick,
 
 
 def _clips(shards, orbit, flames):
-    return [("Idle", _mover(shards, orbit, flames, 0.0, 0.0, 0.0, 0.05, 1, 7.0), 96),
-            ("Hover", _mover(shards, orbit, flames, 12.0, 14.0, 12.0, 0.07, 2, 10.0), 64),
-            ("Dash", _mover(shards, orbit, flames, 38.0, 32.0, 24.0, 0.03, 3, 13.0), 40)]
+    return hovering((_mover(shards, orbit, flames, 0.0, 0.0, 0.0, 0.05, 1, 7.0), 96),
+                    (_mover(shards, orbit, flames, 12.0, 14.0, 12.0, 0.07, 2, 10.0), 64),
+                    (_mover(shards, orbit, flames, 38.0, 32.0, 24.0, 0.03, 3, 13.0), 40))
 
 
 # ----------------------------------------------------------------------------------------------------------------------
