@@ -2040,9 +2040,9 @@
  "SH_GreySaucer_01": {
   "$main": "Hull",
   "metal_dark": "Trim, legs and ribs",
-  "alien_dark": "Floors",
-  "alien_grey": "Room walls",
-  "porcelain": "Ceiling"
+  "siding_grey": "Floors",
+  "paint_white": "Room walls",
+  "alien_grey": "Seats"
  },
  "SH_MIBCraft_01": {
   "$main": "Hull",

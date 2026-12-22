@@ -170605,7 +170605,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 7092,
+   "triangles": 13698,
    "size": [
     18.18,
     8.44,
@@ -170680,10 +170680,28 @@
       3.3609,
       -2.45
      ],
-     "limit": 79.491,
-     "rest": 79.491,
+     "limit": 84.237,
+     "rest": 84.237,
      "label": "Landing leg 1",
      "short": "Landing leg 1",
+     "group": "Other"
+    },
+    "ShipLegPad_1": {
+     "kind": "hinge",
+     "axis": [
+      -0.5,
+      0.0,
+      -0.866025
+     ],
+     "pivot": [
+      5.4208,
+      0.19,
+      -3.1297
+     ],
+     "limit": -65.011,
+     "rest": -65.011,
+     "label": "Ship leg pad 1",
+     "short": "Ship leg pad 1",
      "group": "Other"
     },
     "ShipLeg_2": {
@@ -170698,10 +170716,28 @@
       3.3609,
       -2.45
      ],
-     "limit": 79.491,
-     "rest": 79.491,
+     "limit": 84.237,
+     "rest": 84.237,
      "label": "Landing leg 2",
      "short": "Landing leg 2",
+     "group": "Other"
+    },
+    "ShipLegPad_2": {
+     "kind": "hinge",
+     "axis": [
+      -0.5,
+      0.0,
+      0.866025
+     ],
+     "pivot": [
+      -5.4208,
+      0.19,
+      -3.1297
+     ],
+     "limit": -65.011,
+     "rest": -65.011,
+     "label": "Ship leg pad 2",
+     "short": "Ship leg pad 2",
      "group": "Other"
     },
     "ShipLeg_3": {
@@ -170716,10 +170752,28 @@
       3.3609,
       4.9
      ],
-     "limit": 79.491,
-     "rest": 79.491,
+     "limit": 84.237,
+     "rest": 84.237,
      "label": "Landing leg 3",
      "short": "Landing leg 3",
+     "group": "Other"
+    },
+    "ShipLegPad_3": {
+     "kind": "hinge",
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "pivot": [
+      -0.0,
+      0.19,
+      6.2594
+     ],
+     "limit": -65.011,
+     "rest": -65.011,
+     "label": "Ship leg pad 3",
+     "short": "Ship leg pad 3",
      "group": "Other"
     }
    },
@@ -170738,19 +170792,19 @@
      "hex": "#4A525A"
     },
     {
+     "part": "Floors",
+     "swatch": 88,
+     "hex": "#9EA3A6"
+    },
+    {
      "part": "Room walls",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Seats",
      "swatch": 43,
      "hex": "#A9B5A4"
-    },
-    {
-     "part": "Floors",
-     "swatch": 84,
-     "hex": "#3A3F4A"
-    },
-    {
-     "part": "Ceiling",
-     "swatch": 59,
-     "hex": "#EDEDE8"
     }
    ]
   },

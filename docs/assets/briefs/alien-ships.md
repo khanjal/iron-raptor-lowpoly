@@ -127,7 +127,7 @@ The owner chose the saucer as the Grey shuttle (2026-12-22); the earlier eggs, r
 - Lift: the rim, with a coil ring under it; reactor in the space around the pod well.
 - Bridge: two couches and palm pads in the dome. The disc hides the ground from there, so lenses under the front rim feed the screens. A 1.2 m lift disc, off the clear path, carries one up from the room through the pod roof.
 - Crew room: the round middle section is a pod (8.0 m room, 3.0 m high) that lowers 2.75 m to the ground; doorway aft with a 2.4 m ramp. Beam from the center of the pod's floor, used with the pod up.
-- Gear: three legs under the rim that swing up sideways into flush wells.
+- Gear: three legs under the rim that swing up into grooves, with flat round foot pads.
 - Sensors: lenses under the front rim. Heat: a flush dark arc on the rear upper skin.
 - Size: 18 m, not 16, so that the 8.6 m round pod and a slim outline both fit; 8.3 m high landed, 5.4 m in flight.
 - Outside variations (flat and wide, tall dome with a stepped hat rim) take the same pod, so a game can mix them.
@@ -135,18 +135,19 @@ The owner chose the saucer as the Grey shuttle (2026-12-22); the earlier eggs, r
 
 ## SH_GreySaucer_01 (built)
 
-18.2 m across, 8.4 m high landed, about 7,100 triangles; script `art/scripts/saucer.py`. Exported landed: pod and ramp down, legs out.
+18.2 m across, 8.4 m high landed, about 13,700 triangles; script `art/scripts/saucer.py`. Exported landed: pod and ramp down, legs out.
 
-| Part | What it does |
+| Part | What it is |
 |---|---|
-| body | disc with bay, leg grooves, dome and lenses |
-| `RimLight` | the lit line and band on the rim, its own node for the game to light |
-| `ShipPod` | the round room; slides 2.75 down |
-| `ShipRamp` | the door, on the pod; 2.4 x 2.3, about 10 degrees when down |
+| body | disc with a step ring round the dome, a seam ring, five finned vents aft, 16 flush portholes, a clear dome over the bridge (two seats, curved console), leg grooves and pad wells |
+| `ShipPod` | the round room, narrower at the floor; 12 ribs, four fold-down seats, two framed terminal niches with a screen; slides 2.75 down |
+| `ShipRamp` | the door, on the pod; 2.4 x 2.3, about 10 degrees when down; its round foot rolls in a trough |
 | `LiftDisc` | on the pod; from the room floor to the dome floor |
-| `ShipLeg_1` to `_3` | fold up into grooves in the belly |
+| `ShipLeg_1` to `_3` | cylinder and piston with a flap that closes the groove |
+| `ShipLegPad_1` to `_3` | flat 0.9 m pads on ankles, level on the ground, flush with the belly when stowed |
+| lamps | own nodes: `RimLight`, `PodRing`, `PortholeLight`, `DoorLight`, `WallLight`, `CeilingLight`, `LiftLight`, `RampLight` |
 
-Markers (empty places for the station models): `Desk`, `Bank`, `Launch`, `Helm`, `Seat_1`, `Seat_2`, `Camera`, `TrophyCase`, `ShipFoot_1` to `_3`. The flat and hat-rim variations get their own ids once this one is approved.
+Markers: `Desk`, `Bank`, `Launch`, `Helm`, `Seat_1` to `_4`, `Camera`, `TrophyCase`, `ShipFoot_1` to `_3`. The flat and hat-rim variations get their own ids once this one is approved.
 
 ## First rough models of reported shapes
 
