@@ -88,13 +88,12 @@ def torus(p, colour, centre, big, small, n=12, m=6, across=(1, 0, 0), along=(0, 
     """A ring in the plane of `across` and `along`; `stretch` draws it out along `across`, as a chain link is."""
     u, v = Vector(across).normalized(), Vector(along).normalized()
     w = u.cross(v)
-    rings = []
-    for i in range(n):
-        a = 2 * pi * i / n
+    def section(a):
         spoke = (u * cos(a) + v * sin(a)).normalized()
         mid = Vector(centre) + u * cos(a) * big * stretch + v * sin(a) * big
-        rings.append([mid + (spoke * cos(2 * pi * k / m) + w * sin(2 * pi * k / m)) * small for k in range(m)])
-    looped(p, colour, rings)
+        return [mid + (spoke * cos(2 * pi * k / m) + w * sin(2 * pi * k / m)) * small for k in range(m)]
+
+    looped(p, colour, [section(2 * pi * i / n) for i in range(n)])
 
 
 def pipe(p, colour, path, outer, inner, n=8):
@@ -107,12 +106,9 @@ def pipe(p, colour, path, outer, inner, n=8):
 def arc(centre, half, height, steps=8, plane="x"):
     """The points of a half ellipse standing on `centre`, from one side over the top to the other."""
     cx, cy, cz = centre
-    out = []
-    for i in range(steps + 1):
-        a = pi * (1 - i / steps)
-        u, v = half * cos(a), height * sin(a)
-        out.append(Vector((cx + u, cy, cz + v)) if plane == "x" else Vector((cx, cy + u, cz + v)))
-    return out
+    turns = [pi * (1 - i / steps) for i in range(steps + 1)]
+    spots = [(half * cos(a), height * sin(a)) for a in turns]
+    return [Vector((cx + u, cy, cz + v)) if plane == "x" else Vector((cx, cy + u, cz + v)) for u, v in spots]
 
 
 def ears(p, colour, radius, z, centre=(0.0, 0.0)):

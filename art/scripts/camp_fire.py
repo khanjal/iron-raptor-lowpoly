@@ -90,15 +90,18 @@ def _touch_angle(first, second, radius):
     return near
 
 
+def _stone(rng, i, seed, planes):
+    """The corner points of stone `i` of a ring."""
+    width = rng.uniform(0.22, 0.32) * (0.82 if i % 4 == 2 else 1.0)
+    size = (width, rng.uniform(0.13, 0.18), rng.uniform(0.1, 0.17) * (1.15 if i % 5 == 0 else 1.0))
+    big = [((rng.uniform(-0.4, 0.4), rng.uniform(-0.4, 0.4), 1), rng.uniform(0.7, 0.85))]
+    return nat.rock_points(size, seed * 31 + i, planes, depth=(0.88, 1.0), big=big, sink=0.34)
+
+
 def ring_stones(p, seed, count=11, planes=12):
     """A ring of stones about 1 m across, each nestled a finger's width into the next, their feet a little into the ground."""
     rng = Random(seed)
-    stones = []
-    for i in range(count):
-        width = rng.uniform(0.22, 0.32) * (0.82 if i % 4 == 2 else 1.0)
-        size = (width, rng.uniform(0.13, 0.18), rng.uniform(0.1, 0.17) * (1.15 if i % 5 == 0 else 1.0))
-        big = [((rng.uniform(-0.4, 0.4), rng.uniform(-0.4, 0.4), 1), rng.uniform(0.7, 0.85))]
-        stones.append(nat.rock_points(size, seed * 31 + i, planes, depth=(0.88, 1.0), big=big, sink=0.34))
+    stones = [_stone(rng, i, seed, planes) for i in range(count)]
     radius = 0.42
     for _ in range(5):
         steps = [_touch_angle(a, b, radius) - 0.024 / radius for a, b in zip(stones, stones[1:] + stones[:1])]
@@ -205,12 +208,13 @@ def charred(p, inner, outer, radius, seed, glowing=True, outer_bark=True):
         start = 2 * pi * k / 3 + rng.uniform(-0.12, 0.12)
         angles += [start, start + radians(12), start + radians(66)]
     stations = (0.0, 0.3, 0.355, 0.54, 0.72, 1.0)
-    rings = []
-    for i, t in enumerate(stations):
+    def ring(i, t):
         swell = radius * (1 + rng.uniform(-0.07, 0.07)) * (0.82 if i == 0 else 1.0)
         centre = inner.lerp(outer, t)
         jag = 0.0 if i in (0, len(stations) - 1) else 0.004
-        rings.append([centre + (side * cos(a) + over * sin(a)) * swell + way * rng.uniform(-jag, jag) for a in angles])
+        return [centre + (side * cos(a) + over * sin(a)) * swell + way * rng.uniform(-jag, jag) for a in angles]
+
+    rings = [ring(i, t) for i, t in enumerate(stations)]
     wood.grounded(rings)
 
     shell = nat.Shell().loft(rings, _char_colour(angles, rng, glowing, outer_bark), caps=(CHAR, BARK if outer_bark else CHAR))
@@ -226,11 +230,12 @@ def heap(p, stations, seed, bands, n=13, rough=0.14):
     in; a patch takes two faces side by side, so it reads as a shape and not as speckle."""
     rng = Random(seed)
     shape = nat.outline(n, rng, rough)
-    rings = []
-    for i, (z, r) in enumerate(stations):
+    def ring(i, z, r):
         lift = 0.0 if i == 0 else 0.22 * z
-        rings.append([Vector((u * r * (1 + rng.uniform(-0.09, 0.09)), v * r * (1 + rng.uniform(-0.09, 0.09)),
-                              z + rng.uniform(-lift, lift))) for u, v in shape])
+        return [Vector((u * r * (1 + rng.uniform(-0.09, 0.09)), v * r * (1 + rng.uniform(-0.09, 0.09)),
+                        z + rng.uniform(-lift, lift))) for u, v in shape]
+
+    rings = [ring(i, z, r) for i, (z, r) in enumerate(stations)]
     picks = {}
     for s, band in enumerate(bands):
         start = rng.randrange(n)
@@ -264,11 +269,8 @@ def tongue(p, base, height, radius, lean, bend, twist, heat, n=5):
     rows = []
     for t, wide in FLAME:
         centre = base + UP * height * t + lean * t + bend * t ** 3
-        row = []
-        for k in range(n):
-            a = 2 * pi * k / n + radians(twist) * t
-            row.append(shell.vert(centre + Vector((cos(a) * radius * wide, sin(a) * radius * wide, 0))))
-        rows.append(row)
+        turns = [2 * pi * k / n + radians(twist) * t for k in range(n)]
+        rows += [[shell.vert(centre + Vector((cos(a) * radius * wide, sin(a) * radius * wide, 0))) for a in turns]]
     tip = shell.vert(base + UP * height + lean + bend)
     for segment, (a, b) in enumerate(zip(rows, rows[1:])):
         for k in range(n):
@@ -476,13 +478,12 @@ def _closest(p0, p1, q0, q1, steps=200):
 def tripod_poles(foot, lash, radius, extra=0.16):
     """The axes of three poles that cross at height `lash`, passing each other side by side, just touching."""
     def axes(offset):
-        out = []
-        for k in range(3):
-            a = radians(90 + 120 * k)
+        def pole(a):
             low = Vector((cos(a) * foot, sin(a) * foot, 0))
             cross = Vector((cos(a + pi / 2) * offset, sin(a + pi / 2) * offset, lash))
-            out.append((low, low.lerp(cross, 1 + extra)))
-        return out
+            return low, low.lerp(cross, 1 + extra)
+
+        return [pole(radians(90 + 120 * k)) for k in range(3)]
     near, far = 0.0, 0.15
     for _ in range(30):
         mid = (near + far) / 2
@@ -522,11 +523,8 @@ def _lashing(p, axes, z, pole, rope):
         c = _at_height(axis, z)
         points += [(c.x + cos(2 * pi * i / 6) * reach, c.y + sin(2 * pi * i / 6) * reach) for i in range(6)]
     path = [Vector((x, y, z)) for x, y in _hull_2d(points)]
-    rings = []
-    for i, pt in enumerate(path):
-        way = (path[(i + 1) % len(path)] - path[i - 1]).normalized()
-        side = way.cross(UP)
-        rings.append([pt + (side * cos(pi * k / 2) + UP * sin(pi * k / 2)) * rope for k in range(4)])
+    sides = [(path[(i + 1) % len(path)] - path[i - 1]).normalized().cross(UP) for i in range(len(path))]
+    rings = [[pt + (side * cos(pi * k / 2) + UP * sin(pi * k / 2)) * rope for k in range(4)] for pt, side in zip(path, sides)]
     cook.looped(p, ROPE, rings)
     return path
 
@@ -573,10 +571,9 @@ def tripod():
 
 def _rect_frame(p, colour, hx, y0, y1, z, radius, n=8):
     """A mitred rectangle of round bar."""
-    rings = []
-    for x, y in ((-hx, y0), (hx, y0), (hx, y1), (-hx, y1)):
-        out = Vector((1 if x > 0 else -1, 1 if y == y1 else -1, 0)) * radius
-        rings.append([Vector((x, y, z)) + out * cos(2 * pi * k / n) + UP * sin(2 * pi * k / n) * radius for k in range(n)])
+    corners = [(Vector((x, y, z)), Vector((1 if x > 0 else -1, 1 if y == y1 else -1, 0)) * radius)
+               for x, y in ((-hx, y0), (hx, y0), (hx, y1), (-hx, y1))]
+    rings = [[at + out * cos(2 * pi * k / n) + UP * sin(2 * pi * k / n) * radius for k in range(n)] for at, out in corners]
     cook.looped(p, colour, rings)
 
 
@@ -623,12 +620,15 @@ def _pit_wall(p, inner, outer, top, n=20):
 def _pit_ash(p, radius, seed, n=20):
     """Ash filling the park ring: its skirt follows the wall's own sides, a little into them; the middle is heaped."""
     rng = Random(seed)
-    rings = [cook.circle(n, radius, 0.0), cook.circle(n, radius, 0.018)]
-    for z, r in ((0.033, 0.28), (0.056, 0.12)):
-        rings.append([Vector((pt.x, pt.y, z + rng.uniform(-0.008, 0.008))) for pt in cook.circle(n, r, 0.0)])
-        for pt in rings[-1]:
+    def heaped(z, r):
+        ring = [Vector((pt.x, pt.y, z + rng.uniform(-0.008, 0.008))) for pt in cook.circle(n, r, 0.0)]
+        for pt in ring:
             pt.x *= 1 + rng.uniform(-0.12, 0.12)
             pt.y *= 1 + rng.uniform(-0.12, 0.12)
+        return ring
+
+    rings = [cook.circle(n, radius, 0.0), cook.circle(n, radius, 0.018)]
+    rings += [heaped(z, r) for z, r in ((0.033, 0.28), (0.056, 0.12))]
     bands = ((FUR, GREY), (FUR, GREY), (PALE, FUR))
     picks = {(seg, k): rng.choice(band) for seg, band in enumerate(bands) for k in range(0, n, 2)}
     nat.Shell().loft(rings, lambda seg, k: picks[(seg, k - k % 2)], caps=(FUR, FUR)).commit(p)
@@ -657,10 +657,10 @@ def park_ring():
     for z in (0.06, 0.22):
         block(p, IRON, (-0.022, outer - 0.006, z), (0.022, post_y - 0.008, z + 0.03), cut=0.004)
     with p.part("Grate", pivot=(0.0, post_y, level), kind=HINGE, axis="z", limit=110):
-        cook.pipe(p, IRON, [(0.0, post_y, level - 0.01), (0.0, post_y, level + 0.022)], 0.03, post - 0.0008, n=10)
+        cook.pipe(p, IRON, [(0.0, post_y, level - 0.0092), (0.0, post_y, level + 0.022)], 0.03, post - 0.0008, n=10)
         hx, y0, y1 = 0.27, -0.12, 0.35
         _rect_frame(p, IRON, hx, y0, y1, level, 0.011)
-        cook.tube(p, IRON, [(0.0, y1, level), (0.0, post_y - 0.024, level)], 0.012, n=8)
+        cook.tube(p, IRON, [(0.0, y1, level), (0.0, post_y - 0.0282, level)], 0.012, n=8)
         for i in range(9):
             x = -0.216 + 0.054 * i
             cook.tube(p, STEEL, [(x, y0, level + 0.004), (x, y1, level + 0.004)], 0.006, n=6)

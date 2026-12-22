@@ -7991,6 +7991,3917 @@
    ]
   },
   {
+   "id": "CP_GasCanister_01",
+   "name": "Gas canister, squat",
+   "type": "camping/cooking/canister",
+   "tags": [
+    "backpacking",
+    "camp",
+    "camping",
+    "campsite",
+    "cooking",
+    "fuel",
+    "kitchen",
+    "new",
+    "outdoor",
+    "picnic"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 384,
+   "size": [
+    0.11,
+    0.107,
+    0.11
+   ],
+   "glb": "models/CP_GasCanister_01.glb",
+   "thumb": "thumbs/CP_GasCanister_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "CP_GasCanister_02"
+   ],
+   "paintable": [
+    {
+     "part": "Label stripe",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    },
+    {
+     "part": "Valve and foot",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Label",
+     "swatch": 104,
+     "hex": "#F0EFE8"
+    },
+    {
+     "part": "Can",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ]
+  },
+  {
+   "id": "CP_GasCanister_02",
+   "name": "Gas bottle, green",
+   "type": "camping/cooking/canister",
+   "tags": [
+    "blue",
+    "camp",
+    "camping",
+    "campsite",
+    "cooking",
+    "fuel",
+    "green",
+    "kitchen",
+    "new",
+    "outdoor",
+    "picnic",
+    "propane",
+    "red"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 608,
+   "size": [
+    0.075,
+    0.262,
+    0.075
+   ],
+   "glb": "models/CP_GasCanister_02.glb",
+   "thumb": "thumbs/CP_GasCanister_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "CP_GasCanister_01"
+   ],
+   "paintable": [
+    {
+     "part": "Bottle",
+     "swatch": 39,
+     "hex": "#3F7D3A"
+    },
+    {
+     "part": "Label",
+     "swatch": 104,
+     "hex": "#F0EFE8"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "39": "#2F5F8F",
+      "104": "#F0EFE8"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#C0392B",
+     "swap": {
+      "39": "#C0392B",
+      "104": "#F0EFE8"
+     }
+    }
+   ]
+  },
+  {
+   "id": "CP_CampKettle_01",
+   "name": "Camp kettle",
+   "type": "camping/cooking/kettle",
+   "tags": [
+    "bail",
+    "blue",
+    "camp",
+    "camping",
+    "campsite",
+    "coffee",
+    "cooking",
+    "enamel",
+    "green",
+    "kitchen",
+    "outdoor",
+    "picnic",
+    "red",
+    "water",
+    "weathered",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 864,
+   "size": [
+    0.309,
+    0.273,
+    0.207
+   ],
+   "glb": "models/CP_CampKettle_01.glb",
+   "thumb": "thumbs/CP_CampKettle_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    },
+    {
+     "part": "Rim and foot",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "40": "#F2F2EE",
+      "20": "#2B3A55"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#C0392B",
+     "swap": {
+      "40": "#C0392B",
+      "20": "#6B3A28"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "40": "#3F7D3A",
+      "20": "#4F7A32"
+     }
+    }
+   ]
+  },
+  {
+   "id": "CP_MessKit_01",
+   "name": "Mess kit",
+   "type": "camping/cooking/mess-kit",
+   "tags": [
+    "camp",
+    "camping",
+    "campsite",
+    "cooking",
+    "cutlery",
+    "kitchen",
+    "new",
+    "outdoor",
+    "picnic",
+    "plate",
+    "tin"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 900,
+   "size": [
+    0.494,
+    0.062,
+    0.266
+   ],
+   "glb": "models/CP_MessKit_01.glb",
+   "thumb": "thumbs/CP_MessKit_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Tins",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Rims and cutlery",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ]
+  },
+  {
+   "id": "CP_EnamelMug_01",
+   "name": "Enamel mug",
+   "type": "camping/cooking/mug",
+   "tags": [
+    "blue",
+    "camp",
+    "camping",
+    "campsite",
+    "coffee",
+    "cooking",
+    "cup",
+    "enamel",
+    "green",
+    "kitchen",
+    "outdoor",
+    "picnic",
+    "red",
+    "weathered",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 232,
+   "size": [
+    0.122,
+    0.085,
+    0.087
+   ],
+   "glb": "models/CP_EnamelMug_01.glb",
+   "thumb": "thumbs/CP_EnamelMug_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "CP_EnamelMug_02"
+   ],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "Rim",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "68": "#2F5F8F",
+      "20": "#2B3A55"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#C0392B",
+     "swap": {
+      "68": "#C0392B",
+      "20": "#6B3A28"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "68": "#3F7D3A",
+      "20": "#4F7A32"
+     }
+    }
+   ]
+  },
+  {
+   "id": "CP_EnamelMug_02",
+   "name": "Enamel mugs, hanging",
+   "type": "camping/cooking/mug",
+   "tags": [
+    "camp",
+    "camping",
+    "campsite",
+    "cooking",
+    "cups",
+    "enamel",
+    "kitchen",
+    "outdoor",
+    "pair",
+    "picnic",
+    "weathered"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 668,
+   "size": [
+    0.253,
+    0.4,
+    0.19
+   ],
+   "glb": "models/CP_EnamelMug_02.glb",
+   "thumb": "thumbs/CP_EnamelMug_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "CP_EnamelMug_01"
+   ],
+   "paintable": [
+    {
+     "part": "Post",
+     "swatch": 94,
+     "hex": "#7B5A3C"
+    },
+    {
+     "part": "Mugs",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "Blue mug",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    },
+    {
+     "part": "Red mug",
+     "swatch": 102,
+     "hex": "#C0392B"
+    },
+    {
+     "part": "Pegs and cut wood",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    }
+   ]
+  },
+  {
+   "id": "CP_FryingPan_01",
+   "name": "Cast iron pan",
+   "type": "camping/cooking/pan",
+   "tags": [
+    "camp",
+    "camping",
+    "campsite",
+    "cooking",
+    "iron",
+    "kitchen",
+    "outdoor",
+    "picnic",
+    "skillet",
+    "weathered"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 274,
+   "size": [
+    0.304,
+    0.059,
+    0.455
+   ],
+   "glb": "models/CP_FryingPan_01.glb",
+   "thumb": "thumbs/CP_FryingPan_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "CP_FryingPan_02"
+   ],
+   "paintable": [
+    {
+     "part": "Pan",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Cooking face and base",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Bare edge",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ]
+  },
+  {
+   "id": "CP_FryingPan_02",
+   "name": "Folding handle pan",
+   "type": "camping/cooking/pan",
+   "tags": [
+    "camp",
+    "camping",
+    "campsite",
+    "cooking",
+    "folding",
+    "kitchen",
+    "new",
+    "outdoor",
+    "picnic",
+    "skillet"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 508,
+   "size": [
+    0.417,
+    0.062,
+    0.234
+   ],
+   "glb": "models/CP_FryingPan_02.glb",
+   "thumb": "thumbs/CP_FryingPan_02.png",
+   "parts": {
+    "Handle": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      -0.123,
+      0.046,
+      -0.0
+     ],
+     "limit": 176,
+     "rest": 0.0
+    }
+   },
+   "clips": [],
+   "variants": [
+    "CP_FryingPan_01"
+   ],
+   "interactions": "models/CP_FryingPan_02.interactions.json",
+   "paintable": [
+    {
+     "part": "Pan",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Handle",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Grip",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    }
+   ]
+  },
+  {
+   "id": "CP_EnamelPlate_01",
+   "name": "Enamel plate with cutlery",
+   "type": "camping/cooking/plate",
+   "tags": [
+    "blue",
+    "camp",
+    "camping",
+    "campsite",
+    "cooking",
+    "enamel",
+    "fork",
+    "green",
+    "kitchen",
+    "knife",
+    "outdoor",
+    "picnic",
+    "red",
+    "spoon",
+    "weathered",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 536,
+   "size": [
+    0.396,
+    0.027,
+    0.26
+   ],
+   "glb": "models/CP_EnamelPlate_01.glb",
+   "thumb": "thumbs/CP_EnamelPlate_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Plate",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "Rim",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "68": "#2F5F8F",
+      "20": "#2B3A55"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#C0392B",
+     "swap": {
+      "68": "#C0392B",
+      "20": "#6B3A28"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "68": "#3F7D3A",
+      "20": "#4F7A32"
+     }
+    }
+   ]
+  },
+  {
+   "id": "CP_CampPot_01",
+   "name": "Camp pot with lid",
+   "type": "camping/cooking/pot",
+   "tags": [
+    "bail",
+    "blue",
+    "camp",
+    "camping",
+    "campsite",
+    "cooking",
+    "cream-and-green",
+    "enamel",
+    "kitchen",
+    "lid",
+    "outdoor",
+    "picnic",
+    "red",
+    "weathered",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 764,
+   "size": [
+    0.243,
+    0.264,
+    0.222
+   ],
+   "glb": "models/CP_CampPot_01.glb",
+   "thumb": "thumbs/CP_CampPot_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "CP_CampPot_02"
+   ],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 39,
+     "hex": "#3F7D3A"
+    },
+    {
+     "part": "Inside",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "Rim",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Cream and green",
+     "hex": "#3F7D3A",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "39": "#2F5F8F",
+      "68": "#F2F2EE",
+      "20": "#2B3A55"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#C0392B",
+     "swap": {
+      "39": "#C0392B",
+      "68": "#F2F2EE",
+      "20": "#6B3A28"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "39": "#E6E2D6",
+      "68": "#F2F2EE",
+      "20": "#2B3A55"
+     }
+    }
+   ]
+  },
+  {
+   "id": "CP_CampPot_02",
+   "name": "Nesting pot set",
+   "type": "camping/cooking/pot",
+   "tags": [
+    "backpacking",
+    "camp",
+    "camping",
+    "campsite",
+    "cooking",
+    "kitchen",
+    "nested",
+    "new",
+    "outdoor",
+    "picnic"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 876,
+   "size": [
+    0.499,
+    0.131,
+    0.257
+   ],
+   "glb": "models/CP_CampPot_02.glb",
+   "thumb": "thumbs/CP_CampPot_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "CP_CampPot_01"
+   ],
+   "paintable": [
+    {
+     "part": "Pots",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "Rims",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    },
+    {
+     "part": "Red pot",
+     "swatch": 102,
+     "hex": "#C0392B"
+    },
+    {
+     "part": "Blue pot",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    },
+    {
+     "part": "Green pot",
+     "swatch": 39,
+     "hex": "#3F7D3A"
+    }
+   ]
+  },
+  {
+   "id": "CP_Stove_01",
+   "name": "Canister stove",
+   "type": "camping/cooking/stove",
+   "tags": [
+    "backpacking",
+    "burner",
+    "camp",
+    "camping",
+    "campsite",
+    "cooking",
+    "gas",
+    "kitchen",
+    "new",
+    "outdoor",
+    "picnic"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 880,
+   "size": [
+    0.154,
+    0.186,
+    0.134
+   ],
+   "glb": "models/CP_Stove_01.glb",
+   "thumb": "thumbs/CP_Stove_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "CP_Stove_02"
+   ],
+   "interactions": "models/CP_Stove_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Burner",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Supports",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Canister label",
+     "swatch": 104,
+     "hex": "#F0EFE8"
+    },
+    {
+     "part": "Canister",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    },
+    {
+     "part": "Burner head",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ]
+  },
+  {
+   "id": "CP_Stove_02",
+   "name": "Two-burner stove",
+   "type": "camping/cooking/stove",
+   "tags": [
+    "blue",
+    "burner",
+    "camp",
+    "camping",
+    "campsite",
+    "case",
+    "cooking",
+    "gas",
+    "green",
+    "grey",
+    "kitchen",
+    "lid",
+    "new",
+    "outdoor",
+    "picnic",
+    "red"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 828,
+   "size": [
+    0.56,
+    0.442,
+    0.494
+   ],
+   "glb": "models/CP_Stove_02.glb",
+   "thumb": "thumbs/CP_Stove_02.png",
+   "parts": {
+    "Lid": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.1,
+      -0.176
+     ],
+     "limit": -105,
+     "rest": -105
+    }
+   },
+   "clips": [],
+   "variants": [
+    "CP_Stove_01"
+   ],
+   "interactions": "models/CP_Stove_02.interactions.json",
+   "paintable": [
+    {
+     "part": "Case",
+     "swatch": 39,
+     "hex": "#3F7D3A"
+    },
+    {
+     "part": "Label",
+     "swatch": 104,
+     "hex": "#F0EFE8"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "39": "#2F5F8F",
+      "104": "#F0EFE8"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#C0392B",
+     "swap": {
+      "39": "#C0392B",
+      "104": "#F0EFE8"
+     }
+    },
+    {
+     "name": "Grey",
+     "hex": "#B8BBBE",
+     "swap": {
+      "39": "#B8BBBE",
+      "104": "#F0EFE8"
+     }
+    }
+   ]
+  },
+  {
+   "id": "CP_WaterJug_01",
+   "name": "Water jug with tap",
+   "type": "camping/cooking/water-jug",
+   "tags": [
+    "blue",
+    "camp",
+    "camping",
+    "campsite",
+    "container",
+    "cooking",
+    "drinking",
+    "green",
+    "kitchen",
+    "new",
+    "outdoor",
+    "picnic",
+    "red",
+    "water",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 576,
+   "size": [
+    0.3,
+    0.408,
+    0.349
+   ],
+   "glb": "models/CP_WaterJug_01.glb",
+   "thumb": "thumbs/CP_WaterJug_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Jug",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    },
+    {
+     "part": "Label",
+     "swatch": 103,
+     "hex": "#2F6F9F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "40": "#E6E2D6",
+      "103": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#C0392B",
+     "swap": {
+      "40": "#C0392B",
+      "103": "#6B3A28"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "40": "#3F7D3A",
+      "103": "#4F7A32"
+     }
+    }
+   ]
+  },
+  {
+   "id": "CP_FireGrate_01",
+   "name": "Folding fire grill",
+   "type": "camping/fire/grate",
+   "tags": [
+    "camp",
+    "campfire",
+    "camping",
+    "campsite",
+    "cooking",
+    "fire",
+    "folding",
+    "grate",
+    "grill",
+    "metal",
+    "new",
+    "outdoor"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1012,
+   "size": [
+    0.618,
+    0.239,
+    0.398
+   ],
+   "glb": "models/CP_FireGrate_01.glb",
+   "thumb": "thumbs/CP_FireGrate_01.png",
+   "parts": {
+    "LegLeft": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      -0.278,
+      0.2175,
+      -0.0
+     ],
+     "limit": -90,
+     "rest": 0.0
+    },
+    "LegRight": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.278,
+      0.2175,
+      -0.0
+     ],
+     "limit": 90,
+     "rest": 0.0
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/CP_FireGrate_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Frame and legs",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Bars",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ]
+  },
+  {
+   "id": "CP_FireLay_01",
+   "name": "Fire lay, tepee",
+   "type": "camping/fire/lay",
+   "tags": [
+    "birch",
+    "brown-wood",
+    "camp",
+    "campfire",
+    "camping",
+    "campsite",
+    "dark",
+    "fire",
+    "kindling",
+    "new",
+    "outdoor",
+    "tipi",
+    "unlit",
+    "weathered",
+    "wood"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1218,
+   "size": [
+    0.624,
+    0.489,
+    0.622
+   ],
+   "glb": "models/CP_FireLay_01.glb",
+   "thumb": "thumbs/CP_FireLay_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "CP_FireLay_02",
+    "CP_FireLay_03"
+   ],
+   "interactions": "models/CP_FireLay_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Bark",
+     "swatch": 51,
+     "hex": "#5A4630"
+    },
+    {
+     "part": "Split wood",
+     "swatch": 94,
+     "hex": "#7B5A3C"
+    },
+    {
+     "part": "Kindling",
+     "swatch": 10,
+     "hex": "#D9B957"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown wood",
+     "hex": "#5A4630",
+     "swap": {}
+    },
+    {
+     "name": "Weathered",
+     "hex": "#7A7064",
+     "swap": {
+      "51": "#7A7064",
+      "94": "#8B8578",
+      "10": "#D8BE6A"
+     }
+    },
+    {
+     "name": "Birch",
+     "hex": "#E6DFCF",
+     "swap": {
+      "51": "#E6DFCF",
+      "94": "#C9A06A",
+      "10": "#D9B957"
+     }
+    },
+    {
+     "name": "Dark",
+     "hex": "#4A3322",
+     "swap": {
+      "51": "#4A3322",
+      "94": "#9A5530",
+      "10": "#D8BE6A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "CP_FireLay_02",
+   "name": "Fire lay, log cabin",
+   "type": "camping/fire/lay",
+   "tags": [
+    "birch",
+    "brown-wood",
+    "camp",
+    "campfire",
+    "camping",
+    "campsite",
+    "dark",
+    "fire",
+    "kindling",
+    "new",
+    "outdoor",
+    "unlit",
+    "weathered",
+    "wood"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1384,
+   "size": [
+    0.542,
+    0.234,
+    0.541
+   ],
+   "glb": "models/CP_FireLay_02.glb",
+   "thumb": "thumbs/CP_FireLay_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "CP_FireLay_01",
+    "CP_FireLay_03"
+   ],
+   "interactions": "models/CP_FireLay_02.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Bark",
+     "swatch": 51,
+     "hex": "#5A4630"
+    },
+    {
+     "part": "Split wood",
+     "swatch": 94,
+     "hex": "#7B5A3C"
+    },
+    {
+     "part": "Kindling",
+     "swatch": 10,
+     "hex": "#D9B957"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown wood",
+     "hex": "#5A4630",
+     "swap": {}
+    },
+    {
+     "name": "Weathered",
+     "hex": "#7A7064",
+     "swap": {
+      "51": "#7A7064",
+      "94": "#8B8578",
+      "10": "#D8BE6A"
+     }
+    },
+    {
+     "name": "Birch",
+     "hex": "#E6DFCF",
+     "swap": {
+      "51": "#E6DFCF",
+      "94": "#C9A06A",
+      "10": "#D9B957"
+     }
+    },
+    {
+     "name": "Dark",
+     "hex": "#4A3322",
+     "swap": {
+      "51": "#4A3322",
+      "94": "#9A5530",
+      "10": "#D8BE6A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "CP_FireLay_03",
+   "name": "Fire lay, star",
+   "type": "camping/fire/lay",
+   "tags": [
+    "birch",
+    "brown-wood",
+    "camp",
+    "campfire",
+    "camping",
+    "campsite",
+    "dark",
+    "fire",
+    "kindling",
+    "logs",
+    "new",
+    "outdoor",
+    "unlit",
+    "weathered",
+    "wood"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1192,
+   "size": [
+    1.231,
+    0.207,
+    1.263
+   ],
+   "glb": "models/CP_FireLay_03.glb",
+   "thumb": "thumbs/CP_FireLay_03.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "CP_FireLay_01",
+    "CP_FireLay_02"
+   ],
+   "interactions": "models/CP_FireLay_03.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Bark",
+     "swatch": 51,
+     "hex": "#5A4630"
+    },
+    {
+     "part": "Split wood",
+     "swatch": 94,
+     "hex": "#7B5A3C"
+    },
+    {
+     "part": "Kindling",
+     "swatch": 10,
+     "hex": "#D9B957"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown wood",
+     "hex": "#5A4630",
+     "swap": {}
+    },
+    {
+     "name": "Weathered",
+     "hex": "#7A7064",
+     "swap": {
+      "51": "#7A7064",
+      "94": "#8B8578",
+      "10": "#D8BE6A"
+     }
+    },
+    {
+     "name": "Birch",
+     "hex": "#E6DFCF",
+     "swap": {
+      "51": "#E6DFCF",
+      "94": "#C9A06A",
+      "10": "#D9B957"
+     }
+    },
+    {
+     "name": "Dark",
+     "hex": "#4A3322",
+     "swap": {
+      "51": "#4A3322",
+      "94": "#9A5530",
+      "10": "#D8BE6A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "CP_FirePit_01",
+   "name": "Park fire ring with grate",
+   "type": "camping/fire/pit",
+   "tags": [
+    "camp",
+    "campfire",
+    "camping",
+    "campsite",
+    "fire",
+    "firepit",
+    "grill",
+    "outdoor",
+    "park",
+    "steel",
+    "swinging",
+    "weathered"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1428,
+   "size": [
+    0.898,
+    0.38,
+    0.952
+   ],
+   "glb": "models/CP_FirePit_01.glb",
+   "thumb": "thumbs/CP_FirePit_01.png",
+   "parts": {
+    "Grate": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.33,
+      -0.475
+     ],
+     "limit": 110,
+     "rest": 0.0
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/CP_FirePit_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Ring wall",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Ash",
+     "swatch": 19,
+     "hex": "#8C8C88"
+    },
+    {
+     "part": "Inside and charcoal",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Bars and bolts",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Rim",
+     "swatch": 47,
+     "hex": "#6B3A28"
+    }
+   ]
+  },
+  {
+   "id": "CP_FireRing_01",
+   "name": "Fire ring, laid",
+   "type": "camping/fire/ring",
+   "tags": [
+    "camp",
+    "campfire",
+    "camping",
+    "campsite",
+    "fire",
+    "firepit",
+    "granite",
+    "new",
+    "outdoor",
+    "red-stone",
+    "river-stone",
+    "sandstone",
+    "slate",
+    "stone",
+    "unlit",
+    "wood"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1084,
+   "size": [
+    0.915,
+    0.324,
+    0.927
+   ],
+   "glb": "models/CP_FireRing_01.glb",
+   "thumb": "thumbs/CP_FireRing_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "CP_FireRing_02",
+    "CP_FireRing_03",
+    "CP_FireRing_04",
+    "CP_FireRing_05"
+   ],
+   "interactions": "models/CP_FireRing_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Stones",
+     "swatch": 53,
+     "hex": "#8A8A85"
+    },
+    {
+     "part": "Pale stones",
+     "swatch": 46,
+     "hex": "#9A9A94"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Granite",
+     "hex": "#8A8A85",
+     "swap": {}
+    },
+    {
+     "name": "Sandstone",
+     "hex": "#C49A5E",
+     "swap": {
+      "53": "#C49A5E",
+      "46": "#D9CDB5"
+     }
+    },
+    {
+     "name": "Slate",
+     "hex": "#5B5F66",
+     "swap": {
+      "53": "#5B5F66",
+      "46": "#8A8D91"
+     }
+    },
+    {
+     "name": "River stone",
+     "hex": "#B9B6B0",
+     "swap": {
+      "53": "#B9B6B0",
+      "46": "#E6DFCF"
+     }
+    },
+    {
+     "name": "Red stone",
+     "hex": "#C0643A",
+     "swap": {
+      "53": "#C0643A",
+      "46": "#B79A6A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "CP_FireRing_02",
+   "name": "Fire ring, burning",
+   "type": "camping/fire/ring",
+   "tags": [
+    "burning",
+    "camp",
+    "campfire",
+    "camping",
+    "campsite",
+    "fire",
+    "firepit",
+    "flames",
+    "granite",
+    "light",
+    "new",
+    "night",
+    "outdoor",
+    "red-stone",
+    "river-stone",
+    "sandstone",
+    "slate",
+    "sound",
+    "stone"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1500,
+   "size": [
+    0.934,
+    0.518,
+    0.931
+   ],
+   "glb": "models/CP_FireRing_02.glb",
+   "thumb": "thumbs/CP_FireRing_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "CP_FireRing_01",
+    "CP_FireRing_03",
+    "CP_FireRing_04",
+    "CP_FireRing_05"
+   ],
+   "interactions": "models/CP_FireRing_02.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Stones",
+     "swatch": 53,
+     "hex": "#8A8A85"
+    },
+    {
+     "part": "Pale stones",
+     "swatch": 46,
+     "hex": "#9A9A94"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Granite",
+     "hex": "#8A8A85",
+     "swap": {}
+    },
+    {
+     "name": "Sandstone",
+     "hex": "#C49A5E",
+     "swap": {
+      "53": "#C49A5E",
+      "46": "#D9CDB5"
+     }
+    },
+    {
+     "name": "Slate",
+     "hex": "#5B5F66",
+     "swap": {
+      "53": "#5B5F66",
+      "46": "#8A8D91"
+     }
+    },
+    {
+     "name": "River stone",
+     "hex": "#B9B6B0",
+     "swap": {
+      "53": "#B9B6B0",
+      "46": "#E6DFCF"
+     }
+    },
+    {
+     "name": "Red stone",
+     "hex": "#C0643A",
+     "swap": {
+      "53": "#C0643A",
+      "46": "#B79A6A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "CP_FireRing_03",
+   "name": "Fire ring, embers",
+   "type": "camping/fire/ring",
+   "tags": [
+    "camp",
+    "campfire",
+    "camping",
+    "campsite",
+    "coals",
+    "embers",
+    "fire",
+    "glowing",
+    "granite",
+    "light",
+    "night",
+    "outdoor",
+    "red-stone",
+    "river-stone",
+    "sandstone",
+    "slate",
+    "sound",
+    "stone",
+    "weathered"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1348,
+   "size": [
+    0.921,
+    0.17,
+    0.941
+   ],
+   "glb": "models/CP_FireRing_03.glb",
+   "thumb": "thumbs/CP_FireRing_03.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "CP_FireRing_01",
+    "CP_FireRing_02",
+    "CP_FireRing_04",
+    "CP_FireRing_05"
+   ],
+   "interactions": "models/CP_FireRing_03.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Stones",
+     "swatch": 53,
+     "hex": "#8A8A85"
+    },
+    {
+     "part": "Pale stones",
+     "swatch": 46,
+     "hex": "#9A9A94"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Granite",
+     "hex": "#8A8A85",
+     "swap": {}
+    },
+    {
+     "name": "Sandstone",
+     "hex": "#C49A5E",
+     "swap": {
+      "53": "#C49A5E",
+      "46": "#D9CDB5"
+     }
+    },
+    {
+     "name": "Slate",
+     "hex": "#5B5F66",
+     "swap": {
+      "53": "#5B5F66",
+      "46": "#8A8D91"
+     }
+    },
+    {
+     "name": "River stone",
+     "hex": "#B9B6B0",
+     "swap": {
+      "53": "#B9B6B0",
+      "46": "#E6DFCF"
+     }
+    },
+    {
+     "name": "Red stone",
+     "hex": "#C0643A",
+     "swap": {
+      "53": "#C0643A",
+      "46": "#B79A6A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "CP_FireRing_04",
+   "name": "Fire ring, cold ashes",
+   "type": "camping/fire/ring",
+   "tags": [
+    "ash",
+    "burnt-out",
+    "camp",
+    "campfire",
+    "camping",
+    "campsite",
+    "cold",
+    "fire",
+    "granite",
+    "outdoor",
+    "red-stone",
+    "river-stone",
+    "sandstone",
+    "slate",
+    "stone",
+    "weathered"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1182,
+   "size": [
+    0.937,
+    0.155,
+    0.93
+   ],
+   "glb": "models/CP_FireRing_04.glb",
+   "thumb": "thumbs/CP_FireRing_04.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "CP_FireRing_01",
+    "CP_FireRing_02",
+    "CP_FireRing_03",
+    "CP_FireRing_05"
+   ],
+   "interactions": "models/CP_FireRing_04.interactions.json",
+   "paintable": [
+    {
+     "part": "Stones",
+     "swatch": 53,
+     "hex": "#8A8A85"
+    },
+    {
+     "part": "Pale stones",
+     "swatch": 46,
+     "hex": "#9A9A94"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Granite",
+     "hex": "#8A8A85",
+     "swap": {}
+    },
+    {
+     "name": "Sandstone",
+     "hex": "#C49A5E",
+     "swap": {
+      "53": "#C49A5E",
+      "46": "#D9CDB5"
+     }
+    },
+    {
+     "name": "Slate",
+     "hex": "#5B5F66",
+     "swap": {
+      "53": "#5B5F66",
+      "46": "#8A8D91"
+     }
+    },
+    {
+     "name": "River stone",
+     "hex": "#B9B6B0",
+     "swap": {
+      "53": "#B9B6B0",
+      "46": "#E6DFCF"
+     }
+    },
+    {
+     "name": "Red stone",
+     "hex": "#C0643A",
+     "swap": {
+      "53": "#C0643A",
+      "46": "#B79A6A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "CP_FireRing_05",
+   "name": "Fire ring, empty",
+   "type": "camping/fire/ring",
+   "tags": [
+    "camp",
+    "campfire",
+    "camping",
+    "campsite",
+    "empty",
+    "fire",
+    "granite",
+    "outdoor",
+    "red-stone",
+    "river-stone",
+    "sandstone",
+    "slate",
+    "stone",
+    "stones",
+    "weathered"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 538,
+   "size": [
+    1.0,
+    0.19,
+    0.995
+   ],
+   "glb": "models/CP_FireRing_05.glb",
+   "thumb": "thumbs/CP_FireRing_05.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "CP_FireRing_01",
+    "CP_FireRing_02",
+    "CP_FireRing_03",
+    "CP_FireRing_04"
+   ],
+   "interactions": "models/CP_FireRing_05.interactions.json",
+   "paintable": [
+    {
+     "part": "Stones",
+     "swatch": 53,
+     "hex": "#8A8A85"
+    },
+    {
+     "part": "Pale stones",
+     "swatch": 46,
+     "hex": "#9A9A94"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Granite",
+     "hex": "#8A8A85",
+     "swap": {}
+    },
+    {
+     "name": "Sandstone",
+     "hex": "#C49A5E",
+     "swap": {
+      "53": "#C49A5E",
+      "46": "#D9CDB5"
+     }
+    },
+    {
+     "name": "Slate",
+     "hex": "#5B5F66",
+     "swap": {
+      "53": "#5B5F66",
+      "46": "#8A8D91"
+     }
+    },
+    {
+     "name": "River stone",
+     "hex": "#B9B6B0",
+     "swap": {
+      "53": "#B9B6B0",
+      "46": "#E6DFCF"
+     }
+    },
+    {
+     "name": "Red stone",
+     "hex": "#C0643A",
+     "swap": {
+      "53": "#C0643A",
+      "46": "#B79A6A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "CP_MarshmallowStick_01",
+   "name": "Marshmallow sticks",
+   "type": "camping/fire/stick",
+   "tags": [
+    "camp",
+    "campfire",
+    "camping",
+    "campsite",
+    "fire",
+    "food",
+    "marshmallow",
+    "new",
+    "outdoor",
+    "picnic",
+    "toasting"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 500,
+   "size": [
+    0.803,
+    0.045,
+    0.155
+   ],
+   "glb": "models/CP_MarshmallowStick_01.glb",
+   "thumb": "thumbs/CP_MarshmallowStick_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Sticks",
+     "swatch": 94,
+     "hex": "#7B5A3C"
+    },
+    {
+     "part": "Peeled grips",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Marshmallow",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "Toasting",
+     "swatch": 95,
+     "hex": "#C98A4B"
+    }
+   ]
+  },
+  {
+   "id": "CP_FireTripod_01",
+   "name": "Cooking tripod with pot",
+   "type": "camping/fire/tripod",
+   "tags": [
+    "camp",
+    "campfire",
+    "camping",
+    "campsite",
+    "cauldron",
+    "chain",
+    "cooking",
+    "fire",
+    "outdoor",
+    "pot",
+    "weathered"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1476,
+   "size": [
+    0.939,
+    1.399,
+    0.821
+   ],
+   "glb": "models/CP_FireTripod_01.glb",
+   "thumb": "thumbs/CP_FireTripod_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Poles",
+     "swatch": 94,
+     "hex": "#7B5A3C"
+    },
+    {
+     "part": "Pot foot",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    },
+    {
+     "part": "Chain and handle",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Pot",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Rope",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    }
+   ]
+  },
+  {
+   "id": "CP_Binoculars_01",
+   "name": "Binoculars",
+   "type": "camping/gear/binoculars",
+   "tags": [
+    "birdwatching",
+    "camp",
+    "camping",
+    "campsite",
+    "gear",
+    "hiking",
+    "new",
+    "optics",
+    "outdoor"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 800,
+   "size": [
+    0.158,
+    0.07,
+    0.184
+   ],
+   "glb": "models/CP_Binoculars_01.glb",
+   "thumb": "thumbs/CP_Binoculars_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Prism bodies",
+     "swatch": 56,
+     "hex": "#5E7F5A"
+    },
+    {
+     "part": "Barrels",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Eyecups and focus wheel",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    },
+    {
+     "part": "Bridge",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Lenses",
+     "swatch": 41,
+     "hex": "#9FC8D8"
+    }
+   ]
+  },
+  {
+   "id": "CP_BearCanister_01",
+   "name": "Bear canister",
+   "type": "camping/gear/canister",
+   "tags": [
+    "camp",
+    "camping",
+    "campsite",
+    "food",
+    "gear",
+    "hiking",
+    "new",
+    "outdoor",
+    "storage",
+    "wildlife"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 528,
+   "size": [
+    0.232,
+    0.301,
+    0.228
+   ],
+   "glb": "models/CP_BearCanister_01.glb",
+   "thumb": "thumbs/CP_BearCanister_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Ends",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Drum",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    },
+    {
+     "part": "Lid",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Label band",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    }
+   ]
+  },
+  {
+   "id": "CP_Canteen_01",
+   "name": "Canteen",
+   "type": "camping/gear/canteen",
+   "tags": [
+    "blue",
+    "bottle",
+    "camp",
+    "camping",
+    "campsite",
+    "cloth",
+    "gear",
+    "green",
+    "hiking",
+    "outdoor",
+    "red",
+    "tan",
+    "water",
+    "weathered"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 474,
+   "size": [
+    0.2,
+    0.215,
+    0.071
+   ],
+   "glb": "models/CP_Canteen_01.glb",
+   "thumb": "thumbs/CP_Canteen_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "CP_Canteen_02"
+   ],
+   "paintable": [
+    {
+     "part": "Cover",
+     "swatch": 56,
+     "hex": "#5E7F5A"
+    },
+    {
+     "part": "Strap",
+     "swatch": 36,
+     "hex": "#4A3322"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#5E7F5A",
+     "swap": {}
+    },
+    {
+     "name": "Tan",
+     "hex": "#C49A5E",
+     "swap": {
+      "56": "#C49A5E",
+      "36": "#4A3322"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#56708F",
+     "swap": {
+      "56": "#56708F",
+      "36": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "56": "#B8443B",
+      "36": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "CP_Canteen_02",
+   "name": "Metal water bottle",
+   "type": "camping/gear/canteen",
+   "tags": [
+    "black",
+    "blue",
+    "bottle",
+    "camp",
+    "camping",
+    "campsite",
+    "gear",
+    "green",
+    "hiking",
+    "new",
+    "outdoor",
+    "red",
+    "steel",
+    "water"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 420,
+   "size": [
+    0.076,
+    0.29,
+    0.076
+   ],
+   "glb": "models/CP_Canteen_02.glb",
+   "thumb": "thumbs/CP_Canteen_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "CP_Canteen_01"
+   ],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 102,
+     "hex": "#C0392B"
+    },
+    {
+     "part": "Band",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#C0392B",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "102": "#2F5F8F",
+      "6": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "102": "#3F7D3A",
+      "6": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "102": "#1B1B1E",
+      "6": "#A9B4BC"
+     }
+    }
+   ]
+  },
+  {
+   "id": "CP_Carabiner_01",
+   "name": "Carabiner",
+   "type": "camping/gear/carabiner",
+   "tags": [
+    "black",
+    "blue",
+    "camp",
+    "camping",
+    "campsite",
+    "climbing",
+    "clip",
+    "gear",
+    "green",
+    "hiking",
+    "metal",
+    "new",
+    "outdoor",
+    "red"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 260,
+   "size": [
+    0.08,
+    0.014,
+    0.13
+   ],
+   "glb": "models/CP_Carabiner_01.glb",
+   "thumb": "thumbs/CP_Carabiner_01.png",
+   "parts": {
+    "Gate": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.028,
+      0.0075,
+      0.032
+     ],
+     "limit": 30,
+     "rest": 0.0
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/CP_Carabiner_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Frame",
+     "swatch": 102,
+     "hex": "#C0392B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#C0392B",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "102": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "102": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "102": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "CP_Clothesline_01",
+   "name": "Clothesline with towels",
+   "type": "camping/gear/clothesline",
+   "tags": [
+    "camp",
+    "camping",
+    "campsite",
+    "gear",
+    "green-and-tan",
+    "hiking",
+    "laundry",
+    "orange-and-grey",
+    "outdoor",
+    "pegs",
+    "red-and-blue",
+    "towels",
+    "washing",
+    "weathered"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1546,
+   "size": [
+    2.625,
+    1.5,
+    0.216
+   ],
+   "glb": "models/CP_Clothesline_01.glb",
+   "thumb": "thumbs/CP_Clothesline_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Blue towel",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    },
+    {
+     "part": "Red towel",
+     "swatch": 102,
+     "hex": "#C0392B"
+    },
+    {
+     "part": "White stripes",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Cream stripes",
+     "swatch": 73,
+     "hex": "#E8D9A0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red and blue",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "Green and tan",
+     "hex": "#3F7D3A",
+     "swap": {
+      "40": "#3F7D3A",
+      "102": "#C49A5E",
+      "6": "#E6E2D6",
+      "73": "#E8D9A0"
+     }
+    },
+    {
+     "name": "Orange and grey",
+     "hex": "#D9702A",
+     "swap": {
+      "40": "#D9702A",
+      "102": "#8A8D91",
+      "6": "#E6E2D6",
+      "73": "#E8D9A0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "CP_Compass_01",
+   "name": "Compass",
+   "type": "camping/gear/compass",
+   "tags": [
+    "black",
+    "blue",
+    "camp",
+    "camping",
+    "campsite",
+    "gear",
+    "green",
+    "hiking",
+    "lid",
+    "navigation",
+    "new",
+    "orienteering",
+    "outdoor",
+    "red"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 540,
+   "size": [
+    0.068,
+    0.078,
+    0.134
+   ],
+   "glb": "models/CP_Compass_01.glb",
+   "thumb": "thumbs/CP_Compass_01.png",
+   "parts": {
+    "Lid": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.016,
+      -0.036
+     ],
+     "limit": -120,
+     "rest": -120
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/CP_Compass_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Case",
+     "swatch": 56,
+     "hex": "#5E7F5A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#5E7F5A",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#C0392B",
+     "swap": {
+      "56": "#C0392B"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "56": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "56": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "CP_Hatchet_01",
+   "name": "Hatchet",
+   "type": "camping/gear/hatchet",
+   "tags": [
+    "camp",
+    "camping",
+    "campsite",
+    "chopping",
+    "gear",
+    "hiking",
+    "new",
+    "outdoor",
+    "tool",
+    "wood"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 224,
+   "size": [
+    0.433,
+    0.031,
+    0.149
+   ],
+   "glb": "models/CP_Hatchet_01.glb",
+   "thumb": "thumbs/CP_Hatchet_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Handle",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Head",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Grip",
+     "swatch": 36,
+     "hex": "#4A3322"
+    }
+   ]
+  },
+  {
+   "id": "CP_Map_01",
+   "name": "Trail map, open",
+   "type": "camping/gear/map",
+   "tags": [
+    "camp",
+    "camping",
+    "campsite",
+    "gear",
+    "hiking",
+    "navigation",
+    "new",
+    "orienteering",
+    "outdoor",
+    "paper"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 288,
+   "size": [
+    0.6,
+    0.027,
+    0.42
+   ],
+   "glb": "models/CP_Map_01.glb",
+   "thumb": "thumbs/CP_Map_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "CP_Map_02"
+   ],
+   "paintable": [
+    {
+     "part": "Paper",
+     "swatch": 77,
+     "hex": "#F0EBDD"
+    },
+    {
+     "part": "Woods",
+     "swatch": 56,
+     "hex": "#5E7F5A"
+    }
+   ]
+  },
+  {
+   "id": "CP_Map_02",
+   "name": "Trail map, folded",
+   "type": "camping/gear/map",
+   "tags": [
+    "camp",
+    "camping",
+    "campsite",
+    "gear",
+    "hiking",
+    "navigation",
+    "new",
+    "orienteering",
+    "outdoor",
+    "paper"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 128,
+   "size": [
+    0.123,
+    0.013,
+    0.214
+   ],
+   "glb": "models/CP_Map_02.glb",
+   "thumb": "thumbs/CP_Map_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "CP_Map_01"
+   ],
+   "paintable": [
+    {
+     "part": "Paper",
+     "swatch": 77,
+     "hex": "#F0EBDD"
+    },
+    {
+     "part": "Cover",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    }
+   ]
+  },
+  {
+   "id": "CP_TentPegs_01",
+   "name": "Tent pegs and mallet",
+   "type": "camping/gear/pegs",
+   "tags": [
+    "camp",
+    "camping",
+    "campsite",
+    "gear",
+    "hammer",
+    "hiking",
+    "new",
+    "outdoor",
+    "stakes",
+    "tent"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 488,
+   "size": [
+    0.272,
+    0.08,
+    0.337
+   ],
+   "glb": "models/CP_TentPegs_01.glb",
+   "thumb": "thumbs/CP_TentPegs_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Cord band and grip",
+     "swatch": 36,
+     "hex": "#4A3322"
+    },
+    {
+     "part": "Pegs",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Mallet head",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    },
+    {
+     "part": "Mallet handle",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    }
+   ]
+  },
+  {
+   "id": "CP_TrekkingPoles_01",
+   "name": "Trekking poles",
+   "type": "camping/gear/poles",
+   "tags": [
+    "camp",
+    "camping",
+    "campsite",
+    "gear",
+    "hiking",
+    "new",
+    "outdoor",
+    "pair",
+    "walking"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 592,
+   "size": [
+    1.251,
+    0.07,
+    0.197
+   ],
+   "glb": "models/CP_TrekkingPoles_01.glb",
+   "thumb": "thumbs/CP_TrekkingPoles_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "CP_WalkingStick_01"
+   ],
+   "paintable": [
+    {
+     "part": "Upper shafts",
+     "swatch": 124,
+     "hex": "#D9702A"
+    },
+    {
+     "part": "Lower shafts",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Baskets and loops",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Grips",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    },
+    {
+     "part": "Collars",
+     "swatch": 3,
+     "hex": "#4A525A"
+    }
+   ]
+  },
+  {
+   "id": "CP_WalkingStick_01",
+   "name": "Walking stick",
+   "type": "camping/gear/poles",
+   "tags": [
+    "brown",
+    "camp",
+    "camping",
+    "campsite",
+    "dark",
+    "gear",
+    "hiking",
+    "outdoor",
+    "staff",
+    "walking",
+    "weathered",
+    "wood"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 222,
+   "size": [
+    1.383,
+    0.062,
+    0.136
+   ],
+   "glb": "models/CP_WalkingStick_01.glb",
+   "thumb": "thumbs/CP_WalkingStick_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "CP_TrekkingPoles_01"
+   ],
+   "paintable": [
+    {
+     "part": "Wood",
+     "swatch": 94,
+     "hex": "#7B5A3C"
+    },
+    {
+     "part": "Peeled wood",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown",
+     "hex": "#7B5A3C",
+     "swap": {}
+    },
+    {
+     "name": "Weathered",
+     "hex": "#8B8578",
+     "swap": {
+      "94": "#8B8578",
+      "0": "#E6DFCF"
+     }
+    },
+    {
+     "name": "Dark",
+     "hex": "#4A3322",
+     "swap": {
+      "94": "#4A3322",
+      "0": "#C49A5E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "CP_FoldingSaw_01",
+   "name": "Folding saw",
+   "type": "camping/gear/saw",
+   "tags": [
+    "blade",
+    "camp",
+    "camping",
+    "campsite",
+    "gear",
+    "green",
+    "hiking",
+    "new",
+    "orange",
+    "outdoor",
+    "red",
+    "tool",
+    "wood",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 264,
+   "size": [
+    0.47,
+    0.027,
+    0.068
+   ],
+   "glb": "models/CP_FoldingSaw_01.glb",
+   "thumb": "thumbs/CP_FoldingSaw_01.png",
+   "parts": {
+    "Blade": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.0125,
+      -0.0
+     ],
+     "limit": -180,
+     "rest": 0.0
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/CP_FoldingSaw_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Grip",
+     "swatch": 124,
+     "hex": "#D9702A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#C0392B",
+     "swap": {
+      "124": "#C0392B"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "124": "#E0B83A"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "124": "#3F7D3A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "CP_Headlamp_01",
+   "name": "Headlamp",
+   "type": "camping/light/headlamp",
+   "tags": [
+    "camp",
+    "camping",
+    "campsite",
+    "gear",
+    "hiking",
+    "light",
+    "new",
+    "night",
+    "outdoor",
+    "strap",
+    "torch"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 368,
+   "size": [
+    0.176,
+    0.052,
+    0.241
+   ],
+   "glb": "models/CP_Headlamp_01.glb",
+   "thumb": "thumbs/CP_Headlamp_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "interactions": "models/CP_Headlamp_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Band",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Lamp box",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    },
+    {
+     "part": "Button and tab",
+     "swatch": 124,
+     "hex": "#D9702A"
+    },
+    {
+     "part": "Lens rim",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ]
+  },
+  {
+   "id": "CP_LanternElectric_01",
+   "name": "Electric lantern",
+   "type": "camping/light/lantern",
+   "tags": [
+    "battery",
+    "blue",
+    "camp",
+    "camping",
+    "campsite",
+    "gear",
+    "green",
+    "hiking",
+    "lamp",
+    "led",
+    "light",
+    "new",
+    "night",
+    "orange",
+    "outdoor",
+    "red"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 752,
+   "size": [
+    0.133,
+    0.262,
+    0.127
+   ],
+   "glb": "models/CP_LanternElectric_01.glb",
+   "thumb": "thumbs/CP_LanternElectric_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "CP_LanternGas_01",
+    "CP_LanternElectric_02"
+   ],
+   "interactions": "models/CP_LanternElectric_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    },
+    {
+     "part": "Button",
+     "swatch": 124,
+     "hex": "#D9702A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#C0392B",
+     "swap": {
+      "40": "#C0392B",
+      "124": "#F0EFE8"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "40": "#3F7D3A",
+      "124": "#D9702A"
+     }
+    },
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {
+      "40": "#D9702A",
+      "124": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "CP_LanternElectric_02",
+   "name": "Electric lantern, folded",
+   "type": "camping/light/lantern",
+   "tags": [
+    "battery",
+    "blue",
+    "camp",
+    "camping",
+    "campsite",
+    "collapsed",
+    "gear",
+    "green",
+    "hiking",
+    "lamp",
+    "light",
+    "new",
+    "night",
+    "orange",
+    "outdoor",
+    "red"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 706,
+   "size": [
+    0.133,
+    0.122,
+    0.127
+   ],
+   "glb": "models/CP_LanternElectric_02.glb",
+   "thumb": "thumbs/CP_LanternElectric_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "CP_LanternGas_01",
+    "CP_LanternElectric_01"
+   ],
+   "interactions": "models/CP_LanternElectric_02.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    },
+    {
+     "part": "Button",
+     "swatch": 124,
+     "hex": "#D9702A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#C0392B",
+     "swap": {
+      "40": "#C0392B",
+      "124": "#F0EFE8"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "40": "#3F7D3A",
+      "124": "#D9702A"
+     }
+    },
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {
+      "40": "#D9702A",
+      "124": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "CP_LanternGas_01",
+   "name": "Gas lantern",
+   "type": "camping/light/lantern",
+   "tags": [
+    "black",
+    "blue",
+    "camp",
+    "camping",
+    "campsite",
+    "gear",
+    "green",
+    "hiking",
+    "lamp",
+    "light",
+    "mantle",
+    "new",
+    "night",
+    "outdoor",
+    "red"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1132,
+   "size": [
+    0.216,
+    0.351,
+    0.206
+   ],
+   "glb": "models/CP_LanternGas_01.glb",
+   "thumb": "thumbs/CP_LanternGas_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "CP_LanternElectric_01",
+    "CP_LanternElectric_02"
+   ],
+   "interactions": "models/CP_LanternGas_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Tank and cap",
+     "swatch": 39,
+     "hex": "#3F7D3A"
+    },
+    {
+     "part": "Pump knob",
+     "swatch": 102,
+     "hex": "#C0392B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#C0392B",
+     "swap": {
+      "39": "#C0392B",
+      "102": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "39": "#2F5F8F",
+      "102": "#C0392B"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "39": "#1B1B1E",
+      "102": "#C0392B"
+     }
+    }
+   ]
+  },
+  {
+   "id": "CP_LogBench_01",
+   "name": "Log bench",
+   "type": "camping/seating/bench",
+   "tags": [
+    "birch",
+    "brown-bark",
+    "camp",
+    "camping",
+    "campsite",
+    "dark",
+    "furniture",
+    "log",
+    "outdoor",
+    "picnic",
+    "rustic",
+    "seat",
+    "weathered",
+    "wood"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 280,
+   "size": [
+    1.614,
+    0.45,
+    0.553
+   ],
+   "glb": "models/CP_LogBench_01.glb",
+   "thumb": "thumbs/CP_LogBench_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "CP_LogBench_02"
+   ],
+   "paintable": [
+    {
+     "part": "Bark",
+     "swatch": 51,
+     "hex": "#5A4630"
+    },
+    {
+     "part": "Light bark",
+     "swatch": 94,
+     "hex": "#7B5A3C"
+    },
+    {
+     "part": "Sawn wood",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown bark",
+     "hex": "#5A4630",
+     "swap": {}
+    },
+    {
+     "name": "Weathered",
+     "hex": "#7A7064",
+     "swap": {
+      "51": "#7A7064",
+      "94": "#8B8578",
+      "0": "#E6DFCF"
+     }
+    },
+    {
+     "name": "Birch",
+     "hex": "#E6DFCF",
+     "swap": {
+      "51": "#E6DFCF",
+      "94": "#F0EFE8",
+      "0": "#C9A06A"
+     }
+    },
+    {
+     "name": "Dark",
+     "hex": "#4A3322",
+     "swap": {
+      "51": "#4A3322",
+      "94": "#9A5530",
+      "0": "#C49A5E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "CP_LogBench_02",
+   "name": "Split log bench",
+   "type": "camping/seating/bench",
+   "tags": [
+    "birch",
+    "brown-bark",
+    "camp",
+    "camping",
+    "campsite",
+    "dark",
+    "furniture",
+    "log",
+    "outdoor",
+    "picnic",
+    "rustic",
+    "seat",
+    "weathered",
+    "wood"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 378,
+   "size": [
+    1.5,
+    0.46,
+    0.361
+   ],
+   "glb": "models/CP_LogBench_02.glb",
+   "thumb": "thumbs/CP_LogBench_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "CP_LogBench_01"
+   ],
+   "paintable": [
+    {
+     "part": "Bark",
+     "swatch": 51,
+     "hex": "#5A4630"
+    },
+    {
+     "part": "Light bark",
+     "swatch": 94,
+     "hex": "#7B5A3C"
+    },
+    {
+     "part": "Sawn wood",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown bark",
+     "hex": "#5A4630",
+     "swap": {}
+    },
+    {
+     "name": "Weathered",
+     "hex": "#7A7064",
+     "swap": {
+      "51": "#7A7064",
+      "94": "#8B8578",
+      "0": "#E6DFCF"
+     }
+    },
+    {
+     "name": "Birch",
+     "hex": "#E6DFCF",
+     "swap": {
+      "51": "#E6DFCF",
+      "94": "#F0EFE8",
+      "0": "#C9A06A"
+     }
+    },
+    {
+     "name": "Dark",
+     "hex": "#4A3322",
+     "swap": {
+      "51": "#4A3322",
+      "94": "#9A5530",
+      "0": "#C49A5E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "CP_CampChair_01",
+   "name": "Quad camp chair",
+   "type": "camping/seating/chair",
+   "tags": [
+    "arms",
+    "blue",
+    "camp",
+    "camping",
+    "campsite",
+    "chair",
+    "folding",
+    "furniture",
+    "green",
+    "grey",
+    "new",
+    "outdoor",
+    "picnic",
+    "red",
+    "seat",
+    "tan"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1156,
+   "size": [
+    0.882,
+    0.939,
+    0.604
+   ],
+   "glb": "models/CP_CampChair_01.glb",
+   "thumb": "thumbs/CP_CampChair_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "CP_CampChair_02",
+    "CP_CampChair_03"
+   ],
+   "paintable": [
+    {
+     "part": "Cloth",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#8E2F2A",
+     "swap": {
+      "40": "#8E2F2A"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#5E7F5A",
+     "swap": {
+      "40": "#5E7F5A"
+     }
+    },
+    {
+     "name": "Grey",
+     "hex": "#8A8D91",
+     "swap": {
+      "40": "#8A8D91"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#C49A5E",
+     "swap": {
+      "40": "#C49A5E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "CP_CampChair_02",
+   "name": "Low beach chair",
+   "type": "camping/seating/chair",
+   "tags": [
+    "beach",
+    "blue-stripe",
+    "camp",
+    "camping",
+    "campsite",
+    "chair",
+    "folding",
+    "furniture",
+    "green-stripe",
+    "grey",
+    "new",
+    "outdoor",
+    "picnic",
+    "red-stripe",
+    "seat"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1008,
+   "size": [
+    0.624,
+    0.751,
+    0.673
+   ],
+   "glb": "models/CP_CampChair_02.glb",
+   "thumb": "thumbs/CP_CampChair_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "CP_CampChair_01",
+    "CP_CampChair_03"
+   ],
+   "paintable": [
+    {
+     "part": "Stripe",
+     "swatch": 5,
+     "hex": "#8E2F2A"
+    },
+    {
+     "part": "Cloth",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red stripe",
+     "hex": "#8E2F2A",
+     "swap": {}
+    },
+    {
+     "name": "Blue stripe",
+     "hex": "#2F5F8F",
+     "swap": {
+      "5": "#2F5F8F",
+      "35": "#E6DFCF"
+     }
+    },
+    {
+     "name": "Green stripe",
+     "hex": "#5E7F5A",
+     "swap": {
+      "5": "#5E7F5A",
+      "35": "#C49A5E"
+     }
+    },
+    {
+     "name": "Grey",
+     "hex": "#8A8D91",
+     "swap": {
+      "5": "#8A8D91",
+      "35": "#B9B6B0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "CP_CampChair_03",
+   "name": "Director's chair",
+   "type": "camping/seating/chair",
+   "tags": [
+    "blue",
+    "camp",
+    "camping",
+    "campsite",
+    "canvas",
+    "chair",
+    "folding",
+    "furniture",
+    "green",
+    "grey",
+    "outdoor",
+    "picnic",
+    "red",
+    "seat",
+    "tan",
+    "weathered",
+    "wood"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 872,
+   "size": [
+    0.614,
+    0.9,
+    0.51
+   ],
+   "glb": "models/CP_CampChair_03.glb",
+   "thumb": "thumbs/CP_CampChair_03.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "CP_CampChair_01",
+    "CP_CampChair_02"
+   ],
+   "paintable": [
+    {
+     "part": "Cloth",
+     "swatch": 56,
+     "hex": "#5E7F5A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#5E7F5A",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "56": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#8E2F2A",
+     "swap": {
+      "56": "#8E2F2A"
+     }
+    },
+    {
+     "name": "Grey",
+     "hex": "#8A8D91",
+     "swap": {
+      "56": "#8A8D91"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#C49A5E",
+     "swap": {
+      "56": "#C49A5E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "CP_CampStool_01",
+   "name": "Tripod stool",
+   "type": "camping/seating/stool",
+   "tags": [
+    "blue",
+    "camp",
+    "camping",
+    "campsite",
+    "canvas",
+    "folding",
+    "furniture",
+    "green",
+    "grey",
+    "outdoor",
+    "picnic",
+    "red",
+    "seat",
+    "stool",
+    "tan",
+    "weathered"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 600,
+   "size": [
+    0.382,
+    0.468,
+    0.399
+   ],
+   "glb": "models/CP_CampStool_01.glb",
+   "thumb": "thumbs/CP_CampStool_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Cloth",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Tan",
+     "hex": "#C49A5E",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "35": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#8E2F2A",
+     "swap": {
+      "35": "#8E2F2A"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#5E7F5A",
+     "swap": {
+      "35": "#5E7F5A"
+     }
+    },
+    {
+     "name": "Grey",
+     "hex": "#8A8D91",
+     "swap": {
+      "35": "#8A8D91"
+     }
+    }
+   ]
+  },
+  {
+   "id": "CP_FoldingTable_01",
+   "name": "Folding table",
+   "type": "camping/tables/folding",
+   "tags": [
+    "camp",
+    "camping",
+    "campsite",
+    "dark",
+    "furniture",
+    "new",
+    "outdoor",
+    "picnic",
+    "portable",
+    "table",
+    "weathered"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 496,
+   "size": [
+    0.9,
+    0.7,
+    0.6
+   ],
+   "glb": "models/CP_FoldingTable_01.glb",
+   "thumb": "thumbs/CP_FoldingTable_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "CP_FoldingTable_02"
+   ],
+   "paintable": [
+    {
+     "part": "Top",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Legs",
+     "swatch": 3,
+     "hex": "#4A525A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "New",
+     "hex": "#C9A06A",
+     "swap": {}
+    },
+    {
+     "name": "Weathered",
+     "hex": "#8B8578",
+     "swap": {
+      "0": "#8B8578",
+      "3": "#4A525A"
+     }
+    },
+    {
+     "name": "Dark",
+     "hex": "#6B4A2E",
+     "swap": {
+      "0": "#6B4A2E",
+      "3": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "CP_FoldingTable_02",
+   "name": "Roll-top table",
+   "type": "camping/tables/folding",
+   "tags": [
+    "camp",
+    "camping",
+    "campsite",
+    "furniture",
+    "new",
+    "outdoor",
+    "painted-green",
+    "picnic",
+    "portable",
+    "slats",
+    "table",
+    "weathered"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1096,
+   "size": [
+    0.872,
+    0.65,
+    0.6
+   ],
+   "glb": "models/CP_FoldingTable_02.glb",
+   "thumb": "thumbs/CP_FoldingTable_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "CP_FoldingTable_01"
+   ],
+   "paintable": [
+    {
+     "part": "Pale slats",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Dark slats",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "New",
+     "hex": "#C9A06A",
+     "swap": {}
+    },
+    {
+     "name": "Weathered",
+     "hex": "#8B8578",
+     "swap": {
+      "0": "#8B8578",
+      "1": "#7A7064"
+     }
+    },
+    {
+     "name": "Painted green",
+     "hex": "#5E7F5A",
+     "swap": {
+      "0": "#5E7F5A",
+      "1": "#4F7A32"
+     }
+    }
+   ]
+  },
+  {
+   "id": "CP_PicnicTable_01",
+   "name": "Picnic table",
+   "type": "camping/tables/picnic",
+   "tags": [
+    "bench",
+    "camp",
+    "camping",
+    "campsite",
+    "furniture",
+    "new",
+    "outdoor",
+    "painted-green",
+    "park",
+    "picnic",
+    "stained",
+    "table",
+    "weathered",
+    "wood"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1172,
+   "size": [
+    1.83,
+    0.76,
+    1.52
+   ],
+   "glb": "models/CP_PicnicTable_01.glb",
+   "thumb": "thumbs/CP_PicnicTable_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Boards",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Frame",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "New",
+     "hex": "#C9A06A",
+     "swap": {}
+    },
+    {
+     "name": "Weathered",
+     "hex": "#8B8578",
+     "swap": {
+      "0": "#8B8578",
+      "1": "#7A7064"
+     }
+    },
+    {
+     "name": "Stained",
+     "hex": "#6B4A2E",
+     "swap": {
+      "0": "#6B4A2E",
+      "1": "#4A3322"
+     }
+    },
+    {
+     "name": "Painted green",
+     "hex": "#5E7F5A",
+     "swap": {
+      "0": "#5E7F5A",
+      "1": "#4F7A32"
+     }
+    }
+   ]
+  },
+  {
    "id": "FD_Scarf_01",
    "name": "Scarf",
    "type": "clothing/accessories/scarf",

@@ -118,18 +118,20 @@ def lantern_folded():
     return p
 
 
+def _band_section(a):
+    """The cross section of the headlamp's strap at angle `a` round its loop."""
+    x, y = 0.085 * cos(a), 0.1 * sin(a)
+    out = Vector((x / 0.085 ** 2, y / 0.1 ** 2, 0)).normalized() * 0.0028
+    here = Vector((x, y, 0))
+    return [here - out, here + out, here + out + UP * 0.024, here - out + UP * 0.024]
+
+
 @piece("Headlamp01")
 def headlamp():
     """A head torch lying on its elastic band."""
     p = Prop("CP_Headlamp_01")
     n = 20
-    rings = []
-    for i in range(n):
-        a = 2 * pi * i / n
-        x, y = 0.085 * cos(a), 0.1 * sin(a)
-        out = Vector((x / 0.085 ** 2, y / 0.1 ** 2, 0)).normalized() * 0.0028
-        here = Vector((x, y, 0))
-        rings.append([here - out, here + out, here + out + UP * 0.024, here - out + UP * 0.024])
+    rings = [_band_section(2 * pi * i / n) for i in range(n)]
     shell = nat.Shell()
     rows = [[shell.vert(pt) for pt in ring] for ring in rings]
     for i, (a, b) in enumerate(zip(rows, rows[1:] + rows[:1])):
@@ -177,12 +179,12 @@ def folding_saw():
     butt = [(-0.214, 0.018), (-0.243, 0.01), (-0.254, -0.034), (-0.23, -0.042), (-0.214, -0.018)]
     _flat(p, DARK, butt, 0.005, 0.02)
     cook.tube(p, IRON, [(0.0, 0.0, 0.0), (0.0, 0.0, 0.027)], 0.007, n=8)
-    with p.part("Blade", pivot=(0, 0, 0.0125), kind=HINGE, axis="z", limit=180):
+    with p.part("Blade", pivot=(0, 0, 0.0125), kind=HINGE, axis="z", limit=-180):
         teeth = []
         for i in range(9):
             x = 0.03 + i * 0.019
-            teeth += [(x, -0.012), (x + 0.015, -0.022)]
-        outline = [(-0.012, -0.012)] + teeth + [(0.212, -0.008), (0.204, 0.01), (0.1, 0.019), (-0.012, 0.015)]
+            teeth += [(x, -0.012), (x + 0.015, -0.017)]
+        outline = [(-0.012, -0.012)] + teeth + [(0.212, -0.008), (0.204, 0.01), (0.1, 0.017), (-0.012, 0.012)]
         _flat(p, STEEL, outline, 0.0105, 0.0145)
     return p
 
@@ -199,10 +201,8 @@ def canteen():
     p = Prop("CP_Canteen_01")
     radius, centre = 0.09, 0.086
     prism(p, FOREST, _round_outline(radius, centre, 0.0), -0.032, 0.032, bevel=0.016, plane="y")
-    band = []
-    for k in range(15):
-        a = radians(115 + 310 * k / 14)
-        band.append((radius * cos(a), 0.0, max(0.0112, centre + radius * sin(a))))
+    turns = [radians(115 + 310 * k / 14) for k in range(15)]
+    band = [(radius * cos(a), 0.0, max(0.0112, centre + radius * sin(a))) for a in turns]
     cook.tube(p, LEATHER, band, 0.006, n=5, flat=1.8)
     cook.turned(p, [(centre + radius - 0.006, 0.019), (centre + radius + 0.012, 0.016), (centre + radius + 0.018, 0.015)], STEEL,
                 n=10)
@@ -269,10 +269,8 @@ def _band(path, width):
     """A bent line of even width as one four-cornered piece for each straight, neighbours meeting in a mitre."""
     pts = [Vector(q) for q in path]
     ways = [(b - a).normalized() for a, b in zip(pts, pts[1:])]
-    sides = []
-    for before, after in zip([ways[0]] + ways, ways + [ways[-1]]):
-        one, two = Vector((-before.y, before.x)), Vector((-after.y, after.x))
-        sides.append((one + two) * (width / 2 / (1 + one.dot(two))))
+    normals = [Vector((-way.y, way.x)) for way in [ways[0]] + ways + [ways[-1]]]
+    sides = [(one + two) * (width / 2 / (1 + one.dot(two))) for one, two in zip(normals, normals[1:])]
     return [[tuple(a - u), tuple(b - v), tuple(b + v), tuple(a + u)]
             for a, b, u, v in zip(pts, pts[1:], sides, sides[1:])]
 
@@ -417,12 +415,10 @@ def bear_canister():
     profile = [(0.0, 0.095), (0.02, 0.112), (0.09, 0.116), (0.16, 0.116), (0.245, 0.112), (0.268, 0.1)]
     cook.turned(p, profile, [DARK, DRUM, WHITE, DRUM, DRUM], n=18, caps=(DARK, DARK))
     cook.turned(p, [(0.264, 0.106), (0.29, 0.106), (0.298, 0.098)], [DARK, IRON], n=18, caps=(DARK, DARK))
-    marks = []
-    for k in range(3):
-        a = radians(90 + 120 * k)
-        x, y = 0.066 * cos(a), 0.066 * sin(a)
-        marks.append((STEEL, inlay.regular(8, 0.018, x, y)))
-        marks.append((DARK, inlay.rect(x - 0.011, y - 0.0028, x + 0.011, y + 0.0028)))
+    turns = [radians(90 + 120 * k) for k in range(3)]
+    marks = [mark for x, y in ((0.066 * cos(a), 0.066 * sin(a)) for a in turns)
+             for mark in ((STEEL, inlay.regular(8, 0.018, x, y)),
+                          (DARK, inlay.rect(x - 0.011, y - 0.0028, x + 0.011, y + 0.0028)))]
     inlay.slab(p, IRON, inlay.regular(18, 0.09), _face_up(0.3015), 0.0045, marks)
     return p
 
@@ -433,18 +429,19 @@ def _cord_height(x):
     return 1.44 - 0.11 * (1 - (x / 1.2) ** 2)
 
 
+def _fold_point(x, j, y, drop):
+    """A point of a towel's fold `j` across, `drop` under the cord and `y` from it."""
+    wave = 0.008 * sin(pi * j) if drop < 0.1 else 0.012 * (-1) ** j
+    return x, y + wave, _cord_height(x) - drop
+
+
 def _towel(p, x0, x1, front, back, colour, stripe):
     """A towel folded over the cord between x0 and x1, hanging `front` in front and `back` behind."""
     cols = 4
     rows = []
     for y, drop in ((0.03, back), (0.022, back * 0.55), (0.014, 0.05), (0.0, -0.0125), (-0.014, 0.05), (-0.022, front * 0.55),
                     (-0.03, front)):
-        row = []
-        for j in range(cols + 1):
-            x = x0 + (x1 - x0) * j / cols
-            wave = 0.008 * sin(pi * j) if drop < 0.1 else 0.012 * (-1) ** j
-            row.append((x, y + wave, _cord_height(x) - drop))
-        rows.append(row)
+        rows += [[_fold_point(x0 + (x1 - x0) * j / cols, j, y, drop) for j in range(cols + 1)]]
     sheet = cloth.Cloth()
     sheet.grid(rows, lambda i, j: stripe if i in (0, 5) else colour)
     mid = (x0 + x1) / 2
@@ -487,12 +484,12 @@ def carabiner():
     """A snap link lying flat: a red D-shaped frame and a sprung gate."""
     p = Prop("CP_Carabiner_01")
     z = 0.0075
-    path = [(0.028, -0.034, z), (0.022, -0.048, z), (0.0, -0.056, z), (-0.024, -0.048, z), (-0.032, -0.03, z), (-0.032, 0.03, z),
-            (-0.024, 0.05, z), (0.0, 0.06, z), (0.024, 0.054, z), (0.034, 0.038, z), (0.028, 0.03, z)]
+    path = [(0.028, -0.032, z), (0.028, -0.038, z), (0.022, -0.048, z), (0.0, -0.056, z), (-0.024, -0.048, z), (-0.032, -0.03, z), (-0.032, 0.03, z),
+            (-0.024, 0.05, z), (0.0, 0.06, z), (0.024, 0.054, z), (0.034, 0.044, z), (0.028, 0.037, z), (0.028, 0.0335, z)]
     cook.tube(p, RED, path, 0.0072, n=8)
     with p.part("Gate", pivot=(0.028, -0.032, z), kind=HINGE, axis="z", limit=30):
-        cook.tube(p, STEEL, [(0.028, -0.036, z), (0.0285, 0.0335, z)], 0.0052, n=8)
-        cook.tube(p, IRON, [(0.028, 0.0, z), (0.0282, 0.018, z)], 0.0064, n=8)
+        cook.tube(p, STEEL, [(0.028, -0.033, z), (0.028, 0.0333, z)], 0.0052, n=8)
+        cook.tube(p, IRON, [(0.028, 0.0, z), (0.028, 0.018, z)], 0.0064, n=8)
     return p
 
 

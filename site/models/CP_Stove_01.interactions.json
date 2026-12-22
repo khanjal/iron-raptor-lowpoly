@@ -1,0 +1,54 @@
+{
+ "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
+ "id": "CP_Stove_01",
+ "space": "blender",
+ "parts": {},
+ "slots": {},
+ "emitters": {
+  "Light_OvenLight": {
+   "kind": "light",
+   "position": [
+    0.0086,
+    -0.0149,
+    0.0745
+   ],
+   "colour": "warm",
+   "range": 1.0,
+   "intensity": 1.0,
+   "flicker": false,
+   "when": "on",
+   "shape": "point"
+  },
+  "Sound_Click": {
+   "kind": "sound",
+   "position": [
+    0.0086,
+    -0.055,
+    0.1491
+   ],
+   "event": "knob_click",
+   "loop": false,
+   "loudness": 0.1,
+   "when": "trigger"
+  },
+  "Switch_Knob": {
+   "kind": "switch",
+   "position": [
+    0.0086,
+    -0.055,
+    0.1491
+   ],
+   "controls": [
+    "OvenLight"
+   ],
+   "action": "press",
+   "by": [
+    "human",
+    "alien"
+   ]
+  }
+ },
+ "traits": [
+  "power"
+ ]
+}

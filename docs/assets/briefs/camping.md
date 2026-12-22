@@ -142,8 +142,8 @@ Metres, door toward -Y, ground z = 0. Every cloth piece is one closed sheet (ten
 |---|---|---|---|
 | TentDome_01 | fly and walls, one sheet; floor tray | ring half-width 1.09 cos(t)^0.85, height 1.26 sin(t)^0.95; side panels drawn in 11%; an upright door frame 0.76 x 1.0 stands forward of the front | floor slab 1.2 cm inside the foot of the walls |
 | | 2 poles, r 0.012 | corner to corner over the apex, the second 2 cm higher (top 1.30) | 9 mm outside the corner seams |
-| | 4 corner cords and pegs; `Door` (hinge z down its left side, -125) | | pole feet; flap over the frame's opening |
-| TentDome_02 | the dome, centre y = +0.4; porch fly; porch hoop | hoop 1.8 wide, 1.25 high at y = -1.5 | fly from the dome's front poles to the hoop; `Door` -110 |
+| | 4 corner cords and pegs; `Door` (hinge z down its left side, -130) | | pole feet; flap over the frame's opening |
+| TentDome_02 | the dome, centre y = +0.4; porch fly; porch hoop | hoop 1.8 wide, 1.25 high at y = -1.5 | fly from the dome's front poles to the hoop; `Door` -115 |
 | TentRidge_01 | slopes and end walls, one sheet | half-width 0.75, ridge 1.17, length 2.1; doorway 0.6 x 0.98 | floor slab inside |
 | | 2 A pole pairs; apex guys; corner pegs; `DoorLeft`, `DoorRight` (hinge z at the outer sides, 105) | poles 2.2 cm apart in y, side by side | along the end walls' edges, crossing at the ridge |
 | TentSolo_01 | tunnel sheet with both ends; 3 hoops; `Door` (-105) | sections: 0.9 x 0.92 front, 0.86 x 0.78 middle, 0.78 x 0.55 back, 2.2 long | hoops on the seams; guys from the front shoulders and the back |
@@ -196,7 +196,7 @@ Hand things lie along X. Front is -Y. Line is a closed tube of 5 mm.
 | RodHolder_01 | spike, collar, stem, forked rest | 0.62 high | pointed foot on the ground |
 | Lures_01 | wooden board with spoon, spinner, plug, worm, bobber, hooks | 0.34 x 0.22 | all lie on the board |
 | Paddle_01 | T grip, shaft, blade | 1.45 long, flat | |
-| LifeJacket_01 | hollow foam vest: front panels, back, arm holes, shoulder straps; 3 buckled belts | 0.45 x 0.3 x 0.62, standing | belts across the front opening |
+| LifeJacket_01 | hollow foam vest: front panels, back, arm holes, shoulder straps; 3 buckled belts | 0.43 x 0.25 x 0.5, standing | belts across the front opening |
 
 ## Parts: site (`camp_site.py`)
 Front -Y, ground z = 0. Signs are blank; arrows come from the board's shape.
