@@ -87,4 +87,4 @@ To do when a design is chosen: shorten the strips that reach the floor, and give
 ## Judged
 
 - **Favorites:** Brim (known at once, reads at any size), Creep (nothing else in the library has this outline), then Cowl.
-- **Weak:** Plume reads as a horned queen in a gown from the front, more person than smoke. Wick is more charming than eerie. Creep's legs are plain, and in side view at night no design shows more than a sliver of its light.
+- **Weak:** Plume reads as a horned queen in a gown from the front, more person than smoke. Wick is more charming than eerie. Creep's legs are plain, and seen from the side at night only Brim's light shows well, and Wick's a little.
