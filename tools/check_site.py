@@ -193,13 +193,13 @@ def _check_cover(role, under, roles, err):
 
 def _check_part(role, p, roles, err):
     """One moving part: a kind, a unit axis, a pivot, a limit and a rest, and only other parts of the model over it."""
-    if p.get("kind") not in ("hinge", "slide", "spin", "lift"):
+    if p.get("kind") not in ("hinge", "slide", "spin", "lift", "lamp"):
         err(f"part {role}: kind {p.get('kind')!r}")
     if not (isinstance(p.get("axis"), list) and len(p["axis"]) == 3 and abs(sum(v * v for v in p["axis"]) - 1) < 1e-6):
         err(f"part {role}: axis should be a unit vector")
     if not (isinstance(p.get("pivot"), list) and len(p["pivot"]) == 3):
         err(f"part {role}: pivot should be three numbers")
-    if not p.get("limit"):
+    if not p.get("limit") and p.get("kind") != "lamp":        # a lamp is a node to switch on: it goes nowhere
         err(f"part {role}: limit is zero or missing")
     if "rest" not in p:
         err(f"part {role}: rest missing")

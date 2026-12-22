@@ -672,3 +672,8 @@ service pole, a phone box, a plank bridge and a black agents' van. The site goes
 A distant version is a model of its own (`NT_ConiferFar_01`), held to the near one by `tests/farlod.py`: seen from four sides at
 30 m, mean colour and covered area within 5 % and outlines overlapping by more than 85 %. The spruce is the one model that reaches
 below its origin (0.5 m, for slopes); `tests/test_nature.py` lists it in `ROOTED`.
+
+## Emergency lights and agency cars (2026-12-22)
+
+Lamp groups are nodes of their own (`Light_L`, `Light_R`), modelled unlit, with a `light` marker on each lamp
+(`docs/assets/briefs/emergency-lights.md`). First of the set: the unmarked black sedan. The site goes to 1,430 models.

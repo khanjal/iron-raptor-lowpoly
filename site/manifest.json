@@ -136021,6 +136021,301 @@
    ]
   },
   {
+   "id": "GV_Police_MIB_Sedan_01",
+   "name": "Black sedan, unmarked",
+   "type": "vehicles/road/police",
+   "tags": [
+    "agents",
+    "black",
+    "emergency",
+    "government",
+    "hidden",
+    "lights",
+    "mib",
+    "modern",
+    "new",
+    "sedan",
+    "urban"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 5644,
+   "size": [
+    1.98,
+    1.505,
+    4.94
+   ],
+   "glb": "models/GV_Police_MIB_Sedan_01.glb",
+   "thumb": "thumbs/GV_Police_MIB_Sedan_01.png",
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.82,
+      0.345,
+      1.35
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front left wheel",
+     "short": "Front left",
+     "group": "Wheels"
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.82,
+      0.345,
+      -1.35
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear left wheel",
+     "short": "Rear left",
+     "group": "Wheels"
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.82,
+      0.345,
+      1.35
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front right wheel",
+     "short": "Front right",
+     "group": "Wheels"
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.82,
+      0.345,
+      -1.35
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear right wheel",
+     "short": "Rear right",
+     "group": "Wheels"
+    },
+    "Door_FR": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.895,
+      0.63,
+      0.824
+     ],
+     "limit": 70.0,
+     "rest": 0.0,
+     "label": "Front right door",
+     "short": "Front right",
+     "group": "Doors"
+    },
+    "Door_RR": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.895,
+      0.63,
+      -0.3
+     ],
+     "limit": 70.0,
+     "rest": 0.0,
+     "label": "Rear right door",
+     "short": "Rear right",
+     "group": "Doors"
+    },
+    "Door_FL": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.895,
+      0.63,
+      0.824
+     ],
+     "limit": -70.0,
+     "rest": 0.0,
+     "label": "Front left door",
+     "short": "Front left",
+     "group": "Doors"
+    },
+    "Door_RL": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.895,
+      0.63,
+      -0.3
+     ],
+     "limit": -70.0,
+     "rest": 0.0,
+     "label": "Rear left door",
+     "short": "Rear left",
+     "group": "Doors"
+    },
+    "Hood": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.9739,
+      0.975
+     ],
+     "limit": -60.0,
+     "rest": 0.0,
+     "label": "Hood",
+     "short": "Hood",
+     "group": "Other"
+    },
+    "GloveBox": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.43,
+      0.674,
+      0.769
+     ],
+     "limit": -80.0,
+     "rest": 0.0,
+     "label": "Glove box",
+     "short": "Glove box",
+     "group": "Other"
+    },
+    "Trunk": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.975,
+      -1.53
+     ],
+     "limit": 60.0,
+     "rest": 0.0,
+     "label": "Trunk",
+     "short": "Trunk",
+     "group": "Other"
+    },
+    "Light_L": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.27,
+      0.9,
+      -0.0
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Left light",
+     "short": "Left light",
+     "group": "Other"
+    },
+    "Light_R": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.27,
+      0.9,
+      -0.0
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Right light",
+     "short": "Right light",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GV_Police_MIB_Sedan_01.interactions.json",
+   "lights": 6,
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 144,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Bumpers and floor",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Cabin",
+     "swatch": 130,
+     "hex": "#5C6066"
+    },
+    {
+     "part": "Trim and lamp housings",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Seats",
+     "swatch": 44,
+     "hex": "#15131A"
+    }
+   ]
+  },
+  {
    "id": "GV_Police_Sheriff_01",
    "name": "Sheriff's cruiser",
    "type": "vehicles/road/police",

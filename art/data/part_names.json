@@ -2581,5 +2581,6 @@
  "GL_PhoneBox_01": {"$main": "Case", "black": "Cable and terminal board", "metal_galv": "Conduit", "metal_dark": "Latch and fittings"},
  "GL_ServicePole_01": {"$main": "Pole", "wood_dark": "Crossarm", "metal_galv": "Bracket and bands"},
  "GR_PlankBridge_01": {"$main": "Planks", "wood_dark": "Beams and sills", "wood_grey": "Weathered planks"},
- "GV_Van_Fbi_01": {"$main": "Body", "black": "Trim", "metal_dark": "Floor and engine", "metal_galv": "Bumpers", "office_dark": "Cabin"}
+ "GV_Van_Fbi_01": {"$main": "Body", "black": "Trim", "metal_dark": "Floor and engine", "metal_galv": "Bumpers", "office_dark": "Cabin"},
+ "GV_Police_MIB_Sedan_01": {"$main": "Body", "metal_dark": "Bumpers and floor", "office_dark": "Cabin", "black": "Trim and lamp housings", "shadow": "Seats"}
 }
