@@ -21,7 +21,9 @@ import appliance_kit
 import appliance_kitchen
 import appliance_home
 import appliance_service
-for _m in (common, props_lib, appliance_kit, appliance_kitchen, appliance_home, appliance_service):
+import appliance_games
+import appliance_pinball
+for _m in (common, props_lib, appliance_kit, appliance_kitchen, appliance_home, appliance_service, appliance_games, appliance_pinball):
     importlib.reload(_m)
 Prop = props_lib.Prop
 
@@ -47,9 +49,9 @@ for _group, _name, _fn in (("bath", "Toilet", appliance_home.toilet), ("bath", "
 
 
 for _group, _name, _fn in (("office", "LabBench", appliance_service.lab_bench), ("office", "ServerRack", appliance_service.server_rack),
-                           ("office", "Microscope", appliance_service.microscope), ("service", "Jukebox", appliance_service.jukebox),
-                           ("service", "ArcadeUpright", appliance_service.arcade_upright), ("service", "ArcadeCocktail", appliance_service.arcade_cocktail),
-                           ("service", "Pinball", appliance_service.pinball), ("service", "CoffeeMachine", appliance_service.coffee_machine)):
+                           ("office", "Microscope", appliance_service.microscope), ("service", "Jukebox", appliance_games.jukebox),
+                           ("service", "ArcadeUpright", appliance_games.arcade_upright), ("service", "ArcadeCocktail", appliance_games.arcade_cocktail),
+                           ("service", "Pinball", appliance_pinball.pinball), ("service", "CoffeeMachine", appliance_service.coffee_machine)):
     piece(_group, _name)(_fn)
 
 

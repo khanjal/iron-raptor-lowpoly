@@ -3,7 +3,7 @@ wires from (see props_farm.py). Parts and sizes are in docs/assets/briefs/applia
 
 from math import cos, radians, sin
 
-from appliance_kit import BLACK, CHROME, DARK, block, disc, frame, inset, oval, prop, ring, rrect, skin
+from appliance_kit import BLACK, CHROME, DARK, barrel, block, disc, frame, inset, knuckles, oval, prop, ring, rrect, skin
 import props_lib
 
 GREEN = "tractor_green"
@@ -35,8 +35,10 @@ def dumpster(a=0.0):
             disc(p, RUBBER, (s * 0.72, y, 0.07), 0.07, 0.06, n=10, axis="x")
             disc(p, CHROME, (s * 0.72, y, 0.07), 0.024, 0.072, n=6, axis="x")
     for role, x in (("LidL", -0.45), ("LidR", 0.45)):
-        with p.part(role, pivot=(x, 0.47, 1.04), axis="x", limit=-115):
-            block(p, BLACK, (x - 0.445, -0.47, 1.027), (x + 0.445, 0.47, 1.062), r=0.025, bev=0.01, axis="z")
+        knuckles(p, DARK, "x", (x, 0.453, 1.0413), (x - 0.436, x + 0.436), 0.017, (0, 0, -1), 0.026, length=0.006)
+        with p.part(role, pivot=(x, 0.453, 1.0413), axis="x", limit=-115):
+            barrel(p, BLACK, "x", (x, 0.453, 1.0413), x - 0.436, x + 0.436, 0.017)
+            block(p, BLACK, (x - 0.436, -0.47, 1.025), (x + 0.436, 0.453, 1.059), r=0.012, bev=0.006, axis="z")
             for y in (-0.22, 0.16):
                 p.box(BLACK, (x, y, 1.071), (0.72, 0.09, 0.018))
             p.box(DARK, (x, -0.455, 1.07), (0.2, 0.03, 0.02))
@@ -53,8 +55,12 @@ def trash_can(a=0.0):
     skin(p, [ring("z", z, oval(0, 0, r, r, n=n)) for z, r in profile], CHROME)
     for x in (-0.258, 0.258):
         p.box(DARK, (x, 0, 0.5), (0.024, 0.11, 0.022))
-    with p.part("Lid", pivot=(0, 0.26, 0.6), axis="x", limit=-100):
-        lid = ((0.602, 0.27), (0.618, 0.27), (0.636, 0.17), (0.64, 0.05))
+    p.box(DARK, (0, 0.27, 0.592), (0.096, 0.03, 0.016))                                     # the hinge bracket on the drum
+    knuckles(p, DARK, "x", (0, 0.284, 0.611), (-0.035, 0.035), 0.009, (0, 0, -1), 0.009)
+    with p.part("Lid", pivot=(0, 0.284, 0.611), axis="x", limit=-100):
+        barrel(p, CHROME, "x", (0, 0.284, 0.611), -0.035, 0.035, 0.009)
+        p.box(CHROME, (0, 0.264, 0.611), (0.07, 0.04, 0.012))
+        lid = ((0.602, 0.265), (0.618, 0.265), (0.636, 0.17), (0.64, 0.05))
         skin(p, [ring("z", z, oval(0, 0, r, r, n=n)) for z, r in lid], CHROME)
         for x in (-0.045, 0.045):
             p.box(DARK, (x, 0, 0.642), (0.016, 0.03, 0.016))
@@ -80,10 +86,10 @@ def pole_lamp():
     skin(p, [ring("z", z, oval(0, 0, r, r, n=8)) for z, r in ((0.0, 0.1), (5.97, 0.07), (6.0, 0.045))], TIMBER)
     disc(p, DARK, (0, -0.42, 5.9), 0.028, 0.78, n=6, axis="y")
     props_lib.rod(p, DARK, (0, -0.06, 5.45), (0, -0.45, 5.89), w=0.025)
-    disc(p, DARK, (0, -0.8, 5.89), 0.05, 0.08, n=8, axis="z")
-    shade = ((5.73, 0.18), (5.76, 0.175), (5.83, 0.1), (5.86, 0.05))
+    disc(p, DARK, (0, -0.8, 5.89), 0.07, 0.1, n=8, axis="z")
+    shade = ((5.68, 0.31), (5.72, 0.3), (5.83, 0.17), (5.87, 0.07))
     skin(p, [ring("z", z, oval(0, -0.8, r, r, n=10)) for z, r in shade], DARK)
-    skin(p, [ring("z", z, oval(0, -0.8, r, r, n=10)) for z, r in ((5.67, 0.04), (5.695, 0.085), (5.735, 0.1))], "glow_cyan")
+    skin(p, [ring("z", z, oval(0, -0.8, r, r, n=10)) for z, r in ((5.52, 0.07), (5.57, 0.15), (5.65, 0.17), (5.695, 0.13))], "glow_cyan")
     disc(p, DARK, (0, -0.075, 1.5), 0.05, 0.03, n=6, axis="y")
     return p
 

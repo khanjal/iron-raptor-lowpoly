@@ -179,6 +179,29 @@ def side_door(p, role, side, x, y_mid, z, limit=105):
     return p.part(role, pivot=(x, y_mid, z), axis="z", limit=limit if side == "right" else -limit)
 
 
+def barrel(p, colour, axis, pivot, lo, hi, radius):
+    """The rounded hinge edge of a door or lid (call inside its part): a rod on the pivot line from lo to hi along `axis`. A slab as thick
+    as the rod that ends on the pivot then keeps the same gap to the body at every angle."""
+    centre = list(pivot)
+    centre["xyz".index(axis)] = (lo + hi) / 2
+    disc(p, colour, centre, radius, hi - lo, n=12, axis=axis)
+
+
+def knuckles(p, colour, axis, pivot, ends, radius, toward, reach, length=0.0115):
+    """The body's half of a hinge: a short pin cap on the pivot line at each of `ends` (where the door's barrel stops, lo then hi), each
+    with a tab `reach` long back into the body along `toward`. They stop half a millimetre short of the barrel."""
+    k = "xyz".index(axis)
+    lo, hi = ends
+    for start in (lo - 0.0005 - length, hi + 0.0005):
+        centre = list(pivot)
+        centre[k] = start + length / 2
+        disc(p, colour, centre, radius, length, n=12, axis=axis)
+        tab = [c + t * (reach + 0.003) / 2 for c, t in zip(centre, toward)]
+        size = [abs(t) * (reach + 0.003) or 1.6 * radius for t in toward]
+        size[k] = length
+        p.box(colour, tab, size)
+
+
 def add_option(p, group, choice, default, order, builder):
     """Give a Prop one choice of an option group: builder(q) draws it, and it is kept as a child mesh of its own with the custom
     properties common.describe reads (as quadruped_builder.py does for the buck's antlers)."""

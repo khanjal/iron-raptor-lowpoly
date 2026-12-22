@@ -1,8 +1,8 @@
 """Bathroom fixtures and the heating and utility pieces of the house (household.py and interactive.py register them). Parts and sizes are
 in docs/assets/briefs/appliances-fixtures.md."""
 
-from appliance_kit import (BLACK, CHROME, DARK, DOOR, PORCELAIN, WHITE, add_option, block, disc, frame, inset, legs, oval, pane, prop, ring,
-                           rrect, shell, skin, slab)
+from appliance_kit import (BLACK, CHROME, DARK, DOOR, PORCELAIN, WHITE, add_option, barrel, block, disc, frame, inset, knuckles, legs, oval,
+                           pane, prop, ring, rrect, shell, skin, slab)
 
 TILE = "tile_blue"
 COPPER = "copper"
@@ -26,13 +26,14 @@ def toilet():
     skin(p, rings, [PORCELAIN] * 8 + ["water_blue"])
     frame(p, PORCELAIN, oval(0, -0.08, 0.205, 0.2, n=n), oval(0, -0.09, 0.128, 0.135, n=n), "z", 0.412, 0.38, bev=0.008)
     block(p, PORCELAIN, (-0.17, 0.06, 0.26), (0.17, 0.2, 0.383), r=0.03, bev=0.015, axis="z")           # the neck behind the bowl
-    for x in (-0.085, 0.085):
-        block(p, CHROME, (x - 0.022, 0.1, 0.39), (x + 0.022, 0.135, 0.428), r=0.008, bev=0.004)         # seat hinges
+    knuckles(p, CHROME, "x", (0, 0.07, 0.425), (-0.05, 0.05), 0.011, (0, 0, -1), 0.035)            # seat hinges
     block(p, PORCELAIN, (-0.2, 0.11, 0.36), (0.2, 0.275, 0.615), r=0.03, bev=0.012, axis="z")           # tank
     block(p, PORCELAIN, (-0.21, 0.098, 0.605), (0.21, 0.28, 0.645), r=0.03, bev=0.01, axis="z")         # its lid
     disc(p, CHROME, (0, 0.188, 0.648), 0.032, 0.016, n=10, axis="z")
-    with p.part("Lid", pivot=(0, 0.07, 0.414), axis="x", limit=-90):
-        slab(p, PORCELAIN, oval(0, -0.105, 0.2, 0.175, n=n), "z", 0.414, 0.436, bev=0.01)
+    with p.part("Lid", pivot=(0, 0.07, 0.425), axis="x", limit=-90):
+        barrel(p, PORCELAIN, "x", (0, 0.07, 0.425), -0.05, 0.05, 0.011)
+        slab(p, PORCELAIN, [(x, min(y, 0.048)) for x, y in oval(0, -0.105, 0.2, 0.175, n=n)], "z", 0.414, 0.436, bev=0.008)
+        p.box(PORCELAIN, (0, 0.058, 0.425), (0.1, 0.024, 0.022))                                        # the tongue to the hinge
     return p
 
 
@@ -185,9 +186,11 @@ def fireplace():
 
 
 def _stove_door(p):
-    with p.part(DOOR, pivot=(-0.19, -0.1955, 0.42), axis="z", limit=-105):
+    knuckles(p, DARK, "z", (-0.1775, -0.1945, 0), (0.258, 0.582), 0.0125, (0, 1, 0), 0.0145)
+    with p.part(DOOR, pivot=(-0.1775, -0.1945, 0.42), axis="z", limit=-105):
+        barrel(p, DARK, "z", (-0.1775, -0.1945, 0), 0.258, 0.582, 0.0125)
         window = rrect(-0.12, 0.12, 0.31, 0.52, 0.07, seg=2)
-        frame(p, DARK, rrect(-0.19, 0.19, 0.245, 0.595, 0.04, seg=2), window, "y", -0.208, -0.183, bev=0.008)
+        frame(p, DARK, rrect(-0.1775, 0.19, 0.258, 0.582, 0.012, seg=2), window, "y", -0.207, -0.182, bev=0.008)
         pane(p, "y", -0.194, inset(window, -0.006))
         for x in (-0.04, 0.04):
             p.box(BLACK, (x, -0.204, 0.415), (0.01, 0.008, 0.23))

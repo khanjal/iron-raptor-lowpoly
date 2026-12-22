@@ -3,8 +3,8 @@ docs/assets/briefs/appliances-fixtures.md."""
 
 from math import atan2, cos, degrees, pi, radians, sin
 
-from appliance_kit import (BLACK, CHROME, DARK, DOOR, WHITE, block, disc, facet, frame, inset, legs, oval, pane, prop, ring, rrect, shell,
-                           side_door, skin, slab)
+from appliance_kit import (BLACK, CHROME, DARK, DOOR, WHITE, barrel, block, disc, facet, frame, inset, knuckles, legs, oval, pane, prop, ring,
+                           rrect, shell, side_door, skin, slab)
 import props_lib
 
 RED = "cloth_red"
@@ -47,7 +47,7 @@ def vending_machine(a=0.0):
     p.box(RED, (0.29, -0.392, 0.94), (0.21, 0.014, 1.86))                                  # the column of buttons and coins
     p.box(RED, (-0.105, -0.392, 1.785), (0.58, 0.014, 0.17))                               # header
     p.box(CYAN, (-0.105, -0.403, 1.79), (0.5, 0.008, 0.1))                                 # lit sign
-    p.box(RED, (-0.105, -0.392, 0.41), (0.58, 0.014, 0.18))                                # above the flap
+    p.box(RED, (-0.105, -0.392, 0.4025), (0.58, 0.014, 0.195))                                # above the flap
     p.box(RED, (-0.345, -0.392, 0.175), (0.1, 0.014, 0.29))
     p.box(RED, (0.14, -0.392, 0.175), (0.09, 0.014, 0.29))
     block(p, BLACK, (0.22, -0.415, 1.2), (0.37, -0.399, 1.45), r=0.012, bev=0.004)
@@ -57,15 +57,19 @@ def vending_machine(a=0.0):
     p.box(SCREEN, (0.295, -0.403, 1.53), (0.14, 0.008, 0.06))
     _coin(p, 0.295, -0.399, 1.0)
     block(p, DARK, (0.24, -0.41, 0.66), (0.35, -0.398, 0.74), r=0.012, bev=0.003)          # change cup
-    with side_door(p, DOOR, "left", -0.425, -0.416, 1.1, limit=100):
+    knuckles(p, DARK, "z", (-0.4105, -0.4155, 0), (0.512, 1.688), 0.0145, (0, 1, 0), 0.016)
+    with side_door(p, DOOR, "left", -0.4105, -0.4155, 1.1, limit=100):
         window = rrect(-0.38, 0.13, 0.545, 1.655, 0.02)
-        frame(p, RED, rrect(-0.425, 0.175, 0.5, 1.7, 0.025), window, "y", -0.43, -0.401)
+        barrel(p, RED, "z", (-0.4105, -0.4155, 0), 0.512, 1.688, 0.0145)
+        frame(p, RED, rrect(-0.4105, 0.175, 0.512, 1.688, 0.008), window, "y", -0.43, -0.401)
         pane(p, "y", -0.415, inset(window, -0.004))
         block(p, CHROME, (0.14, -0.455, 0.95), (0.165, -0.44, 1.25), r=0.006)
         for z in (0.975, 1.225):
             p.box(CHROME, (0.1525, -0.437, z), (0.018, 0.016, 0.02))
-    with p.part("Flap", pivot=(-0.1, -0.43, 0.32), axis="x", limit=-60):
-        block(p, BLACK, (-0.292, -0.428, 0.034), (0.092, -0.401, 0.316), r=0.012)
+    knuckles(p, CHROME, "x", (0, -0.4145, 0.303), (-0.28, 0.08), 0.0135, (0, 1, 0), 0.016)
+    with p.part("Flap", pivot=(-0.1, -0.4145, 0.303), axis="x", limit=-60):
+        barrel(p, BLACK, "x", (0, -0.4145, 0.303), -0.28, 0.08, 0.0135)
+        block(p, BLACK, (-0.28, -0.428, 0.034), (0.08, -0.401, 0.303), r=0.006)
         p.box(CHROME, (-0.1, -0.432, 0.075), (0.2, 0.01, 0.02))
     block(p, DARK, (-0.29, -0.36, 0.028), (0.09, -0.1, 0.045), r=0.008, axis="z")          # the tray the drinks land in
     p.slot("Tray", (-0.1, -0.25, 0.046), (0.3, 0.2, 0.2))
@@ -86,7 +90,10 @@ def coffee_machine():
     p.box(GLOW_RED, (0.085, -0.152, 0.35), (0.022, 0.006, 0.022))
     for x in (-0.085, -0.04):
         p.box(CHROME, (x, -0.152, 0.35), (0.028, 0.006, 0.028))
+    disc(p, DARK, (-0.072, -0.06, 0.2995), 0.009, 0.002, n=10, axis="z")                     # the basket's pivot
     with p.part("Basket", pivot=(-0.072, -0.06, 0.282), axis="z", limit=-90):
+        disc(p, DARK, (-0.072, -0.06, 0.28), 0.008, 0.036, n=10, axis="z")
+        p.box(DARK, (-0.063, -0.06, 0.28), (0.018, 0.016, 0.03))
         profile = ((0.262, 0.045), (0.298, 0.07), (0.298, 0.062), (0.27, 0.05))
         skin(p, [ring("z", z, oval(0, -0.06, r, r, n=10)) for z, r in profile], DARK)
         p.box(BLACK, (0, -0.138, 0.28), (0.03, 0.028, 0.018))
@@ -94,6 +101,8 @@ def coffee_machine():
     with p.part("Carafe", pivot=(0, -0.06, 0.06), kind="slide", axis="y", limit=-0.2):
         jug = ((0.0575, 0.055), (0.075, 0.072), (0.14, 0.07), (0.185, 0.045), (0.2, 0.048))
         skin(p, [ring("z", z, oval(0, -0.06, r, r, n=12)) for z, r in jug], "clear_glass")
+        brew = ((0.061, 0.05), (0.076, 0.065), (0.125, 0.064))                               # the coffee in the pot
+        skin(p, [ring("z", z, oval(0, -0.06, r, r, n=10)) for z, r in brew], "fabric_brown")
         disc(p, BLACK, (0, -0.06, 0.208), 0.05, 0.018, n=12, axis="z")
         p.box(BLACK, (0.075, -0.06, 0.19), (0.055, 0.022, 0.016))
         p.box(BLACK, (0.095, -0.06, 0.135), (0.018, 0.022, 0.11))
@@ -112,8 +121,10 @@ def cooler(a=0.0):
          ["truck_blue"] * 3 + ["paint_white", "paint_white", "truck_blue", "paint_white"])
     for x in (-0.372, 0.372):
         block(p, DARK, (x - 0.018, -0.08, 0.285), (x + 0.018, 0.08, 0.325), r=0.012, axis="z")
-    with p.part("Lid", pivot=(0, 0.2, 0.4), axis="x", limit=-110):
-        lid = rrect(-0.362, 0.362, -0.212, 0.2, 0.06)
+    knuckles(p, DARK, "x", (0, 0.187, 0.413), (-0.35, 0.35), 0.013, (0, 0, -1), 0.018, length=0.0055)
+    with p.part("Lid", pivot=(0, 0.187, 0.413), axis="x", limit=-110):
+        barrel(p, "paint_white", "x", (0, 0.187, 0.413), -0.35, 0.35, 0.013)
+        lid = rrect(-0.35, 0.35, -0.212, 0.187, 0.008)
         skin(p, [ring("z", 0.401, lid), ring("z", 0.43, lid), ring("z", 0.444, inset(lid, 0.025)), ring("z", 0.46, inset(lid, 0.07))],
              "paint_white")
         block(p, CHROME, (-0.04, -0.224, 0.39), (0.04, -0.21, 0.43), r=0.006)
@@ -130,8 +141,10 @@ def fuse_box(a=0.0):
         x, z = -0.065 if k % 2 == 0 else 0.065, 0.17 - (k // 2) * 0.062
         p.box(BLACK, (x, 0.012, z), (0.07, 0.05, 0.045))
         p.box("paint_white" if k else RED, (x, -0.02, z), (0.028, 0.016, 0.018))
-    with side_door(p, DOOR, "left", -0.2, -0.0575, 0.0, limit=110):
-        block(p, DARK, (-0.2, -0.065, -0.25), (0.2, -0.051, 0.25), r=0.012, bev=0.004)
+    knuckles(p, CHROME, "z", (-0.193, -0.058, 0), (-0.236, 0.236), 0.007, (0, 1, 0), 0.009)
+    with side_door(p, DOOR, "left", -0.193, -0.058, 0.0, limit=110):
+        barrel(p, DARK, "z", (-0.193, -0.058, 0), -0.236, 0.236, 0.007)
+        block(p, DARK, (-0.193, -0.065, -0.236), (0.2, -0.051, 0.236), r=0.006, bev=0.003)
         frame(p, DARK, rrect(-0.165, 0.165, -0.215, 0.215, 0.012), rrect(-0.14, 0.14, -0.19, 0.19, 0.01), "y", -0.072, -0.064, bev=0.003)
         p.box(RED, (0.06, -0.069, -0.13), (0.09, 0.008, 0.05))                              # warning label
         block(p, CHROME, (0.168, -0.098, -0.03), (0.186, -0.064, 0.03), r=0.005, bev=0.002)
@@ -140,180 +153,6 @@ def fuse_box(a=0.0):
 
 
 # ===== Jukebox and arcade =========================================================================================
-def _arch(half, z0, spring, radius, n=7):
-    """An arched outline in (x, z): flat bottom, straight sides, then a half circle of `radius`."""
-    curve = [(radius * cos(pi * k / n), spring + radius * sin(pi * k / n)) for k in range(n + 1)]
-    return [(-half, z0), (half, z0), *curve]
-
-
-def jukebox():
-    """A 1940s arched jukebox: lit arch and bubble tubes, the record behind glass, buttons, a cloth and chrome grille."""
-    p = prop("GH_Jukebox_01")
-    body = _arch(0.4, 0.08, 1.1, 0.4)
-    window = _arch(0.25, 0.83, 1.08, 0.25)
-    shell(p, WALNUT, DARK, body, window, -0.28, 0.34, -0.1, bev=0.02)
-    block(p, BLACK, (-0.42, -0.31, 0.0), (0.42, 0.341, 0.1), r=0.03, axis="z")
-    frame(p, AMBER, _arch(0.355, 0.8, 1.08, 0.355), _arch(0.295, 0.8, 1.08, 0.295), "y", -0.315, -0.279, bev=0.012)
-    frame(p, CHROME, _arch(0.29, 0.805, 1.08, 0.29), inset(window, -0.002), "y", -0.305, -0.279, bev=0.006)
-    pane(p, "y", -0.29, inset(window, -0.006))
-    disc(p, BLACK, (0, -0.2, 1.08), 0.165, 0.016, n=16)
-    disc(p, RED, (0, -0.212, 1.08), 0.055, 0.01, n=12)
-    disc(p, CHROME, (0, -0.22, 1.08), 0.008, 0.012, n=6)
-    p.box(CHROME, (0, -0.19, 0.88), (0.4, 0.14, 0.02))
-    props_lib.rod(p, CHROME, (0.2, -0.22, 1.19), (0.09, -0.222, 1.11), w=0.014)
-    disc(p, CHROME, (0.2, -0.165, 1.19), 0.02, 0.13, n=8)
-    for x in (-0.378, 0.378):                                                               # bubble tubes
-        disc(p, GLOW_RED, (x, -0.29, 0.6), 0.033, 0.92, n=8, axis="z")
-        for z in (0.15, 0.45, 0.75, 1.06):
-            disc(p, CHROME, (x, -0.29, z), 0.04, 0.035, n=8, axis="z")
-    block(p, CHROME, (-0.3, -0.34, 0.66), (0.3, -0.279, 0.77), r=0.02)                     # button bank
-    for k in range(8):
-        p.box(BLACK if k % 2 else "paint_white", (-0.24 + 0.068 * k, -0.343, 0.715), (0.04, 0.012, 0.05))
-    block(p, "fabric_mustard", (-0.3, -0.292, 0.15), (0.3, -0.279, 0.6), r=0.04)
-    for k in (-3, -2, -1, 0, 1, 2, 3):
-        top = 0.57 - 0.025 * k * k
-        p.box(CHROME, (0.075 * k, -0.298, (0.17 + top) / 2), (0.018, 0.018, top - 0.17))
-    _coin(p, 0.315, -0.279, 0.62)
-    return p
-
-
-def _screen_art(p, place, tilt):
-    """A small maze game: place(x, y) gives the point on the screen's surface."""
-    blocks = ((-0.12, 0.1, 0.12, 0.012, CYAN), (0.12, 0.1, 0.12, 0.012, CYAN), (0.0, -0.02, 0.26, 0.012, CYAN), (-0.17, -0.07, 0.012, 0.1, CYAN),
-              (0.17, -0.07, 0.012, 0.1, CYAN), (0.0, -0.12, 0.16, 0.012, CYAN), (-0.07, 0.05, 0.014, 0.014, AMBER), (0.0, 0.05, 0.014, 0.014, AMBER),
-              (0.07, 0.05, 0.014, 0.014, AMBER), (0.06, -0.07, 0.032, 0.032, AMBER), (-0.08, -0.07, 0.032, 0.032, GLOW_RED))
-    for x, y, width, height, colour in blocks:
-        tilt(colour, place(x, y), width, height)
-
-
-def _joystick(p, x, y, z):
-    disc(p, CHROME, (x, y, z + 0.028), 0.008, 0.056, n=6, axis="z")
-    props_lib.ball(p, BLACK, (x, y, z + 0.062), 0.022, n=8, rings=3)
-
-
-def arcade_upright():
-    p = prop("GH_ArcadeUpright_01")
-    side = [(-0.3, 0.0), (0.42, 0.0), (0.42, 1.75), (-0.25, 1.75), (-0.25, 1.55), (-0.14, 1.5), (-0.28, 0.97), (-0.423, 0.9), (-0.423, 0.83),
-            (-0.3, 0.78)]
-    for x0, x1 in ((-0.323, -0.295), (0.295, 0.323)):
-        skin(p, [ring("x", x0, side), ring("x", x1, side)], BLACK)
-    core = [(-0.27, 0.02), (0.41, 0.02), (0.41, 1.74), (-0.22, 1.74), (-0.22, 1.53), (-0.11, 1.49), (-0.25, 0.95), (-0.3, 0.83), (-0.27, 0.8)]
-    skin(p, [ring("x", x, core) for x in (-0.3, 0.3)], BLACK)
-    p.box(AMBER, (0, -0.229, 1.645), (0.56, 0.016, 0.16))                                   # marquee
-    for x, width, colour in ((-0.14, 0.16, RED), (0.05, 0.13, BLUE), (0.19, 0.07, RED)):
-        p.box(colour, (x, -0.239, 1.645), (width, 0.006, 0.07))
-    slope = atan2(0.14, 0.54)
-    tilt = -degrees(slope)
-
-    def on_face(x, along, out):
-        return (x, -0.18 - cos(slope) * out + sin(slope) * along, 1.22 + sin(slope) * out + cos(slope) * along)
-
-    p.box(DARK, on_face(0, 0.0, 0.004), (0.55, 0.016, 0.52), rot=(tilt, 0, 0))
-    p.box(SCREEN, on_face(0, 0.02, 0.012), (0.44, 0.008, 0.36), rot=(tilt, 0, 0))
-
-    def lit(colour, at, width, height):
-        p.box(colour, at, (width, 0.004, height), rot=(tilt, 0, 0))
-
-    _screen_art(p, lambda x, y: on_face(x, y + 0.02, 0.017), lit)
-    p.box(RED, (0, -0.335, 0.885), (0.584, 0.17, 0.045), rot=(14, 0, 0))                    # control panel
-    _joystick(p, -0.16, -0.34, 0.9)
-    for k in range(3):
-        disc(p, BLUE, (0.03 + 0.075 * k, -0.34, 0.912), 0.02, 0.016, n=8, axis="z")
-    block(p, DARK, (-0.14, -0.312, 0.3), (0.14, -0.295, 0.62), r=0.012)                      # coin door
-    for x in (-0.06, 0.06):
-        p.box(GLOW_RED, (x, -0.314, 0.54), (0.03, 0.005, 0.05))
-    _coin(p, 0.0, -0.312, 0.4)
-    for s in (-1, 1):
-        stripe = [(-0.2, 0.25), (0.36, 0.25), (0.36, 0.7), (0.06, 0.9), (-0.2, 0.9)]
-        skin(p, [ring("x", s * 0.322, stripe), ring("x", s * 0.328, stripe)], BLUE)
-        band = [(-0.2, 0.36), (0.36, 0.7), (0.36, 0.8), (-0.2, 0.46)]
-        skin(p, [ring("x", s * 0.327, band), ring("x", s * 0.3285, band)], RED)
-    return p
-
-
-def arcade_cocktail():
-    p = prop("GH_ArcadeCocktail_01")
-    block(p, BLACK, (-0.34, -0.24, 0.07), (0.34, 0.24, 0.69), r=0.035, axis="z")
-    block(p, DARK, (-0.3, -0.21, 0.0), (0.3, 0.21, 0.08), r=0.03, axis="z")
-    frame(p, BLACK, rrect(-0.36, 0.36, -0.265, 0.265, 0.035), rrect(-0.23, 0.23, -0.17, 0.17, 0.012), "z", 0.744, 0.685, bev=0.012)
-    p.box(SCREEN, (0, 0, 0.707), (0.47, 0.35, 0.036))
-
-    def lit(colour, at, width, height):
-        p.box(colour, at, (width, height, 0.004))
-
-    _screen_art(p, lambda x, y: (x, y * 0.95, 0.727), lit)
-    facet_top = rrect(-0.355, 0.355, -0.26, 0.26, 0.035)
-    facet(p, "clear_glass", [(x, y, 0.752) for x, y in facet_top], (0, 0, 1))
-    for x, y in ((-0.33, -0.235), (0.33, -0.235), (-0.33, 0.235), (0.33, 0.235)):
-        disc(p, CHROME, (x, y, 0.748), 0.014, 0.01, n=6, axis="z")
-    for s in (-1, 1):
-        block(p, RED, (s * 0.4 - 0.06, -0.16, 0.695), (s * 0.4 + 0.06, 0.16, 0.755), r=0.02, axis="z")
-        _joystick(p, s * 0.42, -0.08, 0.75)
-        for y in (0.03, 0.1):
-            disc(p, BLUE, (s * 0.4, y, 0.759), 0.02, 0.014, n=8, axis="z")
-    block(p, DARK, (-0.1, -0.252, 0.22), (0.1, -0.237, 0.46), r=0.01)
-    for x in (-0.05, 0.05):
-        p.box(GLOW_RED, (x, -0.254, 0.4), (0.026, 0.005, 0.045))
-    _coin(p, 0.0, -0.252, 0.29)
-    return p
-
-
-def pinball():
-    """A pinball table: sloping cabinet on splayed chrome legs, a playfield under glass, a tall lit backbox."""
-    p = prop("GH_Pinball_01")
-
-    def top(y):                                                                             # the cabinet's top edge, rising to the back
-        return 0.9 + (y + 0.69) * 0.118
-
-    side = [(-0.69, 0.6), (-0.69, 0.9), (0.58, top(0.58)), (0.58, 0.72)]
-    for x0, x1 in ((-0.35, -0.315), (0.315, 0.35)):
-        skin(p, [ring("x", x0, side), ring("x", x1, side)], BLACK)
-    for y0, y1 in ((-0.69, -0.655), (0.545, 0.58)):
-        p.box(BLACK, (0, (y0 + y1) / 2, (top(y0) - 0.14)), (0.64, y1 - y0, 0.26))
-    bed = [(-0.67, top(-0.67) - 0.09), (-0.67, top(-0.67) - 0.06), (0.56, top(0.56) - 0.06), (0.56, top(0.56) - 0.09)]
-    skin(p, [ring("x", x, bed) for x in (-0.32, 0.32)], BLUE)
-
-    def field(x, y, lift=0.0):
-        return (x, y, top(y) - 0.06 + lift)
-
-    for x, y in ((-0.13, 0.08), (0.12, 0.05), (0.0, 0.2)):
-        disc(p, RED, field(x, y, 0.018), 0.055, 0.042, n=8, axis="z")
-        disc(p, AMBER, field(x, y, 0.042), 0.032, 0.012, n=8, axis="z")
-    for x in (-0.12, 0.0, 0.12):
-        p.box("paint_yellow", field(x, 0.3, 0.006), (0.022, 0.09, 0.016), rot=(7, 0, 0))
-    for s in (-1, 1):
-        props_lib.rod(p, "paint_white", field(s * 0.17, -0.46, 0.022), field(s * 0.045, -0.53, 0.018), w=0.026)
-        props_lib.rod(p, CHROME, field(s * 0.27, -0.18, 0.018), field(s * 0.18, -0.45, 0.018), w=0.012)
-        props_lib.rod(p, CHROME, (s * 0.335, -0.69, 0.915), (s * 0.335, 0.38, top(0.38) + 0.015), w=0.04, h=0.035)
-    facet(p, "clear_glass", [(-0.318, -0.66, top(-0.66)), (0.318, -0.66, top(-0.66)), (0.318, 0.37, top(0.37)), (-0.318, 0.37, top(0.37))],
-         (0, 0, 1))
-    p.box(CHROME, (0, -0.685, 0.912), (0.66, 0.05, 0.035))                                  # lockdown bar
-    block(p, BLACK, (-0.362, 0.37, 1.0), (0.362, 0.6, 1.93), r=0.045, bev=0.014)
-    frame(p, CHROME, rrect(-0.32, 0.32, 1.44, 1.88, 0.025), rrect(-0.29, 0.29, 1.47, 1.85, 0.015), "y", 0.352, 0.375, bev=0.006)
-    p.box(AMBER, (0, 0.366, 1.66), (0.584, 0.012, 0.384))
-    for x, z, width, height, colour in ((-0.15, 1.73, 0.17, 0.16, RED), (0.12, 1.69, 0.2, 0.09, BLUE), (0.0, 1.55, 0.38, 0.045, CYAN),
-                                        (0.14, 1.79, 0.07, 0.07, "paint_white")):
-        p.box(colour, (x, 0.358, z), (width, 0.006, height))
-    block(p, DARK, (-0.3, 0.355, 1.16), (0.3, 0.375, 1.38), r=0.02)
-    for x in (-0.17, 0.17):
-        disc(p, BLACK, (x, 0.352, 1.27), 0.075, 0.01, n=8)
-    p.box(GLOW_RED, (0, 0.353, 1.27), (0.12, 0.006, 0.05))                                  # score
-    for x, y, z in ((-0.3, -0.62, 0.66), (0.3, -0.62, 0.66), (-0.3, 0.5, 0.78), (0.3, 0.5, 0.78)):
-        foot = (x * 1.06, y - 0.02 if y < 0 else y + 0.04, 0.02)
-        props_lib.rod(p, CHROME, foot, (x, y, z), w=0.045)
-        disc(p, DARK, (foot[0], foot[1], 0.015), 0.04, 0.03, n=8, axis="z")
-    block(p, DARK, (-0.15, -0.704, 0.66), (0.15, -0.688, 0.82), r=0.012)                    # coin door
-    for x in (-0.06, 0.06):
-        p.box(GLOW_RED, (x, -0.706, 0.775), (0.028, 0.005, 0.045))
-    _coin(p, 0.0, -0.704, 0.72)
-    disc(p, CHROME, (0.26, -0.73, 0.84), 0.01, 0.09, n=6)                                   # plunger
-    disc(p, BLACK, (0.26, -0.784, 0.84), 0.027, 0.03, n=8)
-    disc(p, RED, (-0.22, -0.697, 0.84), 0.022, 0.018, n=8)                                  # start button
-    for x in (-0.356, 0.356):
-        disc(p, "paint_white", (x, -0.56, 0.84), 0.02, 0.016, n=8, axis="x")
-    return p
-
-
 # ===== Lab and server =============================================================================================
 def lab_bench():
     p = prop("GH_LabBench_01")
@@ -405,6 +244,8 @@ def _paper_tray(p, role, z0, z1, depth, limit, width, y_front, slot_h):
         for x in (-hw + 0.03, hw - 0.03):
             p.box(OFFICE, (x, mid, z0 + 0.035), (0.01, depth - 0.02, 0.045))
         p.box(OFFICE, (0, y_front + depth - 0.015, z0 + 0.035), (width - 0.07, 0.01, 0.045))
+    for x in (-hw + 0.045, hw - 0.045):                                                 # runners under the tray
+        p.box(CHROME, (x, mid, z0 + 0.003), (0.012, depth - 0.02, 0.0065))
     p.slot(role, (0, mid, z0 + 0.018), (width - 0.08, depth - 0.05, slot_h), part=role)
 
 
@@ -423,8 +264,11 @@ def copier():
     p.box(OFFICE, (0, -0.353, 0.75), (0.62, 0.008, 0.028))
     frame(p, OFFICE, rrect(-0.3, 0.3, -0.25, 0.27, 0.012), rrect(-0.28, 0.28, -0.23, 0.25, 0.008), "z", 0.924, 0.915, bev=0.003)
     p.box("glass", (0, 0.01, 0.9215), (0.57, 0.49, 0.004))
-    with p.part("Lid", pivot=(0, 0.35, 0.92), axis="x", limit=-80):
-        block(p, WHITE, (-0.325, -0.255, 0.927), (0.325, 0.35, 0.975), r=0.02, bev=0.012, axis="z")
+    p.box(DARK, (0, 0.326, 0.922), (0.6, 0.04, 0.004))                                     # the hinge rail
+    knuckles(p, DARK, "x", (0, 0.326, 0.95), (-0.318, 0.318), 0.024, (0, 0, -1), 0.032, length=0.0065)
+    with p.part("Lid", pivot=(0, 0.326, 0.95), axis="x", limit=-80):
+        barrel(p, WHITE, "x", (0, 0.326, 0.95), -0.318, 0.318, 0.024)
+        block(p, WHITE, (-0.318, -0.255, 0.926), (0.318, 0.326, 0.974), r=0.008, bev=0.01, axis="z")
         p.box(TRIM, (0, 0.04, 0.978), (0.5, 0.45, 0.008))
     panel = [(-0.372, 0.86), (-0.372, 0.875), (-0.3, 0.945), (-0.262, 0.945), (-0.262, 0.91), (-0.35, 0.83)]
     skin(p, [ring("x", x, panel) for x in (-0.02, 0.31)], OFFICE)
@@ -447,11 +291,13 @@ def printer_desktop():
     p.box(SCREEN, (0.12, -0.192, 0.155), (0.11, 0.008, 0.055))
     p.box(CYAN, (0.12, -0.196, 0.155), (0.085, 0.004, 0.032))
     p.box("glow_green", (0.155, -0.192, 0.105), (0.016, 0.008, 0.016))
-    with p.part("Cover", pivot=(0, 0.19, 0.22), axis="x", limit=-70):
-        block(p, TRIM, (-0.2, -0.15, 0.222), (0.2, 0.19, 0.252), r=0.025, bev=0.01, axis="z")
+    knuckles(p, DARK, "x", (0, 0.175, 0.237), (-0.2, 0.2), 0.015, (0, 0, -1), 0.02, length=0.009)
+    with p.part("Cover", pivot=(0, 0.175, 0.237), axis="x", limit=-70):
+        barrel(p, TRIM, "x", (0, 0.175, 0.237), -0.2, 0.2, 0.015)
+        block(p, TRIM, (-0.2, -0.15, 0.222), (0.2, 0.175, 0.252), r=0.01, bev=0.008, axis="z")
         p.box(BLACK, (0, 0.03, 0.253), (0.3, 0.22, 0.004))                                  # the output well
         p.box(PAPER, (0, 0.012, 0.267), (0.21, 0.28, 0.004), rot=(5, 0, 0))
-        p.box(TRIM, (0, 0.165, 0.271), (0.22, 0.02, 0.042))
+        p.box(TRIM, (0, 0.158, 0.271), (0.22, 0.02, 0.042))
     return p
 
 
@@ -460,8 +306,10 @@ def water_cooler():
     shell(p, WHITE, TRIM, rrect(-0.16, 0.16, 0.02, 0.95, 0.025), rrect(-0.14, 0.14, 0.045, 0.56, 0.008), -0.17, 0.17, 0.14, bev=0.012)
     block(p, OFFICE, (-0.15, -0.16, 0.0), (0.15, 0.16, 0.03), r=0.02, axis="z")
     block(p, OFFICE, (-0.165, -0.175, 0.945), (0.165, 0.175, 0.975), r=0.035, axis="z")
-    with side_door(p, DOOR, "right", 0.14, -0.18, 0.31, limit=105):
-        block(p, TRIM, (-0.14, -0.19, 0.04), (0.14, -0.171, 0.565), r=0.01, bev=0.004)
+    knuckles(p, CHROME, "z", (0.1465, -0.1805, 0), (0.052, 0.553), 0.0095, (0, 1, 0), 0.0105)
+    with side_door(p, DOOR, "right", 0.1465, -0.1805, 0.31, limit=105):
+        barrel(p, TRIM, "z", (0.1465, -0.1805, 0), 0.052, 0.553, 0.0095)
+        block(p, TRIM, (-0.14, -0.19, 0.052), (0.1465, -0.171, 0.553), r=0.004, bev=0.003)
         p.box(CHROME, (-0.105, -0.199, 0.45), (0.018, 0.02, 0.11))
     block(p, OFFICE, (-0.15, -0.182, 0.58), (0.15, -0.166, 0.925), r=0.02, bev=0.004)        # tap panel
     for x, colour, light in ((-0.06, RED, GLOW_RED), (0.06, BLUE, CYAN)):
@@ -472,9 +320,9 @@ def water_cooler():
     p.box(BLACK, (0, -0.222, 0.68), (0.19, 0.062, 0.006))
     jug = ((0.975, 0.05), (1.01, 0.05), (1.07, 0.13), (1.12, 0.15), (1.25, 0.147), (1.26, 0.15), (1.42, 0.15), (1.47, 0.125), (1.49, 0.07))
     skin(p, [ring("z", z, oval(0, 0, r, r, n=14)) for z, r in jug], "clear_glass")
-    water = ((0.99, 0.038), (1.015, 0.04), (1.075, 0.118), (1.12, 0.136), (1.3, 0.136))
+    water = ((0.99, 0.038), (1.015, 0.04), (1.075, 0.118), (1.12, 0.136), (1.24, 0.136))
     skin(p, [ring("z", z, oval(0, 0, r, r, n=14)) for z, r in water], "clear_water")
-    skin(p, [ring("z", z, oval(0, 0, 0.153, 0.153, n=14)) for z in (1.27, 1.4)], "label_white")
+    skin(p, [ring("z", z, oval(0, 0, 0.153, 0.153, n=14)) for z in (1.32, 1.41)], "label_white")
     p.slot("Inside", (0, 0, 0.046), (0.26, 0.28, 0.5))
     p.slot("Cup", (0, -0.222, 0.684), (0.08, 0.06, 0.1))
     return p
@@ -483,7 +331,7 @@ def water_cooler():
 def shredder():
     p = prop("GO_Shredder_01")
     shell(p, BLACK, OFFICE, rrect(-0.19, 0.19, 0.0, 0.5, 0.018), rrect(-0.172, 0.172, 0.018, 0.482, 0.008), -0.13, 0.13, 0.112)
-    with p.part("Bin", pivot=(0, -0.13, 0.25), kind="slide", axis="y", limit=-0.2):
+    with p.part("Bin", pivot=(0, -0.13, 0.25), kind="slide", axis="y", limit=-0.17):
         frame(p, BLACK, rrect(-0.168, 0.168, 0.022, 0.478, 0.012), rrect(-0.055, 0.055, 0.1, 0.4, 0.035), "y", -0.145, -0.128, bev=0.005)
         pane(p, "y", -0.137, rrect(-0.059, 0.059, 0.096, 0.404, 0.035))
         p.box(TRIM, (0, -0.152, 0.44), (0.12, 0.018, 0.022))
@@ -493,6 +341,8 @@ def shredder():
         p.box(OFFICE, (0, 0.098, 0.22), (0.296, 0.012, 0.36))
         for x, y, z, turn in ((-0.07, -0.05, 0.05, 20), (0.05, 0.02, 0.055, -35), (0.01, -0.02, 0.07, 70), (-0.03, 0.05, 0.05, -10)):
             p.box(PAPER, (x, y, z), (0.14, 0.018, 0.012), rot=(0, 0, turn))
+    for x in (-0.12, 0.12):                                                             # the bin's runners
+        p.box(CHROME, (x, -0.012, 0.0225), (0.014, 0.232, 0.0085))
     block(p, OFFICE, (-0.2, -0.15, 0.5), (0.2, 0.15, 0.6), r=0.035, bev=0.016, axis="z")
     p.box(BLACK, (0, 0.0, 0.602), (0.3, 0.022, 0.006))
     p.box(PAPER, (0, 0.0, 0.655), (0.21, 0.004, 0.11))
