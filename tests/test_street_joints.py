@@ -14,7 +14,7 @@ from tests.test_outdoor_doors import THROUGH, meet, pierces, posed, prepared, sh
 from tools import paints
 
 TOUCH = 0.001                       # m: pieces nearer than this are joined, and so is what is this near the floor
-STEPS = (0.25, 0.5, 0.75, 1.0)
+STEPS = (0.025, 0.05, 0.1, 0.15, 0.2, 0.25, 0.5, 0.75, 1.0)
 KNUCKLE = 0.02                      # m: round its hinge line a part turns inside the knuckles, and a cardboard flap bends
 NAMES = [name for name, _ in paints.palette_entries()]
 # Each sign: the height of its middle, and a point beside and above it with the colour there, which is another one where that point lands

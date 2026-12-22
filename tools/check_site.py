@@ -175,6 +175,16 @@ def check_values(a, err):
         err("interactive does not match parts")
 
 
+def _check_cover(role, under, roles, err):
+    """The parts that lie over one are others of the model, and nothing lies over those: a chain or a ring of them would wait on each other
+    for ever in the viewer."""
+    for over in under:
+        if over == role or over not in roles:
+            err(f"part {role}: under names a part that is not there")
+        elif roles[over].get("under"):
+            err(f"part {role}: lies under {over}, which lies under another part itself")
+
+
 def _check_part(role, p, roles, err):
     """One moving part: a kind, a unit axis, a pivot, a limit and a rest, and only other parts of the model over it."""
     if p.get("kind") not in ("hinge", "slide", "spin"):
@@ -187,8 +197,7 @@ def _check_part(role, p, roles, err):
         err(f"part {role}: limit is zero or missing")
     if "rest" not in p:
         err(f"part {role}: rest missing")
-    if any(over == role or over not in roles for over in p.get("under", [])):
-        err(f"part {role}: under names a part that is not there")
+    _check_cover(role, p.get("under", []), roles, err)
 
 
 def check_parts(a, err):

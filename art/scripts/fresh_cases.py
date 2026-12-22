@@ -67,14 +67,15 @@ def _caps(p, z0, z1):
 
 @piece("Footlocker")
 def footlocker():
-    """A footlocker: hollow case and lid with metal edging and corner caps, a hasp, two draw latches, strap handles, hinges at the back."""
+    """A footlocker: hollow case and lid with metal edging and corner caps, a hasp over a lock, two draw latches, strap handles, hinges at the back."""
     p = Prop("GC_Footlocker_01")
     _open_top(p, ARMY, 0.4, 0.2, 0.006, 0.26, 0.012, 0.022)
     _band(p, 0.003, 0.022)
     _band(p, 0.244, 0.2595)
     _corners(p, 0.02, 0.245)
     _caps(p, 0.0, 0.044)
-    block(p, IRON, (-0.012, -0.214, 0.214), (0.012, -0.198, 0.232))
+    keyhole = [(-0.002, 0.202), (0.002, 0.202), (0.002, 0.209), (0.004, 0.212), (0.0, 0.216), (-0.004, 0.212), (-0.002, 0.209)]
+    inlay.slab(p, IRON, inlay.rect(-0.03, 0.194, 0.03, 0.256), inlay.plane((0, -0.208, 0), (1, 0, 0), (0, 0, 1)), 0.01, [("black", keyhole)])
     for x in (-0.24, 0.24):
         block(p, IRON, (x - 0.03, -0.21, 0.19), (x + 0.03, -0.198, 0.232))
         block(p, IRON, (x - 0.012, -0.218, 0.214), (x + 0.012, -0.206, 0.259))
@@ -91,7 +92,8 @@ def footlocker():
         _band(p, 0.321, 0.337)
         _corners(p, 0.276, 0.322)
         _caps(p, 0.296, 0.34)
-        frame(p, IRON, inlay.rect(-0.032, 0.206, 0.032, 0.284), inlay.rect(-0.015, 0.212, 0.015, 0.234), -0.212, -0.203, plane="y")
+        block(p, IRON, (-0.02, -0.213, 0.262), (0.02, -0.199, 0.286))                               # the hasp, hung in front of the lock case
+        block(p, IRON, (-0.02, -0.213, 0.222), (0.02, -0.2086, 0.264))
         for x in (-0.24, 0.24):
             block(p, IRON, (x - 0.018, -0.214, 0.261), (x + 0.018, -0.2, 0.29))
         for x in (-0.25, 0.25):
@@ -228,7 +230,8 @@ def recycling_bin():
                                  (x + 0.014, 0.125, 0.125, 0.23, 0.125), (x + 0.028, 0.11, 0.11, 0.23, 0.125)], n=14)
         lib.tube(p, IRON, "x", [(x - 0.033, 0.05, 0.05, 0.23, 0.125), (x + 0.033, 0.05, 0.05, 0.23, 0.125)], n=10)
     for x in (-0.255, 0.255):
-        block(p, CART, (x - 0.022, 0.29, 0.945), (x + 0.022, 0.35, 0.985), cut=0.008)
+        block(p, CART, (x - 0.022, 0.29, 0.945), (x + 0.022, 0.35, 0.974), cut=0.008)              # under the lid's edge
+        block(p, CART, (x - 0.022, 0.3185, 0.965), (x + 0.022, 0.35, 0.985), cut=0.005)            # up to the rod, behind it
     lib.tube(p, IRON, "x", [(-0.275, 0.015, 0.015, 0.34, 0.99), (0.275, 0.015, 0.015, 0.34, 0.99)], n=8)
     with p.part("Lid", pivot=(0, 0.34, 0.99), kind=HINGE, axis="x", limit=-214):
         prism(p, CART_LID, chamfered(0, -0.016, 0.315, 0.332, 0.05), 0.975, 1.012, bevel=0.008)
