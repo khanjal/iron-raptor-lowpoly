@@ -67,7 +67,7 @@ def stance_speed(model, clip):
 # the finger joints of one hand, and how far (degrees, summed over a finger's two upper joints, the mean of four fingers) each clip closes them
 FINGERS = ("index", "middle", "ring", "pinky")
 CLOSED = {"Idle": (25, 75), "Look": (25, 75), "Walk": (25, 75), "WalkFast": (25, 75), "Crouch": (25, 75), "CrouchWalk": (25, 75),
-          "Jog": (25, 110), "PlayerWalk": (25, 110), "Run": (25, 110), "Sprint": (25, 110), "Carry": (85, 130), "CarryWalk": (85, 130)}
+          "Jog": (25, 110), "PlayerWalk": (25, 110), "Run": (25, 110), "Sprint": (25, 110), "Carry": (85, 130), "CarryWalk": (85, 130), "CrouchCarry": (85, 130)}
 
 
 def curl(model, clip, side):
@@ -127,6 +127,85 @@ class PeopleHands(unittest.TestCase):
                     self.assertLess(near, .06 * scale, "the slot is away from the hand")
 
 
+RUNS = ("Jog", "PlayerWalk", "Run", "Sprint")
+
+
+def of_hands(model):
+    return [i for i, bone in enumerate(model.lead) if bone.startswith(("hand", "index", "middle", "ring", "pinky", "thumb"))]
+
+
+def nearest_hand_to_head(model, clip, key):
+    """Metres from the nearest corner of a hand to the nearest corner of the head."""
+    matrices = model.pose(clip, key)
+    head = [model.moved(matrices, i) for i, bone in enumerate(model.lead) if bone == "Head" or bone.startswith("Eye")]
+    return min(math.dist(a, b) for a in (model.moved(matrices, i) for i in of_hands(model)) for b in head)
+
+
+def hand_over_shoulder(model, clip, key):
+    """Metres the highest corner of a hand stands over its shoulder joint."""
+    matrices = model.pose(clip, key)
+    names = model.model.names
+    over = []
+    for side in "lr":
+        shoulder = glbrig.apply(matrices[names.index(f"upperarm_{side}")], model.at(f"upperarm_{side}"))[1]
+        over += [model.moved(matrices, i)[1] - shoulder for i in of_hands(model) if model.lead[i].endswith(f"_{side}")]
+    return max(over)
+
+
+class PeopleArms(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.people = [(asset, Skinned(ROOT / "site" / asset["glb"])) for asset in PEOPLE]
+
+    def test_no_hand_comes_near_the_head(self):
+        for asset, model in self.people:
+            for clip in model.model.clips:
+                with self.subTest(asset["id"], clip=clip):
+                    keys = model.model.keys(clip)
+                    nearest = min(nearest_hand_to_head(model, clip, k) for k in range(0, keys, max(1, keys // 16)))
+                    self.assertGreater(nearest, .05, "a hand at the face")
+
+    def test_a_running_hand_stays_below_the_shoulder(self):
+        for asset, model in self.people:
+            for clip in RUNS:
+                with self.subTest(asset["id"], clip=clip):
+                    keys = model.model.keys(clip)
+                    self.assertLessEqual(max(hand_over_shoulder(model, clip, k) for k in range(0, keys, 2)), 0.0)
+
+    def test_hands_that_carry_stay_below_the_chin(self):
+        for asset, model in self.people:
+            chin = [i for i, bone in enumerate(model.lead) if bone == "Head"]
+            for clip in ("Carry", "CarryWalk", "CrouchCarry"):
+                with self.subTest(asset["id"], clip=clip):
+                    for key in range(0, model.model.keys(clip), 8):
+                        matrices = model.pose(clip, key)
+                        self.assertLess(max(model.moved(matrices, i)[1] for i in of_hands(model)), min(model.moved(matrices, i)[1] for i in chin))
+
+    def test_a_crouched_walk_lifts_the_swinging_foot_clear(self):
+        for asset, model in self.people:
+            with self.subTest(asset["id"]):
+                states = soles(model, "CrouchWalk")
+                for side in "lr":
+                    high = max(min(p[1] for p in s[side]) for s in states) / scale_of(model)
+                    self.assertTrue(.03 <= high <= .06, f"the {side} sole passes {100 * high:.1f} cm over the floor")
+
+    def test_a_hand_raised_to_the_face_is_caught(self):
+        _asset, model = self.people[0]
+        names = model.model.names
+        matrices = model.pose("Idle", 0)
+        hand = glbrig.apply(matrices[names.index("hand_l")], model.at("hand_l"))
+        head = glbrig.apply(matrices[names.index("Head")], model.at("Head"))
+        lift = [h - a for h, a in zip(head, hand)]
+        raised = [list(map(list, m)) for m in matrices]
+        for i, name in enumerate(names):
+            if model.under("hand_l", name):
+                for axis in range(3):
+                    raised[i][axis][3] += lift[axis]
+        posed = [model.moved(raised, i) for i in of_hands(model)]
+        face = [model.moved(raised, i) for i, bone in enumerate(model.lead) if bone == "Head"]
+        self.assertLess(min(math.dist(a, b) for a in posed for b in face), .05)
+
+
 class PeopleMoves(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -139,12 +218,12 @@ class PeopleMoves(unittest.TestCase):
                 self.assertTrue(set(GAITS) <= set(asset["clips"]))
 
     def test_the_planted_foot_goes_back_at_the_speed_stated(self):
-        stated = json.loads((ROOT / "art" / "data" / "gaits.json").read_text(encoding="utf-8"))
+        stated = json.loads((ROOT / "art" / "data" / "gaits.json").read_text(encoding="utf-8"))["_people"]
         self.assertEqual(set(GAITS), set(stated))
         for asset, model in self.people:
             for clip in GAITS:
                 with self.subTest(asset["id"], clip=clip):
-                    self.assertEqual(asset["gaits"][clip], stated[clip])
+                    self.assertAlmostEqual(asset["gaits"][clip]["speed"], stated[clip] * scale_of(model), delta=.01)
                     self.assertAlmostEqual(stance_speed(model, clip) / stated[clip], 1.0, delta=.03)
 
     def test_planted_feet_keep_pace_and_stay_above_the_floor(self):
@@ -155,7 +234,7 @@ class PeopleMoves(unittest.TestCase):
                     states = soles(model, clip)
                     lowest = min(p[1] for s in states for foot in s.values() for p in foot)
                     self.assertGreaterEqual(lowest, -.005, "a foot goes through the floor")
-                    self.assertLess(slide(states, asset["gaits"][clip] * scale / RATE), .01, "a planted foot slides")
+                    self.assertLess(slide(states, asset["gaits"][clip]["speed"] / RATE), .01, "a planted foot slides")
                     for side in "lr":
                         self.assertTrue(any(min(p[1] for p in s[side]) < DOWN for s in states), f"the {side} foot never lands")
 

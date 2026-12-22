@@ -23,7 +23,7 @@ from mathutils.bvhtree import BVHTree
 ROOT = Path(__file__).resolve().parents[2]
 SKIN_TONES = {"Pale": "skin_pale", "Fair": "skin", "Tan": "skin_tan", "Brown": "skin_dark", "Deep": "skin_deep"}
 DARK_SKIN = (SKIN_TONES["Brown"], SKIN_TONES["Deep"])      # lips are lighter on these, so the mouth still reads
-CLIPS = ("Idle", "Walk", "WalkFast", "Jog", "PlayerWalk", "Run", "Sprint", "Sit", "Crouch", "CrouchWalk", "Carry", "CarryWalk", "CarryOne")
+CLIPS = ("Idle", "Walk", "WalkFast", "Jog", "PlayerWalk", "Run", "Sprint", "Sit", "Crouch", "CrouchWalk", "CrouchCarry", "Carry", "CarryWalk", "CarryOne")
 
 from kit_cast import OUTFITS, RECIPES, WEAR, outfit_recipes
 
@@ -140,6 +140,8 @@ def add_mesh(recipe, name, coll, rig, **options):
     figure.s.grow_head(grow)
     humanoid_rig.add_eyes(rig, fresh_people.grown_eyes(figure.eyes, grow))
     humanoid_rig.add_hand_slots(rig)
+    if getattr(figure, "skirted", False):
+        rig["skirted"] = True
     mesh = figure.s.make(name, coll, figure.hidden)
     quadruped_rig.bind(mesh, rig)
     tall = figure.s.verts

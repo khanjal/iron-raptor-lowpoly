@@ -207,6 +207,7 @@ def short_skirt(colour="denim", belt="leather_brown"):
 
 def tube(f, rows, paints, border):
     """A skirt's two walls and the strips that close them at the waist and hem."""
+    f.skirted = rows[-1][0] < .6                      # a long one: its wearer crouches less deeply (gp_clips.squat)
     outer = [parted(f.torso_ring(*row)) for row in rows]
     walls = [.022] + [.012] * (len(rows) - 1)         # deeper at the waist, so the top edge reaches into whatever is worn inside it
     inner = [parted(f.torso_ring(z, a - d, b + d, c - d)) for (z, a, b, c), d in zip(rows, walls)]

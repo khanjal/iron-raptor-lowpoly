@@ -18,6 +18,7 @@ the viewer uses is converted here, once:
 
 import json
 import re
+import struct
 import sys
 from pathlib import Path
 

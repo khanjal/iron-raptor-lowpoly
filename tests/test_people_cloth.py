@@ -130,11 +130,6 @@ def faults(model, swatch):
     return found
 
 
-# Known and left: folded right up in a deep crouch, the long robe's knees and calves still cut it; skin weights fixed for every clip cannot give both a
-# clean run and a clean squat. The most edges allowed, so that it cannot get worse unseen.
-LEFT = {"GP_Nordic_01": {"Crouch": 35, "CrouchWalk": 55}}
-
-
 def pierced(model, cloth, edges, matrices):
     """How many edges of the legs cross the cloth. A leg that leaves a skirt below its hem goes out by the opening and crosses nothing, so any
     crossing is a leg through the cloth, however the cloth has folded."""
@@ -172,8 +167,7 @@ class PeopleSkirts(unittest.TestCase):
             with self.subTest(person):
                 model = Skinned(ROOT / "site" / "models" / f"{person}.glb")
                 cloth, legs = garment(model, LONG[f"{person}#0"])
-                found, left = piercings(model, cloth, leg_edges(model, cloth, legs)), LEFT.get(person, {})
-                self.assertEqual({clip: most for clip, most in found.items() if most > left.get(clip, 0)}, {})
+                self.assertEqual(piercings(model, cloth, leg_edges(model, cloth, legs)), {})
 
     def test_a_skirt_that_does_not_follow_the_legs_is_caught(self):
         model = Skinned(ROOT / "site" / "models" / f"{SKIRTED[-1]}.glb")
