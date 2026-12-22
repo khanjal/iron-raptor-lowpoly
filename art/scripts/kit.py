@@ -80,9 +80,14 @@ def wall_door(sk):
 def wall_window(sk):
     """A window wall: the same 3 m joining faces and opening, with a lintel course and a sloped sill standing inside the frame's depth."""
     p = Prop("GK_Wall_Window")
-    _wall(p, sk, [(1.0, 1.0, 0.9, 1.2)])
+    wall_run(p, sk["wall"], (-W / 2, 0), (W / 2, 0), 0, H, [(1.0, 1.0, 0.9, 1.2)], thick=sk["thick"], trim=sk["trim"], fill=False, frame=False)
     face = sk["thick"] / 2
     edge = face + 0.045
+    deep = sk["thick"] + 0.04
+    for x in (-0.523, 0.523):                                              # jambs lap 4 mm into the opening, so no face shares a reveal's plane
+        p.box(sk["trim"], (x, 0, 1.5), (0.054, deep, 1.2))
+    p.box(sk["trim"], (0, 0, 0.874), (1.1, sk["thick"] + 0.1, 0.06))
+    p.box(sk["trim"], (0, 0, 1.5), (0.04, 0.06, 1.2))
     for y in (-1, 1):
         p.box(sk["trim"], (0, y * (face + 0.012), 2.17), (1.3, 0.03, 0.13))
         for x in (-0.66, 0.66):
@@ -246,6 +251,7 @@ def door_exterior():
     p.box(wood, (0.55, 0, 0.55), (0.56, 0.04, 0.72))
     p.box(trim, (0.55, -0.028, 0.55), (0.44, 0.024, 0.56))
     p.poly("clear_glass", [(0.28, -0.01, 1.08), (0.82, -0.01, 1.08), (0.82, -0.01, 1.87), (0.28, -0.01, 1.87)], facing=(0, -1, 0))
+    p.poly("clear_glass", [(0.28, -0.006, 1.08), (0.82, -0.006, 1.08), (0.82, -0.006, 1.87), (0.28, -0.006, 1.87)], facing=(0, 1, 0))
     p.box(trim, (0.55, -0.022, 1.475), (0.04, 0.016, 0.81))
     p.box(trim, (0.55, -0.021, 1.475), (0.54, 0.012, 0.04))
     for z, h in ((1.065, 0.05), (1.885, 0.05)):

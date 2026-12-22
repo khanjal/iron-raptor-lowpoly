@@ -573,49 +573,49 @@
   "metal_dark": "Tines and socket"
  },
  "GT_Crate_01": {
-  "wood_light": "Planks",
+  "$main": "Planks",
   "wood_dark": "Frame and battens"
  },
  "GT_MilkCan_01": {
-  "metal_galv": "Churn",
+  "$main": "Churn",
   "metal_dark": "Lid and handles"
  },
  "GT_HayBale_Square_01": {
-  "hay": "Straw",
+  "$main": "Straw",
   "wood_dark": "Twine"
  },
  "GT_Jerrycan_01": {
   "$main": "Can"
  },
  "GT_FeedSack_01": {
-  "cream": "Sack",
+  "$main": "Sack",
   "cloth_red": "Label",
   "wood_dark": "Tie"
  },
  "GT_Stool_01": {
-  "wood_dark": "Legs",
+  "$main": "Legs",
   "wood_light": "Seat"
  },
  "GT_FirewoodStack_01": {
-  "wood_dark": "Dark logs",
+  "$main": "Dark logs",
   "wood_light": "Pale logs",
   "wood_grey": "Posts and rails"
  },
  "GT_FirewoodStack_Triangle_01": {
-  "wood_dark": "Dark logs",
+  "$main": "Dark logs",
   "wood_light": "Pale logs",
   "wood_grey": "Posts and rails"
  },
  "GT_FirewoodStack_Small_01": {
-  "wood_light": "Pale logs",
+  "$main": "Pale logs",
   "wood_dark": "Dark logs"
  },
  "GT_FirewoodPile_Loose_01": {
-  "wood_light": "Pale logs",
+  "$main": "Pale logs",
   "wood_dark": "Dark logs"
  },
  "GT_ChoppingBlock_01": {
-  "bark": "Stump",
+  "$main": "Stump",
   "wood_grey": "Split logs",
   "wood_light": "Cut top",
   "wood_dark": "Axe handle"
@@ -624,7 +624,7 @@
   "$main": "Boards and posts"
  },
  "GI_Gate_01": {
-  "wood_light": "Gate",
+  "$main": "Gate",
   "wood_grey": "Gate post",
   "metal_dark": "Hinges and latch"
  },
@@ -659,13 +659,13 @@
   "metal_galv": "Mast"
  },
  "FM_Generator_01": {
-  "metal_dark": "Frame and engine",
+  "$main": "Frame and engine",
   "metal_galv": "Engine fins and panel",
   "paint_yellow": "Fuel tank",
   "black": "Caps and pull start"
  },
  "FM_WaterTrough_01": {
-  "wood_grey": "Trough",
+  "$main": "Trough",
   "wood_dark": "Straps"
  },
  "GI_BreadBox_01": {
@@ -795,203 +795,189 @@
   "pink": "Legs"
  },
  "FM_Barn_01": {
-  "barn_red": "Walls",
+  "$main": "Doors and stalls",
   "metal_galv": "Roof",
+  "barn_red": "Walls",
   "concrete": "Foundation",
-  "paint_white": "Trim",
-  "wood_dark": "Doors and stalls",
-  "$first": "barn_red"
+  "paint_white": "Trim"
  },
  "FM_Barn_Damaged_01": {
-  "fabric_red": "Walls",
+  "$main": "Doors and stalls",
   "metal_galv": "Roof",
-  "concrete": "Foundation",
-  "fabric_brown": "Doors and stalls",
-  "$first": "fabric_red"
+  "fabric_red": "Walls",
+  "concrete": "Foundation"
  },
  "FM_ChickenCoop_01": {
-  "barn_red": "Walls",
+  "$main": "Walls",
   "metal_galv": "Roof",
   "wood_grey": "Floor and run frame",
   "hay": "Straw",
   "wood_dark": "Nest box and roosts"
  },
  "FM_Farmhouse_01": {
-  "paint_white": "Walls",
+  "$main": "Foundation and floors",
   "metal_dark": "Roof",
-  "concrete": "Foundation and floors",
-  "$first": "paint_white"
+  "paint_white": "Walls"
  },
  "FM_Farmhouse_Damaged_01": {
+  "$main": "Foundation and floors",
   "stucco": "Walls",
-  "metal_dark": "Roof",
-  "concrete": "Foundation and floors",
-  "$first": "stucco"
+  "metal_dark": "Roof"
  },
  "FM_Outhouse_01": {
-  "wood_grey": "Walls",
+  "$main": "Walls",
   "rust": "Roof",
   "dead_wood": "Trim",
   "wood_dark": "Door",
   "wood_light": "Door braces and seat"
  },
  "FM_Shed_01": {
+  "$main": "Roof",
   "wood_grey": "Walls",
-  "rust": "Roof",
   "concrete": "Foundation",
-  "dead_wood": "Trim",
-  "$first": "wood_grey"
+  "dead_wood": "Trim"
  },
  "FM_Shed_Damaged_01": {
-  "wood_grey": "Walls",
+  "$main": "Walls",
   "rust": "Roof",
   "concrete": "Foundation",
-  "dead_wood": "Trim",
-  "$first": "wood_grey"
+  "dead_wood": "Trim"
  },
  "FM_Silo_01": {
-  "metal_galv": "Tank",
+  "$main": "Tank",
   "shingle": "Dome",
-  "metal_dark": "Bands and ladder"
+  "metal_dark": "Bands and ladder",
+  "concrete": "Floor"
  },
  "FM_Well_01": {
-  "rock": "Stonework",
+  "$main": "Stonework",
   "roof_red": "Roof",
   "wood_dark": "Posts and windlass",
   "navy": "Water",
   "rust_dark": "Roof ribs"
  },
  "FM_Windmill_01": {
-  "paint_white": "Tower",
+  "$main": "Gearbox and braces",
   "porcelain": "Wheel and crossbars",
-  "metal_dark": "Gearbox and braces",
+  "paint_white": "Tower",
   "concrete": "Footings",
-  "glass": "Water",
-  "$first": "paint_white"
+  "glass": "Water"
  },
  "FM_Workshop_01": {
+  "$main": "Foundation and floor",
   "metal_galv": "Walls",
   "shingle": "Roof",
-  "concrete": "Foundation and floor",
-  "$first": "metal_galv"
+  "metal_dark": "Hinges and handle"
  },
  "FM_Workshop_Damaged_01": {
+  "$main": "Foundation and floor",
   "metal_galv": "Walls",
   "shingle": "Roof",
-  "concrete": "Foundation and floor",
   "rust": "Rust stains",
-  "$first": "metal_galv"
+  "metal_dark": "Hinges and handle"
  },
  "GK_Door_Exterior_01": {
-  "wood_dark": "Door",
+  "$main": "Door",
   "wood_light": "Panels"
  },
  "GK_Wall_Window_Brick_01": {
-  "brick": "Wall",
+  "$main": "Wall",
   "paint_white": "Window trim"
  },
  "GB_Diner_01": {
+  "$main": "Foundation and floor",
   "stucco": "Walls",
   "roof_red": "Roof",
-  "concrete": "Foundation and floor",
   "metal_galv": "Stainless trim",
-  "cloth_red": "Red trim and booths",
-  "$first": "stucco"
+  "cloth_red": "Red trim and booths"
  },
  "GB_Diner_Damaged_01": {
+  "$main": "Foundation and floor",
   "stucco": "Walls",
   "roof_red": "Roof",
-  "concrete": "Foundation and floor",
   "metal_galv": "Stainless trim",
-  "cloth_red": "Red trim and booths",
-  "$first": "stucco"
+  "cloth_red": "Red trim and booths"
  },
  "GB_Garage_01": {
-  "paint_white": "Walls",
+  "$main": "Walls",
   "metal_dark": "Roof",
   "concrete": "Foundation",
   "porcelain": "Trim",
-  "wood_dark": "Doors",
-  "$first": "paint_white"
+  "wood_dark": "Doors"
  },
  "GB_Garage_Damaged_01": {
-  "stucco": "Walls",
+  "$main": "Walls",
   "metal_dark": "Roof",
   "concrete": "Foundation",
   "linen": "Trim",
-  "fabric_brown": "Doors",
-  "$first": "stucco"
+  "fabric_brown": "Doors"
  },
  "GB_TownHouse_01": {
-  "brick": "Walls and chimney",
+  "$main": "Walls and chimney",
   "concrete": "Foundation and floors",
   "shingle": "Roof",
   "paint_white": "Trim"
  },
  "GB_TownHouse_Damaged_01": {
-  "brick": "Walls and chimney",
+  "$main": "Walls and chimney",
   "concrete": "Foundation and floors",
   "shingle": "Roof",
   "stucco": "Trim"
  },
  "GB_Trailer_01": {
+  "$main": "Floor",
   "wallpaper": "Walls",
-  "siding_grey": "Roof",
   "paint_white": "Trim and skirt",
-  "concrete": "Floor",
-  "$first": "wallpaper"
+  "siding_grey": "Roof"
  },
  "GB_Trailer_Damaged_01": {
+  "$main": "Floor and piers",
   "wallpaper": "Walls",
   "siding_grey": "Roof",
-  "stucco": "Trim and skirt",
-  "concrete": "Floor and piers",
-  "$first": "wallpaper"
+  "stucco": "Trim and skirt"
  },
  "GT_Barrel_01": {
-  "wood_dark": "Staves",
+  "$main": "Staves",
   "metal_dark": "Hoops",
   "wood_light": "Head"
  },
  "GT_HayBale_Round_01": {
-  "hay": "Straw",
+  "$main": "Straw",
   "wood_dark": "Rings and net"
  },
  "FM_Scarecrow_01": {
-  "cloth_red": "Shirt",
+  "$main": "Shirt",
   "denim": "Overalls",
   "wood_dark": "Post and hat",
   "cream": "Face",
   "hay": "Straw"
  },
  "FM_DogHouse_01": {
-  "wood_light": "Walls",
+  "$main": "Walls",
   "dark_brown": "Roof",
   "wood_dark": "Trim"
  },
  "GI_Mailbox_01": {
-  "metal_dark": "Box",
-  "wood_dark": "Post",
-  "$first": "metal_dark"
+  "$main": "Post",
+  "metal_dark": "Box"
  },
  "GT_MailboxPost_01": {
-  "metal_dark": "Box",
-  "wood_grey": "Post",
-  "$first": "metal_dark"
+  "$main": "Post",
+  "metal_dark": "Box"
  },
  "GT_Wheelbarrow_01": {
-  "metal_dark": "Tray",
+  "$main": "Tray",
   "wood_light": "Handles",
   "rubber": "Tyre and grips",
   "metal_galv": "Rim and hub"
  },
  "FM_TreeOak_01": {
-  "leaf_dark": "Leaves",
+  "$main": "Leaves",
   "corn_leaf": "Light leaves",
   "bark": "Trunk and limbs"
  },
  "FM_TreePine_01": {
-  "pine": "Needles",
+  "$main": "Needles",
   "plant_green": "Needle tips",
   "bark": "Trunk"
  }

@@ -2,6 +2,7 @@
 
 import math
 
+import doors
 import props_lib
 import common
 import wrecks
@@ -25,21 +26,21 @@ def farmhouse():
     p = Prop("FM_Farmhouse")
     plan, up = Plan(24.0, 18.0, 0.0), Plan(24.0, 18.0, 2.7)
     slab(p, 24.6, 18.6, -0.4, 0.1)
-    low = {"front": [(2.5, 1.2, 0, 2.2)] + [win(o) for o in (6.0, 9.5, 13.0, 17.0, 20.5)],
+    low = {"front": [(2.5, 1.2, 0, 2.35)] + [win(o) for o in (6.0, 9.5, 13.0, 17.0, 20.5)],
            "back": [(3.0, 1.2, 0, 2.2)] + [win(o) for o in (7.0, 11.0, 15.0, 19.0)],
            "left": [win(4.0), win(9.0), win(13.5)], "right": [(5.0, 1.2, 0, 2.2), win(10.0), win(14.0)]}
     high = {"front": [win(o) for o in (4.0, 8.5, 13.0, 17.5, 21.0)], "back": [win(o) for o in (4.0, 9.0, 14.0, 19.0)],
             "left": [win(5.0), win(11.0)], "right": [win(5.0), win(11.0)]}
     for level, sides in ((plan, low), (up, high)):
         walls(p, level, 2.7, sides)
-        dress(p, level, sides)
-    floors(p, plan, (0.15, 2.76, 5.4))
+        dress(p, level, sides, floor=0.25)
+    floors(p, plan, (0.25, 2.76, 5.4))
     corner_boards(p, plan, 5.4)
     gable(p, plan, Roof(5.4, 3.6, 0.7, "x"))
-    porch(p, -12.45, 0.5, -9.12, 2.9, (-12.0, -9.0, -6.0, -3.0, 0.0), 2.95)
-    for a, b in ((-12.0, -10.6), (-8.4, 0.0)):
+    porch(p, -12.45, 0.5, -9.12, 2.9, (-12.0, -10.1, -7.6, -5.0, -2.4, 0.0), 2.95)
+    for a, b in ((-12.0, -10.1), (-7.6, 0.0)):
         rail(p, (a, -11.84), (b, -11.84))
-    steps(p, -9.5, -12.0, 1.9, 4, 0.0625)
+    steps(p, -8.9, -12.0, 1.9, 4, 0.0625)
     chimney(p, 8.5, 2.0, 5.2, 9.7)
     return p
 
@@ -91,17 +92,30 @@ def braced_leaf(p, x0, x1, z0, z1, y):
         rod(p, PAINT_WHITE, (x0 + 0.24, y - 0.02, base + half), (x1 - 0.24, y - 0.02, base), 0.18, 0.05)
 
 
-def fallen_leaf(p, x0, x1, z0, z1, y):
-    """A sliding door off its track at one end: hanging from the outer corner, its foot dragging across the doorway."""
-    w, h, a = x1 - x0, z1 - z0, math.radians(14)
-    base = z0 + w * math.sin(a)
+def fallen_leaf(p, x0, x1):
+    """A sliding door off its track: it stands on the ground beside the doorway, leaning on the wall."""
+    section = ((-16.5, 0.0), (-16.36, 0.0), (-15.2, 4.62), (-15.125, 4.52))
+    hull(p, SLOT_DOOR, [(x, y, z) for x in (x0, x1) for y, z in section])
+    for a, b in ((x0 + 0.15, x1 - 0.15), (x1 - 0.15, x0 + 0.15)):
+        rod(p, PAINT_WHITE, (a, -16.45, 0.35), (b, -15.4, 4.2), 0.2, 0.06)
 
-    def at(u, z, out):
-        return (x0 + u * math.cos(a) - z * math.sin(a) + 0.9, y - out, base - u * math.sin(a) + z * math.cos(a) * 0.93)
 
-    hull(p, SLOT_DOOR, [at(u, z, out) for u in (0, w) for z in (0, h) for out in (-0.02, 0.12)])
-    for u0, z0_, u1, z1_ in ((0.15, 0.2, w - 0.15, h - 0.2), (0.15, h - 0.2, w - 0.15, 0.2), (0.1, 0.15, w - 0.1, 0.15), (0.1, h - 0.15, w - 0.1, h - 0.15)):
-        rod(p, PAINT_WHITE, at(u0, z0_, 0.14), at(u1, z1_, 0.14), 0.2, 0.05)
+def hung_leaf(p, x0, x1):
+    """A big sliding door with its two hangers: a wheel on top of the track, a strap down its face and a shoe on the leaf."""
+    braced_leaf(p, x0, x1, 0.104, 5.0, -15.33)
+    for x in (x0 + 0.5, x1 - 0.5):
+        p.box(METAL_DARK, (x, -15.388, 4.9), (0.14, 0.11, 0.1))
+        p.box(METAL_DARK, (x, -15.439, 5.075), (0.12, 0.012, 0.44))
+        p.cyl(METAL_DARK, (x, -15.401, 5.261), 0.05, 0.085, n=12, axis="y")
+
+
+def barn_doors(p):
+    """The two sliding leaves on their track; a damaged barn's left one has come off and leans beside the way in."""
+    if wrecks.ACTIVE.get("barn_door"):
+        fallen_leaf(p, -8.6, -4.6)
+    else:
+        doors.slide_door(p, "DoorL", (-2.055, -15.26, 2.5), -4.0, lambda: hung_leaf(p, -4.1, -0.01))
+    doors.slide_door(p, "DoorR", (2.055, -15.26, 2.5), 4.0, lambda: hung_leaf(p, 0.01, 4.1))
 
 
 def barn_shell(p, plan):
@@ -125,10 +139,23 @@ def barn_shell(p, plan):
             p.box(SLOT_WALL, (x, (y0 + y1) / 2, 2.2), (0.25, y1 - y0, 1.2))
         for u in offsets:
             barn_window(p, plan, side, u)
-    p.box(SLOT_DOOR, (0, 0, 5.0), (25.8, 29.8, 0.2))
+    barn_loft(p)
     for x in (-6.0, 6.0):
         for y in (-6.5, 0.0, 6.5):
             p.box(SLOT_DOOR, (x, y, 2.5), (0.3, 0.3, 4.86))
+
+
+def barn_loft(p):
+    """The loft floor with its hatch, and the ladder that comes up through it from beside the aisle."""
+    x0, x1, y0, y1 = 3.9, 5.1, 9.0, 11.6
+    for ax, bx, ay, by in ((-12.9, x0, -14.9, 14.9), (x1, 12.9, -14.9, 14.9), (x0, x1, -14.9, y0), (x0, x1, y1, 14.9)):
+        p.box(SLOT_DOOR, ((ax + bx) / 2, (ay + by) / 2, 5.0), (bx - ax, by - ay, 0.2))
+    foot, head = (9.4, 0.14), (11.52, 5.6)
+    for x in (4.2, 4.8):
+        rod(p, SLOT_TRIM, (x, foot[0], foot[1]), (x, head[0], head[1]), 0.08, 0.14)
+    for k in range(1, 15):
+        f = k / 15.5
+        p.box(SLOT_TRIM, (4.5, foot[0] + (head[0] - foot[0]) * f, foot[1] + (head[1] - foot[1]) * f), (0.62, 0.12, 0.05))
 
 
 def barn_stalls(p):
@@ -150,12 +177,8 @@ def barn_trim(p):
             p.box(SLOT_TRIM, (x, y, 3.0), (0.34, 0.34, 5.8))
     for y0 in (-15.8, 15.56):
         gambrel_sheet(p, SLOT_TRIM, y0, y0 + 0.24, 0.55, drop=0.05, over=0.012)
-    if wrecks.ACTIVE.get("barn_door"):
-        fallen_leaf(p, -4.1, -0.01, 0.08, 5.0, -15.37)
-    else:
-        braced_leaf(p, -4.1, -0.01, 0.08, 5.0, -15.33)
-    braced_leaf(p, 0.01, 4.1, 0.08, 5.0, -15.33)
-    p.box(METAL_DARK, (0, -15.27, 5.11), (16.0, 0.32, 0.2))
+    barn_doors(p)
+    p.box(METAL_DARK, (0, -15.27, 5.11), (16.4, 0.32, 0.2))
     if not wrecks.ACTIVE.get("barn_door"):
         braced_leaf(p, -1.08, 1.08, 5.26, 7.02, -15.19)
     p.box(SLOT_TRIM, (0, -15.17, 7.12), (2.5, 0.14, 0.2))
@@ -208,9 +231,9 @@ def workshop():
     p = Prop("FM_Workshop")
     plan = Plan(12.0, 10.0, 0.0)
     slab(p, 12.4, 10.4, -0.3, 0.1)
-    sides = {"front": [(2.5, 1.2, 0, 2.2)], "back": [(8.0, 1.0, 1.0, 1.2)]}
+    sides = {"front": [(2.5, 1.2, 0, 2.2), (6.6, 2.4, 1.0, 1.2)], "back": [(8.0, 1.0, 1.0, 1.2)]}
     walls(p, plan, 3.2, sides)
-    dress(p, plan, sides)
+    dress(p, plan, sides, floor=0.12)
     floors(p, plan, (0.12,), colour="concrete")
     corner_boards(p, plan, 3.2)
     gable(p, plan, Roof(3.2, 1.7, 0.5, "x"))
@@ -218,8 +241,6 @@ def workshop():
     hull(p, SLOT_ROOF, [(x, y, z - low) for x, low in ((-4.75, 0.0), (-1.25, sag)) for y, z in ((-5.8, 2.62), (-5.8, 2.74), (-5.1, 3.06), (-5.1, 2.94))])
     for x in (-4.6,) if sag else (-4.6, -1.4):
         rod(p, SLOT_TRIM, (x, -5.1, 2.2), (x, -5.7, 2.66), 0.1, 0.1)
-    p.box(WOOD_DARK, (1.8, -5.16, 2.6), (3.2, 0.09, 0.8))
-    p.box(WOOD_LIGHT, (1.8, -5.21, 2.6), (2.9, 0.04, 0.55))
     p.box(WOOD_LIGHT, (-2.5, 4.4, 0.95), (2.6, 0.8, 0.1))
     for x in (-3.7, -1.3):
         p.box(WOOD_DARK, (x, 4.4, 0.5), (0.1, 0.7, 0.85))
@@ -229,35 +250,15 @@ def workshop():
     return p
 
 
-def plank_door(p, plan, opening, thick):
-    """A board door with a Z brace and iron strap hinges, closed."""
-    off, w, _, h = opening
-    at, size, _ = face(plan, "front")
-    t = thick / 2
-    for i in range(4):
-        p.box(SLOT_DOOR, at(off + w * (i + 0.5) / 4, t - 0.08, h / 2), size(w / 4 - 0.008, 0.06, h - 0.02))
-    for z in (0.35, h - 0.35):
-        p.box(SLOT_FLOOR, at(off + w / 2, t - 0.04, z), size(w - 0.1, 0.03, 0.14))
-        p.box(METAL_DARK, at(off + 0.3, t - 0.018, z), size(0.6, 0.02, 0.06))
-    x0, x1 = at(off + 0.1, t - 0.043, 0.42), at(off + w - 0.1, t - 0.043, h - 0.42)
-    rod(p, SLOT_FLOOR, x0, x1, 0.12, 0.028)
-    for u in (off, off + w):
-        p.box(SLOT_TRIM, at(u, t - 0.012, h / 2), size(0.11, 0.1, h))
-    p.box(SLOT_TRIM, at(off + w / 2, t - 0.004, h + 0.04), size(w + 0.24, 0.12, 0.1))
-
-
 def shed():
     """A board tool shed: steep little gable, Z-braced plank door, one side window."""
     p = Prop("FM_Shed")
     plan = Plan(3.2, 4.0, 0.0)
     slab(p, 3.5, 4.3, -0.2, 0.05)
-    opening = (0.9, 1.2, 0, 2.0)
+    opening = (0.9, 1.2, 0, 2.08)
     walls(p, plan, 2.4, {"front": [opening], "left": [win(1.0, 0.8, 1.0, 0.6)]})
     window(p, plan, "left", win(1.0, 0.8, 1.0, 0.6))
-    if wrecks.ACTIVE.get("doors", {}).get(("front", 0.9)):
-        wrecks.hanging_leaf(p, face(plan, "front")[0], SLOT_DOOR, 0.9, 1.2, 2.0, 0.125)
-    else:
-        plank_door(p, plan, opening, 0.25)
+    door(p, plan, "front", opening, floor=0.05, plank=True)
     for x in (-1.3, -0.95, 0.95, 1.3):
         if (-1, -1) in wrecks.ACTIVE.get("no_corner", ()) and x < 0:
             continue
@@ -273,7 +274,7 @@ def shed():
 def coop_house(p):
     """The hollow hen house on legs: floor, straw, walls with a pop hole and a nest hatch, roosts and a tin roof."""
     z0, h, t = 0.4, 1.2, 0.06
-    p.box(WOOD_GREY, (0, 0.4, z0 + 0.03), (2.4, 1.6, 0.06))
+    p.box(WOOD_GREY, (0, 0.4, z0 + 0.031), (2.392, 1.592, 0.06))
     p.box("hay", (0, 0.4, z0 + 0.075), (2.2, 1.4, 0.03))
     plan = Plan(2.34, 1.54, z0)
     shifted = (("front", [(0.97, 0.4, 0.35, 0.5)]), ("right", [(0.62, 0.3, 0.55, 0.3)]))
@@ -287,16 +288,25 @@ def coop_house(p):
         props_lib.wall_run(p, SLOT_WALL, a, b, z0, h, openings, thick=t, fill=False, frame=False)
     for x in (-0.22, 0.22):
         p.box(SLOT_TRIM, (x, -0.405, z0 + 0.6), (0.05, 0.04, 0.55))
-    p.box(SLOT_TRIM, (0, -0.411, z0 + 0.881), (0.54, 0.05, 0.06))
+    p.box(SLOT_TRIM, (0, -0.411, z0 + 0.884), (0.54, 0.05, 0.06))
     for y in (0.7, 1.0):
         p.cyl(WOOD_DARK, (0, y, z0 + 0.55), 0.025, 2.3, n=5, axis="x")
     for x in (-1.0, 1.0):
         for y in (-0.2, 1.0):
-            p.box(WOOD_DARK, (x, y, 0.2), (0.1, 0.1, 0.42))
+            p.box(WOOD_DARK, (x, y, 0.21), (0.1, 0.1, 0.42))
     for s in (-1, 1):
         prism_x(p, SLOT_ROOF, [(0.4 + s * 0.95, 1.6), (0.4, 2.1), (0.4, 2.03), (0.4 + s * 0.95, 1.53)], -1.35, 1.35)
     for x in (-1.17, 1.17):
         prism_x(p, SLOT_WALL, [(-0.39, 1.58), (1.19, 1.58), (0.4, 2.045)], x - 0.028, x + 0.028)
+
+
+def coop_door(p):
+    """The hatch over the pop hole: it slides to the right between a bottom and a top runner."""
+    for z in (0.7452, 1.2548):
+        p.box(METAL_DARK, (0.21, -0.438, z), (0.9, 0.036, 0.008))
+    with p.part("Door", pivot=(0.0, -0.446, 1.0), kind="slide", axis="x", limit=0.42):
+        p.box(SLOT_DOOR, (0.0, -0.446, 1.0), (0.42, 0.012, 0.5))
+        p.box(METAL_DARK, (-0.15, -0.455, 1.0), (0.04, 0.012, 0.09))
 
 
 def coop_nest(p):
@@ -311,8 +321,8 @@ def coop_nest(p):
 def coop_run(p):
     """The hen ramp down from the pop hole and the wire run round it."""
     tilt = math.radians(22)
-    top_y, top_z = -0.4, 0.75
-    length = top_z / math.sin(tilt)
+    top_y, top_z = -0.4, 0.72
+    length = (top_z - 0.019) / math.sin(tilt)
     p.box(WOOD_LIGHT, (0.0, top_y - length / 2 * math.cos(tilt), top_z - length / 2 * math.sin(tilt)), (0.4, length, 0.04), rot=(22, 0, 0))
     for k in range(1, 6):
         d = k * length / 6
@@ -338,6 +348,7 @@ def coop():
     """A backyard hen house on legs: gable roof, nest box out the side, cleated ramp into a wire run."""
     p = Prop("FM_ChickenCoop")
     coop_house(p)
+    coop_door(p)
     coop_nest(p)
     coop_run(p)
     p.slot(INSIDE, (0, 0.4, 0.49), (2.2, 1.4, 1.0))
@@ -475,18 +486,55 @@ def well():
     return p
 
 
+def silo_point(n, k, r):
+    """Corner k of the silo's n-sided plan at radius r; facet 0 (corners 0 and 1) faces the front."""
+    a = math.tau * (k - 0.5) / n - math.pi / 2
+    return r * math.cos(a), r * math.sin(a)
+
+
+def silo_wall(p, n):
+    """The stave wall with its inside face, open at the foot of the front facet, round a concrete floor."""
+    out, inner = 2.5, 2.38
+    for k in range(n):
+        low = 2.2 if k == 0 else 0.0
+        hull(p, SLOT_WALL, [(*silo_point(n, i, r), z) for i in (k, k + 1) for r in (out, inner) for z in (low, 14.0)])
+    hull(p, SLOT_BASE, [(*silo_point(n, k, 2.4), z) for k in range(n) for z in (0.0, 0.05)])
+
+
+def silo_bands(p, n):
+    """The steel bands; the one below the lintel stops at each side of the doorway."""
+    for z in (0.5, 2.3, 4.1, 5.9, 7.7, 9.5, 11.3, 13.1):
+        if z > 2.2:
+            p.loft_rings(SLOT_TRIM, [common.ring_z(h, 0, 0, r, r, n=n) for h, r in ((z, 2.47), (z, 2.54), (z + 0.14, 2.54), (z + 0.14, 2.47))], cap=False)
+            continue
+        for k in range(1, n):
+            hull(p, SLOT_TRIM, [(*silo_point(n, i, r), h) for i in (k, k + 1) for r in (2.5, 2.54) for h in (z, z + 0.14)])
+
+
+def silo_door(p, n):
+    """The hatch door in the front facet, swinging in."""
+    (xa, ya), (xb, _) = silo_point(n, 0, 2.38), silo_point(n, 1, 2.38)
+
+    def at(u, depth, z):
+        return (xa + u, ya - depth, z)
+
+    def size(du, depth, dz):
+        return (du, depth, dz)
+
+    doors.swing_door(p, at, size, (0.003, xb - xa - 0.006, 0, 2.11), 0.05, 0.0, SLOT_DOOR, SLOT_TRIM, detail=SLOT_TRIM, plank=True)
+
+
 def silo():
     """A tower silo: banded staves, a domed cap with a hatch, the unloading chute and ladder up one side."""
     p = Prop("FM_Silo")
     n = 16
-    p.loft_rings(SLOT_WALL, [common.ring_z(z, 0, 0, 2.5, 2.5, n=n) for z in (0.0, 14.0)])
-    for z in (0.5, 2.3, 4.1, 5.9, 7.7, 9.5, 11.3, 13.1):
-        p.loft_rings(SLOT_TRIM, [common.ring_z(h, 0, 0, r, r, n=n) for h, r in ((z, 2.47), (z, 2.54), (z + 0.14, 2.54), (z + 0.14, 2.47))], cap=False)
+    silo_wall(p, n)
+    silo_bands(p, n)
     cap = ((13.95, 2.54), (14.1, 2.54), (14.75, 2.1), (15.15, 1.3), (15.35, 0.35), (15.4, 0.1))
     p.loft_rings(SLOT_ROOF, [common.ring_z(z, 0, 0, r, r, n=n) for z, r in cap])
     p.box(SLOT_ROOF, (0, -1.6, 14.95), (0.8, 0.7, 0.5))
     p.box(METAL_DARK, (0, -1.96, 14.95), (0.6, 0.05, 0.34))
-    p.box(SLOT_DOOR, (0, -2.52, 1.1), (1.0, 0.1, 2.0))
+    silo_door(p, n)
     for x in (-0.58, 0.58):
         p.box(SLOT_TRIM, (x, -2.54, 1.1), (0.16, 0.12, 2.0))
     p.box(SLOT_TRIM, (0, -2.54, 2.18), (1.32, 0.12, 0.16))

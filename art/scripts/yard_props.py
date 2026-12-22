@@ -177,7 +177,9 @@ def wheelbarrow():
         rod(p, WOOD_LIGHT, (x, -0.46, 0.19), (x * 1.3, 0.1, 0.31), 0.045, 0.05)
         rod(p, WOOD_LIGHT, (x * 1.3, 0.09, 0.31), (s * 0.27, 0.76, 0.54), 0.045, 0.05)
         tube(p, RUBBER, [(s * 0.262, 0.72, 0.525), (s * 0.28, 0.9, 0.588)], [0.03, 0.03])
-        tube(p, METAL_DARK, [(x * 1.35, 0.2, 0.34), (x * 1.5, 0.29, 0.02), (x * 1.5, 0.4, 0.02), (x * 1.4, 0.3, 0.38)], [0.018] * 4)
+        leg = ((x * 1.35, 0.2, 0.34), (x * 1.5, 0.29, 0.02), (x * 1.5, 0.4, 0.02), (x * 1.4, 0.3, 0.38))
+        for a, b in zip(leg, leg[1:]):
+            tube(p, METAL_DARK, [a, b], [0.018, 0.018])
         rod(p, METAL_DARK, (x, -0.43, 0.2), (x * 1.1, -0.28, 0.42), 0.025, 0.025)
     tube(p, METAL_DARK, [(-0.205, 0.378, 0.1), (0.205, 0.378, 0.1)], [0.012, 0.012])
     p.slot(INSIDE, (0, 0.03, 0.37), (0.28, 0.42, 0.2))
@@ -199,6 +201,15 @@ def crate_side(p, axis, sign):
     for z, high in ((0.03, 0.06), (0.432, 0.06)):
         p.box(WOOD_DARK, at(0, z, 0.239), span(0.4, 0.034, high))
     rod(p, WOOD_DARK, at(-0.19 * sign, 0.07, 0.243), at(0.19 * sign, 0.395, 0.243), 0.05, 0.016)
+
+
+def grounded(p):
+    """The prop on the ground: lowered when all of it hovers, and whatever dips below the ground flattened against it."""
+    drop = max(min(v.co.z for bm in p.parts.values() for v in bm.verts), 0.0)
+    for bm in p.parts.values():
+        for v in bm.verts:
+            v.co.z = max(v.co.z - drop, 0.0)
+    return p
 
 
 def crate_lid(p):
@@ -307,7 +318,7 @@ def stool():
         z = 0.15 + 0.03 * (k % 2)
         at = 0.118 - 0.043 * z / 0.45
         tube(p, WOOD_DARK, [(x * at, y * at, z), (nx * at, ny * at, z)], [0.013, 0.013], n=4)
-    return p
+    return grounded(p)
 
 
 # ===== hay ======================================================================================================
@@ -323,7 +334,7 @@ def straw_tufts(p, x, half_y, top, rng, count=9):
 def hay_square():
     """A small square bale: soft-cornered straw block cinched by two twines, ragged ends."""
     p = Prop("GT_HayBale_Square_01")
-    rng = random.Random(3)  # NOSONAR: seeded modelling variation
+    rng = random.Random(3)  # NOSONAR
     for x, w, h in ((-0.285, 0.29, 0.445), (0.0, 0.3, 0.46), (0.285, 0.29, 0.445)):
         chamfer_box(p, HAY, (x, 0, h / 2), (w, 0.444, h), 0.035)
     for x in (-0.142, 0.142):
@@ -344,7 +355,7 @@ def hay_round():
     for y in (-0.28, 0.28):
         band = [common.ring_y(y + d, 0, 0.6, r, r, n=14, p=2.0) for d, r in ((-0.02, 0.59), (-0.02, 0.608), (0.02, 0.608), (0.02, 0.59), (-0.02, 0.59))]
         p.loft_rings(WOOD_DARK, band, cap=False)
-    return p
+    return grounded(p)
 
 
 # ===== firewood =================================================================================================
@@ -380,7 +391,7 @@ def firewood_stack():
             chamfer_box(p, WOOD_GREY, (x, y, 0.45), (0.06, 0.06, 0.9), 0.012)
     for y in (-0.2, 0.2):
         p.box(WOOD_GREY, (0, y, 0.895), (1.6, 0.045, 0.05))
-    return p
+    return grounded(p)
 
 
 def firewood_triangle():
@@ -389,20 +400,20 @@ def firewood_triangle():
     log_rows(p, (6, 5, 4, 3, 2, 1), 0.085, 0.47)
     for x in (-0.53, 0.53):
         chamfer_box(p, WOOD_GREY, (x, 0, 0.3), (0.06, 0.07, 0.6), 0.012)
-    return p
+    return grounded(p)
 
 
 def firewood_small():
     """A low tapered armful of billets by the door."""
     p = Prop("GT_FirewoodStack_Small_01")
     log_rows(p, (5, 4, 3, 2), 0.085, 0.43)
-    return p
+    return grounded(p)
 
 
 def firewood_loose():
     """A heap of billets thrown down crosswise, each resting on those below."""
     p = Prop("GT_FirewoodPile_Loose_01")
-    rng = random.Random(7)  # NOSONAR: seeded modelling variation
+    rng = random.Random(7)  # NOSONAR
     layers = ((6, 0.2, 0.068), (5, 0.14, 0.16), (3, 0.08, 0.25), (1, 0.0, 0.335))
     for count, spread, z in layers:
         for k in range(count):
@@ -410,7 +421,7 @@ def firewood_loose():
             colour = WOOD_DARK if rng.random() < 0.4 else WOOD_LIGHT
             split_log(p, colour, (spread * math.cos(a), spread * math.sin(a), z), 0.072, rng.uniform(0.36, 0.44), turn=rng.uniform(0, 70),
                       yaw=math.degrees(a) + rng.uniform(-30, 30), lie=z < 0.1)
-    return p
+    return grounded(p)
 
 
 def chopping_block():
@@ -474,13 +485,13 @@ def water_trough():
             rod(p, WOOD_DARK, (x, s * 0.24, 0.02), (x, s * 0.262, 0.6 - 0.03), 0.07, 0.04)
         p.box(WOOD_DARK, (x, 0, 0.075), (0.09, 0.56, 0.07))
     p.slot(INSIDE, (0, 0, 0.16), (1.4, 0.34, 0.38))
-    return p
+    return grounded(p)
 
 
 def doghouse():
     """A plank kennel: a gable front with an arched doorway, a dark overhanging roof and a name board; empty inside."""
     p = Prop("FM_DogHouse_01")
-    p.box(WOOD_LIGHT, (0, 0, 0.03), (0.796, 0.996, 0.04))
+    p.box(WOOD_LIGHT, (0, 0, 0.025), (0.796, 0.996, 0.05))
     for x in (-0.38, 0.38):
         p.box(WOOD_LIGHT, (x, 0, 0.36), (0.04, 0.96, 0.66))
         p.box(WOOD_DARK, (x * 1.066, 0, 0.36), (0.012, 0.03, 0.64))
@@ -491,14 +502,14 @@ def doghouse():
     for s in (-1, 1):
         prism_y(p, WOOD_LIGHT, [(s * 0.4, 0.02), (s * 0.17, 0.02), (s * 0.17, 0.4), (s * 0.4, 0.4)], -0.5, -0.46)
         prism_y(p, WOOD_LIGHT, [(s * 0.4, 0.4), (s * 0.17, 0.4), (s * 0.09, 0.51), (0, 0.55), (0, 0.69), (s * 0.4, 0.69)], -0.5, -0.46)
-        prism_y(p, "dark_brown", [(s * 0.48, 0.66), (0, 0.97), (0, 1.0), (s * 0.48, 0.71)], -0.58, 0.58)
+        prism_y(p, "dark_brown", [(s * 0.48, 0.638), (0, 0.948), (0, 0.978), (s * 0.48, 0.688)], -0.58, 0.58)
     p.box(PAINT_WHITE, (0, -0.505, 0.62), (0.28, 0.016, 0.07))
     frame = ((-0.17, 0.035), (-0.17, 0.4), (-0.09, 0.51), (0, 0.55), (0.09, 0.51), (0.17, 0.4), (0.17, 0.035))
     for (x0, z0), (x1, z1) in zip(frame, frame[1:]):
         rod(p, WOOD_DARK, (x0, -0.508, z0), (x1, -0.508, z1), 0.04, 0.022)
     p.box(WOOD_DARK, (0, 0.45, 0.33), (0.7, 0.012, 0.56))
     p.slot(INSIDE, (0, 0, 0.05), (0.7, 0.9, 0.55))
-    return p
+    return grounded(p)
 
 
 def scarecrow_arm(p, s, rng):
@@ -512,7 +523,7 @@ def scarecrow_arm(p, s, rng):
 def scarecrow():
     """A field scarecrow: cross pole, red shirt with braces, denim legs, a sack head under a wide hat, straw at every cuff."""
     p = Prop("FM_Scarecrow_01")
-    rng = random.Random(5)  # NOSONAR: seeded modelling variation
+    rng = random.Random(5)  # NOSONAR
     tube(p, WOOD_DARK, [(0, 0, 0), (0, 0, 1.75)], [0.045, 0.035])
     tube(p, WOOD_DARK, [(-0.55, 0, 1.45), (0.55, 0, 1.45)], [0.025, 0.025])
     hull(p, CLOTH_RED, [(x, y, z) for z, w, d in ((1.0, 0.17, 0.11), (1.25, 0.16, 0.1), (1.52, 0.23, 0.12), (1.58, 0.12, 0.08))

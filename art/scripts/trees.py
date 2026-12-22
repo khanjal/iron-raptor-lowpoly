@@ -46,11 +46,13 @@ OAK_LIGHT = (((0.1, -0.15, 6.6), (1.35, 1.3, 0.9)), ((-1.45, -0.15, 5.6), (1.0, 
 def oak():
     """English oak: a short thick bole splitting low into crooked limbs, under three overlapping crowns wider than the tree is tall below them."""
     p = Prop("FM_TreeOak_01")
-    rng = random.Random(7)  # NOSONAR: seeded modelling variation
+    rng = random.Random(7)  # NOSONAR
     tube(p, BARK, [(0, 0, 0), (0, 0, 0.35), (0.04, 0, 1.3), (0.0, 0.02, 2.3)], [0.62, 0.43, 0.35, 0.36], n=8)
     for a in (20, 140, 265):
         c, s = math.cos(math.radians(a)), math.sin(math.radians(a))
-        tube(p, BARK, [(c * 0.85, s * 0.85, 0.06), (c * 0.42, s * 0.42, 0.16), (c * 0.2, s * 0.2, 0.55)], [0.06, 0.16, 0.14], n=5)
+        root = ((c * 0.85, s * 0.85, 0.06), (c * 0.42, s * 0.42, 0.14), (c * 0.2, s * 0.2, 0.55))
+        for (start, stop), radii in zip(zip(root, root[1:]), ([0.055, 0.11], [0.11, 0.11])):
+            tube(p, BARK, [start, stop], radii, n=5)
     for path, thick in OAK_LIMBS:
         radii = [thick * (1.0 - 0.65 * i / (len(path) - 1)) for i in range(len(path))]
         tube(p, BARK, path, radii, n=5)

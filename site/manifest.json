@@ -4483,8 +4483,8 @@
     "storage"
    ],
    "rigged": false,
-   "interactive": false,
-   "triangles": 2094,
+   "interactive": true,
+   "triangles": 2594,
    "size": [
     27.624,
     11.4,
@@ -4492,18 +4492,44 @@
    ],
    "glb": "models/FM_Barn_01.glb",
    "thumb": "thumbs/FM_Barn_01.png",
-   "parts": {},
+   "parts": {
+    "DoorL": {
+     "kind": "slide",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -2.055,
+      2.5,
+      15.26
+     ],
+     "limit": -4.0,
+     "rest": 0.0
+    },
+    "DoorR": {
+     "kind": "slide",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      2.055,
+      2.5,
+      15.26
+     ],
+     "limit": 4.0,
+     "rest": 0.0
+    }
+   },
    "clips": [],
    "variants": [
     "FM_Barn_Damaged_01"
    ],
    "interactions": "models/FM_Barn_01.interactions.json",
    "paintable": [
-    {
-     "part": "Walls",
-     "swatch": 5,
-     "hex": "#8E2F2A"
-    },
     {
      "part": "Doors and stalls",
      "swatch": 1,
@@ -4513,6 +4539,11 @@
      "part": "Roof",
      "swatch": 2,
      "hex": "#A9B4BC"
+    },
+    {
+     "part": "Walls",
+     "swatch": 5,
+     "hex": "#8E2F2A"
     },
     {
      "part": "Foundation",
@@ -4545,8 +4576,8 @@
     "storage"
    ],
    "rigged": false,
-   "interactive": false,
-   "triangles": 2348,
+   "interactive": true,
+   "triangles": 2686,
    "size": [
     29.102,
     11.4,
@@ -4554,18 +4585,29 @@
    ],
    "glb": "models/FM_Barn_Damaged_01.glb",
    "thumb": "thumbs/FM_Barn_Damaged_01.png",
-   "parts": {},
+   "parts": {
+    "DoorR": {
+     "kind": "slide",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      2.055,
+      2.5,
+      15.26
+     ],
+     "limit": 4.0,
+     "rest": 0.0
+    }
+   },
    "clips": [],
    "variants": [
     "FM_Barn_01"
    ],
    "interactions": "models/FM_Barn_Damaged_01.interactions.json",
    "paintable": [
-    {
-     "part": "Walls",
-     "swatch": 64,
-     "hex": "#9A3A38"
-    },
     {
      "part": "Doors and stalls",
      "swatch": 58,
@@ -4575,6 +4617,11 @@
      "part": "Roof",
      "swatch": 2,
      "hex": "#A9B4BC"
+    },
+    {
+     "part": "Walls",
+     "swatch": 64,
+     "hex": "#9A3A38"
     },
     {
      "part": "Foundation",
@@ -4600,16 +4647,32 @@
     "rural"
    ],
    "rigged": false,
-   "interactive": false,
-   "triangles": 1198,
+   "interactive": true,
+   "triangles": 1246,
    "size": [
     2.881,
-    2.119,
+    2.1,
     4.81
    ],
    "glb": "models/FM_ChickenCoop_01.glb",
    "thumb": "thumbs/FM_ChickenCoop_01.png",
-   "parts": {},
+   "parts": {
+    "Door": {
+     "kind": "slide",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.0,
+      0.446
+     ],
+     "limit": 0.42,
+     "rest": 0.0
+    }
+   },
    "clips": [],
    "variants": [],
    "interactions": "models/FM_ChickenCoop_01.interactions.json",
@@ -4660,8 +4723,8 @@
     "white"
    ],
    "rigged": false,
-   "interactive": false,
-   "triangles": 3546,
+   "interactive": true,
+   "triangles": 3926,
    "size": [
     25.424,
     10.1,
@@ -4669,17 +4732,29 @@
    ],
    "glb": "models/FM_Farmhouse_01.glb",
    "thumb": "thumbs/FM_Farmhouse_01.png",
-   "parts": {},
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -9.4985,
+      0.0,
+      8.863
+     ],
+     "limit": 100.0,
+     "rest": 0.0
+    }
+   },
    "clips": [],
    "variants": [
     "FM_Farmhouse_Damaged_01"
    ],
+   "interactions": "models/FM_Farmhouse_01.interactions.json",
    "paintable": [
-    {
-     "part": "Walls",
-     "swatch": 6,
-     "hex": "#E6E2D6"
-    },
     {
      "part": "Foundation and floors",
      "swatch": 46,
@@ -4689,6 +4764,11 @@
      "part": "Roof",
      "swatch": 3,
      "hex": "#4A525A"
+    },
+    {
+     "part": "Walls",
+     "swatch": 6,
+     "hex": "#E6E2D6"
     }
    ],
    "aliases": [
@@ -4711,8 +4791,8 @@
     "two-storey"
    ],
    "rigged": false,
-   "interactive": false,
-   "triangles": 3832,
+   "interactive": true,
+   "triangles": 4250,
    "size": [
     26.657,
     9.4,
@@ -4720,21 +4800,38 @@
    ],
    "glb": "models/FM_Farmhouse_Damaged_01.glb",
    "thumb": "thumbs/FM_Farmhouse_Damaged_01.png",
-   "parts": {},
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -9.4985,
+      0.0,
+      8.863
+     ],
+     "limit": 100.0,
+     "rest": 22.0
+    }
+   },
    "clips": [],
    "variants": [
     "FM_Farmhouse_01"
    ],
+   "interactions": "models/FM_Farmhouse_Damaged_01.interactions.json",
    "paintable": [
-    {
-     "part": "Walls",
-     "swatch": 93,
-     "hex": "#D9CDB5"
-    },
     {
      "part": "Foundation and floors",
      "swatch": 46,
      "hex": "#9A9A94"
+    },
+    {
+     "part": "Walls",
+     "swatch": 93,
+     "hex": "#D9CDB5"
     },
     {
      "part": "Roof",
@@ -4832,8 +4929,8 @@
     "storage"
    ],
    "rigged": false,
-   "interactive": false,
-   "triangles": 586,
+   "interactive": true,
+   "triangles": 882,
    "size": [
     3.824,
     3.5,
@@ -4841,7 +4938,23 @@
    ],
    "glb": "models/FM_Shed_01.glb",
    "thumb": "thumbs/FM_Shed_01.png",
-   "parts": {},
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.6985,
+      0.0,
+      1.863
+     ],
+     "limit": 100.0,
+     "rest": 0.0
+    }
+   },
    "clips": [],
    "variants": [
     "FM_Shed_Damaged_01"
@@ -4849,14 +4962,14 @@
    "interactions": "models/FM_Shed_01.interactions.json",
    "paintable": [
     {
-     "part": "Walls",
-     "swatch": 38,
-     "hex": "#8B8578"
-    },
-    {
      "part": "Roof",
      "swatch": 4,
      "hex": "#9A5A3A"
+    },
+    {
+     "part": "Walls",
+     "swatch": 38,
+     "hex": "#8B8578"
     },
     {
      "part": "Foundation",
@@ -4888,8 +5001,8 @@
     "storage"
    ],
    "rigged": false,
-   "interactive": false,
-   "triangles": 862,
+   "interactive": true,
+   "triangles": 1272,
    "size": [
     4.642,
     3.5,
@@ -4897,7 +5010,23 @@
    ],
    "glb": "models/FM_Shed_Damaged_01.glb",
    "thumb": "thumbs/FM_Shed_Damaged_01.png",
-   "parts": {},
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.6985,
+      0.0,
+      1.863
+     ],
+     "limit": 100.0,
+     "rest": 22.0
+    }
+   },
    "clips": [],
    "variants": [
     "FM_Shed_01"
@@ -4943,8 +5072,8 @@
     "tower"
    ],
    "rigged": false,
-   "interactive": false,
-   "triangles": 1484,
+   "interactive": true,
+   "triangles": 2106,
    "size": [
     5.16,
     15.4,
@@ -4952,9 +5081,26 @@
    ],
    "glb": "models/FM_Silo_01.glb",
    "thumb": "thumbs/FM_Silo_01.png",
-   "parts": {},
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.4598,
+      0.0,
+      2.3223
+     ],
+     "limit": 100.0,
+     "rest": 0.0
+    }
+   },
    "clips": [],
    "variants": [],
+   "interactions": "models/FM_Silo_01.interactions.json",
    "paintable": [
     {
      "part": "Tank",
@@ -4970,6 +5116,11 @@
      "part": "Bands and ladder",
      "swatch": 3,
      "hex": "#4A525A"
+    },
+    {
+     "part": "Floor",
+     "swatch": 46,
+     "hex": "#9A9A94"
     }
    ],
    "aliases": [
@@ -5061,11 +5212,6 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Tower",
-     "swatch": 6,
-     "hex": "#E6E2D6"
-    },
-    {
      "part": "Gearbox and braces",
      "swatch": 3,
      "hex": "#4A525A"
@@ -5074,6 +5220,11 @@
      "part": "Wheel and crossbars",
      "swatch": 59,
      "hex": "#EDEDE8"
+    },
+    {
+     "part": "Tower",
+     "swatch": 6,
+     "hex": "#E6E2D6"
     },
     {
      "part": "Footings",
@@ -5104,8 +5255,8 @@
     "tools"
    ],
    "rigged": false,
-   "interactive": false,
-   "triangles": 572,
+   "interactive": true,
+   "triangles": 996,
    "size": [
     13.024,
     5.2,
@@ -5113,7 +5264,23 @@
    ],
    "glb": "models/FM_Workshop_01.glb",
    "thumb": "thumbs/FM_Workshop_01.png",
-   "parts": {},
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -3.4985,
+      0.0,
+      4.863
+     ],
+     "limit": 100.0,
+     "rest": 0.0
+    }
+   },
    "clips": [],
    "variants": [
     "FM_Workshop_Damaged_01"
@@ -5121,19 +5288,24 @@
    "interactions": "models/FM_Workshop_01.interactions.json",
    "paintable": [
     {
-     "part": "Walls",
-     "swatch": 2,
-     "hex": "#A9B4BC"
-    },
-    {
      "part": "Foundation and floor",
      "swatch": 46,
      "hex": "#9A9A94"
     },
     {
+     "part": "Walls",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
      "part": "Roof",
      "swatch": 92,
      "hex": "#5B5F66"
+    },
+    {
+     "part": "Hinges and handle",
+     "swatch": 3,
+     "hex": "#4A525A"
     }
    ],
    "aliases": [
@@ -5156,16 +5328,32 @@
     "tools"
    ],
    "rigged": false,
-   "interactive": false,
-   "triangles": 936,
+   "interactive": true,
+   "triangles": 1410,
    "size": [
     13.024,
     5.2,
-    12.401
+    12.403
    ],
    "glb": "models/FM_Workshop_Damaged_01.glb",
    "thumb": "thumbs/FM_Workshop_Damaged_01.png",
-   "parts": {},
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -3.4985,
+      0.0,
+      4.863
+     ],
+     "limit": 100.0,
+     "rest": 22.0
+    }
+   },
    "clips": [],
    "variants": [
     "FM_Workshop_01"
@@ -5173,14 +5361,14 @@
    "interactions": "models/FM_Workshop_Damaged_01.interactions.json",
    "paintable": [
     {
-     "part": "Walls",
-     "swatch": 2,
-     "hex": "#A9B4BC"
-    },
-    {
      "part": "Foundation and floor",
      "swatch": 46,
      "hex": "#9A9A94"
+    },
+    {
+     "part": "Walls",
+     "swatch": 2,
+     "hex": "#A9B4BC"
     },
     {
      "part": "Roof",
@@ -5191,6 +5379,11 @@
      "part": "Rust stains",
      "swatch": 4,
      "hex": "#9A5A3A"
+    },
+    {
+     "part": "Hinges and handle",
+     "swatch": 3,
+     "hex": "#4A525A"
     }
    ],
    "aliases": [
@@ -5209,7 +5402,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 222,
+   "triangles": 224,
    "size": [
     1.1,
     2.1,
@@ -5336,30 +5529,47 @@
     "town"
    ],
    "rigged": false,
-   "interactive": false,
-   "triangles": 2088,
+   "interactive": true,
+   "triangles": 2456,
    "size": [
     18.6,
     7.4,
-    8.72
+    8.8
    ],
    "glb": "models/GB_Diner_01.glb",
    "thumb": "thumbs/GB_Diner_01.png",
-   "parts": {},
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -1.1985,
+      0.0,
+      3.863
+     ],
+     "limit": 100.0,
+     "rest": 0.0
+    }
+   },
    "clips": [],
    "variants": [
     "GB_Diner_Damaged_01"
    ],
+   "interactions": "models/GB_Diner_01.interactions.json",
    "paintable": [
-    {
-     "part": "Walls",
-     "swatch": 93,
-     "hex": "#D9CDB5"
-    },
     {
      "part": "Foundation and floor",
      "swatch": 46,
      "hex": "#9A9A94"
+    },
+    {
+     "part": "Walls",
+     "swatch": 93,
+     "hex": "#D9CDB5"
     },
     {
      "part": "Roof",
@@ -5396,7 +5606,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 2354,
+   "triangles": 2384,
    "size": [
     18.98,
     7.837,
@@ -5411,14 +5621,14 @@
    ],
    "paintable": [
     {
-     "part": "Walls",
-     "swatch": 93,
-     "hex": "#D9CDB5"
-    },
-    {
      "part": "Foundation and floor",
      "swatch": 46,
      "hex": "#9A9A94"
+    },
+    {
+     "part": "Walls",
+     "swatch": 93,
+     "hex": "#D9CDB5"
     },
     {
      "part": "Roof",
@@ -5453,8 +5663,8 @@
     "white"
    ],
    "rigged": false,
-   "interactive": false,
-   "triangles": 880,
+   "interactive": true,
+   "triangles": 1104,
    "size": [
     7.224,
     4.3,
@@ -5462,7 +5672,23 @@
    ],
    "glb": "models/GB_Garage_01.glb",
    "thumb": "thumbs/GB_Garage_01.png",
-   "parts": {},
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.1,
+      2.288,
+      2.863
+     ],
+     "limit": 90.0,
+     "rest": 0.0
+    }
+   },
    "clips": [],
    "variants": [
     "GB_Garage_Damaged_01"
@@ -5513,16 +5739,32 @@
     "town"
    ],
    "rigged": false,
-   "interactive": false,
-   "triangles": 956,
+   "interactive": true,
+   "triangles": 1278,
    "size": [
     8.323,
     4.3,
-    7.764
+    7.735
    ],
    "glb": "models/GB_Garage_Damaged_01.glb",
    "thumb": "thumbs/GB_Garage_Damaged_01.png",
-   "parts": {},
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.1,
+      2.288,
+      2.863
+     ],
+     "limit": 90.0,
+     "rest": 0.0
+    }
+   },
    "clips": [],
    "variants": [
     "GB_Garage_01"
@@ -5572,8 +5814,8 @@
     "urban"
    ],
    "rigged": false,
-   "interactive": false,
-   "triangles": 1338,
+   "interactive": true,
+   "triangles": 1694,
    "size": [
     11.024,
     6.65,
@@ -5581,11 +5823,28 @@
    ],
    "glb": "models/GB_TownHouse_01.glb",
    "thumb": "thumbs/GB_TownHouse_01.png",
-   "parts": {},
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -1.1985,
+      0.0,
+      3.863
+     ],
+     "limit": 100.0,
+     "rest": 0.0
+    }
+   },
    "clips": [],
    "variants": [
     "GB_TownHouse_Damaged_01"
    ],
+   "interactions": "models/GB_TownHouse_01.interactions.json",
    "paintable": [
     {
      "part": "Walls and chimney",
@@ -5626,8 +5885,8 @@
     "urban"
    ],
    "rigged": false,
-   "interactive": false,
-   "triangles": 1724,
+   "interactive": true,
+   "triangles": 2126,
    "size": [
     11.997,
     6.18,
@@ -5635,11 +5894,28 @@
    ],
    "glb": "models/GB_TownHouse_Damaged_01.glb",
    "thumb": "thumbs/GB_TownHouse_Damaged_01.png",
-   "parts": {},
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -1.1985,
+      0.0,
+      3.863
+     ],
+     "limit": 100.0,
+     "rest": 22.0
+    }
+   },
    "clips": [],
    "variants": [
     "GB_TownHouse_01"
    ],
+   "interactions": "models/GB_TownHouse_Damaged_01.interactions.json",
    "paintable": [
     {
      "part": "Walls and chimney",
@@ -5679,30 +5955,47 @@
     "trailer-park"
    ],
    "rigged": false,
-   "interactive": false,
-   "triangles": 1740,
+   "interactive": true,
+   "triangles": 2108,
    "size": [
     17.7,
     3.95,
-    5.25
+    5.54
    ],
    "glb": "models/GB_Trailer_01.glb",
    "thumb": "thumbs/GB_Trailer_01.png",
-   "parts": {},
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -4.9985,
+      0.5,
+      1.663
+     ],
+     "limit": 100.0,
+     "rest": 0.0
+    }
+   },
    "clips": [],
    "variants": [
     "GB_Trailer_Damaged_01"
    ],
+   "interactions": "models/GB_Trailer_01.interactions.json",
    "paintable": [
-    {
-     "part": "Walls",
-     "swatch": 60,
-     "hex": "#D9C9A8"
-    },
     {
      "part": "Floor",
      "swatch": 46,
      "hex": "#9A9A94"
+    },
+    {
+     "part": "Walls",
+     "swatch": 60,
+     "hex": "#D9C9A8"
     },
     {
      "part": "Trim and skirt",
@@ -5733,30 +6026,47 @@
     "trailer-park"
    ],
    "rigged": false,
-   "interactive": false,
-   "triangles": 2222,
+   "interactive": true,
+   "triangles": 2614,
    "size": [
     17.7,
-    4.261,
+    4.224,
     5.55
    ],
    "glb": "models/GB_Trailer_Damaged_01.glb",
    "thumb": "thumbs/GB_Trailer_Damaged_01.png",
-   "parts": {},
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -4.9985,
+      0.5,
+      1.663
+     ],
+     "limit": 100.0,
+     "rest": 22.0
+    }
+   },
    "clips": [],
    "variants": [
     "GB_Trailer_01"
    ],
+   "interactions": "models/GB_Trailer_Damaged_01.interactions.json",
    "paintable": [
-    {
-     "part": "Walls",
-     "swatch": 60,
-     "hex": "#D9C9A8"
-    },
     {
      "part": "Floor and piers",
      "swatch": 46,
      "hex": "#9A9A94"
+    },
+    {
+     "part": "Walls",
+     "swatch": 60,
+     "hex": "#D9C9A8"
     },
     {
      "part": "Roof",
@@ -9778,7 +10088,7 @@
    "triangles": 240,
    "size": [
     0.685,
-    0.406,
+    0.4,
     0.72
    ],
    "glb": "models/GT_FirewoodPile_Loose_01.glb",
@@ -9816,7 +10126,7 @@
    "triangles": 808,
    "size": [
     1.6,
-    0.948,
+    0.92,
     0.494
    ],
    "glb": "models/GT_FirewoodStack_01.glb",
@@ -9860,7 +10170,7 @@
    "triangles": 224,
    "size": [
     0.841,
-    0.59,
+    0.57,
     0.454
    ],
    "glb": "models/GT_FirewoodStack_Small_01.glb",
@@ -9898,7 +10208,7 @@
    "triangles": 424,
    "size": [
     1.12,
-    0.874,
+    0.854,
     0.494
    ],
    "glb": "models/GT_FirewoodStack_Triangle_01.glb",
@@ -9989,7 +10299,7 @@
    "triangles": 852,
    "size": [
     1.216,
-    1.186,
+    1.185,
     1.25
    ],
    "glb": "models/GT_HayBale_Round_01.glb",
@@ -10190,7 +10500,7 @@
    "triangles": 188,
    "size": [
     0.34,
-    0.493,
+    0.49,
     0.323
    ],
    "glb": "models/GT_Stool_01.glb",
@@ -10265,7 +10575,7 @@
    "triangles": 300,
    "size": [
     0.96,
-    0.99,
+    0.978,
     1.16
    ],
    "glb": "models/FM_DogHouse_01.glb",
@@ -10428,14 +10738,14 @@
    "interactions": "models/GI_Mailbox_01.interactions.json",
    "paintable": [
     {
-     "part": "Box",
-     "swatch": 3,
-     "hex": "#4A525A"
-    },
-    {
      "part": "Post",
      "swatch": 1,
      "hex": "#6B4A2E"
+    },
+    {
+     "part": "Box",
+     "swatch": 3,
+     "hex": "#4A525A"
     }
    ]
   },
@@ -10467,14 +10777,14 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Box",
-     "swatch": 3,
-     "hex": "#4A525A"
-    },
-    {
      "part": "Post",
      "swatch": 38,
      "hex": "#8B8578"
+    },
+    {
+     "part": "Box",
+     "swatch": 3,
+     "hex": "#4A525A"
     }
    ]
   },
@@ -10544,7 +10854,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 496,
+   "triangles": 528,
    "size": [
     0.618,
     0.64,
@@ -17390,7 +17700,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 746,
+   "triangles": 764,
    "size": [
     6.584,
     7.5,

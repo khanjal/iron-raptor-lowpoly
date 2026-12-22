@@ -92,11 +92,25 @@ def hinge_barrel(p, colour, a, b, radius, moving, knuckles=7):
 
 
 @contextmanager
+def above_ground(p):
+    """Nothing added inside dips below the ground: what would is flattened against it."""
+    before = {colour: len(bm.verts) for colour, bm in p.parts.items()}
+    try:
+        yield
+    finally:
+        for colour, bm in p.parts.items():
+            for v in list(bm.verts)[before.get(colour, 0):]:
+                v.co.z = max(v.co.z, 0.0)
+
+
+@contextmanager
 def turned(p, degrees_about_z):
     """Everything added inside is turned about the model's vertical axis."""
     before = {colour: len(bm.verts) for colour, bm in p.parts.items()}
-    yield
-    turn = Matrix.Rotation(math.radians(degrees_about_z), 3, "Z")
-    for colour, bm in p.parts.items():
-        bm.verts.ensure_lookup_table()
-        bmesh.ops.rotate(bm, cent=(0, 0, 0), matrix=turn, verts=list(bm.verts)[before.get(colour, 0):])
+    try:
+        yield
+    finally:
+        turn = Matrix.Rotation(math.radians(degrees_about_z), 3, "Z")
+        for colour, bm in p.parts.items():
+            bm.verts.ensure_lookup_table()
+            bmesh.ops.rotate(bm, cent=(0, 0, 0), matrix=turn, verts=list(bm.verts)[before.get(colour, 0):])

@@ -5,6 +5,7 @@ Colours are logical slots (@wall, @trim...) that buildings.py maps to palette co
 
 from collections import namedtuple
 
+import doors
 import props_lib
 import wrecks
 from shapes import CLEAR_GLASS, CONCRETE, METAL_GALV, WOOD_GREY, hull, prism_x, prism_y
@@ -78,8 +79,8 @@ def window(p, plan, side, opening, thick=THICK, trim=SLOT_TRIM):
         p.poly(trim, [at(u0, t - 0.06, z0), at(u1, t - 0.06, z0), at(u1, t - 0.06, z1), at(u0, t - 0.06, z1)], facing=out)
 
 
-def door(p, plan, side, opening, thick=THICK, colour=SLOT_DOOR, trim=SLOT_TRIM):
-    """A closed door in its frame: a leaf with two raised panels and a knob."""
+def door(p, plan, side, opening, thick=THICK, colour=SLOT_DOOR, trim=SLOT_TRIM, floor=0.15, plank=False):
+    """A doorway in its frame: the front one opens (doors.swing_door), the others are closed leaves with two raised panels and a knob."""
     off, w, _, h = opening
     at, size, _ = face(plan, side)
     t = thick / 2
@@ -88,9 +89,12 @@ def door(p, plan, side, opening, thick=THICK, colour=SLOT_DOOR, trim=SLOT_TRIM):
         p.box(trim, at(u, t - 0.012, h / 2 + 0.002), size(0.12, 0.1, h - 0.004))
     p.box(trim, at(mid, t - 0.004, h + 0.04), size(w + 0.26, 0.12, 0.12))
     state = wrecks.ACTIVE.get("doors", {}).get((side, off))
-    if state == "hanging":
-        wrecks.hanging_leaf(p, at, colour, off, w, h, t)
-    if state:
+    if state == "gone":
+        if side == "front":
+            doors.threshold(p, at, size, off, w, floor, thick, trim)
+        return
+    if side == "front":
+        doors.swing_door(p, at, size, opening, floor, thick, colour, trim, detail=SLOT_FLOOR, plank=plank, broken=state == "hanging")
         return
     p.box(colour, at(mid, t - 0.08, h / 2), size(w - 0.02, 0.06, h - 0.02))
     for z, high in ((h * 0.27, h * 0.36), (h * 0.72, h * 0.38)):
@@ -98,12 +102,12 @@ def door(p, plan, side, opening, thick=THICK, colour=SLOT_DOOR, trim=SLOT_TRIM):
     p.box(METAL_GALV, at(off + w * 0.86, t - 0.025, h * 0.48), size(0.07, 0.06, 0.07))
 
 
-def dress(p, plan, sides, thick=THICK, trim=SLOT_TRIM, door_colour=SLOT_DOOR):
-    """Fill every opening of a floor: a door where the sill is 0, else a window."""
+def dress(p, plan, sides, thick=THICK, trim=SLOT_TRIM, door_colour=SLOT_DOOR, floor=0.15):
+    """Fill every opening of a floor: a door where the sill is 0 (floor is the inside floor's height there), else a window."""
     for side, openings in sides.items():
         for opening in openings:
             if opening[2] == 0:
-                door(p, plan, side, opening, thick=thick, colour=door_colour, trim=trim)
+                door(p, plan, side, opening, thick=thick, colour=door_colour, trim=trim, floor=floor)
             else:
                 window(p, plan, side, opening, thick=thick, trim=trim)
 
@@ -152,7 +156,7 @@ def gable(p, plan, roof, thick=0.18):
 def porch(p, x0, x1, y_wall, depth, posts, eave_z):
     """A boarded deck in front of a wall with square posts, a sloping roof and a rail between the outer posts."""
     if wrecks.ACTIVE.get("porch"):
-        wrecks.sagging_porch(p, x0, x1, y_wall, depth, posts, eave_z, SLOT_TRIM, SLOT_ROOF, wrecks.ACTIVE["porch"])
+        wrecks.sagging_porch(p, x0, x1, y_wall, depth, posts, eave_z, SLOT_TRIM, SLOT_ROOF, *wrecks.ACTIVE["porch"])
         return
     y_out = y_wall - depth
     p.box(WOOD_GREY, ((x0 + x1) / 2, (y_wall + y_out) / 2, 0.125), (x1 - x0, depth, 0.25))
@@ -164,7 +168,7 @@ def porch(p, x0, x1, y_wall, depth, posts, eave_z):
     p.box(SLOT_TRIM, ((x0 + x1) / 2, y_out + 0.18, eave_z - 0.04), (x1 - x0 - 0.1, 0.12, 0.16))
 
 
-def rail(p, a, b, z=1.05, gap=0.8):
+def rail(p, a, b, z=1.05, gap=0.8, base=0.2):
     """A porch or landing rail from a to b (x, y): a top rail on balusters (gone when the porch has sagged)."""
     if wrecks.ACTIVE.get("porch"):
         return
@@ -173,7 +177,7 @@ def rail(p, a, b, z=1.05, gap=0.8):
     rod(p, SLOT_TRIM, (a[0], a[1], z), (b[0], b[1], z), 0.09, 0.07)
     for i in range(n + 1):
         x, y = a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n
-        p.box(SLOT_TRIM, (x, y, (z + 0.2) / 2), (0.05, 0.05, z - 0.2))
+        p.box(SLOT_TRIM, (x, y, (z + base) / 2), (0.05, 0.05, z - base))
 
 
 def steps(p, x, y_top, width, count, rise, run=0.3, colour=WOOD_GREY):

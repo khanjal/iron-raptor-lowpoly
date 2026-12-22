@@ -7,7 +7,7 @@ import common
 import wrecks
 from bldg_parts import (Plan, Roof, SLOT_BASE, SLOT_DOOR, SLOT_FLOOR, SLOT_ROOF, SLOT_TRIM, SLOT_WALL, chimney, corner_boards, door, dress, face,
                         floors, gable, porch, rail, steps, walls, win, window)
-from shapes import (BLACK, CLOTH_RED, CONCRETE, METAL_DARK, METAL_GALV, PAINT_WHITE, RUBBER, WOOD_GREY, WOOD_LIGHT, chamfer_box, hull,
+from shapes import (BLACK, HINGE, above_ground, hinge_barrel, CLOTH_RED, CONCRETE, METAL_DARK, METAL_GALV, PAINT_WHITE, RUBBER, WOOD_GREY, WOOD_LIGHT, chamfer_box, hull,
                     prism_x, prism_y, tube)
 
 Prop = props_lib.Prop
@@ -21,14 +21,14 @@ def slab(p, w, d, z0, z1):
 
 def trailer_shell(p, plan):
     """Raised body with rounded eaves, a coloured stripe and a skirt."""
-    sides = {"front": [(2.0, 0.9, 0, 2.0), win(5.0, 1.2), win(9.0, 1.2), win(12.0, 0.9)],
+    sides = {"front": [(2.0, 1.0, 0, 2.06), win(5.0, 1.2), win(9.0, 1.2), win(12.0, 0.9)],
              "back": [win(2.0, 1.0), win(6.0, 1.2), win(10.0, 1.2)], "left": [win(1.0, 1.0, 1.0, 1.0)], "right": [(1.2, 0.9, 0, 2.0)]}
     walls(p, plan, 2.5, sides)
-    dress(p, plan, sides)
-    floors(p, plan, (0.15, 2.5))
+    dress(p, plan, sides, floor=0.01)
+    floors(p, plan, (0.01, 2.5))
     hw, hd = plan.w / 2, plan.d / 2
     for y in (-hd - 0.13, hd + 0.13):
-        for x0, x1 in ((-hw - 0.12, -hw + 1.9), (-hw + 3.0, hw + 0.12)) if y < 0 else ((-hw - 0.12, hw + 0.12),):
+        for x0, x1 in ((-hw - 0.12, -hw + 1.9), (-hw + 3.1, hw + 0.12)) if y < 0 else ((-hw - 0.12, hw + 0.12),):
             p.box(CLOTH_RED, ((x0 + x1) / 2, y, plan.z0 + 0.45), (x1 - x0, 0.03, 0.22))
     trailer_skirt(p, plan)
     top = plan.z0 + 2.5
@@ -46,8 +46,9 @@ def trailer_skirt(p, plan):
         p.box(SLOT_TRIM, ((x0 + x1) / 2, -hd + 0.05, 0.25), (x1 - x0, 0.1, 0.5))
     for x in (-3.2, 1.3, 2.6):
         p.box(CONCRETE, (x, -1.5, 0.25), (0.45, 0.45, 0.5))
-    rod(p, SLOT_TRIM, (0.6, -hd - 0.75, 0.03), (2.4, -hd - 0.35, 0.03), 0.5, 0.05)
-    rod(p, SLOT_TRIM, (-3.9, -hd - 0.5, 0.03), (-2.6, -hd, 0.45), 0.45, 0.05)
+    with above_ground(p):                                                  # the panels that came off
+        rod(p, SLOT_TRIM, (0.6, -hd - 0.75, 0.02), (2.4, -hd - 0.35, 0.02), 0.5, 0.05)
+        rod(p, SLOT_TRIM, (-3.9, -hd - 0.5, 0.02), (-2.6, -hd, 0.45), 0.45, 0.05)
 
 
 def trailer_roof(p, top):
@@ -71,12 +72,12 @@ def trailer_roof(p, top):
 def trailer_fittings(p):
     """Door landing and steps, roof air conditioner, propane tank, hitch and a pair of wheels behind the skirt."""
     x = -4.55
-    p.box(WOOD_GREY, (x, -2.4, 0.45), (1.4, 1.1, 0.1))
+    p.box(WOOD_GREY, (x, -2.4, 0.46), (1.4, 1.1, 0.1))
     for sx in (-0.6, 0.6):
         p.box(WOOD_GREY, (x + sx, -2.85, 0.22), (0.1, 0.1, 0.44))
-    steps(p, x, -2.9, 1.2, 1, 0.22, run=0.2)
+    steps(p, x, -2.89, 1.2, 2, 0.17, run=0.25)
     for sx in (-0.66, 0.66):
-        rail(p, (x + sx, -2.9), (x + sx, -1.95), z=1.35, gap=0.45)
+        rail(p, (x + sx, -2.9), (x + sx, -1.95), z=1.35, gap=0.45, base=0.5)
     chamfer_box(p, METAL_GALV, (3.5, 0.0, 3.73), (0.9, 0.7, 0.44), 0.06)
     p.box(BLACK, (3.5, -0.36, 3.73), (0.7, 0.03, 0.26))
     for y in (0.38, 0.82):
@@ -103,21 +104,26 @@ def trailer():
 
 
 def rollup_door(p):
-    """A closed sectional garage door with a row of lights, in its trim."""
+    """The garage door: one ribbed panel with a row of lights, hinged along its top inside the lintel, that tilts in and up."""
+    pin, top = 0.012, 2.3
+    y, z = -2.875 + pin, top - pin
     wrecked = wrecks.ACTIVE.get("rollup")
-    for k in range(2 if wrecked else 0, 5):
-        if wrecked and k == 2:                                             # the lowest section left hangs by one end
-            hull(p, SLOT_DOOR, [(x, y, z) for x, low in ((-2.4, 0.0), (2.6, 0.75)) for y in (-3.04, -2.94) for z in (0.94 - low, 1.38 - low)])
-            continue
-        chamfer_box(p, SLOT_DOOR, (0.1, -2.99, 0.04 + 0.45 * k + 0.22), (5.0, 0.1, 0.445), 0.025)
-    if wrecked:                                                            # a torn-out section propped against the jamb
-        rod(p, SLOT_DOOR, (-2.0, -4.2, 0.06), (-2.45, -3.14, 1.7), 0.5, 0.08)
-    for i in range(4):
-        x = -1.75 + i * 1.23
-        p.box(SLOT_TRIM, (x, -3.045, 2.05), (0.9, 0.03, 0.3))
-        p.box(BLACK, (x, -3.062, 2.05), (0.78, 0.02, 0.2))
-    if not wrecked:
-        p.box(METAL_GALV, (0.1, -3.05, 0.6), (0.3, 0.05, 0.06))
+    lows = (0.95, 1.5) if wrecked else (0.105, 0.105)
+    hinge_barrel(p, METAL_GALV, (-2.39, y, z), (2.59, y, z), pin, False, knuckles=9)
+    with p.part("Door", pivot=(0.1, y, z), kind=HINGE, axis="x", limit=90.0):
+        hinge_barrel(p, METAL_GALV, (-2.39, y, z), (2.59, y, z), pin, True, knuckles=9)
+        hull(p, SLOT_DOOR, [(x, d, h) for x, low in ((-2.397, lows[0]), (2.597, lows[1])) for d in (-2.935, -2.875) for h in (low, z - 0.0015)])
+        for rib in (0.55, 1.0, 1.55):
+            if rib > max(lows):
+                p.box(SLOT_DOOR, (0.1, -2.94, rib), (4.9, 0.016, 0.07))
+        for i in range(4):
+            x = -1.75 + i * 1.23
+            p.box(SLOT_TRIM, (x, -2.945, 2.0), (0.9, 0.024, 0.3))
+            p.box(BLACK, (x, -2.962, 2.0), (0.78, 0.016, 0.2))
+        if not wrecked:
+            p.box(METAL_GALV, (0.1, -2.95, 0.6), (0.3, 0.04, 0.06))
+    if wrecked:                                                            # the torn-off foot of the door, propped beside the doorway
+        rod(p, SLOT_DOOR, (-3.0, -4.2, 0.12), (-2.95, -3.14, 1.7), 0.5, 0.08)
     for x in (-2.47, 2.67):
         p.box(SLOT_TRIM, (x, -3.1, 1.16), (0.18, 0.14, 2.32))
     p.box(SLOT_TRIM, (0.1, -3.11, 2.41), (5.4, 0.15, 0.2))
@@ -147,11 +153,11 @@ def town_house():
     p = Prop("GB_TownHouse")
     plan = Plan(10.0, 8.0, 0.0)
     slab(p, 10.5, 8.5, -0.35, 0.1)
-    sides = {"front": [(1.0, 1.0, 0.9, 1.2), (3.8, 1.2, 0, 2.2), (7.0, 1.0, 0.9, 1.2)], "back": [win(2.0), win(6.0)],
+    sides = {"front": [(1.0, 1.0, 0.9, 1.2), (3.8, 1.2, 0, 2.35), (7.0, 1.0, 0.9, 1.2)], "back": [win(2.0), win(6.0)],
              "left": [win(2.0), win(5.5)], "right": [win(2.0), win(5.5)]}
     walls(p, plan, 2.8, sides)
-    dress(p, plan, sides)
-    floors(p, plan, (0.15, 2.8))
+    dress(p, plan, sides, floor=0.25)
+    floors(p, plan, (0.25, 2.8))
     for off in (1.0, 7.0):
         for u in (off - 0.33, off + 1.33):
             p.box(SLOT_DOOR, (-5.0 + u, -4.16, 1.5), (0.36, 0.07, 1.28))
@@ -194,8 +200,8 @@ def diner_front(p):
             p.cyl(METAL_GALV, (x, y, 1.74), 0.16, 3.28, n=8)
     prism_y(p, CLOTH_RED, [(-9.1, 0.14), (-1.3, 0.14), (-1.3, 0.55), (-9.1, 0.55)], -4.19, -4.1)
     prism_y(p, CLOTH_RED, [(0.5, 0.14), (9.1, 0.14), (9.1, 0.55), (0.5, 0.55)], -4.19, -4.1)
-    if wrecked:                                                            # the awning hangs by one end
-        hull(p, CLOTH_RED, [(x, y, z - low) for x, low in ((-1.55, 0.0), (0.75, 1.7)) for y, z in ((-4.39, 2.35), (-4.39, 2.47), (-4.1, 2.85), (-4.1, 2.73))])
+    if wrecked:                                                            # the awning is down, leaning on the wall beside the door
+        hull(p, CLOTH_RED, [(x, y, z) for x in (-3.5, -1.4) for y, z in ((-5.0, 0.0), (-4.88, 0.0), (-4.2, 1.0), (-4.1, 0.95))])
     else:
         prism_x(p, CLOTH_RED, [(-4.39, 2.35), (-4.39, 2.47), (-4.1, 2.85), (-4.1, 2.73)], -1.55, 0.75)
     p.box(METAL_DARK, (-6.0, -4.2, 4.95), (0.22, 0.14, 2.6))
@@ -244,7 +250,8 @@ def diner():
     sides = {"front": [(7.8, 1.6, 0, 2.2), win(1.0, 2.5, 0.8, 1.8), win(3.8, 3.0, 0.8, 1.8), win(10.2, 3.0, 0.8, 1.8), win(13.6, 3.0, 0.8, 1.8)],
              "back": [(3.0, 1.2, 0, 2.2), win(8.0, 1.0)], "left": [win(3.0, 1.2)], "right": [win(3.0, 1.2)]}
     walls(p, plan, 3.4, sides)
-    dress(p, plan, sides, trim=METAL_GALV)
+    dress(p, plan, sides, trim=METAL_GALV, floor=0.15)
+    p.box(CONCRETE, (-0.4, -4.35, 0.075), (1.9, 0.3, 0.15))
     floors(p, plan, (0.15,))
     diner_roof(p)
     chamfer_box(p, METAL_GALV, (4.0, 1.0, 3.85), (2.2, 1.6, 0.44), 0.08)

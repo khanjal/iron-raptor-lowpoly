@@ -390,7 +390,9 @@ See-through glass looked like frosted plastic: the exporter gave it roughness 0.
 
 - **Damaged buildings** have their own damage each (holes with rafters and sheets, broken and boarded windows, hanging doors, sagging porches, debris): the plans are in `wreck_plans.py`, the pieces in `wrecks.py`. Colours are the building's own, faded; rust only on metal.
 - **Hinges** (outhouse door, crate lid, mailbox flap and flag) turn on visible knuckles, with no crossing at 21 steps. The mailbox flag now swings front to back (axis x).
-- **Triangles:** the farmhouse may use up to 3,600 (3,546); its damaged variant is over, at 3,832.
-- **Interiors:** every building is hollow with a floor. The barn has stalls, posts and a loft, the diner booths and a counter, the workshop a bench. The intact doors are static and shut, so only the outhouse can be walked into; the damaged diner and garage have open doorways.
+- **Front doors open** on every building that has one (`doors.py`): its own part with a pivot on the hinge line or a slide along the track, an `interactions.json` entry, a doorway at least 0.8 x 2.0 m and a floor behind it. The chicken coop keeps its own scale. The barn's leaves slide (a damaged barn's left leaf is off its track), the garage door tilts up, the coop's pop door slides. A damaged door that still hangs stands ajar (`rest` 22 degrees). The well and windmill have no door and the dog house an open arch.
+- **Triangles:** over the usual limits are the farmhouse (3,926; damaged 4,250; limit 3,600), the barn (2,594; damaged 2,686; limit 2,500) and the damaged trailer (2,614).
+- **Main paint:** the colour picker takes the biggest colour, which on the farmhouses, workshops, diners and trailers is now the floor, and on the barns the doors, not the walls. Each part is named for what it colours.
+- **Interiors:** every building is hollow with a floor. The barn has stalls, posts, a loft with a hatch and ladder, the diner booths and a counter, the workshop a bench.
 
-Weak or unchecked: the barn's cupolas are small at thumbnail size, because the height is fixed at 11 m; its upper roof slope is shallow (about 8 degrees) for the same reason. The kit window walls keep the shared frame's overlapping faces. Engine exports were not opened in a game engine; most references were not viewed.
+Weak or unchecked: the barn's cupolas are small at thumbnail size, because the height is fixed at 11 m; its upper roof slope is shallow (about 8 degrees) for the same reason. Engine exports were not opened in a game engine; most references were not viewed.

@@ -34,7 +34,30 @@
    "slots": {}
   },
   "FM_Barn_Red_01": {
-   "parts": {},
+   "parts": {
+    "DoorL": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      -2.055,
+      -15.26,
+      2.5
+     ],
+     "limit": -4.0,
+     "rest": 0.0
+    },
+    "DoorR": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      2.055,
+      -15.26,
+      2.5
+     ],
+     "limit": 4.0,
+     "rest": 0.0
+    }
+   },
    "slots": {
     "StallL1": {
      "position": [
@@ -169,7 +192,19 @@
    }
   },
   "FM_Barn_Red_Damaged_01": {
-   "parts": {},
+   "parts": {
+    "DoorR": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      2.055,
+      -15.26,
+      2.5
+     ],
+     "limit": 4.0,
+     "rest": 0.0
+    }
+   },
    "slots": {
     "StallL1": {
      "position": [
@@ -304,7 +339,19 @@
    }
   },
   "FM_ChickenCoop_Red_01": {
-   "parts": {},
+   "parts": {
+    "Door": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      -0.446,
+      1.0
+     ],
+     "limit": 0.42,
+     "rest": 0.0
+    }
+   },
    "slots": {
     "Inside": {
      "position": [
@@ -351,6 +398,38 @@
      "part": null
     }
    }
+  },
+  "FM_Farmhouse_White_01": {
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -9.4985,
+      -8.863,
+      0.0
+     ],
+     "limit": 100.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "FM_Farmhouse_White_Damaged_01": {
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -9.4985,
+      -8.863,
+      0.0
+     ],
+     "limit": 100.0,
+     "rest": 22.0
+    }
+   },
+   "slots": {}
   },
   "FM_Generator_01": {
    "parts": {},
@@ -421,7 +500,19 @@
    }
   },
   "FM_Shed_Weathered_01": {
-   "parts": {},
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.6985,
+      -1.863,
+      0.0
+     ],
+     "limit": 100.0,
+     "rest": 0.0
+    }
+   },
    "slots": {
     "Floor": {
      "position": [
@@ -439,7 +530,19 @@
    }
   },
   "FM_Shed_Weathered_Damaged_01": {
-   "parts": {},
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.6985,
+      -1.863,
+      0.0
+     ],
+     "limit": 100.0,
+     "rest": 22.0
+    }
+   },
    "slots": {
     "Floor": {
      "position": [
@@ -455,6 +558,22 @@
      "part": null
     }
    }
+  },
+  "FM_Silo_Metal_01": {
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.4598,
+      -2.3223,
+      0.0
+     ],
+     "limit": 100.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
   },
   "FM_WaterTrough_01": {
    "parts": {},
@@ -475,7 +594,19 @@
    }
   },
   "FM_Workshop_Metal_01": {
-   "parts": {},
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -3.4985,
+      -4.863,
+      0.0
+     ],
+     "limit": 100.0,
+     "rest": 0.0
+    }
+   },
    "slots": {
     "Floor": {
      "position": [
@@ -493,7 +624,19 @@
    }
   },
   "FM_Workshop_Metal_Damaged_01": {
-   "parts": {},
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -3.4985,
+      -4.863,
+      0.0
+     ],
+     "limit": 100.0,
+     "rest": 22.0
+    }
+   },
    "slots": {
     "Floor": {
      "position": [
@@ -510,8 +653,36 @@
     }
    }
   },
+  "GB_Diner_Cream_01": {
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -1.1985,
+      -3.863,
+      0.0
+     ],
+     "limit": 100.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
   "GB_Garage_White_01": {
-   "parts": {},
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.1,
+      -2.863,
+      2.288
+     ],
+     "limit": 90.0,
+     "rest": 0.0
+    }
+   },
    "slots": {
     "Floor": {
      "position": [
@@ -529,7 +700,19 @@
    }
   },
   "GB_Garage_White_Damaged_01": {
-   "parts": {},
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.1,
+      -2.863,
+      2.288
+     ],
+     "limit": 90.0,
+     "rest": 0.0
+    }
+   },
    "slots": {
     "Floor": {
      "position": [
@@ -545,6 +728,70 @@
      "part": null
     }
    }
+  },
+  "GB_TownHouse_Brick_01": {
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -1.1985,
+      -3.863,
+      0.0
+     ],
+     "limit": 100.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GB_TownHouse_Brick_Damaged_01": {
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -1.1985,
+      -3.863,
+      0.0
+     ],
+     "limit": 100.0,
+     "rest": 22.0
+    }
+   },
+   "slots": {}
+  },
+  "GB_Trailer_Beige_01": {
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -4.9985,
+      -1.663,
+      0.5
+     ],
+     "limit": 100.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GB_Trailer_Beige_Damaged_01": {
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -4.9985,
+      -1.663,
+      0.5
+     ],
+     "limit": 100.0,
+     "rest": 22.0
+    }
+   },
+   "slots": {}
   },
   "GD_Candle_01": {
    "parts": {},

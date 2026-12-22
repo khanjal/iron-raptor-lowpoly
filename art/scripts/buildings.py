@@ -30,11 +30,12 @@ for _m in (common, props_lib, shapes):
 Prop = props_lib.Prop
 
 import wrecks
+import doors
 import bldg_parts
 import farm_buildings
 import town_buildings
 import wreck_plans
-for _m in (wrecks, bldg_parts, wreck_plans, farm_buildings, town_buildings):
+for _m in (wrecks, doors, bldg_parts, wreck_plans, farm_buildings, town_buildings):
     importlib.reload(_m)
 from bldg_parts import SLOT_BASE, SLOT_DOOR, SLOT_FLOOR, SLOT_ROOF, SLOT_TRIM, SLOT_WALL
 
