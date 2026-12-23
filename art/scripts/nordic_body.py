@@ -29,7 +29,7 @@ from kit_wardrobe_footwear import low_boot
 
 PID, HEIGHT = "GP_Nordic_01", 2.108
 CLIPS = ("Idle", "Walk", "WalkFast", "Jog", "PlayerWalk", "Run", "Sprint", "Sit", "Look", "Crouch", "CrouchWalk", "CrouchCarry", "Carry", "CarryWalk",
-         "CarryOne")
+         "CarryOne", "SitDown", "StandUp")
 CHIN = 1.578                     # a long neck: the chin stands higher than a human's
 SKIN, HAIR, LIPS = "skin_pale", "lamp_shade", "skin_tan"
 
