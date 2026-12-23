@@ -129,7 +129,7 @@ def depths(rig):
     return found["depth"] if found else [THIGH_DEEP[bool(rig.get("skirted"))]] * 2
 
 
-def _feet(rig, gp, found, lift):
+def _feet(rig, gp, lift):
     """(ahead, height, dangle) of the ankles of one sitting with the hips `lift` up from the free Sit."""
     scale = rig.scale.x
     thigh, shin = (length * scale for length in gp.leg_parts(rig))
@@ -150,7 +150,7 @@ def _over_seat(points, chair):
     return (np.abs(points[:, 0]) < SEAT_HALF) & (forward > chair + SEAT_BACK) & (forward < chair + SEAT_FRONT)
 
 
-def short_of(rig, gp, body, chair):
+def short_of(rig, body, chair):
     """How far (metres) the hips of the posed rig have to rise for nothing from the waist to the knees to be in the seat (<= 0: clear)."""
     points = body.points()
     cloth = ~body.of("foot", "ball", "calf", "head", *ARMS, "thumb", "index", "middle", "ring", "pinky")
@@ -178,7 +178,7 @@ def fit(rig, gp):
     leaning = body.of("pelvis", "spine", "thigh", "clavicle")
     body.press(1.0)
     for _ in range(14):
-        ahead, high, found["dangle"] = _feet(rig, gp, found, found["lift"])
+        ahead, high, found["dangle"] = _feet(rig, gp, found["lift"])
         found["ankle"] = [ahead, high]
         rig[PROPERTY] = json.dumps(found)
         gp.reset(rig)
@@ -197,7 +197,7 @@ def fit(rig, gp):
         if abs(SEAT_TOP - SEAT_SINK - found["under"]) < 0.001:
             break
         found["lift"] += SEAT_TOP - SEAT_SINK - found["under"]
-    ahead, high, found["dangle"] = _feet(rig, gp, found, found["lift"])
+    ahead, high, found["dangle"] = _feet(rig, gp, found["lift"])
     found["ankle"] = [ahead, high]
     found["offset"] = SEAT_FRONT + CALF_GAP - stand_calf + found["chair"]
     hands = body.of("hand", "thumb", "index", "middle", "ring", "pinky")

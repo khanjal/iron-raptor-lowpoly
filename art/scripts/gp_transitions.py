@@ -125,13 +125,9 @@ def _within_reach(rig, gp, ankles, dangle):
         gp.turn(rig, "pelvis", shift=(0.0, 0.0, -drop))
 
 
-def play(rig, t, gp, move):
-    """Pose the rig at t (0..1) of a move."""
-    fit = gp_seat.fit(rig, gp)
-    behind, dangle = (fit["offset"] / rig.scale.x, fit["dangle"]) if fit else (0.0, False)
-    a, b = _snapshot(rig, gp, move.start, behind), _snapshot(rig, gp, move.end, behind)
-    s = t * move.seconds
-    gp.reset(rig)
+def _upper(rig, gp, move, ends, s):
+    """Everything but the legs and where the hips are: the bones on their way from the first pose to the last, the lean and twist of the trunk."""
+    a, b = ends
     share = curve(s, list(move.blend))
     for pb in rig.pose.bones:
         if pb.name not in LEGS and pb.name != "pelvis":
@@ -142,31 +138,55 @@ def play(rig, t, gp, move):
         gp.turn(rig, name, x=lean * part, z=twist * (0.1 if name == "pelvis" else 0.3))
     for name, part in LOOK_BACK:
         gp.turn(rig, name, x=lean * part)
+
+
+def _hips(rig, gp, move, ends, s):
+    a, b = ends
     y, z = curve(s, list(move.y)), curve(s, list(move.z))
     hip = Vector((0.0, a["hip"].y + (b["hip"].y - a["hip"].y) * y, a["hip"].z + (b["hip"].z - a["hip"].z) * z + curve(s, list(move.bump))))
     gp.turn(rig, "pelvis", shift=hip - rig.pose.bones["pelvis"].head)
+
+
+def _legs(rig, gp, move, ends, s, fit):
+    """Put the feet where they are at s, and raise the hips (and hanging feet) until nothing passes through the seat."""
+    a, b = ends
+    dangle = bool(fit) and fit["dangle"]
     moved = {side: _foot(move.feet["dangle" if dangle else "floor"][side], a["ankle"][side], b["ankle"][side], s) for side, _ in SIDES}
     ankles = {side: found[0] for side, found in moved.items()}
     _within_reach(rig, gp, ankles, dangle)
+
     def plant():
         for side, _ in SIDES:
             sitting = moved[side][1] if move.end == "Sit" else 1.0 - moved[side][1]
             gp.plant_foot(rig, side, ankles[side], TOE_DOWN * sitting if dangle else 0.0)
 
     plant()
-    if fit:                                                   # nothing passes through the seat on the way: the hips ride over it
-        body = gp_seat.Body(rig)
-        body.press(curve(s, list(move.pressed)))
-        for _ in range(6):
-            rise = gp_seat.short_of(rig, gp, body, fit["chair"] - fit["offset"])
-            if rise <= 0.001:
-                break
-            up = 1.2 * rise / rig.scale.x
-            gp.turn(rig, "pelvis", shift=(0.0, 0.0, up))
-            if dangle:                                        # short legs hop up: the knees only come over the edge with the feet off the floor
-                for side, _ in SIDES:
-                    ankles[side].z += up
-            plant()
+    if not fit:
+        return
+    body = gp_seat.Body(rig)
+    body.press(curve(s, list(move.pressed)))
+    for _ in range(6):
+        rise = gp_seat.short_of(rig, body, fit["chair"] - fit["offset"])
+        if rise <= 0.001:
+            return
+        up = 1.2 * rise / rig.scale.x
+        gp.turn(rig, "pelvis", shift=(0.0, 0.0, up))
+        if dangle:                                        # short legs hop up: the knees only come over the edge with the feet off the floor
+            for side, _ in SIDES:
+                ankles[side].z += up
+        plant()
+
+
+def play(rig, t, gp, move):
+    """Pose the rig at t (0..1) of a move."""
+    fit = gp_seat.fit(rig, gp)
+    behind = fit["offset"] / rig.scale.x if fit else 0.0
+    ends = _snapshot(rig, gp, move.start, behind), _snapshot(rig, gp, move.end, behind)
+    s = t * move.seconds
+    gp.reset(rig)
+    _upper(rig, gp, move, ends, s)
+    _hips(rig, gp, move, ends, s)
+    _legs(rig, gp, move, ends, s, fit)
     weight = curve(s, list(move.hands))
     if weight > 0:
         gp_seat.lay_hands(rig, gp_seat.depths(rig), weight=weight)
