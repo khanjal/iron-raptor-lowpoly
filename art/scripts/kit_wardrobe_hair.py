@@ -42,6 +42,11 @@ def skull(f, head):
     return at
 
 
+def turned_in(point, way, skin, lined):
+    """Where the edge below an end's lowest point turns in to: just behind it, or for a lined end a little inside the skull. skin: (place, way out) there."""
+    return skin[0] - skin[1] * .030 if lined else point - way * .003
+
+
 def cut(f, head, colour, style):
     """One haircut. style: line [(degrees, height)] mirrored unless "right" gives the -x side its own; thick fn(degrees, height) -> metres;
     hangs=True keeps the width of the head below its widest (hair falling past the jaw); lined=True turns the edge of the hanging ends in and up to the
@@ -68,11 +73,7 @@ def cut(f, head, colour, style):
         heights = [min(lines[a], limit)] + [min(max(z, lines[a]), limit) for z in (*style.get("levels", LEVELS[1:]), TOP)]
         columns.append(column(f, functools.partial(radius, a), heights, functools.partial(style["thick"], a), under))
         point, way = radius(a, heights[0])
-        inner = point - way * .003
-        if style.get("lined") and lines[a] < LEVELS[1]:
-            skin, out = surface(a, LEVELS[2])
-            inner = skin - out * .030
-        edges.append(f.s.vert(inner, HEAD))
+        edges.append(f.s.vert(turned_in(point, way, surface(a, LEVELS[2]), style.get("lined") and lines[a] < LEVELS[1]), HEAD))
     closed = "arc" not in style
     apex = None if under or not closed else f.s.vert((0.0, head["y"] + .006, chin + CROWN + style["thick"](0, TOP) * .8), HEAD)
     join(f, (columns, edges, apex), closed, colour)
