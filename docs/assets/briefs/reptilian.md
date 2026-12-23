@@ -32,7 +32,7 @@ Both were rendered large from the front, three-quarter, side and back. **B's sku
 
 ## Colours (palette names)
 
-`roof_green` back, `mould` flanks and limbs, `wallpaper` throat and belly with `tan_uniform` seams between the plates, `dark_brown` saddles, brow shade, eye stripe, tail rings, arm bars and ear drum, `dead_wood` horns and scales with `horn_cream` tips, teeth and claws, `paint_yellow` iris in a `shadow` rim, `black` pupil, mouth line and nostrils.
+`roof_green` back, `mould` flanks and limbs, `wallpaper` throat and belly with `tan_uniform` seams between the plates, `dark_brown` saddles, brow shade, eye stripe, tail rings, arm bars and ear drum, `dead_wood` horns and scales with `horn_cream` tips and claws, `cream` teeth, `paint_yellow` iris in a `shadow` rim, `black` pupil, mouth line and nostrils.
 
 ## Sizes (rig units, before the uniform scale to 2.012 m; the head is then grown 1.08 about its pivot)
 
@@ -48,6 +48,10 @@ Both were rendered large from the front, three-quarter, side and back. **B's sku
 | Back and tail scales | 0.03-0.05 | spine | base sunk in the skin |
 | Arms, hands, feet | rig's joints | | arm root inside the torso; thumb joined to the palm |
 
-## Adopting it
+## Paints
 
-Point `fresh_people.CAST["reptilian"]` at `reptilian_body.reptilian` with `reptilian_body.HEAD_SIZE` (1.08), rebuild the people group for this id, rename the paint parts in `art/data/part_names.json`, then manifest and thumbnail.
+Six color boxes (`tools/catalog.py`, `PAINTS`): back and sides, bands, belly, belly lines, horns and claws (with the scales down the back), eyes. Presets after real reptiles: forest (as built), desert sand (horned and spiny-tailed lizards), river gray-green (crocodiles, water monitors), black with red bands (the Gila monster's warning coat), pale cave (an animal that has lost its color underground). The teeth, mouth line and eye rims are not painted.
+
+## Built by
+
+`fresh_people.CAST["reptilian"]` draws it with `reptilian_body.reptilian`, the head grown 1.08; the people group of `tools/build_site_assets.py` builds it (`ONLY=["reptilian"]`).

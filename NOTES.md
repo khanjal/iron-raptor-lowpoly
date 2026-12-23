@@ -778,3 +778,7 @@ GB_Bathhouse_01 and GB_Pavilion_01 (same brief), `art/scripts/camp_bathhouse.py`
 - `RS_HostStand_01`'s top slopes down to the host now, with the lamp on the guest's edge.
 - A cow bell stands on its clapper: the ball hangs 17 mm below the rim on purpose, as on a real one that hangs from a strap.
 - The site goes to 1,789 models.
+
+## Reptilian redrawn (2026-12-22)
+
+`GP_Reptilian_01` has a new body (`art/scripts/reptilian_body.py`, brief `docs/assets/briefs/reptilian.md`), drawn from nothing; id, file name, height, skeleton and clip names are unchanged, the old builder is gone from `fresh_people.py`. It has six color boxes and five presets after real reptiles. **Looked at:** headless renders from four sides, the head large and poses of the walk, run, sit, crouch and carry clips; the four presets in the site's viewer. Every key of every clip was checked for hands, arms, head and legs inside other parts: nothing deeper than 4 mm (the tail's root is inside the hips on purpose). **Not done:** the Blender MCP was not used (headless `bpy` only); not tried in a game engine; the tail has no joints and there is no jaw joint.

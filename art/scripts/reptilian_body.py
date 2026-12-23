@@ -1,28 +1,24 @@
 """The Reptilian (GP_Reptilian_01), drawn from a real reptile's head: a muzzle with depth, a jaw line, a brow ridge over eyes set in the sides of the
 head, backswept horns, a thick neck and a countershaded skin. Sizes and parts: docs/assets/briefs/reptilian.md.
 
-Run headless:  python art/scripts/reptilian_body.py      (writes out/reptilian/GP_Reptilian_01.glb; site/models is not touched)
+fresh_people.py casts it, so it is built as the other aliens are:  python art/scripts/fresh_people.py reptilian
 """
 
 import math
 import sys
 from pathlib import Path
 
-import bpy
 from mathutils import Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import common
-import gp_clips
 import kit_hands
 import fresh_people as fp
 from fresh_mesh import blend, ellipse, mirrored
 
-ROOT = Path(__file__).resolve().parents[2]
-PID, HEIGHT, HEAD_SIZE = "GP_Reptilian_01", 2.012, 1.08
 X, Y, Z = (1, 0, 0), (0, 1, 0), (0, 0, 1)
 BACK, FLANK, BELLY, SEAM, BAND = "roof_green", "mould", "wallpaper", "tan_uniform", "dark_brown"
 HORN, TIP, CLAW, IRIS, LINER, DARK = "dead_wood", "horn_cream", "horn_cream", "paint_yellow", "shadow", "black"
+TOOTH = "cream"                                 # apart from the claws, so that repainting those leaves the teeth
 DROP = -.045                                    # the head is drawn this much higher than it sits, to keep its numbers round
 
 # rings along the muzzle: y, then (x, z) of: crown, brow, eye top, eye bottom, upper lip, lower lip, jaw edge, chin
@@ -34,8 +30,8 @@ SKULL = [
     (-.094, [(0, 1.804), (.078, 1.838), (.050, 1.808), (.055, 1.756), (.082, 1.708), (.079, 1.693), (.064, 1.641), (0, 1.633)]),
     (-.022, [(0, 1.818), (.134, 1.850), (.104, 1.808), (.109, 1.756), (.114, 1.702), (.111, 1.687), (.096, 1.640), (0, 1.634)]),
     (.040, [(0, 1.838), (.092, 1.840), (.118, 1.802), (.138, 1.744), (.132, 1.700), (.128, 1.687), (.104, 1.662), (0, 1.656)]),
-    (.098, [(0, 1.822), (.062, 1.816), (.090, 1.786), (.100, 1.744), (.090, 1.708), (.086, 1.696), (.064, 1.680), (0, 1.676)]),
-    (.130, [(0, 1.792), (.030, 1.788), (.048, 1.768), (.052, 1.742), (.046, 1.720), (.044, 1.710), (.030, 1.690), (0, 1.684)]),
+    (.098, [(0, 1.822), (.062, 1.816), (.090, 1.786), (.100, 1.744), (.090, 1.708), (.086, 1.696), (.064, 1.689), (0, 1.687)]),
+    (.130, [(0, 1.792), (.030, 1.788), (.048, 1.768), (.052, 1.742), (.046, 1.720), (.044, 1.710), (.030, 1.698), (0, 1.694)]),
 ]
 EYE_AT = 4                                      # the eye's flat facet lies between rings EYE_AT and EYE_AT + 1
 
@@ -145,7 +141,7 @@ def teeth(body):
         for sgn in (1, -1):
             pts = [low(sgn * (x + .0005), y - .010, z), low(sgn * (x + .0005), y + .010, z), low(sgn * (x - .012), y, z - way * .002),
                    low(sgn * (x + .004), y + .003, z + way * long)]
-            body.s.solid(pts, [(0, 1, 2), (1, 3, 2), (3, 0, 2), (0, 3, 1)], TIP, fp.HEAD)
+            body.s.solid(pts, [(0, 1, 2), (1, 3, 2), (3, 0, 2), (0, 3, 1)], TOOTH, fp.HEAD)
 
 
 def face_marks(body, first):
@@ -183,8 +179,8 @@ def neck(body):
 
 
 # torso: z, half width, front y, back y
-TORSO = [(0.93, .166, -.104, .132), (1.05, .132, -.102, .108), (1.17, .160, -.136, .122), (1.30, .230, -.166, .166),
-         (1.42, .264, -.150, .190), (1.51, .192, -.100, .172), (1.56, .080, -.042, .104)]
+TORSO = [(0.93, .166, -.104, .132), (1.05, .132, -.102, .108), (1.17, .160, -.136, .122), (1.30, .222, -.166, .166),
+         (1.42, .244, -.146, .190), (1.51, .192, -.100, .172), (1.56, .080, -.042, .104)]
 LEGS = [(.82, -.012, .098, .122), (.64, -.034, .067, .080), (.52, -.034, .055, .064), (.38, .046, .058, .074), (.22, .092, .040, .046),
         (.07, .030, .040, .044)]
 
@@ -307,27 +303,3 @@ def reptilian(body):
         arm(body, side, sgn)
         hand(body, side, sgn)
         fp.claw_foot(body, side, sgn, FLANK, CLAW)
-
-
-CLIPS = ("Idle", "Walk", "WalkFast", "Jog", "PlayerWalk", "Run", "Sprint", "Sit", "Look", "Crouch", "CrouchWalk", "CrouchCarry", "Carry", "CarryWalk",
-         "CarryOne")
-
-
-def build(out):
-    """Build, rig, animate and export to the folder out; returns the triangle count."""
-    fp.CAST["reptilian"] = (PID, HEIGHT, reptilian, HEAD_SIZE)
-    bpy.ops.wm.read_factory_settings(use_empty=True)
-    common.configure(reset=True, out=str(ROOT / "out"), glb=str(out), formats="glb", only={PID})
-    coll = common.fresh_collection(PID)
-    mesh, rig, scale = fp.assemble("reptilian", coll)
-    for clip in CLIPS:
-        fp.key_clip(rig, clip, *gp_clips.CLIPS[clip])
-    common.export_glb(coll, PID, meta=False)
-    mesh.data.calc_loop_triangles()
-    tris = len(mesh.data.loop_triangles)
-    print(f"BUILT {PID} tris={tris} scale={scale:.3f}")
-    return tris
-
-
-if __name__ == "__main__":
-    build(ROOT / "out" / "reptilian")
