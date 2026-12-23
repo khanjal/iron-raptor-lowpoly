@@ -1500,7 +1500,7 @@ _a("GP_FbiAgent_01", "FBI agent, man", "people/law/fbi-agent", "urban government
 _a("GP_FbiAgentF_01", "FBI agent, woman", "people/law/fbi-agent", "urban government adult woman suit tie navy human", "fbi-agent")
 _a("GP_Mib_01", "Man in Black", "people/law/mib", "urban government adult man suit tie black sunglasses conspiracy human")
 _a("GP_Nordic_01", "Nordic alien", "people/alien/nordic", "sci-fi alien tall pale blond long-hair suit humanoid")
-_a("GP_Shadow_01", "Shadow entity", "people/alien/shadow", "sci-fi alien tall dark glow horror humanoid")
+_a("GP_Shadow_01", "Shadow entity", "people/alien/shadow", "sci-fi alien tall dark glow horror humanoid", "shadow-entity")
 _a("GP_Reptilian_01", "Reptilian alien", "people/alien/reptilian", "sci-fi alien green scaled tail horns lizard humanoid")
 # appliances and storage that open
 _a("GI_Fridge_01", "Fridge, two-door", FRIDGE_TYPE, "classic kitchen white new cold two-door freezer-top", "fridge")
@@ -1974,4 +1974,13 @@ import catalog_finds  # noqa: E402
 BUILD.update(catalog_finds.BUILD_FINDS)
 PAINTS.update(catalog_finds.PAINTS_FINDS)
 for _id, _r in catalog_finds.ASSETS_FINDS.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
+
+# ===== The Shadow entity's variations (tools/catalog_shadow.py) =========================================================
+import catalog_shadow  # noqa: E402
+
+BUILD["people"]["people"].update(catalog_shadow.PEOPLE_SHADOW)
+PAINTS.update(catalog_shadow.PAINTS_SHADOW)
+for _id, _r in catalog_shadow.ASSETS_SHADOW.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
