@@ -113,7 +113,7 @@ def brim(body):
     hit = c.surface(first)
     for sgn in (1, -1):
         at = (sgn * .031, 1.712)
-        body.eye(hit, *at, .017, .0032, "light", tilt=8, lift=.003, bone=body.turns(hit, *at))
+        body.eye(hit, *at, .017, .0032, "light", tilt=8, lift=.003, bone=body.turns(hit, *at, travel=.6))       # a short slide: the face turns away soon
     first = len(c.faces)
     body.bare_body([(.93, .125, -.066, .080, "body"), (1.09, .105, -.066, .076, "body"), (1.47, .200, -.060, .100, "body"), (1.52, .070, -.040, .060, "body")],
                    [(.82, .000, .066, .072), (.62, -.002, .052, .056), (.50, -.002, .042, .044), (.36, .018, .040, .042), (.14, .034, .032, .036), (.07, .036, .030, .034)], "body")
@@ -343,7 +343,7 @@ def creep(body):
     s.loft([ellipse((0, y, z), rx, rz, 8, X, (0, -.62, .78)) for y, z, rx, rz in skull], lambda band, side: "rim" if side == 1 and band else "body", HEAD)
     body.blind_eyes(len(s.faces) - 42, .060, 1.470)
     body.arms([(.12, .072, .072), (.21, .086, .082), (.34, .050, .048), (.452, .036, .036), (.50, .046, .044), (.61, .050, .046), (.74, .026, .022)])
-    body.hands(((.026, .300, .0170), (.066, .335, .0170), (.106, .280, .0160)))
+    body.hands(((.026, .315, .0104), (.066, .340, .0130), (.106, .285, .0125)))
     for side, sgn in SIDES:
         flat_foot(body, side, sgn, "body")
         strand(s, [(sgn * .50, .095, 1.441), (sgn * .44, .160, 1.446), (sgn * .39, .215, 1.436), (sgn * .33, .250, 1.440)], [.040, .040, .026, .010], f"lowerarm_{side}",

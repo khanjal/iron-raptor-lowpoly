@@ -18,7 +18,7 @@ ROBED = ("GP_Shadow_02", "GP_Shadow_03", "GP_Shadow_04")
 FIVE = (*ROBED, "GP_Shadow_05", "GP_Shadow_06")
 SINK = -.002            # how far a sole may press into the floor
 LEVELS = 40             # heights at which an outline is measured
-APART = .03             # the least mean difference of two outlines, as a part of the height
+APART = .07             # how far two outlines differ where they differ most, as a part of the height: people who only wear other clothes reach .065
 ASSETS = {a["id"]: a for a in json.loads((ROOT / "site" / "manifest.json").read_text(encoding="utf-8"))["assets"]}
 
 
@@ -66,6 +66,13 @@ def lit_ways(model):
     return ways
 
 
+def apart(one, other):
+    """The mean difference of two outlines over the tenth of their places where they differ most: a hat or a hump is a small part of the height."""
+    gaps = sorted((abs(a - b) for a, b in zip(one, other)), reverse=True)
+    most = gaps[:len(gaps) // 10]
+    return sum(most) / len(most)
+
+
 class ShadowVariations(unittest.TestCase):
     def test_they_share_the_first_shadows_bones_and_clips(self):
         first = model_of(FIRST).model
@@ -95,8 +102,10 @@ class ShadowVariations(unittest.TestCase):
         for person in FIVE:
             for other in set(shapes) - {person}:
                 with self.subTest(person, other=other):
-                    apart = sum(abs(a - b) for a, b in zip(shapes[person], shapes[other])) / len(shapes[person])
-                    self.assertGreater(apart, APART)
+                    self.assertGreater(apart(shapes[person], shapes[other]), APART)
+
+    def test_other_clothes_alone_are_not_another_outline(self):
+        self.assertLess(apart(outline("GP_Farmer_01"), outline("GP_Deputy_01")), APART)
 
     def test_each_shows_light_from_in_front_and_from_behind(self):
         for person in FIVE:
