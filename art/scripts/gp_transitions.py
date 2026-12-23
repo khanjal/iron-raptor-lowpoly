@@ -159,17 +159,18 @@ def _legs(rig, gp, move, ends, s, fit):
     a, b = ends
     dangle = bool(fit) and fit["dangle"]
     moved = {side: _foot(move.feet["dangle" if dangle else "floor"][side], a["ankle"][side], b["ankle"][side], s) for side, _ in SIDES}
+    toe = fit["toe"] if fit else 0.0
+    sitting = {side: found[1] if move.end == "Sit" else 1.0 - found[1] for side, found in moved.items()}
     ankles = {side: found[0] for side, found in moved.items()}
     _within_reach(rig, gp, ankles, dangle)
 
     def plant():
         for side, _ in SIDES:
-            sitting = moved[side][1] if move.end == "Sit" else 1.0 - moved[side][1]
-            gp.plant_foot(rig, side, ankles[side], fit["toe"] * sitting if fit else 0.0)
+            gp.plant_foot(rig, side, ankles[side], toe * sitting[side])
 
     plant()
     if fit:
-        airborne = {side: min(1.0, 3.0 * (moved[side][1] if move.end == "Sit" else 1.0 - moved[side][1])) if dangle else 0.0 for side, _ in SIDES}
+        airborne = {side: min(1.0, 3.0 * sitting[side]) if dangle else 0.0 for side, _ in SIDES}
         _ride_over(rig, gp, fit, curve(s, list(move.pressed)), ankles, airborne, plant)
 
 

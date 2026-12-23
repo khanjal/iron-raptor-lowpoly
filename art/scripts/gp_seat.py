@@ -206,6 +206,32 @@ class Arms:
         return trunk, leg
 
 
+def _clearing(lay):
+    """The least `clear` that keeps the forearm out of the belly (2.0 where nothing does). lay(clear, up) -> (into the belly, into a leg or the seat)."""
+    if lay(0.0, 0.0)[0] <= BELLY:
+        return 0.0
+    low = 0.0
+    for high in (0.2, 0.4, 0.6, 0.8, 1.0, 1.3, 1.6, 2.0):
+        if lay(high, 0.0)[0] <= BELLY:
+            for _ in range(4):
+                middle = (low + high) / 2
+                low, high = (low, middle) if lay(middle, 0.0)[0] <= BELLY else (middle, high)
+            return high
+        low = high
+    return 2.0
+
+
+def _raising(rig, lay, clear, leg):
+    """How far up the hand has to go, from lying `leg` deep in a thigh or the seat, to be out of them."""
+    up = 0.0
+    for _ in range(4):
+        if leg <= LEG_DEEP:
+            break
+        up += (leg - HAND_SINK) / rig.scale.x
+        leg = lay(clear, up)[1]
+    return up
+
+
 def keep_hand_out(rig, arms, side, deep, weight, chair=None, place=REST):
     """Pose one hand as lay_hand does, as little further out of the way and up as keeps it and its forearm out of the belly,
     the thigh and the seat. Returns (clear, up)."""
@@ -218,29 +244,9 @@ def keep_hand_out(rig, arms, side, deep, weight, chair=None, place=REST):
         lay_hand(rig, side, deep, weight, clear, up, place=place)
         return arms.depth(side, chair)
 
-    up, clear = 0.0, 0.0
-    trunk, leg = lay(clear, up)
-    if trunk > BELLY:
-        low, high = clear, None
-        for step in (0.2, 0.4, 0.6, 0.8, 1.0, 1.3, 1.6, 2.0):
-            if step <= low:
-                continue
-            if lay(step, up)[0] <= BELLY:
-                high = step
-                break
-            low = step
-        if high is not None:
-            for _ in range(4):
-                middle = (low + high) / 2
-                low, high = (low, middle) if lay(middle, up)[0] <= BELLY else (middle, high)
-        clear = high if high is not None else 2.0
-        trunk, leg = lay(clear, up)
-    for _ in range(4):
-        if leg <= LEG_DEEP:
-            break
-        up += (leg - HAND_SINK) / rig.scale.x
-        trunk, leg = lay(clear, up)
-    return clear, up
+    clear = _clearing(lay)
+    leg = lay(clear, 0.0)[1]
+    return clear, _raising(rig, lay, clear, leg)
 
 
 def read(rig):
