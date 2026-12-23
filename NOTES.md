@@ -830,12 +830,12 @@ their own nodes, listed under `surfaces`. The car, the astronaut, the duck, the 
 
 ## Six Reptilian shapes (2026-12-23)
 
-`GP_Reptilian_02` to `_07` (heavy, slim, frilled, elder, young scout, smooth): the first one's builder with a `Look` each (`art/scripts/reptilian_shapes.py`, brief `docs/assets/briefs/reptilian.md`), same skeleton, clip names, eye joints and hand slots; six color boxes, their own colors and the five presets; 2,160 to 2,600 triangles. Built and looked at headless (on GitHub runners, `bpy`).
+`GP_Reptilian_02` to `_07` (heavy, slim, frilled, elder, young scout, smooth): the first one's builder with a `Look` each (`art/scripts/reptilian_shapes.py`, brief `docs/assets/briefs/reptilian.md`), same skeleton, clip names, eye joints and hand slots; six color boxes, their own colors and the five presets; 2,130 to 2,600 triangles. Built and looked at headless (on GitHub runners, `bpy`).
 
 - Details cut into the head (nostrils, ear drums, the scar) grow with the head (`fresh_mesh.Skin.grow_head`, `marks`): on the young one's 1.45 head the nostrils were cut where the smaller head had been.
 - Cut points are mended on every edge they lie on, also when two cuts crossed one edge (`_mend`; the elder's chest scar had left one such point).
 - `_carriage` in `art/data/gaits.json`: the elder's `stoop` and `stride`, the heavy one's `girth` (arms further out in a crouch, with a crate and in a run).
-- **Left as they are:** the back of the skull presses into the upper back in a deep crouch (heavy and elder, up to 4 cm, a neck fold with nothing showing through); the frill goes into the shoulders if an engine turns the head up past the clips' own keys (no clip does). **Not done:** not tried in a game engine; the folded frill is a builder option in no model; the Blender MCP was not used.
+- **Left as they are:** the back of the skull presses into the upper back in a deep crouch (heavy and elder, up to 4 cm, a neck fold with nothing showing through); the heavy one's forearm goes 16 mm into its flank while carrying; the frill goes into the shoulders if an engine turns the head up past the clips' own keys (no clip does). **Not done:** not tried in a game engine; the folded frill is a builder option in no model; the Blender MCP was not used.
 
 ## Blender scripts on GitHub (2026-12-22)
 
