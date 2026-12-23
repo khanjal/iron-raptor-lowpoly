@@ -17,8 +17,21 @@ LIGHTS = {
             "ground": (.20, .215, .24), "back": (.36, .39, .43), "glow": .25, "gloss": .030},
     "night": {"sky": ((.075, .098, .150), (.022, .030, .040)), "sun": ((.75, .85, 1.05), (.52, .66, .95)), "fill": ((-.8, -.9, .5), (.13, .17, .26)),
               "ground": (.030, .046, .034), "back": (.0065, .0095, .017), "glow": .9, "gloss": .035},
+    # the lamps of a studio that go round with the camera (their ways are its right, up and back), so that a side is lit as well as a front
+    "studio": {"sky": ((1.05, 1.10, 1.18), (.62, .62, .66)), "sun": ((-.75, .95, .85), (2.3, 2.2, 2.05)), "fill": ((1.0, .35, -.25), (1.5, 1.7, 2.0)),
+               "ground": (.30, .32, .35), "back": (.46, .49, .53), "glow": .25, "gloss": .045, "follows": True},
     "outline": None,
 }
+
+
+def aimed(light, view):
+    """The light with the ways to its lamps in the scene's axes."""
+    if not light.get("follows"):
+        return light
+    right, _up, back = view.axes()
+    level = np.array((back[0], back[1], 0)) / np.hypot(back[0], back[1])
+    axes = np.array((right, (0, 0, 1), level))
+    return {**light, **{name: (tuple(np.array(light[name][0]) @ axes), light[name][1]) for name in ("sun", "fill")}}
 
 
 @dataclass
@@ -139,6 +152,7 @@ def picture(triangles, colours, lit, view, size, light, fine=2):  # NOSONAR
     if light is None:
         image = np.where(hit[..., None], .0, 1.0) * np.ones(3)
         return finish(image, fine)
+    light = aimed(light, view)
     normals = np.cross(triangles[:, 1] - triangles[:, 0], triangles[:, 2] - triangles[:, 0])
     normals /= np.linalg.norm(normals, axis=1)[:, None] + 1e-12
     eye = view.middle + back * view.distance

@@ -8,14 +8,48 @@ import math
 from mathutils import Vector
 
 from fresh_mesh import Skin, blend, ellipse
+from fresh_people import TORSO_STOPS
+from kit_wardrobe_bottoms import PART, skirt_stops
 
 # roles a face can have until paint() gives it a swatch: body and cloth take one of three tones from the way the plane faces
 TONED = ("body", "cloth")
-UP = Vector((0, 0, 1))
+FOLD = .1               # how much higher the cloth behind a knee starts to go with the shin
 
 
 class Dark(Skin):
     """A skin painted by role. Roles: body, cloth (three tones each), void (the darkest), rim (torn edges), tip (their ends), light, light_dim."""
+
+    def vert(self, co, weights):
+        """A vertex held by its four strongest bones: a GLB keeps no more."""
+        if not isinstance(weights, str) and len(weights) > 4:
+            weights = dict(sorted(weights.items(), key=lambda held: -held[1])[:4])
+        return super().vert(co, weights)
+
+    def tear(self, first, line, *, back=False):
+        """A crack of light down the middle of the body made since face `first`: its seam is parted, so that no edge is cut and nothing opens when the body
+        bends. line: (height of a ring of the body, to the side, half width) from the top down, closed at both ends; back: down the back."""
+        seam = [self._on_seam(first, z, 1 if back else -1) for z, _aside, _half in line]
+        parted = {v: [self._beside(first, v, aside + sgn * half) for sgn in (1, -1)] for v, (_z, aside, half) in zip(seam[1:-1], line[1:-1])}
+        for i in range(first, len(self.faces)):
+            side = 0 if sum(self.verts[v].x for v in self.faces[i]) > 0 else 1
+            self.faces[i] = [parted[v][side] if v in parted else v for v in self.faces[i]]
+        now, self.group = self.group, self.groups[first]
+        pairs = [parted.get(v, (v, v)) for v in seam]
+        for (a, b), (c, d) in zip(pairs, pairs[1:]):
+            self.face(dict.fromkeys((a, b, d, c)), "light")
+        self.group = now
+
+    def _on_seam(self, first, z, way):
+        """The vertex of the front (way -1) or back (1) middle line at a height."""
+        near = {v for face in self.faces[first:] for v in face if abs(self.verts[v].x) < 1e-6 and abs(self.verts[v].z - z) < .004}
+        return max(near, key=lambda v: self.verts[v].y * way)
+
+    def _beside(self, first, v, x):
+        """A new vertex on the ring of v, at x."""
+        middle = self.verts[v]
+        ring = {i for face in self.faces[first:] if v in face for i in face if abs(self.verts[i].z - middle.z) < 1e-4 and self.verts[i].x * (x or 1) > 0}
+        other = self.verts[min(ring, key=lambda i: abs(self.verts[i].x))]
+        return self.vert(middle.lerp(other, x / other.x), self.weights[v])
 
     def paint(self, scheme):
         """Turn the roles into swatches: tops light, fronts and backs middle, sides and undersides dark, the same on both halves."""
@@ -29,11 +63,6 @@ class Dark(Skin):
             else:
                 self.colours[i] = scheme[role]
         self.inlays = [(span, outline, scheme[colour], where, axes) for span, outline, colour, where, axes in self.inlays]
-
-
-def outer(skin, first):
-    """The numbers of the faces made since `first` that show: not the linings."""
-    return {i for i in range(first, len(skin.faces)) if skin.colours[i] != "void"}
 
 
 def tone(normal):
@@ -90,9 +119,10 @@ def strand(skin, path, widths, bone, *, thick=.35, count=7, face=(0, 1, 0), colo
 class Cloth:
     """A sheet with two sides: rows of points from the top down (the same count each), closed round or open, and torn tongues along its hem."""
 
-    def __init__(self, skin, rows, weights, *, closed, thick=.010, role="cloth", inside="void", hem="rim", end="tip", edge=None):
+    def __init__(self, skin, rows, weights, *, closed, thick=.010, role="cloth", inside="void", hem="rim", end="tip", edge=None, lit=None):
         self.s, self.weights, self.closed, self.thick = skin, weights, closed, thick
         self.role, self.inside, self.hem, self.end, self.edge = role, inside, hem, end, edge or role
+        self.lit = lit or (-1, 0, 0, role)                                 # (column, first row, last row, role) of a tear with light in it, or of an edge
         self.rows = [[Vector(p) for p in row] for row in rows]
         self.n = len(self.rows[0])
         skin.part()
@@ -113,18 +143,29 @@ class Cloth:
     def spans(self):
         return range(self.n if self.closed else self.n - 1)
 
-    def sheet(self, tongues=(), top=True):
-        """Make the faces. tongues: (first column, last column, (dx, dy, dz) from the middle of its root to its point, bend); top: close the upper edge."""
+    def walls(self, r, lined):
+        """The faces between two rows, both walls cut along the same diagonal so that they fold alike; lined: whether the inner one is ever seen."""
+        s, n = self.s, self.n
+        column, first, last, marked = self.lit
+        for c in self.spans():
+            d = (c + 1) % n
+            role = marked if c == column and first <= r < last else self.role
+            s.face((self.out[r][c], self.out[r + 1][d], self.out[r][d]), role)
+            s.face((self.out[r][c], self.out[r + 1][c], self.out[r + 1][d]), role)
+            if lined:
+                s.face((self.inn[r][c], self.inn[r][d], self.inn[r + 1][d]), self.inside)
+                s.face((self.inn[r][c], self.inn[r + 1][d], self.inn[r + 1][c]), self.inside)
+        if not self.closed and lined:
+            for c in (0, n - 1):
+                s.face((self.out[r][c], self.inn[r][c], self.inn[r + 1][c], self.out[r + 1][c]), self.edge)
+
+    def sheet(self, tongues=(), lined=0):
+        """Make the faces. tongues: (first column, last column, (dx, dy, dz) from the middle of its root to its point, bend); lined: the first row that has
+        an inner wall (0: all have one, and the upper edge is closed)."""
         s, n = self.s, self.n
         for r in range(len(self.rows) - 1):
-            for c in self.spans():
-                d = (c + 1) % n
-                s.face((self.out[r][c], self.out[r + 1][c], self.out[r + 1][d], self.out[r][d]), self.role)
-                s.face((self.inn[r][c], self.inn[r][d], self.inn[r + 1][d], self.inn[r + 1][c]), self.inside)
-            if not self.closed:
-                for c in (0, n - 1):
-                    s.face((self.out[r][c], self.inn[r][c], self.inn[r + 1][c], self.out[r + 1][c]), self.edge)
-        if top:
+            self.walls(r, r >= lined)
+        if not lined:
             for c in self.spans():
                 d = (c + 1) % n
                 s.face((self.out[0][c], self.out[0][d], self.inn[0][d], self.inn[0][c]), self.edge)
@@ -162,6 +203,15 @@ class Cloth:
                 s.face(face[::-1] if flip else face, self.hem)
 
 
+def torn(rows, column, line):
+    """The rows with one column parted in two, so that the sheet has a tear of its own there. line: (to the side, half width) at each row."""
+    out = []
+    for row, (aside, half) in zip(rows, line):
+        middle = row[column] + Vector((aside, 0, 0))
+        out.append([*row[:column], middle + Vector((half, 0, 0)), middle - Vector((half, 0, 0)), *row[column + 1:]])
+    return out
+
+
 def around(z, w, front, back, count, *, y=None, power=.9, start=0.0, end=360.0):
     """count points round the body at height z, from the front by +x to the back: half width w, front and back the y of either. start and end in degrees from
     the front; a full round leaves out the last point."""
@@ -176,15 +226,16 @@ def around(z, w, front, back, count, *, y=None, power=.9, start=0.0, end=360.0):
     return out
 
 
-def skirt_weights(p, _i=0):
-    """Cloth below the waist goes with the leg on its side, lower down with that shin, like the people's coats."""
-    side = max(0.0, min(1.0, .5 + p.x / .16))
-    if p.z > 1.02:
-        return blend(p.z, [(1.02, "pelvis"), (1.10, "spine_01"), (1.22, "spine_02"), (1.37, "spine_03")])
-    leg = max(0.0, min(1.0, (1.02 - p.z) / .22)) * .92
-    shin = max(0.0, min(1.0, (.56 - p.z) / .16)) * leg
-    out = {"pelvis": 1.0 - leg}
-    for tag, share in (("l", side), ("r", 1.0 - side)):
-        out[f"thigh_{tag}"] = (leg - shin) * share
-        out[f"calf_{tag}"] = shin * share
+def skirt_weights(p, _ring=0):
+    """Cloth below the waist, weighted as the people's long skirts are (kit_wardrobe_bottoms.py): with the leg on its side by the leg's own stops, so that
+    the leg stays inside it; a narrow strip in the middle is shared."""
+    left = max(0.0, min(1.0, .5 + p.x / (2 * PART)))
+    out = {}
+    for tag, share in (("l", left), ("r", 1.0 - left)):
+        for bone, part in blend(max(p.z, .2), [(z, name.format(tag)) for z, name in skirt_stops(p, FOLD)]).items():
+            if bone != "pelvis":
+                out[bone] = out.get(bone, 0.0) + share * part
+    held = sum(out.values())
+    for bone, part in blend(p.z, TORSO_STOPS).items():                      # what the leg leaves to the hips
+        out[bone] = out.get(bone, 0.0) + part * (1.0 - held)
     return {bone: value for bone, value in out.items() if value > 1e-4}
