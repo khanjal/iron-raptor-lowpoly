@@ -1,11 +1,13 @@
 # The cheap checks: Python unit tests (manifest builder, axis conversion of the moving parts, catalog rules), the site consistency check (every manifest entry
 # has its GLB and thumbnail, valid fields, unique ids, every part names a node in the GLB at the right pivot, the page's files exist) and a syntax check of the
-# site's JavaScript. Standard library only, no Blender and no browser. The test modules run side by side
-# (tools/run_tests.py): one after another they reached the five-minute limit.
+# site's JavaScript. No browser. The unit tests are split over four runners (tools/run_tests.py --part), each running its modules side by side: on one runner
+# they took about six minutes. The "blender" job runs the tests that need Blender's Python (bpy), installed from PyPI.
 #
-# Runs on every pull request, on every push to main and by hand (Actions > Tests > Run workflow). The repository is public since 2026-10-23, where Actions on
-# the standard runners do not use the account's private-repository allowance. (While it was private on the Free plan, GitHub refused to start this job:
-# "recent account payments have failed or your spending limit needs to be increased".)
+# The last job is named "tests" and fails unless every other one succeeded: other tools read a check of that name.
+#
+# Runs on every pull request, on every push to main and by hand (Actions > Tests > Run workflow, or gh workflow run tests.yml --ref <branch>). The repository
+# is public since 2026-10-23, where Actions on the standard runners do not use the account's private-repository allowance. (While it was private on the Free
+# plan, GitHub refused to start this job: "recent account payments have failed or your spending limit needs to be increased".)
 name: Tests
 
 on:
@@ -17,17 +19,67 @@ on:
 permissions:
   contents: read
 
+# A new push to a pull request cancels the run on the commit it replaced. Every other run has a group of its own: one shared by the pushes to main would cancel
+# the waiting run even with cancel-in-progress off.
 concurrency:
-  group: tests-${{ github.ref }}
-  cancel-in-progress: true
+  group: tests-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  tests:
+  unit:
+    name: unit (${{ matrix.part }}/4)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 (2026-07-20)
+      - name: Unit tests
+        run: python3 tools/run_tests.py --timeout 240 --part ${{ matrix.part }}/4
+
+  site:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 (2026-07-20)
-      - name: Unit tests
-        run: python3 tools/run_tests.py --timeout 240
       - name: Site consistency
         run: python3 tools/check_site.py
+
+  blender:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 (2026-07-20)
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0 (2026-10-22)
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: .github/blender-requirements.txt
+      - name: Install Blender's Python
+        run: |
+          python -m pip install --only-binary :all: --require-hashes -r .github/blender-requirements.txt
+      # A skipped test fails the job: it would mean bpy was not found.
+      - name: Tests that need bpy
+        shell: bash
+        run: |
+          python -m unittest -v tests.test_fbx_export 2>&1 | tee bpy-tests.log
+          if grep -q skipped bpy-tests.log; then exit 1; fi
+
+  tests:
+    needs: [unit, site, blender]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Every job succeeded
+        shell: bash
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "$RESULTS"
+          [[ -n "$RESULTS" ]]
+          for result in $RESULTS; do
+            [[ "$result" == success ]] || exit 1
+          done

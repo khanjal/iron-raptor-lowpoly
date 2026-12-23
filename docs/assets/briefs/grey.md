@@ -65,4 +65,4 @@ Missing from the palette (nothing was added): a Grey's shadow tone one step dark
 
 | `GP_Grey_01` | Worker | Leader | Elder | Scout | Medic |
 | --- | --- | --- | --- | --- | --- |
-| 1,680 | 2,426 | 2,329 | 2,495 | 2,363 | 2,488 |
+| 1,680 | 2,418 | 2,332 | 2,478 | 2,358 | 2,490 |
