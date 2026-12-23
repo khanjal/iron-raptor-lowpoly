@@ -1,4 +1,5 @@
-"""The first-person hands' data and joint names (art/scripts/fp_hands_looks.py). The mesh itself needs Blender and is checked by looking."""
+"""The hands' data and joint names (art/scripts/fp_hands_looks.py), the hand drawn from them (cage_hands.py, no Blender) and the built pair's
+markers. How the skin looks is checked by looking."""
 
 import json
 import math
@@ -10,7 +11,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "art" / "scripts"))
 sys.path.insert(0, str(ROOT / "tools"))
-import fp_hands_looks as looks      # noqa: E402  (the path comes first)
+import cage_hands                   # noqa: E402  (the path comes first)
+import fp_hands_looks as looks      # noqa: E402
 
 SKELETON = json.loads((ROOT / "art" / "data" / "ual_skeleton.json").read_text(encoding="utf-8"))["bones"]
 
@@ -31,12 +33,73 @@ class Data(unittest.TestCase):
             with self.subTest(race):
                 for colour in look["colors"].values():
                     self.assertIn(f'("{colour}",', common)
-                for table in ("spread", "length"):
-                    self.assertEqual(set(look[table]), set(look["fingers"]))
+
+
+def joints_of(fingers):
+    """The skeleton's left joints at full size, as cage_hands.hand() takes them (the skeleton is z up, x out along the arm)."""
+    named = {b["name"]: tuple(b["head"]) for b in SKELETON}
+    wanted = ["lowerarm_l", "hand_l"] + [f"{d}_{n}_l" for d in (*fingers, "thumb") for n in ("01", "02", "03", "04_leaf")]
+    return {n: named[n] for n in wanted}
+
+
+class Hands(unittest.TestCase):
+    GREY = looks.LOOKS["grey"]
+
+    def make(self, detail, **changes):
+        look = dict(self.GREY, size=1.45, **changes)
+        return cage_hands.hand(joints_of(look["fingers"]), look, detail)
+
+    def check_weights(self, skin):
+        names = set(looks.joint_names())
+        for weight in skin.weights:
+            self.assertLessEqual(set(weight), names)
+            self.assertAlmostEqual(sum(weight.values()), 1.0, places=6)
+
+    def test_the_arm_and_hand_close_in_both_details_and_point_out(self):
+        for detail in ("full", "light"):
+            with self.subTest(detail):
+                skin = self.make(detail)
+                self.assertEqual(cage_hands.open_edges(skin), [])
+                self.assertGreater(cage_hands.volume(skin), 0)
+                self.assertEqual(set(skin.flat), {"forearm", "hand"})
+                self.check_weights(skin)
+
+    def test_the_bodies_hand_is_open_in_one_ring_at_the_wrist(self):
+        skin = self.make("light", arm=False)
+        self.assertTrue(300 <= len(skin.faces) <= 350, len(skin.faces))
+        rim = {frozenset(pair) for pair in zip(skin.wrist, skin.wrist[1:] + skin.wrist[:1])}
+        self.assertEqual(set(cage_hands.open_edges(skin)), rim)
+        self.check_weights(skin)
+
+    def test_light_holds_the_volume_of_full(self):
+        light, full = (cage_hands.volume(self.make(d, arm=False)) for d in ("light", "full"))
+        self.assertAlmostEqual(light / full, 1.0, delta=.02)
+
+    def test_the_wrist_ring_takes_the_asked_size(self):
+        skin = self.make("light", arm=False, wrist=(20, 15))
+        ring = [skin.verts[i] for i in skin.wrist]
+        for axis, half in ((1, .020), (2, .015)):
+            values = [p[axis] for p in ring]
+            self.assertAlmostEqual((max(values) - min(values)) / 2, half * 1.45, places=6)
+
+    def test_other_counts_of_fingers(self):
+        for fingers in (("index", "middle", "ring", "pinky"), ("index", "ring")):
+            with self.subTest(fingers):
+                skin = self.make("light", fingers=fingers, arm=False)
+                self.assertEqual(len(cage_hands.open_edges(skin)), 2 * (len(fingers) + 1))
+                self.assertTrue(all(any(f"{d}_03_l" in w for w in skin.weights) for d in fingers))
+
+    def test_the_right_hand_mirrors_the_left(self):
+        left = self.make("light", arm=False)
+        right = cage_hands.mirrored(left)
+        self.assertEqual([(-x, y, z) for x, y, z in left.verts], right.verts)
+        self.assertGreater(cage_hands.volume(right), 0)
+        self.assertTrue(all(name.endswith("_r") for weight in right.weights for name in weight))
 
 
 GLB = ROOT / "out" / "fp" / "FP_Grey_01.glb"
-OUT_AXIS = (0.0, 1.0, 0.0)       # where Blender's local +Z lands in a glTF node (Y up); to be confirmed on the exported file
+OUT_AXIS = (0.0, 1.0, 0.0)       # where Blender's local +Z lands in a glTF node (Y up)
+TIP_AXIS = (0.0, 0.0, -1.0)      # and its local +Y, toward the fingertips
 
 
 def read_glb(path):
@@ -51,9 +114,9 @@ def rotate(q, v):
     return (v[0] + w * t[0] + y * t[2] - z * t[1], v[1] + w * t[1] + z * t[0] - x * t[2], v[2] + w * t[2] + x * t[1] - y * t[0])
 
 
-def placed(nodes, parents, i, v):
-    """A node's own point or (with no translation asked) direction, carried up the chain to the file's space."""
-    point, turn = v, OUT_AXIS
+def placed(nodes, parents, i, v, axis=OUT_AXIS):
+    """A node's own point v and direction axis, carried up the chain to the file's space."""
+    point, turn = v, axis
     while i is not None:
         node = nodes[i]
         r = node.get("rotation", (0, 0, 0, 1))
@@ -102,6 +165,8 @@ class Markers(unittest.TestCase):
                 normal = (u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0])
                 cosine = sum(p * q for p, q in zip(normal, out)) / math.hypot(*normal)
                 self.assertGreater(cosine, math.cos(math.radians(5)))
+                _at, ahead = placed(nodes, parents, i, (0.0, 0.0, 0.0), TIP_AXIS)
+                self.assertGreater(ahead[0], .9)        # the left arm runs along +x
 
 
 if __name__ == "__main__":

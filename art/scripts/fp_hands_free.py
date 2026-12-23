@@ -1,20 +1,19 @@
-"""The caged first-person hand's poses: open (relaxed), fist, point and a held ball, written for fp_hand_cage.py and its pictures.
+"""The free first-person hands' poses, solved on the skin: open (relaxed), fist, point, pinch, grip (a 3 cm handle) and a held ball.
 
-Run (headless bpy):  python art/scripts/fp_hand_cage_poses.py   -> out/fp/poses_cage.json
+Run (headless bpy):  python art/scripts/fp_hands_free.py [open fist point pinch grip ball]   -> art/data/fp_hand_poses.json (those named)
 """
 
-import json
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import fp_hand_cage as cage         # noqa: E402  (the path comes first)
-import fp_hands as fh               # noqa: E402
-import fp_hands_fist as fist        # noqa: E402
+import fp_hands as fh               # noqa: E402  (the path comes first)
+import fp_hands_looks as looks      # noqa: E402
 import fp_hands_pose as fp          # noqa: E402
 from mathutils import Vector        # noqa: E402
 from mathutils.bvhtree import BVHTree           # noqa: E402
 
+VIEWS = (Vector((0, 1, 0)), Vector((-.15, 1, -.3)).normalized())     # looking in from the thumb's side: level, and as the fist is pictured
 OPEN = {"index": ((6, 12, 8), -5), "middle": ((9, 14, 9), 0), "ring": ((13, 17, 11), 5)}      # curls, spread
 OPEN_THUMB = (-6, 2, 0, 8, 10)
 CURLS = {"index": (55, 120, 4), "middle": (51, 121, 0), "ring": (46, 124, -4)}      # first two joints, spread
@@ -30,6 +29,54 @@ THUMB_STARTS = ((-15, 0, 0, 5, 20), (-5, 8, 20, 30, 48), (-20, 10, 0, 35, 45), (
 
 # After that solve the thumb's two outer joints bend on together, by as much (degrees, at most) as keeps the skin clear of the fingers.
 MORE, CLEAR = 20, 1.0           # CLEAR: mm of skin inside skin allowed
+
+
+class Sight:
+    """Parallel rays from one side over the hand past the wrist, and the background they shut in."""
+
+    def __init__(self, arm, points, way, step):
+        way = Vector((way.x * arm.sgn, way.y, way.z))
+        self.way, self.step = way, step
+        self.across = way.cross(Z).normalized()
+        self.up = self.across.cross(way)
+        wrist = arm.head[f"hand_{arm.side}"].x
+        ahead = [p for p in points.values() if (p.x - wrist) * arm.sgn > 0]
+        spans = [(min(p.dot(v) for p in ahead), max(p.dot(v) for p in ahead)) for v in (self.across, self.up)]
+        self.low = [s[0] - step for s in spans]
+        self.size = [int((s[1] - s[0]) / step) + 3 for s in spans]
+
+    def misses(self, found, cells=None):
+        """The cells whose ray passes the mesh by."""
+        cells = cells if cells is not None else [(i, k) for i in range(self.size[0]) for k in range(self.size[1])]
+        out = set()
+        for i, k in cells:
+            start = self.across * (self.low[0] + i * self.step) + self.up * (self.low[1] + k * self.step) - self.way * .6
+            if found.ray_cast(start, self.way)[0] is None:
+                out.add((i, k))
+        return out
+
+    def shut_in(self, miss):
+        """mm2 of the missed cells that do not reach the picture's edge."""
+        edge = [c for c in miss if c[0] in (0, self.size[0] - 1) or c[1] in (0, self.size[1] - 1)]
+        outside = set(edge)
+        while edge:
+            i, k = edge.pop()
+            for near in ((i + 1, k), (i - 1, k), (i, k + 1), (i, k - 1)):
+                if near in miss and near not in outside:
+                    outside.add(near)
+                    edge.append(near)
+        return len(miss - outside) * (self.step * 1000) ** 2
+
+
+def see_through(arm, pose, step=.001):
+    """The enclosed see-through of a posed hand from each of the VIEWS, in mm2."""
+    points = arm.points(pose)
+    found = fp.tree(arm, points, lambda part: part != "arm")
+    out = []
+    for way in VIEWS:
+        sight = Sight(arm, points, way, step)
+        out.append(sight.shut_in(sight.misses(found)))
+    return out
 
 
 def relaxed(arm):
@@ -77,7 +124,7 @@ class Beside:
         self.ids = sorted({i for f in self.outer for i in f})
         order = {i: n for n, i in enumerate(self.ids)}
         self.packed = [[order[i] for i in f] for f in self.outer]
-        self.sights = [fist.Sight(arm, posed, way, .0025) for way in fist.VIEWS]
+        self.sights = [Sight(arm, posed, way, .0025) for way in VIEWS]
         self.segment, self.end = arm.led_by("thumb_02_l"), arm.led_by("thumb_03_l")
         bent = [i for d in ("index", "middle") for i in arm.led_by(f"{d}_02_l")]
         self.level = fp.centre_of(posed[i] for i in bent).z          # the thumb's end stays on the palm's side of this
@@ -142,14 +189,14 @@ def hook(arm, pose):
 def closed(arm, name):
     """The fist, or the same with the index finger straight."""
     pose = arm.rest()
-    curled = [d for d in cage.GREY["fingers"] if name == "fist" or d != "index"]
+    curled = [d for d in arm.frame.look["fingers"] if name == "fist" or d != "index"]
     if name == "point":
         arm.finger(pose, "index", (0, 3, 3))
     print(name, "last joints", {digit: curl(arm, pose, digit) for digit in curled})
     Beside(arm, pose, curled[0], THUMB_AT[name]).solve()
     hook(arm, pose)
     pairs, deep, worst = fp.crossings(arm, pose)
-    print(name, "see-through mm2 (level, pictured)", [round(v) for v in fist.see_through(arm, pose)], "crossing pairs", pairs, round(deep, 1), worst)
+    print(name, "see-through mm2 (level, pictured)", [round(v) for v in see_through(arm, pose)], "crossing pairs", pairs, round(deep, 1), worst)
     return pose
 
 
@@ -173,22 +220,64 @@ def ball(arm):
     def sdf(p):
         return (p - at).length - radius
 
-    for digit, spread in zip(cage.GREY["fingers"], (-6, 0, 6)):
+    for digit, spread in zip(arm.frame.look["fingers"], (-6, 0, 6)):
         fp.close_finger(arm, pose, digit, sdf, spread)
     fp.wrap_thumb(arm, pose, sdf, at + Vector((0, -radius * .6, -radius * .8)))
     print("BALL gap mm", {d: round(min(map(sdf, fp.surface(arm, arm.points(pose)) if d == "all" else
-                                           arm.points(pose, arm.digit_verts(d)).values())) * 1000, 2) for d in (*cage.GREY["fingers"], "thumb", "all")})
+                                           arm.points(pose, arm.digit_verts(d)).values())) * 1000, 2) for d in (*arm.frame.look["fingers"], "thumb", "all")})
+    return pose
+
+
+def pinched(arm):
+    """The first finger bent toward the thumb, the thumb's pad against its tip."""
+    pose, first = arm.rest(), arm.frame.look["fingers"][0]
+    for digit, curls, spread in zip(arm.frame.look["fingers"], ((38, 52, 32), (24, 34, 20), (30, 42, 26)), (0, 2, 6)):
+        arm.finger(pose, digit, curls, spread)
+    index = fp.tree(arm, arm.points(pose), lambda part: part == f"{first}3")
+    end = fp.tip_end(arm, first)
+    tip = arm.points(pose, [end])[end]
+    mine = arm.verts_of("thumb3")
+
+    def goal(thumb, _chain):
+        gap = min(index.find_nearest(thumb[i])[3] - 2 * fp.inside(index, thumb[i]) for i in mine)
+        return abs(gap - fp.CONTACT) * 400 + (fp.centre_of(thumb[i] for i in mine) - tip).length * 15
+
+    fp.thumb_search(arm, pose, goal, start=(25, 15, 0, 25, 30))
+    print(f"pinch gap mm {min(index.find_nearest(p)[3] for p in arm.points(pose, mine).values()) * 1000:.2f}")
+    return pose
+
+
+def gripped(arm):
+    """Closed on a 3 cm handle that runs across the palm at the slot."""
+    pose = arm.rest()
+    at = handle_point(arm)
+    sdf = fp.handle_sdf(at, fp.Y)
+    for digit in arm.frame.look["fingers"]:
+        fp.close_finger(arm, pose, digit, sdf)
+    fp.wrap_thumb(arm, pose, sdf, at + Vector((0, -.022, -(fp.HANDLE_R + .006))))
+    print(f"grip deepest mm {min(map(sdf, fp.surface(arm, arm.points(pose)))) * 1000:.2f}")
+    return pose
+
+
+def handle_point(arm, x=.070):
+    """Where a gripped handle's axis crosses the hand, in the rest pose's directions."""
+    return arm.head[f"hand_{arm.side}"] + Vector((arm.sgn * x, -.004, -(arm.frame.look["under"] + fp.HANDLE_R - .0005)))
+
+
+def solve(arm, name):
+    made = {"open": relaxed, "ball": ball, "pinch": pinched, "grip": gripped}
+    pose = made[name](arm) if name in made else closed(arm, name)
+    pairs, deep, worst = fp.crossings(arm, pose)
+    print(name, "crossing pairs", pairs, "deepest mm", round(deep, 1), worst, flush=True)
     return pose
 
 
 def main(argv):
     """The named poses solved again, the others kept."""
-    frame = fh.Frame(fh.looks.LOOKS["grey"])
-    arm = fp.Arm(frame, "l", cage.arm_skins(frame)["l"])
-    poses = json.loads(cage.POSES.read_text(encoding="utf-8")) if cage.POSES.exists() else {}
-    for name in argv or ("open", "fist", "point", "ball"):
-        poses[name] = fp.packed(relaxed(arm) if name == "open" else ball(arm) if name == "ball" else closed(arm, name))
-        cage.POSES.write_text(json.dumps(poses), encoding="utf-8")
+    frame = fh.Frame(looks.LOOKS["grey"])
+    arm = fp.Arm(frame, "l", fh.arm_skins(frame)["l"])
+    for name in argv or ("open", "fist", "point", "pinch", "grip", "ball"):
+        fp.keep(name, fp.packed(solve(arm, name)))
 
 
 if __name__ == "__main__":

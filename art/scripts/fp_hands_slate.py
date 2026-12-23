@@ -1,13 +1,12 @@
-"""The caged first-person hands holding the slate (AD_GreySlate_01), a flat handheld display, at its two lower side edges: each thumb laid
+"""The first-person hands holding the slate (AD_GreySlate_01), a flat handheld display, at its two lower side edges: each thumb laid
 on the front of the frame, pointing inward and up, fingers spread behind. The model's GLB is only read; its empties Grip_L and Grip_R are
 the places of the hold.
 
-Run (headless bpy):  python art/scripts/fp_hand_cage_slate.py [--device out/fp/in/final/AD_GreySlate_01.glb] [--render-only]
-                         -> out/fp/poses_cage_slate.json, out/fp/cage_slate_{eyes,above,behind,thumb}.png and the measurements
-                     python art/scripts/fp_hand_cage_slate.py --sheet   -> out/fp/new_slate.png (needs Pillow, no Blender)
+Run (headless bpy):  python art/scripts/fp_hands_slate.py [--device out/fp/in/final/AD_GreySlate_01.glb] [--render-only]
+                         -> art/data/fp_hand_poses.json, out/fp/slate_{eyes,above,behind,thumb}.png and the measurements
+                     python art/scripts/fp_hands_slate.py --sheet   -> out/fp/new_slate.png (needs Pillow, no Blender)
 """
 
-import json
 import math
 import sys
 from pathlib import Path
@@ -16,7 +15,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import fp_hands_views as base       # noqa: E402  (the path comes first)
 
 OUT, SIZE = base.OUT, base.SIZE
-SAVED = OUT / "poses_cage_slate.json"
 DEVICE = OUT / "in" / "final" / "AD_GreySlate_01.glb"
 HALF = (.220, .140)                                 # half the slate's width and height
 SCREEN = (.180, .110)                               # half the screen's: the thumbs stay outside it
@@ -122,29 +120,6 @@ class Slate:
         return max(0.0, min(SCREEN[0] - abs(a), SCREEN[1] - abs(b))) if c > self.front - .010 else 0.0
 
 
-def elbow_pose(fp, arm, wrist, turn, phi, pose):
-    """The elbow at angle phi of its circle round the line from the shoulder to the wrist; returns how far the wrist is out of reach."""
-    from mathutils import Vector
-    line = wrist - arm.shoulder
-    length, n = line.length, line.normalized()
-    missing = max(0.0, length - (arm.upper + arm.fore))
-    length = max(min(length, arm.upper + arm.fore - 1e-5), abs(arm.upper - arm.fore) + 1e-4)
-    x = (arm.upper ** 2 - arm.fore ** 2 + length ** 2) / (2 * length)
-    radius = math.sqrt(max(arm.upper ** 2 - x * x, 0))
-    out = Vector((arm.sgn, 0, 0))
-    a = (out - n * out.dot(n)).normalized()             # phi 0: the elbow straight out to the side
-    b = n.cross(a)
-    elbow = arm.shoulder + n * x + (a * math.cos(math.radians(phi)) + b * math.sin(math.radians(phi)) * arm.sgn) * radius
-    d = (wrist - elbow).normalized()
-    pose.update(elbow=elbow, hand=turn, lower=fp.aim(arm.rest_x, fp.Z, d, turn @ fp.Z))
-    return missing
-
-
-def wrist_bend(arm, pose):
-    """Degrees between the forearm and the hand."""
-    return math.degrees((pose["lower"] @ arm.rest_x).angle(pose["hand"] @ arm.rest_x))
-
-
 def place(fp, arm, slate, q):
     """The left hand at q: the wrist from the grip (across, up, out), the hand's way (up, behind, roll), the elbow and the thumb's angles."""
     across, up, out, rise, back, roll, phi = q[:7]
@@ -153,7 +128,7 @@ def place(fp, arm, slate, q):
     normal = fp.rot(along, roll) @ (-slate.n - along * (-slate.n).dot(along)).normalized()
     pose = arm.rest()
     wrist = slate.at(slate.grip[0] + across, slate.grip[1] + up, slate.grip[2] + out)
-    missing = elbow_pose(fp, arm, wrist, arm.hand_turn(along, normal), phi, pose)
+    missing = fp.elbow_pose(arm, wrist, arm.hand_turn(along, normal), phi, pose)
     arm.thumb(pose, q[7:12])
     return pose, missing
 
@@ -187,7 +162,7 @@ def arm_cost(fp, arm, slate, q, body):
     pose, missing = place(fp, arm, slate, q)
     shift = q[12:14]
     chain = arm.chain(pose)
-    bend = wrist_bend(arm, pose)
+    bend = fp.wrist_bend(arm, pose)
     points = arm.points(pose, body, chain)
     dists = [slate.face(p) for p in points.values()]
     cost = missing * 6000 + max(0.0, bend - (BEND - 3)) * .6 + bend * .004 + sum(max(0.0, -d - .001) for d in dists) * 240
@@ -267,9 +242,9 @@ def solve(fp, arm, model):
         found = sorted((fp.climb(cost, start, limits, 1100, .14, seed) for seed, start in enumerate(first)), key=lambda r: r[1])
         pose, missing = place(fp, arm, slate, found[0][0])
         low, high, angle, _pad = thumb_off(fp, arm, slate, pose, found[0][0][12:])
-        print(f"SLATE at {distance} m: out of reach {missing * 1000:.1f} mm, wrist bend {wrist_bend(arm, pose):.0f}, thumb joint "
+        print(f"SLATE at {distance} m: out of reach {missing * 1000:.1f} mm, wrist bend {fp.wrist_bend(arm, pose):.0f}, thumb joint "
               f"{low * 1000:.0f} mm, end {high * 1000:.0f} mm, {math.degrees(angle):.0f} deg off, cost {found[0][1]:.2f}", flush=True)
-        if missing < .0005 and wrist_bend(arm, pose) <= BEND and max(low, high) < .007 and angle < math.radians(15):
+        if missing < .0005 and fp.wrist_bend(arm, pose) <= BEND and max(low, high) < .007 and angle < math.radians(15):
             break
     tries = []
     for q, value in found[:3]:
@@ -311,7 +286,7 @@ def measure(fp, arm, slate, pose, shift):
     angle = math.degrees(math.atan2(along.dot(slate.u), -along.dot(slate.s)))
     pad = [slate.local(points[i]) for i in arm.verts_of("thumb3")]
     pairs, deep, _worst = fp.crossings(arm, pose)
-    print(f"SLATE distance {slate.distance} m, wrist bend {wrist_bend(arm, pose):.0f} deg; gaps mm {mm}; thumb thirds "
+    print(f"SLATE distance {slate.distance} m, wrist bend {fp.wrist_bend(arm, pose):.0f} deg; gaps mm {mm}; thumb thirds "
           f"{[round(g * 1000, 2) for g in thirds(fp, arm, slate, pose, points)]}; thumb points {angle:.0f} deg up from inward, "
           f"last segment across {min(p[0] for p in pad) * 1000:.0f}..{max(p[0] for p in pad) * 1000:.0f} mm (screen 180, edge 220), "
           f"over the screen {max(slate.over_screen(points[i]) for i in arm.digit_verts('thumb')) * 1000:.1f} mm; "
@@ -354,7 +329,7 @@ def shoot(studio, slate, left):
             camera.lens = 18 / math.tan(math.radians({"eyes": 90, "above": 50, "behind": 50}[view]) / 2)
             eye = {"eyes": Vector(), "above": slate.at(.22, .30, .50), "behind": slate.at(.16, .10, -.60)}[view]
             studio.aim(eye, slate.c, z)
-        studio.render(f"cage_slate_{view}")
+        studio.render(f"slate_{view}")
 
 
 def sheet():
@@ -363,7 +338,7 @@ def sheet():
     pen = ImageDraw.Draw(whole)
     for n, (view, label) in enumerate(VIEWS.items()):
         x, y = n % 2 * SIZE, n // 2 * (SIZE + 30)
-        whole.paste(Image.open(OUT / f"cage_slate_{view}.png"), (x, y + 30))
+        whole.paste(Image.open(OUT / f"slate_{view}.png"), (x, y + 30))
         pen.text((x + 10, y + 8), label, fill="black", font_size=18)
     whole.save(OUT / "new_slate.png")
     print("SHEET", OUT / "new_slate.png")
@@ -373,19 +348,18 @@ def main(argv):
     if "--sheet" in argv:
         sheet()
         return
-    import fp_hand_cage_views as views
+    import fp_hands_views as views
     path = Path(argv[argv.index("--device") + 1]).resolve() if "--device" in argv else DEVICE
-    studio = views.CageStudio()
+    studio = views.Studio()
     fp, arm = studio.fp, studio.arms["l"]
     model = Model(path)
     if "--render-only" in argv:
-        data = json.loads(SAVED.read_text(encoding="utf-8"))
+        data = fp.saved()["slate"]
         slate, left, shift = Slate(model, data["distance"]), fp.unpacked(data["l"]), data["shift"]
     else:
         slate, left, shift = solve(fp, arm, model)
     ease(fp, arm, slate, left)
-    SAVED.write_text(json.dumps({"distance": slate.distance, "shift": shift, "l": fp.packed(left), "r": fp.packed(fp.mirrored_pose(left))}),
-                     encoding="utf-8")
+    fp.keep("slate", {"distance": slate.distance, "shift": shift, "l": fp.packed(left), "r": fp.packed(fp.mirrored_pose(left))})
     measure(fp, arm, slate, left, shift)
     shoot(studio, slate, left)
 

@@ -1,7 +1,6 @@
-"""Still poses of the first-person hands (fp_hands.py) and their measurements: open, fist, point, pinch and grip, and the helpers that lay a hand
-on a thing (fp_hands_device.py). Everything is solved on the skin itself (linear blend, as an engine does it), so what is measured is what is drawn.
-
-Run (headless bpy):  python art/scripts/fp_hands_pose.py   -> out/fp/poses_poses.json
+"""One arm of the first-person pair, posed, and the helpers that lay a hand on a thing: used by the solvers (fp_hands_free.py,
+fp_hands_device.py, fp_hands_slate.py) and by the clips of fp_hands.py. Everything is worked on the skin itself (linear blend, as an engine does
+it), so what is measured is what is drawn. The solved poses are kept in art/data/fp_hand_poses.json.
 """
 
 import json
@@ -19,9 +18,6 @@ from mathutils.bvhtree import BVHTree                               # noqa: E402
 X, Y, Z = fh.X, fh.Y, fh.Z
 CONTACT = -0.0005
 HANDLE_R, HANDLE_LEN = 0.015, 0.090
-FIST = (58, 134, 20)
-FIST_LIMITS = [(52, 68), (122, 140), (0, 95)]     # degrees at a rolled finger's three joints
-FIST_THUMB = [(-45, 100), (-80, 110), (-130, 130), (-10, 90), (0, 90)]     # opposed: the root turns about its own length too
 
 
 def basis(d, u):
@@ -286,30 +282,30 @@ def close_finger(arm, pose, digit, sdf, spread=0.0):
     return curls
 
 
-# ------------------------------------------------------------------------------------------------ the five poses
-def make_fist(arm, pose, digit, spread):
-    """Roll a finger into the hand: its tip in the palm and its middle segment lying as close to the palm as it goes."""
-    posed = arm.points(pose)
-    palm = tree(arm, posed, lambda part: part == "palm")
-    tips, middle = arm.verts_of(f"{digit}3"), arm.verts_of(f"{digit}2")
-
-    def cost(curls):
-        arm.finger(pose, digit, curls, spread)
-        points = arm.points(pose, arm.digit_verts(digit))
-        gap = min(palm.find_nearest(points[i])[3] - 2 * inside(palm, points[i]) for i in tips)
-        lies = sorted(palm.find_nearest(points[i])[3] for i in middle)[:len(middle) // 3]
-        sunk = sum(inside(palm, p) for p in points.values())
-        return abs(gap - CONTACT) * 1500 + sum(lies) / len(lies) * 90 + sunk * 100
-
-    best, _v = climb(cost, FIST, FIST_LIMITS, 220, .2)
-    arm.finger(pose, digit, best, spread)
-
-
-def fingers(arm, pose, curls, spreads=(0, 0, 0)):
-    for digit, curl, spread in zip(arm.frame.look["fingers"], curls, spreads):
-        arm.finger(pose, digit, curl, spread)
+# ------------------------------------------------------------------------------------------------ the elbow by its angle
+def elbow_pose(arm, wrist, turn, phi, pose):
+    """The elbow at angle phi of its circle round the line from the shoulder to the wrist; returns how far the wrist is out of reach."""
+    line = wrist - arm.shoulder
+    length, n = line.length, line.normalized()
+    missing = max(0.0, length - (arm.upper + arm.fore))
+    length = max(min(length, arm.upper + arm.fore - 1e-5), abs(arm.upper - arm.fore) + 1e-4)
+    x = (arm.upper ** 2 - arm.fore ** 2 + length ** 2) / (2 * length)
+    radius = math.sqrt(max(arm.upper ** 2 - x * x, 0))
+    out = Vector((arm.sgn, 0, 0))
+    a = (out - n * out.dot(n)).normalized()             # phi 0: the elbow straight out to the side
+    b = n.cross(a)
+    elbow = arm.shoulder + n * x + (a * math.cos(math.radians(phi)) + b * math.sin(math.radians(phi)) * arm.sgn) * radius
+    d = (wrist - elbow).normalized()
+    pose.update(elbow=elbow, hand=turn, lower=aim(arm.rest_x, Z, d, turn @ Z))
+    return missing
 
 
+def wrist_bend(arm, pose):
+    """Degrees between the forearm and the hand."""
+    return math.degrees((pose["lower"] @ arm.rest_x).angle(pose["hand"] @ arm.rest_x))
+
+
+# ------------------------------------------------------------------------------------------------ digits against things
 def tip_end(arm, digit):
     """The vertex at the very end of a digit."""
     root = arm.head[f"{digit}_01_{arm.side}"]
@@ -319,56 +315,6 @@ def tip_end(arm, digit):
 def centre_of(points):
     points = list(points)
     return sum(points, Vector()) / len(points)
-
-
-WINDOWS = (Vector((0, 1, 0)), Vector((-.15, 1, -.3)).normalized())     # ways of looking in from the thumb's side
-
-
-def windows(arm, pose, step=.0016):
-    """Rays from the thumb's side that pass between the palm and the rolled fingers: the see-through a thumb has to cover."""
-    posed = arm.points(pose)
-    faces = [ids for ids, part, _r in arm.skin.faces if not part.startswith("thumb")]
-    hand = BVHTree.FromPolygons([posed[i] for i in range(len(posed))], faces)
-    knuckle = arm.head[f"hand_{arm.side}"].x
-    ahead = [p for p in posed.values() if (p.x - knuckle) * arm.sgn > .012]
-    out = []
-    for d in WINDOWS:
-        across = d.cross(Z).normalized()
-        up = across.cross(d)
-        spans = [(min(p.dot(v) for p in ahead), max(p.dot(v) for p in ahead)) for v in (across, up)]
-        for i in range(int((spans[0][1] - spans[0][0]) / step) + 1):
-            open_run, under = [], False
-            for k in range(int((spans[1][1] - spans[1][0]) / step) + 1):
-                start = across * (spans[0][0] + i * step) + up * (spans[1][0] + k * step) - d * .6
-                if hand.ray_cast(start, d)[0] is None:
-                    if under:
-                        open_run.append((start, d))
-                else:                                   # closed again from above: what lay between was a window
-                    out += open_run
-                    open_run, under = [], True
-    return out
-
-
-def see_through(arm, thumb, rays):
-    """The share of the windows the thumb leaves open."""
-    ids = arm.verts_of("thumb1", "thumb2", "thumb3")
-    order = {i: n for n, i in enumerate(ids)}
-    faces = [[order[i] for i in f] for f, part, _r in arm.skin.faces if part.startswith("thumb") and set(f) <= order.keys()]
-    found = BVHTree.FromPolygons([thumb[i] for i in ids], faces)
-    return sum(1 for start, d in rays if found.ray_cast(start, d)[0] is None) / max(1, len(rays))
-
-
-def thumb_reach(arm, pose, targets, pads):
-    """Aim the thumb's three bones from the joint outward at three targets, each pad turned the way `pads` says."""
-    side = arm.side
-    bones = [f"thumb_0{n}_{side}" for n in ("1", "2", "3")] + [f"thumb_04_leaf_{side}"]
-    flex = Vector((0, .7, -.7))
-    parent, at = pose["hand"], arm.chain(pose)[bones[0]][1]
-    for bone, child, target, pad in zip(bones, bones[1:], targets, pads):
-        rest = arm.head[child] - arm.head[bone]
-        turn = aim(rest, flex.cross(rest), target - at, pad)
-        pose["local"][bone] = parent.inverted() @ turn
-        parent, at = turn, at + turn @ rest
 
 
 def lie_along(arm, thumb, ids, start, stop, surface):
@@ -382,139 +328,8 @@ def lie_along(arm, thumb, ids, start, stop, surface):
     return max(thirds.values(), default=1.0)
 
 
-def thumb_across(arm, pose, first, second):
-    """The thumb opposed and laid along the outside of two curled fingers' middle segments: out from its root to the side, then forward on
-    the first finger's middle segment and across to the second's."""
-    posed = arm.points(pose)
-    thick = (arm.frame.look["finger"]["pip"] + arm.frame.look["thumb"]["dip"]) * .9
-    mids = [centre_of(posed[i] for i in arm.verts_of(f"{d}2")) for d in (first, second)]
-    fingers_under = tree(arm, posed, lambda part: part in (f"{first}2", f"{second}2", f"{first}1", f"{second}1"))
-    skin = tree(arm, posed, lambda part: not part.startswith("thumb") and part != "arm")
-    segments = [arm.led_by(f"thumb_02_{arm.side}"), arm.led_by(f"thumb_03_{arm.side}")]
-    rays = windows(arm, pose)
-    x = arm.head[f"hand_{arm.side}"].x + arm.sgn * .045
-    wrist = arm.head[f"hand_{arm.side}"].x
-    start = [wrist + arm.sgn * .034, mids[0].y - .022, mids[0].z - .008, mids[0].x - arm.sgn * .016, mids[0].y, mids[0].z - thick,
-             mids[1].x - arm.sgn * .008, mids[1].y + .004, mids[1].z - thick, .3]
-    room = [.014] * 9 + [1.0]
-
-    def shape(found):
-        points = [Vector(found[i:i + 3]) for i in (0, 3, 6)]
-        pad = Vector((0, found[9], 1))
-        thumb_reach(arm, pose, points, (pad, pad, pad))
-        return arm.points(pose, arm.digit_verts("thumb"))
-
-    across = tree(arm, posed, lambda part: part == f"{second}2")
-    end = tip_end(arm, "thumb")
-    joints = [f"thumb_0{n}_{arm.side}" for n in ("2", "3")] + [f"thumb_04_leaf_{arm.side}"]
-
-    def cost(found):
-        thumb = shape(found)
-        chain = arm.chain(pose)
-        low, mid, high = (chain[j][1] for j in joints)
-        bend = math.degrees((mid - low).angle(high - mid))
-        hook = max(0.0, 22 - bend) + max(0.0, bend - 33)
-        lies = lie_along(arm, thumb, segments[0], low, mid, fingers_under) + sum(
-            sorted(fingers_under.find_nearest(thumb[i])[3] for i in segments[1])[:len(segments[1]) // 4]) / (len(segments[1]) // 4)
-        rest = across.find_nearest(thumb[end])[3]
-        askew = 1 - abs((high - mid).normalized().y)             # the last segment runs across the fingers
-        probes = list(thumb.values()) + middles(thumb, faces)
-        sunk = [inside(skin, p) for p in probes]
-        crossed = len(skin.overlap(BVHTree.FromPolygons([thumb.get(i, Vector()) for i in range(last)], faces)))
-        under = sum(max(0.0, centre_of(thumb[i] for i in ids).z - mids[0].z + thick * .15) for ids in segments)
-        return askew * 12 + hook * .8 + rest * 1500 + lies * 1600 + crossed * .5 + sum(sunk) * 120 + max(sunk) * 3500 + under * 2500 + see_through(arm, thumb, rays) * 25
-
-    outer = set(arm.digit_verts("thumb", 2))
-    faces = [f for f, _part, _r in arm.skin.faces if set(f) <= outer]
-    last = max(outer) + 1
-    limits = [(v - r, v + r) for v, r in zip(start, room)]
-    best, value = min((climb(cost, start, limits, 900, .18, seed) for seed in (1, 2, 3, 4)), key=lambda r: r[1])
-    thumb = shape(best)
-    chain = arm.chain(pose)
-    low, mid, high = (chain[j][1] for j in joints)
-    print("THUMB last segment off across, degrees", round(math.degrees(math.acos(abs((high - mid).normalized().y)))))
-    print("THUMB last joint bend", round(math.degrees((mid - low).angle(high - mid))), "tip from second finger mm",
-          round(across.find_nearest(thumb[end])[3] * 1000, 1))
-    print("THUMB cost", round(value, 2), "windows", len(rays), "left open", round(see_through(arm, thumb, rays), 2))
-
-
-def make_pose(arm, name):
-    pose = arm.rest()
-    first = arm.frame.look["fingers"][0]
-    if name == "open":
-        fingers(arm, pose, [(-2, 3, 3)] * 3, (-7, 0, 7))
-        arm.thumb(pose, (-4, -4, 0, 4, 4))
-    elif name == "fist":
-        for digit, spread in zip(arm.frame.look["fingers"], (3, 0, -3)):
-            make_fist(arm, pose, digit, spread)
-        thumb_across(arm, pose, *arm.frame.look["fingers"][:2])
-    elif name == "point":
-        arm.finger(pose, first, (0, 3, 3))
-        for digit in arm.frame.look["fingers"][1:]:
-            make_fist(arm, pose, digit, 0)
-        thumb_across(arm, pose, *arm.frame.look["fingers"][1:3])
-    elif name == "ball":
-        hold_ball(arm, pose)
-    elif name == "pinch":
-        fingers(arm, pose, [(38, 52, 32), (24, 34, 20), (30, 42, 26)], (0, 2, 6))
-        pinch(arm, pose, first)
-    else:
-        grip(arm, pose)
-    return pose
-
-
-def ball_point(arm):
-    """Where the middle of a held ball is, in the rest pose's directions: under the palm, at the knuckles."""
-    wrist = arm.head[f"hand_{arm.side}"]
-    radius, under = arm.frame.look["ball"], arm.frame.look["palm"][-1][3]
-    return wrist + Vector((arm.sgn * .068, -.008, -(under + radius - .0005)))
-
-
-def hold_ball(arm, pose):
-    """The fingers and the thumb closed on a ball, touching it."""
-    centre, radius = ball_point(arm), arm.frame.look["ball"]
-
-    def sdf(p):
-        return (p - centre).length - radius
-
-    for digit, spread in zip(arm.frame.look["fingers"], (-6, 0, 6)):
-        close_finger(arm, pose, digit, sdf, spread)
-    wrap_thumb(arm, pose, sdf, centre + Vector((0, -radius * .6, -radius * .8)))
-
-
-def pinch(arm, pose, first):
-    end = max(arm.verts_of(f"{first}3"), key=lambda i: (arm.skin.verts[i] - arm.head[f"{first}_01_{arm.side}"]).length)
-    pads = arm.verts_of(f"{first}3")
-    index = tree(arm, arm.points(pose), lambda part: part == f"{first}3")
-    tip = arm.points(pose, [end])[end]
-    mine = arm.verts_of("thumb3")
-
-    def goal(thumb, _chain):
-        gap = min(index.find_nearest(thumb[i])[3] - 2 * inside(index, thumb[i]) for i in mine)
-        mean = sum((thumb[i] for i in mine), Vector()) / len(mine)
-        return abs(gap - CONTACT) * 400 + (mean - tip).length * 15
-
-    thumb_search(arm, pose, goal, start=(25, 15, 0, 25, 30))
-    return pads
-
-
-def grip(arm, pose):
-    """Closed on a 3 cm handle that runs across the palm at the slot."""
-    wrist = arm.head[f"hand_{arm.side}"]
-    at = handle_point(arm, wrist)
-    sdf = handle_sdf(at, Y)
-    for digit in arm.frame.look["fingers"]:
-        close_finger(arm, pose, digit, sdf)
-    wrap_thumb(arm, pose, sdf, at + Vector((0, -.022, -(HANDLE_R + .006))))
-
-
-def handle_point(arm, wrist, x=.070):
-    """Where a gripped handle's axis crosses the hand, in the rest pose's directions."""
-    under = arm.frame.look["palm"][-1][3]
-    return wrist + Vector((arm.sgn * x, -.004, -(under + HANDLE_R - .0005)))
-
-
 def handle_sdf(at, axis):
+    """The signed distance to a handle: its middle at, along axis."""
     def sdf(p):
         v = p - at
         h = v.dot(axis)
@@ -552,7 +367,7 @@ def flat_finger(arm, pose, digit, sdf):
     arm.finger(pose, digit, (low, 4, 3))
 
 
-# ------------------------------------------------------------------------------------------------ tapping
+# ------------------------------------------------------------------------------------------------ kept poses
 def mirrored_pose(pose):
     """A left arm's pose for the right arm."""
     def flip(q):
@@ -561,59 +376,6 @@ def mirrored_pose(pose):
             "local": {name[:-2] + "_r": flip(q) for name, q in pose["local"].items()}}
 
 
-def tapper(arm):
-    """The right hand as a pointing hand, and the index tip's place from the wrist in the rest directions."""
-    solved = json.loads((fh.OUT / "poses_poses.json").read_text(encoding="utf-8"))["point"]
-    pose = dict(arm.rest(), local=mirrored_pose(unpacked(solved))["local"])
-    first = arm.frame.look["fingers"][0]
-    arm.finger(pose, first, (6, 10, 8))
-    wrist = arm.head[f"hand_{arm.side}"]
-    ids = arm.verts_of(f"{first}3")
-    end = max(ids, key=lambda i: (arm.skin.verts[i] - arm.head[f"{first}_01_{arm.side}"]).length)
-    return pose, arm.points(pose, [end])[end] - wrist
-
-
-def tap(arm, base, tip, disc, target, others):
-    """The forefinger on the disc's face at target (toward the viewer, toward the left); returns (pose, missing mm, gap mm)."""
-    goal = disc.at(*target, disc.top)
-    flat = goal - arm.shoulder
-    flat = (flat - disc.n * flat.dot(disc.n)).normalized()
-    hand_ids = [i for i in range(len(arm.skin.verts))]
-
-    def place(q, fine):
-        yaw, pitch, roll = q
-        along = rot(disc.n, yaw) @ flat
-        side = along.cross(disc.n).normalized()
-        along = rot(side, -pitch) @ along
-        back = rot(along, roll) @ (disc.n - along * disc.n.dot(along)).normalized()
-        turn = arm.hand_turn(along, back)
-        pose = dict(base, local=dict(base["local"]))
-        wrist = goal - turn @ tip
-        missing = arm.reach(wrist, turn, pose)
-        if fine and not missing:
-            for _ in range(4):
-                low = lowest(disc.face, arm.points(pose))
-                if abs(low - CONTACT) < 2e-4:
-                    break
-                wrist += disc.n * (CONTACT - low)
-                missing = arm.reach(wrist, turn, pose)
-        return pose, missing
-
-    def cost(q):
-        pose, missing = place(q, False)
-        points = arm.points(pose, hand_ids)
-        crowd = sum(max(0.0, .012 - (points[i] - p).length) for i in points for p in others[::7]) if others else 0.0
-        return (missing * 3000 + arm.strain(pose) * .2 + depth(disc.face, points, .0015) * 150 + crowd * 3
-                + abs(q[0] - 35) * .004 + abs(q[1] - 42) * .004 + abs(q[2] - arm.sgn * -15) * .002)
-
-    best, _v = climb(cost, [30, 42, 15], [(-70, 70), (18, 70), (-70, 70)], 140, .2)
-    pose, missing = place(best, True)
-    ids = arm.verts_of(f"{arm.frame.look['fingers'][0]}3")
-    gap = lowest(disc.face, arm.points(pose, ids))
-    return pose, missing * 1000, gap * 1000
-
-
-# ------------------------------------------------------------------------------------------------ running
 def packed(pose):
     return {"elbow": list(pose["elbow"]), "lower": list(pose["lower"]), "hand": list(pose["hand"]),
             "local": {k: list(v) for k, v in pose["local"].items()}}
@@ -624,46 +386,15 @@ def unpacked(data):
             "local": {k: Quaternion(v) for k, v in data["local"].items()}}
 
 
-def arms(race="grey"):
-    frame = fh.Frame(looks.LOOKS[race])
-    return {side: Arm(frame, side, skin) for side, skin in fh.arm_skins(frame).items()}
+def saved():
+    """The solved poses kept in the project."""
+    return json.loads(fh.POSES.read_text(encoding="utf-8")) if fh.POSES.exists() else {}
 
 
-def report(label, arm, pose):
-    pairs, deep, worst = crossings(arm, pose)
-    bend, aside, elbow = arm.angles(pose)
-    off = abs((pose["elbow"] - arm.shoulder).length - arm.upper) * 1000
-    print(f"ARM {label} {arm.side}: wrist bend {bend:.0f} aside {aside:.0f}, elbow {elbow:.0f} deg, elbow off sphere {off:.2f} mm; "
-          f"crossing pairs {pairs}, deepest {deep:.1f} mm {worst}")
-
-
-def nearest(arm, pose, from_part, keep):
-    points = arm.points(pose)
-    found = tree(arm, points, keep)
-    return min(found.find_nearest(points[i])[3] - 2 * inside(found, points[i]) for i in arm.verts_of(from_part)) * 1000
-
-
-def measure_pose(arm, name, pose):
-    report(name, arm, pose)
-    names = arm.frame.look["fingers"]
-    if name == "fist":
-        gaps = [nearest(arm, pose, f"{d}3", lambda part: part == "palm") for d in names]
-        print("FIST fingertip to palm mm:", [round(g, 1) for g in gaps])
-    if name == "ball":
-        sdf = lambda p: (p - ball_point(arm)).length - arm.frame.look["ball"]
-        print("BALL gap mm (under 0: through it):", {d: round(lowest(sdf, arm.points(pose, arm.digit_verts(d))) * 1000, 1)
-                                                      for d in (*names, "thumb")})
-    if name == "pinch":
-        print(f"PINCH gap mm: {nearest(arm, pose, 'thumb3', lambda part: part == names[0] + '3'):.2f}")
-
-
-def run_poses(pair):
-    out = {}
-    for name in ("open", "fist", "point", "pinch", "grip", "ball"):
-        pose = make_pose(pair["l"], name)
-        measure_pose(pair["l"], name, pose)
-        out[name] = packed(pose)
-    return out
+def keep(name, value):
+    """Write one solved pose (or hold) among the others."""
+    poses = saved() | {name: value}
+    fh.POSES.write_text(json.dumps(poses, indent=None, separators=(",", ":")) + "\n", encoding="utf-8", newline="\n")
 
 
 def surface(arm, points):
@@ -674,13 +405,3 @@ def surface(arm, points):
         out.append(sum(corners, Vector()) / len(corners))
         out += [(a + b) / 2 for a, b in zip(corners, corners[1:] + corners[:1])]
     return out
-
-
-def main():
-    pair = arms()
-    fh.OUT.mkdir(parents=True, exist_ok=True)
-    (fh.OUT / "poses_poses.json").write_text(json.dumps(run_poses(pair)), encoding="utf-8")
-
-
-if __name__ == "__main__":
-    main()

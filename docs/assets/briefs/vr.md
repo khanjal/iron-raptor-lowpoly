@@ -120,7 +120,48 @@ A pair of hands with forearms for each playable alien race, made for close view,
 
 Sample first: the Grey with a stand-in disc 25 cm across in the left hand, the right forefinger tapping it. Pictures: from the eyes (field of view 60-70 degrees), from the side, and both hands large from the back and from the palm. The other races wait until it is approved.
 
-To settle in the sample: the Grey's hand is 16 cm from wrist joint to the longest finger's tip joint, so from the middle of a 25 cm disc its fingers do not reach round both edges. The sample shows two holds at real size: the near rim (thumb on top, fingers under), and a grip in the middle of the underside. In each, measure that the thumb leaves the inner 20 cm of the disc free and that the tapping finger reaches the far edge.
+The hold is the rim hold (chosen by the owner, 2026-12-22): the left hand at the near rim, the thumb on top in its rest and the fingers under the device, the right forefinger tapping the map. The rim is about 13 mm thick at the thumb rests; its thickness is a parameter of the hold. The Grey's hand is 16 cm from the wrist joint to the longest finger's tip joint, so its fingers do not reach across a 25 cm disc.
+
+### The pair as built
+
+`python art/scripts/fp_hands.py` writes `out/fp/FP_Grey_01.glb` and `.fbx`: 3,552 triangles, one closed skin an arm, drawn as a cage of few quads with one level of smoothing (`art/scripts/cage_hands.py`, sizes in `fp_hands_looks.py`). The solved poses are in `art/data/fp_hand_poses.json`.
+
+| Clips | What they hold |
+|---|---|
+| `Open`, `Fist`, `Point`, `Pinch`, `Grip`, `Hold` | the free hands, both arms alike; `Hold` is a 6 cm ball |
+| `HoldRim`, `HoldUnder`, `HoldSlate` | the map scanner at its rim or carried from below (the right forefinger ready above the map), the slate in both hands |
+| `Tap` | from `HoldRim`: the forefinger down onto the map and back; loops |
+| `Raise`, `Lower` | into and out of `HoldRim` |
+
+### Markers
+
+The pair's left arm carries six empty nodes for the game's display, shared by every race. They are plain child nodes of a joint, not joints of the skin.
+
+| Name | Joint | Place |
+|---|---|---|
+| `Forearm_1`, `Forearm_2`, `Forearm_3` | `lowerarm_l` | on the forearm's flat face, from the elbow toward the wrist, evenly spaced, 1 mm above it |
+| `Hand` | `hand_l` | the middle of the flat face on the back of the hand, 1 mm above it |
+| `Tip_Primary` | `index_03_l` | the index fingertip, on the nail side |
+| `Tip_Secondary` | `ring_03_l` | the ring fingertip, on the nail side |
+
+| File | Out of the skin (tips: out of the nail side) | Toward the fingertips | How it was checked |
+|---|---|---|---|
+| FBX | +Z | +Y | read from the exported file at rest |
+| GLB | +Y | -Z | read from the exported file at rest |
+| Unity, by the documented FBX import | +Z (local X mirrored) | +Y | not tested in Unity; the effect of "Bake Axis Conversion" is unknown |
+
+### Hands on the bodies
+
+`cage_hands.hand(joints, look, "light")` gives a body its hand: 310 triangles, open in a ring at the wrist, weighted to the bodies' joint names; `look` sets size, finger length and thickness, which fingers, colors and the ring's size. Tried on `GP_Grey_01` (in `out/` only): welded to the arm's last ring (no gap, no step; the hand's ring moves up to 7.6 mm to meet it), no hand point inside the body or legs at four keys of each of the 15 clips, 1,816 triangles against 1,680. One check fails: `vr_check` wrist twist reads "keeps 0.67" against 0.70 (the old separate hand reaches 9 mm into the sleeve and passes). The builder needs one more ring beside the wrist, or a separate hand that reaches into the sleeve; neither is tried. To do it in the builder:
+
+| File | Function | Change |
+|---|---|---|
+| `art/scripts/fresh_people.py` | `grey`, the arm loop (lines 207-211) | replace `long_fingers` by the cage hand, `mirrored` for the right |
+| `art/scripts/fresh_people.py` | `Body.arm` (lines 142-146) | no cap on the wrist end (`caps=(True, False)`); pass the last ring back |
+| `art/scripts/fresh_people.py` | new, beside `long_fingers` (line 260) | add the hand's points and faces to `body.s`, the wrist points being the arm's last ring (same points, weighted as the hand's ring) |
+| `art/scripts/fresh_people.py` | `long_finger`, `long_thumb`, `long_fingers` (lines 229-284) | stay while the Reptilian and Shadow use them (lines 319, 412) |
+
+The people's hands are `kit_hands.hand` (line 79), called from `kit_body.skin_body` (line 416) over the sleeve of line 410, and from the gloves (`kit_wardrobe_accessories.py` line 47). Five fingers come from the same tables, but no human shape has been drawn yet.
 
 ## Results
 
