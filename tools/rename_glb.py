@@ -82,7 +82,8 @@ def keeping(old_ids, root=ROOT):
         yield
     finally:
         for path, raw in kept.items():
-            path.write_bytes(raw)
+            if not path.is_file() or path.read_bytes() != raw:       # untouched files keep their time (the Blender job collects rewritten ones)
+                path.write_bytes(raw)
 
 
 def rename_group(ids, site_ids, root=ROOT, kept_ids=()):

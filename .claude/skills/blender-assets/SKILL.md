@@ -17,6 +17,14 @@ Adapted from the `blender-assets` skill in the game repo (Unity, Git LFS and `.m
 - After changing `common.py` (palette) or `props_lib.py`, rebuild everything that uses it: `build_all.py` re-exports the FBX files (it does not cover `insects.py`, `office.py` or `sports.py`), and the site's GLBs come only from `tools/build_site_assets.py`, so run every `BUILD` group of `tools/catalog.py` (one per call), then `make_manifest.py`, the thumbnails and `check_site.py`. The scripts reload their imports.
 - Do not run two renders or build a second scene in the shared Blender (`temp_override` closed the connection twice). Thumbnails are rendered by the site's own viewer, not Blender.
 
+### On GitHub instead (`tools/gh_blender.py`)
+
+A committed script can run on a GitHub runner with `bpy` 5.2.3 (free on this public repository, workflow "Blender job"): `python tools/gh_blender.py <script> [--outputs <folders>] [--parts N] [--graphics] -- <script's arguments>`. The branch must be pushed and must contain `.github/workflows/blender-job.yml`: merge `main` into an older branch first. Files the run wrote under `--outputs` come back into `out/gh/<id>/` (kept on GitHub for 3 days).
+
+- **Use it** when this computer's queue is long: builds (`tools/build_site_assets.py --outputs site/models -- --groups bld_shed,people --only farmer`), measurements (`tools/clip_check.py -- site/models/<id>.glb`), pictures (`art/scripts/film_strip.py --outputs out/film --graphics -- <glb> out/film`; `--engine cycles` needs no `--graphics`). A run takes about half a minute to set up, at most 30 minutes; `--parts` gives each copy `PART=i/N` (`build_site_assets.py` then takes every Nth of the asked groups, or of all of them; tried with two parts on a runner).
+- **Stay local** for a quick look while drawing, anything that needs the Blender window or the MCP, uncommitted work, or a script that takes its settings only through `init_globals`.
+- **What comes back** from a build has the committed files' geometry and clips, but not their bytes (another glTF exporter version): copy a model into `site/models/` only when you changed it, never to tidy up.
+
 ## Brief before build
 
 Style: **better-made low-poly** with the shared palette and the Blender generators; not realism, and no scanned, library (Poly Pizza, Sketchfab, Poly Haven) or `generate_3d` models (wrong style, no rigs or markers, and the licence is the project's own; see LICENSES.md). Third-party material needs an entry in `CREDITS.md` first.
