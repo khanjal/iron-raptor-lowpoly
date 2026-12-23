@@ -113,6 +113,7 @@ Then go through the themes below.
 - **A spring or coil shows** its loops, clear of what it hangs beside, and tapers into both ends.
 - **A size is measured from vertices, and an FBX is read back.** A turned mesh's own box reaches past the mesh (17 sizes were up to 11 cm too big), and Blender's FBX exporter displaces a part hung on another part (`tests/test_model_sizes.py`; `tests/test_fbx_export.py`, needs `bpy`).
 - **A hip marker is 7-9 cm above its cushion**, the same in every model (`tests/test_vehicle_marks.py`, which also holds stripes and checks flush).
+- **Each part has its real size, not only the whole.** A right longest side hid a probe's dish a fifth too wide, a record three times too big and a short telescope tube (`test_each_part_is_the_briefs_size`, same file).
 
 ### Markings, patterns and paint
 
@@ -239,6 +240,8 @@ What moves is its own part, checked at both ends and the first tenth of travel: 
 - **A spinning part is built square to its own axis and centred on it** (an orb squashed along world Z on a tilted deck wobbled): build it upright, tip it with `ship_interior_lib.turned`, and test that one facet of turn lands every corner on a corner.
 - **A shared name brings shared fittings.** A prop whose name matches an `emitters.SPECS` key inherits its lights and switches: check each new model's sidecar for entries it should not have, or lacks.
 - **A fire can be out.** Fireplace, stove and campfire flames are their own option, off by default, named by the fire's light marker (`option`), so no lamp burns over a cold hearth (`tests/test_camp_cabin.py`).
+- **Left and right are the model's own.** A model faces -Y, so its left is +X: `_L` and a port lamp sit at +X, `_R` and starboard at -X (only buildings name doors from the visitor's side). Panels, lamps and an arm were swapped (`test_left_is_plus_x_and_right_is_minus_x`, `tests/test_space_set.py`).
+- **A moving part stays out of the body through its whole travel.** Turn it in steps through its limit in the GLB: a door swung into its own tube and dishes folded into the hull, while rest looked right (`test_no_part_swings_into_the_body`, same file).
 
 ### Food, damage and variants
 
