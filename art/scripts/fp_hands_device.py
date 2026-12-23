@@ -18,6 +18,8 @@ import fp_hands_views as base       # noqa: E402  (the path comes first)
 OUT, SIZE = base.OUT, base.SIZE
 MAP_R = 0.100
 RIM_THICK = 0.013                                    # the rim at the thumb rests: a parameter of the hold
+WRIST_BEND, DEEPEST = "wrist bend", "deepest mm"                             # names of the printed numbers
+THUMB_BALL, KNUCKLES = "thumb ball", "under the knuckles"                    # regions of the hand
 VIEWS = {"eyes": "from the eyes", "front": "from the front, over the far rim", "thumb": "the thumb on the rim"}
 
 
@@ -230,9 +232,9 @@ def tap(fp, arm, base, disc, target, others, limit):
     pose, missing = place(best, True)
     points = arm.points(pose)
     elbow = pose["elbow"] - arm.shoulder
-    numbers = {"wrist bend": round(fp.wrist_bend(arm, pose)), "out of reach mm": round(missing * 1000, 1),
+    numbers = {WRIST_BEND: round(fp.wrist_bend(arm, pose)), "out of reach mm": round(missing * 1000, 1),
                "fingertip mm": round(min(disc.face(points[i]) for i in finger) * 1000, 2),
-               "deepest mm": round(min(map(disc.face, fp.surface(arm, points))) * 1000, 2),
+               DEEPEST: round(min(map(disc.face, fp.surface(arm, points))) * 1000, 2),
                "rest of the hand clear mm": round(min(disc.face(points[i]) for i in rest_ids) * 1000, 1),
                "elbow from the shoulder mm (out, ahead, up)": [round(v * 1000) for v in (elbow.x * arm.sgn, -elbow.y, elbow.z)]}
     return pose, numbers
@@ -292,13 +294,13 @@ def regions(arm):
     heel = [i for i in low if -.004 < arm.skin.verts[i].x - wrist.x < .024 and arm.skin.verts[i].y - wrist.y > -.008]
     ball = [i for i in low if .012 < arm.skin.verts[i].x - wrist.x < .055 and wrist.y - arm.skin.verts[i].y > .012] + arm.verts_of("thumb1")
     knuckles = [i for i in low if .055 < arm.skin.verts[i].x - wrist.x < .095]
-    return {"heel": heel, "thumb ball": ball, "under the knuckles": knuckles}
+    return {"heel": heel, THUMB_BALL: ball, KNUCKLES: knuckles}
 
 
 def flatten_thumb(fp, arm):
     """The thumb's angles that spread it out to the side with nothing of it standing further out than the palm."""
     wrist = arm.head["hand_l"]
-    ids = sorted(set(regions(arm)["thumb ball"]) | set(arm.digit_verts("thumb")))
+    ids = sorted(set(regions(arm)[THUMB_BALL]) | set(arm.digit_verts("thumb")))
     index = arm.head["index_01_l"] + (arm.head["index_01_l"] - wrist)
     end = fp.tip_end(arm, "thumb")
 
@@ -337,7 +339,7 @@ def carry(fp, arm, device):
         flat = -along + device.n * along.dot(device.n)
         wrist = device.c + flat.normalized() * back_of + side * aside
         low, high = -.09, -.02
-        hand = parts["heel"] + parts["thumb ball"] + parts["under the knuckles"]
+        hand = parts["heel"] + parts[THUMB_BALL] + parts[KNUCKLES]
         pose = arm.rest()
         arm.thumb(pose, flat_thumb)
         for _ in range(11):
@@ -354,7 +356,7 @@ def carry(fp, arm, device):
         pose, missing = place(q)
         points = arm.points(pose, near)
         bend, aside, _elbow = arm.angles(pose)
-        touch = sum(max(0.0, min(gap(points[i]) for i in parts[k] if i in points)) for k in ("heel", "under the knuckles") if any(i in points for i in parts[k]))
+        touch = sum(max(0.0, min(gap(points[i]) for i in parts[k] if i in points)) for k in ("heel", KNUCKLES) if any(i in points for i in parts[k]))
         sunk = sum(max(0.0, -gap(p) - .0008) for p in points.values())
         arm.finger(pose, "middle", (12, 6, 5))                  # the fingers nearly straight: their tips are to reach the underside so
         reach = abs(min(map(gap, arm.points(pose, arm.verts_of("middle3")).values())) - fp.CONTACT)
@@ -388,7 +390,7 @@ def carry(fp, arm, device):
     def thumb_cost(angles):
         arm.thumb(pose, angles)
         points = arm.points(pose, thumb + [fp.tip_end(arm, "thumb")])
-        sunk = sum(max(0.0, -gap(p) - .0008) for p in arm.points(pose, thumb + parts["thumb ball"]).values())
+        sunk = sum(max(0.0, -gap(p) - .0008) for p in arm.points(pose, thumb + parts[THUMB_BALL]).values())
         spread = (points[fp.tip_end(arm, "thumb")] - index).length
         return (abs(min(gap(points[i]) for i in pad) - fp.CONTACT) * 800 + abs(min(gap(points[i]) for i in ball) - fp.CONTACT) * 300
                 + sunk * 800 + max(0.0, .085 - spread) * 40 + (angles[3] + angles[4]) * .002)
@@ -401,10 +403,10 @@ def carry(fp, arm, device):
     contacts |= {f"{d} tip": round(min(gap(points[i]) for i in arm.verts_of(f"{d}3")) * 1000, 2) for d in ("thumb", "index", "middle", "ring")}
     bend, aside, elbow = arm.angles(pose)
     knuckle = arm.chain(pose)["middle_01_l"][1] - device.c
-    numbers = {"wrist bend": round(bend), "wrist aside": round(aside), "elbow": round(elbow), "out of reach mm": round(missing * 1000, 1),
+    numbers = {WRIST_BEND: round(bend), "wrist aside": round(aside), "elbow": round(elbow), "out of reach mm": round(missing * 1000, 1),
                "middle root from center mm": round((knuckle - device.n * knuckle.dot(device.n)).length * 1000),
                "yaw": round(best[0]), "finger root flex": flex, "contacts mm": contacts,
-               "deepest mm": round(min(map(gap, fp.surface(arm, points))) * 1000, 2)}
+               DEEPEST: round(min(map(gap, fp.surface(arm, points))) * 1000, 2)}
     return pose, value, numbers
 
 
@@ -432,7 +434,7 @@ def under(path, retap=False):
             pose, value, numbers = carry(fp, arm, load(tilt))
             print("UNDER tilt", tilt, round(value, 2), numbers, flush=True)
             worst = max(max(0.0, v) for v in numbers["contacts mm"].values())
-            tried.append((abs(numbers["wrist bend"]) + worst * 3 - min(0, numbers["deepest mm"] + 1) * 10, tilt, pose, numbers))
+            tried.append((abs(numbers[WRIST_BEND]) + worst * 3 - min(0, numbers[DEEPEST] + 1) * 10, tilt, pose, numbers))
         _score, tilt, left, numbers = min(tried, key=lambda t: t[0])
         print("UNDER chosen tilt", tilt, numbers)
     device = load(tilt)

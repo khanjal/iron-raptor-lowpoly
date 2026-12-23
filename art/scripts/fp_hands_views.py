@@ -190,8 +190,8 @@ class Studio:
         """A strong key from one side of the camera, the rest low."""
         for lamp, _towards in self.lamps:
             lamp.data.energy = {"key": 3.4, "fill": .9, "rim": .8, "under": .3}[lamp.name]
-        self.lamps = [(lamp, (side * .85, .45, .35) if lamp.name == "key" else (-side * .8, .05, .45) if lamp.name == "fill" else towards)
-                      for lamp, towards in self.lamps]
+        turned = {"key": (side * .85, .45, .35), "fill": (-side * .8, .05, .45)}
+        self.lamps = [(lamp, turned.get(lamp.name, towards)) for lamp, towards in self.lamps]
 
     def shoot_panel(self, name, n):
         from mathutils import Matrix, Vector
@@ -261,6 +261,20 @@ class Studio:
             self.at_play(pose_name, both, rest)
             self.render(f"panel_game_{n}")
 
+    def hands_and_ends(self, both, rest):
+        """The posed points of the two hands and of the two elbow ends, in the world; rest says which is which where the arm's own does not."""
+        hands, ends = [], []
+        for side, points in both.items():
+            arm, move = self.arms[side], self.objects[side].matrix_world
+            still = rest[side] if rest else arm.skin.verts
+            for i, p in points.items():
+                along = (still[i].x - arm.head[f"hand_{side}"].x) * arm.sgn
+                if along > -.02:
+                    hands.append(move @ p)
+                elif along < -.23:
+                    ends.append(move @ p)
+        return hands, ends
+
     def at_play(self, pose_name, both, rest=None):
         """Both hands from the eyes, the camera narrowed until they fill the picture; the elbow ends fall outside it."""
         from mathutils import Matrix, Vector
@@ -268,12 +282,7 @@ class Studio:
         if pose_name == "ball":
             import fp_hands_free as free
             self.ball(self.objects["l"].matrix_world @ free.ball_centre(self.arms["l"]), self.arms["l"].frame.look["ball"])
-        hands, ends = [], []
-        for side, points in both.items():
-            arm, move = self.arms[side], self.objects[side].matrix_world
-            for i, p in points.items():
-                along = ((rest[side] if rest else arm.skin.verts)[i].x - arm.head[f"hand_{side}"].x) * arm.sgn
-                (hands if along > -.02 else ends if along < -.23 else []).append(move @ p)
+        hands, ends = self.hands_and_ends(both, rest)
         if pose_name == "ball":
             hands += [v.co.copy() for v in self.stand[-1].data.vertices]
         spans = [(min(p[k] for p in hands), max(p[k] for p in hands)) for k in range(3)]

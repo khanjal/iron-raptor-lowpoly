@@ -103,7 +103,7 @@ class Hands(unittest.TestCase):
         self.assertTrue(all(name.endswith("_r") for weight in right.weights for name in weight))
 
 
-GLB = ROOT / "out" / "fp" / "FP_Grey_01.glb"
+GLB = ROOT / "site" / "models" / "FP_Grey_01.glb"
 OUT_AXIS = (0.0, 1.0, 0.0)       # where Blender's local +Z lands in a glTF node (Y up)
 TIP_AXIS = (0.0, 0.0, -1.0)      # and its local +Y, toward the fingertips
 
@@ -150,7 +150,6 @@ def triangles_of(gltf, blob):
                 yield [points[n] for n in order[k:k + 3]]
 
 
-@unittest.skipUnless(GLB.exists(), "the pair is not built")
 class Markers(unittest.TestCase):
     def test_the_six_nodes_hang_from_their_joints_with_z_out_of_the_skin(self):
         import vr_check
@@ -159,6 +158,7 @@ class Markers(unittest.TestCase):
         parents = {child: i for i, node in enumerate(nodes) for child in node.get("children", ())}
         named = {node.get("name"): i for i, node in enumerate(nodes)}
         joints = set(gltf["skins"][0]["joints"])
+        self.assertEqual([nodes[j]["name"] for j in gltf["skins"][0]["joints"]], looks.joint_names())     # the slots last, as the bodies have them
         triangles = list(triangles_of(gltf, blob))
         for name, joint in looks.MARKERS:
             with self.subTest(name):

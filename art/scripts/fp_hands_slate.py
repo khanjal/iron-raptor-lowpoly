@@ -133,7 +133,7 @@ def place(fp, arm, slate, q):
     return pose, missing
 
 
-def thumb_off(fp, arm, slate, pose, shift):
+def thumb_off(arm, slate, pose, shift):
     """How the thumb's last bone misses lying on the frame, pointing inward and up at 45 degrees: (m at its joint, m at its end,
     radians off the direction, the pad's turn from the face)."""
     from mathutils import Vector
@@ -151,9 +151,9 @@ def thumb_off(fp, arm, slate, pose, shift):
     return (joint - ends[0]).length, (tip - ends[1]).length, (tip - joint).angle(want), pad.dot(-slate.n)
 
 
-def thumb_aim(fp, arm, slate, pose, shift):
+def thumb_aim(arm, slate, pose, shift):
     """The cost of thumb_off."""
-    low, high, angle, pad = thumb_off(fp, arm, slate, pose, shift)
+    low, high, angle, pad = thumb_off(arm, slate, pose, shift)
     return low * 400 + high * 500 + angle * 9 + max(0.0, .8 - pad) * 3
 
 
@@ -172,7 +172,7 @@ def arm_cost(fp, arm, slate, q, body):
         cost += abs(c - (slate.back - .010)) * 90 + max(0.0, a - slate.grip[0] + .004) * 150
     elbow = pose["elbow"] - arm.shoulder
     cost += max(0.0, elbow.z - .02) * 8 + max(0.0, -elbow.x * arm.sgn) * 20
-    return cost + thumb_aim(fp, arm, slate, pose, shift) + abs(shift[1]) * 15
+    return cost + thumb_aim(arm, slate, pose, shift) + abs(shift[1]) * 15
 
 
 def fingers(fp, arm, slate, pose):
@@ -189,7 +189,7 @@ def fingers(fp, arm, slate, pose):
         arm.finger(pose, digit, curls, spread)
 
 
-def thirds(fp, arm, slate, pose, points):
+def thirds(arm, slate, pose, points):
     """The gap of each third of the thumb's last segment to the slate."""
     chain = arm.chain(pose)
     start, stop = chain["thumb_03_l"][1], chain["thumb_04_leaf_l"][1]
@@ -215,8 +215,8 @@ def thumb(fp, arm, slate, pose, angles, shift):
         dists = [slate.face(p) for p in probes]
         sunk = sum(max(0.0, -d - .0008) for d in dists) + max(0.0, -min(dists) - .0009) * 40
         into = max(fp.inside(rest, p) for p in probes)
-        lie = sum(abs(g - fp.CONTACT) for g in thirds(fp, arm, slate, pose, points))
-        return (thumb_aim(fp, arm, slate, pose, shift) + lie * 500 + max(map(slate.over_screen, probes)) * 400 + sunk * 150
+        lie = sum(abs(g - fp.CONTACT) for g in thirds(arm, slate, pose, points))
+        return (thumb_aim(arm, slate, pose, shift) + lie * 500 + max(map(slate.over_screen, probes)) * 400 + sunk * 150
                 + max(0.0, into - .0008) * 600)
 
     best, value = min((fp.climb(cost, angles, THUMB, 450, step, seed) for seed, step in enumerate((.05, .12, .2))), key=lambda r: r[1])
@@ -241,7 +241,7 @@ def solve(fp, arm, model):
         first = starts if found is None else [q for q, _v in found[:3]] + starts[-3:]
         found = sorted((fp.climb(cost, start, limits, 1100, .14, seed) for seed, start in enumerate(first)), key=lambda r: r[1])
         pose, missing = place(fp, arm, slate, found[0][0])
-        low, high, angle, _pad = thumb_off(fp, arm, slate, pose, found[0][0][12:])
+        low, high, angle, _pad = thumb_off(arm, slate, pose, found[0][0][12:])
         print(f"SLATE at {distance} m: out of reach {missing * 1000:.1f} mm, wrist bend {fp.wrist_bend(arm, pose):.0f}, thumb joint "
               f"{low * 1000:.0f} mm, end {high * 1000:.0f} mm, {math.degrees(angle):.0f} deg off, cost {found[0][1]:.2f}", flush=True)
         if missing < .0005 and fp.wrist_bend(arm, pose) <= BEND and max(low, high) < .007 and angle < math.radians(15):
@@ -287,7 +287,7 @@ def measure(fp, arm, slate, pose, shift):
     pad = [slate.local(points[i]) for i in arm.verts_of("thumb3")]
     pairs, deep, _worst = fp.crossings(arm, pose)
     print(f"SLATE distance {slate.distance} m, wrist bend {fp.wrist_bend(arm, pose):.0f} deg; gaps mm {mm}; thumb thirds "
-          f"{[round(g * 1000, 2) for g in thirds(fp, arm, slate, pose, points)]}; thumb points {angle:.0f} deg up from inward, "
+          f"{[round(g * 1000, 2) for g in thirds(arm, slate, pose, points)]}; thumb points {angle:.0f} deg up from inward, "
           f"last segment across {min(p[0] for p in pad) * 1000:.0f}..{max(p[0] for p in pad) * 1000:.0f} mm (screen 180, edge 220), "
           f"over the screen {max(slate.over_screen(points[i]) for i in arm.digit_verts('thumb')) * 1000:.1f} mm; "
           f"deepest {min(map(slate.face, fp.surface(arm, points))) * 1000:.2f} mm; hand in itself {deep:.1f} mm ({pairs} pairs)")

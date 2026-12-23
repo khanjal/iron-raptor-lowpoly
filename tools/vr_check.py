@@ -11,6 +11,7 @@ import re
 import sys
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import Optional
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -79,7 +80,7 @@ class Rig:
     faces: list
     groups: list = field(default_factory=list)          # the points of each primitive
     scales: list = field(default_factory=list)          # [x, y, z] scales, not all 1, of the nodes above the skin
-    fist: dict = None                                   # joint -> skin matrix at the end of the Fist clip, if there is one
+    fist: Optional[dict] = None                                   # joint -> skin matrix at the end of the Fist clip, if there is one
 
     def under(self, root, joint):
         """Whether `joint` is `root` or hangs from it."""
@@ -169,7 +170,8 @@ def eyes(rig):
     ys = [rig.points[i][1] for i in head_points(rig)]
     ahead = offset[2] > 0
     level = bool(ys) and min(ys) <= point[1] <= max(ys)
-    note = "offset from head joint %s" % offset if ahead and level else "eye point %s the head" % ("is not ahead of" if not ahead else "is off the height of")
+    wrong = "is off the height of" if ahead else "is not ahead of"
+    note = "offset from head joint %s" % offset if ahead and level else "eye point %s the head" % wrong
     return result(ahead and level, note, point=[round(c, 3) for c in point], offset=offset)
 
 

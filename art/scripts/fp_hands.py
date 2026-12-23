@@ -6,6 +6,8 @@ art/data/fp_hand_poses.json (solved by fp_hands_free.py, fp_hands_device.py and 
 Grip and Hold (a ball), the holds HoldRim, HoldUnder and HoldSlate, and Tap, Raise and Lower made from the rim hold.
 
 Run (headless bpy):  python art/scripts/fp_hands.py [--only grey]   -> out/fp/<id>.glb and .fbx
+The site's GLB: python tools/build_site_assets.py --groups fp_hands. Not in any group of build_all.py, which builds into an open file and
+out/: run this one directly.
 """
 
 import json
@@ -189,9 +191,14 @@ def paint(obj, colors, roles):
 
 
 def build(race):
-    """Make the pair in an empty file; returns (frame, skins, rig, mesh)."""
+    """Make the pair in an empty file, to be written to out/fp; returns assemble()'s four."""
     bpy.ops.wm.read_factory_settings(use_empty=True)
     common.configure(glb=str(OUT), out=str(OUT))
+    return assemble(race)
+
+
+def assemble(race):
+    """Make the pair in the open file, at rest; returns (frame, skins, rig, mesh)."""
     frame = Frame(looks.LOOKS[race])
     skins = arm_skins(frame)
     ident = frame.look["id"]

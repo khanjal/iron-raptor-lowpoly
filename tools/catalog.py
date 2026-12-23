@@ -1960,6 +1960,13 @@ PAINTS.update(catalog_alien_tech.PAINTS_ALIEN_TECH)
 for _id, _r in catalog_alien_tech.ASSETS_ALIEN_TECH.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
 
+# ===== First-person hands (art/scripts/fp_hands.py) =================================================================
+BUILD["fp_hands"] = {"kind": "hands", "hands": {"grey": "FP_Grey_01"}, "ids": ["FP_Grey_01"]}
+# not people/: a pair of arms has no walk, no head and no feet for those rules to hold
+_a("FP_Grey_01", "Grey's first-person hands", "hands/alien/grey", "sci-fi alien grey first-person hands vr")
+# Models whose origin is not on the floor: {id: what it is at}. The viewer frames them on their own bounds and draws no floor shadow.
+ORIGINS = {"FP_Grey_01": "eyes"}            # the player's eyes, so that an engine hangs the pair from the camera: the arms lie below
+
 # ===== Small finds (tools/catalog_finds.py) ============================================================================
 import catalog_finds  # noqa: E402
 

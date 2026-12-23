@@ -135,6 +135,7 @@ def build_entry(aid, a, meta, inter, groups):
         entry["gaits"] = GAITS[aid]                                  # the ground speed each moving clip is made for
     if aid.startswith("GP_"):
         entry["gaits"] = people_gaits(ROOT / "site" / "models" / f"{aid}.glb")
+    apply_origin(entry)
     if meta.get("options"):
         entry["options"] = meta["options"]                          # parts shown one choice at a time (the buck's antler sets): common.option_groups
     if aid.startswith("GP_"):
@@ -148,6 +149,13 @@ def build_entry(aid, a, meta, inter, groups):
         if lights:
             entry["lights"] = lights
     return entry
+
+
+def apply_origin(entry):
+    """entry["origin"] on a model that does not stand on the floor (catalog.ORIGINS)."""
+    entry.pop("origin", None)
+    if entry["id"] in catalog.ORIGINS:
+        entry["origin"] = catalog.ORIGINS[entry["id"]]
 
 
 def variant_groups(assets):
@@ -276,6 +284,7 @@ def refreshed_from_catalog(doc):
         a.pop("paintable", None)
         a.pop("paints", None)
         a.pop("themes", None)
+        apply_origin(a)
         a.update(name=row["name"], type=row["type"], tags=sorted(set(row["tags"])), variants=[v for v in groups.get(row["group"], []) if v != a["id"]] if row["group"] else [])
         assets.append(a)
     assets.sort(key=lambda x: (x["type"], x["id"]))
@@ -292,7 +301,7 @@ def refreshed_from_catalog(doc):
 
 
 BUILD_ORDER = ("id", "name", "type", "tags", "rigged", "interactive", "triangles", "size", "glb", "thumb", "parts", "clips", "gaits", "variants", "options", "storeys", "interactions",
-               "lights", "paintable", "paints", "themes", "aliases")
+               "lights", "paintable", "paints", "themes", "aliases", "origin")
 
 
 def _in_build_order(entry):

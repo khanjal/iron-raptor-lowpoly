@@ -10,7 +10,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import fp_hands as fh               # noqa: E402  (the path comes first; it brings bpy in, and mathutils with it)
+# the path comes first; fp_hands brings bpy in, and mathutils with it
+import fp_hands as fh               # noqa: E402
 import fp_hands_looks as looks      # noqa: E402
 from mathutils import Matrix, Quaternion, Vector                    # noqa: E402
 from mathutils.bvhtree import BVHTree                               # noqa: E402
@@ -114,8 +115,8 @@ class Arm:
 
     def finger(self, pose, digit, curls, spread=0.0):
         """Curl a finger at its three joints (degrees, toward the palm); spread turns it toward the little finger."""
-        d, down = self.axis(digit, -Z)
-        _d, out = self.axis(digit, Y)
+        _, down = self.axis(digit, -Z)
+        _, out = self.axis(digit, Y)
         for n, angle in enumerate(curls, 1):
             q = rot(down, angle)
             pose["local"][f"{digit}_0{n}_{self.side}"] = rot(out, spread) @ q if n == 1 else q
@@ -218,7 +219,7 @@ def crossings(arm, pose):
     deepest = 0.0
     for i, j in pairs:
         for a, b in ((i, j), (j, i)):
-            other = tree(arm, points, lambda part: part == faces[b][1])
+            other = tree(arm, points, lambda part, wanted=faces[b][1]: part == wanted)
             deepest = max([deepest] + [inside(other, p) for p in [points[v] for v in faces[a][0]] + middles(points, [faces[a][0]])])
     names = sorted({f"{faces[i][1]}/{faces[j][1]}" for i, j in pairs})
     return len(pairs), deepest * 1000, names[:6]
@@ -317,7 +318,7 @@ def centre_of(points):
     return sum(points, Vector()) / len(points)
 
 
-def lie_along(arm, thumb, ids, start, stop, surface):
+def lie_along(thumb, ids, start, stop, surface):
     """The further of the middle and outer thirds of a thumb segment from a surface (as tools/vr_check.py measures it)."""
     axis = stop - start
     thirds = {}
