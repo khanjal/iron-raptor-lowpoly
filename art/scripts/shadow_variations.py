@@ -92,8 +92,8 @@ def sleeve(skin, side, sgn, rings, tears=()):
     x, cy, cz, ry, rz = rings[-1]
     shape = [*rings, (x + .004, cy, cz, ry * .86, rz * .86), (x - .10, .067, 1.441, .034, .034)]
     points = [ellipse((sgn * a, b, c), d, e, 8, Y, Z) for a, b, c, d, e in shape]
-    count = len(rings)
-    skin.loft(points, lambda band, _s: "cloth" if band < count - 1 else ("rim" if band == count - 1 else "void"), weights)
+    bands = ["cloth"] * (len(rings) - 1) + ["rim", "void"]
+    skin.loft(points, lambda band, _s: bands[band], weights)
     for v, w, length in tears:
         at = Vector((sgn * (x - .02), cy + ry * .90 * v, cz + rz * .90 * w))
         strand(skin, [at, at + Vector((sgn * length * .45, .020 * v, .012 * w)), at + Vector((sgn * length, .055 * v + .02, -.01))],
@@ -163,7 +163,7 @@ def coat(c):
     collar = [[Vector((p.x, p.y, p.z)) for p in around(z, w, front, back, 9, start=48, end=312)] for z, w, front, back in
               ((1.628, .146, -.128, .146), (1.566, .118, -.108, .116), (1.500, .108, -.090, .105))]
     for k, p in enumerate(collar[0]):                                       # its corners stand higher in front, and it is lower behind
-        p.z += .022 if k in (0, 8) else (-.012 if k == 4 else 0)
+        p.z += {0: .022, 8: .022, 4: -.012}.get(k, 0)
     Cloth(c, collar, lambda _p: "spine_03", closed=False, thick=.010, edge="rim").sheet()
     for side, sgn in SIDES:
         sleeve(c, side, sgn, [(.14, .040, 1.430, .072, .072), (.215, .060, 1.438, .086, .088), (.45, .067, 1.441, .058, .056), (.60, .069, 1.441, .054, .050),
@@ -228,7 +228,8 @@ def mantle(c):
     """The shoulder cape: in the rest pose its sides lie along the raised arms, and they come down with them."""
     def weights(p):
         share = max(0.0, min(1.0, (abs(p.x) - .14) / .13))
-        return {"spine_03": 1.0 - share, "upperarm_l" if p.x > 0 else "upperarm_r": share} if share else "spine_03"
+        side = "l" if p.x > 0 else "r"
+        return {"spine_03": 1.0 - share, f"upperarm_{side}": share} if share else "spine_03"
 
     rows = []
     for w, front, back, hang, along in ((.140, -.100, .170, 1.475, 1.556), (.210, -.150, .236, 1.462, 1.548), (.285, -.160, .262, 1.400, 1.534),
