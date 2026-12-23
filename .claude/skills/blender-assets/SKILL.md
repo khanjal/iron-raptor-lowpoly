@@ -189,6 +189,7 @@ Loops, reset, extremes, joints and size of motion: "Animation".
 - **One touching point holds nothing up.** A piece rests on several points that lead to the floor; a candle and flame touching only each other both float.
 - **A hung or carried thing is visibly held.** A hammock, fly, ring or lamp ends on a post, trunk, hook or wall that reaches the ground or its mount; a spare wheel, tool or load has its well, bracket or strap.
 - **What stands, stands on something**: paving covers the whole footprint of canopy posts and steps and runs on past it, so none ends in the grass.
+- **A slot fits its place, and what lies in it rests.** The canoe's stern seat declared a box 0.55 wide where the boat is 0.41 to 0.59 wide, so the sitter ran through the gunwales, and the paddles lay 17 mm over the ribs. Test the slot's own declared box against the real mesh (not a smaller one that happens to pass), and put the real library model in every slot: the smallest gap under it is 0 to 2 mm, and it runs into nothing (`tests/test_camp_lake.py`).
 - **A brace ends on a timber.** Both ends of every brace, rail and stringer lie in a post, beam or pad, and no post's pad blocks the stair's foot (`tests/test_camp_lookout.py`).
 - **Fold a slanted leg and it goes through the floor.** Look at the whole travel (`tests/test_school_moving.py`, `floor_faults`); keep the leg fixed if nothing needs it to fold.
 

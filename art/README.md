@@ -99,6 +99,7 @@ Always pass `run_name="__main__"`: most scripts build only under `if __name__ ==
 | `scripts/camp_fishing.py` | Camp fishing (11 models): three rods, a tackle box with a lifting tray, landing net, bait pail, creel, rod rest, lures, paddle and life jacket. `CP_` prefix |
 | `scripts/camp_shelter.py` | Camp shelter (14 models): dome, ridge, tunnel, cabin and wall tents, a fallen and a torn one, two tarps, a screen house, a canopy and two hammocks. `CP_` prefix |
 | `scripts/camp_site.py` | Campsite fixtures (11 models): pitch posts, trail signs, an information board, a food locker, a gravel tent pad, a trail marker, a water tap and a trail camera. `CP_` prefix |
+| `scripts/camp_lake.py` | Lake gear (3 models, `docs/assets/briefs/campground-lake.md`): a canoe, the same canoe turned over on two logs, and a concrete boat ramp with its boarding dock and riprap. `CP_` prefix |
 | `scripts/road_fuel.py` | Roadside fuel and forecourt (16 models, `docs/assets/briefs/roadside.md`): pumps of five ages, the island, two canopies, air machines, vacuum, window-wash stand, tank covers and vents, attendant booth (`road_forecourt.py` holds the fixtures). `RS_` prefix |
 | `scripts/road_shop.py` | Roadside shopfront (5 models): ice merchandisers, propane exchange cages and a soda chest. `RS_` prefix |
 | `scripts/road_vend.py` | Roadside vending (5 models): soda, snack and coffee machines and gumball stands. `RS_` prefix |
