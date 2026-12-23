@@ -771,3 +771,10 @@ offering them as moving parts. Not done: the reach of each control was chosen fo
 
 GB_Bathhouse_01 and GB_Pavilion_01 (same brief), `art/scripts/camp_bathhouse.py` and `camp_pavilion.py`; the site goes to 1,724 models. The bathhouse has two halves with three toilet stalls and two curtained showers each and 1.13 m free past an open stall door; toilets, sinks, mirrors and benches are slots. The pavilion has open timber trusses on stone piers, six slots for picnic tables with a 1.22 m aisle, and a two-sided fireplace whose flames are an option, off by default. Tests: `tests/test_camp_bathhouse.py`, `tests/test_camp_pavilion.py`. **Looked at:** both headless in Blender, outside and inside, the bathhouse also against a bright pink sky, where light between wall and roof would show: none. **Not done:** not tried in a game engine; the pavilion's firelight was not seen in the site's viewer.
 
+## Small finds (2026-12-22)
+
+- Fifteen models (`art/scripts/small_finds.py`, brief `docs/assets/briefs/small-finds.md`): three garden gnomes, five US warning signs, 28 and 18 inch traffic cones, two cow bells with a swinging clapper, and three paint tins.
+- `RS_IceCreamFreezer_01`'s lids now lift from the server's side and hinge towards the sneeze guard (80 degrees, so they stay clear of it). The other serving counters and cases were checked and open the right way.
+- `RS_HostStand_01`'s top slopes down to the host now, with the lamp on the guest's edge.
+- A cow bell stands on its clapper: the ball hangs 17 mm below the rim on purpose, as on a real one that hangs from a strap.
+- The site goes to 1,789 models.
