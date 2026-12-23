@@ -778,3 +778,7 @@ GB_Bathhouse_01 and GB_Pavilion_01 (same brief), `art/scripts/camp_bathhouse.py`
 - `RS_HostStand_01`'s top slopes down to the host now, with the lamp on the guest's edge.
 - A cow bell stands on its clapper: the ball hangs 17 mm below the rim on purpose, as on a real one that hangs from a strap.
 - The site goes to 1,789 models.
+
+## Electric lamps in the campground buildings
+
+No building had an electric lamp. `art/scripts/building_lamps.py` is now the convention for every building: five kinds (dome, caged, strip, porch wall lamp, pendant), one `add()` a lamp, a switch a room. It follows the emergency lights: the lens alone is the `Lamp_<Room>` node, a part of kind `lamp` that its light marker names in `part`; housings are the static `Lamp_Housings_Ceiling` / `_Walls`, so that iron never glows. Done: the bathhouse (8 lamps), the ranger cabin (6 lamps: two in the office, one in the bunk room and the bath, both porches), the lookout cab (1) and the pavilion (2 pendants). The existing vertices of the four are unchanged, compared once with the GLBs before. `tests/test_building_lamps.py` lists the 18 older buildings still without a lamp. Not done: those 18; the lamps have not been tried in a game engine.

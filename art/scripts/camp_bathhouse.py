@@ -5,6 +5,7 @@ from mathutils import Vector
 
 import big_building
 import big_parts as bp
+import building_lamps
 import common
 import fresh_inlay
 import house_caps as hc
@@ -459,6 +460,20 @@ def slots():
     return out
 
 
+def lamps():
+    """The electric lamps: a caged one in each room's ceiling, a strip over each row of basins, a porch lamp at each outer door. Each
+    room's switch is inside its door; the porch lamps' is in the utility room."""
+    out = building_lamps.Lamps()
+    high = FLOOR + 1.2
+    for way, who in ((1, WOMEN), (-1, MEN)):
+        out.add(who, "caged", (way * 2.82, 0.0, CEILING), switch=(way * 3.35, -D + T, high))
+        out.add(who, "strip", (way * UTILITY[1], BASINS[1], FLOOR + 2.38), "+x" if way > 0 else "-x", length=1.6)
+        out.add("Porch", "wall", (way * 3.15, -D, FLOOR + 2.35), "-y")
+    out.add("Porch", "wall", (0.95, D, FLOOR + 2.35), "+y", switch=(-UTILITY[0], 3.3, high))
+    out.add("Utility", "caged", (0.0, 0.0, CEILING), switch=(UTILITY[0], 3.3, high))
+    return out
+
+
 class Bathhouse:
     """The slab (the root), the storey (walls, stalls, screens), the roof and the doors."""
 
@@ -503,6 +518,7 @@ class Bathhouse:
             if turn is not None:
                 places[name]["facing"] = turn
         props_lib.INTERACTIONS[NAME] = {"parts": parts, "slots": places}
+        lamps().place(coll, root, props_lib.INTERACTIONS[NAME], walls=floor, ceiling=top)
         return root, coll
 
 

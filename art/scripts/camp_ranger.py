@@ -16,6 +16,7 @@ import common
 import props_lib
 import big_parts as bp
 import big_building
+import building_lamps
 import fresh_inlay
 import house_parts as hp
 import house_caps as hc
@@ -26,7 +27,7 @@ import house_building as hb
 import house_plan
 import camp_build as cb
 
-for _m in (common, props_lib, bp, big_building, fresh_inlay, hp, hc, house_porch, house_roof, house_trim, hb, house_plan, cb):
+for _m in (common, props_lib, bp, big_building, building_lamps, fresh_inlay, hp, hc, house_porch, house_roof, house_trim, hb, house_plan, cb):
     importlib.reload(_m)
 
 from house_plan import BACK, BATH, EAST, FRONT, FRONT_LEAF, K_GROUND, K_OUTER, LIVING, PANEL, ROOM, WEST, door, plan, style, window
@@ -61,6 +62,7 @@ BOARDS = ("wood_light", "tan")
 FLOOR_TONES = ("wood_dark", "bark")
 CEILING_TONES = ("tan_uniform", "khaki_dark")
 CEILING_BOARD = 0.25
+CEILING_PROUD = 0.012        # the ceiling boards' underside, under the ceiling
 BEAMS = (1.3, 2.55, 4.05, 5.3)          # the middles of the office's ceiling beams, clear of the chimney breast
 BEAM = (0.14, 0.18)                     # across, deep
 # the two looks of the fireplace, the one shown first
@@ -91,6 +93,25 @@ STYLE = style(FLOOR, {"wall": "stucco", K_TRIM: "dark_brown", "roof": "roof_gree
                       K_POST: "teddy", "deck": "wood_grey", K_LOG: "teddy", K_SAWN: "hair_blond", K_BOARD: "rust_dark", "letter": "cream",
                       "mortar": "grey_suit", K_BOARD_BEAM: "teddy", K_STONE_B: "concrete", "stone_c": "dead_wood"}, inside="wallpaper", floor=FLOOR_TONES[0])
 STYLE["inside"].update(dict.fromkeys((LIVING, ROOM), BOARDS[0]))
+
+
+def lamps(width, depth, ceiling):
+    """The electric lamps: a dome in each room's ceiling, two in the office, and a porch lamp at both outer doors, on the crest of a log. Places are given in
+    plan coordinates (from the house's corner) and moved to the model's; each switch is just inside its room's door."""
+    out = building_lamps.Lamps()
+    crest = FLOOR + 9 * cb.ROW + cb.LOG[2][1]
+    logs = hb.HALF + cb.LOG[2][0]
+    high = FLOOR + 1.2
+
+    def at(x, y, z):
+        return x - width / 2, y - depth / 2, z
+    for x, bay in ((3.4, 0), (2.0, 2)):          # in the front and the back bay between the beams, so that neither half is shaded
+        out.add("Office", "dome", at(x, sum(BEAMS[bay:bay + 2]) / 2, ceiling - CEILING_PROUD), switch=at(3.55, hb.HALF, high))
+    out.add("Bunk", "dome", at(7.25, 1.85, ceiling - CEILING_PROUD), switch=at(5.58, 1.9, high))
+    out.add("Bath", "dome", at(7.25, 5.15, ceiling), switch=at(5.58, 5.5, high))
+    out.add("Porch", "wall", at(3.45, -logs, crest), "-y", switch=at(5.3, hb.HALF, high))
+    out.add("Porch", "wall", at(2.65, depth + logs, crest), "+y")
+    return out
 
 
 class Cabin(hb.House):
@@ -349,7 +370,7 @@ class Cabin(hb.House):
 
             def paint(_normal, centre, joints=joints):
                 return CEILING_TONES[sum(j < centre[0] for j in joints) % 2]
-            body.box(x, y, (z - 0.012, z + 0.004), paint, cuts=(joints, (), ()))
+            body.box(x, y, (z - CEILING_PROUD, z + 0.004), paint, cuts=(joints, (), ()))
         for y in BEAMS:
             body.box((0.05, 5.5), (y - BEAM[0] / 2, y + BEAM[0] / 2), (z - BEAM[1], z - 0.008), self.colours[K_BOARD_BEAM])
 
@@ -381,6 +402,8 @@ class Cabin(hb.House):
             obj.parent, obj.location = storey, (0.0, 0.0, 0.0)
             obj["option_group"], obj["option"], obj["option_default"], obj["option_order"] = FIRE, choice, choice == FIRE_OUT, order
         self._fire_markers(root, coll, pre)
+        roof = next(o for o in coll.all_objects if o.get("storey") == self.n)
+        lamps(self.width, self.depth, z + self.ceiling).place(coll, root, props_lib.INTERACTIONS[self.name], walls=storey, ceiling=roof)
         return root, coll
 
     def _fire_markers(self, root, coll, pre):

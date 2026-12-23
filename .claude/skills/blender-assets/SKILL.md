@@ -204,6 +204,9 @@ The checks above find gaps and clipping. They do not find a model that is wrong 
 
 `Prop.part()` (moving parts), `Prop.slot()` (where items go), `Prop.emit()` / `Prop.trait()` (lights, sounds, switches; `emitters.py` has a table per prop) export marker empties (`Slot_`, `Light_`, `Sound_`, `Switch_`) and entries in `art/data/interactions.json` (and the per-model interactions files). The marker empties are not in the GLBs. Add a prop's markers to `emitters.SPECS` (position as a fraction of its bounding box), not inside every style's function.
 
+## Electric lamps in buildings
+Every room of a building one can enter gets an electric lamp, from `art/scripts/building_lamps.py` (the convention for every building). Kinds: `dome`, `caged`, `strip`, `wall` (porch), `pendant`. `lamps = building_lamps.Lamps()`, then `lamps.add(room, kind, point_on_ceiling_or_wall, face, switch=point)` once per lamp (`face`: `"down"`, `"+x"`, `"-x"`, `"+y"`, `"-y"`) then, once `INTERACTIONS[name]` is written, `lamps.place(coll, root, INTERACTIONS[name], walls=storey, ceiling=roof)`. `Lamp_<Room>` nodes are the lenses alone (parts of kind `lamp`, which the site's Lights switch and the game light); housings are the static `Lamp_Housings_Ceiling` / `_Walls`; markers `Light_<Room>` and `Switch_<Room>`; several lamps in a room are numbered and share the switch. The switch point is at 1.2 m inside the room's door. Lamps hang at least 2.1 m over where people walk, clear of door swings. `tests/test_building_lamps.py` holds every `GB_` building to it; the ones still without a lamp are listed there, and a building leaves the list when it gets its lamps.
+
 ## After the build: the site's files
 
 A new or changed model is not finished until the browser has it. In this order:

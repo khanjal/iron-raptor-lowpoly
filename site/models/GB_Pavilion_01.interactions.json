@@ -2,7 +2,30 @@
  "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
  "id": "GB_Pavilion_01",
  "space": "blender",
- "parts": {},
+ "parts": {
+  "Lamp_Pavilion_1": {
+   "kind": "lamp",
+   "axis": "x",
+   "pivot": [
+    -3.47,
+    0.0,
+    4.69
+   ],
+   "limit": 0.0,
+   "rest": 0.0
+  },
+  "Lamp_Pavilion_2": {
+   "kind": "lamp",
+   "axis": "x",
+   "pivot": [
+    3.47,
+    0.0,
+    4.69
+   ],
+   "limit": 0.0,
+   "rest": 0.0
+  }
+ },
  "slots": {
   "PicnicTable1": {
    "position": [
@@ -151,6 +174,57 @@
     "Fire",
     "Burning"
    ]
+  },
+  "Light_Pavilion_1": {
+   "position": [
+    -3.47,
+    0.0,
+    2.87
+   ],
+   "kind": "light",
+   "colour": "warm",
+   "range": 7.0,
+   "intensity": 0.1,
+   "flicker": false,
+   "when": "on",
+   "shape": "point",
+   "part": "Lamp_Pavilion_1"
+  },
+  "Light_Pavilion_2": {
+   "position": [
+    3.47,
+    0.0,
+    2.87
+   ],
+   "kind": "light",
+   "colour": "warm",
+   "range": 7.0,
+   "intensity": 0.1,
+   "flicker": false,
+   "when": "on",
+   "shape": "point",
+   "part": "Lamp_Pavilion_2"
+  },
+  "Switch_Pavilion": {
+   "position": [
+    -1.73,
+    -3.425,
+    1.25
+   ],
+   "kind": "switch",
+   "controls": [
+    "Pavilion_1",
+    "Pavilion_2"
+   ],
+   "action": "toggle",
+   "by": [
+    "human",
+    "alien"
+   ]
   }
- }
+ },
+ "traits": [
+  "blackout",
+  "power"
+ ]
 }

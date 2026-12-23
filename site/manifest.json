@@ -14062,7 +14062,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 14810,
+   "triangles": 15398,
    "size": [
     14.04,
     4.26,
@@ -14196,6 +14196,150 @@
      "label": "Door utility",
      "short": "Utility",
      "group": "Doors"
+    },
+    "Lamp_Women_1": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      2.82,
+      2.78,
+      -0.0
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Lamp women 1",
+     "short": "Lamp women 1",
+     "group": "Other"
+    },
+    "Lamp_Women_2": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.85,
+      2.43,
+      0.8
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Lamp women 2",
+     "short": "Lamp women 2",
+     "group": "Other"
+    },
+    "Lamp_Porch_1": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      3.15,
+      2.4,
+      3.8
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Lamp porch 1",
+     "short": "Lamp porch 1",
+     "group": "Other"
+    },
+    "Lamp_Porch_2": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -3.15,
+      2.4,
+      3.8
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Lamp porch 2",
+     "short": "Lamp porch 2",
+     "group": "Other"
+    },
+    "Lamp_Porch_3": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.95,
+      2.4,
+      -3.8
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Lamp porch 3",
+     "short": "Lamp porch 3",
+     "group": "Other"
+    },
+    "Lamp_Men_1": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -2.82,
+      2.78,
+      -0.0
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Lamp men 1",
+     "short": "Lamp men 1",
+     "group": "Other"
+    },
+    "Lamp_Men_2": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.85,
+      2.43,
+      0.8
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Lamp men 2",
+     "short": "Lamp men 2",
+     "group": "Other"
+    },
+    "Lamp_Utility": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      2.78,
+      -0.0
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Lamp utility",
+     "short": "Lamp utility",
+     "group": "Other"
     }
    },
    "clips": [],
@@ -14211,6 +14355,7 @@
     }
    ],
    "interactions": "models/GB_Bathhouse_01.interactions.json",
+   "lights": 8,
    "paintable": [
     {
      "part": "Siding",
@@ -14367,7 +14512,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 7756,
+   "triangles": 7868,
    "size": [
     7.84,
     13.75,
@@ -14393,6 +14538,24 @@
      "label": "Cab door",
      "short": "Cab",
      "group": "Doors"
+    },
+    "Lamp_Cab": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      11.45,
+      -0.0
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Lamp cab",
+     "short": "Lamp cab",
+     "group": "Other"
     }
    },
    "clips": [],
@@ -14408,6 +14571,7 @@
     }
    ],
    "interactions": "models/GB_LookoutTower_01.interactions.json",
+   "lights": 1,
    "paintable": [
     {
      "part": "Timber",
@@ -14557,8 +14721,8 @@
     "walk-through"
    ],
    "rigged": false,
-   "interactive": false,
-   "triangles": 3998,
+   "interactive": true,
+   "triangles": 4230,
    "size": [
     13.12,
     5.75,
@@ -14566,7 +14730,44 @@
    ],
    "glb": "models/GB_Pavilion_01.glb",
    "thumb": "thumbs/GB_Pavilion_01.png",
-   "parts": {},
+   "parts": {
+    "Lamp_Pavilion_1": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -3.47,
+      4.69,
+      -0.0
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Lamp pavilion 1",
+     "short": "Lamp pavilion 1",
+     "group": "Other"
+    },
+    "Lamp_Pavilion_2": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      3.47,
+      4.69,
+      -0.0
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Lamp pavilion 2",
+     "short": "Lamp pavilion 2",
+     "group": "Other"
+    }
+   },
    "clips": [],
    "variants": [],
    "options": [
@@ -14597,7 +14798,7 @@
     }
    ],
    "interactions": "models/GB_Pavilion_01.interactions.json",
-   "lights": 2,
+   "lights": 4,
    "paintable": [
     {
      "part": "Timber",
@@ -14715,7 +14916,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 14574,
+   "triangles": 15166,
    "size": [
     10.45,
     6.31,
@@ -14795,6 +14996,114 @@
      "label": "Door bath",
      "short": "Bath",
      "group": "Doors"
+    },
+    "Lamp_Office_1": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -1.1,
+      2.948,
+      1.375
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Lamp office 1",
+     "short": "Lamp office 1",
+     "group": "Other"
+    },
+    "Lamp_Office_2": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -2.5,
+      2.948,
+      -1.375
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Lamp office 2",
+     "short": "Lamp office 2",
+     "group": "Other"
+    },
+    "Lamp_Bunk": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      2.75,
+      2.948,
+      1.45
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Lamp bunk",
+     "short": "Lamp bunk",
+     "group": "Other"
+    },
+    "Lamp_Bath": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      2.75,
+      2.96,
+      -1.85
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Lamp bath",
+     "short": "Lamp bath",
+     "group": "Other"
+    },
+    "Lamp_Porch_1": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -1.05,
+      2.64,
+      3.47
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Lamp porch 1",
+     "short": "Lamp porch 1",
+     "group": "Other"
+    },
+    "Lamp_Porch_2": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -1.85,
+      2.64,
+      -3.47
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Lamp porch 2",
+     "short": "Lamp porch 2",
+     "group": "Other"
     }
    },
    "clips": [],
@@ -14827,7 +15136,7 @@
     }
    ],
    "interactions": "models/GB_RangerCabin_01.interactions.json",
-   "lights": 1,
+   "lights": 7,
    "paintable": [
     {
      "part": "Logs",

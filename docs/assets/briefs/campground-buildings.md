@@ -99,3 +99,17 @@ An open picnic pavilion: heavy timber posts on stone piers, king-post trusses wi
 | Flames and ash (option Fire: Out, Burning) | | both fireboxes, hidden at first | hearths |
 
 Slots: six CP_PicnicTable_01 (1.83 x 1.52) in two rows of three, with an aisle of 1.2 m between the rows, 1.15 m or more from the stone piers and 1.2 m or more from the fireplace.
+
+## Electric lamps
+
+Fixtures (`art/scripts/building_lamps.py`), each a lens with its housing, sunk 2 mm into the face it is fixed on:
+
+| Kind | Size (m) | Fixed to | Used |
+| --- | --- | --- | --- |
+| dome | 0.32 across, 0.09 deep | ceiling | cabin rooms (two in the office, between the beams), lookout cab |
+| caged | 0.27 across, 0.21 deep | ceiling or wall | bathhouse rooms |
+| strip | 1.6 x 0.11 x 0.07 | wall, over the mirrors | bathhouse basins |
+| wall (porch) | 0.16 x 0.24 x 0.15 | wall beside an outer door | bathhouse, cabin |
+| pendant | shade 0.34 across, drop as given | ceiling or ridge | pavilion (drop 1.72) |
+
+Every lamp hangs 2.1 m or more over the floor people walk on, clear of door swings.
