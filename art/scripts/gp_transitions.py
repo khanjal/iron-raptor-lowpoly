@@ -24,7 +24,7 @@ FPS = 60
 SIDES = (("l", 1), ("r", -1))
 ARMS = ("upperarm", "lowerarm", "hand")
 SPREAD = 4                # keys either side over which a correction is carried, so that nothing jumps
-EASE = 8                  # keys over which the arms leave Idle's hanging and come back to it
+EASE = 6                  # keys over which the arms leave Idle's hanging and come back to it
 ON_EDGE = 0.05            # metres the hips are ahead of the seat's front edge when they meet it, so that the thighs never cross it
 LEGS = tuple(f"{bone}_{side}" for side in "lr" for bone in ("thigh", "calf", "foot", "ball"))
 # the lean of the trunk and how it is shared down the back; the neck and head take some of it back, so the face stays ahead
@@ -259,30 +259,37 @@ def _spread(values):
 
 
 def _table(rig, gp, move, ends, fit):
-    """What keeping out of the seat and the body takes at every key of a move, smoothed over the whole of it, and kept on the rig."""
+    """What keeping out of the seat and the body takes at every key of a move, smoothed over the whole of it, and kept on the rig: first the feet and
+    the hips, then the hands round the body as they leave it."""
     name = f"move_{move.end}"
     if name in rig:
         return json.loads(rig[name])
     keys = round(move.seconds * FPS)
-    heights, found = [], {part: [[], []] for part in ("lift", "push", "clear", "up")}
-    for k in range(keys + 1):
-        s = k / keys * move.seconds
-        _body(rig, gp, move, ends, s, fit)
-        legs = _legs(rig, gp, move, ends, s, fit, None)
-        heights.append(rig.pose.bones["pelvis"].head.z)
-        hands = _hands(rig, move, s, fit, None)
-        for part, values in (*((p, legs[p]) for p in ("lift", "push")), *hands.items()):
-            for n in (0, 1):
-                found[part][n].append(values[n])
+    at = [k / keys * move.seconds for k in range(keys + 1)]
     ramp = [min(1.0, k / EASE, (keys - k) / EASE) for k in range(keys + 1)]
-    table = {part: [[v * r for v, r in zip(_spread(side), ramp)] for side in sides] for part, sides in found.items()}
-    order = range(keys, -1, -1) if move.end == "Sit" else range(keys + 1)          # the hips never turn back
+    heights, legs = [], []
+    for s in at:
+        _body(rig, gp, move, ends, s, fit)
+        legs.append(_legs(rig, gp, move, ends, s, fit, None))
+        heights.append(rig.pose.bones["pelvis"].head.z)
+    table = _smoothed(legs, ("lift", "push"), ramp)
     best = 0.0
-    for k in order:
+    for k in range(keys, -1, -1) if move.end == "Sit" else range(keys + 1):          # the hips never turn back
         best = heights[k] = max(best, heights[k])
     table["height"] = heights
+    hands = []
+    for k, s in enumerate(at):
+        _body(rig, gp, move, ends, s, fit, heights[k])
+        _legs(rig, gp, move, ends, s, fit, {part: [table[part][n][k] for n in (0, 1)] for part in ("lift", "push")})
+        hands.append(_hands(rig, move, s, fit, None))
+    table.update(_smoothed(hands, ("clear", "up"), ramp))
     rig[name] = json.dumps(table)
     return table
+
+
+def _smoothed(found, parts, ramp):
+    """{part: [left, right] over the keys} of what was found key by key, spread out, and eased to nothing at both ends."""
+    return {part: [[v * r for v, r in zip(_spread([key[part][n] for key in found]), ramp)] for n in (0, 1)] for part in parts}
 
 
 def play(rig, t, gp, move):
