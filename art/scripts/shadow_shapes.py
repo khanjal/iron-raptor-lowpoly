@@ -162,8 +162,8 @@ class Cloth:
     def spans(self):
         return range(self.n if self.closed else self.n - 1)
 
-    def walls(self, r, lined):
-        """The faces between two rows, both walls cut along the same diagonal so that they fold alike; lined: whether the inner one is ever seen."""
+    def walls(self, r):
+        """The faces between two rows, both walls cut along the same diagonal so that they fold alike."""
         s, n = self.s, self.n
         column, first, last, marked = self.lit
         for c in self.spans():
@@ -171,20 +171,20 @@ class Cloth:
             role = marked if c == column and first <= r < last else self.role
             s.face((self.out[r][c], self.out[r + 1][d], self.out[r][d]), role)
             s.face((self.out[r][c], self.out[r + 1][c], self.out[r + 1][d]), role)
-            if lined:
-                s.face((self.inn[r][c], self.inn[r][d], self.inn[r + 1][d]), self.inside)
-                s.face((self.inn[r][c], self.inn[r + 1][d], self.inn[r + 1][c]), self.inside)
-        if not self.closed and lined:
+            s.face((self.inn[r][c], self.inn[r][d], self.inn[r + 1][d]), self.inside)
+            s.face((self.inn[r][c], self.inn[r + 1][d], self.inn[r + 1][c]), self.inside)
+        if not self.closed:
             for c in (0, n - 1):
                 s.face((self.out[r][c], self.inn[r][c], self.inn[r + 1][c], self.out[r + 1][c]), self.edge)
 
-    def sheet(self, tongues=(), lined=0):
-        """Make the faces. tongues: (first column, last column, (dx, dy, dz) from the middle of its root to its point, bend); lined: the first row that has
-        an inner wall (0: all have one, and the upper edge is closed)."""
+    def sheet(self, tongues=(), edged=True):
+        """Make the faces. tongues: (first column, last column, (dx, dy, dz) from the middle of its root to its point, bend); edged: whether the upper
+        edge is closed (not needed where other cloth covers it). Every row has an inner wall: engines draw a face from its front only, and one looks into an
+        open hem further up than one thinks."""
         s, n = self.s, self.n
         for r in range(len(self.rows) - 1):
-            self.walls(r, r >= lined)
-        if not lined:
+            self.walls(r)
+        if edged:
             for c in self.spans():
                 d = (c + 1) % n
                 s.face((self.out[0][c], self.out[0][d], self.inn[0][d], self.inn[0][c]), self.edge)

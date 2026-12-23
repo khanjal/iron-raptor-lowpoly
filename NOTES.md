@@ -866,10 +866,10 @@ AD_GreySlate_01 (`art/scripts/grey_slate.py`, built with `alien_dev_grey.py`; br
 
 ## Shadow variations (2026-12-22)
 
-- `GP_Shadow_02` to `_06` (`art/scripts/shadow_variations.py`, brief `docs/assets/briefs/shadow.md`): hat man, hooded, small flame, crouched and smoke horns, 1.32 to 2.20 m tall, 2,066 to 2,364 triangles, with the skeleton, clips, eye bones and hand slots of `GP_Shadow_01`, which is unchanged. Six paints each (Midnight, Ash, Ember, Dusk, Mire, Unlit).
+- `GP_Shadow_02` to `_06` (`art/scripts/shadow_variations.py`, brief `docs/assets/briefs/shadow.md`): hat man, hooded, small flame, crouched and smoke horns, 1.32 to 2.20 m tall, 2,066 to 2,500 triangles, with the skeleton, clips, eye bones and hand slots of `GP_Shadow_01`, which is unchanged. Six paints each (Midnight, Ash, Ember, Dusk, Mire, Unlit).
 - **Learned:** a long coat in two halves gaped at the seat in a crouch; one closed skirt with two tails cut in its hem does not. Light cut into a body that bends opened cracks of up to 11 mm at the corners on the cut's edge; a tear is now a column of the mesh (`Dark.tear`, `shadow_shapes.torn`).
 - Smoke is stiff: every lick is held by one bone. Joints for the trails (Wick's scarf and flame, Plume's horns and tatters) would let them sway; not built.
 - **Not done:** not tried in a game engine or in VR; the clips are the shared ones, so Creep walks upright on its legs and does not crawl.
-- The first review found faults that only show in motion: the hood crumpled over the face when the head turned, the tears of light in the two robes opened to 150 mm in a sprint, Brim's head came through the collar, Creep's arms through a lick of the mane. `tests/test_shadow_fit.py` holds all four, in every clip.
+- The first review found faults that only show in motion: the hood crumpled over the face when the head turned, the tears of light in the two robes opened to 150 mm in a sprint, Brim's head came through the collar, Creep's arms through a lick of the mane. `tests/test_shadow_fit.py` holds all four, in every clip. The final review looked at the faces one-sided, as engines draw them: background showed through the unlined upper coat and robe and under the hood in a crouch; all cloth has an inner wall now, and the hood a throat piece.
 - For Creep the test for background round the neck (`tests/test_people_neck.py`) looks only at the lower part of the neck: its head hangs in front of the shoulders, so there is open air above that.
 - The site goes to 1,844 models.

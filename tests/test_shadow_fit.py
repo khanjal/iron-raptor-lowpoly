@@ -1,5 +1,5 @@
 """How the Shadow variations hold together in motion: the hood goes with the face, nothing comes through a collar or a lick of smoke, and the tears of light
-stay narrow."""
+stay narrow, and no garment shows the background through its open side."""
 
 import math
 import sys
@@ -16,6 +16,10 @@ HAT_MAN, HOODED, SMALL, CROUCHED, HORNED = (f"GP_Shadow_0{n}" for n in range(2, 
 WIDEST = .050           # metres a tear of light may open to
 SLIP = .010             # metres a place on the rim of the hood may be from where the turned head would take it
 AROUND = (-15, 0, 15)   # degrees to either side of where the face looks
+CELL = .012             # metres: the grid on which a view is looked at
+HOLE = 5                # cells of background that count as a hole (7 square centimetres)
+# (degrees round the figure from the front, degrees one looks down): from waist height, and from the eyes of someone close by
+VIEWS = [(around, 0) for around in range(0, 360, 45)] + [(0, 15), (180, 15)]
 ARM = ("upperarm", "lowerarm", "hand", "index", "middle", "ring", "pinky", "thumb")
 FOREARM = ARM[1:]
 
@@ -149,6 +153,28 @@ class ShadowFit(unittest.TestCase):
                 heads = model.led("Head")
                 self.assertEqual(comings_through(model, heads, [p for p in model.parts if p not in model.led("Eye")]), {})
 
+    def test_no_finger_goes_through_the_tatters_of_an_arm(self):
+        model = Parts(HORNED)
+        blue = {face for face, swatch in zip(model.faces, model.swatches) if swatch == "curtain_dark"}
+        tatters = [part for part in model.led("upperarm", "lowerarm") if blue & set(part)]
+        self.assertEqual(len(tatters), 6)
+        self.assertEqual(comings_through(model, model.led(*FOREARM[1:]), tatters), {})
+
+    def test_no_garment_shows_the_background_through_it(self):
+        for person in (HAT_MAN, HOODED, SMALL, CROUCHED, HORNED):
+            model = Parts(person)
+            holes = {}
+            for clip in model.model.clips:
+                keys = model.model.keys(clip) - 1
+                for key in {round(keys * part) for part in (0, .35, .7)}:
+                    points = model.skin.place(model.model.pose(clip, key))
+                    for around, down in VIEWS:
+                        cells = seen_through(model, points, around, down)
+                        if cells > max(HOLE, holes.get(clip, (0,))[0]):
+                            holes[clip] = (cells, key, around, down)
+            with self.subTest(person):
+                self.assertEqual(holes, {}, "clip: (cells, key, degrees round, degrees down)")
+
     def test_no_arm_goes_through_the_smoke_on_a_back(self):
         for person in (CROUCHED, HORNED):
             with self.subTest(person):
@@ -157,6 +183,29 @@ class ShadowFit(unittest.TestCase):
                 self.assertEqual(comings_through(model, arms, back), {})
                 lower = [[f for f in arm if all(model.lead[i].startswith(FOREARM) for i in f)] for arm in arms]
                 self.assertEqual(comings_through(model, [part for part in lower if part], back), {})
+
+
+def seen_through(model, points, around, down):
+    """How many cells of a view show the background through a garment: a face is met there, but only from its back, and engines do not draw that."""
+    a, b = math.radians(around), math.radians(down)
+    right, up = (math.cos(a), 0.0, -math.sin(a)), (-math.sin(a) * math.sin(b), math.cos(b), -math.cos(a) * math.sin(b))
+    flat = [(glbrig.dot(p, right) / CELL + 500.0, glbrig.dot(p, up) / CELL + 500.0) for p in points]
+    drawn, turned = {}, {}
+    for face in model.faces:
+        (ax, ay), (bx, by), (cx, cy) = corners = [flat[i] for i in face]
+        fill(drawn if (bx - ax) * (cy - ay) > (by - ay) * (cx - ax) else turned, corners)
+    return sum((cells & ~drawn.get(row, 0)).bit_count() for row, cells in turned.items())
+
+
+def fill(rows, corners):
+    """Mark the cells whose middles lie in a triangle; a row of the grid is one whole number, a bit for each cell."""
+    ends = list(zip(corners, corners[1:] + corners[:1]))
+    for row in range(math.ceil(min(c[1] for c in corners)), math.floor(max(c[1] for c in corners)) + 1):
+        across = [ax + (bx - ax) * (row - ay) / (by - ay) for (ax, ay), (bx, by) in ends if (ay <= row) != (by <= row)]
+        if across:
+            first, last = math.ceil(min(across)), math.floor(max(across))
+            if first <= last:
+                rows[row] = rows.get(row, 0) | ((1 << (last - first + 1)) - 1) << first
 
 
 def behind(points, matrix, hood, corners):

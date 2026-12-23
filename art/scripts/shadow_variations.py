@@ -19,7 +19,7 @@ import gp_clips
 import humanoid_rig
 import quadruped_rig
 from fresh_mesh import blend, ellipse, mirrored
-from fresh_people import HEAD, SIDES, Body, flat_foot, grown_eyes, key_clip, long_fingers, plain_foot
+from fresh_people import HEAD, SIDES, TORSO_STOPS, Body, flat_foot, grown_eyes, key_clip, long_fingers, plain_foot
 from shadow_shapes import Cloth, Dark, around, skirt_weights, strand, torn
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -189,7 +189,7 @@ def tails(c):
                (7, 9, (-.05, .05, -.29), (-.01, .01, 0)), (9, 11, (-.04, .02, -.33), (-.01, 0, 0)), (11, 13, (-.05, -.01, -.27), (-.01, 0, 0))]
     # the front edge that lies over the other half: a thin line from the button to the notch
     rows = torn(rows, 0, ((0, -.002), *((0, -.006),) * 7))
-    Cloth(c, rows, skirt_weights, closed=True, lit=(0, 0, 7, "rim")).sheet(tongues, lined=4)
+    Cloth(c, rows, skirt_weights, closed=True, lit=(0, 0, 7, "rim")).sheet(tongues)
 
 
 # ==================================================================================================== Cowl: the hooded one
@@ -225,6 +225,7 @@ def cowl(body):
         plain_foot(body, side, sgn, "body")
     body.folded = (len(c.faces), len(HOOD) - 1, 2 * len(HOOD[0]) - 2)
     c.loft([mirrored(row) for row in HOOD], lambda band, _s: ("void", "tip", "cloth", "cloth", "cloth", "cloth")[band], hood_weights)
+    throat(c)
     mantle(c)
     robe(c)
     for side, sgn in SIDES:
@@ -239,12 +240,22 @@ def hood_weights(p, _i=0):
     return {bone: part for bone, part in (*out.items(), (HEAD, head)) if part > 1e-4}
 
 
+def throat(c):
+    """Cloth from inside the mantle up into the hood: a head bent back in a crouch lifts the hood off the chest, and one would look in under it."""
+    rows = [around(z, w, front, back, 8) for z, w, front, back in ((1.440, .128, -.092, .150), (1.480, .112, -.104, .130), (1.515, .084, -.112, .110))]
+    held = ({"spine_03": 1.0}, {"spine_03": .3, "neck_01": .3, HEAD: .4})                # the end in the mantle stays there, the one in the hood goes with it
+    c.loft(rows, "void", lambda p, ring: held[ring] if ring < 2 else hood_weights(p), caps=(False, False))
+
+
 def mantle(c):
-    """The shoulder cape: in the rest pose its sides lie along the raised arms, and they come down with them."""
+    """The shoulder cape: in the rest pose its sides lie along the raised arms, and they come down with them. Its flap behind lies along the bent back."""
     def weights(p):
         share = max(0.0, min(1.0, (abs(p.x) - .14) / .13))
-        side = "l" if p.x > 0 else "r"
-        return {"spine_03": 1.0 - share, f"upperarm_{side}": share} if share else "spine_03"
+        behind = max(0.0, min(1.0, p.y / .12))
+        out = {bone: part * behind * (1.0 - share) for bone, part in blend(p.z - .08, TORSO_STOPS).items()}
+        out["spine_03"] = out.get("spine_03", 0.0) + (1.0 - behind) * (1.0 - share)
+        out["upperarm_l" if p.x > 0 else "upperarm_r"] = share
+        return {bone: part for bone, part in out.items() if part > 1e-4}
 
     rows = []
     for w, front, back, hang, along in ((.140, -.100, .170, 1.475, 1.556), (.210, -.150, .236, 1.462, 1.548), (.285, -.160, .262, 1.400, 1.534),
@@ -269,7 +280,7 @@ def robe(c):
     tongues = [(1, 2, (.02, -.01, -.33), (.01, 0, 0)), (2, 3, (.04, .00, -.27), (.01, 0, 0)), (3, 5, (.04, .03, -.34), (.01, 0, 0)), (5, 8, (0, .06, -.30), (0, .02, 0)),
                (8, 10, (-.04, .03, -.34), (-.01, 0, 0)), (10, 11, (-.04, .00, -.27), (-.01, 0, 0)), (11, 12, (-.02, -.01, -.33), (-.01, 0, 0))]
     rows = torn(rows, 6, ((0, .001), (-.004, .001), (.014, .011), (.002, .013), (-.014, .015), (.010, .010), (0, .004), (0, .001), (0, .001)))
-    Cloth(c, rows, skirt_weights, closed=True, lit=(6, 1, 7, "light")).sheet(tongues, lined=4)               # a tear up the back
+    Cloth(c, rows, skirt_weights, closed=True, lit=(6, 1, 7, "light")).sheet(tongues, edged=False)               # a tear up the back
 
 
 # ==================================================================================================== Wick: the small one
@@ -316,7 +327,7 @@ def cape(c):
     tongues = [(1, 2, (.02, -.01, -.16), (0, 0, 0)), (2, 4, (.04, .01, -.27), (.01, 0, 0)), (4, 5, (.02, .03, -.17), (0, 0, 0)), (5, 8, (0, .07, -.26), (0, .02, 0)),
                (8, 9, (-.02, .03, -.17), (0, 0, 0)), (9, 11, (-.04, .01, -.27), (-.01, 0, 0)), (11, 12, (-.02, -.01, -.16), (0, 0, 0))]
     rows = torn(rows, 6, ((0, .001), (0, .001), (.004, .001), (-.014, .012), (.016, .017), (-.012, .015), (.008, .008), (0, .001), (0, .001), (0, .001), (0, .001)))
-    Cloth(c, rows, skirt_weights, closed=True, lit=(6, 2, 7, "light")).sheet(tongues, lined=5)
+    Cloth(c, rows, skirt_weights, closed=True, lit=(6, 2, 7, "light")).sheet(tongues)
 
 
 def scarf(c):
@@ -407,7 +418,7 @@ def plume(body):
         leg_flames(s, side, sgn)
         strand(s, [(sgn * .150, .060, 1.460), (sgn * .240, .105, 1.545), (sgn * .262, .180, 1.650), (sgn * .325, .250, 1.700)], [.070, .066, .044, .016], "spine_03",
                count=7, face=(0, 1, 0), thick=.5)
-        for at, length, width in ((.30, .34, .060), (.47, .42, .066), (.62, .34, .052)):      # tatters along the arms, trailing back once these hang
+        for at, length, width in ((.30, .34, .060), (.47, .42, .066), (.62, .23, .052)):      # tatters along the arms, trailing back once these hang
             bone = f"upperarm_{side}" if at < .45 else f"lowerarm_{side}"
             strand(s, [(sgn * at, .070, 1.441), (sgn * (at + length * .22), .170, 1.438), (sgn * (at + length * .60), .215, 1.444), (sgn * (at + length), .290, 1.436)],
                    [width, width, width * .7, width * .28], bone, count=5, face=(0, .2, 1), thick=.22)
