@@ -32,7 +32,7 @@ PAIRS = tuple(itertools.combinations([(end, side) for end in ("Front", "Hind") f
 
 def quadrupeds():
     found = json.loads((ROOT / "site" / "manifest.json").read_text(encoding="utf-8"))["assets"]
-    return {a["id"]: a for a in found if a["id"].endswith("_faceted_01") and a["type"].startswith("animals/") and "Walk" in a.get("clips", ())}
+    return {a["id"]: a for a in found if a["id"].endswith("_faceted_01") and a["type"].startswith("animals/") and "bird" not in a["tags"] and "Walk" in a.get("clips", ())}
 
 
 def legs_of(model):

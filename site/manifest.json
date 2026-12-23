@@ -489,8 +489,16 @@
    "parts": {},
    "clips": [
     "Idle",
-    "Walk"
+    "Walk",
+    "Graze",
+    "Run"
    ],
+   "gaits": {
+    "Run": {
+     "speed": 4.63,
+     "seconds": 0.5333
+    }
+   },
    "variants": [],
    "paintable": [
     {
@@ -680,7 +688,17 @@
    "glb": "models/GN_ChickenHen_faceted_01.glb",
    "thumb": "thumbs/GN_ChickenHen_faceted_01.png",
    "parts": {},
-   "clips": [],
+   "clips": [
+    "Idle",
+    "Walk",
+    "Peck"
+   ],
+   "gaits": {
+    "Walk": {
+     "speed": 0.35,
+     "seconds": 0.4167
+    }
+   },
    "variants": [],
    "paintable": [
     {
@@ -105002,7 +105020,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2302,
+   "triangles": 2432,
    "size": [
     0.879,
     2.2,
@@ -105223,7 +105241,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2364,
+   "triangles": 2500,
    "size": [
     0.853,
     1.9,
@@ -105445,7 +105463,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2166,
+   "triangles": 2322,
    "size": [
     0.47,
     1.32,
@@ -105883,7 +105901,7 @@
    "interactive": false,
    "triangles": 2233,
    "size": [
-    0.814,
+    0.784,
     2.12,
     0.608
    ],

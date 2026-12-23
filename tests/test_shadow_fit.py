@@ -135,7 +135,9 @@ class ShadowFit(unittest.TestCase):
         model = Parts(HOODED)
         hood, head = hood_of(model), model.model.names.index("Head")
         eyes = {i for i, bone in enumerate(model.lead) if bone in EYES}
-        face = {i for part in model.led("Head") if part is not hood for f in part for i in f} | eyes
+        # the face is what the head alone holds: the hood and the cloth at the throat are held by the chest too
+        face = {i for part in model.led("Head") for f in part for i in f if all(model.lead[j] == "Head" for g in part for j in g)} | eyes
+        self.assertGreater(len(face - eyes), 30)
         still = behind(model.points, IDENTITY, hood, face)
         self.assertFalse({i for _aside, i in still} & eyes)
         covered = {}
