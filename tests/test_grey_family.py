@@ -19,11 +19,12 @@ def finger_points(model):
 
 
 def build(model):
-    """(the head's width and height, the widest part of the shoulders and of the hips), as parts of the height."""
+    """(the head's width and height, how far it is carried in front of the hips, the widest part of the shoulders and of the hips), as parts of the height."""
     tall = max(p[1] for p in model.points)
     head = [p for p, lead in zip(model.points, model.lead) if lead == "Head"]
     wide = [2 * max(abs(p[0]) for p, lead in zip(model.points, model.lead) if lead in bones) / tall for bones in (("spine_03",), ("pelvis",))]
-    return (2 * max(abs(p[0]) for p in head) / tall, (max(p[1] for p in head) - min(p[1] for p in head)) / tall, *wide)
+    ahead = (max(p[2] for p in head) - model.at("pelvis")[2]) / tall                        # from the bone: a sash or a skirt would hide a stoop
+    return (2 * max(abs(p[0]) for p in head) / tall, (max(p[1] for p in head) - min(p[1] for p in head)) / tall, ahead, *wide)
 
 
 class GreyFamily(unittest.TestCase):

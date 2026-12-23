@@ -21,6 +21,14 @@ NECK_STOPS = [(1.46, "spine_03"), (1.53, "neck_01"), (1.60, HEAD)]
 EYE_POINTS = 12
 
 
+def zone(value, *limits):
+    """The name of the first of `limits` ((from here up, name), ..., last name) that a value reaches."""
+    for low, name in limits[:-1]:
+        if value > low:
+            return name
+    return limits[-1]
+
+
 def table_at(rows, value):
     """The row of a table (sorted by its first number) at `value`, between its rows; held at the ends."""
     rows = sorted(rows)
@@ -76,11 +84,13 @@ def both(half):
     return [Vector(p) for p in half] + [Vector((-p.x, p.y, p.z)) for p in half[-2:0:-1]]
 
 
-def grid(skin, rings, colour, weights):
-    """Rings joined like Skin.loft, but points that fall together are one and the faces that vanish are left out. colour(middle, band). Returns the first
-    face's number."""
-    first = len(skin.faces)
-    skin.part()
+def middle_of(skin, face):
+    """The middle of a face given by its corners."""
+    return sum((skin.verts[i] for i in face), Vector()) / len(face)
+
+
+def grid_points(skin, rings, weights):
+    """The corners of the rings, row by row; points that fall together are one."""
     seen, rows = {}, []
     for ring in rings:
         ids = []
@@ -90,18 +100,26 @@ def grid(skin, rings, colour, weights):
                 seen[key] = skin.vert(p, weights(p) if callable(weights) else weights)
             ids.append(seen[key])
         rows.append(ids)
+    return rows
+
+
+def grid(skin, rings, colour, weights):
+    """Rings joined like Skin.loft, but points that fall together are one and the faces that vanish are left out. colour(middle, band). Returns the first
+    face's number."""
+    first = len(skin.faces)
+    skin.part()
+    rows = grid_points(skin, rings, weights)
     n = len(rows[0])
     for band, (a, b) in enumerate(zip(rows, rows[1:])):
         for s in range(n):
             t = (s + 1) % n
             face = list(dict.fromkeys((a[s], a[t], b[t], b[s])))
             if len(face) > 2:
-                middle = sum((skin.verts[i] for i in face), Vector()) / len(face)
-                skin.face(face, colour(middle, band))
-    for ids in (rows[0], rows[-1][::-1]):
+                skin.face(face, colour(middle_of(skin, face), band))
+    for ids, band in ((rows[0], 0), (rows[-1][::-1], len(rows))):
         face = list(dict.fromkeys(ids))
         if len(face) > 2:
-            skin.face(face, colour(sum((skin.verts[i] for i in face), Vector()) / len(face), 0 if ids is rows[0] else len(rows)))
+            skin.face(face, colour(middle_of(skin, face), band))
     skin.split_mirrored(first)
     return first
 
@@ -213,6 +231,48 @@ class Head:
             pts.append((u, min(v, spec.get("lid", 9.0) + spec.get("lid_slope", 0.0) * u)))
         return pts
 
+    def eye_faces(self, rim):
+        """The faces of an eye and their colors: the skin round it, the lid, the sheen or black below that, and the dome."""
+        n = EYE_POINTS
+        faces, colours = [], []
+        for band in range(3):
+            for k in range(n):
+                t = (k + 1) % n
+                faces.append((band * n + k, band * n + t, (band + 1) * n + t, (band + 1) * n + k))
+                low = rim[k][1] + rim[t][1] < -.55
+                colours.append((self.colours["skin"], self.colours["lid"], self.colours["sheen"] if low else "black")[band])
+        for k in range(n):
+            faces.append((3 * n + k, 3 * n + (k + 1) % n, 4 * n))
+            colours.append("black")
+        return faces, colours
+
+    def on_skin(self, p, out):
+        """The lid's outer edge runs just under the real facets, so that it meets them in one clean line."""
+        hit = self.tree.ray_cast(p + out * .2, -out)[0]
+        return (hit if hit is not None and (hit - p).length < .06 else p) + out * .0008
+
+    def glint(self, ball, rim, point, out):
+        """One short gleam under the upper lid, on the eye's own facets, thin at its ends."""
+        spec = self.look
+        full = spec.get("full", .020)
+        near, far = spec.get("gleam", (.68, .88))
+        pts = []
+        for k, slim in ((2, .45), (3, 1.0), (4, .45)):
+            for r in ((near + far) / 2 - (far - near) / 2 * slim, (near + far) / 2 + (far - near) / 2 * slim):
+                p = point(rim[k][0] * r, rim[k][1] * r, 0)
+                hit = ball.ray_cast(p + out * .2, -out)[0]
+                pts.append((hit if hit is not None else p + out * full) + out * spec.get("proud", .0024))
+        return pts
+
+    def lay(self, points, faces, colours, weights, out):
+        """One part of an eye, its faces turned outward."""
+        self.skin.part()
+        ids = [self.skin.vert(p, weights) for p in points]
+        start = len(self.skin.faces)
+        for f, c in zip(faces, colours):
+            self.skin.face([ids[i] for i in f], c)
+        self.skin.aim(start, tuple(out))
+
     def eyes(self):
         spec = self.look
         w, h = spec["size"]
@@ -226,53 +286,23 @@ class Head:
             return middle + across * a + up * b + out * (bulge(a, b) + off)
         full = spec.get("full", .020)
         heavy = spec.get("heavy", .010)
-
-        def on_skin(p):                                                # the lid's outer edge runs just under the real facets, so that it meets them in one clean line
-            hit = self.tree.ray_cast(p + out * .2, -out)[0]
-            return (hit if hit is not None and (hit - p).length < .06 else p) + out * .0008
         layers = [
-            [on_skin(point(u * 1.26 + .02, v * 1.34 + (.10 if v > 0 else -.04), 0)) for u, v in rim],
+            [self.on_skin(point(u * 1.26 + .02, v * 1.34 + (.10 if v > 0 else -.04), 0), out) for u, v in rim],
             [point(u * 1.07, v * 1.08, (heavy if v > .05 else heavy * .45)) for u, v in rim],
             [point(u, v, .0015) for u, v in rim],
             [point(u * .64, v * .64, full * .72) for u, v in rim],
         ]
         points = [p for layer in layers for p in layer]
         points.append(point(0, .0, full))
-        n = EYE_POINTS
-        faces, colours = [], []
-        for band in range(3):
-            for k in range(n):
-                t = (k + 1) % n
-                faces.append((band * n + k, band * n + t, (band + 1) * n + t, (band + 1) * n + k))
-                low = rim[k][1] + rim[t][1] < -.55
-                colours.append((self.colours["skin"], self.colours["lid"], self.colours["sheen"] if low else "black")[band])
-        for k in range(n):
-            faces.append((3 * n + k, 3 * n + (k + 1) % n, 4 * n))
-            colours.append("black")
-        ball = BVHTree.FromPolygons(points, faces[2 * n:])
-        near, far = spec.get("gleam", (.68, .88))
-        glint = []
-        for k, slim in ((2, .45), (3, 1.0), (4, .45)):                 # one short gleam under the upper lid, on the eye's own facets, thin at its ends
-            for r in ((near + far) / 2 - (far - near) / 2 * slim, (near + far) / 2 + (far - near) / 2 * slim):
-                p = point(rim[k][0] * r, rim[k][1] * r, 0)
-                hit = ball.ray_cast(p + out * .2, -out)[0]
-                glint.append((hit if hit is not None else p + out * full) + out * .0024)
-        for sgn in (1, -1):
-            flip = (lambda s: lambda p: Vector((p.x * s, p.y, p.z)))(sgn)
-            self.skin.part()
-            ids = [self.skin.vert(flip(p), HEAD) for p in points]
-            start = len(self.skin.faces)
-            for f, c in zip(faces, colours):
-                self.skin.face([ids[i] for i in f], c)
-            self.skin.aim(start, (sgn * out.x, out.y, out.z))
-            side = "L" if sgn > 0 else "R"
-            self.body.eyes[side] = (flip((glint[2] + glint[3]) / 2), flip(out) * spec.get("travel", .6))
-            self.skin.part()
-            ids = [self.skin.vert(flip(p), f"Eye_{side}") for p in glint]
-            start = len(self.skin.faces)
-            for k in (0, 2):
-                self.skin.face([ids[k], ids[k + 1], ids[k + 3], ids[k + 2]], spec.get("gleam_colour", "paint_white"))
-            self.skin.aim(start, (sgn * out.x, out.y, out.z))
+        faces, colours = self.eye_faces(rim)
+        glint = self.glint(BVHTree.FromPolygons(points, faces[2 * EYE_POINTS:]), rim, point, out)
+        gleam = [spec.get("gleam_colour", "paint_white")] * 2
+        for side, sgn in (("L", 1), ("R", -1)):
+            mirror = Vector((sgn, 1, 1))
+            way = out * mirror
+            self.lay([p * mirror for p in points], faces, colours, HEAD, way)
+            self.body.eyes[side] = ((glint[2] + glint[3]) / 2 * mirror, way * spec.get("travel", .6))
+            self.lay([p * mirror for p in glint], ((0, 1, 3, 2), (2, 3, 5, 4)), gleam, f"Eye_{side}", way)
 
 
 # ------------------------------------------------------------------------------------------------ neck, limbs, hands, feet
@@ -348,12 +378,12 @@ def bare(form, colours):
         s.inlay(start, form["belly"], colours.get("belly", colours["skin"]), lambda c: c.y < -.02)
     for i in range(start, len(s.faces)):
         z = sum(s.verts[v].z for v in s.faces[i]) / len(s.faces[i])
-        parts.setdefault("trunk" if z > .93 else "thighs" if z > .52 else "shins", set()).add(i)
+        parts.setdefault(zone(z, (.93, "trunk"), (.52, "thighs"), "shins"), set()).add(i)
     start = len(s.faces)
     arms(s, arm_table(form), colours["skin"])
     for i in range(start, len(s.faces)):
         x = sum(abs(s.verts[v].x) for v in s.faces[i]) / len(s.faces[i])
-        parts.setdefault("arms" if x < .52 else "forearms", set()).add(i)
+        parts.setdefault(zone(x, (.60, "forearms"), (.52, "elbows"), "arms"), set()).add(i)
     start = len(s.faces)
     for side, sgn in SIDES:
         fresh_people.grey_hand(body, side, sgn, colours["skin"])

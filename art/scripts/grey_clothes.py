@@ -28,9 +28,10 @@ def clamp(v, low=0.0, high=1.0):
 
 
 def shoulder_weights(follow=1.0):
-    """A cape over the shoulders: with the chest near the neck, with the upper arm out over it."""
+    """A cape over the shoulders: with the chest near the neck and where it hangs before and behind, with the upper arm out over it."""
     def weigh(p):
-        t = clamp((abs(p.x) - .10) / .135) * follow              # as the arm under it is (grey_forms.arm_weights)
+        t = clamp((abs(p.x) - .10) / .135) * follow * clamp((p.z - 1.36) / .12)              # out over the arm, as the arm is (grey_forms.arm_weights)
+        t *= 1.0 - .35 * clamp((abs(p.y - .066) - .03) / .07)                                # less in front and behind: an arm that swings must not draw it off the chest
         return {"spine_03": 1.0 - t, f"upperarm_{'l' if p.x > 0 else 'r'}": t} if t > 0 else {"spine_03": 1.0}
     return weigh
 
@@ -50,7 +51,7 @@ def pleated(z, w, front, back, folds=0.0, n=16):
 FRONT_STRIP, BACK_STRIP = 13, 6                            # a skirt's narrow columns between the legs (kit_wardrobe_bottoms.parted)
 
 
-def hung(piece, rows, paints, lining, behind=cloth.BEHIND, columns=None, mark=None):
+def hung(piece, rows, paints, behind=cloth.BEHIND, columns=None, mark=None):
     """A skirt of cloth in two walls, closed at the waist and hem, that goes with the leg on each side as the wardrobe's skirts do. rows: (z, half width, front
     y, back y) from the waist down, one at each height where a leg bends; paints: one for each band. columns: {column: color}, over all bands but the hem's; mark(first face of
     the outer wall): cuts patches into it."""
@@ -62,25 +63,26 @@ def hung(piece, rows, paints, lining, behind=cloth.BEHIND, columns=None, mark=No
     inner = [cloth.parted(ring(z, w - d, front + d, back - d)) for (z, w, front, back), d in zip(rows, walls)]
     outside = [[s.vert(p, cloth.skirt_weights(p, behind=behind)) for p in one] for one in outer]
     inside = [[s.vert(p, s.weights[i]) for p, i in zip(one, ids)] for one, ids in zip(inner, outside)]          # it moves as the outer wall, so they never cross
-    cloth.skirt_wall(s, outside, paints)
-    for column, colour in (columns or {}).items():
-        for band in range(len(paints) - 1):
-            at = first + 2 * (band * len(outer[0]) + column)
-            s.colours[at:at + 2] = [colour] * 2
-    if mark:
-        mark(first)
-    cloth.skirt_wall(s, inside, [lining] * len(paints))
+    for wall in (outside, inside):                         # both alike: over a bent knee the walls do pass through each other
+        start = len(s.faces)
+        cloth.skirt_wall(s, wall, paints)
+        for column, colour in (columns or {}).items():
+            for band in range(len(paints) - 1):
+                at = start + 2 * (band * len(outer[0]) + column)
+                s.colours[at:at + 2] = [colour] * 2
+        if mark and wall is outside:
+            mark(first)
     cloth.skirt_rim(s, outside[0], inside[0], paints[0])
     cloth.skirt_rim(s, outside[-1], inside[-1], paints[-1])
     piece.skirted = True
 
 
-def trunk(piece, form, colour, ease=EASE, low=0.0):
-    """A body's trunk and legs again, a little larger: a seamless suit. Returns its first face."""
+def trunk(piece, form, colour, ease=EASE, low=0.0, high=1.5):
+    """A body's trunk and legs again, a little larger: a seamless suit from the height `low` to `high`. Returns its first face."""
     body = fresh_people.Body()
     body.s = piece.skin
     first = len(piece.skin.faces)
-    rows = [(z, w + ease, front - ease, back + ease, colour) for z, w, front, back in form["torso"][:-1]]
+    rows = [(z, w + ease, front - ease, back + ease, colour) for z, w, front, back in form["torso"] if z < high]
     body.bare_body(rows, [(z, y, rx + ease, ry + ease) for z, y, rx, ry in form["leg"] if z > low], colour)
     return first
 
@@ -106,11 +108,12 @@ def ring_cape(piece, tables, colour, lining, weights):
     """A cape over the shoulders from half rings, each nine points from the front middle to the back middle, closed underneath by its lining."""
     s = piece.skin
     rings = [grey_forms.both([Vector(p) for p in half]) for half in tables]
-    under = [p + Vector((-p.x * .05, 0, -.012 if k else 0)) for k, p in enumerate(rings[-1])]
-    inner = [p.lerp(q, .5) - Vector((p.x * .06, .020 if p.y > .06 else -.020 if p.y < 0 else 0, .020)) for p, q in zip(rings[-1], rings[-2])]
+    middle = rings[-1][4].y                                # (of the shoulder's tip) the lining lies inside the cloth all round, before and behind as well as below
+    under, inner = ([p - Vector((p.x * .07, grey_forms.zone(p.y - middle, (.03, .022), (-.03, 0.0), -.014), drop)) for p in ring] for ring, drop in ((rings[-1], .022), (rings[-2], .040)))
+    held = {tuple(p): weights(q) for ring, over in ((under, rings[-1]), (inner, rings[-2])) for p, q in zip(ring, over)}       # each point of the lining moves as the cloth over it
     n = len(rings)
     first = len(s.faces)
-    s.loft([*rings, under, inner], lambda band, _k: lining if band >= n - 1 else colour, lambda p, _i: weights(p), caps=(True, False))
+    s.loft([*rings, under, inner], lambda band, _k: lining if band >= n - 1 else colour, lambda p, _i: held.get(tuple(p)) or weights(p), caps=(True, False))
     s.split_mirrored(first)
 
 
@@ -181,20 +184,20 @@ def worker_harness(form, body, c):
     webbing(s, tree, belt, .022, c["strap"], lambda _p: "pelvis", closed=True)
     for sgn in (1, -1):
         webbing(s, tree, [(sgn * x, y, z) for x, y, z in ((.060, -.14, 1.000), (.066, -.14, 1.17), (.082, -.09, 1.35), (.090, -.02, 1.475), (.088, .055, 1.480), (.070, .11, 1.32), (.050, .09, 1.000))], .015, c["strap"], spine)
-        pouch(s, (sgn * (w + .000), .010, .955), (.112, .072, .128), (sgn, 0, 0), c["pouch"], c["strap"])
-    # the sample tank: a drum lying across the small of the back, wider than the back is, with a lit window near each end
+        pouch(s, (sgn * w * .97, .036, .974), (.108, .066, .096), (sgn, .30, 0), c["pouch"], c["strap"])
+    # the sample tank: a drum lying across the small of the back, short enough for the arms to swing past, with a lit window near each end
     centre = Vector((0, .125, 1.190))
-    rows = [(-.225, .030, "metal"), (-.205, .062, "metal"), (-.165, .062, "lit"), (-.080, .062, "metal"), (.080, .062, "lit"), (.165, .062, "metal"), (.205, .062, "metal"), (.225, .030, "metal")]
+    rows = [(-.158, .030, "metal"), (-.142, .062, "metal"), (-.112, .062, "lit"), (-.052, .062, "metal"), (.052, .062, "lit"), (.112, .062, "metal"), (.142, .062, "metal"), (.158, .030, "metal")]
     s.loft([ellipse(centre + Vector((x, 0, 0)), r, r, 8, Y, Z) for x, r, _k in rows], lambda band, _k: c[rows[band][2]], "spine_01")
     return piece
 
 
 # ------------------------------------------------------------------------------------------------ the suit
-def suit(form, c, boot=True, glove=None, panel=None, back=None):
-    piece = Piece("Suit", ("trunk", "thighs", "shins", "arms", "forearms", *(("feet",) if boot else ()), *(("hands",) if glove else ())))
+def suit(form, c, boot=True, glove=None, panel=None, back=None, high=1.5):
+    piece = Piece("Suit", ("trunk", "thighs", "shins", "arms", "elbows", "forearms", *(("feet",) if boot else ()), *(("hands",) if glove else ())))
     s = piece.skin
-    first = trunk(piece, form, c["suit"], low=.28 if boot else 0.0)
-    for band in range(len(form["torso"]) - 2 if back else 0):                  # the two middle columns of the back
+    first = trunk(piece, form, c["suit"], low=.28 if boot else 0.0, high=high)
+    for band in range(sum(row[0] < high for row in form["torso"]) - 1 if back else 0):                  # the two middle columns of the back
         s.colours[first + band * 12 + 5] = s.colours[first + band * 12 + 6] = c[back]
     for outline, colour, behind in panel or ():
         s.inlay(first, outline, c[colour], (lambda b: lambda p: (p.y > .01) == b)(behind))
@@ -235,15 +238,16 @@ def leader_mantle(form, _body, c):
         [(0, -.118, 1.350), (.060, -.112, 1.385), (.132, -.098, 1.428), (.222, -.018, 1.492), (.318, .070, 1.560), (.222, .146, 1.492), (.132, .148, 1.428), (.060, .142, 1.385), (0, .140, 1.330)]],
         c["panel"], c["trim"], shoulder_weights(.45))
     low = [(.030, -.056, 1.478), (.058, -.034, 1.482), (.076, .006, 1.486), (.074, .050, 1.486), (.044, .088, 1.484), (0, .098, 1.482)]
-    top = [(.044, -.084, 1.520), (.094, -.064, 1.590), (.158, .000, 1.700), (.186, .084, 1.845), (.100, .150, 1.742), (0, .176, 1.700)]
+    top = [(.048, -.086, 1.516), (.100, -.066, 1.580), (.168, .000, 1.690), (.206, .074, 1.835), (.142, .138, 1.690), (0, .170, 1.600)]
     columns = [(Vector(a), Vector(b)) for a, b in zip(low, top)]
     columns = [(Vector((-a.x, a.y, a.z)), Vector((-b.x, b.y, b.z))) for a, b in columns[:-1]] + columns[::-1]
     s.part()
     rows = []
     for a, b in columns:
         belly = a.lerp(b, .5) + Vector((a.x, a.y - neck_y, 0)) * .10
-        inward = Vector((-a.x, neck_y - a.y, 0)).normalized() * .008
-        rows.append([s.vert(p, "spine_03") for p in (a, belly, b, belly + inward, a + inward)])
+        inward = Vector((-a.x, neck_y - a.y, 0)).normalized() * .015
+        rows.append([s.vert(p, {"spine_03": 1.0 - t, "neck_01": t} if t else "spine_03")            # its upper edge gives a little with the neck
+                     for p, t in ((a, 0), (belly, .15), (b, .4), (belly + inward, .15), (a + inward, 0))])
     for a, b in zip(rows, rows[1:]):
         for k in range(5):
             s.face((a[k], a[(k + 1) % 5], b[(k + 1) % 5], b[k]), c["panel"] if k < 2 else c["trim"])
@@ -255,17 +259,17 @@ def leader_mantle(form, _body, c):
 # ------------------------------------------------------------------------------------------------ the elder
 def elder_robe(form, _body, c):
     """A robe to the ankles in panels of two shades, with bell sleeves, a shawl round the bent shoulders, a rolled cowl and a sash."""
-    piece = Piece("Robe", ("trunk", "thighs", "arms"))
+    piece = Piece("Robe", ("trunk", "thighs", "arms", "elbows"))
     s = piece.skin
-    top = [(1.475, .092, -.066, .124), (1.42, .142, -.078, .152), (1.34, .136, -.100, .150), (1.22, .124, -.106, .118), (1.11, .116, -.098, .092), (1.06, .118, -.094, .090)]
+    top = [(1.475, .092, -.066, .148), (1.42, .142, -.078, .176), (1.34, .136, -.100, .172), (1.22, .124, -.106, .126), (1.06, .118, -.094, .090)]
     s.loft([pleated(*r, n=12) for r in top], c["robe"], lambda p, _i: blend(p.z, TORSO_STOPS), caps=(False, False))
-    rows = [(1.085, .126, -.104, .098), (.93, .164, -.116, .128), (.76, .205, -.148, .165), (.66, .225, -.156, .178), (.56, .248, -.164, .192), (.485, .262, -.170, .199), (.33, .284, -.179, .206),
+    rows = [(1.085, .126, -.104, .098), (.93, .164, -.116, .128), (.76, .205, -.148, .165), (.66, .225, -.156, .178), (.58, .244, -.162, .190), (.53, .254, -.166, .195), (.485, .262, -.170, .199), (.33, .284, -.179, .206),
             (.265, .290, -.182, .207)]
-    hung(piece, rows, [c["robe"]] * 6 + [c["trim"]], c["fold"], .15, dict.fromkeys((FRONT_STRIP, BACK_STRIP, 2, 10, 4, 8), c["fold"]))
-    s.loft([pleated(z, w, f, b, n=12) for z, w, f, b in ((1.052, .118, -.096, .090), (1.062, .140, -.120, .113), (1.118, .130, -.112, .106), (1.128, .108, -.090, .086))], c["trim"],
+    hung(piece, rows, [c["robe"]] * 7 + [c["trim"]], .15, dict.fromkeys((FRONT_STRIP, BACK_STRIP, 2, 10, 4, 8), c["fold"]))
+    s.loft([pleated(z, w, f, b, n=12) for z, w, f, b in ((1.050, .150, -.127, .122), (1.122, .134, -.116, .110), (1.130, .108, -.090, .086))], c["trim"],
            lambda p, _i: blend(p.z, TORSO_STOPS), caps=(False, False))
     for side, sgn in SIDES:                                # bell sleeves, longer behind (which hangs down when the elbow bends)
-        table = [(.065, .056, .056, .040), (.225, .056, .058, .052), (.440, .058, .072, .054), (.660, .088, .140, .080),
+        table = [(.065, .056, .056, .040), (.225, .052, .054, .044), (.440, .058, .072, .054), (.660, .088, .140, .080),
                  (.680, .088, .140, .080), (.590, .050, .070, .046)]
         rings = []
         for x, ahead, behind, tall in table:
@@ -274,23 +278,23 @@ def elder_robe(form, _body, c):
                 dy = p.y - .067
                 ring.append(Vector((p.x, .067 + dy * (ahead if dy < 0 else behind), p.z)))
             rings.append(ring)
-        s.loft(rings, lambda band, _k: "shadow" if band > 3 else c["trim"] if band == 3 else c["robe"], grey_forms.arm_weights(side))
+        s.loft(rings, lambda band, _k: grey_forms.zone(band, (3, "shadow"), (2, c["trim"]), c["robe"]), grey_forms.arm_weights(side))
     ring_cape(piece, [
-        [(0, -.070, 1.470), (.030, -.066, 1.474), (.060, -.046, 1.482), (.078, -.010, 1.492), (.082, .034, 1.498), (.076, .076, 1.500), (.056, .108, 1.500), (.030, .126, 1.500), (0, .130, 1.500)],
-        [(0, -.104, 1.410), (.058, -.098, 1.420), (.110, -.076, 1.450), (.158, -.020, 1.500), (.182, .062, 1.512), (.160, .134, 1.504), (.112, .164, 1.480), (.058, .174, 1.466), (0, .176, 1.460)],
-        [(0, -.138, 1.270), (.070, -.124, 1.320), (.142, -.104, 1.385), (.238, -.040, 1.486), (.300, .066, 1.524), (.240, .162, 1.486), (.144, .184, 1.385), (.072, .186, 1.310), (0, .180, 1.240)]],
-        c["shawl"], c["fold"], shoulder_weights(.9))
+        [(0, -.070, 1.470), (.030, -.066, 1.474), (.060, -.046, 1.482), (.078, -.010, 1.492), (.082, .034, 1.498), (.076, .076, 1.502), (.056, .114, 1.504), (.030, .136, 1.504), (0, .142, 1.504)],
+        [(0, -.104, 1.410), (.058, -.098, 1.420), (.110, -.076, 1.450), (.160, -.042, 1.508), (.184, .064, 1.526), (.162, .148, 1.516), (.112, .182, 1.484), (.058, .196, 1.470), (0, .200, 1.464)],
+        [(0, -.138, 1.270), (.070, -.124, 1.320), (.142, -.104, 1.385), (.244, -.072, 1.486), (.304, .066, 1.538), (.246, .184, 1.496), (.144, .206, 1.385), (.072, .208, 1.310), (0, .200, 1.240)]],
+        c["shawl"], c["fold"], shoulder_weights())
     # the cowl: a soft roll of cloth round the neck, lower in front
     s.part()
     rows = []
-    for k in range(8):
-        a = 2 * math.pi * k / 8
+    for k in range(7):
+        a = 2 * math.pi * k / 7
         out = Vector((math.sin(a), -math.cos(a), 0))
         centre = Vector((.074 * out.x, .022 + .092 * out.y, 1.490 + .024 * out.y))
         r = .033
         rows.append([s.vert(p, "spine_03") for p in ellipse(centre, r * 1.15, r, 3, out, Z, turn=.25)])
-    for k in range(8):
-        a, b = rows[k], rows[(k + 1) % 8]
+    for k in range(7):
+        a, b = rows[k], rows[(k + 1) % 7]
         for q in range(3):
             s.face((a[q], a[(q + 1) % 3], b[(q + 1) % 3], b[q]), c["shawl"])
     return piece
@@ -299,11 +303,12 @@ def elder_robe(form, _body, c):
 # ------------------------------------------------------------------------------------------------ the scout
 def scout_suit(form, _body, c):
     knees = [(.092 + dx * .040, .53 + dz * .052) for dx, dz in ((-.8, -1), (.8, -1), (1, 0), (.7, 1), (-.7, 1), (-1, 0))]
-    piece = suit(form, c, glove="boot", panel=((knees, "boot", False), ([(-x, z) for x, z in knees], "boot", False)))
+    piece = suit(form, c, glove="boot", high=1.42, panel=((knees, "boot", False), ([(-x, z) for x, z in knees], "boot", False)))
     s = piece.skin
     w, front, back = grey_forms.table_at(form["torso"], 1.03)
-    s.loft([pleated(z, w + e, front - e, back + e) for z, e in ((1.000, .012), (1.008, .020), (1.050, .014))], c["boot"], lambda _p, _i: {"pelvis": .5, "spine_01": .5})
-    s.plate([(-.026, front - .024, 1.008), (.026, front - .024, 1.008), (.026, front - .024, 1.046), (-.026, front - .024, 1.046)], (0, .012, 0), c["trim"], {"pelvis": .5, "spine_01": .5})
+    held, ring = (lambda p, _i: blend(p.z, TORSO_STOPS)), fresh_people.Body().torso_ring            # (it bends as the suit under it does)
+    s.loft([ring(z, w + e, front - e, back + e) for z, e in ((1.000, .014), (1.008, .024), (1.050, .020), (1.056, .010))], c["boot"], held, caps=(False, False))
+    s.plate([(-.026, front - .030, 1.008), (.026, front - .030, 1.008), (.026, front - .030, 1.046), (-.026, front - .030, 1.046)], (0, .012, 0), c["trim"], blend(1.027, TORSO_STOPS))
     return piece
 
 
@@ -321,31 +326,33 @@ def scout_hood(_form, _body, c):
     for low, high, z0, tall, w, sharp in rows:
         half = [Vector((x * w, low + (high - low) * t, z0 + tall * t + (sharp if k == 7 else 0))) for k, (x, t) in enumerate(HOOD)]
         rings.append([*half, *(Vector((-p.x, p.y, p.z)) for p in half[-2:0:-1])])
-    s.loft(rings, lambda band, _k: "shadow" if band == 0 else c["trim_cloth"] if band == 1 and "trim_cloth" in c else c["hood"],
+    s.loft(rings, lambda band, _k: c["hood"] if band else "shadow",
            lambda p, _i: blend(p.z, [(1.49, "spine_03"), (1.55, "neck_01"), (1.63, HEAD)]), caps=(False, True))
     ring_cape(piece, [
         [(0, -.066, 1.515), (.040, -.064, 1.515), (.074, -.046, 1.515), (.092, -.010, 1.516), (.096, .024, 1.518), (.088, .060, 1.518), (.068, .092, 1.518), (.036, .110, 1.518), (0, .114, 1.518)],
-        [(0, -.112, 1.440), (.056, -.108, 1.445), (.112, -.088, 1.466), (.164, -.026, 1.508), (.186, .064, 1.522), (.166, .126, 1.508), (.114, .146, 1.466), (.058, .152, 1.445), (0, .152, 1.440)],
-        [(0, -.136, 1.255), (.066, -.128, 1.330), (.140, -.114, 1.392), (.244, -.044, 1.488), (.318, .066, 1.520), (.244, .150, 1.488), (.142, .158, 1.392), (.070, .156, 1.330), (0, .150, 1.225)]],
-        c["hood"], "shadow", shoulder_weights(.9))
+        [(0, -.112, 1.440), (.056, -.108, 1.445), (.112, -.088, 1.466), (.166, -.046, 1.516), (.188, .064, 1.534), (.168, .134, 1.520), (.114, .146, 1.466), (.058, .152, 1.445), (0, .152, 1.440)],
+        [(0, -.136, 1.255), (.066, -.128, 1.330), (.140, -.114, 1.392), (.250, -.080, 1.480), (.324, .066, 1.536), (.250, .172, 1.488), (.142, .158, 1.392), (.070, .156, 1.330), (0, .150, 1.225)]],
+        c["hood"], "shadow", shoulder_weights())
     return piece
 
 
 # ------------------------------------------------------------------------------------------------ the medic
 def medic_coat(form, body, c):
-    """A coat to the knees that flares from a narrow waist, a standing collar, turned-up cuffs, a colored front, and a round mirror on a band."""
-    piece = Piece("Coat", ("trunk", "thighs", "arms"))
+    """A coat to the knees that flares from a narrow waist and closes down one side, a standing collar, turned-up cuffs, and a round mirror on a band."""
+    piece = Piece("Coat", ("trunk", "thighs", "arms", "elbows"))
     s = piece.skin
     first = len(s.faces)
     top = [(1.507, .058, -.044, .060), (1.475, .108, -.052, .094), (1.412, .144, -.076, .110), (1.33, .124, -.094, .100), (1.20, .104, -.088, .076), (1.10, .108, -.082, .076), (1.05, .122, -.084, .082)]
     s.loft([pleated(*r, n=12) for r in top], c["coat"], lambda p, _i: blend(p.z, TORSO_STOPS), caps=(True, False))
     rows = [(1.105, .116, -.092, .086), (.95, .190, -.120, .130), (.78, .216, -.144, .160), (.66, .232, -.156, .176), (.56, .249, -.163, .192), (.49, .259, -.168, .198), (.445, .265, -.170, .200)]
-    s.inlay(first, [(-cloth.PART, 1.05), (cloth.PART, 1.05), (cloth.PART, 1.445), (-cloth.PART, 1.445)], c["panel"], lambda p: p.y < -.02)
+    left, right = cloth.PART + .002, cloth.PART + .040     # the closing runs down one side: on the strip between the legs a stride would stretch it
+    s.inlay(first, [(left, 1.05), (right, 1.05), (right, 1.440), (left, 1.440)], c["panel"], lambda p: p.y < -.02)
 
-    def pockets(first):
+    def marks(first):
+        s.inlay(first, [(left, .40), (right, .40), (right, 1.11), (left, 1.11)], c["panel"], lambda p: p.y < -.02)
         for sgn in (1, -1):                                # a pocket's edge
-            s.inlay(first, [(sgn * .088, .835), (sgn * .150, .850), (sgn * .150, .868), (sgn * .088, .853)][::sgn], c["panel"], lambda p: p.y < -.02)
-    hung(piece, rows, [c["coat"]] * 5 + [c["panel"]], c["panel"], columns={FRONT_STRIP: c["panel"]}, mark=pockets)
+            s.inlay(first, [(sgn * .122, .838), (sgn * .178, .850), (sgn * .178, .868), (sgn * .122, .856)][::sgn], c["panel"], lambda p: p.y < -.02)
+    hung(piece, rows, [c["coat"]] * 5 + [c["panel"]], mark=marks)
     s.loft([ellipse((0, y, z), rx, ry, 8, X, Y) for z, y, rx, ry in ((1.480, .010, .070, .066), (1.550, -.004, .062, .062), (1.510, .004, .044, .044))],
            lambda band, _k: c["panel"] if band < 1 else c["coat"], lambda p, _i: blend(p.z, [(1.50, "spine_03"), (1.56, "neck_01")]))
     table = grey_forms.arm_table(form, .010, .600)

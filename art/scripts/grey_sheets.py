@@ -174,7 +174,7 @@ def row(out, scheme, dressed=True):
 
 
 def moves(out, scheme):
-    """How the shared clips sit on them: a stride, a run, a load in both arms, a seat."""
+    """How the shared clips sit on them: a stride, a run, a load in both arms, a seat and the crouches."""
     for clip, t in (("Walk", .0), ("Run", .25), ("Carry", .0), ("Sit", .0), ("Crouch", .0), ("CrouchWalk", .0), ("CrouchCarry", .0)):
         fresh()
         meshes, x = [], 0.0

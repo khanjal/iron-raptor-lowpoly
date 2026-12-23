@@ -27,17 +27,19 @@ What people who say they met Greys describe, from written summaries only ([Grey 
 | `GP_Grey_03` | the tall one who decides, and never hurries | 1.75 m | long, narrow, swept up and back | narrow, steep, under a straight lid | long neck, wide flat shoulders over a wasp waist, stick limbs, upright | seamless suit, boots; mantle: pointed shoulders, a high collar in two leaves; a panel edged in gold down the front, in the surface | a swept egg between two points |
 | `GP_Grey_04` | the old one who has been here before | 1.34 m | broad and heavy, overhanging a small lined face, carried forward and low | small, half shut under heavy lids | bent back, thin arms | robe to the ankles in panels of two shades, the feet showing, with bell sleeves, sash, shawl, cowl | a bell with a mushroom leaning out of it |
 | `GP_Grey_05` | the first out of the door and the last seen | 1.45 m | low and wide, a wedge | the longest, reaching round the sides | broad V of a chest, thick arms and legs | seamless suit with boots and gloves; hood that runs back into a drooping point, short cape | a pointed hood on a caped, booted figure |
-| `GP_Grey_06` | the examiner, curious about everyone | 1.58 m | high and narrow, with a long drooping nose | oval, wide apart, almost level | a pear: narrow sloping shoulders, wide hips, thin shins | knee-length flared coat, standing collar, turned-up cuffs, head band with a round mirror | a nose and an A-shaped coat over bare shins |
+| `GP_Grey_06` | the examiner, curious about everyone | 1.58 m | high and narrow, with a long drooping nose | oval, wide apart, almost level | a pear: narrow sloping shoulders, wide hips, thin shins | knee-length flared coat closing down one side, standing collar, turned-up cuffs, head band with a round mirror | a nose and an A-shaped coat over bare shins |
 
 ## Colors (palette names)
 
-| | Skin, shade | Clothes |
+As drawn; each has four more presets, in `tools/catalog_greys.py`.
+
+| | Skin | Clothes |
 | --- | --- | --- |
-| Worker 1 / 2 | `alien_grey`, `fur_grey`, belly `siding_green` / `siding_blue`, `fabric_blue`, belly `egg_blue` | `leather_brown`, `tan`, `metal_dark`, `glow_cyan` / `alien_dark`, `fabric_mustard`, `metal_galv`, `glow_amber` |
-| Leader 1 / 2 | `hair_grey`, `fur_grey` / `alien_grey`, `fur_grey` | `alien_dark`, `navy`, `alien_gold` / `alien_violet`, `grape_purple`, `office_grey` |
-| Elder 1 / 2 | `wood_grey`, `dead_wood` / `siding_grey`, `fabric_grey` | `fabric_red`, `book_red`, `enamel_cream`, `alien_gold` / `fabric_blue`, `book_blue`, `office_grey`, `copper` |
-| Scout 1 / 2 | `alien_grey`, `fur_grey` / `stucco`, `dead_wood` | `office_dark`, `roof_green`, `rubber`, `glow_green` / `fabric_brown`, `rust`, `dark_brown`, `glow_amber` |
-| Medic 1 / 2 | `metal_galv`, `fabric_grey` / `siding_green`, `tile_green` | `enamel_white`, `trailer_teal`, `glow_white` / `trailer_teal`, `enamel_cream`, `copper`, `glow_amber` |
+| Worker | `alien_grey`, `fur_grey`, belly `siding_green` | `leather_brown`, `tan`, `metal_dark`, `glow_cyan` |
+| Leader | `hair_grey`, `fur_grey` | `alien_dark`, `navy`, `alien_gold` |
+| Elder | `wood_grey`, `dead_wood` | `fabric_red`, `book_red`, `enamel_cream`, `alien_gold` |
+| Scout | `alien_grey`, `fur_grey` | `office_dark`, `roof_green`, `rubber`, `glow_green` |
+| Medic | `metal_galv`, `fabric_grey` | `enamel_white`, `trailer_teal`, `metal_dark`, `glow_white` |
 
 Missing from the palette (nothing was added): a Grey's shadow tone one step darker than `alien_grey` in the same hue (`fur_grey` is neutral), a pale and a brown Grey skin with names of their own, and a second black for the eyes, so that repainting `black` or `screen` leaves them alone.
 
@@ -53,4 +55,14 @@ Missing from the palette (nothing was added): a Grey's shadow tone one step dark
 
 ## Where the proportions stress the skeleton
 
-@@TAIL@@
+- **Leader:** the skull sweeps back over the collar, so the collar is low behind and its two leaves stand wide; it gives a little with the neck.
+- **Elder:** the head hangs 10 cm in front of its joint, so a turn swings it sideways; the bent back is in the mesh, not the pose.
+- **Scout:** the hood turns with the head and its lower edge with the chest; the suit stops under the cape, so no shoulder comes through when an arm lifts.
+- **Worker:** the tank is short enough for the arms to swing past; the pouches sit behind the hips, out of the way of a lifted thigh.
+- **Robe and coat:** over a bent knee the two walls of the cloth pass through each other, as those of every skirt here do; both are painted alike, so it does not show.
+
+## Triangles
+
+| `GP_Grey_01` | Worker | Leader | Elder | Scout | Medic |
+| --- | --- | --- | --- | --- | --- |
+| 1,680 | 2,426 | 2,329 | 2,495 | 2,363 | 2,488 |

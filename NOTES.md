@@ -812,3 +812,13 @@ their own nodes, listed under `surfaces`. The car, the astronaut, the duck, the 
   bubble's strokes hang free on purpose.
 - **Not done:** headless `bpy` only (no Blender MCP); not tried in a game engine; the renders are from one side each.
 - The site goes to 1,810 models.
+
+## Five more Greys (2026-12-22)
+
+GP_Grey_02 to GP_Grey_06 (brief `docs/assets/briefs/grey.md`; `art/scripts/grey_cast.py`, `grey_forms.py`, `grey_clothes.py`; names and paints in `tools/catalog_greys.py`): worker, leader, elder, scout and medic, 1.15 to 1.75 m tall and 2,329 to 2,495 triangles, each with a head, eyes, build and posture of its own, on the shared skeleton with all fifteen clips. GP_Grey_01 is unchanged. The site goes to 1,834 models.
+
+- **One hand for all six:** `fresh_people.grey_hand`. A new Grey hand goes in there, and the six are rebuilt.
+- **Clothes** are drawn as separate pieces and joined to the body, because the browser reads every mesh of a person as an outfit.
+- **Robe and coat** follow the wardrobe's skirts (two walls, `skirted`). Their walls cross over a bent knee, so inside and outside are painted alike.
+- **Checked:** every key of every clip for surfaces that cross and did not at rest, against GP_Grey_01 and GP_Nordic_01 as the measure; the people's tests.
+- **Weak:** in a crouch the thighs fold into the belly, as on GP_Grey_01, most on the worker's pot belly; the scout's hands touch the point of the cape in CrouchWalk; the medic's kicked-up shin grazes the inside of the hem in a run. Not tried in a game engine.
