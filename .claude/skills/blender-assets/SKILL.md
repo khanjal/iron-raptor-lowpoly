@@ -200,7 +200,7 @@ Loops, reset, extremes, joints and size of motion: "Animation".
 - **A hung or carried thing is visibly held.** A hammock, fly, ring or lamp ends on a post, trunk, hook or wall that reaches the ground or its mount; a spare wheel, tool or load has its well, bracket or strap.
 - **What stands, stands on something**: paving covers the whole footprint of canopy posts and steps and runs on past it, so none ends in the grass.
 - **A slot fits its place, and what lies in it rests.** The canoe's stern seat declared a box 0.55 wide where the boat is 0.41 to 0.59 wide, so the sitter ran through the gunwales, and the paddles lay 17 mm over the ribs. Test the slot's own declared box against the real mesh (not a smaller one that happens to pass), and put the real library model in every slot: the smallest gap under it is 0 to 2 mm, and it runs into nothing (`tests/test_camp_lake.py`).
-- **A brace ends on a timber.** Both ends of every brace, rail and stringer lie in a post, beam or pad, and no post's pad blocks the stair's foot (`tests/test_camp_lookout.py`).
+- **A brace ends on a timber.** Both ends of every brace, rail and stringer lie in a post, beam or pad, and no post's pad blocks the stair's foot (`tests/test_camp_lookout.py`). A side rail reaches the house on half a post (`wall_posts` in `house_porch.py`), and a stair's handrail shares the deck's post, never a second one jammed beside it (`tests/mobile_checks.py`).
 - **Fold a slanted leg and it goes through the floor.** Look at the whole travel (`tests/test_school_moving.py`, `floor_faults`); keep the leg fixed if nothing needs it to fold.
 
 ### Closed is closed (doors, gaps, daylight)
@@ -215,7 +215,8 @@ On the floor is on the floor too: wheels, feet and bases at z = 0.
 - **What is shut looks shut from below too**: a fixed deck hatch has boards, battens and a frame underneath; a dark square reads as a hole.
 - **A cut for a moving part's swing stays inside the skin, and a dark patch reads as a hole** (a saucer ramp's trough broke through its pod's foot; black lens marks read as openings). Look from below and all round with every part in and out (`test_the_saucers_pod_is_not_cut_open_from_below` in `tests/test_ship_shut.py`).
 - **A wall is not turned by the direction it runs along.** A wall that looks inward shows as a hole. Facing a rim "along `out`" is chance when it drops straight down `out`: turn it away from the middle of its patch. `test_no_face_of_a_trophy_looks_inward` in `tests/test_ship_interior.py` reads this from the GLB (neighbours that disagree, or a piece inside out).
-- **An open door leaves the way free**: judge a doorway with its leaves in their open pose, not removed (`test_a_tall_person_walks_into_the_booths`).
+- **An open door leaves the way free**: judge a doorway with its leaves in their open pose, not removed (`test_a_tall_person_walks_into_the_booths`). Measure the clear width exactly, every leaf open: a walker on a 0.1 m grid is too coarse near its own width (`tests/mobile_checks.py`).
+- **A shut door touches only its frame; an open one clears the wall with its handle.** A 6 mm frame on a flat leaf cut into the hinges and the stop, and handles ran into a side wall at 95 degrees; pictures show neither, so run the swing test, and hinge a corner door on the side away from the wall.
 
 ### Flicker and shared planes
 
@@ -238,8 +239,11 @@ On the floor is on the floor too: wheels, feet and bases at z = 0.
 - **What is dug in has walls all round and a way out**: pit walls up to floor 1 on every side, a sunk landing whose steps reach the ground, a guard on open sides; the walk test climbs out with only that door open.
 - **A storey open to the one below fills the floor's depth.** A two-storey room has no floor cells, so the walls beside it need liners through that depth, and its open edge a guard.
 - **A turning leaf in a segmented drum is measured to the flat pieces**, not the circle: the chords are nearer the middle.
-- **No board runs across a doorway.** A baseboard or rail breaks at every doorway, open ones and garage doors included, and ends against its frame; an open doorway has a frame like a door's. Its plan entry is ("open", middle, width, height), unlike a door's: take each span from its own fields (`tests/house_checks.py`, `doorways`).
+- **No board runs across a doorway.** A baseboard or rail breaks at every doorway, open ones and garage doors included, and ends against its frame; an open doorway has a frame like a door's. Its plan entry is ("open", middle, width, height), unlike a door's: take each span from its own fields (`tests/house_checks.py`, `doorways`). Where two open rooms share a wall their boards meet; a wall ending there from the other side does not break them (`house_trim._corner`).
 - **A gable on a front wall is that wall carried up**, not a prop on the roof: face flush, same siding, eave board and soffit stopping at it on both sides, rake boards down to meet them, its roof running back in two valleys. A porch roof keeps 0.10 m clear of window trims and shutters (`tests/house_checks.py`).
+- **Nothing stands before steps or a window.** Awning and porch posts, lamps and air conditioners keep clear of the way up to a door, of its trim, of every pane and of the way through a room.
+- **A door sill is not the siding**: the bottom of an outside doorway gets a threshold in metal, stone or wood, or the wall's colour shows as a stripe in the floor.
+- **Glass stops where something stands in the window**: over an air conditioner the pane ends above the unit.
 
 ### Moving parts and what the game uses
 

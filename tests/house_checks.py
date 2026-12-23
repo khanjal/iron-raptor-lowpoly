@@ -79,7 +79,7 @@ HOUSES = {
         "stair": {"x": (-1.1, 1.1), "y": (-2.2, 0.7), "z": (0.45, 3.25)},
         "corners": [((x, way * 4.73, 5.89), (0.0, -way, 0.0)) for x in (-6.2, 6.2) for way in (-1, 1)],
         "firebox": [(-5.2, -0.1, 0.41), (5.2, -0.65, 0.41)],
-        "woodwork": woodwork(5.7, (-3.035, 1.81), (-1.2, 0.41)),
+        "woodwork": woodwork(5.7, (-3.035, 1.81), (-1.2, 0.41)) + [((1.21, 0.764, 3.29), (-1.0, 0.0, 0.0))],
         "stand": NONE, "roof": NONE, "dormers": NONE, "porch": NONE, "party": NONE,
         "newels": [(-0.157, -2.2, 1.28), (-0.157, -0.38, 2.54), (0.158, -0.38, 2.72), (0.158, -2.2, 3.98)],
     },
@@ -91,20 +91,37 @@ HOUSES = {
         "dormers": [(0.0, -1)],
         "corners": NONE, "stand": NONE, "firebox": NONE, "party": NONE,
         "newels": [(-1.4, -0.208, 1.46), (-3.22, -0.208, 2.72), (-3.22, 0.207, 2.9), (-1.4, 0.207, 4.16)],
-        "woodwork": woodwork(4.4, (-3.285, 1.99), (-1.8, 0.59)),
+        "woodwork": woodwork(4.4, (-3.285, 1.99), (-1.8, 0.59)) + [((0.036, -0.79, 3.47), (0.0, -1.0, 0.0)), ((0.036, 0.79, 3.47), (0.0, 1.0, 0.0))],
         "porch": {"posts": [(x - 4.4, -6.55) for x in (0.12, 2.15, 4.4, 6.65, 8.68)], "deck": 0.54, "beam": 2.77},
     },
     "GB_House_RowHouse_01": {
         "behind": rooms_behind("DoorBath2", "DoorBath3", "DoorBedroom2", "DoorBedroom2B", "DoorBedroom3", "DoorBedroom3B"),
         "cuts": {"Storey1": 2.6, "Storey2": 2.6, "Storey3": 2.6},
         "stair": {"x": (-2.9, -0.7), "y": (-1.75, 1.5), "z": (1.0, 6.7)},
-        "woodwork": [((-0.135, -5.75, 2.4), (0.0, -1.0, 0.0)), ((2.3, -5.75, 0.95), (0.0, -1.0, 0.0))],
+        "woodwork": [((-0.135, -5.75, 2.4), (0.0, -1.0, 0.0)), ((2.3, -5.75, 0.95), (0.0, -1.0, 0.0)), ((-0.73, 1.66, 0.95), (0.0, -1.0, 0.0))],
         "party": 3.0,
         "corners": NONE, "stand": NONE, "roof": NONE, "dormers": NONE, "firebox": NONE, "porch": NONE,
         "newels": [(-1.918, -1.35, 1.82), (-1.918, 0.47, 3.08), (-1.643, 0.47, 3.26), (-1.643, -1.35, 4.52),
                    (-1.918, -1.35, 4.7), (-1.918, 0.47, 5.96), (-1.643, 0.47, 6.14), (-1.643, -1.35, 7.4)],
     },
 }
+
+
+def mobile_home(behind, porch=NONE, woodwork=NONE):
+    """A mobile home's row: one storey with its lower ceiling; no stair, chimney or dormer."""
+    return dict(dict.fromkeys(KEYS, NONE), behind=behind, cuts={"Storey1": 2.5}, porch=porch, woodwork=woodwork)
+
+
+# the mobile homes, checked by tests/mobile_checks.py as well. A room with an outside door of its own is not shut off by its room door
+HOUSES.update({
+    "GB_MobileHome_Single_01": mobile_home(rooms_behind("DoorBath", "DoorBedroom1", "DoorBedroom2")),
+    "GB_MobileHome_Single_02": mobile_home(rooms_behind("DoorBath", "DoorBedroom1", "DoorBedroom2", "DoorBedroom3")),
+    "GB_MobileHome_Single_03": mobile_home(rooms_behind("DoorBath")),
+    "GB_MobileHome_Double_01": mobile_home(
+        dict(rooms_behind("DoorBath", "DoorBath2", "DoorBedroom2", "DoorBedroom3"), DoorBedroom1=("Room_Bedroom1", "Room_Bath")),
+        porch={"posts": [(x - 8.2, -5.75) for x in (5.5, 7.3)], "deck": 0.95, "beam": 3.48},
+        woodwork=[((3.0, 0.51, 1.0), (0.0, 1.0, 0.0))]),
+})
 TRIANGLES = {1: 12000, 2: 20000, 3: 20000}          # by the number of storeys
 LARGER = {"GB_House_Ranch_01": 14000}                # the ranch's own limit: its garage, porch, gable and chimney
 WALL_FACE = -0.1            # the front wall's outer face in the plan
@@ -128,7 +145,13 @@ def still(model):
     return walk.Grid(big.loaded(model).body).plus([]).index()
 
 
+PLAN_LOADERS = {}       # the kind in an id (GB_<kind>_...) whose plan is not in house_<name>.py -> plan(model)
+
+
 def plan_of(model):
+    loader = PLAN_LOADERS.get(model.split("_")[1])
+    if loader:
+        return loader(model)
     return importlib.import_module("house_" + model.split("_")[2].lower()).PLAN
 
 
@@ -418,11 +441,23 @@ class HouseChecks:
 
     def houses(self):
         return [(self.HOUSE, HOUSES[self.HOUSE])]
+
+    def has_porch_roof(self, model):
+        """Whether a porch with a roof of its own stands before it."""
+        return "porch" in plan_of(model)
+
+    def roof_rects(self, model):
+        return roof_rects(model)
+
+    def doors(self, house):
+        """The parts one walks through."""
+        return list(house.parts)
+
     def test_every_case_states_every_key(self):
         for model, case in self.houses():
             self.assertEqual(sorted(KEYS), sorted(case), model)
             self.assertEqual(case["stair"] == NONE, not plan_of(model)["stairs"], model)
-            self.assertEqual(case["porch"] == NONE, "porch" not in plan_of(model), model)
+            self.assertEqual(case["porch"] == NONE, not self.has_porch_roof(model), model)
 
     def test_every_room_has_a_floor_and_a_ceiling(self):
         for model, _ in self.houses():
@@ -432,7 +467,7 @@ class HouseChecks:
 
     def test_the_roof_has_no_holes(self):
         for model, _ in self.houses():
-            for rect, lowest in roof_rects(model):
+            for rect, lowest in self.roof_rects(model):
                 self.assertEqual([], checks.roof_holes(model, rect, lowest)[:8], model)
 
     def test_every_hall_and_landing_is_wide_enough(self):
@@ -575,7 +610,7 @@ class HouseChecks:
 
     def test_a_porch_roof_keeps_clear_of_the_windows(self):
         for model, _ in self.houses():
-            if "porch" not in plan_of(model):
+            if not self.has_porch_roof(model):
                 continue
             (a, b), under, over = porch_reach(model)
             for left, right, bottom, top in front_windows(model):
@@ -625,7 +660,7 @@ class HouseChecks:
     def test_an_open_door_leaves_room_to_pass(self):
         for model, _ in self.houses():
             house = big.loaded(model)
-            for role in house.parts:
+            for role in self.doors(house):
                 with self.subTest(model=model, door=role):
                     self.assertGreaterEqual(big.clear_width(house, [role]), CLEAR)
                     self.assertGreaterEqual(len(posed(house.parts[role], house.spec[role], 1.0)), 12)
