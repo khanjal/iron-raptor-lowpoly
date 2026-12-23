@@ -28,6 +28,7 @@ FOREARMS = ("lowerarm", *HANDS)
 BELLY_DEEP = .005               # metres a forearm or hand may be inside the trunk
 KNEE_JERK = 1.5                  # degrees a knee's turning may change from one key to the next
 BY_IDLE = .45                   # seconds from the Idle end of a transition in which the arms still hang as in Idle
+SNAP = .03                      # metres an elbow or hand may move further in one key than in the keys beside it
 BOB = .03                       # metres the hand of CarryOne may rise and fall
 HANGS = .08                     # feet further off the floor than this dangle
 ARMS = ("upperarm", "lowerarm", *HANDS)
@@ -146,6 +147,12 @@ def seat_box(chair, low, high):
     return (-SEAT["half"], SEAT["half"]), (low, high), (chair + SEAT["back"], chair + SEAT["front"])
 
 
+def hip_heights(model, clip):
+    """The pelvis's height at every key."""
+    n = model.model.names.index("pelvis")
+    return [glbrig.apply(model.pose(clip, key)[n], model.at("pelvis"))[1] for key in range(model.model.keys(clip))]
+
+
 def looked_at(model, clip):
     """The keys of a clip its surface is looked at: the first, the last and every STEPth between (Sit, which only breathes, every 24th)."""
     last = model.keys(clip) - 1
@@ -255,7 +262,7 @@ class PeopleTransitions(unittest.TestCase):
                         self.assertLess(max(abs(got[0] - want[0]), abs(got[1] - want[1]), abs(got[2] + behind - want[2])), .001, joint)
                         turned = max(abs(x - y) for a, b in zip(there[n], here[n]) for x, y in zip(a[:3], b[:3]))
                         self.assertLess(turned, .002, f"{joint} is turned otherwise")
-                    self.assertTrue(1.0 <= last[clip] / RATE <= 1.4 + 1e-6)
+                    self.assertTrue(1.0 <= last[clip] / RATE <= 1.7 + 1e-6)
 
     def test_the_root_does_not_move(self):
         for name, model in self.models.items():
@@ -276,21 +283,44 @@ class PeopleTransitions(unittest.TestCase):
                         self.assertLessEqual(lifted, .002, "both feet leave the floor")
                         self.assertLessEqual(slid, .005, "a planted foot slides")
 
-    def test_feet_stay_down_until_the_hips_reach_the_seat(self):
-        for name, surface in self.surfaces.items():
-            model = surface.model
+    def test_the_hips_go_one_way(self):
+        """Down in SitDown; up in StandUp from the moment they leave the seat's height."""
+        for name, model in self.models.items():
+            for clip, way in (("SitDown", -1), ("StandUp", 1)):
+                with self.subTest(name, clip=clip):
+                    heights = hip_heights(model, clip)
+                    seat = heights[0] if clip == "StandUp" else heights[-1]
+                    best, against = heights[0], 0.0
+                    for height in heights:
+                        if way > 0 and height < seat + .02:
+                            best = height                    # still on the seat
+                        against = max(against, way * (best - height))
+                        best = height if way * (height - best) > 0 else best
+                    self.assertLessEqual(against, .002)
+
+    def test_feet_stay_on_the_floor_until_the_hips_are_at_the_seats_height(self):
+        for name, model in self.models.items():
             with self.subTest(name):
-                chair = self.chair_at(name, "SitDown")
-                feet = [i for i, bone in enumerate(model.lead) if bone.startswith(("foot", "ball"))]
-                for key in looked_at(model.model, "SitDown"):
-                    corners = surface.corners("SitDown", key)
-                    low = min(corners[i][1] for i in feet if corners[i][0] > 0), min(corners[i][1] for i in feet if corners[i][0] < 0)
-                    if min(low) > .03:                       # both feet off the floor
-                        edge = (chair + SEAT["front"], SEAT["top"])
-                        seat = surface.near(corners, cloth, ((-SEAT["half"], SEAT["half"]), (.3, .9), (-2.0, 2.0)))
-                        away = min(((p[2] - edge[0]) ** 2 + max(0.0, p[1] - edge[1]) ** 2) ** .5 for p in seat)
-                        self.assertLessEqual(away, .08, f"in the air at {key / RATE:.2f} s before the seat")
+                feet = {side: [i for i, bone in enumerate(model.lead) if bone in (f"foot_{side}", f"ball_{side}")] for side in "lr"}
+                soles = {side: min(model.points[i][1] for i in own) for side, own in feet.items()}
+                heights = hip_heights(model, "SitDown")
+                for key, height in enumerate(heights):
+                    pose = model.pose("SitDown", key)
+                    if min(min(model.moved(pose, i)[1] for i in own) - soles[side] for side, own in feet.items()) > .03:
+                        self.assertLessEqual(height, heights[-1] + .02, f"in the air at {key / RATE:.2f} s")
                         break
+
+    def test_the_arms_do_not_snap(self):
+        for name, model in self.models.items():
+            for clip in JOINS:
+                with self.subTest(name, clip=clip):
+                    for bone in ("lowerarm_l", "lowerarm_r", "hand_l", "hand_r"):
+                        n = model.model.names.index(bone)
+                        at = [glbrig.apply(model.pose(clip, k)[n], model.at(bone)) for k in range(model.model.keys(clip))]
+                        steps = [math.dist(p, q) for p, q in zip(at, at[1:])]
+                        for k, step in enumerate(steps):
+                            beside = max(steps[max(0, k - 1):k] + steps[k + 1:k + 2])
+                            self.assertLessEqual(step - beside, SNAP, f"{bone} at {k / RATE:.2f} s")
 
     def test_the_knees_ease_into_straight(self):
         """StandUp's knees: no sudden stop where they reach straight."""

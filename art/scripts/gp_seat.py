@@ -289,6 +289,15 @@ def short_of(rig, body, chair):
     return SEAT_TOP - SEAT_SINK - float(points[inside, 2].min()) if inside.any() else 0.0
 
 
+def calf_in(body, chair, sgn):
+    """How far (metres) one calf (sgn 1 left, -1 right) reaches back into the seat of a chair whose middle is `chair` ahead of the root."""
+    points = body.points()
+    inside = (body.of("calf") & (points[:, 0] * sgn > 0) & (np.abs(points[:, 0]) < SEAT_HALF)
+              & (-points[:, 1] > chair + SEAT_BACK) & (points[:, 2] < SEAT_TOP) & (points[:, 2] > SEAT_TOP - 0.1))
+    deep = chair + SEAT_FRONT + 0.004 - (-points[inside, 1]) if inside.any() else np.zeros(1)
+    return float(max(0.0, deep.max()))
+
+
 def fit(rig, gp):
     """Measure this rig's sitting and keep it on the rig; None for a rig with no body. gp: gp_clips' names."""
     if PROPERTY in rig:
