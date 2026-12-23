@@ -127,12 +127,13 @@ def trial_commit(run, head, files, job_id):
 
 
 def delete_branch(run, ref, sleep):
-    """Delete the job's branch on GitHub; say how when that fails and it is still there."""
+    """Delete the job's branch on GitHub; say how when that fails, unless GitHub answers that it is gone."""
     try:
         retried(run, ["git", "push", "origin", "--delete", ref], sleep)
     except Failed as problem:
-        if run(["git", "ls-remote", "origin", f"refs/heads/{ref}"], check=False).stdout.strip():
-            print(f"gh_blender: {problem}\nThe published branch is still there: git push origin --delete {ref}", file=sys.stderr)
+        left = run(["git", "ls-remote", "origin", f"refs/heads/{ref}"], check=False)
+        if left.returncode or left.stdout.strip():
+            print(f"gh_blender: {problem}\nThe published branch may still be there: git push origin --delete {ref}", file=sys.stderr)
 
 
 def retried(run, args, sleep, before_retry=None):

@@ -9,6 +9,7 @@ import tempfile
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
+from types import SimpleNamespace
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
@@ -20,6 +21,8 @@ QUIET = {**os.environ, "GIT_CONFIG_NOSYSTEM": "1", "GIT_CONFIG_GLOBAL": os.devnu
 # put together here, so that this file holds nothing that reads as private
 PRIVATE = {
     "a drive path": "D" + ":/work/x.glb",
+    "a network folder": "\\\\" + "server\\share",
+    "a private network address": "host = '192." + "168.7.9'",
     "a Users folder": "/c/" + "Users/someone/x",
     "a home folder": "open('~" + "/x')",
     "a home folder variable": "%USER" + "PROFILE%",
@@ -38,10 +41,13 @@ class Scan(unittest.TestCase):
         for what, line in PRIVATE.items():
             self.assertIn((2, what), publish_check.findings(f"import bpy\n{line}\n", user=""), line)
 
+    def test_a_password_without_quotes(self):
+        self.assertIn((1, "a password or secret"), publish_check.findings("login?pass" + "word=hunter22x", user=""))
+
     def test_ordinary_scripts_pass(self):
         text = ('ROOT = Path(__file__).resolve().parents[1]\nurl = "https://github.com/khanjal/x"\nprint(f"{name}: {value:.2f}\\n")\n'
-                "@dataclass\nm = a @ b.T\nbones = ['upperarm_l', 'token']\nfor i in verts[1:]: pass\n")
-        self.assertEqual(publish_check.findings(text, user="khanj"), [])
+                "@dataclass\nm = a @ b.T\nhalf = n // 2\nversion = '10.2.1'\ncheck(password=ask())\nbones = ['upperarm_l', 'token']\nfor i in verts[1:]: pass\n")
+        self.assertEqual(publish_check.findings(text, user="sam"), [])
 
     def test_the_user_name_as_a_word(self):
         self.assertEqual(publish_check.findings("# for Sam_", user="sam"), [(1, "this computer's user name")])
@@ -121,6 +127,15 @@ class With(unittest.TestCase):
             before = self.state()
             self.assertNotEqual(self.go("out/try.py", "--with", "out/try.py")[0], 0)
             self.assertEqual(self.state(), before)
+
+    def test_says_so_when_the_branch_may_still_be_there(self):
+        for answer, warned in ((SimpleNamespace(returncode=128, stdout="", stderr="no network"), True),
+                               (SimpleNamespace(returncode=0, stdout="", stderr=""), False)):
+            err = io.StringIO()
+            with redirect_stderr(err):
+                gh_blender.delete_branch(lambda args, check=True, answer=answer: answer if "ls-remote" in args else SimpleNamespace(returncode=1, stdout="", stderr="no"),
+                                         "jobs/abc", lambda s: None)
+            self.assertEqual("--delete jobs/abc" in err.getvalue(), warned)
 
     def test_refuses_to_publish(self):
         (self.root / "out" / "bad.py").write_text("x = 1\np = '" + PRIVATE["a drive path"] + "'\n")

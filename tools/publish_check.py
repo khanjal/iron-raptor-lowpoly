@@ -9,6 +9,8 @@ import re
 
 PATTERNS = (
     ("a drive path", r"(?<![A-Za-z])[A-Za-z]:(?:\\|/(?!/))"),
+    ("a network folder", r"(?<!\\)\\\\[A-Za-z0-9][\w.-]+\\[\w$]|(?<![\w:/])//[A-Za-z0-9][\w.-]*/[\w$]+/"),
+    ("a private network address", r"(?<![\d.])(?:10(?:\.\d{1,3}){3}|192\.168(?:\.\d{1,3}){2}|172\.(?:1[6-9]|2\d|3[01])(?:\.\d{1,3}){2})(?![\d.])"),
     ("a Users folder", r"(?i)[\\/]users[\\/]"),
     ("a home folder", r"(?<![\w.])/(?:home|root)/|~[\\/]|(?i:appdata[\\/])"),
     ("a home folder variable", r"(?i)%(?:userprofile|homepath|appdata|localappdata)%|\$(?:env:)?(?:home\b|userprofile\b)"),
@@ -19,6 +21,7 @@ PATTERNS = (
     ("a signed token", r"\beyJ[\w-]{10,}\.[\w-]{10,}\."),
     ("a bearer token", r"(?i)\bbearer\s+[\w.-]{16,}"),
     ("a password or secret", r"""(?i)(?:password|passwd|secret|token|api[_-]?key)\w*["']?\s*[:=]\s*["'][^"'\s]{8,}["']"""),
+    ("a password or secret", r"(?i)\b(?:password|passwd|pwd)=[^\s\"'(){}\[\],]{6,}"),
 )
 
 
