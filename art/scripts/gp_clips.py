@@ -199,6 +199,16 @@ def carrying(rig, t):
 
 def carrying_one(rig, t):
     """Standing with something held by its handle in the right hand, at the side; the left arm free."""
+    if "carry" not in rig:                                    # found where the sway brings the belly furthest over the carrying arm
+        _one_arm_body(rig, 0.75)
+        carry_ahead(rig)
+        settled(rig)
+    _one_arm_body(rig, t)
+    carry_ahead(rig)
+
+
+def _one_arm_body(rig, t):
+    """carrying_one but for bringing the hand ahead."""
     w = 2 * math.pi * t
     breath = math.sin(2 * w)
     sway = math.sin(w)
@@ -214,28 +224,58 @@ def carrying_one(rig, t):
     turn(rig, "clavicle_r", y=-2.5 * breath)
     kit_hands.close(rig, -1, "grip")
     arm(rig, "r", -1, 74, swing=-3, bend=-8)
-    carry_ahead(rig)
 
 
 ONE_AHEAD = 0.27                                   # the carrying hand in front of the free one, metres at any size
 
 
+# The ways a carrying arm is tried, the plainest first: (the wrist out from under its shoulder, armature units; the part of the reach it hangs below the
+# shoulder; which way the elbow turns, 0 straight out)
+CARRY = tuple((out, low, elbow) for low in (0.8, 0.65, 0.5) for out in (0.04, 0.09, 0.14, 0.2, 0.26) for elbow in (0.25, -0.5, 1.0))
+
+
 def carry_ahead(rig):
-    """Bring the right hand (as posed, hanging) ONE_AHEAD in front of the left one, its grip turned as it was. The height comes from the arm's own rest
-    lengths, not from the pose, so a held thing stays calm."""
-    hand, free = rig.pose.bones["hand_r"], rig.pose.bones["hand_l"].head
+    """Bring the right hand (as posed, hanging) ONE_AHEAD in front of the left one, its grip turned as it was, in the plainest way that keeps the
+    forearm out of the body (found once a rig). The height comes from the arm's own rest lengths, not from the pose, so a held thing stays calm."""
+    hand, free = rig.pose.bones["hand_r"], rig.pose.bones["hand_l"].head.copy()
     turned = hand.matrix.to_3x3()
     bones = rig.data.bones
-    shoulder, rest = rig.pose.bones["upperarm_r"].head, bones["upperarm_r"].head_local
+    rest = bones["upperarm_r"].head_local
     reach = 0.95 * (bones["upperarm_r"].length + bones["lowerarm_r"].length)
     ahead = ONE_AHEAD / rig.scale.x
     drop = math.sqrt(max(0.04, reach ** 2 - ahead ** 2))
-    wrist = Vector((rest.x - 0.04, free.y - ahead, shoulder.z - min(drop, 0.8 * reach)))
-    clip_kit.plant(rig, "upperarm_r", "lowerarm_r", "hand_r", wrist, turned, (-1.0, 1.0, 0.0))
-    for name in ("upperarm_r", "lowerarm_r", "hand_r"):
-        rig.pose.bones[name].location = (0, 0, 0)
-        rig.pose.bones[name].scale = (1, 1, 1)
-    bpy.context.view_layer.update()
+    posed = {name: rig.pose.bones[name].rotation_quaternion.copy() for name in ("upperarm_r", "lowerarm_r", "hand_r")}
+
+    def lay(way):
+        out, low, elbow = way
+        for name, turn in posed.items():
+            rig.pose.bones[name].rotation_quaternion = turn
+        bpy.context.view_layer.update()
+        shoulder = rig.pose.bones["upperarm_r"].head
+        wrist = Vector((rest.x - out, free.y - ahead, shoulder.z - min(drop, low * reach)))
+        clip_kit.plant(rig, "upperarm_r", "lowerarm_r", "hand_r", wrist, turned, (-1.0, elbow, 0.0))
+        for name in posed:
+            rig.pose.bones[name].location = (0, 0, 0)
+            rig.pose.bones[name].scale = (1, 1, 1)
+        bpy.context.view_layer.update()
+
+    if "carry" not in rig:
+        rig["carry"] = _clearest_carry(rig, lay)
+    lay(CARRY[rig["carry"]])
+
+
+def _clearest_carry(rig, lay):
+    """Which of CARRY keeps the forearm out of the belly: the first that does, else the one that goes in least."""
+    arms = gp_seat.Arms(rig, 0.0) if clip_kit._meshes(rig) else None
+    best = None
+    for number, way in enumerate(CARRY):
+        lay(way)
+        depth = arms.depth("r")[0] if arms else 0.0
+        if best is None or depth < best[0]:
+            best = depth, number
+        if depth <= gp_seat.BELLY:
+            break
+    return best[1]
 
 
 # Every clip is one and the same for every person: they share the skeleton and differ only in uniform size. A gait's speed is for one at scale 1

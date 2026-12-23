@@ -465,10 +465,9 @@ def key_clip(rig, name, pose, frames):
 
 
 def key_pressed(rig, name, frames):
-    """Key the shape of pressed skirts and coats, in the clips that have it, on a track of the clip's own name (the export puts them together)."""
+    """Key the shape of pressed skirts and coats on a track of each clip's own name (the export puts them together): in every clip, 0 where it is not
+    pressed, so that an engine going from one clip to another cannot leave it on."""
     values = [gp_transitions.pressed(name, gp_clips.clip_time(name, frame, frames)) for frame in range(1, frames + 2)]
-    if not any(values):
-        return
     for obj in rig.children:
         keys = obj.type == "MESH" and obj.data.shape_keys
         if not keys:

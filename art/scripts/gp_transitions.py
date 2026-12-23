@@ -345,16 +345,3 @@ ABOUT = {
     "dangle": "true: legs too short to keep the feet down: they leave the floor in SitDown and StandUp; sitting, the toes reach down where they can (nothing to do; it is in the clips)",
     "events": "SitDown seat: the weight reaches the seat. StandUp off: the body leaves the seat.",
 }
-
-
-def pressed(clip, t):
-    """How flat the seat of a skirt or coat is at t (0..1) of a clip."""
-    if clip in MOVES:
-        move = MOVES[clip]
-        return curve(t * move.seconds, list(move.pressed))
-    return 1.0 if clip == "Sit" else 0.0
-
-
-def clips(gp):
-    """{name: (pose(rig, t), frames)} as gp_clips.CLIPS has them; gp: gp_clips' own names."""
-    return {name: (lambda rig, t, move=move: play(rig, t, gp, move), round(move.seconds * FPS)) for name, move in MOVES.items()}

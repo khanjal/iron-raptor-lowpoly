@@ -144,7 +144,7 @@ def lay_hand(rig, side, deep, weight=1.0, clear=0.0, up=0.0, breath=0.0, place=R
     wrist = hanging.lerp(rest, weight) + Vector((sgn * (CLEAR_OUT * clear + 0.05 * arc), -CLEAR_AHEAD * clear, ARC * arc + up))
     pole = (sgn, place[2] * (1.0 - min(1.0, clear)), 0.0)
     clip_kit.plant(rig, names[0], names[1], names[2], wrist, turned.slerp(flat.to_quaternion(), weight).to_matrix(), pole)
-    share = min(1.0, 4.0 * max(weight, clear, up * 20.0))                     # eases out of the arm as posed, whose elbow may point elsewhere
+    share = min(1.0, 2.5 * max(weight, clear, up * 20.0))                     # eases out of the arm as posed, whose elbow may point elsewhere
     for name, turn in free.items():
         pb = rig.pose.bones[name]
         pb.rotation_quaternion = turn.slerp(pb.rotation_quaternion.copy(), share)

@@ -79,6 +79,13 @@ def pressed_share(model, mesh, clip, key):
     return 0.0
 
 
+def keys_weights(model, mesh, clip):
+    """Whether a clip has a track for one outfit's morph weight."""
+    node = next(i for i, item in enumerate(model.doc["nodes"]) if item.get("mesh") == mesh)
+    animation = next(a for a in model.doc["animations"] if a["name"] == clip)
+    return any(channel["target"] == {"node": node, "path": "weights"} for channel in animation["channels"])
+
+
 def grid(cuts):
     """The shares of the corners at the places a face is looked at."""
     return [(i / cuts, j / cuts, (cuts - i - j) / cuts) for i in range(cuts + 1) for j in range(cuts + 1 - i)]
@@ -221,10 +228,10 @@ def sorted_into_cells(triangles):
     return out
 
 
-def arm_depths(surface, clip, key):
-    """(into the trunk, into a thigh) of the forearms and hands at one key."""
+def arm_depths(surface, clip, key, side=""):
+    """(into the trunk, into a thigh) of the forearms and hands (of one side, "_l" or "_r", or both) at one key."""
     corners, model = surface.corners(clip, key), surface.model
-    points = surface.near(corners, lambda name: name.startswith(FOREARMS), ((-2.0, 2.0), (-1.0, 3.0), (-2.0, 2.0)), ARM_CUTS)
+    points = surface.near(corners, lambda name: name.startswith(FOREARMS) and name.endswith(side), ((-2.0, 2.0), (-1.0, 3.0), (-2.0, 2.0)), ARM_CUTS)
     depths = []
     for parts in (("pelvis", "spine"), ("thigh_l",), ("thigh_r",)):
         under = [[corners[i] for i in face] for face in model.faces if any(model.lead[i].startswith(parts) for i in face)]
@@ -336,6 +343,13 @@ class PeopleTransitions(unittest.TestCase):
                 jerk = max((abs(angles[k + 1] - 2 * angles[k] + angles[k - 1]), k) for k in range(60, len(angles) - 1))
                 self.assertLessEqual(jerk[0], KNEE_JERK, f"at key {jerk[1]}")
 
+    def test_the_carrying_arm_keeps_out_of_the_belly(self):
+        for name, surface in self.surfaces.items():
+            with self.subTest(name):
+                for key in range(0, surface.model.model.keys("CarryOne"), 12):
+                    into = arm_depths(surface, "CarryOne", key, "_r")[0]
+                    self.assertLessEqual(into, BELLY_DEEP, f"at {key / RATE:.2f} s")
+
     def test_the_held_thing_stays_calm(self):
         for name, model in self.models.items():
             with self.subTest(name):
@@ -423,6 +437,36 @@ class PeopleTransitions(unittest.TestCase):
                     under = [[corners[i] for i in face] for face in model.faces if any(model.lead[i] in (f"thigh_{side}", "pelvis") for i in face)]
                     gaps = [point[1] - top for point in hand if (top := top_over(point, under)) is not None]
                     self.assertLessEqual(min(gaps, default=1.0), HAND_DEEP, "a hand floats")
+
+
+class MorphsRest(unittest.TestCase):
+    """A skirt pressed flat for sitting is so only while sitting: off in the mesh as loaded, and keyed in every clip."""
+
+    def test_every_model_with_morph_targets_loads_unmorphed(self):
+        for path in sorted((ROOT / "site" / "models").glob("*.glb")):
+            raw = path.read_bytes()
+            doc = json.loads(raw[20:20 + int.from_bytes(raw[12:16], "little")])
+            for item in [*doc.get("meshes", []), *doc.get("nodes", [])]:
+                self.assertEqual(set(item.get("weights", [])) - {0}, set(), path.name)
+
+    def test_every_clip_keys_the_pressed_shape(self):
+        for path in files():
+            model = glbrig.Model(path)
+            shaped = [mesh for mesh, m in enumerate(model.doc["meshes"]) if "Seated" in m.get("extras", {}).get("targetNames", [])]
+            for mesh in shaped:
+                for clip in model.clips:
+                    with self.subTest(path.stem, mesh=mesh, clip=clip):
+                        values = [pressed_share(model, mesh, clip, key) for key in range(model.keys(clip))]
+                        self.assertTrue(keys_weights(model, mesh, clip), "no weights track")
+                        first, last = values[0], values[-1]
+                        if clip == "Sit":
+                            self.assertEqual({round(v, 3) for v in values}, {1.0})
+                        elif clip == "SitDown":
+                            self.assertEqual(round(first, 3), 0.0)
+                        elif clip == "StandUp":
+                            self.assertEqual(round(last, 3), 0.0)
+                        else:
+                            self.assertEqual({round(v, 3) for v in values}, {0.0})
 
 
 if __name__ == "__main__":

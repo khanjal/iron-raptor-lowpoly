@@ -903,8 +903,8 @@ def describe(coll):
     return info
 
 
-def _strip_prefix(path, root):
-    """Take the build prefix off the node, mesh and material names in a GLB's JSON chunk (the binary chunk is untouched)."""
+def _rewrite_json(path, root, change):
+    """change(doc) the JSON chunk of a GLB inside root (the binary chunk is untouched)."""
     import struct
     path = Path(path).resolve()
     if path.suffix.lower() != ".glb" or not path.is_relative_to(Path(root).resolve()):
@@ -912,16 +912,34 @@ def _strip_prefix(path, root):
     raw = path.read_bytes()
     jlen, jtype = struct.unpack_from("<II", raw, 12)
     doc = json.loads(raw[20:20 + jlen].decode("utf-8"))
-    for key in ("nodes", "meshes", "materials", "skins", "animations", "scenes"):
-        for item in doc.get(key, []):
-            if "name" in item:
-                item["name"] = plain(item["name"])
+    change(doc)
     body = json.dumps(doc, separators=(",", ":")).encode("utf-8")
     body += b" " * (-len(body) % 4)
     rest = raw[20 + jlen:]
     out = struct.pack("<III", 0x46546C67, 2, 12 + 8 + len(body) + len(rest)) + struct.pack("<II", len(body), jtype) + body + rest
-    # path is a .glb inside the export folder (checked at the top of this function)
+    # path is a .glb inside the export folder (checked above)
     path.write_bytes(out)  # NOSONAR
+
+
+def _strip_prefix(path, root):
+    """Take the build prefix off the node, mesh and material names in a GLB."""
+    def change(doc):
+        for key in ("nodes", "meshes", "materials", "skins", "animations", "scenes"):
+            for item in doc.get(key, []):
+                if "name" in item:
+                    item["name"] = plain(item["name"])
+
+    _rewrite_json(path, root, change)
+
+
+def _no_weights(path, root):
+    """Every morph target off at rest: the exporter writes whatever the frame it stood on had, and a model must load unmorphed."""
+    def change(doc):
+        for item in [*doc.get("meshes", []), *doc.get("nodes", [])]:
+            if "weights" in item:
+                item["weights"] = [0.0] * len(item["weights"])
+
+    _rewrite_json(path, root, change)
 
 
 def _check_palette_materials(coll, name):
@@ -979,7 +997,8 @@ def export_glb(coll, name, rigged=None, meta=True, empties=False):
     saved_fps = sc.render.fps
     sc.render.fps, sc.render.fps_base = GLB_FPS, 1.0
     try:
-        bpy.ops.export_scene.gltf(**_gltf_options(out, rigged, info, any(o.type == "MESH" and o.data.shape_keys for o in objs)))
+        shaped = any(o.type == "MESH" and o.data.shape_keys for o in objs)
+        bpy.ops.export_scene.gltf(**_gltf_options(out, rigged, info, shaped))
     finally:
         sc.render.fps = saved_fps
         for o, loc in saved_loc:
@@ -989,6 +1008,8 @@ def export_glb(coll, name, rigged=None, meta=True, empties=False):
             o.select_set(True)
     if name_prefix():
         _strip_prefix(out, d)
+    if shaped:
+        _no_weights(out, d)
     if rigged:
         slots_last.reorder(out)
     if meta:
