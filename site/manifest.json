@@ -10134,8 +10134,17 @@
    "parts": {},
    "clips": [
     "Idle",
-    "Walk"
+    "Walk",
+    "Run",
+    "Eat",
+    "RearUp"
    ],
+   "gaits": {
+    "Run": {
+     "speed": 6.4,
+     "seconds": 0.5167
+    }
+   },
    "variants": [],
    "paintable": [
     {
@@ -10208,8 +10217,17 @@
    "parts": {},
    "clips": [
     "Idle",
-    "Walk"
+    "Walk",
+    "Graze",
+    "Alert",
+    "Bolt"
    ],
+   "gaits": {
+    "Bolt": {
+     "speed": 9.51,
+     "seconds": 0.4167
+    }
+   },
    "variants": [
     "GN_DeerDoe_faceted_01",
     "GN_DeerFawn_faceted_01"
@@ -10322,8 +10340,17 @@
    "parts": {},
    "clips": [
     "Idle",
-    "Walk"
+    "Walk",
+    "Graze",
+    "Alert",
+    "Bolt"
    ],
+   "gaits": {
+    "Bolt": {
+     "speed": 9.15,
+     "seconds": 0.4167
+    }
+   },
    "variants": [
     "GN_DeerBuck_faceted_01",
     "GN_DeerFawn_faceted_01"
@@ -10405,8 +10432,17 @@
    "parts": {},
    "clips": [
     "Idle",
-    "Walk"
+    "Walk",
+    "Graze",
+    "Alert",
+    "Bolt"
    ],
+   "gaits": {
+    "Bolt": {
+     "speed": 7.0,
+     "seconds": 0.35
+    }
+   },
    "variants": [
     "GN_DeerDoe_faceted_01",
     "GN_DeerBuck_faceted_01"
@@ -180792,6 +180828,341 @@
    ]
   },
   {
+   "id": "SF_TrophyStandClean_01",
+   "name": "Clean tall trophy stand",
+   "type": "sci-fi/trophy-case/tall",
+   "tags": [
+    "alien",
+    "big",
+    "clean",
+    "display",
+    "interior",
+    "lit",
+    "new",
+    "sci-fi",
+    "ship",
+    "stand",
+    "tall",
+    "trophy"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1076,
+   "size": [
+    0.966,
+    1.63,
+    0.963
+   ],
+   "glb": "models/SF_TrophyStandClean_01.glb",
+   "thumb": "thumbs/SF_TrophyStandClean_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "SF_TrophyStandRoyal_01",
+    "SF_TrophyStandGrown_01",
+    "SF_TrophyStandSalvage_01"
+   ],
+   "interactions": "models/SF_TrophyStandClean_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 43,
+     "hex": "#A9B5A4"
+    }
+   ]
+  },
+  {
+   "id": "SF_TrophyStandGrown_01",
+   "name": "Grown tall trophy stand",
+   "type": "sci-fi/trophy-case/tall",
+   "tags": [
+    "alien",
+    "big",
+    "display",
+    "grown",
+    "interior",
+    "lit",
+    "new",
+    "sci-fi",
+    "ship",
+    "stand",
+    "tall",
+    "trophy"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1076,
+   "size": [
+    0.966,
+    1.63,
+    0.963
+   ],
+   "glb": "models/SF_TrophyStandGrown_01.glb",
+   "thumb": "thumbs/SF_TrophyStandGrown_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "SF_TrophyStandRoyal_01",
+    "SF_TrophyStandClean_01",
+    "SF_TrophyStandSalvage_01"
+   ],
+   "interactions": "models/SF_TrophyStandGrown_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Shell",
+     "swatch": 81,
+     "hex": "#6E4FA0"
+    },
+    {
+     "part": "Bone arms",
+     "swatch": 17,
+     "hex": "#E8DDBE"
+    }
+   ]
+  },
+  {
+   "id": "SF_TrophyStandRoyal_01",
+   "name": "Royal tall trophy stand",
+   "type": "sci-fi/trophy-case/tall",
+   "tags": [
+    "alien",
+    "big",
+    "display",
+    "interior",
+    "lit",
+    "new",
+    "royal",
+    "sci-fi",
+    "ship",
+    "stand",
+    "tall",
+    "trophy"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1076,
+   "size": [
+    0.966,
+    1.63,
+    0.963
+   ],
+   "glb": "models/SF_TrophyStandRoyal_01.glb",
+   "thumb": "thumbs/SF_TrophyStandRoyal_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "SF_TrophyStandClean_01",
+    "SF_TrophyStandGrown_01",
+    "SF_TrophyStandSalvage_01"
+   ],
+   "interactions": "models/SF_TrophyStandRoyal_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Shell",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    },
+    {
+     "part": "Trim",
+     "swatch": 83,
+     "hex": "#C9A94A"
+    }
+   ]
+  },
+  {
+   "id": "SF_TrophyStandSalvage_01",
+   "name": "Salvage tall trophy stand",
+   "type": "sci-fi/trophy-case/tall",
+   "tags": [
+    "alien",
+    "big",
+    "display",
+    "interior",
+    "lit",
+    "new",
+    "salvage",
+    "sci-fi",
+    "ship",
+    "stand",
+    "tall",
+    "trophy"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1076,
+   "size": [
+    0.966,
+    1.63,
+    0.963
+   ],
+   "glb": "models/SF_TrophyStandSalvage_01.glb",
+   "thumb": "thumbs/SF_TrophyStandSalvage_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "SF_TrophyStandRoyal_01",
+    "SF_TrophyStandClean_01",
+    "SF_TrophyStandGrown_01"
+   ],
+   "interactions": "models/SF_TrophyStandSalvage_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Frame",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Arms and claws",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ]
+  },
+  {
+   "id": "SF_TrophyClock_01",
+   "name": "Alarm clock trophy",
+   "type": "sci-fi/trophy/alarm-clock",
+   "tags": [
+    "alarm",
+    "alien",
+    "award",
+    "bells",
+    "bronze",
+    "clock",
+    "gold",
+    "interior",
+    "new",
+    "rank",
+    "sci-fi",
+    "ship",
+    "silver",
+    "time",
+    "trophy"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1168,
+   "size": [
+    0.191,
+    0.324,
+    0.14
+   ],
+   "glb": "models/SF_TrophyClock_01.glb",
+   "thumb": "thumbs/SF_TrophyClock_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Rank metal",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gold",
+     "hex": "#D4AF37",
+     "swap": {}
+    },
+    {
+     "name": "Bronze",
+     "hex": "#B06A3B",
+     "swap": {
+      "27": "#B06A3B"
+     }
+    },
+    {
+     "name": "Silver",
+     "hex": "#A9B4BC",
+     "swap": {
+      "27": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Alien",
+     "hex": "#E6FFFB",
+     "swap": {
+      "27": "#E6FFFB"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SF_TrophyBurger_01",
+   "name": "Burger trophy",
+   "type": "sci-fi/trophy/burger",
+   "tags": [
+    "alien",
+    "award",
+    "bronze",
+    "burger",
+    "diner",
+    "flag",
+    "food",
+    "gold",
+    "interior",
+    "new",
+    "rank",
+    "sci-fi",
+    "ship",
+    "silver",
+    "trophy"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1145,
+   "size": [
+    0.244,
+    0.318,
+    0.244
+   ],
+   "glb": "models/SF_TrophyBurger_01.glb",
+   "thumb": "thumbs/SF_TrophyBurger_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Rank metal",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gold",
+     "hex": "#D4AF37",
+     "swap": {}
+    },
+    {
+     "name": "Bronze",
+     "hex": "#B06A3B",
+     "swap": {
+      "27": "#B06A3B"
+     }
+    },
+    {
+     "name": "Silver",
+     "hex": "#A9B4BC",
+     "swap": {
+      "27": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Alien",
+     "hex": "#E6FFFB",
+     "swap": {
+      "27": "#E6FFFB"
+     }
+    }
+   ]
+  },
+  {
    "id": "SF_TrophyCow_01",
    "name": "Abducted cow trophy",
    "type": "sci-fi/trophy/cow",
@@ -180823,6 +181194,147 @@
    ],
    "glb": "models/SF_TrophyCow_01.glb",
    "thumb": "thumbs/SF_TrophyCow_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Rank metal",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gold",
+     "hex": "#D4AF37",
+     "swap": {}
+    },
+    {
+     "name": "Bronze",
+     "hex": "#B06A3B",
+     "swap": {
+      "27": "#B06A3B"
+     }
+    },
+    {
+     "name": "Silver",
+     "hex": "#A9B4BC",
+     "swap": {
+      "27": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Alien",
+     "hex": "#E6FFFB",
+     "swap": {
+      "27": "#E6FFFB"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SF_TrophyFlamingo_01",
+   "name": "Flamingo trophy",
+   "type": "sci-fi/trophy/flamingo",
+   "tags": [
+    "alien",
+    "award",
+    "bird",
+    "bronze",
+    "flamingo",
+    "gold",
+    "interior",
+    "lawn",
+    "new",
+    "pink",
+    "rank",
+    "sci-fi",
+    "ship",
+    "silver",
+    "trophy"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1188,
+   "size": [
+    0.232,
+    0.355,
+    0.14
+   ],
+   "glb": "models/SF_TrophyFlamingo_01.glb",
+   "thumb": "thumbs/SF_TrophyFlamingo_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Rank metal",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gold",
+     "hex": "#D4AF37",
+     "swap": {}
+    },
+    {
+     "name": "Bronze",
+     "hex": "#B06A3B",
+     "swap": {
+      "27": "#B06A3B"
+     }
+    },
+    {
+     "name": "Silver",
+     "hex": "#A9B4BC",
+     "swap": {
+      "27": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Alien",
+     "hex": "#E6FFFB",
+     "swap": {
+      "27": "#E6FFFB"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SF_TrophyGlobe_01",
+   "name": "Globe trophy",
+   "type": "sci-fi/trophy/globe",
+   "tags": [
+    "alien",
+    "award",
+    "bronze",
+    "conquest",
+    "earth",
+    "flag",
+    "globe",
+    "gold",
+    "interior",
+    "new",
+    "planet",
+    "rank",
+    "sci-fi",
+    "ship",
+    "silver",
+    "trophy"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1146,
+   "size": [
+    0.213,
+    0.336,
+    0.173
+   ],
+   "glb": "models/SF_TrophyGlobe_01.glb",
+   "thumb": "thumbs/SF_TrophyGlobe_01.png",
    "parts": {},
    "clips": [],
    "variants": [],
@@ -180895,6 +181407,503 @@
    ],
    "glb": "models/SF_TrophyCorn_01.glb",
    "thumb": "thumbs/SF_TrophyCorn_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Rank metal",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gold",
+     "hex": "#D4AF37",
+     "swap": {}
+    },
+    {
+     "name": "Bronze",
+     "hex": "#B06A3B",
+     "swap": {
+      "27": "#B06A3B"
+     }
+    },
+    {
+     "name": "Silver",
+     "hex": "#A9B4BC",
+     "swap": {
+      "27": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Alien",
+     "hex": "#E6FFFB",
+     "swap": {
+      "27": "#E6FFFB"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SF_TrophyGrey_01",
+   "name": "Grey cowboy trophy",
+   "type": "sci-fi/trophy/grey-cowboy",
+   "tags": [
+    "alien",
+    "award",
+    "bronze",
+    "bust",
+    "cowboy",
+    "gold",
+    "grey",
+    "hat",
+    "interior",
+    "new",
+    "rank",
+    "sci-fi",
+    "sheriff",
+    "ship",
+    "silver",
+    "trophy"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1174,
+   "size": [
+    0.219,
+    0.347,
+    0.248
+   ],
+   "glb": "models/SF_TrophyGrey_01.glb",
+   "thumb": "thumbs/SF_TrophyGrey_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Rank metal",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gold",
+     "hex": "#D4AF37",
+     "swap": {}
+    },
+    {
+     "name": "Bronze",
+     "hex": "#B06A3B",
+     "swap": {
+      "27": "#B06A3B"
+     }
+    },
+    {
+     "name": "Silver",
+     "hex": "#A9B4BC",
+     "swap": {
+      "27": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Alien",
+     "hex": "#E6FFFB",
+     "swap": {
+      "27": "#E6FFFB"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SF_TrophyAgent_01",
+   "name": "Man in black trophy",
+   "type": "sci-fi/trophy/man-in-black",
+   "tags": [
+    "agent",
+    "alien",
+    "award",
+    "bronze",
+    "bust",
+    "glasses",
+    "gold",
+    "hat",
+    "interior",
+    "new",
+    "rank",
+    "sci-fi",
+    "ship",
+    "silver",
+    "suit",
+    "trophy"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1180,
+   "size": [
+    0.191,
+    0.332,
+    0.196
+   ],
+   "glb": "models/SF_TrophyAgent_01.glb",
+   "thumb": "thumbs/SF_TrophyAgent_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Rank metal",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gold",
+     "hex": "#D4AF37",
+     "swap": {}
+    },
+    {
+     "name": "Bronze",
+     "hex": "#B06A3B",
+     "swap": {
+      "27": "#B06A3B"
+     }
+    },
+    {
+     "name": "Silver",
+     "hex": "#A9B4BC",
+     "swap": {
+      "27": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Alien",
+     "hex": "#E6FFFB",
+     "swap": {
+      "27": "#E6FFFB"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SF_TrophyMarshmallow_01",
+   "name": "Marshmallow trophy",
+   "type": "sci-fi/trophy/marshmallow",
+   "tags": [
+    "alien",
+    "award",
+    "bronze",
+    "campfire",
+    "camping",
+    "fire",
+    "gold",
+    "interior",
+    "marshmallow",
+    "new",
+    "rank",
+    "roast",
+    "sci-fi",
+    "ship",
+    "silver",
+    "trophy"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1012,
+   "size": [
+    0.183,
+    0.334,
+    0.151
+   ],
+   "glb": "models/SF_TrophyMarshmallow_01.glb",
+   "thumb": "thumbs/SF_TrophyMarshmallow_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Rank metal",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gold",
+     "hex": "#D4AF37",
+     "swap": {}
+    },
+    {
+     "name": "Bronze",
+     "hex": "#B06A3B",
+     "swap": {
+      "27": "#B06A3B"
+     }
+    },
+    {
+     "name": "Silver",
+     "hex": "#A9B4BC",
+     "swap": {
+      "27": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Alien",
+     "hex": "#E6FFFB",
+     "swap": {
+      "27": "#E6FFFB"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SF_TrophyDuck_01",
+   "name": "Rubber duck trophy",
+   "type": "sci-fi/trophy/rubber-duck",
+   "tags": [
+    "alien",
+    "antennae",
+    "award",
+    "bath",
+    "bronze",
+    "duck",
+    "gold",
+    "interior",
+    "new",
+    "rank",
+    "rubber",
+    "sci-fi",
+    "ship",
+    "silver",
+    "toy",
+    "trophy"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1198,
+   "size": [
+    0.239,
+    0.326,
+    0.156
+   ],
+   "glb": "models/SF_TrophyDuck_01.glb",
+   "thumb": "thumbs/SF_TrophyDuck_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Rank metal",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gold",
+     "hex": "#D4AF37",
+     "swap": {}
+    },
+    {
+     "name": "Bronze",
+     "hex": "#B06A3B",
+     "swap": {
+      "27": "#B06A3B"
+     }
+    },
+    {
+     "name": "Silver",
+     "hex": "#A9B4BC",
+     "swap": {
+      "27": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Alien",
+     "hex": "#E6FFFB",
+     "swap": {
+      "27": "#E6FFFB"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SF_TrophySock_01",
+   "name": "Lone sock trophy",
+   "type": "sci-fi/trophy/sock",
+   "tags": [
+    "alien",
+    "award",
+    "bronze",
+    "gold",
+    "interior",
+    "laundry",
+    "line",
+    "missing",
+    "new",
+    "peg",
+    "rank",
+    "sci-fi",
+    "ship",
+    "silver",
+    "sock",
+    "trophy",
+    "washing"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 870,
+   "size": [
+    0.254,
+    0.354,
+    0.14
+   ],
+   "glb": "models/SF_TrophySock_01.glb",
+   "thumb": "thumbs/SF_TrophySock_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Rank metal",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gold",
+     "hex": "#D4AF37",
+     "swap": {}
+    },
+    {
+     "name": "Bronze",
+     "hex": "#B06A3B",
+     "swap": {
+      "27": "#B06A3B"
+     }
+    },
+    {
+     "name": "Silver",
+     "hex": "#A9B4BC",
+     "swap": {
+      "27": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Alien",
+     "hex": "#E6FFFB",
+     "swap": {
+      "27": "#E6FFFB"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SF_TrophyStop_01",
+   "name": "Stop sign trophy",
+   "type": "sci-fi/trophy/stop-sign",
+   "tags": [
+    "alien",
+    "award",
+    "bronze",
+    "gold",
+    "interior",
+    "new",
+    "post",
+    "rank",
+    "road",
+    "sci-fi",
+    "ship",
+    "sign",
+    "silver",
+    "stolen",
+    "stop",
+    "trophy"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1200,
+   "size": [
+    0.5,
+    0.998,
+    0.268
+   ],
+   "glb": "models/SF_TrophyStop_01.glb",
+   "thumb": "thumbs/SF_TrophyStop_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Rank metal",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gold",
+     "hex": "#D4AF37",
+     "swap": {}
+    },
+    {
+     "name": "Bronze",
+     "hex": "#B06A3B",
+     "swap": {
+      "27": "#B06A3B"
+     }
+    },
+    {
+     "name": "Silver",
+     "hex": "#A9B4BC",
+     "swap": {
+      "27": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Alien",
+     "hex": "#E6FFFB",
+     "swap": {
+      "27": "#E6FFFB"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SF_TrophyThrone_01",
+   "name": "Throne trophy",
+   "type": "sci-fi/trophy/throne",
+   "tags": [
+    "alien",
+    "award",
+    "bathroom",
+    "bronze",
+    "gold",
+    "interior",
+    "new",
+    "rank",
+    "sci-fi",
+    "seat",
+    "ship",
+    "silver",
+    "throne",
+    "toilet",
+    "trophy"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1200,
+   "size": [
+    0.231,
+    0.315,
+    0.239
+   ],
+   "glb": "models/SF_TrophyThrone_01.glb",
+   "thumb": "thumbs/SF_TrophyThrone_01.png",
    "parts": {},
    "clips": [],
    "variants": [],
@@ -181046,6 +182055,77 @@
    "variants": [
     "SF_TrophyHat_01"
    ],
+   "paintable": [
+    {
+     "part": "Rank metal",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gold",
+     "hex": "#D4AF37",
+     "swap": {}
+    },
+    {
+     "name": "Bronze",
+     "hex": "#B06A3B",
+     "swap": {
+      "27": "#B06A3B"
+     }
+    },
+    {
+     "name": "Silver",
+     "hex": "#A9B4BC",
+     "swap": {
+      "27": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Alien",
+     "hex": "#E6FFFB",
+     "swap": {
+      "27": "#E6FFFB"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SF_TrophyCrew_01",
+   "name": "Whole crew trophy",
+   "type": "sci-fi/trophy/whole-crew",
+   "tags": [
+    "alien",
+    "aliens",
+    "award",
+    "bronze",
+    "crew",
+    "gold",
+    "home",
+    "interior",
+    "new",
+    "rank",
+    "saucer",
+    "sci-fi",
+    "ship",
+    "silver",
+    "trophy",
+    "ufo"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1152,
+   "size": [
+    0.275,
+    0.269,
+    0.275
+   ],
+   "glb": "models/SF_TrophyCrew_01.glb",
+   "thumb": "thumbs/SF_TrophyCrew_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
    "paintable": [
     {
      "part": "Rank metal",

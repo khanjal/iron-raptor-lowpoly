@@ -73140,6 +73140,190 @@
     "Lamp_Top"
    ]
   },
+  "SF_TrophyStandClean_01": {
+   "parts": {},
+   "slots": {
+    "Plaque": {
+     "position": [
+      0,
+      -0.4278,
+      0.135
+     ],
+     "size": [
+      0.2444,
+      0.002,
+      0.08
+     ],
+     "part": null
+    },
+    "Tall": {
+     "position": [
+      0,
+      0,
+      0.48
+     ],
+     "size": [
+      0.55,
+      0.55,
+      1.0
+     ],
+     "part": null
+    }
+   },
+   "emitters": {
+    "Light_Tall": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.51
+     ],
+     "colour": "cool",
+     "range": 1.5
+    }
+   },
+   "surfaces": [
+    "Lamp_Tall"
+   ]
+  },
+  "SF_TrophyStandGrown_01": {
+   "parts": {},
+   "slots": {
+    "Plaque": {
+     "position": [
+      0,
+      -0.4278,
+      0.135
+     ],
+     "size": [
+      0.2444,
+      0.002,
+      0.08
+     ],
+     "part": null
+    },
+    "Tall": {
+     "position": [
+      0,
+      0,
+      0.48
+     ],
+     "size": [
+      0.55,
+      0.55,
+      1.0
+     ],
+     "part": null
+    }
+   },
+   "emitters": {
+    "Light_Tall": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.51
+     ],
+     "colour": "cool",
+     "range": 1.5
+    }
+   },
+   "surfaces": [
+    "Lamp_Tall"
+   ]
+  },
+  "SF_TrophyStandRoyal_01": {
+   "parts": {},
+   "slots": {
+    "Plaque": {
+     "position": [
+      0,
+      -0.4278,
+      0.135
+     ],
+     "size": [
+      0.2444,
+      0.002,
+      0.08
+     ],
+     "part": null
+    },
+    "Tall": {
+     "position": [
+      0,
+      0,
+      0.48
+     ],
+     "size": [
+      0.55,
+      0.55,
+      1.0
+     ],
+     "part": null
+    }
+   },
+   "emitters": {
+    "Light_Tall": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.51
+     ],
+     "colour": "cool",
+     "range": 1.5
+    }
+   },
+   "surfaces": [
+    "Lamp_Tall"
+   ]
+  },
+  "SF_TrophyStandSalvage_01": {
+   "parts": {},
+   "slots": {
+    "Plaque": {
+     "position": [
+      0,
+      -0.4278,
+      0.135
+     ],
+     "size": [
+      0.2444,
+      0.002,
+      0.08
+     ],
+     "part": null
+    },
+    "Tall": {
+     "position": [
+      0,
+      0,
+      0.48
+     ],
+     "size": [
+      0.55,
+      0.55,
+      1.0
+     ],
+     "part": null
+    }
+   },
+   "emitters": {
+    "Light_Tall": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.51
+     ],
+     "colour": "cool",
+     "range": 1.5
+    }
+   },
+   "surfaces": [
+    "Lamp_Tall"
+   ]
+  },
   "SG_BeamPistol_01": {
    "parts": {
     "Trigger": {

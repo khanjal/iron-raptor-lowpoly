@@ -715,6 +715,12 @@ Weak: the Shadow devices are near black and read on the dark stage mostly by the
 
 GB_House_Cape_01, the first of the walk-through houses (`docs/assets/briefs/small-buildings.md`): `art/scripts/houses.py` holds its plan, `house_building.py` / `house_roof.py` / `house_parts.py` build it on the large buildings' generator, which now takes ceiling height, wall thicknesses, inside door sizes and riser and tread from the plan (the four large buildings rebuild with the same geometry). Tests: `tests/house_checks.py`, one table row per house, run by a `tests/test_house_*.py` module each.
 
+## Deer and bear clips (2026-12-22)
+
+Graze, Alert and Bolt for the three deer; Run, Eat and RearUp for the black bear (`art/scripts/clips_wild.py`; facts and speeds in `docs/assets/briefs/animals.md`). The meshes are unchanged; Idle and Walk are the same motion, now keyed in quaternions. `tests/test_wild_clips.py`. **Looked at:** film strips from the exported GLBs, side and front-left. **Not done:** jaws do not move, no lying down; not tried in a game engine or the site's viewer.
+
+`tests/test_planted_feet.py` holds every four-legged clip to it: a standing sole at most 5 mm off the floor, legs at most 10 mm inside each other below the belly. `tests/test_wild_clips.py` lets no foot of them go more than 1 mm below the floor: a hoof that tips over its toe, and a paw between two poses, are lifted by what goes under. Ten clips of seven dogs (retriever, husky, three collies, stray, beagle) do not pass yet and are listed there; they are fixed in the next change.
+
 ## Five more houses (2026-12-22)
 
 GB_House_Ranch_01, Bungalow, Colonial, Foursquare and RowHouse (batch 1 of `docs/assets/briefs/small-buildings.md`, which has their plans), one plan module each (`art/scripts/house_*.py`). New shared pieces: hipped and pyramid roofs, front and side gables, a dormer on a hip, porches with square or tapered posts, eave brackets, a tip-up garage door with its garage, end chimneys, a door pediment, a picture window, brick to sill height, a flat roof behind a parapet with a cornice, and a stoop with rails. The row house's side walls are blank and exactly 6.0 m apart, so copies stand side by side. With the six houses the site goes to 1,658 models. In every house, the Cape Cod rebuilt with them, the stairs' risers and stringers are pale and the treads wood. About 9,700 to 19,600 triangles. No baseboard crosses a doorway (open doorways have a frame), floors are a mid wood tone with gray tile in kitchens and baths. **Looked at:** each house headless in Blender: street, back, front, side, every story from above, stairs or living room, kitchen, a doorway, a bath and a close joint. **Not done:** batch 2 and 3 of the brief; no furniture, no ceiling lights.
@@ -756,6 +762,10 @@ SH_GreySaucer_01 (`art/scripts/saucer.py`, brief `docs/assets/briefs/alien-ships
 (`art/scripts/ship_trophies.py`), each with bronze, silver, gold and alien paints (only the rank metal changes). With the cases and consoles the site goes
 to 1,684 models. The cow is thinned from `GN_Cow_faceted_01.glb`, so that file has to be built first.
 
+Twelve joke trophies (`art/scripts/trophies.py`, `docs/assets/briefs/trophies.md`), same four paints: eleven go in a niche (up to
+28 cm across, where the first three allow 20), and the stop sign goes on a stand of its own, `SF_TrophyStand<Style>_01` (one place up to 1.0 m high, four styles, `art/scripts/ship_case.py`).
+With these the site goes to 1,805 models. The other ideas in the brief are not built, and nothing was tried in a game engine.
+
 Trophy cases: twelve open (four styles, one to three rings) and four carousels (`art/scripts/ship_case.py`). Not done: nothing was
 tried in a game engine; the game's reach and camera were not tried at the case.
 
@@ -781,7 +791,7 @@ GB_Bathhouse_01 and GB_Pavilion_01 (same brief), `art/scripts/camp_bathhouse.py`
 
 ## Mad scientist's laboratory (2026-12-22)
 
-- 55 models, `ML_` ids, type `sci-fi/laboratory/<kind>`, built by `art/scripts/lab_*.py` on `scifi_kit.py` (brief `docs/assets/briefs/mad-lab.md`): electrics, glassware, specimens, eight big machines and a control room. `tests/test_scifi_devices.py` holds their sizes, triangle ceilings, soundness, moving parts, shut doors, lids and drawer fronts, lamps and their colors, paint sections and the periscope's two grips. The site goes to 1,844 models.
+- 55 models, `ML_` ids, type `sci-fi/laboratory/<kind>`, built by `art/scripts/lab_*.py` on `scifi_kit.py` (brief `docs/assets/briefs/mad-lab.md`): electrics, glassware, specimens, eight big machines and a control room. `tests/test_scifi_devices.py` holds their sizes, triangle ceilings, soundness, moving parts, shut doors, lids and drawer fronts, lamps and their colors, paint sections and the periscope's two grips. The site goes to 1,860 models.
 - A preset is named after the color of the model's largest painted section, then the next ones where two would be alike. A light beside a violet face is named `violet`, a new light color in the viewer and in `emitters.py`.
 - The three large wall boards (triple knife switch, fuse board, gauge panel) are held to 2,500 triangles, not the 1,200 of table things. Soil, a switched-off screen and the whites of eyes stay as built in every preset.
 - Weak: a section often holds two swatches (a stand and its hardware), which a preset paints alike; the wall knife switch's handle and the lever's knob are too thick or short to pass as hand grips and are not tested as such. In a thumbnail the spilled flasks, the jar of eyes (irises hardly show), the hand under its dome and the periscope (a thin tube) are hard to make out. Not checked: nothing was tried in a game engine or in a person's hands; in the site's viewer only five models were opened, the others as thumbnails.

@@ -3,16 +3,23 @@ import json
 import math
 import sys
 import unittest
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
+sys.path.insert(0, str(ROOT))
 import paints  # noqa: E402
+from tests.test_flush_marks import triangles  # noqa: E402
 
 MODELS = ROOT / "site" / "models"
 CASES = sorted(p.stem for p in MODELS.glob("SF_TrophyCa*.glb"))
 HELMS = sorted(p.stem for p in MODELS.glob("SF_Helm*.glb"))
-TROPHIES = sorted(p.stem for p in MODELS.glob("SF_Trophy*.glb") if p.stem not in CASES)
+STANDS = sorted(p.stem for p in MODELS.glob("SF_TrophyStand*.glb"))
+TROPHIES = sorted(p.stem for p in MODELS.glob("SF_Trophy*.glb") if p.stem not in CASES + STANDS)
+TALL = "SF_TrophyStop_01"                  # stands on its own clod of earth on a tall stand, not in a niche
+SLIM = ("SF_TrophyCow_01", "SF_TrophyCorn_01", "SF_TrophyHat_01", "SF_TrophyHat_02")          # the first four keep their narrower limit
+NICHE = tuple(model for model in TROPHIES if model != TALL)
 
 
 def points(model):
@@ -22,6 +29,52 @@ def points(model):
 
 def entry(model):
     return json.loads((MODELS / f"{model}.interactions.json").read_text(encoding="utf-8"))
+
+
+def reach(model, above):
+    """How far across a model is above the height `above`, about its middle."""
+    return 2 * max(math.hypot(x, z) for x, y, z in points(model) if y > above)
+
+
+def crosses(p, q, tri):
+    """Whether the segment p-q passes through a triangle (touching its plane does not count)."""
+    a, b, c = tri
+    u, v, d = [b[i] - a[i] for i in range(3)], [c[i] - a[i] for i in range(3)], [q[i] - p[i] for i in range(3)]
+    h = (d[1] * v[2] - d[2] * v[1], d[2] * v[0] - d[0] * v[2], d[0] * v[1] - d[1] * v[0])
+    det = sum(u[i] * h[i] for i in range(3))
+    if abs(det) < 1e-12:
+        return False
+    s = [p[i] - a[i] for i in range(3)]
+    k = sum(s[i] * h[i] for i in range(3)) / det
+    w = (s[1] * u[2] - s[2] * u[1], s[2] * u[0] - s[0] * u[2], s[0] * u[1] - s[1] * u[0])
+    m = sum(d[i] * w[i] for i in range(3)) / det
+    t = sum(v[i] * w[i] for i in range(3)) / det
+    return k >= 0 and m >= 0 and k + m <= 1 and 0 < t < 1
+
+
+def box(tri):
+    return [min(p[i] for p in tri) for i in range(3)], [max(p[i] for p in tri) for i in range(3)]
+
+
+def boxes_meet(a, b):
+    return all(a[0][i] <= b[1][i] and b[0][i] <= a[1][i] for i in range(3))
+
+
+def boxed(tris):
+    return [(tri, box(tri)) for tri in tris]
+
+
+def collide(ours, theirs):
+    """Whether any triangle of `ours` passes through one of `theirs` (each with its box): an edge of either crossing the face of the other."""
+    around = box([p for tri in ours for p in tri])
+    near = [(tri, bounds) for tri, bounds in theirs if boxes_meet(bounds, around)]
+    for tri in ours:
+        bounds = box(tri)
+        for other, other_bounds in near:
+            if boxes_meet(bounds, other_bounds) and (any(crosses(tri[i - 1], tri[i], other) for i in range(3))
+                                                     or any(crosses(other[i - 1], other[i], tri) for i in range(3))):
+                return True
+    return False
 
 
 def blender_points(model, node, without=None):
@@ -54,14 +107,105 @@ def turned(point, pivot, axis, degrees):
 AXES = {"x": (1, 0, 0), "y": (0, 1, 0), "z": (0, 0, 1)}
 
 
+def pieces(tris):
+    """The triangles in groups that hang together by their corners."""
+    parent = {}
+
+    def find(p):
+        while parent.setdefault(p, p) != p:
+            parent[p] = parent[parent[p]]
+            p = parent[p]
+        return p
+    for a, b, c in tris:
+        parent[find(b)] = find(a)
+        parent[find(c)] = find(a)
+    groups = {}
+    for tri in tris:
+        groups.setdefault(find(tri[0]), []).append(tri)
+    return list(groups.values())
+
+
+def turned_in(tris):
+    """How many pieces have a face that looks the other way than its neighbor (both run along their edge in the same direction), or look inward
+    as a whole: the volume between the piece and the middle of its rim (of a closed one: its volume) is negative. Either shows as a hole."""
+    solid = [tuple(tuple(round(v, 5) for v in p) for p in tri) for tri in tris]
+    wrong = 0
+    for piece in pieces([tri for tri in solid if len(set(tri)) == 3]):
+        edges = Counter((tri[i - 1], tri[i]) for tri in piece for i in range(3))
+        rim = [p for edge, n in edges.items() if n != edges[edge[::-1]] for p in edge] or [(0.0, 0.0, 0.0)]
+        middle = [sum(p[i] for p in rim) / len(rim) for i in range(3)]
+        volume = 0.0
+        for tri in piece:
+            a, b, c = ([p[i] - middle[i] for i in range(3)] for p in tri)
+            volume += a[0] * (b[1] * c[2] - b[2] * c[1]) - a[1] * (b[0] * c[2] - b[2] * c[0]) + a[2] * (b[0] * c[1] - b[1] * c[0])
+        wrong += volume < -1e-9 or any(n - edges[edge[::-1]] > 1 for edge, n in list(edges.items()))
+    return wrong
+
+
 class Trophies(unittest.TestCase):
+    def test_no_face_of_a_trophy_looks_inward(self):
+        names = [name for name, _ in paints.palette_entries()]
+        for model in TROPHIES + STANDS:
+            opaque = [tri for swatch, tri in triangles(MODELS / f"{model}.glb") if not names[swatch].startswith("clear_")]
+            self.assertEqual(turned_in(opaque), 0, model)
+
+    def test_a_face_turned_inward_is_caught(self):
+        a, b, c, d = (0.0, 0.0, 0.0), (0.1, 0.0, 0.0), (0.0, 0.1, 0.0), (0.0, 0.0, 0.1)
+        pyramid = [(a, c, b), (a, b, d), (b, c, d), (c, a, d)]
+        self.assertEqual(turned_in(pyramid), 0)
+        self.assertEqual(turned_in(pyramid[1:] + [(a, b, c)]), 1)                     # one face turned
+        self.assertEqual(turned_in([tri[::-1] for tri in pyramid]), 1)                # inside out
+
     def test_every_trophy_fits_a_niche_on_its_round_foot(self):
-        self.assertTrue(TROPHIES)
-        for model in TROPHIES:
+        self.assertTrue(NICHE)
+        for model in NICHE:
             pts = points(model)
             self.assertLessEqual(max(y for _, y, _ in pts), 0.36, model)
-            self.assertLessEqual(2 * max(math.hypot(x, z) for x, y, z in pts if y > 0.033), 0.201, model)
+            self.assertLessEqual(reach(model, 0.033), 0.201 if model in SLIM else 0.281, model)
             self.assertAlmostEqual(2 * max(math.hypot(x, z) for x, y, z in pts if y < 0.001), 0.14, 2, model)
+
+    def test_the_tall_trophy_stays_within_its_place(self):
+        self.assertLessEqual(max(y for _, y, _ in points(TALL)), 1.0)
+        self.assertLessEqual(reach(TALL, -1), 0.55)
+
+    def test_the_tall_trophy_stands_clear_of_every_tall_stand(self):
+        self.assertEqual(len(STANDS), 4)
+        sign = [tri for _, tri in triangles(MODELS / f"{TALL}.glb")]
+        for model in STANDS:
+            data = entry(model)
+            x, y, z = data["slots"]["Tall"]["position"]
+            self.assertEqual(set(data["surfaces"]), {"Lamp_Tall"}, model)
+            furniture = boxed(tri for _, tri in triangles(MODELS / f"{model}.glb"))
+            self.assertAlmostEqual(max(high for tri, _ in furniture for px, high, pz in tri if math.hypot(px, pz) < 0.28 and high < 0.485), z, 3, model)
+            placed = [[(px + x, py + z + 0.0015, pz - y) for px, py, pz in tri] for tri in sign]
+            self.assertFalse(collide(placed, furniture), model)
+            self.assertLessEqual(max(math.hypot(px, pz) for px, _, pz in points(model)), 0.501, model)
+
+    def test_every_trophy_has_rank_metal_to_paint(self):
+        gold = [name for name, _ in paints.palette_entries()].index("gold")
+        for model in TROPHIES:
+            self.assertIn(gold, {swatch for _, _, _, swatch in paints.read_vertices(MODELS / f"{model}.glb")}, model)
+
+    def test_every_trophy_stands_clear_of_every_case(self):
+        # a trophy is set on the front niche of each ring (all six are alike, and that one faces the way the trophy does), lifted a
+        # hair off the shelf, and none of its triangles may pass through a wall, post, lamp or shelf
+        stands = {model: [tri for _, tri in triangles(MODELS / f"{model}.glb")] for model in NICHE}
+        for case in CASES:
+            furniture = boxed(tri for _, tri in triangles(MODELS / f"{case}.glb"))
+            for spot, slot in entry(case)["slots"].items():
+                if not spot.endswith("_1"):
+                    continue
+                x, y, z = slot["position"]                    # Blender's axes; glTF is (x, z, -y)
+                niche = box([(x - 0.15, z, -y - 0.15), (x + 0.15, z + 0.37, 0.15 - y)])
+                walls = [(tri, bounds) for tri, bounds in furniture if boxes_meet(bounds, niche)]
+                for model, stand in stands.items():
+                    placed = [[(px + x, py + z + 0.0015, pz - y) for px, py, pz in tri] for tri in stand]
+                    self.assertFalse(collide(placed, walls), f"{model} in {case} niche {spot}")
+
+    def test_a_trophy_through_a_wall_is_caught(self):
+        wall = boxed([((0.0, 0.0, -1.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0))])
+        self.assertTrue(collide([((-0.1, 0.2, 0.0), (0.1, 0.2, 0.0), (0.1, 0.3, 0.0))], wall))
+        self.assertFalse(collide([((0.1, 0.2, 0.0), (0.2, 0.2, 0.0), (0.2, 0.3, 0.0))], wall))
 
 
 class Cases(unittest.TestCase):
