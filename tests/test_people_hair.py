@@ -1,6 +1,7 @@
 """Hair hangs as one: pieces of a person's hair that touch at rest still touch in every clip and with the head turned or tilted; long hair bends
-without any stretch of it being left behind, and goes into neither neck, shoulders nor chest."""
+without any stretch of it being left behind, lies on the back below the shoulder blades, and goes into neither neck, shoulders nor chest."""
 
+import itertools
 import math
 import sys
 import unittest
@@ -17,6 +18,9 @@ TOUCH = .004                                       # m between two pieces that c
 PARTED = .008                                      # m: touching pieces this far apart in a pose have come apart
 DEEP = .005                                        # m a piece of long hair may go into the body
 GROWN = .05                                        # m an edge of long hair may grow: longer, and one end has been left behind by the other
+DEEP_BACK = .003                                   # m the sheet down the back may go into it
+GAP = .012                                         # m that sheet may stand off the back from the shoulder blades down
+BLADES = .07                                       # m the shoulder blades are under the neck bone
 CELL = .03                                         # m: the squares the body's faces are filed in
 LONG_HAIR = ("GP_Nordic_01",)
 BODY = ("spine", "clavicle", "upperarm", "pelvis", "neck")
@@ -101,6 +105,29 @@ def grown(rest, points, pieces):
     return max(math.dist(points[a], points[b]) - math.dist(rest[a], rest[b]) for a, b in edges)
 
 
+def under_side(model, piece):
+    """The faces of a piece behind the body, from the shoulder blades down, that are turned to it: what lies on the back."""
+    blades = model.at("neck_01")[1] - BLADES
+    out = []
+    for f in piece:
+        a, b, c = (model.points[i] for i in f)
+        normal = glbrig.cross(glbrig.sub(b, a), glbrig.sub(c, a))
+        if max(a[1], b[1], c[1]) <= blades and a[2] + b[2] + c[2] < -.09 and normal[2] > .5 * math.hypot(*normal):
+            out.append(f)
+    return out
+
+
+def standing_off(points, under, body):
+    """The furthest any spot of those faces is from the body, in metres (no further than CELL is looked for)."""
+    filed = {}
+    for f in body:
+        tri = [points[i] for i in f]
+        spans = [range(math.floor((min(p[k] for p in tri) - CELL) / CELL), math.floor((max(p[k] for p in tri) + CELL) / CELL) + 1) for k in range(3)]
+        for cell in itertools.product(*spans):
+            filed.setdefault(cell, []).append(tri)
+    return max(min((distance(p, tri) for tri in filed.get(tuple(math.floor(x / CELL) for x in p), ())), default=CELL) for p in spots(points, under))
+
+
 def joined(points, pieces, limit=TOUCH):
     return [(i, j) for i in range(len(pieces)) for j in range(i + 1, len(pieces)) if near(points, pieces[i], pieces[j], limit)]
 
@@ -152,10 +179,20 @@ class PeopleHair(unittest.TestCase):
         for asset in (a for a in PEOPLE if a["id"] in LONG_HAIR):
             model, pieces = hair_of(asset)
             body = body_of(model, pieces)
+            limits = [DEEP_BACK if under_side(model, piece) else DEEP for piece in pieces]
             for name, points in poses(model):
                 solid = Solid(points, body)
                 for n, piece in enumerate(pieces):
-                    self.assertLessEqual(solid.depth(spots(points, piece)), DEEP, f"{asset['id']} piece {n}, {name}")
+                    self.assertLessEqual(solid.depth(spots(points, piece)), limits[n], f"{asset['id']} piece {n}, {name}")
+
+    def test_long_hair_lies_on_the_back(self):
+        for asset in (a for a in PEOPLE if a["id"] in LONG_HAIR):
+            model, pieces = hair_of(asset)
+            body = body_of(model, pieces)
+            under = [f for piece in pieces for f in under_side(model, piece)]
+            self.assertTrue(under, f"{asset['id']}: no hair lies on its back")
+            for name, points in poses(model):
+                self.assertLessEqual(standing_off(points, under, body), GAP, f"{asset['id']} {name}")
 
 
 if __name__ == "__main__":

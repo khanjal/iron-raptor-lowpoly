@@ -13,6 +13,7 @@ from pathlib import Path
 import bpy
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
+from mathutils.interpolate import poly_3d_calc
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import common
@@ -277,9 +278,10 @@ def cap(f, head):
 # Hair that hangs past the head passes from it to the chest over a hand and a half of its length, through the neck, so that it bends and never tears.
 # The head is up to 51 degrees back from the chest in a crouch: the sheet down the back takes that over several rings, and the locks, which lie on the
 # collar bones, take the chest's side of it higher up, so that a head turned and nodded does not carry them into the shoulders
-MANE_STOPS = [(1.40, "spine_03"), (1.565, "neck_01"), (1.73, HEAD)]
+MANE_STOPS = [(1.46, "spine_03"), (1.565, "neck_01"), (1.73, HEAD)]
 LOCK_STOPS = [(1.46, "spine_03"), (1.56, "neck_01"), (1.70, HEAD)]
 RING_GAP = .058                  # the furthest apart two rings of the sheet may be where it bends
+LIE, LIE_EDGE, EDGE = .0055, .003, .007          # m as built: how far off the back the sheet lies, its rolled edge does, and how thick that edge is
 
 
 def hanging(stops):
@@ -290,20 +292,61 @@ def hanging(stops):
 hair_weights, lock_weights = hanging(MANE_STOPS), hanging(LOCK_STOPS)
 
 
-def mane(f, rows):
-    """A sheet of hair down the back: rows of (height, half width, middle y, half thickness), its edges wrapping forward (hardly at the nape, where
-    they would go into the neck)."""
+class Back:
+    """The back of the suit, for hair that lies on it: where its surface is behind a place, and how that place of it moves."""
+
+    def __init__(self, f, first):
+        self.s = f.s
+        self.tris = [(face[0], face[k], face[k + 1]) for face in f.s.faces[first:] for k in range(1, len(face) - 1)]
+        self.tree = BVHTree.FromPolygons(f.s.verts, self.tris)
+
+    def hit(self, x, z):
+        """(y, the triangle) where a ray from behind first meets the suit."""
+        found, _normal, number, _far = self.tree.ray_cast(Vector((x, .6, z)), Vector((0, -1, 0)))
+        return found.y, self.tris[number]
+
+    def y(self, x, z):
+        return self.hit(x, z)[0]
+
+    def weights(self, p, _i=0):
+        """Those of the suit under the place, mixed from its corners: hair weighted so keeps its distance from the back however the back bends."""
+        y, tri = self.hit(p.x, p.z)
+        shares = poly_3d_calc([self.s.verts[i] for i in tri], Vector((p.x, y, p.z)))
+        out = {}
+        for i, share in zip(tri, shares):
+            for bone, part in self.s.weights[i].items():
+                out[bone] = out.get(bone, 0.0) + share * part
+        return {bone: part for bone, part in out.items() if part > 1e-4}
+
+
+def mane(f, rows, back, lie):
+    """A sheet of hair down the back. rows, from the crown to the shoulder blades: (height, half width, middle y, half thickness), its edges wrapping
+    forward (hardly at the nape, where they would go into the neck). lie, from there down: (height, half width, thickness), laid on the back LIE off
+    it, its edges rolled in against it so that no light shows from the side."""
+    def laid(z, w, thick):
+        """One ring of what lies on the back: the two edges, and three places against the back with three over them."""
+        def put(share, off):
+            x = share * w
+            return Vector((x, back.y(x, z) + off, z))
+
+        edge = min(thick, EDGE)
+        return [put(1, LIE_EDGE + edge), put(.66, LIE + thick), put(0, LIE + thick), put(-.66, LIE + thick), put(-1, LIE_EDGE + edge), put(-1, LIE_EDGE),
+                put(-.66, LIE), put(0, LIE), put(.66, LIE), put(1, LIE_EDGE)]
+
+    z, w, thick = lie[0]
+    rows = [*rows, (z, w, back.y(0, z) + LIE + thick / 2, thick / 2)]
     fine = [rows[0]]
     for above, below in zip(rows, rows[1:]):
         parts = max(1, math.ceil((above[0] - below[0]) / RING_GAP - 1e-6)) if above[0] > MANE_STOPS[0][0] + .02 else 1
         fine += [tuple(a + (b - a) * k / parts for a, b in zip(above, below)) for k in range(1, parts + 1)]
     rings = []
-    for z, w, y, t in fine:
+    for z, w, y, t in fine[:-1]:
         outer = .022 if z < 1.72 else .010
         wrap = .006 if MANE_STOPS[0][0] < z < 1.60 else outer
-        angles = (math.radians(45 * k + 22.5) for k in range(8))
+        angles = (math.radians(a) for a in (22.5, 67.5, 90, 112.5, 157.5, 202.5, 247.5, 270, 292.5, 337.5))
         rings.append([Vector((w * math.cos(a), y + t * math.sin(a) - wrap * math.cos(a) ** 2, z)) for a in angles])
-    f.s.loft(rings, HAIR, hair_weights)
+    rings += [laid(*row) for row in lie]
+    f.s.loft(rings, HAIR, lambda p, i: back.weights(p) if p.z < MANE_STOPS[0][0] + .005 else hair_weights(p, i))
 
 
 def lock(f, sgn, path):
@@ -318,12 +361,12 @@ def lock(f, sgn, path):
     f.s.loft(rings, HAIR, lock_weights)
 
 
-def long_hair(f, head):
+def long_hair(f, head, back):
     """Very long and straight from a centre parting, behind the shoulders to the middle of the back."""
     c = head["chin"]
     cap(f, head)
-    mane(f, [(c + .170, .072, .056, .044), (c + .100, .090, .068, .052), (c - .030, .100, .098, .034), (1.46, .122, .158, .022),
-             (1.34, .134, .170, .020), (1.23, .120, .130, .016), (1.15, .088, .110, .008)])
+    mane(f, [(c + .170, .072, .056, .044), (c + .100, .090, .068, .052), (c - .030, .100, .102, .034)], back,
+         [(1.46, .122, .030), (1.43, .126, .030), (1.40, .128, .030), (1.34, .134, .028), (1.28, .128, .026), (1.22, .116, .022), (1.15, .074, .006)])
     for sgn in (1, -1):
         lock(f, sgn, [(.078, -.020, c + .180, .020, .009), (.093, .022, c + .110, .026, .013), (.100, .030, c + .050, .030, .014),
                       (.108, .022, c + .010, .030, .015), (.116, .004, c - .025, .028, .015), (.126, -.028, 1.538, .024, .014), (.130, -.064, 1.510, .019, .013),
@@ -336,9 +379,11 @@ def draw():
     f = Nordic()
     f.hidden = set()
     head = face(f)
+    first = len(f.s.faces)
     suit(f)
+    back = Back(f, first)
     neck(f)
-    long_hair(f, head)
+    long_hair(f, head, back)
     return f
 
 

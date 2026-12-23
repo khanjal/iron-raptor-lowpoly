@@ -101935,11 +101935,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2684,
+   "triangles": 2756,
    "size": [
     0.911,
     2.108,
-    0.383
+    0.353
    ],
    "glb": "models/GP_Nordic_01.glb",
    "thumb": "thumbs/GP_Nordic_01.png",
