@@ -371,7 +371,7 @@ def tail(body, look):
     for k in range(1, 1 + look.tail_blades):
         y, z, _rx, rz = rows[k]
         top = Vector((0, y, z)) + ups[k] * rz * .80
-        scale_blade(body, top.y, top.z + .006, rz * .50, "pelvis", coat.horn)
+        scale_blade(body, top.y, top.z + .006, rz * look.tail_blade, "pelvis", coat.horn)
 
 
 ARM = [(.15, .104, .104), (.215, .124, .120), (.31, .088, .092), (.452, .058, .058), (.51, .070, .072), (.60, .063, .062), (.69, .046, .040),
@@ -465,6 +465,7 @@ class Look:
     ridge: tuple = ((.165, 1.540, .052), (.182, 1.450, .064), (.172, 1.300, .054), (.128, 1.160, .040))
     tail: tuple = tuple(TAIL)                    # () for none
     tail_blades: int = 4
+    tail_blade: float = .50                      # a tail scale's size as a share of the ring's thickness
     foot: object = None                          # fn(body, side, sgn, coat) for another foot than the clawed one
     head_marks: tuple = ()                       # fn(body, look, first face of the skull): colour cut into the head
     extras: tuple = ()                           # fn(body, look): parts over the body
