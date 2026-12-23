@@ -105,7 +105,7 @@ def boots(piece, form, colour, sole, top=.385):
 
 
 LAID = {0: 0.0, 1: .277, 2: .555, 6: .555, 7: .277, 8: 0.0}      # the columns of a cape that lie on the chest and back, and how far out: on the corners of a torso ring
-LIE = .008                                                 # how far off the cloth under it
+LIE = .008                                                 # how far off the cloth under it a hem lies
 
 
 def laid(tree, rows, k, z, off):
@@ -121,15 +121,15 @@ def laid(tree, rows, k, z, off):
 def ring_cape(piece, tables, colour, lining, under):
     """A cape over the shoulders from three half rings, each nine points from the front middle to the back middle: neck, slope and hem. Over the arms it
     hangs free; before and behind it lies on the garment under it (under: its surface, its torso rows, how much the cape follows the arms) and bends with
-    it, and its hem is turned in to that garment."""
+    it, and its hem is turned in to that garment, which shows the lining as a narrow edge."""
     s = piece.skin
     tree, rows, follow = under
     free = shoulder_weights(follow)
     neck, slope, hem = ([Vector(p) for p in half] for half in tables)
-    middle = [a.lerp(b, .54) for a, b in zip(slope, hem)]
+    middle = [a.lerp(b, .46) for a, b in zip(slope, hem)]
     tuck = [p - Vector((p.x * .07, grey_forms.zone(p.y - hem[4].y, (.03, .022), (-.03, 0.0), -.014), .040)) for p in slope]
     for k in LAID:
-        slope[k], middle[k], hem[k], tuck[k] = (laid(tree, rows, k, ring[k].z, off) for ring, off in ((slope, .010), (middle, LIE), (hem, LIE), (hem, -.004)))
+        slope[k], middle[k], hem[k], tuck[k] = (laid(tree, rows, k, ring[k].z - down, off) for ring, down, off in ((slope, 0, .013), (middle, 0, .012), (hem, 0, LIE), (hem, .012, -.003)))
     rings = [grey_forms.both(half) for half in (neck, slope, middle, hem, tuck)]
 
     def weigh(ring, k):
@@ -280,7 +280,7 @@ def leader_mantle(form, _body, c):
     columns = [(Vector(a), Vector(b)) for a, b in zip(low, top)]
     columns = [(Vector((-a.x, a.y, a.z)), Vector((-b.x, b.y, b.z))) for a, b in columns[:-1]] + columns[::-1]
     s.part()
-    rows = []
+    rows, first = [], len(s.faces)
     for a, b in columns:
         belly = a.lerp(b, .5) + Vector((a.x, a.y - neck_y, 0)) * .10
         inward = Vector((-a.x, neck_y - a.y, 0)).normalized() * .015
@@ -288,9 +288,11 @@ def leader_mantle(form, _body, c):
                      for p, t in ((a, 0), (belly, .15), (b, .4), (belly + inward, .15), (a + inward, 0))])
     for a, b in zip(rows, rows[1:]):
         for k in range(5):
-            s.face((a[k], a[(k + 1) % 5], b[(k + 1) % 5], b[k]), c["panel"] if k < 2 else c["trim"])
+            corners = [a[k], a[(k + 1) % 5], b[(k + 1) % 5], b[k]]
+            s.face(corners if k < 2 else [*corners[1:], corners[0]], c["panel"] if k < 2 else c["trim"])           # (inside and outside are cut along the same diagonal)
     s.face(rows[0], c["trim"])
     s.face(rows[-1][::-1], c["trim"])
+    s.split_mirrored(first)
     return piece
 
 
@@ -320,7 +322,7 @@ def elder_robe(form, _body, c):
         s.loft(rings, lambda band, _k: grey_forms.zone(band, (3, "shadow"), (2, c["trim"]), c["robe"]), grey_forms.arm_weights(side))
     ring_cape(piece, [
         [(0, -.070, 1.470), (.030, -.066, 1.474), (.060, -.046, 1.482), (.078, -.010, 1.492), (.082, .034, 1.498), (.076, .076, 1.502), (.056, .114, 1.504), (.030, .136, 1.504), (0, .142, 1.504)],
-        [(0, -.104, 1.410), (.058, -.098, 1.420), (.110, -.076, 1.450), (.160, -.042, 1.508), (.184, .064, 1.526), (.162, .148, 1.516), (.112, .182, 1.484), (.058, .196, 1.470), (0, .200, 1.464)],
+        [(0, -.104, 1.410), (.058, -.098, 1.420), (.110, -.076, 1.450), (.160, -.042, 1.508), (.184, .064, 1.526), (.162, .148, 1.516), (.112, .182, 1.440), (.058, .196, 1.420), (0, .200, 1.420)],
         [(0, -.138, 1.270), (.070, -.124, 1.320), (.142, -.104, 1.385), (.244, -.072, 1.486), (.304, .066, 1.538), (.246, .184, 1.496), (.144, .206, 1.385), (.072, .208, 1.310), (0, .200, 1.240)]],
         c["shawl"], c["fold"], (BVHTree.FromPolygons(s.verts, s.faces[:robe]), top, 1.0))
     # the cowl: a soft roll of cloth round the neck, lower in front

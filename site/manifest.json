@@ -102948,7 +102948,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2418,
+   "triangles": 2442,
    "size": [
     0.43,
     1.15,
@@ -103318,7 +103318,7 @@
    "size": [
     0.571,
     1.34,
-    0.34
+    0.327
    ],
    "glb": "models/GP_Grey_04.glb",
    "thumb": "thumbs/GP_Grey_04.png",
