@@ -1,0 +1,86 @@
+{
+ "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
+ "id": "ML_ControlDesk_01",
+ "space": "blender",
+ "parts": {
+  "Lever1": {
+   "kind": "hinge",
+   "axis": "x",
+   "pivot": [
+    -0.19,
+    -0.1862,
+    0.9576
+   ],
+   "limit": 40,
+   "rest": 0.0
+  },
+  "Lever2": {
+   "kind": "hinge",
+   "axis": "x",
+   "pivot": [
+    0.0,
+    -0.1862,
+    0.9576
+   ],
+   "limit": 40,
+   "rest": 0.0
+  },
+  "Lever3": {
+   "kind": "hinge",
+   "axis": "x",
+   "pivot": [
+    0.19,
+    -0.1862,
+    0.9576
+   ],
+   "limit": 40,
+   "rest": 0.0
+  }
+ },
+ "slots": {},
+ "emitters": {
+  "Light_Lamps": {
+   "kind": "light",
+   "position": [
+    -0.296,
+    0.19,
+    1.252
+   ],
+   "colour": "warm",
+   "range": 1.08,
+   "intensity": 0.25,
+   "flicker": false,
+   "when": "on",
+   "shape": "point"
+  },
+  "Sound_Hum": {
+   "kind": "sound",
+   "position": [
+    0.0,
+    0.0,
+    0.9
+   ],
+   "event": "generator_hum",
+   "loop": true,
+   "loudness": 0.3,
+   "when": "on"
+  },
+  "Switch_Power": {
+   "kind": "switch",
+   "position": [
+    0.65,
+    -0.2,
+    0.98
+   ],
+   "controls": [
+    "Lamps",
+    "Hum"
+   ],
+   "action": "toggle",
+   "by": [
+    "human",
+    "alien"
+   ]
+  }
+ }
+}

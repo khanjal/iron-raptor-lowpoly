@@ -788,3 +788,10 @@ GB_Bathhouse_01 and GB_Pavilion_01 (same brief), `art/scripts/camp_bathhouse.py`
 - `RS_HostStand_01`'s top slopes down to the host now, with the lamp on the guest's edge.
 - A cow bell stands on its clapper: the ball hangs 17 mm below the rim on purpose, as on a real one that hangs from a strap.
 - The site goes to 1,789 models.
+
+## Mad scientist's laboratory (2026-12-22)
+
+- 55 models, `ML_` ids, type `sci-fi/laboratory/<kind>`, built by `art/scripts/lab_*.py` on `scifi_kit.py` (brief `docs/assets/briefs/mad-lab.md`): electrics, glassware, specimens, eight big machines and a control room. `tests/test_scifi_devices.py` holds their sizes, triangle ceilings, soundness, moving parts, shut doors, lids and drawer fronts, lamps and their colors, paint sections and the periscope's two grips. The site goes to 1,860 models.
+- A preset is named after the color of the model's largest painted section, then the next ones where two would be alike. A light beside a violet face is named `violet`, a new light color in the viewer and in `emitters.py`.
+- The three large wall boards (triple knife switch, fuse board, gauge panel) are held to 2,500 triangles, not the 1,200 of table things. Soil, a switched-off screen and the whites of eyes stay as built in every preset.
+- Weak: a section often holds two swatches (a stand and its hardware), which a preset paints alike; the wall knife switch's handle and the lever's knob are too thick or short to pass as hand grips and are not tested as such. In a thumbnail the spilled flasks, the jar of eyes (irises hardly show), the hand under its dome and the periscope (a thin tube) are hard to make out. Not checked: nothing was tried in a game engine or in a person's hands; in the site's viewer only five models were opened, the others as thumbnails.

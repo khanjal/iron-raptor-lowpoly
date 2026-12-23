@@ -1,0 +1,64 @@
+{
+ "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
+ "id": "ML_VanDeGraaff_01",
+ "space": "blender",
+ "parts": {
+  "Crank": {
+   "kind": "spin",
+   "axis": "y",
+   "pivot": [
+    -0.19,
+    -0.133,
+    0.076
+   ],
+   "limit": 360,
+   "rest": 0.0
+  }
+ },
+ "slots": {},
+ "emitters": {
+  "Light_Spark": {
+   "kind": "light",
+   "position": [
+    0.1,
+    0.0,
+    0.56
+   ],
+   "colour": "cool",
+   "range": 2.0,
+   "intensity": 0.8,
+   "flicker": true,
+   "when": "on",
+   "shape": "point"
+  },
+  "Sound_Zap": {
+   "kind": "sound",
+   "position": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "event": "zap",
+   "loop": true,
+   "loudness": 0.4,
+   "when": "on"
+  },
+  "Switch_Power": {
+   "kind": "switch",
+   "position": [
+    -0.19,
+    -0.16,
+    0.08
+   ],
+   "controls": [
+    "Spark",
+    "Zap"
+   ],
+   "action": "toggle",
+   "by": [
+    "human",
+    "alien"
+   ]
+  }
+ }
+}

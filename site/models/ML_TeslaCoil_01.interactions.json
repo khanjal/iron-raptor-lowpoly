@@ -1,0 +1,52 @@
+{
+ "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
+ "id": "ML_TeslaCoil_01",
+ "space": "blender",
+ "parts": {},
+ "slots": {},
+ "emitters": {
+  "Light_Spark": {
+   "kind": "light",
+   "position": [
+    0.0,
+    0.385,
+    1.985
+   ],
+   "colour": "violet",
+   "range": 5.0,
+   "intensity": 1.4,
+   "flicker": true,
+   "when": "on",
+   "shape": "point"
+  },
+  "Sound_Zap": {
+   "kind": "sound",
+   "position": [
+    0.0,
+    0.0,
+    1.6
+   ],
+   "event": "zap",
+   "loop": true,
+   "loudness": 0.6,
+   "when": "on"
+  },
+  "Switch_Power": {
+   "kind": "switch",
+   "position": [
+    0.19,
+    -0.46,
+    0.66
+   ],
+   "controls": [
+    "Spark",
+    "Zap"
+   ],
+   "action": "toggle",
+   "by": [
+    "human",
+    "alien"
+   ]
+  }
+ }
+}

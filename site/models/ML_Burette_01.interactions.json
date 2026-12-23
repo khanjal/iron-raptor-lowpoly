@@ -1,0 +1,33 @@
+{
+ "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
+ "id": "ML_Burette_01",
+ "space": "blender",
+ "parts": {
+  "Tap": {
+   "kind": "spin",
+   "axis": "y",
+   "pivot": [
+    0.0,
+    -0.035,
+    0.245
+   ],
+   "limit": 90,
+   "rest": 0.0
+  }
+ },
+ "slots": {},
+ "emitters": {
+  "Sound_Drip": {
+   "kind": "sound",
+   "position": [
+    0.0,
+    0.0,
+    0.05
+   ],
+   "event": "tap_water",
+   "loop": true,
+   "loudness": 0.08,
+   "when": "on"
+  }
+ }
+}

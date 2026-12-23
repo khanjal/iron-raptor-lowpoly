@@ -22,7 +22,7 @@ const NEUTRAL = { light: '#c4c8cb', dark: '#454d55' }; // one that suits the sta
 // The swatch a UV points at: column u, row v from the top, as tools/paints.py counts them.
 const swatchAt = (u, v) => Math.floor(u * GRID) + GRID * Math.floor(v * GRID);
 // emitter colour names (art/scripts/emitters.py) -> light colours
-const LIGHT_COLOURS = { warm: 0xffc97a, cool: 0xcfe4ff, flame: 0xff9a3c, red: 0xff3b30, green: 0x4cff7a, blue: 0x3b7cff, amber: 0xff9416, pink: 0xff6fb5 };
+const LIGHT_COLOURS = { warm: 0xffc97a, cool: 0xcfe4ff, flame: 0xff9a3c, red: 0xff3b30, green: 0x4cff7a, blue: 0x3b7cff, amber: 0xff9416, pink: 0xff6fb5, violet: 0xb98cff };
 
 // The nodes of a model's option groups (manifest `options`: separate meshes shown one at a time, the buck's antler sets): group -> (choice -> node).
 // Each group starts on its default choice, the others hidden; the stress page shows models this way too.

@@ -1,0 +1,75 @@
+{
+ "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
+ "id": "ML_ReelComputer_01",
+ "space": "blender",
+ "parts": {
+  "Reel1": {
+   "kind": "spin",
+   "axis": "y",
+   "pivot": [
+    -0.18,
+    -0.26,
+    1.56
+   ],
+   "limit": 360,
+   "rest": 0.0
+  },
+  "Reel2": {
+   "kind": "spin",
+   "axis": "y",
+   "pivot": [
+    0.18,
+    -0.26,
+    1.56
+   ],
+   "limit": 360,
+   "rest": 0.0
+  }
+ },
+ "slots": {},
+ "emitters": {
+  "Light_Lamps": {
+   "kind": "light",
+   "position": [
+    0.0,
+    -0.24,
+    1.115
+   ],
+   "colour": "warm",
+   "range": 1.111,
+   "intensity": 0.25,
+   "flicker": true,
+   "when": "on",
+   "shape": "point"
+  },
+  "Sound_Hum": {
+   "kind": "sound",
+   "position": [
+    0.0,
+    -0.25,
+    1.45
+   ],
+   "event": "generator_hum",
+   "loop": true,
+   "loudness": 0.3,
+   "when": "on"
+  },
+  "Switch_Power": {
+   "kind": "switch",
+   "position": [
+    -0.3,
+    -0.33,
+    0.92
+   ],
+   "controls": [
+    "Lamps",
+    "Hum"
+   ],
+   "action": "toggle",
+   "by": [
+    "human",
+    "alien"
+   ]
+  }
+ }
+}
