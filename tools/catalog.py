@@ -13,6 +13,8 @@ OFFICE_PY = "office.py"
 INSECT_BROWN_TAGS = "wild garden insect bug brown tiny"
 CUBICLE_PANEL_TYPE = "furniture/cubicle/panel"
 FRIDGE_TYPE = "appliances/kitchen/fridge"
+REPTILIAN_TYPE = "people/alien/reptilian"
+HORNS_AND_CLAWS = "Horns and claws"              # a color box of the Reptilians
 CAT_PALE = "Patches and socks"        # the tabby's pale part (art/data/part_names.json names it the same)
 SOFA_TYPE = "furniture/seating/sofa"
 DEER_SUMMER = "Summer red-brown"
@@ -234,7 +236,9 @@ BUILD = {
                    "people": {"farmer": "GP_Farmer_01", "sheriff": "GP_Sheriff_01", "farmer_kid": "GP_FarmerKid_01", "waitress": "GP_Waitress_01", "grey": "GP_Grey_01",
                            "farmer_spouse": "GP_FarmerSpouse_01", "grandparent": "GP_Grandparent_01", "worker": "GP_Worker_01", "deputy": "GP_Deputy_01",
                            "fbi_agent": "GP_FbiAgent_01", "fbi_agent_f": "GP_FbiAgentF_01", "mib": "GP_Mib_01",
-                           "nordic": "GP_Nordic_01", "shadow": "GP_Shadow_01", "reptilian": "GP_Reptilian_01"}},
+                           "nordic": "GP_Nordic_01", "shadow": "GP_Shadow_01", "reptilian": "GP_Reptilian_01",
+                           "reptilian_heavy": "GP_Reptilian_02", "reptilian_slim": "GP_Reptilian_03", "reptilian_frilled": "GP_Reptilian_04",
+                           "reptilian_elder": "GP_Reptilian_05", "reptilian_scout": "GP_Reptilian_06", "reptilian_smooth": "GP_Reptilian_07"}},
     "animals": {"kind": "animals", "clips": ["Idle", "Walk"], "dog_clips": ["Trot", "Run"],
                     "animals": {"cow": "GN_Cow_faceted_01", "horse": "GN_Horse_faceted_01", "dog_collie": "GN_DogCollie_faceted_01",
                              "dog_collie_merle": "GN_DogCollieMerle_faceted_01", "dog_collie_brindle": "GN_DogCollieBrindle_faceted_01",
@@ -832,7 +836,7 @@ PAINTS.update(_people_paints())
 # the Reptilian's hide after real reptiles (docs/assets/briefs/reptilian.md): back and sides take one box, each preset shading the sides apart (`also`);
 # the teeth, the mouth line and the eye rims keep their colours
 PAINTS["GP_Reptilian_01"] = _coat_paints("Forest", {"Back and sides": ("roof_green", "mould"), "Bands": "dark_brown", "Belly": "wallpaper",
-                                                   "Belly lines": "tan_uniform", "Horns and claws": ("dead_wood", "horn_cream"), "Eyes": "paint_yellow"}, {
+                                                   "Belly lines": "tan_uniform", HORNS_AND_CLAWS: ("dead_wood", "horn_cream"), "Eyes": "paint_yellow"}, {
     "Desert sand": (("#A87F52", "#6E4A30", "#EBDDB9", "#C9AE7E", "#7E654A", "#C2641C"), {"mould": "#C6A270", "horn_cream": "#EFE6CC"}),
     "River gray-green": (("#47564F", "#27312C", "#C4C6A8", "#989C80", "#53564E", "#C8AE34"), {"mould": "#6C7D70", "horn_cream": "#C9C5AE"}),
     "Black with red bands": (("#1F1D20", "#B23A2C", "#8C6456", "#5E403A", "#2C2729", "#E69A24"), {"mould": "#36302F", "horn_cream": "#B9AC98"}),
@@ -1483,6 +1487,53 @@ _a("GO_Copier_01", "Copier", "appliances/office/copier", "office copier printer 
 _a("GO_Printer_Desktop_01", "Desktop printer", "appliances/office/printer", "office printer laser tray cover new")
 _a("GO_WaterCooler_01", "Water cooler", "appliances/office/water-cooler", "office water jug taps cabinet new")
 _a("GO_Shredder_01", "Paper shredder", "appliances/office/shredder", "office paper bin black new")
+# the other shapes of the Reptilian wear the same five paints, each part by the area of the hide it is (art/scripts/reptilian_shapes.py has the swatches).
+# The areas in order: back, flank, band, belly, belly line, horn, horn tip, claw, eye, then a frill's or crest's skin, its second shade, ribs and back
+_HIDE = ("back", "flank", "band", "belly", "line", "horn", "tip", "claw", "eye", "frill", "frill2", "rib", "under")
+_HIDES = {
+    "Forest": "#3F5F46 #6F7F4A #4A3322 #D9C9A8 #B79A6A #7A7064 #E8DDBE #E8DDBE #E0B83A #D9A441 #B0552F #2F3F2A #B79A6A",
+    "Desert sand": "#A87F52 #C6A270 #6E4A30 #EBDDB9 #C9AE7E #7E654A #EFE6CC #EFE6CC #C2641C #D9823A #9A4A30 #6E4A30 #C9AE7E",
+    "River gray-green": "#47564F #6C7D70 #27312C #C4C6A8 #989C80 #53564E #C9C5AE #C9C5AE #C8AE34 #B9A23E #4F7A6A #27312C #989C80",
+    "Black with red bands": "#1F1D20 #36302F #B23A2C #8C6456 #5E403A #2C2729 #B9AC98 #B9AC98 #E69A24 #C2402F #E07A2C #141214 #7A2A22",
+    "Pale cave": "#D5C3B8 #E5D5CA #B98F8A #F3E8DE #D8C0B4 #C3B0A0 #F4EDDF #F4EDDF #94302A #E8B8B0 #C98A8A #A87A76 #F0DAD2",
+}
+
+
+def _reptile(back, band, belly, own, eye):
+    """A PAINTS entry of one shape, from its swatches: the back and sides, the bands, then `belly` and `own` ({part: {area: swatch}}: what the shape names
+    for itself, as a frill or its horns) and the eyes. Every paint colors all the areas."""
+    parts = {"Back and sides": {"back": back[0], "flank": back[1]}, "Bands": {"band": band}, **belly, **own, "Eyes": {"eye": eye}}
+    presets = {}
+    for name, row in _HIDES.items():
+        hide = dict(zip(_HIDE, row.split()))
+        also = {swatch: hide[area] for areas in parts.values() for area, swatch in list(areas.items())[1:]}
+        presets[name] = ([hide[next(iter(areas))] for areas in parts.values()], also)
+    swatches = {part: tuple(areas.values()) if len(areas) > 1 else next(iter(areas.values())) for part, areas in parts.items()}
+    return _coat_paints(AS_BUILT, swatches, presets)
+
+
+def _belly(plates, lines=None):
+    """The belly and its lines as two parts, or as one where the shape needs the sixth part for something else."""
+    if lines:
+        return {"Belly": {"belly": plates[0]}, "Belly lines": {"line": lines}}
+    return {"Belly": {"belly": plates[0], "line": plates[1]}}
+
+
+PAINTS.update({
+    "GP_Reptilian_02": _reptile(("rust_dark", "fabric_brown"), "hair_black", _belly(("tan",), "teddy"),
+                                {"Plates and claws": {"horn": "wood_grey", "tip": "stucco", "claw": "horn_cream"}}, "food_orange"),
+    "GP_Reptilian_03": _reptile(("fabric_mustard", "straw"), "wood_dark", _belly(("enamel_cream", "dough")),
+                                {"Crest": {"frill": "barn_red"}, "Claws": {"claw": "hair_black"}}, "cloth_red"),
+    "GP_Reptilian_04": _reptile(("bark", "brown_coat"), "hair_black", _belly(("dough", "crust")),
+                                {"Frill": {"frill": "food_orange", "frill2": "cloth_red", "rib": "wood_dark", "under": "fabric_mustard"},
+                                 HORNS_AND_CLAWS: {"horn": "dead_wood", "tip": "horn_cream"}}, "paint_yellow"),
+    "GP_Reptilian_05": _reptile(("wood_grey", "fur_grey"), "grey_suit", _belly(("hair_grey",), "concrete"),
+                                {HORNS_AND_CLAWS: {"horn": "horn_cream", "tip": "wood_dark", "claw": "dead_wood"}}, "gold"),
+    "GP_Reptilian_06": _reptile(("plant_green", "corn_leaf"), "hair_black", _belly(("lamp_shade",), "corn_green"),
+                                {HORNS_AND_CLAWS: {"horn": "horn_cream", "tip": "rubber"}}, "food_orange"),
+    "GP_Reptilian_07": _reptile(("navy", "fabric_blue"), "book_blue", _belly(("siding_grey",), "fabric_grey"), {"Claws": {"claw": "rubber"}}, "gold"),
+})
+
 _a("GO_Wastebasket_01", "Wastebasket", "furniture/office/wastebasket", "office bin trash paper new")
 _a("GO_Workstation_01", "Monitor and keyboard", "decor/electronics/computer", "office computer monitor keyboard mouse screen new")
 _a("GO_Phone_01", "Desk phone", "decor/electronics/phone", "office telephone handset keypad new")
@@ -1500,8 +1551,14 @@ _a("GP_FbiAgent_01", "FBI agent, man", "people/law/fbi-agent", "urban government
 _a("GP_FbiAgentF_01", "FBI agent, woman", "people/law/fbi-agent", "urban government adult woman suit tie navy human", "fbi-agent")
 _a("GP_Mib_01", "Man in Black", "people/law/mib", "urban government adult man suit tie black sunglasses conspiracy human")
 _a("GP_Nordic_01", "Nordic alien", "people/alien/nordic", "sci-fi alien tall pale blond long-hair suit humanoid")
-_a("GP_Shadow_01", "Shadow entity", "people/alien/shadow", "sci-fi alien tall dark glow horror humanoid")
-_a("GP_Reptilian_01", "Reptilian alien", "people/alien/reptilian", "sci-fi alien green scaled tail horns lizard humanoid")
+_a("GP_Shadow_01", "Shadow entity", "people/alien/shadow", "sci-fi alien tall dark glow horror humanoid", "shadow-entity")
+_a("GP_Reptilian_01", "Reptilian alien", REPTILIAN_TYPE, "sci-fi alien green scaled tail horns lizard humanoid", "reptilian")
+_a("GP_Reptilian_02", "Reptilian alien, heavy", REPTILIAN_TYPE, "sci-fi alien scaled tail lizard humanoid heavy broad armor plates spikes", "reptilian")
+_a("GP_Reptilian_03", "Reptilian alien, slim", REPTILIAN_TYPE, "sci-fi alien scaled tail lizard humanoid slim long snout crest", "reptilian")
+_a("GP_Reptilian_04", "Reptilian alien, frilled", REPTILIAN_TYPE, "sci-fi alien scaled tail lizard humanoid frill horns", "reptilian")
+_a("GP_Reptilian_05", "Reptilian alien, elder", REPTILIAN_TYPE, "sci-fi alien scaled tail lizard humanoid elder old curled horns scars", "reptilian")
+_a("GP_Reptilian_06", "Reptilian alien, young scout", REPTILIAN_TYPE, "sci-fi alien scaled tail lizard humanoid young small child scout", "reptilian")
+_a("GP_Reptilian_07", "Reptilian alien, smooth", REPTILIAN_TYPE, "sci-fi alien scaled lizard humanoid smooth disguise hornless tailless", "reptilian")
 # appliances and storage that open
 _a("GI_Fridge_01", "Fridge, two-door", FRIDGE_TYPE, "classic kitchen white new cold two-door freezer-top", "fridge")
 _a("GI_Fridge_Modern_01", "Fridge, French door", FRIDGE_TYPE, "modern kitchen steel new cold french-door bottom-freezer drawer", "fridge")
@@ -1974,4 +2031,13 @@ import catalog_finds  # noqa: E402
 BUILD.update(catalog_finds.BUILD_FINDS)
 PAINTS.update(catalog_finds.PAINTS_FINDS)
 for _id, _r in catalog_finds.ASSETS_FINDS.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
+
+# ===== The Shadow entity's variations (tools/catalog_shadow.py) =========================================================
+import catalog_shadow  # noqa: E402
+
+BUILD["people"]["people"].update(catalog_shadow.PEOPLE_SHADOW)
+PAINTS.update(catalog_shadow.PAINTS_SHADOW)
+for _id, _r in catalog_shadow.ASSETS_SHADOW.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])

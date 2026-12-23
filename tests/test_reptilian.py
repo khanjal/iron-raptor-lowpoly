@@ -13,6 +13,7 @@ from peoplerig import PEOPLE, ROOT, Skinned, surfaces  # noqa: E402
 
 REPTILIANS = [a for a in PEOPLE if a["id"].startswith("GP_Reptilian_")]
 DEEP = .004                                      # metres one part may sink into another at most, as at a fold of skin
+PROUD = .025                                     # metres a scale of the spine stands out at the least
 RAYS = ((0.4371, 0.5313, 0.7253), (-0.6311, 0.2113, 0.5353), (0.1217, -0.8313, 0.3453))     # two of three agree: one can slip through an edge
 CLAWS = ("index", "middle", "ring", "pinky")
 
@@ -106,6 +107,12 @@ def sunk(model, pose, spots, faces):
     return max((depth(where(model, pose, spot), triangles, box) for spot in spots), default=0.0)
 
 
+def proud(model, pose, blade, hosts, skin):
+    """How far the furthest corner of a blade stands out of the skin, in metres."""
+    triangles = [[model.moved(pose, i) for i in f] for f in skin]
+    return max(0.0 if any(sunk(model, pose, [i], f) for f in hosts) else min(off(model.moved(pose, i), t) for t in triangles) for i in blade)
+
+
 def limbs(model):
     """[(what, points, the faces they may not pass into)]: the shins and knees and the forearms, each claw of a hand and its thumb."""
     out = []
@@ -166,12 +173,19 @@ class Reptilian(unittest.TestCase):
                     with self.subTest(aid, eye=side):
                         self.assertEqual(0, outside(model, pose, slit, iris), f"Look key {key}")
 
-    def test_the_neck_scales_stay_out_of_the_skin(self):
+    def test_the_spine_scales_show(self):
+        """Never buried, and standing far enough out of the skin to read as a scale and not a speck."""
         for aid, model in self.models:
             at = place(model)
-            blades = [p for p in plates(model, 6, ("neck_01", "spine_03", "spine_02", "spine_01"))
+            # a scale high on the neck moves with the head, one low on the back with the hips: all of them count
+            blades = [p for p in plates(model, 6, ("Head", "neck_01", "spine_03", "spine_02", "spine_01", "pelvis"))
                       if max(abs(model.points[i][0]) for i in p[0]) < .012]
-            hosts = [p[1] for p in parts(model) if len({at[i] for i in p[0]}) > 40 and any(model.lead[i] in ("neck_01", "spine_03") for i in p[0])]
+            hosts = [p[1] for p in parts(model) if len({at[i] for i in p[0]}) > 40 and any(model.lead[i] in ("Head", "neck_01", "spine_03") for i in p[0])]
+            skin = [f for p in parts(model) if len({at[i] for i in p[0]}) > 40 for f in p[1]]
+            rest = model.pose("Idle", 0)
+            for blade, _faces in blades:
+                with self.subTest(aid):
+                    self.assertGreaterEqual(proud(model, rest, blade, hosts, skin), PROUD)
             for clip in model.model.clips:
                 for key in range(0, model.model.keys(clip), 8 if model.model.keys(clip) > 100 else 2):
                     pose = model.pose(clip, key)

@@ -9,14 +9,15 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import glbrig  # noqa: E402
 from fastskin import Skinning  # noqa: E402
-from peoplerig import ROOT, SKIRTED, Skinned, surfaces  # noqa: E402
+from peoplerig import ROOT, SHADOWS_ROBED, SKIRTED, Skinned, surfaces  # noqa: E402
 
 LEG_BONES = ("thigh", "calf", "foot", "ball")
 CUBES = 10.0          # cubes to a metre: 10 cm ones
 # the long garments, by "id#mesh" (the outfit) and the swatch of their cloth
 LONG = {"GP_Waitress_01#0": "cloth_red", "GP_FarmerSpouse_01#0": "cream", "GP_FbiAgent_01#0": "navy",
         "GP_FbiAgentF_01#0": "navy", "GP_Mib_01#0": "black", "GP_Grandparent_01#0": "grey_suit", "GP_Worker_01#0": "hi_vis",
-        "GP_Grey_04#0": "fabric_red", "GP_Grey_06#0": "enamel_white"}
+        "GP_Grey_04#0": "fabric_red", "GP_Grey_06#0": "enamel_white",
+        **{f"{person}#0": "shadow" for person in SHADOWS_ROBED}}
 
 
 def garment(model, swatch):

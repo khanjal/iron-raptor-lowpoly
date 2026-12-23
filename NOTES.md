@@ -839,6 +839,16 @@ GP_Grey_02 to GP_Grey_06 (brief `docs/assets/briefs/grey.md`; `art/scripts/grey_
 
 `GP_Reptilian_01` has a new body (`art/scripts/reptilian_body.py`, brief `docs/assets/briefs/reptilian.md`), drawn from nothing; id, file name, height, skeleton and clip names are unchanged, the old builder is gone from `fresh_people.py`. It has six color boxes and five presets after real reptiles. **Looked at:** headless renders from four sides, the head large and poses of the walk, run, sit, crouch and carry clips; the four presets in the site's viewer. Every key of every clip was checked for hands, arms, head and legs inside other parts: nothing deeper than 4 mm (the tail's root is inside the hips on purpose). **Final review** found what a look at the rest pose and one key in four had missed, now held by `tests/test_reptilian.py`: the skin opened 7 mm on the lower back where the dark saddles cut one side of an edge (mended in `fresh_mesh.Skin`, which now splits both sides), a knee in a forearm and a claw in a thumb, the eye's slit running onto its rim and the first neck scale buried in a crouch. Other people's cut markings leave such points too (farmer, sheriff, waitress, Nordic); their files are unchanged and mend when rebuilt. **Not done:** the Blender MCP was not used (headless `bpy` only); not tried in a game engine; the tail has no joints and there is no jaw joint.
 
+## Six Reptilian shapes (2026-12-23)
+
+`GP_Reptilian_02` to `_07` (heavy, slim, frilled, elder, young scout, smooth): the first one's builder with a `Look` each (`art/scripts/reptilian_shapes.py`, brief `docs/assets/briefs/reptilian.md`), same skeleton, clip names, eye joints and hand slots; six color boxes, their own colors and the five presets; 2,130 to 2,600 triangles. Built and looked at headless (on GitHub runners, `bpy`).
+
+- Details cut into the head (nostrils, ear drums, the scar) grow with the head (`fresh_mesh.Skin.grow_head`, `marks`): on the young one's 1.45 head the nostrils were cut where the smaller head had been.
+- Cut points are mended on every edge they lie on, also when two cuts crossed one edge (`_mend`; the elder's chest scar had left one such point).
+- `_carriage` in `art/data/gaits.json`: the elder's `stoop` and `stride`, the heavy one's `girth` (arms further out in a crouch, with a crate and in a run).
+- The cut-edge repair in `fresh_mesh` changes the triangles of eight humans and two Greys (the leader and the elder) when they are next rebuilt: the same surface, without T-junctions. Their committed files are not rebuilt here.
+- **Left as they are:** the back of the skull presses into the upper back in a deep crouch (heavy and elder, up to 4 cm, a neck fold with nothing showing through); the heavy one's forearm goes 16 mm into its flank while carrying; the frill goes into the shoulders if an engine turns the head up past the clips' own keys (no clip does). **Not done:** not tried in a game engine; the Blender MCP was not used.
+
 ## Blender scripts on GitHub (2026-12-22)
 
 - `blender-job.yml` (started by hand) runs one committed script with `bpy` 5.2.3; `tools/gh_blender.py` starts it and fetches the files.
@@ -867,3 +877,13 @@ AD_GreySlate_01 (`art/scripts/grey_slate.py`, built with `alien_dev_grey.py`; br
 ## Farm clips, first two (2026-12-23)
 
 The cow has Graze and Run (`art/scripts/clips_farm.py`, one row per species, on the deer's grazing and the gallop engine; `clip_gallop.py` is the newer one from the dog work, with neutral defaults) and the hen has Idle, Walk and Peck (`art/scripts/clips_hen.py`, for any biped bird). Speeds are in `art/data/gaits.json`: cow Run 4.63 m/s, hen Walk 0.35 m/s. Meshes, bones and rest poses are unchanged; the cow's Idle and Walk are the same motion, now keyed in quaternions. `tests/test_farm_clips.py`. **Looked at:** film strips from the exported GLBs, side (and front-left for the cow). **Not done:** horse, goat, sheep and pig; the cow's Walk has no speed (its planted hooves do not move at one rate); jaws do not move; not tried in a game engine or the site's viewer.
+
+## Shadow variations (2026-12-22)
+
+- `GP_Shadow_02` to `_06` (`art/scripts/shadow_variations.py`, brief `docs/assets/briefs/shadow.md`): hat man, hooded, small flame, crouched and smoke horns, 1.32 to 2.20 m tall, 2,066 to 2,500 triangles, with the skeleton, clips, eye bones and hand slots of `GP_Shadow_01`, which is unchanged. Six paints each (Midnight, Ash, Ember, Dusk, Mire, Unlit).
+- **Learned:** a long coat in two halves gaped at the seat in a crouch; one closed skirt with two tails cut in its hem does not. Light cut into a body that bends opened cracks of up to 11 mm at the corners on the cut's edge; a tear is now a column of the mesh (`Dark.tear`, `shadow_shapes.torn`).
+- Smoke is stiff: every lick is held by one bone. Joints for the trails (Wick's scarf and flame, Plume's horns and tatters) would let them sway; not built.
+- **Not done:** not tried in a game engine or in VR; the clips are the shared ones, so Creep walks upright on its legs and does not crawl.
+- The first review found faults that only show in motion: the hood crumpled over the face when the head turned, the tears of light in the two robes opened to 150 mm in a sprint, Brim's head came through the collar, Creep's arms through a lick of the mane. `tests/test_shadow_fit.py` holds all four, in every clip. The final review looked at the faces one-sided, as engines draw them: background showed through the unlined upper coat and robe and under the hood in a crouch; all cloth has an inner wall now, and the hood a throat piece.
+- For Creep the test for background round the neck (`tests/test_people_neck.py`) looks only at the lower part of the neck: its head hangs in front of the shoulders, so there is open air above that.
+- The site goes to 1,844 models.

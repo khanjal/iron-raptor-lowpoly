@@ -109,11 +109,13 @@ def _entry_parts(aid, meta, inter):
 
 
 def people_gaits(glb):
-    """The gaits of a person, who shares its clips with all the others: each clip's speed at scale 1 times the person's size, and its length."""
+    """The gaits of a person, who shares its clips with all the others: each clip's speed at scale 1 times the person's size (and its own share of a
+    stride, `_carriage` in gaits.json), and its length."""
     raw = glb.read_bytes()
     length = struct.unpack_from("<I", raw, 12)[0]
     doc = json.loads(raw[20:20 + length])
     scale = next((node["scale"][0] for node in doc["nodes"] if node.get("name", "").endswith("_Rig") and "scale" in node), 1.0)
+    scale *= GAITS["_carriage"].get(glb.stem, {}).get("stride", 1.0)
     seconds = {}                                                      # first key to last: the keys do not start at nought
     for clip in doc.get("animations", []):
         times = [doc["accessors"][s["input"]] for s in clip["samplers"]]
