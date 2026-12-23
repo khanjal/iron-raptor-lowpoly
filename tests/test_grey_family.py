@@ -67,7 +67,8 @@ class GreyFamily(unittest.TestCase):
             with self.subTest(pid):
                 own = finger_points(self.models[pid])
                 self.assertEqual(len(own), len(first))
-                self.assertLess(max(math.dist(p, q) for p, q in zip(own, first)), .004)
+                for some, others in ((own, first), (first, own)):            # nearest, not by sorted place: a glove is a hair larger and sorts otherwise
+                    self.assertLess(max(min(math.dist(p, q) for q in others) for p in some), .004)
 
     def test_all_have_the_same_bones_and_clips(self):
         first = self.models[GREYS[0]].model

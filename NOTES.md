@@ -891,3 +891,8 @@ The cow has Graze and Run (`art/scripts/clips_farm.py`, one row per species, on 
 - The first review found faults that only show in motion: the hood crumpled over the face when the head turned, the tears of light in the two robes opened to 150 mm in a sprint, Brim's head came through the collar, Creep's arms through a lick of the mane. `tests/test_shadow_fit.py` holds all four, in every clip. The final review looked at the faces one-sided, as engines draw them: background showed through the unlined upper coat and robe and under the hood in a crouch; all cloth has an inner wall now, and the hood a throat piece.
 - For Creep the test for background round the neck (`tests/test_people_neck.py`) looks only at the lower part of the neck: its head hangs in front of the shoulders, so there is open air above that.
 - The site goes to 1,844 models.
+
+## The Greys' new hands (2026-12-23)
+
+`GP_Grey_01` to `_06` wear the light cage hand of the first-person pair (`fresh_people.grey_hand`) in place of the lofted fingers, which the Shadow still uses; the scout's gloves are the same hand a little larger. Bones, clips, hand slots, rest poses and heights are unchanged. `tests/test_grey_hands.py`. **Looked at:** each hand from the back, palm and thumb side at rest, and the wrist in Carry, CarryOne, Sit, Sprint and Crouch (Workbench renders). **Not done:** the hand still loses its shape in finger poses (no body clip bends a finger); in the carry clips the wrist bends by up to 91 degrees and shows a step on the outside; not tried in a game engine or a headset.
+
