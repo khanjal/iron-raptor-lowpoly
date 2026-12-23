@@ -72,9 +72,9 @@ One builder, `reptilian_body.reptilian`, with a `Look` each in `art/scripts/rept
 Rules that hold them (`tests/test_reptilian.py`, `tests/test_reptilian_shapes.py`):
 
 - **Plates lie on the skin:** each corner is cast onto the body and sunk 12 mm, and moves with the weights of the face under it, so that a plate never floats or lifts.
-- **The frill** is on the Head bone, its root inside the back of the jaw and the neck, so it follows every turn and nod; it stays out of the shoulders.
+- **The frill** is on the Head bone, its root inside the back of the jaw and the neck, so it follows every turn and nod; its edge crosses the upper arms by up to 5 mm in `Crouch` and `CrouchWalk`.
 - **Scars** are 6 to 8 mm grooves cut into the skin, not strips on it.
 - **The elder's stoop and short stride** are in `art/data/gaits.json` (`_carriage`), applied to the same clips; the site's gait speeds take the stride into account.
 - **The young one** walks with its own legs: clips are the same, the speeds scale with its size.
 
-Each has the same six color boxes, its own colors as built (named first in the list of presets) and the five presets of the first one.
+Each has six color boxes (back and sides, bands, belly and eyes on all; the other two go with its parts: belly lines, horns or plates, a crest or a frill, claws), its own colors as built (named first in the list of presets) and the five presets of the first one.
