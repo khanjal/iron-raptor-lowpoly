@@ -1,0 +1,63 @@
+{
+ "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
+ "id": "SP_Telescope_Hubble_01",
+ "space": "blender",
+ "parts": {
+  "Door": {
+   "kind": "hinge",
+   "axis": "x",
+   "pivot": [
+    0.0,
+    -6.9,
+    1.58
+   ],
+   "limit": 105.0,
+   "rest": 0.0
+  },
+  "Panel_L": {
+   "kind": "hinge",
+   "axis": "x",
+   "pivot": [
+    1.5,
+    -0.6,
+    0.0
+   ],
+   "limit": 90.0,
+   "rest": 0.0
+  },
+  "Panel_R": {
+   "kind": "hinge",
+   "axis": "x",
+   "pivot": [
+    -1.5,
+    -0.6,
+    0.0
+   ],
+   "limit": 90.0,
+   "rest": 0.0
+  },
+  "Dish_1": {
+   "kind": "hinge",
+   "axis": "x",
+   "pivot": [
+    0.0,
+    0.6,
+    1.85
+   ],
+   "limit": 90.0,
+   "rest": 0.0
+  },
+  "Dish_2": {
+   "kind": "hinge",
+   "axis": "x",
+   "pivot": [
+    0.0,
+    0.6,
+    -1.85
+   ],
+   "limit": -90.0,
+   "rest": 0.0
+  }
+ },
+ "slots": {}
+}

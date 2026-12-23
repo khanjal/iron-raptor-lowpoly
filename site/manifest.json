@@ -41344,6 +41344,294 @@
    ]
   },
   {
+   "id": "CP_CanoeStored_01",
+   "name": "Canoe turned over on logs",
+   "type": "camping/boats/canoe",
+   "tags": [
+    "aluminum-gray",
+    "aluminum-grey",
+    "blue",
+    "boat",
+    "boating",
+    "camp",
+    "camping",
+    "campsite",
+    "green",
+    "lake",
+    "logs",
+    "outdoor",
+    "red",
+    "shore",
+    "stored",
+    "upside-down",
+    "weathered",
+    "wood"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1360,
+   "size": [
+    4.904,
+    0.594,
+    1.3
+   ],
+   "glb": "models/CP_CanoeStored_01.glb",
+   "thumb": "thumbs/CP_CanoeStored_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "CP_Canoe_01"
+   ],
+   "paintable": [
+    {
+     "part": "Outside",
+     "swatch": 91,
+     "hex": "#3F5F46"
+    },
+    {
+     "part": "Inside",
+     "swatch": 21,
+     "hex": "#B79A6A"
+    },
+    {
+     "part": "Gunwales",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    },
+    {
+     "part": "Woodwork",
+     "swatch": 80,
+     "hex": "#A9784A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#C0392B",
+     "swap": {
+      "91": "#C0392B",
+      "21": "#B79A6A",
+      "1": "#6B4A2E",
+      "80": "#A9784A"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "91": "#2F5F8F",
+      "21": "#B79A6A",
+      "1": "#6B4A2E",
+      "80": "#A9784A"
+     }
+    },
+    {
+     "name": "Aluminum gray",
+     "hex": "#A9B4BC",
+     "swap": {
+      "91": "#A9B4BC",
+      "21": "#B8BBBE",
+      "1": "#4A525A",
+      "80": "#A9784A"
+     }
+    },
+    {
+     "name": "Wood",
+     "hex": "#A9784A",
+     "swap": {
+      "91": "#A9784A",
+      "21": "#C9A06A",
+      "1": "#6B4A2E",
+      "80": "#C49A5E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "CP_Canoe_01",
+   "name": "Canoe",
+   "type": "camping/boats/canoe",
+   "tags": [
+    "aluminum-gray",
+    "aluminum-grey",
+    "blue",
+    "boat",
+    "boating",
+    "camp",
+    "camping",
+    "campsite",
+    "green",
+    "lake",
+    "new",
+    "outdoor",
+    "paddle",
+    "red",
+    "seats",
+    "shore",
+    "sit",
+    "water",
+    "wood"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1156,
+   "size": [
+    4.904,
+    0.546,
+    0.9
+   ],
+   "glb": "models/CP_Canoe_01.glb",
+   "thumb": "thumbs/CP_Canoe_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "CP_CanoeStored_01"
+   ],
+   "interactions": "models/CP_Canoe_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Outside",
+     "swatch": 91,
+     "hex": "#3F5F46"
+    },
+    {
+     "part": "Inside",
+     "swatch": 21,
+     "hex": "#B79A6A"
+    },
+    {
+     "part": "Gunwales",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    },
+    {
+     "part": "Woodwork",
+     "swatch": 80,
+     "hex": "#A9784A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#C0392B",
+     "swap": {
+      "91": "#C0392B",
+      "21": "#B79A6A",
+      "1": "#6B4A2E",
+      "80": "#A9784A"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "91": "#2F5F8F",
+      "21": "#B79A6A",
+      "1": "#6B4A2E",
+      "80": "#A9784A"
+     }
+    },
+    {
+     "name": "Aluminum gray",
+     "hex": "#A9B4BC",
+     "swap": {
+      "91": "#A9B4BC",
+      "21": "#B8BBBE",
+      "1": "#4A525A",
+      "80": "#A9784A"
+     }
+    },
+    {
+     "name": "Wood",
+     "hex": "#A9784A",
+     "swap": {
+      "91": "#A9784A",
+      "21": "#C9A06A",
+      "1": "#6B4A2E",
+      "80": "#C49A5E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "CP_BoatRamp_01",
+   "name": "Boat ramp with dock",
+   "type": "camping/boats/ramp",
+   "tags": [
+    "boating",
+    "camp",
+    "camping",
+    "campsite",
+    "concrete",
+    "dock",
+    "jetty",
+    "lake",
+    "launch",
+    "new-wood",
+    "outdoor",
+    "pier",
+    "riprap",
+    "shore",
+    "slipway",
+    "weathered",
+    "weathered-wood"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 3362,
+   "size": [
+    7.382,
+    1.659,
+    12.0
+   ],
+   "glb": "models/CP_BoatRamp_01.glb",
+   "thumb": "thumbs/CP_BoatRamp_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Dock planks",
+     "swatch": 80,
+     "hex": "#A9784A",
+     "with": [
+      38
+     ]
+    },
+    {
+     "part": "Dock frame",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "New wood",
+     "hex": "#A9784A",
+     "swap": {}
+    },
+    {
+     "name": "Weathered wood",
+     "hex": "#8B8578",
+     "swap": {
+      "80": "#8B8578",
+      "38": "#8B8578",
+      "1": "#7A7064"
+     }
+    }
+   ]
+  },
+  {
    "id": "CP_GasCanister_01",
    "name": "Gas canister, squat",
    "type": "camping/cooking/canister",
@@ -173616,6 +173904,341 @@
    ]
   },
   {
+   "id": "SF_TrophyStandClean_01",
+   "name": "Clean tall trophy stand",
+   "type": "sci-fi/trophy-case/tall",
+   "tags": [
+    "alien",
+    "big",
+    "clean",
+    "display",
+    "interior",
+    "lit",
+    "new",
+    "sci-fi",
+    "ship",
+    "stand",
+    "tall",
+    "trophy"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1076,
+   "size": [
+    0.966,
+    1.63,
+    0.963
+   ],
+   "glb": "models/SF_TrophyStandClean_01.glb",
+   "thumb": "thumbs/SF_TrophyStandClean_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "SF_TrophyStandRoyal_01",
+    "SF_TrophyStandGrown_01",
+    "SF_TrophyStandSalvage_01"
+   ],
+   "interactions": "models/SF_TrophyStandClean_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 43,
+     "hex": "#A9B5A4"
+    }
+   ]
+  },
+  {
+   "id": "SF_TrophyStandGrown_01",
+   "name": "Grown tall trophy stand",
+   "type": "sci-fi/trophy-case/tall",
+   "tags": [
+    "alien",
+    "big",
+    "display",
+    "grown",
+    "interior",
+    "lit",
+    "new",
+    "sci-fi",
+    "ship",
+    "stand",
+    "tall",
+    "trophy"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1076,
+   "size": [
+    0.966,
+    1.63,
+    0.963
+   ],
+   "glb": "models/SF_TrophyStandGrown_01.glb",
+   "thumb": "thumbs/SF_TrophyStandGrown_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "SF_TrophyStandRoyal_01",
+    "SF_TrophyStandClean_01",
+    "SF_TrophyStandSalvage_01"
+   ],
+   "interactions": "models/SF_TrophyStandGrown_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Shell",
+     "swatch": 81,
+     "hex": "#6E4FA0"
+    },
+    {
+     "part": "Bone arms",
+     "swatch": 17,
+     "hex": "#E8DDBE"
+    }
+   ]
+  },
+  {
+   "id": "SF_TrophyStandRoyal_01",
+   "name": "Royal tall trophy stand",
+   "type": "sci-fi/trophy-case/tall",
+   "tags": [
+    "alien",
+    "big",
+    "display",
+    "interior",
+    "lit",
+    "new",
+    "royal",
+    "sci-fi",
+    "ship",
+    "stand",
+    "tall",
+    "trophy"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1076,
+   "size": [
+    0.966,
+    1.63,
+    0.963
+   ],
+   "glb": "models/SF_TrophyStandRoyal_01.glb",
+   "thumb": "thumbs/SF_TrophyStandRoyal_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "SF_TrophyStandClean_01",
+    "SF_TrophyStandGrown_01",
+    "SF_TrophyStandSalvage_01"
+   ],
+   "interactions": "models/SF_TrophyStandRoyal_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Shell",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    },
+    {
+     "part": "Trim",
+     "swatch": 83,
+     "hex": "#C9A94A"
+    }
+   ]
+  },
+  {
+   "id": "SF_TrophyStandSalvage_01",
+   "name": "Salvage tall trophy stand",
+   "type": "sci-fi/trophy-case/tall",
+   "tags": [
+    "alien",
+    "big",
+    "display",
+    "interior",
+    "lit",
+    "new",
+    "salvage",
+    "sci-fi",
+    "ship",
+    "stand",
+    "tall",
+    "trophy"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1076,
+   "size": [
+    0.966,
+    1.63,
+    0.963
+   ],
+   "glb": "models/SF_TrophyStandSalvage_01.glb",
+   "thumb": "thumbs/SF_TrophyStandSalvage_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "SF_TrophyStandRoyal_01",
+    "SF_TrophyStandClean_01",
+    "SF_TrophyStandGrown_01"
+   ],
+   "interactions": "models/SF_TrophyStandSalvage_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Frame",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Arms and claws",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ]
+  },
+  {
+   "id": "SF_TrophyClock_01",
+   "name": "Alarm clock trophy",
+   "type": "sci-fi/trophy/alarm-clock",
+   "tags": [
+    "alarm",
+    "alien",
+    "award",
+    "bells",
+    "bronze",
+    "clock",
+    "gold",
+    "interior",
+    "new",
+    "rank",
+    "sci-fi",
+    "ship",
+    "silver",
+    "time",
+    "trophy"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1168,
+   "size": [
+    0.191,
+    0.324,
+    0.14
+   ],
+   "glb": "models/SF_TrophyClock_01.glb",
+   "thumb": "thumbs/SF_TrophyClock_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Rank metal",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gold",
+     "hex": "#D4AF37",
+     "swap": {}
+    },
+    {
+     "name": "Bronze",
+     "hex": "#B06A3B",
+     "swap": {
+      "27": "#B06A3B"
+     }
+    },
+    {
+     "name": "Silver",
+     "hex": "#A9B4BC",
+     "swap": {
+      "27": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Alien",
+     "hex": "#E6FFFB",
+     "swap": {
+      "27": "#E6FFFB"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SF_TrophyBurger_01",
+   "name": "Burger trophy",
+   "type": "sci-fi/trophy/burger",
+   "tags": [
+    "alien",
+    "award",
+    "bronze",
+    "burger",
+    "diner",
+    "flag",
+    "food",
+    "gold",
+    "interior",
+    "new",
+    "rank",
+    "sci-fi",
+    "ship",
+    "silver",
+    "trophy"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1145,
+   "size": [
+    0.244,
+    0.318,
+    0.244
+   ],
+   "glb": "models/SF_TrophyBurger_01.glb",
+   "thumb": "thumbs/SF_TrophyBurger_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Rank metal",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gold",
+     "hex": "#D4AF37",
+     "swap": {}
+    },
+    {
+     "name": "Bronze",
+     "hex": "#B06A3B",
+     "swap": {
+      "27": "#B06A3B"
+     }
+    },
+    {
+     "name": "Silver",
+     "hex": "#A9B4BC",
+     "swap": {
+      "27": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Alien",
+     "hex": "#E6FFFB",
+     "swap": {
+      "27": "#E6FFFB"
+     }
+    }
+   ]
+  },
+  {
    "id": "SF_TrophyCow_01",
    "name": "Abducted cow trophy",
    "type": "sci-fi/trophy/cow",
@@ -173647,6 +174270,147 @@
    ],
    "glb": "models/SF_TrophyCow_01.glb",
    "thumb": "thumbs/SF_TrophyCow_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Rank metal",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gold",
+     "hex": "#D4AF37",
+     "swap": {}
+    },
+    {
+     "name": "Bronze",
+     "hex": "#B06A3B",
+     "swap": {
+      "27": "#B06A3B"
+     }
+    },
+    {
+     "name": "Silver",
+     "hex": "#A9B4BC",
+     "swap": {
+      "27": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Alien",
+     "hex": "#E6FFFB",
+     "swap": {
+      "27": "#E6FFFB"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SF_TrophyFlamingo_01",
+   "name": "Flamingo trophy",
+   "type": "sci-fi/trophy/flamingo",
+   "tags": [
+    "alien",
+    "award",
+    "bird",
+    "bronze",
+    "flamingo",
+    "gold",
+    "interior",
+    "lawn",
+    "new",
+    "pink",
+    "rank",
+    "sci-fi",
+    "ship",
+    "silver",
+    "trophy"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1188,
+   "size": [
+    0.232,
+    0.355,
+    0.14
+   ],
+   "glb": "models/SF_TrophyFlamingo_01.glb",
+   "thumb": "thumbs/SF_TrophyFlamingo_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Rank metal",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gold",
+     "hex": "#D4AF37",
+     "swap": {}
+    },
+    {
+     "name": "Bronze",
+     "hex": "#B06A3B",
+     "swap": {
+      "27": "#B06A3B"
+     }
+    },
+    {
+     "name": "Silver",
+     "hex": "#A9B4BC",
+     "swap": {
+      "27": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Alien",
+     "hex": "#E6FFFB",
+     "swap": {
+      "27": "#E6FFFB"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SF_TrophyGlobe_01",
+   "name": "Globe trophy",
+   "type": "sci-fi/trophy/globe",
+   "tags": [
+    "alien",
+    "award",
+    "bronze",
+    "conquest",
+    "earth",
+    "flag",
+    "globe",
+    "gold",
+    "interior",
+    "new",
+    "planet",
+    "rank",
+    "sci-fi",
+    "ship",
+    "silver",
+    "trophy"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1146,
+   "size": [
+    0.213,
+    0.336,
+    0.173
+   ],
+   "glb": "models/SF_TrophyGlobe_01.glb",
+   "thumb": "thumbs/SF_TrophyGlobe_01.png",
    "parts": {},
    "clips": [],
    "variants": [],
@@ -173719,6 +174483,503 @@
    ],
    "glb": "models/SF_TrophyCorn_01.glb",
    "thumb": "thumbs/SF_TrophyCorn_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Rank metal",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gold",
+     "hex": "#D4AF37",
+     "swap": {}
+    },
+    {
+     "name": "Bronze",
+     "hex": "#B06A3B",
+     "swap": {
+      "27": "#B06A3B"
+     }
+    },
+    {
+     "name": "Silver",
+     "hex": "#A9B4BC",
+     "swap": {
+      "27": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Alien",
+     "hex": "#E6FFFB",
+     "swap": {
+      "27": "#E6FFFB"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SF_TrophyGrey_01",
+   "name": "Grey cowboy trophy",
+   "type": "sci-fi/trophy/grey-cowboy",
+   "tags": [
+    "alien",
+    "award",
+    "bronze",
+    "bust",
+    "cowboy",
+    "gold",
+    "grey",
+    "hat",
+    "interior",
+    "new",
+    "rank",
+    "sci-fi",
+    "sheriff",
+    "ship",
+    "silver",
+    "trophy"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1174,
+   "size": [
+    0.219,
+    0.347,
+    0.248
+   ],
+   "glb": "models/SF_TrophyGrey_01.glb",
+   "thumb": "thumbs/SF_TrophyGrey_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Rank metal",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gold",
+     "hex": "#D4AF37",
+     "swap": {}
+    },
+    {
+     "name": "Bronze",
+     "hex": "#B06A3B",
+     "swap": {
+      "27": "#B06A3B"
+     }
+    },
+    {
+     "name": "Silver",
+     "hex": "#A9B4BC",
+     "swap": {
+      "27": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Alien",
+     "hex": "#E6FFFB",
+     "swap": {
+      "27": "#E6FFFB"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SF_TrophyAgent_01",
+   "name": "Man in black trophy",
+   "type": "sci-fi/trophy/man-in-black",
+   "tags": [
+    "agent",
+    "alien",
+    "award",
+    "bronze",
+    "bust",
+    "glasses",
+    "gold",
+    "hat",
+    "interior",
+    "new",
+    "rank",
+    "sci-fi",
+    "ship",
+    "silver",
+    "suit",
+    "trophy"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1180,
+   "size": [
+    0.191,
+    0.332,
+    0.196
+   ],
+   "glb": "models/SF_TrophyAgent_01.glb",
+   "thumb": "thumbs/SF_TrophyAgent_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Rank metal",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gold",
+     "hex": "#D4AF37",
+     "swap": {}
+    },
+    {
+     "name": "Bronze",
+     "hex": "#B06A3B",
+     "swap": {
+      "27": "#B06A3B"
+     }
+    },
+    {
+     "name": "Silver",
+     "hex": "#A9B4BC",
+     "swap": {
+      "27": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Alien",
+     "hex": "#E6FFFB",
+     "swap": {
+      "27": "#E6FFFB"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SF_TrophyMarshmallow_01",
+   "name": "Marshmallow trophy",
+   "type": "sci-fi/trophy/marshmallow",
+   "tags": [
+    "alien",
+    "award",
+    "bronze",
+    "campfire",
+    "camping",
+    "fire",
+    "gold",
+    "interior",
+    "marshmallow",
+    "new",
+    "rank",
+    "roast",
+    "sci-fi",
+    "ship",
+    "silver",
+    "trophy"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1012,
+   "size": [
+    0.183,
+    0.334,
+    0.151
+   ],
+   "glb": "models/SF_TrophyMarshmallow_01.glb",
+   "thumb": "thumbs/SF_TrophyMarshmallow_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Rank metal",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gold",
+     "hex": "#D4AF37",
+     "swap": {}
+    },
+    {
+     "name": "Bronze",
+     "hex": "#B06A3B",
+     "swap": {
+      "27": "#B06A3B"
+     }
+    },
+    {
+     "name": "Silver",
+     "hex": "#A9B4BC",
+     "swap": {
+      "27": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Alien",
+     "hex": "#E6FFFB",
+     "swap": {
+      "27": "#E6FFFB"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SF_TrophyDuck_01",
+   "name": "Rubber duck trophy",
+   "type": "sci-fi/trophy/rubber-duck",
+   "tags": [
+    "alien",
+    "antennae",
+    "award",
+    "bath",
+    "bronze",
+    "duck",
+    "gold",
+    "interior",
+    "new",
+    "rank",
+    "rubber",
+    "sci-fi",
+    "ship",
+    "silver",
+    "toy",
+    "trophy"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1198,
+   "size": [
+    0.239,
+    0.326,
+    0.156
+   ],
+   "glb": "models/SF_TrophyDuck_01.glb",
+   "thumb": "thumbs/SF_TrophyDuck_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Rank metal",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gold",
+     "hex": "#D4AF37",
+     "swap": {}
+    },
+    {
+     "name": "Bronze",
+     "hex": "#B06A3B",
+     "swap": {
+      "27": "#B06A3B"
+     }
+    },
+    {
+     "name": "Silver",
+     "hex": "#A9B4BC",
+     "swap": {
+      "27": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Alien",
+     "hex": "#E6FFFB",
+     "swap": {
+      "27": "#E6FFFB"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SF_TrophySock_01",
+   "name": "Lone sock trophy",
+   "type": "sci-fi/trophy/sock",
+   "tags": [
+    "alien",
+    "award",
+    "bronze",
+    "gold",
+    "interior",
+    "laundry",
+    "line",
+    "missing",
+    "new",
+    "peg",
+    "rank",
+    "sci-fi",
+    "ship",
+    "silver",
+    "sock",
+    "trophy",
+    "washing"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 870,
+   "size": [
+    0.254,
+    0.354,
+    0.14
+   ],
+   "glb": "models/SF_TrophySock_01.glb",
+   "thumb": "thumbs/SF_TrophySock_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Rank metal",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gold",
+     "hex": "#D4AF37",
+     "swap": {}
+    },
+    {
+     "name": "Bronze",
+     "hex": "#B06A3B",
+     "swap": {
+      "27": "#B06A3B"
+     }
+    },
+    {
+     "name": "Silver",
+     "hex": "#A9B4BC",
+     "swap": {
+      "27": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Alien",
+     "hex": "#E6FFFB",
+     "swap": {
+      "27": "#E6FFFB"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SF_TrophyStop_01",
+   "name": "Stop sign trophy",
+   "type": "sci-fi/trophy/stop-sign",
+   "tags": [
+    "alien",
+    "award",
+    "bronze",
+    "gold",
+    "interior",
+    "new",
+    "post",
+    "rank",
+    "road",
+    "sci-fi",
+    "ship",
+    "sign",
+    "silver",
+    "stolen",
+    "stop",
+    "trophy"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1200,
+   "size": [
+    0.5,
+    0.998,
+    0.268
+   ],
+   "glb": "models/SF_TrophyStop_01.glb",
+   "thumb": "thumbs/SF_TrophyStop_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Rank metal",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gold",
+     "hex": "#D4AF37",
+     "swap": {}
+    },
+    {
+     "name": "Bronze",
+     "hex": "#B06A3B",
+     "swap": {
+      "27": "#B06A3B"
+     }
+    },
+    {
+     "name": "Silver",
+     "hex": "#A9B4BC",
+     "swap": {
+      "27": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Alien",
+     "hex": "#E6FFFB",
+     "swap": {
+      "27": "#E6FFFB"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SF_TrophyThrone_01",
+   "name": "Throne trophy",
+   "type": "sci-fi/trophy/throne",
+   "tags": [
+    "alien",
+    "award",
+    "bathroom",
+    "bronze",
+    "gold",
+    "interior",
+    "new",
+    "rank",
+    "sci-fi",
+    "seat",
+    "ship",
+    "silver",
+    "throne",
+    "toilet",
+    "trophy"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1200,
+   "size": [
+    0.231,
+    0.315,
+    0.239
+   ],
+   "glb": "models/SF_TrophyThrone_01.glb",
+   "thumb": "thumbs/SF_TrophyThrone_01.png",
    "parts": {},
    "clips": [],
    "variants": [],
@@ -173907,6 +175168,1262 @@
    ]
   },
   {
+   "id": "SF_TrophyCrew_01",
+   "name": "Whole crew trophy",
+   "type": "sci-fi/trophy/whole-crew",
+   "tags": [
+    "alien",
+    "aliens",
+    "award",
+    "bronze",
+    "crew",
+    "gold",
+    "home",
+    "interior",
+    "new",
+    "rank",
+    "saucer",
+    "sci-fi",
+    "ship",
+    "silver",
+    "trophy",
+    "ufo"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1152,
+   "size": [
+    0.275,
+    0.269,
+    0.275
+   ],
+   "glb": "models/SF_TrophyCrew_01.glb",
+   "thumb": "thumbs/SF_TrophyCrew_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Rank metal",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gold",
+     "hex": "#D4AF37",
+     "swap": {}
+    },
+    {
+     "name": "Bronze",
+     "hex": "#B06A3B",
+     "swap": {
+      "27": "#B06A3B"
+     }
+    },
+    {
+     "name": "Silver",
+     "hex": "#A9B4BC",
+     "swap": {
+      "27": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Alien",
+     "hex": "#E6FFFB",
+     "swap": {
+      "27": "#E6FFFB"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SP_Probe_Voyager_01",
+   "name": "Voyager probe",
+   "type": "space/craft/probe",
+   "tags": [
+    "boom",
+    "dish",
+    "golden",
+    "new",
+    "probe",
+    "record",
+    "space",
+    "voyager"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 720,
+   "size": [
+    18.197,
+    8.127,
+    2.675
+   ],
+   "glb": "models/SP_Probe_Voyager_01.glb",
+   "thumb": "thumbs/SP_Probe_Voyager_01.png",
+   "parts": {
+    "Dish": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.0,
+      0.45
+     ],
+     "limit": 15.0,
+     "rest": 0.0,
+     "label": "Dish",
+     "short": "Dish",
+     "group": "Other"
+    },
+    "RecordDisc": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.76,
+      0.1
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Record disc",
+     "short": "Record disc",
+     "group": "Other"
+    },
+    "Boom": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.7,
+      0.0,
+      0.1
+     ],
+     "limit": 10.0,
+     "rest": 0.0,
+     "label": "Boom",
+     "short": "Boom",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/SP_Probe_Voyager_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Dish",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "Boom and whips",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Body and struts",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Instruments and feed",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    },
+    {
+     "part": "Power cylinders",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ]
+  },
+  {
+   "id": "SP_Rover_01",
+   "name": "Rover",
+   "type": "space/craft/rover",
+   "tags": [
+    "camera",
+    "collectible",
+    "mars",
+    "new",
+    "rover",
+    "space",
+    "wheels"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1136,
+   "size": [
+    2.72,
+    2.2,
+    3.016
+   ],
+   "glb": "models/SP_Rover_01.glb",
+   "thumb": "thumbs/SP_Rover_01.png",
+   "parts": {
+    "Head": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.45,
+      0.98,
+      0.85
+     ],
+     "limit": 170.0,
+     "rest": 0.0,
+     "label": "Head",
+     "short": "Head",
+     "group": "Other"
+    },
+    "Dish": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.45,
+      0.49,
+      -0.45
+     ],
+     "limit": 170.0,
+     "rest": 0.0,
+     "label": "Dish",
+     "short": "Dish",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/SP_Rover_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Wheels and deck",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Body and head",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "Legs and arm",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Hubs and fins",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    }
+   ]
+  },
+  {
+   "id": "SP_Satellite_01",
+   "name": "Satellite",
+   "type": "space/craft/satellite",
+   "tags": [
+    "blinking",
+    "dish",
+    "gold",
+    "lamp",
+    "new",
+    "panels",
+    "satellite",
+    "silver",
+    "space"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 380,
+   "size": [
+    14.1,
+    3.851,
+    3.274
+   ],
+   "glb": "models/SP_Satellite_01.glb",
+   "thumb": "thumbs/SP_Satellite_01.png",
+   "parts": {
+    "Panel_L": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      1.0,
+      0.0,
+      -0.0
+     ],
+     "limit": 90.0,
+     "rest": 0.0,
+     "label": "Left panel",
+     "short": "Left panel",
+     "group": "Other"
+    },
+    "Panel_R": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -1.0,
+      0.0,
+      -0.0
+     ],
+     "limit": 90.0,
+     "rest": 0.0,
+     "label": "Right panel",
+     "short": "Right panel",
+     "group": "Other"
+    },
+    "Dish": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      -0.4,
+      1.0
+     ],
+     "limit": 45.0,
+     "rest": 0.0,
+     "label": "Dish",
+     "short": "Dish",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/SP_Satellite_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Solar panels",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    },
+    {
+     "part": "Panel lines and arms",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Dish",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gold",
+     "hex": "#D4AF37",
+     "swap": {}
+    },
+    {
+     "name": "Silver",
+     "hex": "#B8BBBE",
+     "swap": {
+      "27": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SP_Satellite_Sputnik_01",
+   "name": "Sputnik",
+   "type": "space/craft/satellite",
+   "tags": [
+    "aerials",
+    "ball",
+    "new",
+    "retro",
+    "satellite",
+    "space",
+    "sputnik"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 608,
+   "size": [
+    2.512,
+    2.512,
+    2.715
+   ],
+   "glb": "models/SP_Satellite_Sputnik_01.glb",
+   "thumb": "thumbs/SP_Satellite_Sputnik_01.png",
+   "parts": {
+    "Aerial_1": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.1991,
+      0.1991,
+      0.0693
+     ],
+     "limit": 15.0,
+     "rest": 0.0,
+     "label": "Aerial 1",
+     "short": "Aerial 1",
+     "group": "Other"
+    },
+    "Aerial_2": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.1991,
+      0.1991,
+      0.0693
+     ],
+     "limit": 15.0,
+     "rest": 0.0,
+     "label": "Aerial 2",
+     "short": "Aerial 2",
+     "group": "Other"
+    },
+    "Aerial_3": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.1991,
+      -0.1991,
+      0.0693
+     ],
+     "limit": -15.0,
+     "rest": 0.0,
+     "label": "Aerial 3",
+     "short": "Aerial 3",
+     "group": "Other"
+    },
+    "Aerial_4": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.1991,
+      -0.1991,
+      0.0693
+     ],
+     "limit": -15.0,
+     "rest": 0.0,
+     "label": "Aerial 4",
+     "short": "Aerial 4",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/SP_Satellite_Sputnik_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Antennae and seam",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    },
+    {
+     "part": "Ball",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ]
+  },
+  {
+   "id": "SP_Station_01",
+   "name": "Space station",
+   "type": "space/craft/station",
+   "tags": [
+    "arrays",
+    "modules",
+    "new",
+    "orbit",
+    "solar",
+    "space",
+    "station"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 2516,
+   "size": [
+    108.4,
+    8.55,
+    76.6
+   ],
+   "glb": "models/SP_Station_01.glb",
+   "thumb": "thumbs/SP_Station_01.png",
+   "parts": {
+    "Array_1A": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      -48.0,
+      0.0,
+      2.5
+     ],
+     "limit": 90.0,
+     "rest": 0.0,
+     "label": "Array 1a",
+     "short": "Array 1a",
+     "group": "Other"
+    },
+    "Array_1B": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      -48.0,
+      0.0,
+      -2.5
+     ],
+     "limit": 90.0,
+     "rest": 0.0,
+     "label": "Array 1b",
+     "short": "Array 1b",
+     "group": "Other"
+    },
+    "Array_2A": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      -33.0,
+      0.0,
+      2.5
+     ],
+     "limit": 90.0,
+     "rest": 0.0,
+     "label": "Array 2a",
+     "short": "Array 2a",
+     "group": "Other"
+    },
+    "Array_2B": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      -33.0,
+      0.0,
+      -2.5
+     ],
+     "limit": 90.0,
+     "rest": 0.0,
+     "label": "Array 2b",
+     "short": "Array 2b",
+     "group": "Other"
+    },
+    "Array_3A": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      33.0,
+      0.0,
+      2.5
+     ],
+     "limit": 90.0,
+     "rest": 0.0,
+     "label": "Array 3a",
+     "short": "Array 3a",
+     "group": "Other"
+    },
+    "Array_3B": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      33.0,
+      0.0,
+      -2.5
+     ],
+     "limit": 90.0,
+     "rest": 0.0,
+     "label": "Array 3b",
+     "short": "Array 3b",
+     "group": "Other"
+    },
+    "Array_4A": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      48.0,
+      0.0,
+      2.5
+     ],
+     "limit": 90.0,
+     "rest": 0.0,
+     "label": "Array 4a",
+     "short": "Array 4a",
+     "group": "Other"
+    },
+    "Array_4B": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      48.0,
+      0.0,
+      -2.5
+     ],
+     "limit": 90.0,
+     "rest": 0.0,
+     "label": "Array 4b",
+     "short": "Array 4b",
+     "group": "Other"
+    },
+    "Radiator_1": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -14.0,
+      0.0,
+      -1.0
+     ],
+     "limit": 90.0,
+     "rest": 0.0,
+     "label": "Radiator 1",
+     "short": "Radiator 1",
+     "group": "Other"
+    },
+    "Radiator_2": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      14.0,
+      0.0,
+      -1.0
+     ],
+     "limit": 90.0,
+     "rest": 0.0,
+     "label": "Radiator 2",
+     "short": "Radiator 2",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/SP_Station_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Solar cells",
+     "swatch": 126,
+     "hex": "#9A5530"
+    },
+    {
+     "part": "Modules and radiators",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "Truss and nodes",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    },
+    {
+     "part": "Masts",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Cell lines",
+     "swatch": 83,
+     "hex": "#C9A94A"
+    }
+   ]
+  },
+  {
+   "id": "SP_Telescope_Hubble_01",
+   "name": "Hubble space telescope",
+   "type": "space/craft/telescope",
+   "tags": [
+    "hubble",
+    "new",
+    "orbit",
+    "panels",
+    "silver",
+    "space",
+    "telescope"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 892,
+   "size": [
+    20.7,
+    8.392,
+    16.475
+   ],
+   "glb": "models/SP_Telescope_Hubble_01.glb",
+   "thumb": "thumbs/SP_Telescope_Hubble_01.png",
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.58,
+      6.9
+     ],
+     "limit": 105.0,
+     "rest": 0.0,
+     "label": "Door",
+     "short": "Door",
+     "group": "Doors"
+    },
+    "Panel_L": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      1.5,
+      0.0,
+      0.6
+     ],
+     "limit": 90.0,
+     "rest": 0.0,
+     "label": "Left panel",
+     "short": "Left panel",
+     "group": "Other"
+    },
+    "Panel_R": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -1.5,
+      0.0,
+      0.6
+     ],
+     "limit": 90.0,
+     "rest": 0.0,
+     "label": "Right panel",
+     "short": "Right panel",
+     "group": "Other"
+    },
+    "Dish_1": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.85,
+      -0.6
+     ],
+     "limit": 90.0,
+     "rest": 0.0,
+     "label": "Dish 1",
+     "short": "Dish 1",
+     "group": "Other"
+    },
+    "Dish_2": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      -1.85,
+      -0.6
+     ],
+     "limit": -90.0,
+     "rest": 0.0,
+     "label": "Dish 2",
+     "short": "Dish 2",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/SP_Telescope_Hubble_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Tube and door",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Body bands",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    },
+    {
+     "part": "Solar panels",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    },
+    {
+     "part": "Arms and collar",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Aperture",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ]
+  },
+  {
+   "id": "SP_Telescope_Webb_01",
+   "name": "James Webb space telescope",
+   "type": "space/craft/telescope",
+   "tags": [
+    "gold",
+    "mirror",
+    "new",
+    "space",
+    "sunshield",
+    "telescope",
+    "webb"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1100,
+   "size": [
+    14.2,
+    11.53,
+    21.2
+   ],
+   "glb": "models/SP_Telescope_Webb_01.glb",
+   "thumb": "thumbs/SP_Telescope_Webb_01.png",
+   "parts": {
+    "Sunshield": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "limit": 10.0,
+     "rest": 0.0,
+     "label": "Sunshield",
+     "short": "Sunshield",
+     "group": "Other"
+    },
+    "SecondMirror": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      4.6,
+      6.4
+     ],
+     "limit": 30.0,
+     "rest": 0.0,
+     "label": "Second mirror",
+     "short": "Second mirror",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/SP_Telescope_Webb_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Middle shade layers",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Alternate shade layers",
+     "swatch": 141,
+     "hex": "#B9B6B0"
+    },
+    {
+     "part": "Top shade layer",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    },
+    {
+     "part": "Mirror and base",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Mirror backs",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ]
+  },
+  {
+   "id": "SP_Junk_Bolt_01",
+   "name": "Lost bolt",
+   "type": "space/junk/bolt",
+   "tags": [
+    "bolt",
+    "debris",
+    "junk",
+    "new",
+    "space"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 328,
+   "size": [
+    0.06,
+    0.149,
+    0.052
+   ],
+   "glb": "models/SP_Junk_Bolt_01.glb",
+   "thumb": "thumbs/SP_Junk_Bolt_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Head and shank",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Thread",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Head cap",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    }
+   ]
+  },
+  {
+   "id": "SP_Glove_01",
+   "name": "Lost glove",
+   "type": "space/junk/glove",
+   "tags": [
+    "astronaut",
+    "glove",
+    "junk",
+    "lost",
+    "new",
+    "space"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 766,
+   "size": [
+    0.195,
+    0.365,
+    0.136
+   ],
+   "glb": "models/SP_Glove_01.glb",
+   "thumb": "thumbs/SP_Glove_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Glove",
+     "swatch": 59,
+     "hex": "#EDEDE8"
+    },
+    {
+     "part": "Cuff rings",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Cuff stripe",
+     "swatch": 64,
+     "hex": "#9A3A38"
+    },
+    {
+     "part": "Fingertips",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    }
+   ]
+  },
+  {
+   "id": "SP_Junk_Panel_01",
+   "name": "Broken panel",
+   "type": "space/junk/panel",
+   "tags": [
+    "bent",
+    "debris",
+    "junk",
+    "new",
+    "panel",
+    "solar",
+    "space"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 120,
+   "size": [
+    2.469,
+    1.602,
+    1.25
+   ],
+   "glb": "models/SP_Junk_Panel_01.glb",
+   "thumb": "thumbs/SP_Junk_Panel_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Solar cells",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    },
+    {
+     "part": "Frame and wire",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Hinge rod",
+     "swatch": 3,
+     "hex": "#4A525A"
+    }
+   ]
+  },
+  {
+   "id": "SP_RocketStage_01",
+   "name": "Spent rocket stage",
+   "type": "space/junk/rocket-stage",
+   "tags": [
+    "blue-bands",
+    "booster",
+    "engine",
+    "junk",
+    "new",
+    "red-bands",
+    "rocket",
+    "silver",
+    "space",
+    "stage"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 824,
+   "size": [
+    3.12,
+    12.7,
+    3.042
+   ],
+   "glb": "models/SP_RocketStage_01.glb",
+   "thumb": "thumbs/SP_RocketStage_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Tank skin",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "Bands and spheres",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Nozzle and scorching",
+     "swatch": 47,
+     "hex": "#6B3A28"
+    },
+    {
+     "part": "Inner wall and mount",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Aft rim and throat",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Silver",
+     "hex": "#F2F2EE",
+     "swap": {}
+    },
+    {
+     "name": "Red bands",
+     "hex": "#F2F2EE",
+     "swap": {
+      "2": "#B8443B"
+     }
+    },
+    {
+     "name": "Blue bands",
+     "hex": "#F2F2EE",
+     "swap": {
+      "2": "#2F5F8F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SP_Junk_Tank_01",
+   "name": "Drifting tank",
+   "type": "space/junk/tank",
+   "tags": [
+    "debris",
+    "fuel",
+    "green",
+    "junk",
+    "new",
+    "orange",
+    "space",
+    "tank",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 396,
+   "size": [
+    1.027,
+    1.962,
+    0.916
+   ],
+   "glb": "models/SP_Junk_Tank_01.glb",
+   "thumb": "thumbs/SP_Junk_Tank_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Tank shell",
+     "swatch": 70,
+     "hex": "#B06A3B"
+    },
+    {
+     "part": "Straps",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Valve and pipe",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Orange",
+     "hex": "#B06A3B",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "70": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "70": "#3F7D3A"
+     }
+    }
+   ]
+  },
+  {
    "id": "SP_Moon_01",
    "name": "Moon",
    "type": "space/moon/moon",
@@ -173959,6 +176476,315 @@
      "part": "Tycho and its rays",
      "swatch": 59,
      "hex": "#EDEDE8"
+    }
+   ]
+  },
+  {
+   "id": "SP_Astronaut_01",
+   "name": "Waving astronaut",
+   "type": "space/oddity/astronaut",
+   "tags": [
+    "astronaut",
+    "blue",
+    "floating",
+    "new",
+    "orange",
+    "space",
+    "spacesuit",
+    "waving",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1104,
+   "size": [
+    1.48,
+    2.077,
+    0.855
+   ],
+   "glb": "models/SP_Astronaut_01.glb",
+   "thumb": "thumbs/SP_Astronaut_01.png",
+   "parts": {
+    "Arm_R": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      -0.27,
+      0.34,
+      -0.0
+     ],
+     "limit": 45.0,
+     "rest": 0.0,
+     "label": "Right arm",
+     "short": "Right arm",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/SP_Astronaut_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Suit",
+     "swatch": 59,
+     "hex": "#EDEDE8"
+    },
+    {
+     "part": "Backpack and cuffs",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    },
+    {
+     "part": "Rings and fittings",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Boots",
+     "swatch": 3,
+     "hex": "#4A525A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White",
+     "hex": "#EDEDE8",
+     "swap": {}
+    },
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {
+      "59": "#D9702A"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "59": "#2F5F8F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SP_CarAstronaut_01",
+   "name": "Astronaut in a sports car",
+   "type": "space/oddity/car",
+   "tags": [
+    "astronaut",
+    "blue",
+    "car",
+    "headlights",
+    "new",
+    "open",
+    "red",
+    "space",
+    "sports",
+    "white",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1148,
+   "size": [
+    2.07,
+    1.731,
+    4.12
+   ],
+   "glb": "models/SP_CarAstronaut_01.glb",
+   "thumb": "thumbs/SP_CarAstronaut_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "interactions": "models/SP_CarAstronaut_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 13,
+     "hex": "#B8443B"
+    },
+    {
+     "part": "Floor and dash",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Tires",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    },
+    {
+     "part": "Seats",
+     "swatch": 126,
+     "hex": "#9A5530"
+    },
+    {
+     "part": "Trim and hubs",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "13": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "13": "#E0B83A"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "13": "#E6E2D6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SP_CowBubble_01",
+   "name": "Cow in a bubble",
+   "type": "space/oddity/cow",
+   "tags": [
+    "abduction",
+    "bubble",
+    "cow",
+    "floating",
+    "new",
+    "space"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 958,
+   "size": [
+    2.922,
+    3.24,
+    2.814
+   ],
+   "glb": "models/SP_CowBubble_01.glb",
+   "thumb": "thumbs/SP_CowBubble_01.png",
+   "parts": {
+    "Cow": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Cow",
+     "short": "Cow",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/SP_CowBubble_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Coat",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Patches",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Hooves",
+     "swatch": 36,
+     "hex": "#4A3322"
+    },
+    {
+     "part": "Muzzle and udder",
+     "swatch": 16,
+     "hex": "#EFB3AC"
+    }
+   ]
+  },
+  {
+   "id": "SP_Duck_01",
+   "name": "Rubber duck",
+   "type": "space/oddity/duck",
+   "tags": [
+    "blue",
+    "duck",
+    "floating",
+    "new",
+    "pink",
+    "rubber",
+    "space",
+    "toy",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 932,
+   "size": [
+    0.073,
+    0.078,
+    0.112
+   ],
+   "glb": "models/SP_Duck_01.glb",
+   "thumb": "thumbs/SP_Duck_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body and head",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Upper bill",
+     "swatch": 100,
+     "hex": "#E8922A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {}
+    },
+    {
+     "name": "Pink",
+     "hex": "#EFB3AC",
+     "swap": {
+      "42": "#EFB3AC"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "42": "#2F5F8F"
+     }
     }
    ]
   },
@@ -174422,6 +177248,191 @@
      "part": "Ice",
      "swatch": 37,
      "hex": "#7C8088"
+    }
+   ]
+  },
+  {
+   "id": "SP_Rock_01",
+   "name": "Small space rock",
+   "type": "space/rock/asteroid",
+   "tags": [
+    "asteroid",
+    "drifting",
+    "new",
+    "rock",
+    "small",
+    "space"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 80,
+   "size": [
+    1.746,
+    1.276,
+    1.407
+   ],
+   "glb": "models/SP_Rock_01.glb",
+   "thumb": "thumbs/SP_Rock_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Surface",
+     "swatch": 53,
+     "hex": "#8A8A85"
+    }
+   ]
+  },
+  {
+   "id": "SP_Rock_02",
+   "name": "Long space rock",
+   "type": "space/rock/asteroid",
+   "tags": [
+    "asteroid",
+    "craters",
+    "drifting",
+    "new",
+    "rock",
+    "space"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 320,
+   "size": [
+    6.21,
+    2.826,
+    3.852
+   ],
+   "glb": "models/SP_Rock_02.glb",
+   "thumb": "thumbs/SP_Rock_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Surface",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    },
+    {
+     "part": "Craters",
+     "swatch": 36,
+     "hex": "#4A3322"
+    }
+   ]
+  },
+  {
+   "id": "SP_Rock_03",
+   "name": "Large space rock",
+   "type": "space/rock/asteroid",
+   "tags": [
+    "asteroid",
+    "craters",
+    "drifting",
+    "large",
+    "new",
+    "rock",
+    "space"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 320,
+   "size": [
+    9.525,
+    9.847,
+    8.358
+   ],
+   "glb": "models/SP_Rock_03.glb",
+   "thumb": "thumbs/SP_Rock_03.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Crater faces",
+     "swatch": 19,
+     "hex": "#8C8C88"
+    },
+    {
+     "part": "Surface",
+     "swatch": 31,
+     "hex": "#B9B6B0"
+    }
+   ]
+  },
+  {
+   "id": "SP_RockCluster_01",
+   "name": "Rock cluster",
+   "type": "space/rock/cluster",
+   "tags": [
+    "asteroid",
+    "cluster",
+    "drifting",
+    "new",
+    "rocks",
+    "space"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 560,
+   "size": [
+    6.637,
+    5.808,
+    2.712
+   ],
+   "glb": "models/SP_RockCluster_01.glb",
+   "thumb": "thumbs/SP_RockCluster_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Small warm rocks",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    },
+    {
+     "part": "Large rock",
+     "swatch": 53,
+     "hex": "#8A8A85"
+    },
+    {
+     "part": "Small cold rocks",
+     "swatch": 31,
+     "hex": "#B9B6B0"
+    }
+   ]
+  },
+  {
+   "id": "SP_Comet_01",
+   "name": "Comet",
+   "type": "space/rock/comet",
+   "tags": [
+    "comet",
+    "ice",
+    "new",
+    "space",
+    "tail"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 520,
+   "size": [
+    19.145,
+    7.036,
+    4.2
+   ],
+   "glb": "models/SP_Comet_01.glb",
+   "thumb": "thumbs/SP_Comet_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Icy head",
+     "swatch": 110,
+     "hex": "#B5D3CE"
     }
    ]
   },

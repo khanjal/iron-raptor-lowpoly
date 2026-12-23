@@ -844,6 +844,63 @@
     }
    }
   },
+  "CP_Canoe_01": {
+   "parts": {},
+   "slots": {
+    "Seat1": {
+     "position": [
+      -1.65,
+      0.0,
+      0.2951
+     ],
+     "size": [
+      0.35,
+      0.4,
+      0.9
+     ],
+     "facing": 90
+    },
+    "Seat2": {
+     "position": [
+      1.15,
+      0.0,
+      0.2628
+     ],
+     "size": [
+      0.35,
+      0.55,
+      0.9
+     ],
+     "facing": 90
+    },
+    "Paddle1": {
+     "position": [
+      -0.25,
+      -0.11,
+      0.0414
+     ],
+     "size": [
+      1.47,
+      0.19,
+      0.04
+     ],
+     "facing": 0
+    },
+    "Paddle2": {
+     "position": [
+      -0.25,
+      0.11,
+      0.0414
+     ],
+     "size": [
+      1.47,
+      0.19,
+      0.04
+     ],
+     "facing": 0
+    }
+   }
+  },
   "CP_Carabiner_01": {
    "parts": {
     "Gate": {
@@ -71843,6 +71900,190 @@
     "Lamp_Top"
    ]
   },
+  "SF_TrophyStandClean_01": {
+   "parts": {},
+   "slots": {
+    "Plaque": {
+     "position": [
+      0,
+      -0.4278,
+      0.135
+     ],
+     "size": [
+      0.2444,
+      0.002,
+      0.08
+     ],
+     "part": null
+    },
+    "Tall": {
+     "position": [
+      0,
+      0,
+      0.48
+     ],
+     "size": [
+      0.55,
+      0.55,
+      1.0
+     ],
+     "part": null
+    }
+   },
+   "emitters": {
+    "Light_Tall": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.51
+     ],
+     "colour": "cool",
+     "range": 1.5
+    }
+   },
+   "surfaces": [
+    "Lamp_Tall"
+   ]
+  },
+  "SF_TrophyStandGrown_01": {
+   "parts": {},
+   "slots": {
+    "Plaque": {
+     "position": [
+      0,
+      -0.4278,
+      0.135
+     ],
+     "size": [
+      0.2444,
+      0.002,
+      0.08
+     ],
+     "part": null
+    },
+    "Tall": {
+     "position": [
+      0,
+      0,
+      0.48
+     ],
+     "size": [
+      0.55,
+      0.55,
+      1.0
+     ],
+     "part": null
+    }
+   },
+   "emitters": {
+    "Light_Tall": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.51
+     ],
+     "colour": "cool",
+     "range": 1.5
+    }
+   },
+   "surfaces": [
+    "Lamp_Tall"
+   ]
+  },
+  "SF_TrophyStandRoyal_01": {
+   "parts": {},
+   "slots": {
+    "Plaque": {
+     "position": [
+      0,
+      -0.4278,
+      0.135
+     ],
+     "size": [
+      0.2444,
+      0.002,
+      0.08
+     ],
+     "part": null
+    },
+    "Tall": {
+     "position": [
+      0,
+      0,
+      0.48
+     ],
+     "size": [
+      0.55,
+      0.55,
+      1.0
+     ],
+     "part": null
+    }
+   },
+   "emitters": {
+    "Light_Tall": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.51
+     ],
+     "colour": "cool",
+     "range": 1.5
+    }
+   },
+   "surfaces": [
+    "Lamp_Tall"
+   ]
+  },
+  "SF_TrophyStandSalvage_01": {
+   "parts": {},
+   "slots": {
+    "Plaque": {
+     "position": [
+      0,
+      -0.4278,
+      0.135
+     ],
+     "size": [
+      0.2444,
+      0.002,
+      0.08
+     ],
+     "part": null
+    },
+    "Tall": {
+     "position": [
+      0,
+      0,
+      0.48
+     ],
+     "size": [
+      0.55,
+      0.55,
+      1.0
+     ],
+     "part": null
+    }
+   },
+   "emitters": {
+    "Light_Tall": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.51
+     ],
+     "colour": "cool",
+     "range": 1.5
+    }
+   },
+   "surfaces": [
+    "Lamp_Tall"
+   ]
+  },
   "SG_BeamPistol_01": {
    "parts": {
     "Trigger": {
@@ -77430,6 +77671,46 @@
    },
    "slots": {}
   },
+  "SP_Astronaut_01": {
+   "parts": {
+    "Arm_R": {
+     "kind": "hinge",
+     "axis": "y",
+     "pivot": [
+      -0.27,
+      0.0,
+      0.34
+     ],
+     "limit": 45.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "SP_CarAstronaut_01": {
+   "parts": {},
+   "slots": {},
+   "surfaces": [
+    "Lamp_Head_L",
+    "Lamp_Head_R"
+   ]
+  },
+  "SP_CowBubble_01": {
+   "parts": {
+    "Cow": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
   "SP_Earth_Day_01": {
    "parts": {
     "Clouds": {
@@ -77621,6 +77902,367 @@
       0.367
      ],
      "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "SP_Probe_Voyager_01": {
+   "parts": {
+    "Dish": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      -0.45,
+      0.0
+     ],
+     "limit": 15.0,
+     "rest": 0.0
+    },
+    "RecordDisc": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      -0.1,
+      0.76
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Boom": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.7,
+      -0.1,
+      0.0
+     ],
+     "limit": 10.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "SP_Rover_01": {
+   "parts": {
+    "Head": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.45,
+      -0.85,
+      0.98
+     ],
+     "limit": 170.0,
+     "rest": 0.0
+    },
+    "Dish": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.45,
+      0.45,
+      0.49
+     ],
+     "limit": 170.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "SP_Satellite_01": {
+   "parts": {
+    "Panel_L": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "limit": 90.0,
+     "rest": 0.0
+    },
+    "Panel_R": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "limit": 90.0,
+     "rest": 0.0
+    },
+    "Dish": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      -1.0,
+      -0.4
+     ],
+     "limit": 45.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "surfaces": [
+    "Lamp_Blink"
+   ]
+  },
+  "SP_Satellite_Sputnik_01": {
+   "parts": {
+    "Aerial_1": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.1991,
+      -0.0693,
+      0.1991
+     ],
+     "limit": 15.0,
+     "rest": 0.0
+    },
+    "Aerial_2": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      -0.1991,
+      -0.0693,
+      0.1991
+     ],
+     "limit": 15.0,
+     "rest": 0.0
+    },
+    "Aerial_3": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.1991,
+      -0.0693,
+      -0.1991
+     ],
+     "limit": -15.0,
+     "rest": 0.0
+    },
+    "Aerial_4": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      -0.1991,
+      -0.0693,
+      -0.1991
+     ],
+     "limit": -15.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "SP_Station_01": {
+   "parts": {
+    "Array_1A": {
+     "kind": "hinge",
+     "axis": "y",
+     "pivot": [
+      -48.0,
+      -2.5,
+      0.0
+     ],
+     "limit": 90.0,
+     "rest": 0.0
+    },
+    "Array_1B": {
+     "kind": "hinge",
+     "axis": "y",
+     "pivot": [
+      -48.0,
+      2.5,
+      0.0
+     ],
+     "limit": 90.0,
+     "rest": 0.0
+    },
+    "Array_2A": {
+     "kind": "hinge",
+     "axis": "y",
+     "pivot": [
+      -33.0,
+      -2.5,
+      0.0
+     ],
+     "limit": 90.0,
+     "rest": 0.0
+    },
+    "Array_2B": {
+     "kind": "hinge",
+     "axis": "y",
+     "pivot": [
+      -33.0,
+      2.5,
+      0.0
+     ],
+     "limit": 90.0,
+     "rest": 0.0
+    },
+    "Array_3A": {
+     "kind": "hinge",
+     "axis": "y",
+     "pivot": [
+      33.0,
+      -2.5,
+      0.0
+     ],
+     "limit": 90.0,
+     "rest": 0.0
+    },
+    "Array_3B": {
+     "kind": "hinge",
+     "axis": "y",
+     "pivot": [
+      33.0,
+      2.5,
+      0.0
+     ],
+     "limit": 90.0,
+     "rest": 0.0
+    },
+    "Array_4A": {
+     "kind": "hinge",
+     "axis": "y",
+     "pivot": [
+      48.0,
+      -2.5,
+      0.0
+     ],
+     "limit": 90.0,
+     "rest": 0.0
+    },
+    "Array_4B": {
+     "kind": "hinge",
+     "axis": "y",
+     "pivot": [
+      48.0,
+      2.5,
+      0.0
+     ],
+     "limit": 90.0,
+     "rest": 0.0
+    },
+    "Radiator_1": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      -14.0,
+      1.0,
+      0.0
+     ],
+     "limit": 90.0,
+     "rest": 0.0
+    },
+    "Radiator_2": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      14.0,
+      1.0,
+      0.0
+     ],
+     "limit": 90.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "surfaces": [
+    "Lamp_Port",
+    "Lamp_Starboard"
+   ]
+  },
+  "SP_Telescope_Hubble_01": {
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      -6.9,
+      1.58
+     ],
+     "limit": 105.0,
+     "rest": 0.0
+    },
+    "Panel_L": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      1.5,
+      -0.6,
+      0.0
+     ],
+     "limit": 90.0,
+     "rest": 0.0
+    },
+    "Panel_R": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      -1.5,
+      -0.6,
+      0.0
+     ],
+     "limit": 90.0,
+     "rest": 0.0
+    },
+    "Dish_1": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.6,
+      1.85
+     ],
+     "limit": 90.0,
+     "rest": 0.0
+    },
+    "Dish_2": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.6,
+      -1.85
+     ],
+     "limit": -90.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "SP_Telescope_Webb_01": {
+   "parts": {
+    "Sunshield": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "limit": 10.0,
+     "rest": 0.0
+    },
+    "SecondMirror": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      -6.4,
+      4.6
+     ],
+     "limit": 30.0,
      "rest": 0.0
     }
    },
