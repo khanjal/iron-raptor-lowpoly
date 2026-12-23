@@ -1,6 +1,7 @@
 """The runner side of the Blender job workflow (tools/blender_job.py) and the workflow's own rules."""
 
 import io
+import os
 import re
 import sys
 import tempfile
@@ -61,6 +62,7 @@ class Running(unittest.TestCase):
             (root / "tools").mkdir(parents=True)
             (root / "out").mkdir()
             (root / "out" / "old.txt").write_text("old")
+            os.utime(root / "out" / "old.txt", (1_000_000_000, 1_000_000_000))       # so that writing it again shows
             (root / "tools" / "job.py").write_text(body)
             stage = Path(temp, "stage")
             env = {"JOB_SCRIPT": "tools/job.py", "JOB_OUTPUTS": outputs, "JOB_STAGE": str(stage), "JOB_PART": "2", "JOB_PARTS": "3",
@@ -76,6 +78,19 @@ class Running(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertEqual(files, [blender_job.LOG, "out/new.txt"])
         self.assertIn("PART 2/3", log)
+
+    def test_a_file_written_again_is_collected(self):
+        code, files, _ = self.job("open('out/old.txt', 'w').write('old')\n")
+        self.assertEqual(code, 0)
+        self.assertEqual(files, [blender_job.LOG, "out/old.txt"])
+
+    def test_a_script_past_the_limit_is_stopped_and_its_files_kept(self):
+        body = "import time\nopen('out/half.txt', 'w').write('x')\nprint('started', flush=True)\ntime.sleep(60)\n"
+        with mock.patch.object(blender_job, "LIMIT_SECONDS", 5):
+            code, files, log = self.job(body)
+        self.assertEqual(code, blender_job.STOPPED)
+        self.assertIn("out/half.txt", files)
+        self.assertIn("was stopped after", log)
 
     def test_an_output_folder_is_there_before_the_script(self):
         code, files, _ = self.job("open('made/up/a.txt', 'w').write('x')\n", outputs="made/up")
