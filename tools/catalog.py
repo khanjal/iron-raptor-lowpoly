@@ -1491,7 +1491,7 @@ _a("GP_Farmer_01", "Farmer", "people/civilian/farmer", "rural farm adult man cap
 _a("GP_FarmerKid_01", "Farmer's kid", "people/civilian/kid", "rural farm child kid human")
 _a("GP_Waitress_01", "Waitress", "people/civilian/waitress", "diner retro adult woman red human")
 _a("GP_Sheriff_01", "Sheriff", "people/law/sheriff", "rural law enforcement adult uniform tan hat human")
-_a("GP_Grey_01", "Grey alien", "people/alien/grey", "sci-fi alien grey humanoid")
+_a("GP_Grey_01", "Grey alien", "people/alien/grey", "sci-fi alien grey humanoid", "grey-alien")
 _a("GP_FarmerSpouse_01", "Farmer's spouse", "people/civilian/spouse", "rural farm adult woman dress long-hair human")
 _a("GP_Grandparent_01", "Grandparent", "people/civilian/grandparent", "rural farm elder fedora cardigan grey human")
 _a("GP_Worker_01", "Worker", "people/civilian/worker", "town industrial adult man hard-hat hi-vis vest human")
@@ -1856,6 +1856,14 @@ import catalog_aliens  # noqa: E402
 BUILD.update(catalog_aliens.BUILD_ALIENS)
 PAINTS.update(catalog_aliens.PAINTS_ALIENS)
 for _id, _r in catalog_aliens.ASSETS_ALIENS.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
+# ===== The Greys beside GP_Grey_01 (tools/catalog_greys.py) ==========================================================
+import catalog_greys  # noqa: E402
+
+BUILD.update(catalog_greys.build_greys(BUILD["people"]["clips"]))
+PAINTS.update(catalog_greys.PAINTS_GREYS)
+for _id, _r in catalog_greys.ASSETS_GREYS.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
 
 # ===== Containers and street furniture (tools/catalog_street.py) =====================================================
