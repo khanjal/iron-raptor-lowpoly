@@ -40046,7 +40046,7 @@
      "hex": "#6B4A2E"
     },
     {
-     "part": "Seats and yoke",
+     "part": "Woodwork",
      "swatch": 80,
      "hex": "#A9784A"
     }
@@ -40157,7 +40157,7 @@
      "hex": "#6B4A2E"
     },
     {
-     "part": "Seats and yoke",
+     "part": "Woodwork",
      "swatch": 80,
      "hex": "#A9784A"
     }
@@ -40273,7 +40273,7 @@
      "swap": {
       "80": "#8B8578",
       "38": "#8B8578",
-      "1": "#6E685E"
+      "1": "#7A7064"
      }
     }
    ]

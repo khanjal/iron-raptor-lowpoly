@@ -9,8 +9,7 @@ For a campground's shore. A recreational canoe (the kind rented at a lake), the 
 | Hull, a skin 0.022 thick: rounded stems, shallow-arch bottom, slight rocker, widest amidships, a little tumblehome | 4.9 x 0.90 | on its own bottom at z = 0 | |
 | End decks | the last 0.35 of each end, at the gunwale | both ends | hull |
 | Gunwales | 0.042 x 0.030, a little proud | both edges, stem to stem | hull |
-| Stem caps | 0.10 long | both tips | gunwales |
-| Carry handles | a 0.03 bar | under each deck's inner edge | hull sides |
+| Carry handles | a 0.03 bar | 0.07 inboard of each deck's inner edge, room for a hand between them | hull sides |
 | Stern seat (caned) | 0.27 long | 0.80 from the stern, 0.10 under the gunwales | four hangers from the gunwales |
 | Bow seat (caned) | 0.27 long | 1.30 from the bow | four hangers |
 | Yoke, hollowed for the neck | 0.11 wide | 0.15 behind the middle | gunwales |

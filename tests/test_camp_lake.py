@@ -14,6 +14,7 @@ CANOE, STORED, RAMP = "CP_Canoe_01", "CP_CanoeStored_01", "CP_BoatRamp_01"
 CEILINGS = {CANOE: 1200, STORED: 1500, RAMP: 3500}
 HULL, INSIDE, TRIM, WOOD, LOG, PILE = "roof_green", "tan_uniform", "wood_dark", "teddy", "wood_light", "wood_dark"
 STONES, PLANKS = ("rock", "fur_grey"), ("teddy", "wood_grey")
+PILE_ENDS, SLAB, CLEAT = {PILE, "hair_blond"}, "office_grey", {"metal_dark"}
 LOGS_AT = 1.3
 WIDE, DOCK_X, HEAD = 2.25, (2.75, 4.25), -2.0
 
@@ -117,7 +118,7 @@ def rises(tris):
 
 
 def piles():
-    return [part for names, part in shells(RAMP) if names == {PILE, "hair_blond"}]          # round, with sawn ends
+    return [part for names, part in shells(RAMP) if names == PILE_ENDS]          # round, with sawn ends
 
 
 def short_piles(found, lift=0.0):
@@ -134,12 +135,19 @@ def unbedded(found, lift=0.0):
     return [part for part in found if span(part, 2)[0] + lift > surface(sum(span(part, 1)) / 2) + 0.03]
 
 
-def apart_from_all(lift=0.0):
-    """The parts that are not stones and touch nothing else; `lift` raises them first (the control)."""
-    solids = [(names <= set(STONES), test_nature.Solid(moved(part, (0.0, 0.0, 0.0 if names <= set(STONES) else lift))))
-              for names, part in shells(RAMP)]
-    return [i for i, (rock, one) in enumerate(solids)
-            if not rock and not any(test_nature.touches(one, other) for j, (_, other) in enumerate(solids) if j != i)]
+def unjoined(raised=(), by=0.0):
+    """The parts, stones aside, that no chain of touching parts joins to the slab or to a pile standing in the bed. The parts whose
+    swatches are in `raised` are lifted by `by` first (the controls)."""
+    parts = [(names, moved(part, (0.0, 0.0, by if names in raised else 0.0))) for names, part in shells(RAMP) if not names <= set(STONES)]
+    solids = [test_nature.Solid(part) for _, part in parts]
+    joined = [i for i, (names, part) in enumerate(parts) if SLAB in names or (PILE_ENDS == names and not short_piles([part]))]
+    left = set(range(len(parts))) - set(joined)
+    while joined:
+        one = joined.pop()
+        near = {i for i in left if test_nature.touches(solids[one], solids[i]) or test_nature.touches(solids[i], solids[one])}
+        left -= near
+        joined += near
+    return [parts[i][0] for i in sorted(left)]
 
 
 def stray(found, by=0.0):
@@ -250,7 +258,9 @@ class Ramp(unittest.TestCase):
     def test_the_stones_are_bedded_and_the_rest_is_joined(self):
         self.assertEqual([], unbedded(stones()))
         self.assertTrue(unbedded(stones(), 0.3))
-        self.assertEqual([], apart_from_all())
+        self.assertEqual([], unjoined())
+        self.assertEqual([CLEAT] * 4, unjoined([CLEAT], 0.05))                    # both cleats, each of two solids
+        self.assertEqual(24 + 11 + 4 + 3, len(unjoined([{name} for name in PLANKS], 0.05)))     # the boards, and the cleats and bumpers they carry
 
 
 class All(unittest.TestCase):

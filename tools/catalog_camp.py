@@ -331,11 +331,11 @@ _paint("FoodLocker_01", "Dark grey", {"Case": "office_dark"}, Green=("tractor_gr
        Gray=("office_grey",))
 _paint("TrailCamera_01", "Green", {"Case": "fabric_green"}, Brown=("leather_brown",), Tan=("tan",), Gray=("fabric_grey",))
 
-# canoes: the outside, the inside, the gunwales, the seats and the yoke
+# canoes: the outside, the inside, the gunwales, the woodwork (seats, yoke, end decks and ribs)
 _paint("Canoe_01 CanoeStored_01", "Green", {"Outside": "roof_green", "Inside": "tan_uniform", "Gunwales": "wood_dark",
-       "Seats and yoke": "teddy"}, Red=("label_red", "tan_uniform", "wood_dark", "teddy"),
+       "Woodwork": "teddy"}, Red=("label_red", "tan_uniform", "wood_dark", "teddy"),
        Blue=("truck_blue", "tan_uniform", "wood_dark", "teddy"), Aluminum_gray=("metal_galv", "office_grey", "metal_dark", "teddy"),
        Wood=("teddy", "wood_light", "wood_dark", "tan"))
 # the dock: new wood as built, or gone gray
 _paint("BoatRamp_01", "New wood", {"Dock planks": ("teddy", "wood_grey"), "Dock frame": "wood_dark"},
-       Weathered_wood=("#8B8578", "#6E685E"))
+       Weathered_wood=("wood_grey", "dead_wood"))
