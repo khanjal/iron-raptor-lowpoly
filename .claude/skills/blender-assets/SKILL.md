@@ -155,6 +155,7 @@ Then go through the themes below.
 
 - **A digit, strap or lapel is joined, not parked beside.** A thumb grows out of the palm (one skin to the thumb's middle joint, `tests/test_people_thumbs.py`), a strap runs from one hold to the other, hair below a hat joins the hair under it.
 - **A haircut is a shape**: a hairline that rises and falls, volume on one side, something tied or hanging (a smooth dome with a straight rim reads as a swim cap). No two of the cast share a cut.
+- **A mark seen at night is looked for single-sided**: a hanging sheet of hair needs an inside (else its turned-in edge is a thin spike round a hole), a moustache or other soft thing on a face slopes into what carries it (a plate's upright edges, half sunk, read as a scratch), and two cuts through one level edge must not share a point (buttons come out as flags) (`tests/test_people_slivers.py`, so far the farmer only).
 - **Hanging hair stays on the back** when the head turns: weight it to the head only above the collar, and keep it clear of a collar.
 - **A joint is looked at from behind and the side, within half a metre**, at rest and at the ends of its turn; from the front, a neck short of the skull, a collar 3 cm open and a flat rim under the head look right. The neck goes up into the skull and down into the collar, the turn spread along it (`tests/test_people_joints.py`).
 - **Trunk and legs are one skin**: the hips are the widest part and fork into both thighs (`Skin.fork`); separate leg tubes leave a rim and notch.

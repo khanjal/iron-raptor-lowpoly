@@ -44,7 +44,8 @@ def skull(f, head):
 
 def cut(f, head, colour, style):
     """One haircut. style: line [(degrees, height)] mirrored unless "right" gives the -x side its own; thick fn(degrees, height) -> metres;
-    hangs=True keeps the width of the head below its widest (hair falling past the jaw); arc=(from, to) degrees for hair that leaves the front bare."""
+    hangs=True keeps the width of the head below its widest (hair falling past the jaw); lined=True turns the edge of the hanging ends in and up to the
+    skull, so that their inside, seen past the neck, is hair and not a thin rim round a hole; arc=(from, to) degrees for hair that leaves the front bare."""
     surface, chin, under = skull(f, head), head["chin"], head["hat"] < NO_HAT
     limit = head["hat"] if under else TOP
     low, high = style.get("arc", (0, 180))
@@ -67,7 +68,11 @@ def cut(f, head, colour, style):
         heights = [min(lines[a], limit)] + [min(max(z, lines[a]), limit) for z in (*style.get("levels", LEVELS[1:]), TOP)]
         columns.append(column(f, functools.partial(radius, a), heights, functools.partial(style["thick"], a), under))
         point, way = radius(a, heights[0])
-        edges.append(f.s.vert(point - way * .003, HEAD))
+        inner = point - way * .003
+        if style.get("lined") and lines[a] < LEVELS[1]:
+            skin, out = surface(a, LEVELS[2])
+            inner = skin - out * .030
+        edges.append(f.s.vert(inner, HEAD))
     closed = "arc" not in style
     apex = None if under or not closed else f.s.vert((0.0, head["y"] + .006, chin + CROWN + style["thick"](0, TOP) * .8), HEAD)
     join(f, (columns, edges, apex), closed, colour)
@@ -220,7 +225,7 @@ def shag(colour="hair_grey"):
             return .034
         return .028 if EARS[0] <= abs(a) <= EARS[1] else .016
 
-    return haircut(colour, {"line": line, "thick": thick, "hangs": True})
+    return haircut(colour, {"line": line, "thick": thick, "hangs": True, "lined": True})
 
 
 @piece
@@ -293,11 +298,31 @@ def braid_hair(colour="hair_blond", tie="wood_dark"):
     return haircut(colour, {"line": line, "thick": thick}, braid)
 
 
+def moustache_and_mouth(f, head, hit, colour, lips):
+    """Both lie on the beard (hit: its surface from the front). The moustache is one low ridge that slopes down to the beard all round: a plate's upright
+    edges, half sunk in the beard, read as a crooked scratch beside the mouth."""
+    chin, y0, w = head["chin"], head["y"], head["size"][0]
+
+    def on(x, z, proud=-.001):
+        return Vector((x, hit(x, chin + z, y0 - .12) - proud, chin + z))
+
+    points = [on(0, .092), on(0, .068), on(0, .080, .008)]                             # the middle: top, foot, ridge
+    faces = []
+    for sgn in (1, -1):
+        top, tip, foot, ridge = range(len(points), len(points) + 4)
+        points += [on(sgn * .034 * w, .085), on(sgn * .054 * w, .058), on(sgn * .030 * w, .060), on(sgn * .032 * w, .073, .007)]
+        faces += [(0, top, ridge), (0, ridge, 2), (top, tip, ridge), (ridge, tip, foot), (2, ridge, foot), (2, foot, 1),
+                  (0, 1, foot), (0, foot, tip), (0, tip, top)]
+    f.s.solid(points, faces, colour, HEAD)
+    mouth = ((-.018, .046), (.018, .046), (.015, .058), (-.015, .058))
+    f.s.plate([on(x, z, .003) for x, z in mouth], (0, .012, 0), lips, HEAD)
+
+
 @piece
 def full_beard(colour="hair_grey", lips="wood_dark"):
     """A beard grown out of the chin, jaw and cheeks (the head's own faces pushed out), with a moustache and a small mouth on it."""
     def draw(f, head):
-        chin, y0, first = head["chin"], head["y"], len(f.s.verts)
+        chin, y0, first, start = head["chin"], head["y"], len(f.s.verts), len(f.s.faces)
         line, head["hat"] = head["hat"], NO_HAT                  # a hat does not thin a beard
 
         def chosen(c):
@@ -309,12 +334,7 @@ def full_beard(colour="hair_grey", lips="wood_dark"):
         for v in f.s.verts[first:]:
             if v.z - chin < .020 and v.y < y0:
                 v.z -= .020
-        w = head["size"][0]
-        for sgn in (1, -1):
-            tash = ((0, -.134, .090), (sgn * .050 * w, -.118, .070), (sgn * .044 * w, -.120, .056), (0, -.136, .070))
-            f.s.plate([(x, y + y0, chin + z) for x, y, z in tash], (0, .030, 0), colour, HEAD)
-        mouth = ((-.018, .046), (.018, .046), (.015, .058), (-.015, .058))
-        f.s.plate([(x, -.1265 + y0, chin + z) for x, z in mouth], (0, .02, 0), lips, HEAD)
+        moustache_and_mouth(f, head, f.s.surface(start), colour, lips)
 
     return Piece(draw, (), ("beard",), LAYERS["worn"])
 
