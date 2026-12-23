@@ -201,7 +201,7 @@ class FarmClips(unittest.TestCase):
         for key in range(model.model.keys("Graze")):
             points = placed(model, skin, "Graze", key)
             for _, faces in legs:
-                self.assertEqual({}, depth(points, head, faces), f"in a front leg at key {key}")
+                self.assertEqual(depth(points, head, faces), {}, f"in a front leg at key {key}")
 
     def test_the_hens_thighs_stay_in_the_body(self):
         """The top of a thigh (inside the trunk at rest) stays in, and at a walk no more of a leg shows high on the side than at rest."""
@@ -212,7 +212,7 @@ class FarmClips(unittest.TestCase):
         legs = [f for f in lower if any(model.lead[i].startswith("LegUpper") for i in f)]
         thigh = [i for i, bone in enumerate(model.lead) if bone.startswith("LegUpper")]
         top = depth(model.points, thigh, faces)
-        self.assertEqual(8, len(top), "the two rings at the top of the thighs")
+        self.assertEqual(len(top), 8, "the two rings at the top of the thighs")
         skin = Skinning(model.points, model.held, {*body, *(i for f in legs for i in f)})
         for clip in ("Walk", "Peck"):
             for key in range(model.model.keys(clip)):
