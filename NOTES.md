@@ -715,6 +715,12 @@ Weak: the Shadow devices are near black and read on the dark stage mostly by the
 
 GB_House_Cape_01, the first of the walk-through houses (`docs/assets/briefs/small-buildings.md`): `art/scripts/houses.py` holds its plan, `house_building.py` / `house_roof.py` / `house_parts.py` build it on the large buildings' generator, which now takes ceiling height, wall thicknesses, inside door sizes and riser and tread from the plan (the four large buildings rebuild with the same geometry). Tests: `tests/house_checks.py`, one table row per house, run by a `tests/test_house_*.py` module each.
 
+## Deer and bear clips (2026-12-22)
+
+Graze, Alert and Bolt for the three deer; Run, Eat and RearUp for the black bear (`art/scripts/clips_wild.py`; facts and speeds in `docs/assets/briefs/animals.md`). The meshes are unchanged; Idle and Walk are the same motion, now keyed in quaternions. `tests/test_wild_clips.py`. **Looked at:** film strips from the exported GLBs, side and front-left. **Not done:** jaws do not move, no lying down; not tried in a game engine or the site's viewer.
+
+`tests/test_planted_feet.py` holds every four-legged clip to it: a standing sole at most 5 mm off the floor, legs at most 10 mm inside each other below the belly. `tests/test_wild_clips.py` lets no foot of them go more than 1 mm below the floor: a hoof that tips over its toe, and a paw between two poses, are lifted by what goes under. Ten clips of seven dogs (retriever, husky, three collies, stray, beagle) do not pass yet and are listed there; they are fixed in the next change.
+
 ## Five more houses (2026-12-22)
 
 GB_House_Ranch_01, Bungalow, Colonial, Foursquare and RowHouse (batch 1 of `docs/assets/briefs/small-buildings.md`, which has their plans), one plan module each (`art/scripts/house_*.py`). New shared pieces: hipped and pyramid roofs, front and side gables, a dormer on a hip, porches with square or tapered posts, eave brackets, a tip-up garage door with its garage, end chimneys, a door pediment, a picture window, brick to sill height, a flat roof behind a parapet with a cornice, and a stoop with rails. The row house's side walls are blank and exactly 6.0 m apart, so copies stand side by side. With the six houses the site goes to 1,658 models. In every house, the Cape Cod rebuilt with them, the stairs' risers and stringers are pale and the treads wood. About 9,700 to 19,600 triangles. No baseboard crosses a doorway (open doorways have a frame), floors are a mid wood tone with gray tile in kitchens and baths. **Looked at:** each house headless in Blender: street, back, front, side, every story from above, stairs or living room, kitchen, a doorway, a bath and a close joint. **Not done:** batch 2 and 3 of the brief; no furniture, no ceiling lights.
@@ -756,6 +762,10 @@ SH_GreySaucer_01 (`art/scripts/saucer.py`, brief `docs/assets/briefs/alien-ships
 (`art/scripts/ship_trophies.py`), each with bronze, silver, gold and alien paints (only the rank metal changes). With the cases and consoles the site goes
 to 1,684 models. The cow is thinned from `GN_Cow_faceted_01.glb`, so that file has to be built first.
 
+Twelve joke trophies (`art/scripts/trophies.py`, `docs/assets/briefs/trophies.md`), same four paints: eleven go in a niche (up to
+28 cm across, where the first three allow 20), and the stop sign goes on a stand of its own, `SF_TrophyStand<Style>_01` (one place up to 1.0 m high, four styles, `art/scripts/ship_case.py`).
+With these the site goes to 1,805 models. The other ideas in the brief are not built, and nothing was tried in a game engine.
+
 Trophy cases: twelve open (four styles, one to three rings) and four carousels (`art/scripts/ship_case.py`). Not done: nothing was
 tried in a game engine; the game's reach and camera were not tried at the case.
 
@@ -779,9 +789,13 @@ GB_Bathhouse_01 and GB_Pavilion_01 (same brief), `art/scripts/camp_bathhouse.py`
 - A cow bell stands on its clapper: the ball hangs 17 mm below the rim on purpose, as on a real one that hangs from a strap.
 - The site goes to 1,789 models.
 
+## Canoes and boat ramp (2026-12-22)
+
+CP_Canoe_01, CP_CanoeStored_01 and CP_BoatRamp_01 (`art/scripts/camp_lake.py`, brief `docs/assets/briefs/campground-lake.md`); the site goes to 1,792 models. The canoe has slots for two sitters (facing the bow) and two paddles (CP_Paddle_01). The ramp's origin is at its land edge; **water stands 0.70 below it**, which puts the dock 0.45 over the water and the ramp's end 0.60 under it. Tests: `tests/test_camp_lake.py`; `tests/test_camping.py` now allows the ramp to go below the ground and the canoe to have slots. **Looked at:** headless renders from the side, above, end-on and close up. **Not done:** not tried in a game engine or afloat; no person was posed in the seats.
+
 ## The Nordic redrawn (2026-12-22)
 
 `GP_Nordic_01` is drawn anew by `art/scripts/nordic_body.py` (brief `docs/assets/briefs/nordic.md`); id, file name, height and clip names are kept. It has trousers now, so it left the lists of long garments in the people tests and takes the ordinary crouch and run. Its old recipe is out of `kit_cast.py`; the robe piece stays in the wardrobe.
 
 - Cut points in `fresh_mesh.py` are now keyed by all three coordinates: keyed by height, a second line across one level edge reused the first line's point (`tests/test_fresh_mesh.py`). Other people's committed GLBs were not rebuilt.
-
+- Long hair passes from head to neck to chest over a long stretch and the front locks only go down, so a turned head no longer leaves their ends behind (`tests/test_people_hair.py`). By the same measure the farmer's spouse's braid and the woman FBI agent's bob go about 2 cm into the back in a crouch; not changed here.
