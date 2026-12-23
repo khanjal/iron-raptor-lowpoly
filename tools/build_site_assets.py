@@ -212,6 +212,8 @@ def build_animals(g):
             clips_wild.add(key, rig)                                          # the bear's and the deer's own clips
             import clips_farm
             clips_farm.add(key, rig)                                          # the farm animals' own clips
+            import clips_dog_rest
+            clips_dog_rest.add(key, rig)                                      # the dogs' Sit, LieDown and Sleep
             import species_small
             species_small.finish(key, rig, ns["mesh"])                        # a small one is drawn large, shrunk once its clips are keyed
             common.export_glb(coll, aid)
