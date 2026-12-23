@@ -155,6 +155,10 @@ def add_clip(rig, anim_prefix, clip, key, report):
     import quadruped_rig
     import species_pets
     import species_small
+    import clips_hen
+    if key in clips_hen.CLIPS:                                        # the hen's own clips (clips_hen.py), keyed by clip_kit
+        clips_hen.key(key, rig, clip)
+        return
     init = {"RIG_NAME": rig.name, "ANIM_PREFIX": anim_prefix, "EXPORT": False, "KEEP": True, "REPORT": report, "TAIL_MOTION": "cat" if key in species_pets.CATS else ""}
     if clip == "Idle":
         runpy.run_path(str(SCRIPTS / "quadruped_idle.py"), init_globals=init, run_name="__main__")
@@ -192,6 +196,8 @@ def build_animals(g):
                 add_clip(rig, anim_prefix, clip, key, report)
             import clips_wild
             clips_wild.add(key, rig)                                          # the bear's and the deer's own clips
+            import clips_farm
+            clips_farm.add(key, rig)                                          # the farm animals' own clips
             import species_small
             species_small.finish(key, rig, ns["mesh"])                        # a small one is drawn large, shrunk once its clips are keyed
             common.export_glb(coll, aid)
