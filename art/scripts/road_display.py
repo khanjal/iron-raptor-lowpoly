@@ -548,7 +548,7 @@ def _menus(p):
 
 
 def host_stand():
-    """A host's lectern: slanted top with a lamp, menus in a front pocket, a drawer on the host's side.
+    """A host's lectern: a top that slopes down to the host (+Y) with a lamp on its far edge, menus in a front pocket, a drawer on the host's side.
 
     Paint sections (swatch -> name):
     wood_dark -> Plinth and top
@@ -564,24 +564,24 @@ def host_stand():
     """
     p = kit.prop("RS_HostStand_01")
     kit.block(p, WOOD_DARK, (-0.3, -0.25, 0.0), (0.3, 0.25, 0.09), r=0.025, axis="z")
-    side = [(-0.21, 0.085), (0.21, 0.085), (0.21, 1.035), (-0.21, 0.985)]
+    side = [(-0.21, 0.085), (0.21, 0.085), (0.21, 0.985), (-0.21, 1.035)]
     for x0, x1 in ((-0.27, -0.245), (0.245, 0.27)):
         lib.prism(p, WOOD, side, x0, x1, bevel=0.005, plane="x")
-    kit.block(p, WOOD, (-0.246, -0.21, 0.089), (0.246, -0.185, 0.98), r=0.006)
+    kit.block(p, WOOD, (-0.246, -0.21, 0.089), (0.246, -0.185, 1.022), r=0.006)
     for z in (0.45, 0.8):
         kit.block(p, WOOD, (-0.246, -0.186, z), (0.246, 0.2, z + 0.022), r=0.004, bev=0.003)
-    top = [(-0.25, 0.965), (0.25, 1.025), (0.25, 1.065), (-0.25, 1.005)]
+    top = [(-0.25, 1.025), (0.25, 0.965), (0.25, 1.005), (-0.25, 1.065)]
     lib.prism(p, WOOD_DARK, top, -0.3, 0.3, bevel=0.008, plane="x")
-    lib.prism(p, "paper", [(-0.18, 1.0119), (0.06, 1.0407), (0.06, 1.0487), (-0.18, 1.0199)], -0.2, 0.08, plane="x")
+    lib.prism(p, "paper", [(-0.06, 1.0407), (0.18, 1.0119), (0.18, 1.0199), (-0.06, 1.0487)], -0.2, 0.08, plane="x")
     for x0, x1 in ((-0.215, -0.2), (0.2, 0.215)):
         kit.block(p, "fabric_brown", (x0, -0.262, 0.54), (x1, -0.205, 0.72), r=0.004)
     kit.block(p, "fabric_brown", (-0.217, -0.265, 0.54), (0.217, -0.25, 0.722), r=0.004)
     kit.block(p, "fabric_brown", (-0.214, -0.26, 0.535), (0.214, -0.205, 0.562), r=0.004)
     _menus(p)
-    lib.lathe(p, "copper", [(1.04, 0.045), (1.065, 0.04), (1.075, 0.012)], centre=(0.19, 0.14), n=10)
-    lib.sweep(p, "copper", [(0.19, 0.14, 1.07), (0.19, 0.15, 1.17), (0.19, 0.08, 1.21), (0.19, 0.02, 1.185)], 0.01, n=6)
-    lib.lathe(p, "fabric_green", [(1.135, 0.06), (1.15, 0.058), (1.19, 0.025), (1.2, 0.008)], centre=(0.19, 0.02), n=12)
-    lib.lathe(p, "glow_amber", [(1.118, 0.008), (1.128, 0.022), (1.14, 0.018)], centre=(0.19, 0.02), n=8)
+    lib.lathe(p, "copper", [(1.04, 0.045), (1.065, 0.04), (1.075, 0.012)], centre=(0.19, -0.14), n=10)
+    lib.sweep(p, "copper", [(0.19, -0.14, 1.07), (0.19, -0.15, 1.17), (0.19, -0.08, 1.21), (0.19, -0.02, 1.185)], 0.01, n=6)
+    lib.lathe(p, "fabric_green", [(1.135, 0.06), (1.15, 0.058), (1.19, 0.025), (1.2, 0.008)], centre=(0.19, -0.02), n=12)
+    lib.lathe(p, "glow_amber", [(1.118, 0.008), (1.128, 0.022), (1.14, 0.018)], centre=(0.19, -0.02), n=8)
     for x0, x1 in ((-0.246, -0.218), (0.218, 0.246)):
         kit.block(p, WOOD_DARK, (x0, -0.19, 0.822), (x1, 0.1945, 0.8387), r=0.002, bev=0.001)
     with p.part("Drawer", pivot=(0, 0.2, 0.89), kind="slide", axis="y", limit=0.28):

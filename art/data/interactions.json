@@ -2207,6 +2207,38 @@
     }
    }
   },
+  "FM_CowBell_01": {
+   "parts": {
+    "Clapper": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.0,
+      0.159
+     ],
+     "limit": 10.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "FM_CowBell_02": {
+   "parts": {
+    "Clapper": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.0,
+      0.082
+     ],
+     "limit": 22.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
   "FM_DogHouse_01": {
    "parts": {},
    "slots": {
@@ -43649,6 +43681,22 @@
    },
    "slots": {}
   },
+  "GT_ColdFrame_01": {
+   "parts": {
+    "Lid": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.4,
+      0.465
+     ],
+     "limit": -70,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
   "GT_CordReel_01": {
    "parts": {
     "Drum": {
@@ -62874,10 +62922,10 @@
      "axis": "x",
      "pivot": [
       -0.303,
-      0.306,
+      -0.298,
       0.912
      ],
-     "limit": -100.0,
+     "limit": 80.0,
      "rest": 0.0
     },
     "Lid_2": {
@@ -62885,10 +62933,10 @@
      "axis": "x",
      "pivot": [
       0.303,
-      0.306,
+      -0.298,
       0.912
      ],
-     "limit": -100.0,
+     "limit": 80.0,
      "rest": 0.0
     }
    },
