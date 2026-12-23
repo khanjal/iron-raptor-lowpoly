@@ -372,6 +372,31 @@ def glass_material(name=GLASS_MATERIAL_NAME, alpha=GLASS_ALPHA):
     return mat
 
 
+SCREEN_MATERIAL_NAME = "GlobalScreen"   # a surface an engine draws on: its own UVs over the whole of it, not the palette's
+SCREEN_DARK = "0E1F1C"                  # what it shows while nothing is put on it
+
+
+def screen_material():
+    """The material of a screen an engine draws a picture on: a plain dark image of its own, so the picture can take its place."""
+    mat = bpy.data.materials.get(SCREEN_MATERIAL_NAME)
+    if mat is not None:
+        return mat
+    img = bpy.data.images.new(SCREEN_MATERIAL_NAME, 4, 4, alpha=False)
+    img.pixels.foreach_set([*_hex_rgb(SCREEN_DARK), 1.0] * 16)
+    img.pack()
+    mat = bpy.data.materials.new(SCREEN_MATERIAL_NAME)
+    mat.use_nodes = True
+    nodes, links = mat.node_tree.nodes, mat.node_tree.links
+    bsdf = next(n for n in nodes if n.type == "BSDF_PRINCIPLED")
+    tex = nodes.new("ShaderNodeTexImage")
+    tex.image = img
+    links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
+    bsdf.inputs["Roughness"].default_value = 0.85
+    bsdf.inputs["Metallic"].default_value = 0.0
+    mat.use_backface_culling = True
+    return mat
+
+
 def leaf_material():
     """palette_material() under a name of its own, for a model whose object says "two_sided": the viewer and an engine draw it from both sides."""
     mat = bpy.data.materials.get(LEAF_MATERIAL_NAME)
@@ -425,7 +450,7 @@ def sync_materials(objs):
     """Give each mesh the palette material, plus the glass one when a face is painted with a transparent swatch, and point every face at the
     right one (read from its UV, so it does not matter how the face was painted). Called when a model is exported; safe to call again."""
     for o in objs:
-        if o.type == "MESH" and o.data.uv_layers:
+        if o.type == "MESH" and o.data.uv_layers and not o.get("screen"):      # a screen keeps its own material and UVs
             _sync_mesh_materials(o.data, leaf_material if o.get("two_sided") else palette_material)
 
 
@@ -938,7 +963,7 @@ def export_glb(coll, name, rigged=None, meta=True):
     rigged = info["rigged"] if rigged is None else rigged
     sync_materials(coll.all_objects)                                 # (a rigged model reaches here without export_fbx having run first)
     _check_palette_materials(coll, name)
-    objs = [o for o in coll.all_objects if o.type in ("MESH", "ARMATURE")]
+    objs = [o for o in coll.all_objects if o.type in ("MESH", "ARMATURE") or (o.type == "EMPTY" and o.get("marker"))]
     top = [o for o in objs if o.parent is None]
     saved_loc = [(o, o.location.copy()) for o in top]
     saved_sel = [o for o in bpy.context.view_layer.objects if o.select_get()]
