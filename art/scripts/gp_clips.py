@@ -224,6 +224,8 @@ def stooped(rig):
     for bone, share in (("spine_01", .2), ("spine_02", .35), ("spine_03", .45), ("neck_01", .7)):
         turn(rig, bone, x=share * lean)
     turn(rig, "Head", x=-1.4 * lean)
+    for side in "lr":                       # an arm out in the T-pose lies along the axis of the lean, which only twists it: taken out again, so that
+        turn(rig, f"upperarm_{side}", x=-lean)          # the arms hang as anybody's do, from shoulders further forward
 
 
 def smooth(keys, x):
