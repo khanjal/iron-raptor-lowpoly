@@ -489,8 +489,16 @@
    "parts": {},
    "clips": [
     "Idle",
-    "Walk"
+    "Walk",
+    "Graze",
+    "Run"
    ],
+   "gaits": {
+    "Run": {
+     "speed": 4.63,
+     "seconds": 0.5333
+    }
+   },
    "variants": [],
    "paintable": [
     {
@@ -680,7 +688,17 @@
    "glb": "models/GN_ChickenHen_faceted_01.glb",
    "thumb": "thumbs/GN_ChickenHen_faceted_01.png",
    "parts": {},
-   "clips": [],
+   "clips": [
+    "Idle",
+    "Walk",
+    "Peck"
+   ],
+   "gaits": {
+    "Walk": {
+     "speed": 0.35,
+     "seconds": 0.4167
+    }
+   },
    "variants": [],
    "paintable": [
     {

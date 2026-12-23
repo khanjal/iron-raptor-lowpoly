@@ -141,11 +141,14 @@ def graze(p, rig, t):
     tug = pulse(t, 0.10, 0.035) + pulse(t, 0.18, 0.035) + pulse(t, 0.27, 0.04) + 0.8 * pulse(t, 0.80, 0.05)
     side = pulse(t, 0.10, 0.04) - pulse(t, 0.18, 0.04) + pulse(t, 0.27, 0.045) - 0.7 * pulse(t, 0.80, 0.06)
     chewing = gallop.smooth((t - 0.38) / 0.08) * gallop.smooth((0.74 - t) / 0.08)
-    chew = chewing * (0.5 - 0.5 * math.cos(2 * math.pi * 20 * t))
+    chew = chewing * (0.5 - 0.5 * math.cos(2 * math.pi * p.get("chews", 20) * t))
     lowered_body(rig, legs, p)
-    neck_down(rig, p, bend - 3.0 * tug - 5.0 * chewing - 0.8 * chew, nod=-7.0 * tug + 4.0 * chew, yaw=7.0 * side + 2.5 * math.sin(2 * math.pi * t))
+    grind = p.get("grind", 0.0) * chewing * math.sin(2 * math.pi * p.get("chews", 20) * t)          # the jaws go round: a small turn once a chew
+    neck_down(rig, p, bend - 3.0 * tug - 5.0 * chewing - 0.8 * chew, nod=-7.0 * tug + p.get("chew_nod", 4.0) * chew,
+              yaw=p.get("aside", 0.0) + 7.0 * side + 2.5 * math.sin(2 * math.pi * t))
+    kit.turn(rig, "Head", z=grind)
     flick = pulse(t, 0.58, 0.09)
-    ears(rig, (10.0 - 34.0 * flick, -30.0 * flick), (10.0, 0.0))
+    ears(rig, (10.0 - 34.0 * flick - p.get("ear_back", 0.0), -30.0 * flick), (10.0 - p.get("ear_back", 0.0), 0.0))
     swish = pulse(t, 0.66, 0.08) * math.sin(2 * math.pi * 9 * (t - 0.66))
     tail(rig, (10.0 * pulse(t, 0.66, 0.09), 0.0, 0.0), (22.0 * swish, 25.0 * swish, 30.0 * swish))
 
@@ -325,10 +328,10 @@ CLIPS = {
 }
 
 
-def add(key, rig):
-    """Key the species' own clips after its Idle and Walk. A rig cannot mix Euler and quaternion clips, so the old ones are converted; a species with
-    none of its own is left as it was."""
-    mine = CLIPS.get(key)
+def add(key, rig, table=None):
+    """Key the species' own clips (from `table`, default CLIPS) after its Idle and Walk. A rig cannot mix Euler and quaternion clips, so the old ones
+    are converted; a species with none of its own is left as it was."""
+    mine = (CLIPS if table is None else table).get(key)
     if not mine:
         return
     for name, (pose, seconds, fps, loop) in mine.items():

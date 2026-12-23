@@ -252,7 +252,7 @@ BUILD = {
                      "animals": {"raccoon": "GN_Raccoon_faceted_01", "opossum": "GN_Opossum_faceted_01", "skunk": "GN_Skunk_faceted_01", "fox": "GN_Fox_faceted_01",
                               "deer_doe": "GN_DeerDoe_faceted_01", "deer_buck": "GN_DeerBuck_faceted_01", "deer_fawn": "GN_DeerFawn_faceted_01", "bear": "GN_Bear_faceted_01"}},
     "small_pets": {"kind": "animals", "clips": ["Idle", "Walk"], "animals": {"hamster": "GN_Hamster_01"}},
-    "birds": {"kind": "animals", "birds": True, "clips": [], "bird_clips": {"turkey_tom": ["Display"]},
+    "birds": {"kind": "animals", "birds": True, "clips": [], "bird_clips": {"chicken_hen": ["Idle", "Walk", "Peck"], "turkey_tom": ["Display"]},
                   "animals": {"chicken_hen": "GN_ChickenHen_faceted_01", "turkey_tom": "GN_TurkeyTom_faceted_01", "turkey_hen": "GN_TurkeyHen_faceted_01"}},
     "nature_rocks": {"script": "nature_rocks.py", "ids": [
         "NT_Boulder_01", "NT_Boulder_02", "NT_Boulder_03", "NT_RockCluster_01", "NT_RockCluster_02", "NT_FlatStone_01",

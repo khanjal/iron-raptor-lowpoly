@@ -49,13 +49,13 @@ def foot_states(model, clip):
     return out
 
 
-def stays(states, foot):
+def stays(states, foot, down=DOWN):
     """[[(step back, step sideways) of the lowest point, per key]] for each stay of the foot on the floor (glTF: +z is the front)."""
     out, run = [], []
     for was, now in zip(states, states[1:]):
         a, b = was[foot], now[foot]
         at = min(range(len(a)), key=lambda i: max(a[i][1], b[i][1]))
-        if max(a[at][1], b[at][1]) > DOWN:
+        if max(a[at][1], b[at][1]) > down:
             out.append(run)
             run = []
         else:
