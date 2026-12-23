@@ -266,7 +266,7 @@ def _table(rig, gp, move, ends, fit):
         return json.loads(rig[name])
     keys = round(move.seconds * FPS)
     at = [k / keys * move.seconds for k in range(keys + 1)]
-    ramp = [min(1.0, k / EASE, (keys - k) / EASE) for k in range(keys + 1)]
+    ramp = [min(1.0, (keys - k if move.end == "Sit" else k) / EASE) for k in range(keys + 1)]     # to nothing at the Sit end; _ease sees to Idle's
     heights, legs = [], []
     for s in at:
         _body(rig, gp, move, ends, s, fit)
@@ -288,7 +288,7 @@ def _table(rig, gp, move, ends, fit):
 
 
 def _smoothed(found, parts, ramp):
-    """{part: [left, right] over the keys} of what was found key by key, spread out, and eased to nothing at both ends."""
+    """{part: [left, right] over the keys} of what was found key by key, spread out, and eased to nothing at the Sit end."""
     return {part: [[v * r for v, r in zip(_spread([key[part][n] for key in found]), ramp)] for n in (0, 1)] for part in parts}
 
 
