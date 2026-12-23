@@ -3,7 +3,7 @@
     python tools/blender_job.py plan     read JOB_SCRIPT, JOB_ARGS, JOB_OUTPUTS, JOB_PARTS and JOB_ID, refuse a bad one, write parts=[1, ..] to GITHUB_OUTPUT
     python tools/blender_job.py run      run the script with PART=i/N (from JOB_PART and JOB_PARTS) and copy the files it wrote into JOB_STAGE
 
-Everything comes in through the environment, never through a shell line. The script is a tracked .py under art/scripts, tools or tests (a tests/test_*.py runs
+Everything comes in through the environment, never through a shell line. The script is a tracked .py under art/scripts, tools, tests or out (a tests/test_*.py runs
 with unittest, so that a module without a __main__ does not pass by doing nothing); JOB_ARGS is split as a shell would split it, without one. JOB_OUTPUTS are
 folders inside the repository: the files under them that the run made or wrote again are copied to JOB_STAGE with their paths, with the log. Standard library only.
 """
@@ -13,15 +13,19 @@ import os
 import re
 import shlex
 import shutil
+import signal
 import subprocess
 import sys
+import threading
 import time
 from pathlib import Path, PurePosixPath
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPT_FOLDERS = ("art/scripts", "tools", "tests")
+SCRIPT_FOLDERS = ("art/scripts", "tools", "tests", "out")        # out/ is ignored: only a jobs/ branch (gh_blender.py --with) has a tracked file there
 MAX_PARTS = 8
 LOG = "blender-job.log"
+LIMIT_SECONDS = 27 * 60          # the workflow stops a job at 30 minutes and keeps nothing of it: the script is stopped first
+STOPPED = 124                    # the exit code of a script stopped for that
 
 
 class Refused(ValueError):
@@ -106,6 +110,14 @@ def plan(env, root=ROOT):
     return list(range(1, check_parts(env.get("JOB_PARTS", "")) + 1))
 
 
+def stop(job):
+    """Stop the script, and on the runner whatever it started (they hold its output open)."""
+    if hasattr(os, "killpg"):
+        os.killpg(job.pid, signal.SIGKILL)
+    else:
+        job.kill()
+
+
 def run(env, root=ROOT):
     """Run the script, print its output as it comes and keep it in the stage folder's log, collect its files; returns its exit code."""
     script = check_script(env.get("JOB_SCRIPT", ""), root)
@@ -119,12 +131,24 @@ def run(env, root=ROOT):
     before = snapshot(folders, root)
     start = time.monotonic()
     child = {**env, "PART": part, "PYTHONUNBUFFERED": "1"}
-    with open(stage / LOG, "wb") as log, subprocess.Popen(line, cwd=root, env=child, stdout=subprocess.PIPE, stderr=subprocess.STDOUT) as job:
-        for chunk in job.stdout:
-            sys.stdout.buffer.write(chunk)
-            sys.stdout.flush()
-            log.write(chunk)
-        code = job.wait()
+    late = threading.Event()
+    with open(stage / LOG, "wb") as log, subprocess.Popen(line, cwd=root, env=child, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                                                          start_new_session=True) as job:          # a group of its own, to be stopped whole
+        timer = threading.Timer(LIMIT_SECONDS, lambda: (late.set(), stop(job)))
+        timer.start()
+        try:
+            for chunk in job.stdout:
+                sys.stdout.buffer.write(chunk)
+                sys.stdout.flush()
+                log.write(chunk)
+            code = job.wait()
+        finally:
+            timer.cancel()
+        if late.is_set():
+            code = STOPPED
+            said = f"error: the script was stopped after {LIMIT_SECONDS // 60} minutes; the files it had written are collected, some may be unfinished\n"
+            sys.stdout.buffer.write(said.encode())
+            log.write(said.encode())
     seconds = time.monotonic() - start
     made = collect(before, folders, stage, root)
     size = sum((stage / path).stat().st_size for path in made)

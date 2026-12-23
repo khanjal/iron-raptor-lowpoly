@@ -13,8 +13,8 @@ The Blender file may be shared with other work, so a build never touches what it
 are built under their own names, which nothing else in the file uses, and only those collections are removed. The scene's fps and frame range, the
 selection and the active object are put back.
 
-Without Blender's window, with its Python module (bpy): python tools/build_site_assets.py --groups bld_shed,people --only farmer (PART=2/4 in the environment
-takes every fourth group from the second, of all groups without --groups). An unknown group, or an --only name in none of the groups, ends with 2.
+Without Blender's window, with its Python module (bpy): python tools/build_site_assets.py --groups bld_shed,farm_bucket, or --groups people --only farmer (--only drops
+every asked group that holds none of its names). PART=2/4 in the environment takes every fourth group from the second, of all groups without --groups. An unknown group, or an --only name in none of the groups, ends with 2, or through the MCP raises.
 """
 
 import argparse
@@ -291,7 +291,7 @@ def select(groups, only, part, build):
         have = {name for group in asked for name in names_of(build[group])}
         missing = [name for name in only if name not in have]
         if missing:
-            raise ValueError(f"--only names nothing in the asked groups: {', '.join(missing)}")
+            raise ValueError(f"--only (ONLY) names nothing in the asked groups: {', '.join(missing)}")
         asked = [group for group in asked if set(only) & set(names_of(build[group]))]
     if part:
         index, count = (int(n) for n in part.split("/"))
@@ -299,18 +299,26 @@ def select(groups, only, part, build):
     return asked
 
 
+def chosen(groups, only, argv, env, build):
+    """(the groups to build, ONLY): through the MCP from its GROUPS and ONLY (PART does not count there), else from the command line and PART."""
+    asked, named = command_line(argv)
+    only = named or only
+    if groups:
+        return select(groups, only, None, build), only
+    return select(asked, only, env.get("PART"), build), only
+
+
 if __name__ == "__main__":
-    asked, only = command_line(sys.argv[1:])
-    ONLY = only or ONLY
-    wanted = globals().get("GROUPS")                                  # through the MCP: the groups as given
+    through_mcp = bool(globals().get("GROUPS") or ONLY)
+    try:
+        wanted, ONLY = chosen(globals().get("GROUPS"), ONLY, sys.argv[1:], os.environ, catalog.BUILD)
+    except ValueError as problem:
+        if through_mcp:
+            raise                                                     # leaving Python would take Blender's session with it
+        print(problem, file=sys.stderr)
+        sys.exit(2)
     if not wanted:
-        try:
-            wanted = select(asked, only, os.environ.get("PART"), catalog.BUILD)
-        except ValueError as problem:
-            print(problem, file=sys.stderr)
-            sys.exit(2)
-        if not wanted:
-            print(f"part {os.environ.get('PART')}: no groups to build in this share")
+        print(f"part {os.environ.get('PART')}: no groups to build in this share")
     for name in wanted:
         g = catalog.BUILD[name]
         kind = g.get("kind", "static")
