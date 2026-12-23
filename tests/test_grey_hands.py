@@ -85,14 +85,14 @@ class GreyHands(unittest.TestCase):
 
     def test_no_hand_goes_through_cloth_or_body(self):
         for pid, model in self.models.items():
-            for side in SIDES:
+            for side in SIDES:                 # (left out: the whole cuff and the last 64 to 103 mm of the forearm, whose faces end at the wrist)
                 hand = hand_surfaces(model, side)[0][0]
                 beyond = {i for i in hand if along(model, side, model.points[i]) > CLEAR}
                 edges = {tuple(sorted(e)) for f in model.faces if f[0] in hand for e in ((f[0], f[1]), (f[1], f[2]), (f[2], f[0])) if set(e) <= beyond}
                 self.assertGreater(len(edges), 100)
                 wrist = hand_surfaces(model, side)[1]
                 own = {i for arm in wrist for i in arm}
-                others = [f for f in model.faces if f[0] not in hand                                   # (not the arm's or cuff's end, which the wrist bends into)
+                others = [f for f in model.faces if f[0] not in hand                                   # (their long faces run up to the wrist, which bends into them)
                           and not (f[0] in own and max(along(model, side, model.points[i]) for i in f) > -.02)]
                 for clip, key, pose in sampled(model):
                     with self.subTest(f"{pid} {side} {clip} {key}"):
