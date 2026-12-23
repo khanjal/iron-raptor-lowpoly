@@ -1,0 +1,60 @@
+{
+ "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
+ "id": "CP_Canoe_01",
+ "space": "blender",
+ "parts": {},
+ "slots": {
+  "Seat1": {
+   "position": [
+    -1.65,
+    0.0,
+    0.2881
+   ],
+   "size": [
+    0.35,
+    0.55,
+    0.9
+   ],
+   "facing": 90
+  },
+  "Seat2": {
+   "position": [
+    1.15,
+    0.0,
+    0.2558
+   ],
+   "size": [
+    0.35,
+    0.55,
+    0.9
+   ],
+   "facing": 90
+  },
+  "Paddle1": {
+   "position": [
+    -0.25,
+    -0.11,
+    0.0569
+   ],
+   "size": [
+    1.47,
+    0.19,
+    0.04
+   ],
+   "facing": 0
+  },
+  "Paddle2": {
+   "position": [
+    -0.25,
+    0.11,
+    0.0569
+   ],
+   "size": [
+    1.47,
+    0.19,
+    0.04
+   ],
+   "facing": 0
+  }
+ }
+}
