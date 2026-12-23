@@ -102,6 +102,8 @@ def build_people(g):
     import kit_people
     importlib.reload(gp_clips)
     importlib.reload(fresh_people)
+    import reptilian_body
+    importlib.reload(reptilian_body)
     done = []
     for key, pid in g["people"].items():
         if ONLY and key not in ONLY:

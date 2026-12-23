@@ -768,6 +768,15 @@ PAINTS.update({
         "Painted blue": ("#6E8698", "#EAE4D4", "#56595E", "#D9A441")}),
 })
 PAINTS.update(_people_paints())
+# the Reptilian's hide after real reptiles (docs/assets/briefs/reptilian.md): back and sides take one box, each preset shading the sides apart (`also`);
+# the teeth, the mouth line and the eye rims keep their colours
+PAINTS["GP_Reptilian_01"] = _coat_paints("Forest", {"Back and sides": ("roof_green", "mould"), "Bands": "dark_brown", "Belly": "wallpaper",
+                                                   "Belly lines": "tan_uniform", "Horns and claws": ("dead_wood", "horn_cream"), "Eyes": "paint_yellow"}, {
+    "Desert sand": (("#A87F52", "#6E4A30", "#EBDDB9", "#C9AE7E", "#7E654A", "#C2641C"), {"mould": "#C6A270", "horn_cream": "#EFE6CC"}),
+    "River gray-green": (("#47564F", "#27312C", "#C4C6A8", "#989C80", "#53564E", "#C8AE34"), {"mould": "#6C7D70", "horn_cream": "#C9C5AE"}),
+    "Black with red bands": (("#1F1D20", "#B23A2C", "#8C6456", "#5E403A", "#2C2729", "#E69A24"), {"mould": "#36302F", "horn_cream": "#B9AC98"}),
+    "Pale cave": (("#D5C3B8", "#B98F8A", "#F3E8DE", "#D8C0B4", "#C3B0A0", "#94302A"), {"mould": "#E5D5CA", "horn_cream": "#F4EDDF"}),
+})
 
 
 def _space_paints(base, parts, part, presets):
@@ -1411,7 +1420,7 @@ _a("GP_FbiAgentF_01", "FBI agent, woman", "people/law/fbi-agent", "urban governm
 _a("GP_Mib_01", "Man in Black", "people/law/mib", "urban government adult man suit tie black sunglasses conspiracy human")
 _a("GP_Nordic_01", "Nordic alien", "people/alien/nordic", "sci-fi alien tall pale blond robe glow humanoid")
 _a("GP_Shadow_01", "Shadow entity", "people/alien/shadow", "sci-fi alien tall dark glow horror humanoid")
-_a("GP_Reptilian_01", "Reptilian alien", "people/alien/reptilian", "sci-fi alien green scaled tail crest humanoid")
+_a("GP_Reptilian_01", "Reptilian alien", "people/alien/reptilian", "sci-fi alien green scaled tail horns lizard humanoid")
 # appliances and storage that open
 _a("GI_Fridge_01", "Fridge, two-door", FRIDGE_TYPE, "classic kitchen white new cold two-door freezer-top", "fridge")
 _a("GI_Fridge_Modern_01", "Fridge, French door", FRIDGE_TYPE, "modern kitchen steel new cold french-door bottom-freezer drawer", "fridge")
