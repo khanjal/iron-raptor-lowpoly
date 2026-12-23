@@ -106,8 +106,8 @@ def site_id(generator_id):
 
 
 # clips that play once; every other clip loops (tools/clip_check.py, art/scripts/film_strip.py)
-ONE_SHOT_CLIPS = ("RearUp",)
-HELD_CLIPS = ()                         # one-shot clips that stay in their last pose instead of going back to Idle
+ONE_SHOT_CLIPS = ("RearUp", "SitDown", "StandUp")
+HELD_CLIPS = ("SitDown", "StandUp")   # one-shot clips that stay in their last pose instead of going back to Idle: the manifest lists them under "once"
 
 
 # ===== How to build ==============================================================================================
@@ -232,7 +232,7 @@ BUILD = {
     "office_furniture": {"script": OFFICE_PY, "globals": {"OFFICE_LIST": ["desks", "seating", "FilingCabinet", "Whiteboard_Stand"]}, "ids": ['GO_Desk_Wood_01', 'GO_Desk_Steel_01', 'GO_Desk_L_01', 'GO_ConferenceTable_01', 'GO_Chair_Office_01', 'GO_FilingCabinet_01', 'GO_Whiteboard_Stand_01']},
     "office_cubicle": {"script": OFFICE_PY, "globals": {"OFFICE_LIST": ["cubicle"]}, "ids": ['GO_Cubicle_Panel_Low_01', 'GO_Cubicle_Panel_High_01', 'GO_Cubicle_Panel_Glass_01', 'GO_Cubicle_Worksurface_01', 'GO_Cubicle_OverheadBin_01', 'GO_Cubicle_Pod_01']},
     "office_equipment": {"script": OFFICE_PY, "globals": {"OFFICE_LIST": ["Copier", "Printer_Desktop", "WaterCooler", "Shredder", "Wastebasket", "desktop"]}, "ids": ['GO_Copier_01', 'GO_Printer_Desktop_01', 'GO_WaterCooler_01', 'GO_Shredder_01', 'GO_Wastebasket_01', 'GO_Workstation_01', 'GO_Phone_01']},
-    "people": {"kind": "people", "clips": ["Idle", "Walk", "WalkFast", "Jog", "PlayerWalk", "Run", "Sprint", "Sit", "Look", "Crouch", "CrouchWalk", "CrouchCarry", "Carry", "CarryWalk", "CarryOne"],
+    "people": {"kind": "people", "clips": ["Idle", "Walk", "WalkFast", "Jog", "PlayerWalk", "Run", "Sprint", "Sit", "Look", "Crouch", "CrouchWalk", "CrouchCarry", "Carry", "CarryWalk", "CarryOne", "SitDown", "StandUp"],
                    "people": {"farmer": "GP_Farmer_01", "sheriff": "GP_Sheriff_01", "farmer_kid": "GP_FarmerKid_01", "waitress": "GP_Waitress_01", "grey": "GP_Grey_01",
                            "farmer_spouse": "GP_FarmerSpouse_01", "grandparent": "GP_Grandparent_01", "worker": "GP_Worker_01", "deputy": "GP_Deputy_01",
                            "fbi_agent": "GP_FbiAgent_01", "fbi_agent_f": "GP_FbiAgentF_01", "mib": "GP_Mib_01",
@@ -2024,6 +2024,13 @@ BUILD.update(catalog_alien_tech.BUILD_ALIEN_TECH)
 PAINTS.update(catalog_alien_tech.PAINTS_ALIEN_TECH)
 for _id, _r in catalog_alien_tech.ASSETS_ALIEN_TECH.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
+# ===== First-person hands (art/scripts/fp_hands.py) =================================================================
+BUILD["fp_hands"] = {"kind": "hands", "hands": {"grey": "FP_Grey_01"}, "ids": ["FP_Grey_01"]}
+# not people/: a pair of arms has no walk, no head and no feet for those rules to hold
+_a("FP_Grey_01", "Grey's first-person hands", "hands/alien/grey", "sci-fi alien grey first-person hands vr")
+# Models whose origin is not on the floor: {id: what it is at}. The viewer frames them on their own bounds and draws no floor shadow.
+ORIGINS = {"FP_Grey_01": "eyes"}            # the player's eyes, so that an engine hangs the pair from the camera: the arms lie below
 
 # ===== Small finds (tools/catalog_finds.py) ============================================================================
 import catalog_finds  # noqa: E402

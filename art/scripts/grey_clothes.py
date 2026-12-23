@@ -14,6 +14,7 @@ from fresh_mesh import Skin, blend, ellipse
 from fresh_people import HEAD, SIDES, TORSO_STOPS, X, Y, Z
 
 EASE = .007
+GLOVE_EASE = .0015                          # how much larger than the skin's hand a glove is drawn
 
 
 class Piece:
@@ -252,16 +253,18 @@ def suit(form, c, boot=True, glove=None, panel=None, back=None, high=1.5):
         s.inlay(first, outline, c[colour], (lambda b: lambda p: (p.y > .01) == b)(behind))
     table = grey_forms.arm_table(form, EASE)
     grey_forms.arms(s, table, c["suit"])
+    cuffs = {}
     for side, sgn in SIDES:                                # a turned cuff
         ry, rz = table[-1][3:]
-        s.loft([ellipse((sgn * x, .066, 1.441), ry + e, rz + e, 6, Y, Z) for x, e in ((.690, .010), (.740, .008))], c["trim"] if not glove else c["boot"], f"lowerarm_{side}")
+        rows = s.loft([ellipse((sgn * x, .066, 1.441), ry + e, rz + e, 6, Y, Z) for x, e in ((.690, .010), (.740, .008))], c["trim"] if not glove else c["boot"], f"lowerarm_{side}")
+        cuffs[side] = [s.verts[i] for i in rows[-1]]
     if boot:
         boots(piece, form, c.get("boot", c["suit"]), "rubber")
     if glove:
         wearer = fresh_people.Body()
         wearer.s = s
         for side, sgn in SIDES:
-            fresh_people.grey_hand(wearer, side, sgn, c[glove])
+            fresh_people.grey_hand(wearer, sgn, c[glove], cuffs[side], GLOVE_EASE)
     return piece
 
 

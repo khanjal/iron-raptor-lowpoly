@@ -137,6 +137,7 @@ function partMeshes(node, defs) {
 
 // The front faces +Z: a model is first looked at from the front, a little to the right and above.
 const FIRST_VIEW = [0.7, 0.42, 1];
+const EYES_VIEW = [0.25, 0.85, -0.45]; // first-person hands: from above and a little behind, as their owner sees them, but further off
 
 // How far open (0..1) a hinged part must be to clear the parts under it: past upright.
 const clearOf = (st) => Math.min(1, 100 / Math.abs(st.limit));
@@ -656,9 +657,17 @@ export class Viewer {
     if (!gltf.animations.length) return;
     this.mixer = new THREE.AnimationMixer(this.root);
     for (const clip of gltf.animations) this.actions[clip.name] = this.mixer.clipAction(clip);
+    for (const name of asset.once || []) this._once(this.actions[name]);
     const first = this.actions.Idle ? 'Idle' : gltf.animations[0].name;
     this.setClip(first, 0);
     this.mixer.timeScale = this.playing ? this.speed : 0; // still paused after another model
+  }
+
+  // a clip that goes from one pose to another: played once, its last pose held
+  _once(action) {
+    if (!action) return;
+    action.setLoop(THREE.LoopOnce, 1);
+    action.clampWhenFinished = true;
   }
 
   setClip(name, fade = 0.25) {
@@ -679,11 +688,14 @@ export class Viewer {
     const radius = Math.max(0.004, 0.5 * Math.hypot(w, h, d));
     // A static model is framed on its real bounds. A skinned one is posed by its rig, so three.js's box for it is not the model's: use the manifest's size,
     // with the rig's origin (the middle of the feet) on the floor, raised by the gap under a hovering one.
-    const box = asset.rigged ? new THREE.Box3() : new THREE.Box3().setFromObject(this.root);
-    const centre = asset.rigged || box.isEmpty() ? new THREE.Vector3(0, h / 2 + this._hoverGap(), 0) : box.getCenter(new THREE.Vector3());
+    // A model with an "origin" of its own (hands hung at the eyes) is framed on its posed points, wherever they are.
+    if (asset.origin) this.root.updateMatrixWorld(true);
+    const box = asset.rigged && !asset.origin ? new THREE.Box3() : new THREE.Box3().setFromObject(this.root, !!asset.origin);
+    const centre = box.isEmpty() ? new THREE.Vector3(0, h / 2 + this._hoverGap(), 0) : box.getCenter(new THREE.Vector3());
     this.controls.minDistance = asset.storeys ? 0.5 : radius * 0.35; // into a building's rooms
     this.controls.maxDistance = radius * 10;
-    this._home = { size: this._reach(asset.size, centre), radius, target: centre.clone(), pos: new THREE.Vector3(), dist: 0 };
+    const view = asset.origin ? EYES_VIEW : FIRST_VIEW;
+    this._home = { size: this._reach(asset.size, centre), radius, target: centre.clone(), pos: new THREE.Vector3(), dist: 0, view };
     this._placeHome();
     this.camera.near = Math.max(0.0005, this._home.dist / 200);
     this.camera.far = this._home.dist * 40;
@@ -696,7 +708,7 @@ export class Viewer {
     const home = this._home;
     const half = THREE.MathUtils.degToRad(this.camera.fov) / 2, tan = Math.tan(half);
     const round = home.radius / Math.sin(Math.atan(tan * Math.min(1, this.camera.aspect)));
-    const dir = this._dir || new THREE.Vector3(...FIRST_VIEW).normalize();
+    const dir = this._dir || new THREE.Vector3(...home.view).normalize();
     home.dist = Math.max(round, fitDistance(home.size, dir.toArray(), tan * this.free, tan * this.camera.aspect)) * 1.05;
     home.pos.copy(home.target).addScaledVector(dir, home.dist);
   }
@@ -764,6 +776,7 @@ export class Viewer {
   }
 
   _groundShadow(asset) {
+    if (asset.origin) return; // no floor under a model that hangs from somewhere else
     const [w0, h0, d] = asset.size;
     const w = asset.rigged ? Math.min(w0, Math.max(d, h0 * 0.5)) : w0; // (a person's width is the T-pose's arms)
     const c = document.createElement('canvas');

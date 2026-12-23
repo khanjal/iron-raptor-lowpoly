@@ -329,9 +329,12 @@ def arm_weights(side):
 
 
 def arms(skin, table, colour):
-    """Both arms from arm_table's rings; colour: a name, or fn(band, side)."""
+    """Both arms from arm_table's rings; colour: a name, or fn(band, side). Returns {side: the points of its last ring}."""
+    ends = {}
     for side, sgn in SIDES:
-        skin.loft([ellipse((sgn * x, y, z), ry, rz, 7, Y, Z) for x, y, z, ry, rz in table], colour, arm_weights(side))
+        rows = skin.loft([ellipse((sgn * x, y, z), ry, rz, 7, Y, Z) for x, y, z, ry, rz in table], colour, arm_weights(side))
+        ends[side] = [skin.verts[i] for i in rows[-1]]
+    return ends
 
 
 def foot_bones(side):
@@ -380,13 +383,13 @@ def bare(form, colours):
         z = sum(s.verts[v].z for v in s.faces[i]) / len(s.faces[i])
         parts.setdefault(zone(z, (.93, "trunk"), (.52, "thighs"), "shins"), set()).add(i)
     start = len(s.faces)
-    arms(s, arm_table(form), colours["skin"])
+    ends = arms(s, arm_table(form), colours["skin"])
     for i in range(start, len(s.faces)):
         x = sum(abs(s.verts[v].x) for v in s.faces[i]) / len(s.faces[i])
         parts.setdefault(zone(x, (.60, "forearms"), (.52, "elbows"), "arms"), set()).add(i)
     start = len(s.faces)
     for side, sgn in SIDES:
-        fresh_people.grey_hand(body, side, sgn, colours["skin"])
+        fresh_people.grey_hand(body, sgn, colours["skin"], ends[side])
     done("hands", start)
     start = len(s.faces)
     bare_feet(s, form, colours["skin"])

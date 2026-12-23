@@ -74,7 +74,7 @@ class Dark(Skin):
                 self.colours[i] = scheme["body"][1]
             else:
                 self.colours[i] = scheme[role]
-        self.inlays = [(span, outline, scheme[colour], where, axes) for span, outline, colour, where, axes in self.inlays]
+        self.inlays = [(span, outline, scheme[colour], *rest) for span, outline, colour, *rest in self.inlays]
 
 
 def tone(normal):
