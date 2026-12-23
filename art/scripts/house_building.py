@@ -197,7 +197,7 @@ class House(Building):
         """What fills a window of this kind: called as house_parts.sash_window."""
         return hp.picture_window if kind == "picture" else hp.sash_window
 
-    def _outer_trim(self, body, loc, opening, half, height):
+    def _outer_trim(self, body, loc, half, height):
         """The trim outside round an outside door's opening, `half` wide each side of a = 0 and `height` high."""
         hp.door_trim(body, loc, half, height, self.colours, self._proud())
 
@@ -225,7 +225,7 @@ class House(Building):
         face = self.face(side)
         loc = bp.Local(face.point(opening[2], 0.0), face.du, face.dv, z)
         half, height = self._door_half(opening), self.leaf_size(opening[1])[1] + bp.HEAD_GAP + bp.LINING
-        self._outer_trim(body, loc, opening, half, height)
+        self._outer_trim(body, loc, half, height)
         if side == K_BACK and self.plan.get(K_LINTELS):
             loc.box(body, (-half - 0.22, half + 0.22), (0.0, 0.1), (height + 0.219, height + 0.38), self.colours[K_TRIM])
         if self.plan.get("pediment") and side == K_FRONT:

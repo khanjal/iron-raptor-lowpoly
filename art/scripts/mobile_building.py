@@ -111,13 +111,13 @@ class MobileHome(hb.House):
     def _plain(self, side):
         return self._metal() or side in self.plan.get("plain_doors", [])
 
-    def _outer_trim(self, body, loc, opening, half, height):
+    def _outer_trim(self, body, loc, half, height):
         side = hb.K_FRONT if loc.dv[1] < 0 else hb.K_BACK
         mf.threshold(body, loc, half, 2 * hb.HALF, self.colours["sill"])
         if self._plain(side):
             mf.plain_frame(body, loc, half, height, self.colours[TRIM])
         else:
-            super()._outer_trim(body, loc, opening, half, height)
+            super()._outer_trim(body, loc, half, height)
 
     def holes(self, side):
         """[(u0, u1, z0, z1)] that a face's openings and their trim take."""

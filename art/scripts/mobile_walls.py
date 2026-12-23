@@ -216,23 +216,32 @@ def groove(soup, inside, dark):
             _groove_face(soup, index, dark)
 
 
-def _groove_face(soup, index, dark):
-    points = [Vector(soup.verts[v]) for v in soup.faces[index]]
+def _runs_along(points):
+    """The axis (0 or 1) an upright face of the plan's axes runs along, or None for any other face."""
     normal = (points[1] - points[0]).cross(points[2] - points[0])
     if normal.length < 1e-9:
-        return
+        return None
     normal.normalize()
     if abs(normal.z) > 0.1 or max(abs(normal.x), abs(normal.y)) < 0.9:
+        return None
+    return 1 if abs(normal.x) > 0.5 else 0
+
+
+def _groove_cuts(low, high):
+    """Both edges of every groove between low and high; none in a reveal."""
+    if high - low < 0.2:
+        return []
+    middles = [k * PANEL_SPACE + PANEL_SPACE / 2 for k in range(int(low / PANEL_SPACE), int(high / PANEL_SPACE) + 1)]
+    return [m + side * GROOVE / 2 for m in middles if low + 0.02 < m < high - 0.02 for side in (-1, 1)]
+
+
+def _groove_face(soup, index, dark):
+    points = [Vector(soup.verts[v]) for v in soup.faces[index]]
+    along = _runs_along(points)
+    if along is None:
         return
-    along = 1 if abs(normal.x) > 0.5 else 0
     low, high = min(p[along] for p in points), max(p[along] for p in points)
-    if high - low < 0.2:                            # a reveal
-        return
-    cuts = []
-    for k in range(int(low / PANEL_SPACE), int(high / PANEL_SPACE) + 1):
-        middle = k * PANEL_SPACE + PANEL_SPACE / 2
-        if low + 0.02 < middle < high - 0.02:
-            cuts += [middle - GROOVE / 2, middle + GROOVE / 2]
+    cuts = _groove_cuts(low, high)
     if not cuts:
         return
     stops = [low, *cuts, high]
