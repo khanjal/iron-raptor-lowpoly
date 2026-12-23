@@ -1,7 +1,7 @@
 """Electric lamps for any building: five fixtures, each a node of its own with a light marker, and one switch for each room.
 
     lamps = building_lamps.Lamps()
-    lamps.add("Kitchen", "dome", (x, y, ceiling), switch=(x, y, 1.2))        # one call a lamp
+    lamps.add("Kitchen", "dome", (x, y, ceiling), switch=(x, y, 1.2), switch_face="+x")       # one call a lamp
     lamps.add("Kitchen", "strip", (x, y, z), "+x", length=1.6)               # on a wall that looks towards +x
     lamps.place(coll, root, INTERACTIONS[name], walls=storey, ceiling=roof)  # once INTERACTIONS[name] is written
 
@@ -9,7 +9,12 @@ The place is the point on the ceiling or wall the lamp is fixed to, and `face` t
 "-y". Kinds: dome, caged, strip, wall (a porch lamp), pendant (ceilings only). Nodes are Lamp_<Room>, markers Light_<Room> and
 Switch_<Room>; a room with several lamps numbers them and they share its switch. A Lamp_ node is the lens alone, a part of kind `lamp`
 that its light marker names, as on the emergency lights: modelled unlit, lit by the game. Housings, cages, rods and shades are one static
-node each for the ceiling and the walls (Lamp_Housings_Ceiling, Lamp_Housings_Walls), so that they never glow."""
+node each for the ceiling and the walls (Lamp_Housings_Ceiling, Lamp_Housings_Walls), so that they never glow.
+
+A room's switch is drawn: a US wall plate with one toggle, or with switch_box=True a metal surface box for block and log walls, both fixed
+at the point given (the plate's middle, on the wall) and looking `switch_face`. All of a building's are one static node, Lamp_Switches, and
+the Switch_ marker is on the front of its toggle. Place it 1.2 m over the floor, on the latch side of the room's door, 0.10 to 0.30 m from
+the frame, on the wall one reaches for coming in, never behind the open leaf."""
 import math
 
 import bpy
@@ -21,6 +26,8 @@ import common
 
 SINK = 0.002                  # m: a lamp's back sinks this far into the face it is fixed on
 BODY, IRON, LENS = "paint_white", "metal_dark", "lamp_shade"
+METAL = "metal_galv"
+SKIN = 0.001                  # m: a switch's back sinks this far into its wall
 FACES = {"down": ((1, 0, 0), (0, 1, 0), (0, 0, -1)),          # (across, up, out of the surface)
          "+x": ((0, 1, 0), (0, 0, 1), (1, 0, 0)), "-x": ((0, -1, 0), (0, 0, 1), (-1, 0, 0)),
          "+y": ((-1, 0, 0), (0, 0, 1), (0, 1, 0)), "-y": ((1, 0, 0), (0, 0, 1), (0, -1, 0))}
@@ -106,57 +113,95 @@ KINDS = {"dome": (dome, 1.0, 0.17, 7.0, 0.1), "caged": (caged, 1.5, 0.31, 7.0, 0
          "wall": (wall, 1.0, 0.22, 5.0, 0.05), "pendant": (pendant, 1.0, 0.1, 7.0, 0.1)}
 
 
+def switch_plate(boxed):
+    """(its solids in the frame of a fixture, how far out its toggle's front is): a wall plate, or a metal surface box if `boxed`."""
+    front = 0.045 if boxed else 0.006
+    u, v = (0.0375, 0.06) if boxed else (0.035, 0.0575)
+
+    def draw(switch):
+        switch.box((-u, u), (-v, v), (-SKIN, front), METAL if boxed else BODY)
+        switch.box((-0.006, 0.006), (-0.014, 0.014), (front - 0.002, front + 0.014), BODY)
+    return draw, front + 0.014
+
+
 class Lamps:
     """The lamps of one building: add() each, then place() them all."""
 
     def __init__(self):
         self.rooms = {}           # room -> [(kind, where, face, length)]
-        self.switches = {}        # room -> where its switch is
+        self.switches = {}        # room -> (where its switch is, the way it looks, whether it is a metal box)
 
-    def add(self, room, kind, at, face="down", switch=None, length=None):
-        """One lamp of `room`. `switch` is where the room's switch is, given with any one of its lamps. `length` is a strip's length, or a
-        pendant's drop from the ceiling to the mouth of its shade."""
+    def add(self, room, kind, at, face="down", switch=None, switch_face=None, switch_box=False, length=None):
+        """One lamp of `room`. `switch` is where the room's switch is on its wall, given with any one of its lamps together with
+        `switch_face`, the way its plate looks; `switch_box` makes it a metal surface box. `length` is a strip's length, or a pendant's
+        drop from the ceiling to the mouth of its shade."""
         if kind == "pendant" and face != "down":
             raise ValueError("a pendant hangs from a ceiling")
+        if switch is not None and switch_face not in FACES:
+            raise ValueError(f"the switch of {room} needs switch_face, the way its plate looks: one of {', '.join(FACES)}")
         self.rooms.setdefault(room, []).append((kind, tuple(at), face, length))
         if switch is not None:
-            self.switches[room] = tuple(switch)
+            self.switches[room] = (tuple(switch), switch_face, switch_box)
 
     def place(self, coll, root, reg, walls=None, ceiling=None):
         """Make the nodes (ceiling lamps under `ceiling`, the others under `walls`) and the markers (under `root`), and add the lamps'
         `parts`, `emitters` and `traits` to `reg`, the building's entry for interactions.json."""
-        pre = common.name_prefix()
         parts, emitters = reg.setdefault("parts", {}), reg.setdefault("emitters", {})
         housings = {}             # "Ceiling" or "Walls" -> (parent, the housings' solids in the root's space)
-
-        def marker(name, at, **info):
-            obj = bpy.data.objects.new(pre + name, None)
-            obj.empty_display_size = 0.05
-            coll.objects.link(obj)
-            obj.parent, obj.location = root, at
-            emitters[name] = {"position": [round(v, 4) for v in at], **info}
-
+        plates = bp.Solids()
         for room, lamps in self.rooms.items():
             if room not in self.switches:
                 raise ValueError(f"room {room} has no switch")
             names = [room] if len(lamps) == 1 else [f"{room}_{n}" for n in range(1, len(lamps) + 1)]
-            for name, (kind, at, face, length) in zip(names, lamps):
-                draw, scale, out, reach, strength = KINDS[kind]
-                fixture = Fixture(face, scale, length if kind == "pendant" else None)
-                draw(fixture, length)
+            for name, lamp in zip(names, lamps):
+                face = lamp[2]
                 side, under = ("Ceiling", ceiling or root) if face == "down" else ("Walls", walls or root)
-                self._join(housings.setdefault(side, (under, bp.Solids()))[1], fixture.body, at)
-                self._node(coll, f"{pre}Lamp_{name}", fixture.lens, under, Vector(at) - self._origin(under, root))
-                parts[f"Lamp_{name}"] = {"kind": "lamp", "axis": "x", "pivot": [round(v, 4) for v in at], "limit": 0.0, "rest": 0.0}
-                far = out + (fixture.drop if kind == "pendant" else 0.0)
-                marker(f"Light_{name}", Vector(at) + fixture.axes[2] * far, kind="light", colour="warm", range=reach, intensity=strength,
-                       flicker=False, when="on", shape="point", part=f"Lamp_{name}")
-            marker(f"Switch_{room}", Vector(self.switches[room]), kind="switch", controls=names, action="toggle", by=["human", "alien"])
+                body = housings.setdefault(side, (under, bp.Solids()))[1]
+                parts[f"Lamp_{name}"], emitters[f"Light_{name}"] = self._lamp(coll, root, name, lamp, under, body)
+                self._marker(coll, root, f"Light_{name}", emitters[f"Light_{name}"]["position"])
+            front = self._switch(plates, *self.switches[room])
+            emitters[f"Switch_{room}"] = {"position": [round(v, 4) for v in front], "kind": "switch", "controls": names,
+                                          "action": "toggle", "by": ["human", "alien"]}
+            self._marker(coll, root, f"Switch_{room}", front)
         for side, (under, soup) in housings.items():
-            origin = self._origin(under, root)
-            soup.verts = [tuple(Vector(v) - origin) for v in soup.verts]
-            self._node(coll, f"{pre}Lamp_Housings_{side}", soup, under, Vector())["fit"] = 1        # static: no part of its own
+            self._static(coll, f"Lamp_Housings_{side}", soup, under, root)
+        self._static(coll, "Lamp_Switches", plates, walls or root, root)
         reg["traits"] = sorted({*reg.get("traits", ()), "blackout", "power"})
+
+    def _lamp(self, coll, root, name, lamp, under, housing):
+        """Make one lamp's lens node under `under` and add its housing to `housing`; return its part and its light's entry."""
+        kind, at, face, length = lamp
+        draw, scale, out, reach, strength = KINDS[kind]
+        fixture = Fixture(face, scale, length if kind == "pendant" else None)
+        draw(fixture, length)
+        self._join(housing, fixture.body, at)
+        self._node(coll, f"{common.name_prefix()}Lamp_{name}", fixture.lens, under, Vector(at) - self._origin(under, root))
+        far = out + (fixture.drop if kind == "pendant" else 0.0)
+        part = {"kind": "lamp", "axis": "x", "pivot": [round(v, 4) for v in at], "limit": 0.0, "rest": 0.0}
+        light = {"position": [round(v, 4) for v in Vector(at) + fixture.axes[2] * far], "kind": "light", "colour": "warm", "range": reach,
+                 "intensity": strength, "flicker": False, "when": "on", "shape": "point", "part": f"Lamp_{name}"}
+        return part, light
+
+    @staticmethod
+    def _marker(coll, root, name, at):
+        obj = bpy.data.objects.new(common.name_prefix() + name, None)
+        obj.empty_display_size = 0.05
+        coll.objects.link(obj)
+        obj.parent, obj.location = root, at
+
+    def _switch(self, soup, at, face, boxed):
+        """Draw a switch at `at` into the soup and return the front of its toggle."""
+        fixture = Fixture(face)
+        draw, front = switch_plate(boxed)
+        draw(fixture)
+        self._join(soup, fixture.body, at)
+        return Vector(at) + fixture.axes[2] * front
+
+    def _static(self, coll, name, soup, under, root):
+        """A node under `under` for solids given in the root's space: no part of its own."""
+        origin = self._origin(under, root)
+        soup.verts = [tuple(Vector(v) - origin) for v in soup.verts]
+        self._node(coll, common.name_prefix() + name, soup, under, Vector())["fit"] = 1
 
     @staticmethod
     def _join(soup, more, at):

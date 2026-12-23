@@ -402,9 +402,10 @@ def door_leaf():
 
 # ----- the model ----------------------------------------------------------------------------------------------------
 def lamps():
-    """The electric lamp: a dome in the middle of the cab's ceiling, switched beside the door."""
+    """The electric lamp: a dome in the middle of the cab's ceiling, switched on the door's post on its latch side (the cab's
+    walls are glass at switch height)."""
     out = building_lamps.Lamps()
-    out.add("Cab", "dome", (0.0, 0.0, CEILING), switch=(0.85, CAB - WALL, FLOOR + 1.2))
+    out.add("Cab", "dome", (0.0, 0.0, CEILING), switch=(DOOR_HALF + 0.05, CAB - WALL - 0.008, FLOOR + 1.2), switch_face="-y")
     return out
 
 

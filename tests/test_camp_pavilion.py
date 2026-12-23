@@ -109,9 +109,11 @@ def solids():
 
 
 def lowest_overhead(pieces):
-    """The height over the floor of the lowest thing that hangs or spans overhead (the fireplace and its chimney stand on the ground)."""
+    """The height over the floor of the lowest thing that hangs or spans overhead (the fireplace and its chimney stand on the ground, and
+    the switch box is on its post, at hand height)."""
+    at = json.loads((MODELS / (MODEL + ".interactions.json")).read_text(encoding="utf-8"))["emitters"]["Switch_Pavilion"]["position"]
     return min(min(p[2] for p in corners) for _, corners, _ in pieces
-               if min(p[2] for p in corners) > 1.0 and min(p[0] for p in corners) < 5.5) - FLOOR
+               if min(p[2] for p in corners) > 1.0 and min(p[0] for p in corners) < 5.5 and any(math.dist(p, at) > 0.1 for p in corners)) - FLOOR
 
 
 def within(point, tris, slack=0.02):

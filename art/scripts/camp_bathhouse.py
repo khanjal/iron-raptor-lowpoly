@@ -441,6 +441,13 @@ def doors():
     return out
 
 
+# the storage and utility room's things, all backed to its west wall, from the door inwards: (slot, x, y, size as it then lies)
+STORAGE = (("Shelf1", -0.515, 2.415, (0.46, 1.21, 1.85)), ("Shelf2", -0.515, 1.165, (0.46, 1.21, 1.85)),
+           ("Shelf3", -0.537, 0.052, (0.42, 0.94, 1.9)), ("Boxes", -0.515, -0.707, (0.5, 0.5, 0.9)),
+           ("Broom", -0.748, -1.308, (0.53, 0.64, 1.38)), ("MopBucket", -0.58, -1.986, (0.34, 0.53, 0.94)),
+           ("MopSink", -0.422, -2.643, (0.65, 0.65, 1.3)), ("WaterHeater", -0.415, -3.385, (0.62, 0.56, 1.56)))
+
+
 def slots():
     """{name: (position, size, facing)} of the fixtures' places and the rooms. A fixture's model (GH_Toilet_01, GH_Sink_Bath_01,
     GH_Mirror_01, GH_Bench_01) is put at the position and turned by `facing`, degrees about Z from -Y; the size is as it then lies. A room
@@ -457,20 +464,24 @@ def slots():
         middle = way * (UTILITY[1] + W - T) / 2
         out[f"Room_{who}"] = ((middle, 0.0, FLOOR), (W - T - UTILITY[1], 2 * BACK, CEILING - FLOOR), None)
     out["Room_Utility"] = ((0.0, 0.0, FLOOR), (2 * UTILITY[0], 2 * BACK, CEILING - FLOOR), None)
+    for name, x, y, size in STORAGE:
+        out[name] = ((x, y, FLOOR), size, 90)
     return out
 
 
 def lamps():
     """The electric lamps: a caged one in each room's ceiling, a strip over each row of basins, a porch lamp at each outer door. Each
-    room's switch is inside its door; the porch lamps' is in the utility room."""
+    room's switch is a metal box on the block wall beside its entrance or door; the porch lamps' is beside the storage room's own."""
     out = building_lamps.Lamps()
     high = FLOOR + 1.2
+    by_door = UTILITY[0], BACK - 0.2              # the storage room's side wall on the door's latch side
     for way, who in ((1, WOMEN), (-1, MEN)):
-        out.add(who, "caged", (way * 2.82, 0.0, CEILING), switch=(way * 3.35, -D + T, high))
+        out.add(who, "caged", (way * 2.82, 0.0, CEILING), switch=(way * (DOOR[0] - 0.165), -D + T, high), switch_face="+y", switch_box=True)
         out.add(who, "strip", (way * UTILITY[1], BASINS[1], FLOOR + 2.38), "+x" if way > 0 else "-x", length=1.6)
         out.add("Porch", "wall", (way * 3.15, -D, FLOOR + 2.35), "-y")
-    out.add("Porch", "wall", (0.95, D, FLOOR + 2.35), "+y", switch=(-UTILITY[0], 3.3, high))
-    out.add("Utility", "caged", (0.0, 0.0, CEILING), switch=(UTILITY[0], 3.3, high))
+    out.add("Porch", "wall", (0.95, D, FLOOR + 2.35), "+y", switch=(by_door[0], by_door[1] - 0.105, high), switch_face="-x",
+            switch_box=True)
+    out.add("Utility", "caged", (0.0, 0.0, CEILING), switch=(*by_door, high), switch_face="-x", switch_box=True)
     return out
 
 

@@ -235,8 +235,8 @@
   },
   "Switch_Office": {
    "position": [
-    -0.95,
-    -3.2,
+    0.92,
+    -3.06,
     1.56
    ],
    "kind": "switch",
@@ -268,7 +268,7 @@
   "Switch_Bunk": {
    "position": [
     1.08,
-    -1.4,
+    -1.43,
     1.56
    ],
    "kind": "switch",
@@ -299,7 +299,7 @@
   "Switch_Bath": {
    "position": [
     1.08,
-    2.2,
+    2.22,
     1.56
    ],
    "kind": "switch",
@@ -344,8 +344,8 @@
   },
   "Switch_Porch": {
    "position": [
-    0.8,
-    -3.2,
+    0.92,
+    -2.96,
     1.56
    ],
    "kind": "switch",

@@ -97,19 +97,21 @@ STYLE["inside"].update(dict.fromkeys((LIVING, ROOM), BOARDS[0]))
 
 def lamps(width, depth, ceiling):
     """The electric lamps: a dome in each room's ceiling, two in the office, and a porch lamp at both outer doors, on the crest of a log. Places are given in
-    plan coordinates (from the house's corner) and moved to the model's; each switch is just inside its room's door."""
+    plan coordinates (from the house's corner) and moved to the model's; each switch is a plate by the latch side of its room's door."""
     out = building_lamps.Lamps()
     crest = FLOOR + 9 * cb.ROW + cb.LOG[2][1]
     logs = hb.HALF + cb.LOG[2][0]
     high = FLOOR + 1.2
+    # the office's two, side by side on the partition's face by the front door: the room's own nearer the door
+    office, porch = (5.44, 0.24), (5.44, 0.34)
 
     def at(x, y, z):
         return x - width / 2, y - depth / 2, z
     for x, bay in ((3.4, 0), (2.0, 2)):          # in the front and the back bay between the beams, so that neither half is shaded
-        out.add("Office", "dome", at(x, sum(BEAMS[bay:bay + 2]) / 2, ceiling - CEILING_PROUD), switch=at(3.55, hb.HALF, high))
-    out.add("Bunk", "dome", at(7.25, 1.85, ceiling - CEILING_PROUD), switch=at(5.58, 1.9, high))
-    out.add("Bath", "dome", at(7.25, 5.15, ceiling), switch=at(5.58, 5.5, high))
-    out.add("Porch", "wall", at(3.45, -logs, crest), "-y", switch=at(5.3, hb.HALF, high))
+        out.add("Office", "dome", at(x, sum(BEAMS[bay:bay + 2]) / 2, ceiling - CEILING_PROUD), switch=at(*office, high), switch_face="-x")
+    out.add("Bunk", "dome", at(7.25, 1.85, ceiling - CEILING_PROUD), switch=at(5.56, 1.87, high), switch_face="+x")
+    out.add("Bath", "dome", at(7.25, 5.15, ceiling), switch=at(5.56, 5.52, high), switch_face="+x")
+    out.add("Porch", "wall", at(3.45, -logs, crest), "-y", switch=at(*porch, high), switch_face="-x")
     out.add("Porch", "wall", at(2.65, depth + logs, crest), "+y")
     return out
 

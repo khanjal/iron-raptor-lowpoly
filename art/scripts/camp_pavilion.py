@@ -181,11 +181,11 @@ def logs(soup):
 
 
 def lamps():
-    """The electric lamps: two pendants from the ridge, each between two trusses over an end table, switched at a front post."""
+    """The electric lamps: two pendants from the ridge, each between two trusses over an end table, switched at a metal box on a front post."""
     out = building_lamps.Lamps()
     switch = (POSTS_X[1], -POST_Y + POST / 2, FLOOR + 1.2)
     for x in (TABLES_X[0], TABLES_X[-1]):
-        out.add("Pavilion", "pendant", (x, 0.0, RIDGE), switch=switch, length=1.72)
+        out.add("Pavilion", "pendant", (x, 0.0, RIDGE), switch=switch, switch_face="+y", switch_box=True, length=1.72)
     return out
 
 
