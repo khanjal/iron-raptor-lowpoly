@@ -14,7 +14,7 @@ def _row(name, tags):
 
 
 ASSETS_SHADOW = {
-    "GP_Shadow_02": _row("Shadow entity, hat man", "tall hat coat brim faceless"),
+    "GP_Shadow_02": _row("Shadow entity, hat man", "tall hat coat brim collar"),
     "GP_Shadow_03": _row("Shadow entity, hooded", "hood robe cloak monk eyes"),
     "GP_Shadow_04": _row("Shadow entity, small flame", "small child flame cape scarf eyes"),
     "GP_Shadow_05": _row("Shadow entity, crouched", "hunched mane claws faceless"),

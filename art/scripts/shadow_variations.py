@@ -102,13 +102,18 @@ def sleeve(skin, side, sgn, rings, tears=()):
 
 # ==================================================================================================== Brim: the man in the hat
 def brim(body):
-    """Very tall and straight: a wide flat hat, no face at all, a high collar and a long coat split into two tails. The lit band of the hat is his only light."""
+    """Very tall and straight: a wide flat hat, no face at all, a high collar and a long coat split into two tails. The band of the hat is lit; two faint
+    slits lie under the brim, where only someone small or close by sees them."""
     c = body.s
     body.neck("body", .042, 1.60)
     body.skirted = True
-    first = body.head(oval([(0, .034, -.070, .036), (.040, .058, -.090, .062), (.100, .070, -.094, .084), (.160, .070, -.088, .086), (.205, .056, -.066, .070)]),
-                      {"chin": 1.560, "size": (1, 1, 1), "y": -.004}, "void")
-    body.blind_eyes(first, .030, 1.670)
+    # a skull clear of the collar: a narrow chin well forward, the corners of the jaw, the nape drawn in under a round back
+    first = body.head(oval([(0, .030, -.104, -.030), (.024, .046, -.116, .012), (.058, .067, -.112, .056), (.100, .074, -.106, .092), (.150, .077, -.107, .104),
+                            (.195, .073, -.094, .100), (.235, .054, -.066, .076)]), {"chin": 1.575, "size": (1, 1, 1), "y": -.004}, "body")
+    hit = c.surface(first)
+    for sgn in (1, -1):
+        at = (sgn * .031, 1.712)
+        body.eye(hit, *at, .017, .0032, "light", tilt=8, lift=.003, bone=body.turns(hit, *at))
     first = len(c.faces)
     body.bare_body([(.93, .125, -.066, .080, "body"), (1.09, .105, -.066, .076, "body"), (1.47, .200, -.060, .100, "body"), (1.52, .070, -.040, .060, "body")],
                    [(.82, .000, .066, .072), (.62, -.002, .052, .056), (.50, -.002, .042, .044), (.36, .018, .040, .042), (.14, .034, .032, .036), (.07, .036, .030, .034)], "body")
@@ -127,8 +132,8 @@ def hat(c):
         # it dips in front and behind and lifts a little at the sides
         return [Vector((p.x, p.y, z + .13 * p.y - .10 * max(0.0, abs(p.y) / ry - .55) ** 2 + lift * (p.x / rx) ** 2)) for p in ellipse((0, -.010, 0), rx, ry, 16, X, Y, turn=0)]
 
-    rings = [brim_ring(.085, .100, 1.716, 0), brim_ring(.215, .215, 1.712, .008), brim_ring(.345, .322, 1.704, .046), brim_ring(.350, .327, 1.714, .046),
-             brim_ring(.318, .296, 1.719, .040), brim_ring(.104, .122, 1.736, 0)]
+    rings = [brim_ring(.085, .100, 1.764, 0), brim_ring(.215, .215, 1.760, .008), brim_ring(.345, .322, 1.752, .046), brim_ring(.350, .327, 1.762, .046),
+             brim_ring(.318, .296, 1.767, .040), brim_ring(.104, .122, 1.784, 0)]
     c.loft(rings, lambda band, _s: ("void", "void", "tip", "tip", "cloth")[band], HEAD)
 
     def crown_ring(rx, ry, z, pinch):
@@ -138,8 +143,8 @@ def hat(c):
             out.append(Vector((p.x * (1 - pinch * front), p.y, z + .13 * p.y)))
         return out
 
-    rings = [crown_ring(.104, .121, 1.722, 0), crown_ring(.103, .120, 1.768, 0), crown_ring(.1025, .1195, 1.776, 0), crown_ring(.098, .116, 1.850, .16),
-             crown_ring(.086, .108, 1.915, .36), crown_ring(.060, .084, 1.934, .34), crown_ring(.024, .060, 1.900, .2)]
+    rings = [crown_ring(.104, .121, 1.770, 0), crown_ring(.103, .120, 1.816, 0), crown_ring(.1025, .1195, 1.824, 0), crown_ring(.098, .116, 1.898, .16),
+             crown_ring(.086, .108, 1.963, .36), crown_ring(.060, .084, 1.982, .34), crown_ring(.024, .060, 1.948, .2)]
     c.loft(rings, lambda band, _s: "light" if band == 1 else "cloth", HEAD)
 
 
@@ -156,7 +161,7 @@ def coat(c):
     c.loft([lapels(around(*row, 12), *edges) for row, edges in zip(trunk, ((.40, .80), (.32, .60), (.36, .74), (.34, .70), (.20, .46), (.02, .08)))],
            lambda band, side: "rim" if side in (1, 14) and 0 < band else "cloth", skirt_weights)
     collar = [[Vector((p.x, p.y, p.z)) for p in around(z, w, front, back, 9, start=48, end=312)] for z, w, front, back in
-              ((1.665, .140, -.128, .135), (1.590, .112, -.112, .112), (1.500, .108, -.090, .105))]
+              ((1.628, .146, -.128, .146), (1.566, .118, -.108, .116), (1.500, .108, -.090, .105))]
     for k, p in enumerate(collar[0]):                                       # its corners stand higher in front, and it is lower behind
         p.z += .022 if k in (0, 8) else (-.012 if k == 4 else 0)
     Cloth(c, collar, lambda _p: "spine_03", closed=False, thick=.010, edge="rim").sheet()
@@ -380,7 +385,7 @@ def plume(body):
                    "body")
     s.tear(first, [(1.51, 0, 0), (1.45, .002, .009), (1.33, -.004, .014), (1.20, .004, .010), (1.08, 0, 0)], back=True)
     body.arms([(.13, .054, .054), (.21, .062, .060), (.34, .034, .032), (.452, .025, .025), (.50, .033, .031), (.62, .025, .022), (.74, .017, .015)])
-    body.hands(((.030, .290, .0120), (.064, .325, .0120), (.098, .265, .0110)))
+    body.hands(((.030, .270, .0120), (.064, .298, .0120), (.098, .245, .0110)))
     for side, sgn in SIDES:
         wisp_foot(s, side, sgn)
         leg_flames(s, side, sgn)
@@ -390,9 +395,9 @@ def plume(body):
             bone = f"upperarm_{side}" if at < .45 else f"lowerarm_{side}"
             strand(s, [(sgn * at, .070, 1.441), (sgn * (at + length * .22), .170, 1.438), (sgn * (at + length * .60), .215, 1.444), (sgn * (at + length), .290, 1.436)],
                    [width, width, width * .7, width * .28], bone, count=5, face=(0, .2, 1), thick=.22)
-    for x, z, length, width in ((0, 1.02, .46, .066), (0, 1.12, .34, .050)):                 # two licks from the small of the back, one over the other
-        strand(s, [(x, .040, z), (x, .150, z - .02), (x, .150 + length * .5, z - .10), (x, .100 + length, z - .06)], [width, width, width * .7, width * .28], "pelvis",
-               count=6, face=(1, 0, 0), thick=.40)
+    for z, size, width in ((1.03, 1.0, .068), (1.13, .70, .052)):                            # two trails that flow down from the small of the back, one over the other
+        strand(s, [(0, .040, z), (0, .125, z - .040), (0, .125 + size * .080, z - .040 - size * .150), (0, .125 + size * .170, z - .040 - size * .330),
+                   (0, .125 + size * .285, z - .040 - size * .420)], [width, width, width * .85, width * .55, width * .22], "pelvis", count=7, face=(1, 0, 0), thick=.36)
 
 
 def horns(s):
@@ -404,13 +409,15 @@ def horns(s):
                count=6, face=(0, 1, -.3), thick=.55, colours=("body", "rim", "tip"))
 
 
+CALF_TRAIL = .35          # where the trail of a calf leaves it: higher up, a crouching thigh comes down on it
+
+
 def leg_flames(s, side, sgn):
-    """The licks down the outside of a leg: they stand off sideways, where a leg that folds does not come."""
-    thigh, calf = f"thigh_{side}", f"calf_{side}"
-    for bone, x, y, z, out, back, drop, width in ((thigh, .124, .040, .790, .050, .080, .30, .060), (calf, .110, .030, .370, .100, .030, .21, .046),
-                                                  (calf, .106, .040, .250, .070, .050, .15, .034)):
-        strand(s, [(sgn * (x - .035), y, z + .03), (sgn * (x + out * .55), y + back * .4, z - drop * .28), (sgn * (x + out * .85), y + back * .8, z - drop * .65),
-                   (sgn * (x + out * 1.25), y + back * 1.3, z - drop)], [width * .8, width, width * .66, width * .25], bone, count=6, face=(sgn, 0, .2), thick=.38)
+    """One broad trail down the outside of each thigh and each calf, swept back like the rest; its root is sunk into the leg."""
+    for bone, x, y, z, out, back, drop, width in ((f"thigh_{side}", .118, .056, .750, .034, .105, .27, .056),
+                                                  (f"calf_{side}", .106, .046, CALF_TRAIL, .040, .120, .27, .056)):
+        strand(s, [(sgn * (x - .018), y - .032, z + .02), (sgn * (x + out * .55), y + back * .4, z - drop * .28), (sgn * (x + out * .85), y + back * .8, z - drop * .65),
+                   (sgn * (x + out * 1.25), y + back * 1.3, z - drop)], [width * .55, width, width * .66, width * .25], bone, count=6, face=(sgn, 0, .2), thick=.38)
 
 
 def wisp_foot(s, side, sgn):

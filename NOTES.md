@@ -819,3 +819,11 @@ their own nodes, listed under `surfaces`. The car, the astronaut, the duck, the 
   `.github/blender-requirements.txt`). The job `tests` fails unless all it needs succeeded. A push to `main` is no longer cancelled by the next one.
 - Only `test_fbx_export` (3 tests) needs `bpy`. The other skips in a run are tests that do not apply to a model (walks or hovers) and one for Windows only.
 - The split uses the seconds listed in `run_tests.py` (measured on GitHub); each run prints them, so update the table when the parts drift apart.
+
+## Shadow variations (2026-12-22)
+
+- `GP_Shadow_02` to `_06` (`art/scripts/shadow_variations.py`, brief `docs/assets/briefs/shadow.md`): hat man, hooded, small flame, crouched and smoke horns, 1.32 to 2.20 m tall, 2,066 to 2,364 triangles, with the skeleton, clips, eye bones and hand slots of `GP_Shadow_01`, which is unchanged. Six paints each (Midnight, Ash, Ember, Dusk, Mire, Unlit).
+- **Learned:** a long coat in two halves gaped at the seat in a crouch; one closed skirt with two tails cut in its hem does not. Light cut into a body that bends opened cracks of up to 11 mm at the corners on the cut's edge; a tear is now a column of the mesh (`Dark.tear`, `shadow_shapes.torn`).
+- Smoke is stiff: every lick is held by one bone. Joints for the trails (Wick's scarf and flame, Plume's horns and tatters) would let them sway; not built.
+- **Not done:** the unit tests and `check_site.py` were not run on these models yet; not tried in a game engine or in VR; the clips are the shared ones, so Creep walks upright on its legs and does not crawl.
+- The site goes to 1,834 models.

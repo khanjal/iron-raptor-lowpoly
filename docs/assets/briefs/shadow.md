@@ -30,7 +30,7 @@ All six share: near-black planes; torn edges that turn cold and blue as they thi
 
 | Name (id) | Height | Outline | Ends in | Light in front / behind | Who |
 | --- | --- | --- | --- | --- | --- |
-| **Brim** (`GP_Shadow_02`) | 2.20 m | wide flat hat, stand-up collar, long coat with two pointed tails | solid shoes | the hat's band / the same band; no face at all | Stands in the doorway and counts who is asleep; the crew's eldest. |
+| **Brim** (`GP_Shadow_02`) | 2.20 m | wide flat hat, stand-up collar, long coat with two pointed tails | solid shoes | the hat's band, and two faint slits under the brim that show only from below or close by / the same band | Stands in the doorway and counts who is asleep; the crew's eldest. |
 | **Cowl** (`GP_Shadow_03`) | 1.90 m | pointed hood, sloping mantle, bell sleeves, broad robe | a robe in long torn strips | two small eyes deep in the hood / a tear up the back of the robe | Carries what the others take; nobody has seen what is under the hood, the crew included. |
 | **Wick** (`GP_Shadow_04`) | 1.32 m | a head that burns upwards like a candle, on a bell of a cape | a torn hem at the shins, small feet | two upright eyes / a tear up the back of the cape, the lit tip of the flame | The young one: goes in first, through the cat flap. |
 | **Creep** (`GP_Shadow_05`) | 1.60 m | a hump with a mane of smoke, the head hung low in front of it, very long arms | bare two-toed feet | a crack down the chest / a crack in the small of the back; no eyes | Hunts by listening; the light is where something once got in. |
@@ -67,9 +67,9 @@ Names from `common.PALETTE`. Every zone is a paint part of its own on the site: 
 
 ## Build
 
-- One mesh each, body and cloth, on the shared person skeleton with `GP_Shadow_01`'s clips, eye bones and hand slots. Brim, Creep and Plume show no eyes; their eye bones stand where eyes would be and hold nothing.
+- One mesh each, body and cloth, on the shared person skeleton with `GP_Shadow_01`'s clips, eye bones and hand slots. Creep and Plume show no eyes; their eye bones stand where eyes would be and hold nothing.
 - Hands: `long_fingers` of `fresh_people.py` on the skeleton's own finger joints, so `grip`, `point` and `fist` work.
 - **Cloth below the waist** has a row at every height where a leg bends and is weighted by the leg's own stops, as the long skirts of the people are. It is closed all round, both walls are cut along the same diagonal, and the body under it is left out. A coat in two halves was tried on Brim and dropped: its seat gaped in the crouch.
 - **Tears of light in cloth and bodies** are columns of the mesh, not cut in: a cut makes corners on the edges next to it, which opened by up to 11 mm where the back bends. Only the heads, which do not bend, have cut-in lines.
-- **Smoke** is a set of licks, each held by one bone, so that none can wind round a leg. They stand off to the side, where a folding leg does not come.
+- **Smoke** is a set of licks, each held by one bone, so that none can wind round a leg. On the legs they are few and broad (one down each thigh, one down each calf): four thin ones read as thorns.
 - `skirted` is set on all but Creep: they crouch and stride less deeply, as the people in long skirts do.

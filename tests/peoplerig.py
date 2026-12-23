@@ -14,7 +14,7 @@ import paints  # noqa: E402
 
 PEOPLE = [a for a in json.loads((ROOT / "site" / "manifest.json").read_text(encoding="utf-8"))["assets"] if a["id"].startswith("GP_")]
 SHADOWS_ROBED = ("GP_Shadow_02", "GP_Shadow_03", "GP_Shadow_04")
-EYELESS = ("GP_Shadow_02", "GP_Shadow_05", "GP_Shadow_06")                  # no eyes are drawn: their eye bones hold nothing
+EYELESS = ("GP_Shadow_05", "GP_Shadow_06")          # no eyes are drawn: their eye bones hold nothing
 SKIRTED = ("GP_Waitress_01", "GP_FarmerSpouse_01", *SHADOWS_ROBED, "GP_Nordic_01")          # their default outfit has no trousers to join
 EYES = ("Eye_L", "Eye_R")
 IDENTITY = [[1.0, 0.0, 0.0, 0.0], [0.0, 1.0, 0.0, 0.0], [0.0, 0.0, 1.0, 0.0]]
