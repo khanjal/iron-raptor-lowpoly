@@ -43,8 +43,8 @@ def check_script(value, root=ROOT):
     path = repo_path(value, root)
     if not path.endswith(".py") or not any(path.startswith(folder + "/") for folder in SCRIPT_FOLDERS):
         raise Refused(f"the script must be a .py under {', '.join(SCRIPT_FOLDERS)}: {value!r}")
-    tracked = subprocess.run(["git", "ls-files", "-z", "--", f":(literal){path}"], cwd=root, capture_output=True, text=True, check=True).stdout
-    if tracked.split("\0")[0] != path or (Path(root) / path).is_symlink():
+    listing = subprocess.run(["git", "ls-files", "-z", "--", *SCRIPT_FOLDERS], cwd=root, capture_output=True, text=True, check=True).stdout   # nothing typed goes to git
+    if path not in listing.split("\0") or (Path(root) / path).is_symlink():
         raise Refused(f"not a file git tracks: {value!r}")
     return path
 
