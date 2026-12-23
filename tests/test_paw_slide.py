@@ -2,7 +2,7 @@
 Measured on the site's GLBs (no Blender).
 
 A paw is the sole of one foot bone: its lowest vertices at rest, skinned at every frame of the clip. It is planted during the stance part of its
-leg's cycle (the offsets and stance shares quadruped_walk.py builds the gait with, not a guess from its height). While planted, a paw should move back
+leg's cycle (the offsets and stance shares quadruped_walk.py or clips_dogs.py builds the gait with, not a guess from its height). While planted, a paw should move back
 along Z at exactly the body's speed (the mean over the four feet), not move sideways (X) and stay on the floor (Y = 0).
 
     python -m tests.test_paw_slide [ID ...]     prints the numbers for every four-legged animal
@@ -22,6 +22,10 @@ GAITS = {
     "Trot": ({"HindFoot_L": 0.0, "FrontFoot_R": 0.0, "HindFoot_R": 0.5, "FrontFoot_L": 0.5}, {"Front": 0.46, "Hind": 0.46}),
     "Run": ({"HindFoot_L": 0.0, "HindFoot_R": 0.08, "FrontFoot_L": 0.40, "FrontFoot_R": 0.48}, {"Front": 0.20, "Hind": 0.22}),
 }
+# a dog's own gallop (clips_dogs.py) and the dogs that have it
+OWN_GAITS = ("GN_DogRetriever_faceted_01.glb",)
+DOG_RUN = ({"HindFoot_L": 0.0, "HindFoot_R": 0.10, "FrontFoot_R": 0.40, "FrontFoot_L": 0.50}, {"Front": 0.20, "Hind": 0.20})
+DOG_ROLLS = 0.6                                                     # share of a dog's stance the sole lies flat; then the heel comes up and the toes leave last
 # another gallop (clip_gallop.py) with other footfalls; tests/test_wild_clips.py measures it
 OTHER_GALLOPS = {"Bear": ("Run",)}
 LARGE = ("DogCollie", "DogCollieMerle", "DogCollieBrindle", "DogHusky", "DogRetriever", "DogShepherd", "DogStray", "Sheep", "Cow", "Horse", "Pig", "Goat", "DeerBuck", "DeerDoe", "DeerFawn", "Bear")
@@ -35,6 +39,16 @@ EVERY = (*LARGE, *SMALL, *CATS)
 
 def path_of(animal):
     return MODELS / ("GN_Hamster_01.glb" if animal == "Hamster" else f"GN_{animal}_faceted_01.glb")
+
+
+def footfalls(path, clip):
+    """(when each foot lands, the share it stays down) of an animal's clip."""
+    return DOG_RUN if clip == "Run" and path.name in OWN_GAITS else GAITS[clip]
+
+
+def flat_for(path):
+    """The share of its stance an animal's sole lies flat on the floor."""
+    return DOG_ROLLS if path.name in OWN_GAITS else 1.0
 
 
 class Skin:
@@ -93,7 +107,7 @@ class Skin:
 def measure(path, clip):
     """{foot: (sideways cm, along cm, lowest cm, highest cm)} while planted, and the body's speed (m/s)."""
     skin = Skin(path)
-    offsets, stance = GAITS[clip]
+    offsets, stance = footfalls(path, clip)
     times = skin.times(clip)
     start, stride = times[0], times[-1] - times[0]
     frames = len(times) - 1
@@ -125,10 +139,10 @@ def measure(path, clip):
 
 
 def swing_and_stance(path, clip):
-    """{foot: (clearance, % of the leg's length, lowest cm of any paw vertex while planted, most cm a sole vertex leaves its rest height while planted)}.
+    """{foot: (clearance, % of the leg's length, lowest cm of any paw vertex while planted, most cm a sole vertex leaves its rest height while the sole is to lie flat)}.
     The clearance is the highest the lowest point of the whole paw gets during its swing."""
     skin = Skin(path)
-    offsets, stance = GAITS[clip]
+    offsets, stance = footfalls(path, clip)
     times = skin.times(clip)
     start, stride = times[0], times[-1] - times[0]
     leg = skin.height("FrontUpper_L")
@@ -140,9 +154,11 @@ def swing_and_stance(path, clip):
         for i, pose in enumerate(poses):
             phase = ((times[i] - start) / stride - offset + 1e-4) % 1.0 - 1e-4
             lowest = min(skin.place(pose, v)[1] for v in paw)
-            if phase < stance["Front" if foot.startswith("Front") else "Hind"] - 1e-4:
+            share = stance["Front" if foot.startswith("Front") else "Hind"]
+            if phase < share - 1e-4:
                 low = min(low, lowest)
-                tilt = max(tilt, max(abs(skin.place(pose, v)[1] - v[0][1]) for v in sole))
+                if phase <= share * flat_for(path):
+                    tilt = max(tilt, max(abs(skin.place(pose, v)[1] - v[0][1]) for v in sole))
             else:
                 clear = max(clear, lowest)
         out[foot] = (clear / leg * 100, low * 100, tilt * 100)

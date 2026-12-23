@@ -14,9 +14,10 @@ Each foot is placed by its toe (the front-most vertices of its sole): while down
 (duty / rate)), and lifts its heel late in the stance so the toe leaves last. In the swing it starts and ends with the ground's speed, so it lands without
 skidding, clears the floor by `lift`, and folds its wrist or fetlock back by `fold`. The top of a leg slides forward and back with the foot (`slide`); a
 leg marked `stiff` also rises and sinks to stay nearly straight while down (a horse's front leg). A two-bone solve (clip_kit.plant) does the rest.
+`fold_curve`, `tuck` and `sink` shape the swing and seat the leg's top.
 
 The body: `bob` (height), `pitch`, `flex` (spine arch: positive hunches), `neck` and `head` are (mean, amplitude, peak time), the value being
-mean + amplitude * cos(2 pi (t - peak)). `tail` is the lift of the three tail bones, `tail_wave` their swing.
+mean + amplitude * cos(2 pi (t - peak)); `bob2` adds a wave twice as fast. `tail` is the lift of the three tail bones, `tail_wave` their swing.
 """
 
 import math
@@ -40,6 +41,10 @@ DEFAULTS = {                         # a horse: transverse gallop on the right l
     "splay": {"Front": 0.0, "Hind": 0.0},        # share of that and of the width that the top of the leg makes itself
     "lift": {"Front": 0.25, "Hind": 0.22},       # the toe's height in mid swing
     "fold": {"Front": 105.0, "Hind": 80.0},      # wrist / fetlock fold in the swing
+    "fold_curve": {"Front": ((0.32, 1.0), (0.55, 0.7), (0.85, 0.0)),    # (share of the swing, share of the fold); toe-off and landing are fixed
+                   "Hind": ((0.32, 1.0), (0.55, 0.7), (0.85, 0.0))},
+    "tuck": {"Front": 0.0, "Hind": 0.0},         # the toe passes this far back of its straight way in mid swing
+    "sink": {"Front": 0.0, "Hind": 0.0},         # the top of the leg sits this far down inside the body
     "heel": {"Front": 30.0, "Hind": 30.0},       # heel up at toe-off
     "slide": {"Front": 0.28, "Hind": 0.12},      # share of the toe's travel that the top of the leg makes itself
     "stiff": {"Front": 1.0, "Hind": 0.0},        # 1: the leg stays nearly straight while down
@@ -47,6 +52,8 @@ DEFAULTS = {                         # a horse: transverse gallop on the right l
     "shift_limit": 0.16,             # the most a leg's top moves up or down
     "drop": 0.025,                   # the whole body rides this much below its rest height
     "bob": (0.0, 0.028, 0.84),       # highest in the gathered flight
+    "bob2": (0.0, 0.0),              # a second, twice a stride: (amplitude, peak time), for a walk or a trot
+    "sway": (0.0, 0.0),              # hips against chest once a stride: degrees of (yaw, roll)
     "pitch": (1.0, 4.0, 0.52),       # front lowest as the front legs carry
     "flex": (0.0, 2.0, 0.90),
     "neck": (20.0, 8.0, 0.50),       # the neck reaches out, and nods down as the front legs land
@@ -130,17 +137,19 @@ def legs_of(rig):
 
 def body(rig, t, p, legs):
     """Height, pitch, spine, neck, head, ears and tail."""
-    lift = legs.length * (wave(t, p["bob"]) - p["drop"])
+    twice, peak = p["bob2"]
+    lift = legs.length * (wave(t, p["bob"]) + twice * math.cos(4 * math.pi * (t - peak)) - p["drop"])
+    yaw, roll = (angle * math.sin(2 * math.pi * t) for angle in p["sway"])
     pitch = wave(t, p["pitch"])
     hips = rig.pose.bones["Hips"]
     head = hips.head.copy()
     ends = [legs.feet[f]["top"] for f in ("LF", "LH")]
     centre = Vector((0.0, (ends[0].y + ends[1].y) / 2, (ends[0].z + ends[1].z) / 2))
     moved = Matrix.Rotation(math.radians(pitch), 3, "X") @ (head - centre) + centre - head
-    kit.turn(rig, "Hips", x=pitch, shift=moved + Vector((0, 0, lift)))
+    kit.turn(rig, "Hips", x=pitch, y=roll, z=-yaw, shift=moved + Vector((0, 0, lift)))
     flex = wave(t, p["flex"])
     kit.turn(rig, "Spine", x=flex)
-    kit.turn(rig, "Chest", x=flex)
+    kit.turn(rig, "Chest", x=flex, y=-roll, z=2 * yaw)
     neck = wave(t, p["neck"])
     kit.turn(rig, "Neck1", x=neck * 0.65 - 2 * flex)
     kit.turn(rig, "Neck2", x=neck * 0.35)
@@ -168,9 +177,10 @@ def toe_path(t, foot, p, legs):
     start, stop = mid + span / 2, mid - span / 2
     u2, u3 = u * u, u * u * u
     back = (start * (2 * u3 - 3 * u2 + 1) + stop * (3 * u2 - 2 * u3)) + slope * (u3 - 2 * u2 + u) + slope * (u3 - u2)
+    back += p["tuck"][end] * legs.length * math.sin(math.pi * u) ** 2
     up = p["lift"][end] * legs.length * math.sin(math.pi * u ** 0.8) ** 1.2
     fold = p["fold"][end]
-    turn = kit.curve(u, [(0.0, heel), (0.32, fold), (0.55, fold * 0.7), (0.85, 0.0), (1.0, 0.0)])
+    turn = kit.curve(u, [(0.0, heel), *((at, fold * share) for at, share in p["fold_curve"][end]), (1.0, 0.0)])
     return (back, up), turn, None, u
 
 
@@ -206,7 +216,7 @@ def _top_shift(legs, foot, p, back, stance, swing):
         mid = p["centre"][end] * legs.length
         rise = (_fit(legs, foot, p, mid + span / 2) * (1.0 - smooth(swing / 0.35))
                 + _fit(legs, foot, p, mid - span / 2) * smooth((swing - 0.65) / 0.35))
-    return Vector((p["splay"][end] * _out(foot, p, legs, swing), p["slide"][end] * back, rise))
+    return Vector((p["splay"][end] * _out(foot, p, legs, swing), p["slide"][end] * back, rise - p["sink"][end] * legs.length))
 
 
 def place(rig, t, foot, p, legs):

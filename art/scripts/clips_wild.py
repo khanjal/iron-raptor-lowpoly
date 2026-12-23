@@ -325,10 +325,10 @@ CLIPS = {
 }
 
 
-def add(key, rig):
-    """Key the species' own clips after its Idle and Walk. A rig cannot mix Euler and quaternion clips, so the old ones are converted; a species with
+def add(key, rig, table=None):
+    """Key the species' own clips (of `table`, or of CLIPS) after its Idle and Walk. A rig cannot mix Euler and quaternion clips, so the old ones are converted; a species with
     none of its own is left as it was."""
-    mine = CLIPS.get(key)
+    mine = (table or CLIPS).get(key)
     if not mine:
         return
     for name, (pose, seconds, fps, loop) in mine.items():

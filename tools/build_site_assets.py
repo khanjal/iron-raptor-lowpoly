@@ -131,7 +131,9 @@ def run_animal(g, key):
         ns = runpy.run_path(str(SCRIPTS / "gn_birds.py"), init_globals={"SPECIES_LIST": [key]}, run_name="__main__")
         return ns, g.get("bird_clips", {}).get(key, [])            # a bird has no walk yet; the tom turkey has his Display
     ns = runpy.run_path(str(SCRIPTS / "gn_animals.py"), init_globals={"SPECIES_LIST": [key], "STYLES_LIST": ["faceted"]}, run_name="__main__")
-    return ns, g["clips"] + (g.get("dog_clips", []) if key in species_pets.DOGS else [])
+    import clips_dogs
+    clips = g["clips"] + (g.get("dog_clips", []) if key in species_pets.DOGS else [])
+    return ns, [c for c in clips if c not in clips_dogs.CLIPS.get(key, {})]          # a dog with gaits of its own gets no shared ones
 
 
 def add_clip(rig, anim_prefix, clip, key, report):
@@ -176,6 +178,8 @@ def build_animals(g):
                 add_clip(rig, anim_prefix, clip, key, report)
             import clips_wild
             clips_wild.add(key, rig)                                          # the bear's and the deer's own clips
+            import clips_dogs
+            clips_dogs.add(key, rig)                                          # a dog's own Walk, Trot and Run
             import species_small
             species_small.finish(key, rig, ns["mesh"])                        # a small one is drawn large, shrunk once its clips are keyed
             common.export_glb(coll, aid)

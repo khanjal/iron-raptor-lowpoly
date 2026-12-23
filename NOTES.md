@@ -784,3 +784,26 @@ GB_Bathhouse_01 and GB_Pavilion_01 (same brief), `art/scripts/camp_bathhouse.py`
 - `RS_HostStand_01`'s top slopes down to the host now, with the lamp on the guest's edge.
 - A cow bell stands on its clapper: the ball hangs 17 mm below the rim on purpose, as on a real one that hangs from a strap.
 - The site goes to 1,789 models.
+
+## Legs that swing (2026-12-22)
+
+**Still to be fixed**, in this order: horse, cow, goat and pig (Walk); the deer's Bolt and the bear's Run. How far the top of the leg slides along the body, end to end, shoulder / hip, as a share of the joint's height (`python -m tests.test_leg_tops`; `KNOWN` there holds each to what it does now):
+
+| Animal | Clip | Shoulder | Hip |
+| --- | --- | --- | --- |
+| Horse | Walk | 31 cm (25 %) | 31 cm (23 %) |
+| Cow | Walk | 27 cm (25 %) | 27 cm (24 %) |
+| Goat | Walk | 14 cm (22 %) | 14 cm (22 %) |
+| Pig | Walk | 12 cm (21 %) | 12 cm (21 %) |
+| Deer, doe and buck | Bolt | 28-29 cm (43 %) | 16-17 cm (22 %) |
+| Deer, fawn | Bolt | 18 cm (43 %) | 11 cm (22 %) |
+| Black bear | Run | 25 cm (41 %) | 13 cm (20 %) |
+| Deer | Walk | 5-10 cm (13-15 %) | 5-10 cm (11-12 %) |
+
+Fine as they are: sheep, fox, cats, the bear's Walk. Raccoon, opossum, skunk and kitten are over the share, but it is 2-3 cm and does not show.
+
+**Done:** the retriever's Walk, Trot and Run (`clips_dogs.py`, on the engine of `clip_gallop.py`). Speeds and loop lengths, old to new: Walk 1.09 to 1.25 m/s, 0.617 to 0.533 s; Trot 2.60 to 2.67 m/s, 0.267 to 0.333 s; Run 6.85 to 6.12 m/s, 0.250 to 0.333 s. **Looked at:** film strips from the side, before and after.
+
+**Left on the retriever:** the front paws fold and lift too little in the swing; an upper leg stands 10-16 mm above the back in some keys (`BACK_KNOWN` in `tests/test_leg_tops.py`). `fold_curve`, `tuck` and `sink` of `clip_gallop.py` are there for it and not used yet.
+
+**The other nine dogs** still have the old gaits (their tops slide 36-73 % of the leg). Settings for them are prepared in `clips_dogs.BREEDS`, neither built nor looked at.

@@ -24,7 +24,6 @@ STANDING = ("Idle", "Alert", "Graze", "Eat", "RearUp")
 LIFTED = {"RearUp": FEET[:2]}          # the feet that a standing clip does take off the floor
 KNOWN = {                              # legs that still cross in older clips: to be fixed in a change of its own, and taken off this list there
     **{f"GN_Dog{dog}_faceted_01": ("Trot",) for dog in ("Beagle", "Collie", "CollieBrindle", "CollieMerle", "Husky")},
-    "GN_DogRetriever_faceted_01": ("Walk", "Trot", "Run"),
     "GN_DogStray_faceted_01": ("Walk", "Trot"),
 }
 PAIRS = tuple(itertools.combinations([(end, side) for end in ("Front", "Hind") for side in "LR"], 2))
