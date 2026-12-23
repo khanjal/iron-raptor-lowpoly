@@ -28,18 +28,20 @@ PANELS = {
         ("from the player's eyes", "eye", 1), ("thumb side", ((.15, -1, .1), (0, 0, 1), .06), -1),
         ("palm side", ((.1, -.1, -1), (1, 0, 0), .06), -1))]
     + [("fist: front", "fist", ((1, -.3, .1), (0, 0, 1), .06), -1), ("point: three-quarter", "point", ((.6, -.7, .5), (0, 0, 1), .06), -1),
-       ("fist: three-quarter below", "fist", ((.5, -.6, -.6), (0, 0, 1), .06), -1)]}
-EYE = {"open": (20, 12, 42), "fist": (30, 15, 38), "point": (30, 12, 32)}     # as fp_hands_views.EYE_TURNS, both hands alike
+       ("fist: three-quarter below", "fist", ((.5, -.6, -.6), (0, 0, 1), .06), -1)],
+    "game": [(label, name, "game", 1) for label, name in (("open", "open"), ("holding the ball", "ball"), ("pointing", "point"), ("fist", "fist"))]}
+EYE = {"open": (20, 12, 42), "fist": (30, 15, 38), "point": (30, 12, 32), "ball": (140, 25, 40)}     # as fp_hands_views.EYE_TURNS, both hands alike
 
 
 def sheet(name):
     from PIL import Image, ImageDraw
     panels = PANELS[name]
-    rows = (len(panels) + 2) // 3
-    whole = Image.new("RGB", (3 * SIZE, rows * (SIZE + 30)), "white")
+    across = 2 if name == "game" else 3
+    rows = (len(panels) + across - 1) // across
+    whole = Image.new("RGB", (across * SIZE, rows * (SIZE + 30)), "white")
     pen = ImageDraw.Draw(whole)
     for n, panel in enumerate(panels):
-        x, y = n % 3 * SIZE, n // 3 * (SIZE + 30)
+        x, y = n % across * SIZE, n // across * (SIZE + 30)
         whole.paste(Image.open(OUT / f"cage_{name}_{n}.png"), (x, y + 30))
         pen.text((x + 10, y + 8), panel[0], fill="black", font_size=18)
     whole.save(OUT / f"new_{name}.png")
@@ -56,6 +58,7 @@ class CageStudio(base.Studio):
         import fp_hands as fh
         import fp_hands_pose as fp
         self.bpy, self.common, self.fp, self.fh = bpy, common, fp, fh
+        self.stand = []
         bpy.ops.wm.read_factory_settings(use_empty=True)
         frame = fh.Frame(fh.looks.LOOKS["grey"])
         skins = cage.arm_skins(frame)
@@ -92,7 +95,10 @@ class CageStudio(base.Studio):
             obj.matrix_world, obj.hide_render = Matrix(), False
         points = self.pose("l", pose)
         self.camera.data.sensor_fit = "AUTO"
-        if view == "eye":
+        self.clear()
+        if view == "game":
+            self.at_play(pose_name, pose)
+        elif view == "eye":
             self.pose("r", self.fp.mirrored_pose(pose))
             self.before_eyes(EYE[pose_name])
             self.eyes()
@@ -103,6 +109,38 @@ class CageStudio(base.Studio):
             seen = [points[i] for i in points if arm.skin.verts[i].x > arm.head["hand_l"].x - behind]
             self.frame(seen, Vector(way), Vector(up), 1.1)
         self.render(f"cage_{name}_{n}")
+
+    def at_play(self, pose_name, pose):
+        """Both hands from the eyes, the camera narrowed until they fill the picture; the elbow ends fall outside it."""
+        from mathutils import Matrix, Vector
+        other = self.fp.unpacked(self.solved["open"]) if pose_name == "ball" else pose
+        both = {"l": self.pose("l", pose), "r": self.pose("r", self.fp.mirrored_pose(other))}
+        self.before_eyes(EYE[pose_name])
+        if pose_name == "ball":
+            import fp_hand_cage_poses as poses
+            self.ball(self.objects["l"].matrix_world @ poses.ball_centre(self.arms["l"]), self.arms["l"].frame.look["ball"])
+        hands, ends = [], []
+        for side, points in both.items():
+            arm, move = self.arms[side], self.objects[side].matrix_world
+            for i, p in points.items():
+                along = (arm.skin.verts[i].x - arm.head[f"hand_{side}"].x) * arm.sgn
+                (hands if along > -.02 else ends if along < -.23 else []).append(move @ p)
+        if pose_name == "ball":
+            hands += [v.co.copy() for v in self.stand[-1].data.vertices]
+        spans = [(min(p[k] for p in hands), max(p[k] for p in hands)) for k in range(3)]
+        middle = Vector([sum(s) / 2 for s in spans])
+        self.aim(Vector(), middle, Vector((0, 0, 1)))
+        back = self.camera.matrix_world.inverted()
+
+        def reach(p):
+            q = back @ p
+            return max(abs(q.x), abs(q.y)) / max(1e-6, -q.z)
+
+        half = max(map(reach, hands)) * 1.08
+        data = self.camera.data
+        data.sensor_fit, data.sensor_width, data.sensor_height, data.lens = "VERTICAL", 36, 36, 18 / half
+        seen = sum((back @ p).z < 0 and reach(p) < half for p in ends)
+        print(f"GAME {pose_name}: field {math.degrees(2 * math.atan(half)):.0f} deg, elbow-end points in the picture {seen} of {len(ends)}")
 
     def before_eyes(self, turns):
         """Both hands ahead of and below the eyes, fingers away."""
