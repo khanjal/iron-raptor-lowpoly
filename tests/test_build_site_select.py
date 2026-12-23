@@ -19,7 +19,7 @@ def functions(*names):
     return [space[name] for name in names]
 
 
-command_line, names_of, select = functions("command_line", "names_of", "select")
+command_line, names_of, select, chosen = functions("command_line", "names_of", "select", "chosen")
 BUILD = {"a": {"ids": ["A1", "A2"]}, "b": {"ids": ["B1"]}, "folk": {"kind": "people", "people": {"farmer": "GP_Farmer_01"}}}
 
 
@@ -42,6 +42,12 @@ class Choosing(unittest.TestCase):
         for groups, only in ((["c"], None), ([""], None), (None, ["A3"]), (["a"], ["B1"]), (["folk"], ["GP_Farmer_01"])):
             with self.assertRaises(ValueError, msg=(groups, only)):
                 select(groups, only, "1/2", BUILD)
+
+    def test_through_the_mcp_only_is_judged_too(self):
+        self.assertEqual(chosen(["a", "folk"], ["farmer"], [], {"PART": "2/2"}, BUILD), (["folk"], ["farmer"]))
+        with self.assertRaises(ValueError):
+            chosen(["a"], ["cow"], [], {}, BUILD)
+        self.assertEqual(chosen(None, None, ["--only", "B1"], {}, BUILD), (["b"], ["B1"]))
 
     def test_every_group_of_the_catalog_has_names(self):
         for name, group in catalog.BUILD.items():
