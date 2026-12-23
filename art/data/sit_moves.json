@@ -17,10 +17,10 @@
   "dangle": false,
   "events": {
    "SitDown": {
-    "seat": 1.1
+    "seat": 1.0
    },
    "StandUp": {
-    "off": 0.62
+    "off": 0.68
    }
   }
  },
@@ -31,10 +31,10 @@
   "dangle": true,
   "events": {
    "SitDown": {
-    "seat": 1.1
+    "seat": 1.0
    },
    "StandUp": {
-    "off": 0.62
+    "off": 0.68
    }
   }
  },
@@ -45,10 +45,10 @@
   "dangle": true,
   "events": {
    "SitDown": {
-    "seat": 1.1
+    "seat": 1.0
    },
    "StandUp": {
-    "off": 0.62
+    "off": 0.68
    }
   }
  },
@@ -59,10 +59,10 @@
   "dangle": true,
   "events": {
    "SitDown": {
-    "seat": 1.1
+    "seat": 1.0
    },
    "StandUp": {
-    "off": 0.62
+    "off": 0.68
    }
   }
  },
@@ -73,10 +73,10 @@
   "dangle": true,
   "events": {
    "SitDown": {
-    "seat": 1.1
+    "seat": 1.0
    },
    "StandUp": {
-    "off": 0.62
+    "off": 0.68
    }
   }
  },
@@ -87,10 +87,10 @@
   "dangle": false,
   "events": {
    "SitDown": {
-    "seat": 1.1
+    "seat": 1.0
    },
    "StandUp": {
-    "off": 0.62
+    "off": 0.68
    }
   }
  },
@@ -101,10 +101,10 @@
   "dangle": false,
   "events": {
    "SitDown": {
-    "seat": 1.1
+    "seat": 1.0
    },
    "StandUp": {
-    "off": 0.62
+    "off": 0.68
    }
   }
  },
@@ -115,10 +115,10 @@
   "dangle": false,
   "events": {
    "SitDown": {
-    "seat": 1.1
+    "seat": 1.0
    },
    "StandUp": {
-    "off": 0.62
+    "off": 0.68
    }
   }
  },
@@ -129,10 +129,10 @@
   "dangle": false,
   "events": {
    "SitDown": {
-    "seat": 1.1
+    "seat": 1.0
    },
    "StandUp": {
-    "off": 0.62
+    "off": 0.68
    }
   }
  },
@@ -143,10 +143,10 @@
   "dangle": false,
   "events": {
    "SitDown": {
-    "seat": 1.1
+    "seat": 1.0
    },
    "StandUp": {
-    "off": 0.62
+    "off": 0.68
    }
   }
  },
@@ -157,10 +157,10 @@
   "dangle": true,
   "events": {
    "SitDown": {
-    "seat": 1.1
+    "seat": 1.0
    },
    "StandUp": {
-    "off": 0.62
+    "off": 0.68
    }
   }
  },
@@ -171,10 +171,10 @@
   "dangle": true,
   "events": {
    "SitDown": {
-    "seat": 1.1
+    "seat": 1.0
    },
    "StandUp": {
-    "off": 0.62
+    "off": 0.68
    }
   }
  }
