@@ -57,14 +57,14 @@ def astronaut(name):
         heel = Vector(ankle)
         kit.tube(p, kit.DARK, [tuple(heel + Vector((0, 0.02, -0.1))), tuple(heel + Vector((0, -0.15, -0.12)))], [0.1, 0.085], n=6)
         kit.tube(p, kit.SILVER, [tuple(heel + Vector((0, 0.01, -0.01))), tuple(heel + Vector((0, 0.015, -0.07)))], [0.095, 0.095], n=6, ends=False)
-    kit.tube(p, kit.SUIT, [(-0.26, 0, 0.34), (-0.48, -0.03, 0.08)], [0.11, 0.09], n=6)
-    kit.tube(p, kit.SUIT, [(-0.48, -0.03, 0.08), (-0.55, -0.22, -0.1)], [0.09, 0.078], n=6)
-    glove_hand(p, (-0.56, -0.25, -0.13), (-0.25, -0.65, -0.7))
-    elbow = (0.62, -0.02, 0.36)
-    kit.tube(p, kit.SUIT, [(0.26, 0, 0.34), elbow], [0.11, 0.09], n=6)
-    with kit.part(p, "Arm_R", elbow, axis="y", limit=45.0):
-        kit.tube(p, kit.SUIT, [elbow, (0.72, -0.04, 0.74)], [0.092, 0.078], n=6)
-        glove_hand(p, (0.73, -0.04, 0.8), (0.18, 0, 1))
+    kit.tube(p, kit.SUIT, [(0.26, 0, 0.34), (0.48, -0.03, 0.08)], [0.11, 0.09], n=6)
+    kit.tube(p, kit.SUIT, [(0.48, -0.03, 0.08), (0.55, -0.22, -0.1)], [0.09, 0.078], n=6)
+    glove_hand(p, (0.56, -0.25, -0.13), (0.25, -0.65, -0.7))
+    with kit.part(p, "Arm_R", (-0.27, 0, 0.34), axis="y", limit=45.0):
+        elbow = (-0.62, -0.02, 0.36)
+        kit.tube(p, kit.SUIT, [(-0.27, 0, 0.34), elbow], [0.11, 0.09], n=6)
+        kit.tube(p, kit.SUIT, [elbow, (-0.72, -0.04, 0.74)], [0.092, 0.078], n=6)
+        glove_hand(p, (-0.73, -0.04, 0.8), (-0.18, 0, 1))
     return p.finish()
 
 
@@ -107,16 +107,16 @@ def seat(p, x):
 
 def driver(p):
     """The astronaut at the wheel, the left arm resting along the door."""
-    x = -0.38
+    x = 0.38
     p.loft_rings(kit.SUIT, [common.ring_z(z, x, y, hx, hy, n=8, p=2.5) for z, y, hx, hy in
                             ((-0.05, 0.38, 0.17, 0.14), (0.25, 0.42, 0.21, 0.16), (0.52, 0.47, 0.23, 0.15), (0.63, 0.48, 0.14, 0.11))])
     kit.globe(p, (x, 0.42, 0.84), (0.23, 0.23, 0.23), visor, n=10, rings=6)
     for side in (-1, 1):
         knee = (x + side * 0.17, -0.12, 0.1)
         kit.tube(p, kit.SUIT, [(x + side * 0.11, 0.34, -0.02), knee], [0.1, 0.085], n=5)
-    kit.tube(p, kit.SUIT, [(x + 0.23, 0.45, 0.48), (x + 0.3, 0.16, 0.28), (x + 0.11, -0.16, 0.38)], [0.085, 0.075, 0.062], n=5)
-    kit.tube(p, kit.SUIT, [(x - 0.23, 0.45, 0.48), (-0.8, 0.3, 0.26), (-0.82, -0.06, 0.24)], [0.085, 0.078, 0.065], n=5)
-    for wrist in ((x + 0.09, -0.19, 0.39), (-0.82, -0.13, 0.245)):
+    kit.tube(p, kit.SUIT, [(x - 0.23, 0.45, 0.48), (x - 0.3, 0.16, 0.28), (x - 0.11, -0.16, 0.38)], [0.085, 0.075, 0.062], n=5)
+    kit.tube(p, kit.SUIT, [(x + 0.23, 0.45, 0.48), (0.8, 0.3, 0.26), (0.82, -0.06, 0.24)], [0.085, 0.078, 0.065], n=5)
+    for wrist in ((x - 0.09, -0.19, 0.39), (0.82, -0.13, 0.245)):
         kit.tube(p, kit.PALE, [wrist, (wrist[0] - 0.01, wrist[1] - 0.09, wrist[2])], [0.062, 0.055], n=5)
 
 
@@ -125,12 +125,12 @@ def car_astronaut(name):
     car_body(p)
     for x in (-0.38, 0.38):
         seat(p, x)
-    around = [(-0.38 + 0.19 * cos(k * pi / 4), -0.3, 0.33 + 0.19 * sin(k * pi / 4)) for k in range(9)]
+    around = [(0.38 + 0.19 * cos(k * pi / 4), -0.3, 0.33 + 0.19 * sin(k * pi / 4)) for k in range(9)]
     kit.tube(p, kit.BLACK, around, [0.025] * 9, n=4, ends=False)
-    kit.tube(p, kit.BLACK, [(-0.57, -0.3, 0.33), (-0.19, -0.3, 0.33)], [0.02, 0.02], n=4, ends=False)
-    kit.tube(p, kit.DARK, [(-0.38, -0.3, 0.33), (-0.38, -0.48, 0.18)], [0.035, 0.035], n=6, ends=False)
+    kit.tube(p, kit.BLACK, [(0.19, -0.3, 0.33), (0.57, -0.3, 0.33)], [0.02, 0.02], n=4, ends=False)
+    kit.tube(p, kit.DARK, [(0.38, -0.3, 0.33), (0.38, -0.48, 0.18)], [0.035, 0.035], n=6, ends=False)
     driver(p)
-    for side, role in ((-1, "Lamp_Head_L"), (1, "Lamp_Head_R")):
+    for side, role in ((1, "Lamp_Head_L"), (-1, "Lamp_Head_R")):
         with kit.lamp(p, role, (side * 0.5, -1.93, 0.05)):
             kit.globe(p, (side * 0.5, -1.9, 0.07), (0.15, 0.13, 0.1), lambda d: "glow_white", n=8, rings=4)
     made = p.finish()

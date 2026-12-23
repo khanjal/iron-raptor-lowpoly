@@ -2661,7 +2661,7 @@
   "corn_green": "Front plants",
   "leaf_dark": "Back plants"
  },
- "SP_Probe_Voyager_01": {"$main": "Dish", "metal_galv": "Boom and whips", "metal_dark": "Body and struts", "office_grey": "Instruments and feed", "gold": "Record and box"},
+ "SP_Probe_Voyager_01": {"$main": "Dish", "metal_galv": "Boom and whips", "metal_dark": "Body and struts", "office_grey": "Instruments and feed", "black": "Power cylinders"},
  "SP_Rover_01": {"$main": "Wheels and deck", "enamel_white": "Body and head", "metal_galv": "Legs and arm", "office_grey": "Hubs and fins"},
  "SP_Satellite_Sputnik_01": {"$main": "Antennae and seam", "metal_galv": "Ball"},
  "SP_Station_01": {"$main": "Solar cells", "enamel_white": "Modules and radiators", "office_grey": "Truss and nodes", "metal_galv": "Masts", "alien_gold": "Cell lines"},

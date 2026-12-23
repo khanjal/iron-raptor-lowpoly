@@ -159,15 +159,16 @@ def disc(p, colour, centre, radius, depth, axis="z", n=10):
 
 
 def dish(p, colour, centre, radius, depth, facing, n=14):
-    """A shallow bowl opening towards `facing`, with a rim and a back."""
+    """A shallow bowl opening towards `facing`: a front, and a back of its own behind it, joined at the rim."""
     c, f = Vector(centre), Vector(facing).normalized()
     u = f.orthogonal().normalized()
     v = f.cross(u)
     rim = ring(c, u, v, radius, radius, n)
-    half = ring(c - f * depth * 0.75, u, v, radius * 0.55, radius * 0.55, n)
-    deep, back = c - f * depth, c - f * depth * 1.45
-    for k in range(n):
-        j = (k + 1) % n
-        p.poly(colour, [rim[k], rim[j], half[j], half[k]], toward=c + f * radius * 2)
-        p.poly(colour, [half[k], half[j], deep], toward=c + f * radius * 2)
-        p.poly(colour, [rim[k], rim[j], back], away_from=c + f * radius * 2)
+    front = c + f * radius * 2
+    for mid, tip, side in ((0.75, 1.0, {"toward": front}), (1.05, 1.45, {"away_from": front})):
+        half = ring(c - f * depth * mid, u, v, radius * 0.55, radius * 0.55, n)
+        end = c - f * depth * tip
+        for k in range(n):
+            j = (k + 1) % n
+            p.poly(colour, [rim[k], rim[j], half[j], half[k]], **side)
+            p.poly(colour, [half[k], half[j], end], **side)

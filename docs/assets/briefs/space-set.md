@@ -13,9 +13,9 @@ Models are built at real size (metres). The game multiplies by the factor: small
 | `SP_Telescope_Hubble_01` | Hubble | tube 13.2 m long, 4.2 m across; door about 3 m, opens 105 degrees; two panels about 7.6 x 2.45 m (NASA, ESA fact sheets); 20.7 m tip to tip | 0.8 | 11 m |
 | `SP_Telescope_Webb_01` | James Webb | mirror 6.5 m of 18 hexagons 1.32 m across; second mirror 0.74 m; sunshield 21.2 x 14.2 m, five layers (NASA) | 0.6 | 13 m |
 | `SP_Probe_Voyager_01` | Voyager | dish 3.66 m; magnetometer boom 13 m (NASA); record about 0.30 m (estimate); 18.2 m from boom tip to the far arm | 0.8 | 13 m |
-| `SP_Satellite_Sputnik_01` | Sputnik | ball 0.58 m; four aerials, nearly 3 m (ESA); two shorter, about 2.4 m (estimate); 2.63 m over all as they lie | 2 | 6 m |
+| `SP_Satellite_Sputnik_01` | Sputnik | ball 0.58 m; four aerials, nearly 3 m (ESA); two shorter, about 2.4 m (estimate); 2.72 m over all as they lie | 2 | 6 m |
 | `SP_Station_01` | station like the real one | 109 x 73 m; truss 94 m (NASA); eight array wings about 35 x 12 m, modules about 4.3 m across (estimates) | 0.2 | 22 m |
-| `SP_Rover_01` | rover | 3.0 x 2.7 x 2.2 m, six wheels 0.525 m (NASA); 4.1 m with the arm folded in front | 1.2 | 3.6 m |
+| `SP_Rover_01` | rover | 3.0 x 2.7 x 2.2 m, six wheels 0.525 m (NASA); the arm folds inside the 3 m | 1.2 | 3.6 m |
 | `SP_Satellite_01` | plain satellite | bus 2 x 2 x 2.4 m, two panels 4.8 x 1.8 m, 14.1 m tip to tip (own design) | 0.8 | 10 m |
 | `SP_Rock_01`, `_02`, `_03` | rocks | 1.75, 6.2 and 9.8 m (own) | 1 | as built |
 | `SP_RockCluster_01` | small cluster | 6.6 m (own) | 1 | as built |
@@ -36,12 +36,12 @@ Each row: part (size, where), and what it sits on. **Bold** parts are nodes of t
 
 | Model | Parts |
 |---|---|
-| Hubble | silver tube (4.2 m, front two thirds narrower 3.1 m) on the wider aft bay (4.2 m); **Door** (3 m disc, open 105 degrees on the front rim); **Panel_L**, **Panel_R** (7.6 x 2.45 m, on arms at mid tube); **Dish_1**, **Dish_2** (1.3 m, on short booms) |
-| Webb | **Sunshield** (five thin kite-shaped layers 21 x 14 m, pointed, the sides drawn in, 0.5 m of air apart, the top silver) on a mast; bus box under it; 18 gold hexagons (1.32 m) on a black back, on a short tower; **SecondMirror** (0.8 m) where three arms meet in front |
-| Voyager | **Dish** (3.66 m, white) on a ten-sided bus (1.8 m); **RecordDisc** (gold, 0.3 m, on the bus side); **Boom** (13 m, thin lattice) one side; instrument boom with boxes opposite; power cylinders on a third arm; two thin whip aerials |
-| Sputnik | ball (0.58 m); four **Aerial_1..4** swept back from the front half |
+| Hubble | silver tube (4.2 m, front two thirds narrower 3.1 m) on the wider aft bay (4.2 m); **Door** (3.1 m disc, built open 105 degrees on the front rim; its travel shuts it); **Panel_L**, **Panel_R** (7.6 x 2.45 m, on arms at mid tube); **Dish_1**, **Dish_2** (1.3 m, on booms on short stubs; they fold forward along the tube) |
+| Webb | **Sunshield** (five thin kite-shaped layers 21 x 14 m, pointed, the sides drawn in, 0.5 m of air apart, the top silver) on a mast; bus box under it; 18 gold hexagons (1.32 m, a flat side up, in columns of 3, 4, 5, 4 and 3 with the middle one missing) on a black back, on a short tower; **SecondMirror** (0.8 m) where three arms meet in front |
+| Voyager | **Dish** (3.66 m, white) on a ten-sided bus (1.8 m); **RecordDisc** (gold, 0.3 m, on the upper side of the bus); **Boom** (13 m, thin lattice) one side; instrument boom with boxes opposite; power cylinders on a third arm; two thin whip aerials |
+| Sputnik | ball (0.58 m); four **Aerial_1..4** swept back, each starting on the ball's surface |
 | Station | truss (94 m) with collars; eight **Array_*** wings (two gold-brown blankets each, fine lines); two **Radiator_*** fans of three white panels; a line of six modules, four side modules, a dome below; **Lamp_Port**, **Lamp_Starboard** at the truss ends |
-| Rover | flat deck box; rocker-bogie legs both sides; six cleated wheels (0.72 m with cleats, a gap to the body); **Head** (camera box on a mast, turns about Z); **Dish**; arm folded at the front; clean flat underside |
+| Rover | flat deck box; rocker-bogie legs both sides; six cleated wheels (0.525 m, a gap to the body); **Head** (camera box on a mast, turns about Z); **Dish**; arm folded at the front; clean flat underside |
 | Plain satellite | gold-foil bus; **Panel_L**, **Panel_R**; **Dish** below; **Lamp_Blink** (top, red) |
 | Rocks | one lumpy solid each, 1.5, 6 and 9 m; the two larger have craters; the cluster is seven separate rocks with air between |
 | Bent panel | panel frame with blue cells, folded once, one strut hanging from it |
@@ -49,7 +49,7 @@ Each row: part (size, where), and what it sits on. **Bold** parts are nodes of t
 | Tank | cylinder with domed ends, two bands, a valve stub |
 | Rocket stage | hollow white cylinder open at the tank end, copper dome and bottles inside, a scorched foot, one hollow bell aft |
 | Glove | white palm, four fingers and a thumb, grey cuff ring |
-| Waving astronaut | torso, backpack, helmet with a gold visor, legs and boots; **Arm_R** raised (turns at the shoulder), other arm down |
+| Waving astronaut | torso, backpack, helmet with a gold visor, legs and boots; **Arm_R** raised (the right arm, at -X; turns at the shoulder), other arm down |
 | Car | red body with open cockpit, long hood, windscreen frame, four wheels, seats, steering wheel, astronaut sitting; **Lamp_Head_L**, **Lamp_Head_R** |
 | Cow bubble | **Cow** posed adrift (legs hanging and spread, head turned), reduced to about 700 triangles; the bubble is only its light: four tapered `clear_white` arcs on a 3.5 m circle, no shell, so the cow is never hidden |
 | Comet | pitted icy head; two see-through tails, each of one color, widening backwards and ending in ragged spikes |
@@ -62,3 +62,5 @@ Hubble: silver tube with the lid hanging open and two flat wings. Webb: the gold
 ## Not in the models
 
 Cable runs, instrument detail, mesh textures of the station, the real rover's underside and tool turret, the record's cover engraving.
+
+The models face -Y, so their left is +X: `Panel_L`, `Lamp_Port` (red) and `Lamp_Head_L` are at +X, and the car's driver sits on the left.
