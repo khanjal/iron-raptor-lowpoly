@@ -13,7 +13,7 @@ import runpy
 runpy.run_path(r"<repo>\art\scripts\gt_bucket.py", run_name="__main__")
 ```
 
-**Where files go.** Exports are written under an output folder: `out/` in this repo by default (`common.configure(out=r"<folder>")` or the `LOWPOLY_OUT` environment variable change it; set it to a Unity project's root to build into `Assets/Art/...` as before). `common.configure(formats="fbx,glb")` also writes GLB files for the web viewer (`export_glb`); `only={...}` limits the exporters to some model names and `prefix=` keeps a build from replacing same-named collections in a Blender file that other work shares.
+**Where files go.** Exports are written under an output folder: `out/` in this repo by default (`common.configure(out=r"<folder>")` or the `LOWPOLY_OUT` environment variable change it; set it to a Unity project's root to build into `Assets/Art/...` as before). `common.configure(formats="fbx,glb")` also writes GLB files for the web viewer (`export_glb`); `export_fbx(..., empties=True)` and `export_glb(..., empties=True)` also write a model's own empty nodes (a rig's markers); without it none are written. `only={...}` limits the exporters to some model names and `prefix=` keeps a build from replacing same-named collections in a Blender file that other work shares.
 
 Scripts take optional settings through `init_globals`, for example
 `runpy.run_path(path, init_globals={"SPECIES_LIST": ["goat"], "STYLES_LIST": ["faceted"]}, run_name="__main__")`.
@@ -101,6 +101,7 @@ Always pass `run_name="__main__"`: most scripts build only under `if __name__ ==
 | `scripts/camp_gear.py` | Camp light and gear (18 models): lanterns, headlamp, hatchet, folding saw, canteens, compass, maps, binoculars, poles, bear canister, clothesline, carabiner and tent pegs. `CP_` prefix |
 | `scripts/camp_seats.py` | Camp seats and tables (9 models): folding chairs, a tripod stool, log benches, folding tables and a picnic table; cloth and tube shapes from `camp_lib.py`. `CP_` prefix |
 | `scripts/camp_sleep.py` | Camp sleeping things (10 models): sleeping bags rolled, closed, open and rectangular, foam mats, an air mattress, a cot and pillows. `CP_` prefix |
+| `scripts/fp_hands.py` | First-person hands with forearms (`FP_Grey_01`, written to `out/fp/`, `docs/assets/briefs/vr.md`): the skin is drawn by `cage_hands.py` (also the hand for the bodies, no Blender needed) from `fp_hands_looks.py`; the poses in `data/fp_hand_poses.json` are solved by `fp_hands_free.py`, `fp_hands_device.py` and `fp_hands_slate.py`; pictures by `fp_hands_views.py` |
 | `scripts/camp_fishing.py` | Camp fishing (11 models): three rods, a tackle box with a lifting tray, landing net, bait pail, creel, rod rest, lures, paddle and life jacket. `CP_` prefix |
 | `scripts/camp_shelter.py` | Camp shelter (14 models): dome, ridge, tunnel, cabin and wall tents, a fallen and a torn one, two tarps, a screen house, a canopy and two hammocks. `CP_` prefix |
 | `scripts/camp_site.py` | Campsite fixtures (11 models): pitch posts, trail signs, an information board, a food locker, a gravel tent pad, a trail marker, a water tap and a trail camera. `CP_` prefix |

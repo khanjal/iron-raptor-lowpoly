@@ -71369,6 +71369,53 @@
    ]
   },
   {
+   "id": "FP_Grey_01",
+   "name": "Grey's first-person hands",
+   "type": "hands/alien/grey",
+   "tags": [
+    "alien",
+    "first-person",
+    "grey",
+    "hands",
+    "sci-fi",
+    "vr"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 3552,
+   "size": [
+    1.351,
+    0.075,
+    0.084
+   ],
+   "glb": "models/FP_Grey_01.glb",
+   "thumb": "thumbs/FP_Grey_01.png",
+   "parts": {},
+   "clips": [
+    "Open",
+    "Fist",
+    "Point",
+    "Pinch",
+    "Grip",
+    "Hold",
+    "HoldRim",
+    "HoldUnder",
+    "HoldSlate",
+    "Tap",
+    "Raise",
+    "Lower"
+   ],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Skin",
+     "swatch": 43,
+     "hex": "#A9B5A4"
+    }
+   ],
+   "origin": "eyes"
+  },
+  {
    "id": "NT_Stalactite_01",
    "name": "Stalactites, group",
    "type": "nature/cave/stalactite",

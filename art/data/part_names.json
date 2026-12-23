@@ -245,6 +245,12 @@
  "GH_Table_Coffee_01": {
   "$main": "Table"
  },
+ "FP_Grey_01": {
+  "$parts": [
+   "alien_grey"
+  ],
+  "$main": "Skin"
+ },
  "GP_Grey_01": {
   "$parts": [
    "alien_grey"

@@ -9,7 +9,7 @@ into site/models/ and a small JSON of facts about it into out/meta/ (tools/make_
 what it built.
 
 The Blender file may be shared with other work, so a build never touches what it did not make: the static groups are built with a name prefix
-(common.configure(prefix=...)) that no other collection, object or mesh has, and deleted again by that prefix; the rigged groups (animals, people, insects, aliens)
+(common.configure(prefix=...)) that no other collection, object or mesh has, and deleted again by that prefix; the rigged groups (animals, people, insects, aliens, hands)
 are built under their own names, which nothing else in the file uses, and only those collections are removed. The scene's fps and frame range, the
 selection and the active object are put back.
 
@@ -281,6 +281,26 @@ def build_sea(g):
     return done
 
 
+def build_hands(g):
+    """The first-person pairs: fp_hands.py assembles each one in the open file and keys its clips; the markers go into the GLB."""
+    import fp_hands
+    importlib.reload(fp_hands)
+    done = []
+    for key, pid in g["hands"].items():
+        if ONLY and key not in ONLY:
+            continue
+        common.configure(reset=True, out=str(ROOT / "out"), glb=str(MODELS), formats="glb", only={pid})
+        with SceneGuard():
+            frame, skins, rig, _mesh = fp_hands.assemble(key)
+            fp_hands.add_clips(rig, frame, skins)
+            coll = bpy.data.collections[pid]
+            common.export_glb(coll, pid, empties=True)
+            purge_collection(coll)
+        common.configure(reset=True)
+        done.append(pid)
+    return done
+
+
 def command_line(argv):
     """(GROUPS, ONLY) as --groups and --only give them, each None when not given; other arguments (Blender's own) are left alone."""
     ap = argparse.ArgumentParser(add_help=False, allow_abbrev=False)
@@ -339,6 +359,6 @@ if __name__ == "__main__":
         g = catalog.BUILD[name]
         kind = g.get("kind", "static")
         with rename_glb.keeping(catalog.KEPT_OLD):
-            ids = {"static": build_static, "people": build_people, "animals": build_animals, "critters": build_critters, "sea": build_sea, "aliens": build_aliens}[kind](g)
+            ids = {"static": build_static, "people": build_people, "animals": build_animals, "critters": build_critters, "sea": build_sea, "aliens": build_aliens, "hands": build_hands}[kind](g)
             ids = rename_glb.rename_group(ids, catalog.SITE_IDS, kept_ids=catalog.KEPT_OLD)  # the generator's name -> the browser's id
         print("built", name, len(ids), "models")

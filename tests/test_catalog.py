@@ -48,10 +48,10 @@ class Catalog(unittest.TestCase):
                 self.assertRegex(t, TAG_RE, f"{aid}: {t}")
 
     def test_every_object_says_its_condition(self):
-        # the browser's Condition filter only works if each model carries one (animals, people and trees are living things: no condition)
+        # the browser's Condition filter only works if each model carries one (animals, people, their hands and trees are living things: no condition)
         known = {"new", "damaged", "rotten", "fresh", "weathered"}
         for aid, a in catalog.ASSETS.items():
-            if a["type"].split("/")[0] in ("animals", "people", "nature"):
+            if a["type"].split("/")[0] in ("animals", "people", "hands", "nature"):
                 continue
             self.assertTrue(known & set(a["tags"]), f"{aid} has no condition tag ({sorted(known)})")
 
