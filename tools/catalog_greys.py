@@ -48,17 +48,17 @@ PAINTS_GREYS = {
             "Ivory": ("#8E98A0", "#5B646C", "#D9D3C2", "#EFEAD8", "#8C6A3A"),
             "Deep sea": ("#A8BDB8", "#5F7A78", "#17363D", "#1F6A70", "#C98A4A")}),
     "GP_Grey_04": _paint(
-        {SKIN: "wood_grey", "Wrinkles and eye rims": "dead_wood", "Robe": "fabric_red", "Robe folds and lining": "book_red", "Shawl": "enamel_cream", "Sash and hems": "alien_gold"}, {
-            "Pilgrim blue": ("#A3A9AC", "#6C7276", "#5F7A9A", "#33476E", "#C6CACC", "#B4683A"),
-            "Forest": ("#A9B5A4", "#6F7A6C", "#4F6B4A", "#2F4531", "#D9CDA8", "#B98F3E"),
-            "Ash": ("#8C857C", "#5D574F", "#55565C", "#36373D", "#A7A39A", "#BFC3C4"),
-            "Saffron": ("#B3A28E", "#7A6A58", "#C98A2E", "#8A5A1E", "#8E3B2A", "#EFE0B0")}),
+        {SKIN: "wood_grey", "Wrinkles and eye rims": "dead_wood", "Robe": "fabric_red", "Robe folds": "book_red", "Shawl": "enamel_cream", "Sash and hems": "alien_gold"}, {
+            "Pilgrim blue": ("#A3A9AC", "#6C7276", "#5F7A9A", "#33476E", "#C6CACC", "#B4683A", "#A0A5A8"),
+            "Forest": ("#A9B5A4", "#6F7A6C", "#4F6B4A", "#2F4531", "#D9CDA8", "#B98F3E", "#B5A987"),
+            "Ash": ("#8C857C", "#5D574F", "#55565C", "#36373D", "#A7A39A", "#BFC3C4", "#85817A"),
+            "Saffron": ("#B3A28E", "#7A6A58", "#C98A2E", "#8A5A1E", "#8E3B2A", "#EFE0B0", "#6A2B1E")}, also=("laminate",)),
     "GP_Grey_05": _paint(
         {SKIN: "alien_grey", RIMS: "fur_grey", "Suit": "office_dark", "Hood and cape": "roof_green", "Boots and gloves": "rubber", BUCKLE: "glow_green"}, {
-            "Desert": ("#D9CDB4", "#9A8A70", "#7D5F49", "#A5603A", "#4A3524", "#F2A93B"),
-            "Night": ("#8E98A6", "#596270", "#2B2F3A", "#1F2A44", "#17181C", "#6FD6E8"),
-            "Snow": ("#A9B9C4", "#6C7D8A", "#C4CACE", "#E9ECEC", "#6E747A", "#E2503A"),
-            "Autumn": ("#A9A88A", "#6E6D52", "#5B4A36", "#8E3B2A", "#33281F", "#F2D25A")}),
+            "Desert": ("#D9CDB4", "#9A8A70", "#7D5F49", "#A5603A", "#4A3524", "#F2A93B", "#7E472A"),
+            "Night": ("#8E98A6", "#596270", "#2B2F3A", "#1F2A44", "#17181C", "#6FD6E8", "#161E33"),
+            "Snow": ("#A9B9C4", "#6C7D8A", "#C4CACE", "#E9ECEC", "#6E747A", "#E2503A", "#BFC6C9"),
+            "Autumn": ("#A9A88A", "#6E6D52", "#5B4A36", "#8E3B2A", "#33281F", "#F2D25A", "#6A2B1E")}, also=("pine",)),
     "GP_Grey_06": _paint(
         {SKIN: "metal_galv", RIMS: "fabric_grey", "Coat": "enamel_white", "Trim and cuffs": "trailer_teal", "Mirror frame": "metal_dark", "Mirror": "glow_white"}, {
             "Surgeon": ("#A8BDA0", "#6B8068", "#5FA39F", "#EFE6CC", "#B4683A", "#F2C25A"),

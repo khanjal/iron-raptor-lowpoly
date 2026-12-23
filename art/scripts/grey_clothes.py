@@ -31,7 +31,8 @@ def shoulder_weights(follow=1.0):
     """A cape over the shoulders: with the chest near the neck and where it hangs before and behind, with the upper arm out over it."""
     def weigh(p):
         t = clamp((abs(p.x) - .10) / .135) * follow * clamp((p.z - 1.36) / .12)              # out over the arm, as the arm is (grey_forms.arm_weights)
-        t *= 1.0 - .35 * clamp((abs(p.y - .066) - .03) / .07)                                # less in front and behind: an arm that swings must not draw it off the chest
+        less = .35 - (.15 if follow >= 1 else 0.0) * clamp((abs(p.x) - .19) / .04)           # less in front and behind, most near the neck: an arm that swings
+        t *= 1.0 - less * clamp((abs(p.y - .066) - .03) / .07)                               # must not draw it off the chest
         if t <= 0:
             return {"spine_03": 1.0}
         return {"spine_03": 1.0 - t, "upperarm_l" if p.x > 0 else "upperarm_r": t}
@@ -53,17 +54,25 @@ def pleated(z, w, front, back, folds=0.0, n=16):
 FRONT_STRIP, BACK_STRIP = 13, 6                            # a skirt's narrow columns between the legs (kit_wardrobe_bottoms.parted)
 
 
-def hung(piece, rows, paints, behind=cloth.BEHIND, columns=None, mark=None):
+def tucked(tree, ring, off=.003):
+    """A ring drawn in or out until it lies just inside the surface round it."""
+    middle = sum(ring, Vector()) / len(ring)
+    return [tree.ray_cast(middle, p - middle)[0] - (p - middle).normalized() * off for p in ring]
+
+
+def hung(piece, rows, paints, behind=cloth.BEHIND, columns=None, mark=None, under=None):
     """A skirt of cloth in two walls, closed at the waist and hem, that goes with the leg on each side as the wardrobe's skirts do. rows: (z, half width, front
     y, back y) from the waist down, one at each height where a leg bends; paints: one for each band. columns: {column: color}, over all bands but the hem's; mark(first face of
-    the outer wall): cuts patches into it."""
+    the outer wall): cuts patches into it; under: the surface its top is tucked into, and moves with."""
     s, ring = piece.skin, fresh_people.Body().torso_ring
     first = len(s.faces)
     s.part()
     walls = [.022] + [.012] * (len(rows) - 1)
     outer = [cloth.parted(ring(*row)) for row in rows]
     inner = [cloth.parted(ring(z, w - d, front + d, back - d)) for (z, w, front, back), d in zip(rows, walls)]
-    outside = [[s.vert(p, cloth.skirt_weights(p, behind=behind)) for p in one] for one in outer]
+    if under:
+        outer[0] = tucked(under, outer[0])
+    outside = [[s.vert(p, blend(p.z, TORSO_STOPS) if under and not n else cloth.skirt_weights(p, behind=behind)) for p in one] for n, one in enumerate(outer)]
     inside = [[s.vert(p, s.weights[i]) for p, i in zip(one, ids)] for one, ids in zip(inner, outside)]          # it moves as the outer wall, so they never cross
     for wall in (outside, inside):                         # both alike: over a bent knee the walls do pass through each other
         start = len(s.faces)
@@ -313,7 +322,7 @@ def elder_robe(_form, _body, c):
            lambda p, _i: blend(p.z, TORSO_STOPS), caps=(False, False))
     for side, sgn in SIDES:                                # bell sleeves, longer behind (which hangs down when the elbow bends)
         table = [(.065, .056, .056, .040), (.225, .052, .054, .044), (.440, .058, .072, .054), (.660, .088, .140, .080),
-                 (.680, .088, .140, .080), (.590, .050, .070, .046)]
+                 (.680, .088, .140, .080), (.645, .066, .104, .060)]       # (the lining ends in the cuff: nearer the elbow a bend would push it out)
         rings = []
         for x, ahead, behind, tall in table:
             ring = []
@@ -325,8 +334,8 @@ def elder_robe(_form, _body, c):
     ring_cape(piece, [
         [(0, -.070, 1.470), (.030, -.066, 1.474), (.060, -.046, 1.482), (.078, -.010, 1.492), (.082, .034, 1.498), (.076, .076, 1.502), (.056, .114, 1.504), (.030, .136, 1.504), (0, .142, 1.504)],
         [(0, -.104, 1.410), (.058, -.098, 1.420), (.110, -.076, 1.450), (.160, -.042, 1.508), (.184, .064, 1.526), (.162, .148, 1.516), (.112, .182, 1.440), (.058, .196, 1.420), (0, .200, 1.420)],
-        [(0, -.138, 1.270), (.070, -.124, 1.320), (.142, -.104, 1.385), (.244, -.072, 1.486), (.304, .066, 1.538), (.246, .184, 1.496), (.144, .206, 1.385), (.072, .208, 1.310), (0, .200, 1.240)]],
-        c["shawl"], c["fold"], (BVHTree.FromPolygons(s.verts, s.faces[:robe]), top, 1.0))
+        [(0, -.138, 1.270), (.070, -.124, 1.320), (.142, -.104, 1.385), (.236, -.034, 1.476), (.290, .066, 1.520), (.236, .160, 1.482), (.144, .206, 1.385), (.072, .208, 1.310), (0, .200, 1.240)]],
+        c["shawl"], c["under"], (BVHTree.FromPolygons(s.verts, s.faces[:robe]), top, 1.0))
     # the cowl: a soft roll of cloth round the neck, lower in front
     s.part()
     rows = []
@@ -372,10 +381,10 @@ def scout_hood(form, _body, c):
     s.loft(rings, lambda band, _k: c["hood"] if band else "shadow",
            lambda p, _i: blend(p.z, [(1.49, "spine_03"), (1.55, "neck_01"), (1.63, HEAD)]), caps=(False, True))
     ring_cape(piece, [
-        [(0, -.066, 1.515), (.040, -.064, 1.515), (.074, -.046, 1.515), (.092, -.010, 1.516), (.096, .024, 1.518), (.088, .060, 1.518), (.068, .092, 1.518), (.036, .110, 1.518), (0, .114, 1.518)],
-        [(0, -.112, 1.440), (.056, -.108, 1.445), (.112, -.088, 1.466), (.166, -.046, 1.516), (.188, .064, 1.534), (.168, .134, 1.520), (.114, .146, 1.466), (.058, .152, 1.445), (0, .152, 1.440)],
-        [(0, -.136, 1.255), (.066, -.128, 1.330), (.140, -.114, 1.392), (.250, -.080, 1.480), (.324, .066, 1.536), (.250, .172, 1.488), (.142, .158, 1.392), (.070, .156, 1.330), (0, .150, 1.225)]],
-        c["hood"], "shadow", (*suited(form), 1.0))
+        [(0, -.066, 1.490), (.040, -.064, 1.492), (.074, -.046, 1.500), (.092, -.010, 1.522), (.096, .024, 1.538), (.088, .060, 1.538), (.068, .092, 1.528), (.036, .110, 1.518), (0, .114, 1.518)],
+        [(0, -.112, 1.440), (.056, -.108, 1.445), (.112, -.088, 1.466), (.166, -.046, 1.522), (.188, .064, 1.538), (.168, .134, 1.528), (.114, .146, 1.466), (.058, .152, 1.445), (0, .152, 1.440)],
+        [(0, -.136, 1.255), (.066, -.128, 1.330), (.140, -.114, 1.392), (.240, -.036, 1.470), (.302, .066, 1.514), (.240, .150, 1.474), (.142, .158, 1.392), (.070, .156, 1.330), (0, .150, 1.225)]],
+        c["hood"], c["under"], (*suited(form), 1.0))
     return piece
 
 
@@ -385,17 +394,18 @@ def medic_coat(form, body, c):
     piece = Piece("Coat", ("trunk", "thighs", "arms", "elbows"))
     s = piece.skin
     first = len(s.faces)
-    top = [(1.507, .058, -.044, .060), (1.475, .108, -.052, .094), (1.412, .144, -.076, .110), (1.33, .124, -.094, .100), (1.20, .104, -.088, .076), (1.10, .108, -.082, .076), (1.05, .122, -.084, .082)]
+    top = [(1.507, .058, -.044, .060), (1.475, .108, -.052, .094), (1.412, .144, -.076, .110), (1.33, .124, -.094, .100), (1.20, .104, -.088, .076), (1.10, .108, -.082, .076), (1.046, .122, -.084, .082)]
     s.loft([pleated(*r, n=12) for r in top], c["coat"], lambda p, _i: blend(p.z, TORSO_STOPS), caps=(True, False))
-    rows = [(1.105, .116, -.092, .086), (.95, .190, -.120, .130), (.78, .216, -.144, .160), (.66, .232, -.156, .176), (.56, .249, -.166, .192), (.49, .259, -.180, .198), (.445, .265, -.186, .200)]
+    rows = [(1.052, .120, -.084, .082), (.95, .190, -.120, .130), (.78, .216, -.144, .160), (.66, .232, -.156, .176), (.56, .249, -.166, .192), (.49, .259, -.180, .198), (.445, .265, -.186, .200)]
     left, right = cloth.PART + .002, cloth.PART + .040     # the closing runs down one side: on the strip between the legs a stride would stretch it
-    s.inlay(first, [(left, 1.05), (right, 1.05), (right, 1.440), (left, 1.440)], c["panel"], lambda p: p.y < -.02)
+    bodice = BVHTree.FromPolygons(s.verts, s.faces[first:])
+    s.inlay(first, [(left, 1.04), (right, 1.04), (right, 1.440), (left, 1.440)], c["panel"], lambda p: p.y < -.02)
 
     def marks(first):
         s.inlay(first, [(left, .40), (right, .40), (right, 1.11), (left, 1.11)], c["panel"], lambda p: p.y < -.02)
         for sgn in (1, -1):                                # a pocket's edge
             s.inlay(first, [(sgn * .122, .838), (sgn * .178, .850), (sgn * .178, .868), (sgn * .122, .856)][::sgn], c["panel"], lambda p: p.y < -.02)
-    hung(piece, rows, [c["coat"]] * 5 + [c["panel"]], mark=marks)
+    hung(piece, rows, [c["coat"]] * 5 + [c["panel"]], mark=marks, under=bodice)
     s.loft([ellipse((0, y, z), rx, ry, 8, X, Y) for z, y, rx, ry in ((1.480, .010, .070, .066), (1.550, -.004, .062, .062), (1.510, .004, .044, .044))],
            lambda band, _k: c["panel"] if band < 1 else c["coat"], lambda p, _i: blend(p.z, [(1.50, "spine_03"), (1.56, "neck_01")]))
     table = grey_forms.arm_table(form, .010, .600)
