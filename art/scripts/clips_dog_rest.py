@@ -1,10 +1,11 @@
 """The dogs' resting clips (tools/build_site_assets.py adds them after their gaits): Sit (a loop), LieDown (once, from Idle to the sleeping pose) and
-Sleep (a loop), for every dog on the quadruped rig.
+Sleep (a loop, curled on the right side), for every dog on the quadruped rig.
 
 One set of poses serves all breeds, measured from each rig: its leg lengths, rest places and the skin's lowest points. A pose is a small table of
 numbers (a "state": where the hips are, how the trunk is tipped, where each paw is, how the neck, head and tail are turned); states are mixed to move
 between them and posed by build(). The body is set down on its lowest point, then the legs are solved: the front paws decide how high the shoulders are
 (the forelegs stay straight, having no elbow bone), and the hind toes stay at their rest place while the dog goes down.
+Asleep, it is rolled onto its right flank: there the legs, neck and tail are turned about the body's own axes and each is brought down to the floor.
 
 Lengths are shares of the leg, angles degrees (positive pitch lowers the front), times shares of the clip. BREED holds the few numbers a breed changes.
 """
@@ -12,7 +13,7 @@ Lengths are shares of the leg, angles degrees (positive pitch lowers the front),
 import functools
 import math
 
-from mathutils import Matrix, Vector
+from mathutils import Euler, Matrix, Vector
 
 import clip_gallop as gallop
 import clip_kit as kit
@@ -23,7 +24,7 @@ HIND = ("LH", "RH")
 TRUNK = ("Hips", "Spine", "Chest")
 TAIL = clips_wild.TAIL
 SIDE = {"LF": 1.0, "RF": -1.0, "LH": 1.0, "RH": -1.0}
-SECONDS = {"Sit": 5.0, "LieDown": 2.2, "Sleep": 5.0}
+SECONDS = {"Sit": 5.0, "LieDown": 2.7, "Sleep": 7.0}
 BREATHS = {"Sit": 3, "Sleep": 2}
 STRAIGHT = 0.998                       # of the front leg's length: how far the shoulder stands from a planted paw
 BASE = {
@@ -32,13 +33,12 @@ BASE = {
     "sit_neck": 0.55, "sit_long": 1.0,          # how much of the trunk's tip the neck takes back; `long` stretches the neck
     # lying: the shoulders end `lie_shoulder` under where the trunk alone would put them; the hips move `lie_back` behind their rest place
     "lie_back": 0.20, "lie_shoulder": 0.17, "lie_front_out": 0.20, "lie_elbows_out": 0.11, "lie_long": 1.06,
-    "lie_hind_out": 0.09, "lie_knee_out": 0.25, "lie_head": 6.0,
+    "lie_hind_out": 0.09, "lie_knee_out": 0.25,
     "paw_follow": 0.55, "hind_turn": -4.0, "sit_knee_up": 0.1,
     "lie_spine": 0.0, "lie_chest": 0.0,  # the spine and chest bent down (degrees) to lower a deep-chested dog's brisket
-    "step_ears": 0.0,                   # how far long ears are turned out while the forelegs step
 }
 BREED = {
-    "dog_beagle": {"step_ears": 40.0, "lie_front_out": 0.27, "lie_elbows_out": 0.15},
+    "dog_beagle": {"lie_front_out": 0.27, "lie_elbows_out": 0.15},
     "dog_husky": {"lie_front_out": 0.23, "lie_elbows_out": 0.13},
     "dog_retriever": {"lie_front_out": 0.24, "lie_elbows_out": 0.14},
     "dog_dachshund": {"lie_front_out": 0.24, "lie_elbows_out": 0.13, "sit_pitch": 28.0, "sit_toe": -0.15, "lie_shoulder": 0.10, "lie_back": 0.25},
@@ -186,8 +186,6 @@ def build(rig, s):
     _neck(rig, s)
     _tail(rig, legs, s)
     clips_wild.ears(rig, (s["ear_l"], 0.0), (s["ear_r"], 0.0))
-    for name, side in zip(clips_wild.EARS, (-1.0, 1.0)):                    # the tips turned out sideways by `ear_out`
-        kit.turn(rig, name, y=side * s["ear_out"])
     _clear_ears(rig, legs)
 
 
@@ -195,7 +193,7 @@ def build(rig, s):
 
 def _blank():
     s = dict.fromkeys(("pitch", "spine", "chest", "back", "up", "breath", "front_out", "straight", "toe_y", "hind_out", "hind_turn", "knee_out",
-                       "neck", "head", "look", "ear_l", "ear_r", "elbows_out", "rump", "ear_out", "knee_up", "paw_follow"), 0.0)
+                       "neck", "head", "look", "ear_l", "ear_r", "elbows_out", "rump", "knee_up", "paw_follow"), 0.0)
     s["long"] = 1.0
     for foot in gallop.FEET:
         s.update({f"{foot}_y": 0.0, f"{foot}_lift": 0.0, f"{foot}_up": 0.0, f"{foot}_raise": 0.0})
@@ -301,25 +299,8 @@ def _lie(rig, legs, p):
     return s
 
 
-def _sleep(rig, legs, p, lie):
-    """Lying with the head sunk until the chin rests on the floor (bisection of the neck)."""
-    s = dict(lie, head=p["lie_head"], ear_l=-34.0, ear_r=-34.0)
-    low, high = 0.0, 170.0
-    for _ in range(14):
-        s["neck"] = (low + high) / 2
-        kit.reset(rig)
-        build(rig, s)
-        if _lowest(rig, legs, ["Head"]) > 0.0005:
-            low = s["neck"]
-        else:
-            high = s["neck"]
-    s["neck"] = low
-    kit.reset(rig)
-    return s
-
-
 def states(rig, key):
-    """{name: state} of one rig: sit (the loop), down (hind end on the floor, front paws still planted), lie and sleep."""
+    """{name: state} of one rig: sit (the loop), down (hind end on the floor, front paws still planted) and lie (chest down)."""
     at = (rig.name, rig.as_pointer())
     if at in _STATES:
         return _STATES[at]
@@ -330,7 +311,7 @@ def states(rig, key):
     down = dict(sit_state, back=p["lie_back"] * 0.7, toe_y=0.0, hind_out=p["lie_hind_out"] * 0.7, knee_out=p["lie_knee_out"], neck=30.0)
     _seat(rig, legs, down, ["Hips"])
     _lay_tail(rig, legs, down)
-    _STATES[at] = {"sit": sit_state, "down": down, "lie": lie, "sleep": _sleep(rig, legs, p, lie)}
+    _STATES[at] = {"sit": sit_state, "down": down, "lie": lie}
     kit.reset(rig)
     return _STATES[at]
 
@@ -358,39 +339,16 @@ def sit(key, rig, t):
     build(rig, s)
 
 
-def sleep(key, rig, t):
-    base = states(rig, key)["sleep"]
-    kit.reset(rig)
-    legs = gallop.legs_of(rig)
-    breath = 0.5 - 0.5 * math.cos(2 * math.pi * BREATHS["Sleep"] * t)
-    s = dict(base, breath=0.012 * legs.length * breath, ear_r=base["ear_r"] + 18.0 * _flicks(t, (0.62,)))
-    build(rig, s)
-    _lift_clear(rig, legs, s)
-
-
 def _phase(t, start, end):
     return gallop.smooth((t - start) / (end - start))
 
 
-def lie_down(key, rig, t):
-    found = states(rig, key)
-    idle = kit.clip_pose(rig, "Idle", 0.0)
-    kit.reset(rig)
-    seated, lie, asleep = found["down"], found["lie"], found["sleep"]
-    s = mix(_blank(), seated, _phase(t, 0.04, 0.42))
-    s = mix(s, lie, _phase(t, 0.42, 0.76))
-    for foot, start in (("LF", 0.36), ("RF", 0.56)):                        # the front paws walk out one after the other, lifted
-        step = _phase(t, start, start + 0.20)
-        s[f"{foot}_y"] = seated[f"{foot}_y"] + (lie[f"{foot}_y"] - seated[f"{foot}_y"]) * step
-        s[f"{foot}_lift"] = 0.07 * math.sin(math.pi * step) ** 2
-    sink = _phase(t, 0.74, 0.98)                                            # the head stays up while the body goes down, then sinks
-    for name in ("neck", "head", "ear_l", "ear_r", "long"):
-        s[name] = s[name] + (asleep[name] - s[name]) * sink
-    s["neck"] -= 16.0 * clips_wild.pulse(t, 0.64, 0.24)                     # and is held clear of the paws as they step
-    s["ear_out"] = _numbers(key)["step_ears"] * clips_wild.pulse(t, 0.64, 0.24)       # long ears swing clear of the stepping forelegs
-    build(rig, s)
-    _lift_clear(rig, gallop.legs_of(rig), s)
-    clips_wild.blend(rig, idle, 1.0 - _phase(t, 0.0, 0.14))
+def _lift_paws(rig, legs):
+    """Half way between two poses that stand on the floor a paw can be a little under it: raise the hips by that much.
+    (Planting the legs again twists them, and the keys in between then swing wide.)"""
+    under = -_lowest(rig, legs, [legs.feet[foot]["chain"][2] for foot in gallop.FEET])
+    if under > 0.0:
+        kit.turn(rig, "Hips", shift=(0.0, 0.0, under + _units(rig, 0.0005)))
 
 
 def _lift_clear(rig, legs, s):
@@ -404,10 +362,347 @@ def _lift_clear(rig, legs, s):
         build(rig, s)
 
 
+# ===== asleep, curled on one side =================================================================================
+# The dog is rolled onto its right flank. Trunk, legs, neck and tail are turned about the BODY's axes (x: curl and swing
+# fore and aft, positive towards the belly and the tail; y: towards the floor side; z: the neck and tail's way down).
+
+SLEEP_BASE = {
+    "roll": -88.0,                      # about the forward axis: negative puts the right flank down
+    "spine_curl": 12.0, "chest_curl": 12.0,
+    "neck_fold": 56.0, "head_fold": 24.0, "head_flat": 0.6,      # the chin comes towards the chest; how much of its drop the head takes back
+    "head_roll": 0.0,                   # the head turned about its own muzzle
+    # per leg: (upper, lower, paw) swing in degrees, negative forwards
+    "leg_LF": (24.0, 70.0, 24.0), "leg_RF": (32.0, 72.0, 24.0), "leg_LH": (-62.0, 66.0, -50.0), "leg_RH": (-70.0, 68.0, -50.0),
+    "front_height": 0.07, "hind_height": 0.08,          # metres: how far over the floor the upper (left) legs lie, on the lower ones
+    "tail_curl": -26.0, "tail_swing": 0.0,      # swing: the whole tail from its root, negative towards the paws
+    "ear_r": (0.0, 0.0, 0.0),           # how the ear underneath is turned, so that a long one lies clear of the neck
+    # the neck and head lowered, and the tail raised, half way through the roll (degrees), to keep them out of the legs
+    "via_neck": 0.0, "via_head": 0.0, "via_tail": 0.0, "via_wag": 0.0,      # wag: the tail swung aside
+    "start_neck": 0.46, "start_tail": 0.55, "start_LF": 0.60, "start_RF": 0.54, "start_LH": 0.60, "start_RH": 0.52,  # when each part starts to roll over
+    # per leg, the way round half way through the roll: (swing, towards the floor side) added to the upper leg, degrees
+    "via_LF": (0.0, -30.0), "via_RF": (0.0, 0.0), "via_LH": (0.0, -30.0), "via_RH": (0.0, 0.0),
+    "breath": 0.0175,                   # of the chest's depth: how far the ribs rise
+}
+def _legs_as(lf, rf, lh, rh, front, hind, via_lh=(0.0, -30.0), via_rh=(0.0, 0.0), **more):
+    """A breed's own folding and roll: each leg's swings, the heights the upper legs lie at and the hind legs' way round, found by
+    searching for the least overlap."""
+    return {"leg_LF": lf, "leg_RF": rf, "leg_LH": lh, "leg_RH": rh, "front_height": front, "hind_height": hind,
+            "via_LH": via_lh, "via_RH": via_rh, **more}
+
+
+_CURLED = {"spine_curl": 20.0, "chest_curl": 20.0}
+_COLLIE = _legs_as((-22.0, 90.0, -6.0), (-17.0, 72.0, 0.0), (-76.0, 66.0, -50.0), (-74.0, 68.0, -50.0), 0.070, 0.067, (30.0, -30.0), (30.0, 0.0),
+                   neck_fold=59.0, head_fold=25.0, ear_r=(40.0, 80.0, 0.0), via_RF=(30.0, 0.0), **_CURLED)
+SLEEP_BREED = {
+    "dog_collie": _COLLIE, "dog_collie_merle": _COLLIE, "dog_collie_brindle": _COLLIE,
+    "dog_bulldog": _legs_as((25.0, 80.0, 20.0), (30.0, 70.0, 20.0), (-85.0, 115.0, -10.0), (-3.0, 70.0, -105.0), 0.088, 0.025, (30.0, -60.0), (30.0, 60.0),
+                            via_RF=(0.0, 30.0), start_RH=0.52, neck_fold=20.0, head_fold=18.0, start_neck=0.58),
+    "dog_beagle": _legs_as((24.0, 70.0, 0.0), (38.0, 36.0, -28.0), (-62.0, 66.0, -30.0), (-63.0, 68.0, -28.0), 0.047, 0.080, via_rh=(-30.0, 0.0),
+                           neck_fold=65.0, head_fold=25.0, ear_r=(-60.0, 0.0, 0.0), tail_curl=-40.0, tail_swing=-60.0, via_RF=(0.0, 30.0), **_CURLED),
+    "dog_dachshund": _legs_as((24.0, 70.0, 24.0), (30.0, 72.0, 28.0), (-62.0, 66.0, -84.0), (-80.0, 90.0, -44.0), 0.024, 0.020,
+                              neck_fold=50.0, head_fold=5.0, head_flat=0.4, head_roll=20.0, ear_r=(-60.0, 0.0, 0.0),
+                              spine_curl=24.0, chest_curl=24.0, tail_curl=-55.0),
+    "dog_shepherd": _legs_as((8.0, 80.0, 0.0), (10.0, 70.0, 0.0), (-45.0, 60.0, -14.0), (-75.0, 90.0, 0.0), 0.085, 0.112, (60.0, -30.0),
+                             start_LH=0.48, neck_fold=100.0, head_flat=1.3, start_neck=0.46, via_RF=(0.0, 30.0)),
+    "dog_husky": _legs_as((5.0, 70.0, 4.0), (5.0, 70.0, 4.0), (-45.0, 70.0, -60.0), (-72.0, 100.0, -25.0), 0.073, 0.045, (30.0, -30.0), (-30.0, 30.0),
+                          neck_fold=65.0, head_fold=5.0, head_flat=0.4, tail_curl=-40.0, tail_swing=-120.0, via_RF=(30.0, 0.0), **_CURLED),
+    "dog_retriever": _legs_as((-15.0, 70.0, 4.0), (-15.0, 70.0, 4.0), (-25.0, 40.0, -70.0), (-55.0, 80.0, -30.0), 0.085, 0.070, (30.0, -60.0),
+                              (-30.0, 0.0), neck_fold=55.0, head_fold=15.0, head_flat=0.5, ear_r=(-70.0, 0.0, 0.0),
+                              tail_curl=-45.0, via_RF=(30.0, 0.0), **_CURLED),
+    "dog_stray": _legs_as((-5.0, 70.0, 0.0), (-5.0, 75.0, 0.0), (-30.0, 60.0, -50.0), (-50.0, 70.0, -14.0), 0.052, 0.050, (30.0, -30.0), (-30.0, 0.0),
+                          neck_fold=48.0, head_fold=38.0, head_flat=0.14, ear_r=(-30.0, 30.0, 0.0), tail_curl=-40.0, tail_swing=-90.0),
+}
+_SLEEP_STATES = {}
+
+
+def _about_body(rig, name, roll, x=0.0, y=0.0, z=0.0):
+    """Turn a bone about the axes of the rolled body, through the bone's head."""
+    pb = rig.pose.bones[name]
+    frame = Matrix.Rotation(math.radians(roll), 3, "Y")
+    turn = Euler((math.radians(x), math.radians(y), math.radians(z)), "XYZ").to_matrix()
+    at = Matrix.Translation(pb.head.copy())
+    pb.matrix = at @ (frame @ turn @ frame.inverted()).to_4x4() @ at.inverted() @ pb.matrix
+    kit.update()
+
+
+def _tilt(rig, name, angle, far=None):
+    """Turn a bone up (degrees, about its head) whichever way the line to `far`'s tail (its own, by default) points over the floor."""
+    pb = rig.pose.bones[name]
+    axis = (rig.pose.bones[far or name].tail - pb.head).cross(Vector((0.0, 0.0, 1.0)))
+    if axis.length < 1e-6:
+        return
+    at = Matrix.Translation(pb.head.copy())
+    pb.matrix = at @ Matrix.Rotation(math.radians(angle), 4, axis.normalized()) @ at.inverted() @ pb.matrix
+    kit.update()
+
+
+def _solve(rig, legs, turn_to, bones, height, span, steps=24):
+    """The angle in `span` (small to large) at which `turn_to(angle)` first brings the lowest skin of `bones` down to `height` metres."""
+    held = {pb.name: pb.matrix_basis.copy() for pb in rig.pose.bones}
+
+    def low(angle):
+        for name, basis in held.items():
+            rig.pose.bones[name].matrix_basis = basis
+        kit.update()
+        turn_to(angle)
+        return _lowest(rig, legs, bones) - _units(rig, height)
+
+    start, end = span
+    before = start
+    for i in range(steps + 1):
+        angle = start + (end - start) * i / steps
+        if low(angle) <= 0.0:
+            a, b = before, angle
+            for _ in range(10):
+                middle = (a + b) / 2
+                a, b = (a, middle) if low(middle) <= 0.0 else (middle, b)
+            low(a)
+            return a
+        before = angle
+    best = min((start + (end - start) * i / steps for i in range(steps + 1)), key=low)
+    low(best)
+    return best
+
+
+def _trunk(rig, legs, q, pitch):
+    """Roll, curl and tip the trunk and rest its lowest point on the floor."""
+    kit.reset(rig)
+    kit.turn(rig, "Hips", y=q["roll"])
+    kit.turn(rig, "Hips", x=pitch)
+    _about_body(rig, "Spine", q["roll"], x=q["spine_curl"])
+    _about_body(rig, "Chest", q["roll"], x=q["chest_curl"])
+    kit.turn(rig, "Hips", shift=(0.0, 0.0, -_lowest(rig, legs, list(TRUNK))))
+
+
+def _pitch(rig, legs, q):
+    """The tip at which chest and rump both lie on the floor (bisection)."""
+    low, high = -40.0, 40.0
+    for _ in range(14):
+        middle = (low + high) / 2
+        _trunk(rig, legs, q, middle)
+        if _lowest(rig, legs, ["Chest"]) > _lowest(rig, legs, ["Hips"]):
+            low = middle                        # the chest is up: tip the nose down
+        else:
+            high = middle
+    return (low + high) / 2
+
+
+def _folded_leg(rig, legs, q, foot, found):
+    """One leg drawn in: the lower (right) one rests on the floor, the upper (left) one just over it."""
+    upper, lower, paw = legs.feet[foot]["chain"]
+    swing = q[f"leg_{foot}"]
+    height = 0.0 if foot.startswith("R") else q["front_height" if foot in FRONT else "hind_height"]
+
+    def droop(angle):
+        _about_body(rig, upper, q["roll"], y=angle)
+        _about_body(rig, upper, q["roll"], x=swing[0])
+        _about_body(rig, lower, q["roll"], x=swing[1])
+        _about_body(rig, paw, q["roll"], x=swing[2])
+
+    if foot in found:
+        droop(found[foot])
+    else:
+        found[foot] = _solve(rig, legs, droop, [upper, lower, paw], height, (-35.0, 45.0))
+
+
+def _roll_head(rig, angle):
+    """Turn the head about the line its muzzle points along."""
+    pb = rig.pose.bones["Head"]
+    ahead = (pb.matrix @ pb.bone.matrix_local.inverted()).to_3x3() @ Vector((0.0, -1.0, 0.0))
+    at = Matrix.Translation(pb.head.copy())
+    pb.matrix = at @ Matrix.Rotation(math.radians(angle), 4, ahead.normalized()) @ at.inverted() @ pb.matrix
+    kit.update()
+
+
+def _folded_neck(rig, legs, q, found):
+    def drop(angle):
+        _about_body(rig, "Neck1", q["roll"], x=q["neck_fold"] * 0.6, z=-angle * 0.6)
+        _about_body(rig, "Neck2", q["roll"], x=q["neck_fold"] * 0.4, z=-angle * 0.4)
+        _about_body(rig, "Head", q["roll"], x=q["head_fold"])
+        _about_body(rig, "Head", q["roll"], z=angle * q["head_flat"])
+        _roll_head(rig, q["head_roll"])
+
+    if "neck" in found:
+        drop(found["neck"])
+    else:
+        found["neck"] = _solve(rig, legs, drop, ["Head"], 0.0, (0.0, 110.0))
+
+
+def _curled_tail(rig, legs, q, found):
+    _about_body(rig, TAIL[0], q["roll"], x=q["tail_swing"])
+    for name in TAIL:                   # curled first: each bone is then laid down with the rest of the curl already on it
+        _about_body(rig, name, q["roll"], x=q["tail_curl"])
+    for i, name in enumerate(TAIL):
+        def droop(angle, bone=name):
+            _tilt(rig, bone, -angle)
+
+        if name in found:
+            droop(found[name])
+        else:
+            found[name] = _solve(rig, legs, droop, list(TAIL[i:]), 0.0, (-80.0, 80.0))
+
+
+def _asleep(rig, legs, q, found):
+    """Pose the dog asleep; the angles that rest it on the floor are solved once into `found`."""
+    if "pitch" not in found:
+        found["pitch"] = _pitch(rig, legs, q)
+    _trunk(rig, legs, q, found["pitch"])
+    _folded_neck(rig, legs, q, found)
+    for foot in gallop.FEET:
+        _folded_leg(rig, legs, q, foot, found)
+    _curled_tail(rig, legs, q, found)
+    x, y, z = q["ear_r"]
+    _about_body(rig, "Ear_R", q["roll"], x=x, y=y, z=z)
+    for name in clips_wild.EARS:                    # an ear still under the floor is turned up until it lies on it
+        _raise_chain(rig, legs, (name,))
+    under = -_lowest(rig, legs, None)
+    if under > _units(rig, 0.0008):
+        kit.turn(rig, "Hips", shift=(0.0, 0.0, under))
+
+
+def _sleep_state(rig, key):
+    at = (rig.name, rig.as_pointer())
+    if at not in _SLEEP_STATES:
+        q = {**SLEEP_BASE, **SLEEP_BREED.get(key, {})}
+        found = {}
+        _asleep(rig, gallop.legs_of(rig), q, found)
+        _SLEEP_STATES[at] = (q, found)
+        kit.reset(rig)
+    return _SLEEP_STATES[at]
+
+
+def _chest_depth(rig):
+    """How deep the chest is from back to brisket at rest (armature units)."""
+    group = {}
+    for child in rig.children:
+        chest = child.vertex_groups.get("Chest") if child.type == "MESH" else None
+        for v in child.data.vertices if chest else ():
+            if max(v.groups, key=lambda g: g.weight).group == chest.index:
+                group[v.index] = (rig.matrix_world.inverted() @ child.matrix_world @ v.co).z
+    return max(group.values()) - min(group.values())
+
+
+def _breathe(rig, rise):
+    """Raise the ribs by `rise`; the floor-side foreleg and the head stay where they are."""
+    kit.turn(rig, "Chest", shift=(0.0, 0.0, rise))
+    for name in ("FrontUpper_R", "Neck1"):
+        kit.turn(rig, name, shift=(0.0, 0.0, -rise))
+
+
+def sleep(key, rig, t):
+    q, found = _sleep_state(rig, key)
+    legs = gallop.legs_of(rig)
+    _asleep(rig, legs, q, found)
+    _breathe(rig, q["breath"] * _chest_depth(rig) * (0.5 - 0.5 * math.cos(2 * math.pi * BREATHS["Sleep"] * t)))
+    flick = _flicks(t, (0.62,))
+    if flick:
+        _about_body(rig, "Ear_L", q["roll"], x=22.0 * flick)
+
+
+def _pose_of(rig):
+    return {pb.name: (pb.matrix_basis.to_quaternion(), pb.matrix_basis.to_translation()) for pb in rig.pose.bones}
+
+
+def _put_between(rig, first, second, shares):
+    """Every bone part of the way from one pose to another; shares(name) says how far."""
+    for pb in rig.pose.bones:
+        share = shares(pb.name)
+        (qa, la), (qb, lb) = first[pb.name], second[pb.name]
+        pb.rotation_quaternion = qa.slerp(qb, share)
+        pb.location = la.lerp(lb, share)
+    kit.update()
+
+
+def _chest_down(rig, key, t):
+    """Stand, sit, then chest down, the front paws walking forward one after the other."""
+    found = states(rig, key)
+    idle = kit.clip_pose(rig, "Idle", 0.0)
+    kit.reset(rig)
+    seated, lie = found["down"], found["lie"]
+    short = mix(seated, lie, 0.8)
+    short["elbows_out"] *= 0.25                      # further out, the tops of the forelegs stand out over the shoulders
+    s = mix(_blank(), seated, _phase(t, 0.03, 0.30))
+    s = mix(s, short, _phase(t, 0.30, 0.52))
+    for foot, start in (("LF", 0.30), ("RF", 0.40)):
+        s[f"{foot}_lift"] = 0.06 * math.sin(math.pi * _phase(t, start, start + 0.14)) ** 2
+    build(rig, s)
+    _lift_clear(rig, gallop.legs_of(rig), s)
+    clips_wild.blend(rig, idle, 1.0 - _phase(t, 0.0, 0.10))
+    if 0.0 < t < 0.10:
+        _lift_paws(rig, gallop.legs_of(rig))
+
+
+def _raise_chain(rig, legs, bones):
+    """Turn a limb or the tail up about its first joint until its skin is off the floor."""
+    for _ in range(45):
+        if _lowest(rig, legs, list(bones)) > -_units(rig, 0.0008):
+            return
+        _tilt(rig, bones[0], 2.0, bones[-1])
+
+
+def _rest_rolling(rig, legs):
+    """Mid-roll the trunk stays on the floor, and whatever would go under it is turned up rather than lifting the dog."""
+    kit.turn(rig, "Hips", shift=(0.0, 0.0, -_lowest(rig, legs, list(TRUNK))))
+    for foot in gallop.FEET:
+        _raise_chain(rig, legs, legs.feet[foot]["chain"])
+    _raise_chain(rig, legs, TAIL)
+    _raise_chain(rig, legs, ("Neck1", "Neck2", "Head"))
+    for _ in range(3):
+        under = -_lowest(rig, legs, None)
+        if under < _units(rig, 0.0008):
+            return
+        kit.turn(rig, "Hips", shift=(0.0, 0.0, under + _units(rig, 0.0008)))
+
+
+def _share(legs, q, t, name):
+    """How far the named bone is through the roll at t: the trunk first, each leg at its own time, the head last."""
+    if name.startswith(("Neck", "Head", "Ear")):
+        return _phase(t, q["start_neck"], q["start_neck"] + 0.30)
+    if name.startswith("Tail"):
+        return _phase(t, q["start_tail"], q["start_tail"] + 0.35)
+    foot = next((foot for foot in gallop.FEET if name in legs.feet[foot]["chain"]), None)
+    return _phase(t, q[f"start_{foot}"], q[f"start_{foot}"] + 0.30) if foot else _phase(t, 0.52, 0.84)
+
+
+def _round_the_legs(rig, q, t):
+    """Neck, head and tail make way for the legs as they swing over."""
+    swell = clips_wild.pulse(t, 0.68, 0.22)
+    if swell:
+        roll = q["roll"] * _phase(t, 0.52, 0.84)
+        _about_body(rig, "Neck1", roll, x=q["via_neck"] * swell)
+        _about_body(rig, "Head", roll, x=q["via_head"] * swell)
+        _tilt(rig, "Tail1", q["via_tail"] * swell, "Tail3")
+        _about_body(rig, "Tail1", roll, x=q["via_wag"] * swell)
+
+
+def lie_down(key, rig, t):
+    """Idle, sit, chest down, then the roll onto the side, the head last."""
+    q, found = _sleep_state(rig, key)
+    legs = gallop.legs_of(rig)
+    if t >= 1.0:
+        _asleep(rig, legs, q, found)          # exactly Sleep's first pose
+        return
+    _chest_down(rig, key, min(t, 0.52))
+    if t <= 0.50:
+        return
+    upright = _pose_of(rig)
+    _asleep(rig, legs, q, found)
+    lying = _pose_of(rig)
+
+    _put_between(rig, upright, lying, functools.partial(_share, legs, q, t))
+    swell = clips_wild.pulse(t, 0.68, 0.20)
+    for foot in gallop.FEET:
+        swing, down = q[f"via_{foot}"]
+        _about_body(rig, legs.feet[foot]["chain"][0], q["roll"] * _phase(t, 0.52, 0.84), x=swing * swell, y=down * swell)
+    _round_the_legs(rig, q, t)
+    _rest_rolling(rig, legs)
+
+
 def _table(key):
+    # LieDown is keyed at every frame the GLB holds (60 a second): between two 30 a second keys a stepping paw dips into the floor
     return {
         "Sit": (functools.partial(sit, key), SECONDS["Sit"], 30, True),
-        "LieDown": (functools.partial(lie_down, key), SECONDS["LieDown"], 30, False),
+        "LieDown": (functools.partial(lie_down, key), SECONDS["LieDown"], 60, False),
         "Sleep": (functools.partial(sleep, key), SECONDS["Sleep"], 30, True),
     }
 

@@ -1,5 +1,6 @@
 """The dogs' Sit, LieDown and Sleep: they are there, LieDown goes from Idle to Sleep, the body rests on the floor and never under it, the hind paws
-stay put, the root does not move and the head's parts go no deeper into the neck or the legs than at rest (the horse's grazing head too)."""
+stay put, Sleep breathes and is curled (the muzzle turned towards the paws), the root does not move and the head's parts go no deeper into the neck or
+the legs than at rest, but for the jaw in the ruff of a curled dog (the horse's grazing head too)."""
 
 import json
 import math
@@ -10,6 +11,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from fastskin import Skinning  # noqa: E402
+from aliendepth import _nearest  # noqa: E402
 from peoplerig import ROOT, Skinned, surfaces  # noqa: E402
 from tests.test_planted_feet import depth  # noqa: E402
 
@@ -17,20 +19,29 @@ BREEDS = ("Collie", "CollieMerle", "CollieBrindle", "Husky", "Retriever", "Sheph
 DOGS = tuple(f"GN_Dog{breed}_faceted_01" for breed in BREEDS)
 HORSE = "GN_Horse_faceted_01"
 CLIPS = ("Sit", "LieDown", "Sleep")
-SECONDS = {"Sit": 5.0, "LieDown": 2.2, "Sleep": 5.0}
+SECONDS = {"Sit": 5.0, "LieDown": 2.7, "Sleep": 7.0}
 RATE = 60                              # keys a second
 SINK = 0.002                           # metres a part may go under the floor
 TOUCH = 0.01                           # metres: a part this near the floor rests on it
 SLIDE = 0.005                          # metres a resting paw may move
 DEEPER = 0.01                          # metres a head part may go into the neck or a leg beyond what it does at rest
+ROLLING = 0.015                        # and in LieDown, while the dog rolls over
+NECK_CURLED = 0.025                    # curled asleep the jaw lies in the ruff: head into NECK only, for a collie (others by their height)
+NECK_HEIGHT = 0.759                    # metres: the collie's height with head and ears
+SETTLED = 0.9                          # from this share of LieDown on, the dog lies as it sleeps
+CURL = 45.0                            # degrees the muzzle is turned from the hip-to-chest line, towards the paws, asleep
+NOSE = 0.02                            # metres: the head's points this near its front at rest are the nose
 STILL = 0.002
 STRETCH = 1.25                         # a toe may be this many times as long as at rest
 TOE = 0.02                             # metres: the points of a hind paw this near its front at rest are its toe end
 HIND = ("HindFoot_L", "HindFoot_R")
 FRONT = ("FrontFoot_L", "FrontFoot_R")
-BELLY = ("Hips", "Spine", "Chest")     # the trunk as a whole: its lowest point is the belly (the brisket in front of it stays a little up)
+NEAR = 0.04                            # metres: asleep on its side, a collie's waist and shoulder are this near the floor (other dogs by their height)
+NEAR_HEIGHT = 0.6                      # metres: about a collie's height
+BREATH = (0.01, 0.025)                 # how far the ribs rise, as a share of the chest's depth
+LYING_STILL = ("Hips", "Head", "FrontFoot_R", "HindFoot_R")    # asleep on the right side: the hip, the cheek and the lower paws
 PAWS = tuple((bone,) for bone in (*FRONT, *HIND))
-RESTS = {"Sit": (("Hips",), *PAWS), "Sleep": (("Hips",), BELLY, ("Head",), *PAWS)}
+RESTS = {"Sit": (("Hips",), *PAWS), "Sleep": (("Hips",), ("Head",))}
 
 ASSETS = {a["id"]: a for a in json.loads((ROOT / "site" / "manifest.json").read_text(encoding="utf-8"))["assets"] if a["id"] in (*DOGS, HORSE)}
 
@@ -49,20 +60,61 @@ def head_and_solids(model):
 
 
 def deepest(points, head, solids):
-    """How deep each piece of the head is inside each of the solids, in one flat list."""
-    return [max(depth(points, piece, faces).values(), default=0.0) for piece in head for faces in solids]
+    """How deep each piece of the head is inside each of the solids, in one flat list: from a point inside to the nearest of the skin, so that
+    it reads the same however the dog lies."""
+    return [deep(points, piece, faces) for piece in head for faces in solids]
 
 
-def head_sinks(model, clip, step=12):
-    """(the most a piece of the head goes into a solid beyond what it does at rest, in metres, its key)"""
+def deep(points, piece, faces):
+    triangles = [tuple(points[i] for i in face) for face in faces]
+    return max((min(_nearest(points[i], *triangle) for triangle in triangles) for i in depth(points, piece, faces)), default=0.0)
+
+
+def head_sinks(model, clip, step=None):
+    """[(key, the most a piece of the head goes into the neck beyond what it does at rest, the most into a leg or the hips)] in metres."""
     head, solids = head_and_solids(model)
+    neck = [any(model.lead[i].startswith("Neck") for i in faces[0]) for faces in solids] * len(head)
     skin = Skinning(model.points, model.held, range(len(model.points)))
     rest = deepest(model.points, head, solids)
-    worst = (0.0, 0)
-    for key in range(0, model.model.keys(clip), step):
-        now = deepest(skin.place(model.model.pose(clip, key)), head, solids)
-        worst = max(worst, (max(a - b for a, b in zip(now, rest)), key))
-    return worst
+    out = []
+    for key in range(0, model.model.keys(clip), step or (6 if clip == "LieDown" else 12)):
+        over = [a - b for a, b in zip(deepest(skin.place(model.model.pose(clip, key)), head, solids), rest)]
+        out.append((key, max((d for d, n in zip(over, neck) if n), default=0.0), max((d for d, n in zip(over, neck) if not n), default=0.0)))
+    return out
+
+
+def height(model):
+    return max(p[1] for p in model.points) - min(p[1] for p in model.points)
+
+
+def limits(model, clip, key):
+    """(how far the head may go into the neck, and into anything else) at a key."""
+    share = key / (model.model.keys(clip) - 1)
+    other = ROLLING if clip == "LieDown" else DEEPER
+    if clip == "Sleep" or (clip == "LieDown" and share >= SETTLED):
+        return max(other, NECK_CURLED * height(model) / NECK_HEIGHT), DEEPER
+    return other, other
+
+
+def middle(points, which):
+    return [sum(points[i][c] for i in which) / len(which) for c in (0, 2)]      # on the floor: glTF x and z
+
+
+def muzzle_turn(model):
+    """Degrees from the trunk's hip-to-chest line to the line from the skull to the nose, on the floor, positive towards the paws."""
+    head, hips, chest = part(model, ("Head",)), part(model, ("Hips",)), part(model, ("Chest",))
+    front = max(model.points[i][2] for i in head)
+    nose = [i for i in head if model.points[i][2] >= front - NOSE]
+    paws = part(model, (*FRONT, *HIND))
+    points = Skinning(model.points, model.held, range(len(model.points))).place(model.model.pose("Sleep", 0))
+    at = middle(points, hips)
+    trunk, ahead, legs = ([b - a for a, b in zip(start, middle(points, end))] for start, end in ((at, chest), (middle(points, head), nose), (at, paws)))
+
+    def cross(a, b):
+        return a[0] * b[1] - a[1] * b[0]
+
+    way = 1.0 if cross(trunk, legs) > 0.0 else -1.0
+    return math.degrees(math.atan2(cross(trunk, ahead) * way, trunk[0] * ahead[0] + trunk[1] * ahead[1]))
 
 
 def toes(model):
@@ -128,12 +180,36 @@ class DogRest(unittest.TestCase):
                         high = max(skin.lowest(model.model.pose(clip, key)) for key in range(0, model.model.keys(clip), 30))
                         self.assertLessEqual(high, TOUCH, "hangs over the floor")
 
+    def test_the_waist_and_shoulder_are_near_the_floor_asleep(self):
+        for aid in DOGS:
+            model = self.models[aid]
+            near = NEAR * max(1.0, height(model) / NEAR_HEIGHT)
+            for bone in ("Spine", "Chest"):
+                skin = Skinning(model.points, model.held, part(model, (bone,)))
+                with self.subTest(aid, bone=bone):
+                    self.assertLessEqual(skin.lowest(model.model.pose("Sleep", 0)), near)
+
+    def test_asleep_the_ribs_breathe(self):
+        for aid in DOGS:
+            model = self.models[aid]
+            chest = part(model, ("Chest",))
+            deep = max(model.points[i][1] for i in chest) - min(model.points[i][1] for i in chest)
+            skin = Skinning(model.points, model.held, chest)
+            first = skin.place(model.model.pose("Sleep", 0))
+            rise = 0.0
+            for key in range(0, model.model.keys("Sleep"), 7):
+                now = skin.place(model.model.pose("Sleep", key))
+                rise = max(rise, max(now[i][1] - first[i][1] for i in chest))
+            with self.subTest(aid):
+                self.assertGreaterEqual(rise / deep, BREATH[0])
+                self.assertLessEqual(rise / deep, BREATH[1])
+
     def test_resting_paws_do_not_slide(self):
         for aid in DOGS:
             model = self.models[aid]
-            feet = part(model, (*HIND, *FRONT))
-            skin = Skinning(model.points, model.held, feet)
-            for clip in ("Sit", "Sleep"):
+            for clip, bones in (("Sit", (*HIND, *FRONT)), ("Sleep", LYING_STILL)):
+                feet = part(model, bones)
+                skin = Skinning(model.points, model.held, feet)
                 first = skin.place(model.model.pose(clip, 0))
                 with self.subTest(aid, clip=clip):
                     moved = 0.0
@@ -171,9 +247,17 @@ class DogRest(unittest.TestCase):
     def test_the_head_goes_no_deeper_than_at_rest(self):
         for aid, clips in (*((aid, CLIPS) for aid in DOGS), (HORSE, ("Graze",))):
             for clip in clips:
+                model = self.models[aid]
                 with self.subTest(aid, clip=clip):
-                    deep, key = head_sinks(self.models[aid], clip)
-                    self.assertLessEqual(deep, DEEPER, f"a piece of the head at key {key}")
+                    for key, neck, other in head_sinks(model, clip):
+                        most_neck, most_other = limits(model, clip, key)
+                        self.assertLessEqual(neck, most_neck, f"the head in the neck at key {key}")
+                        self.assertLessEqual(other, most_other, f"the head in a leg or the hips at key {key}")
+
+    def test_asleep_the_dog_is_curled(self):
+        for aid in DOGS:
+            with self.subTest(aid):
+                self.assertGreaterEqual(muzzle_turn(self.models[aid]), CURL, "the head lies thrown back or straight out")
 
 
 if __name__ == "__main__":
