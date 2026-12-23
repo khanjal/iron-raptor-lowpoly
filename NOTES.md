@@ -789,6 +789,30 @@ GB_Bathhouse_01 and GB_Pavilion_01 (same brief), `art/scripts/camp_bathhouse.py`
 - A cow bell stands on its clapper: the ball hangs 17 mm below the rim on purpose, as on a real one that hangs from a strap.
 - The site goes to 1,789 models.
 
+## Canoes and boat ramp (2026-12-22)
+
+CP_Canoe_01, CP_CanoeStored_01 and CP_BoatRamp_01 (`art/scripts/camp_lake.py`, brief `docs/assets/briefs/campground-lake.md`); the site goes to 1,792 models. The canoe has slots for two sitters (facing the bow) and two paddles (CP_Paddle_01). The ramp's origin is at its land edge; **water stands 0.70 below it**, which puts the dock 0.45 over the water and the ramp's end 0.60 under it. Tests: `tests/test_camp_lake.py`; `tests/test_camping.py` now allows the ramp to go below the ground and the canoe to have slots. **Looked at:** headless renders from the side, above, end-on and close up. **Not done:** not tried in a game engine or afloat; no person was posed in the seats.
+
+## Lessons by theme (2026-12-22)
+
+- The numbered lessons in `blender-assets` ("Is it like the real thing?") are now grouped by theme, repeats merged and disagreements settled (planted-foot limits per test, cut-in or laid-on cloth details, how far apart surfaces stay, shut gaps). A new lesson is merged into its theme, not appended.
+
+GB_Bathhouse_01 and GB_Pavilion_01 (same brief), `art/scripts/camp_bathhouse.py` and `camp_pavilion.py`; the site goes to 1,665 models. The bathhouse has two halves with three toilet stalls and two curtained showers each and 1.13 m free past an open stall door; toilets, sinks, mirrors and benches are slots. The pavilion has open timber trusses on stone piers, six slots for picnic tables with a 1.22 m aisle, and a two-sided fireplace whose flames are an option, off by default. Tests: `tests/test_camp_bathhouse.py`, `tests/test_camp_pavilion.py`. **Looked at:** both headless in Blender, outside and inside, the bathhouse also against a bright pink sky, where light between wall and roof would show: none. **Not done:** not tried in a game engine; the pavilion's firelight was not seen in the site's viewer.
+
+## Space set (2026-12-22)
+
+21 models that float past a game ship's windows (brief `docs/assets/briefs/space-set.md`, with real sizes and the factor a game
+would show each at): Hubble, Webb, Voyager, Sputnik, a space station, a rover, a satellite with a blinking lamp, three rocks and a
+cluster, three pieces of junk, a spent rocket stage, a lost glove, a waving astronaut, an astronaut in a red open sports car (a
+design of its own), a cow in a bubble, a comet and a rubber duck. No logos, flags or lettering. Origins are at the centre. Lamps are
+their own nodes, listed under `surfaces`. The car, the astronaut, the duck, the satellite, the tank and the rocket stage have color presets. The bubble is only four strokes of light round the cow, so that the cow shows at any size.
+
+- **Looked at:** headless Cycles renders of all 21, one view each, with a 40 px silhouette. `audit.py` clipping and contact was run
+  per model and on each model as a whole: what is left are parts seated in each other by construction; the rock cluster and the
+  bubble's strokes hang free on purpose.
+- **Not done:** headless `bpy` only (no Blender MCP); not tried in a game engine; the renders are from one side each.
+- The site goes to 1,810 models.
+
 ## Electric lamps in the campground buildings
 
-No building had an electric lamp. `art/scripts/building_lamps.py` is now the convention for every building: five kinds (dome, caged, strip, porch wall lamp, pendant), one `add()` a lamp, a switch a room. It follows the emergency lights: the lens alone is the `Lamp_<Room>` node, a part of kind `lamp` that its light marker names in `part`; housings are the static `Lamp_Housings_Ceiling` / `_Walls`, so that iron never glows. Done: the bathhouse (8 lamps), the ranger cabin (6 lamps: two in the office, one in the bunk room and the bath, both porches), the lookout cab (1) and the pavilion (2 pendants). The existing vertices of the four are unchanged, compared once with the GLBs before. `tests/test_building_lamps.py` lists the 18 older buildings still without a lamp. Every room's switch is drawn too (`Lamp_Switches`): wall plates in the cabin and the lookout cab (on the door's post: the walls there are glass), metal boxes in the bathhouse and on a pavilion post. The bathhouse's middle room is now "Storage and utility", with eight slots along its west wall (`Shelf1` to `Shelf3`, `Boxes`, `Broom`, `MopBucket`, `MopSink`, `WaterHeater`); ids keep `Utility`. The library has no wall-mounted broom holder. Not done: those 18; neither lamps nor slots have been tried in a game engine.
+No building had an electric lamp. `art/scripts/building_lamps.py` is now the convention for every building: five kinds (dome, caged, strip, porch wall lamp, pendant), one `add()` a lamp, a switch a room. It follows the emergency lights: the lens alone is the `Lamp_<Room>` node, a part of kind `lamp` that its light marker names in `part`; housings are the static `Lamp_Housings_Ceiling` / `_Walls`, so that iron never glows. The helper also serves buildings of several storeys (`storey=2` and up: names end in `_Storey2`, nodes hang under that storey's; tried only on a made-up two-storey building, none of the 18 real ones has lamps yet). The cabin's porch lamps sit on wooden blocks sunk into the logs (`mount=`), so that no edge of the back plate stands off the round wall. Done: the bathhouse (8 lamps), the ranger cabin (6 lamps: two in the office, one in the bunk room and the bath, both porches), the lookout cab (1) and the pavilion (2 pendants). The existing vertices of the four are unchanged, compared once with the GLBs before. `tests/test_building_lamps.py` lists the 18 older buildings still without a lamp. Every room's switch is drawn too (`Lamp_Switches`): wall plates in the cabin and the lookout cab (on the door's post: the walls there are glass), metal boxes in the bathhouse and on a pavilion post. The bathhouse's middle room is now "Storage and utility", with eight slots along its west wall (`Shelf1` to `Shelf3`, `Boxes`, `Broom`, `MopBucket`, `MopSink`, `WaterHeater`); ids keep `Utility`. The library has no wall-mounted broom holder. Not done: those 18; neither lamps nor slots have been tried in a game engine.
