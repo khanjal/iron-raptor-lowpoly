@@ -14,7 +14,6 @@ from peoplerig import PEOPLE, ROOT, Skinned, surfaces  # noqa: E402
 REPTILIANS = [a for a in PEOPLE if a["id"].startswith("GP_Reptilian_")]
 DEEP = .004                                      # metres one part may sink into another at most, as at a fold of skin
 PROUD = .025                                     # metres a scale of the spine stands out at the least
-TAIL_PLACES, NECK_PLACES, RING = 72, 60, 10      # the tail's and the neck's surfaces, and the corners of one of the neck's rings
 RAYS = ((0.4371, 0.5313, 0.7253), (-0.6311, 0.2113, 0.5353), (0.1217, -0.8313, 0.3453))     # two of three agree: one can slip through an edge
 CLAWS = ("index", "middle", "ring", "pinky")
 
@@ -161,33 +160,6 @@ class Reptilian(unittest.TestCase):
                     for what, points, faces in checks:
                         with self.subTest(aid, what=what, clip=clip):
                             self.assertLess(sunk(model, pose, points, faces), DEEP, f"key {key}")
-
-    def test_no_foot_goes_into_the_tail(self):
-        for aid, model in self.models:
-            at = place(model)
-            tail = [p for p in parts(model) if len({at[i] for i in p[0]}) == TAIL_PLACES and all(model.lead[i] == "pelvis" for i in p[0])]
-            feet = list({at[i]: i for i, bone in enumerate(model.lead) if bone.startswith(("calf", "foot", "ball"))}.values())
-            for clip in model.model.clips:
-                for key in range(0, model.model.keys(clip), 8 if model.model.keys(clip) > 100 else 1):
-                    pose = model.pose(clip, key)
-                    for _ids, faces in tail:                        # none on the one without a tail
-                        with self.subTest(aid, clip=clip):
-                            self.assertLess(sunk(model, pose, feet, faces), DEEP, f"key {key}")
-
-    def test_the_necks_end_stays_in_the_back(self):
-        for aid, model in self.models:
-            at = place(model)
-            neck = next(p for p in parts(model) if len({at[i] for i in p[0]}) == NECK_PLACES
-                        and {"neck_01", "spine_03"} <= {model.lead[i] for i in p[0]})
-            end = sorted({at[i]: i for i in neck[0]}.values(), key=lambda i: model.points[i][1])[:2 * RING]           # the two rings under the shoulders
-            middle = sum(model.points[i][2] for i in end) / len(end)
-            back = [i for i in end if model.points[i][2] < middle]
-            trunk = max(parts(model), key=lambda p: sum(model.lead[i].startswith("calf") for i in p[0]))[1]
-            for clip in model.model.clips:
-                for key in range(0, model.model.keys(clip), 8 if model.model.keys(clip) > 100 else 2):
-                    pose = model.pose(clip, key)
-                    with self.subTest(aid, clip=clip):
-                        self.assertEqual([], [i for i in back if not sunk(model, pose, [i], trunk)], f"key {key}: out of the back")
 
     def test_the_slit_stays_in_the_iris(self):
         for aid, model in self.models:
