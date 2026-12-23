@@ -792,3 +792,7 @@ GB_Bathhouse_01 and GB_Pavilion_01 (same brief), `art/scripts/camp_bathhouse.py`
 ## Canoes and boat ramp (2026-12-22)
 
 CP_Canoe_01, CP_CanoeStored_01 and CP_BoatRamp_01 (`art/scripts/camp_lake.py`, brief `docs/assets/briefs/campground-lake.md`); the site goes to 1,792 models. The canoe has slots for two sitters (facing the bow) and two paddles (CP_Paddle_01). The ramp's origin is at its land edge; **water stands 0.70 below it**, which puts the dock 0.45 over the water and the ramp's end 0.60 under it. Tests: `tests/test_camp_lake.py`; `tests/test_camping.py` now allows the ramp to go below the ground and the canoe to have slots. **Looked at:** headless renders from the side, above, end-on and close up. **Not done:** not tried in a game engine or afloat; no person was posed in the seats.
+
+## Lessons by theme (2026-12-22)
+
+- The numbered lessons in `blender-assets` ("Is it like the real thing?") are now grouped by theme, repeats merged and disagreements settled (planted-foot limits per test, cut-in or laid-on cloth details, how far apart surfaces stay, shut gaps). A new lesson is merged into its theme, not appended.
