@@ -205,8 +205,6 @@ class PeopleCloth(unittest.TestCase):
                 # belly, through a vest or a cardigan that stops at the hips
                 if person in (*SKIRTED, "GP_Grandparent_01", "GP_Worker_01"):
                     found = {clip: seen for clip, seen in found.items() if not clip.startswith("Crouch")}
-                if person == "GP_Worker_01":                  # getting down to the seat folds the thighs up into the hem of the vest, as a crouch does
-                    found = {clip: seen for clip, seen in found.items() if clip not in ("SitDown", "StandUp")}
                 self.assertEqual(found, {})
 
 

@@ -1,4 +1,15 @@
 {
+ "_about": {
+  "what": "How each person sits down on a chair and gets up, one entry per model id. Clips SitDown, Sit and StandUp of the model.",
+  "units": "metres in the world, at the model's own size (no further scaling), and seconds from the start of the clip",
+  "axes": "distances are along the person's facing direction: in the GLB +z is forward (Blender -y); up is +y. Positive means forward.",
+  "before": "the person stands with the root on the floor, back to the chair, facing away from it; the chair's centre is (offset - chair) behind the root",
+  "offset": "how far BEHIND the standing root the Sit root is. Play SitDown at the standing root; when it ends, move the root back by offset and start Sit. To get up, move the root forward by offset and start StandUp.",
+  "chair": "the chair seat's centre, measured forward from the Sit root (negative: behind it)",
+  "seat": "the seat top's height above the floor; the measurements hold for a seat 0.42 m wide (x) and 0.404 m deep, with the backrest's face 0.164 m behind its centre",
+  "dangle": "true: legs too short to keep the feet down: they leave the floor in SitDown and StandUp; sitting, the toes reach down where they can (nothing to do; it is in the clips)",
+  "events": "SitDown seat: the weight reaches the seat. StandUp off: the body leaves the seat."
+ },
  "GP_Deputy_01": {
   "offset": 0.28883,
   "seat": 0.45,
