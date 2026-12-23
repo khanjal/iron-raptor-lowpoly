@@ -120,7 +120,7 @@ def main(argv, run=call, sleep=time.sleep, clock=time.monotonic, job_id=None, ro
         outputs = blender_job.check_outputs(" ".join(options.outputs).replace("\\", "/"), root)
         parts = blender_job.check_parts(str(options.parts))
         branch, head = pushed_head(run)
-        fields = {"script": script, "args": shlex.join(options.args), "outputs": " ".join(outputs), "parts": str(parts),
+        fields = {"script": script, "args": " ".join(map(shlex.quote, options.args)), "outputs": " ".join(outputs), "parts": str(parts),
                   "graphics": "true" if options.graphics else "false", "id": job_id}
         run(["gh", "workflow", "run", WORKFLOW, "--ref", branch, "--json"], stdin=json.dumps(fields))       # nothing typed goes on a command line
         number, url = find_run(run, branch, job_id, sleep, clock)
