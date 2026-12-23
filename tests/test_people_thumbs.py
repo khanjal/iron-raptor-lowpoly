@@ -1,5 +1,6 @@
 """The people's hands: the thumb grows out of the palm, so no pose can open a gap between them (one skin joins the two)."""
 
+import collections
 import json
 import sys
 import unittest
@@ -32,8 +33,11 @@ def one_skin(points, held, faces, side):
             first, *rest = (find(points[i]) for i in face)
             for other in rest:
                 root[find(other)] = find(first)
-    palm, thumb = ({find(points[i]) for face in faces for i in face if points[i] in root and leads(held[i], f"{bone}_{side}")} for bone in ("hand", "thumb_02"))
-    return bool(thumb) and thumb <= palm
+    palm, thumb = ({points[i] for face in faces for i in face if points[i] in root and leads(held[i], f"{bone}_{side}")} for bone in ("hand", "thumb_02"))
+    if not palm or not thumb:
+        return False
+    main = collections.Counter(find(p) for p in palm).most_common(1)[0][0]            # the hand's main skin: a loose thumb's root can be held by the hand too
+    return {find(p) for p in thumb} == {main}
 
 
 def joined(path):
@@ -59,6 +63,24 @@ class PeopleThumbs(unittest.TestCase):
     def test_every_thumb_grows_out_of_its_palm(self):
         for a in PEOPLE:
             self.assertEqual(joined(ROOT / "site" / a["glb"]), {"l", "r"}, a["id"])
+
+    def test_a_loose_thumb_is_caught_even_with_its_root_on_the_hand(self):
+        def tube(x, bones):
+            """Rings of four points along z, one for each bone, joined by triangles."""
+            points = [(x + dx, dy, float(z)) for z in range(len(bones)) for dx, dy in ((0, 0), (1, 0), (1, 1), (0, 1))]
+            held = [{f"{bone}_l": 1.0} for bone in bones for _ in range(4)]
+            faces = [f for z in range(len(bones) - 1) for k in range(4)
+                     for a, b in [(4 * z + k, 4 * z + (k + 1) % 4)] for f in ((a, b, b + 4), (a, b + 4, a + 4))]
+            return points, held, faces
+
+        thumb = tube(5.0, ("hand", "thumb_01", "thumb_02"))
+        self.assertTrue(one_skin(*thumb, "l"))                                # the same thumb, alone: its own skin is the main one
+        palm = tube(0.0, ("hand", "hand", "hand"))
+        shift = len(palm[0])
+        loose = palm[0] + thumb[0], palm[1] + thumb[1], palm[2] + [tuple(i + shift for i in f) for f in thumb[2]]
+        self.assertFalse(one_skin(*loose, "l"))
+        points, held, faces = loose
+        self.assertTrue(one_skin(points, held, [*faces, (0, 1, shift)], "l"))         # and joined to the palm it passes
 
 
 if __name__ == "__main__":
