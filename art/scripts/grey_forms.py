@@ -1,5 +1,5 @@
 """The naked forms of the Grey's variations (grey_cast.py): a head from a table of slanted rings with a mouth that is a real slit, eyes set in lids,
-a neck, the trunk, limbs, long hands and bare feet, all on the shared person skeleton (humanoid_rig.py) and drawn with fresh_people.Body and
+a neck, the trunk, limbs and bare feet (the hands are fresh_people.grey_hand, the same on every Grey), all on the shared person skeleton (humanoid_rig.py) and drawn with fresh_people.Body and
 fresh_mesh.Skin. A form is a dict of tables (grey_cast.FORMS); nothing here knows who it draws.
 
 Coordinates are the rig's: faces -Y, +X its left, Z up, metres before the rig's scale."""
@@ -11,7 +11,6 @@ from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
 import fresh_people
-import kit_hands
 from fresh_mesh import blend, ellipse
 from fresh_people import HEAD, SIDES, X, Y, Z
 
@@ -267,7 +266,7 @@ class Head:
                 self.skin.face([ids[i] for i in f], c)
             self.skin.aim(start, (sgn * out.x, out.y, out.z))
             side = "L" if sgn > 0 else "R"
-            self.body.eyes[side] = (flip((glint[2] + glint[3]) / 2), flip(out) * .5)
+            self.body.eyes[side] = (flip((glint[2] + glint[3]) / 2), flip(out) * spec.get("travel", .6))
             self.skin.part()
             ids = [self.skin.vert(flip(p), f"Eye_{side}") for p in glint]
             start = len(self.skin.faces)
@@ -281,66 +280,6 @@ def neck(skin, rows, colour, n=6, folds=None):
     """rows: (z, y, half width, half depth) from inside the chest to inside the skull."""
     skin.loft([ellipse((0, y, z), rx, ry, n, X, Y) for z, y, rx, ry in rows],
               lambda band, _s: folds if folds and band % 2 else colour, lambda p, _i: blend(p.z, NECK_STOPS))
-
-
-def digit(skin, stations, colour, tip=None, sides=5):
-    """A finger or thumb: stations (centre, radius, weights) from inside the palm to the tip."""
-    skin.part()
-    rows = []
-    for k, (centre, r, weight) in enumerate(stations):
-        along = (stations[min(k + 1, len(stations) - 1)][0] - stations[max(k - 1, 0)][0]).normalized()
-        across = along.cross(Vector(Z)).normalized()
-        up = across.cross(along).normalized()
-        rows.append([skin.vert(p, weight) for p in ellipse(centre, r, r * .92, sides, across, up)])
-    for band, (low, high) in enumerate(zip(rows, rows[1:])):
-        for k in range(sides):
-            t = (k + 1) % sides
-            skin.face((low[k], low[t], high[t], high[k]), tip if tip and band >= len(rows) - 3 else colour)
-    skin.face(rows[0], colour)
-    skin.face(rows[-1][::-1], tip or colour)
-
-
-def finger(skin, name, side, sgn, spec, colour, tip, sides=5):
-    """One long finger. spec: (y at the knuckle, reach from the knuckle, half thickness, splay at the tip)."""
-    y, reach, r, splay = spec
-    points, bones = kit_hands.joints(name, sgn)
-    x1, x2, x3 = (abs(p.x) for p in points[:3])
-    end = x1 + reach
-    droop = lambda x: -.10 * max(0.0, x - x1) - .55 * max(0.0, x - x2) ** 2 / .2
-    at = lambda x: Vector((sgn * x, y + splay * max(0.0, x - x1) / reach, 1.441 + droop(x)))
-    hand = f"hand_{side}"
-    stations = [(at(x1 - .022), r * .62, {hand: 1.0}), (at(x1), r * 1.10, {hand: .5, bones[0]: .5}),
-                (at(x2), r * .98, {bones[0]: .5, bones[1]: .5}), (at(x3), r * .84, {bones[1]: .5, bones[2]: .5}),
-                (at(end - .024), r * 1.02, {bones[2]: 1.0}), (at(end), r * .52, {bones[2]: 1.0})]
-    digit(skin, stations, colour, tip, sides)
-
-
-def hands(skin, form, colour, tip=None):
-    """Both hands: a palm that widens from the wrist to a row of knuckles, three or four long fingers and a thumb that grows out of its ball."""
-    spec = form["hand"]
-    wrist_y, wrist_z = form["arm"][-1][1:]
-    fingers = spec["fingers"]
-    names = ("index", "middle", "ring", "pinky") if len(fingers) == 4 else ("index", "middle", "ring")
-    lo, hi = fingers[0][0] - fingers[0][2] * 1.15, fingers[-1][0] + fingers[-1][2] * 1.15
-    thick = fingers[0][2]
-    mid, half = (lo + hi) / 2, (hi - lo) / 2
-    for side, sgn in SIDES:
-        hand = f"hand_{side}"
-        rows = [(.722, .066, wrist_y, wrist_z), (.800, .3 * .065 + .7 * mid, half * .92, thick * 1.55),
-                (.846, mid, half, thick * 1.25), (.872, mid, half * .90, thick * .75)]
-        skin.loft([ellipse((sgn * x, y, 1.441), ry, rz, 6, Y, Z, power=.75, turn=0) for x, y, ry, rz in rows], colour,
-                  lambda p, _i: blend(abs(p.x), [(.725, f"lowerarm_{side}"), (.752, hand)]))
-        for name, one in zip(names, fingers):
-            finger(skin, name, side, sgn, one, colour, tip, 4)
-        points, bones = kit_hands.joints("thumb", sgn)
-        reach = spec.get("thumb", 1.0)
-        end = points[2] + (points[3] - points[2]) * reach
-        root = Vector((sgn * .782, lo + thick * 2.6, 1.438))
-        r = thick * 1.05
-        ball = Vector((sgn * .806, lo + thick * .35, 1.424))
-        stations = [(root, r * 1.15, {hand: 1.0}), (ball, r * 1.42, {hand: .5, bones[0]: .5}), (points[2], r * .98, {bones[1]: 1.0}),
-                    (points[2].lerp(end, .72), r * 1.02, {bones[2]: 1.0}), (end, r * .5, {bones[2]: 1.0})]
-        digit(skin, stations, colour, tip, 4)
 
 
 def arm_table(form, ease=0.0, end=None):
@@ -416,7 +355,8 @@ def bare(form, colours):
         x = sum(abs(s.verts[v].x) for v in s.faces[i]) / len(s.faces[i])
         parts.setdefault("arms" if x < .52 else "forearms", set()).add(i)
     start = len(s.faces)
-    hands(s, form, colours["skin"], colours.get("tips"))
+    for side, sgn in SIDES:
+        fresh_people.grey_hand(body, side, sgn, colours["skin"])
     done("hands", start)
     start = len(s.faces)
     bare_feet(s, form, colours["skin"])

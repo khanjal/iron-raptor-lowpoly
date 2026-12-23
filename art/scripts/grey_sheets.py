@@ -112,19 +112,21 @@ def fresh():
 def one(out, key, scheme, dressed):
     fresh()
     coll = common.fresh_collection(key)
-    rig, meshes, facts = grey_cast.assemble(key, coll, scheme, dressed)
-    print("FACTS", key, facts, flush=True)
+    mesh, rig, scale = grey_cast.draw(key, coll, scheme, dressed)
+    meshes = [mesh]
+    mesh.data.calc_loop_triangles()
+    print("FACTS", key, f"scale {scale:.3f} triangles {len(mesh.data.loop_triangles)}", flush=True)
     pose(rig)
     stage()
     pts = drawn(meshes)
-    tag = f"{key}_{scheme}"
+    tag = f"{key}_{scheme}" + ("" if dressed else "_bare")
     for view, way in VIEWS.items():
         shoot(out / f"{tag}_{view}.png", pts, way, None, TALL)
-    low = (grey_cast.FORMS[key]["head"]["place"][1] - .07) * facts["scale"]
-    head = [p for p in pts if p.z > low and abs(p.x) < .30 * facts["scale"]]
+    low = (grey_cast.FORMS[key]["head"]["place"][1] - .07) * scale
+    head = [p for p in pts if p.z > low and abs(p.x) < .30 * scale]
     for view, way in {"hfront": VIEWS["front"], "hside": VIEWS["side"], "hthree": VIEWS["three"], "hback": (.7, 1.0, .1)}.items():
         shoot(out / f"{tag}_{view}.png", head, way, TALL, TALL, 1.02)
-    hand = [p for p in pts if p.x > .20 * facts["scale"] and .60 * facts["scale"] < p.z < .98 * facts["scale"]]
+    hand = [p for p in pts if p.x > .20 * scale and .60 * scale < p.z < .98 * scale]
     if hand:
         shoot(out / f"{tag}_hand.png", hand, (.8, -1.0, .1), TALL, TALL)
 
@@ -141,7 +143,7 @@ def black(meshes):
             slot.material = ink
 
 
-def row(out, scheme):
+def row(out, scheme, dressed=True):
     """Everyone side by side; also one by one for the small pictures."""
     fresh()
     order = ["GREY01", *grey_cast.FORMS, "FARMER"]
@@ -153,7 +155,7 @@ def row(out, scheme):
         elif key == "FARMER":
             rig = kit_people.build_into("farmer", coll)
         else:
-            rig = grey_cast.assemble(key, coll, scheme)[0]
+            rig = grey_cast.draw(key, coll, scheme, dressed)[1]
         pose(rig)
         rig.location.x = x
         x += .92
@@ -163,26 +165,26 @@ def row(out, scheme):
     ways = {"day": (-.50, -1.0, .10), "night": (-.42, -1.0, .10)}
     for name, way in ways.items():
         stage(night=name == "night")
-        shoot(out / f"row_{scheme}_{name}.png", drawn(everyone), way, None, 1300)
-        singles(out, groups, everyone, f"{scheme}_{name}", way)
+        shoot(out / f"row_{scheme}{'' if dressed else '_bare'}_{name}.png", drawn(everyone), way, None, 1300)
+        singles(out, groups, everyone, f"{scheme}{'' if dressed else '_bare'}_{name}", way)
     black(everyone)
     back = next(n for n in bpy.context.scene.world.node_tree.nodes if n.type == "BACKGROUND")
     back.inputs[0].default_value = (1, 1, 1, 1)
-    singles(out, groups, everyone, f"{scheme}_ink", ways["day"])
+    singles(out, groups, everyone, f"{scheme}{'' if dressed else '_bare'}_ink", ways["day"])
 
 
 def moves(out, scheme):
     """How the shared clips sit on them: a stride, a run, a load in both arms, a seat."""
-    for clip, t in (("Walk", .0), ("Run", .25), ("Carry", .0), ("Sit", .0)):
+    for clip, t in (("Walk", .0), ("Run", .25), ("Carry", .0), ("Sit", .0), ("Crouch", .0), ("CrouchWalk", .0), ("CrouchCarry", .0)):
         fresh()
         meshes, x = [], 0.0
         for key in grey_cast.FORMS:
             coll = common.fresh_collection(key)
-            rig, made, _facts = grey_cast.assemble(key, coll, scheme)
+            mesh, rig, _scale = grey_cast.draw(key, coll, scheme)
             pose(rig, clip, t)
             rig.location.x = x
             x += 1.0
-            meshes += made
+            meshes.append(mesh)
         bpy.context.view_layer.update()
         stage()
         shoot(out / f"moves_{clip}.png", drawn(meshes), (-.75, -1.0, .16), None, TALL)
@@ -207,7 +209,7 @@ if __name__ == "__main__":
     number = int(sys.argv[3]) if len(sys.argv) > 3 else 0
     for name in who:
         if name == "row":
-            row(folder, number)
+            row(folder, number, "bare" not in sys.argv)
         elif name == "moves":
             moves(folder, number)
         else:

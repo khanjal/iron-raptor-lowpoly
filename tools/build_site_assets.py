@@ -99,9 +99,11 @@ def build_static(g):
 def build_people(g):
     import fresh_people
     import gp_clips
+    import grey_cast
     import kit_people
     importlib.reload(gp_clips)
     importlib.reload(fresh_people)
+    importlib.reload(grey_cast)
     done = []
     for key, pid in g["people"].items():
         if ONLY and key not in ONLY:
@@ -111,6 +113,8 @@ def build_people(g):
             coll = common.fresh_collection(pid)
             if key in fresh_people.CAST:
                 rig = fresh_people.assemble(key, coll)[1]
+            elif key in grey_cast.CAST:
+                rig = grey_cast.assemble(key, coll)[1]
             else:
                 rig = kit_people.build_into(key, coll)
             rig.location = (0, 0, 0)

@@ -1,8 +1,8 @@
 # Brief: variations of the Grey
 
-Five Greys beside `GP_Grey_01`, which keeps its id, look and place as the plain one. In a co-op game four of them can be one crew, landing at night to sneak, grab and carry, so each is told from the others by its black outline first and its colors last, and all are still Greys: a big bald head on a thin body, large black eyes, almost no nose, a slit of a mouth, long hands. **Stage 1: concepts.** Nothing is on the site yet.
+Five Greys beside `GP_Grey_01`, which keeps its id, look and place as the plain one. In a co-op game four of them can be one crew, landing at night to sneak, grab and carry, so each is told from the others by its black outline first and its colors last, and all are still Greys: a big bald head on a thin body, large black eyes, almost no nose, a slit of a mouth, long hands. They differ in body as well as dress: height, head, build, eyes and posture.
 
-Scripts: `art/scripts/grey_forms.py` (heads, eyes, bodies, hands, feet), `grey_clothes.py` (the clothes), `grey_cast.py` (the five, their tables and colors), `grey_sheets.py` (the pictures, `python art/scripts/grey_sheets.py`).
+Scripts: `art/scripts/grey_forms.py` (heads, eyes, bodies, hands, feet), `grey_clothes.py` (the clothes), `grey_cast.py` (the five, their tables and colors), `grey_sheets.py` (the pictures, `python art/scripts/grey_sheets.py`); names, types and paints in `tools/catalog_greys.py`; the site build is the group `greys` of `tools/build_site_assets.py`.
 
 ## Reference card (in words)
 
@@ -21,13 +21,13 @@ What people who say they met Greys describe, from written summaries only ([Grey 
 
 ## The five
 
-| Id | Who | Height | Head | Eyes | Body and posture | Hands | Clothes | Outline |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `GP_GreyWorker_01` | the small one who carries everything and is glad to | 1.15 m | a great round bulb, 30% of its height | huge, round, low in the face | pot belly, short neck, thick knees | three thick fingers | bare; tool harness: belt, two pouches, straps, a sample tank lying across the back | a balloon on a small body, the tank and pouches sticking out at both sides |
-| `GP_GreyLeader_01` | the tall one who decides, and never hurries | 1.75 m | long, narrow, swept up and back | narrow, steep, under a straight lid | long neck, narrow waist, upright | four long thin fingers | seamless suit, boots; mantle: pointed shoulders, a high collar in two leaves, a stole | a swept egg between two points |
-| `GP_GreyElder_01` | the old one who has been here before | 1.34 m | broad and heavy, overhanging a small lined face, carried forward and low | small, half shut under heavy lids | bent back, thin arms | three fingers | floor-length robe with bell sleeves, sash, shawl, cowl | a bell with a mushroom leaning out of it |
-| `GP_GreyScout_01` | the first out of the door and the last seen | 1.45 m | low and wide, a wedge | the longest, reaching round the sides | wide shoulders, sturdy legs | three fingers, gloved | seamless suit with boots and gloves; hood that runs back into a drooping point, short cape | a pointed hood on a caped, booted figure |
-| `GP_GreyMedic_01` | the examiner, curious about everyone | 1.58 m | high and narrow, with a long drooping nose | oval, wide apart, almost level | narrow, sloping shoulders | four very long fingers | knee-length flared coat, standing collar, turned-up cuffs, head band with a round mirror | a nose and an A-shaped coat over bare shins |
+| Id | Who | Height | Head | Eyes | Body and posture | Clothes | Outline |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `GP_Grey_02` | the small one who carries everything and is glad to | 1.15 m | a great round bulb, 30% of its height | huge, round, low in the face | pot belly, short neck, short trunk of a child | bare; tool harness: belt, two pouches, straps, a sample tank lying across the back | a balloon on a small body, the tank and pouches sticking out at both sides |
+| `GP_Grey_03` | the tall one who decides, and never hurries | 1.75 m | long, narrow, swept up and back | narrow, steep, under a straight lid | long neck, wide flat shoulders over a wasp waist, stick limbs, upright | seamless suit, boots; mantle: pointed shoulders, a high collar in two leaves; a panel edged in gold down the front, in the surface | a swept egg between two points |
+| `GP_Grey_04` | the old one who has been here before | 1.34 m | broad and heavy, overhanging a small lined face, carried forward and low | small, half shut under heavy lids | bent back, thin arms | robe to the ankles in panels of two shades, the feet showing, with bell sleeves, sash, shawl, cowl | a bell with a mushroom leaning out of it |
+| `GP_Grey_05` | the first out of the door and the last seen | 1.45 m | low and wide, a wedge | the longest, reaching round the sides | broad V of a chest, thick arms and legs | seamless suit with boots and gloves; hood that runs back into a drooping point, short cape | a pointed hood on a caped, booted figure |
+| `GP_Grey_06` | the examiner, curious about everyone | 1.58 m | high and narrow, with a long drooping nose | oval, wide apart, almost level | a pear: narrow sloping shoulders, wide hips, thin shins | knee-length flared coat, standing collar, turned-up cuffs, head band with a round mirror | a nose and an A-shaped coat over bare shins |
 
 ## Colors (palette names)
 
@@ -47,18 +47,10 @@ Missing from the palette (nothing was added): a Grey's shadow tone one step dark
 - **A head** is a table of slanted rings of 16 points. The mouth is a real slit: a lower and an upper lip with a dark strip between, which opens when the lower lip and chin are drawn down (a shape key later; the skeleton has no jaw bone). The Medic's nose is drawn out of the same skin.
 - **An eye** lies on the head's own curve inside lids of skin. A flat or heavy upper lid gives the mood. One gleam under the upper lid, weighted to the eye bone, for the looking clip; the lower rim is one shade lighter than the black.
 - **Creases, blotches, the belly and trims** are cut into the surface as color (`Skin.inlay`).
-- **Clothes** are separate meshes built from the form's tables, so a piece can be cut for another form. Each says what it covers, and that skin is left out of the model.
+- **Hands** are `GP_Grey_01`'s on all six, from the one function `fresh_people.grey_hand` (the Scout's are painted as gloves): a new Grey hand is put in there and reaches every Grey.
+- **Clothes** are drawn as pieces of their own from the form's tables, so a piece can be cut for another form. Each says what it covers, and that skin is left out. The model is one mesh.
+- **The robe and the coat** hang as the wardrobe's skirts do (`kit_wardrobe_bottoms`): two walls, a row where a leg bends, each side going with its leg. Both models carry the `skirted` mark, so they crouch less deeply and run with a shorter stride.
 
 ## Where the proportions stress the skeleton
 
-- **Leader:** the chin is 10 cm above the head's joint (at rig scale), so a nod turns low in the neck; the collar stands behind a skull that sweeps back, so looking up is limited to about 10 degrees.
-- **Elder:** the head hangs 10 cm in front of its joint, so a turn swings it sideways; the bent back is in the mesh, not the pose. The robe needs the cloth checks of the walk and run.
-- **Scout:** the hood turns with the head and its lower edge with the chest; look at the ends of the turn.
-- **Medic and Leader:** fingers run 4-6 cm past the last joint; a fist needs its own curl angles.
-- **All:** looked at in one key each of Walk, Run, Carry and Sit (`grey_sheets.py ... moves`), not measured. Seen there: the Elder's toes come through the hem in a run and on a seat; the shawl's lining shows at one shoulder in a walk; the Leader's stole is cut by the leading leg. The worker's tank has to be tried against arms swinging back.
-
-## Triangles (body shown, clothes, all)
-
-| Worker | Leader | Elder | Scout | Medic |
-| --- | --- | --- | --- | --- |
-| 1,902 + 476 = 2,378 | 1,138 + 1,255 = 2,393 | 1,567 + 810 = 2,377 | 582 + 1,797 = 2,379 | 1,482 + 907 = 2,389 |
+@@TAIL@@

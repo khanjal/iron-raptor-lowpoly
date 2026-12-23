@@ -207,8 +207,13 @@ def grey(body):
     for side, sgn in SIDES:
         body.arm(side, sgn, [(.10, .024, .024), (.195, .031, .031), (.27, .022, .022), (.44, .018, .018), (.468, .030, .030), (.50, .020, .020),
                              (.62, .024, .022), (.74, .016, .014)], [skin] * 7)
-        long_fingers(body, side, sgn, skin, ((.028, .150, .016), (.064, .175, .016), (.100, .140, .015)))
+        grey_hand(body, side, sgn, skin)
         flat_foot(body, side, sgn, skin)
+
+
+def grey_hand(body, side, sgn, colour):
+    """The hand of every Grey, GP_Grey_01 and grey_cast.py's: changed here, it changes on all of them. It starts at x = .728, inside the wrist."""
+    long_fingers(body, side, sgn, colour, ((.028, .150, .016), (.064, .175, .016), (.100, .140, .015)))
 
 
 def chain_weights(digit, side, sgn):
