@@ -530,7 +530,7 @@ class MobileChecks(house.HouseChecks):
             self.assertEqual([], shut_skirt_openings(model)[:8], model)
 
     def test_a_deck_rail_runs_from_its_post_to_the_wall(self):
-        """Looked down on, a side rail has no gap between the corner post and the house."""
+        """Looked down on, a side rail has no gap from the inner face of its corner post to the house."""
         for model, _ in self.houses():
             porch = plan(model).get("porch")
             if not porch:
@@ -539,7 +539,7 @@ class MobileChecks(house.HouseChecks):
             top = plan(model)[K_GROUND] + RAIL_TOP
             near = checks.bucketed(checks.body_of(model))
             for x in (min(porch["posts"]), max(porch["posts"])):
-                gaps = [b for b in range(int(porch["depth"] * 1000) - 250, 0, -5)
+                gaps = [b for b in range(int(porch["depth"] * 1000) - 360, 0, -5)
                         if not rail_at(near, x - width / 2, -FACE - b / 1000 - depth / 2, top)]
                 with self.subTest(model=model, rail=x):
                     self.assertEqual([], gaps, "mm from the wall")

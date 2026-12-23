@@ -31,7 +31,7 @@ FLOOR = {
 
 PLAN = mobile((19.2, 4.7), FLOOR, {"kind": "bow", "rise": 0.38, "over": 0.08}, porch_steps=[(FRONT, 3.6), (BACK, 6.6)], board=None,
               steps="metal", siding="ribs", windows="slider", doors="metal", paneled=True, skirt_panel=12.2,
-              vents={FRONT: [2.2, 16.9], BACK: [2.2, 16.9]}, lamps=[(FRONT, 4.7), (BACK, 7.6)], ac=(BACK, 17.5), meter=(EAST, 4.0),
+              vents={FRONT: [2.2, 16.9], BACK: [2.2, 16.9]}, lamps=[(FRONT, 4.7), (BACK, 7.6)], ac=(FRONT, 17.5), meter=(EAST, 4.0),
               awning=(FRONT, 3.6))
 STYLE = mobile_style({"wall": "paint_white", "plinth": "tan", "stripe": "roof_red", "trim": "grey_suit", "roof": "siding_grey",
                       "front_door": "rust", "skirt": "fabric_grey", "step": "fur_grey", "groove": "bark", "sash": "metal_galv"},
