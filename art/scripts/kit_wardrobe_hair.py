@@ -299,24 +299,76 @@ def braid_hair(colour="hair_blond", tie="wood_dark"):
     return haircut(colour, {"line": line, "thick": thick}, braid)
 
 
-def moustache_and_mouth(f, head, hit, colour, lips):
-    """Both lie on the beard (hit: its surface from the front). The moustache is one low ridge that slopes down to the beard all round: a plate's upright
+def left_of(polygon, a, b, turn):
+    """The part of a polygon of (x, z, lift) on one side of the line a-b as seen from the front; turn says which side."""
+    def side(p):
+        return turn * ((b.x - a.x) * (p[1] - a.z) - (b.z - a.z) * (p[0] - a.x))
+
+    kept = []
+    for p, q in zip(polygon, polygon[1:] + polygon[:1]):
+        here, there = side(p), side(q)
+        if here >= -1e-10:
+            kept.append(p)
+        if min(here, there) < -1e-10 and max(here, there) > 1e-10:
+            kept.append(tuple(u + (v - u) * here / (here - there) for u, v in zip(p, q)))
+    return kept
+
+
+def front_triangles(f, head, start):
+    """The beard's triangles that look to the front, each with the way it looks: its faces fanned from the first corner, as the export cuts them."""
+    found = []
+    for face in f.s.faces[start:]:
+        for k in range(1, len(face) - 1):
+            a, b, c = (f.s.verts[i] for i in (face[0], face[k], face[k + 1]))
+            way = (b - a).cross(c - a)
+            if (a.y + b.y + c.y) / 3 < head["y"] - .06 and abs(way.y) > .2 * way.length:
+                found.append((a, b, c, way))
+    return found
+
+
+def over(shape, a, b, c):
+    """The part of a triangle of (x, z, lift) that lies in front of the beard's triangle abc, as seen from the front."""
+    turn = 1 if (b.x - a.x) * (c.z - a.z) > (b.z - a.z) * (c.x - a.x) else -1
+    for u, v in ((a, b), (b, c), (c, a)):
+        shape = left_of(shape, u, v, turn) if shape else shape
+    return shape
+
+
+def drape(f, beard, shapes, colour):
+    """Triangles of (x, z, lift) laid on the beard: cut wherever the beard bends, so that no part of them dips into it."""
+    f.s.part()
+    first, made = len(f.s.faces), {}
+
+    def vertex(point, a, way):
+        x, z, lift = point
+        key = (round(x, 5), round(z, 5))
+        if key not in made:
+            made[key] = f.s.vert((x, a.y - (way.x * (x - a.x) + way.z * (z - a.z)) / way.y - lift, z), HEAD)
+        return made[key]
+
+    for shape in shapes:
+        for a, b, c, way in beard:
+            ids = list(dict.fromkeys(vertex(point, a, way) for point in over(shape, a, b, c)))
+            if len(ids) > 2:
+                f.s.face(ids, colour)
+    f.s.aim(first, (0, -1, 0))
+
+
+def moustache_and_mouth(f, head, start, colour, lips):
+    """Both lie on the beard, whose faces begin at `start`. The moustache is one low ridge that slopes down to the beard all round: a plate's upright
     edges, half sunk in the beard, read as a crooked scratch beside the mouth."""
     chin, y0, w = head["chin"], head["y"], head["size"][0]
-
-    def on(x, z, proud=-.001):
-        return Vector((x, hit(x, chin + z, y0 - .12) - proud, chin + z))
-
-    points = [on(0, .092), on(0, .068), on(0, .080, .008)]                             # the middle: top, foot, ridge
-    faces = []
+    hit = f.s.surface(start)
+    edge = .0006                                                                        # just clear of the beard
+    points = [(0.0, chin + .092, edge), (0.0, chin + .068, edge), (0.0, chin + .080, .008)]          # the middle: top, foot, ridge
+    shapes = []
     for sgn in (1, -1):
         top, tip, foot, ridge = range(len(points), len(points) + 4)
-        points += [on(sgn * .034 * w, .085), on(sgn * .054 * w, .058), on(sgn * .030 * w, .060), on(sgn * .032 * w, .073, .007)]
-        faces += [(0, top, ridge), (0, ridge, 2), (top, tip, ridge), (ridge, tip, foot), (2, ridge, foot), (2, foot, 1),
-                  (0, 1, foot), (0, foot, tip), (0, tip, top)]
-    f.s.solid(points, faces, colour, HEAD)
+        points += [(sgn * x * w, chin + z, lift) for x, z, lift in ((.034, .085, edge), (.054, .058, edge), (.030, .060, edge), (.032, .073, .007))]
+        shapes += [(0, top, ridge), (0, ridge, 2), (top, tip, ridge), (ridge, tip, foot), (2, ridge, foot), (2, foot, 1)]
+    drape(f, front_triangles(f, head, start), [[points[i] for i in shape] for shape in shapes], colour)
     mouth = ((-.018, .046), (.018, .046), (.015, .058), (-.015, .058))
-    f.s.plate([on(x, z, .003) for x, z in mouth], (0, .012, 0), lips, HEAD)
+    f.s.plate([(x, hit(x, chin + z, y0 - .12) - .003, chin + z) for x, z in mouth], (0, .012, 0), lips, HEAD)
 
 
 @piece
@@ -335,7 +387,7 @@ def full_beard(colour="hair_grey", lips="wood_dark"):
         for v in f.s.verts[first:]:
             if v.z - chin < .020 and v.y < y0:
                 v.z -= .020
-        moustache_and_mouth(f, head, f.s.surface(start), colour, lips)
+        moustache_and_mouth(f, head, start, colour, lips)
 
     return Piece(draw, (), ("beard",), LAYERS["worn"])
 
