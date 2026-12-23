@@ -55,6 +55,7 @@ _group("alien_dev_grey", "alien_dev_grey.py", "grey", (
     ("AD_GreyProbe_01", "Grey probe in its rest", GREY + "probe", "new handheld medical tool bead egg cup", None),
     ("AD_GreyCase_01", "Grey sample egg", GREY + "case", "new vials specimen case lid glass", None),
     ("AD_GreyPod_01", "Grey sleeping egg", GREY + "pod", "new sleep stasis capsule sleeper glass", None),
+    ("AD_GreySlate_01", "Grey handheld slate", GREY + "slate", "new handheld tablet screen lamp", None),
 ))
 
 _group("alien_dev_reptilian", "alien_dev_reptilian.py", "reptilian", (
@@ -144,6 +145,13 @@ for _aid, _shell, _pad in (("AD_GreyTable_01", "Shell", "Pad and feet"), ("AD_Gr
                            ("AD_GreyProbe_01", "Handle and cup", "Feet and base"), ("AD_GreyCase_01", "Shell", "Lining and feet"),
                            ("AD_GreyPod_01", "Shell", "Bed and feet")):
     _paint(_aid, "Sage", dict(zip((_shell, "Seams and legs", _pad, "Lights"), GREY_BUILT)), **GREY_HOUSES)
+
+# the slate shades from light on top to dark below, so it has sections of its own
+_paint("AD_GreySlate_01", "Sage", {"Top": "alien_grey", "Upper corners": "fabric_green", "Sides and back": "roof_green", "Lower edges": "alien_dark",
+                                   "Lights": "glow_cyan"},
+       White=("porcelain", "office_grey", "metal_galv", "metal_dark", "glow_cyan"),
+       Graphite=("office_dark", "metal_dark", "alien_dark", "black", "glow_green"),
+       Unlit=("alien_grey", "fabric_green", "roof_green", "alien_dark", "screen"))
 
 # the family's houses: hide, scales, gold, fangs, then the darker hide, the footing and the two lights
 REPTILIAN_HOUSES = {
