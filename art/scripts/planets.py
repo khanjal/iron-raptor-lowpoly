@@ -41,7 +41,7 @@ MOON = 0.27
 STORM = 1.024                  # the storms' height, above every band, so that nothing cuts when the bands turn beneath
 MOON_POLE = mesh.direction(-5, 100)
 WHITE = "porcelain"
-DAY = {"sea": "book_blue", "shelf": "truck_blue", "land": "grass", "coast": "hay", "ice": "enamel_white", "icewall": "egg_blue",
+DAY = {"sea": "book_blue", "shelf": "truck_blue", "land": "grass", "coast": "dough", "ice": "enamel_white", "icewall": "egg_blue",
        "tundra": "mould"}
 NIGHT_SEA, NIGHT_LAND, NIGHT_DRY, NIGHT_ICE, NIGHT_COAST = "navy", "roof_green", "alien_dark", "grey_cat", "alien_dark"
 NIGHT_CLOUD = "fabric_blue"
