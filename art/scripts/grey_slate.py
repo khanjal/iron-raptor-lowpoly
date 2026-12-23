@@ -123,7 +123,33 @@ def _body(p):
     _zip(shell, lip, edge, FACE)
     _band(shell, edge, well, FACE)
     shell.face(well, FACE)
+    _mirrored(shell)
     shell.commit(p)
+
+
+def _mirrored(shell):
+    """Make the left and right halves the same surface: the left half is cut into triangles, each by its shorter diagonal, and the
+    right half is its mirror image. A face across the middle mirrors onto itself and is flat, so it stays as it is."""
+    def key(v):
+        return (round(v.x, 5), round(v.y, 5), round(v.z, 5))
+
+    at = {key(v): i for i, v in enumerate(shell.verts)}
+    other = [at[key(Vector((-v.x, v.y, v.z)))] for v in shell.verts]
+    faces = []
+    for loop, colour in shell.faces:
+        middle = sum(shell.verts[i].x for i in loop) / len(loop)
+        if abs(middle) < 1e-5:
+            faces.append([loop, colour])
+        elif middle < 0:
+            parts = [loop]
+            if len(loop) == 4:
+                a, b, c, d = loop
+                short = (shell.verts[a] - shell.verts[c]).length <= (shell.verts[b] - shell.verts[d]).length
+                parts = [[a, b, c], [a, c, d]] if short else [[a, b, d], [b, c, d]]
+            for part in parts:
+                faces.append([part, colour])
+                faces.append([[other[i] for i in reversed(part)], colour])
+    shell.faces = faces
 
 
 def _node(coll, parent, name, shell_faces, verts, colour):
@@ -148,8 +174,8 @@ def _rim(coll, parent):
     return _node(coll, parent, "Lamp_Rim", faces, verts, LIGHT)
 
 
-def _side_lamp(coll, parent, tree, name, x, z):
-    """A small round light sunk into a side bevel at (x, z)."""
+def _side_lamps(coll, parent, tree, x, z):
+    """Two small round lights sunk into the side bevels: Lamp_L at (x, z), and Lamp_R its mirror image."""
     hit, normal, _, _ = tree.ray_cast(Vector((x, -1.0, z)), Vector((0.0, 1.0, 0.0)))
     if normal.y > 0:
         normal = -normal
@@ -160,7 +186,8 @@ def _side_lamp(coll, parent, tree, name, x, z):
     verts = [hit + normal * lift + (u * cos(2 * pi * k / n) + v * sin(2 * pi * k / n)) * r for lift, r in rows for k in range(n)]
     faces = [(r * n + k, r * n + (k + 1) % n, (r + 1) * n + (k + 1) % n, (r + 1) * n + k) for r in range(2) for k in range(n)]
     faces += [tuple(range(n)), tuple(range(2 * n, 3 * n))]
-    return _node(coll, parent, name, faces, verts, LIGHT)
+    _node(coll, parent, "Lamp_L", faces, verts, LIGHT)
+    _node(coll, parent, "Lamp_R", faces, [Vector((-q.x, q.y, q.z)) for q in verts], LIGHT)
 
 
 def _screen(coll, parent):
@@ -217,17 +244,26 @@ class Slate(kit.Prop):
         tree = BVHTree.FromPolygons([v.co.copy() for v in obj.data.vertices], [list(f.vertices) for f in obj.data.polygons])
         _screen(coll, obj)
         _rim(coll, obj)
-        for name, side in (("Lamp_L", -1), ("Lamp_R", 1)):
-            _side_lamp(coll, obj, tree, name, side * 0.2065, 0.0563)
+        _side_lamps(coll, obj, tree, -0.2065, 0.0563)
         for name, side in (("Grip_L", -1), ("Grip_R", 1)):
             _grip(coll, obj, name, side)
         props_lib.INTERACTIONS[self.name] = {"parts": {}, "slots": {}, "surfaces": ["Lamp_L", "Lamp_R", "Lamp_Rim", "Screen_Main"]}
         return obj, coll
 
 
-def build(almond):
-    """The slate; `almond` is the family's raised lens, one of which is on its back."""
+def _back_lens(p, length, width, high):
+    """The one feature of the back: a raised lens in black, pointed at both ends and the same on the left as on the right."""
+    xs = [length * (k / 4 - 0.5) for k in range(5)]
+    half = [width / 2 * sin(pi * k / 4) for k in range(5)]
+    outline = [(x, -w) for x, w in zip(xs, half)] + [(x, w) for x, w in zip(xs[3:0:-1], half[3:0:-1])]
+    rings = [[Vector((x * size, SHELL_Y["back"] + lift, z * size)) for x, z in outline]
+             for size, lift in ((1.0, -2.5 * high), (1.0, 0.3 * high), (0.66, high))]
+    kit.loft(p, rings, "black", caps=("black", "black"))
+
+
+def build():
+    """The slate."""
     p = Slate(NAME)
     _body(p)
-    almond(p, "black", (0.0, SHELL_Y["back"], 0.0), (1, 0, 0), (0, 0, -1), 0.14, 0.05, 0.003)
+    _back_lens(p, 0.14, 0.05, 0.003)
     return p

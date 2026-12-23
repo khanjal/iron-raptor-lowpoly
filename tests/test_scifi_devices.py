@@ -190,7 +190,8 @@ MOVES = {
 }
 # degrees of its travel for which a lid may still lie on the rim it shuts against
 LAP = {"AD_GreyPod_01": 2.0, "AD_ReptilianIncubator_01": 2.0}
-# held in the hands: its origin is in the middle of its screen, not on the floor; the screen is a sheet (tests/test_grey_slate.py)
+# held in the hands: its origin is in the middle of its screen, not on the floor. The screen is a sheet, so it is left out of the
+# check for open shells (tests/test_grey_slate.py); in these models only the screen is read as the SCREEN_CELL color
 HELD = ("AD_GreySlate_01",)
 WORKERS = min(4, inworkers.workers())
 
@@ -356,9 +357,11 @@ def check(asset):
     """Everything wrong with one model, by rule."""
     model = asset["id"]
     tris, colours = camp.read_model(asset)
-    sound = camp.held_faults(tris, colours) + nature.slivers(nature.welded(tris)) + glbflicker.flicker(list(zip(colours, tris)))
+    shells = [(t, c) for t, c in zip(tris, colours) if model not in HELD or c != nature.SCREEN_CELL]
+    sound = camp.held_faults([t for t, _ in shells], [c for _, c in shells])
+    sound += nature.slivers(nature.welded(tris)) + glbflicker.flicker(list(zip(colours, tris)))
     if model in HELD:
-        sound = [f for f in sound if not f.startswith("the foot is at -") and not f.endswith(" is open")]
+        sound = [f for f in sound if not f.startswith("the foot is at -")]
     kind = asset["type"].removeprefix("sci-fi/")
     found = camp.sidecar(model)
     points = [(x, -z, y) for t in tris for x, y, z in t]

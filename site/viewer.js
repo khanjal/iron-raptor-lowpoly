@@ -606,7 +606,7 @@ export class Viewer {
     for (const h of this.ray.intersectObject(this.root, true)) {
       if (!this._shown(h.object)) continue; // three.js hits hidden meshes too: a storey that is taken off is not there
       const role = this._roleOf(h.object);
-      const swatch = h.uv ? swatchAt(h.uv.x, h.uv.y) : null;
+      const swatch = h.uv && h.object.material.name !== SCREEN ? swatchAt(h.uv.x, h.uv.y) : null; // a screen's UVs are its picture's
       if (h.object.userData.glass && !this.listed.has(swatch)) { through = through || role; continue; }
       return { role: through || role, swatch };
     }

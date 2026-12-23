@@ -3,11 +3,35 @@
 import json
 import struct
 import unittest
+from math import dist
 
-from tests.glbrig import accessor, read
+from tests.glbrig import accessor, cross, dot, read, sub
 from tests.test_nature import ROOT, coloured
 
 PATH = ROOT / "site" / "models" / "AD_GreySlate_01.glb"
+
+
+MIRROR = 0.0001                                 # m: how far a point's mirror image may lie from the model
+# the corners, edge middles and middle of a triangle, as weights of its corners
+SAMPLES = ((1, 0, 0), (0, 1, 0), (0, 0, 1), (0.5, 0.5, 0), (0, 0.5, 0.5), (0.5, 0, 0.5), (1 / 3, 1 / 3, 1 / 3))
+
+
+def _distance(point, tri):
+    """From a point to the nearest point of a triangle."""
+    a, b, c = tri
+    ab, ac, ap = sub(b, a), sub(c, a), sub(point, a)
+    n = cross(ab, ac)
+    area = dot(n, n)
+    if area > 0:
+        v, w = dot(cross(ap, ac), n) / area, dot(cross(ab, ap), n) / area
+        if v >= 0 and w >= 0 and v + w <= 1:
+            return abs(dot(ap, n)) / area ** 0.5
+    edges = []
+    for p, q in ((a, b), (b, c), (c, a)):
+        d = sub(q, p)
+        share = max(0.0, min(1.0, dot(sub(point, p), d) / (dot(d, d) or 1.0)))
+        edges.append(dist(point, tuple(p[k] + d[k] * share for k in range(3))))
+    return min(edges)
 
 
 class GreySlate(unittest.TestCase):
@@ -31,6 +55,18 @@ class GreySlate(unittest.TestCase):
         for got, wanted in zip(size, (0.44, 0.28, 0.037)):
             self.assertAlmostEqual(got, wanted, delta=0.002)
         self.assertTrue(500 <= len(tris) <= 650, len(tris))
+
+    def test_left_and_right_are_mirror_images(self):
+        tris = coloured(PATH)[0]
+        boxes = [[(min(p[k] for p in t) - MIRROR, max(p[k] for p in t) + MIRROR) for k in range(3)] for t in tris]
+        worst = 0.0
+        for tri in tris:
+            for weights in SAMPLES:
+                x, y, z = (sum(w * p[k] for w, p in zip(weights, tri)) for k in range(3))
+                at = (-x, y, z)
+                near = [_distance(at, t) for t, box in zip(tris, boxes) if all(lo <= v <= hi for v, (lo, hi) in zip(at, box))]
+                worst = max(worst, min(near, default=1.0))
+        self.assertLessEqual(worst, MIRROR)
 
     def test_the_screen_is_bowed_toward_the_holder(self):
         for k, wanted in ((0, 0.36), (1, 0.22)):

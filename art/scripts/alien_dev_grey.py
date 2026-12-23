@@ -418,8 +418,8 @@ def sleeping_egg():
 @piece("Slate01")
 def slate():
     """Handheld slate, 0.44 x 0.28 x 0.03 (grey_slate.py): twelve-sided with broad bevels, a bowed screen (0.36 x 0.22) in a lit rim,
-    a light in each side bevel, a notch at the top, an almond on the back and two grip markers."""
-    return grey_slate.build(almond)
+    a light in each side bevel, a notch at the top, a lens on the back and two grip markers."""
+    return grey_slate.build()
 
 
 if __name__ == "__main__":

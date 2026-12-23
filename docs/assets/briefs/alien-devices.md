@@ -62,17 +62,19 @@ Presets: every family can be painted as each of two or three "houses" (another f
 
 ## The Greys' handheld slate (AD_GreySlate_01)
 
-A chunky tablet held in both hands: twelve-sided outline, widest in the middle, broad bevels, gray-green that fades from light on top to dark below, matte. No writing and no labels. It is built in `art/scripts/grey_slate.py`. Front (to the holder) is -Y; the origin is the middle of the screen's surface. **L and R are as the person holding it sees them** (L is -X), for the lamps and the grips. About 600 triangles (580). The wanted screen is 0.36 x 0.22 and the body 0.44 x 0.28 x 0.03; the screen's bow and the almond on the back make it 0.037 deep over all.
+A chunky tablet held in both hands: twelve-sided outline, widest in the middle, broad bevels, gray-green that fades from light on top to dark below, matte. No writing and no labels. It is built in `art/scripts/grey_slate.py`. Front (to the holder) is -Y; the origin is the middle of the screen's surface. **L and R are as the person holding it sees them** (L is -X), for the lamps and the grips. About 600 triangles (580). The wanted screen is 0.36 x 0.22 and the body 0.44 x 0.28 x 0.03; the screen's bow and the lens on the back make it 0.037 deep over all.
 
 | Part | Node | Size (m) | Where | Attached by |
 |---|---|---|---|---|
 | Body | `AD_GreySlate_01` | 0.44 x 0.28, 0.03 thick (y 0.004 to 0.034) | one closed shell: back face, back bevel, edge, broad front bevel, dark face, a well behind the screen | the whole |
 | Notch | in the body | 0.032 wide at the top, 0.021 at the bottom, 0.008 high, 0.003 deep | top bevel, middle | cut into the shell |
-| Back almond | in the body | 0.14 x 0.05, stands 0.003 out | middle of the back | sunk 0.0075 into the back |
+| Back lens | in the body | 0.14 x 0.05, stands 0.003 out | middle of the back | sunk 0.0075 into the back |
 | Screen | `Screen_Main` | 0.36 x 0.22, corners cut, bowed 0.01 (middle y 0, edge y 0.01) | in the well | its edge lies inside the lit rim |
 | Lit rim | `Lamp_Rim` | 0.0032 wide, y 0.0082 to 0.0112 | round the screen | the dark face of the body runs into it |
 | Side lamps | `Lamp_L`, `Lamp_R` | across 0.011, stand 0.0024 out | side bevels at x -/+0.2065, z 0.056 | sunk 0.003 into the bevel |
 | Grips | `Grip_L`, `Grip_R` (empties) | - | lower side edges at x -/+0.213, y 0.019, z -0.05 | - |
+
+**Left and right** are one surface mirrored (the left half is built, the right is its image).
 
 **Screen.** `Screen_Main` has its own material, `GlobalScreen`: a plain dark image until a picture is put there. Its UVs cover the whole surface (its bounding box): u 0 to 1 from left to right as the holder sees it, and in the GLB v 0 at the top and 1 at the bottom, so a picture applied in glTF stands upright. The cut corners cut the picture's corners off. It is not a palette surface, so color presets do not touch it.
 
