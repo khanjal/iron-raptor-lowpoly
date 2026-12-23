@@ -106,8 +106,10 @@ def build_people(g):
     import fresh_people
     import gp_clips
     import kit_people
+    import nordic_body
     importlib.reload(gp_clips)
     importlib.reload(fresh_people)
+    importlib.reload(nordic_body)
     import reptilian_body
     importlib.reload(reptilian_body)
     done = []
@@ -119,6 +121,8 @@ def build_people(g):
             coll = common.fresh_collection(pid)
             if key in fresh_people.CAST:
                 rig = fresh_people.assemble(key, coll)[1]
+            elif key in nordic_body.CAST:
+                rig = nordic_body.assemble(key, coll)[1]
             else:
                 rig = kit_people.build_into(key, coll)
             rig.location = (0, 0, 0)
