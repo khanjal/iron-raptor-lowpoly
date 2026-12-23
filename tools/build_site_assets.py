@@ -176,6 +176,8 @@ def build_animals(g):
             anim_prefix = prefix[len("GN_"):]                                  # Cow_faceted
             for clip in clips:
                 add_clip(rig, anim_prefix, clip, key, report)
+            import clips_wild
+            clips_wild.add(key, rig)                                          # the bear's and the deer's own clips
             import species_small
             species_small.finish(key, rig, ns["mesh"])                        # a small one is drawn large, shrunk once its clips are keyed
             common.export_glb(coll, aid)
