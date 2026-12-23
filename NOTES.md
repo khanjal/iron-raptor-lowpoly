@@ -819,3 +819,10 @@ their own nodes, listed under `surfaces`. The car, the astronaut, the duck, the 
   `.github/blender-requirements.txt`). The job `tests` fails unless all it needs succeeded. A push to `main` is no longer cancelled by the next one.
 - Only `test_fbx_export` (3 tests) needs `bpy`. The other skips in a run are tests that do not apply to a model (walks or hovers) and one for Windows only.
 - The split uses the seconds listed in `run_tests.py` (measured on GitHub); each run prints them, so update the table when the parts drift apart.
+
+## Blender scripts on GitHub (2026-12-22)
+
+- `blender-job.yml` (started by hand) runs one committed script with `bpy` 5.2.3; `tools/gh_blender.py` starts it and fetches the files.
+- Rebuilt there: GT_Bucket_01, GP_Farmer_01 (15 clips), both sheds. Vertices 0 mm from the committed files, clips equal; bytes differ (glTF exporter 5.2.41 against
+  5.2.40; accessor order in the farmer; the committed sheds hold an older palette picture).
+- Pictures work: Workbench needs `libegl1` and Mesa (`--graphics`), Cycles runs on the processor.

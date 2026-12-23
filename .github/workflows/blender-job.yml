@@ -6,14 +6,6 @@ name: Blender job
 run-name: Blender job ${{ inputs.id || github.run_id }}
 
 on:
-  workflow_call: # TEMPORARY proof
-    inputs:
-      script: {type: string}
-      args: {type: string}
-      outputs: {type: string}
-      parts: {type: string, default: "1"}
-      graphics: {type: boolean}
-      id: {type: string}
   workflow_dispatch:
     inputs:
       script:

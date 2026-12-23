@@ -19,6 +19,8 @@ Scripts take optional settings through `init_globals`, for example
 `runpy.run_path(path, init_globals={"SPECIES_LIST": ["goat"], "STYLES_LIST": ["faceted"]}, run_name="__main__")`.
 Always pass `run_name="__main__"`: most scripts build only under `if __name__ == "__main__"`, so without it they import and do nothing.
 
+**Without this computer.** `python tools/gh_blender.py <script> ...` runs a committed script on a GitHub runner with Blender's Python and fetches what it wrote; see "Running scripts" in `.claude/skills/blender-assets`.
+
 ## What is here
 
 | File | Does |
