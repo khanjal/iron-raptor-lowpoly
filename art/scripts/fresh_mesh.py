@@ -132,7 +132,7 @@ class Skin:
             if here <= 1e-7:
                 drop.append(i)
             if (here > 1e-7 and there < -1e-7) or (here < -1e-7 and there > 1e-7):
-                key = (min(i, j), max(i, j), round(float(self.verts[i].lerp(self.verts[j], here / (here - there))[2]), 6))
+                key = (min(i, j), max(i, j), *(round(float(c), 5) for c in self.verts[i].lerp(self.verts[j], here / (here - there))))
                 if key not in made:
                     made[key] = self._between(i, j, here / (here - there))
                 keep.append(made[key])
