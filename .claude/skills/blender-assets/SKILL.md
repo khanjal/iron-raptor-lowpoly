@@ -132,7 +132,7 @@ Then go through the themes below.
 - **A figure is read, not just drawn**: number marks are thick enough for thumbnail size, inside their plate, and like figures told apart (`test_the_coil_loops_and_the_figures_are_told_apart`).
 - **Writing reads from each side.** Give a two-sided face its writing once, in its viewer's left-to-right, never mirrored again for the back (`face_plate` already turns u round); an arrow or lopsided outline points the same way in the world from both sides. Look from behind and the sides (`tests/test_mirrored_writing.py`: add a new model's text to its table).
 - **A post stands behind what it holds**, never in front of a sign's plate or through a panel.
-- **A small display piece reads by its black outline, at 256 px**, not by colour or facets (a creased grey cone read as a wizard's hat, a creased cap as hair). Give it its own cues (a folded rim, aerials, the head under it).
+- **A small display piece reads by its black outline, at 256 px**, not by colour or facets (a creased grey cone read as a wizard's hat, a creased cap as hair). Give it its own cues (a folded rim, aerials, the head under it), and look at the outline alone.
 
 ### Faces and heads
 
@@ -160,7 +160,7 @@ Then go through the themes below.
 - **An edge turned in reaches what is under it.** A vest's armhole and front, a skirt's waist and an apron string end inside the layer beneath, never a few mm above it (the slot shows inside and background); a lining's floor faces up, its roof down (aim each strip across the opening).
 - **Long clothes go with the legs.** A skirt or coat weighted to the hips is walked through: weight each side like that side's leg at the same height, with cloth rows where the leg bends, and check every second key of every clip (`tests/test_people_cloth.py`). A hat needs an underside.
 - **A leg through folded cloth can pass a radial check.** Count leg edges that cross the cloth above the hem, at keys and between; a long garment may need a shallower crouch than trousers (`tests/test_people_skirts.py`, `gp_clips.squat`).
-- **A robe is one closed skirt** (panels open at the seams), its points shared between the legs' bones, with rings enough to bend over a knee. It glides on small steps, and no leg vertex is outside the cloth above the hem at any second key.
+- **A robe is one closed skirt** (panels open at the seams), its points shared between the legs' bones, with rings enough to bend over a knee. It glides on small steps, and no leg vertex is outside the cloth above the hem at every second key.
 
 ### Feet, walks and clips
 
@@ -179,7 +179,7 @@ Loops, reset, extremes, joints and size of motion: "Animation".
 - **Legs that gather are measured against each other** on every clip: at most 10 mm of one inside another (`tests/test_planted_feet.py`; `python -m tests.test_planted_feet` prints every quadruped; its `KNOWN` list holds older clips to fix). A side strip shows neither this (a front leg 20 mm through a hind one) nor a hoof 26 mm up.
 - **A tail passes through no leg, in any frame**: swing a hanging tail less and carry it higher (`quadruped_rig.tail_carry`; `tests/test_tails_and_hooves.py`).
 - **No limb passes through another**, at any key or half way to the next, for every pair (`tests/alienlimbs.py`). Key a fast clip at the file's own rate, or the guessed keys between dip the feet.
-- **A clip that barely moves is a fault.** Look at eight frames of each from side and front: a walk strides; a run is faster, strides further and carries the body differently; a hover's parts stir against each other (`tests/aliencheck.py` holds the alien ones to a share of body size). A limb bending fore and aft swings like a hinge (`Pose.reach`), or a long stride flings the knee sideways.
+- **A clip that barely moves is a fault.** Look at eight frames of each from side and front (three are enough only for clipping, see "Animation"): a walk strides; a run is faster, strides further and carries the body differently; a hover's parts stir against each other (`tests/aliencheck.py` holds the alien ones to a share of body size). A limb bending fore and aft swings like a hinge (`Pose.reach`), or a long stride flings the knee sideways.
 - **A walk lands on a straight leg** (flat soles and low hips read as creeping): heel strike, roll to the toes (the contact goes back with the floor, not the ankle), knees under 20 degrees at strike and mid-stance, hips rising over each foot (`gp_clips.walking`, `GAITS`).
 - **A run is a run**: land under the hips on a bent knee, sink, push off and fly; never a split or a foot under the floor between keys, elbows bent, a shorter swing in a long skirt (`tests/test_people_run.py`).
 
@@ -203,7 +203,7 @@ On the floor is on the floor too: wheels, feet and bases at z = 0.
 - **Open every hatch and look in**: behind a hatch, box lid or cabinet door is a closed space with floor, ceiling and walls, no daylight or back faces. Open both sides and look straight through against a loud background.
 - **What is shut looks shut from below too**: a fixed deck hatch has boards, battens and a frame underneath; a dark square reads as a hole.
 - **A cut for a moving part's swing stays inside the skin, and a dark patch reads as a hole** (a saucer ramp's trough broke through its pod's foot; black lens marks read as openings). Look from below and all round with every part in and out (`test_the_saucers_pod_is_not_cut_open_from_below` in `tests/test_ship_shut.py`).
-- **A wall is not turned by the direction it runs along.** Facing a rim "along `out`" is chance when it drops straight down `out`: turn it away from the middle of its patch. `test_no_face_of_a_trophy_looks_inward` in `tests/test_ship_interior.py` reads this from the GLB (neighbours that disagree, or a piece inside out).
+- **A wall is not turned by the direction it runs along.** A wall that looks inward shows as a hole. Facing a rim "along `out`" is chance when it drops straight down `out`: turn it away from the middle of its patch. `test_no_face_of_a_trophy_looks_inward` in `tests/test_ship_interior.py` reads this from the GLB (neighbours that disagree, or a piece inside out).
 - **An open door leaves the way free**: judge a doorway with its leaves in their open pose, not removed (`test_a_tall_person_walks_into_the_booths`).
 
 ### Flicker and shared planes
@@ -213,9 +213,9 @@ On the floor is on the floor too: wheels, feet and bases at z = 0.
 | print, paint, dial, painted mark | none: colour in the surface |
 | real paper, sticker, label, cloth | 0.5-1 mm proud, edges sunk (`tests/test_flush_marks.py`); not on ships (`tests/test_ship_marks.py` fails 0.4-3.5 mm in front) |
 | two colours that would share a plane (under 0.4 mm apart) | sink or trim one part, a hair inside the other's edges |
-| round or flat part on a face of the same height on a ship (an emitter's underside on a belly ring's) | step one 2 cm |
+| round or flat part on a large face of the same height (an emitter's underside on a belly ring's) | step one 2 cm |
 
-- **Nothing flickers**: two colours never share a plane (`tests/glbflicker.py`, run by `tests/test_vehicle_flicker.py` and `tests/test_ship_flicker.py`).
+- **Nothing flickers**: two colours never share a plane (`tests/glbflicker.py`, run by `tests/test_vehicle_flicker.py`, `tests/test_ship_flicker.py` and the other groups' tests).
 - **A boolean cut across a warped face folds over itself**: the exported triangles of the cut face can lie in the cutter's plane and flicker against the part filling the cut (`ship_kit.pieces`, `tests/test_ship_flicker.py`).
 
 ### Buildings
