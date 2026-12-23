@@ -11,6 +11,8 @@ from peoplerig import PALETTE, PEOPLE, people, surfaces  # noqa: E402
 
 
 HATS = ("GP_Sheriff_01", "GP_Grandparent_01", "GP_Farmer_01", "GP_Worker_01")
+HEIGHTS = (-.3, 0.0, .3, .6, .9, 1.2)          # places up the neck, in half widths of it
+BENT = {"GP_Shadow_05": HEIGHTS[:3]}          # its head hangs in front of the shoulders, so there is open air over the neck
 
 
 def under_the_hat(model):
@@ -58,13 +60,14 @@ class PeopleNeck(unittest.TestCase):
 
     def test_no_background_between_collar_neck_and_skull(self):
         for name, model in self.models.items():
+            heights = BENT.get(name.split("#")[0], HEIGHTS)
             for yaw, pitch in ((0, 0), (70, 0), (-70, 0), (0, 35), (0, -40)):
-                self.assertEqual(background(model, model.turned(yaw, pitch), hair(name))[:4], [], f"{name} head {yaw}, {pitch}")
+                self.assertEqual(background(model, model.turned(yaw, pitch), hair(name), heights)[:4], [], f"{name} head {yaw}, {pitch}")
             for clip in model.model.clips:
                 keys = model.model.keys(clip)
                 for key in (keys // 4, 3 * keys // 4):
                     posed = model.skinned(model.pose(clip, key))
-                    self.assertEqual(background(model, posed, hair(name))[:4], [], f"{name} {clip} key {key}")
+                    self.assertEqual(background(model, posed, hair(name), heights)[:4], [], f"{name} {clip} key {key}")
 
 
 class Screen:
@@ -102,7 +105,7 @@ def hair(name):
     return {PALETTE[part["swatch"]] for part in asset.get("paintable", ()) if part["part"] == "Hair"}
 
 
-def background(model, points, hairs=()):
+def background(model, points, hairs=(), heights=HEIGHTS):
     """The places of the neck that show background: rays from the side, the back, back three-quarter and below, through the neck itself from its
     root up into the skull. Long hair hangs partly with the neck's bone and is no part of the neck: it is left out of where the neck is, and so are
     thin blades."""
@@ -119,7 +122,7 @@ def background(model, points, hairs=()):
     views = ((1.0, 0.0, 0.0), (0.0, 0.0, 1.0), (.75, -.1, 1.0), (.3, 1.0, .2))
     screens = [Screen(points, near, tuple(-v for v in view)) for view in views]
     found = []
-    for up in (-.3, 0.0, .3, .6, .9, 1.2):
+    for up in heights:
         for back in (0.0, -.15, -.3):
             spot = carried(model, points, (middle[0] + .2 * r, middle[1] + up * r, middle[2] + back * r))
             for view, screen in zip(views, screens):

@@ -8,7 +8,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import glbrig  # noqa: E402
-from peoplerig import surfaces, ROOT, EYES, ALIENS, GREYS, SKIRTED, HEAD_REST, people  # noqa: E402
+from peoplerig import surfaces, ROOT, EYES, EYELESS, ALIENS, GREYS, SKIRTED, HEAD_REST, people  # noqa: E402
 
 
 class PeopleJoints(unittest.TestCase):
@@ -37,6 +37,8 @@ class PeopleJoints(unittest.TestCase):
 
     def test_the_eyes_look_about_and_stay_flush(self):
         for name, model in self.models.items():
+            if name.split("#")[0] in EYELESS:
+                continue
             channels = model.model.clips["Look"]
             for eye in EYES:
                 number = model.model.names.index(eye)

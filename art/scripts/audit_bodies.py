@@ -74,7 +74,7 @@ ARM_CLEARANCE = 0.04               # a build may push the arms this much (metres
 ARM_ELBOW = 0.62                   # the forearm and hand are lower than this fraction of the figure's height, the upper arm is between this and ARM_SHOULDER (two bands, each against its own reference)
 ARM_SHOULDER = 0.70                # above it is the shoulder, where the arm starts inside the torso by design
 CHILDREN = {"GP_FarmerKid_01"}
-ALIENS = {"GP_Grey_01", "GP_Shadow_01", "GP_Nordic_01", "GP_Reptilian_01"}
+ALIENS = {"GP_Grey_01", *(f"GP_Shadow_{n:02d}" for n in range(1, 7)), "GP_Nordic_01", "GP_Reptilian_01"}
 HOVERING = {"EnergyBeing": "the shards orbit the core and the wisps trail below it", "SignalIntelligence": "a signal of separate rings and pieces",
             "PhaseEntity": "its pieces are partly out of this world"}
 OTHER_ALIENS = {f"GA_{race}_{n:02d}" for race in ("Insectoid", "Crawler", "Watcher", "SyntheticBiologic", *HOVERING) for n in (1, 2, 3)}      # not on the person skeleton: eyes only

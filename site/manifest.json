@@ -106416,12 +106416,1113 @@
      "seconds": 0.9
     }
    },
-   "variants": [],
+   "variants": [
+    "GP_Shadow_02",
+    "GP_Shadow_03",
+    "GP_Shadow_04",
+    "GP_Shadow_05",
+    "GP_Shadow_06"
+   ],
    "paintable": [
     {
      "part": "Body",
      "swatch": 44,
      "hex": "#15131A"
+    }
+   ]
+  },
+  {
+   "id": "GP_Shadow_02",
+   "name": "Shadow entity, hat man",
+   "type": "people/alien/shadow",
+   "tags": [
+    "alien",
+    "ash",
+    "brim",
+    "coat",
+    "collar",
+    "dark",
+    "dusk",
+    "ember",
+    "glow",
+    "hat",
+    "horror",
+    "humanoid",
+    "midnight",
+    "mire",
+    "new",
+    "sci-fi",
+    "tall",
+    "unlit"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 2432,
+   "size": [
+    0.879,
+    2.2,
+    0.721
+   ],
+   "glb": "models/GP_Shadow_02.glb",
+   "thumb": "thumbs/GP_Shadow_02.png",
+   "parts": {},
+   "clips": [
+    "Idle",
+    "Walk",
+    "WalkFast",
+    "Jog",
+    "PlayerWalk",
+    "Run",
+    "Sprint",
+    "Sit",
+    "Look",
+    "Crouch",
+    "CrouchWalk",
+    "CrouchCarry",
+    "Carry",
+    "CarryWalk",
+    "CarryOne"
+   ],
+   "gaits": {
+    "Walk": {
+     "speed": 1.99,
+     "seconds": 0.9
+    },
+    "WalkFast": {
+     "speed": 2.65,
+     "seconds": 0.7
+    },
+    "Jog": {
+     "speed": 2.98,
+     "seconds": 0.6667
+    },
+    "PlayerWalk": {
+     "speed": 3.86,
+     "seconds": 0.6333
+    },
+    "Run": {
+     "speed": 5.3,
+     "seconds": 0.6333
+    },
+    "Sprint": {
+     "speed": 6.85,
+     "seconds": 0.5333
+    },
+    "CrouchWalk": {
+     "speed": 1.99,
+     "seconds": 0.5
+    },
+    "CarryWalk": {
+     "speed": 1.99,
+     "seconds": 0.9
+    }
+   },
+   "variants": [
+    "GP_Shadow_01",
+    "GP_Shadow_03",
+    "GP_Shadow_04",
+    "GP_Shadow_05",
+    "GP_Shadow_06"
+   ],
+   "paintable": [
+    {
+     "part": "Cloth",
+     "swatch": 44,
+     "hex": "#15131A",
+     "with": [
+      7,
+      61
+     ]
+    },
+    {
+     "part": "Body",
+     "swatch": 144,
+     "hex": "#1B1B1E",
+     "with": [
+      145,
+      150
+     ]
+    },
+    {
+     "part": "Hollows",
+     "swatch": 140,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Torn edges",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    },
+    {
+     "part": "Tips",
+     "swatch": 157,
+     "hex": "#41576B"
+    },
+    {
+     "part": "Light",
+     "swatch": 14,
+     "hex": "#6FE8E0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Midnight",
+     "hex": "#15131A",
+     "swap": {}
+    },
+    {
+     "name": "Ash",
+     "hex": "#2E2E32",
+     "swap": {
+      "44": "#2E2E32",
+      "7": "#3A3F4A",
+      "61": "#4A525A",
+      "20": "#5C6066",
+      "157": "#8C8C88",
+      "14": "#E6FFFB"
+     },
+     "also": [
+      7,
+      61
+     ]
+    },
+    {
+     "name": "Ember",
+     "hex": "#15131A",
+     "swap": {
+      "44": "#15131A",
+      "7": "#1F1A17",
+      "61": "#2E2E32",
+      "20": "#6B3A28",
+      "157": "#8A2E2E",
+      "14": "#FF4B3E"
+     },
+     "also": [
+      7,
+      61
+     ]
+    },
+    {
+     "name": "Dusk",
+     "hex": "#15131A",
+     "swap": {
+      "44": "#15131A",
+      "7": "#1B1B1E",
+      "61": "#2E2E32",
+      "20": "#5A2E6B",
+      "157": "#6E4FA0",
+      "14": "#B98CFF"
+     },
+     "also": [
+      7,
+      61
+     ]
+    },
+    {
+     "name": "Mire",
+     "hex": "#15131A",
+     "swap": {
+      "44": "#15131A",
+      "7": "#1F1A17",
+      "61": "#2E2E32",
+      "20": "#3F5F46",
+      "157": "#5E7F5A",
+      "14": "#5DF28A"
+     },
+     "also": [
+      7,
+      61
+     ]
+    },
+    {
+     "name": "Unlit",
+     "hex": "#15131A",
+     "swap": {
+      "44": "#15131A",
+      "7": "#1B1B1E",
+      "61": "#1E2A33",
+      "20": "#2B3A55",
+      "157": "#41576B",
+      "14": "#1B1B1E"
+     },
+     "also": [
+      7,
+      61
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GP_Shadow_03",
+   "name": "Shadow entity, hooded",
+   "type": "people/alien/shadow",
+   "tags": [
+    "alien",
+    "ash",
+    "cloak",
+    "dark",
+    "dusk",
+    "ember",
+    "eyes",
+    "glow",
+    "hood",
+    "horror",
+    "humanoid",
+    "midnight",
+    "mire",
+    "monk",
+    "new",
+    "robe",
+    "sci-fi",
+    "unlit"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 2500,
+   "size": [
+    0.853,
+    1.9,
+    0.544
+   ],
+   "glb": "models/GP_Shadow_03.glb",
+   "thumb": "thumbs/GP_Shadow_03.png",
+   "parts": {},
+   "clips": [
+    "Idle",
+    "Walk",
+    "WalkFast",
+    "Jog",
+    "PlayerWalk",
+    "Run",
+    "Sprint",
+    "Sit",
+    "Look",
+    "Crouch",
+    "CrouchWalk",
+    "CrouchCarry",
+    "Carry",
+    "CarryWalk",
+    "CarryOne"
+   ],
+   "gaits": {
+    "Walk": {
+     "speed": 1.78,
+     "seconds": 0.9
+    },
+    "WalkFast": {
+     "speed": 2.37,
+     "seconds": 0.7
+    },
+    "Jog": {
+     "speed": 2.66,
+     "seconds": 0.6667
+    },
+    "PlayerWalk": {
+     "speed": 3.45,
+     "seconds": 0.6333
+    },
+    "Run": {
+     "speed": 4.74,
+     "seconds": 0.6333
+    },
+    "Sprint": {
+     "speed": 6.12,
+     "seconds": 0.5333
+    },
+    "CrouchWalk": {
+     "speed": 1.78,
+     "seconds": 0.5
+    },
+    "CarryWalk": {
+     "speed": 1.78,
+     "seconds": 0.9
+    }
+   },
+   "variants": [
+    "GP_Shadow_01",
+    "GP_Shadow_02",
+    "GP_Shadow_04",
+    "GP_Shadow_05",
+    "GP_Shadow_06"
+   ],
+   "paintable": [
+    {
+     "part": "Cloth",
+     "swatch": 44,
+     "hex": "#15131A",
+     "with": [
+      7,
+      61
+     ]
+    },
+    {
+     "part": "Body",
+     "swatch": 144,
+     "hex": "#1B1B1E",
+     "with": [
+      145,
+      150
+     ]
+    },
+    {
+     "part": "Hollows",
+     "swatch": 140,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Torn edges",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    },
+    {
+     "part": "Tips",
+     "swatch": 157,
+     "hex": "#41576B"
+    },
+    {
+     "part": "Light",
+     "swatch": 14,
+     "hex": "#6FE8E0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Midnight",
+     "hex": "#15131A",
+     "swap": {}
+    },
+    {
+     "name": "Ash",
+     "hex": "#2E2E32",
+     "swap": {
+      "44": "#2E2E32",
+      "7": "#3A3F4A",
+      "61": "#4A525A",
+      "20": "#5C6066",
+      "157": "#8C8C88",
+      "14": "#E6FFFB"
+     },
+     "also": [
+      7,
+      61
+     ]
+    },
+    {
+     "name": "Ember",
+     "hex": "#15131A",
+     "swap": {
+      "44": "#15131A",
+      "7": "#1F1A17",
+      "61": "#2E2E32",
+      "20": "#6B3A28",
+      "157": "#8A2E2E",
+      "14": "#FF4B3E"
+     },
+     "also": [
+      7,
+      61
+     ]
+    },
+    {
+     "name": "Dusk",
+     "hex": "#15131A",
+     "swap": {
+      "44": "#15131A",
+      "7": "#1B1B1E",
+      "61": "#2E2E32",
+      "20": "#5A2E6B",
+      "157": "#6E4FA0",
+      "14": "#B98CFF"
+     },
+     "also": [
+      7,
+      61
+     ]
+    },
+    {
+     "name": "Mire",
+     "hex": "#15131A",
+     "swap": {
+      "44": "#15131A",
+      "7": "#1F1A17",
+      "61": "#2E2E32",
+      "20": "#3F5F46",
+      "157": "#5E7F5A",
+      "14": "#5DF28A"
+     },
+     "also": [
+      7,
+      61
+     ]
+    },
+    {
+     "name": "Unlit",
+     "hex": "#15131A",
+     "swap": {
+      "44": "#15131A",
+      "7": "#1B1B1E",
+      "61": "#1E2A33",
+      "20": "#2B3A55",
+      "157": "#41576B",
+      "14": "#1B1B1E"
+     },
+     "also": [
+      7,
+      61
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GP_Shadow_04",
+   "name": "Shadow entity, small flame",
+   "type": "people/alien/shadow",
+   "tags": [
+    "alien",
+    "ash",
+    "cape",
+    "child",
+    "dark",
+    "dusk",
+    "ember",
+    "eyes",
+    "flame",
+    "glow",
+    "horror",
+    "humanoid",
+    "midnight",
+    "mire",
+    "new",
+    "scarf",
+    "sci-fi",
+    "small",
+    "unlit"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 2322,
+   "size": [
+    0.47,
+    1.32,
+    0.459
+   ],
+   "glb": "models/GP_Shadow_04.glb",
+   "thumb": "thumbs/GP_Shadow_04.png",
+   "parts": {},
+   "clips": [
+    "Idle",
+    "Walk",
+    "WalkFast",
+    "Jog",
+    "PlayerWalk",
+    "Run",
+    "Sprint",
+    "Sit",
+    "Look",
+    "Crouch",
+    "CrouchWalk",
+    "CrouchCarry",
+    "Carry",
+    "CarryWalk",
+    "CarryOne"
+   ],
+   "gaits": {
+    "Walk": {
+     "speed": 1.06,
+     "seconds": 0.9
+    },
+    "WalkFast": {
+     "speed": 1.41,
+     "seconds": 0.7
+    },
+    "Jog": {
+     "speed": 1.59,
+     "seconds": 0.6667
+    },
+    "PlayerWalk": {
+     "speed": 2.06,
+     "seconds": 0.6333
+    },
+    "Run": {
+     "speed": 2.82,
+     "seconds": 0.6333
+    },
+    "Sprint": {
+     "speed": 3.64,
+     "seconds": 0.5333
+    },
+    "CrouchWalk": {
+     "speed": 1.06,
+     "seconds": 0.5
+    },
+    "CarryWalk": {
+     "speed": 1.06,
+     "seconds": 0.9
+    }
+   },
+   "variants": [
+    "GP_Shadow_01",
+    "GP_Shadow_02",
+    "GP_Shadow_03",
+    "GP_Shadow_05",
+    "GP_Shadow_06"
+   ],
+   "paintable": [
+    {
+     "part": "Cloth",
+     "swatch": 44,
+     "hex": "#15131A",
+     "with": [
+      7,
+      61
+     ]
+    },
+    {
+     "part": "Body",
+     "swatch": 144,
+     "hex": "#1B1B1E",
+     "with": [
+      145,
+      150
+     ]
+    },
+    {
+     "part": "Hollows",
+     "swatch": 140,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Torn edges",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    },
+    {
+     "part": "Tips",
+     "swatch": 157,
+     "hex": "#41576B"
+    },
+    {
+     "part": "Light",
+     "swatch": 14,
+     "hex": "#6FE8E0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Midnight",
+     "hex": "#15131A",
+     "swap": {}
+    },
+    {
+     "name": "Ash",
+     "hex": "#2E2E32",
+     "swap": {
+      "44": "#2E2E32",
+      "7": "#3A3F4A",
+      "61": "#4A525A",
+      "20": "#5C6066",
+      "157": "#8C8C88",
+      "14": "#E6FFFB"
+     },
+     "also": [
+      7,
+      61
+     ]
+    },
+    {
+     "name": "Ember",
+     "hex": "#15131A",
+     "swap": {
+      "44": "#15131A",
+      "7": "#1F1A17",
+      "61": "#2E2E32",
+      "20": "#6B3A28",
+      "157": "#8A2E2E",
+      "14": "#FF4B3E"
+     },
+     "also": [
+      7,
+      61
+     ]
+    },
+    {
+     "name": "Dusk",
+     "hex": "#15131A",
+     "swap": {
+      "44": "#15131A",
+      "7": "#1B1B1E",
+      "61": "#2E2E32",
+      "20": "#5A2E6B",
+      "157": "#6E4FA0",
+      "14": "#B98CFF"
+     },
+     "also": [
+      7,
+      61
+     ]
+    },
+    {
+     "name": "Mire",
+     "hex": "#15131A",
+     "swap": {
+      "44": "#15131A",
+      "7": "#1F1A17",
+      "61": "#2E2E32",
+      "20": "#3F5F46",
+      "157": "#5E7F5A",
+      "14": "#5DF28A"
+     },
+     "also": [
+      7,
+      61
+     ]
+    },
+    {
+     "name": "Unlit",
+     "hex": "#15131A",
+     "swap": {
+      "44": "#15131A",
+      "7": "#1B1B1E",
+      "61": "#1E2A33",
+      "20": "#2B3A55",
+      "157": "#41576B",
+      "14": "#1B1B1E"
+     },
+     "also": [
+      7,
+      61
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GP_Shadow_05",
+   "name": "Shadow entity, crouched",
+   "type": "people/alien/shadow",
+   "tags": [
+    "alien",
+    "ash",
+    "claws",
+    "dark",
+    "dusk",
+    "ember",
+    "faceless",
+    "glow",
+    "horror",
+    "humanoid",
+    "hunched",
+    "mane",
+    "midnight",
+    "mire",
+    "new",
+    "sci-fi",
+    "unlit"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 2066,
+   "size": [
+    0.731,
+    1.6,
+    0.926
+   ],
+   "glb": "models/GP_Shadow_05.glb",
+   "thumb": "thumbs/GP_Shadow_05.png",
+   "parts": {},
+   "clips": [
+    "Idle",
+    "Walk",
+    "WalkFast",
+    "Jog",
+    "PlayerWalk",
+    "Run",
+    "Sprint",
+    "Sit",
+    "Look",
+    "Crouch",
+    "CrouchWalk",
+    "CrouchCarry",
+    "Carry",
+    "CarryWalk",
+    "CarryOne"
+   ],
+   "gaits": {
+    "Walk": {
+     "speed": 1.65,
+     "seconds": 0.9
+    },
+    "WalkFast": {
+     "speed": 2.21,
+     "seconds": 0.7
+    },
+    "Jog": {
+     "speed": 2.48,
+     "seconds": 0.6667
+    },
+    "PlayerWalk": {
+     "speed": 3.22,
+     "seconds": 0.6333
+    },
+    "Run": {
+     "speed": 4.41,
+     "seconds": 0.6333
+    },
+    "Sprint": {
+     "speed": 5.7,
+     "seconds": 0.5333
+    },
+    "CrouchWalk": {
+     "speed": 1.65,
+     "seconds": 0.5
+    },
+    "CarryWalk": {
+     "speed": 1.65,
+     "seconds": 0.9
+    }
+   },
+   "variants": [
+    "GP_Shadow_01",
+    "GP_Shadow_02",
+    "GP_Shadow_03",
+    "GP_Shadow_04",
+    "GP_Shadow_06"
+   ],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 44,
+     "hex": "#15131A",
+     "with": [
+      7,
+      61
+     ]
+    },
+    {
+     "part": "Wisps",
+     "swatch": 144,
+     "hex": "#1B1B1E",
+     "with": [
+      145,
+      150
+     ]
+    },
+    {
+     "part": "Torn edges",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    },
+    {
+     "part": "Tips",
+     "swatch": 157,
+     "hex": "#41576B"
+    },
+    {
+     "part": "Light",
+     "swatch": 14,
+     "hex": "#6FE8E0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Midnight",
+     "hex": "#15131A",
+     "swap": {}
+    },
+    {
+     "name": "Ash",
+     "hex": "#2E2E32",
+     "swap": {
+      "44": "#2E2E32",
+      "7": "#3A3F4A",
+      "61": "#4A525A",
+      "20": "#5C6066",
+      "157": "#8C8C88",
+      "14": "#E6FFFB"
+     },
+     "also": [
+      7,
+      61
+     ]
+    },
+    {
+     "name": "Ember",
+     "hex": "#15131A",
+     "swap": {
+      "44": "#15131A",
+      "7": "#1F1A17",
+      "61": "#2E2E32",
+      "20": "#6B3A28",
+      "157": "#8A2E2E",
+      "14": "#FF4B3E"
+     },
+     "also": [
+      7,
+      61
+     ]
+    },
+    {
+     "name": "Dusk",
+     "hex": "#15131A",
+     "swap": {
+      "44": "#15131A",
+      "7": "#1B1B1E",
+      "61": "#2E2E32",
+      "20": "#5A2E6B",
+      "157": "#6E4FA0",
+      "14": "#B98CFF"
+     },
+     "also": [
+      7,
+      61
+     ]
+    },
+    {
+     "name": "Mire",
+     "hex": "#15131A",
+     "swap": {
+      "44": "#15131A",
+      "7": "#1F1A17",
+      "61": "#2E2E32",
+      "20": "#3F5F46",
+      "157": "#5E7F5A",
+      "14": "#5DF28A"
+     },
+     "also": [
+      7,
+      61
+     ]
+    },
+    {
+     "name": "Unlit",
+     "hex": "#15131A",
+     "swap": {
+      "44": "#15131A",
+      "7": "#1B1B1E",
+      "61": "#1E2A33",
+      "20": "#2B3A55",
+      "157": "#41576B",
+      "14": "#1B1B1E"
+     },
+     "also": [
+      7,
+      61
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GP_Shadow_06",
+   "name": "Shadow entity, smoke horns",
+   "type": "people/alien/shadow",
+   "tags": [
+    "alien",
+    "ash",
+    "dark",
+    "dusk",
+    "ember",
+    "faceless",
+    "glow",
+    "horns",
+    "horror",
+    "humanoid",
+    "midnight",
+    "mire",
+    "new",
+    "sci-fi",
+    "smoke",
+    "tall",
+    "tatters",
+    "unlit"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 2233,
+   "size": [
+    0.784,
+    2.12,
+    0.608
+   ],
+   "glb": "models/GP_Shadow_06.glb",
+   "thumb": "thumbs/GP_Shadow_06.png",
+   "parts": {},
+   "clips": [
+    "Idle",
+    "Walk",
+    "WalkFast",
+    "Jog",
+    "PlayerWalk",
+    "Run",
+    "Sprint",
+    "Sit",
+    "Look",
+    "Crouch",
+    "CrouchWalk",
+    "CrouchCarry",
+    "Carry",
+    "CarryWalk",
+    "CarryOne"
+   ],
+   "gaits": {
+    "Walk": {
+     "speed": 1.77,
+     "seconds": 0.9
+    },
+    "WalkFast": {
+     "speed": 2.37,
+     "seconds": 0.7
+    },
+    "Jog": {
+     "speed": 2.66,
+     "seconds": 0.6667
+    },
+    "PlayerWalk": {
+     "speed": 3.45,
+     "seconds": 0.6333
+    },
+    "Run": {
+     "speed": 4.73,
+     "seconds": 0.6333
+    },
+    "Sprint": {
+     "speed": 6.11,
+     "seconds": 0.5333
+    },
+    "CrouchWalk": {
+     "speed": 1.77,
+     "seconds": 0.5
+    },
+    "CarryWalk": {
+     "speed": 1.77,
+     "seconds": 0.9
+    }
+   },
+   "variants": [
+    "GP_Shadow_01",
+    "GP_Shadow_02",
+    "GP_Shadow_03",
+    "GP_Shadow_04",
+    "GP_Shadow_05"
+   ],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 44,
+     "hex": "#15131A",
+     "with": [
+      7,
+      61
+     ]
+    },
+    {
+     "part": "Wisps",
+     "swatch": 144,
+     "hex": "#1B1B1E",
+     "with": [
+      145,
+      150
+     ]
+    },
+    {
+     "part": "Torn edges",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    },
+    {
+     "part": "Tips",
+     "swatch": 157,
+     "hex": "#41576B"
+    },
+    {
+     "part": "Light",
+     "swatch": 14,
+     "hex": "#6FE8E0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Midnight",
+     "hex": "#15131A",
+     "swap": {}
+    },
+    {
+     "name": "Ash",
+     "hex": "#2E2E32",
+     "swap": {
+      "44": "#2E2E32",
+      "7": "#3A3F4A",
+      "61": "#4A525A",
+      "20": "#5C6066",
+      "157": "#8C8C88",
+      "14": "#E6FFFB"
+     },
+     "also": [
+      7,
+      61
+     ]
+    },
+    {
+     "name": "Ember",
+     "hex": "#15131A",
+     "swap": {
+      "44": "#15131A",
+      "7": "#1F1A17",
+      "61": "#2E2E32",
+      "20": "#6B3A28",
+      "157": "#8A2E2E",
+      "14": "#FF4B3E"
+     },
+     "also": [
+      7,
+      61
+     ]
+    },
+    {
+     "name": "Dusk",
+     "hex": "#15131A",
+     "swap": {
+      "44": "#15131A",
+      "7": "#1B1B1E",
+      "61": "#2E2E32",
+      "20": "#5A2E6B",
+      "157": "#6E4FA0",
+      "14": "#B98CFF"
+     },
+     "also": [
+      7,
+      61
+     ]
+    },
+    {
+     "name": "Mire",
+     "hex": "#15131A",
+     "swap": {
+      "44": "#15131A",
+      "7": "#1F1A17",
+      "61": "#2E2E32",
+      "20": "#3F5F46",
+      "157": "#5E7F5A",
+      "14": "#5DF28A"
+     },
+     "also": [
+      7,
+      61
+     ]
+    },
+    {
+     "name": "Unlit",
+     "hex": "#15131A",
+     "swap": {
+      "44": "#15131A",
+      "7": "#1B1B1E",
+      "61": "#1E2A33",
+      "20": "#2B3A55",
+      "157": "#41576B",
+      "14": "#1B1B1E"
+     },
+     "also": [
+      7,
+      61
+     ]
     }
    ]
   },
