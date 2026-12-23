@@ -7,5 +7,9 @@
     "Sprint": {"speed": 9.15, "seconds": 0.5},
     "CrouchWalk": {"speed": 2.2, "seconds": 0.5}
   },
+  "GN_DeerDoe_faceted_01": {"Bolt": {"speed": 9.15, "seconds": 0.4167}},
+  "GN_DeerBuck_faceted_01": {"Bolt": {"speed": 9.51, "seconds": 0.4167}},
+  "GN_DeerFawn_faceted_01": {"Bolt": {"speed": 7.0, "seconds": 0.35}},
+  "GN_Bear_faceted_01": {"Run": {"speed": 6.4, "seconds": 0.5167}},
   "_people": {"Walk": 1.8, "WalkFast": 2.4, "Jog": 2.7, "PlayerWalk": 3.5, "Run": 4.8, "Sprint": 6.2, "CrouchWalk": 1.8, "CarryWalk": 1.8}
 }
