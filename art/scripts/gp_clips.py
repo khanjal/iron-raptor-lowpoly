@@ -154,7 +154,7 @@ def seated(rig, t):
             ankle.y, ankle.z = -fit["ankle"][0] / scale, fit["ankle"][1] / scale
         else:
             ankle.y += 0.04 - thigh * math.sin(math.radians(SEAT_THIGH))
-        plant_foot(rig, side, ankle, 8.0 if fit and fit["dangle"] else 0.0)
+        plant_foot(rig, side, ankle, fit["toe"] if fit else 0.0)
     turn(rig, "spine_01", x=0.5 * breath)
     turn(rig, "spine_02", x=1.0 * breath)
     turn(rig, "spine_03", x=1.4 * breath, z=-0.6 * sway)
@@ -162,7 +162,8 @@ def seated(rig, t):
     for side, sgn in (("l", 1), ("r", -1)):
         turn(rig, f"clavicle_{side}", y=sgn * 2.0 * breath)
         kit_hands.close(rig, sgn, "relaxed")
-    gp_seat.lay_hands(rig, gp_seat.depths(rig), breath=0.003 * breath)
+    for n, side in enumerate("lr"):
+        gp_seat.lay_hand(rig, side, gp_seat.depths(rig)[n], clear=fit["clear"][n] if fit else 0.0, breath=0.003 * breath)
 
 
 # where the wrists are with a crate held at the belly: out from the middle, ahead of the hip, over the hip joint
@@ -219,14 +220,16 @@ ONE_AHEAD = 0.27                                   # the carrying hand in front 
 
 
 def carry_ahead(rig):
-    """Bring the right hand (as posed, hanging) ONE_AHEAD in front of the left one, its grip turned as it was."""
+    """Bring the right hand (as posed, hanging) ONE_AHEAD in front of the left one, its grip turned as it was. The height comes from the arm's own rest
+    lengths, not from the pose, so a held thing stays calm."""
     hand, free = rig.pose.bones["hand_r"], rig.pose.bones["hand_l"].head
     turned = hand.matrix.to_3x3()
-    wrist = Vector((-free.x - 0.02, free.y - ONE_AHEAD / rig.scale.x, free.z + 0.1))
-    shoulder = rig.pose.bones["upperarm_r"].head
-    reach = 0.97 * sum(rig.data.bones[name].length for name in ("upperarm_r", "lowerarm_r"))
-    level = reach ** 2 - (wrist.x - shoulder.x) ** 2 - (wrist.y - shoulder.y) ** 2       # short arms carry higher, to get as far ahead
-    wrist.z = max(wrist.z, shoulder.z - math.sqrt(max(0.0, level)))
+    bones = rig.data.bones
+    shoulder, rest = rig.pose.bones["upperarm_r"].head, bones["upperarm_r"].head_local
+    reach = 0.95 * (bones["upperarm_r"].length + bones["lowerarm_r"].length)
+    ahead = ONE_AHEAD / rig.scale.x
+    drop = math.sqrt(max(0.04, reach ** 2 - ahead ** 2))
+    wrist = Vector((rest.x - 0.04, free.y - ahead, shoulder.z - min(drop, 0.8 * reach)))
     clip_kit.plant(rig, "upperarm_r", "lowerarm_r", "hand_r", wrist, turned, (-1.0, 1.0, 0.0))
     for name in ("upperarm_r", "lowerarm_r", "hand_r"):
         rig.pose.bones[name].location = (0, 0, 0)

@@ -36,6 +36,12 @@ THIGH_DEEP = (0.095, 0.125)             # the wrist off the thigh's bone before 
 ON_THIGH = 0.5                          # the part of the way from hip to knee where a wrist rests
 ARMS = ("upperarm", "lowerarm", "hand")
 PROPERTY = "sit_fit"
+FINGERS = ("thumb", "index", "middle", "ring", "pinky")
+BELLY = 0.003                           # how far a forearm may sink into the belly
+LEG_DEEP = 0.008                        # how far a hand may sink into a thigh or the seat before it is lifted
+CLEAR_OUT, CLEAR_AHEAD = 0.12, 0.12     # how far the hand moves apart and toward the knee at clear = 1 (armature units)
+ARC = 0.12                              # how high the hand swings on its way to the thigh
+HANGS = 0.08                            # feet further off the floor than this dangle
 
 
 class Body:
@@ -43,11 +49,14 @@ class Body:
 
     def __init__(self, rig, cuts=5):
         self.skin = clip_kit.Skin(rig)
-        faces, start = [], 0
-        for obj in clip_kit._meshes(rig):
+        faces, start, of_mesh = [], 0, []
+        for number, obj in enumerate(clip_kit._meshes(rig)):
             obj.data.calc_loop_triangles()
             faces += [[start + v for v in t.vertices] for t in obj.data.loop_triangles]
             start += len(obj.data.vertices)
+            of_mesh += [number] * len(obj.data.loop_triangles)
+        self.mesh_faces = np.array(of_mesh)
+        self.mesh = self.mesh_faces
         self.faces = np.array(faces)
         self.shares = np.array([(i, j, cuts - i - j) for i in range(cuts + 1) for j in range(cuts + 1 - i)]) / cuts
         lead = np.array([self.skin.names[i] if i < len(self.skin.names) else "" for i in self.skin.dominant])
@@ -66,6 +75,11 @@ class Body:
     def press(self, share):
         """Skirts and coats pressed flat by `share` (0..1) from here on."""
         self.skin.co = self.rest + share * (self.flat - self.rest)
+
+    def face_of(self, *starts):
+        """Which faces have a corner led by a bone whose name starts so."""
+        lead = np.array([(self.skin.names[i] if i < len(self.skin.names) else "").startswith(starts) for i in self.skin.dominant])
+        return lead[self.faces].any(axis=1)
 
     def of(self, *starts):
         """Which points are led by a bone whose name starts so."""
@@ -97,26 +111,128 @@ def top_under(points, triangles):
     return out
 
 
-def lay_hands(rig, depth, breath=0.0, weight=1.0):
-    """Lay the palms on the thighs, fingers to the knees, `weight` of the way from where the arms are now. breath: a small rise, armature units."""
-    names = [f"{bone}_{side}" for side in "lr" for bone in ARMS]
+def _thigh_target(rig, side, sgn, deep, breath):
+    """Where a wrist rests on its thigh (armature space)."""
+    thigh, knee = rig.pose.bones[f"thigh_{side}"].head, rig.pose.bones[f"calf_{side}"].head
+    along = (knee - thigh).normalized()
+    out = Vector((0.0, along.z, -along.y)).normalized()                       # off the top of a level thigh, the front of a hanging one
+    pitch = math.atan2(-along.z, -along.y) if along.y < 0 else 0.0            # the hand lies along the thigh
+    flat = Matrix.Rotation(pitch + math.radians(14), 3, "X") @ Matrix.Rotation(math.radians(-sgn * 80), 3, "Z")
+    return thigh.lerp(knee, ON_THIGH) + out * deep + Vector((0.0, 0.0, breath)), flat @ rig.data.bones[f"hand_{side}"].matrix_local.to_3x3()
+
+
+def lay_hand(rig, side, deep, weight=1.0, clear=0.0, up=0.0, breath=0.0):
+    """Bring one hand `weight` of the way from where its arm is posed now to the palm on the thigh, over an arc so that it does not pass through the leg.
+    clear (0..1): elbow out, the hand further apart and toward the knee, out of a belly's way. up: a further rise, armature units."""
+    sgn = 1 if side == "l" else -1
+    names = [f"{bone}_{side}" for bone in ARMS]
+    if weight <= 0.0 and clear <= 0.0 and up <= 0.0:
+        return
     free = {name: rig.pose.bones[name].rotation_quaternion.copy() for name in names}
-    for (side, sgn), deep in zip((("l", 1), ("r", -1)), depth):
-        thigh, knee = rig.pose.bones[f"thigh_{side}"].head, rig.pose.bones[f"calf_{side}"].head
-        along = (knee - thigh).normalized()
-        out = Vector((0.0, along.z, -along.y)).normalized()                       # off the top of a level thigh, the front of a hanging one
-        wrist = thigh.lerp(knee, ON_THIGH) + out * deep + Vector((0.0, 0.0, breath))
-        pitch = math.atan2(-along.z, -along.y) if along.y < 0 else 0.0              # the hand lies along the thigh
-        flat = Matrix.Rotation(pitch + math.radians(14), 3, "X") @ Matrix.Rotation(math.radians(-sgn * 80), 3, "Z")
-        clip_kit.plant(rig, f"upperarm_{side}", f"lowerarm_{side}", f"hand_{side}", wrist,
-                       flat @ rig.data.bones[f"hand_{side}"].matrix_local.to_3x3(), (sgn, 1.0, 0.0))
+    hand = rig.pose.bones[f"hand_{side}"]
+    hanging, turned = hand.head.copy(), hand.matrix.to_quaternion()
+    rest, flat = _thigh_target(rig, side, sgn, deep, breath)
+    arc = math.sin(math.pi * max(0.0, min(1.0, weight)))
+    wrist = hanging.lerp(rest, weight) + Vector((sgn * (CLEAR_OUT * clear + 0.05 * arc), -CLEAR_AHEAD * clear, ARC * arc + up))
+    pole = (sgn, 1.0 - 0.9 * clear, 0.0)
+    clip_kit.plant(rig, names[0], names[1], names[2], wrist, turned.slerp(flat.to_quaternion(), weight).to_matrix(), pole)
+    share = min(1.0, 4.0 * max(weight, clear, up * 20.0))                     # eases out of the arm as posed, whose elbow may point elsewhere
     for name, turn in free.items():
         pb = rig.pose.bones[name]
-        if weight < 1.0:
-            pb.rotation_quaternion = turn.slerp(pb.rotation_quaternion.copy(), weight)
+        pb.rotation_quaternion = turn.slerp(pb.rotation_quaternion.copy(), share)
         pb.location = (0, 0, 0)
         pb.scale = (1, 1, 1)
     bpy.context.view_layer.update()
+
+
+def buried(points, triangles):
+    """How deep (metres) the deepest of the points lies inside the closed surface the triangles make up: 0 when none is inside. A point is inside when
+    a ray along every one of the six axis directions meets the surface; its depth is the nearest of them."""
+    if not len(points) or not len(triangles):
+        return 0.0
+    low, high = points.min(axis=0), points.max(axis=0)
+    depth = np.full(len(points), np.inf)
+    for axis in range(3):
+        u, v = [k for k in range(3) if k != axis]
+        near = ((triangles[:, :, u].max(axis=1) >= low[u]) & (triangles[:, :, u].min(axis=1) <= high[u])
+                & (triangles[:, :, v].max(axis=1) >= low[v]) & (triangles[:, :, v].min(axis=1) <= high[v]))
+        a, b, c = triangles[near, 0], triangles[near, 1], triangles[near, 2]
+        det = (b[:, v] - c[:, v]) * (a[:, u] - c[:, u]) + (c[:, u] - b[:, u]) * (a[:, v] - c[:, v])
+        keep = np.abs(det) > 1e-12
+        a, b, c, det = a[keep], b[keep], c[keep], det[keep]
+        if not len(det):
+            return 0.0
+        pu, pv = points[:, u, None] - c[:, u], points[:, v, None] - c[:, v]
+        s = ((b[:, v] - c[:, v]) * pu + (c[:, u] - b[:, u]) * pv) / det
+        t = ((c[:, v] - a[:, v]) * pu + (a[:, u] - c[:, u]) * pv) / det
+        along = s * a[:, axis] + t * b[:, axis] + (1 - s - t) * c[:, axis] - points[:, axis, None]
+        inside = (s >= 0) & (t >= 0) & (s + t <= 1)
+        for way in (1, -1):
+            first = np.where(inside & (along * way > 0), along * way, np.inf).min(axis=1)
+            depth = np.where(np.isinf(first), -1.0, np.minimum(depth, first))          # one open way: outside for good
+    return float(max(0.0, depth.max()))
+
+
+class Arms:
+    """What a rig's forearms and hands must stay out of, outfit by outfit: the trunk and the thighs; and the seat."""
+
+    def __init__(self, rig, pressed):
+        self.body = Body(rig, cuts=3)
+        self.body.press(pressed)
+        meshes = range(int(self.body.mesh.max()) + 1)
+        self.trunks = [(self.body.mesh_faces == m) & self.body.face_of("pelvis", "spine") for m in meshes]
+        self.thighs = [(self.body.mesh_faces == m) & self.body.face_of(f"thigh_{side}") for m in meshes for side in "lr"]
+        self.arm = {side: self.body.of(*[f"{n}_{side}" for n in ("lowerarm", "hand")], *[f"{n}_0{k}_{side}" for n in FINGERS for k in (1, 2, 3, 4)])
+                    for side in "lr"}
+
+    def depth(self, side, chair=None):
+        """(into the trunk, into a thigh or the seat) of one arm as posed."""
+        corners = self.body.skin.world()[self.body.faces]
+        points = np.einsum("sk,fkc->fsc", self.body.shares, corners).reshape(-1, 3)[self.arm[side]]
+        trunk = max(buried(points, corners[which]) for which in self.trunks)
+        leg = max(buried(points, corners[which]) for which in self.thighs)
+        if chair is not None:
+            under = _over_seat(points, chair) & (points[:, 2] < SEAT_TOP) & (points[:, 2] > SEAT_TOP - 0.1)
+            if under.any():
+                leg = max(leg, float((SEAT_TOP - points[under, 2]).max()))
+        return trunk, leg
+
+
+def keep_hand_out(rig, arms, side, deep, weight, least=0.0, chair=None, breath=0.0):
+    """Pose one hand as lay_hand does, as little further out of the way (never less than `least`) and up as keeps it and its forearm out of the belly,
+    the thigh and the seat. Returns (clear, up)."""
+    posed = {f"{bone}_{side}": rig.pose.bones[f"{bone}_{side}"].rotation_quaternion.copy() for bone in ARMS}
+
+    def lay(clear, up):
+        for name, turn in posed.items():
+            rig.pose.bones[name].rotation_quaternion = turn
+        bpy.context.view_layer.update()
+        lay_hand(rig, side, deep, weight, clear, up, breath)
+        return arms.depth(side, chair)
+
+    up, clear = 0.0, least
+    trunk, leg = lay(clear, up)
+    if trunk > BELLY:
+        low, high = clear, None
+        for step in (0.2, 0.4, 0.6, 0.8, 1.0, 1.3, 1.6, 2.0):
+            if step <= low:
+                continue
+            if lay(step, up)[0] <= BELLY:
+                high = step
+                break
+            low = step
+        if high is not None:
+            for _ in range(4):
+                middle = (low + high) / 2
+                low, high = (low, middle) if lay(middle, up)[0] <= BELLY else (middle, high)
+        clear = high if high is not None else 2.0
+        trunk, leg = lay(clear, up)
+    for _ in range(4):
+        if leg <= LEG_DEEP:
+            break
+        up += (leg - HAND_SINK) / rig.scale.x
+        trunk, leg = lay(clear, up)
+    return clear, up
 
 
 def read(rig):
@@ -130,7 +246,7 @@ def depths(rig):
 
 
 def _feet(rig, gp, lift):
-    """(ahead, height, dangle) of the ankles of one sitting with the hips `lift` up from the free Sit."""
+    """(ahead, height, hangs) of the ankles of one sitting with the hips `lift` up from the free Sit."""
     scale = rig.scale.x
     thigh, shin = (length * scale for length in gp.leg_parts(rig))
     floor = rig.data.bones["foot_l"].head_local.z * scale
@@ -173,7 +289,7 @@ def fit(rig, gp):
     calf = body.of("calf")
     band = body.of("calf", "thigh") & (points[:, 2] > LEG_BAND[0]) & (points[:, 2] < LEG_BAND[1])
     stand_calf = float((-points[band, 1]).min())                    # the back of the legs at the seat's height
-    found = {"lift": 0.0, "chair": 0.0, "offset": 0.0, "ankle": [0.0, 0.0], "dangle": False, "depth": [THIGH_DEEP[bool(rig.get("skirted"))]] * 2}
+    found = {"lift": 0.0, "chair": 0.0, "offset": 0.0, "ankle": [0.0, 0.0], "dangle": False, "toe": 0.0, "clear": [0.0, 0.0], "depth": [THIGH_DEEP[bool(rig.get("skirted"))]] * 2}
     seated_on = body.of("pelvis", "spine", "thigh", "calf")
     leaning = body.of("pelvis", "spine", "thigh", "clavicle")
     body.press(1.0)
@@ -200,18 +316,45 @@ def fit(rig, gp):
     ahead, high, found["dangle"] = _feet(rig, gp, found["lift"])
     found["ankle"] = [ahead, high]
     found["offset"] = SEAT_FRONT + CALF_GAP - stand_calf + found["chair"]
-    hands = body.of("hand", "thumb", "index", "middle", "ring", "pinky")
-    for _ in range(3):
-        rig[PROPERTY] = json.dumps(found)
-        gp.reset(rig)
-        gp.seated(rig, 0.0)
-        points = body.points()
-        for n, side in enumerate("lr"):
-            own = points[hands & (points[:, 0] * (1 - 2 * n) > 0)]          # +x is the left
-            top = top_under(own, body.triangles(f"thigh_{side}", "pelvis"))
-            gap = (own[:, 2] - top)[np.isfinite(top)]
-            if len(gap):
-                found["depth"][n] -= float(gap.min() + HAND_SINK) / rig.scale.x
+    rig[PROPERTY] = json.dumps(found)
+    _reach_floor(rig, gp, body, found)
+    _rest_hands(rig, gp, found)
     rig[PROPERTY] = json.dumps(found)
     gp.reset(rig)
     return found
+
+
+def _reach_floor(rig, gp, body, found):
+    """Feet that hang a little short of the floor point their toes down to it; those that hang far above it are the dangling ones."""
+    feet = body.of("foot", "ball")
+    high = 0.0
+    for _ in range(5):
+        rig[PROPERTY] = json.dumps(found)
+        gp.reset(rig)
+        gp.seated(rig, 0.0)
+        high = float(body.points()[feet, 2].min())
+        if not found["dangle"] or high > HANGS or abs(high - 0.001) < 0.001:
+            break
+        found["toe"] = max(0.0, min(40.0, found["toe"] + math.degrees(math.atan((high - 0.001) / (0.19 * rig.scale.x)))))
+    found["dangle"] = found["dangle"] and high > HANGS
+    if found["dangle"]:
+        found["toe"] = 8.0
+
+
+def _rest_hands(rig, gp, found):
+    """How far each arm has to keep out of the belly sitting, and how far off its thigh's bone the wrist then lies for the palm to rest on it."""
+    arms = Arms(rig, 1.0)
+    hands = arms.body.of("hand", *FINGERS)
+    for n, side in enumerate("lr"):
+        for _ in range(3):
+            rig[PROPERTY] = json.dumps(found)
+            gp.reset(rig)
+            gp.seated(rig, 0.0)
+            found["clear"][n] = keep_hand_out(rig, arms, side, found["depth"][n], 1.0)[0]
+            points = arms.body.points()
+            own = points[hands & (points[:, 0] * (1 - 2 * n) > 0)]          # +x is the left
+            gap = own[:, 2] - top_under(own, arms.body.triangles(f"thigh_{side}", "pelvis"))
+            gap = gap[np.isfinite(gap)]
+            if not len(gap):
+                break
+            found["depth"][n] -= float(gap.min() + HAND_SINK) / rig.scale.x
