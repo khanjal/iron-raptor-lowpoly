@@ -57,10 +57,15 @@ SIZES = {
     "CP_TrailSign_02": (None, None, 1.45), "CP_TrailSign_03": (1.15, None, 0.55), "CP_InfoBoard_01": (1.7, None, 2.1),
     "CP_FoodLocker_01": (1.2, 0.76, 0.95), "CP_TentPad_01": (3.6, 3.0, None), "CP_TrailMarker_01": (0.1, 0.1, 1.1),
     "CP_WaterTap_01": (None, None, 0.9), "CP_TrailCamera_01": (None, None, 1.2),
+    "CP_Canoe_01": (4.9, 0.91, 0.55), "CP_CanoeStored_01": (4.9, 1.3, None), "CP_BoatRamp_01": (None, 12.1, None),
 }
 # the most triangles: by the type's group, then the models that are many small things
-GROUP_CEILINGS = {"fire": 1500, "cooking": 900, "light": 900, "gear": 900, "seating": 1200, "tables": 1200, "sleeping": 900, "fishing": 900, "shelter": 1600, "site": 900}
-CEILINGS = {"CP_Clothesline_01": 1600, "CP_LanternGas_01": 1200, "CP_TentPad_01": 700}
+GROUP_CEILINGS = {"fire": 1500, "cooking": 900, "light": 900, "gear": 900, "seating": 1200, "tables": 1200, "sleeping": 900, "fishing": 900, "shelter": 1600, "site": 900, "boats": 1500}
+CEILINGS = {"CP_Clothesline_01": 1600, "CP_LanternGas_01": 1200, "CP_TentPad_01": 700, "CP_Canoe_01": 1200, "CP_BoatRamp_01": 3500}
+# these run below the ground, on a shore that is the map's: their loose stones lie on it, not on each other (tests/test_camp_lake.py)
+SUNK_BELOW = {"CP_BoatRamp_01": "the ramp and its piles run down under the water"}
+# the models with places for loose things or people
+SLOTS = {"CP_Canoe_01": ("Paddle1", "Paddle2", "Seat1", "Seat2")}
 SCATTERED = {"CP_EnamelPlate_01": "the cutlery lies beside the plate, not on it"}
 HANGING = {"CP_Clothesline_01": "the cord, the towels and the pegs hang between the posts",
            "CP_Hammock_02": "the bed and fly hang between two trunks"}
@@ -433,14 +438,14 @@ def behind(point, faces):
     return max(0.0, -best) if best is not None else 0.0
 
 
-def fitting_faults(found, expected, points):
+def fitting_faults(found, expected, points, places=()):
     """What is wrong with a model's lights, sounds, switches, slots and traits (`found`: its sidecar) against its row of FITTINGS."""
     labels, traits = expected
     emitters = found.get("emitters") or {}
     out = []
     if sorted(emitters) != sorted(labels):
         out.append(f"has {sorted(emitters)}, not {sorted(labels)}")
-    if found.get("slots"):
+    if sorted(found.get("slots") or []) != sorted(places):
         out.append(f"has slots {sorted(found['slots'])}")
     if sorted(found.get("traits") or []) != traits:
         out.append(f"has traits {found.get('traits')}, not {traits}")
@@ -482,7 +487,10 @@ class CampingModels(unittest.TestCase):
         for a in camping():
             with self.subTest(a["id"]):
                 tris, colours = read_model(a)
-                self.assertEqual(held_faults(tris, colours, a["id"] in SCATTERED, a["id"] in HANGING), [])
+                found = held_faults(tris, colours, a["id"] in SCATTERED, a["id"] in HANGING)
+                if a["id"] in SUNK_BELOW:
+                    found = [f for f in found if not f.startswith("the foot is at -") and not f.endswith(("touches nothing", "under it"))]
+                self.assertEqual(found, [])
                 self.assertEqual(nature.slivers(nature.welded(tris)), [])
                 self.assertEqual(glbflicker.flicker(list(zip(colours, tris))), [])
 
@@ -551,7 +559,7 @@ class CampingModels(unittest.TestCase):
             with self.subTest(a["id"]):
                 found = sidecar(a["id"])
                 points = [(x, -z, y) for t in read_model(a)[0] for x, y, z in t] if found.get("emitters") else []
-                self.assertEqual(fitting_faults(found, FITTINGS.get(a["id"], ({}, [])), points), [])
+                self.assertEqual(fitting_faults(found, FITTINGS.get(a["id"], ({}, [])), points, SLOTS.get(a["id"], ())), [])
 
 
 class TheCampingChecksFail(unittest.TestCase):

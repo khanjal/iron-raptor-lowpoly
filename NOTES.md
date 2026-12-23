@@ -788,3 +788,7 @@ GB_Bathhouse_01 and GB_Pavilion_01 (same brief), `art/scripts/camp_bathhouse.py`
 - `RS_HostStand_01`'s top slopes down to the host now, with the lamp on the guest's edge.
 - A cow bell stands on its clapper: the ball hangs 17 mm below the rim on purpose, as on a real one that hangs from a strap.
 - The site goes to 1,789 models.
+
+## Canoes and boat ramp (2026-12-22)
+
+CP_Canoe_01, CP_CanoeStored_01 and CP_BoatRamp_01 (`art/scripts/camp_lake.py`, brief `docs/assets/briefs/campground-lake.md`); the site goes to 1,792 models. The canoe has slots for two sitters (facing the bow) and two paddles (CP_Paddle_01). The ramp's origin is at its land edge; **water stands 0.70 below it**, which puts the dock 0.45 over the water and the ramp's end 0.60 under it. Tests: `tests/test_camp_lake.py`; `tests/test_camping.py` now allows the ramp to go below the ground and the canoe to have slots. **Looked at:** headless renders from the side, above, end-on and close up. **Not done:** not tried in a game engine or afloat; no person was posed in the seats.
