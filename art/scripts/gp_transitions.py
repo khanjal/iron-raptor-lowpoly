@@ -161,17 +161,21 @@ def _legs(rig, gp, move, ends, s, fit):
             gp.plant_foot(rig, side, ankles[side], TOE_DOWN * sitting if dangle else 0.0)
 
     plant()
-    if not fit:
-        return
+    if fit:
+        _ride_over(rig, gp, fit, curve(s, list(move.pressed)), ankles, plant)
+
+
+def _ride_over(rig, gp, fit, pressed, ankles, plant):
+    """Raise the hips, and with them hanging feet, until nothing from the waist to the knees is in the seat."""
     body = gp_seat.Body(rig)
-    body.press(curve(s, list(move.pressed)))
+    body.press(pressed)
     for _ in range(6):
         rise = gp_seat.short_of(rig, body, fit["chair"] - fit["offset"])
         if rise <= 0.001:
             return
         up = 1.2 * rise / rig.scale.x
         gp.turn(rig, "pelvis", shift=(0.0, 0.0, up))
-        if dangle:                                        # short legs hop up: the knees only come over the edge with the feet off the floor
+        if fit["dangle"]:                                 # short legs hop up: the knees only come over the edge with the feet off the floor
             for side, _ in SIDES:
                 ankles[side].z += up
         plant()
