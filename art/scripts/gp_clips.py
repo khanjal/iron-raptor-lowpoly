@@ -156,9 +156,9 @@ def seated(rig, t):
             ankle.y += 0.04 - thigh * math.sin(math.radians(SEAT_THIGH))
         plant_foot(rig, side, ankle, fit["toe"] if fit else 0.0)
     lean = fit["lean"] if fit else 0                          # forward, for the forearms to get past a belly
-    turn(rig, "spine_01", x=0.6 * lean + 0.5 * breath)
-    turn(rig, "spine_02", x=0.4 * lean + 1.0 * breath)
-    turn(rig, "spine_03", x=1.4 * breath, z=-0.6 * sway)
+    turn(rig, "spine_01", x=0.5 * breath)                    # the lean is above the waist: the hem of a vest stays over the thighs
+    turn(rig, "spine_02", x=0.6 * lean + 1.0 * breath)
+    turn(rig, "spine_03", x=0.4 * lean + 1.4 * breath, z=-0.6 * sway)
     turn(rig, "Head", x=-0.8 * lean + 2.0 * math.sin(w - 0.8), z=4.0 * math.sin(w - 0.4))
     for side, sgn in (("l", 1), ("r", -1)):
         turn(rig, f"clavicle_{side}", y=sgn * 2.0 * breath)

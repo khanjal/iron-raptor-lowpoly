@@ -341,12 +341,15 @@ def fit(rig, gp):
 def _reach_floor(rig, gp, body, found):
     """Feet that hang a little short of the floor point their toes down to it; those that hang far above it are the dangling ones."""
     feet = body.of("foot", "ball")
+    of_mesh = body.mesh_faces.repeat(len(body.shares))
+    outfits = [feet & (of_mesh == m) for m in np.unique(of_mesh[feet])]
     high = 0.0
     for _ in range(5):
         rig[PROPERTY] = json.dumps(found)
         gp.reset(rig)
         gp.seated(rig, 0.0)
-        high = float(body.points()[feet, 2].min())
+        points = body.points()
+        high = max(float(points[own, 2].min()) for own in outfits)   # every outfit's shoes have to reach
         if not found["dangle"] or high > HANGS or abs(high) < 0.0005:
             break
         found["toe"] = max(0.0, min(40.0, found["toe"] + math.degrees(math.atan(high / (0.19 * rig.scale.x)))))
