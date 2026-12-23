@@ -13,6 +13,9 @@ sys.path.insert(0, str(ROOT / "art" / "scripts"))
 sys.path.insert(0, str(ROOT / "tools"))
 import cage_hands                   # noqa: E402  (the path comes first)
 import fp_hands_looks as looks      # noqa: E402
+import skin_measure                 # noqa: E402
+import vr_check                     # noqa: E402
+from tests import glbrig            # noqa: E402
 
 SKELETON = json.loads((ROOT / "art" / "data" / "ual_skeleton.json").read_text(encoding="utf-8"))["bones"]
 
@@ -104,6 +107,8 @@ class Hands(unittest.TestCase):
 
 
 GLB = ROOT / "site" / "models" / "FP_Grey_01.glb"
+POSES = ROOT / "art" / "data" / "fp_hand_poses.json"
+CREASE = .25    # the least area share of a finger's triangle in the Fist: it is shut inside a fully closed crease, where none sees it
 OUT_AXIS = (0.0, 1.0, 0.0)       # where Blender's local +Z lands in a glTF node (Y up)
 TIP_AXIS = (0.0, 0.0, -1.0)      # and its local +Y, toward the fingertips
 
@@ -150,9 +155,50 @@ def triangles_of(gltf, blob):
                 yield [points[n] for n in order[k:k + 3]]
 
 
+def area_normal(triangle):
+    """A triangle's normal, twice its area long."""
+    a, b, c = triangle
+    u, v = [q - p for p, q in zip(a, b)], [q - p for p, q in zip(a, c)]
+    return (u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0])
+
+
+def pad_normal(triangles, at, out):
+    """The area-weighted normal of the triangles within 8 mm of a point that face its axis's side."""
+    normals = [area_normal(tri) for tri in triangles if math.dist([sum(c) / 3 for c in zip(*tri)], at) < .008]
+    return [sum(c) for c in zip(*(n for n in normals if sum(p * q for p, q in zip(n, out)) > 0))]
+
+class HeldBall(unittest.TestCase):
+    def test_the_hold_wraps_the_ball_with_every_pad_on_it(self):
+        model, rig = glbrig.Model(GLB), vr_check.load(GLB)[0]
+        matrices = dict(zip(model.names, model.pose("Hold", 0)))
+        moved = vr_check.posed(rig, matrices)
+        joints = vr_check.joint_positions(model)
+        offset = json.loads(POSES.read_text(encoding="utf-8"))["ball"]["ball_at"]
+        radius = looks.LOOKS["grey"]["ball"]
+        lead = [max(shares, key=lambda s: s[1])[0] for shares in rig.shares]
+        x, y, z = joints["hand_l"]                                      # the ball is the left hand's; the right mirrors it
+        at = (x + offset[0], y + offset[2], z - offset[1])              # Blender's offset in a glTF file's axes
+        at = tuple(sum(row[k] * at[k] for k in range(3)) + row[3] for row in matrices["hand_l"])
+        gaps = [math.dist(p, at) - radius for p in moved]
+        for digit in ("index", "middle", "ring", "thumb"):
+            pad = min(g for g, bone in zip(gaps, lead) if bone in (f"{digit}_03_l", f"{digit}_04_leaf_l"))
+            self.assertTrue(-.001 <= pad <= .001, f"{digit} pad {pad * 1000:.2f} mm")
+        self.assertGreaterEqual(min(g for g, p in zip(gaps, moved) if p[0] > 0), -.001, "sunk in the ball")
+        for digit in ("index", "middle", "ring"):
+            first, second, third = (matrices[f"{digit}_0{n}_l"] for n in (1, 2, 3))
+            with self.subTest(digit):
+                self.assertTrue(24 <= turned(first, second) <= 46, "middle joint")
+                self.assertTrue(9 <= turned(second, third) <= 26, "end joint")
+
+
+def turned(one, other):
+    """Degrees a joint is turned against the joint before it, from their skinning matrices."""
+    trace = sum(one[i][j] * other[i][j] for i in range(3) for j in range(3))
+    return math.degrees(math.acos(max(-1.0, min(1.0, (trace - 1) / 2))))
+
+
 class Markers(unittest.TestCase):
     def test_the_six_nodes_hang_from_their_joints_with_z_out_of_the_skin(self):
-        import vr_check
         gltf, blob = read_glb(GLB)
         nodes = gltf["nodes"]
         parents = {child: i for i, node in enumerate(nodes) for child in node.get("children", ())}
@@ -166,13 +212,76 @@ class Markers(unittest.TestCase):
                 self.assertNotIn(i, joints)
                 self.assertEqual(joint, nodes[parents[i]]["name"])
                 at, out = placed(nodes, parents, i, (0.0, 0.0, 0.0))
-                a, b, c = min(triangles, key=lambda tri: vr_check.triangle_distance(at, tri))
-                u, v = [q - p for p, q in zip(a, b)], [q - p for p, q in zip(a, c)]
-                normal = (u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0])
+                nearest = min(triangles, key=lambda tri: vr_check.triangle_distance(at, tri))
+                self.assertLessEqual(vr_check.triangle_distance(at, nearest), .001 + 1e-6)      # on the skin, within 1 mm
+                if name.startswith("Tip_"):                # a fingertip's axis is its end's own, not one triangle's
+                    normal = pad_normal(triangles, at, out)
+                else:
+                    normal = area_normal(nearest)
                 cosine = sum(p * q for p, q in zip(normal, out)) / math.hypot(*normal)
                 self.assertGreater(cosine, math.cos(math.radians(5)))
                 _at, ahead = placed(nodes, parents, i, (0.0, 0.0, 0.0), TIP_AXIS)
                 self.assertGreater(ahead[0], .9)        # the left arm runs along +x
+
+    def test_the_markers_lie_along_the_arm_in_order(self):
+        gltf, _blob = read_glb(GLB)
+        nodes = gltf["nodes"]
+        parents = {child: i for i, node in enumerate(nodes) for child in node.get("children", ())}
+        named = {node.get("name"): i for i, node in enumerate(nodes)}
+        along = [placed(nodes, parents, named[name], (0.0, 0.0, 0.0))[0][0] for name, _joint in looks.MARKERS[:4]]
+        tips = [placed(nodes, parents, named[name], (0.0, 0.0, 0.0))[0][0] for name, _joint in looks.MARKERS[4:]]
+        self.assertEqual(sorted(along), along)          # elbow to hand, out along +x
+        self.assertGreater(min(tips), along[-1])
+
+
+class Clips(unittest.TestCase):
+    def test_raise_ends_and_lower_starts_on_the_rim_hold(self):
+        model = glbrig.Model(GLB)
+        held = model.pose("HoldRim", 0)
+        for clip, key in (("Raise", model.keys("Raise") - 1), ("Lower", 0)):
+            with self.subTest(clip):
+                for joint, one, other in zip(model.names, model.pose(clip, key), held):
+                    gap = max(abs(p - q) for row, same in zip(one, other) for p, q in zip(row, same))
+                    self.assertLess(gap, 1e-4, joint)
+
+    def test_no_clip_folds_a_hand_through_or_back_on_itself(self):
+        model, rig = glbrig.Model(GLB), vr_check.load(GLB)[0]
+        kept, faces = skin_measure.weld(rig.points, rig.faces)
+        rest = [rig.points[i] for i in kept]
+        seen = {}
+        fingers = [max(shares, key=lambda s: s[1])[0].startswith(("index", "middle", "ring")) for shares in rig.shares]
+        for side, sign in (("l", 1), ("r", -1)):
+            shape = skin_measure.Shape(rest, [f for f in faces if rest[f[0]][0] * sign > 0])
+            inner = [n for n, face in enumerate(shape.faces) if any(fingers[kept[i]] for i in face)]
+            outer = sorted(set(range(len(shape.faces))) - set(inner))
+            for clip in model.clips:
+                for step in range(2 * model.keys(clip) - 1):        # every key and halfway between
+                    matrices = dict(zip(model.names, model.pose(clip, step / 2)))
+                    key = side, repr([m for name, m in matrices.items() if name.endswith("_" + side)])
+                    if key not in seen:
+                        moved = vr_check.posed(rig, matrices)
+                        points = [moved[i] for i in kept]
+                        pairs, fold, _share = shape.measure(points)
+                        seen[key] = pairs, fold, min(shape.shares(points, inner)), min(shape.shares(points, outer))
+                    pairs, fold, creased, share = seen[key]
+                    with self.subTest(clip=clip, side=side, key=step / 2):
+                        self.assertEqual(0, pairs, "crossing triangles")
+                        self.assertLessEqual(fold, skin_measure.FOLD)
+                        self.assertGreaterEqual(share, skin_measure.AREA)
+                        self.assertGreaterEqual(creased, CREASE if clip == "Fist" else skin_measure.AREA)
+
+    def test_no_finger_hooks_its_end_joint_but_in_the_fist(self):
+        model = glbrig.Model(GLB)
+        for clip in model.clips:
+            if clip == "Fist":
+                continue
+            for key in range(model.keys(clip)):
+                matrices = dict(zip(model.names, model.pose(clip, key)))
+                for side in ("l", "r"):
+                    for digit in ("index", "middle", "ring"):
+                        first, second, third = (matrices[f"{digit}_0{n}_{side}"] for n in (1, 2, 3))
+                        with self.subTest(clip=clip, digit=digit, side=side, key=key):
+                            self.assertLessEqual(turned(second, third), turned(first, second) * 2 / 3 + 2)
 
 
 if __name__ == "__main__":

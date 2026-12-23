@@ -2,7 +2,8 @@
 on the front of the frame, pointing inward and up, fingers spread behind. The model's GLB is only read; its empties Grip_L and Grip_R are
 the places of the hold.
 
-Run (headless bpy):  python art/scripts/fp_hands_slate.py [--device out/fp/in/final/AD_GreySlate_01.glb] [--render-only]
+Run (headless bpy):  python art/scripts/fp_hands_slate.py [--device <another slate>.glb] [--render-only]
+                                                               (the device by default: site/models/AD_GreySlate_01.glb)
                          -> art/data/fp_hand_poses.json, out/fp/slate_{eyes,above,behind,thumb}.png and the measurements
                      python art/scripts/fp_hands_slate.py --sheet   -> out/fp/new_slate.png (needs Pillow, no Blender)
 """
@@ -15,15 +16,18 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import fp_hands_views as base       # noqa: E402  (the path comes first)
 
 OUT, SIZE = base.OUT, base.SIZE
-DEVICE = OUT / "in" / "final" / "AD_GreySlate_01.glb"
+DEVICE = Path(__file__).resolve().parents[2] / "site" / "models" / "AD_GreySlate_01.glb"
 HALF = (.220, .140)                                 # half the slate's width and height
 SCREEN = (.180, .110)                               # half the screen's: the thumbs stay outside it
 DISTANCES = (.34, .32, .30, .28, .26)               # m from the eyes, the farthest that the hold works at is taken
-LOOK_DOWN = 14                                      # degrees: its middle a little below eye height
+LOOK_DOWN = 17                                      # degrees: its middle a little below eye height
 BEND = 40                                           # degrees the wrist may bend
 AT = (-.015, .010)                                  # the middle of the thumb's last segment from the grip: (toward the middle, up)
+LOWEST = -.095                                      # m up from the slate's middle: the lowest a finger root goes
+RELAXED = (30, 40, 26)                              # degrees: a finger with nothing to close on
 LAST = .029                                         # m: the thumb's last bone
-THUMB = [(-60, 75), (-45, 80), (-70, 70), (-12, 60), (-12, 65)]
+# down, toward the little finger, twist, then the two outer joints: the root spreads and twists little, or its web folds through itself
+THUMB = [(-60, 75), (-30, 38), (-38, 38), (-12, 70), (-12, 70)]
 VIEWS = {"eyes": "from the eyes", "above": "from the front and above", "behind": "from behind: the fingers", "thumb": "the left thumb"}
 
 
@@ -134,21 +138,24 @@ def place(fp, arm, slate, q):
 
 
 def thumb_off(arm, slate, pose, shift):
-    """How the thumb's last bone misses lying on the frame, pointing inward and up at 45 degrees: (m at its joint, m at its end,
-    radians off the direction, the pad's turn from the face)."""
+    """How the thumb's last bone misses lying on the frame, pointing anywhere from up to inward: (m at its joint, m at its end, radians
+    off that, the pad's turn from the face)."""
     from mathutils import Vector
     chain = arm.chain(pose)
     turn, joint = chain["thumb_03_l"]
     tip = chain["thumb_04_leaf_l"][1]
+    along = (tip - joint).normalized()
+    inward, up = max(0.0, -along.dot(slate.s)), max(0.0, along.dot(slate.u))
+    size = math.hypot(inward, up)
+    inward, up = (inward / size, up / size) if size else (0.0, 1.0)
     middle = (slate.grip[0] + AT[0] + shift[0], slate.grip[1] + AT[1] + shift[1])
-    half = LAST / 2 * math.sqrt(.5)
     ends = []
     for sign, radius in ((1, .0056), (-1, .0044)):              # the joint, outward and below; the end, inward and above
-        across, up = middle[0] + sign * half, middle[1] - sign * half
-        ends.append(slate.at(across, up, slate.surface_at(across, up) + radius))
-    want = (slate.u - slate.s).normalized()
+        across, high = middle[0] + sign * inward * LAST / 2, middle[1] - sign * up * LAST / 2
+        ends.append(slate.at(across, high, slate.surface_at(across, high) + radius))
+    want = (slate.u * up - slate.s * inward).normalized()
     pad = turn @ Vector((0, -.7, -.7)).normalized()
-    return (joint - ends[0]).length, (tip - ends[1]).length, (tip - joint).angle(want), pad.dot(-slate.n)
+    return (joint - ends[0]).length, (tip - ends[1]).length, along.angle(want), pad.dot(-slate.n)
 
 
 def thumb_aim(arm, slate, pose, shift):
@@ -168,11 +175,13 @@ def arm_cost(fp, arm, slate, q, body):
     cost = missing * 6000 + max(0.0, bend - (BEND - 3)) * .6 + bend * .004 + sum(max(0.0, -d - .001) for d in dists) * 240
     cost += max(0.0, -min(dists) - .001) * 300 + max(map(slate.over_screen, points.values())) * 300
     for digit in arm.frame.look["fingers"]:
-        a, _b, c = slate.local(chain[f"{digit}_01_l"][1])
-        cost += abs(c - (slate.back - .010)) * 90 + max(0.0, a - slate.grip[0] + .004) * 150
+        a, b, c = slate.local(chain[f"{digit}_01_l"][1])
+        cost += max(0.0, LOWEST - b) * 200                  # a finger root lower than this lets the finger pass under the corner
+        cost += max(0.0, abs(c - (slate.back - .012)) - .008) * 90 + max(0.0, a - slate.grip[0] + .004) * 150
     elbow = pose["elbow"] - arm.shoulder
     cost += max(0.0, elbow.z - .02) * 8 + max(0.0, -elbow.x * arm.sgn) * 20
-    return cost + thumb_aim(arm, slate, pose, shift) + abs(shift[1]) * 15
+    cost += fp.skin_cost(arm, pose, False) * .6
+    return cost + thumb_aim(arm, slate, pose, shift) + abs(shift[1]) * 3
 
 
 def fingers(fp, arm, slate, pose):
@@ -187,6 +196,8 @@ def fingers(fp, arm, slate, pose):
             tries.append((miss, list(curls), way * spread))
         _v, curls, spread = min(tries, key=lambda t: t[0])
         arm.finger(pose, digit, curls, spread)
+        if min(map(slate.face, arm.points(pose, arm.digit_verts(digit)).values())) > .004:
+            arm.finger(pose, digit, RELAXED, spread)
 
 
 def thirds(arm, slate, pose, points):
@@ -217,7 +228,7 @@ def thumb(fp, arm, slate, pose, angles, shift):
         into = max(fp.inside(rest, p) for p in probes)
         lie = sum(abs(g - fp.CONTACT) for g in thirds(arm, slate, pose, points))
         return (thumb_aim(arm, slate, pose, shift) + lie * 500 + max(map(slate.over_screen, probes)) * 400 + sunk * 150
-                + max(0.0, into - .0008) * 600)
+                + max(0.0, into - .0008) * 600 + fp.skin_cost(arm, pose) * 2)
 
     best, value = min((fp.climb(cost, angles, THUMB, 450, step, seed) for seed, step in enumerate((.05, .12, .2))), key=lambda r: r[1])
     arm.thumb(pose, best)
@@ -227,7 +238,7 @@ def thumb(fp, arm, slate, pose, angles, shift):
 def solve(fp, arm, model):
     body = (arm.verts_of("palm", "arm") + arm.verts_of("thumb1"))[::2]
     shape = [(-.02, .09), (-.10, .04), (-.04, .07), (-15, 75), (-10, 65), (-80, 80), (-100, 100)]
-    limits = shape + THUMB + [(-.006, .003), (-.04, .06)]
+    limits = shape + THUMB + [(-.02, .02), (-.05, .07)]
     starts = [q + [0, 0, 0, 15, 15, 0, 0] for q in ([.04, -.04, .02, 35, 25, 0, -20], [.05, -.06, .03, 50, 35, 20, -50],
                                                     [.03, -.03, .0, 20, 15, -30, 10], [.05, -.05, .01, 45, 30, 40, 40],
                                                     [.07, -.05, .02, 5, 35, 0, -20], [.08, -.03, .03, -5, 45, -20, -40])]
@@ -358,8 +369,8 @@ def main(argv):
         slate, left, shift = Slate(model, data["distance"]), fp.unpacked(data["l"]), data["shift"]
     else:
         slate, left, shift = solve(fp, arm, model)
-    ease(fp, arm, slate, left)
-    fp.keep("slate", {"distance": slate.distance, "shift": shift, "l": fp.packed(left), "r": fp.packed(fp.mirrored_pose(left))})
+        ease(fp, arm, slate, left)
+        fp.keep("slate", {"distance": slate.distance, "shift": shift, "l": fp.packed(left), "r": fp.packed(fp.mirrored_pose(left))})
     measure(fp, arm, slate, left, shift)
     shoot(studio, slate, left)
 

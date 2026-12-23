@@ -211,10 +211,17 @@ class Cage:
         return {digit: [rows[0][k], rows[0][k + 1], rows[1][k + 1], rows[1][k]] for k, digit in enumerate(digits)}
 
     def spot(self, digit, joint, share):
-        """(point, direction, weights) on a digit's line; a point on a joint follows both sides of it."""
+        """(point, direction, weights) on a digit's line; a point on a joint follows both sides of it, and a finger's last ring before a
+        joint starts to follow the bone past it, so that the crease folds over three rings."""
         a, b = self.lines[digit][joint - 1], self.lines[digit][joint]
         name = f"{digit}_0{joint}_l"
-        weight = mix(f"{digit}_0{joint - 1}_l", name, .5) if share < .1 else {name: 1.0}
+        at_joint, ahead = self.data["crease"] if digit != "thumb" else (.5, 0)
+        if share < .1:
+            weight = mix(f"{digit}_0{joint - 1}_l", name, at_joint)
+        elif joint < 3 and share < .5:
+            weight = mix(name, f"{digit}_0{joint + 1}_l", ahead)
+        else:
+            weight = {name: 1.0}
         return lerp(a, b, share), unit(sub(b, a)), weight
 
     def finger(self, digit, ring):

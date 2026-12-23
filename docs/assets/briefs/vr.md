@@ -152,7 +152,7 @@ The pair's left arm carries six empty nodes for the game's display, shared by ev
 
 ### Hands on the bodies
 
-`cage_hands.hand(joints, look, "light")` gives a body its hand: 310 triangles, weighted to the bodies' joint names; `look` sets size, finger length and thickness, which fingers and colors. Given `wrist` (the half size of the arm or sleeve end) it is 326 triangles: the wrist takes that size, the next ring is eased so the arm flares evenly into the hand, and one more ring reaches 14 mm back inside the arm. The hand is a shell of its own that turns inside the arm, all on the hand joint; the arm keeps its end cap, and the hand's inner ring stays open inside it. Tried on `GP_Grey_01` (in `out/` only), the wrist points moved onto the arm's last ring: no step, `vr_check` wrist twist passes ("cuff 15mm", old hand 9 mm), no hand point inside the body or legs at four keys of each of the 15 clips, 1,860 triangles against 1,680. A welded wrist was tried first and reads at most 0.67 against the 0.70 needed: a blend across the triangles of an eight-sided tube pinches. To do it in the builder:
+`cage_hands.hand(joints, look, "light")` gives a body its hand: 310 triangles, weighted to the bodies' joint names; `look` sets size, finger length and thickness, which fingers and colors. Given `wrist` (the half size of the arm or sleeve end) it is 326 triangles: the wrist takes that size, the next ring is eased so the arm flares evenly into the hand, and one more ring reaches 14 mm back inside the arm. The hand is a shell of its own that turns inside the arm, all on the hand joint; the arm keeps its end cap, and the hand's inner ring stays open inside it. Tried on `GP_Grey_01` with `wrist` (10.2, 8.9), its arm end's half width and half depth in mm, at the Grey's real size (`size` 1 on the GLB's joints; in the builder, whose skeleton is 1.45 times as large, `size` is 1.45) (a throwaway script in `out/`, not in the repository; the steps are below), the wrist points moved onto the arm's last ring: no step, `vr_check` wrist twist passes ("cuff 15mm", old hand 9 mm), no hand point inside the body or legs at four keys of each of the 15 clips, 1,860 triangles against 1,680; `finger_roots` passes (0 mm, old hand 6 mm). The light hand does not hold its shape in the pair's finger poses (no body clip bends a finger yet): skin measure open 0 crossing pairs, 97 degrees, 0.85 of rest area; pinch 0, 101, 0.62; fist 22, 152, 0.14; point 0, 157, 0.21; grip 4, 146, 0.34 (limits 0, 110, 0.3), so it needs its own poses or weights before it gets finger clips. The steps of the trial: take the GLB of `GP_Grey_01`; drop the old hand shells (every shell weighted only to hand and finger joints); read the arm's end ring at its far end and halve its width and depth for `wrist`; draw the left light hand on the body's left joints (`size` 1 there) and no forearm, and mirror it; move each point of the hand's first ring (`skin.rings[0]`) onto the arm's end-ring point at the same angle about the arm; give the new corners the body's skin colour; write the GLB and run `tools/vr_check.py` on it, then look for hand points inside the body and legs at four keys of each clip and compare the light hand's outline with the full hand's from above, the side and the end. A welded wrist was tried first and reads at most 0.67 against the 0.70 needed: a blend across the triangles of an eight-sided tube pinches. To do it in the builder:
 
 | File | Function | Change |
 |---|---|---|
@@ -165,7 +165,7 @@ The people's hands are `kit_hands.hand` (line 79), called from `kit_body.skin_bo
 
 ## Results
 
-As the tool printed on 2026-12-22 (models on `main`):
+As the tool printed on 2026-12-23, on the site's GLBs:
 
 ```
 id                        neck  eyes  head_hides  arms  wrist_twist       fingers  finger_roots  fist     grip  floor_scale                rest_pose  level
@@ -190,24 +190,23 @@ GA_SyntheticBiologic_03   NO    NO    NO          NO    NO no hand joint  NO 0  
 GA_Watcher_01             ok    ok    0.17m       ok    cuff 42mm         NO 0     NO            NO clip  NO    NO origin,h 2.99           NO 77deg   -
 GA_Watcher_02             ok    NO    NO          ok    cuff 41mm         NO 0     NO            NO clip  NO    NO origin,h 2.81           NO 66deg   -
 GA_Watcher_03             ok    ok    0.17m       ok    cuff 37mm         NO 0     NO            NO clip  NO    NO origin,h 2.83           NO 64deg   -
-GP_Deputy_01              ok    ok    0.15m       ok    cuff 18mm         5        NO 12mm open  NO clip  NO    1.84m                      0deg       -
-GP_FarmerKid_01           ok    ok    0.14m       ok    cuff 13mm         5        NO 8mm open   NO clip  NO    1.38m                      0deg       -
-GP_FarmerSpouse_01        ok    ok    0.14m       ok    cuff 17mm         5        NO 12mm open  NO clip  NO    1.69m                      0deg       -
-GP_Farmer_01              ok    ok    0.15m       ok    cuff 19mm         5        NO 12mm open  NO clip  NO    1.93m                      0deg       -
-GP_FbiAgentF_01           ok    ok    0.14m       ok    cuff 17mm         5        NO 12mm open  NO clip  NO    1.75m                      0deg       -
-GP_FbiAgent_01            ok    ok    0.15m       ok    cuff 18mm         5        NO 12mm open  NO clip  NO    1.88m                      0deg       -
-GP_Grandparent_01         ok    ok    0.14m       ok    cuff 18mm         5        NO 13mm open  NO clip  NO    1.80m                      0deg       -
-GP_Grey_01                ok    ok    0.11m       ok    cuff 9mm          4        NO 6mm        NO clip  NO    1.40m                      0deg       -
-GP_Mib_01                 ok    ok    0.15m       ok    cuff 19mm         5        NO 12mm open  NO clip  NO    1.88m                      0deg       -
-GP_Nordic_01              ok    ok    0.17m       ok    cuff 21mm         5        NO 15mm open  NO clip  NO    2.11m                      0deg       -
-GP_Reptilian_01           ok    ok    0.13m       ok    cuff 14mm         4        NO 14mm       NO clip  NO    2.01m                      0deg       -
-GP_Shadow_01              ok    ok    0.11m       ok    cuff 70mm         4        NO 7mm        NO clip  NO    2.07m                      0deg       -
-GP_Sheriff_01             ok    ok    0.16m       ok    cuff 20mm         5        NO 13mm open  NO clip  NO    2.06m                      0deg       -
-GP_Waitress_01            ok    ok    0.14m       ok    cuff 17mm         5        NO 12mm open  NO clip  NO    1.73m                      0deg       -
-GP_Worker_01              ok    ok    0.14m       ok    cuff 18mm         5        NO 11mm open  NO clip  NO    1.92m                      0deg       -
+GP_Deputy_01              ok    ok    0.15m       ok    cuff 18mm         5        NO 12mm open  NO clip  76mm  1.84m                      0deg       -
+GP_FarmerKid_01           ok    ok    0.14m       ok    cuff 13mm         5        NO 8mm open   NO clip  53mm  1.38m                      0deg       -
+GP_FarmerSpouse_01        ok    ok    0.14m       ok    cuff 17mm         5        NO 12mm open  NO clip  70mm  1.69m                      0deg       -
+GP_Farmer_01              ok    ok    0.15m       ok    cuff 19mm         5        NO 12mm open  NO clip  78mm  1.93m                      0deg       -
+GP_FbiAgentF_01           ok    ok    0.14m       ok    cuff 17mm         5        NO 12mm open  NO clip  72mm  1.75m                      0deg       -
+GP_FbiAgent_01            ok    ok    0.15m       ok    cuff 18mm         5        NO 12mm open  NO clip  77mm  1.88m                      0deg       -
+GP_Grandparent_01         ok    ok    0.14m       ok    cuff 18mm         5        NO 13mm open  NO clip  75mm  1.80m                      0deg       -
+GP_Grey_01                ok    ok    0.11m       ok    cuff 9mm          4        NO 6mm        NO clip  55mm  1.40m                      0deg       -
+GP_Mib_01                 ok    ok    0.15m       ok    cuff 19mm         5        NO 12mm open  NO clip  78mm  1.88m                      0deg       -
+GP_Nordic_01              ok    ok    0.12m       ok    cuff 8mm          5        NO 15mm open  NO clip  91mm  2.11m                      0deg       -
+GP_Reptilian_01           ok    ok    0.15m       ok    cuff 26mm         5        0mm           NO clip  84mm  2.01m                      0deg       -
+GP_Shadow_01              ok    ok    0.11m       ok    cuff 70mm         4        NO 7mm        NO clip  93mm  2.07m                      0deg       -
+GP_Sheriff_01             ok    ok    0.16m       ok    cuff 20mm         5        NO 13mm open  NO clip  83mm  2.06m                      0deg       -
+GP_Waitress_01            ok    ok    0.14m       ok    cuff 17mm         5        NO 12mm open  NO clip  72mm  1.73m                      0deg       -
+GP_Worker_01              ok    ok    0.14m       ok    cuff 18mm         5        NO 11mm open  NO clip  77mm  1.92m                      0deg       -
 ```
 
-- On `main`, no model reaches a level. Every `GP_*` model waits for `finger_roots`, `fist` (no clip) and `grip` (no `HandSlot` joints); all other required points pass.
-- With the GLBs of the branch that adds the slots (`models/people-moves`) the `GP_*` models pass `grip` but still wait for `finger_roots` and `fist`.
+- No model reaches a level. Every `GP_*` model passes `grip` (the hand slots) and waits for `finger_roots` (the Reptilian's passes) and `fist` (no clip); all other required points pass.
 - The tool notes each `GP_*` armature scale.
 - No alien has finger joints. The Watchers have arms and hands; the other aliens have no hand joints.

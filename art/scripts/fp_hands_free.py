@@ -3,6 +3,7 @@
 Run (headless bpy):  python art/scripts/fp_hands_free.py [open fist point pinch grip ball]   -> art/data/fp_hand_poses.json (those named)
 """
 
+import math
 import sys
 from pathlib import Path
 
@@ -10,25 +11,36 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import fp_hands as fh               # noqa: E402  (the path comes first)
 import fp_hands_looks as looks      # noqa: E402
 import fp_hands_pose as fp          # noqa: E402
-from mathutils import Vector        # noqa: E402
+import fp_hands_views as views      # noqa: E402
+import skin_measure                 # noqa: E402
+from mathutils import Matrix, Vector        # noqa: E402
 from mathutils.bvhtree import BVHTree           # noqa: E402
 
+DEEP = .008          # m behind the thumb and forefinger: a look that gets so far between them looks into the hand
+BELOW = Vector((-.5, .6, .6)).normalized()           # looking in from three-quarters below, as the fist is pictured
 VIEWS = (Vector((0, 1, 0)), Vector((-.15, 1, -.3)).normalized())     # looking in from the thumb's side: level, and as the fist is pictured
 OPEN = {"index": ((6, 12, 8), -5), "middle": ((9, 14, 9), 0), "ring": ((13, 17, 11), 5)}      # curls, spread
 OPEN_THUMB = (-6, 2, 0, 8, 10)
-CURLS = {"index": (55, 120, 4), "middle": (51, 121, 0), "ring": (46, 124, -4)}      # first two joints, spread
-TOUCH = -.0004                                  # m: how far a closed fingertip presses into the palm
-# A thumb across the front leaves the curl open to the side (the bones are too short), so it is the loose fist: the thumb lies along the side of the first bent finger
-# and shuts its curl, the end on that finger's middle joint. Where the thumb's last joint and its end go: share along the finger's middle
-# bone, then millimeters from there.
-THUMB_AT = {"fist": ((.83, (-2, -13, 2)), (0, (2, -7, -10))), "point": ((.83, (-2, -14, 0)), (0, (1, -6, -8)))}
-TWIST = 32
-THUMB_LIMITS = [(-70, 60), (-30, 90), (-60, 60), (0, 60), (0, 62)]
-THUMB_STARTS = ((-15, 0, 0, 5, 20), (-5, 8, 20, 30, 48), (-20, 10, 0, 35, 45), (0, 15, 50, 30, 35), (-30, 40, 30, 30, 30), (-16, 30, 7, 13, 24))
-
-
-# After that solve the thumb's two outer joints bend on together, by as much (degrees, at most) as keeps the skin clear of the fingers.
-MORE, CLEAR = 20, 1.0           # CLEAR: mm of skin inside skin allowed
+# The closed hands. The thumb lies along the outside of LAID's finger, nearly straight: it starts from angles found to close the hand (down,
+# toward the little finger, twist, then the two outer joints) and its end joint bends little. The fist's fingers start curled with their tips
+# on the palm (knuckle, middle joint, end, spread each); Point's two curled fingers bend less at the knuckle, or the web to the straight
+# first finger folds back on itself.
+LAID = {"fist": "index", "point": "middle"}
+# The thumb's segments that pass its finger and lie on it: below a straight first finger only the pad reaches the middle one.
+TOUCHING = {"fist": (3, 2), "point": (3,)}
+THUMB_RANGE = [(-60, 70), (-30, 90), (-60, 60), (0, 62), (0, 62)]
+LAID_RANGE = [(-60, 30), (-30, 60), (-40, 40), (10, 45), (0, 25)]
+LAID_START = {"fist": (-24.64, 10.74, -8.81, 22.5, 21.95), "point": (-28.9, 10.6, 39.2, 33.5, 6.2)}
+FIST_START = (64.5, 110, 59.94, .62, 56.01, 106.59, 57.63, 2.22, 71.18, 95.88, 59.33, -3.26)
+FIST_RANGE = [(45, 85), (85, 110), (10, 60), (-6, 8), (45, 85), (85, 110), (10, 60), (-6, 6), (45, 85), (85, 110), (10, 60), (-8, 6)]
+POINT_FINGERS = {"middle": (41, 100, 66, -1.3), "ring": (36, 100, 66, -4)}
+HOLLOW = {"fist": .03, "point": .01}     # what a mm2 of hollow costs the thumb: the fist has the more of it to close
+CREASE = .25                    # the least area share of a triangle shut inside a fully closed finger's crease
+# The held ball: its place from where a resting palm would carry it (x, y, z in m), for each finger the knuckle, the middle and end joints
+# and the spread, then the thumb.
+BALL_FINGER = [(-10, 80), (25, 45), (10, 25), (-10, 10)]
+BALL_LIMITS = [(-.02, .03), (-.015, .015), (-.02, .012)] + BALL_FINGER * 3 + THUMB_RANGE
+BALL_START = [0, 0, 0] + [30, 35, 20, 0] * 3 + [45, 35, 20, 30, 40]
 
 
 class Sight:
@@ -68,15 +80,47 @@ class Sight:
         return len(miss - outside) * (self.step * 1000) ** 2
 
 
-def see_through(arm, pose, step=.001):
-    """The enclosed see-through of a posed hand from each of the VIEWS, in mm2."""
-    points = arm.points(pose)
-    found = fp.tree(arm, points, lambda part: part != "arm")
-    out = []
-    for way in VIEWS:
-        sight = Sight(arm, points, way, step)
-        out.append(sight.shut_in(sight.misses(found)))
-    return out
+def eye_way(name):
+    """The way a ray from the player's eyes runs through a free hand, in the left arm's rest directions."""
+    roll, turn, pitch = views.EYE[name]
+    placed = (Matrix.Rotation(math.radians(-turn), 3, "Z") @ Matrix.Rotation(math.radians(-pitch), 3, "X")
+              @ Matrix.Rotation(math.radians(roll), 3, "Y") @ Matrix.Rotation(math.radians(-90), 3, "Z"))
+    return placed.inverted() @ Vector(views.EYE_HANDS).normalized()
+
+
+def hull(points):
+    """The corners, in turn, of the smallest convex outline round 2D points."""
+    def half(order):
+        out = []
+        for p in order:
+            while len(out) > 1 and (out[-1][0] - out[-2][0]) * (p[1] - out[-2][1]) <= (out[-1][1] - out[-2][1]) * (p[0] - out[-2][0]):
+                out.pop()
+            out.append(p)
+        return out[:-1]
+
+    order = sorted(set(points))
+    return half(order) + half(order[::-1])
+
+
+def hollow(found, faces, points, finger, way, step=.0015):
+    """mm2 of the outline round the thumb and the finger, seen along way, where one looks between them past DEEP: into the hand's hollow
+    or through it. found is the tree of faces, points the posed points, finger the ids of the two digits."""
+    across = way.orthogonal().normalized()
+    up = way.cross(across)
+    near = sorted(points[i].dot(way) for i in finger)[len(finger) // 2] + DEEP
+    edge = hull([(points[i].dot(across), points[i].dot(up)) for i in finger])
+    sides = list(zip(edge, edge[1:] + edge[:1]))
+    low = [min(p[k] for p in edge) for k in (0, 1)]
+    size = [int((max(p[k] for p in edge) - low[k]) / step) + 1 for k in (0, 1)]
+    seen = 0
+    for i in range(size[0]):
+        for k in range(size[1]):
+            u, v = low[0] + i * step, low[1] + k * step
+            if any((b[0] - a[0]) * (v - a[1]) < (b[1] - a[1]) * (u - a[0]) for a, b in sides):
+                continue
+            hit, _n, face, _d = found.ray_cast(across * u + up * v - way * .6, way)
+            seen += hit is None or (hit.dot(way) > near and not set(faces[face]) <= finger)
+    return seen * (step * 1000) ** 2
 
 
 def relaxed(arm):
@@ -87,121 +131,109 @@ def relaxed(arm):
     return pose
 
 
-def curl(arm, pose, digit):
-    """Roll one finger into the palm: the last joint closes until the tip touches."""
-    points = arm.points(pose)
-    palm = fp.tree(arm, points, lambda part: part == "palm")
-    (first, second, spread), low, high = CURLS[digit], 0.0, 80.0
-    tip = arm.verts_of(f"{digit}3")
-    for _ in range(12):
-        last = (low + high) / 2
-        arm.finger(pose, digit, (first, second, last), spread)
-        posed = arm.points(pose, tip)
-        if min(palm.find_nearest(p)[3] - 2 * fp.inside(palm, p) for p in posed.values()) < TOUCH:
-            high = last
-        else:
-            low = last
-    arm.finger(pose, digit, (first, second, low), spread)
-    return round(low)
+def flaws(arm, points, creased=()):
+    """How far the hand (the arm aside) is from the skin's limits: crossing triangles, edges folded past them, triangles squeezed. The
+    creased digits' own triangles may be squeezed to CREASE."""
+    mine = {n for n, (_ids, part, _role) in enumerate(arm.skin.faces) if part != "arm"}
+    inner = {n for n in mine if arm.skin.faces[n][1].rstrip("123") in creased}
+    folded = sum(max(0.0, fold - (skin_measure.FOLD - 1)) for fold in arm.shape.folds(points, mine))
+    thin = sum(max(0.0, skin_measure.AREA + .005 - share) for share in arm.shape.shares(points, sorted(mine - inner)))
+    thin += sum(max(0.0, CREASE + .005 - share) for share in arm.shape.shares(points, sorted(inner)))
+    return len(skin_measure.crossing(points, arm.shape.faces, mine)) * 3 + folded * .5 + thin * 100
 
 
-def twisted(angles):
-    """What a twist of the thumb's root costs: past TWIST degrees it drags the web outward."""
-    return abs(angles[2]) * .03 + max(0.0, abs(angles[2]) - TWIST) * .5
+def curled(arm, pose, angles):
+    """The fingers of {digit: (knuckle, middle joint, end, spread)} set in the pose."""
+    for digit, (knuckle, middle, end, spread) in angles.items():
+        arm.finger(pose, digit, (knuckle, middle, min(end, middle * fp.END)), spread)
 
 
-class Beside:
-    """The thumb laid along the first of the curled fingers: a cost, in millimeters, of its five angles."""
+def fist_fingers(arm):
+    """The fist's three fingers: every tip on the palm, the skin within its limits."""
+    digits = arm.frame.look["fingers"]
 
-    def __init__(self, arm, pose, digit, places):
-        self.arm, self.pose = arm, pose
-        posed = arm.points(pose)
-        chain = arm.chain(pose)
-        self.finger = fp.tree(arm, posed, lambda part: part == f"{digit}2")
-        self.rest = fp.tree(arm, posed, lambda part: part not in ("arm", "palm") and not part.startswith("thumb"))
-        self.targets = [chain[f"{digit}_02_l"][1].lerp(chain[f"{digit}_03_l"][1], share) + Vector(off) / 1000 for share, off in places]
-        self.outer = [f for f, part, _r in arm.skin.faces if part in ("thumb2", "thumb3")]
-        self.ids = sorted({i for f in self.outer for i in f})
-        order = {i: n for n, i in enumerate(self.ids)}
-        self.packed = [[order[i] for i in f] for f in self.outer]
-        self.sights = [Sight(arm, posed, way, .0025) for way in VIEWS]
-        self.segment, self.end = arm.led_by("thumb_02_l"), arm.led_by("thumb_03_l")
-        bent = [i for d in ("index", "middle") for i in arm.led_by(f"{d}_02_l")]
-        self.level = fp.centre_of(posed[i] for i in bent).z          # the thumb's end stays on the palm's side of this
+    def angles(q):
+        return {digit: q[n * 4:n * 4 + 4] for n, digit in enumerate(digits)}
 
-    def bones(self, angles):
-        """The first, quick cost: the bones alone against the two targets."""
-        self.arm.thumb(self.pose, angles)
-        chain = self.arm.chain(self.pose)
-        far = [(chain[f"thumb_{n}_l"][1] - target).length * 1000 for n, target in zip(("03", "04_leaf"), self.targets)]
-        return sum(far) + sum(max(0.0, a - 45) for a in angles[3:]) * .25 + twisted(angles)
+    def gaps(q):
+        pose = arm.rest()
+        curled(arm, pose, angles(q))
+        points = fp.posed(arm, pose)
+        palm = fp.tree(arm, points, lambda part: part == "palm")
+        return points, [min(palm.find_nearest(points[i])[3] - 2 * fp.inside(palm, points[i]) for i in arm.verts_of(f"{d}3")) for d in digits]
 
-    def parts(self, angles):
-        arm, pose = self.arm, self.pose
-        arm.thumb(pose, angles)
-        chain = arm.chain(pose)
-        points = arm.points(pose, chain=chain)
-        low, mid, tip = (chain[f"thumb_{n}_l"][1] for n in ("02", "03", "04_leaf"))
-        ends = [points[i] for i in self.ids]
-        gap = min(self.finger.find_nearest(p)[3] for p in ends)
-        probes = [points[i] for i in self.ids] + fp.middles(points, self.outer)
-        sunk = max(fp.inside(self.rest, p) for p in probes)
-        crossed = len(self.rest.overlap(BVHTree.FromPolygons([points[i] for i in self.ids], self.packed)))
-        palm = fp.tree(arm, points, lambda part: part != "arm" and not part.startswith("thumb"))
-        lie = fp.lie_along(points, self.segment, low, mid, palm)
-        bend = sum(max(0.0, a - 45) for a in angles[3:])
-        whole = fp.tree(arm, points, lambda part: part != "arm")
-        hole = sum(sight.shut_in(sight.misses(whole)) for sight in self.sights)
-        high = fp.centre_of(points[i] for i in self.end).z - self.level
-        reach = sum((at - target).length for at, target in zip((mid, tip), self.targets))
-        return {"hole": hole * .08, "reach": reach * 400, "gap": gap * 1000, "sunk": max(0.0, sunk * 1000 - .6) * 4, "crossed": crossed * .15,
-                "lie": max(0.0, lie * 1000 - 2.5), "high": max(0.0, high * 1000 + 1.5) * 2, "bend": bend * .25, "twist": twisted(angles)}
+    def cost(q):
+        points, found = gaps(q)
+        off = sum(max(0.0, abs(gap - .0005) - .0004) for gap in found)
+        return off * 3000 + flaws(arm, points, digits) + sum(abs(a - b) for a, b in zip(q, FIST_START)) * .002
 
-    def solve(self):
-        def cost(angles):
-            return sum(self.parts(angles).values())
-
-        starts = sorted((fp.climb(self.bones, start, THUMB_LIMITS, 3000, .2, seed) for seed, start in enumerate(THUMB_STARTS)), key=lambda t: t[1])
-        print("THUMB bones", [([round(a) for a in angles], round(value, 1)) for angles, value in starts])
-        tries = [fp.climb(cost, start, THUMB_LIMITS, 500, .06, seed) for seed, (start, _v) in enumerate(starts[:3])]
-        best = min(tries, key=lambda t: t[1])[0]
-        print("THUMB angles", [round(a) for a in best], {k: round(v, 1) for k, v in self.parts(best).items()}, "of", [round(v, 1) for _b, v in tries])
+    best, _value = fp.climb(cost, FIST_START, FIST_RANGE, 1200, .05, 0)
+    points, found = gaps(best)
+    print("FIST fingers", [round(a) for a in best], "tip gaps mm", [round(g * 1000, 2) for g in found], "flaws",
+          round(flaws(arm, points, digits), 2))
+    return angles(best)
 
 
-def hook(arm, pose):
-    """Bend the thumb's last two joints together, the most (up to MORE degrees) that leaves the hand at most CLEAR mm inside itself."""
-    bones = [f"thumb_0{n}_{arm.side}" for n in (2, 3)]
-    start = [pose["local"][bone].copy() for bone in bones]
-    flex = arm.axis("thumb", Vector((0, .7, -.7)))[1]
-    for more in range(MORE, -1, -1):
-        for bone, turn in zip(bones, start):
-            pose["local"][bone] = turn @ fp.rot(flex, more)
-        deep = fp.crossings(arm, pose)[1]
-        if deep <= CLEAR or not more:
-            break
-    end = fp.tip_end(arm, "thumb")
-    tip = arm.points(pose, [end])[end]
-    palm = arm.points(pose, arm.verts_of("palm"))
-    print(f"HOOK {more} deg, deepest {deep:.2f} mm; thumb tip past the knuckle row's thumb edge "
-          f"{(min(p.y for p in palm.values()) - tip.y) * 1000:.1f} mm")
+def openings(arm, name, points, step=.001):
+    """{way: (enclosed see-through mm2, hollow mm2)} of a closed hand from the thumb's side, the eyes and three-quarters below."""
+    faces = [ids for ids, part, _role in arm.skin.faces if part != "arm"]
+    found = BVHTree.FromPolygons(points, faces)
+    digits = set(arm.digit_verts("thumb")) | set(arm.digit_verts(arm.frame.look["fingers"][0]))
+    hand = {i: points[i] for f in faces for i in f}
+    out = {}
+    for label, way in (("side", VIEWS[1]), ("eyes", eye_way(name)), ("below", BELOW)):
+        sight = Sight(arm, hand, way, step)
+        out[label] = (sight.shut_in(sight.misses(found)), hollow(found, faces, points, digits, sight.way, step * 1.5))
+    return out
+
+
+def lying(arm, name, points):
+    """How the thumb lies on its finger: (m from the pad, m from the segment before it, m the tip stands past the finger, m the end of the
+    thumb is inward of the finger's middle)."""
+    digit = LAID[name]
+    finger = fp.tree(arm, points, lambda part: part.startswith(digit))
+    gaps = [min(finger.find_nearest(points[i])[3] - 2 * fp.inside(finger, points[i]) for i in arm.verts_of(f"thumb{n}")) for n in (3, 2)]
+    past = max(points[i].x for i in arm.verts_of("thumb3")) - max(points[i].x for i in arm.digit_verts(digit))
+    inward = fp.centre_of(points[i] for i in arm.verts_of("thumb3")).y - fp.centre_of(points[i] for i in arm.verts_of(f"{digit}2")).y
+    return gaps[0], gaps[1], past, inward
+
+
+def closed_cost(arm, name, base, q, creased):
+    """The skin kept within its limits, the thumb lying along the outside of its finger, little to look into from any of the three ways."""
+    pose = dict(base, local=dict(base["local"]))
+    arm.thumb(pose, q)
+    points = fp.posed(arm, pose)
+    pad, stem, past, inward = lying(arm, name, points)
+    off = sum(max(0.0, abs(gap) - .0007) for gap in (pad, stem)[:len(TOUCHING[name])]) * 8000 + max(0.0, past - .0045) * 20000 + max(0.0, inward) * 500
+    seen = openings(arm, name, points, .002)
+    return (flaws(arm, points, creased) * 10 + off + sum(see * .1 + hole * HOLLOW[name] for see, hole in seen.values())
+            + sum(abs(a - b) for a, b in zip(q, LAID_START[name])) * .01)
 
 
 def closed(arm, name):
-    """The fist, or the same with the index finger straight."""
-    pose = arm.rest()
-    curled = [d for d in arm.frame.look["fingers"] if name == "fist" or d != "index"]
-    if name == "point":
-        arm.finger(pose, "index", (0, 3, 3))
-    print(name, "last joints", {digit: curl(arm, pose, digit) for digit in curled})
-    Beside(arm, pose, curled[0], THUMB_AT[name]).solve()
-    hook(arm, pose)
-    pairs, deep, worst = fp.crossings(arm, pose)
-    print(name, "see-through mm2 (level, pictured)", [round(v) for v in see_through(arm, pose)], "crossing pairs", pairs, round(deep, 1), worst)
+    """The fist, or the same with the first finger straight."""
+    base = arm.rest()
+    if name == "fist":
+        fingers, creased = fist_fingers(arm), arm.frame.look["fingers"]
+    else:
+        fingers, creased = POINT_FINGERS, ()
+        arm.finger(base, arm.frame.look["fingers"][0], (0, 3, 2))
+    curled(arm, base, fingers)
+    starts = (LAID_START[name], (-33, 5, 10, 34, 9))
+    found = [fp.climb(lambda q: closed_cost(arm, name, base, q, creased), start, LAID_RANGE, 600, .07, seed)
+             for seed, start in enumerate(starts)]
+    best = min(found, key=lambda t: t[1])[0]
+    pose = dict(base, local=dict(base["local"]))
+    arm.thumb(pose, best)
+    points = fp.posed(arm, pose)
+    print(name, "thumb", [round(a) for a in best], "cost", [round(v, 2) for _q, v in found], "flaws", round(flaws(arm, points, creased), 2),
+          "pad, stem, past, inward mm", [round(v * 1000, 2) for v in lying(arm, name, points)],
+          "(see-through, hollow) mm2", {k: [round(v) for v in pair] for k, pair in openings(arm, name, points).items()})
     return pose
 
 
-def ball_centre(arm):
-    """Where the middle of a held ball is, in the rest directions: under the knuckles, the palm resting on it."""
+def resting_ball(arm):
+    """Where a ball lies with the palm resting on it, in the rest directions: under the knuckles."""
     at = arm.head["hand_l"] + Vector((.068, -.008, 0))
     palm = [p for i, p in arm.points(arm.rest()).items() if i in arm.parts["palm"]]
     radius, low, high = arm.frame.look["ball"], -.09, -.02          # z from the wrist
@@ -213,18 +245,58 @@ def ball_centre(arm):
     return at
 
 
+def ball_centre(arm):
+    """Where the middle of the held ball is, in the rest directions: as the kept pose has it."""
+    return arm.head["hand_l"] + Vector(fp.saved()["ball"]["ball_at"])
+
+
+class Ball:
+    """A ball held in the fingertips and the thumb: the cost of the angles of BALL_LIMITS."""
+
+    def __init__(self, arm):
+        self.arm, self.base, self.radius = arm, resting_ball(arm), arm.frame.look["ball"]
+        self.faces = [ids for ids, part, _role in arm.skin.faces if part != "arm"]
+        self.pads = [arm.verts_of(f"{digit}3") for digit in (*arm.frame.look["fingers"], "thumb")]
+
+    def at(self, q):
+        return self.base + Vector(q[:3])
+
+    def pose(self, q):
+        pose = self.arm.rest()
+        for n, digit in enumerate(self.arm.frame.look["fingers"]):
+            knuckle, middle, end, spread = q[3 + n * 4:7 + n * 4]
+            self.arm.finger(pose, digit, (knuckle, middle, min(end, middle * fp.END)), spread)
+        self.arm.thumb(pose, q[15:])
+        return pose
+
+    def contacts(self, q, points):
+        """m from the ball of each pad (fingers, then thumb), and the depths past 0.8 mm of everything sunk in it."""
+        at, radius = self.at(q), self.radius
+        gaps = [min((points[i] - at).length for i in pad) - radius for pad in self.pads]
+        probes = [points[i] for f in self.faces for i in f] + [(points[a] + points[b] + points[c]) / 3 for a, b, c in self.faces]
+        return gaps, sum(max(0.0, radius - (p - at).length - .0008) for p in probes)
+
+    def cost(self, q, shaped=False):
+        arm, at = self.arm, self.at(q)
+        points = fp.posed(arm, self.pose(q))
+        gaps, sunk = self.contacts(q, points)
+        past = sum(max(0.0, points[i].x - at.x - self.radius) + max(0.0, at.z - self.radius - points[i].z) for pad in self.pads for i in pad)
+        value = sum(max(0.0, abs(g) - .0007) for g in gaps) * 3000 + sunk * 400 + past * 100
+        return value + (flaws(arm, points) if shaped else 0)
+
+
 def ball(arm):
-    """Fingers and thumb closed on the ball until they touch it."""
-    pose, at, radius = arm.rest(), ball_centre(arm), arm.frame.look["ball"]
-
-    def sdf(p):
-        return (p - at).length - radius
-
-    for digit, spread in zip(arm.frame.look["fingers"], (-6, 0, 6)):
-        fp.close_finger(arm, pose, digit, sdf, spread)
-    fp.wrap_thumb(arm, pose, sdf, at + Vector((0, -radius * .6, -radius * .8)))
-    print("BALL gap mm", {d: round(min(map(sdf, fp.surface(arm, arm.points(pose)) if d == "all" else
-                                           arm.points(pose, arm.digit_verts(d)).values())) * 1000, 2) for d in (*arm.frame.look["fingers"], "thumb", "all")})
+    """The ball and the hand round it: fingers bent at all three joints, every pad on the ball."""
+    held = Ball(arm)
+    rough = [fp.climb(held.cost, BALL_START, BALL_LIMITS, 2500, .12, seed) for seed in range(3)]
+    best, _value = min(rough, key=lambda t: t[1])
+    best, _value = fp.climb(lambda q: held.cost(q, True), best, BALL_LIMITS, 500, .03, 0)
+    pose = held.pose(best)
+    points = fp.posed(arm, pose)
+    gaps, sunk = held.contacts(best, points)
+    print("BALL angles", [round(a) for a in best[3:]], "at mm", [round(v * 1000, 1) for v in held.at(best) - arm.head["hand_l"]],
+          "pad gaps mm", [round(g * 1000, 2) for g in gaps], "sunk", round(sunk * 1000, 2), "flaws", round(flaws(arm, points), 2))
+    pose["ball_at"] = list(held.at(best) - arm.head["hand_l"])
     return pose
 
 
@@ -277,7 +349,8 @@ def main(argv):
     frame = fh.Frame(looks.LOOKS["grey"])
     arm = fp.Arm(frame, "l", fh.arm_skins(frame)["l"])
     for name in argv or ("open", "fist", "point", "pinch", "grip", "ball"):
-        fp.keep(name, fp.packed(solve(arm, name)))
+        pose = solve(arm, name)
+        fp.keep(name, fp.packed(pose) | {key: pose[key] for key in ("ball_at",) if key in pose})
 
 
 if __name__ == "__main__":

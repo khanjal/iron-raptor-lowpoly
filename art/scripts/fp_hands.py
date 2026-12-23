@@ -31,6 +31,7 @@ SKELETON = json.loads((ROOT / "art" / "data" / "ual_skeleton.json").read_text(en
 BONES = {b["name"]: b for b in SKELETON}
 HAND_SLOT = Vector((0.865, 0.064, 1.398))       # as humanoid_rig's, in the skeleton's space
 X, Y, Z = Vector((1, 0, 0)), Vector((0, 1, 0)), Vector((0, 0, 1))
+PAD = .008                                       # m around a tip marker: the triangles its outward axis is taken from
 FREE = {"Open": "open", "Fist": "fist", "Point": "point", "Pinch": "pinch", "Grip": "grip", "Hold": "ball"}     # clip: saved pose
 TAP_LIFT, LOWERED = 5, 40       # degrees an arm turns about its shoulder: the finger off the map, the hands put away
 
@@ -224,10 +225,22 @@ def marker_places(frame, skin):
         along = frame.head(f"{digit}_03_l").lerp(frame.head(f"{digit}_04_leaf_l"), .7)
         return along.x, along.y + 1e-4
 
+    def pad_normal(at, digit):
+        """The area-weighted normal of the fingertip's upward triangles within PAD of the marker: one triangle leans to a side."""
+        total = Vector()
+        for ids, part, _role in skin.faces:
+            a, b, c = (skin.verts[i] for i in ids)
+            across = (b - a).cross(c - a)                   # twice the area long
+            if part == f"{digit}3" and across.z > 0 and ((a + b + c) / 3 - at).length < PAD:
+                total += across
+        return total.normalized()
+
     spots = [middle("forearm", 1 / 6), middle("forearm", .5), middle("forearm", 5 / 6), middle("hand", .5), pad("index"), pad("ring")]
     out = {}
-    for (name, _joint), (x, y) in zip(looks.MARKERS, spots):
+    for (name, joint), (x, y) in zip(looks.MARKERS, spots):
         at, normal, _face, _distance = surface.ray_cast(Vector((x, y, frame.head("hand_l").z + .2)), -Z)
+        if name.startswith("Tip_"):
+            normal = pad_normal(at, joint.split("_")[0])
         forward = (X - normal * X.dot(normal)).normalized()
         out[name] = (at + normal * looks.MARKER_LIFT, (forward.cross(normal), forward, normal))
     return out

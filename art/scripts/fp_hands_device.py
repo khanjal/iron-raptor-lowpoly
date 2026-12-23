@@ -2,7 +2,11 @@
 device's GLB and the grip markers in its .interactions.json place everything; the files are only read. The device is Blender axes: z up, the
 holder looking from -Y, the origin in the middle of the map's surface.
 
-Run (headless bpy):  python art/scripts/fp_hands_device.py --device out/fp/in/<device>.glb [--rim 0.013] [--under] [--retap] [--render-only]
+The device is the map scanner, a disk-shaped handheld from the game these hands were drawn for. It is not one of this library's models and is
+not in the repository: export its GLB, with the .interactions.json of its grip markers (Grip_RimLeft among them) beside it, from the game's
+asset folder into out/fp/in/ (which is not tracked).
+
+Run (headless bpy):  python art/scripts/fp_hands_device.py --device out/fp/in/<map scanner>.glb [--rim 0.013] [--under] [--retap] [--render-only]
                          -> art/data/fp_hand_poses.json, out/fp/scanner_{eyes,front,thumb}.png or out/fp/under_{eyes,front,below}.png
                      python art/scripts/fp_hands_device.py --sheet | --under-sheet   -> out/fp/new_scanner*.png (needs Pillow, no Blender)
 """
@@ -14,6 +18,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import fp_hands_views as base       # noqa: E402  (the path comes first)
+import skin_measure                 # noqa: E402
 
 OUT, SIZE = base.OUT, base.SIZE
 MAP_R = 0.100
@@ -192,6 +197,14 @@ def tap(fp, arm, base, disc, target, others, limit):
     finger = set(arm.verts_of("index3"))
     rest_ids = [i for i in range(len(arm.skin.verts)) if i not in finger]
     every = range(len(arm.skin.verts))
+    crossing = {}                               # the forefinger bent too far runs into the thumb; by whole degrees
+
+    def into_thumb(root):
+        if root not in crossing:
+            pose = dict(base, local=dict(base["local"]))
+            arm.finger(pose, "index", (root, 10, 8))
+            crossing[root] = len(skin_measure.crossing(fp.posed(arm, pose), arm.shape.faces, fp.thumb_faces(arm)))
+        return crossing[root]
 
     def place(q, fine=False):
         yaw, pitch, roll, root, phi = q
@@ -224,7 +237,7 @@ def tap(fp, arm, base, disc, target, others, limit):
         return (missing * 6000 + max(0.0, fp.wrist_bend(arm, pose) - (limit - 4)) * .6 + fp.wrist_bend(arm, pose) * .004
                 + fp.depth(disc.face, points, .0012) * 200 + max(0.0, .006 - clear) * 200 + crowd * 3
                 + max(0.0, .05 - out) * 4 + max(0.0, .05 - ahead) * 3 + max(0.0, elbow.z - .03) * 8
-                + q[1] * .002 + abs(q[0] - arm.sgn * -30) * .001 + abs(q[2]) * .001 + q[3] * .001)
+                + q[1] * .002 + abs(q[0] - arm.sgn * -30) * .001 + abs(q[2]) * .001 + q[3] * .001 + bool(into_thumb(round(q[3]))) * 50)
 
     limits = [(-70, 70), (0, 45), (-45, 45), (-5, 55), (-70, 110)]
     starts = ([30, 15, 0, 20, 10], [20, 5, 10, 35, 40], [45, 25, -10, 10, -20])

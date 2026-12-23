@@ -13,11 +13,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 # the path comes first; fp_hands brings bpy in, and mathutils with it
 import fp_hands as fh               # noqa: E402
 import fp_hands_looks as looks      # noqa: E402
+import skin_measure                 # noqa: E402
 from mathutils import Matrix, Quaternion, Vector                    # noqa: E402
 from mathutils.bvhtree import BVHTree                               # noqa: E402
 
 X, Y, Z = fh.X, fh.Y, fh.Z
 CONTACT = -0.0005
+END = .66                                   # a finger's end joint bends at most this share of its middle joint
 HANDLE_R, HANDLE_LEN = 0.015, 0.090
 
 
@@ -61,10 +63,15 @@ class Arm:
         self.shoulder = frame.shoulder[side]
         self.upper = (self.head[f"lowerarm_{side}"] - self.shoulder).length
         self.fore = (self.head[f"hand_{side}"] - self.head[f"lowerarm_{side}"]).length
+        self.shape = skin_measure.Shape(skin.verts, [tuple(ids) for ids, _p, _r in skin.faces])
         self.parts = {}
         for ids, part, _role in skin.faces:
             for i in ids:
                 self.parts.setdefault(part, set()).add(i)
+        thumb = set(self.digit_verts("thumb"))              # the thumb's faces and the web's, on their own: quick to measure
+        web = [tuple(ids) for ids, _p, _r in skin.faces if thumb & set(ids)]
+        self.web_ids = sorted({i for face in web for i in face})
+        self.web = skin_measure.Shape(skin.verts, web)
 
     def verts_of(self, *names):
         return sorted(set().union(*(self.parts[n] for n in names)))
@@ -229,6 +236,25 @@ def crossings(arm, pose):
 THUMB_LIMITS = [(-45, 75), (-45, 70), (-60, 60), (-15, 70), (-15, 80)]
 
 
+def posed(arm, pose):
+    """Every point of the posed skin, in the skin's order."""
+    points = arm.points(pose)
+    return [points[i] for i in range(len(arm.skin.verts))]
+
+
+def thumb_faces(arm):
+    """The faces the thumb's joints shape: the thumb and the web to the palm."""
+    ids = set(arm.digit_verts("thumb"))
+    return {n for n, (face, _part, _role) in enumerate(arm.skin.faces) if ids & set(face)}
+
+
+def skin_cost(arm, pose, cross_too=True):
+    """What the thumb and its web lose of their shape in this pose (see skin_measure). Without crossing only those faces are posed."""
+    if cross_too:
+        return arm.shape.cost(posed(arm, pose), thumb_faces(arm))
+    return arm.web.cost(arm.points(pose, arm.web_ids), None, False)
+
+
 def middles(points, faces):
     out = []
     for face in faces:
@@ -256,7 +282,8 @@ def thumb_search(arm, pose, goal, rounds=300, start=(20, 20, 0, 20, 25), limits=
         crossed = len(skin.overlap(BVHTree.FromPolygons([points.get(i, Vector()) for i in range(last)], faces)))
         sunk = sum(inside(skin, p) for p in probes)
         calm = sum(a * a for a in angles) * 2e-6
-        return goal(points, chain) + crossed * .25 + sunk * 60 + max(inside(skin, p) for p in probes) * 600 + calm
+        deep = max(inside(skin, p) for p in probes)
+        return goal(points, chain) + crossed * .25 + sunk * 60 + deep * 600 + calm + skin_cost(arm, pose)
 
     best, _v = min((climb(cost, [min(hi, max(lo, v)) for v, (lo, hi) in zip(s, limits)], limits, rounds, .18, seed)
                     for seed, s in enumerate((start, (40, 40, 30, 30, 40)))), key=lambda r: r[1])
@@ -265,20 +292,23 @@ def thumb_search(arm, pose, goal, rounds=300, start=(20, 20, 0, 20, 25), limits=
 
 
 def close_finger(arm, pose, digit, sdf, spread=0.0):
-    """Wrap a finger on a surface: each joint from the knuckle out turns until the skin beyond it touches."""
+    """Wrap a finger on a surface: the knuckle turns until the skin touches, then the two outer joints together, the end joint always END of
+    the middle one, so that no finger hooks."""
     curls = [0.0, 0.0, 0.0]
-    for joint, top in enumerate((95, 110, 80)):
+    for joint, top in enumerate((95, 100)):
         ids = arm.digit_verts(digit, joint + 1)
         low, high = -25.0 if joint == 0 else 0.0, float(top)
         for _ in range(12):
             mid = (low + high) / 2
             curls[joint] = mid
+            curls[2] = curls[1] * END
             arm.finger(pose, digit, curls, spread)
             if lowest(sdf, arm.points(pose, ids)) < CONTACT:
                 high = mid
             else:
                 low = mid
         curls[joint] = low
+        curls[2] = curls[1] * END
         arm.finger(pose, digit, curls, spread)
     return curls
 
@@ -316,17 +346,6 @@ def tip_end(arm, digit):
 def centre_of(points):
     points = list(points)
     return sum(points, Vector()) / len(points)
-
-
-def lie_along(thumb, ids, start, stop, surface):
-    """The further of the middle and outer thirds of a thumb segment from a surface (as tools/vr_check.py measures it)."""
-    axis = stop - start
-    thirds = {}
-    for i in ids:
-        third = min(2, int(3 * (thumb[i] - start).dot(axis) / axis.length_squared))
-        if third >= 1:
-            thirds[third] = min(surface.find_nearest(thumb[i])[3], thirds.get(third, 1.0))
-    return max(thirds.values(), default=1.0)
 
 
 def handle_sdf(at, axis):

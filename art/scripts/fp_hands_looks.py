@@ -24,13 +24,15 @@ GREY_SHAPE = {
         (52, ((28.2, 6.8), (11.4, 9.2), (-4.6, 9.2), (-18.2, 7.6)), ((18.6, -12.8), (4.6, -9.6), (-6.4, -9.2), (-18.2, -9.2)), 1),
         (67, ((28.6, 6.8), (12.6, 9.2), (-4.2, 9.0), (-19.4, 6.6)), ((25.8, -9.8), (11.0, -10.0), (-4.6, -10.0), (-19.6, -9.2)), 1)],
     # the knuckles: a ring like the palm's
-    "knuckle": (78, ((28.8, 7.4), (12.7, 8.2), (-4.2, 8.0), (-19.8, 6.6)), ((27.2, -9.8), (12.0, -10.4), (-4.4, -10.4), (-19.7, -9.4))),
+    "knuckle": (77.2, ((28.8, 7.4), (12.7, 8.2), (-4.2, 8.0), (-19.8, 6.6)), ((27.2, -10.1), (12.0, -10.7), (-4.4, -10.7), (-19.7, -9.7))),
     # the finger roots, thumb side to little side: the outer edge, a web, a web, the outer edge; on the back and in the palm
     "roots": (((86, 28.0, 7.0), (87, 12.7, 8.6), (86, -4.2, 8.4), (84, -19.4, 6.0)),
-              ((89, 27.6, -9.2), (90, 12.7, -10.4), (89, -4.2, -10.4), (87, -19.2, -8.8))),
-    "bend": (.85, .2),              # share of the hand joint at the knuckle ring and at the finger roots
+              ((90.4, 27.6, -9.2), (91.4, 12.7, -10.4), (90.4, -4.2, -10.4), (88.4, -19.2, -8.8))),
+    "bend": (.78, .24),             # share of the hand joint at the knuckle ring and at the finger roots
+    # a finger's creases: the share of the outer bone at a joint's ring, and of the next bone at the ring before a joint
+    "crease": (.56, .17),
     # past the root: (joint, share of the way to the next, half width, back, pad)
-    "finger": [(1, .56, 6.4, 6.4, 8.6), (2, .0, 6.3, 6.1, 6.5), (2, .5, 5.7, 5.4, 6.5), (3, .0, 5.6, 5.1, 5.4), (3, .52, 5.2, 4.5, 5.4),
+    "finger": [(1, .39, 6.4, 6.4, 6.7), (2, .0, 6.3, 6.1, 6.9), (2, .3, 5.7, 5.4, 7.6), (3, .0, 5.6, 5.1, 5.7), (3, .55, 5.2, 4.5, 5.4),
                (3, .94, 4.1, 3.2, 4.3), (3, 1.27, 1.7, 1.2, 1.8)],
     # the thumb: (joint, share, toward the index finger, away from it, nail side, pad side)
     "thumb": [(2, .05, 7.8, 7.4, 7.2, 8.4), (2, .52, 6.4, 6.4, 6.0, 6.6), (3, .0, 6.7, 6.7, 5.9, 6.2),
