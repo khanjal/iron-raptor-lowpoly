@@ -719,7 +719,7 @@ GB_House_Cape_01, the first of the walk-through houses (`docs/assets/briefs/smal
 
 Graze, Alert and Bolt for the three deer; Run, Eat and RearUp for the black bear (`art/scripts/clips_wild.py`; facts and speeds in `docs/assets/briefs/animals.md`). The meshes are unchanged; Idle and Walk are the same motion, now keyed in quaternions. `tests/test_wild_clips.py`. **Looked at:** film strips from the exported GLBs, side and front-left. **Not done:** jaws do not move, no lying down; not tried in a game engine or the site's viewer.
 
-`tests/test_planted_feet.py` holds every four-legged clip to it: a standing sole at most 5 mm off the floor, legs at most 10 mm inside each other below the belly. Ten clips of seven dogs (retriever, husky, three collies, stray, beagle) do not pass yet and are listed there; they are fixed in the next change.
+`tests/test_planted_feet.py` holds every four-legged clip to it: a standing sole at most 5 mm off the floor, legs at most 10 mm inside each other below the belly. `tests/test_wild_clips.py` lets no foot of them go more than 1 mm below the floor: a hoof that tips over its toe, and a paw between two poses, are lifted by what goes under. Ten clips of seven dogs (retriever, husky, three collies, stray, beagle) do not pass yet and are listed there; they are fixed in the next change.
 
 ## Five more houses (2026-12-22)
 

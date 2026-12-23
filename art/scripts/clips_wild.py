@@ -217,8 +217,7 @@ def _front_leg(rig, legs, foot, lifted):
     kit.update()
     for _ in range(3):                                           # a tipped paw near the floor is lifted clear of it
         put(rig, legs, foot, target, turn=turn * lifted)
-        under = -min(0.0, legs.skin.lowest(legs.feet[foot]["chain"][1:]))
-        target += Vector((0.0, 0.0, under / rig.matrix_world.to_scale().z))
+        target += Vector((0.0, 0.0, legs.under(foot)))
 
 
 def rear_up(p, rig, t):
@@ -245,7 +244,12 @@ def rear_up(p, rig, t):
     kit.turn(rig, "Neck2", x=total * 0.26, z=10.0 * look)
     kit.turn(rig, "Head", x=total * 0.36 - 7.0 * sniff, z=14.0 * look)
     ears(rig, (14.0 * up, 0.0), (14.0 * up, 0.0))
-    blend(rig, idle, kit.curve(t, [(0.0, 1.0), (0.10, 0.0), (0.95, 0.0), (1.0, 1.0)]))
+    still = kit.curve(t, [(0.0, 1.0), (0.10, 0.0), (0.95, 0.0), (1.0, 1.0)])
+    blend(rig, idle, still)
+    for foot in gallop.FEET if 0.0 < still < 1.0 else ():        # half way between two poses that stand on the floor, a paw is a little under it
+        under = legs.under(foot)
+        if under > 0.0:
+            put(rig, legs, foot, rig.pose.bones[legs.feet[foot]["chain"][2]].head + Vector((0.0, 0.0, under)))
 
 
 # ===== the table ==================================================================================================
@@ -316,7 +320,7 @@ CLIPS = {
     "bear": {
         "Run": (functools.partial(bolt, BEAR_RUN), gallop.seconds(BEAR_RUN), 60, True),
         "Eat": (functools.partial(eat, EAT), 4.0, 30, True),
-        "RearUp": (functools.partial(rear_up, REAR), 4.5, 30, False),
+        "RearUp": (functools.partial(rear_up, REAR), 4.5, 60, False),
     },
 }
 

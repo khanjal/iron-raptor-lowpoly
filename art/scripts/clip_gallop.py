@@ -106,6 +106,10 @@ class Legs:
         """Every vertex in armature space."""
         return self.skin.world() @ np.array(self.to_rig.to_3x3()).T + np.array(self.to_rig.translation)
 
+    def under(self, foot):
+        """How far a foot (with the leg above it) is under the floor now, in armature units; 0 when it is not."""
+        return -min(0.0, self.skin.lowest(self.feet[foot]["chain"][1:])) * self.to_rig.to_scale().z
+
     def toe_now(self, foot):
         return Vector(self.points()[self.toe[foot]].mean(axis=0))
 
@@ -221,6 +225,11 @@ def place(rig, t, foot, p, legs):
         miss = goal - legs.toe_now(foot)
         target += miss
     kit.plant(rig, upper, lower, hoof, target, foot_rotation=rotation, pole=p["pole"][end])
+    for _ in range(FITS):                                        # a hoof that tips over its toe would dip its other edge into the floor
+        under = Vector((0.0, 0.0, legs.under(foot)))
+        goal += under
+        target += under
+        kit.plant(rig, upper, lower, hoof, target, foot_rotation=rotation, pole=p["pole"][end])
     return (goal - legs.toe_now(foot)).length
 
 
