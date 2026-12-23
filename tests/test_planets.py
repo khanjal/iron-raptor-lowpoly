@@ -24,7 +24,7 @@ LAND = {"Florida": (28, -81.7), "Italy": (42.5, 12.8), "Horn of Africa": (8, 47)
 SEA = {"North Atlantic": (30, -45), "Pacific": (0, -140), "Indian Ocean": (-30, 80), "Gulf of Mexico": (25, -90),
        "Mediterranean": (34.5, 19), "Hudson Bay": (59, -86), "Arabian Sea": (15, 65), "Sea of Japan": (40, 134),
        "North Sea": (56.5, 3), "Tasman Sea": (-40, 160)}
-LAND_FROM = 0.99            # sea faces are at 0.986 m, land at 1 m; a flat face sags a little below both
+SEA_AT, LAND_STEP = 0.9965, 0.0065    # sea faces are at SEA_AT, land at 1 m; the highest land stands LAND_STEP above the sea
 
 
 def nodes(mid):
@@ -107,6 +107,12 @@ def reach(tris, lat, lon):
     return far
 
 
+def stands_on_land(tris, lat, lon):
+    """True when the outermost face at a place has all its corners above the sea (a flat face sags, so its own height does not tell)."""
+    far, corners = max((reach([t], lat, lon), t) for t in tris)
+    return far > 0 and min(math.dist((0, 0, 0), p) for p in corners) > (SEA_AT + 1.0) / 2
+
+
 class Planets(unittest.TestCase):
     def test_parts(self):
         self.assertEqual(nodes(DAY), {DAY, *WEATHER})
@@ -125,12 +131,19 @@ class Planets(unittest.TestCase):
             for places, wanted in ((LAND, True), (SEA, False)):
                 for place, at in places.items():
                     with self.subTest(model=mid, place=place):
-                        self.assertEqual(reach(body, *at) > LAND_FROM, wanted)
+                        self.assertEqual(stands_on_land(body, *at), wanted)
+
+    def test_the_land_is_low(self):
+        for mid in (DAY, NIGHT):
+            with self.subTest(model=mid):
+                radii = {round(math.dist((0, 0, 0), p), 4) for tri in part(mid, mid) for p in tri}
+                self.assertAlmostEqual(min(radii), SEA_AT, delta=0.0002)
+                self.assertLessEqual(max(radii) - min(radii), LAND_STEP)
 
     def test_clouds_clear_the_land(self):
         for mid in (DAY, NIGHT):
             for name in BANDS:
-                self.assertGreater(lowest(part(mid, name)), 1.009)          # the mountains stand 1.008 m out
+                self.assertGreater(lowest(part(mid, name)), 1.009)          # the mountains stand 1.002 m out
 
     def test_storms_ride_above_every_band(self):
         """Apart in distance from the center, so nothing cuts at any turn of the bands or the storms."""

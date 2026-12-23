@@ -835,3 +835,8 @@ their own nodes, listed under `surfaces`. The car, the astronaut, the duck, the 
   5.2.40; accessor order in the farmer; the committed sheds hold an older palette picture).
 - Pictures work: Workbench needs `libegl1` and Mesa (`--graphics`), Cycles runs on the processor.
 - `--with <files>` runs uncommitted scripts from a `jobs/<id>` branch that is deleted afterwards. They are published; `tools/publish_check.py` refuses private paths, email addresses and tokens. Run for real once (2026-12-22): the file came back and the branch was gone afterwards.
+
+## Lower land on the Earth (2026-12-22)
+
+Seen close from orbit the continents stood up like slabs with brown cliffs. Both Earths: the sea is at 0.9965 m (was 0.986) and mountains at 1.002 (was 1.008),
+so the step is a quarter of what it was; the land radius, nodes and clouds are unchanged. Coast sides are sand, ice sides pale blue by day and gray by night.
