@@ -22,6 +22,9 @@ python tools/run_tests.py                     # unit tests, several modules at a
 python tools/check_site.py                    # manifest, GLBs, thumbnails, pivots, credit lines, page files
 ```
 
+GitHub can run them instead, for any pushed branch: `gh workflow run tests.yml --ref <branch>`, then `gh run watch <id>` (the id: `gh run list --workflow tests.yml --branch <branch>`).
+It runs the unit tests in four parts, the site check and the tests that need Blender's Python; the job `tests` sums them up.
+
 Report what each printed: PASS, FAIL or SKIPPED. **SKIPPED is not a pass**, and nothing here compiles or renders the Blender scripts in CI: if you changed `art/scripts/`, say which models you rebuilt and looked at, and which you did not. Never write "works" for something nobody ran or looked at. For anything visible in the browser, run the site locally and look (see `blender-assets`, "After the build").
 
 ## 4. Document it
@@ -48,7 +51,7 @@ Pushing a branch and opening a PR publish to GitHub: do it when the user has ask
 1. `git fetch origin` and check the branch is on top of its base (`origin/main`, or the parent branch of a stacked PR; do not rebase a stacked branch onto `main` while its parent is open; after the parent is squash-merged, `pr-review` step 5 says how).
 2. First model review by a *different* model (`pr-review`), findings handled.
 3. `git push -u origin <branch>`; open the PR (a draft if it is unfinished) with the body from `.github/pull_request_template.md` filled in (tools that take a body do not apply the template), `Closes #<issue>` when it closes one, and labels (`area:generators`, `area:site`, `area:ci`, `area:docs`).
-4. The Tests workflow runs on every PR (about half a minute, free on a public repository). Read the result on the head commit. The Sonar workflow also runs and fails the PR if it adds any open SonarCloud issue: run `python tools/sonar_issues.py <pr> --wait`, report the count and fix what it lists (`sonar-check`).
+4. The Tests workflow runs on every PR (a few minutes, free on a public repository). Read the result on the head commit. The Sonar workflow also runs and fails the PR if it adds any open SonarCloud issue: run `python tools/sonar_issues.py <pr> --wait`, report the count and fix what it lists (`sonar-check`).
 5. The final review as `pr-review` describes. Merge only when the user says to.
 
 Models that came from a request in an issue: say in the PR who asked (by issue link), and thank them in the issue when it closes.

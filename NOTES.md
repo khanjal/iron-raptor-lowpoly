@@ -816,3 +816,21 @@ their own nodes, listed under `surfaces`. The car, the astronaut, the duck, the 
   bubble's strokes hang free on purpose.
 - **Not done:** headless `bpy` only (no Blender MCP); not tried in a game engine; the renders are from one side each.
 - The site goes to 1,810 models.
+
+## Tests run in parts on GitHub (2026-12-22)
+
+- `tests.yml` runs the unit tests as four jobs (`tools/run_tests.py --part I/N`), the site check as one, and the tests that need `bpy` as one (`bpy` 5.2.3 from PyPI, hashes in
+  `.github/blender-requirements.txt`). The job `tests` fails unless all it needs succeeded. A push to `main` is no longer cancelled by the next one.
+- Only `test_fbx_export` (3 tests) needs `bpy`. The other skips in a run are tests that do not apply to a model (walks or hovers) and one for Windows only.
+- The split uses the seconds listed in `run_tests.py` (measured on GitHub); each run prints them, so update the table when the parts drift apart.
+
+## Reptilian redrawn (2026-12-22)
+
+`GP_Reptilian_01` has a new body (`art/scripts/reptilian_body.py`, brief `docs/assets/briefs/reptilian.md`), drawn from nothing; id, file name, height, skeleton and clip names are unchanged, the old builder is gone from `fresh_people.py`. It has six color boxes and five presets after real reptiles. **Looked at:** headless renders from four sides, the head large and poses of the walk, run, sit, crouch and carry clips; the four presets in the site's viewer. Every key of every clip was checked for hands, arms, head and legs inside other parts: nothing deeper than 4 mm (the tail's root is inside the hips on purpose). **Final review** found what a look at the rest pose and one key in four had missed, now held by `tests/test_reptilian.py`: the skin opened 7 mm on the lower back where the dark saddles cut one side of an edge (mended in `fresh_mesh.Skin`, which now splits both sides), a knee in a forearm and a claw in a thumb, the eye's slit running onto its rim and the first neck scale buried in a crouch. Other people's cut markings leave such points too (farmer, sheriff, waitress, Nordic); their files are unchanged and mend when rebuilt. **Not done:** the Blender MCP was not used (headless `bpy` only); not tried in a game engine; the tail has no joints and there is no jaw joint.
+
+## Blender scripts on GitHub (2026-12-22)
+
+- `blender-job.yml` (started by hand) runs one committed script with `bpy` 5.2.3; `tools/gh_blender.py` starts it and fetches the files.
+- Rebuilt there: GT_Bucket_01, GP_Farmer_01 (15 clips), both sheds. Vertices 0 mm from the committed files, clips equal; bytes differ (glTF exporter 5.2.41 against
+  5.2.40; accessor order in the farmer; the committed sheds hold an older palette picture).
+- Pictures work: Workbench needs `libegl1` and Mesa (`--graphics`), Cycles runs on the processor.

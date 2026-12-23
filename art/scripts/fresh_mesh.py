@@ -13,6 +13,23 @@ from mathutils.bvhtree import BVHTree
 import common
 
 
+def _split_edge(ring, ends, new):
+    """The face in triangles with `new` on its edge between `ends`, or None when it has no such edge or has the point already. The triangles are the
+    flat fan from its first corner (as a cut takes them), so that no other diagonal moves."""
+    if new in ring or not any({a, b} == ends for a, b in zip(ring, ring[1:] + ring[:1])):
+        return None
+    out = []
+    for k in range(1, len(ring) - 1):
+        corners = [ring[0], ring[k], ring[k + 1]]
+        at = next((j for j in range(3) if {corners[j], corners[(j + 1) % 3]} == ends), None)
+        if at is None:
+            out.append(corners)
+        else:
+            a, b, c = (corners[(at + j) % 3] for j in range(3))
+            out += [[a, new, c], [new, b, c]]
+    return out
+
+
 class Skin:
     """Vertices with their weights, faces with their colours."""
 
@@ -177,6 +194,22 @@ class Skin:
                     faces.append(ring)
                     colours.append(paint)
                     numbers.append(numbers[at])
+        self._mend(faces, colours, numbers, made)
+
+    def _mend(self, faces, colours, numbers, made):
+        """Split the faces beside a cut at the points the cut put on their edges, so that both sides share them: a point on one side only is shut at
+        rest and opens as the skin bends. made: {(end, end, height): point}, in the order the points were made."""
+        used = {i for ring in faces for i in ring}
+        for (a, b, _z), new in made.items():
+            if new not in used:
+                continue
+            for at in range(len(faces)):
+                pieces = _split_edge(faces[at], {a, b}, new)
+                if pieces:
+                    faces[at] = pieces[0]
+                    faces += pieces[1:]
+                    colours += [colours[at]] * (len(pieces) - 1)
+                    numbers += [numbers[at]] * (len(pieces) - 1)
 
     def _cut_face(self, ring, inlay, colour, shade):
         """[(corners, swatch)] that one face is cut into by the inlay (outline, axes, made); empty when the inlay misses it."""
