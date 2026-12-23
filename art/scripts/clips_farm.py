@@ -44,6 +44,21 @@ COW_RUN = {
 }
 
 
+# a horse stands taller on longer legs: its neck reaches down, with one front foot well ahead, and it chews faster than the cow
+HORSE_GRAZE = {"pitch": 2.0, "drop": 0.0, "chest": 9.0, "ahead": {"LF": 0.30, "RF": -0.15}, "split": 0.70, "long": 1.18, "gaze": -72.0, "muzzle": 0.02,
+               "chews": 10, "chew_nod": 6.0, "grind": 3.0, "aside": -5.0, "ear_back": 8.0}
+# clip_gallop's defaults are a horse's gallop; here the stance is short and the legs' tops move little, for 9.5 m/s; 28 keys a stride
+HORSE_RUN = {
+    "rate": 60 / 28,
+    "duty": {"LH": 0.21, "RH": 0.21, "LF": 0.21, "RF": 0.21},
+    "reach": {"Front": 0.72, "Hind": 0.72},
+    "slide": {"Front": 0.12, "Hind": 0.02},
+    "stiff": {"Front": 0.4, "Hind": 0.0},
+    "shift_limit": 0.09,
+    "sink": {"Front": 0.0, "Hind": 0.035},
+}
+
+
 def _farm(graze_p, run_p):
     """The two clips of one species: {clip: (pose, seconds, keys a second, loop)}."""
     return {
@@ -54,6 +69,7 @@ def _farm(graze_p, run_p):
 
 CLIPS = {
     "cow": _farm(COW_GRAZE, COW_RUN),
+    "horse": _farm(HORSE_GRAZE, HORSE_RUN),
 }
 
 

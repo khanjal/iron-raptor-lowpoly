@@ -11,6 +11,7 @@ from pathlib import Path
 MODELS = Path(__file__).resolve().parents[1] / "site" / "models"
 ROTATION = 0.001                                                     # 1 - |dot| of the two quaternions (about 5 degrees); the original glitches were 0.007 to 0.4
 TRANSLATION = 0.001                                                  # metres
+ONE_SHOTS = ("LieDown",)                                             # not loops: the dogs' LieDown ends on the first pose of Sleep (tests/test_dog_rest.py)
 
 
 def read(path):
@@ -40,7 +41,7 @@ class ClipLoops(unittest.TestCase):
         bad, checked = [], 0
         for glb in sorted(MODELS.glob("*.glb")):
             doc, binary = read(glb)
-            for anim in doc.get("animations", []):
+            for anim in (a for a in doc.get("animations", []) if a["name"] not in ONE_SHOTS):
                 for ch in anim["channels"]:
                     if ch["target"]["path"] not in ("rotation", "translation"):
                         continue

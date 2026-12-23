@@ -790,8 +790,16 @@
    "parts": {},
    "clips": [
     "Idle",
-    "Walk"
+    "Walk",
+    "Graze",
+    "Run"
    ],
+   "gaits": {
+    "Run": {
+     "speed": 9.51,
+     "seconds": 0.4667
+    }
+   },
    "variants": [],
    "paintable": [
     {
@@ -3973,7 +3981,10 @@
     "Idle",
     "Walk",
     "Trot",
-    "Run"
+    "Run",
+    "Sit",
+    "LieDown",
+    "Sleep"
    ],
    "variants": [],
    "paintable": [
@@ -4071,7 +4082,10 @@
     "Idle",
     "Walk",
     "Trot",
-    "Run"
+    "Run",
+    "Sit",
+    "LieDown",
+    "Sleep"
    ],
    "variants": [],
    "paintable": [
@@ -4166,7 +4180,10 @@
     "Idle",
     "Walk",
     "Trot",
-    "Run"
+    "Run",
+    "Sit",
+    "LieDown",
+    "Sleep"
    ],
    "variants": [
     "GN_DogCollie_faceted_01",
@@ -4282,7 +4299,10 @@
     "Idle",
     "Walk",
     "Trot",
-    "Run"
+    "Run",
+    "Sit",
+    "LieDown",
+    "Sleep"
    ],
    "variants": [
     "GN_DogCollie_faceted_01",
@@ -4386,7 +4406,10 @@
     "Idle",
     "Walk",
     "Trot",
-    "Run"
+    "Run",
+    "Sit",
+    "LieDown",
+    "Sleep"
    ],
    "variants": [
     "GN_DogCollieMerle_faceted_01",
@@ -4581,7 +4604,10 @@
     "Idle",
     "Walk",
     "Trot",
-    "Run"
+    "Run",
+    "Sit",
+    "LieDown",
+    "Sleep"
    ],
    "variants": [],
    "paintable": [
@@ -4669,7 +4695,10 @@
     "Idle",
     "Walk",
     "Trot",
-    "Run"
+    "Run",
+    "Sit",
+    "LieDown",
+    "Sleep"
    ],
    "variants": [],
    "paintable": [
@@ -4763,7 +4792,10 @@
     "Idle",
     "Walk",
     "Trot",
-    "Run"
+    "Run",
+    "Sit",
+    "LieDown",
+    "Sleep"
    ],
    "variants": [],
    "paintable": [
@@ -4870,7 +4902,10 @@
     "Idle",
     "Walk",
     "Trot",
-    "Run"
+    "Run",
+    "Sit",
+    "LieDown",
+    "Sleep"
    ],
    "variants": [],
    "paintable": [
@@ -4959,7 +4994,10 @@
     "Idle",
     "Walk",
     "Trot",
-    "Run"
+    "Run",
+    "Sit",
+    "LieDown",
+    "Sleep"
    ],
    "variants": [],
    "paintable": [

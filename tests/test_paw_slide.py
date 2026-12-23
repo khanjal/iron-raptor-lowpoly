@@ -23,7 +23,7 @@ GAITS = {
     "Run": ({"HindFoot_L": 0.0, "HindFoot_R": 0.08, "FrontFoot_L": 0.40, "FrontFoot_R": 0.48}, {"Front": 0.20, "Hind": 0.22}),
 }
 # another gallop (clip_gallop.py) with other footfalls; tests/test_wild_clips.py and test_farm_clips.py measure them
-OTHER_GALLOPS = {"Bear": ("Run",), "Cow": ("Run",)}
+OTHER_GALLOPS = {"Bear": ("Run",), "Cow": ("Run",), "Horse": ("Run",)}
 LARGE = ("DogCollie", "DogCollieMerle", "DogCollieBrindle", "DogHusky", "DogRetriever", "DogShepherd", "DogStray", "Sheep", "Cow", "Horse", "Pig", "Goat", "DeerBuck", "DeerDoe", "DeerFawn", "Bear")
 SMALL = ("DogBeagle", "DogBulldog", "DogDachshund", "Fox", "Raccoon", "Opossum", "Skunk", "Hamster")
 CATS = ("CatCalico", "CatKitten", "CatSiamese", "CatTabby", "CatTuxedo")

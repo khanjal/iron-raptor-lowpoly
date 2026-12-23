@@ -19,9 +19,10 @@ from tests.test_planted_feet import depth, legs_of  # noqa: E402
 from tests.test_wild_clips import DOWN, FEET, RATE, SINK, STRAY, foot_states, part, placed, stays  # noqa: E402
 
 COW, HEN = "GN_Cow_faceted_01", "GN_ChickenHen_faceted_01"
-CLIPS = {COW: ("Idle", "Walk", "Graze", "Run"), HEN: ("Idle", "Walk", "Peck")}
-TRIANGLES = {COW: 2108, HEN: 930}
-BONES = {COW: 24, HEN: 18}
+HORSE = "GN_Horse_faceted_01"
+CLIPS = {COW: ("Idle", "Walk", "Graze", "Run"), HEN: ("Idle", "Walk", "Peck"), HORSE: ("Idle", "Walk", "Graze", "Run")}
+TRIANGLES = {COW: 2108, HEN: 930, HORSE: 1772}
+BONES = {COW: 24, HEN: 18, HORSE: 24}
 TOES = ("Foot_L", "Foot_R")
 HEN_STRAY = 0.005                      # metres a planted toe of the hen may creep
 HEN_DOWN = 0.004                       # metres: a toe of the hen this near the floor bears on it
@@ -166,6 +167,34 @@ class FarmClips(unittest.TestCase):
         for foot in FEET:
             self.assertGreaterEqual(max(min(p[1] for p in s[foot]) for s in states), 0.05, f"{foot} drags in its swing")
         self.check_gait(COW, "Run", states, STRAY)
+
+    def test_the_horse_gallops_without_sliding_or_sinking(self):
+        states = foot_states(self.models[HORSE], "Run")
+        self.assertGreaterEqual(min(p[1] for s in states for own in s.values() for p in own), -SINK, "a foot goes through the floor")
+        for foot in FEET:
+            self.assertGreaterEqual(max(min(p[1] for p in s[foot]) for s in states), 0.1, f"{foot} drags in its swing")
+        self.check_gait(HORSE, "Run", states, STRAY)
+        self.assertGreaterEqual(ASSETS[HORSE]["gaits"]["Run"]["speed"], 9.0)
+
+    def test_the_horse_grazes_with_planted_feet_and_its_muzzle_in_the_grass(self):
+        model = self.models[HORSE]
+        states = foot_states(model, "Graze")
+        for foot in states[0]:
+            self.assertEqual([len(run) for run in stays(states, foot)], [len(states) - 1], f"{foot} leaves the floor")
+        head = part(model, ("Head",))
+        skin = Skinning(model.points, model.held, head)
+        lows = [min(placed(model, skin, "Graze", key)[i][1] for i in head) for key in range(0, model.model.keys("Graze") - 1, 3)]
+        self.assertLessEqual(min(lows), 0.03)
+        self.assertGreaterEqual(min(lows), -0.002)
+        self.assertGreaterEqual(lowest_of_all(model, "Graze", step=3), -SINK)
+
+    def test_the_horses_legs_swing_from_their_joints_and_stay_under_the_back(self):
+        model = self.models[HORSE]
+        for joint, bone in TOPS.items():
+            with self.subTest(joint):
+                self.assertLessEqual(travel(model.model, "Run", bone) / model.at(bone)[1], FAST[joint])
+        rest, most = over_the_back(model, "Run")
+        self.assertLessEqual(most, max(0.0, rest) + OVER)
 
     def test_the_hen_walks_without_sliding_or_sinking(self):
         self.assertGreaterEqual(lowest_of_all(self.models[HEN], "Walk"), -SINK)
