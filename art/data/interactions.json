@@ -1,6 +1,906 @@
 {
- "about": "What can be done with each prop (interactive.py, emitters.py). Coordinates are Blender space (X right, Y back, Z up, front is -Y), metres. parts: hinge turns about `axis` through `pivot`, `limit` degrees to open (sign = direction); slide moves along `axis`, `limit` metres to open; spin (a wheel) turns freely about `axis` through `pivot`, `limit` is 360; `rest` is the exported pose (0 = shut); `under` names the parts lying over this one, which must be open before it can swing. slots: where loose items go; one with a `part` rides on that moving part. emitters: lights, sounds and switches (Light_/Sound_/Switch_ empties) with what they do; traits: power, possess, jam, blackout, noisy (what the alien abilities can do with it). See emitters.py for the fields.",
+ "about": "What can be done with each prop (interactive.py, emitters.py). Coordinates are Blender space (X right, Y back, Z up, front is -Y), metres. parts: hinge turns about `axis` through `pivot`, `limit` degrees to open (sign = direction); slide moves along `axis`, `limit` metres to open; spin (a wheel) turns freely about `axis` through `pivot`, `limit` is 360; `rest` is the exported pose (0 = shut); `under` names the parts lying over this one, which must be open before it can swing. slots: where loose items go; one with a `part` rides on that moving part. emitters: lights, sounds and switches (Light_/Sound_/Switch_ empties) with what they do; traits: power, possess, jam, blackout, noisy (what the alien abilities can do with it). surfaces: meshes of their own that do not move, for the game to light or draw on (lamps, screens). See emitters.py for the fields.",
  "props": {
+  "AD_EnergyConsole_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Rods": {
+     "kind": "light",
+     "position": [
+      -0.005,
+      -0.066,
+      0.69
+     ],
+     "colour": "cool",
+     "range": 0.781,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    },
+    "Sound_Chime": {
+     "kind": "sound",
+     "position": [
+      0.0,
+      0.0,
+      0.7
+     ],
+     "event": "harp_chime",
+     "loop": false,
+     "loudness": 0.4,
+     "when": "trigger"
+    }
+   }
+  },
+  "AD_EnergyGate_01": {
+   "parts": {
+    "Field": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      1.2
+     ],
+     "limit": -2.86,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Field": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.025,
+      1.4
+     ],
+     "colour": "cool",
+     "range": 1.982,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    },
+    "Sound_Hum": {
+     "kind": "sound",
+     "position": [
+      0.0,
+      0.0,
+      1.2
+     ],
+     "event": "gate_hum",
+     "loop": true,
+     "loudness": 0.3,
+     "when": "on"
+    }
+   }
+  },
+  "AD_EnergyLamp_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Crystal": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.125,
+      0.86
+     ],
+     "colour": "cool",
+     "range": 0.841,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "AD_EnergyShard_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Shard": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.05,
+      0.23
+     ],
+     "colour": "cool",
+     "range": 0.192,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "AD_EnergyVessel_01": {
+   "parts": {
+    "Cap": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.066,
+      0.566
+     ],
+     "limit": -100,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Flame": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.16,
+      0.25
+     ],
+     "colour": "cool",
+     "range": 0.511,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "AD_GreyCase_01": {
+   "parts": {
+    "Lid": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.147,
+      0.165
+     ],
+     "limit": -105,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "AD_GreyConsole_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Pad": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.107,
+      0.912
+     ],
+     "colour": "green",
+     "range": 0.581,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "AD_GreyPod_01": {
+   "parts": {
+    "Front": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.3048,
+      1.853
+     ],
+     "limit": -55,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Bed": {
+     "kind": "light",
+     "position": [
+      -0.0,
+      -0.2198,
+      1.3609
+     ],
+     "colour": "green",
+     "range": 1.125,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    },
+    "Sound_Hum": {
+     "kind": "sound",
+     "position": [
+      0.0,
+      0.0,
+      0.5
+     ],
+     "event": "pod_hum",
+     "loop": true,
+     "loudness": 0.2,
+     "when": "on"
+    }
+   }
+  },
+  "AD_GreyProbe_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Bead": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.18,
+      0.103
+     ],
+     "colour": "green",
+     "range": 0.175,
+     "intensity": 0.2,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "AD_GreyTable_01": {
+   "parts": {
+    "Arm": {
+     "kind": "hinge",
+     "axis": "y",
+     "pivot": [
+      0.385,
+      0.1,
+      0.66
+     ],
+     "limit": 50,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Lamp": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.1,
+      1.425
+     ],
+     "colour": "green",
+     "range": 1.14,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "AD_InsectoidBeacon_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Comb": {
+     "kind": "light",
+     "position": [
+      -0.014,
+      -0.122,
+      1.299
+     ],
+     "colour": "warm",
+     "range": 1.034,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "AD_InsectoidConsole_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Cells": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.141,
+      0.901
+     ],
+     "colour": "warm",
+     "range": 0.725,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "AD_InsectoidCradle_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Resin": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.115,
+      0.36
+     ],
+     "colour": "warm",
+     "range": 0.659,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "AD_InsectoidResinJar_01": {
+   "parts": {
+    "Cap": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.052,
+      0.282
+     ],
+     "limit": -105,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Resin": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.1
+     ],
+     "colour": "warm",
+     "range": 0.203,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "AD_NordicBed_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Drop": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.17
+     ],
+     "colour": "cool",
+     "range": 1.26,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    },
+    "Sound_Hum": {
+     "kind": "sound",
+     "position": [
+      0.0,
+      0.0,
+      1.2
+     ],
+     "event": "heal_hum",
+     "loop": true,
+     "loudness": 0.2,
+     "when": "on"
+    }
+   }
+  },
+  "AD_NordicConsole_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Strings": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.075,
+      1.104
+     ],
+     "colour": "cool",
+     "range": 0.901,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    },
+    "Sound_Chime": {
+     "kind": "sound",
+     "position": [
+      0.0,
+      0.1,
+      1.1
+     ],
+     "event": "harp_chime",
+     "loop": false,
+     "loudness": 0.3,
+     "when": "trigger"
+    }
+   }
+  },
+  "AD_NordicGate_01": {
+   "parts": {
+    "Field": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      1.3
+     ],
+     "limit": -2.8,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Drop": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.12,
+      2.9
+     ],
+     "colour": "cool",
+     "range": 2.029,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    },
+    "Sound_Hum": {
+     "kind": "sound",
+     "position": [
+      0.0,
+      0.0,
+      1.2
+     ],
+     "event": "gate_hum",
+     "loop": true,
+     "loudness": 0.3,
+     "when": "on"
+    }
+   }
+  },
+  "AD_NordicLamp_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Drop": {
+     "kind": "light",
+     "position": [
+      0.061,
+      0.057,
+      1.36
+     ],
+     "colour": "cool",
+     "range": 0.96,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "AD_NordicMedallion_01": {
+   "parts": {
+    "Lid": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.059,
+      0.042
+     ],
+     "limit": -100.0,
+     "rest": -100.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Disc": {
+     "kind": "light",
+     "position": [
+      -0.012,
+      -0.008,
+      0.045
+     ],
+     "colour": "cool",
+     "range": 0.108,
+     "intensity": 0.2,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "AD_ReptilianBlaster_01": {
+   "parts": {
+    "Trigger": {
+     "kind": "slide",
+     "axis": "y",
+     "pivot": [
+      0.0,
+      0.0,
+      0.12
+     ],
+     "limit": 0.012,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Muzzle": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.28,
+      0.185
+     ],
+     "colour": "warm",
+     "range": 0.304,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "AD_ReptilianBrazier_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Fire": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.07,
+      1.3
+     ],
+     "colour": "flame",
+     "range": 0.96,
+     "intensity": 0.25,
+     "flicker": true,
+     "when": "on",
+     "shape": "point"
+    },
+    "Sound_Crackle": {
+     "kind": "sound",
+     "position": [
+      0.0,
+      0.0,
+      1.2
+     ],
+     "event": "fire_crackle",
+     "loop": true,
+     "loudness": 0.35,
+     "when": "on"
+    }
+   }
+  },
+  "AD_ReptilianConsole_01": {
+   "parts": {
+    "LeverLeft": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      -0.55,
+      0.0,
+      1.032
+     ],
+     "limit": 40,
+     "rest": 0
+    },
+    "LeverRight": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.55,
+      0.0,
+      1.032
+     ],
+     "limit": 40,
+     "rest": 14
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Map": {
+     "kind": "light",
+     "position": [
+      -0.008,
+      -0.156,
+      0.945
+     ],
+     "colour": "red",
+     "range": 0.973,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "AD_ReptilianGate_01": {
+   "parts": {
+    "Field": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      1.2
+     ],
+     "limit": -2.4,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Field": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.025,
+      1.3
+     ],
+     "colour": "green",
+     "range": 1.803,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    },
+    "Sound_Hum": {
+     "kind": "sound",
+     "position": [
+      0.0,
+      0.0,
+      1.2
+     ],
+     "event": "gate_hum",
+     "loop": true,
+     "loudness": 0.3,
+     "when": "on"
+    }
+   }
+  },
+  "AD_ReptilianIncubator_01": {
+   "parts": {
+    "Hood": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.36,
+      0.5
+     ],
+     "limit": -85,
+     "rest": -30
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Stones": {
+     "kind": "light",
+     "position": [
+      -0.14,
+      0.18,
+      0.37
+     ],
+     "colour": "warm",
+     "range": 0.751,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "AD_ShadowCoffin_01": {
+   "parts": {
+    "Lid": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.415,
+      -0.15,
+      1.0
+     ],
+     "limit": -105,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Slit": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.22,
+      1.2
+     ],
+     "colour": "cool",
+     "range": 1.394,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "AD_ShadowConsole_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Slits": {
+     "kind": "light",
+     "position": [
+      0.013,
+      -0.082,
+      0.959
+     ],
+     "colour": "cool",
+     "range": 0.9,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "AD_ShadowGate_01": {
+   "parts": {
+    "Field": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      1.2
+     ],
+     "limit": -2.56,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Field": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.035,
+      1.3
+     ],
+     "colour": "cool",
+     "range": 1.987,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    },
+    "Sound_Hum": {
+     "kind": "sound",
+     "position": [
+      0.0,
+      0.0,
+      1.2
+     ],
+     "event": "gate_hum",
+     "loop": true,
+     "loudness": 0.3,
+     "when": "on"
+    }
+   }
+  },
+  "AD_ShadowLantern_01": {
+   "parts": {
+    "Bail": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.0,
+      0.42
+     ],
+     "limit": 65,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Slit": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.07,
+      0.27
+     ],
+     "colour": "cool",
+     "range": 0.358,
+     "intensity": 0.25,
+     "flicker": true,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "CP_Canoe_01": {
+   "parts": {},
+   "slots": {
+    "Seat1": {
+     "position": [
+      -1.65,
+      0.0,
+      0.2951
+     ],
+     "size": [
+      0.35,
+      0.4,
+      0.9
+     ],
+     "facing": 90
+    },
+    "Seat2": {
+     "position": [
+      1.15,
+      0.0,
+      0.2628
+     ],
+     "size": [
+      0.35,
+      0.55,
+      0.9
+     ],
+     "facing": 90
+    },
+    "Paddle1": {
+     "position": [
+      -0.25,
+      -0.11,
+      0.0414
+     ],
+     "size": [
+      1.47,
+      0.19,
+      0.04
+     ],
+     "facing": 0
+    },
+    "Paddle2": {
+     "position": [
+      -0.25,
+      0.11,
+      0.0414
+     ],
+     "size": [
+      1.47,
+      0.19,
+      0.04
+     ],
+     "facing": 0
+    }
+   }
+  },
   "CP_Carabiner_01": {
    "parts": {
     "Gate": {
@@ -1364,6 +2264,38 @@
     }
    }
   },
+  "FM_CowBell_01": {
+   "parts": {
+    "Clapper": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.0,
+      0.159
+     ],
+     "limit": 10.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "FM_CowBell_02": {
+   "parts": {
+    "Clapper": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.0,
+      0.082
+     ],
+     "limit": 22.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
   "FM_DogHouse_01": {
    "parts": {},
    "slots": {
@@ -1633,6 +2565,385 @@
       2.9
      ],
      "part": null
+    }
+   }
+  },
+  "GB_Bathhouse_01": {
+   "parts": {
+    "DoorWomen1": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      4.79,
+      -0.915,
+      0.05
+     ],
+     "limit": 90.0,
+     "rest": 0.0
+    },
+    "DoorMen1": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -4.79,
+      -0.915,
+      0.05
+     ],
+     "limit": -90.0,
+     "rest": 0.0
+    },
+    "DoorWomen2": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      4.79,
+      0.645,
+      0.05
+     ],
+     "limit": 90.0,
+     "rest": 0.0
+    },
+    "DoorMen2": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -4.79,
+      0.645,
+      0.05
+     ],
+     "limit": -90.0,
+     "rest": 0.0
+    },
+    "DoorWomen3": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      4.79,
+      2.205,
+      0.05
+     ],
+     "limit": 90.0,
+     "rest": 0.0
+    },
+    "DoorMen3": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -4.79,
+      2.205,
+      0.05
+     ],
+     "limit": -90.0,
+     "rest": 0.0
+    },
+    "DoorUtility": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.645,
+      3.817,
+      0.05
+     ],
+     "limit": 90.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "ToiletWomen1": {
+     "position": [
+      6.24,
+      -0.29,
+      0.05
+     ],
+     "size": [
+      0.58,
+      0.42,
+      0.66
+     ],
+     "facing": 270
+    },
+    "ToiletWomen2": {
+     "position": [
+      6.24,
+      1.27,
+      0.05
+     ],
+     "size": [
+      0.58,
+      0.42,
+      0.66
+     ],
+     "facing": 270
+    },
+    "ToiletWomen3": {
+     "position": [
+      6.24,
+      2.86,
+      0.05
+     ],
+     "size": [
+      0.58,
+      0.42,
+      0.66
+     ],
+     "facing": 270
+    },
+    "BasinWomen1": {
+     "position": [
+      1.064,
+      -1.45,
+      0.05
+     ],
+     "size": [
+      0.43,
+      0.55,
+      1.05
+     ],
+     "facing": 90
+    },
+    "MirrorWomen1": {
+     "position": [
+      0.868,
+      -1.45,
+      1.55
+     ],
+     "size": [
+      0.036,
+      0.5,
+      0.7
+     ],
+     "facing": 90
+    },
+    "BasinWomen2": {
+     "position": [
+      1.064,
+      -0.8,
+      0.05
+     ],
+     "size": [
+      0.43,
+      0.55,
+      1.05
+     ],
+     "facing": 90
+    },
+    "MirrorWomen2": {
+     "position": [
+      0.868,
+      -0.8,
+      1.55
+     ],
+     "size": [
+      0.036,
+      0.5,
+      0.7
+     ],
+     "facing": 90
+    },
+    "BasinWomen3": {
+     "position": [
+      1.064,
+      -0.15,
+      0.05
+     ],
+     "size": [
+      0.43,
+      0.55,
+      1.05
+     ],
+     "facing": 90
+    },
+    "MirrorWomen3": {
+     "position": [
+      0.868,
+      -0.15,
+      1.55
+     ],
+     "size": [
+      0.036,
+      0.5,
+      0.7
+     ],
+     "facing": 90
+    },
+    "BenchWomen": {
+     "position": [
+      1.95,
+      -3.43,
+      0.05
+     ],
+     "size": [
+      1.5,
+      0.43,
+      0.48
+     ],
+     "facing": 180
+    },
+    "Room_Women": {
+     "position": [
+      3.7,
+      0.0,
+      0.05
+     ],
+     "size": [
+      5.7,
+      7.3,
+      2.73
+     ]
+    },
+    "ToiletMen1": {
+     "position": [
+      -6.24,
+      -0.29,
+      0.05
+     ],
+     "size": [
+      0.58,
+      0.42,
+      0.66
+     ],
+     "facing": 90
+    },
+    "ToiletMen2": {
+     "position": [
+      -6.24,
+      1.27,
+      0.05
+     ],
+     "size": [
+      0.58,
+      0.42,
+      0.66
+     ],
+     "facing": 90
+    },
+    "ToiletMen3": {
+     "position": [
+      -6.24,
+      2.86,
+      0.05
+     ],
+     "size": [
+      0.58,
+      0.42,
+      0.66
+     ],
+     "facing": 90
+    },
+    "BasinMen1": {
+     "position": [
+      -1.064,
+      -1.45,
+      0.05
+     ],
+     "size": [
+      0.43,
+      0.55,
+      1.05
+     ],
+     "facing": 270
+    },
+    "MirrorMen1": {
+     "position": [
+      -0.868,
+      -1.45,
+      1.55
+     ],
+     "size": [
+      0.036,
+      0.5,
+      0.7
+     ],
+     "facing": 270
+    },
+    "BasinMen2": {
+     "position": [
+      -1.064,
+      -0.8,
+      0.05
+     ],
+     "size": [
+      0.43,
+      0.55,
+      1.05
+     ],
+     "facing": 270
+    },
+    "MirrorMen2": {
+     "position": [
+      -0.868,
+      -0.8,
+      1.55
+     ],
+     "size": [
+      0.036,
+      0.5,
+      0.7
+     ],
+     "facing": 270
+    },
+    "BasinMen3": {
+     "position": [
+      -1.064,
+      -0.15,
+      0.05
+     ],
+     "size": [
+      0.43,
+      0.55,
+      1.05
+     ],
+     "facing": 270
+    },
+    "MirrorMen3": {
+     "position": [
+      -0.868,
+      -0.15,
+      1.55
+     ],
+     "size": [
+      0.036,
+      0.5,
+      0.7
+     ],
+     "facing": 270
+    },
+    "BenchMen": {
+     "position": [
+      -1.95,
+      -3.43,
+      0.05
+     ],
+     "size": [
+      1.5,
+      0.43,
+      0.48
+     ],
+     "facing": 180
+    },
+    "Room_Men": {
+     "position": [
+      -3.7,
+      0.0,
+      0.05
+     ],
+     "size": [
+      5.7,
+      7.3,
+      2.73
+     ]
+    },
+    "Room_Utility": {
+     "position": [
+      0.0,
+      0.0,
+      0.05
+     ],
+     "size": [
+      1.5,
+      7.3,
+      2.73
+     ]
     }
    }
   },
@@ -7983,6 +9294,1771 @@
       2.0
      ],
      "part": null
+    }
+   }
+  },
+  "GB_House_Bungalow_01": {
+   "parts": {
+    "MainDoor": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -1.7605,
+      -6.038,
+      0.54
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "BackDoor": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.5395,
+      6.038,
+      0.54
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorBedroom1": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.472,
+      -2.462,
+      0.54
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorBath": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      1.672,
+      -0.482,
+      0.54
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorBedroom2": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      1.488,
+      0.222,
+      0.54
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorKitchen": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.112,
+      2.122,
+      0.54
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Room_Living": {
+     "position": [
+      -1.85,
+      -3.8,
+      0.54
+     ],
+     "size": [
+      4.38,
+      4.38,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Dining": {
+     "position": [
+      -1.85,
+      0.25,
+      0.54
+     ],
+     "size": [
+      4.38,
+      3.48,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Kitchen": {
+     "position": [
+      -1.85,
+      4.05,
+      0.54
+     ],
+     "size": [
+      4.38,
+      3.88,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bedroom1": {
+     "position": [
+      2.25,
+      -4.0,
+      0.54
+     ],
+     "size": [
+      3.58,
+      3.98,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Hall": {
+     "position": [
+      1.0,
+      -0.9,
+      0.54
+     ],
+     "size": [
+      1.08,
+      1.98,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bath": {
+     "position": [
+      2.85,
+      -0.9,
+      0.54
+     ],
+     "size": [
+      2.38,
+      1.98,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bedroom2": {
+     "position": [
+      2.25,
+      3.1,
+      0.54
+     ],
+     "size": [
+      3.58,
+      5.78,
+      2.6
+     ],
+     "part": null
+    }
+   }
+  },
+  "GB_House_Cape_01": {
+   "parts": {
+    "MainDoor": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.4605,
+      -3.888,
+      0.36
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "BackDoor": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      1.8395,
+      3.888,
+      0.36
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorLiving": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -1.122,
+      -2.788,
+      0.36
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorBath": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.978,
+      3.068,
+      0.36
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorDining": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      1.122,
+      -2.788,
+      0.36
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorKitchen": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      1.712,
+      0.472,
+      0.36
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorBedroom1": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -1.122,
+      -1.402,
+      3.24
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorBedroom2": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      2.322,
+      -1.402,
+      3.24
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorBath2": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      2.068,
+      1.428,
+      3.24
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Room_Living": {
+     "position": [
+      -3.175,
+      0.0,
+      0.36
+     ],
+     "size": [
+      4.13,
+      7.68,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Entry": {
+     "position": [
+      0.0,
+      -1.95,
+      0.36
+     ],
+     "size": [
+      1.98,
+      1.2,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bath": {
+     "position": [
+      0.0,
+      2.7,
+      0.36
+     ],
+     "size": [
+      1.98,
+      2.28,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Dining": {
+     "position": [
+      3.175,
+      -1.75,
+      0.36
+     ],
+     "size": [
+      4.13,
+      4.18,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Kitchen": {
+     "position": [
+      3.175,
+      2.15,
+      0.36
+     ],
+     "size": [
+      4.13,
+      3.38,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bedroom1": {
+     "position": [
+      -3.175,
+      0.0,
+      3.24
+     ],
+     "size": [
+      4.13,
+      5.9111,
+      2.4
+     ],
+     "part": null
+    },
+    "Room_Landing": {
+     "position": [
+      0.0,
+      -1.95,
+      3.24
+     ],
+     "size": [
+      1.98,
+      1.2,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bath2": {
+     "position": [
+      0.6,
+      2.2578,
+      3.24
+     ],
+     "size": [
+      3.18,
+      1.3956,
+      2.4
+     ],
+     "part": null
+    },
+    "Room_Bedroom2": {
+     "position": [
+      3.775,
+      0.0,
+      3.24
+     ],
+     "size": [
+      2.93,
+      5.9111,
+      2.4
+     ],
+     "part": null
+    }
+   }
+  },
+  "GB_House_Colonial_01": {
+   "parts": {
+    "MainDoor": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.4605,
+      -4.088,
+      0.36
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "BackDoor": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      2.4395,
+      4.088,
+      0.36
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorLiving": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -1.172,
+      -3.538,
+      0.36
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorDining": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      1.172,
+      -3.538,
+      0.36
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorBath": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      1.028,
+      2.468,
+      0.36
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorStudy": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -4.188,
+      0.872,
+      0.36
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorKitchen": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      1.812,
+      0.272,
+      0.36
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorBedroom1": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -1.172,
+      -3.538,
+      3.24
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorBedroom2": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -1.172,
+      1.888,
+      3.24
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorBath2": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.468,
+      2.072,
+      3.24
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorBath3": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      2.292,
+      -3.718,
+      3.24
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorBedroom3": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      2.292,
+      -1.688,
+      3.24
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorBedroom4": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      2.292,
+      0.912,
+      3.24
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Room_Living": {
+     "position": [
+      -3.35,
+      -1.65,
+      0.36
+     ],
+     "size": [
+      4.38,
+      4.78,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Study": {
+     "position": [
+      -3.35,
+      2.45,
+      0.36
+     ],
+     "size": [
+      4.38,
+      3.18,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Entry": {
+     "position": [
+      -0.0,
+      -2.8,
+      0.36
+     ],
+     "size": [
+      2.08,
+      1.2,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bath": {
+     "position": [
+      -0.0,
+      2.45,
+      0.36
+     ],
+     "size": [
+      2.08,
+      3.18,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Dining": {
+     "position": [
+      3.35,
+      -1.95,
+      0.36
+     ],
+     "size": [
+      4.38,
+      4.18,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Kitchen": {
+     "position": [
+      3.35,
+      2.15,
+      0.36
+     ],
+     "size": [
+      4.38,
+      3.78,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bedroom1": {
+     "position": [
+      -3.35,
+      -2.05,
+      3.24
+     ],
+     "size": [
+      4.38,
+      3.98,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bedroom2": {
+     "position": [
+      -3.35,
+      2.05,
+      3.24
+     ],
+     "size": [
+      4.38,
+      3.98,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Landing": {
+     "position": [
+      -0.0,
+      -2.8,
+      3.24
+     ],
+     "size": [
+      2.08,
+      1.2,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bath2": {
+     "position": [
+      0.56,
+      3.05,
+      3.24
+     ],
+     "size": [
+      3.2,
+      1.98,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bath3": {
+     "position": [
+      3.91,
+      -3.2,
+      3.24
+     ],
+     "size": [
+      3.26,
+      1.68,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bedroom3": {
+     "position": [
+      3.91,
+      -0.8,
+      3.24
+     ],
+     "size": [
+      3.26,
+      2.88,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bedroom4": {
+     "position": [
+      3.91,
+      2.4,
+      3.24
+     ],
+     "size": [
+      3.26,
+      3.28,
+      2.6
+     ],
+     "part": null
+    }
+   }
+  },
+  "GB_House_Foursquare_01": {
+   "parts": {
+    "MainDoor": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.8395,
+      -4.288,
+      0.54
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "BackDoor": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.7395,
+      4.288,
+      0.54
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorKitchen": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -1.088,
+      1.222,
+      0.54
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorDining": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.072,
+      2.112,
+      0.54
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorBedroom1": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -1.088,
+      -1.222,
+      3.42
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorBedroom2": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -1.088,
+      1.222,
+      3.42
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorBedroom3": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      1.088,
+      -0.972,
+      3.42
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorBedroom4": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      1.088,
+      0.972,
+      3.42
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorBath2": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      1.272,
+      -0.468,
+      3.42
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Room_Entry": {
+     "position": [
+      -2.15,
+      -2.725,
+      0.54
+     ],
+     "size": [
+      4.18,
+      3.03,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Hall": {
+     "position": [
+      -0.8,
+      0.0,
+      0.54
+     ],
+     "size": [
+      1.2,
+      2.18,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Living": {
+     "position": [
+      2.15,
+      -1.85,
+      0.54
+     ],
+     "size": [
+      4.18,
+      4.78,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Dining": {
+     "position": [
+      2.15,
+      2.45,
+      0.54
+     ],
+     "size": [
+      4.18,
+      3.58,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Kitchen": {
+     "position": [
+      -2.15,
+      2.725,
+      0.54
+     ],
+     "size": [
+      4.18,
+      3.03,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bedroom1": {
+     "position": [
+      -2.15,
+      -2.725,
+      3.42
+     ],
+     "size": [
+      4.18,
+      3.03,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Landing": {
+     "position": [
+      -0.8,
+      0.0,
+      3.42
+     ],
+     "size": [
+      1.2,
+      2.18,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bedroom2": {
+     "position": [
+      -2.15,
+      2.725,
+      3.42
+     ],
+     "size": [
+      4.18,
+      3.03,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bedroom3": {
+     "position": [
+      2.15,
+      -2.6,
+      3.42
+     ],
+     "size": [
+      4.18,
+      3.28,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bedroom4": {
+     "position": [
+      2.15,
+      2.6,
+      3.42
+     ],
+     "size": [
+      4.18,
+      3.28,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bath2": {
+     "position": [
+      2.75,
+      0.0,
+      3.42
+     ],
+     "size": [
+      2.98,
+      1.68,
+      2.6
+     ],
+     "part": null
+    }
+   }
+  },
+  "GB_House_Ranch_01": {
+   "parts": {
+    "MainDoor": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -1.6105,
+      -4.088,
+      0.18
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "GarageDoor": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      6.8,
+      -4.312,
+      2.284
+     ],
+     "limit": -88.0,
+     "rest": 0.0
+    },
+    "BackDoor": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.9395,
+      4.088,
+      0.18
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorBedroom1": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -5.512,
+      -0.572,
+      0.18
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorBedroom2": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -5.088,
+      -0.572,
+      0.18
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorBedroom3": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -6.112,
+      0.772,
+      0.18
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorBath": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -5.268,
+      0.772,
+      0.18
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorBath2": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -3.468,
+      0.772,
+      0.18
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorGarage": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      4.772,
+      1.712,
+      0.18
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Room_Bedroom1": {
+     "position": [
+      -7.05,
+      -2.3,
+      0.18
+     ],
+     "size": [
+      3.38,
+      3.48,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bedroom2": {
+     "position": [
+      -3.7,
+      -2.3,
+      0.18
+     ],
+     "size": [
+      3.08,
+      3.48,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Hall": {
+     "position": [
+      -5.45,
+      0.1,
+      0.18
+     ],
+     "size": [
+      6.58,
+      1.08,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bedroom3": {
+     "position": [
+      -7.25,
+      2.4,
+      0.18
+     ],
+     "size": [
+      2.98,
+      3.28,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bath": {
+     "position": [
+      -4.8,
+      2.4,
+      0.18
+     ],
+     "size": [
+      1.68,
+      3.28,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bath2": {
+     "position": [
+      -3.0,
+      2.4,
+      0.18
+     ],
+     "size": [
+      1.68,
+      3.28,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Living": {
+     "position": [
+      1.3,
+      -1.7,
+      0.18
+     ],
+     "size": [
+      6.68,
+      4.68,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Kitchen": {
+     "position": [
+      1.3,
+      2.4,
+      0.18
+     ],
+     "size": [
+      6.68,
+      3.28,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Garage": {
+     "position": [
+      6.75,
+      0.0,
+      0.18
+     ],
+     "size": [
+      3.98,
+      8.08,
+      2.6
+     ],
+     "part": null
+    }
+   }
+  },
+  "GB_House_RowHouse_01": {
+   "parts": {
+    "MainDoor": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -2.2605,
+      -5.788,
+      0.9
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "BackDoor": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -2.0605,
+      5.788,
+      0.9
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorParlor": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.628,
+      -5.188,
+      0.9
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorKitchen": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      1.788,
+      2.372,
+      0.9
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorBedroom2": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.812,
+      -2.772,
+      3.78
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorBath2": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.572,
+      -1.768,
+      3.78
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorBedroom2B": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.388,
+      1.622,
+      3.78
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorBedroom3": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.812,
+      -2.772,
+      6.66
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorBath3": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.572,
+      -1.768,
+      6.66
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorBedroom3B": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.388,
+      1.622,
+      6.66
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Room_Entry": {
+     "position": [
+      -1.8,
+      -1.95,
+      0.9
+     ],
+     "size": [
+      2.08,
+      1.2,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Parlor": {
+     "position": [
+      1.05,
+      -3.75,
+      0.9
+     ],
+     "size": [
+      3.38,
+      3.98,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Dining": {
+     "position": [
+      1.05,
+      0.3,
+      0.9
+     ],
+     "size": [
+      3.38,
+      3.88,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Kitchen": {
+     "position": [
+      0.0,
+      4.05,
+      0.9
+     ],
+     "size": [
+      5.48,
+      3.38,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bedroom2": {
+     "position": [
+      0.0,
+      -4.25,
+      3.78
+     ],
+     "size": [
+      5.48,
+      2.98,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Landing2": {
+     "position": [
+      -1.8,
+      -1.95,
+      3.78
+     ],
+     "size": [
+      2.08,
+      1.2,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bath2": {
+     "position": [
+      1.65,
+      -1.3,
+      3.78
+     ],
+     "size": [
+      2.18,
+      2.68,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bedroom2B": {
+     "position": [
+      0.0,
+      3.675,
+      3.78
+     ],
+     "size": [
+      5.48,
+      4.13,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bedroom3": {
+     "position": [
+      0.0,
+      -4.25,
+      6.66
+     ],
+     "size": [
+      5.48,
+      2.98,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Landing3": {
+     "position": [
+      -1.8,
+      -1.95,
+      6.66
+     ],
+     "size": [
+      2.08,
+      1.2,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bath3": {
+     "position": [
+      1.65,
+      -1.3,
+      6.66
+     ],
+     "size": [
+      2.18,
+      2.68,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bedroom3B": {
+     "position": [
+      0.0,
+      3.675,
+      6.66
+     ],
+     "size": [
+      5.48,
+      4.13,
+      2.6
+     ],
+     "part": null
+    }
+   }
+  },
+  "GB_LookoutTower_01": {
+   "parts": {
+    "CabDoor": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.64,
+      2.18,
+      9.0
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "FireFinder": {
+     "position": [
+      0.0,
+      0.0,
+      9.0
+     ],
+     "size": [
+      0.9,
+      0.9,
+      1.1
+     ]
+    }
+   }
+  },
+  "GB_Pavilion_01": {
+   "parts": {},
+   "slots": {
+    "PicnicTable1": {
+     "position": [
+      -3.47,
+      -1.37,
+      0.05
+     ],
+     "size": [
+      1.83,
+      1.52,
+      0.76
+     ],
+     "facing": 0
+    },
+    "PicnicTable2": {
+     "position": [
+      -3.47,
+      1.37,
+      0.05
+     ],
+     "size": [
+      1.83,
+      1.52,
+      0.76
+     ],
+     "facing": 0
+    },
+    "PicnicTable3": {
+     "position": [
+      0.0,
+      -1.37,
+      0.05
+     ],
+     "size": [
+      1.83,
+      1.52,
+      0.76
+     ],
+     "facing": 0
+    },
+    "PicnicTable4": {
+     "position": [
+      0.0,
+      1.37,
+      0.05
+     ],
+     "size": [
+      1.83,
+      1.52,
+      0.76
+     ],
+     "facing": 0
+    },
+    "PicnicTable5": {
+     "position": [
+      3.47,
+      -1.37,
+      0.05
+     ],
+     "size": [
+      1.83,
+      1.52,
+      0.76
+     ],
+     "facing": 0
+    },
+    "PicnicTable6": {
+     "position": [
+      3.47,
+      1.37,
+      0.05
+     ],
+     "size": [
+      1.83,
+      1.52,
+      0.76
+     ],
+     "facing": 0
+    }
+   },
+   "emitters": {
+    "Light_Fire1": {
+     "kind": "light",
+     "colour": "flame",
+     "range": 4,
+     "intensity": 0.1,
+     "flicker": true,
+     "shape": "point",
+     "position": [
+      5.8,
+      0.0,
+      0.6
+     ],
+     "when": "on",
+     "option": [
+      "Fire",
+      "Burning"
+     ]
+    },
+    "Sound_Crackle1": {
+     "kind": "sound",
+     "event": "fire_crackle",
+     "loop": true,
+     "loudness": 0.15,
+     "position": [
+      5.8,
+      0.0,
+      0.6
+     ],
+     "when": "on",
+     "option": [
+      "Fire",
+      "Burning"
+     ]
+    },
+    "Light_Fire2": {
+     "kind": "light",
+     "colour": "flame",
+     "range": 4,
+     "intensity": 0.1,
+     "flicker": true,
+     "shape": "point",
+     "position": [
+      6.5,
+      0.0,
+      0.6
+     ],
+     "when": "on",
+     "option": [
+      "Fire",
+      "Burning"
+     ]
+    },
+    "Sound_Crackle2": {
+     "kind": "sound",
+     "event": "fire_crackle",
+     "loop": true,
+     "loudness": 0.15,
+     "position": [
+      6.5,
+      0.0,
+      0.6
+     ],
+     "when": "on",
+     "option": [
+      "Fire",
+      "Burning"
+     ]
+    }
+   }
+  },
+  "GB_RangerCabin_01": {
+   "parts": {
+    "MainDoor": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.643,
+      -3.188,
+      0.36
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "BackDoor": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -3.643,
+      3.188,
+      0.36
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorBunk": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      1.072,
+      0.043,
+      0.36
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorBath": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      1.072,
+      0.757,
+      0.36
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Room_Office": {
+     "position": [
+      -1.7,
+      0.0,
+      0.36
+     ],
+     "size": [
+      5.28,
+      6.28,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bunk": {
+     "position": [
+      2.7,
+      -1.4,
+      0.36
+     ],
+     "size": [
+      3.28,
+      3.48,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bath": {
+     "position": [
+      2.7,
+      1.8,
+      0.36
+     ],
+     "size": [
+      3.28,
+      2.68,
+      2.6
+     ],
+     "part": null
+    },
+    "Fireplace": {
+     "position": [
+      -3.65,
+      0.0,
+      0.43
+     ],
+     "size": [
+      0.4,
+      1.4,
+      0.5
+     ],
+     "part": null
+    }
+   },
+   "emitters": {
+    "Light_Fire": {
+     "kind": "light",
+     "colour": "flame",
+     "range": 4,
+     "intensity": 0.1,
+     "flicker": true,
+     "shape": "point",
+     "position": [
+      -3.99,
+      0.06,
+      0.72
+     ],
+     "when": "on",
+     "option": [
+      "Fire",
+      "Burning"
+     ]
+    },
+    "Sound_Crackle": {
+     "kind": "sound",
+     "event": "fire_crackle",
+     "loop": true,
+     "loudness": 0.2,
+     "position": [
+      -3.99,
+      0.06,
+      0.72
+     ],
+     "when": "on",
+     "option": [
+      "Fire",
+      "Burning"
+     ]
     }
    }
   },
@@ -39935,6 +43011,45 @@
     "power"
    ]
   },
+  "GL_WorkLamp_01": {
+   "parts": {
+    "Light_C": {
+     "kind": "lamp",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      -0.06,
+      0.87
+     ],
+     "limit": 0.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Work_C": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.09,
+      0.87
+     ],
+     "colour": "warm",
+     "range": 6.0,
+     "intensity": 4.0,
+     "flicker": false,
+     "when": "on",
+     "shape": "spot",
+     "part": "Light_C",
+     "aim": [
+      0.0,
+      -1.0,
+      -0.35
+     ],
+     "angle": 0.9
+    }
+   }
+  },
   "GO_Copier_01": {
    "parts": {
     "Tray1": {
@@ -40617,7 +43732,23 @@
       0.0,
       0.265
      ],
-     "limit": 100.0,
+     "limit": -74.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GT_ColdFrame_01": {
+   "parts": {
+    "Lid": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.4,
+      0.465
+     ],
+     "limit": -70,
      "rest": 0.0
     }
    },
@@ -41199,6 +44330,72 @@
      "limit": -80.0,
      "rest": 0.0
     },
+    "Light_R": {
+     "kind": "lamp",
+     "axis": "x",
+     "pivot": [
+      -0.33,
+      -1.02,
+      2.43
+     ],
+     "limit": 0.0,
+     "rest": 0.0
+    },
+    "Light_L": {
+     "kind": "lamp",
+     "axis": "x",
+     "pivot": [
+      0.33,
+      -1.02,
+      2.43
+     ],
+     "limit": 0.0,
+     "rest": 0.0
+    },
+    "Light_C": {
+     "kind": "lamp",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      -1.02,
+      2.43
+     ],
+     "limit": 0.0,
+     "rest": 0.0
+    },
+    "Light_Rear_R": {
+     "kind": "lamp",
+     "axis": "x",
+     "pivot": [
+      -0.61,
+      2.635,
+      2.43
+     ],
+     "limit": 0.0,
+     "rest": 0.0
+    },
+    "Light_Rear_L": {
+     "kind": "lamp",
+     "axis": "x",
+     "pivot": [
+      0.61,
+      2.635,
+      2.43
+     ],
+     "limit": 0.0,
+     "rest": 0.0
+    },
+    "Light_Rear_C": {
+     "kind": "lamp",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      2.635,
+      2.43
+     ],
+     "limit": 0.0,
+     "rest": 0.0
+    },
     "CabinetDoor_1": {
      "kind": "hinge",
      "axis": "z",
@@ -41352,6 +44549,98 @@
       1.0
      ],
      "part": null
+    }
+   },
+   "emitters": {
+    "Light_Roof_R": {
+     "kind": "light",
+     "position": [
+      -0.33,
+      -1.02,
+      2.55
+     ],
+     "colour": "red",
+     "range": 1.0,
+     "intensity": 0.05,
+     "flicker": false,
+     "when": "on",
+     "shape": "point",
+     "part": "Light_R"
+    },
+    "Light_Roof_L": {
+     "kind": "light",
+     "position": [
+      0.33,
+      -1.02,
+      2.55
+     ],
+     "colour": "red",
+     "range": 1.0,
+     "intensity": 0.05,
+     "flicker": false,
+     "when": "on",
+     "shape": "point",
+     "part": "Light_L"
+    },
+    "Light_Roof_C": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -1.02,
+      2.55
+     ],
+     "colour": "cool",
+     "range": 1.0,
+     "intensity": 0.03,
+     "flicker": false,
+     "when": "on",
+     "shape": "point",
+     "part": "Light_C"
+    },
+    "Light_Roof_Rear_R": {
+     "kind": "light",
+     "position": [
+      -0.61,
+      2.635,
+      2.55
+     ],
+     "colour": "red",
+     "range": 1.0,
+     "intensity": 0.05,
+     "flicker": false,
+     "when": "on",
+     "shape": "point",
+     "part": "Light_Rear_R"
+    },
+    "Light_Roof_Rear_L": {
+     "kind": "light",
+     "position": [
+      0.61,
+      2.635,
+      2.55
+     ],
+     "colour": "red",
+     "range": 1.0,
+     "intensity": 0.05,
+     "flicker": false,
+     "when": "on",
+     "shape": "point",
+     "part": "Light_Rear_L"
+    },
+    "Light_Roof_Rear_C": {
+     "kind": "light",
+     "position": [
+      0.0,
+      2.635,
+      2.55
+     ],
+     "colour": "amber",
+     "range": 1.0,
+     "intensity": 0.05,
+     "flicker": false,
+     "when": "on",
+     "shape": "point",
+     "part": "Light_Rear_C"
     }
    }
   },
@@ -45106,101 +48395,13 @@
   },
   "GV_Police_Deputy_01": {
    "parts": {
-    "Hood": {
-     "kind": "hinge",
-     "axis": "x",
-     "pivot": [
-      0.0,
-      -1.1,
-      0.85
-     ],
-     "limit": -60.0,
-     "rest": 0.0
-    },
-    "Tailgate": {
-     "kind": "hinge",
-     "axis": "x",
-     "pivot": [
-      0.0,
-      1.7,
-      1.61
-     ],
-     "limit": 70.0,
-     "rest": 0.0
-    },
-    "Door_FR": {
-     "kind": "hinge",
-     "axis": "z",
-     "pivot": [
-      -0.955,
-      -0.974,
-      0.715
-     ],
-     "limit": 70.0,
-     "rest": 0.0
-    },
-    "Door_RR": {
-     "kind": "hinge",
-     "axis": "z",
-     "pivot": [
-      -0.955,
-      0.026,
-      0.715
-     ],
-     "limit": 70.0,
-     "rest": 0.0
-    },
-    "Wheel_FR": {
-     "kind": "spin",
-     "axis": "x",
-     "pivot": [
-      -0.875,
-      -1.4,
-      0.4
-     ],
-     "limit": 360.0,
-     "rest": 0.0
-    },
-    "Wheel_RR": {
-     "kind": "spin",
-     "axis": "x",
-     "pivot": [
-      -0.875,
-      1.4,
-      0.4
-     ],
-     "limit": 360.0,
-     "rest": 0.0
-    },
-    "Door_FL": {
-     "kind": "hinge",
-     "axis": "z",
-     "pivot": [
-      0.955,
-      -0.974,
-      0.715
-     ],
-     "limit": -70.0,
-     "rest": 0.0
-    },
-    "Door_RL": {
-     "kind": "hinge",
-     "axis": "z",
-     "pivot": [
-      0.955,
-      0.026,
-      0.715
-     ],
-     "limit": -70.0,
-     "rest": 0.0
-    },
     "Wheel_FL": {
      "kind": "spin",
      "axis": "x",
      "pivot": [
-      0.875,
-      -1.4,
-      0.4
+      0.82,
+      -1.35,
+      0.38
      ],
      "limit": 360.0,
      "rest": 0.0
@@ -45209,15 +48410,291 @@
      "kind": "spin",
      "axis": "x",
      "pivot": [
-      0.875,
-      1.4,
-      0.4
+      0.82,
+      1.35,
+      0.38
      ],
      "limit": 360.0,
      "rest": 0.0
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -0.82,
+      -1.35,
+      0.38
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -0.82,
+      1.35,
+      0.38
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Door_FR": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.895,
+      -0.824,
+      0.63
+     ],
+     "limit": 70.0,
+     "rest": 0.0
+    },
+    "Door_RR": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.895,
+      0.3,
+      0.63
+     ],
+     "limit": 70.0,
+     "rest": 0.0
+    },
+    "Door_FL": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.895,
+      -0.824,
+      0.63
+     ],
+     "limit": -70.0,
+     "rest": 0.0
+    },
+    "Door_RL": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.895,
+      0.3,
+      0.63
+     ],
+     "limit": -70.0,
+     "rest": 0.0
+    },
+    "Hood": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      -0.975,
+      1.1236
+     ],
+     "limit": -60.0,
+     "rest": 0.0
+    },
+    "GloveBox": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      -0.43,
+      -0.769,
+      0.674
+     ],
+     "limit": -80.0,
+     "rest": 0.0
+    },
+    "Liftgate": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      2.349,
+      1.788
+     ],
+     "limit": 80.0,
+     "rest": 0.0
+    },
+    "Light_R": {
+     "kind": "lamp",
+     "axis": "x",
+     "pivot": [
+      -0.41,
+      0.24,
+      1.885
+     ],
+     "limit": 0.0,
+     "rest": 0.0
+    },
+    "Light_L": {
+     "kind": "lamp",
+     "axis": "x",
+     "pivot": [
+      0.41,
+      0.24,
+      1.885
+     ],
+     "limit": 0.0,
+     "rest": 0.0
+    },
+    "Light_C": {
+     "kind": "lamp",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.24,
+      1.885
+     ],
+     "limit": 0.0,
+     "rest": 0.0
     }
    },
-   "slots": {}
+   "slots": {
+    "Glove_1": {
+     "position": [
+      -0.43,
+      -0.859,
+      0.68
+     ],
+     "size": [
+      0.3,
+      0.158,
+      0.12
+     ],
+     "part": null
+    },
+    "Seat_1": {
+     "position": [
+      0.43,
+      -0.2,
+      0.5
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null,
+     "facing": 0
+    },
+    "Seat_2": {
+     "position": [
+      -0.43,
+      -0.2,
+      0.5
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null,
+     "facing": 0
+    },
+    "Seat_3": {
+     "position": [
+      0.47,
+      0.77,
+      0.5
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null,
+     "facing": 0
+    },
+    "Seat_4": {
+     "position": [
+      0.0,
+      0.77,
+      0.5
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null,
+     "facing": 0
+    },
+    "Seat_5": {
+     "position": [
+      -0.47,
+      0.77,
+      0.5
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null,
+     "facing": 0
+    },
+    "Cargo_1": {
+     "position": [
+      0,
+      1.76,
+      0.84
+     ],
+     "size": [
+      1.4,
+      1.0,
+      0.8
+     ],
+     "part": null
+    }
+   },
+   "emitters": {
+    "Light_Bar_R": {
+     "kind": "light",
+     "position": [
+      -0.41,
+      0.24,
+      2.0
+     ],
+     "colour": "red",
+     "range": 1.0,
+     "intensity": 0.05,
+     "flicker": false,
+     "when": "on",
+     "shape": "point",
+     "part": "Light_R"
+    },
+    "Light_Bar_L": {
+     "kind": "light",
+     "position": [
+      0.41,
+      0.24,
+      2.0
+     ],
+     "colour": "blue",
+     "range": 1.0,
+     "intensity": 0.05,
+     "flicker": false,
+     "when": "on",
+     "shape": "point",
+     "part": "Light_L"
+    },
+    "Light_Bar_C": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.24,
+      1.98
+     ],
+     "colour": "cool",
+     "range": 1.0,
+     "intensity": 0.03,
+     "flicker": false,
+     "when": "on",
+     "shape": "point",
+     "part": "Light_C"
+    }
+   }
   },
   "GV_Police_Deputy_Damaged_01": {
    "parts": {
@@ -45336,101 +48813,13 @@
   },
   "GV_Police_FBI_SUV_01": {
    "parts": {
-    "Hood": {
-     "kind": "hinge",
-     "axis": "x",
-     "pivot": [
-      0.0,
-      -1.1,
-      0.85
-     ],
-     "limit": -60.0,
-     "rest": 0.0
-    },
-    "Tailgate": {
-     "kind": "hinge",
-     "axis": "x",
-     "pivot": [
-      0.0,
-      1.7,
-      1.61
-     ],
-     "limit": 70.0,
-     "rest": 0.0
-    },
-    "Door_FR": {
-     "kind": "hinge",
-     "axis": "z",
-     "pivot": [
-      -0.955,
-      -0.974,
-      0.715
-     ],
-     "limit": 70.0,
-     "rest": 0.0
-    },
-    "Door_RR": {
-     "kind": "hinge",
-     "axis": "z",
-     "pivot": [
-      -0.955,
-      0.026,
-      0.715
-     ],
-     "limit": 70.0,
-     "rest": 0.0
-    },
-    "Wheel_FR": {
-     "kind": "spin",
-     "axis": "x",
-     "pivot": [
-      -0.875,
-      -1.4,
-      0.4
-     ],
-     "limit": 360.0,
-     "rest": 0.0
-    },
-    "Wheel_RR": {
-     "kind": "spin",
-     "axis": "x",
-     "pivot": [
-      -0.875,
-      1.4,
-      0.4
-     ],
-     "limit": 360.0,
-     "rest": 0.0
-    },
-    "Door_FL": {
-     "kind": "hinge",
-     "axis": "z",
-     "pivot": [
-      0.955,
-      -0.974,
-      0.715
-     ],
-     "limit": -70.0,
-     "rest": 0.0
-    },
-    "Door_RL": {
-     "kind": "hinge",
-     "axis": "z",
-     "pivot": [
-      0.955,
-      0.026,
-      0.715
-     ],
-     "limit": -70.0,
-     "rest": 0.0
-    },
     "Wheel_FL": {
      "kind": "spin",
      "axis": "x",
      "pivot": [
-      0.875,
-      -1.4,
-      0.4
+      0.82,
+      -1.35,
+      0.38
      ],
      "limit": 360.0,
      "rest": 0.0
@@ -45439,15 +48828,361 @@
      "kind": "spin",
      "axis": "x",
      "pivot": [
-      0.875,
-      1.4,
-      0.4
+      0.82,
+      1.35,
+      0.38
      ],
      "limit": 360.0,
      "rest": 0.0
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -0.82,
+      -1.35,
+      0.38
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -0.82,
+      1.35,
+      0.38
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Door_FR": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.895,
+      -0.824,
+      0.63
+     ],
+     "limit": 70.0,
+     "rest": 0.0
+    },
+    "Door_RR": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.895,
+      0.3,
+      0.63
+     ],
+     "limit": 70.0,
+     "rest": 0.0
+    },
+    "Door_FL": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.895,
+      -0.824,
+      0.63
+     ],
+     "limit": -70.0,
+     "rest": 0.0
+    },
+    "Door_RL": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.895,
+      0.3,
+      0.63
+     ],
+     "limit": -70.0,
+     "rest": 0.0
+    },
+    "Hood": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      -0.975,
+      1.1236
+     ],
+     "limit": -60.0,
+     "rest": 0.0
+    },
+    "GloveBox": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      -0.43,
+      -0.769,
+      0.674
+     ],
+     "limit": -80.0,
+     "rest": 0.0
+    },
+    "Liftgate": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      2.349,
+      1.788
+     ],
+     "limit": 80.0,
+     "rest": 0.0
+    },
+    "Light_L": {
+     "kind": "lamp",
+     "axis": "x",
+     "pivot": [
+      0.27,
+      0.0,
+      0.9
+     ],
+     "limit": 0.0,
+     "rest": 0.0
+    },
+    "Light_R": {
+     "kind": "lamp",
+     "axis": "x",
+     "pivot": [
+      -0.27,
+      0.0,
+      0.9
+     ],
+     "limit": 0.0,
+     "rest": 0.0
     }
    },
-   "slots": {}
+   "slots": {
+    "Glove_1": {
+     "position": [
+      -0.43,
+      -0.859,
+      0.68
+     ],
+     "size": [
+      0.3,
+      0.158,
+      0.12
+     ],
+     "part": null
+    },
+    "Seat_1": {
+     "position": [
+      0.43,
+      -0.2,
+      0.5
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null,
+     "facing": 0
+    },
+    "Seat_2": {
+     "position": [
+      -0.43,
+      -0.2,
+      0.5
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null,
+     "facing": 0
+    },
+    "Seat_3": {
+     "position": [
+      0.47,
+      0.77,
+      0.5
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null,
+     "facing": 0
+    },
+    "Seat_4": {
+     "position": [
+      0.0,
+      0.77,
+      0.5
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null,
+     "facing": 0
+    },
+    "Seat_5": {
+     "position": [
+      -0.47,
+      0.77,
+      0.5
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null,
+     "facing": 0
+    },
+    "Cargo_1": {
+     "position": [
+      0,
+      1.76,
+      0.84
+     ],
+     "size": [
+      1.4,
+      1.0,
+      0.8
+     ],
+     "part": null
+    }
+   },
+   "emitters": {
+    "Light_Grille_L": {
+     "kind": "light",
+     "position": [
+      0.17,
+      -2.44,
+      0.849
+     ],
+     "colour": "red",
+     "range": 2.5,
+     "intensity": 0.05,
+     "flicker": false,
+     "when": "on",
+     "shape": "spot",
+     "part": "Light_L",
+     "aim": [
+      0.0,
+      -1.0,
+      -0.45
+     ],
+     "angle": 0.8
+    },
+    "Light_Screen_L": {
+     "kind": "light",
+     "position": [
+      0.29,
+      -0.515,
+      1.746
+     ],
+     "colour": "red",
+     "range": 2.5,
+     "intensity": 0.15,
+     "flicker": false,
+     "when": "on",
+     "shape": "spot",
+     "part": "Light_L",
+     "aim": [
+      0.0,
+      -1.0,
+      -0.3
+     ],
+     "angle": 0.5
+    },
+    "Light_Shelf_L": {
+     "kind": "light",
+     "position": [
+      0.29,
+      2.305,
+      1.694
+     ],
+     "colour": "red",
+     "range": 1.5,
+     "intensity": 0.1,
+     "flicker": false,
+     "when": "on",
+     "shape": "spot",
+     "part": "Light_L",
+     "aim": [
+      0.0,
+      1.0,
+      -0.2
+     ],
+     "angle": 0.6
+    },
+    "Light_Grille_R": {
+     "kind": "light",
+     "position": [
+      -0.17,
+      -2.44,
+      0.849
+     ],
+     "colour": "blue",
+     "range": 2.5,
+     "intensity": 0.05,
+     "flicker": false,
+     "when": "on",
+     "shape": "spot",
+     "part": "Light_R",
+     "aim": [
+      0.0,
+      -1.0,
+      -0.45
+     ],
+     "angle": 0.8
+    },
+    "Light_Screen_R": {
+     "kind": "light",
+     "position": [
+      -0.29,
+      -0.515,
+      1.746
+     ],
+     "colour": "blue",
+     "range": 2.5,
+     "intensity": 0.15,
+     "flicker": false,
+     "when": "on",
+     "shape": "spot",
+     "part": "Light_R",
+     "aim": [
+      0.0,
+      -1.0,
+      -0.3
+     ],
+     "angle": 0.5
+    },
+    "Light_Shelf_R": {
+     "kind": "light",
+     "position": [
+      -0.29,
+      2.305,
+      1.694
+     ],
+     "colour": "blue",
+     "range": 1.5,
+     "intensity": 0.1,
+     "flicker": false,
+     "when": "on",
+     "shape": "spot",
+     "part": "Light_R",
+     "aim": [
+      0.0,
+      1.0,
+      -0.2
+     ],
+     "angle": 0.6
+    }
+   }
   },
   "GV_Police_FBI_SUV_Damaged_01": {
    "parts": {
@@ -45772,35 +49507,57 @@
    },
    "slots": {}
   },
-  "GV_Police_MIB_Sedan_01": {
+  "GV_Police_MIB_SUV_01": {
    "parts": {
-    "Hood": {
-     "kind": "hinge",
+    "Wheel_FL": {
+     "kind": "spin",
      "axis": "x",
      "pivot": [
-      0.0,
-      -0.95,
-      0.68
+      0.82,
+      -1.35,
+      0.38
      ],
-     "limit": -60.0,
+     "limit": 360.0,
      "rest": 0.0
     },
-    "Trunk": {
-     "kind": "hinge",
+    "Wheel_RL": {
+     "kind": "spin",
      "axis": "x",
      "pivot": [
-      0.0,
-      0.95,
-      0.71
+      0.82,
+      1.35,
+      0.38
      ],
-     "limit": 60.0,
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -0.82,
+      -1.35,
+      0.38
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -0.82,
+      1.35,
+      0.38
+     ],
+     "limit": 360.0,
      "rest": 0.0
     },
     "Door_FR": {
      "kind": "hinge",
      "axis": "z",
      "pivot": [
-      -0.88,
+      -0.895,
       -0.824,
       0.63
      ],
@@ -45811,40 +49568,18 @@
      "kind": "hinge",
      "axis": "z",
      "pivot": [
-      -0.88,
-      -0.024,
+      -0.895,
+      0.3,
       0.63
      ],
      "limit": 70.0,
-     "rest": 0.0
-    },
-    "Wheel_FR": {
-     "kind": "spin",
-     "axis": "x",
-     "pivot": [
-      -0.8,
-      -1.35,
-      0.33
-     ],
-     "limit": 360.0,
-     "rest": 0.0
-    },
-    "Wheel_RR": {
-     "kind": "spin",
-     "axis": "x",
-     "pivot": [
-      -0.8,
-      1.35,
-      0.33
-     ],
-     "limit": 360.0,
      "rest": 0.0
     },
     "Door_FL": {
      "kind": "hinge",
      "axis": "z",
      "pivot": [
-      0.88,
+      0.895,
       -0.824,
       0.63
      ],
@@ -45855,20 +49590,305 @@
      "kind": "hinge",
      "axis": "z",
      "pivot": [
-      0.88,
-      -0.024,
+      0.895,
+      0.3,
       0.63
      ],
      "limit": -70.0,
      "rest": 0.0
     },
+    "Hood": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      -0.975,
+      1.1236
+     ],
+     "limit": -60.0,
+     "rest": 0.0
+    },
+    "GloveBox": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      -0.43,
+      -0.769,
+      0.674
+     ],
+     "limit": -80.0,
+     "rest": 0.0
+    },
+    "Liftgate": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      2.349,
+      1.788
+     ],
+     "limit": 80.0,
+     "rest": 0.0
+    },
+    "Light_L": {
+     "kind": "lamp",
+     "axis": "x",
+     "pivot": [
+      0.27,
+      0.0,
+      0.9
+     ],
+     "limit": 0.0,
+     "rest": 0.0
+    },
+    "Light_R": {
+     "kind": "lamp",
+     "axis": "x",
+     "pivot": [
+      -0.27,
+      0.0,
+      0.9
+     ],
+     "limit": 0.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Glove_1": {
+     "position": [
+      -0.43,
+      -0.859,
+      0.68
+     ],
+     "size": [
+      0.3,
+      0.158,
+      0.12
+     ],
+     "part": null
+    },
+    "Seat_1": {
+     "position": [
+      0.43,
+      -0.2,
+      0.5
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null,
+     "facing": 0
+    },
+    "Seat_2": {
+     "position": [
+      -0.43,
+      -0.2,
+      0.5
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null,
+     "facing": 0
+    },
+    "Seat_3": {
+     "position": [
+      0.47,
+      0.77,
+      0.5
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null,
+     "facing": 0
+    },
+    "Seat_4": {
+     "position": [
+      0.0,
+      0.77,
+      0.5
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null,
+     "facing": 0
+    },
+    "Seat_5": {
+     "position": [
+      -0.47,
+      0.77,
+      0.5
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null,
+     "facing": 0
+    },
+    "Cargo_1": {
+     "position": [
+      0,
+      1.76,
+      0.84
+     ],
+     "size": [
+      1.4,
+      1.0,
+      0.8
+     ],
+     "part": null
+    }
+   },
+   "emitters": {
+    "Light_Grille_L": {
+     "kind": "light",
+     "position": [
+      0.17,
+      -2.44,
+      0.849
+     ],
+     "colour": "green",
+     "range": 2.5,
+     "intensity": 0.05,
+     "flicker": false,
+     "when": "on",
+     "shape": "spot",
+     "part": "Light_L",
+     "aim": [
+      0.0,
+      -1.0,
+      -0.45
+     ],
+     "angle": 0.8
+    },
+    "Light_Screen_L": {
+     "kind": "light",
+     "position": [
+      0.29,
+      -0.515,
+      1.746
+     ],
+     "colour": "green",
+     "range": 2.5,
+     "intensity": 0.15,
+     "flicker": false,
+     "when": "on",
+     "shape": "spot",
+     "part": "Light_L",
+     "aim": [
+      0.0,
+      -1.0,
+      -0.3
+     ],
+     "angle": 0.5
+    },
+    "Light_Shelf_L": {
+     "kind": "light",
+     "position": [
+      0.29,
+      2.305,
+      1.694
+     ],
+     "colour": "green",
+     "range": 1.5,
+     "intensity": 0.1,
+     "flicker": false,
+     "when": "on",
+     "shape": "spot",
+     "part": "Light_L",
+     "aim": [
+      0.0,
+      1.0,
+      -0.2
+     ],
+     "angle": 0.6
+    },
+    "Light_Grille_R": {
+     "kind": "light",
+     "position": [
+      -0.17,
+      -2.44,
+      0.849
+     ],
+     "colour": "green",
+     "range": 2.5,
+     "intensity": 0.05,
+     "flicker": false,
+     "when": "on",
+     "shape": "spot",
+     "part": "Light_R",
+     "aim": [
+      0.0,
+      -1.0,
+      -0.45
+     ],
+     "angle": 0.8
+    },
+    "Light_Screen_R": {
+     "kind": "light",
+     "position": [
+      -0.29,
+      -0.515,
+      1.746
+     ],
+     "colour": "green",
+     "range": 2.5,
+     "intensity": 0.15,
+     "flicker": false,
+     "when": "on",
+     "shape": "spot",
+     "part": "Light_R",
+     "aim": [
+      0.0,
+      -1.0,
+      -0.3
+     ],
+     "angle": 0.5
+    },
+    "Light_Shelf_R": {
+     "kind": "light",
+     "position": [
+      -0.29,
+      2.305,
+      1.694
+     ],
+     "colour": "green",
+     "range": 1.5,
+     "intensity": 0.1,
+     "flicker": false,
+     "when": "on",
+     "shape": "spot",
+     "part": "Light_R",
+     "aim": [
+      0.0,
+      1.0,
+      -0.2
+     ],
+     "angle": 0.6
+    }
+   }
+  },
+  "GV_Police_MIB_Sedan_01": {
+   "parts": {
     "Wheel_FL": {
      "kind": "spin",
      "axis": "x",
      "pivot": [
-      0.8,
+      0.82,
       -1.35,
-      0.33
+      0.345
      ],
      "limit": 360.0,
      "rest": 0.0
@@ -45877,15 +49897,361 @@
      "kind": "spin",
      "axis": "x",
      "pivot": [
-      0.8,
+      0.82,
       1.35,
-      0.33
+      0.345
      ],
      "limit": 360.0,
      "rest": 0.0
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -0.82,
+      -1.35,
+      0.345
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -0.82,
+      1.35,
+      0.345
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Door_FR": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.895,
+      -0.824,
+      0.63
+     ],
+     "limit": 70.0,
+     "rest": 0.0
+    },
+    "Door_RR": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.895,
+      0.3,
+      0.63
+     ],
+     "limit": 70.0,
+     "rest": 0.0
+    },
+    "Door_FL": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.895,
+      -0.824,
+      0.63
+     ],
+     "limit": -70.0,
+     "rest": 0.0
+    },
+    "Door_RL": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.895,
+      0.3,
+      0.63
+     ],
+     "limit": -70.0,
+     "rest": 0.0
+    },
+    "Hood": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      -0.975,
+      0.9739
+     ],
+     "limit": -60.0,
+     "rest": 0.0
+    },
+    "GloveBox": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      -0.43,
+      -0.769,
+      0.674
+     ],
+     "limit": -80.0,
+     "rest": 0.0
+    },
+    "Trunk": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      1.53,
+      0.975
+     ],
+     "limit": 60.0,
+     "rest": 0.0
+    },
+    "Light_L": {
+     "kind": "lamp",
+     "axis": "x",
+     "pivot": [
+      0.27,
+      0.0,
+      0.9
+     ],
+     "limit": 0.0,
+     "rest": 0.0
+    },
+    "Light_R": {
+     "kind": "lamp",
+     "axis": "x",
+     "pivot": [
+      -0.27,
+      0.0,
+      0.9
+     ],
+     "limit": 0.0,
+     "rest": 0.0
     }
    },
-   "slots": {}
+   "slots": {
+    "Glove_1": {
+     "position": [
+      -0.43,
+      -0.859,
+      0.68
+     ],
+     "size": [
+      0.3,
+      0.158,
+      0.12
+     ],
+     "part": null
+    },
+    "Seat_1": {
+     "position": [
+      0.43,
+      -0.2,
+      0.5
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null,
+     "facing": 0
+    },
+    "Seat_2": {
+     "position": [
+      -0.43,
+      -0.2,
+      0.5
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null,
+     "facing": 0
+    },
+    "Seat_3": {
+     "position": [
+      0.47,
+      0.77,
+      0.5
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null,
+     "facing": 0
+    },
+    "Seat_4": {
+     "position": [
+      0.0,
+      0.77,
+      0.5
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null,
+     "facing": 0
+    },
+    "Seat_5": {
+     "position": [
+      -0.47,
+      0.77,
+      0.5
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null,
+     "facing": 0
+    },
+    "Cargo_1": {
+     "position": [
+      0,
+      1.76,
+      0.42
+     ],
+     "size": [
+      1.26,
+      1.05,
+      0.5
+     ],
+     "part": null
+    }
+   },
+   "emitters": {
+    "Light_Grille_L": {
+     "kind": "light",
+     "position": [
+      0.17,
+      -2.44,
+      0.709
+     ],
+     "colour": "green",
+     "range": 2.5,
+     "intensity": 0.05,
+     "flicker": false,
+     "when": "on",
+     "shape": "spot",
+     "part": "Light_L",
+     "aim": [
+      0.0,
+      -1.0,
+      -0.45
+     ],
+     "angle": 0.8
+    },
+    "Light_Screen_L": {
+     "kind": "light",
+     "position": [
+      0.29,
+      -0.515,
+      1.424
+     ],
+     "colour": "green",
+     "range": 2.5,
+     "intensity": 0.15,
+     "flicker": false,
+     "when": "on",
+     "shape": "spot",
+     "part": "Light_L",
+     "aim": [
+      0.0,
+      -1.0,
+      -0.3
+     ],
+     "angle": 0.5
+    },
+    "Light_Shelf_L": {
+     "kind": "light",
+     "position": [
+      0.29,
+      1.335,
+      0.982
+     ],
+     "colour": "green",
+     "range": 1.5,
+     "intensity": 0.1,
+     "flicker": false,
+     "when": "on",
+     "shape": "spot",
+     "part": "Light_L",
+     "aim": [
+      0.0,
+      1.0,
+      -0.2
+     ],
+     "angle": 0.6
+    },
+    "Light_Grille_R": {
+     "kind": "light",
+     "position": [
+      -0.17,
+      -2.44,
+      0.709
+     ],
+     "colour": "green",
+     "range": 2.5,
+     "intensity": 0.05,
+     "flicker": false,
+     "when": "on",
+     "shape": "spot",
+     "part": "Light_R",
+     "aim": [
+      0.0,
+      -1.0,
+      -0.45
+     ],
+     "angle": 0.8
+    },
+    "Light_Screen_R": {
+     "kind": "light",
+     "position": [
+      -0.29,
+      -0.515,
+      1.424
+     ],
+     "colour": "green",
+     "range": 2.5,
+     "intensity": 0.15,
+     "flicker": false,
+     "when": "on",
+     "shape": "spot",
+     "part": "Light_R",
+     "aim": [
+      0.0,
+      -1.0,
+      -0.3
+     ],
+     "angle": 0.5
+    },
+    "Light_Shelf_R": {
+     "kind": "light",
+     "position": [
+      -0.29,
+      1.335,
+      0.982
+     ],
+     "colour": "green",
+     "range": 1.5,
+     "intensity": 0.1,
+     "flicker": false,
+     "when": "on",
+     "shape": "spot",
+     "part": "Light_R",
+     "aim": [
+      0.0,
+      1.0,
+      -0.2
+     ],
+     "angle": 0.6
+    }
+   }
   },
   "GV_Police_MIB_Sedan_Damaged_01": {
    "parts": {
@@ -46124,6 +50490,39 @@
      ],
      "limit": 60.0,
      "rest": 0.0
+    },
+    "Light_R": {
+     "kind": "lamp",
+     "axis": "x",
+     "pivot": [
+      -0.41,
+      0.24,
+      1.56
+     ],
+     "limit": 0.0,
+     "rest": 0.0
+    },
+    "Light_L": {
+     "kind": "lamp",
+     "axis": "x",
+     "pivot": [
+      0.41,
+      0.24,
+      1.56
+     ],
+     "limit": 0.0,
+     "rest": 0.0
+    },
+    "Light_C": {
+     "kind": "lamp",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.24,
+      1.56
+     ],
+     "limit": 0.0,
+     "rest": 0.0
     }
    },
    "slots": {
@@ -46222,6 +50621,53 @@
       0.5
      ],
      "part": null
+    }
+   },
+   "emitters": {
+    "Light_Bar_R": {
+     "kind": "light",
+     "position": [
+      -0.41,
+      0.24,
+      1.675
+     ],
+     "colour": "red",
+     "range": 1.0,
+     "intensity": 0.05,
+     "flicker": false,
+     "when": "on",
+     "shape": "point",
+     "part": "Light_R"
+    },
+    "Light_Bar_L": {
+     "kind": "light",
+     "position": [
+      0.41,
+      0.24,
+      1.675
+     ],
+     "colour": "blue",
+     "range": 1.0,
+     "intensity": 0.05,
+     "flicker": false,
+     "when": "on",
+     "shape": "point",
+     "part": "Light_L"
+    },
+    "Light_Bar_C": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.24,
+      1.655
+     ],
+     "colour": "cool",
+     "range": 1.0,
+     "intensity": 0.03,
+     "flicker": false,
+     "when": "on",
+     "shape": "point",
+     "part": "Light_C"
     }
    }
   },
@@ -46342,33 +50788,55 @@
   },
   "GV_Police_StatePolice_01": {
    "parts": {
-    "Hood": {
-     "kind": "hinge",
+    "Wheel_FL": {
+     "kind": "spin",
      "axis": "x",
      "pivot": [
-      0.0,
-      -0.95,
-      0.68
+      0.82,
+      -1.35,
+      0.345
      ],
-     "limit": -60.0,
+     "limit": 360.0,
      "rest": 0.0
     },
-    "Trunk": {
-     "kind": "hinge",
+    "Wheel_RL": {
+     "kind": "spin",
      "axis": "x",
      "pivot": [
-      0.0,
-      0.95,
-      0.71
+      0.82,
+      1.35,
+      0.345
      ],
-     "limit": 60.0,
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -0.82,
+      -1.35,
+      0.345
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -0.82,
+      1.35,
+      0.345
+     ],
+     "limit": 360.0,
      "rest": 0.0
     },
     "Door_FR": {
      "kind": "hinge",
      "axis": "z",
      "pivot": [
-      -0.88,
+      -0.895,
       -0.824,
       0.63
      ],
@@ -46379,40 +50847,18 @@
      "kind": "hinge",
      "axis": "z",
      "pivot": [
-      -0.88,
-      -0.024,
+      -0.895,
+      0.3,
       0.63
      ],
      "limit": 70.0,
-     "rest": 0.0
-    },
-    "Wheel_FR": {
-     "kind": "spin",
-     "axis": "x",
-     "pivot": [
-      -0.8,
-      -1.35,
-      0.33
-     ],
-     "limit": 360.0,
-     "rest": 0.0
-    },
-    "Wheel_RR": {
-     "kind": "spin",
-     "axis": "x",
-     "pivot": [
-      -0.8,
-      1.35,
-      0.33
-     ],
-     "limit": 360.0,
      "rest": 0.0
     },
     "Door_FL": {
      "kind": "hinge",
      "axis": "z",
      "pivot": [
-      0.88,
+      0.895,
       -0.824,
       0.63
      ],
@@ -46423,37 +50869,225 @@
      "kind": "hinge",
      "axis": "z",
      "pivot": [
-      0.88,
-      -0.024,
+      0.895,
+      0.3,
       0.63
      ],
      "limit": -70.0,
      "rest": 0.0
     },
-    "Wheel_FL": {
-     "kind": "spin",
+    "Hood": {
+     "kind": "hinge",
      "axis": "x",
      "pivot": [
-      0.8,
-      -1.35,
-      0.33
+      0.0,
+      -0.975,
+      0.9739
      ],
-     "limit": 360.0,
+     "limit": -60.0,
      "rest": 0.0
     },
-    "Wheel_RL": {
-     "kind": "spin",
+    "GloveBox": {
+     "kind": "hinge",
      "axis": "x",
      "pivot": [
-      0.8,
-      1.35,
-      0.33
+      -0.43,
+      -0.769,
+      0.674
      ],
-     "limit": 360.0,
+     "limit": -80.0,
+     "rest": 0.0
+    },
+    "Trunk": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      1.53,
+      0.975
+     ],
+     "limit": 60.0,
+     "rest": 0.0
+    },
+    "Light_R": {
+     "kind": "lamp",
+     "axis": "x",
+     "pivot": [
+      -0.41,
+      0.24,
+      1.56
+     ],
+     "limit": 0.0,
+     "rest": 0.0
+    },
+    "Light_L": {
+     "kind": "lamp",
+     "axis": "x",
+     "pivot": [
+      0.41,
+      0.24,
+      1.56
+     ],
+     "limit": 0.0,
+     "rest": 0.0
+    },
+    "Light_C": {
+     "kind": "lamp",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.24,
+      1.56
+     ],
+     "limit": 0.0,
      "rest": 0.0
     }
    },
-   "slots": {}
+   "slots": {
+    "Glove_1": {
+     "position": [
+      -0.43,
+      -0.859,
+      0.68
+     ],
+     "size": [
+      0.3,
+      0.158,
+      0.12
+     ],
+     "part": null
+    },
+    "Seat_1": {
+     "position": [
+      0.43,
+      -0.2,
+      0.5
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null,
+     "facing": 0
+    },
+    "Seat_2": {
+     "position": [
+      -0.43,
+      -0.2,
+      0.5
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null,
+     "facing": 0
+    },
+    "Seat_3": {
+     "position": [
+      0.47,
+      0.77,
+      0.5
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null,
+     "facing": 0
+    },
+    "Seat_4": {
+     "position": [
+      0.0,
+      0.77,
+      0.5
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null,
+     "facing": 0
+    },
+    "Seat_5": {
+     "position": [
+      -0.47,
+      0.77,
+      0.5
+     ],
+     "size": [
+      0.5,
+      0.5,
+      1.08
+     ],
+     "part": null,
+     "facing": 0
+    },
+    "Cargo_1": {
+     "position": [
+      0,
+      1.76,
+      0.42
+     ],
+     "size": [
+      1.26,
+      1.05,
+      0.5
+     ],
+     "part": null
+    }
+   },
+   "emitters": {
+    "Light_Bar_R": {
+     "kind": "light",
+     "position": [
+      -0.41,
+      0.24,
+      1.675
+     ],
+     "colour": "red",
+     "range": 1.0,
+     "intensity": 0.05,
+     "flicker": false,
+     "when": "on",
+     "shape": "point",
+     "part": "Light_R"
+    },
+    "Light_Bar_L": {
+     "kind": "light",
+     "position": [
+      0.41,
+      0.24,
+      1.675
+     ],
+     "colour": "blue",
+     "range": 1.0,
+     "intensity": 0.05,
+     "flicker": false,
+     "when": "on",
+     "shape": "point",
+     "part": "Light_L"
+    },
+    "Light_Bar_C": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.24,
+      1.655
+     ],
+     "colour": "cool",
+     "range": 1.0,
+     "intensity": 0.03,
+     "flicker": false,
+     "when": "on",
+     "shape": "point",
+     "part": "Light_C"
+    }
+   }
   },
   "GV_Police_StatePolice_Damaged_01": {
    "parts": {
@@ -55142,6 +59776,39 @@
      ],
      "limit": -100.0,
      "rest": 0.0
+    },
+    "Light_R": {
+     "kind": "lamp",
+     "axis": "x",
+     "pivot": [
+      -0.31,
+      -1.07,
+      2.283
+     ],
+     "limit": 0.0,
+     "rest": 0.0
+    },
+    "Light_L": {
+     "kind": "lamp",
+     "axis": "x",
+     "pivot": [
+      0.31,
+      -1.07,
+      2.283
+     ],
+     "limit": 0.0,
+     "rest": 0.0
+    },
+    "Light_C": {
+     "kind": "lamp",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      -1.07,
+      2.283
+     ],
+     "limit": 0.0,
+     "rest": 0.0
     }
    },
    "slots": {
@@ -55224,6 +59891,53 @@
       1.2
      ],
      "part": null
+    }
+   },
+   "emitters": {
+    "Light_Bar_R": {
+     "kind": "light",
+     "position": [
+      -0.31,
+      -1.07,
+      2.39
+     ],
+     "colour": "red",
+     "range": 1.0,
+     "intensity": 0.05,
+     "flicker": false,
+     "when": "on",
+     "shape": "point",
+     "part": "Light_R"
+    },
+    "Light_Bar_L": {
+     "kind": "light",
+     "position": [
+      0.31,
+      -1.07,
+      2.39
+     ],
+     "colour": "blue",
+     "range": 1.0,
+     "intensity": 0.05,
+     "flicker": false,
+     "when": "on",
+     "shape": "point",
+     "part": "Light_L"
+    },
+    "Light_Bar_C": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -1.07,
+      2.37
+     ],
+     "colour": "cool",
+     "range": 1.0,
+     "intensity": 0.03,
+     "flicker": false,
+     "when": "on",
+     "shape": "point",
+     "part": "Light_C"
     }
    }
   },
@@ -58265,10 +62979,10 @@
      "axis": "x",
      "pivot": [
       -0.303,
-      0.306,
+      -0.298,
       0.912
      ],
-     "limit": -100.0,
+     "limit": 80.0,
      "rest": 0.0
     },
     "Lid_2": {
@@ -58276,10 +62990,10 @@
      "axis": "x",
      "pivot": [
       0.303,
-      0.306,
+      -0.298,
       0.912
      ],
-     "limit": -100.0,
+     "limit": 80.0,
      "rest": 0.0
     }
    },
@@ -59946,6 +64660,39 @@
      "limit": 72.0,
      "rest": 0.0
     },
+    "Light_R": {
+     "kind": "lamp",
+     "axis": "x",
+     "pivot": [
+      -0.375,
+      -1.23,
+      2.508
+     ],
+     "limit": 0.0,
+     "rest": 0.0
+    },
+    "Light_C": {
+     "kind": "lamp",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      -1.23,
+      2.508
+     ],
+     "limit": 0.0,
+     "rest": 0.0
+    },
+    "Light_L": {
+     "kind": "lamp",
+     "axis": "x",
+     "pivot": [
+      0.375,
+      -1.23,
+      2.508
+     ],
+     "limit": 0.0,
+     "rest": 0.0
+    },
     "ToolDoor_1": {
      "kind": "hinge",
      "axis": "y",
@@ -60093,6 +64840,53 @@
       0.75
      ],
      "part": null
+    }
+   },
+   "emitters": {
+    "Light_Bar_R": {
+     "kind": "light",
+     "position": [
+      -0.375,
+      -1.23,
+      2.62
+     ],
+     "colour": "amber",
+     "range": 1.0,
+     "intensity": 0.05,
+     "flicker": false,
+     "when": "on",
+     "shape": "point",
+     "part": "Light_R"
+    },
+    "Light_Bar_C": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -1.23,
+      2.62
+     ],
+     "colour": "cool",
+     "range": 1.0,
+     "intensity": 0.03,
+     "flicker": false,
+     "when": "on",
+     "shape": "point",
+     "part": "Light_C"
+    },
+    "Light_Bar_L": {
+     "kind": "light",
+     "position": [
+      0.375,
+      -1.23,
+      2.62
+     ],
+     "colour": "amber",
+     "range": 1.0,
+     "intensity": 0.05,
+     "flicker": false,
+     "when": "on",
+     "shape": "point",
+     "part": "Light_L"
     }
    }
   },
@@ -60872,6 +65666,5491 @@
      "part": null
     }
    }
+  },
+  "SF_HelmClean_01": {
+   "parts": {
+    "Control_Gear": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      -0.64,
+      -0.2126,
+      0.8912
+     ],
+     "limit": 40,
+     "rest": 0.0
+    },
+    "Control_Height": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      -0.4,
+      -0.2126,
+      0.8912
+     ],
+     "limit": -50,
+     "rest": 0.0
+    },
+    "Control_Heading": {
+     "kind": "spin",
+     "axis": [
+      0.0,
+      -0.1643989873053574,
+      0.9863939238321437
+     ],
+     "pivot": [
+      0.0,
+      -0.2139,
+      0.8991
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Control_Scanner": {
+     "kind": "spin",
+     "axis": [
+      0.0,
+      -0.1643989873053574,
+      0.9863939238321437
+     ],
+     "pivot": [
+      0.3,
+      -0.2126,
+      0.8912
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Control_Beam": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.48,
+      -0.2126,
+      0.8912
+     ],
+     "limit": -0.01,
+     "rest": 0.0
+    },
+    "Control_Power": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.66,
+      -0.2126,
+      0.8912
+     ],
+     "limit": 70,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Use": {
+     "position": [
+      0.0,
+      -0.62,
+      0.0
+     ],
+     "size": [
+      0.6,
+      0.45,
+      2.1
+     ],
+     "part": null
+    }
+   },
+   "surfaces": [
+    "Lamp_Strip",
+    "Screen_Heading",
+    "Screen_Scan",
+    "Screen_Ship"
+   ]
+  },
+  "SF_HelmGrown_01": {
+   "parts": {
+    "Control_Gear": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      -0.64,
+      -0.2126,
+      0.8912
+     ],
+     "limit": 40,
+     "rest": 0.0
+    },
+    "Control_Height": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      -0.4,
+      -0.2126,
+      0.8912
+     ],
+     "limit": -50,
+     "rest": 0.0
+    },
+    "Control_Heading": {
+     "kind": "spin",
+     "axis": [
+      0.0,
+      -0.1643989873053574,
+      0.9863939238321437
+     ],
+     "pivot": [
+      0.0,
+      -0.2139,
+      0.8991
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Control_Scanner": {
+     "kind": "spin",
+     "axis": [
+      0.0,
+      -0.1643989873053574,
+      0.9863939238321437
+     ],
+     "pivot": [
+      0.3,
+      -0.2126,
+      0.8912
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Control_Beam": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.48,
+      -0.2126,
+      0.8912
+     ],
+     "limit": -0.01,
+     "rest": 0.0
+    },
+    "Control_Power": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.66,
+      -0.2126,
+      0.8912
+     ],
+     "limit": 70,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Use": {
+     "position": [
+      0.0,
+      -0.62,
+      0.0
+     ],
+     "size": [
+      0.6,
+      0.45,
+      2.1
+     ],
+     "part": null
+    }
+   },
+   "surfaces": [
+    "Lamp_Strip",
+    "Screen_Heading",
+    "Screen_Scan",
+    "Screen_Ship"
+   ]
+  },
+  "SF_HelmSalvage_01": {
+   "parts": {
+    "Control_Gear": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      -0.64,
+      -0.2126,
+      0.8912
+     ],
+     "limit": 40,
+     "rest": 0.0
+    },
+    "Control_Height": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      -0.4,
+      -0.2126,
+      0.8912
+     ],
+     "limit": -50,
+     "rest": 0.0
+    },
+    "Control_Heading": {
+     "kind": "spin",
+     "axis": [
+      0.0,
+      -0.1643989873053574,
+      0.9863939238321437
+     ],
+     "pivot": [
+      0.0,
+      -0.2139,
+      0.8991
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Control_Scanner": {
+     "kind": "spin",
+     "axis": [
+      0.0,
+      -0.1643989873053574,
+      0.9863939238321437
+     ],
+     "pivot": [
+      0.3,
+      -0.2126,
+      0.8912
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Control_Beam": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.48,
+      -0.2126,
+      0.8912
+     ],
+     "limit": -0.01,
+     "rest": 0.0
+    },
+    "Control_Power": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.66,
+      -0.2126,
+      0.8912
+     ],
+     "limit": 70,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Use": {
+     "position": [
+      0.0,
+      -0.62,
+      0.0
+     ],
+     "size": [
+      0.6,
+      0.45,
+      2.1
+     ],
+     "part": null
+    }
+   },
+   "surfaces": [
+    "Lamp_Strip",
+    "Screen_Heading",
+    "Screen_Scan",
+    "Screen_Ship"
+   ]
+  },
+  "SF_TrophyCarouselClean_01": {
+   "parts": {
+    "Ring1": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.383
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Ring2": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.839
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Ring3": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      1.295
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Honor": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      1.803
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Plaque": {
+     "position": [
+      0,
+      -0.4278,
+      0.135
+     ],
+     "size": [
+      0.2444,
+      0.002,
+      0.08
+     ],
+     "part": null
+    },
+    "1_1": {
+     "position": [
+      0.0,
+      -0.315,
+      0.42
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_2": {
+     "position": [
+      0.2728,
+      -0.1575,
+      0.42
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_3": {
+     "position": [
+      0.2728,
+      0.1575,
+      0.42
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_4": {
+     "position": [
+      0.0,
+      0.315,
+      0.42
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_5": {
+     "position": [
+      -0.2728,
+      0.1575,
+      0.42
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_6": {
+     "position": [
+      -0.2728,
+      -0.1575,
+      0.42
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "2_1": {
+     "position": [
+      0.0,
+      -0.315,
+      0.876
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_2": {
+     "position": [
+      0.2728,
+      -0.1575,
+      0.876
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_3": {
+     "position": [
+      0.2728,
+      0.1575,
+      0.876
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_4": {
+     "position": [
+      0.0,
+      0.315,
+      0.876
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_5": {
+     "position": [
+      -0.2728,
+      0.1575,
+      0.876
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_6": {
+     "position": [
+      -0.2728,
+      -0.1575,
+      0.876
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "3_1": {
+     "position": [
+      0.0,
+      -0.315,
+      1.332
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "3_2": {
+     "position": [
+      0.2728,
+      -0.1575,
+      1.332
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "3_3": {
+     "position": [
+      0.2728,
+      0.1575,
+      1.332
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "3_4": {
+     "position": [
+      0.0,
+      0.315,
+      1.332
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "3_5": {
+     "position": [
+      -0.2728,
+      0.1575,
+      1.332
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "3_6": {
+     "position": [
+      -0.2728,
+      -0.1575,
+      1.332
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "Top": {
+     "position": [
+      0,
+      0,
+      1.823
+     ],
+     "size": [
+      0.4,
+      0.4,
+      0.4
+     ],
+     "part": "Honor"
+    }
+   },
+   "emitters": {
+    "Light_Ring1": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.783
+     ],
+     "colour": "cool",
+     "range": 1.2
+    },
+    "Light_Ring2": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.239
+     ],
+     "colour": "cool",
+     "range": 1.2
+    },
+    "Light_Ring3": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.695
+     ],
+     "colour": "cool",
+     "range": 1.2
+    },
+    "Light_Top": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.811
+     ],
+     "colour": "cool",
+     "range": 1.5
+    }
+   },
+   "surfaces": [
+    "Lamp_Niche_1_1",
+    "Lamp_Niche_1_2",
+    "Lamp_Niche_1_3",
+    "Lamp_Niche_1_4",
+    "Lamp_Niche_1_5",
+    "Lamp_Niche_1_6",
+    "Lamp_Niche_2_1",
+    "Lamp_Niche_2_2",
+    "Lamp_Niche_2_3",
+    "Lamp_Niche_2_4",
+    "Lamp_Niche_2_5",
+    "Lamp_Niche_2_6",
+    "Lamp_Niche_3_1",
+    "Lamp_Niche_3_2",
+    "Lamp_Niche_3_3",
+    "Lamp_Niche_3_4",
+    "Lamp_Niche_3_5",
+    "Lamp_Niche_3_6",
+    "Lamp_Top"
+   ],
+   "hidden": {
+    "1_1": [
+     115.0,
+     245.0
+    ],
+    "1_2": [
+     55.0,
+     185.0
+    ],
+    "1_3": [
+     355.0,
+     125.0
+    ],
+    "1_4": [
+     295.0,
+     65.0
+    ],
+    "1_5": [
+     235.0,
+     5.0
+    ],
+    "1_6": [
+     175.0,
+     305.0
+    ],
+    "2_1": [
+     115.0,
+     245.0
+    ],
+    "2_2": [
+     55.0,
+     185.0
+    ],
+    "2_3": [
+     355.0,
+     125.0
+    ],
+    "2_4": [
+     295.0,
+     65.0
+    ],
+    "2_5": [
+     235.0,
+     5.0
+    ],
+    "2_6": [
+     175.0,
+     305.0
+    ],
+    "3_1": [
+     115.0,
+     245.0
+    ],
+    "3_2": [
+     55.0,
+     185.0
+    ],
+    "3_3": [
+     355.0,
+     125.0
+    ],
+    "3_4": [
+     295.0,
+     65.0
+    ],
+    "3_5": [
+     235.0,
+     5.0
+    ],
+    "3_6": [
+     175.0,
+     305.0
+    ]
+   }
+  },
+  "SF_TrophyCarouselGrown_01": {
+   "parts": {
+    "Ring1": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.383
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Ring2": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.839
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Ring3": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      1.295
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Honor": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      1.803
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Plaque": {
+     "position": [
+      0,
+      -0.4278,
+      0.135
+     ],
+     "size": [
+      0.2444,
+      0.002,
+      0.08
+     ],
+     "part": null
+    },
+    "1_1": {
+     "position": [
+      0.0,
+      -0.315,
+      0.42
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_2": {
+     "position": [
+      0.2728,
+      -0.1575,
+      0.42
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_3": {
+     "position": [
+      0.2728,
+      0.1575,
+      0.42
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_4": {
+     "position": [
+      0.0,
+      0.315,
+      0.42
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_5": {
+     "position": [
+      -0.2728,
+      0.1575,
+      0.42
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_6": {
+     "position": [
+      -0.2728,
+      -0.1575,
+      0.42
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "2_1": {
+     "position": [
+      0.0,
+      -0.315,
+      0.876
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_2": {
+     "position": [
+      0.2728,
+      -0.1575,
+      0.876
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_3": {
+     "position": [
+      0.2728,
+      0.1575,
+      0.876
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_4": {
+     "position": [
+      0.0,
+      0.315,
+      0.876
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_5": {
+     "position": [
+      -0.2728,
+      0.1575,
+      0.876
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_6": {
+     "position": [
+      -0.2728,
+      -0.1575,
+      0.876
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "3_1": {
+     "position": [
+      0.0,
+      -0.315,
+      1.332
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "3_2": {
+     "position": [
+      0.2728,
+      -0.1575,
+      1.332
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "3_3": {
+     "position": [
+      0.2728,
+      0.1575,
+      1.332
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "3_4": {
+     "position": [
+      0.0,
+      0.315,
+      1.332
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "3_5": {
+     "position": [
+      -0.2728,
+      0.1575,
+      1.332
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "3_6": {
+     "position": [
+      -0.2728,
+      -0.1575,
+      1.332
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "Top": {
+     "position": [
+      0,
+      0,
+      1.823
+     ],
+     "size": [
+      0.4,
+      0.4,
+      0.4
+     ],
+     "part": "Honor"
+    }
+   },
+   "emitters": {
+    "Light_Ring1": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.783
+     ],
+     "colour": "cool",
+     "range": 1.2
+    },
+    "Light_Ring2": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.239
+     ],
+     "colour": "cool",
+     "range": 1.2
+    },
+    "Light_Ring3": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.695
+     ],
+     "colour": "cool",
+     "range": 1.2
+    },
+    "Light_Top": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.811
+     ],
+     "colour": "cool",
+     "range": 1.5
+    }
+   },
+   "surfaces": [
+    "Lamp_Niche_1_1",
+    "Lamp_Niche_1_2",
+    "Lamp_Niche_1_3",
+    "Lamp_Niche_1_4",
+    "Lamp_Niche_1_5",
+    "Lamp_Niche_1_6",
+    "Lamp_Niche_2_1",
+    "Lamp_Niche_2_2",
+    "Lamp_Niche_2_3",
+    "Lamp_Niche_2_4",
+    "Lamp_Niche_2_5",
+    "Lamp_Niche_2_6",
+    "Lamp_Niche_3_1",
+    "Lamp_Niche_3_2",
+    "Lamp_Niche_3_3",
+    "Lamp_Niche_3_4",
+    "Lamp_Niche_3_5",
+    "Lamp_Niche_3_6",
+    "Lamp_Top"
+   ],
+   "hidden": {
+    "1_1": [
+     115.0,
+     245.0
+    ],
+    "1_2": [
+     55.0,
+     185.0
+    ],
+    "1_3": [
+     355.0,
+     125.0
+    ],
+    "1_4": [
+     295.0,
+     65.0
+    ],
+    "1_5": [
+     235.0,
+     5.0
+    ],
+    "1_6": [
+     175.0,
+     305.0
+    ],
+    "2_1": [
+     115.0,
+     245.0
+    ],
+    "2_2": [
+     55.0,
+     185.0
+    ],
+    "2_3": [
+     355.0,
+     125.0
+    ],
+    "2_4": [
+     295.0,
+     65.0
+    ],
+    "2_5": [
+     235.0,
+     5.0
+    ],
+    "2_6": [
+     175.0,
+     305.0
+    ],
+    "3_1": [
+     115.0,
+     245.0
+    ],
+    "3_2": [
+     55.0,
+     185.0
+    ],
+    "3_3": [
+     355.0,
+     125.0
+    ],
+    "3_4": [
+     295.0,
+     65.0
+    ],
+    "3_5": [
+     235.0,
+     5.0
+    ],
+    "3_6": [
+     175.0,
+     305.0
+    ]
+   }
+  },
+  "SF_TrophyCarouselRoyal_01": {
+   "parts": {
+    "Ring1": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.383
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Ring2": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.839
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Ring3": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      1.295
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Honor": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      1.803
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Plaque": {
+     "position": [
+      0,
+      -0.4278,
+      0.135
+     ],
+     "size": [
+      0.2444,
+      0.002,
+      0.08
+     ],
+     "part": null
+    },
+    "1_1": {
+     "position": [
+      0.0,
+      -0.315,
+      0.42
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_2": {
+     "position": [
+      0.2728,
+      -0.1575,
+      0.42
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_3": {
+     "position": [
+      0.2728,
+      0.1575,
+      0.42
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_4": {
+     "position": [
+      0.0,
+      0.315,
+      0.42
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_5": {
+     "position": [
+      -0.2728,
+      0.1575,
+      0.42
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_6": {
+     "position": [
+      -0.2728,
+      -0.1575,
+      0.42
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "2_1": {
+     "position": [
+      0.0,
+      -0.315,
+      0.876
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_2": {
+     "position": [
+      0.2728,
+      -0.1575,
+      0.876
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_3": {
+     "position": [
+      0.2728,
+      0.1575,
+      0.876
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_4": {
+     "position": [
+      0.0,
+      0.315,
+      0.876
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_5": {
+     "position": [
+      -0.2728,
+      0.1575,
+      0.876
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_6": {
+     "position": [
+      -0.2728,
+      -0.1575,
+      0.876
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "3_1": {
+     "position": [
+      0.0,
+      -0.315,
+      1.332
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "3_2": {
+     "position": [
+      0.2728,
+      -0.1575,
+      1.332
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "3_3": {
+     "position": [
+      0.2728,
+      0.1575,
+      1.332
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "3_4": {
+     "position": [
+      0.0,
+      0.315,
+      1.332
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "3_5": {
+     "position": [
+      -0.2728,
+      0.1575,
+      1.332
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "3_6": {
+     "position": [
+      -0.2728,
+      -0.1575,
+      1.332
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "Top": {
+     "position": [
+      0,
+      0,
+      1.823
+     ],
+     "size": [
+      0.4,
+      0.4,
+      0.4
+     ],
+     "part": "Honor"
+    }
+   },
+   "emitters": {
+    "Light_Ring1": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.783
+     ],
+     "colour": "cool",
+     "range": 1.2
+    },
+    "Light_Ring2": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.239
+     ],
+     "colour": "cool",
+     "range": 1.2
+    },
+    "Light_Ring3": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.695
+     ],
+     "colour": "cool",
+     "range": 1.2
+    },
+    "Light_Top": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.811
+     ],
+     "colour": "cool",
+     "range": 1.5
+    }
+   },
+   "surfaces": [
+    "Lamp_Niche_1_1",
+    "Lamp_Niche_1_2",
+    "Lamp_Niche_1_3",
+    "Lamp_Niche_1_4",
+    "Lamp_Niche_1_5",
+    "Lamp_Niche_1_6",
+    "Lamp_Niche_2_1",
+    "Lamp_Niche_2_2",
+    "Lamp_Niche_2_3",
+    "Lamp_Niche_2_4",
+    "Lamp_Niche_2_5",
+    "Lamp_Niche_2_6",
+    "Lamp_Niche_3_1",
+    "Lamp_Niche_3_2",
+    "Lamp_Niche_3_3",
+    "Lamp_Niche_3_4",
+    "Lamp_Niche_3_5",
+    "Lamp_Niche_3_6",
+    "Lamp_Top"
+   ],
+   "hidden": {
+    "1_1": [
+     115.0,
+     245.0
+    ],
+    "1_2": [
+     55.0,
+     185.0
+    ],
+    "1_3": [
+     355.0,
+     125.0
+    ],
+    "1_4": [
+     295.0,
+     65.0
+    ],
+    "1_5": [
+     235.0,
+     5.0
+    ],
+    "1_6": [
+     175.0,
+     305.0
+    ],
+    "2_1": [
+     115.0,
+     245.0
+    ],
+    "2_2": [
+     55.0,
+     185.0
+    ],
+    "2_3": [
+     355.0,
+     125.0
+    ],
+    "2_4": [
+     295.0,
+     65.0
+    ],
+    "2_5": [
+     235.0,
+     5.0
+    ],
+    "2_6": [
+     175.0,
+     305.0
+    ],
+    "3_1": [
+     115.0,
+     245.0
+    ],
+    "3_2": [
+     55.0,
+     185.0
+    ],
+    "3_3": [
+     355.0,
+     125.0
+    ],
+    "3_4": [
+     295.0,
+     65.0
+    ],
+    "3_5": [
+     235.0,
+     5.0
+    ],
+    "3_6": [
+     175.0,
+     305.0
+    ]
+   }
+  },
+  "SF_TrophyCarouselSalvage_01": {
+   "parts": {
+    "Ring1": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.383
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Ring2": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.839
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Ring3": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      1.295
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Honor": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      1.803
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Plaque": {
+     "position": [
+      0,
+      -0.4278,
+      0.135
+     ],
+     "size": [
+      0.2444,
+      0.002,
+      0.08
+     ],
+     "part": null
+    },
+    "1_1": {
+     "position": [
+      0.0,
+      -0.315,
+      0.42
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_2": {
+     "position": [
+      0.2728,
+      -0.1575,
+      0.42
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_3": {
+     "position": [
+      0.2728,
+      0.1575,
+      0.42
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_4": {
+     "position": [
+      0.0,
+      0.315,
+      0.42
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_5": {
+     "position": [
+      -0.2728,
+      0.1575,
+      0.42
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_6": {
+     "position": [
+      -0.2728,
+      -0.1575,
+      0.42
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "2_1": {
+     "position": [
+      0.0,
+      -0.315,
+      0.876
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_2": {
+     "position": [
+      0.2728,
+      -0.1575,
+      0.876
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_3": {
+     "position": [
+      0.2728,
+      0.1575,
+      0.876
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_4": {
+     "position": [
+      0.0,
+      0.315,
+      0.876
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_5": {
+     "position": [
+      -0.2728,
+      0.1575,
+      0.876
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_6": {
+     "position": [
+      -0.2728,
+      -0.1575,
+      0.876
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "3_1": {
+     "position": [
+      0.0,
+      -0.315,
+      1.332
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "3_2": {
+     "position": [
+      0.2728,
+      -0.1575,
+      1.332
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "3_3": {
+     "position": [
+      0.2728,
+      0.1575,
+      1.332
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "3_4": {
+     "position": [
+      0.0,
+      0.315,
+      1.332
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "3_5": {
+     "position": [
+      -0.2728,
+      0.1575,
+      1.332
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "3_6": {
+     "position": [
+      -0.2728,
+      -0.1575,
+      1.332
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "Top": {
+     "position": [
+      0,
+      0,
+      1.823
+     ],
+     "size": [
+      0.4,
+      0.4,
+      0.4
+     ],
+     "part": "Honor"
+    }
+   },
+   "emitters": {
+    "Light_Ring1": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.783
+     ],
+     "colour": "cool",
+     "range": 1.2
+    },
+    "Light_Ring2": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.239
+     ],
+     "colour": "cool",
+     "range": 1.2
+    },
+    "Light_Ring3": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.695
+     ],
+     "colour": "cool",
+     "range": 1.2
+    },
+    "Light_Top": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.811
+     ],
+     "colour": "cool",
+     "range": 1.5
+    }
+   },
+   "surfaces": [
+    "Lamp_Niche_1_1",
+    "Lamp_Niche_1_2",
+    "Lamp_Niche_1_3",
+    "Lamp_Niche_1_4",
+    "Lamp_Niche_1_5",
+    "Lamp_Niche_1_6",
+    "Lamp_Niche_2_1",
+    "Lamp_Niche_2_2",
+    "Lamp_Niche_2_3",
+    "Lamp_Niche_2_4",
+    "Lamp_Niche_2_5",
+    "Lamp_Niche_2_6",
+    "Lamp_Niche_3_1",
+    "Lamp_Niche_3_2",
+    "Lamp_Niche_3_3",
+    "Lamp_Niche_3_4",
+    "Lamp_Niche_3_5",
+    "Lamp_Niche_3_6",
+    "Lamp_Top"
+   ],
+   "hidden": {
+    "1_1": [
+     115.0,
+     245.0
+    ],
+    "1_2": [
+     55.0,
+     185.0
+    ],
+    "1_3": [
+     355.0,
+     125.0
+    ],
+    "1_4": [
+     295.0,
+     65.0
+    ],
+    "1_5": [
+     235.0,
+     5.0
+    ],
+    "1_6": [
+     175.0,
+     305.0
+    ],
+    "2_1": [
+     115.0,
+     245.0
+    ],
+    "2_2": [
+     55.0,
+     185.0
+    ],
+    "2_3": [
+     355.0,
+     125.0
+    ],
+    "2_4": [
+     295.0,
+     65.0
+    ],
+    "2_5": [
+     235.0,
+     5.0
+    ],
+    "2_6": [
+     175.0,
+     305.0
+    ],
+    "3_1": [
+     115.0,
+     245.0
+    ],
+    "3_2": [
+     55.0,
+     185.0
+    ],
+    "3_3": [
+     355.0,
+     125.0
+    ],
+    "3_4": [
+     295.0,
+     65.0
+    ],
+    "3_5": [
+     235.0,
+     5.0
+    ],
+    "3_6": [
+     175.0,
+     305.0
+    ]
+   }
+  },
+  "SF_TrophyCaseClean_01": {
+   "parts": {
+    "Ring1": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.38
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Honor": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      1.782
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Plaque": {
+     "position": [
+      0,
+      -0.4278,
+      0.135
+     ],
+     "size": [
+      0.2444,
+      0.002,
+      0.08
+     ],
+     "part": null
+    },
+    "1_1": {
+     "position": [
+      0.0,
+      -0.315,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_2": {
+     "position": [
+      0.2728,
+      -0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_3": {
+     "position": [
+      0.2728,
+      0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_4": {
+     "position": [
+      0.0,
+      0.315,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_5": {
+     "position": [
+      -0.2728,
+      0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_6": {
+     "position": [
+      -0.2728,
+      -0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "Top": {
+     "position": [
+      0,
+      0,
+      1.802
+     ],
+     "size": [
+      0.4,
+      0.4,
+      0.4
+     ],
+     "part": "Honor"
+    }
+   },
+   "emitters": {
+    "Light_Ring1": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.78
+     ],
+     "colour": "cool",
+     "range": 1.2
+    },
+    "Light_Top": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.79
+     ],
+     "colour": "cool",
+     "range": 1.5
+    }
+   },
+   "surfaces": [
+    "Lamp_Niche_1_1",
+    "Lamp_Niche_1_2",
+    "Lamp_Niche_1_3",
+    "Lamp_Niche_1_4",
+    "Lamp_Niche_1_5",
+    "Lamp_Niche_1_6",
+    "Lamp_Top"
+   ]
+  },
+  "SF_TrophyCaseClean_02": {
+   "parts": {
+    "Ring1": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.38
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Ring2": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.83
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Honor": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      1.782
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Plaque": {
+     "position": [
+      0,
+      -0.4278,
+      0.135
+     ],
+     "size": [
+      0.2444,
+      0.002,
+      0.08
+     ],
+     "part": null
+    },
+    "1_1": {
+     "position": [
+      0.0,
+      -0.315,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_2": {
+     "position": [
+      0.2728,
+      -0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_3": {
+     "position": [
+      0.2728,
+      0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_4": {
+     "position": [
+      0.0,
+      0.315,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_5": {
+     "position": [
+      -0.2728,
+      0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_6": {
+     "position": [
+      -0.2728,
+      -0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "2_1": {
+     "position": [
+      0.0,
+      -0.315,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_2": {
+     "position": [
+      0.2728,
+      -0.1575,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_3": {
+     "position": [
+      0.2728,
+      0.1575,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_4": {
+     "position": [
+      0.0,
+      0.315,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_5": {
+     "position": [
+      -0.2728,
+      0.1575,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_6": {
+     "position": [
+      -0.2728,
+      -0.1575,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "Top": {
+     "position": [
+      0,
+      0,
+      1.802
+     ],
+     "size": [
+      0.4,
+      0.4,
+      0.4
+     ],
+     "part": "Honor"
+    }
+   },
+   "emitters": {
+    "Light_Ring1": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.78
+     ],
+     "colour": "cool",
+     "range": 1.2
+    },
+    "Light_Ring2": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.23
+     ],
+     "colour": "cool",
+     "range": 1.2
+    },
+    "Light_Top": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.79
+     ],
+     "colour": "cool",
+     "range": 1.5
+    }
+   },
+   "surfaces": [
+    "Lamp_Niche_1_1",
+    "Lamp_Niche_1_2",
+    "Lamp_Niche_1_3",
+    "Lamp_Niche_1_4",
+    "Lamp_Niche_1_5",
+    "Lamp_Niche_1_6",
+    "Lamp_Niche_2_1",
+    "Lamp_Niche_2_2",
+    "Lamp_Niche_2_3",
+    "Lamp_Niche_2_4",
+    "Lamp_Niche_2_5",
+    "Lamp_Niche_2_6",
+    "Lamp_Top"
+   ]
+  },
+  "SF_TrophyCaseClean_03": {
+   "parts": {
+    "Ring1": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.38
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Ring2": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.83
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Ring3": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      1.28
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Honor": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      1.782
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Plaque": {
+     "position": [
+      0,
+      -0.4278,
+      0.135
+     ],
+     "size": [
+      0.2444,
+      0.002,
+      0.08
+     ],
+     "part": null
+    },
+    "1_1": {
+     "position": [
+      0.0,
+      -0.315,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_2": {
+     "position": [
+      0.2728,
+      -0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_3": {
+     "position": [
+      0.2728,
+      0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_4": {
+     "position": [
+      0.0,
+      0.315,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_5": {
+     "position": [
+      -0.2728,
+      0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_6": {
+     "position": [
+      -0.2728,
+      -0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "2_1": {
+     "position": [
+      0.0,
+      -0.315,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_2": {
+     "position": [
+      0.2728,
+      -0.1575,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_3": {
+     "position": [
+      0.2728,
+      0.1575,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_4": {
+     "position": [
+      0.0,
+      0.315,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_5": {
+     "position": [
+      -0.2728,
+      0.1575,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_6": {
+     "position": [
+      -0.2728,
+      -0.1575,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "3_1": {
+     "position": [
+      0.0,
+      -0.315,
+      1.317
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "3_2": {
+     "position": [
+      0.2728,
+      -0.1575,
+      1.317
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "3_3": {
+     "position": [
+      0.2728,
+      0.1575,
+      1.317
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "3_4": {
+     "position": [
+      0.0,
+      0.315,
+      1.317
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "3_5": {
+     "position": [
+      -0.2728,
+      0.1575,
+      1.317
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "3_6": {
+     "position": [
+      -0.2728,
+      -0.1575,
+      1.317
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "Top": {
+     "position": [
+      0,
+      0,
+      1.802
+     ],
+     "size": [
+      0.4,
+      0.4,
+      0.4
+     ],
+     "part": "Honor"
+    }
+   },
+   "emitters": {
+    "Light_Ring1": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.78
+     ],
+     "colour": "cool",
+     "range": 1.2
+    },
+    "Light_Ring2": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.23
+     ],
+     "colour": "cool",
+     "range": 1.2
+    },
+    "Light_Ring3": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.68
+     ],
+     "colour": "cool",
+     "range": 1.2
+    },
+    "Light_Top": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.79
+     ],
+     "colour": "cool",
+     "range": 1.5
+    }
+   },
+   "surfaces": [
+    "Lamp_Niche_1_1",
+    "Lamp_Niche_1_2",
+    "Lamp_Niche_1_3",
+    "Lamp_Niche_1_4",
+    "Lamp_Niche_1_5",
+    "Lamp_Niche_1_6",
+    "Lamp_Niche_2_1",
+    "Lamp_Niche_2_2",
+    "Lamp_Niche_2_3",
+    "Lamp_Niche_2_4",
+    "Lamp_Niche_2_5",
+    "Lamp_Niche_2_6",
+    "Lamp_Niche_3_1",
+    "Lamp_Niche_3_2",
+    "Lamp_Niche_3_3",
+    "Lamp_Niche_3_4",
+    "Lamp_Niche_3_5",
+    "Lamp_Niche_3_6",
+    "Lamp_Top"
+   ]
+  },
+  "SF_TrophyCaseGrown_01": {
+   "parts": {
+    "Ring1": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.38
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Honor": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      1.782
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Plaque": {
+     "position": [
+      0,
+      -0.4278,
+      0.135
+     ],
+     "size": [
+      0.2444,
+      0.002,
+      0.08
+     ],
+     "part": null
+    },
+    "1_1": {
+     "position": [
+      0.0,
+      -0.315,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_2": {
+     "position": [
+      0.2728,
+      -0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_3": {
+     "position": [
+      0.2728,
+      0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_4": {
+     "position": [
+      0.0,
+      0.315,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_5": {
+     "position": [
+      -0.2728,
+      0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_6": {
+     "position": [
+      -0.2728,
+      -0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "Top": {
+     "position": [
+      0,
+      0,
+      1.802
+     ],
+     "size": [
+      0.4,
+      0.4,
+      0.4
+     ],
+     "part": "Honor"
+    }
+   },
+   "emitters": {
+    "Light_Ring1": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.78
+     ],
+     "colour": "cool",
+     "range": 1.2
+    },
+    "Light_Top": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.79
+     ],
+     "colour": "cool",
+     "range": 1.5
+    }
+   },
+   "surfaces": [
+    "Lamp_Niche_1_1",
+    "Lamp_Niche_1_2",
+    "Lamp_Niche_1_3",
+    "Lamp_Niche_1_4",
+    "Lamp_Niche_1_5",
+    "Lamp_Niche_1_6",
+    "Lamp_Top"
+   ]
+  },
+  "SF_TrophyCaseGrown_02": {
+   "parts": {
+    "Ring1": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.38
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Ring2": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.83
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Honor": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      1.782
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Plaque": {
+     "position": [
+      0,
+      -0.4278,
+      0.135
+     ],
+     "size": [
+      0.2444,
+      0.002,
+      0.08
+     ],
+     "part": null
+    },
+    "1_1": {
+     "position": [
+      0.0,
+      -0.315,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_2": {
+     "position": [
+      0.2728,
+      -0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_3": {
+     "position": [
+      0.2728,
+      0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_4": {
+     "position": [
+      0.0,
+      0.315,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_5": {
+     "position": [
+      -0.2728,
+      0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_6": {
+     "position": [
+      -0.2728,
+      -0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "2_1": {
+     "position": [
+      0.0,
+      -0.315,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_2": {
+     "position": [
+      0.2728,
+      -0.1575,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_3": {
+     "position": [
+      0.2728,
+      0.1575,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_4": {
+     "position": [
+      0.0,
+      0.315,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_5": {
+     "position": [
+      -0.2728,
+      0.1575,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_6": {
+     "position": [
+      -0.2728,
+      -0.1575,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "Top": {
+     "position": [
+      0,
+      0,
+      1.802
+     ],
+     "size": [
+      0.4,
+      0.4,
+      0.4
+     ],
+     "part": "Honor"
+    }
+   },
+   "emitters": {
+    "Light_Ring1": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.78
+     ],
+     "colour": "cool",
+     "range": 1.2
+    },
+    "Light_Ring2": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.23
+     ],
+     "colour": "cool",
+     "range": 1.2
+    },
+    "Light_Top": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.79
+     ],
+     "colour": "cool",
+     "range": 1.5
+    }
+   },
+   "surfaces": [
+    "Lamp_Niche_1_1",
+    "Lamp_Niche_1_2",
+    "Lamp_Niche_1_3",
+    "Lamp_Niche_1_4",
+    "Lamp_Niche_1_5",
+    "Lamp_Niche_1_6",
+    "Lamp_Niche_2_1",
+    "Lamp_Niche_2_2",
+    "Lamp_Niche_2_3",
+    "Lamp_Niche_2_4",
+    "Lamp_Niche_2_5",
+    "Lamp_Niche_2_6",
+    "Lamp_Top"
+   ]
+  },
+  "SF_TrophyCaseGrown_03": {
+   "parts": {
+    "Ring1": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.38
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Ring2": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.83
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Ring3": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      1.28
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Honor": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      1.782
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Plaque": {
+     "position": [
+      0,
+      -0.4278,
+      0.135
+     ],
+     "size": [
+      0.2444,
+      0.002,
+      0.08
+     ],
+     "part": null
+    },
+    "1_1": {
+     "position": [
+      0.0,
+      -0.315,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_2": {
+     "position": [
+      0.2728,
+      -0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_3": {
+     "position": [
+      0.2728,
+      0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_4": {
+     "position": [
+      0.0,
+      0.315,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_5": {
+     "position": [
+      -0.2728,
+      0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_6": {
+     "position": [
+      -0.2728,
+      -0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "2_1": {
+     "position": [
+      0.0,
+      -0.315,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_2": {
+     "position": [
+      0.2728,
+      -0.1575,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_3": {
+     "position": [
+      0.2728,
+      0.1575,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_4": {
+     "position": [
+      0.0,
+      0.315,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_5": {
+     "position": [
+      -0.2728,
+      0.1575,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_6": {
+     "position": [
+      -0.2728,
+      -0.1575,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "3_1": {
+     "position": [
+      0.0,
+      -0.315,
+      1.317
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "3_2": {
+     "position": [
+      0.2728,
+      -0.1575,
+      1.317
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "3_3": {
+     "position": [
+      0.2728,
+      0.1575,
+      1.317
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "3_4": {
+     "position": [
+      0.0,
+      0.315,
+      1.317
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "3_5": {
+     "position": [
+      -0.2728,
+      0.1575,
+      1.317
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "3_6": {
+     "position": [
+      -0.2728,
+      -0.1575,
+      1.317
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "Top": {
+     "position": [
+      0,
+      0,
+      1.802
+     ],
+     "size": [
+      0.4,
+      0.4,
+      0.4
+     ],
+     "part": "Honor"
+    }
+   },
+   "emitters": {
+    "Light_Ring1": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.78
+     ],
+     "colour": "cool",
+     "range": 1.2
+    },
+    "Light_Ring2": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.23
+     ],
+     "colour": "cool",
+     "range": 1.2
+    },
+    "Light_Ring3": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.68
+     ],
+     "colour": "cool",
+     "range": 1.2
+    },
+    "Light_Top": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.79
+     ],
+     "colour": "cool",
+     "range": 1.5
+    }
+   },
+   "surfaces": [
+    "Lamp_Niche_1_1",
+    "Lamp_Niche_1_2",
+    "Lamp_Niche_1_3",
+    "Lamp_Niche_1_4",
+    "Lamp_Niche_1_5",
+    "Lamp_Niche_1_6",
+    "Lamp_Niche_2_1",
+    "Lamp_Niche_2_2",
+    "Lamp_Niche_2_3",
+    "Lamp_Niche_2_4",
+    "Lamp_Niche_2_5",
+    "Lamp_Niche_2_6",
+    "Lamp_Niche_3_1",
+    "Lamp_Niche_3_2",
+    "Lamp_Niche_3_3",
+    "Lamp_Niche_3_4",
+    "Lamp_Niche_3_5",
+    "Lamp_Niche_3_6",
+    "Lamp_Top"
+   ]
+  },
+  "SF_TrophyCaseRoyal_01": {
+   "parts": {
+    "Ring1": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.38
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Honor": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      1.782
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Plaque": {
+     "position": [
+      0,
+      -0.4278,
+      0.135
+     ],
+     "size": [
+      0.2444,
+      0.002,
+      0.08
+     ],
+     "part": null
+    },
+    "1_1": {
+     "position": [
+      0.0,
+      -0.315,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_2": {
+     "position": [
+      0.2728,
+      -0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_3": {
+     "position": [
+      0.2728,
+      0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_4": {
+     "position": [
+      0.0,
+      0.315,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_5": {
+     "position": [
+      -0.2728,
+      0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_6": {
+     "position": [
+      -0.2728,
+      -0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "Top": {
+     "position": [
+      0,
+      0,
+      1.802
+     ],
+     "size": [
+      0.4,
+      0.4,
+      0.4
+     ],
+     "part": "Honor"
+    }
+   },
+   "emitters": {
+    "Light_Ring1": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.78
+     ],
+     "colour": "cool",
+     "range": 1.2
+    },
+    "Light_Top": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.79
+     ],
+     "colour": "cool",
+     "range": 1.5
+    }
+   },
+   "surfaces": [
+    "Lamp_Niche_1_1",
+    "Lamp_Niche_1_2",
+    "Lamp_Niche_1_3",
+    "Lamp_Niche_1_4",
+    "Lamp_Niche_1_5",
+    "Lamp_Niche_1_6",
+    "Lamp_Top"
+   ]
+  },
+  "SF_TrophyCaseRoyal_02": {
+   "parts": {
+    "Ring1": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.38
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Ring2": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.83
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Honor": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      1.782
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Plaque": {
+     "position": [
+      0,
+      -0.4278,
+      0.135
+     ],
+     "size": [
+      0.2444,
+      0.002,
+      0.08
+     ],
+     "part": null
+    },
+    "1_1": {
+     "position": [
+      0.0,
+      -0.315,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_2": {
+     "position": [
+      0.2728,
+      -0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_3": {
+     "position": [
+      0.2728,
+      0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_4": {
+     "position": [
+      0.0,
+      0.315,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_5": {
+     "position": [
+      -0.2728,
+      0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_6": {
+     "position": [
+      -0.2728,
+      -0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "2_1": {
+     "position": [
+      0.0,
+      -0.315,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_2": {
+     "position": [
+      0.2728,
+      -0.1575,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_3": {
+     "position": [
+      0.2728,
+      0.1575,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_4": {
+     "position": [
+      0.0,
+      0.315,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_5": {
+     "position": [
+      -0.2728,
+      0.1575,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_6": {
+     "position": [
+      -0.2728,
+      -0.1575,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "Top": {
+     "position": [
+      0,
+      0,
+      1.802
+     ],
+     "size": [
+      0.4,
+      0.4,
+      0.4
+     ],
+     "part": "Honor"
+    }
+   },
+   "emitters": {
+    "Light_Ring1": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.78
+     ],
+     "colour": "cool",
+     "range": 1.2
+    },
+    "Light_Ring2": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.23
+     ],
+     "colour": "cool",
+     "range": 1.2
+    },
+    "Light_Top": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.79
+     ],
+     "colour": "cool",
+     "range": 1.5
+    }
+   },
+   "surfaces": [
+    "Lamp_Niche_1_1",
+    "Lamp_Niche_1_2",
+    "Lamp_Niche_1_3",
+    "Lamp_Niche_1_4",
+    "Lamp_Niche_1_5",
+    "Lamp_Niche_1_6",
+    "Lamp_Niche_2_1",
+    "Lamp_Niche_2_2",
+    "Lamp_Niche_2_3",
+    "Lamp_Niche_2_4",
+    "Lamp_Niche_2_5",
+    "Lamp_Niche_2_6",
+    "Lamp_Top"
+   ]
+  },
+  "SF_TrophyCaseRoyal_03": {
+   "parts": {
+    "Ring1": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.38
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Ring2": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.83
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Ring3": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      1.28
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Honor": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      1.782
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Plaque": {
+     "position": [
+      0,
+      -0.4278,
+      0.135
+     ],
+     "size": [
+      0.2444,
+      0.002,
+      0.08
+     ],
+     "part": null
+    },
+    "1_1": {
+     "position": [
+      0.0,
+      -0.315,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_2": {
+     "position": [
+      0.2728,
+      -0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_3": {
+     "position": [
+      0.2728,
+      0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_4": {
+     "position": [
+      0.0,
+      0.315,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_5": {
+     "position": [
+      -0.2728,
+      0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_6": {
+     "position": [
+      -0.2728,
+      -0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "2_1": {
+     "position": [
+      0.0,
+      -0.315,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_2": {
+     "position": [
+      0.2728,
+      -0.1575,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_3": {
+     "position": [
+      0.2728,
+      0.1575,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_4": {
+     "position": [
+      0.0,
+      0.315,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_5": {
+     "position": [
+      -0.2728,
+      0.1575,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_6": {
+     "position": [
+      -0.2728,
+      -0.1575,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "3_1": {
+     "position": [
+      0.0,
+      -0.315,
+      1.317
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "3_2": {
+     "position": [
+      0.2728,
+      -0.1575,
+      1.317
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "3_3": {
+     "position": [
+      0.2728,
+      0.1575,
+      1.317
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "3_4": {
+     "position": [
+      0.0,
+      0.315,
+      1.317
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "3_5": {
+     "position": [
+      -0.2728,
+      0.1575,
+      1.317
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "3_6": {
+     "position": [
+      -0.2728,
+      -0.1575,
+      1.317
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "Top": {
+     "position": [
+      0,
+      0,
+      1.802
+     ],
+     "size": [
+      0.4,
+      0.4,
+      0.4
+     ],
+     "part": "Honor"
+    }
+   },
+   "emitters": {
+    "Light_Ring1": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.78
+     ],
+     "colour": "cool",
+     "range": 1.2
+    },
+    "Light_Ring2": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.23
+     ],
+     "colour": "cool",
+     "range": 1.2
+    },
+    "Light_Ring3": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.68
+     ],
+     "colour": "cool",
+     "range": 1.2
+    },
+    "Light_Top": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.79
+     ],
+     "colour": "cool",
+     "range": 1.5
+    }
+   },
+   "surfaces": [
+    "Lamp_Niche_1_1",
+    "Lamp_Niche_1_2",
+    "Lamp_Niche_1_3",
+    "Lamp_Niche_1_4",
+    "Lamp_Niche_1_5",
+    "Lamp_Niche_1_6",
+    "Lamp_Niche_2_1",
+    "Lamp_Niche_2_2",
+    "Lamp_Niche_2_3",
+    "Lamp_Niche_2_4",
+    "Lamp_Niche_2_5",
+    "Lamp_Niche_2_6",
+    "Lamp_Niche_3_1",
+    "Lamp_Niche_3_2",
+    "Lamp_Niche_3_3",
+    "Lamp_Niche_3_4",
+    "Lamp_Niche_3_5",
+    "Lamp_Niche_3_6",
+    "Lamp_Top"
+   ]
+  },
+  "SF_TrophyCaseSalvage_01": {
+   "parts": {
+    "Ring1": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.38
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Honor": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      1.782
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Plaque": {
+     "position": [
+      0,
+      -0.4278,
+      0.135
+     ],
+     "size": [
+      0.2444,
+      0.002,
+      0.08
+     ],
+     "part": null
+    },
+    "1_1": {
+     "position": [
+      0.0,
+      -0.315,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_2": {
+     "position": [
+      0.2728,
+      -0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_3": {
+     "position": [
+      0.2728,
+      0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_4": {
+     "position": [
+      0.0,
+      0.315,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_5": {
+     "position": [
+      -0.2728,
+      0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_6": {
+     "position": [
+      -0.2728,
+      -0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "Top": {
+     "position": [
+      0,
+      0,
+      1.802
+     ],
+     "size": [
+      0.4,
+      0.4,
+      0.4
+     ],
+     "part": "Honor"
+    }
+   },
+   "emitters": {
+    "Light_Ring1": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.78
+     ],
+     "colour": "cool",
+     "range": 1.2
+    },
+    "Light_Top": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.79
+     ],
+     "colour": "cool",
+     "range": 1.5
+    }
+   },
+   "surfaces": [
+    "Lamp_Niche_1_1",
+    "Lamp_Niche_1_2",
+    "Lamp_Niche_1_3",
+    "Lamp_Niche_1_4",
+    "Lamp_Niche_1_5",
+    "Lamp_Niche_1_6",
+    "Lamp_Top"
+   ]
+  },
+  "SF_TrophyCaseSalvage_02": {
+   "parts": {
+    "Ring1": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.38
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Ring2": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.83
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Honor": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      1.782
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Plaque": {
+     "position": [
+      0,
+      -0.4278,
+      0.135
+     ],
+     "size": [
+      0.2444,
+      0.002,
+      0.08
+     ],
+     "part": null
+    },
+    "1_1": {
+     "position": [
+      0.0,
+      -0.315,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_2": {
+     "position": [
+      0.2728,
+      -0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_3": {
+     "position": [
+      0.2728,
+      0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_4": {
+     "position": [
+      0.0,
+      0.315,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_5": {
+     "position": [
+      -0.2728,
+      0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_6": {
+     "position": [
+      -0.2728,
+      -0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "2_1": {
+     "position": [
+      0.0,
+      -0.315,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_2": {
+     "position": [
+      0.2728,
+      -0.1575,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_3": {
+     "position": [
+      0.2728,
+      0.1575,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_4": {
+     "position": [
+      0.0,
+      0.315,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_5": {
+     "position": [
+      -0.2728,
+      0.1575,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_6": {
+     "position": [
+      -0.2728,
+      -0.1575,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "Top": {
+     "position": [
+      0,
+      0,
+      1.802
+     ],
+     "size": [
+      0.4,
+      0.4,
+      0.4
+     ],
+     "part": "Honor"
+    }
+   },
+   "emitters": {
+    "Light_Ring1": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.78
+     ],
+     "colour": "cool",
+     "range": 1.2
+    },
+    "Light_Ring2": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.23
+     ],
+     "colour": "cool",
+     "range": 1.2
+    },
+    "Light_Top": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.79
+     ],
+     "colour": "cool",
+     "range": 1.5
+    }
+   },
+   "surfaces": [
+    "Lamp_Niche_1_1",
+    "Lamp_Niche_1_2",
+    "Lamp_Niche_1_3",
+    "Lamp_Niche_1_4",
+    "Lamp_Niche_1_5",
+    "Lamp_Niche_1_6",
+    "Lamp_Niche_2_1",
+    "Lamp_Niche_2_2",
+    "Lamp_Niche_2_3",
+    "Lamp_Niche_2_4",
+    "Lamp_Niche_2_5",
+    "Lamp_Niche_2_6",
+    "Lamp_Top"
+   ]
+  },
+  "SF_TrophyCaseSalvage_03": {
+   "parts": {
+    "Ring1": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.38
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Ring2": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.83
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Ring3": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      1.28
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Honor": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      1.782
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Plaque": {
+     "position": [
+      0,
+      -0.4278,
+      0.135
+     ],
+     "size": [
+      0.2444,
+      0.002,
+      0.08
+     ],
+     "part": null
+    },
+    "1_1": {
+     "position": [
+      0.0,
+      -0.315,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_2": {
+     "position": [
+      0.2728,
+      -0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_3": {
+     "position": [
+      0.2728,
+      0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_4": {
+     "position": [
+      0.0,
+      0.315,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_5": {
+     "position": [
+      -0.2728,
+      0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_6": {
+     "position": [
+      -0.2728,
+      -0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "2_1": {
+     "position": [
+      0.0,
+      -0.315,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_2": {
+     "position": [
+      0.2728,
+      -0.1575,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_3": {
+     "position": [
+      0.2728,
+      0.1575,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_4": {
+     "position": [
+      0.0,
+      0.315,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_5": {
+     "position": [
+      -0.2728,
+      0.1575,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_6": {
+     "position": [
+      -0.2728,
+      -0.1575,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "3_1": {
+     "position": [
+      0.0,
+      -0.315,
+      1.317
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "3_2": {
+     "position": [
+      0.2728,
+      -0.1575,
+      1.317
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "3_3": {
+     "position": [
+      0.2728,
+      0.1575,
+      1.317
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "3_4": {
+     "position": [
+      0.0,
+      0.315,
+      1.317
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "3_5": {
+     "position": [
+      -0.2728,
+      0.1575,
+      1.317
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "3_6": {
+     "position": [
+      -0.2728,
+      -0.1575,
+      1.317
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "Top": {
+     "position": [
+      0,
+      0,
+      1.802
+     ],
+     "size": [
+      0.4,
+      0.4,
+      0.4
+     ],
+     "part": "Honor"
+    }
+   },
+   "emitters": {
+    "Light_Ring1": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.78
+     ],
+     "colour": "cool",
+     "range": 1.2
+    },
+    "Light_Ring2": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.23
+     ],
+     "colour": "cool",
+     "range": 1.2
+    },
+    "Light_Ring3": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.68
+     ],
+     "colour": "cool",
+     "range": 1.2
+    },
+    "Light_Top": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.79
+     ],
+     "colour": "cool",
+     "range": 1.5
+    }
+   },
+   "surfaces": [
+    "Lamp_Niche_1_1",
+    "Lamp_Niche_1_2",
+    "Lamp_Niche_1_3",
+    "Lamp_Niche_1_4",
+    "Lamp_Niche_1_5",
+    "Lamp_Niche_1_6",
+    "Lamp_Niche_2_1",
+    "Lamp_Niche_2_2",
+    "Lamp_Niche_2_3",
+    "Lamp_Niche_2_4",
+    "Lamp_Niche_2_5",
+    "Lamp_Niche_2_6",
+    "Lamp_Niche_3_1",
+    "Lamp_Niche_3_2",
+    "Lamp_Niche_3_3",
+    "Lamp_Niche_3_4",
+    "Lamp_Niche_3_5",
+    "Lamp_Niche_3_6",
+    "Lamp_Top"
+   ]
+  },
+  "SF_TrophyStandClean_01": {
+   "parts": {},
+   "slots": {
+    "Plaque": {
+     "position": [
+      0,
+      -0.4278,
+      0.135
+     ],
+     "size": [
+      0.2444,
+      0.002,
+      0.08
+     ],
+     "part": null
+    },
+    "Tall": {
+     "position": [
+      0,
+      0,
+      0.48
+     ],
+     "size": [
+      0.55,
+      0.55,
+      1.0
+     ],
+     "part": null
+    }
+   },
+   "emitters": {
+    "Light_Tall": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.51
+     ],
+     "colour": "cool",
+     "range": 1.5
+    }
+   },
+   "surfaces": [
+    "Lamp_Tall"
+   ]
+  },
+  "SF_TrophyStandGrown_01": {
+   "parts": {},
+   "slots": {
+    "Plaque": {
+     "position": [
+      0,
+      -0.4278,
+      0.135
+     ],
+     "size": [
+      0.2444,
+      0.002,
+      0.08
+     ],
+     "part": null
+    },
+    "Tall": {
+     "position": [
+      0,
+      0,
+      0.48
+     ],
+     "size": [
+      0.55,
+      0.55,
+      1.0
+     ],
+     "part": null
+    }
+   },
+   "emitters": {
+    "Light_Tall": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.51
+     ],
+     "colour": "cool",
+     "range": 1.5
+    }
+   },
+   "surfaces": [
+    "Lamp_Tall"
+   ]
+  },
+  "SF_TrophyStandRoyal_01": {
+   "parts": {},
+   "slots": {
+    "Plaque": {
+     "position": [
+      0,
+      -0.4278,
+      0.135
+     ],
+     "size": [
+      0.2444,
+      0.002,
+      0.08
+     ],
+     "part": null
+    },
+    "Tall": {
+     "position": [
+      0,
+      0,
+      0.48
+     ],
+     "size": [
+      0.55,
+      0.55,
+      1.0
+     ],
+     "part": null
+    }
+   },
+   "emitters": {
+    "Light_Tall": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.51
+     ],
+     "colour": "cool",
+     "range": 1.5
+    }
+   },
+   "surfaces": [
+    "Lamp_Tall"
+   ]
+  },
+  "SF_TrophyStandSalvage_01": {
+   "parts": {},
+   "slots": {
+    "Plaque": {
+     "position": [
+      0,
+      -0.4278,
+      0.135
+     ],
+     "size": [
+      0.2444,
+      0.002,
+      0.08
+     ],
+     "part": null
+    },
+    "Tall": {
+     "position": [
+      0,
+      0,
+      0.48
+     ],
+     "size": [
+      0.55,
+      0.55,
+      1.0
+     ],
+     "part": null
+    }
+   },
+   "emitters": {
+    "Light_Tall": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.51
+     ],
+     "colour": "cool",
+     "range": 1.5
+    }
+   },
+   "surfaces": [
+    "Lamp_Tall"
+   ]
   },
   "SG_BeamPistol_01": {
    "parts": {
@@ -62972,6 +73251,320 @@
      "part": null
     }
    }
+  },
+  "SH_GreySaucer_01": {
+   "parts": {
+    "ShipPod": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      3.0
+     ],
+     "limit": -2.75,
+     "rest": -2.75
+    },
+    "ShipRamp": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      4.05,
+      0.45
+     ],
+     "limit": -100.522,
+     "rest": -100.522,
+     "under": [
+      "ShipPod"
+     ]
+    },
+    "LiftDisc": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      1.45,
+      -0.7,
+      0.45
+     ],
+     "limit": 6.12,
+     "rest": 0.0,
+     "under": [
+      "ShipPod"
+     ]
+    },
+    "ShipLeg_1": {
+     "kind": "hinge",
+     "axis": [
+      -0.5,
+      0.866025,
+      0.0
+     ],
+     "pivot": [
+      4.2435,
+      2.45,
+      3.3609
+     ],
+     "limit": 84.237,
+     "rest": 84.237
+    },
+    "ShipLegPad_1": {
+     "kind": "hinge",
+     "axis": [
+      -0.5,
+      0.866025,
+      0.0
+     ],
+     "pivot": [
+      5.4208,
+      3.1297,
+      0.19
+     ],
+     "limit": -65.011,
+     "rest": -65.011
+    },
+    "ShipLeg_2": {
+     "kind": "hinge",
+     "axis": [
+      -0.5,
+      -0.866025,
+      0.0
+     ],
+     "pivot": [
+      -4.2435,
+      2.45,
+      3.3609
+     ],
+     "limit": 84.237,
+     "rest": 84.237
+    },
+    "ShipLegPad_2": {
+     "kind": "hinge",
+     "axis": [
+      -0.5,
+      -0.866025,
+      0.0
+     ],
+     "pivot": [
+      -5.4208,
+      3.1297,
+      0.19
+     ],
+     "limit": -65.011,
+     "rest": -65.011
+    },
+    "ShipLeg_3": {
+     "kind": "hinge",
+     "axis": [
+      1.0,
+      -0.0,
+      0.0
+     ],
+     "pivot": [
+      -0.0,
+      -4.9,
+      3.3609
+     ],
+     "limit": 84.237,
+     "rest": 84.237
+    },
+    "ShipLegPad_3": {
+     "kind": "hinge",
+     "axis": [
+      1.0,
+      -0.0,
+      0.0
+     ],
+     "pivot": [
+      -0.0,
+      -6.2594,
+      0.19
+     ],
+     "limit": -65.011,
+     "rest": -65.011
+    }
+   },
+   "slots": {
+    "ShipFoot_1": {
+     "position": [
+      5.4208,
+      3.1297,
+      0.0
+     ],
+     "size": [
+      0.9,
+      0.9,
+      0.0
+     ],
+     "part": null
+    },
+    "ShipFoot_2": {
+     "position": [
+      -5.4208,
+      3.1297,
+      0.0
+     ],
+     "size": [
+      0.9,
+      0.9,
+      0.0
+     ],
+     "part": null
+    },
+    "ShipFoot_3": {
+     "position": [
+      -0.0,
+      -6.2594,
+      0.0
+     ],
+     "size": [
+      0.9,
+      0.9,
+      0.0
+     ],
+     "part": null
+    },
+    "Desk": {
+     "position": [
+      0,
+      -3.4,
+      3.2
+     ],
+     "size": [
+      1.6,
+      0.9,
+      0.93
+     ],
+     "part": "ShipPod"
+    },
+    "Bank": {
+     "position": [
+      -2.6304,
+      -2.6304,
+      3.2
+     ],
+     "size": [
+      1.31,
+      0.7,
+      1.08
+     ],
+     "part": "ShipPod"
+    },
+    "Launch": {
+     "position": [
+      2.6304,
+      -2.6304,
+      3.2
+     ],
+     "size": [
+      1.31,
+      0.7,
+      1.08
+     ],
+     "part": "ShipPod"
+    },
+    "TrophyCase": {
+     "position": [
+      -2.7,
+      1.9,
+      3.2
+     ],
+     "size": [
+      1.0,
+      1.0,
+      2.0
+     ],
+     "part": "ShipPod"
+    },
+    "Camera": {
+     "position": [
+      2.7,
+      -2.65,
+      5.7
+     ],
+     "size": [
+      0.2,
+      0.2,
+      0.2
+     ],
+     "part": "ShipPod"
+    },
+    "Seat_1": {
+     "position": [
+      3.656,
+      0.3199,
+      3.76
+     ],
+     "size": [
+      0.56,
+      0.5,
+      0.0
+     ],
+     "part": "ShipPod"
+    },
+    "Seat_2": {
+     "position": [
+      2.9691,
+      2.1572,
+      3.76
+     ],
+     "size": [
+      0.56,
+      0.5,
+      0.0
+     ],
+     "part": "ShipPod"
+    },
+    "Seat_3": {
+     "position": [
+      -3.656,
+      0.3199,
+      3.76
+     ],
+     "size": [
+      0.56,
+      0.5,
+      0.0
+     ],
+     "part": "ShipPod"
+    },
+    "Seat_4": {
+     "position": [
+      -3.4487,
+      -1.2552,
+      3.76
+     ],
+     "size": [
+      0.56,
+      0.5,
+      0.0
+     ],
+     "part": "ShipPod"
+    },
+    "Helm": {
+     "position": [
+      0.4789,
+      -0.9006,
+      7.16
+     ],
+     "size": [
+      0.5,
+      0.5,
+      0.0
+     ],
+     "part": null
+    }
+   },
+   "surfaces": [
+    "CeilingLight",
+    "DoorLight",
+    "LiftLight",
+    "PodRing",
+    "PortholeLight",
+    "RampLight",
+    "RimLight",
+    "WallLight"
+   ]
   },
   "SH_Lander_01": {
    "parts": {
@@ -66141,6 +76734,202 @@
       0.604
      ],
      "limit": -31.5,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "SP_Earth_Day_01": {
+   "parts": {
+    "Clouds": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Clouds_B": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Clouds_C": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Storm_N_01": {
+     "kind": "spin",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "pivot": [
+      -0.306,
+      0.6562,
+      0.7241
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Storm_N_02": {
+     "kind": "spin",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "pivot": [
+      -0.8211,
+      -0.5131,
+      0.3334
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Storm_S_01": {
+     "kind": "spin",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.8469,
+      -0.0592,
+      -0.5726
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Storm_N_03": {
+     "kind": "spin",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "pivot": [
+      0.7104,
+      0.6397,
+      0.367
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "SP_Earth_Night_01": {
+   "parts": {
+    "Clouds": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Clouds_B": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Clouds_C": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Storm_N_01": {
+     "kind": "spin",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "pivot": [
+      -0.306,
+      0.6562,
+      0.7241
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Storm_N_02": {
+     "kind": "spin",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "pivot": [
+      -0.8211,
+      -0.5131,
+      0.3334
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Storm_S_01": {
+     "kind": "spin",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.8469,
+      -0.0592,
+      -0.5726
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Storm_N_03": {
+     "kind": "spin",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "pivot": [
+      0.7104,
+      0.6397,
+      0.367
+     ],
+     "limit": 360,
      "rest": 0.0
     }
    },

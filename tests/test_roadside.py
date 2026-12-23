@@ -140,7 +140,7 @@ MOVES = {
     "SandwichUnit_01": "Door_1 Door_2 Lid", "DishMachine_01": "Hood", "WaffleIron_01": "Lid", "CallBox_01": "Door", "ArrowBoard_01": "Board",
     "SemiTruck_01": TANDEMS + "Hood Door_FL Door_FR Hatch_L Hatch_R GloveBox CabinetDoor_1 CabinetDoor_2",
     "SemiTruck_02": TANDEMS + "Cab Door_FL Door_FR", "SemiTruck_03": WHEELS + "HoodLeft HoodRight Door_FL Door_FR",
-    "TowTruck_01": WHEELS + "Hood Door_FL Door_FR ToolDoor_1 ToolDoor_2 ToolDoor_3 ToolDoor_4 Boom Hook",
+    "TowTruck_01": WHEELS + "Hood Door_FL Door_FR ToolDoor_1 ToolDoor_2 ToolDoor_3 ToolDoor_4 Boom Hook Light_L Light_R Light_C",
     "FuelTruck_01": TANDEMS + "Hood Door_FL Door_FR HoseDoor HoseReel",
     "Trailer_Reefer_01": WHEELS + "DoorLeft DoorRight VentDoor ServiceDoor Load Legs", "Trailer_Dry_01": "Wheel_L Wheel_R Door Legs",
     "Trailer_Cattle_01": WHEELS + "Ramp Door Gate Legs", "Trailer_Tanker_01": WHEELS + "Lid_1 Lid_2 Lid_3 Lid_4 ValveDoor Legs",
@@ -315,7 +315,7 @@ def hinge_faults(parts, body, spec, coupled=()):
     carried = {rider: carrier for carrier, rider in coupled}
     out = []
     for role in parts:
-        if role in carried:
+        if role in carried or spec[role]["kind"] == "lamp":      # a lamp has no travel
             continue
         riders = [rider for rider, carrier in carried.items() if carrier == role]
         if riders:

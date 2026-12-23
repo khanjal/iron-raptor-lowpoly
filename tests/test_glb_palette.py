@@ -76,7 +76,10 @@ class Glass(unittest.TestCase):
         roughness = re.search(r"^GLASS_ROUGHNESS = ([0-9.]+)", common, re.M)[1]
         self.assertEqual(re.search(r"^const GLASS = '(\w+)';", viewer, re.M)[1], name)
         self.assertEqual(float(re.search(r"^const GLASS_ROUGHNESS = ([0-9.]+);", viewer, re.M)[1]), float(roughness))
-        self.assertIn(f"const GLASS = '{name}';", (ROOT / "site" / "stress.js").read_text(encoding="utf-8"))
+        self.assertIn("isPane(m.name)", (ROOT / "site" / "stress.js").read_text(encoding="utf-8"))
+        smoke = re.search(r'^SMOKE_MATERIAL_NAME = "(\w+)"', common, re.M)[1]
+        self.assertEqual(re.search(r"^const SMOKE = '(\w+)';", viewer, re.M)[1], smoke)
+        self.assertIn(f'SMOKE_MATERIAL = "{smoke}"', (ROOT / "tools" / "check_site.py").read_text(encoding="utf-8"))
 
     def test_the_vendored_shader_has_the_lines_the_glass_shader_replaces(self):
         three = (ROOT / "site" / "vendor" / "three" / "build" / "three.module.js").read_text(encoding="utf-8")

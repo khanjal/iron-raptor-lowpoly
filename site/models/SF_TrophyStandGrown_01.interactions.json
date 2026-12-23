@@ -1,0 +1,49 @@
+{
+ "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
+ "id": "SF_TrophyStandGrown_01",
+ "space": "blender",
+ "parts": {},
+ "slots": {
+  "Plaque": {
+   "position": [
+    0,
+    -0.4278,
+    0.135
+   ],
+   "size": [
+    0.2444,
+    0.002,
+    0.08
+   ],
+   "part": null
+  },
+  "Tall": {
+   "position": [
+    0,
+    0,
+    0.48
+   ],
+   "size": [
+    0.55,
+    0.55,
+    1.0
+   ],
+   "part": null
+  }
+ },
+ "emitters": {
+  "Light_Tall": {
+   "kind": "light",
+   "position": [
+    0.0,
+    0.0,
+    1.51
+   ],
+   "colour": "cool",
+   "range": 1.5
+  }
+ },
+ "surfaces": [
+  "Lamp_Tall"
+ ]
+}
