@@ -258,6 +258,7 @@ What moves is its own part, checked at both ends and the first tenth of travel: 
 
 ### The files and the tests
 
+- **A tidied generator rebuilds the same GLBs**: compare them after a refactor. A door lost its window with every test passing (`test_each_side_door_keeps_its_window`).
 - **The file is the script's.** Rebuild after the last edit and compare: a fix that never reached the GLB is not a fix. A full `build_all.py` must not bring back old shapes or old `interactions.json` entries.
 - **A rebuild leaves the site complete**: a file published under an older name is kept when a build writes over it (`catalog.KEPT_OLD`, `tests/test_rename_keeps.py`).
 - **A test reads every mesh.** A GLB with outfits has one mesh each; `meshes[0]` leaves the others unchecked.

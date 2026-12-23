@@ -14,77 +14,92 @@ RED, STRIPE_COLOUR, INK = rp.US["fire_paint"]["red"]
 STRIPE = [(1.34, 1.52, STRIPE_COLOUR)]
 
 
+CAB_FRONT, CAB_REAR = (CAB_Y0 + 0.13, -3.62), (-3.44, -2.12)          # the two doorways, front and back edge
+
+
+def _paint(p, s, x_out, a, b):
+    """The stripe on a door, and the mirror's arms off the front one."""
+    for lo, hi, colour in STRIPE:
+        mark = fv.rect(a + 0.004, b - 0.004, lo, hi)
+        fv.inlay(p, s, abs(x_out), (mark, [(colour, mark, [])]))
+    if a < -4.0:                                                             # the mirror's arms off the front door
+        for z in (BELT - 0.15, BELT - 0.06):
+            fv._rod(p, fv.BLK, (s * (HW - 0.02), a + 0.07, BELT - 0.12), (s * (HW + 0.19), a + 0.02, z), 0.025)
+
+def _frames(p, s, ya, yb):
+    """The door's upright frame beside its window, leaning as the window does."""
+    out = [(HW - 0.045, BELT), (HW - 0.09, TOP - 0.06)]
+    fv.hexa(p, RED, *[[(s * (x - d), y, z) for x, z, d in ((out[0][0], out[0][1], 0), (out[1][0], out[1][1], 0),
+                                                           (out[1][0], out[1][1], 0.03), (out[0][0], out[0][1], 0.03))]
+                      for y in (ya, yb)])
+
+def _front_door(p, s, x_out, a, b):
+    _paint(p, s, x_out, a, b)
+    _frames(p, s, CAB_FRONT[1] - 0.072, CAB_FRONT[1] - 0.003)
+
+def _rear_door(p, s, x_out, a, b):
+    _paint(p, s, x_out, a, b)
+    _frames(p, s, CAB_REAR[0] - 0.028, CAB_REAR[0] + 0.102)
+    _frames(p, s, CAB_REAR[1] - 0.092, CAB_REAR[1] - 0.003)
+
+
+def _cab_wall(p, s, screen, wide):
+    """One side of the cab's shell round its two doorways."""
+    y0 = CAB_Y0
+    fv.screen_pillar(p, RED, s, screen, wide, ((HW - 0.045, CAB_FRONT[0] + 0.07, BELT), (HW - 0.09, CAB_FRONT[0] + 0.26, TOP - 0.08)), 0.07)
+    rp.skirt(p, s, HW, y0, CAB_FRONT[0] - 0.035, 0.62, 0.95, RED)
+    for lo, hi, colour in rp.bands(0.95, BELT - 0.14, STRIPE, RED):
+        fv.span(p, colour, s * (HW - 0.06), s * HW, y0, CAB_FRONT[0] - 0.035, lo, hi)
+        for a, b in ((CAB_FRONT[1] + 0.003, CAB_REAR[0] - 0.029), (CAB_REAR[1] + 0.003, CAB_Y1)):
+            fv.span(p, colour, s * (HW - 0.06), s * HW, a, b, lo, hi)
+    for a, b in ((y0, CAB_FRONT[0] - 0.035), (CAB_FRONT[1] + 0.003, CAB_REAR[0] - 0.029), (CAB_REAR[1] + 0.003, CAB_Y1)):
+        rings = [[(s * (HW - 0.06), y, BELT - 0.14), (s * HW, y, BELT - 0.14), (s * (HW - 0.042), y, BELT), (s * (HW - 0.061), y, BELT)]
+                 for y in (a, b)]
+        fv.hexa(p, RED, *rings)
+    edge, arch = CAB_REAR[0] - 0.029, R + rp.ARCH_GAP                                # the post's foot follows the wheel's arch
+    curve = [(y, R + (arch * arch - (y - FRONT_Y) ** 2) ** 0.5) for y in (FRONT_Y - arch + 0.015, edge - 0.04, edge)]
+    fv.prism(p, RED, [(CAB_FRONT[1] + 0.003, 0.62), (curve[0][0] - 0.01, 0.62)] + curve + [(edge, 0.951), (CAB_FRONT[1] + 0.003, 0.951)],
+             s * (HW - 0.06), s * HW)
+    fv.span(p, RED, s * (HW - 0.06), s * HW, CAB_REAR[1] + 0.003, CAB_Y1, 0.62, 0.95)
+
+
+def _cab_doors(p, s, side):
+    """The inside of the A pillar, the fill over the wheel and the two doors of one side."""
+    y0 = CAB_Y0
+    fv.span(p, fv.BLK, s * (HW - 0.14), s * (HW - 0.125), CAB_REAR[1] - 0.02, CAB_REAR[1] + 0.02, BELT - 0.02, TOP - 0.05)   # the rear door's stop
+    fv.prism(p, RED, [(y0 + 0.13, BELT), (y0 + 0.25, TOP - 0.06), (CAB_FRONT[0] + 0.3, TOP - 0.06), (CAB_FRONT[0] + 0.16, BELT)],        # inside the A pillar
+             s * (HW - 0.17), s * (HW - 0.155))
+    arch = R + rp.ARCH_GAP
+    over = [CAB_REAR[0] + (CAB_REAR[1] - CAB_REAR[0]) * k / 10 for k in range(11)]
+    under = [(y, max(0.72, R + max(0.0, arch * arch - (y - FRONT_Y) ** 2) ** 0.5)) for y in over]
+    sill = R + arch + 0.065
+    fill = [(CAB_REAR[0] - 0.029, under[0][1])] + under + [(CAB_REAR[1] + 0.003, under[-1][1]), (CAB_REAR[1] + 0.003, sill - 0.0004), (CAB_REAR[0] - 0.029, sill - 0.0004)]
+    fv.prism(p, RED, fill, s * (HW - 0.06), s * HW)
+    low = [(CAB_REAR[0], sill), (CAB_REAR[1], sill)]
+    fv.door(p, f"{fv.FRONT_DOOR}{side}", s, RED, (s * (HW - fv.DOOR_R), CAB_FRONT[0], 1.3), [(CAB_FRONT[0], 0.72), (CAB_FRONT[1], 0.72)], [(y0, BELT), (CAB_Y1, BELT)],
+            (HW - 0.045, HW - 0.09, TOP - 0.08, (CAB_FRONT[0] + 0.07, CAB_FRONT[0] + 0.26, CAB_FRONT[1] - 0.07, CAB_FRONT[1] - 0.07)), limit=75.0,
+            mirror_at=(fv.BLK, HW + 0.16, CAB_FRONT[0] + 0.05, BELT - 0.16), extra=_front_door, sides=8)
+    fv.door(p, f"Door_R{side}", s, RED, (s * (HW - fv.DOOR_R), CAB_REAR[0], 1.3), low,
+            [(y0, BELT), (CAB_Y1, BELT)],
+            (HW - 0.045, HW - 0.09, TOP - 0.08, (CAB_REAR[0] + 0.1, CAB_REAR[0] + 0.12, CAB_REAR[1] - 0.09, CAB_REAR[1] - 0.09)), limit=75.0,
+            extra=_rear_door, sides=8)
+    rp.arch_trim(p, s, HW, HW - 0.42, FRONT_Y, R, 0.62)
+    fv.span(p, RED, s * (HW - 0.13), s * (HW - 0.02), y0 + 0.2, CAB_Y1, TOP - 0.06, TOP + 0.001)     # rail over the doors
+    fv.span(p, RED, s * (HW - 0.1), s * HW, CAB_FRONT[1] + 0.003, CAB_REAR[0] - 0.029, BELT - 0.001, TOP - 0.02)
+    fv.span(p, RED, s * (HW - 0.1), s * HW, CAB_REAR[1] + 0.003, CAB_Y1, BELT - 0.001, TOP - 0.02)
+    fv.span(p, fv.TRIM, s * (HW - 0.28), s * (HW - 0.01), CAB_FRONT[0] + 0.02, CAB_FRONT[1] - 0.04, 0.56, 0.62)    # the step
+    for y in (CAB_FRONT[0] + 0.1, CAB_FRONT[1] - 0.14):                                  # its irons off the frame
+        fv.span(p, fv.DARK, s * 0.44, s * (HW - 0.27), y, y + 0.06, 0.565, 0.61)
+
+
 def cab_shell(p):
     """Front panel with the grille, curved windscreen, sides with four doors, the raised roof and the bumper."""
     y0 = CAB_Y0
     screen = ((y0 + 0.02, BELT + 0.005), (y0 + 0.2, TOP - 0.008))
     wide = (HW - 0.1, HW - 0.15)
-    front, rear = (y0 + 0.13, -3.62), (-3.44, -2.12)
     for s, side in ((1, "L"), (-1, "R")):
-        fv.screen_pillar(p, RED, s, screen, wide, ((HW - 0.045, front[0] + 0.07, BELT), (HW - 0.09, front[0] + 0.26, TOP - 0.08)), 0.07)
-        rp.skirt(p, s, HW, y0, front[0] - 0.035, 0.62, 0.95, RED)
-        for lo, hi, colour in rp.bands(0.95, BELT - 0.14, STRIPE, RED):
-            fv.span(p, colour, s * (HW - 0.06), s * HW, y0, front[0] - 0.035, lo, hi)
-            for a, b in ((front[1] + 0.003, rear[0] - 0.029), (rear[1] + 0.003, CAB_Y1)):
-                fv.span(p, colour, s * (HW - 0.06), s * HW, a, b, lo, hi)
-        for a, b in ((y0, front[0] - 0.035), (front[1] + 0.003, rear[0] - 0.029), (rear[1] + 0.003, CAB_Y1)):
-            rings = [[(s * (HW - 0.06), y, BELT - 0.14), (s * HW, y, BELT - 0.14), (s * (HW - 0.042), y, BELT), (s * (HW - 0.061), y, BELT)]
-                     for y in (a, b)]
-            fv.hexa(p, RED, *rings)
-        edge, arch = rear[0] - 0.029, R + rp.ARCH_GAP                                # the post's foot follows the wheel's arch
-        curve = [(y, R + (arch * arch - (y - FRONT_Y) ** 2) ** 0.5) for y in (FRONT_Y - arch + 0.015, edge - 0.04, edge)]
-        fv.prism(p, RED, [(front[1] + 0.003, 0.62), (curve[0][0] - 0.01, 0.62)] + curve + [(edge, 0.951), (front[1] + 0.003, 0.951)],
-                 s * (HW - 0.06), s * HW)
-        fv.span(p, RED, s * (HW - 0.06), s * HW, rear[1] + 0.003, CAB_Y1, 0.62, 0.95)
-
-        def paint(p, s, x_out, a, b):
-            for lo, hi, colour in STRIPE:
-                mark = fv.rect(a + 0.004, b - 0.004, lo, hi)
-                fv.inlay(p, s, abs(x_out), (mark, [(colour, mark, [])]))
-            if a < -4.0:                                                             # the mirror's arms off the front door
-                for z in (BELT - 0.15, BELT - 0.06):
-                    fv._rod(p, fv.BLK, (s * (HW - 0.02), a + 0.07, BELT - 0.12), (s * (HW + 0.19), a + 0.02, z), 0.025)
-
-        def frames(p, s, ya, yb):
-            """The door's upright frame beside its window, leaning as the window does."""
-            out = [(HW - 0.045, BELT), (HW - 0.09, TOP - 0.06)]
-            fv.hexa(p, RED, *[[(s * (x - d), y, z) for x, z, d in ((out[0][0], out[0][1], 0), (out[1][0], out[1][1], 0),
-                                                                   (out[1][0], out[1][1], 0.03), (out[0][0], out[0][1], 0.03))]
-                              for y in (ya, yb)])
-
-        def front_door(p, s, x_out, a, b):
-            paint(p, s, x_out, a, b)
-            frames(p, s, front[1] - 0.072, front[1] - 0.003)
-
-        def rear_door(p, s, x_out, a, b):
-            paint(p, s, x_out, a, b)
-            frames(p, s, rear[0] - 0.028, rear[0] + 0.102)
-            frames(p, s, rear[1] - 0.092, rear[1] - 0.003)
-
-        fv.span(p, fv.BLK, s * (HW - 0.14), s * (HW - 0.125), rear[1] - 0.02, rear[1] + 0.02, BELT - 0.02, TOP - 0.05)   # the rear door's stop
-        fv.prism(p, RED, [(y0 + 0.13, BELT), (y0 + 0.25, TOP - 0.06), (front[0] + 0.3, TOP - 0.06), (front[0] + 0.16, BELT)],        # inside the A pillar
-                 s * (HW - 0.17), s * (HW - 0.155))
-        arch = R + rp.ARCH_GAP
-        over = [rear[0] + (rear[1] - rear[0]) * k / 10 for k in range(11)]
-        under = [(y, max(0.72, R + max(0.0, arch * arch - (y - FRONT_Y) ** 2) ** 0.5)) for y in over]
-        sill = R + arch + 0.065
-        fill = [(rear[0] - 0.029, under[0][1])] + under + [(rear[1] + 0.003, under[-1][1]), (rear[1] + 0.003, sill - 0.0004), (rear[0] - 0.029, sill - 0.0004)]
-        fv.prism(p, RED, fill, s * (HW - 0.06), s * HW)
-        low = [(rear[0], sill), (rear[1], sill)]
-        fv.door(p, f"{fv.FRONT_DOOR}{side}", s, RED, (s * (HW - fv.DOOR_R), front[0], 1.3), [(front[0], 0.72), (front[1], 0.72)], [(y0, BELT), (CAB_Y1, BELT)],
-                (HW - 0.045, HW - 0.09, TOP - 0.08, (front[0] + 0.07, front[0] + 0.26, front[1] - 0.07, front[1] - 0.07)), limit=75.0,
-                mirror_at=(fv.BLK, HW + 0.16, front[0] + 0.05, BELT - 0.16), extra=front_door, sides=8)
-        fv.door(p, f"Door_R{side}", s, RED, (s * (HW - fv.DOOR_R), rear[0], 1.3), low,
-                [(y0, BELT), (CAB_Y1, BELT)],
-                (HW - 0.045, HW - 0.09, TOP - 0.08, (rear[0] + 0.1, rear[0] + 0.12, rear[1] - 0.09, rear[1] - 0.09)), limit=75.0,
-                extra=rear_door, sides=8)
-        rp.arch_trim(p, s, HW, HW - 0.42, FRONT_Y, R, 0.62)
-        fv.span(p, RED, s * (HW - 0.13), s * (HW - 0.02), y0 + 0.2, CAB_Y1, TOP - 0.06, TOP + 0.001)     # rail over the doors
-        fv.span(p, RED, s * (HW - 0.1), s * HW, front[1] + 0.003, rear[0] - 0.029, BELT - 0.001, TOP - 0.02)
-        fv.span(p, RED, s * (HW - 0.1), s * HW, rear[1] + 0.003, CAB_Y1, BELT - 0.001, TOP - 0.02)
-        fv.span(p, fv.TRIM, s * (HW - 0.28), s * (HW - 0.01), front[0] + 0.02, front[1] - 0.04, 0.56, 0.62)    # the step
-        for y in (front[0] + 0.1, front[1] - 0.14):                                  # its irons off the frame
-            fv.span(p, fv.DARK, s * 0.44, s * (HW - 0.27), y, y + 0.06, 0.565, 0.61)
+        _cab_wall(p, s, screen, wide)
+        _cab_doors(p, s, side)
     fv.pane(p, *wide, *screen, -1)
     for s in (-1, 1):
         fv._rod(p, fv.BLK, (s * 0.2, y0 - 0.02, BELT + 0.03), (s * 0.55, y0 + 0.07, BELT + 0.35), 0.018)
@@ -179,39 +194,37 @@ def pump_panel(p):
     fv.span(p, fv.DARK, -HW + 0.1, HW - 0.1, y0 + 0.1, y1 - 0.1, 2.318, 2.36)
 
 
-def body(p):
-    """Lockers down both sides, the hose bed between them, ladders, suction hoses and the rear step."""
-    y0, y1 = -0.78, 4.45
-    top, split, deep = 2.25, 1.20, 0.52
-    lockers = [(-0.68, 0.45, 0.78, 2.14), (0.55, 1.72, 0.78, 2.14), (1.84, 3.06, 1.36, 2.14), (3.18, 4.35, 0.78, 2.14)]
-    number = 0
-    for s, side in ((1, "L"), (-1, "R")):
-        low = [(a, b) for a, b, c, _ in lockers if c < split]
-        cuts = [y0] + [v for hole in low for v in hole] + [y1]
-        for a, b in zip(cuts[::2], cuts[1::2]):
-            rp.skirt(p, s, HW, a, b, 0.66, split, RED, [(REAR_Y, R)] if a < REAR_Y < b else [])
-        for a, b, c, _ in lockers:
-            if c < split:
-                fv.span(p, RED, s * (HW - rp.WALL), s * HW, a, b, 0.66, c)
-        rp.wall(p, s, HW, y0, y1, split, top, RED, lockers, STRIPE)
-        for k, (a, b, c, d) in enumerate(lockers, 1):
-            number += 1
-            rp.compartment(p, f"Locker_{side}{k}", s, HW, a, b, c, d, RED, f"Cargo_{number}", STRIPE, depth=deep)
-        rp.arch_trim(p, s, HW, HW - 0.7, REAR_Y, R, 0.66)
-        fv.span(p, fv.TRIM, s * (HW - deep - 0.03), s * (HW + 0.004), y0 - 0.005, y1, top - 0.002, top + 0.03)   # tread plate caps
-    inner = HW - deep
-    fv.span(p, RED, -inner - 0.02, inner + 0.02, y0, y0 + 0.05, 0.9, 2.25)
-    fv.span(p, fv.DARK, -inner - 0.01, inner + 0.01, y0 + 0.04, y1 - 0.01, 1.50, 1.56)                           # the hose bed's floor
+BODY = (-0.78, 4.45, 2.25, 1.20, 0.52)          # front, back, top, where the lockers' wall starts, their depth
+
+
+def _side(p, s, side, lockers, first):
+    """One side of the body: skirt, locker wall and its lockers, numbered after `first`."""
+    y0, y1, top, split, deep = BODY
+    low = [(a, b) for a, b, c, _ in lockers if c < split]
+    cuts = [y0] + [v for hole in low for v in hole] + [y1]
+    for a, b in zip(cuts[::2], cuts[1::2]):
+        rp.skirt(p, s, HW, a, b, 0.66, split, RED, [(REAR_Y, R)] if a < REAR_Y < b else [])
+    for a, b, c, _ in lockers:
+        if c < split:
+            fv.span(p, RED, s * (HW - rp.WALL), s * HW, a, b, 0.66, c)
+    rp.wall(p, s, HW, y0, y1, split, top, RED, lockers, STRIPE)
+    for k, (a, b, c, d) in enumerate(lockers, 1):
+        rp.compartment(p, f"Locker_{side}{k}", s, HW, a, b, c, d, RED, f"Cargo_{first + k}", STRIPE, depth=deep)
+    rp.arch_trim(p, s, HW, HW - 0.7, REAR_Y, R, 0.66)
+    fv.span(p, fv.TRIM, s * (HW - deep - 0.03), s * (HW + 0.004), y0 - 0.005, y1, top - 0.002, top + 0.03)   # tread plate caps
+
+
+def _hose_bed(p, y0, y1):
     for k in range(5):
         x = -0.54 + k * 0.27
         colour = "linen" if k % 2 == 0 else "hay"
         for j, z in enumerate((1.56, 1.76)):
             fv.span(p, colour, x - 0.115, x + 0.115, y0 + 0.14 + 0.05 * j, y1 - 0.12 - 0.04 * ((j + k) % 3), z, z + 0.2 - 0.05 * j)
         fv.span(p, fv.TRIM, x - 0.05, x + 0.05, y1 - 0.2, y1 - 0.07, 1.89, 1.96)                                  # couplings
-    fv.span(p, RED, -inner - 0.02, inner + 0.02, y1 - 0.05, y1 - 0.002, 0.70, 1.56)                              # the tail
-    for s in (-1, 1):
-        fv.span(p, RED, s * inner, s * HW, y1 - 0.05, y1 - 0.001, 0.66, top)
-    fv.span(p, fv.TRIM, -inner - 0.01, inner + 0.01, y1 - 0.07, y1 - 0.01, 2.04, 2.12)                           # bar over the bed
+
+
+def _ladders_and_hoses(p, y1, top):
+    """The ground ladders, the suction hoses and the grab rails."""
     # two ground ladders on the kerb side, in brackets
     for dx, z0, z1 in ((0.04, 2.34, 2.74), (0.17, 2.34, 2.70)):
         x = -(HW - 0.2 - dx)
@@ -233,6 +246,23 @@ def body(p):
         fv._rod(p, fv.TRIM, (s * (HW - 0.06), y1 + 0.05, 1.1), (s * (HW - 0.06), y1 + 0.05, 2.1), 0.035)
         for z in (1.12, 2.08):
             fv._rod(p, fv.TRIM, (s * (HW - 0.06), y1 - 0.02, z), (s * (HW - 0.06), y1 + 0.06, z), 0.03)
+
+
+def body(p):
+    """Lockers down both sides, the hose bed between them, ladders, suction hoses and the rear step."""
+    y0, y1, top, _, deep = BODY
+    lockers = [(-0.68, 0.45, 0.78, 2.14), (0.55, 1.72, 0.78, 2.14), (1.84, 3.06, 1.36, 2.14), (3.18, 4.35, 0.78, 2.14)]
+    for s, side, first in ((1, "L", 0), (-1, "R", len(lockers))):
+        _side(p, s, side, lockers, first)
+    inner = HW - deep
+    fv.span(p, RED, -inner - 0.02, inner + 0.02, y0, y0 + 0.05, 0.9, 2.25)
+    fv.span(p, fv.DARK, -inner - 0.01, inner + 0.01, y0 + 0.04, y1 - 0.01, 1.50, 1.56)                           # the hose bed's floor
+    _hose_bed(p, y0, y1)
+    fv.span(p, RED, -inner - 0.02, inner + 0.02, y1 - 0.05, y1 - 0.002, 0.70, 1.56)                              # the tail
+    for s in (-1, 1):
+        fv.span(p, RED, s * inner, s * HW, y1 - 0.05, y1 - 0.001, 0.66, top)
+    fv.span(p, fv.TRIM, -inner - 0.01, inner + 0.01, y1 - 0.07, y1 - 0.01, 2.04, 2.12)                           # bar over the bed
+    _ladders_and_hoses(p, y1, top)
     rp.rear_step(p, HW, y1, y1 - 0.1, 0.46, 0.66, deep=0.42)
 
 

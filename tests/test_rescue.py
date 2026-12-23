@@ -306,6 +306,11 @@ class Rescue(unittest.TestCase):
                     for drop in (0.006, 0.02, 0.04, 0.055):
                         self.assertTrue(_inside((x, foot - drop), sill), f"{aid} {door}: open at x={x:.2f}, {drop} under the door")
 
+    def test_each_side_door_keeps_its_window(self):
+        for aid in EVERY:
+            if "SideDoor" in sidecar(aid)["parts"]:
+                self.assertTrue(any(node == "SideDoor" and swatch == "glass" for node, _, swatch in coloured(aid)), aid)
+
     def test_the_tankers_word_stands_on_no_slab(self):
         faces = coloured("GV_Fire_Tanker_01")
         found = [w for w in words(faces) if w[0] == 0]

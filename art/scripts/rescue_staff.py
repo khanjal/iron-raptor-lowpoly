@@ -90,7 +90,7 @@ def wagon(name="GV_Ambulance_Classic_01"):
     stripes = [(0.82, 0.875, stripe)]
     rp.wheels(p, [(front, r, hw), (rear, r, hw)], 0.22)
     rp.frame_rails(p, y_nose + 0.1, y1 - 0.05, 0.26, 0.38, half=0.4)
-    rp.nose(p, body, hw, y_nose, y_cowl, 1.02, 1.04, 0.42, front, r, 0.3, stripes, rp.US["words"]["ambulance"], stripe,
+    rp.nose(p, body, hw, y_nose, y_cowl, 1.02, 1.04, 0.42, front, r, 0.3, stripes, word=rp.US["words"]["ambulance"], ink=stripe,
             engine="v8", size=sedans.V8_SIZE)
     rp.cab(p, body, hw, y_cowl, y_cab, 0.45, 1.02, 1.64, stripes)
     for s, face in ((1, "+x"), (-1, "-x")):
@@ -151,12 +151,7 @@ def rear_fender(p, s, hw, y, r):
         fv.hexa(p, RED, section(a), section(b))
 
 
-def classic(name="GV_Fire_Classic_01"):
-    """A 1950s pumper: rounded hood and fenders, open cab, running boards, bell, hose bed."""
-    p = props_lib.Prop(name)
-    hw, r, front, rear, y1 = 1.15, 0.5, -2.45, 2.0, 3.85
-    rp.wheels(p, [(front, r, hw), (rear, r, hw)], 0.28, dual=(1,))
-    rp.frame_rails(p, -3.3, y1 - 0.1, 0.5, 0.68)
+def _old_front(p, hw, r, front, rear):
     for s in (-1, 1):                                                                # rounded front fenders
         arch = r + rp.ARCH_GAP
         angles = [math.pi * (0.04 + 0.92 * k / 10) for k in range(11)]
@@ -170,19 +165,9 @@ def classic(name="GV_Fire_Classic_01"):
         p.cyl(fv.TRIM, (s * 0.68, -3.13, 1.14), 0.13, 0.16, n=12, axis="y")          # headlamps on stalks
         fv.disc(p, "paint_white", "y", (s * 0.68, -3.2112, 1.14), 0.1, 12, -1)
         fv._rod(p, fv.DARK, (s * 0.68, -3.1, 1.04), (s * 0.45, -3.05, 0.95), 0.05)
-    # the radiator shell and the hood over the engine
-    y_grille, y_cowl = -3.3, -1.55
-    p.loft_rings(fv.TRIM, [rounded(y_grille, 0.47, 1.35, 1.7), rounded(y_grille + 0.12, 0.47, 1.35, 1.7)])
-    fv.span(p, fv.TRIM, -0.47, 0.47, y_grille, y_grille + 0.12, 0.66, 1.332)
-    fv.grille(p, 0.36, y_grille - 0.012, 0.78, 1.52, bars=7)
-    for s in (-1, 1):
-        fv.span(p, RED, s * 0.44, s * 0.48, y_grille + 0.12, y_cowl, 0.66, 1.337)     # up to the hood, so it shuts
-    pivot = (0.0, y_cowl, 1.33)
-    with p.part("Hood", pivot=pivot, kind=fv.HINGE, axis="x", limit=-55.0):
-        p.loft_rings(RED, [rounded(y_grille + 0.123, 0.47, 1.34, 1.68), rounded(y_cowl - 0.003, 0.56, 1.34, 1.8)])
-    fv.span(p, fv.DARK, -0.44, 0.44, y_grille + 0.12, y_cowl, 0.66, 0.69)
-    with fv.tag(p, fv.ENGINE):
-        engines.place(p, "v8", (0.0, -2.4, 0.66), scale=sedans.V8_SIZE)
+
+
+def _old_cab(p, y_cowl):
     # open cab: cowl, windscreen frame, floor, seat
     fv.span(p, RED, -0.82, 0.82, y_cowl, y_cowl + 0.3, 0.66, 1.62)
     for s in (-1, 1):                                                             # the door posts beside the cowl
@@ -205,21 +190,58 @@ def classic(name="GV_Fire_Classic_01"):
         fv.bench_seat(p, hips, 0.8, 0.55, 0.62, 0.85, base_from=-0.2)
     for n, at in enumerate(hips, 1):
         fv.seat_mark(p, n, at)
+
+
+def _old_side(p, s, hw, r, rear, y1):
+    """One side of the 1950s body: skirt, pump panel, rear fender and the word."""
+    rp.skirt(p, s, hw, 0.9, y1, 0.62, 1.7, RED, [(rear, r)])
+    fv.span(p, fv.TRIM, s * (hw - 0.06), s * hw, -0.25, 0.9, 0.66, 1.75)        # the pump panel
+    for k, (y, z) in enumerate(((0.0, 1.5), (0.3, 1.5), (0.6, 1.5))):
+        fv.disc(p, "gold", "x", (s * (hw + 0.004), y, z), 0.1, 10, s, deep=0.03)
+        fv.disc(p, "label_white", "x", (s * (hw + 0.0055), y, z), 0.07, 10, s)
+    for y, z in ((0.1, 1.05), (0.55, 1.05)):
+        p.cyl("gold", (s * (hw + 0.04), y, z), 0.11, 0.09, n=10, axis="x")
+        fv.disc(p, fv.BLK, "x", (s * (hw + 0.086), y, z), 0.04, 8, s)
+    rp.arch_trim(p, s, hw, hw - 0.6, rear, r, 0.62)
+    rear_fender(p, s, hw, rear, r)
+    rp.panel(p, RED, "+x" if s > 0 else "-x", s * (hw + 0.008), 2.7, 3.7, 1.35, 1.62, deep=0.02, text=FIRE, ink=INK, h=0.18,
+             foot=1.39)
+
+
+def _old_bell(p, y_cowl):
+    for s in (-1, 1):                                                                # the bell's yoke on the cowl
+        fv._rod(p, fv.TRIM, (s * 0.17, y_cowl + 0.03, 1.6), (s * 0.17, y_cowl + 0.03, 2.15), 0.035)
+        fv._rod(p, fv.TRIM, (s * 0.17, y_cowl + 0.03, 2.135), (s * 0.17, y_cowl - 0.07, 2.135), 0.03)   # its arms, forward of the glass
+    fv._rod(p, fv.TRIM, (-0.17, y_cowl - 0.07, 2.135), (0.17, y_cowl - 0.07, 2.135), 0.025)
+    with p.part("Bell", pivot=(0.0, y_cowl - 0.07, 2.135), kind=fv.HINGE, axis="x", limit=40.0):
+        p.loft_rings("gold", [[V((rad * math.cos(math.tau * k / 12), y_cowl - 0.07 + rad * math.sin(math.tau * k / 12), z))
+                               for k in range(12)] for z, rad in ((1.875, 0.15), (1.935, 0.11), (2.075, 0.09), (2.13, 0.03))])
+
+
+def classic(name="GV_Fire_Classic_01"):
+    """A 1950s pumper: rounded hood and fenders, open cab, running boards, bell, hose bed."""
+    p = props_lib.Prop(name)
+    hw, r, front, rear, y1 = 1.15, 0.5, -2.45, 2.0, 3.85
+    rp.wheels(p, [(front, r, hw), (rear, r, hw)], 0.28, dual=(1,))
+    rp.frame_rails(p, -3.3, y1 - 0.1, 0.5, 0.68)
+    _old_front(p, hw, r, front, rear)
+    # the radiator shell and the hood over the engine
+    y_grille, y_cowl = -3.3, -1.55
+    p.loft_rings(fv.TRIM, [rounded(y_grille, 0.47, 1.35, 1.7), rounded(y_grille + 0.12, 0.47, 1.35, 1.7)])
+    fv.span(p, fv.TRIM, -0.47, 0.47, y_grille, y_grille + 0.12, 0.66, 1.332)
+    fv.grille(p, 0.36, y_grille - 0.012, 0.78, 1.52, bars=7)
+    for s in (-1, 1):
+        fv.span(p, RED, s * 0.44, s * 0.48, y_grille + 0.12, y_cowl, 0.66, 1.337)     # up to the hood, so it shuts
+    pivot = (0.0, y_cowl, 1.33)
+    with p.part("Hood", pivot=pivot, kind=fv.HINGE, axis="x", limit=-55.0):
+        p.loft_rings(RED, [rounded(y_grille + 0.123, 0.47, 1.34, 1.68), rounded(y_cowl - 0.003, 0.56, 1.34, 1.8)])
+    fv.span(p, fv.DARK, -0.44, 0.44, y_grille + 0.12, y_cowl, 0.66, 0.69)
+    with fv.tag(p, fv.ENGINE):
+        engines.place(p, "v8", (0.0, -2.4, 0.66), scale=sedans.V8_SIZE)
+    _old_cab(p, y_cowl)
     # body: lockers each side, pump panel, hose bed, rear fenders
-    number = 0
-    for s, side in ((1, "L"), (-1, "R")):
-        rp.skirt(p, s, hw, 0.9, y1, 0.62, 1.7, RED, [(rear, r)])
-        fv.span(p, fv.TRIM, s * (hw - 0.06), s * hw, -0.25, 0.9, 0.66, 1.75)        # the pump panel
-        for k, (y, z) in enumerate(((0.0, 1.5), (0.3, 1.5), (0.6, 1.5))):
-            fv.disc(p, "gold", "x", (s * (hw + 0.004), y, z), 0.1, 10, s, deep=0.03)
-            fv.disc(p, "label_white", "x", (s * (hw + 0.0055), y, z), 0.07, 10, s)
-        for y, z in ((0.1, 1.05), (0.55, 1.05)):
-            p.cyl("gold", (s * (hw + 0.04), y, z), 0.11, 0.09, n=10, axis="x")
-            fv.disc(p, fv.BLK, "x", (s * (hw + 0.086), y, z), 0.04, 8, s)
-        rp.arch_trim(p, s, hw, hw - 0.6, rear, r, 0.62)
-        rear_fender(p, s, hw, rear, r)
-        rp.panel(p, RED, "+x" if s > 0 else "-x", s * (hw + 0.008), 2.7, 3.7, 1.35, 1.62, deep=0.02, text=FIRE, ink=INK, h=0.18,
-                 foot=1.39)
+    for s in (1, -1):
+        _old_side(p, s, hw, r, rear, y1)
     fv.span(p, RED, -hw, hw, -0.3, -0.25, 0.66, 1.75)
     fv.span(p, RED, -hw, hw, y1 - 0.05, y1 - 0.001, 0.62, 1.7)
     fv.span(p, fv.DARK, -hw + 0.02, hw - 0.02, -0.26, y1 - 0.04, 1.2, 1.26)         # the hose bed's floor
@@ -233,13 +255,7 @@ def classic(name="GV_Fire_Classic_01"):
     fv._barrel(p, fv.TYRE, (hw + 0.06, 2.3, 1.78), 0.08, 3.0, "y", n=10)
     for y in (1.0, 3.6):
         fv.span(p, fv.DARK, hw - 0.01, hw + 0.07, y, y + 0.05, 1.75, 1.8)
-    for s in (-1, 1):                                                                # the bell's yoke on the cowl
-        fv._rod(p, fv.TRIM, (s * 0.17, y_cowl + 0.03, 1.6), (s * 0.17, y_cowl + 0.03, 2.15), 0.035)
-        fv._rod(p, fv.TRIM, (s * 0.17, y_cowl + 0.03, 2.135), (s * 0.17, y_cowl - 0.07, 2.135), 0.03)   # its arms, forward of the glass
-    fv._rod(p, fv.TRIM, (-0.17, y_cowl - 0.07, 2.135), (0.17, y_cowl - 0.07, 2.135), 0.025)
-    with p.part("Bell", pivot=(0.0, y_cowl - 0.07, 2.135), kind=fv.HINGE, axis="x", limit=40.0):
-        p.loft_rings("gold", [[V((rad * math.cos(math.tau * k / 12), y_cowl - 0.07 + rad * math.sin(math.tau * k / 12), z))
-                               for k in range(12)] for z, rad in ((1.875, 0.15), (1.935, 0.11), (2.075, 0.09), (2.13, 0.03))])
+    _old_bell(p, y_cowl)
     fv.span(p, fv.TRIM, -0.9, 0.9, -3.5, -3.34, 0.55, 0.7)                           # bumper
     for s in (-1, 1):
         fv.span(p, fv.DARK, s * 0.34, s * 0.44, -3.35, -3.2, 0.56, 0.66)

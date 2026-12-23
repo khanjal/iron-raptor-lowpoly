@@ -3,7 +3,6 @@
 This is the **US** set (models tagged `us`). Maps elsewhere would get their own sets, handled one country at a time; none is built now.
 What differs by country (lamp colours, lettering, paint and stripes) is one table, `COUNTRIES`, at the top of the script.
 
-The rough shapes of the first look are `art/scripts/fire_ems_rough.py` (sheets in `out/fire-ems/`).
 
 ## Warning lamps
 

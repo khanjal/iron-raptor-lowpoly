@@ -125,29 +125,52 @@ def rear_doors(p, hw, y1, floor, z_top, body, stripes, half, win=None):
         fv.span(p, fv.BLK, -half, half, y1 - rp.SKIN - 0.012, y1 - rp.SKIN - 0.002, z0_, z1_)
 
 
+MODULE = (0.50, 1.0, 2.32)          # the box: skirt's foot, where the wall starts, where the word's panel starts
+
+
+def _module_side(p, s, hw, y0, y1, floor, z_top, paint, rear_y, r, lockers):
+    """One side wall of the box, with its openings, the word and the wheel arch."""
+    body, stripes, ink = paint_of(paint)
+    word = rp.US["words"]["ambulance"]
+    zb, split, z_word = MODULE
+    side_door = (y0 + 0.14, y0 + 0.94)
+    holes = [(a, b, c, d) for side, a, b, c, d, *_ in lockers if side == s]
+    if s < 0:
+        holes.append((*side_door, floor - 0.02, z_word - 0.04))
+    low_holes = [(a, b) for a, b, c, _ in holes if c < split]
+    cuts = [y0] + [v for a, b in sorted(low_holes) for v in (a, b)] + [y1]
+    for a, b in zip(cuts[::2], cuts[1::2]):
+        if b - a > 0.001:
+            arches = [(rear_y, r)] if a < rear_y < b else []
+            rp.skirt(p, s, hw, a, b, zb, split, body, arches)
+    for a, b, c, _ in holes:
+        if c < split:
+            fv.span(p, body, s * (hw - rp.WALL), s * hw, a, b, zb, c)
+    rp.wall(p, s, hw, y0, y1, split, z_word, body, holes, stripes)
+    rp.panel(p, body, "+x" if s > 0 else "-x", s * hw, y0, y1, z_word, z_top, text=word, ink=ink, h=0.24, foot=z_word + 0.03)
+    rp.arch_trim(p, s, hw, hw - 0.68, rear_y, r, zb)
+
+
+def _module_lamps(p, hw, y0, y1, z_top):
+    # lamps: upper corners front, sides and rear, the clear one in front and the amber behind
+    z = z_top - 0.12
+    for s in (-1, 1):
+        rp.lamp_box(p, "main", (s * (hw - 0.22), y0 - 0.02, z + 0.02), (0.26, 0.045, 0.14))
+        rp.lamp_box(p, "main", (s * (hw - 0.22), y1 + 0.02, z_top - 0.09), (0.26, 0.045, 0.14), rear=True)
+        for y in (y0 + 0.24, y1 - 0.24):
+            rp.lamp_box(p, "main", (s * (hw + 0.02), y, z), (0.045, 0.26, 0.14))
+    rp.lamp_box(p, "front_centre", (0.0, y0 - 0.02, z + 0.02), (0.26, 0.045, 0.14))
+    rp.lamp_box(p, "rear_centre", (0.0, y1 + 0.02, z_top - 0.09), (0.26, 0.045, 0.14), rear=True)
+
+
 def module(p, hw, y0, y1, floor, z_top, paint, rear_y, r, lockers):
     """The box of a Type I or III ambulance: a room one walks into, with its side door on the kerb side, rear doors and lockers."""
     body, stripes, ink = paint_of(paint)
     word = rp.US["words"]["ambulance"]
-    zb, split = 0.50, 1.0
-    z_word = 2.32
+    z_word = MODULE[2]
     side_door = (y0 + 0.14, y0 + 0.94)
     for s in (-1, 1):
-        holes = [(a, b, c, d) for side, a, b, c, d, *_ in lockers if side == s]
-        if s < 0:
-            holes.append((*side_door, floor - 0.02, z_word - 0.04))
-        low_holes = [(a, b) for a, b, c, _ in holes if c < split]
-        cuts = [y0] + [v for a, b in sorted(low_holes) for v in (a, b)] + [y1]
-        for a, b in zip(cuts[::2], cuts[1::2]):
-            if b - a > 0.001:
-                arches = [(rear_y, r)] if a < rear_y < b else []
-                rp.skirt(p, s, hw, a, b, zb, split, body, arches)
-        for a, b, c, _ in holes:
-            if c < split:
-                fv.span(p, body, s * (hw - rp.WALL), s * hw, a, b, zb, c)
-        rp.wall(p, s, hw, y0, y1, split, z_word, body, holes, stripes)
-        rp.panel(p, body, "+x" if s > 0 else "-x", s * hw, y0, y1, z_word, z_top, text=word, ink=ink, h=0.24, foot=z_word + 0.03)
-        rp.arch_trim(p, s, hw, hw - 0.68, rear_y, r, zb)
+        _module_side(p, s, hw, y0, y1, floor, z_top, paint, rear_y, r, lockers)
     for n, (s, a, b, c, d, role) in enumerate(lockers, 1):
         rp.compartment(p, role, s, hw, a, b, c, d, body, f"Cargo_{n}", stripes)
     rp.flush_door(p, "SideDoor", -1, hw, *side_door, floor - 0.02, z_word - 0.04, body, stripes, window=(floor + 0.95, floor + 1.4))
@@ -170,15 +193,7 @@ def module(p, hw, y0, y1, floor, z_top, paint, rear_y, r, lockers):
     cabinets(p, floor, inside, y0 + 0.95, y1 - 0.9, z_top)
     bench(p, floor, inside, y0 + 1.1, y1 - 0.9, z_top)
     fv.FACTS[p.name][fv.CEILING] = z_top
-    # lamps: upper corners front, sides and rear, the clear one in front and the amber behind
-    z = z_top - 0.12
-    for s in (-1, 1):
-        rp.lamp_box(p, "main", (s * (hw - 0.22), y0 - 0.02, z + 0.02), (0.26, 0.045, 0.14))
-        rp.lamp_box(p, "main", (s * (hw - 0.22), y1 + 0.02, z_top - 0.09), (0.26, 0.045, 0.14), rear=True)
-        for y in (y0 + 0.24, y1 - 0.24):
-            rp.lamp_box(p, "main", (s * (hw + 0.02), y, z), (0.045, 0.26, 0.14))
-    rp.lamp_box(p, "front_centre", (0.0, y0 - 0.02, z + 0.02), (0.26, 0.045, 0.14))
-    rp.lamp_box(p, "rear_centre", (0.0, y1 + 0.02, z_top - 0.09), (0.26, 0.045, 0.14), rear=True)
+    _module_lamps(p, hw, y0, y1, z_top)
 
 
 def face_lamps(p, hw, y_nose, z_grille, z_fender):
@@ -188,14 +203,14 @@ def face_lamps(p, hw, y_nose, z_grille, z_fender):
         rp.lamp_box(p, "main", (s * (hw + 0.012), y_nose + 0.2, z_fender), (0.04, 0.17, 0.09))
 
 
-def truck_ambulance(p, paint, cab_hw, box_hw, y_nose, y_cowl, y_cab, box, rear_y, lockers, r=0.43, seam=0.1):
+def truck_ambulance(p, paint, cab_hw, box_hw, y_nose, y_cowl, y_cab, box, rear_y, lockers, r=0.43):
     """A chassis-cab with a box behind it (Types I and III)."""
     body, stripes, ink = paint_of(paint)
     front_y = y_cowl - (r + rp.ARCH_GAP) - 0.015
     rp.wheels(p, [(front_y, r, cab_hw), (rear_y, r, box_hw)], 0.27, dual=(1,), n=10)
     floor, zb = 0.72, 0.55
     rp.frame_rails(p, y_nose + 0.1, box[1] - 0.05, 0.36, 0.52)
-    rp.nose(p, body, cab_hw, y_nose, y_cowl, 1.40, 1.50, 0.66, front_y, r, zb, stripes, rp.US["words"]["ambulance"], ink)
+    rp.nose(p, body, cab_hw, y_nose, y_cowl, 1.40, 1.50, 0.66, front_y, r, zb, stripes, word=rp.US["words"]["ambulance"], ink=ink)
     rp.cab(p, body, cab_hw, y_cowl, y_cab, floor, 1.50, 2.16, stripes)
     for s in (-1, 1):
         rp.step(p, s, cab_hw, max(y_cowl + 0.06, front_y + r + 0.08), y_cab - 0.05, 0.48)
@@ -232,6 +247,25 @@ def type_iii(name="GV_Ambulance_TypeIII_01"):
     return p
 
 
+VAN = (2.45, 1.98)          # the van's roof and the foot of its word's panel
+
+
+def _van_side(p, s, hw, r, floor, rear_y, y_cab, y1, side_door, stripes):
+    """One side wall of the van."""
+    body, _, ink = paint_of("red")
+    word = rp.US["words"]["ambulance"]
+    z_top, z_word = VAN
+    holes = [(*side_door, floor - 0.02, z_word - 0.04)] if s < 0 else []
+    for a, b in ([(y_cab, side_door[0]), (side_door[1], y1)] if s < 0 else [(y_cab, y1)]):
+        rp.skirt(p, s, hw, a, b, 0.44, stripes[0][0], body, [(rear_y, r)] if a < rear_y < b else [])
+    if s < 0:
+        fv.span(p, body, -(hw - rp.WALL), -hw, *side_door, 0.44, floor - 0.02)
+    rp.wall(p, s, hw, y_cab, y1, stripes[0][0], z_word, body, holes, stripes)
+    rp.panel(p, body, "+x" if s > 0 else "-x", s * hw, y_cab, y1, z_word, z_top, text=word, ink=ink, h=0.23,
+             middle=1.2, foot=z_word + 0.11)
+    rp.arch_trim(p, s, hw, hw - 0.38, rear_y, r, 0.44)
+
+
 def type_ii(name="GV_Ambulance_TypeII_01"):
     """A high-roof van: cab and patient room in one body."""
     p = props_lib.Prop(name)
@@ -240,24 +274,16 @@ def type_ii(name="GV_Ambulance_TypeII_01"):
     word = rp.US["words"]["ambulance"]
     hw, r, floor = 1.02, 0.37, 0.62
     y_nose, y_cowl, y_cab, y1, rear_y = -2.95, -1.95, -0.62, 3.05, 1.95
-    z_top, z_word = 2.45, 1.98
+    z_top, z_word = VAN
     rp.wheels(p, [(-2.42, r, hw), (rear_y, r, hw)], 0.24)
     rp.frame_rails(p, y_nose + 0.1, y1 - 0.05, 0.30, 0.44, half=0.4)
-    rp.nose(p, body, hw, y_nose, y_cowl, 1.24, 1.38, 0.58, -2.42, r, 0.44, stripes, word, ink)
+    rp.nose(p, body, hw, y_nose, y_cowl, 1.24, 1.38, 0.58, -2.42, r, 0.44, stripes, word=word, ink=ink)
     rp.cab(p, body, hw, y_cowl, y_cab, 0.55, 1.38, 2.16, stripes, upright=True)
     for s in (-1, 1):
         rp.step(p, s, hw, y_cowl + 0.06, y_cab - 0.06, 0.38, frame_x=0.38)
     side_door = (-0.45, 0.55)
     for s in (-1, 1):
-        holes = [(*side_door, floor - 0.02, z_word - 0.04)] if s < 0 else []
-        for a, b in ([(y_cab, side_door[0]), (side_door[1], y1)] if s < 0 else [(y_cab, y1)]):
-            rp.skirt(p, s, hw, a, b, 0.44, stripes[0][0], body, [(rear_y, r)] if a < rear_y < b else [])
-        if s < 0:
-            fv.span(p, body, -(hw - rp.WALL), -hw, *side_door, 0.44, floor - 0.02)
-        rp.wall(p, s, hw, y_cab, y1, stripes[0][0], z_word, body, holes, stripes)
-        rp.panel(p, body, "+x" if s > 0 else "-x", s * hw, y_cab, y1, z_word, z_top, text=word, ink=ink, h=0.23,
-                 middle=1.2, foot=z_word + 0.11)
-        rp.arch_trim(p, s, hw, hw - 0.38, rear_y, r, 0.44)
+        _van_side(p, s, hw, r, floor, rear_y, y_cab, y1, side_door, stripes)
     rp.flush_door(p, "SideDoor", -1, hw, *side_door, floor - 0.02, z_word - 0.04, body, stripes, window=(1.4, 1.82))
     rear_doors(p, hw, y1, floor, z_word - 0.04, body, stripes, hw - 0.12, win=(floor + 0.76, floor + 1.18))
     fv.span(p, body, -hw, hw, y1 - rp.WALL, y1 - 0.001, 0.40, floor - 0.08)

@@ -6,6 +6,8 @@
 from mathutils import Vector as V
 from mathutils.geometry import tessellate_polygon
 
+from functools import partial
+
 import engines
 import fresh_vehicles as fv
 import vehicle_lamps as lamp
@@ -55,9 +57,9 @@ def word_width(text, h):
     return (sum(GLYPHS[c][0] for c in text) + SPACE * (len(text) - 1)) * h
 
 
-def panel(p, colour, face, at, a0, a1, z0, z1, deep=WALL, text=None, ink=None, h=0.0, middle=None, foot=None, mirrored=False):
+def panel(p, colour, face, at, a0, a1, z0, z1, deep=WALL, **writing):
     """A flat slab whose outer face may carry a word as its own colour. face "+x", "-x", "-y" or "+y"; `at` the face's coordinate,
-    a0..a1 along it, `deep` back from it."""
+    a0..a1 along it, `deep` back from it. writing: text, ink, h (letter height), foot, middle, mirrored."""
     axis, out = face[1], 1 if face[0] == "+" else -1
     way = {"+x": 1, "-x": -1, "-y": 1, "+y": -1}[face]             # the direction the word reads along the face
 
@@ -72,7 +74,9 @@ def panel(p, colour, face, at, a0, a1, z0, z1, deep=WALL, text=None, ink=None, h
     for i in range(4):
         (a, za), (b, zb) = rect[i], rect[(i + 1) % 4]
         p.poly(colour, [pt(a, za), pt(b, zb), pt(b, zb, deep), pt(a, za, deep)], away_from=centre)
-    lettered(p, colour, pt, normal, rect, (a0 + a1) / 2 if middle is None else middle, way * (-1 if mirrored else 1), text, h, foot, ink)
+    turn = way * (-1 if writing.get("mirrored") else 1)
+    lettered(p, colour, pt, normal, rect, writing.get("middle", (a0 + a1) / 2), turn, writing.get("text"), writing.get("h", 0.0),
+             writing.get("foot"), writing.get("ink"))
 
 
 def lettered(p, colour, pt, normal, rect, middle, turn, text, h, foot, ink):
@@ -109,19 +113,24 @@ def bands(z0, z1, stripes, base):
     return [(lo, hi, next((c for a, b, c in stripes if a < (lo + hi) / 2 < b), base)) for lo, hi in zip(cuts, cuts[1:])]
 
 
+def _strip(p, s, hw, y0, y1, za, zb, colour, holes):
+    """One level strip of a wall, broken at the openings it crosses."""
+    at = y0
+    for a, b in sorted((a, b) for a, b, c, d in holes if c < (za + zb) / 2 < d):
+        if a > at:
+            fv.span(p, colour, s * (hw - WALL), s * hw, at, a, za, zb)
+        at = max(at, b)
+    if at < y1:
+        fv.span(p, colour, s * (hw - WALL), s * hw, at, y1, za, zb)
+
+
 def wall(p, s, hw, y0, y1, z0, z1, base, holes=(), stripes=()):
     """A side wall at x = s * hw with the openings `holes` (y0, y1, z0, z1) left in it and a dark lip behind each, so that a shut door
     in it shows no daylight."""
     for lo, hi, colour in bands(z0, z1, stripes, base):
         cuts = sorted({lo, hi} | {z for _, _, a, b in holes for z in (a, b) if lo < z < hi})
         for za, zb in zip(cuts, cuts[1:]):
-            at = y0
-            for a, b in sorted((a, b) for a, b, c, d in holes if c < (za + zb) / 2 < d):
-                if a > at:
-                    fv.span(p, colour, s * (hw - WALL), s * hw, at, a, za, zb)
-                at = max(at, b)
-            if at < y1:
-                fv.span(p, colour, s * (hw - WALL), s * hw, at, y1, za, zb)
+            _strip(p, s, hw, y0, y1, za, zb, colour, holes)
     for a, b, c, d in holes:
         for ya, yb, za, zb in ((a - 0.02, a + 0.022, c, d), (b - 0.022, b + 0.02, c, d), (a, b, c - 0.02, c + 0.022),
                                (a, b, d - 0.022, d + 0.02)):
@@ -154,8 +163,11 @@ def arch_trim(p, s, hw, x_in, y, r, zb):
     fv.wheel_liner(p, s * x_in, s * (hw - 0.03), y, r, radius + 0.02, zb)
 
 
-def flush_door(p, role, s, hw, y0, y1, z0, z1, base, stripes=(), window=None, hinge_at=None, limit=110.0, trim=True, proud=0.012):
-    """A flat door flush in a side wall, hinged upright at its front edge and swinging out. window: (z_low, z_high)."""
+def flush_door(p, role, s, hw, y0, y1, z0, z1, base, stripes=(), **opts):
+    """A flat door flush in a side wall, hinged upright at its front edge and swinging out.
+    opts: window (z_low, z_high), hinge_at, limit, trim, proud."""
+    window, hinge_at, limit = opts.get("window"), opts.get("hinge_at"), opts.get("limit", 110.0)
+    trim, proud = opts.get("trim", True), opts.get("proud", 0.012)
     pivot = (s * (hw + proud), y0 if hinge_at is None else hinge_at, (z0 + z1) / 2)
     with p.part(role, pivot=pivot, kind=fv.HINGE, axis="z", limit=-limit * s):
         fv.hinge(p, role, "z", pivot, 0.012, z1 - z0 - 0.08, (-(z1 - z0) / 2 + 0.16, (z1 - z0) / 2 - 0.16), base, sides=6)
@@ -258,6 +270,15 @@ def rear_step(p, hw, y_body, frame_y, z0, z1, deep=0.28, bars=9):
 NODES = {"main": ("L", "R"), "front_centre": ("C", "C"), "rear_centre": ("Rear_C", "Rear_C")}
 
 
+def _way(at, thin, rear):
+    """Which way along its thin axis a lamp faces."""
+    if thin == 0:
+        return 1 if at >= 0 else -1
+    if thin == 1:
+        return 1 if rear else -1
+    return -1
+
+
 def lamp_box(p, role, pos, size, rear=False):
     """One warning lamp: a lens in a chrome bezel, in the node of its side, with its light marker."""
     colour, glow = US["lamps"][role]
@@ -268,7 +289,7 @@ def lamp_box(p, role, pos, size, rear=False):
     thin = min(range(3), key=lambda i: size[i])
     bezel = [size[i] + (0.035 if i != thin else -0.014) for i in range(3)]
     back = list(pos)
-    way = (1 if pos[thin] >= 0 else -1) if thin == 0 else (-1 if not rear else 1) if thin == 1 else -1
+    way = _way(pos[thin], thin, rear)
     if thin < 2:
         back[thin] -= way * 0.012
     else:
@@ -282,8 +303,9 @@ def lamp_box(p, role, pos, size, rear=False):
 
 
 # ----- cabs -----------------------------------------------------------------------------------------------------------------------
-def nose(p, body, hw, y0, y1, z_front, z_cowl, z_bay, wheel_y, r, zb, stripes=(), word=None, ink=None, engine=None, size=(1.30, 1.05, 1.15)):
+def nose(p, body, hw, y0, y1, z_front, z_cowl, z_bay, wheel_y, r, zb, stripes=(), **extra):
     """A bonneted truck's front: wings with round arches, a hood that opens on the diesel, grille, lamps and a bumper on irons."""
+    word, ink, size = extra.get("word"), extra.get("ink"), extra.get("size", (1.30, 1.05, 1.15))
     belt = [(y0, z_front), (y1, z_cowl)]
     lid = hw - 0.25
     for s in (-1, 1):
@@ -322,7 +344,7 @@ def nose(p, body, hw, y0, y1, z_front, z_cowl, z_bay, wheel_y, r, zb, stripes=()
         fv.span(p, fv.TRIM, s * (hw - 0.14), s * (hw + 0.01), y0 - 0.14, y0 + 0.03, zb + 0.02, zb + 0.2)
         fv.span(p, fv.DARK, s * 0.34, s * 0.44, y0 - 0.1, y0 + 0.3, zb + 0.06, zb + 0.16)
         p.cyl(fv.BLK, (s * 0.62, y0 - 0.2, zb + 0.11), 0.05, 0.03, n=10, axis="y")
-    at, engine = (0.0, (y0 + y1) / 2 + 0.05, z_bay - 0.07), engine or engines.DIESEL
+    at, engine = (0.0, (y0 + y1) / 2 + 0.05, z_bay - 0.07), extra.get("engine") or engines.DIESEL
     bay_y = y1 - 0.01
     fv.engine_bay(p, body, lid - 0.01, y0 + 0.055, bay_y, z_bay, belt)
     with fv.tag(p, fv.ENGINE):
@@ -339,48 +361,38 @@ def interp_top(belt, y):
     return fv.interp(belt, y)
 
 
-def cab(p, body, hw, y_cowl, y_back, floor, z_belt, z_roof, stripes=(), y_door_back=None, rear_seats=0, upright=False):
-    """The crew's end of a bonneted cab from the cowl to y_back: two doors with windows and mirrors, a curved windscreen, a bevelled roof,
-    seats, a dash and a wheel on the left (+X). upright: the sides stay the body's full width up to the roof, as on a van."""
-    belt = [(y_cowl - 0.2, z_belt), (y_back, z_belt)]
-    screen = ((y_cowl + 0.02, z_belt + 0.005), (y_cowl + 0.36, z_roof - 0.008))
-    wide = (hw - 0.085, hw - 0.14)
-    door0 = y_cowl + 0.035
-    door1 = y_back - 0.09 if y_door_back is None else y_door_back
-    zb = floor - 0.07
-    win = (hw - 0.024, hw - 0.034) if upright else (hw - 0.045, hw - 0.095)
-    post, rail, roof_hw = (hw, hw, hw) if upright else (hw - 0.02, hw - 0.045, hw - 0.075)
-    top = z_roof - 0.1
-    for s, side in ((1, "L"), (-1, "R")):
-        fv.side_body(p, body, s * hw, y_cowl, door0 - fv.DOOR_R - fv.GAP, zb - 0.1, belt, drop=0.14)
-        window = (win[0], win[1], top, (door0 + 0.12, door0 + 0.38, door1 - 0.06, door1 - 0.06))
+def _cab_paint(p, s, x_out, y0, y1, *, stripes, hw, door0, z_belt):
+    """The stripes and the mirror's arms on a cab door."""
+    for lo, hi, colour in stripes:
+        mark = fv.rect(y0 + 0.004, y1 - 0.004, lo, hi)
+        fv.inlay(p, s, abs(x_out), (mark, [(colour, mark, [])]))
+    for y in (door0 + 0.11, door0 + 0.19):                                   # the mirror's arms off the door
+        fv._rod(p, fv.BLK, (s * (hw - 0.02), y, z_belt - 0.15), (s * (hw + 0.14), door0 + 0.1, z_belt - 0.09), 0.022)
 
-        def paint(p, s, x_out, y0, y1):
-            for lo, hi, colour in stripes:
-                mark = fv.rect(y0 + 0.004, y1 - 0.004, lo, hi)
-                fv.inlay(p, s, abs(x_out), (mark, [(colour, mark, [])]))
-            for y in (door0 + 0.11, door0 + 0.19):                                   # the mirror's arms off the door
-                fv._rod(p, fv.BLK, (s * (hw - 0.02), y, z_belt - 0.15), (s * (hw + 0.14), door0 + 0.1, z_belt - 0.09), 0.022)
 
-        fv.door(p, f"{fv.FRONT_DOOR}{side}", s, body, (s * (hw - fv.DOOR_R), door0, (zb + z_belt) / 2), [(door0, zb), (door1, zb)], belt,
-                window, limit=70.0, mirror_at=(fv.BLK, hw + 0.11, door0 + 0.1, z_belt - 0.14), extra=paint, sides=8)
-        fv.screen_pillar(p, body, s, screen, wide, ((win[0], door0 + 0.12, z_belt), (win[1], door0 + 0.38, top)), 0.06)
-        for lo, hi, colour in bands(zb - 0.1, z_roof - 0.02, stripes, body):         # the post behind the door
-            fv.span(p, colour, s * (hw - 0.09 if lo > z_belt - 0.2 else hw - 0.07), s * hw, door1 + 0.003, y_back, lo, min(hi, z_belt))
-        fv.span(p, body, s * (win[1] - 0.04), s * post, door1 - 0.05, y_back, z_belt - 0.01, z_roof - 0.001)
-        fv.span(p, body, s * (win[1] - 0.05), s * rail, y_cowl + 0.3, y_back, top + 0.022, z_roof + 0.001)
-        fv.span(p, body, s * (hw - 0.075), s * (hw - 0.005), y_cowl - 0.001, door1 + 0.01, zb - 0.1, zb - 0.0004)
-        fv.belt_strap(p, s, (hw - 0.09, door1 - 0.02, floor + 0.15), (hw - 0.14, door1 - 0.02, z_roof - 0.3))
-    roof(p, body, [(y_cowl + 0.32, roof_hw - 0.06, z_roof - 0.002, z_roof + 0.04), (y_cowl + 0.55, roof_hw, z_roof - 0.002, z_roof + 0.1),
-                   (y_back + 0.01, roof_hw, z_roof - 0.002, z_roof + 0.11)])
-    fv.span(p, body, -hw + 0.1, hw - 0.1, y_cowl + 0.33, y_cowl + 0.42, z_roof - 0.03, z_roof + 0.002)
-    for lo, hi, colour in ((floor - 0.02, z_belt, body), (z_roof - 0.15, z_roof, body)):
-        fv.span(p, colour, -hw + 0.07, hw - 0.07, y_back - 0.045, y_back - 0.002, lo, hi)
-    for x0, x1 in ((-hw + 0.069, -0.4), (0.4, hw - 0.069)):
-        fv.span(p, body, x0, x1, y_back - 0.043, y_back - 0.004, z_belt - 0.001, z_roof - 0.149)
-    p.poly(fv.GLASS, [(-0.4, y_back - 0.024, z_belt), (0.4, y_back - 0.024, z_belt), (0.4, y_back - 0.024, z_roof - 0.15),
-                      (-0.4, y_back - 0.024, z_roof - 0.15)], facing=(0, -1, 0))
-    fv.span(p, fv.FLOOR, -hw + 0.068, hw - 0.068, y_cowl - 0.02, y_back - 0.01, floor - 0.035, floor)
+def _cab_side(p, s, side, body, stripes, c):
+    """One side of the cab: wing post, door, screen pillar, the post behind the door and the rails."""
+    hw, y_cowl, y_back, floor, z_belt, z_roof = c["hw"], c["y_cowl"], c["y_back"], c["floor"], c["z_belt"], c["z_roof"]
+    belt, screen, wide, win, door0, door1 = c["belt"], c["screen"], c["wide"], c["win"], c["door0"], c["door1"]
+    zb, top, post, rail = c["zb"], c["top"], c["post"], c["rail"]
+    fv.side_body(p, body, s * hw, y_cowl, door0 - fv.DOOR_R - fv.GAP, zb - 0.1, belt, drop=0.14)
+    window = (win[0], win[1], top, (door0 + 0.12, door0 + 0.38, door1 - 0.06, door1 - 0.06))
+
+    fv.door(p, f"{fv.FRONT_DOOR}{side}", s, body, (s * (hw - fv.DOOR_R), door0, (zb + z_belt) / 2), [(door0, zb), (door1, zb)], belt,
+            window, limit=70.0, mirror_at=(fv.BLK, hw + 0.11, door0 + 0.1, z_belt - 0.14), extra=partial(_cab_paint, stripes=stripes, hw=hw, door0=door0, z_belt=z_belt), sides=8)
+    fv.screen_pillar(p, body, s, screen, wide, ((win[0], door0 + 0.12, z_belt), (win[1], door0 + 0.38, top)), 0.06)
+    for lo, hi, colour in bands(zb - 0.1, z_roof - 0.02, stripes, body):         # the post behind the door
+        fv.span(p, colour, s * (hw - 0.09 if lo > z_belt - 0.2 else hw - 0.07), s * hw, door1 + 0.003, y_back, lo, min(hi, z_belt))
+    fv.span(p, body, s * (win[1] - 0.04), s * post, door1 - 0.05, y_back, z_belt - 0.01, z_roof - 0.001)
+    fv.span(p, body, s * (win[1] - 0.05), s * rail, y_cowl + 0.3, y_back, top + 0.022, z_roof + 0.001)
+    fv.span(p, body, s * (hw - 0.075), s * (hw - 0.005), y_cowl - 0.001, door1 + 0.01, zb - 0.1, zb - 0.0004)
+    fv.belt_strap(p, s, (hw - 0.09, door1 - 0.02, floor + 0.15), (hw - 0.14, door1 - 0.02, z_roof - 0.3))
+
+
+def _cab_inside(p, c):
+    """Seats, dash, wheel, the windscreen and its wipers."""
+    hw, y_cowl, floor, z_belt, z_roof = c["hw"], c["y_cowl"], c["floor"], c["z_belt"], c["z_roof"]
+    screen, wide, door1 = c["screen"], c["wide"], c["door1"]
     hip = floor + fv.SEAT_DROP
     x, y_seat = hw - 0.52, min(door1 - 0.36, y_cowl + 0.78)
     with fv.tag(p, fv.CABIN_TAG):
@@ -397,3 +409,32 @@ def cab(p, body, hw, y_cowl, y_back, floor, z_belt, z_roof, stripes=(), y_door_b
     fv.pane(p, *wide, *screen, -1)
     for s in (-1, 1):                                                                 # wipers
         fv._rod(p, fv.BLK, (s * 0.25, y_cowl - 0.005, z_belt + 0.03), (s * 0.55, y_cowl + 0.08, z_belt + 0.2), 0.016)
+
+
+def cab(p, body, hw, y_cowl, y_back, floor, z_belt, z_roof, stripes=(), y_door_back=None, upright=False):
+    """The crew's end of a bonneted cab from the cowl to y_back: two doors with windows and mirrors, a curved windscreen, a bevelled roof,
+    seats, a dash and a wheel on the left (+X). upright: the sides stay the body's full width up to the roof, as on a van."""
+    belt = [(y_cowl - 0.2, z_belt), (y_back, z_belt)]
+    screen = ((y_cowl + 0.02, z_belt + 0.005), (y_cowl + 0.36, z_roof - 0.008))
+    wide = (hw - 0.085, hw - 0.14)
+    door0 = y_cowl + 0.035
+    door1 = y_back - 0.09 if y_door_back is None else y_door_back
+    zb = floor - 0.07
+    win = (hw - 0.024, hw - 0.034) if upright else (hw - 0.045, hw - 0.095)
+    post, rail, roof_hw = (hw, hw, hw) if upright else (hw - 0.02, hw - 0.045, hw - 0.075)
+    top = z_roof - 0.1
+    c = {"hw": hw, "y_cowl": y_cowl, "y_back": y_back, "floor": floor, "z_belt": z_belt, "z_roof": z_roof, "belt": belt, "screen": screen,
+         "wide": wide, "win": win, "door0": door0, "door1": door1, "zb": zb, "top": top, "post": post, "rail": rail}
+    for s, side in ((1, "L"), (-1, "R")):
+        _cab_side(p, s, side, body, stripes, c)
+    roof(p, body, [(y_cowl + 0.32, roof_hw - 0.06, z_roof - 0.002, z_roof + 0.04), (y_cowl + 0.55, roof_hw, z_roof - 0.002, z_roof + 0.1),
+                   (y_back + 0.01, roof_hw, z_roof - 0.002, z_roof + 0.11)])
+    fv.span(p, body, -hw + 0.1, hw - 0.1, y_cowl + 0.33, y_cowl + 0.42, z_roof - 0.03, z_roof + 0.002)
+    for lo, hi, colour in ((floor - 0.02, z_belt, body), (z_roof - 0.15, z_roof, body)):
+        fv.span(p, colour, -hw + 0.07, hw - 0.07, y_back - 0.045, y_back - 0.002, lo, hi)
+    for x0, x1 in ((-hw + 0.069, -0.4), (0.4, hw - 0.069)):
+        fv.span(p, body, x0, x1, y_back - 0.043, y_back - 0.004, z_belt - 0.001, z_roof - 0.149)
+    p.poly(fv.GLASS, [(-0.4, y_back - 0.024, z_belt), (0.4, y_back - 0.024, z_belt), (0.4, y_back - 0.024, z_roof - 0.15),
+                      (-0.4, y_back - 0.024, z_roof - 0.15)], facing=(0, -1, 0))
+    fv.span(p, fv.FLOOR, -hw + 0.068, hw - 0.068, y_cowl - 0.02, y_back - 0.01, floor - 0.035, floor)
+    _cab_inside(p, c)
