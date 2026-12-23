@@ -239,10 +239,22 @@ NECK = [(.052, 1.400, .182, .134), (.052, 1.475, .146, .136), (.044, 1.540, .116
         (.042, 1.725, .062, .058)]
 
 
+def behind(torso, z):
+    """How far back the torso's skin is at height z."""
+    under, over = next((a, b) for a, b in zip(torso, torso[1:]) if z <= b[0])
+    return under[3] + (over[3] - under[3]) * (z - under[0]) / (over[0] - under[0])
+
+
 def neck(body, look):
-    """A thick neck that swells into the shoulders, its throat pale."""
+    """A thick neck that swells into the shoulders, its throat pale. Its end is well inside the back: the rings under the shoulders are drawn in
+    from behind, or the end comes through the upper back of a shallow one, at once or when the head turns."""
     wide, deep = look.neck
-    rings = [ellipse((0, y, z), rx * wide, ry * deep, 10, X, Y) for y, z, rx, ry in NECK]
+    rings = []
+    for y, z, rx, ry in NECK:
+        front, back = y - ry * deep, y + ry * deep
+        if z < 1.50:
+            back = min(back, behind(look.torso, z) - .035)
+        rings.append(ellipse((0, (front + back) / 2, z), rx * wide, (back - front) / 2, 10, X, Y))
 
     def colour(_band, side):
         return shade(look.coat, math.sin(2 * math.pi * (side + 1) / 10), .5, -.5)
@@ -322,10 +334,15 @@ TAIL = [(.040, 1.010, .100, .095), (.170, .915, .100, .096), (.295, .800, .084, 
         (.670, .480, .039, .038), (.795, .440, .027, .026), (.905, .448, .017, .016), (1.000, .500, .006, .006)]
 
 
-def tail_shape(length=1.0, thick=1.0, curl=0.0):
-    """The tail's rings longer or shorter and thicker or thinner; curl lifts its end."""
+def tail_shape(length=1.0, thick=1.0, curl=0.0, lift=0.0):
+    """The tail's rings longer or shorter and thicker or thinner; curl lifts its end, lift carries all of it higher from close behind the root
+    (clear of the heels in a run)."""
     root, count = TAIL[0], len(TAIL) - 1
-    return tuple((root[0] + (y - root[0]) * length, z + curl * (k / count) ** 3, rx * thick, rz * thick) for k, (y, z, rx, rz) in enumerate(TAIL))
+    rows = []
+    for k, (y, z, rx, rz) in enumerate(TAIL):
+        up = min(1.0, k / count / .45)
+        rows.append((root[0] + (y - root[0]) * length, z + curl * (k / count) ** 3 + lift * up * up * (3 - 2 * up), rx * thick, rz * thick))
+    return tuple(rows)
 
 
 def tail(body, look):

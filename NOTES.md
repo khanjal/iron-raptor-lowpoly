@@ -846,7 +846,8 @@ GP_Grey_02 to GP_Grey_06 (brief `docs/assets/briefs/grey.md`; `art/scripts/grey_
 - Details cut into the head (nostrils, ear drums, the scar) grow with the head (`fresh_mesh.Skin.grow_head`, `marks`): on the young one's 1.45 head the nostrils were cut where the smaller head had been.
 - Cut points are mended on every edge they lie on, also when two cuts crossed one edge (`_mend`; the elder's chest scar had left one such point).
 - `_carriage` in `art/data/gaits.json`: the elder's `stoop` and `stride`, the heavy one's `girth` (arms further out in a crouch, with a crate and in a run).
-- **Left as they are:** the back of the skull presses into the upper back in a deep crouch (heavy and elder, up to 4 cm, a neck fold with nothing showing through); the heavy one's forearm goes 16 mm into its flank while carrying; the frill goes into the shoulders if an engine turns the head up past the clips' own keys (no clip does). **Not done:** not tried in a game engine; the folded frill is a builder option in no model; the Blender MCP was not used.
+- The cut-edge repair in `fresh_mesh` changes the triangles of eight humans and two Greys (the leader and the elder) when they are next rebuilt: the same surface, without T-junctions. Their committed files are not rebuilt here.
+- **Left as they are:** the back of the skull presses into the upper back in a deep crouch (heavy and elder, up to 4 cm, a neck fold with nothing showing through); the heavy one's forearm goes 16 mm into its flank while carrying; the frill goes into the shoulders if an engine turns the head up past the clips' own keys (no clip does). **Not done:** not tried in a game engine; the Blender MCP was not used.
 
 ## Blender scripts on GitHub (2026-12-22)
 

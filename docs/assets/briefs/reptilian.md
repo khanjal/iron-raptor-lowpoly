@@ -72,7 +72,7 @@ One builder, `reptilian_body.reptilian`, with a `Look` each in `art/scripts/rept
 Rules that hold them (`tests/test_reptilian.py`, `tests/test_reptilian_shapes.py`):
 
 - **Plates lie on the skin:** each corner is cast onto the body and sunk 12 mm, and moves with the weights of the face under it, so that a plate never floats or lifts.
-- **The frill** is on the Head bone, its root inside the back of the jaw and the neck, so it follows every turn and nod; it stays out of the shoulders. A folded frill exists as an option of the builder (`frill(fold=...)`), in no model.
+- **The frill** is on the Head bone, its root inside the back of the jaw and the neck, so it follows every turn and nod; it stays out of the shoulders.
 - **Scars** are 6 to 8 mm grooves cut into the skin, not strips on it.
 - **The elder's stoop and short stride** are in `art/data/gaits.json` (`_carriage`), applied to the same clips; the site's gait speeds take the stride into account.
 - **The young one** walks with its own legs: clips are the same, the speeds scale with its size.

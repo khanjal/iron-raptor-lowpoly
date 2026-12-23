@@ -108,23 +108,23 @@ FRILL_Z = 1.715                                 # the frill's middle, level with
 RIBS = 7
 
 
-def frill_columns(fold):
+def frill_columns():
     """[(angle, how far out 0..1, how far back, is it a rib's edge)] round the frill from one side of the throat over the top to the other: each rib
-    a narrow strip standing forward, the skin between two ribs sagging back and drawn in. fold 0 is open, 1 laid back along the neck."""
+    a narrow strip standing forward, the skin between two ribs sagging back and drawn in."""
     columns = []
     for k in range(RIBS):
         angle = -14 + k * 208 / (RIBS - 1)
         columns += [(angle - 2.4, 1.0, -.010, True), (angle + 2.4, 1.0, -.010, True)]
         if k < RIBS - 1:
             columns.append((angle + 104 / (RIBS - 1), .74, .016, False))
-    return [(math.radians(a), out * (1 - .72 * fold), back + .075 * fold, rib) for a, out, back, rib in columns]
+    return [(math.radians(a), out, back, rib) for a, out, back, rib in columns]
 
 
-def frill(fold=0.0):
+def frill():
     """A frill from the back of the jaw and the neck: ribs out to points and a thin skin between them, coloured on both sides, open under the chin."""
     def draw(body, look):
         coat, s = look.coat, body.s
-        columns = frill_columns(fold)
+        columns = frill_columns()
         n = len(columns)
         inner = [rb.low(.088 * math.cos(a), .052, FRILL_Z + .092 * math.sin(a)) for a, _o, _b, _r in columns]
         outer = [rb.low((.090 + .180 * out) * math.cos(a), .112 + back + .02 * math.sin(a), FRILL_Z + (.094 + .160 * out) * math.sin(a))
@@ -175,7 +175,7 @@ def jowls(body, look):
     faces += [f for i in range(4) for f in (((i + 1) % 4, i, front), (end + i, end + (i + 1) % 4, back))]
     soft(body, points, faces, coat.belly)
     for sgn in (1, -1):
-        points = [rb.low(sgn * x, y, z) for x, y, z in ((.116, -.040, 1.668), (.110, .080, 1.694), (.124, .022, 1.640), (.070, .020, 1.660))]
+        points = [rb.low(sgn * x, y, z) for x, y, z in ((.124, -.040, 1.670), (.120, .080, 1.698), (.140, .022, 1.636), (.070, .020, 1.660))]
         soft(body, points, [(0, 1, 2), (1, 3, 2), (3, 0, 2), (0, 3, 1)], coat.flank)
 
 
@@ -251,7 +251,7 @@ HEAVY = rb.Look(
            rb.straight((.108, .040, 1.700), (.150, .108, 1.694), .030)),
     teeth=((.14, .024, False), (.36, .016, True), (.58, .022, False)),
     neck=(1.42, 1.26), torso=rb.girth(hips=1.10, waist=1.14, chest=1.16, depth=1.20, hump=.030), arms=1.28, legs=1.22,
-    saddles=(), ridge=(), tail=rb.tail_shape(length=.84, thick=1.14), tail_blades=0,
+    saddles=(), ridge=(), tail=rb.tail_shape(length=.84, thick=1.14, lift=.08), tail_blades=0,
     extras=(plates(((.136, 1.452, .050, .060, .095), (0, 1.450, .058, .075, .085), (.112, 1.420, .052, .064, .060), (0, 1.300, .056, .072, .080),
                     (.100, 1.270, .048, .060, .052), (0, 1.160, .046, .062, .066), (.080, 1.135, .036, .048, .040))), tail_plates((1, 2, 3))))
 
@@ -280,7 +280,7 @@ ELDER = rb.Look(
     horns=(curl((.085, 1.772), .084, (.070, .198), (148, 114, 80, 44, 6, -36, -80, -132), (.046, .008)),),
     teeth=((.12, .016, False), (.40, .020, False)),
     neck=(.84, .90), torso=rb.girth(hips=.92, waist=.86, chest=.94, depth=.96, hump=.065), arms=.84, legs=.86,
-    saddles=(), ridge=((.214, 1.450, .050), (.190, 1.300, .044)), tail=rb.tail_shape(length=.92, thick=.84),
+    saddles=(), ridge=((.240, 1.450, .056), (.214, 1.300, .050)), tail=rb.tail_shape(length=.92, thick=.84),
     tail_blades=0, head_marks=(head_scars,), extras=(jowls, body_scars))
 
 SCOUT = rb.Look(
