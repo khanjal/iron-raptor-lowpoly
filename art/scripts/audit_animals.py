@@ -207,7 +207,7 @@ def _face_beside_problems(parts):
     """Seen from the front, face shows outside each inlaid eye: at the height of its outer corner, at least 4 mm of head beyond it."""
     problems = []
     for sign, label in ((1, "left"), (-1, "right")):
-        outer = max((v for v in parts["eyes"][0] if v.x * sign > 0), key=lambda v: v.x * sign, default=None)
+        outer = max((v for v in parts["eyes"][0] if v.x * sign > 0), key=lambda v: abs(v.x), default=None)
         if outer is None:
             continue
         beside = _half_width_at(parts["head"], outer.z) - abs(outer.x)

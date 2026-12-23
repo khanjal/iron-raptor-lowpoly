@@ -57,7 +57,7 @@ def _stretch(i):
     return u1, u2, s1, s2, low, belly, low, s2, s1, u2, u1, top
 
 
-_SADDLE = tuple(_stretch(i) for i in range(len(_SADDLE_ROWS) - 1))
+_SADDLE = (*map(_stretch, range(len(_SADDLE_ROWS) - 1)),)
 _HEAD = 1.15                             # the dogs' head factor
 _SKULL, _MUZZLE, _STOP, _DEPTH = (8.0, 13.0), (10.4, 3.6, 6.4), 2.6, (0.68, 0.34)
 
