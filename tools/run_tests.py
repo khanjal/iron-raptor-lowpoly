@@ -1,7 +1,7 @@
 """Run every unit test module, several at a time, each in its own process.
 
     python tools/run_tests.py             all of tests/test_*.py
-    python tools/run_tests.py --jobs 4    at most four at a time (default: one per processor core)
+    python tools/run_tests.py --jobs 4    at most four at a time (default: three; on GitHub, one per processor core)
     python tools/run_tests.py --timeout 240    seconds one module may take (default 600)
 
 The same tests as `python -m unittest discover -s tests -t .`, which runs them one after another: with several hundred models that takes minutes.
@@ -17,6 +17,12 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # The longest ones start first, so that none of them is left running alone at the end.
 SLOW = ("test_tails_and_hooves", "test_food_glb", "test_vehicle_seams", "test_paw_slide", "test_check_site")
+
+
+def at_a_time(env=os.environ):
+    """How many modules run side by side: every core on GitHub, three on someone's own computer (a module may start workers of its own)."""
+    cores = os.cpu_count() or 2
+    return cores if env.get("GITHUB_ACTIONS") else min(3, cores)
 
 
 def modules(folder):
@@ -72,7 +78,7 @@ def run_all(jobs, timeout=600, root=ROOT):
 
 def main():
     parser = argparse.ArgumentParser(description="Run every unit test module, several at a time.")
-    parser.add_argument("--jobs", type=int, default=os.cpu_count() or 2)
+    parser.add_argument("--jobs", type=int, default=at_a_time())
     parser.add_argument("--timeout", type=int, default=600)
     options = parser.parse_args()
     sys.stdout.reconfigure(errors="replace")

@@ -7,6 +7,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { fitDistance } from './framing.js';
 
 const GLASS = 'GlobalPaletteGlass'; // the blended twin of the palette material (art/scripts/common.py): windows, bottles, domes
+const LEAF = 'GlobalPaletteLeaf'; // the double-sided one: single-face leaves
 const SMOKE = 'GlobalPaletteSmoke'; // smoked windows: the same, far less see-through (common.py SMOKE_ALPHA)
 const SMOKE_SHINE = 0.12; // and mirroring far less, so a dark pane stays dark
 export const isPane = (name) => name === GLASS || name === SMOKE;
@@ -28,8 +29,9 @@ const LIGHT_COLOURS = { warm: 0xffc97a, cool: 0xcfe4ff, flame: 0xff9a3c, red: 0x
 export function optionNodes(root, asset) {
   const groups = new Map();
   for (const g of asset.options || []) {
-    const nodes = new Map(g.choices.map((c) => [c.name, root.getObjectByName(c.node)]));
-    for (const [name, node] of nodes) if (node) node.visible = name === g.default;
+    // a choice is one node, or several shown together (`with`: the Earth's storms)
+    const nodes = new Map(g.choices.map((c) => [c.name, [c.node, ...(c.with || [])].map((n) => root.getObjectByName(n)).filter(Boolean)]));
+    for (const [name, shown] of nodes) for (const node of shown) node.visible = name === g.default;
     groups.set(g.name, nodes);
   }
   return groups;
@@ -295,7 +297,7 @@ export class Viewer {
       m.flatShading = true;
       m.roughness = 1;
       m.metalness = 0;
-      m.side = THREE.FrontSide;
+      m.side = m.name === LEAF ? THREE.DoubleSide : THREE.FrontSide;
       if (isPane(m.name)) {
         glaze(o, this.renderer, asset);
         o.userData.glass = true;
@@ -337,7 +339,7 @@ export class Viewer {
       if (!o.isMesh || !o.material?.map) return;
       const m = o.material;
       m.userData.basePalette ||= m.map;
-      m.userData.baseGlow ||= m.emissiveMap;
+      if (m.userData.baseGlow === undefined) m.userData.baseGlow = m.emissiveMap; // (a lamp's was stored as it was loaded)
       const base = m.userData.basePalette;
       let p = made.get(base);
       if (!p) { p = { map: painted ? paintedTexture(base, this.paint, fade) : base, glow: null }; made.set(base, p); }
@@ -345,10 +347,11 @@ export class Viewer {
       if (!m.userData.baseGlow) return;
       if (painted) p.glow ||= this._glowMap(p.map, this.highlight); // a faded swatch does not glow
       m.emissiveMap = p.glow || m.userData.baseGlow;
+      if (m.userData.lamp) m.userData.dark = m.emissiveMap; // the picture it goes back to when the lights are off
     });
     for (const t of this._painted || []) t.dispose(); // the last call's, now on no material
     this._painted = painted ? [...made.values()].flatMap((p) => [p.map, p.glow]).filter(Boolean) : [];
-    this._applyLights(); // a lit lamp shines in the new picture
+    if (this.lamps?.length) this._applyLights(); // a lit lamp shines in the new picture
   }
 
   // Which swatches each mesh uses, worked out once from its UVs.
@@ -427,7 +430,7 @@ export class Viewer {
         root.add(light.target);
       }
       root.add(light);
-      this.lights.push({ light, base: light.intensity, flicker: !!e.flicker, when: e.when || 'on', phase: Math.random() * 10 }); // NOSONAR: visual flicker phase, not security
+      this.lights.push({ light, base: light.intensity, flicker: !!e.flicker, when: e.when || 'on', option: e.option, phase: Math.random() * 10 }); // NOSONAR: visual flicker phase, not security
     }
   }
 
@@ -440,18 +443,18 @@ export class Viewer {
 
   // Lights on: the room gets dim enough for them to show. Lights off: back to the even light the palette colours are judged in.
   _applyLights() {
-    const dim = this.lightsOn && !this.evenLight && this.lights.length ? 0.28 : 1;
+    const there = (l) => !l.option || !!this.options[l.option[0]]?.nodes.get(l.option[1])?.some((n) => n.visible); // a fire's lamp goes with its flames
+    const dim = this.lightsOn && !this.evenLight && this.lights.some(there) ? 0.28 : 1;
     for (const [l, v] of this.ambient) l.intensity = v * dim;
     const open = Object.values(this.parts).some((p) => p.kind !== 'spin' && p.target > 0.5);
     for (const l of this.lights) {
-      l.light.visible = this.lightsOn && (l.when !== 'door_open' || open);
+      l.light.visible = this.lightsOn && there(l) && (l.when !== 'door_open' || open);
       l.light.intensity = l.base * this._lampShare();
     }
     // a lit lamp shines in its own palette colours, kept to the colour of its light (brightened, a pale lens would turn white); unlit it has the glow map every other part has
     for (const m of this.lamps || []) {
       m.userData.unlit ||= { strength: m.emissiveIntensity, colour: m.emissive.clone() };
       const { strength, colour } = m.userData.unlit;
-      if (m.emissiveMap !== m.map) m.userData.dark = m.emissiveMap; // as loaded or as last repainted
       m.emissiveMap = this.lightsOn ? m.map : m.userData.dark;
       m.emissiveIntensity = this.lightsOn ? LAMP_SHINE : strength;
       m.emissive = this.lightsOn ? new THREE.Color(this.tints[m.userData.lamp] ?? 0xffffff) : colour.clone();
@@ -469,7 +472,8 @@ export class Viewer {
   setOption(group, choice) {
     const st = this.options[group];
     if (!st) return;
-    for (const [name, node] of st.nodes) if (node) node.visible = name === choice;
+    for (const [name, shown] of st.nodes) for (const node of shown) node.visible = name === choice;
+    this._applyLights();
   }
 
   // ---- storeys ---------------------------------------------------------------------------------------------------------------------------
@@ -506,6 +510,8 @@ export class Viewer {
           if (!o.isMesh) return;
           o.material = copyMaterial(o.material);
           o.material.userData.lamp = role;
+          // (after the copy: a material's userData is copied as JSON)
+          o.material.userData.baseGlow = o.material.userData.dark = o.material.emissiveMap;
           this.lamps.push(o.material);
         });
         continue;
@@ -559,9 +565,19 @@ export class Viewer {
   togglePart(role) {
     const st = this.parts[role];
     if (!st) return;
-    st.target = st.target > 0.5 ? 0 : 1;
+    this._setTarget(st, st.target > 0.5 ? 0 : 1);
     this.onPartsChanged(this.partStates());
     this._applyLights();
+  }
+
+  // Opening a part opens what lies over it (its `under`) too; closing one closes every part it lies over.
+  _setTarget(st, target) {
+    st.target = target;
+    if (target) {
+      for (const role of st.under) if (this.parts[role]) this.parts[role].target = 1;
+    } else {
+      for (const p of Object.values(this.parts)) if (p.under.includes(st.role)) p.target = 0;
+    }
   }
 
   setAllParts(open) {
@@ -786,7 +802,7 @@ export class Viewer {
     this._applyPart(st);
   }
 
-  // A part with `under` (a box's short flaps) lies below others when shut: those swing out of the way first and wait until it has arrived.
+  // A part with `under` (a box's short flaps, a saucer's ramp) has others over it when shut: those move out of the way first and wait until it has arrived.
   _goal(st) {
     const waited = Object.values(this.parts).some((p) => p.under.includes(st.role) && p.s !== p.target);
     return waited ? Math.max(st.target, clearOf(st)) : st.target;

@@ -1,0 +1,450 @@
+{
+ "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
+ "id": "SF_TrophyCarouselClean_01",
+ "space": "blender",
+ "parts": {
+  "Ring1": {
+   "kind": "spin",
+   "axis": "z",
+   "pivot": [
+    0.0,
+    0.0,
+    0.383
+   ],
+   "limit": 360,
+   "rest": 0.0
+  },
+  "Ring2": {
+   "kind": "spin",
+   "axis": "z",
+   "pivot": [
+    0.0,
+    0.0,
+    0.839
+   ],
+   "limit": 360,
+   "rest": 0.0
+  },
+  "Ring3": {
+   "kind": "spin",
+   "axis": "z",
+   "pivot": [
+    0.0,
+    0.0,
+    1.295
+   ],
+   "limit": 360,
+   "rest": 0.0
+  },
+  "Honor": {
+   "kind": "spin",
+   "axis": "z",
+   "pivot": [
+    0.0,
+    0.0,
+    1.803
+   ],
+   "limit": 360,
+   "rest": 0.0
+  }
+ },
+ "slots": {
+  "Plaque": {
+   "position": [
+    0,
+    -0.4278,
+    0.135
+   ],
+   "size": [
+    0.2444,
+    0.002,
+    0.08
+   ],
+   "part": null
+  },
+  "1_1": {
+   "position": [
+    0.0,
+    -0.315,
+    0.42
+   ],
+   "size": [
+    0.3,
+    0.3,
+    0.36
+   ],
+   "part": "Ring1"
+  },
+  "1_2": {
+   "position": [
+    0.2728,
+    -0.1575,
+    0.42
+   ],
+   "size": [
+    0.3,
+    0.3,
+    0.36
+   ],
+   "part": "Ring1"
+  },
+  "1_3": {
+   "position": [
+    0.2728,
+    0.1575,
+    0.42
+   ],
+   "size": [
+    0.3,
+    0.3,
+    0.36
+   ],
+   "part": "Ring1"
+  },
+  "1_4": {
+   "position": [
+    0.0,
+    0.315,
+    0.42
+   ],
+   "size": [
+    0.3,
+    0.3,
+    0.36
+   ],
+   "part": "Ring1"
+  },
+  "1_5": {
+   "position": [
+    -0.2728,
+    0.1575,
+    0.42
+   ],
+   "size": [
+    0.3,
+    0.3,
+    0.36
+   ],
+   "part": "Ring1"
+  },
+  "1_6": {
+   "position": [
+    -0.2728,
+    -0.1575,
+    0.42
+   ],
+   "size": [
+    0.3,
+    0.3,
+    0.36
+   ],
+   "part": "Ring1"
+  },
+  "2_1": {
+   "position": [
+    0.0,
+    -0.315,
+    0.876
+   ],
+   "size": [
+    0.3,
+    0.3,
+    0.36
+   ],
+   "part": "Ring2"
+  },
+  "2_2": {
+   "position": [
+    0.2728,
+    -0.1575,
+    0.876
+   ],
+   "size": [
+    0.3,
+    0.3,
+    0.36
+   ],
+   "part": "Ring2"
+  },
+  "2_3": {
+   "position": [
+    0.2728,
+    0.1575,
+    0.876
+   ],
+   "size": [
+    0.3,
+    0.3,
+    0.36
+   ],
+   "part": "Ring2"
+  },
+  "2_4": {
+   "position": [
+    0.0,
+    0.315,
+    0.876
+   ],
+   "size": [
+    0.3,
+    0.3,
+    0.36
+   ],
+   "part": "Ring2"
+  },
+  "2_5": {
+   "position": [
+    -0.2728,
+    0.1575,
+    0.876
+   ],
+   "size": [
+    0.3,
+    0.3,
+    0.36
+   ],
+   "part": "Ring2"
+  },
+  "2_6": {
+   "position": [
+    -0.2728,
+    -0.1575,
+    0.876
+   ],
+   "size": [
+    0.3,
+    0.3,
+    0.36
+   ],
+   "part": "Ring2"
+  },
+  "3_1": {
+   "position": [
+    0.0,
+    -0.315,
+    1.332
+   ],
+   "size": [
+    0.3,
+    0.3,
+    0.36
+   ],
+   "part": "Ring3"
+  },
+  "3_2": {
+   "position": [
+    0.2728,
+    -0.1575,
+    1.332
+   ],
+   "size": [
+    0.3,
+    0.3,
+    0.36
+   ],
+   "part": "Ring3"
+  },
+  "3_3": {
+   "position": [
+    0.2728,
+    0.1575,
+    1.332
+   ],
+   "size": [
+    0.3,
+    0.3,
+    0.36
+   ],
+   "part": "Ring3"
+  },
+  "3_4": {
+   "position": [
+    0.0,
+    0.315,
+    1.332
+   ],
+   "size": [
+    0.3,
+    0.3,
+    0.36
+   ],
+   "part": "Ring3"
+  },
+  "3_5": {
+   "position": [
+    -0.2728,
+    0.1575,
+    1.332
+   ],
+   "size": [
+    0.3,
+    0.3,
+    0.36
+   ],
+   "part": "Ring3"
+  },
+  "3_6": {
+   "position": [
+    -0.2728,
+    -0.1575,
+    1.332
+   ],
+   "size": [
+    0.3,
+    0.3,
+    0.36
+   ],
+   "part": "Ring3"
+  },
+  "Top": {
+   "position": [
+    0,
+    0,
+    1.823
+   ],
+   "size": [
+    0.4,
+    0.4,
+    0.4
+   ],
+   "part": "Honor"
+  }
+ },
+ "emitters": {
+  "Light_Ring1": {
+   "kind": "light",
+   "position": [
+    0.0,
+    0.0,
+    0.783
+   ],
+   "colour": "cool",
+   "range": 1.2
+  },
+  "Light_Ring2": {
+   "kind": "light",
+   "position": [
+    0.0,
+    0.0,
+    1.239
+   ],
+   "colour": "cool",
+   "range": 1.2
+  },
+  "Light_Ring3": {
+   "kind": "light",
+   "position": [
+    0.0,
+    0.0,
+    1.695
+   ],
+   "colour": "cool",
+   "range": 1.2
+  },
+  "Light_Top": {
+   "kind": "light",
+   "position": [
+    0.0,
+    0.0,
+    1.811
+   ],
+   "colour": "cool",
+   "range": 1.5
+  }
+ },
+ "surfaces": [
+  "Lamp_Niche_1_1",
+  "Lamp_Niche_1_2",
+  "Lamp_Niche_1_3",
+  "Lamp_Niche_1_4",
+  "Lamp_Niche_1_5",
+  "Lamp_Niche_1_6",
+  "Lamp_Niche_2_1",
+  "Lamp_Niche_2_2",
+  "Lamp_Niche_2_3",
+  "Lamp_Niche_2_4",
+  "Lamp_Niche_2_5",
+  "Lamp_Niche_2_6",
+  "Lamp_Niche_3_1",
+  "Lamp_Niche_3_2",
+  "Lamp_Niche_3_3",
+  "Lamp_Niche_3_4",
+  "Lamp_Niche_3_5",
+  "Lamp_Niche_3_6",
+  "Lamp_Top"
+ ],
+ "hidden": {
+  "1_1": [
+   115.0,
+   245.0
+  ],
+  "1_2": [
+   55.0,
+   185.0
+  ],
+  "1_3": [
+   355.0,
+   125.0
+  ],
+  "1_4": [
+   295.0,
+   65.0
+  ],
+  "1_5": [
+   235.0,
+   5.0
+  ],
+  "1_6": [
+   175.0,
+   305.0
+  ],
+  "2_1": [
+   115.0,
+   245.0
+  ],
+  "2_2": [
+   55.0,
+   185.0
+  ],
+  "2_3": [
+   355.0,
+   125.0
+  ],
+  "2_4": [
+   295.0,
+   65.0
+  ],
+  "2_5": [
+   235.0,
+   5.0
+  ],
+  "2_6": [
+   175.0,
+   305.0
+  ],
+  "3_1": [
+   115.0,
+   245.0
+  ],
+  "3_2": [
+   55.0,
+   185.0
+  ],
+  "3_3": [
+   355.0,
+   125.0
+  ],
+  "3_4": [
+   295.0,
+   65.0
+  ],
+  "3_5": [
+   235.0,
+   5.0
+  ],
+  "3_6": [
+   175.0,
+   305.0
+  ]
+ }
+}

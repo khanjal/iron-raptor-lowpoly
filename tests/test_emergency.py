@@ -6,6 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 MODELS = ROOT / "site" / "models"
+GRID = 16                                       # the palette picture is GRID x GRID swatches
 BOTH, BAR = ("L", "R"), ("L", "R", "C")
 LAMPS = {"GV_Police_MIB_Sedan_01": BOTH, "GV_Police_MIB_SUV_01": BOTH, "GV_Police_FBI_SUV_01": BOTH, "GV_Police_Deputy_01": BAR,
          "GV_Police_StatePolice_01": BAR, "GV_Police_Sheriff_01": BAR, "GV_Ambulance_White_01": BAR + ("Rear_L", "Rear_R", "Rear_C"), "GV_Van_Fbi_01": BAR,
@@ -17,9 +18,30 @@ def sidecar(aid):
     return json.loads((MODELS / f"{aid}.interactions.json").read_text(encoding="utf-8"))
 
 
+def glb(raw):
+    """(the JSON, the binary chunk) of a GLB's bytes."""
+    end = 20 + struct.unpack("<I", raw[12:16])[0]
+    return json.loads(raw[20:end]), raw[end + 8:]
+
+
 def gltf(aid):
-    raw = (MODELS / f"{aid}.glb").read_bytes()
-    return json.loads(raw[20:20 + struct.unpack("<I", raw[12:16])[0]])
+    return glb((MODELS / f"{aid}.glb").read_bytes())[0]
+
+
+def swatches(doc, blob, wanted):
+    """The palette swatches under the faces of the meshes of the nodes `wanted` picks by name."""
+    found = set()
+    for node in doc["nodes"]:
+        if "mesh" not in node or not wanted(node.get("name", "")):
+            continue
+        for primitive in doc["meshes"][node["mesh"]]["primitives"]:
+            accessor = doc["accessors"][primitive["attributes"]["TEXCOORD_0"]]
+            view = doc["bufferViews"][accessor["bufferView"]]
+            start = view.get("byteOffset", 0) + accessor.get("byteOffset", 0)
+            for k in range(accessor["count"]):
+                u, v = struct.unpack_from("<2f", blob, start + k * view.get("byteStride", 8))
+                found.add(min(GRID - 1, int(v * GRID)) * GRID + min(GRID - 1, int(u * GRID)))
+    return found
 
 
 class Lamps(unittest.TestCase):
@@ -33,13 +55,13 @@ class Lamps(unittest.TestCase):
             self.assertLessEqual(nodes, {n.get("name") for n in gltf(aid)["nodes"]}, aid)
 
     def test_no_lamp_shines_before_it_is_switched_on(self):
-        source = (ROOT / "art" / "scripts" / "common.py").read_text(encoding="utf-8")
-        self.assertIn('"glow_red"', source)                     # the swatches that always shine exist: none may be on a lamp
         manifest = json.loads((ROOT / "site" / "manifest.json").read_text(encoding="utf-8"))
         shining = {g["index"] for g in manifest["palette"]["glow"]}
-        for a in manifest["assets"]:
-            if a["id"] in LAMPS:
-                self.assertFalse(shining & {p["swatch"] for p in a.get("paintable", [])}, a["id"])
+        self.assertTrue(shining)                                # the swatches that always shine exist: none may be on a lamp
+        for aid in LAMPS:
+            used = swatches(*glb((MODELS / f"{aid}.glb").read_bytes()), lambda name: name.startswith("Light_"))
+            self.assertTrue(used, aid)
+            self.assertFalse(shining & used, aid)
 
     def test_the_smoked_windows_are_their_own_material(self):
         for aid in LAMPS:

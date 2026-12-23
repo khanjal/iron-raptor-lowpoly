@@ -1,6 +1,849 @@
 {
- "about": "What can be done with each prop (interactive.py, emitters.py). Coordinates are Blender space (X right, Y back, Z up, front is -Y), metres. parts: hinge turns about `axis` through `pivot`, `limit` degrees to open (sign = direction); slide moves along `axis`, `limit` metres to open; spin (a wheel) turns freely about `axis` through `pivot`, `limit` is 360; `rest` is the exported pose (0 = shut); `under` names the parts lying over this one, which must be open before it can swing. slots: where loose items go; one with a `part` rides on that moving part. emitters: lights, sounds and switches (Light_/Sound_/Switch_ empties) with what they do; traits: power, possess, jam, blackout, noisy (what the alien abilities can do with it). See emitters.py for the fields.",
+ "about": "What can be done with each prop (interactive.py, emitters.py). Coordinates are Blender space (X right, Y back, Z up, front is -Y), metres. parts: hinge turns about `axis` through `pivot`, `limit` degrees to open (sign = direction); slide moves along `axis`, `limit` metres to open; spin (a wheel) turns freely about `axis` through `pivot`, `limit` is 360; `rest` is the exported pose (0 = shut); `under` names the parts lying over this one, which must be open before it can swing. slots: where loose items go; one with a `part` rides on that moving part. emitters: lights, sounds and switches (Light_/Sound_/Switch_ empties) with what they do; traits: power, possess, jam, blackout, noisy (what the alien abilities can do with it). surfaces: meshes of their own that do not move, for the game to light or draw on (lamps, screens). See emitters.py for the fields.",
  "props": {
+  "AD_EnergyConsole_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Rods": {
+     "kind": "light",
+     "position": [
+      -0.005,
+      -0.066,
+      0.69
+     ],
+     "colour": "cool",
+     "range": 0.781,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    },
+    "Sound_Chime": {
+     "kind": "sound",
+     "position": [
+      0.0,
+      0.0,
+      0.7
+     ],
+     "event": "harp_chime",
+     "loop": false,
+     "loudness": 0.4,
+     "when": "trigger"
+    }
+   }
+  },
+  "AD_EnergyGate_01": {
+   "parts": {
+    "Field": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      1.2
+     ],
+     "limit": -2.86,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Field": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.025,
+      1.4
+     ],
+     "colour": "cool",
+     "range": 1.982,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    },
+    "Sound_Hum": {
+     "kind": "sound",
+     "position": [
+      0.0,
+      0.0,
+      1.2
+     ],
+     "event": "gate_hum",
+     "loop": true,
+     "loudness": 0.3,
+     "when": "on"
+    }
+   }
+  },
+  "AD_EnergyLamp_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Crystal": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.125,
+      0.86
+     ],
+     "colour": "cool",
+     "range": 0.841,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "AD_EnergyShard_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Shard": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.05,
+      0.23
+     ],
+     "colour": "cool",
+     "range": 0.192,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "AD_EnergyVessel_01": {
+   "parts": {
+    "Cap": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.066,
+      0.566
+     ],
+     "limit": -100,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Flame": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.16,
+      0.25
+     ],
+     "colour": "cool",
+     "range": 0.511,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "AD_GreyCase_01": {
+   "parts": {
+    "Lid": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.147,
+      0.165
+     ],
+     "limit": -105,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "AD_GreyConsole_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Pad": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.107,
+      0.912
+     ],
+     "colour": "green",
+     "range": 0.581,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "AD_GreyPod_01": {
+   "parts": {
+    "Front": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.3048,
+      1.853
+     ],
+     "limit": -55,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Bed": {
+     "kind": "light",
+     "position": [
+      -0.0,
+      -0.2198,
+      1.3609
+     ],
+     "colour": "green",
+     "range": 1.125,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    },
+    "Sound_Hum": {
+     "kind": "sound",
+     "position": [
+      0.0,
+      0.0,
+      0.5
+     ],
+     "event": "pod_hum",
+     "loop": true,
+     "loudness": 0.2,
+     "when": "on"
+    }
+   }
+  },
+  "AD_GreyProbe_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Bead": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.18,
+      0.103
+     ],
+     "colour": "green",
+     "range": 0.175,
+     "intensity": 0.2,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "AD_GreyTable_01": {
+   "parts": {
+    "Arm": {
+     "kind": "hinge",
+     "axis": "y",
+     "pivot": [
+      0.385,
+      0.1,
+      0.66
+     ],
+     "limit": 50,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Lamp": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.1,
+      1.425
+     ],
+     "colour": "green",
+     "range": 1.14,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "AD_InsectoidBeacon_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Comb": {
+     "kind": "light",
+     "position": [
+      -0.014,
+      -0.122,
+      1.299
+     ],
+     "colour": "warm",
+     "range": 1.034,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "AD_InsectoidConsole_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Cells": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.141,
+      0.901
+     ],
+     "colour": "warm",
+     "range": 0.725,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "AD_InsectoidCradle_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Resin": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.115,
+      0.36
+     ],
+     "colour": "warm",
+     "range": 0.659,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "AD_InsectoidResinJar_01": {
+   "parts": {
+    "Cap": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.052,
+      0.282
+     ],
+     "limit": -105,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Resin": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.1
+     ],
+     "colour": "warm",
+     "range": 0.203,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "AD_NordicBed_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Drop": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.17
+     ],
+     "colour": "cool",
+     "range": 1.26,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    },
+    "Sound_Hum": {
+     "kind": "sound",
+     "position": [
+      0.0,
+      0.0,
+      1.2
+     ],
+     "event": "heal_hum",
+     "loop": true,
+     "loudness": 0.2,
+     "when": "on"
+    }
+   }
+  },
+  "AD_NordicConsole_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Strings": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.075,
+      1.104
+     ],
+     "colour": "cool",
+     "range": 0.901,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    },
+    "Sound_Chime": {
+     "kind": "sound",
+     "position": [
+      0.0,
+      0.1,
+      1.1
+     ],
+     "event": "harp_chime",
+     "loop": false,
+     "loudness": 0.3,
+     "when": "trigger"
+    }
+   }
+  },
+  "AD_NordicGate_01": {
+   "parts": {
+    "Field": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      1.3
+     ],
+     "limit": -2.8,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Drop": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.12,
+      2.9
+     ],
+     "colour": "cool",
+     "range": 2.029,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    },
+    "Sound_Hum": {
+     "kind": "sound",
+     "position": [
+      0.0,
+      0.0,
+      1.2
+     ],
+     "event": "gate_hum",
+     "loop": true,
+     "loudness": 0.3,
+     "when": "on"
+    }
+   }
+  },
+  "AD_NordicLamp_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Drop": {
+     "kind": "light",
+     "position": [
+      0.061,
+      0.057,
+      1.36
+     ],
+     "colour": "cool",
+     "range": 0.96,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "AD_NordicMedallion_01": {
+   "parts": {
+    "Lid": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.059,
+      0.042
+     ],
+     "limit": -100.0,
+     "rest": -100.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Disc": {
+     "kind": "light",
+     "position": [
+      -0.012,
+      -0.008,
+      0.045
+     ],
+     "colour": "cool",
+     "range": 0.108,
+     "intensity": 0.2,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "AD_ReptilianBlaster_01": {
+   "parts": {
+    "Trigger": {
+     "kind": "slide",
+     "axis": "y",
+     "pivot": [
+      0.0,
+      0.0,
+      0.12
+     ],
+     "limit": 0.012,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Muzzle": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.28,
+      0.185
+     ],
+     "colour": "warm",
+     "range": 0.304,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "AD_ReptilianBrazier_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Fire": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.07,
+      1.3
+     ],
+     "colour": "flame",
+     "range": 0.96,
+     "intensity": 0.25,
+     "flicker": true,
+     "when": "on",
+     "shape": "point"
+    },
+    "Sound_Crackle": {
+     "kind": "sound",
+     "position": [
+      0.0,
+      0.0,
+      1.2
+     ],
+     "event": "fire_crackle",
+     "loop": true,
+     "loudness": 0.35,
+     "when": "on"
+    }
+   }
+  },
+  "AD_ReptilianConsole_01": {
+   "parts": {
+    "LeverLeft": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      -0.55,
+      0.0,
+      1.032
+     ],
+     "limit": 40,
+     "rest": 0
+    },
+    "LeverRight": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.55,
+      0.0,
+      1.032
+     ],
+     "limit": 40,
+     "rest": 14
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Map": {
+     "kind": "light",
+     "position": [
+      -0.008,
+      -0.156,
+      0.945
+     ],
+     "colour": "red",
+     "range": 0.973,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "AD_ReptilianGate_01": {
+   "parts": {
+    "Field": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      1.2
+     ],
+     "limit": -2.4,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Field": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.025,
+      1.3
+     ],
+     "colour": "green",
+     "range": 1.803,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    },
+    "Sound_Hum": {
+     "kind": "sound",
+     "position": [
+      0.0,
+      0.0,
+      1.2
+     ],
+     "event": "gate_hum",
+     "loop": true,
+     "loudness": 0.3,
+     "when": "on"
+    }
+   }
+  },
+  "AD_ReptilianIncubator_01": {
+   "parts": {
+    "Hood": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.36,
+      0.5
+     ],
+     "limit": -85,
+     "rest": -30
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Stones": {
+     "kind": "light",
+     "position": [
+      -0.14,
+      0.18,
+      0.37
+     ],
+     "colour": "warm",
+     "range": 0.751,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "AD_ShadowCoffin_01": {
+   "parts": {
+    "Lid": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.415,
+      -0.15,
+      1.0
+     ],
+     "limit": -105,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Slit": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.22,
+      1.2
+     ],
+     "colour": "cool",
+     "range": 1.394,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "AD_ShadowConsole_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Slits": {
+     "kind": "light",
+     "position": [
+      0.013,
+      -0.082,
+      0.959
+     ],
+     "colour": "cool",
+     "range": 0.9,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "AD_ShadowGate_01": {
+   "parts": {
+    "Field": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      1.2
+     ],
+     "limit": -2.56,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Field": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.035,
+      1.3
+     ],
+     "colour": "cool",
+     "range": 1.987,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    },
+    "Sound_Hum": {
+     "kind": "sound",
+     "position": [
+      0.0,
+      0.0,
+      1.2
+     ],
+     "event": "gate_hum",
+     "loop": true,
+     "loudness": 0.3,
+     "when": "on"
+    }
+   }
+  },
+  "AD_ShadowLantern_01": {
+   "parts": {
+    "Bail": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.0,
+      0.42
+     ],
+     "limit": 65,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Slit": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.07,
+      0.27
+     ],
+     "colour": "cool",
+     "range": 0.358,
+     "intensity": 0.25,
+     "flicker": true,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
   "CP_Carabiner_01": {
    "parts": {
     "Gate": {
@@ -1364,6 +2207,38 @@
     }
    }
   },
+  "FM_CowBell_01": {
+   "parts": {
+    "Clapper": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.0,
+      0.159
+     ],
+     "limit": 10.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "FM_CowBell_02": {
+   "parts": {
+    "Clapper": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.0,
+      0.082
+     ],
+     "limit": 22.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
   "FM_DogHouse_01": {
    "parts": {},
    "slots": {
@@ -1633,6 +2508,385 @@
       2.9
      ],
      "part": null
+    }
+   }
+  },
+  "GB_Bathhouse_01": {
+   "parts": {
+    "DoorWomen1": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      4.79,
+      -0.915,
+      0.05
+     ],
+     "limit": 90.0,
+     "rest": 0.0
+    },
+    "DoorMen1": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -4.79,
+      -0.915,
+      0.05
+     ],
+     "limit": -90.0,
+     "rest": 0.0
+    },
+    "DoorWomen2": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      4.79,
+      0.645,
+      0.05
+     ],
+     "limit": 90.0,
+     "rest": 0.0
+    },
+    "DoorMen2": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -4.79,
+      0.645,
+      0.05
+     ],
+     "limit": -90.0,
+     "rest": 0.0
+    },
+    "DoorWomen3": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      4.79,
+      2.205,
+      0.05
+     ],
+     "limit": 90.0,
+     "rest": 0.0
+    },
+    "DoorMen3": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -4.79,
+      2.205,
+      0.05
+     ],
+     "limit": -90.0,
+     "rest": 0.0
+    },
+    "DoorUtility": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.645,
+      3.817,
+      0.05
+     ],
+     "limit": 90.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "ToiletWomen1": {
+     "position": [
+      6.24,
+      -0.29,
+      0.05
+     ],
+     "size": [
+      0.58,
+      0.42,
+      0.66
+     ],
+     "facing": 270
+    },
+    "ToiletWomen2": {
+     "position": [
+      6.24,
+      1.27,
+      0.05
+     ],
+     "size": [
+      0.58,
+      0.42,
+      0.66
+     ],
+     "facing": 270
+    },
+    "ToiletWomen3": {
+     "position": [
+      6.24,
+      2.86,
+      0.05
+     ],
+     "size": [
+      0.58,
+      0.42,
+      0.66
+     ],
+     "facing": 270
+    },
+    "BasinWomen1": {
+     "position": [
+      1.064,
+      -1.45,
+      0.05
+     ],
+     "size": [
+      0.43,
+      0.55,
+      1.05
+     ],
+     "facing": 90
+    },
+    "MirrorWomen1": {
+     "position": [
+      0.868,
+      -1.45,
+      1.55
+     ],
+     "size": [
+      0.036,
+      0.5,
+      0.7
+     ],
+     "facing": 90
+    },
+    "BasinWomen2": {
+     "position": [
+      1.064,
+      -0.8,
+      0.05
+     ],
+     "size": [
+      0.43,
+      0.55,
+      1.05
+     ],
+     "facing": 90
+    },
+    "MirrorWomen2": {
+     "position": [
+      0.868,
+      -0.8,
+      1.55
+     ],
+     "size": [
+      0.036,
+      0.5,
+      0.7
+     ],
+     "facing": 90
+    },
+    "BasinWomen3": {
+     "position": [
+      1.064,
+      -0.15,
+      0.05
+     ],
+     "size": [
+      0.43,
+      0.55,
+      1.05
+     ],
+     "facing": 90
+    },
+    "MirrorWomen3": {
+     "position": [
+      0.868,
+      -0.15,
+      1.55
+     ],
+     "size": [
+      0.036,
+      0.5,
+      0.7
+     ],
+     "facing": 90
+    },
+    "BenchWomen": {
+     "position": [
+      1.95,
+      -3.43,
+      0.05
+     ],
+     "size": [
+      1.5,
+      0.43,
+      0.48
+     ],
+     "facing": 180
+    },
+    "Room_Women": {
+     "position": [
+      3.7,
+      0.0,
+      0.05
+     ],
+     "size": [
+      5.7,
+      7.3,
+      2.73
+     ]
+    },
+    "ToiletMen1": {
+     "position": [
+      -6.24,
+      -0.29,
+      0.05
+     ],
+     "size": [
+      0.58,
+      0.42,
+      0.66
+     ],
+     "facing": 90
+    },
+    "ToiletMen2": {
+     "position": [
+      -6.24,
+      1.27,
+      0.05
+     ],
+     "size": [
+      0.58,
+      0.42,
+      0.66
+     ],
+     "facing": 90
+    },
+    "ToiletMen3": {
+     "position": [
+      -6.24,
+      2.86,
+      0.05
+     ],
+     "size": [
+      0.58,
+      0.42,
+      0.66
+     ],
+     "facing": 90
+    },
+    "BasinMen1": {
+     "position": [
+      -1.064,
+      -1.45,
+      0.05
+     ],
+     "size": [
+      0.43,
+      0.55,
+      1.05
+     ],
+     "facing": 270
+    },
+    "MirrorMen1": {
+     "position": [
+      -0.868,
+      -1.45,
+      1.55
+     ],
+     "size": [
+      0.036,
+      0.5,
+      0.7
+     ],
+     "facing": 270
+    },
+    "BasinMen2": {
+     "position": [
+      -1.064,
+      -0.8,
+      0.05
+     ],
+     "size": [
+      0.43,
+      0.55,
+      1.05
+     ],
+     "facing": 270
+    },
+    "MirrorMen2": {
+     "position": [
+      -0.868,
+      -0.8,
+      1.55
+     ],
+     "size": [
+      0.036,
+      0.5,
+      0.7
+     ],
+     "facing": 270
+    },
+    "BasinMen3": {
+     "position": [
+      -1.064,
+      -0.15,
+      0.05
+     ],
+     "size": [
+      0.43,
+      0.55,
+      1.05
+     ],
+     "facing": 270
+    },
+    "MirrorMen3": {
+     "position": [
+      -0.868,
+      -0.15,
+      1.55
+     ],
+     "size": [
+      0.036,
+      0.5,
+      0.7
+     ],
+     "facing": 270
+    },
+    "BenchMen": {
+     "position": [
+      -1.95,
+      -3.43,
+      0.05
+     ],
+     "size": [
+      1.5,
+      0.43,
+      0.48
+     ],
+     "facing": 180
+    },
+    "Room_Men": {
+     "position": [
+      -3.7,
+      0.0,
+      0.05
+     ],
+     "size": [
+      5.7,
+      7.3,
+      2.73
+     ]
+    },
+    "Room_Utility": {
+     "position": [
+      0.0,
+      0.0,
+      0.05
+     ],
+     "size": [
+      1.5,
+      7.3,
+      2.73
+     ]
     }
    }
   },
@@ -9428,6 +10682,326 @@
       2.6
      ],
      "part": null
+    }
+   }
+  },
+  "GB_LookoutTower_01": {
+   "parts": {
+    "CabDoor": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.64,
+      2.18,
+      9.0
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "FireFinder": {
+     "position": [
+      0.0,
+      0.0,
+      9.0
+     ],
+     "size": [
+      0.9,
+      0.9,
+      1.1
+     ]
+    }
+   }
+  },
+  "GB_Pavilion_01": {
+   "parts": {},
+   "slots": {
+    "PicnicTable1": {
+     "position": [
+      -3.47,
+      -1.37,
+      0.05
+     ],
+     "size": [
+      1.83,
+      1.52,
+      0.76
+     ],
+     "facing": 0
+    },
+    "PicnicTable2": {
+     "position": [
+      -3.47,
+      1.37,
+      0.05
+     ],
+     "size": [
+      1.83,
+      1.52,
+      0.76
+     ],
+     "facing": 0
+    },
+    "PicnicTable3": {
+     "position": [
+      0.0,
+      -1.37,
+      0.05
+     ],
+     "size": [
+      1.83,
+      1.52,
+      0.76
+     ],
+     "facing": 0
+    },
+    "PicnicTable4": {
+     "position": [
+      0.0,
+      1.37,
+      0.05
+     ],
+     "size": [
+      1.83,
+      1.52,
+      0.76
+     ],
+     "facing": 0
+    },
+    "PicnicTable5": {
+     "position": [
+      3.47,
+      -1.37,
+      0.05
+     ],
+     "size": [
+      1.83,
+      1.52,
+      0.76
+     ],
+     "facing": 0
+    },
+    "PicnicTable6": {
+     "position": [
+      3.47,
+      1.37,
+      0.05
+     ],
+     "size": [
+      1.83,
+      1.52,
+      0.76
+     ],
+     "facing": 0
+    }
+   },
+   "emitters": {
+    "Light_Fire1": {
+     "kind": "light",
+     "colour": "flame",
+     "range": 4,
+     "intensity": 0.1,
+     "flicker": true,
+     "shape": "point",
+     "position": [
+      5.8,
+      0.0,
+      0.6
+     ],
+     "when": "on",
+     "option": [
+      "Fire",
+      "Burning"
+     ]
+    },
+    "Sound_Crackle1": {
+     "kind": "sound",
+     "event": "fire_crackle",
+     "loop": true,
+     "loudness": 0.15,
+     "position": [
+      5.8,
+      0.0,
+      0.6
+     ],
+     "when": "on",
+     "option": [
+      "Fire",
+      "Burning"
+     ]
+    },
+    "Light_Fire2": {
+     "kind": "light",
+     "colour": "flame",
+     "range": 4,
+     "intensity": 0.1,
+     "flicker": true,
+     "shape": "point",
+     "position": [
+      6.5,
+      0.0,
+      0.6
+     ],
+     "when": "on",
+     "option": [
+      "Fire",
+      "Burning"
+     ]
+    },
+    "Sound_Crackle2": {
+     "kind": "sound",
+     "event": "fire_crackle",
+     "loop": true,
+     "loudness": 0.15,
+     "position": [
+      6.5,
+      0.0,
+      0.6
+     ],
+     "when": "on",
+     "option": [
+      "Fire",
+      "Burning"
+     ]
+    }
+   }
+  },
+  "GB_RangerCabin_01": {
+   "parts": {
+    "MainDoor": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.643,
+      -3.188,
+      0.36
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "BackDoor": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -3.643,
+      3.188,
+      0.36
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorBunk": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      1.072,
+      0.043,
+      0.36
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorBath": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      1.072,
+      0.757,
+      0.36
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Room_Office": {
+     "position": [
+      -1.7,
+      0.0,
+      0.36
+     ],
+     "size": [
+      5.28,
+      6.28,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bunk": {
+     "position": [
+      2.7,
+      -1.4,
+      0.36
+     ],
+     "size": [
+      3.28,
+      3.48,
+      2.6
+     ],
+     "part": null
+    },
+    "Room_Bath": {
+     "position": [
+      2.7,
+      1.8,
+      0.36
+     ],
+     "size": [
+      3.28,
+      2.68,
+      2.6
+     ],
+     "part": null
+    },
+    "Fireplace": {
+     "position": [
+      -3.65,
+      0.0,
+      0.43
+     ],
+     "size": [
+      0.4,
+      1.4,
+      0.5
+     ],
+     "part": null
+    }
+   },
+   "emitters": {
+    "Light_Fire": {
+     "kind": "light",
+     "colour": "flame",
+     "range": 4,
+     "intensity": 0.1,
+     "flicker": true,
+     "shape": "point",
+     "position": [
+      -3.99,
+      0.06,
+      0.72
+     ],
+     "when": "on",
+     "option": [
+      "Fire",
+      "Burning"
+     ]
+    },
+    "Sound_Crackle": {
+     "kind": "sound",
+     "event": "fire_crackle",
+     "loop": true,
+     "loudness": 0.2,
+     "position": [
+      -3.99,
+      0.06,
+      0.72
+     ],
+     "when": "on",
+     "option": [
+      "Fire",
+      "Burning"
+     ]
     }
    }
   },
@@ -42107,6 +43681,22 @@
    },
    "slots": {}
   },
+  "GT_ColdFrame_01": {
+   "parts": {
+    "Lid": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.4,
+      0.465
+     ],
+     "limit": -70,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
   "GT_CordReel_01": {
    "parts": {
     "Drum": {
@@ -42592,2018 +44182,6 @@
     }
    },
    "slots": {}
-  },
-  "GV_Ambulance_Classic_01": {
-   "parts": {
-    "Wheel_FL": {
-     "kind": "spin",
-     "axis": "x",
-     "pivot": [
-      0.878,
-      -1.865,
-      0.37
-     ],
-     "limit": 360.0,
-     "rest": 0.0
-    },
-    "Wheel_FR": {
-     "kind": "spin",
-     "axis": "x",
-     "pivot": [
-      -0.878,
-      -1.865,
-      0.37
-     ],
-     "limit": 360.0,
-     "rest": 0.0
-    },
-    "Wheel_RL": {
-     "kind": "spin",
-     "axis": "x",
-     "pivot": [
-      0.878,
-      1.85,
-      0.37
-     ],
-     "limit": 360.0,
-     "rest": 0.0
-    },
-    "Wheel_RR": {
-     "kind": "spin",
-     "axis": "x",
-     "pivot": [
-      -0.878,
-      1.85,
-      0.37
-     ],
-     "limit": 360.0,
-     "rest": 0.0
-    },
-    "Hood": {
-     "kind": "hinge",
-     "axis": "x",
-     "pivot": [
-      0.0,
-      -1.365,
-      1.0248
-     ],
-     "limit": -55.0,
-     "rest": 0.0
-    },
-    "Door_FL": {
-     "kind": "hinge",
-     "axis": "z",
-     "pivot": [
-      0.97,
-      -1.315,
-      0.7
-     ],
-     "limit": -70.0,
-     "rest": 0.0
-    },
-    "Door_FR": {
-     "kind": "hinge",
-     "axis": "z",
-     "pivot": [
-      -0.97,
-      -1.315,
-      0.7
-     ],
-     "limit": 70.0,
-     "rest": 0.0
-    },
-    "GloveBox": {
-     "kind": "hinge",
-     "axis": "x",
-     "pivot": [
-      -0.48,
-      -1.179,
-      1.069
-     ],
-     "limit": -80.0,
-     "rest": 0.0
-    },
-    "RearDoor_L": {
-     "kind": "hinge",
-     "axis": "z",
-     "pivot": [
-      0.864,
-      3.264,
-      1.045
-     ],
-     "limit": -100.0,
-     "rest": 0.0
-    },
-    "RearDoor_R": {
-     "kind": "hinge",
-     "axis": "z",
-     "pivot": [
-      -0.864,
-      3.264,
-      1.045
-     ],
-     "limit": 100.0,
-     "rest": 0.0
-    },
-    "Light_L": {
-     "kind": "lamp",
-     "axis": "x",
-     "pivot": [
-      0.0,
-      -0.45,
-      1.875
-     ],
-     "limit": 0.0,
-     "rest": 0.0
-    },
-    "Light_R": {
-     "kind": "lamp",
-     "axis": "x",
-     "pivot": [
-      0.0,
-      0.62,
-      2.02
-     ],
-     "limit": 0.0,
-     "rest": 0.0
-    }
-   },
-   "slots": {
-    "Glove_1": {
-     "position": [
-      -0.48,
-      -1.264,
-      1.075
-     ],
-     "size": [
-      0.3,
-      0.148,
-      0.12
-     ],
-     "part": null
-    },
-    "Seat_1": {
-     "position": [
-      0.48,
-      -0.57,
-      0.895
-     ],
-     "size": [
-      0.5,
-      0.5,
-      1.08
-     ],
-     "part": null,
-     "facing": 0
-    },
-    "Seat_2": {
-     "position": [
-      -0.48,
-      -0.57,
-      0.895
-     ],
-     "size": [
-      0.5,
-      0.5,
-      1.08
-     ],
-     "part": null,
-     "facing": 0
-    },
-    "Stretcher_1": {
-     "position": [
-      0.15,
-      1.55,
-      1.13
-     ],
-     "size": [
-      0.55,
-      1.85,
-      0.5
-     ],
-     "part": null
-    }
-   },
-   "emitters": {
-    "Light_Lamp1_L": {
-     "kind": "light",
-     "position": [
-      0.0,
-      -0.45,
-      1.77
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_L"
-    },
-    "Light_Lamp2_L": {
-     "kind": "light",
-     "position": [
-      0.0,
-      2.9,
-      2.02
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_L"
-    },
-    "Light_Lamp3_R": {
-     "kind": "light",
-     "position": [
-      -0.62,
-      0.62,
-      1.94
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_R"
-    },
-    "Light_Lamp4_L": {
-     "kind": "light",
-     "position": [
-      0.62,
-      0.62,
-      1.94
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_L"
-    }
-   }
-  },
-  "GV_Ambulance_TypeIII_01": {
-   "parts": {
-    "Wheel_FL": {
-     "kind": "spin",
-     "axis": "x",
-     "pivot": [
-      0.863,
-      -2.74,
-      0.4
-     ],
-     "limit": 360.0,
-     "rest": 0.0
-    },
-    "Wheel_FR": {
-     "kind": "spin",
-     "axis": "x",
-     "pivot": [
-      -0.863,
-      -2.74,
-      0.4
-     ],
-     "limit": 360.0,
-     "rest": 0.0
-    },
-    "Wheel_RL": {
-     "kind": "spin",
-     "axis": "x",
-     "pivot": [
-      1.073,
-      1.8,
-      0.4
-     ],
-     "limit": 360.0,
-     "rest": 0.0
-    },
-    "Wheel_RR": {
-     "kind": "spin",
-     "axis": "x",
-     "pivot": [
-      -1.073,
-      1.8,
-      0.4
-     ],
-     "limit": 360.0,
-     "rest": 0.0
-    },
-    "Hood": {
-     "kind": "hinge",
-     "axis": "x",
-     "pivot": [
-      0.0,
-      -2.265,
-      1.4837
-     ],
-     "limit": -55.0,
-     "rest": 0.0
-    },
-    "Door_FL": {
-     "kind": "hinge",
-     "axis": "z",
-     "pivot": [
-      0.98,
-      -2.215,
-      1.075
-     ],
-     "limit": -70.0,
-     "rest": 0.0
-    },
-    "Door_FR": {
-     "kind": "hinge",
-     "axis": "z",
-     "pivot": [
-      -0.98,
-      -2.215,
-      1.075
-     ],
-     "limit": 70.0,
-     "rest": 0.0
-    },
-    "GloveBox": {
-     "kind": "hinge",
-     "axis": "x",
-     "pivot": [
-      -0.49,
-      -2.079,
-      1.339
-     ],
-     "limit": -80.0,
-     "rest": 0.0
-    },
-    "Locker_1": {
-     "kind": "hinge",
-     "axis": "z",
-     "pivot": [
-      1.232,
-      -0.78,
-      1.42
-     ],
-     "limit": -110.0,
-     "rest": 0.0
-    },
-    "Locker_2": {
-     "kind": "hinge",
-     "axis": "z",
-     "pivot": [
-      1.232,
-      1.3,
-      1.66
-     ],
-     "limit": -110.0,
-     "rest": 0.0
-    },
-    "Locker_3": {
-     "kind": "hinge",
-     "axis": "z",
-     "pivot": [
-      1.232,
-      2.7,
-      1.42
-     ],
-     "limit": -110.0,
-     "rest": 0.0
-    },
-    "Locker_4": {
-     "kind": "hinge",
-     "axis": "z",
-     "pivot": [
-      -1.232,
-      2.7,
-      1.42
-     ],
-     "limit": 110.0,
-     "rest": 0.0
-    },
-    "SideDoor": {
-     "kind": "hinge",
-     "axis": "z",
-     "pivot": [
-      -1.232,
-      -0.76,
-      1.52
-     ],
-     "limit": 110.0,
-     "rest": 0.0
-    },
-    "RearDoor_L": {
-     "kind": "hinge",
-     "axis": "z",
-     "pivot": [
-      1.004,
-      3.514,
-      1.52
-     ],
-     "limit": -100.0,
-     "rest": 0.0
-    },
-    "RearDoor_R": {
-     "kind": "hinge",
-     "axis": "z",
-     "pivot": [
-      -1.004,
-      3.514,
-      1.52
-     ],
-     "limit": 100.0,
-     "rest": 0.0
-    },
-    "CabinetDoor_1": {
-     "kind": "hinge",
-     "axis": "z",
-     "pivot": [
-      0.545,
-      0.05,
-      2.295
-     ],
-     "limit": 95.0,
-     "rest": 0.0
-    },
-    "CabinetDoor_2": {
-     "kind": "hinge",
-     "axis": "z",
-     "pivot": [
-      0.545,
-      2.6,
-      2.295
-     ],
-     "limit": -95.0,
-     "rest": 0.0
-    },
-    "Light_R": {
-     "kind": "lamp",
-     "axis": "x",
-     "pivot": [
-      0.0,
-      -0.92,
-      2.58
-     ],
-     "limit": 0.0,
-     "rest": 0.0
-    },
-    "Light_Rear_R": {
-     "kind": "lamp",
-     "axis": "x",
-     "pivot": [
-      0.0,
-      3.52,
-      2.59
-     ],
-     "limit": 0.0,
-     "rest": 0.0
-    },
-    "Light_L": {
-     "kind": "lamp",
-     "axis": "x",
-     "pivot": [
-      0.0,
-      -0.92,
-      2.58
-     ],
-     "limit": 0.0,
-     "rest": 0.0
-    },
-    "Light_Rear_L": {
-     "kind": "lamp",
-     "axis": "x",
-     "pivot": [
-      0.0,
-      3.52,
-      2.59
-     ],
-     "limit": 0.0,
-     "rest": 0.0
-    },
-    "Light_C": {
-     "kind": "lamp",
-     "axis": "x",
-     "pivot": [
-      0.0,
-      -0.92,
-      2.58
-     ],
-     "limit": 0.0,
-     "rest": 0.0
-    },
-    "Light_Rear_C": {
-     "kind": "lamp",
-     "axis": "x",
-     "pivot": [
-      0.0,
-      3.52,
-      2.59
-     ],
-     "limit": 0.0,
-     "rest": 0.0
-    }
-   },
-   "slots": {
-    "Glove_1": {
-     "position": [
-      -0.49,
-      -2.164,
-      1.345
-     ],
-     "size": [
-      0.3,
-      0.148,
-      0.12
-     ],
-     "part": null
-    },
-    "Seat_1": {
-     "position": [
-      0.49,
-      -1.47,
-      1.165
-     ],
-     "size": [
-      0.5,
-      0.5,
-      1.08
-     ],
-     "part": null,
-     "facing": 0
-    },
-    "Seat_2": {
-     "position": [
-      -0.49,
-      -1.47,
-      1.165
-     ],
-     "size": [
-      0.5,
-      0.5,
-      1.08
-     ],
-     "part": null,
-     "facing": 0
-    },
-    "Cargo_1": {
-     "position": [
-      1.015,
-      -0.4,
-      0.62
-     ],
-     "size": [
-      0.28,
-      0.7,
-      0.812
-     ],
-     "part": null
-    },
-    "Cargo_2": {
-     "position": [
-      1.015,
-      1.7,
-      1.1
-     ],
-     "size": [
-      0.28,
-      0.74,
-      0.5624
-     ],
-     "part": null
-    },
-    "Cargo_3": {
-     "position": [
-      1.015,
-      3.04,
-      0.62
-     ],
-     "size": [
-      0.28,
-      0.62,
-      0.812
-     ],
-     "part": null
-    },
-    "Cargo_4": {
-     "position": [
-      -1.015,
-      3.04,
-      0.62
-     ],
-     "size": [
-      0.28,
-      0.62,
-      0.812
-     ],
-     "part": null
-    },
-    "Stretcher_1": {
-     "position": [
-      0.1,
-      1.2,
-      1.46
-     ],
-     "size": [
-      0.55,
-      1.85,
-      0.5
-     ],
-     "part": null
-    },
-    "Cargo_9": {
-     "position": [
-      0.71,
-      1.325,
-      2.03
-     ],
-     "size": [
-      0.24,
-      2.45,
-      0.24
-     ],
-     "part": null
-    },
-    "Seat_3": {
-     "position": [
-      -0.66,
-      0.55,
-      1.225
-     ],
-     "size": [
-      0.5,
-      0.5,
-      1.08
-     ],
-     "part": null,
-     "facing": 90
-    },
-    "Seat_4": {
-     "position": [
-      -0.66,
-      2.25,
-      1.225
-     ],
-     "size": [
-      0.5,
-      0.5,
-      1.08
-     ],
-     "part": null,
-     "facing": 90
-    }
-   },
-   "emitters": {
-    "Light_Lamp1_R": {
-     "kind": "light",
-     "position": [
-      -1.0,
-      -0.973,
-      2.58
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_R"
-    },
-    "Light_Lamp2_Rear_R": {
-     "kind": "light",
-     "position": [
-      -1.0,
-      3.573,
-      2.59
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_Rear_R"
-    },
-    "Light_Lamp3_R": {
-     "kind": "light",
-     "position": [
-      -1.292,
-      -0.66,
-      2.56
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_R"
-    },
-    "Light_Lamp4_R": {
-     "kind": "light",
-     "position": [
-      -1.292,
-      3.26,
-      2.56
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_R"
-    },
-    "Light_Lamp5_L": {
-     "kind": "light",
-     "position": [
-      1.0,
-      -0.973,
-      2.58
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_L"
-    },
-    "Light_Lamp6_Rear_L": {
-     "kind": "light",
-     "position": [
-      1.0,
-      3.573,
-      2.59
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_Rear_L"
-    },
-    "Light_Lamp7_L": {
-     "kind": "light",
-     "position": [
-      1.292,
-      -0.66,
-      2.56
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_L"
-    },
-    "Light_Lamp8_L": {
-     "kind": "light",
-     "position": [
-      1.292,
-      3.26,
-      2.56
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_L"
-    },
-    "Light_Lamp9_C": {
-     "kind": "light",
-     "position": [
-      0.0,
-      -0.973,
-      2.58
-     ],
-     "colour": "cool",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_C"
-    },
-    "Light_Lamp10_Rear_C": {
-     "kind": "light",
-     "position": [
-      0.0,
-      3.573,
-      2.59
-     ],
-     "colour": "amber",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_Rear_C"
-    },
-    "Light_Lamp11_R": {
-     "kind": "light",
-     "position": [
-      -0.33,
-      -3.547,
-      0.98
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_R"
-    },
-    "Light_Lamp12_R": {
-     "kind": "light",
-     "position": [
-      -1.072,
-      -3.25,
-      1.31
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_R"
-    },
-    "Light_Lamp13_L": {
-     "kind": "light",
-     "position": [
-      0.33,
-      -3.547,
-      0.98
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_L"
-    },
-    "Light_Lamp14_L": {
-     "kind": "light",
-     "position": [
-      1.072,
-      -3.25,
-      1.31
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_L"
-    }
-   }
-  },
-  "GV_Ambulance_TypeII_01": {
-   "parts": {
-    "Wheel_FL": {
-     "kind": "spin",
-     "axis": "x",
-     "pivot": [
-      0.888,
-      -2.42,
-      0.37
-     ],
-     "limit": 360.0,
-     "rest": 0.0
-    },
-    "Wheel_FR": {
-     "kind": "spin",
-     "axis": "x",
-     "pivot": [
-      -0.888,
-      -2.42,
-      0.37
-     ],
-     "limit": 360.0,
-     "rest": 0.0
-    },
-    "Wheel_RL": {
-     "kind": "spin",
-     "axis": "x",
-     "pivot": [
-      0.888,
-      1.95,
-      0.37
-     ],
-     "limit": 360.0,
-     "rest": 0.0
-    },
-    "Wheel_RR": {
-     "kind": "spin",
-     "axis": "x",
-     "pivot": [
-      -0.888,
-      1.95,
-      0.37
-     ],
-     "limit": 360.0,
-     "rest": 0.0
-    },
-    "Hood": {
-     "kind": "hinge",
-     "axis": "x",
-     "pivot": [
-      0.0,
-      -1.965,
-      1.3629
-     ],
-     "limit": -55.0,
-     "rest": 0.0
-    },
-    "Door_FL": {
-     "kind": "hinge",
-     "axis": "z",
-     "pivot": [
-      0.99,
-      -1.915,
-      0.93
-     ],
-     "limit": -70.0,
-     "rest": 0.0
-    },
-    "Door_FR": {
-     "kind": "hinge",
-     "axis": "z",
-     "pivot": [
-      -0.99,
-      -1.915,
-      0.93
-     ],
-     "limit": 70.0,
-     "rest": 0.0
-    },
-    "GloveBox": {
-     "kind": "hinge",
-     "axis": "x",
-     "pivot": [
-      -0.5,
-      -1.779,
-      1.169
-     ],
-     "limit": -80.0,
-     "rest": 0.0
-    },
-    "SideDoor": {
-     "kind": "hinge",
-     "axis": "z",
-     "pivot": [
-      -1.032,
-      -0.45,
-      1.27
-     ],
-     "limit": 110.0,
-     "rest": 0.0
-    },
-    "RearDoor_L": {
-     "kind": "hinge",
-     "axis": "z",
-     "pivot": [
-      0.904,
-      3.064,
-      1.27
-     ],
-     "limit": -100.0,
-     "rest": 0.0
-    },
-    "RearDoor_R": {
-     "kind": "hinge",
-     "axis": "z",
-     "pivot": [
-      -0.904,
-      3.064,
-      1.27
-     ],
-     "limit": 100.0,
-     "rest": 0.0
-    },
-    "CabinetDoor_1": {
-     "kind": "hinge",
-     "axis": "z",
-     "pivot": [
-      0.655,
-      0.0,
-      2.1
-     ],
-     "limit": 95.0,
-     "rest": 0.0
-    },
-    "CabinetDoor_2": {
-     "kind": "hinge",
-     "axis": "z",
-     "pivot": [
-      0.655,
-      2.3,
-      2.1
-     ],
-     "limit": -95.0,
-     "rest": 0.0
-    },
-    "Light_R": {
-     "kind": "lamp",
-     "axis": "x",
-     "pivot": [
-      0.0,
-      -0.82,
-      2.43
-     ],
-     "limit": 0.0,
-     "rest": 0.0
-    },
-    "Light_Rear_R": {
-     "kind": "lamp",
-     "axis": "x",
-     "pivot": [
-      0.0,
-      3.07,
-      2.3
-     ],
-     "limit": 0.0,
-     "rest": 0.0
-    },
-    "Light_L": {
-     "kind": "lamp",
-     "axis": "x",
-     "pivot": [
-      0.0,
-      -0.82,
-      2.43
-     ],
-     "limit": 0.0,
-     "rest": 0.0
-    },
-    "Light_Rear_L": {
-     "kind": "lamp",
-     "axis": "x",
-     "pivot": [
-      0.0,
-      3.07,
-      2.3
-     ],
-     "limit": 0.0,
-     "rest": 0.0
-    },
-    "Light_C": {
-     "kind": "lamp",
-     "axis": "x",
-     "pivot": [
-      0.0,
-      -0.82,
-      2.43
-     ],
-     "limit": 0.0,
-     "rest": 0.0
-    },
-    "Light_Rear_C": {
-     "kind": "lamp",
-     "axis": "x",
-     "pivot": [
-      0.0,
-      3.07,
-      2.32
-     ],
-     "limit": 0.0,
-     "rest": 0.0
-    }
-   },
-   "slots": {
-    "Glove_1": {
-     "position": [
-      -0.5,
-      -1.864,
-      1.175
-     ],
-     "size": [
-      0.3,
-      0.148,
-      0.12
-     ],
-     "part": null
-    },
-    "Seat_1": {
-     "position": [
-      0.5,
-      -1.17,
-      0.995
-     ],
-     "size": [
-      0.5,
-      0.5,
-      1.08
-     ],
-     "part": null,
-     "facing": 0
-    },
-    "Seat_2": {
-     "position": [
-      -0.5,
-      -1.17,
-      0.995
-     ],
-     "size": [
-      0.5,
-      0.5,
-      1.08
-     ],
-     "part": null,
-     "facing": 0
-    },
-    "Stretcher_1": {
-     "position": [
-      0.12,
-      1.7,
-      1.3
-     ],
-     "size": [
-      0.55,
-      1.85,
-      0.5
-     ],
-     "part": null
-    },
-    "Cargo_9": {
-     "position": [
-      0.82,
-      1.15,
-      1.87
-     ],
-     "size": [
-      0.24,
-      2.2,
-      0.24
-     ],
-     "part": null
-    },
-    "Seat_3": {
-     "position": [
-      -0.77,
-      1.1,
-      1.065
-     ],
-     "size": [
-      0.5,
-      0.5,
-      1.08
-     ],
-     "part": null,
-     "facing": 90
-    },
-    "Seat_4": {
-     "position": [
-      -0.77,
-      1.93,
-      1.065
-     ],
-     "size": [
-      0.5,
-      0.5,
-      1.08
-     ],
-     "part": null,
-     "facing": 90
-    }
-   },
-   "emitters": {
-    "Light_Lamp1_R": {
-     "kind": "light",
-     "position": [
-      -0.72,
-      -0.875,
-      2.43
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_R"
-    },
-    "Light_Lamp2_Rear_R": {
-     "kind": "light",
-     "position": [
-      -0.78,
-      3.123,
-      2.3
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_Rear_R"
-    },
-    "Light_Lamp3_R": {
-     "kind": "light",
-     "position": [
-      -1.085,
-      -0.3,
-      2.36
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_R"
-    },
-    "Light_Lamp4_R": {
-     "kind": "light",
-     "position": [
-      -1.085,
-      2.8,
-      2.36
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_R"
-    },
-    "Light_Lamp5_L": {
-     "kind": "light",
-     "position": [
-      0.72,
-      -0.875,
-      2.43
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_L"
-    },
-    "Light_Lamp6_Rear_L": {
-     "kind": "light",
-     "position": [
-      0.78,
-      3.123,
-      2.3
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_Rear_L"
-    },
-    "Light_Lamp7_L": {
-     "kind": "light",
-     "position": [
-      1.085,
-      -0.3,
-      2.36
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_L"
-    },
-    "Light_Lamp8_L": {
-     "kind": "light",
-     "position": [
-      1.085,
-      2.8,
-      2.36
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_L"
-    },
-    "Light_Lamp9_C": {
-     "kind": "light",
-     "position": [
-      0.0,
-      -0.875,
-      2.43
-     ],
-     "colour": "cool",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_C"
-    },
-    "Light_Lamp10_Rear_C": {
-     "kind": "light",
-     "position": [
-      0.0,
-      3.123,
-      2.32
-     ],
-     "colour": "amber",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_Rear_C"
-    },
-    "Light_Lamp11_R": {
-     "kind": "light",
-     "position": [
-      -0.33,
-      -3.047,
-      0.84
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_R"
-    },
-    "Light_Lamp12_R": {
-     "kind": "light",
-     "position": [
-      -1.082,
-      -2.75,
-      1.15
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_R"
-    },
-    "Light_Lamp13_L": {
-     "kind": "light",
-     "position": [
-      0.33,
-      -3.047,
-      0.84
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_L"
-    },
-    "Light_Lamp14_L": {
-     "kind": "light",
-     "position": [
-      1.082,
-      -2.75,
-      1.15
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_L"
-    }
-   }
-  },
-  "GV_Ambulance_TypeI_01": {
-   "parts": {
-    "Wheel_FL": {
-     "kind": "spin",
-     "axis": "x",
-     "pivot": [
-      0.883,
-      -2.42,
-      0.43
-     ],
-     "limit": 360.0,
-     "rest": 0.0
-    },
-    "Wheel_FR": {
-     "kind": "spin",
-     "axis": "x",
-     "pivot": [
-      -0.883,
-      -2.42,
-      0.43
-     ],
-     "limit": 360.0,
-     "rest": 0.0
-    },
-    "Wheel_RL": {
-     "kind": "spin",
-     "axis": "x",
-     "pivot": [
-      1.073,
-      1.65,
-      0.43
-     ],
-     "limit": 360.0,
-     "rest": 0.0
-    },
-    "Wheel_RR": {
-     "kind": "spin",
-     "axis": "x",
-     "pivot": [
-      -1.073,
-      1.65,
-      0.43
-     ],
-     "limit": 360.0,
-     "rest": 0.0
-    },
-    "Hood": {
-     "kind": "hinge",
-     "axis": "x",
-     "pivot": [
-      0.0,
-      -1.915,
-      1.4839
-     ],
-     "limit": -55.0,
-     "rest": 0.0
-    },
-    "Door_FL": {
-     "kind": "hinge",
-     "axis": "z",
-     "pivot": [
-      1.0,
-      -1.865,
-      1.075
-     ],
-     "limit": -70.0,
-     "rest": 0.0
-    },
-    "Door_FR": {
-     "kind": "hinge",
-     "axis": "z",
-     "pivot": [
-      -1.0,
-      -1.865,
-      1.075
-     ],
-     "limit": 70.0,
-     "rest": 0.0
-    },
-    "GloveBox": {
-     "kind": "hinge",
-     "axis": "x",
-     "pivot": [
-      -0.51,
-      -1.729,
-      1.339
-     ],
-     "limit": -80.0,
-     "rest": 0.0
-    },
-    "Locker_1": {
-     "kind": "hinge",
-     "axis": "z",
-     "pivot": [
-      1.232,
-      -0.43,
-      1.42
-     ],
-     "limit": -110.0,
-     "rest": 0.0
-    },
-    "Locker_2": {
-     "kind": "hinge",
-     "axis": "z",
-     "pivot": [
-      1.232,
-      1.25,
-      1.66
-     ],
-     "limit": -110.0,
-     "rest": 0.0
-    },
-    "Locker_3": {
-     "kind": "hinge",
-     "axis": "z",
-     "pivot": [
-      1.232,
-      2.55,
-      1.42
-     ],
-     "limit": -110.0,
-     "rest": 0.0
-    },
-    "Locker_4": {
-     "kind": "hinge",
-     "axis": "z",
-     "pivot": [
-      -1.232,
-      2.55,
-      1.42
-     ],
-     "limit": 110.0,
-     "rest": 0.0
-    },
-    "SideDoor": {
-     "kind": "hinge",
-     "axis": "z",
-     "pivot": [
-      -1.232,
-      -0.41,
-      1.52
-     ],
-     "limit": 110.0,
-     "rest": 0.0
-    },
-    "RearDoor_L": {
-     "kind": "hinge",
-     "axis": "z",
-     "pivot": [
-      1.004,
-      3.364,
-      1.52
-     ],
-     "limit": -100.0,
-     "rest": 0.0
-    },
-    "RearDoor_R": {
-     "kind": "hinge",
-     "axis": "z",
-     "pivot": [
-      -1.004,
-      3.364,
-      1.52
-     ],
-     "limit": 100.0,
-     "rest": 0.0
-    },
-    "CabinetDoor_1": {
-     "kind": "hinge",
-     "axis": "z",
-     "pivot": [
-      0.545,
-      0.4,
-      2.295
-     ],
-     "limit": 95.0,
-     "rest": 0.0
-    },
-    "CabinetDoor_2": {
-     "kind": "hinge",
-     "axis": "z",
-     "pivot": [
-      0.545,
-      2.45,
-      2.295
-     ],
-     "limit": -95.0,
-     "rest": 0.0
-    },
-    "Light_R": {
-     "kind": "lamp",
-     "axis": "x",
-     "pivot": [
-      0.0,
-      -0.57,
-      2.58
-     ],
-     "limit": 0.0,
-     "rest": 0.0
-    },
-    "Light_Rear_R": {
-     "kind": "lamp",
-     "axis": "x",
-     "pivot": [
-      0.0,
-      3.37,
-      2.59
-     ],
-     "limit": 0.0,
-     "rest": 0.0
-    },
-    "Light_L": {
-     "kind": "lamp",
-     "axis": "x",
-     "pivot": [
-      0.0,
-      -0.57,
-      2.58
-     ],
-     "limit": 0.0,
-     "rest": 0.0
-    },
-    "Light_Rear_L": {
-     "kind": "lamp",
-     "axis": "x",
-     "pivot": [
-      0.0,
-      3.37,
-      2.59
-     ],
-     "limit": 0.0,
-     "rest": 0.0
-    },
-    "Light_C": {
-     "kind": "lamp",
-     "axis": "x",
-     "pivot": [
-      0.0,
-      -0.57,
-      2.58
-     ],
-     "limit": 0.0,
-     "rest": 0.0
-    },
-    "Light_Rear_C": {
-     "kind": "lamp",
-     "axis": "x",
-     "pivot": [
-      0.0,
-      3.37,
-      2.59
-     ],
-     "limit": 0.0,
-     "rest": 0.0
-    }
-   },
-   "slots": {
-    "Glove_1": {
-     "position": [
-      -0.51,
-      -1.814,
-      1.345
-     ],
-     "size": [
-      0.3,
-      0.148,
-      0.12
-     ],
-     "part": null
-    },
-    "Seat_1": {
-     "position": [
-      0.51,
-      -1.12,
-      1.165
-     ],
-     "size": [
-      0.5,
-      0.5,
-      1.08
-     ],
-     "part": null,
-     "facing": 0
-    },
-    "Seat_2": {
-     "position": [
-      -0.51,
-      -1.12,
-      1.165
-     ],
-     "size": [
-      0.5,
-      0.5,
-      1.08
-     ],
-     "part": null,
-     "facing": 0
-    },
-    "Cargo_1": {
-     "position": [
-      1.015,
-      -0.055,
-      0.62
-     ],
-     "size": [
-      0.28,
-      0.69,
-      0.812
-     ],
-     "part": null
-    },
-    "Cargo_2": {
-     "position": [
-      1.015,
-      1.65,
-      1.1
-     ],
-     "size": [
-      0.28,
-      0.74,
-      0.5624
-     ],
-     "part": null
-    },
-    "Cargo_3": {
-     "position": [
-      1.015,
-      2.89,
-      0.62
-     ],
-     "size": [
-      0.28,
-      0.62,
-      0.812
-     ],
-     "part": null
-    },
-    "Cargo_4": {
-     "position": [
-      -1.015,
-      2.89,
-      0.62
-     ],
-     "size": [
-      0.28,
-      0.62,
-      0.812
-     ],
-     "part": null
-    },
-    "Stretcher_1": {
-     "position": [
-      0.1,
-      1.55,
-      1.46
-     ],
-     "size": [
-      0.55,
-      1.85,
-      0.5
-     ],
-     "part": null
-    },
-    "Cargo_9": {
-     "position": [
-      0.71,
-      1.425,
-      2.03
-     ],
-     "size": [
-      0.24,
-      1.95,
-      0.24
-     ],
-     "part": null
-    },
-    "Seat_3": {
-     "position": [
-      -0.66,
-      0.9,
-      1.225
-     ],
-     "size": [
-      0.5,
-      0.5,
-      1.08
-     ],
-     "part": null,
-     "facing": 90
-    },
-    "Seat_4": {
-     "position": [
-      -0.66,
-      2.1,
-      1.225
-     ],
-     "size": [
-      0.5,
-      0.5,
-      1.08
-     ],
-     "part": null,
-     "facing": 90
-    }
-   },
-   "emitters": {
-    "Light_Lamp1_R": {
-     "kind": "light",
-     "position": [
-      -1.0,
-      -0.623,
-      2.58
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_R"
-    },
-    "Light_Lamp2_Rear_R": {
-     "kind": "light",
-     "position": [
-      -1.0,
-      3.423,
-      2.59
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_Rear_R"
-    },
-    "Light_Lamp3_R": {
-     "kind": "light",
-     "position": [
-      -1.292,
-      -0.31,
-      2.56
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_R"
-    },
-    "Light_Lamp4_R": {
-     "kind": "light",
-     "position": [
-      -1.292,
-      3.11,
-      2.56
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_R"
-    },
-    "Light_Lamp5_L": {
-     "kind": "light",
-     "position": [
-      1.0,
-      -0.623,
-      2.58
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_L"
-    },
-    "Light_Lamp6_Rear_L": {
-     "kind": "light",
-     "position": [
-      1.0,
-      3.423,
-      2.59
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_Rear_L"
-    },
-    "Light_Lamp7_L": {
-     "kind": "light",
-     "position": [
-      1.292,
-      -0.31,
-      2.56
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_L"
-    },
-    "Light_Lamp8_L": {
-     "kind": "light",
-     "position": [
-      1.292,
-      3.11,
-      2.56
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_L"
-    },
-    "Light_Lamp9_C": {
-     "kind": "light",
-     "position": [
-      0.0,
-      -0.623,
-      2.58
-     ],
-     "colour": "cool",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_C"
-    },
-    "Light_Lamp10_Rear_C": {
-     "kind": "light",
-     "position": [
-      0.0,
-      3.423,
-      2.59
-     ],
-     "colour": "amber",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_Rear_C"
-    },
-    "Light_Lamp11_R": {
-     "kind": "light",
-     "position": [
-      -0.33,
-      -3.397,
-      0.98
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_R"
-    },
-    "Light_Lamp12_R": {
-     "kind": "light",
-     "position": [
-      -1.092,
-      -3.1,
-      1.31
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_R"
-    },
-    "Light_Lamp13_L": {
-     "kind": "light",
-     "position": [
-      0.33,
-      -3.397,
-      0.98
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_L"
-    },
-    "Light_Lamp14_L": {
-     "kind": "light",
-     "position": [
-      1.092,
-      -3.1,
-      1.31
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_L"
-    }
-   }
   },
   "GV_Ambulance_White_01": {
    "parts": {
@@ -45563,2985 +45141,6 @@
     }
    },
    "slots": {}
-  },
-  "GV_Fire_Brush_01": {
-   "parts": {
-    "Wheel_FL": {
-     "kind": "spin",
-     "axis": "x",
-     "pivot": [
-      0.888,
-      -2.34,
-      0.45
-     ],
-     "limit": 360.0,
-     "rest": 0.0
-    },
-    "Wheel_FR": {
-     "kind": "spin",
-     "axis": "x",
-     "pivot": [
-      -0.888,
-      -2.34,
-      0.45
-     ],
-     "limit": 360.0,
-     "rest": 0.0
-    },
-    "Wheel_RL": {
-     "kind": "spin",
-     "axis": "x",
-     "pivot": [
-      1.008,
-      1.65,
-      0.45
-     ],
-     "limit": 360.0,
-     "rest": 0.0
-    },
-    "Wheel_RR": {
-     "kind": "spin",
-     "axis": "x",
-     "pivot": [
-      -1.008,
-      1.65,
-      0.45
-     ],
-     "limit": 360.0,
-     "rest": 0.0
-    },
-    "Hood": {
-     "kind": "hinge",
-     "axis": "x",
-     "pivot": [
-      0.0,
-      -1.815,
-      1.5638
-     ],
-     "limit": -55.0,
-     "rest": 0.0
-    },
-    "Door_FL": {
-     "kind": "hinge",
-     "axis": "z",
-     "pivot": [
-      1.02,
-      -1.765,
-      1.205
-     ],
-     "limit": -70.0,
-     "rest": 0.0
-    },
-    "Door_FR": {
-     "kind": "hinge",
-     "axis": "z",
-     "pivot": [
-      -1.02,
-      -1.765,
-      1.205
-     ],
-     "limit": 70.0,
-     "rest": 0.0
-    },
-    "GloveBox": {
-     "kind": "hinge",
-     "axis": "x",
-     "pivot": [
-      -0.53,
-      -1.629,
-      1.469
-     ],
-     "limit": -80.0,
-     "rest": 0.0
-    },
-    "Light_R": {
-     "kind": "lamp",
-     "axis": "x",
-     "pivot": [
-      0.0,
-      -3.25,
-      1.05
-     ],
-     "limit": 0.0,
-     "rest": 0.0
-    },
-    "Light_L": {
-     "kind": "lamp",
-     "axis": "x",
-     "pivot": [
-      0.0,
-      -3.25,
-      1.05
-     ],
-     "limit": 0.0,
-     "rest": 0.0
-    },
-    "Light_C": {
-     "kind": "lamp",
-     "axis": "x",
-     "pivot": [
-      0.0,
-      -0.975,
-      2.52
-     ],
-     "limit": 0.0,
-     "rest": 0.0
-    },
-    "Locker_L1": {
-     "kind": "hinge",
-     "axis": "z",
-     "pivot": [
-      1.182,
-      -0.35,
-      1.01
-     ],
-     "limit": -110.0,
-     "rest": 0.0
-    },
-    "Locker_R1": {
-     "kind": "hinge",
-     "axis": "z",
-     "pivot": [
-      -1.182,
-      -0.35,
-      1.01
-     ],
-     "limit": 110.0,
-     "rest": 0.0
-    },
-    "HoseReel": {
-     "kind": "spin",
-     "axis": "x",
-     "pivot": [
-      0.0,
-      2.81,
-      1.8
-     ],
-     "limit": 360.0,
-     "rest": 0.0
-    },
-    "Light_Rear_R": {
-     "kind": "lamp",
-     "axis": "x",
-     "pivot": [
-      0.0,
-      3.07,
-      1.0
-     ],
-     "limit": 0.0,
-     "rest": 0.0
-    },
-    "Light_Rear_L": {
-     "kind": "lamp",
-     "axis": "x",
-     "pivot": [
-      0.0,
-      3.07,
-      1.0
-     ],
-     "limit": 0.0,
-     "rest": 0.0
-    },
-    "Light_Rear_C": {
-     "kind": "lamp",
-     "axis": "x",
-     "pivot": [
-      0.0,
-      3.07,
-      1.0
-     ],
-     "limit": 0.0,
-     "rest": 0.0
-    }
-   },
-   "slots": {
-    "Glove_1": {
-     "position": [
-      -0.53,
-      -1.714,
-      1.475
-     ],
-     "size": [
-      0.3,
-      0.148,
-      0.12
-     ],
-     "part": null
-    },
-    "Seat_1": {
-     "position": [
-      0.53,
-      -1.02,
-      1.295
-     ],
-     "size": [
-      0.5,
-      0.5,
-      1.08
-     ],
-     "part": null,
-     "facing": 0
-    },
-    "Seat_2": {
-     "position": [
-      -0.53,
-      -1.02,
-      1.295
-     ],
-     "size": [
-      0.5,
-      0.5,
-      1.08
-     ],
-     "part": null,
-     "facing": 0
-    },
-    "Cargo_1": {
-     "position": [
-      0.945,
-      0.2,
-      0.72
-     ],
-     "size": [
-      0.32,
-      1.04,
-      0.2816
-     ],
-     "part": null
-    },
-    "Cargo_2": {
-     "position": [
-      -0.945,
-      0.2,
-      0.72
-     ],
-     "size": [
-      0.32,
-      1.04,
-      0.2816
-     ],
-     "part": null
-    }
-   },
-   "emitters": {
-    "Light_Lamp1_R": {
-     "kind": "light",
-     "position": [
-      -0.33,
-      -3.297,
-      1.05
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_R"
-    },
-    "Light_Lamp2_R": {
-     "kind": "light",
-     "position": [
-      -1.112,
-      -2.98,
-      1.37
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_R"
-    },
-    "Light_Lamp3_L": {
-     "kind": "light",
-     "position": [
-      0.33,
-      -3.297,
-      1.05
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_L"
-    },
-    "Light_Lamp4_L": {
-     "kind": "light",
-     "position": [
-      1.112,
-      -2.98,
-      1.37
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_L"
-    },
-    "Light_Lamp5_R": {
-     "kind": "light",
-     "position": [
-      -0.42,
-      -0.975,
-      2.44
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_R"
-    },
-    "Light_Lamp6_C": {
-     "kind": "light",
-     "position": [
-      0.0,
-      -0.975,
-      2.44
-     ],
-     "colour": "cool",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_C"
-    },
-    "Light_Lamp7_L": {
-     "kind": "light",
-     "position": [
-      0.42,
-      -0.975,
-      2.44
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_L"
-    },
-    "Light_Lamp8_Rear_R": {
-     "kind": "light",
-     "position": [
-      -1.0,
-      3.123,
-      1.0
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_Rear_R"
-    },
-    "Light_Lamp9_Rear_L": {
-     "kind": "light",
-     "position": [
-      1.0,
-      3.123,
-      1.0
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_Rear_L"
-    },
-    "Light_Lamp10_Rear_C": {
-     "kind": "light",
-     "position": [
-      0.0,
-      3.123,
-      1.0
-     ],
-     "colour": "amber",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_Rear_C"
-    }
-   }
-  },
-  "GV_Fire_Chief_01": {
-   "parts": {
-    "Wheel_FL": {
-     "kind": "spin",
-     "axis": "x",
-     "pivot": [
-      0.82,
-      -1.35,
-      0.38
-     ],
-     "limit": 360.0,
-     "rest": 0.0
-    },
-    "Wheel_RL": {
-     "kind": "spin",
-     "axis": "x",
-     "pivot": [
-      0.82,
-      1.35,
-      0.38
-     ],
-     "limit": 360.0,
-     "rest": 0.0
-    },
-    "Wheel_FR": {
-     "kind": "spin",
-     "axis": "x",
-     "pivot": [
-      -0.82,
-      -1.35,
-      0.38
-     ],
-     "limit": 360.0,
-     "rest": 0.0
-    },
-    "Wheel_RR": {
-     "kind": "spin",
-     "axis": "x",
-     "pivot": [
-      -0.82,
-      1.35,
-      0.38
-     ],
-     "limit": 360.0,
-     "rest": 0.0
-    },
-    "Door_FR": {
-     "kind": "hinge",
-     "axis": "z",
-     "pivot": [
-      -0.895,
-      -0.824,
-      0.63
-     ],
-     "limit": 70.0,
-     "rest": 0.0
-    },
-    "Door_RR": {
-     "kind": "hinge",
-     "axis": "z",
-     "pivot": [
-      -0.895,
-      0.3,
-      0.63
-     ],
-     "limit": 70.0,
-     "rest": 0.0
-    },
-    "Door_FL": {
-     "kind": "hinge",
-     "axis": "z",
-     "pivot": [
-      0.895,
-      -0.824,
-      0.63
-     ],
-     "limit": -70.0,
-     "rest": 0.0
-    },
-    "Door_RL": {
-     "kind": "hinge",
-     "axis": "z",
-     "pivot": [
-      0.895,
-      0.3,
-      0.63
-     ],
-     "limit": -70.0,
-     "rest": 0.0
-    },
-    "Hood": {
-     "kind": "hinge",
-     "axis": "x",
-     "pivot": [
-      0.0,
-      -0.975,
-      1.1236
-     ],
-     "limit": -60.0,
-     "rest": 0.0
-    },
-    "GloveBox": {
-     "kind": "hinge",
-     "axis": "x",
-     "pivot": [
-      -0.43,
-      -0.769,
-      0.674
-     ],
-     "limit": -80.0,
-     "rest": 0.0
-    },
-    "Liftgate": {
-     "kind": "hinge",
-     "axis": "x",
-     "pivot": [
-      0.0,
-      2.349,
-      1.788
-     ],
-     "limit": 80.0,
-     "rest": 0.0
-    },
-    "Light_R": {
-     "kind": "lamp",
-     "axis": "x",
-     "pivot": [
-      0.0,
-      0.22,
-      1.93
-     ],
-     "limit": 0.0,
-     "rest": 0.0
-    },
-    "Light_C": {
-     "kind": "lamp",
-     "axis": "x",
-     "pivot": [
-      0.0,
-      0.22,
-      1.93
-     ],
-     "limit": 0.0,
-     "rest": 0.0
-    },
-    "Light_L": {
-     "kind": "lamp",
-     "axis": "x",
-     "pivot": [
-      0.0,
-      0.22,
-      1.93
-     ],
-     "limit": 0.0,
-     "rest": 0.0
-    },
-    "Light_Rear_C": {
-     "kind": "lamp",
-     "axis": "x",
-     "pivot": [
-      0.0,
-      0.34,
-      1.92
-     ],
-     "limit": 0.0,
-     "rest": 0.0
-    },
-    "Light_Rear_R": {
-     "kind": "lamp",
-     "axis": "x",
-     "pivot": [
-      0.0,
-      2.42,
-      0.9
-     ],
-     "limit": 0.0,
-     "rest": 0.0
-    },
-    "Light_Rear_L": {
-     "kind": "lamp",
-     "axis": "x",
-     "pivot": [
-      0.0,
-      2.42,
-      0.9
-     ],
-     "limit": 0.0,
-     "rest": 0.0
-    }
-   },
-   "slots": {
-    "Glove_1": {
-     "position": [
-      -0.43,
-      -0.859,
-      0.68
-     ],
-     "size": [
-      0.3,
-      0.158,
-      0.12
-     ],
-     "part": null
-    },
-    "Seat_1": {
-     "position": [
-      0.43,
-      -0.2,
-      0.5
-     ],
-     "size": [
-      0.5,
-      0.5,
-      1.08
-     ],
-     "part": null,
-     "facing": 0
-    },
-    "Seat_2": {
-     "position": [
-      -0.43,
-      -0.2,
-      0.5
-     ],
-     "size": [
-      0.5,
-      0.5,
-      1.08
-     ],
-     "part": null,
-     "facing": 0
-    },
-    "Seat_3": {
-     "position": [
-      0.47,
-      0.77,
-      0.5
-     ],
-     "size": [
-      0.5,
-      0.5,
-      1.08
-     ],
-     "part": null,
-     "facing": 0
-    },
-    "Seat_4": {
-     "position": [
-      0.0,
-      0.77,
-      0.5
-     ],
-     "size": [
-      0.5,
-      0.5,
-      1.08
-     ],
-     "part": null,
-     "facing": 0
-    },
-    "Seat_5": {
-     "position": [
-      -0.47,
-      0.77,
-      0.5
-     ],
-     "size": [
-      0.5,
-      0.5,
-      1.08
-     ],
-     "part": null,
-     "facing": 0
-    },
-    "Cargo_1": {
-     "position": [
-      0,
-      1.76,
-      0.84
-     ],
-     "size": [
-      1.4,
-      1.0,
-      0.8
-     ],
-     "part": null
-    }
-   },
-   "emitters": {
-    "Light_Lamp1_R": {
-     "kind": "light",
-     "position": [
-      -0.41,
-      0.22,
-      1.86
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_R"
-    },
-    "Light_Lamp2_C": {
-     "kind": "light",
-     "position": [
-      0.0,
-      0.22,
-      1.86
-     ],
-     "colour": "cool",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_C"
-    },
-    "Light_Lamp3_L": {
-     "kind": "light",
-     "position": [
-      0.41,
-      0.22,
-      1.86
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_L"
-    },
-    "Light_Lamp4_Rear_C": {
-     "kind": "light",
-     "position": [
-      0.0,
-      0.39,
-      1.92
-     ],
-     "colour": "amber",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_Rear_C"
-    },
-    "Light_Lamp5_R": {
-     "kind": "light",
-     "position": [
-      -0.3,
-      -2.475,
-      0.66
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_R"
-    },
-    "Light_Lamp6_Rear_R": {
-     "kind": "light",
-     "position": [
-      -0.835,
-      2.465,
-      0.9
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_Rear_R"
-    },
-    "Light_Lamp7_L": {
-     "kind": "light",
-     "position": [
-      0.3,
-      -2.475,
-      0.66
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_L"
-    },
-    "Light_Lamp8_Rear_L": {
-     "kind": "light",
-     "position": [
-      0.835,
-      2.465,
-      0.9
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_Rear_L"
-    }
-   }
-  },
-  "GV_Fire_Classic_01": {
-   "parts": {
-    "Wheel_FL": {
-     "kind": "spin",
-     "axis": "x",
-     "pivot": [
-      0.998,
-      -2.45,
-      0.5
-     ],
-     "limit": 360.0,
-     "rest": 0.0
-    },
-    "Wheel_FR": {
-     "kind": "spin",
-     "axis": "x",
-     "pivot": [
-      -0.998,
-      -2.45,
-      0.5
-     ],
-     "limit": 360.0,
-     "rest": 0.0
-    },
-    "Wheel_RL": {
-     "kind": "spin",
-     "axis": "x",
-     "pivot": [
-      0.998,
-      2.0,
-      0.5
-     ],
-     "limit": 360.0,
-     "rest": 0.0
-    },
-    "Wheel_RR": {
-     "kind": "spin",
-     "axis": "x",
-     "pivot": [
-      -0.998,
-      2.0,
-      0.5
-     ],
-     "limit": 360.0,
-     "rest": 0.0
-    },
-    "Hood": {
-     "kind": "hinge",
-     "axis": "x",
-     "pivot": [
-      0.0,
-      -1.55,
-      1.33
-     ],
-     "limit": -55.0,
-     "rest": 0.0
-    },
-    "Door_FL": {
-     "kind": "hinge",
-     "axis": "z",
-     "pivot": [
-      0.958,
-      -1.25,
-      1.05
-     ],
-     "limit": -80.0,
-     "rest": 0.0
-    },
-    "Door_FR": {
-     "kind": "hinge",
-     "axis": "z",
-     "pivot": [
-      -0.958,
-      -1.25,
-      1.05
-     ],
-     "limit": 80.0,
-     "rest": 0.0
-    },
-    "Bell": {
-     "kind": "hinge",
-     "axis": "x",
-     "pivot": [
-      0.0,
-      -1.53,
-      1.98
-     ],
-     "limit": 40.0,
-     "rest": 0.0
-    },
-    "Light_L": {
-     "kind": "lamp",
-     "axis": "x",
-     "pivot": [
-      0.0,
-      -1.35,
-      2.3
-     ],
-     "limit": 0.0,
-     "rest": 0.0
-    },
-    "Light_R": {
-     "kind": "lamp",
-     "axis": "x",
-     "pivot": [
-      0.0,
-      -3.0,
-      1.1
-     ],
-     "limit": 0.0,
-     "rest": 0.0
-    },
-    "Light_Rear_R": {
-     "kind": "lamp",
-     "axis": "x",
-     "pivot": [
-      0.0,
-      3.87,
-      1.45
-     ],
-     "limit": 0.0,
-     "rest": 0.0
-    },
-    "Light_Rear_L": {
-     "kind": "lamp",
-     "axis": "x",
-     "pivot": [
-      0.0,
-      3.87,
-      1.45
-     ],
-     "limit": 0.0,
-     "rest": 0.0
-    }
-   },
-   "slots": {
-    "Seat_1": {
-     "position": [
-      0.5,
-      -0.62,
-      1.245
-     ],
-     "size": [
-      0.5,
-      0.5,
-      1.08
-     ],
-     "part": null,
-     "facing": 0
-    },
-    "Seat_2": {
-     "position": [
-      -0.5,
-      -0.62,
-      1.245
-     ],
-     "size": [
-      0.5,
-      0.5,
-      1.08
-     ],
-     "part": null,
-     "facing": 0
-    }
-   },
-   "emitters": {
-    "Light_Lamp1_L": {
-     "kind": "light",
-     "position": [
-      0.0,
-      -1.35,
-      2.2
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_L"
-    },
-    "Light_Lamp2_R": {
-     "kind": "light",
-     "position": [
-      -0.95,
-      -3.08,
-      1.1
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_R"
-    },
-    "Light_Lamp3_Rear_R": {
-     "kind": "light",
-     "position": [
-      -1.0,
-      3.923,
-      1.45
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_Rear_R"
-    },
-    "Light_Lamp4_L": {
-     "kind": "light",
-     "position": [
-      0.95,
-      -3.08,
-      1.1
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_L"
-    },
-    "Light_Lamp5_Rear_L": {
-     "kind": "light",
-     "position": [
-      1.0,
-      3.923,
-      1.45
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_Rear_L"
-    }
-   }
-  },
-  "GV_Fire_Ladder_01": {
-   "parts": {
-    "Wheel_FL": {
-     "kind": "spin",
-     "axis": "x",
-     "pivot": [
-      1.068,
-      -2.95,
-      0.54
-     ],
-     "limit": 360.0,
-     "rest": 0.0
-    },
-    "Wheel_FR": {
-     "kind": "spin",
-     "axis": "x",
-     "pivot": [
-      -1.068,
-      -2.95,
-      0.54
-     ],
-     "limit": 360.0,
-     "rest": 0.0
-    },
-    "Wheel_RL": {
-     "kind": "spin",
-     "axis": "x",
-     "pivot": [
-      1.068,
-      2.9,
-      0.54
-     ],
-     "limit": 360.0,
-     "rest": 0.0
-    },
-    "Wheel_RR": {
-     "kind": "spin",
-     "axis": "x",
-     "pivot": [
-      -1.068,
-      2.9,
-      0.54
-     ],
-     "limit": 360.0,
-     "rest": 0.0
-    },
-    "Wheel_RL2": {
-     "kind": "spin",
-     "axis": "x",
-     "pivot": [
-      1.068,
-      4.25,
-      0.54
-     ],
-     "limit": 360.0,
-     "rest": 0.0
-    },
-    "Wheel_RR2": {
-     "kind": "spin",
-     "axis": "x",
-     "pivot": [
-      -1.068,
-      4.25,
-      0.54
-     ],
-     "limit": 360.0,
-     "rest": 0.0
-    },
-    "Door_FL": {
-     "kind": "hinge",
-     "axis": "z",
-     "pivot": [
-      1.22,
-      -4.47,
-      1.3
-     ],
-     "limit": -75.0,
-     "rest": 0.0
-    },
-    "Door_RL": {
-     "kind": "hinge",
-     "axis": "z",
-     "pivot": [
-      1.22,
-      -3.44,
-      1.3
-     ],
-     "limit": -75.0,
-     "rest": 0.0
-    },
-    "Door_FR": {
-     "kind": "hinge",
-     "axis": "z",
-     "pivot": [
-      -1.22,
-      -4.47,
-      1.3
-     ],
-     "limit": 75.0,
-     "rest": 0.0
-    },
-    "Door_RR": {
-     "kind": "hinge",
-     "axis": "z",
-     "pivot": [
-      -1.22,
-      -3.44,
-      1.3
-     ],
-     "limit": 75.0,
-     "rest": 0.0
-    },
-    "GloveBox": {
-     "kind": "hinge",
-     "axis": "x",
-     "pivot": [
-      -0.74,
-      -4.369,
-      1.669
-     ],
-     "limit": -80.0,
-     "rest": 0.0
-    },
-    "Hood": {
-     "kind": "hinge",
-     "axis": "x",
-     "pivot": [
-      0.0,
-      -3.17,
-      1.49
-     ],
-     "limit": -70.0,
-     "rest": 0.0
-    },
-    "Locker_L1": {
-     "kind": "hinge",
-     "axis": "z",
-     "pivot": [
-      1.262,
-      -0.68,
-      1.46
-     ],
-     "limit": -110.0,
-     "rest": 0.0
-    },
-    "Locker_L2": {
-     "kind": "hinge",
-     "axis": "z",
-     "pivot": [
-      1.262,
-      0.65,
-      1.46
-     ],
-     "limit": -110.0,
-     "rest": 0.0
-    },
-    "Locker_L3": {
-     "kind": "hinge",
-     "axis": "z",
-     "pivot": [
-      1.262,
-      2.35,
-      1.75
-     ],
-     "limit": -110.0,
-     "rest": 0.0
-    },
-    "Locker_L4": {
-     "kind": "hinge",
-     "axis": "z",
-     "pivot": [
-      1.262,
-      3.7,
-      1.75
-     ],
-     "limit": -110.0,
-     "rest": 0.0
-    },
-    "Locker_R1": {
-     "kind": "hinge",
-     "axis": "z",
-     "pivot": [
-      -1.262,
-      -0.68,
-      1.46
-     ],
-     "limit": 110.0,
-     "rest": 0.0
-    },
-    "Locker_R2": {
-     "kind": "hinge",
-     "axis": "z",
-     "pivot": [
-      -1.262,
-      0.65,
-      1.46
-     ],
-     "limit": 110.0,
-     "rest": 0.0
-    },
-    "Locker_R3": {
-     "kind": "hinge",
-     "axis": "z",
-     "pivot": [
-      -1.262,
-      2.35,
-      1.75
-     ],
-     "limit": 110.0,
-     "rest": 0.0
-    },
-    "Locker_R4": {
-     "kind": "hinge",
-     "axis": "z",
-     "pivot": [
-      -1.262,
-      3.7,
-      1.75
-     ],
-     "limit": 110.0,
-     "rest": 0.0
-    },
-    "Outrigger_FL": {
-     "kind": "slide",
-     "axis": "x",
-     "pivot": [
-      0.5,
-      2.015,
-      0.55
-     ],
-     "limit": 0.9,
-     "rest": 0.0
-    },
-    "Outrigger_FR": {
-     "kind": "slide",
-     "axis": "x",
-     "pivot": [
-      -0.5,
-      1.885,
-      0.55
-     ],
-     "limit": -0.9,
-     "rest": 0.0
-    },
-    "Outrigger_RL": {
-     "kind": "slide",
-     "axis": "x",
-     "pivot": [
-      0.5,
-      5.265,
-      0.55
-     ],
-     "limit": 0.9,
-     "rest": 0.0
-    },
-    "Outrigger_RR": {
-     "kind": "slide",
-     "axis": "x",
-     "pivot": [
-      -0.5,
-      5.135,
-      0.55
-     ],
-     "limit": -0.9,
-     "rest": 0.0
-    },
-    "Turntable": {
-     "kind": "spin",
-     "axis": "z",
-     "pivot": [
-      0.0,
-      4.3,
-      2.42
-     ],
-     "limit": 360.0,
-     "rest": 0.0
-    },
-    "LadderBed": {
-     "kind": "hinge",
-     "axis": "x",
-     "pivot": [
-      0.0,
-      4.65,
-      3.2
-     ],
-     "limit": -70.0,
-     "rest": 0.0
-    },
-    "Fly_1": {
-     "kind": "slide",
-     "axis": "y",
-     "pivot": [
-      0.0,
-      4.3,
-      3.24
-     ],
-     "limit": -7.0,
-     "rest": 0.0
-    },
-    "Fly_2": {
-     "kind": "slide",
-     "axis": "y",
-     "pivot": [
-      0.0,
-      4.3,
-      3.29
-     ],
-     "limit": -7.0,
-     "rest": 0.0
-    },
-    "Light_R": {
-     "kind": "lamp",
-     "axis": "x",
-     "pivot": [
-      0.0,
-      -4.02,
-      2.925
-     ],
-     "limit": 0.0,
-     "rest": 0.0
-    },
-    "Light_C": {
-     "kind": "lamp",
-     "axis": "x",
-     "pivot": [
-      0.0,
-      -4.02,
-      2.925
-     ],
-     "limit": 0.0,
-     "rest": 0.0
-    },
-    "Light_L": {
-     "kind": "lamp",
-     "axis": "x",
-     "pivot": [
-      0.0,
-      -4.02,
-      2.925
-     ],
-     "limit": 0.0,
-     "rest": 0.0
-    },
-    "Light_Rear_R": {
-     "kind": "lamp",
-     "axis": "x",
-     "pivot": [
-      0.0,
-      5.67,
-      2.05
-     ],
-     "limit": 0.0,
-     "rest": 0.0
-    },
-    "Light_Rear_L": {
-     "kind": "lamp",
-     "axis": "x",
-     "pivot": [
-      0.0,
-      5.67,
-      2.05
-     ],
-     "limit": 0.0,
-     "rest": 0.0
-    },
-    "Light_Rear_C": {
-     "kind": "lamp",
-     "axis": "x",
-     "pivot": [
-      0.0,
-      5.67,
-      2.05
-     ],
-     "limit": 0.0,
-     "rest": 0.0
-    }
-   },
-   "slots": {
-    "Glove_1": {
-     "position": [
-      -0.74,
-      -4.464,
-      1.675
-     ],
-     "size": [
-      0.3,
-      0.168,
-      0.12
-     ],
-     "part": null
-    },
-    "Seat_1": {
-     "position": [
-      0.74,
-      -3.75,
-      1.495
-     ],
-     "size": [
-      0.5,
-      0.5,
-      1.08
-     ],
-     "part": null,
-     "facing": 0
-    },
-    "Seat_2": {
-     "position": [
-      -0.74,
-      -3.75,
-      1.495
-     ],
-     "size": [
-      0.5,
-      0.5,
-      1.08
-     ],
-     "part": null,
-     "facing": 0
-    },
-    "Seat_3": {
-     "position": [
-      -0.6,
-      -2.42,
-      1.495
-     ],
-     "size": [
-      0.5,
-      0.5,
-      1.08
-     ],
-     "part": null,
-     "facing": 0
-    },
-    "Seat_4": {
-     "position": [
-      0.0,
-      -2.42,
-      1.495
-     ],
-     "size": [
-      0.5,
-      0.5,
-      1.08
-     ],
-     "part": null,
-     "facing": 0
-    },
-    "Seat_5": {
-     "position": [
-      0.6,
-      -2.42,
-      1.495
-     ],
-     "size": [
-      0.5,
-      0.5,
-      1.08
-     ],
-     "part": null,
-     "facing": 0
-    },
-    "Cargo_1": {
-     "position": [
-      0.965,
-      -0.065,
-      0.78
-     ],
-     "size": [
-      0.44,
-      1.17,
-      0.6872
-     ],
-     "part": null
-    },
-    "Cargo_2": {
-     "position": [
-      0.965,
-      1.1,
-      0.78
-     ],
-     "size": [
-      0.44,
-      0.84,
-      0.6872
-     ],
-     "part": null
-    },
-    "Cargo_3": {
-     "position": [
-      0.965,
-      2.95,
-      1.36
-     ],
-     "size": [
-      0.44,
-      1.14,
-      0.3856
-     ],
-     "part": null
-    },
-    "Cargo_4": {
-     "position": [
-      0.965,
-      4.225,
-      1.36
-     ],
-     "size": [
-      0.44,
-      0.99,
-      0.3856
-     ],
-     "part": null
-    },
-    "Cargo_5": {
-     "position": [
-      -0.965,
-      -0.065,
-      0.78
-     ],
-     "size": [
-      0.44,
-      1.17,
-      0.6872
-     ],
-     "part": null
-    },
-    "Cargo_6": {
-     "position": [
-      -0.965,
-      1.1,
-      0.78
-     ],
-     "size": [
-      0.44,
-      0.84,
-      0.6872
-     ],
-     "part": null
-    },
-    "Cargo_7": {
-     "position": [
-      -0.965,
-      2.95,
-      1.36
-     ],
-     "size": [
-      0.44,
-      1.14,
-      0.3856
-     ],
-     "part": null
-    },
-    "Cargo_8": {
-     "position": [
-      -0.965,
-      4.225,
-      1.36
-     ],
-     "size": [
-      0.44,
-      0.99,
-      0.3856
-     ],
-     "part": null
-    }
-   },
-   "emitters": {
-    "Light_Lamp1_R": {
-     "kind": "light",
-     "position": [
-      -0.92,
-      -4.02,
-      2.84
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_R"
-    },
-    "Light_Lamp2_R": {
-     "kind": "light",
-     "position": [
-      -0.46,
-      -4.02,
-      2.84
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_R"
-    },
-    "Light_Lamp3_C": {
-     "kind": "light",
-     "position": [
-      0.0,
-      -4.02,
-      2.84
-     ],
-     "colour": "cool",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_C"
-    },
-    "Light_Lamp4_L": {
-     "kind": "light",
-     "position": [
-      0.46,
-      -4.02,
-      2.84
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_L"
-    },
-    "Light_Lamp5_L": {
-     "kind": "light",
-     "position": [
-      0.92,
-      -4.02,
-      2.84
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_L"
-    },
-    "Light_Lamp6_R": {
-     "kind": "light",
-     "position": [
-      -0.95,
-      -4.672,
-      1.73
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_R"
-    },
-    "Light_Lamp7_R": {
-     "kind": "light",
-     "position": [
-      -1.312,
-      -4.53,
-      1.2
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_R"
-    },
-    "Light_Lamp8_Rear_R": {
-     "kind": "light",
-     "position": [
-      -1.08,
-      5.723,
-      2.05
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_Rear_R"
-    },
-    "Light_Lamp9_Rear_R": {
-     "kind": "light",
-     "position": [
-      -1.08,
-      5.723,
-      0.95
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_Rear_R"
-    },
-    "Light_Lamp10_R": {
-     "kind": "light",
-     "position": [
-      -1.312,
-      5.55,
-      1.0
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_R"
-    },
-    "Light_Lamp11_L": {
-     "kind": "light",
-     "position": [
-      0.95,
-      -4.672,
-      1.73
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_L"
-    },
-    "Light_Lamp12_L": {
-     "kind": "light",
-     "position": [
-      1.312,
-      -4.53,
-      1.2
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_L"
-    },
-    "Light_Lamp13_Rear_L": {
-     "kind": "light",
-     "position": [
-      1.08,
-      5.723,
-      2.05
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_Rear_L"
-    },
-    "Light_Lamp14_Rear_L": {
-     "kind": "light",
-     "position": [
-      1.08,
-      5.723,
-      0.95
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_Rear_L"
-    },
-    "Light_Lamp15_L": {
-     "kind": "light",
-     "position": [
-      1.312,
-      5.55,
-      1.0
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_L"
-    },
-    "Light_Lamp16_Rear_C": {
-     "kind": "light",
-     "position": [
-      0.0,
-      5.723,
-      2.05
-     ],
-     "colour": "amber",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_Rear_C"
-    }
-   }
-  },
-  "GV_Fire_Pumper_01": {
-   "parts": {
-    "Wheel_FL": {
-     "kind": "spin",
-     "axis": "x",
-     "pivot": [
-      1.068,
-      -2.95,
-      0.54
-     ],
-     "limit": 360.0,
-     "rest": 0.0
-    },
-    "Wheel_FR": {
-     "kind": "spin",
-     "axis": "x",
-     "pivot": [
-      -1.068,
-      -2.95,
-      0.54
-     ],
-     "limit": 360.0,
-     "rest": 0.0
-    },
-    "Wheel_RL": {
-     "kind": "spin",
-     "axis": "x",
-     "pivot": [
-      1.068,
-      2.45,
-      0.54
-     ],
-     "limit": 360.0,
-     "rest": 0.0
-    },
-    "Wheel_RR": {
-     "kind": "spin",
-     "axis": "x",
-     "pivot": [
-      -1.068,
-      2.45,
-      0.54
-     ],
-     "limit": 360.0,
-     "rest": 0.0
-    },
-    "Door_FL": {
-     "kind": "hinge",
-     "axis": "z",
-     "pivot": [
-      1.22,
-      -4.47,
-      1.3
-     ],
-     "limit": -75.0,
-     "rest": 0.0
-    },
-    "Door_RL": {
-     "kind": "hinge",
-     "axis": "z",
-     "pivot": [
-      1.22,
-      -3.44,
-      1.3
-     ],
-     "limit": -75.0,
-     "rest": 0.0
-    },
-    "Door_FR": {
-     "kind": "hinge",
-     "axis": "z",
-     "pivot": [
-      -1.22,
-      -4.47,
-      1.3
-     ],
-     "limit": 75.0,
-     "rest": 0.0
-    },
-    "Door_RR": {
-     "kind": "hinge",
-     "axis": "z",
-     "pivot": [
-      -1.22,
-      -3.44,
-      1.3
-     ],
-     "limit": 75.0,
-     "rest": 0.0
-    },
-    "GloveBox": {
-     "kind": "hinge",
-     "axis": "x",
-     "pivot": [
-      -0.74,
-      -4.369,
-      1.669
-     ],
-     "limit": -80.0,
-     "rest": 0.0
-    },
-    "Hood": {
-     "kind": "hinge",
-     "axis": "x",
-     "pivot": [
-      0.0,
-      -3.17,
-      1.49
-     ],
-     "limit": -70.0,
-     "rest": 0.0
-    },
-    "Locker_L1": {
-     "kind": "hinge",
-     "axis": "z",
-     "pivot": [
-      1.262,
-      -0.68,
-      1.46
-     ],
-     "limit": -110.0,
-     "rest": 0.0
-    },
-    "Locker_L2": {
-     "kind": "hinge",
-     "axis": "z",
-     "pivot": [
-      1.262,
-      0.55,
-      1.46
-     ],
-     "limit": -110.0,
-     "rest": 0.0
-    },
-    "Locker_L3": {
-     "kind": "hinge",
-     "axis": "z",
-     "pivot": [
-      1.262,
-      1.84,
-      1.75
-     ],
-     "limit": -110.0,
-     "rest": 0.0
-    },
-    "Locker_L4": {
-     "kind": "hinge",
-     "axis": "z",
-     "pivot": [
-      1.262,
-      3.18,
-      1.46
-     ],
-     "limit": -110.0,
-     "rest": 0.0
-    },
-    "Locker_R1": {
-     "kind": "hinge",
-     "axis": "z",
-     "pivot": [
-      -1.262,
-      -0.68,
-      1.46
-     ],
-     "limit": 110.0,
-     "rest": 0.0
-    },
-    "Locker_R2": {
-     "kind": "hinge",
-     "axis": "z",
-     "pivot": [
-      -1.262,
-      0.55,
-      1.46
-     ],
-     "limit": 110.0,
-     "rest": 0.0
-    },
-    "Locker_R3": {
-     "kind": "hinge",
-     "axis": "z",
-     "pivot": [
-      -1.262,
-      1.84,
-      1.75
-     ],
-     "limit": 110.0,
-     "rest": 0.0
-    },
-    "Locker_R4": {
-     "kind": "hinge",
-     "axis": "z",
-     "pivot": [
-      -1.262,
-      3.18,
-      1.46
-     ],
-     "limit": 110.0,
-     "rest": 0.0
-    },
-    "Light_R": {
-     "kind": "lamp",
-     "axis": "x",
-     "pivot": [
-      0.0,
-      -4.02,
-      2.925
-     ],
-     "limit": 0.0,
-     "rest": 0.0
-    },
-    "Light_C": {
-     "kind": "lamp",
-     "axis": "x",
-     "pivot": [
-      0.0,
-      -4.02,
-      2.925
-     ],
-     "limit": 0.0,
-     "rest": 0.0
-    },
-    "Light_L": {
-     "kind": "lamp",
-     "axis": "x",
-     "pivot": [
-      0.0,
-      -4.02,
-      2.925
-     ],
-     "limit": 0.0,
-     "rest": 0.0
-    },
-    "Light_Rear_R": {
-     "kind": "lamp",
-     "axis": "x",
-     "pivot": [
-      0.0,
-      4.47,
-      2.1
-     ],
-     "limit": 0.0,
-     "rest": 0.0
-    },
-    "Light_Rear_L": {
-     "kind": "lamp",
-     "axis": "x",
-     "pivot": [
-      0.0,
-      4.47,
-      2.1
-     ],
-     "limit": 0.0,
-     "rest": 0.0
-    },
-    "Light_Rear_C": {
-     "kind": "lamp",
-     "axis": "x",
-     "pivot": [
-      0.0,
-      4.46,
-      2.08
-     ],
-     "limit": 0.0,
-     "rest": 0.0
-    }
-   },
-   "slots": {
-    "Glove_1": {
-     "position": [
-      -0.74,
-      -4.464,
-      1.675
-     ],
-     "size": [
-      0.3,
-      0.168,
-      0.12
-     ],
-     "part": null
-    },
-    "Seat_1": {
-     "position": [
-      0.74,
-      -3.75,
-      1.495
-     ],
-     "size": [
-      0.5,
-      0.5,
-      1.08
-     ],
-     "part": null,
-     "facing": 0
-    },
-    "Seat_2": {
-     "position": [
-      -0.74,
-      -3.75,
-      1.495
-     ],
-     "size": [
-      0.5,
-      0.5,
-      1.08
-     ],
-     "part": null,
-     "facing": 0
-    },
-    "Seat_3": {
-     "position": [
-      -0.6,
-      -2.42,
-      1.495
-     ],
-     "size": [
-      0.5,
-      0.5,
-      1.08
-     ],
-     "part": null,
-     "facing": 0
-    },
-    "Seat_4": {
-     "position": [
-      0.0,
-      -2.42,
-      1.495
-     ],
-     "size": [
-      0.5,
-      0.5,
-      1.08
-     ],
-     "part": null,
-     "facing": 0
-    },
-    "Seat_5": {
-     "position": [
-      0.6,
-      -2.42,
-      1.495
-     ],
-     "size": [
-      0.5,
-      0.5,
-      1.08
-     ],
-     "part": null,
-     "facing": 0
-    },
-    "Cargo_1": {
-     "position": [
-      0.965,
-      -0.115,
-      0.78
-     ],
-     "size": [
-      0.44,
-      1.07,
-      0.6872
-     ],
-     "part": null
-    },
-    "Cargo_2": {
-     "position": [
-      0.965,
-      1.135,
-      0.78
-     ],
-     "size": [
-      0.44,
-      1.11,
-      0.6872
-     ],
-     "part": null
-    },
-    "Cargo_3": {
-     "position": [
-      0.965,
-      2.45,
-      1.36
-     ],
-     "size": [
-      0.44,
-      1.16,
-      0.3856
-     ],
-     "part": null
-    },
-    "Cargo_4": {
-     "position": [
-      0.965,
-      3.765,
-      0.78
-     ],
-     "size": [
-      0.44,
-      1.11,
-      0.6872
-     ],
-     "part": null
-    },
-    "Cargo_5": {
-     "position": [
-      -0.965,
-      -0.115,
-      0.78
-     ],
-     "size": [
-      0.44,
-      1.07,
-      0.6872
-     ],
-     "part": null
-    },
-    "Cargo_6": {
-     "position": [
-      -0.965,
-      1.135,
-      0.78
-     ],
-     "size": [
-      0.44,
-      1.11,
-      0.6872
-     ],
-     "part": null
-    },
-    "Cargo_7": {
-     "position": [
-      -0.965,
-      2.45,
-      1.36
-     ],
-     "size": [
-      0.44,
-      1.16,
-      0.3856
-     ],
-     "part": null
-    },
-    "Cargo_8": {
-     "position": [
-      -0.965,
-      3.765,
-      0.78
-     ],
-     "size": [
-      0.44,
-      1.11,
-      0.6872
-     ],
-     "part": null
-    }
-   },
-   "emitters": {
-    "Light_Lamp1_R": {
-     "kind": "light",
-     "position": [
-      -0.92,
-      -4.02,
-      2.84
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_R"
-    },
-    "Light_Lamp2_R": {
-     "kind": "light",
-     "position": [
-      -0.46,
-      -4.02,
-      2.84
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_R"
-    },
-    "Light_Lamp3_C": {
-     "kind": "light",
-     "position": [
-      0.0,
-      -4.02,
-      2.84
-     ],
-     "colour": "cool",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_C"
-    },
-    "Light_Lamp4_L": {
-     "kind": "light",
-     "position": [
-      0.46,
-      -4.02,
-      2.84
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_L"
-    },
-    "Light_Lamp5_L": {
-     "kind": "light",
-     "position": [
-      0.92,
-      -4.02,
-      2.84
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_L"
-    },
-    "Light_Lamp6_R": {
-     "kind": "light",
-     "position": [
-      -0.95,
-      -4.672,
-      1.73
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_R"
-    },
-    "Light_Lamp7_R": {
-     "kind": "light",
-     "position": [
-      -1.312,
-      -4.53,
-      1.2
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_R"
-    },
-    "Light_Lamp8_R": {
-     "kind": "light",
-     "position": [
-      -1.312,
-      -3.53,
-      2.0
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_R"
-    },
-    "Light_Lamp9_Rear_R": {
-     "kind": "light",
-     "position": [
-      -1.08,
-      4.522,
-      2.1
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_Rear_R"
-    },
-    "Light_Lamp10_Rear_R": {
-     "kind": "light",
-     "position": [
-      -1.08,
-      4.522,
-      0.95
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_Rear_R"
-    },
-    "Light_Lamp11_R": {
-     "kind": "light",
-     "position": [
-      -1.312,
-      4.4,
-      0.98
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_R"
-    },
-    "Light_Lamp12_L": {
-     "kind": "light",
-     "position": [
-      0.95,
-      -4.672,
-      1.73
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_L"
-    },
-    "Light_Lamp13_L": {
-     "kind": "light",
-     "position": [
-      1.312,
-      -4.53,
-      1.2
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_L"
-    },
-    "Light_Lamp14_L": {
-     "kind": "light",
-     "position": [
-      1.312,
-      -3.53,
-      2.0
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_L"
-    },
-    "Light_Lamp15_Rear_L": {
-     "kind": "light",
-     "position": [
-      1.08,
-      4.522,
-      2.1
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_Rear_L"
-    },
-    "Light_Lamp16_Rear_L": {
-     "kind": "light",
-     "position": [
-      1.08,
-      4.522,
-      0.95
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_Rear_L"
-    },
-    "Light_Lamp17_L": {
-     "kind": "light",
-     "position": [
-      1.312,
-      4.4,
-      0.98
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_L"
-    },
-    "Light_Lamp18_Rear_C": {
-     "kind": "light",
-     "position": [
-      0.0,
-      4.513,
-      2.08
-     ],
-     "colour": "amber",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_Rear_C"
-    }
-   }
-  },
-  "GV_Fire_Tanker_01": {
-   "parts": {
-    "Wheel_FL": {
-     "kind": "spin",
-     "axis": "x",
-     "pivot": [
-      1.058,
-      -3.46,
-      0.52
-     ],
-     "limit": 360.0,
-     "rest": 0.0
-    },
-    "Wheel_FR": {
-     "kind": "spin",
-     "axis": "x",
-     "pivot": [
-      -1.058,
-      -3.46,
-      0.52
-     ],
-     "limit": 360.0,
-     "rest": 0.0
-    },
-    "Wheel_RL": {
-     "kind": "spin",
-     "axis": "x",
-     "pivot": [
-      1.058,
-      2.4,
-      0.52
-     ],
-     "limit": 360.0,
-     "rest": 0.0
-    },
-    "Wheel_RR": {
-     "kind": "spin",
-     "axis": "x",
-     "pivot": [
-      -1.058,
-      2.4,
-      0.52
-     ],
-     "limit": 360.0,
-     "rest": 0.0
-    },
-    "Wheel_RL2": {
-     "kind": "spin",
-     "axis": "x",
-     "pivot": [
-      1.058,
-      3.75,
-      0.52
-     ],
-     "limit": 360.0,
-     "rest": 0.0
-    },
-    "Wheel_RR2": {
-     "kind": "spin",
-     "axis": "x",
-     "pivot": [
-      -1.058,
-      3.75,
-      0.52
-     ],
-     "limit": 360.0,
-     "rest": 0.0
-    },
-    "Hood": {
-     "kind": "hinge",
-     "axis": "x",
-     "pivot": [
-      0.0,
-      -2.865,
-      1.6639
-     ],
-     "limit": -55.0,
-     "rest": 0.0
-    },
-    "Door_FL": {
-     "kind": "hinge",
-     "axis": "z",
-     "pivot": [
-      1.19,
-      -2.815,
-      1.305
-     ],
-     "limit": -70.0,
-     "rest": 0.0
-    },
-    "Door_FR": {
-     "kind": "hinge",
-     "axis": "z",
-     "pivot": [
-      -1.19,
-      -2.815,
-      1.305
-     ],
-     "limit": 70.0,
-     "rest": 0.0
-    },
-    "GloveBox": {
-     "kind": "hinge",
-     "axis": "x",
-     "pivot": [
-      -0.7,
-      -2.679,
-      1.569
-     ],
-     "limit": -80.0,
-     "rest": 0.0
-    },
-    "Light_R": {
-     "kind": "lamp",
-     "axis": "x",
-     "pivot": [
-      0.0,
-      -4.35,
-      1.15
-     ],
-     "limit": 0.0,
-     "rest": 0.0
-    },
-    "Light_L": {
-     "kind": "lamp",
-     "axis": "x",
-     "pivot": [
-      0.0,
-      -4.35,
-      1.15
-     ],
-     "limit": 0.0,
-     "rest": 0.0
-    },
-    "Light_C": {
-     "kind": "lamp",
-     "axis": "x",
-     "pivot": [
-      0.0,
-      -1.875,
-      2.62
-     ],
-     "limit": 0.0,
-     "rest": 0.0
-    },
-    "Light_Rear_R": {
-     "kind": "lamp",
-     "axis": "x",
-     "pivot": [
-      0.0,
-      4.77,
-      0.92
-     ],
-     "limit": 0.0,
-     "rest": 0.0
-    },
-    "Light_Rear_L": {
-     "kind": "lamp",
-     "axis": "x",
-     "pivot": [
-      0.0,
-      4.77,
-      0.92
-     ],
-     "limit": 0.0,
-     "rest": 0.0
-    },
-    "Light_Rear_C": {
-     "kind": "lamp",
-     "axis": "x",
-     "pivot": [
-      0.0,
-      4.77,
-      0.92
-     ],
-     "limit": 0.0,
-     "rest": 0.0
-    }
-   },
-   "slots": {
-    "Glove_1": {
-     "position": [
-      -0.7,
-      -2.764,
-      1.575
-     ],
-     "size": [
-      0.3,
-      0.148,
-      0.12
-     ],
-     "part": null
-    },
-    "Seat_1": {
-     "position": [
-      0.7,
-      -2.07,
-      1.395
-     ],
-     "size": [
-      0.5,
-      0.5,
-      1.08
-     ],
-     "part": null,
-     "facing": 0
-    },
-    "Seat_2": {
-     "position": [
-      -0.7,
-      -2.07,
-      1.395
-     ],
-     "size": [
-      0.5,
-      0.5,
-      1.08
-     ],
-     "part": null,
-     "facing": 0
-    }
-   },
-   "emitters": {
-    "Light_Lamp1_R": {
-     "kind": "light",
-     "position": [
-      -0.33,
-      -4.397,
-      1.15
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_R"
-    },
-    "Light_Lamp2_R": {
-     "kind": "light",
-     "position": [
-      -1.282,
-      -4.08,
-      1.47
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_R"
-    },
-    "Light_Lamp3_L": {
-     "kind": "light",
-     "position": [
-      0.33,
-      -4.397,
-      1.15
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_L"
-    },
-    "Light_Lamp4_L": {
-     "kind": "light",
-     "position": [
-      1.282,
-      -4.08,
-      1.47
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_L"
-    },
-    "Light_Lamp5_R": {
-     "kind": "light",
-     "position": [
-      -0.42,
-      -1.875,
-      2.54
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_R"
-    },
-    "Light_Lamp6_C": {
-     "kind": "light",
-     "position": [
-      0.0,
-      -1.875,
-      2.54
-     ],
-     "colour": "cool",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_C"
-    },
-    "Light_Lamp7_L": {
-     "kind": "light",
-     "position": [
-      0.42,
-      -1.875,
-      2.54
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_L"
-    },
-    "Light_Lamp8_Rear_R": {
-     "kind": "light",
-     "position": [
-      -1.05,
-      4.822,
-      0.92
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_Rear_R"
-    },
-    "Light_Lamp9_Rear_L": {
-     "kind": "light",
-     "position": [
-      1.05,
-      4.822,
-      0.92
-     ],
-     "colour": "red",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_Rear_L"
-    },
-    "Light_Lamp10_Rear_C": {
-     "kind": "light",
-     "position": [
-      0.0,
-      4.822,
-      0.92
-     ],
-     "colour": "amber",
-     "range": 1.0,
-     "intensity": 0.04,
-     "flicker": false,
-     "when": "on",
-     "shape": "point",
-     "part": "Light_Rear_C"
-    }
-   }
   },
   "GV_Jeep_Olive_01": {
    "parts": {
@@ -66323,10 +62922,10 @@
      "axis": "x",
      "pivot": [
       -0.303,
-      0.306,
+      -0.298,
       0.912
      ],
-     "limit": -100.0,
+     "limit": 80.0,
      "rest": 0.0
     },
     "Lid_2": {
@@ -66334,10 +62933,10 @@
      "axis": "x",
      "pivot": [
       0.303,
-      0.306,
+      -0.298,
       0.912
      ],
-     "limit": -100.0,
+     "limit": 80.0,
      "rest": 0.0
     }
    },
@@ -69011,6 +65610,5491 @@
     }
    }
   },
+  "SF_HelmClean_01": {
+   "parts": {
+    "Control_Gear": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      -0.64,
+      -0.2126,
+      0.8912
+     ],
+     "limit": 40,
+     "rest": 0.0
+    },
+    "Control_Height": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      -0.4,
+      -0.2126,
+      0.8912
+     ],
+     "limit": -50,
+     "rest": 0.0
+    },
+    "Control_Heading": {
+     "kind": "spin",
+     "axis": [
+      0.0,
+      -0.1643989873053574,
+      0.9863939238321437
+     ],
+     "pivot": [
+      0.0,
+      -0.2139,
+      0.8991
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Control_Scanner": {
+     "kind": "spin",
+     "axis": [
+      0.0,
+      -0.1643989873053574,
+      0.9863939238321437
+     ],
+     "pivot": [
+      0.3,
+      -0.2126,
+      0.8912
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Control_Beam": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.48,
+      -0.2126,
+      0.8912
+     ],
+     "limit": -0.01,
+     "rest": 0.0
+    },
+    "Control_Power": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.66,
+      -0.2126,
+      0.8912
+     ],
+     "limit": 70,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Use": {
+     "position": [
+      0.0,
+      -0.62,
+      0.0
+     ],
+     "size": [
+      0.6,
+      0.45,
+      2.1
+     ],
+     "part": null
+    }
+   },
+   "surfaces": [
+    "Lamp_Strip",
+    "Screen_Heading",
+    "Screen_Scan",
+    "Screen_Ship"
+   ]
+  },
+  "SF_HelmGrown_01": {
+   "parts": {
+    "Control_Gear": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      -0.64,
+      -0.2126,
+      0.8912
+     ],
+     "limit": 40,
+     "rest": 0.0
+    },
+    "Control_Height": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      -0.4,
+      -0.2126,
+      0.8912
+     ],
+     "limit": -50,
+     "rest": 0.0
+    },
+    "Control_Heading": {
+     "kind": "spin",
+     "axis": [
+      0.0,
+      -0.1643989873053574,
+      0.9863939238321437
+     ],
+     "pivot": [
+      0.0,
+      -0.2139,
+      0.8991
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Control_Scanner": {
+     "kind": "spin",
+     "axis": [
+      0.0,
+      -0.1643989873053574,
+      0.9863939238321437
+     ],
+     "pivot": [
+      0.3,
+      -0.2126,
+      0.8912
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Control_Beam": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.48,
+      -0.2126,
+      0.8912
+     ],
+     "limit": -0.01,
+     "rest": 0.0
+    },
+    "Control_Power": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.66,
+      -0.2126,
+      0.8912
+     ],
+     "limit": 70,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Use": {
+     "position": [
+      0.0,
+      -0.62,
+      0.0
+     ],
+     "size": [
+      0.6,
+      0.45,
+      2.1
+     ],
+     "part": null
+    }
+   },
+   "surfaces": [
+    "Lamp_Strip",
+    "Screen_Heading",
+    "Screen_Scan",
+    "Screen_Ship"
+   ]
+  },
+  "SF_HelmSalvage_01": {
+   "parts": {
+    "Control_Gear": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      -0.64,
+      -0.2126,
+      0.8912
+     ],
+     "limit": 40,
+     "rest": 0.0
+    },
+    "Control_Height": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      -0.4,
+      -0.2126,
+      0.8912
+     ],
+     "limit": -50,
+     "rest": 0.0
+    },
+    "Control_Heading": {
+     "kind": "spin",
+     "axis": [
+      0.0,
+      -0.1643989873053574,
+      0.9863939238321437
+     ],
+     "pivot": [
+      0.0,
+      -0.2139,
+      0.8991
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Control_Scanner": {
+     "kind": "spin",
+     "axis": [
+      0.0,
+      -0.1643989873053574,
+      0.9863939238321437
+     ],
+     "pivot": [
+      0.3,
+      -0.2126,
+      0.8912
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Control_Beam": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.48,
+      -0.2126,
+      0.8912
+     ],
+     "limit": -0.01,
+     "rest": 0.0
+    },
+    "Control_Power": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.66,
+      -0.2126,
+      0.8912
+     ],
+     "limit": 70,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Use": {
+     "position": [
+      0.0,
+      -0.62,
+      0.0
+     ],
+     "size": [
+      0.6,
+      0.45,
+      2.1
+     ],
+     "part": null
+    }
+   },
+   "surfaces": [
+    "Lamp_Strip",
+    "Screen_Heading",
+    "Screen_Scan",
+    "Screen_Ship"
+   ]
+  },
+  "SF_TrophyCarouselClean_01": {
+   "parts": {
+    "Ring1": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.383
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Ring2": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.839
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Ring3": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      1.295
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Honor": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      1.803
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Plaque": {
+     "position": [
+      0,
+      -0.4278,
+      0.135
+     ],
+     "size": [
+      0.2444,
+      0.002,
+      0.08
+     ],
+     "part": null
+    },
+    "1_1": {
+     "position": [
+      0.0,
+      -0.315,
+      0.42
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_2": {
+     "position": [
+      0.2728,
+      -0.1575,
+      0.42
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_3": {
+     "position": [
+      0.2728,
+      0.1575,
+      0.42
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_4": {
+     "position": [
+      0.0,
+      0.315,
+      0.42
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_5": {
+     "position": [
+      -0.2728,
+      0.1575,
+      0.42
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_6": {
+     "position": [
+      -0.2728,
+      -0.1575,
+      0.42
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "2_1": {
+     "position": [
+      0.0,
+      -0.315,
+      0.876
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_2": {
+     "position": [
+      0.2728,
+      -0.1575,
+      0.876
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_3": {
+     "position": [
+      0.2728,
+      0.1575,
+      0.876
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_4": {
+     "position": [
+      0.0,
+      0.315,
+      0.876
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_5": {
+     "position": [
+      -0.2728,
+      0.1575,
+      0.876
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_6": {
+     "position": [
+      -0.2728,
+      -0.1575,
+      0.876
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "3_1": {
+     "position": [
+      0.0,
+      -0.315,
+      1.332
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "3_2": {
+     "position": [
+      0.2728,
+      -0.1575,
+      1.332
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "3_3": {
+     "position": [
+      0.2728,
+      0.1575,
+      1.332
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "3_4": {
+     "position": [
+      0.0,
+      0.315,
+      1.332
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "3_5": {
+     "position": [
+      -0.2728,
+      0.1575,
+      1.332
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "3_6": {
+     "position": [
+      -0.2728,
+      -0.1575,
+      1.332
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "Top": {
+     "position": [
+      0,
+      0,
+      1.823
+     ],
+     "size": [
+      0.4,
+      0.4,
+      0.4
+     ],
+     "part": "Honor"
+    }
+   },
+   "emitters": {
+    "Light_Ring1": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.783
+     ],
+     "colour": "cool",
+     "range": 1.2
+    },
+    "Light_Ring2": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.239
+     ],
+     "colour": "cool",
+     "range": 1.2
+    },
+    "Light_Ring3": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.695
+     ],
+     "colour": "cool",
+     "range": 1.2
+    },
+    "Light_Top": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.811
+     ],
+     "colour": "cool",
+     "range": 1.5
+    }
+   },
+   "surfaces": [
+    "Lamp_Niche_1_1",
+    "Lamp_Niche_1_2",
+    "Lamp_Niche_1_3",
+    "Lamp_Niche_1_4",
+    "Lamp_Niche_1_5",
+    "Lamp_Niche_1_6",
+    "Lamp_Niche_2_1",
+    "Lamp_Niche_2_2",
+    "Lamp_Niche_2_3",
+    "Lamp_Niche_2_4",
+    "Lamp_Niche_2_5",
+    "Lamp_Niche_2_6",
+    "Lamp_Niche_3_1",
+    "Lamp_Niche_3_2",
+    "Lamp_Niche_3_3",
+    "Lamp_Niche_3_4",
+    "Lamp_Niche_3_5",
+    "Lamp_Niche_3_6",
+    "Lamp_Top"
+   ],
+   "hidden": {
+    "1_1": [
+     115.0,
+     245.0
+    ],
+    "1_2": [
+     55.0,
+     185.0
+    ],
+    "1_3": [
+     355.0,
+     125.0
+    ],
+    "1_4": [
+     295.0,
+     65.0
+    ],
+    "1_5": [
+     235.0,
+     5.0
+    ],
+    "1_6": [
+     175.0,
+     305.0
+    ],
+    "2_1": [
+     115.0,
+     245.0
+    ],
+    "2_2": [
+     55.0,
+     185.0
+    ],
+    "2_3": [
+     355.0,
+     125.0
+    ],
+    "2_4": [
+     295.0,
+     65.0
+    ],
+    "2_5": [
+     235.0,
+     5.0
+    ],
+    "2_6": [
+     175.0,
+     305.0
+    ],
+    "3_1": [
+     115.0,
+     245.0
+    ],
+    "3_2": [
+     55.0,
+     185.0
+    ],
+    "3_3": [
+     355.0,
+     125.0
+    ],
+    "3_4": [
+     295.0,
+     65.0
+    ],
+    "3_5": [
+     235.0,
+     5.0
+    ],
+    "3_6": [
+     175.0,
+     305.0
+    ]
+   }
+  },
+  "SF_TrophyCarouselGrown_01": {
+   "parts": {
+    "Ring1": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.383
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Ring2": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.839
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Ring3": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      1.295
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Honor": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      1.803
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Plaque": {
+     "position": [
+      0,
+      -0.4278,
+      0.135
+     ],
+     "size": [
+      0.2444,
+      0.002,
+      0.08
+     ],
+     "part": null
+    },
+    "1_1": {
+     "position": [
+      0.0,
+      -0.315,
+      0.42
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_2": {
+     "position": [
+      0.2728,
+      -0.1575,
+      0.42
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_3": {
+     "position": [
+      0.2728,
+      0.1575,
+      0.42
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_4": {
+     "position": [
+      0.0,
+      0.315,
+      0.42
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_5": {
+     "position": [
+      -0.2728,
+      0.1575,
+      0.42
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_6": {
+     "position": [
+      -0.2728,
+      -0.1575,
+      0.42
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "2_1": {
+     "position": [
+      0.0,
+      -0.315,
+      0.876
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_2": {
+     "position": [
+      0.2728,
+      -0.1575,
+      0.876
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_3": {
+     "position": [
+      0.2728,
+      0.1575,
+      0.876
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_4": {
+     "position": [
+      0.0,
+      0.315,
+      0.876
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_5": {
+     "position": [
+      -0.2728,
+      0.1575,
+      0.876
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_6": {
+     "position": [
+      -0.2728,
+      -0.1575,
+      0.876
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "3_1": {
+     "position": [
+      0.0,
+      -0.315,
+      1.332
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "3_2": {
+     "position": [
+      0.2728,
+      -0.1575,
+      1.332
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "3_3": {
+     "position": [
+      0.2728,
+      0.1575,
+      1.332
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "3_4": {
+     "position": [
+      0.0,
+      0.315,
+      1.332
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "3_5": {
+     "position": [
+      -0.2728,
+      0.1575,
+      1.332
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "3_6": {
+     "position": [
+      -0.2728,
+      -0.1575,
+      1.332
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "Top": {
+     "position": [
+      0,
+      0,
+      1.823
+     ],
+     "size": [
+      0.4,
+      0.4,
+      0.4
+     ],
+     "part": "Honor"
+    }
+   },
+   "emitters": {
+    "Light_Ring1": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.783
+     ],
+     "colour": "cool",
+     "range": 1.2
+    },
+    "Light_Ring2": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.239
+     ],
+     "colour": "cool",
+     "range": 1.2
+    },
+    "Light_Ring3": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.695
+     ],
+     "colour": "cool",
+     "range": 1.2
+    },
+    "Light_Top": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.811
+     ],
+     "colour": "cool",
+     "range": 1.5
+    }
+   },
+   "surfaces": [
+    "Lamp_Niche_1_1",
+    "Lamp_Niche_1_2",
+    "Lamp_Niche_1_3",
+    "Lamp_Niche_1_4",
+    "Lamp_Niche_1_5",
+    "Lamp_Niche_1_6",
+    "Lamp_Niche_2_1",
+    "Lamp_Niche_2_2",
+    "Lamp_Niche_2_3",
+    "Lamp_Niche_2_4",
+    "Lamp_Niche_2_5",
+    "Lamp_Niche_2_6",
+    "Lamp_Niche_3_1",
+    "Lamp_Niche_3_2",
+    "Lamp_Niche_3_3",
+    "Lamp_Niche_3_4",
+    "Lamp_Niche_3_5",
+    "Lamp_Niche_3_6",
+    "Lamp_Top"
+   ],
+   "hidden": {
+    "1_1": [
+     115.0,
+     245.0
+    ],
+    "1_2": [
+     55.0,
+     185.0
+    ],
+    "1_3": [
+     355.0,
+     125.0
+    ],
+    "1_4": [
+     295.0,
+     65.0
+    ],
+    "1_5": [
+     235.0,
+     5.0
+    ],
+    "1_6": [
+     175.0,
+     305.0
+    ],
+    "2_1": [
+     115.0,
+     245.0
+    ],
+    "2_2": [
+     55.0,
+     185.0
+    ],
+    "2_3": [
+     355.0,
+     125.0
+    ],
+    "2_4": [
+     295.0,
+     65.0
+    ],
+    "2_5": [
+     235.0,
+     5.0
+    ],
+    "2_6": [
+     175.0,
+     305.0
+    ],
+    "3_1": [
+     115.0,
+     245.0
+    ],
+    "3_2": [
+     55.0,
+     185.0
+    ],
+    "3_3": [
+     355.0,
+     125.0
+    ],
+    "3_4": [
+     295.0,
+     65.0
+    ],
+    "3_5": [
+     235.0,
+     5.0
+    ],
+    "3_6": [
+     175.0,
+     305.0
+    ]
+   }
+  },
+  "SF_TrophyCarouselRoyal_01": {
+   "parts": {
+    "Ring1": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.383
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Ring2": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.839
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Ring3": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      1.295
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Honor": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      1.803
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Plaque": {
+     "position": [
+      0,
+      -0.4278,
+      0.135
+     ],
+     "size": [
+      0.2444,
+      0.002,
+      0.08
+     ],
+     "part": null
+    },
+    "1_1": {
+     "position": [
+      0.0,
+      -0.315,
+      0.42
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_2": {
+     "position": [
+      0.2728,
+      -0.1575,
+      0.42
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_3": {
+     "position": [
+      0.2728,
+      0.1575,
+      0.42
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_4": {
+     "position": [
+      0.0,
+      0.315,
+      0.42
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_5": {
+     "position": [
+      -0.2728,
+      0.1575,
+      0.42
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_6": {
+     "position": [
+      -0.2728,
+      -0.1575,
+      0.42
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "2_1": {
+     "position": [
+      0.0,
+      -0.315,
+      0.876
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_2": {
+     "position": [
+      0.2728,
+      -0.1575,
+      0.876
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_3": {
+     "position": [
+      0.2728,
+      0.1575,
+      0.876
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_4": {
+     "position": [
+      0.0,
+      0.315,
+      0.876
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_5": {
+     "position": [
+      -0.2728,
+      0.1575,
+      0.876
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_6": {
+     "position": [
+      -0.2728,
+      -0.1575,
+      0.876
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "3_1": {
+     "position": [
+      0.0,
+      -0.315,
+      1.332
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "3_2": {
+     "position": [
+      0.2728,
+      -0.1575,
+      1.332
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "3_3": {
+     "position": [
+      0.2728,
+      0.1575,
+      1.332
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "3_4": {
+     "position": [
+      0.0,
+      0.315,
+      1.332
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "3_5": {
+     "position": [
+      -0.2728,
+      0.1575,
+      1.332
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "3_6": {
+     "position": [
+      -0.2728,
+      -0.1575,
+      1.332
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "Top": {
+     "position": [
+      0,
+      0,
+      1.823
+     ],
+     "size": [
+      0.4,
+      0.4,
+      0.4
+     ],
+     "part": "Honor"
+    }
+   },
+   "emitters": {
+    "Light_Ring1": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.783
+     ],
+     "colour": "cool",
+     "range": 1.2
+    },
+    "Light_Ring2": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.239
+     ],
+     "colour": "cool",
+     "range": 1.2
+    },
+    "Light_Ring3": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.695
+     ],
+     "colour": "cool",
+     "range": 1.2
+    },
+    "Light_Top": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.811
+     ],
+     "colour": "cool",
+     "range": 1.5
+    }
+   },
+   "surfaces": [
+    "Lamp_Niche_1_1",
+    "Lamp_Niche_1_2",
+    "Lamp_Niche_1_3",
+    "Lamp_Niche_1_4",
+    "Lamp_Niche_1_5",
+    "Lamp_Niche_1_6",
+    "Lamp_Niche_2_1",
+    "Lamp_Niche_2_2",
+    "Lamp_Niche_2_3",
+    "Lamp_Niche_2_4",
+    "Lamp_Niche_2_5",
+    "Lamp_Niche_2_6",
+    "Lamp_Niche_3_1",
+    "Lamp_Niche_3_2",
+    "Lamp_Niche_3_3",
+    "Lamp_Niche_3_4",
+    "Lamp_Niche_3_5",
+    "Lamp_Niche_3_6",
+    "Lamp_Top"
+   ],
+   "hidden": {
+    "1_1": [
+     115.0,
+     245.0
+    ],
+    "1_2": [
+     55.0,
+     185.0
+    ],
+    "1_3": [
+     355.0,
+     125.0
+    ],
+    "1_4": [
+     295.0,
+     65.0
+    ],
+    "1_5": [
+     235.0,
+     5.0
+    ],
+    "1_6": [
+     175.0,
+     305.0
+    ],
+    "2_1": [
+     115.0,
+     245.0
+    ],
+    "2_2": [
+     55.0,
+     185.0
+    ],
+    "2_3": [
+     355.0,
+     125.0
+    ],
+    "2_4": [
+     295.0,
+     65.0
+    ],
+    "2_5": [
+     235.0,
+     5.0
+    ],
+    "2_6": [
+     175.0,
+     305.0
+    ],
+    "3_1": [
+     115.0,
+     245.0
+    ],
+    "3_2": [
+     55.0,
+     185.0
+    ],
+    "3_3": [
+     355.0,
+     125.0
+    ],
+    "3_4": [
+     295.0,
+     65.0
+    ],
+    "3_5": [
+     235.0,
+     5.0
+    ],
+    "3_6": [
+     175.0,
+     305.0
+    ]
+   }
+  },
+  "SF_TrophyCarouselSalvage_01": {
+   "parts": {
+    "Ring1": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.383
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Ring2": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.839
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Ring3": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      1.295
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Honor": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      1.803
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Plaque": {
+     "position": [
+      0,
+      -0.4278,
+      0.135
+     ],
+     "size": [
+      0.2444,
+      0.002,
+      0.08
+     ],
+     "part": null
+    },
+    "1_1": {
+     "position": [
+      0.0,
+      -0.315,
+      0.42
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_2": {
+     "position": [
+      0.2728,
+      -0.1575,
+      0.42
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_3": {
+     "position": [
+      0.2728,
+      0.1575,
+      0.42
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_4": {
+     "position": [
+      0.0,
+      0.315,
+      0.42
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_5": {
+     "position": [
+      -0.2728,
+      0.1575,
+      0.42
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_6": {
+     "position": [
+      -0.2728,
+      -0.1575,
+      0.42
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "2_1": {
+     "position": [
+      0.0,
+      -0.315,
+      0.876
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_2": {
+     "position": [
+      0.2728,
+      -0.1575,
+      0.876
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_3": {
+     "position": [
+      0.2728,
+      0.1575,
+      0.876
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_4": {
+     "position": [
+      0.0,
+      0.315,
+      0.876
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_5": {
+     "position": [
+      -0.2728,
+      0.1575,
+      0.876
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_6": {
+     "position": [
+      -0.2728,
+      -0.1575,
+      0.876
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "3_1": {
+     "position": [
+      0.0,
+      -0.315,
+      1.332
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "3_2": {
+     "position": [
+      0.2728,
+      -0.1575,
+      1.332
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "3_3": {
+     "position": [
+      0.2728,
+      0.1575,
+      1.332
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "3_4": {
+     "position": [
+      0.0,
+      0.315,
+      1.332
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "3_5": {
+     "position": [
+      -0.2728,
+      0.1575,
+      1.332
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "3_6": {
+     "position": [
+      -0.2728,
+      -0.1575,
+      1.332
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "Top": {
+     "position": [
+      0,
+      0,
+      1.823
+     ],
+     "size": [
+      0.4,
+      0.4,
+      0.4
+     ],
+     "part": "Honor"
+    }
+   },
+   "emitters": {
+    "Light_Ring1": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.783
+     ],
+     "colour": "cool",
+     "range": 1.2
+    },
+    "Light_Ring2": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.239
+     ],
+     "colour": "cool",
+     "range": 1.2
+    },
+    "Light_Ring3": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.695
+     ],
+     "colour": "cool",
+     "range": 1.2
+    },
+    "Light_Top": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.811
+     ],
+     "colour": "cool",
+     "range": 1.5
+    }
+   },
+   "surfaces": [
+    "Lamp_Niche_1_1",
+    "Lamp_Niche_1_2",
+    "Lamp_Niche_1_3",
+    "Lamp_Niche_1_4",
+    "Lamp_Niche_1_5",
+    "Lamp_Niche_1_6",
+    "Lamp_Niche_2_1",
+    "Lamp_Niche_2_2",
+    "Lamp_Niche_2_3",
+    "Lamp_Niche_2_4",
+    "Lamp_Niche_2_5",
+    "Lamp_Niche_2_6",
+    "Lamp_Niche_3_1",
+    "Lamp_Niche_3_2",
+    "Lamp_Niche_3_3",
+    "Lamp_Niche_3_4",
+    "Lamp_Niche_3_5",
+    "Lamp_Niche_3_6",
+    "Lamp_Top"
+   ],
+   "hidden": {
+    "1_1": [
+     115.0,
+     245.0
+    ],
+    "1_2": [
+     55.0,
+     185.0
+    ],
+    "1_3": [
+     355.0,
+     125.0
+    ],
+    "1_4": [
+     295.0,
+     65.0
+    ],
+    "1_5": [
+     235.0,
+     5.0
+    ],
+    "1_6": [
+     175.0,
+     305.0
+    ],
+    "2_1": [
+     115.0,
+     245.0
+    ],
+    "2_2": [
+     55.0,
+     185.0
+    ],
+    "2_3": [
+     355.0,
+     125.0
+    ],
+    "2_4": [
+     295.0,
+     65.0
+    ],
+    "2_5": [
+     235.0,
+     5.0
+    ],
+    "2_6": [
+     175.0,
+     305.0
+    ],
+    "3_1": [
+     115.0,
+     245.0
+    ],
+    "3_2": [
+     55.0,
+     185.0
+    ],
+    "3_3": [
+     355.0,
+     125.0
+    ],
+    "3_4": [
+     295.0,
+     65.0
+    ],
+    "3_5": [
+     235.0,
+     5.0
+    ],
+    "3_6": [
+     175.0,
+     305.0
+    ]
+   }
+  },
+  "SF_TrophyCaseClean_01": {
+   "parts": {
+    "Ring1": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.38
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Honor": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      1.782
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Plaque": {
+     "position": [
+      0,
+      -0.4278,
+      0.135
+     ],
+     "size": [
+      0.2444,
+      0.002,
+      0.08
+     ],
+     "part": null
+    },
+    "1_1": {
+     "position": [
+      0.0,
+      -0.315,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_2": {
+     "position": [
+      0.2728,
+      -0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_3": {
+     "position": [
+      0.2728,
+      0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_4": {
+     "position": [
+      0.0,
+      0.315,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_5": {
+     "position": [
+      -0.2728,
+      0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_6": {
+     "position": [
+      -0.2728,
+      -0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "Top": {
+     "position": [
+      0,
+      0,
+      1.802
+     ],
+     "size": [
+      0.4,
+      0.4,
+      0.4
+     ],
+     "part": "Honor"
+    }
+   },
+   "emitters": {
+    "Light_Ring1": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.78
+     ],
+     "colour": "cool",
+     "range": 1.2
+    },
+    "Light_Top": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.79
+     ],
+     "colour": "cool",
+     "range": 1.5
+    }
+   },
+   "surfaces": [
+    "Lamp_Niche_1_1",
+    "Lamp_Niche_1_2",
+    "Lamp_Niche_1_3",
+    "Lamp_Niche_1_4",
+    "Lamp_Niche_1_5",
+    "Lamp_Niche_1_6",
+    "Lamp_Top"
+   ]
+  },
+  "SF_TrophyCaseClean_02": {
+   "parts": {
+    "Ring1": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.38
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Ring2": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.83
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Honor": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      1.782
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Plaque": {
+     "position": [
+      0,
+      -0.4278,
+      0.135
+     ],
+     "size": [
+      0.2444,
+      0.002,
+      0.08
+     ],
+     "part": null
+    },
+    "1_1": {
+     "position": [
+      0.0,
+      -0.315,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_2": {
+     "position": [
+      0.2728,
+      -0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_3": {
+     "position": [
+      0.2728,
+      0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_4": {
+     "position": [
+      0.0,
+      0.315,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_5": {
+     "position": [
+      -0.2728,
+      0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_6": {
+     "position": [
+      -0.2728,
+      -0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "2_1": {
+     "position": [
+      0.0,
+      -0.315,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_2": {
+     "position": [
+      0.2728,
+      -0.1575,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_3": {
+     "position": [
+      0.2728,
+      0.1575,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_4": {
+     "position": [
+      0.0,
+      0.315,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_5": {
+     "position": [
+      -0.2728,
+      0.1575,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_6": {
+     "position": [
+      -0.2728,
+      -0.1575,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "Top": {
+     "position": [
+      0,
+      0,
+      1.802
+     ],
+     "size": [
+      0.4,
+      0.4,
+      0.4
+     ],
+     "part": "Honor"
+    }
+   },
+   "emitters": {
+    "Light_Ring1": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.78
+     ],
+     "colour": "cool",
+     "range": 1.2
+    },
+    "Light_Ring2": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.23
+     ],
+     "colour": "cool",
+     "range": 1.2
+    },
+    "Light_Top": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.79
+     ],
+     "colour": "cool",
+     "range": 1.5
+    }
+   },
+   "surfaces": [
+    "Lamp_Niche_1_1",
+    "Lamp_Niche_1_2",
+    "Lamp_Niche_1_3",
+    "Lamp_Niche_1_4",
+    "Lamp_Niche_1_5",
+    "Lamp_Niche_1_6",
+    "Lamp_Niche_2_1",
+    "Lamp_Niche_2_2",
+    "Lamp_Niche_2_3",
+    "Lamp_Niche_2_4",
+    "Lamp_Niche_2_5",
+    "Lamp_Niche_2_6",
+    "Lamp_Top"
+   ]
+  },
+  "SF_TrophyCaseClean_03": {
+   "parts": {
+    "Ring1": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.38
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Ring2": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.83
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Ring3": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      1.28
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Honor": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      1.782
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Plaque": {
+     "position": [
+      0,
+      -0.4278,
+      0.135
+     ],
+     "size": [
+      0.2444,
+      0.002,
+      0.08
+     ],
+     "part": null
+    },
+    "1_1": {
+     "position": [
+      0.0,
+      -0.315,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_2": {
+     "position": [
+      0.2728,
+      -0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_3": {
+     "position": [
+      0.2728,
+      0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_4": {
+     "position": [
+      0.0,
+      0.315,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_5": {
+     "position": [
+      -0.2728,
+      0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_6": {
+     "position": [
+      -0.2728,
+      -0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "2_1": {
+     "position": [
+      0.0,
+      -0.315,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_2": {
+     "position": [
+      0.2728,
+      -0.1575,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_3": {
+     "position": [
+      0.2728,
+      0.1575,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_4": {
+     "position": [
+      0.0,
+      0.315,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_5": {
+     "position": [
+      -0.2728,
+      0.1575,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_6": {
+     "position": [
+      -0.2728,
+      -0.1575,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "3_1": {
+     "position": [
+      0.0,
+      -0.315,
+      1.317
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "3_2": {
+     "position": [
+      0.2728,
+      -0.1575,
+      1.317
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "3_3": {
+     "position": [
+      0.2728,
+      0.1575,
+      1.317
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "3_4": {
+     "position": [
+      0.0,
+      0.315,
+      1.317
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "3_5": {
+     "position": [
+      -0.2728,
+      0.1575,
+      1.317
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "3_6": {
+     "position": [
+      -0.2728,
+      -0.1575,
+      1.317
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "Top": {
+     "position": [
+      0,
+      0,
+      1.802
+     ],
+     "size": [
+      0.4,
+      0.4,
+      0.4
+     ],
+     "part": "Honor"
+    }
+   },
+   "emitters": {
+    "Light_Ring1": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.78
+     ],
+     "colour": "cool",
+     "range": 1.2
+    },
+    "Light_Ring2": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.23
+     ],
+     "colour": "cool",
+     "range": 1.2
+    },
+    "Light_Ring3": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.68
+     ],
+     "colour": "cool",
+     "range": 1.2
+    },
+    "Light_Top": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.79
+     ],
+     "colour": "cool",
+     "range": 1.5
+    }
+   },
+   "surfaces": [
+    "Lamp_Niche_1_1",
+    "Lamp_Niche_1_2",
+    "Lamp_Niche_1_3",
+    "Lamp_Niche_1_4",
+    "Lamp_Niche_1_5",
+    "Lamp_Niche_1_6",
+    "Lamp_Niche_2_1",
+    "Lamp_Niche_2_2",
+    "Lamp_Niche_2_3",
+    "Lamp_Niche_2_4",
+    "Lamp_Niche_2_5",
+    "Lamp_Niche_2_6",
+    "Lamp_Niche_3_1",
+    "Lamp_Niche_3_2",
+    "Lamp_Niche_3_3",
+    "Lamp_Niche_3_4",
+    "Lamp_Niche_3_5",
+    "Lamp_Niche_3_6",
+    "Lamp_Top"
+   ]
+  },
+  "SF_TrophyCaseGrown_01": {
+   "parts": {
+    "Ring1": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.38
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Honor": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      1.782
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Plaque": {
+     "position": [
+      0,
+      -0.4278,
+      0.135
+     ],
+     "size": [
+      0.2444,
+      0.002,
+      0.08
+     ],
+     "part": null
+    },
+    "1_1": {
+     "position": [
+      0.0,
+      -0.315,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_2": {
+     "position": [
+      0.2728,
+      -0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_3": {
+     "position": [
+      0.2728,
+      0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_4": {
+     "position": [
+      0.0,
+      0.315,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_5": {
+     "position": [
+      -0.2728,
+      0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_6": {
+     "position": [
+      -0.2728,
+      -0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "Top": {
+     "position": [
+      0,
+      0,
+      1.802
+     ],
+     "size": [
+      0.4,
+      0.4,
+      0.4
+     ],
+     "part": "Honor"
+    }
+   },
+   "emitters": {
+    "Light_Ring1": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.78
+     ],
+     "colour": "cool",
+     "range": 1.2
+    },
+    "Light_Top": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.79
+     ],
+     "colour": "cool",
+     "range": 1.5
+    }
+   },
+   "surfaces": [
+    "Lamp_Niche_1_1",
+    "Lamp_Niche_1_2",
+    "Lamp_Niche_1_3",
+    "Lamp_Niche_1_4",
+    "Lamp_Niche_1_5",
+    "Lamp_Niche_1_6",
+    "Lamp_Top"
+   ]
+  },
+  "SF_TrophyCaseGrown_02": {
+   "parts": {
+    "Ring1": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.38
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Ring2": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.83
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Honor": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      1.782
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Plaque": {
+     "position": [
+      0,
+      -0.4278,
+      0.135
+     ],
+     "size": [
+      0.2444,
+      0.002,
+      0.08
+     ],
+     "part": null
+    },
+    "1_1": {
+     "position": [
+      0.0,
+      -0.315,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_2": {
+     "position": [
+      0.2728,
+      -0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_3": {
+     "position": [
+      0.2728,
+      0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_4": {
+     "position": [
+      0.0,
+      0.315,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_5": {
+     "position": [
+      -0.2728,
+      0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_6": {
+     "position": [
+      -0.2728,
+      -0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "2_1": {
+     "position": [
+      0.0,
+      -0.315,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_2": {
+     "position": [
+      0.2728,
+      -0.1575,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_3": {
+     "position": [
+      0.2728,
+      0.1575,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_4": {
+     "position": [
+      0.0,
+      0.315,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_5": {
+     "position": [
+      -0.2728,
+      0.1575,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_6": {
+     "position": [
+      -0.2728,
+      -0.1575,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "Top": {
+     "position": [
+      0,
+      0,
+      1.802
+     ],
+     "size": [
+      0.4,
+      0.4,
+      0.4
+     ],
+     "part": "Honor"
+    }
+   },
+   "emitters": {
+    "Light_Ring1": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.78
+     ],
+     "colour": "cool",
+     "range": 1.2
+    },
+    "Light_Ring2": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.23
+     ],
+     "colour": "cool",
+     "range": 1.2
+    },
+    "Light_Top": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.79
+     ],
+     "colour": "cool",
+     "range": 1.5
+    }
+   },
+   "surfaces": [
+    "Lamp_Niche_1_1",
+    "Lamp_Niche_1_2",
+    "Lamp_Niche_1_3",
+    "Lamp_Niche_1_4",
+    "Lamp_Niche_1_5",
+    "Lamp_Niche_1_6",
+    "Lamp_Niche_2_1",
+    "Lamp_Niche_2_2",
+    "Lamp_Niche_2_3",
+    "Lamp_Niche_2_4",
+    "Lamp_Niche_2_5",
+    "Lamp_Niche_2_6",
+    "Lamp_Top"
+   ]
+  },
+  "SF_TrophyCaseGrown_03": {
+   "parts": {
+    "Ring1": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.38
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Ring2": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.83
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Ring3": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      1.28
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Honor": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      1.782
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Plaque": {
+     "position": [
+      0,
+      -0.4278,
+      0.135
+     ],
+     "size": [
+      0.2444,
+      0.002,
+      0.08
+     ],
+     "part": null
+    },
+    "1_1": {
+     "position": [
+      0.0,
+      -0.315,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_2": {
+     "position": [
+      0.2728,
+      -0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_3": {
+     "position": [
+      0.2728,
+      0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_4": {
+     "position": [
+      0.0,
+      0.315,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_5": {
+     "position": [
+      -0.2728,
+      0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_6": {
+     "position": [
+      -0.2728,
+      -0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "2_1": {
+     "position": [
+      0.0,
+      -0.315,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_2": {
+     "position": [
+      0.2728,
+      -0.1575,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_3": {
+     "position": [
+      0.2728,
+      0.1575,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_4": {
+     "position": [
+      0.0,
+      0.315,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_5": {
+     "position": [
+      -0.2728,
+      0.1575,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_6": {
+     "position": [
+      -0.2728,
+      -0.1575,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "3_1": {
+     "position": [
+      0.0,
+      -0.315,
+      1.317
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "3_2": {
+     "position": [
+      0.2728,
+      -0.1575,
+      1.317
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "3_3": {
+     "position": [
+      0.2728,
+      0.1575,
+      1.317
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "3_4": {
+     "position": [
+      0.0,
+      0.315,
+      1.317
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "3_5": {
+     "position": [
+      -0.2728,
+      0.1575,
+      1.317
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "3_6": {
+     "position": [
+      -0.2728,
+      -0.1575,
+      1.317
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "Top": {
+     "position": [
+      0,
+      0,
+      1.802
+     ],
+     "size": [
+      0.4,
+      0.4,
+      0.4
+     ],
+     "part": "Honor"
+    }
+   },
+   "emitters": {
+    "Light_Ring1": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.78
+     ],
+     "colour": "cool",
+     "range": 1.2
+    },
+    "Light_Ring2": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.23
+     ],
+     "colour": "cool",
+     "range": 1.2
+    },
+    "Light_Ring3": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.68
+     ],
+     "colour": "cool",
+     "range": 1.2
+    },
+    "Light_Top": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.79
+     ],
+     "colour": "cool",
+     "range": 1.5
+    }
+   },
+   "surfaces": [
+    "Lamp_Niche_1_1",
+    "Lamp_Niche_1_2",
+    "Lamp_Niche_1_3",
+    "Lamp_Niche_1_4",
+    "Lamp_Niche_1_5",
+    "Lamp_Niche_1_6",
+    "Lamp_Niche_2_1",
+    "Lamp_Niche_2_2",
+    "Lamp_Niche_2_3",
+    "Lamp_Niche_2_4",
+    "Lamp_Niche_2_5",
+    "Lamp_Niche_2_6",
+    "Lamp_Niche_3_1",
+    "Lamp_Niche_3_2",
+    "Lamp_Niche_3_3",
+    "Lamp_Niche_3_4",
+    "Lamp_Niche_3_5",
+    "Lamp_Niche_3_6",
+    "Lamp_Top"
+   ]
+  },
+  "SF_TrophyCaseRoyal_01": {
+   "parts": {
+    "Ring1": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.38
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Honor": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      1.782
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Plaque": {
+     "position": [
+      0,
+      -0.4278,
+      0.135
+     ],
+     "size": [
+      0.2444,
+      0.002,
+      0.08
+     ],
+     "part": null
+    },
+    "1_1": {
+     "position": [
+      0.0,
+      -0.315,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_2": {
+     "position": [
+      0.2728,
+      -0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_3": {
+     "position": [
+      0.2728,
+      0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_4": {
+     "position": [
+      0.0,
+      0.315,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_5": {
+     "position": [
+      -0.2728,
+      0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_6": {
+     "position": [
+      -0.2728,
+      -0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "Top": {
+     "position": [
+      0,
+      0,
+      1.802
+     ],
+     "size": [
+      0.4,
+      0.4,
+      0.4
+     ],
+     "part": "Honor"
+    }
+   },
+   "emitters": {
+    "Light_Ring1": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.78
+     ],
+     "colour": "cool",
+     "range": 1.2
+    },
+    "Light_Top": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.79
+     ],
+     "colour": "cool",
+     "range": 1.5
+    }
+   },
+   "surfaces": [
+    "Lamp_Niche_1_1",
+    "Lamp_Niche_1_2",
+    "Lamp_Niche_1_3",
+    "Lamp_Niche_1_4",
+    "Lamp_Niche_1_5",
+    "Lamp_Niche_1_6",
+    "Lamp_Top"
+   ]
+  },
+  "SF_TrophyCaseRoyal_02": {
+   "parts": {
+    "Ring1": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.38
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Ring2": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.83
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Honor": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      1.782
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Plaque": {
+     "position": [
+      0,
+      -0.4278,
+      0.135
+     ],
+     "size": [
+      0.2444,
+      0.002,
+      0.08
+     ],
+     "part": null
+    },
+    "1_1": {
+     "position": [
+      0.0,
+      -0.315,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_2": {
+     "position": [
+      0.2728,
+      -0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_3": {
+     "position": [
+      0.2728,
+      0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_4": {
+     "position": [
+      0.0,
+      0.315,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_5": {
+     "position": [
+      -0.2728,
+      0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_6": {
+     "position": [
+      -0.2728,
+      -0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "2_1": {
+     "position": [
+      0.0,
+      -0.315,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_2": {
+     "position": [
+      0.2728,
+      -0.1575,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_3": {
+     "position": [
+      0.2728,
+      0.1575,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_4": {
+     "position": [
+      0.0,
+      0.315,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_5": {
+     "position": [
+      -0.2728,
+      0.1575,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_6": {
+     "position": [
+      -0.2728,
+      -0.1575,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "Top": {
+     "position": [
+      0,
+      0,
+      1.802
+     ],
+     "size": [
+      0.4,
+      0.4,
+      0.4
+     ],
+     "part": "Honor"
+    }
+   },
+   "emitters": {
+    "Light_Ring1": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.78
+     ],
+     "colour": "cool",
+     "range": 1.2
+    },
+    "Light_Ring2": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.23
+     ],
+     "colour": "cool",
+     "range": 1.2
+    },
+    "Light_Top": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.79
+     ],
+     "colour": "cool",
+     "range": 1.5
+    }
+   },
+   "surfaces": [
+    "Lamp_Niche_1_1",
+    "Lamp_Niche_1_2",
+    "Lamp_Niche_1_3",
+    "Lamp_Niche_1_4",
+    "Lamp_Niche_1_5",
+    "Lamp_Niche_1_6",
+    "Lamp_Niche_2_1",
+    "Lamp_Niche_2_2",
+    "Lamp_Niche_2_3",
+    "Lamp_Niche_2_4",
+    "Lamp_Niche_2_5",
+    "Lamp_Niche_2_6",
+    "Lamp_Top"
+   ]
+  },
+  "SF_TrophyCaseRoyal_03": {
+   "parts": {
+    "Ring1": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.38
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Ring2": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.83
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Ring3": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      1.28
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Honor": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      1.782
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Plaque": {
+     "position": [
+      0,
+      -0.4278,
+      0.135
+     ],
+     "size": [
+      0.2444,
+      0.002,
+      0.08
+     ],
+     "part": null
+    },
+    "1_1": {
+     "position": [
+      0.0,
+      -0.315,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_2": {
+     "position": [
+      0.2728,
+      -0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_3": {
+     "position": [
+      0.2728,
+      0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_4": {
+     "position": [
+      0.0,
+      0.315,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_5": {
+     "position": [
+      -0.2728,
+      0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_6": {
+     "position": [
+      -0.2728,
+      -0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "2_1": {
+     "position": [
+      0.0,
+      -0.315,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_2": {
+     "position": [
+      0.2728,
+      -0.1575,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_3": {
+     "position": [
+      0.2728,
+      0.1575,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_4": {
+     "position": [
+      0.0,
+      0.315,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_5": {
+     "position": [
+      -0.2728,
+      0.1575,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_6": {
+     "position": [
+      -0.2728,
+      -0.1575,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "3_1": {
+     "position": [
+      0.0,
+      -0.315,
+      1.317
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "3_2": {
+     "position": [
+      0.2728,
+      -0.1575,
+      1.317
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "3_3": {
+     "position": [
+      0.2728,
+      0.1575,
+      1.317
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "3_4": {
+     "position": [
+      0.0,
+      0.315,
+      1.317
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "3_5": {
+     "position": [
+      -0.2728,
+      0.1575,
+      1.317
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "3_6": {
+     "position": [
+      -0.2728,
+      -0.1575,
+      1.317
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "Top": {
+     "position": [
+      0,
+      0,
+      1.802
+     ],
+     "size": [
+      0.4,
+      0.4,
+      0.4
+     ],
+     "part": "Honor"
+    }
+   },
+   "emitters": {
+    "Light_Ring1": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.78
+     ],
+     "colour": "cool",
+     "range": 1.2
+    },
+    "Light_Ring2": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.23
+     ],
+     "colour": "cool",
+     "range": 1.2
+    },
+    "Light_Ring3": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.68
+     ],
+     "colour": "cool",
+     "range": 1.2
+    },
+    "Light_Top": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.79
+     ],
+     "colour": "cool",
+     "range": 1.5
+    }
+   },
+   "surfaces": [
+    "Lamp_Niche_1_1",
+    "Lamp_Niche_1_2",
+    "Lamp_Niche_1_3",
+    "Lamp_Niche_1_4",
+    "Lamp_Niche_1_5",
+    "Lamp_Niche_1_6",
+    "Lamp_Niche_2_1",
+    "Lamp_Niche_2_2",
+    "Lamp_Niche_2_3",
+    "Lamp_Niche_2_4",
+    "Lamp_Niche_2_5",
+    "Lamp_Niche_2_6",
+    "Lamp_Niche_3_1",
+    "Lamp_Niche_3_2",
+    "Lamp_Niche_3_3",
+    "Lamp_Niche_3_4",
+    "Lamp_Niche_3_5",
+    "Lamp_Niche_3_6",
+    "Lamp_Top"
+   ]
+  },
+  "SF_TrophyCaseSalvage_01": {
+   "parts": {
+    "Ring1": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.38
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Honor": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      1.782
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Plaque": {
+     "position": [
+      0,
+      -0.4278,
+      0.135
+     ],
+     "size": [
+      0.2444,
+      0.002,
+      0.08
+     ],
+     "part": null
+    },
+    "1_1": {
+     "position": [
+      0.0,
+      -0.315,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_2": {
+     "position": [
+      0.2728,
+      -0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_3": {
+     "position": [
+      0.2728,
+      0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_4": {
+     "position": [
+      0.0,
+      0.315,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_5": {
+     "position": [
+      -0.2728,
+      0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_6": {
+     "position": [
+      -0.2728,
+      -0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "Top": {
+     "position": [
+      0,
+      0,
+      1.802
+     ],
+     "size": [
+      0.4,
+      0.4,
+      0.4
+     ],
+     "part": "Honor"
+    }
+   },
+   "emitters": {
+    "Light_Ring1": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.78
+     ],
+     "colour": "cool",
+     "range": 1.2
+    },
+    "Light_Top": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.79
+     ],
+     "colour": "cool",
+     "range": 1.5
+    }
+   },
+   "surfaces": [
+    "Lamp_Niche_1_1",
+    "Lamp_Niche_1_2",
+    "Lamp_Niche_1_3",
+    "Lamp_Niche_1_4",
+    "Lamp_Niche_1_5",
+    "Lamp_Niche_1_6",
+    "Lamp_Top"
+   ]
+  },
+  "SF_TrophyCaseSalvage_02": {
+   "parts": {
+    "Ring1": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.38
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Ring2": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.83
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Honor": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      1.782
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Plaque": {
+     "position": [
+      0,
+      -0.4278,
+      0.135
+     ],
+     "size": [
+      0.2444,
+      0.002,
+      0.08
+     ],
+     "part": null
+    },
+    "1_1": {
+     "position": [
+      0.0,
+      -0.315,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_2": {
+     "position": [
+      0.2728,
+      -0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_3": {
+     "position": [
+      0.2728,
+      0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_4": {
+     "position": [
+      0.0,
+      0.315,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_5": {
+     "position": [
+      -0.2728,
+      0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_6": {
+     "position": [
+      -0.2728,
+      -0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "2_1": {
+     "position": [
+      0.0,
+      -0.315,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_2": {
+     "position": [
+      0.2728,
+      -0.1575,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_3": {
+     "position": [
+      0.2728,
+      0.1575,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_4": {
+     "position": [
+      0.0,
+      0.315,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_5": {
+     "position": [
+      -0.2728,
+      0.1575,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_6": {
+     "position": [
+      -0.2728,
+      -0.1575,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "Top": {
+     "position": [
+      0,
+      0,
+      1.802
+     ],
+     "size": [
+      0.4,
+      0.4,
+      0.4
+     ],
+     "part": "Honor"
+    }
+   },
+   "emitters": {
+    "Light_Ring1": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.78
+     ],
+     "colour": "cool",
+     "range": 1.2
+    },
+    "Light_Ring2": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.23
+     ],
+     "colour": "cool",
+     "range": 1.2
+    },
+    "Light_Top": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.79
+     ],
+     "colour": "cool",
+     "range": 1.5
+    }
+   },
+   "surfaces": [
+    "Lamp_Niche_1_1",
+    "Lamp_Niche_1_2",
+    "Lamp_Niche_1_3",
+    "Lamp_Niche_1_4",
+    "Lamp_Niche_1_5",
+    "Lamp_Niche_1_6",
+    "Lamp_Niche_2_1",
+    "Lamp_Niche_2_2",
+    "Lamp_Niche_2_3",
+    "Lamp_Niche_2_4",
+    "Lamp_Niche_2_5",
+    "Lamp_Niche_2_6",
+    "Lamp_Top"
+   ]
+  },
+  "SF_TrophyCaseSalvage_03": {
+   "parts": {
+    "Ring1": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.38
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Ring2": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.83
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Ring3": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      1.28
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Honor": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      1.782
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Plaque": {
+     "position": [
+      0,
+      -0.4278,
+      0.135
+     ],
+     "size": [
+      0.2444,
+      0.002,
+      0.08
+     ],
+     "part": null
+    },
+    "1_1": {
+     "position": [
+      0.0,
+      -0.315,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_2": {
+     "position": [
+      0.2728,
+      -0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_3": {
+     "position": [
+      0.2728,
+      0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_4": {
+     "position": [
+      0.0,
+      0.315,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_5": {
+     "position": [
+      -0.2728,
+      0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "1_6": {
+     "position": [
+      -0.2728,
+      -0.1575,
+      0.417
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring1"
+    },
+    "2_1": {
+     "position": [
+      0.0,
+      -0.315,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_2": {
+     "position": [
+      0.2728,
+      -0.1575,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_3": {
+     "position": [
+      0.2728,
+      0.1575,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_4": {
+     "position": [
+      0.0,
+      0.315,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_5": {
+     "position": [
+      -0.2728,
+      0.1575,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "2_6": {
+     "position": [
+      -0.2728,
+      -0.1575,
+      0.867
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring2"
+    },
+    "3_1": {
+     "position": [
+      0.0,
+      -0.315,
+      1.317
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "3_2": {
+     "position": [
+      0.2728,
+      -0.1575,
+      1.317
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "3_3": {
+     "position": [
+      0.2728,
+      0.1575,
+      1.317
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "3_4": {
+     "position": [
+      0.0,
+      0.315,
+      1.317
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "3_5": {
+     "position": [
+      -0.2728,
+      0.1575,
+      1.317
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "3_6": {
+     "position": [
+      -0.2728,
+      -0.1575,
+      1.317
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.36
+     ],
+     "part": "Ring3"
+    },
+    "Top": {
+     "position": [
+      0,
+      0,
+      1.802
+     ],
+     "size": [
+      0.4,
+      0.4,
+      0.4
+     ],
+     "part": "Honor"
+    }
+   },
+   "emitters": {
+    "Light_Ring1": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.78
+     ],
+     "colour": "cool",
+     "range": 1.2
+    },
+    "Light_Ring2": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.23
+     ],
+     "colour": "cool",
+     "range": 1.2
+    },
+    "Light_Ring3": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.68
+     ],
+     "colour": "cool",
+     "range": 1.2
+    },
+    "Light_Top": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.79
+     ],
+     "colour": "cool",
+     "range": 1.5
+    }
+   },
+   "surfaces": [
+    "Lamp_Niche_1_1",
+    "Lamp_Niche_1_2",
+    "Lamp_Niche_1_3",
+    "Lamp_Niche_1_4",
+    "Lamp_Niche_1_5",
+    "Lamp_Niche_1_6",
+    "Lamp_Niche_2_1",
+    "Lamp_Niche_2_2",
+    "Lamp_Niche_2_3",
+    "Lamp_Niche_2_4",
+    "Lamp_Niche_2_5",
+    "Lamp_Niche_2_6",
+    "Lamp_Niche_3_1",
+    "Lamp_Niche_3_2",
+    "Lamp_Niche_3_3",
+    "Lamp_Niche_3_4",
+    "Lamp_Niche_3_5",
+    "Lamp_Niche_3_6",
+    "Lamp_Top"
+   ]
+  },
+  "SF_TrophyStandClean_01": {
+   "parts": {},
+   "slots": {
+    "Plaque": {
+     "position": [
+      0,
+      -0.4278,
+      0.135
+     ],
+     "size": [
+      0.2444,
+      0.002,
+      0.08
+     ],
+     "part": null
+    },
+    "Tall": {
+     "position": [
+      0,
+      0,
+      0.48
+     ],
+     "size": [
+      0.55,
+      0.55,
+      1.0
+     ],
+     "part": null
+    }
+   },
+   "emitters": {
+    "Light_Tall": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.51
+     ],
+     "colour": "cool",
+     "range": 1.5
+    }
+   },
+   "surfaces": [
+    "Lamp_Tall"
+   ]
+  },
+  "SF_TrophyStandGrown_01": {
+   "parts": {},
+   "slots": {
+    "Plaque": {
+     "position": [
+      0,
+      -0.4278,
+      0.135
+     ],
+     "size": [
+      0.2444,
+      0.002,
+      0.08
+     ],
+     "part": null
+    },
+    "Tall": {
+     "position": [
+      0,
+      0,
+      0.48
+     ],
+     "size": [
+      0.55,
+      0.55,
+      1.0
+     ],
+     "part": null
+    }
+   },
+   "emitters": {
+    "Light_Tall": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.51
+     ],
+     "colour": "cool",
+     "range": 1.5
+    }
+   },
+   "surfaces": [
+    "Lamp_Tall"
+   ]
+  },
+  "SF_TrophyStandRoyal_01": {
+   "parts": {},
+   "slots": {
+    "Plaque": {
+     "position": [
+      0,
+      -0.4278,
+      0.135
+     ],
+     "size": [
+      0.2444,
+      0.002,
+      0.08
+     ],
+     "part": null
+    },
+    "Tall": {
+     "position": [
+      0,
+      0,
+      0.48
+     ],
+     "size": [
+      0.55,
+      0.55,
+      1.0
+     ],
+     "part": null
+    }
+   },
+   "emitters": {
+    "Light_Tall": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.51
+     ],
+     "colour": "cool",
+     "range": 1.5
+    }
+   },
+   "surfaces": [
+    "Lamp_Tall"
+   ]
+  },
+  "SF_TrophyStandSalvage_01": {
+   "parts": {},
+   "slots": {
+    "Plaque": {
+     "position": [
+      0,
+      -0.4278,
+      0.135
+     ],
+     "size": [
+      0.2444,
+      0.002,
+      0.08
+     ],
+     "part": null
+    },
+    "Tall": {
+     "position": [
+      0,
+      0,
+      0.48
+     ],
+     "size": [
+      0.55,
+      0.55,
+      1.0
+     ],
+     "part": null
+    }
+   },
+   "emitters": {
+    "Light_Tall": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.51
+     ],
+     "colour": "cool",
+     "range": 1.5
+    }
+   },
+   "surfaces": [
+    "Lamp_Tall"
+   ]
+  },
   "SG_BeamPistol_01": {
    "parts": {
     "Trigger": {
@@ -71110,6 +73194,320 @@
      "part": null
     }
    }
+  },
+  "SH_GreySaucer_01": {
+   "parts": {
+    "ShipPod": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      3.0
+     ],
+     "limit": -2.75,
+     "rest": -2.75
+    },
+    "ShipRamp": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      4.05,
+      0.45
+     ],
+     "limit": -100.522,
+     "rest": -100.522,
+     "under": [
+      "ShipPod"
+     ]
+    },
+    "LiftDisc": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      1.45,
+      -0.7,
+      0.45
+     ],
+     "limit": 6.12,
+     "rest": 0.0,
+     "under": [
+      "ShipPod"
+     ]
+    },
+    "ShipLeg_1": {
+     "kind": "hinge",
+     "axis": [
+      -0.5,
+      0.866025,
+      0.0
+     ],
+     "pivot": [
+      4.2435,
+      2.45,
+      3.3609
+     ],
+     "limit": 84.237,
+     "rest": 84.237
+    },
+    "ShipLegPad_1": {
+     "kind": "hinge",
+     "axis": [
+      -0.5,
+      0.866025,
+      0.0
+     ],
+     "pivot": [
+      5.4208,
+      3.1297,
+      0.19
+     ],
+     "limit": -65.011,
+     "rest": -65.011
+    },
+    "ShipLeg_2": {
+     "kind": "hinge",
+     "axis": [
+      -0.5,
+      -0.866025,
+      0.0
+     ],
+     "pivot": [
+      -4.2435,
+      2.45,
+      3.3609
+     ],
+     "limit": 84.237,
+     "rest": 84.237
+    },
+    "ShipLegPad_2": {
+     "kind": "hinge",
+     "axis": [
+      -0.5,
+      -0.866025,
+      0.0
+     ],
+     "pivot": [
+      -5.4208,
+      3.1297,
+      0.19
+     ],
+     "limit": -65.011,
+     "rest": -65.011
+    },
+    "ShipLeg_3": {
+     "kind": "hinge",
+     "axis": [
+      1.0,
+      -0.0,
+      0.0
+     ],
+     "pivot": [
+      -0.0,
+      -4.9,
+      3.3609
+     ],
+     "limit": 84.237,
+     "rest": 84.237
+    },
+    "ShipLegPad_3": {
+     "kind": "hinge",
+     "axis": [
+      1.0,
+      -0.0,
+      0.0
+     ],
+     "pivot": [
+      -0.0,
+      -6.2594,
+      0.19
+     ],
+     "limit": -65.011,
+     "rest": -65.011
+    }
+   },
+   "slots": {
+    "ShipFoot_1": {
+     "position": [
+      5.4208,
+      3.1297,
+      0.0
+     ],
+     "size": [
+      0.9,
+      0.9,
+      0.0
+     ],
+     "part": null
+    },
+    "ShipFoot_2": {
+     "position": [
+      -5.4208,
+      3.1297,
+      0.0
+     ],
+     "size": [
+      0.9,
+      0.9,
+      0.0
+     ],
+     "part": null
+    },
+    "ShipFoot_3": {
+     "position": [
+      -0.0,
+      -6.2594,
+      0.0
+     ],
+     "size": [
+      0.9,
+      0.9,
+      0.0
+     ],
+     "part": null
+    },
+    "Desk": {
+     "position": [
+      0,
+      -3.4,
+      3.2
+     ],
+     "size": [
+      1.6,
+      0.9,
+      0.93
+     ],
+     "part": "ShipPod"
+    },
+    "Bank": {
+     "position": [
+      -2.6304,
+      -2.6304,
+      3.2
+     ],
+     "size": [
+      1.31,
+      0.7,
+      1.08
+     ],
+     "part": "ShipPod"
+    },
+    "Launch": {
+     "position": [
+      2.6304,
+      -2.6304,
+      3.2
+     ],
+     "size": [
+      1.31,
+      0.7,
+      1.08
+     ],
+     "part": "ShipPod"
+    },
+    "TrophyCase": {
+     "position": [
+      -2.7,
+      1.9,
+      3.2
+     ],
+     "size": [
+      1.0,
+      1.0,
+      2.0
+     ],
+     "part": "ShipPod"
+    },
+    "Camera": {
+     "position": [
+      2.7,
+      -2.65,
+      5.7
+     ],
+     "size": [
+      0.2,
+      0.2,
+      0.2
+     ],
+     "part": "ShipPod"
+    },
+    "Seat_1": {
+     "position": [
+      3.656,
+      0.3199,
+      3.76
+     ],
+     "size": [
+      0.56,
+      0.5,
+      0.0
+     ],
+     "part": "ShipPod"
+    },
+    "Seat_2": {
+     "position": [
+      2.9691,
+      2.1572,
+      3.76
+     ],
+     "size": [
+      0.56,
+      0.5,
+      0.0
+     ],
+     "part": "ShipPod"
+    },
+    "Seat_3": {
+     "position": [
+      -3.656,
+      0.3199,
+      3.76
+     ],
+     "size": [
+      0.56,
+      0.5,
+      0.0
+     ],
+     "part": "ShipPod"
+    },
+    "Seat_4": {
+     "position": [
+      -3.4487,
+      -1.2552,
+      3.76
+     ],
+     "size": [
+      0.56,
+      0.5,
+      0.0
+     ],
+     "part": "ShipPod"
+    },
+    "Helm": {
+     "position": [
+      0.4789,
+      -0.9006,
+      7.16
+     ],
+     "size": [
+      0.5,
+      0.5,
+      0.0
+     ],
+     "part": null
+    }
+   },
+   "surfaces": [
+    "CeilingLight",
+    "DoorLight",
+    "LiftLight",
+    "PodRing",
+    "PortholeLight",
+    "RampLight",
+    "RimLight",
+    "WallLight"
+   ]
   },
   "SH_Lander_01": {
    "parts": {
@@ -74279,6 +76677,202 @@
       0.604
      ],
      "limit": -31.5,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "SP_Earth_Day_01": {
+   "parts": {
+    "Clouds": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Clouds_B": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Clouds_C": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Storm_N_01": {
+     "kind": "spin",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "pivot": [
+      -0.306,
+      0.6562,
+      0.7241
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Storm_N_02": {
+     "kind": "spin",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "pivot": [
+      -0.8211,
+      -0.5131,
+      0.3334
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Storm_S_01": {
+     "kind": "spin",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.8469,
+      -0.0592,
+      -0.5726
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Storm_N_03": {
+     "kind": "spin",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "pivot": [
+      0.7104,
+      0.6397,
+      0.367
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "SP_Earth_Night_01": {
+   "parts": {
+    "Clouds": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Clouds_B": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Clouds_C": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Storm_N_01": {
+     "kind": "spin",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "pivot": [
+      -0.306,
+      0.6562,
+      0.7241
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Storm_N_02": {
+     "kind": "spin",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "pivot": [
+      -0.8211,
+      -0.5131,
+      0.3334
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Storm_S_01": {
+     "kind": "spin",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.8469,
+      -0.0592,
+      -0.5726
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Storm_N_03": {
+     "kind": "spin",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "pivot": [
+      0.7104,
+      0.6397,
+      0.367
+     ],
+     "limit": 360,
      "rest": 0.0
     }
    },
