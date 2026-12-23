@@ -31,9 +31,9 @@ class Failed(RuntimeError):
     """Something that stops the tool, with a message for the person."""
 
 
-def call(args, check=True):
-    """Run a command in the repository; returns the finished process."""
-    done = subprocess.run(args, cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace")
+def call(args, check=True, stdin=None):
+    """Run a command in the repository, with `stdin` as its input; returns the finished process."""
+    done = subprocess.run(args, cwd=ROOT, input=stdin, capture_output=True, text=True, encoding="utf-8", errors="replace")
     if check and done.returncode:
         raise Failed(f"{' '.join(args[:3])} failed: {done.stderr.strip() or done.stdout.strip()}")
     return done
@@ -112,10 +112,7 @@ def main(argv, run=call, sleep=time.sleep, clock=time.monotonic, job_id=None, ro
         branch, head = pushed_head(run)
         fields = {"script": script, "args": shlex.join(options.args), "outputs": " ".join(outputs), "parts": str(parts),
                   "graphics": "true" if options.graphics else "false", "id": job_id}
-        line = ["gh", "workflow", "run", WORKFLOW, "--ref", branch]
-        for key, value in fields.items():
-            line += ["-f", f"{key}={value}"]
-        run(line)
+        run(["gh", "workflow", "run", WORKFLOW, "--ref", branch, "--json"], stdin=json.dumps(fields))       # nothing typed goes on a command line
         number, url = find_run(run, branch, job_id, sleep, clock)
         print(f"run {number} on {branch} at {head[:8]}: {url}", flush=True)
         conclusion = wait(run, number, sleep)

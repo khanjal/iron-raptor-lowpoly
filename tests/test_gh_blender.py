@@ -22,9 +22,10 @@ class Fake:
     def __init__(self, head="a" * 40, remote="a" * 40, dirty="", conclusion="success", listed_after=0, no_artifact=False):
         self.head, self.remote, self.dirty, self.conclusion = head, remote, dirty, conclusion
         self.listed_after, self.no_artifact = listed_after, no_artifact
-        self.lines = []
+        self.lines, self.inputs = [], None
 
-    def __call__(self, args, check=True):
+    def __call__(self, args, check=True, stdin=None):
+        self.inputs = json.loads(stdin) if stdin else self.inputs
         self.lines.append(args)
         out, code = "", 0
         if args[:2] == ["git", "rev-parse"]:
@@ -60,9 +61,8 @@ class Tool(unittest.TestCase):
         code, out, _ = self.go(fake, ["tools/clip_check.py", "--outputs", "out/x", "--", "a b.glb", "--clips", "Walk"])
         self.assertEqual(code, 0)
         dispatch = fake.gh("workflow", "run")[0]
-        self.assertIn("args='a b.glb' --clips Walk", dispatch)
-        self.assertIn("outputs=out/x", dispatch)
-        self.assertIn("id=abc", dispatch)
+        self.assertIn("--json", dispatch)
+        self.assertEqual((fake.inputs["args"], fake.inputs["outputs"], fake.inputs["id"]), ("'a b.glb' --clips Walk", "out/x", "abc"))
         self.assertEqual(dispatch[dispatch.index("--ref") + 1], "my/branch")
         self.assertEqual(len(fake.gh("run", "list")), 3)
         self.assertIn("blender-job-abc-part-1", fake.gh("run", "download")[0])

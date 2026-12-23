@@ -145,7 +145,7 @@ def main(argv, env=os.environ):
             return 0
         if argv == ["run"]:
             return run(dict(env))
-    except (Refused, ValueError) as problem:
+    except ValueError as problem:                      # Refused, or a quote left open in JOB_ARGS
         print(f"refused: {problem}", file=sys.stderr)
         return 2
     print(__doc__, file=sys.stderr)
