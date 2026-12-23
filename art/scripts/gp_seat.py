@@ -45,7 +45,7 @@ REST = (ON_THIGH, 0.0, 0.0)             # (along the thigh, apart, elbow) before
 ARMS = ("upperarm", "lowerarm", "hand")
 PROPERTY = "sit_fit"
 FINGERS = ("thumb", "index", "middle", "ring", "pinky")
-BELLY = 0.002                           # how far a forearm may sink into the belly
+BELLY = 0.0015                          # how far a forearm may sink into the belly
 LEG_DEEP = 0.008                        # how far a hand may sink into a thigh or the seat before it is lifted
 CLEAR_OUT, CLEAR_AHEAD = 0.12, 0.12     # how far the hand moves apart and toward the knee at clear = 1 (armature units)
 ARC = 0.12                              # how high the hand swings on its way to the thigh
@@ -341,9 +341,9 @@ def _reach_floor(rig, gp, body, found):
         gp.reset(rig)
         gp.seated(rig, 0.0)
         high = float(body.points()[feet, 2].min())
-        if not found["dangle"] or high > HANGS or abs(high - 0.001) < 0.001:
+        if not found["dangle"] or high > HANGS or abs(high) < 0.0005:
             break
-        found["toe"] = max(0.0, min(40.0, found["toe"] + math.degrees(math.atan((high - 0.001) / (0.19 * rig.scale.x)))))
+        found["toe"] = max(0.0, min(40.0, found["toe"] + math.degrees(math.atan(high / (0.19 * rig.scale.x)))))
     found["hang"] = found["dangle"] and high > HANGS          # dangle: the move goes over the seat; hang: the feet stay off the floor
     if found["hang"]:
         found["toe"] = 8.0
