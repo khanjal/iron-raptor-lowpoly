@@ -34,7 +34,7 @@ The suit (`porcelain`), side panels (`truck_blue`), trim (`siding_blue`), soles 
 
 ## Size, pivot, rig
 
-2.108 m, facing -Y, origin on the floor, the 65-bone people skeleton plus `Eye_L`, `Eye_R`, `HandSlot_L`, `HandSlot_R`, five-fingered hands, the same 15 clips. No moving parts or markers. 2,000-2,500 triangles. Being trousered now, it takes the ordinary crouch and run, not the robe's short stride.
+2.108 m, facing -Y, origin on the floor, the 65-bone people skeleton plus `Eye_L`, `Eye_R`, `HandSlot_L`, `HandSlot_R`, five-fingered hands, the same 15 clips. No moving parts or markers. About 2,550 triangles (the variants stay within 2,000-2,700). Being trousered now, it takes the ordinary crouch and run, not the robe's short stride.
 
 ## Parts
 

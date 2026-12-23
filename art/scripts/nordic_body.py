@@ -274,11 +274,13 @@ def cap(f, head):
     f.hidden.update(i for i in range(head["first"], head["skull"]) if all(covered(f.s.verts[v]) for v in f.s.faces[i]))
 
 
+# hair that hangs past the head passes from it to the chest over a hand and a half of its length, through the neck, so that it bends and never tears
+HAIR_STOPS = [(1.42, "spine_03"), (1.56, "neck_01"), (1.70, HEAD)]
+
+
 def hair_weights(p, _i=0):
-    """Above the collar hair goes with the head; on the back and chest it moves as what is under it does, so it neither sweeps through nor stands off."""
-    if p.z > 1.50:
-        return blend(p.z, [(1.50, "spine_03"), (1.66, HEAD)])
-    return blend(p.z, TORSO_STOPS)
+    """Gradually from the head, above, to the chest; below the collar bones it moves as what is under it does, so it neither sweeps through nor stands off."""
+    return blend(p.z, HAIR_STOPS if p.z > HAIR_STOPS[0][0] else TORSO_STOPS)
 
 
 def mane(f, rows):
@@ -286,13 +288,19 @@ def mane(f, rows):
     rings = []
     for z, w, y, t in rows:
         angles = (math.radians(45 * k + 22.5) for k in range(8))
-        rings.append([Vector((w * math.cos(a), y + t * math.sin(a) - (.030 if z < 1.72 else .010) * math.cos(a) ** 2, z)) for a in angles])
+        rings.append([Vector((w * math.cos(a), y + t * math.sin(a) - (.022 if z < 1.72 else .010) * math.cos(a) ** 2, z)) for a in angles])
     f.s.loft(rings, HAIR, hair_weights)
 
 
 def lock(f, sgn, path):
-    """The curtain beside the face: (x, y, z, half width along y, half thickness) from the temple down onto the shoulder."""
-    rings = [ellipse((sgn * x, y, z), t, w, 5, X, Y) for x, y, z, w, t in path]
+    """The curtain beside the face: (x, y, z, half width, half thickness) from the temple down onto the chest, one strip whose rings stand square to it,
+    so that no stretch of it is ever seen edge on. The path goes down all the way."""
+    points = [Vector((sgn * x, y, z)) for x, y, z, _w, _t in path]
+    rings = []
+    for i, (point, (_x, _y, _z, w, t)) in enumerate(zip(points, path)):
+        along = (points[min(i + 1, len(points) - 1)] - points[max(i - 1, 0)]).normalized()
+        across = along.cross(Vector(X)).normalized()
+        rings.append(ellipse(point, t, w, 5, along.cross(across).normalized() * -1, across))
     f.s.loft(rings, HAIR, hair_weights)
 
 
@@ -300,13 +308,15 @@ def long_hair(f, head):
     """Very long and straight from a centre parting, behind the shoulders to the middle of the back."""
     c = head["chin"]
     cap(f, head)
-    mane(f, [(c + .165, .090, .066, .048), (c + .070, .110, .070, .050), (c - .030, .122, .084, .034), (1.46, .146, .132, .022),
-             (1.34, .140, .148, .020), (1.23, .122, .124, .016), (1.15, .088, .108, .008)])
+    mane(f, [(c + .165, .090, .066, .048), (c + .070, .110, .072, .050), (c - .030, .122, .096, .034), (1.46, .146, .150, .022),
+             (1.34, .140, .160, .020), (1.23, .122, .130, .016), (1.15, .088, .110, .008)])
     for sgn in (1, -1):
-        lock(f, sgn, [(.078, -.020, c + .180, .020, .009), (.092, .024, c + .110, .026, .013), (.093, .032, c + .020, .030, .014),
-                      (.096, .018, c - .060, .032, .015), (.108, -.026, 1.522, .026, .016), (.108, -.080, 1.474, .014, .022), (.102, -.122, 1.385, .006, .009)])
+        lock(f, sgn, [(.078, -.020, c + .180, .020, .009), (.093, .022, c + .110, .026, .013), (.098, .030, c + .050, .030, .014),
+                      (.103, .022, c + .010, .030, .015), (.108, .004, c - .025, .028, .015), (.116, -.028, 1.538, .024, .014), (.120, -.064, 1.510, .019, .013),
+                      (.114, -.093, 1.470, .015, .012), (.108, -.112, 1.426, .011, .010), (.102, -.124, 1.385, .005, .007)])
 
 
+# ------------------------------------------------------------------------------------------------ the whole figure
 def draw():
     """The figure, built into its Skin."""
     f = Nordic()

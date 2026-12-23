@@ -1,0 +1,148 @@
+"""Hair hangs as one: pieces of a person's hair that touch at rest still touch in every clip and with the head turned or tilted, and hair that hangs
+past the neck goes into neither neck, shoulders nor chest."""
+
+import math
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import glbrig  # noqa: E402
+from peoplerig import PEOPLE, PALETTE, ROOT, Skinned, surfaces  # noqa: E402
+
+HEADS = ((70, 0), (-70, 0), (0, 35), (0, -40))     # degrees to the side and up
+KEYS = 8                                           # keys looked at in each clip
+TOUCH = .004                                       # m between two pieces that count as touching
+PARTED = .008                                      # m: touching pieces this far apart in a pose have come apart
+DEEP = .005                                        # m a piece of long hair may go into the body
+CELL = .03                                         # m: the squares the body's faces are filed in
+LONG_HAIR = ("GP_Nordic_01",)
+BODY = ("spine", "clavicle", "upperarm", "pelvis", "neck")
+
+
+def hair_of(asset):
+    """The person's hair as connected pieces, each a list of faces, and the model."""
+    swatch = next(PALETTE[p["swatch"]] for p in asset["paintable"] if p["part"] == "Hair")
+    model = Skinned(ROOT / "site" / asset["glb"])
+    faces = [f for f, s in zip(model.faces, model.swatches) if s == swatch]
+    places = [tuple(round(c, 4) for c in p) for p in model.points]
+    only = type("Hair", (), {"faces": faces, "points": model.points})
+    pieces = []
+    for members in surfaces(only, places.__getitem__):
+        mine = [f for f in faces if f[0] in members]
+        if mine:
+            pieces.append(mine)
+    return model, pieces
+
+
+def poses(model):
+    """(name, the points) at rest, with the head held each way and through every clip."""
+    yield "rest", model.points
+    for yaw, pitch in HEADS:
+        yield f"head {yaw}, {pitch}", model.turned(yaw, pitch)
+    for clip in model.model.clips:
+        keys = model.model.keys(clip)
+        for key in range(0, keys, max(1, keys // KEYS)):
+            yield f"{clip} key {key}", model.skinned(model.pose(clip, key))
+
+
+def distance(p, tri):
+    """How far the point is from the triangle."""
+    a, b, c = tri
+    ab, ac, ap = glbrig.sub(b, a), glbrig.sub(c, a), glbrig.sub(p, a)
+    normal = glbrig.cross(ab, ac)
+    size = glbrig.dot(normal, normal)
+    if size > 0:
+        u = glbrig.dot(glbrig.cross(ap, ac), normal) / size
+        v = glbrig.dot(glbrig.cross(ab, ap), normal) / size
+        if u >= 0 and v >= 0 and u + v <= 1:
+            return abs(glbrig.dot(ap, normal)) / math.sqrt(size)
+    return min(to_line(p, a, b), to_line(p, b, c), to_line(p, c, a))
+
+
+def to_line(p, a, b):
+    way = glbrig.sub(b, a)
+    t = max(0.0, min(1.0, glbrig.dot(glbrig.sub(p, a), way) / (glbrig.dot(way, way) or 1.0)))
+    return math.dist(p, tuple(x + w * t for x, w in zip(a, way)))
+
+
+def spots(points, piece):
+    """The corners, middles of edges and middle of every face of a piece."""
+    out = []
+    for f in piece:
+        a, b, c = (points[i] for i in f)
+        out += [a, b, c]
+        out += [tuple((x + y) / 2 for x, y in zip(u, v)) for u, v in ((a, b), (b, c), (c, a))]
+        out.append(tuple(sum(v) / 3 for v in zip(a, b, c)))
+    return out
+
+
+def boxed(piece, points, margin):
+    lows = [min(points[i][k] for f in piece for i in f) - margin for k in range(3)]
+    highs = [max(points[i][k] for f in piece for i in f) + margin for k in range(3)]
+    return lambda p: all(low <= x <= high for low, x, high in zip(lows, p, highs))
+
+
+def near(points, one, other, limit):
+    """Whether any spot of either piece is within `limit` of the other."""
+    for a, b in ((one, other), (other, one)):
+        within = boxed(b, points, limit)
+        tris = [[points[i] for i in f] for f in b]
+        if any(within(p) and any(distance(p, t) <= limit for t in tris) for p in spots(points, a)):
+            return True
+    return False
+
+
+def joined(points, pieces, limit=TOUCH):
+    return [(i, j) for i in range(len(pieces)) for j in range(i + 1, len(pieces)) if near(points, pieces[i], pieces[j], limit)]
+
+
+class Solid:
+    """The body's faces, filed by where they stand as seen from the front, so that a point is asked only about the few in front of and behind it."""
+
+    def __init__(self, points, faces):
+        self.tris = [[points[i] for i in f] for f in faces]
+        self.filed = {}
+        for tri in self.tris:
+            columns, rows = ({math.floor(p[k] / CELL) for p in tri} for k in (0, 1))
+            for column in range(min(columns), max(columns) + 1):
+                for row in range(min(rows), max(rows) + 1):
+                    self.filed.setdefault((column, row), []).append(tri)
+
+    def holds(self, p):
+        """Whether the point is inside: an odd number of faces in front of it and behind it. (The neck is open at the top, so not looked at from above.)"""
+        aim = (p[0] + 1.3e-6, p[1] + 1.7e-6, p[2])          # off the edges the faces share
+        near_by = self.filed.get((math.floor(aim[0] / CELL), math.floor(aim[1] / CELL)), ())
+        return all(sum((glbrig.hit(aim, (0.0, 0.0, way), tri) or 0) > 0 for tri in near_by) % 2 for way in (1.0, -1.0))
+
+    def depth(self, spots_):
+        """How deep the deepest of the points is inside, in metres."""
+        return max((min(distance(p, tri) for tri in self.tris) for p in spots_ if self.holds(p)), default=0.0)
+
+
+def body_of(model, pieces):
+    hair = {f for piece in pieces for f in piece}
+    return [f for f in model.faces if f not in hair and all(model.lead[i].startswith(BODY) for i in f)]
+
+
+class PeopleHair(unittest.TestCase):
+    def test_pieces_that_touch_still_touch(self):
+        for asset in (a for a in PEOPLE if a["id"] in LONG_HAIR):
+            model, pieces = hair_of(asset)
+            together = joined(model.points, pieces)
+            for name, points in poses(model):
+                apart = [(i, j) for i, j in together if not near(points, pieces[i], pieces[j], PARTED)]
+                self.assertEqual(apart, [], f"{asset['id']} {name}")
+
+    def test_long_hair_stays_out_of_the_body(self):
+        for asset in (a for a in PEOPLE if a["id"] in LONG_HAIR):
+            model, pieces = hair_of(asset)
+            body = body_of(model, pieces)
+            for name, points in poses(model):
+                solid = Solid(points, body)
+                for n, piece in enumerate(pieces):
+                    self.assertLessEqual(solid.depth(spots(points, piece)), DEEP, f"{asset['id']} piece {n}, {name}")
+
+
+if __name__ == "__main__":
+    unittest.main()
