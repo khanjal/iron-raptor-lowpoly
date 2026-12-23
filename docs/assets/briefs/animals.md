@@ -128,6 +128,21 @@ The deer and the bear (`species_wild._adult`, `_fawn`, `_bear`) and the three sm
 | Opossum | low, grizzled | long pointed white face | small round black ears; long bare tail | pink four-fingered hands |
 | Skunk | arched back, two white stripes | small, white blaze on the face and nape | a plume curled over the back | pale digging claws |
 
+## Clips for the deer and the bear (2026-12-22)
+
+For the campground at night. The models are unchanged; only clips are added (`art/scripts/clips_wild.py`, gallops on `clip_gallop.py`). Every one-shot starts and ends on Idle's first pose.
+
+| Animal | Clip | Kind | What | Ground speed |
+| --- | --- | --- | --- | --- |
+| Deer (three) | Graze | loop, 5 s | front feet set well apart fore and aft, neck reaching out (up to 1.24 times as long), muzzle about 2 cm above the ground, short tearing pulls, chewing, an ear turn and a tail flick | 0 |
+| Deer (three) | Alert | loop, 4 s | neck up, head level, ears forward, body still; one ear swivels back, the head turns a little, tail half raised | 0 |
+| Deer (three) | Bolt | loop | bounding gallop, tail straight up as a white flag | doe 9.15, buck 9.51, fawn 7.0 m/s |
+| Black bear | Run | loop | heavy rolling gallop, back flexing, head low | 6.4 m/s |
+| Black bear | Eat | loop, 4 s | head down (muzzle about 4.5 cm above the ground), one forepaw forward, chewing, side tugs, lifts the muzzle once to swallow | 0 |
+| Black bear | RearUp | one-shot, 4.5 s | rises on planted hind feet, front paws hanging, sniffs left and right, drops | 0 |
+
+Not done: jaws do not move; no lying down.
+
 ## Golden hamster (`GN_Hamster_01`, the school's science room)
 
 A Syrian hamster, 13 cm nose to tail tip, 7 cm high, 7 cm wide (`species_small.py`: drawn four times that size, shrunk once its clips are keyed). Idle and Walk (about 6 cm/s).
