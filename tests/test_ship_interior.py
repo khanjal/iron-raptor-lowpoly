@@ -3,6 +3,7 @@ import json
 import math
 import sys
 import unittest
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -106,7 +107,55 @@ def turned(point, pivot, axis, degrees):
 AXES = {"x": (1, 0, 0), "y": (0, 1, 0), "z": (0, 0, 1)}
 
 
+def pieces(tris):
+    """The triangles in groups that hang together by their corners."""
+    parent = {}
+
+    def find(p):
+        while parent.setdefault(p, p) != p:
+            parent[p] = parent[parent[p]]
+            p = parent[p]
+        return p
+    for a, b, c in tris:
+        parent[find(b)] = find(a)
+        parent[find(c)] = find(a)
+    groups = {}
+    for tri in tris:
+        groups.setdefault(find(tri[0]), []).append(tri)
+    return list(groups.values())
+
+
+def turned_in(tris):
+    """How many pieces have a face that looks the other way than its neighbor (both run along their edge in the same direction), or look inward
+    as a whole: the volume between the piece and the middle of its rim (of a closed one: its volume) is negative. Either shows as a hole."""
+    solid = [tuple(tuple(round(v, 5) for v in p) for p in tri) for tri in tris]
+    wrong = 0
+    for piece in pieces([tri for tri in solid if len(set(tri)) == 3]):
+        edges = Counter((tri[i - 1], tri[i]) for tri in piece for i in range(3))
+        rim = [p for edge, n in edges.items() if n != edges[edge[::-1]] for p in edge] or [(0.0, 0.0, 0.0)]
+        middle = [sum(p[i] for p in rim) / len(rim) for i in range(3)]
+        volume = 0.0
+        for tri in piece:
+            a, b, c = ([p[i] - middle[i] for i in range(3)] for p in tri)
+            volume += a[0] * (b[1] * c[2] - b[2] * c[1]) - a[1] * (b[0] * c[2] - b[2] * c[0]) + a[2] * (b[0] * c[1] - b[1] * c[0])
+        wrong += volume < -1e-9 or any(n - edges[edge[::-1]] > 1 for edge, n in list(edges.items()))
+    return wrong
+
+
 class Trophies(unittest.TestCase):
+    def test_no_face_of_a_trophy_looks_inward(self):
+        names = [name for name, _ in paints.palette_entries()]
+        for model in TROPHIES + STANDS:
+            opaque = [tri for swatch, tri in triangles(MODELS / f"{model}.glb") if not names[swatch].startswith("clear_")]
+            self.assertEqual(turned_in(opaque), 0, model)
+
+    def test_a_face_turned_inward_is_caught(self):
+        a, b, c, d = (0.0, 0.0, 0.0), (0.1, 0.0, 0.0), (0.0, 0.1, 0.0), (0.0, 0.0, 0.1)
+        pyramid = [(a, c, b), (a, b, d), (b, c, d), (c, a, d)]
+        self.assertEqual(turned_in(pyramid), 0)
+        self.assertEqual(turned_in(pyramid[1:] + [(a, b, c)]), 1)                     # one face turned
+        self.assertEqual(turned_in([tri[::-1] for tri in pyramid]), 1)                # inside out
+
     def test_every_trophy_fits_a_niche_on_its_round_foot(self):
         self.assertTrue(NICHE)
         for model in NICHE:

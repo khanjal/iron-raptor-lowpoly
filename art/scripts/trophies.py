@@ -47,7 +47,7 @@ YELLOW = "banana_yellow"
 X, Y, Z = Vector((1, 0, 0)), Vector((0, 1, 0)), Vector((0, 0, 1))
 
 
-def V(x, y, z):
+def vec(x, y, z):
     return Vector((x, y, z))
 
 
@@ -156,8 +156,10 @@ def mark(p, color, tree, c, out, u, half_u, half_v, n=10, lift=0.0012, pinch=1.0
         j = (k + 1) % n
         _facing(bm, (mid, rows[0][k], rows[0][j]), out)
         for a, b in zip(rows, rows[1:]):
-            _facing(bm, (a[k], b[k], b[j]), out)
-            _facing(bm, (a[k], b[j], a[j]), out)
+            # the rim's wall stands along `out`, so it is turned away from the middle instead
+            away = (a[k] + a[j]) / 2 - mid if crisp and b is rows[-1] else out
+            _facing(bm, (a[k], b[k], b[j]), away)
+            _facing(bm, (a[k], b[j], a[j]), away)
 
 
 def flat(p, color, points, y0, y1):
@@ -197,15 +199,15 @@ def _wing(p, tree, s):
         if _in_poly(x, z, WING) and not any(_in_poly(x, z, f) for f in FEATHERS):
             points.append((x, z))
     verts, _, faces = delaunay_2d_cdt([Vector(q) for q in points], edges, [list(range(len(WING)))], 1, 1e-6)[:3]
-    out = V(0, s, 0)
+    out = vec(0, s, 0)
     for tri in faces:
         x, z = (sum(verts[i][k] for i in tri) / 3 for k in (0, 1))
         color = "fabric_red" if any(_in_poly(x, z, f) for f in FEATHERS) else "fabric_pink"
-        _facing(p._bm(color), [_laid(tree, V(verts[i].x, 0, verts[i].y), out, 0.0026) for i in tri], out)
+        _facing(p._bm(color), [_laid(tree, vec(verts[i].x, 0, verts[i].y), out, 0.0026) for i in tri], out)
     for a, b in zip(WING, WING[1:] + WING[:1]):
-        top = [_laid(tree, V(x, 0, z), out, 0.0026) for x, z in (a, b)]
-        low = [_laid(tree, V(x, 0, z), out, -0.0006) for x, z in (b, a)]
-        rim = V((a[0] + b[0]) / 2 - 0.012, 0, (a[1] + b[1]) / 2 - 0.205)
+        top = [_laid(tree, vec(x, 0, z), out, 0.0026) for x, z in (a, b)]
+        low = [_laid(tree, vec(x, 0, z), out, -0.0006) for x, z in (b, a)]
+        rim = vec((a[0] + b[0]) / 2 - 0.012, 0, (a[1] + b[1]) / 2 - 0.205)
         _facing(p._bm("fabric_pink"), top + low, rim.normalized() + out * 0.3)
 
 
@@ -251,8 +253,8 @@ def marshmallow():
         ellipsoid(p, R, (0.060 * cos(a), 0.060 * sin(a), 0.037), 0.018, 0.018, 0.012, n=6, rings=1)
     for k in range(4):        # four logs leaning in, crossing above the fire and running on past each other
         a = radians(k * 90 + 45)
-        lo = V(0.082 * cos(a), 0.082 * sin(a), 0.043)
-        hi = V(-0.034 * cos(a) - 0.007 * sin(a), -0.034 * sin(a) + 0.007 * cos(a), 0.128)
+        lo = vec(0.082 * cos(a), 0.082 * sin(a), 0.043)
+        hi = vec(-0.034 * cos(a) - 0.007 * sin(a), -0.034 * sin(a) + 0.007 * cos(a), 0.128)
         axis = (hi - lo).normalized()
         tube(p, lambda c, n, axis=axis: STICK if abs(n.dot(axis)) > 0.9 else "log", [(*lo, 0.0130), (*hi, 0.0110)], n=8)
     _flame(p, "glow_amber", (0.000, 0.004, 0.036), (-0.008, 0.000, 0.208), 0.036, (0.018, 0, 0))
@@ -260,11 +262,11 @@ def marshmallow():
     _flame(p, EMBER, (0.024, 0.008, 0.038), (0.060, 0.010, 0.150), 0.028, (0.014, 0, 0))
     _flame(p, "straw", (0.000, -0.018, 0.036), (0.012, -0.026, 0.120), 0.022, (-0.012, -0.004, 0))
     # the stick: from the edge of the foot, leaning over the fire
-    end = V(-0.022, -0.030, 0.272)
+    end = vec(-0.022, -0.030, 0.272)
     tube(p, "wood_dark", [(0.064, -0.020, 0.028, 0.0070), (0.070, -0.034, 0.120, 0.0062), (0.038, -0.033, 0.210, 0.0055),
                           (*end, 0.0048)], n=6)
     tube(p, "wood_dark", [(0.069, -0.033, 0.114, 0.0050), (0.098, -0.030, 0.158, 0.0014)], n=6)
-    axis = (V(-0.022, -0.030, 0.272) - V(0.038, -0.033, 0.210)).normalized()
+    axis = (vec(-0.022, -0.030, 0.272) - vec(0.038, -0.033, 0.210)).normalized()
     mid = end + axis * 0.020
     u = axis.orthogonal().normalized()
     prof = ((-0.041, 0.020), (-0.036, 0.032), (-0.024, 0.036), (0.000, 0.0375), (0.024, 0.036), (0.036, 0.032), (0.041, 0.020))
@@ -286,11 +288,11 @@ def _cheese(p):
     half, cut, z, t = 0.092, 0.052, 0.1035, 0.00175
     spin = turn(38)
     flat_part = [(half, -cut), (half, cut), (cut, half), (-cut, half), (-half, cut), (-half, -cut), (-cut, -half), (cut, -half)]
-    put(p, solid([[spin @ V(x, y, z + dz) for x, y in flat_part] for dz in (-t, t)]), "paint_yellow")
+    put(p, solid([[spin @ vec(x, y, z + dz) for x, y in flat_part] for dz in (-t, t)]), "paint_yellow")
     for k in range(4):
         hinge = spin @ turn(90 * k)
         flap = ((half, cut, z), (cut, half, z), (0.087, 0.087, 0.078))
-        put(p, solid([[hinge @ V(x, y, h + dz) for x, y, h in flap] for dz in (-t, t)]), "paint_yellow")
+        put(p, solid([[hinge @ vec(x, y, h + dz) for x, y, h in flap] for dz in (-t, t)]), "paint_yellow")
 
 
 def burger():
@@ -312,8 +314,8 @@ def burger():
     dome = zloft(p, CRUST, [(0.119, 0.074, 0.074), (0.123, 0.095, 0.095), (0.137, 0.099, 0.099), (0.158, 0.090, 0.090),
                               (0.176, 0.071, 0.071), (0.188, 0.046, 0.046), (0.195, 0.016, 0.016)], n=14)
     for az, el in ((-90, 62), (-55, 40), (-125, 42), (-20, 55), (-160, 55), (-50, 72), (-130, 72)):
-        d = V(cos(radians(el)) * cos(radians(az)), cos(radians(el)) * sin(radians(az)), sin(radians(el)))
-        hit, _, _, _ = dome.ray_cast(V(0, 0, 0.130) + d * 0.3, -d)
+        d = vec(cos(radians(el)) * cos(radians(az)), cos(radians(el)) * sin(radians(az)), sin(radians(el)))
+        hit, _, _, _ = dome.ray_cast(vec(0, 0, 0.130) + d * 0.3, -d)
         mark(p, "cream", dome, hit, d, (cos(radians(az * 3)), sin(radians(az * 3)), 0.3), 0.0076, 0.0048, n=5, lift=0.0016)
     # the pick and the alien flag
     tube(p, STICK, [(0, 0, 0.185, 0.0028), (0, 0, 0.318, 0.0028)], n=4)
@@ -336,10 +338,8 @@ LAND = (
     ((-166, 66), (-130, 71), (-95, 69), (-80, 72), (-57, 51), (-75, 36), (-80, 25), (-85, 30), (-97, 27), (-95, 18), (-83, 14),
      (-83, 11), (-105, 20), (-124, 40), (-135, 58)),
     ((-45, 60), (-21, 70), (-25, 76), (-58, 76), (-52, 68)),
-    ((113, -20), (132, -10), (142, -9), (160, -24), (154, -40), (134, -36), (115, -36)),                      # Australia
-    ((166, -30), (176, -38), (172, -50), (162, -44)),                                                          # New Zealand
-    ((-176, 6), (-170, 18), (-158, 25), (-152, 14), (-143, 10), (-150, -4), (-165, -5)),                      # islands mid-ocean
-    ((-162, -22), (-150, -14), (-140, -19), (-127, -28), (-138, -37), (-149, -33)),
+    ((114, -22), (122, -17), (131, -11), (142, -11), (153, -27), (149, -38), (135, -34), (116, -35)),          # Australia
+    ((167, -46), (173, -35), (178, -38), (171, -47)),                                                          # New Zealand
 )
 
 
@@ -401,7 +401,7 @@ def _ball_map(p, c, radius, tilt):
 
     def world(v):
         lo, la = radians(v.x - 12), radians(v.y)
-        return c + lean @ (V(cos(la) * sin(lo), -cos(la) * cos(lo), sin(la)) * radius)
+        return c + lean @ (vec(cos(la) * sin(lo), -cos(la) * cos(lo), sin(la)) * radius)
     loops = _coast_loops()
     cap = [(lon, ICE) for lon in range(-180, 181, 45)] + [(180, 90), (-180, 90)]      # its edge is kept as it is
     for tri in _cdt(_ball_grid(loops), loops + [cap]):
@@ -415,31 +415,31 @@ def _ball_map(p, c, radius, tilt):
 def globe():
     p = props_lib.Prop("SF_TrophyGlobe_01")
     foot(p)
-    c, r, tilt = V(0, 0, 0.205), 0.087, 23
+    c, r, tilt = vec(0, 0, 0.205), 0.087, 23
     _ball_map(p, c, r, tilt)
-    u = V(sin(radians(tilt)), 0, cos(radians(tilt)))
-    v = V(cos(radians(tilt)), 0, -sin(radians(tilt)))
+    u = vec(sin(radians(tilt)), 0, cos(radians(tilt)))
+    v = vec(cos(radians(tilt)), 0, -sin(radians(tilt)))
     arm = [(*(c + (u * cos(radians(t)) + v * sin(radians(t))) * 0.101), 0.0065, 0.0050) for t in range(0, 181, 15)]
     tube(p, R, arm, n=6)
     for s in (1, -1):
         tube(p, R, [(*(c + u * s * 0.083), 0.0055), (*(c + u * s * 0.103), 0.0055)], n=8)
         ellipsoid(p, R, c + u * s * 0.103, 0.0095, 0.0095, 0.0095, n=8, rings=3)
     zloft(p, R, [(0.028, 0.040, 0.040), (0.040, 0.036, 0.036), (0.052, 0.012, 0.012), (0.085, 0.009, 0.009), (0.107, 0.012, 0.012)], n=10)
-    d = V(-0.42, -0.34, 0.84).normalized()
+    d = vec(-0.42, -0.34, 0.84).normalized()
     a, b = c + d * 0.080, c + d * 0.150
     tube(p, DARK, [(*a, 0.0024), (*b, 0.0024)], n=5)
     ellipsoid(p, DARK, b, 0.0045, 0.0045, 0.0045, n=6, rings=2)
     back = (b - a).normalized()
     foot_of = b - back * 0.040
-    cloth = [b - back * 0.004, b - back * 0.010 + V(-0.050, 0, -0.004), foot_of]
-    body(p, "alien_green", [[q + V(0, s, 0) for q in cloth] for s in (-0.0015, 0.0015)])
+    cloth = [b - back * 0.004, b - back * 0.010 + vec(-0.050, 0, -0.004), foot_of]
+    body(p, "alien_green", [[q + vec(0, s, 0) for q in cloth] for s in (-0.0015, 0.0015)])
     return p
 
 
 # ===== 5 Alarm clock =============================================================================================
 
 def _circle(c, y, r, n=16):
-    return ring(c + V(0, y, 0), X, Z, r, r, n, pi / 2)
+    return ring(c + vec(0, y, 0), X, Z, r, r, n, pi / 2)
 
 
 def _hoop_solid(p, color, rows):
@@ -463,17 +463,17 @@ def _dial(p, c, y):
         hot += [True, False]
 
     def at(a, r):
-        return c + V(sin(radians(a)) * r, y, cos(radians(a)) * r)
+        return c + vec(sin(radians(a)) * r, y, cos(radians(a)) * r)
     for i, a in enumerate(angs):
         b = angs[(i + 1) % len(angs)]
         for r0, r1, color in ((0.0, 0.052, ENAMEL), (0.052, 0.069, BLACK if hot[i] else ENAMEL), (0.069, 0.078, ENAMEL)):
-            pts = [at(a, r1), at(b, r1)] + ([at(b, r0), at(a, r0)] if r0 else [c + V(0, y, 0)])
+            pts = [at(a, r1), at(b, r1)] + ([at(b, r0), at(a, r0)] if r0 else [c + vec(0, y, 0)])
             p.poly(color, pts, facing=(0, -1, 0))
 
 
 def _hand(p, c, a, length, w, y0):
-    d = V(sin(radians(a)), 0, cos(radians(a)))
-    s = V(d.z, 0, -d.x)
+    d = vec(sin(radians(a)), 0, cos(radians(a)))
+    s = vec(d.z, 0, -d.x)
     pts = [c - d * 0.010 + s * w, c + d * length * 0.8 + s * w * 0.8, c + d * length, c + d * length * 0.8 - s * w * 0.8,
            c - d * 0.010 - s * w]
     flat(p, BLACK, [(q.x, q.z) for q in pts], y0, -0.0322)
@@ -481,7 +481,7 @@ def _hand(p, c, a, length, w, y0):
 
 def _bells(p, c):
     for s in (-1, 1):
-        d = V(s * sin(radians(37)), 0, cos(radians(37)))
+        d = vec(s * sin(radians(37)), 0, cos(radians(37)))
         base = c + d * 0.104
         m = Matrix.Translation(base) @ Matrix.Rotation(radians(s * 37), 4, "Y")
         zloft(p, R, [(-0.008, 0.038, 0.038), (-0.002, 0.040, 0.040), (0.012, 0.034, 0.034), (0.024, 0.022, 0.022), (0.029, 0.006, 0.006)],
@@ -499,14 +499,14 @@ def _bells(p, c):
 def clock():
     p = props_lib.Prop("SF_TrophyClock_01")
     foot(p)
-    c = V(0, 0, 0.162)
+    c = vec(0, 0, 0.162)
     body(p, RED, [_circle(c, y, r) for y, r in ((-0.028, 0.083), (-0.018, 0.088), (0.022, 0.088), (0.036, 0.074), (0.040, 0.050))])
     # the rim: a closed ring standing proud of the face
     _hoop_solid(p, R, [_circle(c, y, r) for y, r in ((-0.027, 0.075), (-0.042, 0.078), (-0.037, 0.090), (-0.022, 0.087))])
     _dial(p, c, -0.033)
     _hand(p, c, 176, 0.043, 0.0060, -0.0370)       # just before six
     _hand(p, c, -30, 0.064, 0.0042, -0.0390)       # five to
-    ellipsoid(p, BLACK, c + V(0, -0.0375, 0), 0.007, 0.004, 0.007, n=6, rings=2)
+    ellipsoid(p, BLACK, c + vec(0, -0.0375, 0), 0.007, 0.004, 0.007, n=6, rings=2)
     _bells(p, c)
     return p
 
@@ -527,7 +527,7 @@ def _front(z):
 
 def _panel(p, color, rows, lift):
     """A piece of clothing laid on the front of the chest, from rows of (z, left x, right x)."""
-    grid = [[V(x0 + (x1 - x0) * i, _front(z) - lift, z) for i in range(2)] for z, x0, x1 in rows]
+    grid = [[vec(x0 + (x1 - x0) * i, _front(z) - lift, z) for i in range(2)] for z, x0, x1 in rows]
     p.quads(color, grid, thick=lift + 0.0015, facing=(0, -1, 0))
 
 
@@ -558,18 +558,18 @@ def _face(p):
         row = []
         for a, lo, hi in heights:
             z = lo + (hi - lo) * k
-            d = V(sin(radians(a)), -cos(radians(a)), 0)
-            hit = head.ray_cast(V(0, 0, z) + d * 0.2, -d)[0]
+            d = vec(sin(radians(a)), -cos(radians(a)), 0)
+            hit = head.ray_cast(vec(0, 0, z) + d * 0.2, -d)[0]
             row.append(hit + d * 0.0062)
         rows.append(row)
     p.quads(BLACK, rows, thick=0.0055, away_from=(0, 0, 0.21))
     for a in (-42, -30):      # one glint
-        d = V(sin(radians(a)), -cos(radians(a)), 0)
-        hit = head.ray_cast(V(0, 0, 0.21) + d * 0.2, -d)[0]
+        d = vec(sin(radians(a)), -cos(radians(a)), 0)
+        hit = head.ray_cast(vec(0, 0, 0.21) + d * 0.2, -d)[0]
         q = hit + d * 0.0064
-        side = V(cos(radians(a)), sin(radians(a)), 0)
-        p.poly("glass", [q + side * 0.001 + V(0, 0, -0.009), q + side * 0.006 + V(0, 0, -0.009), q + side * 0.010 + V(0, 0, 0.011),
-                         q + side * 0.005 + V(0, 0, 0.011)], facing=d)
+        side = vec(cos(radians(a)), sin(radians(a)), 0)
+        p.poly("glass", [q + side * 0.001 + vec(0, 0, -0.009), q + side * 0.006 + vec(0, 0, -0.009), q + side * 0.010 + vec(0, 0, 0.011),
+                         q + side * 0.005 + vec(0, 0, 0.011)], facing=d)
 
 
 def _fedora(p):
@@ -583,7 +583,7 @@ def _fedora(p):
             a = tau * k / n - pi / 2
             x, y = rad * cos(a), rad * sin(a) * 1.04
             up = (abs(cos(a)) ** 3 * 0.012 - max(0, -sin(a)) * 0.007) * (rad - 0.040) / 0.054
-            row.append(tip @ V(x, y, dz + up))
+            row.append(tip @ vec(x, y, dz + up))
         brim.append(row)
     p.quads("grey_suit", brim, thick=0.005, wrap=True, facing=(0, 0, 1))
     crown = []
@@ -614,7 +614,7 @@ def agent():
 
 def _grey_eye(p, tree, c, s, scale, n=8, lift=0.0014):
     """One slanted eye on a grey head whose face looks toward -Y; s = side."""
-    d = V(s * 0.45, -1, 0).normalized()
+    d = vec(s * 0.45, -1, 0).normalized()
     mark(p, BLACK, tree, c, d, (s * 1.0, 0.0, 0.62), 0.028 * scale, 0.0145 * scale, n=n, lift=lift, pinch=1.25, crisp=True)
 
 
@@ -633,8 +633,8 @@ def crew():
         a = radians(k * 60)
         ellipsoid(p, "glow_amber" if k % 2 else EMBER, (0.126 * cos(a), 0.126 * sin(a), 0.1665), 0.0115, 0.0115, 0.0115, n=4, rings=1)
     for a in (-30, 90, 210):        # three short splayed legs
-        d = V(cos(radians(a)), sin(radians(a)), 0)
-        knee, end = d * 0.052 + V(0, 0, 0.150), d * 0.100 + V(0, 0, 0.106)
+        d = vec(cos(radians(a)), sin(radians(a)), 0)
+        knee, end = d * 0.052 + vec(0, 0, 0.150), d * 0.100 + vec(0, 0, 0.106)
         tube(p, DARK, [(*knee, 0.0065), (*end, 0.0050)], n=4)
         zloft(p, DARK, [(0.099, 0.014, 0.014, end.x, end.y), (0.109, 0.009, 0.009, end.x, end.y)], n=4)
     base_z = 0.184
@@ -646,8 +646,8 @@ def crew():
         sec = ((-0.023, 0.004, 0.004), (-0.012, 0.014, 0.013), (0.005, 0.021, 0.019), (0.018, 0.017, 0.016), (0.025, 0.007, 0.007))
         tree = zloft(p, GREY, [(sz * k, a * k, b * k) for sz, a, b in sec], n=7, at=m)
         for s in (-1, 1):
-            d = m.to_3x3() @ V(s * 0.42, -1, 0).normalized()
-            mark(p, BLACK, tree, m @ V(s * 0.0095 * k, -0.018 * k, 0.001), d, m.to_3x3() @ V(s, 0, 0.6), 0.0100 * k, 0.0060 * k,
+            d = m.to_3x3() @ vec(s * 0.42, -1, 0).normalized()
+            mark(p, BLACK, tree, m @ vec(s * 0.0095 * k, -0.018 * k, 0.001), d, m.to_3x3() @ vec(s, 0, 0.6), 0.0100 * k, 0.0060 * k,
                  n=5, pinch=1.2, lift=0.0018)
         tube(p, GREY, [(x, y, base_z - 0.004, 0.0075), (x, y, z - 0.015, 0.0055)], n=5)
     # the bubble: a half ellipsoid, round all the way up
@@ -662,6 +662,19 @@ def crew():
 
 
 # ===== 8 Grey ====================================================================================================
+
+def _star(p, tree, c, size):
+    """A thin five-pointed badge bent over the front of the crown (a ridge runs down its middle), its edge sunk into the felt."""
+    def laid(k, up):
+        r = size if k % 2 == 0 else size * 0.43
+        return _laid(tree, c + vec(r * sin(k * pi / 5), 0, r * cos(k * pi / 5)), -Y, up)
+    bm = p._bm(R)
+    mid = _laid(tree, c, -Y, 0.0022)
+    for k in range(10):
+        a, b = laid(k, 0.0022), laid(k + 1, 0.0022)
+        _facing(bm, (mid, a, b), -Y)
+        _facing(bm, (a, b, laid(k + 1, -0.0006), laid(k, -0.0006)), (a + b) / 2 - mid)
+
 
 def grey():
     p = props_lib.Prop("SF_TrophyGrey_01")
@@ -688,7 +701,7 @@ def grey():
             x = cos(a) * (0.062 + 0.050 * f)
             y = sin(a) * (0.060 + 0.064 * f)
             up = 0.042 * abs(cos(a)) ** 2.5 * f ** 2 - 0.012 * abs(sin(a)) ** 3 * f
-            row.append(tip @ V(x * (1 - 0.06 * f * f * abs(cos(a))), y, up))
+            row.append(tip @ vec(x * (1 - 0.06 * f * f * abs(cos(a))), y, up))
         brim.append(row)
     p.quads("hat_brown", brim, thick=0.005, wrap=True, facing=(0, 0, 1))
     crown = []
@@ -700,13 +713,8 @@ def grey():
                 q.z -= crease * 1.6
             row.append(tip @ q)
         crown.append(row)
-    body(p, lambda c, nn: "dark_brown" if (tip.inverted() @ c).z < 0.018 else "hat_brown", crown)
-    star = []
-    for k in range(10):
-        a = k * pi / 5
-        r = 0.022 if k % 2 == 0 else 0.0095
-        star.append((r * sin(a), 0.301 + r * cos(a)))
-    flat(p, R, star, -0.064, -0.050)
+    felt = body(p, lambda c, nn: "dark_brown" if (tip.inverted() @ c).z < 0.018 else "hat_brown", crown)
+    _star(p, felt, vec(0, -0.07, 0.303), 0.022)
     return p
 
 
@@ -722,10 +730,10 @@ def duck():
     zloft(p, YELLOW, [(0.115, 0.038, 0.038, -0.036, 0), (0.160, 0.031, 0.031, -0.046, 0)], n=10)
     head = ellipsoid(p, YELLOW, (-0.048, 0, 0.195), 0.052, 0.050, 0.050, n=12, rings=7)
     for s in (-1, 1):
-        d = V(-0.55, s, 0.18).normalized()
-        at_ = V(-0.048, 0, 0.195) + d * 0.051
+        d = vec(-0.55, s, 0.18).normalized()
+        at_ = vec(-0.048, 0, 0.195) + d * 0.051
         mark(p, BLACK, head, at_, d, X, 0.0085, 0.0100, n=8, lift=0.0018)
-        mark(p, WHITE, head, at_ + V(-0.002, 0, 0.004), d, X, 0.0028, 0.0028, n=6, lift=0.0032)
+        mark(p, WHITE, head, at_ + vec(-0.002, 0, 0.004), d, X, 0.0028, 0.0028, n=6, lift=0.0032)
         wing = [(-0.028, s * 0.064, 0.096, 0.004), (0.004, s * 0.067, 0.092, 0.011, 0.028), (0.040, s * 0.058, 0.096, 0.008, 0.018),
                 (0.070, s * 0.040, 0.116, 0.002)]
         tube(p, "paint_yellow", spline(wing, 2), n=6, side=Y)
@@ -824,26 +832,26 @@ def _sock_shape(p):
         pts = [verts[i] for i in tri]
         color = _sock_color(sum(v.x for v in pts) / 3, sum(v.y for v in pts) / 3)
         for y in (-THICK, THICK):
-            _facing(p._bm(color), [V(v.x, y, v.y) for v in pts], V(0, y, 0))
+            _facing(p._bm(color), [vec(v.x, y, v.y) for v in pts], vec(0, y, 0))
     outline = [Vector((x, 0, z)) for x, z in SOCK]
     for i, a in enumerate(outline):
         b = outline[(i + 1) % n]
         along = (b - a).normalized()
-        out = V(-along.z, 0, along.x)       # the outline runs anticlockwise seen from the front
-        if out.dot((a + b) / 2 - V(-0.048, 0, 0.190)) < 0 and i != n - 1:
+        out = vec(-along.z, 0, along.x)       # the outline runs anticlockwise seen from the front
+        if out.dot((a + b) / 2 - vec(-0.048, 0, 0.190)) < 0 and i != n - 1:
             out = -out
         mid = (a + b) / 2 - out * 0.004
         bm = p._bm(_sock_color(mid.x, mid.z))
         lip_a, lip_b = a + _bulge(outline, i), b + _bulge(outline, (i + 1) % n)
         for y in (-THICK, THICK):
-            _facing(bm, [a + V(0, y, 0), b + V(0, y, 0), lip_b, lip_a], _bulge(outline, i) + V(0, y, 0))
+            _facing(bm, [a + vec(0, y, 0), b + vec(0, y, 0), lip_b, lip_a], _bulge(outline, i) + vec(0, y, 0))
 
 
 def _bulge(outline, i):
     """How far the rounded edge stands out from outline point i."""
     a, q, b = outline[i - 1], outline[i], outline[(i + 1) % len(outline)]
     e0, e1 = (q - a).normalized(), (b - q).normalized()
-    n0, n1 = V(e0.z, 0, -e0.x), V(e1.z, 0, -e1.x)
+    n0, n1 = vec(e0.z, 0, -e0.x), vec(e1.z, 0, -e1.x)
     n = (n0 + n1).normalized()
     return n * 0.0035 * SPIN
 
@@ -954,7 +962,7 @@ def _post(p):
     points = [(0.030, 0.075), (0.006, 0.300), (0.000, 0.520), (0.000, 0.860)]
     section = ((-0.022, -0.0125), (0.022, -0.0125), (0.022, 0.0125), (-0.022, 0.0125))
     for (xa, za), (xb, zb) in zip(points, points[1:]):
-        body(p, GALV, [[V(x + dx, y + dy, z) for dx, dy in section] for x, z in ((xa, za - 0.004), (xb, zb + 0.004))])
+        body(p, GALV, [[vec(x + dx, y + dy, z) for dx, dy in section] for x, z in ((xa, za - 0.004), (xb, zb + 0.004))])
         k = za + 0.035
         while k < min(zb, 0.49):
             x = xa + (xb - xa) * (k - za) / (zb - za)
@@ -964,7 +972,8 @@ def _post(p):
 
 def _clod(p):
     """The torn-out lump of earth with turf on top; returns a ray tree of it."""
-    rng = random.Random(5)     # NOSONAR: seeded modelling variation
+    # seeded modelling variation, not security
+    rng = random.Random(5)  # NOSONAR
     bm = bmesh.new()
     bmesh.ops.create_icosphere(bm, subdivisions=3, radius=1.0)
     for v in bm.verts:
@@ -985,15 +994,15 @@ def _growth(p, top):
     for i in range(7):
         a, r = i * 2.4, 0.035 + 0.070 * ((i * 7) % 11) / 11
         x, y = 0.022 + r * cos(a), 0.008 + r * sin(a) * 0.82
-        hit = top.ray_cast(V(x, y, 0.4), V(0, 0, -1))[0]
+        hit = top.ray_cast(vec(x, y, 0.4), vec(0, 0, -1))[0]
         if hit is not None:
-            tip = V(x + 0.018 * cos(a), y + 0.018 * sin(a), hit.z + 0.028 + 0.012 * (i % 3))
+            tip = vec(x + 0.018 * cos(a), y + 0.018 * sin(a), hit.z + 0.028 + 0.012 * (i % 3))
             tube(p, "leaf_dark" if i % 3 == 0 else "grass", [(x, y, hit.z - 0.006, 0.0075, 0.003), (*tip, 0.0007)], n=4)
-    o = V(0.022, 0.008, 0)
+    o = vec(0.022, 0.008, 0)
     for a, reach in ((200, 0.145), (235, 0.138), (305, 0.142), (345, 0.142), (90, 0.135)):
-        d = V(cos(radians(a)), sin(radians(a)), 0)
-        root = [(*(o + d * 0.085 + V(0, 0, 0.040)), 0.0085), (*(o + d * 0.118 + V(0, 0, 0.032)), 0.0060),
-                (*(o + d * reach + V(0, 0, 0.004)), 0.0022)]
+        d = vec(cos(radians(a)), sin(radians(a)), 0)
+        root = [(*(o + d * 0.085 + vec(0, 0, 0.040)), 0.0085), (*(o + d * 0.118 + vec(0, 0, 0.032)), 0.0060),
+                (*(o + d * reach + vec(0, 0, 0.004)), 0.0022)]
         tube(p, "bark", spline(root, 2), n=4, side=Z)
     for x, y in ((-0.085, -0.075), (0.130, -0.060)):
         ellipsoid(p, "rock", (x, y, 0.020), 0.022, 0.020, 0.020, n=7, rings=2)

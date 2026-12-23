@@ -102,7 +102,7 @@ Generator `art/scripts/trophies.py`. All sizes in meters, z from the case floor.
 | Sample | Main parts and heights | R parts |
 |---|---|---|
 | Flamingo | egg body 0.13 long at z 0.20, tail up at the back, S neck 0.02 thick up to z 0.34, head 0.035, down-bent beak with a black tip, wing lines cut in; two wire legs to the foot | legs |
-| Marshmallow | 5 crossed logs in a tepee 0.15 across to z 0.12, flames in three layers to z 0.20, forked stick from the foot leaning over, marshmallow 0.05 x 0.06 at z 0.27, browned on the underside | stones round the fire |
+| Marshmallow | 4 crossed logs in a tepee 0.16 across to z 0.13, four flames (amber in the middle to z 0.21, two red, one pale), forked stick from the foot leaning over, marshmallow 0.075 across x 0.08 long at z 0.29, browned on the underside | stones round the fire |
 | Burger | bottom bun, wavy lettuce, patty, cheese with hanging corners, tomato, domed bun with seeds; 0.20 across, z 0.04 to 0.20; pick with a small flag to z 0.32 | plate |
 | Globe | ball 0.17 across at z 0.20 tilted 23 degrees, land cut into the ball, half-ring arm, pole knobs, flag on a pin | arm, stem |
 | Alarm clock | round body 0.17 across, 0.07 deep, standing on two short legs, white face, 12 marks, two hands, two bells and a hammer on top, handle; to z 0.33 | bells, rim |
