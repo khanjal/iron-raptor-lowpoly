@@ -819,7 +819,7 @@ their own nodes, listed under `surfaces`. The car, the astronaut, the duck, the 
 
 ## Five more Greys (2026-12-22)
 
-GP_Grey_02 to GP_Grey_06 (brief `docs/assets/briefs/grey.md`; `art/scripts/grey_cast.py`, `grey_forms.py`, `grey_clothes.py`; names and paints in `tools/catalog_greys.py`): worker, leader, elder, scout and medic, 1.15 to 1.75 m tall and 2,318 to 2,490 triangles, each with a head, eyes, build and posture of its own, on the shared skeleton with all fifteen clips. GP_Grey_01 is unchanged. The site goes to 1,839 models.
+GP_Grey_02 to GP_Grey_06 (brief `docs/assets/briefs/grey.md`; `art/scripts/grey_cast.py`, `grey_forms.py`, `grey_clothes.py`; names and paints in `tools/catalog_greys.py`): worker, leader, elder, scout and medic, 1.15 to 1.75 m tall and 2,318 to 2,494 triangles, each with a head, eyes, build and posture of its own, on the shared skeleton with all fifteen clips. GP_Grey_01 is unchanged. The site goes to 1,839 models.
 
 - **One hand for all six:** `fresh_people.grey_hand`. A new Grey hand goes in there, and the six are rebuilt.
 - **Clothes** are drawn as separate pieces and joined to the body, because the browser reads every mesh of a person as an outfit.

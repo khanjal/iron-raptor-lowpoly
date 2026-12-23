@@ -17,7 +17,7 @@ SKIRTED = ("GP_Waitress_01", "GP_FarmerSpouse_01", "GP_Grey_04", "GP_Grey_06")  
 EYES = ("Eye_L", "Eye_R")
 IDENTITY = [[1.0, 0.0, 0.0, 0.0], [0.0, 1.0, 0.0, 0.0], [0.0, 0.0, 1.0, 0.0]]
 GREYS = tuple(f"GP_Grey_0{n}" for n in range(1, 7))
-ALIENS = (*GREYS, "GP_Reptilian_01", "GP_Shadow_01")
+ALIENS = ("GP_Reptilian_01", "GP_Shadow_01")          # not held to the limits of the others (the Greys have limits of their own)
 PALETTE = [name for name, _hex in paints.palette_entries()]
 GRID = 16
 HEAD_REST = next(b["head"][2] for b in json.loads((ROOT / "art" / "data" / "ual_skeleton.json").read_text(encoding="utf-8"))["bones"]
