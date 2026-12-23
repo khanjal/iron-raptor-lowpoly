@@ -2426,14 +2426,6 @@
   "hair_grey": "Hair",
   "wood_dark": "Shoes"
  },
- "GP_Reptilian_01": {
-  "$parts": [
-   "leaf_dark",
-   "mould"
-  ],
-  "$main": "Skin",
-  "mould": "Belly"
- },
  "CP_GasCanister_01": {
   "$main": "Label stripe",
   "metal_dark": "Valve and foot",
