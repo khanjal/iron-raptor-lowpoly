@@ -8,7 +8,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import glbrig  # noqa: E402
-from peoplerig import surfaces, ROOT, EYES, ALIENS, SKIRTED, HEAD_REST, people  # noqa: E402
+from peoplerig import surfaces, ROOT, EYES, ALIENS, GREYS, SKIRTED, HEAD_REST, people  # noqa: E402
 
 
 class PeopleJoints(unittest.TestCase):
@@ -72,21 +72,14 @@ class PeopleJoints(unittest.TestCase):
                 if len(found) <= 12 and extent < .2 and model.lead[min(found)].startswith(("thigh", "pelvis", "spine")):
                     others = [f for f in model.faces if f[0] not in found]
                     far = max(distance(model, others, p) for p in points)
-                    self.assertLess(far, .025, f"{name} a thing of {len(found)} corners")
+                    self.assertLess(far, .012 if name.split("#")[0] in GREYS else .025, f"{name} a thing of {len(found)} corners")
 
-    def test_the_grey_looks_the_same_on_both_sides(self):
-        """Its big eyes: what shows at (x, z) of the face shows at (-x, z), so no facet cuts a corner off one of them."""
-        model = self.models["GP_Grey_01#0"]
-        eye = [model.points[i] for face, colour in zip(model.faces, model.swatches) if colour == "black" for i in face]
-        low, high = min(p[1] for p in eye if p[0] > .04), max(p[1] for p in eye if p[0] > .04)
-        right = max(p[0] for p in eye)
-        odd = []
-        for i in range(12):
-            for k in range(12):
-                x, y = right * (.3 + .7 * (i + .5) / 12), low + (high - low) * (k + .5) / 12
-                if front_of_face(model, x, y) != front_of_face(model, -x, y):
-                    odd.append((round(x, 3), round(y, 3)))
-        self.assertLessEqual(len(odd), 3, odd)
+    def test_the_greys_look_the_same_on_both_sides(self):
+        """Their big eyes: what shows at (x, z) of the face shows at (-x, z), so no facet cuts a corner off one of them."""
+        for pid in GREYS:
+            with self.subTest(pid):
+                odd = one_sided(self.models[f"{pid}#0"])
+                self.assertLessEqual(len(odd), 3, odd)
 
     def test_the_hoodie_pouch_is_on_both_halves(self):
         model = self.models["GP_FarmerKid_01#1"]
@@ -97,6 +90,20 @@ class PeopleJoints(unittest.TestCase):
         doc = glbrig.read(ROOT / "site" / "models" / "GP_Grandparent_01.glb")[0]
         glass = [p for m in doc["meshes"] for p in m["primitives"] if doc["materials"][p["material"]].get("alphaMode") == "BLEND"]
         self.assertTrue(glass, "the glasses hide the eyes")
+
+
+def one_sided(model):
+    """The places of a Grey's eyes, of 144, where the two sides of its face show different things."""
+    eye = [model.points[i] for face, colour in zip(model.faces, model.swatches) if colour == "black" for i in face if model.lead[i] == "Head"]
+    low, high = min(p[1] for p in eye if p[0] > .04), max(p[1] for p in eye if p[0] > .04)
+    right = max(p[0] for p in eye)
+    odd = []
+    for i in range(12):
+        for k in range(12):
+            x, y = right * (.3 + .7 * (i + .5) / 12), low + (high - low) * (k + .5) / 12
+            if front_of_face(model, x, y) != front_of_face(model, -x, y):
+                odd.append((round(x, 3), round(y, 3)))
+    return odd
 
 
 def components(model):
