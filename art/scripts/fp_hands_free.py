@@ -37,7 +37,7 @@ class Sight:
     def __init__(self, arm, points, way, step):
         way = Vector((way.x * arm.sgn, way.y, way.z))
         self.way, self.step = way, step
-        self.across = way.cross(Z).normalized()
+        self.across = way.cross(fp.Z).normalized()
         self.up = self.across.cross(way)
         wrist = arm.head[f"hand_{arm.side}"].x
         ahead = [p for p in points.values() if (p.x - wrist) * arm.sgn > 0]
@@ -148,7 +148,7 @@ class Beside:
         sunk = max(fp.inside(self.rest, p) for p in probes)
         crossed = len(self.rest.overlap(BVHTree.FromPolygons([points[i] for i in self.ids], self.packed)))
         palm = fp.tree(arm, points, lambda part: part != "arm" and not part.startswith("thumb"))
-        lie = fp.lie_along(arm, points, self.segment, low, mid, palm)
+        lie = fp.lie_along(points, self.segment, low, mid, palm)
         bend = sum(max(0.0, a - 45) for a in angles[3:])
         whole = fp.tree(arm, points, lambda part: part != "arm")
         hole = sum(sight.shut_in(sight.misses(whole)) for sight in self.sights)
