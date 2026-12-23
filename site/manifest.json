@@ -167590,6 +167590,8535 @@
    ]
   },
   {
+   "id": "ML_Burette_01",
+   "name": "Burette on a stand",
+   "type": "sci-fi/laboratory/apparatus",
+   "tags": [
+    "black",
+    "charcoal",
+    "chemistry",
+    "dish",
+    "drop",
+    "glass",
+    "graphite",
+    "lab",
+    "laboratory",
+    "mad-science",
+    "mahogany",
+    "new",
+    "sci-fi",
+    "slate-blue",
+    "sound",
+    "tap",
+    "titration",
+    "unlit"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 964,
+   "size": [
+    0.22,
+    0.78,
+    0.18
+   ],
+   "glb": "models/ML_Burette_01.glb",
+   "thumb": "thumbs/ML_Burette_01.png",
+   "parts": {
+    "Tap": {
+     "kind": "spin",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.0,
+      0.245,
+      0.035
+     ],
+     "limit": 90,
+     "rest": 0.0,
+     "label": "Tap",
+     "short": "Tap",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/ML_Burette_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Lights",
+     "swatch": 14,
+     "hex": "#6FE8E0"
+    },
+    {
+     "part": "Stand",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Fittings",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Rod",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Graduations",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Graphite",
+     "hex": "#6FE8E0",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#5DF28A",
+     "swap": {
+      "14": "#5DF28A",
+      "3": "#1B1B1E",
+      "27": "#B06A3B",
+      "2": "#B8BBBE",
+      "7": "#C0392B"
+     }
+    },
+    {
+     "name": "Charcoal",
+     "hex": "#B98CFF",
+     "swap": {
+      "14": "#B98CFF",
+      "3": "#5C6066",
+      "27": "#C9A94A",
+      "2": "#4A525A",
+      "7": "#2F6F9F"
+     }
+    },
+    {
+     "name": "Mahogany",
+     "hex": "#E8922A",
+     "swap": {
+      "14": "#E8922A",
+      "3": "#6B3A28",
+      "27": "#A9B4BC",
+      "2": "#D4AF37",
+      "7": "#4A3322"
+     }
+    },
+    {
+     "name": "Slate blue",
+     "hex": "#8CC8E8",
+     "swap": {
+      "14": "#8CC8E8",
+      "3": "#5B5F66",
+      "27": "#9A5A3A",
+      "2": "#B06A3B",
+      "7": "#C0392B"
+     }
+    },
+    {
+     "name": "Unlit",
+     "hex": "#9FC8D8",
+     "swap": {
+      "14": "#9FC8D8",
+      "3": "#4A525A",
+      "27": "#D4AF37",
+      "2": "#A9B4BC",
+      "7": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ML_DistillingSet_01",
+   "name": "Distilling set",
+   "type": "sci-fi/laboratory/apparatus",
+   "tags": [
+    "black",
+    "black-and-rust",
+    "burner",
+    "charcoal",
+    "chemistry",
+    "coil",
+    "condenser",
+    "flask",
+    "glass",
+    "graphite",
+    "lab",
+    "laboratory",
+    "light",
+    "mad-science",
+    "new",
+    "sci-fi",
+    "slate-blue",
+    "sound",
+    "still",
+    "unlit"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1122,
+   "size": [
+    0.875,
+    0.572,
+    0.31
+   ],
+   "glb": "models/ML_DistillingSet_01.glb",
+   "thumb": "thumbs/ML_DistillingSet_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "interactions": "models/ML_DistillingSet_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Pipes and coil",
+     "swatch": 70,
+     "hex": "#B06A3B"
+    },
+    {
+     "part": "Stands",
+     "swatch": 3,
+     "hex": "#4A525A",
+     "with": [
+      2
+     ]
+    },
+    {
+     "part": "Fittings",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Boiling liquid",
+     "swatch": 132,
+     "hex": "#8CC8E8"
+    },
+    {
+     "part": "Lights",
+     "swatch": 14,
+     "hex": "#6FE8E0",
+     "with": [
+      107,
+      106
+     ]
+    }
+   ],
+   "paints": [
+    {
+     "name": "Graphite",
+     "hex": "#B06A3B",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#C9A94A",
+     "swap": {
+      "70": "#C9A94A",
+      "3": "#1B1B1E",
+      "2": "#1B1B1E",
+      "27": "#B06A3B",
+      "132": "#5DF28A",
+      "14": "#B98CFF",
+      "107": "#FFB938",
+      "106": "#FF4B3E"
+     },
+     "also": [
+      107,
+      106
+     ]
+    },
+    {
+     "name": "Charcoal",
+     "hex": "#A9B4BC",
+     "swap": {
+      "70": "#A9B4BC",
+      "3": "#5C6066",
+      "2": "#5C6066",
+      "27": "#B8BBBE",
+      "132": "#B98CFF",
+      "14": "#5DF28A",
+      "107": "#FFB938",
+      "106": "#FF4B3E"
+     },
+     "also": [
+      107,
+      106
+     ]
+    },
+    {
+     "name": "Black and rust",
+     "hex": "#9A5A3A",
+     "swap": {
+      "70": "#9A5A3A",
+      "3": "#1B1B1E",
+      "2": "#1B1B1E",
+      "27": "#A9B4BC",
+      "132": "#E8922A",
+      "14": "#FFB938",
+      "107": "#FFB938",
+      "106": "#FF4B3E"
+     },
+     "also": [
+      107,
+      106
+     ]
+    },
+    {
+     "name": "Slate blue",
+     "hex": "#6B3A28",
+     "swap": {
+      "70": "#6B3A28",
+      "3": "#5B5F66",
+      "2": "#5B5F66",
+      "27": "#C9A94A",
+      "132": "#FF4B3E",
+      "14": "#E8922A",
+      "107": "#FFB938",
+      "106": "#FF4B3E"
+     },
+     "also": [
+      107,
+      106
+     ]
+    },
+    {
+     "name": "Unlit",
+     "hex": "#B06A3B",
+     "swap": {
+      "70": "#B06A3B",
+      "3": "#4A525A",
+      "2": "#A9B4BC",
+      "27": "#D4AF37",
+      "132": "#8CC8E8",
+      "14": "#9FC8D8",
+      "107": "#5A3A1E",
+      "106": "#5A3A1E"
+     },
+     "also": [
+      2,
+      107,
+      106
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ML_ElectrodeHelmet_01",
+   "name": "Electrode helmet",
+   "type": "sci-fi/laboratory/apparatus",
+   "tags": [
+    "brain",
+    "chocolate",
+    "coils",
+    "copper",
+    "cream",
+    "lab",
+    "laboratory",
+    "light",
+    "mad-science",
+    "new",
+    "sand",
+    "sci-fi",
+    "sound",
+    "specimen",
+    "tan",
+    "unlit",
+    "white",
+    "wires"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1190,
+   "size": [
+    0.368,
+    0.461,
+    0.319
+   ],
+   "glb": "models/ML_ElectrodeHelmet_01.glb",
+   "thumb": "thumbs/ML_ElectrodeHelmet_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "interactions": "models/ML_ElectrodeHelmet_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Bowl",
+     "swatch": 70,
+     "hex": "#B06A3B",
+     "with": [
+      27
+     ]
+    },
+    {
+     "part": "Wires",
+     "swatch": 13,
+     "hex": "#B8443B",
+     "with": [
+      15
+     ]
+    },
+    {
+     "part": "Coils",
+     "swatch": 4,
+     "hex": "#9A5A3A",
+     "with": [
+      59
+     ]
+    },
+    {
+     "part": "Head and stand",
+     "swatch": 35,
+     "hex": "#C49A5E",
+     "with": [
+      1
+     ]
+    },
+    {
+     "part": "Lights",
+     "swatch": 14,
+     "hex": "#6FE8E0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Sand",
+     "hex": "#B06A3B",
+     "swap": {}
+    },
+    {
+     "name": "Tan",
+     "hex": "#C9A94A",
+     "swap": {
+      "70": "#C9A94A",
+      "27": "#C9A94A",
+      "13": "#1B1B1E",
+      "15": "#1B1B1E",
+      "4": "#B06A3B",
+      "59": "#B06A3B",
+      "35": "#C9A06A",
+      "1": "#C9A06A",
+      "14": "#B98CFF"
+     }
+    },
+    {
+     "name": "Cream",
+     "hex": "#A9B4BC",
+     "swap": {
+      "70": "#A9B4BC",
+      "27": "#A9B4BC",
+      "13": "#2F6F9F",
+      "15": "#2F6F9F",
+      "4": "#5C6066",
+      "59": "#5C6066",
+      "35": "#EBDDB5",
+      "1": "#EBDDB5",
+      "14": "#5DF28A"
+     }
+    },
+    {
+     "name": "Chocolate",
+     "hex": "#5C6066",
+     "swap": {
+      "70": "#5C6066",
+      "27": "#5C6066",
+      "13": "#E0B83A",
+      "15": "#E0B83A",
+      "4": "#B06A3B",
+      "59": "#B06A3B",
+      "35": "#4A3322",
+      "1": "#4A3322",
+      "14": "#FFB938"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#5E7F5A",
+     "swap": {
+      "70": "#5E7F5A",
+      "27": "#5E7F5A",
+      "13": "#2E2E32",
+      "15": "#2E2E32",
+      "4": "#C9A94A",
+      "59": "#C9A94A",
+      "35": "#EDEDE8",
+      "1": "#EDEDE8",
+      "14": "#FF4B3E"
+     }
+    },
+    {
+     "name": "Unlit",
+     "hex": "#B06A3B",
+     "swap": {
+      "70": "#B06A3B",
+      "27": "#D4AF37",
+      "13": "#B8443B",
+      "15": "#2E2E32",
+      "4": "#9A5A3A",
+      "59": "#EDEDE8",
+      "35": "#C49A5E",
+      "1": "#6B4A2E",
+      "14": "#9FC8D8"
+     },
+     "also": [
+      27,
+      15,
+      59,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ML_Retort_01",
+   "name": "Retort on a stand",
+   "type": "sci-fi/laboratory/apparatus",
+   "tags": [
+    "alchemy",
+    "black",
+    "charcoal",
+    "chemistry",
+    "flame",
+    "glass",
+    "graphite",
+    "lab",
+    "laboratory",
+    "lamp",
+    "light",
+    "mad-science",
+    "mahogany",
+    "new",
+    "sci-fi",
+    "slate-blue",
+    "sound",
+    "spirit",
+    "unlit"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1024,
+   "size": [
+    0.476,
+    0.42,
+    0.204
+   ],
+   "glb": "models/ML_Retort_01.glb",
+   "thumb": "thumbs/ML_Retort_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "interactions": "models/ML_Retort_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Brew",
+     "swatch": 100,
+     "hex": "#E8922A"
+    },
+    {
+     "part": "Stand",
+     "swatch": 3,
+     "hex": "#4A525A",
+     "with": [
+      2
+     ]
+    },
+    {
+     "part": "Fittings",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Lights",
+     "swatch": 14,
+     "hex": "#6FE8E0",
+     "with": [
+      107,
+      106
+     ]
+    },
+    {
+     "part": "Cork ring",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Graphite",
+     "hex": "#E8922A",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#5DF28A",
+     "swap": {
+      "100": "#5DF28A",
+      "3": "#1B1B1E",
+      "2": "#1B1B1E",
+      "27": "#B06A3B",
+      "14": "#8CC8E8",
+      "107": "#FFB938",
+      "106": "#FF4B3E",
+      "35": "#9A5530"
+     },
+     "also": [
+      107,
+      106
+     ]
+    },
+    {
+     "name": "Charcoal",
+     "hex": "#B98CFF",
+     "swap": {
+      "100": "#B98CFF",
+      "3": "#5C6066",
+      "2": "#5C6066",
+      "27": "#C9A94A",
+      "14": "#5DF28A",
+      "107": "#FFB938",
+      "106": "#FF4B3E",
+      "35": "#4A3322"
+     },
+     "also": [
+      107,
+      106
+     ]
+    },
+    {
+     "name": "Mahogany",
+     "hex": "#8CC8E8",
+     "swap": {
+      "100": "#8CC8E8",
+      "3": "#6B3A28",
+      "2": "#6B3A28",
+      "27": "#A9B4BC",
+      "14": "#B98CFF",
+      "107": "#FFB938",
+      "106": "#FF4B3E",
+      "35": "#D9B957"
+     },
+     "also": [
+      107,
+      106
+     ]
+    },
+    {
+     "name": "Slate blue",
+     "hex": "#FF4B3E",
+     "swap": {
+      "100": "#FF4B3E",
+      "3": "#5B5F66",
+      "2": "#5B5F66",
+      "27": "#B06A3B",
+      "14": "#FFB938",
+      "107": "#FFB938",
+      "106": "#FF4B3E",
+      "35": "#1B1B1E"
+     },
+     "also": [
+      107,
+      106
+     ]
+    },
+    {
+     "name": "Unlit",
+     "hex": "#E8922A",
+     "swap": {
+      "100": "#E8922A",
+      "3": "#4A525A",
+      "2": "#A9B4BC",
+      "27": "#D4AF37",
+      "14": "#9FC8D8",
+      "107": "#5A3A1E",
+      "106": "#5A3A1E",
+      "35": "#C49A5E"
+     },
+     "also": [
+      2,
+      107,
+      106
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ML_JacobsLadder_01",
+   "name": "Jacob's ladder",
+   "type": "sci-fi/laboratory/arc",
+   "tags": [
+    "blue",
+    "climbing",
+    "electric",
+    "gray",
+    "green",
+    "grey",
+    "lab",
+    "laboratory",
+    "light",
+    "mad-science",
+    "mustard",
+    "red",
+    "sci-fi",
+    "sound",
+    "spark",
+    "transformer",
+    "unlit",
+    "weathered"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1200,
+   "size": [
+    0.366,
+    1.003,
+    0.318
+   ],
+   "glb": "models/ML_JacobsLadder_01.glb",
+   "thumb": "thumbs/ML_JacobsLadder_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "interactions": "models/ML_JacobsLadder_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Case",
+     "swatch": 39,
+     "hex": "#3F7D3A"
+    },
+    {
+     "part": "Lid and feet",
+     "swatch": 3,
+     "hex": "#4A525A",
+     "with": [
+      2
+     ]
+    },
+    {
+     "part": "Knob and caps",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Insulators",
+     "swatch": 59,
+     "hex": "#EDEDE8"
+    },
+    {
+     "part": "Lights",
+     "swatch": 152,
+     "hex": "#B98CFF"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#8E2F2A",
+     "swap": {
+      "39": "#8E2F2A",
+      "3": "#1B1B1E",
+      "2": "#1B1B1E",
+      "27": "#D4AF37",
+      "59": "#EBDDB5",
+      "152": "#6FE8E0"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "39": "#2F5F8F",
+      "3": "#1B1B1E",
+      "2": "#1B1B1E",
+      "27": "#A9B4BC",
+      "59": "#EDEDE8",
+      "152": "#B98CFF"
+     }
+    },
+    {
+     "name": "Mustard",
+     "hex": "#C9A43A",
+     "swap": {
+      "39": "#C9A43A",
+      "3": "#4F7A32",
+      "2": "#4F7A32",
+      "27": "#B06A3B",
+      "59": "#4A3322",
+      "152": "#FFB938"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "39": "#B8BBBE",
+      "3": "#5C6066",
+      "2": "#5C6066",
+      "27": "#B06A3B",
+      "59": "#4A3322",
+      "152": "#5DF28A"
+     }
+    },
+    {
+     "name": "Unlit",
+     "hex": "#3F7D3A",
+     "swap": {
+      "39": "#3F7D3A",
+      "3": "#4A525A",
+      "2": "#A9B4BC",
+      "27": "#D4AF37",
+      "59": "#EDEDE8",
+      "152": "#9FC8D8"
+     },
+     "also": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ML_BatteryBank_01",
+   "name": "Battery bank",
+   "type": "sci-fi/laboratory/battery",
+   "tags": [
+    "acid",
+    "charcoal",
+    "chestnut",
+    "electric",
+    "jars",
+    "lab",
+    "laboratory",
+    "mad-science",
+    "power",
+    "rack",
+    "red",
+    "sage",
+    "sci-fi",
+    "sound",
+    "tan",
+    "weathered"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2420,
+   "size": [
+    1.11,
+    0.95,
+    0.469
+   ],
+   "glb": "models/ML_BatteryBank_01.glb",
+   "thumb": "thumbs/ML_BatteryBank_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "interactions": "models/ML_BatteryBank_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Rack",
+     "swatch": 0,
+     "hex": "#C9A06A",
+     "with": [
+      3
+     ]
+    },
+    {
+     "part": "Shelf edges",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    },
+    {
+     "part": "Acid",
+     "swatch": 132,
+     "hex": "#8CC8E8"
+    },
+    {
+     "part": "Lids and cables",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    },
+    {
+     "part": "Straps and plates",
+     "swatch": 2,
+     "hex": "#A9B4BC",
+     "with": [
+      4
+     ]
+    }
+   ],
+   "paints": [
+    {
+     "name": "Tan",
+     "hex": "#C9A06A",
+     "swap": {}
+    },
+    {
+     "name": "Charcoal",
+     "hex": "#5C6066",
+     "swap": {
+      "0": "#5C6066",
+      "3": "#5C6066",
+      "1": "#4A525A",
+      "132": "#E8922A",
+      "15": "#1B1B1E",
+      "2": "#B06A3B",
+      "4": "#B06A3B"
+     }
+    },
+    {
+     "name": "Chestnut",
+     "hex": "#7B5A3C",
+     "swap": {
+      "0": "#7B5A3C",
+      "3": "#7B5A3C",
+      "1": "#4A3322",
+      "132": "#5DF28A",
+      "15": "#1B1B1E",
+      "2": "#D4AF37",
+      "4": "#D4AF37"
+     }
+    },
+    {
+     "name": "Sage",
+     "hex": "#5E7F5A",
+     "swap": {
+      "0": "#5E7F5A",
+      "3": "#5E7F5A",
+      "1": "#4F7A32",
+      "132": "#FFB938",
+      "15": "#2E2E32",
+      "2": "#A9B4BC",
+      "4": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#8E2F2A",
+     "swap": {
+      "0": "#8E2F2A",
+      "3": "#8E2F2A",
+      "1": "#1B1B1E",
+      "132": "#6FE8E0",
+      "15": "#4A525A",
+      "2": "#C9A94A",
+      "4": "#C9A94A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ML_Bottles_01",
+   "name": "Labeled bottles",
+   "type": "sci-fi/laboratory/bottle",
+   "tags": [
+    "chemistry",
+    "cyan",
+    "glass",
+    "green",
+    "jars",
+    "lab",
+    "labels",
+    "laboratory",
+    "light-blue",
+    "mad-science",
+    "new",
+    "orange",
+    "poison",
+    "potion",
+    "sci-fi",
+    "unlit",
+    "violet"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1194,
+   "size": [
+    0.43,
+    0.259,
+    0.159
+   ],
+   "glb": "models/ML_Bottles_01.glb",
+   "thumb": "thumbs/ML_Bottles_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "ML_Bottles_02"
+   ],
+   "paintable": [
+    {
+     "part": "Lights",
+     "swatch": 105,
+     "hex": "#5DF28A",
+     "with": [
+      152,
+      107
+     ]
+    },
+    {
+     "part": "Labels",
+     "swatch": 42,
+     "hex": "#E0B83A",
+     "with": [
+      102,
+      69
+     ]
+    },
+    {
+     "part": "Jar",
+     "swatch": 59,
+     "hex": "#EDEDE8"
+    },
+    {
+     "part": "Stoppers",
+     "swatch": 27,
+     "hex": "#D4AF37",
+     "with": [
+      7
+     ]
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#5DF28A",
+     "swap": {}
+    },
+    {
+     "name": "Cyan",
+     "hex": "#6FE8E0",
+     "swap": {
+      "105": "#6FE8E0",
+      "152": "#8CC8E8",
+      "107": "#B98CFF",
+      "42": "#F0EFE8",
+      "102": "#F0EFE8",
+      "69": "#F0EFE8",
+      "59": "#B8BBBE",
+      "27": "#D4AF37",
+      "7": "#1B1B1E"
+     },
+     "also": [
+      152,
+      107,
+      7
+     ]
+    },
+    {
+     "name": "Orange",
+     "hex": "#E8922A",
+     "swap": {
+      "105": "#E8922A",
+      "152": "#FF4B3E",
+      "107": "#5DF28A",
+      "42": "#EBDDB5",
+      "102": "#EBDDB5",
+      "69": "#EBDDB5",
+      "59": "#C49A5E",
+      "27": "#D4AF37",
+      "7": "#1B1B1E"
+     },
+     "also": [
+      152,
+      107,
+      7
+     ]
+    },
+    {
+     "name": "Violet",
+     "hex": "#B98CFF",
+     "swap": {
+      "105": "#B98CFF",
+      "152": "#5DF28A",
+      "107": "#6FE8E0",
+      "42": "#C0392B",
+      "102": "#C0392B",
+      "69": "#C0392B",
+      "59": "#1B1B1E",
+      "27": "#D4AF37",
+      "7": "#1B1B1E"
+     },
+     "also": [
+      152,
+      107,
+      7
+     ]
+    },
+    {
+     "name": "Light blue",
+     "hex": "#8CC8E8",
+     "swap": {
+      "105": "#8CC8E8",
+      "152": "#E8922A",
+      "107": "#6FE8E0",
+      "42": "#C49A5E",
+      "102": "#C49A5E",
+      "69": "#C49A5E",
+      "59": "#EBDDB5",
+      "27": "#D4AF37",
+      "7": "#1B1B1E"
+     },
+     "also": [
+      152,
+      107,
+      7
+     ]
+    },
+    {
+     "name": "Unlit",
+     "hex": "#2F6B3E",
+     "swap": {
+      "105": "#2F6B3E",
+      "152": "#9FC8D8",
+      "107": "#5A3A1E",
+      "42": "#E0B83A",
+      "102": "#C0392B",
+      "69": "#EBDDB5",
+      "59": "#EDEDE8",
+      "27": "#D4AF37",
+      "7": "#1B1B1E"
+     },
+     "also": [
+      152,
+      107,
+      102,
+      69,
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ML_Bottles_02",
+   "name": "Spilled and broken flasks",
+   "type": "sci-fi/laboratory/bottle",
+   "tags": [
+    "amber",
+    "broken",
+    "chemistry",
+    "cyan",
+    "damaged",
+    "glass",
+    "green",
+    "lab",
+    "laboratory",
+    "light-blue",
+    "mad-science",
+    "puddle",
+    "red",
+    "sci-fi",
+    "shards",
+    "spill",
+    "unlit"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 568,
+   "size": [
+    0.528,
+    0.173,
+    0.377
+   ],
+   "glb": "models/ML_Bottles_02.glb",
+   "thumb": "thumbs/ML_Bottles_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "ML_Bottles_01"
+   ],
+   "paintable": [
+    {
+     "part": "Lights",
+     "swatch": 105,
+     "hex": "#5DF28A",
+     "with": [
+      152
+     ]
+    },
+    {
+     "part": "Stopper",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#5DF28A",
+     "swap": {}
+    },
+    {
+     "name": "Amber",
+     "hex": "#FFB938",
+     "swap": {
+      "105": "#FFB938",
+      "152": "#E8922A",
+      "35": "#1B1B1E"
+     },
+     "also": [
+      152
+     ]
+    },
+    {
+     "name": "Light blue",
+     "hex": "#8CC8E8",
+     "swap": {
+      "105": "#8CC8E8",
+      "152": "#6FE8E0",
+      "35": "#9A5530"
+     },
+     "also": [
+      152
+     ]
+    },
+    {
+     "name": "Red",
+     "hex": "#FF4B3E",
+     "swap": {
+      "105": "#FF4B3E",
+      "152": "#E8922A",
+      "35": "#4A3322"
+     },
+     "also": [
+      152
+     ]
+    },
+    {
+     "name": "Cyan",
+     "hex": "#6FE8E0",
+     "swap": {
+      "105": "#6FE8E0",
+      "152": "#5DF28A",
+      "35": "#2E2E32"
+     },
+     "also": [
+      152
+     ]
+    },
+    {
+     "name": "Unlit",
+     "hex": "#2F6B3E",
+     "swap": {
+      "105": "#2F6B3E",
+      "152": "#9FC8D8",
+      "35": "#C49A5E"
+     },
+     "also": [
+      152
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ML_Carboy_01",
+   "name": "Acid carboy in a crate",
+   "type": "sci-fi/laboratory/bottle",
+   "tags": [
+    "acid",
+    "black",
+    "brown",
+    "chemistry",
+    "chocolate",
+    "cinnamon",
+    "crate",
+    "glass",
+    "lab",
+    "laboratory",
+    "mad-science",
+    "olive",
+    "sci-fi",
+    "straw",
+    "warning",
+    "weathered"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1028,
+   "size": [
+    0.454,
+    0.62,
+    0.433
+   ],
+   "glb": "models/ML_Carboy_01.glb",
+   "thumb": "thumbs/ML_Carboy_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Slats",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Frame",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    },
+    {
+     "part": "Acid",
+     "swatch": 100,
+     "hex": "#E8922A"
+    },
+    {
+     "part": "Packing",
+     "swatch": 10,
+     "hex": "#D9B957"
+    },
+    {
+     "part": "Warning label",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown",
+     "hex": "#C9A06A",
+     "swap": {}
+    },
+    {
+     "name": "Chocolate",
+     "hex": "#7B5A3C",
+     "swap": {
+      "0": "#7B5A3C",
+      "1": "#4A3322",
+      "100": "#5DF28A",
+      "10": "#D8BE6A",
+      "42": "#F0EFE8"
+     }
+    },
+    {
+     "name": "Olive",
+     "hex": "#5E7F5A",
+     "swap": {
+      "0": "#5E7F5A",
+      "1": "#4F7A32",
+      "100": "#FFB938",
+      "10": "#C49A5E",
+      "42": "#E0B83A"
+     }
+    },
+    {
+     "name": "Cinnamon",
+     "hex": "#C49A5E",
+     "swap": {
+      "0": "#C49A5E",
+      "1": "#9A5530",
+      "100": "#B98CFF",
+      "10": "#D8BE6A",
+      "42": "#C0392B"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#8E2F2A",
+     "swap": {
+      "0": "#8E2F2A",
+      "1": "#1B1B1E",
+      "100": "#6FE8E0",
+      "10": "#D9B957",
+      "42": "#EBDDB5"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ML_Cage_01",
+   "name": "Small cage",
+   "type": "sci-fi/laboratory/cage",
+   "tags": [
+    "bars",
+    "black",
+    "blue",
+    "brown",
+    "door",
+    "lab",
+    "laboratory",
+    "latch",
+    "mad-science",
+    "red",
+    "sage",
+    "sci-fi",
+    "specimen",
+    "weathered"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1172,
+   "size": [
+    0.5,
+    0.549,
+    0.422
+   ],
+   "glb": "models/ML_Cage_01.glb",
+   "thumb": "thumbs/ML_Cage_01.png",
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.127,
+      0.05,
+      0.197
+     ],
+     "limit": -105,
+     "rest": 0.0,
+     "label": "Door",
+     "short": "Door",
+     "group": "Doors"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "ML_Cage_02"
+   ],
+   "interactions": "models/ML_Cage_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Bars",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Frame and tray",
+     "swatch": 5,
+     "hex": "#8E2F2A"
+    },
+    {
+     "part": "Latch and ring",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Floor plate",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#4A525A",
+     "swap": {}
+    },
+    {
+     "name": "Brown",
+     "hex": "#C9A94A",
+     "swap": {
+      "3": "#C9A94A",
+      "5": "#6B4A2E",
+      "27": "#B06A3B",
+      "2": "#C49A5E"
+     }
+    },
+    {
+     "name": "Sage",
+     "hex": "#1B1B1E",
+     "swap": {
+      "3": "#1B1B1E",
+      "5": "#5E7F5A",
+      "27": "#A9B4BC",
+      "2": "#D9B957"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#B8BBBE",
+     "swap": {
+      "3": "#B8BBBE",
+      "5": "#1B1B1E",
+      "27": "#B06A3B",
+      "2": "#5C6066"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#5B5F66",
+     "swap": {
+      "3": "#5B5F66",
+      "5": "#2F5F8F",
+      "27": "#C9A94A",
+      "2": "#EDEDE8"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ML_Cage_02",
+   "name": "Large cage",
+   "type": "sci-fi/laboratory/cage",
+   "tags": [
+    "bars",
+    "black",
+    "door",
+    "graphite",
+    "iron",
+    "lab",
+    "laboratory",
+    "lock",
+    "mad-science",
+    "olive",
+    "red",
+    "rivets",
+    "sci-fi",
+    "silver",
+    "specimen",
+    "weathered"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1956,
+   "size": [
+    1.22,
+    2.218,
+    1.277
+   ],
+   "glb": "models/ML_Cage_02.glb",
+   "thumb": "thumbs/ML_Cage_02.png",
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.33,
+      0.15,
+      0.6
+     ],
+     "limit": -105,
+     "rest": 0.0,
+     "label": "Door",
+     "short": "Door",
+     "group": "Doors"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "ML_Cage_01"
+   ],
+   "interactions": "models/ML_Cage_02.interactions.json",
+   "paintable": [
+    {
+     "part": "Bars",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Bands",
+     "swatch": 4,
+     "hex": "#9A5A3A"
+    },
+    {
+     "part": "Planks",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Dark planks",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    },
+    {
+     "part": "Lock plate",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Graphite",
+     "hex": "#4A525A",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "3": "#1B1B1E",
+      "4": "#5C6066",
+      "0": "#C49A5E",
+      "1": "#9A5530",
+      "27": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Silver",
+     "hex": "#A9B4BC",
+     "swap": {
+      "3": "#A9B4BC",
+      "4": "#5C6066",
+      "0": "#7B5A3C",
+      "1": "#4A3322",
+      "27": "#B06A3B"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#8E2F2A",
+     "swap": {
+      "3": "#8E2F2A",
+      "4": "#1B1B1E",
+      "0": "#8B8578",
+      "1": "#5B5F66",
+      "27": "#C9A94A"
+     }
+    },
+    {
+     "name": "Olive",
+     "hex": "#4F7A32",
+     "swap": {
+      "3": "#4F7A32",
+      "4": "#1B1B1E",
+      "0": "#C49A5E",
+      "1": "#7B5A3C",
+      "27": "#E0B83A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ML_TeslaCoil_01",
+   "name": "Tesla coil",
+   "type": "sci-fi/laboratory/coil",
+   "tags": [
+    "black",
+    "brown",
+    "chocolate",
+    "copper",
+    "electric",
+    "graphite",
+    "lab",
+    "laboratory",
+    "light",
+    "lightning",
+    "mad-science",
+    "new",
+    "olive",
+    "sci-fi",
+    "sound",
+    "spark",
+    "unlit"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2296,
+   "size": [
+    1.1,
+    2.3,
+    1.1
+   ],
+   "glb": "models/ML_TeslaCoil_01.glb",
+   "thumb": "thumbs/ML_TeslaCoil_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "interactions": "models/ML_TeslaCoil_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Box",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Top and plinth",
+     "swatch": 1,
+     "hex": "#6B4A2E",
+     "with": [
+      59
+     ]
+    },
+    {
+     "part": "Winding",
+     "swatch": 70,
+     "hex": "#B06A3B",
+     "with": [
+      126
+     ]
+    },
+    {
+     "part": "Toroid",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    },
+    {
+     "part": "Lights",
+     "swatch": 152,
+     "hex": "#B98CFF"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown",
+     "hex": "#C9A06A",
+     "swap": {}
+    },
+    {
+     "name": "Chocolate",
+     "hex": "#7B5A3C",
+     "swap": {
+      "0": "#7B5A3C",
+      "1": "#4A3322",
+      "59": "#4A3322",
+      "70": "#D4AF37",
+      "126": "#D4AF37",
+      "129": "#A9B4BC",
+      "152": "#6FE8E0"
+     }
+    },
+    {
+     "name": "Olive",
+     "hex": "#5E7F5A",
+     "swap": {
+      "0": "#5E7F5A",
+      "1": "#4F7A32",
+      "59": "#4F7A32",
+      "70": "#B06A3B",
+      "126": "#B06A3B",
+      "129": "#B8BBBE",
+      "152": "#5DF28A"
+     }
+    },
+    {
+     "name": "Graphite",
+     "hex": "#5C6066",
+     "swap": {
+      "0": "#5C6066",
+      "1": "#4A525A",
+      "59": "#4A525A",
+      "70": "#D4AF37",
+      "126": "#D4AF37",
+      "129": "#C9A94A",
+      "152": "#B98CFF"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#8E2F2A",
+     "swap": {
+      "0": "#8E2F2A",
+      "1": "#1B1B1E",
+      "59": "#1B1B1E",
+      "70": "#D4AF37",
+      "126": "#D4AF37",
+      "129": "#EDEDE8",
+      "152": "#FFB938"
+     }
+    },
+    {
+     "name": "Unlit",
+     "hex": "#C9A06A",
+     "swap": {
+      "0": "#C9A06A",
+      "1": "#6B4A2E",
+      "59": "#EDEDE8",
+      "70": "#B06A3B",
+      "126": "#9A5530",
+      "129": "#B8BBBE",
+      "152": "#9FC8D8"
+     },
+     "also": [
+      59,
+      126
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ML_TeslaCoil_02",
+   "name": "Table Tesla coil",
+   "type": "sci-fi/laboratory/coil",
+   "tags": [
+    "black",
+    "brown",
+    "chestnut",
+    "chocolate",
+    "copper",
+    "electric",
+    "gap",
+    "jar",
+    "lab",
+    "laboratory",
+    "leyden",
+    "light",
+    "mad-science",
+    "new",
+    "sci-fi",
+    "sound",
+    "spark",
+    "tan",
+    "unlit"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1196,
+   "size": [
+    0.426,
+    0.618,
+    0.323
+   ],
+   "glb": "models/ML_TeslaCoil_02.glb",
+   "thumb": "thumbs/ML_TeslaCoil_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "interactions": "models/ML_TeslaCoil_02.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Board",
+     "swatch": 1,
+     "hex": "#6B4A2E",
+     "with": [
+      15
+     ]
+    },
+    {
+     "part": "Winding",
+     "swatch": 70,
+     "hex": "#B06A3B"
+    },
+    {
+     "part": "Sleeve",
+     "swatch": 2,
+     "hex": "#A9B4BC",
+     "with": [
+      59
+     ]
+    },
+    {
+     "part": "Balls and rods",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Lights",
+     "swatch": 152,
+     "hex": "#B98CFF"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown",
+     "hex": "#6B4A2E",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "1": "#1B1B1E",
+      "15": "#1B1B1E",
+      "70": "#9A5A3A",
+      "2": "#C9A94A",
+      "59": "#C9A94A",
+      "27": "#A9B4BC",
+      "152": "#6FE8E0"
+     }
+    },
+    {
+     "name": "Chestnut",
+     "hex": "#7B5A3C",
+     "swap": {
+      "1": "#7B5A3C",
+      "15": "#7B5A3C",
+      "70": "#B8BBBE",
+      "2": "#D4AF37",
+      "59": "#D4AF37",
+      "27": "#EDEDE8",
+      "152": "#B98CFF"
+     }
+    },
+    {
+     "name": "Chocolate",
+     "hex": "#4A3322",
+     "swap": {
+      "1": "#4A3322",
+      "15": "#4A3322",
+      "70": "#8E2F2A",
+      "2": "#A9B4BC",
+      "59": "#A9B4BC",
+      "27": "#D4AF37",
+      "152": "#FFB938"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#C9A06A",
+     "swap": {
+      "1": "#C9A06A",
+      "15": "#C9A06A",
+      "70": "#4F7A32",
+      "2": "#C9A94A",
+      "59": "#C9A94A",
+      "27": "#B06A3B",
+      "152": "#5DF28A"
+     }
+    },
+    {
+     "name": "Unlit",
+     "hex": "#6B4A2E",
+     "swap": {
+      "1": "#6B4A2E",
+      "15": "#2E2E32",
+      "70": "#B06A3B",
+      "2": "#A9B4BC",
+      "59": "#EDEDE8",
+      "27": "#D4AF37",
+      "152": "#9FC8D8"
+     },
+     "also": [
+      15,
+      59
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ML_ControlDesk_01",
+   "name": "Control desk with dials",
+   "type": "sci-fi/laboratory/control",
+   "tags": [
+    "buttons",
+    "chestnut",
+    "control",
+    "dials",
+    "furniture",
+    "gray",
+    "grey",
+    "lab",
+    "laboratory",
+    "lamps",
+    "levers",
+    "light",
+    "mad-science",
+    "new",
+    "red",
+    "sage",
+    "sci-fi",
+    "sound",
+    "tan",
+    "unlit"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 2452,
+   "size": [
+    1.8,
+    1.35,
+    0.88
+   ],
+   "glb": "models/ML_ControlDesk_01.glb",
+   "thumb": "thumbs/ML_ControlDesk_01.png",
+   "parts": {
+    "Lever1": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.19,
+      0.9576,
+      0.1862
+     ],
+     "limit": 40,
+     "rest": 0.0,
+     "label": "Lever 1",
+     "short": "Lever 1",
+     "group": "Other"
+    },
+    "Lever2": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.9576,
+      0.1862
+     ],
+     "limit": 40,
+     "rest": 0.0,
+     "label": "Lever 2",
+     "short": "Lever 2",
+     "group": "Other"
+    },
+    "Lever3": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.19,
+      0.9576,
+      0.1862
+     ],
+     "limit": 40,
+     "rest": 0.0,
+     "label": "Lever 3",
+     "short": "Lever 3",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "ML_ControlDesk_02"
+   ],
+   "interactions": "models/ML_ControlDesk_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Desk",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Fittings",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Dial rims and rail",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Lever grips",
+     "swatch": 5,
+     "hex": "#8E2F2A"
+    },
+    {
+     "part": "Lights",
+     "swatch": 107,
+     "hex": "#FFB938"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Tan",
+     "hex": "#C9A06A",
+     "swap": {}
+    },
+    {
+     "name": "Chestnut",
+     "hex": "#7B5A3C",
+     "swap": {
+      "0": "#7B5A3C",
+      "3": "#1B1B1E",
+      "27": "#C9A94A",
+      "5": "#1B1B1E",
+      "107": "#5DF28A"
+     }
+    },
+    {
+     "name": "Sage",
+     "hex": "#5E7F5A",
+     "swap": {
+      "0": "#5E7F5A",
+      "3": "#4F7A32",
+      "27": "#B06A3B",
+      "5": "#EDEDE8",
+      "107": "#FFB938"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "0": "#B8BBBE",
+      "3": "#5C6066",
+      "27": "#A9B4BC",
+      "5": "#C0392B",
+      "107": "#6FE8E0"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#8E2F2A",
+     "swap": {
+      "0": "#8E2F2A",
+      "3": "#5B5F66",
+      "27": "#D4AF37",
+      "5": "#EBDDB5",
+      "107": "#FF4B3E"
+     }
+    },
+    {
+     "name": "Unlit",
+     "hex": "#C9A06A",
+     "swap": {
+      "0": "#C9A06A",
+      "3": "#4A525A",
+      "27": "#D4AF37",
+      "5": "#8E2F2A",
+      "107": "#5A3A1E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ML_ControlDesk_02",
+   "name": "Corner control stand",
+   "type": "sci-fi/laboratory/control",
+   "tags": [
+    "black",
+    "blue",
+    "control",
+    "furniture",
+    "gauges",
+    "graphite",
+    "great",
+    "lab",
+    "laboratory",
+    "light",
+    "mad-science",
+    "new",
+    "oxblood",
+    "sage",
+    "sci-fi",
+    "speaking",
+    "tube",
+    "unlit",
+    "wheel"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1580,
+   "size": [
+    0.71,
+    1.247,
+    0.56
+   ],
+   "glb": "models/ML_ControlDesk_02.glb",
+   "thumb": "thumbs/ML_ControlDesk_02.png",
+   "parts": {
+    "Wheel": {
+     "kind": "spin",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.0,
+      0.62,
+      0.09
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Wheel",
+     "short": "Wheel",
+     "group": "Wheels"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "ML_ControlDesk_01"
+   ],
+   "interactions": "models/ML_ControlDesk_02.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Stand",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Slant plate",
+     "swatch": 70,
+     "hex": "#B06A3B"
+    },
+    {
+     "part": "Fittings",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Wheel rim",
+     "swatch": 5,
+     "hex": "#8E2F2A"
+    },
+    {
+     "part": "Lights",
+     "swatch": 105,
+     "hex": "#5DF28A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Graphite",
+     "hex": "#4A525A",
+     "swap": {}
+    },
+    {
+     "name": "Sage",
+     "hex": "#5E7F5A",
+     "swap": {
+      "3": "#5E7F5A",
+      "70": "#D4AF37",
+      "27": "#B06A3B",
+      "5": "#1B1B1E",
+      "105": "#FFB938"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "3": "#1B1B1E",
+      "70": "#C9A94A",
+      "27": "#A9B4BC",
+      "5": "#C0392B",
+      "105": "#6FE8E0"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "3": "#2F5F8F",
+      "70": "#A9B4BC",
+      "27": "#B06A3B",
+      "5": "#E0B83A",
+      "105": "#FFB938"
+     }
+    },
+    {
+     "name": "Oxblood",
+     "hex": "#8A3A2E",
+     "swap": {
+      "3": "#8A3A2E",
+      "70": "#B8BBBE",
+      "27": "#C9A94A",
+      "5": "#2E2E32",
+      "105": "#5DF28A"
+     }
+    },
+    {
+     "name": "Unlit",
+     "hex": "#4A525A",
+     "swap": {
+      "3": "#4A525A",
+      "70": "#B06A3B",
+      "27": "#D4AF37",
+      "5": "#8E2F2A",
+      "105": "#2F6B3E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ML_SkullCandle_01",
+   "name": "Skull with a candle",
+   "type": "sci-fi/laboratory/decor",
+   "tags": [
+    "black",
+    "blue",
+    "book",
+    "cinnamon",
+    "control",
+    "flame",
+    "forest-green",
+    "furniture",
+    "lab",
+    "laboratory",
+    "light",
+    "mad-science",
+    "red",
+    "sci-fi",
+    "skull",
+    "unlit",
+    "wax",
+    "weathered"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 880,
+   "size": [
+    0.177,
+    0.3,
+    0.214
+   ],
+   "glb": "models/ML_SkullCandle_01.glb",
+   "thumb": "thumbs/ML_SkullCandle_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "interactions": "models/ML_SkullCandle_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Skull",
+     "swatch": 17,
+     "hex": "#E8DDBE"
+    },
+    {
+     "part": "Book cover",
+     "swatch": 76,
+     "hex": "#2E6A4A"
+    },
+    {
+     "part": "Candle",
+     "swatch": 13,
+     "hex": "#B8443B"
+    },
+    {
+     "part": "Pages",
+     "swatch": 77,
+     "hex": "#F0EBDD"
+    },
+    {
+     "part": "Lights",
+     "swatch": 107,
+     "hex": "#FFB938"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Forest green",
+     "hex": "#E8DDBE",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#EBDDB5",
+     "swap": {
+      "17": "#EBDDB5",
+      "76": "#8A2E2E",
+      "13": "#F0EFE8",
+      "77": "#EBDDB5",
+      "107": "#FFB938"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#EDEDE8",
+     "swap": {
+      "17": "#EDEDE8",
+      "76": "#2E4A7A",
+      "13": "#EBDDB5",
+      "77": "#C49A5E",
+      "107": "#6FE8E0"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#E9DCC0",
+     "swap": {
+      "17": "#E9DCC0",
+      "76": "#1B1B1E",
+      "13": "#5A2E6B",
+      "77": "#D9C9A8",
+      "107": "#5DF28A"
+     }
+    },
+    {
+     "name": "Cinnamon",
+     "hex": "#C49A5E",
+     "swap": {
+      "17": "#C49A5E",
+      "76": "#9A5530",
+      "13": "#1B1B1E",
+      "77": "#E9DCC0",
+      "107": "#FF4B3E"
+     }
+    },
+    {
+     "name": "Unlit",
+     "hex": "#E8DDBE",
+     "swap": {
+      "17": "#E8DDBE",
+      "76": "#2E6A4A",
+      "13": "#B8443B",
+      "77": "#F0EBDD",
+      "107": "#5A3A1E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ML_SecretDoor_01",
+   "name": "Bookcase door",
+   "type": "sci-fi/laboratory/door",
+   "tags": [
+    "black",
+    "bookcase",
+    "books",
+    "brown",
+    "candle",
+    "chestnut",
+    "control",
+    "furniture",
+    "lab",
+    "laboratory",
+    "light",
+    "mad-science",
+    "sage",
+    "sci-fi",
+    "secret",
+    "sound",
+    "stone",
+    "tan",
+    "unlit",
+    "weathered"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 2192,
+   "size": [
+    1.21,
+    2.2,
+    0.487
+   ],
+   "glb": "models/ML_SecretDoor_01.glb",
+   "thumb": "thumbs/ML_SecretDoor_01.png",
+   "parts": {
+    "Bookcase": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.495,
+      1.0,
+      0.072
+     ],
+     "limit": -90,
+     "rest": 0.0,
+     "label": "Bookcase",
+     "short": "Bookcase",
+     "group": "Other"
+    },
+    "CandleArm": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.55,
+      1.35,
+      0.145
+     ],
+     "limit": 35,
+     "rest": 0.0,
+     "label": "Candle arm",
+     "short": "Candle arm",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/ML_SecretDoor_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Surround",
+     "swatch": 53,
+     "hex": "#8A8A85"
+    },
+    {
+     "part": "Bookcase",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    },
+    {
+     "part": "First books",
+     "swatch": 74,
+     "hex": "#8A2E2E",
+     "with": [
+      58
+     ]
+    },
+    {
+     "part": "Second books",
+     "swatch": 75,
+     "hex": "#2E4A7A",
+     "with": [
+      76
+     ]
+    },
+    {
+     "part": "Lights",
+     "swatch": 107,
+     "hex": "#FFB938"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown",
+     "hex": "#8A8A85",
+     "swap": {}
+    },
+    {
+     "name": "Tan",
+     "hex": "#9A9A94",
+     "swap": {
+      "53": "#9A9A94",
+      "1": "#C9A06A",
+      "74": "#5A2E6B",
+      "58": "#5A2E6B",
+      "75": "#2E6A4A",
+      "76": "#2E6A4A",
+      "107": "#FFB938"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#5B5F66",
+     "swap": {
+      "53": "#5B5F66",
+      "1": "#1B1B1E",
+      "74": "#B8443B",
+      "58": "#B8443B",
+      "75": "#2F6F9F",
+      "76": "#2F6F9F",
+      "107": "#5DF28A"
+     }
+    },
+    {
+     "name": "Chestnut",
+     "hex": "#A8553F",
+     "swap": {
+      "53": "#A8553F",
+      "1": "#7B5A3C",
+      "74": "#9A5530",
+      "58": "#9A5530",
+      "75": "#2B3A55",
+      "76": "#2B3A55",
+      "107": "#FF4B3E"
+     }
+    },
+    {
+     "name": "Sage",
+     "hex": "#D9CDB5",
+     "swap": {
+      "53": "#D9CDB5",
+      "1": "#5E7F5A",
+      "74": "#6B3A28",
+      "58": "#6B3A28",
+      "75": "#3F5F8C",
+      "76": "#3F5F8C",
+      "107": "#6FE8E0"
+     }
+    },
+    {
+     "name": "Unlit",
+     "hex": "#8A8A85",
+     "swap": {
+      "53": "#8A8A85",
+      "1": "#6B4A2E",
+      "74": "#8A2E2E",
+      "58": "#7A5A44",
+      "75": "#2E4A7A",
+      "76": "#2E6A4A",
+      "107": "#5A3A1E"
+     },
+     "also": [
+      58,
+      76
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ML_Chalkboard_01",
+   "name": "Chalkboard",
+   "type": "sci-fi/laboratory/furniture",
+   "tags": [
+    "black",
+    "blackboard",
+    "chalk",
+    "control",
+    "formulas",
+    "furniture",
+    "lab",
+    "laboratory",
+    "mad-science",
+    "mahogany",
+    "navy",
+    "olive",
+    "sci-fi",
+    "sketch",
+    "slate-blue",
+    "weathered",
+    "wheels"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 2148,
+   "size": [
+    1.83,
+    1.901,
+    0.595
+   ],
+   "glb": "models/ML_Chalkboard_01.glb",
+   "thumb": "thumbs/ML_Chalkboard_01.png",
+   "parts": {
+    "Board": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.3,
+      -0.0
+     ],
+     "limit": 180,
+     "rest": 0.0,
+     "label": "Board",
+     "short": "Board",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/ML_Chalkboard_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Writing surface",
+     "swatch": 92,
+     "hex": "#5B5F66"
+    },
+    {
+     "part": "Board frame and ledge",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Stand",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    },
+    {
+     "part": "Formulas",
+     "swatch": 104,
+     "hex": "#F0EFE8"
+    },
+    {
+     "part": "Fittings",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Slate blue",
+     "hex": "#5B5F66",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "92": "#1B1B1E",
+      "0": "#7B5A3C",
+      "1": "#4A3322",
+      "104": "#EDEDE8",
+      "27": "#B06A3B"
+     }
+    },
+    {
+     "name": "Olive",
+     "hex": "#4F7A32",
+     "swap": {
+      "92": "#4F7A32",
+      "0": "#C49A5E",
+      "1": "#9A5530",
+      "104": "#EBDDB5",
+      "27": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Navy",
+     "hex": "#2B3A55",
+     "swap": {
+      "92": "#2B3A55",
+      "0": "#8B8578",
+      "1": "#4A525A",
+      "104": "#7FB3C8",
+      "27": "#C9A94A"
+     }
+    },
+    {
+     "name": "Mahogany",
+     "hex": "#6B3A28",
+     "swap": {
+      "92": "#6B3A28",
+      "0": "#5C6066",
+      "1": "#1B1B1E",
+      "104": "#E0B83A",
+      "27": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ML_Workbench_01",
+   "name": "Lab workbench",
+   "type": "sci-fi/laboratory/furniture",
+   "tags": [
+    "bench",
+    "chestnut",
+    "control",
+    "drawers",
+    "driftwood",
+    "furniture",
+    "gas",
+    "gray",
+    "grey",
+    "lab",
+    "laboratory",
+    "mad-science",
+    "sand",
+    "sci-fi",
+    "tan",
+    "tap",
+    "vise",
+    "weathered"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1708,
+   "size": [
+    1.8,
+    1.0,
+    0.766
+   ],
+   "glb": "models/ML_Workbench_01.glb",
+   "thumb": "thumbs/ML_Workbench_01.png",
+   "parts": {
+    "Drawer1": {
+     "kind": "slide",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.013,
+      0.745,
+      0.27
+     ],
+     "limit": -0.26,
+     "rest": 0.0,
+     "label": "Left drawer",
+     "short": "Left",
+     "group": "Drawers"
+    },
+    "Drawer2": {
+     "kind": "slide",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.502,
+      0.745,
+      0.27
+     ],
+     "limit": -0.26,
+     "rest": 0.0,
+     "label": "Right drawer",
+     "short": "Right",
+     "group": "Drawers"
+    },
+    "Vise": {
+     "kind": "slide",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      -0.62,
+      0.755,
+      0.345
+     ],
+     "limit": -0.08,
+     "rest": 0.0,
+     "label": "Vise",
+     "short": "Vise",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/ML_Workbench_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Top and shelf",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Legs and drawers",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    },
+    {
+     "part": "Vise and anvil",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Pulls and valve",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Wire and pipe",
+     "swatch": 70,
+     "hex": "#B06A3B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Tan",
+     "hex": "#C9A06A",
+     "swap": {}
+    },
+    {
+     "name": "Chestnut",
+     "hex": "#7B5A3C",
+     "swap": {
+      "0": "#7B5A3C",
+      "1": "#4A3322",
+      "3": "#1B1B1E",
+      "27": "#C9A94A",
+      "70": "#9A5A3A"
+     }
+    },
+    {
+     "name": "Driftwood",
+     "hex": "#8B8578",
+     "swap": {
+      "0": "#8B8578",
+      "1": "#5B5F66",
+      "3": "#6B3A28",
+      "27": "#A9B4BC",
+      "70": "#9A5A3A"
+     }
+    },
+    {
+     "name": "Sand",
+     "hex": "#C49A5E",
+     "swap": {
+      "0": "#C49A5E",
+      "1": "#5E7F5A",
+      "3": "#5C6066",
+      "27": "#A9B4BC",
+      "70": "#D4AF37"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "0": "#B8BBBE",
+      "1": "#5C6066",
+      "3": "#1B1B1E",
+      "27": "#B06A3B",
+      "70": "#D4AF37"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ML_Generator_01",
+   "name": "Dynamo with flywheel",
+   "type": "sci-fi/laboratory/generator",
+   "tags": [
+    "belt",
+    "black",
+    "charcoal",
+    "coils",
+    "crank",
+    "dynamo",
+    "electric",
+    "graphite",
+    "gray",
+    "grey",
+    "lab",
+    "laboratory",
+    "light",
+    "mad-science",
+    "sci-fi",
+    "slate-blue",
+    "sound",
+    "unlit",
+    "weathered"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 2484,
+   "size": [
+    1.725,
+    1.28,
+    0.852
+   ],
+   "glb": "models/ML_Generator_01.glb",
+   "thumb": "thumbs/ML_Generator_01.png",
+   "parts": {
+    "Flywheel": {
+     "kind": "spin",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.29,
+      0.72,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Flywheel",
+     "short": "Flywheel",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/ML_Generator_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Flywheel and pulleys",
+     "swatch": 5,
+     "hex": "#8E2F2A"
+    },
+    {
+     "part": "Coils",
+     "swatch": 70,
+     "hex": "#B06A3B",
+     "with": [
+      126
+     ]
+    },
+    {
+     "part": "Frame and skids",
+     "swatch": 3,
+     "hex": "#4A525A",
+     "with": [
+      1
+     ]
+    },
+    {
+     "part": "Fittings",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Lights",
+     "swatch": 152,
+     "hex": "#B98CFF"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Graphite",
+     "hex": "#8E2F2A",
+     "swap": {}
+    },
+    {
+     "name": "Charcoal",
+     "hex": "#5E7F5A",
+     "swap": {
+      "5": "#5E7F5A",
+      "70": "#B06A3B",
+      "126": "#B06A3B",
+      "3": "#5C6066",
+      "1": "#7B5A3C",
+      "27": "#D4AF37",
+      "152": "#B98CFF"
+     },
+     "also": [
+      1
+     ]
+    },
+    {
+     "name": "Gray",
+     "hex": "#1B1B1E",
+     "swap": {
+      "5": "#1B1B1E",
+      "70": "#9A5A3A",
+      "126": "#9A5A3A",
+      "3": "#B8BBBE",
+      "1": "#C9A06A",
+      "27": "#B06A3B",
+      "152": "#B98CFF"
+     },
+     "also": [
+      1
+     ]
+    },
+    {
+     "name": "Black",
+     "hex": "#2F5F8F",
+     "swap": {
+      "5": "#2F5F8F",
+      "70": "#D4AF37",
+      "126": "#D4AF37",
+      "3": "#1B1B1E",
+      "1": "#4A3322",
+      "27": "#A9B4BC",
+      "152": "#B98CFF"
+     },
+     "also": [
+      1
+     ]
+    },
+    {
+     "name": "Slate blue",
+     "hex": "#E0B83A",
+     "swap": {
+      "5": "#E0B83A",
+      "70": "#6B3A28",
+      "126": "#6B3A28",
+      "3": "#5B5F66",
+      "1": "#1B1B1E",
+      "27": "#C9A94A",
+      "152": "#B98CFF"
+     },
+     "also": [
+      1
+     ]
+    },
+    {
+     "name": "Unlit",
+     "hex": "#8E2F2A",
+     "swap": {
+      "5": "#8E2F2A",
+      "70": "#B06A3B",
+      "126": "#9A5530",
+      "3": "#4A525A",
+      "1": "#6B4A2E",
+      "27": "#D4AF37",
+      "152": "#9FC8D8"
+     },
+     "also": [
+      126,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ML_VanDeGraaff_01",
+   "name": "Van de Graaff generator",
+   "type": "sci-fi/laboratory/generator",
+   "tags": [
+    "belt",
+    "crank",
+    "electric",
+    "lab",
+    "laboratory",
+    "light",
+    "mad-science",
+    "navy",
+    "new",
+    "red",
+    "sage",
+    "sci-fi",
+    "sound",
+    "spark",
+    "static",
+    "tan",
+    "teal",
+    "unlit"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1170,
+   "size": [
+    0.595,
+    0.73,
+    0.312
+   ],
+   "glb": "models/ML_VanDeGraaff_01.glb",
+   "thumb": "thumbs/ML_VanDeGraaff_01.png",
+   "parts": {
+    "Crank": {
+     "kind": "spin",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      -0.19,
+      0.076,
+      0.133
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Crank",
+     "short": "Crank",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/ML_VanDeGraaff_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Case",
+     "swatch": 89,
+     "hex": "#5FA5A0",
+     "with": [
+      3
+     ]
+    },
+    {
+     "part": "Globes",
+     "swatch": 2,
+     "hex": "#A9B4BC",
+     "with": [
+      59
+     ]
+    },
+    {
+     "part": "Belt",
+     "swatch": 13,
+     "hex": "#B8443B",
+     "with": [
+      15
+     ]
+    },
+    {
+     "part": "Collars",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Lights",
+     "swatch": 14,
+     "hex": "#6FE8E0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#8E2F2A",
+     "swap": {
+      "89": "#8E2F2A",
+      "3": "#8E2F2A",
+      "2": "#B8BBBE",
+      "59": "#B8BBBE",
+      "13": "#1B1B1E",
+      "15": "#1B1B1E",
+      "27": "#D4AF37",
+      "14": "#B98CFF"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#C9A06A",
+     "swap": {
+      "89": "#C9A06A",
+      "3": "#C9A06A",
+      "2": "#B06A3B",
+      "59": "#B06A3B",
+      "13": "#9A5530",
+      "15": "#9A5530",
+      "27": "#4A525A",
+      "14": "#6FE8E0"
+     }
+    },
+    {
+     "name": "Navy",
+     "hex": "#2B3A55",
+     "swap": {
+      "89": "#2B3A55",
+      "3": "#2B3A55",
+      "2": "#A9B4BC",
+      "59": "#A9B4BC",
+      "13": "#E0B83A",
+      "15": "#E0B83A",
+      "27": "#B06A3B",
+      "14": "#B98CFF"
+     }
+    },
+    {
+     "name": "Sage",
+     "hex": "#5E7F5A",
+     "swap": {
+      "89": "#5E7F5A",
+      "3": "#5E7F5A",
+      "2": "#D4AF37",
+      "59": "#D4AF37",
+      "13": "#1B1B1E",
+      "15": "#1B1B1E",
+      "27": "#B06A3B",
+      "14": "#5DF28A"
+     }
+    },
+    {
+     "name": "Unlit",
+     "hex": "#5FA5A0",
+     "swap": {
+      "89": "#5FA5A0",
+      "3": "#4A525A",
+      "2": "#A9B4BC",
+      "59": "#EDEDE8",
+      "13": "#B8443B",
+      "15": "#2E2E32",
+      "27": "#D4AF37",
+      "14": "#9FC8D8"
+     },
+     "also": [
+      3,
+      59,
+      15
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ML_Flasks_01",
+   "name": "Three flasks",
+   "type": "sci-fi/laboratory/glassware",
+   "tags": [
+    "chemistry",
+    "cyan",
+    "flask",
+    "fluid",
+    "glass",
+    "green",
+    "lab",
+    "laboratory",
+    "light-blue",
+    "mad-science",
+    "new",
+    "orange",
+    "potion",
+    "sci-fi",
+    "unlit",
+    "violet"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 900,
+   "size": [
+    0.397,
+    0.265,
+    0.162
+   ],
+   "glb": "models/ML_Flasks_01.glb",
+   "thumb": "thumbs/ML_Flasks_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "ML_Flasks_02"
+   ],
+   "paintable": [
+    {
+     "part": "Lights",
+     "swatch": 105,
+     "hex": "#5DF28A",
+     "with": [
+      152,
+      107
+     ]
+    },
+    {
+     "part": "Stoppers and ring",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#5DF28A",
+     "swap": {}
+    },
+    {
+     "name": "Cyan",
+     "hex": "#6FE8E0",
+     "swap": {
+      "105": "#6FE8E0",
+      "152": "#8CC8E8",
+      "107": "#B98CFF",
+      "35": "#9A5530"
+     },
+     "also": [
+      152,
+      107
+     ]
+    },
+    {
+     "name": "Orange",
+     "hex": "#E8922A",
+     "swap": {
+      "105": "#E8922A",
+      "152": "#FF4B3E",
+      "107": "#FFB938",
+      "35": "#4A3322"
+     },
+     "also": [
+      152,
+      107
+     ]
+    },
+    {
+     "name": "Light blue",
+     "hex": "#8CC8E8",
+     "swap": {
+      "105": "#8CC8E8",
+      "152": "#5DF28A",
+      "107": "#6FE8E0",
+      "35": "#D9B957"
+     },
+     "also": [
+      152,
+      107
+     ]
+    },
+    {
+     "name": "Violet",
+     "hex": "#B98CFF",
+     "swap": {
+      "105": "#B98CFF",
+      "152": "#6FE8E0",
+      "107": "#5DF28A",
+      "35": "#1B1B1E"
+     },
+     "also": [
+      152,
+      107
+     ]
+    },
+    {
+     "name": "Unlit",
+     "hex": "#2F6B3E",
+     "swap": {
+      "105": "#2F6B3E",
+      "152": "#9FC8D8",
+      "107": "#5A3A1E",
+      "35": "#C49A5E"
+     },
+     "also": [
+      152,
+      107
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ML_Flasks_02",
+   "name": "Three-necked flask on a tripod",
+   "type": "sci-fi/laboratory/glassware",
+   "tags": [
+    "burner",
+    "chemistry",
+    "cyan",
+    "flame",
+    "flask",
+    "glass",
+    "green",
+    "lab",
+    "laboratory",
+    "light",
+    "light-blue",
+    "mad-science",
+    "new",
+    "orange",
+    "sci-fi",
+    "sound",
+    "tripod",
+    "unlit",
+    "violet"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1096,
+   "size": [
+    0.259,
+    0.403,
+    0.25
+   ],
+   "glb": "models/ML_Flasks_02.glb",
+   "thumb": "thumbs/ML_Flasks_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "ML_Flasks_01"
+   ],
+   "interactions": "models/ML_Flasks_02.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Lights",
+     "swatch": 152,
+     "hex": "#B98CFF",
+     "with": [
+      107,
+      106
+     ]
+    },
+    {
+     "part": "Tripod",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Tube",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    },
+    {
+     "part": "Stoppers",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    },
+    {
+     "part": "Burner",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Violet",
+     "hex": "#B98CFF",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#5DF28A",
+     "swap": {
+      "152": "#5DF28A",
+      "107": "#FFB938",
+      "106": "#FF4B3E",
+      "3": "#1B1B1E",
+      "15": "#B06A3B",
+      "35": "#9A5530",
+      "27": "#A9B4BC"
+     },
+     "also": [
+      107,
+      106
+     ]
+    },
+    {
+     "name": "Light blue",
+     "hex": "#8CC8E8",
+     "swap": {
+      "152": "#8CC8E8",
+      "107": "#FFB938",
+      "106": "#FF4B3E",
+      "3": "#5C6066",
+      "15": "#1B1B1E",
+      "35": "#4A3322",
+      "27": "#B06A3B"
+     },
+     "also": [
+      107,
+      106
+     ]
+    },
+    {
+     "name": "Orange",
+     "hex": "#E8922A",
+     "swap": {
+      "152": "#E8922A",
+      "107": "#FFB938",
+      "106": "#FF4B3E",
+      "3": "#6B3A28",
+      "15": "#5B5F66",
+      "35": "#D9B957",
+      "27": "#C9A94A"
+     },
+     "also": [
+      107,
+      106
+     ]
+    },
+    {
+     "name": "Cyan",
+     "hex": "#6FE8E0",
+     "swap": {
+      "152": "#6FE8E0",
+      "107": "#FFB938",
+      "106": "#FF4B3E",
+      "3": "#5B5F66",
+      "15": "#6B3A28",
+      "35": "#1B1B1E",
+      "27": "#B8BBBE"
+     },
+     "also": [
+      107,
+      106
+     ]
+    },
+    {
+     "name": "Unlit",
+     "hex": "#9FC8D8",
+     "swap": {
+      "152": "#9FC8D8",
+      "107": "#5A3A1E",
+      "106": "#5A3A1E",
+      "3": "#4A525A",
+      "15": "#2E2E32",
+      "35": "#C49A5E",
+      "27": "#D4AF37"
+     },
+     "also": [
+      107,
+      106
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ML_TestTubes_01",
+   "name": "Test tube rack",
+   "type": "sci-fi/laboratory/glassware",
+   "tags": [
+    "chemistry",
+    "chestnut",
+    "fluid",
+    "glass",
+    "gold",
+    "lab",
+    "laboratory",
+    "mad-science",
+    "new",
+    "potion",
+    "rack",
+    "sand",
+    "sci-fi",
+    "slate-blue",
+    "tan",
+    "tubes",
+    "unlit"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1160,
+   "size": [
+    0.304,
+    0.209,
+    0.1
+   ],
+   "glb": "models/ML_TestTubes_01.glb",
+   "thumb": "thumbs/ML_TestTubes_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Rack",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Rack ends",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    },
+    {
+     "part": "Lights",
+     "swatch": 105,
+     "hex": "#5DF28A",
+     "with": [
+      152,
+      107
+     ]
+    }
+   ],
+   "paints": [
+    {
+     "name": "Tan",
+     "hex": "#C9A06A",
+     "swap": {}
+    },
+    {
+     "name": "Chestnut",
+     "hex": "#7B5A3C",
+     "swap": {
+      "0": "#7B5A3C",
+      "1": "#4A3322",
+      "105": "#6FE8E0",
+      "152": "#FF4B3E",
+      "107": "#8CC8E8"
+     },
+     "also": [
+      152,
+      107
+     ]
+    },
+    {
+     "name": "Slate blue",
+     "hex": "#5B5F66",
+     "swap": {
+      "0": "#5B5F66",
+      "1": "#1B1B1E",
+      "105": "#B98CFF",
+      "152": "#6FE8E0",
+      "107": "#5DF28A"
+     },
+     "also": [
+      152,
+      107
+     ]
+    },
+    {
+     "name": "Gold",
+     "hex": "#D4AF37",
+     "swap": {
+      "0": "#D4AF37",
+      "1": "#4A525A",
+      "105": "#8CC8E8",
+      "152": "#E8922A",
+      "107": "#B98CFF"
+     },
+     "also": [
+      152,
+      107
+     ]
+    },
+    {
+     "name": "Sand",
+     "hex": "#C49A5E",
+     "swap": {
+      "0": "#C49A5E",
+      "1": "#9A5530",
+      "105": "#E8922A",
+      "152": "#5DF28A",
+      "107": "#6FE8E0"
+     },
+     "also": [
+      152,
+      107
+     ]
+    },
+    {
+     "name": "Unlit",
+     "hex": "#C9A06A",
+     "swap": {
+      "0": "#C9A06A",
+      "1": "#6B4A2E",
+      "105": "#2F6B3E",
+      "152": "#9FC8D8",
+      "107": "#5A3A1E"
+     },
+     "also": [
+      152,
+      107
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ML_Oscilloscope_01",
+   "name": "Oscilloscope",
+   "type": "sci-fi/laboratory/instrument",
+   "tags": [
+    "black",
+    "blue",
+    "control",
+    "furniture",
+    "gray",
+    "grey",
+    "lab",
+    "laboratory",
+    "light",
+    "mad-science",
+    "new",
+    "orange",
+    "probe",
+    "sage",
+    "sci-fi",
+    "scope",
+    "screen",
+    "unlit",
+    "wave"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1100,
+   "size": [
+    0.327,
+    0.368,
+    0.472
+   ],
+   "glb": "models/ML_Oscilloscope_01.glb",
+   "thumb": "thumbs/ML_Oscilloscope_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "interactions": "models/ML_Oscilloscope_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Case",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    },
+    {
+     "part": "Front panel",
+     "swatch": 69,
+     "hex": "#EBDDB5"
+    },
+    {
+     "part": "Bezel and handle posts",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Knobs",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Lights",
+     "swatch": 105,
+     "hex": "#5DF28A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "40": "#B8BBBE",
+      "69": "#5C6066",
+      "27": "#A9B4BC",
+      "7": "#2E2E32",
+      "105": "#6FE8E0"
+     }
+    },
+    {
+     "name": "Sage",
+     "hex": "#5E7F5A",
+     "swap": {
+      "40": "#5E7F5A",
+      "69": "#EDEDE8",
+      "27": "#B06A3B",
+      "7": "#4A3322",
+      "105": "#FFB938"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "40": "#1B1B1E",
+      "69": "#A9B4BC",
+      "27": "#C9A94A",
+      "7": "#8E2F2A",
+      "105": "#5DF28A"
+     }
+    },
+    {
+     "name": "Orange",
+     "hex": "#E8922A",
+     "swap": {
+      "40": "#E8922A",
+      "69": "#F0EFE8",
+      "27": "#4A525A",
+      "7": "#5B5F66",
+      "105": "#FF4B3E"
+     }
+    },
+    {
+     "name": "Unlit",
+     "hex": "#2F5F8F",
+     "swap": {
+      "40": "#2F5F8F",
+      "69": "#EBDDB5",
+      "27": "#D4AF37",
+      "7": "#1B1B1E",
+      "105": "#2F6B3E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ML_Periscope_01",
+   "name": "Periscope",
+   "type": "sci-fi/laboratory/instrument",
+   "tags": [
+    "black",
+    "black-and-sage",
+    "charcoal",
+    "control",
+    "eyepieces",
+    "furniture",
+    "graphite",
+    "handles",
+    "lab",
+    "laboratory",
+    "light",
+    "mad-science",
+    "mahogany",
+    "new",
+    "pole",
+    "sci-fi",
+    "tube",
+    "unlit"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1808,
+   "size": [
+    0.7,
+    2.5,
+    0.55
+   ],
+   "glb": "models/ML_Periscope_01.glb",
+   "thumb": "thumbs/ML_Periscope_01.png",
+   "parts": {
+    "Handle1": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      -0.21,
+      1.48,
+      -0.0
+     ],
+     "limit": -90,
+     "rest": 0.0,
+     "label": "Handle 1",
+     "short": "Handle 1",
+     "group": "Other"
+    },
+    "Handle2": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.21,
+      1.48,
+      -0.0
+     ],
+     "limit": 90,
+     "rest": 0.0,
+     "label": "Handle 2",
+     "short": "Handle 2",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/ML_Periscope_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Tube",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Eyepiece box",
+     "swatch": 130,
+     "hex": "#5C6066"
+    },
+    {
+     "part": "Pole and foot",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Grips",
+     "swatch": 1,
+     "hex": "#6B4A2E",
+     "with": [
+      15
+     ]
+    },
+    {
+     "part": "Lights",
+     "swatch": 107,
+     "hex": "#FFB938"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Graphite",
+     "hex": "#D4AF37",
+     "swap": {}
+    },
+    {
+     "name": "Charcoal",
+     "hex": "#B06A3B",
+     "swap": {
+      "27": "#B06A3B",
+      "130": "#1B1B1E",
+      "3": "#5C6066",
+      "1": "#C9A06A",
+      "15": "#C9A06A",
+      "107": "#5DF28A"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#A9B4BC",
+     "swap": {
+      "27": "#A9B4BC",
+      "130": "#5B5F66",
+      "3": "#1B1B1E",
+      "1": "#2E2E32",
+      "15": "#2E2E32",
+      "107": "#FF4B3E"
+     }
+    },
+    {
+     "name": "Black and sage",
+     "hex": "#5E7F5A",
+     "swap": {
+      "27": "#5E7F5A",
+      "130": "#4F7A32",
+      "3": "#1B1B1E",
+      "1": "#9A5530",
+      "15": "#9A5530",
+      "107": "#FFB938"
+     }
+    },
+    {
+     "name": "Mahogany",
+     "hex": "#B8BBBE",
+     "swap": {
+      "27": "#B8BBBE",
+      "130": "#2B3A55",
+      "3": "#6B3A28",
+      "1": "#4A3322",
+      "15": "#4A3322",
+      "107": "#6FE8E0"
+     }
+    },
+    {
+     "name": "Unlit",
+     "hex": "#D4AF37",
+     "swap": {
+      "27": "#D4AF37",
+      "130": "#5C6066",
+      "3": "#4A525A",
+      "1": "#6B4A2E",
+      "15": "#2E2E32",
+      "107": "#5A3A1E"
+     },
+     "also": [
+      15
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ML_RadarScope_01",
+   "name": "Radar set",
+   "type": "sci-fi/laboratory/instrument",
+   "tags": [
+    "black",
+    "brown",
+    "charcoal",
+    "control",
+    "furniture",
+    "graphite",
+    "hood",
+    "lab",
+    "laboratory",
+    "light",
+    "mad-science",
+    "new",
+    "radar",
+    "sci-fi",
+    "screen",
+    "slate-blue",
+    "sound",
+    "sweep",
+    "unlit",
+    "wheel"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1504,
+   "size": [
+    0.588,
+    1.211,
+    0.613
+   ],
+   "glb": "models/ML_RadarScope_01.glb",
+   "thumb": "thumbs/ML_RadarScope_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "interactions": "models/ML_RadarScope_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Case",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Pedestal",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Bezel and wheel",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Lights",
+     "swatch": 105,
+     "hex": "#5DF28A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Graphite",
+     "hex": "#4F7A32",
+     "swap": {}
+    },
+    {
+     "name": "Charcoal",
+     "hex": "#B8BBBE",
+     "swap": {
+      "50": "#B8BBBE",
+      "3": "#5C6066",
+      "27": "#A9B4BC",
+      "105": "#6FE8E0"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#2B3A55",
+     "swap": {
+      "50": "#2B3A55",
+      "3": "#1B1B1E",
+      "27": "#B06A3B",
+      "105": "#6FE8E0"
+     }
+    },
+    {
+     "name": "Brown",
+     "hex": "#C49A5E",
+     "swap": {
+      "50": "#C49A5E",
+      "3": "#6B4A2E",
+      "27": "#C9A94A",
+      "105": "#FFB938"
+     }
+    },
+    {
+     "name": "Slate blue",
+     "hex": "#8E2F2A",
+     "swap": {
+      "50": "#8E2F2A",
+      "3": "#5B5F66",
+      "27": "#A9B4BC",
+      "105": "#FFB938"
+     }
+    },
+    {
+     "name": "Unlit",
+     "hex": "#4F7A32",
+     "swap": {
+      "50": "#4F7A32",
+      "3": "#4A525A",
+      "27": "#D4AF37",
+      "105": "#2F6B3E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ML_PlasmaGlobe_01",
+   "name": "Plasma globe",
+   "type": "sci-fi/laboratory/lamp",
+   "tags": [
+    "black",
+    "brown",
+    "chestnut",
+    "chocolate",
+    "electric",
+    "glass",
+    "lab",
+    "laboratory",
+    "light",
+    "lightning",
+    "mad-science",
+    "new",
+    "sci-fi",
+    "sound",
+    "tan",
+    "threads",
+    "unlit"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1074,
+   "size": [
+    0.281,
+    0.379,
+    0.294
+   ],
+   "glb": "models/ML_PlasmaGlobe_01.glb",
+   "thumb": "thumbs/ML_PlasmaGlobe_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "interactions": "models/ML_PlasmaGlobe_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Foot",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    },
+    {
+     "part": "Collar and cap",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Knob",
+     "swatch": 5,
+     "hex": "#8E2F2A"
+    },
+    {
+     "part": "Lights",
+     "swatch": 152,
+     "hex": "#B98CFF",
+     "with": [
+      14
+     ]
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown",
+     "hex": "#6B4A2E",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "1": "#1B1B1E",
+      "27": "#A9B4BC",
+      "5": "#2F6F9F",
+      "152": "#6FE8E0",
+      "14": "#B98CFF"
+     },
+     "also": [
+      14
+     ]
+    },
+    {
+     "name": "Chestnut",
+     "hex": "#7B5A3C",
+     "swap": {
+      "1": "#7B5A3C",
+      "27": "#B06A3B",
+      "5": "#1B1B1E",
+      "152": "#5DF28A",
+      "14": "#FFB938"
+     },
+     "also": [
+      14
+     ]
+    },
+    {
+     "name": "Chocolate",
+     "hex": "#4A3322",
+     "swap": {
+      "1": "#4A3322",
+      "27": "#C9A94A",
+      "5": "#4F7A32",
+      "152": "#FFB938",
+      "14": "#FF4B3E"
+     },
+     "also": [
+      14
+     ]
+    },
+    {
+     "name": "Tan",
+     "hex": "#C9A06A",
+     "swap": {
+      "1": "#C9A06A",
+      "27": "#4A525A",
+      "5": "#1B1B1E",
+      "152": "#FF4B3E",
+      "14": "#FFB938"
+     },
+     "also": [
+      14
+     ]
+    },
+    {
+     "name": "Unlit",
+     "hex": "#6B4A2E",
+     "swap": {
+      "1": "#6B4A2E",
+      "27": "#D4AF37",
+      "5": "#8E2F2A",
+      "152": "#9FC8D8",
+      "14": "#9FC8D8"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ML_ReelComputer_01",
+   "name": "Reel computer cabinet",
+   "type": "sci-fi/laboratory/machine",
+   "tags": [
+    "control",
+    "cream",
+    "furniture",
+    "gray",
+    "grey",
+    "lab",
+    "laboratory",
+    "lamps",
+    "light",
+    "mad-science",
+    "navy",
+    "new",
+    "olive",
+    "reels",
+    "sci-fi",
+    "sound",
+    "switches",
+    "tape",
+    "teal",
+    "unlit"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 2360,
+   "size": [
+    0.84,
+    1.852,
+    0.695
+   ],
+   "glb": "models/ML_ReelComputer_01.glb",
+   "thumb": "thumbs/ML_ReelComputer_01.png",
+   "parts": {
+    "Reel1": {
+     "kind": "spin",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      -0.18,
+      1.56,
+      0.26
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Reel 1",
+     "short": "Reel 1",
+     "group": "Other"
+    },
+    "Reel2": {
+     "kind": "spin",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.18,
+      1.56,
+      0.26
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Reel 2",
+     "short": "Reel 2",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/ML_ReelComputer_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Cabinet",
+     "swatch": 69,
+     "hex": "#EBDDB5"
+    },
+    {
+     "part": "Front panels",
+     "swatch": 130,
+     "hex": "#5C6066",
+     "with": [
+      3
+     ]
+    },
+    {
+     "part": "Reels",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Tape",
+     "swatch": 126,
+     "hex": "#9A5530"
+    },
+    {
+     "part": "Lights",
+     "swatch": 107,
+     "hex": "#FFB938"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Cream",
+     "hex": "#EBDDB5",
+     "swap": {}
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "69": "#B8BBBE",
+      "130": "#5B5F66",
+      "3": "#5B5F66",
+      "2": "#EDEDE8",
+      "126": "#6B3A28",
+      "107": "#5DF28A"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "69": "#5FA5A0",
+      "130": "#4A525A",
+      "3": "#4A525A",
+      "2": "#EBDDB5",
+      "126": "#1B1B1E",
+      "107": "#FF4B3E"
+     }
+    },
+    {
+     "name": "Olive",
+     "hex": "#4F7A32",
+     "swap": {
+      "69": "#4F7A32",
+      "130": "#6B4A2E",
+      "3": "#6B4A2E",
+      "2": "#D4AF37",
+      "126": "#6B3A28",
+      "107": "#FFB938"
+     }
+    },
+    {
+     "name": "Navy",
+     "hex": "#2B3A55",
+     "swap": {
+      "69": "#2B3A55",
+      "130": "#1B1B1E",
+      "3": "#1B1B1E",
+      "2": "#B8BBBE",
+      "126": "#C49A5E",
+      "107": "#6FE8E0"
+     }
+    },
+    {
+     "name": "Unlit",
+     "hex": "#EBDDB5",
+     "swap": {
+      "69": "#EBDDB5",
+      "130": "#5C6066",
+      "3": "#4A525A",
+      "2": "#A9B4BC",
+      "126": "#9A5530",
+      "107": "#5A3A1E"
+     },
+     "also": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ML_ShrinkRay_01",
+   "name": "Shrink ray",
+   "type": "sci-fi/laboratory/machine",
+   "tags": [
+    "apparatus",
+    "beam",
+    "brown",
+    "cart",
+    "chestnut",
+    "chocolate",
+    "coil",
+    "dish",
+    "lab",
+    "laboratory",
+    "levers",
+    "light",
+    "machine",
+    "mad-science",
+    "new",
+    "sand",
+    "sci-fi",
+    "sound",
+    "tan",
+    "unlit"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 2760,
+   "size": [
+    1.09,
+    1.935,
+    1.647
+   ],
+   "glb": "models/ML_ShrinkRay_01.glb",
+   "thumb": "thumbs/ML_ShrinkRay_01.png",
+   "parts": {
+    "Head": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.72,
+      -0.38
+     ],
+     "limit": -26,
+     "rest": 0.0,
+     "label": "Head",
+     "short": "Head",
+     "group": "Other"
+    },
+    "Lever": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.27,
+      0.81,
+      -0.57
+     ],
+     "limit": 55,
+     "rest": 0.0,
+     "label": "Lever",
+     "short": "Lever",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/ML_ShrinkRay_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Mast and box",
+     "swatch": 57,
+     "hex": "#C9A43A"
+    },
+    {
+     "part": "Dish and coils",
+     "swatch": 70,
+     "hex": "#B06A3B",
+     "with": [
+      27
+     ]
+    },
+    {
+     "part": "Frame",
+     "swatch": 3,
+     "hex": "#4A525A",
+     "with": [
+      2
+     ]
+    },
+    {
+     "part": "Deck",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Lights",
+     "swatch": 105,
+     "hex": "#5DF28A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Tan",
+     "hex": "#C9A43A",
+     "swap": {}
+    },
+    {
+     "name": "Brown",
+     "hex": "#5E7F5A",
+     "swap": {
+      "57": "#5E7F5A",
+      "70": "#D4AF37",
+      "27": "#D4AF37",
+      "3": "#1B1B1E",
+      "2": "#1B1B1E",
+      "0": "#6B4A2E",
+      "105": "#6FE8E0"
+     }
+    },
+    {
+     "name": "Sand",
+     "hex": "#8E2F2A",
+     "swap": {
+      "57": "#8E2F2A",
+      "70": "#C9A94A",
+      "27": "#C9A94A",
+      "3": "#5C6066",
+      "2": "#5C6066",
+      "0": "#C49A5E",
+      "105": "#FFB938"
+     }
+    },
+    {
+     "name": "Chestnut",
+     "hex": "#2F5F8F",
+     "swap": {
+      "57": "#2F5F8F",
+      "70": "#A9B4BC",
+      "27": "#A9B4BC",
+      "3": "#1B1B1E",
+      "2": "#1B1B1E",
+      "0": "#7B5A3C",
+      "105": "#B98CFF"
+     }
+    },
+    {
+     "name": "Chocolate",
+     "hex": "#B8BBBE",
+     "swap": {
+      "57": "#B8BBBE",
+      "70": "#D4AF37",
+      "27": "#D4AF37",
+      "3": "#6B3A28",
+      "2": "#6B3A28",
+      "0": "#4A3322",
+      "105": "#FF4B3E"
+     }
+    },
+    {
+     "name": "Unlit",
+     "hex": "#C9A43A",
+     "swap": {
+      "57": "#C9A43A",
+      "70": "#B06A3B",
+      "27": "#D4AF37",
+      "3": "#4A525A",
+      "2": "#A9B4BC",
+      "0": "#C9A06A",
+      "105": "#2F6B3E"
+     },
+     "also": [
+      27,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ML_SwapHelmets_01",
+   "name": "Mind-swap chairs",
+   "type": "sci-fi/laboratory/machine",
+   "tags": [
+    "apparatus",
+    "black",
+    "brain",
+    "brown",
+    "cables",
+    "chestnut",
+    "chocolate",
+    "helmets",
+    "lab",
+    "laboratory",
+    "light",
+    "machine",
+    "mad-science",
+    "sand",
+    "sci-fi",
+    "sound",
+    "switch",
+    "unlit",
+    "weathered"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 3918,
+   "size": [
+    2.36,
+    1.718,
+    0.967
+   ],
+   "glb": "models/ML_SwapHelmets_01.glb",
+   "thumb": "thumbs/ML_SwapHelmets_01.png",
+   "parts": {
+    "HelmetLeft": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      -0.23,
+      1.55,
+      -0.0
+     ],
+     "limit": 38,
+     "rest": 0.0,
+     "label": "Left helmet",
+     "short": "Left helmet",
+     "group": "Other"
+    },
+    "HelmetRight": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.23,
+      1.55,
+      -0.0
+     ],
+     "limit": -38,
+     "rest": 0.0,
+     "label": "Right helmet",
+     "short": "Right helmet",
+     "group": "Other"
+    },
+    "Switch": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.56,
+      0.385
+     ],
+     "limit": 85,
+     "rest": 0.0,
+     "label": "Switch",
+     "short": "Switch",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/ML_SwapHelmets_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Machine case",
+     "swatch": 130,
+     "hex": "#5C6066",
+     "with": [
+      3
+     ]
+    },
+    {
+     "part": "Seats",
+     "swatch": 126,
+     "hex": "#9A5530"
+    },
+    {
+     "part": "Frame",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    },
+    {
+     "part": "Helmets",
+     "swatch": 70,
+     "hex": "#B06A3B",
+     "with": [
+      27
+     ]
+    },
+    {
+     "part": "Lights",
+     "swatch": 14,
+     "hex": "#6FE8E0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown",
+     "hex": "#5C6066",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#4F7A32",
+     "swap": {
+      "130": "#4F7A32",
+      "3": "#4F7A32",
+      "126": "#5E7F5A",
+      "1": "#1B1B1E",
+      "70": "#D4AF37",
+      "27": "#D4AF37",
+      "14": "#5DF28A"
+     }
+    },
+    {
+     "name": "Chestnut",
+     "hex": "#8E2F2A",
+     "swap": {
+      "130": "#8E2F2A",
+      "3": "#8E2F2A",
+      "126": "#9A3A38",
+      "1": "#7B5A3C",
+      "70": "#C9A94A",
+      "27": "#C9A94A",
+      "14": "#FFB938"
+     }
+    },
+    {
+     "name": "Chocolate",
+     "hex": "#2F5F8F",
+     "swap": {
+      "130": "#2F5F8F",
+      "3": "#2F5F8F",
+      "126": "#56708F",
+      "1": "#4A3322",
+      "70": "#A9B4BC",
+      "27": "#A9B4BC",
+      "14": "#B98CFF"
+     }
+    },
+    {
+     "name": "Sand",
+     "hex": "#1B1B1E",
+     "swap": {
+      "130": "#1B1B1E",
+      "3": "#1B1B1E",
+      "126": "#8A8D91",
+      "1": "#C49A5E",
+      "70": "#9A5A3A",
+      "27": "#9A5A3A",
+      "14": "#FF4B3E"
+     }
+    },
+    {
+     "name": "Unlit",
+     "hex": "#5C6066",
+     "swap": {
+      "130": "#5C6066",
+      "3": "#4A525A",
+      "126": "#9A5530",
+      "1": "#6B4A2E",
+      "70": "#B06A3B",
+      "27": "#D4AF37",
+      "14": "#9FC8D8"
+     },
+     "also": [
+      3,
+      27
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ML_TimeChair_01",
+   "name": "Time machine chair",
+   "type": "sci-fi/laboratory/machine",
+   "tags": [
+    "apparatus",
+    "black",
+    "brown",
+    "chestnut",
+    "chocolate",
+    "dial",
+    "hoops",
+    "lab",
+    "laboratory",
+    "lever",
+    "light",
+    "machine",
+    "mad-science",
+    "new",
+    "sci-fi",
+    "seat",
+    "slate-blue",
+    "sound",
+    "travel",
+    "unlit"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 2806,
+   "size": [
+    1.328,
+    1.97,
+    1.573
+   ],
+   "glb": "models/ML_TimeChair_01.glb",
+   "thumb": "thumbs/ML_TimeChair_01.png",
+   "parts": {
+    "Dial": {
+     "kind": "spin",
+     "axis": [
+      -0.57357645,
+      0.0,
+      -0.81915206
+     ],
+     "pivot": [
+      0.35,
+      0.84,
+      0.37
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Dial",
+     "short": "Dial",
+     "group": "Other"
+    },
+    "Lever": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.43,
+      0.55,
+      0.05
+     ],
+     "limit": 40,
+     "rest": 0.0,
+     "label": "Lever",
+     "short": "Lever",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/ML_TimeChair_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Upholstery",
+     "swatch": 56,
+     "hex": "#5E7F5A"
+    },
+    {
+     "part": "Hoops",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Windings",
+     "swatch": 70,
+     "hex": "#B06A3B"
+    },
+    {
+     "part": "Frame",
+     "swatch": 1,
+     "hex": "#6B4A2E",
+     "with": [
+      0
+     ]
+    },
+    {
+     "part": "Lights",
+     "swatch": 107,
+     "hex": "#FFB938"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown",
+     "hex": "#5E7F5A",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#9A3A38",
+     "swap": {
+      "56": "#9A3A38",
+      "27": "#C9A94A",
+      "70": "#9A5A3A",
+      "1": "#1B1B1E",
+      "0": "#1B1B1E",
+      "107": "#6FE8E0"
+     }
+    },
+    {
+     "name": "Chocolate",
+     "hex": "#56708F",
+     "swap": {
+      "56": "#56708F",
+      "27": "#A9B4BC",
+      "70": "#D4AF37",
+      "1": "#4A3322",
+      "0": "#4A3322",
+      "107": "#B98CFF"
+     }
+    },
+    {
+     "name": "Chestnut",
+     "hex": "#9A5530",
+     "swap": {
+      "56": "#9A5530",
+      "27": "#B06A3B",
+      "70": "#C9A94A",
+      "1": "#7B5A3C",
+      "0": "#7B5A3C",
+      "107": "#5DF28A"
+     }
+    },
+    {
+     "name": "Slate blue",
+     "hex": "#1B1B1E",
+     "swap": {
+      "56": "#1B1B1E",
+      "27": "#B8BBBE",
+      "70": "#6B3A28",
+      "1": "#5B5F66",
+      "0": "#5B5F66",
+      "107": "#FF4B3E"
+     }
+    },
+    {
+     "name": "Unlit",
+     "hex": "#5E7F5A",
+     "swap": {
+      "56": "#5E7F5A",
+      "27": "#D4AF37",
+      "70": "#B06A3B",
+      "1": "#6B4A2E",
+      "0": "#C9A06A",
+      "107": "#5A3A1E"
+     },
+     "also": [
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ML_WeatherMachine_01",
+   "name": "Weather machine",
+   "type": "sci-fi/laboratory/machine",
+   "tags": [
+    "apparatus",
+    "black",
+    "blue",
+    "boiler",
+    "cloud",
+    "cream",
+    "lab",
+    "laboratory",
+    "light",
+    "lightning",
+    "machine",
+    "mad-science",
+    "rain",
+    "red",
+    "sage",
+    "sci-fi",
+    "sound",
+    "unlit",
+    "vane",
+    "weathered"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 2646,
+   "size": [
+    1.43,
+    2.216,
+    1.032
+   ],
+   "glb": "models/ML_WeatherMachine_01.glb",
+   "thumb": "thumbs/ML_WeatherMachine_01.png",
+   "parts": {
+    "Cups": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.47,
+      2.16,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Cups",
+     "short": "Cups",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/ML_WeatherMachine_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Boiler",
+     "swatch": 40,
+     "hex": "#2F5F8F",
+     "with": [
+      3
+     ]
+    },
+    {
+     "part": "Horn and bands",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Cups and tank",
+     "swatch": 70,
+     "hex": "#B06A3B"
+    },
+    {
+     "part": "Cloud",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "Lights",
+     "swatch": 107,
+     "hex": "#FFB938"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "Sage",
+     "hex": "#5E7F5A",
+     "swap": {
+      "40": "#5E7F5A",
+      "3": "#5E7F5A",
+      "27": "#B06A3B",
+      "70": "#9A5A3A",
+      "68": "#EDEDE8",
+      "107": "#5DF28A"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#8E2F2A",
+     "swap": {
+      "40": "#8E2F2A",
+      "3": "#8E2F2A",
+      "27": "#C9A94A",
+      "70": "#A9B4BC",
+      "68": "#EBDDB5",
+      "107": "#6FE8E0"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "40": "#1B1B1E",
+      "3": "#1B1B1E",
+      "27": "#A9B4BC",
+      "70": "#D4AF37",
+      "68": "#B8BBBE",
+      "107": "#B98CFF"
+     }
+    },
+    {
+     "name": "Cream",
+     "hex": "#EBDDB5",
+     "swap": {
+      "40": "#EBDDB5",
+      "3": "#EBDDB5",
+      "27": "#9A5A3A",
+      "70": "#6B3A28",
+      "68": "#B8BBBE",
+      "107": "#FF4B3E"
+     }
+    },
+    {
+     "name": "Unlit",
+     "hex": "#2F5F8F",
+     "swap": {
+      "40": "#2F5F8F",
+      "3": "#4A525A",
+      "27": "#D4AF37",
+      "70": "#B06A3B",
+      "68": "#F2F2EE",
+      "107": "#5A3A1E"
+     },
+     "also": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ML_LightningRod_01",
+   "name": "Lightning mast with winch",
+   "type": "sci-fi/laboratory/mast",
+   "tags": [
+    "charcoal",
+    "electric",
+    "gray",
+    "grey",
+    "insulators",
+    "lab",
+    "laboratory",
+    "light",
+    "mad-science",
+    "red",
+    "rod",
+    "rust",
+    "sage",
+    "sci-fi",
+    "sound",
+    "spark",
+    "unlit",
+    "weathered",
+    "winch"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 2476,
+   "size": [
+    1.0,
+    3.2,
+    1.0
+   ],
+   "glb": "models/ML_LightningRod_01.glb",
+   "thumb": "thumbs/ML_LightningRod_01.png",
+   "parts": {
+    "Winch": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.12,
+      0.18
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Winch",
+     "short": "Winch",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/ML_LightningRod_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Mast",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    },
+    {
+     "part": "Insulators",
+     "swatch": 59,
+     "hex": "#EDEDE8"
+    },
+    {
+     "part": "Tip and winch",
+     "swatch": 27,
+     "hex": "#D4AF37",
+     "with": [
+      10
+     ]
+    },
+    {
+     "part": "Braces and cable",
+     "swatch": 3,
+     "hex": "#4A525A",
+     "with": [
+      15
+     ]
+    },
+    {
+     "part": "Lights",
+     "swatch": 152,
+     "hex": "#B98CFF"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {}
+    },
+    {
+     "name": "Charcoal",
+     "hex": "#5C6066",
+     "swap": {
+      "129": "#5C6066",
+      "59": "#EBDDB5",
+      "27": "#B06A3B",
+      "10": "#C49A5E",
+      "3": "#1B1B1E",
+      "15": "#1B1B1E",
+      "152": "#B98CFF"
+     },
+     "also": [
+      10
+     ]
+    },
+    {
+     "name": "Red",
+     "hex": "#8E2F2A",
+     "swap": {
+      "129": "#8E2F2A",
+      "59": "#EDEDE8",
+      "27": "#C9A94A",
+      "10": "#D9B957",
+      "3": "#1B1B1E",
+      "15": "#1B1B1E",
+      "152": "#B98CFF"
+     },
+     "also": [
+      10
+     ]
+    },
+    {
+     "name": "Sage",
+     "hex": "#5E7F5A",
+     "swap": {
+      "129": "#5E7F5A",
+      "59": "#F2F2EE",
+      "27": "#D4AF37",
+      "10": "#D8BE6A",
+      "3": "#4F7A32",
+      "15": "#4F7A32",
+      "152": "#B98CFF"
+     },
+     "also": [
+      10
+     ]
+    },
+    {
+     "name": "Rust",
+     "hex": "#9A5A3A",
+     "swap": {
+      "129": "#9A5A3A",
+      "59": "#4A3322",
+      "27": "#B06A3B",
+      "10": "#C49A5E",
+      "3": "#6B3A28",
+      "15": "#6B3A28",
+      "152": "#B98CFF"
+     },
+     "also": [
+      10
+     ]
+    },
+    {
+     "name": "Unlit",
+     "hex": "#B8BBBE",
+     "swap": {
+      "129": "#B8BBBE",
+      "59": "#EDEDE8",
+      "27": "#D4AF37",
+      "10": "#D9B957",
+      "3": "#4A525A",
+      "15": "#2E2E32",
+      "152": "#9FC8D8"
+     },
+     "also": [
+      10,
+      15
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ML_FuseBoard_01",
+   "name": "Fuse board",
+   "type": "sci-fi/laboratory/panel",
+   "tags": [
+    "blown",
+    "chestnut",
+    "electric",
+    "fuses",
+    "lab",
+    "laboratory",
+    "mad-science",
+    "meter",
+    "sage",
+    "sci-fi",
+    "slate-blue",
+    "tan",
+    "wall",
+    "weathered",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2292,
+   "size": [
+    0.7,
+    0.81,
+    0.16
+   ],
+   "glb": "models/ML_FuseBoard_01.glb",
+   "thumb": "thumbs/ML_FuseBoard_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "interactions": "models/ML_FuseBoard_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Board",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Molding",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    },
+    {
+     "part": "Fuse holders",
+     "swatch": 59,
+     "hex": "#EDEDE8"
+    },
+    {
+     "part": "Clips and meter",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Wires",
+     "swatch": 13,
+     "hex": "#B8443B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Tan",
+     "hex": "#C9A06A",
+     "swap": {}
+    },
+    {
+     "name": "Slate blue",
+     "hex": "#5B5F66",
+     "swap": {
+      "0": "#5B5F66",
+      "1": "#1B1B1E",
+      "59": "#EDEDE8",
+      "27": "#B06A3B",
+      "13": "#E0B83A"
+     }
+    },
+    {
+     "name": "Chestnut",
+     "hex": "#7B5A3C",
+     "swap": {
+      "0": "#7B5A3C",
+      "1": "#4A3322",
+      "59": "#EBDDB5",
+      "27": "#A9B4BC",
+      "13": "#2F6F9F"
+     }
+    },
+    {
+     "name": "Sage",
+     "hex": "#5E7F5A",
+     "swap": {
+      "0": "#5E7F5A",
+      "1": "#4F7A32",
+      "59": "#EDEDE8",
+      "27": "#C9A94A",
+      "13": "#1B1B1E"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "0": "#F2F2EE",
+      "1": "#4A525A",
+      "59": "#1B1B1E",
+      "27": "#D4AF37",
+      "13": "#B8443B"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ML_GaugePanel_01",
+   "name": "Gauge panel",
+   "type": "sci-fi/laboratory/panel",
+   "tags": [
+    "cream",
+    "dials",
+    "electric",
+    "lab",
+    "laboratory",
+    "mad-science",
+    "pipes",
+    "pressure",
+    "red",
+    "sage",
+    "sci-fi",
+    "slate-blue",
+    "sound",
+    "tan",
+    "valves",
+    "wall",
+    "weathered"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 2452,
+   "size": [
+    0.898,
+    0.7,
+    0.183
+   ],
+   "glb": "models/ML_GaugePanel_01.glb",
+   "thumb": "thumbs/ML_GaugePanel_01.png",
+   "parts": {
+    "Valve1": {
+     "kind": "spin",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      -0.3,
+      -0.235,
+      0.172
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Valve 1",
+     "short": "Valve 1",
+     "group": "Other"
+    },
+    "Valve2": {
+     "kind": "spin",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      -0.07,
+      -0.235,
+      0.172
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Valve 2",
+     "short": "Valve 2",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/ML_GaugePanel_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Panel",
+     "swatch": 56,
+     "hex": "#5E7F5A"
+    },
+    {
+     "part": "Pipes",
+     "swatch": 70,
+     "hex": "#B06A3B"
+    },
+    {
+     "part": "Dials",
+     "swatch": 27,
+     "hex": "#D4AF37",
+     "with": [
+      104
+     ]
+    },
+    {
+     "part": "Valve wheels",
+     "swatch": 5,
+     "hex": "#8E2F2A"
+    },
+    {
+     "part": "Rails",
+     "swatch": 3,
+     "hex": "#4A525A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Sage",
+     "hex": "#5E7F5A",
+     "swap": {}
+    },
+    {
+     "name": "Tan",
+     "hex": "#C9A06A",
+     "swap": {
+      "56": "#C9A06A",
+      "70": "#B06A3B",
+      "27": "#C9A94A",
+      "104": "#C9A94A",
+      "5": "#1B1B1E",
+      "3": "#6B4A2E"
+     }
+    },
+    {
+     "name": "Slate blue",
+     "hex": "#5B5F66",
+     "swap": {
+      "56": "#5B5F66",
+      "70": "#A9B4BC",
+      "27": "#B06A3B",
+      "104": "#B06A3B",
+      "5": "#C0392B",
+      "3": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#8E2F2A",
+     "swap": {
+      "56": "#8E2F2A",
+      "70": "#D4AF37",
+      "27": "#A9B4BC",
+      "104": "#A9B4BC",
+      "5": "#1B1B1E",
+      "3": "#5C6066"
+     }
+    },
+    {
+     "name": "Cream",
+     "hex": "#EBDDB5",
+     "swap": {
+      "56": "#EBDDB5",
+      "70": "#9A5A3A",
+      "27": "#4A525A",
+      "104": "#4A525A",
+      "5": "#2F6F9F",
+      "3": "#A9B4BC"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ML_BitingPlant_01",
+   "name": "Biting plant",
+   "type": "sci-fi/laboratory/plant",
+   "tags": [
+    "creature",
+    "driftwood",
+    "jaw",
+    "lab",
+    "laboratory",
+    "mad-science",
+    "mahogany",
+    "new",
+    "pot",
+    "sci-fi",
+    "sound",
+    "specimen",
+    "teal",
+    "teeth",
+    "terracotta",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1280,
+   "size": [
+    0.576,
+    1.054,
+    0.529
+   ],
+   "glb": "models/ML_BitingPlant_01.glb",
+   "thumb": "thumbs/ML_BitingPlant_01.png",
+   "parts": {
+    "Jaw": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.86,
+      -0.05
+     ],
+     "limit": -30,
+     "rest": -14,
+     "label": "Jaw",
+     "short": "Jaw",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/ML_BitingPlant_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Head",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Mouth",
+     "swatch": 123,
+     "hex": "#C8243A"
+    },
+    {
+     "part": "Teeth",
+     "swatch": 17,
+     "hex": "#E8DDBE"
+    },
+    {
+     "part": "Stem and leaves",
+     "swatch": 50,
+     "hex": "#4F7A32",
+     "with": [
+      78
+     ]
+    },
+    {
+     "part": "Pot",
+     "swatch": 79,
+     "hex": "#C0643A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Terracotta",
+     "hex": "#8DB752",
+     "swap": {}
+    },
+    {
+     "name": "Driftwood",
+     "hex": "#6E4FA0",
+     "swap": {
+      "49": "#6E4FA0",
+      "123": "#E8922A",
+      "17": "#F0EFE8",
+      "50": "#7FD36B",
+      "78": "#7FD36B",
+      "79": "#8B8578"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#E8922A",
+     "swap": {
+      "49": "#E8922A",
+      "123": "#5A2E6B",
+      "17": "#EBDDB5",
+      "50": "#3F7A3A",
+      "78": "#3F7A3A",
+      "79": "#5FA5A0"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#B8443B",
+     "swap": {
+      "49": "#B8443B",
+      "123": "#1B1B1E",
+      "17": "#E0B83A",
+      "50": "#6E9A3E",
+      "78": "#6E9A3E",
+      "79": "#EDEDE8"
+     }
+    },
+    {
+     "name": "Mahogany",
+     "hex": "#3A3F4A",
+     "swap": {
+      "49": "#3A3F4A",
+      "123": "#5DF28A",
+      "17": "#F2F2EE",
+      "50": "#2B3A55",
+      "78": "#2B3A55",
+      "79": "#6B3A28"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ML_ValveRack_01",
+   "name": "Glowing valve rack",
+   "type": "sci-fi/laboratory/rack",
+   "tags": [
+    "black",
+    "charcoal",
+    "electric",
+    "filaments",
+    "gray",
+    "grey",
+    "lab",
+    "laboratory",
+    "light",
+    "mad-science",
+    "meters",
+    "new",
+    "olive",
+    "red",
+    "sci-fi",
+    "sound",
+    "tubes",
+    "unlit",
+    "vacuum"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2466,
+   "size": [
+    0.735,
+    1.6,
+    0.405
+   ],
+   "glb": "models/ML_ValveRack_01.glb",
+   "thumb": "thumbs/ML_ValveRack_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "interactions": "models/ML_ValveRack_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Rack",
+     "swatch": 130,
+     "hex": "#5C6066",
+     "with": [
+      3
+     ]
+    },
+    {
+     "part": "Shelves",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    },
+    {
+     "part": "Trim",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Lights",
+     "swatch": 107,
+     "hex": "#FFB938"
+    },
+    {
+     "part": "Wires",
+     "swatch": 13,
+     "hex": "#B8443B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Charcoal",
+     "hex": "#5C6066",
+     "swap": {}
+    },
+    {
+     "name": "Olive",
+     "hex": "#4F7A32",
+     "swap": {
+      "130": "#4F7A32",
+      "3": "#4F7A32",
+      "1": "#7B5A3C",
+      "27": "#B06A3B",
+      "107": "#5DF28A",
+      "13": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "130": "#1B1B1E",
+      "3": "#1B1B1E",
+      "1": "#5B5F66",
+      "27": "#A9B4BC",
+      "107": "#6FE8E0",
+      "13": "#2F6F9F"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#8E2F2A",
+     "swap": {
+      "130": "#8E2F2A",
+      "3": "#8E2F2A",
+      "1": "#1B1B1E",
+      "27": "#C9A94A",
+      "107": "#B98CFF",
+      "13": "#E0B83A"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "130": "#B8BBBE",
+      "3": "#B8BBBE",
+      "1": "#4A3322",
+      "27": "#B06A3B",
+      "107": "#FF4B3E",
+      "13": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Unlit",
+     "hex": "#5C6066",
+     "swap": {
+      "130": "#5C6066",
+      "3": "#4A525A",
+      "1": "#6B4A2E",
+      "27": "#D4AF37",
+      "107": "#5A3A1E",
+      "13": "#B8443B"
+     },
+     "also": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ML_Robot_01",
+   "name": "Robot being built",
+   "type": "sci-fi/laboratory/robot",
+   "tags": [
+    "apparatus",
+    "automaton",
+    "black",
+    "black-and-blue",
+    "boiler",
+    "chain",
+    "cogs",
+    "gantry",
+    "graphite",
+    "lab",
+    "laboratory",
+    "light",
+    "machine",
+    "mad-science",
+    "mahogany",
+    "sci-fi",
+    "slate-blue",
+    "sound",
+    "unlit",
+    "weathered"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 3550,
+   "size": [
+    0.992,
+    1.965,
+    0.954
+   ],
+   "glb": "models/ML_Robot_01.glb",
+   "thumb": "thumbs/ML_Robot_01.png",
+   "parts": {
+    "ChestDoor": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.2,
+      1.02,
+      0.3527
+     ],
+     "limit": -165,
+     "rest": -150,
+     "label": "Chest door",
+     "short": "Chest",
+     "group": "Doors"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/ML_Robot_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Boiler chest",
+     "swatch": 70,
+     "hex": "#B06A3B"
+    },
+    {
+     "part": "Head and hips",
+     "swatch": 130,
+     "hex": "#5C6066"
+    },
+    {
+     "part": "Gantry and planks",
+     "swatch": 3,
+     "hex": "#4A525A",
+     "with": [
+      0
+     ]
+    },
+    {
+     "part": "Trim",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Lights",
+     "swatch": 107,
+     "hex": "#FFB938"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Graphite",
+     "hex": "#B06A3B",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#5E7F5A",
+     "swap": {
+      "70": "#5E7F5A",
+      "130": "#4F7A32",
+      "3": "#1B1B1E",
+      "0": "#1B1B1E",
+      "27": "#B06A3B",
+      "107": "#5DF28A"
+     }
+    },
+    {
+     "name": "Black and blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "70": "#2F5F8F",
+      "130": "#5B5F66",
+      "3": "#1B1B1E",
+      "0": "#1B1B1E",
+      "27": "#A9B4BC",
+      "107": "#6FE8E0"
+     }
+    },
+    {
+     "name": "Mahogany",
+     "hex": "#8E2F2A",
+     "swap": {
+      "70": "#8E2F2A",
+      "130": "#1B1B1E",
+      "3": "#6B3A28",
+      "0": "#6B3A28",
+      "27": "#C9A94A",
+      "107": "#FF4B3E"
+     }
+    },
+    {
+     "name": "Slate blue",
+     "hex": "#C9A94A",
+     "swap": {
+      "70": "#C9A94A",
+      "130": "#6B3A28",
+      "3": "#5B5F66",
+      "0": "#5B5F66",
+      "27": "#A9B4BC",
+      "107": "#B98CFF"
+     }
+    },
+    {
+     "name": "Unlit",
+     "hex": "#B06A3B",
+     "swap": {
+      "70": "#B06A3B",
+      "130": "#5C6066",
+      "3": "#4A525A",
+      "0": "#C9A06A",
+      "27": "#D4AF37",
+      "107": "#5A3A1E"
+     },
+     "also": [
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ML_ChemShelf_01",
+   "name": "Chemical shelf",
+   "type": "sci-fi/laboratory/shelf",
+   "tags": [
+    "black",
+    "books",
+    "bottles",
+    "brown",
+    "cabinet",
+    "chemistry",
+    "chocolate",
+    "cinnamon",
+    "glass",
+    "jars",
+    "lab",
+    "laboratory",
+    "mad-science",
+    "new",
+    "olive",
+    "scale",
+    "sci-fi",
+    "unlit"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2490,
+   "size": [
+    1.13,
+    1.8,
+    0.34
+   ],
+   "glb": "models/ML_ChemShelf_01.glb",
+   "thumb": "thumbs/ML_ChemShelf_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "ML_ChemShelf_02"
+   ],
+   "paintable": [
+    {
+     "part": "Cabinet",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Back and head",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    },
+    {
+     "part": "Rails and scale",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Crocks and labels",
+     "swatch": 59,
+     "hex": "#EDEDE8",
+     "with": [
+      42
+     ]
+    },
+    {
+     "part": "Lights",
+     "swatch": 152,
+     "hex": "#B98CFF",
+     "with": [
+      105,
+      107
+     ]
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown",
+     "hex": "#C9A06A",
+     "swap": {}
+    },
+    {
+     "name": "Chocolate",
+     "hex": "#7B5A3C",
+     "swap": {
+      "0": "#7B5A3C",
+      "1": "#4A3322",
+      "27": "#B06A3B",
+      "59": "#EBDDB5",
+      "42": "#F0EFE8",
+      "152": "#B98CFF",
+      "105": "#5DF28A",
+      "107": "#FFB938"
+     },
+     "also": [
+      42,
+      105,
+      107
+     ]
+    },
+    {
+     "name": "Olive",
+     "hex": "#5E7F5A",
+     "swap": {
+      "0": "#5E7F5A",
+      "1": "#4F7A32",
+      "27": "#D4AF37",
+      "59": "#F0EFE8",
+      "42": "#E0B83A",
+      "152": "#B98CFF",
+      "105": "#5DF28A",
+      "107": "#FFB938"
+     },
+     "also": [
+      42,
+      105,
+      107
+     ]
+    },
+    {
+     "name": "Black",
+     "hex": "#5B5F66",
+     "swap": {
+      "0": "#5B5F66",
+      "1": "#1B1B1E",
+      "27": "#C9A94A",
+      "59": "#EBDDB5",
+      "42": "#C0392B",
+      "152": "#B98CFF",
+      "105": "#5DF28A",
+      "107": "#FFB938"
+     },
+     "also": [
+      42,
+      105,
+      107
+     ]
+    },
+    {
+     "name": "Cinnamon",
+     "hex": "#C49A5E",
+     "swap": {
+      "0": "#C49A5E",
+      "1": "#9A5530",
+      "27": "#A9B4BC",
+      "59": "#B8BBBE",
+      "42": "#E8922A",
+      "152": "#B98CFF",
+      "105": "#5DF28A",
+      "107": "#FFB938"
+     },
+     "also": [
+      42,
+      105,
+      107
+     ]
+    },
+    {
+     "name": "Unlit",
+     "hex": "#C9A06A",
+     "swap": {
+      "0": "#C9A06A",
+      "1": "#6B4A2E",
+      "27": "#D4AF37",
+      "59": "#EDEDE8",
+      "42": "#E0B83A",
+      "152": "#9FC8D8",
+      "105": "#2F6B3E",
+      "107": "#5A3A1E"
+     },
+     "also": [
+      42,
+      105,
+      107
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ML_ChemShelf_02",
+   "name": "Chemical shelf, collapsed",
+   "type": "sci-fi/laboratory/shelf",
+   "tags": [
+    "broken",
+    "cabinet",
+    "chemistry",
+    "chestnut",
+    "damaged",
+    "fallen",
+    "glass",
+    "lab",
+    "laboratory",
+    "mad-science",
+    "sage",
+    "sand",
+    "sci-fi",
+    "slate-blue",
+    "spill",
+    "tan",
+    "unlit"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2338,
+   "size": [
+    1.13,
+    1.701,
+    0.581
+   ],
+   "glb": "models/ML_ChemShelf_02.glb",
+   "thumb": "thumbs/ML_ChemShelf_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "ML_ChemShelf_01"
+   ],
+   "paintable": [
+    {
+     "part": "Cabinet",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Back and head",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    },
+    {
+     "part": "Rails",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Crocks",
+     "swatch": 59,
+     "hex": "#EDEDE8"
+    },
+    {
+     "part": "Lights",
+     "swatch": 105,
+     "hex": "#5DF28A",
+     "with": [
+      152,
+      107
+     ]
+    }
+   ],
+   "paints": [
+    {
+     "name": "Tan",
+     "hex": "#C9A06A",
+     "swap": {}
+    },
+    {
+     "name": "Chestnut",
+     "hex": "#7B5A3C",
+     "swap": {
+      "0": "#7B5A3C",
+      "1": "#4A3322",
+      "27": "#B06A3B",
+      "59": "#EBDDB5",
+      "105": "#B98CFF",
+      "152": "#B98CFF",
+      "107": "#FFB938"
+     },
+     "also": [
+      152,
+      107
+     ]
+    },
+    {
+     "name": "Sage",
+     "hex": "#5E7F5A",
+     "swap": {
+      "0": "#5E7F5A",
+      "1": "#4F7A32",
+      "27": "#D4AF37",
+      "59": "#F0EFE8",
+      "105": "#FFB938",
+      "152": "#B98CFF",
+      "107": "#FFB938"
+     },
+     "also": [
+      152,
+      107
+     ]
+    },
+    {
+     "name": "Slate blue",
+     "hex": "#5B5F66",
+     "swap": {
+      "0": "#5B5F66",
+      "1": "#1B1B1E",
+      "27": "#C9A94A",
+      "59": "#EBDDB5",
+      "105": "#6FE8E0",
+      "152": "#B98CFF",
+      "107": "#FFB938"
+     },
+     "also": [
+      152,
+      107
+     ]
+    },
+    {
+     "name": "Sand",
+     "hex": "#C49A5E",
+     "swap": {
+      "0": "#C49A5E",
+      "1": "#9A5530",
+      "27": "#A9B4BC",
+      "59": "#B8BBBE",
+      "105": "#E8922A",
+      "152": "#B98CFF",
+      "107": "#FFB938"
+     },
+     "also": [
+      152,
+      107
+     ]
+    },
+    {
+     "name": "Unlit",
+     "hex": "#C9A06A",
+     "swap": {
+      "0": "#C9A06A",
+      "1": "#6B4A2E",
+      "27": "#D4AF37",
+      "59": "#EDEDE8",
+      "105": "#2F6B3E",
+      "152": "#9FC8D8",
+      "107": "#5A3A1E"
+     },
+     "also": [
+      152,
+      107
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ML_BrainJar_01",
+   "name": "Brain in a jar",
+   "type": "sci-fi/laboratory/specimen",
+   "tags": [
+    "black",
+    "brain",
+    "brown",
+    "chestnut",
+    "fluid",
+    "glass",
+    "jar",
+    "lab",
+    "laboratory",
+    "light",
+    "mad-science",
+    "new",
+    "sage",
+    "sci-fi",
+    "specimen",
+    "unlit",
+    "white",
+    "wires"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1184,
+   "size": [
+    0.29,
+    0.46,
+    0.293
+   ],
+   "glb": "models/ML_BrainJar_01.glb",
+   "thumb": "thumbs/ML_BrainJar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "interactions": "models/ML_BrainJar_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Base",
+     "swatch": 1,
+     "hex": "#6B4A2E",
+     "with": [
+      3
+     ]
+    },
+    {
+     "part": "Trim",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Brain",
+     "swatch": 5,
+     "hex": "#8E2F2A"
+    },
+    {
+     "part": "Brain ridges",
+     "swatch": 13,
+     "hex": "#B8443B"
+    },
+    {
+     "part": "Lights",
+     "swatch": 105,
+     "hex": "#5DF28A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown",
+     "hex": "#6B4A2E",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "1": "#1B1B1E",
+      "3": "#1B1B1E",
+      "27": "#C9A94A",
+      "5": "#B04848",
+      "13": "#EFB3AC",
+      "105": "#B98CFF"
+     }
+    },
+    {
+     "name": "Chestnut",
+     "hex": "#7B5A3C",
+     "swap": {
+      "1": "#7B5A3C",
+      "3": "#7B5A3C",
+      "27": "#B06A3B",
+      "5": "#B98CFF",
+      "13": "#6E4FA0",
+      "105": "#FFB938"
+     }
+    },
+    {
+     "name": "Sage",
+     "hex": "#5E7F5A",
+     "swap": {
+      "1": "#5E7F5A",
+      "3": "#5E7F5A",
+      "27": "#A9B4BC",
+      "5": "#6F7F4A",
+      "13": "#A8C86A",
+      "105": "#6FE8E0"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "1": "#F2F2EE",
+      "3": "#F2F2EE",
+      "27": "#B8BBBE",
+      "5": "#6E4FA0",
+      "13": "#EFB3AC",
+      "105": "#8CC8E8"
+     }
+    },
+    {
+     "name": "Unlit",
+     "hex": "#6B4A2E",
+     "swap": {
+      "1": "#6B4A2E",
+      "3": "#4A525A",
+      "27": "#D4AF37",
+      "5": "#8E2F2A",
+      "13": "#B8443B",
+      "105": "#2F6B3E"
+     },
+     "also": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ML_EyesJar_01",
+   "name": "Jar of eyes",
+   "type": "sci-fi/laboratory/specimen",
+   "tags": [
+    "black",
+    "brown",
+    "chestnut",
+    "chocolate",
+    "eyes",
+    "glass",
+    "jar",
+    "lab",
+    "laboratory",
+    "lid",
+    "mad-science",
+    "new",
+    "red",
+    "sci-fi",
+    "specimen"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1148,
+   "size": [
+    0.184,
+    0.28,
+    0.184
+   ],
+   "glb": "models/ML_EyesJar_01.glb",
+   "thumb": "thumbs/ML_EyesJar_01.png",
+   "parts": {
+    "Lid": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.241,
+      -0.077
+     ],
+     "limit": -100,
+     "rest": 0.0,
+     "label": "Lid",
+     "short": "Lid",
+     "group": "Lids"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/ML_EyesJar_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Foot",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    },
+    {
+     "part": "Lid and collar",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Lower irises",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    },
+    {
+     "part": "Upper irises",
+     "swatch": 39,
+     "hex": "#3F7D3A"
+    },
+    {
+     "part": "Top iris",
+     "swatch": 100,
+     "hex": "#E8922A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown",
+     "hex": "#6B4A2E",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "1": "#1B1B1E",
+      "27": "#B8BBBE",
+      "40": "#9A5530",
+      "39": "#8CC8E8",
+      "100": "#FF4B3E"
+     }
+    },
+    {
+     "name": "Chestnut",
+     "hex": "#7B5A3C",
+     "swap": {
+      "1": "#7B5A3C",
+      "27": "#B06A3B",
+      "40": "#5DF28A",
+      "39": "#B98CFF",
+      "100": "#6FE8E0"
+     }
+    },
+    {
+     "name": "Chocolate",
+     "hex": "#4A3322",
+     "swap": {
+      "1": "#4A3322",
+      "27": "#C9A94A",
+      "40": "#B98CFF",
+      "39": "#E8922A",
+      "100": "#5DF28A"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#8E2F2A",
+     "swap": {
+      "1": "#8E2F2A",
+      "27": "#A9B4BC",
+      "40": "#FFB938",
+      "39": "#FF4B3E",
+      "100": "#B98CFF"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ML_HandDome_01",
+   "name": "Hand under a dome",
+   "type": "sci-fi/laboratory/specimen",
+   "tags": [
+    "dome",
+    "glass",
+    "green",
+    "hand",
+    "lab",
+    "laboratory",
+    "light",
+    "light-blue",
+    "mad-science",
+    "new",
+    "orange",
+    "purple",
+    "sage-gray",
+    "sage-grey",
+    "sci-fi",
+    "sound",
+    "spark",
+    "specimen",
+    "stitched",
+    "unlit"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1160,
+   "size": [
+    0.204,
+    0.32,
+    0.199
+   ],
+   "glb": "models/ML_HandDome_01.glb",
+   "thumb": "thumbs/ML_HandDome_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "interactions": "models/ML_HandDome_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Foot",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    },
+    {
+     "part": "Trim",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Hand",
+     "swatch": 39,
+     "hex": "#3F7D3A"
+    },
+    {
+     "part": "Stitches",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Lights",
+     "swatch": 152,
+     "hex": "#B98CFF"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#6B4A2E",
+     "swap": {}
+    },
+    {
+     "name": "Sage gray",
+     "hex": "#1B1B1E",
+     "swap": {
+      "1": "#1B1B1E",
+      "27": "#A9B4BC",
+      "39": "#A9B5A4",
+      "7": "#2E2E32",
+      "152": "#6FE8E0"
+     }
+    },
+    {
+     "name": "Purple",
+     "hex": "#7B5A3C",
+     "swap": {
+      "1": "#7B5A3C",
+      "27": "#B06A3B",
+      "39": "#6E4FA0",
+      "7": "#15131A",
+      "152": "#5DF28A"
+     }
+    },
+    {
+     "name": "Orange",
+     "hex": "#4A3322",
+     "swap": {
+      "1": "#4A3322",
+      "27": "#C9A94A",
+      "39": "#E8922A",
+      "7": "#9A5530",
+      "152": "#FFB938"
+     }
+    },
+    {
+     "name": "Light blue",
+     "hex": "#C9A06A",
+     "swap": {
+      "1": "#C9A06A",
+      "27": "#B8BBBE",
+      "39": "#8CC8E8",
+      "7": "#2B3A55",
+      "152": "#FF4B3E"
+     }
+    },
+    {
+     "name": "Unlit",
+     "hex": "#6B4A2E",
+     "swap": {
+      "1": "#6B4A2E",
+      "27": "#D4AF37",
+      "39": "#3F7D3A",
+      "7": "#1B1B1E",
+      "152": "#9FC8D8"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ML_KnifeSwitch_01",
+   "name": "Big knife switch",
+   "type": "sci-fi/laboratory/switch",
+   "tags": [
+    "black",
+    "brown",
+    "chestnut",
+    "chocolate",
+    "electric",
+    "lab",
+    "laboratory",
+    "lever",
+    "mad-science",
+    "olive",
+    "power",
+    "sci-fi",
+    "wall",
+    "weathered"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1132,
+   "size": [
+    0.45,
+    0.683,
+    0.39
+   ],
+   "glb": "models/ML_KnifeSwitch_01.glb",
+   "thumb": "thumbs/ML_KnifeSwitch_01.png",
+   "parts": {
+    "Blades": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      -0.125,
+      0.095
+     ],
+     "limit": 70,
+     "rest": 50,
+     "label": "Blades",
+     "short": "Blades",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/ML_KnifeSwitch_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Board",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    },
+    {
+     "part": "Panel",
+     "swatch": 92,
+     "hex": "#5B5F66"
+    },
+    {
+     "part": "Blades and jaws",
+     "swatch": 70,
+     "hex": "#B06A3B",
+     "with": [
+      27
+     ]
+    },
+    {
+     "part": "Handle and fuses",
+     "swatch": 0,
+     "hex": "#C9A06A",
+     "with": [
+      59
+     ]
+    },
+    {
+     "part": "Warning mark",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown",
+     "hex": "#6B4A2E",
+     "swap": {}
+    },
+    {
+     "name": "Chocolate",
+     "hex": "#4A3322",
+     "swap": {
+      "1": "#4A3322",
+      "92": "#EDEDE8",
+      "70": "#D4AF37",
+      "27": "#D4AF37",
+      "0": "#1B1B1E",
+      "59": "#1B1B1E",
+      "42": "#C0392B"
+     }
+    },
+    {
+     "name": "Chestnut",
+     "hex": "#7B5A3C",
+     "swap": {
+      "1": "#7B5A3C",
+      "92": "#4A525A",
+      "70": "#C9A94A",
+      "27": "#C9A94A",
+      "0": "#1B1B1E",
+      "59": "#1B1B1E",
+      "42": "#E0B83A"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "1": "#1B1B1E",
+      "92": "#B8BBBE",
+      "70": "#A9B4BC",
+      "27": "#A9B4BC",
+      "0": "#C0392B",
+      "59": "#C0392B",
+      "42": "#C0392B"
+     }
+    },
+    {
+     "name": "Olive",
+     "hex": "#4F7A32",
+     "swap": {
+      "1": "#4F7A32",
+      "92": "#5E7F5A",
+      "70": "#B06A3B",
+      "27": "#B06A3B",
+      "0": "#1B1B1E",
+      "59": "#1B1B1E",
+      "42": "#F0EFE8"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ML_KnifeSwitch_02",
+   "name": "Triple knife switch board",
+   "type": "sci-fi/laboratory/switch",
+   "tags": [
+    "charcoal",
+    "electric",
+    "lab",
+    "laboratory",
+    "lamps",
+    "lever",
+    "mad-science",
+    "power",
+    "sage",
+    "sci-fi",
+    "slate-blue",
+    "tan",
+    "unlit",
+    "wall",
+    "weathered",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 2376,
+   "size": [
+    1.206,
+    0.92,
+    0.29
+   ],
+   "glb": "models/ML_KnifeSwitch_02.glb",
+   "thumb": "thumbs/ML_KnifeSwitch_02.png",
+   "parts": {
+    "Blade1": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.34,
+      -0.17,
+      0.098
+     ],
+     "limit": 60,
+     "rest": 26,
+     "label": "Blade 1",
+     "short": "Blade 1",
+     "group": "Other"
+    },
+    "Blade2": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      -0.17,
+      0.098
+     ],
+     "limit": 60,
+     "rest": 0,
+     "label": "Blade 2",
+     "short": "Blade 2",
+     "group": "Other"
+    },
+    "Blade3": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.34,
+      -0.17,
+      0.098
+     ],
+     "limit": 60,
+     "rest": 26,
+     "label": "Blade 3",
+     "short": "Blade 3",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/ML_KnifeSwitch_02.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Panel",
+     "swatch": 92,
+     "hex": "#5B5F66"
+    },
+    {
+     "part": "Frame and rings",
+     "swatch": 3,
+     "hex": "#4A525A",
+     "with": [
+      27
+     ]
+    },
+    {
+     "part": "Blades and bar",
+     "swatch": 70,
+     "hex": "#B06A3B"
+    },
+    {
+     "part": "Handles",
+     "swatch": 5,
+     "hex": "#8E2F2A"
+    },
+    {
+     "part": "Lights",
+     "swatch": 107,
+     "hex": "#FFB938"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Slate blue",
+     "hex": "#5B5F66",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#EDEDE8",
+     "swap": {
+      "92": "#EDEDE8",
+      "3": "#4A3322",
+      "27": "#D4AF37",
+      "70": "#B06A3B",
+      "5": "#1B1B1E",
+      "107": "#FFB938"
+     },
+     "also": [
+      27
+     ]
+    },
+    {
+     "name": "Tan",
+     "hex": "#C9A06A",
+     "swap": {
+      "92": "#C9A06A",
+      "3": "#6B4A2E",
+      "27": "#A9B4BC",
+      "70": "#B06A3B",
+      "5": "#1B1B1E",
+      "107": "#FFB938"
+     },
+     "also": [
+      27
+     ]
+    },
+    {
+     "name": "Sage",
+     "hex": "#5E7F5A",
+     "swap": {
+      "92": "#5E7F5A",
+      "3": "#4F7A32",
+      "27": "#D4AF37",
+      "70": "#C9A94A",
+      "5": "#1B1B1E",
+      "107": "#FFB938"
+     },
+     "also": [
+      27
+     ]
+    },
+    {
+     "name": "Charcoal",
+     "hex": "#5C6066",
+     "swap": {
+      "92": "#5C6066",
+      "3": "#1B1B1E",
+      "27": "#B8BBBE",
+      "70": "#A9B4BC",
+      "5": "#C0392B",
+      "107": "#FFB938"
+     },
+     "also": [
+      27
+     ]
+    },
+    {
+     "name": "Unlit",
+     "hex": "#5B5F66",
+     "swap": {
+      "92": "#5B5F66",
+      "3": "#4A525A",
+      "27": "#D4AF37",
+      "70": "#B06A3B",
+      "5": "#8E2F2A",
+      "107": "#5A3A1E"
+     },
+     "also": [
+      27
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ML_WallLever_01",
+   "name": "Wall lever",
+   "type": "sci-fi/laboratory/switch",
+   "tags": [
+    "black",
+    "brown",
+    "electric",
+    "graphite",
+    "handle",
+    "lab",
+    "laboratory",
+    "mad-science",
+    "olive",
+    "power",
+    "quadrant",
+    "red",
+    "sci-fi",
+    "wall",
+    "weathered"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 816,
+   "size": [
+    0.24,
+    0.641,
+    0.32
+   ],
+   "glb": "models/ML_WallLever_01.glb",
+   "thumb": "thumbs/ML_WallLever_01.png",
+   "parts": {
+    "Lever": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.0,
+      0.068
+     ],
+     "limit": 80,
+     "rest": 0,
+     "label": "Lever",
+     "short": "Lever",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/ML_WallLever_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Plate",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Quadrant and bolts",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Lever",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Knob",
+     "swatch": 5,
+     "hex": "#8E2F2A"
+    },
+    {
+     "part": "Warning sign",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Graphite",
+     "hex": "#4A525A",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "3": "#1B1B1E",
+      "27": "#A9B4BC",
+      "2": "#B8BBBE",
+      "5": "#C0392B",
+      "42": "#F0EFE8"
+     }
+    },
+    {
+     "name": "Olive",
+     "hex": "#4F7A32",
+     "swap": {
+      "3": "#4F7A32",
+      "27": "#B06A3B",
+      "2": "#A9B4BC",
+      "5": "#1B1B1E",
+      "42": "#E0B83A"
+     }
+    },
+    {
+     "name": "Brown",
+     "hex": "#6B4A2E",
+     "swap": {
+      "3": "#6B4A2E",
+      "27": "#D4AF37",
+      "2": "#1B1B1E",
+      "5": "#E0B83A",
+      "42": "#C0392B"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#8E2F2A",
+     "swap": {
+      "3": "#8E2F2A",
+      "27": "#C9A94A",
+      "2": "#A9B4BC",
+      "5": "#1B1B1E",
+      "42": "#F0EFE8"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ML_OperatingTable_01",
+   "name": "Tilting table",
+   "type": "sci-fi/laboratory/table",
+   "tags": [
+    "black",
+    "brown",
+    "chestnut",
+    "crank",
+    "lab",
+    "laboratory",
+    "mad-science",
+    "operating",
+    "sand",
+    "sci-fi",
+    "specimen",
+    "straps",
+    "tan",
+    "weathered",
+    "wheel"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1816,
+   "size": [
+    0.835,
+    1.146,
+    2.093
+   ],
+   "glb": "models/ML_OperatingTable_01.glb",
+   "thumb": "thumbs/ML_OperatingTable_01.png",
+   "parts": {
+    "Top": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.74,
+      -0.0
+     ],
+     "limit": 35,
+     "rest": 8,
+     "label": "Top",
+     "short": "Top",
+     "group": "Other"
+    },
+    "Wheel": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.415,
+      0.362,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Wheel",
+     "short": "Wheel",
+     "group": "Wheels"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/ML_OperatingTable_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Pad",
+     "swatch": 56,
+     "hex": "#5E7F5A"
+    },
+    {
+     "part": "Straps",
+     "swatch": 126,
+     "hex": "#9A5530"
+    },
+    {
+     "part": "Board",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    },
+    {
+     "part": "Column",
+     "swatch": 3,
+     "hex": "#4A525A",
+     "with": [
+      2
+     ]
+    },
+    {
+     "part": "Hand wheel",
+     "swatch": 5,
+     "hex": "#8E2F2A",
+     "with": [
+      27
+     ]
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown",
+     "hex": "#5E7F5A",
+     "swap": {}
+    },
+    {
+     "name": "Tan",
+     "hex": "#7A5A44",
+     "swap": {
+      "56": "#7A5A44",
+      "126": "#1B1B1E",
+      "1": "#C9A06A",
+      "3": "#5C6066",
+      "2": "#5C6066",
+      "5": "#D4AF37",
+      "27": "#D4AF37"
+     }
+    },
+    {
+     "name": "Chestnut",
+     "hex": "#EBDDB5",
+     "swap": {
+      "56": "#EBDDB5",
+      "126": "#4A3322",
+      "1": "#7B5A3C",
+      "3": "#5B5F66",
+      "2": "#5B5F66",
+      "5": "#1B1B1E",
+      "27": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#56708F",
+     "swap": {
+      "56": "#56708F",
+      "126": "#C49A5E",
+      "1": "#1B1B1E",
+      "3": "#B8BBBE",
+      "2": "#B8BBBE",
+      "5": "#E0B83A",
+      "27": "#E0B83A"
+     }
+    },
+    {
+     "name": "Sand",
+     "hex": "#9A3A38",
+     "swap": {
+      "56": "#9A3A38",
+      "126": "#2E2E32",
+      "1": "#C49A5E",
+      "3": "#1B1B1E",
+      "2": "#1B1B1E",
+      "5": "#A9B4BC",
+      "27": "#A9B4BC"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ML_SpecimenTank_01",
+   "name": "Specimen tank with a creature",
+   "type": "sci-fi/laboratory/tank",
+   "tags": [
+    "black",
+    "charcoal",
+    "creature",
+    "glass",
+    "graphite",
+    "harness",
+    "lab",
+    "laboratory",
+    "light",
+    "mad-science",
+    "mahogany",
+    "new",
+    "sci-fi",
+    "slate-blue",
+    "sound",
+    "specimen",
+    "swimmer",
+    "unlit"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2456,
+   "size": [
+    1.082,
+    2.4,
+    1.12
+   ],
+   "glb": "models/ML_SpecimenTank_01.glb",
+   "thumb": "thumbs/ML_SpecimenTank_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "ML_SpecimenTank_02",
+    "ML_SpecimenTank_03"
+   ],
+   "interactions": "models/ML_SpecimenTank_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Base",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Trim",
+     "swatch": 27,
+     "hex": "#D4AF37",
+     "with": [
+      70
+     ]
+    },
+    {
+     "part": "Creature",
+     "swatch": 100,
+     "hex": "#E8922A"
+    },
+    {
+     "part": "Frills",
+     "swatch": 13,
+     "hex": "#B8443B"
+    },
+    {
+     "part": "Lights",
+     "swatch": 105,
+     "hex": "#5DF28A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Graphite",
+     "hex": "#4A525A",
+     "swap": {}
+    },
+    {
+     "name": "Charcoal",
+     "hex": "#5C6066",
+     "swap": {
+      "3": "#5C6066",
+      "27": "#B06A3B",
+      "70": "#B06A3B",
+      "100": "#6E4FA0",
+      "13": "#6FE8E0",
+      "105": "#B98CFF"
+     }
+    },
+    {
+     "name": "Slate blue",
+     "hex": "#5B5F66",
+     "swap": {
+      "3": "#5B5F66",
+      "27": "#C9A94A",
+      "70": "#C9A94A",
+      "100": "#6FE8E0",
+      "13": "#B98CFF",
+      "105": "#6FE8E0"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "3": "#1B1B1E",
+      "27": "#A9B4BC",
+      "70": "#A9B4BC",
+      "100": "#7FD36B",
+      "13": "#E8922A",
+      "105": "#FFB938"
+     }
+    },
+    {
+     "name": "Mahogany",
+     "hex": "#6B3A28",
+     "swap": {
+      "3": "#6B3A28",
+      "27": "#EDEDE8",
+      "70": "#EDEDE8",
+      "100": "#D9A0A8",
+      "13": "#6E4FA0",
+      "105": "#B98CFF"
+     }
+    },
+    {
+     "name": "Unlit",
+     "hex": "#4A525A",
+     "swap": {
+      "3": "#4A525A",
+      "27": "#D4AF37",
+      "70": "#B06A3B",
+      "100": "#E8922A",
+      "13": "#B8443B",
+      "105": "#2F6B3E"
+     },
+     "also": [
+      70
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ML_SpecimenTank_02",
+   "name": "Specimen tank, empty",
+   "type": "sci-fi/laboratory/tank",
+   "tags": [
+    "black",
+    "charcoal",
+    "door",
+    "glass",
+    "graphite",
+    "harness",
+    "lab",
+    "laboratory",
+    "mad-science",
+    "mahogany",
+    "new",
+    "olive",
+    "open",
+    "sci-fi",
+    "specimen",
+    "unlit"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 2180,
+   "size": [
+    1.082,
+    2.4,
+    1.12
+   ],
+   "glb": "models/ML_SpecimenTank_02.glb",
+   "thumb": "thumbs/ML_SpecimenTank_02.png",
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.3375,
+      0.47,
+      0.4022
+     ],
+     "limit": -100,
+     "rest": 0.0,
+     "label": "Door",
+     "short": "Door",
+     "group": "Doors"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "ML_SpecimenTank_01",
+    "ML_SpecimenTank_03"
+   ],
+   "interactions": "models/ML_SpecimenTank_02.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Base",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Trim and door",
+     "swatch": 27,
+     "hex": "#D4AF37",
+     "with": [
+      2
+     ]
+    },
+    {
+     "part": "Pipes",
+     "swatch": 70,
+     "hex": "#B06A3B"
+    },
+    {
+     "part": "Harness",
+     "swatch": 126,
+     "hex": "#9A5530"
+    },
+    {
+     "part": "Lights",
+     "swatch": 105,
+     "hex": "#5DF28A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Graphite",
+     "hex": "#4A525A",
+     "swap": {}
+    },
+    {
+     "name": "Charcoal",
+     "hex": "#5C6066",
+     "swap": {
+      "3": "#5C6066",
+      "27": "#A9B4BC",
+      "2": "#A9B4BC",
+      "70": "#B8BBBE",
+      "126": "#1B1B1E",
+      "105": "#6FE8E0"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "3": "#1B1B1E",
+      "27": "#C9A94A",
+      "2": "#C9A94A",
+      "70": "#9A5A3A",
+      "126": "#4A3322",
+      "105": "#B98CFF"
+     }
+    },
+    {
+     "name": "Olive",
+     "hex": "#4F7A32",
+     "swap": {
+      "3": "#4F7A32",
+      "27": "#B06A3B",
+      "2": "#B06A3B",
+      "70": "#A9B4BC",
+      "126": "#2E2E32",
+      "105": "#FFB938"
+     }
+    },
+    {
+     "name": "Mahogany",
+     "hex": "#6B3A28",
+     "swap": {
+      "3": "#6B3A28",
+      "27": "#9A5A3A",
+      "2": "#9A5A3A",
+      "70": "#5C6066",
+      "126": "#C49A5E",
+      "105": "#8CC8E8"
+     }
+    },
+    {
+     "name": "Unlit",
+     "hex": "#4A525A",
+     "swap": {
+      "3": "#4A525A",
+      "27": "#D4AF37",
+      "2": "#A9B4BC",
+      "70": "#B06A3B",
+      "126": "#9A5530",
+      "105": "#2F6B3E"
+     },
+     "also": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ML_SpecimenTank_03",
+   "name": "Specimen tank, broken",
+   "type": "sci-fi/laboratory/tank",
+   "tags": [
+    "black",
+    "broken",
+    "charcoal",
+    "damaged",
+    "glass",
+    "graphite",
+    "hose",
+    "lab",
+    "laboratory",
+    "mad-science",
+    "mahogany",
+    "olive",
+    "sci-fi",
+    "shards",
+    "sound",
+    "specimen",
+    "spill",
+    "unlit"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1800,
+   "size": [
+    1.296,
+    2.4,
+    1.367
+   ],
+   "glb": "models/ML_SpecimenTank_03.glb",
+   "thumb": "thumbs/ML_SpecimenTank_03.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "ML_SpecimenTank_01",
+    "ML_SpecimenTank_02"
+   ],
+   "interactions": "models/ML_SpecimenTank_03.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Base",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Trim",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Pipes",
+     "swatch": 70,
+     "hex": "#B06A3B"
+    },
+    {
+     "part": "Lights",
+     "swatch": 105,
+     "hex": "#5DF28A"
+    },
+    {
+     "part": "Hose",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Graphite",
+     "hex": "#4A525A",
+     "swap": {}
+    },
+    {
+     "name": "Charcoal",
+     "hex": "#5C6066",
+     "swap": {
+      "3": "#5C6066",
+      "27": "#A9B4BC",
+      "70": "#B8BBBE",
+      "105": "#6FE8E0",
+      "15": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "3": "#1B1B1E",
+      "27": "#C9A94A",
+      "70": "#9A5A3A",
+      "105": "#B98CFF",
+      "15": "#B8443B"
+     }
+    },
+    {
+     "name": "Olive",
+     "hex": "#4F7A32",
+     "swap": {
+      "3": "#4F7A32",
+      "27": "#B06A3B",
+      "70": "#A9B4BC",
+      "105": "#FFB938",
+      "15": "#4A3322"
+     }
+    },
+    {
+     "name": "Mahogany",
+     "hex": "#6B3A28",
+     "swap": {
+      "3": "#6B3A28",
+      "27": "#9A5A3A",
+      "70": "#5C6066",
+      "105": "#E8922A",
+      "15": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Unlit",
+     "hex": "#4A525A",
+     "swap": {
+      "3": "#4A525A",
+      "27": "#D4AF37",
+      "70": "#B06A3B",
+      "105": "#2F6B3E",
+      "15": "#2E2E32"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ML_Transporter_01",
+   "name": "Transporter, sending",
+   "type": "sci-fi/laboratory/transporter",
+   "tags": [
+    "apparatus",
+    "arms",
+    "black",
+    "charcoal",
+    "graphite",
+    "lab",
+    "laboratory",
+    "light",
+    "machine",
+    "mad-science",
+    "mahogany",
+    "new",
+    "ring",
+    "sci-fi",
+    "slate-blue",
+    "sound",
+    "stage",
+    "teleport",
+    "unlit"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 3098,
+   "size": [
+    1.482,
+    2.616,
+    1.516
+   ],
+   "glb": "models/ML_Transporter_01.glb",
+   "thumb": "thumbs/ML_Transporter_01.png",
+   "parts": {
+    "Lever": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.725,
+      0.96,
+      0.58
+     ],
+     "limit": 70,
+     "rest": 0.0,
+     "label": "Lever",
+     "short": "Lever",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "ML_Transporter_02"
+   ],
+   "interactions": "models/ML_Transporter_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Arms",
+     "swatch": 89,
+     "hex": "#5FA5A0"
+    },
+    {
+     "part": "Stage",
+     "swatch": 130,
+     "hex": "#5C6066",
+     "with": [
+      3
+     ]
+    },
+    {
+     "part": "Ring",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Windings",
+     "swatch": 70,
+     "hex": "#B06A3B",
+     "with": [
+      59
+     ]
+    },
+    {
+     "part": "Lights",
+     "swatch": 14,
+     "hex": "#6FE8E0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Charcoal",
+     "hex": "#5FA5A0",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#8E2F2A",
+     "swap": {
+      "89": "#8E2F2A",
+      "130": "#1B1B1E",
+      "3": "#1B1B1E",
+      "27": "#A9B4BC",
+      "70": "#C9A94A",
+      "59": "#C9A94A",
+      "14": "#FFB938"
+     }
+    },
+    {
+     "name": "Mahogany",
+     "hex": "#EBDDB5",
+     "swap": {
+      "89": "#EBDDB5",
+      "130": "#6B3A28",
+      "3": "#6B3A28",
+      "27": "#B06A3B",
+      "70": "#D4AF37",
+      "59": "#D4AF37",
+      "14": "#B98CFF"
+     }
+    },
+    {
+     "name": "Slate blue",
+     "hex": "#5E7F5A",
+     "swap": {
+      "89": "#5E7F5A",
+      "130": "#5B5F66",
+      "3": "#5B5F66",
+      "27": "#C9A94A",
+      "70": "#9A5A3A",
+      "59": "#9A5A3A",
+      "14": "#5DF28A"
+     }
+    },
+    {
+     "name": "Graphite",
+     "hex": "#1B1B1E",
+     "swap": {
+      "89": "#1B1B1E",
+      "130": "#4A525A",
+      "3": "#4A525A",
+      "27": "#B06A3B",
+      "70": "#A9B4BC",
+      "59": "#A9B4BC",
+      "14": "#FF4B3E"
+     }
+    },
+    {
+     "name": "Unlit",
+     "hex": "#5FA5A0",
+     "swap": {
+      "89": "#5FA5A0",
+      "130": "#5C6066",
+      "3": "#4A525A",
+      "27": "#D4AF37",
+      "70": "#B06A3B",
+      "59": "#EDEDE8",
+      "14": "#9FC8D8"
+     },
+     "also": [
+      3,
+      59
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ML_Transporter_02",
+   "name": "Transporter, receiving",
+   "type": "sci-fi/laboratory/transporter",
+   "tags": [
+    "apparatus",
+    "black",
+    "black-and-brass-yellow",
+    "charcoal",
+    "figure",
+    "lab",
+    "laboratory",
+    "light",
+    "machine",
+    "mad-science",
+    "mahogany",
+    "new",
+    "ring",
+    "sci-fi",
+    "screen",
+    "slate-blue",
+    "sound",
+    "stage",
+    "teleport",
+    "unlit"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2372,
+   "size": [
+    1.458,
+    2.616,
+    1.487
+   ],
+   "glb": "models/ML_Transporter_02.glb",
+   "thumb": "thumbs/ML_Transporter_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "ML_Transporter_01"
+   ],
+   "interactions": "models/ML_Transporter_02.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Uprights",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    },
+    {
+     "part": "Stage",
+     "swatch": 130,
+     "hex": "#5C6066",
+     "with": [
+      3
+     ]
+    },
+    {
+     "part": "Ring and collars",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Screen case",
+     "swatch": 57,
+     "hex": "#C9A43A"
+    },
+    {
+     "part": "Lights",
+     "swatch": 105,
+     "hex": "#5DF28A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Charcoal",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#5E7F5A",
+     "swap": {
+      "40": "#5E7F5A",
+      "130": "#1B1B1E",
+      "3": "#1B1B1E",
+      "27": "#B06A3B",
+      "57": "#B8BBBE",
+      "105": "#6FE8E0"
+     }
+    },
+    {
+     "name": "Slate blue",
+     "hex": "#8E2F2A",
+     "swap": {
+      "40": "#8E2F2A",
+      "130": "#5B5F66",
+      "3": "#5B5F66",
+      "27": "#A9B4BC",
+      "57": "#EBDDB5",
+      "105": "#FFB938"
+     }
+    },
+    {
+     "name": "Black and brass yellow",
+     "hex": "#6E4FA0",
+     "swap": {
+      "40": "#6E4FA0",
+      "130": "#1B1B1E",
+      "3": "#1B1B1E",
+      "27": "#C9A94A",
+      "57": "#5FA5A0",
+      "105": "#B98CFF"
+     }
+    },
+    {
+     "name": "Mahogany",
+     "hex": "#B8BBBE",
+     "swap": {
+      "40": "#B8BBBE",
+      "130": "#6B3A28",
+      "3": "#6B3A28",
+      "27": "#B06A3B",
+      "57": "#4F7A32",
+      "105": "#FF4B3E"
+     }
+    },
+    {
+     "name": "Unlit",
+     "hex": "#2F5F8F",
+     "swap": {
+      "40": "#2F5F8F",
+      "130": "#5C6066",
+      "3": "#4A525A",
+      "27": "#D4AF37",
+      "57": "#C9A43A",
+      "105": "#2F6B3E"
+     },
+     "also": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ML_Vat_01",
+   "name": "Bubbling vat",
+   "type": "sci-fi/laboratory/vat",
+   "tags": [
+    "black",
+    "brass-yellow",
+    "brew",
+    "cauldron",
+    "charcoal",
+    "chemistry",
+    "copper",
+    "fire",
+    "glass",
+    "lab",
+    "laboratory",
+    "light",
+    "mad-science",
+    "rust",
+    "sci-fi",
+    "sound",
+    "unlit",
+    "weathered"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2458,
+   "size": [
+    1.197,
+    1.113,
+    1.179
+   ],
+   "glb": "models/ML_Vat_01.glb",
+   "thumb": "thumbs/ML_Vat_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "interactions": "models/ML_Vat_01.interactions.json",
+   "lights": 2,
+   "paintable": [
+    {
+     "part": "Pot",
+     "swatch": 70,
+     "hex": "#B06A3B"
+    },
+    {
+     "part": "Lights",
+     "swatch": 105,
+     "hex": "#5DF28A",
+     "with": [
+      107,
+      106
+     ]
+    },
+    {
+     "part": "Rim and rivets",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Legs and tray",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Paddle",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Copper",
+     "hex": "#B06A3B",
+     "swap": {}
+    },
+    {
+     "name": "Charcoal",
+     "hex": "#5C6066",
+     "swap": {
+      "70": "#5C6066",
+      "105": "#B98CFF",
+      "107": "#FFB938",
+      "106": "#FF4B3E",
+      "27": "#A9B4BC",
+      "3": "#1B1B1E",
+      "0": "#C49A5E"
+     },
+     "also": [
+      107,
+      106
+     ]
+    },
+    {
+     "name": "Brass yellow",
+     "hex": "#C9A94A",
+     "swap": {
+      "70": "#C9A94A",
+      "105": "#6FE8E0",
+      "107": "#FFB938",
+      "106": "#FF4B3E",
+      "27": "#B06A3B",
+      "3": "#5B5F66",
+      "0": "#7B5A3C"
+     },
+     "also": [
+      107,
+      106
+     ]
+    },
+    {
+     "name": "Rust",
+     "hex": "#9A5A3A",
+     "swap": {
+      "70": "#9A5A3A",
+      "105": "#E8922A",
+      "107": "#FFB938",
+      "106": "#FF4B3E",
+      "27": "#6B3A28",
+      "3": "#5C6066",
+      "0": "#4A3322"
+     },
+     "also": [
+      107,
+      106
+     ]
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "70": "#1B1B1E",
+      "105": "#FF4B3E",
+      "107": "#FFB938",
+      "106": "#FF4B3E",
+      "27": "#B8BBBE",
+      "3": "#6B3A28",
+      "0": "#9A5530"
+     },
+     "also": [
+      107,
+      106
+     ]
+    },
+    {
+     "name": "Unlit",
+     "hex": "#B06A3B",
+     "swap": {
+      "70": "#B06A3B",
+      "105": "#2F6B3E",
+      "107": "#5A3A1E",
+      "106": "#5A3A1E",
+      "27": "#D4AF37",
+      "3": "#4A525A",
+      "0": "#C9A06A"
+     },
+     "also": [
+      107,
+      106
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ML_RayGun_01",
+   "name": "Ray gun on a tripod",
+   "type": "sci-fi/laboratory/weapon",
+   "tags": [
+    "apparatus",
+    "barrel",
+    "beam",
+    "black",
+    "black-and-mustard",
+    "graphite",
+    "gray",
+    "grey",
+    "lab",
+    "laboratory",
+    "light",
+    "machine",
+    "mad-science",
+    "mahogany",
+    "new",
+    "ruby",
+    "sci-fi",
+    "sound",
+    "tripod",
+    "unlit"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 2366,
+   "size": [
+    0.923,
+    1.574,
+    1.594
+   ],
+   "glb": "models/ML_RayGun_01.glb",
+   "thumb": "thumbs/ML_RayGun_01.png",
+   "parts": {
+    "Yaw": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.02,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Yaw",
+     "short": "Yaw",
+     "group": "Other"
+    },
+    "Barrel": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.36,
+      -0.0
+     ],
+     "limit": -20,
+     "rest": 0.0,
+     "label": "Barrel",
+     "short": "Barrel",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/ML_RayGun_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Tripod and pack",
+     "swatch": 89,
+     "hex": "#5FA5A0"
+    },
+    {
+     "part": "Barrel",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Discs",
+     "swatch": 70,
+     "hex": "#B06A3B"
+    },
+    {
+     "part": "Mounts",
+     "swatch": 3,
+     "hex": "#4A525A",
+     "with": [
+      130,
+      15
+     ]
+    },
+    {
+     "part": "Lights",
+     "swatch": 106,
+     "hex": "#FF4B3E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Graphite",
+     "hex": "#5FA5A0",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#4F7A32",
+     "swap": {
+      "89": "#4F7A32",
+      "27": "#C9A94A",
+      "70": "#9A5A3A",
+      "3": "#1B1B1E",
+      "130": "#1B1B1E",
+      "15": "#1B1B1E",
+      "106": "#5DF28A"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#2B3A55",
+     "swap": {
+      "89": "#2B3A55",
+      "27": "#A9B4BC",
+      "70": "#D4AF37",
+      "3": "#B8BBBE",
+      "130": "#B8BBBE",
+      "15": "#B8BBBE",
+      "106": "#6FE8E0"
+     }
+    },
+    {
+     "name": "Mahogany",
+     "hex": "#1B1B1E",
+     "swap": {
+      "89": "#1B1B1E",
+      "27": "#B06A3B",
+      "70": "#C9A94A",
+      "3": "#6B3A28",
+      "130": "#6B3A28",
+      "15": "#6B3A28",
+      "106": "#FFB938"
+     }
+    },
+    {
+     "name": "Black and mustard",
+     "hex": "#C9A43A",
+     "swap": {
+      "89": "#C9A43A",
+      "27": "#A9B4BC",
+      "70": "#5C6066",
+      "3": "#1B1B1E",
+      "130": "#1B1B1E",
+      "15": "#1B1B1E",
+      "106": "#B98CFF"
+     }
+    },
+    {
+     "name": "Unlit",
+     "hex": "#5FA5A0",
+     "swap": {
+      "89": "#5FA5A0",
+      "27": "#D4AF37",
+      "70": "#B06A3B",
+      "3": "#4A525A",
+      "130": "#5C6066",
+      "15": "#2E2E32",
+      "106": "#5A3A1E"
+     },
+     "also": [
+      130,
+      15
+     ]
+    }
+   ]
+  },
+  {
    "id": "AD_NordicBed_01",
    "name": "Nordic healing bed",
    "type": "sci-fi/nordic-tech/bed",

@@ -61220,6 +61220,2235 @@
    },
    "slots": {}
   },
+  "ML_BatteryBank_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Sound_Hum": {
+     "kind": "sound",
+     "position": [
+      0.0,
+      0.0,
+      0.5
+     ],
+     "event": "generator_hum",
+     "loop": true,
+     "loudness": 0.15,
+     "when": "on"
+    },
+    "Switch_Power": {
+     "kind": "switch",
+     "position": [
+      -0.37,
+      -0.19,
+      0.11
+     ],
+     "controls": [
+      "power",
+      "Hum"
+     ],
+     "action": "toggle",
+     "by": [
+      "human",
+      "alien"
+     ]
+    }
+   }
+  },
+  "ML_BitingPlant_01": {
+   "parts": {
+    "Jaw": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.05,
+      0.86
+     ],
+     "limit": -30,
+     "rest": -14
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Sound_Snap": {
+     "kind": "sound",
+     "position": [
+      0.0,
+      0.05,
+      0.86
+     ],
+     "event": "snap",
+     "loop": false,
+     "loudness": 0.3,
+     "when": "trigger"
+    }
+   }
+  },
+  "ML_BrainJar_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Lamps": {
+     "kind": "light",
+     "position": [
+      0.062,
+      -0.148,
+      0.048
+     ],
+     "colour": "green",
+     "range": 0.276,
+     "intensity": 0.25,
+     "flicker": true,
+     "when": "on",
+     "shape": "point"
+    },
+    "Sound_Bubble": {
+     "kind": "sound",
+     "position": [
+      0.0,
+      0.0,
+      0.2
+     ],
+     "event": "bubble",
+     "loop": true,
+     "loudness": 0.1,
+     "when": "on"
+    }
+   }
+  },
+  "ML_Burette_01": {
+   "parts": {
+    "Tap": {
+     "kind": "spin",
+     "axis": "y",
+     "pivot": [
+      0.0,
+      -0.035,
+      0.245
+     ],
+     "limit": 90,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Sound_Drip": {
+     "kind": "sound",
+     "position": [
+      0.0,
+      0.0,
+      0.05
+     ],
+     "event": "tap_water",
+     "loop": true,
+     "loudness": 0.08,
+     "when": "on"
+    }
+   }
+  },
+  "ML_Cage_01": {
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.127,
+      -0.197,
+      0.05
+     ],
+     "limit": -105,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "ML_Cage_02": {
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.33,
+      -0.6,
+      0.15
+     ],
+     "limit": -105,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "ML_Chalkboard_01": {
+   "parts": {
+    "Board": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.0,
+      1.3
+     ],
+     "limit": 180,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "ML_ControlDesk_01": {
+   "parts": {
+    "Lever1": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      -0.19,
+      -0.1862,
+      0.9576
+     ],
+     "limit": 40,
+     "rest": 0.0
+    },
+    "Lever2": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      -0.1862,
+      0.9576
+     ],
+     "limit": 40,
+     "rest": 0.0
+    },
+    "Lever3": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.19,
+      -0.1862,
+      0.9576
+     ],
+     "limit": 40,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Lamps": {
+     "kind": "light",
+     "position": [
+      -0.296,
+      0.19,
+      1.252
+     ],
+     "colour": "warm",
+     "range": 1.08,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    },
+    "Sound_Hum": {
+     "kind": "sound",
+     "position": [
+      0.0,
+      0.0,
+      0.9
+     ],
+     "event": "generator_hum",
+     "loop": true,
+     "loudness": 0.3,
+     "when": "on"
+    },
+    "Switch_Power": {
+     "kind": "switch",
+     "position": [
+      0.65,
+      -0.2,
+      0.98
+     ],
+     "controls": [
+      "Lamps",
+      "Hum"
+     ],
+     "action": "toggle",
+     "by": [
+      "human",
+      "alien"
+     ]
+    }
+   }
+  },
+  "ML_ControlDesk_02": {
+   "parts": {
+    "Wheel": {
+     "kind": "spin",
+     "axis": "y",
+     "pivot": [
+      0.0,
+      -0.09,
+      0.62
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Ready": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0561,
+      1.179
+     ],
+     "colour": "green",
+     "range": 0.748,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    },
+    "Switch_Wheel": {
+     "kind": "switch",
+     "position": [
+      0.18,
+      -0.2,
+      0.8
+     ],
+     "controls": [
+      "Ready"
+     ],
+     "action": "toggle",
+     "by": [
+      "human",
+      "alien"
+     ]
+    }
+   }
+  },
+  "ML_DistillingSet_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Flame": {
+     "kind": "light",
+     "position": [
+      -0.33,
+      -0.028,
+      0.1525
+     ],
+     "colour": "flame",
+     "range": 1.2,
+     "intensity": 0.6,
+     "flicker": true,
+     "when": "on",
+     "shape": "point"
+    },
+    "Sound_Bubble": {
+     "kind": "sound",
+     "position": [
+      -0.33,
+      0.0,
+      0.28
+     ],
+     "event": "bubble",
+     "loop": true,
+     "loudness": 0.25,
+     "when": "on"
+    }
+   }
+  },
+  "ML_ElectrodeHelmet_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Crown": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.027,
+      0.434
+     ],
+     "colour": "cool",
+     "range": 0.277,
+     "intensity": 0.25,
+     "flicker": true,
+     "when": "on",
+     "shape": "point"
+    },
+    "Sound_Hum": {
+     "kind": "sound",
+     "position": [
+      0.0,
+      0.0,
+      0.3
+     ],
+     "event": "hum",
+     "loop": true,
+     "loudness": 0.15,
+     "when": "on"
+    }
+   }
+  },
+  "ML_EyesJar_01": {
+   "parts": {
+    "Lid": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.077,
+      0.241
+     ],
+     "limit": -100,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "ML_Flasks_02": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Flame": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.02,
+      0.127
+     ],
+     "colour": "flame",
+     "range": 1.2,
+     "intensity": 0.6,
+     "flicker": true,
+     "when": "on",
+     "shape": "point"
+    },
+    "Sound_Bubble": {
+     "kind": "sound",
+     "position": [
+      0.0,
+      0.0,
+      0.25
+     ],
+     "event": "bubble",
+     "loop": true,
+     "loudness": 0.2,
+     "when": "on"
+    }
+   }
+  },
+  "ML_FuseBoard_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Switch_Fuse": {
+     "kind": "switch",
+     "position": [
+      0.0,
+      -0.13,
+      -0.19
+     ],
+     "controls": [
+      "power"
+     ],
+     "action": "pull",
+     "by": [
+      "human",
+      "alien"
+     ]
+    }
+   }
+  },
+  "ML_GaugePanel_01": {
+   "parts": {
+    "Valve1": {
+     "kind": "spin",
+     "axis": "y",
+     "pivot": [
+      -0.3,
+      -0.172,
+      -0.235
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Valve2": {
+     "kind": "spin",
+     "axis": "y",
+     "pivot": [
+      -0.07,
+      -0.172,
+      -0.235
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Sound_Hiss": {
+     "kind": "sound",
+     "position": [
+      0.0,
+      -0.08,
+      -0.235
+     ],
+     "event": "steam_hiss",
+     "loop": true,
+     "loudness": 0.25,
+     "when": "on"
+    },
+    "Switch_Wheel": {
+     "kind": "switch",
+     "position": [
+      -0.3,
+      -0.19,
+      -0.235
+     ],
+     "controls": [
+      "Hiss"
+     ],
+     "action": "toggle",
+     "by": [
+      "human",
+      "alien"
+     ]
+    }
+   }
+  },
+  "ML_Generator_01": {
+   "parts": {
+    "Flywheel": {
+     "kind": "spin",
+     "axis": "y",
+     "pivot": [
+      0.29,
+      0.0,
+      0.72
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Spark": {
+     "kind": "light",
+     "position": [
+      -0.63,
+      -0.21,
+      0.465
+     ],
+     "colour": "violet",
+     "range": 1.0,
+     "intensity": 0.4,
+     "flicker": true,
+     "when": "on",
+     "shape": "point"
+    },
+    "Sound_Hum": {
+     "kind": "sound",
+     "position": [
+      -0.575,
+      0.0,
+      0.5
+     ],
+     "event": "generator_hum",
+     "loop": true,
+     "loudness": 0.6,
+     "when": "on"
+    },
+    "Switch_Crank": {
+     "kind": "switch",
+     "position": [
+      0.44,
+      -0.45,
+      0.63
+     ],
+     "controls": [
+      "Spark",
+      "Hum"
+     ],
+     "action": "toggle",
+     "by": [
+      "human",
+      "alien"
+     ]
+    }
+   }
+  },
+  "ML_HandDome_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Sparks": {
+     "kind": "light",
+     "position": [
+      0.04,
+      -0.012,
+      0.095
+     ],
+     "colour": "violet",
+     "range": 0.192,
+     "intensity": 0.25,
+     "flicker": true,
+     "when": "on",
+     "shape": "point"
+    },
+    "Sound_Zap": {
+     "kind": "sound",
+     "position": [
+      0.0,
+      0.0,
+      0.1
+     ],
+     "event": "zap",
+     "loop": true,
+     "loudness": 0.1,
+     "when": "on"
+    }
+   }
+  },
+  "ML_JacobsLadder_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Arc": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.75
+     ],
+     "colour": "violet",
+     "range": 3.0,
+     "intensity": 1.0,
+     "flicker": true,
+     "when": "on",
+     "shape": "point"
+    },
+    "Sound_Buzz": {
+     "kind": "sound",
+     "position": [
+      0.0,
+      0.0,
+      0.6
+     ],
+     "event": "zap",
+     "loop": true,
+     "loudness": 0.45,
+     "when": "on"
+    },
+    "Switch_Power": {
+     "kind": "switch",
+     "position": [
+      0.065,
+      -0.15,
+      0.165
+     ],
+     "controls": [
+      "Arc",
+      "Buzz"
+     ],
+     "action": "toggle",
+     "by": [
+      "human",
+      "alien"
+     ]
+    }
+   }
+  },
+  "ML_KnifeSwitch_01": {
+   "parts": {
+    "Blades": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      -0.095,
+      -0.125
+     ],
+     "limit": 70,
+     "rest": 50
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Switch_Main": {
+     "kind": "switch",
+     "position": [
+      0.0,
+      -0.2,
+      0.16
+     ],
+     "controls": [
+      "power",
+      "Clunk"
+     ],
+     "action": "pull",
+     "by": [
+      "human",
+      "alien"
+     ]
+    },
+    "Sound_Clunk": {
+     "kind": "sound",
+     "position": [
+      0.0,
+      -0.08,
+      0.0
+     ],
+     "event": "breaker",
+     "loop": false,
+     "loudness": 0.3,
+     "when": "trigger"
+    }
+   }
+  },
+  "ML_KnifeSwitch_02": {
+   "parts": {
+    "Blade1": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      -0.34,
+      -0.098,
+      -0.17
+     ],
+     "limit": 60,
+     "rest": 26
+    },
+    "Blade2": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      -0.098,
+      -0.17
+     ],
+     "limit": 60,
+     "rest": 0
+    },
+    "Blade3": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.34,
+      -0.098,
+      -0.17
+     ],
+     "limit": 60,
+     "rest": 26
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Lamp": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.17,
+      0.245
+     ],
+     "colour": "warm",
+     "range": 1.5,
+     "intensity": 0.6,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    },
+    "Switch_Main": {
+     "kind": "switch",
+     "position": [
+      0.0,
+      -0.2,
+      0.1
+     ],
+     "controls": [
+      "power",
+      "Lamp",
+      "Clunk"
+     ],
+     "action": "pull",
+     "by": [
+      "human",
+      "alien"
+     ]
+    },
+    "Sound_Clunk": {
+     "kind": "sound",
+     "position": [
+      0.0,
+      -0.1,
+      0.0
+     ],
+     "event": "breaker",
+     "loop": false,
+     "loudness": 0.3,
+     "when": "trigger"
+    }
+   }
+  },
+  "ML_LightningRod_01": {
+   "parts": {
+    "Winch": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      -0.18,
+      1.12
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Strike": {
+     "kind": "light",
+     "position": [
+      0.11,
+      0.0,
+      3.085
+     ],
+     "colour": "violet",
+     "range": 8.0,
+     "intensity": 1.5,
+     "flicker": true,
+     "when": "on",
+     "shape": "point"
+    },
+    "Sound_Zap": {
+     "kind": "sound",
+     "position": [
+      0.0,
+      0.0,
+      2.6
+     ],
+     "event": "zap",
+     "loop": true,
+     "loudness": 0.7,
+     "when": "on"
+    },
+    "Switch_Winch": {
+     "kind": "switch",
+     "position": [
+      0.23,
+      -0.28,
+      1.03
+     ],
+     "controls": [
+      "Strike",
+      "Zap"
+     ],
+     "action": "toggle",
+     "by": [
+      "human",
+      "alien"
+     ]
+    }
+   }
+  },
+  "ML_OperatingTable_01": {
+   "parts": {
+    "Top": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.0,
+      0.74
+     ],
+     "limit": 35,
+     "rest": 8
+    },
+    "Wheel": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.415,
+      0.0,
+      0.362
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "ML_Oscilloscope_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Screen": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.22,
+      0.2
+     ],
+     "colour": "green",
+     "range": 0.283,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    },
+    "Switch_Power": {
+     "kind": "switch",
+     "position": [
+      -0.099,
+      -0.23,
+      0.068
+     ],
+     "controls": [
+      "Screen"
+     ],
+     "action": "toggle",
+     "by": [
+      "human",
+      "alien"
+     ]
+    }
+   }
+  },
+  "ML_Periscope_01": {
+   "parts": {
+    "Handle1": {
+     "kind": "hinge",
+     "axis": "y",
+     "pivot": [
+      -0.21,
+      0.0,
+      1.48
+     ],
+     "limit": -90,
+     "rest": 0.0
+    },
+    "Handle2": {
+     "kind": "hinge",
+     "axis": "y",
+     "pivot": [
+      0.21,
+      0.0,
+      1.48
+     ],
+     "limit": 90,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Ready": {
+     "kind": "light",
+     "position": [
+      0.08,
+      -0.2,
+      1.43
+     ],
+     "colour": "warm",
+     "range": 1.5,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    },
+    "Switch_Handle": {
+     "kind": "switch",
+     "position": [
+      0.31,
+      0.0,
+      1.48
+     ],
+     "controls": [
+      "Ready"
+     ],
+     "action": "toggle",
+     "by": [
+      "human",
+      "alien"
+     ]
+    }
+   }
+  },
+  "ML_PlasmaGlobe_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Glow": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.235
+     ],
+     "colour": "violet",
+     "range": 2.0,
+     "intensity": 0.8,
+     "flicker": true,
+     "when": "on",
+     "shape": "point"
+    },
+    "Sound_Hum": {
+     "kind": "sound",
+     "position": [
+      0.0,
+      0.0,
+      0.235
+     ],
+     "event": "zap",
+     "loop": true,
+     "loudness": 0.2,
+     "when": "on"
+    },
+    "Switch_Power": {
+     "kind": "switch",
+     "position": [
+      0.0,
+      -0.14,
+      0.05
+     ],
+     "controls": [
+      "Glow",
+      "Hum"
+     ],
+     "action": "toggle",
+     "by": [
+      "human",
+      "alien"
+     ]
+    }
+   }
+  },
+  "ML_RadarScope_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Screen": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.0402,
+      1.0236
+     ],
+     "colour": "green",
+     "range": 0.727,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    },
+    "Sound_Hum": {
+     "kind": "sound",
+     "position": [
+      0.0,
+      0.0,
+      0.9
+     ],
+     "event": "gate_hum",
+     "loop": true,
+     "loudness": 0.2,
+     "when": "on"
+    },
+    "Switch_Power": {
+     "kind": "switch",
+     "position": [
+      -0.055,
+      -0.32,
+      0.817
+     ],
+     "controls": [
+      "Screen",
+      "Hum"
+     ],
+     "action": "toggle",
+     "by": [
+      "human",
+      "alien"
+     ]
+    }
+   }
+  },
+  "ML_RayGun_01": {
+   "parts": {
+    "Yaw": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      1.02
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Barrel": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.0,
+      1.36
+     ],
+     "limit": -20,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Ruby": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.92,
+      1.36
+     ],
+     "colour": "red",
+     "range": 0.956,
+     "intensity": 0.25,
+     "flicker": true,
+     "when": "on",
+     "shape": "point"
+    },
+    "Sound_Hum": {
+     "kind": "sound",
+     "position": [
+      0.3,
+      0.3,
+      0.3
+     ],
+     "event": "generator_hum",
+     "loop": true,
+     "loudness": 0.25,
+     "when": "on"
+    },
+    "Switch_Power": {
+     "kind": "switch",
+     "position": [
+      0.3,
+      0.15,
+      0.24
+     ],
+     "controls": [
+      "Ruby",
+      "Hum"
+     ],
+     "action": "toggle",
+     "by": [
+      "human",
+      "alien"
+     ]
+    }
+   }
+  },
+  "ML_ReelComputer_01": {
+   "parts": {
+    "Reel1": {
+     "kind": "spin",
+     "axis": "y",
+     "pivot": [
+      -0.18,
+      -0.26,
+      1.56
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Reel2": {
+     "kind": "spin",
+     "axis": "y",
+     "pivot": [
+      0.18,
+      -0.26,
+      1.56
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Lamps": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.24,
+      1.115
+     ],
+     "colour": "warm",
+     "range": 1.111,
+     "intensity": 0.25,
+     "flicker": true,
+     "when": "on",
+     "shape": "point"
+    },
+    "Sound_Hum": {
+     "kind": "sound",
+     "position": [
+      0.0,
+      -0.25,
+      1.45
+     ],
+     "event": "generator_hum",
+     "loop": true,
+     "loudness": 0.3,
+     "when": "on"
+    },
+    "Switch_Power": {
+     "kind": "switch",
+     "position": [
+      -0.3,
+      -0.33,
+      0.92
+     ],
+     "controls": [
+      "Lamps",
+      "Hum"
+     ],
+     "action": "toggle",
+     "by": [
+      "human",
+      "alien"
+     ]
+    }
+   }
+  },
+  "ML_Retort_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Flame": {
+     "kind": "light",
+     "position": [
+      -0.085,
+      -0.022,
+      0.135
+     ],
+     "colour": "flame",
+     "range": 1.2,
+     "intensity": 0.6,
+     "flicker": true,
+     "when": "on",
+     "shape": "point"
+    },
+    "Sound_Bubble": {
+     "kind": "sound",
+     "position": [
+      -0.085,
+      0.0,
+      0.255
+     ],
+     "event": "bubble",
+     "loop": true,
+     "loudness": 0.15,
+     "when": "on"
+    }
+   }
+  },
+  "ML_Robot_01": {
+   "parts": {
+    "ChestDoor": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.2,
+      -0.3527,
+      1.02
+     ],
+     "limit": -165,
+     "rest": -150
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Eyes": {
+     "kind": "light",
+     "position": [
+      0.105,
+      -0.27,
+      1.615
+     ],
+     "colour": "warm",
+     "range": 1.179,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    },
+    "Sound_Hum": {
+     "kind": "sound",
+     "position": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "event": "generator_hum",
+     "loop": true,
+     "loudness": 0.25,
+     "when": "on"
+    },
+    "Switch_Power": {
+     "kind": "switch",
+     "position": [
+      0.12,
+      -0.39,
+      1.02
+     ],
+     "controls": [
+      "Eyes",
+      "Hum"
+     ],
+     "action": "toggle",
+     "by": [
+      "human",
+      "alien"
+     ]
+    }
+   }
+  },
+  "ML_SecretDoor_01": {
+   "parts": {
+    "Bookcase": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.495,
+      -0.072,
+      1.0
+     ],
+     "limit": -90,
+     "rest": 0.0
+    },
+    "CandleArm": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.55,
+      -0.145,
+      1.35
+     ],
+     "limit": 35,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Candle": {
+     "kind": "light",
+     "position": [
+      0.55,
+      -0.27,
+      1.6
+     ],
+     "colour": "flame",
+     "range": 1.32,
+     "intensity": 0.25,
+     "flicker": true,
+     "when": "on",
+     "shape": "point"
+    },
+    "Sound_Clunk": {
+     "kind": "sound",
+     "position": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "event": "breaker",
+     "loop": false,
+     "loudness": 0.35,
+     "when": "trigger"
+    },
+    "Switch_Arm": {
+     "kind": "switch",
+     "position": [
+      0.55,
+      -0.24,
+      1.5
+     ],
+     "controls": [
+      "Clunk"
+     ],
+     "action": "pull",
+     "by": [
+      "human",
+      "alien"
+     ]
+    }
+   }
+  },
+  "ML_ShrinkRay_01": {
+   "parts": {
+    "Head": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.38,
+      1.72
+     ],
+     "limit": -26,
+     "rest": 0.0
+    },
+    "Lever": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.27,
+      0.57,
+      0.81
+     ],
+     "limit": 55,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Ray": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.2433,
+      1.4946
+     ],
+     "colour": "green",
+     "range": 1.161,
+     "intensity": 0.25,
+     "flicker": true,
+     "when": "on",
+     "shape": "point"
+    },
+    "Sound_Hum": {
+     "kind": "sound",
+     "position": [
+      0.0,
+      0.6,
+      0.8
+     ],
+     "event": "generator_hum",
+     "loop": true,
+     "loudness": 0.35,
+     "when": "on"
+    },
+    "Switch_Power": {
+     "kind": "switch",
+     "position": [
+      0.27,
+      0.57,
+      0.99
+     ],
+     "controls": [
+      "Ray",
+      "Hum"
+     ],
+     "action": "pull",
+     "by": [
+      "human",
+      "alien"
+     ]
+    }
+   }
+  },
+  "ML_SkullCandle_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Flame": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.01,
+      0.285
+     ],
+     "colour": "flame",
+     "range": 0.18,
+     "intensity": 0.2,
+     "flicker": true,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "ML_SpecimenTank_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Glow": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.35,
+      0.47
+     ],
+     "colour": "green",
+     "range": 1.44,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    },
+    "Sound_Bubble": {
+     "kind": "sound",
+     "position": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "event": "bubble",
+     "loop": true,
+     "loudness": 0.25,
+     "when": "on"
+    }
+   }
+  },
+  "ML_SpecimenTank_02": {
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.3375,
+      -0.4022,
+      0.47
+     ],
+     "limit": -100,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Line": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.448,
+      0.627
+     ],
+     "colour": "green",
+     "range": 1.44,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "ML_SpecimenTank_03": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Sound_Drip": {
+     "kind": "sound",
+     "position": [
+      0.0,
+      -0.5,
+      0.2
+     ],
+     "event": "drip",
+     "loop": true,
+     "loudness": 0.15,
+     "when": "on"
+    },
+    "Light_Glow": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.35,
+      0.47
+     ],
+     "colour": "green",
+     "range": 1.44,
+     "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "ML_SwapHelmets_01": {
+   "parts": {
+    "HelmetLeft": {
+     "kind": "hinge",
+     "axis": "y",
+     "pivot": [
+      -0.23,
+      0.0,
+      1.55
+     ],
+     "limit": 38,
+     "rest": 0.0
+    },
+    "HelmetRight": {
+     "kind": "hinge",
+     "axis": "y",
+     "pivot": [
+      0.23,
+      0.0,
+      1.55
+     ],
+     "limit": -38,
+     "rest": 0.0
+    },
+    "Switch": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      -0.385,
+      0.56
+     ],
+     "limit": 85,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Arc": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.38
+     ],
+     "colour": "cool",
+     "range": 1.416,
+     "intensity": 0.25,
+     "flicker": true,
+     "when": "on",
+     "shape": "point"
+    },
+    "Sound_Zap": {
+     "kind": "sound",
+     "position": [
+      0.0,
+      0.0,
+      1.3
+     ],
+     "event": "zap",
+     "loop": true,
+     "loudness": 0.35,
+     "when": "on"
+    },
+    "Sound_Clunk": {
+     "kind": "sound",
+     "position": [
+      0.0,
+      -0.4,
+      0.56
+     ],
+     "event": "breaker",
+     "loop": false,
+     "loudness": 0.3,
+     "when": "trigger"
+    },
+    "Switch_Power": {
+     "kind": "switch",
+     "position": [
+      0.0,
+      -0.52,
+      0.75
+     ],
+     "controls": [
+      "Arc",
+      "Zap",
+      "Clunk"
+     ],
+     "action": "pull",
+     "by": [
+      "human",
+      "alien"
+     ]
+    }
+   }
+  },
+  "ML_TeslaCoil_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Spark": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.385,
+      1.985
+     ],
+     "colour": "violet",
+     "range": 5.0,
+     "intensity": 1.4,
+     "flicker": true,
+     "when": "on",
+     "shape": "point"
+    },
+    "Sound_Zap": {
+     "kind": "sound",
+     "position": [
+      0.0,
+      0.0,
+      1.6
+     ],
+     "event": "zap",
+     "loop": true,
+     "loudness": 0.6,
+     "when": "on"
+    },
+    "Switch_Power": {
+     "kind": "switch",
+     "position": [
+      0.19,
+      -0.46,
+      0.66
+     ],
+     "controls": [
+      "Spark",
+      "Zap"
+     ],
+     "action": "toggle",
+     "by": [
+      "human",
+      "alien"
+     ]
+    }
+   }
+  },
+  "ML_TeslaCoil_02": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Spark": {
+     "kind": "light",
+     "position": [
+      0.11,
+      -0.03,
+      0.52
+     ],
+     "colour": "violet",
+     "range": 2.0,
+     "intensity": 0.8,
+     "flicker": true,
+     "when": "on",
+     "shape": "point"
+    },
+    "Sound_Zap": {
+     "kind": "sound",
+     "position": [
+      0.0,
+      0.0,
+      0.3
+     ],
+     "event": "zap",
+     "loop": true,
+     "loudness": 0.35,
+     "when": "on"
+    },
+    "Switch_Power": {
+     "kind": "switch",
+     "position": [
+      -0.16,
+      0.135,
+      0.08
+     ],
+     "controls": [
+      "Spark",
+      "Zap"
+     ],
+     "action": "toggle",
+     "by": [
+      "human",
+      "alien"
+     ]
+    }
+   }
+  },
+  "ML_TimeChair_01": {
+   "parts": {
+    "Dial": {
+     "kind": "spin",
+     "axis": [
+      -0.5735764503479004,
+      0.8191520571708679,
+      0.0
+     ],
+     "pivot": [
+      0.35,
+      -0.37,
+      0.84
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Lever": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      -0.43,
+      -0.05,
+      0.55
+     ],
+     "limit": 40,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Crown": {
+     "kind": "light",
+     "position": [
+      0.03,
+      0.0,
+      1.905
+     ],
+     "colour": "warm",
+     "range": 1.182,
+     "intensity": 0.25,
+     "flicker": true,
+     "when": "on",
+     "shape": "point"
+    },
+    "Sound_Hum": {
+     "kind": "sound",
+     "position": [
+      0.0,
+      0.45,
+      0.45
+     ],
+     "event": "generator_hum",
+     "loop": true,
+     "loudness": 0.35,
+     "when": "on"
+    },
+    "Switch_Power": {
+     "kind": "switch",
+     "position": [
+      -0.43,
+      -0.09,
+      0.94
+     ],
+     "controls": [
+      "Crown",
+      "Hum"
+     ],
+     "action": "pull",
+     "by": [
+      "human",
+      "alien"
+     ]
+    }
+   }
+  },
+  "ML_Transporter_01": {
+   "parts": {
+    "Lever": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.725,
+      -0.58,
+      0.96
+     ],
+     "limit": 70,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Beam": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.43,
+      2.35
+     ],
+     "colour": "cool",
+     "range": 1.57,
+     "intensity": 0.25,
+     "flicker": true,
+     "when": "on",
+     "shape": "point"
+    },
+    "Sound_Hum": {
+     "kind": "sound",
+     "position": [
+      0.0,
+      0.0,
+      1.2
+     ],
+     "event": "generator_hum",
+     "loop": true,
+     "loudness": 0.4,
+     "when": "on"
+    },
+    "Switch_Power": {
+     "kind": "switch",
+     "position": [
+      0.72,
+      -0.68,
+      1.15
+     ],
+     "controls": [
+      "Beam",
+      "Hum"
+     ],
+     "action": "pull",
+     "by": [
+      "human",
+      "alien"
+     ]
+    }
+   }
+  },
+  "ML_Transporter_02": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Arrival": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.81
+     ],
+     "colour": "green",
+     "range": 1.57,
+     "intensity": 0.25,
+     "flicker": true,
+     "when": "on",
+     "shape": "point"
+    },
+    "Sound_Zap": {
+     "kind": "sound",
+     "position": [
+      0.0,
+      0.0,
+      1.4
+     ],
+     "event": "zap",
+     "loop": true,
+     "loudness": 0.35,
+     "when": "on"
+    },
+    "Switch_Power": {
+     "kind": "switch",
+     "position": [
+      0.57,
+      -0.72,
+      0.955
+     ],
+     "controls": [
+      "Arrival",
+      "Zap"
+     ],
+     "action": "toggle",
+     "by": [
+      "human",
+      "alien"
+     ]
+    }
+   }
+  },
+  "ML_ValveRack_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Valves": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.06,
+      0.88
+     ],
+     "colour": "warm",
+     "range": 2.5,
+     "intensity": 0.8,
+     "flicker": true,
+     "when": "on",
+     "shape": "point"
+    },
+    "Sound_Hum": {
+     "kind": "sound",
+     "position": [
+      0.0,
+      0.0,
+      0.8
+     ],
+     "event": "generator_hum",
+     "loop": true,
+     "loudness": 0.25,
+     "when": "on"
+    },
+    "Switch_Power": {
+     "kind": "switch",
+     "position": [
+      0.16,
+      -0.21,
+      0.19
+     ],
+     "controls": [
+      "Valves",
+      "Hum"
+     ],
+     "action": "toggle",
+     "by": [
+      "human",
+      "alien"
+     ]
+    }
+   }
+  },
+  "ML_VanDeGraaff_01": {
+   "parts": {
+    "Crank": {
+     "kind": "spin",
+     "axis": "y",
+     "pivot": [
+      -0.19,
+      -0.133,
+      0.076
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Spark": {
+     "kind": "light",
+     "position": [
+      0.1,
+      0.0,
+      0.56
+     ],
+     "colour": "cool",
+     "range": 2.0,
+     "intensity": 0.8,
+     "flicker": true,
+     "when": "on",
+     "shape": "point"
+    },
+    "Sound_Zap": {
+     "kind": "sound",
+     "position": [
+      0.0,
+      0.0,
+      0.5
+     ],
+     "event": "zap",
+     "loop": true,
+     "loudness": 0.4,
+     "when": "on"
+    },
+    "Switch_Power": {
+     "kind": "switch",
+     "position": [
+      -0.19,
+      -0.16,
+      0.08
+     ],
+     "controls": [
+      "Spark",
+      "Zap"
+     ],
+     "action": "toggle",
+     "by": [
+      "human",
+      "alien"
+     ]
+    }
+   }
+  },
+  "ML_Vat_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Brew": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.945
+     ],
+     "colour": "green",
+     "range": 2.5,
+     "intensity": 0.8,
+     "flicker": true,
+     "when": "on",
+     "shape": "point"
+    },
+    "Light_Flame": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.275,
+      0.15
+     ],
+     "colour": "flame",
+     "range": 2.0,
+     "intensity": 0.8,
+     "flicker": true,
+     "when": "on",
+     "shape": "point"
+    },
+    "Sound_Bubble": {
+     "kind": "sound",
+     "position": [
+      0.0,
+      0.0,
+      0.9
+     ],
+     "event": "bubble",
+     "loop": true,
+     "loudness": 0.5,
+     "when": "on"
+    }
+   }
+  },
+  "ML_WallLever_01": {
+   "parts": {
+    "Lever": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      -0.068,
+      0.0
+     ],
+     "limit": 80,
+     "rest": 0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Switch_Power": {
+     "kind": "switch",
+     "position": [
+      0.0,
+      -0.3,
+      0.19
+     ],
+     "controls": [
+      "power",
+      "Clunk"
+     ],
+     "action": "pull",
+     "by": [
+      "human",
+      "alien"
+     ]
+    },
+    "Sound_Clunk": {
+     "kind": "sound",
+     "position": [
+      0.0,
+      -0.08,
+      0.0
+     ],
+     "event": "breaker",
+     "loop": false,
+     "loudness": 0.3,
+     "when": "trigger"
+    }
+   }
+  },
+  "ML_WeatherMachine_01": {
+   "parts": {
+    "Cups": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      -0.47,
+      0.0,
+      2.16
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Fire": {
+     "kind": "light",
+     "position": [
+      -0.08,
+      -0.405,
+      0.54
+     ],
+     "colour": "warm",
+     "range": 1.33,
+     "intensity": 0.25,
+     "flicker": true,
+     "when": "on",
+     "shape": "point"
+    },
+    "Sound_Steam": {
+     "kind": "sound",
+     "position": [
+      -0.08,
+      0.0,
+      0.9
+     ],
+     "event": "steam_hiss",
+     "loop": true,
+     "loudness": 0.35,
+     "when": "on"
+    },
+    "Switch_Wheel": {
+     "kind": "switch",
+     "position": [
+      0.4,
+      0.0,
+      0.66
+     ],
+     "controls": [
+      "Fire",
+      "Steam"
+     ],
+     "action": "toggle",
+     "by": [
+      "human",
+      "alien"
+     ]
+    }
+   }
+  },
+  "ML_Workbench_01": {
+   "parts": {
+    "Drawer1": {
+     "kind": "slide",
+     "axis": "y",
+     "pivot": [
+      0.013,
+      -0.27,
+      0.745
+     ],
+     "limit": -0.26,
+     "rest": 0.0
+    },
+    "Drawer2": {
+     "kind": "slide",
+     "axis": "y",
+     "pivot": [
+      0.502,
+      -0.27,
+      0.745
+     ],
+     "limit": -0.26,
+     "rest": 0.0
+    },
+    "Vise": {
+     "kind": "slide",
+     "axis": "y",
+     "pivot": [
+      -0.62,
+      -0.345,
+      0.755
+     ],
+     "limit": -0.08,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
   "RS_AirPump_01": {
    "parts": {
     "Door": {

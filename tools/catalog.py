@@ -1802,3 +1802,11 @@ BUILD.update(catalog_finds.BUILD_FINDS)
 PAINTS.update(catalog_finds.PAINTS_FINDS)
 for _id, _r in catalog_finds.ASSETS_FINDS.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
+# ===== Mad scientist's laboratory (tools/catalog_lab.py) =============================================================
+import catalog_lab  # noqa: E402
+
+BUILD.update(catalog_lab.BUILD_LAB)
+PAINTS.update(catalog_lab.PAINTS_LAB)
+for _id, _r in catalog_lab.ASSETS_LAB.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])

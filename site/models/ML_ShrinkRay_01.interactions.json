@@ -1,0 +1,75 @@
+{
+ "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
+ "id": "ML_ShrinkRay_01",
+ "space": "blender",
+ "parts": {
+  "Head": {
+   "kind": "hinge",
+   "axis": "x",
+   "pivot": [
+    0.0,
+    0.38,
+    1.72
+   ],
+   "limit": -26,
+   "rest": 0.0
+  },
+  "Lever": {
+   "kind": "hinge",
+   "axis": "x",
+   "pivot": [
+    0.27,
+    0.57,
+    0.81
+   ],
+   "limit": 55,
+   "rest": 0.0
+  }
+ },
+ "slots": {},
+ "emitters": {
+  "Light_Ray": {
+   "kind": "light",
+   "position": [
+    0.0,
+    -0.2433,
+    1.4946
+   ],
+   "colour": "green",
+   "range": 1.161,
+   "intensity": 0.25,
+   "flicker": true,
+   "when": "on",
+   "shape": "point"
+  },
+  "Sound_Hum": {
+   "kind": "sound",
+   "position": [
+    0.0,
+    0.6,
+    0.8
+   ],
+   "event": "generator_hum",
+   "loop": true,
+   "loudness": 0.35,
+   "when": "on"
+  },
+  "Switch_Power": {
+   "kind": "switch",
+   "position": [
+    0.27,
+    0.57,
+    0.99
+   ],
+   "controls": [
+    "Ray",
+    "Hum"
+   ],
+   "action": "pull",
+   "by": [
+    "human",
+    "alien"
+   ]
+  }
+ }
+}

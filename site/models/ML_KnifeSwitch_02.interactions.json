@@ -1,0 +1,87 @@
+{
+ "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
+ "id": "ML_KnifeSwitch_02",
+ "space": "blender",
+ "parts": {
+  "Blade1": {
+   "kind": "hinge",
+   "axis": "x",
+   "pivot": [
+    -0.34,
+    -0.098,
+    -0.17
+   ],
+   "limit": 60,
+   "rest": 26
+  },
+  "Blade2": {
+   "kind": "hinge",
+   "axis": "x",
+   "pivot": [
+    0.0,
+    -0.098,
+    -0.17
+   ],
+   "limit": 60,
+   "rest": 0
+  },
+  "Blade3": {
+   "kind": "hinge",
+   "axis": "x",
+   "pivot": [
+    0.34,
+    -0.098,
+    -0.17
+   ],
+   "limit": 60,
+   "rest": 26
+  }
+ },
+ "slots": {},
+ "emitters": {
+  "Light_Lamp": {
+   "kind": "light",
+   "position": [
+    0.0,
+    -0.17,
+    0.245
+   ],
+   "colour": "warm",
+   "range": 1.5,
+   "intensity": 0.6,
+   "flicker": false,
+   "when": "on",
+   "shape": "point"
+  },
+  "Switch_Main": {
+   "kind": "switch",
+   "position": [
+    0.0,
+    -0.2,
+    0.1
+   ],
+   "controls": [
+    "power",
+    "Lamp",
+    "Clunk"
+   ],
+   "action": "pull",
+   "by": [
+    "human",
+    "alien"
+   ]
+  },
+  "Sound_Clunk": {
+   "kind": "sound",
+   "position": [
+    0.0,
+    -0.1,
+    0.0
+   ],
+   "event": "breaker",
+   "loop": false,
+   "loudness": 0.3,
+   "when": "trigger"
+  }
+ }
+}

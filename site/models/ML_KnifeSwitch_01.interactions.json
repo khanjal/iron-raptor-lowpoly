@@ -1,0 +1,50 @@
+{
+ "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
+ "id": "ML_KnifeSwitch_01",
+ "space": "blender",
+ "parts": {
+  "Blades": {
+   "kind": "hinge",
+   "axis": "x",
+   "pivot": [
+    0.0,
+    -0.095,
+    -0.125
+   ],
+   "limit": 70,
+   "rest": 50
+  }
+ },
+ "slots": {},
+ "emitters": {
+  "Switch_Main": {
+   "kind": "switch",
+   "position": [
+    0.0,
+    -0.2,
+    0.16
+   ],
+   "controls": [
+    "power",
+    "Clunk"
+   ],
+   "action": "pull",
+   "by": [
+    "human",
+    "alien"
+   ]
+  },
+  "Sound_Clunk": {
+   "kind": "sound",
+   "position": [
+    0.0,
+    -0.08,
+    0.0
+   ],
+   "event": "breaker",
+   "loop": false,
+   "loudness": 0.3,
+   "when": "trigger"
+  }
+ }
+}

@@ -1,4 +1,5 @@
-"""The sci-fi gadgets (SG_; docs/assets/briefs/gadgets.md) and alien devices (AD_; alien-devices.md) as they are on the site: closed, held up, free of flicker and slivers, their
+"""The sci-fi gadgets (SG_; docs/assets/briefs/gadgets.md), alien devices (AD_; alien-devices.md) and laboratory
+pieces (ML_; mad-lab.md) as they are on the site: closed, held up, free of flicker and slivers, their
 brief's size, within their triangles, moving parts clear all the way, lids shut on their rims, grips a hand fits, only the lights and sounds
 each one should have, and every light by something that glows; for the alien devices also the moving parts each is meant to have and a way through every gateway.
 
@@ -16,12 +17,18 @@ from tests import test_camping as camp
 from tests import test_nature as nature
 from tests.test_attached import distance
 from tests.test_outdoor_doors import load, posed
+from tests.test_roadside import wall_faults
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import catalog  # noqa: E402
 import paints  # noqa: E402
 
-PREFIXES = ("SG_", "AD_")
+LAB = "ML_"
+PREFIXES = ("SG_", "AD_", LAB)
+# those whose moving parts and color sections are tabled here too
+TABLED = ("AD_", LAB)
+# the names every laboratory piece that glows has: a section and a preset
+LIGHTS, UNLIT = "Lights", "Unlit"
 # width, depth, height in metres, as the briefs' tables have them (moving parts as built)
 SIZES = {
     "SG_Scanner_01": (0.10, 0.24, 0.25), "SG_Scanner_02": (0.12, 0.19, 0.17), "SG_Scanner_03": (0.16, 0.05, 0.42),
@@ -54,6 +61,27 @@ SIZES = {
     "AD_NordicMedallion_01": (0.18, 0.16, 0.16), "AD_NordicGate_01": (2.60, 0.70, 3.40),
     "AD_ShadowLantern_01": (0.30, 0.30, 0.60), "AD_ShadowCoffin_01": (0.90, 0.80, 2.30),
     "AD_ShadowConsole_01": (1.10, 0.70, 1.50), "AD_ShadowGate_01": (2.60, 0.70, 3.30),
+    # laboratory
+    "ML_TeslaCoil_01": (1.10, 1.10, 2.30), "ML_TeslaCoil_02": (0.42, 0.32, 0.62), "ML_JacobsLadder_01": (0.36, 0.30, 1.00),
+    "ML_PlasmaGlobe_01": (0.28, 0.28, 0.38), "ML_VanDeGraaff_01": (0.60, 0.30, 0.72), "ML_KnifeSwitch_01": (0.45, 0.39, 0.65),
+    "ML_KnifeSwitch_02": (1.20, 0.26, 0.90), "ML_WallLever_01": (0.24, 0.30, 0.60), "ML_FuseBoard_01": (0.70, 0.18, 0.80),
+    "ML_GaugePanel_01": (0.90, 0.20, 0.70), "ML_Generator_01": (1.70, 0.90, 1.30), "ML_BatteryBank_01": (1.10, 0.45, 0.95),
+    "ML_ValveRack_01": (0.70, 0.40, 1.60), "ML_LightningRod_01": (1.00, 1.00, 3.20),
+    "ML_DistillingSet_01": (0.95, 0.35, 0.60), "ML_Flasks_01": (0.40, 0.18, 0.26), "ML_Flasks_02": (0.24, 0.24, 0.40),
+    "ML_TestTubes_01": (0.30, 0.10, 0.20), "ML_Retort_01": (0.50, 0.22, 0.42), "ML_Burette_01": (0.24, 0.18, 0.80),
+    "ML_Vat_01": (1.20, 1.20, 1.10), "ML_Carboy_01": (0.42, 0.42, 0.62), "ML_Bottles_01": (0.42, 0.16, 0.26),
+    "ML_Bottles_02": (0.55, 0.40, 0.18), "ML_ChemShelf_01": (1.10, 0.32, 1.80), "ML_ChemShelf_02": (1.10, 0.60, 1.70),
+    "ML_BrainJar_01": (0.30, 0.30, 0.46), "ML_EyesJar_01": (0.18, 0.18, 0.28), "ML_SpecimenTank_01": (1.10, 1.10, 2.40),
+    "ML_SpecimenTank_02": (1.10, 1.10, 2.40), "ML_SpecimenTank_03": (1.40, 1.40, 2.40),
+    "ML_OperatingTable_01": (0.90, 2.10, 1.10), "ML_ElectrodeHelmet_01": (0.36, 0.34, 0.46),
+    "ML_SwapHelmets_01": (2.40, 1.00, 1.70), "ML_HandDome_01": (0.20, 0.20, 0.32), "ML_Cage_01": (0.50, 0.40, 0.55),
+    "ML_Cage_02": (1.20, 1.20, 2.20), "ML_BitingPlant_01": (0.60, 0.60, 1.10), "ML_RayGun_01": (0.90, 1.50, 1.60),
+    "ML_ShrinkRay_01": (1.10, 1.60, 2.00), "ML_TimeChair_01": (1.40, 1.60, 1.90), "ML_Transporter_01": (1.50, 1.50, 2.60),
+    "ML_Transporter_02": (1.50, 1.50, 2.60), "ML_Robot_01": (0.90, 0.90, 1.90), "ML_ControlDesk_01": (1.80, 0.80, 1.35),
+    "ML_ControlDesk_02": (0.70, 0.60, 1.25), "ML_ReelComputer_01": (0.80, 0.65, 1.85),
+    "ML_Oscilloscope_01": (0.32, 0.44, 0.36), "ML_RadarScope_01": (0.60, 0.60, 1.20), "ML_Periscope_01": (0.70, 0.50, 2.50),
+    "ML_WeatherMachine_01": (1.30, 1.10, 2.20), "ML_Chalkboard_01": (1.80, 0.60, 1.90), "ML_Workbench_01": (1.80, 0.75, 0.92),
+    "ML_SkullCandle_01": (0.18, 0.22, 0.30), "ML_SecretDoor_01": (1.20, 0.50, 2.20),
 }
 # the most triangles, by the type after "sci-fi/"
 CEILINGS = {
@@ -65,12 +93,31 @@ CEILINGS = {
 # alien devices: held in a hand, a gateway, or anything else (a floor or table piece)
 HAND_KINDS = ("jar", "injector", "shard", "probe", "blaster", "medallion")
 TECH_HAND, TECH_PIECE, TECH_GATEWAY = 1200, 2500, 3000
+# laboratory: the eight big machines, the table and wall pieces; anything else stands on the floor
+LAB_BIG = tuple(f"ML_{n}" for n in ("RayGun_01", "ShrinkRay_01", "TimeChair_01", "Transporter_01", "Transporter_02", "Robot_01",
+                                   "WeatherMachine_01", "SwapHelmets_01"))
+LAB_SMALL = tuple(f"ML_{n}" for n in (
+    "TeslaCoil_02", "JacobsLadder_01", "PlasmaGlobe_01", "VanDeGraaff_01", "KnifeSwitch_01", "WallLever_01",
+    "DistillingSet_01", "Flasks_01", "Flasks_02", "TestTubes_01", "Retort_01", "Burette_01",
+    "Bottles_01", "Bottles_02", "BrainJar_01", "EyesJar_01", "ElectrodeHelmet_01", "HandDome_01", "Cage_01", "Oscilloscope_01",
+    "SkullCandle_01"))
+LAB_BIG_MOST, LAB_PIECE, LAB_SMALL_MOST = 4000, 2500, 1200
+# hung on a wall: the back is at y = 0 and the origin at the mount's middle; the three big boards count as floor pieces for triangles
+LAB_WALL = tuple(f"ML_{n}" for n in ("KnifeSwitch_01", "KnifeSwitch_02", "WallLever_01", "FuseBoard_01", "GaugePanel_01"))
+# the names a light of each glowing swatch may have
+SAME_HUE = {"glow_amber": ("amber", "warm", "flame"), "glow_cyan": ("cool",), "glow_green": ("green",), "glow_red": ("red", "flame"),
+            "glow_violet": ("violet",), "glow_white": ("cool", "warm")}
+MOST_SECTIONS = 5
+# switches may also control the building's own circuits
+BUILDING = ("power", "room_lights")
 # the opening a gateway leaves clear, and how high its sill may be
 OPENING = (1.0, 2.0)
 SILL = 0.3
 STOWED = 0.01          # m: how high a slid-away sheet of light may still reach, under every sill
 # swatches of the base look that no section paints, by family: screens and soot, a sleeper, eggs and flame
-LEFT = {"Grey": ("black", "shadow"), "Reptilian": ("black", "cream", "egg_brown", "food_orange")}
+LEFT = {"AD_Grey": ("black", "shadow"), "AD_Reptilian": ("black", "cream", "egg_brown", "food_orange"),
+        # soil, switched-off screens and the whites of eyes
+        "ML_BitingPlant": ("dirt",), "ML_Oscilloscope": ("screen",), "ML_RadarScope": ("screen",), "ML_EyesJar": ("label_white",)}
 # the grips: (a point inside, Blender axes, metres; the axis the grip runs along)
 THICK = (0.028, 0.042)
 LENGTH = 0.095
@@ -90,6 +137,7 @@ GRIPS = {
     "AD_InsectoidStinger_01": [((0.0, 0.076, 0.063), Z)], "AD_GreyProbe_01": [((0.0, 0.04, 0.06), Y)],
     "AD_EnergyShard_01": [((0.0, 0.0, 0.105), Z)], "AD_EnergyVessel_01": [((0.0, 0.0, 0.834), X)],
     "AD_ReptilianBlaster_01": [((0.0, 0.08, 0.098), Z)], "AD_ShadowLantern_01": [((0.0, 0.0, 0.58), X)],
+    "ML_Periscope_01": [((-0.295, 0.0, 1.48), X), ((0.295, 0.0, 1.48), X)],
 }
 # a model whose id says it is aimed and fired must have a row in GRIPS
 AIMED = ("Pistol", "Rifle", "Launcher", "Blaster")
@@ -146,7 +194,34 @@ SHUT.update({
     "AD_ShadowCoffin_01": {"Lid": [(x, -0.1201, z) for x, z in round_outline(COFFIN)]},
     "AD_ReptilianIncubator_01": {"Hood": shut_lids.box_rim((-0.52, -0.335, 0.5002), (0.52, 0.3, 0.5002))},
 })
-LIDS = ("Lid", "Door", "Drawer", "Cap", "Hood", "Front")          # a moving part of one of these names must have a row in SHUT
+# laboratory: points where each shut door, lid and drawer front meets its frame
+SHUT.update({
+    "ML_Cage_01": {"Door": [(-0.127, -0.191, 0.117), (0.1225, -0.191, 0.317), (0.1225, -0.191, 0.053), (-0.087, -0.191, 0.3184),
+        (0.1165, -0.191, 0.185), (0, -0.191, 0.0575), (-0.1165, -0.191, 0.218), (0.029, -0.191, 0.3125), (-0.087, -0.191, 0.0516),
+        (0.1195, -0.191, 0.119), (0.1195, -0.191, 0.251), (0.058, -0.191, 0.0516)]},
+    "ML_Cage_02": {"Door": [(-0.3418, -0.586, 0.335), (0.315, -0.586, 1.952), (0.315, -0.586, 1.008), (-0.318, -0.586, 1.5),
+        (0.318, -0.586, 0.15), (-0.315, -0.586, 0.968), (-0.1575, -0.586, 1.952), (0.304, -0.586, 1.5), (0.304, -0.586, 0.6), (-0,
+        -0.586, 0.212), (-0.304, -0.586, 0.6), (-0.3418, -0.586, 1.765)]},
+    "ML_SpecimenTank_02": {"Door": [(-0.3472, -0.4119, 0.665), (0.317, -0.3798, 2.015), (0.2729, -0.4105, 1.2), (-0.3264, -0.3959,
+        1.6282), (0.317, -0.3798, 0.47), (-0.3467, -0.4114, 1.175), (-0.1167, -0.4789, 2.015), (-0.0428, -0.491, 0.47), (-0.3472,
+        -0.3924, 1.945), (0.1167, -0.4789, 1.9345), (-0.2512, -0.4265, 0.471), (0.1478, -0.4706, 0.558)]},
+    "ML_EyesJar_01": {"Lid": [(-0.069, 0, 0.2367), (0.069, 0, 0.2367), (-0, -0.069, 0.2367), (0, 0.069, 0.2367), (-0.0471, -0.0471,
+        0.2367), (-0.0471, 0.0471, 0.2367), (0.0471, -0.0471, 0.2367), (0.0471, 0.0471, 0.2367), (-0.0621, -0.0259, 0.2367),
+        (-0.0621, 0.0259, 0.2367), (-0.0259, -0.0621, 0.2367), (-0.0259, 0.0621, 0.2367)]},
+    "ML_Workbench_01": {"Drawer1": [(-0.232, -0.2597, 0.677), (0.258, -0.2597, 0.812), (-0.222, -0.2597, 0.822), (0.2505, -0.2597,
+        0.6695), (-0.232, -0.2597, 0.7445), (0.258, -0.2597, 0.7445), (0.258, -0.2597, 0.7107), (-0.232, -0.2597, 0.7107), (-0.232,
+        -0.2597, 0.7782), (0.258, -0.2597, 0.7782), (-0.232, -0.2597, 0.7276), (-0.232, -0.2597, 0.7951)], "Drawer2": [(0.262,
+        -0.2597, 0.677), (0.742, -0.2597, 0.812), (0.732, -0.2597, 0.667), (0.2695, -0.2597, 0.8195), (0.262, -0.2597, 0.7445),
+        (0.742, -0.2597, 0.7445), (0.742, -0.2597, 0.7107), (0.262, -0.2597, 0.7107), (0.262, -0.2597, 0.7782), (0.742, -0.2597,
+        0.7782), (0.262, -0.2597, 0.7276), (0.262, -0.2597, 0.7951)]},
+    "ML_Robot_01": {"ChestDoor": [(-0.168, -0.3327, 1.02), (0.168, -0.3327, 1.02), (0, -0.3327, 0.852), (0, -0.3327, 1.188),
+        (-0.1147, -0.3327, 0.9053), (0.1147, -0.3327, 0.9053), (-0.1147, -0.3327, 1.1347), (0.1147, -0.3327, 1.1347), (-0.1511,
+        -0.3327, 1.083), (0.1511, -0.3327, 1.083), (-0.063, -0.3327, 0.8689), (-0.063, -0.3327, 1.1711)]},
+    "ML_SecretDoor_01": {"Bookcase": [(-0.495, 0.16, 0.2887), (0.472, 0.16, 1.7513), (-0.495, 0.16, 1.5075), (0.472, 0.16, 0.5325),
+        (-0.4731, 0.16, 1.02), (0.457, 0.16, 1.02), (-0.495, 0.16, 0.7762), (-0.4731, 0.16, 0.5325), (-0.4731, 0.16, 1.7512),
+        (0.457, 0.16, 1.5075), (0.472, 0.16, 1.2638), (0.457, 0.16, 0.2888)]},
+})
+LIDS = ("Lid", "Door", "ChestDoor", "Bookcase", "Drawer", "Drawer1", "Drawer2", "Cap", "Hood", "Front")          # a moving part of one of these names must have a row in SHUT
 LIT = ("glow_", "clear_")
 NEAR_LIGHT = 0.03   # m: how far a light may be from the nearest face that glows or lets it through
 # the lights and sounds of each model (no switches or traits so far); a model not named here has none
@@ -177,15 +252,48 @@ FITTINGS = {
     "AD_ReptilianBlaster_01": "Light_Muzzle", "AD_ReptilianGate_01": GATE,
     "AD_ShadowLantern_01": "Light_Slit", "AD_ShadowCoffin_01": "Light_Slit", "AD_ShadowConsole_01": "Light_Slits",
     "AD_ShadowGate_01": GATE,
+    # laboratory
+    "ML_Burette_01": "Sound_Drip", "ML_DistillingSet_01": "Light_Flame Sound_Bubble",
+    "ML_ElectrodeHelmet_01": "Light_Crown Sound_Hum", "ML_Retort_01": "Light_Flame Sound_Bubble",
+    "ML_JacobsLadder_01": "Light_Arc Sound_Buzz Switch_Power", "ML_BatteryBank_01": "Sound_Hum Switch_Power",
+    "ML_TeslaCoil_01": "Light_Spark Sound_Zap Switch_Power", "ML_TeslaCoil_02": "Light_Spark Sound_Zap Switch_Power",
+    "ML_ControlDesk_01": "Light_Lamps Sound_Hum Switch_Power", "ML_ControlDesk_02": "Light_Ready Switch_Wheel",
+    "ML_SkullCandle_01": "Light_Flame", "ML_SecretDoor_01": "Light_Candle Sound_Clunk Switch_Arm",
+    "ML_Generator_01": "Light_Spark Sound_Hum Switch_Crank", "ML_VanDeGraaff_01": "Light_Spark Sound_Zap Switch_Power",
+    "ML_Flasks_02": "Light_Flame Sound_Bubble", "ML_Oscilloscope_01": "Light_Screen Switch_Power",
+    "ML_Periscope_01": "Light_Ready Switch_Handle", "ML_RadarScope_01": "Light_Screen Sound_Hum Switch_Power",
+    "ML_PlasmaGlobe_01": "Light_Glow Sound_Hum Switch_Power", "ML_ReelComputer_01": "Light_Lamps Sound_Hum Switch_Power",
+    "ML_ShrinkRay_01": "Light_Ray Sound_Hum Switch_Power",
+    "ML_SwapHelmets_01": "Light_Arc Sound_Zap Sound_Clunk Switch_Power",
+    "ML_TimeChair_01": "Light_Crown Sound_Hum Switch_Power", "ML_WeatherMachine_01": "Light_Fire Sound_Steam Switch_Wheel",
+    "ML_LightningRod_01": "Light_Strike Sound_Zap Switch_Winch", "ML_FuseBoard_01": "Switch_Fuse",
+    "ML_GaugePanel_01": "Sound_Hiss Switch_Wheel", "ML_BitingPlant_01": "Sound_Snap",
+    "ML_ValveRack_01": "Light_Valves Sound_Hum Switch_Power", "ML_Robot_01": "Light_Eyes Sound_Hum Switch_Power",
+    "ML_BrainJar_01": "Light_Lamps Sound_Bubble", "ML_HandDome_01": "Light_Sparks Sound_Zap",
+    "ML_KnifeSwitch_01": "Switch_Main Sound_Clunk", "ML_KnifeSwitch_02": "Light_Lamp Switch_Main Sound_Clunk",
+    "ML_WallLever_01": "Switch_Power Sound_Clunk", "ML_SpecimenTank_01": "Light_Glow Sound_Bubble",
+    "ML_SpecimenTank_02": "Light_Line", "ML_SpecimenTank_03": "Sound_Drip Light_Glow",
+    "ML_Transporter_01": "Light_Beam Sound_Hum Switch_Power", "ML_Transporter_02": "Light_Arrival Sound_Zap Switch_Power",
+    "ML_Vat_01": "Light_Brew Light_Flame Sound_Bubble", "ML_RayGun_01": "Light_Ruby Sound_Hum Switch_Power",
 }
 # parts that move with another one (the GLB nests them; the sidecar does not say): {model: ((carrier, rider),)}
-RIDDEN = {}
+RIDDEN = {"ML_RayGun_01": (("Yaw", "Barrel"),)}
 # the moving parts of each alien device; a model not named here has none
 MOVES = {
     "AD_EnergyVessel_01": "Cap", "AD_EnergyGate_01": "Field", "AD_GreyTable_01": "Arm", "AD_GreyCase_01": "Lid",
     "AD_GreyPod_01": "Front", "AD_InsectoidResinJar_01": "Cap", "AD_NordicMedallion_01": "Lid", "AD_NordicGate_01": "Field",
     "AD_ReptilianConsole_01": "LeverLeft LeverRight", "AD_ReptilianIncubator_01": "Hood", "AD_ReptilianBlaster_01": "Trigger",
     "AD_ReptilianGate_01": "Field", "AD_ShadowLantern_01": "Bail", "AD_ShadowCoffin_01": "Lid", "AD_ShadowGate_01": "Field",
+    # laboratory
+    "ML_Burette_01": "Tap", "ML_Cage_01": "Door", "ML_Cage_02": "Door", "ML_ControlDesk_01": "Lever1 Lever2 Lever3",
+    "ML_ControlDesk_02": "Wheel", "ML_SecretDoor_01": "Bookcase CandleArm", "ML_Chalkboard_01": "Board",
+    "ML_Workbench_01": "Drawer1 Drawer2 Vise", "ML_Generator_01": "Flywheel", "ML_VanDeGraaff_01": "Crank",
+    "ML_Periscope_01": "Handle1 Handle2", "ML_ReelComputer_01": "Reel1 Reel2", "ML_ShrinkRay_01": "Head Lever",
+    "ML_SwapHelmets_01": "HelmetLeft HelmetRight Switch", "ML_TimeChair_01": "Dial Lever", "ML_WeatherMachine_01": "Cups",
+    "ML_LightningRod_01": "Winch", "ML_GaugePanel_01": "Valve1 Valve2", "ML_BitingPlant_01": "Jaw",
+    "ML_Robot_01": "ChestDoor", "ML_EyesJar_01": "Lid", "ML_KnifeSwitch_01": "Blades",
+    "ML_KnifeSwitch_02": "Blade1 Blade2 Blade3", "ML_WallLever_01": "Lever", "ML_OperatingTable_01": "Top Wheel",
+    "ML_SpecimenTank_02": "Door", "ML_Transporter_01": "Lever", "ML_RayGun_01": "Yaw Barrel",
 }
 # degrees of its travel for which a lid may still lie on the rim it shuts against
 LAP = {"AD_GreyPod_01": 2.0, "AD_ReptilianIncubator_01": 2.0}
@@ -275,6 +383,53 @@ def ceiling(kind):
     return TECH_HAND if what in HAND_KINDS else TECH_PIECE
 
 
+def ceiling_of(model, kind):
+    if not model.startswith(LAB):
+        return ceiling(kind)
+    if model in LAB_BIG:
+        return LAB_BIG_MOST
+    return LAB_SMALL_MOST if model in LAB_SMALL else LAB_PIECE
+
+
+def section_faults(shares, spec):
+    """A laboratory piece's color sections: no more than MOST_SECTIONS, and where it glows a Lights section and an Unlit preset."""
+    out = [] if len(spec["parts"]) <= MOST_SECTIONS else [f"{len(spec['parts'])} sections"]
+    if any(name.startswith("glow_") for name in shares):
+        out += [] if LIGHTS in spec["parts"] else ["glows and has no Lights section"]
+        out += [] if UNLIT in spec["presets"] else ["glows and has no Unlit preset"]
+    return out
+
+
+def hue_faults(tris, cells, found):
+    """The lights whose color is not that of a glowing face beside them; arguments as light_faults has them."""
+    names = [peoplerig.PALETTE[row * 16 + column] for column, row in cells]
+    glowing = [(t, name) for t, name in zip(tris, names) if name in SAME_HUE]
+    out = []
+    for label, entry in (found.get("emitters") or {}).items():
+        if entry["kind"] == "light":
+            x, y, z = entry["position"]
+            near = {name for t, name in glowing if distance((x, z, -y), t) <= NEAR_LIGHT}
+            if near and not any(entry["colour"] in SAME_HUE[name] for name in near):
+                out.append(f"{label} is {entry['colour']} beside {sorted(near)}")
+    return out
+
+
+def without_building(found):
+    """The sidecar with the building's circuits out of what each switch controls, as they are no emitter of the model."""
+    emitters = {label: {**entry, "controls": [c for c in entry.get("controls", ()) if c not in BUILDING]}
+                for label, entry in (found.get("emitters") or {}).items()}
+    return {**found, "emitters": emitters}
+
+
+def on_floor(tris):
+    """A wall piece turned over onto its back, so that the wall is its floor; glTF axes."""
+    return [tuple((x, z, -y) for x, y, z in t) for t in tris]
+
+
+def sound_faults(tris, colours):
+    return camp.held_faults(tris, colours) + nature.slivers(nature.welded(tris)) + glbflicker.flicker(list(zip(colours, tris)))
+
+
 def part_faults(found, meant):
     """The moving parts that are missing, or that nobody meant."""
     return [] if sorted(found) == sorted(meant.split()) else [f"moves {sorted(found)}, not {sorted(meant.split())}"]
@@ -319,15 +474,17 @@ def lights_left_on(shares, spec):
 
 
 def paint_faults(asset):
-    """What an alien device's color sections and presets leave as built and should not."""
+    """What a tabled device's color sections and presets leave as built and should not."""
     model = asset["id"]
     if model not in catalog.PAINTS:
         return ["has no paints"]
     area = paints.surface_by_swatch(nature.ROOT / "site" / asset["glb"])
     total = sum(area.values())
     shares = {peoplerig.PALETTE[swatch]: size / total for swatch, size in area.items()}
-    family = next((name for name in LEFT if model.startswith(f"AD_{name}")), None)
-    return left_behind(shares, catalog.PAINTS[model], LEFT.get(family, ())) + lights_left_on(shares, catalog.PAINTS[model])
+    family = next((name for name in LEFT if model.startswith(name)), None)
+    spec = catalog.PAINTS[model]
+    extra = section_faults(shares, spec) if model.startswith(LAB) else []
+    return left_behind(shares, spec, LEFT.get(family, ())) + lights_left_on(shares, spec) + extra
 
 
 def opening_faults(tris, opened=()):
@@ -353,7 +510,10 @@ def check(asset):
     """Everything wrong with one model, by rule."""
     model = asset["id"]
     tris, colours = camp.read_model(asset)
-    sound = camp.held_faults(tris, colours) + nature.slivers(nature.welded(tris)) + glbflicker.flicker(list(zip(colours, tris)))
+    if model in LAB_WALL:
+        sound = sound_faults(on_floor(tris), colours) + wall_faults(tris)
+    else:
+        sound = sound_faults(tris, colours)
     kind = asset["type"].removeprefix("sci-fi/")
     found = camp.sidecar(model)
     points = [(x, -z, y) for t in tris for x, y, z in t]
@@ -361,15 +521,15 @@ def check(asset):
     parts, body, spec = load(model) if asset["parts"] or gate else ({}, [], {})          # a still model may have no sidecar
     return {
         "sound": sound,
-        "size": camp.size_and_count_faults(tris, SIZES.get(model, (None, None, None)), ceiling(kind)),
-        "parts": part_faults(parts, MOVES.get(model, "")) if model.startswith("AD_") else [],
+        "size": camp.size_and_count_faults(tris, SIZES.get(model, (None, None, None)), ceiling_of(model, kind)),
+        "parts": part_faults(parts, MOVES.get(model, "")) if model.startswith(TABLED) else [],
         "opening": opening_faults(body, [t for role in parts for t in posed(parts[role], spec[role], 1.0)]) if gate else [],
-        "paint": paint_faults(asset) if model.startswith("AD_") else [],
+        "paint": paint_faults(asset) if model.startswith(TABLED) else [],
         "moving": camp.hinge_faults(parts, body, spec, lap=LAP.get(model, 0.0), ridden=RIDDEN.get(model, ())) if asset["parts"] else [],
         "lids": shut_lids.shut_faults(*load(model), SHUT[model]) if model in SHUT else [],
-        "lights": light_faults(tris, colours, found),
+        "lights": light_faults(tris, colours, found) + (hue_faults(tris, colours, found) if model.startswith(LAB) else []),
         "grips": grip_faults(tris, GRIPS.get(model, ())),
-        "fittings": camp.fitting_faults(found, fittings(FITTINGS.get(model, "")), points),
+        "fittings": camp.fitting_faults(without_building(found), fittings(FITTINGS.get(model, "")), points),
     }
 
 
@@ -501,6 +661,36 @@ class TheDeviceChecksFail(unittest.TestCase):
         self.assertEqual(len(lights_left_on(shares, lit)), 1)
         lit["presets"]["Unlit"]["set"]["Lights"] = "screen"
         self.assertEqual(lights_left_on(shares, lit), [])
+
+    def test_a_laboratory_piece_has_its_own_ceiling(self):
+        self.assertEqual(ceiling_of("ML_Robot_01", "laboratory/robot"), LAB_BIG_MOST)
+        self.assertEqual(ceiling_of("ML_Flasks_01", "laboratory/glassware"), LAB_SMALL_MOST)
+        self.assertEqual(ceiling_of("ML_Vat_01", "laboratory/vat"), LAB_PIECE)
+
+    def test_too_many_sections_and_a_glow_that_cannot_be_put_out(self):
+        many = {"parts": dict.fromkeys("abcdef", "pine"), "presets": {}}
+        self.assertEqual(len(section_faults({"pine": 1.0}, many)), 1)
+        self.assertEqual(len(section_faults({"glow_red": 1.0}, {"parts": {"Eye": "glow_red"}, "presets": {}})), 2)
+        self.assertEqual(section_faults({"glow_red": 1.0}, {"parts": {LIGHTS: "glow_red"}, "presets": {UNLIT: {}}}), [])
+
+    def test_a_light_of_another_color_than_its_face(self):
+        cell = peoplerig.PALETTE.index("glow_green")
+        tris = nature.box((0.0, 0.0, 0.0), (0.01, 0.01, 0.01))
+        cells = [(cell % 16, cell // 16)] * len(tris)
+
+        def found(colour):
+            return {"emitters": {"Light_A": {"kind": "light", "position": [0.02, 0.0, 0.005], "colour": colour}}}
+        self.assertEqual(hue_faults(tris, cells, found("green")), [])
+        self.assertTrue(hue_faults(tris, cells, found("cool")))
+
+    def test_a_wall_piece_is_turned_onto_its_back(self):
+        board = nature.box((-0.2, -0.3, 0.0), (0.2, 0.3, 0.05))
+        self.assertEqual(sound_faults(on_floor(board), [(0, 0)] * len(board)), [])
+        self.assertTrue(sound_faults(board, [(0, 0)] * len(board)))
+
+    def test_the_building_circuits_are_no_emitters(self):
+        found = {"emitters": {"Switch_A": {"kind": "switch", "controls": ["power", "Arc"]}}}
+        self.assertEqual(without_building(found)["emitters"]["Switch_A"]["controls"], ["Arc"])
 
     def test_a_kind_without_a_ceiling_takes_no_triangles(self):
         self.assertTrue(camp.size_and_count_faults(nature.box((0, 0, 0), (1, 1, 1)), (1, 1, 1), ceiling("gadget/new")))

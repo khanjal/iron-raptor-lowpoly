@@ -90,6 +90,11 @@ Always pass `run_name="__main__"`: most scripts build only under `if __name__ ==
 | `scripts/alien_dev_insectoid.py` | Insectoid devices (5 models, same brief): cell console, egg cradle, resin jar, stinger injector and hive beacon. `AD_` prefix |
 | `scripts/alien_dev_shadow.py` | Shadow Entity devices (4 models, same brief): dark lantern, rest coffin, broken-mirror console and thorn gateway. `AD_` prefix |
 | `scripts/alien_dev_energy.py` | Energy Being devices (5 models, same brief): light cradle, traveling vessel, light harp, hand shard and flame gateway. `AD_` prefix |
+| `scripts/lab_electric.py` | Laboratory electrics (14 models, `docs/assets/briefs/mad-lab.md`): coils, the ladder and globes, switches and boards, the dynamo, battery bank, valve rack and lightning mast. `ML_` prefix |
+| `scripts/lab_specimens.py` | Laboratory specimens (11 models, same brief): jars, specimen tanks, the tilting table, electrode helmet, hand under a dome, cages and biting plant. `ML_` prefix |
+| `scripts/lab_glass.py` | Laboratory glass (12 models, same brief): distilling set, flasks, test tubes, retort, burette, vat, carboy, bottles and chemical shelves. `ML_` prefix |
+| `scripts/lab_machines.py` | The eight big laboratory machines (same brief): ray gun, shrink ray, time machine chair, both transporters, robot, weather machine and mind-swap chairs. `ML_` prefix |
+| `scripts/lab_control.py` | Laboratory control room (10 models, same brief): control desks, reel computer, scopes, periscope, chalkboard, workbench, skull candle and bookcase door. `ML_` prefix |
 | `scripts/camp_fire.py` | Camping fires (12 models, `docs/assets/briefs/camping.md`): stone rings laid, burning, in embers, cold and empty, three fire lays, a tripod with a pot, a folding grill, a park ring and marshmallow sticks. `CP_` prefix |
 | `scripts/camp_cook.py` | Camp cooking (14 models, same brief): stoves, gas canisters, kettle, pots, pans, mess kit, enamelware and a water jug. `CP_` prefix |
 | `scripts/camp_gear.py` | Camp light and gear (18 models): lanterns, headlamp, hatchet, folding saw, canteens, compass, maps, binoculars, poles, bear canister, clothesline, carabiner and tent pegs. `CP_` prefix |

@@ -1,0 +1,62 @@
+{
+ "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
+ "id": "ML_Periscope_01",
+ "space": "blender",
+ "parts": {
+  "Handle1": {
+   "kind": "hinge",
+   "axis": "y",
+   "pivot": [
+    -0.21,
+    0.0,
+    1.48
+   ],
+   "limit": -90,
+   "rest": 0.0
+  },
+  "Handle2": {
+   "kind": "hinge",
+   "axis": "y",
+   "pivot": [
+    0.21,
+    0.0,
+    1.48
+   ],
+   "limit": 90,
+   "rest": 0.0
+  }
+ },
+ "slots": {},
+ "emitters": {
+  "Light_Ready": {
+   "kind": "light",
+   "position": [
+    0.08,
+    -0.2,
+    1.43
+   ],
+   "colour": "warm",
+   "range": 1.5,
+   "intensity": 0.25,
+   "flicker": false,
+   "when": "on",
+   "shape": "point"
+  },
+  "Switch_Handle": {
+   "kind": "switch",
+   "position": [
+    0.31,
+    0.0,
+    1.48
+   ],
+   "controls": [
+    "Ready"
+   ],
+   "action": "toggle",
+   "by": [
+    "human",
+    "alien"
+   ]
+  }
+ }
+}
