@@ -205,11 +205,11 @@ def grey(body):
     for side, sgn in SIDES:
         end = body.arm(side, sgn, [(.10, .024, .024), (.195, .031, .031), (.27, .022, .022), (.44, .018, .018), (.468, .030, .030), (.50, .020, .020),
                              (.62, .024, .022), (.74, .016, .014)], [skin] * 7)
-        grey_hand(body, side, sgn, skin, end)
+        grey_hand(body, sgn, skin, end)
         flat_foot(body, side, sgn, skin)
 
 
-def grey_hand(body, side, sgn, colour, end, ease=0.0):
+def grey_hand(body, sgn, colour, end, ease=0.0):
     """The light cage hand (cage_hands.py) of every Grey, GP_Grey_01 and grey_cast.py's: changed here, it changes on all of them. It is a closed shell
     of its own, all of its wrist on the hand joint: its first ring lies on `end`, the last ring of the arm or cuff it comes out of, and behind that it
     ends in a dome no farther from the wrist joint than the arm is thick, so that it turns in the arm like a ball joint (the carry clips bend the wrist

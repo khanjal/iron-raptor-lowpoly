@@ -79,7 +79,7 @@ class GreyHands(unittest.TestCase):
     def test_each_side_has_its_slot_and_one_hand(self):
         for pid, model in self.models.items():
             with self.subTest(pid):
-                self.assertTrue({"HandSlot_L", "HandSlot_R"} <= set(model.model.names))
+                self.assertLessEqual({"HandSlot_L", "HandSlot_R"}, set(model.model.names))
                 for side in SIDES:
                     self.assertEqual(len(hand_surfaces(model, side)[0]), 1)
 
@@ -131,6 +131,7 @@ class GreyHands(unittest.TestCase):
                 walls = [tuple(model.points[i] for i in f) for arm in arms for f in model.faces if f[0] in arm]
                 on = [p for p in ring if min(distance(p, tri) for tri in walls) < .0006]
                 self.assertGreaterEqual(len(on), 8, pid)
+
 
 if __name__ == "__main__":
     unittest.main()

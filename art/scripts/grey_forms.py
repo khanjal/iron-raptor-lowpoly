@@ -389,7 +389,7 @@ def bare(form, colours):
         parts.setdefault(zone(x, (.60, "forearms"), (.52, "elbows"), "arms"), set()).add(i)
     start = len(s.faces)
     for side, sgn in SIDES:
-        fresh_people.grey_hand(body, side, sgn, colours["skin"], ends[side])
+        fresh_people.grey_hand(body, sgn, colours["skin"], ends[side])
     done("hands", start)
     start = len(s.faces)
     bare_feet(s, form, colours["skin"])

@@ -264,7 +264,7 @@ def suit(form, c, boot=True, glove=None, panel=None, back=None, high=1.5):
         wearer = fresh_people.Body()
         wearer.s = s
         for side, sgn in SIDES:
-            fresh_people.grey_hand(wearer, side, sgn, c[glove], cuffs[side], GLOVE_EASE)
+            fresh_people.grey_hand(wearer, sgn, c[glove], cuffs[side], GLOVE_EASE)
     return piece
 
 
