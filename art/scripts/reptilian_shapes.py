@@ -8,8 +8,8 @@ hide, and the parts listed here over the body. fresh_people.py casts them (names
   slim     sawtooth crest       0.04 to 0.07 high, 14 mm thick            skull, neck and upper back, tooth to tooth on the middle line
   frilled  frill                0.53 wide, 7 ribs, membrane 6 mm thick    its root inside the back of the jaw and the neck; all of it on the Head bone
   elder    curled horns         0.40 along the curl, 0.09 to 0.014 thick  the back of the skull, round beside the jaw
-           jowls and dewlap     hanging 0.14 below the jaw                jaw and throat, weighted by height between head and neck
-           old scars            8 mm grooves                              cut into the right cheek and the chest
+           jowls and throat     a double fold 0.07 deep under the jaw                jaw and throat, weighted by height between head and neck
+           old scars            8 mm grooves                              cut into the right cheek (one) and the chest (two)
   smooth   bare feet            0.24 long, no claws                       the foot bones, in the place of the clawed feet
 """
 
@@ -158,14 +158,20 @@ def soft(body, points, faces, colour):
         s.face([ids[i] for i in face], colour)
 
 
+# the hanging throat of an old one from the chin back into the neck, two soft folds with a crease between: (y, top, bottom, half width)
+THROAT = ((-.160, 1.660, 1.602, .024), (-.128, 1.662, 1.594, .030), (-.098, 1.660, 1.622, .022), (-.064, 1.656, 1.572, .032), (-.028, 1.648, 1.576, .030))
+THROAT_ENDS = ((-.186, 1.649), (.020, 1.625))
+
+
 def jowls(body, look):
-    """An old one's hanging throat, and a heavy fold at each corner of the jaw."""
+    """An old one's throat in a double fold, and a heavy fold at each corner of the jaw."""
     coat = look.coat
-    line = [(-.188, 1.650, .024), (-.060, 1.648, .036), (.020, 1.625, .036), (-.150, 1.548, .008), (-.078, 1.500, .008)]
-    points = [rb.low(sgn * x, y, z) for sgn in (1, -1) for y, z, x in line]
-    side = [(0, 1, 4, 3), (1, 2, 4)]
-    faces = side + [tuple(5 + i for i in reversed(f)) for f in side]
-    faces += [(a, a + 5, b + 5, b) for a, b in ((0, 3), (3, 4), (4, 2), (2, 1), (1, 0))]
+    points = [rb.low(x, y, z) for y, top, bottom, w in THROAT for x, z in ((-w, top), (w, top), (w * .75, bottom), (-w * .75, bottom))]
+    front, back = len(points), len(points) + 1
+    points += [rb.low(0.0, y, z) for y, z in THROAT_ENDS]
+    faces = [(4 * k + i, 4 * k + (i + 1) % 4, 4 * k + 4 + (i + 1) % 4, 4 * k + 4 + i) for k in range(len(THROAT) - 1) for i in range(4)]
+    end = 4 * (len(THROAT) - 1)
+    faces += [f for i in range(4) for f in (((i + 1) % 4, i, front), (end + i, end + (i + 1) % 4, back))]
     soft(body, points, faces, coat.belly)
     for sgn in (1, -1):
         points = [rb.low(sgn * x, y, z) for x, y, z in ((.118, -.045, 1.668), (.112, .092, 1.702), (.142, .022, 1.568), (.070, .020, 1.660))]
@@ -173,9 +179,9 @@ def jowls(body, look):
 
 
 def head_scars(body, look, first):
-    """Two old claw cuts across the right cheek."""
-    for lift in (0.0, .032):
-        line = [(-.200, 1.678 + lift), (-.104, 1.720 + lift), (-.102, 1.728 + lift), (-.198, 1.686 + lift)]
+    """An old claw cut across the right cheek."""
+    for lift in (.034,):
+        line = [(-.188, 1.682 + lift), (-.112, 1.708 + lift), (-.110, 1.716 + lift), (-.186, 1.690 + lift)]
         body.s.inlay(first, [(y, z + rb.DROP) for y, z in line], look.coat.extra, axes=(1, 2), where=lambda c: c.x < -.02, groove=.006)
 
 
@@ -270,7 +276,7 @@ ELDER = rb.Look(
     coat=rb.Coat(back="wood_grey", flank="fur_grey", belly="hair_grey", seam="concrete", band="grey_suit", horn="horn_cream", ring="horn_cream",
                  tip="wood_dark", claw="dead_wood", iris="gold", extra="skin_pale"),
     skull=rb.shaped(length=1.06, width=1.04, depth=1.04, jaw=.006),
-    horns=(curl((.085, 1.772), .084, (.070, .198), (148, 118, 86, 52, 16, -22, -60, -98, -134), (.046, .008)),),
+    horns=(curl((.085, 1.772), .084, (.070, .198), (148, 114, 80, 44, 6, -36, -80, -132), (.046, .008)),),
     teeth=((.12, .016, False), (.40, .020, False)),
     neck=(.84, .90), torso=rb.girth(hips=.92, waist=.86, chest=.94, depth=.96, hump=.065), arms=.84, legs=.86,
     saddles=(), ridge=((.200, 1.450, .050), (.190, 1.300, .044)), tail=rb.tail_shape(length=.92, thick=.84),
@@ -280,7 +286,7 @@ SCOUT = rb.Look(
     coat=rb.Coat(back="plant_green", flank="corn_leaf", belly="lamp_shade", seam="corn_green", band="hair_black", horn="horn_cream", tip="rubber",
                  claw="rubber", iris="food_orange"),
     skull=rb.shaped(length=.66, width=1.02, depth=1.04, crown=.012),
-    horns=(rb.straight((.056, .042, 1.826), (.098, .110, 1.902), .028),), eye=1.26,
+    horns=(rb.straight((.056, .042, 1.826), (.098, .110, 1.902), .028),), eye=1.36,
     teeth=((.20, .012, False), (.50, .012, False)),
     neck=(.82, .86), torso=rb.girth(hips=.86, waist=.88, chest=.80, depth=.84), arms=.80, legs=.84,
     saddles=((1.10, .080), (1.34, .120)), ridge=((.150, 1.300, .034),), tail=rb.tail_shape(length=.66, thick=.80, curl=.22), tail_blades=2)

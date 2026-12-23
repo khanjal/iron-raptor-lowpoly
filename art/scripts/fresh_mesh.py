@@ -225,7 +225,7 @@ class Skin:
         """Split the faces beside a cut at the points the cut put on their edges, so that both sides share them: a point on one side only is shut at
         rest and opens as the skin bends. made: {(end, end, height): point}, in the order the points were made."""
         used = {i for ring in faces for i in ring}
-        for (a, b, _z), new in made.items():
+        for (a, b, *_), new in made.items():
             if new not in used:
                 continue
             for at in range(len(faces)):

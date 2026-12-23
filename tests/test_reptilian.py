@@ -166,12 +166,13 @@ class Reptilian(unittest.TestCase):
                     with self.subTest(aid, eye=side):
                         self.assertEqual(0, outside(model, pose, slit, iris), f"Look key {key}")
 
-    def test_the_neck_scales_stay_out_of_the_skin(self):
+    def test_the_spine_scales_show(self):
         for aid, model in self.models:
             at = place(model)
-            blades = [p for p in plates(model, 6, ("neck_01", "spine_03", "spine_02", "spine_01"))
+            # a scale high on the neck moves with the head, one low on the back with the hips: all of them count
+            blades = [p for p in plates(model, 6, ("Head", "neck_01", "spine_03", "spine_02", "spine_01", "pelvis"))
                       if max(abs(model.points[i][0]) for i in p[0]) < .012]
-            hosts = [p[1] for p in parts(model) if len({at[i] for i in p[0]}) > 40 and any(model.lead[i] in ("neck_01", "spine_03") for i in p[0])]
+            hosts = [p[1] for p in parts(model) if len({at[i] for i in p[0]}) > 40 and any(model.lead[i] in ("Head", "neck_01", "spine_03") for i in p[0])]
             for clip in model.model.clips:
                 for key in range(0, model.model.keys(clip), 8 if model.model.keys(clip) > 100 else 2):
                     pose = model.pose(clip, key)

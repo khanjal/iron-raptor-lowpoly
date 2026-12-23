@@ -1,4 +1,4 @@
-# Reptilian (`GP_Reptilian_01`): a new design
+# Reptilian (`GP_Reptilian_01` to `_07`): a new design
 
 A redraw from nothing. Kept: id, file name, facing -Y, origin on the floor, 2.012 m, the humanoid skeleton (no tail or jaw joints), the 15 clips, the eye joints, both hand slots, the rig's finger joints. Budget 2,000-2,500 triangles.
 
@@ -55,3 +55,26 @@ Six color boxes (`tools/catalog.py`, `PAINTS`): back and sides, bands, belly, be
 ## Built by
 
 `fresh_people.CAST["reptilian"]` draws it with `reptilian_body.reptilian`, the head grown 1.08; the people group of `tools/build_site_assets.py` builds it (`ONLY=["reptilian"]`).
+
+## Six other shapes (`GP_Reptilian_02` to `_07`)
+
+One builder, `reptilian_body.reptilian`, with a `Look` each in `art/scripts/reptilian_shapes.py`: skull, horns, build, tail, hide and the parts laid over the body. Same skeleton, clip names, eye joints and hand slots. They must differ in outline at a distance, not only in color.
+
+| Id | Shape | Height | Head | What tells it apart | Built from the real animal |
+|---|---|---|---|---|---|
+| 02 | heavy | 2.09 m | 1.12 | very broad neck and shoulders, short wide muzzle, broken spikes swept back, raised plates on the back and tail | horned lizards, crocodiles |
+| 03 | slim | 2.03 m | 1.06 | narrow, long snout, sawtooth crest, long thin tail | gharials, basilisks |
+| 04 | frilled | 1.96 m | 1.08 | a ribbed frill 0.53 wide round the neck, two-sided | frilled lizard |
+| 05 | elder | 1.94 m | 1.08 | stoops (rounded back, head forward, short steps), one long curl of horn each side, a double-folded throat, old scars | old iguanas and tortoises |
+| 06 | young scout | 1.42 m | 1.45 | a child's size: big head and eyes, short muzzle, nubs of horns, short curled tail | juveniles |
+| 07 | smooth | 1.90 m | 1.05 | no horns, no tail, domed head, short muzzle, bare feet: can pass in a coat and hat | skinks, geckos |
+
+Rules that hold them (`tests/test_reptilian.py`, `tests/test_reptilian_shapes.py`):
+
+- **Plates lie on the skin:** each corner is cast onto the body and sunk 12 mm, and moves with the weights of the face under it, so that a plate never floats or lifts.
+- **The frill** is on the Head bone, its root inside the back of the jaw and the neck, so it follows every turn and nod; it stays out of the shoulders. A folded frill exists as an option of the builder (`frill(fold=...)`), in no model.
+- **Scars** are 6 to 8 mm grooves cut into the skin, not strips on it.
+- **The elder's stoop and short stride** are in `art/data/gaits.json` (`_carriage`), applied to the same clips; the site's gait speeds take the stride into account.
+- **The young one** walks with its own legs: clips are the same, the speeds scale with its size.
+
+Each has the same six color boxes, its own colors as built (named first in the list of presets) and the five presets of the first one.

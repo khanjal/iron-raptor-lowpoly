@@ -377,7 +377,7 @@ CAST = {
     "reptilian_slim": ("GP_Reptilian_03", 2.03, reptilian_shape("slim"), 1.06),
     "reptilian_frilled": ("GP_Reptilian_04", 1.96, reptilian_shape("frilled"), 1.08),
     "reptilian_elder": ("GP_Reptilian_05", 1.94, reptilian_shape("elder"), 1.08),
-    "reptilian_scout": ("GP_Reptilian_06", 1.42, reptilian_shape("scout"), 1.34),
+    "reptilian_scout": ("GP_Reptilian_06", 1.42, reptilian_shape("scout"), 1.45),
     "reptilian_smooth": ("GP_Reptilian_07", 1.90, reptilian_shape("smooth"), 1.05),
 }
 
