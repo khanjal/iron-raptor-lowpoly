@@ -75,16 +75,18 @@ def _band(shell, a, b, colour):
 def _zip(shell, a, b, colour):
     """Triangles between two rings of different length that run the same way, each step taking the shorter way across."""
     def apart(i, j):
-        return (shell.verts[a[i % len(a)]].xz - shell.verts[b[j % len(b)]].xz).length
+        return (shell.verts[i].xz - shell.verts[j].xz).length
 
-    start = min(range(len(b)), key=lambda j: apart(0, j))
-    i, j = 0, start
-    while i < len(a) or j < start + len(b):
-        if j >= start + len(b) or (i < len(a) and apart(i + 1, j) <= apart(i, j + 1)):
-            shell.face((a[i % len(a)], a[(i + 1) % len(a)], b[j % len(b)]), colour)
+    start = min(range(len(b)), key=lambda j: apart(a[0], b[j]))
+    ring_a = a + a[:1]                                          # both closed, b from its point nearest a's first
+    ring_b = b[start:] + b[:start + 1]
+    i = j = 0
+    while i < len(a) or j < len(b):
+        if j >= len(b) or (i < len(a) and apart(ring_a[i + 1], ring_b[j]) <= apart(ring_a[i], ring_b[j + 1])):
+            shell.face((ring_a[i], ring_a[i + 1], ring_b[j]), colour)
             i += 1
         else:
-            shell.face((a[i % len(a)], b[(j + 1) % len(b)], b[j % len(b)]), colour)
+            shell.face((ring_a[i], ring_b[j + 1], ring_b[j]), colour)
             j += 1
 
 
