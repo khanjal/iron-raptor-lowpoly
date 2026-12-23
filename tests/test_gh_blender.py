@@ -8,11 +8,9 @@ import tempfile
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
-from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
-import blender_job
 import gh_blender
 
 
@@ -30,6 +28,8 @@ class Fake:
         out, code = "", 0
         if args[:2] == ["git", "rev-parse"]:
             out = "my/branch\n" if "--abbrev-ref" in args else self.head + "\n"
+        elif args[:2] == ["git", "ls-files"]:
+            out = "tools/clip_check.py\0tools/thumbs.js\0"
         elif args[:2] == ["git", "status"]:
             out = self.dirty
         elif args[:2] == ["git", "ls-remote"]:
@@ -51,8 +51,7 @@ class Fake:
 class Tool(unittest.TestCase):
     def go(self, fake, argv=("tools/clip_check.py",), clock=None):
         out, err = io.StringIO(), io.StringIO()
-        with tempfile.TemporaryDirectory() as temp, redirect_stdout(out), redirect_stderr(err), \
-                mock.patch.object(blender_job, "check_script", lambda value, root: value):
+        with tempfile.TemporaryDirectory() as temp, redirect_stdout(out), redirect_stderr(err):
             code = gh_blender.main(list(argv), run=fake, sleep=lambda s: None, clock=clock or (lambda: 0.0), job_id="abc", root=Path(temp))
         return code, out.getvalue(), err.getvalue()
 
@@ -67,6 +66,13 @@ class Tool(unittest.TestCase):
         self.assertEqual(len(fake.gh("run", "list")), 3)
         self.assertIn("blender-job-abc-part-1", fake.gh("run", "download")[0])
         self.assertIn("run 7 on my/branch", out)
+
+    def test_refuses_a_script_that_is_not_committed(self):
+        for script in ("tools/nothing.py", "tools/thumbs.js", "../x.py"):
+            fake = Fake()
+            code, _, err = self.go(fake, [script])
+            self.assertEqual(code, 2, err)
+            self.assertEqual(fake.gh("workflow", "run"), [])
 
     def test_refuses_what_the_runner_would_not_see(self):
         for fake in (Fake(remote=""), Fake(remote="b" * 40), Fake(dirty=" M tools/clip_check.py\n")):

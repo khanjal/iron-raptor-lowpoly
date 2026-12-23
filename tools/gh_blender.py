@@ -55,6 +55,16 @@ def pushed_head(run):
     return branch, head
 
 
+def tracked_script(run, asked):
+    """The committed script `asked` names, as git spells it (the runner checks it again)."""
+    wanted = asked.replace("\\", "/")
+    listing = run(["git", "ls-files", "-z", "--", *blender_job.SCRIPT_FOLDERS]).stdout.split("\0")
+    for path in listing:
+        if path == wanted and path.endswith(".py"):
+            return path
+    raise Failed(f"not a committed .py under {', '.join(blender_job.SCRIPT_FOLDERS)}: {asked}")
+
+
 def find_run(run, branch, job_id, sleep, clock):
     """The number of the run whose name carries job_id."""
     end = clock() + FIND_SECONDS
@@ -106,7 +116,7 @@ def main(argv, run=call, sleep=time.sleep, clock=time.monotonic, job_id=None, ro
     options = parse(argv)
     job_id = job_id or uuid.uuid4().hex[:12]
     try:
-        script = blender_job.check_script(options.script.replace("\\", "/"), root)
+        script = tracked_script(run, options.script)
         outputs = blender_job.check_outputs(" ".join(options.outputs).replace("\\", "/"), root)
         parts = blender_job.check_parts(str(options.parts))
         branch, head = pushed_head(run)
