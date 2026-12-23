@@ -830,3 +830,7 @@ their own nodes, listed under `surfaces`. The car, the astronaut, the duck, the 
 - Rebuilt there: GT_Bucket_01, GP_Farmer_01 (15 clips), both sheds. Vertices 0 mm from the committed files, clips equal; bytes differ (glTF exporter 5.2.41 against
   5.2.40; accessor order in the farmer; the committed sheds hold an older palette picture).
 - Pictures work: Workbench needs `libegl1` and Mesa (`--graphics`), Cycles runs on the processor.
+
+## Grey handheld slate (2026-12-22)
+
+AD_GreySlate_01 (`art/scripts/grey_slate.py`, built with `alien_dev_grey.py`; brief `docs/assets/briefs/alien-devices.md`); the alien devices are now 30 models and the site goes to 1,830. It is the first model with a surface an engine draws on: `Screen_Main` has a material of its own (`GlobalScreen`, a plain dark image) and UVs over the whole surface instead of palette swatches, so `tools/paints.py`, the viewer, the stress page and the test readers leave that material alone. Its grips (`Grip_L`, `Grip_R`) are empties written into the GLB, and its origin is in the middle of the screen, not on the floor. **Looked at:** headless renders from front, side, back, below and two angles, with a test picture on the screen; the thumbnail. **Not done:** not tried in a game engine or in a person's hands; the Blender MCP was not used (headless `bpy` only).

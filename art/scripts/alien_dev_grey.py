@@ -10,6 +10,7 @@ from math import cos, pi, radians, sin, sqrt
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import grey_slate
 import scifi_kit as kit
 from mathutils import Vector
 
@@ -410,6 +411,15 @@ def sleeping_egg():
     kit.lamp(p, "Bed", tuple(_pod_at(1.0, 270, 0.04)), LAMP_COLOUR)
     p.emit("sound", "Hum", pos=(0.0, 0.0, 0.5), event="pod_hum", loop=True, loudness=0.2, when="on")
     return p
+
+
+# ---- slate -------------------------------------------------------------------------------------------------------------------------
+
+@piece("Slate01")
+def slate():
+    """Handheld slate, 0.44 x 0.28 x 0.03 (grey_slate.py): twelve-sided with broad bevels, a bowed screen (0.36 x 0.22) in a lit rim,
+    a light in each side bevel, a notch at the top, an almond on the back and two grip markers."""
+    return grey_slate.build(almond)
 
 
 if __name__ == "__main__":

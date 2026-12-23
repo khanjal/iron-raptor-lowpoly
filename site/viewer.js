@@ -6,6 +6,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { fitDistance } from './framing.js';
 
+const SCREEN = 'GlobalScreen'; // a surface an engine draws a picture on: its own UVs, not palette swatches
 const GLASS = 'GlobalPaletteGlass'; // the blended twin of the palette material (art/scripts/common.py): windows, bottles, domes
 const LEAF = 'GlobalPaletteLeaf'; // the double-sided one: single-face leaves
 const SMOKE = 'GlobalPaletteSmoke'; // smoked windows: the same, far less see-through (common.py SMOKE_ALPHA)
@@ -294,6 +295,7 @@ export class Viewer {
     root.traverse((o) => {
       if (!o.isMesh) return;
       const m = o.material;
+      if (m.name === SCREEN) return;
       m.flatShading = true;
       m.roughness = 1;
       m.metalness = 0;
@@ -336,7 +338,7 @@ export class Viewer {
     const painted = Object.keys(this.paint).length > 0 || !!fade;
     const made = new Map(); // base palette -> {map, glow}
     this.root.traverse((o) => {
-      if (!o.isMesh || !o.material?.map) return;
+      if (!o.isMesh || !o.material?.map || o.material.name === SCREEN) return;
       const m = o.material;
       m.userData.basePalette ||= m.map;
       if (m.userData.baseGlow === undefined) m.userData.baseGlow = m.emissiveMap; // (a lamp's was stored as it was loaded)
@@ -358,7 +360,7 @@ export class Viewer {
   _swatches(root) {
     root.traverse((o) => {
       const uv = o.isMesh && o.geometry.attributes.uv;
-      if (!uv) return;
+      if (!uv || o.material.name === SCREEN) return;
       const used = new Set();
       for (let i = 0; i < uv.count; i++) used.add(swatchAt(uv.getX(i), uv.getY(i)));
       o.userData.swatches = used;

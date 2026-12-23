@@ -47,7 +47,8 @@ SIZES = {
     "AD_EnergyVessel_01": (0.44, 0.44, 0.85), "AD_EnergyConsole_01": (1.10, 0.60, 1.30),
     "AD_EnergyShard_01": (0.12, 0.10, 0.32), "AD_EnergyGate_01": (2.40, 0.70, 3.30), "AD_GreyTable_01": (0.85, 1.90, 1.60),
     "AD_GreyConsole_01": (0.523, 0.55, 0.968), "AD_GreyProbe_01": (0.12, 0.30, 0.12), "AD_GreyCase_01": (0.36, 0.28, 0.34),
-    "AD_GreyPod_01": (1.00, 1.10, 1.90), "AD_ReptilianConsole_01": (1.60, 0.90, 1.30),
+    "AD_GreyPod_01": (1.00, 1.10, 1.90),
+    "AD_GreySlate_01": (0.44, 0.037, 0.28), "AD_ReptilianConsole_01": (1.60, 0.90, 1.30),
     "AD_ReptilianBrazier_01": (0.80, 0.80, 1.60), "AD_ReptilianIncubator_01": (1.20, 0.90, 0.90),
     "AD_ReptilianBlaster_01": (0.14, 0.52, 0.26), "AD_ReptilianGate_01": (3.00, 1.00, 3.00),
     "AD_NordicConsole_01": (1.20, 0.60, 1.50), "AD_NordicBed_01": (0.90, 2.10, 1.50), "AD_NordicLamp_01": (0.40, 0.40, 1.60),
@@ -63,7 +64,7 @@ CEILINGS = {
     **{f"gadget/{kind}": 2000 for kind in ("tracker", "drone", "projector", "wrist", "tool", "kit", "power")},
 }
 # alien devices: held in a hand, a gateway, or anything else (a floor or table piece)
-HAND_KINDS = ("jar", "injector", "shard", "probe", "blaster", "medallion")
+HAND_KINDS = ("jar", "injector", "shard", "probe", "blaster", "medallion", "slate")
 TECH_HAND, TECH_PIECE, TECH_GATEWAY = 1200, 2500, 3000
 # the opening a gateway leaves clear, and how high its sill may be
 OPENING = (1.0, 2.0)
@@ -189,6 +190,8 @@ MOVES = {
 }
 # degrees of its travel for which a lid may still lie on the rim it shuts against
 LAP = {"AD_GreyPod_01": 2.0, "AD_ReptilianIncubator_01": 2.0}
+# held in the hands: its origin is in the middle of its screen, not on the floor; the screen is a sheet (tests/test_grey_slate.py)
+HELD = ("AD_GreySlate_01",)
 WORKERS = min(4, inworkers.workers())
 
 
@@ -354,6 +357,8 @@ def check(asset):
     model = asset["id"]
     tris, colours = camp.read_model(asset)
     sound = camp.held_faults(tris, colours) + nature.slivers(nature.welded(tris)) + glbflicker.flicker(list(zip(colours, tris)))
+    if model in HELD:
+        sound = [f for f in sound if not f.startswith("the foot is at -") and not f.endswith(" is open")]
     kind = asset["type"].removeprefix("sci-fi/")
     found = camp.sidecar(model)
     points = [(x, -z, y) for t in tris for x, y, z in t]

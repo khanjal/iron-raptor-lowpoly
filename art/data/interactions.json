@@ -249,6 +249,16 @@
     }
    }
   },
+  "AD_GreySlate_01": {
+   "parts": {},
+   "slots": {},
+   "surfaces": [
+    "Lamp_L",
+    "Lamp_R",
+    "Lamp_Rim",
+    "Screen_Main"
+   ]
+  },
   "AD_GreyTable_01": {
    "parts": {
     "Arm": {
