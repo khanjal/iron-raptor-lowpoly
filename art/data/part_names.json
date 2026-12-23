@@ -371,6 +371,12 @@
   "fabric_brown": "Abdomen",
   "paint_white": "Palps and patch"
  },
+ "GT_GardenArch_01": {
+  "$main": "Frame"
+ },
+ "GT_SoilStrip_01": {
+  "$main": "Soil"
+ },
  "GT_Crate_01": {
   "$main": "Planks",
   "wood_dark": "Frame and battens"
@@ -2633,6 +2639,28 @@
  "SF_HelmClean_01": {"$main": "Body", "alien_dark": "Deck", "screen": "Screens", "alien_gold": "Trim"},
  "SF_HelmGrown_01": {"$main": "Shell", "shadow": "Deck", "horn_cream": "Bone legs", "screen": "Screens"},
  "SF_HelmSalvage_01": {"$main": "Frame", "tractor_green": "Pedestal and panel", "metal_galv": "Legs and panel", "black": "Wells and feet", "rust_dark": "Screen frames"},
+ "GT_BirdBath_01": {
+  "$main": "Pedestal and bowl",
+  "water_blue": "Bath water"
+ },
+ "GT_ColdFrame_01": {
+  "$main": "Soil bed",
+  "wood_grey": "Box boards",
+  "paint_white": "Lid frame",
+  "corn_green": "Seedlings"
+ },
+ "GT_RaisedBed_01": {
+  "$main": "Side boards",
+  "dirt": "Soil bed",
+  "wood_dark": "Corner posts"
+ },
+ "GT_RaisedBedPlanted_01": {
+  "$main": "Side boards",
+  "dirt": "Soil bed",
+  "wood_dark": "Corner posts",
+  "corn_green": "Front plants",
+  "leaf_dark": "Back plants"
+ },
  "SP_Probe_Voyager_01": {"$main": "Dish", "metal_galv": "Boom and whips", "metal_dark": "Body and struts", "office_grey": "Instruments and feed", "gold": "Record and box"},
  "SP_Rover_01": {"$main": "Wheels and deck", "enamel_white": "Body and head", "metal_galv": "Legs and arm", "office_grey": "Hubs and fins"},
  "SP_Satellite_Sputnik_01": {"$main": "Antennae and seam", "metal_galv": "Ball"},
