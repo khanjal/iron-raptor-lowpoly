@@ -102908,12 +102908,955 @@
      "seconds": 0.9
     }
    },
-   "variants": [],
+   "variants": [
+    "GP_Grey_02",
+    "GP_Grey_03",
+    "GP_Grey_04",
+    "GP_Grey_05",
+    "GP_Grey_06"
+   ],
    "paintable": [
     {
      "part": "Skin",
      "swatch": 43,
      "hex": "#A9B5A4"
+    }
+   ]
+  },
+  {
+   "id": "GP_Grey_02",
+   "name": "Grey alien, worker",
+   "type": "people/alien/grey",
+   "tags": [
+    "alien",
+    "as-drawn",
+    "big-head",
+    "clay",
+    "dusk-violet",
+    "grey",
+    "harness",
+    "humanoid",
+    "moss-green",
+    "new",
+    "pale-blue",
+    "sci-fi",
+    "short",
+    "small",
+    "tank",
+    "tools",
+    "worker"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 2442,
+   "size": [
+    0.43,
+    1.15,
+    0.273
+   ],
+   "glb": "models/GP_Grey_02.glb",
+   "thumb": "thumbs/GP_Grey_02.png",
+   "parts": {},
+   "clips": [
+    "Idle",
+    "Walk",
+    "WalkFast",
+    "Jog",
+    "PlayerWalk",
+    "Run",
+    "Sprint",
+    "Sit",
+    "Look",
+    "Crouch",
+    "CrouchWalk",
+    "CrouchCarry",
+    "Carry",
+    "CarryWalk",
+    "CarryOne"
+   ],
+   "gaits": {
+    "Walk": {
+     "speed": 0.97,
+     "seconds": 0.9
+    },
+    "WalkFast": {
+     "speed": 1.29,
+     "seconds": 0.7
+    },
+    "Jog": {
+     "speed": 1.45,
+     "seconds": 0.6667
+    },
+    "PlayerWalk": {
+     "speed": 1.88,
+     "seconds": 0.6333
+    },
+    "Run": {
+     "speed": 2.58,
+     "seconds": 0.6333
+    },
+    "Sprint": {
+     "speed": 3.33,
+     "seconds": 0.5333
+    },
+    "CrouchWalk": {
+     "speed": 0.97,
+     "seconds": 0.5
+    },
+    "CarryWalk": {
+     "speed": 0.97,
+     "seconds": 0.9
+    }
+   },
+   "variants": [
+    "GP_Grey_01",
+    "GP_Grey_03",
+    "GP_Grey_04",
+    "GP_Grey_05",
+    "GP_Grey_06"
+   ],
+   "paintable": [
+    {
+     "part": "Skin",
+     "swatch": 43,
+     "hex": "#A9B5A4"
+    },
+    {
+     "part": "Belly",
+     "swatch": 87,
+     "hex": "#A8BDA0"
+    },
+    {
+     "part": "Belt and straps",
+     "swatch": 126,
+     "hex": "#9A5530"
+    },
+    {
+     "part": "Pouches",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    },
+    {
+     "part": "Tank",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Tank windows",
+     "swatch": 14,
+     "hex": "#6FE8E0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As drawn",
+     "hex": "#A9B5A4",
+     "swap": {}
+    },
+    {
+     "name": "Pale blue",
+     "hex": "#8FAEC4",
+     "swap": {
+      "43": "#8FAEC4",
+      "87": "#B9D6D2",
+      "126": "#2B2F38",
+      "35": "#C9A23E",
+      "3": "#A7ADB2",
+      "14": "#F2A93B",
+      "19": "#5F7488"
+     },
+     "also": [
+      19
+     ]
+    },
+    {
+     "name": "Moss green",
+     "hex": "#9DB380",
+     "swap": {
+      "43": "#9DB380",
+      "87": "#C6D2A2",
+      "126": "#4A3A2E",
+      "35": "#8B8578",
+      "3": "#5A5F66",
+      "14": "#F2D25A",
+      "19": "#66774F"
+     },
+     "also": [
+      19
+     ]
+    },
+    {
+     "name": "Dusk violet",
+     "hex": "#A79BB5",
+     "swap": {
+      "43": "#A79BB5",
+      "87": "#CDBFD2",
+      "126": "#39313F",
+      "35": "#8C7A96",
+      "3": "#3A3F4A",
+      "14": "#7BE0A0",
+      "19": "#6E6280"
+     },
+     "also": [
+      19
+     ]
+    },
+    {
+     "name": "Clay",
+     "hex": "#B79C86",
+     "swap": {
+      "43": "#B79C86",
+      "87": "#D9C3A8",
+      "126": "#3F4A38",
+      "35": "#6F7F4A",
+      "3": "#4A4C52",
+      "14": "#6FD6E8",
+      "19": "#7C6554"
+     },
+     "also": [
+      19
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GP_Grey_03",
+   "name": "Grey alien, leader",
+   "type": "people/alien/grey",
+   "tags": [
+    "alien",
+    "as-drawn",
+    "collar",
+    "commander",
+    "crimson",
+    "deep-sea",
+    "grey",
+    "humanoid",
+    "imperial-violet",
+    "ivory",
+    "leader",
+    "long-head",
+    "new",
+    "sci-fi",
+    "suit",
+    "tall",
+    "thin"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 2318,
+   "size": [
+    0.637,
+    1.75,
+    0.326
+   ],
+   "glb": "models/GP_Grey_03.glb",
+   "thumb": "thumbs/GP_Grey_03.png",
+   "parts": {},
+   "clips": [
+    "Idle",
+    "Walk",
+    "WalkFast",
+    "Jog",
+    "PlayerWalk",
+    "Run",
+    "Sprint",
+    "Sit",
+    "Look",
+    "Crouch",
+    "CrouchWalk",
+    "CrouchCarry",
+    "Carry",
+    "CarryWalk",
+    "CarryOne"
+   ],
+   "gaits": {
+    "Walk": {
+     "speed": 1.44,
+     "seconds": 0.9
+    },
+    "WalkFast": {
+     "speed": 1.91,
+     "seconds": 0.7
+    },
+    "Jog": {
+     "speed": 2.15,
+     "seconds": 0.6667
+    },
+    "PlayerWalk": {
+     "speed": 2.79,
+     "seconds": 0.6333
+    },
+    "Run": {
+     "speed": 3.83,
+     "seconds": 0.6333
+    },
+    "Sprint": {
+     "speed": 4.94,
+     "seconds": 0.5333
+    },
+    "CrouchWalk": {
+     "speed": 1.44,
+     "seconds": 0.5
+    },
+    "CarryWalk": {
+     "speed": 1.44,
+     "seconds": 0.9
+    }
+   },
+   "variants": [
+    "GP_Grey_01",
+    "GP_Grey_02",
+    "GP_Grey_04",
+    "GP_Grey_05",
+    "GP_Grey_06"
+   ],
+   "paintable": [
+    {
+     "part": "Skin",
+     "swatch": 31,
+     "hex": "#B9B6B0"
+    },
+    {
+     "part": "Eye rims",
+     "swatch": 19,
+     "hex": "#8C8C88"
+    },
+    {
+     "part": "Suit and boots",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    },
+    {
+     "part": "Mantle and front panel",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    },
+    {
+     "part": "Collar lining and trim",
+     "swatch": 83,
+     "hex": "#C9A94A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As drawn",
+     "hex": "#B9B6B0",
+     "swap": {}
+    },
+    {
+     "name": "Imperial violet",
+     "hex": "#A9B5A4",
+     "swap": {
+      "31": "#A9B5A4",
+      "19": "#6F7A72",
+      "84": "#5E4394",
+      "20": "#5A2E6B",
+      "83": "#BFC3C4"
+     }
+    },
+    {
+     "name": "Crimson",
+     "hex": "#C9C4BA",
+     "swap": {
+      "31": "#C9C4BA",
+      "19": "#7D766C",
+      "84": "#2A2426",
+      "20": "#8A2530",
+      "83": "#D9B45A"
+     }
+    },
+    {
+     "name": "Ivory",
+     "hex": "#8E98A0",
+     "swap": {
+      "31": "#8E98A0",
+      "19": "#5B646C",
+      "84": "#D9D3C2",
+      "20": "#EFEAD8",
+      "83": "#8C6A3A"
+     }
+    },
+    {
+     "name": "Deep sea",
+     "hex": "#A8BDB8",
+     "swap": {
+      "31": "#A8BDB8",
+      "19": "#5F7A78",
+      "84": "#17363D",
+      "20": "#1F6A70",
+      "83": "#C98A4A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GP_Grey_04",
+   "name": "Grey alien, elder",
+   "type": "people/alien/grey",
+   "tags": [
+    "alien",
+    "as-drawn",
+    "ash",
+    "elder",
+    "forest",
+    "grey",
+    "humanoid",
+    "new",
+    "old",
+    "pilgrim-blue",
+    "robe",
+    "saffron",
+    "sci-fi",
+    "shawl",
+    "stooped",
+    "wrinkled"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 2478,
+   "size": [
+    0.571,
+    1.34,
+    0.322
+   ],
+   "glb": "models/GP_Grey_04.glb",
+   "thumb": "thumbs/GP_Grey_04.png",
+   "parts": {},
+   "clips": [
+    "Idle",
+    "Walk",
+    "WalkFast",
+    "Jog",
+    "PlayerWalk",
+    "Run",
+    "Sprint",
+    "Sit",
+    "Look",
+    "Crouch",
+    "CrouchWalk",
+    "CrouchCarry",
+    "Carry",
+    "CarryWalk",
+    "CarryOne"
+   ],
+   "gaits": {
+    "Walk": {
+     "speed": 1.25,
+     "seconds": 0.9
+    },
+    "WalkFast": {
+     "speed": 1.67,
+     "seconds": 0.7
+    },
+    "Jog": {
+     "speed": 1.88,
+     "seconds": 0.6667
+    },
+    "PlayerWalk": {
+     "speed": 2.43,
+     "seconds": 0.6333
+    },
+    "Run": {
+     "speed": 3.34,
+     "seconds": 0.6333
+    },
+    "Sprint": {
+     "speed": 4.31,
+     "seconds": 0.5333
+    },
+    "CrouchWalk": {
+     "speed": 1.25,
+     "seconds": 0.5
+    },
+    "CarryWalk": {
+     "speed": 1.25,
+     "seconds": 0.9
+    }
+   },
+   "variants": [
+    "GP_Grey_01",
+    "GP_Grey_02",
+    "GP_Grey_03",
+    "GP_Grey_05",
+    "GP_Grey_06"
+   ],
+   "paintable": [
+    {
+     "part": "Skin",
+     "swatch": 38,
+     "hex": "#8B8578"
+    },
+    {
+     "part": "Wrinkles and eye rims",
+     "swatch": 55,
+     "hex": "#7A7064"
+    },
+    {
+     "part": "Robe",
+     "swatch": 64,
+     "hex": "#9A3A38"
+    },
+    {
+     "part": "Robe folds",
+     "swatch": 74,
+     "hex": "#8A2E2E"
+    },
+    {
+     "part": "Shawl",
+     "swatch": 69,
+     "hex": "#EBDDB5"
+    },
+    {
+     "part": "Sash and hems",
+     "swatch": 83,
+     "hex": "#C9A94A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As drawn",
+     "hex": "#8B8578",
+     "swap": {}
+    },
+    {
+     "name": "Pilgrim blue",
+     "hex": "#A3A9AC",
+     "swap": {
+      "38": "#A3A9AC",
+      "55": "#6C7276",
+      "64": "#5F7A9A",
+      "74": "#33476E",
+      "69": "#C6CACC",
+      "83": "#B4683A",
+      "131": "#A0A5A8"
+     },
+     "also": [
+      131
+     ]
+    },
+    {
+     "name": "Forest",
+     "hex": "#A9B5A4",
+     "swap": {
+      "38": "#A9B5A4",
+      "55": "#6F7A6C",
+      "64": "#4F6B4A",
+      "74": "#2F4531",
+      "69": "#D9CDA8",
+      "83": "#B98F3E",
+      "131": "#B5A987"
+     },
+     "also": [
+      131
+     ]
+    },
+    {
+     "name": "Ash",
+     "hex": "#8C857C",
+     "swap": {
+      "38": "#8C857C",
+      "55": "#5D574F",
+      "64": "#55565C",
+      "74": "#36373D",
+      "69": "#A7A39A",
+      "83": "#BFC3C4",
+      "131": "#85817A"
+     },
+     "also": [
+      131
+     ]
+    },
+    {
+     "name": "Saffron",
+     "hex": "#B3A28E",
+     "swap": {
+      "38": "#B3A28E",
+      "55": "#7A6A58",
+      "64": "#C98A2E",
+      "74": "#8A5A1E",
+      "69": "#8E3B2A",
+      "83": "#EFE0B0",
+      "131": "#6A2B1E"
+     },
+     "also": [
+      131
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GP_Grey_05",
+   "name": "Grey alien, scout",
+   "type": "people/alien/grey",
+   "tags": [
+    "alien",
+    "as-drawn",
+    "autumn",
+    "boots",
+    "broad-shoulders",
+    "cape",
+    "desert",
+    "gloves",
+    "grey",
+    "hood",
+    "humanoid",
+    "new",
+    "night",
+    "sci-fi",
+    "scout",
+    "snow",
+    "stealth"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 2358,
+   "size": [
+    0.587,
+    1.45,
+    0.411
+   ],
+   "glb": "models/GP_Grey_05.glb",
+   "thumb": "thumbs/GP_Grey_05.png",
+   "parts": {},
+   "clips": [
+    "Idle",
+    "Walk",
+    "WalkFast",
+    "Jog",
+    "PlayerWalk",
+    "Run",
+    "Sprint",
+    "Sit",
+    "Look",
+    "Crouch",
+    "CrouchWalk",
+    "CrouchCarry",
+    "Carry",
+    "CarryWalk",
+    "CarryOne"
+   ],
+   "gaits": {
+    "Walk": {
+     "speed": 1.32,
+     "seconds": 0.9
+    },
+    "WalkFast": {
+     "speed": 1.76,
+     "seconds": 0.7
+    },
+    "Jog": {
+     "speed": 1.99,
+     "seconds": 0.6667
+    },
+    "PlayerWalk": {
+     "speed": 2.57,
+     "seconds": 0.6333
+    },
+    "Run": {
+     "speed": 3.53,
+     "seconds": 0.6333
+    },
+    "Sprint": {
+     "speed": 4.56,
+     "seconds": 0.5333
+    },
+    "CrouchWalk": {
+     "speed": 1.32,
+     "seconds": 0.5
+    },
+    "CarryWalk": {
+     "speed": 1.32,
+     "seconds": 0.9
+    }
+   },
+   "variants": [
+    "GP_Grey_01",
+    "GP_Grey_02",
+    "GP_Grey_03",
+    "GP_Grey_04",
+    "GP_Grey_06"
+   ],
+   "paintable": [
+    {
+     "part": "Skin",
+     "swatch": 43,
+     "hex": "#A9B5A4"
+    },
+    {
+     "part": "Eye rims",
+     "swatch": 19,
+     "hex": "#8C8C88"
+    },
+    {
+     "part": "Suit",
+     "swatch": 130,
+     "hex": "#5C6066"
+    },
+    {
+     "part": "Hood and cape",
+     "swatch": 91,
+     "hex": "#3F5F46"
+    },
+    {
+     "part": "Boots and gloves",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    },
+    {
+     "part": "Belt buckle",
+     "swatch": 105,
+     "hex": "#5DF28A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As drawn",
+     "hex": "#A9B5A4",
+     "swap": {}
+    },
+    {
+     "name": "Desert",
+     "hex": "#D9CDB4",
+     "swap": {
+      "43": "#D9CDB4",
+      "19": "#9A8A70",
+      "130": "#7D5F49",
+      "91": "#A5603A",
+      "15": "#4A3524",
+      "105": "#F2A93B",
+      "52": "#7E472A"
+     },
+     "also": [
+      52
+     ]
+    },
+    {
+     "name": "Night",
+     "hex": "#8E98A6",
+     "swap": {
+      "43": "#8E98A6",
+      "19": "#596270",
+      "130": "#2B2F3A",
+      "91": "#1F2A44",
+      "15": "#17181C",
+      "105": "#6FD6E8",
+      "52": "#161E33"
+     },
+     "also": [
+      52
+     ]
+    },
+    {
+     "name": "Snow",
+     "hex": "#A9B9C4",
+     "swap": {
+      "43": "#A9B9C4",
+      "19": "#6C7D8A",
+      "130": "#C4CACE",
+      "91": "#E9ECEC",
+      "15": "#6E747A",
+      "105": "#E2503A",
+      "52": "#BFC6C9"
+     },
+     "also": [
+      52
+     ]
+    },
+    {
+     "name": "Autumn",
+     "hex": "#A9A88A",
+     "swap": {
+      "43": "#A9A88A",
+      "19": "#6E6D52",
+      "130": "#5B4A36",
+      "91": "#8E3B2A",
+      "15": "#33281F",
+      "105": "#F2D25A",
+      "52": "#6A2B1E"
+     },
+     "also": [
+      52
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GP_Grey_06",
+   "name": "Grey alien, medic",
+   "type": "people/alien/grey",
+   "tags": [
+    "alien",
+    "as-drawn",
+    "coat",
+    "doctor",
+    "field-medic",
+    "grey",
+    "humanoid",
+    "laboratory",
+    "long-nose",
+    "medic",
+    "midnight",
+    "mirror",
+    "new",
+    "sci-fi",
+    "scientist",
+    "surgeon"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 2494,
+   "size": [
+    0.606,
+    1.58,
+    0.299
+   ],
+   "glb": "models/GP_Grey_06.glb",
+   "thumb": "thumbs/GP_Grey_06.png",
+   "parts": {},
+   "clips": [
+    "Idle",
+    "Walk",
+    "WalkFast",
+    "Jog",
+    "PlayerWalk",
+    "Run",
+    "Sprint",
+    "Sit",
+    "Look",
+    "Crouch",
+    "CrouchWalk",
+    "CrouchCarry",
+    "Carry",
+    "CarryWalk",
+    "CarryOne"
+   ],
+   "gaits": {
+    "Walk": {
+     "speed": 1.37,
+     "seconds": 0.9
+    },
+    "WalkFast": {
+     "speed": 1.82,
+     "seconds": 0.7
+    },
+    "Jog": {
+     "speed": 2.05,
+     "seconds": 0.6667
+    },
+    "PlayerWalk": {
+     "speed": 2.66,
+     "seconds": 0.6333
+    },
+    "Run": {
+     "speed": 3.64,
+     "seconds": 0.6333
+    },
+    "Sprint": {
+     "speed": 4.71,
+     "seconds": 0.5333
+    },
+    "CrouchWalk": {
+     "speed": 1.37,
+     "seconds": 0.5
+    },
+    "CarryWalk": {
+     "speed": 1.37,
+     "seconds": 0.9
+    }
+   },
+   "variants": [
+    "GP_Grey_01",
+    "GP_Grey_02",
+    "GP_Grey_03",
+    "GP_Grey_04",
+    "GP_Grey_05"
+   ],
+   "paintable": [
+    {
+     "part": "Skin",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Eye rims",
+     "swatch": 65,
+     "hex": "#8A8D91"
+    },
+    {
+     "part": "Coat",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "Trim and cuffs",
+     "swatch": 89,
+     "hex": "#5FA5A0"
+    },
+    {
+     "part": "Mirror frame",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Mirror",
+     "swatch": 151,
+     "hex": "#E6FFFB"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As drawn",
+     "hex": "#A9B4BC",
+     "swap": {}
+    },
+    {
+     "name": "Surgeon",
+     "hex": "#A8BDA0",
+     "swap": {
+      "2": "#A8BDA0",
+      "65": "#6B8068",
+      "68": "#5FA39F",
+      "89": "#EFE6CC",
+      "3": "#B4683A",
+      "151": "#F2C25A"
+     }
+    },
+    {
+     "name": "Laboratory",
+     "hex": "#B9B2C4",
+     "swap": {
+      "2": "#B9B2C4",
+      "65": "#7A7288",
+      "68": "#E4E6E8",
+      "89": "#6A4E9A",
+      "3": "#3A3F4A",
+      "151": "#BFE8F2"
+     }
+    },
+    {
+     "name": "Field medic",
+     "hex": "#A9A58E",
+     "swap": {
+      "2": "#A9A58E",
+      "65": "#6E6B55",
+      "68": "#7A7F5A",
+      "89": "#C96A2E",
+      "3": "#4A4C52",
+      "151": "#FFF2C8"
+     }
+    },
+    {
+     "name": "Midnight",
+     "hex": "#A3B4BE",
+     "swap": {
+      "2": "#A3B4BE",
+      "65": "#637580",
+      "68": "#2E3A52",
+      "89": "#A9B9C4",
+      "3": "#C9A23E",
+      "151": "#D8F0F4"
+     }
     }
    ]
   },
