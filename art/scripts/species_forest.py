@@ -5,39 +5,61 @@
 Each zone of the coyote's coat has a swatch of its own, so a preset recolours a whole zone.
 """
 
+import math
+
 import pet_shapes as ps
 import species_farm_dog
 from pet_shapes import ring
 
 # the tail hangs low and nearly straight down, a little back, thickest in its middle (species_farm_dog.TAILS' format)
-species_farm_dog.TAILS["low"] = ((-2.0, 0, 3.0), (2.5, -4.0, 4.5), (5.5, -11.5, 6.3), (7.5, -20.0, 6.4), (9.0, -28.0, 4.8), (10.5, -35.0, 1.0))
+species_farm_dog.TAILS["low"] = ((-2.0, 0, 3.0), (3.0, -4.0, 5.0), (6.5, -11.5, 7.2), (9.5, -20.0, 7.4), (11.5, -29.0, 5.7), (13.0, -36.0, 1.0))
 
-# A grey back  G the tail's dark patch  S tan sides and upper legs  L the rust on the outside of the lower legs  C cream belly, chest and throat  M muzzle and brow
-# R the ears' rusty backs  F their pale linings  P pale paws and inner legs  T tail  U its underside  I its tip  (E, K, H and Q are the eyes', nose's and mouth's)
-_COLOURS = {"A": "fur_grey", "G": "dark_brown", "S": "tan", "L": "egg_brown", "C": "cream", "M": "tan_c", "R": "copper", "F": "cream", "T": "wood_grey", "U": "tan_d",
-            "I": "black", "P": "laminate", "E": "paint_yellow"}
+# A buff-grey back  N the darker stripe along the spine and the cross at the shoulders  G the tail's dark mark  S tan sides and upper legs  L the rust on the outside
+# of the lower legs  C cream belly, chest and throat  M muzzle and brow  R the ears' rusty backs  F their pale linings  P pale paws and inner legs  T tail
+# U its underside  I its tip  (E, K, H and Q are the eyes', nose's and mouth's)
+_COLOURS = {"A": "wood_grey", "N": "dead_wood", "G": "dark_brown", "S": "tan", "L": "egg_brown", "C": "cream", "M": "tan_c", "R": "copper", "F": "cream",
+            "T": "khaki_dark", "U": "tan_d", "I": "black", "P": "laminate", "E": "paint_yellow"}
 _HEAD_ROWS = ["AASCC", "MMSSC", "MSSCC", "MMSCC", "MMCCC", "MMCCC"]
 # the legs' lower planes, drawn for the left leg: rust on the outer side, pale on the inner, the flank's tan before and behind
 _SHIN = "LSSPPSSL"
 _TABLE = species_farm_dog._coat(
     _COLOURS, ["AASCC"] * 7, ["AASCC", "AASCC"], _HEAD_ROWS, ["S", "S", _SHIN, _SHIN, "P", "P"], ["S", "S", _SHIN, _SHIN, _SHIN, "P", "P"],
-    ["TTTUUT", "GGTUUT", "TTTUUT", "TTTUUT", "I"], ["SRSS", "SRSS", "SRSS"], body_caps="CS", head_caps="AC")
+    ["TTTUUT"] * 4 + ["I"], ["SRSS", "SRSS", "SRSS"], body_caps="CS", head_caps="AC")
 
-# The trunk's coat, a stretch at a time from the breast to the croup, counted in facet rows down from the spine (top, two of the upper bevel, two of the side, the
-# lower bevel, the belly): how many are the grey saddle, and where the cream underneath begins. The tan flank lies between. Neither edge moves by more than one row
-# from a stretch to the next, so the saddle is one patch with a jagged lower edge.
-_GREY_ROWS = (3, 3, 4, 4, 4, 5, 4, 4, 4, 3, 3, 3, 3, 3)
-_CREAM_FROM = (3, 3, 4, 5, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6)
-_SADDLE = tuple("A" * grey + "S" * (cream - grey) + "C" * (7 - cream) for grey, cream in zip(_GREY_ROWS, _CREAM_FROM))
+# The trunk's coat at each ring from the breast to the croup, counted in facet rows down from the spine (top, two of the upper bevel, two of the side, the lower
+# bevel, the belly): how many are the saddle, and where the cream underneath begins. The tan flank lies between. Neither edge moves by more than one row from a
+# ring to the next, and the facet in which it moves is parted along its diagonal, so each edge is one slanting line: the saddle's from the shoulder up to the hip,
+# the cream's down to a point towards the flank.
+_SADDLE_ROWS = (3, 3, 3, 4, 5, 5, 4, 4, 4, 3, 3, 3, 2, 2, 2)
+_CREAM_FROM = (3, 3, 4, 5, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6)
+_CROSS = 4                              # the stretch at the shoulders that the dark cross runs down
 
+
+def _facet(i, row):
+    """The colour of the facet `row` rows below the spine in stretch i: a letter, or (above, below, way) where an edge of the coat crosses it."""
+    (s0, s1), (c0, c1) = _SADDLE_ROWS[i:i + 2], _CREAM_FROM[i:i + 2]
+    if row < min(s0, s1):
+        return "A"
+    if row < max(s0, s1):
+        return "A", "S", "up" if s1 < s0 else "down"
+    if row < min(c0, c1):
+        return "S"
+    if row < max(c0, c1):
+        return "S", "C", "down" if c1 > c0 else "up"
+    return "C"
+
+
+def _stretch(i):
+    """A stretch as the fine trunk's twelve planes, from the left upper bevel down to the belly and back up to the top."""
+    top, u1, u2, s1, s2, low, belly = (_facet(i, row) for row in range(7))
+    if i == _CROSS:
+        top, u1 = "N", ("N", "A", "down")
+    return u1, u2, s1, s2, low, belly, low, s2, s1, u2, u1, top
+
+
+_SADDLE = tuple(_stretch(i) for i in range(len(_SADDLE_ROWS) - 1))
 _HEAD = 1.15                             # the dogs' head factor
 _SKULL, _MUZZLE, _STOP, _DEPTH = (8.0, 13.0), (10.4, 3.6, 6.4), 2.6, (0.68, 0.34)
-
-
-def _planes(half):
-    """A half row (top, then down the left side to the belly) as the fine trunk's twelve planes."""
-    top, u1, u2, s1, s2, low, belly = half
-    return "".join((u1, u2, s1, s2, low, belly, low, s2, s1, u2, u1, top))
 
 
 def _head_rings(face):
@@ -79,11 +101,19 @@ def _ears(head):
 
 
 def _eyes(head):
-    """Small almond eyes, slanted, cut into the face (nothing of them stands past the head's outline)."""
+    """Small almond eyes, slanted, cut into the face well inside its outline, so that face shows outside each from the front."""
     up = _SKULL[1] * 0.58
     hy, hz = head[1].y - 0.4 * _HEAD, head[1].top - up * _HEAD
-    return {"x": _SKULL[0] * 0.56 * _HEAD, "y": hy - 3.8 * _HEAD, "z": hz + (up - 4.2) * _HEAD, "out": 32, "up": 10, "w": 1.45, "h": 0.95, "almond": 0.45, "slant": 15,
-            "rim": 0.38, "rim_c": "K", "iris": "E", "pupil": (0.45, 0.75), "glint": 0.34, "inlaid": True}
+    return {"x": 3.35 * _HEAD, "y": hy - 4.6 * _HEAD, "z": hz + (up - 4.2) * _HEAD, "out": 22, "up": 12, "w": 1.12, "h": 0.78, "almond": 0.45, "slant": 18,
+            "rim": 0.34, "rim_c": "K", "iris": "E", "pupil": (0.45, 0.75), "glint": 0.34, "inlaid": True}
+
+
+def _tear_lines(e):
+    """A dark line from each eye's inner corner down towards the nose: paint_face's face_marks, aimed the way the eye looks."""
+    out, lift = math.radians(e["out"]), math.radians(e["up"])
+    look = (math.sin(out) * math.cos(lift), -math.cos(out) * math.cos(lift), math.sin(lift))
+    x, y, z = e["x"] - e["w"], e["y"], e["z"] - 0.2
+    return [(((x + 0.25, y, z + 0.25), (x - 1.3, y - 1.6, z - 1.3), (x - 1.55, y - 1.6, z - 1.7), (x - 0.05, y, z - 0.4)), look, "K")]
 
 
 def _sunk(front):
@@ -104,8 +134,14 @@ def _coyote():
         leg=28.0, length=1.15, width=0.86, neck=(11.0, 14.0), neck_w=1.02, ruff=1.20, skull=_SKULL, muzzle=_MUZZLE, stop=_STOP, depth=_DEPTH, cheek=1.04,
         ears="up", ear_k=1.10, ear_inner=("F", 0.60), tail="low", tail_k=0.95, thick=0.86, eye=0.92, nose=0.78, iris=True)
     head = _head_rings(d["head"])
-    d.update(bones_head=d["head"], bones_ear=d["ears"][0], head=head, head_fine=(0,), ears=_ears(head), eyes=_eyes(head),
-             lip=species_farm_dog._mouth([head[4], head[-1]], _HEAD, d["nose"][1]), body_planes=[_planes(row) for row in _SADDLE], front=_sunk(d["front"]), neck=_collar(d["neck"]),
+    eyes, lip = _eyes(head), species_farm_dog._mouth([head[4], head[-1]], _HEAD, d["nose"][1])
+    corner = lip["front"][1]
+    lip.update(low=corner - 0.05, back=(lip["back"][0], corner - 0.35))          # a flat line: no smile from the front
+    rings, _ = ps.more_rings(d["body"])
+    tail = d["tail"]
+    d.update(bones_head=d["head"], bones_ear=d["ears"][0], head=head, head_fine=(0,), ears=_ears(head), eyes=eyes, face_marks=_tear_lines(eyes), lip=lip,
+             body_planes=list(_SADDLE), body_ridges=[(rings[1].y, rings[-1].y, 1.6, (0, 0, 1), "N")],
+             tail_ridges=[(tail[2][0], tail[3][0] + 6.0, 1.4, (0, 0.7, 0.7), "G")], front=_sunk(d["front"]), neck=_collar(d["neck"]),
              one_sided_legs=True)
     return d
 

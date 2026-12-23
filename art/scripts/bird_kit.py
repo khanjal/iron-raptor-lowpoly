@@ -45,7 +45,7 @@ ROUND = 2.2                              # the rings' superellipse power
 TRUNK_ANGLES = (-78, -52, -24, 8, 44, 76, 104, 136, 172, 204, 232, 258)
 HEAD_ANGLES = tuple(range(-75, 285, 30))
 FRONT_COLUMNS, BACK_COLUMNS = (11, 0, 10, 1, 9), (3, 4, 5, 6, 7)
-FRONT_HEAD, BACK_HEAD = (11, 0, 1, 10, 9), (4, 5, 6)
+FRONT_HEAD = (11, 0, 1, 10, 9)
 SHOULDER_COLUMNS = (2, 8)                # the trunk's sides: the back's colour comes round to them above the folded wing
 FLAT_HALF = ((0.36, 0.0), (0.76, 0.6), (0.98, None), (1.0, None), (0.78, None), (0.30, None))          # a flat face's x shares and how far back of face_y the point is
 SIDE_BACK = ((-0.45, 0.0), (0.0, 0.15), (0.0, 0.72), (0.0, 0.98))                                       # the flat ring's side points: shares of (front, back)
@@ -141,10 +141,8 @@ def _trunk(p, sp):
     return build
 
 
-def _head_letter(sp, z, j, extra):
-    """The colour of column j of the head's stretch from height z; `extra`: how many columns more on each side the back's colour takes there."""
-    if BACK_HEAD[0] - extra <= j <= BACK_HEAD[-1] + extra:
-        return sp["back_letter"]
+def _head_letter(sp, z, j):
+    """The colour of column j of the head's stretch from height z, before the back's colour is cut in (_cut_back)."""
     return sp["bib_letter"] if z < sp["face_from"] and j in FRONT_HEAD else sp["head_letter"]
 
 
@@ -155,6 +153,23 @@ def _head_rings(sp):
         points = flat_ring(shape, sp["face_y"]) if flat else [round_point(shape, a) for a in HEAD_ANGLES]
         out.append([_cm(x, y, z) for x, y in points])
     return out
+
+
+def _cut_back(p, bm, sp):
+    """The back's colour over everything of the head behind a slanting plane (sp["head_edge"]: two points (y, z) of it in the side view): one clean edge."""
+    (y0, z0), (y1, z1) = sp["head_edge"]
+    at, normal = _cm(0, y0, z0), Vector((0, z0 - z1, y1 - y0)).normalized()
+    if normal.y < 0:
+        normal.negate()
+    layer = bm.faces.layers.int.new("back")
+    for face, letter in zip(bm.faces, p.queue):
+        face[layer] = ord(letter)
+    bmesh.ops.bisect_plane(bm, geom=[*bm.faces, *bm.edges, *bm.verts], plane_co=at, plane_no=normal, dist=0.0005)
+    for face in bm.faces:
+        if (face.calc_center_median() - at).dot(normal) > 0:
+            face[layer] = ord(sp["back_letter"])
+    p.queue = [chr(face[layer]) for face in bm.faces]
+    bm.faces.layers.int.remove(layer)
 
 
 def _cut(bm, layer, outline, letter):
@@ -197,8 +212,9 @@ def _face_patches(sp):
 def _head(p, sp):
     def build(bm):
         p.begin()
-        rows = ["".join(_head_letter(sp, z, j, extra) for j in range(len(HEAD_ANGLES))) for (z, *_), extra in zip(sp["head"][:-1], sp["head_back"])]
+        rows = ["".join(_head_letter(sp, z, j) for j in range(len(HEAD_ANGLES))) for z, *_ in sp["head"][:-1]]
         p.loft(bm, _head_rings(sp), rows, sp["head_letter"] + sp["back_letter"])
+        _cut_back(p, bm, sp)
         _cut_all(p, bm, _face_patches(sp))
     return build
 

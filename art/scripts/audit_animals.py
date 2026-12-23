@@ -16,7 +16,8 @@ It builds every species in species.py (no export: it audits the parts the builde
  SPACING
    - the eyes sit one on each side of the head, above its middle where they are, in front of the ears, no wider than the head there (plus 30%), and each
      shows: at least 4 mm of the eyeball is outside the head's surface (a buried eye is invisible) and no more than three quarters of its radius
-     (a bulging eye looks wrong: they are set in)
+     (a bulging eye looks wrong: they are set in). Inlaid eyes (colour in the head's own faces) are found from the species' eye data and held to the same
+     places, and seen from straight in front, face shows outside each
    - the ears are a pair, no wider apart than 2.9 times the head where they are (a goat's flare out)
 
  SIZE (against the real animal: REFERENCE below, from docs/art/animal-notes.md)
@@ -166,19 +167,57 @@ def _eye_show_problems(ev, parts):
     return problems
 
 
-def _eye_width_problems(parts, ev, near, ez):
-    """The eyes are above the middle of the head where they are, show, and are no wider apart than the head there (plus 30%)."""
+def _eye_width_problems(parts, ev, near, ez, inlaid=False):
+    """The eyes are above the middle of the head where they are, show (an eyeball; inlaid ones are its surface), and are no wider apart than the head there (plus 30%)."""
     problems = []
     hw = max(abs(v.x) for v in near)
     if ez < (min(v.z for v in near) + max(v.z for v in near)) / 2:
         problems.append("the eyes are below the middle of the head")
-    problems += _eye_show_problems(ev, parts)
+    if not inlaid:
+        problems += _eye_show_problems(ev, parts)
     if max(abs(v.x) for v in ev) > hw * 1.3:
         problems.append(f"the eyes are wider apart than the head (outer edge {max(abs(v.x) for v in ev):.3f}, the head here {hw:.3f})")
     return problems
 
 
-def _eye_problems(parts):
+def _inlaid_eyes(sp):
+    """The corners of an inlaid pair's rims, where pet_shapes cuts them into the head (metres): {"eyes": (corners, [])}."""
+    if not sp.get("painted_eyes"):
+        return {}
+    head, e = sp["eye_data"]
+    rim, slant = e.get("rim", 0.35), e.get("slant", 0.0)
+    corners = [q for s, at, n in pet_shapes._seats(pet_shapes.head_tree(head), e)
+               for q in pet_shapes.oval(at, n, e["w"] + rim, e["h"] + rim, 24, s * slant, e.get("almond", 0.0))]
+    return {"eyes": (corners, [])}
+
+
+def _half_width_at(head, z):
+    """How far the head reaches to the side at height z, seen from the front."""
+    verts, tris = head
+    out = 0.0
+    for tri in tris:
+        for a, b in ((tri[0], tri[1]), (tri[1], tri[2]), (tri[2], tri[0])):
+            p, q = verts[a], verts[b]
+            if min(p.z, q.z) <= z <= max(p.z, q.z) and p.z != q.z:
+                out = max(out, abs(p.x + (q.x - p.x) * (z - p.z) / (q.z - p.z)))
+    return out
+
+
+def _face_beside_problems(parts):
+    """Seen from the front, face shows outside each inlaid eye: at the height of its outer corner, at least 4 mm of head beyond it."""
+    problems = []
+    for sign, label in ((1, "left"), (-1, "right")):
+        outer = max((v for v in parts["eyes"][0] if v.x * sign > 0), key=lambda v: v.x * sign, default=None)
+        if outer is None:
+            continue
+        beside = _half_width_at(parts["head"], outer.z) - abs(outer.x)
+        print(f"    inlaid {label} eye: {beside * 100:.1f} cm of face outside it from the front")
+        if beside < 0.004:
+            problems.append(f"no face shows outside the {label} eye from the front ({beside * 1000:.1f} mm)")
+    return problems
+
+
+def _eye_problems(parts, inlaid=False):
     """The eyes sit one on each side of the head, in front of the ears."""
     problems = []
     if "head" in parts and "eyes" in parts:
@@ -190,7 +229,9 @@ def _eye_problems(parts):
         if not (any(v.x > 0 for v in ev) and any(v.x < 0 for v in ev)):
             problems.append("the eyes are not one on each side of the head")
         elif near:
-            problems += _eye_width_problems(parts, ev, near, ez)
+            problems += _eye_width_problems(parts, ev, near, ez, inlaid)
+        if inlaid:
+            problems += _face_beside_problems(parts)
         if "ears" in parts:
             ay = sum(v.y for v in parts["ears"][0]) / len(parts["ears"][0])
             if ey > ay - 0.005:
@@ -254,10 +295,11 @@ def audit(key):
     quadruped_builder.build(sp, "faceted")
     parts = dict(quadruped_builder.LAST_PARTS)
     options = dict(quadruped_builder.LAST_OPTIONS)
+    inlaid = _inlaid_eyes(sp)
     problems = []
-    problems += _part_problems(key, parts, options)
+    problems += _part_problems(key, {**parts, **inlaid}, options)
     problems += _join_problems(parts, options)
-    problems += _eye_problems(parts)
+    problems += _eye_problems({**parts, **inlaid}, bool(inlaid))
     problems += _ear_problems(parts)
     problems += _size_problems(key, sp, parts)
     problems += _proportion_problems(key, sp)

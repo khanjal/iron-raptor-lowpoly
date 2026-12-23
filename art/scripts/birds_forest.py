@@ -58,7 +58,7 @@ OWL = {
     "head": ((35.0, -1.0, 8.3, 8.3, 8.3), (38.4, -1.0, 9.0, 9.0, 9.0), (40.2, -1.0, 9.5, 9.4, 9.5), (43.0, -1.0, 9.6, 9.4, 9.4), (46.0, -1.0, 9.2, 9.2, 8.3),
              (48.3, -1.0, 7.9, 8.4, 6.1), (49.6, -0.9, 5.4, 6.4, 3.5), (50.2, -0.8, 2.4, 3.0, 1.4)),
     "head_letter": "H", "face_from": 40.0, "face_y": -9.8,
-    "face": _face(), "head_back": (0, 0, 1, 1, 2, 2, 3),                       # the brown of the back of the head widens upward, running over the crown
+    "face": _face(), "head_edge": ((-4.2, 50.0), (3.2, 37.6)),   # (y, z): the brown of the back of the head begins behind one line from the ear tuft down to the neck
     "eyes": {"x": 3.9, "z": 44.1, "r": 1.8, "rim": 0.42, "pupil": 1.08, "letter": "Y", "ring_letter": "K", "pupil_letter": "P", "glint": "G"},
     "bill": ((0.3, 42.4, 0.8, 0.7), (-0.9, 41.8, 0.7, 0.7), (-1.35, 40.3, 0.12, 0.14)), "bill_letter": "P",
     "tufts": ((5.8, -7.2, 47.6, 2.7, 1.9), (7.15, -6.05, 50.4, 1.6, 1.2), (8.5, -4.5, 52.6, 0.12, 0.12)), "tuft_letters": "DHA",
