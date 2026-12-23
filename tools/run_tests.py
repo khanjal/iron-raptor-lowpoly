@@ -3,6 +3,7 @@
     python tools/run_tests.py             all of tests/test_*.py
     python tools/run_tests.py --jobs 4    at most four at a time (default: three; on GitHub, one per processor core)
     python tools/run_tests.py --timeout 240    seconds one module may take (default 600)
+    python tools/run_tests.py --part 2/4    one of four fixed shares of the modules (GitHub runs the four side by side on four runners)
 
 The same tests as `python -m unittest discover -s tests -t .`, which runs them one after another: with several hundred models that takes minutes.
 Exit code 1 if a module fails, cannot be imported, takes too long or runs no test at all, or if there is no module.
@@ -12,11 +13,24 @@ import os
 import re
 import subprocess
 import sys
+import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-# The longest ones start first, so that none of them is left running alone at the end.
-SLOW = ("test_tails_and_hooves", "test_food_glb", "test_vehicle_seams", "test_paw_slide", "test_check_site")
+# Seconds each slower module took on a GitHub runner with four side by side (main, 2026-12-22). Used to start the longest first and to share the modules
+# out evenly between the --part runs, so it only needs to be roughly right; every run prints each module's seconds. A module not listed counts as DEFAULT_SECONDS.
+SECONDS = {
+    "test_vehicle_seams": 125, "test_roadside": 95, "test_food_glb": 66, "test_alien_signal": 61, "test_planted_feet": 55, "test_alien_watcher": 53,
+    "test_people_cloth_coats": 39, "test_ship_interior": 37, "test_alien_synthetic": 30, "test_sea_life": 28, "test_people_cloth": 28,
+    "test_alien_insectoid": 25, "test_people_neck": 24, "test_check_site": 22, "test_paw_slide": 19, "test_alien_energy": 18,
+    "test_alien_crawler": 17, "test_alien_playable": 17, "test_people_feet": 17, "test_alien_watcher_limbs": 17, "test_school_contact": 16,
+    "test_house_cape": 15, "test_people_feet_rest": 14, "test_people_arms": 14, "test_ship_shut": 14, "test_people_arms_rest": 13,
+    "test_people_moves": 13, "test_alien_insectoid_limbs": 13, "test_house_foursquare": 13, "test_tails_and_hooves": 12, "test_house_colonial": 12,
+    "test_alien_watcher_robe": 11, "test_people_skirts": 11, "test_street_joints": 10, "test_big_hospital_doors": 10, "test_vehicle_flat_parts": 9,
+    "test_big_hospital": 9, "test_big_tower": 9, "test_house_ranch": 9, "test_scifi_devices": 9, "test_ship_marks": 8, "test_big_cut": 8,
+    "test_people_joints": 8, "test_camp_cabin": 8, "test_big_university": 8,
+}
+DEFAULT_SECONDS = 5
 
 
 def at_a_time(env=os.environ):
@@ -27,8 +41,32 @@ def at_a_time(env=os.environ):
 
 def modules(folder):
     """The names of the test modules in the folder, the slow ones first."""
-    names = sorted(name[:-3] for name in os.listdir(folder) if name.startswith("test") and name.endswith(".py"))
-    return sorted(names, key=lambda name: name not in SLOW)
+    names = [name[:-3] for name in os.listdir(folder) if name.startswith("test") and name.endswith(".py")]
+    return sorted(names, key=lambda name: (-seconds_for(name), name))
+
+
+def seconds_for(name):
+    return SECONDS.get(name, DEFAULT_SECONDS)
+
+
+def share(names, index, count):
+    """Part `index` (from 1) of `count`: each module, slowest first, goes to the part with the least time so far. The same names always split the same way."""
+    parts = [[] for _ in range(count)]
+    load = [0] * count
+    for name in sorted(names, key=lambda name: (-seconds_for(name), name)):
+        least = load.index(min(load))
+        parts[least].append(name)
+        load[least] += seconds_for(name)
+    return parts[index - 1]
+
+
+def part_of(text):
+    """The --part argument "I/N" as (I, N)."""
+    found = re.fullmatch(r"(\d+)/(\d+)", text)
+    index, count = (int(number) for number in found.groups()) if found else (0, 0)
+    if not 1 <= index <= count:
+        raise argparse.ArgumentTypeError("expected I/N with 1 <= I <= N, got " + repr(text))
+    return index, count
 
 
 def counts(output):
@@ -55,16 +93,22 @@ def skip_lines(output):
     return [line for line in output.splitlines() if " ... skipped " in line]
 
 
-def run_all(jobs, timeout=600, root=ROOT):
-    """Run every module; returns the exit code."""
-    names = modules(os.path.join(root, "tests"))
+def timed(name, timeout, root):
+    """run_module and the seconds it took."""
+    began = time.monotonic()
+    return run_module(name, timeout, root), time.monotonic() - began
+
+
+def run_all(jobs, timeout=600, root=ROOT, part=(1, 1)):
+    """Run every module, or one part of them; returns the exit code."""
+    names = share(modules(os.path.join(root, "tests")), *part)
     failed, total, skips = [], 0, 0
     with ThreadPoolExecutor(jobs) as pool:
-        for future in as_completed([pool.submit(run_module, name, timeout, root) for name in names]):
-            name, passed, ran, skipped, output = future.result()
+        for future in as_completed([pool.submit(timed, name, timeout, root) for name in names]):
+            (name, passed, ran, skipped, output), took = future.result()
             total += ran
             skips += skipped
-            print(f"{'ok    ' if passed else 'FAILED'} {name}: {ran} tests, {skipped} skipped", flush=True)
+            print(f"{'ok    ' if passed else 'FAILED'} {name}: {ran} tests, {skipped} skipped, {took:.0f} s", flush=True)
             for line in skip_lines(output):
                 print("       " + line, flush=True)
             if not passed:
@@ -80,9 +124,10 @@ def main():
     parser = argparse.ArgumentParser(description="Run every unit test module, several at a time.")
     parser.add_argument("--jobs", type=int, default=at_a_time())
     parser.add_argument("--timeout", type=int, default=600)
+    parser.add_argument("--part", type=part_of, default=(1, 1), help="I/N: run only share I of N")
     options = parser.parse_args()
     sys.stdout.reconfigure(errors="replace")
-    sys.exit(run_all(max(1, options.jobs), options.timeout))
+    sys.exit(run_all(max(1, options.jobs), options.timeout, part=options.part))
 
 
 if __name__ == "__main__":
