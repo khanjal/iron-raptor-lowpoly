@@ -299,7 +299,8 @@ def mane(f, rows):
         fine += [tuple(a + (b - a) * k / parts for a, b in zip(above, below)) for k in range(1, parts + 1)]
     rings = []
     for z, w, y, t in fine:
-        wrap = .006 if MANE_STOPS[0][0] < z < 1.60 else .022 if z < 1.72 else .010
+        outer = .022 if z < 1.72 else .010
+        wrap = .006 if MANE_STOPS[0][0] < z < 1.60 else outer
         angles = (math.radians(45 * k + 22.5) for k in range(8))
         rings.append([Vector((w * math.cos(a), y + t * math.sin(a) - wrap * math.cos(a) ** 2, z)) for a in angles])
     f.s.loft(rings, HAIR, hair_weights)
