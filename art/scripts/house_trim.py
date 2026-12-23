@@ -32,10 +32,11 @@ def _board(soup, axis, along, across, z, colour):
     soup.box(x, y, (z, z + BASE_H), colour)
 
 
-def _corner(walls, axis, at, line):
-    """How far a room's side on the line `line` stops short of its end at `at`: the half thickness of a wall standing across there, else 0."""
+def _corner(walls, axis, at, line, way):
+    """How far a room's side on the line `line` stops short of its end at `at`: the half thickness of a wall standing across there on the room's
+    own side of the line (`way`), else 0: past a wall that ends on the line from the other side the boards of two open rooms meet."""
     across = "y" if axis == "x" else "x"
-    return next((half for a, l, half, u0, u1 in walls if a == across and abs(l - at) < EPS and u0 - 0.2 <= line <= u1 + 0.2), 0.0)
+    return next((half for a, l, half, u0, u1 in walls if a == across and abs(l - at) < EPS and u0 - 0.2 <= line + way * 0.25 <= u1 + 0.2), 0.0)
 
 
 def _kept(keep_out, axis, face):
@@ -48,7 +49,7 @@ def _side(walls, gaps, keep_out, axis, line, way, ends):
     """[(wall face, u0, u1)] of the boards on one side of a room, `way` pointing into it from the wall."""
     lap = BASE_T if axis == "y" else 0.0                      # boards along x run into the corners; those along y stop at their faces
     lo, hi = (end + turn * (half + lap) if half else end for end, turn, half in
-              ((ends[0], 1, _corner(walls, axis, ends[0], line)), (ends[1], -1, _corner(walls, axis, ends[1], line))))
+              ((ends[0], 1, _corner(walls, axis, ends[0], line, way)), (ends[1], -1, _corner(walls, axis, ends[1], line, way))))
     for a, l, half, u0, u1 in walls:
         if a != axis or abs(l - line) > EPS:
             continue
