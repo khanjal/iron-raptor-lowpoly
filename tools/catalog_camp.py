@@ -17,6 +17,7 @@ SLEEP = "camping/sleeping/"
 FISH = "camping/fishing/"
 SHELTER = "camping/shelter/"
 SITE = "camping/site/"
+BOATS = "camping/boats/"
 COMMON_TAGS = "camping camp campsite outdoor"
 
 BUILD_CAMP, ASSETS_CAMP, PAINTS_CAMP = {}, {}, {}
@@ -153,6 +154,13 @@ _group("camp_site", "camp_site.py", "site campground park", (
     ("CP_TrailMarker_01", "Trail marker post", SITE + "marker", "weathered blaze waymark wood", None),
     ("CP_WaterTap_01", "Camp water tap", SITE + "water-tap", "weathered standpipe drinking faucet", None),
     ("CP_TrailCamera_01", "Trail camera on a stump", SITE + "camera", "new wildlife game camera", None),
+))
+
+
+_group("camp_lake", "camp_lake.py", "lake boating shore", (
+    ("CP_Canoe_01", "Canoe", BOATS + "canoe", "new boat paddle seats sit water", "cp-canoe"),
+    ("CP_CanoeStored_01", "Canoe turned over on logs", BOATS + "canoe", "weathered boat stored upside-down logs", "cp-canoe"),
+    ("CP_BoatRamp_01", "Boat ramp with dock", BOATS + "ramp", "weathered slipway launch concrete dock jetty pier riprap", None),
 ))
 
 
@@ -322,3 +330,12 @@ _paint("TentPad_01", "Brown", {"Timber": "log", "End timber": "wood_dark"}, New=
 _paint("FoodLocker_01", "Dark grey", {"Case": "office_dark"}, Green=("tractor_green",), Brown=("dark_brown",),
        Gray=("office_grey",))
 _paint("TrailCamera_01", "Green", {"Case": "fabric_green"}, Brown=("leather_brown",), Tan=("tan",), Gray=("fabric_grey",))
+
+# canoes: the outside, the inside, the gunwales, the woodwork (seats, yoke, end decks and ribs)
+_paint("Canoe_01 CanoeStored_01", "Green", {"Outside": "roof_green", "Inside": "tan_uniform", "Gunwales": "wood_dark",
+       "Woodwork": "teddy"}, Red=("label_red", "tan_uniform", "wood_dark", "teddy"),
+       Blue=("truck_blue", "tan_uniform", "wood_dark", "teddy"), Aluminum_gray=("metal_galv", "office_grey", "metal_dark", "teddy"),
+       Wood=("teddy", "wood_light", "wood_dark", "tan"))
+# the dock: new wood as built, or gone gray
+_paint("BoatRamp_01", "New wood", {"Dock planks": ("teddy", "wood_grey"), "Dock frame": "wood_dark"},
+       Weathered_wood=("wood_grey", "dead_wood"))
