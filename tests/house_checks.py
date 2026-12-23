@@ -119,7 +119,7 @@ HOUSES.update({
     "GB_MobileHome_Single_03": mobile_home(rooms_behind("DoorBath")),
     "GB_MobileHome_Double_01": mobile_home(
         dict(rooms_behind("DoorBath", "DoorBath2", "DoorBedroom2", "DoorBedroom3"), DoorBedroom1=("Room_Bedroom1", "Room_Bath")),
-        porch={"posts": [(x - 8.2, -5.75) for x in (5.43, 7.77)], "deck": 0.95, "beam": 3.48},
+        porch={"posts": [(x - 8.2, -5.75) for x in (5.5, 7.3)], "deck": 0.95, "beam": 3.48},
         woodwork=[((3.0, 0.51, 1.0), (0.0, 1.0, 0.0))]),
 })
 TRIANGLES = {1: 12000, 2: 20000, 3: 20000}          # by the number of storeys

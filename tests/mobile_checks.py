@@ -43,6 +43,7 @@ CRAWL_OPENING = (0.9, 0.6)
 HOLE = 0.01                                 # between the samples of the shut skirt: two by two clear ones are an opening
 HALL_WIDE, BASEBOARD, CEILING_MIN = 1.2, 0.012, 2.4
 EYE = 1.7
+STAIR_RAIL, STAIR_FOOT = 0.85, 1.02        # a deck stair's handrails from its middle, and how far out their last post stands
 RAIL_TOP = 0.9                              # a deck's rail over its boards
 LATTICE = 0.1
 COLUMN = 0.005                              # between the columns a doorway is measured with
@@ -543,6 +544,22 @@ class MobileChecks(house.HouseChecks):
                         if not rail_at(near, x - width / 2, -FACE - b / 1000 - depth / 2, top)]
                 with self.subTest(model=model, rail=x):
                     self.assertEqual([], gaps, "mm from the wall")
+
+    def test_a_deck_stair_has_handrails_from_post_to_post(self):
+        for model, _ in self.houses():
+            porch = plan(model).get("porch")
+            if not porch:
+                continue
+            width, depth = plan(model)[K_SIZE]
+            floor = plan(model)[K_GROUND]
+            near = checks.bucketed(checks.body_of(model))
+            edge = -FACE - porch["depth"] - depth / 2
+            for side in (-1, 1):
+                x = porch["steps"][0] + side * STAIR_RAIL - width / 2
+                gaps = [b for b in range(-140, int(STAIR_FOOT * 1000), 10)
+                        if not rail_at(near, x, edge - b / 1000, floor + RAIL_TOP - max(b, 0) / 1000 * floor * 0.8 / STAIR_FOOT)]
+                with self.subTest(model=model, side=side):
+                    self.assertEqual([], gaps, "mm out from the deck's edge")
 
     def test_no_light_comes_through_the_shell(self):
         for model, _ in self.houses():

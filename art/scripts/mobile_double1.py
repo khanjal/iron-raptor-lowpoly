@@ -30,10 +30,10 @@ FLOOR = {
     },
 }
 
-PORCH = {"x": (5.3, 7.9), "depth": 1.8, "posts": [5.43, 7.77], "post": "square", "steps": (6.4, 1.5), "roof": "gable", "over": 0.2,
+PORCH = {"x": (5.37, 7.43), "depth": 1.8, "posts": [5.5, 7.3], "post": "square", "steps": (6.4, 1.6), "roof": "gable", "over": 0.2,
          "slope": 0.3, "beam": 2.75, "rail": True, "open": True, "wall_posts": True, "back": 1.8}
 PLAN = mobile((16.4, 8.2), FLOOR, {"kind": "gable", "ridge": "x", "slope": 0.3, "over": 0.25}, porch=PORCH, porch_steps=[(BACK, 3.5)],
               board=0.2, skirt_panel=9.5, halves=[2.05, 6.15], seam=True, plain_doors=[BACK], vents={FRONT: [2.0, 14.0], BACK: [1.6, 14.0]},
-              lamps=[(FRONT, 7.4), (BACK, 2.55)], ac=(FRONT, 13.8), meter=(EAST, 3.4))
+              lamps=[(FRONT, 7.31), (BACK, 2.55)], ac=(FRONT, 13.8), meter=(EAST, 3.4))
 STYLE = mobile_style({"wall": "siding_blue", "shutter": "navy", "trim": "paint_white", "roof": "shingle", "front_door": "barn_red",
                       "step": "wood_grey"})

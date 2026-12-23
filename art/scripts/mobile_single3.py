@@ -4,7 +4,7 @@ from house_plan import BACK, BATH, BATH_LEAF, EAST, FRONT, FRONT_LEAF, HALL, K_O
 from mobile_plan import mobile, mobile_style
 
 NAME = "GB_MobileHome_Single_03"
-GALV = "metal_galv"
+SASH = "beard_grey"
 
 FLOOR = {
     "rooms": [
@@ -32,6 +32,6 @@ RUST = {FRONT: [(0.5, 0.45), (2.6, 0.9), (7.5, 0.6), (9.6, 0.35), (12.6, 0.75)],
 PLAN = mobile((13.2, 4.3), FLOOR, {"kind": "raised", "over": 0.08, "middle": (2.0, 6.6, 0.8, 3.5)}, porch_steps=[(FRONT, 4.2), (BACK, 11.6)],
               board=None, siding="laps", windows="slider", doors="metal", paneled=True, skirt_panel=8.5, wheels=8.1,
               vents={FRONT: [1.6, 10.6], BACK: [1.6, 6.4]}, lamps=[(FRONT, 5.15), (BACK, 10.6)], ac=(EAST, 2.15), meter=(EAST, 3.6),
-              patio=(2.6, 8.6), patio_posts=(2.7, 5.7, 8.5), rust=RUST)
+              patio=(2.6, 8.1), patio_posts=(2.7, 5.47, 8.0), rust=RUST)
 STYLE = mobile_style({"wall": "paper", "plinth": "trailer_teal", "trim": "fur_grey", "roof": "siding_grey", "front_door": "paint_yellow",
-                      "skirt": "dead_wood", "step": "wood_grey", "groove": "bark", "rust": "egg_white", "sash": GALV}, inside="wood_dark")
+                      "skirt": "dead_wood", "step": "wood_grey", "groove": "bark", "rust": "egg_white", "sash": SASH}, inside="wood_dark")

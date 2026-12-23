@@ -794,29 +794,29 @@ def _sided_home(walls, roof, door, shutters):
 
 PAINTS.update({
     MOBILE_SINGLE_1: _mobile("Cream", _sided_home("cream", "fabric_brown", "book_green", "roof_green"), "linen", {
-        "Blue": ("#8FAEC4", "#F1EDE2", "#4A4C52", "#8E2F2A", "#2B3A55", "#8B8F92"),
+        "Blue": ("#8FAEC4", "#F1EDE2", "#4A4C52", "#8E2F2A", "#2B3A55", "#6A727C"),
         "Sage": ("#A8BDA0", "#F1EDE2", "#5A4630", "#6B4A2E", "#2F4F3A"),
         "Clay": ("#C98E6B", "#EAE0CC", "#3F4A38", "#2B3A55", "#7A3428", "#8A7B6C"),
         "White": ("#E9E7DF", "#BFC3C4", "#3A3F4A", "#2F5F8F", "#2E2E32", "#7C8083"),
         SUN_FADED: ("#E6DFCB", "#DDDAD0", "#96847A", "#6F8F7C", "#7E8C80", "#A6A8AA", "#A8A298"),
         SUN_BLEACHED: ("#EBE8DF", "#E2E0DA", "#A8A29C", "#93A79A", "#9BA49D", "#B5B6B6", "#BAB6AE")}),
     MOBILE_SINGLE_2: _mobile("White and tan", [
-        (OUTER_WALLS, "paint_white"), (LOWER_WALLS, "tan"), (STRIPE, "roof_red"), (TRIM_AND_FRAMES, ("grey_suit", "metal_galv")),
+        (OUTER_WALLS, "paint_white"), (LOWER_WALLS, "tan"), (STRIPE, "roof_red"), (TRIM_AND_FRAMES, ("grey_suit", "beard_grey")),
         (ROOF, "siding_grey"), (DOOR_PART, "rust"), (SKIRT_AND_STEPS, ("fabric_grey", "fur_grey"))], "wood_dark", {
         "Aqua": ("#E9E7DF", "#5FA5A0", "#2F5F6B", "#6E7378", "#B8BDC0", "#2F5F6B"),
         "Avocado": ("#E9DFC0", "#8E8F5A", "#5A4630", "#5A5040", "#A8A498", "#6B4A2E"),
-        "Gold": ("#EFE8D2", "#C9A23E", "#6B4A2E", "#5A5F66", "#9EA3A6", "#8E2F2A"),
+        "Gold": ("#EFE8D2", "#C9A23E", "#6B4A2E", "#6A4E36", "#B5A88E", "#8E2F2A"),
         "Blue": ("#E6E8EA", "#5F7FA0", "#2B3A55", "#4A4C52", "#AEB4BA", "#2B3A55"),
         "Brown": ("#D9CDB4", "#7A5A44", "#D9741F", "#4A3A2E", "#8B8578", "#4A3A2E"),
         SUN_FADED: ("#E2E0D8", "#CBB595", "#A87A70", "#8A8E92", "#B6BABC", "#B08A74", "#A4A6A8"),
         SUN_BLEACHED: ("#E9E8E2", "#D6C9B4", "#BDA29C", "#A4A7AA", "#C6C8C9", "#C2A998", "#B8B9BA")}),
     MOBILE_SINGLE_3: _mobile("White and teal", [
-        (OUTER_WALLS, "paper"), (LOWER_WALLS, "trailer_teal"), (TRIM_AND_FRAMES, ("fur_grey", "metal_galv")), (ROOF, "siding_grey"),
+        (OUTER_WALLS, "paper"), (LOWER_WALLS, "trailer_teal"), (TRIM_AND_FRAMES, ("fur_grey", "beard_grey")), (ROOF, "siding_grey"),
         (DOOR_PART, "paint_yellow"), (RUST_STREAKS, "egg_white"), (SKIRT_AND_STEPS, ("dead_wood", "wood_grey"))], "wood_dark", {
-        "Rose": ("#EFE6DA", "#C27C7E", "#8C8486", "#A6A2A2", "#F1EDE2"),
-        "Butter": ("#F2E8C4", "#7A9A5A", "#8B8578", "#9EA3A6", "#8E2F2A"),
+        "Rose": ("#EFE6DA", "#C27C7E", "#7A5C5E", "#B8A9A6", "#F1EDE2"),
+        "Butter": ("#F2E8C4", "#7A9A5A", "#6E5F4C", "#BDB49C", "#8E2F2A"),
         "Sky": ("#E8EEF0", "#6F8FB0", "#7C8A96", "#AEB4BA", "#B23A33"),
-        "Mint": ("#E4EFE4", "#7FAE8E", "#7E8A80", "#A9ADA8", "#2F5A3A"),
+        "Mint": ("#E4EFE4", "#7FAE8E", "#5E7466", "#B4C0B2", "#2F5A3A"),
         SUN_FADED: ("#E8E6DD", "#9FBBB8", "#A4A4A0", "#B6BABC", "#D6C088", None, "#94908A"),
         SUN_BLEACHED: ("#ECEBE6", "#BCC9C6", "#B6B6B2", "#C6C8C9", "#DDD0AC", None, "#A8A5A0"),
         "Worn, rusty": ("#D9D2C0", "#5F8480", "#77706A", "#8A8478", "#B8953E", "#8A4B2A", "#5F574E")}),

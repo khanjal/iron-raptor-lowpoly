@@ -34,6 +34,7 @@ GOING = 0.28
 TREADS = 4
 STEP_HALF = 0.88             # half the width of a flight
 RAIL_H = 0.9
+TOP_POST = 0.25              # a deck's front posts stand this far behind its edge (house_porch.py)
 FRONT_BACK = ("front", "back")
 K_SKIRT, K_VENT, K_HARDWARE, K_PIPE, K_STEP, METAL = "skirt", "vent", "hardware", "pipe", "step", "metal"
 
@@ -109,6 +110,18 @@ def _wheel(home, x, y):
     for radius, half, colour in ((WHEEL, 0.1, "tyre"), (WHEEL * 0.5, 0.108, "hub")):
         ring = [(x + radius * math.cos(math.tau * i / 12), WHEEL + radius * math.sin(math.tau * i / 12)) for i in range(12)]
         hp.prism_y(home.root, ring, (y - half, y + half), home.colours[colour])
+
+
+def deck_handrails(root, loc, back, colour):
+    """Two rails at each side of a flight off a deck, from the deck's posts `back` behind its edge, level to the edge, then down to a post at the
+    foot. loc as for Steps."""
+    foot, low = GOING * TREADS - 0.1, -loc.floor * TREADS / (TREADS + 1)
+    for a in (-STEP_HALF + 0.03, STEP_HALF - 0.03):
+        loc.box(root, (a - 0.035, a + 0.035), (foot - 0.035, foot + 0.035), (-loc.floor - 0.01, low + RAIL_H + 0.03), colour)
+        for top in (RAIL_H - 0.005, RAIL_H - 0.42):
+            for (b0, t0), (b1, t1) in (((-back, 0.0), (0.0, 0.0)), ((0.0, 0.0), (foot, low))):
+                section = [(b0, t0 + top - 0.05), (b1, t1 + top - 0.05), (b1, t1 + top), (b0, t0 + top)]
+                hp.solid(root, [[loc.at(a + s, b, z) for b, z in section] for s in (-0.025, 0.025)], colour)
 
 
 class Steps:

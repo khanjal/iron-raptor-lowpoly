@@ -141,6 +141,8 @@ def _rails(root, spec, floor, colour):
     marks = sorted(spec[K_POSTS])
     for a, b in zip(marks, marks[1:]):
         for u0, u1 in bp.stretches(a + half_post, b - half_post, [gap]):
+            if u1 - u0 < 0.01:                                     # the steps start at the corner post itself
+                continue
             _rail(root, u0, u1, y_front, floor, "x", colour)
             if steps:
                 _step_posts(root, (u0, u1), gap, (y_front, floor), colour)

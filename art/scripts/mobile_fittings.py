@@ -10,7 +10,7 @@ Parts (size in m, what each sits on):
   conditioner   0.60 x 0.40, 0.35 out and 0.12 in, in the lower half of a window, a filler beside it, two brackets to the wall
   meter         0.30 x 0.45 with a pipe on two straps up to a weatherhead with three wire ends, on an end wall
   door awning   1.9 x 1.2, a sheet with a rolled edge on two braces, under the roof's edge
-  patio awning  6.0 x 2.8, ribbed, scalloped, from 3.44 at the wall to 3.05, on three thin posts on pads
+  patio awning  5.5 x 2.8, ribbed, scalloped, from 3.44 at the wall to 3.05, on three thin posts on pads, none before a window or the steps
 """
 
 import big_parts as bp

@@ -229,7 +229,7 @@
   "Light_PorchFront": {
    "kind": "light",
    "position": [
-    -0.8,
+    -0.89,
     -4.275,
     2.85
    ],
@@ -243,7 +243,7 @@
   "Switch_PorchFront": {
    "kind": "switch",
    "position": [
-    -0.8,
+    -0.89,
     -4.275,
     2.85
    ],

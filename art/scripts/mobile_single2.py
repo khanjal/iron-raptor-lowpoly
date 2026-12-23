@@ -34,5 +34,5 @@ PLAN = mobile((19.2, 4.7), FLOOR, {"kind": "bow", "rise": 0.38, "over": 0.08}, p
               vents={FRONT: [2.2, 16.9], BACK: [2.2, 16.9]}, lamps=[(FRONT, 4.7), (BACK, 7.6)], ac=(FRONT, 17.5), meter=(EAST, 4.0),
               awning=(FRONT, 3.6))
 STYLE = mobile_style({"wall": "paint_white", "plinth": "tan", "stripe": "roof_red", "trim": "grey_suit", "roof": "siding_grey",
-                      "front_door": "rust", "skirt": "fabric_grey", "step": "fur_grey", "groove": "bark", "sash": "metal_galv"},
+                      "front_door": "rust", "skirt": "fabric_grey", "step": "fur_grey", "groove": "bark", "sash": "beard_grey"},
                      inside="wood_dark")

@@ -199,6 +199,7 @@ class MobileHome(hb.House):
             u = porch[K_STEPS][0]
             loc = bp.Local((u, -hpo.OUT - porch["depth"]), (1, 0), (0, -1), top)
             mg.Steps(self, loc, WOOD_STEPS, 0.0).build(rails=False)
+            mg.deck_handrails(self.root, loc, mg.TOP_POST, self.colours["post"])
         for side, u in self.plan["porch_steps"]:
             face = self.face(side)
             loc = bp.Local(face.point(u, 0.0), face.du, face.dv, top)

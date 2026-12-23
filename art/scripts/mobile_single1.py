@@ -27,7 +27,7 @@ FLOOR = {
     },
 }
 
-DECK = {"x": (6.3, 9.9), "depth": 2.2, "posts": [6.43, 9.77], "post": "square", "steps": (7.4, 1.6), "roof": None, "beam": 1.12, "rail": True,
+DECK = {"x": (6.37, 9.9), "depth": 2.2, "posts": [6.5, 9.77], "post": "square", "steps": (7.4, 1.6), "roof": None, "beam": 1.12, "rail": True,
         "open": True, "wall_posts": True}
 PLAN = mobile((18.0, 4.7), FLOOR, {"kind": "gable", "ridge": "x", "slope": 0.23, "over": 0.25}, porch=DECK, porch_steps=[(BACK, 12.6)],
               board=0.2, skirt_panel=9.0, vents={FRONT: [2.2, 15.8], BACK: [2.2, 15.8]}, lamps=[(FRONT, 8.35), (BACK, 13.55)],
