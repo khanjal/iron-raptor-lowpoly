@@ -762,6 +762,10 @@ SH_GreySaucer_01 (`art/scripts/saucer.py`, brief `docs/assets/briefs/alien-ships
 (`art/scripts/ship_trophies.py`), each with bronze, silver, gold and alien paints (only the rank metal changes). With the cases and consoles the site goes
 to 1,684 models. The cow is thinned from `GN_Cow_faceted_01.glb`, so that file has to be built first.
 
+Twelve joke trophies (`art/scripts/trophies.py`, `docs/assets/briefs/trophies.md`), same four paints: eleven go in a niche (up to
+28 cm across, where the first three allow 20), and the stop sign goes on a stand of its own, `SF_TrophyStand<Style>_01` (one place up to 1.0 m high, four styles, `art/scripts/ship_case.py`).
+With these the site goes to 1,805 models. The other ideas in the brief are not built, and nothing was tried in a game engine.
+
 Trophy cases: twelve open (four styles, one to three rings) and four carousels (`art/scripts/ship_case.py`). Not done: nothing was
 tried in a game engine; the game's reach and camera were not tried at the case.
 
@@ -785,6 +789,30 @@ GB_Bathhouse_01 and GB_Pavilion_01 (same brief), `art/scripts/camp_bathhouse.py`
 - A cow bell stands on its clapper: the ball hangs 17 mm below the rim on purpose, as on a real one that hangs from a strap.
 - The site goes to 1,789 models.
 
+## Canoes and boat ramp (2026-12-22)
+
+CP_Canoe_01, CP_CanoeStored_01 and CP_BoatRamp_01 (`art/scripts/camp_lake.py`, brief `docs/assets/briefs/campground-lake.md`); the site goes to 1,792 models. The canoe has slots for two sitters (facing the bow) and two paddles (CP_Paddle_01). The ramp's origin is at its land edge; **water stands 0.70 below it**, which puts the dock 0.45 over the water and the ramp's end 0.60 under it. Tests: `tests/test_camp_lake.py`; `tests/test_camping.py` now allows the ramp to go below the ground and the canoe to have slots. **Looked at:** headless renders from the side, above, end-on and close up. **Not done:** not tried in a game engine or afloat; no person was posed in the seats.
+
+## Lessons by theme (2026-12-22)
+
+- The numbered lessons in `blender-assets` ("Is it like the real thing?") are now grouped by theme, repeats merged and disagreements settled (planted-foot limits per test, cut-in or laid-on cloth details, how far apart surfaces stay, shut gaps). A new lesson is merged into its theme, not appended.
+
+GB_Bathhouse_01 and GB_Pavilion_01 (same brief), `art/scripts/camp_bathhouse.py` and `camp_pavilion.py`; the site goes to 1,665 models. The bathhouse has two halves with three toilet stalls and two curtained showers each and 1.13 m free past an open stall door; toilets, sinks, mirrors and benches are slots. The pavilion has open timber trusses on stone piers, six slots for picnic tables with a 1.22 m aisle, and a two-sided fireplace whose flames are an option, off by default. Tests: `tests/test_camp_bathhouse.py`, `tests/test_camp_pavilion.py`. **Looked at:** both headless in Blender, outside and inside, the bathhouse also against a bright pink sky, where light between wall and roof would show: none. **Not done:** not tried in a game engine; the pavilion's firelight was not seen in the site's viewer.
+
+## Space set (2026-12-22)
+
+21 models that float past a game ship's windows (brief `docs/assets/briefs/space-set.md`, with real sizes and the factor a game
+would show each at): Hubble, Webb, Voyager, Sputnik, a space station, a rover, a satellite with a blinking lamp, three rocks and a
+cluster, three pieces of junk, a spent rocket stage, a lost glove, a waving astronaut, an astronaut in a red open sports car (a
+design of its own), a cow in a bubble, a comet and a rubber duck. No logos, flags or lettering. Origins are at the centre. Lamps are
+their own nodes, listed under `surfaces`. The car, the astronaut, the duck, the satellite, the tank and the rocket stage have color presets. The bubble is only four strokes of light round the cow, so that the cow shows at any size.
+
+- **Looked at:** headless Cycles renders of all 21, one view each, with a 40 px silhouette. `audit.py` clipping and contact was run
+  per model and on each model as a whole: what is left are parts seated in each other by construction; the rock cluster and the
+  bubble's strokes hang free on purpose.
+- **Not done:** headless `bpy` only (no Blender MCP); not tried in a game engine; the renders are from one side each.
+- The site goes to 1,810 models.
+
 ## Reptilian redrawn (2026-12-22)
 
-`GP_Reptilian_01` has a new body (`art/scripts/reptilian_body.py`, brief `docs/assets/briefs/reptilian.md`), drawn from nothing; id, file name, height, skeleton and clip names are unchanged, the old builder is gone from `fresh_people.py`. It has six color boxes and five presets after real reptiles. **Looked at:** headless renders from four sides, the head large and poses of the walk, run, sit, crouch and carry clips; the four presets in the site's viewer. Every key of every clip was checked for hands, arms, head and legs inside other parts: nothing deeper than 4 mm (the tail's root is inside the hips on purpose). **Not done:** the Blender MCP was not used (headless `bpy` only); not tried in a game engine; the tail has no joints and there is no jaw joint.
+`GP_Reptilian_01` has a new body (`art/scripts/reptilian_body.py`, brief `docs/assets/briefs/reptilian.md`), drawn from nothing; id, file name, height, skeleton and clip names are unchanged, the old builder is gone from `fresh_people.py`. It has six color boxes and five presets after real reptiles. **Looked at:** headless renders from four sides, the head large and poses of the walk, run, sit, crouch and carry clips; the four presets in the site's viewer. Every key of every clip was checked for hands, arms, head and legs inside other parts: nothing deeper than 4 mm (the tail's root is inside the hips on purpose). **Final review** found what a look at the rest pose and one key in four had missed, now held by `tests/test_reptilian.py`: the skin opened 7 mm on the lower back where the dark saddles cut one side of an edge (mended in `fresh_mesh.Skin`, which now splits both sides), a knee in a forearm and a claw in a thumb, the eye's slit running onto its rim and the first neck scale buried in a crouch. Other people's cut markings leave such points too (farmer, sheriff, waitress, Nordic); their files are unchanged and mend when rebuilt. **Not done:** the Blender MCP was not used (headless `bpy` only); not tried in a game engine; the tail has no joints and there is no jaw joint.

@@ -128,7 +128,8 @@ def eyes(body):
         lay([(-.028, -.004), (-.012, .017), (.015, .018), (.029, .006), (.012, -.016), (-.014, -.016)], .0032, IRIS, fp.HEAD)
         side = "L" if sgn > 0 else "R"
         body.eyes[side] = (centre.copy(), n * .7)
-        lay([(-.0060, 0), (0, .0170), (.0060, 0), (0, -.0158)], .0052, DARK, f"Eye_{side}")
+        # short of the iris at both ends, so that it does not run onto the rim as the eye slides up or down
+        lay([(-.0060, 0), (0, .0108), (.0060, 0), (0, -.0096)], .0052, DARK, f"Eye_{side}")
 
 
 def teeth(body):
@@ -189,7 +190,7 @@ def neck(body):
 # torso: z, half width, front y, back y
 TORSO = [(0.93, .166, -.104, .132), (1.05, .132, -.102, .108), (1.17, .160, -.136, .122), (1.30, .222, -.166, .166),
          (1.42, .244, -.146, .190), (1.51, .192, -.100, .172), (1.56, .080, -.042, .104)]
-LEGS = [(.82, -.012, .098, .122), (.64, -.034, .067, .080), (.52, -.034, .055, .064), (.38, .046, .058, .074), (.22, .092, .040, .046),
+LEGS = [(.82, -.012, .098, .122), (.64, -.034, .064, .076), (.52, -.026, .050, .058), (.38, .046, .058, .074), (.22, .092, .040, .046),
         (.07, .030, .040, .044)]
 
 
@@ -231,7 +232,8 @@ def scale_blade(body, y, z, size, weights):
 
 
 def ridge(body):
-    for y, z, size in ((.158, 1.585, .048), (.182, 1.450, .064), (.172, 1.300, .054), (.128, 1.160, .040)):
+    # the first stands on the neck below the fold the skin makes as the head tips back in a crouch
+    for y, z, size in ((.165, 1.540, .052), (.182, 1.450, .064), (.172, 1.300, .054), (.128, 1.160, .040)):
         weights = blend(z, NECK_WEIGHTS) if z > 1.45 else blend(z, fp.TORSO_STOPS)
         scale_blade(body, y, z, size, weights)
 
@@ -265,7 +267,7 @@ def tail(body):
         scale_blade(body, top.y, top.z + .006, rz * .50, "pelvis")
 
 
-ARM = [(.15, .104, .104), (.215, .124, .120), (.31, .088, .092), (.452, .058, .058), (.51, .076, .078), (.60, .069, .067), (.69, .048, .042),
+ARM = [(.15, .104, .104), (.215, .124, .120), (.31, .088, .092), (.452, .058, .058), (.51, .070, .072), (.60, .063, .062), (.69, .046, .040),
        (.745, .040, .032)]
 
 
@@ -303,7 +305,9 @@ def hand(body, side, sgn):
         up = across.cross(along).normalized()
         root = end - along * .007
         base = [root + across * .012, root + up * .012, root - across * .012, root - up * .012]
-        s.solid([*base, end + along * .028 - up * .014], [(0, 1, 4), (1, 2, 4), (2, 3, 4), (3, 0, 4), (3, 2, 1, 0)], CLAW, bones[2])
+        # the index claw is shorter and less hooked: the longer one went into the thumb as a running hand closes
+        long, hook = (.022, .009) if digit == "index" else (.028, .014)
+        s.solid([*base, end + along * long - up * hook], [(0, 1, 4), (1, 2, 4), (2, 3, 4), (3, 0, 4), (3, 2, 1, 0)], CLAW, bones[2])
     kit_hands.web(s, side, sgn, FLANK, (.752, .055, 1.438), (.032, .025))
 
 

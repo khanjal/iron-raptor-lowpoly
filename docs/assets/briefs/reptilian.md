@@ -39,8 +39,8 @@ Both were rendered large from the front, three-quarter, side and back. **B's sku
 | Part | Size (w x d x h) | Place | Attaches to |
 |---|---|---|---|
 | Skull and muzzle, one loft | 0.28 x 0.40 x 0.22 | z 1.58-1.81, snout to y -0.27 | neck, which ends inside it |
-| Neck | 0.33 to 0.11 across | z 1.40-1.76 | inside the torso and the skull |
-| Eyes | iris 0.05 x 0.033, slit 0.01 x 0.03 | flat facet under the brow | the skull; slit on `Eye_L`/`Eye_R` |
+| Neck | 0.36 to 0.12 across | z 1.40-1.725 | inside the torso and the skull |
+| Eyes | iris 0.05 x 0.033, slit 0.01 x 0.02 | flat facet under the brow | the skull; slit on `Eye_L`/`Eye_R` |
 | Horns, three pairs | 0.11-0.22 long | back of brow and skull | base sunk in the skull |
 | Teeth | 0.01-0.02 long | along the lip line | base sunk in the lip |
 | Torso, hips and legs, one skin | chest 0.54 wide, 0.36 deep | z 0.07-1.56 | |
