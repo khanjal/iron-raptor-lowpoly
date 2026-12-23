@@ -177,7 +177,7 @@ def fit(rig, gp):
     seated_on = body.of("pelvis", "spine", "thigh", "calf")
     leaning = body.of("pelvis", "spine", "thigh", "clavicle")
     body.press(1.0)
-    for _ in range(7):
+    for _ in range(14):
         ahead, high, found["dangle"] = _feet(rig, gp, found, found["lift"])
         found["ankle"] = [ahead, high]
         rig[PROPERTY] = json.dumps(found)
@@ -194,6 +194,8 @@ def fit(rig, gp):
         found["chair"] = min(back + BACKREST, calf_back - SEAT_FRONT - CALF_CLEAR)
         over = seated_on & (forward > behind) & _over_seat(points, found["chair"])
         found["under"] = float(points[over, 2].min())
+        if abs(SEAT_TOP - SEAT_SINK - found["under"]) < 0.001:
+            break
         found["lift"] += SEAT_TOP - SEAT_SINK - found["under"]
     ahead, high, found["dangle"] = _feet(rig, gp, found, found["lift"])
     found["ankle"] = [ahead, high]

@@ -223,6 +223,10 @@ def carry_ahead(rig):
     hand, free = rig.pose.bones["hand_r"], rig.pose.bones["hand_l"].head
     turned = hand.matrix.to_3x3()
     wrist = Vector((-free.x - 0.02, free.y - ONE_AHEAD / rig.scale.x, free.z + 0.1))
+    shoulder = rig.pose.bones["upperarm_r"].head
+    reach = 0.97 * sum(rig.data.bones[name].length for name in ("upperarm_r", "lowerarm_r"))
+    level = reach ** 2 - (wrist.x - shoulder.x) ** 2 - (wrist.y - shoulder.y) ** 2       # short arms carry higher, to get as far ahead
+    wrist.z = max(wrist.z, shoulder.z - math.sqrt(max(0.0, level)))
     clip_kit.plant(rig, "upperarm_r", "lowerarm_r", "hand_r", wrist, turned, (-1.0, 1.0, 0.0))
     for name in ("upperarm_r", "lowerarm_r", "hand_r"):
         rig.pose.bones[name].location = (0, 0, 0)

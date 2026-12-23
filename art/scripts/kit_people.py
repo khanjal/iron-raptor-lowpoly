@@ -207,6 +207,8 @@ def export(recipe, out, file_name=None, clips=None, **options):
     mesh, rig, scale = make(recipe, name, coll, **options)
     for clip in CLIPS if clips is None else clips:
         fresh_people.key_clip(rig, clip, *gp_clips.CLIPS[clip])
+    gp_clips.reset(rig)
+    gp_clips.CLIPS["Idle"][0](rig, 0.0)                     # measured standing, not in the last clip's first key
     common.export_glb(coll, name)
     mesh.data.calc_loop_triangles()
     tris = len(mesh.data.loop_triangles)

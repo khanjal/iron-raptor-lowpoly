@@ -414,7 +414,7 @@ def key_pressed(rig, name, frames):
         key.value = 0.0
         track = keys.animation_data.nla_tracks.new()
         track.name = name
-        track.mute = True
+        track.mute = False                                 # (the exporter samples a muted shape track as one value)
         strip = track.strips.new(name, 1, action)
         strip.scale = common.GLB_FPS / float(gp_clips.FPS)
 
