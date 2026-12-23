@@ -119,11 +119,11 @@ Generator `art/scripts/trophies.py`. All sizes in meters, z from the case floor.
 | `SF_TrophyFlamingo_01` | Flamingo trophy | 0.23 x 0.14 x 0.35 | 1188 |
 | `SF_TrophyMarshmallow_01` | Marshmallow trophy | 0.18 x 0.15 x 0.33 | 1012 |
 | `SF_TrophyBurger_01` | Burger trophy | 0.24 x 0.24 x 0.32 | 1145 |
-| `SF_TrophyGlobe_01` | Globe trophy | 0.21 x 0.17 x 0.34 | 1168 |
+| `SF_TrophyGlobe_01` | Globe trophy | 0.21 x 0.17 x 0.34 | 1146 |
 | `SF_TrophyClock_01` | Alarm clock trophy | 0.19 x 0.14 x 0.32 | 1168 |
 | `SF_TrophyAgent_01` | Man in black trophy | 0.19 x 0.20 x 0.33 | 1180 |
 | `SF_TrophyCrew_01` | Whole crew trophy | 0.28 x 0.28 x 0.27 | 1152 |
-| `SF_TrophyGrey_01` | Grey cowboy trophy | 0.22 x 0.25 x 0.35 | 1180 |
+| `SF_TrophyGrey_01` | Grey cowboy trophy | 0.22 x 0.25 x 0.35 | 1174 |
 | `SF_TrophyDuck_01` | Rubber duck trophy | 0.24 x 0.16 x 0.33 | 1198 |
 | `SF_TrophyThrone_01` | Throne trophy | 0.23 x 0.24 x 0.32 | 1200 |
 | `SF_TrophySock_01` | Lone sock trophy | 0.25 x 0.14 x 0.35 | 870 |

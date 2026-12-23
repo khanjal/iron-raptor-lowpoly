@@ -44,7 +44,7 @@ _CAROUSELS = {f"SF_TrophyCarousel{style}_01": {"name": f"{style} trophy carousel
                                                "tags": f"{_CASE} {style.lower()} carousel endless cover", "group": "sf-trophy-carousel"}
               for style in _STYLES}
 _STANDS = {f"SF_TrophyStand{style}_01": {"name": f"{style} tall trophy stand", "type": "sci-fi/trophy-case/tall",
-                                         "tags": f"{_CASE} {style.lower()} tall big", "group": "sf-trophy-stand"}
+                                         "tags": f"sci-fi alien ship interior trophy display stand lit new {style.lower()} tall big", "group": "sf-trophy-stand"}
            for style in _STYLES}
 ASSETS_SHIP.update(_CASES)
 ASSETS_SHIP.update(_STANDS)

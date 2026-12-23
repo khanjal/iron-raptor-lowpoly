@@ -13,7 +13,7 @@ Four styles, each its own shapes: royal (`alien_dark`, `alien_violet`, `alien_go
 | Id | Size | What it is |
 |---|---|---|
 | `SF_TrophyCase<Style>_01`..`_03` | 1.00 x 1.00 x 2.13 | open case with one, two or three rings of six niches |
-| `SF_TrophyStand<Style>_01` | 1.00 x 1.00 x 1.63 | one tall place on the same foot: `Slot_Tall` (up to 1.0 high, 0.55 across), `Lamp_Tall` over it |
+| `SF_TrophyStand<Style>_01` | 1.00 x 1.00 x 1.63 | one tall place on the same foot: `Slot_Tall` (up to 1.0 high, 0.55 across, its foot at most 0.38: a glowing ring stands 8 mm proud round it), `Lamp_Tall` over it |
 | `SF_TrophyCarousel<Style>_01` | 1.00 x 1.00 x 2.15 | three rings behind a cover over 190 degrees of the back, for any number of trophies |
 
 Parts: `Ring1`, `Ring2`, `Ring3` turn on the axis (spin, any way, each by itself) and `Honor` turns the top place. Markers: `Slot_<ring>_<niche>` (ring 1 is the lowest, niche 1 faces front at rest, counting counterclockwise from above; radius 0.315, rides on its ring), `Slot_Top` on `Honor`, `Slot_Plaque` on the blank plaque. Lights: `Light_Ring1`..`3` and `Light_Top`. Lamps as meshes of their own, not moving parts, so the game can light only the filled niches and make the proudest brighter: `Lamp_Niche_<ring>_<niche>` (rides on its ring) and `Lamp_Top`.

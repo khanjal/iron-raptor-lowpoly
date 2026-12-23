@@ -172305,7 +172305,6 @@
    "tags": [
     "alien",
     "big",
-    "case",
     "clean",
     "display",
     "interior",
@@ -172315,8 +172314,7 @@
     "ship",
     "stand",
     "tall",
-    "trophy",
-    "turning"
+    "trophy"
    ],
    "rigged": false,
    "interactive": false,
@@ -172352,7 +172350,6 @@
    "tags": [
     "alien",
     "big",
-    "case",
     "display",
     "grown",
     "interior",
@@ -172362,8 +172359,7 @@
     "ship",
     "stand",
     "tall",
-    "trophy",
-    "turning"
+    "trophy"
    ],
    "rigged": false,
    "interactive": false,
@@ -172404,7 +172400,6 @@
    "tags": [
     "alien",
     "big",
-    "case",
     "display",
     "interior",
     "lit",
@@ -172414,8 +172409,7 @@
     "ship",
     "stand",
     "tall",
-    "trophy",
-    "turning"
+    "trophy"
    ],
    "rigged": false,
    "interactive": false,
@@ -172456,7 +172450,6 @@
    "tags": [
     "alien",
     "big",
-    "case",
     "display",
     "interior",
     "lit",
@@ -172466,8 +172459,7 @@
     "ship",
     "stand",
     "tall",
-    "trophy",
-    "turning"
+    "trophy"
    ],
    "rigged": false,
    "interactive": false,
