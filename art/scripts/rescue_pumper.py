@@ -62,7 +62,7 @@ def cab_shell(p):
             frames(p, s, rear[1] - 0.092, rear[1] - 0.003)
 
         fv.span(p, fv.BLK, s * (HW - 0.14), s * (HW - 0.125), rear[1] - 0.02, rear[1] + 0.02, BELT - 0.02, TOP - 0.05)   # the rear door's stop
-        fv.prism(p, RED, [(y0 + 0.02, BELT), (y0 + 0.2, TOP - 0.06), (front[0] + 0.27, TOP - 0.06), (front[0] + 0.08, BELT)],        # inside the A pillar
+        fv.prism(p, RED, [(y0 + 0.13, BELT), (y0 + 0.25, TOP - 0.06), (front[0] + 0.3, TOP - 0.06), (front[0] + 0.16, BELT)],        # inside the A pillar
                  s * (HW - 0.17), s * (HW - 0.155))
         arch = R + rp.ARCH_GAP
         over = [rear[0] + (rear[1] - rear[0]) * k / 10 for k in range(11)]

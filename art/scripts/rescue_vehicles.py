@@ -102,6 +102,7 @@ def rear_doors(p, hw, y1, floor, z_top, body, stripes, half, win=None):
     """Two doors across the back with a window each, hinged at the corners."""
     z0 = floor - 0.02
     win = win or (floor + 0.85, floor + 1.38)
+    fv.span(p, body, -half - fv.GAP, half + fv.GAP, y1 - rp.WALL + 0.001, y1 - 0.002, z0 - 0.061, z0 - 0.003)        # the sill
     for s, side in ((1, "L"), (-1, "R")):
         for lo, hi, colour in rp.bands(z0 - 0.06, z_top + 0.001, stripes, body):             # the corner posts
             fv.span(p, colour, s * (half + fv.GAP), s * hw, y1 - rp.WALL, y1, lo, hi)
@@ -205,7 +206,7 @@ def truck_ambulance(p, paint, cab_hw, box_hw, y_nose, y_cowl, y_cab, box, rear_y
         fv.span(p, fv.DARK, -0.6, 0.6, y - 0.05, y + 0.05, 0.50, 0.735)
     rp.tank(p, 1, box_hw - 0.3, box[0] + 0.15, rear_y - r - 0.2, 0.36, 0.17)
     fv.span(p, fv.DARK, -(box_hw - 0.08), -0.42, box[0] + 1.05, rear_y - r - 0.2, 0.25, 0.50)    # the battery box
-    rp.rear_step(p, box_hw, box[1], box[1] - 0.1, 0.36, 0.50)
+    rp.rear_step(p, box_hw, box[1], box[1] - 0.1, 0.38, 0.522)          # up to the body: no light through
     face_lamps(p, cab_hw, y_nose, 0.98, 1.31)
     fv.driveline(p, y_cowl + 0.2, rear_y - 0.3, rear_y, 0.34, r)
 

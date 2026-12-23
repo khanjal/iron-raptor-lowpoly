@@ -39,6 +39,7 @@ def door_word(p, s, x, text, middle, foot, h, ink, base):
 class Chief(agency_cars.Deputy):
     """The chief's: a red SUV with a white roof, FIRE on the front doors, red and clear bar, amber at the back."""
     body = RED
+    post_colour = RED
     door_colour = None
     roof_colour = "paint_white"
 
@@ -50,6 +51,13 @@ class Chief(agency_cars.Deputy):
             if front:
                 door_word(p, s, abs(x_out), FIRE, (y0 + y1) / 2 - 0.03, 0.58, 0.2, INK, self.body)
         return paint
+
+    def pillars(self, s):
+        """The middle post in red, as wide as a car's: between the two doors' window frames."""
+        super().pillars(s)
+        p, hw, top = self.p, self.hw, self.ceiling - 0.004
+        post = [(hw - 0.04, 0.205, 1.13), (hw - 0.04, 0.335, 1.13), (hw - 0.17, 0.335, top), (hw - 0.17, 0.205, top)]
+        fv.hexa(p, RED, [(s * x, y, z) for x, y, z in post], [(s * (x - 0.03), y, z) for x, y, z in post])
 
     def fittings(self):
         self.light_bar()
@@ -86,8 +94,8 @@ def wagon(name="GV_Ambulance_Classic_01"):
             engine="v8", size=sedans.V8_SIZE)
     rp.cab(p, body, hw, y_cowl, y_cab, 0.45, 1.02, 1.64, stripes)
     for s, face in ((1, "+x"), (-1, "-x")):
-        rp.skirt(p, s, hw, y_cab, y1, 0.3, 0.6, body, [(rear, r)])
-        rp.wall(p, s, hw, y_cab, y1, 0.6, 1.02, body, (), stripes)
+        rp.skirt(p, s, hw, y_cab, y1, 0.3, 0.82, body, [(rear, r)])
+        rp.wall(p, s, hw, y_cab, y1, 0.82, 1.02, body, (), stripes)
         rp.arch_trim(p, s, hw, hw - 0.34, rear, r, 0.3)
         fv.span(p, fv.TRIM, s * hw, s * (hw + 0.012), y_cab + 0.05, y1 - 0.05, 0.93, 0.96)          # the chrome spear
         fv.prism(p, body, [(2.3, 1.019), (y1, 1.019), (y1 + 0.04, 1.24), (y1 - 0.15, 1.2)], s * (hw - 0.07), s * hw)   # fin
@@ -127,6 +135,20 @@ def rounded(y, half, z0, z1, n=10):
     """A hood's cross section: upright sides to z0 and a half ellipse up to z1."""
     arc = [V((half * math.cos(math.pi * k / n), y, z0 + (z1 - z0) * math.sin(math.pi * k / n))) for k in range(n + 1)]
     return arc + [V((-half, y, z0 - 0.02)), V((half, y, z0 - 0.02))]
+
+
+def rear_fender(p, s, hw, y, r):
+    """A round fender standing out from the body's side over a rear wheel, its outer edge rounded off."""
+    arch = r + rp.ARCH_GAP
+
+    def section(t):
+        def at(x, radius):
+            return (s * x, y - radius * math.cos(t), r + radius * math.sin(t))
+        return [at(hw - 0.002, arch + 0.012), at(hw + 0.1, arch + 0.012), at(hw + 0.1, arch + 0.085), at(hw - 0.002, arch + 0.175)]
+
+    steps = [math.pi * (0.04 + 0.92 * k / 10) for k in range(11)]
+    for a, b in zip(steps, steps[1:]):
+        fv.hexa(p, RED, section(a), section(b))
 
 
 def classic(name="GV_Fire_Classic_01"):
@@ -195,6 +217,7 @@ def classic(name="GV_Fire_Classic_01"):
             p.cyl("gold", (s * (hw + 0.04), y, z), 0.11, 0.09, n=10, axis="x")
             fv.disc(p, fv.BLK, "x", (s * (hw + 0.086), y, z), 0.04, 8, s)
         rp.arch_trim(p, s, hw, hw - 0.6, rear, r, 0.62)
+        rear_fender(p, s, hw, rear, r)
         rp.panel(p, RED, "+x" if s > 0 else "-x", s * (hw + 0.008), 2.7, 3.7, 1.35, 1.62, deep=0.02, text=FIRE, ink=INK, h=0.18,
                  foot=1.39)
     fv.span(p, RED, -hw, hw, -0.3, -0.25, 0.66, 1.75)
@@ -211,11 +234,12 @@ def classic(name="GV_Fire_Classic_01"):
     for y in (1.0, 3.6):
         fv.span(p, fv.DARK, hw - 0.01, hw + 0.07, y, y + 0.05, 1.75, 1.8)
     for s in (-1, 1):                                                                # the bell's yoke on the cowl
-        fv._rod(p, fv.TRIM, (s * 0.17, y_cowl + 0.02, 1.6), (s * 0.17, y_cowl + 0.02, 2.0), 0.035)
-    fv._rod(p, fv.TRIM, (-0.17, y_cowl + 0.02, 1.98), (0.17, y_cowl + 0.02, 1.98), 0.025)
-    with p.part("Bell", pivot=(0.0, y_cowl + 0.02, 1.98), kind=fv.HINGE, axis="x", limit=40.0):
-        p.loft_rings("gold", [[V((rad * math.cos(math.tau * k / 12), y_cowl + 0.02 + rad * math.sin(math.tau * k / 12), z))
-                               for k in range(12)] for z, rad in ((1.72, 0.15), (1.78, 0.11), (1.92, 0.09), (1.975, 0.03))])
+        fv._rod(p, fv.TRIM, (s * 0.17, y_cowl + 0.03, 1.6), (s * 0.17, y_cowl + 0.03, 2.15), 0.035)
+        fv._rod(p, fv.TRIM, (s * 0.17, y_cowl + 0.03, 2.135), (s * 0.17, y_cowl - 0.07, 2.135), 0.03)   # its arms, forward of the glass
+    fv._rod(p, fv.TRIM, (-0.17, y_cowl - 0.07, 2.135), (0.17, y_cowl - 0.07, 2.135), 0.025)
+    with p.part("Bell", pivot=(0.0, y_cowl - 0.07, 2.135), kind=fv.HINGE, axis="x", limit=40.0):
+        p.loft_rings("gold", [[V((rad * math.cos(math.tau * k / 12), y_cowl - 0.07 + rad * math.sin(math.tau * k / 12), z))
+                               for k in range(12)] for z, rad in ((1.875, 0.15), (1.935, 0.11), (2.075, 0.09), (2.13, 0.03))])
     fv.span(p, fv.TRIM, -0.9, 0.9, -3.5, -3.34, 0.55, 0.7)                           # bumper
     for s in (-1, 1):
         fv.span(p, fv.DARK, s * 0.34, s * 0.44, -3.35, -3.2, 0.56, 0.66)

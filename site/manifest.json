@@ -182590,6 +182590,1630 @@
    ]
   },
   {
+   "id": "GV_Ambulance_Classic_01",
+   "name": "Ambulance, 1970s",
+   "type": "vehicles/road/ambulance",
+   "tags": [
+    "emergency",
+    "medical",
+    "old",
+    "red",
+    "seventies",
+    "us",
+    "wagon",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 6702,
+   "size": [
+    2.37,
+    2.2,
+    6.86
+   ],
+   "glb": "models/GV_Ambulance_Classic_01.glb",
+   "thumb": "thumbs/GV_Ambulance_Classic_01.png",
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.878,
+      0.37,
+      1.865
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front left wheel",
+     "short": "Front left",
+     "group": "Wheels"
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.878,
+      0.37,
+      1.865
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front right wheel",
+     "short": "Front right",
+     "group": "Wheels"
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.878,
+      0.37,
+      -1.85
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear left wheel",
+     "short": "Rear left",
+     "group": "Wheels"
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.878,
+      0.37,
+      -1.85
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear right wheel",
+     "short": "Rear right",
+     "group": "Wheels"
+    },
+    "Hood": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.0248,
+      1.365
+     ],
+     "limit": -55.0,
+     "rest": 0.0,
+     "label": "Hood",
+     "short": "Hood",
+     "group": "Other"
+    },
+    "Door_FL": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.97,
+      0.7,
+      1.315
+     ],
+     "limit": -70.0,
+     "rest": 0.0,
+     "label": "Front left door",
+     "short": "Front left",
+     "group": "Doors"
+    },
+    "Door_FR": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.97,
+      0.7,
+      1.315
+     ],
+     "limit": 70.0,
+     "rest": 0.0,
+     "label": "Front right door",
+     "short": "Front right",
+     "group": "Doors"
+    },
+    "GloveBox": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.48,
+      1.069,
+      1.179
+     ],
+     "limit": -80.0,
+     "rest": 0.0,
+     "label": "Glove box",
+     "short": "Glove box",
+     "group": "Other"
+    },
+    "RearDoor_L": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.864,
+      1.045,
+      -3.264
+     ],
+     "limit": -100.0,
+     "rest": 0.0,
+     "label": "Rear left door",
+     "short": "Rear left",
+     "group": "Doors"
+    },
+    "RearDoor_R": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.864,
+      1.045,
+      -3.264
+     ],
+     "limit": 100.0,
+     "rest": 0.0,
+     "label": "Rear right door",
+     "short": "Rear right",
+     "group": "Doors"
+    },
+    "Light_L": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.875,
+      0.45
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Left light",
+     "short": "Left light",
+     "group": "Other"
+    },
+    "Light_R": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      2.02,
+      -0.62
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Right light",
+     "short": "Right light",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GV_Ambulance_Classic_01.interactions.json",
+   "lights": 4,
+   "paintable": [
+    {
+     "part": "Main",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Office dark",
+     "swatch": 130,
+     "hex": "#5C6066"
+    },
+    {
+     "part": "Black",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Metal dark",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Metal galv",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ]
+  },
+  {
+   "id": "GV_Ambulance_TypeIII_01",
+   "name": "Ambulance, Type III",
+   "type": "vehicles/road/ambulance",
+   "tags": [
+    "blue",
+    "box",
+    "emergency",
+    "medical",
+    "modern",
+    "new",
+    "suburban",
+    "urban",
+    "us",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 8969,
+   "size": [
+    2.525,
+    2.84,
+    7.455
+   ],
+   "glb": "models/GV_Ambulance_TypeIII_01.glb",
+   "thumb": "thumbs/GV_Ambulance_TypeIII_01.png",
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.863,
+      0.4,
+      2.74
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front left wheel",
+     "short": "Front left",
+     "group": "Wheels"
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.863,
+      0.4,
+      2.74
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front right wheel",
+     "short": "Front right",
+     "group": "Wheels"
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      1.073,
+      0.4,
+      -1.8
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear left wheel",
+     "short": "Rear left",
+     "group": "Wheels"
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -1.073,
+      0.4,
+      -1.8
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear right wheel",
+     "short": "Rear right",
+     "group": "Wheels"
+    },
+    "Hood": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.4837,
+      2.265
+     ],
+     "limit": -55.0,
+     "rest": 0.0,
+     "label": "Hood",
+     "short": "Hood",
+     "group": "Other"
+    },
+    "Door_FL": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.98,
+      1.075,
+      2.215
+     ],
+     "limit": -70.0,
+     "rest": 0.0,
+     "label": "Front left door",
+     "short": "Front left",
+     "group": "Doors"
+    },
+    "Door_FR": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.98,
+      1.075,
+      2.215
+     ],
+     "limit": 70.0,
+     "rest": 0.0,
+     "label": "Front right door",
+     "short": "Front right",
+     "group": "Doors"
+    },
+    "GloveBox": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.49,
+      1.339,
+      2.079
+     ],
+     "limit": -80.0,
+     "rest": 0.0,
+     "label": "Glove box",
+     "short": "Glove box",
+     "group": "Other"
+    },
+    "Locker_1": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      1.232,
+      1.42,
+      0.78
+     ],
+     "limit": -110.0,
+     "rest": 0.0,
+     "label": "Locker 1",
+     "short": "Locker 1",
+     "group": "Other"
+    },
+    "Locker_2": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      1.232,
+      1.66,
+      -1.3
+     ],
+     "limit": -110.0,
+     "rest": 0.0,
+     "label": "Locker 2",
+     "short": "Locker 2",
+     "group": "Other"
+    },
+    "Locker_3": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      1.232,
+      1.42,
+      -2.7
+     ],
+     "limit": -110.0,
+     "rest": 0.0,
+     "label": "Locker 3",
+     "short": "Locker 3",
+     "group": "Other"
+    },
+    "Locker_4": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -1.232,
+      1.42,
+      -2.7
+     ],
+     "limit": 110.0,
+     "rest": 0.0,
+     "label": "Locker 4",
+     "short": "Locker 4",
+     "group": "Other"
+    },
+    "SideDoor": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -1.232,
+      1.52,
+      0.76
+     ],
+     "limit": 110.0,
+     "rest": 0.0,
+     "label": "Side door",
+     "short": "Side",
+     "group": "Doors"
+    },
+    "RearDoor_L": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      1.004,
+      1.52,
+      -3.514
+     ],
+     "limit": -100.0,
+     "rest": 0.0,
+     "label": "Rear left door",
+     "short": "Rear left",
+     "group": "Doors"
+    },
+    "RearDoor_R": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -1.004,
+      1.52,
+      -3.514
+     ],
+     "limit": 100.0,
+     "rest": 0.0,
+     "label": "Rear right door",
+     "short": "Rear right",
+     "group": "Doors"
+    },
+    "CabinetDoor_1": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.545,
+      2.295,
+      -0.05
+     ],
+     "limit": 95.0,
+     "rest": 0.0,
+     "label": "Cabinet door 1",
+     "short": "Cabinet 1",
+     "group": "Doors"
+    },
+    "CabinetDoor_2": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.545,
+      2.295,
+      -2.6
+     ],
+     "limit": -95.0,
+     "rest": 0.0,
+     "label": "Cabinet door 2",
+     "short": "Cabinet 2",
+     "group": "Doors"
+    },
+    "Light_R": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      2.58,
+      0.92
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Right light",
+     "short": "Right light",
+     "group": "Other"
+    },
+    "Light_Rear_R": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      2.59,
+      -3.52
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Right light rear",
+     "short": "Right light rear",
+     "group": "Other"
+    },
+    "Light_L": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      2.58,
+      0.92
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Left light",
+     "short": "Left light",
+     "group": "Other"
+    },
+    "Light_Rear_L": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      2.59,
+      -3.52
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Left light rear",
+     "short": "Left light rear",
+     "group": "Other"
+    },
+    "Light_C": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      2.58,
+      0.92
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Light c",
+     "short": "Light c",
+     "group": "Other"
+    },
+    "Light_Rear_C": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      2.59,
+      -3.52
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Light rear c",
+     "short": "Light rear c",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GV_Ambulance_TypeIII_01.interactions.json",
+   "lights": 14,
+   "paintable": [
+    {
+     "part": "Main",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Office dark",
+     "swatch": 130,
+     "hex": "#5C6066"
+    },
+    {
+     "part": "Metal dark",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Metal galv",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Black",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ]
+  },
+  {
+   "id": "GV_Ambulance_TypeII_01",
+   "name": "Ambulance, Type II",
+   "type": "vehicles/road/ambulance",
+   "tags": [
+    "emergency",
+    "medical",
+    "modern",
+    "new",
+    "red",
+    "urban",
+    "us",
+    "van",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 7754,
+   "size": [
+    2.41,
+    2.615,
+    6.445
+   ],
+   "glb": "models/GV_Ambulance_TypeII_01.glb",
+   "thumb": "thumbs/GV_Ambulance_TypeII_01.png",
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.888,
+      0.37,
+      2.42
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front left wheel",
+     "short": "Front left",
+     "group": "Wheels"
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.888,
+      0.37,
+      2.42
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front right wheel",
+     "short": "Front right",
+     "group": "Wheels"
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.888,
+      0.37,
+      -1.95
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear left wheel",
+     "short": "Rear left",
+     "group": "Wheels"
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.888,
+      0.37,
+      -1.95
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear right wheel",
+     "short": "Rear right",
+     "group": "Wheels"
+    },
+    "Hood": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.3629,
+      1.965
+     ],
+     "limit": -55.0,
+     "rest": 0.0,
+     "label": "Hood",
+     "short": "Hood",
+     "group": "Other"
+    },
+    "Door_FL": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.99,
+      0.93,
+      1.915
+     ],
+     "limit": -70.0,
+     "rest": 0.0,
+     "label": "Front left door",
+     "short": "Front left",
+     "group": "Doors"
+    },
+    "Door_FR": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.99,
+      0.93,
+      1.915
+     ],
+     "limit": 70.0,
+     "rest": 0.0,
+     "label": "Front right door",
+     "short": "Front right",
+     "group": "Doors"
+    },
+    "GloveBox": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.5,
+      1.169,
+      1.779
+     ],
+     "limit": -80.0,
+     "rest": 0.0,
+     "label": "Glove box",
+     "short": "Glove box",
+     "group": "Other"
+    },
+    "SideDoor": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -1.032,
+      1.27,
+      0.45
+     ],
+     "limit": 110.0,
+     "rest": 0.0,
+     "label": "Side door",
+     "short": "Side",
+     "group": "Doors"
+    },
+    "RearDoor_L": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.904,
+      1.27,
+      -3.064
+     ],
+     "limit": -100.0,
+     "rest": 0.0,
+     "label": "Rear left door",
+     "short": "Rear left",
+     "group": "Doors"
+    },
+    "RearDoor_R": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.904,
+      1.27,
+      -3.064
+     ],
+     "limit": 100.0,
+     "rest": 0.0,
+     "label": "Rear right door",
+     "short": "Rear right",
+     "group": "Doors"
+    },
+    "CabinetDoor_1": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.655,
+      2.1,
+      -0.0
+     ],
+     "limit": 95.0,
+     "rest": 0.0,
+     "label": "Cabinet door 1",
+     "short": "Cabinet 1",
+     "group": "Doors"
+    },
+    "CabinetDoor_2": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.655,
+      2.1,
+      -2.3
+     ],
+     "limit": -95.0,
+     "rest": 0.0,
+     "label": "Cabinet door 2",
+     "short": "Cabinet 2",
+     "group": "Doors"
+    },
+    "Light_R": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      2.43,
+      0.82
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Right light",
+     "short": "Right light",
+     "group": "Other"
+    },
+    "Light_Rear_R": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      2.3,
+      -3.07
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Right light rear",
+     "short": "Right light rear",
+     "group": "Other"
+    },
+    "Light_L": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      2.43,
+      0.82
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Left light",
+     "short": "Left light",
+     "group": "Other"
+    },
+    "Light_Rear_L": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      2.3,
+      -3.07
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Left light rear",
+     "short": "Left light rear",
+     "group": "Other"
+    },
+    "Light_C": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      2.43,
+      0.82
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Light c",
+     "short": "Light c",
+     "group": "Other"
+    },
+    "Light_Rear_C": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      2.32,
+      -3.07
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Light rear c",
+     "short": "Light rear c",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GV_Ambulance_TypeII_01.interactions.json",
+   "lights": 14,
+   "paintable": [
+    {
+     "part": "Main",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Office dark",
+     "swatch": 130,
+     "hex": "#5C6066"
+    },
+    {
+     "part": "Black",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Metal dark",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Metal galv",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ]
+  },
+  {
+   "id": "GV_Ambulance_TypeI_01",
+   "name": "Ambulance, Type I",
+   "type": "vehicles/road/ambulance",
+   "tags": [
+    "box",
+    "emergency",
+    "medical",
+    "modern",
+    "new",
+    "orange",
+    "rural",
+    "truck",
+    "urban",
+    "us",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 8906,
+   "size": [
+    2.525,
+    2.84,
+    7.155
+   ],
+   "glb": "models/GV_Ambulance_TypeI_01.glb",
+   "thumb": "thumbs/GV_Ambulance_TypeI_01.png",
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.883,
+      0.43,
+      2.42
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front left wheel",
+     "short": "Front left",
+     "group": "Wheels"
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.883,
+      0.43,
+      2.42
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front right wheel",
+     "short": "Front right",
+     "group": "Wheels"
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      1.073,
+      0.43,
+      -1.65
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear left wheel",
+     "short": "Rear left",
+     "group": "Wheels"
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -1.073,
+      0.43,
+      -1.65
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear right wheel",
+     "short": "Rear right",
+     "group": "Wheels"
+    },
+    "Hood": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.4839,
+      1.915
+     ],
+     "limit": -55.0,
+     "rest": 0.0,
+     "label": "Hood",
+     "short": "Hood",
+     "group": "Other"
+    },
+    "Door_FL": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      1.0,
+      1.075,
+      1.865
+     ],
+     "limit": -70.0,
+     "rest": 0.0,
+     "label": "Front left door",
+     "short": "Front left",
+     "group": "Doors"
+    },
+    "Door_FR": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -1.0,
+      1.075,
+      1.865
+     ],
+     "limit": 70.0,
+     "rest": 0.0,
+     "label": "Front right door",
+     "short": "Front right",
+     "group": "Doors"
+    },
+    "GloveBox": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.51,
+      1.339,
+      1.729
+     ],
+     "limit": -80.0,
+     "rest": 0.0,
+     "label": "Glove box",
+     "short": "Glove box",
+     "group": "Other"
+    },
+    "Locker_1": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      1.232,
+      1.42,
+      0.43
+     ],
+     "limit": -110.0,
+     "rest": 0.0,
+     "label": "Locker 1",
+     "short": "Locker 1",
+     "group": "Other"
+    },
+    "Locker_2": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      1.232,
+      1.66,
+      -1.25
+     ],
+     "limit": -110.0,
+     "rest": 0.0,
+     "label": "Locker 2",
+     "short": "Locker 2",
+     "group": "Other"
+    },
+    "Locker_3": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      1.232,
+      1.42,
+      -2.55
+     ],
+     "limit": -110.0,
+     "rest": 0.0,
+     "label": "Locker 3",
+     "short": "Locker 3",
+     "group": "Other"
+    },
+    "Locker_4": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -1.232,
+      1.42,
+      -2.55
+     ],
+     "limit": 110.0,
+     "rest": 0.0,
+     "label": "Locker 4",
+     "short": "Locker 4",
+     "group": "Other"
+    },
+    "SideDoor": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -1.232,
+      1.52,
+      0.41
+     ],
+     "limit": 110.0,
+     "rest": 0.0,
+     "label": "Side door",
+     "short": "Side",
+     "group": "Doors"
+    },
+    "RearDoor_L": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      1.004,
+      1.52,
+      -3.364
+     ],
+     "limit": -100.0,
+     "rest": 0.0,
+     "label": "Rear left door",
+     "short": "Rear left",
+     "group": "Doors"
+    },
+    "RearDoor_R": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -1.004,
+      1.52,
+      -3.364
+     ],
+     "limit": 100.0,
+     "rest": 0.0,
+     "label": "Rear right door",
+     "short": "Rear right",
+     "group": "Doors"
+    },
+    "CabinetDoor_1": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.545,
+      2.295,
+      -0.4
+     ],
+     "limit": 95.0,
+     "rest": 0.0,
+     "label": "Cabinet door 1",
+     "short": "Cabinet 1",
+     "group": "Doors"
+    },
+    "CabinetDoor_2": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.545,
+      2.295,
+      -2.45
+     ],
+     "limit": -95.0,
+     "rest": 0.0,
+     "label": "Cabinet door 2",
+     "short": "Cabinet 2",
+     "group": "Doors"
+    },
+    "Light_R": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      2.58,
+      0.57
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Right light",
+     "short": "Right light",
+     "group": "Other"
+    },
+    "Light_Rear_R": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      2.59,
+      -3.37
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Right light rear",
+     "short": "Right light rear",
+     "group": "Other"
+    },
+    "Light_L": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      2.58,
+      0.57
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Left light",
+     "short": "Left light",
+     "group": "Other"
+    },
+    "Light_Rear_L": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      2.59,
+      -3.37
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Left light rear",
+     "short": "Left light rear",
+     "group": "Other"
+    },
+    "Light_C": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      2.58,
+      0.57
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Light c",
+     "short": "Light c",
+     "group": "Other"
+    },
+    "Light_Rear_C": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      2.59,
+      -3.37
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Light rear c",
+     "short": "Light rear c",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GV_Ambulance_TypeI_01.interactions.json",
+   "lights": 14,
+   "paintable": [
+    {
+     "part": "Main",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Office dark",
+     "swatch": 130,
+     "hex": "#5C6066"
+    },
+    {
+     "part": "Metal dark",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Metal galv",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Black",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ]
+  },
+  {
    "id": "GV_Ambulance_White_01",
    "name": "Ambulance",
    "type": "vehicles/road/ambulance",
@@ -182604,7 +184228,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 5678,
+   "triangles": 5872,
    "size": [
     2.09,
     2.52,
@@ -182967,6 +184591,2594 @@
      "part": "Bumpers",
      "swatch": 2,
      "hex": "#A9B4BC"
+    }
+   ]
+  },
+  {
+   "id": "GV_Fire_Brush_01",
+   "name": "Fire brush truck",
+   "type": "vehicles/road/fire",
+   "tags": [
+    "emergency",
+    "firefighter",
+    "modern",
+    "new",
+    "pickup",
+    "red",
+    "rural",
+    "us",
+    "wildland"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 5812,
+   "size": [
+    2.47,
+    2.57,
+    6.75
+   ],
+   "glb": "models/GV_Fire_Brush_01.glb",
+   "thumb": "thumbs/GV_Fire_Brush_01.png",
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.888,
+      0.45,
+      2.34
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front left wheel",
+     "short": "Front left",
+     "group": "Wheels"
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.888,
+      0.45,
+      2.34
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front right wheel",
+     "short": "Front right",
+     "group": "Wheels"
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      1.008,
+      0.45,
+      -1.65
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear left wheel",
+     "short": "Rear left",
+     "group": "Wheels"
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -1.008,
+      0.45,
+      -1.65
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear right wheel",
+     "short": "Rear right",
+     "group": "Wheels"
+    },
+    "Hood": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.5638,
+      1.815
+     ],
+     "limit": -55.0,
+     "rest": 0.0,
+     "label": "Hood",
+     "short": "Hood",
+     "group": "Other"
+    },
+    "Door_FL": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      1.02,
+      1.205,
+      1.765
+     ],
+     "limit": -70.0,
+     "rest": 0.0,
+     "label": "Front left door",
+     "short": "Front left",
+     "group": "Doors"
+    },
+    "Door_FR": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -1.02,
+      1.205,
+      1.765
+     ],
+     "limit": 70.0,
+     "rest": 0.0,
+     "label": "Front right door",
+     "short": "Front right",
+     "group": "Doors"
+    },
+    "GloveBox": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.53,
+      1.469,
+      1.629
+     ],
+     "limit": -80.0,
+     "rest": 0.0,
+     "label": "Glove box",
+     "short": "Glove box",
+     "group": "Other"
+    },
+    "Light_R": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.05,
+      3.25
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Right light",
+     "short": "Right light",
+     "group": "Other"
+    },
+    "Light_L": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.05,
+      3.25
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Left light",
+     "short": "Left light",
+     "group": "Other"
+    },
+    "Light_C": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      2.52,
+      0.975
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Light c",
+     "short": "Light c",
+     "group": "Other"
+    },
+    "Locker_L1": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      1.182,
+      1.01,
+      0.35
+     ],
+     "limit": -110.0,
+     "rest": 0.0,
+     "label": "Left locker 1",
+     "short": "Left locker 1",
+     "group": "Other"
+    },
+    "Locker_R1": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -1.182,
+      1.01,
+      0.35
+     ],
+     "limit": 110.0,
+     "rest": 0.0,
+     "label": "Right locker 1",
+     "short": "Right locker 1",
+     "group": "Other"
+    },
+    "HoseReel": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.8,
+      -2.81
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Hose reel",
+     "short": "Hose reel",
+     "group": "Other"
+    },
+    "Light_Rear_R": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.0,
+      -3.07
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Right light rear",
+     "short": "Right light rear",
+     "group": "Other"
+    },
+    "Light_Rear_L": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.0,
+      -3.07
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Left light rear",
+     "short": "Left light rear",
+     "group": "Other"
+    },
+    "Light_Rear_C": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.0,
+      -3.07
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Light rear c",
+     "short": "Light rear c",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GV_Fire_Brush_01.interactions.json",
+   "lights": 10,
+   "paintable": [
+    {
+     "part": "Main",
+     "swatch": 102,
+     "hex": "#C0392B"
+    },
+    {
+     "part": "Metal dark",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Metal galv",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Black",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Paint white",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    }
+   ]
+  },
+  {
+   "id": "GV_Fire_Chief_01",
+   "name": "Fire chief's SUV",
+   "type": "vehicles/road/fire",
+   "tags": [
+    "command",
+    "emergency",
+    "modern",
+    "new",
+    "red",
+    "suv",
+    "urban",
+    "us",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 5908,
+   "size": [
+    2.03,
+    1.97,
+    5.045
+   ],
+   "glb": "models/GV_Fire_Chief_01.glb",
+   "thumb": "thumbs/GV_Fire_Chief_01.png",
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.82,
+      0.38,
+      1.35
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front left wheel",
+     "short": "Front left",
+     "group": "Wheels"
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.82,
+      0.38,
+      -1.35
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear left wheel",
+     "short": "Rear left",
+     "group": "Wheels"
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.82,
+      0.38,
+      1.35
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front right wheel",
+     "short": "Front right",
+     "group": "Wheels"
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.82,
+      0.38,
+      -1.35
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear right wheel",
+     "short": "Rear right",
+     "group": "Wheels"
+    },
+    "Door_FR": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.895,
+      0.63,
+      0.824
+     ],
+     "limit": 70.0,
+     "rest": 0.0,
+     "label": "Front right door",
+     "short": "Front right",
+     "group": "Doors"
+    },
+    "Door_RR": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.895,
+      0.63,
+      -0.3
+     ],
+     "limit": 70.0,
+     "rest": 0.0,
+     "label": "Rear right door",
+     "short": "Rear right",
+     "group": "Doors"
+    },
+    "Door_FL": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.895,
+      0.63,
+      0.824
+     ],
+     "limit": -70.0,
+     "rest": 0.0,
+     "label": "Front left door",
+     "short": "Front left",
+     "group": "Doors"
+    },
+    "Door_RL": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.895,
+      0.63,
+      -0.3
+     ],
+     "limit": -70.0,
+     "rest": 0.0,
+     "label": "Rear left door",
+     "short": "Rear left",
+     "group": "Doors"
+    },
+    "Hood": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.1236,
+      0.975
+     ],
+     "limit": -60.0,
+     "rest": 0.0,
+     "label": "Hood",
+     "short": "Hood",
+     "group": "Other"
+    },
+    "GloveBox": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.43,
+      0.674,
+      0.769
+     ],
+     "limit": -80.0,
+     "rest": 0.0,
+     "label": "Glove box",
+     "short": "Glove box",
+     "group": "Other"
+    },
+    "Liftgate": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.788,
+      -2.349
+     ],
+     "limit": 80.0,
+     "rest": 0.0,
+     "label": "Liftgate",
+     "short": "Liftgate",
+     "group": "Other"
+    },
+    "Light_R": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.93,
+      -0.22
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Right light",
+     "short": "Right light",
+     "group": "Other"
+    },
+    "Light_C": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.93,
+      -0.22
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Light c",
+     "short": "Light c",
+     "group": "Other"
+    },
+    "Light_L": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.93,
+      -0.22
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Left light",
+     "short": "Left light",
+     "group": "Other"
+    },
+    "Light_Rear_C": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.92,
+      -0.34
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Light rear c",
+     "short": "Light rear c",
+     "group": "Other"
+    },
+    "Light_Rear_R": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.9,
+      -2.42
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Right light rear",
+     "short": "Right light rear",
+     "group": "Other"
+    },
+    "Light_Rear_L": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.9,
+      -2.42
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Left light rear",
+     "short": "Left light rear",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GV_Fire_Chief_01.interactions.json",
+   "lights": 8,
+   "paintable": [
+    {
+     "part": "Main",
+     "swatch": 102,
+     "hex": "#C0392B"
+    },
+    {
+     "part": "Office dark",
+     "swatch": 130,
+     "hex": "#5C6066"
+    },
+    {
+     "part": "Metal dark",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Black",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Paint white",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    }
+   ]
+  },
+  {
+   "id": "GV_Fire_Classic_01",
+   "name": "Fire engine, 1950s pumper",
+   "type": "vehicles/road/fire",
+   "tags": [
+    "emergency",
+    "engine",
+    "fifties",
+    "fire",
+    "old",
+    "red",
+    "truck",
+    "us"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 4222,
+   "size": [
+    2.54,
+    2.37,
+    7.71
+   ],
+   "glb": "models/GV_Fire_Classic_01.glb",
+   "thumb": "thumbs/GV_Fire_Classic_01.png",
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.998,
+      0.5,
+      2.45
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front left wheel",
+     "short": "Front left",
+     "group": "Wheels"
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.998,
+      0.5,
+      2.45
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front right wheel",
+     "short": "Front right",
+     "group": "Wheels"
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.998,
+      0.5,
+      -2.0
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear left wheel",
+     "short": "Rear left",
+     "group": "Wheels"
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.998,
+      0.5,
+      -2.0
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear right wheel",
+     "short": "Rear right",
+     "group": "Wheels"
+    },
+    "Hood": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.33,
+      1.55
+     ],
+     "limit": -55.0,
+     "rest": 0.0,
+     "label": "Hood",
+     "short": "Hood",
+     "group": "Other"
+    },
+    "Door_FL": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.958,
+      1.05,
+      1.25
+     ],
+     "limit": -80.0,
+     "rest": 0.0,
+     "label": "Front left door",
+     "short": "Front left",
+     "group": "Doors"
+    },
+    "Door_FR": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.958,
+      1.05,
+      1.25
+     ],
+     "limit": 80.0,
+     "rest": 0.0,
+     "label": "Front right door",
+     "short": "Front right",
+     "group": "Doors"
+    },
+    "Bell": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      2.135,
+      1.62
+     ],
+     "limit": 40.0,
+     "rest": 0.0,
+     "label": "Bell",
+     "short": "Bell",
+     "group": "Other"
+    },
+    "Light_L": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      2.3,
+      1.35
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Left light",
+     "short": "Left light",
+     "group": "Other"
+    },
+    "Light_R": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.1,
+      3.0
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Right light",
+     "short": "Right light",
+     "group": "Other"
+    },
+    "Light_Rear_R": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.45,
+      -3.87
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Right light rear",
+     "short": "Right light rear",
+     "group": "Other"
+    },
+    "Light_Rear_L": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.45,
+      -3.87
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Left light rear",
+     "short": "Left light rear",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GV_Fire_Classic_01.interactions.json",
+   "lights": 5,
+   "paintable": [
+    {
+     "part": "Main",
+     "swatch": 102,
+     "hex": "#C0392B"
+    },
+    {
+     "part": "Metal dark",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Metal galv",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Black",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Rubber",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    }
+   ]
+  },
+  {
+   "id": "GV_Fire_Ladder_01",
+   "name": "Fire engine, ladder truck",
+   "type": "vehicles/road/fire",
+   "tags": [
+    "aerial",
+    "emergency",
+    "firefighter",
+    "modern",
+    "new",
+    "red",
+    "truck",
+    "urban",
+    "us",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 12970,
+   "size": [
+    2.97,
+    3.56,
+    10.98
+   ],
+   "glb": "models/GV_Fire_Ladder_01.glb",
+   "thumb": "thumbs/GV_Fire_Ladder_01.png",
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      1.068,
+      0.54,
+      2.95
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front left wheel",
+     "short": "Front left",
+     "group": "Wheels"
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -1.068,
+      0.54,
+      2.95
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front right wheel",
+     "short": "Front right",
+     "group": "Wheels"
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      1.068,
+      0.54,
+      -2.9
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear left wheel",
+     "short": "Rear left",
+     "group": "Wheels"
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -1.068,
+      0.54,
+      -2.9
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear right wheel",
+     "short": "Rear right",
+     "group": "Wheels"
+    },
+    "Wheel_RL2": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      1.068,
+      0.54,
+      -4.25
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear left wheel 2",
+     "short": "Rear left 2",
+     "group": "Wheels"
+    },
+    "Wheel_RR2": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -1.068,
+      0.54,
+      -4.25
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear right wheel 2",
+     "short": "Rear right 2",
+     "group": "Wheels"
+    },
+    "Door_FL": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      1.22,
+      1.3,
+      4.47
+     ],
+     "limit": -75.0,
+     "rest": 0.0,
+     "label": "Front left door",
+     "short": "Front left",
+     "group": "Doors"
+    },
+    "Door_RL": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      1.22,
+      1.3,
+      3.44
+     ],
+     "limit": -75.0,
+     "rest": 0.0,
+     "label": "Rear left door",
+     "short": "Rear left",
+     "group": "Doors"
+    },
+    "Door_FR": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -1.22,
+      1.3,
+      4.47
+     ],
+     "limit": 75.0,
+     "rest": 0.0,
+     "label": "Front right door",
+     "short": "Front right",
+     "group": "Doors"
+    },
+    "Door_RR": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -1.22,
+      1.3,
+      3.44
+     ],
+     "limit": 75.0,
+     "rest": 0.0,
+     "label": "Rear right door",
+     "short": "Rear right",
+     "group": "Doors"
+    },
+    "GloveBox": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.74,
+      1.669,
+      4.369
+     ],
+     "limit": -80.0,
+     "rest": 0.0,
+     "label": "Glove box",
+     "short": "Glove box",
+     "group": "Other"
+    },
+    "Hood": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.49,
+      3.17
+     ],
+     "limit": -70.0,
+     "rest": 0.0,
+     "label": "Hood",
+     "short": "Hood",
+     "group": "Other"
+    },
+    "Locker_L1": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      1.262,
+      1.46,
+      0.68
+     ],
+     "limit": -110.0,
+     "rest": 0.0,
+     "label": "Left locker 1",
+     "short": "Left locker 1",
+     "group": "Other"
+    },
+    "Locker_L2": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      1.262,
+      1.46,
+      -0.65
+     ],
+     "limit": -110.0,
+     "rest": 0.0,
+     "label": "Left locker 2",
+     "short": "Left locker 2",
+     "group": "Other"
+    },
+    "Locker_L3": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      1.262,
+      1.75,
+      -2.35
+     ],
+     "limit": -110.0,
+     "rest": 0.0,
+     "label": "Left locker 3",
+     "short": "Left locker 3",
+     "group": "Other"
+    },
+    "Locker_L4": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      1.262,
+      1.75,
+      -3.7
+     ],
+     "limit": -110.0,
+     "rest": 0.0,
+     "label": "Left locker 4",
+     "short": "Left locker 4",
+     "group": "Other"
+    },
+    "Locker_R1": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -1.262,
+      1.46,
+      0.68
+     ],
+     "limit": 110.0,
+     "rest": 0.0,
+     "label": "Right locker 1",
+     "short": "Right locker 1",
+     "group": "Other"
+    },
+    "Locker_R2": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -1.262,
+      1.46,
+      -0.65
+     ],
+     "limit": 110.0,
+     "rest": 0.0,
+     "label": "Right locker 2",
+     "short": "Right locker 2",
+     "group": "Other"
+    },
+    "Locker_R3": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -1.262,
+      1.75,
+      -2.35
+     ],
+     "limit": 110.0,
+     "rest": 0.0,
+     "label": "Right locker 3",
+     "short": "Right locker 3",
+     "group": "Other"
+    },
+    "Locker_R4": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -1.262,
+      1.75,
+      -3.7
+     ],
+     "limit": 110.0,
+     "rest": 0.0,
+     "label": "Right locker 4",
+     "short": "Right locker 4",
+     "group": "Other"
+    },
+    "Outrigger_FL": {
+     "kind": "slide",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.5,
+      0.55,
+      -2.015
+     ],
+     "limit": 0.9,
+     "rest": 0.0,
+     "label": "Front left outrigger",
+     "short": "Front left outrigger",
+     "group": "Other"
+    },
+    "Jack_FL": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      1.13,
+      0.5,
+      -2.015
+     ],
+     "limit": -0.3,
+     "rest": 0.0,
+     "label": "Front left jack",
+     "short": "Front left jack",
+     "group": "Other"
+    },
+    "Outrigger_FR": {
+     "kind": "slide",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.5,
+      0.55,
+      -1.885
+     ],
+     "limit": -0.9,
+     "rest": 0.0,
+     "label": "Front right outrigger",
+     "short": "Front right outrigger",
+     "group": "Other"
+    },
+    "Jack_FR": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -1.13,
+      0.5,
+      -1.885
+     ],
+     "limit": -0.3,
+     "rest": 0.0,
+     "label": "Front right jack",
+     "short": "Front right jack",
+     "group": "Other"
+    },
+    "Outrigger_RL": {
+     "kind": "slide",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.5,
+      0.55,
+      -5.265
+     ],
+     "limit": 0.9,
+     "rest": 0.0,
+     "label": "Rear left outrigger",
+     "short": "Rear left outrigger",
+     "group": "Other"
+    },
+    "Jack_RL": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      1.13,
+      0.5,
+      -5.265
+     ],
+     "limit": -0.3,
+     "rest": 0.0,
+     "label": "Rear left jack",
+     "short": "Rear left jack",
+     "group": "Other"
+    },
+    "Outrigger_RR": {
+     "kind": "slide",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.5,
+      0.55,
+      -5.135
+     ],
+     "limit": -0.9,
+     "rest": 0.0,
+     "label": "Rear right outrigger",
+     "short": "Rear right outrigger",
+     "group": "Other"
+    },
+    "Jack_RR": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -1.13,
+      0.5,
+      -5.135
+     ],
+     "limit": -0.3,
+     "rest": 0.0,
+     "label": "Rear right jack",
+     "short": "Rear right jack",
+     "group": "Other"
+    },
+    "Turntable": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      2.42,
+      -4.3
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Turntable",
+     "short": "Turntable",
+     "group": "Other"
+    },
+    "LadderBed": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      3.2,
+      -4.65
+     ],
+     "limit": -70.0,
+     "rest": 0.0,
+     "label": "Ladder bed",
+     "short": "Ladder bed",
+     "group": "Other"
+    },
+    "Fly_1": {
+     "kind": "slide",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.0,
+      3.24,
+      -4.3
+     ],
+     "limit": -7.0,
+     "rest": 0.0,
+     "label": "Fly 1",
+     "short": "Fly 1",
+     "group": "Other"
+    },
+    "Fly_2": {
+     "kind": "slide",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.0,
+      3.29,
+      -4.3
+     ],
+     "limit": -7.0,
+     "rest": 0.0,
+     "label": "Fly 2",
+     "short": "Fly 2",
+     "group": "Other"
+    },
+    "Light_R": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      2.925,
+      4.02
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Right light",
+     "short": "Right light",
+     "group": "Other"
+    },
+    "Light_C": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      2.925,
+      4.02
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Light c",
+     "short": "Light c",
+     "group": "Other"
+    },
+    "Light_L": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      2.925,
+      4.02
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Left light",
+     "short": "Left light",
+     "group": "Other"
+    },
+    "Light_Rear_R": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      2.05,
+      -5.67
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Right light rear",
+     "short": "Right light rear",
+     "group": "Other"
+    },
+    "Light_Rear_L": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      2.05,
+      -5.67
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Left light rear",
+     "short": "Left light rear",
+     "group": "Other"
+    },
+    "Light_Rear_C": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      2.05,
+      -5.67
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Light rear c",
+     "short": "Light rear c",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GV_Fire_Ladder_01.interactions.json",
+   "lights": 16,
+   "paintable": [
+    {
+     "part": "Main",
+     "swatch": 102,
+     "hex": "#C0392B"
+    },
+    {
+     "part": "Metal galv",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Metal dark",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Black",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Rubber",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    }
+   ]
+  },
+  {
+   "id": "GV_Fire_Pumper_01",
+   "name": "Fire engine, pumper",
+   "type": "vehicles/road/fire",
+   "tags": [
+    "emergency",
+    "engine",
+    "fire",
+    "firefighter",
+    "modern",
+    "new",
+    "red",
+    "truck",
+    "urban",
+    "us",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 9978,
+   "size": [
+    2.97,
+    3.025,
+    9.9
+   ],
+   "glb": "models/GV_Fire_Pumper_01.glb",
+   "thumb": "thumbs/GV_Fire_Pumper_01.png",
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      1.068,
+      0.54,
+      2.95
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front left wheel",
+     "short": "Front left",
+     "group": "Wheels"
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -1.068,
+      0.54,
+      2.95
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front right wheel",
+     "short": "Front right",
+     "group": "Wheels"
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      1.068,
+      0.54,
+      -2.45
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear left wheel",
+     "short": "Rear left",
+     "group": "Wheels"
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -1.068,
+      0.54,
+      -2.45
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear right wheel",
+     "short": "Rear right",
+     "group": "Wheels"
+    },
+    "Door_FL": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      1.22,
+      1.3,
+      4.47
+     ],
+     "limit": -75.0,
+     "rest": 0.0,
+     "label": "Front left door",
+     "short": "Front left",
+     "group": "Doors"
+    },
+    "Door_RL": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      1.22,
+      1.3,
+      3.44
+     ],
+     "limit": -75.0,
+     "rest": 0.0,
+     "label": "Rear left door",
+     "short": "Rear left",
+     "group": "Doors"
+    },
+    "Door_FR": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -1.22,
+      1.3,
+      4.47
+     ],
+     "limit": 75.0,
+     "rest": 0.0,
+     "label": "Front right door",
+     "short": "Front right",
+     "group": "Doors"
+    },
+    "Door_RR": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -1.22,
+      1.3,
+      3.44
+     ],
+     "limit": 75.0,
+     "rest": 0.0,
+     "label": "Rear right door",
+     "short": "Rear right",
+     "group": "Doors"
+    },
+    "GloveBox": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.74,
+      1.669,
+      4.369
+     ],
+     "limit": -80.0,
+     "rest": 0.0,
+     "label": "Glove box",
+     "short": "Glove box",
+     "group": "Other"
+    },
+    "Hood": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.49,
+      3.17
+     ],
+     "limit": -70.0,
+     "rest": 0.0,
+     "label": "Hood",
+     "short": "Hood",
+     "group": "Other"
+    },
+    "Locker_L1": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      1.262,
+      1.46,
+      0.68
+     ],
+     "limit": -110.0,
+     "rest": 0.0,
+     "label": "Left locker 1",
+     "short": "Left locker 1",
+     "group": "Other"
+    },
+    "Locker_L2": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      1.262,
+      1.46,
+      -0.55
+     ],
+     "limit": -110.0,
+     "rest": 0.0,
+     "label": "Left locker 2",
+     "short": "Left locker 2",
+     "group": "Other"
+    },
+    "Locker_L3": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      1.262,
+      1.75,
+      -1.84
+     ],
+     "limit": -110.0,
+     "rest": 0.0,
+     "label": "Left locker 3",
+     "short": "Left locker 3",
+     "group": "Other"
+    },
+    "Locker_L4": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      1.262,
+      1.46,
+      -3.18
+     ],
+     "limit": -110.0,
+     "rest": 0.0,
+     "label": "Left locker 4",
+     "short": "Left locker 4",
+     "group": "Other"
+    },
+    "Locker_R1": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -1.262,
+      1.46,
+      0.68
+     ],
+     "limit": 110.0,
+     "rest": 0.0,
+     "label": "Right locker 1",
+     "short": "Right locker 1",
+     "group": "Other"
+    },
+    "Locker_R2": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -1.262,
+      1.46,
+      -0.55
+     ],
+     "limit": 110.0,
+     "rest": 0.0,
+     "label": "Right locker 2",
+     "short": "Right locker 2",
+     "group": "Other"
+    },
+    "Locker_R3": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -1.262,
+      1.75,
+      -1.84
+     ],
+     "limit": 110.0,
+     "rest": 0.0,
+     "label": "Right locker 3",
+     "short": "Right locker 3",
+     "group": "Other"
+    },
+    "Locker_R4": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -1.262,
+      1.46,
+      -3.18
+     ],
+     "limit": 110.0,
+     "rest": 0.0,
+     "label": "Right locker 4",
+     "short": "Right locker 4",
+     "group": "Other"
+    },
+    "Light_R": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      2.925,
+      4.02
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Right light",
+     "short": "Right light",
+     "group": "Other"
+    },
+    "Light_C": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      2.925,
+      4.02
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Light c",
+     "short": "Light c",
+     "group": "Other"
+    },
+    "Light_L": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      2.925,
+      4.02
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Left light",
+     "short": "Left light",
+     "group": "Other"
+    },
+    "Light_Rear_R": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      2.1,
+      -4.47
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Right light rear",
+     "short": "Right light rear",
+     "group": "Other"
+    },
+    "Light_Rear_L": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      2.1,
+      -4.47
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Left light rear",
+     "short": "Left light rear",
+     "group": "Other"
+    },
+    "Light_Rear_C": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      2.08,
+      -4.46
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Light rear c",
+     "short": "Light rear c",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GV_Fire_Pumper_01.interactions.json",
+   "lights": 18,
+   "paintable": [
+    {
+     "part": "Main",
+     "swatch": 102,
+     "hex": "#C0392B"
+    },
+    {
+     "part": "Metal galv",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Metal dark",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Black",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Rubber",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    }
+   ]
+  },
+  {
+   "id": "GV_Fire_Tanker_01",
+   "name": "Fire engine, water tanker",
+   "type": "vehicles/road/fire",
+   "tags": [
+    "emergency",
+    "firefighter",
+    "modern",
+    "new",
+    "red",
+    "rural",
+    "tender",
+    "truck",
+    "us"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 6542,
+   "size": [
+    2.81,
+    2.67,
+    9.555
+   ],
+   "glb": "models/GV_Fire_Tanker_01.glb",
+   "thumb": "thumbs/GV_Fire_Tanker_01.png",
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      1.058,
+      0.52,
+      3.46
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front left wheel",
+     "short": "Front left",
+     "group": "Wheels"
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -1.058,
+      0.52,
+      3.46
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front right wheel",
+     "short": "Front right",
+     "group": "Wheels"
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      1.058,
+      0.52,
+      -2.4
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear left wheel",
+     "short": "Rear left",
+     "group": "Wheels"
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -1.058,
+      0.52,
+      -2.4
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear right wheel",
+     "short": "Rear right",
+     "group": "Wheels"
+    },
+    "Wheel_RL2": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      1.058,
+      0.52,
+      -3.75
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear left wheel 2",
+     "short": "Rear left 2",
+     "group": "Wheels"
+    },
+    "Wheel_RR2": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -1.058,
+      0.52,
+      -3.75
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear right wheel 2",
+     "short": "Rear right 2",
+     "group": "Wheels"
+    },
+    "Hood": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.6639,
+      2.865
+     ],
+     "limit": -55.0,
+     "rest": 0.0,
+     "label": "Hood",
+     "short": "Hood",
+     "group": "Other"
+    },
+    "Door_FL": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      1.19,
+      1.305,
+      2.815
+     ],
+     "limit": -70.0,
+     "rest": 0.0,
+     "label": "Front left door",
+     "short": "Front left",
+     "group": "Doors"
+    },
+    "Door_FR": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -1.19,
+      1.305,
+      2.815
+     ],
+     "limit": 70.0,
+     "rest": 0.0,
+     "label": "Front right door",
+     "short": "Front right",
+     "group": "Doors"
+    },
+    "GloveBox": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.7,
+      1.569,
+      2.679
+     ],
+     "limit": -80.0,
+     "rest": 0.0,
+     "label": "Glove box",
+     "short": "Glove box",
+     "group": "Other"
+    },
+    "Light_R": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.15,
+      4.35
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Right light",
+     "short": "Right light",
+     "group": "Other"
+    },
+    "Light_L": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.15,
+      4.35
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Left light",
+     "short": "Left light",
+     "group": "Other"
+    },
+    "Light_C": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      2.62,
+      1.875
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Light c",
+     "short": "Light c",
+     "group": "Other"
+    },
+    "Light_Rear_R": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.92,
+      -4.77
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Right light rear",
+     "short": "Right light rear",
+     "group": "Other"
+    },
+    "Light_Rear_L": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.92,
+      -4.77
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Left light rear",
+     "short": "Left light rear",
+     "group": "Other"
+    },
+    "Light_Rear_C": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.92,
+      -4.77
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Light rear c",
+     "short": "Light rear c",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GV_Fire_Tanker_01.interactions.json",
+   "lights": 10,
+   "paintable": [
+    {
+     "part": "Main",
+     "swatch": 102,
+     "hex": "#C0392B"
+    },
+    {
+     "part": "Metal dark",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Black",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Metal galv",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Rubber",
+     "swatch": 15,
+     "hex": "#2E2E32"
     }
    ]
   },

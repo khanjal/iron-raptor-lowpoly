@@ -208,7 +208,202 @@ def covered(word, things):
     return hit
 
 
+TEN = tuple(BUDGET) + tuple(SECOND)
+EVERY = tuple(dict.fromkeys(TEN + AMBULANCES))
+
+
+def opening_filled(parts, wheel):
+    """Points of the wheel's opening, face on, that a panel of the side wall covers: none where the arch is one clean cut."""
+    points = [p for tri in parts[wheel] for p in tri]
+    side = 1 if sum(p[0] for p in points) > 0 else -1
+    zs, ys = [p[2] for p in points], [p[1] for p in points]
+    radius, z, y = (max(zs) - min(zs)) / 2, (max(zs) + min(zs)) / 2, (max(ys) + min(ys)) / 2
+    face = max(side * p[0] for p in points)
+    wall = [[(p[1], p[2]) for p in tri] for name, tris in parts.items() if not name.startswith("Wheel") for tri in tris
+            if all(face - 0.005 < side * p[0] < face + 0.035 for p in tri) and max(p[0] for p in tri) - min(p[0] for p in tri) < 1e-4]
+    grid = [(y + radius * u / 10, z + radius * v / 10) for u in range(-10, 11) for v in range(1, 11) if u * u + v * v <= 100]
+    return [q for q in grid if _inside(q, wall)]
+
+
+def pierced(faces):
+    """The nodes with a triangle running through a windscreen (glass facing forward), 2 cm or more to both sides of it."""
+    hits = set()
+    screens = []
+    for _, (a, b, c), swatch in faces:
+        u, v = [b[i] - a[i] for i in range(3)], [c[i] - a[i] for i in range(3)]
+        n = (u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0])
+        size = math.sqrt(sum(x * x for x in n))
+        if swatch == "glass" and size > 0.05 and abs(n[1]) / size > 0.6 and abs(n[0]) / size < 0.3 and abs(n[2]) / size > 0.15:    # leaning: a windscreen
+            screens.append(((a, b, c), tuple(x / size for x in n)))
+    panes = [[(p[0], p[2]) for p in tri] for tri, _ in screens]
+    for tri, normal in screens:
+        for node, other, swatch in faces:
+            if swatch == "glass":
+                continue
+            d = [sum((p[i] - tri[0][i]) * normal[i] for i in range(3)) for p in other]
+            for i, j in ((0, 1), (1, 2), (2, 0)):
+                if min(d[i], d[j]) < -0.02 and max(d[i], d[j]) > 0.02:
+                    t = d[i] / (d[i] - d[j])
+                    at = [other[i][k] + (other[j][k] - other[i][k]) * t for k in range(3)]
+                    if _inside((at[0], at[2]), [[(p[0], p[2]) for p in tri]]) and all(any(_inside((at[0] + dx, at[2] + dz), [s]) for s in panes) for dx in (-0.05, 0.05) for dz in (-0.05, 0.05)):
+                        hits.add(node or "body")
+    return hits
+
+
+def first_hit(faces, side, y, z):
+    """The swatch met first looking at the side (1 or -1) at (y, z)."""
+    best, found = -1e9, None
+    for _, tri, swatch in faces:
+        a, b, c = ((p[1], p[2]) for p in tri)
+        det = (b[0] - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (b[1] - a[1])
+        if abs(det) < 1e-9:
+            continue
+        u = ((y - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (z - a[1])) / det
+        v = ((b[0] - a[0]) * (z - a[1]) - (y - a[0]) * (b[1] - a[1])) / det
+        if u >= 0 and v >= 0 and u + v <= 1:
+            x = side * (tri[0][0] + u * (tri[1][0] - tri[0][0]) + v * (tri[2][0] - tri[0][0]))
+            if x > best:
+                best, found = x, swatch
+    return found
+
+
 class Rescue(unittest.TestCase):
+    def test_each_wheel_opening_is_one_clean_arch(self):
+        for aid in TEN:
+            if aid == "GV_Fire_Chief_01":
+                continue
+            parts = model(aid)
+            for wheel in (n for n in parts if n.startswith("Wheel")):
+                self.assertEqual(len(opening_filled(parts, wheel)), 0, f"{aid} {wheel}")
+
+    def test_nothing_runs_through_a_windscreen(self):
+        for aid in EVERY:
+            self.assertEqual(pierced(coloured(aid)), set(), aid)
+
+    def test_a_made_up_wheel_through_the_screen_is_caught(self):
+        screen = [("", ((-1, -0.1, 0), (1, -0.1, 0), (1, 0.1, 1)), "glass")]
+        rim = ((0.4, -0.12, 0.4), (0.4, 0.12, 0.4), (0.45, 0.12, 0.45))
+        self.assertEqual(pierced(screen + [("", rim, "ink")]), {"body"})
+        self.assertEqual(pierced(screen + [("", tuple((p[0], p[1] + 0.3, p[2]) for p in rim), "ink")]), set())
+
+    def test_no_slit_under_the_rear_doors(self):
+        for aid in EVERY:
+            if "Ambulance" not in aid:
+                continue
+            parts = model(aid)
+            doors = [n for n in parts if n.startswith("RearDoor")]
+            self.assertEqual(len(doors), 2, aid)
+            for door in doors:
+                pts = [p for tri in parts[door] for p in tri]
+                back = max(p[1] for tri in parts[door] for p in tri if max(q[1] for q in tri) - min(q[1] for q in tri) < 0.05)
+                foot = min(p[2] for p in pts)
+                xs = [abs(p[0]) for p in pts]
+                sill = [[(p[0], p[2]) for p in tri] for name, tris in parts.items() if not name.startswith(("RearDoor", "Wheel"))
+                        for tri in tris if all(abs(p[1] - back) < 0.035 for p in tri)]
+                side = 1 if sum(p[0] for p in pts) > 0 else -1
+                for k in range(1, 10):
+                    x = side * (min(xs) + (max(xs) - min(xs)) * k / 10)
+                    for drop in (0.006, 0.02, 0.04, 0.055):
+                        self.assertTrue(_inside((x, foot - drop), sill), f"{aid} {door}: open at x={x:.2f}, {drop} under the door")
+
+    def test_the_tankers_word_stands_on_no_slab(self):
+        faces = coloured("GV_Fire_Tanker_01")
+        found = [w for w in words(faces) if w[0] == 0]
+        self.assertEqual(len(found), 2)
+        for _, at, low, high in found:
+            side = 1 if at > 0 else -1
+            for node, tri, _ in faces:
+                flat = max(p[0] for p in tri) - min(p[0] for p in tri) < 1e-4
+                near = all(low[0] - 0.5 < p[1] < high[0] + 0.5 and low[1] - 0.15 < p[2] < high[1] + 0.15 for p in tri)
+                edge = sum(abs(p[0] - at) < 1e-3 for p in tri) == 2 and all(side * p[0] <= side * at + 1e-3 for p in tri)
+                ledge = max(p[2] for p in tri) - min(p[2] for p in tri) < 1e-4
+                self.assertFalse(not node and not flat and near and edge and ledge, f"a slab's side under the word at x={at}")
+
+    def test_the_tankers_and_brush_trucks_bodies_are_boxes(self):
+        for aid, front, floor in (("GV_Fire_Tanker_01", -1.23, 0.62), ("GV_Fire_Brush_01", -0.43, 0.62)):
+            body = model(aid)[""]
+            floors = [[(p[0], p[1]) for p in tri] for tri in body if all(floor - 0.01 < p[2] < floor + 0.05 for p in tri)]
+            ends = [[(p[0], p[2]) for p in tri] for tri in body if all(abs(p[1] - front) < 0.035 for p in tri)]
+            for x in (-0.8, 0.0, 0.8):
+                self.assertTrue(_inside((x, front + 0.3), floors), f"{aid}: no floor at x={x}")
+                self.assertTrue(_inside((x, floor + 0.3), ends), f"{aid}: no front bulkhead at x={x}")
+
+    def test_the_outriggers_tuck_up_and_reach_the_ground(self):
+        parts, doc = model("GV_Fire_Ladder_01"), sidecar("GV_Fire_Ladder_01")["parts"]
+        stowed = [p[2] for n, tris in parts.items() if n.startswith(("Outrigger_", "Jack_")) for tri in tris for p in tri]
+        self.assertGreaterEqual(min(stowed), 0.299)
+        jacks = [n for n in parts if n.startswith("Jack_")]
+        self.assertEqual(len(jacks), 4)
+        for n in jacks:
+            beam = [p[2] for tri in parts[n.replace("Jack_", "Outrigger_")] for p in tri]
+            self.assertGreaterEqual(max(p[2] for tri in parts[n] for p in tri) + doc[n]["limit"], min(beam) - 0.001, f"{n} comes apart")
+            self.assertAlmostEqual(min(p[2] for tri in parts[n] for p in tri) + doc[n]["limit"], 0.0, delta=0.01)
+
+    def test_the_ladders_step_is_at_the_body(self):
+        body = model("GV_Fire_Ladder_01")[""]
+        end = max(p[1] for tri in body for p in tri if p[2] > 1.5 and abs(p[0]) < 1.0)
+        wall = min(p[2] for tri in body for p in tri if abs(p[1] - end) < 0.06 and abs(p[0]) > 1.2)
+        step = max(p[2] for tri in body for p in tri if p[1] > end + 0.2 and p[2] < 1.0)
+        self.assertLessEqual(wall - step, 0.01)
+
+    def test_the_ladder_clears_the_cab_and_body_as_it_rises_and_turns(self):
+        parts, doc = model("GV_Fire_Ladder_01"), sidecar("GV_Fire_Ladder_01")["parts"]
+        body = [p for tri in parts[""] for p in tri]
+        cab = max(p[2] for p in body if p[1] < -2.0 and abs(p[0]) < 1.3)
+        deck = max(p[2] for p in body if -0.6 < p[1] < 3.0 and abs(p[0]) > 0.7)
+        def centre(n, k):
+            vals = [p[k] for tri in parts[n] for p in tri]
+            return (min(vals) + max(vals)) / 2
+        axle = (0.0, centre("Turntable", 1), 0.0)
+        ring = [p for tri in parts["LadderBed"] for p in tri]
+        hinge = (0.0, axle[1] + 0.35, 3.2)
+        moving = []
+        for name, reach in (("LadderBed", 0.0), ("Fly_1", 1.0), ("Fly_2", 2.0)):
+            for tri in parts[name]:
+                for u, v in ((0, 0), (1, 0), (0, 1), (0.5, 0.5), (0.5, 0), (0, 0.5), (0.25, 0.25)):
+                    moving.append((reach, [tri[0][i] + u * (tri[1][i] - tri[0][i]) + v * (tri[2][i] - tri[0][i]) for i in range(3)]))
+        self.assertTrue(ring)
+        for raised in (0.0, 0.25, 0.5, 1.0):
+            for out in (0.0, 1.0):
+                lifted = []
+                for reach, p in moving:
+                    q = [p[0], p[1] + out * reach * doc["Fly_1"]["limit"], p[2]]
+                    lifted.append(turned(q, hinge, "x", raised * doc["LadderBed"]["limit"]))
+                for turn in range(0, 360, 15):
+                    for p in lifted:
+                        x, y, z = turned(p, axle, "z", turn)
+                        over_cab = abs(x) < 1.26 and -4.6 < y < -2.0
+                        over_deck = abs(x) < 1.26 and -2.0 <= y < 5.65 and math.hypot(x, y - axle[1]) > 1.0
+                        self.assertFalse(over_cab and z < cab or over_deck and z < deck,
+                                         f"raised {raised}, out {out}, turned {turn}: at {x:.2f} {y:.2f} {z:.2f}")
+
+    def test_round_fenders_over_the_old_engines_rear_wheels(self):
+        parts = model("GV_Fire_Classic_01")
+        for side in (1, -1):
+            proud = [p for tri in parts[""] for p in tri if side * p[0] > 1.2 and 1.2 < p[1] < 2.8 and p[2] < 1.25]
+            self.assertGreater(len(proud), 30)
+            self.assertGreater(max(p[2] for p in proud), 1.1)
+
+    def test_the_chiefs_middle_post_is_red(self):
+        faces = coloured("GV_Fire_Chief_01")
+        area = {}
+        for _, (u, v, w), swatch in faces:
+            e, g = [v[i] - u[i] for i in range(3)], [w[i] - u[i] for i in range(3)]
+            area[swatch] = area.get(swatch, 0.0) + math.hypot(e[1] * g[2] - e[2] * g[1], e[2] * g[0] - e[0] * g[2], e[0] * g[1] - e[1] * g[0])
+        red = max(area, key=area.get)
+        doors = [p for n, t, _ in faces if n.startswith("Door_F") for p in t]
+        back = max(p[1] for p in doors)
+        for side in (1, -1):
+            for z in (1.3, 1.55):
+                for d in (0.012, 0.028, 0.044, 0.06):
+                    self.assertEqual(first_hit(faces, side, back + d, z), red, f"side {side} at {back + d:.2f} {z}")
+
+    def test_no_emergency_light_is_blue(self):
+        for aid in EVERY:
+            lights = [e for e in sidecar(aid)["emitters"].values() if e["kind"] == "light"]
+            self.assertTrue(lights, aid)
+            self.assertLessEqual({e["colour"] for e in lights}, {"red", "cool", "amber", "warm"}, aid)
+
     def test_the_other_six(self):
         entries = manifest()
         for aid, most in SECOND.items():

@@ -72,12 +72,14 @@ def panel(p, colour, face, at, a0, a1, z0, z1, deep=WALL, text=None, ink=None, h
     for i in range(4):
         (a, za), (b, zb) = rect[i], rect[(i + 1) % 4]
         p.poly(colour, [pt(a, za), pt(b, zb), pt(b, zb, deep), pt(a, za, deep)], away_from=centre)
+    lettered(p, colour, pt, normal, rect, (a0 + a1) / 2 if middle is None else middle, way * (-1 if mirrored else 1), text, h, foot, ink)
+
+
+def lettered(p, colour, pt, normal, rect, middle, turn, text, h, foot, ink):
+    """The flat face `rect`, its word cut into it and coloured. pt(along, up) places a point; turn: the way the word reads."""
     outlines, counters = [], []
     if text:
-        width = word_width(text, h)
-        middle = (a0 + a1) / 2 if middle is None else middle
-        u = -width / 2
-        turn = way * (-1 if mirrored else 1)
+        u = -word_width(text, h) / 2
         for letter in text:
             w, outline, holes = GLYPHS[letter]
 
@@ -132,6 +134,8 @@ def skirt(p, s, hw, y0, y1, zb, top, base, arches=()):
     for k, (ya, yb) in enumerate(zip(ends, ends[1:])):
         if k < len(arches):
             y, r = arches[k]
+            if r + r + ARCH_GAP > top - 0.005:
+                raise ValueError(f"the arch at y={y} is higher than its panel ({top}): the panel would shatter")
             low = fv.arch_points(y, r, r + ARCH_GAP, zb, ya, yb)
         else:
             low = [(ya, zb), (yb, zb)]
@@ -381,7 +385,10 @@ def cab(p, body, hw, y_cowl, y_back, floor, z_belt, z_roof, stripes=(), y_door_b
     x, y_seat = hw - 0.52, min(door1 - 0.36, y_cowl + 0.78)
     with fv.tag(p, fv.CABIN_TAG):
         fv.dashboard(p, hw - 0.087, y_cowl + 0.0, y_cowl + 0.16, hip, -x, screen)
-        fv.steering_wheel(p, (x, y_cowl + 0.29, hip + 0.34), 0.19, (x, y_cowl + 0.17, hip + 0.24))
+        (ya, za), (yb, zb_) = screen
+        glass = ya + (yb - ya) * (hip + 0.53 - za) / (zb_ - za)                      # the screen at the rim's top
+        push = max(0.0, glass + 0.04 - (y_cowl + 0.19))                             # a low cab's wheel sits further back
+        fv.steering_wheel(p, (x, y_cowl + 0.29 + push, hip + 0.34), 0.19, (x, y_cowl + 0.17, hip + 0.24))
         fv.pedals(p, x, y_cowl + 0.01, floor)
         for s in (-1, 1):
             fv.bucket_seat(p, (s * x, y_seat, hip), floor, 0.58, min(0.95, z_roof - hip - 0.05), width=0.52)

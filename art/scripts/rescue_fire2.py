@@ -27,8 +27,10 @@ def outriggers(p, hw, ys):
             role, dy = f"Outrigger_{end}{side}", 0.065 * s
             with p.part(role, pivot=(s * 0.5, y + dy, 0.55), kind="slide", axis="x", limit=0.9 * s):
                 fv.span(p, fv.TRIM, s * 0.12, s * (hw - 0.05), y + dy - 0.055, y + dy + 0.055, 0.49, 0.61)
-                p.cyl(fv.DARK, (s * (hw - 0.12), y + dy, 0.45), 0.07, 0.4, n=8, axis="z")
-                p.cyl(fv.TRIM, (s * (hw - 0.12), y + dy, 0.23), 0.16, 0.05, n=10, axis="z")
+                p.cyl(fv.DARK, (s * (hw - 0.12), y + dy, 0.5), 0.07, 0.32, n=8, axis="z")
+            with p.part(f"Jack_{end}{side}", pivot=(s * (hw - 0.12), y + dy, 0.5), kind="slide", axis="z", limit=-0.3, on=role):
+                p.cyl(fv.TRIM, (s * (hw - 0.12), y + dy, 0.5), 0.045, 0.3, n=8, axis="z")
+                p.cyl(fv.TRIM, (s * (hw - 0.12), y + dy, 0.325), 0.16, 0.05, n=10, axis="z")
 
 
 def ladder_section(p, y0, y1, half, z, depth):
@@ -69,7 +71,7 @@ def turntable_and_ladder(p, y):
         ladder_section(p, -4.4, y + 0.2, 0.38, 3.24, 0.26)
         fv.span(p, fv.DARK, -0.4, 0.4, -4.55, -4.38, 3.22, 3.3)                     # the tip's bar
     for s in (-1, 1):                                                               # the rest the ladder lies on, behind the cab
-        fv.span(p, fv.DARK, s * 0.56, s * 0.66, -1.55, -1.4, 2.25, 3.16)
+        fv.span(p, fv.DARK, s * 0.56, s * 0.66, -1.55, -1.4, 2.25, 3.139)
     fv.span(p, fv.DARK, -0.66, 0.66, -1.55, -1.4, 3.05, 3.139)
 
 
@@ -104,7 +106,7 @@ def ladder(name="GV_Fire_Ladder_01"):
     outriggers(p, hw, (1.95, 5.2))
     turntable_and_ladder(p, 4.3)
     rp.tank(p, 1, hw - 0.3, -1.9, -0.9, 0.44, 0.19, frame_x=0.44)
-    rp.rear_step(p, hw, y1, y1 - 0.15, 0.38, 0.52, deep=0.3)
+    rp.rear_step(p, hw, y1, y1 - 0.15, 0.50, 0.661, deep=0.3)
     fv.driveline(p, -2.9, 2.4, axles[0], 0.46, r)
     fv.exhaust_run(p, (-0.3, -3.3, 0.7), 0.42, 1.4, -0.8)
     fv.span(p, fv.DARK, -hw + 0.12, hw - 0.12, -4.14, -3.9, pm.TOP + 0.155, pm.TOP + 0.21)
@@ -140,14 +142,41 @@ def bonneted(p, hw, r, y_nose, y_cowl, y_back, rear_axles, floor=0.95, sides=12,
     return front
 
 
+def floors(p, hw, spans, z=0.62):
+    """The floor of a body, in the lengths between the wheel arches."""
+    for a, b in spans:
+        fv.span(p, fv.DARK, -hw + rp.WALL, hw - rp.WALL, a, b, z, z + 0.035)
+
+
 def rear_lamps(p, hw, y, z):
     for s in (-1, 1):
         rp.lamp_box(p, "main", (s * (hw - 0.17), y + 0.02, z), (0.2, 0.045, 0.14), rear=True)
     rp.lamp_box(p, "rear_centre", (0.0, y + 0.02, z), (0.3, 0.045, 0.12), rear=True)
 
 
-def oval(y, a, b, zc, n=20):
-    return [V((a * math.cos(math.tau * k / n), y, zc + b * math.sin(math.tau * k / n))) for k in range(n)]
+def oval(y, k, zc=1.78):
+    """The tank's cross section at y, scaled by k: an oval with a flat upright facet on each side. The first and tenth edges are the facets."""
+    side = [(1.17, -0.215), (1.17, 0.215)] + [(1.2 * math.cos(math.radians(t)), 0.62 * math.sin(math.radians(t)))
+                                               for t in (36, 54, 72, 90, 108, 126, 144)]
+    loop = side + [(-x, -z) for x, z in side]
+    return [V((x * k, y, zc + z * k)) for x, z in loop]
+
+
+def tank_shell(p, y0, y1):
+    """The oval tank with drawn-in ends; FIRE is part of the two side facets."""
+    rings = [oval(y0, 0.9), oval(y0 + 0.13, 1.0), oval(y1 - 0.13, 1.0), oval(y1, 0.9)]
+    n = len(rings[0])
+    for seg, (near, far) in enumerate(zip(rings, rings[1:])):
+        axis = (0.0, (near[0].y + far[0].y) / 2, 1.78)
+        for i in range(n):
+            if not (seg == 1 and i in (0, n // 2)):
+                p.poly(RED, [near[i], near[(i + 1) % n], far[(i + 1) % n], far[i]], away_from=axis)
+    for ring, way in ((rings[0], -1), (rings[-1], 1)):
+        p.poly(RED, ring, facing=(0, way, 0))
+    a, b = y0 + 0.13, y1 - 0.13
+    for s in (1, -1):
+        rect = [(a, 1.565), (b, 1.565), (b, 1.995), (a, 1.995)]
+        rp.lettered(p, RED, lambda y, z, s=s: (s * 1.17, y, z), (s, 0, 0), rect, 0.9, s, FIRE, 0.24, 1.66, INK)
 
 
 def tanker(name="GV_Fire_Tanker_01"):
@@ -156,20 +185,21 @@ def tanker(name="GV_Fire_Tanker_01"):
     hw, r, axles, y1 = 1.22, 0.52, (2.4, 3.75), 4.75
     front = bonneted(p, hw, r, -4.3, -2.85, -1.45, axles)
     rp.frame_rails(p, -4.2, y1 - 0.1, 0.5, 0.72)
-    p.loft_rings(RED, [oval(y, 1.2 * k, 0.62 * k, 1.78) for y, k in
-                       ((-1.25, 0.9), (-1.12, 1.0), (4.42, 1.0), (4.55, 0.9))])
+    tank_shell(p, -1.25, 4.55)
+    fv.span(p, RED, -hw + rp.WALL - 0.001, hw - rp.WALL + 0.001, -1.249, -1.21, 0.621, 1.397)     # the front bulkhead
+    reach = r + rp.ARCH_GAP + 0.04
+    floors(p, hw, ((-1.211, axles[0] - reach), (axles[1] + reach, y1 - 0.19)))
     for y in (-0.9, 0.6, 2.0, 3.3, 4.2):                                           # saddles from the frame into the tank
         fv.span(p, fv.DARK, -0.7, 0.7, y - 0.08, y + 0.08, 0.7, 1.3)
     p.cyl(fv.TRIM, (0, 0.2, 2.42), 0.3, 0.1, n=12, axis="z")                       # the fill hatch
-    for s, face in ((1, "+x"), (-1, "-x")):
+    for s in (1, -1):
         rp.skirt(p, s, hw, -1.25, 1.55, 0.62, 1.19, RED)
         rp.skirt(p, s, hw, 1.55, y1 - 0.15, 0.62, 1.19, RED, [(y, r) for y in axles])
         rp.wall(p, s, hw, -1.25, y1 - 0.15, 1.19, 1.4, RED, (), stripes)
         for y in axles:
             rp.arch_trim(p, s, hw, hw - 0.7, y, r, 0.62)
         fv.span(p, fv.TRIM, s * 0.65, s * (hw + 0.004), -1.26, y1 - 0.15, 1.398, 1.44)      # walkway over the fenders
-        rp.panel(p, RED, face, s * 1.212, -0.1, 1.9, 1.62, 1.94, deep=0.08, text=FIRE, ink=INK, h=0.24, foot=1.66)
-    for x, z in ((hw - 0.06, 1.53), ):                                              # hard suction hose on the walkway, under the word
+    for x, z in ((hw - 0.02, 1.53), ):                                              # hard suction hose on the walkway, under the word
         fv._barrel(p, fv.TYRE, (x, 1.5, z), 0.09, 4.6, "y", n=10)
         for y in (-0.75, 3.75):
             fv._barrel(p, "gold", (x, y, z), 0.105, 0.14, "y", n=10)
@@ -204,6 +234,8 @@ def brush(name="GV_Fire_Brush_01"):
             rp.compartment(p, f"Locker_{side}{k}", s, 1.17, a, b, c, d, RED, f"Cargo_{number}", stripes, depth=0.4)
         rp.arch_trim(p, s, 1.17, 0.6, rear, r, 0.62)
     fv.span(p, fv.TRIM, -1.18, 1.18, -0.46, y1, 1.378, 1.42)                        # the flat bed
+    reach = r + rp.ARCH_GAP + 0.04
+    floors(p, 1.17, ((-0.411, rear - reach), (rear + reach, y1 - 0.039)))
     for y in (-0.2, rear - 0.6, y1 - 0.3):
         fv.span(p, fv.DARK, -0.5, 0.5, y - 0.06, y + 0.06, 0.6, 1.38)
     for y in (-0.45, y1 - 0.04):

@@ -234,6 +234,17 @@
    "limit": 0.9,
    "rest": 0.0
   },
+  "Jack_FL": {
+   "kind": "slide",
+   "axis": "z",
+   "pivot": [
+    1.13,
+    2.015,
+    0.5
+   ],
+   "limit": -0.3,
+   "rest": 0.0
+  },
   "Outrigger_FR": {
    "kind": "slide",
    "axis": "x",
@@ -243,6 +254,17 @@
     0.55
    ],
    "limit": -0.9,
+   "rest": 0.0
+  },
+  "Jack_FR": {
+   "kind": "slide",
+   "axis": "z",
+   "pivot": [
+    -1.13,
+    1.885,
+    0.5
+   ],
+   "limit": -0.3,
    "rest": 0.0
   },
   "Outrigger_RL": {
@@ -256,6 +278,17 @@
    "limit": 0.9,
    "rest": 0.0
   },
+  "Jack_RL": {
+   "kind": "slide",
+   "axis": "z",
+   "pivot": [
+    1.13,
+    5.265,
+    0.5
+   ],
+   "limit": -0.3,
+   "rest": 0.0
+  },
   "Outrigger_RR": {
    "kind": "slide",
    "axis": "x",
@@ -265,6 +298,17 @@
     0.55
    ],
    "limit": -0.9,
+   "rest": 0.0
+  },
+  "Jack_RR": {
+   "kind": "slide",
+   "axis": "z",
+   "pivot": [
+    -1.13,
+    5.135,
+    0.5
+   ],
+   "limit": -0.3,
    "rest": 0.0
   },
   "Turntable": {
