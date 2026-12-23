@@ -206,7 +206,7 @@ def truck_ambulance(p, paint, cab_hw, box_hw, y_nose, y_cowl, y_cab, box, rear_y
         fv.span(p, fv.DARK, -0.6, 0.6, y - 0.05, y + 0.05, 0.50, 0.735)
     rp.tank(p, 1, box_hw - 0.3, box[0] + 0.15, rear_y - r - 0.2, 0.36, 0.17)
     fv.span(p, fv.DARK, -(box_hw - 0.08), -0.42, box[0] + 1.05, rear_y - r - 0.2, 0.25, 0.50)    # the battery box
-    rp.rear_step(p, box_hw, box[1], box[1] - 0.1, 0.38, 0.522)          # up to the body: no light through
+    rp.rear_step(p, box_hw, box[1], box[1] - 0.1, 0.38, 0.522)          # below the sill
     face_lamps(p, cab_hw, y_nose, 0.98, 1.31)
     fv.driveline(p, y_cowl + 0.2, rear_y - 0.3, rear_y, 0.34, r)
 

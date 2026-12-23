@@ -65,12 +65,12 @@ the wheel arch.
 | Type I, III | 4 wheels (rear dual), 2 cab doors, hood over the diesel, 4 lockers, kerb side door, 2 rear doors, 2 cabinet doors, stretcher slot, 4 seats | frame rails; box on mounts; bumpers on irons |
 | Type II | as above without lockers | one body on frame rails |
 | Pumper | 4 wheels, 4 cab doors, engine hatch, 8 lockers, 5 seats; pump panel, hose bed, ground ladders, suction hoses | frame rails |
-| Ladder | pumper's cab; tandem rear; Turntable (turns), LadderBed (lifts, rides on it), Fly_1 and Fly_2 (slide), 4 Outriggers (slide), 8 lockers | torque box to the frame |
+| Ladder | pumper's cab; tandem rear; Turntable (turns), LadderBed (lifts, rides on it), Fly_1 and Fly_2 (slide), 4 Outriggers (slide) with 4 drop Jacks, 8 lockers | torque box to the frame |
 | Tanker | bonneted 2-door cab, hood, tandem rear; oval tank with FIRE, walkways, suction hose, dump valve | tank on saddles |
 | Brush | bonneted cab, flat bed, white tank, pump, HoseReel (turns), 4 lockers, brush guard | bed on frame posts |
 | Chief | the deputy's SUV in red with white roof, FIRE cut into the front doors | agency cars' platform |
 | 1970s | V8 hood, 2-door cab, raised rear roof with windows, 2 rear doors, stretcher, fins, chrome, beacons | frame rails |
-| 1950s | rounded hood (opens) and fenders, open cab with 2 doors, Bell (swings), running boards, pump panel, hose bed | frame rails |
+| 1950s | rounded hood (opens) and fenders, open cab with 2 doors, Bell (swings), running boards, round rear fenders, pump panel, hose bed | frame rails |
 
 ## Sources
 
