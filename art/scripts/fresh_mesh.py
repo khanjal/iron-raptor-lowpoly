@@ -182,25 +182,31 @@ class Skin:
     def _cut(self, faces, colours, numbers):
         """Make the inlays in faces (with their colours and the number of the face each came from)."""
         made = {}
-        for span, outline, colour, where, axes, groove in self.inlays:
-            painted = []
-            for at in range(len(faces)):
-                if numbers[at] not in span or (where and not where(sum((self.verts[i] for i in faces[at]), Vector()) / len(faces[at]))):
-                    continue
-                new = self._cut_face(faces[at], (outline, axes, made), colour, colours[at])
-                if not new:
-                    continue
-                (faces[at], colours[at]), rest = new[0], new[1:]
-                painted += [at] if new[0][1] == colour else []
-                for ring, paint in rest:
-                    painted += [len(faces)] if paint == colour else []
-                    faces.append(ring)
-                    colours.append(paint)
-                    numbers.append(numbers[at])
-            if groove:
+        for inlay in self.inlays:
+            painted = self._paint(faces, colours, numbers, inlay, made)
+            if inlay[-1]:                                    # a groove: the painted part is cut in
                 for at in painted:
-                    self._sink(faces, colours, numbers, at, groove)
+                    self._sink(faces, colours, numbers, at, inlay[-1])
         self._mend(faces, colours, numbers, made)
+
+    def _paint(self, faces, colours, numbers, inlay, made):
+        """Cut one inlay out of the faces and paint it; returns the places of the painted faces."""
+        span, outline, colour, where, axes, _groove = inlay
+        painted = []
+        for at in range(len(faces)):
+            if numbers[at] not in span or (where and not where(sum((self.verts[i] for i in faces[at]), Vector()) / len(faces[at]))):
+                continue
+            new = self._cut_face(faces[at], (outline, axes, made), colour, colours[at])
+            if not new:
+                continue
+            (faces[at], colours[at]), rest = new[0], new[1:]
+            painted += [at] if new[0][1] == colour else []
+            for ring, paint in rest:
+                painted += [len(faces)] if paint == colour else []
+                faces.append(ring)
+                colours.append(paint)
+                numbers.append(numbers[at])
+        return painted
 
     def _sink(self, faces, colours, numbers, at, depth):
         """The face as a shallow pit: its middle pushed in by depth, its corners where they were, so that the skin stays closed."""
@@ -231,16 +237,20 @@ class Skin:
         used = {i for ring in faces for i in ring}
         for new in [point for point in made.values() if point in used]:
             for at in range(len(faces)):
-                ring = faces[at]
-                for a, b in zip(ring, ring[1:] + ring[:1]):
-                    if home.get(a, {a}) <= home[new] and home.get(b, {b}) <= home[new] and self._lies_on(new, a, b):
-                        pieces = _split_edge(ring, {a, b}, new)
-                        if pieces:
-                            faces[at] = pieces[0]
-                            faces += pieces[1:]
-                            colours += [colours[at]] * (len(pieces) - 1)
-                            numbers += [numbers[at]] * (len(pieces) - 1)
-                            break
+                pieces = self._shared(faces[at], new, home)
+                if pieces:
+                    faces[at] = pieces[0]
+                    faces += pieces[1:]
+                    colours += [colours[at]] * (len(pieces) - 1)
+                    numbers += [numbers[at]] * (len(pieces) - 1)
+
+    def _shared(self, ring, new, home):
+        """The face split at the point `new`, if the point lies on one of its edges between points of its home; else None."""
+        ends = home[new]
+        for a, b in zip(ring, ring[1:] + ring[:1]):
+            if home.get(a, {a}) <= ends and home.get(b, {b}) <= ends and self._lies_on(new, a, b):
+                return _split_edge(ring, {a, b}, new)
+        return None
 
     def _lies_on(self, point, a, b):
         """Whether vertex `point` is on the edge from a to b, between its ends."""

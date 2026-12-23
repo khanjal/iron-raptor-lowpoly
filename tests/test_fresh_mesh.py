@@ -98,7 +98,7 @@ class CutsAndMending(unittest.TestCase):
         return ((bx - ax) * (cz - az) - (cx - ax) * (bz - az)) / 2
 
     def test_the_face_beside_the_cut_shares_its_points(self):
-        self.assertEqual([], left_on_one_side(self.s, self.faces))
+        self.assertEqual(left_on_one_side(self.s, self.faces), [])
 
     def test_no_sliver_and_nothing_lost(self):
         areas = [self.area(t) for t in self.triangles()]
@@ -120,7 +120,7 @@ class TwoCutsOfOneEdge(unittest.TestCase):
             s.inlays.append((range(number, number + 1), [(left, -2.0), (right, -2.0), (right, 2.0), (left, 2.0)], "red", None, (0, 2), 0))
         colours = ["white", "white"]
         s._cut(faces, colours, [0, 1])
-        self.assertEqual([], left_on_one_side(s, faces))
+        self.assertEqual(left_on_one_side(s, faces), [])
 
 
 class MarksOnAGrownHead(unittest.TestCase):

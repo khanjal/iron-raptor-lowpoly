@@ -66,7 +66,7 @@ class Shapes(unittest.TestCase):
 
     def test_they_share_the_first_ones_rig_and_clips(self):
         first = rig_of(ROOT / "site" / self.entries[IDS[0]]["glb"])
-        self.assertTrue({"Eye_L", "Eye_R", "HandSlot_L", "HandSlot_R"} <= set(json.dumps(glbrig.read(ROOT / "site" / self.entries[IDS[0]]["glb"])[0]["nodes"]).split('"')))
+        self.assertLessEqual({"Eye_L", "Eye_R", "HandSlot_L", "HandSlot_R"}, set(json.dumps(glbrig.read(ROOT / "site" / self.entries[IDS[0]]["glb"])[0]["nodes"]).split('"')))
         for aid, a in self.entries.items():
             with self.subTest(aid):
                 self.assertEqual(first, rig_of(ROOT / "site" / a["glb"]))

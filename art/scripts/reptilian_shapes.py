@@ -136,7 +136,8 @@ def frill(fold=0.0):
             a, b, c, d = k, k + 1, n + k + 1, n + k
             rib = columns[k][3] and columns[k + 1][3]
             sector += 1 if rib else 0
-            front, back = (coat.rib, coat.rib) if rib else (coat.extra if sector % 2 else coat.extra2, coat.under)
+            web = coat.extra if sector % 2 else coat.extra2
+            front, back = (coat.rib, coat.rib) if rib else (web, coat.under)
             faces += [(a, b, c, d), (d + 2 * n, c + 2 * n, b + 2 * n, a + 2 * n), (d, c, c + 2 * n, d + 2 * n), (b, a, a + 2 * n, b + 2 * n)]
             colours += [front, back, coat.rib, coat.rib]
         for a, d in ((0, n), (n - 1, 2 * n - 1)):

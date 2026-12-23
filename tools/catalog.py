@@ -14,6 +14,7 @@ INSECT_BROWN_TAGS = "wild garden insect bug brown tiny"
 CUBICLE_PANEL_TYPE = "furniture/cubicle/panel"
 FRIDGE_TYPE = "appliances/kitchen/fridge"
 REPTILIAN_TYPE = "people/alien/reptilian"
+HORNS_AND_CLAWS = "Horns and claws"              # a color box of the Reptilians
 CAT_PALE = "Patches and socks"        # the tabby's pale part (art/data/part_names.json names it the same)
 SOFA_TYPE = "furniture/seating/sofa"
 DEER_SUMMER = "Summer red-brown"
@@ -835,7 +836,7 @@ PAINTS.update(_people_paints())
 # the Reptilian's hide after real reptiles (docs/assets/briefs/reptilian.md): back and sides take one box, each preset shading the sides apart (`also`);
 # the teeth, the mouth line and the eye rims keep their colours
 PAINTS["GP_Reptilian_01"] = _coat_paints("Forest", {"Back and sides": ("roof_green", "mould"), "Bands": "dark_brown", "Belly": "wallpaper",
-                                                   "Belly lines": "tan_uniform", "Horns and claws": ("dead_wood", "horn_cream"), "Eyes": "paint_yellow"}, {
+                                                   "Belly lines": "tan_uniform", HORNS_AND_CLAWS: ("dead_wood", "horn_cream"), "Eyes": "paint_yellow"}, {
     "Desert sand": (("#A87F52", "#6E4A30", "#EBDDB9", "#C9AE7E", "#7E654A", "#C2641C"), {"mould": "#C6A270", "horn_cream": "#EFE6CC"}),
     "River gray-green": (("#47564F", "#27312C", "#C4C6A8", "#989C80", "#53564E", "#C8AE34"), {"mould": "#6C7D70", "horn_cream": "#C9C5AE"}),
     "Black with red bands": (("#1F1D20", "#B23A2C", "#8C6456", "#5E403A", "#2C2729", "#E69A24"), {"mould": "#36302F", "horn_cream": "#B9AC98"}),
@@ -1525,11 +1526,11 @@ PAINTS.update({
                                 {"Crest": {"frill": "barn_red"}, "Claws": {"claw": "hair_black"}}, "cloth_red"),
     "GP_Reptilian_04": _reptile(("bark", "brown_coat"), "hair_black", _belly(("dough", "crust")),
                                 {"Frill": {"frill": "food_orange", "frill2": "cloth_red", "rib": "wood_dark", "under": "fabric_mustard"},
-                                 "Horns and claws": {"horn": "dead_wood", "tip": "horn_cream"}}, "paint_yellow"),
+                                 HORNS_AND_CLAWS: {"horn": "dead_wood", "tip": "horn_cream"}}, "paint_yellow"),
     "GP_Reptilian_05": _reptile(("wood_grey", "fur_grey"), "grey_suit", _belly(("hair_grey",), "concrete"),
-                                {"Horns and claws": {"horn": "horn_cream", "tip": "wood_dark", "claw": "dead_wood"}}, "gold"),
+                                {HORNS_AND_CLAWS: {"horn": "horn_cream", "tip": "wood_dark", "claw": "dead_wood"}}, "gold"),
     "GP_Reptilian_06": _reptile(("plant_green", "corn_leaf"), "hair_black", _belly(("lamp_shade",), "corn_green"),
-                                {"Horns and claws": {"horn": "horn_cream", "tip": "rubber"}}, "food_orange"),
+                                {HORNS_AND_CLAWS: {"horn": "horn_cream", "tip": "rubber"}}, "food_orange"),
     "GP_Reptilian_07": _reptile(("navy", "fabric_blue"), "book_blue", _belly(("siding_grey",), "fabric_grey"), {"Claws": {"claw": "rubber"}}, "gold"),
 })
 
