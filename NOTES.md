@@ -778,3 +778,10 @@ GB_Bathhouse_01 and GB_Pavilion_01 (same brief), `art/scripts/camp_bathhouse.py`
 - `RS_HostStand_01`'s top slopes down to the host now, with the lamp on the guest's edge.
 - A cow bell stands on its clapper: the ball hangs 17 mm below the rim on purpose, as on a real one that hangs from a strap.
 - The site goes to 1,789 models.
+
+## The Nordic redrawn (2026-12-22)
+
+`GP_Nordic_01` is drawn anew by `art/scripts/nordic_body.py` (brief `docs/assets/briefs/nordic.md`); id, file name, height and clip names are kept. It has trousers now, so it left the lists of long garments in the people tests and takes the ordinary crouch and run. Its old recipe is out of `kit_cast.py`; the robe piece stays in the wardrobe.
+
+- Cut points in `fresh_mesh.py` are now keyed by all three coordinates: keyed by height, a second line across one level edge reused the first line's point (`tests/test_fresh_mesh.py`). Other people's committed GLBs were not rebuilt.
+

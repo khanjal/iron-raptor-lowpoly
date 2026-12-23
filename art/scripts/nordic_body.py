@@ -2,7 +2,8 @@
 pale hair and a close seamless suit that is the body's own surface, so nothing can clip through it. Same skeleton, eye bones, hand slots and clips as
 the people.
 
-Run headless:  python art/scripts/nordic_body.py [OUT_FOLDER]      (writes GP_Nordic_01.glb to out/fresh or OUT_FOLDER; site/models is not touched)
+tools/build_site_assets.py and gp_people.py build it through assemble(). Run headless on its own with `python art/scripts/nordic_body.py`, which writes
+GP_Nordic_01.glb to out/fresh.
 """
 
 import math
@@ -176,10 +177,11 @@ def eye(f, hit, sgn, chin):
         return [(sgn * u, v) for u, v in outline]
 
     lay(mirrored_u(((-w, 0), (-w * .62, h), (w * .55, h * 1.02), (w, .001), (w * .55, -h * .86), (-w * .62, -h * .86))), .002, "label_white")
-    disc(.0103, .0042, "truck_blue")
-    disc(.0082, .0048, "tile_blue", (0.0, -.0006))
-    disc(.0054, .0053, "glass", (0.0, -.0016))
-    disc(.0032, .0058, "navy")
+    # a dark rim round a bright blue, so that the eye's colour carries across a room; none of these is a swatch a paint changes
+    disc(.0103, .0042, "navy")
+    disc(.0087, .0048, "wing_blue", (0.0, -.0004))
+    disc(.0050, .0053, "water_blue", (0.0, -.0018))
+    disc(.0030, .0058, "navy")
     disc(.0021, .0062, "paint_white", (.0036, .0030), step=90)
     lid = mirrored_u(((-w * 1.12, .0004), (-w * .62, h - .0022), (w * .55, h - .0020), (w * 1.16, .0014), (w * .60, h + .0058), (-w * .66, h + .0054)))
     lay(lid, .0064, SKIN)
@@ -316,34 +318,40 @@ def draw():
     return f
 
 
-def build_into(coll, pid=PID):
-    """The finished character in the given collection, without clips; returns (mesh, rig, scale)."""
+CAST = {"nordic": (PID, HEIGHT, draw)}          # the keys of catalog.BUILD["people"] that this file builds
+
+
+def assemble(key, coll):
+    """One of the cast in the given collection, without clips; returns (mesh, rig, scale), as fresh_people.assemble does."""
+    pid, height, make = CAST[key]
     rig = humanoid_rig.build(f"{pid}_Rig", coll)
-    f = draw()
+    f = make()
     humanoid_rig.add_eyes(rig, fresh_people.grown_eyes(f.eyes, 1.0))
     humanoid_rig.add_hand_slots(rig)
     mesh = f.s.make(pid, coll, f.hidden)
     quadruped_rig.bind(mesh, rig)
     top, low = max(v.co.z for v in mesh.data.vertices), min(v.co.z for v in mesh.data.vertices)
-    scale = HEIGHT / (top - low)
+    scale = height / (top - low)
     rig.scale = (scale, scale, scale)
     return mesh, rig, scale
 
 
-def export(out, clips=CLIPS):
-    """Build it in an empty file and write GP_Nordic_01.glb into out; returns its triangle count."""
+def export(key, out, clips=CLIPS):
+    """Build it in an empty file and write its GLB into out; returns its triangle count."""
+    pid, height = CAST[key][:2]
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    common.configure(reset=True, out=str(fresh_people.ROOT / "out"), glb=str(out), formats="glb", only={PID})
-    coll = common.fresh_collection(PID)
-    mesh, rig, scale = build_into(coll)
+    common.configure(reset=True, out=str(fresh_people.ROOT / "out"), glb=str(out), formats="glb", only={pid})
+    coll = common.fresh_collection(pid)
+    mesh, rig, scale = assemble(key, coll)
     for clip in clips:
         fresh_people.key_clip(rig, clip, *gp_clips.CLIPS[clip])
-    common.export_glb(coll, PID)
+    common.export_glb(coll, pid)
     mesh.data.calc_loop_triangles()
     tris = len(mesh.data.loop_triangles)
-    print(f"BUILT {PID} tris={tris} height={HEIGHT} scale={scale:.3f}")
+    print(f"BUILT {pid} tris={tris} height={height} scale={scale:.3f}")
     return tris
 
 
 if __name__ == "__main__":
-    export(Path(sys.argv[1]) if len(sys.argv) > 1 else fresh_people.ROOT / "out" / "fresh")
+    for who in CAST:
+        export(who, fresh_people.ROOT / "out" / "fresh")

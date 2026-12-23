@@ -2426,16 +2426,6 @@
   "hair_grey": "Hair",
   "wood_dark": "Shoes"
  },
- "GP_Nordic_01": {
-  "$parts": [
-   "linen",
-   "skin_pale",
-   "hair_blond"
-  ],
-  "$main": "Robe",
-  "skin_pale": "Skin",
-  "hair_blond": "Hair"
- },
  "GP_Reptilian_01": {
   "$parts": [
    "leaf_dark",

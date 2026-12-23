@@ -1,6 +1,6 @@
 # Brief: the Nordic (GP_Nordic_01)
 
-A new look drawn from scratch (`art/scripts/nordic_body.py`). Not yet in the site: the owner picks from a sheet.
+A new look drawn from scratch (`art/scripts/nordic_body.py`), picked by the owner as the replacement for the robed one.
 
 ## The reports
 
@@ -9,7 +9,7 @@ From 1950s contactee writing onwards (George Adamski's 1952 desert meeting and t
 ## What makes it "almost human, but not"
 
 1. **Proportions**: about 7.5 heads tall where the library's people are about 5.5: a small long head on a long neck, broad shoulders over a narrow waist.
-2. **The eyes**: large and clear, outer corners a little raised, a wide blue iris with a bright centre; calm brows set high.
+2. **The eyes**: large and clear, outer corners a little raised, a bright blue iris in a dark rim so that the colour reads at 5 m; calm brows set high.
 3. **Very long pale hair** (platinum, `lamp_shade`), centre parted from a high forehead, straight to the middle of the back.
 4. **A narrow pointed chin under high wide cheekbones**, a straight fine nose, full calm lips.
 5. **A close seamless suit** from the throat to the soles, one surface with the body, with no pockets, buttons or robe: only long side panels, a throat line, a thin belt and cuffs.
@@ -20,13 +20,17 @@ From 1950s contactee writing onwards (George Adamski's 1952 desert meeting and t
 | --- | --- |
 | skin, lips | `skin_pale`, `skin_tan` |
 | hair, brows | `lamp_shade`, `hair_blond` |
-| eyes | `label_white`, `truck_blue`, `tile_blue`, `glass`, `navy`, `paint_white`, `dark_brown` (lid line) |
+| eyes | `label_white`, `navy`, `wing_blue`, `water_blue`, `paint_white`, `dark_brown` (lid line) |
 | suit and boots | `porcelain` |
 | side panels, cuffs | `truck_blue` |
 | collar, throat line, waist band | `siding_blue` |
 | soles | `metal_dark` |
 
 Two head and suit designs were tried: long straight hair with a pale suit (taken), and hair swept back to a wave on the shoulders, ears showing, with a deep blue suit and gold sash (dropped: the swept hair read as a swim cap). The pale suit was then tried silver-grey and white; white with blue sides reads best against the pale hair and skin.
+
+## Paints
+
+The suit (`porcelain`), side panels (`truck_blue`), trim (`siding_blue`), soles (`metal_dark`), hair (`lamp_shade`, with the brows) and skin are boxes of their own; no eye color is one of their swatches, so no paint changes the eyes. Presets: suit white and blue (as drawn), silver and gray, deep blue, sand and gold; hair platinum, golden, white, copper; the library's skin tones, the lips following. They are in `tools/catalog.py` (`_nordic_paints`).
 
 ## Size, pivot, rig
 

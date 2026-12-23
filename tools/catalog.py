@@ -744,6 +744,27 @@ PAINTS.update({
 })
 PAINTS.update(_people_paints())
 
+# The Nordic: its suit's colours and its hair's are boxes of their own, and the brows and lips follow the preset (`also`).
+NORDIC_SUIT = ("Suit", "Side panels", "Trim", "Soles")
+NORDIC_SUITS = {"Silver clothes": ("#AEB6BF", "#6A717A", "#DDE2E8", "#3C4046"), "Deep blue clothes": ("#2F4674", "#1B2847", "#8FAEC4", "#14171F"),
+                "Sand and gold clothes": ("#DCC79C", "#B98F3E", "#EFE6CC", "#6A5138")}
+NORDIC_HAIR = {"Platinum hair": ("#EFEBD8", "#C9BF9C"), "Golden hair": ("#D6A93F", "#A9822F"), "White hair": ("#F6F6F2", "#C4C4BC"),
+               "Copper hair": ("#B4613A", "#8A4628")}                                                      # (hair, brows)
+NORDIC_SKIN = {"Fair skin": ("skin", "#B57563"), "Tan skin": ("skin_tan", "#9C5E4A"), "Brown skin": ("skin_dark", "#6B3B2C"),
+               "Deep skin": ("skin_deep", "#7A4238")}                                                      # (skin, lips)
+
+
+def _nordic_paints(parts):
+    """One Nordic's paints: `parts` {part: swatch or swatches} of the suit (NORDIC_SUIT), then the hair (with the brows) and the skin."""
+    presets = {name: {"set": dict(zip(NORDIC_SUIT, colours))} for name, colours in NORDIC_SUITS.items()}
+    presets.update({name: {"set": {"Hair": hair}, "also": {"hair_blond": brows}} for name, (hair, brows) in NORDIC_HAIR.items()})
+    presets.update({name: {"set": {"Skin": skin}, "also": {"skin_tan": lips}} for name, (skin, lips) in NORDIC_SKIN.items()})
+    return {"base": "As drawn", "parts": parts, "presets": presets, "chip": "changed"}
+
+
+PAINTS["GP_Nordic_01"] = _nordic_paints({"Suit": "porcelain", "Side panels": "truck_blue", "Trim": "siding_blue", "Soles": "metal_dark",
+                                         "Hair": "lamp_shade", "Skin": "skin_pale"})
+
 
 # nature: rocks, cave and ice (the colour table of docs/assets/briefs/nature.md)
 NT_STONE, NT_TOP, NT_WET, NT_LOW, NT_SHEET = "Sides", "Weathered top", "Wet top", "Lower part", "Pale bands"
@@ -1339,7 +1360,7 @@ _a("GP_Deputy_01", "Deputy", "people/law/deputy", "rural law enforcement adult m
 _a("GP_FbiAgent_01", "FBI agent, man", "people/law/fbi-agent", "urban government adult man suit tie navy human", "fbi-agent")
 _a("GP_FbiAgentF_01", "FBI agent, woman", "people/law/fbi-agent", "urban government adult woman suit tie navy human", "fbi-agent")
 _a("GP_Mib_01", "Man in Black", "people/law/mib", "urban government adult man suit tie black sunglasses conspiracy human")
-_a("GP_Nordic_01", "Nordic alien", "people/alien/nordic", "sci-fi alien tall pale blond robe glow humanoid")
+_a("GP_Nordic_01", "Nordic alien", "people/alien/nordic", "sci-fi alien tall pale blond long-hair suit humanoid")
 _a("GP_Shadow_01", "Shadow entity", "people/alien/shadow", "sci-fi alien tall dark glow horror humanoid")
 _a("GP_Reptilian_01", "Reptilian alien", "people/alien/reptilian", "sci-fi alien green scaled tail crest humanoid")
 # appliances and storage that open
