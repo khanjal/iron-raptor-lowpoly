@@ -57,26 +57,35 @@ def spike(body, base, tip, r, bone):
     s.colours[first + 5:] = [TIP] * 4
 
 
+def skull_colour(band, side):
+    """The planes of the head by the line they start at, from the crown (0) to the chin (6) on either side."""
+    h = min(side, 13 - side)
+    behind = band > EYE_AT
+    if h >= 5:
+        return BELLY
+    if h == 4:
+        return FLANK if behind else DARK                  # the mouth, its corner under the back of the eye
+    if h == 3:
+        return FLANK
+    if h == 2:
+        return BAND if behind else FLANK                  # the dark stripe running back from the eye
+    if h == 1 and band in (EYE_AT - 1, EYE_AT):
+        return BAND                                       # the shaded underside of the brow
+    return BACK
+
+
+def shade(height, above, below):
+    """Countershading: the back's colour above, the belly's below, the flank's between (height: -1 under a part, 1 on top of it)."""
+    if height > above:
+        return BACK
+    return BELLY if height < below else FLANK
+
+
 def skull(body):
     s = body.s
     rings = [mirrored([(x, y, z + DROP) for x, z in half]) for y, half in SKULL]
-
-    def colour(band, side):
-        h = side if side < 7 else 13 - side
-        if h == 4:
-            return DARK if band <= EYE_AT else FLANK          # the mouth, its corner under the back of the eye
-        if h >= 5:
-            return BELLY
-        if h == 3:
-            return FLANK
-        if h == 2:
-            return BAND if band >= EYE_AT + 1 else FLANK      # the dark stripe running back from the eye
-        if h == 1:
-            return BAND if band in (EYE_AT - 1, EYE_AT) else BACK          # the shaded underside of the brow
-        return BACK
-
     first = len(s.faces)
-    s.loft(rings, colour, fp.HEAD)
+    s.loft(rings, skull_colour, fp.HEAD)
     end_of_snout(s, first)
     s.split_mirrored(first)
     return first
@@ -172,8 +181,7 @@ def neck(body):
     rings = [ellipse((0, y, z), rx, ry, 10, X, Y) for y, z, rx, ry in rows]
 
     def colour(_band, side):
-        a = 2 * math.pi * (side + 1) / 10
-        return BELLY if math.sin(a) < -.5 else BACK if math.sin(a) > .5 else FLANK
+        return shade(math.sin(2 * math.pi * (side + 1) / 10), .5, -.5)
 
     body.s.loft(rings, colour, lambda p, _i: blend(p.z, NECK_WEIGHTS))
 
@@ -186,20 +194,31 @@ LEGS = [(.82, -.012, .098, .122), (.64, -.034, .067, .080), (.52, -.034, .055, .
 
 
 def trunk(body):
-    s = body.s
     rows = []
     for under, over in zip(TORSO[:-1], TORSO[1:]):
         split = over[0] <= 1.43                                  # up to the chest a broad belly plate and the narrow seam over it
         for number, f in enumerate((0.0, .80) if split else (0.0,)):
             rows.append((*(a + (b - a) * f for a, b in zip(under, over)), SEAM if number else BELLY))
     rows.append((*TORSO[-1], FLANK))
-    first = len(s.faces)
+    first = len(body.s.faces)
     body.bare_body(rows, LEGS, FLANK)
-    down = rows[::-1]
-    for band in range(len(rows) - 1):                            # from the neck down, twelve faces a band
+    trunk_colours(body.s, first, rows)
+    saddles(body.s, first)
+
+
+def trunk_colours(s, first, rows):
+    """The torso's twelve faces a band, from the neck down: the belly plates and seams in front, the dark back behind."""
+    for band, row in enumerate(rows[::-1][1:]):
         for k in range(12):
-            s.colours[first + band * 12 + k] = down[band + 1][4] if k in fp.FRONT_SIDES else BACK if k in (4, 5, 6, 7) else FLANK
-    # dark saddles down the back, chevrons that point to the tail
+            if k in fp.FRONT_SIDES:
+                colour = row[4]
+            else:
+                colour = BACK if k in (4, 5, 6, 7) else FLANK
+            s.colours[first + band * 12 + k] = colour
+
+
+def saddles(s, first):
+    """Dark saddles down the back, chevrons that point to the tail."""
     for z, w in ((1.06, .085), (1.22, .125), (1.38, .160)):
         for sgn in (1, -1):
             s.inlay(first, [(0, z - .028), (sgn * w, z + .034), (sgn * w, z + .076), (0, z + .036)], BAND, where=lambda c: c.y > .060)
@@ -257,7 +276,7 @@ def arm(body, side, sgn):
     for band in range(len(ARM) - 1):
         for k in range(8):
             height = math.sin(2 * math.pi * (k + 1) / 8)
-            colour = BACK if height > .5 else BELLY if height < -.8 else FLANK
+            colour = shade(height, .5, -.8)
             if band in (3, 5) and height > -.1:
                 colour = BAND                                     # two bars over the forearm
             s.colours[first + band * 8 + k] = colour
