@@ -17,20 +17,20 @@ import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-# Seconds each slower module took on a GitHub runner with four side by side (main, 2026-12-22). Used to start the longest first and to share the modules
+# Seconds each slower module took on a GitHub runner with four side by side (2026-12-22). Used to start the longest first and to share the modules
 # out evenly between the --part runs, so it only needs to be roughly right; every run prints each module's seconds. A module not listed counts as DEFAULT_SECONDS.
 SECONDS = {
-    "test_vehicle_seams": 125, "test_roadside": 95, "test_food_glb": 66, "test_alien_signal": 61, "test_planted_feet": 55, "test_alien_watcher": 53,
-    "test_people_cloth_coats": 39, "test_ship_interior": 37, "test_alien_synthetic": 30, "test_sea_life": 28, "test_people_cloth": 28,
-    "test_alien_insectoid": 25, "test_people_neck": 24, "test_check_site": 22, "test_paw_slide": 19, "test_alien_energy": 18,
-    "test_alien_crawler": 17, "test_alien_playable": 17, "test_people_feet": 17, "test_alien_watcher_limbs": 17, "test_school_contact": 16,
-    "test_house_cape": 15, "test_people_feet_rest": 14, "test_people_arms": 14, "test_ship_shut": 14, "test_people_arms_rest": 13,
-    "test_people_moves": 13, "test_alien_insectoid_limbs": 13, "test_house_foursquare": 13, "test_tails_and_hooves": 12, "test_house_colonial": 12,
-    "test_alien_watcher_robe": 11, "test_people_skirts": 11, "test_street_joints": 10, "test_big_hospital_doors": 10, "test_vehicle_flat_parts": 9,
-    "test_big_hospital": 9, "test_big_tower": 9, "test_house_ranch": 9, "test_scifi_devices": 9, "test_ship_marks": 8, "test_big_cut": 8,
-    "test_people_joints": 8, "test_camp_cabin": 8, "test_big_university": 8,
+    "test_planted_feet": 113, "test_roadside": 100, "test_ship_interior": 89, "test_food_glb": 71, "test_vehicle_seams": 63, "test_check_site": 60,
+    "test_alien_signal": 59, "test_alien_watcher": 44, "test_people_cloth_coats": 44, "test_sea_life": 34, "test_alien_insectoid": 33,
+    "test_alien_synthetic": 30, "test_people_feet": 28, "test_people_cloth": 27, "test_school_contact": 27, "test_people_neck": 25,
+    "test_alien_crawler": 19, "test_paw_slide": 19, "test_people_feet_rest": 19, "test_vehicle_flat_parts": 18, "test_alien_energy": 17,
+    "test_tails_and_hooves": 17, "test_people_moves": 16, "test_ship_shut": 16, "test_big_hospital": 15, "test_house_colonial": 15,
+    "test_street_joints": 15, "test_big_hospital_doors": 14, "test_house_cape": 14, "test_people_arms": 14, "test_people_arms_rest": 14,
+    "test_house_foursquare": 13, "test_people_skirts": 10, "test_alien_playable": 9, "test_alien_watcher_limbs": 9, "test_big_tower": 9,
+    "test_camp_lookout": 9, "test_house_bungalow": 9, "test_scifi_devices": 9, "test_alien_insectoid_limbs": 8, "test_alien_watcher_robe": 8,
+    "test_big_cut": 8, "test_big_tower_doors": 8, "test_house_ranch": 8, "test_stamp_glb": 8, "test_wild_clips": 8,
 }
-DEFAULT_SECONDS = 5
+DEFAULT_SECONDS = 4
 
 
 def at_a_time(env=os.environ):

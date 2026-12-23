@@ -818,4 +818,4 @@ their own nodes, listed under `surfaces`. The car, the astronaut, the duck, the 
 - `tests.yml` runs the unit tests as four jobs (`tools/run_tests.py --part I/N`), the site check as one, and the tests that need `bpy` as one (`bpy` 5.2.3 from PyPI, hashes in
   `.github/blender-requirements.txt`). The job `tests` fails unless all it needs succeeded. A push to `main` is no longer cancelled by the next one.
 - Only `test_fbx_export` (3 tests) needs `bpy`. The other skips in a run are tests that do not apply to a model (walks or hovers) and one for Windows only.
-- The split uses the seconds listed in `run_tests.py` (measured on `main`); each run prints them, so update the table when the parts drift apart.
+- The split uses the seconds listed in `run_tests.py` (measured on GitHub); each run prints them, so update the table when the parts drift apart.
