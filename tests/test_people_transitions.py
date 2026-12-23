@@ -462,9 +462,9 @@ class MorphsRest(unittest.TestCase):
                         if clip == "Sit":
                             self.assertEqual({round(v, 3) for v in values}, {1.0})
                         elif clip == "SitDown":
-                            self.assertEqual(round(first, 3), 0.0)
+                            self.assertAlmostEqual(first, 0.0, places=3)
                         elif clip == "StandUp":
-                            self.assertEqual(round(last, 3), 0.0)
+                            self.assertAlmostEqual(last, 0.0, places=3)
                         else:
                             self.assertEqual({round(v, 3) for v in values}, {0.0})
 

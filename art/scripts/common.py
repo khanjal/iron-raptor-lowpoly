@@ -934,6 +934,9 @@ def _strip_prefix(path, root):
 
 def _no_weights(path, root):
     """Every morph target off at rest: the exporter writes whatever the frame it stood on had, and a model must load unmorphed."""
+    if b'"weights":[' not in Path(path).read_bytes():
+        return
+
     def change(doc):
         for item in [*doc.get("meshes", []), *doc.get("nodes", [])]:
             if "weights" in item:
@@ -1008,8 +1011,7 @@ def export_glb(coll, name, rigged=None, meta=True, empties=False):
             o.select_set(True)
     if name_prefix():
         _strip_prefix(out, d)
-    if shaped:
-        _no_weights(out, d)
+    _no_weights(out, d)
     if rigged:
         slots_last.reorder(out)
     if meta:
