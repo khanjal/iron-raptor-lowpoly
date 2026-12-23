@@ -229,6 +229,7 @@ def _one_arm_body(rig, t):
 ONE_AHEAD = 0.27                                   # the carrying hand in front of the free one, metres at any size
 
 
+SHORT = 0.004                                      # metres the carrying wrist may miss its place by
 # The ways a carrying arm is tried, the plainest first: (the wrist out from under its shoulder, armature units; the part of the reach it hangs below the
 # shoulder; which way the elbow turns, 0 straight out)
 CARRY = tuple((out, low, elbow) for low in (0.8, 0.65, 0.5) for out in (0.04, 0.09, 0.14, 0.2, 0.26) for elbow in (0.25, -0.5, 1.0))
@@ -253,11 +254,12 @@ def carry_ahead(rig):
         bpy.context.view_layer.update()
         shoulder = rig.pose.bones["upperarm_r"].head
         wrist = Vector((rest.x - out, free.y - ahead, shoulder.z - min(drop, low * reach)))
-        clip_kit.plant(rig, "upperarm_r", "lowerarm_r", "hand_r", wrist, turned, (-1.0, elbow, 0.0))
+        missed = clip_kit.plant(rig, "upperarm_r", "lowerarm_r", "hand_r", wrist, turned, (-1.0, elbow, 0.0))
         for name in posed:
             rig.pose.bones[name].location = (0, 0, 0)
             rig.pose.bones[name].scale = (1, 1, 1)
         bpy.context.view_layer.update()
+        return missed
 
     if "carry" not in rig:
         rig["carry"] = _clearest_carry(rig, lay)
@@ -265,12 +267,12 @@ def carry_ahead(rig):
 
 
 def _clearest_carry(rig, lay):
-    """Which of CARRY keeps the forearm out of the belly: the first that does, else the one that goes in least."""
+    """Which of CARRY the arm can reach and keeps the forearm out of the belly: the first that does, else the one that goes in least."""
     arms = gp_seat.Arms(rig, 0.0) if clip_kit._meshes(rig) else None
     best = None
     for number, way in enumerate(CARRY):
-        lay(way)
-        depth = arms.depth("r")[0] if arms else 0.0
+        short = lay(way) > SHORT                            # an arm at full stretch falls short in front, and bobs
+        depth = (arms.depth("r")[0] if arms else 0.0) + short
         if best is None or depth < best[0]:
             best = depth, number
         if depth <= gp_seat.BELLY:
