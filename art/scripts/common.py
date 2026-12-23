@@ -264,6 +264,7 @@ MATERIAL_NAME = "GlobalPalette"
 # without has one, as before. (Like the glow_ swatches, which the web viewer lights up: the name is the switch.)
 GLASS_PREFIXES = ("clear_",)
 GLASS_MATERIAL_NAME = "GlobalPaletteGlass"
+LEAF_MATERIAL_NAME = "GlobalPaletteLeaf"      # opaque and double-sided, for single-face leaves (leaf_lib.py)
 GLASS_ALPHA = 0.4
 GLASS_ROUGHNESS = 0.08                                 # glossy: a pane catches the light, where the solid palette material (0.85) is matte
 # Smoked windows are a third material, the same but far less see-through: by day a dark pane with only faint shapes behind it.
@@ -371,6 +372,18 @@ def glass_material(name=GLASS_MATERIAL_NAME, alpha=GLASS_ALPHA):
     return mat
 
 
+def leaf_material():
+    """palette_material() under a name of its own, for a model whose object says "two_sided": the viewer and an engine draw it from both sides."""
+    mat = bpy.data.materials.get(LEAF_MATERIAL_NAME)
+    if mat is None:
+        mat = palette_material().copy()
+        mat.name = LEAF_MATERIAL_NAME
+    else:
+        _refill_image(mat, palette_image())
+    mat.use_backface_culling = False
+    return mat
+
+
 def _set_glass(mat, alpha):
     """What tells the glass material from the palette one."""
     bsdf = next(n for n in mat.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
@@ -393,12 +406,12 @@ def _pane_of(idx):
     return 1 if is_glass(idx) else 0
 
 
-def _sync_mesh_materials(me):
+def _sync_mesh_materials(me, solid):
     """sync_materials for one mesh's data."""
     uv = me.uv_layers.active.data
     kinds = [_pane_of(swatch_of_uv(*uv[p.loop_start].uv)) for p in me.polygons]
     used = [0] + [k for k in (1, 2) if k in kinds]
-    makers = (palette_material, glass_material, lambda: glass_material(SMOKE_MATERIAL_NAME, SMOKE_ALPHA))
+    makers = (solid, glass_material, lambda: glass_material(SMOKE_MATERIAL_NAME, SMOKE_ALPHA))
     want = [makers[k]() for k in used]
     if list(me.materials) != want:
         me.materials.clear()
@@ -413,7 +426,7 @@ def sync_materials(objs):
     right one (read from its UV, so it does not matter how the face was painted). Called when a model is exported; safe to call again."""
     for o in objs:
         if o.type == "MESH" and o.data.uv_layers:
-            _sync_mesh_materials(o.data)
+            _sync_mesh_materials(o.data, leaf_material if o.get("two_sided") else palette_material)
 
 
 def set_swatch(obj, name_or_index):
