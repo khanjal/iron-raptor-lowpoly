@@ -965,7 +965,7 @@ def _fine_body(p, d, coat):
     def build(bm):
         sections, source = _fine_sections(d)
         p.begin()
-        p.loft(bm, sections, fine_rows(coat["body"], source), _caps(coat, "body"), leg_weld.openings(_weld(d)))
+        p.loft(bm, sections, d.get("body_planes") or fine_rows(coat["body"], source), _caps(coat, "body"), leg_weld.openings(_weld(d)))
         paint_stripes(p, bm, d)
         paint_spots(p, bm, d)
     return build
@@ -1079,10 +1079,16 @@ def _toes(p, bm, leg, letter, s):
         pebble(p, bm, (s * leg["x"] + t * hx, leg["y"] + dy - hd * (0.80 if t else 0.94), z * 0.55), (hx * 0.34, hd * 0.34, z * 0.54), letter, n=5)
 
 
+def _right_leg(rows):
+    """Leg rows drawn plane by plane for the left leg, as the right leg's: its outer planes are the ones across from the left's."""
+    return ["".join(row[(3 - j) % 8] for j in range(8)) if len(row) == 8 else row for row in rows]
+
+
 def _fine_leg(p, d, coat):
     """The legs; d["feet"]: "cloven" (two claws), "hoof" (one, plain) or, left out, a paw with toes."""
     def build(bm, kind, s):
         leg, letter = d[kind], coat[kind][-1][0]
+        rows = _right_leg(coat[kind]) if s < 0 and d.get("one_sided_legs") else coat[kind]
         profile, source = more_rings(leg["profile"], () if "hide" in d or _weld(d) else (0, 1, 2))
         feet = d.get("feet", "paw")
         if feet == "cloven":                                               # the last stretch is drawn in between the claws
@@ -1091,9 +1097,9 @@ def _fine_leg(p, d, coat):
         p.begin()
         weld = _weld(d).get(kind)
         if weld:                                                           # one skin with the trunk: the first ring is the opening in its side
-            p.loft(bm, leg_weld.rings(_trunk_sections(d), leg, weld, profile, s), coat[kind], " " + letter)
+            p.loft(bm, leg_weld.rings(_trunk_sections(d), leg, weld, profile, s), rows, " " + letter)
         else:
-            p.loft(bm, _leg_rings(leg, profile, s, 8, 2.4), [coat[kind][i] for i in source], coat[kind][0][0] + letter)
+            p.loft(bm, _leg_rings(leg, profile, s, 8, 2.4), [rows[i] for i in source], rows[0][0] + letter)
         if feet == "cloven":
             _claws(p, bm, leg, letter, s)
         elif feet == "paw":

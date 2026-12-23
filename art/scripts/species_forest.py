@@ -1,27 +1,115 @@
-"""The forest animals of the campground map (docs/assets/briefs/forest-animals.md): the coyote, drawn as the dogs and the fox are.
+"""The forest animals of the campground map (docs/assets/briefs/forest-animals.md): the coyote, drawn as the dogs are, with a head and a coat of its own.
 
     FOREST  ->  {species key: species dict} (see species.py for the format)
 
 Each zone of the coyote's coat has a swatch of its own, so a preset recolours a whole zone.
 """
 
+import pet_shapes as ps
 import species_farm_dog
+from pet_shapes import ring
 
-# the tail hangs low and nearly straight down, a little back (species_farm_dog.TAILS' format)
-species_farm_dog.TAILS["low"] = ((-2.0, 0, 3.0), (2.5, -4.0, 3.8), (5.5, -11.5, 4.8), (7.5, -20.0, 5.0), (9.0, -28.0, 3.8), (10.5, -35.0, 1.0))
+# the tail hangs low and nearly straight down, a little back, thickest in its middle (species_farm_dog.TAILS' format)
+species_farm_dog.TAILS["low"] = ((-2.0, 0, 3.0), (2.5, -4.0, 4.5), (5.5, -11.5, 6.3), (7.5, -20.0, 6.4), (9.0, -28.0, 4.8), (10.5, -35.0, 1.0))
 
-# A saddle  D grizzle  S tan sides  L legs  C cream belly, chest and throat  M muzzle and brow  R ears' backs  F ears' fronts  T tail  U its underside  I its tip
-# (E, K, H and Q are the eyes', the nose's and the mouth line's)
-_COLOURS = {"A": "fur_grey", "D": "hair_grey", "S": "tan", "L": "tan_b", "C": "cream", "M": "tan_c", "R": "tan_d", "F": "cream", "T": "wood_grey", "U": "tan_d", "I": "black",
-            "E": "paint_yellow"}
+# A grey back  G the tail's dark patch  S tan sides and upper legs  L the rust on the outside of the lower legs  C cream belly, chest and throat  M muzzle and brow
+# R the ears' rusty backs  F their pale linings  P pale paws and inner legs  T tail  U its underside  I its tip  (E, K, H and Q are the eyes', nose's and mouth's)
+_COLOURS = {"A": "fur_grey", "G": "dark_brown", "S": "tan", "L": "egg_brown", "C": "cream", "M": "tan_c", "R": "copper", "F": "cream", "T": "wood_grey", "U": "tan_d",
+            "I": "black", "P": "laminate", "E": "paint_yellow"}
+_HEAD_ROWS = ["AASCC", "MMSSC", "MSSCC", "MMSCC", "MMCCC", "MMCCC"]
+# the legs' lower planes, drawn for the left leg: rust on the outer side, pale on the inner, the flank's tan before and behind
+_SHIN = "LSSPPSSL"
 _TABLE = species_farm_dog._coat(
-    _COLOURS,
-    ["DDSCC", "ADSCC", "AASCC", "AASCC", "AASCC", "AASCC", "AASCC"], ["ADSCC", "ADSCC"], ["D", "DDSSC", "MMSSC", "MMCCC"],
-    ["S", "S", "L", "L", "L", "L"], ["S", "S", "L", "L", "L", "L", "L"],
-    ["TTTTTT", "TTTUUT", "TTTUUT", "TTTUUT", "I"], ["RRRR", "RRRR", "RRRR"], body_caps="CS", head_caps="DC")
+    _COLOURS, ["AASCC"] * 7, ["AASCC", "AASCC"], _HEAD_ROWS, ["S", "S", _SHIN, _SHIN, "P", "P"], ["S", "S", _SHIN, _SHIN, _SHIN, "P", "P"],
+    ["TTTUUT", "GGTUUT", "TTTUUT", "TTTUUT", "I"], ["SRSS", "SRSS", "SRSS"], body_caps="CS", head_caps="AC")
 
-COYOTE = species_farm_dog._dog("Coyote", species_farm_dog._dog_drawing(
-    leg=28.0, length=1.15, width=0.86, neck=(11.0, 14.0), neck_w=0.95, ruff=1.06, skull=(8.0, 13.0), muzzle=(10.4, 3.6, 6.4), stop=2.6, depth=(0.60, 0.32), cheek=1.04,
-    ears="up", ear_k=1.10, ear_inner=("F", 0.60), tail="low", tail_k=0.95, thick=0.86, eye=0.92, nose=0.78, iris=True, mane=(1.04, 5.0)), 1.02, _TABLE["colours"], _TABLE["table"])
+# The trunk's coat, a stretch at a time from the breast to the croup, counted in facet rows down from the spine (top, two of the upper bevel, two of the side, the
+# lower bevel, the belly): how many are the grey saddle, and where the cream underneath begins. The tan flank lies between. Neither edge moves by more than one row
+# from a stretch to the next, so the saddle is one patch with a jagged lower edge.
+_GREY_ROWS = (3, 3, 4, 4, 4, 5, 4, 4, 4, 3, 3, 3, 3, 3)
+_CREAM_FROM = (3, 3, 4, 5, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6)
+_SADDLE = tuple("A" * grey + "S" * (cream - grey) + "C" * (7 - cream) for grey, cream in zip(_GREY_ROWS, _CREAM_FROM))
+
+_HEAD = 1.15                             # the dogs' head factor
+_SKULL, _MUZZLE, _STOP, _DEPTH = (8.0, 13.0), (10.4, 3.6, 6.4), 2.6, (0.68, 0.34)
+
+
+def _planes(half):
+    """A half row (top, then down the left side to the belly) as the fine trunk's twelve planes."""
+    top, u1, u2, s1, s2, low, belly = half
+    return "".join((u1, u2, s1, s2, low, belly, low, s2, s1, u2, u1, top))
+
+
+def _head_rings(face):
+    """The dogs' skull, run into a muzzle that leaves it deep, drops through a gentle stop and tapers to the nose."""
+    skull_height = _SKULL[1]
+    up = skull_height * 0.58
+    low, bridge = up - skull_height, up - 0.6 - _STOP
+    length = _MUZZLE[0]
+    hy, hz = face[1].y - 0.4 * _HEAD, face[1].top - up * _HEAD
+
+    def h(forward, top, bottom, width, **kw):
+        return ring(hy - forward * _HEAD, hz + top * _HEAD, hz + bottom * _HEAD, width * _HEAD, **kw)
+
+    return [*face[:3],
+            h(7.8, bridge + 1.1, low + 0.6, 5.7, tw=0.48, bw=0.56, up=0.68, lo=0.30),
+            h(10.0, bridge, bridge - 9.2, 4.6, tw=0.50, bw=0.60, up=0.70, lo=0.30),
+            h(14.8, bridge - 0.4, bridge - 6.7, 3.85, tw=0.54, bw=0.62, up=0.70, lo=0.32),
+            h(8.8 + length, bridge - 1.0, bridge - 1.0 - _DEPTH[1] * skull_height, 3.0, tw=0.56, bw=0.62, up=0.70, lo=0.34)]
+
+
+def _roof(head, x, y):
+    """The height of the head's upper surface x cm out from the middle at y: the flat top, then the upper bevel (plain arithmetic: species.py imports this module
+    without Blender)."""
+    r = ps.ring_at(head, y)
+    shoulder, flat = r.bottom + r.up * (r.top - r.bottom), r.w * r.tw
+    return r.top - (r.top - shoulder) * min(1.0, max(0.0, (x - flat) / (r.w - flat)))
+
+
+def _ears(head):
+    """Upright ears a quarter shorter than the drawn ones, their broad base sunk into the skull."""
+    crown = head[1]
+    middle, top = crown.y - 0.8, crown.top
+
+    def seat(x, y):
+        return x, y, _roof(head, x, y) - 1.2
+
+    base = (seat(8.2, middle - 2.2), seat(7.4, middle + 2.0), seat(2.4, middle + 2.6), seat(2.0, middle - 2.4))
+    return [base, ((5.9, middle + 0.2, top + 4.2), (2.7, 0.1, -0.8), (0.15, 1.1, 0.1)), ((6.8, middle + 0.4, top + 10.4), (0.35, 0, 0), (0, 0.3, 0))]
+
+
+def _eyes(head):
+    """Small almond eyes, slanted, cut into the face (nothing of them stands past the head's outline)."""
+    up = _SKULL[1] * 0.58
+    hy, hz = head[1].y - 0.4 * _HEAD, head[1].top - up * _HEAD
+    return {"x": _SKULL[0] * 0.56 * _HEAD, "y": hy - 3.8 * _HEAD, "z": hz + (up - 4.2) * _HEAD, "out": 32, "up": 10, "w": 1.45, "h": 0.95, "almond": 0.45, "slant": 15,
+            "rim": 0.38, "rim_c": "K", "iris": "E", "pupil": (0.45, 0.75), "glint": 0.34, "inlaid": True}
+
+
+def _sunk(front):
+    """The front legs' two upper rings drawn in under the narrow chest, so nothing of them pokes out of its pale front."""
+    (z0, dy0, hx0, hd0, off0), (z1, dy1, hx1, hd1), *rest = front["profile"]
+    upper = [(z0, dy0 + 0.8, hx0 * 0.72, hd0 * 0.75, off0 - 0.6), (z1, dy1 + 0.8, hx1 * 0.80, hd1 * 0.80, -1.0)]
+    return {**front, "profile": [*upper, *rest]}
+
+
+def _collar(rows):
+    """The neck's root drawn in, so its tan sides stay inside the pale chest."""
+    y, z, width, *rest = rows[0]
+    return [(y, z, width * 0.88, *rest), *rows[1:]]
+
+
+def _coyote():
+    d = species_farm_dog._dog_drawing(
+        leg=28.0, length=1.15, width=0.86, neck=(11.0, 14.0), neck_w=1.02, ruff=1.20, skull=_SKULL, muzzle=_MUZZLE, stop=_STOP, depth=_DEPTH, cheek=1.04,
+        ears="up", ear_k=1.10, ear_inner=("F", 0.60), tail="low", tail_k=0.95, thick=0.86, eye=0.92, nose=0.78, iris=True)
+    head = _head_rings(d["head"])
+    d.update(bones_head=d["head"], bones_ear=d["ears"][0], head=head, head_fine=(0,), ears=_ears(head), eyes=_eyes(head),
+             lip=species_farm_dog._mouth([head[4], head[-1]], _HEAD, d["nose"][1]), body_planes=[_planes(row) for row in _SADDLE], front=_sunk(d["front"]), neck=_collar(d["neck"]),
+             one_sided_legs=True)
+    return d
+
+
+COYOTE = species_farm_dog._dog("Coyote", _coyote(), 1.02, _TABLE["colours"], _TABLE["table"])
 
 FOREST = {"coyote": COYOTE}
