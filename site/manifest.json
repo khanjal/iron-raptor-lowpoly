@@ -169738,6 +169738,107 @@
    ]
   },
   {
+   "id": "AD_GreySlate_01",
+   "name": "Grey handheld slate",
+   "type": "sci-fi/grey-tech/slate",
+   "tags": [
+    "alien",
+    "device",
+    "graphite",
+    "grey",
+    "handheld",
+    "lamp",
+    "new",
+    "sage",
+    "sci-fi",
+    "screen",
+    "tablet",
+    "unlit",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 580,
+   "size": [
+    0.44,
+    0.28,
+    0.037
+   ],
+   "glb": "models/AD_GreySlate_01.glb",
+   "thumb": "thumbs/AD_GreySlate_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "interactions": "models/AD_GreySlate_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Top",
+     "swatch": 43,
+     "hex": "#A9B5A4"
+    },
+    {
+     "part": "Upper corners",
+     "swatch": 56,
+     "hex": "#5E7F5A"
+    },
+    {
+     "part": "Sides and back",
+     "swatch": 91,
+     "hex": "#3F5F46"
+    },
+    {
+     "part": "Lower edges",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    },
+    {
+     "part": "Lights",
+     "swatch": 14,
+     "hex": "#6FE8E0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Sage",
+     "hex": "#A9B5A4",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#EDEDE8",
+     "swap": {
+      "43": "#EDEDE8",
+      "56": "#B8BBBE",
+      "91": "#A9B4BC",
+      "84": "#4A525A",
+      "14": "#6FE8E0"
+     }
+    },
+    {
+     "name": "Graphite",
+     "hex": "#5C6066",
+     "swap": {
+      "43": "#5C6066",
+      "56": "#4A525A",
+      "91": "#3A3F4A",
+      "84": "#1B1B1E",
+      "14": "#5DF28A"
+     }
+    },
+    {
+     "name": "Unlit",
+     "hex": "#A9B5A4",
+     "swap": {
+      "43": "#A9B5A4",
+      "56": "#5E7F5A",
+      "91": "#3F5F46",
+      "84": "#3A3F4A",
+      "14": "#1E2A33"
+     }
+    }
+   ]
+  },
+  {
    "id": "AD_GreyTable_01",
    "name": "Grey examination table",
    "type": "sci-fi/grey-tech/table",

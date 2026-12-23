@@ -849,6 +849,10 @@ so the step is a quarter of what it was; the land radius, nodes and clouds are u
 - Long hair bends from head to neck to chest over several rings, up to the 51 degrees the head is back from the chest in a crouch, and the front locks only go down. From the shoulder blades down the back hair lies on the back, weighted as the suit under it, with its edges rolled in (`tests/test_people_hair.py`: no more than 12 mm off the back and 3 mm into it; nothing stretched more than 5 cm, the locks no more than 5 mm into the body, with the head turned and nodded together and in every clip). The check is for the Nordic only: by the depth measure the farmer's spouse's braid and the woman FBI agent's bob go about 2 cm into the back in a crouch, not changed here.
 - `tests/test_people_neck.py` found where the neck is from every point that goes with the neck's bone, long hair among them (58 of the Nordic's 74 before this change); it now leaves the hair out.
 
+## Grey handheld slate (2026-12-22)
+
+AD_GreySlate_01 (`art/scripts/grey_slate.py`, built with `alien_dev_grey.py`; brief `docs/assets/briefs/alien-devices.md`); the alien devices are now 30 models and the site goes to 1,834. It is the first model with a surface an engine draws on: `Screen_Main` has a material of its own (`GlobalScreen`, a plain dark image) and UVs over the whole surface instead of palette swatches, so `tools/paints.py`, the viewer, the stress page and the test readers leave that material alone. Its grips (`Grip_L`, `Grip_R`) are empties written into the GLB, and its origin is in the middle of the screen, not on the floor. **Looked at:** headless renders from front, side, back, below and two angles, with a test picture on the screen; the thumbnail. **Not done:** not tried in a game engine or in a person's hands; the Blender MCP was not used (headless `bpy` only).
+
 ## Shadow variations (2026-12-22)
 
 - `GP_Shadow_02` to `_06` (`art/scripts/shadow_variations.py`, brief `docs/assets/briefs/shadow.md`): hat man, hooded, small flame, crouched and smoke horns, 1.32 to 2.20 m tall, 2,066 to 2,364 triangles, with the skeleton, clips, eye bones and hand slots of `GP_Shadow_01`, which is unchanged. Six paints each (Midnight, Ash, Ember, Dusk, Mire, Unlit).
@@ -856,4 +860,4 @@ so the step is a quarter of what it was; the land radius, nodes and clouds are u
 - Smoke is stiff: every lick is held by one bone. Joints for the trails (Wick's scarf and flame, Plume's horns and tatters) would let them sway; not built.
 - **Not done:** not tried in a game engine or in VR; the clips are the shared ones, so Creep walks upright on its legs and does not crawl.
 - Creep is left out of the test for background round the neck (`tests/test_people_neck.py`): its head hangs in front of the shoulders, so there is open air above the neck.
-- The site goes to 1,838 models.
+- The site goes to 1,839 models.

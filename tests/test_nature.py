@@ -1,6 +1,7 @@
 """The nature and terrain models (NT_ ids), read from their committed GLBs: each stands on the floor or hangs from its mount, every
 solid is closed and right side out, nothing floats loose and the size is the brief's (docs/assets/briefs/nature.md)."""
 import json
+import sys
 import unittest
 from collections import Counter
 from functools import cached_property, lru_cache
@@ -10,6 +11,11 @@ from math import dist
 from tests import glbflicker
 from tests.glbrig import accessor, cross, dot, hit, read, sub
 from tests.test_furniture_hinges import ROOT, add, rotate
+
+sys.path.insert(0, str(ROOT / "tools"))
+import paints  # noqa: E402
+
+SCREEN_CELL = (13, 3)                       # the palette's "screen" swatch, standing for a screen's own picture
 
 MOUNT = 0.002       # m: how near the floor, or a hanging model's mount, a model has to reach
 SHARE = 0.15        # how far a size may be from the brief's
@@ -101,6 +107,8 @@ def coloured(path):
             if here is not as_is:
                 points = [here(v) for v in points]
             cells = [(int(u * 16), int(v * 16)) for u, v in accessor(doc, blob, prim["attributes"]["TEXCOORD_0"])]
+            if not paints.palette_painted(doc, prim):           # a screen's UVs run over its own picture
+                cells = [SCREEN_CELL] * len(cells)
             order = [i[0] for i in accessor(doc, blob, prim["indices"])]
             for k in range(0, len(order), 3):
                 tris.append(tuple(points[i] for i in order[k:k + 3]))
