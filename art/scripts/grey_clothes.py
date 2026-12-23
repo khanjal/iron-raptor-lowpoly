@@ -32,7 +32,9 @@ def shoulder_weights(follow=1.0):
     def weigh(p):
         t = clamp((abs(p.x) - .10) / .135) * follow * clamp((p.z - 1.36) / .12)              # out over the arm, as the arm is (grey_forms.arm_weights)
         t *= 1.0 - .35 * clamp((abs(p.y - .066) - .03) / .07)                                # less in front and behind: an arm that swings must not draw it off the chest
-        return {"spine_03": 1.0 - t, f"upperarm_{'l' if p.x > 0 else 'r'}": t} if t > 0 else {"spine_03": 1.0}
+        if t <= 0:
+            return {"spine_03": 1.0}
+        return {"spine_03": 1.0 - t, "upperarm_l" if p.x > 0 else "upperarm_r": t}
     return weigh
 
 
@@ -297,7 +299,7 @@ def leader_mantle(form, _body, c):
 
 
 # ------------------------------------------------------------------------------------------------ the elder
-def elder_robe(form, _body, c):
+def elder_robe(_form, _body, c):
     """A robe to the ankles in panels of two shades, with bell sleeves, a shawl round the bent shoulders, a rolled cowl and a sash."""
     piece = Piece("Robe", ("trunk", "thighs", "arms", "elbows"))
     s = piece.skin

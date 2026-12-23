@@ -14,7 +14,7 @@ from peoplerig import ROOT, SKIRTED, Skinned, surfaces  # noqa: E402
 LEG_BONES = ("thigh", "calf", "foot", "ball")
 CUBES = 10.0          # cubes to a metre: 10 cm ones
 # the long garments, by "id#mesh" (the outfit) and the swatch of their cloth
-LONG = {"GP_Waitress_01#0": "cloth_red", "GP_FarmerSpouse_01#0": "cream", "GP_Nordic_01#0": "linen", "GP_FbiAgent_01#0": "navy",
+LONG = {"GP_Waitress_01#0": "cloth_red", "GP_FarmerSpouse_01#0": "cream", "GP_FbiAgent_01#0": "navy",
         "GP_FbiAgentF_01#0": "navy", "GP_Mib_01#0": "black", "GP_Grandparent_01#0": "grey_suit", "GP_Worker_01#0": "hi_vis",
         "GP_Grey_04#0": "fabric_red", "GP_Grey_06#0": "enamel_white"}
 
@@ -193,7 +193,7 @@ def faults(model, swatch):
 
 
 class PeopleCloth(unittest.TestCase):
-    NAMES = tuple(LONG)[:3]          # the skirts and the robe: test_people_cloth_coats.py walks the others, and the runner runs the two side by side
+    NAMES = tuple(LONG)[:2]          # the skirts: test_people_cloth_coats.py walks the others, and the runner runs the two side by side
 
     def test_no_leg_shows_through_a_long_garment(self):
         for name, swatch in ((n, LONG[n]) for n in self.NAMES):

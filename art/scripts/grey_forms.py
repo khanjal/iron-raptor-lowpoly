@@ -317,7 +317,7 @@ def arm_table(form, ease=0.0, end=None):
     s, rest = form["arm"][0], form["arm"][1:]
     ry, rz = s[1:]
     table = [(.055, .024, 1.430, ry * 1.00, rz * 1.20), (.130, .046, 1.420, ry * 1.16, rz * 1.75), (.190, .062, 1.434, ry * 1.12, rz * 1.32), (.245, .067, 1.440, ry * .98, rz * .98),
-             *((x, .067, 1.441, a, b) for x, a, b in rest if x != .30)]
+             *((x, .067, 1.441, a, b) for x, a, b in rest if not math.isclose(x, .30))]
     if end:
         table = [row for row in table if row[0] < end - .01] + [(end, *table_at(table, end))]
     return [(x, y, z, a + ease, b + ease) for x, y, z, a, b in table]

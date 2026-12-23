@@ -203,7 +203,9 @@ def singles(out, groups, everyone, tag, way):
 
 
 if __name__ == "__main__":
-    folder = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "out" / "grey"
+    folder = (ROOT / (sys.argv[1] if len(sys.argv) > 1 else "out/grey")).resolve()
+    if not folder.is_relative_to((ROOT / "out").resolve()):
+        raise SystemExit("the pictures go into a folder in out/")
     folder.mkdir(parents=True, exist_ok=True)
     who = sys.argv[2].split(",") if len(sys.argv) > 2 else [*grey_cast.FORMS, "row"]
     number = int(sys.argv[3]) if len(sys.argv) > 3 else 0
