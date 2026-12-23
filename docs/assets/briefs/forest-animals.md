@@ -25,11 +25,11 @@ Pushed past the real numbers: the owl's head a tenth wider and its eyes and tuft
 
 | Animal | Clip | Kind | What happens |
 | --- | --- | --- | --- |
-| Owl | `Idle` | loop, about 8 s | grips a perch and breathes; the head turns far to one side (about 120 degrees), holds, comes back, turns a little to the other |
-| | `TakeOff` | transition, about 1 s | crouches, leans, opens the wings, pushes off; ends on the first frame of `Fly` |
-| | `Fly` | loop | slow deep silent beats, legs tucked, head level |
-| | `Glide` | loop | wings held out, small corrections |
-| | `Land` | transition, about 1.2 s | from the first frame of `Fly`: body up, wings and tail braking, legs forward, wings fold; ends on the first frame of `Idle` |
+| Owl | `Idle` | loop, 8 s | grips a perch and breathes (2.5 mm); the head turns 120 degrees to its left, quick start and soft stop, holds 1.5 s, comes back, turns 40 to the right, holds, comes back |
+| | `TakeOff` | transition, 1 s | crouches and leans, the wing comes out of the folded shield between one key and the next, pushes off with the first full downstroke; starts on `Idle`'s first pose and ends on `Fly`'s |
+| | `Fly` | loop, 0.45 s a beat | downstroke 60 % of the beat, the wrist drawn in on the way up, tips lag, the body bobs 2.4 cm, the head carried forward and steady, legs tucked, toes closed |
+| | `Glide` | loop, 3 s | wings held out a little raised, small tip and tail corrections |
+| | `Land` | transition, 1.2 s | from `Fly`'s first pose: body up, tail fanned, two short braking beats, legs forward, toes open and grip, the wing folds; ends on `Idle`'s first pose |
 | Coyote | `Idle`, `Walk`, `Trot`, `Run` | loops | the dogs' gaits, fitted to its longer legs |
 | | `Howl` | one-shot, about 4 s, from and to `Idle` | sits back a little, muzzle up to about 60 degrees, ears back, holds with a tremble, comes down |
 | Deer | `Graze` | loop | muzzle at the grass, small tearing pulls, one ear turns, a tail flick |

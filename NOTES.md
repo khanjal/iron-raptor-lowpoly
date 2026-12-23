@@ -819,3 +819,10 @@ their own nodes, listed under `surfaces`. The car, the astronaut, the duck, the 
   `.github/blender-requirements.txt`). The job `tests` fails unless all it needs succeeded. A push to `main` is no longer cancelled by the next one.
 - Only `test_fbx_export` (3 tests) needs `bpy`. The other skips in a run are tests that do not apply to a model (walks or hovers) and one for Windows only.
 - The split uses the seconds listed in `run_tests.py` (measured on GitHub); each run prints them, so update the table when the parts drift apart.
+
+## Great horned owl (2026-12-22)
+
+`GN_OwlGreatHorned_faceted_01` (`bird_kit.py`, `birds_forest.py`, `clips_birds.py`; 1,715 triangles) with `Idle`, `TakeOff`, `Fly`, `Glide` and `Land`, all in place, and paint presets (pale gray-brown, dark). `TakeOff` and `Land` are transitions (`catalog.TRANSITION_CLIPS`): they end on another clip's first pose, not their own, and `tests/test_bird_clips.py` holds them to it. In flight the head is carried 4 cm forward so that a raised wing does not pass through it. The origin is the top of a 6 cm branch.
+
+- **Looked at:** Workbench film strips of the five clips from the side, three-quarter front and front (with the branch for the perched ones), the feet close up, the collar in flight and the thumbnail. The site goes to 1,830 models.
+- **Not done:** not watched in the site viewer or a game engine. One bone to a group of toes cannot wrap the whole branch: the toes lie over its upper part with the talons in the bark. The head's lower rim stands slightly out of the collar in flight (no hole). The coyote is not in the browser yet.

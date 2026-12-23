@@ -5,10 +5,15 @@ Walk, Run and Sit snapped to a wrong pose for a few frames every time they loope
 """
 import json
 import struct
+import sys
 import unittest
 from pathlib import Path
 
-MODELS = Path(__file__).resolve().parents[1] / "site" / "models"
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+import catalog  # noqa: E402
+
+MODELS = ROOT / "site" / "models"
 ROTATION = 0.001                                                     # 1 - |dot| of the two quaternions (about 5 degrees); the original glitches were 0.007 to 0.4
 TRANSLATION = 0.001                                                  # metres
 
@@ -41,6 +46,8 @@ class ClipLoops(unittest.TestCase):
         for glb in sorted(MODELS.glob("*.glb")):
             doc, binary = read(glb)
             for anim in doc.get("animations", []):
+                if anim["name"] in catalog.TRANSITION_CLIPS:   # they end on another pose than they start: tests/test_bird_clips.py holds them to it
+                    continue
                 for ch in anim["channels"]:
                     if ch["target"]["path"] not in ("rotation", "translation"):
                         continue

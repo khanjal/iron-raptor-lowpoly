@@ -104,6 +104,7 @@ def site_id(generator_id):
 # clips that play once; every other clip loops (tools/clip_check.py, art/scripts/film_strip.py)
 ONE_SHOT_CLIPS = ("RearUp",)
 HELD_CLIPS = ()                         # one-shot clips that stay in their last pose instead of going back to Idle
+TRANSITION_CLIPS = ("TakeOff", "Land")  # play once, from one loop's first pose to another's
 
 
 # ===== How to build ==============================================================================================
@@ -244,8 +245,9 @@ BUILD = {
                      "animals": {"raccoon": "GN_Raccoon_faceted_01", "opossum": "GN_Opossum_faceted_01", "skunk": "GN_Skunk_faceted_01", "fox": "GN_Fox_faceted_01",
                               "deer_doe": "GN_DeerDoe_faceted_01", "deer_buck": "GN_DeerBuck_faceted_01", "deer_fawn": "GN_DeerFawn_faceted_01", "bear": "GN_Bear_faceted_01"}},
     "small_pets": {"kind": "animals", "clips": ["Idle", "Walk"], "animals": {"hamster": "GN_Hamster_01"}},
-    "birds": {"kind": "animals", "birds": True, "clips": [], "bird_clips": {"turkey_tom": ["Display"]},
-                  "animals": {"chicken_hen": "GN_ChickenHen_faceted_01", "turkey_tom": "GN_TurkeyTom_faceted_01", "turkey_hen": "GN_TurkeyHen_faceted_01"}},
+    "birds": {"kind": "animals", "birds": True, "clips": [], "bird_clips": {"turkey_tom": ["Display"], "great_horned_owl": ["Idle", "TakeOff", "Fly", "Glide", "Land"]},
+                  "animals": {"chicken_hen": "GN_ChickenHen_faceted_01", "turkey_tom": "GN_TurkeyTom_faceted_01", "turkey_hen": "GN_TurkeyHen_faceted_01",
+                              "great_horned_owl": "GN_OwlGreatHorned_faceted_01"}},
     "nature_rocks": {"script": "nature_rocks.py", "ids": [
         "NT_Boulder_01", "NT_Boulder_02", "NT_Boulder_03", "NT_RockCluster_01", "NT_RockCluster_02", "NT_FlatStone_01",
         "NT_FlatStone_02", "NT_Pebbles_01", "NT_Pebbles_02", "NT_Stalagmite_01", "NT_Stalagmite_02", "NT_Stalactite_01",
@@ -645,6 +647,12 @@ PAINTS = {
             "Buff": (("tan", "leather_brown"),),
             "Red": (("rust_dark", None),),
             "Lavender": (("hair_grey", "fur_grey"),),
+        }),
+    "GN_OwlGreatHorned_faceted_01": _coat_paints("Brown",
+        {"Back and wings": "brown_coat", "Belly": "cream", "Head and wing bands": "tan", "Barring": "dark_brown", "Flight feathers": "bark", "Face disc": "rust"},
+        {
+            "Pale gray-brown": (("fur_grey", "paint_white", "linen", "fabric_brown", "dead_wood", "tan"),),
+            "Dark": (("dark_brown", "tan", "leather_brown", "hair_black", "black", "rust_dark"),),
         }),
     "GN_Fox_faceted_01": _coat_paints("Red",
         {"Coat": "orange_cat", "Underside and markings": "paint_white", "Stockings and ear tips": "black"},
@@ -1311,6 +1319,7 @@ _a("GN_DeerDoe_faceted_01", "White-tailed deer, doe", DEER_TYPE, "wild woodland 
 _a("GN_DeerBuck_faceted_01", "White-tailed deer, buck", DEER_TYPE, "wild woodland rural deer buck stag antlers tan animal quadruped", "deer")
 _a("GN_DeerFawn_faceted_01", "White-tailed deer, fawn", DEER_TYPE, "wild woodland rural deer fawn young spotted small tan animal quadruped", "deer")
 _a("GN_Bear_faceted_01", "Black bear", "animals/wild/bear", "wild woodland mountain bear black big animal quadruped")
+_a("GN_OwlGreatHorned_faceted_01", "Great horned owl", "animals/wild/owl", "wild woodland rural night bird owl great horned brown animal")
 # insects (rigged for the browser: wings, legs and antennae move; real size in millimetres)
 _a("GN_Ladybug_01", "Ladybug", "animals/insect/ladybug", "wild garden insect bug beetle red tiny")
 _a("GN_Beetle_01", "Beetle", "animals/insect/beetle", "wild garden insect bug green tiny")
