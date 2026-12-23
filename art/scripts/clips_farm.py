@@ -10,9 +10,10 @@ import functools
 import clip_gallop as gallop
 import clips_wild
 
-# a cow grazes with its chest low and one front foot ahead: the neck is hardly stretched; `chews` is the chewing cycles in one loop,
+# a cow grazes with its chest low and one front foot ahead. The bend is mostly at the root of the neck and the face hangs steep, so the horns stay out of
+# the nape; `chews` is the chewing cycles in one loop,
 # each a nod of `chew_nod` degrees and a `grind` to the side; the head is held `aside` (negative: to the right) and the ears `ear_back`, clear of the left leg
-COW_GRAZE = {"pitch": 1.0, "drop": 0.0, "chest": 9.0, "ahead": {"LF": 0.32, "RF": -0.24}, "split": 0.70, "long": 1.16, "gaze": -68.0, "muzzle": 0.02,
+COW_GRAZE = {"pitch": 1.0, "drop": 0.0, "chest": 11.0, "ahead": {"LF": 0.32, "RF": -0.24}, "split": 0.85, "long": 1.20, "gaze": -82.0, "muzzle": 0.02,
              "chews": 7, "chew_nod": 7.0, "grind": 3.0, "aside": -6.0, "ear_back": 12.0}
 
 # a heavy canter on the right lead: the legs swing from shoulder and hip, the back rocks a little, the head is carried level and forward

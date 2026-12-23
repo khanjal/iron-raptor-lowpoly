@@ -30,6 +30,7 @@ FAST = {"shoulder": 0.25, "hip": 0.08}                    # how far the top of a
 TRUNK = ("Hips", "Spine", "Chest", "Neck1")
 UPPER = ("FrontUpper", "HindUpper")
 OVER = 0.002                                              # metres an upper leg may come above the back beyond what it does at rest
+HORN_POINTS = 30                                          # each of the cow's horns is one closed skin of this many points
 BODY_POINTS = 40                                          # the hen's trunk is one closed skin of this many points
 POKE = 0.002                                              # metres a thigh may come out of the trunk, or show higher on its side, over rest
 
@@ -203,6 +204,22 @@ class FarmClips(unittest.TestCase):
             for _, faces in legs:
                 self.assertEqual(depth(points, head, faces), {}, f"in a front leg at key {key}")
 
+    def test_the_horns_stay_out_of_the_neck(self):
+        """The horns stand free of the body's skin (trunk and neck in one) at rest, and at every key of Graze and Run."""
+        model = self.models[COW]
+        parts = surfaces(model, lambda i: i)
+        body = max(parts, key=len)
+        horns = [i for own in parts if len(own) == HORN_POINTS for i in own]
+        self.assertEqual(len(horns), 2 * HORN_POINTS)
+        faces = [f for f in model.faces if f[0] in body]
+        self.assertEqual(depth(model.points, horns, faces), {})
+        skin = Skinning(model.points, model.held, {*horns, *body})
+        for clip in ("Graze", "Run"):
+            for key in range(0, model.model.keys(clip), 3):
+                points = placed(model, skin, clip, key)
+                deep = [min(to_triangle(points[i], *(points[k] for k in f)) for f in faces) for i in depth(points, horns, faces)]
+                self.assertLessEqual(max(deep, default=0.0), POKE, f"{clip} key {key}: a horn is in the neck")
+
     def test_the_hens_thighs_stay_in_the_body(self):
         """The top of a thigh (inside the trunk at rest) stays in, and at a walk no more of a leg shows high on the side than at rest."""
         model = self.models[HEN]
@@ -242,8 +259,11 @@ class FarmClips(unittest.TestCase):
         self.assertLessEqual(min(lows), 0.005)
         self.assertGreaterEqual(pecks, 3)
         all_head = Skinning(model.points, model.held, head)
-        lowest = min(placed(model, all_head, "Peck", key)[i][1] for key in range(model.model.keys("Peck")) for i in head)
-        self.assertGreaterEqual(lowest, 0.0, "the comb or wattle goes under the floor")
+        for key, low in enumerate(lows):
+            lowest = min(placed(model, all_head, "Peck", key)[i][1] for i in head)
+            self.assertGreaterEqual(lowest, 0.0, "the comb or wattle goes under the floor")
+            if low < 0.01:
+                self.assertGreaterEqual(lowest, low, f"key {key}: the wattle or the comb lands before the beak")
 
     def test_the_peck_starts_and_ends_as_the_idle_starts(self):
         model = self.models[HEN].model
