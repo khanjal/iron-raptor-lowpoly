@@ -13,6 +13,8 @@ MODELS = Path(__file__).resolve().parents[1] / "site" / "models"
 ROTATION = 0.001                                                     # 1 - |dot| of the two quaternions (about 5 degrees); the original glitches were 0.007 to 0.4
 TRANSLATION = 0.001                                                  # metres
 ONCE = ("SitDown", "StandUp")                                        # played once, from one pose to another
+# Clips that are not loops: {GLB: clips}. The first-person hands come up from being put away (Raise) and go back there (Lower).
+ONE_SHOT = {"FP_Grey_01.glb": ("Raise", "Lower")}
 
 
 def read(path):
@@ -43,7 +45,7 @@ class ClipLoops(unittest.TestCase):
         for glb in sorted(MODELS.glob("*.glb")):
             doc, binary = read(glb)
             for anim in doc.get("animations", []):
-                if anim["name"] in ONCE:
+                if anim["name"] in ONCE + ONE_SHOT.get(glb.name, ()):
                     continue
                 for ch in anim["channels"]:
                     if ch["target"]["path"] not in ("rotation", "translation"):

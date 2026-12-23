@@ -14,6 +14,8 @@ from mathutils import Vector
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import common
 import gp_clips
+import cage_hands
+import fp_hands_looks
 import gp_seat
 import gp_transitions
 import kit_hands
@@ -136,7 +138,8 @@ class Body:
         """profile: (x, radius y, radius z) from inside the torso to the wrist; colours: one per band."""
         stops = [(.15, "spine_03"), (.19, f"upperarm_{side}"), (.425, f"upperarm_{side}"), (.51, f"lowerarm_{side}")]
         rings = [ellipse((sgn * x, .067, 1.441), ry, rz, 8, Y, Z) for x, ry, rz in profile]
-        self.s.loft(rings, lambda band, _s: colours[band], lambda p, _i: blend(abs(p.x), stops))
+        rows = self.s.loft(rings, lambda band, _s: colours[band], lambda p, _i: blend(abs(p.x), stops))
+        return [self.s.verts[i] for i in rows[-1]]              # the last ring, for a hand that comes out of it
 
     def leg(self, side, sgn, profile, colours):
         """profile: (z, centre y, radius x, radius y) from the hip down."""
@@ -181,6 +184,10 @@ class Body:
 
 
 # ==================================================================================================== the aliens with bodies of their own
+GREY_HAND_SIZE = 1.45           # the builder's skeleton is this much larger than GP_Grey_01: the cage hand's millimetres with it
+GREY_DOME, GREY_DOME_WIDTH = .6, .45   # the hand's end inside the arm: how far back and how wide, as shares of the arm end's half thickness
+
+
 def grey(body):
     skin = "alien_grey"
     h = {"chin": 1.545, "size": (1.0, 1.0, 1.0), "y": -.010}
@@ -198,15 +205,56 @@ def grey(body):
                    [(.82, .004, .040, .046), (.57, .000, .027, .028), (.53, -.010, .036, .038), (.49, .004, .028, .030), (.30, .030, .030, .034),
                     (.10, .038, .018, .020)], skin)
     for side, sgn in SIDES:
-        body.arm(side, sgn, [(.10, .024, .024), (.195, .031, .031), (.27, .022, .022), (.44, .018, .018), (.468, .030, .030), (.50, .020, .020),
+        end = body.arm(side, sgn, [(.10, .024, .024), (.195, .031, .031), (.27, .022, .022), (.44, .018, .018), (.468, .030, .030), (.50, .020, .020),
                              (.62, .024, .022), (.74, .016, .014)], [skin] * 7)
-        grey_hand(body, side, sgn, skin)
+        grey_hand(body, sgn, skin, end)
         flat_foot(body, side, sgn, skin)
 
 
-def grey_hand(body, side, sgn, colour):
-    """The hand of every Grey, GP_Grey_01 and grey_cast.py's: changed here, it changes on all of them. It starts at x = .728, inside the wrist."""
-    long_fingers(body, side, sgn, colour, ((.028, .150, .016), (.064, .175, .016), (.100, .140, .015)))
+def grey_hand(body, sgn, colour, end, ease=0.0):
+    """The light cage hand (cage_hands.py) of every Grey, GP_Grey_01 and grey_cast.py's: changed here, it changes on all of them. It is a closed shell
+    of its own, all of its wrist on the hand joint: its first ring lies on `end`, the last ring of the arm or cuff it comes out of, and behind that it
+    ends in a dome no farther from the wrist joint than the arm is thick, so that it turns in the arm like a ball joint (the carry clips bend the wrist
+    by a right angle). ease: how much larger than the skin's hand it is drawn (a glove), in metres."""
+    half = [(max(p[k] for p in end) - min(p[k] for p in end)) / 2 * 1000 / GREY_HAND_SIZE for k in (1, 2)]
+    shape = dict(fp_hands_looks.LOOKS["grey"]["shape"], lead=(-GREY_DOME * min(half), GREY_DOME_WIDTH))
+    look = dict(fp_hands_looks.LOOKS["grey"], shape=shape, arm=False, size=GREY_HAND_SIZE, wrist=half)
+    joints = {name: tuple(bone["head"]) for name, bone in kit_hands.BONES.items() if name.endswith("_l")}
+    hand = cage_hands.hand(joints, look, "light")
+    if ease:
+        swell(hand, ease)
+    if sgn < 0:
+        hand = cage_hands.mirrored(hand)
+    onto_ring(hand, end)
+    body.s.part()
+    ids = [body.s.vert(p, weight) for p, weight in zip(hand.verts, hand.weights)]
+    for corners, _part, _role in hand.faces:
+        body.s.face([ids[i] for i in corners], colour)
+    body.s.face([ids[i] for i in hand.wrist], colour)                      # the dome's end
+
+
+def swell(hand, ease):
+    """Every point but those of the two rings at the wrist, moved out along its normal. Each face counts by its angle at the point, so that where a
+    quad's diagonal runs does not matter and flat quads stay flat."""
+    normals = [Vector() for _ in hand.verts]
+    for corners, _part, _role in hand.faces:
+        points = [Vector(hand.verts[i]) for i in corners]
+        face = (points[1] - points[0]).cross(points[2] - points[0]).normalized()
+        for n, i in enumerate(corners):
+            normals[i] += face * (points[n - 1] - points[n]).angle(points[(n + 1) % 3] - points[n], 0.0)
+    kept = {*hand.rings[0], *hand.wrist}
+    hand.verts = [p if i in kept else tuple(Vector(p) + normals[i].normalized() * ease) for i, p in enumerate(hand.verts)]
+
+
+def onto_ring(hand, ring):
+    """The hand's first ring laid on the outline of `ring` (in y and z, at its x): each point at the angle it has about the ring's middle."""
+    middle = sum(ring, Vector()) / len(ring)
+    sides = [(Vector((a.y - middle.y, a.z - middle.z)), Vector((b.y - a.y, b.z - a.z))) for a, b in zip(ring, ring[1:] + ring[:1])]
+    for i in hand.rings[0]:
+        way = Vector((hand.verts[i][1] - middle.y, hand.verts[i][2] - middle.z))
+        reach = next(a.cross(edge) / way.cross(edge) for a, edge in sides
+                     if way.cross(edge) and -1e-4 <= a.cross(way) / way.cross(edge) <= 1.0001 and a.cross(edge) / way.cross(edge) > 0)
+        hand.verts[i] = (middle.x, middle.y + way.x * reach, middle.z + way.y * reach)
 
 
 def chain_weights(digit, side, sgn):
