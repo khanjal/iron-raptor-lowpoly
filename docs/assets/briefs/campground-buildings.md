@@ -109,7 +109,7 @@ Fixtures (`art/scripts/building_lamps.py`), each a lens with its housing, sunk 2
 | dome | 0.32 across, 0.09 deep | ceiling | cabin rooms (two in the office, between the beams), lookout cab |
 | caged | 0.27 across, 0.21 deep | ceiling or wall | bathhouse rooms |
 | strip | 1.6 x 0.11 x 0.07 | wall, over the mirrors | bathhouse basins |
-| wall (porch) | 0.16 x 0.24 x 0.15 | wall beside an outer door | bathhouse, cabin |
+| wall (porch) | 0.16 x 0.24 x 0.15 | wall beside an outer door | bathhouse, cabin (on a wooden block 1.5 cm past the plate all round, 9 cm deep, from a log's crest to inside the wall) |
 | pendant | shade 0.34 across, drop as given | ceiling or ridge | pavilion (drop 1.72) |
 
 Every lamp hangs 2.1 m or more over the floor people walk on, clear of door swings.

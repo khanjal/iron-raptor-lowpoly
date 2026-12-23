@@ -101,6 +101,7 @@ def lamps(width, depth, ceiling):
     out = building_lamps.Lamps()
     crest = FLOOR + 9 * cb.ROW + cb.LOG[2][1]
     logs = hb.HALF + cb.LOG[2][0]
+    block = cb.LOG[2][0] + 0.02              # from a log's crest to 2 cm inside the wall
     high = FLOOR + 1.2
     # the office's two, side by side on the partition's face by the front door: the room's own nearer the door
     office, porch = (5.44, 0.24), (5.44, 0.34)
@@ -111,8 +112,8 @@ def lamps(width, depth, ceiling):
         out.add("Office", "dome", at(x, sum(BEAMS[bay:bay + 2]) / 2, ceiling - CEILING_PROUD), switch=at(*office, high), switch_face="-x")
     out.add("Bunk", "dome", at(7.25, 1.85, ceiling - CEILING_PROUD), switch=at(5.56, 1.87, high), switch_face="+x")
     out.add("Bath", "dome", at(7.25, 5.15, ceiling), switch=at(5.56, 5.52, high), switch_face="+x")
-    out.add("Porch", "wall", at(3.45, -logs, crest), "-y", switch=at(*porch, high), switch_face="-x")
-    out.add("Porch", "wall", at(2.65, depth + logs, crest), "+y")
+    out.add("Porch", "wall", at(3.45, -logs, crest), "-y", switch=at(*porch, high), switch_face="-x", mount=block)
+    out.add("Porch", "wall", at(2.65, depth + logs, crest), "+y", mount=block)
     return out
 
 
