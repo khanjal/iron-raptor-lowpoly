@@ -14,9 +14,9 @@
   }
  },
  "GP_FarmerSpouse_01": {
-  "offset": 0.33712,
+  "offset": 0.41349,
   "seat": 0.45,
-  "chair": -0.0781,
+  "chair": -0.0017,
   "dangle": true,
   "events": {
    "SitDown": {
@@ -28,9 +28,9 @@
   }
  },
  "GP_FbiAgent_01": {
-  "offset": 0.32476,
+  "offset": 0.27376,
   "seat": 0.45,
-  "chair": -0.0182,
+  "chair": -0.0692,
   "dangle": false,
   "events": {
    "SitDown": {

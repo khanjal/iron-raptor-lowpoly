@@ -28,7 +28,9 @@ CALF_GAP = 0.045                        # standing: from the back of the calves 
 CALF_CLEAR = 0.012                      # sitting: from the seat's front edge to the back of the calves
 TAIL = 0.18                              # anything further behind the hip joint than this is a tail, not a seat
 LEG_BAND = (0.38, 0.47)                 # the heights at which a leg meets the seat's front edge
-BACKREST = 0.17                         # from the backside to the chair's middle, at most
+BACKREST = 0.119                        # from the backside to the chair's middle, at most: the backrest (0.164 behind it) is 4.5 cm clear
+BACK_TOP = 0.82                         # the backrest's top
+SHAPE = "Seated"                        # the shape key of skirts and coats pressed flat (kit_people.flatten_seat)
 HAND_SINK = 0.004
 THIGH_DEEP = (0.095, 0.125)             # the wrist off the thigh's bone before it is measured: trousers, a long skirt
 ON_THIGH = 0.5                          # the part of the way from hip to knee where a wrist rests
@@ -51,6 +53,19 @@ class Body:
         lead = np.array([self.skin.names[i] if i < len(self.skin.names) else "" for i in self.skin.dominant])
         corner = self.shares.argmax(axis=1)
         self.lead = lead[self.faces[:, corner]].ravel()
+
+        rest, flat, to_rig = [], [], rig.matrix_world.inverted()
+        for obj in clip_kit._meshes(rig):
+            m = to_rig @ obj.matrix_world
+            keys = obj.data.shape_keys
+            for v in obj.data.vertices:
+                rest.append((*(m @ v.co), 1.0))
+                flat.append((*(m @ (keys.key_blocks[SHAPE].data[v.index].co if keys else v.co)), 1.0))
+        self.rest, self.flat = np.array(rest), np.array(flat)
+
+    def press(self, share):
+        """Skirts and coats pressed flat by `share` (0..1) from here on."""
+        self.skin.co = self.rest + share * (self.flat - self.rest)
 
     def of(self, *starts):
         """Which points are led by a bone whose name starts so."""
@@ -151,6 +166,7 @@ def fit(rig, gp):
     if not clip_kit._meshes(rig):
         return None
     body = Body(rig)
+    body.press(0.0)
     gp.reset(rig)
     gp.standing(rig, 0.0)
     points = body.points()
@@ -159,7 +175,8 @@ def fit(rig, gp):
     stand_calf = float((-points[band, 1]).min())                    # the back of the legs at the seat's height
     found = {"lift": 0.0, "chair": 0.0, "offset": 0.0, "ankle": [0.0, 0.0], "dangle": False, "depth": [THIGH_DEEP[bool(rig.get("skirted"))]] * 2}
     seated_on = body.of("pelvis", "spine", "thigh", "calf")
-    seat_of = body.of("pelvis", "thigh")
+    leaning = body.of("pelvis", "spine", "thigh", "clavicle")
+    body.press(1.0)
     for _ in range(7):
         ahead, high, found["dangle"] = _feet(rig, gp, found, found["lift"])
         found["ankle"] = [ahead, high]
@@ -170,7 +187,7 @@ def fit(rig, gp):
         forward = -points[:, 1]
         hip = gp.seat_hip(rig)
         behind = -hip.y * rig.scale.x - TAIL
-        back = max(behind, float(forward[seat_of & (points[:, 2] < hip.z * rig.scale.x + found["lift"] + 0.1)].min()))
+        back = max(behind, float(forward[leaning & (points[:, 2] < BACK_TOP)].min()))
         shin = calf & (points[:, 2] > 0.36) & (points[:, 2] < 0.47)
         knee = -rig.pose.bones["calf_l"].head.y * rig.scale.x
         calf_back = float(forward[shin].min()) if shin.any() else knee - 0.07 * rig.scale.x

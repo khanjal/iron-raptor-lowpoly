@@ -212,6 +212,22 @@ def carrying_one(rig, t):
     turn(rig, "clavicle_r", y=-2.5 * breath)
     kit_hands.close(rig, -1, "grip")
     arm(rig, "r", -1, 74, swing=-3, bend=-8)
+    carry_ahead(rig)
+
+
+ONE_AHEAD = 0.27                                   # the carrying hand in front of the free one, metres at any size
+
+
+def carry_ahead(rig):
+    """Bring the right hand (as posed, hanging) ONE_AHEAD in front of the left one, its grip turned as it was."""
+    hand, free = rig.pose.bones["hand_r"], rig.pose.bones["hand_l"].head
+    turned = hand.matrix.to_3x3()
+    wrist = Vector((-free.x - 0.02, free.y - ONE_AHEAD / rig.scale.x, free.z + 0.1))
+    clip_kit.plant(rig, "upperarm_r", "lowerarm_r", "hand_r", wrist, turned, (-1.0, 1.0, 0.0))
+    for name in ("upperarm_r", "lowerarm_r", "hand_r"):
+        rig.pose.bones[name].location = (0, 0, 0)
+        rig.pose.bones[name].scale = (1, 1, 1)
+    bpy.context.view_layer.update()
 
 
 # Every clip is one and the same for every person: they share the skeleton and differ only in uniform size. A gait's speed is for one at scale 1

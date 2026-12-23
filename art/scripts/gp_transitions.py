@@ -39,6 +39,7 @@ class Move(NamedTuple):
     z: tuple                          # the same, up and down
     bump: tuple                       # keys of an extra height (armature units)
     lean: tuple                       # degrees forward
+    pressed: tuple                    # how flat skirts and coats are pressed (the shape key gp_seat.SHAPE)
     blend: tuple                      # how far every other bone is from the first pose to the last
     hands: tuple                      # how much the hands are on the thighs (0..1)
     head: tuple                       # (time, (yaw, pitch)) of the head, added to the poses'; +yaw to the person's left, +pitch up
@@ -56,6 +57,7 @@ SIT_DOWN = Move(
     z=((0.36, 0.0), (0.66, 0.4), (1.1, 1.0)),
     bump=((0.1, 0.0), (0.3, -0.02), (0.55, 0.0), (1.1, 0.0), (1.2, -0.008), (1.38, 0.0)),
     lean=((0.2, 0.0), (0.72, 44.0), (1.0, 30.0), (1.28, -3.0), (1.4, 0.0)),
+    pressed=((0.5, 0.0), (0.95, 1.0)),
     blend=((0.45, 0.0), (1.32, 1.0)),
     hands=((0.45, 0.0), (0.85, 1.0), (1.4, 1.0)),
     head=((0.04, (0.0, 0.0)), (0.32, (62.0, -18.0)), (0.5, (62.0, -18.0)), (0.82, (0.0, 0.0))),
@@ -72,6 +74,7 @@ STAND_UP = Move(
     z=((0.56, 0.0), (1.2, 1.0)),
     bump=((0.3, 0.0), (0.55, 0.012), (0.8, 0.0), (1.14, 0.0), (1.24, 0.012), (1.38, 0.0)),
     lean=((0.2, 0.0), (0.64, 44.0), (1.18, 3.0), (1.38, 0.0)),
+    pressed=((0.55, 1.0), (1.0, 0.0)),
     blend=((0.6, 0.0), (1.28, 1.0)),
     hands=((0.0, 1.0), (0.66, 1.0), (1.06, 0.0)),
     head=((0.0, (0.0, 0.0)), (0.3, (0.0, -12.0)), (0.55, (0.0, -6.0)), (1.05, (0.0, 0.0))),
@@ -153,6 +156,7 @@ def play(rig, t, gp, move):
     plant()
     if fit:                                                   # nothing passes through the seat on the way: the hips ride over it
         body = gp_seat.Body(rig)
+        body.press(curve(s, list(move.pressed)))
         for _ in range(6):
             rise = gp_seat.short_of(rig, gp, body, fit["chair"] - fit["offset"])
             if rise <= 0.001:
@@ -176,6 +180,14 @@ def record(rig, who):
     data[who] = {"offset": round(fit["offset"], 5), "seat": gp_seat.SEAT_TOP, "chair": round(fit["chair"], 4), "dangle": fit["dangle"],
                  "events": {name: move.events for name, move in MOVES.items()}}
     DATA.write_text(json.dumps(dict(sorted(data.items())), indent=1) + "\n", encoding="utf-8", newline="\n")
+
+
+def pressed(clip, t):
+    """How flat the seat of a skirt or coat is at t (0..1) of a clip."""
+    if clip in MOVES:
+        move = MOVES[clip]
+        return curve(t * move.seconds, list(move.pressed))
+    return 1.0 if clip == "Sit" else 0.0
 
 
 def clips(gp):

@@ -21,6 +21,7 @@ RATE = 60
 DATA = ROOT / "art" / "data" / "sit_moves.json"
 # the school chair of the library with its seat 0.45 m high: half its width, its back and front edge from its middle (+z is ahead)
 SEAT = {"top": .45, "bottom": .39, "half": .21, "back": -.18, "front": .224}
+BACKREST = {"front": -.17, "low": .6, "high": .8}       # the backrest's face from the chair's middle, and the heights it covers
 HANDS = ("hand", "thumb", "index", "middle", "ring", "pinky")
 ARMS = ("upperarm", "lowerarm", *HANDS)
 SINK = .01                      # metres cloth or a calf may go into the seat
@@ -34,16 +35,56 @@ def files():
     return [path for path in found if set(JOINS) <= set(glbrig.Model(path).clips)]
 
 
+def pressed_points(model):
+    """Skinned's points with the morph target of pressed skirts and coats applied (the same points where there is none)."""
+    doc, binary = model.model.doc, model.model.binary
+    out, moved = list(model.points), {}
+    at = {(tuple(round(c, 6) for c in p), skin): i for i, (p, skin) in enumerate(zip(model.points, model.held))}
+    for prim in doc["meshes"][0]["primitives"]:
+        if not prim.get("targets"):
+            continue
+        attributes = prim["attributes"]
+        position, joints, weights = (glbrig.accessor(doc, binary, attributes[n]) for n in ("POSITION", "JOINTS_0", "WEIGHTS_0"))
+        for p, j, w, delta in zip(position, joints, weights, glbrig.accessor(doc, binary, prim["targets"][0]["POSITION"])):
+            skin = tuple(sorted((bone, round(share / sum(w), 3)) for bone, share in zip(j, w) if share > 0))
+            moved[at[(tuple(round(c, 6) for c in p), skin)]] = tuple(c + d for c, d in zip(p, delta))
+    for i, p in moved.items():
+        out[i] = p
+    return out
+
+
+def pressed_share(model, clip, key):
+    """The morph weight of the first outfit at a key of a clip (keys as the bones', 60 a second)."""
+    doc = model.doc
+    animation = next(a for a in doc["animations"] if a["name"] == clip)
+    mesh_node = next(i for i, node in enumerate(doc["nodes"]) if node.get("mesh") == 0)
+    for channel in animation["channels"]:
+        if channel["target"] == {"node": mesh_node, "path": "weights"}:
+            sampler = animation["samplers"][channel["sampler"]]
+            times = [t[0] for t in glbrig.accessor(doc, model.binary, sampler["input"])]
+            values = [v[0] for v in glbrig.accessor(doc, model.binary, sampler["output"])]
+            now = key / RATE
+            return values[min(range(len(times)), key=lambda i: abs(times[i] - times[0] - now))]
+    return 0.0
+
+
 class Surface:
     """One person's faces, posed: the points of those near a place, each with the bone that leads it."""
 
     def __init__(self, model):
         self.model = model
         self.skin = Skinning(model.points, model.held, range(len(model.points)))
+        flat = pressed_points(model)
+        self.flat = Skinning(flat, model.held, range(len(model.points))) if flat != model.points else None
         self.mix = [(i / CUTS, j / CUTS, (CUTS - i - j) / CUTS) for i in range(CUTS + 1) for j in range(CUTS + 1 - i)]
 
     def corners(self, clip, key):
-        return self.skin.place(self.model.pose(clip, key))
+        matrices = self.model.pose(clip, key)
+        out = self.skin.place(matrices)
+        share = pressed_share(self.model.model, clip, key) if self.flat else 0.0
+        if share:
+            out = [tuple(a + share * (b - a) for a, b in zip(here, there)) for here, there in zip(out, self.flat.place(matrices))]
+        return out
 
     def near(self, corners, parts, box):
         """The points of the faces led by a bone `parts(name)` accepts that lie in box ((x0, x1), (y0, y1), (z0, z1))."""
@@ -178,6 +219,27 @@ class PeopleTransitions(unittest.TestCase):
                         deep, key = max((max((SEAT["top"] - p[1] for p in surface.near(corners, which, box)), default=0.0), key)
                                         for key, corners in posed)
                         self.assertLessEqual(deep, SINK, f"at {key / RATE:.2f} s")
+
+    def test_nothing_goes_through_the_backrest(self):
+        for name, surface in self.surfaces.items():
+            for clip in ("Sit", *JOINS):
+                with self.subTest(name, clip=clip):
+                    face = self.chair_at(name, clip) + BACKREST["front"]
+                    box = (-SEAT["half"], SEAT["half"]), (BACKREST["low"], BACKREST["high"]), (-2.0, face)
+                    deep = 0.0
+                    for key in range(0, surface.model.model.keys(clip), 8 if clip == "Sit" else 3):
+                        points = surface.near(surface.corners(clip, key), lambda _bone: True, box)
+                        deep = max([deep, *[face - p[2] for p in points]])
+                    self.assertLessEqual(deep, SINK)
+
+    def test_the_carrying_hand_is_in_front(self):
+        for name, model in self.models.items():
+            with self.subTest(name):
+                if "CarryOne" not in model.model.clips:
+                    continue
+                matrices = model.pose("CarryOne", 0)
+                ahead = {side: glbrig.apply(matrices[model.model.names.index(f"hand_{side}")], model.at(f"hand_{side}"))[2] for side in "lr"}
+                self.assertGreaterEqual(ahead["r"] - ahead["l"], .25)
 
     def test_sitting_is_on_the_seat(self):
         for name, surface in self.surfaces.items():

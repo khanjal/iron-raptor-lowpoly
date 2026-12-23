@@ -71,6 +71,7 @@ def coat(f, colour, look, seat=False):
     else:
         armholes(f, body, colour)
     ride(f, first, seat)
+    f.hangs = True
     return hit
 
 
