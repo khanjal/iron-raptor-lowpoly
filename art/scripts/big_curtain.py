@@ -118,14 +118,14 @@ class CurtainBuilding(Building):
         """Glass, rails and mullions of one side of storey k."""
         solids, z0 = self.fit[k], self.floor_z(k)
         loc = self.side_loc(side)
-        z = (z0, z0 + CEILING)
+        z = (z0, z0 + self.ceiling)
         stone = floor.get("stone", {}).get(side)
         opened = floor.get("open_sides", {}).get(side)
         seg = next(s for s in self.outline(k) if self.side(s) == side)
         openings = self.openings(k, seg)
         skip = [stone] if stone else []
         skip += [opened] if opened else []
-        low = z0 - (self.rise - CEILING) if k else z0
+        low = z0 - (self.rise - self.ceiling) if k else z0
         on_stone = self._on_stone(k, floor, side)
         for a, b in self._cut(self._span(side), skip):
             holes = [self._hole(o, z0) for o in openings if a < u_of(o) < b] + [h for h in on_stone if a < h[0] < b]
@@ -142,7 +142,7 @@ class CurtainBuilding(Building):
     def _infill(self, k, floor, side, span, holes):
         """What fills a stretch of storey k's side between the mullions: louvres, or glass and its rails."""
         solids, loc = self.fit[k], self.side_loc(side)
-        z = (self.floor_z(k), self.floor_z(k) + CEILING)
+        z = (self.floor_z(k), self.floor_z(k) + self.ceiling)
         if floor.get("louvres"):
             self._louvres(solids, loc, span, z)
             return
@@ -163,7 +163,7 @@ class CurtainBuilding(Building):
         """The dark band over the floor's slab, under storey k's glass."""
         solids, z0 = self.fit[k], self.floor_z(k)
         loc = self.side_loc(side)
-        z = (z0 - (self.rise - CEILING), z0)
+        z = (z0 - (self.rise - self.ceiling), z0)
         length = self.side_length(side)
         span = (-BAND_B[1], length + BAND_B[1]) if side in ("front", "back") else (EDGE, length - EDGE)
         stone = floor.get("stone_band", {}).get(side)
@@ -179,11 +179,11 @@ class CurtainBuilding(Building):
         seg = next(s for s in self.outline(k) if self.side(s) == side)
         house = self.style["curtain"].get("dock") if side == self._dock_side() else None
         for a, b in self._cut(self._stone_ends(seg, span), [house[0]] if house else []):
-            self._wall(self.fit[k], k, (seg.axis, seg.line, OUTER), (a, b), z, [], dado=False, out=seg.out)
+            self._wall(self.fit[k], k, (seg.axis, seg.line, self.outer_thickness), (a, b), z, [], dado=False, out=seg.out)
 
     def _stone_ends(self, seg, span):
         """A stone stretch as far as it goes: walls along x run over the corners, walls along y stop at their faces."""
-        over = -OUTER / 2 if seg.axis == "x" else OUTER / 2
+        over = -self.outer_thickness / 2 if seg.axis == "x" else self.outer_thickness / 2
         length = self.width if seg.axis == "x" else self.depth
         return max(span[0], over), min(span[1], length - over)
 
@@ -204,11 +204,11 @@ class CurtainBuilding(Building):
 
     def _corners(self, k, floor):
         z0 = self.floor_z(k)
-        low = z0 - (self.rise - CEILING) if k else z0
+        low = z0 - (self.rise - self.ceiling) if k else z0
         opened = floor.get("open_sides", {})
         for corner in ((False, False), (True, False), (False, True), (True, True)):
             here = "back" if corner[1] else "front"
-            top = z0 if here in opened else z0 + CEILING - 2 * UNDER
+            top = z0 if here in opened else z0 + self.ceiling - 2 * UNDER
             if top > low + 1e-3:
                 self._corner(self.fit[k], corner, (low - 2 * UNDER if k else low, top), cap=here not in opened)
 
@@ -216,21 +216,22 @@ class CurtainBuilding(Building):
         """The square columns behind the glass, from the floor below's ceiling to this one's."""
         spec = self.style["curtain"]
         z0 = self.floor_z(k)
-        low = z0 - (self.rise - CEILING) if k else z0
+        low = z0 - (self.rise - self.ceiling) if k else z0
         size, half = spec["column"], spec["column"] / 2
         near, far = EDGE, self.width - EDGE
         places = [(x, y) for x in (near + half, far - half) for y in (near + half, far - half)]
         places += [(u, y) for u in spec["columns"] for y in (near + half, self.depth - EDGE - half)]
         places += [(x, u) for u in spec["columns"] for x in (near + half, far - half)]
         for x, y in places:
-            self.fit[k].box((x - size / 2, x + size / 2), (y - size / 2, y + size / 2), (low - UNDER if k else low, z0 + CEILING - UNDER), self.colours[K_COLUMN])
+            up = (low - UNDER if k else low, z0 + self.ceiling - UNDER)
+            self.fit[k].box((x - size / 2, x + size / 2), (y - size / 2, y + size / 2), up, self.colours[K_COLUMN])
 
     # ----- stone and screens ------------------------------------------------------------------------------------------------
     def _stone_side(self, k, floor, side, seg):
         """The stone stretch of a side: a wall like any outside wall, with its doors and windows, and its band under the floor above."""
         span = floor["stone"][side]
         z0 = self.floor_z(k)
-        run = (seg.axis, seg.line, OUTER)
+        run = (seg.axis, seg.line, self.outer_thickness)
         openings = [o for o in self.openings(k, seg) if span[0] < u_of(o) < span[1]]
         ends = self._stone_ends(seg, span)
         house = self.style["curtain"].get("dock") if side == self._dock_side() else None
@@ -238,9 +239,9 @@ class CurtainBuilding(Building):
             own = [self._hole(o, z0) for o in openings if a < u_of(o) < b]
             if not k:                                          # the stone goes down to the ground, so a door has a sill
                 self._wall(self.fit[k], k, run, (a, b), (0.0, z0 - UNDER / 2), [], dado=False, out=seg.out)
-            self._wall(self.fit[k], k, run, (a, b), (z0, z0 + CEILING), own, out=seg.out)
+            self._wall(self.fit[k], k, run, (a, b), (z0, z0 + self.ceiling), own, out=seg.out)
         if house and not k:
-            self._housing(side, k, (0.0, z0 + CEILING))
+            self._housing(side, k, (0.0, z0 + self.ceiling))
         for o in openings:
             self._opening(k, run, o, seg)
 
@@ -272,7 +273,7 @@ class CurtainBuilding(Building):
         holes = [(u - width / 2, u + width / 2, base - UNDER / 2, base + height)]   # the sill just under the floor, not in one face with it
         for a0, a1, z0, z1 in self._pieces((u0, u1), (low, high), holes):
             if a1 - a0 > 1e-3 and z1 - z0 > 1e-3:
-                loc.box(self.fit[k], (a0, a1), (-OUTER / 2, OUTER / 2), (z0 - loc.floor, z1 - loc.floor), paint)
+                loc.box(self.fit[k], (a0, a1), (-self.outer_thickness / 2, self.outer_thickness / 2), (z0 - loc.floor, z1 - loc.floor), paint)
 
     def _on_stone(self, k, floor, side):
         """The hole in storey 2's glass where the dock's housing stands, with a rail on top of it."""
@@ -281,7 +282,7 @@ class CurtainBuilding(Building):
         (u0, u1), top = self.style["curtain"]["dock"]
         z = self.floor_z(0) + top
         self.side_loc(side).box(self.fit[k], (u0, u1), RAIL_B, (z, z + 0.06), self.colours[K_FRAME])
-        self._housing(side, k, (self.floor_z(0) + CEILING, self.floor_z(k) + CEILING))
+        self._housing(side, k, (self.floor_z(0) + self.ceiling, self.floor_z(k) + self.ceiling))
         return [(u0, u1, self.floor_z(0), z)]
 
     def _door_run(self, seg):
@@ -313,7 +314,7 @@ class CurtainBuilding(Building):
         """A glass wall inside the outline, facing `out` of the storey: (axis, line, u0, u1, openings)."""
         axis, line, u0, u1, openings = screen
         z0 = self.floor_z(k)
-        z = (z0, z0 + CEILING)
+        z = (z0, z0 + self.ceiling)
         mid = (GLASS_B[0] + GLASS_B[1]) / 2
         loc = bp.Local(at(axis, line, 0.0, mid), ALONG[axis][0], (0, -1) if axis == "x" else (-1, 0))
         holes = [self._hole(o, z0) for o in openings]
@@ -342,7 +343,7 @@ class CurtainBuilding(Building):
     def band(self, k):
         """The band between two storeys is glass and stone, which storey k's walls hold; here are the stair's and the shafts' walls through it."""
         z = self.floor_z(k)
-        height = (z - (self.rise - CEILING), z)
+        height = (z - (self.rise - self.ceiling), z)
         self.stair_liners(k, height, self.outline(k - 1))
         if k < self.n:
             self.lift_liners(k, height)
@@ -391,7 +392,7 @@ class CurtainBuilding(Building):
         n, deck = self.n, self.floor_z(self.n)
         solids = self.fit[n]
         loc = self.side_loc(side)
-        low = deck - (self.rise - CEILING)
+        low = deck - (self.rise - self.ceiling)
         span = self._span(side)
         h0, h1 = self._crown_heights(side, *span)
         self._sloped(solids, loc, span, GLASS_B, ((deck, deck), (deck + h0, deck + h1)), self.colours[K_GLASS])
@@ -424,7 +425,7 @@ class CurtainBuilding(Building):
             self._crown_side(side)
         for corner in ((False, False), (True, False), (False, True), (True, True)):
             h = self.crown_height(self.depth if corner[1] else 0.0)
-            self._corner(self.fit[n], corner, (deck - (self.rise - CEILING), deck + h + 0.07))
+            self._corner(self.fit[n], corner, (deck - (self.rise - self.ceiling), deck + h + 0.07))
 
     def roof(self):
         super().roof()

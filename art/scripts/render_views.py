@@ -122,5 +122,5 @@ def render(targets, out, views, head, size):
 
 if __name__ == "__main__":
     g = globals()
-    done = render(g["TARGETS"], Path(g.get("OUT") or ROOT / "out" / "compare"), g.get("VIEWS") or list(VIEW_DIRS), g.get("HEAD", False), g.get("SIZE", 512))
+    done = render(g["TARGETS"], Path(g.get("OUT") or ROOT / "out" / "compare").resolve(), g.get("VIEWS") or list(VIEW_DIRS), g.get("HEAD", False), g.get("SIZE", 512))
     print("render_views:", len(done), "images in", done[0].parent if done else "-")

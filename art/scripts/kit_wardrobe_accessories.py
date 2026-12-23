@@ -95,7 +95,7 @@ def badge(colour="gold"):
 def apron(colour="paint_white"):
     """A waist apron with its strings, lying on the front of a skirt."""
     def draw(f, _head):
-        rows = [(z, w * .55, front) for z, w, front, _back in skirt_rows(f, .43, (1.085, .026)) if z >= .47]
+        rows = [(z, w * .42, front) for z, w, front, _back in skirt_rows(f, .43, (1.085, .026)) if z >= .57]
         # the skirt's own front columns, a few millimetres out, weighted the same way and cut along the same diagonals, so it stays on the lap and
         # hangs over the knee with the skirt
         f.s.part()

@@ -412,17 +412,18 @@ def _tub(p, colour, x, y):
 
 
 def _freezer_lid(p, number, x0, x1):
-    """A framed clear lid hinged at the back of the deck."""
-    pivot = ((x0 + x1) / 2, 0.306, 0.912)
-    with p.part(f"Lid_{number}", pivot=pivot, axis="x", limit=-100.0):
+    """A framed clear lid lifted by its handle on the server's side (+Y) and hinged on the side of the sneeze guard, so it opens
+    away from the person scooping."""
+    pivot = ((x0 + x1) / 2, -0.298, 0.912)
+    with p.part(f"Lid_{number}", pivot=pivot, axis="x", limit=80.0):
         kit.frame(p, CHROME, road.rect(x0, -0.29, x1, 0.298), road.rect(x0 + 0.028, -0.262, x1 - 0.028, 0.27), "z", 0.915,
                   0.9007, bev=0.003)
         glass(p, "z", 0.908, road.rect(x0 + 0.026, -0.264, x1 - 0.026, 0.272))
-        road.pill(p, BLACK, (pivot[0] - 0.07, -0.276, 0.922), (pivot[0] + 0.07, -0.276, 0.922), 0.01)
-        rod(p, STEEL_DARK, (pivot[0] - 0.14, 0.306, 0.912), (pivot[0] + 0.14, 0.306, 0.912), 0.01, n=8)
+        road.pill(p, BLACK, (pivot[0] - 0.07, 0.284, 0.922), (pivot[0] + 0.07, 0.284, 0.922), 0.01)
+        rod(p, STEEL_DARK, (pivot[0] - 0.14, -0.298, 0.912), (pivot[0] + 0.14, -0.298, 0.912), 0.01, n=8)
     for dx in (-0.156, 0.156):
-        rod(p, STEEL_DARK, (pivot[0] + dx - 0.0115, 0.306, 0.912), (pivot[0] + dx + 0.0115, 0.306, 0.912), 0.01, n=8)
-        box(p, STEEL_DARK, (pivot[0] + dx - 0.01, 0.298, 0.898), (pivot[0] + dx + 0.01, 0.318, 0.91), r=0.002)
+        rod(p, STEEL_DARK, (pivot[0] + dx - 0.0115, -0.298, 0.912), (pivot[0] + dx + 0.0115, -0.298, 0.912), 0.01, n=8)
+        box(p, STEEL_DARK, (pivot[0] + dx - 0.01, -0.31, 0.898), (pivot[0] + dx + 0.01, -0.29, 0.91), r=0.002)
 
 
 def ice_cream_freezer():
