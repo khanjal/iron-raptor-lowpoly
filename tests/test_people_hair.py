@@ -1,5 +1,5 @@
-"""Hair hangs as one: pieces of a person's hair that touch at rest still touch in every clip and with the head turned or tilted, and hair that hangs
-past the neck goes into neither neck, shoulders nor chest."""
+"""Hair hangs as one: pieces of a person's hair that touch at rest still touch in every clip and with the head turned or tilted; long hair bends
+without any stretch of it being left behind, and goes into neither neck, shoulders nor chest."""
 
 import math
 import sys
@@ -10,11 +10,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import glbrig  # noqa: E402
 from peoplerig import PEOPLE, PALETTE, ROOT, Skinned, surfaces  # noqa: E402
 
-HEADS = ((70, 0), (-70, 0), (0, 35), (0, -40))     # degrees to the side and up
+# degrees to the side and up: turned, nodded and both together. 51 up is how far the head is from the chest in a crouch
+HEADS = ((70, 0), (-70, 0), (0, 35), (0, -40), (70, -40), (-70, -40), (70, 35), (-70, 35), (0, 51))
 KEYS = 8                                           # keys looked at in each clip
 TOUCH = .004                                       # m between two pieces that count as touching
 PARTED = .008                                      # m: touching pieces this far apart in a pose have come apart
 DEEP = .005                                        # m a piece of long hair may go into the body
+GROWN = .05                                        # m an edge of long hair may grow: longer, and one end has been left behind by the other
 CELL = .03                                         # m: the squares the body's faces are filed in
 LONG_HAIR = ("GP_Nordic_01",)
 BODY = ("spine", "clavicle", "upperarm", "pelvis", "neck")
@@ -93,6 +95,12 @@ def near(points, one, other, limit):
     return False
 
 
+def grown(rest, points, pieces):
+    """The most any edge of the hair is longer than at rest, in metres."""
+    edges = {(a, b) for piece in pieces for f in piece for a, b in ((f[0], f[1]), (f[1], f[2]), (f[2], f[0]))}
+    return max(math.dist(points[a], points[b]) - math.dist(rest[a], rest[b]) for a, b in edges)
+
+
 def joined(points, pieces, limit=TOUCH):
     return [(i, j) for i in range(len(pieces)) for j in range(i + 1, len(pieces)) if near(points, pieces[i], pieces[j], limit)]
 
@@ -133,6 +141,12 @@ class PeopleHair(unittest.TestCase):
             for name, points in poses(model):
                 apart = [(i, j) for i, j in together if not near(points, pieces[i], pieces[j], PARTED)]
                 self.assertEqual(apart, [], f"{asset['id']} {name}")
+
+    def test_long_hair_is_not_left_behind(self):
+        for asset in (a for a in PEOPLE if a["id"] in LONG_HAIR):
+            model, pieces = hair_of(asset)
+            for name, points in poses(model):
+                self.assertLessEqual(grown(model.points, points, pieces), GROWN, f"{asset['id']} {name}")
 
     def test_long_hair_stays_out_of_the_body(self):
         for asset in (a for a in PEOPLE if a["id"] in LONG_HAIR):

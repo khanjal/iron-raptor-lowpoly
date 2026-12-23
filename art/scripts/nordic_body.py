@@ -274,21 +274,34 @@ def cap(f, head):
     f.hidden.update(i for i in range(head["first"], head["skull"]) if all(covered(f.s.verts[v]) for v in f.s.faces[i]))
 
 
-# hair that hangs past the head passes from it to the chest over a hand and a half of its length, through the neck, so that it bends and never tears
-HAIR_STOPS = [(1.42, "spine_03"), (1.56, "neck_01"), (1.70, HEAD)]
+# Hair that hangs past the head passes from it to the chest over a hand and a half of its length, through the neck, so that it bends and never tears.
+# The head is up to 51 degrees back from the chest in a crouch: the sheet down the back takes that over several rings, and the locks, which lie on the
+# collar bones, take the chest's side of it higher up, so that a head turned and nodded does not carry them into the shoulders
+MANE_STOPS = [(1.40, "spine_03"), (1.565, "neck_01"), (1.73, HEAD)]
+LOCK_STOPS = [(1.46, "spine_03"), (1.56, "neck_01"), (1.70, HEAD)]
+RING_GAP = .058                  # the furthest apart two rings of the sheet may be where it bends
 
 
-def hair_weights(p, _i=0):
+def hanging(stops):
     """Gradually from the head, above, to the chest; below the collar bones it moves as what is under it does, so it neither sweeps through nor stands off."""
-    return blend(p.z, HAIR_STOPS if p.z > HAIR_STOPS[0][0] else TORSO_STOPS)
+    return lambda p, _i=0: blend(p.z, stops if p.z > stops[0][0] else TORSO_STOPS)
+
+
+hair_weights, lock_weights = hanging(MANE_STOPS), hanging(LOCK_STOPS)
 
 
 def mane(f, rows):
-    """A sheet of hair down the back: rows of (height, half width, middle y, half thickness), its edges wrapping forward."""
+    """A sheet of hair down the back: rows of (height, half width, middle y, half thickness), its edges wrapping forward (hardly at the nape, where
+    they would go into the neck)."""
+    fine = [rows[0]]
+    for above, below in zip(rows, rows[1:]):
+        parts = max(1, math.ceil((above[0] - below[0]) / RING_GAP - 1e-6)) if above[0] > MANE_STOPS[0][0] + .02 else 1
+        fine += [tuple(a + (b - a) * k / parts for a, b in zip(above, below)) for k in range(1, parts + 1)]
     rings = []
-    for z, w, y, t in rows:
+    for z, w, y, t in fine:
+        wrap = .006 if MANE_STOPS[0][0] < z < 1.60 else .022 if z < 1.72 else .010
         angles = (math.radians(45 * k + 22.5) for k in range(8))
-        rings.append([Vector((w * math.cos(a), y + t * math.sin(a) - (.022 if z < 1.72 else .010) * math.cos(a) ** 2, z)) for a in angles])
+        rings.append([Vector((w * math.cos(a), y + t * math.sin(a) - wrap * math.cos(a) ** 2, z)) for a in angles])
     f.s.loft(rings, HAIR, hair_weights)
 
 
@@ -301,19 +314,19 @@ def lock(f, sgn, path):
         along = (points[min(i + 1, len(points) - 1)] - points[max(i - 1, 0)]).normalized()
         across = along.cross(Vector(X)).normalized()
         rings.append(ellipse(point, t, w, 5, along.cross(across).normalized() * -1, across))
-    f.s.loft(rings, HAIR, hair_weights)
+    f.s.loft(rings, HAIR, lock_weights)
 
 
 def long_hair(f, head):
     """Very long and straight from a centre parting, behind the shoulders to the middle of the back."""
     c = head["chin"]
     cap(f, head)
-    mane(f, [(c + .165, .090, .066, .048), (c + .070, .110, .072, .050), (c - .030, .122, .096, .034), (1.46, .146, .150, .022),
-             (1.34, .140, .160, .020), (1.23, .122, .130, .016), (1.15, .088, .110, .008)])
+    mane(f, [(c + .170, .072, .056, .044), (c + .100, .090, .068, .052), (c - .030, .100, .098, .034), (1.46, .122, .158, .022),
+             (1.34, .134, .170, .020), (1.23, .120, .130, .016), (1.15, .088, .110, .008)])
     for sgn in (1, -1):
-        lock(f, sgn, [(.078, -.020, c + .180, .020, .009), (.093, .022, c + .110, .026, .013), (.098, .030, c + .050, .030, .014),
-                      (.103, .022, c + .010, .030, .015), (.108, .004, c - .025, .028, .015), (.116, -.028, 1.538, .024, .014), (.120, -.064, 1.510, .019, .013),
-                      (.114, -.093, 1.470, .015, .012), (.108, -.112, 1.426, .011, .010), (.102, -.124, 1.385, .005, .007)])
+        lock(f, sgn, [(.078, -.020, c + .180, .020, .009), (.093, .022, c + .110, .026, .013), (.100, .030, c + .050, .030, .014),
+                      (.108, .022, c + .010, .030, .015), (.116, .004, c - .025, .028, .015), (.126, -.028, 1.538, .024, .014), (.130, -.064, 1.510, .019, .013),
+                      (.122, -.098, 1.470, .015, .012), (.112, -.114, 1.426, .011, .010), (.104, -.126, 1.385, .005, .007)])
 
 
 # ------------------------------------------------------------------------------------------------ the whole figure
