@@ -3,7 +3,7 @@
     import runpy
     runpy.run_path(r"<repo>/tools/build_site_assets.py", init_globals={"GROUPS": ["cars"]}, run_name="__main__")
 
-GROUPS names entries of tools/catalog.py BUILD (ONLY=["cow"] limits an animals or people group to those keys) (default: all, but each group is its own call in practice: a group takes from a few seconds to a
+GROUPS names entries of tools/catalog.py BUILD (ONLY=["cow"] limits an animals or people group to those keys, a static group to those generator names) (default: all, but each group is its own call in practice: a group takes from a few seconds to a
 minute and the MCP gives up on a long call). For every group it runs the art script with the group's settings, writes a GLB for each wanted model
 into site/models/ and a small JSON of facts about it into out/meta/ (tools/make_manifest.py turns those into site/manifest.json), then removes
 what it built.
@@ -12,9 +12,14 @@ The Blender file may be shared with other work, so a build never touches what it
 (common.configure(prefix=...)) that no other collection, object or mesh has, and deleted again by that prefix; the rigged groups (animals, people, insects, aliens)
 are built under their own names, which nothing else in the file uses, and only those collections are removed. The scene's fps and frame range, the
 selection and the active object are put back.
+
+Without Blender's window, with its Python module (bpy): python tools/build_site_assets.py --groups bld_shed,people --only farmer (PART=2/4 in the environment
+takes every fourth group from the second).
 """
 
+import argparse
 import importlib
+import os
 import runpy
 import sys
 from pathlib import Path
@@ -87,13 +92,14 @@ class SceneGuard:
 
 def build_static(g):
     """A group of static (or part-carrying) props: run the art script, which hands every finished model to common.export_fbx, which writes the GLB."""
-    common.configure(reset=True, out=str(ROOT / "out"), glb=str(MODELS), formats="glb", only=set(g["ids"]), prefix=PREFIX)
+    ids = [i for i in g["ids"] if not ONLY or i in ONLY]
+    common.configure(reset=True, out=str(ROOT / "out"), glb=str(MODELS), formats="glb", only=set(ids), prefix=PREFIX)
     try:
         runpy.run_path(str(SCRIPTS / g["script"]), init_globals=dict(g.get("globals", {})), run_name="__main__")
     finally:
         purge_prefix(PREFIX)
         common.configure(reset=True)
-    return g["ids"]
+    return ids
 
 
 def build_people(g):
@@ -253,8 +259,23 @@ def build_sea(g):
     return done
 
 
+def command_line(argv, env):
+    """(GROUPS, ONLY) as --groups and --only give them, each None when not given; other arguments (Blender's own) are left alone. PART=i/N keeps every Nth group."""
+    ap = argparse.ArgumentParser(add_help=False, allow_abbrev=False)
+    ap.add_argument("--groups", type=lambda s: s.split(","))
+    ap.add_argument("--only", type=lambda s: s.split(","))
+    options = ap.parse_known_args(argv)[0]
+    groups = options.groups
+    if groups and env.get("PART"):
+        part, of = (int(n) for n in env["PART"].split("/"))
+        groups = groups[part - 1::of]
+    return groups, options.only
+
+
 if __name__ == "__main__":
-    wanted = globals().get("GROUPS") or list(catalog.BUILD)
+    asked, only = command_line(sys.argv[1:], os.environ)
+    ONLY = only or ONLY
+    wanted = globals().get("GROUPS") or (list(catalog.BUILD) if asked is None else asked)
     for name in wanted:
         g = catalog.BUILD[name]
         kind = g.get("kind", "static")

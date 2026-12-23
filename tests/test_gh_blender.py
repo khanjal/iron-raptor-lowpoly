@@ -1,0 +1,99 @@
+"""tools/gh_blender.py with a fake git and gh: what it refuses, how it finds its run and what it does with a failed one."""
+
+import io
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+from contextlib import redirect_stderr, redirect_stdout
+from pathlib import Path
+from unittest import mock
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+import blender_job
+import gh_blender
+
+
+class Fake:
+    """Answers the commands the tool runs; keeps them in `lines`."""
+
+    def __init__(self, head="a" * 40, remote="a" * 40, dirty="", conclusion="success", listed_after=0, no_artifact=False):
+        self.head, self.remote, self.dirty, self.conclusion = head, remote, dirty, conclusion
+        self.listed_after, self.no_artifact = listed_after, no_artifact
+        self.lines = []
+
+    def __call__(self, args, check=True):
+        self.lines.append(args)
+        out, code = "", 0
+        if args[:2] == ["git", "rev-parse"]:
+            out = "my/branch\n" if "--abbrev-ref" in args else self.head + "\n"
+        elif args[:2] == ["git", "status"]:
+            out = self.dirty
+        elif args[:2] == ["git", "ls-remote"]:
+            out = f"{self.remote}\trefs/heads/my/branch\n" if self.remote else ""
+        elif args[1:3] == ["run", "list"]:
+            self.listed_after -= 1
+            title = "Blender job other" if self.listed_after >= 0 else "Blender job abc"
+            out = json.dumps([{"databaseId": 7, "displayTitle": title, "url": "u"}])
+        elif args[1:3] == ["run", "view"]:
+            out = "a log line\nthe failure\n" if "--log-failed" in args else json.dumps({"status": "completed", "conclusion": self.conclusion})
+        elif args[1:3] == ["run", "download"]:
+            code = int(self.no_artifact)
+        return subprocess.CompletedProcess(args, code, out, "")
+
+    def gh(self, *words):
+        return [line for line in self.lines if line[:3] == ["gh", *words]]
+
+
+class Tool(unittest.TestCase):
+    def go(self, fake, argv=("tools/clip_check.py",), clock=None):
+        out, err = io.StringIO(), io.StringIO()
+        with tempfile.TemporaryDirectory() as temp, redirect_stdout(out), redirect_stderr(err), \
+                mock.patch.object(blender_job, "check_script", lambda value, root: value):
+            code = gh_blender.main(list(argv), run=fake, sleep=lambda s: None, clock=clock or (lambda: 0.0), job_id="abc", root=Path(temp))
+        return code, out.getvalue(), err.getvalue()
+
+    def test_dispatches_finds_and_downloads(self):
+        fake = Fake(listed_after=2)
+        code, out, _ = self.go(fake, ["tools/clip_check.py", "--outputs", "out/x", "--", "a b.glb", "--clips", "Walk"])
+        self.assertEqual(code, 0)
+        dispatch = fake.gh("workflow", "run")[0]
+        self.assertIn("args='a b.glb' --clips Walk", dispatch)
+        self.assertIn("outputs=out/x", dispatch)
+        self.assertIn("id=abc", dispatch)
+        self.assertEqual(dispatch[dispatch.index("--ref") + 1], "my/branch")
+        self.assertEqual(len(fake.gh("run", "list")), 3)
+        self.assertIn("blender-job-abc-part-1", fake.gh("run", "download")[0])
+        self.assertIn("run 7 on my/branch", out)
+
+    def test_refuses_what_the_runner_would_not_see(self):
+        for fake in (Fake(remote=""), Fake(remote="b" * 40), Fake(dirty=" M tools/clip_check.py\n")):
+            code, _, err = self.go(fake)
+            self.assertEqual(code, 2, err)
+            self.assertEqual(fake.gh("workflow", "run"), [])
+
+    def test_a_failed_run_shows_the_log(self):
+        fake = Fake(conclusion="failure")
+        code, out, _ = self.go(fake)
+        self.assertEqual(code, 1)
+        self.assertIn("the failure", out)
+        self.assertEqual(len(fake.gh("run", "download")), 1)
+
+    def test_parts_download_apart(self):
+        fake = Fake(no_artifact=True)
+        code, out, _ = self.go(fake, ["tools/clip_check.py", "--parts", "2"])
+        self.assertEqual(code, 1)
+        self.assertEqual(len(fake.gh("run", "download")), 2)
+        self.assertIn("part-2", out)
+
+    def test_a_run_that_never_shows(self):
+        ticks = iter(range(0, 10_000, 100))
+        code, _, err = self.go(Fake(listed_after=99), clock=lambda: next(ticks))
+        self.assertEqual(code, 2)
+        self.assertIn("did not show up", err)
+
+
+if __name__ == "__main__":
+    unittest.main()

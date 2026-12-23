@@ -1,0 +1,41 @@
+# TEMPORARY: proves blender-job.yml before it is on the default branch; removed before the merge.
+name: Blender proof
+on:
+  push:
+    branches: [ci/blender-jobs]
+permissions:
+  contents: read
+jobs:
+  proof:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - id: build
+            script: tools/build_site_assets.py
+            args: --groups farm_bucket,bld_shed,people --only farmer,GT_Bucket_01,FM_Shed_Weathered_01,FM_Shed_Weathered_Damaged_01
+            outputs: site/models
+          - id: measure
+            script: tools/clip_check.py
+            args: site/models/GP_Farmer_01.glb --json out/measure/farmer.json
+            outputs: out/measure
+          - id: workbench
+            script: art/scripts/film_strip.py
+            args: site/models/GP_Farmer_01.glb out/film --clips Walk --views angle --single 0.25
+            outputs: out/film
+            graphics: true
+          - id: workbench-bare
+            script: art/scripts/film_strip.py
+            args: site/models/GP_Farmer_01.glb out/film --clips Walk --views angle --single 0.25
+            outputs: out/film
+          - id: cycles
+            script: art/scripts/film_strip.py
+            args: site/models/GP_Farmer_01.glb out/film --clips Walk --views angle --single 0.25 --engine cycles
+            outputs: out/film
+    uses: ./.github/workflows/blender-job.yml
+    with:
+      script: ${{ matrix.script }}
+      args: ${{ matrix.args }}
+      outputs: ${{ matrix.outputs }}
+      graphics: ${{ matrix.graphics || false }}
+      id: ${{ matrix.id }}
