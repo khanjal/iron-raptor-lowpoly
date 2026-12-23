@@ -102384,20 +102384,27 @@
    "type": "people/alien/reptilian",
    "tags": [
     "alien",
-    "crest",
+    "black-with-red-bands",
+    "desert-sand",
+    "forest",
     "green",
+    "horns",
     "humanoid",
+    "lizard",
+    "pale-cave",
+    "river-gray-green",
+    "river-grey-green",
     "scaled",
     "sci-fi",
     "tail"
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2260,
+   "triangles": 2490,
    "size": [
-    0.852,
+    0.848,
     2.012,
-    1.286
+    1.373
    ],
    "glb": "models/GP_Reptilian_01.glb",
    "thumb": "thumbs/GP_Reptilian_01.png",
@@ -102429,7 +102436,7 @@
      "seconds": 0.7
     },
     "Jog": {
-     "speed": 2.85,
+     "speed": 2.86,
      "seconds": 0.6667
     },
     "PlayerWalk": {
@@ -102437,11 +102444,11 @@
      "seconds": 0.6333
     },
     "Run": {
-     "speed": 5.07,
+     "speed": 5.08,
      "seconds": 0.6333
     },
     "Sprint": {
-     "speed": 6.55,
+     "speed": 6.56,
      "seconds": 0.5333
     },
     "CrouchWalk": {
@@ -102456,14 +102463,119 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Skin",
-     "swatch": 50,
-     "hex": "#4F7A32"
+     "part": "Back and sides",
+     "swatch": 91,
+     "hex": "#3F5F46",
+     "with": [
+      101
+     ]
+    },
+    {
+     "part": "Bands",
+     "swatch": 36,
+     "hex": "#4A3322"
     },
     {
      "part": "Belly",
-     "swatch": 101,
-     "hex": "#6F7F4A"
+     "swatch": 60,
+     "hex": "#D9C9A8"
+    },
+    {
+     "part": "Belly lines",
+     "swatch": 21,
+     "hex": "#B79A6A"
+    },
+    {
+     "part": "Horns and claws",
+     "swatch": 55,
+     "hex": "#7A7064",
+     "with": [
+      17
+     ]
+    },
+    {
+     "part": "Eyes",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Forest",
+     "hex": "#3F5F46",
+     "swap": {}
+    },
+    {
+     "name": "Desert sand",
+     "hex": "#A87F52",
+     "swap": {
+      "91": "#A87F52",
+      "101": "#C6A270",
+      "36": "#6E4A30",
+      "60": "#EBDDB9",
+      "21": "#C9AE7E",
+      "55": "#7E654A",
+      "17": "#EFE6CC",
+      "42": "#C2641C"
+     },
+     "also": [
+      101,
+      17
+     ]
+    },
+    {
+     "name": "River gray-green",
+     "hex": "#47564F",
+     "swap": {
+      "91": "#47564F",
+      "101": "#6C7D70",
+      "36": "#27312C",
+      "60": "#C4C6A8",
+      "21": "#989C80",
+      "55": "#53564E",
+      "17": "#C9C5AE",
+      "42": "#C8AE34"
+     },
+     "also": [
+      101,
+      17
+     ]
+    },
+    {
+     "name": "Black with red bands",
+     "hex": "#1F1D20",
+     "swap": {
+      "91": "#1F1D20",
+      "101": "#36302F",
+      "36": "#B23A2C",
+      "60": "#8C6456",
+      "21": "#5E403A",
+      "55": "#2C2729",
+      "17": "#B9AC98",
+      "42": "#E69A24"
+     },
+     "also": [
+      101,
+      17
+     ]
+    },
+    {
+     "name": "Pale cave",
+     "hex": "#D5C3B8",
+     "swap": {
+      "91": "#D5C3B8",
+      "101": "#E5D5CA",
+      "36": "#B98F8A",
+      "60": "#F3E8DE",
+      "21": "#D8C0B4",
+      "55": "#C3B0A0",
+      "17": "#F4EDDF",
+      "42": "#94302A"
+     },
+     "also": [
+      101,
+      17
+     ]
     }
    ]
   },
