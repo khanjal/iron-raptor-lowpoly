@@ -167,7 +167,7 @@ def held_crate(rig, t, chest=None):
         wrist = Vector((sgn * out, at.y, at.z + 0.004 * breath))
         forward = Matrix.Rotation(math.radians(sgn * 80), 3, "Y") @ Matrix.Rotation(math.radians(-sgn * 90), 3, "Z")     # palms facing each other
         clip_kit.plant(rig, f"upperarm_{side}", f"lowerarm_{side}", f"hand_{side}", wrist,
-                       forward @ rig.data.bones[f"hand_{side}"].matrix_local.to_3x3(), (sgn, 1.0, 0.0))
+                       forward @ rig.data.bones[f"hand_{side}"].matrix_local.to_3x3(), (sgn, 1.0 - 12 * rig.get("girth", 0.0), 0.0))
 
 
 def carrying(rig, t):
@@ -513,10 +513,11 @@ def crouch_arms(rig, swing=0.0):
         kit_hands.close(rig, sgn, "relaxed")
         turn(rig, f"clavicle_{side}", y=sgn * 2)
         shoulder = rig.pose.bones[f"upperarm_{side}"].head
-        wrist = Vector((sgn * 0.25, min(knee - 0.05, shoulder.y - 0.06) - sgn * swing, shoulder.z + over + sgn * 0.3 * swing))
+        girth = rig.get("girth", 0.0)                                 # a broad one holds its arms further from its chest
+        wrist = Vector((sgn * (0.25 + girth), min(knee - 0.05, shoulder.y - 0.06) - sgn * swing, shoulder.z + over + sgn * 0.3 * swing))
         ahead = Matrix.Rotation(math.radians(22), 3, "X") @ Matrix.Rotation(math.radians(-sgn * 90), 3, "Z")     # fingers ahead and a little down
         clip_kit.plant(rig, f"upperarm_{side}", f"lowerarm_{side}", f"hand_{side}", wrist,
-                       ahead @ rig.data.bones[f"hand_{side}"].matrix_local.to_3x3(), (sgn, 0.7, -0.2))
+                       ahead @ rig.data.bones[f"hand_{side}"].matrix_local.to_3x3(), (sgn, 0.7 - 6 * girth, -0.2))
 
 
 def chest_to_crate(rig):

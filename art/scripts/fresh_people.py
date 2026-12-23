@@ -287,6 +287,7 @@ def reptilian_shape(name):
         import reptilian_body
         import reptilian_shapes
         reptilian_body.reptilian(body, reptilian_shapes.LOOKS[name])
+        body.grown_marks = True                        # nostrils, ear drums and scars grow with the head
     return draw
 
 
@@ -413,7 +414,7 @@ def assemble(key, coll):
         rig[trait] = value
     body = Body()
     make(body)
-    body.s.grow_head(head_size)
+    body.s.grow_head(head_size, marks=getattr(body, "grown_marks", False))
     humanoid_rig.add_eyes(rig, grown_eyes(body.eyes, head_size))
     humanoid_rig.add_hand_slots(rig)
     mesh = body.s.make(pid, coll)

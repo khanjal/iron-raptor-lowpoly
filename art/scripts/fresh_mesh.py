@@ -223,18 +223,32 @@ class Skin:
 
     def _mend(self, faces, colours, numbers, made):
         """Split the faces beside a cut at the points the cut put on their edges, so that both sides share them: a point on one side only is shut at
-        rest and opens as the skin bends. made: {(end, end, x, y, z): point}, in the order the points were made."""
-        used = {i for ring in faces for i in ring}
+        rest and opens as the skin bends. made: {(end, end, x, y, z): point}, in the order the points were made. A point's home is the first corners
+        it came from: it is put into every edge between points of that home that it lies on, however many cuts crossed the same edge."""
+        home = {}
         for (a, b, *_), new in made.items():
-            if new not in used:
-                continue
+            home[new] = home.get(a, {a}) | home.get(b, {b})
+        used = {i for ring in faces for i in ring}
+        for new in [point for point in made.values() if point in used]:
             for at in range(len(faces)):
-                pieces = _split_edge(faces[at], {a, b}, new)
-                if pieces:
-                    faces[at] = pieces[0]
-                    faces += pieces[1:]
-                    colours += [colours[at]] * (len(pieces) - 1)
-                    numbers += [numbers[at]] * (len(pieces) - 1)
+                ring = faces[at]
+                for a, b in zip(ring, ring[1:] + ring[:1]):
+                    if home.get(a, {a}) <= home[new] and home.get(b, {b}) <= home[new] and self._lies_on(new, a, b):
+                        pieces = _split_edge(ring, {a, b}, new)
+                        if pieces:
+                            faces[at] = pieces[0]
+                            faces += pieces[1:]
+                            colours += [colours[at]] * (len(pieces) - 1)
+                            numbers += [numbers[at]] * (len(pieces) - 1)
+                            break
+
+    def _lies_on(self, point, a, b):
+        """Whether vertex `point` is on the edge from a to b, between its ends."""
+        p, q, r = (self.verts[i] for i in (point, a, b))
+        along, way = [r[k] - q[k] for k in range(3)], [p[k] - q[k] for k in range(3)]
+        length = sum(c * c for c in along)
+        t = sum(w * c for w, c in zip(way, along)) / length if length else 0.0
+        return .001 < t < .999 and sum((w - c * t) ** 2 for w, c in zip(way, along)) < 1e-10
 
     def _cut_face(self, ring, inlay, colour, shade):
         """[(corners, swatch)] that one face is cut into by the inlay (outline, axes, made); empty when the inlay misses it."""
@@ -272,9 +286,12 @@ class Skin:
             if (b, a) not in edges:
                 self.face((a, b, out[b], out[a]), colour)
 
-    def grow_head(self, size, pivot=(0.0, 0.0, 1.56)):
-        """Scale everything on the Head bone about the chin; a vertex partly on it moves by that part."""
+    def grow_head(self, size, pivot=(0.0, 0.0, 1.56), marks=False):
+        """Scale everything on the Head bone about the chin; a vertex partly on it moves by that part. marks: the details cut into the head grow with
+        it (they are cut later, from outlines drawn on the head as it was)."""
         centre = Vector(pivot)
+        if marks:
+            self.inlays = [self._grown(inlay, size, centre) for inlay in self.inlays]
         for i, weights in enumerate(self.weights):
             share = sum(weights.get(bone, 0.0) for bone in ("Head", "Eye_L", "Eye_R")) / sum(weights.values())
             self.verts[i] = centre + (self.verts[i] - centre) * (1.0 + (size - 1.0) * share)
@@ -288,6 +305,15 @@ class Skin:
             return fallback if loc is None else loc.y
 
         return hit
+
+    def _grown(self, inlay, size, centre):
+        """The inlay as it lies on a head grown by size about centre; one on anything else comes back as it is."""
+        span, outline, colour, where, axes, groove = inlay
+        if not span or any(set(self.weights[i]) != {"Head"} for i in self.faces[span[0]]):
+            return inlay
+        outline = [tuple(centre[axis] + (value - centre[axis]) * size for axis, value in zip(axes, point)) for point in outline]
+        there = where and (lambda c, where=where: where(centre + (c - centre) / size))
+        return span, outline, colour, there, axes, groove
 
     def inward(self):
         """The numbers of the faces wound the wrong way round, so that their front faces into the solid. Judged one surface at a time."""
