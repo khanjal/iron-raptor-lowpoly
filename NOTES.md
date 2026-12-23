@@ -817,6 +817,17 @@ their own nodes, listed under `surfaces`. The car, the astronaut, the duck, the 
 - **Not done:** headless `bpy` only (no Blender MCP); not tried in a game engine; the renders are from one side each.
 - The site goes to 1,810 models.
 
+## Five more Greys (2026-12-22)
+
+GP_Grey_02 to GP_Grey_06 (brief `docs/assets/briefs/grey.md`; `art/scripts/grey_cast.py`, `grey_forms.py`, `grey_clothes.py`; names and paints in `tools/catalog_greys.py`): worker, leader, elder, scout and medic, 1.15 to 1.75 m tall and 2,318 to 2,494 triangles, each with a head, eyes, build and posture of its own, on the shared skeleton with all fifteen clips. GP_Grey_01 is unchanged. The site goes to 1,839 models.
+
+- **One hand for all six:** `fresh_people.grey_hand`. A new Grey hand goes in there, and the six are rebuilt.
+- **Clothes** are drawn as separate pieces and joined to the body, because the browser reads every mesh of a person as an outfit.
+- **Capes and straps lie on the body:** `ring_cape` puts the columns of the chest and back 8 mm off the garment under them, with that garment's own weights, so that they bend with it; only the part over the arms hangs free.
+- **Robe and coat** follow the wardrobe's skirts (two walls, `skirted`). Their walls cross over a bent knee, so inside and outside are painted alike.
+- **Checked:** every key of every clip for surfaces that cross and did not at rest, against GP_Grey_01 and GP_Nordic_01 as the measure; the people's tests.
+- **Weak:** in a crouch the thighs fold into the belly, as on GP_Grey_01, most on the worker's pot belly; the scout's hands touch the point of the cape in CrouchWalk; the medic's kicked-up shin grazes the inside of the hem in a run. Not tried in a game engine.
+
 ## Tests run in parts on GitHub (2026-12-22)
 
 - `tests.yml` runs the unit tests as four jobs (`tools/run_tests.py --part I/N`), the site check as one, and the tests that need `bpy` as one (`bpy` 5.2.3 from PyPI, hashes in
@@ -861,4 +872,4 @@ AD_GreySlate_01 (`art/scripts/grey_slate.py`, built with `alien_dev_grey.py`; br
 - **Not done:** not tried in a game engine or in VR; the clips are the shared ones, so Creep walks upright on its legs and does not crawl.
 - The first review found faults that only show in motion: the hood crumpled over the face when the head turned, the tears of light in the two robes opened to 150 mm in a sprint, Brim's head came through the collar, Creep's arms through a lick of the mane. `tests/test_shadow_fit.py` holds all four, in every clip.
 - For Creep the test for background round the neck (`tests/test_people_neck.py`) looks only at the lower part of the neck: its head hangs in front of the shoulders, so there is open air above that.
-- The site goes to 1,839 models.
+- The site goes to 1,844 models.
