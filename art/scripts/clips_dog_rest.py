@@ -400,8 +400,8 @@ _COLLIE = _legs_as((-22.0, 90.0, -6.0), (-17.0, 72.0, 0.0), (-55.0, 70.0, -50.0)
                    neck_fold=59.0, head_fold=25.0, ear_r=(40.0, 80.0, 0.0), via_RF=(0.0, 30.0), **_CURLED)
 SLEEP_BREED = {
     "dog_collie": _COLLIE, "dog_collie_merle": _COLLIE, "dog_collie_brindle": _COLLIE,
-    "dog_bulldog": _legs_as((0.0, 80.0, 20.0), (20.0, 60.0, -20.0), (0.0, 80.0, 20.0), (0.0, 60.0, -20.0), 0.025, 0.033, (0.0, -30.0), (0.0, 60.0),
-                            via_RF=(0.0, 30.0), start_RF=0.46, start_LH=0.56, start_RH=0.72, neck_fold=20.0, head_fold=18.0, start_neck=0.58),
+    "dog_bulldog": _legs_as((0.0, 80.0, 20.0), (20.0, 60.0, -20.0), (0.0, 80.0, 20.0), (0.0, 60.0, -20.0), 0.025, 0.033, (0.0, -30.0), (0.0, 30.0),
+                            via_RF=(0.0, 30.0), start_RF=0.66, start_LH=0.50, start_RH=0.55, neck_fold=20.0, head_fold=18.0, start_neck=0.58, via_neck=-30.0),
     "dog_beagle": _legs_as((24.0, 70.0, 0.0), (38.0, 36.0, -28.0), (-62.0, 66.0, -30.0), (-63.0, 68.0, -28.0), 0.047, 0.080, via_rh=(-30.0, 0.0),
                            neck_fold=65.0, head_fold=25.0, ear_r=(-60.0, 0.0, 0.0), tail_curl=-40.0, tail_swing=-60.0, via_RF=(0.0, 30.0), **_CURLED),
     "dog_dachshund": _legs_as((24.0, 70.0, 24.0), (10.0, 72.0, 28.0), (10.0, 30.0, -84.0), (-25.0, 40.0, -44.0), 0.024, 0.014,
@@ -676,6 +676,30 @@ def _round_the_legs(rig, q, t):
         _about_body(rig, "Tail1", roll, x=q["via_wag"] * swell)
 
 
+def _levelling(tau):
+    """How much the rump is tipped down at tau: all the way, fading out before the dog lies as it sleeps."""
+    return 1.0 - _phase(tau, 0.84, 0.96)
+
+
+def _level_rump(rig, legs, share):
+    """Between the two poses the rump can ride higher than the back or chest: tip it down until it is as low (the weight only goes down).
+    `share` fades this out before the dog lies as it sleeps."""
+    held = rig.pose.bones["Hips"].matrix_basis.copy()
+
+    def up(angle):
+        rig.pose.bones["Hips"].matrix_basis = held
+        kit.update()
+        kit.turn(rig, "Hips", x=-angle)
+        return _lowest(rig, legs, ["Hips"]) - min(_lowest(rig, legs, ["Chest"]), _lowest(rig, legs, ["Spine"]))
+
+    low, high = 0.0, 25.0
+    if up(0.0) > 0.0:
+        for _ in range(8):
+            middle = (low + high) / 2
+            low, high = (middle, high) if up(middle) > 0.0 else (low, middle)
+    up(_even(low * share))
+
+
 def _rolling(rig, key, tau):
     """Chest down and on over onto the side, the trunk on the floor; legs, neck and tail may still pass under it."""
     q, found = _sleep_state(rig, key)
@@ -691,7 +715,8 @@ def _rolling(rig, key, tau):
         swing, down = q[f"via_{foot}"]
         _about_body(rig, legs.feet[foot]["chain"][0], q["roll"] * _phase(tau, 0.52, 0.84), x=swing * swell, y=down * swell)
     _round_the_legs(rig, q, tau)
-    kit.turn(rig, "Hips", shift=(0.0, 0.0, -_lowest(rig, legs, list(TRUNK)) * _phase(tau, 0.52, 0.66)))
+    _level_rump(rig, legs, _levelling(tau))
+    kit.turn(rig, "Hips", shift=(0.0, 0.0, -_lowest(rig, legs, list(TRUNK)) * _phase(tau, ROLL_FROM, 0.48)))
 
 
 def _lifted(rig, axis, bones, angle):
@@ -777,10 +802,26 @@ def _wear(rig, pose):
     kit.update()
 
 
+def _ground(rig, legs):
+    """Set the dog down (or up) so that its lowest point is on the floor. Never filtered: a smoothed height floats over the floor."""
+    kit.turn(rig, "Hips", shift=(0.0, 0.0, _stepped(rig, -_lowest(rig, legs, None))))
+
+
+def _clear_chain(rig, legs, poses, bones):
+    """Turn one chain off the floor in every pose of the roll that needs it (changes `poses`)."""
+    axis, angles = _turns(rig, legs, poses, bones)
+    for k, angle in enumerate(angles):
+        if angle > 0.0:
+            _wear(rig, poses[k])
+            _lifted(rig, axis, bones, angle)
+            poses[k] = _pose_of(rig)
+
+
 def _roll_frames(rig, key):
-    """The roll, frame by frame (frame number: pose). What would go under the floor is turned up, and where that is not enough the dog is raised;
-    both are worked out for the whole roll at once and smoothed over it, so that no frame jumps from the one before."""
-    at = (rig.name, rig.as_pointer())
+    """The roll, frame by frame (frame number: pose). What would go under the floor is turned up, by turns worked out for the whole roll at once
+    and smoothed over it, so that no frame jumps from the one before; then each frame is set down on its lowest point."""
+    # The three collies are one dog in three coats and share one solve: a marking cut into the skin would else tip a near tie the other way.
+    at = (id(SLEEP_BREED.get(key)), tuple(round(v, 4) for bone in rig.data.bones for v in bone.head_local))
     if at in _ROLLS:
         return _ROLLS[at]
     legs = gallop.legs_of(rig)
@@ -790,23 +831,20 @@ def _roll_frames(rig, key):
     for k in frames:
         _rolling(rig, key, _tau(k / count))
         poses.append(_pose_of(rig))
-    chains = [legs.feet[foot]["chain"] for foot in gallop.FEET] + [TAIL, ("Neck1", "Neck2", "Head")]
-    for bones in chains:
-        axis, angles = _turns(rig, legs, poses, bones)
-        for k, angle in enumerate(angles):
-            if angle > 0.0:
-                _wear(rig, poses[k])
-                _lifted(rig, axis, bones, angle)
-                poses[k] = _pose_of(rig)
-    needed = []
-    for pose in poses:
+    for chain in (legs.feet[foot]["chain"] for foot in gallop.FEET):
+        for i in range(len(chain)):                                  # joint by joint
+            _clear_chain(rig, legs, poses, chain[i:])
+    _clear_chain(rig, legs, poses, ("Neck1", "Neck2", "Head"))          # before the trunk's last tip: the neck drags the chest's skin
+    for k, pose in enumerate(poses):
         _wear(rig, pose)
-        needed.append(_stepped(rig, max(0.0, -_lowest(rig, legs, None))))
-    for k, up in enumerate(_smoothed(needed)):
-        if up > 0.0:
-            _wear(rig, poses[k])
-            kit.turn(rig, "Hips", shift=(0.0, 0.0, up))
-            poses[k] = _pose_of(rig)
+        _level_rump(rig, legs, _levelling(_tau(frames[k] / count)))     # again: a thigh turned off the floor drags the hips' skin with it
+        poses[k] = _pose_of(rig)
+    for i in (2, 1, 0):                  # after the last tip of the trunk; the tip first, for the root of the tail drags the rump's skin with it
+        _clear_chain(rig, legs, poses, TAIL[i:])
+    for k, pose in enumerate(poses):
+        _wear(rig, pose)
+        _ground(rig, legs)
+        poses[k] = _pose_of(rig)
     _ROLLS[at] = dict(zip(frames, poses))
     return _ROLLS[at]
 

@@ -1,7 +1,7 @@
-"""The dogs' Sit, LieDown and Sleep: they are there, LieDown goes from Sit to Sleep, no clip snaps, asleep the paws are not in the body,
-the body rests on the floor and never under it, the hind paws
-stay put, Sleep breathes and is curled (the muzzle turned towards the paws), the root does not move and the head's parts go no deeper into the neck or
-the legs than at rest, but for the jaw in the ruff of a curled dog (the horse's grazing head too)."""
+"""The dogs' Sit, LieDown and Sleep: they are there, LieDown goes from Sit to Sleep, no clip snaps, asleep the paws are not in the body, some part of the
+dog is on the floor at every key and none under it, the underside of the hips only goes down on the way to lying, the hind paws stay put, Sleep
+breathes and is curled (the muzzle turned towards the paws), the root does not move and the head's parts go no deeper into the neck or the legs than
+at rest, but for the jaw in the ruff of a curled dog (the horse's grazing head too)."""
 
 import json
 import math
@@ -24,6 +24,8 @@ SECONDS = {"Sit": 5.0, "LieDown": 2.2, "Sleep": 7.0}
 RATE = 60                              # keys a second
 SINK = 0.002                           # metres a part may go under the floor
 TOUCH = 0.01                           # metres: a part this near the floor rests on it
+HOVER = 0.005                          # metres the lowest part of a sitting, lying or sleeping dog may be over the floor
+HIP_RISE = 0.01                        # metres the underside of the hips may come up again on the way down
 SLIDE = 0.005                          # metres a resting paw may move
 DEEPER = 0.01                          # metres a head part may go into the neck or a leg beyond what it does at rest
 ROLLING = 0.015                        # and in LieDown, while the dog rolls over
@@ -88,6 +90,12 @@ def head_sinks(model, clip, step=None):
         over = [a - b for a, b in zip(deepest(skin.place(model.model.pose(clip, key)), head, solids), rest)]
         out.append((key, max((d for d, n in zip(over, neck) if n), default=0.0), max((d for d, n in zip(over, neck) if not n), default=0.0)))
     return out
+
+
+def rump_heights(model, clip):
+    """The height of the lowest point of the hips' skin at every key."""
+    skin = Skinning(model.points, model.held, part(model, ("Hips",)))
+    return [skin.lowest(model.model.pose(clip, key)) for key in range(model.model.keys(clip))]
 
 
 def height(model):
@@ -196,15 +204,24 @@ class DogRest(unittest.TestCase):
                     for key in range(0, model.keys(clip), 15):
                         same_pose(self, [model.pose(None, 0)[root]], [model.pose(clip, key)[root]])
 
-    def test_nothing_is_under_the_floor(self):
+    def test_the_dog_is_on_the_floor_at_every_key(self):
         for aid in DOGS:
             model = self.models[aid]
             skin = Skinning(model.points, model.held, range(len(model.points)))
             for clip in CLIPS:
                 with self.subTest(aid, clip=clip):
-                    step = 1 if clip == "LieDown" else 6
-                    low = min(skin.lowest(model.model.pose(clip, key)) for key in range(0, model.model.keys(clip), step))
-                    self.assertGreaterEqual(low, -SINK)
+                    lows = [skin.lowest(model.model.pose(clip, key)) for key in range(model.model.keys(clip))]
+                    self.assertGreaterEqual(min(lows), -SINK, "a part is under the floor")
+                    self.assertLessEqual(max(lows), HOVER, "nothing touches the floor")
+
+    def test_lying_down_the_hips_only_go_down(self):
+        for aid in DOGS:
+            with self.subTest(aid):
+                lowest, rise = math.inf, 0.0
+                for at in rump_heights(self.models[aid], "LieDown"):
+                    lowest = min(lowest, at)
+                    rise = max(rise, at - lowest)
+                self.assertLessEqual(rise, HIP_RISE, "the hips bounce")
 
     def test_the_body_rests_on_the_floor(self):
         for aid in DOGS:
