@@ -199,6 +199,9 @@ The checks above find gaps and clipping. They do not find a model that is wrong 
 93. **Boards of two open rooms meet.** Where one room opens into the next without a wall, the baseboard of the wall they share runs through; a wall that ends there from the other side does not break it (`house_trim._corner`).
 94. **A door sill is not the siding.** The bottom of an outside doorway gets a threshold in metal, stone or wood; the wall's own color there shows as a painted stripe in the floor.
 95. **Nothing stands before steps.** Awning and porch posts, lamps and windows keep clear of the way up to a door and of its trim.
+96. **A rail ends on a post or a wall.** Side rails of two decks stopped 3 cm before the house. A porch's `wall_posts` puts half a post there; look at both ends of every rail (`tests/mobile_checks.py`).
+97. **A shut door touches nothing but its frame, and an open one clears the wall with its handle.** A 6 mm frame on a flat door cut into the hinges and the stop, and handles ran into a side wall at 95 degrees. Pictures do not show either: run the swing test, and hinge a door in a corner on the side away from the wall.
+98. **Glass stops where something stands in the window.** An air conditioner takes the lower half: the pane ends above it.
 
 **When someone finds a fault, it is a kind of fault, not one fault.** Look for it in every model of the group and in the other groups, fix the cause in the shared helper, add a test that fails on the old files where numbers can catch it, and add it to this list in the same PR.
 

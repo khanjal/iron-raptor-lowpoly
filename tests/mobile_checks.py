@@ -43,6 +43,7 @@ CRAWL_OPENING = (0.9, 0.6)
 HOLE = 0.01                                 # between the samples of the shut skirt: two by two clear ones are an opening
 HALL_WIDE, BASEBOARD, CEILING_MIN = 1.2, 0.012, 2.4
 EYE = 1.7
+RAIL_TOP = 0.9                              # a deck's rail over its boards
 LATTICE = 0.1
 COLUMN = 0.005                              # between the columns a doorway is measured with
 TOLERANCE = 0.002
@@ -439,6 +440,12 @@ def within(count, limits):
     return limits[0] <= count <= limits[1]
 
 
+def rail_at(near, x, y, top):
+    """Whether something lies at a rail's height, `top`, or stands higher (a post) over the place x, y."""
+    start = (x, y, top + 0.3)
+    return any(checks.hit(t, start, (0.0, 0.0, -1.0), 0.33) is not None for t in near((x, y, top), 0.35))
+
+
 class MobileChecks(house.HouseChecks):
     """The checks of one mobile home: a test module's class gives its id as HOUSE."""
 
@@ -522,6 +529,21 @@ class MobileChecks(house.HouseChecks):
         for model, _ in self.houses():
             self.assertEqual([], shut_skirt_openings(model)[:8], model)
 
+    def test_a_deck_rail_runs_from_its_post_to_the_wall(self):
+        """Looked down on, a side rail has no gap between the corner post and the house."""
+        for model, _ in self.houses():
+            porch = plan(model).get("porch")
+            if not porch:
+                continue
+            width, depth = plan(model)[K_SIZE]
+            top = plan(model)[K_GROUND] + RAIL_TOP
+            near = checks.bucketed(checks.body_of(model))
+            for x in (min(porch["posts"]), max(porch["posts"])):
+                gaps = [b for b in range(int(porch["depth"] * 1000) - 250, 0, -5)
+                        if not rail_at(near, x - width / 2, -FACE - b / 1000 - depth / 2, top)]
+                with self.subTest(model=model, rail=x):
+                    self.assertEqual([], gaps, "mm from the wall")
+
     def test_no_light_comes_through_the_shell(self):
         for model, _ in self.houses():
             self.assertEqual({}, light_leaks(model), model)
@@ -529,7 +551,7 @@ class MobileChecks(house.HouseChecks):
 
 class WheelChecks:
     """The wheels and the hitch behind the skirt, for a home whose plan has "wheels" (mixed into its MobileChecks class)."""
-    AXLE, TRACK, HUB, RADIUS = 0.75, 1.52, 0.108, 0.34        # mobile_ground.py's
+    AXLE, TRACK, HUB, RADIUS = 0.75, 1.44, 0.108, 0.34        # mobile_ground.py's
     BEHIND = 2.2                                              # the skirt's inner face stands further out than this from the middle
 
     def wheel_centres(self, model):

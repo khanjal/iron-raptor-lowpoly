@@ -25,6 +25,9 @@ AC_OUT, AC_IN = 0.35, 0.32
 K_DOOR, K_SASH, K_GLASS, K_HARDWARE, K_TRIM, K_PIPE, K_VENT = "door", "sash", "glass", "hardware", "trim", "pipe", "vent"
 
 
+EDGE = 0.018                 # from a metal leaf's edge to its thin frame
+
+
 def _handle(leaf, loc, faces, colours):
     loc.box(leaf, (loc.width - 0.165, loc.width - 0.045), (faces[0] - 0.035, faces[1] + 0.035), (1.0, 1.035), colours[K_HARDWARE])
 
@@ -52,7 +55,8 @@ def metal_leaf(leaf, loc, colours):
     mid = sum(b) / 2
     loc.box(leaf, (pane[0] - 0.008, pane[1] + 0.008), (mid - 0.004, mid + 0.004), (pane[2] - 0.008, pane[3] + 0.008), colours[K_GLASS])
     for face in ((b[1] - hp.SINK, b[1] + 0.006), (b[0] - 0.006, b[0] + hp.SINK)):
-        loc.ring(leaf, (a[0] + 0.004, a[1] - 0.004, low + 0.004, high - 0.004), (a[0] + 0.04, a[1] - 0.04, low + 0.04, high - 0.04), face,
+        # in from the edge: clear of the hinges on one face and of the frame's stop on the other
+        loc.ring(leaf, (a[0] + EDGE, a[1] - EDGE, low + EDGE, high - EDGE), (a[0] + 0.05, a[1] - 0.05, low + 0.05, high - 0.05), face,
                  colours[K_SASH])
         glazed = (pane[0] + 0.004, pane[1] - 0.004, pane[2] + 0.004, pane[3] - 0.004)
         loc.ring(leaf, (pane[0] - 0.03, pane[1] + 0.03, pane[2] - 0.03, pane[3] + 0.03), glazed, face, colours[K_SASH])
@@ -114,6 +118,19 @@ def coach_lamp(body, face, at, colours):
     loc.box(body, (-0.075, 0.075), (0.0, 0.15), (0.072, 0.115), iron)
     loc.box(body, (-0.035, 0.035), (0.04, 0.11), (0.112, 0.17), iron)
     return loc.at(0.0, 0.075, 0.0)
+
+
+def raised_sash(body, loc, size, depth, colours, bars):
+    """The window an air conditioner stands in: its frame, and glass only over the unit, with `bars` upright bars. Called as slider."""
+    width, height = size
+    frame, f = colours[K_SASH], FRAME
+    mid = -depth - f / 2
+    foot = f - 0.01 + AC_H + 0.03
+    loc.ring(body, (0.0, width, 0.0, height), (f, width - f, f, height - f), (-depth - f, -depth), frame)
+    loc.box(body, (f - 0.015, width - f + 0.015), (mid - 0.004, mid + 0.004), (foot - 0.01, height - f + 0.015), colours[K_GLASS])
+    for k in range(1, bars + 1):
+        a = width * k / (bars + 1)
+        loc.box(body, (a - 0.013, a + 0.013), (mid - 0.014, mid + 0.014), (foot - 0.004, height - f + 0.005), frame)
 
 
 def conditioner(body, loc, width, depth, colours):

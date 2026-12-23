@@ -18,6 +18,7 @@ import big_parts as bp
 import house_parts as hp
 
 HALF = 0.1
+CORNER = 0.08                # a corner strip's width; the laps end at it
 SIDES = ("front", "back", "west", "east")
 ENDS = ("west", "east")
 RIBBED, LAPS = "ribs", "laps"
@@ -25,6 +26,7 @@ SPLIT_RIBS = 0.76            # the stripe's foot over the floor
 SPLIT_LAPS = 0.70            # the upper colour's foot over the floor
 BOARDS = (0.15, 0.3)         # a lap of the lower colour, of the upper
 RIB_SPACE = 0.2
+RIB_END = 0.025              # a rib has no top of its own: the roof's ribs reach down this far over the cut
 PANEL_SPACE = 0.4
 GROOVE = 0.012
 TIP = 0.008                  # a streak's width at its foot
@@ -50,7 +52,7 @@ def band(home, soup, low, profile):
     for side in ENDS:
         if siding == RIBBED:
             for a in _rib_places(home, side):
-                _rib(home, soup, side, a, (low, profile(a) - 0.03), 0.0)
+                _rib(home, soup, side, a, (low - RIB_END, profile(a) - 0.03), 0.0)
         else:
             def span(height, side=side):
                 inside = [y for y in _marks(home.length(side)) if profile(y) - 0.05 >= height]
@@ -68,8 +70,8 @@ def _corners(home, soup, z):
     for x, way in ((-HALF, 1), (home.width + HALF, -1)):
         for y, turn in ((-HALF, 1), (home.depth + HALF, -1)):
             out_x, out_y = x - way * 0.035, y - turn * 0.035
-            soup.box(tuple(sorted((out_x, x + way * 0.08))), tuple(sorted((out_y, y))), z, trim)
-            soup.box(tuple(sorted((out_x, x))), tuple(sorted((y, y + turn * 0.08))), z, trim)
+            soup.box(tuple(sorted((out_x, x + way * CORNER))), tuple(sorted((out_y, y))), z, trim)
+            soup.box(tuple(sorted((out_x, x))), tuple(sorted((y, y + turn * CORNER))), z, trim)
 
 
 # ----- ribbed metal -----------------------------------------------------------------------------------------------------
@@ -85,7 +87,7 @@ def _ribbed(home, soup, top):
             _strip(home, soup, side, b, (max(z[0], floor - 0.001), z[1]), (end, doors), home.colours[colour])
         for a in _rib_places(home, side):
             _rib(home, soup, side, a, (floor - 0.25, split), 0.015)
-            _rib(home, soup, side, a, (split + 0.06, top), 0.0)
+            _rib(home, soup, side, a, (split + 0.06, top - RIB_END), 0.0)
 
 
 def _strip(home, soup, side, b, z, ends, colour):
@@ -131,7 +133,7 @@ def _lapped(home, soup, top):
         face, length = home.face(side), home.length(side)
 
         def span(_height, length=length):
-            return 0.02 - HALF, length + HALF - 0.02
+            return CORNER - HALF, length + HALF - CORNER
 
         holes = home.holes(side)
         hp.clapboards(soup, face, (floor - 0.25, split), split - 7 * BOARDS[0], span, holes, home.colours[K_PLINTH], BOARDS[0])

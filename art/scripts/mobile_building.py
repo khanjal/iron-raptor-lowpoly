@@ -30,6 +30,8 @@ Parts under the floor (size in m, what each sits on):
 The rest is listed in mobile_ground.py, mobile_walls.py and mobile_fittings.py.
 """
 
+import functools
+
 import big_parts as bp
 import common
 import house_building as hb
@@ -78,7 +80,8 @@ class MobileHome(hb.House):
         self.rise = self.ceiling + DECK
         spec = home_plan[K_ROOF]
         if self.kind == GABLE:
-            shape = {"eave": 2 * hb.HALF * spec[hc.K_SLOPE], hc.K_SLOPE: spec[hc.K_SLOPE], "flat": 2.4, "thick": ROOF_T, K_OVER: spec[K_OVER], "low": 0.0}
+            shape = {"eave": 2 * hb.HALF * spec[hc.K_SLOPE], hc.K_SLOPE: spec[hc.K_SLOPE], "flat": 2.4, "thick": ROOF_T, K_OVER: spec[K_OVER],
+                     "low": 0.0}
             self.gable = hr.Roof(shape, self.floor_z(self.n), self.width, self.depth)
 
     # ----- doors and windows -----------------------------------------------------------------------------------------
@@ -95,8 +98,14 @@ class MobileHome(hb.House):
             leaf = METAL
         super()._hinged(body, k, leaf, loc, stem, pivot_z)
 
+    def _window(self, body, seg, opening, z, sill_stone=True):
+        self.beside_unit = self.plan.get("ac") == (self.side(seg), opening[1])
+        super()._window(body, seg, opening, z, sill_stone)
+
     def _glazing(self, kind):
         kind = kind or self.plan.get("windows")
+        if self.beside_unit:
+            return functools.partial(mf.raised_sash, bars=1 if kind else 2)
         return {"slider": mf.slider, "louver": mf.louver}.get(kind) or super()._glazing(kind)
 
     def _plain(self, side):
