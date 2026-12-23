@@ -186,18 +186,32 @@ def wait(run, number, sleep, clock):
         sleep(POLL_SECONDS)
 
 
+def made_artifacts(run, number, sleep):
+    """The names of the artifacts the run has; None when GitHub would not say."""
+    try:
+        listed = retried(run, ["gh", "api", f"repos/{{owner}}/{{repo}}/actions/runs/{number}/artifacts?per_page=100", "--jq", ".artifacts[].name"], sleep)
+    except Failed as problem:
+        print(f"gh_blender: {problem}", file=sys.stderr)
+        return None
+    return listed.stdout.split()
+
+
 def download(run, number, job_id, parts, dest, sleep):
-    """Fetch each part's artifact; returns the names that could not be had."""
-    missing = []
+    """Fetch each part's artifact; returns (the names the run never made, the names that could not be fetched)."""
+    made = made_artifacts(run, number, sleep)
+    absent, failed = [], []
     for part in range(1, parts + 1):
         name, folder = artifact(job_id, part, parts, dest)
+        if made is not None and name not in made:
+            absent.append(name)
+            continue
         try:                                                        # gh will not write over the files of a try that broke off
             retried(run, ["gh", "run", "download", str(number), "--name", name, "--dir", str(folder)], sleep,
                     before_retry=lambda folder=folder: shutil.rmtree(folder, ignore_errors=True))
         except Failed as problem:
             print(f"gh_blender: {problem}", file=sys.stderr)
-            missing.append(name)
-    return missing
+            failed.append(name)
+    return absent, failed
 
 
 def parse(argv):
@@ -232,9 +246,12 @@ def run_and_fetch(run, ref, head, fields, root, sleep, clock):
         log = run(["gh", "run", "view", str(number), "--log-failed"], check=False).stdout
         print("\n".join(log.splitlines()[-TAIL_LINES:]))
     dest = Path(root) / "out" / "gh" / job_id
-    missing = download(run, number, job_id, parts, dest, sleep)
-    if missing:
-        print(f"The run: {url}\nTo fetch what is missing:\n" + by_hand(number, job_id, parts, only=missing))
+    absent, failed = download(run, number, job_id, parts, dest, sleep)
+    if absent:
+        print(f"The run made no {', '.join(absent)}: {url}")
+    if failed:
+        print(f"The run: {url}\nTo fetch what is missing:\n" + by_hand(number, job_id, parts, only=failed))
+    missing = absent + failed
     print(f"{conclusion}: files in {dest}" + (f" (not to be had: {', '.join(missing)})" if missing else ""))
     return 0 if conclusion == "success" and not missing else 1
 

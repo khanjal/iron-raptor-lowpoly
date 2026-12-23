@@ -79,6 +79,8 @@ class With(unittest.TestCase):
                     raise gh_blender.Failed("no dispatch")
             elif args[1:3] == ["run", "list"]:
                 out = json.dumps([{"databaseId": 1, "displayTitle": "Blender job abc", "url": "u"}])
+            elif args[1] == "api":
+                out = "blender-job-abc-part-1\n"
             elif args[1:3] == ["run", "view"]:
                 out = json.dumps({"status": "completed", "conclusion": self.conclusion})
             return subprocess.CompletedProcess(args, code, out, "")

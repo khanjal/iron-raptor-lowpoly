@@ -44,8 +44,10 @@ class Fake:
             out = json.dumps([{"databaseId": 7, "displayTitle": title, "url": "u"}])
         elif args[1:3] == ["run", "view"]:
             out = "a log line\nthe failure\n" if "--log-failed" in args else json.dumps({"status": "in_progress" if self.running else "completed", "conclusion": self.conclusion})
+        elif args[1] == "api":
+            out = "" if self.no_artifact == "never" else "blender-job-abc-part-1\nblender-job-abc-part-2\n"
         elif args[1:3] == ["run", "download"]:
-            code = int(self.no_artifact)
+            code = int(bool(self.no_artifact))
         return subprocess.CompletedProcess(args, code, out, "")
 
     def gh(self, *words):
@@ -116,6 +118,13 @@ class Tool(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertEqual(len(fake.gh("run", "download")), 8)                    # two parts, four tries each
         self.assertIn("gh run download 7 --name blender-job-abc-part-2 --dir out/gh/abc/part-2", out)
+
+    def test_no_tries_for_an_artifact_the_run_never_made(self):
+        fake = Fake(conclusion="failure", no_artifact="never")
+        code, out, _ = self.go(fake)
+        self.assertEqual(code, 1)
+        self.assertEqual(fake.gh("run", "download"), [])
+        self.assertIn("The run made no blender-job-abc-part-1", out)
 
     def test_a_run_that_never_shows(self):
         ticks = iter(range(0, 10_000, 100))
