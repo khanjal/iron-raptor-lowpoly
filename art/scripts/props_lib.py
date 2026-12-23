@@ -130,7 +130,8 @@ class Prop:
 
         pivot  the point it turns or slides about, in the prop's coordinates; the part's origin is put there so Unity can rotate it
         kind   hinge (turns about `axis` through the pivot, `limit` degrees to open; the sign picks the swing direction),
-               slide (moves along `axis`, `limit` metres to open) or
+               slide (moves along `axis`, `limit` metres to open),
+               lamp (does not move: a node the game switches on, `limit` 0) or
                spin (a wheel: turns freely about `axis` through the pivot; limit is 360 and rest 0)
         axis   "x", "y" or "z"; a spin part may give a unit vector instead (a turnstile's slanted hub)
         rest   how far open the part is in the exported model (0 = shut); a damaged fridge can hang ajar
@@ -493,7 +494,8 @@ def write_interactions():
                  "front is -Y), metres. parts: hinge turns about `axis` through `pivot`, `limit` degrees to open (sign = direction); slide moves "
                  "along `axis`, `limit` metres to open; spin (a wheel) turns freely about `axis` through `pivot`, `limit` is 360; `rest` is the exported pose (0 = shut); `under` names the parts lying over this one, which must be open before it can swing. slots: where loose items go; one with a `part` rides "
                  "on that moving part. emitters: lights, sounds and switches (Light_/Sound_/Switch_ empties) with what they do; traits: power, "
-                 "possess, jam, blackout, noisy (what the alien abilities can do with it). See emitters.py for the fields.",
+                 "possess, jam, blackout, noisy (what the alien abilities can do with it). surfaces: meshes of their own that do not move, for the game to "
+                 "light or draw on (lamps, screens). See emitters.py for the fields.",
         "props": dict(sorted(merged.items())),
     }
     out.write_text(json.dumps(doc, indent=1), encoding="utf-8")

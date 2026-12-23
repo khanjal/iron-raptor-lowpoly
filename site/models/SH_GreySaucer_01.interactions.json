@@ -1,0 +1,317 @@
+{
+ "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
+ "id": "SH_GreySaucer_01",
+ "space": "blender",
+ "parts": {
+  "ShipPod": {
+   "kind": "slide",
+   "axis": "z",
+   "pivot": [
+    0.0,
+    0.0,
+    3.0
+   ],
+   "limit": -2.75,
+   "rest": -2.75
+  },
+  "ShipRamp": {
+   "kind": "hinge",
+   "axis": "x",
+   "pivot": [
+    0.0,
+    4.05,
+    0.45
+   ],
+   "limit": -100.522,
+   "rest": -100.522,
+   "under": [
+    "ShipPod"
+   ]
+  },
+  "LiftDisc": {
+   "kind": "slide",
+   "axis": "z",
+   "pivot": [
+    1.45,
+    -0.7,
+    0.45
+   ],
+   "limit": 6.12,
+   "rest": 0.0,
+   "under": [
+    "ShipPod"
+   ]
+  },
+  "ShipLeg_1": {
+   "kind": "hinge",
+   "axis": [
+    -0.5,
+    0.866025,
+    0.0
+   ],
+   "pivot": [
+    4.2435,
+    2.45,
+    3.3609
+   ],
+   "limit": 84.237,
+   "rest": 84.237
+  },
+  "ShipLegPad_1": {
+   "kind": "hinge",
+   "axis": [
+    -0.5,
+    0.866025,
+    0.0
+   ],
+   "pivot": [
+    5.4208,
+    3.1297,
+    0.19
+   ],
+   "limit": -65.011,
+   "rest": -65.011
+  },
+  "ShipLeg_2": {
+   "kind": "hinge",
+   "axis": [
+    -0.5,
+    -0.866025,
+    0.0
+   ],
+   "pivot": [
+    -4.2435,
+    2.45,
+    3.3609
+   ],
+   "limit": 84.237,
+   "rest": 84.237
+  },
+  "ShipLegPad_2": {
+   "kind": "hinge",
+   "axis": [
+    -0.5,
+    -0.866025,
+    0.0
+   ],
+   "pivot": [
+    -5.4208,
+    3.1297,
+    0.19
+   ],
+   "limit": -65.011,
+   "rest": -65.011
+  },
+  "ShipLeg_3": {
+   "kind": "hinge",
+   "axis": [
+    1.0,
+    -0.0,
+    0.0
+   ],
+   "pivot": [
+    -0.0,
+    -4.9,
+    3.3609
+   ],
+   "limit": 84.237,
+   "rest": 84.237
+  },
+  "ShipLegPad_3": {
+   "kind": "hinge",
+   "axis": [
+    1.0,
+    -0.0,
+    0.0
+   ],
+   "pivot": [
+    -0.0,
+    -6.2594,
+    0.19
+   ],
+   "limit": -65.011,
+   "rest": -65.011
+  }
+ },
+ "slots": {
+  "ShipFoot_1": {
+   "position": [
+    5.4208,
+    3.1297,
+    0.0
+   ],
+   "size": [
+    0.9,
+    0.9,
+    0.0
+   ],
+   "part": null
+  },
+  "ShipFoot_2": {
+   "position": [
+    -5.4208,
+    3.1297,
+    0.0
+   ],
+   "size": [
+    0.9,
+    0.9,
+    0.0
+   ],
+   "part": null
+  },
+  "ShipFoot_3": {
+   "position": [
+    -0.0,
+    -6.2594,
+    0.0
+   ],
+   "size": [
+    0.9,
+    0.9,
+    0.0
+   ],
+   "part": null
+  },
+  "Desk": {
+   "position": [
+    0,
+    -3.4,
+    3.2
+   ],
+   "size": [
+    1.6,
+    0.9,
+    0.93
+   ],
+   "part": "ShipPod"
+  },
+  "Bank": {
+   "position": [
+    -2.6304,
+    -2.6304,
+    3.2
+   ],
+   "size": [
+    1.31,
+    0.7,
+    1.08
+   ],
+   "part": "ShipPod"
+  },
+  "Launch": {
+   "position": [
+    2.6304,
+    -2.6304,
+    3.2
+   ],
+   "size": [
+    1.31,
+    0.7,
+    1.08
+   ],
+   "part": "ShipPod"
+  },
+  "TrophyCase": {
+   "position": [
+    -2.7,
+    1.9,
+    3.2
+   ],
+   "size": [
+    1.0,
+    1.0,
+    2.0
+   ],
+   "part": "ShipPod"
+  },
+  "Camera": {
+   "position": [
+    2.7,
+    -2.65,
+    5.7
+   ],
+   "size": [
+    0.2,
+    0.2,
+    0.2
+   ],
+   "part": "ShipPod"
+  },
+  "Seat_1": {
+   "position": [
+    3.656,
+    0.3199,
+    3.76
+   ],
+   "size": [
+    0.56,
+    0.5,
+    0.0
+   ],
+   "part": "ShipPod"
+  },
+  "Seat_2": {
+   "position": [
+    2.9691,
+    2.1572,
+    3.76
+   ],
+   "size": [
+    0.56,
+    0.5,
+    0.0
+   ],
+   "part": "ShipPod"
+  },
+  "Seat_3": {
+   "position": [
+    -3.656,
+    0.3199,
+    3.76
+   ],
+   "size": [
+    0.56,
+    0.5,
+    0.0
+   ],
+   "part": "ShipPod"
+  },
+  "Seat_4": {
+   "position": [
+    -3.4487,
+    -1.2552,
+    3.76
+   ],
+   "size": [
+    0.56,
+    0.5,
+    0.0
+   ],
+   "part": "ShipPod"
+  },
+  "Helm": {
+   "position": [
+    0.4789,
+    -0.9006,
+    7.16
+   ],
+   "size": [
+    0.5,
+    0.5,
+    0.0
+   ],
+   "part": null
+  }
+ },
+ "surfaces": [
+  "CeilingLight",
+  "DoorLight",
+  "LiftLight",
+  "PodRing",
+  "PortholeLight",
+  "RampLight",
+  "RimLight",
+  "WallLight"
+ ]
+}

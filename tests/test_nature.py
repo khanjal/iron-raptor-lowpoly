@@ -39,6 +39,26 @@ SIZES = {
     "NT_Cactus_Saguaro_02": (None, None, 1.6), "NT_Cactus_PricklyPear_01": (1.1, None, 0.9),
     "NT_Cactus_PricklyPear_02": (0.8, None, 0.35), "NT_Tumbleweed_01": (0.7, 0.7, 0.7), "NT_Tumbleweed_02": (0.82, 0.76, 0.62),
     "NT_Conifer_01": (4.0, 4.0, 10.5), "NT_ConiferFar_01": (4.0, 4.0, 10.5),
+    "NT_BeanRow_01": (2.30, 1.05, 1.81), "NT_Beans_01": (0.90, 0.88, 1.80),
+    "NT_CabbageField_01": (4.00, 0.46, 0.29), "NT_CabbageRow_01": (2.00, 0.45, 0.28),
+    "NT_Cabbage_01": (0.42, 0.43, 0.27), "NT_CarrotField_01": (4.04, 0.38, 0.34),
+    "NT_CarrotRow_01": (2.03, 0.38, 0.38), "NT_CarrotTop_01": (0.31, 0.32, 0.36),
+    "NT_CoverBracken_01": (1.39, 1.45, 1.26), "NT_CoverBracken_02": (1.53, 1.46, 1.19),
+    "NT_CoverGrass_01": (1.17, 1.03, 1.25), "NT_CoverGrass_02": (1.15, 1.14, 1.24),
+    "NT_CoverWeeds_01": (1.05, 1.06, 1.29), "NT_CoverWeeds_02": (1.16, 1.25, 1.20),
+    "NT_HayStubble_01": (4.00, 1.00, 0.18), "NT_LettuceField_01": (4.05, 0.48, 0.20),
+    "NT_LettuceRow_01": (2.06, 0.42, 0.26), "NT_Lettuce_01": (0.38, 0.39, 0.25),
+    "NT_PumpkinPatch_01": (4.00, 2.00, 0.38), "NT_PumpkinRow_01": (2.08, 0.62, 0.36),
+    "NT_PumpkinVine_01": (0.99, 0.81, 0.31), "NT_ReedsLight_01": (1.47, 1.50, 2.09),
+    "NT_TomatoRow_01": (2.30, 1.01, 1.66), "NT_Tomato_01": (0.83, 0.86, 1.66),
+    "NT_FlowerBed_01": (2.00, 0.48, 0.58),
+    "NT_Rose_01": (0.83, 0.96, 1.35), "NT_Hydrangea_01": (1.48, 1.59, 1.04),
+    "NT_Sunflower_01": (0.57, 0.59, 2.01), "NT_SunflowerClump_01": (1.22, 1.12, 1.98),
+    "NT_BushFar_01": (1.48, 1.47, 1.25), "NT_BushFar_02": (1.40, 1.35, 1.39),
+    "NT_BushFar_03": (1.38, 1.37, 1.48), "NT_Bush_01": (1.51, 1.50, 1.43),
+    "NT_Bush_02": (1.42, 1.43, 1.59), "NT_Bush_03": (1.53, 1.50, 1.72),
+    "NT_HedgeFar_01": (2.00, 0.79, 1.25), "NT_HedgeFar_02": (2.00, 0.92, 2.00),
+    "NT_Hedge_01": (2.00, 0.97, 1.25), "NT_Hedge_02": (2.00, 1.06, 2.00),
     "NT_CornStalk_01": (None, None, 2.35), "NT_CornStalk_02": (None, None, 2.23), "NT_CornStalk_03": (None, None, 2.47),
     "NT_CornStalk_Young_01": (None, None, 1.2), "NT_CornRow_01": (3.8, None, 2.4), "NT_CornFlat_01": (1.74, 1.32, 0.24),
 }
@@ -406,21 +426,29 @@ def slivers(tris):
     return out
 
 
-def faults(tris, size, hanging=False, scattered=False, colours=None, root=0.0):
+def faults(tris, size, hanging=False, scattered=False, colours=None, root=0.0, leafy=False):
     """What is wrong with a model made of `tris` (glTF axes), each with its colour."""
     tris = welded(tris)
     colour_of = dict(zip(tris, colours or [0] * len(tris)))
     end = max(heights(tris)) if hanging else min(heights(tris))
     out = [f"the {'mount' if hanging else 'foot'} is at {end:.3f}"] if abs(end + root) > MOUNT else []
     parts = solids(tris)
+    if leafy:           # a leaf is an open pair of triangles, and leaves, cores and blossom need not touch
+        parts = [part for part in parts if closed(part) or len(part) > 2]
     boxed = [Solid(part) for part in parts]
     out += surface_faults(parts)
-    out += [f"solid {i} {why}" for i, why in sorted(loose(boxed, hanging, scattered).items())]
+    if not leafy:
+        out += [f"solid {i} {why}" for i, why in sorted(loose(boxed, hanging, scattered).items())]
     found = flicker(parts, colour_of, boxed)
     if found:
         worst = max(found, key=lambda f: f[2])
         out.append(f"{len(found)} overlapping coplanar faces, the worst {worst[2]:.0f} mm2 of solids {worst[0]} and {worst[1]} at {worst[3]}")
     return out + size_faults(tris, size)
+
+
+def has_leaves(path):
+    """Whether the model wears the double-sided leaf material (art/scripts/leaf_lib.py)."""
+    return any(m.get("name") == "GlobalPaletteLeaf" for m in read(path)[0].get("materials", []))
 
 
 def box(lo, hi):
@@ -431,6 +459,12 @@ def box(lo, hi):
 
 
 class NatureModels(unittest.TestCase):
+    def test_open_leaves_pass_only_on_a_leafy_model(self):
+        block = box((-0.5, 0, -0.5), (0.5, 1, 0.5))
+        leaf = [((0, 1.2, 0), (0.2, 1.3, 0), (0.1, 1.2, 0.1)), ((0, 1.2, 0), (0.1, 1.2, -0.1), (0.2, 1.3, 0))]
+        self.assertTrue(any("open" in f for f in faults(block + leaf, (1.0, 1.0, 1.3))))
+        self.assertEqual(faults(block + leaf, (1.0, 1.0, 1.3), leafy=True), [])
+
     def test_every_model_has_its_size(self):
         tabled = [aid for table in (SIZES, *terrain_tables()) for aid in table]
         self.assertEqual(sorted(a["id"] for a in models()), sorted(tabled))          # each in exactly one table
@@ -441,7 +475,8 @@ class NatureModels(unittest.TestCase):
             with self.subTest(a["id"]):
                 tris, colours = coloured(ROOT / "site" / a["glb"])
                 size = (None, None, None) if a["id"] in elsewhere else SIZES[a["id"]]
-                found = faults(tris, size, a["type"] in HANGING, a["id"] in SCATTERED, colours, ROOTED.get(a["id"], 0.0))
+                found = faults(tris, size, a["type"] in HANGING, a["id"] in SCATTERED, colours, ROOTED.get(a["id"], 0.0),
+                               has_leaves(ROOT / "site" / a["glb"]))
                 self.assertEqual(found, [])
                 self.assertEqual(slivers(welded(tris)), [])
                 if a["id"] in LOOSE:

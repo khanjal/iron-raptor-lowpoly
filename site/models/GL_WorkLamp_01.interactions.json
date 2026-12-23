@@ -1,0 +1,42 @@
+{
+ "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
+ "id": "GL_WorkLamp_01",
+ "space": "blender",
+ "parts": {
+  "Light_C": {
+   "kind": "lamp",
+   "axis": "x",
+   "pivot": [
+    0.0,
+    -0.06,
+    0.87
+   ],
+   "limit": 0.0,
+   "rest": 0.0
+  }
+ },
+ "slots": {},
+ "emitters": {
+  "Light_Work_C": {
+   "kind": "light",
+   "position": [
+    0.0,
+    -0.09,
+    0.87
+   ],
+   "colour": "warm",
+   "range": 6.0,
+   "intensity": 4.0,
+   "flicker": false,
+   "when": "on",
+   "shape": "spot",
+   "part": "Light_C",
+   "aim": [
+    0.0,
+    -1.0,
+    -0.35
+   ],
+   "angle": 0.9
+  }
+ }
+}

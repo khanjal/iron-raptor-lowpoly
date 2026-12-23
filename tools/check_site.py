@@ -10,7 +10,7 @@ What it checks:
              Blender -> glTF, counting the translations of the nodes above it) plus `rest` along the axis for a slide
   storeys    a building's storey nodes have their own names and are in the GLB
   interactions  an entry's `interactions` file exists, is the model's own and agrees with `parts` and `lights`
-  materials  only GlobalPaletteGlass is blended (see-through), and anything blended is called that
+  materials  only GlobalPaletteGlass and GlobalPaletteSmoke are blended (see-through), and anything blended is called one of them
   variants   name existing ids, and are symmetric
   pages      index.html and stress.html: every script, stylesheet and import-map target exists; every id the page's own script (app.js, stress.js) looks up
              exists in the page; the scripts import files that exist
@@ -35,6 +35,7 @@ TYPE_RE = re.compile(r"^[a-z0-9-]+(/[a-z0-9-]+)+$")
 TAG_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 FIELDS = {"id": str, "name": str, "type": str, "tags": list, "rigged": bool, "interactive": bool, "triangles": int, "size": list, "glb": str, "thumb": str, "parts": dict, "clips": list, "variants": list}
 GLASS_MATERIAL = "GlobalPaletteGlass"   # art/scripts/common.py GLASS_MATERIAL_NAME
+SMOKE_MATERIAL = "GlobalPaletteSmoke"   # art/scripts/common.py SMOKE_MATERIAL_NAME
 PNG_MAGIC = b"\x89PNG\r\n\x1a\n"
 
 
@@ -83,9 +84,15 @@ def option_choices(a):
                 yield g, c
 
 
+def choice_nodes(c):
+    """The nodes of one choice: its own and those shown with it."""
+    more = c.get("with")
+    return [c["node"], *(n for n in (more if isinstance(more, list) else []) if isinstance(n, str))]
+
+
 def hidden_choice_triangles(a, doc):
     """The triangles of the option choices not shown first (every choice of a group but its default): the manifest counts the model as it is shown."""
-    hidden = {c["node"] for g, c in option_choices(a) if c.get("name") != g.get("default")}
+    hidden = {n for g, c in option_choices(a) if c.get("name") != g.get("default") for n in choice_nodes(c)}
     return sum(mesh_triangles(doc, doc["meshes"][n["mesh"]]) for n in doc.get("nodes", []) if n.get("name") in hidden and "mesh" in n)
 
 
@@ -193,13 +200,13 @@ def _check_cover(role, under, roles, err):
 
 def _check_part(role, p, roles, err):
     """One moving part: a kind, a unit axis, a pivot, a limit and a rest, and only other parts of the model over it."""
-    if p.get("kind") not in ("hinge", "slide", "spin", "lift"):
+    if p.get("kind") not in ("hinge", "slide", "spin", "lift", "lamp"):
         err(f"part {role}: kind {p.get('kind')!r}")
     if not (isinstance(p.get("axis"), list) and len(p["axis"]) == 3 and abs(sum(v * v for v in p["axis"]) - 1) < 1e-6):
         err(f"part {role}: axis should be a unit vector")
     if not (isinstance(p.get("pivot"), list) and len(p["pivot"]) == 3):
         err(f"part {role}: pivot should be three numbers")
-    if not p.get("limit"):
+    if not p.get("limit") and p.get("kind") != "lamp":        # a lamp is a node to switch on: it goes nowhere
         err(f"part {role}: limit is zero or missing")
     if "rest" not in p:
         err(f"part {role}: rest missing")
@@ -220,11 +227,13 @@ def _check_option_choices(g, nodes, err):
     if g.get("default") not in choices:
         err(f"options {g['name']}: default {g.get('default')!r} is not one of its choices")
     for c in g["choices"]:
-        node = c.get("node") if isinstance(c, dict) else None
-        if not isinstance(node, str) or node in nodes:
+        more = c.get("with", []) if isinstance(c, dict) else []
+        if not isinstance(more, list) or not all(isinstance(n, str) for n in more):
+            err(f"options {g['name']}: with should be a list of node names, not {more!r}")
+        own = choice_nodes(c) if isinstance(c, dict) and isinstance(c.get("node"), str) else []
+        if not own or len(set(own)) != len(own) or nodes & set(own):
             err(f"options {g['name']}: choice {c!r} needs a node name of its own")
-        if isinstance(node, str):
-            nodes.add(node)
+        nodes.update(own)
 
 
 def _check_option_group(g, names, nodes, err):
@@ -255,8 +264,9 @@ def check_option_nodes(a, doc, err):
     """Every option choice names a mesh node of the GLB."""
     meshes = {n.get("name") for n in doc.get("nodes", []) if "mesh" in n}
     for g, c in option_choices(a):
-        if c["node"] not in meshes:
-            err(f"options {g.get('name')}: choice {c.get('name')!r} has no mesh node {c.get('node')!r} in the GLB")
+        for node in choice_nodes(c):
+            if node not in meshes:
+                err(f"options {g.get('name')}: choice {c.get('name')!r} has no mesh node {node!r} in the GLB")
 
 
 def check_storeys(a, err):
@@ -364,8 +374,8 @@ def check_materials(doc, err):
     """Only the glass twin of the palette is see-through."""
     for m in doc.get("materials", []):
         blended = m.get("alphaMode") == "BLEND"
-        if blended != (m.get("name") == GLASS_MATERIAL):
-            err(f"material {m.get('name')!r} is {'blended' if blended else 'opaque'}; only {GLASS_MATERIAL} should be blended")
+        if blended != (m.get("name") in (GLASS_MATERIAL, SMOKE_MATERIAL)):
+            err(f"material {m.get('name')!r} is {'blended' if blended else 'opaque'}; only {GLASS_MATERIAL} and {SMOKE_MATERIAL} should be blended")
 
 
 def check_part_nodes(a, doc, err):
