@@ -58,6 +58,11 @@ A bird is drawn with its wings open and saved with them folded: the wing is thre
 | Legs | feathered, 0.045 thick, 0.08 of them showing | 0.05 | sunk into the trunk's underside |
 | Toes and talons | two forward, two back, each 0.05 | 0.01 | the legs' ends |
 
+### Owl: left as it is
+
+- The toes lie over the upper part of the branch with the talons in the bark. Curling them right round needs a second bone per group of toes.
+- In flight the head's lower rim stands slightly out of the collar. Five settings of the neck were compared (levelling 75, 90 and 100 %, head carried higher or lower): every other one pushes the neck out through the white bib, so the first was kept.
+
 ### Coyote: parts
 
 The drawing of the dogs and the fox (`species_farm_dog._dog_drawing`), so its parts, joints and welds are theirs. New: the proportions above, the coat, and the tail's hang.
