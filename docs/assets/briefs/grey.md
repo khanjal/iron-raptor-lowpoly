@@ -49,7 +49,7 @@ Missing from the palette (nothing was added): a Grey's shadow tone one step dark
 - **A head** is a table of slanted rings of 16 points. The mouth is a real slit: a lower and an upper lip with a dark strip between, which opens when the lower lip and chin are drawn down (a shape key later; the skeleton has no jaw bone). The Medic's nose is drawn out of the same skin.
 - **An eye** lies on the head's own curve inside lids of skin. A flat or heavy upper lid gives the mood. One gleam under the upper lid, weighted to the eye bone, for the looking clip; the lower rim is one shade lighter than the black.
 - **Creases, blotches, the belly and trims** are cut into the surface as color (`Skin.inlay`).
-- **Hands** are `GP_Grey_01`'s on all six, from the one function `fresh_people.grey_hand` (the Scout's are painted as gloves): a new Grey hand is put in there and reaches every Grey.
+- **Hands** are `GP_Grey_01`'s on all six, from the one function `fresh_people.grey_hand` (the Scout's are gloves, a hair larger): a new Grey hand is put in there and reaches every Grey. It is the cage hand's light version (`vr.md`, "Hands on the bodies").
 - **Clothes** are drawn as pieces of their own from the form's tables, so a piece can be cut for another form. Each says what it covers, and that skin is left out. The model is one mesh.
 - **The robe and the coat** hang as the wardrobe's skirts do (`kit_wardrobe_bottoms`): two walls, a row where a leg bends, each side going with its leg. Both models carry the `skirted` mark, so they crouch less deeply and run with a shorter stride.
 
@@ -65,4 +65,4 @@ Missing from the palette (nothing was added): a Grey's shadow tone one step dark
 
 | `GP_Grey_01` | Worker | Leader | Elder | Scout | Medic |
 | --- | --- | --- | --- | --- | --- |
-| 1,680 | 2,442 | 2,318 | 2,478 | 2,358 | 2,494 |
+| 1,872 | 2,634 | 2,516 | 2,676 | 2,550 | 2,686 |

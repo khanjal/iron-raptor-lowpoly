@@ -20,6 +20,10 @@ from tests import glbrig            # noqa: E402
 SKELETON = json.loads((ROOT / "art" / "data" / "ual_skeleton.json").read_text(encoding="utf-8"))["bones"]
 
 
+def mirror(point):
+    return -point[0], point[1], point[2]
+
+
 class JointNames(unittest.TestCase):
     def test_the_bodies_names_in_their_order_with_the_slots_last(self):
         names = looks.joint_names()
@@ -109,6 +113,7 @@ class Hands(unittest.TestCase):
 GLB = ROOT / "site" / "models" / "FP_Grey_01.glb"
 POSES = ROOT / "art" / "data" / "fp_hand_poses.json"
 CREASE = .25    # the least area share of a finger's triangle in the Fist: it is shut inside a fully closed crease, where none sees it
+ONE_HANDED = ("HoldRim", "HoldUnder", "Tap", "Raise", "Lower")      # the slate is in one hand: every other clip does the same with both
 OUT_AXIS = (0.0, 1.0, 0.0)       # where Blender's local +Z lands in a glTF node (Y up)
 TIP_AXIS = (0.0, 0.0, -1.0)      # and its local +Y, toward the fingertips
 
@@ -234,6 +239,43 @@ class Markers(unittest.TestCase):
         self.assertGreater(min(tips), along[-1])
 
 
+def shape_key(matrices, side):
+    """One side's joints as its hand sees them: poses that differ only in where the whole arm is have one shape, and nothing that is measured
+    (crossing, fold, area) sees the difference."""
+    hand = matrices[f"hand_{side}"]
+    turn = [[hand[j][i] for j in range(3)] for i in range(3)]
+    back = [turn[i] + [-sum(turn[i][j] * hand[j][3] for j in range(3))] for i in range(3)]
+    return side, tuple(round(v, 5) + 0.0 for name, matrix in sorted(matrices.items()) if name.endswith(f"_{side}") for row in glbrig.times(back, matrix) for v in row)
+
+
+class Skin:
+    """One hand of the built pair, ready to be measured in any pose; a shape already measured is not measured again."""
+
+    def __init__(self, rig, side):
+        self.rig, self.side = rig, side
+        self.kept, faces = skin_measure.weld(rig.points, rig.faces)
+        rest = [rig.points[i] for i in self.kept]
+        self.shape = skin_measure.Shape(rest, [f for f in faces if rest[f[0]][0] * (1 if side == "l" else -1) > 0])
+        fingers = [max(shares, key=lambda s: s[1])[0].startswith(("index", "middle", "ring")) for shares in rig.shares]
+        self.inner = [n for n, face in enumerate(self.shape.faces) if any(fingers[self.kept[i]] for i in face)]
+        self.outer = sorted(set(range(len(self.shape.faces))) - set(self.inner))
+        self.seen = {}
+
+    def joints(self):
+        """The joints that move this side's skin."""
+        return {joint for face in self.shape.faces for i in face for joint, _share in self.rig.shares[self.kept[i]]}
+
+    def measure(self, matrices):
+        """(crossing pairs, largest fold, smallest area share on the fingers, smallest elsewhere)."""
+        key = shape_key(matrices, self.side)
+        if key not in self.seen:
+            moved = vr_check.posed(self.rig, matrices)
+            points = [moved[i] for i in self.kept]
+            pairs, fold, _share = self.shape.measure(points)
+            self.seen[key] = pairs, fold, min(self.shape.shares(points, self.inner)), min(self.shape.shares(points, self.outer))
+        return self.seen[key]
+
+
 class Clips(unittest.TestCase):
     def test_raise_ends_and_lower_starts_on_the_rim_hold(self):
         model = glbrig.Model(GLB)
@@ -246,29 +288,44 @@ class Clips(unittest.TestCase):
 
     def test_no_clip_folds_a_hand_through_or_back_on_itself(self):
         model, rig = glbrig.Model(GLB), vr_check.load(GLB)[0]
-        kept, faces = skin_measure.weld(rig.points, rig.faces)
-        rest = [rig.points[i] for i in kept]
-        seen = {}
-        fingers = [max(shares, key=lambda s: s[1])[0].startswith(("index", "middle", "ring")) for shares in rig.shares]
-        for side, sign in (("l", 1), ("r", -1)):
-            shape = skin_measure.Shape(rest, [f for f in faces if rest[f[0]][0] * sign > 0])
-            inner = [n for n, face in enumerate(shape.faces) if any(fingers[kept[i]] for i in face)]
-            outer = sorted(set(range(len(shape.faces))) - set(inner))
+        for side in ("l", "r"):
+            skin = Skin(rig, side)
+            self.assertEqual({joint for joint in skin.joints() if not joint.endswith("_" + side)}, set())     # or shape_key would miss a mover
             for clip in model.clips:
                 for step in range(2 * model.keys(clip) - 1):        # every key and halfway between
-                    matrices = dict(zip(model.names, model.pose(clip, step / 2)))
-                    key = side, repr([m for name, m in matrices.items() if name.endswith("_" + side)])
-                    if key not in seen:
-                        moved = vr_check.posed(rig, matrices)
-                        points = [moved[i] for i in kept]
-                        pairs, fold, _share = shape.measure(points)
-                        seen[key] = pairs, fold, min(shape.shares(points, inner)), min(shape.shares(points, outer))
-                    pairs, fold, creased, share = seen[key]
+                    pairs, fold, creased, share = skin.measure(dict(zip(model.names, model.pose(clip, step / 2))))
                     with self.subTest(clip=clip, side=side, key=step / 2):
                         self.assertEqual(pairs, 0, "crossing triangles")
                         self.assertLessEqual(fold, skin_measure.FOLD)
                         self.assertGreaterEqual(share, skin_measure.AREA)
                         self.assertGreaterEqual(creased, CREASE if clip == "Fist" else skin_measure.AREA)
+
+    def test_a_finger_folded_back_is_caught(self):
+        model, rig = glbrig.Model(GLB), vr_check.load(GLB)[0]
+        matrices = dict(zip(model.names, model.pose("Open", 0)))
+        skin = Skin(rig, "l")
+        pairs, fold, _creased, _share = skin.measure(matrices)
+        self.assertEqual(pairs, 0)
+        self.assertLessEqual(fold, skin_measure.FOLD)
+        bend = vr_check.turn_matrix(rig.at["index_02_l"], (0.0, 1.0, 0.0), math.radians(150))        # curled right back, into the palm
+        for number in ("02", "03", "04_leaf"):
+            matrices[f"index_{number}_l"] = glbrig.times(matrices[f"index_{number}_l"], bend)
+        pairs, fold, _creased, _share = skin.measure(matrices)
+        self.assertGreater(pairs, 0)
+        self.assertGreater(fold, skin_measure.FOLD)
+
+    def test_the_right_hand_is_the_left_mirrored(self):
+        model, rig = glbrig.Model(GLB), vr_check.load(GLB)[0]
+        left = [i for i, p in enumerate(rig.points) if p[0] > 0]
+        right = [i for i, p in enumerate(rig.points) if p[0] < 0]
+        self.assertEqual(len(left), len(right))
+        pair = {i: min(right, key=lambda j: math.dist(rig.points[j], mirror(rig.points[i]))) for i in left}
+        self.assertEqual(len(set(pair.values())), len(right))
+        poses = [("rest", None, 0)] + [(c, c, k) for c in model.clips if c not in ONE_HANDED for k in range(model.keys(c))]
+        for name, clip, key in poses:
+            points = rig.points if clip is None else vr_check.posed(rig, dict(zip(model.names, model.pose(clip, key))))
+            with self.subTest(clip=name, key=key):
+                self.assertLess(max(math.dist(points[j], mirror(points[i])) for i, j in pair.items()), 1e-5)
 
     def test_no_finger_hooks_its_end_joint_but_in_the_fist(self):
         model = glbrig.Model(GLB)
