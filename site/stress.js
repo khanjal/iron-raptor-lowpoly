@@ -105,7 +105,7 @@ function paintedMaterials(gltf, swap) {
   if (!swap) return out;
   gltf.scene.traverse((o) => {
     const m = o.material;
-    if (!o.isMesh || !m.map || out.has(m)) return;
+    if (!o.isMesh || !m.map || m.name === 'GlobalScreen' || out.has(m)) return;
     const copy = copyMaterial(m);
     copy.map = paintedTexture(m.map, swap);
     out.set(m, copy);

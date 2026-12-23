@@ -28,6 +28,8 @@ DEER_TYPE = "animals/wild/deer"
 BOULDER_TYPE = "nature/rocks/boulder"
 CACTUS_TYPE = "nature/plants/cactus"
 TOWN_HOUSE = "building/town/house"
+MOBILE_SINGLE_1, MOBILE_SINGLE_2, MOBILE_SINGLE_3 = "GB_MobileHome_Single_01", "GB_MobileHome_Single_02", "GB_MobileHome_Single_03"
+MOBILE_DOUBLE_1 = "GB_MobileHome_Double_01"
 RED_BRICK = "Red brick"
 
 LABEL_AND_CAP = "Label and cap"
@@ -216,6 +218,8 @@ BUILD = {
     "big_tower": {"script": "glass_tower.py", "ids": ["GB_Skyscraper_01"]},
     "houses": {"script": "houses.py", "ids": ["GB_House_Cape_01", "GB_House_Ranch_01", "GB_House_Bungalow_01", "GB_House_Colonial_01",
                                              "GB_House_Foursquare_01", "GB_House_RowHouse_01"]},
+    "mobile_homes": {"script": "mobile_homes.py", "ids": [MOBILE_SINGLE_1, MOBILE_SINGLE_2, MOBILE_SINGLE_3,
+                                                          MOBILE_DOUBLE_1]},
     "veg": {"script": "vegetation.py", "globals": {"VEG_LIST": ["oak", "pine"]}, "ids": ["FM_TreeOak_01", "FM_TreePine_01"]},
     "insects": {"kind": "critters", "clips": ["Idle"],      # the clips come from art/scripts/insect_anim.py: Fly, Walk or Hop as well, by what the insect does
                     "critters": {"Ladybug": "GN_Ladybug_01", "Beetle": "GN_Beetle_01", "Firefly": "GN_Firefly_01", "Honeybee": "GN_Honeybee_01", "Butterfly_Blue": "GN_Butterfly_Blue_01",
@@ -762,6 +766,71 @@ PAINTS.update({
         "Painted white": ("#E9E6DC", "#A9A398", "#3A3F4A", "#2B3A55"),
         "Painted blue": ("#6E8698", "#EAE4D4", "#56595E", "#D9A441")}),
 })
+
+# The mobile homes (art/scripts/mobile_homes.py): the houses' section names where the part is the same; both floors and, to keep within the
+# ten sections, the skirt and the steps share a box where a home has more parts than boxes.
+LOWER_WALLS, STRIPE, RUST_STREAKS = "Lower walls", "Stripe", "Rust streaks"
+SKIRT, DECK_AND_STEPS, SKIRT_AND_STEPS = "Skirt", "Deck and steps", "Skirt and steps"
+FLOORS = "Floors"
+SUN_FADED, SUN_BLEACHED = "Sun-faded", "Sun-bleached"
+
+
+def _mobile(base, outside, inside, presets):
+    """A mobile home's paints: `outside` [(section, swatch or swatches)], then the walls inside, the room doors and both floors. presets: {name:
+    colours in the order of `outside`, None for one left as built}. Rust streaks a preset leaves out take the upper wall's colour: not seen."""
+    parts = dict(outside)
+    parts.update({INSIDE_WALLS: inside, ROOM_DOORS: "wood_light", FLOORS: (HOUSE_FLOOR, "office_grey")})
+    out = {}
+    for name, colours in presets.items():
+        given = {section: colour for (section, _), colour in zip(outside, colours) if colour}
+        if RUST_STREAKS in parts:
+            given.setdefault(RUST_STREAKS, given[OUTER_WALLS])
+        out[name] = {"set": given}
+    return {"base": base, "parts": parts, "presets": out}
+
+
+def _sided_home(walls, roof, door, shutters):
+    """The outside sections of a home with shutters and wooden steps."""
+    return [(OUTER_WALLS, walls), (TRIM_AND_FRAMES, ("paint_white", "label_white")), (ROOF, roof), (DOOR_PART, door), (SHUTTERS, shutters),
+            (SKIRT, "fabric_grey"), (DECK_AND_STEPS, "wood_grey")]
+
+
+PAINTS.update({
+    MOBILE_SINGLE_1: _mobile("Cream", _sided_home("cream", "fabric_brown", "book_green", "roof_green"), "linen", {
+        "Blue": ("#8FAEC4", "#F1EDE2", "#4A4C52", "#8E2F2A", "#2B3A55", "#6A727C"),
+        "Sage": ("#A8BDA0", "#F1EDE2", "#5A4630", "#6B4A2E", "#2F4F3A"),
+        "Clay": ("#C98E6B", "#EAE0CC", "#3F4A38", "#2B3A55", "#7A3428", "#8A7B6C"),
+        "White": ("#E9E7DF", "#BFC3C4", "#3A3F4A", "#2F5F8F", "#2E2E32", "#7C8083"),
+        SUN_FADED: ("#E6DFCB", "#DDDAD0", "#96847A", "#6F8F7C", "#7E8C80", "#A6A8AA", "#A8A298"),
+        SUN_BLEACHED: ("#EBE8DF", "#E2E0DA", "#A8A29C", "#93A79A", "#9BA49D", "#B5B6B6", "#BAB6AE")}),
+    MOBILE_SINGLE_2: _mobile("White and tan", [
+        (OUTER_WALLS, "paint_white"), (LOWER_WALLS, "tan"), (STRIPE, "roof_red"), (TRIM_AND_FRAMES, ("grey_suit", "beard_grey")),
+        (ROOF, "siding_grey"), (DOOR_PART, "rust"), (SKIRT_AND_STEPS, ("fabric_grey", "fur_grey"))], "wood_dark", {
+        "Aqua": ("#E9E7DF", "#5FA5A0", "#2F5F6B", "#6E7378", "#B8BDC0", "#2F5F6B"),
+        "Avocado": ("#E9DFC0", "#8E8F5A", "#5A4630", "#5A5040", "#A8A498", "#6B4A2E"),
+        "Gold": ("#EFE8D2", "#C9A23E", "#6B4A2E", "#6A4E36", "#B5A88E", "#8E2F2A"),
+        "Blue": ("#E6E8EA", "#5F7FA0", "#2B3A55", "#4A4C52", "#AEB4BA", "#2B3A55"),
+        "Brown": ("#D9CDB4", "#7A5A44", "#D9741F", "#4A3A2E", "#8B8578", "#4A3A2E"),
+        SUN_FADED: ("#E2E0D8", "#CBB595", "#A87A70", "#8A8E92", "#B6BABC", "#B08A74", "#A4A6A8"),
+        SUN_BLEACHED: ("#E9E8E2", "#D6C9B4", "#BDA29C", "#A4A7AA", "#C6C8C9", "#C2A998", "#B8B9BA")}),
+    MOBILE_SINGLE_3: _mobile("White and teal", [
+        (OUTER_WALLS, "paper"), (LOWER_WALLS, "trailer_teal"), (TRIM_AND_FRAMES, ("fur_grey", "beard_grey")), (ROOF, "siding_grey"),
+        (DOOR_PART, "paint_yellow"), (RUST_STREAKS, "egg_white"), (SKIRT_AND_STEPS, ("dead_wood", "wood_grey"))], "wood_dark", {
+        "Rose": ("#EFE6DA", "#C27C7E", "#7A5C5E", "#B8A9A6", "#F1EDE2"),
+        "Butter": ("#F2E8C4", "#7A9A5A", "#6E5F4C", "#BDB49C", "#8E2F2A"),
+        "Sky": ("#E8EEF0", "#6F8FB0", "#7C8A96", "#AEB4BA", "#B23A33"),
+        "Mint": ("#E4EFE4", "#7FAE8E", "#5E7466", "#B4C0B2", "#2F5A3A"),
+        SUN_FADED: ("#E8E6DD", "#9FBBB8", "#A4A4A0", "#B6BABC", "#D6C088", None, "#94908A"),
+        SUN_BLEACHED: ("#ECEBE6", "#BCC9C6", "#B6B6B2", "#C6C8C9", "#DDD0AC", None, "#A8A5A0"),
+        "Worn, rusty": ("#D9D2C0", "#5F8480", "#77706A", "#8A8478", "#B8953E", "#8A4B2A", "#5F574E")}),
+    MOBILE_DOUBLE_1: _mobile("Blue", _sided_home("siding_blue", "shingle", "barn_red", "navy"), "linen", {
+        "Tan": ("#C9B58E", "#F1EDE2", "#5B4636", "#2F5A3A", "#5B4636", "#8B8578"),
+        "Sage": ("#A8BDA0", "#F1EDE2", "#4A3A2E", "#6B4A2E", "#2F4F3A"),
+        "White": ("#E9E7DF", "#BFC3C4", "#3A3F4A", "#2F5F8F", "#2E2E32", "#7C8083"),
+        "Gray": ("#9DA1A3", "#E9E7DF", "#2E2E32", "#C9A23E", "#3A3F4A", "#6E6F73"),
+        SUN_FADED: ("#B6C4CD", "#DDDAD0", "#8E9092", "#A87A70", "#7E889A", "#A6A8AA", "#A8A298"),
+        SUN_BLEACHED: ("#CDD4D8", "#E2E0DA", "#A8A8A8", "#BDA29C", "#A0A7B2", "#B5B6B6", "#BAB6AE")}),
+})
 PAINTS.update(_people_paints())
 # the Reptilian's hide after real reptiles (docs/assets/briefs/reptilian.md): back and sides take one box, each preset shading the sides apart (`also`);
 # the teeth, the mouth line and the eye rims keep their colours
@@ -772,6 +841,27 @@ PAINTS["GP_Reptilian_01"] = _coat_paints("Forest", {"Back and sides": ("roof_gre
     "Black with red bands": (("#1F1D20", "#B23A2C", "#8C6456", "#5E403A", "#2C2729", "#E69A24"), {"mould": "#36302F", "horn_cream": "#B9AC98"}),
     "Pale cave": (("#D5C3B8", "#B98F8A", "#F3E8DE", "#D8C0B4", "#C3B0A0", "#94302A"), {"mould": "#E5D5CA", "horn_cream": "#F4EDDF"}),
 })
+
+# The Nordic: its suit's colours and its hair's are boxes of their own, and the brows and lips follow the preset (`also`).
+NORDIC_SUIT = ("Suit", "Side panels", "Trim", "Soles")
+NORDIC_SUITS = {"Silver clothes": ("#AEB6BF", "#6A717A", "#DDE2E8", "#3C4046"), "Deep blue clothes": ("#2F4674", "#1B2847", "#8FAEC4", "#14171F"),
+                "Sand and gold clothes": ("#DCC79C", "#B98F3E", "#EFE6CC", "#6A5138")}
+NORDIC_HAIR = {"Platinum hair": ("#EFEBD8", "#C9BF9C"), "Golden hair": ("#D6A93F", "#A9822F"), "White hair": ("#F6F6F2", "#C4C4BC"),
+               "Copper hair": ("#B4613A", "#8A4628")}                                                      # (hair, brows)
+NORDIC_SKIN = {"Fair skin": ("skin", "#B57563"), "Tan skin": ("skin_tan", "#9C5E4A"), "Brown skin": ("skin_dark", "#6B3B2C"),
+               "Deep skin": ("skin_deep", "#7A4238")}                                                      # (skin, lips)
+
+
+def _nordic_paints(parts):
+    """One Nordic's paints: `parts` {part: swatch or swatches} of the suit (NORDIC_SUIT), then the hair (with the brows) and the skin."""
+    presets = {name: {"set": dict(zip(NORDIC_SUIT, colours))} for name, colours in NORDIC_SUITS.items()}
+    presets.update({name: {"set": {"Hair": hair}, "also": {"hair_blond": brows}} for name, (hair, brows) in NORDIC_HAIR.items()})
+    presets.update({name: {"set": {"Skin": skin}, "also": {"skin_tan": lips}} for name, (skin, lips) in NORDIC_SKIN.items()})
+    return {"base": "As drawn", "parts": parts, "presets": presets, "chip": "changed"}
+
+
+PAINTS["GP_Nordic_01"] = _nordic_paints({"Suit": "porcelain", "Side panels": "truck_blue", "Trim": "siding_blue", "Soles": "metal_dark",
+                                         "Hair": "lamp_shade", "Skin": "skin_pale"})
 
 
 def _space_paints(base, parts, part, presets):
@@ -1459,7 +1549,7 @@ _a("GP_Deputy_01", "Deputy", "people/law/deputy", "rural law enforcement adult m
 _a("GP_FbiAgent_01", "FBI agent, man", "people/law/fbi-agent", "urban government adult man suit tie navy human", "fbi-agent")
 _a("GP_FbiAgentF_01", "FBI agent, woman", "people/law/fbi-agent", "urban government adult woman suit tie navy human", "fbi-agent")
 _a("GP_Mib_01", "Man in Black", "people/law/mib", "urban government adult man suit tie black sunglasses conspiracy human")
-_a("GP_Nordic_01", "Nordic alien", "people/alien/nordic", "sci-fi alien tall pale blond robe glow humanoid")
+_a("GP_Nordic_01", "Nordic alien", "people/alien/nordic", "sci-fi alien tall pale blond long-hair suit humanoid")
 _a("GP_Shadow_01", "Shadow entity", "people/alien/shadow", "sci-fi alien tall dark glow horror humanoid")
 _a("GP_Reptilian_01", "Reptilian alien", REPTILIAN_TYPE, "sci-fi alien green scaled tail horns lizard humanoid", "reptilian")
 _a("GP_Reptilian_02", "Reptilian alien, heavy", REPTILIAN_TYPE, "sci-fi alien scaled tail lizard humanoid heavy broad armor plates spikes", "reptilian")
@@ -1681,6 +1771,11 @@ _a("GB_House_Bungalow_01", "Bungalow", TOWN_HOUSE, "suburban urban craftsman hou
 _a("GB_House_Colonial_01", "Colonial house", TOWN_HOUSE, "suburban town house home siding shutters chimneys two-story interior enterable walk-through stairs new")
 _a("GB_House_Foursquare_01", "Foursquare house", TOWN_HOUSE, "suburban urban house home porch dormer pyramid-roof two-story interior enterable walk-through stairs new")
 _a("GB_House_RowHouse_01", "Row house", TOWN_HOUSE, "urban town house home brick stoop cornice terrace three-story interior enterable walk-through stairs new")
+MOBILE_HOME = "building/town/mobile-home"
+_a(MOBILE_SINGLE_1, "Mobile home, 1990s", MOBILE_HOME, "trailer-park rural house home single-wide siding shutters deck one-story interior enterable walk-through new")
+_a(MOBILE_SINGLE_2, "Mobile home, 1970s", MOBILE_HOME, "trailer-park rural house home single-wide metal stripe awning one-story interior enterable walk-through weathered")
+_a(MOBILE_SINGLE_3, "Mobile home, old", MOBILE_HOME, "trailer-park rural house home single-wide retro hitch awning one-story interior enterable walk-through weathered")
+_a(MOBILE_DOUBLE_1, "Double-wide mobile home", MOBILE_HOME, "trailer-park rural suburban house home double-wide porch shutters one-story interior enterable walk-through new")
 _a("GB_SchoolWing_01", "School wing", "building/civic/school", "school town brick two-story interior enterable walk-through stairs elevator new")
 _a("GB_UniversityHall_01", "University hall", "building/civic/university", "town university college lecture theater stone columns three-story interior enterable walk-through stairs elevator new")
 _a("GB_Skyscraper_01", "Glass tower", "building/civic/skyscraper", "urban office skyscraper tower glass twenty-four-story interior enterable walk-through stairs elevators terrace new")

@@ -249,6 +249,16 @@
     }
    }
   },
+  "AD_GreySlate_01": {
+   "parts": {},
+   "slots": {},
+   "surfaces": [
+    "Lamp_L",
+    "Lamp_R",
+    "Lamp_Rim",
+    "Screen_Main"
+   ]
+  },
   "AD_GreyTable_01": {
    "parts": {
     "Arm": {
@@ -10767,6 +10777,938 @@
       0.9,
       0.9,
       1.1
+     ]
+    }
+   }
+  },
+  "GB_MobileHome_Double_01": {
+   "parts": {
+    "SkirtPanel": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      1.3,
+      4.188,
+      0.0
+     ],
+     "limit": -90.0,
+     "rest": 0.0
+    },
+    "MainDoor": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -2.443,
+      -3.988,
+      0.95
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "BackDoor": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -5.343,
+      3.988,
+      0.95
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorBath": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -7.433,
+      0.692,
+      0.95
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorBedroom1": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -3.272,
+      -0.733,
+      0.95
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorUtility": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -3.272,
+      0.967,
+      0.95
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorBath2": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      3.567,
+      0.692,
+      0.95
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorBedroom2": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      3.567,
+      -0.772,
+      0.95
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorBedroom3": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      5.172,
+      0.493,
+      0.95
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Room_Bedroom1": {
+     "position": [
+      -5.65,
+      -1.69,
+      0.95
+     ],
+     "size": [
+      4.78,
+      4.5,
+      2.5
+     ],
+     "part": null
+    },
+    "Room_Bath": {
+     "position": [
+      -6.85,
+      2.31,
+      0.95
+     ],
+     "size": [
+      2.38,
+      3.26,
+      2.5
+     ],
+     "part": null
+    },
+    "Room_Utility": {
+     "position": [
+      -4.4,
+      2.31,
+      0.95
+     ],
+     "size": [
+      2.28,
+      3.26,
+      2.5
+     ],
+     "part": null
+    },
+    "Room_Living": {
+     "position": [
+      -0.1,
+      -1.69,
+      0.95
+     ],
+     "size": [
+      6.08,
+      4.5,
+      2.5
+     ],
+     "part": null
+    },
+    "Room_Kitchen": {
+     "position": [
+      -0.1,
+      2.31,
+      0.95
+     ],
+     "size": [
+      6.08,
+      3.26,
+      2.5
+     ],
+     "part": null
+    },
+    "Room_Hall": {
+     "position": [
+      4.05,
+      -0.04,
+      0.95
+     ],
+     "size": [
+      1.98,
+      1.2,
+      2.5
+     ],
+     "part": null
+    },
+    "Room_Bedroom2": {
+     "position": [
+      5.55,
+      -2.35,
+      0.95
+     ],
+     "size": [
+      4.98,
+      3.18,
+      2.5
+     ],
+     "part": null
+    },
+    "Room_Bath2": {
+     "position": [
+      4.05,
+      2.31,
+      0.95
+     ],
+     "size": [
+      1.98,
+      3.26,
+      2.5
+     ],
+     "part": null
+    },
+    "Room_Bedroom3": {
+     "position": [
+      6.6,
+      1.65,
+      0.95
+     ],
+     "size": [
+      2.88,
+      4.58,
+      2.5
+     ],
+     "part": null
+    }
+   },
+   "traits": [
+    "power"
+   ],
+   "emitters": {
+    "Light_PorchFront": {
+     "kind": "light",
+     "position": [
+      -0.89,
+      -4.275,
+      2.85
+     ],
+     "colour": "warm",
+     "range": 4.0,
+     "intensity": 1.0,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    },
+    "Switch_PorchFront": {
+     "kind": "switch",
+     "position": [
+      -0.89,
+      -4.275,
+      2.85
+     ],
+     "controls": [
+      "PorchFront"
+     ],
+     "action": "toggle",
+     "by": [
+      "human",
+      "alien"
+     ]
+    },
+    "Light_PorchBack": {
+     "kind": "light",
+     "position": [
+      -5.65,
+      4.275,
+      2.85
+     ],
+     "colour": "warm",
+     "range": 4.0,
+     "intensity": 1.0,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    },
+    "Switch_PorchBack": {
+     "kind": "switch",
+     "position": [
+      -5.65,
+      4.275,
+      2.85
+     ],
+     "controls": [
+      "PorchBack"
+     ],
+     "action": "toggle",
+     "by": [
+      "human",
+      "alien"
+     ]
+    }
+   }
+  },
+  "GB_MobileHome_Single_01": {
+   "parts": {
+    "SkirtPanel": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      2.438,
+      0.0
+     ],
+     "limit": -90.0,
+     "rest": 0.0
+    },
+    "MainDoor": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -2.243,
+      -2.462,
+      0.95
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "BackDoor": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      4.243,
+      2.238,
+      0.95
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorBedroom1": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -5.472,
+      -1.137,
+      0.95
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorBath": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -4.633,
+      -0.918,
+      0.95
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorBedroom2": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      5.472,
+      -1.683,
+      0.95
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Room_Bedroom1": {
+     "position": [
+      -7.15,
+      0.0,
+      0.95
+     ],
+     "size": [
+      3.38,
+      4.38,
+      2.5
+     ],
+     "part": null
+    },
+    "Room_Hall": {
+     "position": [
+      -4.1,
+      -1.62,
+      0.95
+     ],
+     "size": [
+      2.48,
+      1.14,
+      2.5
+     ],
+     "part": null
+    },
+    "Room_Bath": {
+     "position": [
+      -4.1,
+      0.63,
+      0.95
+     ],
+     "size": [
+      2.48,
+      3.12,
+      2.5
+     ],
+     "part": null
+    },
+    "Room_Living": {
+     "position": [
+      -0.1,
+      0.0,
+      0.95
+     ],
+     "size": [
+      5.28,
+      4.38,
+      2.5
+     ],
+     "part": null
+    },
+    "Room_Kitchen": {
+     "position": [
+      4.0,
+      0.0,
+      0.95
+     ],
+     "size": [
+      2.68,
+      4.38,
+      2.5
+     ],
+     "part": null
+    },
+    "Room_Bedroom2": {
+     "position": [
+      7.15,
+      0.0,
+      0.95
+     ],
+     "size": [
+      3.38,
+      4.38,
+      2.5
+     ],
+     "part": null
+    }
+   },
+   "traits": [
+    "power"
+   ],
+   "emitters": {
+    "Light_PorchFront": {
+     "kind": "light",
+     "position": [
+      -0.65,
+      -2.525,
+      2.85
+     ],
+     "colour": "warm",
+     "range": 4.0,
+     "intensity": 1.0,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    },
+    "Switch_PorchFront": {
+     "kind": "switch",
+     "position": [
+      -0.65,
+      -2.525,
+      2.85
+     ],
+     "controls": [
+      "PorchFront"
+     ],
+     "action": "toggle",
+     "by": [
+      "human",
+      "alien"
+     ]
+    },
+    "Light_PorchBack": {
+     "kind": "light",
+     "position": [
+      4.55,
+      2.525,
+      2.85
+     ],
+     "colour": "warm",
+     "range": 4.0,
+     "intensity": 1.0,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    },
+    "Switch_PorchBack": {
+     "kind": "switch",
+     "position": [
+      4.55,
+      2.525,
+      2.85
+     ],
+     "controls": [
+      "PorchBack"
+     ],
+     "action": "toggle",
+     "by": [
+      "human",
+      "alien"
+     ]
+    }
+   }
+  },
+  "GB_MobileHome_Single_02": {
+   "parts": {
+    "SkirtPanel": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      2.6,
+      2.438,
+      0.0
+     ],
+     "limit": -90.0,
+     "rest": 0.0
+    },
+    "MainDoor": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -6.643,
+      -2.238,
+      0.95
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "BackDoor": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -3.643,
+      2.238,
+      0.95
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorBedroom2": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.333,
+      0.898,
+      0.95
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorBath": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      2.017,
+      0.898,
+      0.95
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorBedroom3": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      4.317,
+      0.898,
+      0.95
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorBedroom1": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      6.272,
+      1.117,
+      0.95
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Room_Living": {
+     "position": [
+      -7.05,
+      0.0,
+      0.95
+     ],
+     "size": [
+      4.78,
+      4.38,
+      2.5
+     ],
+     "part": null
+    },
+    "Room_Kitchen": {
+     "position": [
+      -2.9,
+      0.0,
+      0.95
+     ],
+     "size": [
+      3.28,
+      4.38,
+      2.5
+     ],
+     "part": null
+    },
+    "Room_Hall": {
+     "position": [
+      2.5,
+      1.61,
+      0.95
+     ],
+     "size": [
+      7.28,
+      1.16,
+      2.5
+     ],
+     "part": null
+    },
+    "Room_Bedroom2": {
+     "position": [
+      0.2,
+      -0.64,
+      0.95
+     ],
+     "size": [
+      2.68,
+      3.1,
+      2.5
+     ],
+     "part": null
+    },
+    "Room_Bath": {
+     "position": [
+      2.55,
+      -0.64,
+      0.95
+     ],
+     "size": [
+      1.78,
+      3.1,
+      2.5
+     ],
+     "part": null
+    },
+    "Room_Bedroom3": {
+     "position": [
+      4.85,
+      -0.64,
+      0.95
+     ],
+     "size": [
+      2.58,
+      3.1,
+      2.5
+     ],
+     "part": null
+    },
+    "Room_Bedroom1": {
+     "position": [
+      7.85,
+      0.0,
+      0.95
+     ],
+     "size": [
+      3.18,
+      4.38,
+      2.5
+     ],
+     "part": null
+    }
+   },
+   "traits": [
+    "power"
+   ],
+   "emitters": {
+    "Light_PorchFront": {
+     "kind": "light",
+     "position": [
+      -4.9,
+      -2.525,
+      2.85
+     ],
+     "colour": "warm",
+     "range": 4.0,
+     "intensity": 1.0,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    },
+    "Switch_PorchFront": {
+     "kind": "switch",
+     "position": [
+      -4.9,
+      -2.525,
+      2.85
+     ],
+     "controls": [
+      "PorchFront"
+     ],
+     "action": "toggle",
+     "by": [
+      "human",
+      "alien"
+     ]
+    },
+    "Light_PorchBack": {
+     "kind": "light",
+     "position": [
+      -2.0,
+      2.525,
+      2.85
+     ],
+     "colour": "warm",
+     "range": 4.0,
+     "intensity": 1.0,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    },
+    "Switch_PorchBack": {
+     "kind": "switch",
+     "position": [
+      -2.0,
+      2.525,
+      2.85
+     ],
+     "controls": [
+      "PorchBack"
+     ],
+     "action": "toggle",
+     "by": [
+      "human",
+      "alien"
+     ]
+    }
+   }
+  },
+  "GB_MobileHome_Single_03": {
+   "parts": {
+    "SkirtPanel": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      1.9,
+      2.238,
+      0.0
+     ],
+     "limit": -90.0,
+     "rest": 0.0
+    },
+    "MainDoor": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -3.043,
+      -2.038,
+      0.95
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "BackDoor": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      5.643,
+      2.038,
+      0.95
+     ],
+     "limit": 95.0,
+     "rest": 0.0
+    },
+    "DoorBath": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      1.467,
+      0.718,
+      0.95
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    },
+    "DoorBedroom1": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      3.272,
+      0.917,
+      0.95
+     ],
+     "limit": -95.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Room_Kitchen": {
+     "position": [
+      -4.95,
+      0.0,
+      0.95
+     ],
+     "size": [
+      2.98,
+      3.98,
+      2.5
+     ],
+     "part": null
+    },
+    "Room_Living": {
+     "position": [
+      -1.3,
+      0.0,
+      0.95
+     ],
+     "size": [
+      4.08,
+      3.98,
+      2.5
+     ],
+     "part": null
+    },
+    "Room_Hall": {
+     "position": [
+      2.0,
+      1.42,
+      0.95
+     ],
+     "size": [
+      2.28,
+      1.14,
+      2.5
+     ],
+     "part": null
+    },
+    "Room_Bath": {
+     "position": [
+      2.0,
+      -0.63,
+      0.95
+     ],
+     "size": [
+      2.28,
+      2.72,
+      2.5
+     ],
+     "part": null
+    },
+    "Room_Bedroom1": {
+     "position": [
+      4.85,
+      0.0,
+      0.95
+     ],
+     "size": [
+      3.18,
+      3.98,
+      2.5
+     ],
+     "part": null
+    }
+   },
+   "traits": [
+    "power"
+   ],
+   "emitters": {
+    "Light_PorchFront": {
+     "kind": "light",
+     "position": [
+      -1.45,
+      -2.325,
+      2.85
+     ],
+     "colour": "warm",
+     "range": 4.0,
+     "intensity": 1.0,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    },
+    "Switch_PorchFront": {
+     "kind": "switch",
+     "position": [
+      -1.45,
+      -2.325,
+      2.85
+     ],
+     "controls": [
+      "PorchFront"
+     ],
+     "action": "toggle",
+     "by": [
+      "human",
+      "alien"
+     ]
+    },
+    "Light_PorchBack": {
+     "kind": "light",
+     "position": [
+      4.0,
+      2.325,
+      2.85
+     ],
+     "colour": "warm",
+     "range": 4.0,
+     "intensity": 1.0,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    },
+    "Switch_PorchBack": {
+     "kind": "switch",
+     "position": [
+      4.0,
+      2.325,
+      2.85
+     ],
+     "controls": [
+      "PorchBack"
+     ],
+     "action": "toggle",
+     "by": [
+      "human",
+      "alien"
      ]
     }
    }

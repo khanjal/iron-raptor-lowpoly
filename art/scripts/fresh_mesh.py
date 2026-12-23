@@ -149,7 +149,7 @@ class Skin:
             if here <= 1e-7:
                 drop.append(i)
             if (here > 1e-7 and there < -1e-7) or (here < -1e-7 and there > 1e-7):
-                key = (min(i, j), max(i, j), round(float(self.verts[i].lerp(self.verts[j], here / (here - there))[2]), 6))
+                key = (min(i, j), max(i, j), *(round(float(c), 5) for c in self.verts[i].lerp(self.verts[j], here / (here - there))))
                 if key not in made:
                     made[key] = self._between(i, j, here / (here - there))
                 keep.append(made[key])
@@ -223,7 +223,7 @@ class Skin:
 
     def _mend(self, faces, colours, numbers, made):
         """Split the faces beside a cut at the points the cut put on their edges, so that both sides share them: a point on one side only is shut at
-        rest and opens as the skin bends. made: {(end, end, height): point}, in the order the points were made."""
+        rest and opens as the skin bends. made: {(end, end, x, y, z): point}, in the order the points were made."""
         used = {i for ring in faces for i in ring}
         for (a, b, *_), new in made.items():
             if new not in used:

@@ -7,14 +7,15 @@ import common
 import fresh_people
 import gp_clips
 import kit_people
+import nordic_body
 
 
 def build(key):
     """One of them in a collection of its own, rigged and with its clips; returns its id."""
-    alien = key in fresh_people.CAST
-    pid = fresh_people.CAST[key][0] if alien else kit_people.RECIPES[key]["id"]
+    own = next((module for module in (fresh_people, nordic_body) if key in module.CAST), None)          # an alien, built by its own script
+    pid = own.CAST[key][0] if own else kit_people.RECIPES[key]["id"]
     coll = common.fresh_collection(pid)
-    rig = fresh_people.assemble(key, coll)[1] if alien else kit_people.build_into(key, coll)
+    rig = own.assemble(key, coll)[1] if own else kit_people.build_into(key, coll)
     for clip in gp_clips.CLIPS:
         fresh_people.key_clip(rig, clip, *gp_clips.CLIPS[clip])
     path = f"Assets/Art/Global/People/{pid}.fbx"
@@ -24,6 +25,6 @@ def build(key):
 
 
 if __name__ == "__main__":
-    names = globals().get("CAST_LIST") or [*kit_people.RECIPES, *fresh_people.CAST]
+    names = globals().get("CAST_LIST") or [*kit_people.RECIPES, *fresh_people.CAST, *nordic_body.CAST]
     for who in names:
         print("done", build(who))
