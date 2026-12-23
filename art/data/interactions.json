@@ -97,6 +97,101 @@
     }
    }
   },
+  "AD_EnergyMapScanner_01": {
+   "parts": {
+    "Button1": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.0613,
+      -0.0962,
+      0.004
+     ],
+     "limit": -0.002,
+     "rest": 0.0
+    },
+    "Button2": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.0741,
+      -0.0868,
+      0.004
+     ],
+     "limit": -0.002,
+     "rest": 0.0
+    },
+    "Button3": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.0855,
+      -0.0756,
+      0.004
+     ],
+     "limit": -0.002,
+     "rest": 0.0
+    },
+    "Glow": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.004
+     ],
+     "limit": 0.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Map": {
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.2,
+      0.2,
+      0.005
+     ],
+     "part": null
+    }
+   },
+   "emitters": {
+    "Grip_Rim": {
+     "kind": "grip",
+     "position": [
+      0.0992,
+      -0.0573,
+      0.001
+     ]
+    },
+    "Grip_RimLeft": {
+     "kind": "grip",
+     "position": [
+      -0.0992,
+      -0.0573,
+      0.001
+     ]
+    },
+    "Light_Glow": {
+     "kind": "light",
+     "position": [
+      -0.0896,
+      -0.0518,
+      0.012
+     ],
+     "colour": "cool",
+     "range": 0.175,
+     "intensity": 0.2,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
   "AD_EnergyShard_01": {
    "parts": {},
    "slots": {},
@@ -179,6 +274,101 @@
      "colour": "green",
      "range": 0.581,
      "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "AD_GreyMapScanner_01": {
+   "parts": {
+    "Button1": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.0613,
+      -0.0962,
+      0.004
+     ],
+     "limit": -0.002,
+     "rest": 0.0
+    },
+    "Button2": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.0741,
+      -0.0868,
+      0.004
+     ],
+     "limit": -0.002,
+     "rest": 0.0
+    },
+    "Button3": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.0855,
+      -0.0756,
+      0.004
+     ],
+     "limit": -0.002,
+     "rest": 0.0
+    },
+    "Glow": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.004
+     ],
+     "limit": 0.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Map": {
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.2,
+      0.2,
+      0.005
+     ],
+     "part": null
+    }
+   },
+   "emitters": {
+    "Grip_Rim": {
+     "kind": "grip",
+     "position": [
+      0.0992,
+      -0.0573,
+      0.001
+     ]
+    },
+    "Grip_RimLeft": {
+     "kind": "grip",
+     "position": [
+      -0.0992,
+      -0.0573,
+      0.001
+     ]
+    },
+    "Light_Glow": {
+     "kind": "light",
+     "position": [
+      -0.0896,
+      -0.0518,
+      0.012
+     ],
+     "colour": "green",
+     "range": 0.15,
+     "intensity": 0.2,
      "flicker": false,
      "when": "on",
      "shape": "point"
@@ -341,6 +531,101 @@
     }
    }
   },
+  "AD_InsectoidMapScanner_01": {
+   "parts": {
+    "Button1": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.0613,
+      -0.0962,
+      0.004
+     ],
+     "limit": -0.002,
+     "rest": 0.0
+    },
+    "Button2": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.0741,
+      -0.0868,
+      0.004
+     ],
+     "limit": -0.002,
+     "rest": 0.0
+    },
+    "Button3": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.0855,
+      -0.0756,
+      0.004
+     ],
+     "limit": -0.002,
+     "rest": 0.0
+    },
+    "Glow": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.004
+     ],
+     "limit": 0.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Map": {
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.2,
+      0.2,
+      0.005
+     ],
+     "part": null
+    }
+   },
+   "emitters": {
+    "Grip_Rim": {
+     "kind": "grip",
+     "position": [
+      0.0992,
+      -0.0573,
+      0.001
+     ]
+    },
+    "Grip_RimLeft": {
+     "kind": "grip",
+     "position": [
+      -0.0992,
+      -0.0573,
+      0.001
+     ]
+    },
+    "Light_Glow": {
+     "kind": "light",
+     "position": [
+      -0.0987,
+      -0.057,
+      0.012
+     ],
+     "colour": "warm",
+     "range": 0.179,
+     "intensity": 0.2,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
   "AD_InsectoidResinJar_01": {
    "parts": {
     "Cap": {
@@ -495,6 +780,101 @@
      "colour": "cool",
      "range": 0.96,
      "intensity": 0.25,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "AD_NordicMapScanner_01": {
+   "parts": {
+    "Button1": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.0613,
+      -0.0962,
+      0.004
+     ],
+     "limit": -0.002,
+     "rest": 0.0
+    },
+    "Button2": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.0741,
+      -0.0868,
+      0.004
+     ],
+     "limit": -0.002,
+     "rest": 0.0
+    },
+    "Button3": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.0855,
+      -0.0756,
+      0.004
+     ],
+     "limit": -0.002,
+     "rest": 0.0
+    },
+    "Glow": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.004
+     ],
+     "limit": 0.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Map": {
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.2,
+      0.2,
+      0.005
+     ],
+     "part": null
+    }
+   },
+   "emitters": {
+    "Grip_Rim": {
+     "kind": "grip",
+     "position": [
+      0.0992,
+      -0.0573,
+      0.001
+     ]
+    },
+    "Grip_RimLeft": {
+     "kind": "grip",
+     "position": [
+      -0.0992,
+      -0.0573,
+      0.001
+     ]
+    },
+    "Light_Glow": {
+     "kind": "light",
+     "position": [
+      -0.0896,
+      -0.0518,
+      0.012
+     ],
+     "colour": "cool",
+     "range": 0.176,
+     "intensity": 0.2,
      "flicker": false,
      "when": "on",
      "shape": "point"
@@ -716,6 +1096,101 @@
     }
    }
   },
+  "AD_ReptilianMapScanner_01": {
+   "parts": {
+    "Button1": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.0613,
+      -0.0962,
+      0.004
+     ],
+     "limit": -0.002,
+     "rest": 0.0
+    },
+    "Button2": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.0741,
+      -0.0868,
+      0.004
+     ],
+     "limit": -0.002,
+     "rest": 0.0
+    },
+    "Button3": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.0855,
+      -0.0756,
+      0.004
+     ],
+     "limit": -0.002,
+     "rest": 0.0
+    },
+    "Glow": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.004
+     ],
+     "limit": 0.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Map": {
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.2,
+      0.2,
+      0.005
+     ],
+     "part": null
+    }
+   },
+   "emitters": {
+    "Grip_Rim": {
+     "kind": "grip",
+     "position": [
+      0.0992,
+      -0.0573,
+      0.001
+     ]
+    },
+    "Grip_RimLeft": {
+     "kind": "grip",
+     "position": [
+      -0.0992,
+      -0.0573,
+      0.001
+     ]
+    },
+    "Light_Glow": {
+     "kind": "light",
+     "position": [
+      -0.0896,
+      -0.0518,
+      0.012
+     ],
+     "colour": "warm",
+     "range": 0.178,
+     "intensity": 0.2,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
   "AD_ShadowCoffin_01": {
    "parts": {
     "Lid": {
@@ -839,6 +1314,101 @@
      "range": 0.358,
      "intensity": 0.25,
      "flicker": true,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "AD_ShadowMapScanner_01": {
+   "parts": {
+    "Button1": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.0613,
+      -0.0962,
+      0.004
+     ],
+     "limit": -0.002,
+     "rest": 0.0
+    },
+    "Button2": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.0741,
+      -0.0868,
+      0.004
+     ],
+     "limit": -0.002,
+     "rest": 0.0
+    },
+    "Button3": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.0855,
+      -0.0756,
+      0.004
+     ],
+     "limit": -0.002,
+     "rest": 0.0
+    },
+    "Glow": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.004
+     ],
+     "limit": 0.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Map": {
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.2,
+      0.2,
+      0.005
+     ],
+     "part": null
+    }
+   },
+   "emitters": {
+    "Grip_Rim": {
+     "kind": "grip",
+     "position": [
+      0.0992,
+      -0.0573,
+      0.001
+     ]
+    },
+    "Grip_RimLeft": {
+     "kind": "grip",
+     "position": [
+      -0.0992,
+      -0.0573,
+      0.001
+     ]
+    },
+    "Light_Glow": {
+     "kind": "light",
+     "position": [
+      -0.0896,
+      -0.0518,
+      0.012
+     ],
+     "colour": "cool",
+     "range": 0.177,
+     "intensity": 0.2,
+     "flicker": false,
      "when": "on",
      "shape": "point"
     }

@@ -54,7 +54,13 @@ SIZES = {
     "AD_NordicMedallion_01": (0.18, 0.16, 0.16), "AD_NordicGate_01": (2.60, 0.70, 3.40),
     "AD_ShadowLantern_01": (0.30, 0.30, 0.60), "AD_ShadowCoffin_01": (0.90, 0.80, 2.30),
     "AD_ShadowConsole_01": (1.10, 0.70, 1.50), "AD_ShadowGate_01": (2.60, 0.70, 3.30),
+    # handheld map scanners (map-scanners.md)
+    "AD_GreyMapScanner_01": (0.25, 0.25, 0.032), "AD_NordicMapScanner_01": (0.28, 0.294, 0.053),
+    "AD_ReptilianMapScanner_01": (0.294, 0.297, 0.054), "AD_InsectoidMapScanner_01": (0.296, 0.298, 0.046),
+    "AD_ShadowMapScanner_01": (0.287, 0.294, 0.049), "AD_EnergyMapScanner_01": (0.291, 0.291, 0.048),
 }
+SCANNERS = tuple(f"AD_{race}MapScanner_01" for race in ("Grey", "Nordic", "Reptilian", "Insectoid", "Shadow", "Energy"))
+RIM_GRIPS = ("Grip_Rim", "Grip_RimLeft")
 # the most triangles, by the type after "sci-fi/"
 CEILINGS = {
     **{f"gadget/{kind}": 1200 for kind in ("scanner", "medical", "goggles", "communicator", "earpiece", "translator", "stun", "shield",
@@ -63,7 +69,7 @@ CEILINGS = {
     **{f"gadget/{kind}": 2000 for kind in ("tracker", "drone", "projector", "wrist", "tool", "kit", "power")},
 }
 # alien devices: held in a hand, a gateway, or anything else (a floor or table piece)
-HAND_KINDS = ("jar", "injector", "shard", "probe", "blaster", "medallion")
+HAND_KINDS = ("jar", "injector", "shard", "probe", "blaster", "medallion", "map-scanner")
 TECH_HAND, TECH_PIECE, TECH_GATEWAY = 1200, 2500, 3000
 # the opening a gateway leaves clear, and how high its sill may be
 OPENING = (1.0, 2.0)
@@ -177,6 +183,7 @@ FITTINGS = {
     "AD_ReptilianBlaster_01": "Light_Muzzle", "AD_ReptilianGate_01": GATE,
     "AD_ShadowLantern_01": "Light_Slit", "AD_ShadowCoffin_01": "Light_Slit", "AD_ShadowConsole_01": "Light_Slits",
     "AD_ShadowGate_01": GATE,
+    **dict.fromkeys(SCANNERS, "Light_Glow"),
 }
 # parts that move with another one (the GLB nests them; the sidecar does not say): {model: ((carrier, rider),)}
 RIDDEN = {}
@@ -186,6 +193,7 @@ MOVES = {
     "AD_GreyPod_01": "Front", "AD_InsectoidResinJar_01": "Cap", "AD_NordicMedallion_01": "Lid", "AD_NordicGate_01": "Field",
     "AD_ReptilianConsole_01": "LeverLeft LeverRight", "AD_ReptilianIncubator_01": "Hood", "AD_ReptilianBlaster_01": "Trigger",
     "AD_ReptilianGate_01": "Field", "AD_ShadowLantern_01": "Bail", "AD_ShadowCoffin_01": "Lid", "AD_ShadowGate_01": "Field",
+    **dict.fromkeys(SCANNERS, "Button1 Button2 Button3 Glow"),
 }
 # degrees of its travel for which a lid may still lie on the rim it shuts against
 LAP = {"AD_GreyPod_01": 2.0, "AD_ReptilianIncubator_01": 2.0}
@@ -345,8 +353,23 @@ def opening_faults(tris, opened=()):
     return [f"no {OPENING[0]} x {OPENING[1]} m way through"]
 
 
+def held_places(found):
+    """Where a game finds things on a map scanner (`found`: the sidecar): the map slot, the two rim grips and the three buttons."""
+    places = {name: found["emitters"][name]["position"] for name in RIM_GRIPS}
+    places["Slot_Map"] = found["slots"]["Map"]["position"]
+    places.update({name: found["parts"][name]["pivot"] for name in ("Button1", "Button2", "Button3")})
+    return places
+
+
 def fittings(labels):
     return dict.fromkeys(labels.split()), []
+
+
+def marked(model, found):
+    """The sidecar without a map scanner's rim grips, which have a test of their own."""
+    if model not in SCANNERS:
+        return found
+    return {**found, "emitters": {k: v for k, v in found["emitters"].items() if k not in RIM_GRIPS}}
 
 
 def check(asset):
@@ -369,7 +392,7 @@ def check(asset):
         "lids": shut_lids.shut_faults(*load(model), SHUT[model]) if model in SHUT else [],
         "lights": light_faults(tris, colours, found),
         "grips": grip_faults(tris, GRIPS.get(model, ())),
-        "fittings": camp.fitting_faults(found, fittings(FITTINGS.get(model, "")), points),
+        "fittings": camp.fitting_faults(marked(model, found), fittings(FITTINGS.get(model, "")), points),
     }
 
 
@@ -419,6 +442,15 @@ class DeviceModels(unittest.TestCase):
 
     def test_lights_and_sounds_are_the_ones_meant(self):
         self.rule("fittings")
+
+    def test_the_map_scanners_are_held_alike(self):
+        first = held_places(camp.sidecar(SCANNERS[0]))
+        right, left = (first[name] for name in RIM_GRIPS)
+        self.assertEqual((right[0], right[1:]), (-left[0], left[1:]))
+        self.assertGreater(right[0], 0.0)
+        for model in SCANNERS[1:]:
+            with self.subTest(model):
+                self.assertEqual(held_places(camp.sidecar(model)), first)
 
 
 class TheDeviceChecksFail(unittest.TestCase):

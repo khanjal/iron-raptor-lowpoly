@@ -159454,6 +159454,215 @@
    ]
   },
   {
+   "id": "AD_EnergyMapScanner_01",
+   "name": "Energy map scanner",
+   "type": "sci-fi/energy-tech/map-scanner",
+   "tags": [
+    "alien",
+    "crystal",
+    "device",
+    "disc",
+    "gold",
+    "graphite",
+    "green",
+    "handheld",
+    "light",
+    "map",
+    "new",
+    "ring",
+    "scanner",
+    "sci-fi",
+    "segments",
+    "silver",
+    "tablet",
+    "unlit",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 970,
+   "size": [
+    0.291,
+    0.048,
+    0.291
+   ],
+   "glb": "models/AD_EnergyMapScanner_01.glb",
+   "thumb": "thumbs/AD_EnergyMapScanner_01.png",
+   "parts": {
+    "Button1": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0613,
+      0.004,
+      0.0962
+     ],
+     "limit": -0.002,
+     "rest": 0.0,
+     "label": "Button 1",
+     "short": "Button 1",
+     "group": "Other"
+    },
+    "Button2": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0741,
+      0.004,
+      0.0868
+     ],
+     "limit": -0.002,
+     "rest": 0.0,
+     "label": "Button 2",
+     "short": "Button 2",
+     "group": "Other"
+    },
+    "Button3": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0855,
+      0.004,
+      0.0756
+     ],
+     "limit": -0.002,
+     "rest": 0.0,
+     "label": "Button 3",
+     "short": "Button 3",
+     "group": "Other"
+    },
+    "Glow": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.004,
+      -0.0
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Glow",
+     "short": "Glow",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "AD_GreyMapScanner_01",
+    "AD_NordicMapScanner_01",
+    "AD_ReptilianMapScanner_01",
+    "AD_InsectoidMapScanner_01",
+    "AD_ShadowMapScanner_01"
+   ],
+   "interactions": "models/AD_EnergyMapScanner_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Ring and ribs",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Segments and back",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    },
+    {
+     "part": "Rests and buttons",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    },
+    {
+     "part": "Map face",
+     "swatch": 61,
+     "hex": "#1E2A33"
+    },
+    {
+     "part": "Lights",
+     "swatch": 14,
+     "hex": "#6FE8E0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Silver",
+     "hex": "#A9B4BC",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#EDEDE8",
+     "swap": {
+      "2": "#EDEDE8",
+      "40": "#6E4FA0",
+      "20": "#5A2E6B",
+      "61": "#2B3A55",
+      "14": "#B98CFF"
+     }
+    },
+    {
+     "name": "Gold",
+     "hex": "#C9A94A",
+     "swap": {
+      "2": "#C9A94A",
+      "40": "#6B3A28",
+      "20": "#4A3322",
+      "61": "#1E2A33",
+      "14": "#FFB938"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#A8BDA0",
+     "swap": {
+      "2": "#A8BDA0",
+      "40": "#3F5F46",
+      "20": "#2F5A3A",
+      "61": "#1B1B1E",
+      "14": "#5DF28A"
+     }
+    },
+    {
+     "name": "Graphite",
+     "hex": "#5C6066",
+     "swap": {
+      "2": "#5C6066",
+      "40": "#1B1B1E",
+      "20": "#F0EFE8",
+      "61": "#2B3A55",
+      "14": "#6FE8E0"
+     }
+    },
+    {
+     "name": "Unlit",
+     "hex": "#A9B4BC",
+     "swap": {
+      "2": "#A9B4BC",
+      "40": "#2F5F8F",
+      "20": "#2B3A55",
+      "61": "#1E2A33",
+      "14": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
    "id": "AD_EnergyShard_01",
    "name": "Energy hand shard",
    "type": "sci-fi/energy-tech/shard",
@@ -166907,6 +167116,204 @@
    ]
   },
   {
+   "id": "AD_GreyMapScanner_01",
+   "name": "Grey map scanner",
+   "type": "sci-fi/grey-tech/map-scanner",
+   "tags": [
+    "alien",
+    "blue",
+    "device",
+    "disc",
+    "graphite",
+    "grey",
+    "handheld",
+    "lens",
+    "light",
+    "map",
+    "new",
+    "sage",
+    "sand",
+    "scanner",
+    "sci-fi",
+    "tablet",
+    "unlit",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 726,
+   "size": [
+    0.25,
+    0.032,
+    0.249
+   ],
+   "glb": "models/AD_GreyMapScanner_01.glb",
+   "thumb": "thumbs/AD_GreyMapScanner_01.png",
+   "parts": {
+    "Button1": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0613,
+      0.004,
+      0.0962
+     ],
+     "limit": -0.002,
+     "rest": 0.0,
+     "label": "Button 1",
+     "short": "Button 1",
+     "group": "Other"
+    },
+    "Button2": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0741,
+      0.004,
+      0.0868
+     ],
+     "limit": -0.002,
+     "rest": 0.0,
+     "label": "Button 2",
+     "short": "Button 2",
+     "group": "Other"
+    },
+    "Button3": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0855,
+      0.004,
+      0.0756
+     ],
+     "limit": -0.002,
+     "rest": 0.0,
+     "label": "Button 3",
+     "short": "Button 3",
+     "group": "Other"
+    },
+    "Glow": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.004,
+      -0.0
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Glow",
+     "short": "Glow",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "AD_NordicMapScanner_01",
+    "AD_ReptilianMapScanner_01",
+    "AD_InsectoidMapScanner_01",
+    "AD_ShadowMapScanner_01",
+    "AD_EnergyMapScanner_01"
+   ],
+   "interactions": "models/AD_GreyMapScanner_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Shell",
+     "swatch": 43,
+     "hex": "#A9B5A4"
+    },
+    {
+     "part": "Rests and buttons",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Map face",
+     "swatch": 61,
+     "hex": "#1E2A33"
+    },
+    {
+     "part": "Ring light",
+     "swatch": 105,
+     "hex": "#5DF28A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Sage",
+     "hex": "#A9B5A4",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#EDEDE8",
+     "swap": {
+      "43": "#EDEDE8",
+      "3": "#5C6066",
+      "61": "#2B3A55",
+      "105": "#6FE8E0"
+     }
+    },
+    {
+     "name": "Graphite",
+     "hex": "#5C6066",
+     "swap": {
+      "43": "#5C6066",
+      "3": "#F0EFE8",
+      "61": "#1E2A33",
+      "105": "#5DF28A"
+     }
+    },
+    {
+     "name": "Sand",
+     "hex": "#E6DFCF",
+     "swap": {
+      "43": "#E6DFCF",
+      "3": "#4A3322",
+      "61": "#4A3322",
+      "105": "#FFB938"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#8FAEC4",
+     "swap": {
+      "43": "#8FAEC4",
+      "3": "#2B3A55",
+      "61": "#2B3A55",
+      "105": "#E6FFFB"
+     }
+    },
+    {
+     "name": "Unlit",
+     "hex": "#A9B5A4",
+     "swap": {
+      "43": "#A9B5A4",
+      "3": "#4A525A",
+      "61": "#1E2A33",
+      "105": "#3A3F4A"
+     }
+    }
+   ]
+  },
+  {
    "id": "AD_GreyPod_01",
    "name": "Grey sleeping egg",
    "type": "sci-fi/grey-tech/pod",
@@ -167914,6 +168321,216 @@
    ]
   },
   {
+   "id": "AD_InsectoidMapScanner_01",
+   "name": "Insectoid map scanner",
+   "type": "sci-fi/insectoid-tech/map-scanner",
+   "tags": [
+    "alien",
+    "beetle",
+    "blue",
+    "carapace",
+    "device",
+    "disc",
+    "green",
+    "handheld",
+    "jaws",
+    "legs",
+    "light",
+    "map",
+    "new",
+    "rust",
+    "scanner",
+    "sci-fi",
+    "tablet",
+    "tan",
+    "unlit",
+    "violet"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1138,
+   "size": [
+    0.296,
+    0.046,
+    0.297
+   ],
+   "glb": "models/AD_InsectoidMapScanner_01.glb",
+   "thumb": "thumbs/AD_InsectoidMapScanner_01.png",
+   "parts": {
+    "Button1": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0613,
+      0.004,
+      0.0962
+     ],
+     "limit": -0.002,
+     "rest": 0.0,
+     "label": "Button 1",
+     "short": "Button 1",
+     "group": "Other"
+    },
+    "Button2": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0741,
+      0.004,
+      0.0868
+     ],
+     "limit": -0.002,
+     "rest": 0.0,
+     "label": "Button 2",
+     "short": "Button 2",
+     "group": "Other"
+    },
+    "Button3": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0855,
+      0.004,
+      0.0756
+     ],
+     "limit": -0.002,
+     "rest": 0.0,
+     "label": "Button 3",
+     "short": "Button 3",
+     "group": "Other"
+    },
+    "Glow": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.004,
+      -0.0
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Glow",
+     "short": "Glow",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "AD_GreyMapScanner_01",
+    "AD_NordicMapScanner_01",
+    "AD_ReptilianMapScanner_01",
+    "AD_ShadowMapScanner_01",
+    "AD_EnergyMapScanner_01"
+   ],
+   "interactions": "models/AD_InsectoidMapScanner_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Shell",
+     "swatch": 128,
+     "hex": "#2F8F5A"
+    },
+    {
+     "part": "Inner plates",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Jaws and keys",
+     "swatch": 17,
+     "hex": "#E8DDBE"
+    },
+    {
+     "part": "Map face",
+     "swatch": 61,
+     "hex": "#1E2A33"
+    },
+    {
+     "part": "Lit cells",
+     "swatch": 107,
+     "hex": "#FFB938"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#2F8F5A",
+     "swap": {}
+    },
+    {
+     "name": "Rust",
+     "hex": "#9A5A3A",
+     "swap": {
+      "128": "#9A5A3A",
+      "50": "#6B3A28",
+      "17": "#E9DCC0",
+      "61": "#1E2A33",
+      "107": "#FFB938"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2E4A7A",
+     "swap": {
+      "128": "#2E4A7A",
+      "50": "#2B3A55",
+      "17": "#F2EBDD",
+      "61": "#1B1B1E",
+      "107": "#6FE8E0"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#C49A5E",
+     "swap": {
+      "128": "#C49A5E",
+      "50": "#7A5A44",
+      "17": "#4A3322",
+      "61": "#1E2A33",
+      "107": "#FFB938"
+     }
+    },
+    {
+     "name": "Violet",
+     "hex": "#6E4FA0",
+     "swap": {
+      "128": "#6E4FA0",
+      "50": "#5A2E6B",
+      "17": "#E8DDBE",
+      "61": "#2B3A55",
+      "107": "#5DF28A"
+     }
+    },
+    {
+     "name": "Unlit",
+     "hex": "#2F8F5A",
+     "swap": {
+      "128": "#2F8F5A",
+      "50": "#4F7A32",
+      "17": "#E8DDBE",
+      "61": "#1E2A33",
+      "107": "#3A3F4A"
+     }
+    }
+   ]
+  },
+  {
    "id": "AD_NordicBed_01",
    "name": "Nordic healing bed",
    "type": "sci-fi/nordic-tech/bed",
@@ -168437,6 +169054,215 @@
       "86": "#8FAEC4",
       "151": "#3A3F4A",
       "14": "#1E2A33"
+     }
+    }
+   ]
+  },
+  {
+   "id": "AD_NordicMapScanner_01",
+   "name": "Nordic map scanner",
+   "type": "sci-fi/nordic-tech/map-scanner",
+   "tags": [
+    "alien",
+    "device",
+    "disc",
+    "feathers",
+    "green",
+    "handheld",
+    "light",
+    "map",
+    "navy",
+    "new",
+    "nordic",
+    "rose",
+    "scanner",
+    "sci-fi",
+    "silver",
+    "tablet",
+    "unlit",
+    "white",
+    "wings"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1014,
+   "size": [
+    0.28,
+    0.053,
+    0.294
+   ],
+   "glb": "models/AD_NordicMapScanner_01.glb",
+   "thumb": "thumbs/AD_NordicMapScanner_01.png",
+   "parts": {
+    "Button1": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0613,
+      0.004,
+      0.0962
+     ],
+     "limit": -0.002,
+     "rest": 0.0,
+     "label": "Button 1",
+     "short": "Button 1",
+     "group": "Other"
+    },
+    "Button2": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0741,
+      0.004,
+      0.0868
+     ],
+     "limit": -0.002,
+     "rest": 0.0,
+     "label": "Button 2",
+     "short": "Button 2",
+     "group": "Other"
+    },
+    "Button3": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0855,
+      0.004,
+      0.0756
+     ],
+     "limit": -0.002,
+     "rest": 0.0,
+     "label": "Button 3",
+     "short": "Button 3",
+     "group": "Other"
+    },
+    "Glow": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.004,
+      -0.0
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Glow",
+     "short": "Glow",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "AD_GreyMapScanner_01",
+    "AD_ReptilianMapScanner_01",
+    "AD_InsectoidMapScanner_01",
+    "AD_ShadowMapScanner_01",
+    "AD_EnergyMapScanner_01"
+   ],
+   "interactions": "models/AD_NordicMapScanner_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Wings",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "Edges",
+     "swatch": 83,
+     "hex": "#C9A94A"
+    },
+    {
+     "part": "Underside and keys",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    },
+    {
+     "part": "Map face",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    },
+    {
+     "part": "Ring light",
+     "swatch": 151,
+     "hex": "#E6FFFB"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {}
+    },
+    {
+     "name": "Silver",
+     "hex": "#A9B4BC",
+     "swap": {
+      "68": "#A9B4BC",
+      "83": "#EDEDE8",
+      "40": "#5C6066",
+      "20": "#1E2A33",
+      "151": "#6FE8E0"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#5E7F5A",
+     "swap": {
+      "68": "#5E7F5A",
+      "83": "#B06A3B",
+      "40": "#E6DFCF",
+      "20": "#3F5F46",
+      "151": "#5DF28A"
+     }
+    },
+    {
+     "name": "Navy",
+     "hex": "#2B3A55",
+     "swap": {
+      "68": "#2B3A55",
+      "83": "#C9A94A",
+      "40": "#F2EBDD",
+      "20": "#1E2A33",
+      "151": "#B98CFF"
+     }
+    },
+    {
+     "name": "Rose",
+     "hex": "#EFB3AC",
+     "swap": {
+      "68": "#EFB3AC",
+      "83": "#B06A3B",
+      "40": "#4A3322",
+      "20": "#8A2E2E",
+      "151": "#FFB938"
+     }
+    },
+    {
+     "name": "Unlit",
+     "hex": "#F2F2EE",
+     "swap": {
+      "68": "#F2F2EE",
+      "83": "#C9A94A",
+      "40": "#2F5F8F",
+      "20": "#2B3A55",
+      "151": "#3A3F4A"
      }
     }
    ]
@@ -169532,6 +170358,237 @@
    ]
   },
   {
+   "id": "AD_ReptilianMapScanner_01",
+   "name": "Reptilian map scanner",
+   "type": "sci-fi/reptilian-tech/map-scanner",
+   "tags": [
+    "alien",
+    "black",
+    "device",
+    "disc",
+    "green",
+    "handheld",
+    "horns",
+    "light",
+    "map",
+    "new",
+    "red",
+    "sand",
+    "scanner",
+    "sci-fi",
+    "shield",
+    "tablet",
+    "teal",
+    "unlit"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 948,
+   "size": [
+    0.294,
+    0.054,
+    0.297
+   ],
+   "glb": "models/AD_ReptilianMapScanner_01.glb",
+   "thumb": "thumbs/AD_ReptilianMapScanner_01.png",
+   "parts": {
+    "Button1": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0613,
+      0.004,
+      0.0962
+     ],
+     "limit": -0.002,
+     "rest": 0.0,
+     "label": "Button 1",
+     "short": "Button 1",
+     "group": "Other"
+    },
+    "Button2": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0741,
+      0.004,
+      0.0868
+     ],
+     "limit": -0.002,
+     "rest": 0.0,
+     "label": "Button 2",
+     "short": "Button 2",
+     "group": "Other"
+    },
+    "Button3": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0855,
+      0.004,
+      0.0756
+     ],
+     "limit": -0.002,
+     "rest": 0.0,
+     "label": "Button 3",
+     "short": "Button 3",
+     "group": "Other"
+    },
+    "Glow": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.004,
+      -0.0
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Glow",
+     "short": "Glow",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "AD_GreyMapScanner_01",
+    "AD_NordicMapScanner_01",
+    "AD_InsectoidMapScanner_01",
+    "AD_ShadowMapScanner_01",
+    "AD_EnergyMapScanner_01"
+   ],
+   "interactions": "models/AD_ReptilianMapScanner_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Shield",
+     "swatch": 50,
+     "hex": "#4F7A32",
+     "with": [
+      52
+     ]
+    },
+    {
+     "part": "Bands",
+     "swatch": 83,
+     "hex": "#C9A94A"
+    },
+    {
+     "part": "Horns and keys",
+     "swatch": 17,
+     "hex": "#E8DDBE"
+    },
+    {
+     "part": "Map face",
+     "swatch": 61,
+     "hex": "#1E2A33"
+    },
+    {
+     "part": "Slits",
+     "swatch": 107,
+     "hex": "#FFB938"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#4F7A32",
+     "swap": {}
+    },
+    {
+     "name": "Sand",
+     "hex": "#C49A5E",
+     "swap": {
+      "50": "#C49A5E",
+      "52": "#7A5A44",
+      "83": "#B06A3B",
+      "17": "#4A3322",
+      "61": "#1E2A33",
+      "107": "#FFB938"
+     },
+     "also": [
+      52
+     ]
+    },
+    {
+     "name": "Black",
+     "hex": "#3A3F4A",
+     "swap": {
+      "50": "#3A3F4A",
+      "52": "#4A525A",
+      "83": "#B06A3B",
+      "17": "#E8DDBE",
+      "61": "#1B1B1E",
+      "107": "#FFB938"
+     },
+     "also": [
+      52
+     ]
+    },
+    {
+     "name": "Red",
+     "hex": "#8E2F2A",
+     "swap": {
+      "50": "#8E2F2A",
+      "52": "#8A2E2E",
+      "83": "#D4AF37",
+      "17": "#E8DDBE",
+      "61": "#1E2A33",
+      "107": "#FFB938"
+     },
+     "also": [
+      52
+     ]
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "50": "#5FA5A0",
+      "52": "#3F5F46",
+      "83": "#C9A94A",
+      "17": "#E6DFCF",
+      "61": "#2B3A55",
+      "107": "#FFB938"
+     },
+     "also": [
+      52
+     ]
+    },
+    {
+     "name": "Unlit",
+     "hex": "#4F7A32",
+     "swap": {
+      "50": "#4F7A32",
+      "52": "#2F5A3A",
+      "83": "#C9A94A",
+      "17": "#E8DDBE",
+      "61": "#1E2A33",
+      "107": "#3A3F4A"
+     },
+     "also": [
+      52
+     ]
+    }
+   ]
+  },
+  {
    "id": "AD_ShadowCoffin_01",
    "name": "Shadow rest coffin",
    "type": "sci-fi/shadow-tech/coffin",
@@ -170103,6 +171160,239 @@
       "7": "#1B1B1E",
       "151": "#1E2A33"
      }
+    }
+   ]
+  },
+  {
+   "id": "AD_ShadowMapScanner_01",
+   "name": "Shadow map scanner",
+   "type": "sci-fi/shadow-tech/map-scanner",
+   "tags": [
+    "alien",
+    "black",
+    "broken",
+    "device",
+    "disc",
+    "gray",
+    "grey",
+    "handheld",
+    "light",
+    "map",
+    "mirror",
+    "navy",
+    "new",
+    "purple",
+    "red",
+    "scanner",
+    "sci-fi",
+    "shards",
+    "tablet",
+    "unlit"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 996,
+   "size": [
+    0.287,
+    0.049,
+    0.294
+   ],
+   "glb": "models/AD_ShadowMapScanner_01.glb",
+   "thumb": "thumbs/AD_ShadowMapScanner_01.png",
+   "parts": {
+    "Button1": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0613,
+      0.004,
+      0.0962
+     ],
+     "limit": -0.002,
+     "rest": 0.0,
+     "label": "Button 1",
+     "short": "Button 1",
+     "group": "Other"
+    },
+    "Button2": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0741,
+      0.004,
+      0.0868
+     ],
+     "limit": -0.002,
+     "rest": 0.0,
+     "label": "Button 2",
+     "short": "Button 2",
+     "group": "Other"
+    },
+    "Button3": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0855,
+      0.004,
+      0.0756
+     ],
+     "limit": -0.002,
+     "rest": 0.0,
+     "label": "Button 3",
+     "short": "Button 3",
+     "group": "Other"
+    },
+    "Glow": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.004,
+      -0.0
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Glow",
+     "short": "Glow",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "AD_GreyMapScanner_01",
+    "AD_NordicMapScanner_01",
+    "AD_ReptilianMapScanner_01",
+    "AD_InsectoidMapScanner_01",
+    "AD_EnergyMapScanner_01"
+   ],
+   "interactions": "models/AD_ShadowMapScanner_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Shards",
+     "swatch": 84,
+     "hex": "#3A3F4A",
+     "with": [
+      44
+     ]
+    },
+    {
+     "part": "Broken edges",
+     "swatch": 88,
+     "hex": "#9EA3A6"
+    },
+    {
+     "part": "Rests and buttons",
+     "swatch": 59,
+     "hex": "#EDEDE8"
+    },
+    {
+     "part": "Pool",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Slit",
+     "swatch": 151,
+     "hex": "#E6FFFB"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Black",
+     "hex": "#3A3F4A",
+     "swap": {}
+    },
+    {
+     "name": "Purple",
+     "hex": "#5A2E6B",
+     "swap": {
+      "84": "#5A2E6B",
+      "44": "#2B3A55",
+      "88": "#6E4FA0",
+      "59": "#F2EBDD",
+      "7": "#15131A",
+      "151": "#B98CFF"
+     },
+     "also": [
+      44
+     ]
+    },
+    {
+     "name": "Red",
+     "hex": "#8A2E2E",
+     "swap": {
+      "84": "#8A2E2E",
+      "44": "#4A3322",
+      "88": "#8E2F2A",
+      "59": "#E6DFCF",
+      "7": "#15131A",
+      "151": "#FF4B3E"
+     },
+     "also": [
+      44
+     ]
+    },
+    {
+     "name": "Navy",
+     "hex": "#2B3A55",
+     "swap": {
+      "84": "#2B3A55",
+      "44": "#1E2A33",
+      "88": "#2E4A7A",
+      "59": "#F0EFE8",
+      "7": "#15131A",
+      "151": "#6FE8E0"
+     },
+     "also": [
+      44
+     ]
+    },
+    {
+     "name": "Gray",
+     "hex": "#5C6066",
+     "swap": {
+      "84": "#5C6066",
+      "44": "#4A525A",
+      "88": "#B8BBBE",
+      "59": "#F0EFE8",
+      "7": "#1E2A33",
+      "151": "#E6FFFB"
+     },
+     "also": [
+      44
+     ]
+    },
+    {
+     "name": "Unlit",
+     "hex": "#3A3F4A",
+     "swap": {
+      "84": "#3A3F4A",
+      "44": "#15131A",
+      "88": "#9EA3A6",
+      "59": "#EDEDE8",
+      "7": "#1B1B1E",
+      "151": "#5C6066"
+     },
+     "also": [
+      44
+     ]
     }
    ]
   },

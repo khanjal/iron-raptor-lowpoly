@@ -8,6 +8,8 @@ v.renderer.setPixelRatio(1);
 v.resize();
 // ceiling pieces whose face is underneath: looked at from below
 const FROM_BELOW = new Set(['SL_Vent_03']);
+// flat things held face up: looked at from higher, or the face is a sliver
+const FROM_ABOVE = /MapScanner_/;
 const log = document.getElementById('log');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms)); // (not requestAnimationFrame: it does not fire while the browser pane is hidden)
 let done = 0;
@@ -22,6 +24,12 @@ for (const a of doc.assets) {
   if (FROM_BELOW.has(a.id)) {
     v.camera.position.y = 2 * v.controls.target.y - v.camera.position.y; // snapshot() turns it to the model
     if (v.shadow) v.shadow.visible = false; // the floor's shadow would lie over the face
+  }
+  if (FROM_ABOVE.test(a.id)) {
+    const eye = v.camera.position.clone().sub(v.controls.target);
+    const flat = Math.hypot(eye.x, eye.z), far = eye.length(), up = 55 * Math.PI / 180;
+    eye.set(eye.x * far * Math.cos(up) / flat, far * Math.sin(up), eye.z * far * Math.cos(up) / flat);
+    v.camera.position.copy(v.controls.target).add(eye);
   }
   await sleep(50); // NOSONAR: lets the drawn frame settle before the snapshot
   const png = v.snapshot();

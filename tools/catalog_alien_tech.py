@@ -73,11 +73,22 @@ _group("alien_dev_shadow", "alien_dev_shadow.py", "shadow entity", (
 ))
 
 
+def _preset(parts, swatches):
+    """One preset. A section of two swatches (a tuple in `parts`) takes a pair: the second repaints its second swatch."""
+    chosen, also = {}, {}
+    for (section, built), new in zip(parts.items(), swatches):
+        if isinstance(built, tuple) and isinstance(new, tuple):
+            chosen[section], also[built[1]] = new
+        else:
+            chosen[section] = new
+    return {"set": chosen, "also": also} if also else {"set": chosen}
+
+
 def _paint(aid, base, parts, **presets):
     """The PAINTS entry of `aid`: `parts` is {name: swatch as built}, a preset is its swatches in that order, underscores in its
     name read as spaces."""
     PAINTS_ALIEN_TECH[aid] = {"base": base, "parts": parts, "presets": {
-        name.replace("_", " "): {"set": dict(zip(parts, swatches))} for name, swatches in presets.items()}}
+        name.replace("_", " "): _preset(parts, swatches) for name, swatches in presets.items()}}
 
 
 # the family's houses: frame, trim, inlay, light, stones
@@ -185,3 +196,66 @@ SHADOW_HOUSES = {
 }
 for _aid in ("AD_ShadowLantern_01", "AD_ShadowCoffin_01", "AD_ShadowConsole_01", "AD_ShadowGate_01"):
     _paint(_aid, "Black", dict(zip(("Plates", "Thorns", "Edges", "Deep facets", "Slit"), SHADOW_BUILT)), **SHADOW_HOUSES)
+
+# handheld map scanners (docs/assets/briefs/map-scanners.md): one hold by the rim, one outline per race
+_group("alien_scanners", "alien_scanners.py", "new map scanner handheld tablet disc light", tuple(
+    (f"AD_{race}MapScanner_01", f"{race} map scanner", kind + "map-scanner", extra, "ad-map-scanner")
+    for race, kind, extra in (
+        ("Grey", GREY, "grey lens"),
+        ("Nordic", NORDIC, "nordic wings feathers"),
+        ("Reptilian", REPTILIAN, "shield horns"),
+        ("Insectoid", INSECTOID, "carapace jaws legs beetle"),
+        ("Shadow", SHADOW, "shards broken mirror"),
+        ("Energy", ENERGY, "ring segments crystal"))))
+
+SCREEN, BLACK, NAVY, MAP_FACE = "screen", "black", "navy", "Map face"
+
+_paint("AD_GreyMapScanner_01", "Sage",
+       {"Shell": "alien_grey", "Rests and buttons": "metal_dark", MAP_FACE: SCREEN, "Ring light": "glow_green"},
+       White=("porcelain", "office_dark", NAVY, "glow_cyan"),
+       Graphite=("office_dark", "label_white", SCREEN, "glow_green"),
+       Sand=("linen", "dark_brown", "dark_brown", "glow_amber"),
+       Blue=("siding_blue", NAVY, NAVY, "glow_white"),
+       Unlit=("alien_grey", "metal_dark", SCREEN, "alien_dark"))
+
+_paint("AD_NordicMapScanner_01", "White",
+       {"Wings": "enamel_white", "Edges": "alien_gold", "Underside and keys": "truck_blue", MAP_FACE: NAVY, "Ring light": "glow_white"},
+       Silver=("metal_galv", "porcelain", "office_dark", SCREEN, "glow_cyan"),
+       Green=("fabric_green", "copper", "linen", "roof_green", "glow_green"),
+       Navy=(NAVY, "alien_gold", "egg_white", SCREEN, "glow_violet"),
+       Rose=("pink", "copper", "dark_brown", "book_red", "glow_amber"),
+       Unlit=("enamel_white", "alien_gold", "truck_blue", NAVY, "alien_dark"))
+
+_paint("AD_ReptilianMapScanner_01", "Green",
+       {"Shield": ("leaf_dark", "pine"), "Bands": "alien_gold", "Horns and keys": "horn_cream", MAP_FACE: SCREEN, "Slits": "glow_amber"},
+       Sand=(("tan", "fabric_brown"), "copper", "dark_brown", SCREEN, "glow_amber"),
+       Black=(("alien_dark", "metal_dark"), "copper", "horn_cream", BLACK, "glow_amber"),
+       Red=(("barn_red", "book_red"), "gold", "horn_cream", SCREEN, "glow_amber"),
+       Teal=(("trailer_teal", "roof_green"), "alien_gold", "linen", NAVY, "glow_amber"),
+       Unlit=(("leaf_dark", "pine"), "alien_gold", "horn_cream", SCREEN, "alien_dark"))
+
+_paint("AD_InsectoidMapScanner_01", "Green",
+       {"Shell": "beetle_green", "Inner plates": "leaf_dark", "Jaws and keys": "horn_cream", MAP_FACE: SCREEN, "Lit cells": "glow_amber"},
+       Rust=("rust", "rust_dark", "cream", SCREEN, "glow_amber"),
+       Blue=("book_blue", NAVY, "egg_white", BLACK, "glow_cyan"),
+       Tan=("tan", "fabric_brown", "dark_brown", SCREEN, "glow_amber"),
+       Violet=("alien_violet", "grape_purple", "horn_cream", NAVY, "glow_green"),
+       Unlit=("beetle_green", "leaf_dark", "horn_cream", SCREEN, "alien_dark"))
+
+_paint("AD_ShadowMapScanner_01", "Black",
+       {"Shards": ("alien_dark", "shadow"), "Broken edges": "siding_grey", "Rests and buttons": "porcelain", "Pool": BLACK,
+        "Slit": "glow_white"},
+       Purple=(("grape_purple", NAVY), "alien_violet", "egg_white", "shadow", "glow_violet"),
+       Red=(("book_red", "dark_brown"), "barn_red", "linen", "shadow", "glow_red"),
+       Navy=((NAVY, SCREEN), "book_blue", "label_white", "shadow", "glow_cyan"),
+       Gray=(("office_dark", "metal_dark"), "office_grey", "label_white", SCREEN, "glow_white"),
+       Unlit=(("alien_dark", "shadow"), "siding_grey", "porcelain", BLACK, "office_dark"))
+
+_paint("AD_EnergyMapScanner_01", "Silver",
+       {"Ring and ribs": "metal_galv", "Segments and back": "truck_blue", "Rests and buttons": NAVY, MAP_FACE: SCREEN,
+        "Lights": "glow_cyan"},
+       White=("porcelain", "alien_violet", "grape_purple", NAVY, "glow_violet"),
+       Gold=("alien_gold", "rust_dark", "dark_brown", SCREEN, "glow_amber"),
+       Green=("siding_green", "roof_green", "pine", BLACK, "glow_green"),
+       Graphite=("office_dark", BLACK, "label_white", NAVY, "glow_cyan"),
+       Unlit=("metal_galv", "truck_blue", NAVY, SCREEN, "office_grey"))

@@ -1,0 +1,98 @@
+{
+ "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
+ "id": "AD_ShadowMapScanner_01",
+ "space": "blender",
+ "parts": {
+  "Button1": {
+   "kind": "slide",
+   "axis": "z",
+   "pivot": [
+    0.0613,
+    -0.0962,
+    0.004
+   ],
+   "limit": -0.002,
+   "rest": 0.0
+  },
+  "Button2": {
+   "kind": "slide",
+   "axis": "z",
+   "pivot": [
+    0.0741,
+    -0.0868,
+    0.004
+   ],
+   "limit": -0.002,
+   "rest": 0.0
+  },
+  "Button3": {
+   "kind": "slide",
+   "axis": "z",
+   "pivot": [
+    0.0855,
+    -0.0756,
+    0.004
+   ],
+   "limit": -0.002,
+   "rest": 0.0
+  },
+  "Glow": {
+   "kind": "slide",
+   "axis": "z",
+   "pivot": [
+    0.0,
+    0.0,
+    0.004
+   ],
+   "limit": 0.0,
+   "rest": 0.0
+  }
+ },
+ "slots": {
+  "Map": {
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.2,
+    0.2,
+    0.005
+   ],
+   "part": null
+  }
+ },
+ "emitters": {
+  "Grip_Rim": {
+   "kind": "grip",
+   "position": [
+    0.0992,
+    -0.0573,
+    0.001
+   ]
+  },
+  "Grip_RimLeft": {
+   "kind": "grip",
+   "position": [
+    -0.0992,
+    -0.0573,
+    0.001
+   ]
+  },
+  "Light_Glow": {
+   "kind": "light",
+   "position": [
+    -0.0896,
+    -0.0518,
+    0.012
+   ],
+   "colour": "cool",
+   "range": 0.177,
+   "intensity": 0.2,
+   "flicker": false,
+   "when": "on",
+   "shape": "point"
+  }
+ }
+}
