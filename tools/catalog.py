@@ -649,10 +649,10 @@ PAINTS = {
             "Lavender": (("hair_grey", "fur_grey"),),
         }),
     "GN_OwlGreatHorned_faceted_01": _coat_paints("Brown",
-        {"Back and wings": "brown_coat", "Belly": "cream", "Head and wing bands": "tan", "Barring": "dark_brown", "Flight feathers": "bark", "Face disc": "rust"},
+        {"Back and wings": "brown_coat", "Belly": "cream", "Head and wing bands": "tan", "Barring": "dark_brown", "Face disc": "rust"},
         {
-            "Pale gray-brown": (("fur_grey", "paint_white", "linen", "fabric_brown", "dead_wood", "tan"),),
-            "Dark": (("dark_brown", "tan", "leather_brown", "hair_black", "black", "rust_dark"),),
+            "Pale gray-brown": (("fur_grey", "paint_white", "linen", "fabric_brown", "tan"), {"bark": "dead_wood"}),
+            "Dark": (("dark_brown", "tan", "leather_brown", "hair_black", "rust_dark"), {"bark": "black"}),
         }),
     "GN_Fox_faceted_01": _coat_paints("Red",
         {"Coat": "orange_cat", "Underside and markings": "paint_white", "Stockings and ear tips": "black"},
