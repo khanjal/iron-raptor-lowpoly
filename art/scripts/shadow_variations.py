@@ -156,6 +156,13 @@ def lapels(ring, inner, outer):
     return [middle, *near, *ring[1:], *far[::-1]]
 
 
+def collar_weights(p):
+    """The collar's three rows: the lowest on the chest, the upper ones leaning with the head by a part, or a head bent back would come through them."""
+    if p.z < 1.53:
+        return "spine_03"
+    return {"spine_03": .45, "neck_01": .35, HEAD: .20} if p.z < 1.59 else {"neck_01": .40, HEAD: .60}
+
+
 def coat(c):
     """A long coat: square shoulders, a collar that stands up round the jaw, and sleeves."""
     trunk = [(1.545, .080, -.056, .084), (1.512, .178, -.074, .118), (1.455, .226, -.094, .134), (1.37, .208, -.128, .140), (1.24, .160, -.116, .118), (1.09, .134, -.092, .104)]
@@ -165,8 +172,7 @@ def coat(c):
               ((1.628, .146, -.128, .146), (1.566, .118, -.108, .116), (1.500, .108, -.090, .105))]
     for k, p in enumerate(collar[0]):                                       # its corners stand higher in front, and it is lower behind
         p.z += {0: .022, 8: .022, 4: -.012}.get(k, 0)
-    # it leans with the head by a part, or a head bent back would come through it
-    Cloth(c, collar, lambda p: {"spine_03": 1.0} if p.z < 1.53 else {"spine_03": .4, "neck_01": .6} if p.z < 1.59 else {"neck_01": .5, HEAD: .5}, closed=False, thick=.010, edge="rim").sheet()
+    Cloth(c, collar, collar_weights, closed=False, thick=.010, edge="rim").sheet()
     for side, sgn in SIDES:
         sleeve(c, side, sgn, [(.14, .040, 1.430, .072, .072), (.215, .060, 1.438, .086, .088), (.45, .067, 1.441, .058, .056), (.60, .069, 1.441, .054, .050),
                               (.705, .072, 1.441, .062, .056)])
