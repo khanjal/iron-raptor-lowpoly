@@ -1,6 +1,7 @@
 """The alien ship's trophy cases (docs/assets/briefs/ship-interior.md), in four styles:
 
 SF_TrophyCase<Style>_01..03   one, two or three rings of six niches that each turn on the case's axis, a place of honor on top
+SF_TrophyStand<Style>_01      one tall place instead of the rings (Slot_Tall, up to 1 m high and 0.55 across) with a lamp over it
 SF_TrophyCarousel<Style>_01   three rings behind a cover that hides the back, so the game can swap what stands in a niche out of sight
 
 Every niche is a slot (Slot_<ring>_<niche>) that rides on its ring and has a lamp of its own (Lamp_Niche_<ring>_<niche>; Lamp_Top is the
@@ -356,6 +357,26 @@ def carousel(style):
     return p
 
 
+def stand(style):
+    """One tall place on the case's foot, under a lamp that three horns hold up."""
+    shell, trim, glow, _, _ = STYLES[style]
+    p = props_lib.Prop(f"SF_TrophyStand{style}_01")
+    base(p, style)
+    with placed(p, BASE_H, CASE_R / 0.45):
+        lib.disc(p, shell, 0.40, 0.0, 0.05, 14)
+        props_lib.lathe(p, shell, [(0.05, 0.34), (0.10, 0.24)], n=14)
+        lib.hoop(p, glow, 0.17, 0.20, 0.098, 0.108, 14)
+        for a in (90, 25, 155):
+            lib.horn(p, trim, [pol(a, 0.37, 0.04), pol(a, 0.42, 0.30), pol(a, 0.36, 0.66), pol(a, 0.34, 1.00), pol(a, 0.24, 1.18), pol(a, 0.03, 1.22)],
+                     [0.07, 0.055, 0.03, 0.035, 0.04, 0.035])
+        lib.disc(p, trim, 0.07, 1.19, 1.25, 8)
+    with lib.surface(p, "Lamp_Tall", pivot=(0, 0, BASE_H + 1.17)), placed(p, BASE_H):
+        props_lib.lathe(p, "glow_white", [(1.14, 0.02), (1.175, 0.06), (1.195, 0.055)], n=8)
+    p.slot("Tall", (0, 0, BASE_H + 0.10), (0.55, 0.55, 1.0))
+    p.emit("light", "Tall", pos=(0, 0, BASE_H + 1.13), colour="cool", range=1.5)
+    return p
+
+
 def build_one(prop):
     obj, coll = prop.finish()
     lib.unlist(prop.name)
@@ -367,6 +388,7 @@ def run():
     for style in STYLES:
         for rings in (1, 2, 3):
             build_one(case(style, rings))
+        build_one(stand(style))
         prop = carousel(style)
         build_one(prop)
         props_lib.INTERACTIONS[prop.name]["hidden"] = {f"{r}_{n}": hidden_turns(n) for r in (1, 2, 3) for n in range(1, NICHES + 1)}
