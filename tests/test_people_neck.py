@@ -7,7 +7,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import glbrig  # noqa: E402
-from peoplerig import people  # noqa: E402
+from peoplerig import PALETTE, PEOPLE, people  # noqa: E402
 
 
 HATS = ("GP_Sheriff_01", "GP_Grandparent_01", "GP_Farmer_01", "GP_Worker_01")
@@ -63,12 +63,12 @@ class PeopleNeck(unittest.TestCase):
             if name.split("#")[0] in BENT:
                 continue
             for yaw, pitch in ((0, 0), (70, 0), (-70, 0), (0, 35), (0, -40)):
-                self.assertEqual(background(model, model.turned(yaw, pitch))[:4], [], f"{name} head {yaw}, {pitch}")
+                self.assertEqual(background(model, model.turned(yaw, pitch), hair(name))[:4], [], f"{name} head {yaw}, {pitch}")
             for clip in model.model.clips:
                 keys = model.model.keys(clip)
                 for key in (keys // 4, 3 * keys // 4):
                     posed = model.skinned(model.pose(clip, key))
-                    self.assertEqual(background(model, posed)[:4], [], f"{name} {clip} key {key}")
+                    self.assertEqual(background(model, posed, hair(name))[:4], [], f"{name} {clip} key {key}")
 
 
 class Screen:
@@ -100,10 +100,17 @@ def seen(points, faces, origin, way):
     return False
 
 
-def background(model, points):
+def hair(name):
+    """The swatches of the hair of the person named "id#mesh"."""
+    asset = next(a for a in PEOPLE if a["id"] == name.split("#")[0])
+    return {PALETTE[part["swatch"]] for part in asset.get("paintable", ()) if part["part"] == "Hair"}
+
+
+def background(model, points, hairs=()):
     """The places of the neck that show background: rays from the side, the back, back three-quarter and below, through the neck itself from its
-    root up into the skull."""
-    neck = [p for p, lead in zip(model.points, model.lead) if lead == "neck_01"]
+    root up into the skull. Long hair hangs partly with the neck's bone and is no part of the neck: it is left out of where the neck is."""
+    bare = {i for face, swatch in zip(model.faces, model.swatches) if swatch not in hairs for i in face}
+    neck = [p for i, (p, lead) in enumerate(zip(model.points, model.lead)) if lead == "neck_01" and i in bare]
     middle = tuple(sum(c) / len(neck) for c in zip(*neck))
     r = (max(p[0] for p in neck) - min(p[0] for p in neck)) / 2
     low, high = middle[1] - 2 * r, middle[1] + 4 * r

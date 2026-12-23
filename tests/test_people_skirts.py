@@ -1,4 +1,4 @@
-"""Skirts and the robe: no edge of a leg crosses the cloth above the hem, in any clip, at keys and between them."""
+"""Skirts: no edge of a leg crosses the cloth above the hem, in any clip, at keys and between them."""
 
 import sys
 import unittest
@@ -42,7 +42,7 @@ def piercings(model, cloth, edges):
 
 
 class PeopleSkirts(unittest.TestCase):
-    def test_no_leg_goes_through_a_skirt_or_robe(self):
+    def test_no_leg_goes_through_a_skirt(self):
         for person in SKIRTED:
             with self.subTest(person):
                 model = Skinned(ROOT / "site" / "models" / f"{person}.glb")
