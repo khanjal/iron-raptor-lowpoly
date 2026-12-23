@@ -290,7 +290,7 @@ SCOUT = rb.Look(
     horns=(rb.straight((.056, .042, 1.826), (.098, .110, 1.902), .028),), eye=1.36,
     teeth=((.20, .012, False), (.50, .012, False)),
     neck=(.82, .86), torso=rb.girth(hips=.86, waist=.88, chest=.80, depth=.84), arms=.80, legs=.84,
-    saddles=((1.10, .080), (1.34, .120)), ridge=((.150, 1.300, .034),), tail=rb.tail_shape(length=.66, thick=.80, curl=.22), tail_blades=2, tail_blade=.64)
+    saddles=((1.10, .080), (1.34, .120)), ridge=((.150, 1.300, .034),), tail=rb.tail_shape(length=.66, thick=.80, curl=.22), tail_blades=2, tail_from=2, tail_blade=.64)
 
 SMOOTH = rb.Look(
     coat=rb.Coat(back="navy", flank="fabric_blue", belly="siding_grey", seam="fabric_grey", band="book_blue", claw="rubber", iris="gold"),

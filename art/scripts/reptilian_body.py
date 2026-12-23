@@ -368,7 +368,7 @@ def tail(body, look):
     first = len(body.s.faces)
     body.s.loft(rings, colour, "pelvis")
     body.tail_span = (first, len(body.s.faces))
-    for k in range(1, 1 + look.tail_blades):
+    for k in range(look.tail_from, look.tail_from + look.tail_blades):
         y, z, _rx, rz = rows[k]
         top = Vector((0, y, z)) + ups[k] * rz * .80
         scale_blade(body, top.y, top.z + .006, rz * look.tail_blade, "pelvis", coat.horn)
@@ -465,6 +465,7 @@ class Look:
     ridge: tuple = ((.165, 1.540, .052), (.182, 1.450, .064), (.172, 1.300, .054), (.128, 1.160, .040))
     tail: tuple = tuple(TAIL)                    # () for none
     tail_blades: int = 4
+    tail_from: int = 1                           # the ring the first of them stands on
     tail_blade: float = .50                      # a tail scale's size as a share of the ring's thickness
     foot: object = None                          # fn(body, side, sgn, coat) for another foot than the clawed one
     head_marks: tuple = ()                       # fn(body, look, first face of the skull): colour cut into the head
