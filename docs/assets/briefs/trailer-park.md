@@ -176,11 +176,11 @@ Wheels, seats and lamps reuse the shapes of the roadside trucks and trailers whe
 | Floor | 2.60 x 6.60 x 0.06 | top 0.62 | frame |
 | Shell | 2.60 x 6.60, walls to 3.02, front raked back 0.35 over its upper half, edges rounded in three planes | on the floor | floor |
 | Roof | 0.12 thick, ceiling 2.40 over the floor; vent box 0.36, air conditioner 0.70 x 1.0 x 0.28 | on the walls | walls |
-| Side color | a swoosh of two bands in the wall's face, both sides, mirrored | | surface color |
-| *Door* | leaf 1.26 x 2.22, a small window, opens outwards against the wall | -X side, 1.6 ahead of the back end | hinge, frame |
+| Side color | a swoosh of two bands in the wall's face, both sides, mirrored; level under the windows, rising behind the last one; carried across the door | | surface color |
+| *Door* | leaf 1.26 x 2.22, a small window, opens outwards against the wall | -X side, 0.84 ahead of the back end, hinged at its front edge | hinge, frame |
 | *Step* | two treads 0.95 wide, slides in under the floor | under the door | frame |
-| Windows | sliders 1.1 x 0.6 (two each side), 1.4 x 0.6 at the back; see-through, rounded corners in one cut | sill 1.0 | walls |
-| Awning | sheet 3.6 x 2.3, striped, roller tube, two folding arms to the wall's foot | -X side over the door, 2.95 falling to 2.6 | wall |
+| Windows | sliders 1.1 x 0.6 (two each side), 1.2 x 0.6 at the back, clear of the washroom; see-through, the same rounded shape inside and out | sill 1.0 | walls |
+| Awning | sheet 3.6 x 2.3, striped, roller tube, two folding arms to the wall's foot | -X side over the door, 3.00 falling to 2.86 so that the open door passes under it | wall |
 | Washroom | partition 1.15 x 1.20, *BathDoor* 1.06 | back corner on +X | walls, floor |
 | Axles | two, four wheels r 0.34, fenders | 0.4 behind the middle, 0.85 apart | frame |
 | Tongue | A of two bars, coupler for a 0.05 ball at 0.46, jack with wheel, two cylinders in a tray | front, 1.15 long | frame |
@@ -188,8 +188,8 @@ Wheels, seats and lamps reuse the shapes of the roadside trucks and trailers whe
 | Lamps | two tail lamps, four side markers, porch lamp by the door with a light marker | | walls |
 
 ### TP_TravelTrailer_02, 1950s, rounded
-2.50 x 4.90, floor 0.55, inside 2.40 at the middle. The side view is the model: roof and ends are one curve in 14 planes, high in the middle, lower at both ends. Upper half pale, a colored
-Z-shaped band with a thin metal line round it, in the surface. One axle, two wheels with hub caps under half-round fender cut-outs. *Door* 1.26 x 2.22 on -X, in the high middle. Front window 1.5 x 0.55
+2.50 x 4.90, floor 0.55, inside 2.40 at the middle. The side view is the model: roof and ends are one "canned ham" curve in 26 planes, closest where it bends, high in the middle, lower at both ends. Upper half pale, a colored
+Z-shaped band with a thin metal line round it, in the surface. One axle 42 % of the length from the rear, two wheels with hub caps under half-round fender cut-outs. *Door* 1.26 x 2.22 on -X, just ahead of the wheel arch, the -X window behind it over the wheel. Front window 1.5 x 0.55
 of three panes with a small visor, one window each side, one at the back. Tongue, coupler and one cylinder. No washroom.
 
 ### TP_Motorhome_01, class C
@@ -198,9 +198,10 @@ of three panes with a small visor, one window each side, one at the back. Tongue
 | Chassis | two rails, four axle ends, front wheels r 0.37, back ones paired | wheelbase 4.0 | |
 | Cab | hood 0.95 long, windshield, two *cab doors*, two seats, dash, wheel; floor 0.62 | front 1.9 | chassis, body |
 | Body | 2.60 wide, 5.6 long, floor 0.80, ceiling 2.40, roof at 3.32 | behind the cab | chassis |
-| Over-cab bunk | 2.50 x 1.5 x 0.85, sloped front with a window, open to the inside | over the cab | body |
+| Over-cab bunk | 2.50 x 1.5 x 0.77, sloped front with a window, open to the inside | over the cab | body |
 | Way to the cab | opening 1.05 wide, 1.75 high (one stoops), one step down 0.18 | front wall of the body | body, cab |
-| *Door* | leaf 1.26 x 2.22, outwards, *Step* of two treads | -X, middle of the body | |
+| *Door* | leaf 1.26 x 2.22, outwards, hinged on its rear edge so the cab door stays free; porch lamp and grab handle ahead of it; *Step* of two treads | -X, y -0.97 to 0.29 | |
+| Roof | vent 0.36, air conditioner 0.70 x 1.0 x 0.28, as the trailer's | on the roof | roof |
 | Windows | as the trailer's; back wall with a ladder up to the roof, spare wheel on its bracket | | |
 | Washroom | as the trailer's | back corner on +X | |
 | Lamps | head, turn, tail, markers, porch lamp | | |
@@ -217,7 +218,7 @@ of three panes with a small visor, one window each side, one at the back. Tongue
 | TP_SatDish_01 | oval dish 0.60 x 0.55, arm with receiver head, cable to the foot, tripod of three legs with a sandbag | *Dish* about z |
 | TP_SatDish_02 | mesh dish 2.4 across, 12 ribs, three struts to the feed, on a pipe 0.10, 1.7 high with a tilt motor; the mesh is a see-through swatch | *Dish* about z |
 | TP_PropanePair_01 | two cylinders r 0.19, 1.20 high with collars, slab, regulator, pigtails to a pipe, chain to a post | |
-| TP_MailboxRow_01 | plank 2.6 x 0.22 on three posts at 1.0, eight rural boxes 0.17 x 0.48 x 0.22 in four faded colors and dents, numbers 1 to 8, one lid down with letters | each *Lid*, *Flag* |
+| TP_MailboxRow_01 | plank 2.6 x 0.22 on three posts at 1.0, eight hollow rural boxes 0.17 x 0.48 x 0.22 in four faded colors and dents, numbers 1 to 8, all lids shut, letters lying inside box 6 | each *Lid*, *Flag* |
 | TP_MailboxRow_02 | cluster unit 0.78 x 0.45 x 1.58 on a pedestal: twelve small doors with number plates, slot for outgoing mail, two parcel doors | parcel doors, one small door |
 | TP_ParkSign_01 | brick base 2.8 x 0.5 x 0.6 with a cap, two brick piers, board 2.2 x 1.1 with painted name and a star over a pine, planting strip, two spot lamps | |
 | TP_ParkSign_02 | two pipes 5.5 high, light box 2.6 x 1.3 with the name, letter board 2.2 x 0.8 "LOTS FOR RENT", arrow, faded colors in one preset | |
