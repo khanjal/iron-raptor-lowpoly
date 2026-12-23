@@ -12,6 +12,7 @@ waits, prints the end of the log when the job failed, and downloads into out/gh/
 import argparse
 import json
 import shlex
+import shutil
 import subprocess
 import sys
 import time
@@ -24,6 +25,8 @@ ROOT = Path(__file__).resolve().parents[1]
 WORKFLOW = "blender-job.yml"
 FIND_SECONDS = 120                  # how long GitHub may take to list a dispatched run
 POLL_SECONDS = 15
+WAIT_SECONDS = 45 * 60              # the longest a run is waited for (a job may take 30 minutes, and wait for a runner before)
+RETRIES, RETRY_SECONDS = 3, 10      # a gh call that fails (a network blip) is tried again this often, after this pause
 TAIL_LINES = 40
 
 
@@ -65,36 +68,67 @@ def tracked_script(run, asked):
     raise Failed(f"not a committed .py under {', '.join(blender_job.SCRIPT_FOLDERS)}: {asked}")
 
 
+def retried(run, args, sleep, before_retry=None):
+    """The finished process of `args`, tried again RETRIES times while it fails; Failed when it still does."""
+    for attempt in range(RETRIES + 1):
+        done = run(args, check=False)
+        if not done.returncode:
+            return done
+        if attempt < RETRIES:
+            sleep(RETRY_SECONDS)
+            if before_retry:
+                before_retry()
+    raise Failed(f"{' '.join(args[:3])} failed {RETRIES + 1} times: {done.stderr.strip() or done.stdout.strip()}")
+
+
+def artifact(job_id, part, parts, dest):
+    """(artifact name, folder it goes into) of one part."""
+    return f"blender-job-{job_id}-part-{part}", dest if parts == 1 else dest / f"part-{part}"
+
+
+def by_hand(number, job_id, parts, only=None):
+    """The commands that fetch the files of run `number`, for when this tool could not; `only` limits them to some artifact names."""
+    dest = Path("out") / "gh" / job_id
+    lines = [artifact(job_id, part, parts, dest) for part in range(1, parts + 1)]
+    return "\n".join(f"    gh run download {number} --name {name} --dir {folder.as_posix()}" for name, folder in lines if only is None or name in only)
+
+
 def find_run(run, branch, job_id, sleep, clock):
     """The number of the run whose name carries job_id."""
     end = clock() + FIND_SECONDS
     while True:
-        listed = json.loads(run(["gh", "run", "list", "--workflow", WORKFLOW, "--branch", branch, "--event", "workflow_dispatch",
-                                 "--limit", "30", "--json", "databaseId,displayTitle,url"]).stdout)
+        listed = json.loads(retried(run, ["gh", "run", "list", "--workflow", WORKFLOW, "--branch", branch, "--event", "workflow_dispatch",
+                                          "--limit", "30", "--json", "databaseId,displayTitle,url"], sleep).stdout)
         for item in listed:
             if item["displayTitle"] == f"Blender job {job_id}":
                 return item["databaseId"], item["url"]
         if clock() >= end:
-            raise Failed(f"the run with id {job_id} did not show up in {FIND_SECONDS} s (see Actions > Blender job)")
+            raise Failed(f"the run with id {job_id} did not show up in {FIND_SECONDS} s")
         sleep(3)
 
 
-def wait(run, number, sleep):
+def wait(run, number, sleep, clock):
     """The conclusion of the run, once it has one."""
+    end = clock() + WAIT_SECONDS
     while True:
-        state = json.loads(run(["gh", "run", "view", str(number), "--json", "status,conclusion"]).stdout)
+        state = json.loads(retried(run, ["gh", "run", "view", str(number), "--json", "status,conclusion"], sleep).stdout)
         if state["status"] == "completed":
             return state["conclusion"]
+        if clock() >= end:
+            raise Failed(f"run {number} has not finished after {WAIT_SECONDS // 60} minutes")
         sleep(POLL_SECONDS)
 
 
-def download(run, number, job_id, parts, dest):
+def download(run, number, job_id, parts, dest, sleep):
     """Fetch each part's artifact; returns the names that could not be had."""
     missing = []
     for part in range(1, parts + 1):
-        name = f"blender-job-{job_id}-part-{part}"
-        folder = dest if parts == 1 else dest / f"part-{part}"
-        if run(["gh", "run", "download", str(number), "--name", name, "--dir", str(folder)], check=False).returncode:
+        name, folder = artifact(job_id, part, parts, dest)
+        try:                                                        # gh will not write over the files of a try that broke off
+            retried(run, ["gh", "run", "download", str(number), "--name", name, "--dir", str(folder)], sleep,
+                    before_retry=lambda folder=folder: shutil.rmtree(folder, ignore_errors=True))
+        except Failed as problem:
+            print(f"gh_blender: {problem}", file=sys.stderr)
             missing.append(name)
     return missing
 
@@ -123,14 +157,23 @@ def main(argv, run=call, sleep=time.sleep, clock=time.monotonic, job_id=None, ro
         fields = {"script": script, "args": " ".join(map(shlex.quote, options.args)), "outputs": " ".join(outputs), "parts": str(parts),
                   "graphics": "true" if options.graphics else "false", "id": job_id}
         run(["gh", "workflow", "run", WORKFLOW, "--ref", branch, "--json"], stdin=json.dumps(fields))       # nothing typed goes on a command line
-        number, url = find_run(run, branch, job_id, sleep, clock)
+        try:
+            number, url = find_run(run, branch, job_id, sleep, clock)
+        except Failed as problem:
+            raise Failed(f"{problem}\nIt was started: find \"Blender job {job_id}\" with `gh run list --workflow {WORKFLOW} --branch {branch}`, then\n"
+                         + by_hand("<run number>", job_id, parts))
         print(f"run {number} on {branch} at {head[:8]}: {url}", flush=True)
-        conclusion = wait(run, number, sleep)
+        try:
+            conclusion = wait(run, number, sleep, clock)
+        except Failed as problem:
+            raise Failed(f"{problem}\nThe run: {url}\nIts files, once it has finished:\n" + by_hand(number, job_id, parts))
         if conclusion != "success":
             log = run(["gh", "run", "view", str(number), "--log-failed"], check=False).stdout
             print("\n".join(log.splitlines()[-TAIL_LINES:]))
         dest = Path(root) / "out" / "gh" / job_id
-        missing = download(run, number, job_id, parts, dest)
+        missing = download(run, number, job_id, parts, dest, sleep)
+        if missing:
+            print(f"The run: {url}\nTo fetch what is missing:\n" + by_hand(number, job_id, parts, only=missing))
         print(f"{conclusion}: files in {dest}" + (f" (not to be had: {', '.join(missing)})" if missing else ""))
         return 0 if conclusion == "success" and not missing else 1
     except (Failed, blender_job.Refused) as problem:

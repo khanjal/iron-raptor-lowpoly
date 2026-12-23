@@ -14,7 +14,7 @@ are built under their own names, which nothing else in the file uses, and only t
 selection and the active object are put back.
 
 Without Blender's window, with its Python module (bpy): python tools/build_site_assets.py --groups bld_shed,people --only farmer (PART=2/4 in the environment
-takes every fourth group from the second).
+takes every fourth group from the second, of all groups without --groups). An unknown group, or an --only name in none of the groups, ends with 2.
 """
 
 import argparse
@@ -259,23 +259,52 @@ def build_sea(g):
     return done
 
 
-def command_line(argv, env):
-    """(GROUPS, ONLY) as --groups and --only give them, each None when not given; other arguments (Blender's own) are left alone. PART=i/N keeps every Nth group."""
+def command_line(argv):
+    """(GROUPS, ONLY) as --groups and --only give them, each None when not given; other arguments (Blender's own) are left alone."""
     ap = argparse.ArgumentParser(add_help=False, allow_abbrev=False)
     ap.add_argument("--groups", type=lambda s: s.split(","))
     ap.add_argument("--only", type=lambda s: s.split(","))
     options = ap.parse_known_args(argv)[0]
-    groups = options.groups
-    if groups and env.get("PART"):
-        part, of = (int(n) for n in env["PART"].split("/"))
-        groups = groups[part - 1::of]
-    return groups, options.only
+    return options.groups, options.only
+
+
+def names_of(group):
+    """What ONLY can name in a group of catalog.BUILD: a static group's generator names, else the art script's keys."""
+    kind = group.get("kind", "static")
+    return group["ids"] if kind == "static" else list(group[kind])
+
+
+def select(groups, only, part, build):
+    """The names of the groups to build: `groups` (None: all of `build`), those that hold one of `only`, and of them part i/N's share (None: all).
+    ValueError for a group `build` does not have, or a name in `only` that none of the asked groups has (judged over all of them, not one part's share)."""
+    asked = list(build) if groups is None else groups
+    unknown = [name for name in asked if name not in build]
+    if unknown:
+        raise ValueError(f"no such group in tools/catalog.py BUILD: {', '.join(unknown)}")
+    if only:
+        have = {name for group in asked for name in names_of(build[group])}
+        missing = [name for name in only if name not in have]
+        if missing:
+            raise ValueError(f"--only names nothing in the asked groups: {', '.join(missing)}")
+        asked = [group for group in asked if set(only) & set(names_of(build[group]))]
+    if part:
+        index, count = (int(n) for n in part.split("/"))
+        asked = asked[index - 1::count]
+    return asked
 
 
 if __name__ == "__main__":
-    asked, only = command_line(sys.argv[1:], os.environ)
+    asked, only = command_line(sys.argv[1:])
     ONLY = only or ONLY
-    wanted = globals().get("GROUPS") or (list(catalog.BUILD) if asked is None else asked)
+    wanted = globals().get("GROUPS")                                  # through the MCP: the groups as given
+    if not wanted:
+        try:
+            wanted = select(asked, only, os.environ.get("PART"), catalog.BUILD)
+        except ValueError as problem:
+            print(problem, file=sys.stderr)
+            sys.exit(2)
+        if not wanted:
+            print(f"part {os.environ.get('PART')}: no groups to build in this share")
     for name in wanted:
         g = catalog.BUILD[name]
         kind = g.get("kind", "static")
