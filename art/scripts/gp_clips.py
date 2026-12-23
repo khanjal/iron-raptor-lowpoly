@@ -167,7 +167,7 @@ def held_crate(rig, t, chest=None):
         wrist = Vector((sgn * out, at.y, at.z + 0.004 * breath))
         forward = Matrix.Rotation(math.radians(sgn * 80), 3, "Y") @ Matrix.Rotation(math.radians(-sgn * 90), 3, "Z")     # palms facing each other
         clip_kit.plant(rig, f"upperarm_{side}", f"lowerarm_{side}", f"hand_{side}", wrist,
-                       forward @ rig.data.bones[f"hand_{side}"].matrix_local.to_3x3(), (sgn, 1.0 - 12 * rig.get("girth", 0.0), 0.0))
+                       forward @ rig.data.bones[f"hand_{side}"].matrix_local.to_3x3(), (sgn, 1.0 - 17 * rig.get("girth", 0.0), 0.0))
 
 
 def carrying(rig, t):

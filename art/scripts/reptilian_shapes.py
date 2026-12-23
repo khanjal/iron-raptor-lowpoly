@@ -95,13 +95,12 @@ def crest(body, look):
     """A low sawtooth crest from between the eyes, over the skull and down the neck to the shoulders."""
     head = [(y, half[0][1] + rb.DROP - .008) for y, half in look.skull[3:]]
     for number, (a, b) in enumerate(zip(head, head[1:])):
-        rise = .034 + .012 * min(number, 3) if number < len(head) - 3 else (.030, .016)[number - len(head) + 3]    # low where it meets the back
-        fin(body, a, b, (.004, rise), look.coat.extra, fp.HEAD)
+        fin(body, a, b, (.004, .034 + .012 * min(number, 3)), look.coat.extra, fp.HEAD)
     deep = look.neck[1]
-    spine = [(y + ry * deep - .012, z) for y, z, _rx, ry in reversed(rb.NECK[1:5])]
+    spine = [(y + ry * deep - .012, z) for y, z, _rx, ry in reversed(rb.NECK[1:4])]     # under the back of the skull, clear of its nod
     spine += [(back - .012, z) for z, _w, _front, back in (look.torso[4], look.torso[3], look.torso[2])]
     for number, (a, b) in enumerate(zip(spine, spine[1:])):
-        fin(body, a, b, (.052 - .003 * number, 0.0), look.coat.extra, rb.spine_weights((a[1] + b[1]) / 2))
+        fin(body, a, b, (.052 - .003 * number, 0.0), look.coat.extra, rb.spine_weights(min((a[1] + b[1]) / 2, 1.52)))     # with the neck, never the head
 
 
 # ---------------------------------------------------------------- the frill
@@ -160,8 +159,8 @@ def soft(body, points, faces, colour):
 
 
 # the hanging throat of an old one from the chin back into the neck, two soft folds with a crease between: (y, top, bottom, half width)
-THROAT = ((-.160, 1.660, 1.606, .040), (-.128, 1.662, 1.598, .052), (-.098, 1.660, 1.626, .040), (-.064, 1.656, 1.582, .060), (-.028, 1.648, 1.590, .052))
-THROAT_ENDS = ((-.186, 1.649), (.020, 1.625))
+THROAT = ((-.166, 1.660, 1.610, .040), (-.140, 1.662, 1.604, .052), (-.116, 1.660, 1.628, .042), (-.092, 1.658, 1.598, .062), (-.062, 1.654, 1.596, .060))
+THROAT_ENDS = ((-.186, 1.649), (-.006, 1.634))
 
 
 def jowls(body, look):
@@ -175,7 +174,7 @@ def jowls(body, look):
     faces += [f for i in range(4) for f in (((i + 1) % 4, i, front), (end + i, end + (i + 1) % 4, back))]
     soft(body, points, faces, coat.belly)
     for sgn in (1, -1):
-        points = [rb.low(sgn * x, y, z) for x, y, z in ((.118, -.045, 1.668), (.112, .092, 1.702), (.134, .022, 1.620), (.070, .020, 1.660))]
+        points = [rb.low(sgn * x, y, z) for x, y, z in ((.116, -.040, 1.668), (.110, .080, 1.694), (.124, .022, 1.640), (.070, .020, 1.660))]
         soft(body, points, [(0, 1, 2), (1, 3, 2), (3, 0, 2), (0, 3, 1)], coat.flank)
 
 
@@ -246,12 +245,12 @@ HEAVY = rb.Look(
     coat=rb.Coat(back="rust_dark", flank="fabric_brown", belly="tan", seam="teddy", band="hair_black", horn="wood_grey", tip="stucco",
                  iris="food_orange"),
     skull=rb.shaped(length=.72, width=1.16, muzzle=1.36, depth=1.12, jaw=.012),
-    horns=((((.074, .030, 1.820), (.108, .128, 1.872)), ((.046, .024), (.030, .012))),
+    horns=((((.074, .030, 1.820), (.094, .112, 1.868)), ((.046, .024), (.030, .012))),
            (((.110, .046, 1.770), (.158, .138, 1.768)), ((.022, .040), (.010, .024))),
            rb.straight((.108, .040, 1.700), (.166, .134, 1.682), .030)),
     teeth=((.14, .024, False), (.36, .016, True), (.58, .022, False)),
     neck=(1.42, 1.26), torso=rb.girth(hips=1.10, waist=1.14, chest=1.16, depth=1.20, hump=.030), arms=1.28, legs=1.22,
-    saddles=(), ridge=(), tail=rb.tail_shape(length=.84, thick=1.20), tail_blades=0,
+    saddles=(), ridge=(), tail=rb.tail_shape(length=.84, thick=1.14), tail_blades=0,
     extras=(plates(((.136, 1.452, .050, .060, .095), (0, 1.450, .058, .075, .085), (.112, 1.420, .052, .064, .060), (0, 1.300, .056, .072, .080),
                     (.100, 1.270, .048, .060, .052), (0, 1.160, .046, .062, .066), (.080, 1.135, .036, .048, .040))), tail_plates((1, 2, 3))))
 
