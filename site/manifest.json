@@ -38636,7 +38636,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 17142,
+   "triangles": 17166,
    "size": [
     10.059,
     9.857,
@@ -39803,6 +39803,1323 @@
    ],
    "aliases": [
     "GB_TownHouse_Brick_Damaged_01"
+   ]
+  },
+  {
+   "id": "GB_MobileHome_Double_01",
+   "name": "Double-wide mobile home",
+   "type": "building/town/mobile-home",
+   "tags": [
+    "blue",
+    "double-wide",
+    "enterable",
+    "gray",
+    "grey",
+    "home",
+    "house",
+    "interior",
+    "new",
+    "one-story",
+    "porch",
+    "rural",
+    "sage",
+    "shutters",
+    "suburban",
+    "sun-bleached",
+    "sun-faded",
+    "tan",
+    "trailer-park",
+    "walk-through",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 12664,
+   "size": [
+    17.14,
+    5.01,
+    13.42
+   ],
+   "glb": "models/GB_MobileHome_Double_01.glb",
+   "thumb": "thumbs/GB_MobileHome_Double_01.png",
+   "parts": {
+    "SkirtPanel": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      1.3,
+      0.0,
+      -4.188
+     ],
+     "limit": -90.0,
+     "rest": 0.0,
+     "label": "Skirt panel",
+     "short": "Skirt panel",
+     "group": "Other"
+    },
+    "MainDoor": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -2.443,
+      0.95,
+      3.988
+     ],
+     "limit": 95.0,
+     "rest": 0.0,
+     "label": "Main door",
+     "short": "Main",
+     "group": "Doors"
+    },
+    "BackDoor": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -5.343,
+      0.95,
+      -3.988
+     ],
+     "limit": -95.0,
+     "rest": 0.0,
+     "label": "Back door",
+     "short": "Back",
+     "group": "Doors"
+    },
+    "DoorBath": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -7.433,
+      0.95,
+      -0.692
+     ],
+     "limit": 95.0,
+     "rest": 0.0,
+     "label": "Door bath",
+     "short": "Bath",
+     "group": "Doors"
+    },
+    "DoorBedroom1": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -3.272,
+      0.95,
+      0.733
+     ],
+     "limit": 95.0,
+     "rest": 0.0,
+     "label": "Door bedroom 1",
+     "short": "Bedroom 1",
+     "group": "Doors"
+    },
+    "DoorUtility": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -3.272,
+      0.95,
+      -0.967
+     ],
+     "limit": 95.0,
+     "rest": 0.0,
+     "label": "Door utility",
+     "short": "Utility",
+     "group": "Doors"
+    },
+    "DoorBath2": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      3.567,
+      0.95,
+      -0.692
+     ],
+     "limit": 95.0,
+     "rest": 0.0,
+     "label": "Door bath 2",
+     "short": "Bath 2",
+     "group": "Doors"
+    },
+    "DoorBedroom2": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      3.567,
+      0.95,
+      0.772
+     ],
+     "limit": -95.0,
+     "rest": 0.0,
+     "label": "Door bedroom 2",
+     "short": "Bedroom 2",
+     "group": "Doors"
+    },
+    "DoorBedroom3": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      5.172,
+      0.95,
+      -0.493
+     ],
+     "limit": 95.0,
+     "rest": 0.0,
+     "label": "Door bedroom 3",
+     "short": "Bedroom 3",
+     "group": "Doors"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "storeys": [
+    {
+     "name": "Floor 1",
+     "node": "Storey1"
+    },
+    {
+     "name": "Roof",
+     "node": "Roof"
+    }
+   ],
+   "interactions": "models/GB_MobileHome_Double_01.interactions.json",
+   "lights": 2,
+   "paintable": [
+    {
+     "part": "Outer walls",
+     "swatch": 86,
+     "hex": "#8FAEC4"
+    },
+    {
+     "part": "Trim and window frames",
+     "swatch": 6,
+     "hex": "#E6E2D6",
+     "with": [
+      104
+     ]
+    },
+    {
+     "part": "Roof",
+     "swatch": 92,
+     "hex": "#5B5F66"
+    },
+    {
+     "part": "Front door",
+     "swatch": 5,
+     "hex": "#8E2F2A"
+    },
+    {
+     "part": "Shutters",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    },
+    {
+     "part": "Skirt",
+     "swatch": 65,
+     "hex": "#8A8D91"
+    },
+    {
+     "part": "Deck and steps",
+     "swatch": 38,
+     "hex": "#8B8578"
+    },
+    {
+     "part": "Inside walls",
+     "swatch": 62,
+     "hex": "#E6DFCF"
+    },
+    {
+     "part": "Room doors",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Floors",
+     "swatch": 109,
+     "hex": "#B97C4B",
+     "with": [
+      129
+     ]
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#8FAEC4",
+     "swap": {}
+    },
+    {
+     "name": "Tan",
+     "hex": "#C9B58E",
+     "swap": {
+      "86": "#C9B58E",
+      "6": "#F1EDE2",
+      "104": "#F1EDE2",
+      "92": "#5B4636",
+      "5": "#2F5A3A",
+      "20": "#5B4636",
+      "65": "#8B8578"
+     }
+    },
+    {
+     "name": "Sage",
+     "hex": "#A8BDA0",
+     "swap": {
+      "86": "#A8BDA0",
+      "6": "#F1EDE2",
+      "104": "#F1EDE2",
+      "92": "#4A3A2E",
+      "5": "#6B4A2E",
+      "20": "#2F4F3A"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E9E7DF",
+     "swap": {
+      "86": "#E9E7DF",
+      "6": "#BFC3C4",
+      "104": "#BFC3C4",
+      "92": "#3A3F4A",
+      "5": "#2F5F8F",
+      "20": "#2E2E32",
+      "65": "#7C8083"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#9DA1A3",
+     "swap": {
+      "86": "#9DA1A3",
+      "6": "#E9E7DF",
+      "104": "#E9E7DF",
+      "92": "#2E2E32",
+      "5": "#C9A23E",
+      "20": "#3A3F4A",
+      "65": "#6E6F73"
+     }
+    },
+    {
+     "name": "Sun-faded",
+     "hex": "#B6C4CD",
+     "swap": {
+      "86": "#B6C4CD",
+      "6": "#DDDAD0",
+      "104": "#DDDAD0",
+      "92": "#8E9092",
+      "5": "#A87A70",
+      "20": "#7E889A",
+      "65": "#A6A8AA",
+      "38": "#A8A298"
+     }
+    },
+    {
+     "name": "Sun-bleached",
+     "hex": "#CDD4D8",
+     "swap": {
+      "86": "#CDD4D8",
+      "6": "#E2E0DA",
+      "104": "#E2E0DA",
+      "92": "#A8A8A8",
+      "5": "#BDA29C",
+      "20": "#A0A7B2",
+      "65": "#B5B6B6",
+      "38": "#BAB6AE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_MobileHome_Single_01",
+   "name": "Mobile home, 1990s",
+   "type": "building/town/mobile-home",
+   "tags": [
+    "blue",
+    "clay",
+    "cream",
+    "deck",
+    "enterable",
+    "home",
+    "house",
+    "interior",
+    "new",
+    "one-story",
+    "rural",
+    "sage",
+    "shutters",
+    "siding",
+    "single-wide",
+    "sun-bleached",
+    "sun-faded",
+    "trailer-park",
+    "walk-through",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 11692,
+   "size": [
+    18.826,
+    4.313,
+    10.32
+   ],
+   "glb": "models/GB_MobileHome_Single_01.glb",
+   "thumb": "thumbs/GB_MobileHome_Single_01.png",
+   "parts": {
+    "SkirtPanel": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.0,
+      -2.438
+     ],
+     "limit": -90.0,
+     "rest": 0.0,
+     "label": "Skirt panel",
+     "short": "Skirt panel",
+     "group": "Other"
+    },
+    "MainDoor": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -2.243,
+      0.95,
+      2.462
+     ],
+     "limit": -95.0,
+     "rest": 0.0,
+     "label": "Main door",
+     "short": "Main",
+     "group": "Doors"
+    },
+    "BackDoor": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      4.243,
+      0.95,
+      -2.238
+     ],
+     "limit": 95.0,
+     "rest": 0.0,
+     "label": "Back door",
+     "short": "Back",
+     "group": "Doors"
+    },
+    "DoorBedroom1": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -5.472,
+      0.95,
+      1.137
+     ],
+     "limit": -95.0,
+     "rest": 0.0,
+     "label": "Door bedroom 1",
+     "short": "Bedroom 1",
+     "group": "Doors"
+    },
+    "DoorBath": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -4.633,
+      0.95,
+      0.918
+     ],
+     "limit": 95.0,
+     "rest": 0.0,
+     "label": "Door bath",
+     "short": "Bath",
+     "group": "Doors"
+    },
+    "DoorBedroom2": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      5.472,
+      0.95,
+      1.683
+     ],
+     "limit": -95.0,
+     "rest": 0.0,
+     "label": "Door bedroom 2",
+     "short": "Bedroom 2",
+     "group": "Doors"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "storeys": [
+    {
+     "name": "Floor 1",
+     "node": "Storey1"
+    },
+    {
+     "name": "Roof",
+     "node": "Roof"
+    }
+   ],
+   "interactions": "models/GB_MobileHome_Single_01.interactions.json",
+   "lights": 2,
+   "paintable": [
+    {
+     "part": "Outer walls",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    },
+    {
+     "part": "Trim and window frames",
+     "swatch": 6,
+     "hex": "#E6E2D6",
+     "with": [
+      104
+     ]
+    },
+    {
+     "part": "Roof",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    },
+    {
+     "part": "Front door",
+     "swatch": 76,
+     "hex": "#2E6A4A"
+    },
+    {
+     "part": "Shutters",
+     "swatch": 91,
+     "hex": "#3F5F46"
+    },
+    {
+     "part": "Skirt",
+     "swatch": 65,
+     "hex": "#8A8D91"
+    },
+    {
+     "part": "Deck and steps",
+     "swatch": 38,
+     "hex": "#8B8578"
+    },
+    {
+     "part": "Inside walls",
+     "swatch": 62,
+     "hex": "#E6DFCF"
+    },
+    {
+     "part": "Room doors",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Floors",
+     "swatch": 109,
+     "hex": "#B97C4B",
+     "with": [
+      129
+     ]
+    }
+   ],
+   "paints": [
+    {
+     "name": "Cream",
+     "hex": "#E9DCC0",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#8FAEC4",
+     "swap": {
+      "33": "#8FAEC4",
+      "6": "#F1EDE2",
+      "104": "#F1EDE2",
+      "58": "#4A4C52",
+      "76": "#8E2F2A",
+      "91": "#2B3A55",
+      "65": "#6A727C"
+     }
+    },
+    {
+     "name": "Sage",
+     "hex": "#A8BDA0",
+     "swap": {
+      "33": "#A8BDA0",
+      "6": "#F1EDE2",
+      "104": "#F1EDE2",
+      "58": "#5A4630",
+      "76": "#6B4A2E",
+      "91": "#2F4F3A"
+     }
+    },
+    {
+     "name": "Clay",
+     "hex": "#C98E6B",
+     "swap": {
+      "33": "#C98E6B",
+      "6": "#EAE0CC",
+      "104": "#EAE0CC",
+      "58": "#3F4A38",
+      "76": "#2B3A55",
+      "91": "#7A3428",
+      "65": "#8A7B6C"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E9E7DF",
+     "swap": {
+      "33": "#E9E7DF",
+      "6": "#BFC3C4",
+      "104": "#BFC3C4",
+      "58": "#3A3F4A",
+      "76": "#2F5F8F",
+      "91": "#2E2E32",
+      "65": "#7C8083"
+     }
+    },
+    {
+     "name": "Sun-faded",
+     "hex": "#E6DFCB",
+     "swap": {
+      "33": "#E6DFCB",
+      "6": "#DDDAD0",
+      "104": "#DDDAD0",
+      "58": "#96847A",
+      "76": "#6F8F7C",
+      "91": "#7E8C80",
+      "65": "#A6A8AA",
+      "38": "#A8A298"
+     }
+    },
+    {
+     "name": "Sun-bleached",
+     "hex": "#EBE8DF",
+     "swap": {
+      "33": "#EBE8DF",
+      "6": "#E2E0DA",
+      "104": "#E2E0DA",
+      "58": "#A8A29C",
+      "76": "#93A79A",
+      "91": "#9BA49D",
+      "65": "#B5B6B6",
+      "38": "#BAB6AE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_MobileHome_Single_02",
+   "name": "Mobile home, 1970s",
+   "type": "building/town/mobile-home",
+   "tags": [
+    "aqua",
+    "avocado",
+    "awning",
+    "blue",
+    "brown",
+    "enterable",
+    "gold",
+    "home",
+    "house",
+    "interior",
+    "metal",
+    "one-story",
+    "rural",
+    "single-wide",
+    "stripe",
+    "sun-bleached",
+    "sun-faded",
+    "trailer-park",
+    "walk-through",
+    "weathered",
+    "white-and-tan"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 13664,
+   "size": [
+    19.726,
+    4.01,
+    9.027
+   ],
+   "glb": "models/GB_MobileHome_Single_02.glb",
+   "thumb": "thumbs/GB_MobileHome_Single_02.png",
+   "parts": {
+    "SkirtPanel": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      2.6,
+      0.0,
+      -2.438
+     ],
+     "limit": -90.0,
+     "rest": 0.0,
+     "label": "Skirt panel",
+     "short": "Skirt panel",
+     "group": "Other"
+    },
+    "MainDoor": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -6.643,
+      0.95,
+      2.238
+     ],
+     "limit": 95.0,
+     "rest": 0.0,
+     "label": "Main door",
+     "short": "Main",
+     "group": "Doors"
+    },
+    "BackDoor": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -3.643,
+      0.95,
+      -2.238
+     ],
+     "limit": -95.0,
+     "rest": 0.0,
+     "label": "Back door",
+     "short": "Back",
+     "group": "Doors"
+    },
+    "DoorBedroom2": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.333,
+      0.95,
+      -0.898
+     ],
+     "limit": -95.0,
+     "rest": 0.0,
+     "label": "Door bedroom 2",
+     "short": "Bedroom 2",
+     "group": "Doors"
+    },
+    "DoorBath": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      2.017,
+      0.95,
+      -0.898
+     ],
+     "limit": -95.0,
+     "rest": 0.0,
+     "label": "Door bath",
+     "short": "Bath",
+     "group": "Doors"
+    },
+    "DoorBedroom3": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      4.317,
+      0.95,
+      -0.898
+     ],
+     "limit": -95.0,
+     "rest": 0.0,
+     "label": "Door bedroom 3",
+     "short": "Bedroom 3",
+     "group": "Doors"
+    },
+    "DoorBedroom1": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      6.272,
+      0.95,
+      -1.117
+     ],
+     "limit": -95.0,
+     "rest": 0.0,
+     "label": "Door bedroom 1",
+     "short": "Bedroom 1",
+     "group": "Doors"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "storeys": [
+    {
+     "name": "Floor 1",
+     "node": "Storey1"
+    },
+    {
+     "name": "Roof",
+     "node": "Roof"
+    }
+   ],
+   "interactions": "models/GB_MobileHome_Single_02.interactions.json",
+   "lights": 2,
+   "paintable": [
+    {
+     "part": "Outer walls",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Lower walls",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    },
+    {
+     "part": "Stripe",
+     "swatch": 90,
+     "hex": "#8A3A2E"
+    },
+    {
+     "part": "Trim and window frames",
+     "swatch": 26,
+     "hex": "#5A5F66",
+     "with": [
+      141
+     ]
+    },
+    {
+     "part": "Roof",
+     "swatch": 88,
+     "hex": "#9EA3A6"
+    },
+    {
+     "part": "Front door",
+     "swatch": 4,
+     "hex": "#9A5A3A"
+    },
+    {
+     "part": "Skirt and steps",
+     "swatch": 65,
+     "hex": "#8A8D91",
+     "with": [
+      19
+     ]
+    },
+    {
+     "part": "Inside walls",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    },
+    {
+     "part": "Room doors",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Floors",
+     "swatch": 109,
+     "hex": "#B97C4B",
+     "with": [
+      129
+     ]
+    }
+   ],
+   "paints": [
+    {
+     "name": "White and tan",
+     "hex": "#E6E2D6",
+     "swap": {}
+    },
+    {
+     "name": "Aqua",
+     "hex": "#E9E7DF",
+     "swap": {
+      "6": "#E9E7DF",
+      "35": "#5FA5A0",
+      "90": "#2F5F6B",
+      "26": "#6E7378",
+      "141": "#6E7378",
+      "88": "#B8BDC0",
+      "4": "#2F5F6B"
+     }
+    },
+    {
+     "name": "Avocado",
+     "hex": "#E9DFC0",
+     "swap": {
+      "6": "#E9DFC0",
+      "35": "#8E8F5A",
+      "90": "#5A4630",
+      "26": "#5A5040",
+      "141": "#5A5040",
+      "88": "#A8A498",
+      "4": "#6B4A2E"
+     }
+    },
+    {
+     "name": "Gold",
+     "hex": "#EFE8D2",
+     "swap": {
+      "6": "#EFE8D2",
+      "35": "#C9A23E",
+      "90": "#6B4A2E",
+      "26": "#6A4E36",
+      "141": "#6A4E36",
+      "88": "#B5A88E",
+      "4": "#8E2F2A"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#E6E8EA",
+     "swap": {
+      "6": "#E6E8EA",
+      "35": "#5F7FA0",
+      "90": "#2B3A55",
+      "26": "#4A4C52",
+      "141": "#4A4C52",
+      "88": "#AEB4BA",
+      "4": "#2B3A55"
+     }
+    },
+    {
+     "name": "Brown",
+     "hex": "#D9CDB4",
+     "swap": {
+      "6": "#D9CDB4",
+      "35": "#7A5A44",
+      "90": "#D9741F",
+      "26": "#4A3A2E",
+      "141": "#4A3A2E",
+      "88": "#8B8578",
+      "4": "#4A3A2E"
+     }
+    },
+    {
+     "name": "Sun-faded",
+     "hex": "#E2E0D8",
+     "swap": {
+      "6": "#E2E0D8",
+      "35": "#CBB595",
+      "90": "#A87A70",
+      "26": "#8A8E92",
+      "141": "#8A8E92",
+      "88": "#B6BABC",
+      "4": "#B08A74",
+      "65": "#A4A6A8",
+      "19": "#A4A6A8"
+     }
+    },
+    {
+     "name": "Sun-bleached",
+     "hex": "#E9E8E2",
+     "swap": {
+      "6": "#E9E8E2",
+      "35": "#D6C9B4",
+      "90": "#BDA29C",
+      "26": "#A4A7AA",
+      "141": "#A4A7AA",
+      "88": "#C6C8C9",
+      "4": "#C2A998",
+      "65": "#B8B9BA",
+      "19": "#B8B9BA"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_MobileHome_Single_03",
+   "name": "Mobile home, old",
+   "type": "building/town/mobile-home",
+   "tags": [
+    "awning",
+    "butter",
+    "enterable",
+    "hitch",
+    "home",
+    "house",
+    "interior",
+    "mint",
+    "one-story",
+    "retro",
+    "rose",
+    "rural",
+    "single-wide",
+    "sky",
+    "sun-bleached",
+    "sun-faded",
+    "trailer-park",
+    "walk-through",
+    "weathered",
+    "white-and-teal",
+    "worn-rusty"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 13552,
+   "size": [
+    13.876,
+    4.09,
+    9.415
+   ],
+   "glb": "models/GB_MobileHome_Single_03.glb",
+   "thumb": "thumbs/GB_MobileHome_Single_03.png",
+   "parts": {
+    "SkirtPanel": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      1.9,
+      0.0,
+      -2.238
+     ],
+     "limit": -90.0,
+     "rest": 0.0,
+     "label": "Skirt panel",
+     "short": "Skirt panel",
+     "group": "Other"
+    },
+    "MainDoor": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -3.043,
+      0.95,
+      2.038
+     ],
+     "limit": 95.0,
+     "rest": 0.0,
+     "label": "Main door",
+     "short": "Main",
+     "group": "Doors"
+    },
+    "BackDoor": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      5.643,
+      0.95,
+      -2.038
+     ],
+     "limit": 95.0,
+     "rest": 0.0,
+     "label": "Back door",
+     "short": "Back",
+     "group": "Doors"
+    },
+    "DoorBath": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      1.467,
+      0.95,
+      -0.718
+     ],
+     "limit": -95.0,
+     "rest": 0.0,
+     "label": "Door bath",
+     "short": "Bath",
+     "group": "Doors"
+    },
+    "DoorBedroom1": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      3.272,
+      0.95,
+      -0.917
+     ],
+     "limit": -95.0,
+     "rest": 0.0,
+     "label": "Door bedroom 1",
+     "short": "Bedroom 1",
+     "group": "Doors"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "storeys": [
+    {
+     "name": "Floor 1",
+     "node": "Storey1"
+    },
+    {
+     "name": "Roof",
+     "node": "Roof"
+    }
+   ],
+   "interactions": "models/GB_MobileHome_Single_03.interactions.json",
+   "lights": 2,
+   "paintable": [
+    {
+     "part": "Outer walls",
+     "swatch": 77,
+     "hex": "#F0EBDD"
+    },
+    {
+     "part": "Lower walls",
+     "swatch": 89,
+     "hex": "#5FA5A0"
+    },
+    {
+     "part": "Trim and window frames",
+     "swatch": 19,
+     "hex": "#8C8C88",
+     "with": [
+      141
+     ]
+    },
+    {
+     "part": "Roof",
+     "swatch": 88,
+     "hex": "#9EA3A6"
+    },
+    {
+     "part": "Front door",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Rust streaks",
+     "swatch": 108,
+     "hex": "#F2EBDD"
+    },
+    {
+     "part": "Skirt and steps",
+     "swatch": 55,
+     "hex": "#7A7064",
+     "with": [
+      38
+     ]
+    },
+    {
+     "part": "Inside walls",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    },
+    {
+     "part": "Room doors",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Floors",
+     "swatch": 109,
+     "hex": "#B97C4B",
+     "with": [
+      129
+     ]
+    }
+   ],
+   "paints": [
+    {
+     "name": "White and teal",
+     "hex": "#F0EBDD",
+     "swap": {}
+    },
+    {
+     "name": "Rose",
+     "hex": "#EFE6DA",
+     "swap": {
+      "77": "#EFE6DA",
+      "89": "#C27C7E",
+      "19": "#7A5C5E",
+      "141": "#7A5C5E",
+      "88": "#B8A9A6",
+      "42": "#F1EDE2",
+      "108": "#EFE6DA"
+     }
+    },
+    {
+     "name": "Butter",
+     "hex": "#F2E8C4",
+     "swap": {
+      "77": "#F2E8C4",
+      "89": "#7A9A5A",
+      "19": "#6E5F4C",
+      "141": "#6E5F4C",
+      "88": "#BDB49C",
+      "42": "#8E2F2A",
+      "108": "#F2E8C4"
+     }
+    },
+    {
+     "name": "Sky",
+     "hex": "#E8EEF0",
+     "swap": {
+      "77": "#E8EEF0",
+      "89": "#6F8FB0",
+      "19": "#7C8A96",
+      "141": "#7C8A96",
+      "88": "#AEB4BA",
+      "42": "#B23A33",
+      "108": "#E8EEF0"
+     }
+    },
+    {
+     "name": "Mint",
+     "hex": "#E4EFE4",
+     "swap": {
+      "77": "#E4EFE4",
+      "89": "#7FAE8E",
+      "19": "#5E7466",
+      "141": "#5E7466",
+      "88": "#B4C0B2",
+      "42": "#2F5A3A",
+      "108": "#E4EFE4"
+     }
+    },
+    {
+     "name": "Sun-faded",
+     "hex": "#E8E6DD",
+     "swap": {
+      "77": "#E8E6DD",
+      "89": "#9FBBB8",
+      "19": "#A4A4A0",
+      "141": "#A4A4A0",
+      "88": "#B6BABC",
+      "42": "#D6C088",
+      "55": "#94908A",
+      "38": "#94908A",
+      "108": "#E8E6DD"
+     }
+    },
+    {
+     "name": "Sun-bleached",
+     "hex": "#ECEBE6",
+     "swap": {
+      "77": "#ECEBE6",
+      "89": "#BCC9C6",
+      "19": "#B6B6B2",
+      "141": "#B6B6B2",
+      "88": "#C6C8C9",
+      "42": "#DDD0AC",
+      "55": "#A8A5A0",
+      "38": "#A8A5A0",
+      "108": "#ECEBE6"
+     }
+    },
+    {
+     "name": "Worn, rusty",
+     "hex": "#D9D2C0",
+     "swap": {
+      "77": "#D9D2C0",
+      "89": "#5F8480",
+      "19": "#77706A",
+      "141": "#77706A",
+      "88": "#8A8478",
+      "42": "#B8953E",
+      "108": "#8A4B2A",
+      "55": "#5F574E",
+      "38": "#5F574E"
+     }
+    }
    ]
   },
   {
@@ -175706,9 +177023,9 @@
    "interactive": true,
    "triangles": 4172,
    "size": [
-    1.998,
+    2.009,
     2.0,
-    1.982
+    1.993
    ],
    "glb": "models/SP_Earth_Day_01.glb",
    "thumb": "thumbs/SP_Earth_Day_01.png",
@@ -175932,9 +177249,9 @@
    "interactive": true,
    "triangles": 4888,
    "size": [
-    1.998,
+    2.009,
     2.0,
-    1.989
+    1.999
    ],
    "glb": "models/SP_Earth_Night_01.glb",
    "thumb": "thumbs/SP_Earth_Night_01.png",
