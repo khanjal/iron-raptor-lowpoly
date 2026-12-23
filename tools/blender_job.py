@@ -3,7 +3,7 @@
     python tools/blender_job.py plan     read JOB_SCRIPT, JOB_ARGS, JOB_OUTPUTS, JOB_PARTS and JOB_ID, refuse a bad one, write parts=[1, ..] to GITHUB_OUTPUT
     python tools/blender_job.py run      run the script with PART=i/N (from JOB_PART and JOB_PARTS) and copy the files it wrote into JOB_STAGE
 
-Everything comes in through the environment, never through a shell line. The script is a tracked .py under art/scripts, tools or tests (a tests/test_*.py runs
+Everything comes in through the environment, never through a shell line. The script is a tracked .py under art/scripts, tools, tests or out (a tests/test_*.py runs
 with unittest, so that a module without a __main__ does not pass by doing nothing); JOB_ARGS is split as a shell would split it, without one. JOB_OUTPUTS are
 folders inside the repository: the files under them that the run made or wrote again are copied to JOB_STAGE with their paths, with the log. Standard library only.
 """
@@ -19,7 +19,7 @@ import time
 from pathlib import Path, PurePosixPath
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPT_FOLDERS = ("art/scripts", "tools", "tests")
+SCRIPT_FOLDERS = ("art/scripts", "tools", "tests", "out")        # out/ is ignored: only a jobs/ branch (gh_blender.py --with) has a tracked file there
 MAX_PARTS = 8
 LOG = "blender-job.log"
 

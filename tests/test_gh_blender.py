@@ -23,7 +23,7 @@ class Fake:
         self.lines, self.inputs = [], None
         self.flaky, self.running = dict(flaky or {}), running          # {"view": 2}: that gh call fails twice first
 
-    def __call__(self, args, check=True, stdin=None):
+    def __call__(self, args, check=True, stdin=None, env=None):
         self.inputs = json.loads(stdin) if stdin else self.inputs
         self.lines.append(args)
         out, code = "", 0
@@ -34,7 +34,7 @@ class Fake:
             out = "my/branch\n" if "--abbrev-ref" in args else self.head + "\n"
         elif args[:2] == ["git", "ls-files"]:
             out = "tools/clip_check.py\0tools/thumbs.js\0"
-        elif args[:2] == ["git", "status"]:
+        elif "status" in args[:3]:
             out = self.dirty
         elif args[:2] == ["git", "ls-remote"]:
             out = f"{self.remote}\trefs/heads/my/branch\n" if self.remote else ""
@@ -79,7 +79,7 @@ class Tool(unittest.TestCase):
             self.assertEqual(fake.gh("workflow", "run"), [])
 
     def test_refuses_what_the_runner_would_not_see(self):
-        for fake in (Fake(remote=""), Fake(remote="b" * 40), Fake(dirty=" M tools/clip_check.py\n")):
+        for fake in (Fake(remote=""), Fake(remote="b" * 40), Fake(dirty=" M tools/clip_check.py\0")):
             code, _, err = self.go(fake)
             self.assertEqual(code, 2, err)
             self.assertEqual(fake.gh("workflow", "run"), [])

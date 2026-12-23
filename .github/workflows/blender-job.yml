@@ -1,7 +1,7 @@
 # Runs one committed Python script with Blender's Python (bpy, from PyPI, hash-pinned) on a GitHub runner and hands back the files it wrote, so that a long
 # build, measurement or picture need not wait for someone's computer. Started by hand only: python tools/gh_blender.py <script> (or Actions > Blender job).
 # Every input reaches tools/blender_job.py through the environment, never through a shell line; that file refuses anything but a tracked .py under
-# art/scripts, tools or tests, and output folders inside the repository. The token can only read and there are no secrets.
+# art/scripts, tools, tests or out (tracked only on a jobs/ branch of gh_blender.py --with), and output folders inside the repository. The token can only read and there are no secrets.
 name: Blender job
 run-name: Blender job ${{ inputs.id || github.run_id }}
 
@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       script:
-        description: A committed .py under art/scripts, tools or tests
+        description: A committed .py under art/scripts, tools, tests or out
         required: true
         type: string
       args:
