@@ -247,7 +247,7 @@ HEAVY = rb.Look(
     skull=rb.shaped(length=.72, width=1.16, muzzle=1.36, depth=1.12, jaw=.012),
     horns=((((.074, .030, 1.820), (.094, .112, 1.868)), ((.046, .024), (.030, .012))),
            (((.110, .046, 1.770), (.158, .138, 1.768)), ((.022, .040), (.010, .024))),
-           rb.straight((.108, .040, 1.700), (.166, .134, 1.682), .030)),
+           rb.straight((.108, .040, 1.700), (.150, .108, 1.694), .030)),
     teeth=((.14, .024, False), (.36, .016, True), (.58, .022, False)),
     neck=(1.42, 1.26), torso=rb.girth(hips=1.10, waist=1.14, chest=1.16, depth=1.20, hump=.030), arms=1.28, legs=1.22,
     saddles=(), ridge=(), tail=rb.tail_shape(length=.84, thick=1.14), tail_blades=0,
