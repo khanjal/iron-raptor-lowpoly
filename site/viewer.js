@@ -657,9 +657,17 @@ export class Viewer {
     if (!gltf.animations.length) return;
     this.mixer = new THREE.AnimationMixer(this.root);
     for (const clip of gltf.animations) this.actions[clip.name] = this.mixer.clipAction(clip);
+    for (const name of asset.once || []) this._once(this.actions[name]);
     const first = this.actions.Idle ? 'Idle' : gltf.animations[0].name;
     this.setClip(first, 0);
     this.mixer.timeScale = this.playing ? this.speed : 0; // still paused after another model
+  }
+
+  // a clip that goes from one pose to another: played once, its last pose held
+  _once(action) {
+    if (!action) return;
+    action.setLoop(THREE.LoopOnce, 1);
+    action.clampWhenFinished = true;
   }
 
   setClip(name, fade = 0.25) {

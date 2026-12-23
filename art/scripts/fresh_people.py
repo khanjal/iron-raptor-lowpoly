@@ -16,6 +16,8 @@ import common
 import gp_clips
 import cage_hands
 import fp_hands_looks
+import gp_seat
+import gp_transitions
 import kit_hands
 import humanoid_rig
 import quadruped_rig
@@ -448,7 +450,7 @@ def key_clip(rig, name, pose, frames):
     for frame in range(1, frames + 2):
         gp_clips.reset(rig)
         gp_clips.stooped(rig)
-        pose(rig, ((frame - 1) % frames) / frames)
+        pose(rig, gp_clips.clip_time(name, frame, frames))
         for pb in rig.pose.bones:
             pb.keyframe_insert("rotation_quaternion", frame=frame)
             if pb.name in gp_clips.SLIDES:
@@ -457,6 +459,33 @@ def key_clip(rig, name, pose, frames):
     gp_clips.reset(rig)
     bpy.ops.object.mode_set(mode="OBJECT")
     common.stash_clip(rig, action, name, fps=gp_clips.FPS)
+    key_pressed(rig, name, frames)
+    if name == "SitDown":                                  # what a game needs of this person's sitting
+        gp_transitions.record(rig, rig.name.split("_Rig")[0])
+
+
+def key_pressed(rig, name, frames):
+    """Key the shape of pressed skirts and coats on a track of each clip's own name (the export puts them together): in every clip, 0 where it is not
+    pressed, so that an engine going from one clip to another cannot leave it on."""
+    values = [gp_transitions.pressed(name, gp_clips.clip_time(name, frame, frames)) for frame in range(1, frames + 2)]
+    for obj in rig.children:
+        keys = obj.type == "MESH" and obj.data.shape_keys
+        if not keys:
+            continue
+        key = keys.key_blocks[gp_seat.SHAPE]
+        keys.animation_data_create()
+        action = bpy.data.actions.new(f"{obj.name}:{name}")
+        keys.animation_data.action = action
+        for frame, value in enumerate(values, 1):
+            key.value = value
+            key.keyframe_insert("value", frame=frame)
+        keys.animation_data.action = None
+        key.value = 0.0
+        track = keys.animation_data.nla_tracks.new()
+        track.name = name
+        track.mute = False                                 # (the exporter samples a muted shape track as one value)
+        strip = track.strips.new(name, 1, action)
+        strip.scale = common.GLB_FPS / float(gp_clips.FPS)
 
 
 def assemble(key, coll):

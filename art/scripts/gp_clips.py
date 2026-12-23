@@ -1,4 +1,4 @@
-"""Idle, sit, walk, run and carry clips for the people, on the shared humanoid rig (humanoid_rig.py, the Universal Animation Library skeleton).
+"""Idle, sit, walk, run and carry clips (and, from gp_transitions.py, sitting down and standing up, played once) for the people, on the shared humanoid rig (humanoid_rig.py, the Universal Animation Library skeleton).
 
 Run in Blender:  import runpy; runpy.run_path(r"<repo>/art/scripts/gp_clips.py", run_name="__main__")
 Writes Assets/Art/Global/People/Anims/GP_Humanoid@Idle.fbx, @Sit.fbx, @Walk.fbx, @Run.fbx, @Carry.fbx and @CarryOne.fbx (Unity names the clips Idle, Sit, Walk, Run, Carry and
@@ -22,6 +22,7 @@ import json
 import math
 import sys
 from pathlib import Path
+from types import SimpleNamespace
 
 import bpy
 from mathutils import Euler, Matrix, Vector
@@ -33,7 +34,9 @@ import common
 import kit_hands
 import humanoid_rig
 import quadruped_rig
-for _m in (common, clip_kit, humanoid_rig, quadruped_rig):
+import gp_seat
+import gp_transitions
+for _m in (common, clip_kit, humanoid_rig, quadruped_rig, gp_seat, gp_transitions):
     importlib.reload(_m)
 
 FPS = 60                                           # every clip is keyed at the rate the GLBs are sampled at
@@ -126,27 +129,42 @@ def standing(rig, t):
         plant_foot(rig, side, rest_ankle(rig, side))
 
 
+def seat_hip(rig):
+    """Where the hip joint of a free Sit is (armature space): the hips as low as lets the shins hang straight to the floor, a little back."""
+    thigh, shin = leg_parts(rig)
+    hip = rig.data.bones["thigh_l"].head_local
+    low = rest_ankle(rig, "l").z + shin + thigh * math.cos(math.radians(SEAT_THIGH)) - hip.z
+    return Vector((0.0, hip.y + 0.04, hip.z + low))
+
+
 def seated(rig, t):
-    """Sitting upright: thighs forward, shins down, hands in the lap, a breath; the hips are lowered until the feet are on the floor."""
+    """Sitting upright on a chair SEAT_TOP high (gp_seat.fit measures how for each body): thighs forward, feet on the floor or hanging, the palms on
+    the thighs, a breath."""
     w = 2 * math.pi * t
     breath = math.sin(2 * w)
     sway = math.sin(w)
-    thigh, shin = leg_parts(rig)
-    hip = rig.data.bones["thigh_l"].head_local
-    knee_out = math.radians(SEAT_THIGH)
-    low = rest_ankle(rig, "l").z + shin + thigh * math.cos(knee_out) - hip.z    # as low as lets the shins hang straight to the floor
+    fit = gp_seat.fit(rig, SEATING)
+    scale = rig.scale.x
+    low = seat_hip(rig).z - rig.data.bones["thigh_l"].head_local.z + (fit["lift"] / scale if fit else 0.0)
     turn(rig, "pelvis", z=0.8 * sway, shift=(0, 0.04, low))
+    thigh, _shin = leg_parts(rig)
     for side in ("l", "r"):
         ankle = rest_ankle(rig, side)
-        ankle.y += 0.04 - thigh * math.sin(knee_out)
-        plant_foot(rig, side, ankle)
-    turn(rig, "spine_01", x=0.5 * breath)
-    turn(rig, "spine_02", x=1.0 * breath)
-    turn(rig, "spine_03", x=1.4 * breath, z=-0.6 * sway)
-    turn(rig, "Head", x=2.0 * math.sin(w - 0.8), z=4.0 * math.sin(w - 0.4))
+        if fit:
+            ankle.y, ankle.z = -fit["ankle"][0] / scale, fit["ankle"][1] / scale
+        else:
+            ankle.y += 0.04 - thigh * math.sin(math.radians(SEAT_THIGH))
+        plant_foot(rig, side, ankle, fit["toe"] if fit else 0.0)
+    lean = fit["lean"] if fit else 0                          # forward, for the forearms to get past a belly
+    turn(rig, "spine_01", x=0.5 * breath)                    # the lean is above the waist: the hem of a vest stays over the thighs
+    turn(rig, "spine_02", x=0.6 * lean + 1.0 * breath)
+    turn(rig, "spine_03", x=0.4 * lean + 1.4 * breath, z=-0.6 * sway)
+    turn(rig, "Head", x=-0.8 * lean + 2.0 * math.sin(w - 0.8), z=4.0 * math.sin(w - 0.4))
     for side, sgn in (("l", 1), ("r", -1)):
         turn(rig, f"clavicle_{side}", y=sgn * 2.0 * breath)
-        arm(rig, side, sgn, 66, swing=-10, bend=-72 + 2 * breath, twist=-sgn * 14)   # the forearms turn in towards the lap
+        kit_hands.close(rig, sgn, "relaxed")
+    for n, side in enumerate("lr"):
+        gp_seat.lay_hand(rig, side, gp_seat.depths(rig)[n], breath=0.003 * breath, place=fit["arm"][n] if fit else gp_seat.REST)
 
 
 # where the wrists are with a crate held at the belly: out from the middle, ahead of the hip, over the hip joint
@@ -181,6 +199,16 @@ def carrying(rig, t):
 
 def carrying_one(rig, t):
     """Standing with something held by its handle in the right hand, at the side; the left arm free."""
+    if "carry" not in rig:                                    # found where the sway brings the belly furthest over the carrying arm
+        _one_arm_body(rig, 0.75)
+        carry_ahead(rig)
+        settled(rig)
+    _one_arm_body(rig, t)
+    carry_ahead(rig)
+
+
+def _one_arm_body(rig, t):
+    """carrying_one but for bringing the hand ahead."""
     w = 2 * math.pi * t
     breath = math.sin(2 * w)
     sway = math.sin(w)
@@ -196,6 +224,60 @@ def carrying_one(rig, t):
     turn(rig, "clavicle_r", y=-2.5 * breath)
     kit_hands.close(rig, -1, "grip")
     arm(rig, "r", -1, 74, swing=-3, bend=-8)
+
+
+ONE_AHEAD = 0.27                                   # the carrying hand in front of the free one, metres at any size
+
+
+SHORT = 0.004                                      # metres the carrying wrist may miss its place by
+# The ways a carrying arm is tried, the plainest first: (the wrist out from under its shoulder, armature units; the part of the reach it hangs below the
+# shoulder; which way the elbow turns, 0 straight out)
+CARRY = tuple((out, low, elbow) for low in (0.8, 0.65, 0.5) for out in (0.04, 0.09, 0.14, 0.2, 0.26) for elbow in (0.25, -0.5, 1.0))
+
+
+def carry_ahead(rig):
+    """Bring the right hand (as posed, hanging) ONE_AHEAD in front of the left one, its grip turned as it was, in the plainest way that keeps the
+    forearm out of the body (found once a rig). The height comes from the arm's own rest lengths, not from the pose, so a held thing stays calm."""
+    hand, free = rig.pose.bones["hand_r"], rig.pose.bones["hand_l"].head.copy()
+    turned = hand.matrix.to_3x3()
+    bones = rig.data.bones
+    rest = bones["upperarm_r"].head_local
+    reach = 0.95 * (bones["upperarm_r"].length + bones["lowerarm_r"].length)
+    ahead = ONE_AHEAD / rig.scale.x
+    drop = math.sqrt(max(0.04, reach ** 2 - ahead ** 2))
+    posed = {name: rig.pose.bones[name].rotation_quaternion.copy() for name in ("upperarm_r", "lowerarm_r", "hand_r")}
+
+    def lay(way):
+        out, low, elbow = way
+        for name, turn in posed.items():
+            rig.pose.bones[name].rotation_quaternion = turn
+        bpy.context.view_layer.update()
+        shoulder = rig.pose.bones["upperarm_r"].head
+        wrist = Vector((rest.x - out, free.y - ahead, shoulder.z - min(drop, low * reach)))
+        missed = clip_kit.plant(rig, "upperarm_r", "lowerarm_r", "hand_r", wrist, turned, (-1.0, elbow, 0.0))
+        for name in posed:
+            rig.pose.bones[name].location = (0, 0, 0)
+            rig.pose.bones[name].scale = (1, 1, 1)
+        bpy.context.view_layer.update()
+        return missed
+
+    if "carry" not in rig:
+        rig["carry"] = _clearest_carry(rig, lay)
+    lay(CARRY[rig["carry"]])
+
+
+def _clearest_carry(rig, lay):
+    """Which of CARRY the arm can reach and keeps the forearm out of the belly: the first that does, else the one that goes in least."""
+    arms = gp_seat.Arms(rig, 0.0) if clip_kit._meshes(rig) else None
+    best = None
+    for number, way in enumerate(CARRY):
+        short = lay(way) > SHORT                            # an arm at full stretch falls short in front, and bobs
+        depth = (arms.depth("r")[0] if arms else 0.0) + short
+        if best is None or depth < best[0]:
+            best = depth, number
+        if depth <= gp_seat.BELLY:
+            break
+    return best[1]
 
 
 # Every clip is one and the same for every person: they share the skeleton and differ only in uniform size. A gait's speed is for one at scale 1
@@ -622,6 +704,23 @@ CLIPS = {"Look": (looking, 360), "Idle": (standing, 240), "Sit": (seated, 240),
          "Carry": (carrying, 240), "CarryWalk": (carry_walking, WALKS["Walk"]["frames"]), "CarryOne": (carrying_one, 240)}   # the pose, and the frames
 
 
+def settled(rig):
+    """The pose a sitting or a move is built on: the rest pose with this person's stoop in it."""
+    reset(rig)
+    stooped(rig)
+
+
+SEATING = SimpleNamespace(CLIPS=CLIPS, reset=settled, turn=turn, leg_parts=leg_parts, plant_foot=plant_foot, look_to=look_to,
+                          standing=standing, seated=seated, seat_hip=seat_hip)
+CLIPS.update(gp_transitions.clips(SEATING))
+ONCE = tuple(gp_transitions.MOVES)                  # played once: keyed to t = 1, never looped
+
+
+def clip_time(name, frame, frames):
+    """t of a key: a loop's last key is its first, a one-shot's is its end."""
+    return (frame - 1) / frames if name in ONCE else ((frame - 1) % frames) / frames
+
+
 def straighten(action):
     """Run straight from key to key: eased curves would let a planted foot swim where its path turns."""
     for _curves, curve in clip_kit.fcurves(action):
@@ -660,7 +759,7 @@ def make_clip(name, pose, loop_frames=LOOP_FRAMES, keep=False):
     sc.frame_start, sc.frame_end = 1, loop_frames + 1
     for frame in range(1, loop_frames + 2):
         reset(rig)
-        pose(rig, ((frame - 1) % loop_frames) / loop_frames)
+        pose(rig, clip_time(name, frame, loop_frames))
         for pb in rig.pose.bones:
             pb.keyframe_insert("rotation_quaternion", frame=frame)
             if pb.name in SLIDES:

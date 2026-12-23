@@ -104284,7 +104284,13 @@
     "CrouchCarry",
     "Carry",
     "CarryWalk",
-    "CarryOne"
+    "CarryOne",
+    "SitDown",
+    "StandUp"
+   ],
+   "once": [
+    "SitDown",
+    "StandUp"
    ],
    "gaits": {
     "Walk": {
@@ -108437,7 +108443,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 3005,
+   "triangles": 3016,
    "size": [
     0.785,
     1.931,
@@ -108461,7 +108467,13 @@
     "CrouchCarry",
     "Carry",
     "CarryWalk",
-    "CarryOne"
+    "CarryOne",
+    "SitDown",
+    "StandUp"
+   ],
+   "once": [
+    "SitDown",
+    "StandUp"
    ],
    "gaits": {
     "Walk": {
@@ -108679,7 +108691,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 3038,
+   "triangles": 3068,
    "size": [
     0.746,
     1.8,
@@ -108703,7 +108715,13 @@
     "CrouchCarry",
     "Carry",
     "CarryWalk",
-    "CarryOne"
+    "CarryOne",
+    "SitDown",
+    "StandUp"
+   ],
+   "once": [
+    "SitDown",
+    "StandUp"
    ],
    "gaits": {
     "Walk": {
@@ -108927,7 +108945,13 @@
     "CrouchCarry",
     "Carry",
     "CarryWalk",
-    "CarryOne"
+    "CarryOne",
+    "SitDown",
+    "StandUp"
+   ],
+   "once": [
+    "SitDown",
+    "StandUp"
    ],
    "gaits": {
     "Walk": {
@@ -109137,7 +109161,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 3176,
+   "triangles": 3192,
    "size": [
     0.7,
     1.69,
@@ -109161,7 +109185,13 @@
     "CrouchCarry",
     "Carry",
     "CarryWalk",
-    "CarryOne"
+    "CarryOne",
+    "SitDown",
+    "StandUp"
+   ],
+   "once": [
+    "SitDown",
+    "StandUp"
    ],
    "gaits": {
     "Walk": {
@@ -109353,7 +109383,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 3362,
+   "triangles": 3378,
    "size": [
     0.719,
     1.728,
@@ -109377,7 +109407,13 @@
     "CrouchCarry",
     "Carry",
     "CarryWalk",
-    "CarryOne"
+    "CarryOne",
+    "SitDown",
+    "StandUp"
+   ],
+   "once": [
+    "SitDown",
+    "StandUp"
    ],
    "gaits": {
     "Walk": {
@@ -109571,7 +109607,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2768,
+   "triangles": 2798,
    "size": [
     0.774,
     1.917,
@@ -109595,7 +109631,13 @@
     "CrouchCarry",
     "Carry",
     "CarryWalk",
-    "CarryOne"
+    "CarryOne",
+    "SitDown",
+    "StandUp"
+   ],
+   "once": [
+    "SitDown",
+    "StandUp"
    ],
    "gaits": {
     "Walk": {
@@ -109799,7 +109841,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2763,
+   "triangles": 2845,
    "size": [
     0.756,
     1.841,
@@ -109823,7 +109865,13 @@
     "CrouchCarry",
     "Carry",
     "CarryWalk",
-    "CarryOne"
+    "CarryOne",
+    "SitDown",
+    "StandUp"
+   ],
+   "once": [
+    "SitDown",
+    "StandUp"
    ],
    "gaits": {
     "Walk": {
@@ -110017,7 +110065,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2881,
+   "triangles": 2918,
    "size": [
     0.72,
     1.747,
@@ -110041,7 +110089,13 @@
     "CrouchCarry",
     "Carry",
     "CarryWalk",
-    "CarryOne"
+    "CarryOne",
+    "SitDown",
+    "StandUp"
+   ],
+   "once": [
+    "SitDown",
+    "StandUp"
    ],
    "gaits": {
     "Walk": {
@@ -110237,7 +110291,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2787,
+   "triangles": 2794,
    "size": [
     0.774,
     1.878,
@@ -110261,7 +110315,13 @@
     "CrouchCarry",
     "Carry",
     "CarryWalk",
-    "CarryOne"
+    "CarryOne",
+    "SitDown",
+    "StandUp"
+   ],
+   "once": [
+    "SitDown",
+    "StandUp"
    ],
    "gaits": {
     "Walk": {
@@ -110468,7 +110528,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2953,
+   "triangles": 2960,
    "size": [
     0.779,
     1.878,
@@ -110492,7 +110552,13 @@
     "CrouchCarry",
     "Carry",
     "CarryWalk",
-    "CarryOne"
+    "CarryOne",
+    "SitDown",
+    "StandUp"
+   ],
+   "once": [
+    "SitDown",
+    "StandUp"
    ],
    "gaits": {
     "Walk": {
@@ -110695,7 +110761,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2849,
+   "triangles": 2935,
    "size": [
     0.83,
     2.064,
@@ -110719,7 +110785,13 @@
     "CrouchCarry",
     "Carry",
     "CarryWalk",
-    "CarryOne"
+    "CarryOne",
+    "SitDown",
+    "StandUp"
+   ],
+   "once": [
+    "SitDown",
+    "StandUp"
    ],
    "gaits": {
     "Walk": {

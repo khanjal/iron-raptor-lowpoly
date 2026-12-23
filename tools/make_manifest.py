@@ -133,6 +133,9 @@ def build_entry(aid, a, meta, inter, groups):
         "parts": parts, "clips": list(meta["clips"]),
         "variants": [v for v in groups.get(a["group"], []) if v != aid] if a["group"] else [],
     }
+    once = [c for c in entry["clips"] if c in catalog.HELD_CLIPS]
+    if once:
+        entry["once"] = once                                        # played once and held, not looped
     if aid in GAITS:
         entry["gaits"] = GAITS[aid]                                  # the ground speed each moving clip is made for
     if aid.startswith("GP_"):
@@ -302,7 +305,7 @@ def refreshed_from_catalog(doc):
     return doc
 
 
-BUILD_ORDER = ("id", "name", "type", "tags", "rigged", "interactive", "triangles", "size", "glb", "thumb", "parts", "clips", "gaits", "variants", "options", "storeys", "interactions",
+BUILD_ORDER = ("id", "name", "type", "tags", "rigged", "interactive", "triangles", "size", "glb", "thumb", "parts", "clips", "once", "gaits", "variants", "options", "storeys", "interactions",
                "lights", "paintable", "paints", "themes", "aliases", "origin")
 
 

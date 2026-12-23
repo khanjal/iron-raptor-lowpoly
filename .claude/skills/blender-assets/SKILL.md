@@ -200,6 +200,7 @@ Loops, reset, extremes, joints and size of motion: "Animation".
 - **No limb passes through another**, at any key or half way to the next, for every pair (`tests/alienlimbs.py`). Key a fast clip at the file's own rate, or the guessed keys between dip the feet.
 - **A clip that barely moves is a fault.** Look at eight frames of each from side and front (three are enough only for clipping, see "Animation"): a walk strides; a run is faster, strides further and carries the body differently; a hover's parts stir against each other (`tests/aliencheck.py` holds the alien ones to a share of body size). A limb bending fore and aft swings like a hinge (`Pose.reach`), or a long stride flings the knee sideways.
 - **A walk lands on a straight leg** (flat soles and low hips read as creeping): heel strike, roll to the toes (the contact goes back with the floor, not the ankle), knees under 20 degrees at strike and mid-stance, hips rising over each foot (`gp_clips.walking`, `GAITS`).
+- **Sitting is on a real chair** (seat 0.45 m): nobody stands inside it, nothing from waist to knee or behind passes through seat or backrest at any key, hands rest on the thighs, skirts and coats are pressed flat (shape key `Seated`, `gp_seat.py`), short legs hang (`tests/test_people_transitions.py`).
 - **A run is a run**: land under the hips on a bent knee, sink, push off and fly; never a split or a foot under the floor between keys, elbows bent, a shorter swing in a long skirt (`tests/test_people_run.py`).
 
 ### What holds it up

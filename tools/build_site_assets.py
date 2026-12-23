@@ -102,6 +102,13 @@ def build_static(g):
     return ids
 
 
+def stand(rig):
+    """Leave a keyed person standing, as Idle begins: the manifest's size is measured from the pose the rig is left in."""
+    import gp_clips
+    gp_clips.reset(rig)
+    gp_clips.CLIPS["Idle"][0](rig, 0.0)
+
+
 def build_people(g):
     import fresh_people
     import gp_clips
@@ -139,6 +146,7 @@ def build_people(g):
             for clip in g["clips"]:
                 pose, frames = gp_clips.CLIPS[clip]
                 fresh_people.key_clip(rig, clip, pose, frames)
+            stand(rig)
             common.export_glb(coll, pid)
             purge_collection(coll)
         common.configure(reset=True)
