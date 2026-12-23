@@ -104,17 +104,54 @@ def boots(piece, form, colour, sole, top=.385):
         s.loft(rings, lambda _b, k: sole if k in (0, 6, 7) else colour, grey_forms.foot_bones(side))
 
 
-def ring_cape(piece, tables, colour, lining, weights):
-    """A cape over the shoulders from half rings, each nine points from the front middle to the back middle, closed underneath by its lining."""
+LAID = {0: 0.0, 1: .277, 2: .555, 6: .555, 7: .277, 8: 0.0}      # the columns of a cape that lie on the chest and back, and how far out: on the corners of a torso ring
+LIE = .008                                                 # how far off the cloth under it
+
+
+def laid(tree, rows, k, z, off):
+    """The place of a cape's column k at height z: on the garment under it (tree; its torso rows) and `off` out of it."""
+    z = min(z, max(row[0] for row in rows) - .006)
+    x = LAID[k] * grey_forms.table_at(rows, z)[0]
+    way = Vector((0, 1 if k < 4 else -1, 0))
+    at, normal, _i, _d = tree.ray_cast(Vector((x + .0005, 0, z + .0003)) - way, way)      # (beside the seam: a ray along an edge can slip through)
+    out = normal if normal.dot(way) < 0 else -normal
+    return Vector((x + out.x * off if k % 8 else 0.0, at.y + out.y * off, z + out.z * off))
+
+
+def ring_cape(piece, tables, colour, lining, under):
+    """A cape over the shoulders from three half rings, each nine points from the front middle to the back middle: neck, slope and hem. Over the arms it
+    hangs free; before and behind it lies on the garment under it (under: its surface, its torso rows, how much the cape follows the arms) and bends with
+    it, and its hem is turned in to that garment."""
     s = piece.skin
-    rings = [grey_forms.both([Vector(p) for p in half]) for half in tables]
-    middle = rings[-1][4].y                                # (of the shoulder's tip) the lining lies inside the cloth all round, before and behind as well as below
-    under, inner = ([p - Vector((p.x * .07, grey_forms.zone(p.y - middle, (.03, .022), (-.03, 0.0), -.014), drop)) for p in ring] for ring, drop in ((rings[-1], .022), (rings[-2], .040)))
-    held = {tuple(p): weights(q) for ring, over in ((under, rings[-1]), (inner, rings[-2])) for p, q in zip(ring, over)}       # each point of the lining moves as the cloth over it
-    n = len(rings)
+    tree, rows, follow = under
+    free = shoulder_weights(follow)
+    neck, slope, hem = ([Vector(p) for p in half] for half in tables)
+    middle = [a.lerp(b, .54) for a, b in zip(slope, hem)]
+    tuck = [p - Vector((p.x * .07, grey_forms.zone(p.y - hem[4].y, (.03, .022), (-.03, 0.0), -.014), .040)) for p in slope]
+    for k in LAID:
+        slope[k], middle[k], hem[k], tuck[k] = (laid(tree, rows, k, ring[k].z, off) for ring, off in ((slope, .010), (middle, LIE), (hem, LIE), (hem, -.004)))
+    rings = [grey_forms.both(half) for half in (neck, slope, middle, hem, tuck)]
+
+    def weigh(ring, k):
+        if ring and min(k, 16 - k) in LAID:
+            return blend(rings[ring][k].z, TORSO_STOPS)
+        return free(rings[1 if ring == 4 else ring][k])                                 # (the lining over the arm moves as the cloth over it)
     first = len(s.faces)
-    s.loft([*rings, under, inner], lambda band, _k: lining if band >= n - 1 else colour, lambda p, _i: held.get(tuple(p)) or weights(p), caps=(True, False))
+    s.part()
+    ids = [[s.vert(p, weigh(n, k)) for k, p in enumerate(ring)] for n, ring in enumerate(rings)]
+    for band, (a, b) in enumerate(zip(ids, ids[1:])):
+        for k in range(16):
+            t = (k + 1) % 16
+            s.face((a[k], a[t], b[t], b[k]), lining if band == 3 else colour)
+    s.face(ids[0], colour)
     s.split_mirrored(first)
+
+
+def suited(form):
+    """What a cape over a suit lies on: the suit's trunk, up to the neck, and its rows."""
+    shape = Piece("Trunk")
+    trunk(shape, form, "black", high=1.52)
+    return BVHTree.FromPolygons(shape.skin.verts, shape.skin.faces), [(z, w + EASE, front, back) for z, w, front, back in form["torso"]]
 
 
 # ------------------------------------------------------------------------------------------------ the worker
@@ -131,8 +168,6 @@ def snapped(tree, point, off):
 def webbing(s, tree, path, half, colour, weights, closed=False):
     """A strap laid on a surface: its two edges sunk into it, its face just clear of it."""
     path = [Vector(p) for p in path]
-    if not closed:                                         # as many points as follow the body's bends
-        path = [a.lerp(b, t) for a, b in zip(path, path[1:]) for t in (0, .5)] + [path[-1]]
     points = [snapped(tree, p, 0.0) for p in path]
     rows = []
     n = len(points)
@@ -141,7 +176,7 @@ def webbing(s, tree, path, half, colour, weights, closed=False):
         after = points[(k + 1) % n if closed else min(k + 1, n - 1)][0]
         across = (after - before).normalized().cross(normal).normalized()
         row = []
-        for u, off in ((-1.0, -.006), (-.9, .011), (.9, .011), (1.0, -.006)):
+        for u, off in ((-1.0, -.006), (-.9, .008), (.9, .008), (1.0, -.006)):
             at, _n = snapped(tree, p + across * half * u, 0.0)
             row.append(at + normal * off)
         rows.append(row)
@@ -182,8 +217,11 @@ def worker_harness(form, body, c):
         a = 2 * math.pi * (k + .5) / 16
         belt.append(((w * 1.05) * math.sin(a), (front + back) / 2 - (back - front) / 2 * 1.05 * math.cos(a), .985))
     webbing(s, tree, belt, .022, c["strap"], lambda _p: "pelvis", closed=True)
+    # over the belly, the shoulder and down the back, with a point at each row of the torso, where the body bends
+    over = [(.060, -.120, 1.000), (.060, -.126, 1.030), (.062, -.150, 1.100), (.066, -.126, 1.190), (.074, -.090, 1.300), (.082, -.066, 1.412), (.086, -.044, 1.466), (.088, -.010, 1.490), (.088, .050, 1.490),
+            (.084, .084, 1.466), (.080, .098, 1.412), (.072, .090, 1.300), (.062, .070, 1.190), (.056, .070, 1.100), (.050, .082, 1.000)]
     for sgn in (1, -1):
-        webbing(s, tree, [(sgn * x, y, z) for x, y, z in ((.060, -.14, 1.000), (.066, -.14, 1.17), (.082, -.09, 1.35), (.090, -.02, 1.475), (.088, .055, 1.480), (.070, .11, 1.32), (.050, .09, 1.000))], .015, c["strap"], spine)
+        webbing(s, tree, [(sgn * x, y, z) for x, y, z in over], .015, c["strap"], spine)
         pouch(s, (sgn * w * .97, .036, .974), (.108, .066, .096), (sgn, .30, 0), c["pouch"], c["strap"])
     # the sample tank: a drum lying across the small of the back, short enough for the arms to swing past, with a lit window near each end
     centre = Vector((0, .125, 1.190))
@@ -236,9 +274,9 @@ def leader_mantle(form, _body, c):
         [(0, -.046, 1.492), (.022, -.044, 1.492), (.044, -.030, 1.493), (.058, -.004, 1.495), (.060, .020, 1.496), (.056, .044, 1.495), (.042, .066, 1.493), (.022, .080, 1.492), (0, .082, 1.492)],
         [(0, -.080, 1.455), (.046, -.080, 1.458), (.092, -.064, 1.474), (.135, -.014, 1.500), (.150, .058, 1.512), (.135, .112, 1.500), (.092, .124, 1.474), (.046, .122, 1.458), (0, .120, 1.455)],
         [(0, -.118, 1.350), (.060, -.112, 1.385), (.132, -.098, 1.428), (.222, -.018, 1.492), (.318, .070, 1.560), (.222, .146, 1.492), (.132, .148, 1.428), (.060, .142, 1.385), (0, .140, 1.330)]],
-        c["panel"], c["trim"], shoulder_weights(.45))
+        c["panel"], c["trim"], (*suited(form), .45))
     low = [(.030, -.056, 1.478), (.058, -.034, 1.482), (.076, .006, 1.486), (.074, .050, 1.486), (.044, .088, 1.484), (0, .098, 1.482)]
-    top = [(.048, -.086, 1.516), (.100, -.066, 1.580), (.168, .000, 1.690), (.206, .074, 1.835), (.142, .138, 1.690), (0, .170, 1.600)]
+    top = [(.046, -.074, 1.514), (.100, -.066, 1.580), (.168, .000, 1.690), (.206, .074, 1.835), (.142, .138, 1.690), (0, .170, 1.600)]
     columns = [(Vector(a), Vector(b)) for a, b in zip(low, top)]
     columns = [(Vector((-a.x, a.y, a.z)), Vector((-b.x, b.y, b.z))) for a, b in columns[:-1]] + columns[::-1]
     s.part()
@@ -263,6 +301,7 @@ def elder_robe(form, _body, c):
     s = piece.skin
     top = [(1.475, .092, -.066, .148), (1.42, .142, -.078, .176), (1.34, .136, -.100, .172), (1.22, .124, -.106, .126), (1.06, .118, -.094, .090)]
     s.loft([pleated(*r, n=12) for r in top], c["robe"], lambda p, _i: blend(p.z, TORSO_STOPS), caps=(False, False))
+    robe = len(s.faces)
     rows = [(1.085, .126, -.104, .098), (.93, .164, -.116, .128), (.76, .205, -.148, .165), (.66, .225, -.156, .178), (.58, .244, -.162, .190), (.53, .254, -.166, .195), (.485, .262, -.170, .199), (.33, .284, -.179, .206),
             (.265, .290, -.182, .207)]
     hung(piece, rows, [c["robe"]] * 7 + [c["trim"]], .15, dict.fromkeys((FRONT_STRIP, BACK_STRIP, 2, 10, 4, 8), c["fold"]))
@@ -283,7 +322,7 @@ def elder_robe(form, _body, c):
         [(0, -.070, 1.470), (.030, -.066, 1.474), (.060, -.046, 1.482), (.078, -.010, 1.492), (.082, .034, 1.498), (.076, .076, 1.502), (.056, .114, 1.504), (.030, .136, 1.504), (0, .142, 1.504)],
         [(0, -.104, 1.410), (.058, -.098, 1.420), (.110, -.076, 1.450), (.160, -.042, 1.508), (.184, .064, 1.526), (.162, .148, 1.516), (.112, .182, 1.484), (.058, .196, 1.470), (0, .200, 1.464)],
         [(0, -.138, 1.270), (.070, -.124, 1.320), (.142, -.104, 1.385), (.244, -.072, 1.486), (.304, .066, 1.538), (.246, .184, 1.496), (.144, .206, 1.385), (.072, .208, 1.310), (0, .200, 1.240)]],
-        c["shawl"], c["fold"], shoulder_weights())
+        c["shawl"], c["fold"], (BVHTree.FromPolygons(s.verts, s.faces[:robe]), top, 1.0))
     # the cowl: a soft roll of cloth round the neck, lower in front
     s.part()
     rows = []
@@ -315,7 +354,7 @@ def scout_suit(form, _body, c):
 HOOD = ((0, 0), (.46, .015), (.82, .13), (.99, .36), (.98, .60), (.80, .80), (.46, .94), (0, 1.0))      # half a hood's opening, from under the chin up to its crown
 
 
-def scout_hood(_form, _body, c):
+def scout_hood(form, _body, c):
     """A close hood whose crown runs back into a point, on a short cape; the eyes look out of a wide opening."""
     piece = Piece("Hood", tall=True)
     s = piece.skin
@@ -332,7 +371,7 @@ def scout_hood(_form, _body, c):
         [(0, -.066, 1.515), (.040, -.064, 1.515), (.074, -.046, 1.515), (.092, -.010, 1.516), (.096, .024, 1.518), (.088, .060, 1.518), (.068, .092, 1.518), (.036, .110, 1.518), (0, .114, 1.518)],
         [(0, -.112, 1.440), (.056, -.108, 1.445), (.112, -.088, 1.466), (.166, -.046, 1.516), (.188, .064, 1.534), (.168, .134, 1.520), (.114, .146, 1.466), (.058, .152, 1.445), (0, .152, 1.440)],
         [(0, -.136, 1.255), (.066, -.128, 1.330), (.140, -.114, 1.392), (.250, -.080, 1.480), (.324, .066, 1.536), (.250, .172, 1.488), (.142, .158, 1.392), (.070, .156, 1.330), (0, .150, 1.225)]],
-        c["hood"], "shadow", shoulder_weights())
+        c["hood"], "shadow", (*suited(form), 1.0))
     return piece
 
 
