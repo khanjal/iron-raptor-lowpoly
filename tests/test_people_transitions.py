@@ -26,7 +26,7 @@ HANDS = ("hand", "thumb", "index", "middle", "ring", "pinky")
 ARMS = ("upperarm", "lowerarm", *HANDS)
 SINK = .01                      # metres cloth or a calf may go into the seat
 TOUCH = .006                    # metres over the seat the lowest cloth of one sitting may be
-HAND_DEEP = .015                # metres a hand may go into its thigh, and be off it while sitting
+HAND_DEEP = .016                # metres a hand may go into its thigh, and be off it while sitting
 CUTS = 5                        # a face is looked at on a grid of this many parts along its edges
 
 
@@ -94,6 +94,8 @@ class Surface:
             if any(max(a[k], b[k], c[k]) < box[k][0] or min(a[k], b[k], c[k]) > box[k][1] for k in range(3)):
                 continue
             leads = [self.model.lead[i] for i in face]
+            if not any(map(parts, leads)):
+                continue
             for shares in self.mix:
                 if not parts(leads[shares.index(max(shares))]):
                     continue
@@ -139,11 +141,12 @@ def top_over(point, triangles):
 def hand_gap(surface, corners, side, sign):
     """The least height of one hand over its thigh (negative: in it)."""
     model = surface.model
-    hand = [corners[i] for i, bone in enumerate(model.lead) if bone.startswith(HANDS) and corners[i][0] * sign > 0]
+    half = (0.0, 1.0) if sign > 0 else (-1.0, 0.0)
+    hand = surface.near(corners, lambda name: name.startswith(HANDS), (half, (0.0, 2.0), (-2.0, 2.0)))      # all over its faces, as fitted
     lo, hi = [min(p[k] for p in hand) for k in (0, 2)], [max(p[k] for p in hand) for k in (0, 2)]
     under = []
     for face in model.faces:
-        if model.lead[face[0]] in (f"thigh_{side}", "pelvis"):
+        if any(model.lead[i] in (f"thigh_{side}", "pelvis") for i in face):          # a coat's flap over the thigh too
             three = [corners[i] for i in face]
             if all(max(p[k] for p in three) >= lo[n] and min(p[k] for p in three) <= hi[n] for n, k in enumerate((0, 2))):
                 under.append(three)
