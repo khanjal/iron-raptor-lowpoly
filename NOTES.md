@@ -725,6 +725,10 @@ Graze, Alert and Bolt for the three deer; Run, Eat and RearUp for the black bear
 
 GB_House_Ranch_01, Bungalow, Colonial, Foursquare and RowHouse (batch 1 of `docs/assets/briefs/small-buildings.md`, which has their plans), one plan module each (`art/scripts/house_*.py`). New shared pieces: hipped and pyramid roofs, front and side gables, a dormer on a hip, porches with square or tapered posts, eave brackets, a tip-up garage door with its garage, end chimneys, a door pediment, a picture window, brick to sill height, a flat roof behind a parapet with a cornice, and a stoop with rails. The row house's side walls are blank and exactly 6.0 m apart, so copies stand side by side. With the six houses the site goes to 1,658 models. In every house, the Cape Cod rebuilt with them, the stairs' risers and stringers are pale and the treads wood. About 9,700 to 19,600 triangles. No baseboard crosses a doorway (open doorways have a frame), floors are a mid wood tone with gray tile in kitchens and baths. **Looked at:** each house headless in Blender: street, back, front, side, every story from above, stairs or living room, kitchen, a doorway, a bath and a close joint. **Not done:** batch 2 and 3 of the brief; no furniture, no ceiling lights.
 
+## Mobile homes (2026-12-22)
+
+GB_MobileHome_Single_01, _02, _03 and Double_01 (group 1 of `docs/assets/briefs/trailer-park.md`), one plan module each (`art/scripts/mobile_single*.py`, `mobile_double1.py`), built by `mobile_building.py` on the houses' generator: a floor on steel beams and piers over a crawl space, a skirt with a loose panel (`SkirtPanel`), a low gable, bowed or raised roof, open steps, and on the oldest the wheels and hitch behind the skirt. Doors are 2.20 high and halls 1.20 wide, for a 2.3 m character with a capsule of 0.5 m radius. About 11,600 to 13,700 triangles; the site goes to 1,833 models. The houses' baseboards had a 6 to 7 cm gap where a wall ends on the line of another from the far side (`house_trim._corner`): Colonial, Foursquare and RowHouse are rebuilt with it closed. **Looked at:** each home headless in Blender: four sides, roof off, every room at 1.6 m eye height with the doors open, close joints, the crawl space with the panel off. Clear widths measured in the built models with all doors open: rooms 1.01 m or more, halls 1.11 m or more, outside doors 1.21 m. **Not done:** no furniture, not tried in a game engine; the campers, the park and the yard things of the brief are later groups. `tests/mobile_checks.py` adds to the houses' checks the doorway widths, a walker 1.0 wide, the crawl space, the shut skirt and light through the shell.
+
 ## Earth and Moon (2026-12-22)
 
 Three models in a new `space` category (brief `docs/assets/briefs/earth.md`): the Earth by day and by night and the Moon, for a game's ship windows and menu; the site goes to 1,661 models. Their origin is at the centre, not on the floor. **Looked at:** headless Cycles renders at 900 px from the Americas, Europe and Africa, Asia and the north pole, and the Moon from four sides. `audit.py` (clipping and contact) was run: clean apart from the arms that run into their storm's eye; the three were opened in the site's viewer (the thumbnail page). The weather is its own layer: three sets of bands and four storms (see the brief). A choice of an option group may now be several meshes (`with`), and a moving part may be a choice. **Not done:** the Blender MCP was not used (headless `bpy` only); the models were not tried in a game engine. Weak: the coasts are simplified, the climate areas follow whole triangles.
@@ -792,3 +796,42 @@ GB_Bathhouse_01 and GB_Pavilion_01 (same brief), `art/scripts/camp_bathhouse.py`
 ## Canoes and boat ramp (2026-12-22)
 
 CP_Canoe_01, CP_CanoeStored_01 and CP_BoatRamp_01 (`art/scripts/camp_lake.py`, brief `docs/assets/briefs/campground-lake.md`); the site goes to 1,792 models. The canoe has slots for two sitters (facing the bow) and two paddles (CP_Paddle_01). The ramp's origin is at its land edge; **water stands 0.70 below it**, which puts the dock 0.45 over the water and the ramp's end 0.60 under it. Tests: `tests/test_camp_lake.py`; `tests/test_camping.py` now allows the ramp to go below the ground and the canoe to have slots. **Looked at:** headless renders from the side, above, end-on and close up. **Not done:** not tried in a game engine or afloat; no person was posed in the seats.
+
+## Lessons by theme (2026-12-22)
+
+- The numbered lessons in `blender-assets` ("Is it like the real thing?") are now grouped by theme, repeats merged and disagreements settled (planted-foot limits per test, cut-in or laid-on cloth details, how far apart surfaces stay, shut gaps). A new lesson is merged into its theme, not appended.
+
+GB_Bathhouse_01 and GB_Pavilion_01 (same brief), `art/scripts/camp_bathhouse.py` and `camp_pavilion.py`; the site goes to 1,665 models. The bathhouse has two halves with three toilet stalls and two curtained showers each and 1.13 m free past an open stall door; toilets, sinks, mirrors and benches are slots. The pavilion has open timber trusses on stone piers, six slots for picnic tables with a 1.22 m aisle, and a two-sided fireplace whose flames are an option, off by default. Tests: `tests/test_camp_bathhouse.py`, `tests/test_camp_pavilion.py`. **Looked at:** both headless in Blender, outside and inside, the bathhouse also against a bright pink sky, where light between wall and roof would show: none. **Not done:** not tried in a game engine; the pavilion's firelight was not seen in the site's viewer.
+
+## Space set (2026-12-22)
+
+21 models that float past a game ship's windows (brief `docs/assets/briefs/space-set.md`, with real sizes and the factor a game
+would show each at): Hubble, Webb, Voyager, Sputnik, a space station, a rover, a satellite with a blinking lamp, three rocks and a
+cluster, three pieces of junk, a spent rocket stage, a lost glove, a waving astronaut, an astronaut in a red open sports car (a
+design of its own), a cow in a bubble, a comet and a rubber duck. No logos, flags or lettering. Origins are at the centre. Lamps are
+their own nodes, listed under `surfaces`. The car, the astronaut, the duck, the satellite, the tank and the rocket stage have color presets. The bubble is only four strokes of light round the cow, so that the cow shows at any size.
+
+- **Looked at:** headless Cycles renders of all 21, one view each, with a 40 px silhouette. `audit.py` clipping and contact was run
+  per model and on each model as a whole: what is left are parts seated in each other by construction; the rock cluster and the
+  bubble's strokes hang free on purpose.
+- **Not done:** headless `bpy` only (no Blender MCP); not tried in a game engine; the renders are from one side each.
+- The site goes to 1,810 models.
+
+## Tests run in parts on GitHub (2026-12-22)
+
+- `tests.yml` runs the unit tests as four jobs (`tools/run_tests.py --part I/N`), the site check as one, and the tests that need `bpy` as one (`bpy` 5.2.3 from PyPI, hashes in
+  `.github/blender-requirements.txt`). The job `tests` fails unless all it needs succeeded. A push to `main` is no longer cancelled by the next one.
+- Only `test_fbx_export` (3 tests) needs `bpy`. The other skips in a run are tests that do not apply to a model (walks or hovers) and one for Windows only.
+- The split uses the seconds listed in `run_tests.py` (measured on GitHub); each run prints them, so update the table when the parts drift apart.
+
+## Reptilian redrawn (2026-12-22)
+
+`GP_Reptilian_01` has a new body (`art/scripts/reptilian_body.py`, brief `docs/assets/briefs/reptilian.md`), drawn from nothing; id, file name, height, skeleton and clip names are unchanged, the old builder is gone from `fresh_people.py`. It has six color boxes and five presets after real reptiles. **Looked at:** headless renders from four sides, the head large and poses of the walk, run, sit, crouch and carry clips; the four presets in the site's viewer. Every key of every clip was checked for hands, arms, head and legs inside other parts: nothing deeper than 4 mm (the tail's root is inside the hips on purpose). **Final review** found what a look at the rest pose and one key in four had missed, now held by `tests/test_reptilian.py`: the skin opened 7 mm on the lower back where the dark saddles cut one side of an edge (mended in `fresh_mesh.Skin`, which now splits both sides), a knee in a forearm and a claw in a thumb, the eye's slit running onto its rim and the first neck scale buried in a crouch. Other people's cut markings leave such points too (farmer, sheriff, waitress, Nordic); their files are unchanged and mend when rebuilt. **Not done:** the Blender MCP was not used (headless `bpy` only); not tried in a game engine; the tail has no joints and there is no jaw joint.
+
+## Blender scripts on GitHub (2026-12-22)
+
+- `blender-job.yml` (started by hand) runs one committed script with `bpy` 5.2.3; `tools/gh_blender.py` starts it and fetches the files.
+- Rebuilt there: GT_Bucket_01, GP_Farmer_01 (15 clips), both sheds. Vertices 0 mm from the committed files, clips equal; bytes differ (glTF exporter 5.2.41 against
+  5.2.40; accessor order in the farmer; the committed sheds hold an older palette picture).
+- Pictures work: Workbench needs `libegl1` and Mesa (`--graphics`), Cycles runs on the processor.
+- `--with <files>` runs uncommitted scripts from a `jobs/<id>` branch that is deleted afterwards. They are published; `tools/publish_check.py` refuses private paths, email addresses and tokens. Run for real once (2026-12-22): the file came back and the branch was gone afterwards.

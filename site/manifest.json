@@ -38636,7 +38636,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 17142,
+   "triangles": 17166,
    "size": [
     10.059,
     9.857,
@@ -39803,6 +39803,1323 @@
    ],
    "aliases": [
     "GB_TownHouse_Brick_Damaged_01"
+   ]
+  },
+  {
+   "id": "GB_MobileHome_Double_01",
+   "name": "Double-wide mobile home",
+   "type": "building/town/mobile-home",
+   "tags": [
+    "blue",
+    "double-wide",
+    "enterable",
+    "gray",
+    "grey",
+    "home",
+    "house",
+    "interior",
+    "new",
+    "one-story",
+    "porch",
+    "rural",
+    "sage",
+    "shutters",
+    "suburban",
+    "sun-bleached",
+    "sun-faded",
+    "tan",
+    "trailer-park",
+    "walk-through",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 12664,
+   "size": [
+    17.14,
+    5.01,
+    13.42
+   ],
+   "glb": "models/GB_MobileHome_Double_01.glb",
+   "thumb": "thumbs/GB_MobileHome_Double_01.png",
+   "parts": {
+    "SkirtPanel": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      1.3,
+      0.0,
+      -4.188
+     ],
+     "limit": -90.0,
+     "rest": 0.0,
+     "label": "Skirt panel",
+     "short": "Skirt panel",
+     "group": "Other"
+    },
+    "MainDoor": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -2.443,
+      0.95,
+      3.988
+     ],
+     "limit": 95.0,
+     "rest": 0.0,
+     "label": "Main door",
+     "short": "Main",
+     "group": "Doors"
+    },
+    "BackDoor": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -5.343,
+      0.95,
+      -3.988
+     ],
+     "limit": -95.0,
+     "rest": 0.0,
+     "label": "Back door",
+     "short": "Back",
+     "group": "Doors"
+    },
+    "DoorBath": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -7.433,
+      0.95,
+      -0.692
+     ],
+     "limit": 95.0,
+     "rest": 0.0,
+     "label": "Door bath",
+     "short": "Bath",
+     "group": "Doors"
+    },
+    "DoorBedroom1": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -3.272,
+      0.95,
+      0.733
+     ],
+     "limit": 95.0,
+     "rest": 0.0,
+     "label": "Door bedroom 1",
+     "short": "Bedroom 1",
+     "group": "Doors"
+    },
+    "DoorUtility": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -3.272,
+      0.95,
+      -0.967
+     ],
+     "limit": 95.0,
+     "rest": 0.0,
+     "label": "Door utility",
+     "short": "Utility",
+     "group": "Doors"
+    },
+    "DoorBath2": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      3.567,
+      0.95,
+      -0.692
+     ],
+     "limit": 95.0,
+     "rest": 0.0,
+     "label": "Door bath 2",
+     "short": "Bath 2",
+     "group": "Doors"
+    },
+    "DoorBedroom2": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      3.567,
+      0.95,
+      0.772
+     ],
+     "limit": -95.0,
+     "rest": 0.0,
+     "label": "Door bedroom 2",
+     "short": "Bedroom 2",
+     "group": "Doors"
+    },
+    "DoorBedroom3": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      5.172,
+      0.95,
+      -0.493
+     ],
+     "limit": 95.0,
+     "rest": 0.0,
+     "label": "Door bedroom 3",
+     "short": "Bedroom 3",
+     "group": "Doors"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "storeys": [
+    {
+     "name": "Floor 1",
+     "node": "Storey1"
+    },
+    {
+     "name": "Roof",
+     "node": "Roof"
+    }
+   ],
+   "interactions": "models/GB_MobileHome_Double_01.interactions.json",
+   "lights": 2,
+   "paintable": [
+    {
+     "part": "Outer walls",
+     "swatch": 86,
+     "hex": "#8FAEC4"
+    },
+    {
+     "part": "Trim and window frames",
+     "swatch": 6,
+     "hex": "#E6E2D6",
+     "with": [
+      104
+     ]
+    },
+    {
+     "part": "Roof",
+     "swatch": 92,
+     "hex": "#5B5F66"
+    },
+    {
+     "part": "Front door",
+     "swatch": 5,
+     "hex": "#8E2F2A"
+    },
+    {
+     "part": "Shutters",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    },
+    {
+     "part": "Skirt",
+     "swatch": 65,
+     "hex": "#8A8D91"
+    },
+    {
+     "part": "Deck and steps",
+     "swatch": 38,
+     "hex": "#8B8578"
+    },
+    {
+     "part": "Inside walls",
+     "swatch": 62,
+     "hex": "#E6DFCF"
+    },
+    {
+     "part": "Room doors",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Floors",
+     "swatch": 109,
+     "hex": "#B97C4B",
+     "with": [
+      129
+     ]
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#8FAEC4",
+     "swap": {}
+    },
+    {
+     "name": "Tan",
+     "hex": "#C9B58E",
+     "swap": {
+      "86": "#C9B58E",
+      "6": "#F1EDE2",
+      "104": "#F1EDE2",
+      "92": "#5B4636",
+      "5": "#2F5A3A",
+      "20": "#5B4636",
+      "65": "#8B8578"
+     }
+    },
+    {
+     "name": "Sage",
+     "hex": "#A8BDA0",
+     "swap": {
+      "86": "#A8BDA0",
+      "6": "#F1EDE2",
+      "104": "#F1EDE2",
+      "92": "#4A3A2E",
+      "5": "#6B4A2E",
+      "20": "#2F4F3A"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E9E7DF",
+     "swap": {
+      "86": "#E9E7DF",
+      "6": "#BFC3C4",
+      "104": "#BFC3C4",
+      "92": "#3A3F4A",
+      "5": "#2F5F8F",
+      "20": "#2E2E32",
+      "65": "#7C8083"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#9DA1A3",
+     "swap": {
+      "86": "#9DA1A3",
+      "6": "#E9E7DF",
+      "104": "#E9E7DF",
+      "92": "#2E2E32",
+      "5": "#C9A23E",
+      "20": "#3A3F4A",
+      "65": "#6E6F73"
+     }
+    },
+    {
+     "name": "Sun-faded",
+     "hex": "#B6C4CD",
+     "swap": {
+      "86": "#B6C4CD",
+      "6": "#DDDAD0",
+      "104": "#DDDAD0",
+      "92": "#8E9092",
+      "5": "#A87A70",
+      "20": "#7E889A",
+      "65": "#A6A8AA",
+      "38": "#A8A298"
+     }
+    },
+    {
+     "name": "Sun-bleached",
+     "hex": "#CDD4D8",
+     "swap": {
+      "86": "#CDD4D8",
+      "6": "#E2E0DA",
+      "104": "#E2E0DA",
+      "92": "#A8A8A8",
+      "5": "#BDA29C",
+      "20": "#A0A7B2",
+      "65": "#B5B6B6",
+      "38": "#BAB6AE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_MobileHome_Single_01",
+   "name": "Mobile home, 1990s",
+   "type": "building/town/mobile-home",
+   "tags": [
+    "blue",
+    "clay",
+    "cream",
+    "deck",
+    "enterable",
+    "home",
+    "house",
+    "interior",
+    "new",
+    "one-story",
+    "rural",
+    "sage",
+    "shutters",
+    "siding",
+    "single-wide",
+    "sun-bleached",
+    "sun-faded",
+    "trailer-park",
+    "walk-through",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 11692,
+   "size": [
+    18.826,
+    4.313,
+    10.32
+   ],
+   "glb": "models/GB_MobileHome_Single_01.glb",
+   "thumb": "thumbs/GB_MobileHome_Single_01.png",
+   "parts": {
+    "SkirtPanel": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.0,
+      -2.438
+     ],
+     "limit": -90.0,
+     "rest": 0.0,
+     "label": "Skirt panel",
+     "short": "Skirt panel",
+     "group": "Other"
+    },
+    "MainDoor": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -2.243,
+      0.95,
+      2.462
+     ],
+     "limit": -95.0,
+     "rest": 0.0,
+     "label": "Main door",
+     "short": "Main",
+     "group": "Doors"
+    },
+    "BackDoor": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      4.243,
+      0.95,
+      -2.238
+     ],
+     "limit": 95.0,
+     "rest": 0.0,
+     "label": "Back door",
+     "short": "Back",
+     "group": "Doors"
+    },
+    "DoorBedroom1": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -5.472,
+      0.95,
+      1.137
+     ],
+     "limit": -95.0,
+     "rest": 0.0,
+     "label": "Door bedroom 1",
+     "short": "Bedroom 1",
+     "group": "Doors"
+    },
+    "DoorBath": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -4.633,
+      0.95,
+      0.918
+     ],
+     "limit": 95.0,
+     "rest": 0.0,
+     "label": "Door bath",
+     "short": "Bath",
+     "group": "Doors"
+    },
+    "DoorBedroom2": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      5.472,
+      0.95,
+      1.683
+     ],
+     "limit": -95.0,
+     "rest": 0.0,
+     "label": "Door bedroom 2",
+     "short": "Bedroom 2",
+     "group": "Doors"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "storeys": [
+    {
+     "name": "Floor 1",
+     "node": "Storey1"
+    },
+    {
+     "name": "Roof",
+     "node": "Roof"
+    }
+   ],
+   "interactions": "models/GB_MobileHome_Single_01.interactions.json",
+   "lights": 2,
+   "paintable": [
+    {
+     "part": "Outer walls",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    },
+    {
+     "part": "Trim and window frames",
+     "swatch": 6,
+     "hex": "#E6E2D6",
+     "with": [
+      104
+     ]
+    },
+    {
+     "part": "Roof",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    },
+    {
+     "part": "Front door",
+     "swatch": 76,
+     "hex": "#2E6A4A"
+    },
+    {
+     "part": "Shutters",
+     "swatch": 91,
+     "hex": "#3F5F46"
+    },
+    {
+     "part": "Skirt",
+     "swatch": 65,
+     "hex": "#8A8D91"
+    },
+    {
+     "part": "Deck and steps",
+     "swatch": 38,
+     "hex": "#8B8578"
+    },
+    {
+     "part": "Inside walls",
+     "swatch": 62,
+     "hex": "#E6DFCF"
+    },
+    {
+     "part": "Room doors",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Floors",
+     "swatch": 109,
+     "hex": "#B97C4B",
+     "with": [
+      129
+     ]
+    }
+   ],
+   "paints": [
+    {
+     "name": "Cream",
+     "hex": "#E9DCC0",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#8FAEC4",
+     "swap": {
+      "33": "#8FAEC4",
+      "6": "#F1EDE2",
+      "104": "#F1EDE2",
+      "58": "#4A4C52",
+      "76": "#8E2F2A",
+      "91": "#2B3A55",
+      "65": "#6A727C"
+     }
+    },
+    {
+     "name": "Sage",
+     "hex": "#A8BDA0",
+     "swap": {
+      "33": "#A8BDA0",
+      "6": "#F1EDE2",
+      "104": "#F1EDE2",
+      "58": "#5A4630",
+      "76": "#6B4A2E",
+      "91": "#2F4F3A"
+     }
+    },
+    {
+     "name": "Clay",
+     "hex": "#C98E6B",
+     "swap": {
+      "33": "#C98E6B",
+      "6": "#EAE0CC",
+      "104": "#EAE0CC",
+      "58": "#3F4A38",
+      "76": "#2B3A55",
+      "91": "#7A3428",
+      "65": "#8A7B6C"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E9E7DF",
+     "swap": {
+      "33": "#E9E7DF",
+      "6": "#BFC3C4",
+      "104": "#BFC3C4",
+      "58": "#3A3F4A",
+      "76": "#2F5F8F",
+      "91": "#2E2E32",
+      "65": "#7C8083"
+     }
+    },
+    {
+     "name": "Sun-faded",
+     "hex": "#E6DFCB",
+     "swap": {
+      "33": "#E6DFCB",
+      "6": "#DDDAD0",
+      "104": "#DDDAD0",
+      "58": "#96847A",
+      "76": "#6F8F7C",
+      "91": "#7E8C80",
+      "65": "#A6A8AA",
+      "38": "#A8A298"
+     }
+    },
+    {
+     "name": "Sun-bleached",
+     "hex": "#EBE8DF",
+     "swap": {
+      "33": "#EBE8DF",
+      "6": "#E2E0DA",
+      "104": "#E2E0DA",
+      "58": "#A8A29C",
+      "76": "#93A79A",
+      "91": "#9BA49D",
+      "65": "#B5B6B6",
+      "38": "#BAB6AE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_MobileHome_Single_02",
+   "name": "Mobile home, 1970s",
+   "type": "building/town/mobile-home",
+   "tags": [
+    "aqua",
+    "avocado",
+    "awning",
+    "blue",
+    "brown",
+    "enterable",
+    "gold",
+    "home",
+    "house",
+    "interior",
+    "metal",
+    "one-story",
+    "rural",
+    "single-wide",
+    "stripe",
+    "sun-bleached",
+    "sun-faded",
+    "trailer-park",
+    "walk-through",
+    "weathered",
+    "white-and-tan"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 13664,
+   "size": [
+    19.726,
+    4.01,
+    9.027
+   ],
+   "glb": "models/GB_MobileHome_Single_02.glb",
+   "thumb": "thumbs/GB_MobileHome_Single_02.png",
+   "parts": {
+    "SkirtPanel": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      2.6,
+      0.0,
+      -2.438
+     ],
+     "limit": -90.0,
+     "rest": 0.0,
+     "label": "Skirt panel",
+     "short": "Skirt panel",
+     "group": "Other"
+    },
+    "MainDoor": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -6.643,
+      0.95,
+      2.238
+     ],
+     "limit": 95.0,
+     "rest": 0.0,
+     "label": "Main door",
+     "short": "Main",
+     "group": "Doors"
+    },
+    "BackDoor": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -3.643,
+      0.95,
+      -2.238
+     ],
+     "limit": -95.0,
+     "rest": 0.0,
+     "label": "Back door",
+     "short": "Back",
+     "group": "Doors"
+    },
+    "DoorBedroom2": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.333,
+      0.95,
+      -0.898
+     ],
+     "limit": -95.0,
+     "rest": 0.0,
+     "label": "Door bedroom 2",
+     "short": "Bedroom 2",
+     "group": "Doors"
+    },
+    "DoorBath": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      2.017,
+      0.95,
+      -0.898
+     ],
+     "limit": -95.0,
+     "rest": 0.0,
+     "label": "Door bath",
+     "short": "Bath",
+     "group": "Doors"
+    },
+    "DoorBedroom3": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      4.317,
+      0.95,
+      -0.898
+     ],
+     "limit": -95.0,
+     "rest": 0.0,
+     "label": "Door bedroom 3",
+     "short": "Bedroom 3",
+     "group": "Doors"
+    },
+    "DoorBedroom1": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      6.272,
+      0.95,
+      -1.117
+     ],
+     "limit": -95.0,
+     "rest": 0.0,
+     "label": "Door bedroom 1",
+     "short": "Bedroom 1",
+     "group": "Doors"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "storeys": [
+    {
+     "name": "Floor 1",
+     "node": "Storey1"
+    },
+    {
+     "name": "Roof",
+     "node": "Roof"
+    }
+   ],
+   "interactions": "models/GB_MobileHome_Single_02.interactions.json",
+   "lights": 2,
+   "paintable": [
+    {
+     "part": "Outer walls",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Lower walls",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    },
+    {
+     "part": "Stripe",
+     "swatch": 90,
+     "hex": "#8A3A2E"
+    },
+    {
+     "part": "Trim and window frames",
+     "swatch": 26,
+     "hex": "#5A5F66",
+     "with": [
+      141
+     ]
+    },
+    {
+     "part": "Roof",
+     "swatch": 88,
+     "hex": "#9EA3A6"
+    },
+    {
+     "part": "Front door",
+     "swatch": 4,
+     "hex": "#9A5A3A"
+    },
+    {
+     "part": "Skirt and steps",
+     "swatch": 65,
+     "hex": "#8A8D91",
+     "with": [
+      19
+     ]
+    },
+    {
+     "part": "Inside walls",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    },
+    {
+     "part": "Room doors",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Floors",
+     "swatch": 109,
+     "hex": "#B97C4B",
+     "with": [
+      129
+     ]
+    }
+   ],
+   "paints": [
+    {
+     "name": "White and tan",
+     "hex": "#E6E2D6",
+     "swap": {}
+    },
+    {
+     "name": "Aqua",
+     "hex": "#E9E7DF",
+     "swap": {
+      "6": "#E9E7DF",
+      "35": "#5FA5A0",
+      "90": "#2F5F6B",
+      "26": "#6E7378",
+      "141": "#6E7378",
+      "88": "#B8BDC0",
+      "4": "#2F5F6B"
+     }
+    },
+    {
+     "name": "Avocado",
+     "hex": "#E9DFC0",
+     "swap": {
+      "6": "#E9DFC0",
+      "35": "#8E8F5A",
+      "90": "#5A4630",
+      "26": "#5A5040",
+      "141": "#5A5040",
+      "88": "#A8A498",
+      "4": "#6B4A2E"
+     }
+    },
+    {
+     "name": "Gold",
+     "hex": "#EFE8D2",
+     "swap": {
+      "6": "#EFE8D2",
+      "35": "#C9A23E",
+      "90": "#6B4A2E",
+      "26": "#6A4E36",
+      "141": "#6A4E36",
+      "88": "#B5A88E",
+      "4": "#8E2F2A"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#E6E8EA",
+     "swap": {
+      "6": "#E6E8EA",
+      "35": "#5F7FA0",
+      "90": "#2B3A55",
+      "26": "#4A4C52",
+      "141": "#4A4C52",
+      "88": "#AEB4BA",
+      "4": "#2B3A55"
+     }
+    },
+    {
+     "name": "Brown",
+     "hex": "#D9CDB4",
+     "swap": {
+      "6": "#D9CDB4",
+      "35": "#7A5A44",
+      "90": "#D9741F",
+      "26": "#4A3A2E",
+      "141": "#4A3A2E",
+      "88": "#8B8578",
+      "4": "#4A3A2E"
+     }
+    },
+    {
+     "name": "Sun-faded",
+     "hex": "#E2E0D8",
+     "swap": {
+      "6": "#E2E0D8",
+      "35": "#CBB595",
+      "90": "#A87A70",
+      "26": "#8A8E92",
+      "141": "#8A8E92",
+      "88": "#B6BABC",
+      "4": "#B08A74",
+      "65": "#A4A6A8",
+      "19": "#A4A6A8"
+     }
+    },
+    {
+     "name": "Sun-bleached",
+     "hex": "#E9E8E2",
+     "swap": {
+      "6": "#E9E8E2",
+      "35": "#D6C9B4",
+      "90": "#BDA29C",
+      "26": "#A4A7AA",
+      "141": "#A4A7AA",
+      "88": "#C6C8C9",
+      "4": "#C2A998",
+      "65": "#B8B9BA",
+      "19": "#B8B9BA"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_MobileHome_Single_03",
+   "name": "Mobile home, old",
+   "type": "building/town/mobile-home",
+   "tags": [
+    "awning",
+    "butter",
+    "enterable",
+    "hitch",
+    "home",
+    "house",
+    "interior",
+    "mint",
+    "one-story",
+    "retro",
+    "rose",
+    "rural",
+    "single-wide",
+    "sky",
+    "sun-bleached",
+    "sun-faded",
+    "trailer-park",
+    "walk-through",
+    "weathered",
+    "white-and-teal",
+    "worn-rusty"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 13552,
+   "size": [
+    13.876,
+    4.09,
+    9.415
+   ],
+   "glb": "models/GB_MobileHome_Single_03.glb",
+   "thumb": "thumbs/GB_MobileHome_Single_03.png",
+   "parts": {
+    "SkirtPanel": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      1.9,
+      0.0,
+      -2.238
+     ],
+     "limit": -90.0,
+     "rest": 0.0,
+     "label": "Skirt panel",
+     "short": "Skirt panel",
+     "group": "Other"
+    },
+    "MainDoor": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -3.043,
+      0.95,
+      2.038
+     ],
+     "limit": 95.0,
+     "rest": 0.0,
+     "label": "Main door",
+     "short": "Main",
+     "group": "Doors"
+    },
+    "BackDoor": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      5.643,
+      0.95,
+      -2.038
+     ],
+     "limit": 95.0,
+     "rest": 0.0,
+     "label": "Back door",
+     "short": "Back",
+     "group": "Doors"
+    },
+    "DoorBath": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      1.467,
+      0.95,
+      -0.718
+     ],
+     "limit": -95.0,
+     "rest": 0.0,
+     "label": "Door bath",
+     "short": "Bath",
+     "group": "Doors"
+    },
+    "DoorBedroom1": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      3.272,
+      0.95,
+      -0.917
+     ],
+     "limit": -95.0,
+     "rest": 0.0,
+     "label": "Door bedroom 1",
+     "short": "Bedroom 1",
+     "group": "Doors"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "storeys": [
+    {
+     "name": "Floor 1",
+     "node": "Storey1"
+    },
+    {
+     "name": "Roof",
+     "node": "Roof"
+    }
+   ],
+   "interactions": "models/GB_MobileHome_Single_03.interactions.json",
+   "lights": 2,
+   "paintable": [
+    {
+     "part": "Outer walls",
+     "swatch": 77,
+     "hex": "#F0EBDD"
+    },
+    {
+     "part": "Lower walls",
+     "swatch": 89,
+     "hex": "#5FA5A0"
+    },
+    {
+     "part": "Trim and window frames",
+     "swatch": 19,
+     "hex": "#8C8C88",
+     "with": [
+      141
+     ]
+    },
+    {
+     "part": "Roof",
+     "swatch": 88,
+     "hex": "#9EA3A6"
+    },
+    {
+     "part": "Front door",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Rust streaks",
+     "swatch": 108,
+     "hex": "#F2EBDD"
+    },
+    {
+     "part": "Skirt and steps",
+     "swatch": 55,
+     "hex": "#7A7064",
+     "with": [
+      38
+     ]
+    },
+    {
+     "part": "Inside walls",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    },
+    {
+     "part": "Room doors",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Floors",
+     "swatch": 109,
+     "hex": "#B97C4B",
+     "with": [
+      129
+     ]
+    }
+   ],
+   "paints": [
+    {
+     "name": "White and teal",
+     "hex": "#F0EBDD",
+     "swap": {}
+    },
+    {
+     "name": "Rose",
+     "hex": "#EFE6DA",
+     "swap": {
+      "77": "#EFE6DA",
+      "89": "#C27C7E",
+      "19": "#7A5C5E",
+      "141": "#7A5C5E",
+      "88": "#B8A9A6",
+      "42": "#F1EDE2",
+      "108": "#EFE6DA"
+     }
+    },
+    {
+     "name": "Butter",
+     "hex": "#F2E8C4",
+     "swap": {
+      "77": "#F2E8C4",
+      "89": "#7A9A5A",
+      "19": "#6E5F4C",
+      "141": "#6E5F4C",
+      "88": "#BDB49C",
+      "42": "#8E2F2A",
+      "108": "#F2E8C4"
+     }
+    },
+    {
+     "name": "Sky",
+     "hex": "#E8EEF0",
+     "swap": {
+      "77": "#E8EEF0",
+      "89": "#6F8FB0",
+      "19": "#7C8A96",
+      "141": "#7C8A96",
+      "88": "#AEB4BA",
+      "42": "#B23A33",
+      "108": "#E8EEF0"
+     }
+    },
+    {
+     "name": "Mint",
+     "hex": "#E4EFE4",
+     "swap": {
+      "77": "#E4EFE4",
+      "89": "#7FAE8E",
+      "19": "#5E7466",
+      "141": "#5E7466",
+      "88": "#B4C0B2",
+      "42": "#2F5A3A",
+      "108": "#E4EFE4"
+     }
+    },
+    {
+     "name": "Sun-faded",
+     "hex": "#E8E6DD",
+     "swap": {
+      "77": "#E8E6DD",
+      "89": "#9FBBB8",
+      "19": "#A4A4A0",
+      "141": "#A4A4A0",
+      "88": "#B6BABC",
+      "42": "#D6C088",
+      "55": "#94908A",
+      "38": "#94908A",
+      "108": "#E8E6DD"
+     }
+    },
+    {
+     "name": "Sun-bleached",
+     "hex": "#ECEBE6",
+     "swap": {
+      "77": "#ECEBE6",
+      "89": "#BCC9C6",
+      "19": "#B6B6B2",
+      "141": "#B6B6B2",
+      "88": "#C6C8C9",
+      "42": "#DDD0AC",
+      "55": "#A8A5A0",
+      "38": "#A8A5A0",
+      "108": "#ECEBE6"
+     }
+    },
+    {
+     "name": "Worn, rusty",
+     "hex": "#D9D2C0",
+     "swap": {
+      "77": "#D9D2C0",
+      "89": "#5F8480",
+      "19": "#77706A",
+      "141": "#77706A",
+      "88": "#8A8478",
+      "42": "#B8953E",
+      "108": "#8A4B2A",
+      "55": "#5F574E",
+      "38": "#5F574E"
+     }
+    }
    ]
   },
   {
@@ -102384,20 +103701,27 @@
    "type": "people/alien/reptilian",
    "tags": [
     "alien",
-    "crest",
+    "black-with-red-bands",
+    "desert-sand",
+    "forest",
     "green",
+    "horns",
     "humanoid",
+    "lizard",
+    "pale-cave",
+    "river-gray-green",
+    "river-grey-green",
     "scaled",
     "sci-fi",
     "tail"
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2260,
+   "triangles": 2490,
    "size": [
-    0.852,
+    0.848,
     2.012,
-    1.286
+    1.373
    ],
    "glb": "models/GP_Reptilian_01.glb",
    "thumb": "thumbs/GP_Reptilian_01.png",
@@ -102429,7 +103753,7 @@
      "seconds": 0.7
     },
     "Jog": {
-     "speed": 2.85,
+     "speed": 2.86,
      "seconds": 0.6667
     },
     "PlayerWalk": {
@@ -102437,11 +103761,11 @@
      "seconds": 0.6333
     },
     "Run": {
-     "speed": 5.07,
+     "speed": 5.08,
      "seconds": 0.6333
     },
     "Sprint": {
-     "speed": 6.55,
+     "speed": 6.56,
      "seconds": 0.5333
     },
     "CrouchWalk": {
@@ -102456,14 +103780,119 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Skin",
-     "swatch": 50,
-     "hex": "#4F7A32"
+     "part": "Back and sides",
+     "swatch": 91,
+     "hex": "#3F5F46",
+     "with": [
+      101
+     ]
+    },
+    {
+     "part": "Bands",
+     "swatch": 36,
+     "hex": "#4A3322"
     },
     {
      "part": "Belly",
-     "swatch": 101,
-     "hex": "#6F7F4A"
+     "swatch": 60,
+     "hex": "#D9C9A8"
+    },
+    {
+     "part": "Belly lines",
+     "swatch": 21,
+     "hex": "#B79A6A"
+    },
+    {
+     "part": "Horns and claws",
+     "swatch": 55,
+     "hex": "#7A7064",
+     "with": [
+      17
+     ]
+    },
+    {
+     "part": "Eyes",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Forest",
+     "hex": "#3F5F46",
+     "swap": {}
+    },
+    {
+     "name": "Desert sand",
+     "hex": "#A87F52",
+     "swap": {
+      "91": "#A87F52",
+      "101": "#C6A270",
+      "36": "#6E4A30",
+      "60": "#EBDDB9",
+      "21": "#C9AE7E",
+      "55": "#7E654A",
+      "17": "#EFE6CC",
+      "42": "#C2641C"
+     },
+     "also": [
+      101,
+      17
+     ]
+    },
+    {
+     "name": "River gray-green",
+     "hex": "#47564F",
+     "swap": {
+      "91": "#47564F",
+      "101": "#6C7D70",
+      "36": "#27312C",
+      "60": "#C4C6A8",
+      "21": "#989C80",
+      "55": "#53564E",
+      "17": "#C9C5AE",
+      "42": "#C8AE34"
+     },
+     "also": [
+      101,
+      17
+     ]
+    },
+    {
+     "name": "Black with red bands",
+     "hex": "#1F1D20",
+     "swap": {
+      "91": "#1F1D20",
+      "101": "#36302F",
+      "36": "#B23A2C",
+      "60": "#8C6456",
+      "21": "#5E403A",
+      "55": "#2C2729",
+      "17": "#B9AC98",
+      "42": "#E69A24"
+     },
+     "also": [
+      101,
+      17
+     ]
+    },
+    {
+     "name": "Pale cave",
+     "hex": "#D5C3B8",
+     "swap": {
+      "91": "#D5C3B8",
+      "101": "#E5D5CA",
+      "36": "#B98F8A",
+      "60": "#F3E8DE",
+      "21": "#D8C0B4",
+      "55": "#C3B0A0",
+      "17": "#F4EDDF",
+      "42": "#94302A"
+     },
+     "also": [
+      101,
+      17
+     ]
     }
    ]
   },
@@ -173922,6 +175351,1191 @@
    ]
   },
   {
+   "id": "SP_Probe_Voyager_01",
+   "name": "Voyager probe",
+   "type": "space/craft/probe",
+   "tags": [
+    "boom",
+    "dish",
+    "golden",
+    "new",
+    "probe",
+    "record",
+    "space",
+    "voyager"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 720,
+   "size": [
+    18.197,
+    8.127,
+    2.675
+   ],
+   "glb": "models/SP_Probe_Voyager_01.glb",
+   "thumb": "thumbs/SP_Probe_Voyager_01.png",
+   "parts": {
+    "Dish": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.0,
+      0.45
+     ],
+     "limit": 15.0,
+     "rest": 0.0,
+     "label": "Dish",
+     "short": "Dish",
+     "group": "Other"
+    },
+    "RecordDisc": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.76,
+      0.1
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Record disc",
+     "short": "Record disc",
+     "group": "Other"
+    },
+    "Boom": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.7,
+      0.0,
+      0.1
+     ],
+     "limit": 10.0,
+     "rest": 0.0,
+     "label": "Boom",
+     "short": "Boom",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/SP_Probe_Voyager_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Dish",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "Boom and whips",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Body and struts",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Instruments and feed",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    },
+    {
+     "part": "Power cylinders",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ]
+  },
+  {
+   "id": "SP_Rover_01",
+   "name": "Rover",
+   "type": "space/craft/rover",
+   "tags": [
+    "camera",
+    "collectible",
+    "mars",
+    "new",
+    "rover",
+    "space",
+    "wheels"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1136,
+   "size": [
+    2.72,
+    2.2,
+    3.016
+   ],
+   "glb": "models/SP_Rover_01.glb",
+   "thumb": "thumbs/SP_Rover_01.png",
+   "parts": {
+    "Head": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.45,
+      0.98,
+      0.85
+     ],
+     "limit": 170.0,
+     "rest": 0.0,
+     "label": "Head",
+     "short": "Head",
+     "group": "Other"
+    },
+    "Dish": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.45,
+      0.49,
+      -0.45
+     ],
+     "limit": 170.0,
+     "rest": 0.0,
+     "label": "Dish",
+     "short": "Dish",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/SP_Rover_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Wheels and deck",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Body and head",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "Legs and arm",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Hubs and fins",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    }
+   ]
+  },
+  {
+   "id": "SP_Satellite_01",
+   "name": "Satellite",
+   "type": "space/craft/satellite",
+   "tags": [
+    "blinking",
+    "dish",
+    "gold",
+    "lamp",
+    "new",
+    "panels",
+    "satellite",
+    "silver",
+    "space"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 380,
+   "size": [
+    14.1,
+    3.851,
+    3.274
+   ],
+   "glb": "models/SP_Satellite_01.glb",
+   "thumb": "thumbs/SP_Satellite_01.png",
+   "parts": {
+    "Panel_L": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      1.0,
+      0.0,
+      -0.0
+     ],
+     "limit": 90.0,
+     "rest": 0.0,
+     "label": "Left panel",
+     "short": "Left panel",
+     "group": "Other"
+    },
+    "Panel_R": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -1.0,
+      0.0,
+      -0.0
+     ],
+     "limit": 90.0,
+     "rest": 0.0,
+     "label": "Right panel",
+     "short": "Right panel",
+     "group": "Other"
+    },
+    "Dish": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      -0.4,
+      1.0
+     ],
+     "limit": 45.0,
+     "rest": 0.0,
+     "label": "Dish",
+     "short": "Dish",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/SP_Satellite_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Solar panels",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    },
+    {
+     "part": "Panel lines and arms",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Dish",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gold",
+     "hex": "#D4AF37",
+     "swap": {}
+    },
+    {
+     "name": "Silver",
+     "hex": "#B8BBBE",
+     "swap": {
+      "27": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SP_Satellite_Sputnik_01",
+   "name": "Sputnik",
+   "type": "space/craft/satellite",
+   "tags": [
+    "aerials",
+    "ball",
+    "new",
+    "retro",
+    "satellite",
+    "space",
+    "sputnik"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 608,
+   "size": [
+    2.512,
+    2.512,
+    2.715
+   ],
+   "glb": "models/SP_Satellite_Sputnik_01.glb",
+   "thumb": "thumbs/SP_Satellite_Sputnik_01.png",
+   "parts": {
+    "Aerial_1": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.1991,
+      0.1991,
+      0.0693
+     ],
+     "limit": 15.0,
+     "rest": 0.0,
+     "label": "Aerial 1",
+     "short": "Aerial 1",
+     "group": "Other"
+    },
+    "Aerial_2": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.1991,
+      0.1991,
+      0.0693
+     ],
+     "limit": 15.0,
+     "rest": 0.0,
+     "label": "Aerial 2",
+     "short": "Aerial 2",
+     "group": "Other"
+    },
+    "Aerial_3": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.1991,
+      -0.1991,
+      0.0693
+     ],
+     "limit": -15.0,
+     "rest": 0.0,
+     "label": "Aerial 3",
+     "short": "Aerial 3",
+     "group": "Other"
+    },
+    "Aerial_4": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.1991,
+      -0.1991,
+      0.0693
+     ],
+     "limit": -15.0,
+     "rest": 0.0,
+     "label": "Aerial 4",
+     "short": "Aerial 4",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/SP_Satellite_Sputnik_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Antennae and seam",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    },
+    {
+     "part": "Ball",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ]
+  },
+  {
+   "id": "SP_Station_01",
+   "name": "Space station",
+   "type": "space/craft/station",
+   "tags": [
+    "arrays",
+    "modules",
+    "new",
+    "orbit",
+    "solar",
+    "space",
+    "station"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 2516,
+   "size": [
+    108.4,
+    8.55,
+    76.6
+   ],
+   "glb": "models/SP_Station_01.glb",
+   "thumb": "thumbs/SP_Station_01.png",
+   "parts": {
+    "Array_1A": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      -48.0,
+      0.0,
+      2.5
+     ],
+     "limit": 90.0,
+     "rest": 0.0,
+     "label": "Array 1a",
+     "short": "Array 1a",
+     "group": "Other"
+    },
+    "Array_1B": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      -48.0,
+      0.0,
+      -2.5
+     ],
+     "limit": 90.0,
+     "rest": 0.0,
+     "label": "Array 1b",
+     "short": "Array 1b",
+     "group": "Other"
+    },
+    "Array_2A": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      -33.0,
+      0.0,
+      2.5
+     ],
+     "limit": 90.0,
+     "rest": 0.0,
+     "label": "Array 2a",
+     "short": "Array 2a",
+     "group": "Other"
+    },
+    "Array_2B": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      -33.0,
+      0.0,
+      -2.5
+     ],
+     "limit": 90.0,
+     "rest": 0.0,
+     "label": "Array 2b",
+     "short": "Array 2b",
+     "group": "Other"
+    },
+    "Array_3A": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      33.0,
+      0.0,
+      2.5
+     ],
+     "limit": 90.0,
+     "rest": 0.0,
+     "label": "Array 3a",
+     "short": "Array 3a",
+     "group": "Other"
+    },
+    "Array_3B": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      33.0,
+      0.0,
+      -2.5
+     ],
+     "limit": 90.0,
+     "rest": 0.0,
+     "label": "Array 3b",
+     "short": "Array 3b",
+     "group": "Other"
+    },
+    "Array_4A": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      48.0,
+      0.0,
+      2.5
+     ],
+     "limit": 90.0,
+     "rest": 0.0,
+     "label": "Array 4a",
+     "short": "Array 4a",
+     "group": "Other"
+    },
+    "Array_4B": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      48.0,
+      0.0,
+      -2.5
+     ],
+     "limit": 90.0,
+     "rest": 0.0,
+     "label": "Array 4b",
+     "short": "Array 4b",
+     "group": "Other"
+    },
+    "Radiator_1": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -14.0,
+      0.0,
+      -1.0
+     ],
+     "limit": 90.0,
+     "rest": 0.0,
+     "label": "Radiator 1",
+     "short": "Radiator 1",
+     "group": "Other"
+    },
+    "Radiator_2": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      14.0,
+      0.0,
+      -1.0
+     ],
+     "limit": 90.0,
+     "rest": 0.0,
+     "label": "Radiator 2",
+     "short": "Radiator 2",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/SP_Station_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Solar cells",
+     "swatch": 126,
+     "hex": "#9A5530"
+    },
+    {
+     "part": "Modules and radiators",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "Truss and nodes",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    },
+    {
+     "part": "Masts",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Cell lines",
+     "swatch": 83,
+     "hex": "#C9A94A"
+    }
+   ]
+  },
+  {
+   "id": "SP_Telescope_Hubble_01",
+   "name": "Hubble space telescope",
+   "type": "space/craft/telescope",
+   "tags": [
+    "hubble",
+    "new",
+    "orbit",
+    "panels",
+    "silver",
+    "space",
+    "telescope"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 892,
+   "size": [
+    20.7,
+    8.392,
+    16.475
+   ],
+   "glb": "models/SP_Telescope_Hubble_01.glb",
+   "thumb": "thumbs/SP_Telescope_Hubble_01.png",
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.58,
+      6.9
+     ],
+     "limit": 105.0,
+     "rest": 0.0,
+     "label": "Door",
+     "short": "Door",
+     "group": "Doors"
+    },
+    "Panel_L": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      1.5,
+      0.0,
+      0.6
+     ],
+     "limit": 90.0,
+     "rest": 0.0,
+     "label": "Left panel",
+     "short": "Left panel",
+     "group": "Other"
+    },
+    "Panel_R": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -1.5,
+      0.0,
+      0.6
+     ],
+     "limit": 90.0,
+     "rest": 0.0,
+     "label": "Right panel",
+     "short": "Right panel",
+     "group": "Other"
+    },
+    "Dish_1": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      1.85,
+      -0.6
+     ],
+     "limit": 90.0,
+     "rest": 0.0,
+     "label": "Dish 1",
+     "short": "Dish 1",
+     "group": "Other"
+    },
+    "Dish_2": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      -1.85,
+      -0.6
+     ],
+     "limit": -90.0,
+     "rest": 0.0,
+     "label": "Dish 2",
+     "short": "Dish 2",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/SP_Telescope_Hubble_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Tube and door",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Body bands",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    },
+    {
+     "part": "Solar panels",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    },
+    {
+     "part": "Arms and collar",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Aperture",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ]
+  },
+  {
+   "id": "SP_Telescope_Webb_01",
+   "name": "James Webb space telescope",
+   "type": "space/craft/telescope",
+   "tags": [
+    "gold",
+    "mirror",
+    "new",
+    "space",
+    "sunshield",
+    "telescope",
+    "webb"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1100,
+   "size": [
+    14.2,
+    11.53,
+    21.2
+   ],
+   "glb": "models/SP_Telescope_Webb_01.glb",
+   "thumb": "thumbs/SP_Telescope_Webb_01.png",
+   "parts": {
+    "Sunshield": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "limit": 10.0,
+     "rest": 0.0,
+     "label": "Sunshield",
+     "short": "Sunshield",
+     "group": "Other"
+    },
+    "SecondMirror": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      4.6,
+      6.4
+     ],
+     "limit": 30.0,
+     "rest": 0.0,
+     "label": "Second mirror",
+     "short": "Second mirror",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/SP_Telescope_Webb_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Middle shade layers",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Alternate shade layers",
+     "swatch": 141,
+     "hex": "#B9B6B0"
+    },
+    {
+     "part": "Top shade layer",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    },
+    {
+     "part": "Mirror and base",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Mirror backs",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ]
+  },
+  {
+   "id": "SP_Junk_Bolt_01",
+   "name": "Lost bolt",
+   "type": "space/junk/bolt",
+   "tags": [
+    "bolt",
+    "debris",
+    "junk",
+    "new",
+    "space"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 328,
+   "size": [
+    0.06,
+    0.149,
+    0.052
+   ],
+   "glb": "models/SP_Junk_Bolt_01.glb",
+   "thumb": "thumbs/SP_Junk_Bolt_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Head and shank",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Thread",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Head cap",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    }
+   ]
+  },
+  {
+   "id": "SP_Glove_01",
+   "name": "Lost glove",
+   "type": "space/junk/glove",
+   "tags": [
+    "astronaut",
+    "glove",
+    "junk",
+    "lost",
+    "new",
+    "space"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 766,
+   "size": [
+    0.195,
+    0.365,
+    0.136
+   ],
+   "glb": "models/SP_Glove_01.glb",
+   "thumb": "thumbs/SP_Glove_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Glove",
+     "swatch": 59,
+     "hex": "#EDEDE8"
+    },
+    {
+     "part": "Cuff rings",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Cuff stripe",
+     "swatch": 64,
+     "hex": "#9A3A38"
+    },
+    {
+     "part": "Fingertips",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    }
+   ]
+  },
+  {
+   "id": "SP_Junk_Panel_01",
+   "name": "Broken panel",
+   "type": "space/junk/panel",
+   "tags": [
+    "bent",
+    "debris",
+    "junk",
+    "new",
+    "panel",
+    "solar",
+    "space"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 120,
+   "size": [
+    2.469,
+    1.602,
+    1.25
+   ],
+   "glb": "models/SP_Junk_Panel_01.glb",
+   "thumb": "thumbs/SP_Junk_Panel_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Solar cells",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    },
+    {
+     "part": "Frame and wire",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Hinge rod",
+     "swatch": 3,
+     "hex": "#4A525A"
+    }
+   ]
+  },
+  {
+   "id": "SP_RocketStage_01",
+   "name": "Spent rocket stage",
+   "type": "space/junk/rocket-stage",
+   "tags": [
+    "blue-bands",
+    "booster",
+    "engine",
+    "junk",
+    "new",
+    "red-bands",
+    "rocket",
+    "silver",
+    "space",
+    "stage"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 824,
+   "size": [
+    3.12,
+    12.7,
+    3.042
+   ],
+   "glb": "models/SP_RocketStage_01.glb",
+   "thumb": "thumbs/SP_RocketStage_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Tank skin",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "Bands and spheres",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Nozzle and scorching",
+     "swatch": 47,
+     "hex": "#6B3A28"
+    },
+    {
+     "part": "Inner wall and mount",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Aft rim and throat",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Silver",
+     "hex": "#F2F2EE",
+     "swap": {}
+    },
+    {
+     "name": "Red bands",
+     "hex": "#F2F2EE",
+     "swap": {
+      "2": "#B8443B"
+     }
+    },
+    {
+     "name": "Blue bands",
+     "hex": "#F2F2EE",
+     "swap": {
+      "2": "#2F5F8F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SP_Junk_Tank_01",
+   "name": "Drifting tank",
+   "type": "space/junk/tank",
+   "tags": [
+    "debris",
+    "fuel",
+    "green",
+    "junk",
+    "new",
+    "orange",
+    "space",
+    "tank",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 396,
+   "size": [
+    1.027,
+    1.962,
+    0.916
+   ],
+   "glb": "models/SP_Junk_Tank_01.glb",
+   "thumb": "thumbs/SP_Junk_Tank_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Tank shell",
+     "swatch": 70,
+     "hex": "#B06A3B"
+    },
+    {
+     "part": "Straps",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Valve and pipe",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Orange",
+     "hex": "#B06A3B",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "70": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "70": "#3F7D3A"
+     }
+    }
+   ]
+  },
+  {
    "id": "SP_Moon_01",
    "name": "Moon",
    "type": "space/moon/moon",
@@ -173974,6 +176588,315 @@
      "part": "Tycho and its rays",
      "swatch": 59,
      "hex": "#EDEDE8"
+    }
+   ]
+  },
+  {
+   "id": "SP_Astronaut_01",
+   "name": "Waving astronaut",
+   "type": "space/oddity/astronaut",
+   "tags": [
+    "astronaut",
+    "blue",
+    "floating",
+    "new",
+    "orange",
+    "space",
+    "spacesuit",
+    "waving",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1104,
+   "size": [
+    1.48,
+    2.077,
+    0.855
+   ],
+   "glb": "models/SP_Astronaut_01.glb",
+   "thumb": "thumbs/SP_Astronaut_01.png",
+   "parts": {
+    "Arm_R": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      -0.27,
+      0.34,
+      -0.0
+     ],
+     "limit": 45.0,
+     "rest": 0.0,
+     "label": "Right arm",
+     "short": "Right arm",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/SP_Astronaut_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Suit",
+     "swatch": 59,
+     "hex": "#EDEDE8"
+    },
+    {
+     "part": "Backpack and cuffs",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    },
+    {
+     "part": "Rings and fittings",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Boots",
+     "swatch": 3,
+     "hex": "#4A525A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White",
+     "hex": "#EDEDE8",
+     "swap": {}
+    },
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {
+      "59": "#D9702A"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "59": "#2F5F8F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SP_CarAstronaut_01",
+   "name": "Astronaut in a sports car",
+   "type": "space/oddity/car",
+   "tags": [
+    "astronaut",
+    "blue",
+    "car",
+    "headlights",
+    "new",
+    "open",
+    "red",
+    "space",
+    "sports",
+    "white",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1148,
+   "size": [
+    2.07,
+    1.731,
+    4.12
+   ],
+   "glb": "models/SP_CarAstronaut_01.glb",
+   "thumb": "thumbs/SP_CarAstronaut_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "interactions": "models/SP_CarAstronaut_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 13,
+     "hex": "#B8443B"
+    },
+    {
+     "part": "Floor and dash",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Tires",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    },
+    {
+     "part": "Seats",
+     "swatch": 126,
+     "hex": "#9A5530"
+    },
+    {
+     "part": "Trim and hubs",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "13": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "13": "#E0B83A"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "13": "#E6E2D6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SP_CowBubble_01",
+   "name": "Cow in a bubble",
+   "type": "space/oddity/cow",
+   "tags": [
+    "abduction",
+    "bubble",
+    "cow",
+    "floating",
+    "new",
+    "space"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 958,
+   "size": [
+    2.922,
+    3.24,
+    2.814
+   ],
+   "glb": "models/SP_CowBubble_01.glb",
+   "thumb": "thumbs/SP_CowBubble_01.png",
+   "parts": {
+    "Cow": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Cow",
+     "short": "Cow",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/SP_CowBubble_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Coat",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Patches",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Hooves",
+     "swatch": 36,
+     "hex": "#4A3322"
+    },
+    {
+     "part": "Muzzle and udder",
+     "swatch": 16,
+     "hex": "#EFB3AC"
+    }
+   ]
+  },
+  {
+   "id": "SP_Duck_01",
+   "name": "Rubber duck",
+   "type": "space/oddity/duck",
+   "tags": [
+    "blue",
+    "duck",
+    "floating",
+    "new",
+    "pink",
+    "rubber",
+    "space",
+    "toy",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 932,
+   "size": [
+    0.073,
+    0.078,
+    0.112
+   ],
+   "glb": "models/SP_Duck_01.glb",
+   "thumb": "thumbs/SP_Duck_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body and head",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Upper bill",
+     "swatch": 100,
+     "hex": "#E8922A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {}
+    },
+    {
+     "name": "Pink",
+     "hex": "#EFB3AC",
+     "swap": {
+      "42": "#EFB3AC"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "42": "#2F5F8F"
+     }
     }
    ]
   },
@@ -174437,6 +177360,191 @@
      "part": "Ice",
      "swatch": 37,
      "hex": "#7C8088"
+    }
+   ]
+  },
+  {
+   "id": "SP_Rock_01",
+   "name": "Small space rock",
+   "type": "space/rock/asteroid",
+   "tags": [
+    "asteroid",
+    "drifting",
+    "new",
+    "rock",
+    "small",
+    "space"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 80,
+   "size": [
+    1.746,
+    1.276,
+    1.407
+   ],
+   "glb": "models/SP_Rock_01.glb",
+   "thumb": "thumbs/SP_Rock_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Surface",
+     "swatch": 53,
+     "hex": "#8A8A85"
+    }
+   ]
+  },
+  {
+   "id": "SP_Rock_02",
+   "name": "Long space rock",
+   "type": "space/rock/asteroid",
+   "tags": [
+    "asteroid",
+    "craters",
+    "drifting",
+    "new",
+    "rock",
+    "space"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 320,
+   "size": [
+    6.21,
+    2.826,
+    3.852
+   ],
+   "glb": "models/SP_Rock_02.glb",
+   "thumb": "thumbs/SP_Rock_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Surface",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    },
+    {
+     "part": "Craters",
+     "swatch": 36,
+     "hex": "#4A3322"
+    }
+   ]
+  },
+  {
+   "id": "SP_Rock_03",
+   "name": "Large space rock",
+   "type": "space/rock/asteroid",
+   "tags": [
+    "asteroid",
+    "craters",
+    "drifting",
+    "large",
+    "new",
+    "rock",
+    "space"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 320,
+   "size": [
+    9.525,
+    9.847,
+    8.358
+   ],
+   "glb": "models/SP_Rock_03.glb",
+   "thumb": "thumbs/SP_Rock_03.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Crater faces",
+     "swatch": 19,
+     "hex": "#8C8C88"
+    },
+    {
+     "part": "Surface",
+     "swatch": 31,
+     "hex": "#B9B6B0"
+    }
+   ]
+  },
+  {
+   "id": "SP_RockCluster_01",
+   "name": "Rock cluster",
+   "type": "space/rock/cluster",
+   "tags": [
+    "asteroid",
+    "cluster",
+    "drifting",
+    "new",
+    "rocks",
+    "space"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 560,
+   "size": [
+    6.637,
+    5.808,
+    2.712
+   ],
+   "glb": "models/SP_RockCluster_01.glb",
+   "thumb": "thumbs/SP_RockCluster_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Small warm rocks",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    },
+    {
+     "part": "Large rock",
+     "swatch": 53,
+     "hex": "#8A8A85"
+    },
+    {
+     "part": "Small cold rocks",
+     "swatch": 31,
+     "hex": "#B9B6B0"
+    }
+   ]
+  },
+  {
+   "id": "SP_Comet_01",
+   "name": "Comet",
+   "type": "space/rock/comet",
+   "tags": [
+    "comet",
+    "ice",
+    "new",
+    "space",
+    "tail"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 520,
+   "size": [
+    19.145,
+    7.036,
+    4.2
+   ],
+   "glb": "models/SP_Comet_01.glb",
+   "thumb": "thumbs/SP_Comet_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Icy head",
+     "swatch": 110,
+     "hex": "#B5D3CE"
     }
    ]
   },

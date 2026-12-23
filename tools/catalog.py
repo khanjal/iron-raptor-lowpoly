@@ -27,6 +27,8 @@ DEER_TYPE = "animals/wild/deer"
 BOULDER_TYPE = "nature/rocks/boulder"
 CACTUS_TYPE = "nature/plants/cactus"
 TOWN_HOUSE = "building/town/house"
+MOBILE_SINGLE_1, MOBILE_SINGLE_2, MOBILE_SINGLE_3 = "GB_MobileHome_Single_01", "GB_MobileHome_Single_02", "GB_MobileHome_Single_03"
+MOBILE_DOUBLE_1 = "GB_MobileHome_Double_01"
 RED_BRICK = "Red brick"
 
 LABEL_AND_CAP = "Label and cap"
@@ -109,6 +111,16 @@ HELD_CLIPS = ("SitDown", "StandUp")   # one-shot clips that stay in their last p
 # ===== How to build ==============================================================================================
 # kind "static": run the art script `script` with `globals`, keep the models in `ids`.
 # kind "people" / "animals" / "critters": one model at a time, then its clips; the dict maps the art script's key to the model id.
+# the space models that have color presets, named once
+_CAR = "SP_CarAstronaut_01"
+_SPACEMAN = "SP_Astronaut_01"
+_DUCK = "SP_Duck_01"
+_SATELLITE = "SP_Satellite_01"
+_TANK = "SP_Junk_Tank_01"
+_STAGE = "SP_RocketStage_01"
+
+_ASTEROID = "space/rock/asteroid"
+
 BUILD = {
     "cars_fresh": {"script": "fresh_site.py",
                    "ids": ["GV_Sedan_Blue_01", "GV_Sedan_Red_Damaged_01", "GV_Taxi_Yellow_01", "GV_Van_Brown_01", "GV_Police_Sheriff_01", "GV_Ambulance_White_01",
@@ -125,6 +137,8 @@ BUILD = {
     "ship_ufo": {"script": "ufo.py", "ids": ["SH_AbductionUfo_01"]},
     "ship_grey_saucer": {"script": "saucer.py", "ids": ["SH_GreySaucer_01"]},
     "planets": {"script": "planets.py", "ids": ["SP_Earth_Day_01", "SP_Earth_Night_01", "SP_Moon_01"]},
+    "space_set": {"script": "space_set.py",
+                  "ids": ["SP_Telescope_Hubble_01", "SP_Telescope_Webb_01", "SP_Probe_Voyager_01", "SP_Satellite_Sputnik_01", "SP_Station_01", "SP_Rover_01", _SATELLITE, "SP_Rock_01", "SP_Rock_02", "SP_Rock_03", "SP_RockCluster_01", "SP_Junk_Panel_01", "SP_Junk_Bolt_01", _TANK, _STAGE, "SP_Glove_01", _SPACEMAN, _CAR, "SP_CowBubble_01", "SP_Comet_01", _DUCK]},
     "ship_saucer": {"script": "vehicles.py", "globals": {"VEHICLE_LIST": ["ship"]}, "ids": ["GV_CrashedShip_01"]},
     "ship_hulls": {"script": "ship_hulls.py", "ids": ["GV_ShipEgg_01", "GV_ShipFreighter_01"]},
     "ship_props": {"script": "ship_props.py", "ids": ["GV_ShipLockers_01", "GV_ShipPod_01", "GV_ShipJars_01", "GV_ShipConduit_01", "GV_ShipHoloTable_01", "GV_ShipCouch_01",
@@ -203,6 +217,8 @@ BUILD = {
     "big_tower": {"script": "glass_tower.py", "ids": ["GB_Skyscraper_01"]},
     "houses": {"script": "houses.py", "ids": ["GB_House_Cape_01", "GB_House_Ranch_01", "GB_House_Bungalow_01", "GB_House_Colonial_01",
                                              "GB_House_Foursquare_01", "GB_House_RowHouse_01"]},
+    "mobile_homes": {"script": "mobile_homes.py", "ids": [MOBILE_SINGLE_1, MOBILE_SINGLE_2, MOBILE_SINGLE_3,
+                                                          MOBILE_DOUBLE_1]},
     "veg": {"script": "vegetation.py", "globals": {"VEG_LIST": ["oak", "pine"]}, "ids": ["FM_TreeOak_01", "FM_TreePine_01"]},
     "insects": {"kind": "critters", "clips": ["Idle"],      # the clips come from art/scripts/insect_anim.py: Fly, Walk or Hop as well, by what the insect does
                     "critters": {"Ladybug": "GN_Ladybug_01", "Beetle": "GN_Beetle_01", "Firefly": "GN_Firefly_01", "Honeybee": "GN_Honeybee_01", "Butterfly_Blue": "GN_Butterfly_Blue_01",
@@ -747,7 +763,104 @@ PAINTS.update({
         "Painted white": ("#E9E6DC", "#A9A398", "#3A3F4A", "#2B3A55"),
         "Painted blue": ("#6E8698", "#EAE4D4", "#56595E", "#D9A441")}),
 })
+
+# The mobile homes (art/scripts/mobile_homes.py): the houses' section names where the part is the same; both floors and, to keep within the
+# ten sections, the skirt and the steps share a box where a home has more parts than boxes.
+LOWER_WALLS, STRIPE, RUST_STREAKS = "Lower walls", "Stripe", "Rust streaks"
+SKIRT, DECK_AND_STEPS, SKIRT_AND_STEPS = "Skirt", "Deck and steps", "Skirt and steps"
+FLOORS = "Floors"
+SUN_FADED, SUN_BLEACHED = "Sun-faded", "Sun-bleached"
+
+
+def _mobile(base, outside, inside, presets):
+    """A mobile home's paints: `outside` [(section, swatch or swatches)], then the walls inside, the room doors and both floors. presets: {name:
+    colours in the order of `outside`, None for one left as built}. Rust streaks a preset leaves out take the upper wall's colour: not seen."""
+    parts = dict(outside)
+    parts.update({INSIDE_WALLS: inside, ROOM_DOORS: "wood_light", FLOORS: (HOUSE_FLOOR, "office_grey")})
+    out = {}
+    for name, colours in presets.items():
+        given = {section: colour for (section, _), colour in zip(outside, colours) if colour}
+        if RUST_STREAKS in parts:
+            given.setdefault(RUST_STREAKS, given[OUTER_WALLS])
+        out[name] = {"set": given}
+    return {"base": base, "parts": parts, "presets": out}
+
+
+def _sided_home(walls, roof, door, shutters):
+    """The outside sections of a home with shutters and wooden steps."""
+    return [(OUTER_WALLS, walls), (TRIM_AND_FRAMES, ("paint_white", "label_white")), (ROOF, roof), (DOOR_PART, door), (SHUTTERS, shutters),
+            (SKIRT, "fabric_grey"), (DECK_AND_STEPS, "wood_grey")]
+
+
+PAINTS.update({
+    MOBILE_SINGLE_1: _mobile("Cream", _sided_home("cream", "fabric_brown", "book_green", "roof_green"), "linen", {
+        "Blue": ("#8FAEC4", "#F1EDE2", "#4A4C52", "#8E2F2A", "#2B3A55", "#6A727C"),
+        "Sage": ("#A8BDA0", "#F1EDE2", "#5A4630", "#6B4A2E", "#2F4F3A"),
+        "Clay": ("#C98E6B", "#EAE0CC", "#3F4A38", "#2B3A55", "#7A3428", "#8A7B6C"),
+        "White": ("#E9E7DF", "#BFC3C4", "#3A3F4A", "#2F5F8F", "#2E2E32", "#7C8083"),
+        SUN_FADED: ("#E6DFCB", "#DDDAD0", "#96847A", "#6F8F7C", "#7E8C80", "#A6A8AA", "#A8A298"),
+        SUN_BLEACHED: ("#EBE8DF", "#E2E0DA", "#A8A29C", "#93A79A", "#9BA49D", "#B5B6B6", "#BAB6AE")}),
+    MOBILE_SINGLE_2: _mobile("White and tan", [
+        (OUTER_WALLS, "paint_white"), (LOWER_WALLS, "tan"), (STRIPE, "roof_red"), (TRIM_AND_FRAMES, ("grey_suit", "beard_grey")),
+        (ROOF, "siding_grey"), (DOOR_PART, "rust"), (SKIRT_AND_STEPS, ("fabric_grey", "fur_grey"))], "wood_dark", {
+        "Aqua": ("#E9E7DF", "#5FA5A0", "#2F5F6B", "#6E7378", "#B8BDC0", "#2F5F6B"),
+        "Avocado": ("#E9DFC0", "#8E8F5A", "#5A4630", "#5A5040", "#A8A498", "#6B4A2E"),
+        "Gold": ("#EFE8D2", "#C9A23E", "#6B4A2E", "#6A4E36", "#B5A88E", "#8E2F2A"),
+        "Blue": ("#E6E8EA", "#5F7FA0", "#2B3A55", "#4A4C52", "#AEB4BA", "#2B3A55"),
+        "Brown": ("#D9CDB4", "#7A5A44", "#D9741F", "#4A3A2E", "#8B8578", "#4A3A2E"),
+        SUN_FADED: ("#E2E0D8", "#CBB595", "#A87A70", "#8A8E92", "#B6BABC", "#B08A74", "#A4A6A8"),
+        SUN_BLEACHED: ("#E9E8E2", "#D6C9B4", "#BDA29C", "#A4A7AA", "#C6C8C9", "#C2A998", "#B8B9BA")}),
+    MOBILE_SINGLE_3: _mobile("White and teal", [
+        (OUTER_WALLS, "paper"), (LOWER_WALLS, "trailer_teal"), (TRIM_AND_FRAMES, ("fur_grey", "beard_grey")), (ROOF, "siding_grey"),
+        (DOOR_PART, "paint_yellow"), (RUST_STREAKS, "egg_white"), (SKIRT_AND_STEPS, ("dead_wood", "wood_grey"))], "wood_dark", {
+        "Rose": ("#EFE6DA", "#C27C7E", "#7A5C5E", "#B8A9A6", "#F1EDE2"),
+        "Butter": ("#F2E8C4", "#7A9A5A", "#6E5F4C", "#BDB49C", "#8E2F2A"),
+        "Sky": ("#E8EEF0", "#6F8FB0", "#7C8A96", "#AEB4BA", "#B23A33"),
+        "Mint": ("#E4EFE4", "#7FAE8E", "#5E7466", "#B4C0B2", "#2F5A3A"),
+        SUN_FADED: ("#E8E6DD", "#9FBBB8", "#A4A4A0", "#B6BABC", "#D6C088", None, "#94908A"),
+        SUN_BLEACHED: ("#ECEBE6", "#BCC9C6", "#B6B6B2", "#C6C8C9", "#DDD0AC", None, "#A8A5A0"),
+        "Worn, rusty": ("#D9D2C0", "#5F8480", "#77706A", "#8A8478", "#B8953E", "#8A4B2A", "#5F574E")}),
+    MOBILE_DOUBLE_1: _mobile("Blue", _sided_home("siding_blue", "shingle", "barn_red", "navy"), "linen", {
+        "Tan": ("#C9B58E", "#F1EDE2", "#5B4636", "#2F5A3A", "#5B4636", "#8B8578"),
+        "Sage": ("#A8BDA0", "#F1EDE2", "#4A3A2E", "#6B4A2E", "#2F4F3A"),
+        "White": ("#E9E7DF", "#BFC3C4", "#3A3F4A", "#2F5F8F", "#2E2E32", "#7C8083"),
+        "Gray": ("#9DA1A3", "#E9E7DF", "#2E2E32", "#C9A23E", "#3A3F4A", "#6E6F73"),
+        SUN_FADED: ("#B6C4CD", "#DDDAD0", "#8E9092", "#A87A70", "#7E889A", "#A6A8AA", "#A8A298"),
+        SUN_BLEACHED: ("#CDD4D8", "#E2E0DA", "#A8A8A8", "#BDA29C", "#A0A7B2", "#B5B6B6", "#BAB6AE")}),
+})
 PAINTS.update(_people_paints())
+# the Reptilian's hide after real reptiles (docs/assets/briefs/reptilian.md): back and sides take one box, each preset shading the sides apart (`also`);
+# the teeth, the mouth line and the eye rims keep their colours
+PAINTS["GP_Reptilian_01"] = _coat_paints("Forest", {"Back and sides": ("roof_green", "mould"), "Bands": "dark_brown", "Belly": "wallpaper",
+                                                   "Belly lines": "tan_uniform", "Horns and claws": ("dead_wood", "horn_cream"), "Eyes": "paint_yellow"}, {
+    "Desert sand": (("#A87F52", "#6E4A30", "#EBDDB9", "#C9AE7E", "#7E654A", "#C2641C"), {"mould": "#C6A270", "horn_cream": "#EFE6CC"}),
+    "River gray-green": (("#47564F", "#27312C", "#C4C6A8", "#989C80", "#53564E", "#C8AE34"), {"mould": "#6C7D70", "horn_cream": "#C9C5AE"}),
+    "Black with red bands": (("#1F1D20", "#B23A2C", "#8C6456", "#5E403A", "#2C2729", "#E69A24"), {"mould": "#36302F", "horn_cream": "#B9AC98"}),
+    "Pale cave": (("#D5C3B8", "#B98F8A", "#F3E8DE", "#D8C0B4", "#C3B0A0", "#94302A"), {"mould": "#E5D5CA", "horn_cream": "#F4EDDF"}),
+})
+
+
+def _space_paints(base, parts, part, presets):
+    """A PAINTS entry that repaints one part: each preset is the swatch that part takes."""
+    return {"base": base, "parts": parts, "presets": {name: {"set": {part: swatch}} for name, swatch in presets.items()}}
+
+
+_SILVER, _DARK, _WHITE = "metal_galv", "metal_dark", "enamel_white"
+PAINTS.update({
+    _CAR: _space_paints("Red", {"Body": "cloth_red", "Floor and dash": _DARK, "Tires": "rubber", "Seats": "leather_brown",
+                                                "Trim and hubs": _SILVER}, "Body", {"Blue": "truck_blue", "Yellow": "paint_yellow", "White": "paint_white"}),
+    _SPACEMAN: _space_paints("White", {"Suit": "porcelain", "Backpack and cuffs": "office_grey", "Rings and fittings": _SILVER, "Boots": _DARK},
+                                     "Suit", {"Orange": "basket_orange", "Blue": "truck_blue"}),
+    _DUCK: _space_paints("Yellow", {"Body and head": "paint_yellow", "Upper bill": "food_orange"},
+                                "Body and head", {"Pink": "pink", "Blue": "truck_blue"}),
+    _SATELLITE: _space_paints("Gold", {"Body": "gold", "Solar panels": "navy", "Panel lines and arms": _SILVER, "Dish": _WHITE},
+                                     "Body", {"Silver": "office_grey"}),
+    _TANK: _space_paints("Orange", {"Tank shell": "copper", "Straps": _DARK, "Valve and pipe": _SILVER},
+                                     "Tank shell", {"White": "paint_white", "Green": "tractor_green"}),
+    _STAGE: _space_paints("Silver", {"Tank skin": _WHITE, "Bands and spheres": _SILVER, "Nozzle and scorching": "rust_dark",
+                                                  "Inner wall and mount": _DARK, "Aft rim and throat": "black"},
+                                       "Bands and spheres", {"Red bands": "cloth_red", "Blue bands": "truck_blue"}),
+})
 
 
 # nature: rocks, cave and ice (the colour table of docs/assets/briefs/nature.md)
@@ -1201,6 +1314,27 @@ _a("SH_GreySaucer_01", "Grey saucer shuttle", "vehicles/ship/grey-saucer", "sci-
 _a("SP_Earth_Day_01", "Earth by day", "space/planet/earth", "space planet earth globe world day continents clouds sky orbit blue new", "sp-earth")
 _a("SP_Earth_Night_01", "Earth at night", "space/planet/earth", "space planet earth globe world night city lights clouds orbit dark new", "sp-earth")
 _a("SP_Moon_01", "Moon", "space/moon/moon", "space moon lunar craters seas sky orbit grey new")
+_a("SP_Telescope_Hubble_01", "Hubble space telescope", "space/craft/telescope", "space telescope hubble orbit silver panels new")
+_a("SP_Telescope_Webb_01", "James Webb space telescope", "space/craft/telescope", "space telescope webb mirror gold sunshield new")
+_a("SP_Probe_Voyager_01", "Voyager probe", "space/craft/probe", "space probe voyager dish boom golden record new")
+_a("SP_Satellite_Sputnik_01", "Sputnik", "space/craft/satellite", "space satellite sputnik ball aerials retro new")
+_a("SP_Station_01", "Space station", "space/craft/station", "space station orbit modules solar arrays new")
+_a("SP_Rover_01", "Rover", "space/craft/rover", "space rover mars wheels camera collectible new")
+_a(_SATELLITE, "Satellite", "space/craft/satellite", "space satellite panels dish blinking lamp new")
+_a("SP_Rock_01", "Small space rock", _ASTEROID, "space rock asteroid small drifting new")
+_a("SP_Rock_02", "Long space rock", _ASTEROID, "space rock asteroid craters drifting new")
+_a("SP_Rock_03", "Large space rock", _ASTEROID, "space rock asteroid large craters drifting new")
+_a("SP_RockCluster_01", "Rock cluster", "space/rock/cluster", "space rocks asteroid cluster drifting new")
+_a("SP_Junk_Panel_01", "Broken panel", "space/junk/panel", "space junk debris bent solar panel new")
+_a("SP_Junk_Bolt_01", "Lost bolt", "space/junk/bolt", "space junk debris bolt new")
+_a(_TANK, "Drifting tank", "space/junk/tank", "space junk debris fuel tank new")
+_a(_STAGE, "Spent rocket stage", "space/junk/rocket-stage", "space junk rocket stage booster engine new")
+_a("SP_Glove_01", "Lost glove", "space/junk/glove", "space junk astronaut glove lost new")
+_a(_SPACEMAN, "Waving astronaut", "space/oddity/astronaut", "space astronaut spacesuit waving floating new")
+_a(_CAR, "Astronaut in a sports car", "space/oddity/car", "space astronaut red open sports car headlights new")
+_a("SP_CowBubble_01", "Cow in a bubble", "space/oddity/cow", "space cow bubble floating abduction new")
+_a("SP_Comet_01", "Comet", "space/rock/comet", "space comet ice tail new")
+_a(_DUCK, "Rubber duck", "space/oddity/duck", "space rubber duck yellow toy floating new")
 _a("GV_CrashedShip_01", "Crashed saucer", "vehicles/ship/crashed-saucer", "sci-fi alien ship saucer landed crashed walkable interior ramp grey cyan damaged")
 _a("GV_ShipEgg_01", "Egg ship", "vehicles/ship/egg", "sci-fi alien ship egg gold violet landed walkable interior ramp legs new")
 _a("GV_ShipFreighter_01", "Freighter ship", "vehicles/ship/freighter", "sci-fi alien ship freighter cargo containers landed walkable interior ramp legs new")
@@ -1346,7 +1480,7 @@ _a("GP_FbiAgentF_01", "FBI agent, woman", "people/law/fbi-agent", "urban governm
 _a("GP_Mib_01", "Man in Black", "people/law/mib", "urban government adult man suit tie black sunglasses conspiracy human")
 _a("GP_Nordic_01", "Nordic alien", "people/alien/nordic", "sci-fi alien tall pale blond robe glow humanoid")
 _a("GP_Shadow_01", "Shadow entity", "people/alien/shadow", "sci-fi alien tall dark glow horror humanoid")
-_a("GP_Reptilian_01", "Reptilian alien", "people/alien/reptilian", "sci-fi alien green scaled tail crest humanoid")
+_a("GP_Reptilian_01", "Reptilian alien", "people/alien/reptilian", "sci-fi alien green scaled tail horns lizard humanoid")
 # appliances and storage that open
 _a("GI_Fridge_01", "Fridge, two-door", FRIDGE_TYPE, "classic kitchen white new cold two-door freezer-top", "fridge")
 _a("GI_Fridge_Modern_01", "Fridge, French door", FRIDGE_TYPE, "modern kitchen steel new cold french-door bottom-freezer drawer", "fridge")
@@ -1560,6 +1694,11 @@ _a("GB_House_Bungalow_01", "Bungalow", TOWN_HOUSE, "suburban urban craftsman hou
 _a("GB_House_Colonial_01", "Colonial house", TOWN_HOUSE, "suburban town house home siding shutters chimneys two-story interior enterable walk-through stairs new")
 _a("GB_House_Foursquare_01", "Foursquare house", TOWN_HOUSE, "suburban urban house home porch dormer pyramid-roof two-story interior enterable walk-through stairs new")
 _a("GB_House_RowHouse_01", "Row house", TOWN_HOUSE, "urban town house home brick stoop cornice terrace three-story interior enterable walk-through stairs new")
+MOBILE_HOME = "building/town/mobile-home"
+_a(MOBILE_SINGLE_1, "Mobile home, 1990s", MOBILE_HOME, "trailer-park rural house home single-wide siding shutters deck one-story interior enterable walk-through new")
+_a(MOBILE_SINGLE_2, "Mobile home, 1970s", MOBILE_HOME, "trailer-park rural house home single-wide metal stripe awning one-story interior enterable walk-through weathered")
+_a(MOBILE_SINGLE_3, "Mobile home, old", MOBILE_HOME, "trailer-park rural house home single-wide retro hitch awning one-story interior enterable walk-through weathered")
+_a(MOBILE_DOUBLE_1, "Double-wide mobile home", MOBILE_HOME, "trailer-park rural suburban house home double-wide porch shutters one-story interior enterable walk-through new")
 _a("GB_SchoolWing_01", "School wing", "building/civic/school", "school town brick two-story interior enterable walk-through stairs elevator new")
 _a("GB_UniversityHall_01", "University hall", "building/civic/university", "town university college lecture theater stone columns three-story interior enterable walk-through stairs elevator new")
 _a("GB_Skyscraper_01", "Glass tower", "building/civic/skyscraper", "urban office skyscraper tower glass twenty-four-story interior enterable walk-through stairs elevators terrace new")
