@@ -17,6 +17,7 @@ for (const a of doc.assets) {
   // one canvas, so the models are rendered, saved and replaced one at a time
   await v.load(asset); // NOSONAR: one canvas, so the models are rendered one at a time
   v.setPlaying(false);
+  v.setLights(!Object.values(a.parts).some((p) => p.kind === 'lamp')); // hidden lamps are pictured unlit, in full daylight
   if (v.mixer) v.mixer.update(0); // the Idle pose at time 0
   if (FROM_BELOW.has(a.id)) {
     v.camera.position.y = 2 * v.controls.target.y - v.camera.position.y; // snapshot() turns it to the model
