@@ -155,15 +155,16 @@ def seated(rig, t):
         else:
             ankle.y += 0.04 - thigh * math.sin(math.radians(SEAT_THIGH))
         plant_foot(rig, side, ankle, fit["toe"] if fit else 0.0)
-    turn(rig, "spine_01", x=0.5 * breath)
-    turn(rig, "spine_02", x=1.0 * breath)
+    lean = fit["lean"] if fit else 0                          # forward, for the forearms to get past a belly
+    turn(rig, "spine_01", x=0.6 * lean + 0.5 * breath)
+    turn(rig, "spine_02", x=0.4 * lean + 1.0 * breath)
     turn(rig, "spine_03", x=1.4 * breath, z=-0.6 * sway)
-    turn(rig, "Head", x=2.0 * math.sin(w - 0.8), z=4.0 * math.sin(w - 0.4))
+    turn(rig, "Head", x=-0.8 * lean + 2.0 * math.sin(w - 0.8), z=4.0 * math.sin(w - 0.4))
     for side, sgn in (("l", 1), ("r", -1)):
         turn(rig, f"clavicle_{side}", y=sgn * 2.0 * breath)
         kit_hands.close(rig, sgn, "relaxed")
     for n, side in enumerate("lr"):
-        gp_seat.lay_hand(rig, side, gp_seat.depths(rig)[n], clear=fit["clear"][n] if fit else 0.0, breath=0.003 * breath)
+        gp_seat.lay_hand(rig, side, gp_seat.depths(rig)[n], breath=0.003 * breath, place=fit["arm"][n] if fit else gp_seat.REST)
 
 
 # where the wrists are with a crate held at the belly: out from the middle, ahead of the hip, over the hip joint

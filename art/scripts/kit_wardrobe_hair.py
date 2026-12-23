@@ -380,7 +380,9 @@ def full_beard(colour="hair_grey", lips="wood_dark"):
 
         def chosen(c):
             z = c.z - chin
-            return z < .108 and (z < .055 or c.y < y0 - .020)
+            round_the_head = math.degrees(math.atan2(abs(c.x), y0 + .006 - c.y))          # 0 ahead, 90 the ear
+            sideburn = z < .165 and 55 <= round_the_head <= 88                            # up in front of the ear to the hair
+            return sideburn or (z < .108 and (z < .055 or c.y < y0 - .020))
 
         head_cover(f, head, chosen, colour, .017)
         head["hat"] = line

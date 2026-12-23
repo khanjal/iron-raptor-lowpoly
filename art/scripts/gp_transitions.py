@@ -72,7 +72,7 @@ SIT_DOWN = Move(
 STAND_UP = Move(
     seconds=1.4, start="Sit", end="Idle",
     feet={"floor": {"l": (0.04, 0.22, 0.022), "r": (0.22, 0.4, 0.022)}, "dangle": {"l": (0.24, 0.62, 0.0), "r": (0.26, 0.64, 0.0)}},
-    hop=(((0.2, 0.0), (0.64, 0.82), (1.1, 1.0)), ((0.2, 0.0), (0.42, -0.3), (0.64, 0.0), (1.22, 1.0))),
+    hop=(((0.2, 0.0), (0.64, 0.82), (1.1, 1.0)), ((0.2, 0.0), (0.42, -0.05), (0.64, 0.0), (1.22, 1.0))),
     y=((0.4, 0.0), (1.1, 1.0)),
     z=((0.56, 0.0), (1.34, 1.0)),
     bump=((0.3, 0.0), (0.55, 0.012), (0.8, 0.0), (1.15, -0.008), (1.4, 0.0)),
@@ -177,11 +177,11 @@ def _ride_over(rig, gp, fit, pressed, ankles, airborne, plant):
     """Raise the hips, and with them feet that have left the floor, until nothing from the waist to the knees is in the seat."""
     body = gp_seat.Body(rig)
     body.press(pressed)
-    for _ in range(6):
+    for _ in range(10):
         rise = gp_seat.short_of(rig, body, fit["chair"] - fit["offset"])
         if rise <= 0.001:
             return
-        up = 1.2 * rise / rig.scale.x
+        up = 2.0 * rise / rig.scale.x                        # the thigh over the front edge rises less than the hip does
         gp.turn(rig, "pelvis", shift=(0.0, 0.0, up))
         for side, _ in SIDES:
             ankles[side].z += up * airborne[side]
@@ -195,9 +195,9 @@ def _hands(rig, move, s, fit, moment):
     for n, side in enumerate("lr"):
         if moment in (0.0, 1.0):                              # the ends are the loops' own poses
             if weight > 0.0:
-                gp_seat.lay_hand(rig, side, gp_seat.depths(rig)[n], clear=fit["clear"][n])
+                gp_seat.lay_hand(rig, side, gp_seat.depths(rig)[n], place=fit["arm"][n])
             continue
-        gp_seat.keep_hand_out(rig, arms, side, gp_seat.depths(rig)[n], weight, fit["clear"][n] * weight, fit["chair"] - fit["offset"])
+        gp_seat.keep_hand_out(rig, arms, side, gp_seat.depths(rig)[n], weight, fit["chair"] - fit["offset"], fit["arm"][n])
 
 
 def play(rig, t, gp, move):
@@ -233,7 +233,7 @@ ABOUT = {
     "offset": "how far BEHIND the standing root the Sit root is. Play SitDown at the standing root; when it ends, move the root back by offset and start Sit. To get up, move the root forward by offset and start StandUp.",
     "chair": "the chair seat's centre, measured forward from the Sit root (negative: behind it)",
     "seat": "the seat top's height above the floor; the measurements hold for a seat 0.42 m wide (x) and 0.404 m deep, with the backrest's face 0.164 m behind its centre",
-    "dangle": "true: the feet do not reach the floor sitting (nothing to do; it is in the clips)",
+    "dangle": "true: legs too short to keep the feet down: they leave the floor in SitDown and StandUp; sitting, the toes reach down where they can (nothing to do; it is in the clips)",
     "events": "SitDown seat: the weight reaches the seat. StandUp off: the body leaves the seat.",
 }
 
