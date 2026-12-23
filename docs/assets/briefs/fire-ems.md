@@ -56,8 +56,9 @@ extended). Budget 7,000 to 14,000 triangles.
 
 ## The models
 
-Group 1 is built (`rescue_vehicles.py`, `rescue_pumper.py`, shared parts in `rescue_parts.py`). Group 2 (`rescue_fire2.py`,
-`rescue_staff.py`) is written but **not yet built, looked at or tested**.
+All ten are built: the ambulances and pumper from `rescue_vehicles.py` and `rescue_pumper.py`, the other six from
+`rescue_fire2.py` and `rescue_staff.py`, with shared parts in `rescue_parts.py`. The pumper's rear crew doors end flat above
+the wheel arch.
 
 | Model | Parts that move or hold things | Attached to |
 | --- | --- | --- |

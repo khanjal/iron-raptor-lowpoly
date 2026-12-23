@@ -1,0 +1,246 @@
+{
+ "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
+ "id": "GV_Fire_Classic_01",
+ "space": "blender",
+ "parts": {
+  "Wheel_FL": {
+   "kind": "spin",
+   "axis": "x",
+   "pivot": [
+    0.998,
+    -2.45,
+    0.5
+   ],
+   "limit": 360.0,
+   "rest": 0.0
+  },
+  "Wheel_FR": {
+   "kind": "spin",
+   "axis": "x",
+   "pivot": [
+    -0.998,
+    -2.45,
+    0.5
+   ],
+   "limit": 360.0,
+   "rest": 0.0
+  },
+  "Wheel_RL": {
+   "kind": "spin",
+   "axis": "x",
+   "pivot": [
+    0.998,
+    2.0,
+    0.5
+   ],
+   "limit": 360.0,
+   "rest": 0.0
+  },
+  "Wheel_RR": {
+   "kind": "spin",
+   "axis": "x",
+   "pivot": [
+    -0.998,
+    2.0,
+    0.5
+   ],
+   "limit": 360.0,
+   "rest": 0.0
+  },
+  "Hood": {
+   "kind": "hinge",
+   "axis": "x",
+   "pivot": [
+    0.0,
+    -1.55,
+    1.33
+   ],
+   "limit": -55.0,
+   "rest": 0.0
+  },
+  "Door_FL": {
+   "kind": "hinge",
+   "axis": "z",
+   "pivot": [
+    0.958,
+    -1.25,
+    1.05
+   ],
+   "limit": -80.0,
+   "rest": 0.0
+  },
+  "Door_FR": {
+   "kind": "hinge",
+   "axis": "z",
+   "pivot": [
+    -0.958,
+    -1.25,
+    1.05
+   ],
+   "limit": 80.0,
+   "rest": 0.0
+  },
+  "Bell": {
+   "kind": "hinge",
+   "axis": "x",
+   "pivot": [
+    0.0,
+    -1.53,
+    1.98
+   ],
+   "limit": 40.0,
+   "rest": 0.0
+  },
+  "Light_L": {
+   "kind": "lamp",
+   "axis": "x",
+   "pivot": [
+    0.0,
+    -1.35,
+    2.3
+   ],
+   "limit": 0.0,
+   "rest": 0.0
+  },
+  "Light_R": {
+   "kind": "lamp",
+   "axis": "x",
+   "pivot": [
+    0.0,
+    -3.0,
+    1.1
+   ],
+   "limit": 0.0,
+   "rest": 0.0
+  },
+  "Light_Rear_R": {
+   "kind": "lamp",
+   "axis": "x",
+   "pivot": [
+    0.0,
+    3.87,
+    1.45
+   ],
+   "limit": 0.0,
+   "rest": 0.0
+  },
+  "Light_Rear_L": {
+   "kind": "lamp",
+   "axis": "x",
+   "pivot": [
+    0.0,
+    3.87,
+    1.45
+   ],
+   "limit": 0.0,
+   "rest": 0.0
+  }
+ },
+ "slots": {
+  "Seat_1": {
+   "position": [
+    0.5,
+    -0.62,
+    1.245
+   ],
+   "size": [
+    0.5,
+    0.5,
+    1.08
+   ],
+   "part": null,
+   "facing": 0
+  },
+  "Seat_2": {
+   "position": [
+    -0.5,
+    -0.62,
+    1.245
+   ],
+   "size": [
+    0.5,
+    0.5,
+    1.08
+   ],
+   "part": null,
+   "facing": 0
+  }
+ },
+ "emitters": {
+  "Light_Lamp1_L": {
+   "kind": "light",
+   "position": [
+    0.0,
+    -1.35,
+    2.2
+   ],
+   "colour": "red",
+   "range": 1.0,
+   "intensity": 0.04,
+   "flicker": false,
+   "when": "on",
+   "shape": "point",
+   "part": "Light_L"
+  },
+  "Light_Lamp2_R": {
+   "kind": "light",
+   "position": [
+    -0.95,
+    -3.08,
+    1.1
+   ],
+   "colour": "red",
+   "range": 1.0,
+   "intensity": 0.04,
+   "flicker": false,
+   "when": "on",
+   "shape": "point",
+   "part": "Light_R"
+  },
+  "Light_Lamp3_Rear_R": {
+   "kind": "light",
+   "position": [
+    -1.0,
+    3.923,
+    1.45
+   ],
+   "colour": "red",
+   "range": 1.0,
+   "intensity": 0.04,
+   "flicker": false,
+   "when": "on",
+   "shape": "point",
+   "part": "Light_Rear_R"
+  },
+  "Light_Lamp4_L": {
+   "kind": "light",
+   "position": [
+    0.95,
+    -3.08,
+    1.1
+   ],
+   "colour": "red",
+   "range": 1.0,
+   "intensity": 0.04,
+   "flicker": false,
+   "when": "on",
+   "shape": "point",
+   "part": "Light_L"
+  },
+  "Light_Lamp5_Rear_L": {
+   "kind": "light",
+   "position": [
+    1.0,
+    3.923,
+    1.45
+   ],
+   "colour": "red",
+   "range": 1.0,
+   "intensity": 0.04,
+   "flicker": false,
+   "when": "on",
+   "shape": "point",
+   "part": "Light_Rear_L"
+  }
+ }
+}

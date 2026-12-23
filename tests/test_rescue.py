@@ -11,7 +11,9 @@ import unittest
 from tests.test_furniture_hinges import ROOT, accessor, add, read_glb, rotate, triangles
 
 MODELS = ROOT / "site" / "models"
-BUDGET = {"GV_Ambulance_TypeI_01": 9500, "GV_Ambulance_TypeII_01": 9000, "GV_Ambulance_TypeIII_01": 9500, "GV_Fire_Pumper_01": 10000}
+BUDGET = {"GV_Ambulance_TypeI_01": 9000, "GV_Ambulance_TypeII_01": 9000, "GV_Ambulance_TypeIII_01": 9000, "GV_Fire_Pumper_01": 10000}
+SECOND = {"GV_Fire_Ladder_01": 14000, "GV_Fire_Tanker_01": 10000, "GV_Fire_Brush_01": 6000, "GV_Fire_Chief_01": 6000,
+          "GV_Ambulance_Classic_01": 7000, "GV_Fire_Classic_01": 7000}
 AMBULANCES = ("GV_Ambulance_White_01", "GV_Ambulance_TypeI_01", "GV_Ambulance_TypeII_01", "GV_Ambulance_TypeIII_01")
 NODES = {"Light_L", "Light_R", "Light_C", "Light_Rear_L", "Light_Rear_R", "Light_Rear_C"}
 TOUCH = 0.004                                       # m: parts this close hold on to each other
@@ -207,6 +209,22 @@ def covered(word, things):
 
 
 class Rescue(unittest.TestCase):
+    def test_the_other_six(self):
+        entries = manifest()
+        for aid, most in SECOND.items():
+            with self.subTest(aid):
+                self.assertLessEqual(entries[aid]["triangles"], most)
+                self.assertIn("us", entries[aid]["tags"])
+                parts = model(aid)
+                self.assertEqual(loose(parts[""]), 1)
+                if aid != "GV_Fire_Chief_01":                    # the SUV's arches are the agency cars'
+                    for wheel in (n for n in parts if n.startswith("Wheel")):
+                        self.assertTrue(0.055 <= arch_gap(parts, wheel) <= 0.09, f"{wheel} {arch_gap(parts, wheel):.3f}")
+                for e in sidecar(aid)["emitters"].values():
+                    if e["kind"] == "light" and e["part"] in NODES:
+                        want = {"Light_C": "cool", "Light_Rear_C": "amber"}.get(e["part"], "red")
+                        self.assertEqual(e["colour"], want, e["part"])
+
     def test_no_lamp_or_window_on_the_lettering(self):
         for aid in LETTERED:
             if not (MODELS / f"{aid}.glb").exists():

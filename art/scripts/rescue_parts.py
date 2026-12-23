@@ -150,9 +150,9 @@ def arch_trim(p, s, hw, x_in, y, r, zb):
     fv.wheel_liner(p, s * x_in, s * (hw - 0.03), y, r, radius + 0.02, zb)
 
 
-def flush_door(p, role, s, hw, y0, y1, z0, z1, base, stripes=(), window=None, hinge_at=None, limit=110.0, trim=True):
+def flush_door(p, role, s, hw, y0, y1, z0, z1, base, stripes=(), window=None, hinge_at=None, limit=110.0, trim=True, proud=0.012):
     """A flat door flush in a side wall, hinged upright at its front edge and swinging out. window: (z_low, z_high)."""
-    pivot = (s * (hw + 0.012), y0 if hinge_at is None else hinge_at, (z0 + z1) / 2)
+    pivot = (s * (hw + proud), y0 if hinge_at is None else hinge_at, (z0 + z1) / 2)
     with p.part(role, pivot=pivot, kind=fv.HINGE, axis="z", limit=-limit * s):
         fv.hinge(p, role, "z", pivot, 0.012, z1 - z0 - 0.08, (-(z1 - z0) / 2 + 0.16, (z1 - z0) / 2 - 0.16), base, sides=6)
         ya, yb = y0 + fv.GAP, y1 - fv.GAP
@@ -198,14 +198,14 @@ def roof(p, colour, rings):
 
 
 # ----- wheels and running gear ----------------------------------------------------------------------------------------------------
-def wheels(p, axles, width, dual=()):
+def wheels(p, axles, width, dual=(), n=12):
     """axles: (y, radius, body half width). The tyres' outer faces are flush with the body's side."""
-    for n, (y, r, hw) in enumerate(axles):
+    for k, (y, r, hw) in enumerate(axles):
         for s, side in ((1, "L"), (-1, "R")):
-            role = f"Wheel_{'F' if n == 0 else 'R'}{side}{'' if n < 2 else n}"
+            role = f"Wheel_{'F' if k == 0 else 'R'}{side}{'' if k < 2 else k}"
             x = s * (hw - 0.012 - width / 2)
-            fv.wheel(p, role, x, y, r, width, n=12)
-            if n in dual:
+            fv.wheel(p, role, x, y, r, width, n=n)
+            if k in dual:
                 with p.part(role, pivot=(x, y, r), kind="spin", axis="x", limit=360.0):
                     p.loft_rings(fv.TYRE, fv._tyre_rings(x - s * (width + 0.03), y, r, r, width, 8))
         p.cyl(fv.BLK, (0, y, r), 0.07, 2 * (hw - 0.012) - width, n=8, axis="x")
@@ -239,12 +239,12 @@ def step(p, s, hw, y0, y1, z, frame_x=0.42):
         fv.span(p, fv.DARK, s * frame_x, s * (hw - 0.05), y - 0.025, y + 0.025, z - 0.07, z - 0.033)
 
 
-def rear_step(p, hw, y_body, frame_y, z0, z1, deep=0.28):
+def rear_step(p, hw, y_body, frame_y, z0, z1, deep=0.28, bars=9):
     """The rear bumper step, tied to the frame's ends."""
     fv.span(p, fv.TRIM, -hw, hw, y_body - 0.01, y_body + deep, z1 - 0.045, z1)
     fv.span(p, fv.DARK, -hw, hw, y_body + deep - 0.05, y_body + deep + 0.01, z0, z1 - 0.044)
-    for k in range(9):
-        x = -hw + 0.12 + (2 * hw - 0.24) * k / 8
+    for k in range(bars):
+        x = -hw + 0.12 + (2 * hw - 0.24) * k / (bars - 1)
         fv.span(p, fv.DARK, x - 0.015, x + 0.015, y_body + 0.04, y_body + deep - 0.06, z1 - 0.001, z1 + 0.004)
     for s in (-1, 1):
         fv.span(p, fv.DARK, s * 0.34, s * 0.42, frame_y - 0.1, y_body + deep - 0.03, z0 + 0.02, z1 - 0.044)
@@ -344,7 +344,7 @@ def cab(p, body, hw, y_cowl, y_back, floor, z_belt, z_roof, stripes=(), y_door_b
     door0 = y_cowl + 0.035
     door1 = y_back - 0.09 if y_door_back is None else y_door_back
     zb = floor - 0.07
-    win = (hw - 0.004, hw - 0.012) if upright else (hw - 0.045, hw - 0.095)
+    win = (hw - 0.024, hw - 0.034) if upright else (hw - 0.045, hw - 0.095)
     post, rail, roof_hw = (hw, hw, hw) if upright else (hw - 0.02, hw - 0.045, hw - 0.075)
     top = z_roof - 0.1
     for s, side in ((1, "L"), (-1, "R")):
@@ -356,16 +356,16 @@ def cab(p, body, hw, y_cowl, y_back, floor, z_belt, z_roof, stripes=(), y_door_b
                 mark = fv.rect(y0 + 0.004, y1 - 0.004, lo, hi)
                 fv.inlay(p, s, abs(x_out), (mark, [(colour, mark, [])]))
             for y in (door0 + 0.11, door0 + 0.19):                                   # the mirror's arms off the door
-                fv._rod(p, fv.BLK, (s * (hw - 0.02), y, z_belt - 0.07), (s * (hw + 0.14), door0 + 0.1, z_belt - 0.02), 0.022)
+                fv._rod(p, fv.BLK, (s * (hw - 0.02), y, z_belt - 0.15), (s * (hw + 0.14), door0 + 0.1, z_belt - 0.09), 0.022)
 
         fv.door(p, f"{fv.FRONT_DOOR}{side}", s, body, (s * (hw - fv.DOOR_R), door0, (zb + z_belt) / 2), [(door0, zb), (door1, zb)], belt,
-                window, limit=70.0, mirror_at=(fv.BLK, hw + 0.11, door0 + 0.1, z_belt - 0.05), extra=paint, sides=8)
+                window, limit=70.0, mirror_at=(fv.BLK, hw + 0.11, door0 + 0.1, z_belt - 0.14), extra=paint, sides=8)
         fv.screen_pillar(p, body, s, screen, wide, ((win[0], door0 + 0.12, z_belt), (win[1], door0 + 0.38, top)), 0.06)
         for lo, hi, colour in bands(zb - 0.1, z_roof - 0.02, stripes, body):         # the post behind the door
             fv.span(p, colour, s * (hw - 0.09 if lo > z_belt - 0.2 else hw - 0.07), s * hw, door1 + 0.003, y_back, lo, min(hi, z_belt))
         fv.span(p, body, s * (win[1] - 0.04), s * post, door1 - 0.05, y_back, z_belt - 0.01, z_roof - 0.001)
         fv.span(p, body, s * (win[1] - 0.05), s * rail, y_cowl + 0.3, y_back, top + 0.022, z_roof + 0.001)
-        fv.span(p, body, s * (hw - 0.075), s * (hw - 0.005), door0 - 0.01, door1 + 0.01, zb - 0.1, zb - 0.002)
+        fv.span(p, body, s * (hw - 0.075), s * (hw - 0.005), y_cowl - 0.001, door1 + 0.01, zb - 0.1, zb - 0.0004)
         fv.belt_strap(p, s, (hw - 0.09, door1 - 0.02, floor + 0.15), (hw - 0.14, door1 - 0.02, z_roof - 0.3))
     roof(p, body, [(y_cowl + 0.32, roof_hw - 0.06, z_roof - 0.002, z_roof + 0.04), (y_cowl + 0.55, roof_hw, z_roof - 0.002, z_roof + 0.1),
                    (y_back + 0.01, roof_hw, z_roof - 0.002, z_roof + 0.11)])

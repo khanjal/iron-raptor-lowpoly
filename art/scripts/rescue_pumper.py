@@ -23,11 +23,15 @@ def cab_shell(p):
     for s, side in ((1, "L"), (-1, "R")):
         fv.screen_pillar(p, RED, s, screen, wide, ((HW - 0.045, front[0] + 0.07, BELT), (HW - 0.09, front[0] + 0.26, TOP - 0.08)), 0.07)
         rp.skirt(p, s, HW, y0, front[0] - 0.035, 0.62, 0.95, RED)
-        for lo, hi, colour in rp.bands(0.95, BELT, STRIPE, RED):
+        for lo, hi, colour in rp.bands(0.95, BELT - 0.14, STRIPE, RED):
             fv.span(p, colour, s * (HW - 0.06), s * HW, y0, front[0] - 0.035, lo, hi)
-            for a, b in ((front[1] + 0.003, rear[0] - 0.035), (rear[1] + 0.003, CAB_Y1)):
+            for a, b in ((front[1] + 0.003, rear[0] - 0.029), (rear[1] + 0.003, CAB_Y1)):
                 fv.span(p, colour, s * (HW - 0.06), s * HW, a, b, lo, hi)
-        edge, arch = rear[0] - 0.035, R + rp.ARCH_GAP                                # the post's foot follows the wheel's arch
+        for a, b in ((y0, front[0] - 0.035), (front[1] + 0.003, rear[0] - 0.029), (rear[1] + 0.003, CAB_Y1)):
+            rings = [[(s * (HW - 0.06), y, BELT - 0.14), (s * HW, y, BELT - 0.14), (s * (HW - 0.042), y, BELT), (s * (HW - 0.061), y, BELT)]
+                     for y in (a, b)]
+            fv.hexa(p, RED, *rings)
+        edge, arch = rear[0] - 0.029, R + rp.ARCH_GAP                                # the post's foot follows the wheel's arch
         curve = [(y, R + (arch * arch - (y - FRONT_Y) ** 2) ** 0.5) for y in (FRONT_Y - arch + 0.015, edge - 0.04, edge)]
         fv.prism(p, RED, [(front[1] + 0.003, 0.62), (curve[0][0] - 0.01, 0.62)] + curve + [(edge, 0.951), (front[1] + 0.003, 0.951)],
                  s * (HW - 0.06), s * HW)
@@ -38,29 +42,52 @@ def cab_shell(p):
                 mark = fv.rect(a + 0.004, b - 0.004, lo, hi)
                 fv.inlay(p, s, abs(x_out), (mark, [(colour, mark, [])]))
             if a < -4.0:                                                             # the mirror's arms off the front door
-                for z in (BELT - 0.04, BELT + 0.1):
-                    fv._rod(p, fv.BLK, (s * (HW - 0.02), a + 0.07, BELT - 0.08), (s * (HW + 0.19), a + 0.02, z), 0.025)
+                for z in (BELT - 0.15, BELT - 0.06):
+                    fv._rod(p, fv.BLK, (s * (HW - 0.02), a + 0.07, BELT - 0.12), (s * (HW + 0.19), a + 0.02, z), 0.025)
 
+        def frames(p, s, ya, yb):
+            """The door's upright frame beside its window, leaning as the window does."""
+            out = [(HW - 0.045, BELT), (HW - 0.09, TOP - 0.06)]
+            fv.hexa(p, RED, *[[(s * (x - d), y, z) for x, z, d in ((out[0][0], out[0][1], 0), (out[1][0], out[1][1], 0),
+                                                                   (out[1][0], out[1][1], 0.03), (out[0][0], out[0][1], 0.03))]
+                              for y in (ya, yb)])
+
+        def front_door(p, s, x_out, a, b):
+            paint(p, s, x_out, a, b)
+            frames(p, s, front[1] - 0.072, front[1] - 0.003)
+
+        def rear_door(p, s, x_out, a, b):
+            paint(p, s, x_out, a, b)
+            frames(p, s, rear[0] - 0.028, rear[0] + 0.102)
+            frames(p, s, rear[1] - 0.092, rear[1] - 0.003)
+
+        fv.span(p, fv.BLK, s * (HW - 0.14), s * (HW - 0.125), rear[1] - 0.02, rear[1] + 0.02, BELT - 0.02, TOP - 0.05)   # the rear door's stop
+        fv.prism(p, RED, [(y0 + 0.02, BELT), (y0 + 0.2, TOP - 0.06), (front[0] + 0.27, TOP - 0.06), (front[0] + 0.08, BELT)],        # inside the A pillar
+                 s * (HW - 0.17), s * (HW - 0.155))
         arch = R + rp.ARCH_GAP
         over = [rear[0] + (rear[1] - rear[0]) * k / 10 for k in range(11)]
-        low = [(y, max(0.72, R + max(0.0, arch * arch - (y - FRONT_Y) ** 2) ** 0.5)) for y in over]
+        under = [(y, max(0.72, R + max(0.0, arch * arch - (y - FRONT_Y) ** 2) ** 0.5)) for y in over]
+        sill = R + arch + 0.065
+        fill = [(rear[0] - 0.029, under[0][1])] + under + [(rear[1] + 0.003, under[-1][1]), (rear[1] + 0.003, sill - 0.0004), (rear[0] - 0.029, sill - 0.0004)]
+        fv.prism(p, RED, fill, s * (HW - 0.06), s * HW)
+        low = [(rear[0], sill), (rear[1], sill)]
         fv.door(p, f"{fv.FRONT_DOOR}{side}", s, RED, (s * (HW - fv.DOOR_R), front[0], 1.3), [(front[0], 0.72), (front[1], 0.72)], [(y0, BELT), (CAB_Y1, BELT)],
                 (HW - 0.045, HW - 0.09, TOP - 0.08, (front[0] + 0.07, front[0] + 0.26, front[1] - 0.07, front[1] - 0.07)), limit=75.0,
-                mirror_at=(fv.BLK, HW + 0.16, front[0] + 0.05, BELT - 0.02), extra=paint, sides=8)
+                mirror_at=(fv.BLK, HW + 0.16, front[0] + 0.05, BELT - 0.16), extra=front_door, sides=8)
         fv.door(p, f"Door_R{side}", s, RED, (s * (HW - fv.DOOR_R), rear[0], 1.3), low,
                 [(y0, BELT), (CAB_Y1, BELT)],
                 (HW - 0.045, HW - 0.09, TOP - 0.08, (rear[0] + 0.1, rear[0] + 0.12, rear[1] - 0.09, rear[1] - 0.09)), limit=75.0,
-                extra=paint, sides=8)
+                extra=rear_door, sides=8)
         rp.arch_trim(p, s, HW, HW - 0.42, FRONT_Y, R, 0.62)
         fv.span(p, RED, s * (HW - 0.13), s * (HW - 0.02), y0 + 0.2, CAB_Y1, TOP - 0.06, TOP + 0.001)     # rail over the doors
-        fv.span(p, RED, s * (HW - 0.1), s * HW, front[1] + 0.003, rear[0] - 0.035, BELT - 0.001, TOP - 0.02)
+        fv.span(p, RED, s * (HW - 0.1), s * HW, front[1] + 0.003, rear[0] - 0.029, BELT - 0.001, TOP - 0.02)
         fv.span(p, RED, s * (HW - 0.1), s * HW, rear[1] + 0.003, CAB_Y1, BELT - 0.001, TOP - 0.02)
         fv.span(p, fv.TRIM, s * (HW - 0.28), s * (HW - 0.01), front[0] + 0.02, front[1] - 0.04, 0.56, 0.62)    # the step
         for y in (front[0] + 0.1, front[1] - 0.14):                                  # its irons off the frame
             fv.span(p, fv.DARK, s * 0.44, s * (HW - 0.27), y, y + 0.06, 0.565, 0.61)
     fv.pane(p, *wide, *screen, -1)
     for s in (-1, 1):
-        fv._rod(p, fv.BLK, (s * 0.2, y0 - 0.02, BELT + 0.03), (s * 0.62, y0 + 0.07, BELT + 0.35), 0.018)
+        fv._rod(p, fv.BLK, (s * 0.2, y0 - 0.02, BELT + 0.03), (s * 0.55, y0 + 0.07, BELT + 0.35), 0.018)
     # the raised roof
     rp.roof(p, RED, [(y0 + 0.17, HW - 0.15, TOP - 0.004, TOP + 0.05), (y0 + 0.42, HW - 0.02, TOP - 0.004, TOP + 0.14),
                      (-3.55, HW - 0.02, TOP - 0.004, TOP + 0.16), (-3.30, HW - 0.02, TOP - 0.004, TOP + 0.34),
@@ -134,8 +161,10 @@ def pump_panel(p):
         for k in range(8):
             y, z = y0 + 0.2 + (k % 4) * 0.235, 2.08 - (k // 4) * 0.22
             fv.disc(p, fv.TRIM, "x", (s * (HW + 0.004), y, z), 0.082, 8, s, deep=0.028)
-            fv.disc(p, "label_white", "x", (s * (HW + 0.006), y, z), 0.066, 8, s)
-            p.poly(fv.RED, [(s * (HW + 0.008), y, z - 0.005), (s * (HW + 0.008), y + 0.045, z + 0.038), (s * (HW + 0.008), y, z + 0.007)], facing=(s, 0, 0))
+            fv.disc(p, "label_white", "x", (s * (HW + 0.0055), y, z), 0.066, 8, s)
+            a, b, c = ((s * (HW + 0.008), y, z - 0.005), (s * (HW + 0.008), y + 0.045, z + 0.038), (s * (HW + 0.008), y, z + 0.007))
+            p.poly(fv.RED, [a, b, c], facing=(s, 0, 0))                                   # the needle, its tail down on the dial
+            p.poly(fv.RED, [a, c, (s * (HW + 0.0055), y - 0.022, z)], facing=(s, 0, 0))
         for k in range(5):
             y = y0 + 0.17 + k * 0.19
             p.cyl(("cloth_red", "truck_blue", "food_orange", "paint_yellow", "paint_white")[k], (s * (HW + 0.01), y, 1.62), 0.035,

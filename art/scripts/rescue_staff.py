@@ -22,6 +22,7 @@ FIRE = rp.US["words"]["fire"]
 def door_word(p, s, x, text, middle, foot, h, ink, base):
     """A word cut into a side door's surface."""
     u = middle - s * rp.word_width(text, h) / 2
+    marks = []
     for letter in text:
         w, outline, holes = rp.GLYPHS[letter]
 
@@ -30,8 +31,9 @@ def door_word(p, s, x, text, middle, foot, h, ink, base):
 
         outer = [place(q) for q in outline]
         inner = [[place(q) for q in hole] for hole in holes]
-        fv.inlay(p, s, x, (outer, [(ink, outer, inner)] + [(base, ring, []) for ring in inner]))
+        marks.append((outer, [(ink, outer, inner)] + [(base, ring, []) for ring in inner]))
         u += s * (w + rp.SPACE) * h
+    fv.inlay(p, s, x, *marks)                                   # one call: the face is cut round all the letters at once
 
 
 class Chief(agency_cars.Deputy):
@@ -64,7 +66,7 @@ class Chief(agency_cars.Deputy):
         rp.lamp_box(p, "rear_centre", (0.0, 0.34, top + 0.09), (0.26, 0.04, 0.06), rear=True)
         for s in (-1, 1):
             rp.lamp_box(p, "main", (s * 0.3, -2.43, 0.66), (0.15, 0.03, 0.08))
-            rp.lamp_box(p, "main", (s * 0.62, 2.42, 0.9), (0.18, 0.03, 0.1), rear=True)
+            rp.lamp_box(p, "main", (s * 0.835, 2.42, 0.9), (0.07, 0.03, 0.14), rear=True)          # on the posts beside the gate
 
 
 def chief(name="GV_Fire_Chief_01"):
@@ -76,11 +78,11 @@ def wagon(name="GV_Ambulance_Classic_01"):
     p = props_lib.Prop(name)
     body, stripe = "paint_white", rp.US["ambulance_paint"]["red"][1]
     hw, r, y_nose, y_cowl, y_cab, y1, rear = 1.0, 0.37, -3.2, -1.35, 0.2, 3.25, 1.85
-    front = y_cowl - (r + rp.ARCH_GAP) - 0.015
-    stripes = [(0.82, 0.90, stripe)]
+    front = y_cowl - (r + rp.ARCH_GAP) - 0.07
+    stripes = [(0.82, 0.875, stripe)]
     rp.wheels(p, [(front, r, hw), (rear, r, hw)], 0.22)
     rp.frame_rails(p, y_nose + 0.1, y1 - 0.05, 0.26, 0.38, half=0.4)
-    rp.nose(p, body, hw, y_nose, y_cowl, 0.96, 1.02, 0.42, front, r, 0.3, stripes, rp.US["words"]["ambulance"], stripe,
+    rp.nose(p, body, hw, y_nose, y_cowl, 1.02, 1.04, 0.42, front, r, 0.3, stripes, rp.US["words"]["ambulance"], stripe,
             engine="v8", size=sedans.V8_SIZE)
     rp.cab(p, body, hw, y_cowl, y_cab, 0.45, 1.02, 1.64, stripes)
     for s, face in ((1, "+x"), (-1, "-x")):
@@ -114,7 +116,7 @@ def wagon(name="GV_Ambulance_Classic_01"):
     rp.tank(p, 1, hw - 0.3, 0.2, 1.1, 0.27, 0.11, frame_x=0.38)
     fv.driveline(p, y_cowl + 0.2, rear - 0.3, rear, 0.24, r)
     for y, z in ((-0.45, 1.79), (2.9, 2.04)):                                                          # beacons on their bases
-        fv.span(p, fv.TRIM, -0.14, 0.14, y - 0.14, y + 0.14, z - 0.1, z + 0.001)
+        fv.span(p, fv.TRIM, -0.14, 0.14, y - 0.14, y + 0.14, z - 0.1, z + 0.006)
         rp.lamp_box(p, "main", (0.0, y, z + 0.085), (0.2, 0.2, 0.15))
     for s in (-1, 1):
         rp.lamp_box(p, "main", (s * 0.62, 0.62, 2.02), (0.2, 0.16, 0.1))
@@ -144,7 +146,7 @@ def classic(name="GV_Fire_Classic_01"):
         fv.span(p, fv.DARK, s * 0.44, s * 0.75, -0.9, -0.75, 0.54, 0.6)
         fv.span(p, fv.DARK, s * 0.44, s * 0.75, 0.7, 0.85, 0.54, 0.6)
         p.cyl(fv.TRIM, (s * 0.68, -3.13, 1.14), 0.13, 0.16, n=12, axis="y")          # headlamps on stalks
-        fv.disc(p, "paint_white", "y", (s * 0.68, -3.215, 1.14), 0.1, 12, -1)
+        fv.disc(p, "paint_white", "y", (s * 0.68, -3.2112, 1.14), 0.1, 12, -1)
         fv._rod(p, fv.DARK, (s * 0.68, -3.1, 1.04), (s * 0.45, -3.05, 0.95), 0.05)
     # the radiator shell and the hood over the engine
     y_grille, y_cowl = -3.3, -1.55
@@ -152,7 +154,7 @@ def classic(name="GV_Fire_Classic_01"):
     fv.span(p, fv.TRIM, -0.47, 0.47, y_grille, y_grille + 0.12, 0.66, 1.332)
     fv.grille(p, 0.36, y_grille - 0.012, 0.78, 1.52, bars=7)
     for s in (-1, 1):
-        fv.span(p, RED, s * 0.44, s * 0.48, y_grille + 0.12, y_cowl, 0.66, 1.02)
+        fv.span(p, RED, s * 0.44, s * 0.48, y_grille + 0.12, y_cowl, 0.66, 1.337)     # up to the hood, so it shuts
     pivot = (0.0, y_cowl, 1.33)
     with p.part("Hood", pivot=pivot, kind=fv.HINGE, axis="x", limit=-55.0):
         p.loft_rings(RED, [rounded(y_grille + 0.123, 0.47, 1.34, 1.68), rounded(y_cowl - 0.003, 0.56, 1.34, 1.8)])
@@ -161,6 +163,9 @@ def classic(name="GV_Fire_Classic_01"):
         engines.place(p, "v8", (0.0, -2.4, 0.66), scale=sedans.V8_SIZE)
     # open cab: cowl, windscreen frame, floor, seat
     fv.span(p, RED, -0.82, 0.82, y_cowl, y_cowl + 0.3, 0.66, 1.62)
+    for s in (-1, 1):                                                             # the door posts beside the cowl
+        fv.span(p, RED, s * 0.81, s * 0.97, y_cowl, y_cowl + 0.29, 0.66, 1.45)
+        fv.span(p, fv.BLK, s * 0.905, s * 0.915, y_cowl + 0.27, y_cowl + 0.33, 0.66, 1.42)          # behind the hinge
     fv.span(p, fv.FLOOR, -0.95, 0.95, y_cowl + 0.29, -0.25, 0.74, 0.8)
     screen = ((y_cowl + 0.08, 1.63), (y_cowl + 0.2, 2.2))
     for s, side in ((1, "L"), (-1, "R")):
@@ -169,7 +174,7 @@ def classic(name="GV_Fire_Classic_01"):
         quad = [(s * x, y, z) for x, (y, z) in ((0.03, screen[0]), (0.75, screen[0]), (0.75, screen[1]), (0.03, screen[1]))]
         fv.frame(p, fv.TRIM, quad, 0.025)
         p.poly(fv.GLASS, quad, facing=(0, -1, 0))
-        rp.flush_door(p, f"{fv.FRONT_DOOR}{side}", s, 0.97, y_cowl + 0.3, -0.45, 0.72, 1.38, RED, limit=80.0)
+        rp.flush_door(p, f"{fv.FRONT_DOOR}{side}", s, 0.97, y_cowl + 0.3, -0.45, 0.72, 1.38, RED, limit=80.0, proud=-0.012)
         fv.span(p, RED, s * 0.9, s * 0.97, -0.45, -0.25, 0.7, 1.45)
     hip = 0.8 + fv.SEAT_DROP
     with fv.tag(p, fv.CABIN_TAG):
@@ -185,10 +190,10 @@ def classic(name="GV_Fire_Classic_01"):
         fv.span(p, fv.TRIM, s * (hw - 0.06), s * hw, -0.25, 0.9, 0.66, 1.75)        # the pump panel
         for k, (y, z) in enumerate(((0.0, 1.5), (0.3, 1.5), (0.6, 1.5))):
             fv.disc(p, "gold", "x", (s * (hw + 0.004), y, z), 0.1, 10, s, deep=0.03)
-            fv.disc(p, "label_white", "x", (s * (hw + 0.007), y, z), 0.07, 10, s)
+            fv.disc(p, "label_white", "x", (s * (hw + 0.0055), y, z), 0.07, 10, s)
         for y, z in ((0.1, 1.05), (0.55, 1.05)):
             p.cyl("gold", (s * (hw + 0.04), y, z), 0.11, 0.09, n=10, axis="x")
-            fv.disc(p, fv.BLK, "x", (s * (hw + 0.087), y, z), 0.04, 8, s)
+            fv.disc(p, fv.BLK, "x", (s * (hw + 0.086), y, z), 0.04, 8, s)
         rp.arch_trim(p, s, hw, hw - 0.6, rear, r, 0.62)
         rp.panel(p, RED, "+x" if s > 0 else "-x", s * (hw + 0.008), 2.7, 3.7, 1.35, 1.62, deep=0.02, text=FIRE, ink=INK, h=0.18,
                  foot=1.39)

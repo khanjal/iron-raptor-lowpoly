@@ -14,15 +14,6 @@ ASSETS_RESCUE = {
     **_rescue("GV_Ambulance_TypeII_01", "Ambulance, Type II", "ambulance", "urban red white medical van"),
     **_rescue("GV_Ambulance_TypeIII_01", "Ambulance, Type III", "ambulance", "urban suburban blue white medical box"),
     **_rescue("GV_Fire_Pumper_01", "Fire engine, pumper", "fire", "urban red white fire engine truck firefighter"),
-}
-
-BUILD_RESCUE = {
-    "rescue_vehicles": {"script": "rescue_vehicles.py", "ids": list(ASSETS_RESCUE)},
-}
-
-# Group 2: written, not built yet. catalog.py does not merge these two: once rescue_fire2.py has written their GLBs, fold them into
-# ASSETS_RESCUE and BUILD_RESCUE above.
-ASSETS_RESCUE_2 = {
     **_rescue("GV_Fire_Ladder_01", "Fire engine, ladder truck", "fire", "urban red white aerial truck firefighter"),
     **_rescue("GV_Fire_Tanker_01", "Fire engine, water tanker", "fire", "rural red tender truck firefighter"),
     **_rescue("GV_Fire_Brush_01", "Fire brush truck", "fire", "rural red wildland pickup firefighter"),
@@ -33,4 +24,7 @@ ASSETS_RESCUE_2 = {
                            "tags": "emergency us old fifties red fire engine truck"},
 }
 
-BUILD_RESCUE_2 = {"rescue_fire2": {"script": "rescue_fire2.py", "ids": list(ASSETS_RESCUE_2)}}
+BUILD_RESCUE = {
+    "rescue_vehicles": {"script": "rescue_vehicles.py", "ids": [i for i in ASSETS_RESCUE if i.startswith(("GV_Ambulance_Type", "GV_Fire_Pumper"))]},
+}
+BUILD_RESCUE["rescue_fire2"] = {"script": "rescue_fire2.py", "ids": [i for i in ASSETS_RESCUE if i not in BUILD_RESCUE["rescue_vehicles"]["ids"]]}

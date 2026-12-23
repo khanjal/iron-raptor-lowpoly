@@ -1022,7 +1022,7 @@ def _cab_side(p, body, s, hw, belt, top=2.38, extra=None):
     arc = [(-1.75 + 0.46 * math.cos(math.radians(a)), 0.36 + 0.46 * math.sin(math.radians(a))) for a in (104, 85, 65, 45, 25, 13)]
     door(p, f"{FRONT_DOOR}{side}", s, body, (s * (hw - DOOR_R), -1.874, 0.755), [(-1.874, arc[0][1])] + arc + [(-0.93, 0.47)], belt,
          (CAB_WINDOW_W[0], CAB_WINDOW_W[1], 1.98, (-1.72, -1.38, -0.97, -0.97)), limit=70.0,
-         mirror_at=(BLK, 0.97, -1.80, 1.18), extra=extra)
+         mirror_at=(BLK, 0.97, -1.80, 1.18), extra=extra, sides=8)
     belt_strap(p, s, (0.893, -0.912, 0.70), (0.893, -0.912, 1.68))
     prism(p, body, [(-1.30, 0.34), (-0.915, 0.34), (-0.915, 0.4695), (-1.28, 0.4695)], s * 0.90, s * 0.975)
     span(p, BLK, s * 0.80, s * 1.0, -1.26, -0.92, 0.30, 0.345)
@@ -1242,7 +1242,7 @@ def _ambulance_rear(p, body):
         span(p, body, s * (0.935 + 0.021 + GAP), s * 0.98, 2.685, 2.734, z - 0.04, 2.39)
         span(p, BLK, s * 0.90, s * 0.978, 2.688, 2.704, z - 0.04, 2.39)          # the return behind the hinge edge
         with p.part(f"RearDoor_{side}", pivot=(s * 0.935, 2.729, 1.45), kind=HINGE, axis="z", limit=-100.0 * s):
-            hinge(p, f"RearDoor_{side}", "z", (s * 0.935, 2.729, (z - 0.01 + 2.375) / 2), 0.021, 2.385 - z, (-0.6, 0.0, 0.6), body)
+            hinge(p, f"RearDoor_{side}", "z", (s * 0.935, 2.729, (z - 0.01 + 2.375) / 2), 0.021, 2.385 - z, (-0.6, 0.0, 0.6), body, sides=8)
             span(p, BLK, 0.0, s * 0.008, 2.708, 2.75, z - 0.01, 2.375)           # the seals meet: shut is shut
             span(p, body, s * 0.008, s * 0.935, 2.708, 2.75, z - 0.01, 0.82)     # the stripe is a band of the skin itself
             span(p, RED, s * 0.008, s * 0.90, 2.708, 2.75, 0.82, 0.945)

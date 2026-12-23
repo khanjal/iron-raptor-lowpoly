@@ -104,7 +104,7 @@ def ladder(name="GV_Fire_Ladder_01"):
     outriggers(p, hw, (1.95, 5.2))
     turntable_and_ladder(p, 4.3)
     rp.tank(p, 1, hw - 0.3, -1.9, -0.9, 0.44, 0.19, frame_x=0.44)
-    rp.rear_step(p, hw, y1, y1 - 0.15, 0.3, 0.44, deep=0.3)
+    rp.rear_step(p, hw, y1, y1 - 0.15, 0.38, 0.52, deep=0.3)
     fv.driveline(p, -2.9, 2.4, axles[0], 0.46, r)
     fv.exhaust_run(p, (-0.3, -3.3, 0.7), 0.42, 1.4, -0.8)
     fv.span(p, fv.DARK, -hw + 0.12, hw - 0.12, -4.14, -3.9, pm.TOP + 0.155, pm.TOP + 0.21)
@@ -121,16 +121,16 @@ def ladder(name="GV_Fire_Ladder_01"):
     return p
 
 
-def bonneted(p, hw, r, y_nose, y_cowl, y_back, rear_axles, floor=0.95):
+def bonneted(p, hw, r, y_nose, y_cowl, y_back, rear_axles, floor=0.95, sides=12, rear_hw=None):
     """A conventional truck's front half in red: wheels, frame, nose, two-door cab and its steps. Returns the front axle's y."""
     front = y_cowl - (r + rp.ARCH_GAP) - 0.015
-    rp.wheels(p, [(front, r, hw)] + [(y, r, hw) for y in rear_axles], 0.3, dual=tuple(range(1, 1 + len(rear_axles))))
+    rp.wheels(p, [(front, r, hw)] + [(y, r, rear_hw or hw) for y in rear_axles], 0.3, dual=tuple(range(1, 1 + len(rear_axles))), n=sides)
     z_front, z_cowl, belt, roof_z = floor + 0.62, floor + 0.73, floor + 0.78, floor + 1.45
     stripes = [(floor + 0.24, floor + 0.42, WHITE_STRIPE)]
     rp.nose(p, RED, hw, y_nose, y_cowl, z_front, z_cowl, floor - 0.12, front, r, floor - 0.2, stripes)
     rp.cab(p, RED, hw, y_cowl, y_back, floor, belt, roof_z, stripes)
     for s in (-1, 1):
-        rp.step(p, s, hw, max(y_cowl + 0.06, front + r + 0.09), y_back - 0.05, floor - 0.42)
+        rp.step(p, s, hw, max(y_cowl + 0.06, front + r + 0.09), y_back - 0.05, floor - 0.36)
     for s in (-1, 1):
         rp.lamp_box(p, "main", (s * 0.33, y_nose - 0.05, floor + 0.2), (0.17, 0.035, 0.085))
         rp.lamp_box(p, "main", (s * (hw + 0.012), y_nose + 0.22, z_front - 0.1), (0.04, 0.17, 0.09))
@@ -188,10 +188,10 @@ def tanker(name="GV_Fire_Tanker_01"):
 def brush(name="GV_Fire_Brush_01"):
     p = props_lib.Prop(name)
     hw, r, rear, y1, floor = 1.05, 0.45, 1.65, 3.05, 0.85
-    front = bonneted(p, hw, r, -3.2, -1.8, -0.55, (rear,), floor)
+    front = bonneted(p, hw, r, -3.2, -1.8, -0.55, (rear,), floor, sides=10, rear_hw=1.17)
     rp.frame_rails(p, -3.1, y1 - 0.05, 0.44, 0.62)
     stripes = [(floor + 0.24, floor + 0.42, WHITE_STRIPE)]
-    lockers = [(-0.35, 0.75, 0.72, 1.3), (2.35, 2.98, 0.72, 1.3)]
+    lockers = [(-0.35, 0.75, 0.72, 1.3)]
     number = 0
     for s, side in ((1, "L"), (-1, "R")):
         rp.skirt(p, s, 1.17, 0.85, 2.3, 0.62, stripes[0][0], RED, [(rear, r)])
@@ -217,16 +217,17 @@ def brush(name="GV_Fire_Brush_01"):
     for s in (-1, 1):
         fv.span(p, fv.DARK, s * 0.36, s * 0.42, 2.7, 2.92, 1.419, 1.86)             # the reel's cheeks
     with p.part("HoseReel", pivot=(0, 2.81, 1.8), kind="spin", axis="x", limit=360.0):
-        p.cyl(fv.TYRE, (0, 2.81, 1.8), 0.22, 0.6, n=12, axis="x")
+        p.cyl(fv.TYRE, (0, 2.81, 1.8), 0.22, 0.6, n=8, axis="x")
         for x in (-0.33, 0.33):
-            p.cyl(fv.TRIM, (x, 2.81, 1.8), 0.27, 0.04, n=12, axis="x")
+            p.cyl(fv.TRIM, (x, 2.81, 1.8), 0.27, 0.04, n=8, axis="x")
     for s in (-1, 1):                                                                # the brush guard on the bumper
         fv.span(p, fv.BLK, s * 0.5, s * 0.58, -3.42, -3.36, floor - 0.18, floor + 0.55)
         fv.span(p, fv.BLK, s * 0.51, s * 0.57, -3.37, -3.3, floor - 0.1, floor - 0.04)
     for z in (floor + 0.25, floor + 0.5):
         fv.span(p, fv.BLK, -0.9, 0.9, -3.44, -3.4, z - 0.03, z + 0.03)
-    rp.tank(p, 1, hw - 0.3, -0.45, rear - r - 0.25, 0.42, 0.16)
-    rp.rear_step(p, 1.17, y1, y1 - 0.15, 0.4, 0.56, deep=0.25)
+    fv.span(p, fv.TRIM, 0.4, hw - 0.14, -0.4, rear - r - 0.25, 0.3, 0.62)               # the fuel tank
+    fv.span(p, fv.BLK, 0.42, 0.5, 0.0, 0.1, 0.55, 0.63)
+    rp.rear_step(p, 1.17, y1, y1 - 0.15, 0.4, 0.56, deep=0.25, bars=3)
     fv.span(p, fv.DARK, -1.15, 1.15, y1 - 0.04, y1 + 0.001, 0.54, 0.64)
     rear_lamps(p, 1.17, y1, 1.0)
     fv.driveline(p, front + 0.5, rear - 0.3, rear, 0.42, r)

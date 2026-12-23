@@ -31,7 +31,7 @@ def stretcher(p, x, y0, floor):
             fv._rod(p, fv.TRIM, (x + dx, y - 0.12, floor + 0.08), (x + dx, y + 0.12, top), 0.035)
             fv._rod(p, fv.TRIM, (x + dx, y + 0.12, floor + 0.08), (x + dx, y - 0.12, top), 0.035)
             for end in (-0.12, 0.12):
-                p.cyl(fv.BLK, (x + dx, y + end, floor + 0.043), 0.05, 0.045, n=6, axis="x")
+                p.cyl(fv.BLK, (x + dx, y + end, floor + 0.043), 0.05, 0.045, n=4, axis="x")
     fv.span(p, fv.TRIM, x - 0.28, x + 0.28, y0, y0 + 1.9, top - 0.02, top + 0.035)
     fv.span(p, fv.BODY_BLUE, x - 0.26, x + 0.26, y0 + 0.04, y0 + 1.86, top + 0.03, top + 0.12)
     fv.span(p, fv.WHITE, x - 0.2, x + 0.2, y0 + 0.08, y0 + 0.42, top + 0.115, top + 0.2)
@@ -53,9 +53,7 @@ def cabinets(p, floor, back, y0, y1, z_top):
     n = max(2, int((y1 - y0) / 0.5))
     for k in range(n):
         y = y0 + (y1 - y0) * (k + 0.5) / n
-        half = (y1 - y0) / n / 2 - 0.03
         for h in (0.1, 0.32, 0.54):
-            fv.span(p, fv.DARK, face - 0.008, face + 0.002, y - half, y + half, floor + h, floor + h + 0.008)
             fv.span(p, fv.TRIM, face - 0.022, face + 0.001, y - 0.07, y + 0.07, floor + h + 0.11, floor + h + 0.135)
     za, zb = floor + 1.25, z_top - 0.12
     for z0, z1 in ((za - 0.02, za), (zb, zb + 0.02)):
@@ -193,7 +191,7 @@ def truck_ambulance(p, paint, cab_hw, box_hw, y_nose, y_cowl, y_cab, box, rear_y
     """A chassis-cab with a box behind it (Types I and III)."""
     body, stripes, ink = paint_of(paint)
     front_y = y_cowl - (r + rp.ARCH_GAP) - 0.015
-    rp.wheels(p, [(front_y, r, cab_hw), (rear_y, r, box_hw)], 0.27, dual=(1,))
+    rp.wheels(p, [(front_y, r, cab_hw), (rear_y, r, box_hw)], 0.27, dual=(1,), n=10)
     floor, zb = 0.72, 0.55
     rp.frame_rails(p, y_nose + 0.1, box[1] - 0.05, 0.36, 0.52)
     rp.nose(p, body, cab_hw, y_nose, y_cowl, 1.40, 1.50, 0.66, front_y, r, zb, stripes, rp.US["words"]["ambulance"], ink)
