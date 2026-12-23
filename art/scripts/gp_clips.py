@@ -34,8 +34,9 @@ import common
 import kit_hands
 import humanoid_rig
 import quadruped_rig
+import gp_seat
 import gp_transitions
-for _m in (common, clip_kit, humanoid_rig, quadruped_rig, gp_transitions):
+for _m in (common, clip_kit, humanoid_rig, quadruped_rig, gp_seat, gp_transitions):
     importlib.reload(_m)
 
 FPS = 60                                           # every clip is keyed at the rate the GLBs are sampled at
@@ -128,27 +129,40 @@ def standing(rig, t):
         plant_foot(rig, side, rest_ankle(rig, side))
 
 
+def seat_hip(rig):
+    """Where the hip joint of a free Sit is (armature space): the hips as low as lets the shins hang straight to the floor, a little back."""
+    thigh, shin = leg_parts(rig)
+    hip = rig.data.bones["thigh_l"].head_local
+    low = rest_ankle(rig, "l").z + shin + thigh * math.cos(math.radians(SEAT_THIGH)) - hip.z
+    return Vector((0.0, hip.y + 0.04, hip.z + low))
+
+
 def seated(rig, t):
-    """Sitting upright: thighs forward, shins down, hands in the lap, a breath; the hips are lowered until the feet are on the floor."""
+    """Sitting upright on a chair SEAT_TOP high (gp_seat.fit measures how for each body): thighs forward, feet on the floor or hanging, the palms on
+    the thighs, a breath."""
     w = 2 * math.pi * t
     breath = math.sin(2 * w)
     sway = math.sin(w)
-    thigh, shin = leg_parts(rig)
-    hip = rig.data.bones["thigh_l"].head_local
-    knee_out = math.radians(SEAT_THIGH)
-    low = rest_ankle(rig, "l").z + shin + thigh * math.cos(knee_out) - hip.z    # as low as lets the shins hang straight to the floor
+    fit = gp_seat.fit(rig, SEATING)
+    scale = rig.scale.x
+    low = seat_hip(rig).z - rig.data.bones["thigh_l"].head_local.z + (fit["lift"] / scale if fit else 0.0)
     turn(rig, "pelvis", z=0.8 * sway, shift=(0, 0.04, low))
+    thigh, _shin = leg_parts(rig)
     for side in ("l", "r"):
         ankle = rest_ankle(rig, side)
-        ankle.y += 0.04 - thigh * math.sin(knee_out)
-        plant_foot(rig, side, ankle)
+        if fit:
+            ankle.y, ankle.z = -fit["ankle"][0] / scale, fit["ankle"][1] / scale
+        else:
+            ankle.y += 0.04 - thigh * math.sin(math.radians(SEAT_THIGH))
+        plant_foot(rig, side, ankle, 8.0 if fit and fit["dangle"] else 0.0)
     turn(rig, "spine_01", x=0.5 * breath)
     turn(rig, "spine_02", x=1.0 * breath)
     turn(rig, "spine_03", x=1.4 * breath, z=-0.6 * sway)
     turn(rig, "Head", x=2.0 * math.sin(w - 0.8), z=4.0 * math.sin(w - 0.4))
     for side, sgn in (("l", 1), ("r", -1)):
         turn(rig, f"clavicle_{side}", y=sgn * 2.0 * breath)
-        arm(rig, side, sgn, 66, swing=-10, bend=-72 + 2 * breath, twist=-sgn * 14)   # the forearms turn in towards the lap
+        kit_hands.close(rig, sgn, "relaxed")
+    gp_seat.lay_hands(rig, gp_seat.depths(rig), breath=0.003 * breath)
 
 
 # where the wrists are with a crate held at the belly: out from the middle, ahead of the hip, over the hip joint
@@ -608,7 +622,9 @@ CLIPS = {"Look": (looking, 360), "Idle": (standing, 240), "Sit": (seated, 240),
          "Carry": (carrying, 240), "CarryWalk": (carry_walking, WALKS["Walk"]["frames"]), "CarryOne": (carrying_one, 240)}   # the pose, and the frames
 
 
-CLIPS.update(gp_transitions.clips(SimpleNamespace(CLIPS=CLIPS, reset=reset, turn=turn, leg_parts=leg_parts, plant_foot=plant_foot, look_to=look_to)))
+SEATING = SimpleNamespace(CLIPS=CLIPS, reset=reset, turn=turn, leg_parts=leg_parts, plant_foot=plant_foot, look_to=look_to,
+                          standing=standing, seated=seated, seat_hip=seat_hip)
+CLIPS.update(gp_transitions.clips(SEATING))
 ONCE = tuple(gp_transitions.MOVES)                  # played once: keyed to t = 1, never looped
 
 

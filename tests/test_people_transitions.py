@@ -1,8 +1,9 @@
-"""The people's one-shots, SitDown and StandUp: they start and end on the first key of the loops they join, the root stays, a planted foot lies still on
-the floor, and nothing sinks further into a chair's seat than sitting does.
+"""The people's one-shots, SitDown and StandUp, and Sit on its chair: the ends meet the loops they join (moved by the offset of art/data/sit_moves.json),
+the root stays, a planted foot lies still on the floor, and at every key the chair's seat, the thighs and the hands keep out of each other.
 
 Reads the people of site/models/, or the GLBs in the folder LOWPOLY_PEOPLE_GLB names (a trial build). Skipped while none has the clips."""
 
+import json
 import os
 import sys
 import unittest
@@ -10,16 +11,22 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import glbrig  # noqa: E402
+from fastskin import Skinning  # noqa: E402
 from peoplerig import PEOPLE, ROOT, Skinned  # noqa: E402
 from test_people_feet import foot_faults  # noqa: E402
 
 FOLDER = os.environ.get("LOWPOLY_PEOPLE_GLB")
-JOINS = {"SitDown": ("Idle", "Sit"), "StandUp": ("Sit", "Idle")}
+JOINS = ("SitDown", "StandUp")
 RATE = 60
-# the school chair of the library, its middle at the person's root: the seat's top and bottom, half its width, its back and front edge (+z is ahead)
-SEAT = {"top": .444, "bottom": .38, "half": .21, "back": -.18, "front": .224}
-ON_SEAT = {"SitDown": (.68, 1.4), "StandUp": (0.0, .92)}      # seconds the feet are clear of where the chair's front is
-DEEPER = .012                                                  # metres further into the seat than Sit itself goes
+DATA = ROOT / "art" / "data" / "sit_moves.json"
+# the school chair of the library with its seat 0.45 m high: half its width, its back and front edge from its middle (+z is ahead)
+SEAT = {"top": .45, "bottom": .39, "half": .21, "back": -.18, "front": .224}
+HANDS = ("hand", "thumb", "index", "middle", "ring", "pinky")
+ARMS = ("upperarm", "lowerarm", *HANDS)
+SINK = .01                      # metres cloth or a calf may go into the seat
+TOUCH = .006                    # metres over the seat the lowest cloth of one sitting may be
+HAND_DEEP = .015                # metres a hand may go into its thigh, and be off it while sitting
+CUTS = 5                        # a face is looked at on a grid of this many parts along its edges
 
 
 def files():
@@ -27,21 +34,80 @@ def files():
     return [path for path in found if set(JOINS) <= set(glbrig.Model(path).clips)]
 
 
-def gap(a, b):
-    """The furthest any joint's matrix differs between two poses."""
-    return max(abs(x - y) for m, n in zip(a, b) for row, other in zip(m, n) for x, y in zip(row, other))
+class Surface:
+    """One person's faces, posed: the points of those near a place, each with the bone that leads it."""
+
+    def __init__(self, model):
+        self.model = model
+        self.skin = Skinning(model.points, model.held, range(len(model.points)))
+        self.mix = [(i / CUTS, j / CUTS, (CUTS - i - j) / CUTS) for i in range(CUTS + 1) for j in range(CUTS + 1 - i)]
+
+    def corners(self, clip, key):
+        return self.skin.place(self.model.pose(clip, key))
+
+    def near(self, corners, parts, box):
+        """The points of the faces led by a bone `parts(name)` accepts that lie in box ((x0, x1), (y0, y1), (z0, z1))."""
+        out = []
+        for face in self.model.faces:
+            a, b, c = (corners[i] for i in face)
+            if any(max(a[k], b[k], c[k]) < box[k][0] or min(a[k], b[k], c[k]) > box[k][1] for k in range(3)):
+                continue
+            leads = [self.model.lead[i] for i in face]
+            for shares in self.mix:
+                if not parts(leads[shares.index(max(shares))]):
+                    continue
+                point = tuple(shares[0] * a[k] + shares[1] * b[k] + shares[2] * c[k] for k in range(3))
+                if all(box[k][0] <= point[k] <= box[k][1] for k in range(3)):
+                    out.append(point)
+        return out
 
 
-def seat_low(model, matrices):
-    """The lowest the trunk, thighs and arms come over the seat (its top where nothing is there)."""
-    low = SEAT["top"]
-    for i, bone in enumerate(model.lead):
-        if bone.startswith(("foot", "ball", "calf")):
+def cloth(name):
+    return not name.startswith(("foot", "ball", "calf", *ARMS))
+
+
+def calf(name):
+    return name.startswith("calf")
+
+
+def legs(name):
+    return name.startswith(("calf", "thigh"))
+
+
+def seat_box(chair, low, high):
+    """The space over the plan of the seat of a chair whose middle is at z = chair, from height low to high."""
+    return (-SEAT["half"], SEAT["half"]), (low, high), (chair + SEAT["back"], chair + SEAT["front"])
+
+
+def top_over(point, triangles):
+    """The height of the highest triangle straight under or over the point, or None."""
+    x, _y, z = point
+    best = None
+    for a, b, c in triangles:
+        det = (b[2] - c[2]) * (a[0] - c[0]) + (c[0] - b[0]) * (a[2] - c[2])
+        if abs(det) < 1e-10:
             continue
-        x, y, z = model.moved(matrices, i)
-        if abs(x) < SEAT["half"] and SEAT["back"] < z < SEAT["front"]:
-            low = min(low, y)
-    return low
+        u = ((b[2] - c[2]) * (x - c[0]) + (c[0] - b[0]) * (z - c[2])) / det
+        v = ((c[2] - a[2]) * (x - c[0]) + (a[0] - c[0]) * (z - c[2])) / det
+        if u >= 0 and v >= 0 and u + v <= 1:
+            height = u * a[1] + v * b[1] + (1 - u - v) * c[1]
+            best = height if best is None else max(best, height)
+    return best
+
+
+def hand_gap(surface, corners, side, sign):
+    """The least height of one hand over its thigh (negative: in it)."""
+    model = surface.model
+    hand = [corners[i] for i, bone in enumerate(model.lead) if bone.startswith(HANDS) and corners[i][0] * sign > 0]
+    lo, hi = [min(p[k] for p in hand) for k in (0, 2)], [max(p[k] for p in hand) for k in (0, 2)]
+    under = []
+    for face in model.faces:
+        if model.lead[face[0]] in (f"thigh_{side}", "pelvis"):
+            three = [corners[i] for i in face]
+            if all(max(p[k] for p in three) >= lo[n] and min(p[k] for p in three) <= hi[n] for n, k in enumerate((0, 2))):
+                under.append(three)
+    gaps = [point[1] - top for point in hand if (top := top_over(point, under)) is not None]
+    return min(gaps, default=1.0)
 
 
 class PeopleTransitions(unittest.TestCase):
@@ -50,14 +116,30 @@ class PeopleTransitions(unittest.TestCase):
         cls.models = {path.stem: Skinned(path) for path in files()}
         if not cls.models:
             raise unittest.SkipTest("no person has SitDown and StandUp yet (set LOWPOLY_PEOPLE_GLB to a trial build)")
+        cls.data = json.loads(DATA.read_text(encoding="utf-8"))
+        cls.surfaces = {name: Surface(model) for name, model in cls.models.items()}
 
-    def test_the_ends_are_the_loops_first_keys(self):
+    def chair_at(self, name, clip):
+        """The chair's middle from the root of a clip."""
+        fit = self.data[name]
+        return fit["chair"] - (0.0 if clip == "Sit" else fit["offset"])
+
+    def test_the_ends_meet_the_loops_after_the_offset(self):
         for name, model in self.models.items():
-            for clip, (start, end) in JOINS.items():
-                with self.subTest(name, clip=clip):
-                    self.assertLess(gap(model.pose(clip, 0), model.pose(start, 0)), .001, f"does not start as {start} does")
-                    self.assertLess(gap(model.pose(clip, model.model.keys(clip) - 1), model.pose(end, 0)), .001, f"does not end as {end} begins")
-                    self.assertTrue(1.0 <= (model.model.keys(clip) - 1) / RATE <= 1.4 + 1e-6)
+            offset = self.data[name]["offset"]
+            last = {clip: model.model.keys(clip) - 1 for clip in JOINS}
+            for clip, key, loop, behind in (("SitDown", 0, "Idle", 0.0), ("SitDown", last["SitDown"], "Sit", offset),
+                                            ("StandUp", 0, "Sit", offset), ("StandUp", last["StandUp"], "Idle", 0.0)):
+                with self.subTest(name, clip=clip, key=key):
+                    there, here = model.pose(loop, 0), model.pose(clip, key)
+                    for n, joint in enumerate(model.model.names):
+                        if joint == "root":
+                            continue
+                        want, got = glbrig.apply(there[n], model.at(joint)), glbrig.apply(here[n], model.at(joint))
+                        self.assertLess(max(abs(got[0] - want[0]), abs(got[1] - want[1]), abs(got[2] + behind - want[2])), .001, joint)
+                        turned = max(abs(x - y) for a, b in zip(there[n], here[n]) for x, y in zip(a[:3], b[:3]))
+                        self.assertLess(turned, .002, f"{joint} is turned otherwise")
+                    self.assertTrue(1.0 <= last[clip] / RATE <= 1.4 + 1e-6)
 
     def test_the_root_does_not_move(self):
         for name, model in self.models.items():
@@ -65,7 +147,8 @@ class PeopleTransitions(unittest.TestCase):
             for clip in JOINS:
                 first = model.pose(clip, 0)[root]
                 for key in range(model.model.keys(clip)):
-                    self.assertLess(gap([first], [model.pose(clip, key)[root]]), 1e-4, f"{name} {clip} {key}")
+                    moved = max(abs(x - y) for a, b in zip(first, model.pose(clip, key)[root]) for x, y in zip(a, b))
+                    self.assertLess(moved, 1e-4, f"{name} {clip} {key}")
 
     def test_planted_feet_stay_on_the_floor_and_still(self):
         for name, model in self.models.items():
@@ -73,16 +156,49 @@ class PeopleTransitions(unittest.TestCase):
                 with self.subTest(name, clip=clip):
                     sunk, lifted, slid = foot_faults(model, clip)
                     self.assertGreaterEqual(sunk, -.002, "a foot goes through the floor")
-                    self.assertLessEqual(lifted, .002, "both feet leave the floor")
-                    self.assertLessEqual(slid, .005, "a planted foot slides")
+                    if not self.data[name]["dangle"]:
+                        self.assertLessEqual(lifted, .002, "both feet leave the floor")
+                        self.assertLessEqual(slid, .005, "a planted foot slides")
 
-    def test_nothing_sinks_further_into_the_seat_than_sitting_does(self):
-        for name, model in self.models.items():
-            sitting = seat_low(model, model.pose("Sit", 0))
-            for clip, (begin, finish) in ON_SEAT.items():
-                with self.subTest(name, clip=clip):
-                    lows = [seat_low(model, model.pose(clip, key)) for key in range(round(begin * RATE), round(finish * RATE) + 1)]
-                    self.assertGreaterEqual(min(lows), sitting - DEEPER)
+    def test_nobody_stands_in_the_chair(self):
+        for name, surface in self.surfaces.items():
+            with self.subTest(name):
+                points = surface.near(surface.corners("SitDown", 0), legs, ((-1, 1), (.38, .47), (-1, 1)))
+                gap = min(p[2] for p in points) - (self.chair_at(name, "SitDown") + SEAT["front"])
+                self.assertTrue(.03 <= gap <= .06, f"the legs are {gap:.3f} m from the seat's edge")
+
+    def test_cloth_and_calves_keep_out_of_the_seat_at_every_key(self):
+        for name, surface in self.surfaces.items():
+            for clip in ("Sit", *JOINS):
+                box = seat_box(self.chair_at(name, clip), SEAT["bottom"], SEAT["top"])
+                keys = range(0, surface.model.model.keys(clip), 8 if clip == "Sit" else 1)
+                posed = [(key, surface.corners(clip, key)) for key in keys]
+                for part, which in (("cloth", cloth), ("calf", calf)):
+                    with self.subTest(name, clip=clip, part=part):
+                        deep, key = max((max((SEAT["top"] - p[1] for p in surface.near(corners, which, box)), default=0.0), key)
+                                        for key, corners in posed)
+                        self.assertLessEqual(deep, SINK, f"at {key / RATE:.2f} s")
+
+    def test_sitting_is_on_the_seat(self):
+        for name, surface in self.surfaces.items():
+            with self.subTest(name):
+                box = seat_box(self.chair_at(name, "Sit"), 0.0, .7)
+                low = min(p[1] for p in surface.near(surface.corners("Sit", 0), cloth, box))
+                self.assertTrue(SEAT["top"] - SINK <= low <= SEAT["top"] + TOUCH, f"the lowest cloth over the seat is at {low:.3f}")
+
+    def test_hands_rest_on_the_thighs(self):
+        """Sit at its keys, and the transitions while the hands are held there (from the landing to the end; from the start to the push)."""
+        held = {"Sit": (0, 4.0), "SitDown": (.86, 1.4), "StandUp": (0.0, .64)}
+        for name, surface in self.surfaces.items():
+            for clip, (begin, finish) in held.items():
+                keys = range(round(begin * RATE), min(round(finish * RATE) + 1, surface.model.model.keys(clip)), 8 if clip == "Sit" else 1)
+                posed = [surface.corners(clip, key) for key in keys]
+                for side, sign in (("l", 1), ("r", -1)):
+                    with self.subTest(name, clip=clip, side=side):
+                        gaps = [hand_gap(surface, corners, side, sign) for corners in posed]
+                        self.assertGreaterEqual(min(gaps), -HAND_DEEP, "a hand is in its thigh")
+                        if clip == "Sit":
+                            self.assertLessEqual(max(gaps), HAND_DEEP, "a hand floats")
 
 
 if __name__ == "__main__":

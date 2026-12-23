@@ -13,6 +13,7 @@ import builds
 import common
 import fresh_people
 import gp_clips
+import gp_transitions
 import humanoid_rig
 import quadruped_rig
 import kit_pieces
@@ -177,6 +178,8 @@ def export(recipe, out, file_name=None, clips=None, **options):
     mesh, rig, scale = make(recipe, name, coll, **options)
     for clip in CLIPS if clips is None else clips:
         fresh_people.key_clip(rig, clip, *gp_clips.CLIPS[clip])
+    if "SitDown" in (CLIPS if clips is None else clips):
+        gp_transitions.record(rig, name)
     common.export_glb(coll, name)
     mesh.data.calc_loop_triangles()
     tris = len(mesh.data.loop_triangles)

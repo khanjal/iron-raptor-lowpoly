@@ -1,0 +1,58 @@
+{
+ "GP_FarmerKid_01": {
+  "offset": 0.26766,
+  "seat": 0.45,
+  "chair": -0.0534,
+  "dangle": true,
+  "events": {
+   "SitDown": {
+    "seat": 1.1
+   },
+   "StandUp": {
+    "off": 0.62
+   }
+  }
+ },
+ "GP_FarmerSpouse_01": {
+  "offset": 0.33712,
+  "seat": 0.45,
+  "chair": -0.0781,
+  "dangle": true,
+  "events": {
+   "SitDown": {
+    "seat": 1.1
+   },
+   "StandUp": {
+    "off": 0.62
+   }
+  }
+ },
+ "GP_FbiAgent_01": {
+  "offset": 0.32476,
+  "seat": 0.45,
+  "chair": -0.0182,
+  "dangle": false,
+  "events": {
+   "SitDown": {
+    "seat": 1.1
+   },
+   "StandUp": {
+    "off": 0.62
+   }
+  }
+ },
+ "GP_Grandparent_01": {
+  "offset": 0.31874,
+  "seat": 0.45,
+  "chair": 0.0047,
+  "dangle": false,
+  "events": {
+   "SitDown": {
+    "seat": 1.1
+   },
+   "StandUp": {
+    "off": 0.62
+   }
+  }
+ }
+}
