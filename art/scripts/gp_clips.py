@@ -1,4 +1,4 @@
-"""Idle, sit, walk, run and carry clips for the people, on the shared humanoid rig (humanoid_rig.py, the Universal Animation Library skeleton).
+"""Idle, sit, walk, run and carry clips (and, from gp_transitions.py, sitting down and standing up, played once) for the people, on the shared humanoid rig (humanoid_rig.py, the Universal Animation Library skeleton).
 
 Run in Blender:  import runpy; runpy.run_path(r"<repo>/art/scripts/gp_clips.py", run_name="__main__")
 Writes Assets/Art/Global/People/Anims/GP_Humanoid@Idle.fbx, @Sit.fbx, @Walk.fbx, @Run.fbx, @Carry.fbx and @CarryOne.fbx (Unity names the clips Idle, Sit, Walk, Run, Carry and
@@ -22,6 +22,7 @@ import json
 import math
 import sys
 from pathlib import Path
+from types import SimpleNamespace
 
 import bpy
 from mathutils import Euler, Matrix, Vector
@@ -33,7 +34,8 @@ import common
 import kit_hands
 import humanoid_rig
 import quadruped_rig
-for _m in (common, clip_kit, humanoid_rig, quadruped_rig):
+import gp_transitions
+for _m in (common, clip_kit, humanoid_rig, quadruped_rig, gp_transitions):
     importlib.reload(_m)
 
 FPS = 60                                           # every clip is keyed at the rate the GLBs are sampled at
@@ -606,6 +608,15 @@ CLIPS = {"Look": (looking, 360), "Idle": (standing, 240), "Sit": (seated, 240),
          "Carry": (carrying, 240), "CarryWalk": (carry_walking, WALKS["Walk"]["frames"]), "CarryOne": (carrying_one, 240)}   # the pose, and the frames
 
 
+CLIPS.update(gp_transitions.clips(SimpleNamespace(CLIPS=CLIPS, reset=reset, turn=turn, leg_parts=leg_parts, plant_foot=plant_foot, look_to=look_to)))
+ONCE = tuple(gp_transitions.MOVES)                  # played once: keyed to t = 1, never looped
+
+
+def clip_time(name, frame, frames):
+    """t of a key: a loop's last key is its first, a one-shot's is its end."""
+    return (frame - 1) / frames if name in ONCE else ((frame - 1) % frames) / frames
+
+
 def straighten(action):
     """Run straight from key to key: eased curves would let a planted foot swim where its path turns."""
     for _curves, curve in clip_kit.fcurves(action):
@@ -644,7 +655,7 @@ def make_clip(name, pose, loop_frames=LOOP_FRAMES, keep=False):
     sc.frame_start, sc.frame_end = 1, loop_frames + 1
     for frame in range(1, loop_frames + 2):
         reset(rig)
-        pose(rig, ((frame - 1) % loop_frames) / loop_frames)
+        pose(rig, clip_time(name, frame, loop_frames))
         for pb in rig.pose.bones:
             pb.keyframe_insert("rotation_quaternion", frame=frame)
             if pb.name in SLIDES:
