@@ -51,6 +51,18 @@ class Dark(Skin):
         other = self.verts[min(ring, key=lambda i: abs(self.verts[i].x))]
         return self.vert(middle.lerp(other, x / other.x), self.weights[v])
 
+    def fold_alike(self, first, bands, sides):
+        """Cut the four-sided faces from number `first` on, so many bands of a loft of mirrored rings, along diagonals that mirror too: cloth that twists then
+        folds the same whichever way it turns. For after paint(): both halves of a face keep its colour."""
+        for i in range(first, first + bands * sides):
+            if len(self.faces[i]) == 4:
+                a, b, c, d = self.faces[i]
+                near, far = ((a, b, c), (a, c, d)) if (i - first) % sides < sides // 2 else ((a, b, d), (b, c, d))
+                self.faces[i] = list(near)
+                now, self.group = self.group, self.groups[i]
+                self.face(far, self.colours[i])
+                self.group = now
+
     def paint(self, scheme):
         """Turn the roles into swatches: tops light, fronts and backs middle, sides and undersides dark, the same on both halves."""
         turned = self.inward()
@@ -126,8 +138,15 @@ class Cloth:
         self.rows = [[Vector(p) for p in row] for row in rows]
         self.n = len(self.rows[0])
         skin.part()
-        self.out = [[skin.vert(p, weights(p)) for p in row] for row in self.rows]
-        self.inn = [[skin.vert(p - self.normal(r, c) * thick, weights(p)) for c, p in enumerate(row)] for r, row in enumerate(self.rows)]
+        held = [[self.hold(p, c) for c, p in enumerate(row)] for row in self.rows]
+        self.out = [[skin.vert(p, share) for p, share in zip(*both)] for both in zip(self.rows, held)]
+        self.inn = [[skin.vert(p - self.normal(r, c) * thick, held[r][c]) for c, p in enumerate(row)] for r, row in enumerate(self.rows)]
+
+    def hold(self, p, c):
+        """What holds a point of column c. Both edges of a tear are held alike, as the middle of the cloth is: each going with its own leg, a stride would
+        pull the tear wide open."""
+        column = self.lit[0]
+        return self.weights(Vector((0, p.y, p.z)) if column >= 0 and c in (column, (column + 1) % self.n) else p)
 
     def normal(self, r, c):
         """The way the sheet faces at a point; rows run down and columns run from the front by +x to the back, so that this looks outwards."""

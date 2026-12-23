@@ -859,5 +859,6 @@ AD_GreySlate_01 (`art/scripts/grey_slate.py`, built with `alien_dev_grey.py`; br
 - **Learned:** a long coat in two halves gaped at the seat in a crouch; one closed skirt with two tails cut in its hem does not. Light cut into a body that bends opened cracks of up to 11 mm at the corners on the cut's edge; a tear is now a column of the mesh (`Dark.tear`, `shadow_shapes.torn`).
 - Smoke is stiff: every lick is held by one bone. Joints for the trails (Wick's scarf and flame, Plume's horns and tatters) would let them sway; not built.
 - **Not done:** not tried in a game engine or in VR; the clips are the shared ones, so Creep walks upright on its legs and does not crawl.
-- Creep is left out of the test for background round the neck (`tests/test_people_neck.py`): its head hangs in front of the shoulders, so there is open air above the neck.
+- The first review found faults that only show in motion: the hood crumpled over the face when the head turned, the tears of light in the two robes opened to 150 mm in a sprint, Brim's head came through the collar, Creep's arms through a lick of the mane. `tests/test_shadow_fit.py` holds all four, in every clip.
+- For Creep the test for background round the neck (`tests/test_people_neck.py`) looks only at the lower part of the neck: its head hangs in front of the shoulders, so there is open air above that.
 - The site goes to 1,839 models.

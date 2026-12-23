@@ -39,6 +39,7 @@ class Shadow(Body):
         super().__init__()
         self.s = Dark()
         self.unseen = set()                                                # faces that lie under the cloth in every pose: left out
+        self.folded = None                                                 # (first face, bands, sides) of a loft that twists: Dark.fold_alike
         self.skirted = False                                               # long cloth: gp_clips then crouches and strides less deeply
 
     def blind_eyes(self, first, x, z):
@@ -164,7 +165,8 @@ def coat(c):
               ((1.628, .146, -.128, .146), (1.566, .118, -.108, .116), (1.500, .108, -.090, .105))]
     for k, p in enumerate(collar[0]):                                       # its corners stand higher in front, and it is lower behind
         p.z += {0: .022, 8: .022, 4: -.012}.get(k, 0)
-    Cloth(c, collar, lambda _p: "spine_03", closed=False, thick=.010, edge="rim").sheet()
+    # it leans with the head by a part, or a head bent back would come through it
+    Cloth(c, collar, lambda p: {"spine_03": 1.0} if p.z < 1.53 else {"spine_03": .4, "neck_01": .6} if p.z < 1.59 else {"neck_01": .5, HEAD: .5}, closed=False, thick=.010, edge="rim").sheet()
     for side, sgn in SIDES:
         sleeve(c, side, sgn, [(.14, .040, 1.430, .072, .072), (.215, .060, 1.438, .086, .088), (.45, .067, 1.441, .058, .056), (.60, .069, 1.441, .054, .050),
                               (.705, .072, 1.441, .062, .056)])
@@ -215,13 +217,20 @@ def cowl(body):
     body.hands(((.030, .225, .0125), (.064, .250, .0125), (.098, .205, .0115)))
     for side, sgn in SIDES:
         plain_foot(body, side, sgn, "body")
-    c.loft([mirrored(row) for row in HOOD], lambda band, _s: ("void", "tip", "cloth", "cloth", "cloth", "cloth")[band],
-           lambda p, _i: blend(p.z, [(1.50, "spine_03"), (1.56, "neck_01"), (1.64, HEAD)]))
+    body.folded = (len(c.faces), len(HOOD) - 1, 2 * len(HOOD[0]) - 2)
+    c.loft([mirrored(row) for row in HOOD], lambda band, _s: ("void", "tip", "cloth", "cloth", "cloth", "cloth")[band], hood_weights)
     mantle(c)
     robe(c)
     for side, sgn in SIDES:
         sleeve(c, side, sgn, [(.17, .064, 1.436, .074, .070), (.23, .067, 1.441, .074, .072), (.42, .072, 1.441, .066, .064), (.56, .086, 1.439, .090, .080),
                               (.680, .118, 1.436, .118, .100)], tears=((1, .1, .15), (.5, -.8, .10), (.5, .85, .11)))
+
+
+def hood_weights(p, _i=0):
+    """The rim and the hood round the face go wholly with the head, so that both eyes stay free; what lies low and further back takes the twist."""
+    head = max(0.0, min(1.0, max((p.z - 1.54) / .18, (.07 - p.y) / .13)))
+    out = {bone: part * (1.0 - head) for bone, part in blend(p.z, [(1.47, "spine_03"), (1.56, "neck_01")]).items()}
+    return {bone: part for bone, part in (*out.items(), (HEAD, head)) if part > 1e-4}
 
 
 def mantle(c):
@@ -360,7 +369,7 @@ def mane(c):
         path = [(0, y - .05, z - .03), (off, y + length * .38, z + length * .45 * rise), (off * 1.6, y + length * .80, z + length * .75 * rise),
                 (off * .6, y + length * 1.12, z + length * (rise + .20))]                                              # smoke: the ends turn upwards
         strand(c, path, [width * .9, width, width * .66, width * .26], "spine_03", count=7, face=(1, 0, 0), thick=.42)
-    for x, y, z, length, rise, out in ((.120, .090, 1.555, .26, .46, .120), (.175, .090, 1.500, .26, .30, .130), (.160, .190, 1.420, .24, .05, .120)):
+    for x, y, z, length, rise, out in ((.120, .090, 1.555, .26, .46, .120), (.175, .090, 1.500, .26, .30, .130), (.110, .230, 1.420, .24, .05, .070)):
         for sgn in (1, -1):
             strand(c, [(sgn * x, y - .03, z - .02), (sgn * (x + out * .45), y + length * .40, z + length * .4 * rise),
                        (sgn * (x + out * .75), y + length * .78, z + length * .75 * rise), (sgn * (x + out * 1.15), y + length, z + length * (rise + .25))],
@@ -448,6 +457,8 @@ def draw(key):
     body = Shadow()
     make(body)
     body.s.paint(looks)
+    if body.folded:
+        body.s.fold_alike(*body.folded)
     return body
 
 
