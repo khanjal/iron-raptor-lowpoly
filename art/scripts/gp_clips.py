@@ -470,7 +470,7 @@ def run(rig, t, name):
         turn(rig, f"clavicle_{side}", y=sgn * 2)
         back = sgn * lead                                           # an arm goes back as its own leg goes forward
         # the hand in front comes no higher than the chest: that arm goes forward half as far as the other goes back
-        arm(rig, side, sgn, 74, swing=8 + reach_ * back * (1.0 if back > 0 else 0.45), bend=-elbow)
+        arm(rig, side, sgn, 74 - 80 * rig.get("girth", 0.0), swing=8 + reach_ * back * (1.0 if back > 0 else 0.45), bend=-elbow)
 
 
 # crouched: the hip joint over the floor, how far it sits back of its place standing, and the trunk's lean (degrees); the head is lifted to look ahead

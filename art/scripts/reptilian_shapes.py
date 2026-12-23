@@ -159,8 +159,8 @@ def soft(body, points, faces, colour):
 
 
 # the hanging throat of an old one from the chin back into the neck, two soft folds with a crease between: (y, top, bottom, half width)
-THROAT = ((-.166, 1.660, 1.610, .040), (-.140, 1.662, 1.604, .052), (-.116, 1.660, 1.628, .042), (-.092, 1.658, 1.598, .062), (-.062, 1.654, 1.596, .060))
-THROAT_ENDS = ((-.186, 1.649), (-.006, 1.634))
+THROAT = ((-.166, 1.660, 1.626, .040), (-.138, 1.662, 1.608, .052), (-.114, 1.660, 1.616, .046), (-.084, 1.658, 1.594, .060), (-.040, 1.654, 1.592, .060))
+THROAT_ENDS = ((-.186, 1.649), (.004, 1.622))
 
 
 def jowls(body, look):
@@ -279,7 +279,7 @@ ELDER = rb.Look(
     horns=(curl((.085, 1.772), .084, (.070, .198), (148, 114, 80, 44, 6, -36, -80, -132), (.046, .008)),),
     teeth=((.12, .016, False), (.40, .020, False)),
     neck=(.84, .90), torso=rb.girth(hips=.92, waist=.86, chest=.94, depth=.96, hump=.065), arms=.84, legs=.86,
-    saddles=(), ridge=((.200, 1.450, .050), (.190, 1.300, .044)), tail=rb.tail_shape(length=.92, thick=.84),
+    saddles=(), ridge=((.214, 1.450, .050), (.190, 1.300, .044)), tail=rb.tail_shape(length=.92, thick=.84),
     tail_blades=0, head_marks=(head_scars,), extras=(jowls, body_scars))
 
 SCOUT = rb.Look(
