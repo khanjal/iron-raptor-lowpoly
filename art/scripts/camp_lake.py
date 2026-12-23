@@ -24,6 +24,14 @@ STATIONS = (*[-x for x in AHEAD[:0:-1]], *AHEAD)
 SEATS = (-1.65, 1.15)                # stern, bow
 YOKE = -0.15
 RIBS = (-1.1, -0.6, -0.1, 0.4, 0.9)
+RIB_HALF, RIB_PROUD = 0.022, 0.007
+SEAT_WIDTHS = (0.40, 0.55)           # of the sitters' slots: between the gunwales the stern is narrow
+PADDLE_X = -0.25
+# CP_Paddle_01 seen from above, for how it rests: (the height of its underside, ((x, half its width), ...))
+PADDLE = ((0.0, ((-0.742, 0.055), (-0.708, 0.055))),                                  # the grip
+          (0.0, ((-0.72, 0.016), (0.17, 0.016))),                                     # the shaft
+          (0.006, ((0.12, 0.016), (0.26, 0.05), (0.38, 0.092), (0.62, 0.095))),       # the blade
+          (0.0055, ((0.61, 0.096), (0.69, 0.075), (0.725, 0.03))))                    # its tip
 
 C = {"out": "roof_green", "in": "tan_uniform", "deck": "teddy", "wood": "teddy", "trim": "wood_dark", "cane": "hair_blond",
      "cane2": "khaki_dark", "iron": "metal_dark", "log": "wood_light", "sawn": "hair_blond", "stake": "dead_wood",
@@ -174,8 +182,8 @@ def yoke(soup):
 def ribs(soup):
     low = len(SECTION) - 3                 # the floor: the three points each side of the keel
     for x in RIBS:
-        rings = [[(a[0], a[1], a[2] - 0.004), (b[0], b[1], b[2] - 0.004), (b[0], b[1], b[2] + 0.007), (a[0], a[1], a[2] + 0.007)]
-                 for a, b in zip(on_hull(x - 0.022, SKIN)[low:-low], on_hull(x + 0.022, SKIN)[low:-low])]
+        rings = [[(a[0], a[1], a[2] - 0.004), (b[0], b[1], b[2] - 0.004), (b[0], b[1], b[2] + RIB_PROUD), (a[0], a[1], a[2] + RIB_PROUD)]
+                 for a, b in zip(on_hull(x - RIB_HALF, SKIN)[low:-low], on_hull(x + RIB_HALF, SKIN)[low:-low])]
         soup.closed_loft(rings, C["wood"])
 
 
@@ -196,7 +204,10 @@ def keel_strip(soup):
 
 def stored_parts():
     """The canoe turned over (half a turn about its length), its gunwales on two logs that stakes hold."""
-    log_top, at = 0.17, 1.3
+    log_top, at = 0.198, 1.3                     # high enough for the boat's tips to hang clear
+    flat = math.cos(math.pi / 8)                 # how far an eight-sided log's faces are from its middle, of its radius
+    radius = log_top / 2 / flat
+    reach, stake = radius * flat + 0.025, log_top - 0.03
     boat = canoe_parts()
     keel_strip(boat)
     lift = log_top + depth(at) + 0.016 - 0.004
@@ -204,9 +215,9 @@ def stored_parts():
     soup.verts = [(x, -y, lift - z) for x, y, z in boat.verts]
     soup.faces, soup.colours = boat.faces, boat.colours
     for x in (-at, at):
-        cb.pole(soup, ((x, -0.65, 0.085), (x, 0.65, 0.085)), 0.092, C["log"], C["sawn"])
-        for a, y in ((x - 0.11, -0.52), (x + 0.11, -0.52), (x - 0.11, 0.52), (x + 0.11, 0.52)):
-            soup.box((a - 0.025, a + 0.025), (y - 0.025, y + 0.025), (0.0, 0.14), C["stake"])
+        cb.pole(soup, ((x, -0.65, log_top / 2), (x, 0.65, log_top / 2)), radius, C["log"], C["sawn"])
+        for a, y in ((x - reach, -0.52), (x + reach, -0.52), (x - reach, 0.52), (x + reach, 0.52)):
+            soup.box((a - 0.025, a + 0.025), (y - 0.025, y + 0.025), (0.0, stake), C["stake"])
     return soup
 
 
@@ -306,9 +317,9 @@ def dock(soup):
     for x in ((x0 - 0.05, x0 + 0.01), (x1 - 0.01, x1 + 0.05)):
         soup.box(x, (low, high - 0.475), (DECK_Z - 0.15, DECK_Z - 0.012), C["trim"])
     soup.box((x0 - 0.02, x1 + 0.02), (low - 0.04, low + 0.02), (DECK_Z - 0.16, DECK_Z - 0.008), C["trim"])
-    for at in (high - 3.0, high - 6.6):
-        soup.box((x1 - 0.14, x1 - 0.08), (at - 0.05, at + 0.05), (DECK_Z - 0.004, DECK_Z + 0.06), C["iron"])
-        soup.box((x1 - 0.13, x1 - 0.09), (at - 0.11, at + 0.11), (DECK_Z + 0.05, DECK_Z + 0.085), C["iron"])
+    for x, at in ((x1 - 0.11, high - 3.0), (x1 - 0.11, high - 6.6), (x0 + 0.11, high - 1.4), (x0 + 0.11, high - 4.8)):
+        soup.box((x - 0.03, x + 0.03), (at - 0.05, at + 0.05), (DECK_Z - 0.004, DECK_Z + 0.06), C["iron"])
+        soup.box((x - 0.02, x + 0.02), (at - 0.11, at + 0.11), (DECK_Z + 0.05, DECK_Z + 0.085), C["iron"])
 
 
 def ramp_parts():
@@ -328,13 +339,25 @@ def floor_at(x, y):
     return ring[-1][2]
 
 
+def rest_height(y):
+    """The z at which the paddle, lying along the boat at y, rests a millimetre over the floor or a rib."""
+    highest = []
+    for bottom, outline in PADDLE:
+        for (x0, w0), (x1, w1) in zip(outline, outline[1:]):
+            steps = math.ceil((x1 - x0) / 0.002)
+            for n in range(steps + 1):
+                x, wide = PADDLE_X + x0 + (x1 - x0) * n / steps, w0 + (w1 - w0) * n / steps
+                rib = RIB_PROUD if any(abs(x - r) <= RIB_HALF for r in RIBS) else 0.0
+                highest.append(floor_at(x, abs(y) + wide) + rib - bottom)
+    return max(highest) + 0.001
+
+
 def canoe_slots():
     """{name: (position, size, facing)}: the sitters look to the bow (90 degrees about Z from -Y); the paddles lie along the boat on its
-    ribs, their wider edge not in the hull's skin."""
-    out = {f"Seat{n}": ((x, 0.0, depth(x) - 0.107), (0.35, 0.55, 0.9), 90) for n, x in enumerate(SEATS, 1)}
+    ribs. A slot's position is the middle of its bottom, its size is along the model's axes; a seat's bottom is the seat's top."""
+    out = {f"Seat{n}": ((x, 0.0, depth(x) - 0.1), (0.35, wide, 0.9), 90) for n, (x, wide) in enumerate(zip(SEATS, SEAT_WIDTHS), 1)}
     for n, y in enumerate((-0.11, 0.11), 1):
-        under = max(floor_at(x, abs(y) + 0.096) for x in (-0.99, -0.25, 0.49))       # the floor rises to both ends of the paddle
-        out[f"Paddle{n}"] = ((-0.25, y, under + 0.009), (1.47, 0.19, 0.04), 0)
+        out[f"Paddle{n}"] = ((PADDLE_X, y, rest_height(y)), (1.47, 0.19, 0.04), 0)
     return out
 
 

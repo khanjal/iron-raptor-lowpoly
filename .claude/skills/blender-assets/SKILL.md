@@ -199,6 +199,7 @@ The checks above find gaps and clipping. They do not find a model that is wrong 
 
 **When someone finds a fault, it is a kind of fault, not one fault.** Look for it in every model of the group and in the other groups, fix the cause in the shared helper, add a test that fails on the old files where numbers can catch it, and add it to this list in the same PR.
 90. **A bush or crown is leaves on an uneven form; no core shows, no ball clumps.** The form inside is dark, at least 8 sides, drawn in at the foot and 5-8 cm inside the leaves, with no flat face, straight upright edge or flat strip at the ground to be seen; a hedge's leaves reach down to the ground. Look from 1.5 m, 5 m and 15 m at eye height (`tests/test_bushes.py` counts how much of what is seen is form and not leaf).
+91. **A slot fits its place, and what lies in it rests.** The canoe's stern seat declared a box 0.55 wide where the boat is 0.41 to 0.59 wide, so the sitter ran through the gunwales, and the paddles lay 17 mm over the ribs. Test the slot's own declared box against the real mesh (not a smaller one that happens to pass), and put the real library model in every slot: the smallest gap under it is 0 to 2 mm, and it runs into nothing (`tests/test_camp_lake.py`).
 
 ## Markers and `interactions.json`
 

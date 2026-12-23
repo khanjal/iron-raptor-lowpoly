@@ -16,6 +16,7 @@ HULL, INSIDE, TRIM, WOOD, LOG, PILE = "roof_green", "tan_uniform", "wood_dark", 
 STONES, PLANKS = ("rock", "fur_grey"), ("teddy", "wood_grey")
 PILE_ENDS, SLAB, CLEAT = {PILE, "hair_blond"}, "office_grey", {"metal_dark"}
 LOGS_AT = 1.3
+CLEAR = 0.03
 WIDE, DOCK_X, HEAD = 2.25, (2.75, 4.25), -2.0
 
 
@@ -87,18 +88,46 @@ def in_box(tris, box):
     return [tri for tri in tris if overlaps(tri, box)]
 
 
-def sitter(x, z):
-    """What a person sitting 0.9 high in the slot at (x, z) takes over the seat, whose top is 7 mm above it."""
-    return (x - 0.12, x + 0.12), (-0.2, 0.2), (z + 0.009, z + 0.9)
+def declared(slot):
+    """The box a slot declares: its position is the middle of its bottom, its size is along the model's axes; less 1 mm all round,
+    so that what only touches it is not in it."""
+    (x, y, z), (long, wide, high) = slot["position"], slot["size"]
+    return (x - long / 2 + 0.001, x + long / 2 - 0.001), (y - wide / 2 + 0.001, y + wide / 2 - 0.001), (z + 0.001, z + high)
+
+
+def paddle_at(slot, sink=0.0):
+    """The real paddle's triangles, lying in its slot."""
+    glass, solid = checks.surfaces("CP_Paddle_01")
+    x, y, z = slot["position"]
+    return moved(glass + solid, (x, y, z - sink))
 
 
 def paddle_in_hull(slot, sink=0.0):
-    """The canoe's triangles that run into the real paddle lying in its slot."""
-    glass, solid = checks.surfaces("CP_Paddle_01")
-    x, y, z = slot["position"]
-    paddle = moved(glass + solid, (x, y, z - sink))
-    box = [(low + 0.001, high - 0.001) for low, high in (span(paddle, k) for k in range(3))]
-    return in_box([tri for _, tri in coloured(CANOE)], box)
+    """The canoe's triangles that run into the box of the paddle's parts, each part on its own."""
+    tris = [tri for _, tri in coloured(CANOE)]
+    parts = test_nature.solids(test_nature.welded(paddle_at(slot, sink)))
+    return [tri for part in parts for tri in in_box(tris, [(low + 0.001, high - 0.001) for low, high in (span(part, k) for k in range(3))])]
+
+
+def samples(tris, step):
+    """Points (x, y) under which or over which to measure: a grid, and every corner just inside its triangle."""
+    (x0, x1), (y0, y1) = span(tris, 0), span(tris, 1)
+    grid = [(x0 + step * i, y0 + step * j) for i in range(int((x1 - x0) / step) + 1) for j in range(int((y1 - y0) / step) + 1)]
+    corners = [tuple(p[k] + 0.001 * (sum(q[k] for q in tri) / 3 - p[k]) for k in range(2)) for tri in tris for p in tri]
+    return grid + [(x, y) for x, y in corners if x0 <= x <= x1 and y0 <= y <= y1]
+
+
+def rest_gap(slot, sink=0.0):
+    """The smallest height of the real paddle's underside over the canoe's floor and ribs, measured straight up (negative: into them)."""
+    paddle = paddle_at(slot, sink)
+    under, floor = checks.columns(paddle, 0.1), checks.columns([tri for _, tri in coloured(CANOE) if span([tri], 2)[1] < 0.2], 0.1)
+    gaps = []
+    for x, y in samples(paddle, 0.004):
+        low = under(x, y)
+        below = [h for h, _ in floor(x, y) if h < slot["position"][2] + 0.03]
+        if low and below:
+            gaps.append(low[0][0] - max(below))
+    return min(gaps)
 
 
 def surface(y):
@@ -150,6 +179,18 @@ def unjoined(raised=(), by=0.0):
     return [parts[i][0] for i in sorted(left)]
 
 
+def cleats():
+    """(the solids of the cleats on the dock's side by the ramp, those on its far side)."""
+    found = [part for names, part in shells(RAMP) if names == CLEAT]
+    middle = sum(DOCK_X) / 2
+    return [p for p in found if span(p, 0)[1] < middle], [p for p in found if span(p, 0)[0] > middle]
+
+
+def walk_between(near, far):
+    """The clear way across the dock between its two sides' cleats."""
+    return min(span(part, 0)[0] for part in far) - max(span(part, 0)[1] for part in near)
+
+
 def stray(found, by=0.0):
     """The stones that lie on the ramp or past the dock's side; `by` moves them across first (the control)."""
     out = []
@@ -199,19 +240,26 @@ class Canoe(unittest.TestCase):
         tris = [tri for _, tri in coloured(CANOE)]
         for name in ("Seat1", "Seat2"):
             with self.subTest(name):
-                x, _, z = slots[name]["position"]
-                self.assertEqual(90, slots[name]["facing"])             # to the bow
-                self.assertEqual([], in_box(tris, sitter(x, z)))
-                self.assertTrue(in_box(tris, sitter(x, z - 0.05)))      # the control: down into the seat
-        self.assertTrue(in_box(tris, sitter(-0.15, 0.2)))               # the control: through the yoke
+                slot = slots[name]
+                x, y, z = slot["position"]
+                self.assertEqual(90, slot["facing"])                    # to the bow
+                self.assertGreaterEqual(slot["size"][1], 0.38)          # room for the hips
+                self.assertEqual([], in_box(tris, declared(slot)))
+                self.assertTrue(in_box(tris, declared({**slot, "position": (x, y, z - 0.02)})))      # the control: down into the seat
+                long, _, high = slot["size"]
+                self.assertTrue(in_box(tris, declared({**slot, "size": (long, 0.7, high)})))         # the control: into the gunwales
 
-    def test_the_paddles_lie_clear_of_the_hull(self):
+    def test_the_paddles_rest_on_the_ribs(self):
         slots = big.slots_of(CANOE)
         for name in ("Paddle1", "Paddle2"):
             with self.subTest(name):
                 self.assertEqual(0, slots[name]["facing"])
                 self.assertEqual([], paddle_in_hull(slots[name]))
                 self.assertTrue(paddle_in_hull(slots[name], 0.04))
+                gap = rest_gap(slots[name])
+                self.assertTrue(0.0 <= gap <= 0.002, gap)
+                self.assertGreater(rest_gap(slots[name], -0.015), 0.002)    # the control: held up
+                self.assertLess(rest_gap(slots[name], 0.01), 0.0)           # the control: pushed down
 
 
 class Stored(unittest.TestCase):
@@ -222,8 +270,10 @@ class Stored(unittest.TestCase):
                 self.assertTrue(-0.015 <= log_gap(rails, logs, x) <= 0.002, log_gap(rails, logs, x))
                 self.assertGreater(log_gap(rails, moved(logs, (0.0, 0.0, -0.03)), x), 0.002)
 
-    def test_no_part_of_the_boat_is_in_the_ground(self):
-        self.assertGreaterEqual(span(of(STORED, HULL, INSIDE, TRIM), 2)[0], 0.0)
+    def test_the_boat_hangs_clear_of_the_ground(self):
+        boat = of(STORED, HULL, INSIDE, TRIM)
+        self.assertGreaterEqual(span(boat, 2)[0], CLEAR)
+        self.assertLess(span(moved(boat, (0.0, 0.0, -0.01)), 2)[0], CLEAR)     # the control: let down a centimetre
 
 
 class Ramp(unittest.TestCase):
@@ -238,10 +288,15 @@ class Ramp(unittest.TestCase):
         without = [tri for part in (p for _, p in shells(RAMP) if round(span(p, 2)[1], 3) != -0.125) for tri in part]
         self.assertGreater(rises(without), 0.2)
 
-    def test_the_walk_past_the_cleats_is_wide(self):
-        tris = [tri for _, tri in coloured(RAMP)]
-        self.assertEqual([], in_box(tris, ((DOCK_X[0] + 0.01, DOCK_X[0] + 1.21), (-10.0, -2.5), (-0.245, 1.0))))
-        self.assertTrue(in_box(tris, ((DOCK_X[0] + 0.01, DOCK_X[1]), (-10.0, -2.5), (-0.245, 1.0))))
+    def test_the_walk_between_the_cleats_is_wide(self):
+        near, far = cleats()
+        self.assertEqual((4, 4), (len(near), len(far)))                     # two cleats a side, each of two solids
+        self.assertGreaterEqual(walk_between(near, far), 1.2)
+        self.assertLess(walk_between([moved(part, (0.05, 0.0, 0.0)) for part in near], far), 1.2)
+        boards = [test_nature.Solid(part) for names, part in shells(RAMP) if names <= set(PLANKS)]
+        bases = [part for part in near + far if span(part, 2)[0] < -0.249]
+        self.assertEqual(4, len(bases))
+        self.assertTrue(all(any(test_nature.touches(test_nature.Solid(part), board) for board in boards) for part in bases))
 
     def test_the_piles_reach_the_bed(self):
         found = piles()
@@ -259,8 +314,8 @@ class Ramp(unittest.TestCase):
         self.assertEqual([], unbedded(stones()))
         self.assertTrue(unbedded(stones(), 0.3))
         self.assertEqual([], unjoined())
-        self.assertEqual([CLEAT] * 4, unjoined([CLEAT], 0.05))                    # both cleats, each of two solids
-        self.assertEqual(24 + 11 + 4 + 3, len(unjoined([{name} for name in PLANKS], 0.05)))     # the boards, and the cleats and bumpers they carry
+        self.assertEqual([CLEAT] * 8, unjoined([CLEAT], 0.05))                    # all four cleats, each of two solids
+        self.assertEqual(24 + 11 + 8 + 3, len(unjoined([{name} for name in PLANKS], 0.05)))     # the boards, and the cleats and bumpers they carry
 
 
 class All(unittest.TestCase):
