@@ -144,7 +144,8 @@ class PlantedFeet(unittest.TestCase):
                 with self.subTest(aid, clip=clip):
                     found = faults(model, clip)
                     if clip == "Sleep" and "_Dog" in aid:                 # asleep on its side, the upper paws lie on the lower ones
-                        held_up = UPPER_PAWS + (("HindFoot_R never comes nearer",) if "Bulldog" in aid else ())    # its barrel holds it up
+                        barrel = "Bulldog" in aid or "Dachshund" in aid     # the body rests on the thigh and holds this hind paw a little up
+                        held_up = UPPER_PAWS + (("HindFoot_R never comes nearer",) if barrel else ())
                         found = [fault for fault in found if not fault.startswith(held_up)]
                     self.assertEqual([], found)
 

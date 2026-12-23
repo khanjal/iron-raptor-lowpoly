@@ -1,4 +1,5 @@
-"""The dogs' Sit, LieDown and Sleep: they are there, LieDown goes from Idle to Sleep, the body rests on the floor and never under it, the hind paws
+"""The dogs' Sit, LieDown and Sleep: they are there, LieDown goes from Sit to Sleep, no clip snaps, asleep the paws are not in the body,
+the body rests on the floor and never under it, the hind paws
 stay put, Sleep breathes and is curled (the muzzle turned towards the paws), the root does not move and the head's parts go no deeper into the neck or
 the legs than at rest, but for the jaw in the ruff of a curled dog (the horse's grazing head too)."""
 
@@ -19,7 +20,7 @@ BREEDS = ("Collie", "CollieMerle", "CollieBrindle", "Husky", "Retriever", "Sheph
 DOGS = tuple(f"GN_Dog{breed}_faceted_01" for breed in BREEDS)
 HORSE = "GN_Horse_faceted_01"
 CLIPS = ("Sit", "LieDown", "Sleep")
-SECONDS = {"Sit": 5.0, "LieDown": 2.7, "Sleep": 7.0}
+SECONDS = {"Sit": 5.0, "LieDown": 2.2, "Sleep": 7.0}
 RATE = 60                              # keys a second
 SINK = 0.002                           # metres a part may go under the floor
 TOUCH = 0.01                           # metres: a part this near the floor rests on it
@@ -38,8 +39,14 @@ HIND = ("HindFoot_L", "HindFoot_R")
 FRONT = ("FrontFoot_L", "FrontFoot_R")
 NEAR = 0.04                            # metres: asleep on its side, a collie's waist and shoulder are this near the floor (other dogs by their height)
 NEAR_HEIGHT = 0.6                      # metres: about a collie's height
-BREATH = (0.01, 0.025)                 # how far the ribs rise, as a share of the chest's depth
-LYING_STILL = ("Hips", "Head", "FrontFoot_R", "HindFoot_R")    # asleep on the right side: the hip, the cheek and the lower paws
+BREATH = (0.035, 0.055)                # how far the ribs rise, as a share of the chest's depth
+LYING_STILL = ("Hips", "Head", "FrontFoot_R", "HindFoot_R", "FrontLower_L", "HindLower_L")    # the hip, the cheek, the lower paws, the lower legs
+BODY = ("Hips", "Spine", "Chest", "HindUpper")    # the trunk and the thighs, which a sleeping dog's feet lie on or before, never in
+IN_BODY = 0.01                         # metres a paw may be in them
+GAITS = ("Walk", "Trot", "Run")
+# the fastest a bone may turn (degrees a second) and a paw may move (metres a second) from key to key: for the gaits a little over what the
+# fastest of them does (the bulldog's Run turns 2395, a Run's paws move 6.45), for all else a little over the fastest Walk (1415 and 2.94)
+SNAP = {True: (2500.0, 6.6), False: (1450.0, 3.0)}
 PAWS = tuple((bone,) for bone in (*FRONT, *HIND))
 RESTS = {"Sit": (("Hips",), *PAWS), "Sleep": (("Hips",), ("Head",))}
 
@@ -77,7 +84,7 @@ def head_sinks(model, clip, step=None):
     skin = Skinning(model.points, model.held, range(len(model.points)))
     rest = deepest(model.points, head, solids)
     out = []
-    for key in range(0, model.model.keys(clip), step or (6 if clip == "LieDown" else 12)):
+    for key in range(0, model.model.keys(clip), step or (1 if clip == "LieDown" else 12)):
         over = [a - b for a, b in zip(deepest(skin.place(model.model.pose(clip, key)), head, solids), rest)]
         out.append((key, max((d for d, n in zip(over, neck) if n), default=0.0), max((d for d, n in zip(over, neck) if not n), default=0.0)))
     return out
@@ -117,6 +124,32 @@ def muzzle_turn(model):
     return math.degrees(math.atan2(cross(trunk, ahead) * way, trunk[0] * ahead[0] + trunk[1] * ahead[1]))
 
 
+def key_time(model, clip):
+    return max(times[-1] for times, _values in model.clips[clip].values()) / (model.keys(clip) - 1)
+
+
+def fastest_turn(model, clip):
+    """Degrees a second: the most that any bone turns on its parent from one key to the next."""
+    least = min((abs(sum(a * b for a, b in zip(values[i], values[i - 1])))
+                 for (_node, path), (_times, values) in model.clips[clip].items() if path == "rotation" for i in range(1, len(values))), default=1.0)
+    return math.degrees(2.0 * math.acos(min(1.0, least))) / key_time(model, clip)
+
+
+def fastest_paw(model, clip):
+    """Metres a second: the most that the middle of any paw moves from one key to the next."""
+    worst = 0.0
+    for bone in (*FRONT, *HIND):
+        paw = part(model, (bone,))
+        skin = Skinning(model.points, model.held, paw)
+        was = None
+        for key in range(model.model.keys(clip)):
+            points = skin.place(model.model.pose(clip, key))
+            now = [sum(points[i][c] for i in paw) / len(paw) for c in range(3)]
+            worst = max(worst, math.dist(was, now) if was else 0.0)
+            was = now
+    return worst / key_time(model.model, clip)
+
+
 def toes(model):
     """The point numbers of each separate toe."""
     return [p for p in surfaces(model, lambda i: i) if len(p) < 30 and model.lead[min(p)] in (*FRONT, *HIND)]
@@ -145,11 +178,13 @@ class DogRest(unittest.TestCase):
                 for clip in CLIPS:
                     self.assertAlmostEqual((self.models[aid].model.keys(clip) - 1) / RATE, SECONDS[clip], delta=0.05)
 
-    def test_lying_down_goes_from_idle_to_sleep(self):
+    def test_lying_down_goes_from_sitting_to_sleep(self):
         for aid in DOGS:
             with self.subTest(aid):
                 model = self.models[aid].model
-                same_pose(self, model.pose("Idle", 0), model.pose("LieDown", 0))
+                same_pose(self, model.pose("Sit", 0), model.pose("LieDown", 0))
+                same_pose(self, model.pose("Sit", model.keys("Sit") - 1), model.pose("LieDown", 0))
+                self.assertIn("LieDown", ASSETS[aid].get("once", ()))
                 same_pose(self, model.pose("Sleep", 0), model.pose("LieDown", model.keys("LieDown") - 1))
 
     def test_the_root_stays_still(self):
@@ -167,7 +202,8 @@ class DogRest(unittest.TestCase):
             skin = Skinning(model.points, model.held, range(len(model.points)))
             for clip in CLIPS:
                 with self.subTest(aid, clip=clip):
-                    low = min(skin.lowest(model.model.pose(clip, key)) for key in range(0, model.model.keys(clip), 6))
+                    step = 1 if clip == "LieDown" else 6
+                    low = min(skin.lowest(model.model.pose(clip, key)) for key in range(0, model.model.keys(clip), step))
                     self.assertGreaterEqual(low, -SINK)
 
     def test_the_body_rests_on_the_floor(self):
@@ -253,6 +289,28 @@ class DogRest(unittest.TestCase):
                         most_neck, most_other = limits(model, clip, key)
                         self.assertLessEqual(neck, most_neck, f"the head in the neck at key {key}")
                         self.assertLessEqual(other, most_other, f"the head in a leg or the hips at key {key}")
+
+    def test_asleep_the_feet_are_not_in_the_body(self):
+        for aid in DOGS:
+            model = self.models[aid]
+            solids = [(p, [f for f in model.faces if f[0] in p]) for p in surfaces(model, lambda i: i)
+                      if any(model.lead[i].startswith(BODY) for i in p)]
+            skin = Skinning(model.points, model.held, range(len(model.points)))
+            points = skin.place(model.model.pose("Sleep", 0))
+            for bone in (*FRONT, *HIND):
+                paw = set(part(model, (bone,)))
+                with self.subTest(aid, bone=bone):
+                    others = [faces for piece, faces in solids if not paw & piece]        # not the surface the paw is part of
+                    self.assertLessEqual(max(deep(points, paw, faces) for faces in others), IN_BODY, "the paw is in the body")
+
+    def test_no_clip_snaps(self):
+        for aid in DOGS:
+            model = self.models[aid]
+            for clip in ASSETS[aid]["clips"]:
+                turn, move = SNAP[clip in GAITS]
+                with self.subTest(aid, clip=clip):
+                    self.assertLessEqual(fastest_turn(model.model, clip), turn, "a bone snaps round (degrees a second)")
+                    self.assertLessEqual(fastest_paw(model, clip), move, "a paw jumps (metres a second)")
 
     def test_asleep_the_dog_is_curled(self):
         for aid in DOGS:

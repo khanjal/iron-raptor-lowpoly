@@ -106,8 +106,8 @@ def site_id(generator_id):
 
 
 # clips that play once; every other clip loops (tools/clip_check.py, art/scripts/film_strip.py)
-ONE_SHOT_CLIPS = ("RearUp", "SitDown", "StandUp")
-HELD_CLIPS = ("SitDown", "StandUp")   # one-shot clips that stay in their last pose instead of going back to Idle: the manifest lists them under "once"
+ONE_SHOT_CLIPS = ("RearUp", "SitDown", "StandUp", "LieDown")
+HELD_CLIPS = ("SitDown", "StandUp", "LieDown")   # one-shot clips held in their last pose instead of going back to Idle; the manifest lists them under "once"
 
 
 # ===== How to build ==============================================================================================

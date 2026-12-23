@@ -4010,6 +4010,9 @@
     "LieDown",
     "Sleep"
    ],
+   "once": [
+    "LieDown"
+   ],
    "variants": [],
    "paintable": [
     {
@@ -4111,6 +4114,9 @@
     "LieDown",
     "Sleep"
    ],
+   "once": [
+    "LieDown"
+   ],
    "variants": [],
    "paintable": [
     {
@@ -4208,6 +4214,9 @@
     "Sit",
     "LieDown",
     "Sleep"
+   ],
+   "once": [
+    "LieDown"
    ],
    "variants": [
     "GN_DogCollie_faceted_01",
@@ -4328,6 +4337,9 @@
     "LieDown",
     "Sleep"
    ],
+   "once": [
+    "LieDown"
+   ],
    "variants": [
     "GN_DogCollie_faceted_01",
     "GN_DogCollieBrindle_faceted_01"
@@ -4434,6 +4446,9 @@
     "Sit",
     "LieDown",
     "Sleep"
+   ],
+   "once": [
+    "LieDown"
    ],
    "variants": [
     "GN_DogCollieMerle_faceted_01",
@@ -4633,6 +4648,9 @@
     "LieDown",
     "Sleep"
    ],
+   "once": [
+    "LieDown"
+   ],
    "variants": [],
    "paintable": [
     {
@@ -4723,6 +4741,9 @@
     "Sit",
     "LieDown",
     "Sleep"
+   ],
+   "once": [
+    "LieDown"
    ],
    "variants": [],
    "paintable": [
@@ -4820,6 +4841,9 @@
     "Sit",
     "LieDown",
     "Sleep"
+   ],
+   "once": [
+    "LieDown"
    ],
    "variants": [],
    "paintable": [
@@ -4931,6 +4955,9 @@
     "LieDown",
     "Sleep"
    ],
+   "once": [
+    "LieDown"
+   ],
    "variants": [],
    "paintable": [
     {
@@ -5022,6 +5049,9 @@
     "Sit",
     "LieDown",
     "Sleep"
+   ],
+   "once": [
+    "LieDown"
    ],
    "variants": [],
    "paintable": [
@@ -110403,7 +110433,7 @@
      "seconds": 0.6333
     },
     "Run": {
-     "speed": 4.52,
+     "speed": 4.64,
      "seconds": 0.6333
     },
     "Sprint": {

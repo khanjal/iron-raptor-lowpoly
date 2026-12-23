@@ -95,7 +95,7 @@ def root(p, rig, t):
 def _run(keys, duty, reach, drop, fold, lift, **more):
     """A small animal's bounding gallop: the hind hooves land almost together, then the front ones; the head is carried level. A stride is
     `keys` keys at 60 a second and each hoof lands on one of them, so a key never catches a hoof still arriving."""
-    feet = {foot: duty for foot in gallop.FEET}
+    feet = dict.fromkeys(gallop.FEET, duty)
     return dict(COW_RUN, rate=60 / keys, duty=feet, reach={"Front": reach, "Hind": reach}, centre={"Front": 0.02, "Hind": -0.03}, drop=drop,
                 touchdown={"LH": 0.0, "RH": 2 / keys, "LF": round(0.40 * keys) / keys, "RF": round(0.50 * keys) / keys},
                 neck=(2.0, 2.0, 0.50), head=(-4.0, 1.5, 0.95),
