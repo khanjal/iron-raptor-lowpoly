@@ -198,8 +198,13 @@ def grey(body):
     for side, sgn in SIDES:
         body.arm(side, sgn, [(.10, .024, .024), (.195, .031, .031), (.27, .022, .022), (.44, .018, .018), (.468, .030, .030), (.50, .020, .020),
                              (.62, .024, .022), (.74, .016, .014)], [skin] * 7)
-        long_fingers(body, side, sgn, skin, ((.028, .150, .016), (.064, .175, .016), (.100, .140, .015)))
+        grey_hand(body, side, sgn, skin)
         flat_foot(body, side, sgn, skin)
+
+
+def grey_hand(body, side, sgn, colour):
+    """The hand of every Grey, GP_Grey_01 and grey_cast.py's: changed here, it changes on all of them. It starts at x = .728, inside the wrist."""
+    long_fingers(body, side, sgn, colour, ((.028, .150, .016), (.064, .175, .016), (.100, .140, .015)))
 
 
 def chain_weights(digit, side, sgn):
@@ -279,6 +284,16 @@ def reptilian(body):
     """The Reptilian, drawn in reptilian_body.py with this module's Body (imported here: that module imports this one)."""
     import reptilian_body
     reptilian_body.reptilian(body)
+
+
+def reptilian_shape(name):
+    """One of the other shapes of the Reptilian (reptilian_shapes.py), imported as the Reptilian is."""
+    def draw(body):
+        import reptilian_body
+        import reptilian_shapes
+        reptilian_body.reptilian(body, reptilian_shapes.LOOKS[name])
+        body.grown_marks = True                        # nostrils, ear drums and scars grow with the head
+    return draw
 
 
 def claw_foot(body, side, sgn, colour, claw):
@@ -364,6 +379,12 @@ CAST = {
     "grey": ("GP_Grey_01", 1.402, grey, 1.16),
     "shadow": ("GP_Shadow_01", 2.071, shadow, 1.0),
     "reptilian": ("GP_Reptilian_01", 2.012, reptilian, 1.08),
+    "reptilian_heavy": ("GP_Reptilian_02", 2.09, reptilian_shape("heavy"), 1.12),
+    "reptilian_slim": ("GP_Reptilian_03", 2.03, reptilian_shape("slim"), 1.06),
+    "reptilian_frilled": ("GP_Reptilian_04", 1.96, reptilian_shape("frilled"), 1.08),
+    "reptilian_elder": ("GP_Reptilian_05", 1.94, reptilian_shape("elder"), 1.08),
+    "reptilian_scout": ("GP_Reptilian_06", 1.42, reptilian_shape("scout"), 1.45),
+    "reptilian_smooth": ("GP_Reptilian_07", 1.90, reptilian_shape("smooth"), 1.05),
 }
 
 
@@ -378,6 +399,7 @@ def key_clip(rig, name, pose, frames):
     rig.animation_data.action = action
     for frame in range(1, frames + 2):
         gp_clips.reset(rig)
+        gp_clips.stooped(rig)
         pose(rig, ((frame - 1) % frames) / frames)
         for pb in rig.pose.bones:
             pb.keyframe_insert("rotation_quaternion", frame=frame)
@@ -393,9 +415,11 @@ def assemble(key, coll):
     """One alien in the given collection, without clips; returns (mesh, rig, scale)."""
     pid, height, make, head_size = CAST[key]
     rig = humanoid_rig.build(f"{pid}_Rig", coll)
+    for trait, value in gp_clips.CARRIAGE.get(pid, {}).items():
+        rig[trait] = value
     body = Body()
     make(body)
-    body.s.grow_head(head_size)
+    body.s.grow_head(head_size, marks=getattr(body, "grown_marks", False))
     humanoid_rig.add_eyes(rig, grown_eyes(body.eyes, head_size))
     humanoid_rig.add_hand_slots(rig)
     mesh = body.s.make(pid, coll)

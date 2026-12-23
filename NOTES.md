@@ -12,7 +12,7 @@ Done: an output-folder setting and GLB export in `art/scripts/common.py`; 63 mod
 Not done in the slice:
 - Not all assets (the catalog in `tools/catalog.py` lists 63 of the many hundreds the scripts can make); no Blender CI (the GLBs, thumbnails and manifest are committed for now); the generic / game-specific split; the licence; renaming the repo.
 - Animals and people play their clips, but nothing else in the browser is data-driven from the art scripts yet: the category path and tags are written by hand in `tools/catalog.py`.
-- Clip lists: dogs have Idle, Walk, Trot, Run; other animals Idle, Walk; people Idle, Look, Sit, the gaits (Walk, WalkFast, Jog, PlayerWalk, Run, Sprint), Crouch, CrouchWalk, CrouchCarry, Carry, CarryWalk, CarryOne; the hen has no clips (the art scripts have none for birds). The turkey's Display clip is not exported.
+- Clip lists: dogs have Idle, Walk, Trot, Run; other animals Idle, Walk (the deer, the bear and the cow have more); people Idle, Look, Sit, the gaits (Walk, WalkFast, Jog, PlayerWalk, Run, Sprint), Crouch, CrouchWalk, CrouchCarry, Carry, CarryWalk, CarryOne; the hen has Idle, Walk, Peck. The turkey's Display clip is not exported.
 - Lights, sounds, switches and item slots (`interactions.json` emitters and slots) are not shown.
 - The thumbnails are rendered by the site's own viewer in a browser (`tools/thumbs.html`), not by Blender: a Blender render would have needed a second scene in the shared Blender, and two earlier tries at that (a new scene with `temp_override`) closed Blender's connection.
 - Cars, ships and the food scripts here are the versions from the game repo's `main`; the open PRs #357-#359 (lofted vehicle and ship bodies) are not in.
@@ -817,6 +817,17 @@ their own nodes, listed under `surfaces`. The car, the astronaut, the duck, the 
 - **Not done:** headless `bpy` only (no Blender MCP); not tried in a game engine; the renders are from one side each.
 - The site goes to 1,810 models.
 
+## Five more Greys (2026-12-22)
+
+GP_Grey_02 to GP_Grey_06 (brief `docs/assets/briefs/grey.md`; `art/scripts/grey_cast.py`, `grey_forms.py`, `grey_clothes.py`; names and paints in `tools/catalog_greys.py`): worker, leader, elder, scout and medic, 1.15 to 1.75 m tall and 2,318 to 2,494 triangles, each with a head, eyes, build and posture of its own, on the shared skeleton with all fifteen clips. GP_Grey_01 is unchanged. The site goes to 1,839 models.
+
+- **One hand for all six:** `fresh_people.grey_hand`. A new Grey hand goes in there, and the six are rebuilt.
+- **Clothes** are drawn as separate pieces and joined to the body, because the browser reads every mesh of a person as an outfit.
+- **Capes and straps lie on the body:** `ring_cape` puts the columns of the chest and back 8 mm off the garment under them, with that garment's own weights, so that they bend with it; only the part over the arms hangs free.
+- **Robe and coat** follow the wardrobe's skirts (two walls, `skirted`). Their walls cross over a bent knee, so inside and outside are painted alike.
+- **Checked:** every key of every clip for surfaces that cross and did not at rest, against GP_Grey_01 and GP_Nordic_01 as the measure; the people's tests.
+- **Weak:** in a crouch the thighs fold into the belly, as on GP_Grey_01, most on the worker's pot belly; the scout's hands touch the point of the cape in CrouchWalk; the medic's kicked-up shin grazes the inside of the hem in a run. Not tried in a game engine.
+
 ## Tests run in parts on GitHub (2026-12-22)
 
 - `tests.yml` runs the unit tests as four jobs (`tools/run_tests.py --part I/N`), the site check as one, and the tests that need `bpy` as one (`bpy` 5.2.3 from PyPI, hashes in
@@ -827,6 +838,16 @@ their own nodes, listed under `surfaces`. The car, the astronaut, the duck, the 
 ## Reptilian redrawn (2026-12-22)
 
 `GP_Reptilian_01` has a new body (`art/scripts/reptilian_body.py`, brief `docs/assets/briefs/reptilian.md`), drawn from nothing; id, file name, height, skeleton and clip names are unchanged, the old builder is gone from `fresh_people.py`. It has six color boxes and five presets after real reptiles. **Looked at:** headless renders from four sides, the head large and poses of the walk, run, sit, crouch and carry clips; the four presets in the site's viewer. Every key of every clip was checked for hands, arms, head and legs inside other parts: nothing deeper than 4 mm (the tail's root is inside the hips on purpose). **Final review** found what a look at the rest pose and one key in four had missed, now held by `tests/test_reptilian.py`: the skin opened 7 mm on the lower back where the dark saddles cut one side of an edge (mended in `fresh_mesh.Skin`, which now splits both sides), a knee in a forearm and a claw in a thumb, the eye's slit running onto its rim and the first neck scale buried in a crouch. Other people's cut markings leave such points too (farmer, sheriff, waitress, Nordic); their files are unchanged and mend when rebuilt. **Not done:** the Blender MCP was not used (headless `bpy` only); not tried in a game engine; the tail has no joints and there is no jaw joint.
+
+## Six Reptilian shapes (2026-12-23)
+
+`GP_Reptilian_02` to `_07` (heavy, slim, frilled, elder, young scout, smooth): the first one's builder with a `Look` each (`art/scripts/reptilian_shapes.py`, brief `docs/assets/briefs/reptilian.md`), same skeleton, clip names, eye joints and hand slots; six color boxes, their own colors and the five presets; 2,130 to 2,600 triangles. Built and looked at headless (on GitHub runners, `bpy`).
+
+- Details cut into the head (nostrils, ear drums, the scar) grow with the head (`fresh_mesh.Skin.grow_head`, `marks`): on the young one's 1.45 head the nostrils were cut where the smaller head had been.
+- Cut points are mended on every edge they lie on, also when two cuts crossed one edge (`_mend`; the elder's chest scar had left one such point).
+- `_carriage` in `art/data/gaits.json`: the elder's `stoop` and `stride`, the heavy one's `girth` (arms further out in a crouch, with a crate and in a run).
+- The cut-edge repair in `fresh_mesh` changes the triangles of eight humans and two Greys (the leader and the elder) when they are next rebuilt: the same surface, without T-junctions. Their committed files are not rebuilt here.
+- **Left as they are:** the back of the skull presses into the upper back in a deep crouch (heavy and elder, up to 4 cm, a neck fold with nothing showing through); the heavy one's forearm goes 16 mm into its flank while carrying; the frill goes into the shoulders if an engine turns the head up past the clips' own keys (no clip does). **Not done:** not tried in a game engine; the Blender MCP was not used.
 
 ## Blender scripts on GitHub (2026-12-22)
 
@@ -855,4 +876,18 @@ AD_GreySlate_01 (`art/scripts/grey_slate.py`, built with `alien_dev_grey.py`; br
 
 ## Grey's first-person hands (2026-12-22)
 
-`FP_Grey_01` (`art/scripts/fp_hands.py` on `cage_hands.py`; `python tools/build_site_assets.py --groups fp_hands`; brief `docs/assets/briefs/vr.md`) is in the library under a new top category, `hands/alien/grey`, so that no people rule (walking clips, a head, feet, arms down) applies; the site goes to 1,835. Its origin is the player's eyes, below which the arms lie: `catalog.ORIGINS` puts `"origin": "eyes"` in the manifest, and the viewer then frames the model on its posed points, looks from above and draws no floor shadow. The six markers and two hand slots are nodes of the GLB; `interactions.json` has no field for them. **Not done:** not tried in a headset or a game; the bodies do not use the new hand yet.
+`FP_Grey_01` (`art/scripts/fp_hands.py` on `cage_hands.py`; `python tools/build_site_assets.py --groups fp_hands`; brief `docs/assets/briefs/vr.md`) is in the library under a new top category, `hands/alien/grey`, so that no people rule (walking clips, a head, feet, arms down) applies; the site goes to 1,851. Its origin is the player's eyes, below which the arms lie: `catalog.ORIGINS` puts `"origin": "eyes"` in the manifest, and the viewer then frames the model on its posed points, looks from above and draws no floor shadow. The six markers and two hand slots are nodes of the GLB; `interactions.json` has no field for them. **Not done:** not tried in a headset or a game; the bodies do not use the new hand yet.
+
+## Farm clips, first two (2026-12-23)
+
+The cow has Graze and Run (`art/scripts/clips_farm.py`, one row per species, on the deer's grazing and the gallop engine; `clip_gallop.py` is the newer one from the dog work, with neutral defaults) and the hen has Idle, Walk and Peck (`art/scripts/clips_hen.py`, for any biped bird). Speeds are in `art/data/gaits.json`: cow Run 4.63 m/s, hen Walk 0.35 m/s. Meshes, bones and rest poses are unchanged; the cow's Idle and Walk are the same motion, now keyed in quaternions. `tests/test_farm_clips.py`. **Looked at:** film strips from the exported GLBs, side (and front-left for the cow). **Not done:** horse, goat, sheep and pig; the cow's Walk has no speed (its planted hooves do not move at one rate); jaws do not move; not tried in a game engine or the site's viewer.
+
+## Shadow variations (2026-12-22)
+
+- `GP_Shadow_02` to `_06` (`art/scripts/shadow_variations.py`, brief `docs/assets/briefs/shadow.md`): hat man, hooded, small flame, crouched and smoke horns, 1.32 to 2.20 m tall, 2,066 to 2,500 triangles, with the skeleton, clips, eye bones and hand slots of `GP_Shadow_01`, which is unchanged. Six paints each (Midnight, Ash, Ember, Dusk, Mire, Unlit).
+- **Learned:** a long coat in two halves gaped at the seat in a crouch; one closed skirt with two tails cut in its hem does not. Light cut into a body that bends opened cracks of up to 11 mm at the corners on the cut's edge; a tear is now a column of the mesh (`Dark.tear`, `shadow_shapes.torn`).
+- Smoke is stiff: every lick is held by one bone. Joints for the trails (Wick's scarf and flame, Plume's horns and tatters) would let them sway; not built.
+- **Not done:** not tried in a game engine or in VR; the clips are the shared ones, so Creep walks upright on its legs and does not crawl.
+- The first review found faults that only show in motion: the hood crumpled over the face when the head turned, the tears of light in the two robes opened to 150 mm in a sprint, Brim's head came through the collar, Creep's arms through a lick of the mane. `tests/test_shadow_fit.py` holds all four, in every clip. The final review looked at the faces one-sided, as engines draw them: background showed through the unlined upper coat and robe and under the hood in a crouch; all cloth has an inner wall now, and the hood a throat piece.
+- For Creep the test for background round the neck (`tests/test_people_neck.py`) looks only at the lower part of the neck: its head hangs in front of the shoulders, so there is open air above that.
+- The site goes to 1,844 models.
