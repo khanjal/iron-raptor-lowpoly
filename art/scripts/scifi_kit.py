@@ -96,6 +96,19 @@ def torus(p, colour, centre, big, small, axis=(0, 0, 1), n=20, m=8, phase=0.0):
     ring_solid(p, colour, centre, axis, loop, n=n, phase=phase)
 
 
+def smooth_path(points, steps=4):
+    """A smooth path through `points` (Catmull-Rom), `steps` segments between each pair."""
+    pts = [Vector(q) for q in points]
+    ends = [pts[0] * 2 - pts[1]] + pts + [pts[-1] * 2 - pts[-2]]
+    out = []
+    for a, b, c, d in zip(ends, ends[1:], ends[2:], ends[3:]):
+        for i in range(steps):
+            t = i / steps
+            out.append((b * 2 + (c - a) * t + (a * 2 - b * 5 + c * 4 - d) * t * t + (b * 3 - a - c * 3 + d) * t * t * t) * 0.5)
+    out.append(pts[-1])
+    return out
+
+
 # ---- cases and painted faces ---------------------------------------------------------------------------------------------------------
 
 def chip(p, colour, lo, hi, cut, plane="z"):

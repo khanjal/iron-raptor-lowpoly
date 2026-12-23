@@ -91,6 +91,72 @@
    "limit": -80.0,
    "rest": 0.0
   },
+  "Light_R": {
+   "kind": "lamp",
+   "axis": "x",
+   "pivot": [
+    -0.33,
+    -1.02,
+    2.43
+   ],
+   "limit": 0.0,
+   "rest": 0.0
+  },
+  "Light_L": {
+   "kind": "lamp",
+   "axis": "x",
+   "pivot": [
+    0.33,
+    -1.02,
+    2.43
+   ],
+   "limit": 0.0,
+   "rest": 0.0
+  },
+  "Light_C": {
+   "kind": "lamp",
+   "axis": "x",
+   "pivot": [
+    0.0,
+    -1.02,
+    2.43
+   ],
+   "limit": 0.0,
+   "rest": 0.0
+  },
+  "Light_Rear_R": {
+   "kind": "lamp",
+   "axis": "x",
+   "pivot": [
+    -0.61,
+    2.635,
+    2.43
+   ],
+   "limit": 0.0,
+   "rest": 0.0
+  },
+  "Light_Rear_L": {
+   "kind": "lamp",
+   "axis": "x",
+   "pivot": [
+    0.61,
+    2.635,
+    2.43
+   ],
+   "limit": 0.0,
+   "rest": 0.0
+  },
+  "Light_Rear_C": {
+   "kind": "lamp",
+   "axis": "x",
+   "pivot": [
+    0.0,
+    2.635,
+    2.43
+   ],
+   "limit": 0.0,
+   "rest": 0.0
+  },
   "CabinetDoor_1": {
    "kind": "hinge",
    "axis": "z",
@@ -244,6 +310,98 @@
     1.0
    ],
    "part": null
+  }
+ },
+ "emitters": {
+  "Light_Roof_R": {
+   "kind": "light",
+   "position": [
+    -0.33,
+    -1.02,
+    2.55
+   ],
+   "colour": "red",
+   "range": 1.0,
+   "intensity": 0.05,
+   "flicker": false,
+   "when": "on",
+   "shape": "point",
+   "part": "Light_R"
+  },
+  "Light_Roof_L": {
+   "kind": "light",
+   "position": [
+    0.33,
+    -1.02,
+    2.55
+   ],
+   "colour": "red",
+   "range": 1.0,
+   "intensity": 0.05,
+   "flicker": false,
+   "when": "on",
+   "shape": "point",
+   "part": "Light_L"
+  },
+  "Light_Roof_C": {
+   "kind": "light",
+   "position": [
+    0.0,
+    -1.02,
+    2.55
+   ],
+   "colour": "cool",
+   "range": 1.0,
+   "intensity": 0.03,
+   "flicker": false,
+   "when": "on",
+   "shape": "point",
+   "part": "Light_C"
+  },
+  "Light_Roof_Rear_R": {
+   "kind": "light",
+   "position": [
+    -0.61,
+    2.635,
+    2.55
+   ],
+   "colour": "red",
+   "range": 1.0,
+   "intensity": 0.05,
+   "flicker": false,
+   "when": "on",
+   "shape": "point",
+   "part": "Light_Rear_R"
+  },
+  "Light_Roof_Rear_L": {
+   "kind": "light",
+   "position": [
+    0.61,
+    2.635,
+    2.55
+   ],
+   "colour": "red",
+   "range": 1.0,
+   "intensity": 0.05,
+   "flicker": false,
+   "when": "on",
+   "shape": "point",
+   "part": "Light_Rear_L"
+  },
+  "Light_Roof_Rear_C": {
+   "kind": "light",
+   "position": [
+    0.0,
+    2.635,
+    2.55
+   ],
+   "colour": "amber",
+   "range": 1.0,
+   "intensity": 0.05,
+   "flicker": false,
+   "when": "on",
+   "shape": "point",
+   "part": "Light_Rear_C"
   }
  }
 }
