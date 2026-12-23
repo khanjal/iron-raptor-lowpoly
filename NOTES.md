@@ -835,3 +835,20 @@ their own nodes, listed under `surfaces`. The car, the astronaut, the duck, the 
   5.2.40; accessor order in the farmer; the committed sheds hold an older palette picture).
 - Pictures work: Workbench needs `libegl1` and Mesa (`--graphics`), Cycles runs on the processor.
 - `--with <files>` runs uncommitted scripts from a `jobs/<id>` branch that is deleted afterwards. They are published; `tools/publish_check.py` refuses private paths, email addresses and tokens. Run for real once (2026-12-22): the file came back and the branch was gone afterwards.
+
+## Lower land on the Earth (2026-12-22)
+
+Seen close from orbit the continents stood up like slabs with brown cliffs. Both Earths: the sea is at 0.9965 m (was 0.986) and mountains at 1.002 (was 1.008),
+so the step is a quarter of what it was; the land radius, nodes and clouds are unchanged. Coast sides are sand, ice sides pale blue by day and gray by night.
+
+## The Nordic redrawn (2026-12-22)
+
+`GP_Nordic_01` is drawn anew by `art/scripts/nordic_body.py` (brief `docs/assets/briefs/nordic.md`); id, file name, height and clip names are kept. It has trousers now, so it left the lists of long garments in the people tests and takes the ordinary crouch and run. Its old recipe is out of `kit_cast.py`; the robe piece stays in the wardrobe.
+
+- Cut points in `fresh_mesh.py` are now keyed by all three coordinates: keyed by height, a second line across one level edge reused the first line's point (`tests/test_fresh_mesh.py`). The faces beside a cut are now split at its points too, so that no point lies on another face's edge and opens a hole as they bend (`_mend`, shared with the Reptilian; `tests/test_fresh_mesh.py`, `tests/test_skin_seams.py`). `GP_Reptilian_01` is rebuilt with both: the old key had notched two of the dark stripes on its back, and four cut points moved 30 to 73 mm along their level edges (same triangle count). Other people's committed GLBs were not rebuilt. A rebuild would move their cut lines: by up to 12.0 mm on the Deputy, 11.0 mm on the farmer's kid's second outfit, 10.5 mm on the Sheriff and 10.3 mm on the Farmer, and would add a few triangles to everyone with cut-in details.
+- Long hair bends from head to neck to chest over several rings, up to the 51 degrees the head is back from the chest in a crouch, and the front locks only go down. From the shoulder blades down the back hair lies on the back, weighted as the suit under it, with its edges rolled in (`tests/test_people_hair.py`: no more than 12 mm off the back and 3 mm into it; nothing stretched more than 5 cm, the locks no more than 5 mm into the body, with the head turned and nodded together and in every clip). The check is for the Nordic only: by the depth measure the farmer's spouse's braid and the woman FBI agent's bob go about 2 cm into the back in a crouch, not changed here.
+- `tests/test_people_neck.py` found where the neck is from every point that goes with the neck's bone, long hair among them (58 of the Nordic's 74 before this change); it now leaves the hair out.
+
+## Grey handheld slate (2026-12-22)
+
+AD_GreySlate_01 (`art/scripts/grey_slate.py`, built with `alien_dev_grey.py`; brief `docs/assets/briefs/alien-devices.md`); the alien devices are now 30 models and the site goes to 1,834. It is the first model with a surface an engine draws on: `Screen_Main` has a material of its own (`GlobalScreen`, a plain dark image) and UVs over the whole surface instead of palette swatches, so `tools/paints.py`, the viewer, the stress page and the test readers leave that material alone. Its grips (`Grip_L`, `Grip_R`) are empties written into the GLB, and its origin is in the middle of the screen, not on the floor. **Looked at:** headless renders from front, side, back, below and two angles, with a test picture on the screen; the thumbnail. **Not done:** not tried in a game engine or in a person's hands; the Blender MCP was not used (headless `bpy` only).

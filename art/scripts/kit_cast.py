@@ -60,9 +60,6 @@ RECIPES = {
                           WEAR["fedora"]("black", "rubber"), WEAR["horseshoe"]("hair_grey"), WEAR["glasses"]("metal_dark"),
                           WEAR["work_shirt"]("linen", "linen"), WEAR["cardigan"](), WEAR["trousers"]("brown_coat", "leather_brown"),
                           WEAR["dress_shoes"]("wood_dark", "wood_dark")),
-    "nordic": person(("GP_Nordic_01", 2.108), {"eye": "glow_cyan"}, ("FbiAgent", "man", .84),
-                     ("skin_pale", "hair_blond", {"width": .93, "brow": .6, "apart": 1.1, "eyes": 1.12, "nose": .8, "smile": 0.0}),
-                     WEAR["long_hair"]("hair_blond"), WEAR["robe"]("linen", "straw"), WEAR["boots"]("linen", "linen")),
 }
 
 # the outfits a person offers on the site, after their own: name -> pieces. Every outfit wears the swatches the person's paint parts name.

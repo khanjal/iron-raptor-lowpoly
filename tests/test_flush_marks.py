@@ -147,6 +147,8 @@ def triangles(path, without=()):
         chain = [node] + chain
         for prim in doc["meshes"][node["mesh"]]["primitives"] if "mesh" in node and node.get("name") not in without else []:
             pos = paints.read_column(doc, blob, path, prim["attributes"]["POSITION"])
+            if not paints.palette_painted(doc, prim):       # a screen is not painted from the palette
+                continue
             uv = paints.read_column(doc, blob, path, prim["attributes"]["TEXCOORD_0"])
             points = [tuple(pos[k * 3:k * 3 + 3]) for k in range(len(pos) // 3)]
             for step in chain:

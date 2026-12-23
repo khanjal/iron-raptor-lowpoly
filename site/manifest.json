@@ -103231,34 +103231,32 @@
    "tags": [
     "alien",
     "as-drawn",
-    "black-hair",
     "blond",
-    "blue-clothes",
-    "bright-clothes",
-    "brown-hair",
     "brown-skin",
-    "dark-clothes",
+    "copper-hair",
+    "deep-blue-clothes",
     "deep-skin",
-    "earth-clothes",
     "fair-skin",
-    "glow",
-    "gray-hair",
-    "grey-hair",
+    "golden-hair",
     "humanoid",
+    "long-hair",
     "pale",
-    "red-hair",
-    "robe",
+    "platinum-hair",
+    "sand-and-gold-clothes",
     "sci-fi",
+    "silver-clothes",
+    "suit",
     "tall",
-    "tan-skin"
+    "tan-skin",
+    "white-hair"
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 3288,
+   "triangles": 2756,
    "size": [
-    0.953,
+    0.911,
     2.108,
-    0.451
+    0.353
    ],
    "glb": "models/GP_Nordic_01.glb",
    "thumb": "thumbs/GP_Nordic_01.png",
@@ -103282,145 +103280,194 @@
    ],
    "gaits": {
     "Walk": {
-     "speed": 1.96,
+     "speed": 2.06,
      "seconds": 0.9
     },
     "WalkFast": {
-     "speed": 2.62,
+     "speed": 2.74,
      "seconds": 0.7
     },
     "Jog": {
-     "speed": 2.95,
+     "speed": 3.09,
      "seconds": 0.6667
     },
     "PlayerWalk": {
-     "speed": 3.82,
+     "speed": 4.0,
      "seconds": 0.6333
     },
     "Run": {
-     "speed": 5.24,
+     "speed": 5.49,
      "seconds": 0.6333
     },
     "Sprint": {
-     "speed": 6.76,
+     "speed": 7.09,
      "seconds": 0.5333
     },
     "CrouchWalk": {
-     "speed": 1.96,
+     "speed": 2.06,
      "seconds": 0.5
     },
     "CarryWalk": {
-     "speed": 1.96,
+     "speed": 2.06,
      "seconds": 0.9
     }
    },
    "variants": [],
    "paintable": [
     {
-     "part": "Robe",
-     "swatch": 62,
-     "hex": "#E6DFCF"
+     "part": "Suit",
+     "swatch": 59,
+     "hex": "#EDEDE8"
+    },
+    {
+     "part": "Side panels",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    },
+    {
+     "part": "Trim",
+     "swatch": 86,
+     "hex": "#8FAEC4"
+    },
+    {
+     "part": "Soles",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Hair",
+     "swatch": 73,
+     "hex": "#E8D9A0"
     },
     {
      "part": "Skin",
      "swatch": 25,
      "hex": "#F0C9B0"
-    },
-    {
-     "part": "Hair",
-     "swatch": 30,
-     "hex": "#C9A25A"
     }
    ],
    "paints": [
     {
      "name": "As drawn",
-     "hex": "#E6DFCF",
+     "hex": "#EDEDE8",
      "swap": {}
+    },
+    {
+     "name": "Silver clothes",
+     "hex": "#AEB6BF",
+     "swap": {
+      "59": "#AEB6BF",
+      "40": "#6A717A",
+      "86": "#DDE2E8",
+      "3": "#3C4046"
+     }
+    },
+    {
+     "name": "Deep blue clothes",
+     "hex": "#2F4674",
+     "swap": {
+      "59": "#2F4674",
+      "40": "#1B2847",
+      "86": "#8FAEC4",
+      "3": "#14171F"
+     }
+    },
+    {
+     "name": "Sand and gold clothes",
+     "hex": "#DCC79C",
+     "swap": {
+      "59": "#DCC79C",
+      "40": "#B98F3E",
+      "86": "#EFE6CC",
+      "3": "#6A5138"
+     }
+    },
+    {
+     "name": "Platinum hair",
+     "hex": "#EFEBD8",
+     "swap": {
+      "73": "#EFEBD8",
+      "30": "#C9BF9C"
+     },
+     "also": [
+      30
+     ]
+    },
+    {
+     "name": "Golden hair",
+     "hex": "#D6A93F",
+     "swap": {
+      "73": "#D6A93F",
+      "30": "#A9822F"
+     },
+     "also": [
+      30
+     ]
+    },
+    {
+     "name": "White hair",
+     "hex": "#F6F6F2",
+     "swap": {
+      "73": "#F6F6F2",
+      "30": "#C4C4BC"
+     },
+     "also": [
+      30
+     ]
+    },
+    {
+     "name": "Copper hair",
+     "hex": "#B4613A",
+     "swap": {
+      "73": "#B4613A",
+      "30": "#8A4628"
+     },
+     "also": [
+      30
+     ]
     },
     {
      "name": "Fair skin",
      "hex": "#D9A98B",
      "swap": {
-      "25": "#D9A98B"
-     }
+      "25": "#D9A98B",
+      "24": "#B57563"
+     },
+     "also": [
+      24
+     ]
     },
     {
      "name": "Tan skin",
      "hex": "#C58C65",
      "swap": {
-      "25": "#C58C65"
-     }
+      "25": "#C58C65",
+      "24": "#9C5E4A"
+     },
+     "also": [
+      24
+     ]
     },
     {
      "name": "Brown skin",
      "hex": "#8D5A3B",
      "swap": {
-      "25": "#8D5A3B"
-     }
+      "25": "#8D5A3B",
+      "24": "#6B3B2C"
+     },
+     "also": [
+      24
+     ]
     },
     {
      "name": "Deep skin",
      "hex": "#5C3A28",
      "swap": {
-      "25": "#5C3A28"
-     }
-    },
-    {
-     "name": "Black hair",
-     "hex": "#1F1A17",
-     "swap": {
-      "30": "#1F1A17"
-     }
-    },
-    {
-     "name": "Brown hair",
-     "hex": "#4A3322",
-     "swap": {
-      "30": "#4A3322"
-     }
-    },
-    {
-     "name": "Red hair",
-     "hex": "#9A5A3A",
-     "swap": {
-      "30": "#9A5A3A"
-     }
-    },
-    {
-     "name": "Gray hair",
-     "hex": "#B9B6B0",
-     "swap": {
-      "30": "#B9B6B0"
-     }
-    },
-    {
-     "name": "Earth clothes",
-     "hex": "#7A6A42",
-     "swap": {
-      "62": "#7A6A42"
-     }
-    },
-    {
-     "name": "Blue clothes",
-     "hex": "#3F5F8C",
-     "swap": {
-      "62": "#3F5F8C"
-     }
-    },
-    {
-     "name": "Dark clothes",
-     "hex": "#2E2E32",
-     "swap": {
-      "62": "#2E2E32"
-     }
-    },
-    {
-     "name": "Bright clothes",
-     "hex": "#B8443B",
-     "swap": {
-      "62": "#B8443B"
-     }
+      "25": "#5C3A28",
+      "24": "#7A4238"
+     },
+     "also": [
+      24
+     ]
     }
    ]
   },
@@ -104844,7 +104891,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2914,
+   "triangles": 3005,
    "size": [
     0.785,
     1.931,
@@ -168590,6 +168637,107 @@
    ]
   },
   {
+   "id": "AD_GreySlate_01",
+   "name": "Grey handheld slate",
+   "type": "sci-fi/grey-tech/slate",
+   "tags": [
+    "alien",
+    "device",
+    "graphite",
+    "grey",
+    "handheld",
+    "lamp",
+    "new",
+    "sage",
+    "sci-fi",
+    "screen",
+    "tablet",
+    "unlit",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 580,
+   "size": [
+    0.44,
+    0.28,
+    0.037
+   ],
+   "glb": "models/AD_GreySlate_01.glb",
+   "thumb": "thumbs/AD_GreySlate_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "interactions": "models/AD_GreySlate_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Top",
+     "swatch": 43,
+     "hex": "#A9B5A4"
+    },
+    {
+     "part": "Upper corners",
+     "swatch": 56,
+     "hex": "#5E7F5A"
+    },
+    {
+     "part": "Sides and back",
+     "swatch": 91,
+     "hex": "#3F5F46"
+    },
+    {
+     "part": "Lower edges",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    },
+    {
+     "part": "Lights",
+     "swatch": 14,
+     "hex": "#6FE8E0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Sage",
+     "hex": "#A9B5A4",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#EDEDE8",
+     "swap": {
+      "43": "#EDEDE8",
+      "56": "#B8BBBE",
+      "91": "#A9B4BC",
+      "84": "#4A525A",
+      "14": "#6FE8E0"
+     }
+    },
+    {
+     "name": "Graphite",
+     "hex": "#5C6066",
+     "swap": {
+      "43": "#5C6066",
+      "56": "#4A525A",
+      "91": "#3A3F4A",
+      "84": "#1B1B1E",
+      "14": "#5DF28A"
+     }
+    },
+    {
+     "name": "Unlit",
+     "hex": "#A9B5A4",
+     "swap": {
+      "43": "#A9B5A4",
+      "56": "#5E7F5A",
+      "91": "#3F5F46",
+      "84": "#3A3F4A",
+      "14": "#1E2A33"
+     }
+    }
+   ]
+  },
+  {
    "id": "AD_GreyTable_01",
    "name": "Grey examination table",
    "type": "sci-fi/grey-tech/table",
@@ -176922,9 +177070,9 @@
    "interactive": true,
    "triangles": 4172,
    "size": [
-    1.998,
+    2.009,
     2.0,
-    1.982
+    1.993
    ],
    "glb": "models/SP_Earth_Day_01.glb",
    "thumb": "thumbs/SP_Earth_Day_01.png",
@@ -177148,9 +177296,9 @@
    "interactive": true,
    "triangles": 4888,
    "size": [
-    1.998,
+    2.009,
     2.0,
-    1.989
+    1.999
    ],
    "glb": "models/SP_Earth_Night_01.glb",
    "thumb": "thumbs/SP_Earth_Night_01.png",
