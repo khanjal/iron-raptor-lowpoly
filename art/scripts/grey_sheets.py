@@ -99,7 +99,7 @@ def shoot(path, pts, way, wide, tall, margin=1.04):
     scene.camera = cam
     scene.render.resolution_x, scene.render.resolution_y, scene.render.resolution_percentage = wide, tall, 100
     scene.render.image_settings.file_format = "PNG"
-    scene.render.filepath = str(path)
+    scene.render.filepath = str(path.resolve())
     bpy.ops.render.render(write_still=True)
     bpy.data.objects.remove(cam, do_unlink=True)
 
