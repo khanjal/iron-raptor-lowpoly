@@ -1,7 +1,7 @@
 """The caged first-person hands on the map scanner: the left hand at its rim, the right forefinger on the map, by the method of
 fp_hands_device.py. The device's GLB and .interactions.json are only read.
 
-Run (headless bpy):  python art/scripts/fp_hand_cage_device.py --device out/fp/in/<device>.glb [--rim 0.013] [--render-only]
+Run (headless bpy):  python art/scripts/fp_hand_cage_device.py --device out/fp/in/<device>.glb [--rim 0.013] [--under] [--retap] [--render-only]
                          -> out/fp/poses_cage_device.json, out/fp/cage_scanner_{eyes,front,thumb}.png and the measurements
                      python art/scripts/fp_hand_cage_device.py --sheet   -> out/fp/new_scanner.png (needs Pillow, no Blender)
 """
@@ -40,6 +40,81 @@ def tapper(arm):
     arm.finger(pose, "index", (6, 10, 8))
     end = fp.tip_end(arm, "index")
     return pose, arm.points(pose, [end])[end] - arm.head[f"hand_{arm.side}"]
+
+
+# ------------------------------------------------------------------------------------------------ the tapping hand, its wrist easy
+EASY = {"center": ((0, 0), 35), "map far edge": ((-.096, 0), 45), "map near edge": ((.096, 0), 45),
+        "map left edge": ((0, .096), 45), "map right edge": ((0, -.096), 45)}       # (toward the viewer, toward the left), wrist degrees
+
+
+def tap(fp, arm, base, disc, target, others, limit):
+    """The forefinger on the map at target: the hand flat over the map, the forefinger reaching ahead and down, the elbow out and forward,
+    the wrist bent at most limit degrees. Returns (pose, numbers)."""
+    from mathutils import Vector
+    import fp_hand_cage_slate as arms
+    goal = disc.at(*target, disc.top)
+    flat = goal - arm.shoulder
+    flat = (flat - disc.n * flat.dot(disc.n)).normalized()
+    end = fp.tip_end(arm, "index")
+    finger = set(arm.verts_of("index3"))
+    rest_ids = [i for i in range(len(arm.skin.verts)) if i not in finger]
+    every = range(len(arm.skin.verts))
+
+    def place(q, fine=False):
+        yaw, pitch, roll, root, phi = q
+        along = fp.rot(disc.n, yaw) @ flat
+        side = along.cross(disc.n).normalized()
+        along = fp.rot(side, -pitch) @ along
+        back = fp.rot(along, roll) @ (disc.n - along * disc.n.dot(along)).normalized()
+        turn = arm.hand_turn(along, back)
+        pose = dict(base, local=dict(base["local"]))
+        arm.finger(pose, "index", (root, 10, 8))
+        probe = dict(arm.rest(), local=pose["local"])
+        tip = arm.points(probe, [end])[end] - arm.head[f"hand_{arm.side}"]
+        wrist = goal - turn @ tip
+        missing = arms.elbow_pose(fp, arm, wrist, turn, phi, pose)
+        for _ in range(4 if fine else 0):
+            low = fp.lowest(disc.face, arm.points(pose))
+            if abs(low - fp.CONTACT) < 2e-4:
+                break
+            wrist += disc.n * (fp.CONTACT - low)
+            missing = arms.elbow_pose(fp, arm, wrist, turn, phi, pose)
+        return pose, missing
+
+    def cost(q):
+        pose, missing = place(q)
+        points = arm.points(pose, every)
+        crowd = sum(max(0.0, .012 - (points[i] - p).length) for i in points for p in others[::9])
+        clear = min(disc.face(points[i]) for i in rest_ids)
+        elbow = pose["elbow"] - arm.shoulder
+        out, ahead = elbow.x * arm.sgn, -elbow.y
+        return (missing * 6000 + max(0.0, arms.wrist_bend(arm, pose) - (limit - 4)) * .6 + arms.wrist_bend(arm, pose) * .004
+                + fp.depth(disc.face, points, .0012) * 200 + max(0.0, .006 - clear) * 200 + crowd * 3
+                + max(0.0, .05 - out) * 4 + max(0.0, .05 - ahead) * 3 + max(0.0, elbow.z - .03) * 8
+                + q[1] * .002 + abs(q[0] - arm.sgn * -30) * .001 + abs(q[2]) * .001 + q[3] * .001)
+
+    limits = [(-70, 70), (0, 45), (-45, 45), (-5, 55), (-70, 110)]
+    starts = ([30, 15, 0, 20, 10], [20, 5, 10, 35, 40], [45, 25, -10, 10, -20])
+    best, _v = min((fp.climb(cost, start, limits, 260, .17, seed) for seed, start in enumerate(starts)), key=lambda r: r[1])
+    pose, missing = place(best, True)
+    points = arm.points(pose)
+    elbow = pose["elbow"] - arm.shoulder
+    numbers = {"wrist bend": round(arms.wrist_bend(arm, pose)), "out of reach mm": round(missing * 1000, 1),
+               "fingertip mm": round(min(disc.face(points[i]) for i in finger) * 1000, 2),
+               "deepest mm": round(min(map(disc.face, fp.surface(arm, points))) * 1000, 2),
+               "rest of the hand clear mm": round(min(disc.face(points[i]) for i in rest_ids) * 1000, 1),
+               "elbow from the shoulder mm (out, ahead, up)": [round(v * 1000) for v in (elbow.x * arm.sgn, -elbow.y, elbow.z)]}
+    return pose, numbers
+
+
+def taps(fp, arm, device, left):
+    """The tapping hand at every point of the map; returns the pose at its middle."""
+    base_pose, _tip = tapper(arm)
+    others, out = list(left.values()), {}
+    for name, (target, limit) in EASY.items():
+        out[name], numbers = tap(fp, arm, base_pose, device, target, others, limit)
+        print(f"TAP {name}: {numbers}", flush=True)
+    return out["center"]
 
 
 def shoot(studio, device, left, right):
@@ -203,7 +278,7 @@ def carry(fp, arm, device):
     return pose, value, numbers
 
 
-def under(path):
+def under(path, retap=False):
     """Solve the carried pose at each tilt, keep the one with the least wrist bend that fits, tap the map and take the pictures."""
     import bpy
     from mathutils import Vector
@@ -219,23 +294,20 @@ def under(path):
         studio.stand = []
         return hold.Device(path, studio, tilt=tilt)
 
-    tried = []
-    for tilt in TILTS:
-        pose, value, numbers = carry(fp, arm, load(tilt))
-        print("UNDER tilt", tilt, round(value, 2), numbers, flush=True)
-        worst = max(max(0.0, v) for v in numbers["contacts mm"].values())
-        tried.append((abs(numbers["wrist bend"]) + worst * 3 - min(0, numbers["deepest mm"] + 1) * 10, tilt, pose, numbers))
-    _score, tilt, left, numbers = min(tried, key=lambda t: t[0])
-    print("UNDER chosen tilt", tilt, numbers)
+    if retap:
+        data = json.loads(UNDER.read_text(encoding="utf-8"))
+        tilt, left = data["tilt"], fp.unpacked(data["l"])
+    else:
+        tried = []
+        for tilt in TILTS:
+            pose, value, numbers = carry(fp, arm, load(tilt))
+            print("UNDER tilt", tilt, round(value, 2), numbers, flush=True)
+            worst = max(max(0.0, v) for v in numbers["contacts mm"].values())
+            tried.append((abs(numbers["wrist bend"]) + worst * 3 - min(0, numbers["deepest mm"] + 1) * 10, tilt, pose, numbers))
+        _score, tilt, left, numbers = min(tried, key=lambda t: t[0])
+        print("UNDER chosen tilt", tilt, numbers)
     device = load(tilt)
-    base_pose, tip = tapper(studio.arms["r"])
-    others = list(arm.points(left).values())
-    taps = {}
-    for name, target in {"center": (0, 0), "map far edge": (-.096, 0)}.items():
-        pose, missing, gap = fp.tap(studio.arms["r"], base_pose, tip, device, target, others)
-        print(f"TAP {name}: missing {missing:.1f} mm, fingertip gap {gap:.2f} mm")
-        taps[name] = pose
-    right = taps["center"]
+    right = taps(fp, studio.arms["r"], device, arm.points(left))
     print(f"UNDER map covered from the eyes: carrying hand {hold.covered(device, Vector(), arm, arm.points(left)):.1f} %, "
           f"tapping hand {hold.covered(device, Vector(), studio.arms['r'], studio.arms['r'].points(right)):.1f} %")
     UNDER.write_text(json.dumps({"tilt": tilt, "l": fp.packed(left), "r": fp.packed(right)}), encoding="utf-8")
@@ -271,7 +343,7 @@ def main(argv):
         under_sheet()
         return
     if "--under" in argv:
-        under(Path(argv[argv.index("--device") + 1]).resolve())
+        under(Path(argv[argv.index("--device") + 1]).resolve(), "--retap" in argv)
         return
     if "--sheet" in argv:
         sheet()
@@ -282,12 +354,14 @@ def main(argv):
     fp = studio.fp
     fp.tapper = tapper
     device = hold.Device(Path(argv[argv.index("--device") + 1]).resolve(), studio)
-    if "--render-only" in argv:
+    if "--render-only" in argv or "--retap" in argv:
         data = json.loads(SAVED.read_text(encoding="utf-8"))
         left, right = fp.unpacked(data["l"]), fp.unpacked(data["r"])
     else:
-        hold.TAPS = {"center": (0, 0)}
-        left, right = hold.solve(fp, device, studio.arms, rim)
+        hold.TAPS = {}
+        left, right = hold.hold_rim(fp, studio.arms["l"], device, rim), None
+    if "--render-only" not in argv:
+        right = taps(fp, studio.arms["r"], device, studio.arms["l"].points(left))
         SAVED.write_text(json.dumps({"l": fp.packed(left), "r": fp.packed(right)}), encoding="utf-8")
     shoot(studio, device, left, right)
 
