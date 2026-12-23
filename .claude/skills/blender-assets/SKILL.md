@@ -200,6 +200,9 @@ The checks above find gaps and clipping. They do not find a model that is wrong 
 
 **When someone finds a fault, it is a kind of fault, not one fault.** Look for it in every model of the group and in the other groups, fix the cause in the shared helper, add a test that fails on the old files where numbers can catch it, and add it to this list in the same PR.
 91. **A foot that stands is measured to the floor, and legs that gather are measured against each other**, on every clip of the exported GLB. A grazing deer's front hoof hung 26 mm up through the whole clip because its step was longer than the leg reaches, and in the bolt a front leg passed 20 mm through a hind one; both looked right in a strip from the side. At most 5 mm between a standing sole and the floor and 10 mm of one leg inside another (`tests/test_planted_feet.py`; `python -m tests.test_planted_feet` prints every quadruped). A pose that plants a foot reads back what `clip_kit.plant` missed by and stops when it is out of reach (`clips_wild.stand`).
+92. **Left and right are the model's own.** A model faces -Y, so its left is +X: `_L` and a port lamp sit at +X, `_R` and starboard at -X (only buildings name doors from the visitor's side). Panels, lamps and an arm were swapped (`test_left_is_plus_x_and_right_is_minus_x`, `tests/test_space_set.py`).
+93. **Each part has its real size, not only the whole.** A right longest side hid a probe's dish a fifth too wide, a record three times too big and a short telescope tube (`test_each_part_is_the_briefs_size`, same file).
+94. **A moving part stays out of the body through its whole travel.** Turn it in steps through its limit in the GLB: a door swung into its own tube and dishes folded into the hull, while rest looked right (`test_no_part_swings_into_the_body`, same file).
 
 ## Markers and `interactions.json`
 
