@@ -830,3 +830,8 @@ their own nodes, listed under `surfaces`. The car, the astronaut, the duck, the 
 - Rebuilt there: GT_Bucket_01, GP_Farmer_01 (15 clips), both sheds. Vertices 0 mm from the committed files, clips equal; bytes differ (glTF exporter 5.2.41 against
   5.2.40; accessor order in the farmer; the committed sheds hold an older palette picture).
 - Pictures work: Workbench needs `libegl1` and Mesa (`--graphics`), Cycles runs on the processor.
+
+## Lower land on the Earth (2026-12-22)
+
+Seen close from orbit the continents stood up like slabs with brown cliffs. Both Earths: the sea is at 0.9965 m (was 0.986) and mountains at 1.002 (was 1.008),
+so the step is a quarter of what it was; the land radius, nodes and clouds are unchanged. Coast sides are sand, ice sides pale blue by day and gray by night.

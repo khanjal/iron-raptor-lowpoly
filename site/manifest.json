@@ -175605,9 +175605,9 @@
    "interactive": true,
    "triangles": 4172,
    "size": [
-    1.998,
+    2.009,
     2.0,
-    1.982
+    1.993
    ],
    "glb": "models/SP_Earth_Day_01.glb",
    "thumb": "thumbs/SP_Earth_Day_01.png",
@@ -175803,9 +175803,9 @@
      "hex": "#5E8C4A"
     },
     {
-     "part": "Forests",
-     "swatch": 52,
-     "hex": "#2F5A3A"
+     "part": "Hay",
+     "swatch": 45,
+     "hex": "#D8BE6A"
     }
    ]
   },
@@ -175831,9 +175831,9 @@
    "interactive": true,
    "triangles": 4888,
    "size": [
-    1.998,
+    2.009,
     2.0,
-    1.989
+    1.999
    ],
    "glb": "models/SP_Earth_Night_01.glb",
    "thumb": "thumbs/SP_Earth_Night_01.png",

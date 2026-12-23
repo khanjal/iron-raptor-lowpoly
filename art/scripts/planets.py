@@ -8,7 +8,7 @@ and the Moon's 0.27 m, so a game can scale both by one number. The weather is a 
 `Clouds_C`, one shown at a time) that turn about the poles, and four storms (`Storm_N_01` to `_03`, `Storm_S_01`), each with its origin in its middle and
 its Z pointing outward. By night, `CityLights` is a mesh of its own, shown or hidden as an option.
 
-Parts:  body   sea at 0.986 m and land at 1.000 m (mountains a little higher), joined by walls along every coast, so the surface is closed
+Parts:  body   sea at 0.9965 m and land at 1.000 m (mountains a little higher), joined by low walls along every coast, so the surface is closed
         Clouds, Clouds_B, Clouds_C  soft closed patches, thin at the rim, 1.012 to 1.022 m out, over the body, not touching it
         Storm_*  an eye and two arms, 1.022 to 1.029 m out, over the bands
         CityLights  small three-sided pyramids sunk into the land where the large cities are
@@ -35,16 +35,17 @@ import planet_places as places
 for _m in (common, props_lib, coasts, mesh, places):
     importlib.reload(_m)
 
-SEA, LAND, PEAK = 0.986, 1.0, 0.008
+SEA, LAND, PEAK = 0.9965, 1.0, 0.002       # a low step: seen close from orbit a higher one stands up like a slab
 OCEAN_POLE = mesh.direction(-30, -138)
 MOON = 0.27
 STORM = 1.024                  # the storms' height, above every band, so that nothing cuts when the bands turn beneath
 MOON_POLE = mesh.direction(-5, 100)
 WHITE = "porcelain"
-DAY = {"sea": "book_blue", "shelf": "truck_blue", "land": "grass", "coast": "tan_b", "ice": "enamel_white", "icewall": WHITE,
+DAY = {"sea": "book_blue", "shelf": "truck_blue", "land": "grass", "coast": "hay", "ice": "enamel_white", "icewall": "egg_blue",
        "tundra": "mould"}
 NIGHT_SEA, NIGHT_LAND, NIGHT_DRY, NIGHT_ICE, NIGHT_COAST = "navy", "roof_green", "alien_dark", "grey_cat", "alien_dark"
 NIGHT_CLOUD = "fabric_blue"
+NIGHT_ICE_WALL = "siding_grey"
 HIGHLAND = "hair_grey"
 ICE_RINGS = (coasts.GREENLAND, coasts.ANTARCTICA, coasts.PACK_ICE)
 COLD_RINGS = (coasts.ELLESMERE, coasts.SVALBARD, coasts.VICTORIA)
@@ -131,9 +132,10 @@ def _land_colour(c, ring, night):
 
 
 def _wall_colour(c, ring, night):
+    icy = climate(c, ring) == DAY["ice"]
     if night:
-        return NIGHT_COAST
-    return DAY["icewall"] if climate(c, ring) == DAY["ice"] else DAY["coast"]
+        return NIGHT_ICE_WALL if icy else NIGHT_COAST
+    return DAY["icewall"] if icy else DAY["coast"]
 
 
 def body(p, sphere, where, night):
