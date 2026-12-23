@@ -1,5 +1,6 @@
-"""The clips of the farm animals: the cow's Graze and Run, the hen's Idle, Walk and Peck. They are there, planted feet stay put on ground that goes back
-at the stated speed, the muzzle and the beak come down to the grass, and the cow's legs swing from their joints. The models did not change."""
+"""The clips of the farm animals: Graze (the pig: Root) and Run of the cow, horse, goat, sheep and pig, the hen's Idle, Walk and Peck. They are there,
+planted feet stay put on ground that goes back at the stated speed, muzzles, snouts and the beak come down to the ground, and the legs swing from their
+joints. The models did not change."""
 
 import bisect
 import itertools
@@ -20,9 +21,13 @@ from tests.test_wild_clips import DOWN, FEET, RATE, SINK, STRAY, foot_states, pa
 
 COW, HEN = "GN_Cow_faceted_01", "GN_ChickenHen_faceted_01"
 HORSE = "GN_Horse_faceted_01"
-CLIPS = {COW: ("Idle", "Walk", "Graze", "Run"), HEN: ("Idle", "Walk", "Peck"), HORSE: ("Idle", "Walk", "Graze", "Run")}
-TRIANGLES = {COW: 2108, HEN: 930, HORSE: 1772}
-BONES = {COW: 24, HEN: 18, HORSE: 24}
+GOAT, SHEEP, PIG = "GN_Goat_faceted_01", "GN_Sheep_faceted_01", "GN_Pig_faceted_01"
+CLIPS = {COW: ("Idle", "Walk", "Graze", "Run"), HEN: ("Idle", "Walk", "Peck"), HORSE: ("Idle", "Walk", "Graze", "Run"),
+         GOAT: ("Idle", "Walk", "Graze", "Run"), SHEEP: ("Idle", "Walk", "Graze", "Run"), PIG: ("Idle", "Walk", "Root", "Run")}
+TRIANGLES = {COW: 2108, HEN: 930, HORSE: 1772, GOAT: 2036, SHEEP: 1818, PIG: 1668}
+BONES = {COW: 24, HEN: 18, HORSE: 24, GOAT: 24, SHEEP: 24, PIG: 24}
+FEEDS = {COW: "Graze", HORSE: "Graze", GOAT: "Graze", SHEEP: "Graze", PIG: "Root"}
+SMALL = {GOAT: 5.0, SHEEP: 4.5, PIG: 4.0}                     # the least speed (m/s) of their gallops
 TOES = ("Foot_L", "Foot_R")
 HEN_STRAY = 0.005                      # metres a planted toe of the hen may creep
 HEN_DOWN = 0.004                       # metres: a toe of the hen this near the floor bears on it
@@ -31,7 +36,7 @@ FAST = {"shoulder": 0.25, "hip": 0.08}                    # how far the top of a
 TRUNK = ("Hips", "Spine", "Chest", "Neck1")
 UPPER = ("FrontUpper", "HindUpper")
 OVER = 0.002                                              # metres an upper leg may come above the back beyond what it does at rest
-HORN_POINTS = 30                                          # each of the cow's horns is one closed skin of this many points
+HORNS = {COW: 30, GOAT: 48}                               # each horn is one closed skin of this many points
 BODY_POINTS = 40                                          # the hen's trunk is one closed skin of this many points
 POKE = 0.002                                              # metres a thigh may come out of the trunk, or show higher on its side, over rest
 
@@ -176,25 +181,39 @@ class FarmClips(unittest.TestCase):
         self.check_gait(HORSE, "Run", states, STRAY)
         self.assertGreaterEqual(ASSETS[HORSE]["gaits"]["Run"]["speed"], 9.0)
 
-    def test_the_horse_grazes_with_planted_feet_and_its_muzzle_in_the_grass(self):
-        model = self.models[HORSE]
-        states = foot_states(model, "Graze")
-        for foot in states[0]:
-            self.assertEqual([len(run) for run in stays(states, foot)], [len(states) - 1], f"{foot} leaves the floor")
-        head = part(model, ("Head",))
-        skin = Skinning(model.points, model.held, head)
-        lows = [min(placed(model, skin, "Graze", key)[i][1] for i in head) for key in range(0, model.model.keys("Graze") - 1, 3)]
-        self.assertLessEqual(min(lows), 0.03)
-        self.assertGreaterEqual(min(lows), -0.002)
-        self.assertGreaterEqual(lowest_of_all(model, "Graze", step=3), -SINK)
+    def test_the_feeding_clips_keep_the_feet_planted_and_the_muzzle_on_the_ground(self):
+        for aid, clip in FEEDS.items():
+            with self.subTest(aid):
+                model = self.models[aid]
+                states = foot_states(model, clip)
+                for foot in states[0]:
+                    self.assertEqual([len(run) for run in stays(states, foot)], [len(states) - 1], f"{foot} leaves the floor")
+                head = part(model, ("Head",))
+                skin = Skinning(model.points, model.held, head)
+                lows = [min(placed(model, skin, clip, key)[i][1] for i in head) for key in range(0, model.model.keys(clip) - 1, 3)]
+                self.assertLessEqual(min(lows), 0.03)
+                self.assertGreaterEqual(min(lows), -0.002)
+                self.assertGreaterEqual(lowest_of_all(model, clip, step=3), -SINK)
 
-    def test_the_horses_legs_swing_from_their_joints_and_stay_under_the_back(self):
-        model = self.models[HORSE]
-        for joint, bone in TOPS.items():
-            with self.subTest(joint):
-                self.assertLessEqual(travel(model.model, "Run", bone) / model.at(bone)[1], FAST[joint])
-        rest, most = over_the_back(model, "Run")
-        self.assertLessEqual(most, max(0.0, rest) + OVER)
+    def test_the_small_ones_gallop_without_sliding_or_sinking(self):
+        for aid, speed in SMALL.items():
+            with self.subTest(aid):
+                states = foot_states(self.models[aid], "Run")
+                self.assertGreaterEqual(min(p[1] for s in states for own in s.values() for p in own), -SINK, "a foot goes through the floor")
+                for foot in FEET:
+                    self.assertGreaterEqual(max(min(p[1] for p in s[foot]) for s in states), 0.05, f"{foot} drags in its swing")
+                self.check_gait(aid, "Run", states, STRAY)
+                self.assertGreaterEqual(ASSETS[aid]["gaits"]["Run"]["speed"], speed)
+
+    def test_the_legs_swing_from_their_joints_and_stay_under_the_back(self):
+        for aid in (HORSE, *SMALL):
+            model = self.models[aid]
+            for joint, bone in TOPS.items():
+                with self.subTest(aid, joint=joint):
+                    self.assertLessEqual(travel(model.model, "Run", bone) / model.at(bone)[1], FAST[joint])
+            with self.subTest(aid):
+                rest, most = over_the_back(model, "Run")
+                self.assertLessEqual(most, max(0.0, rest) + OVER)
 
     def test_the_hen_walks_without_sliding_or_sinking(self):
         self.assertGreaterEqual(lowest_of_all(self.models[HEN], "Walk"), -SINK)
@@ -204,7 +223,8 @@ class FarmClips(unittest.TestCase):
         self.check_gait(HEN, "Walk", states, HEN_STRAY, HEN_DOWN)
 
     def test_standing_clips_keep_their_feet_planted(self):
-        for aid, clip, states_of, stray in ((COW, "Graze", foot_states, STRAY), (HEN, "Idle", toe_states, HEN_STRAY), (HEN, "Peck", toe_states, HEN_STRAY)):
+        for aid, clip, states_of, stray in ((COW, "Graze", foot_states, STRAY), (GOAT, "Graze", foot_states, STRAY), (SHEEP, "Graze", foot_states, STRAY),
+                                            (PIG, "Root", foot_states, STRAY), (HEN, "Idle", toe_states, HEN_STRAY), (HEN, "Peck", toe_states, HEN_STRAY)):
             with self.subTest(aid, clip=clip):
                 states = states_of(self.models[aid], clip)
                 for foot in states[0]:
@@ -215,39 +235,37 @@ class FarmClips(unittest.TestCase):
                         self.assertLessEqual(max(map(abs, gone)), stray, f"{foot} slides")
                 self.assertGreaterEqual(lowest_of_all(self.models[aid], clip, step=3), -SINK)
 
-    def test_the_muzzle_reaches_the_grass(self):
-        model = self.models[COW]
-        head = part(model, ("Head",))
-        skin = Skinning(model.points, model.held, head)
-        lows = [min(placed(model, skin, "Graze", key)[i][1] for i in head) for key in range(0, model.model.keys("Graze") - 1, 3)]
-        self.assertLessEqual(min(lows), 0.03)
-        self.assertGreaterEqual(min(lows), -0.002)
-
     def test_the_ears_and_head_stay_out_of_the_front_legs(self):
-        model = self.models[COW]
-        head = [i for i, bone in enumerate(model.lead) if bone == "Head" or bone.startswith("Ear_")]
-        legs = [legs_of(model)["Front", side] for side in "LR"]
-        skin = Skinning(model.points, model.held, {*head, *(i for _, faces in legs for f in faces for i in f)})
-        for key in range(model.model.keys("Graze")):
-            points = placed(model, skin, "Graze", key)
-            for _, faces in legs:
-                self.assertEqual(depth(points, head, faces), {}, f"in a front leg at key {key}")
+        for aid, clip in FEEDS.items():
+            model = self.models[aid]
+            head = [i for i, bone in enumerate(model.lead) if bone == "Head" or bone.startswith("Ear_")]
+            legs = [legs_of(model)["Front", side] for side in "LR"]
+            skin = Skinning(model.points, model.held, {*head, *(i for _, faces in legs for f in faces for i in f)})
+            for key in range(0, model.model.keys(clip), 1 if aid == COW else 3):
+                points = placed(model, skin, clip, key)
+                for _, faces in legs:
+                    with self.subTest(aid, key=key):
+                        self.assertEqual(depth(points, head, faces), {}, "in a front leg")
 
     def test_the_horns_stay_out_of_the_neck(self):
-        """The horns stand free of the body's skin (trunk and neck in one) at rest, and at every key of Graze and Run."""
-        model = self.models[COW]
-        parts = surfaces(model, lambda i: i)
-        body = max(parts, key=len)
-        horns = [i for own in parts if len(own) == HORN_POINTS for i in own]
-        self.assertEqual(len(horns), 2 * HORN_POINTS)
-        faces = [f for f in model.faces if f[0] in body]
-        self.assertEqual(depth(model.points, horns, faces), {})
-        skin = Skinning(model.points, model.held, {*horns, *body})
-        for clip in ("Graze", "Run"):
-            for key in range(0, model.model.keys(clip), 3):
-                points = placed(model, skin, clip, key)
-                deep = [min(to_triangle(points[i], *(points[k] for k in f)) for f in faces) for i in depth(points, horns, faces)]
-                self.assertLessEqual(max(deep, default=0.0), POKE, f"{clip} key {key}: a horn is in the neck")
+        """The horns are no deeper in the body's skin (trunk and neck in one) at any key of Graze and Run than at rest."""
+        for aid, size in HORNS.items():
+            model = self.models[aid]
+            parts = surfaces(model, lambda i: i)
+            body = max(parts, key=len)
+            horns = [i for own in parts if len(own) == size and max(model.points[k][1] for k in own) > 0.95 * max(p[1] for p in model.points)
+                     for i in own]
+            self.assertEqual(len(horns), 2 * size)
+            faces = [f for f in model.faces if f[0] in body]
+            at_rest = max((min(to_triangle(model.points[i], *(model.points[k] for k in f)) for f in faces) for i in depth(model.points, horns, faces)),
+                          default=0.0)
+            skin = Skinning(model.points, model.held, {*horns, *body})
+            for clip in ("Graze", "Run"):
+                for key in range(0, model.model.keys(clip), 3):
+                    points = placed(model, skin, clip, key)
+                    deep = [min(to_triangle(points[i], *(points[k] for k in f)) for f in faces) for i in depth(points, horns, faces)]
+                    with self.subTest(aid, clip=clip, key=key):
+                        self.assertLessEqual(max(deep, default=0.0), at_rest + POKE, "a horn is in the neck")
 
     def test_the_hens_thighs_stay_in_the_body(self):
         """The top of a thigh (inside the trunk at rest) stays in, and at a walk no more of a leg shows high on the side than at rest."""

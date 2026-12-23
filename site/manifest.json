@@ -597,8 +597,16 @@
    "parts": {},
    "clips": [
     "Idle",
-    "Walk"
+    "Walk",
+    "Graze",
+    "Run"
    ],
+   "gaits": {
+    "Run": {
+     "speed": 5.08,
+     "seconds": 0.3833
+    }
+   },
    "variants": [],
    "paintable": [
     {
@@ -918,8 +926,16 @@
    "parts": {},
    "clips": [
     "Idle",
-    "Walk"
+    "Walk",
+    "Root",
+    "Run"
    ],
+   "gaits": {
+    "Run": {
+     "speed": 4.48,
+     "seconds": 0.3333
+    }
+   },
    "variants": [],
    "paintable": [
     {
@@ -1005,8 +1021,16 @@
    "parts": {},
    "clips": [
     "Idle",
-    "Walk"
+    "Walk",
+    "Graze",
+    "Run"
    ],
+   "gaits": {
+    "Run": {
+     "speed": 4.52,
+     "seconds": 0.3833
+    }
+   },
    "variants": [],
    "paintable": [
     {
@@ -110379,7 +110403,7 @@
      "seconds": 0.6333
     },
     "Run": {
-     "speed": 4.64,
+     "speed": 4.52,
      "seconds": 0.6333
     },
     "Sprint": {

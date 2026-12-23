@@ -13,6 +13,9 @@
   "GN_Bear_faceted_01": {"Run": {"speed": 6.4, "seconds": 0.5167}},
   "GN_Cow_faceted_01": {"Run": {"speed": 4.63, "seconds": 0.5333}},
   "GN_Horse_faceted_01": {"Run": {"speed": 9.51, "seconds": 0.4667}},
+  "GN_Goat_faceted_01": {"Run": {"speed": 5.08, "seconds": 0.3833}},
+  "GN_Sheep_faceted_01": {"Run": {"speed": 4.52, "seconds": 0.3833}},
+  "GN_Pig_faceted_01": {"Run": {"speed": 4.48, "seconds": 0.3333}},
   "GN_ChickenHen_faceted_01": {"Walk": {"speed": 0.35, "seconds": 0.4167}},
   "_people": {"Walk": 1.8, "WalkFast": 2.4, "Jog": 2.7, "PlayerWalk": 3.5, "Run": 4.8, "Sprint": 6.2, "CrouchWalk": 1.8, "CarryWalk": 1.8},
   "_carriage": {"GP_Reptilian_02": {"girth": 0.06}, "GP_Reptilian_05": {"stoop": 22.0, "stride": 0.74}}
