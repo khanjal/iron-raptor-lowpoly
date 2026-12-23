@@ -265,7 +265,7 @@ class Clips(unittest.TestCase):
                         seen[key] = pairs, fold, min(shape.shares(points, inner)), min(shape.shares(points, outer))
                     pairs, fold, creased, share = seen[key]
                     with self.subTest(clip=clip, side=side, key=step / 2):
-                        self.assertEqual(0, pairs, "crossing triangles")
+                        self.assertEqual(pairs, 0, "crossing triangles")
                         self.assertLessEqual(fold, skin_measure.FOLD)
                         self.assertGreaterEqual(share, skin_measure.AREA)
                         self.assertGreaterEqual(creased, CREASE if clip == "Fist" else skin_measure.AREA)
