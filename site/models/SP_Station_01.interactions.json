@@ -1,0 +1,122 @@
+{
+ "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
+ "id": "SP_Station_01",
+ "space": "blender",
+ "parts": {
+  "Array_1A": {
+   "kind": "hinge",
+   "axis": "y",
+   "pivot": [
+    -48.0,
+    -2.5,
+    0.0
+   ],
+   "limit": 90.0,
+   "rest": 0.0
+  },
+  "Array_1B": {
+   "kind": "hinge",
+   "axis": "y",
+   "pivot": [
+    -48.0,
+    2.5,
+    0.0
+   ],
+   "limit": 90.0,
+   "rest": 0.0
+  },
+  "Array_2A": {
+   "kind": "hinge",
+   "axis": "y",
+   "pivot": [
+    -33.0,
+    -2.5,
+    0.0
+   ],
+   "limit": 90.0,
+   "rest": 0.0
+  },
+  "Array_2B": {
+   "kind": "hinge",
+   "axis": "y",
+   "pivot": [
+    -33.0,
+    2.5,
+    0.0
+   ],
+   "limit": 90.0,
+   "rest": 0.0
+  },
+  "Array_3A": {
+   "kind": "hinge",
+   "axis": "y",
+   "pivot": [
+    33.0,
+    -2.5,
+    0.0
+   ],
+   "limit": 90.0,
+   "rest": 0.0
+  },
+  "Array_3B": {
+   "kind": "hinge",
+   "axis": "y",
+   "pivot": [
+    33.0,
+    2.5,
+    0.0
+   ],
+   "limit": 90.0,
+   "rest": 0.0
+  },
+  "Array_4A": {
+   "kind": "hinge",
+   "axis": "y",
+   "pivot": [
+    48.0,
+    -2.5,
+    0.0
+   ],
+   "limit": 90.0,
+   "rest": 0.0
+  },
+  "Array_4B": {
+   "kind": "hinge",
+   "axis": "y",
+   "pivot": [
+    48.0,
+    2.5,
+    0.0
+   ],
+   "limit": 90.0,
+   "rest": 0.0
+  },
+  "Radiator_1": {
+   "kind": "hinge",
+   "axis": "x",
+   "pivot": [
+    -14.0,
+    1.0,
+    0.0
+   ],
+   "limit": 90.0,
+   "rest": 0.0
+  },
+  "Radiator_2": {
+   "kind": "hinge",
+   "axis": "x",
+   "pivot": [
+    14.0,
+    1.0,
+    0.0
+   ],
+   "limit": 90.0,
+   "rest": 0.0
+  }
+ },
+ "slots": {},
+ "surfaces": [
+  "Lamp_Port",
+  "Lamp_Starboard"
+ ]
+}

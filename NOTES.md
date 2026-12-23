@@ -792,3 +792,30 @@ GB_Bathhouse_01 and GB_Pavilion_01 (same brief), `art/scripts/camp_bathhouse.py`
 ## Canoes and boat ramp (2026-12-22)
 
 CP_Canoe_01, CP_CanoeStored_01 and CP_BoatRamp_01 (`art/scripts/camp_lake.py`, brief `docs/assets/briefs/campground-lake.md`); the site goes to 1,792 models. The canoe has slots for two sitters (facing the bow) and two paddles (CP_Paddle_01). The ramp's origin is at its land edge; **water stands 0.70 below it**, which puts the dock 0.45 over the water and the ramp's end 0.60 under it. Tests: `tests/test_camp_lake.py`; `tests/test_camping.py` now allows the ramp to go below the ground and the canoe to have slots. **Looked at:** headless renders from the side, above, end-on and close up. **Not done:** not tried in a game engine or afloat; no person was posed in the seats.
+
+## Lessons by theme (2026-12-22)
+
+- The numbered lessons in `blender-assets` ("Is it like the real thing?") are now grouped by theme, repeats merged and disagreements settled (planted-foot limits per test, cut-in or laid-on cloth details, how far apart surfaces stay, shut gaps). A new lesson is merged into its theme, not appended.
+
+GB_Bathhouse_01 and GB_Pavilion_01 (same brief), `art/scripts/camp_bathhouse.py` and `camp_pavilion.py`; the site goes to 1,665 models. The bathhouse has two halves with three toilet stalls and two curtained showers each and 1.13 m free past an open stall door; toilets, sinks, mirrors and benches are slots. The pavilion has open timber trusses on stone piers, six slots for picnic tables with a 1.22 m aisle, and a two-sided fireplace whose flames are an option, off by default. Tests: `tests/test_camp_bathhouse.py`, `tests/test_camp_pavilion.py`. **Looked at:** both headless in Blender, outside and inside, the bathhouse also against a bright pink sky, where light between wall and roof would show: none. **Not done:** not tried in a game engine; the pavilion's firelight was not seen in the site's viewer.
+
+## Space set (2026-12-22)
+
+21 models that float past a game ship's windows (brief `docs/assets/briefs/space-set.md`, with real sizes and the factor a game
+would show each at): Hubble, Webb, Voyager, Sputnik, a space station, a rover, a satellite with a blinking lamp, three rocks and a
+cluster, three pieces of junk, a spent rocket stage, a lost glove, a waving astronaut, an astronaut in a red open sports car (a
+design of its own), a cow in a bubble, a comet and a rubber duck. No logos, flags or lettering. Origins are at the centre. Lamps are
+their own nodes, listed under `surfaces`. The car, the astronaut, the duck, the satellite, the tank and the rocket stage have color presets. The bubble is only four strokes of light round the cow, so that the cow shows at any size.
+
+- **Looked at:** headless Cycles renders of all 21, one view each, with a 40 px silhouette. `audit.py` clipping and contact was run
+  per model and on each model as a whole: what is left are parts seated in each other by construction; the rock cluster and the
+  bubble's strokes hang free on purpose.
+- **Not done:** headless `bpy` only (no Blender MCP); not tried in a game engine; the renders are from one side each.
+- The site goes to 1,810 models.
+
+## Tests run in parts on GitHub (2026-12-22)
+
+- `tests.yml` runs the unit tests as four jobs (`tools/run_tests.py --part I/N`), the site check as one, and the tests that need `bpy` as one (`bpy` 5.2.3 from PyPI, hashes in
+  `.github/blender-requirements.txt`). The job `tests` fails unless all it needs succeeded. A push to `main` is no longer cancelled by the next one.
+- Only `test_fbx_export` (3 tests) needs `bpy`. The other skips in a run are tests that do not apply to a model (walks or hovers) and one for Windows only.
+- The split uses the seconds listed in `run_tests.py` (measured on GitHub); each run prints them, so update the table when the parts drift apart.
