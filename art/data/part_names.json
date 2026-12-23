@@ -2436,14 +2436,6 @@
   "skin_pale": "Skin",
   "hair_blond": "Hair"
  },
- "GP_Reptilian_01": {
-  "$parts": [
-   "leaf_dark",
-   "mould"
-  ],
-  "$main": "Skin",
-  "mould": "Belly"
- },
  "CP_GasCanister_01": {
   "$main": "Label stripe",
   "metal_dark": "Valve and foot",

@@ -816,3 +816,21 @@ their own nodes, listed under `surfaces`. The car, the astronaut, the duck, the 
 ## Electric lamps in the campground buildings
 
 No building had an electric lamp. `art/scripts/building_lamps.py` is now the convention for every building: five kinds (dome, caged, strip, porch wall lamp, pendant), one `add()` a lamp, a switch a room. It follows the emergency lights: the lens alone is the `Lamp_<Room>` node, a part of kind `lamp` that its light marker names in `part`; housings are the static `Lamp_Housings_Ceiling` / `_Walls`, so that iron never glows. The helper also serves buildings of several storeys (`storey=2` and up: names end in `_Storey2`, nodes hang under that storey's; tried only on a made-up two-storey building, none of the 18 real ones has lamps yet). The cabin's porch lamps sit on wooden blocks sunk into the logs (`mount=`), so that no edge of the back plate stands off the round wall. Done: the bathhouse (8 lamps), the ranger cabin (6 lamps: two in the office, one in the bunk room and the bath, both porches), the lookout cab (1) and the pavilion (2 pendants). The existing vertices of the four are unchanged, compared once with the GLBs before. `tests/test_building_lamps.py` lists the 18 older buildings still without a lamp. Every room's switch is drawn too (`Lamp_Switches`): wall plates in the cabin and the lookout cab (on the door's post: the walls there are glass), metal boxes in the bathhouse and on a pavilion post. The bathhouse's middle room is now "Storage and utility", with eight slots along its west wall (`Shelf1` to `Shelf3`, `Boxes`, `Broom`, `MopBucket`, `MopSink`, `WaterHeater`); ids keep `Utility`. The library has no wall-mounted broom holder. Not done: those 18; neither lamps nor slots have been tried in a game engine.
+
+## Tests run in parts on GitHub (2026-12-22)
+
+- `tests.yml` runs the unit tests as four jobs (`tools/run_tests.py --part I/N`), the site check as one, and the tests that need `bpy` as one (`bpy` 5.2.3 from PyPI, hashes in
+  `.github/blender-requirements.txt`). The job `tests` fails unless all it needs succeeded. A push to `main` is no longer cancelled by the next one.
+- Only `test_fbx_export` (3 tests) needs `bpy`. The other skips in a run are tests that do not apply to a model (walks or hovers) and one for Windows only.
+- The split uses the seconds listed in `run_tests.py` (measured on GitHub); each run prints them, so update the table when the parts drift apart.
+
+## Reptilian redrawn (2026-12-22)
+
+`GP_Reptilian_01` has a new body (`art/scripts/reptilian_body.py`, brief `docs/assets/briefs/reptilian.md`), drawn from nothing; id, file name, height, skeleton and clip names are unchanged, the old builder is gone from `fresh_people.py`. It has six color boxes and five presets after real reptiles. **Looked at:** headless renders from four sides, the head large and poses of the walk, run, sit, crouch and carry clips; the four presets in the site's viewer. Every key of every clip was checked for hands, arms, head and legs inside other parts: nothing deeper than 4 mm (the tail's root is inside the hips on purpose). **Final review** found what a look at the rest pose and one key in four had missed, now held by `tests/test_reptilian.py`: the skin opened 7 mm on the lower back where the dark saddles cut one side of an edge (mended in `fresh_mesh.Skin`, which now splits both sides), a knee in a forearm and a claw in a thumb, the eye's slit running onto its rim and the first neck scale buried in a crouch. Other people's cut markings leave such points too (farmer, sheriff, waitress, Nordic); their files are unchanged and mend when rebuilt. **Not done:** the Blender MCP was not used (headless `bpy` only); not tried in a game engine; the tail has no joints and there is no jaw joint.
+
+## Blender scripts on GitHub (2026-12-22)
+
+- `blender-job.yml` (started by hand) runs one committed script with `bpy` 5.2.3; `tools/gh_blender.py` starts it and fetches the files.
+- Rebuilt there: GT_Bucket_01, GP_Farmer_01 (15 clips), both sheds. Vertices 0 mm from the committed files, clips equal; bytes differ (glTF exporter 5.2.41 against
+  5.2.40; accessor order in the farmer; the committed sheds hold an older palette picture).
+- Pictures work: Workbench needs `libegl1` and Mesa (`--graphics`), Cycles runs on the processor.
