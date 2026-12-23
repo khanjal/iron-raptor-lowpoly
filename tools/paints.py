@@ -29,6 +29,13 @@ MODEL_ID = re.compile(r"\w+", re.ASCII)
 REFUSED = "no:"
 sys.path.insert(0, str(ROOT / "tools"))
 GRID = 16
+SCREEN_MATERIAL = "GlobalScreen"   # art/scripts/common.py SCREEN_MATERIAL_NAME: its UVs are not palette swatches
+
+
+def palette_painted(doc, prim):
+    """Whether a primitive is painted from the palette (a screen is not)."""
+    index = prim.get("material")
+    return index is None or doc["materials"][index].get("name") != SCREEN_MATERIAL
 
 
 def palette_entries():
@@ -232,7 +239,7 @@ def surface_by_swatch(path):
     for node in doc.get("nodes", []):
         if "mesh" not in node:
             continue
-        for prim in doc["meshes"][node["mesh"]]["primitives"]:
+        for prim in (q for q in doc["meshes"][node["mesh"]]["primitives"] if palette_painted(doc, q)):
             for sw, area in primitive_areas(doc, blob, path, prim):
                 out[sw] = out.get(sw, 0.0) + area
     return out
@@ -287,9 +294,9 @@ def used_swatches(path):
     return {sw for _, _, _, sw in read_vertices(path)}
 
 
-def read_vertices(path):
+def read_vertices(path, places=3):
     """[(where, position, normal, swatch)] of every mesh of a GLB. `where` is the node (its name, or ROOT for the model's own node) with its transform, so a part
-    that sits in a different place or pose (a door left open) is a different shape. Positions and normals are rounded so two exports compare equal."""
+    that sits in a different place or pose (a door left open) is a different shape. Positions (to `places` decimals) and normals are rounded so two exports compare equal."""
     path = Path(path)
     raw = path.read_bytes()
     jlen = struct.unpack_from("<I", raw, 12)[0]
@@ -309,11 +316,11 @@ def read_vertices(path):
         if "mesh" not in node:
             continue
         name = node.get("name", "")
-        where = ("ROOT" if name == path.stem else name,) + tuple(tuple(round(x, 3) for x in node.get(k, ())) for k in ("translation", "rotation", "scale"))
-        for prim in doc["meshes"][node["mesh"]]["primitives"]:
+        where = ("ROOT" if name == path.stem else name,) + tuple(tuple(round(x, places) for x in node.get(k, ())) for k in ("translation", "rotation", "scale"))
+        for prim in (q for q in doc["meshes"][node["mesh"]]["primitives"] if palette_painted(doc, q)):
             at = prim["attributes"]
             for pos, nor, uv in zip(column(at["POSITION"], 3), column(at["NORMAL"], 3), column(at["TEXCOORD_0"], 2)):
-                out.append((where, tuple(round(x, 3) for x in pos), tuple(round(x, 2) for x in nor), int(uv[0] * GRID) + GRID * int(uv[1] * GRID)))
+                out.append((where, tuple(round(x, places) for x in pos), tuple(round(x, 2) for x in nor), int(uv[0] * GRID) + GRID * int(uv[1] * GRID)))
     return out
 
 

@@ -5,9 +5,8 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { copyMaterial, glaze, optionNodes, paintedTexture } from './viewer.js';
+import { copyMaterial, glaze, isPane, optionNodes, paintedTexture } from './viewer.js';
 
-const GLASS = 'GlobalPaletteGlass';
 const GOLDEN = Math.PI * (3 - Math.sqrt(5)); // turns each copy by the golden angle, so a field of them does not all face one way
 const COUNTS = new Set(['100', '1000', '10000']);
 const $ = (id) => document.getElementById(id);
@@ -41,7 +40,7 @@ function prepareMaterials(root, asset) {
     m.flatShading = true;
     m.roughness = 1;
     m.metalness = 0;
-    if (m.name === GLASS) glaze(o, renderer, asset);
+    if (isPane(m.name)) glaze(o, renderer, asset);
   });
 }
 
@@ -106,7 +105,7 @@ function paintedMaterials(gltf, swap) {
   if (!swap) return out;
   gltf.scene.traverse((o) => {
     const m = o.material;
-    if (!o.isMesh || !m.map || out.has(m)) return;
+    if (!o.isMesh || !m.map || m.name === 'GlobalScreen' || out.has(m)) return;
     const copy = copyMaterial(m);
     copy.map = paintedTexture(m.map, swap);
     out.set(m, copy);

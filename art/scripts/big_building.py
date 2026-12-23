@@ -11,6 +11,9 @@ The plan:
   size      (width, depth): the bounding box of the outside walls' centre lines; the first storey fills it unless it has a footprint of its own
   ground    the first floor's height
   risers    risers in one flight (two flights to a storey), 12 unless said
+  ceiling, outer_wall, inner_wall   floor to ceiling and the walls' thicknesses (2.9, 0.30, 0.15 unless said)
+  step      (riser, tread) of the stairs, (0.165, 0.28) unless said
+  inside_doors  {leaf: (width, height)} of the leaves that are not the usual 0.915 x 2.13
   share     True: storeys and door leaves that are alike share their mesh data (each storey's walls and stairs go into child nodes of the storey's)
   storeys   the floor plans from the bottom up, as keys of `floors`; a storey can be repeated or left out
   floors    key -> {"footprint": [(x0, x1, y0, y1)], "rooms": [(name, kind, x0, x1, y0, y1)],
@@ -109,8 +112,6 @@ def outward(seg):
 
 
 class Building(Stairs, Lifts, Theatre, Portico, Prop):
-    outer_thickness, inner_thickness, ceiling = OUTER, INNER, CEILING
-
     def __init__(self, name, plan, style):
         super().__init__(name)
         self.plan, self.style = plan, style
@@ -118,7 +119,11 @@ class Building(Stairs, Lifts, Theatre, Portico, Prop):
         self.width, self.depth = plan["size"]
         self.n = len(plan["storeys"])
         self.risers = plan.get("risers", bp.RISERS)
-        self.rise = 2 * self.risers * bp.RISER
+        self.step_size = plan.get("step", bp.STEP_SIZE)
+        self.rise = 2 * self.risers * self.step_size[0]
+        self.outer_thickness = plan.get("outer_wall", OUTER)
+        self.inner_thickness = plan.get("inner_wall", INNER)
+        self.ceiling = plan.get("ceiling", CEILING)
         self.root = bp.Solids()
         self.levels = [bp.Solids() for _ in range(self.n + 1)]               # the storeys and, last, the roof
         self.fit = [bp.Solids() for _ in range(self.n + 1)] if plan.get(K_SHARE) else self.levels          # their walls
@@ -213,7 +218,7 @@ class Building(Stairs, Lifts, Theatre, Portico, Prop):
     def _faced(self, k, normal, centre):
         """The room a face looks into, or None. A face whose middle is in line with a partition looks to either side of it."""
         x, y = centre[0] + normal[0] * 0.05, centre[1] + normal[1] * 0.05
-        half, area = OUTER / 2, self.footprint(min(k, self.n - 1))
+        half, area = self.outer_thickness / 2, self.footprint(min(k, self.n - 1))
         inside = all(bo.inside(area, x + dx, y + dy) for dx, dy in ((-half, 0), (half, 0), (0, -half), (0, half)))     # not in an outside wall
         for step in (0.0, 0.12, -0.12) if inside else (0.0,):
             room = self.room_at(k, x - normal[1] * step, y + normal[0] * step)
@@ -297,7 +302,7 @@ class Building(Stairs, Lifts, Theatre, Portico, Prop):
         thick = run[2]
         cuts_u = self._colour_changes(k, run, span, dado)
         reveal, split = self._reveal(run, out) if out else (None, None)
-        paint = self._wall_paint(k, z[0], dado, self.style["wall_top"] if thick < OUTER else None, skin, reveal)
+        paint = self._wall_paint(k, z[0], dado, self.style["wall_top"] if thick < self.outer_thickness else None, skin, reveal)
         paint = self._with_underside(paint, under)
         for u0, u1, z0, z1 in self._pieces(span, z, holes):
             if u1 - u0 < 1e-4 or z1 - z0 < 1e-4:
@@ -362,23 +367,23 @@ class Building(Stairs, Lifts, Theatre, Portico, Prop):
         out = []
         for end, way in ((u0, 1), (u1, -1)):
             if any(s.axis != axis and abs(s.line - end) < 1e-6 and s.a - 1e-6 <= line <= s.b + 1e-6 for s in outline):
-                out.append(end + way * OUTER / 2)
+                out.append(end + way * self.outer_thickness / 2)
                 continue
-            turn, thick = self._trim(self.plan_of(k), axis, line, end)
+            turn, thick = self._trim(self.plan_of(k), axis, line, end, self.inner_thickness)
             out.append(end + way * turn * thick / 2)
         return out
 
     @staticmethod
-    def _trim(floor, axis, line, end):
+    def _trim(floor, axis, line, end, inner):
         """(+1 to stop short at this end, -1 to run on to the far face of a corner, the thickness of the wall met)."""
         for other, at_line, a, b, *rest in floor["walls"]:
             if other == axis or abs(at_line - end) > 1e-6 or not a - 1e-6 <= line <= b + 1e-6:
                 continue
-            thick = rest[1] if len(rest) > 1 else INNER
+            thick = rest[1] if len(rest) > 1 else inner
             if a + 1e-6 < line < b - 1e-6 or axis == "y":
                 return 1, thick
             return -1, thick
-        return 0, INNER
+        return 0, inner
 
     def _hole(self, opening, z):
         """(u0, u1, z0, z1) of the rough opening in the wall."""
@@ -393,20 +398,24 @@ class Building(Stairs, Lifts, Theatre, Portico, Prop):
             z -= self.sunk_drop()
         if kind in (*HINGED, K_SLIDING):
             u, half = u_of(opening), self._clear(opening) / 2 + bp.LINING
-            return u - half, u + half, z, z + bp.LEAF_H + bp.HEAD_GAP + bp.LINING
+            high = bp.LEAF_H if kind == K_SLIDING else self.leaf_size(opening[1])[1]
+            return u - half, u + half, z, z + high + bp.HEAD_GAP + bp.LINING
         if kind == K_ENTRANCE:
             spec = self.style[K_ENTRANCE]
             return opening[1] - spec[K_OPENING] / 2, opening[1] + spec[K_OPENING] / 2, z, z + spec[K_HEIGHT]
         return self.lift_hole(opening, z)
 
-    @staticmethod
-    def _clear(opening):
+    def leaf_size(self, leaf):
+        """(width, height) of a leaf of this kind."""
+        return self.plan.get("inside_doors", {}).get(leaf, (bp.LEAF_W, bp.LEAF_H))
+
+    def _clear(self, opening):
         kind = opening[0]
         if kind == K_SLIDING:
             return opening[2]
         if kind == K_UNEVEN:
             return sum(WIDE_LEAVES) + 3 * bp.GAP
-        return (2 if kind == K_DOUBLE else 1) * (bp.LEAF_W + bp.GAP) + bp.GAP
+        return (2 if kind == K_DOUBLE else 1) * (self.leaf_size(opening[1])[0] + bp.GAP) + bp.GAP
 
     # ----- names ---------------------------------------------------------------------------------------------------
     def role(self, stem):
@@ -439,9 +448,9 @@ class Building(Stairs, Lifts, Theatre, Portico, Prop):
         """[(hinge end, leaf, width)] of a hinged doorway, the frame's own end first."""
         kind, leaf = opening[:2]
         if kind in (K_DOOR, K_SUNK):
-            return [(opening[4], leaf, bp.LEAF_W)]
+            return [(opening[4], leaf, self.leaf_size(leaf)[0])]
         if kind == K_DOUBLE:
-            return [(-1, leaf, bp.LEAF_W), (1, leaf, bp.LEAF_W)]
+            return [(-1, leaf, self.leaf_size(leaf)[0]), (1, leaf, self.leaf_size(leaf)[0])]
         return [(opening[4], leaf, WIDE_LEAVES[0]), (-opening[4], "narrow", WIDE_LEAVES[1])]
 
     def _door(self, body, k, run, opening, z):
@@ -458,7 +467,7 @@ class Building(Stairs, Lifts, Theatre, Portico, Prop):
             stem = "ExitTheatreWest" if way < 0 else "ExitTheatreEast"
         for n, (end, leaf, width) in enumerate(self._leaves(opening)):
             origin = at(axis, line, u + end * clear / 2, way * (thick / 2 + bp.KNUCKLE))
-            loc = bp.Local(origin, (-end * along[0], -end * along[1]), dv, z, width)
+            loc = bp.Local(origin, (-end * along[0], -end * along[1]), dv, z, width, self.leaf_size(opening[1])[1])
             suffix = ""
             if opening[0] not in (K_DOOR, K_SUNK):
                 suffix = "_L" if end < 0 else "_R"
@@ -525,7 +534,7 @@ class Building(Stairs, Lifts, Theatre, Portico, Prop):
         """The canopy on posts the style gives an outside doorway of the first storey."""
         spec = self.style.get("canopies", {}).get(name)
         if spec and k == 0:
-            loc = bp.Local(at(seg.axis, seg.line, u, seg.out * OUTER / 2), ALONG[seg.axis][0], outward(seg), self.floor_z(0))
+            loc = bp.Local(at(seg.axis, seg.line, u, seg.out * self.outer_thickness / 2), ALONG[seg.axis][0], outward(seg), self.floor_z(0))
             bf.canopy_on_posts(self.fit[k], loc, spec[:2], spec[2], self.colours, *spec[3:])
 
     # ----- windows and the entrance --------------------------------------------------------------------------------
@@ -534,7 +543,7 @@ class Building(Stairs, Lifts, Theatre, Portico, Prop):
         out = outward(seg)
         u, w, sill, h = opening[1:5]
         spec = self.style[K_WINDOW]
-        origin = at(seg.axis, seg.line, u - w / 2, seg.out * OUTER / 2)
+        origin = at(seg.axis, seg.line, u - w / 2, seg.out * self.outer_thickness / 2)
         loc = bp.Local(origin, ALONG[seg.axis][0], out, z + sill)
         bp.WINDOWS[spec["type"]](body, loc, (w, h), spec[K_DEPTH], self.colours, spec)
         if sill_stone and spec.get("sill", True):
@@ -552,12 +561,12 @@ class Building(Stairs, Lifts, Theatre, Portico, Prop):
         bp.WINDOWS[spec["type"]](body, loc, (w, h), (thick - spec[K_FRAME]) / 2, self.colours, spec)
 
     def _entrance(self, k, seg, opening):
-        spec = dict(self.style[K_ENTRANCE], wall=OUTER, ceiling=CEILING)
-        loc = bp.Local(at(seg.axis, seg.line, opening[1], seg.out * OUTER / 2), ALONG[seg.axis][0], outward(seg), self.floor_z(k))
+        spec = dict(self.style[K_ENTRANCE], wall=self.outer_thickness, ceiling=self.ceiling)
+        loc = bp.Local(at(seg.axis, seg.line, opening[1], seg.out * self.outer_thickness / 2), ALONG[seg.axis][0], outward(seg), self.floor_z(k))
         if spec["type"] == "glass":
             bf.glass_front(self.fit[k], loc, spec, self.colours)
             inward = (-loc.dv[0], -loc.dv[1])
-            face = bp.Local(loc.point(0.0, -OUTER), loc.du, inward, loc.floor)
+            face = bp.Local(loc.point(0.0, -self.outer_thickness), loc.du, inward, loc.floor)
             self._slide(k, face, spec["door"], ("MainDoor_L", "MainDoor_R"))
             self._canopies(k, seg, opening[1], "MainDoor")
             return
@@ -592,9 +601,9 @@ class Building(Stairs, Lifts, Theatre, Portico, Prop):
         outline = self.outline(k)
         for seg in outline:
             openings = self.openings(k, seg)
-            run = (seg.axis, seg.line, OUTER)
+            run = (seg.axis, seg.line, self.outer_thickness)
             look = self.skin(seg, z=height[0])
-            self._wall(self.fit[k], k, run, bo.span(seg, outline, OUTER / 2), height, [self._hole(o, height[0]) for o in openings],
+            self._wall(self.fit[k], k, run, bo.span(seg, outline, self.outer_thickness / 2), height, [self._hole(o, height[0]) for o in openings],
                        skin=(look, seg) if look else None, out=seg.out)
             for o in openings:
                 self._opening(k, run, o, seg)
@@ -603,15 +612,15 @@ class Building(Stairs, Lifts, Theatre, Portico, Prop):
         """What runs up the outside of the ground storey."""
         plinth = self.style[K_PLINTH][K_HEIGHT]
         if self.style.get(K_PIERS):
-            self._piers(0, (plinth, z + CEILING))
-        self._downpipes(0, (plinth + 0.09, z + CEILING))
+            self._piers(0, (plinth, z + self.ceiling))
+        self._downpipes(0, (plinth + 0.09, z + self.ceiling))
 
     def storey(self, k):
         floor, body, z = self.plan_of(k), self.fit[k], self.floor_z(k)
-        height = (z, z + CEILING)
+        height = (z, z + self.ceiling)
         self._outer_walls(k, height)
         for axis, line, u0, u1, openings, *rest in floor["walls"]:
-            run = (axis, line, rest[0] if rest else INNER)
+            run = (axis, line, rest[0] if rest else self.inner_thickness)
             self._wall(body, k, run, self._ends(k, axis, line, u0, u1), height, [self._hole(o, z) for o in openings])
             for o in openings:
                 self._opening(k, run, o)
@@ -644,10 +653,14 @@ class Building(Stairs, Lifts, Theatre, Portico, Prop):
         x, y = frame.rect((min(us), max(us)), (min(vs), frame.first))
         return (*x, *y)
 
+    def ground_slab_foot(self):
+        """The underside of the first floor's slab: it reaches down to the ground."""
+        return 0.0
+
     def _floor_cells(self, k, rooms, region, lights, top):
         """A slab under every room's part of the region, with its ceiling's lights."""
         z = self.floor_z(k)
-        bottom = 0.0 if k == 0 else z - (self.rise - CEILING)
+        bottom = self.ground_slab_foot() if k == 0 else z - (self.rise - self.ceiling)
         for _, kind, x0, x1, y0, y1 in rooms:
             for area in region:
                 piece = (max(x0, area[0]), min(x1, area[1]), max(y0, area[2]), min(y1, area[3]))
@@ -656,7 +669,7 @@ class Building(Stairs, Lifts, Theatre, Portico, Prop):
                 piece = self._cell_rect(k, kind, piece)
                 if piece is None:
                     continue
-                x, y = bo.shrink(piece, region, OUTER / 2)
+                x, y = bo.shrink(piece, region, self.outer_thickness / 2)
                 here = self._fitting(lights, x, y)
                 self.levels[k].cell(x, y, (bottom, z), top(kind), self.colours["ceiling"], here, self.colours)
 
@@ -695,7 +708,7 @@ class Building(Stairs, Lifts, Theatre, Portico, Prop):
             for seg in below:
                 along, across = (x, y) if seg.axis == "x" else (y, x)
                 if abs(across - seg.line) < 1e-6 and seg.a < along < seg.b:
-                    out.append((self.side(seg), (K_WINDOW, along, spec[K_WIDTH], CEILING + 0.06, spec[K_HEIGHT])))
+                    out.append((self.side(seg), (K_WINDOW, along, spec[K_WIDTH], self.ceiling + 0.06, spec[K_HEIGHT])))
         return out
 
     def _band_wall(self, k, seg, outlines, holes):
@@ -704,7 +717,7 @@ class Building(Stairs, Lifts, Theatre, Portico, Prop):
         z = self.floor_z(k)
         below, body = z - self.rise, self.levels[k]
         look = self.skin(seg, level=z - 0.03)
-        self._wall(body, min(k, self.n - 1), (seg.axis, seg.line, OUTER), bo.span(seg, outline, OUTER / 2), (z - (self.rise - CEILING), z),
+        self._wall(body, min(k, self.n - 1), (seg.axis, seg.line, self.outer_thickness), bo.span(seg, outline, self.outer_thickness / 2), (z - (self.rise - self.ceiling), z),
                    [self._hole(o, below) for o in holes], dado=False, skin=(look, seg) if look else None,
                    under=None if seg in under else self.colours["ceiling"], out=seg.out)
         stone = self.style.get("stair_window", {}).get("stone", False)
@@ -715,7 +728,7 @@ class Building(Stairs, Lifts, Theatre, Portico, Prop):
         """What is between the ceiling of storey k-1 and floor k: the outside wall, the stair windows, the band course and the walls of the shafts."""
         z = self.floor_z(k)
         body = self.levels[k]
-        height = (z - (self.rise - CEILING), z)
+        height = (z - (self.rise - self.ceiling), z)
         under, over = self.outline(k - 1), self.outline(k)
         # a stretch of the lower outline that a longer one above runs along (the back wall either side of a wing) is that one's
         outline = [s for s in under if s in over or not bo.covered(s, over)] + [s for s in over if not bo.covered(s, under)]
@@ -728,13 +741,13 @@ class Building(Stairs, Lifts, Theatre, Portico, Prop):
         if k < self.n:
             self.lift_liners(k, height)
             if self.style.get(K_PIERS):
-                self._piers(k, (height[0], z + CEILING))
-            self._downpipes(k, (height[0], z + CEILING))
+                self._piers(k, (height[0], z + self.ceiling))
+            self._downpipes(k, (height[0], z + self.ceiling))
 
     def _course(self, body, z, pipe_gap):
         """The pale band round the building at a floor's height, broken where a downpipe passes."""
         spec = self.style["course"]
-        half, out = OUTER / 2, spec[K_DEPTH]
+        half, out = self.outer_thickness / 2, spec[K_DEPTH]
         rows = (z - spec[K_HEIGHT] + 0.04, z + 0.04)
         w, d = self.width, self.depth
         trim = self.colours["trim"]
@@ -792,7 +805,7 @@ class Building(Stairs, Lifts, Theatre, Portico, Prop):
 
     def house_corners(self, side):
         """Where a stair house on the roof turns a corner along an outside wall: a pier runs up there."""
-        out, half, wide = [], OUTER / 2, self.style[K_PIERS][K_WIDTH]
+        out, half, wide = [], self.outer_thickness / 2, self.style[K_PIERS][K_WIDTH]
         for x0, x1, y0, _ in (s["hall"] for s in self.plan[K_STAIRS] if s["roof"]):
             if side == "back":
                 out += [x for x, inner in ((x0 - half + wide / 2, x0 - half > 0), (x1 + half - wide / 2, x1 + half < self.width)) if inner]
@@ -825,7 +838,7 @@ class Building(Stairs, Lifts, Theatre, Portico, Prop):
     def pier_spans(self, side):
         """(u0, u1) of every pier on a side: the two corners, the bay lines, and more so that no bay is wider than the style's spacing."""
         spec = self.style[K_PIERS]
-        wide, deep, half = spec[K_WIDTH], spec[K_DEPTH], OUTER / 2
+        wide, deep, half = spec[K_WIDTH], spec[K_DEPTH], self.outer_thickness / 2
         end = (self.width if side in (K_FRONT, "back") else self.depth) + half
         if side in (K_FRONT, "back"):                                   # these run over the corner; the sides butt against them
             corners = [(-half - deep, -half + wide), (end - wide, end + deep)]
@@ -840,14 +853,14 @@ class Building(Stairs, Lifts, Theatre, Portico, Prop):
 
     def _face(self, seg):
         """Local axes on an outside wall's face, a along the wall from the plan's origin, b outwards."""
-        return bp.Local(at(seg.axis, seg.line, 0.0, seg.out * OUTER / 2), ALONG[seg.axis][0], outward(seg))
+        return bp.Local(at(seg.axis, seg.line, 0.0, seg.out * self.outer_thickness / 2), ALONG[seg.axis][0], outward(seg))
 
     def _side_face(self, side):
         return self._face(next(s for s in self.outline(0) if self.side(s) == side))
 
     def _housed(self, side, span):
         """Whether a pier stands on a stair house."""
-        half = OUTER / 2
+        half = self.outer_thickness / 2
         for x0, x1, y0, _ in (s["hall"] for s in self.plan[K_STAIRS] if s["roof"]):
             if side == "back" and span[1] > x0 - half + 0.05 and span[0] < x1 + half:
                 return True
@@ -897,7 +910,7 @@ class Building(Stairs, Lifts, Theatre, Portico, Prop):
     def _house_walls(self, body, frame, door):
         """The stair house's four walls with the doorway in the one on the entry side; returns its rectangle and its door's run."""
         deck = self.floor_z(self.n)
-        half = OUTER / 2
+        half = self.outer_thickness / 2
         x0, x1, y0, y1 = frame.spec["hall"]
         inside = self.style[K_INSIDE][K_STAIR]
         axis = "x" if frame.dv[1] else "y"
@@ -910,7 +923,7 @@ class Building(Stairs, Lifts, Theatre, Portico, Prop):
             x, y = centre[0] + normal[0] * 0.05, centre[1] + normal[1] * 0.05
             return inside if x0 + half - 0.01 < x < x1 - half + 0.01 and y0 + half - 0.01 < y < y1 - half + 0.01 else self.colours["wall"]
 
-        rows = (deck, deck + self.plan["roof"].get("house", CEILING))
+        rows = (deck, deck + self.plan["roof"].get("house", self.ceiling))
         a, b, lo, hi = self._hole(door, deck)
         a, b = sorted(frame.local(*at(axis, line, u))[0] for u in (a, b))
         cuts = ((), (line,), ()) if axis == "x" else ((line,), (), ())
@@ -925,7 +938,7 @@ class Building(Stairs, Lifts, Theatre, Portico, Prop):
         wall((frame.u0 - half, frame.u1 + half), (frame.back - half, frame.back + half), rows)
         for u in ((frame.u0 - half, frame.u0 + half), (frame.u1 - half, frame.u1 + half)):
             wall(u, (frame.entry + half, frame.back - half), rows)
-        return (x0 - half, x1 + half, y0 - half, y1 + half), (axis, line, OUTER), lo
+        return (x0 - half, x1 + half, y0 - half, y1 + half), (axis, line, self.outer_thickness), lo
 
     def _house(self, frame, gaps):
         """The stair house on the roof: walls, a door out onto the deck and its own roof."""
@@ -936,8 +949,8 @@ class Building(Stairs, Lifts, Theatre, Portico, Prop):
         rect, run, lo = self._house_walls(body, frame, door)
         self._door(body, self.n, run, door, lo)
         x, y = rect[:2], rect[2:]
-        self._house_roof(body, x, y, self.floor_z(self.n) + self.plan["roof"].get("house", CEILING))
-        half = OUTER / 2
+        self._house_roof(body, x, y, self.floor_z(self.n) + self.plan["roof"].get("house", self.ceiling))
+        half = self.outer_thickness / 2
         for seg in self.outline(self.n - 1):
             span, across = (x, y) if seg.axis == "x" else (y, x)
             if any(abs(seg.line - (edge + push)) < 1e-6 for edge, push in zip(across, (half, -half))):
@@ -952,13 +965,13 @@ class Building(Stairs, Lifts, Theatre, Portico, Prop):
     def _parapet(self, k, gaps):
         """The parapet round the part of storey k-1 that has nothing on it."""
         below, above = self.outline(k - 1), self.outline(k)
-        half = OUTER / 2
+        half = self.outer_thickness / 2
         edges = []
         for seg in below:
             taken = list(gaps.get((seg.axis, seg.line), []))
             taken += [(s.a - half, s.b + half) for s in above if (s.axis, s.line, s.out) == (seg.axis, seg.line, seg.out)]
             edges.append((seg.axis, seg.line, bo.span(seg, below, half), taken))
-        spec = dict(self.style["roof"], wall=OUTER)
+        spec = dict(self.style["roof"], wall=self.outer_thickness)
         bp.ROOFS[spec["type"]](self.levels[k], edges, self.floor_z(k), spec, self.colours)
 
     def roof(self):
@@ -975,9 +988,9 @@ class Building(Stairs, Lifts, Theatre, Portico, Prop):
             self.hip_roof()
         else:
             self._parapet(n, gaps)
-        low = deck - (self.rise - CEILING)
+        low = deck - (self.rise - self.ceiling)
         if self.style.get(K_PIERS):
-            self._piers(n, (low, deck + self.style["roof"][K_HEIGHT]), deck + CEILING + 0.22)
+            self._piers(n, (low, deck + self.style["roof"][K_HEIGHT]), deck + self.ceiling + 0.22)
         self._downpipes(n, (low, deck - 0.3))
         self._hoppers(body, deck)
         self._on_the_roof(body, deck)
@@ -1007,9 +1020,9 @@ class Building(Stairs, Lifts, Theatre, Portico, Prop):
     # ----- the ground -----------------------------------------------------------------------------------------------
     def foundation(self):
         """Under and round the first floor: the footing, the plinth, and the way up to every outside door."""
-        half = OUTER / 2 + STEP_OUT
+        half = self.outer_thickness / 2 + STEP_OUT
         top = self.plan[K_GROUND]
-        stone, inner = self.colours[K_PLINTH], OUTER / 2
+        stone, inner = self.colours[K_PLINTH], self.outer_thickness / 2
         area, outline = self.footprint(0), self.outline(0)
         for rect in self.footing_rects():
             self.root.box(*bo.shrink(rect, area, -half), (-FOUNDATION, 0.0), stone)
@@ -1071,7 +1084,7 @@ class Building(Stairs, Lifts, Theatre, Portico, Prop):
 
     def _wraps(self, seg, proud):
         """(start, end, the stretches round the piers) of the plinth along a stretch of wall."""
-        long, half = seg.axis == "x", OUTER / 2
+        long, half = seg.axis == "x", self.outer_thickness / 2
         start, end = seg.a - half, seg.b + half
         lo, hi = (start - proud, end + proud) if long else (start, end)
         if long:                                        # in an inside corner it starts at the face of the other wall
@@ -1098,7 +1111,7 @@ class Building(Stairs, Lifts, Theatre, Portico, Prop):
 
     def _outside(self, seg, u):
         """Local axes at the plinth's face below a door, b pointing away from the building."""
-        return bp.Local(at(seg.axis, seg.line, u, seg.out * (OUTER / 2 + STEP_OUT)), ALONG[seg.axis][0], outward(seg))
+        return bp.Local(at(seg.axis, seg.line, u, seg.out * (self.outer_thickness / 2 + STEP_OUT)), ALONG[seg.axis][0], outward(seg))
 
     def _ramp(self, seg, u, width):
         """A landing 1.8 m deep level with the floor and a ramp of 1 in 12 in front of it."""
@@ -1134,13 +1147,13 @@ class Building(Stairs, Lifts, Theatre, Portico, Prop):
         for name, kind, x0, x1, y0, y1 in self.rooms(k):
             if name.endswith("+"):                                  # the rest of an L-shaped room, which has its slot already
                 continue
-            x, y = bo.shrink((x0, x1, y0, y1), self.footprint(k), OUTER / 2)
+            x, y = bo.shrink((x0, x1, y0, y1), self.footprint(k), self.outer_thickness / 2)
             if self.theatre_spec() and kind == "theatre":
                 self.theatre_slots(k)
             elif kind == K_STAIR:
                 self.stair_slot(name, k, self.stair_at((x0 + x1) / 2, (y0 + y1) / 2))
             elif kind != "lift" or k == 0:
-                self._slot(name, (sum(x) / 2, sum(y) / 2, z), (x[1] - x[0] - INNER, y[1] - y[0] - INNER, CEILING))
+                self._slot(name, (sum(x) / 2, sum(y) / 2, z), (x[1] - x[0] - self.inner_thickness, y[1] - y[0] - self.inner_thickness, self.ceiling))
 
     # ----- building it ------------------------------------------------------------------------------------------------
     def build(self):

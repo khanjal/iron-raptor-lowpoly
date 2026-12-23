@@ -3,7 +3,7 @@
     import runpy
     runpy.run_path(r"<repo>/tools/build_site_assets.py", init_globals={"GROUPS": ["cars"]}, run_name="__main__")
 
-GROUPS names entries of tools/catalog.py BUILD (ONLY=["cow"] limits an animals or people group to those keys) (default: all, but each group is its own call in practice: a group takes from a few seconds to a
+GROUPS names entries of tools/catalog.py BUILD (ONLY=["cow"] limits an animals or people group to those keys, a static group to those generator names) (default: all, but each group is its own call in practice: a group takes from a few seconds to a
 minute and the MCP gives up on a long call). For every group it runs the art script with the group's settings, writes a GLB for each wanted model
 into site/models/ and a small JSON of facts about it into out/meta/ (tools/make_manifest.py turns those into site/manifest.json), then removes
 what it built.
@@ -12,9 +12,14 @@ The Blender file may be shared with other work, so a build never touches what it
 (common.configure(prefix=...)) that no other collection, object or mesh has, and deleted again by that prefix; the rigged groups (animals, people, insects, aliens)
 are built under their own names, which nothing else in the file uses, and only those collections are removed. The scene's fps and frame range, the
 selection and the active object are put back.
+
+Without Blender's window, with its Python module (bpy): python tools/build_site_assets.py --groups bld_shed,farm_bucket, or --groups people --only farmer (--only drops
+every asked group that holds none of its names). PART=2/4 in the environment takes every fourth group from the second, of all groups without --groups. An unknown group, or an --only name in none of the groups, ends with 2, or through the MCP raises.
 """
 
+import argparse
 import importlib
+import os
 import runpy
 import sys
 from pathlib import Path
@@ -87,21 +92,26 @@ class SceneGuard:
 
 def build_static(g):
     """A group of static (or part-carrying) props: run the art script, which hands every finished model to common.export_fbx, which writes the GLB."""
-    common.configure(reset=True, out=str(ROOT / "out"), glb=str(MODELS), formats="glb", only=set(g["ids"]), prefix=PREFIX)
+    ids = [i for i in g["ids"] if not ONLY or i in ONLY]
+    common.configure(reset=True, out=str(ROOT / "out"), glb=str(MODELS), formats="glb", only=set(ids), prefix=PREFIX)
     try:
         runpy.run_path(str(SCRIPTS / g["script"]), init_globals=dict(g.get("globals", {})), run_name="__main__")
     finally:
         purge_prefix(PREFIX)
         common.configure(reset=True)
-    return g["ids"]
+    return ids
 
 
 def build_people(g):
     import fresh_people
     import gp_clips
     import kit_people
+    import nordic_body
     importlib.reload(gp_clips)
     importlib.reload(fresh_people)
+    importlib.reload(nordic_body)
+    import reptilian_body
+    importlib.reload(reptilian_body)
     done = []
     for key, pid in g["people"].items():
         if ONLY and key not in ONLY:
@@ -111,6 +121,8 @@ def build_people(g):
             coll = common.fresh_collection(pid)
             if key in fresh_people.CAST:
                 rig = fresh_people.assemble(key, coll)[1]
+            elif key in nordic_body.CAST:
+                rig = nordic_body.assemble(key, coll)[1]
             else:
                 rig = kit_people.build_into(key, coll)
             rig.location = (0, 0, 0)
@@ -174,6 +186,8 @@ def build_animals(g):
             anim_prefix = prefix[len("GN_"):]                                  # Cow_faceted
             for clip in clips:
                 add_clip(rig, anim_prefix, clip, key, report)
+            import clips_wild
+            clips_wild.add(key, rig)                                          # the bear's and the deer's own clips
             import species_small
             species_small.finish(key, rig, ns["mesh"])                        # a small one is drawn large, shrunk once its clips are keyed
             common.export_glb(coll, aid)
@@ -251,8 +265,60 @@ def build_sea(g):
     return done
 
 
+def command_line(argv):
+    """(GROUPS, ONLY) as --groups and --only give them, each None when not given; other arguments (Blender's own) are left alone."""
+    ap = argparse.ArgumentParser(add_help=False, allow_abbrev=False)
+    ap.add_argument("--groups", type=lambda s: s.split(","))
+    ap.add_argument("--only", type=lambda s: s.split(","))
+    options = ap.parse_known_args(argv)[0]
+    return options.groups, options.only
+
+
+def names_of(group):
+    """What ONLY can name in a group of catalog.BUILD: a static group's generator names, else the art script's keys."""
+    kind = group.get("kind", "static")
+    return group["ids"] if kind == "static" else list(group[kind])
+
+
+def select(groups, only, part, build):
+    """The names of the groups to build: `groups` (None: all of `build`), those that hold one of `only`, and of them part i/N's share (None: all).
+    ValueError for a group `build` does not have, or a name in `only` that none of the asked groups has (judged over all of them, not one part's share)."""
+    asked = list(build) if groups is None else groups
+    unknown = [name for name in asked if name not in build]
+    if unknown:
+        raise ValueError(f"no such group in tools/catalog.py BUILD: {', '.join(unknown)}")
+    if only:
+        have = {name for group in asked for name in names_of(build[group])}
+        missing = [name for name in only if name not in have]
+        if missing:
+            raise ValueError(f"--only (ONLY) names nothing in the asked groups: {', '.join(missing)}")
+        asked = [group for group in asked if set(only) & set(names_of(build[group]))]
+    if part:
+        index, count = (int(n) for n in part.split("/"))
+        asked = asked[index - 1::count]
+    return asked
+
+
+def chosen(groups, only, argv, env, build):
+    """(the groups to build, ONLY): through the MCP from its GROUPS and ONLY (PART does not count there), else from the command line and PART."""
+    asked, named = command_line(argv)
+    only = named or only
+    if groups:
+        return select(groups, only, None, build), only
+    return select(asked, only, env.get("PART"), build), only
+
+
 if __name__ == "__main__":
-    wanted = globals().get("GROUPS") or list(catalog.BUILD)
+    through_mcp = bool(globals().get("GROUPS") or ONLY)
+    try:
+        wanted, ONLY = chosen(globals().get("GROUPS"), ONLY, sys.argv[1:], os.environ, catalog.BUILD)
+    except ValueError as problem:
+        if through_mcp:
+            raise                                                     # leaving Python would take Blender's session with it
+        print(problem, file=sys.stderr)
+        sys.exit(2)
+    if not wanted:
+        print(f"part {os.environ.get('PART')}: no groups to build in this share")
     for name in wanted:
         g = catalog.BUILD[name]
         kind = g.get("kind", "static")

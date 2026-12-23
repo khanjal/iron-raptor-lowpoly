@@ -37,15 +37,6 @@ GREY_HEAD = [
     (0.368, [(0, -.110, 0), (.052, -.102, 0), (.102, -.074, 0), (.138, .000, 0), (.134, .092, 0), (.080, .148, 0), (0, .162, 0)]),
     (0.408, [(0, -.050, 0), (.028, -.046, 0), (.052, -.030, 0), (.070, .014, 0), (.068, .060, 0), (.040, .090, 0), (0, .098, 0)]),
 ]
-REPTILE_HEAD = [
-    (0.000, [(0, -.210, .016), (.028, -.202, .016), (.050, -.120, .010), (.084, -.010, .020), (.074, .040, .030), (.042, .064, .030), (0, .070, .030)]),
-    (0.052, [(0, -.238, 0), (.034, -.228, 0), (.056, -.130, 0), (.104, -.028, 0), (.096, .046, 0), (.056, .086, 0), (0, .094, 0)]),
-    (0.078, [(0, -.244, 0), (.036, -.232, 0), (.060, -.132, 0), (.106, -.030, 0), (.098, .048, 0), (.058, .090, 0), (0, .098, 0)]),
-    (0.118, [(0, -.232, 0), (.026, -.222, 0), (.042, -.112, 0), (.094, -.040, 0), (.100, .052, 0), (.062, .098, 0), (0, .108, 0)]),
-    (0.168, [(0, -.116, 0), (.042, -.116, 0), (.110, -.086, .012), (.112, -.018, .008), (.100, .054, 0), (.062, .100, 0), (0, .110, 0)]),
-    (0.205, [(0, -.078, 0), (.040, -.074, 0), (.072, -.056, 0), (.088, -.010, 0), (.086, .048, 0), (.052, .088, 0), (0, .096, 0)]),
-    (0.232, [(0, -.040, 0), (.024, -.038, 0), (.042, -.028, 0), (.056, .000, 0), (.054, .040, 0), (.032, .064, 0), (0, .070, 0)]),
-]
 
 
 def grown_eyes(eyes, grow):
@@ -285,69 +276,9 @@ def flat_foot(body, side, sgn, colour):
 
 
 def reptilian(body):
-    skin, pale = "leaf_dark", "mould"
-    h = {"chin": 1.548, "size": (1.04, 1.0, 1.06), "y": -.020}
-    body.s.loft([ellipse((0, .030, 1.42), .100, .094, 8, X, Y), ellipse((0, .000, 1.545), .072, .082, 8, X, Y),
-                 ellipse((0, -.020, 1.66), .066, .070, 8, X, Y)], skin, lambda p, _i: blend(p.z, [(1.46, "spine_03"), (1.54, "neck_01"), (1.62, HEAD)]))
-    first = body.head(REPTILE_HEAD, h, skin)
-    body.s.split_mirrored(first)
-    hit = body.s.surface(first)
-    s, chin, y = body.s, h["chin"], h["y"]
-    for sgn in (1, -1):
-        body.eye(hit, sgn * .052, chin + .163, .021, .014, "paint_yellow", tilt=18, lift=.006)
-        body.eye(hit, sgn * .052, chin + .163, .005, .008, lift=.009, bone=body.turns(hit, sgn * .052, chin + .163, .008, .55, lean_back=True))
-        body.bar(hit, sgn * .026, chin + .178, sgn * .112, chin + .204, .010, skin, proud=.012)       # a heavy brow ridge
-        s.plate([(sgn * x, yy + y, chin + z) for x, yy, z in ((.022, -.238, .116), (.010, -.232, .116), (.016, -.226, .130))], (0, .012, .002), "black", HEAD)
-        # the mouth's dark line down the jaw, and the teeth along it
-        line = [(.038, -.236), (.060, -.130), (.108, -.040)]
-        for (x0, y0), (x1, y1) in zip(line, line[1:]):
-            s.plate([(sgn * x0, y0 + y, chin + .058), (sgn * x1, y1 + y, chin + .058), (sgn * x1, y1 + y, chin + .072), (sgn * x0, y0 + y, chin + .072)],
-                    (-sgn * .012, .006, 0), "black", HEAD)
-        for f in (.08, .42, .76):
-            x, yy = .041 + .018 * f, -.228 + .100 * f
-            s.solid([(sgn * x, yy + y - .012, chin + .060), (sgn * x, yy + y + .012, chin + .060), (sgn * (x + .004), yy + y, chin + .034),
-                     (sgn * (x - .014), yy + y, chin + .060)], [(0, 1, 2), (1, 3, 2), (3, 0, 2), (0, 3, 1)], "horn_cream", HEAD)
-    crest(body, h, pale)
-    body.bare_body(scutes([(0.93, .190, -.108, .134), (1.06, .146, -.102, .112), (1.18, .172, -.140, .120), (1.30, .235, -.162, .158),
-                           (1.42, .268, -.138, .180), (1.51, .170, -.080, .160), (1.55, .070, -.040, .100)], skin, pale),
-                   [(.82, -.012, .096, .118), (.60, -.040, .066, .072), (.50, -.030, .060, .072), (.36, .050, .052, .064), (.22, .105, .038, .042),
-                    (.07, .030, .040, .044)], skin)
-    tail(body, skin, pale)
-    for side, sgn in SIDES:
-        body.arm(side, sgn, [(.15, .090, .090), (.21, .108, .106), (.34, .072, .074), (.452, .052, .052), (.50, .060, .062), (.60, .066, .064),
-                             (.74, .036, .032)], [skin] * 6)
-        long_fingers(body, side, sgn, skin, ((.026, .165, .021), (.066, .185, .021), (.106, .160, .020)), claw="horn_cream")
-        claw_foot(body, side, sgn, skin, "horn_cream")
-
-
-def scutes(rows, skin, pale):
-    """The reptile's torso rows with its belly plates as colour: each band up to the chest split into broad pale scutes and the narrow seams between."""
-    out = []
-    for low, high in zip(rows[:-1], rows[1:]):
-        front = (pale, skin) if high[0] <= 1.43 else skin
-        steps = (0.0, .42, .50, .92) if isinstance(front, tuple) else (0.0,)
-        for number, f in enumerate(steps):
-            out.append((*(a + (b - a) * f for a, b in zip(low, high)), skin if number % 2 else front))
-    return [*out, (*rows[-1], skin)]
-
-
-def crest(body, h, colour):
-    """A row of backswept blades from the brow to the neck."""
-    chin, y = h["chin"], h["y"]
-    for yy, z, size in ((-.060, .204, .044), (.000, .228, .076), (.060, .208, .082), (.100, .160, .062), (.104, .092, .044)):
-        pts = [(0, yy + y - .030, chin + z), (0, yy + y + .030, chin + z - .004), (0, yy + y + size * 1.1, chin + z + size * .75)]
-        body.s.plate([(.010, p[1], p[2]) for p in pts], (-.020, 0, 0), colour, HEAD)
-
-
-def tail(body, colour, pale):
-    """A heavy tail from the back of the hips down to near the floor, its ridge of blades on top."""
-    prof = [(.070, 1.000, .095, .085), (.220, .860, .078, .074), (.390, .660, .058, .056), (.560, .515, .040, .040), (.720, .475, .026, .026),
-            (.880, .520, .010, .010)]
-    body.s.loft([ellipse((0, y, z), rx, rz, 8, X, (0, .5, .85)) for y, z, rx, rz in prof], colour, "pelvis")
-    for (y0, z0, _, r0), (y1, z1, _, _) in zip(prof[:4], prof[1:5]):
-        ym, zm = (y0 + y1) / 2, (z0 + z1) / 2
-        pts = [(.008, ym - .050, zm + r0 * .70), (.008, ym + .050, zm + r0 * .1), (.008, ym + .075, zm + r0 * 1.45)]
-        body.s.plate(pts, (-.016, 0, 0), pale, "pelvis")
+    """The Reptilian, drawn in reptilian_body.py with this module's Body (imported here: that module imports this one)."""
+    import reptilian_body
+    reptilian_body.reptilian(body)
 
 
 def claw_foot(body, side, sgn, colour, claw):
@@ -422,8 +353,9 @@ def plain_foot(body, side, sgn, colour):
     def bones(p, _i=0):
         return blend(-p.y, [(.085, f"foot_{side}"), (.135, f"ball_{side}")])
 
-    sections = [(.078, .030, .058), (.030, .038, .104), (-.070, .050, .062), (-.120, .052, .042), (-.165, .030, .022)]
-    rings = [[Vector((sgn * .092 + x, y, z)) for x, z in ((-w, 0), (-w * .8, h * .7), (0, h), (w * .8, h * .7), (w, 0))] for y, w, h in sections]
+    # y, half width, height, how far the sole is off the floor there: rounded at the heel and the toe, so that rolling over them does not dig in
+    sections = [(.078, .030, .058, .007), (.030, .038, .104, 0), (-.070, .050, .062, 0), (-.120, .052, .042, .005), (-.165, .030, .022, .008)]
+    rings = [[Vector((sgn * .092 + x, y, z)) for x, z in ((-w, low), (-w * .8, h * .7), (0, h), (w * .8, h * .7), (w, low))] for y, w, h, low in sections]
     body.s.loft(rings, colour, bones)
 
 
@@ -431,7 +363,7 @@ def plain_foot(body, side, sgn, colour):
 CAST = {
     "grey": ("GP_Grey_01", 1.402, grey, 1.16),
     "shadow": ("GP_Shadow_01", 2.071, shadow, 1.0),
-    "reptilian": ("GP_Reptilian_01", 2.012, reptilian, 1.26),
+    "reptilian": ("GP_Reptilian_01", 2.012, reptilian, 1.08),
 }
 
 
@@ -441,7 +373,6 @@ def key_clip(rig, name, pose, frames):
     bpy.ops.object.mode_set(mode="POSE")
     gp_clips.reset(rig)
     gp_clips.REST_LOW = gp_clips.lowest_foot(rig)
-    frames = gp_clips.frames_of(rig, name, frames)
     action = bpy.data.actions.new(f"{rig.name}:{name}")
     rig.animation_data_create()
     rig.animation_data.action = action
@@ -455,7 +386,7 @@ def key_clip(rig, name, pose, frames):
     gp_clips.straighten(action)
     gp_clips.reset(rig)
     bpy.ops.object.mode_set(mode="OBJECT")
-    common.stash_clip(rig, action, name, fps=gp_clips.fps_of(name))
+    common.stash_clip(rig, action, name, fps=gp_clips.FPS)
 
 
 def assemble(key, coll):
@@ -466,6 +397,7 @@ def assemble(key, coll):
     make(body)
     body.s.grow_head(head_size)
     humanoid_rig.add_eyes(rig, grown_eyes(body.eyes, head_size))
+    humanoid_rig.add_hand_slots(rig)
     mesh = body.s.make(pid, coll)
     quadruped_rig.bind(mesh, rig)
     top = max(v.co.z for v in mesh.data.vertices)

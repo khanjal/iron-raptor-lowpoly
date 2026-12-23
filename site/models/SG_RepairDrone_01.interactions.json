@@ -1,0 +1,102 @@
+{
+ "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
+ "id": "SG_RepairDrone_01",
+ "space": "blender",
+ "parts": {
+  "Fan1": {
+   "kind": "spin",
+   "axis": "z",
+   "pivot": [
+    -0.2,
+    -0.2,
+    0.246
+   ],
+   "limit": 360,
+   "rest": 0.0
+  },
+  "Fan2": {
+   "kind": "spin",
+   "axis": "z",
+   "pivot": [
+    0.2,
+    -0.2,
+    0.246
+   ],
+   "limit": 360,
+   "rest": 0.0
+  },
+  "Fan3": {
+   "kind": "spin",
+   "axis": "z",
+   "pivot": [
+    0.2,
+    0.2,
+    0.246
+   ],
+   "limit": 360,
+   "rest": 0.0
+  },
+  "Fan4": {
+   "kind": "spin",
+   "axis": "z",
+   "pivot": [
+    -0.2,
+    0.2,
+    0.246
+   ],
+   "limit": 360,
+   "rest": 0.0
+  },
+  "ArmLeft": {
+   "kind": "hinge",
+   "axis": "x",
+   "pivot": [
+    -0.045,
+    -0.035,
+    0.142
+   ],
+   "limit": -35,
+   "rest": 0.0
+  },
+  "ArmRight": {
+   "kind": "hinge",
+   "axis": "x",
+   "pivot": [
+    0.045,
+    -0.035,
+    0.142
+   ],
+   "limit": -35,
+   "rest": 0.0
+  }
+ },
+ "slots": {},
+ "emitters": {
+  "Light_Beacon": {
+   "kind": "light",
+   "position": [
+    0.0,
+    0.0,
+    0.303
+   ],
+   "colour": "warm",
+   "range": 0.37,
+   "intensity": 0.25,
+   "flicker": true,
+   "when": "on",
+   "shape": "point"
+  },
+  "Sound_Rotors": {
+   "kind": "sound",
+   "position": [
+    0.0,
+    0.0,
+    0.24
+   ],
+   "event": "drone_hum",
+   "loop": true,
+   "loudness": 0.35,
+   "when": "on"
+  }
+ }
+}

@@ -9,7 +9,7 @@ from math import cos, pi, radians, sin, tan
 
 from tests.glbrig import cross, sub
 from tests.test_furniture_hinges import ROOT
-from tests.test_nature import coloured
+from tests.test_nature import coloured, has_leaves
 
 sys.path.insert(0, str(ROOT / "tools"))
 import paints
@@ -20,13 +20,16 @@ SUN = (0.42, 0.80, 0.43)            # glTF axes, y up
 AMBIENT, DIRECT = 0.45, 0.55
 
 
-def swatches(tris, cells):
-    """Each triangle with its colour as lit: (triangle, (r, g, b))."""
+def swatches(tris, cells, seen=None):
+    """Each triangle with its colour as lit: (triangle, (r, g, b)). With `seen`, the direction towards the camera, a face turned away
+    is lit from its other side, as a double-sided material is drawn."""
     table = paints.palette_entries()
     out = []
     for tri, cell in zip(tris, cells):
         normal = cross(sub(tri[1], tri[0]), sub(tri[2], tri[0]))
         length = sum(v * v for v in normal) ** 0.5 or 1.0
+        if seen and sum(n * s for n, s in zip(normal, seen)) < 0:
+            normal = tuple(-n for n in normal)
         light = AMBIENT + DIRECT * max(0.0, sum(n * s for n, s in zip(normal, SUN)) / length)
         hexed = table[cell[1] * 16 + cell[0]][1].lstrip("#")
         out.append((tri, tuple(int(hexed[i:i + 2], 16) * light for i in (0, 2, 4))))
@@ -74,8 +77,9 @@ def draw(lit, side):
 
 
 def views(aid):
-    lit = swatches(*coloured(ROOT / "site" / "models" / f"{aid}.glb"))
-    return [draw(lit, side) for side in SIDES]
+    path = ROOT / "site" / "models" / f"{aid}.glb"
+    leafy = has_leaves(path)
+    return [draw(swatches(*coloured(path), seen=(sin(side), 0.0, cos(side)) if leafy else None), side) for side in SIDES]
 
 
 def compare(near, far):

@@ -19,6 +19,7 @@ from pathlib import Path
 
 import bpy
 import bmesh
+import slots_last
 
 PALETTE_PNG = "GlobalPalette.png"
 
@@ -251,6 +252,7 @@ PALETTE = [
     ("clear_violet", "8660C8"),   # 155 the fading side of a phase entity
     ("clear_tint",   "8FAFC6"),   # 156 see-through blue-grey: a tower's curtain glass
     ("curtain_dark", "41576B"),   # 157 the dark glass band over each floor of a curtain wall
+    ("clear_smoke",  "20262B"),   # 158 see-through near-black: the smoked windows of the agency cars
 ]
 GRID = 16
 SWATCH_PX = 4
@@ -262,13 +264,23 @@ MATERIAL_NAME = "GlobalPalette"
 # without has one, as before. (Like the glow_ swatches, which the web viewer lights up: the name is the switch.)
 GLASS_PREFIXES = ("clear_",)
 GLASS_MATERIAL_NAME = "GlobalPaletteGlass"
+LEAF_MATERIAL_NAME = "GlobalPaletteLeaf"      # opaque and double-sided, for single-face leaves (leaf_lib.py)
 GLASS_ALPHA = 0.4
 GLASS_ROUGHNESS = 0.08                                 # glossy: a pane catches the light, where the solid palette material (0.85) is matte
+# Smoked windows are a third material, the same but far less see-through: by day a dark pane with only faint shapes behind it.
+SMOKE_SWATCHES = ("clear_smoke",)
+SMOKE_MATERIAL_NAME = "GlobalPaletteSmoke"
+SMOKE_ALPHA = 0.78
 
 
 def is_glass(idx):
     """True when palette swatch idx (a number) is a transparent one."""
     return idx < len(PALETTE) and PALETTE[idx][0].startswith(GLASS_PREFIXES)
+
+
+def is_smoke(idx):
+    """True when palette swatch idx is one of the smoked panes."""
+    return idx < len(PALETTE) and PALETTE[idx][0] in SMOKE_SWATCHES
 
 
 def swatch_of_uv(u, v):
@@ -348,22 +360,59 @@ def palette_material():
     return mat
 
 
-def glass_material():
-    """The transparent twin of palette_material(): the same texture, GLASS_ALPHA opaque, glossy, blended (glTF alphaMode BLEND on export)."""
-    mat = bpy.data.materials.get(GLASS_MATERIAL_NAME)
+def glass_material(name=GLASS_MATERIAL_NAME, alpha=GLASS_ALPHA):
+    """The transparent twin of palette_material(): the same texture, `alpha` opaque, glossy, blended (glTF alphaMode BLEND on export)."""
+    mat = bpy.data.materials.get(name)
     if mat is None:
         mat = palette_material().copy()
-        mat.name = GLASS_MATERIAL_NAME
+        mat.name = name
     else:
         _refill_image(mat, palette_image())
-    _set_glass(mat)                                        # also on one already there: an older build may have left it with other settings
+    _set_glass(mat, alpha)                                 # also on one already there: an older build may have left it with other settings
     return mat
 
 
-def _set_glass(mat):
+SCREEN_MATERIAL_NAME = "GlobalScreen"   # a surface an engine draws on: its own UVs over the whole of it, not the palette's
+SCREEN_DARK = "0E1F1C"                  # what it shows while nothing is put on it
+
+
+def screen_material():
+    """The material of a screen an engine draws a picture on: a plain dark image of its own, so the picture can take its place."""
+    mat = bpy.data.materials.get(SCREEN_MATERIAL_NAME)
+    if mat is not None:
+        return mat
+    img = bpy.data.images.new(SCREEN_MATERIAL_NAME, 4, 4, alpha=False)
+    img.pixels.foreach_set([*_hex_rgb(SCREEN_DARK), 1.0] * 16)
+    img.pack()
+    mat = bpy.data.materials.new(SCREEN_MATERIAL_NAME)
+    mat.use_nodes = True
+    nodes, links = mat.node_tree.nodes, mat.node_tree.links
+    bsdf = next(n for n in nodes if n.type == "BSDF_PRINCIPLED")
+    tex = nodes.new("ShaderNodeTexImage")
+    tex.image = img
+    links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
+    bsdf.inputs["Roughness"].default_value = 0.85
+    bsdf.inputs["Metallic"].default_value = 0.0
+    mat.use_backface_culling = True
+    return mat
+
+
+def leaf_material():
+    """palette_material() under a name of its own, for a model whose object says "two_sided": the viewer and an engine draw it from both sides."""
+    mat = bpy.data.materials.get(LEAF_MATERIAL_NAME)
+    if mat is None:
+        mat = palette_material().copy()
+        mat.name = LEAF_MATERIAL_NAME
+    else:
+        _refill_image(mat, palette_image())
+    mat.use_backface_culling = False
+    return mat
+
+
+def _set_glass(mat, alpha):
     """What tells the glass material from the palette one."""
     bsdf = next(n for n in mat.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
-    bsdf.inputs["Alpha"].default_value = GLASS_ALPHA
+    bsdf.inputs["Alpha"].default_value = alpha
     bsdf.inputs["Roughness"].default_value = GLASS_ROUGHNESS
     if hasattr(mat, "surface_render_method"):              # Blender 4.2 and later
         mat.surface_render_method = "BLENDED"
@@ -375,25 +424,34 @@ def _set_glass(mat):
     mat.use_backface_culling = True
 
 
-def _sync_mesh_materials(me):
+def _pane_of(idx):
+    """Which material swatch idx takes: 0 the palette one, 1 glass, 2 smoked glass."""
+    if is_smoke(idx):
+        return 2
+    return 1 if is_glass(idx) else 0
+
+
+def _sync_mesh_materials(me, solid):
     """sync_materials for one mesh's data."""
     uv = me.uv_layers.active.data
-    glass = [is_glass(swatch_of_uv(*uv[p.loop_start].uv)) for p in me.polygons]
-    want = [palette_material()] + ([glass_material()] if any(glass) else [])
+    kinds = [_pane_of(swatch_of_uv(*uv[p.loop_start].uv)) for p in me.polygons]
+    used = [0] + [k for k in (1, 2) if k in kinds]
+    makers = (solid, glass_material, lambda: glass_material(SMOKE_MATERIAL_NAME, SMOKE_ALPHA))
+    want = [makers[k]() for k in used]
     if list(me.materials) != want:
         me.materials.clear()
         for m in want:
             me.materials.append(m)
-    for p, g in zip(me.polygons, glass):
-        p.material_index = 1 if g else 0
+    for p, k in zip(me.polygons, kinds):
+        p.material_index = used.index(k)
 
 
 def sync_materials(objs):
     """Give each mesh the palette material, plus the glass one when a face is painted with a transparent swatch, and point every face at the
     right one (read from its UV, so it does not matter how the face was painted). Called when a model is exported; safe to call again."""
     for o in objs:
-        if o.type == "MESH" and o.data.uv_layers:
-            _sync_mesh_materials(o.data)
+        if o.type == "MESH" and o.data.uv_layers and not o.get("screen"):      # a screen keeps its own material and UVs
+            _sync_mesh_materials(o.data, leaf_material if o.get("two_sided") else palette_material)
 
 
 def set_swatch(obj, name_or_index):
@@ -674,12 +732,12 @@ def _nested_parts_in_place():
         fbx_utils.ObjectWrapper.fbx_object_matrix = plain_matrix
 
 
-def export_fbx(coll, rel_path, rigged=False, sockets=True, empties=False):
+def export_fbx(coll, rel_path, rigged=False, sockets=True, every_choice=False, empties=False):
     """Export one collection as FBX for Unity: -Z forward, Y up, scale 1. rel_path is under the output folder (out_dir()).
 
     Static meshes get their transforms baked in. Rigged ones keep bake_space_transform off, because baking rotates armature bones; Unity applies the axis conversion on import (check Bake Axis Conversion there).
     Socket_Front and Socket_Back empties (add_sockets) travel with the model unless sockets=False.
-    Of an option group only the choice shown first is written; a part hung on another part keeps its place.
+    Of an option group only the choice shown first is written, unless every_choice; a part hung on another part keeps its place.
     empties=True also writes the collection's own empty nodes (a rigged model's markers).
 
     Also the single place every build script calls when a model is finished, so the other formats hang off it: with "glb" in formats() a static model is also
@@ -695,7 +753,7 @@ def export_fbx(coll, rel_path, rigged=False, sockets=True, empties=False):
         return None
     out = out_dir() / rel_path
     out.parent.mkdir(parents=True, exist_ok=True)
-    with _shown_only(coll), _nested_parts_in_place():
+    with contextlib.nullcontext() if every_choice else _shown_only(coll), _nested_parts_in_place():
         _write_fbx(coll, out, rigged, sockets, empties)
     return out
 
@@ -800,7 +858,11 @@ def option_groups(meshes):
     groups = {}
     for o in sorted((o for o in meshes if "option_group" in o), key=lambda o: o["option_order"]):
         g = groups.setdefault(o["option_group"], {"name": o["option_group"], "default": None, "none": None, "choices": []})
-        g["choices"].append({"name": o["option"], "node": plain(o.name)})
+        same = next((c for c in g["choices"] if c["name"] == o["option"]), None)
+        if same:
+            same.setdefault("with", []).append(plain(o.name))          # several meshes shown together (the Earth's storms)
+        else:
+            g["choices"].append({"name": o["option"], "node": plain(o.name)})
         if o["option_default"]:
             g["default"] = o["option"]
         if "option_none" in o:
@@ -830,7 +892,7 @@ def describe(coll):
             clips += [t.name for t in r.animation_data.nla_tracks]
     parts = {}
     for o in meshes:
-        if o.parent is not None and o.parent.type == "MESH" and "storey" not in o and "fit" not in o and "option_group" not in o:      # an option's mesh is a choice, not a part
+        if o.parent is not None and o.parent.type == "MESH" and "storey" not in o and "fit" not in o and ("option_group" not in o or "moving" in o):      # an option's mesh is a choice, not a part, unless it moves
             parts[plain(o.name)] = [round(v, 4) for v in o.location]
     info = {"triangles": tris, "bbox_min": [round(v, 4) for v in lo], "bbox_max": [round(v, 4) for v in hi], "rigged": bool(rigs), "clips": clips, "part_nodes": parts}
     if options:
@@ -903,7 +965,7 @@ def export_glb(coll, name, rigged=None, meta=True, empties=False):
     rigged = info["rigged"] if rigged is None else rigged
     sync_materials(coll.all_objects)                                 # (a rigged model reaches here without export_fbx having run first)
     _check_palette_materials(coll, name)
-    objs = [o for o in coll.all_objects if o.type in ("MESH", "ARMATURE") or empties and o.type == "EMPTY"]
+    objs = [o for o in coll.all_objects if o.type in ("MESH", "ARMATURE") or (o.type == "EMPTY" and (empties or o.get("marker")))]
     top = [o for o in objs if o.parent is None]
     saved_loc = [(o, o.location.copy()) for o in top]
     saved_sel = [o for o in bpy.context.view_layer.objects if o.select_get()]
@@ -927,6 +989,8 @@ def export_glb(coll, name, rigged=None, meta=True, empties=False):
             o.select_set(True)
     if name_prefix():
         _strip_prefix(out, d)
+    if rigged:
+        slots_last.reorder(out)
     if meta:
         md = out_dir() / "meta"
         md.mkdir(parents=True, exist_ok=True)

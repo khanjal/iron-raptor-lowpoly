@@ -1,0 +1,166 @@
+{
+ "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
+ "id": "GB_House_Bungalow_01",
+ "space": "blender",
+ "parts": {
+  "MainDoor": {
+   "kind": "hinge",
+   "axis": "z",
+   "pivot": [
+    -1.7605,
+    -6.038,
+    0.54
+   ],
+   "limit": 95.0,
+   "rest": 0.0
+  },
+  "BackDoor": {
+   "kind": "hinge",
+   "axis": "z",
+   "pivot": [
+    -0.5395,
+    6.038,
+    0.54
+   ],
+   "limit": 95.0,
+   "rest": 0.0
+  },
+  "DoorBedroom1": {
+   "kind": "hinge",
+   "axis": "z",
+   "pivot": [
+    0.472,
+    -2.462,
+    0.54
+   ],
+   "limit": 95.0,
+   "rest": 0.0
+  },
+  "DoorBath": {
+   "kind": "hinge",
+   "axis": "z",
+   "pivot": [
+    1.672,
+    -0.482,
+    0.54
+   ],
+   "limit": 95.0,
+   "rest": 0.0
+  },
+  "DoorBedroom2": {
+   "kind": "hinge",
+   "axis": "z",
+   "pivot": [
+    1.488,
+    0.222,
+    0.54
+   ],
+   "limit": -95.0,
+   "rest": 0.0
+  },
+  "DoorKitchen": {
+   "kind": "hinge",
+   "axis": "z",
+   "pivot": [
+    -0.112,
+    2.122,
+    0.54
+   ],
+   "limit": -95.0,
+   "rest": 0.0
+  }
+ },
+ "slots": {
+  "Room_Living": {
+   "position": [
+    -1.85,
+    -3.8,
+    0.54
+   ],
+   "size": [
+    4.38,
+    4.38,
+    2.6
+   ],
+   "part": null
+  },
+  "Room_Dining": {
+   "position": [
+    -1.85,
+    0.25,
+    0.54
+   ],
+   "size": [
+    4.38,
+    3.48,
+    2.6
+   ],
+   "part": null
+  },
+  "Room_Kitchen": {
+   "position": [
+    -1.85,
+    4.05,
+    0.54
+   ],
+   "size": [
+    4.38,
+    3.88,
+    2.6
+   ],
+   "part": null
+  },
+  "Room_Bedroom1": {
+   "position": [
+    2.25,
+    -4.0,
+    0.54
+   ],
+   "size": [
+    3.58,
+    3.98,
+    2.6
+   ],
+   "part": null
+  },
+  "Room_Hall": {
+   "position": [
+    1.0,
+    -0.9,
+    0.54
+   ],
+   "size": [
+    1.08,
+    1.98,
+    2.6
+   ],
+   "part": null
+  },
+  "Room_Bath": {
+   "position": [
+    2.85,
+    -0.9,
+    0.54
+   ],
+   "size": [
+    2.38,
+    1.98,
+    2.6
+   ],
+   "part": null
+  },
+  "Room_Bedroom2": {
+   "position": [
+    2.25,
+    3.1,
+    0.54
+   ],
+   "size": [
+    3.58,
+    5.78,
+    2.6
+   ],
+   "part": null
+  }
+ }
+}

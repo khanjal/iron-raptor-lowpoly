@@ -20,6 +20,7 @@ the viewer uses is converted here, once:
 
 import json
 import re
+import struct
 import sys
 from pathlib import Path
 
@@ -99,11 +100,25 @@ def _entry_parts(aid, meta, inter):
         if role not in meta["part_nodes"]:
             raise ValueError(f"{aid}: part {role} is in interactions.json but not in the GLB")
         parts[role] = convert_part(p)
-    chosen = {c["node"] for g in meta.get("options") or [] for c in g["choices"]}     # option meshes are shown, not moved
+    chosen = {n for g in meta.get("options") or [] for c in g["choices"] for n in (c["node"], *c.get("with", ()))}     # option meshes need not move
+    chosen |= set((inter or {}).get("surfaces") or [])                              # lamps and screens the game lights or draws on
     for role in meta["part_nodes"].keys() - chosen:
         if role not in parts:
             raise ValueError(f"{aid}: node {role} is a child mesh but interactions.json has no part for it")
     return parts
+
+
+def people_gaits(glb):
+    """The gaits of a person, who shares its clips with all the others: each clip's speed at scale 1 times the person's size, and its length."""
+    raw = glb.read_bytes()
+    length = struct.unpack_from("<I", raw, 12)[0]
+    doc = json.loads(raw[20:20 + length])
+    scale = next((node["scale"][0] for node in doc["nodes"] if node.get("name", "").endswith("_Rig") and "scale" in node), 1.0)
+    seconds = {}                                                      # first key to last: the keys do not start at nought
+    for clip in doc.get("animations", []):
+        times = [doc["accessors"][s["input"]] for s in clip["samplers"]]
+        seconds[clip["name"]] = max(t["max"][0] for t in times) - min(t["min"][0] for t in times)
+    return {clip: {"speed": round(speed * scale, 2), "seconds": round(seconds[clip], 4)} for clip, speed in GAITS["_people"].items() if clip in seconds}
 
 
 def build_entry(aid, a, meta, inter, groups):
@@ -118,8 +133,13 @@ def build_entry(aid, a, meta, inter, groups):
     }
     if aid in GAITS:
         entry["gaits"] = GAITS[aid]                                  # the ground speed each moving clip is made for
+    if aid.startswith("GP_"):
+        entry["gaits"] = people_gaits(ROOT / "site" / "models" / f"{aid}.glb")
     if meta.get("options"):
         entry["options"] = meta["options"]                          # parts shown one choice at a time (the buck's antler sets): common.option_groups
+    if aid.startswith("GP_"):
+        # the mesh's height, in the outfit shown first; width and depth stay as built, with the arms down
+        entry["size"][1] = glb_size.size(ROOT / "site" / entry["glb"], glb_size.hidden_nodes(entry))[1]
     if meta.get("storeys"):
         entry["storeys"] = meta["storeys"]                          # a walk-through building's storey nodes, bottom first: common.describe
     if inter:

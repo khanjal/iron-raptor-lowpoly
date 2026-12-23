@@ -1,0 +1,35 @@
+{
+ "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
+ "id": "AD_NordicConsole_01",
+ "space": "blender",
+ "parts": {},
+ "slots": {},
+ "emitters": {
+  "Light_Strings": {
+   "kind": "light",
+   "position": [
+    0.0,
+    0.075,
+    1.104
+   ],
+   "colour": "cool",
+   "range": 0.901,
+   "intensity": 0.25,
+   "flicker": false,
+   "when": "on",
+   "shape": "point"
+  },
+  "Sound_Chime": {
+   "kind": "sound",
+   "position": [
+    0.0,
+    0.1,
+    1.1
+   ],
+   "event": "harp_chime",
+   "loop": false,
+   "loudness": 0.3,
+   "when": "trigger"
+  }
+ }
+}

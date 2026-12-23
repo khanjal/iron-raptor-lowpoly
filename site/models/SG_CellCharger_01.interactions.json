@@ -1,0 +1,57 @@
+{
+ "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
+ "id": "SG_CellCharger_01",
+ "space": "blender",
+ "parts": {
+  "Cell1": {
+   "kind": "slide",
+   "axis": "z",
+   "pivot": [
+    -0.119,
+    0.012,
+    0.07
+   ],
+   "limit": 0.04,
+   "rest": 0.0
+  },
+  "Cell2": {
+   "kind": "slide",
+   "axis": "z",
+   "pivot": [
+    -0.043,
+    0.012,
+    0.07
+   ],
+   "limit": 0.04,
+   "rest": 0.0
+  },
+  "Cell3": {
+   "kind": "slide",
+   "axis": "z",
+   "pivot": [
+    0.033,
+    0.012,
+    0.07
+   ],
+   "limit": 0.04,
+   "rest": 0.0
+  }
+ },
+ "slots": {},
+ "emitters": {
+  "Light_Lamps": {
+   "kind": "light",
+   "position": [
+    0.033,
+    -0.07,
+    0.055
+   ],
+   "colour": "cool",
+   "range": 0.204,
+   "intensity": 0.25,
+   "flicker": false,
+   "when": "on",
+   "shape": "point"
+  }
+ }
+}

@@ -371,6 +371,12 @@
   "fabric_brown": "Abdomen",
   "paint_white": "Palps and patch"
  },
+ "GT_GardenArch_01": {
+  "$main": "Frame"
+ },
+ "GT_SoilStrip_01": {
+  "$main": "Soil"
+ },
  "GT_Crate_01": {
   "$main": "Planks",
   "wood_dark": "Frame and battens"
@@ -2037,6 +2043,13 @@
   "alien_dark": "Belly",
   "leather_brown": "Seats"
  },
+ "SH_GreySaucer_01": {
+  "$main": "Hull",
+  "metal_dark": "Trim and legs",
+  "siding_grey": "Floors",
+  "paint_white": "Room walls",
+  "alien_grey": "Seats"
+ },
  "SH_MIBCraft_01": {
   "$main": "Hull",
   "metal_dark": "Deck and frames",
@@ -2413,24 +2426,6 @@
   "hair_grey": "Hair",
   "wood_dark": "Shoes"
  },
- "GP_Nordic_01": {
-  "$parts": [
-   "linen",
-   "skin_pale",
-   "hair_blond"
-  ],
-  "$main": "Robe",
-  "skin_pale": "Skin",
-  "hair_blond": "Hair"
- },
- "GP_Reptilian_01": {
-  "$parts": [
-   "leaf_dark",
-   "mould"
-  ],
-  "$main": "Skin",
-  "mould": "Belly"
- },
  "CP_GasCanister_01": {
   "$main": "Label stripe",
   "metal_dark": "Valve and foot",
@@ -2581,5 +2576,90 @@
  "GL_PhoneBox_01": {"$main": "Case", "black": "Cable and terminal board", "metal_galv": "Conduit", "metal_dark": "Latch and fittings"},
  "GL_ServicePole_01": {"$main": "Pole", "wood_dark": "Crossarm", "metal_galv": "Bracket and bands"},
  "GR_PlankBridge_01": {"$main": "Planks", "wood_dark": "Beams and sills", "wood_grey": "Weathered planks"},
- "GV_Van_Fbi_01": {"$main": "Body", "black": "Trim", "metal_dark": "Floor and engine", "metal_galv": "Bumpers", "office_dark": "Cabin"}
+ "GV_Van_Fbi_01": {"$main": "Body", "black": "Trim", "metal_dark": "Floor and engine", "metal_galv": "Bumpers", "office_dark": "Cabin"},
+ "SP_Earth_Day_01": {
+  "$main": "Coastal shallows", "book_blue": "Open sea",
+  "porcelain": "Clouds",
+  "grass": "Grasslands",
+  "pine": "Forests"
+ },
+ "SP_Earth_Night_01": {
+  "$main": "Sea",
+  "fabric_blue": "Clouds",
+  "roof_green": "Land",
+  "alien_dark": "Coasts and drylands", "grey_cat": "Ice"
+ },
+ "SP_Moon_01": {
+  "$main": "Dark seas",
+  "hair_grey": "Highlands",
+  "office_grey": "Crater rims",
+  "porcelain": "Tycho and its rays",
+  "rock": "Crater floors"
+ },
+ "GV_Police_MIB_Sedan_01": {"$main": "Body", "metal_dark": "Floor and grille bars", "office_dark": "Cabin", "black": "Bumpers and trim", "shadow": "Seats"},
+ "GV_Police_MIB_SUV_01": {"$main": "Body", "office_dark": "Cabin", "black": "Trim", "metal_dark": "Floor and engine", "shadow": "Seats"},
+ "GV_Police_FBI_SUV_01": {"$main": "Body", "office_dark": "Cabin", "black": "Trim", "metal_dark": "Floor and engine", "shadow": "Seats"},
+ "GV_Police_Deputy_01": {"$main": "Body", "office_dark": "Cabin", "metal_dark": "Engine and trim", "paint_white": "Doors and roof", "fabric_grey": "Seats"},
+ "GV_Police_StatePolice_01": {"$main": "Body", "metal_dark": "Engine and trim", "office_dark": "Cabin", "black": "Trim", "fabric_grey": "Seats"},
+ "GL_WorkLamp_01": {"$main": "Lamp shell", "metal_dark": "Stand", "black": "Cable and grips", "office_grey": "Lens"},
+ "SF_TrophyCarouselClean_01": {"$main": "Body", "alien_dark": "Niche walls"},
+ "SF_TrophyCarouselGrown_01": {"$main": "Shell", "shadow": "Niche walls", "horn_cream": "Ribs"},
+ "SF_TrophyCarouselRoyal_01": {"$main": "Niche walls", "alien_dark": "Shell", "alien_gold": "Trim"},
+ "SF_TrophyCarouselSalvage_01": {"$main": "Frame", "office_grey": "Wall panels", "metal_galv": "Posts", "rust": "Patches", "rust_dark": "Old patches"},
+ "SF_TrophyCaseClean_01": {"$main": "Body", "alien_dark": "Niche walls"},
+ "SF_TrophyCaseClean_02": {"$main": "Body", "alien_dark": "Niche walls"},
+ "SF_TrophyCaseClean_03": {"$main": "Body", "alien_dark": "Niche walls", "alien_gold": "Edge lips"},
+ "SF_TrophyCaseGrown_01": {"$main": "Shell", "shadow": "Niche walls", "horn_cream": "Ribs"},
+ "SF_TrophyCaseGrown_02": {"$main": "Shell", "shadow": "Niche walls", "horn_cream": "Ribs"},
+ "SF_TrophyCaseGrown_03": {"$main": "Shell", "shadow": "Niche walls", "horn_cream": "Ribs"},
+ "SF_TrophyCaseRoyal_01": {"$main": "Shell", "alien_violet": "Niche walls", "alien_gold": "Trim"},
+ "SF_TrophyCaseRoyal_02": {"$main": "Niche walls", "alien_dark": "Shell", "alien_gold": "Trim"},
+ "SF_TrophyCaseRoyal_03": {"$main": "Niche walls", "alien_dark": "Shell", "alien_gold": "Trim"},
+ "SF_TrophyCaseSalvage_01": {"$main": "Frame", "office_grey": "Wall panels", "metal_galv": "Posts", "rust": "Patches"},
+ "SF_TrophyCaseSalvage_02": {"$main": "Frame", "office_grey": "Wall panels", "metal_galv": "Posts", "rust": "Patches", "office_dark": "Side panels"},
+ "SF_TrophyCaseSalvage_03": {"$main": "Frame", "office_grey": "Wall panels", "metal_galv": "Posts", "rust": "Patches", "office_dark": "Side panels"},
+ "SF_TrophyStandClean_01": {"$main": "Body"},
+ "SF_TrophyStandGrown_01": {"$main": "Shell", "horn_cream": "Bone arms"},
+ "SF_TrophyStandRoyal_01": {"$main": "Shell", "alien_gold": "Trim"},
+ "SF_TrophyStandSalvage_01": {"$main": "Frame", "metal_galv": "Arms and claws"},
+ "SF_HelmClean_01": {"$main": "Body", "alien_dark": "Deck", "screen": "Screens", "alien_gold": "Trim"},
+ "SF_HelmGrown_01": {"$main": "Shell", "shadow": "Deck", "horn_cream": "Bone legs", "screen": "Screens"},
+ "SF_HelmSalvage_01": {"$main": "Frame", "tractor_green": "Pedestal and panel", "metal_galv": "Legs and panel", "black": "Wells and feet", "rust_dark": "Screen frames"},
+ "GT_BirdBath_01": {
+  "$main": "Pedestal and bowl",
+  "water_blue": "Bath water"
+ },
+ "GT_ColdFrame_01": {
+  "$main": "Soil bed",
+  "wood_grey": "Box boards",
+  "paint_white": "Lid frame",
+  "corn_green": "Seedlings"
+ },
+ "GT_RaisedBed_01": {
+  "$main": "Side boards",
+  "dirt": "Soil bed",
+  "wood_dark": "Corner posts"
+ },
+ "GT_RaisedBedPlanted_01": {
+  "$main": "Side boards",
+  "dirt": "Soil bed",
+  "wood_dark": "Corner posts",
+  "corn_green": "Front plants",
+  "leaf_dark": "Back plants"
+ },
+ "SP_Probe_Voyager_01": {"$main": "Dish", "metal_galv": "Boom and whips", "metal_dark": "Body and struts", "office_grey": "Instruments and feed", "black": "Power cylinders"},
+ "SP_Rover_01": {"$main": "Wheels and deck", "enamel_white": "Body and head", "metal_galv": "Legs and arm", "office_grey": "Hubs and fins"},
+ "SP_Satellite_Sputnik_01": {"$main": "Antennae and seam", "metal_galv": "Ball"},
+ "SP_Station_01": {"$main": "Solar cells", "enamel_white": "Modules and radiators", "office_grey": "Truss and nodes", "metal_galv": "Masts", "alien_gold": "Cell lines"},
+ "SP_Telescope_Hubble_01": {"$main": "Tube and door", "office_grey": "Body bands", "navy": "Solar panels", "metal_dark": "Arms and collar", "black": "Aperture"},
+ "SP_Telescope_Webb_01": {"$main": "Middle shade layers", "beard_grey": "Alternate shade layers", "office_grey": "Top shade layer", "gold": "Mirror and base", "black": "Mirror backs"},
+ "SP_Junk_Bolt_01": {"$main": "Head and shank", "metal_dark": "Thread", "office_grey": "Head cap"},
+ "SP_Glove_01": {"$main": "Glove", "metal_galv": "Cuff rings", "fabric_red": "Cuff stripe", "office_grey": "Fingertips"},
+ "SP_Junk_Panel_01": {"$main": "Solar cells", "metal_galv": "Frame and wire", "metal_dark": "Hinge rod"},
+ "SP_CowBubble_01": {"$main": "Coat", "black": "Patches", "dark_brown": "Hooves", "pink": "Muzzle and udder"},
+ "SP_Rock_01": {"$main": "Surface"},
+ "SP_Rock_02": {"$main": "Surface", "dark_brown": "Craters"},
+ "SP_Rock_03": {"$main": "Crater faces", "hair_grey": "Surface"},
+ "SP_RockCluster_01": {"$main": "Small warm rocks", "rock": "Large rock", "hair_grey": "Small cold rocks"},
+ "SP_Comet_01": {"$main": "Icy head"}
 }

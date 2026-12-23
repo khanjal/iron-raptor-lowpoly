@@ -1,0 +1,382 @@
+{
+ "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
+ "id": "GB_Bathhouse_01",
+ "space": "blender",
+ "parts": {
+  "DoorWomen1": {
+   "kind": "hinge",
+   "axis": "z",
+   "pivot": [
+    4.79,
+    -0.915,
+    0.05
+   ],
+   "limit": 90.0,
+   "rest": 0.0
+  },
+  "DoorMen1": {
+   "kind": "hinge",
+   "axis": "z",
+   "pivot": [
+    -4.79,
+    -0.915,
+    0.05
+   ],
+   "limit": -90.0,
+   "rest": 0.0
+  },
+  "DoorWomen2": {
+   "kind": "hinge",
+   "axis": "z",
+   "pivot": [
+    4.79,
+    0.645,
+    0.05
+   ],
+   "limit": 90.0,
+   "rest": 0.0
+  },
+  "DoorMen2": {
+   "kind": "hinge",
+   "axis": "z",
+   "pivot": [
+    -4.79,
+    0.645,
+    0.05
+   ],
+   "limit": -90.0,
+   "rest": 0.0
+  },
+  "DoorWomen3": {
+   "kind": "hinge",
+   "axis": "z",
+   "pivot": [
+    4.79,
+    2.205,
+    0.05
+   ],
+   "limit": 90.0,
+   "rest": 0.0
+  },
+  "DoorMen3": {
+   "kind": "hinge",
+   "axis": "z",
+   "pivot": [
+    -4.79,
+    2.205,
+    0.05
+   ],
+   "limit": -90.0,
+   "rest": 0.0
+  },
+  "DoorUtility": {
+   "kind": "hinge",
+   "axis": "z",
+   "pivot": [
+    -0.645,
+    3.817,
+    0.05
+   ],
+   "limit": 90.0,
+   "rest": 0.0
+  }
+ },
+ "slots": {
+  "ToiletWomen1": {
+   "position": [
+    6.24,
+    -0.29,
+    0.05
+   ],
+   "size": [
+    0.58,
+    0.42,
+    0.66
+   ],
+   "facing": 270
+  },
+  "ToiletWomen2": {
+   "position": [
+    6.24,
+    1.27,
+    0.05
+   ],
+   "size": [
+    0.58,
+    0.42,
+    0.66
+   ],
+   "facing": 270
+  },
+  "ToiletWomen3": {
+   "position": [
+    6.24,
+    2.86,
+    0.05
+   ],
+   "size": [
+    0.58,
+    0.42,
+    0.66
+   ],
+   "facing": 270
+  },
+  "BasinWomen1": {
+   "position": [
+    1.064,
+    -1.45,
+    0.05
+   ],
+   "size": [
+    0.43,
+    0.55,
+    1.05
+   ],
+   "facing": 90
+  },
+  "MirrorWomen1": {
+   "position": [
+    0.868,
+    -1.45,
+    1.55
+   ],
+   "size": [
+    0.036,
+    0.5,
+    0.7
+   ],
+   "facing": 90
+  },
+  "BasinWomen2": {
+   "position": [
+    1.064,
+    -0.8,
+    0.05
+   ],
+   "size": [
+    0.43,
+    0.55,
+    1.05
+   ],
+   "facing": 90
+  },
+  "MirrorWomen2": {
+   "position": [
+    0.868,
+    -0.8,
+    1.55
+   ],
+   "size": [
+    0.036,
+    0.5,
+    0.7
+   ],
+   "facing": 90
+  },
+  "BasinWomen3": {
+   "position": [
+    1.064,
+    -0.15,
+    0.05
+   ],
+   "size": [
+    0.43,
+    0.55,
+    1.05
+   ],
+   "facing": 90
+  },
+  "MirrorWomen3": {
+   "position": [
+    0.868,
+    -0.15,
+    1.55
+   ],
+   "size": [
+    0.036,
+    0.5,
+    0.7
+   ],
+   "facing": 90
+  },
+  "BenchWomen": {
+   "position": [
+    1.95,
+    -3.43,
+    0.05
+   ],
+   "size": [
+    1.5,
+    0.43,
+    0.48
+   ],
+   "facing": 180
+  },
+  "Room_Women": {
+   "position": [
+    3.7,
+    0.0,
+    0.05
+   ],
+   "size": [
+    5.7,
+    7.3,
+    2.73
+   ]
+  },
+  "ToiletMen1": {
+   "position": [
+    -6.24,
+    -0.29,
+    0.05
+   ],
+   "size": [
+    0.58,
+    0.42,
+    0.66
+   ],
+   "facing": 90
+  },
+  "ToiletMen2": {
+   "position": [
+    -6.24,
+    1.27,
+    0.05
+   ],
+   "size": [
+    0.58,
+    0.42,
+    0.66
+   ],
+   "facing": 90
+  },
+  "ToiletMen3": {
+   "position": [
+    -6.24,
+    2.86,
+    0.05
+   ],
+   "size": [
+    0.58,
+    0.42,
+    0.66
+   ],
+   "facing": 90
+  },
+  "BasinMen1": {
+   "position": [
+    -1.064,
+    -1.45,
+    0.05
+   ],
+   "size": [
+    0.43,
+    0.55,
+    1.05
+   ],
+   "facing": 270
+  },
+  "MirrorMen1": {
+   "position": [
+    -0.868,
+    -1.45,
+    1.55
+   ],
+   "size": [
+    0.036,
+    0.5,
+    0.7
+   ],
+   "facing": 270
+  },
+  "BasinMen2": {
+   "position": [
+    -1.064,
+    -0.8,
+    0.05
+   ],
+   "size": [
+    0.43,
+    0.55,
+    1.05
+   ],
+   "facing": 270
+  },
+  "MirrorMen2": {
+   "position": [
+    -0.868,
+    -0.8,
+    1.55
+   ],
+   "size": [
+    0.036,
+    0.5,
+    0.7
+   ],
+   "facing": 270
+  },
+  "BasinMen3": {
+   "position": [
+    -1.064,
+    -0.15,
+    0.05
+   ],
+   "size": [
+    0.43,
+    0.55,
+    1.05
+   ],
+   "facing": 270
+  },
+  "MirrorMen3": {
+   "position": [
+    -0.868,
+    -0.15,
+    1.55
+   ],
+   "size": [
+    0.036,
+    0.5,
+    0.7
+   ],
+   "facing": 270
+  },
+  "BenchMen": {
+   "position": [
+    -1.95,
+    -3.43,
+    0.05
+   ],
+   "size": [
+    1.5,
+    0.43,
+    0.48
+   ],
+   "facing": 180
+  },
+  "Room_Men": {
+   "position": [
+    -3.7,
+    0.0,
+    0.05
+   ],
+   "size": [
+    5.7,
+    7.3,
+    2.73
+   ]
+  },
+  "Room_Utility": {
+   "position": [
+    0.0,
+    0.0,
+    0.05
+   ],
+   "size": [
+    1.5,
+    7.3,
+    2.73
+   ]
+  }
+ }
+}
