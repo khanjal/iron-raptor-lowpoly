@@ -16,7 +16,7 @@ PEOPLE = [a for a in json.loads((ROOT / "site" / "manifest.json").read_text(enco
 SKIRTED = ("GP_Waitress_01", "GP_FarmerSpouse_01", "GP_Nordic_01")          # their default outfit has no trousers to join
 EYES = ("Eye_L", "Eye_R")
 IDENTITY = [[1.0, 0.0, 0.0, 0.0], [0.0, 1.0, 0.0, 0.0], [0.0, 0.0, 1.0, 0.0]]
-ALIENS = ("GP_Grey_01", "GP_Reptilian_01", "GP_Shadow_01")
+ALIENS = ("GP_Grey_01", "GP_Shadow_01", *(f"GP_Reptilian_0{n}" for n in range(1, 8)))
 PALETTE = [name for name, _hex in paints.palette_entries()]
 GRID = 16
 HEAD_REST = next(b["head"][2] for b in json.loads((ROOT / "art" / "data" / "ual_skeleton.json").read_text(encoding="utf-8"))["bones"]

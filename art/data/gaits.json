@@ -1,5 +1,5 @@
 {
-  "_about": "The ground speed each moving clip is made for (m/s in the model's own units) and the seconds one loop (two steps) takes. Move a character at this speed while the clip plays at its own rate and its planted feet do not slide. tools/make_manifest.py puts it on the model's entry as `gaits`; tests/test_alien_playable.py measures it in the GLB. The `_people` entry holds the speeds of the clips every person shares, for one at scale 1; each person's own speed is that times its size.",
+  "_about": "The ground speed each moving clip is made for (m/s in the model's own units) and the seconds one loop (two steps) takes. Move a character at this speed while the clip plays at its own rate and its planted feet do not slide. tools/make_manifest.py puts it on the model's entry as `gaits`; tests/test_alien_playable.py measures it in the GLB. The `_people` entry holds the speeds of the clips every person shares, for one at scale 1; each person's own speed is that times its size. `_carriage` holds how one person carries itself in those clips: `stoop` degrees of an old back bent over, `stride` the share of the usual step it takes (its speeds are that share too).",
   "GA_Insectoid_01": {
     "Walk": {"speed": 0.68, "seconds": 1.3333},
     "Run": {"speed": 4.79, "seconds": 0.6667},
@@ -11,5 +11,6 @@
   "GN_DeerBuck_faceted_01": {"Bolt": {"speed": 9.51, "seconds": 0.4167}},
   "GN_DeerFawn_faceted_01": {"Bolt": {"speed": 7.0, "seconds": 0.35}},
   "GN_Bear_faceted_01": {"Run": {"speed": 6.4, "seconds": 0.5167}},
-  "_people": {"Walk": 1.8, "WalkFast": 2.4, "Jog": 2.7, "PlayerWalk": 3.5, "Run": 4.8, "Sprint": 6.2, "CrouchWalk": 1.8, "CarryWalk": 1.8}
+  "_people": {"Walk": 1.8, "WalkFast": 2.4, "Jog": 2.7, "PlayerWalk": 3.5, "Run": 4.8, "Sprint": 6.2, "CrouchWalk": 1.8, "CarryWalk": 1.8},
+  "_carriage": {"GP_Reptilian_05": {"stoop": 22.0, "stride": 0.74}}
 }

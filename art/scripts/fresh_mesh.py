@@ -132,12 +132,12 @@ class Skin:
         faces += [[i, i + n, (i + 1) % n + n, (i + 1) % n] for i in range(n)]
         self.solid(pts, faces, colour, weights)
 
-    def inlay(self, first, outline, colour, where=None, axes=(0, 2)):
+    def inlay(self, first, outline, colour, where=None, axes=(0, 2), groove=0.0):
         """A detail that is the surface itself, so it can neither stand off it nor sink into it: the parts of the faces made since `first` that lie inside
         the outline (convex; in x and z, seen from the front, or the two `axes` named) are cut out of them and painted. where(middle of a face): whether
-        that face is one to cut, by default every one."""
+        that face is one to cut, by default every one. groove: how deep the painted part is cut in (metres): an old scar, not a stripe."""
         turn = sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(outline, outline[1:] + outline[:1]))
-        self.inlays.append((range(first, len(self.faces)), list(outline) if turn > 0 else list(outline)[::-1], colour, where, axes))
+        self.inlays.append((range(first, len(self.faces)), list(outline) if turn > 0 else list(outline)[::-1], colour, where, axes, groove))
 
     def _split(self, ring, sides, made):
         """The two parts of a face either side of a line, as (ring on the + side or None, the other or None). sides: each corner's distance from it."""
@@ -182,7 +182,8 @@ class Skin:
     def _cut(self, faces, colours, numbers):
         """Make the inlays in faces (with their colours and the number of the face each came from)."""
         made = {}
-        for span, outline, colour, where, axes in self.inlays:
+        for span, outline, colour, where, axes, groove in self.inlays:
+            painted = []
             for at in range(len(faces)):
                 if numbers[at] not in span or (where and not where(sum((self.verts[i] for i in faces[at]), Vector()) / len(faces[at]))):
                     continue
@@ -190,11 +191,35 @@ class Skin:
                 if not new:
                     continue
                 (faces[at], colours[at]), rest = new[0], new[1:]
+                painted += [at] if new[0][1] == colour else []
                 for ring, paint in rest:
+                    painted += [len(faces)] if paint == colour else []
                     faces.append(ring)
                     colours.append(paint)
                     numbers.append(numbers[at])
+            if groove:
+                for at in painted:
+                    self._sink(faces, colours, numbers, at, groove)
         self._mend(faces, colours, numbers, made)
+
+    def _sink(self, faces, colours, numbers, at, depth):
+        """The face as a shallow pit: its middle pushed in by depth, its corners where they were, so that the skin stays closed."""
+        ring = faces[at]
+        points = [self.verts[i] for i in ring]
+        out = sum((a.cross(b) for a, b in zip(points, points[1:] + points[:1])), Vector()).normalized()
+        middle = self._between(ring[0], ring[1], .5)
+        self.verts[middle] = sum(points, Vector()) / len(points) - out * depth
+        weights = {}
+        for i in ring:
+            for bone, value in self.weights[i].items():
+                weights[bone] = weights.get(bone, 0.0) + value / sum(self.weights[i].values()) / len(ring)
+        self.weights[middle] = weights
+        sides = list(zip(ring, ring[1:] + ring[:1]))
+        faces[at] = [*sides[0], middle]
+        for a, b in sides[1:]:
+            faces.append([a, b, middle])
+            colours.append(colours[at])
+            numbers.append(numbers[at])
 
     def _mend(self, faces, colours, numbers, made):
         """Split the faces beside a cut at the points the cut put on their edges, so that both sides share them: a point on one side only is shut at

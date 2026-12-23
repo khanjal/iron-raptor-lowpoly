@@ -281,6 +281,15 @@ def reptilian(body):
     reptilian_body.reptilian(body)
 
 
+def reptilian_shape(name):
+    """One of the other shapes of the Reptilian (reptilian_shapes.py), imported as the Reptilian is."""
+    def draw(body):
+        import reptilian_body
+        import reptilian_shapes
+        reptilian_body.reptilian(body, reptilian_shapes.LOOKS[name])
+    return draw
+
+
 def claw_foot(body, side, sgn, colour, claw):
     """Three spread toes with claws, on a short thick foot."""
     def bones(p, _i=0):
@@ -364,6 +373,12 @@ CAST = {
     "grey": ("GP_Grey_01", 1.402, grey, 1.16),
     "shadow": ("GP_Shadow_01", 2.071, shadow, 1.0),
     "reptilian": ("GP_Reptilian_01", 2.012, reptilian, 1.08),
+    "reptilian_heavy": ("GP_Reptilian_02", 2.09, reptilian_shape("heavy"), 1.12),
+    "reptilian_slim": ("GP_Reptilian_03", 2.03, reptilian_shape("slim"), 1.06),
+    "reptilian_frilled": ("GP_Reptilian_04", 1.96, reptilian_shape("frilled"), 1.08),
+    "reptilian_elder": ("GP_Reptilian_05", 1.94, reptilian_shape("elder"), 1.08),
+    "reptilian_scout": ("GP_Reptilian_06", 1.42, reptilian_shape("scout"), 1.34),
+    "reptilian_smooth": ("GP_Reptilian_07", 1.90, reptilian_shape("smooth"), 1.05),
 }
 
 
@@ -378,6 +393,7 @@ def key_clip(rig, name, pose, frames):
     rig.animation_data.action = action
     for frame in range(1, frames + 2):
         gp_clips.reset(rig)
+        gp_clips.stooped(rig)
         pose(rig, ((frame - 1) % frames) / frames)
         for pb in rig.pose.bones:
             pb.keyframe_insert("rotation_quaternion", frame=frame)
@@ -393,6 +409,8 @@ def assemble(key, coll):
     """One alien in the given collection, without clips; returns (mesh, rig, scale)."""
     pid, height, make, head_size = CAST[key]
     rig = humanoid_rig.build(f"{pid}_Rig", coll)
+    for trait, value in gp_clips.CARRIAGE.get(pid, {}).items():
+        rig[trait] = value
     body = Body()
     make(body)
     body.s.grow_head(head_size)

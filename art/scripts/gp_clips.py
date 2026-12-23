@@ -200,7 +200,9 @@ def carrying_one(rig, t):
 
 # Every clip is one and the same for every person: they share the skeleton and differ only in uniform size. A gait's speed is for one at scale 1
 # (`_people` in art/data/gaits.json; the manifest gives each person its own, times its size; the game scales its playback a little), its frames are one cycle at FPS.
-SPEEDS = json.loads((common.REPO / "art" / "data" / "gaits.json").read_text(encoding="utf-8"))["_people"]
+_GAITS = json.loads((common.REPO / "art" / "data" / "gaits.json").read_text(encoding="utf-8"))
+SPEEDS = _GAITS["_people"]
+CARRIAGE = _GAITS["_carriage"]                     # {id: {"stoop", "stride"}}: set on that person's rig (fresh_people.assemble), read by the clips
 # walks: the share of the cycle each foot is down, how far the arms swing and how bent they are, how far the trunk leans (degrees)
 WALKS = {"Walk": {"frames": 54, "duty": 0.57, "swing": 22.0, "elbow": 17.0, "lean": 2.0},
          "WalkFast": {"frames": 42, "duty": 0.52, "swing": 30.0, "elbow": 38.0, "lean": 5.0}}
@@ -211,6 +213,17 @@ SOLE = tuple((Vector((0.0, y, z)), toes) for y, z, toes in ((0.045, -0.095, 0.0)
 TOE_JOINT = Vector((0.0, -0.149, -0.089))
 # a walking foot's pitch (degrees, toes down) through the time it is down, as parts of that time: heel strike, flat, heel off, toe off
 STANCE = ((0.0, -14.0), (0.24, 0.0), (0.58, 0.0), (0.8, 14.0), (1.0, 42.0))
+
+
+def stooped(rig):
+    """An old back under every clip: the spine bent forward more the higher up, the neck forward with it, the head lifted again to see ahead. Laid on
+    the rest pose before a clip's own pose."""
+    lean = rig.get("stoop", 0.0)
+    if not lean:
+        return
+    for bone, share in (("spine_01", .2), ("spine_02", .35), ("spine_03", .45), ("neck_01", .7)):
+        turn(rig, bone, x=share * lean)
+    turn(rig, "Head", x=-1.4 * lean)
 
 
 def smooth(keys, x):
@@ -308,7 +321,7 @@ def stroll(rig, t, name):
     gait = WALKS[name]
     keys, duty, lean = gait["frames"], gait["duty"], gait["lean"]
     leg = sum(leg_parts(rig))
-    stride = SPEEDS[name] * keys / FPS
+    stride = SPEEDS[name] * rig.get("stride", 1.0) * keys / FPS
     path = foot_path(rig, gait, stride)
     lead = math.cos(w)                                              # +1 as the left foot lands in front, -1 as the right does
     turn(rig, "pelvis", z=-5 * lead, shift=(0.014 * math.sin(w), 0, 0))
@@ -411,9 +424,9 @@ def run_path(rig, name):
     gait = RUNS[name]
     keys, down, leg = gait["frames"], gait["down"], sum(leg_parts(rig))
     sole = sole_of(rig)
-    pace = SPEEDS[name] / FPS
-    floor, path, _last = planted(rig, sole, down, pace, lambda k: spline(RUN_STANCE, k / down)[0])
-    reach_ = SKIRT_REACH if rig.get("skirted") else 1.0
+    share = rig.get("stride", 1.0)                                 # a short step: the floor goes slower and the legs swing less
+    floor, path, _last = planted(rig, sole, down, SPEEDS[name] * share / FPS, lambda k: spline(RUN_STANCE, k / down)[0])
+    reach_ = SKIRT_REACH if rig.get("skirted") else share
     first = -gait["land"] * reach_ - path[0][0]
     path = [(first + y, height, pitch) for y, height, pitch in path]
     ends = [leg_angles(rig, Vector((0.0, 0.0, run_hip(rig, gait, key / keys))), Vector((0.0, path[key][0], path[key][1]))) for key in (down, 0)]
@@ -483,7 +496,7 @@ def hunch(rig, t, twist=0.0, rise=0.0):
     """The trunk of a crouch: hips low and back, the back bent well over, the head up, the arms forward and loose."""
     breath = math.sin(4 * math.pi * t)
     how = squat(rig)
-    lean = how["lean"]
+    lean = how["lean"] - rig.get("stoop", 0.0)                     # one already stooped bends that much less
     turn(rig, "pelvis", x=0.25 * lean, z=twist)
     turn(rig, "pelvis", shift=(0, how["back"], how["hips"] + rise - rig.pose.bones["thigh_l"].head.z))
     for spine, share in (("spine_01", 0.3), ("spine_02", 0.2), ("spine_03", 0.1)):          # the chest up, so the neck need not bend back far
@@ -535,7 +548,7 @@ def crouching(rig, t, carry=False):
 def creeping(rig, t):
     """A crouched walk in place: short quick steps under a level back."""
     keys, duty = CREEP["frames"], CREEP["duty"]
-    path = foot_path(rig, CREEP, SPEEDS["CrouchWalk"] * keys / FPS, CREEP_STANCE)
+    path = foot_path(rig, CREEP, SPEEDS["CrouchWalk"] * rig.get("stride", 1.0) * keys / FPS, CREEP_STANCE)
     lead = math.cos(2 * math.pi * t)
     hunch(rig, t, twist=-3 * lead, rise=squat(rig)["creep_rise"] - 0.012 * math.cos(4 * math.pi * (t - duty / 2)))
     for side, offset in (("l", 0.0), ("r", 0.5)):
