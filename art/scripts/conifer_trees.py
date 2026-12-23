@@ -1,7 +1,7 @@
 """The six forest conifers, near versions.
 
-Firs and spruce are jagged "skirts" round the trunk, cedars near-upright scalloped skirts: closed solids wound to face outwards. The white
-pine is tufts of single-triangle needle blades on open tiers of branches, which need the double-sided palette material.
+Firs and spruce are jagged "skirts" round the trunk: closed solids wound to face outwards. The white pine (tufts of needle blades on open
+tiers) and the cedar (drooping blunt-lobed skirts) are single faces, which need the double-sided palette material.
 
 A face is (colour name, [three points]), metres, z up, the ground at z = 0 and the trunk going ROOT below it.
 """
@@ -150,8 +150,8 @@ def skirt_points(ring, rng):
 def skirt(greens, ring, rng):
     """A closed jagged skirt: mid green on top with light points, dark and folded underneath."""
     dark, mid, light = greens
-    LOG.append(ring)
     notches, shoulders, tips = skirt_points(ring, rng)
+    LOG.append((ring, notches, tips))
     apex = (*ring.centre, ring.z + ring.drop)
     under = (*ring.centre, ring.z + ring.drop * 0.52)
     faces = []
@@ -222,9 +222,9 @@ def top_of(tree, rings, rng, radius):
 BALSAM = Tree(3.2, 0.14, 0.86, 0.065, ("pine", "book_green", "fabric_green"), ("dead_wood", "wood_grey"))
 DOUGLAS = Tree(21.0, 6.6, 3.2, 0.42, ("pine", "glass_green", "plant_green"), ("bark", "dark_brown", "wood_dark"))
 PINE = Tree(15.1, 4.9, 3.75, 0.27, ("pine", "book_green", "fabric_green"), ("dark_brown", "bark", "wood_dark"))
-CEDAR = Tree(12.2, 0.55, 1.45, 0.36, ("pine", "leaf_dark", "plant_green"), ("fabric_brown", "bark", "wood_grey"))
+CEDAR = Tree(12.2, 0.55, 1.45, 0.36, ("roof_green", "leaf_dark", "grass"), ("fabric_brown", "bark", "wood_grey"))
 SPRUCE = Tree(8.0, 1.1, 0.92, 0.13, ("pine", "roof_green", "glass_green"), ("dark_brown", "bark"))
-BARE_CEDAR = Tree(10.0, 2.75, 1.45, 0.29, ("pine", "leaf_dark", "plant_green"), ("fabric_brown", "bark", "wood_grey"))
+BARE_CEDAR = Tree(10.0, 2.75, 1.45, 0.29, ("roof_green", "leaf_dark", "grass"), ("fabric_brown", "bark", "wood_grey"))
 
 
 def balsam(rng, t=BALSAM, count=12, shoot=0.42):
@@ -263,89 +263,97 @@ def crooked(z):
 def spruce_reach(s):
     """Thin, never much thinner than its foot, with a club near the top."""
     if s >= 0.78:
-        return SPRUCE.spread * (1.08 if s < 0.95 else 0.6)
+        return SPRUCE.spread * (1.08 if s < 0.86 else (0.86 if s < 0.95 else 0.56))
     return SPRUCE.spread * (1.0 - 0.3 * s)
 
 
 def spruce(rng, t=SPRUCE, count=16, shoot=0.5):
-    faces = trunk(t, [(-ROOT, 1.55), (0.25, 1.1), (1.8, 0.9), (3.6, 0.72), (5.4, 0.5), (t.height - shoot * 0.6, 0.1)],
+    faces = trunk(t, [(-ROOT, 1.55), (0.25, 1.1), (1.8, 0.9), (3.6, 0.72), (5.4, 0.5), (t.height - 0.12, 0.035)],
                   bark_tones(t.bark, rng), crooked, sides=6)
-    rings = rings_of(t, rng, count, spruce_reach, lambda s: rng.uniform(0.62, 0.95) if s < 0.75 else 1.05, lambda s: 7, gaps=(8,),
+    rings = rings_of(t, rng, count, spruce_reach, lambda s: rng.uniform(0.62, 0.95) if s < 0.75 else rng.uniform(0.55, 0.8), lambda s: 7, gaps=(8,),
                      axis=crooked, uneven=(0.66, 1.1), top=shoot)
-    return faces + clothe(t, rings, rng, 4) + top_of(t, rings, rng, 0.13)
+    tuft = [Ring(z, reach, reach * drop, points, turn, radians(5), turn, uneven=(0.55, 1.15), centre=crooked(z))
+            for z, reach, drop, points, turn in ((t.height - 0.86, 0.66, 0.7, 6, 1.1), (t.height - 0.52, 0.44, 0.75, 5, 2.9),
+                                                 (t.height - 0.27, 0.26, 0.8, 5, 4.6))]
+    faces += clothe(t, rings, rng, 4) + clothe(t, tuft, rng)
+    return faces + top_of(t, tuft, rng, 0.09)
 
 
-def shingle(greens, ring, rng):
-    """A nearly upright skirt with short rounded scallops; ring.drop is its height, ring.points its scallops."""
-    dark, mid, other = greens
-    LOG.append(ring)
-    n, step = ring.points, 2 * pi / ring.points
-    upper = [polar(ring.turn + i * step, ring.reach * 0.74, ring.z + ring.drop, ring.centre) for i in range(n)]
-    notches = [polar(ring.turn + i * step, ring.reach * 0.98, ring.z + 0.13 + rng.uniform(-0.02, 0.02), ring.centre) for i in range(n)]
-    tips = [polar(ring.turn + (i + 0.5) * step, ring.reach * rng.uniform(1.0, 1.08), ring.z + rng.uniform(-0.02, 0.02), ring.centre)
-            for i in range(n)]
-    under = (*ring.centre, ring.z + ring.drop * 0.55)
-    faces = [(mid, [upper[0], upper[i], upper[i + 1]]) for i in range(1, n - 1)]
-    for i in range(n):
-        j = (i + 1) % n
-        faces += [(mid, [upper[i], notches[i], tips[i]]), (other if i % 3 == 0 else mid, [upper[i], tips[i], upper[j]]),
-                  (mid, [upper[j], tips[i], notches[j]]), (dark, [under, tips[i], notches[i]]), (dark, [under, notches[j], tips[i]])]
+def narrow_flame(radius):
+    """Widest a quarter of the way up, closing to a soft round top."""
+    return lambda s: radius * (0.74 + 1.04 * s if s < 0.25 else max(0.2, 1.0 - 0.8 * ((s - 0.25) / 0.75) ** 1.5))
+
+
+def lobed(greens, ring, rng, low):
+    """One drooping cedar skirt: broad blunt lobes whose ends curl in under them. Closed, like the firs'."""
+    dark, main, light = greens
+    step = 2 * pi / ring.points
+    notches, shoulders, tips = [], [], []
+    for i in range(ring.points):
+        a = ring.turn + i * step
+        out = ring.reach * rng.uniform(0.7, 0.8)
+        notches.append(polar(a, out, ring.z + ring.drop * 0.2 + lean(ring, a, out), ring.centre))
+        a += step / 2 + rng.uniform(-0.12, 0.12) * step
+        out = ring.reach * rng.uniform(0.82, 1.18)
+        z = ring.z + lean(ring, a, out)
+        shoulders.append(polar(a, out, z + ring.drop * 0.2, ring.centre))
+        tips.append(polar(a, out * 0.84, z - ring.drop * 0.04, ring.centre))
+    apex = (*ring.centre, ring.z + ring.drop)
+    under = (*ring.centre, ring.z + ring.drop * 0.34)
+    faces = []
+    bright = rng.randrange(ring.points)
+    for i, (s, t) in enumerate(zip(shoulders, tips)):
+        n0, n1 = notches[i], notches[(i + 1) % ring.points]
+        top = main
+        end = light if i == bright and not low else top
+        faces += [(top, [apex, n0, s]), (top, [apex, s, n1]), (end, [n0, t, s]), (end, [s, t, n1]),
+                  (dark, [under, t, n0]), (dark, [under, n1, t])]
+    LOG.append((ring, notches, tips))
     return outward(faces)
 
 
-def bud(greens, centre, z, height, radius):
-    """The soft closed tip of a cedar, leaning a little: from inside the top skirt to `height`."""
-    _, mid, other = greens
-    low, high = (*centre, z - 0.25), (centre[0] + 0.14, centre[1] + 0.04, height)
-    ring = [polar(2 * pi * k / 5, radius, z + (height - z) * 0.3, centre) for k in range(5)]
+def stack(tree, rng, count, lobes, low, high, radius, axis=straight):
+    """`count` cedar skirts up one stem from `low` to `high`, each about twice as high as the step to the next."""
+    outline = narrow_flame(radius)
+    step = (high - low) / (count + 0.6)
+    turn = rng.uniform(0, 2 * pi)
     faces = []
-    for k in range(5):
-        m = (k + 1) % 5
-        faces += [(mid if k % 2 else other, [ring[k], ring[m], high]), (mid, [ring[m], ring[k], low])]
-    return outward(faces)
-
-
-def column(tree, rng, count, low, high, reach, axis=straight, tall=1.15):
-    """A cedar's crown: rings close together from low to high."""
-    faces = []
-    for i, z in enumerate(spaced(low, high - tall, count, rng, 0.2)):
-        share = i / (count - 1)
-        r = reach(share) * rng.uniform(0.94, 1.05)
-        ring = Ring(z, r, tall * (1.0 - 0.25 * share), 8, i * radians(22.5) + rng.uniform(-0.15, 0.15), centre=axis(z))
-        faces += shingle(tree.greens, ring, rng)
+    for i in range(count):
+        z = low + i * step
+        tall = step * rng.uniform(1.85, 2.15) if i < count - 1 else high - z
+        turn += GOLDEN
+        ring = Ring(z, outline(i / (count - 1)) * rng.uniform(0.95, 1.05), tall, lobes, turn, radians(rng.uniform(2, 6)),
+                    rng.uniform(0, 2 * pi), centre=axis(z + tall * 0.3))
+        faces += lobed(tree.greens, ring, rng, i < 2)
     return faces
 
 
-def flame(spread):
-    """Widest a third of the way up."""
-    return lambda s: spread * (0.74 + 0.79 * s if s < 0.33 else max(0.27, 1.0 - 0.8 * ((s - 0.33) / 0.67) ** 1.5))
-
-
-def cedar(rng, t=CEDAR, count=16):
-    faces = trunk(t, [(-ROOT, 1.75), (0.5, 1.12), (3.0, 0.8), (7.0, 0.5), (t.height - 0.9, 0.07)], bark_tones(t.bark, rng, stripes=True),
-                  sides=7)
-    faces += column(t, rng, count, t.base, t.height - 0.25, flame(t.spread))
-    return faces + bud(t.greens, (0.0, 0.0), t.height - 0.75, t.height, 0.26)
+def cedar(rng, t=CEDAR):
+    """Arborvitae as the firs are built: close, steep, drooping skirts in a narrow flame."""
+    faces = trunk(t, [(-ROOT, 1.75), (0.5, 1.12), (3.0, 0.55), (7.0, 0.3), (t.height - 1.2, 0.06)],
+                  bark_tones(t.bark, rng, stripes=True), sides=7)
+    return faces + stack(t, rng, 15, 9, t.base, t.height, t.height * 0.15)
 
 
 def leaning(z):
     return (0.05 * max(0.0, z), 0.0)
 
 
+FORK = 1.4                      # where the clear-trunked cedar's second stem leaves the first
+
+
 def second_stem(z):
-    return (0.05 * z - 0.4 * (z - 3.2), 0.13 * (z - 3.2))
+    return (0.05 * z - 0.3 * (z - FORK), 0.08 * (z - FORK))
 
 
-def bare_cedar(rng, t=BARE_CEDAR, count=10):
+def bare_cedar(rng, t=BARE_CEDAR):
     tone = bark_tones(t.bark, rng, stripes=True)
-    faces = trunk(t, [(-ROOT, 1.75), (0.45, 1.14), (3.2, 0.82), (6.0, 0.55), (9.1, 0.1)], tone, leaning, sides=7)
-    rings = [[polar(2 * pi * k / 5, t.trunk * share, z, second_stem(z)) for k in range(5)] for z, share in ((3.2, 0.66), (5.5, 0.45), (7.8, 0.1))]
+    faces = trunk(t, [(-ROOT, 1.75), (0.45, 1.14), (3.2, 0.82), (6.0, 0.45), (8.8, 0.08)], tone, leaning, sides=6)
+    rings = [[polar(2 * pi * k / 5, t.trunk * share, z, second_stem(z)) for k in range(5)] for z, share in ((FORK, 0.7), (4.4, 0.5), (7.4, 0.08))]
     faces += tube(rings, tone)
     faces += stubs(t, rng, (2.45,), 0.55)
-    faces += column(t, rng, count, t.base, t.height - 0.25, flame(t.spread * 0.8), leaning)
-    faces += column(t, rng, 5, 4.9, 8.4, lambda s: 0.88 - 0.5 * s, second_stem, 0.95)
-    faces += bud(t.greens, second_stem(7.9), 7.95, 8.75, 0.2)
-    return faces + bud(t.greens, leaning(9.25), t.height - 0.75, t.height, 0.24)
+    faces += stack(t, rng, 8, 9, 3.6, t.height, 1.3, leaning)
+    return faces + stack(t, rng, 8, 7, 4.2, 8.7, 0.8, second_stem)
 
 
 # ---- the white pine: the chosen sample's needle tufts ------------------------------------------------------------------------------
@@ -402,7 +410,7 @@ def pine_bough(t, rng, tier, z, a, reach):
     def point(s, across=0.0, dz=0.0):
         return polar(a, reach * s, root + reach * ((-0.02 + 0.3 * share) * s + 0.14 * s ** 3) + dz, across=across)
 
-    LOG.append((tier, root, reach))
+    LOG.append((tier, root, reach, a))
     faces = limb(t.bark[0], (0.0, 0.0, root - 0.25), point(0.85, dz=-0.05), 0.1)
     length = (0.7 + reach * 0.31) * 0.78
     for s, across, turn in ((0.48, 0.14, 0.75), (0.48, -0.14, -0.75), (0.66, 0.0, 0.0)):
@@ -432,7 +440,7 @@ def faces_of(aid):
     return make(random.Random(seed))
 
 
-def mesh_of(name, faces):
+def mesh_of(name, faces, two_sided=False):
     """One mesh of the faces with the palette material, each face on its own corners, coloured by its UVs."""
     me = bpy.data.meshes.new(name)
     me.from_pydata([p for _, pts in faces for p in pts], [], [(i * 3, i * 3 + 1, i * 3 + 2) for i in range(len(faces))])
@@ -442,5 +450,5 @@ def mesh_of(name, faces):
         at = ((idx % common.GRID + 0.5) / common.GRID, 1.0 - (idx // common.GRID + 0.5) / common.GRID)
         for k in range(3):
             uv[i * 3 + k].uv = at
-    me.materials.append(common.palette_material())
+    me.materials.append(common.leaf_material() if two_sided else common.palette_material())
     return me
