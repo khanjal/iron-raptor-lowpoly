@@ -19,19 +19,6 @@ jobs:
             script: tools/clip_check.py
             args: site/models/GP_Farmer_01.glb --json out/measure/farmer.json
             outputs: out/measure
-          - id: workbench
-            script: art/scripts/film_strip.py
-            args: site/models/GP_Farmer_01.glb out/film --clips Walk --views angle --single 0.25
-            outputs: out/film
-            graphics: true
-          - id: workbench-bare
-            script: art/scripts/film_strip.py
-            args: site/models/GP_Farmer_01.glb out/film --clips Walk --views angle --single 0.25
-            outputs: out/film
-          - id: cycles
-            script: art/scripts/film_strip.py
-            args: site/models/GP_Farmer_01.glb out/film --clips Walk --views angle --single 0.25 --engine cycles
-            outputs: out/film
     uses: ./.github/workflows/blender-job.yml
     with:
       script: ${{ matrix.script }}

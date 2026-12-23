@@ -77,6 +77,11 @@ class Running(unittest.TestCase):
         self.assertEqual(files, [blender_job.LOG, "out/new.txt"])
         self.assertIn("PART 2/3", log)
 
+    def test_an_output_folder_is_there_before_the_script(self):
+        code, files, _ = self.job("open('made/up/a.txt', 'w').write('x')\n", outputs="made/up")
+        self.assertEqual(code, 0)
+        self.assertIn("made/up/a.txt", files)
+
     def test_the_scripts_failure_is_the_jobs(self):
         code, files, log = self.job("raise SystemExit(3)\n")
         self.assertEqual(code, 3)

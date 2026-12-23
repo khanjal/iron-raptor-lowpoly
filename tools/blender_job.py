@@ -114,6 +114,8 @@ def run(env, root=ROOT):
     line = command(script, env.get("JOB_ARGS", ""))
     stage = Path(env["JOB_STAGE"])
     stage.mkdir(parents=True, exist_ok=True)
+    for folder in folders:
+        (Path(root) / folder).mkdir(parents=True, exist_ok=True)         # a script may write into one without making it
     before = snapshot(folders, root)
     start = time.monotonic()
     child = {**env, "PART": part, "PYTHONUNBUFFERED": "1"}
