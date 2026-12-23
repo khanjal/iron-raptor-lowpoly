@@ -71,16 +71,22 @@ class Hands(unittest.TestCase):
         self.assertEqual(set(cage_hands.open_edges(skin)), rim)
         self.check_weights(skin)
 
+    def test_a_fitted_wrist_reaches_into_the_arm_and_turns_with_the_hand(self):
+        skin = self.make("light", arm=False, wrist=(10, 9))
+        self.assertTrue(300 <= len(skin.faces) <= 350, len(skin.faces))
+        rim = {frozenset(pair) for pair in zip(skin.wrist, skin.wrist[1:] + skin.wrist[:1])}
+        self.assertEqual(set(cage_hands.open_edges(skin)), rim)
+        joint = joints_of(self.GREY["fingers"])["hand_l"]
+        self.assertTrue(all(skin.verts[i][0] < joint[0] - .015 for i in skin.wrist))
+        self.assertTrue(all("lowerarm_l" not in weight for weight in skin.weights))
+        for axis, half in ((1, .010), (2, .009)):
+            values = [skin.verts[i][axis] for i in skin.wrist]
+            self.assertAlmostEqual((max(values) - min(values)) / 2, half * .65 * 1.45, places=6)
+        self.check_weights(skin)
+
     def test_light_holds_the_volume_of_full(self):
         light, full = (cage_hands.volume(self.make(d, arm=False)) for d in ("light", "full"))
         self.assertAlmostEqual(light / full, 1.0, delta=.02)
-
-    def test_the_wrist_ring_takes_the_asked_size(self):
-        skin = self.make("light", arm=False, wrist=(20, 15))
-        ring = [skin.verts[i] for i in skin.wrist]
-        for axis, half in ((1, .020), (2, .015)):
-            values = [p[axis] for p in ring]
-            self.assertAlmostEqual((max(values) - min(values)) / 2, half * 1.45, places=6)
 
     def test_other_counts_of_fingers(self):
         for fingers in (("index", "middle", "ring", "pinky"), ("index", "ring")):

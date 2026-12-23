@@ -152,16 +152,16 @@ The pair's left arm carries six empty nodes for the game's display, shared by ev
 
 ### Hands on the bodies
 
-`cage_hands.hand(joints, look, "light")` gives a body its hand: 310 triangles, open in a ring at the wrist, weighted to the bodies' joint names; `look` sets size, finger length and thickness, which fingers, colors and the ring's size. Tried on `GP_Grey_01` (in `out/` only): welded to the arm's last ring (no gap, no step; the hand's ring moves up to 7.6 mm to meet it), no hand point inside the body or legs at four keys of each of the 15 clips, 1,816 triangles against 1,680. One check fails: `vr_check` wrist twist reads "keeps 0.67" against 0.70 (the old separate hand reaches 9 mm into the sleeve and passes). The builder needs one more ring beside the wrist, or a separate hand that reaches into the sleeve; neither is tried. To do it in the builder:
+`cage_hands.hand(joints, look, "light")` gives a body its hand: 310 triangles, weighted to the bodies' joint names; `look` sets size, finger length and thickness, which fingers and colors. Given `wrist` (the half size of the arm or sleeve end) it is 326 triangles: the wrist takes that size, the next ring is eased so the arm flares evenly into the hand, and one more ring reaches 14 mm back inside the arm. The hand is a shell of its own that turns inside the arm, all on the hand joint; the arm keeps its end cap, and the hand's inner ring stays open inside it. Tried on `GP_Grey_01` (in `out/` only), the wrist points moved onto the arm's last ring: no step, `vr_check` wrist twist passes ("cuff 15mm", old hand 9 mm), no hand point inside the body or legs at four keys of each of the 15 clips, 1,860 triangles against 1,680. A welded wrist was tried first and reads at most 0.67 against the 0.70 needed: a blend across the triangles of an eight-sided tube pinches. To do it in the builder:
 
 | File | Function | Change |
 |---|---|---|
-| `art/scripts/fresh_people.py` | `grey`, the arm loop (lines 207-211) | replace `long_fingers` by the cage hand, `mirrored` for the right |
-| `art/scripts/fresh_people.py` | `Body.arm` (lines 142-146) | no cap on the wrist end (`caps=(True, False)`); pass the last ring back |
-| `art/scripts/fresh_people.py` | new, beside `long_fingers` (line 260) | add the hand's points and faces to `body.s`, the wrist points being the arm's last ring (same points, weighted as the hand's ring) |
-| `art/scripts/fresh_people.py` | `long_finger`, `long_thumb`, `long_fingers` (lines 229-284) | stay while the Reptilian and Shadow use them (lines 319, 412) |
+| `art/scripts/fresh_people.py` | `grey`, the arm loop (lines 198-202) | replace `long_fingers` by the cage hand, `mirrored` for the right |
+| `art/scripts/fresh_people.py` | `Body.arm` (lines 133-138) | keep the wrist cap; return the last ring |
+| `art/scripts/fresh_people.py` | new, beside `long_fingers` (line 251) | add the hand's points and faces to `body.s`, moving `skin.rings[0]` onto the arm's last ring |
+| `art/scripts/fresh_people.py` | `long_finger`, `long_thumb`, `long_fingers` (lines 220-261) | stay while the Shadow uses them (line 343) |
 
-The people's hands are `kit_hands.hand` (line 79), called from `kit_body.skin_body` (line 416) over the sleeve of line 410, and from the gloves (`kit_wardrobe_accessories.py` line 47). Five fingers come from the same tables, but no human shape has been drawn yet.
+The people's hands are `kit_hands.hand` (line 79), called from `kit_body.skin_body` (line 420) over its sleeves, and from the gloves (`kit_wardrobe_accessories.py` line 47). Five fingers come from the same tables, but no human shape has been drawn yet.
 
 ## Results
 

@@ -11,7 +11,8 @@ volume (a cage shrinks when smoothed, so its silhouette matches the smoothed one
 hand(joints, look, detail): joints are the left side's joint places by the bodies' names (lowerarm_l, hand_l, <digit>_01_l .. _04_leaf_l),
 x out along the arm, -y the thumb's side, z up, in metres. look: "shape" (the sizes, as fp_hands_looks.py has them), "fingers" (the digits
 with skin, thumb side first; the thumb comes besides), and optionally "size" (scales the sizes), "length" (of the last bone's skin),
-"thickness" (of the digits), "arm" (with the closed forearm) and "wrist" (half width, half depth of the open ring, mm).
+"thickness" (of the digits), "arm" (with the closed forearm) and "wrist" (half width, half depth of the open ring, mm). A light open hand
+given "wrist" (the half size of the arm or sleeve end at the joint) flares out of that end and reaches back inside it by the "lead" ring.
 """
 
 import math
@@ -70,6 +71,7 @@ class Skin:
         self.verts, self.weights, self.faces = [], [], []
         self.flat = {}                          # the display areas: {name: point numbers}
         self.wrist = []                         # the open ring at the wrist, in order
+        self.rings = []                         # the cage's first three rings of the palm
 
     def vert(self, point, weight):
         self.verts.append(tuple(point))
@@ -126,6 +128,15 @@ def resample(points, count):
     return out
 
 
+def fitted(points, half, onto=None):
+    """The (across, up) points of a ring scaled about their middle to the half width and half depth, the middle moved `onto` if given."""
+    lows = [min(p[k] for p in points) for k in range(2)]
+    highs = [max(p[k] for p in points) for k in range(2)]
+    middle = [(a + b) / 2 for a, b in zip(lows, highs)]
+    scale = [want / ((b - a) / 2) for want, a, b in zip(half, lows, highs)]
+    return [tuple(to + (v - m) * s for v, m, s, to in zip(p, middle, scale, onto or middle)) for p in points]
+
+
 class Cage:
     """The left side's cage: points in the hand's millimetres (along the arm, toward the thumb, up), placed as they are added."""
 
@@ -166,14 +177,6 @@ class Cage:
             rings.append([self.add(p, mix("lowerarm_l", "hand_l", share)) for p in points])
         return rings
 
-    def cuffed(self, points):
-        """The wrist ring scaled about its middle to the asked half width and half depth."""
-        lows = [min(p[k] for p in points) for k in range(2)]
-        highs = [max(p[k] for p in points) for k in range(2)]
-        middle = [(a + b) / 2 for a, b in zip(lows, highs)]
-        scale = [want / ((b - a) / 2) for want, a, b in zip(self.cuff, lows, highs)]
-        return [tuple(m + (v - m) * s for v, m, s in zip(p, middle, scale)) for p in points]
-
     def palm_rings(self):
         near, far, _ball = self.data["thumb_hold"]
         start, last = self.data["thumb_from"], 2 * len(self.fingers) + 1
@@ -181,7 +184,7 @@ class Cage:
         for n, (x, top, under, share) in enumerate(self.data["palm"]):
             points = [*self.columns(top), *self.columns(under)[::-1]]
             if n == 0 and self.cuff:
-                points = self.cuffed(points)
+                points = fitted(points, self.cuff)
             ring = []
             for k, (t, u) in enumerate(points):
                 weight = mix("lowerarm_l", "hand_l", share)
@@ -255,6 +258,7 @@ class Cage:
     def build(self):
         arm = self.arm_rings() if self.arm else []          # the points go from the elbow to the fingertips
         palm = self.palm_rings()
+        self.skin.rings = palm[:3]
         if arm:
             self.forearm(arm, palm[0])
         else:
@@ -371,6 +375,39 @@ def drawn_in(cage, smooth):
     cage.verts = moved(low)
 
 
+def held_by_hand(weight):
+    """A wrist point's weight turned over to the hand joint; what the thumb holds stays."""
+    held = weight.get("thumb_01_l", 0)
+    return {"hand_l": 1 - held, "thumb_01_l": held} if held else {"hand_l": 1.0}
+
+
+def extent(points):
+    """The half width and half depth of a ring's (across, up) points."""
+    return [(max(p[k] for p in points) - min(p[k] for p in points)) / 2 for k in range(2)]
+
+
+def lead_in(skin, joints, shape, half, size):
+    """The open hand flared out of an arm or sleeve end of half size `half` (mm): the wrist takes that size, the palm's next ring the size
+    on the straight line to the one after it, and one more ring reaches back inside the arm. A builder may move the wrist's points
+    (skin.rings[0]) onto the points of its arm's last ring, so that no step shows. All of it turns with the hand (the hand is
+    a shell of its own, turning inside the sleeve), so the wrist does not pinch when it twists."""
+    along, inside = shape["lead"]
+    wrist, back = joints["hand_l"], sub(joints["lowerarm_l"], joints["hand_l"])
+    start, near, far = skin.rings
+    asked = [value * size / 1000 for value in half]
+    reach = (skin.verts[near[0]][0] - wrist[0]) / (skin.verts[far[0]][0] - wrist[0])
+    eased = [a + (b - a) * reach for a, b in zip(asked, extent([skin.verts[i][1:] for i in far]))]
+    for ring, want, middle in ((start, asked, wrist[1:]), (near, eased, None)):
+        for i, point in zip(ring, fitted([skin.verts[i][1:] for i in ring], want, middle)):
+            skin.verts[i] = (skin.verts[i][0], *point)
+            skin.weights[i] = held_by_hand(skin.weights[i])
+    axis = times(back, along * size / 1000 / back[0])              # the point of the arm's line that far back
+    points = fitted([skin.verts[i][1:] for i in start], [v * inside for v in asked], wrist[1:])
+    new = [skin.vert((wrist[0] + axis[0], y + axis[1], z + axis[2]), {"hand_l": 1.0}) for y, z in points]
+    skin.band(new, start, "wrist")
+    skin.wrist = new
+
+
 class Cuts:
     """Each quad cut along the diagonal that folds the surface least against its neighbors, going round until the cuts settle."""
 
@@ -425,7 +462,8 @@ def display_areas(skin, wrist, areas, size):
 
 def hand(joints, look, detail="full"):
     """The left hand as a Skin of triangles; see the module's text."""
-    cage = Cage(joints, look).build()
+    led = detail == "light" and not look.get("arm") and look.get("wrist")
+    cage = Cage(joints, dict(look, wrist=None) if led else look).build()
     smooth = Smoothing(cage).run()                  # smoothed as built, both turned outward after
     outward(cage)
     outward(smooth)
@@ -433,6 +471,9 @@ def hand(joints, look, detail="full"):
         cage = smooth
     else:
         drawn_in(cage, smooth)
+        if led:
+            lead_in(cage, joints, look["shape"], look["wrist"], look.get("size", 1.0))
+            outward(cage)
     Cuts(cage).run()
     if look.get("arm"):
         display_areas(cage, joints["hand_l"], look["shape"]["display"], look.get("size", 1.0))
@@ -451,4 +492,5 @@ def mirrored(left):
     right.faces = [(ids[::-1], part, role) for ids, part, role in left.faces]
     right.flat = {name: list(ids) for name, ids in left.flat.items()}
     right.wrist = left.wrist[::-1]
+    right.rings = [list(ring) for ring in left.rings]
     return right

@@ -38,6 +38,7 @@ GREY_SHAPE = {
     # its first ring, the ball: away from the index finger and toward it on the nail side, then toward it and away on the pad side
     "ball": ((25, 35.5, -16), (51.5, 31.5, -7.5), (49, 19, -20.5), (25.5, 25, -31)),
     "thumb_pad": (0, -.7, -.7),     # where the thumb's pad looks
+    "lead": (-14, .65),             # the bodies' hand only: its ring inside the arm (along, share of the arm end's size)
     "thumb_from": 1,                # the palm ring its open quad starts at
     # share of the thumb's first joint: the open quad's near end, its far end, the ball's four points
     "thumb_hold": (.22, .30, (.82, .56, .66, .84)),
