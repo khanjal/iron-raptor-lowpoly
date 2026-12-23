@@ -7,7 +7,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import glbrig  # noqa: E402
-from peoplerig import PALETTE, PEOPLE, people  # noqa: E402
+from peoplerig import PALETTE, PEOPLE, people, surfaces  # noqa: E402
 
 
 HATS = ("GP_Sheriff_01", "GP_Grandparent_01", "GP_Farmer_01", "GP_Worker_01")
@@ -107,8 +107,13 @@ def hair(name):
 
 def background(model, points, hairs=(), heights=HEIGHTS):
     """The places of the neck that show background: rays from the side, the back, back three-quarter and below, through the neck itself from its
-    root up into the skull. Long hair hangs partly with the neck's bone and is no part of the neck: it is left out of where the neck is."""
+    root up into the skull. Long hair hangs partly with the neck's bone and is no part of the neck: it is left out of where the neck is, and so are
+    thin blades."""
     bare = {i for face, swatch in zip(model.faces, model.swatches) if swatch not in hairs for i in face}
+    place = [tuple(round(c, 5) for c in p) for p in model.points]
+    for surface in surfaces(model, place.__getitem__):
+        if max(model.points[i][0] for i in surface) - min(model.points[i][0] for i in surface) < .02:    # nor thin blades (a lizard's crest)
+            bare -= surface
     neck = [p for i, (p, lead) in enumerate(zip(model.points, model.lead)) if lead == "neck_01" and i in bare]
     middle = tuple(sum(c) / len(neck) for c in zip(*neck))
     r = (max(p[0] for p in neck) - min(p[0] for p in neck)) / 2

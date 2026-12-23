@@ -839,6 +839,16 @@ GP_Grey_02 to GP_Grey_06 (brief `docs/assets/briefs/grey.md`; `art/scripts/grey_
 
 `GP_Reptilian_01` has a new body (`art/scripts/reptilian_body.py`, brief `docs/assets/briefs/reptilian.md`), drawn from nothing; id, file name, height, skeleton and clip names are unchanged, the old builder is gone from `fresh_people.py`. It has six color boxes and five presets after real reptiles. **Looked at:** headless renders from four sides, the head large and poses of the walk, run, sit, crouch and carry clips; the four presets in the site's viewer. Every key of every clip was checked for hands, arms, head and legs inside other parts: nothing deeper than 4 mm (the tail's root is inside the hips on purpose). **Final review** found what a look at the rest pose and one key in four had missed, now held by `tests/test_reptilian.py`: the skin opened 7 mm on the lower back where the dark saddles cut one side of an edge (mended in `fresh_mesh.Skin`, which now splits both sides), a knee in a forearm and a claw in a thumb, the eye's slit running onto its rim and the first neck scale buried in a crouch. Other people's cut markings leave such points too (farmer, sheriff, waitress, Nordic); their files are unchanged and mend when rebuilt. **Not done:** the Blender MCP was not used (headless `bpy` only); not tried in a game engine; the tail has no joints and there is no jaw joint.
 
+## Six Reptilian shapes (2026-12-23)
+
+`GP_Reptilian_02` to `_07` (heavy, slim, frilled, elder, young scout, smooth): the first one's builder with a `Look` each (`art/scripts/reptilian_shapes.py`, brief `docs/assets/briefs/reptilian.md`), same skeleton, clip names, eye joints and hand slots; six color boxes, their own colors and the five presets; 2,130 to 2,600 triangles. Built and looked at headless (on GitHub runners, `bpy`).
+
+- Details cut into the head (nostrils, ear drums, the scar) grow with the head (`fresh_mesh.Skin.grow_head`, `marks`): on the young one's 1.45 head the nostrils were cut where the smaller head had been.
+- Cut points are mended on every edge they lie on, also when two cuts crossed one edge (`_mend`; the elder's chest scar had left one such point).
+- `_carriage` in `art/data/gaits.json`: the elder's `stoop` and `stride`, the heavy one's `girth` (arms further out in a crouch, with a crate and in a run).
+- The cut-edge repair in `fresh_mesh` changes the triangles of eight humans and two Greys (the leader and the elder) when they are next rebuilt: the same surface, without T-junctions. Their committed files are not rebuilt here.
+- **Left as they are:** the back of the skull presses into the upper back in a deep crouch (heavy and elder, up to 4 cm, a neck fold with nothing showing through); the heavy one's forearm goes 16 mm into its flank while carrying; the frill goes into the shoulders if an engine turns the head up past the clips' own keys (no clip does). **Not done:** not tried in a game engine; the Blender MCP was not used.
+
 ## Blender scripts on GitHub (2026-12-22)
 
 - `blender-job.yml` (started by hand) runs one committed script with `bpy` 5.2.3; `tools/gh_blender.py` starts it and fetches the files.

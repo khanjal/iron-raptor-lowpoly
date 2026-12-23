@@ -114,7 +114,9 @@ def build_people(g):
     importlib.reload(fresh_people)
     importlib.reload(grey_cast)
     importlib.reload(nordic_body)
+    import reptilian_shapes
     importlib.reload(reptilian_body)
+    importlib.reload(reptilian_shapes)
     importlib.reload(shadow_variations)
     done = []
     for key, pid in g["people"].items():
