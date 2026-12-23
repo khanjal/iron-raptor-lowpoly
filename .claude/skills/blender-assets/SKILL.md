@@ -240,6 +240,8 @@ On the floor is on the floor too: wheels, feet and bases at z = 0.
 - **No board runs across a doorway.** A baseboard or rail breaks at every doorway, open ones and garage doors included, and ends against its frame; an open doorway has a frame like a door's. Its plan entry is ("open", middle, width, height), unlike a door's: take each span from its own fields (`tests/house_checks.py`, `doorways`).
 - **A gable on a front wall is that wall carried up**, not a prop on the roof: face flush, same siding, eave board and soffit stopping at it on both sides, rake boards down to meet them, its roof running back in two valleys. A porch roof keeps 0.10 m clear of window trims and shutters (`tests/house_checks.py`).
 
+- **Every room has a lamp and a switch one can see** (no building had an electric lamp, and the first ones only an invisible switch point, so they were black on a night map): "Electric lamps in buildings" below (`tests/test_building_lamps.py`).
+
 ### Moving parts and what the game uses
 
 What moves is its own part, checked at both ends and the first tenth of travel: "Parts, fit and clipping".
@@ -274,6 +276,9 @@ What moves is its own part, checked at both ends and the first tenth of travel: 
 ## Markers and `interactions.json`
 
 `Prop.part()` (moving parts), `Prop.slot()` (where items go), `Prop.emit()` / `Prop.trait()` (lights, sounds, switches; `emitters.py` has a table per prop) export marker empties (`Slot_`, `Light_`, `Sound_`, `Switch_`) and entries in `art/data/interactions.json` (and the per-model interactions files). The marker empties are not in the GLBs. Add a prop's markers to `emitters.SPECS` (position as a fraction of its bounding box), not inside every style's function.
+
+## Electric lamps in buildings
+Every room of a building one can enter gets an electric lamp, from `art/scripts/building_lamps.py` (the convention for every building). Kinds: `dome`, `caged`, `strip`, `wall` (porch), `pendant`. `lamps = building_lamps.Lamps()`, then `lamps.add(room, kind, point_on_ceiling_or_wall, face, switch=point, switch_face="+x", storey=1)` once per lamp (`face`: `"down"`, `"+x"`, `"-x"`, `"+y"`, `"-y"`) then, once `INTERACTIONS[name]` is written, `lamps.place(coll, root, INTERACTIONS[name], walls=storey, ceiling=roof)`. `Lamp_<Room>` nodes are the lenses alone (parts of kind `lamp`, which the site's Lights switch and the game light); housings are the static `Lamp_Housings_Ceiling` / `_Walls`; markers `Light_<Room>` and `Switch_<Room>`; several lamps in a room are numbered and share the switch. A building of several storeys gives `place()` `storeys=[(floor height, walls node, ceiling node), ...]` instead, bottom first: rooms are told apart by (storey, name), storey 2 and up end in `_Storey2` (and so on, as the storey nodes are called) in every lamp, light, switch and static node name, and each storey's nodes hang under that storey's own. On a wall of round logs, `mount=` (lamp) and `switch_mount=` (switch) give the depth of a wooden block behind it, from the point to just inside the wall, so that no edge of a back stands off the logs. The switch is drawn (all in one static node, `Lamp_Switches`): a wall plate, or `switch_box=True` for a metal box on block or log walls, at 1.2 m on the latch side of the room's door, 0.10 to 0.30 m from the frame, never behind the open leaf. Lamps hang at least 2.1 m over where people walk, clear of door swings. `tests/test_building_lamps.py` holds every `GB_` building to it; the ones still without a lamp are listed there, and a building leaves the list when it gets its lamps and goes into `FLOORS` (floor heights, bottom first) and `DOORWAYS` (a doorway per switch).
 
 ## After the build: the site's files
 

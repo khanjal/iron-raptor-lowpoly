@@ -64,7 +64,7 @@ A campground washhouse, 13.4 x 7.6 m, floor 0.05 (level entry). Grey concrete bl
 | Screen wall | 3.20 x 2.00, 0.12 thick | 1.50 before the entrance | porch posts |
 | Plaque, man or woman in the surface | 0.50 x 0.60 | outer face of the screen | screen |
 | Porch posts, beams and shed roof | posts 0.14, roof 2.45 to 2.79 | before each entrance | slab, wall |
-| Utility room | 1.50 wide, full depth | middle | walls |
+| Storage and utility room | 1.50 wide, full depth | middle | walls |
 | Utility door | 1.28 x 2.22 leaf | back wall, opens out | frame |
 | Toilet stalls x3 | 1.52 x 1.72 inside | outer side wall, at the back | wall, legs on the floor |
 | Stall partitions and fronts | 0.04 thick, 0.25 to 1.95 over the floor | stalls | side wall, legs |
@@ -99,3 +99,33 @@ An open picnic pavilion: heavy timber posts on stone piers, king-post trusses wi
 | Flames and ash (option Fire: Out, Burning) | | both fireboxes, hidden at first | hearths |
 
 Slots: six CP_PicnicTable_01 (1.83 x 1.52) in two rows of three, with an aisle of 1.2 m between the rows, 1.15 m or more from the stone piers and 1.2 m or more from the fireplace.
+
+## Electric lamps
+
+Fixtures (`art/scripts/building_lamps.py`), each a lens with its housing, sunk 2 mm into the face it is fixed on:
+
+| Kind | Size (m) | Fixed to | Used |
+| --- | --- | --- | --- |
+| dome | 0.32 across, 0.09 deep | ceiling | cabin rooms (two in the office, between the beams), lookout cab |
+| caged | 0.27 across, 0.21 deep | ceiling or wall | bathhouse rooms |
+| strip | 1.6 x 0.11 x 0.07 | wall, over the mirrors | bathhouse basins |
+| wall (porch) | 0.16 x 0.24 x 0.15 | wall beside an outer door | bathhouse, cabin (on a wooden block 1.5 cm past the plate all round, 9 cm deep, from a log's crest to inside the wall) |
+| pendant | shade 0.34 across, drop as given | ceiling or ridge | pavilion (drop 1.72) |
+
+Every lamp hangs 2.1 m or more over the floor people walk on, clear of door swings.
+
+Switches: a plate 0.07 x 0.115 x 0.006 m, or a metal box 0.075 x 0.12 x 0.045 m, with one toggle; middle 1.2 m over the floor, on the latch side of the door (two side by side 3 cm apart where a porch's is with a room's).
+
+## Storage and utility room (slots only)
+
+All along the west wall, backs to it, from the door inwards; 0.8 m or more stays clear beside them.
+
+| Slot | Size along the wall x deep x high (m) | Model |
+| --- | --- | --- |
+| Shelf1, Shelf2 | 1.21 x 0.46 x 1.85 | RS_WireShelf_01 |
+| Shelf3 | 0.94 x 0.42 x 1.89 | SL_JanitorShelf_01 |
+| Boxes | 0.46 x 0.46 x 0.82 (two) | GC_Box_Medium_01 |
+| Broom | 0.64 x 0.53 x 1.38 | SL_PushBroom_01 |
+| MopBucket | 0.53 x 0.33 x 0.94 | SL_MopBucket_01 |
+| MopSink | 0.65 x 0.65 x 1.30 | SL_SlopSink_01 |
+| WaterHeater | 0.55 x 0.61 x 1.56 | GH_WaterHeater_01 |

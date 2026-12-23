@@ -46,6 +46,72 @@
    ],
    "limit": -95.0,
    "rest": 0.0
+  },
+  "Lamp_Office_1": {
+   "kind": "lamp",
+   "axis": "x",
+   "pivot": [
+    -1.1,
+    -1.375,
+    2.948
+   ],
+   "limit": 0.0,
+   "rest": 0.0
+  },
+  "Lamp_Office_2": {
+   "kind": "lamp",
+   "axis": "x",
+   "pivot": [
+    -2.5,
+    1.375,
+    2.948
+   ],
+   "limit": 0.0,
+   "rest": 0.0
+  },
+  "Lamp_Bunk": {
+   "kind": "lamp",
+   "axis": "x",
+   "pivot": [
+    2.75,
+    -1.45,
+    2.948
+   ],
+   "limit": 0.0,
+   "rest": 0.0
+  },
+  "Lamp_Bath": {
+   "kind": "lamp",
+   "axis": "x",
+   "pivot": [
+    2.75,
+    1.85,
+    2.96
+   ],
+   "limit": 0.0,
+   "rest": 0.0
+  },
+  "Lamp_Porch_1": {
+   "kind": "lamp",
+   "axis": "x",
+   "pivot": [
+    -1.05,
+    -3.47,
+    2.64
+   ],
+   "limit": 0.0,
+   "rest": 0.0
+  },
+  "Lamp_Porch_2": {
+   "kind": "lamp",
+   "axis": "x",
+   "pivot": [
+    -1.85,
+    3.47,
+    2.64
+   ],
+   "limit": 0.0,
+   "rest": 0.0
   }
  },
  "slots": {
@@ -136,6 +202,166 @@
     "Fire",
     "Burning"
    ]
+  },
+  "Light_Office_1": {
+   "position": [
+    -1.1,
+    -1.375,
+    2.778
+   ],
+   "kind": "light",
+   "colour": "warm",
+   "range": 7.0,
+   "intensity": 0.1,
+   "flicker": false,
+   "when": "on",
+   "shape": "point",
+   "part": "Lamp_Office_1"
+  },
+  "Light_Office_2": {
+   "position": [
+    -2.5,
+    1.375,
+    2.778
+   ],
+   "kind": "light",
+   "colour": "warm",
+   "range": 7.0,
+   "intensity": 0.1,
+   "flicker": false,
+   "when": "on",
+   "shape": "point",
+   "part": "Lamp_Office_2"
+  },
+  "Switch_Office": {
+   "position": [
+    0.92,
+    -3.06,
+    1.56
+   ],
+   "kind": "switch",
+   "controls": [
+    "Office_1",
+    "Office_2"
+   ],
+   "action": "toggle",
+   "by": [
+    "human",
+    "alien"
+   ]
+  },
+  "Light_Bunk": {
+   "position": [
+    2.75,
+    -1.45,
+    2.778
+   ],
+   "kind": "light",
+   "colour": "warm",
+   "range": 7.0,
+   "intensity": 0.1,
+   "flicker": false,
+   "when": "on",
+   "shape": "point",
+   "part": "Lamp_Bunk"
+  },
+  "Switch_Bunk": {
+   "position": [
+    1.08,
+    -1.43,
+    1.56
+   ],
+   "kind": "switch",
+   "controls": [
+    "Bunk"
+   ],
+   "action": "toggle",
+   "by": [
+    "human",
+    "alien"
+   ]
+  },
+  "Light_Bath": {
+   "position": [
+    2.75,
+    1.85,
+    2.79
+   ],
+   "kind": "light",
+   "colour": "warm",
+   "range": 7.0,
+   "intensity": 0.1,
+   "flicker": false,
+   "when": "on",
+   "shape": "point",
+   "part": "Lamp_Bath"
+  },
+  "Switch_Bath": {
+   "position": [
+    1.08,
+    2.22,
+    1.56
+   ],
+   "kind": "switch",
+   "controls": [
+    "Bath"
+   ],
+   "action": "toggle",
+   "by": [
+    "human",
+    "alien"
+   ]
+  },
+  "Light_Porch_1": {
+   "position": [
+    -1.05,
+    -3.69,
+    2.64
+   ],
+   "kind": "light",
+   "colour": "warm",
+   "range": 5.0,
+   "intensity": 0.05,
+   "flicker": false,
+   "when": "on",
+   "shape": "point",
+   "part": "Lamp_Porch_1"
+  },
+  "Light_Porch_2": {
+   "position": [
+    -1.85,
+    3.69,
+    2.64
+   ],
+   "kind": "light",
+   "colour": "warm",
+   "range": 5.0,
+   "intensity": 0.05,
+   "flicker": false,
+   "when": "on",
+   "shape": "point",
+   "part": "Lamp_Porch_2"
+  },
+  "Switch_Porch": {
+   "position": [
+    0.92,
+    -2.96,
+    1.56
+   ],
+   "kind": "switch",
+   "controls": [
+    "Porch_1",
+    "Porch_2"
+   ],
+   "action": "toggle",
+   "by": [
+    "human",
+    "alien"
+   ]
   }
- }
+ },
+ "traits": [
+  "blackout",
+  "power"
+ ]
 }

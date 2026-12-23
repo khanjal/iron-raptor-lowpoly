@@ -13,6 +13,17 @@
    ],
    "limit": -95.0,
    "rest": 0.0
+  },
+  "Lamp_Cab": {
+   "kind": "lamp",
+   "axis": "x",
+   "pivot": [
+    0.0,
+    0.0,
+    11.45
+   ],
+   "limit": 0.0,
+   "rest": 0.0
   }
  },
  "slots": {
@@ -28,5 +39,42 @@
     1.1
    ]
   }
- }
+ },
+ "emitters": {
+  "Light_Cab": {
+   "position": [
+    0.0,
+    0.0,
+    11.28
+   ],
+   "kind": "light",
+   "colour": "warm",
+   "range": 7.0,
+   "intensity": 0.1,
+   "flicker": false,
+   "when": "on",
+   "shape": "point",
+   "part": "Lamp_Cab"
+  },
+  "Switch_Cab": {
+   "position": [
+    0.69,
+    2.152,
+    10.2
+   ],
+   "kind": "switch",
+   "controls": [
+    "Cab"
+   ],
+   "action": "toggle",
+   "by": [
+    "human",
+    "alien"
+   ]
+  }
+ },
+ "traits": [
+  "blackout",
+  "power"
+ ]
 }

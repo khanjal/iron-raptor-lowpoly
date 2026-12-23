@@ -16,11 +16,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import common
 import props_lib
 import big_parts as bp
+import building_lamps
 import big_building
 import house_parts as hp
 import camp_build as cb
 
-for _m in (common, props_lib, bp, big_building, hp, cb):
+for _m in (common, props_lib, bp, big_building, building_lamps, hp, cb):
     importlib.reload(_m)
 
 NAME = "GB_LookoutTower_01"
@@ -400,6 +401,14 @@ def door_leaf():
 
 
 # ----- the model ----------------------------------------------------------------------------------------------------
+def lamps():
+    """The electric lamp: a dome in the middle of the cab's ceiling, switched on the door's post on its latch side (the cab's
+    walls are glass at switch height)."""
+    out = building_lamps.Lamps()
+    out.add("Cab", "dome", (0.0, 0.0, CEILING), switch=(DOOR_HALF + 0.05, CAB - WALL - 0.008, FLOOR + 1.2), switch_face="-y")
+    return out
+
+
 class Lookout:
     """The tower (the root), the cab and catwalk deck, the roof and the door."""
 
@@ -435,6 +444,7 @@ class Lookout:
         props_lib.INTERACTIONS[NAME] = {
             "parts": {"CabDoor": {"kind": "hinge", "axis": "z", "pivot": [round(v, 4) for v in hinge], "limit": -95.0, "rest": 0.0}},
             "slots": {"FireFinder": {"position": [0.0, 0.0, FLOOR], "size": [0.9, 0.9, 1.1]}}}
+        lamps().place(coll, root, props_lib.INTERACTIONS[NAME], walls=floor, ceiling=floor)
         return root, coll
 
 

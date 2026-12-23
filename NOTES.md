@@ -813,6 +813,10 @@ their own nodes, listed under `surfaces`. The car, the astronaut, the duck, the 
 - **Not done:** headless `bpy` only (no Blender MCP); not tried in a game engine; the renders are from one side each.
 - The site goes to 1,810 models.
 
+## Electric lamps in the campground buildings
+
+No building had an electric lamp. `art/scripts/building_lamps.py` is now the convention for every building: five kinds (dome, caged, strip, porch wall lamp, pendant), one `add()` a lamp, a switch a room. It follows the emergency lights: the lens alone is the `Lamp_<Room>` node, a part of kind `lamp` that its light marker names in `part`; housings are the static `Lamp_Housings_Ceiling` / `_Walls`, so that iron never glows. The helper also serves buildings of several storeys (`storey=2` and up: names end in `_Storey2`, nodes hang under that storey's; tried only on a made-up two-storey building, none of the 18 real ones has lamps yet). The cabin's porch lamps sit on wooden blocks sunk into the logs (`mount=`), so that no edge of the back plate stands off the round wall. Done: the bathhouse (8 lamps), the ranger cabin (6 lamps: two in the office, one in the bunk room and the bath, both porches), the lookout cab (1) and the pavilion (2 pendants). The existing vertices of the four are unchanged, compared once with the GLBs before. `tests/test_building_lamps.py` lists the 18 older buildings still without a lamp. Every room's switch is drawn too (`Lamp_Switches`): wall plates in the cabin and the lookout cab (on the door's post: the walls there are glass), metal boxes in the bathhouse and on a pavilion post. The bathhouse's middle room is now "Storage and utility", with eight slots along its west wall (`Shelf1` to `Shelf3`, `Boxes`, `Broom`, `MopBucket`, `MopSink`, `WaterHeater`); ids keep `Utility`. The library has no wall-mounted broom holder. Not done: those 18; neither lamps nor slots have been tried in a game engine.
+
 ## Tests run in parts on GitHub (2026-12-22)
 
 - `tests.yml` runs the unit tests as four jobs (`tools/run_tests.py --part I/N`), the site check as one, and the tests that need `bpy` as one (`bpy` 5.2.3 from PyPI, hashes in

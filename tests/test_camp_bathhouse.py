@@ -2,6 +2,7 @@
 open one, and nothing of the stalls shows from outside (brief: docs/assets/briefs/campground-buildings.md)."""
 import functools
 import itertools
+import json
 import math
 import unittest
 
@@ -213,6 +214,55 @@ def stands_wrong():
     return out
 
 
+# the storage and utility room's slots and the library's models for them; the boxes stand two high
+BROOM, SINK, HEATER = "Broom", "MopSink", "WaterHeater"
+STORED = {"Shelf1": "RS_WireShelf_01", "Shelf2": "RS_WireShelf_01", "Shelf3": "SL_JanitorShelf_01", "Boxes": "GC_Box_Medium_01",
+          BROOM: "SL_PushBroom_01", "MopBucket": "SL_MopBucket_01", SINK: "SL_SlopSink_01", HEATER: "GH_WaterHeater_01"}
+ROOM_X, WAY, WAY_HIGH, BOX_HIGH = 0.75, 0.8, 2.0, 0.411
+
+
+def stored(slots):
+    """{slot: the triangles of its model where the slot puts it}."""
+    out = {name: turned_by(model, slots[name]) for name, model in STORED.items()}
+    out["Boxes"] += [tuple((x, y, z + BOX_HIGH) for x, y, z in tri) for tri in out["Boxes"]]
+    return out
+
+
+def narrows(near, boxes, back):
+    """The places along the storage room where no way WAY wide is left beside what stands in it."""
+    out = []
+    for i in range(int(2 * back / 0.05)):
+        y = -back + 0.025 + 0.05 * i
+        left = max([box[0][1] for box in boxes.values() if box[1][0] < y + 0.025 and y - 0.025 < box[1][1]], default=-ROOM_X)
+        if left + WAY > ROOM_X or inside(near, [(left + 0.002, left + WAY - 0.002), (y - 0.02, y + 0.02), (FLOOR + 0.01, FLOOR + WAY_HIGH)]):
+            out.append(round(y, 2))
+    return out
+
+
+def storage_wrong(moved=None):
+    """[(slot, what is wrong)] with the storage room's models in their slots; `moved` replaces entries of some slots (the controls)."""
+    loaded = big.loaded(MODEL)
+    near = bucketed(loaded.triangles(lambda role: False))
+    slots = {**loaded.slots, **{name: {**loaded.slots[name], **change} for name, change in (moved or {}).items()}}
+    boxes = {name: bounds(tris) for name, tris in stored(slots).items()}
+    emitters = json.loads((MODELS / (MODEL + ".interactions.json")).read_text(encoding="utf-8"))["emitters"]
+    switches = [e["position"] for label, e in emitters.items() if label.startswith("Switch_")]
+    out = []
+    for name, box in boxes.items():
+        if not -0.001 <= box[2][0] - FLOOR <= 0.005:
+            out.append((name, "floor"))
+        if any(high - low > slots[name]["size"][k] + 0.01 for k, (low, high) in enumerate(box)):
+            out.append((name, "size"))
+        if inside(near, [(low + 0.002, high - 0.002) for low, high in box]):
+            out.append((name, "building"))
+        if any(all(box[k][0] - 0.02 < p[k] < box[k][1] + 0.02 for k in range(3)) for p in switches):
+            out.append((name, "switch"))
+    out += [(a, b) for (a, one), (b, two) in itertools.combinations(boxes.items(), 2)
+            if all(one[k][0] < two[k][1] and two[k][0] < one[k][1] for k in range(3))]
+    back = loaded.slots["Room_Utility"]["size"][1] / 2
+    return out + [("way", y) for y in narrows(near, boxes, back - 0.025)]
+
+
 def turned_round():
     """The control: how many fixtures are at their walls when each is turned the wrong way."""
     return sum(-0.0005 <= back_gap(name, box) <= 0.012 for name, box in fixtures(180).items() if not name.startswith(("Mirror", "Bench")))
@@ -284,7 +334,7 @@ def flicker():
 def looks():
     """The slow looks, side by side in worker processes."""
     inworkers.WORKERS = min(8, inworkers.WORKERS)
-    works = (flicker, reached, doorways, swings, peeps, peep_control, beside, stands_wrong)
+    works = (flicker, reached, doorways, swings, peeps, peep_control, beside, stands_wrong, storage_wrong)
     return dict(zip(works, inworkers.each(looked, works)))
 
 
@@ -331,6 +381,18 @@ class Bathhouse(unittest.TestCase):
 
     def test_a_fixture_turned_the_wrong_way_would_be_found(self):
         self.assertEqual(0, turned_round())
+
+    def test_the_storage_room_takes_its_things_and_leaves_a_way(self):
+        self.assertEqual([], looks()[storage_wrong])
+
+    def test_a_thing_lifted_turned_or_pulled_out_would_be_found(self):
+        slots = big.loaded(MODEL).slots
+        (x, y, z), (bx, by, bz) = slots[SINK]["position"], slots[BROOM]["position"]
+        found = storage_wrong({SINK: {"position": [x + 0.3, y, z]}, BROOM: {"position": [bx, by, bz + 0.1]},
+                               HEATER: {"facing": 270}})
+        for fault in ((BROOM, "floor"), (HEATER, "building")):
+            self.assertIn(fault, found)
+        self.assertTrue(any(what == "way" for what, _ in found), found)
 
     def test_the_porch_roofs_rest_on_their_beams_and_rafters(self):
         self.assertEqual([], porch_gaps())

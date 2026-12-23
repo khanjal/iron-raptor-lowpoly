@@ -7,6 +7,7 @@ from mathutils import Vector
 
 import big_building
 import big_parts as bp
+import building_lamps
 import camp_build as cb
 import common
 import house_caps as hc
@@ -179,6 +180,15 @@ def logs(soup):
             cb.seated_pole(soup, ((x + u - lean, -0.3, MOUTH[1]), (x + u + lean, 0.3, MOUTH[1])), 0.05, "log", "hair_blond", MOUTH[1])
 
 
+def lamps():
+    """The electric lamps: two pendants from the ridge, each between two trusses over an end table, switched at a metal box on a front post."""
+    out = building_lamps.Lamps()
+    switch = (POSTS_X[1], -POST_Y + POST / 2, FLOOR + 1.2)
+    for x in (TABLES_X[0], TABLES_X[-1]):
+        out.add("Pavilion", "pendant", (x, 0.0, RIDGE), switch=switch, switch_face="+y", switch_box=True, length=1.72)
+    return out
+
+
 class Pavilion:
     """The slab (the root), the storey (posts, braces, fireplace), the roof (plates, trusses, deck) and the two looks of the fire."""
 
@@ -235,6 +245,7 @@ class Pavilion:
             empty(f"Slot_PicnicTable{n}", (x, y, FLOOR), root)
             places[f"PicnicTable{n}"] = {"position": [x, y, FLOOR], "size": list(TABLE), "facing": 0}
         props_lib.INTERACTIONS[NAME] = {"parts": {}, "slots": places, "emitters": emitters}
+        lamps().place(coll, root, props_lib.INTERACTIONS[NAME], ceiling=top)
         return root, coll
 
 
