@@ -6,15 +6,19 @@ Plain data like catalog_camp.py; catalog.py merges BUILD_HOLIDAY, ASSETS_HOLIDAY
 
 HOLIDAY = "decor/holiday/"
 COMMON_TAGS = "holiday christmas winter festive decoration new"
+HALLOWEEN_TAGS = "holiday halloween autumn spooky decoration new"
+EASTER_TAGS = "holiday easter spring festive decoration new"
+VALENTINE_TAGS = "holiday valentine love festive decoration new"
+PARTY_TAGS = "holiday party birthday festive decoration new"
 
 BUILD_HOLIDAY, ASSETS_HOLIDAY, PAINTS_HOLIDAY = {}, {}, {}
 
 
-def _group(name, script, rows):
+def _group(name, script, rows, common=COMMON_TAGS):
     """One build group. Each row is (id, name, kind, extra tags, variant group or None)."""
     BUILD_HOLIDAY[name] = {"script": script, "ids": [row[0] for row in rows]}
     for aid, label, kind, extra, group in rows:
-        words = f"{COMMON_TAGS} {extra}".split()
+        words = f"{common} {extra}".split()
         ASSETS_HOLIDAY[aid] = {"name": label, "type": HOLIDAY + kind, "tags": " ".join(dict.fromkeys(words)), "group": group}
 
 
@@ -40,6 +44,15 @@ _group("holiday_tree", "holiday_tree.py", (
      "gd-christmas-tree"),
     ("GD_ChristmasTree_02", "Christmas tree, snowy", "tree", "tree fir snow bare stand outdoor green white", "gd-christmas-tree"),
 ))
+
+_group("holiday_pumpkin", "holiday_pumpkin.py", (
+    ("GD_Pumpkin_01", "Carved pumpkin, friendly", "pumpkin", "jack-o-lantern carved glow candle lid smile orange", "gd-pumpkin"),
+    ("GD_Pumpkin_02", "Carved pumpkin, scary", "pumpkin", "jack-o-lantern carved glow candle lid teeth orange", "gd-pumpkin"),
+    ("GD_Pumpkin_03", "Carved pumpkin, crooked", "pumpkin", "jack-o-lantern carved glow candle lid orange", "gd-pumpkin"),
+    ("GD_Pumpkin_04", "Pumpkin, uncarved", "pumpkin", "whole porch orange", "gd-pumpkin"),
+    ("GD_PumpkinHead_01", "Pumpkin head", "pumpkin-head", "scarecrow mask jack-o-lantern orange wearable", None),
+    ("FM_Scarecrow_02", "Scarecrow with pumpkin head", "scarecrow", "field straw jack-o-lantern yard", "fm-scarecrow"),
+), HALLOWEEN_TAGS)
 
 # the multicolor strings, with every bulb a paint part of its own
 _BULBS = tuple(f"{nth} bulbs" for nth in ("First", "Second", "Third", "Fourth", "Fifth"))

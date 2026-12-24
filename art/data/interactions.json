@@ -30887,6 +30887,102 @@
     }
    }
   },
+  "GD_Pumpkin_01": {
+   "parts": {
+    "Lid": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.228
+     ],
+     "limit": 0.2,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Candle": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.11
+     ],
+     "colour": "warm",
+     "range": 1.6,
+     "intensity": 0.6,
+     "flicker": true,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "GD_Pumpkin_02": {
+   "parts": {
+    "Lid": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.228
+     ],
+     "limit": 0.2,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Candle": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.11
+     ],
+     "colour": "warm",
+     "range": 1.6,
+     "intensity": 0.6,
+     "flicker": true,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
+  "GD_Pumpkin_03": {
+   "parts": {
+    "Lid": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.228
+     ],
+     "limit": 0.2,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Candle": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.11
+     ],
+     "colour": "warm",
+     "range": 1.6,
+     "intensity": 0.6,
+     "flicker": true,
+     "when": "on",
+     "shape": "point"
+    }
+   }
+  },
   "GD_Radio_CB_01": {
    "parts": {},
    "slots": {},
