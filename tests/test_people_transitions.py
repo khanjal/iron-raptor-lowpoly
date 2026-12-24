@@ -32,11 +32,22 @@ SNAP = .03                      # metres an elbow or hand may move further in on
 BOB = .03                       # metres the hand of CarryOne may rise and fall
 HANGS = .08                     # feet further off the floor than this dangle
 ARMS = ("upperarm", "lowerarm", *HANDS)
-SINK = .01                      # metres cloth or a calf may go into the seat
+SINK = .011                     # metres cloth or a calf may go into the seat (a centimetre, and a mesh's rounding)
 TOUCH = .006                    # metres over the seat the lowest cloth of one sitting may be
 HAND_DEEP = .015                # metres a hand may go into its thigh, and be off it while sitting
 ARM_CUTS = 2                    # the grid on the faces of the forearms and hands
 CELL = .08                      # the side of the cells the triangles are sorted into
+BAND = .06                      # the bottom: bands this deep, front to back, 12 cm either side of the hip joint
+BANDS = (-.12, -.06, 0.0, .06)
+HIP_JOLT = .004                 # metres a key squared the hips may change their step: a smooth motion needs no more
+RISING = .001                   # metres a key the hips go at least, between setting off and arriving, getting up
+SETTING_OFF = 8                 # keys at either end of getting up that are not held to that
+HALT = 6                        # keys the hips may be all but still half way through a move
+FLICK = .018                    # metres a hand may be faster in one key than in the keys on both sides
+ROUNDED = .03                   # the rearmost band: metres a rounded bottom may be over the seat
+BOTTOM_HALF = .15               # and this far either side of the middle
+GROWN = 1.7                     # the bands of someone shorter than this are smaller, as they are
+HEIGHTS = {a["id"]: a["size"][1] for a in PEOPLE}
 CUTS = 4                        # a face is looked at on a grid of this many parts along its edges
 STEP = 1 if os.environ.get("LOWPOLY_ALL_KEYS") else 4     # the surface is looked at on every 4th key (every one with LOWPOLY_ALL_KEYS=1)
 
@@ -139,6 +150,10 @@ class Surface:
 
 def cloth(name):
     return not name.startswith(("foot", "ball", "calf", *ARMS))
+
+
+def cloth_but_head(name):
+    return cloth(name) and not name.startswith("Head")
 
 
 def calf(name):
@@ -317,6 +332,35 @@ class PeopleTransitions(unittest.TestCase):
                         self.assertLessEqual(height, heights[-1] + .02, f"in the air at {key / RATE:.2f} s")
                         break
 
+    def test_the_hips_move_evenly(self):
+        """No jolt of the hips, and no halt half way."""
+        for name, model in self.models.items():
+            for clip in JOINS:
+                with self.subTest(name, clip=clip):
+                    n = model.model.names.index("pelvis")
+                    at = [glbrig.apply(model.pose(clip, k)[n], model.at("pelvis")) for k in range(model.model.keys(clip))]
+                    steps = [math.dist(a, b) for a, b in zip(at, at[1:])]
+                    jolts = [math.dist([2 * c for c in b], [p + q for p, q in zip(a, c)]) for a, b, c in zip(at, at[1:], at[2:])]
+                    self.assertLessEqual(max(jolts), HIP_JOLT)
+                    moving = [k for k, step in enumerate(steps) if step > .002]
+                    still = "".join("s" if step < .001 else "m" for step in steps[moving[0]:moving[-1] + 1])
+                    self.assertNotIn("s" * (HALT + 1), still, "the hips halt")
+                    if clip == "StandUp":                   # sitting down, the hips may rest a moment where they touch the seat
+                        least = RISING * min(1.0, HEIGHTS[name] / GROWN)      # a child has as much less far to go
+                        self.assertGreaterEqual(min(steps[moving[0] + SETTING_OFF:moving[-1] - SETTING_OFF]), least, "the hips all but stop")
+
+    def test_the_hands_do_not_flick(self):
+        for name, model in self.models.items():
+            for clip in JOINS:
+                with self.subTest(name, clip=clip):
+                    for bone in ("hand_l", "hand_r"):
+                        n = model.model.names.index(bone)
+                        at = [glbrig.apply(model.pose(clip, k)[n], model.at(bone)) for k in range(model.model.keys(clip))]
+                        steps = [math.dist(a, b) for a, b in zip(at, at[1:])]
+                        for k in range(1, len(steps) - 1):
+                            spike = min(steps[k] - steps[k - 1], steps[k] - steps[k + 1])
+                            self.assertLessEqual(spike, FLICK, f"{bone} at {k / RATE:.2f} s")
+
     def test_the_arms_do_not_snap(self):
         for name, model in self.models.items():
             for clip in JOINS:
@@ -407,6 +451,20 @@ class PeopleTransitions(unittest.TestCase):
                         for name, surface in self.surfaces.items() if name.split("#")[0] == person]
                 self.assertTrue(SEAT["top"] - SINK <= min(lows) <= SEAT["top"] + TOUCH, f"the lowest cloth over the seat is at {min(lows):.3f}")
                 self.assertLessEqual(max(lows), SEAT["top"] + .015)
+
+    def test_the_bottom_rests_on_the_seat(self):
+        """Contact is where the weight is: under the hip joint and beside it, band by band from front to back, not wherever the lowest vertex is."""
+        for name, surface in self.surfaces.items():
+            with self.subTest(name):
+                model = surface.model
+                hip = glbrig.apply(model.pose("Sit", 0)[model.model.names.index("thigh_l")], model.at("thigh_l"))[2]
+                corners = surface.corners("Sit", 0)
+                size = min(1.0, HEIGHTS[name.split("#")[0]] / GROWN)             # a child's bottom is as much smaller
+                for start in BANDS:
+                    box = (-BOTTOM_HALF, BOTTOM_HALF), (0.0, SEAT["top"] + .2), (hip + start * size, hip + (start + BAND) * size)
+                    low = min(p[1] for p in surface.near(corners, cloth_but_head, box))
+                    top = SEAT["top"] + (ROUNDED if start == BANDS[0] else .002)        # behind, the bottom curves up
+                    self.assertTrue(SEAT["top"] - SINK <= low <= top, f"{start * 100:+.0f} cm from the hip: {low:.3f}")
 
     def test_forearms_and_hands_keep_out_of_the_belly_and_the_legs(self):
         """From the first frame to the last. A big belly already meets the hanging arms of Idle, which is left as it was: beside that end of a

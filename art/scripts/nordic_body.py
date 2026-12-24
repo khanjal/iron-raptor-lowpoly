@@ -402,6 +402,7 @@ def assemble(key, coll):
     top, low = max(v.co.z for v in mesh.data.vertices), min(v.co.z for v in mesh.data.vertices)
     scale = height / (top - low)
     rig.scale = (scale, scale, scale)
+    rig["soft_seat"] = True
     return mesh, rig, scale
 
 
