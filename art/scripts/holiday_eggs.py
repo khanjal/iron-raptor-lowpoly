@@ -39,7 +39,12 @@ class Pattern:
 
 
 def _zigzag(rows, size):
-    return lambda row, column: (size if column % 2 else -size) if row in rows else 0.0
+    def offset(row, column):
+        if row not in rows:
+            return 0.0
+        return size if column % 2 else -size
+
+    return offset
 
 
 def _waves(rows, size):

@@ -150,7 +150,9 @@ def hat_dots():
 @piece("HatZigzag")
 def hat_zigzag():
     def wave(row, column):
-        return 0.0 if row in (0, 7) else (0.04 if column % 2 else -0.04)
+        if row in (0, 7):
+            return 0.0
+        return 0.04 if column % 2 else -0.04
 
     return _party_hat("GD_PartyHat_03", EVEN, lambda i, _j: ("grape_purple", "tile_green", "fabric_mustard")[i % 3], "fabric_mustard",
                       wave=wave)
