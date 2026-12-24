@@ -1,0 +1,218 @@
+{
+ "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
+ "id": "GB_MobileHome_Single_01",
+ "space": "blender",
+ "parts": {
+  "SkirtPanel": {
+   "kind": "hinge",
+   "axis": "x",
+   "pivot": [
+    0.0,
+    2.438,
+    0.0
+   ],
+   "limit": -90.0,
+   "rest": 0.0
+  },
+  "MainDoor": {
+   "kind": "hinge",
+   "axis": "z",
+   "pivot": [
+    -2.243,
+    -2.462,
+    0.95
+   ],
+   "limit": -95.0,
+   "rest": 0.0
+  },
+  "BackDoor": {
+   "kind": "hinge",
+   "axis": "z",
+   "pivot": [
+    4.243,
+    2.238,
+    0.95
+   ],
+   "limit": 95.0,
+   "rest": 0.0
+  },
+  "DoorBedroom1": {
+   "kind": "hinge",
+   "axis": "z",
+   "pivot": [
+    -5.472,
+    -1.137,
+    0.95
+   ],
+   "limit": -95.0,
+   "rest": 0.0
+  },
+  "DoorBath": {
+   "kind": "hinge",
+   "axis": "z",
+   "pivot": [
+    -4.633,
+    -0.918,
+    0.95
+   ],
+   "limit": 95.0,
+   "rest": 0.0
+  },
+  "DoorBedroom2": {
+   "kind": "hinge",
+   "axis": "z",
+   "pivot": [
+    5.472,
+    -1.683,
+    0.95
+   ],
+   "limit": -95.0,
+   "rest": 0.0
+  }
+ },
+ "slots": {
+  "Room_Bedroom1": {
+   "position": [
+    -7.15,
+    0.0,
+    0.95
+   ],
+   "size": [
+    3.38,
+    4.38,
+    2.5
+   ],
+   "part": null
+  },
+  "Room_Hall": {
+   "position": [
+    -4.1,
+    -1.62,
+    0.95
+   ],
+   "size": [
+    2.48,
+    1.14,
+    2.5
+   ],
+   "part": null
+  },
+  "Room_Bath": {
+   "position": [
+    -4.1,
+    0.63,
+    0.95
+   ],
+   "size": [
+    2.48,
+    3.12,
+    2.5
+   ],
+   "part": null
+  },
+  "Room_Living": {
+   "position": [
+    -0.1,
+    0.0,
+    0.95
+   ],
+   "size": [
+    5.28,
+    4.38,
+    2.5
+   ],
+   "part": null
+  },
+  "Room_Kitchen": {
+   "position": [
+    4.0,
+    0.0,
+    0.95
+   ],
+   "size": [
+    2.68,
+    4.38,
+    2.5
+   ],
+   "part": null
+  },
+  "Room_Bedroom2": {
+   "position": [
+    7.15,
+    0.0,
+    0.95
+   ],
+   "size": [
+    3.38,
+    4.38,
+    2.5
+   ],
+   "part": null
+  }
+ },
+ "traits": [
+  "power"
+ ],
+ "emitters": {
+  "Light_PorchFront": {
+   "kind": "light",
+   "position": [
+    -0.65,
+    -2.525,
+    2.85
+   ],
+   "colour": "warm",
+   "range": 4.0,
+   "intensity": 1.0,
+   "flicker": false,
+   "when": "on",
+   "shape": "point"
+  },
+  "Switch_PorchFront": {
+   "kind": "switch",
+   "position": [
+    -0.65,
+    -2.525,
+    2.85
+   ],
+   "controls": [
+    "PorchFront"
+   ],
+   "action": "toggle",
+   "by": [
+    "human",
+    "alien"
+   ]
+  },
+  "Light_PorchBack": {
+   "kind": "light",
+   "position": [
+    4.55,
+    2.525,
+    2.85
+   ],
+   "colour": "warm",
+   "range": 4.0,
+   "intensity": 1.0,
+   "flicker": false,
+   "when": "on",
+   "shape": "point"
+  },
+  "Switch_PorchBack": {
+   "kind": "switch",
+   "position": [
+    4.55,
+    2.525,
+    2.85
+   ],
+   "controls": [
+    "PorchBack"
+   ],
+   "action": "toggle",
+   "by": [
+    "human",
+    "alien"
+   ]
+  }
+ }
+}

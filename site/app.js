@@ -3,7 +3,7 @@ import { Viewer } from './viewer.js';
 import { reportWords } from './report.js';
 import { Panel, el, partNames } from './panel.js';
 import { insets } from './framing.js';
-import { placeIn, keyStep, swipeStep, loadAhead } from './browse.js';
+import { placeIn, keyStep, swipeStep, loadAhead, oneSpelling, tally } from './browse.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -17,17 +17,14 @@ const FEATURES = [['animated', 'Animated (clips)', (a) => a.clips.length > 0], [
 
 const state = {
   assets: [], byId: new Map(), was: new Map(), wantPaint: null, wantTheme: null, themes: {}, glow: [], common: [], max: false,
-  q: '', category: '', tags: new Set(), features: new Set(),
-  current: null, loaded: null, viewer: null, expanded: new Set(), list: [], browsed: false,
+  carry: null, q: '', category: '', tags: new Set(), features: new Set(),
+  current: null, loaded: null, viewer: null, expanded: new Set(), cards: [], list: [], browsed: false,
 };
 
 // The panel is there before the viewer: the other versions of a model are links that work without WebGL.
-const panel = new Panel({ onOpen: (id) => open(id), themes: () => state.themes, common: () => state.common });
+const panel = new Panel({ onOpen: (id) => open(id), onPartner: (id) => openPartner(id), themes: () => state.themes, common: () => state.common });
 state.optionWords = () => panel.optionWords();
 state.lookWords = () => panel.lookWords();
-
-// "gray" and "grey" are one word, in the search box and in a tag link.
-const oneSpelling = (s) => s.replaceAll('grey', 'gray');
 
 // ---- data -------------------------------------------------------------------------------------------------------------------------------
 // The manifest, or null (with the reason on the page) when it cannot be loaded.
@@ -72,35 +69,33 @@ async function init() {
 }
 
 // ---- filtering --------------------------------------------------------------------------------------------------------------------------
-function matchesQuery(a) {
-  for (const t of oneSpelling(state.q.toLowerCase()).split(/\s+/).filter(Boolean)) if (!a.haystack.includes(t)) return false;
-  return true;
+function filters() {
+  const features = FEATURES.map(([id, , has]) => ({ id, has, on: state.features.has(id) }));
+  return { q: state.q, category: state.category, tags: state.tags, features };
 }
 
-function inCategory(a) {
-  return a.type === state.category || a.type.startsWith(state.category + '/');
-}
-
-function matches(a, skip = {}) {
-  if (!skip.q && state.q && !matchesQuery(a)) return false;
-  if (!skip.category && state.category && !inCategory(a)) return false;
-  for (const t of state.tags) if (skip.tag !== t && !a.tags.includes(t)) return false;
-  for (const f of state.features) if (skip.feature !== f && !FEATURES.find((x) => x[0] === f)[2](a)) return false;
-  return true;
-}
-
+// Every keystroke comes through here: all counts come from one pass over the models, and the cards stay in the page and are only shown or hidden.
 function render() {
-  const list = state.assets.filter((a) => matches(a));
-  state.list = list;
-  const grid = $('grid');
-  grid.replaceChildren(...list.map(card));
-  $('count').textContent = list.length === state.assets.length ? `${list.length} models` : `${list.length} of ${state.assets.length} models`;
-  $('empty').hidden = list.length > 0;
+  const found = tally(state.assets, filters());
+  state.list = found.list;
+  showCards(new Set(found.list));
+  $('count').textContent = found.list.length === state.assets.length ? `${found.list.length} models` : `${found.list.length} of ${state.assets.length} models`;
+  $('empty').hidden = found.list.length > 0;
   const active = state.q || state.category || state.tags.size || state.features.size;
   $('clear').hidden = !active;
-  updateTree();
-  updateChips();
+  updateTree(found.categories);
+  updateChips(found);
   if (state.current) syncSteps();
+}
+
+function showCards(shown) {
+  if (!state.cards.length) {
+    state.cards = state.assets.map(card);
+    state.cards.forEach((li, i) => { li.hidden = !shown.has(state.assets[i]); });
+    $('grid').replaceChildren(...state.cards);
+    return;
+  }
+  state.cards.forEach((li, i) => { const hide = !shown.has(state.assets[i]); if (li.hidden !== hide) li.hidden = hide; });
 }
 
 function card(a) {
@@ -157,18 +152,6 @@ function toggleExpand(path, force) {
   updateTree();
 }
 
-// How many models each category path holds under the other filters (so the tree shows where the current search has results).
-function categoryCounts() {
-  const counts = new Map();
-  for (const a of state.assets) {
-    if (!matches(a, { category: true })) continue;
-    const parts = a.type.split('/');
-    for (let i = 1; i <= parts.length; i++) { const p = parts.slice(0, i).join('/'); counts.set(p, (counts.get(p) || 0) + 1); }
-    counts.set('', (counts.get('') || 0) + 1);
-  }
-  return counts;
-}
-
 // Keep the chosen category's ancestors open.
 function expandAncestors() {
   if (!state.category) return;
@@ -178,15 +161,15 @@ function expandAncestors() {
 
 function updateNode(b, counts) {
   const p = b.dataset.path;
-  b.querySelector('.n').textContent = counts.get(p) || 0;
+  setText(b.querySelector('.n'), counts.get(p) || 0);
   b.setAttribute('aria-current', p === state.category ? 'true' : 'false');
   b.style.opacity = counts.get(p) ? '' : '.45';
   const caret = b.querySelector('.caret');
   if (caret.textContent) caret.textContent = state.expanded.has(p) ? '▾' : '▸';
 }
 
-function updateTree() {
-  const counts = categoryCounts();
+function updateTree(counts = state.counts) {
+  state.counts = counts;
   expandAncestors();
   for (const b of $('tree').querySelectorAll('.node')) updateNode(b, counts);
   for (const ul of $('tree').querySelectorAll('ul[data-for]')) ul.hidden = !state.expanded.has(ul.dataset.for);
@@ -235,20 +218,22 @@ function featureChip(id) {
   return el('button', { class: 'chip', type: 'button', 'data-feature': id, 'aria-pressed': 'false', onclick: () => toggleFeature(id) }, f[1], el('span', { class: 'n' }));
 }
 
-function updateChips() {
+// The number on a chip is how many models a click on it would leave (or, if it is on, how many it leaves now).
+function updateChips({ tags, features }) {
   for (const c of $('chips').querySelectorAll('.chip')) {
     const tag = c.dataset.tag, feat = c.dataset.feature;
     const on = tag ? state.tags.has(tag) : state.features.has(feat);
-    c.setAttribute('aria-pressed', on);
-    // how many models match with this chip added (or, if it is on, with it taken off): tells the visitor what a click would give
-    let n = 0;
-    for (const a of state.assets) {
-      if (tag ? !matches(a, { tag }) || !a.tags.includes(tag) : !matches(a, { feature: feat }) || !FEATURES.find((x) => x[0] === feat)[2](a)) continue;
-      n++;
-    }
-    c.querySelector('.n').textContent = n;
+    const n = (tag ? tags.get(tag) : features.get(feat)) || 0;
+    if (c.getAttribute('aria-pressed') !== String(on)) c.setAttribute('aria-pressed', on);
+    setText(c.querySelector('.n'), n);
     c.classList.toggle('zero', n === 0 && !on);
   }
+}
+
+// Writes only what changed: there are thousands of chips.
+function setText(node, value) {
+  const text = String(value);
+  if (node.textContent !== text) node.textContent = text;
 }
 
 function toggleTag(t) { state.tags.has(t) ? state.tags.delete(t) : state.tags.add(t); writeUrlState(); render(); }
@@ -313,6 +298,13 @@ function updateReportLinks() {
 function open(id) {
   if (location.hash.slice(1) !== id) location.hash = id; // hashchange does the rest
   else syncFromHash();
+}
+
+// A body's first-person hands, or the hands' body, in the colors chosen on this one.
+function openPartner(id) {
+  state.carry = state.loaded === state.current ? { id, ...panel.look() } : null;
+  if (state.carry) history.replaceState({ ...panel.look(), id: state.current }, '');   // so that the browser's Back brings the colors back
+  open(id);
 }
 
 // The model named in the address. A hash that does not decode (#%E0%) is left as it is: an unknown id.
@@ -384,7 +376,7 @@ function browse(step) {
 // Closed after browsing: the list comes back at the model that was shown last, not at the one that was opened.
 function returnToCard(id) {
   const button = document.querySelector(`.card[data-id="${CSS.escape(id)}"] button`);
-  if (!button) return;
+  if (!button || button.parentElement.hidden) return;   // the filters leave it out
   button.parentElement.scrollIntoView({ block: 'nearest' });
   button.focus({ preventScroll: true });
 }
@@ -448,10 +440,12 @@ async function loadModel(a) {
     $('status').textContent = '';
     stage.classList.remove('loading');
     const now = scrollPlace(); // the person may have scrolled while it loaded
-    panel.render(a, info, { paint: state.wantPaint, theme: state.wantTheme });
+    const carried = [state.carry, history.state].find((c) => c?.id === a.id);
+    panel.render(a, info, carried || { paint: state.wantPaint, theme: state.wantTheme });
+    if (history.state) history.replaceState(null, ''); // used once: a reload after "Start over" must not bring the old colors back
     state.viewer.refit(); // the hint may take two lines now
     scrollTo(now);
-    state.wantPaint = state.wantTheme = null;
+    state.wantPaint = state.wantTheme = state.carry = null;
     state.loaded = a.id;
     updateReportLinks();
     loadAhead(place().next?.glb);
@@ -465,7 +459,7 @@ async function loadModel(a) {
 // A breadcrumb click: close the viewer and show that category, opened in the tree like a click there. The filters the model passes (search, tags, features) are kept;
 // if it does not pass them (a deep link with a query, a variant that lacks the tag) they are cleared, so the grid is never empty or hiding the model.
 function jumpToCategory(a, path) {
-  if (!matches(a, { category: true })) { state.q = ''; $('search').value = ''; state.tags.clear(); state.features.clear(); }
+  if (!tally([a], { ...filters(), category: '' }).list.length) { state.q = ''; $('search').value = ''; state.tags.clear(); state.features.clear(); }
   state.category = path;
   if ($('tree').querySelector(`ul[data-for="${CSS.escape(path)}"]`)) state.expanded.add(path);
   writeUrlState();
@@ -521,7 +515,14 @@ function lightsText(n) {
 }
 
 // ---- wiring -----------------------------------------------------------------------------------------------------------------------------
-$('search').addEventListener('input', (e) => { state.q = e.target.value.trim(); writeUrlState(); render(); });
+let urlLater = 0;   // the address follows when the typing pauses: browsers limit how often it may change
+$('search').addEventListener('input', (e) => {
+  state.q = e.target.value.trim();
+  render();
+  clearTimeout(urlLater);
+  urlLater = setTimeout(writeUrlState, 300);
+});
+$('search').addEventListener('change', () => { clearTimeout(urlLater); writeUrlState(); });   // leaving the box: before a card opened from it makes a new history entry
 $('clear').addEventListener('click', () => { state.q = ''; state.category = ''; state.tags.clear(); state.features.clear(); $('search').value = ''; writeUrlState(); render(); });
 $('home').addEventListener('click', (e) => { e.preventDefault(); $('clear').click(); closeViewer(); });
 $('filters-toggle').addEventListener('click', () => {

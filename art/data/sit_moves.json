@@ -1,0 +1,181 @@
+{
+ "_about": {
+  "what": "How each person sits down on a chair and gets up, one entry per model id. Clips SitDown, Sit and StandUp of the model.",
+  "units": "metres in the world, at the model's own size (no further scaling), and seconds from the start of the clip",
+  "axes": "distances are along the person's facing direction: in the GLB +z is forward (Blender -y); up is +y. Positive means forward.",
+  "before": "the person stands with the root on the floor, back to the chair, facing away from it; the chair's centre is (offset - chair) behind the root",
+  "offset": "how far BEHIND the standing root the Sit root is. Play SitDown at the standing root; when it ends, move the root back by offset and start Sit. To get up, move the root forward by offset and start StandUp.",
+  "chair": "the chair seat's centre, measured forward from the Sit root (negative: behind it)",
+  "seat": "the seat top's height above the floor; the measurements hold for a seat 0.42 m wide (x) and 0.404 m deep, with the backrest's face 0.164 m behind its centre",
+  "dangle": "true: legs too short to keep the feet down: they leave the floor in SitDown and StandUp; sitting, the toes reach down where they can (nothing to do; it is in the clips)",
+  "events": "SitDown seat: the weight reaches the seat. StandUp off: the body leaves the seat."
+ },
+ "GP_Deputy_01": {
+  "offset": 0.28883,
+  "seat": 0.45,
+  "chair": -0.0405,
+  "dangle": false,
+  "events": {
+   "SitDown": {
+    "seat": 1.0
+   },
+   "StandUp": {
+    "off": 0.68
+   }
+  }
+ },
+ "GP_FarmerKid_01": {
+  "offset": 0.2576,
+  "seat": 0.45,
+  "chair": -0.0674,
+  "dangle": true,
+  "events": {
+   "SitDown": {
+    "seat": 1.0
+   },
+   "StandUp": {
+    "off": 0.68
+   }
+  }
+ },
+ "GP_FarmerSpouse_01": {
+  "offset": 0.41349,
+  "seat": 0.45,
+  "chair": -0.0017,
+  "dangle": true,
+  "events": {
+   "SitDown": {
+    "seat": 1.0
+   },
+   "StandUp": {
+    "off": 0.68
+   }
+  }
+ },
+ "GP_Farmer_01": {
+  "offset": 0.27549,
+  "seat": 0.45,
+  "chair": -0.0863,
+  "dangle": true,
+  "events": {
+   "SitDown": {
+    "seat": 1.0
+   },
+   "StandUp": {
+    "off": 0.68
+   }
+  }
+ },
+ "GP_FbiAgentF_01": {
+  "offset": 0.26555,
+  "seat": 0.45,
+  "chair": -0.0475,
+  "dangle": true,
+  "events": {
+   "SitDown": {
+    "seat": 1.0
+   },
+   "StandUp": {
+    "off": 0.68
+   }
+  }
+ },
+ "GP_FbiAgent_01": {
+  "offset": 0.27376,
+  "seat": 0.45,
+  "chair": -0.0692,
+  "dangle": false,
+  "events": {
+   "SitDown": {
+    "seat": 1.0
+   },
+   "StandUp": {
+    "off": 0.68
+   }
+  }
+ },
+ "GP_Grandparent_01": {
+  "offset": 0.26686,
+  "seat": 0.45,
+  "chair": -0.0472,
+  "dangle": false,
+  "events": {
+   "SitDown": {
+    "seat": 1.0
+   },
+   "StandUp": {
+    "off": 0.68
+   }
+  }
+ },
+ "GP_Mib_01": {
+  "offset": 0.26226,
+  "seat": 0.45,
+  "chair": -0.0848,
+  "dangle": false,
+  "events": {
+   "SitDown": {
+    "seat": 1.0
+   },
+   "StandUp": {
+    "off": 0.68
+   }
+  }
+ },
+ "GP_Nordic_01": {
+  "offset": 0.27393,
+  "seat": 0.45,
+  "chair": -0.0564,
+  "dangle": false,
+  "events": {
+   "SitDown": {
+    "seat": 1.0
+   },
+   "StandUp": {
+    "off": 0.68
+   }
+  }
+ },
+ "GP_Sheriff_01": {
+  "offset": 0.2566,
+  "seat": 0.45,
+  "chair": -0.101,
+  "dangle": false,
+  "events": {
+   "SitDown": {
+    "seat": 1.0
+   },
+   "StandUp": {
+    "off": 0.68
+   }
+  }
+ },
+ "GP_Waitress_01": {
+  "offset": 0.38845,
+  "seat": 0.45,
+  "chair": -0.0306,
+  "dangle": true,
+  "events": {
+   "SitDown": {
+    "seat": 1.0
+   },
+   "StandUp": {
+    "off": 0.68
+   }
+  }
+ },
+ "GP_Worker_01": {
+  "offset": 0.25714,
+  "seat": 0.45,
+  "chair": -0.0982,
+  "dangle": true,
+  "events": {
+   "SitDown": {
+    "seat": 1.0
+   },
+   "StandUp": {
+    "off": 0.68
+   }
+  }
+ }
+}

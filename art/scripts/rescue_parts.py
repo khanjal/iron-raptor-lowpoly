@@ -16,15 +16,16 @@ import vehicle_lamps as lamp
 COUNTRIES = {
     "us": {
         "words": {"ambulance": "AMBULANCE", "fire": "FIRE"},
-        "lamps": {"main": ("cloth_red", "red"), "front_centre": ("paint_white", "cool"), "rear_centre": ("orange_cat", "amber")},
-        "ambulance_paint": {"orange": ("paint_white", "food_orange", "book_blue"), "red": ("paint_white", "cloth_red", "cloth_red"),
-                            "blue": ("paint_white", "truck_blue", "book_blue")},
+        "lamps": {"main": ("cloth_red", "red"), "front_centre": ("label_white", "cool"), "rear_centre": ("orange_cat", "amber")},
+        "ambulance_paint": {"orange": ("paint_white", "food_orange", "book_blue"), "red": ("paint_white", "label_red", "label_red"),
+                            "blue": ("paint_white", "book_blue", "book_blue")},
         "fire_paint": {"red": ("label_red", "paint_white", "gold")},         # body, stripe, lettering
     },
 }
 US = COUNTRIES["us"]
 
 LIP = fv.BLK
+SHINE = 1.0                           # a lit warning lamp keeps its own color, not brightened past it
 ARCH_GAP = 0.075                      # between a tyre and its arch
 WALL = 0.05
 SKIN = 0.04                           # a flush door's thickness
@@ -299,7 +300,7 @@ def lamp_box(p, role, pos, size, rear=False):
         p.box(colour, pos, size)
     at = [pos[0], pos[1], pos[2]]
     at[thin] += way * (size[thin] / 2 + 0.03)
-    lamp.marker(p, f"Lamp{len(p.emitters) + 1}", side, tuple(round(c, 3) for c in at), glow, 1.0, 0.04)
+    lamp.marker(p, f"Lamp{len(p.emitters) + 1}", side, tuple(round(c, 3) for c in at), glow, 1.0, 0.04, shine=SHINE)
 
 
 # ----- cabs -----------------------------------------------------------------------------------------------------------------------

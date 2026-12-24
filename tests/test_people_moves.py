@@ -21,6 +21,14 @@ STRAY = .005                                       # metres a planted foot may c
 LIFTED = .002                                      # metres the lower sole may be off the floor in a walk or standing: a shoe's roll between two keys
 
 
+CARRIAGE = json.loads((ROOT / "art" / "data" / "gaits.json").read_text(encoding="utf-8"))["_carriage"]
+
+
+def stride_of(asset):
+    """The share of the usual step this one takes (1: all of it)."""
+    return CARRIAGE.get(asset["id"], {}).get("stride", 1.0)
+
+
 def scale_of(model):
     """The rig's uniform size (1: an adult)."""
     return next((node["scale"][0] for node in model.model.doc["nodes"] if node.get("name", "").endswith("_Rig") and "scale" in node), 1.0)
@@ -89,8 +97,9 @@ class PeopleMoves(unittest.TestCase):
         for asset, model in self.people:
             for clip in GAITS:
                 with self.subTest(asset["id"], clip=clip):
-                    self.assertAlmostEqual(asset["gaits"][clip]["speed"], stated[clip] * scale_of(model), delta=.01)
-                    self.assertAlmostEqual(stance_speed(model, clip) / stated[clip], 1.0, delta=.03)
+                    pace = stated[clip] * stride_of(asset)
+                    self.assertAlmostEqual(asset["gaits"][clip]["speed"], pace * scale_of(model), delta=.01)
+                    self.assertAlmostEqual(stance_speed(model, clip) / pace, 1.0, delta=.03)
 
     def test_planted_feet_keep_pace_and_stay_above_the_floor(self):
         for asset, model in self.people:
