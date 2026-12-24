@@ -44,7 +44,8 @@ BACKREST = 0.119                        # from the backside to the chair's middl
 BACK_TOP = 0.82                         # the backrest's top
 SHAPE = "Seated"                        # the shape key of skirts and coats pressed flat (kit_people.flatten_seat)
 HAND_SINK = 0.004
-TRAILS = "seat_trails"                  # a mesh's list of the vertices of cloth that trails behind: cloaks, capes, the backs of long gowns
+TRAILS = "seat_trails"                  # a mesh's list of the vertices of cloth that trails behind, free of the legs: cloaks, capes, drapes
+HEMS = "seat_hems"                      # ... and of long skirts, which are moved as that is sitting, and stand between the legs and a seat
 UNDER_KNEES = 0.08                      # ahead of the chair's middle: what the calves lead, from here on, hangs in front of the seat
 NEAR_EDGE = 0.15                        # ... and what the thighs lead goes on over the front edge from here on
 BEHIND_SEAT = 0.06                      # trailing cloth lies on the seat from this far behind its back edge; further back it hangs
@@ -69,12 +70,13 @@ ARC = 0.12                              # how high the hand swings on its way to
 HANGS = 0.08                            # feet further off the floor than this dangle
 
 
-def _marked(rig):
-    """Which vertices, over all of a rig's meshes in turn, are of cloth that trails behind (the mesh's TRAILS list)."""
+def _marked(rig, *lists):
+    """Which vertices, over all of a rig's meshes in turn, are in one of the mesh's lists."""
     marks = []
     for obj in clip_kit._meshes(rig):
         own = np.zeros(len(obj.data.vertices), dtype=bool)
-        own[list(obj.get(TRAILS, ()))] = True
+        for name in lists:
+            own[list(obj.get(name, ()))] = True
         marks.append(own)
     return np.concatenate(marks)
 
@@ -94,7 +96,8 @@ class Body:
         self.mesh = self.mesh_faces
         self.faces = np.array(faces)
         self.shares = np.array([(i, j, cuts - i - j) for i in range(cuts + 1) for j in range(cuts + 1 - i)]) / cuts
-        self.trailing = _marked(rig)[self.faces].all(axis=1).repeat(len(self.shares))     # points of cloth that trails: not what the sitter sits by
+        of_faces = [_marked(rig, name)[self.faces].all(axis=1).repeat(len(self.shares)) for name in (TRAILS, HEMS)]
+        self.hems, self.loose = of_faces[1], of_faces[0] | of_faces[1]     # points of long skirts, and of all loose cloth: not what one sits by
         lead = np.array([self.skin.names[i] if i < len(self.skin.names) else "" for i in self.skin.dominant])
         corner = self.shares.argmax(axis=1)
         self.lead = lead[self.faces[:, corner]].ravel()
@@ -118,8 +121,8 @@ class Body:
         return lead[self.faces].any(axis=1)
 
     def of(self, *starts):
-        """Which points of the body and what fits it (trailing cloth aside) are led by a bone whose name starts so."""
-        return np.array([name.startswith(starts) for name in self.lead]) & ~self.trailing
+        """Which points of the body and what fits it (loose cloth aside) are led by a bone whose name starts so."""
+        return np.array([name.startswith(starts) for name in self.lead]) & ~self.loose
 
     def points(self):
         corners = self.skin.world()[self.faces]
@@ -311,7 +314,7 @@ def _over_seat(points, chair):
 def short_of(rig, body, chair):
     """How far (metres) the hips of the posed rig have to rise for nothing from the waist to the knees to be in the seat (<= 0: clear)."""
     points = body.points()
-    cloth = ~body.of("foot", "ball", "calf", "head", *ARMS, "thumb", "index", "middle", "ring", "pinky") & ~body.trailing
+    cloth = ~body.of("foot", "ball", "calf", "head", *ARMS, "thumb", "index", "middle", "ring", "pinky") & ~body.loose
     hip = rig.pose.bones["thigh_l"].head
     inside = cloth & (-points[:, 1] > -hip.y * rig.scale.x - TAIL) & _over_seat(points, chair) & (points[:, 2] > SEAT_TOP - 0.15)
     sink = SOFT_SINK if rig.get("soft_seat") else SEAT_SINK
@@ -378,7 +381,7 @@ def _trailing(rig, body, world, chair):
     """How each vertex of trailing cloth has to move, sitting, so that none of it goes through the chair: what is below the seat's top lies on it where
     the hips or thighs lead it, and hangs in front of the front edge where the calves do; what reaches the front edge goes over it; what is behind the
     back stays in front of the backrest. Moves in the world, one a vertex."""
-    marked = _marked(rig)
+    marked = _marked(rig, TRAILS, HEMS)
     skin = body.skin
     calf = np.array([(skin.names[i] if i < len(skin.names) else "").startswith(("calf", "foot")) for i in skin.dominant])
     height, ahead, out = world[:, 2], -world[:, 1], np.abs(world[:, 0])
@@ -389,7 +392,7 @@ def _trailing(rig, body, world, chair):
     over &= (ahead < chair + SEAT_FRONT + 0.006) & (out < SEAT_HALF + 0.03)
     behind = marked & (height >= SEAT_TOP) & (height < BACK_TOP + 0.04) & (ahead < chair - BACKREST_CLEAR) & (out < SEAT_HALF + 0.03)
     move = np.zeros_like(world)
-    move[lying, 2] = REST_AT + (height[lying] - REST_AT) * KEPT - height[lying]
+    move[lying, 2] = REST_AT + np.maximum((height[lying] - REST_AT) * KEPT, -0.003) - height[lying]
     move[over, 1] = -(chair + SEAT_FRONT + 0.006 + (ahead[over] - chair - UNDER_KNEES) * KEPT - ahead[over])
     move[behind, 1] = -(chair - BACKREST_CLEAR + (ahead[behind] - chair + BACKREST_CLEAR) * KEPT - ahead[behind])
     return move
@@ -472,7 +475,7 @@ def fit(rig, gp):
     gp.reset(rig)
     gp.standing(rig, 0.0)
     points = body.points()
-    band = body.of("calf", "thigh") & (points[:, 2] > LEG_BAND[0]) & (points[:, 2] < LEG_BAND[1])
+    band = (body.of("calf", "thigh") | body.hems) & (points[:, 2] > LEG_BAND[0]) & (points[:, 2] < LEG_BAND[1])
     stand_calf = float((-points[band, 1]).min())                    # the back of the legs at the seat's height
     found = {"lift": 0.0, "chair": 0.0, "offset": 0.0, "ankle": [0.0, 0.0], "dangle": False, "hang": False, "toe": 0.0, "lean": 0, "arm": [list(REST), list(REST)], "depth": [THIGH_DEEP[bool(rig.get("skirted"))]] * 2}
     soft = bool(rig.get("soft_seat"))

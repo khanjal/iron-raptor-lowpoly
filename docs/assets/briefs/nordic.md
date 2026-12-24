@@ -71,7 +71,7 @@ The suit (`porcelain`), side panels (`truck_blue`), trim (`siding_blue`), soles 
 - One mesh each, the shared skeleton and clips, one uniform scale to the height (to the crown of the skull, without the hair).
 - What is worn is one surface where it can be: shells, cuffs and gathers are places where it stands further out, and nothing under it is drawn.
 - **Nothing long is closed.** Gown, robe, coat and tails are split, and each half is weighted like the leg it hangs over.
-- **Sitting** (0.45 m seat): the shape key `Seated` presses what is under the hips onto the seat. Cloak, cape, gown and drape are listed as trailing (`seat_trails`): they lie on the seat or hang in front of it, never through it.
+- **Sitting** (0.45 m seat): the shape key `Seated` presses what is under the hips onto the seat. Cloak, cape and drape (`seat_trails`) and the gown's skirt (`seat_hems`) lie on the seat or hang in front of it, never through it.
 - **Long hair** lies on the back and goes with it on the Nordic, the Pilot and the Robed One; on the others it ends at the shoulders or above, but for the Scout's braid, which hangs in front.
 
 Each has its own face, body, height and stride, the Nordic's clips keyed on that body, and 2,400 to 2,800 triangles (the gown and the cape are the dearest).
@@ -81,12 +81,12 @@ Each has its own face, body, height and stride, the Nordic's clips keyed on that
 | Part | Size | Sits on |
 | --- | --- | --- |
 | head, neck, eyes, ears | as `GP_Nordic_01`, the head .15 to .18 wide | the neck, from inside the collar |
-| hair | from the hairline; longest to z 1.09 | skull, then back and chest, passing from head to chest gradually |
+| hair | from the hairline; longest to z 1.13 | skull, then back and chest, passing from head to chest gradually |
 | torso, arms, legs or coat | the Build's rows + 6 to 34 mm | the skeleton |
 | hands | five fingers | wrists, inside the cuffs |
 | boots | to z .10 to .47 | over the leg ends |
 | gown skirt | z 1.19 to .09, up to .52 wide | from the girdle, each half with its leg |
-| drape | z 1.49 to .36, up to .65 wide | the shoulders, behind the back |
+| drape | z 1.49 to .56, up to .60 wide | the shoulders, behind the back |
 | coat panels, robe, tails | z 1.05 to .22 | from the belt, each half with its leg |
 | shoulder shells | .13 to .18 long | the upper arm, turning with it |
 | the Captain's cape | z 1.49 to .68 | the left shoulder, behind the back |

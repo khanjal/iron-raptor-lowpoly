@@ -321,7 +321,7 @@ def _split_cloak(f, c):
         panel(f, sgn, skirt, (0, 1, 2, 3, 4), tunic, suit, c["line"], above=.62, gap=lambda z: (.004 + max(0, 1.0 - z) * .24, .004))
     belt(f, c["belt"], 1.030, 1.080, .022, (c["belt"], c["line"]))
     boots(f, c["boot"], c["sole"], .40)
-    trails(f, cloak, c)
+    loose(f, f.trails, cloak, c)
     r, y = f.neck_radius(), f.lean(1.5) + .004
     rings = []
     # (height, half width, depth in front, depth behind, how much lower its front falls)
@@ -335,11 +335,12 @@ def _split_cloak(f, c):
     f.s.loft(rings, lambda b, _k: c["cloak"] if b < 2 else c["lining"], SPINE, caps=(False, False))
 
 
-def trails(f, draw, *args):
-    """Draw a piece that trails behind, and note its vertices: sitting, they lie on the seat or hang clear of it (gp_seat._trailing)."""
+def loose(f, note, draw, *args):
+    """Draw loose cloth and note its vertices in `note` (f.trails, or f.hems for a long skirt): sitting, they lie on the seat or hang clear of it
+    (gp_seat._trailing)."""
     first = len(f.s.verts)
     draw(f, *args)
-    f.trails.update(range(first, len(f.s.verts)))
+    note.update(range(first, len(f.s.verts)))
 
 
 def cloak(f, c):
@@ -426,7 +427,7 @@ def drape(f, c):
     """One full length of cloth from the shoulders down the back to the calves, in three folds."""
     s = f.s
     # (height, half width, how far behind the back, how deep its folds)
-    rows = [(1.487, .158, .006, .000), (1.37, .208, .048, .010), (.96, .245, .085, .022), (.66, .285, .095, .030), (.36, .325, .110, .038)]
+    rows = [(1.487, .158, .006, .000), (1.37, .208, .048, .010), (.96, .245, .085, .022), (.74, .275, .092, .030), (.56, .300, .100, .034)]
     for _side, sgn in SIDES:
         s.part()
         walls = ([], [])
@@ -462,13 +463,13 @@ def _gown(f, c):
     hands(f)
     f.breeches([(1.07, .006), (.98, .006)], [(z, .004) for z in (.81, .485, .10)], lambda _z: c["under"])
     for _side, sgn in SIDES:
-        rows = [(1.185, .130, .122, .100, .000), (.93, .186, .128, .146, .010), (.70, .200, .134, .150, .017),
-                (.46, .224, .146, .160, .022), (.09, .262, .170, .186, .028)]
-        trails(f, fluted, sgn, c, rows)
+        rows = [(1.185, .130, .122, .100, .000), (.93, .186, .128, .132, .010), (.70, .200, .134, .124, .017),
+                (.46, .224, .146, .116, .022), (.09, .262, .170, .130, .028)]
+        loose(f, f.hems, fluted, sgn, c, rows)
     for side, sgn in SIDES:
         low_boot(f, side, sgn, (sgn * (f.leg_x() + .004), .80), (c["boot"], c["sole"]))
     collar(f, trim, .034, .008)
-    trails(f, drape, c)
+    loose(f, f.trails, drape, c)
 
 
 def half_cape(f, c):
@@ -524,7 +525,7 @@ def _captain(f, c):
             s.face((one[0][k], two[0][k], two[1][k], one[1][k]), trim)
     s.face((walls[-1][0][0], walls[-1][0][1], walls[-1][1][1], walls[-1][1][0]), trim)
     pauldron(f, "r", -1, (.150, .285), (.022, .058, .040), suit, trim, lambda x: f.arm_weight("r", x), arc=96)
-    trails(f, half_cape, c)
+    loose(f, f.trails, half_cape, c)
     boots(f, c["boot"], c["sole"], .47, cuff=trim)
     collar(f, trim, .040, .006)
 
