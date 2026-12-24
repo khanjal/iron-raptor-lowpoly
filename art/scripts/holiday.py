@@ -319,14 +319,17 @@ def _wrapped(p, size, wrapping, ribbon, band):
         faces.append((colour, [(w / 2, y0, 0), (w / 2, y1, 0), (w / 2, y1, h), (w / 2, y0, h)]))
         faces.append((colour, [(-w / 2, y1, 0), (-w / 2, y0, 0), (-w / 2, y0, h), (-w / 2, y1, h)]))
     leaf_lib.add(p, faces)
+    _ribbon_bow(p, ribbon, h, band)
+
+
+def _ribbon_bow(p, ribbon, h, band):
+    """Two loops and two ends lying on the lid, with a knot."""
     for side in (-1, 1):
         loop = [(side * x * band, 0, h + z * band) for x, z in ((0.15, 0.12), (0.8, 1.05), (1.75, 1.2), (2.2, 0.6), (1.75, 0.1),
                                                                (0.8, 0.08))]
         hol.band(p, ribbon, loop, band * 0.85, 0.006, closed=True)
-        for y in (-1, 1):                                       # the ends, lying on the lid
-            tail = [(side * band * 0.2, y * band * 0.1, h + 0.002), (side * band * 1.5, y * band * 1.6, h + 0.002)]
-            if y < 0:
-                _flat_end(p, ribbon, tail, band * 0.6)
+        tail = [(side * band * 0.2, -band * 0.1, h + 0.002), (side * band * 1.5, -band * 1.6, h + 0.002)]
+        _flat_end(p, ribbon, tail, band * 0.6)
     lib.block(p, ribbon, (-band * 0.3, -band * 0.48, h - 0.002), (band * 0.3, band * 0.48, h + band * 0.5), cut=band * 0.14)
 
 
