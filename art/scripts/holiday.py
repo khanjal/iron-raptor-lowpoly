@@ -53,6 +53,7 @@ def _bulb(p, at, across, number):
     lib.sweep(p, CORD, [at - way * 0.006, neck], 0.012, n=5)
     with p.part("Bulbs", pivot=(0, 0, 0), kind="lamp", limit=0):
         lib.sweep(p, BULBS[number % len(BULBS)], [neck - way * 0.004, neck + way * 0.022, neck + way * 0.052], [0.010, 0.019, 0.003], n=6)
+    return neck + way * 0.022
 
 
 def _run(p, a, b, sag, count, first=0):
@@ -60,8 +61,7 @@ def _run(p, a, b, sag, count, first=0):
     points = _cord(a, b, sag, 12)
     lib.sweep(p, CORD, points, 0.006, n=4)
     across = (b - a).cross(Vector((0, 0, 1))).normalized()
-    for k in range(count):
-        _bulb(p, _on_cord(points, (k + 0.5) / count), across, first + k)
+    return [_bulb(p, _on_cord(points, (k + 0.5) / count), across, first + k) for k in range(count)]
 
 
 def _coupler(p, at, way, female):
@@ -71,30 +71,31 @@ def _coupler(p, at, way, female):
     lib.sweep(p, CORD, [back, Vector(at)], 0.019 if female else 0.016, n=6)
 
 
-def _glow(p, pos, reach):
-    p.emit("light", "Bulbs", pos=pos, colour="warm", range=reach, intensity=0.5, flicker=False, when="on", shape="point")
+def _glow(p, bulb, reach):
+    """The light sits in one of the bulbs."""
+    p.emit("light", "Bulbs", pos=tuple(bulb), colour="warm", range=reach, intensity=0.5, flicker=False, when="on", shape="point")
     p.trait("power", "blackout")
 
 
 @piece("StringLights")
 def string_lights():
     p = Prop("GD_StringLights_01")
-    _run(p, (-0.96, 0, 0), (0.96, 0, 0), 0.14, 10)
+    bulbs = _run(p, (-0.96, 0, 0), (0.96, 0, 0), 0.14, 10)
     _coupler(p, (-1.0, 0, 0), (-1, 0, 0), False)
     _coupler(p, (1.0, 0, 0), (1, 0, 0), True)
-    _glow(p, (0, 0, -0.18), 2.5)
+    _glow(p, bulbs[5], 2.5)
     return p
 
 
 @piece("StringLightsCorner")
 def string_lights_corner():
     p = Prop("GD_StringLights_02")
-    _run(p, (-0.46, 0, 0), (0, 0, 0), 0.05, 3)
+    bulbs = _run(p, (-0.46, 0, 0), (0, 0, 0), 0.05, 3)
     _run(p, (0, 0, 0), (0, -0.46, 0), 0.05, 3, first=3)
     hol.ball(p, PIN, (0, 0, 0), 0.014, n=6)
     _coupler(p, (-0.5, 0, 0), (-1, 0, 0), False)
     _coupler(p, (0, -0.5, 0), (0, -1, 0), True)
-    _glow(p, (-0.1, -0.1, -0.1), 1.8)
+    _glow(p, bulbs[2], 1.8)
     return p
 
 
@@ -102,14 +103,14 @@ def string_lights_corner():
 def string_lights_end():
     p = Prop("GD_StringLights_03")
     end = 0.96
-    _run(p, (0.04, 0, 0), (end, 0, 0), 0.1, 5)
+    bulbs = _run(p, (0.04, 0, 0), (end, 0, 0), 0.1, 5)
     _coupler(p, (0, 0, 0), (-1, 0, 0), False)
     hol.ball(p, PIN, (end, 0, 0), 0.012, n=6)
     lib.sweep(p, CORD, [(end, 0, 0), (end + 0.04, 0, -0.14), (end + 0.03, 0, -0.36)], 0.006, n=4)
     lib.block(p, PLUG, (end + 0.005, -0.018, -0.43), (end + 0.055, 0.018, -0.355), cut=0.008)
     for x in (end + 0.017, end + 0.043):
         lib.block(p, PIN, (x - 0.003, -0.006, -0.458), (x + 0.003, 0.006, -0.428))
-    _glow(p, (end / 2, 0, -0.14), 2.0)
+    _glow(p, bulbs[2], 2.0)
     return p
 
 
@@ -237,15 +238,6 @@ def _top_hat(p, s):
     lib.tube(p, RED, "z", stations(((1.367, 0.121), (1.405, 0.123))), n=10)
 
 
-def _knit_cap(p, s):
-    def stations(rows):
-        return [(z * s, r * s, r * s, 0, 0) for z, r in rows]
-
-    lib.tube(p, "fabric_blue", "z", stations(((1.31, 0.143), (1.37, 0.128), (1.42, 0.095), (1.45, 0.04))), n=10)
-    lib.tube(p, RED, "z", stations(((1.295, 0.150), (1.305, 0.162), (1.345, 0.154), (1.355, 0.138))), n=10)
-    hol.ball(p, RED, (0, 0, 1.485 * s), 0.052 * s, n=7)
-
-
 def _snowman(name, s, scarf, hat):
     p = Prop(name)
     _lump(p, (0, 0, 0.32 * s), 0.36 * s, 1, flat=0.0, n=12)
@@ -265,9 +257,46 @@ def snowman():
     return _snowman("GD_Snowman_01", 1.0, RED, _top_hat)
 
 
+LEAN = 0.06          # m: how far the small one's head sits to one side
+
+
+def _small_face(p):
+    marks = [(COAL, _dot(LEAN + side * 0.07, 0.78, 0.027)) for side in (-1, 1)]
+    marks += [(COAL, _dot(LEAN + x, z, 0.012, n=5)) for x, z in ((-0.06, 0.675), (-0.022, 0.652), (0.022, 0.652), (0.06, 0.675))]
+    paint(p, SNOW, marks, where=lambda c: c.z > 0.6)
+    paint(p, SNOW, [(COAL, _dot(0.012, z, 0.024)) for z in (0.44, 0.33)], where=lambda c: c.z < 0.54)
+    lib.sweep(p, CARROT, [(LEAN, -0.17, 0.725), (LEAN, -0.31, 0.72)], [0.033, 0.003], n=6)
+
+
+def _small_clothes(p):
+    ring = [Vector((0.03 + 0.158 * cos(2 * pi * k / 12), 0.158 * sin(2 * pi * k / 12), 0.555 + 0.026 * cos(2 * pi * k / 12)))
+            for k in range(12)]
+    lib.sweep(p, "fabric_green", ring, 0.038, n=5, closed=True)
+    tail = [(-0.07, -0.15, 0.545), (-0.14, -0.245, 0.47), (-0.17, -0.285, 0.36)]
+    lib.sweep(p, "fabric_green", tail, [0.028, 0.034, 0.038], n=4)
+
+    def stations(rows):
+        return [(z, r, r, LEAN + dx, 0) for z, r, dx in rows]
+
+    lib.tube(p, "fabric_blue", "z", stations(((0.845, 0.145, 0.004), (0.90, 0.128, 0.012), (0.95, 0.09, 0.022), (0.975, 0.035, 0.03))), n=10)
+    lib.tube(p, RED, "z", stations(((0.825, 0.150, 0.0), (0.838, 0.165, 0.002), (0.872, 0.158, 0.006), (0.884, 0.140, 0.008))), n=10)
+    hol.ball(p, "paint_white", (LEAN + 0.035, 0, 1.01), 0.048, n=7)
+
+
 @piece("SnowmanSmall")
 def snowman_small():
-    return _snowman("GD_Snowman_02", 0.66, "fabric_green", _knit_cap)
+    """A child's snowman: two balls, the head to one side, arms hanging."""
+    p = Prop("GD_Snowman_02")
+    _lump(p, (0, 0, 0.28), 0.31, 4, flat=0.0, n=12)
+    _lump(p, (LEAN, -0.005, 0.70), 0.20, 5)
+    _small_face(p)
+    for side in (-1, 1):
+        elbow = Vector((side * 0.40, -0.02, 0.33))
+        lib.sweep(p, STICK, [(side * 0.24, 0, 0.45), elbow, (side * 0.47, -0.03, 0.19)], [0.018, 0.013, 0.008], n=4)
+        for tip in ((side * 0.53, -0.03, 0.16), (side * 0.45, -0.07, 0.12)):
+            lib.sweep(p, STICK, [(side * 0.45, -0.027, 0.23), tip], [0.008, 0.004], n=3)
+    _small_clothes(p)
+    return p
 
 
 # ---- presents ------------------------------------------------------------------------------------------------------------------------
@@ -291,9 +320,22 @@ def _wrapped(p, size, wrapping, ribbon, band):
         faces.append((colour, [(-w / 2, y1, 0), (-w / 2, y0, 0), (-w / 2, y0, h), (-w / 2, y1, h)]))
     leaf_lib.add(p, faces)
     for side in (-1, 1):
-        loop = [Vector((side * x * band, 0, h + z * band)) for x, z in ((0.1, 0.0), (1.0, 0.95), (2.1, 0.8), (2.0, 0.12), (1.0, 0.05))]
-        lib.sweep(p, ribbon, loop, band * 0.14, n=4, closed=True)
-    hol.ball(p, ribbon, (0, 0, h + band * 0.15), band * 0.34, n=6)
+        loop = [(side * x * band, 0, h + z * band) for x, z in ((0.15, 0.12), (0.8, 1.05), (1.75, 1.2), (2.2, 0.6), (1.75, 0.1),
+                                                               (0.8, 0.08))]
+        hol.band(p, ribbon, loop, band * 0.85, 0.006, closed=True)
+        for y in (-1, 1):                                       # the ends, lying on the lid
+            tail = [(side * band * 0.2, y * band * 0.1, h + 0.002), (side * band * 1.5, y * band * 1.6, h + 0.002)]
+            if y < 0:
+                _flat_end(p, ribbon, tail, band * 0.6)
+    lib.block(p, ribbon, (-band * 0.3, -band * 0.48, h - 0.002), (band * 0.3, band * 0.48, h + band * 0.5), cut=band * 0.14)
+
+
+def _flat_end(p, colour, ends, width):
+    a, b = Vector(ends[0]), Vector(ends[1])
+    across = (b - a).cross(Vector((0, 0, 1))).normalized() * (width / 2)
+    rings = [[q - across - Vector((0, 0, 0.003)), q + across - Vector((0, 0, 0.003)), q + across + Vector((0, 0, 0.002)),
+              q - across + Vector((0, 0, 0.002))] for q in (a, b)]
+    lib.skin(p, colour, rings)
 
 
 @piece("Present")

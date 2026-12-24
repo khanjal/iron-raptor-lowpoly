@@ -20,9 +20,9 @@
   "Light_Bulbs": {
    "kind": "light",
    "position": [
-    0.0,
-    0.0,
-    -0.18
+    0.096,
+    -0.012,
+    -0.1924
    ],
    "colour": "warm",
    "range": 2.5,

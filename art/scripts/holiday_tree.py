@@ -17,8 +17,11 @@ from mathutils import Vector
 
 PIECES, piece = lib.registry()
 
-WOOD, BARK, SNOW = "wood_dark", "bark", "paint_white"
-TIERS = ((0.34, 0.50, 7), (0.50, 0.44, 7), (0.66, 0.37, 6), (0.82, 0.30, 6), (0.98, 0.23, 5), (1.13, 0.165, 4), (1.26, 0.11, 4))
+WOOD, BARK, SNOW = "wood_dark", "bark", "enamel_white"
+TIERS = ((0.34, 0.50, 6), (0.46, 0.46, 6), (0.58, 0.41, 5), (0.70, 0.36, 5), (0.82, 0.31, 5), (0.94, 0.25, 4), (1.06, 0.20, 4),
+         (1.17, 0.15, 3), (1.27, 0.11, 2))
+# (share of the way from the trunk to the tip, blades) of a branch's tufts
+TUFTS = ((0.16, 6), (0.40, 5), (0.66, 5), (0.94, 5))
 BAUBLES = ("cloth_red", "gold", "truck_blue", "metal_galv")
 LIGHTS = ("glow_amber", "glow_red", "glow_green", "glow_cyan")
 
@@ -35,40 +38,50 @@ def _branches(rng):
     out = []
     for tier, (height, reach, count) in enumerate(TIERS):
         for k in range(count):
-            turn = 2 * pi * (k + 0.5 * (tier % 2)) / count + rng.uniform(-0.15, 0.15) + tier * 0.4
+            turn = 2 * pi * k / count + rng.uniform(-0.15, 0.15) + tier * 2.4
             way = Vector((cos(turn), sin(turn), 0))
             long = reach * rng.uniform(0.9, 1.06)
-            out.append((Vector((0, 0, height + 0.11)), way * long * 0.55 + Vector((0, 0, height + 0.015)),
-                        way * long + Vector((0, 0, height - 0.015 + rng.uniform(-0.012, 0.02)))))
+            out.append((Vector((0, 0, height + 0.11)), way * long * 0.55 + Vector((0, 0, height + 0.03)),
+                        way * long + Vector((0, 0, height - 0.045 + rng.uniform(-0.012, 0.012)))))
     return out
 
 
+def _on(branch, share):
+    """The point a share of the way along a branch."""
+    root, middle, tip = branch
+    return root.lerp(middle, share * 2) if share < 0.5 else middle.lerp(tip, share * 2 - 1)
+
+
 def _foliage(p, branches, rng):
-    for root, middle, tip in branches:
-        lib.sweep(p, BARK, [root, middle, tip], [0.013, 0.009, 0.004], n=3)
+    for branch in branches:
+        root, middle, tip = branch
+        lib.sweep(p, BARK, [root, tip.lerp(middle, 0.5) + Vector((0, 0, 0.012))], [0.012, 0.004], n=3)
         out = (tip - middle).normalized()
-        size = min(0.13, 0.05 + tip.to_2d().length * 0.2)
-        for at, count in ((root.lerp(middle, 0.6), 4), (middle.lerp(tip, 0.25), 3), (middle.lerp(tip, 0.75), 4)):
-            hol.needles(p, at, out + Vector((0, 0, -0.1)), rng, (size, size * 0.3), count=count, spread=0.95)
-    for height, reach, _ in TIERS:                              # a dark heart, so that nobody looks through the tree
-        lib.lathe(p, "pine", [(height - 0.01, reach * 0.34), (height + 0.17, 0.02)], n=6)
-    hol.needles(p, (0, 0, 1.33), (0, 0, 1), rng, (0.11, 0.032), count=5, spread=0.7)
+        size = min(0.15, 0.075 + tip.to_2d().length * 0.18)
+        for share, count in TUFTS:
+            hol.needles(p, _on(branch, share), out + Vector((0, 0, -0.25)), rng, (size, size * 0.42), count=count, spread=1.15, flat=0.45)
+    for k in range(3):                                          # the leader
+        hol.needles(p, (0, 0, 1.25 + k * 0.055), (0, 0, 1), rng, (0.13 - k * 0.015, 0.045), count=5, spread=0.8)
 
 
 def _bauble(p, hang, number):
-    centre = hang - Vector((0, 0, 0.075))
+    centre = hang - Vector((0, 0, 0.1))
     lib.sweep(p, "metal_dark", [hang, centre + Vector((0, 0, 0.024))], 0.003, n=3)
-    hol.ball(p, BAUBLES[number % len(BAUBLES)], centre, 0.033, n=6)
+    hol.ball(p, BAUBLES[number % len(BAUBLES)], centre, 0.043, n=4)
 
 
 def _trimmings(p, branches):
-    for number, (_, middle, tip) in enumerate(branches[::2]):
-        _bauble(p, middle.lerp(tip, 0.8), number)
-    for number, (_, middle, tip) in enumerate(branches[1::2]):
-        at = middle.lerp(tip, 0.9)
+    """Baubles and lights; returns where the light nearest the front is."""
+    for number, (_, middle, tip) in enumerate(branches[1:33:2]):
+        _bauble(p, middle.lerp(tip, 0.98), number)
+    lit = []
+    for number, (_, middle, tip) in enumerate(branches[0:32:2]):
+        at = middle.lerp(tip, 0.9) + Vector((0, 0, 0.012))
+        lit.append(at + Vector((0, 0, 0.022)))
         with p.part("Lights", pivot=(0, 0, 0), kind="lamp", limit=0):
-            lib.sweep(p, LIGHTS[number % len(LIGHTS)], [at, at + Vector((0, 0, 0.022)), at + Vector((0, 0, 0.042))],
-                      [0.010, 0.015, 0.002], n=4)
+            lib.sweep(p, LIGHTS[number % len(LIGHTS)], [at, at + Vector((0, 0, 0.022)), at + Vector((0, 0, 0.044))],
+                      [0.012, 0.018, 0.003], n=3)
+    return min(lit, key=lambda v: v.y + abs(v.z - 0.75))
 
 
 def _star(p):
@@ -78,14 +91,24 @@ def _star(p):
     lib.lathe(p, "gold", [(1.34, 0.012), (1.45, 0.010)], n=6)
 
 
-def _snow(p, start, end):
-    """A flat pad of snow lying on the outer part of a branch."""
-    along = end - start
-    side = along.cross(Vector((0, 0, 1))).normalized() * (along.length * 0.3)
-    middle = start + along * 0.55
-    rim = [start, middle - side, end, middle + side]
-    levels = [[v + Vector((0, 0, 0.012)) for v in rim], [middle.lerp(v, 0.55) + Vector((0, 0, 0.04)) for v in rim]]
-    lib.skin(p, SNOW, levels)
+def _cap(p, at, way, radius, rng):
+    """A lump of snow lying on a tuft: thick in the middle, a thin uneven rim that droops over the needles."""
+    way = Vector((way.x, way.y, 0)).normalized()
+    side = way.cross(Vector((0, 0, 1)))
+    bm = p._bm(SNOW)
+    rim, shoulder = [], []
+    for k in range(6):
+        turn = 2 * pi * (k + rng.uniform(-0.25, 0.25)) / 6
+        flat = way * cos(turn) * 1.25 + side * sin(turn) * 0.9
+        flat *= radius * rng.uniform(0.85, 1.55)
+        rim.append(bm.verts.new(at + flat + Vector((0, 0, -radius * rng.uniform(0.15, 0.65)))))
+        shoulder.append(bm.verts.new(at + flat * 0.55 + Vector((0, 0, radius * rng.uniform(0.2, 0.34)))))
+    top = bm.verts.new(at + Vector((0, 0, radius * rng.uniform(0.38, 0.5))))
+    foot = bm.verts.new(at + Vector((0, 0, -radius * 0.08)))
+    for k in range(6):
+        j = (k + 1) % 6
+        for corners in ((rim[k], rim[j], shoulder[j], shoulder[k]), (shoulder[k], shoulder[j], top), (rim[j], rim[k], foot)):
+            bm.faces.new(corners)
 
 
 @piece("Tree")
@@ -95,9 +118,9 @@ def tree():
     branches = _branches(rng)
     _stand(p)
     _foliage(p, branches, rng)
-    _trimmings(p, branches)
+    front = _trimmings(p, branches)
     _star(p)
-    p.emit("light", "Lights", pos=(0, -0.3, 0.8), colour="warm", range=3.0, intensity=0.6, flicker=False, when="on", shape="point")
+    p.emit("light", "Lights", pos=tuple(front), colour="warm", range=3.0, intensity=0.6, flicker=False, when="on", shape="point")
     p.trait("power", "blackout")
     return p
 
@@ -109,9 +132,12 @@ def tree_snowy():
     branches = _branches(rng)
     _stand(p)
     _foliage(p, branches, rng)
-    for root, middle, tip in branches:
-        _snow(p, root.lerp(middle, 0.7), tip)
-    hol.ball(p, SNOW, (0, 0, 1.42), 0.03, n=6)
+    for number, branch in enumerate(branches):
+        if number % 4 != 3:                                     # every fourth branch is bare
+            share = rng.choice((0.66, 0.78, 0.9))
+            reach = branch[2].to_2d().length
+            _cap(p, _on(branch, share) + Vector((0, 0, 0.012)), branch[2] - branch[1], 0.028 + reach * 0.1 * rng.uniform(0.8, 1.2), rng)
+    _cap(p, Vector((0, 0, 1.4)), Vector((1, 0, 0)), 0.038, rng)
     return p
 
 

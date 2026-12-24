@@ -7,8 +7,8 @@ Our own generic designs, no brands or characters from other works. Built by `art
 | Sleigh with reindeer | reindeer 1.1 m at the shoulder; about 7 m long in all | curled runners, high back, driver in a tasseled cap, sack, two pairs galloping, reins | under the runners, middle |
 | String lights: straight, corner, end with plug | 2 m, two 0.5 m legs, 1 m; bulbs 5 cm | sagging green cord, a socket and a hanging bulb every 20 cm, couplers that meet | the hanging line, middle (corner: the corner hook) |
 | Wreath (fir with red bow; twig with gold bow) | 45 cm across | needle tufts or crossing twigs, berries, bow; flat back | middle of the back |
-| Tree (decorated; snowy) | 1.5 m | tiers of drooping branches with needle tufts, baubles hung under branches, lights, star; wooden cross stand | floor, middle |
-| Snowman (1.5 m; child size) | 1.5 m, 1.0 m | three uneven balls, stick arms, coal in the surface, carrot, scarf, hat | floor, middle |
+| Tree (decorated; snowy) | 1.5 m | nine overlapping tiers of drooping, needle-tufted branches around a bare trunk, baubles hung under the tips, lights, star; wooden cross stand; snow as uneven caps, some branches bare | floor, middle |
+| Snowman; child's snowman | 1.5 m, about 1.05 m | three uneven balls, arms raised, top hat; the small one two balls, head to one side, arms hanging, knit cap; both coal in the surface, carrot, scarf | floor, middle |
 | Presents (two) | 30 cm, 40 x 25 x 18 cm | ribbon in the paper, bow | floor, middle |
 
 Colours are palette names. Bulbs and tree lights use `glow_*` swatches and carry a `light` marker; the string bulbs are their own `lamp` part. String lights have paint presets (warm white, cool white) over the multicolor base. `glow_warm` is new, appended to the palette.

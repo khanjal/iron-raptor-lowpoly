@@ -20,9 +20,9 @@
   "Light_Lights": {
    "kind": "light",
    "position": [
-    0.0,
-    -0.3,
-    0.8
+    0.0124,
+    -0.3208,
+    0.7037
    ],
    "colour": "warm",
    "range": 3.0,

@@ -56104,10 +56104,10 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 184,
+   "triangles": 240,
    "size": [
     0.3,
-    0.337,
+    0.349,
     0.3
    ],
    "glb": "models/GD_Present_01.glb",
@@ -56176,10 +56176,10 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 184,
+   "triangles": 240,
    "size": [
     0.42,
-    0.222,
+    0.233,
     0.28
    ],
    "glb": "models/GD_Present_02.glb",
@@ -56363,11 +56363,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 1114,
+   "triangles": 876,
    "size": [
-    0.874,
-    1.014,
-    0.482
+    1.065,
+    1.058,
+    0.639
    ],
    "glb": "models/GD_Snowman_02.glb",
    "thumb": "thumbs/GD_Snowman_02.png",
@@ -56774,11 +56774,11 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 3210,
+   "triangles": 3066,
    "size": [
-    1.077,
+    1.251,
     1.56,
-    1.108
+    1.139
    ],
    "glb": "models/GD_ChristmasTree_01.glb",
    "thumb": "thumbs/GD_ChristmasTree_01.png",
@@ -56810,6 +56810,16 @@
    "lights": 1,
    "paintable": [
     {
+     "part": "Light needles",
+     "swatch": 78,
+     "hex": "#3F7A3A"
+    },
+    {
+     "part": "Middle needles",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
      "part": "Dark needles",
      "swatch": 52,
      "hex": "#2F5A3A"
@@ -56818,16 +56828,6 @@
      "part": "Trunk and branches",
      "swatch": 51,
      "hex": "#5A4630"
-    },
-    {
-     "part": "Middle needles",
-     "swatch": 50,
-     "hex": "#4F7A32"
-    },
-    {
-     "part": "Light needles",
-     "swatch": 78,
-     "hex": "#3F7A3A"
     },
     {
      "part": "Stand",
@@ -56858,11 +56858,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 2246,
+   "triangles": 2954,
    "size": [
-    1.139,
-    1.45,
-    0.997
+    1.247,
+    1.435,
+    1.08
    ],
    "glb": "models/GD_ChristmasTree_02.glb",
    "thumb": "thumbs/GD_ChristmasTree_02.png",
@@ -56873,29 +56873,29 @@
    ],
    "paintable": [
     {
-     "part": "Dark needles",
-     "swatch": 52,
-     "hex": "#2F5A3A"
-    },
-    {
-     "part": "Snow",
-     "swatch": 6,
-     "hex": "#E6E2D6"
-    },
-    {
-     "part": "Trunk and branches",
-     "swatch": 51,
-     "hex": "#5A4630"
-    },
-    {
      "part": "Light needles",
      "swatch": 78,
      "hex": "#3F7A3A"
     },
     {
-     "part": "Stand",
-     "swatch": 1,
-     "hex": "#6B4A2E"
+     "part": "Snow",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "Dark needles",
+     "swatch": 52,
+     "hex": "#2F5A3A"
+    },
+    {
+     "part": "Middle needles",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Trunk and branches",
+     "swatch": 51,
+     "hex": "#5A4630"
     }
    ]
   },

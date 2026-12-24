@@ -21,8 +21,8 @@ def ball(p, colour, centre, radius, n=6, squash=1.0):
     lib.tube(p, colour, "z", stations, n=n)
 
 
-def needles(p, base, way, rng, size, count=5, spread=0.75, back=None, colours=None):
-    """A tuft of flat needles fanning from `base` towards `way`. back: no point goes further back than this y (a wreath's flat back)."""
+def needles(p, base, way, rng, size, count=5, spread=0.75, back=None, colours=None, flat=1.0):
+    """A tuft of flat needles fanning from `base` towards `way`. back: no point goes further back than this y (a wreath's flat back); flat below 1 lays the fan down, so that it covers more seen from above."""
     way = Vector(way).normalized()
     first = way.orthogonal().normalized()
     second = way.cross(first)
@@ -31,6 +31,7 @@ def needles(p, base, way, rng, size, count=5, spread=0.75, back=None, colours=No
     for k in range(count):
         turn = 2 * pi * k / count + rng.uniform(-0.4, 0.4)
         aim = way + (first * cos(turn) + second * sin(turn)) * spread * rng.uniform(0.7, 1.2)
+        aim.z = way.z + (aim.z - way.z) * flat
         long = size[0] * rng.uniform(0.75, 1.1)
         face = first * sin(turn) - second * cos(turn) + way * 0.3
         faces += leaf_lib.leaf(tuple(base), tuple(aim), tuple(face), (long, size[1]), tones, NEEDLES)
@@ -38,6 +39,19 @@ def needles(p, base, way, rng, size, count=5, spread=0.75, back=None, colours=No
         faces = [(c, [(x, min(y, back), z) for x, y, z in pts]) for c, pts in faces]
     leaf_lib.add(p, faces)
     leaf_lib.double_sided(p)
+
+
+def band(p, colour, path, width, thick, closed=False):
+    """A flat ribbon along a path in the XZ plane, `width` across in Y."""
+    pts = [Vector(q) for q in path]
+    across = Vector((0, width / 2, 0))
+    rings = []
+    for i, here in enumerate(pts):
+        before = pts[i - 1] if closed or i else here
+        after = pts[(i + 1) % len(pts)] if closed or i < len(pts) - 1 else here
+        side = (after - before).cross(across).normalized() * (thick / 2)
+        rings.append([here - across - side, here + across - side, here + across + side, here - across + side])
+    lib.skin(p, colour, rings, cap=not closed, wrap=closed)
 
 
 def bow(p, colour, centre, width, thick=0.012):
