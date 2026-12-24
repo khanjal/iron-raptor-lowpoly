@@ -66,3 +66,25 @@ PAINTS_GREYS = {
             "Field medic": ("#A9A58E", "#6E6B55", "#7A7F5A", "#C96A2E", "#4A4C52", "#FFF2C8"),
             "Midnight": ("#A3B4BE", "#637580", "#2E3A52", "#A9B9C4", "#C9A23E", "#D8F0F4")}),
 }
+
+
+# ----- the first-person hands (art/scripts/fp_hands.py), one pair for each body --------------------------------------------------------------
+HANDS = {f"GP_Grey_0{n}": f"FP_Grey_0{n}" for n in range(1, 7)}                     # body: its hands
+HANDS_GROUP = "grey-fp-hands"
+BUILD_HANDS = {"grey": "FP_Grey_01", **{key: HANDS[body] for key, body in KEYS_GREYS.items()}}
+ASSETS_HANDS = {pid: {"name": f"Grey {kind}'s first-person hands", "type": "hands/alien/grey", "group": HANDS_GROUP,
+                      "tags": f"new sci-fi alien grey first-person hands vr {kind}"}
+                for key, pid in BUILD_HANDS.items() if (kind := key.removeprefix("grey_")) != "grey"}
+# the parts of its body's paints that a pair of hands has (the scout's are gloved and sleeved: no skin shows)
+_HAND_PARTS = {"GP_Grey_02": (SKIN,), "GP_Grey_03": (SKIN, "Suit and boots", "Collar lining and trim"), "GP_Grey_04": (SKIN, "Robe", "Sash and hems"),
+               "GP_Grey_05": ("Suit", "Boots and gloves"), "GP_Grey_06": (SKIN, "Coat", "Trim and cuffs")}
+
+
+def _hand_paint(body, keep):
+    """A body's paints cut down to the parts its hands have, with the same preset names and colors."""
+    spec = PAINTS_GREYS[body]
+    return {"base": spec["base"], "parts": {name: spec["parts"][name] for name in keep},
+            "presets": {preset: {"set": {name: colors["set"][name] for name in keep}} for preset, colors in spec["presets"].items()}}
+
+
+PAINTS_GREYS.update({HANDS[body]: _hand_paint(body, keep) for body, keep in _HAND_PARTS.items()})
