@@ -80,7 +80,7 @@ def belt(f, colour, low, high, ease, buckle=None):
     tall, wide = (high - low) * .40, (high - low) * .50
     shape = [(-wide, 0), (-wide * .5, -tall), (wide * .5, -tall), (wide, 0), (wide * .5, tall), (-wide * .5, tall)]
     outer = [Vector((x, hit(x, z) - .006, z + v)) for x, v in shape]
-    inner = [Vector((x * .62, hit(0, z) - .012, z + v * .62)) for x, v in shape]
+    inner = [Vector((x * .62, hit(0, z) - .010, z + v * .62)) for x, v in shape]
     s.part()
     rows = [[s.vert(p, PELVIS) for p in ring] for ring in ([p + Vector((0, .016, 0)) for p in outer], outer, inner)]
     for a, b in ((0, 1), (1, 2)):

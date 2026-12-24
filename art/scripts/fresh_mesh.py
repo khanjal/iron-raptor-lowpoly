@@ -230,10 +230,12 @@ class Skin:
     def _mend(self, faces, colours, numbers, made):
         """Split the faces beside a cut at the points the cut put on their edges, so that both sides share them: a point on one side only is shut at
         rest and opens as the skin bends. made: {(end, end, x, y, z): point}, in the order the points were made. A point's home is the first corners
-        it came from: it is put into every edge between points of that home that it lies on, however many cuts crossed the same edge."""
-        home = {}
+        it came from: it is put into every edge between points of that home that it lies on, however many cuts crossed the same edge. Corners in the same
+        place count as one, so that the face of a part that only meets the cut one (a trunk's lowest ring and the legs') is split too."""
+        first = {}
+        home = {i: {first.setdefault(tuple(round(float(c), 5) for c in v), i)} for i, v in enumerate(self.verts)}
         for (a, b, *_), new in made.items():
-            home[new] = home.get(a, {a}) | home.get(b, {b})
+            home[new] = home[a] | home[b]
         used = {i for ring in faces for i in ring}
         for new in [point for point in made.values() if point in used]:
             for at in range(len(faces)):

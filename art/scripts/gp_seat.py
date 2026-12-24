@@ -49,6 +49,7 @@ UNDER_KNEES = 0.08                      # ahead of the chair's middle: what the 
 NEAR_EDGE = 0.15                        # ... and what the thighs lead goes on over the front edge from here on
 BEHIND_SEAT = 0.06                      # trailing cloth lies on the seat from this far behind its back edge; further back it hangs
 BESIDE_SEAT = 0.07                      # how far beside the seat it still lies on it
+BACKREST_CLEAR = 0.160                  # trailing cloth behind the back stays at least this near the chair's middle, in front of the backrest
 THIGH_DEEP = (0.095, 0.125)             # the wrist off the thigh's bone before it is measured: trousers, a long skirt
 ON_THIGH = 0.5                          # the part of the way from hip to knee where a wrist rests
 LEANS = (0, 8, 16, 24, 30, 36)              # degrees the trunk may lean forward, sitting, for the forearms to get past the belly
@@ -68,6 +69,16 @@ ARC = 0.12                              # how high the hand swings on its way to
 HANGS = 0.08                            # feet further off the floor than this dangle
 
 
+def _marked(rig):
+    """Which vertices, over all of a rig's meshes in turn, are of cloth that trails behind (the mesh's TRAILS list)."""
+    marks = []
+    for obj in clip_kit._meshes(rig):
+        own = np.zeros(len(obj.data.vertices), dtype=bool)
+        own[list(obj.get(TRAILS, ()))] = True
+        marks.append(own)
+    return np.concatenate(marks)
+
+
 class Body:
     """Points all over the surface of a rig's meshes, posed, each with the bone that leads it."""
 
@@ -83,6 +94,7 @@ class Body:
         self.mesh = self.mesh_faces
         self.faces = np.array(faces)
         self.shares = np.array([(i, j, cuts - i - j) for i in range(cuts + 1) for j in range(cuts + 1 - i)]) / cuts
+        self.trailing = _marked(rig)[self.faces].all(axis=1).repeat(len(self.shares))     # points of cloth that trails: not what the sitter sits by
         lead = np.array([self.skin.names[i] if i < len(self.skin.names) else "" for i in self.skin.dominant])
         corner = self.shares.argmax(axis=1)
         self.lead = lead[self.faces[:, corner]].ravel()
@@ -106,8 +118,8 @@ class Body:
         return lead[self.faces].any(axis=1)
 
     def of(self, *starts):
-        """Which points are led by a bone whose name starts so."""
-        return np.array([name.startswith(starts) for name in self.lead])
+        """Which points of the body and what fits it (trailing cloth aside) are led by a bone whose name starts so."""
+        return np.array([name.startswith(starts) for name in self.lead]) & ~self.trailing
 
     def points(self):
         corners = self.skin.world()[self.faces]
@@ -299,7 +311,7 @@ def _over_seat(points, chair):
 def short_of(rig, body, chair):
     """How far (metres) the hips of the posed rig have to rise for nothing from the waist to the knees to be in the seat (<= 0: clear)."""
     points = body.points()
-    cloth = ~body.of("foot", "ball", "calf", "head", *ARMS, "thumb", "index", "middle", "ring", "pinky")
+    cloth = ~body.of("foot", "ball", "calf", "head", *ARMS, "thumb", "index", "middle", "ring", "pinky") & ~body.trailing
     hip = rig.pose.bones["thigh_l"].head
     inside = cloth & (-points[:, 1] > -hip.y * rig.scale.x - TAIL) & _over_seat(points, chair) & (points[:, 2] > SEAT_TOP - 0.15)
     sink = SOFT_SINK if rig.get("soft_seat") else SEAT_SINK
@@ -363,13 +375,10 @@ def _pressed_heights(rig, body, chair):
 
 
 def _trailing(rig, body, world, chair):
-    """How each vertex of trailing cloth has to move, sitting, so that none of it goes through the seat: what is below the top lies on it where the hips
-    or thighs lead it, and hangs in front of the front edge where the calves do; what reaches the front edge goes over it. Moves in the world, one a
-    vertex."""
-    marked, start = np.zeros(len(world), dtype=bool), 0
-    for obj in clip_kit._meshes(rig):
-        marked[[start + i for i in obj.get(TRAILS, ())]] = True
-        start += len(obj.data.vertices)
+    """How each vertex of trailing cloth has to move, sitting, so that none of it goes through the chair: what is below the seat's top lies on it where
+    the hips or thighs lead it, and hangs in front of the front edge where the calves do; what reaches the front edge goes over it; what is behind the
+    back stays in front of the backrest. Moves in the world, one a vertex."""
+    marked = _marked(rig)
     skin = body.skin
     calf = np.array([(skin.names[i] if i < len(skin.names) else "").startswith(("calf", "foot")) for i in skin.dominant])
     height, ahead, out = world[:, 2], -world[:, 1], np.abs(world[:, 0])
@@ -378,9 +387,11 @@ def _trailing(rig, body, world, chair):
     lying = low & ~calf & (ahead > chair + SEAT_BACK - BEHIND_SEAT)
     over = (low & calf & (ahead > chair + UNDER_KNEES)) | (near & ~calf & (ahead > chair + NEAR_EDGE))
     over &= (ahead < chair + SEAT_FRONT + 0.006) & (out < SEAT_HALF + 0.03)
+    behind = marked & (height >= SEAT_TOP) & (height < BACK_TOP + 0.04) & (ahead < chair - BACKREST_CLEAR) & (out < SEAT_HALF + 0.03)
     move = np.zeros_like(world)
     move[lying, 2] = REST_AT + (height[lying] - REST_AT) * KEPT - height[lying]
     move[over, 1] = -(chair + SEAT_FRONT + 0.006 + (ahead[over] - chair - UNDER_KNEES) * KEPT - ahead[over])
+    move[behind, 1] = -(chair - BACKREST_CLEAR + (ahead[behind] - chair + BACKREST_CLEAR) * KEPT - ahead[behind])
     return move
 
 

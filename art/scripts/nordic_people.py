@@ -100,7 +100,7 @@ WEAR = {
                              boot="grey_suit", sole="rubber"),
 }
 
-PEOPLE = (("pilot", "GP_Nordic_02", 1.95), ("envoy", "GP_Nordic_03", 2.20), ("elder", "GP_Nordic_04", 1.86), ("scout", "GP_Nordic_05", 1.88),
+PEOPLE = (("pilot", "GP_Nordic_02", 1.95), ("envoy", "GP_Nordic_03", 2.18), ("elder", "GP_Nordic_04", 1.86), ("scout", "GP_Nordic_05", 1.88),
           ("guard", "GP_Nordic_06", 2.08), ("robed", "GP_Nordic_07", 2.04), ("captain", "GP_Nordic_08", 2.12), ("healer", "GP_Nordic_09", 1.90))
 CAST = {f"nordic_{key}": (pid, height, partial(body.draw, body.Who(LOOKS[key], BUILDS[key], HAIR[key], WEAR[key]))) for key, pid, height in PEOPLE}
 

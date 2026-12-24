@@ -54,7 +54,7 @@ The suit (`porcelain`), side panels (`truck_blue`), trim (`siding_blue`), soles 
 | Id | Who | Height | Outline | Hair | Skin, eyes |
 | --- | --- | --- | --- | --- | --- |
 | `GP_Nordic_02` | the Pilot, a woman | 1.95 m | gathered wrists and ankles, wide belt, hair to the waist | long, straight, parted off the middle, a lock over the left shoulder | tan, teal |
-| `GP_Nordic_03` | the Envoy, a man | 2.20 m | tallest and narrowest: collar open round the head, coat tails behind | swept back in one high wave, pale | deep, amber |
+| `GP_Nordic_03` | the Envoy, a man | 2.18 m | tallest and narrowest: collar open round the head, coat tails behind | swept back in one high wave, pale | deep, amber |
 | `GP_Nordic_04` | the Elder, a woman | 1.86 m | wide sleeves, pointed mantle, robe split from the belt, a tall coil | white, drawn up, held by a gold ring | fair, violet |
 | `GP_Nordic_05` | the Scout, a young woman | 1.88 m | cowl, cloak in two tails to the knee | copper braid laid round the head, its end over the right shoulder | pale, green |
 | `GP_Nordic_06` | the Guard, a man | 2.08 m | broadest: shoulder shells, breastplate, shin guards | black, clipped, cut off level on top | dark, teal |
