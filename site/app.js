@@ -17,12 +17,12 @@ const FEATURES = [['animated', 'Animated (clips)', (a) => a.clips.length > 0], [
 
 const state = {
   assets: [], byId: new Map(), was: new Map(), wantPaint: null, wantTheme: null, themes: {}, glow: [], common: [], max: false,
-  q: '', category: '', tags: new Set(), features: new Set(),
+  carry: null, q: '', category: '', tags: new Set(), features: new Set(),
   current: null, loaded: null, viewer: null, expanded: new Set(), cards: [], list: [], browsed: false,
 };
 
 // The panel is there before the viewer: the other versions of a model are links that work without WebGL.
-const panel = new Panel({ onOpen: (id) => open(id), themes: () => state.themes, common: () => state.common });
+const panel = new Panel({ onOpen: (id) => open(id), onPartner: (id) => openPartner(id), themes: () => state.themes, common: () => state.common });
 state.optionWords = () => panel.optionWords();
 state.lookWords = () => panel.lookWords();
 
@@ -300,6 +300,13 @@ function open(id) {
   else syncFromHash();
 }
 
+// A body's first-person hands, or the hands' body, in the colors chosen on this one.
+function openPartner(id) {
+  state.carry = state.loaded === state.current ? { id, ...panel.look() } : null;
+  if (state.carry) history.replaceState({ ...panel.look(), id: state.current }, '');   // so that the browser's Back brings the colors back
+  open(id);
+}
+
 // The model named in the address. A hash that does not decode (#%E0%) is left as it is: an unknown id.
 function hashId() {
   const raw = location.hash.slice(1);
@@ -433,10 +440,12 @@ async function loadModel(a) {
     $('status').textContent = '';
     stage.classList.remove('loading');
     const now = scrollPlace(); // the person may have scrolled while it loaded
-    panel.render(a, info, { paint: state.wantPaint, theme: state.wantTheme });
+    const carried = [state.carry, history.state].find((c) => c?.id === a.id);
+    panel.render(a, info, carried || { paint: state.wantPaint, theme: state.wantTheme });
+    if (history.state) history.replaceState(null, ''); // used once: a reload after "Start over" must not bring the old colors back
     state.viewer.refit(); // the hint may take two lines now
     scrollTo(now);
-    state.wantPaint = state.wantTheme = null;
+    state.wantPaint = state.wantTheme = state.carry = null;
     state.loaded = a.id;
     updateReportLinks();
     loadAhead(place().next?.glb);

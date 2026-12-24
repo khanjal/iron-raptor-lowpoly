@@ -58,6 +58,29 @@ def joint_names():
     return names + ["HandSlot_L", "HandSlot_R"]
 
 
+# The sleeves (fp_hands_sleeves.py): rings from the back end to the mouth, (mm from the wrist, mm off the skin as (top, thumb side, under, little
+# side), color role of the band up to the next ring). The last ring is under the skin (less than 0), so that the cloth ends on the arm.
+SLEEVE_SIDES = 10
+
+
+def round_rings(*rows):
+    return [(x, (ease,) * 4, role) for x, ease, role in rows]
+
+
+SLEEVES = {
+    "leader": round_rings((-270, 4, "sleeve"), (-254, 4, "sleeve"), (-236, 4.2, "sleeve"), (-216, 4, "sleeve"), (-168, 4, "sleeve"), (-124, 4, "sleeve"), (-92, 3.8, "sleeve"),
+                          (-57, 3.2, "cuff"), (-55, 5.5, "cuff"), (-36, 5, "cuff"), (-33, -.6, "cuff")),
+    "scout": round_rings((-270, 4, "sleeve"), (-254, 5, "sleeve"), (-216, 6.5, "sleeve"), (-168, 7, "sleeve"), (-124, 6, "sleeve"), (-92, 4.5, "sleeve"),
+                         (-57, 3, "cuff"), (-55, 6.5, "cuff"), (-36, 5.5, "cuff"), (-33, -.6, "cuff")),
+    # the coat's sleeve ends halfway down the forearm, turned up, as the medic's body wears it
+    "medic": round_rings((-270, 3, "sleeve"), (-254, 3.5, "sleeve"), (-216, 3.5, "sleeve"), (-175, 3.5, "sleeve"), (-146, 3, "cuff"), (-144, 6.5, "cuff"),
+                         (-98, 7, "cuff"), (-96, -.6, "cuff")),
+    # a wide bell that hangs on the little finger's side, lined; the forearm shows inside
+    "elder": [(-270, (3, 3, 3, 3), "sleeve"), (-254, (3, 3, 4, 4), "sleeve"), (-216, (4, 4, 6, 7), "sleeve"), (-168, (6, 6, 9, 12), "sleeve"),
+              (-124, (9, 10, 15, 22), "sleeve"), (-76, (13, 18, 24, 40), "cuff"), (-60, (15, 21, 28, 48), "cuff"), (-61, (12.5, 18.5, 25.5, 45.5), "lining"),
+              (-76, (10, 15, 21, 37), "lining"), (-124, (4, 5, 7, 10), "lining"), (-168, (-.6, -.6, -.6, -.6), "lining")],
+}
+
 LOOKS = {
     "grey": {
         "id": "FP_Grey_01",
@@ -72,3 +95,19 @@ LOOKS = {
         "ball": .030,                               # the radius of the round thing the Hold clip holds
     },
 }
+
+
+def _of(number, name, skin, **cloth):
+    """Another Grey's pair: the plain Grey's joints and hand, in the colors of the body GP_Grey_<number>, with its sleeve."""
+    look = dict(LOOKS["grey"], id=f"FP_Grey_{number}", colors={"skin": skin, **cloth})
+    return dict(look, sleeve=SLEEVES[name]) if name in SLEEVES else look
+
+
+# the colors are those of each body's first scheme (grey_cast.SCHEMES); the scout's hand is its glove
+LOOKS.update({
+    "grey_worker": _of("02", "worker", "alien_grey"),
+    "grey_leader": _of("03", "leader", "hair_grey", sleeve="alien_dark", cuff="alien_gold"),
+    "grey_elder": _of("04", "elder", "wood_grey", sleeve="fabric_red", cuff="alien_gold", lining="shadow"),
+    "grey_scout": _of("05", "scout", "rubber", sleeve="office_dark", cuff="rubber"),
+    "grey_medic": _of("06", "medic", "metal_galv", sleeve="enamel_white", cuff="trailer_teal"),
+})

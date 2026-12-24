@@ -141,6 +141,7 @@ def build_entry(aid, a, meta, inter, groups):
     if aid.startswith("GP_"):
         entry["gaits"] = people_gaits(ROOT / "site" / "models" / f"{aid}.glb")
     apply_origin(entry)
+    apply_partner(entry)
     if meta.get("options"):
         entry["options"] = meta["options"]                          # parts shown one choice at a time (the buck's antler sets): common.option_groups
     if aid.startswith("GP_"):
@@ -268,6 +269,17 @@ def catalog_only():
     print("updated site/manifest.json from the catalog:", len(doc["assets"]), "assets")
 
 
+def apply_partner(entry):
+    """A body's first-person hands (entry["hands"]) and the hands' body (entry["body"]), from catalog.HANDS."""
+    entry.pop("hands", None)
+    entry.pop("body", None)
+    if entry["id"] in catalog.HANDS:
+        entry["hands"] = catalog.HANDS[entry["id"]]
+    body = next((body for body, hands in catalog.HANDS.items() if hands == entry["id"]), None)
+    if body:
+        entry["body"] = body
+
+
 def refreshed_from_catalog(doc):
     """The manifest document `doc` brought in line with the catalog (see catalog_only); changes and returns it. A committed manifest comes back unchanged
     (tests/test_manifest.py), so a refresh shows only what a catalog change did."""
@@ -290,6 +302,7 @@ def refreshed_from_catalog(doc):
         a.pop("paints", None)
         a.pop("themes", None)
         apply_origin(a)
+        apply_partner(a)
         a.update(name=row["name"], type=row["type"], tags=sorted(set(row["tags"])), variants=[v for v in groups.get(row["group"], []) if v != a["id"]] if row["group"] else [])
         assets.append(a)
     assets.sort(key=lambda x: (x["type"], x["id"]))
@@ -306,7 +319,8 @@ def refreshed_from_catalog(doc):
 
 
 BUILD_ORDER = ("id", "name", "type", "tags", "rigged", "interactive", "triangles", "size", "glb", "thumb", "parts", "clips", "once", "gaits", "variants", "options", "storeys", "interactions",
-               "lights", "paintable", "paints", "themes", "aliases", "origin")
+               "lights", "paintable", "paints", "themes", "aliases", "origin",
+               "hands", "body")
 
 
 def _in_build_order(entry):

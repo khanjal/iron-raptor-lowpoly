@@ -133,6 +133,10 @@ The hold is the rim hold (chosen by the owner, 2026-12-22): the left hand at the
 | `Tap` | from `HoldRim`: the forefinger down onto the map and back; loops |
 | `Raise`, `Lower` | into and out of `HoldRim` |
 
+### A pair for each Grey
+
+`FP_Grey_02` to `_06` (worker, leader, elder, scout, medic) are the same hands, joints and clips in the colors of their bodies, with what each body wears on the forearm: the leader's dark sleeve with a gold cuff, the elder's wide lined red sleeve with a gold hem, the scout's gloves, cuffs and suit sleeve, the medic's white sleeve turned up in teal halfway down the forearm; the worker's arms are bare. Where a sleeve covers a marker, the marker is 1 mm above the cloth, under the same name. 3,552 to 3,992 triangles. In the manifest a body names its hands (`hands`) and the hands their body (`body`).
+
 ### Markers
 
 The pair's left arm carries six empty nodes for the game's display, shared by every race. They are plain child nodes of a joint, not joints of the skin.

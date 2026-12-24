@@ -2026,11 +2026,15 @@ for _id, _r in catalog_alien_tech.ASSETS_ALIEN_TECH.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
 
 # ===== First-person hands (art/scripts/fp_hands.py) =================================================================
-BUILD["fp_hands"] = {"kind": "hands", "hands": {"grey": "FP_Grey_01"}, "ids": ["FP_Grey_01"]}
+BUILD["fp_hands"] = {"kind": "hands", "hands": catalog_greys.BUILD_HANDS, "ids": list(catalog_greys.BUILD_HANDS.values())}
 # not people/: a pair of arms has no walk, no head and no feet for those rules to hold
-_a("FP_Grey_01", "Grey's first-person hands", "hands/alien/grey", "sci-fi alien grey first-person hands vr")
+_a("FP_Grey_01", "Grey's first-person hands", "hands/alien/grey", "sci-fi alien grey first-person hands vr", catalog_greys.HANDS_GROUP)
+for _id, _r in catalog_greys.ASSETS_HANDS.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+# a body and its own first-person hands: the manifest names each on the other ("hands" on the body, "body" on the hands)
+HANDS = catalog_greys.HANDS
 # Models whose origin is not on the floor: {id: what it is at}. The viewer frames them on their own bounds and draws no floor shadow.
-ORIGINS = {"FP_Grey_01": "eyes"}            # the player's eyes, so that an engine hangs the pair from the camera: the arms lie below
+ORIGINS = dict.fromkeys(catalog_greys.HANDS.values(), "eyes")            # the player's eyes, so that an engine hangs the pair from the camera: the arms lie below
 
 # ===== Small finds (tools/catalog_finds.py) ============================================================================
 import catalog_finds  # noqa: E402
