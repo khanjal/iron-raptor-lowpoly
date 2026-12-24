@@ -33,10 +33,11 @@ BUILD_RESCUE["rescue_fire2"] = {"script": "rescue_fire2.py", "ids": [i for i in 
 # the colors a person can change, and the liveries offered. Lamp lenses have swatches of their own, so no paint recolors a warning light.
 WHITE, RED_PAINT, BODY, STRIPE, LETTERS, BOTH = "#E9E7DF", "label_red", "Body", "Stripe", "Lettering", "Stripe and lettering"
 BLUE_PAINT, ORANGE_PAINT, GREEN_PAINT = "book_blue", "food_orange", "#2F6B45"
+ON_RED, ON_BLUE, ON_ORANGE = "Red stripe", "Blue stripe", "Orange stripe"          # the liveries' names
 
 
 def _red_body(*parts):
-    return {"set": {BODY: RED_PAINT, **{part: WHITE for part in parts}}}
+    return {"set": {BODY: RED_PAINT, **dict.fromkeys(parts, WHITE)}}
 
 
 def _ambulance(base, stripe, others):
@@ -56,13 +57,13 @@ def _engine(extra=None):
 
 
 PAINTS_RESCUE = {
-    "GV_Ambulance_TypeI_01": {"base": "Orange stripe", "parts": {BODY: "paint_white", STRIPE: ORANGE_PAINT, LETTERS: BLUE_PAINT},
-                              "presets": {"Red stripe": {"set": {STRIPE: RED_PAINT, LETTERS: RED_PAINT}}, "Blue stripe": {"set": {STRIPE: BLUE_PAINT}},
+    "GV_Ambulance_TypeI_01": {"base": ON_ORANGE, "parts": {BODY: "paint_white", STRIPE: ORANGE_PAINT, LETTERS: BLUE_PAINT},
+                              "presets": {ON_RED: {"set": {STRIPE: RED_PAINT, LETTERS: RED_PAINT}}, ON_BLUE: {"set": {STRIPE: BLUE_PAINT}},
                                           "Green stripe": {"set": {STRIPE: GREEN_PAINT, LETTERS: GREEN_PAINT}},
                                           "Red body": _red_body(STRIPE, LETTERS)}},
-    "GV_Ambulance_TypeII_01": _ambulance("Red stripe", RED_PAINT, {"Blue stripe": BLUE_PAINT, "Orange stripe": ORANGE_PAINT}),
-    "GV_Ambulance_TypeIII_01": _ambulance("Blue stripe", BLUE_PAINT, {"Red stripe": RED_PAINT, "Orange stripe": ORANGE_PAINT}),
-    "GV_Ambulance_Classic_01": _ambulance("Red stripe", RED_PAINT, {"Blue stripe": BLUE_PAINT, "Green stripe": GREEN_PAINT}),
+    "GV_Ambulance_TypeII_01": _ambulance(ON_RED, RED_PAINT, {ON_BLUE: BLUE_PAINT, ON_ORANGE: ORANGE_PAINT}),
+    "GV_Ambulance_TypeIII_01": _ambulance(ON_BLUE, BLUE_PAINT, {ON_RED: RED_PAINT, ON_ORANGE: ORANGE_PAINT}),
+    "GV_Ambulance_Classic_01": _ambulance(ON_RED, RED_PAINT, {ON_BLUE: BLUE_PAINT, "Green stripe": GREEN_PAINT}),
     "GV_Fire_Pumper_01": _engine(),
     "GV_Fire_Ladder_01": _engine(),
     "GV_Fire_Tanker_01": _engine(),
