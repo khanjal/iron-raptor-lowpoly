@@ -26,10 +26,12 @@
    ],
    "colour": "warm",
    "range": 2.5,
-   "intensity": 0.5,
+   "intensity": 0.03,
    "flicker": false,
    "when": "on",
-   "shape": "point"
+   "shape": "point",
+   "part": "Bulbs",
+   "shine": 1.0
   }
  },
  "traits": [

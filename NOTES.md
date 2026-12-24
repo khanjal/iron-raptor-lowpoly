@@ -921,4 +921,4 @@ dense cores and strings along coasts. Names, origins and heights are as before; 
 
 ## Holiday set
 
-`art/scripts/holiday.py`, `holiday_sleigh.py`, `holiday_tree.py` (brief `docs/assets/briefs/holiday.md`): a sleigh with two pairs of reindeer, string lights (straight, corner, end with plug; multicolor with warm and cool white paints), two wreaths, a decorated and a snowy tree, two snowmen and two presents; 12 models, the site goes to 1,868. `glow_warm` is appended to the palette. The trees are 2,800 to 3,000 triangles, over the usual small-model range. Nothing was tried in a game engine.
+`art/scripts/holiday.py`, `holiday_sleigh.py`, `holiday_tree.py` (brief `docs/assets/briefs/holiday.md`): a sleigh with two pairs of reindeer, string lights (straight, corner, end with plug; multicolor with warm and cool white paints), two wreaths, a decorated and a snowy tree, two snowmen and two presents; 12 models, the site goes to 1,868. `glow_warm` is appended to the palette. The trees are 3,000 to 3,200 triangles, over the usual small-model range. Nothing was tried in a game engine.

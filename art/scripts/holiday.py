@@ -73,7 +73,8 @@ def _coupler(p, at, way, female):
 
 def _glow(p, bulb, reach):
     """The light sits in one of the bulbs."""
-    p.emit("light", "Bulbs", pos=tuple(bulb), colour="warm", range=reach, intensity=0.5, flicker=False, when="on", shape="point")
+    p.emit("light", "Bulbs", pos=tuple(bulb), colour="warm", range=reach, intensity=0.03, flicker=False, when="on", shape="point",
+           part="Bulbs", shine=hol.SHINE)
     p.trait("power", "blackout")
 
 

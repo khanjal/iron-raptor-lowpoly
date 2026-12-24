@@ -56774,7 +56774,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 2986,
+   "triangles": 3178,
    "size": [
     1.224,
     1.56,
@@ -56807,17 +56807,17 @@
     "GD_ChristmasTree_02"
    ],
    "interactions": "models/GD_ChristmasTree_01.interactions.json",
-   "lights": 2,
+   "lights": 4,
    "paintable": [
-    {
-     "part": "Middle needles",
-     "swatch": 50,
-     "hex": "#4F7A32"
-    },
     {
      "part": "Dark needles",
      "swatch": 52,
      "hex": "#2F5A3A"
+    },
+    {
+     "part": "Middle needles",
+     "swatch": 50,
+     "hex": "#4F7A32"
     },
     {
      "part": "Light needles",
@@ -56858,7 +56858,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 2874,
+   "triangles": 3066,
    "size": [
     1.236,
     1.437,
@@ -56883,14 +56883,14 @@
      "hex": "#F2F2EE"
     },
     {
-     "part": "Dark needles",
-     "swatch": 52,
-     "hex": "#2F5A3A"
-    },
-    {
      "part": "Middle needles",
      "swatch": 50,
      "hex": "#4F7A32"
+    },
+    {
+     "part": "Dark needles",
+     "swatch": 52,
+     "hex": "#2F5A3A"
     },
     {
      "part": "Trunk and branches",

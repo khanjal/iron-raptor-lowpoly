@@ -71,7 +71,7 @@ def _team(p):
         lib.sweep(p, WOOD, [near, far], 0.035, n=3)
         trace.append((near + far) / 2)
     lib.sweep(p, WOOD, trace, 0.03, n=3)
-    return trace[0]
+    return trace[1]
 
 
 def _runner(p, x):
@@ -87,13 +87,14 @@ def _body(p):
     for x0, x1 in ((-0.54, -0.46), (0.46, 0.54)):
         lib.prism(p, RED, side, x0, x1, plane="x")
         lib.sweep(p, GOLD, [((x0 + x1) / 2, y, z) for y, z in side[3:11]], 0.042, n=3)
-    lib.block(p, WOOD, (-0.465, 0.82, 0.40), (0.465, 2.22, 0.49))
+    lib.block(p, WOOD, (-0.465, 0.82, 0.41), (0.465, 2.22, 0.49))        # a little above the sides' lower edge
     lib.prism(p, RED, [(0.80, 0.42), (0.92, 0.42), (0.80, 1.00), (0.68, 1.00)], -0.475, 0.475, plane="x")
     lib.prism(p, RED, [(2.18, 0.42), (2.30, 0.42), (2.72, 1.36), (2.56, 1.40)], -0.47, 0.47, plane="x")
     lib.block(p, DARK, (-0.47, 1.55, 0.48), (0.47, 1.85, 0.82))
 
 
 def _driver(p, rein_end):
+    """rein_end: where the reins leave the trace, at the hindmost yoke; they pass over the dash to the hands."""
     lib.sweep(p, RED, [(0, 1.72, 0.80), (0, 1.68, 1.15), (0, 1.62, 1.45)], [0.24, 0.27, 0.17], n=5)
     lib.sweep(p, TRIM, [(0, 1.62, 1.04), (0, 1.62, 1.11)], 0.285, n=5)
     hol.ball(p, "skin", (0, 1.57, 1.62), 0.15, n=5)

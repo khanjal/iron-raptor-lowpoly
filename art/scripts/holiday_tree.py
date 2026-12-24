@@ -25,6 +25,7 @@ TIERS = ((0.34, 0.50, 6), (0.46, 0.46, 6), (0.58, 0.41, 5), (0.70, 0.36, 5), (0.
 TUFTS = ((0.16, 5), (0.40, 5), (0.66, 5), (0.94, 5))
 BAUBLES = ("cloth_red", "gold", "truck_blue", "metal_galv")
 LIGHTS = ("glow_amber", "glow_red", "glow_green", "glow_cyan")
+GLOWS = (("Lights_Low", (0.06, -0.05, 0.55)), ("Lights_Middle", (-0.06, 0.03, 0.80)), ("Lights_High", (0.0, -0.02, 0.92)))
 
 
 def _stand(p):
@@ -60,6 +61,10 @@ def _foliage(p, branches, rng):
         size = min(0.15, 0.075 + tip.to_2d().length * 0.18)
         for share, count in TUFTS:
             hol.needles(p, _on(branch, share), out + Vector((0, 0, -0.25)), rng, (size, size * 0.42), count=count, spread=1.15, flat=0.45)
+    for k in range(24):                                         # close round the trunk, so that it does not show through
+        turn = k * 2.4
+        way = Vector((cos(turn), sin(turn), -0.45))
+        hol.needles(p, (0, 0, 0.40 + 0.036 * k), way, rng, (0.14 - 0.002 * k, 0.062), count=4, spread=0.95, flat=0.5)
     for k in range(3):                                          # the leader
         hol.needles(p, (0, 0, 1.25 + k * 0.055), (0, 0, 1), rng, (0.13 - k * 0.015, 0.045), count=5, spread=0.8)
 
@@ -71,17 +76,14 @@ def _bauble(p, hang, number):
 
 
 def _trimmings(p, branches):
-    """Baubles and lights; returns where the light nearest the front is."""
+    """Baubles and lights."""
     for number, branch in enumerate(branches[1:33:2]):
         _bauble(p, _on(branch, 0.97), number)
-    lit = []
     for number, branch in enumerate(branches[0:32:2]):
         at = _on(branch, 0.9)                                   # its foot in the stick
-        lit.append(at + Vector((0, 0, 0.022)))
         with p.part("Lights", pivot=(0, 0, 0), kind="lamp", limit=0):
             lib.sweep(p, LIGHTS[number % len(LIGHTS)], [at, at + Vector((0, 0, 0.022)), at + Vector((0, 0, 0.044))],
                       [0.012, 0.018, 0.003], n=3)
-    return min(lit, key=lambda v: v.y + abs(v.z - 0.75))
 
 
 def _star(p):
@@ -120,10 +122,12 @@ def tree():
     branches = _branches(rng)
     _stand(p)
     _foliage(p, branches, rng)
-    front = _trimmings(p, branches)
+    _trimmings(p, branches)
     _star(p)
-    p.emit("light", "Star", pos=(0, 0, 1.475), colour="warm", range=1.2, intensity=0.4, flicker=False, when="on", shape="point")
-    p.emit("light", "Lights", pos=tuple(front), colour="warm", range=3.0, intensity=0.6, flicker=False, when="on", shape="point")
+    p.emit("light", "Star", pos=(0, 0, 1.475), colour="warm", range=0.8, intensity=0.02, flicker=False, when="on", shape="point")
+    for name, at in GLOWS:                                      # small ones deep in the tree, so that no needle in front turns yellow
+        p.emit("light", name, pos=at, colour="warm", range=1.2, intensity=0.02, flicker=False, when="on", shape="point", part="Lights",
+               shine=hol.SHINE)
     p.trait("power", "blackout")
     return p
 
