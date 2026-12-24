@@ -910,7 +910,7 @@ Searching froze the page for 1.5 to 2.5 s per letter with 1,851 models: every fi
 
 ## People sit on the seat
 
-The people's bottoms hung up to 9 cm over the 0.45 m seat: the hips had been lowered until the lowest cloth anywhere over the seat touched it, which was mid-thigh. Now the hips are set by the underside under the hip joint, and the shape key `Seated` (which only pressed skirts and coats before) also flattens the underside of the pelvis and thighs onto the seat, measured from each body in its Sit pose (`gp_seat.py`, rigs marked `soft_seat`: the eleven people and the Nordic). The aliens sit as before.
+The people's bottoms hung up to 9 cm over the 0.45 m seat: the hips had been lowered until the lowest cloth anywhere over the seat touched it, which was mid-thigh. Now the hips are set by the underside under the hip joint, and the shape key `Seated` (which only pressed skirts and coats before) also flattens the underside of the pelvis and thighs onto the seat, measured from each body in its Sit pose (`gp_seat.py`, rigs marked `soft_seat`: the eleven people and the Nordic). The aliens sit as before. The hips' heights in SitDown and StandUp are then smoothed as a whole (`_eased` in `gp_transitions.py`), so that they touch the seat and leave it without a jolt: at most 4 mm a key squared at 60 keys a second.
 
 
 ## First-person hands for every Grey (2026-12-23)
@@ -928,7 +928,10 @@ dense cores and strings along coasts. Names, origins and heights are as before; 
 
 `art/scripts/holiday.py`, `holiday_sleigh.py`, `holiday_tree.py` (brief `docs/assets/briefs/holiday.md`): a sleigh with two pairs of reindeer, string lights (straight, corner, end with plug; multicolor with warm and cool white paints), two wreaths, a decorated and a snowy tree, two snowmen and two presents; 12 models, the site goes to 1,868. `glow_warm` is appended to the palette. The trees are 3,000 to 3,200 triangles, over the usual small-model range. Nothing was tried in a game engine.
 
+`holiday_halloween.py`, `holiday_pumpkin.py`, `holiday_eggs.py`, `holiday_party.py` (same brief): a witch on a broom made to read from far off, three carved pumpkins with cut-out faces, candles and lifting lids, an uncarved one, a pumpkin head and `FM_Scarecrow_02` wearing it, paper bats, a cobweb corner, six painted eggs and a basket, bunting that joins the string lights, paper hearts, party hats and a paper crown; 26 models, the site goes to 1,894. No palette additions. No paper ghost. Nothing was tried in a game engine.
+
 ## People's eyelids (2026-12-24)
 
 - The eleven people and the Nordic have two more bones, `eyelid_l` and `eyelid_r` (children of `Head`), each with an upper lid in the person's own skin swatch (so it follows the skin picker and the presets) and a dark lash line (`art/scripts/people_lids.py`, 48 triangles a lid, the two exact mirrors). At rest the eye is open and the lid lies inside the skull; **+160 degrees about the bone's own X axis shuts it**, the same angle and sign as the dogs' lids. Every clip holds them open; there is no sleep clip and no blinking yet. The Man in Black has eyes behind the dark glasses, so it has lids too. `tests/test_people_eyelids.py`.
 - The Greys, Shadows, Reptilians and the other aliens have no lids.
+- Shut, a lid lies flat over the eye: its outer and upper edges run into the face and it is lit like the face under it (custom normals, `fresh_mesh.Skin.normals`), so only the lash line shows. To make that possible the eyes' own plates stand less far proud than before (a few millimeters at most); their outlines and the front view are as they were.
