@@ -14,6 +14,7 @@ import math
 from typing import NamedTuple
 
 import bpy
+import numpy as np
 from mathutils import Quaternion, Vector
 
 import common
@@ -32,11 +33,10 @@ LEGS = tuple(f"{bone}_{side}" for side in "lr" for bone in ("thigh", "calf", "fo
 # the lean of the trunk and how it is shared down the back; the neck and head take some of it back, so the face stays ahead
 BACK = (("pelvis", 0.45), ("spine_01", 0.25), ("spine_02", 0.2), ("spine_03", 0.1))
 LOOK_BACK = (("neck_01", -0.2), ("Head", -0.35))
-JOLT = 0.012              # metres a key squared: the most the hips' rise may change before it is evened out
-ROUND_JOLT = (12, 34)     # keys before and after the jolt over which the rise is made even
-EASED_JOLT = 0.0032       # metres a key squared, for those whose hips are eased (the Greys)
-SEATED_OVER = 0.018       # metres over their sitting height at which short legs' hips count as on the seat
-NEARLY = 0.006            # metres over that from which they are brought down to it
+SOFT = 0.002              # the weight of keeping to the measured heights against keeping them smooth: about five keys of ease in and out
+DIP = 0.002               # metres the smoothed hips may pass under what keeping out of the seat takes
+ROUNDS = 20000            # steps of the smoothing
+REACH_OVER = 0.2          # armature units over the highest, to read how high the legs let the hips be
 FLICK = 0.018             # metres: a hand this much faster in one key than in the keys on both sides flicks
 CALM = (4, 9)             # keys either side of a flick that are smoothed in full, and where the smoothing has faded out
 DATA = common.REPO / "art" / "data" / "sit_moves.json"
@@ -64,7 +64,7 @@ class Move(NamedTuple):
 SIT_DOWN = Move(
     seconds=1.6, start="Idle", end="Sit",
     feet={"floor": {"l": (1.2, 1.38, 0.022), "r": (1.38, 1.56, 0.022)}, "dangle": {"l": (1.3, 1.55, 0.0), "r": (1.32, 1.57, 0.0)}},
-    y=((0.34, 0.0), (1.0, None), (1.34, 1.0)),
+    y=((0.34, 0.0), (1.0, None), (1.42, 1.0)),
     z=((0.36, 0.0), (1.0, 1.0)),
     lean=((0.2, 0.0), (0.72, 44.0), (1.05, 30.0), (1.5, 0.0)),
     pressed=((0.4, 0.0), (0.85, 1.0)),
@@ -291,14 +291,12 @@ def _table(rig, gp, move, ends, fit):
     best = 0.0
     for k in range(keys, -1, -1) if move.end == "Sit" else range(keys + 1):          # the hips never turn back
         best = heights[k] = max(best, heights[k])
-    if rig.get("eased_hips"):
-        if fit["hang"] and move.end == "Sit":                # a wait a hair over the seat's height, brought down to it: the feet are up by then
-            cap, over = heights[-1] + SEATED_OVER / rig.scale.x, NEARLY / rig.scale.x
-            heights = [cap if cap < h <= cap + over else h for h in heights]
-        heights = _eased(heights, EASED_JOLT / rig.scale.x)
-    elif move.end == "Idle":
-        heights = _even_rise(heights, rig.scale.x)
-    table["height"] = heights
+    reach = []                                                                       # as high as each key's planted legs let the hips be
+    for k, s in enumerate(at):
+        _body(rig, gp, move, ends, s, fit, max(heights) + REACH_OVER)
+        _legs(rig, gp, move, ends, s, fit, {part: [table[part][n][k] for n in (0, 1)] for part in ("lift", "push")})
+        reach.append(rig.pose.bones["pelvis"].head.z)
+    table["height"] = heights = _eased(heights, reach, rig.scale.x, move.end == "Idle")
     hands, arms = [], []
     for k, s in enumerate(at):
         _body(rig, gp, move, ends, s, fit, heights[k])
@@ -333,38 +331,30 @@ def _hull(values, first, last):
     return out
 
 
-def _even_rise(heights, scale):
-    """Where the hips jolt on their way up (and then wait for the move to catch up), one even rise instead."""
-    turns = [abs(heights[k - 1] - 2 * heights[k] + heights[k + 1]) * scale for k in range(1, len(heights) - 1)]
-    if max(turns) <= JOLT:
-        return heights
-    at = turns.index(max(turns)) + 1
-    first, last = max(0, at - ROUND_JOLT[0]), min(len(heights) - 1, at + ROUND_JOLT[1])
-    line = _hull(heights, first, last)
-    soft = [sum(part) / len(part) for part in (line[max(0, k - SPREAD):k + SPREAD + 1] for k in range(len(line)))]
-    return [soft[k] if first <= k <= last else line[k] for k in range(len(line))]
-
-
-def _eased(heights, limit):
-    """The heights raised (never lowered) until the hips' step changes by no more than `limit` a key: a touch-down or a lift eased over several keys."""
-    line = list(heights)
-    for _ in range(4000):
-        worst = 0.0
-        for k in range(1, len(line) - 1):
-            turn = line[k - 1] - 2 * line[k] + line[k + 1]
-            over = abs(turn) - limit
-            if over <= 1e-7:
-                continue
-            worst = max(worst, over)
-            if turn > 0:                                     # a key below the line of those beside it: raise it
-                line[k] += over / 2
-            else:                                            # a key above it: raise the lower one beside it (not the fixed ends)
-                low = k - 1 if line[k - 1] < line[k + 1] else k + 1
-                if 0 < low < len(line) - 1:
-                    line[low] += over
-        if worst <= 1e-7:
-            break
-    return line
+def _eased(heights, reach, scale, rising):
+    """The hips' heights with no jolt: the smoothest curve that keeps near them and no higher than the legs reach. Rising, one even rise in place of
+    a jump and a wait."""
+    want = np.array(heights) * scale
+    if rising:
+        first = int(np.argmax(want > want[0] + 0.002))
+        last = int(np.argmax(want >= want[0] + 0.6 * (want[-1] - want[0])))
+        want = np.array(_hull(list(want), max(0, first - 1), max(first, last)))
+    high = np.minimum(np.array(reach) * scale, want.max())
+    low = np.minimum(want - DIP, high)
+    for end in (0, 1, -2, -1):
+        low[end] = high[end] = min(want[end], high[end])
+    now = ahead = np.clip(want, low, high)
+    pace = 1.0
+    for _ in range(ROUNDS):
+        bend = np.diff(ahead, 2)
+        slope = SOFT * (ahead - want)
+        slope[:-2] += bend
+        slope[1:-1] -= 2.0 * bend
+        slope[2:] += bend
+        step = np.clip(ahead - slope / (16.0 + SOFT), low, high)
+        faster = (1.0 + math.sqrt(1.0 + 4.0 * pace * pace)) / 2.0
+        ahead, now, pace = step + (pace - 1.0) / faster * (step - now), step, faster
+    return [float(h) / scale for h in now]
 
 
 def _flicks(places):

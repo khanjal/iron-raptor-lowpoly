@@ -39,7 +39,9 @@ ARM_CUTS = 2                    # the grid on the faces of the forearms and hand
 CELL = .08                      # the side of the cells the triangles are sorted into
 BAND = .06                      # the bottom: bands this deep, front to back, 12 cm either side of the hip joint
 BANDS = (-.12, -.06, 0.0, .06)
-HIP_JOLT = .012                 # metres a key squared the hips may change their step
+HIP_JOLT = .004                 # metres a key squared the hips may change their step: a smooth motion needs no more
+RISING = .001                   # metres a key the hips go at least, between setting off and arriving, getting up
+SETTING_OFF = 8                 # keys at either end of getting up that are not held to that
 HALT = 6                        # keys the hips may be all but still half way through a move
 FLICK = .018                    # metres a hand may be faster in one key than in the keys on both sides
 ROUNDED = .03                   # the rearmost band: metres a rounded bottom may be over the seat
@@ -344,6 +346,9 @@ class PeopleTransitions(unittest.TestCase):
                     moving = [k for k, step in enumerate(steps) if step > .002]
                     still = "".join("s" if step < .001 else "m" for step in steps[moving[0]:moving[-1] + 1])
                     self.assertNotIn("s" * (HALT + 1), still, "the hips halt")
+                    if clip == "StandUp":                   # sitting down, the hips may rest a moment where they touch the seat
+                        least = RISING * min(1.0, HEIGHTS[name] / GROWN)      # a child has as much less far to go
+                        self.assertGreaterEqual(min(steps[moving[0] + SETTING_OFF:moving[-1] - SETTING_OFF]), least, "the hips all but stop")
 
     def test_the_hands_do_not_flick(self):
         for name, model in self.models.items():

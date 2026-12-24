@@ -96,6 +96,7 @@ Always pass `run_name="__main__"`: most scripts build only under `if __name__ ==
 | `scripts/alien_dev_insectoid.py` | Insectoid devices (5 models, same brief): cell console, egg cradle, resin jar, stinger injector and hive beacon. `AD_` prefix |
 | `scripts/alien_dev_shadow.py` | Shadow Entity devices (4 models, same brief): dark lantern, rest coffin, broken-mirror console and thorn gateway. `AD_` prefix |
 | `scripts/alien_dev_energy.py` | Energy Being devices (5 models, same brief): light cradle, traveling vessel, light harp, hand shard and flame gateway. `AD_` prefix |
+| `scripts/holiday*.py` | Christmas decorations (12 models, `docs/assets/briefs/holiday.md`): a sleigh with reindeer, string lights that join end to end, two wreaths, two trees, two snowmen and two presents. `GD_` prefix |
 | `scripts/camp_fire.py` | Camping fires (12 models, `docs/assets/briefs/camping.md`): stone rings laid, burning, in embers, cold and empty, three fire lays, a tripod with a pot, a folding grill, a park ring and marshmallow sticks. `CP_` prefix |
 | `scripts/camp_cook.py` | Camp cooking (14 models, same brief): stoves, gas canisters, kettle, pots, pans, mess kit, enamelware and a water jug. `CP_` prefix |
 | `scripts/camp_gear.py` | Camp light and gear (18 models): lanterns, headlamp, hatchet, folding saw, canteens, compass, maps, binoculars, poles, bear canister, clothesline, carabiner and tent pegs. `CP_` prefix |

@@ -2424,6 +2424,26 @@
     }
    }
   },
+  "FM_Scarecrow_01": {
+   "parts": {},
+   "slots": {
+    "PumpkinHead": {
+     "position": [
+      0,
+      0,
+      1.57
+     ],
+     "size": [
+      0.45,
+      0.45,
+      0.36
+     ],
+     "part": null
+    }
+   },
+   "emitters": {},
+   "traits": []
+  },
   "FM_Shed_Weathered_01": {
    "parts": {
     "Door": {
@@ -28983,6 +29003,90 @@
     "power"
    ]
   },
+  "GD_ChristmasTree_01": {
+   "parts": {
+    "Lights": {
+     "kind": "lamp",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "limit": 0,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Star": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.475
+     ],
+     "colour": "warm",
+     "range": 0.8,
+     "intensity": 0.02,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    },
+    "Light_Lights_Low": {
+     "kind": "light",
+     "position": [
+      0.06,
+      -0.05,
+      0.55
+     ],
+     "colour": "warm",
+     "range": 1.2,
+     "intensity": 0.02,
+     "flicker": false,
+     "when": "on",
+     "shape": "point",
+     "part": "Lights",
+     "shine": 1.0
+    },
+    "Light_Lights_Middle": {
+     "kind": "light",
+     "position": [
+      -0.06,
+      0.03,
+      0.8
+     ],
+     "colour": "warm",
+     "range": 1.2,
+     "intensity": 0.02,
+     "flicker": false,
+     "when": "on",
+     "shape": "point",
+     "part": "Lights",
+     "shine": 1.0
+    },
+    "Light_Lights_High": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.02,
+      0.92
+     ],
+     "colour": "warm",
+     "range": 1.2,
+     "intensity": 0.02,
+     "flicker": false,
+     "when": "on",
+     "shape": "point",
+     "part": "Lights",
+     "shine": 1.0
+    }
+   },
+   "traits": [
+    "blackout",
+    "power"
+   ]
+  },
   "GD_ComputerTower_01": {
    "parts": {},
    "slots": {},
@@ -30837,6 +30941,141 @@
     }
    }
   },
+  "GD_Pumpkin_01": {
+   "parts": {
+    "Glow": {
+     "kind": "lamp",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "limit": 0,
+     "rest": 0.0
+    },
+    "Lid": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.228
+     ],
+     "limit": 0.2,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Candle": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.0998
+     ],
+     "colour": "warm",
+     "range": 1.6,
+     "intensity": 0.03,
+     "flicker": true,
+     "when": "on",
+     "shape": "point",
+     "part": "Glow",
+     "shine": 1.0
+    }
+   }
+  },
+  "GD_Pumpkin_02": {
+   "parts": {
+    "Glow": {
+     "kind": "lamp",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "limit": 0,
+     "rest": 0.0
+    },
+    "Lid": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.228
+     ],
+     "limit": 0.2,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Candle": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.0998
+     ],
+     "colour": "warm",
+     "range": 1.6,
+     "intensity": 0.03,
+     "flicker": true,
+     "when": "on",
+     "shape": "point",
+     "part": "Glow",
+     "shine": 1.0
+    }
+   }
+  },
+  "GD_Pumpkin_03": {
+   "parts": {
+    "Glow": {
+     "kind": "lamp",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "limit": 0,
+     "rest": 0.0
+    },
+    "Lid": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.228
+     ],
+     "limit": 0.2,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Candle": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.0998
+     ],
+     "colour": "warm",
+     "range": 1.6,
+     "intensity": 0.03,
+     "flicker": true,
+     "when": "on",
+     "shape": "point",
+     "part": "Glow",
+     "shine": 1.0
+    }
+   }
+  },
   "GD_Radio_CB_01": {
    "parts": {},
    "slots": {},
@@ -31519,6 +31758,120 @@
    },
    "traits": [
     "possess",
+    "power"
+   ]
+  },
+  "GD_StringLights_01": {
+   "parts": {
+    "Bulbs": {
+     "kind": "lamp",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "limit": 0,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Bulbs": {
+     "kind": "light",
+     "position": [
+      0.096,
+      -0.012,
+      -0.1924
+     ],
+     "colour": "warm",
+     "range": 2.5,
+     "intensity": 0.03,
+     "flicker": false,
+     "when": "on",
+     "shape": "point",
+     "part": "Bulbs",
+     "shine": 1.0
+    }
+   },
+   "traits": [
+    "blackout",
+    "power"
+   ]
+  },
+  "GD_StringLights_02": {
+   "parts": {
+    "Bulbs": {
+     "kind": "lamp",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "limit": 0,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Bulbs": {
+     "kind": "light",
+     "position": [
+      -0.0767,
+      0.012,
+      -0.0825
+     ],
+     "colour": "warm",
+     "range": 1.8,
+     "intensity": 0.03,
+     "flicker": false,
+     "when": "on",
+     "shape": "point",
+     "part": "Bulbs",
+     "shine": 1.0
+    }
+   },
+   "traits": [
+    "blackout",
+    "power"
+   ]
+  },
+  "GD_StringLights_03": {
+   "parts": {
+    "Bulbs": {
+     "kind": "lamp",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "limit": 0,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Bulbs": {
+     "kind": "light",
+     "position": [
+      0.5,
+      0.012,
+      -0.1547
+     ],
+     "colour": "warm",
+     "range": 2.0,
+     "intensity": 0.03,
+     "flicker": false,
+     "when": "on",
+     "shape": "point",
+     "part": "Bulbs",
+     "shine": 1.0
+    }
+   },
+   "traits": [
+    "blackout",
     "power"
    ]
   },
