@@ -156,6 +156,13 @@ def _slim_curve(curve, prop, rest, posed):
     return True
 
 
+def _slim_node(objects, model, prop, curves, posed):
+    """Thin the curves of one curve node; the ids of those that only repeat the rest value."""
+    rest = _rest_values(objects[model])[prop] if prop in REST else None
+    return [curve_id for curve_id, axis in curves
+            if not _slim_curve(objects[curve_id], prop, None if rest is None else rest[b"XYZ".index(axis[-1:])], posed)]
+
+
 def slim_tree(root):
     """Thin the curves of a parsed file in place."""
     top, objects = _records(root)
@@ -166,9 +173,7 @@ def slim_tree(root):
     alive = set()                     # layers with a curve node left
     for node, curves in curves_of.items():
         model, prop = target[node]
-        rest = _rest_values(objects[model])[prop] if prop in REST else None
-        dropped = [curve_id for curve_id, axis in curves
-                   if not _slim_curve(objects[curve_id], prop, None if rest is None else rest[b"XYZ".index(axis[-1:])], model in posed)]
+        dropped = _slim_node(objects, model, prop, curves, model in posed)
         gone.update(dropped)
         if dropped:
             spare.setdefault(layer_of.get(node), (node, dropped[0]))
