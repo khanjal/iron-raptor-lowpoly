@@ -1798,7 +1798,7 @@ _a("GT_CarBattery_01", "Car battery", "tools/workshop/car-battery", "battery car
 _a("GT_BootScraper_01", "Boot scraper", "tools/household/boot-scraper", "boot scraper iron black new porch farm")
 _a("GT_ToiletBrush_01", "Toilet brush", "tools/household/toilet-brush", "toilet brush white black new bathroom")
 _a("GT_WorkLight_01", "Clip-on work light", "tools/workshop/work-light", "work light clamp steel yellow new garage")
-_a("FM_Scarecrow_01", "Scarecrow", "farm/props/scarecrow", "rural field straw weathered")
+_a("FM_Scarecrow_01", "Scarecrow", "farm/props/scarecrow", "rural field straw weathered", "fm-scarecrow")
 _a("FM_DogHouse_01", "Doghouse", "farm/structures/doghouse", "rural wood new")
 # buildings (art/scripts/buildings.py): one skin each (the other skins are not built and have no paints yet, see docs/assets/briefs/buildings.md); the New / Damaged pairs are variants of each other
 _a("FM_Farmhouse_01", "Farmhouse", "building/farm/farmhouse", "rural farm house two-storey porch white siding exterior new", "farmhouse")

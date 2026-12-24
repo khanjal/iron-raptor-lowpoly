@@ -612,6 +612,7 @@ def scarecrow():
     marked_skin(p, head, (1.652, 1.668, 1.72, 1.758), {5: (0.35, 0.5, 0.65), 6: (0.35, 0.5, 0.65)}, face_colour)
     rings(p, WOOD_DARK, ((1.83, 0.22), (1.855, 0.23), (1.87, 0.125), (1.98, 0.105), (2.04, 0.06)), n=10)
     hoop(p, CLOTH_RED, 1.885, 0.123, 0.035, n=10)
+    p.slot("PumpkinHead", (0, 0, 1.57), (0.45, 0.45, 0.36))     # GD_PumpkinHead_01's origin, pulled over the sack head
     return p
 
 
