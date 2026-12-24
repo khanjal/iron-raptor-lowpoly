@@ -1,6 +1,6 @@
 # Brief: the Nordics (GP_Nordic_01 to _09)
 
-`GP_Nordic_01` was drawn from scratch (`art/scripts/nordic_body.py`) and picked by the owner as the replacement for the robed one. `_02` to `_09` are more people of the same race on the same builder: **concepts only**, built by their script, nothing on the site.
+`GP_Nordic_01` was drawn from scratch (`art/scripts/nordic_body.py`) and picked by the owner as the replacement for the robed one. `_02` to `_09` are more people of the same race on the same builder, picked by the owner from the concept sheet.
 
 In the game the players are these visitors, so several of them in one crew must be told apart at a glance, and none may pass for an ordinary person. No real religious or national signs.
 
@@ -36,7 +36,7 @@ The suit (`porcelain`), side panels (`truck_blue`), trim (`siding_blue`), soles 
 
 ## Size, pivot, rig
 
-2.108 m, facing -Y, origin on the floor, the 65-bone people skeleton plus `Eye_L`, `Eye_R`, `HandSlot_L`, `HandSlot_R`, five-fingered hands, the same 15 clips. No moving parts or markers. About 2,750 triangles (the variants stay within 2,000-2,800). Being trousered now, it takes the ordinary crouch and run, not the robe's short stride.
+2.108 m, facing -Y, origin on the floor, the 65-bone people skeleton plus `Eye_L`, `Eye_R`, `HandSlot_L`, `HandSlot_R`, five-fingered hands, the same clips as the people, SitDown and StandUp among them. No moving parts or markers. About 2,750 triangles (the variants stay within 2,000-2,800). Being trousered now, it takes the ordinary crouch and run, not the robe's short stride.
 
 ## Parts
 
@@ -62,7 +62,7 @@ The suit (`porcelain`), side panels (`truck_blue`), trim (`siding_blue`), soles 
 | `GP_Nordic_08` | the Captain, a man | 2.12 m | a short cape on the left shoulder alone, a shell on the right, a sash across with its end hanging, tall boots | swept back to the shoulders, golden | fair, blue |
 | `GP_Nordic_09` | the Healer, a woman | 1.90 m | long open coat to the shins, a flat instrument on the left wrist | short, cut to the jaw, ashen | dark, amber |
 
-**The Robed One is not a bathrobe:** no lapels, no tie, no belt ends. The gown is gathered under the chest and falls in folds that deepen downwards (ridges and valleys in two shades of white), with a broad gold collar, a gold hem, and a drape held by two clasps.
+**The Robed One is not a bathrobe:** no lapels, no tie, no belt ends. The gown is gathered under the chest and falls in folds that deepen downwards (ridges and valleys in two shades of white), with a broad gold collar, a gold hem, and a drape down the back.
 
 ## How the variants are built
 
@@ -71,6 +71,10 @@ The suit (`porcelain`), side panels (`truck_blue`), trim (`siding_blue`), soles 
 - One mesh each, the shared skeleton and clips, one uniform scale to the height (to the crown of the skull, without the hair).
 - What is worn is one surface where it can be: shells, cuffs and gathers are places where it stands further out, and nothing under it is drawn.
 - **Nothing long is closed.** Gown, robe, coat and tails are split, and each half is weighted like the leg it hangs over.
+- **Sitting** (0.45 m seat): the shape key `Seated` presses what is under the hips onto the seat. Cloak, cape, gown and drape are listed as trailing (`seat_trails`): they lie on the seat or hang in front of it, never through it.
+- **Long hair** lies on the back and goes with it on the Nordic, the Pilot and the Robed One; on the others it ends at the shoulders or above, but for the Scout's braid, which hangs in front.
+
+Each has its own face, body, height and stride, the Nordic's clips keyed on that body, and 2,400 to 2,800 triangles (the gown and the cape are the dearest).
 
 ### Parts (metres on the skeleton before scaling)
 

@@ -24,6 +24,7 @@ BLADES = .07                                       # m the shoulder blades are u
 CELL = .03                                         # m: the squares the body's faces are filed in
 LONG_HAIR = ("GP_Nordic_01", "GP_Nordic_02", "GP_Nordic_03", "GP_Nordic_04", "GP_Nordic_05",
              "GP_Nordic_06", "GP_Nordic_07", "GP_Nordic_08", "GP_Nordic_09")
+DOWN_THE_BACK = ("GP_Nordic_01", "GP_Nordic_02", "GP_Nordic_07")     # hair long enough to lie on the back; the others' ends at the shoulders or above
 BODY = ("spine", "clavicle", "upperarm", "pelvis", "neck")
 
 
@@ -187,7 +188,7 @@ class PeopleHair(unittest.TestCase):
                     self.assertLessEqual(solid.depth(spots(points, piece)), limits[n], f"{asset['id']} piece {n}, {name}")
 
     def test_long_hair_lies_on_the_back(self):
-        for asset in (a for a in PEOPLE if a["id"] in LONG_HAIR):
+        for asset in (a for a in PEOPLE if a["id"] in DOWN_THE_BACK):
             model, pieces = hair_of(asset)
             body = body_of(model, pieces)
             under = [f for piece in pieces for f in under_side(model, piece)]

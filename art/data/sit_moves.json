@@ -136,6 +136,118 @@
    }
   }
  },
+ "GP_Nordic_02": {
+  "offset": 0.32609,
+  "seat": 0.45,
+  "chair": -0.0447,
+  "dangle": false,
+  "events": {
+   "SitDown": {
+    "seat": 1.0
+   },
+   "StandUp": {
+    "off": 0.68
+   }
+  }
+ },
+ "GP_Nordic_03": {
+  "offset": 0.28485,
+  "seat": 0.45,
+  "chair": -0.0521,
+  "dangle": false,
+  "events": {
+   "SitDown": {
+    "seat": 1.0
+   },
+   "StandUp": {
+    "off": 0.68
+   }
+  }
+ },
+ "GP_Nordic_04": {
+  "offset": 0.33605,
+  "seat": 0.45,
+  "chair": -0.1057,
+  "dangle": false,
+  "events": {
+   "SitDown": {
+    "seat": 1.0
+   },
+   "StandUp": {
+    "off": 0.68
+   }
+  }
+ },
+ "GP_Nordic_05": {
+  "offset": 0.24019,
+  "seat": 0.45,
+  "chair": -0.0896,
+  "dangle": true,
+  "events": {
+   "SitDown": {
+    "seat": 1.0
+   },
+   "StandUp": {
+    "off": 0.68
+   }
+  }
+ },
+ "GP_Nordic_06": {
+  "offset": 0.28213,
+  "seat": 0.45,
+  "chair": -0.074,
+  "dangle": false,
+  "events": {
+   "SitDown": {
+    "seat": 1.0
+   },
+   "StandUp": {
+    "off": 0.68
+   }
+  }
+ },
+ "GP_Nordic_07": {
+  "offset": 0.4168,
+  "seat": 0.45,
+  "chair": -0.1139,
+  "dangle": false,
+  "events": {
+   "SitDown": {
+    "seat": 1.0
+   },
+   "StandUp": {
+    "off": 0.68
+   }
+  }
+ },
+ "GP_Nordic_08": {
+  "offset": 0.23719,
+  "seat": 0.45,
+  "chair": -0.1054,
+  "dangle": false,
+  "events": {
+   "SitDown": {
+    "seat": 1.0
+   },
+   "StandUp": {
+    "off": 0.68
+   }
+  }
+ },
+ "GP_Nordic_09": {
+  "offset": 0.33688,
+  "seat": 0.45,
+  "chair": -0.0918,
+  "dangle": false,
+  "events": {
+   "SitDown": {
+    "seat": 1.0
+   },
+   "StandUp": {
+    "off": 0.68
+   }
+  }
+ },
  "GP_Sheriff_01": {
   "offset": 0.2566,
   "seat": 0.45,

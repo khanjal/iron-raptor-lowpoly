@@ -44,6 +44,11 @@ BACKREST = 0.119                        # from the backside to the chair's middl
 BACK_TOP = 0.82                         # the backrest's top
 SHAPE = "Seated"                        # the shape key of skirts and coats pressed flat (kit_people.flatten_seat)
 HAND_SINK = 0.004
+TRAILS = "seat_trails"                  # a mesh's list of the vertices of cloth that trails behind: cloaks, capes, the backs of long gowns
+UNDER_KNEES = 0.08                      # ahead of the chair's middle: what the calves lead, from here on, hangs in front of the seat
+NEAR_EDGE = 0.15                        # ... and what the thighs lead goes on over the front edge from here on
+BEHIND_SEAT = 0.06                      # trailing cloth lies on the seat from this far behind its back edge; further back it hangs
+BESIDE_SEAT = 0.07                      # how far beside the seat it still lies on it
 THIGH_DEEP = (0.095, 0.125)             # the wrist off the thigh's bone before it is measured: trousers, a long skirt
 ON_THIGH = 0.5                          # the part of the way from hip to knee where a wrist rests
 LEANS = (0, 8, 16, 24, 30, 36)              # degrees the trunk may lean forward, sitting, for the forearms to get past the belly
@@ -357,6 +362,28 @@ def _pressed_heights(rig, body, chair):
     return world[:, 2], height
 
 
+def _trailing(rig, body, world, chair):
+    """How each vertex of trailing cloth has to move, sitting, so that none of it goes through the seat: what is below the top lies on it where the hips
+    or thighs lead it, and hangs in front of the front edge where the calves do; what reaches the front edge goes over it. Moves in the world, one a
+    vertex."""
+    marked, start = np.zeros(len(world), dtype=bool), 0
+    for obj in clip_kit._meshes(rig):
+        marked[[start + i for i in obj.get(TRAILS, ())]] = True
+        start += len(obj.data.vertices)
+    skin = body.skin
+    calf = np.array([(skin.names[i] if i < len(skin.names) else "").startswith(("calf", "foot")) for i in skin.dominant])
+    height, ahead, out = world[:, 2], -world[:, 1], np.abs(world[:, 0])
+    near = marked & (height < SEAT_TOP + 0.02) & (out < SEAT_HALF + BESIDE_SEAT)
+    low = near & (height < SEAT_TOP)
+    lying = low & ~calf & (ahead > chair + SEAT_BACK - BEHIND_SEAT)
+    over = (low & calf & (ahead > chair + UNDER_KNEES)) | (near & ~calf & (ahead > chair + NEAR_EDGE))
+    over &= (ahead < chair + SEAT_FRONT + 0.006) & (out < SEAT_HALF + 0.03)
+    move = np.zeros_like(world)
+    move[lying, 2] = REST_AT + (height[lying] - REST_AT) * KEPT - height[lying]
+    move[over, 1] = -(chair + SEAT_FRONT + 0.006 + (ahead[over] - chair - UNDER_KNEES) * KEPT - ahead[over])
+    return move
+
+
 def _press_seat(rig, chair):
     """Write the pressing of the seat into each mesh's shape key, on top of what is there: the move up or down, taken back through the skin's weights."""
     body = Body(rig, cuts=1)
@@ -365,8 +392,12 @@ def _press_seat(rig, chair):
     mats = [np.array(rig.pose.bones[n].matrix @ inv) for n, inv in zip(skin.names, skin.rest_inv)]
     mats = np.array([*mats, np.eye(4)])
     blended = np.einsum("nkij,nk->nij", mats[skin.index], skin.weight)[:, :3, :3]
-    up = np.linalg.inv(np.array(rig.matrix_world)[:3, :3]) @ np.array((0.0, 0.0, 1.0))
-    deltas = np.linalg.solve(blended, np.broadcast_to(up, (len(now), 3))[..., None])[..., 0] * (want - now)[:, None]
+    body.press(1.0)
+    move = _trailing(rig, body, skin.world(), chair)
+    pressed = move.any(axis=1)                                        # trailing cloth goes where it says, everything else up or down
+    move[~pressed, 2] = (want - now)[~pressed]
+    local = move @ np.linalg.inv(np.array(rig.matrix_world)[:3, :3]).T
+    deltas = np.linalg.solve(blended, local[..., None])[..., 0]
     start, to_rig = 0, rig.matrix_world.inverted()
     for obj in clip_kit._meshes(rig):
         turn = (to_rig @ obj.matrix_world).to_3x3().inverted()

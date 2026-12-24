@@ -104,6 +104,7 @@ class Nordic(Figure):
         self.build = build
         self.skirted, self.foot, self.out = False, build.foot, .006          # out: how far what is worn stands off the back, for long hair
         self.factor = {**self.factor, "forearm": build.hand, "foot": 1.0}    # slim hands
+        self.trails = set()                                                    # vertices of cloth that trails behind
 
     def chin(self):
         return CHIN
@@ -500,6 +501,8 @@ def assemble(key, coll, cast=None):
     humanoid_rig.add_eyes(rig, fresh_people.grown_eyes(f.eyes, 1.0))
     humanoid_rig.add_hand_slots(rig)
     mesh = f.s.make(pid, coll, f.hidden)
+    trailing = {tuple(f.s.verts[i]) for i in f.trails}
+    mesh["seat_trails"] = [v.index for v in mesh.data.vertices if tuple(v.co) in trailing]
     quadruped_rig.bind(mesh, rig)
     low = min(v.co.z for v in mesh.data.vertices)
     scale = height / (CHIN + CROWN + .004 - low)        # to the crown of the head; what stands on it (a coil of hair) is over that

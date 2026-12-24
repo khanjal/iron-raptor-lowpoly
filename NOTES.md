@@ -12,7 +12,7 @@ Done: an output-folder setting and GLB export in `art/scripts/common.py`; 63 mod
 Not done in the slice:
 - Not all assets (the catalog in `tools/catalog.py` lists 63 of the many hundreds the scripts can make); no Blender CI (the GLBs, thumbnails and manifest are committed for now); the generic / game-specific split; the licence; renaming the repo.
 - Animals and people play their clips, but nothing else in the browser is data-driven from the art scripts yet: the category path and tags are written by hand in `tools/catalog.py`.
-- Clip lists: dogs have Idle, Walk, Trot, Run, Sit, LieDown, Sleep; other animals Idle, Walk (the deer, the bear and the farm's four-legged animals have more); people Idle, Look, Sit, the gaits (Walk, WalkFast, Jog, PlayerWalk, Run, Sprint), Crouch, CrouchWalk, CrouchCarry, Carry, CarryWalk, CarryOne (the hand 0.27 m in front), and on the people and the Nordic SitDown and StandUp (played once; the Grey, Shadow and Reptilian do not have them yet); the hen has Idle, Walk, Peck. The turkey's Display clip is not exported.
+- Clip lists: dogs have Idle, Walk, Trot, Run, Sit, LieDown, Sleep; other animals Idle, Walk (the deer, the bear and the farm's four-legged animals have more); people Idle, Look, Sit, the gaits (Walk, WalkFast, Jog, PlayerWalk, Run, Sprint), Crouch, CrouchWalk, CrouchCarry, Carry, CarryWalk, CarryOne (the hand 0.27 m in front), and on the people and the Nordics SitDown and StandUp (played once; the Grey, Shadow and Reptilian do not have them yet); the hen has Idle, Walk, Peck. The turkey's Display clip is not exported.
 - Lights, sounds, switches and item slots (`interactions.json` emitters and slots) are not shown.
 - The thumbnails are rendered by the site's own viewer in a browser (`tools/thumbs.html`), not by Blender: a Blender render would have needed a second scene in the shared Blender, and two earlier tries at that (a new scene with `temp_override`) closed Blender's connection.
 - Cars, ships and the food scripts here are the versions from the game repo's `main`; the open PRs #357-#359 (lofted vehicle and ship bodies) are not in.
@@ -910,7 +910,7 @@ Searching froze the page for 1.5 to 2.5 s per letter with 1,851 models: every fi
 
 ## People sit on the seat
 
-The people's bottoms hung up to 9 cm over the 0.45 m seat: the hips had been lowered until the lowest cloth anywhere over the seat touched it, which was mid-thigh. Now the hips are set by the underside under the hip joint, and the shape key `Seated` (which only pressed skirts and coats before) also flattens the underside of the pelvis and thighs onto the seat, measured from each body in its Sit pose (`gp_seat.py`, rigs marked `soft_seat`: the eleven people and the Nordic). The aliens sit as before.
+The people's bottoms hung up to 9 cm over the 0.45 m seat: the hips had been lowered until the lowest cloth anywhere over the seat touched it, which was mid-thigh. Now the hips are set by the underside under the hip joint, and the shape key `Seated` (which only pressed skirts and coats before) also flattens the underside of the pelvis and thighs onto the seat, measured from each body in its Sit pose (`gp_seat.py`, rigs marked `soft_seat`: the eleven people and the Nordics). The aliens sit as before.
 
 
 ## First-person hands for every Grey (2026-12-23)
@@ -924,6 +924,10 @@ Seen through a window the storms and clouds were too big and the lights read as 
 ragged patches (broken equator band, curved fronts, puffy fields, flecks), and about 480 lights are flat hexagons 2 to 7 mm across lying on the land, with
 dense cores and strings along coasts. Names, origins and heights are as before; triangles are up to 1.5 times as many.
 
-## Eight more Nordics, concepts (2026-12-22)
+## Eight more Nordics (2026-12-24)
 
-`GP_Nordic_02` to `_09` are built by `art/scripts/nordic_people.py` (brief `docs/assets/briefs/nordic.md`), with `Look`, `Build`, hair and clothes now parameters of `nordic_body.py`. Nothing is wired to the site: no manifest entry, paints or tests until the owner picks.
+`GP_Nordic_02` to `_09` (`art/scripts/nordic_people.py`, brief `docs/assets/briefs/nordic.md`) are on the site: `nordic_body.py` takes a face, a body, a hair function and a clothes function, `GP_Nordic_01` being the defaults. Each has the Nordic's clips keyed on its own body, its own `sit_moves.json` entry and color presets, and they are one variant group.
+
+- **Cloth that trails behind** (the Scout's cloak, the Captain's cape, the Robed One's gown and drape) went through the seat of a chair: the seat only pressed what was over it, and a face from there to a corner beside or under the seat cut it. A builder now lists such vertices (`seat_trails` on the mesh), and `gp_seat.py` lays them on the seat, or hangs them in front of it where the calves lead them. Nobody without the list changed.
+- **Sitting, the Healer's suit showed through the coat** at the hips: the seat of the trousers is painted the coat's color (`nordic_wear.seat`), as under the Scout's cloak.
+- **Not done:** not tried in a game engine. A cape or cloak has no cloth motion of its own; it goes with the bones it is weighted to.
