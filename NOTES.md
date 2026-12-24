@@ -910,7 +910,7 @@ Searching froze the page for 1.5 to 2.5 s per letter with 1,851 models: every fi
 
 ## People sit on the seat
 
-The people's bottoms hung up to 9 cm over the 0.45 m seat: the hips had been lowered until the lowest cloth anywhere over the seat touched it, which was mid-thigh. Now the hips are set by the underside under the hip joint, and the shape key `Seated` (which only pressed skirts and coats before) also flattens the underside of the pelvis and thighs onto the seat, measured from each body in its Sit pose (`gp_seat.py`, rigs marked `soft_seat`: the eleven people and the Nordic). The aliens sit as before.
+The people's bottoms hung up to 9 cm over the 0.45 m seat: the hips had been lowered until the lowest cloth anywhere over the seat touched it, which was mid-thigh. Now the hips are set by the underside under the hip joint, and the shape key `Seated` (which only pressed skirts and coats before) also flattens the underside of the pelvis and thighs onto the seat, measured from each body in its Sit pose (`gp_seat.py`, rigs marked `soft_seat`: the eleven people and the Nordic). The aliens sit as before. The hips' heights in SitDown and StandUp are then smoothed as a whole (`_eased` in `gp_transitions.py`), so that they touch the seat and leave it without a jolt: at most 4 mm a key squared at 60 keys a second.
 
 
 ## First-person hands for every Grey (2026-12-23)
