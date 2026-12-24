@@ -25,6 +25,17 @@ SEAT_TOP = 0.45
 SEAT_HALF = 0.21
 SEAT_BACK, SEAT_FRONT = -0.18, 0.224    # the seat's edges, ahead of the chair's middle
 SEAT_SINK = 0.005                       # how far the lowest cloth goes into the seat
+SOFT_SINK = 0.009                       # the same for a soft seat (the people)
+# a soft seat (the people): the weight rests under the hip joint, and the seated shape flattens the flesh and cloth there onto the seat
+REST_AT = SEAT_TOP - 0.004              # where the pressed underside lies
+UNDER_HIP = (-0.06, 0.0)                # the band, front to back from the hip joint, that says how low the hips go
+SQUASH = 0.015                          # how much of the underside there is pressed down onto the seat, not carried down by the hips
+FLAT_BAND = (-0.14, 0.07)               # front to back from the hip joint: a rounded underside here is pressed down flat
+FLAT_REACH = 0.09                       # from no higher over the seat than this
+GROWN = 1.25                            # a head bone this high (metres): a grown person, whose feet belong on the floor
+MORE_SQUASH = 0.09                      # how much further a grown person's underside may be pressed to get the feet down
+PAST_EDGE = 0.1                         # thighs are pressed this far past the front edge too, so that no long face from hip to knee crosses it
+KEPT = 0.05                             # the part of a depth or gap left, which keeps two layers apart and in order
 CALF_GAP = 0.045                        # standing: from the back of the calves to the seat's front edge
 CALF_CLEAR = 0.012                      # sitting: from the seat's front edge to the back of the calves
 TAIL = 0.18                              # anything further behind the hip joint than this is a tail, not a seat
@@ -35,9 +46,9 @@ SHAPE = "Seated"                        # the shape key of skirts and coats pres
 HAND_SINK = 0.004
 THIGH_DEEP = (0.095, 0.125)             # the wrist off the thigh's bone before it is measured: trousers, a long skirt
 ON_THIGH = 0.5                          # the part of the way from hip to knee where a wrist rests
-LEANS = (0, 8, 16, 24, 30)              # degrees the trunk may lean forward, sitting, for the forearms to get past the belly
+LEANS = (0, 8, 16, 24, 30, 36)              # degrees the trunk may lean forward, sitting, for the forearms to get past the belly
 ON = (ON_THIGH, 0.65, 0.85, 0.4)        # where along the thigh the wrist may rest
-APART = (0.0, 0.04, 0.07)               # how far out from over the thigh's bone it may lie (armature units)
+APART = (0.0, 0.04, 0.07, 0.1)               # how far out from over the thigh's bone it may lie (armature units)
 BREATHS = (0.125, 0.375, 0.875)        # places in the Sit loop where the breath and the sway are furthest out
 ELBOWS = (0.0, -0.7)                    # which way the elbow turns: 0 straight out
 OVER_THIGH = 40                         # this many points of the hand have to be over the thigh for it to count as resting on it
@@ -286,7 +297,8 @@ def short_of(rig, body, chair):
     cloth = ~body.of("foot", "ball", "calf", "head", *ARMS, "thumb", "index", "middle", "ring", "pinky")
     hip = rig.pose.bones["thigh_l"].head
     inside = cloth & (-points[:, 1] > -hip.y * rig.scale.x - TAIL) & _over_seat(points, chair) & (points[:, 2] > SEAT_TOP - 0.15)
-    return SEAT_TOP - SEAT_SINK - float(points[inside, 2].min()) if inside.any() else 0.0
+    sink = SOFT_SINK if rig.get("soft_seat") else SEAT_SINK
+    return SEAT_TOP - sink - float(points[inside, 2].min()) if inside.any() else 0.0
 
 
 def calf_in(body, chair, sgn):
@@ -298,24 +310,87 @@ def calf_in(body, chair, sgn):
     return float(max(0.0, deep.max()))
 
 
-def fit(rig, gp):
-    """Measure this rig's sitting and keep it on the rig; None for a rig with no body. gp: gp_clips' names."""
-    if PROPERTY in rig:
-        return read(rig)
-    if not clip_kit._meshes(rig):
-        return None
-    body = Body(rig)
-    body.press(0.0)
-    gp.reset(rig)
-    gp.standing(rig, 0.0)
+def _under_hip(rig, body):
+    """The height of the underside under the hip joint, of the outfit where it is highest, so that every outfit's reaches the seat."""
     points = body.points()
+    hip = rig.pose.bones["thigh_l"].head.y * rig.scale.x
+    ahead = -points[:, 1] + hip
+    band = body.of("pelvis", "spine", "thigh") & (ahead >= UNDER_HIP[0]) & (ahead <= UNDER_HIP[1]) & (np.abs(points[:, 0]) < 0.15)
+    of_mesh = body.mesh_faces.repeat(len(body.shares))
+    return max(float(points[band & (of_mesh == m), 2].min()) for m in np.unique(of_mesh[band]))
+
+
+def _more_squash(rig, gp, lift, more):
+    """How much lower than usual a grown person's hips go, the flesh and cloth there pressed the more, so that the feet reach the floor."""
+    scale = rig.scale.x
+    high = gp.seat_hip(rig).z * scale + lift
+    if rig.data.bones["Head"].head_local.z * scale < GROWN:
+        return 0.0
+    thigh, shin = (length * scale for length in gp.leg_parts(rig))
+    level = rig.data.bones["foot_l"].head_local.z * scale + shin + thigh * math.cos(math.radians(80))
+    return max(0.0, min(MORE_SQUASH, more + high - level + 0.002))
+
+
+def _normals(world, faces):
+    """The outward direction of the surface at each vertex."""
+    corners = world[faces]
+    face = np.cross(corners[:, 1] - corners[:, 0], corners[:, 2] - corners[:, 0])
+    out = np.zeros_like(world)
+    for k in range(3):
+        np.add.at(out, faces[:, k], face)
+    return out / np.maximum(np.linalg.norm(out, axis=1), 1e-12)[:, None]
+
+
+def _pressed_heights(rig, body, chair):
+    """The height each vertex of the seated rig is pressed to (its own where the seat does not touch it)."""
+    body.press(1.0)
+    world = body.skin.world()
+    height, ahead = world[:, 2].copy(), -world[:, 1]
+    hip = -rig.pose.bones["thigh_l"].head.y * rig.scale.x
+    lead = np.array([(body.skin.names[i] if i < len(body.skin.names) else "").startswith(("pelvis", "spine", "thigh")) for i in body.skin.dominant])
+    over = lead & (_over_seat(world, chair) | _over_seat(world, chair + PAST_EDGE)) & (ahead > hip - TAIL)
+    deep = over & (height < REST_AT) & (height > REST_AT - 0.2)
+    flat = (over & (height >= REST_AT) & (height < REST_AT + FLAT_REACH) & (ahead > hip + FLAT_BAND[0]) & (ahead < hip + FLAT_BAND[1])
+            & (_normals(world, body.faces)[:, 2] < -0.3))
+    moved = deep | flat
+    height[moved] = REST_AT + (height[moved] - REST_AT) * KEPT
+    return world[:, 2], height
+
+
+def _press_seat(rig, chair):
+    """Write the pressing of the seat into each mesh's shape key, on top of what is there: the move up or down, taken back through the skin's weights."""
+    body = Body(rig, cuts=1)
+    now, want = _pressed_heights(rig, body, chair)
+    skin = body.skin
+    mats = [np.array(rig.pose.bones[n].matrix @ inv) for n, inv in zip(skin.names, skin.rest_inv)]
+    mats = np.array([*mats, np.eye(4)])
+    blended = np.einsum("nkij,nk->nij", mats[skin.index], skin.weight)[:, :3, :3]
+    up = np.linalg.inv(np.array(rig.matrix_world)[:3, :3]) @ np.array((0.0, 0.0, 1.0))
+    deltas = np.linalg.solve(blended, np.broadcast_to(up, (len(now), 3))[..., None])[..., 0] * (want - now)[:, None]
+    start, to_rig = 0, rig.matrix_world.inverted()
+    for obj in clip_kit._meshes(rig):
+        turn = (to_rig @ obj.matrix_world).to_3x3().inverted()
+        own = deltas[start:start + len(obj.data.vertices)]
+        start += len(obj.data.vertices)
+        moved = np.flatnonzero(np.abs(own).max(axis=1) > 1e-5)
+        if not len(moved):
+            continue
+        if obj.data.shape_keys is None:
+            obj.shape_key_add(name="Basis", from_mix=False)
+        keys = obj.data.shape_keys.key_blocks
+        key = keys[SHAPE] if SHAPE in keys else obj.shape_key_add(name=SHAPE, from_mix=False)
+        for i in moved:
+            key.data[int(i)].co += turn @ Vector(own[i])
+        key.value = 0.0
+
+
+def _settle(rig, gp, body, found, soft):
+    """Lower or raise the hips, and move the chair and the feet with them, until the seat carries the sitter."""
     calf = body.of("calf")
-    band = body.of("calf", "thigh") & (points[:, 2] > LEG_BAND[0]) & (points[:, 2] < LEG_BAND[1])
-    stand_calf = float((-points[band, 1]).min())                    # the back of the legs at the seat's height
-    found = {"lift": 0.0, "chair": 0.0, "offset": 0.0, "ankle": [0.0, 0.0], "dangle": False, "hang": False, "toe": 0.0, "lean": 0, "arm": [list(REST), list(REST)], "depth": [THIGH_DEEP[bool(rig.get("skirted"))]] * 2}
     seated_on = body.of("pelvis", "spine", "thigh", "calf")
     leaning = body.of("pelvis", "spine", "thigh", "clavicle")
     body.press(1.0)
+    more = 0.0
     for _ in range(14):
         ahead, high, found["dangle"] = _feet(rig, gp, found["lift"])
         found["ankle"] = [ahead, high]
@@ -332,15 +407,42 @@ def fit(rig, gp):
         calf_back = float(forward[shin].min()) if shin.any() else knee - 0.07 * rig.scale.x
         found["chair"] = min(back + BACKREST, calf_back - SEAT_FRONT - CALF_CLEAR)
         over = seated_on & (forward > behind) & _over_seat(points, found["chair"])
-        found["under"] = float(points[over, 2].min())
-        if abs(SEAT_TOP - SEAT_SINK - found["under"]) < 0.001:
+        wanted = _more_squash(rig, gp, found["lift"], more) if soft else 0.0
+        found["under"] = _under_hip(rig, body) - SQUASH + wanted if soft else float(points[over, 2].min())
+        target = REST_AT if soft else SEAT_TOP - SEAT_SINK
+        settled = abs(wanted - more) < 0.002
+        more = wanted
+        if settled and abs(target - found["under"]) < 0.001:
             break
-        found["lift"] += SEAT_TOP - SEAT_SINK - found["under"]
+        found["lift"] += target - found["under"]
     ahead, high, found["dangle"] = _feet(rig, gp, found["lift"])
     found["ankle"] = [ahead, high]
+
+
+def fit(rig, gp):
+    """Measure this rig's sitting and keep it on the rig; None for a rig with no body. gp: gp_clips' names."""
+    if PROPERTY in rig:
+        return read(rig)
+    if not clip_kit._meshes(rig):
+        return None
+    body = Body(rig)
+    body.press(0.0)
+    gp.reset(rig)
+    gp.standing(rig, 0.0)
+    points = body.points()
+    band = body.of("calf", "thigh") & (points[:, 2] > LEG_BAND[0]) & (points[:, 2] < LEG_BAND[1])
+    stand_calf = float((-points[band, 1]).min())                    # the back of the legs at the seat's height
+    found = {"lift": 0.0, "chair": 0.0, "offset": 0.0, "ankle": [0.0, 0.0], "dangle": False, "hang": False, "toe": 0.0, "lean": 0, "arm": [list(REST), list(REST)], "depth": [THIGH_DEEP[bool(rig.get("skirted"))]] * 2}
+    soft = bool(rig.get("soft_seat"))
+    _settle(rig, gp, body, found, soft)
     found["offset"] = SEAT_FRONT + CALF_GAP - stand_calf + found["chair"]
     rig[PROPERTY] = json.dumps(found)
     _reach_floor(rig, gp, body, found)
+    if soft:
+        rig[PROPERTY] = json.dumps(found)
+        gp.reset(rig)
+        gp.seated(rig, 0.0)
+        _press_seat(rig, found["chair"])
     _rest_hands(rig, gp, found)
     rig[PROPERTY] = json.dumps(found)
     gp.reset(rig)
