@@ -174,7 +174,8 @@ def crown():
 
     def paint_of(row, column):
         if row == 0 and column % 4 in (0, 3):
-            return "gold", "berry_red" if column % 8 in (0, 7) else "label_blue"
+            jewel = "berry_red" if column % 8 in (0, 7) else "label_blue"
+            return "gold", jewel
         return "gold"
 
     hol.surface(p, outer + inner[::-1] + [outer[0]], paint_of)

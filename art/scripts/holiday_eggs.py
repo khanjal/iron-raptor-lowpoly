@@ -49,7 +49,8 @@ def _waves(rows, size):
 def _diamonds(row, column):
     """Two zigzags that meet at every other corner: a string of diamonds between them."""
     if row in (3, 4):
-        return (0.0 if column % 2 else 0.30) * (1 if row == 4 else -1)
+        reach = 0.0 if column % 2 else 0.30
+        return reach if row == 4 else -reach
     return 0.0
 
 
