@@ -1,11 +1,11 @@
 """Render the clips of a GLB as film strips to look at: one PNG per clip and view, eight frames in a 4 x 2 montage, over a checker floor at z = 0.
 
-Run headless:  python art/scripts/film_strip.py file.glb outdir [--clips Run,Attack] [--size 480] [--views side,angle] [--frames 8] [--single T]
+Run headless:  python art/scripts/film_strip.py file.glb outdir [--clips Run,Attack] [--size 480] [--views side,angle] [--frames 8] [--single T] [--engine cycles]
 
 Writes <outdir>/<id>_<clip>_<view>.png. Frames run left to right, top to bottom, numbered from 0: a loop shows t = k / frames, a one-shot t = k /
 (frames - 1) so its last pose shows. The camera (orthographic) is the same for every frame of a clip. "side" looks from the model's left, a little
 above; "angle" is a 3/4 view of its front and left; "front" looks at its face. --single T renders one 900 px picture at time T (0..1) per clip and view instead
-(<id>_<clip>_<view>_t<T>.png). A floor square is about a quarter of the model's length; its size is printed.
+(<id>_<clip>_<view>_t<T>.png). Pictures are Workbench ones (they need a graphics card or a software OpenGL); --engine cycles renders on the processor with a sun. A floor square is about a quarter of the model's length; its size is printed.
 """
 
 import argparse
@@ -30,6 +30,8 @@ EXPOSURE = 0.6                               # the studio light alone is dim
 FILL = 1.08                                  # the frame is this much wider than what it must hold
 COLUMNS = 4
 GUTTER = 4
+CYCLES_SAMPLES = 32
+SUN_ENERGY, SUN_TURN = 3.0, (math.radians(45), 0.0, math.radians(30))
 FRAME_FILE = "frame.png"
 SINGLE_SIZE = 900
 DIGITS = ("111101101101111", "010110010010111", "111001111100111", "111001111001111", "101101111001001",
@@ -100,7 +102,10 @@ def checker(cell, reach):
     mats = []
     for i, tone in enumerate(FLOOR_TONES):
         mat = bpy.data.materials.new(f"floor{i}")
-        mat.diffuse_color = tone
+        mat.diffuse_color = tone                              # what Workbench shows; Cycles reads the shader
+        for node in mat.node_tree.nodes if mat.node_tree else ():
+            if node.type == "BSDF_PRINCIPLED":
+                node.inputs["Base Color"].default_value = tone
         mats.append(mat)
     verts, faces, tones = [], [], []
     for i in range(-n, n):
@@ -137,6 +142,22 @@ def studio(size):
     scene.collection.objects.link(cam)
     scene.camera = cam
     return cam
+
+
+def use_cycles(scene):
+    """The same scene rendered on the processor: a sun, and the sky colour as the light from all round."""
+    scene.render.engine = "CYCLES"
+    scene.cycles.device = "CPU"
+    scene.cycles.samples = CYCLES_SAMPLES
+    scene.view_settings.exposure = 0.0
+    for node in scene.world.node_tree.nodes:
+        if node.type == "BACKGROUND":
+            node.inputs["Color"].default_value = (*BACKGROUND, 1.0)
+    sun = bpy.data.lights.new("sun", "SUN")
+    sun.energy = SUN_ENERGY
+    lamp = bpy.data.objects.new("sun", sun)
+    lamp.rotation_euler = SUN_TURN
+    scene.collection.objects.link(lamp)
 
 
 def frame_camera(cam, points, direction):
@@ -253,6 +274,7 @@ def main(argv):
     ap.add_argument("--views", type=lambda s: s.split(","), default=["side", "angle"])
     ap.add_argument("--frames", type=int, default=8)
     ap.add_argument("--single", type=float)
+    ap.add_argument("--engine", choices=["workbench", "cycles"], default="workbench")
     args = ap.parse_args(argv)
     args.outdir = args.outdir.resolve()
     args.outdir.mkdir(parents=True, exist_ok=True)
@@ -262,6 +284,8 @@ def main(argv):
     cell = round_size(length / 4)
     checker(cell, length * 6)
     cam = studio(SINGLE_SIZE if args.single is not None else args.size)
+    if args.engine == "cycles":
+        use_cycles(bpy.context.scene)
     print(f"FLOOR squares are {cell:g} m")
     with tempfile.TemporaryDirectory() as temp:
         strips(rigs, cam, args, Path(temp))

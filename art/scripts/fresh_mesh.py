@@ -132,12 +132,12 @@ class Skin:
         faces += [[i, i + n, (i + 1) % n + n, (i + 1) % n] for i in range(n)]
         self.solid(pts, faces, colour, weights)
 
-    def inlay(self, first, outline, colour, where=None, axes=(0, 2)):
+    def inlay(self, first, outline, colour, where=None, axes=(0, 2), groove=0.0):
         """A detail that is the surface itself, so it can neither stand off it nor sink into it: the parts of the faces made since `first` that lie inside
         the outline (convex; in x and z, seen from the front, or the two `axes` named) are cut out of them and painted. where(middle of a face): whether
-        that face is one to cut, by default every one."""
+        that face is one to cut, by default every one. groove: how deep the painted part is cut in (metres): an old scar, not a stripe."""
         turn = sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(outline, outline[1:] + outline[:1]))
-        self.inlays.append((range(first, len(self.faces)), list(outline) if turn > 0 else list(outline)[::-1], colour, where, axes))
+        self.inlays.append((range(first, len(self.faces)), list(outline) if turn > 0 else list(outline)[::-1], colour, where, axes, groove))
 
     def _split(self, ring, sides, made):
         """The two parts of a face either side of a line, as (ring on the + side or None, the other or None). sides: each corner's distance from it."""
@@ -149,7 +149,7 @@ class Skin:
             if here <= 1e-7:
                 drop.append(i)
             if (here > 1e-7 and there < -1e-7) or (here < -1e-7 and there > 1e-7):
-                key = (min(i, j), max(i, j), round(float(self.verts[i].lerp(self.verts[j], here / (here - there))[2]), 6))
+                key = (min(i, j), max(i, j), *(round(float(c), 5) for c in self.verts[i].lerp(self.verts[j], here / (here - there))))
                 if key not in made:
                     made[key] = self._between(i, j, here / (here - there))
                 keep.append(made[key])
@@ -182,34 +182,83 @@ class Skin:
     def _cut(self, faces, colours, numbers):
         """Make the inlays in faces (with their colours and the number of the face each came from)."""
         made = {}
-        for span, outline, colour, where, axes in self.inlays:
-            for at in range(len(faces)):
-                if numbers[at] not in span or (where and not where(sum((self.verts[i] for i in faces[at]), Vector()) / len(faces[at]))):
-                    continue
-                new = self._cut_face(faces[at], (outline, axes, made), colour, colours[at])
-                if not new:
-                    continue
-                (faces[at], colours[at]), rest = new[0], new[1:]
-                for ring, paint in rest:
-                    faces.append(ring)
-                    colours.append(paint)
-                    numbers.append(numbers[at])
+        for inlay in self.inlays:
+            painted = self._paint(faces, colours, numbers, inlay, made)
+            if inlay[-1]:                                    # a groove: the painted part is cut in
+                for at in painted:
+                    self._sink(faces, colours, numbers, at, inlay[-1])
         self._mend(faces, colours, numbers, made)
+
+    def _paint(self, faces, colours, numbers, inlay, made):
+        """Cut one inlay out of the faces and paint it; returns the places of the painted faces."""
+        span, outline, colour, where, axes, _groove = inlay
+        painted = []
+        for at in range(len(faces)):
+            if numbers[at] not in span or (where and not where(sum((self.verts[i] for i in faces[at]), Vector()) / len(faces[at]))):
+                continue
+            new = self._cut_face(faces[at], (outline, axes, made), colour, colours[at])
+            if not new:
+                continue
+            (faces[at], colours[at]), rest = new[0], new[1:]
+            painted += [at] if new[0][1] == colour else []
+            for ring, paint in rest:
+                painted += [len(faces)] if paint == colour else []
+                faces.append(ring)
+                colours.append(paint)
+                numbers.append(numbers[at])
+        return painted
+
+    def _sink(self, faces, colours, numbers, at, depth):
+        """The face as a shallow pit: its middle pushed in by depth, its corners where they were, so that the skin stays closed."""
+        ring = faces[at]
+        points = [self.verts[i] for i in ring]
+        out = sum((a.cross(b) for a, b in zip(points, points[1:] + points[:1])), Vector()).normalized()
+        middle = self._between(ring[0], ring[1], .5)
+        self.verts[middle] = sum(points, Vector()) / len(points) - out * depth
+        weights = {}
+        for i in ring:
+            for bone, value in self.weights[i].items():
+                weights[bone] = weights.get(bone, 0.0) + value / sum(self.weights[i].values()) / len(ring)
+        self.weights[middle] = weights
+        sides = list(zip(ring, ring[1:] + ring[:1]))
+        faces[at] = [*sides[0], middle]
+        for a, b in sides[1:]:
+            faces.append([a, b, middle])
+            colours.append(colours[at])
+            numbers.append(numbers[at])
 
     def _mend(self, faces, colours, numbers, made):
         """Split the faces beside a cut at the points the cut put on their edges, so that both sides share them: a point on one side only is shut at
-        rest and opens as the skin bends. made: {(end, end, height): point}, in the order the points were made."""
+        rest and opens as the skin bends. made: {(end, end, x, y, z): point}, in the order the points were made. A point's home is the first corners
+        it came from: it is put into every edge between points of that home that it lies on, however many cuts crossed the same edge."""
+        home = {}
+        for (a, b, *_), new in made.items():
+            home[new] = home.get(a, {a}) | home.get(b, {b})
         used = {i for ring in faces for i in ring}
-        for (a, b, _z), new in made.items():
-            if new not in used:
-                continue
+        for new in [point for point in made.values() if point in used]:
             for at in range(len(faces)):
-                pieces = _split_edge(faces[at], {a, b}, new)
+                pieces = self._shared(faces[at], new, home)
                 if pieces:
                     faces[at] = pieces[0]
                     faces += pieces[1:]
                     colours += [colours[at]] * (len(pieces) - 1)
                     numbers += [numbers[at]] * (len(pieces) - 1)
+
+    def _shared(self, ring, new, home):
+        """The face split at the point `new`, if the point lies on one of its edges between points of its home; else None."""
+        ends = home[new]
+        for a, b in zip(ring, ring[1:] + ring[:1]):
+            if home.get(a, {a}) <= ends and home.get(b, {b}) <= ends and self._lies_on(new, a, b):
+                return _split_edge(ring, {a, b}, new)
+        return None
+
+    def _lies_on(self, point, a, b):
+        """Whether vertex `point` is on the edge from a to b, between its ends."""
+        p, q, r = (self.verts[i] for i in (point, a, b))
+        along, way = [r[k] - q[k] for k in range(3)], [p[k] - q[k] for k in range(3)]
+        length = sum(c * c for c in along)
+        t = sum(w * c for w, c in zip(way, along)) / length if length else 0.0
+        return .001 < t < .999 and sum((w - c * t) ** 2 for w, c in zip(way, along)) < 1e-10
 
     def _cut_face(self, ring, inlay, colour, shade):
         """[(corners, swatch)] that one face is cut into by the inlay (outline, axes, made); empty when the inlay misses it."""
@@ -247,9 +296,12 @@ class Skin:
             if (b, a) not in edges:
                 self.face((a, b, out[b], out[a]), colour)
 
-    def grow_head(self, size, pivot=(0.0, 0.0, 1.56)):
-        """Scale everything on the Head bone about the chin; a vertex partly on it moves by that part."""
+    def grow_head(self, size, pivot=(0.0, 0.0, 1.56), marks=False):
+        """Scale everything on the Head bone about the chin; a vertex partly on it moves by that part. marks: the details cut into the head grow with
+        it (they are cut later, from outlines drawn on the head as it was)."""
         centre = Vector(pivot)
+        if marks:
+            self.inlays = [self._grown(inlay, size, centre) for inlay in self.inlays]
         for i, weights in enumerate(self.weights):
             share = sum(weights.get(bone, 0.0) for bone in ("Head", "Eye_L", "Eye_R")) / sum(weights.values())
             self.verts[i] = centre + (self.verts[i] - centre) * (1.0 + (size - 1.0) * share)
@@ -263,6 +315,15 @@ class Skin:
             return fallback if loc is None else loc.y
 
         return hit
+
+    def _grown(self, inlay, size, centre):
+        """The inlay as it lies on a head grown by size about centre; one on anything else comes back as it is."""
+        span, outline, colour, where, axes, groove = inlay
+        if not span or any(set(self.weights[i]) != {"Head"} for i in self.faces[span[0]]):
+            return inlay
+        outline = [tuple(centre[axis] + (value - centre[axis]) * size for axis, value in zip(axes, point)) for point in outline]
+        there = where and (lambda c, where=where: where(centre + (c - centre) / size))
+        return span, outline, colour, there, axes, groove
 
     def inward(self):
         """The numbers of the faces wound the wrong way round, so that their front faces into the solid. Judged one surface at a time."""

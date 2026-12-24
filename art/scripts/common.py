@@ -15,6 +15,7 @@ Typical use from a build script in this folder:
 import contextlib
 import json
 import os
+import sys
 from pathlib import Path
 
 import bpy
@@ -253,6 +254,7 @@ PALETTE = [
     ("clear_tint",   "8FAFC6"),   # 156 see-through blue-grey: a tower's curtain glass
     ("curtain_dark", "41576B"),   # 157 the dark glass band over each floor of a curtain wall
     ("clear_smoke",  "20262B"),   # 158 see-through near-black: the smoked windows of the agency cars
+    ("glow_warm",    "FFD58A"),   # 159 lit warm white: holiday bulbs
 ]
 GRID = 16
 SWATCH_PX = 4
@@ -372,6 +374,31 @@ def glass_material(name=GLASS_MATERIAL_NAME, alpha=GLASS_ALPHA):
     return mat
 
 
+SCREEN_MATERIAL_NAME = "GlobalScreen"   # a surface an engine draws on: its own UVs over the whole of it, not the palette's
+SCREEN_DARK = "0E1F1C"                  # what it shows while nothing is put on it
+
+
+def screen_material():
+    """The material of a screen an engine draws a picture on: a plain dark image of its own, so the picture can take its place."""
+    mat = bpy.data.materials.get(SCREEN_MATERIAL_NAME)
+    if mat is not None:
+        return mat
+    img = bpy.data.images.new(SCREEN_MATERIAL_NAME, 4, 4, alpha=False)
+    img.pixels.foreach_set([*_hex_rgb(SCREEN_DARK), 1.0] * 16)
+    img.pack()
+    mat = bpy.data.materials.new(SCREEN_MATERIAL_NAME)
+    mat.use_nodes = True
+    nodes, links = mat.node_tree.nodes, mat.node_tree.links
+    bsdf = next(n for n in nodes if n.type == "BSDF_PRINCIPLED")
+    tex = nodes.new("ShaderNodeTexImage")
+    tex.image = img
+    links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
+    bsdf.inputs["Roughness"].default_value = 0.85
+    bsdf.inputs["Metallic"].default_value = 0.0
+    mat.use_backface_culling = True
+    return mat
+
+
 def leaf_material():
     """palette_material() under a name of its own, for a model whose object says "two_sided": the viewer and an engine draw it from both sides."""
     mat = bpy.data.materials.get(LEAF_MATERIAL_NAME)
@@ -425,7 +452,7 @@ def sync_materials(objs):
     """Give each mesh the palette material, plus the glass one when a face is painted with a transparent swatch, and point every face at the
     right one (read from its UV, so it does not matter how the face was painted). Called when a model is exported; safe to call again."""
     for o in objs:
-        if o.type == "MESH" and o.data.uv_layers:
+        if o.type == "MESH" and o.data.uv_layers and not o.get("screen"):      # a screen keeps its own material and UVs
             _sync_mesh_materials(o.data, leaf_material if o.get("two_sided") else palette_material)
 
 
@@ -628,6 +655,7 @@ def export_anim_fbx(rig_obj, rel_path, only_active=False):
         bake_anim_simplify_factor=0.0,
         path_mode="AUTO",
     )
+    slim_fbx(out)
     return out
 
 
@@ -707,12 +735,13 @@ def _nested_parts_in_place():
         fbx_utils.ObjectWrapper.fbx_object_matrix = plain_matrix
 
 
-def export_fbx(coll, rel_path, rigged=False, sockets=True, every_choice=False):
+def export_fbx(coll, rel_path, rigged=False, sockets=True, every_choice=False, empties=False):
     """Export one collection as FBX for Unity: -Z forward, Y up, scale 1. rel_path is under the output folder (out_dir()).
 
     Static meshes get their transforms baked in. Rigged ones keep bake_space_transform off, because baking rotates armature bones; Unity applies the axis conversion on import (check Bake Axis Conversion there).
     Socket_Front and Socket_Back empties (add_sockets) travel with the model unless sockets=False.
     Of an option group only the choice shown first is written, unless every_choice; a part hung on another part keeps its place.
+    empties=True also writes the collection's own empty nodes (a rigged model's markers).
 
     Also the single place every build script calls when a model is finished, so the other formats hang off it: with "glb" in formats() a static model is also
     written as GLB (export_glb), and configure(only=...) skips the models that are not wanted. A rigged model's GLB is written by the caller, after its clips exist.
@@ -728,16 +757,59 @@ def export_fbx(coll, rel_path, rigged=False, sockets=True, every_choice=False):
     out = out_dir() / rel_path
     out.parent.mkdir(parents=True, exist_ok=True)
     with contextlib.nullcontext() if every_choice else _shown_only(coll), _nested_parts_in_place():
-        _write_fbx(coll, out, rigged, sockets)
+        _write_fbx(coll, out, rigged, sockets, empties)
     return out
 
 
-def _write_fbx(coll, out, rigged, sockets):
+def apply_rig_scale(coll):
+    """Bake each rig's object scale into its bones, its skinned meshes (shape keys too) and its clips' bone locations, leaving scale 1 on the armature, so an
+    engine gets a unit root and everything stands and moves as before. It changes the build, so it is for after anything else has been written from it."""
+    from mathutils import Matrix
+    for rig in [o for o in coll.all_objects if o.type == "ARMATURE"]:
+        sx, sy, sz = rig.scale
+        if max(abs(sx - 1), abs(sy - 1), abs(sz - 1)) < 1e-6:
+            continue
+        if max(abs(sx - sy), abs(sx - sz)) > 1e-6:
+            raise ValueError(f"{rig.name}: cannot apply an uneven scale {tuple(rig.scale)}")
+        scale = Matrix.Scale(sx, 4)
+        for o in [o for o in coll.all_objects if o.type == "MESH" and o.parent == rig]:
+            o.data.transform(scale @ o.matrix_parent_inverse @ o.matrix_basis, shape_keys=True)
+            o.matrix_parent_inverse = Matrix.Identity(4)
+            o.matrix_basis = Matrix.Identity(4)
+        rig.data.transform(scale)
+        rig.scale = (1.0, 1.0, 1.0)
+        tracks = rig.animation_data.nla_tracks if rig.animation_data else []
+        for action in {strip.action for track in tracks for strip in track.strips}:
+            _scale_bone_locations(action, sx)
+
+
+def _scale_bone_locations(action, factor):
+    curves = [fc for layer in action.layers for strip in layer.strips for bag in strip.channelbags for fc in bag.fcurves]
+    for fc in curves:
+        if fc.data_path.startswith("pose.bones") and fc.data_path.endswith(".location"):
+            for key in fc.keyframe_points:
+                for point in (key.co, key.handle_left, key.handle_right):
+                    point.y *= factor
+            fc.update()
+
+
+def slim_fbx(path):
+    """Every FBX export ends with this: texture paths made relative, constant curves at rest dropped and baked keys thinned (tools/fbx_slim.py)."""
+    if not Path(path).is_file():
+        return
+    tools = str(Path(__file__).resolve().parents[2] / "tools")
+    if tools not in sys.path:
+        sys.path.append(tools)
+    import fbx_slim
+    fbx_slim.slim(path)
+
+
+def _write_fbx(coll, out, rigged, sockets, empties):
     """export_fbx's file: the FBX of coll as it stands, with its sockets."""
     made = add_sockets(coll) if sockets else []
     bpy.ops.object.select_all(action="DESELECT")
     types = {"MESH", "ARMATURE"} if rigged else {"MESH"}
-    if made:
+    if made or empties:
         types = types | {"EMPTY"}
     try:
         bpy.ops.export_scene.fbx(
@@ -763,6 +835,7 @@ def _write_fbx(coll, out, rigged, sockets):
     finally:
         for e in made:
             bpy.data.objects.remove(e, do_unlink=True)
+    slim_fbx(out)
 
 
 # ===== glTF (GLB) for the web viewer ============================================================================
@@ -847,6 +920,17 @@ def option_groups(meshes):
     return list(groups.values())
 
 
+def _eyelids(rigs):
+    """{turn, shift} of the eyelids of a rig that has them, for a game that blinks them itself (pet_lids): degrees about each bone's +X, and metres
+    along its +Y, as the model stands (its root carries the dog's scale)."""
+    import pet_lids
+    for r in rigs:
+        bone = r.data.bones.get(pet_lids.NAMES[1])
+        if bone:
+            return {"turn": pet_lids.CLOSE, "shift": round(bone.length * r.matrix_world.to_scale().y, 4)}
+    return None
+
+
 def describe(coll):
     """Facts about a built collection, in Blender's axes (x right, y back, z up, front is -y), metres: triangles, the bounding box of the meshes in their exported pose,
     the moving-part objects (child meshes of the body: their name and origin, which is the pivot), the clips on a rig, the option groups (option_groups)
@@ -871,14 +955,17 @@ def describe(coll):
     info = {"triangles": tris, "bbox_min": [round(v, 4) for v in lo], "bbox_max": [round(v, 4) for v in hi], "rigged": bool(rigs), "clips": clips, "part_nodes": parts}
     if options:
         info["options"] = options
+    lids = _eyelids(rigs)
+    if lids:
+        info["eyelids"] = lids
     storeys = sorted((o for o in meshes if "storey" in o), key=lambda o: o["storey"])
     if storeys:
         info["storeys"] = [{"name": o["storey_name"], "node": plain(o.name)} for o in storeys]
     return info
 
 
-def _strip_prefix(path, root):
-    """Take the build prefix off the node, mesh and material names in a GLB's JSON chunk (the binary chunk is untouched)."""
+def _rewrite_json(path, root, change):
+    """change(doc) the JSON chunk of a GLB inside root (the binary chunk is untouched)."""
     import struct
     path = Path(path).resolve()
     if path.suffix.lower() != ".glb" or not path.is_relative_to(Path(root).resolve()):
@@ -886,16 +973,37 @@ def _strip_prefix(path, root):
     raw = path.read_bytes()
     jlen, jtype = struct.unpack_from("<II", raw, 12)
     doc = json.loads(raw[20:20 + jlen].decode("utf-8"))
-    for key in ("nodes", "meshes", "materials", "skins", "animations", "scenes"):
-        for item in doc.get(key, []):
-            if "name" in item:
-                item["name"] = plain(item["name"])
+    change(doc)
     body = json.dumps(doc, separators=(",", ":")).encode("utf-8")
     body += b" " * (-len(body) % 4)
     rest = raw[20 + jlen:]
     out = struct.pack("<III", 0x46546C67, 2, 12 + 8 + len(body) + len(rest)) + struct.pack("<II", len(body), jtype) + body + rest
-    # path is a .glb inside the export folder (checked at the top of this function)
+    # path is a .glb inside the export folder (checked above)
     path.write_bytes(out)  # NOSONAR
+
+
+def _strip_prefix(path, root):
+    """Take the build prefix off the node, mesh and material names in a GLB."""
+    def change(doc):
+        for key in ("nodes", "meshes", "materials", "skins", "animations", "scenes"):
+            for item in doc.get(key, []):
+                if "name" in item:
+                    item["name"] = plain(item["name"])
+
+    _rewrite_json(path, root, change)
+
+
+def _no_weights(path, root):
+    """Every morph target off at rest: the exporter writes whatever the frame it stood on had, and a model must load unmorphed."""
+    if b'"weights":[' not in Path(path).read_bytes():
+        return
+
+    def change(doc):
+        for item in [*doc.get("meshes", []), *doc.get("nodes", [])]:
+            if "weights" in item:
+                item["weights"] = [0.0] * len(item["weights"])
+
+    _rewrite_json(path, root, change)
 
 
 def _check_palette_materials(coll, name):
@@ -912,23 +1020,24 @@ def _check_palette_materials(coll, name):
                 raise RuntimeError(f"{name}: material {m.name} has no palette image")
 
 
-def _gltf_options(out, rigged, info):
+def _gltf_options(out, rigged, info, shaped=False):
     """The glTF export operator's arguments for one model (only those this Blender version knows)."""
     props = bpy.ops.export_scene.gltf.get_rna_type().properties
     want = {"filepath": str(out), "export_format": "GLB", "use_selection": True, "export_apply": not rigged, "export_yup": True,
             "export_cameras": False, "export_lights": False, "export_extras": False, "export_animations": bool(info["clips"]),
             "export_animation_mode": "NLA_TRACKS", "export_force_sampling": True, "export_optimize_animation_size": True,
-            "export_morph": False, "export_skins": rigged, "export_texcoords": True, "export_normals": True, "export_copyright": GLB_COPYRIGHT}
+            "export_morph": shaped, "export_morph_animation": shaped, "export_morph_normal": False, "export_try_sparse_sk": False, "export_skins": rigged, "export_texcoords": True, "export_normals": True, "export_copyright": GLB_COPYRIGHT}
     return {k: v for k, v in want.items() if k in props}
 
 
-def export_glb(coll, name, rigged=None, meta=True):
+def export_glb(coll, name, rigged=None, meta=True, empties=False):
     """Export one collection as a binary glTF (GLB) for the web viewer: out_dir()/glb/<name>.glb (or glb_dir() when it was set).
 
     Y up (Blender's x, y, z become glTF's x, z, -y), metres. Meshes are exported with the palette material (a 64 px texture with nearest
     filtering), and a model with transparent (glass) faces also with the blended glass material. A moving part (a child mesh of the body, origin on its pivot) stays a separate node named for its role, with its origin as the node's
     origin, so the viewer can turn it. A rig is exported with the clips that stash_clip put on it, each as an animation named for its clip.
-    Writes out_dir()/meta/<name>.json (meta=True) with describe(coll), for tools/make_manifest.py. Returns the path."""
+    Writes out_dir()/meta/<name>.json (meta=True) with describe(coll), for tools/make_manifest.py. empties=True also writes the collection's own empty
+    nodes (a rig's markers). Returns the path."""
     if not wanted(name):
         return None
     d = glb_dir()
@@ -938,7 +1047,7 @@ def export_glb(coll, name, rigged=None, meta=True):
     rigged = info["rigged"] if rigged is None else rigged
     sync_materials(coll.all_objects)                                 # (a rigged model reaches here without export_fbx having run first)
     _check_palette_materials(coll, name)
-    objs = [o for o in coll.all_objects if o.type in ("MESH", "ARMATURE")]
+    objs = [o for o in coll.all_objects if o.type in ("MESH", "ARMATURE") or (o.type == "EMPTY" and (empties or o.get("marker")))]
     top = [o for o in objs if o.parent is None]
     saved_loc = [(o, o.location.copy()) for o in top]
     saved_sel = [o for o in bpy.context.view_layer.objects if o.select_get()]
@@ -952,7 +1061,8 @@ def export_glb(coll, name, rigged=None, meta=True):
     saved_fps = sc.render.fps
     sc.render.fps, sc.render.fps_base = GLB_FPS, 1.0
     try:
-        bpy.ops.export_scene.gltf(**_gltf_options(out, rigged, info))
+        shaped = any(o.type == "MESH" and o.data.shape_keys for o in objs)
+        bpy.ops.export_scene.gltf(**_gltf_options(out, rigged, info, shaped))
     finally:
         sc.render.fps = saved_fps
         for o, loc in saved_loc:
@@ -962,6 +1072,7 @@ def export_glb(coll, name, rigged=None, meta=True):
             o.select_set(True)
     if name_prefix():
         _strip_prefix(out, d)
+    _no_weights(out, d)
     if rigged:
         slots_last.reorder(out)
     if meta:

@@ -72,6 +72,33 @@ class FbxExport(unittest.TestCase):
         self.assertNotIn(ROTTEN, self.after)
         self.assertIn(ROTTEN, self.kept)                                  # and it is back in the collection
 
+    def test_shape_keys_are_written_at_the_meshs_scale(self):
+        """A shape key read back from the file moves its vertex as far, and the same way, as the mesh says."""
+        bpy = self.bpy
+        coll = bpy.data.collections.new("Shaped")
+        bpy.context.scene.collection.children.link(coll)
+        mesh = bpy.data.meshes.new("Shaped")
+        mesh.from_pydata([(0, 0, 0), (1, 0, 0), (0, 0, 2)], [], [(0, 1, 2)])
+        obj = bpy.data.objects.new("Shaped", mesh)
+        coll.objects.link(obj)
+        obj.shape_key_add(name="Basis")
+        obj.shape_key_add(name="S").data[2].co = (0, .5, 2)
+        with tempfile.TemporaryDirectory() as tmp:
+            self.common.configure(out=tmp, formats="fbx")
+            try:
+                path = self.common.export_fbx(coll, "Shaped.fbx", sockets=False)
+            finally:
+                self.common.configure(reset=True)
+            bpy.ops.wm.read_factory_settings(use_empty=True)
+            bpy.ops.import_scene.fbx(filepath=str(path))
+        bpy.context.view_layer.update()
+        back = next(o for o in bpy.context.scene.objects if o.type == "MESH")
+        key = back.data.shape_keys.key_blocks[1]
+        for was, now in zip((0, 0, 2), back.matrix_world @ back.data.vertices[2].co):
+            self.assertAlmostEqual(was, now, delta=.001)
+        for was, now in zip((0, .5, 2), back.matrix_world @ key.data[2].co):
+            self.assertAlmostEqual(was, now, delta=.001)
+
     def test_a_turned_mesh_is_measured_from_its_vertices(self):
         bpy = self.bpy
         mesh = bpy.data.meshes.new("Diamond")

@@ -13,6 +13,8 @@ OFFICE_PY = "office.py"
 INSECT_BROWN_TAGS = "wild garden insect bug brown tiny"
 CUBICLE_PANEL_TYPE = "furniture/cubicle/panel"
 FRIDGE_TYPE = "appliances/kitchen/fridge"
+REPTILIAN_TYPE = "people/alien/reptilian"
+HORNS_AND_CLAWS = "Horns and claws"              # a color box of the Reptilians
 CAT_PALE = "Patches and socks"        # the tabby's pale part (art/data/part_names.json names it the same)
 SOFA_TYPE = "furniture/seating/sofa"
 DEER_SUMMER = "Summer red-brown"
@@ -27,6 +29,8 @@ DEER_TYPE = "animals/wild/deer"
 BOULDER_TYPE = "nature/rocks/boulder"
 CACTUS_TYPE = "nature/plants/cactus"
 TOWN_HOUSE = "building/town/house"
+MOBILE_SINGLE_1, MOBILE_SINGLE_2, MOBILE_SINGLE_3 = "GB_MobileHome_Single_01", "GB_MobileHome_Single_02", "GB_MobileHome_Single_03"
+MOBILE_DOUBLE_1 = "GB_MobileHome_Double_01"
 RED_BRICK = "Red brick"
 
 LABEL_AND_CAP = "Label and cap"
@@ -102,9 +106,10 @@ def site_id(generator_id):
 
 
 # clips that play once; every other clip loops (tools/clip_check.py, art/scripts/film_strip.py)
-ONE_SHOT_CLIPS = ("RearUp",)
-HELD_CLIPS = ()                         # one-shot clips that stay in their last pose instead of going back to Idle
 TRANSITION_CLIPS = ("TakeOff", "Land")  # play once, from one loop's first pose to another's
+ONE_SHOT_CLIPS = ("RearUp", "SitDown", "StandUp", "LieDown")
+# one-shot clips held in their last pose instead of going back to Idle; the manifest lists them under "once"
+HELD_CLIPS = ("SitDown", "StandUp", "LieDown", *TRANSITION_CLIPS)
 
 
 # ===== How to build ==============================================================================================
@@ -216,6 +221,8 @@ BUILD = {
     "big_tower": {"script": "glass_tower.py", "ids": ["GB_Skyscraper_01"]},
     "houses": {"script": "houses.py", "ids": ["GB_House_Cape_01", "GB_House_Ranch_01", "GB_House_Bungalow_01", "GB_House_Colonial_01",
                                              "GB_House_Foursquare_01", "GB_House_RowHouse_01"]},
+    "mobile_homes": {"script": "mobile_homes.py", "ids": [MOBILE_SINGLE_1, MOBILE_SINGLE_2, MOBILE_SINGLE_3,
+                                                          MOBILE_DOUBLE_1]},
     "veg": {"script": "vegetation.py", "globals": {"VEG_LIST": ["oak", "pine"]}, "ids": ["FM_TreeOak_01", "FM_TreePine_01"]},
     "insects": {"kind": "critters", "clips": ["Idle"],      # the clips come from art/scripts/insect_anim.py: Fly, Walk or Hop as well, by what the insect does
                     "critters": {"Ladybug": "GN_Ladybug_01", "Beetle": "GN_Beetle_01", "Firefly": "GN_Firefly_01", "Honeybee": "GN_Honeybee_01", "Butterfly_Blue": "GN_Butterfly_Blue_01",
@@ -227,11 +234,13 @@ BUILD = {
     "office_furniture": {"script": OFFICE_PY, "globals": {"OFFICE_LIST": ["desks", "seating", "FilingCabinet", "Whiteboard_Stand"]}, "ids": ['GO_Desk_Wood_01', 'GO_Desk_Steel_01', 'GO_Desk_L_01', 'GO_ConferenceTable_01', 'GO_Chair_Office_01', 'GO_FilingCabinet_01', 'GO_Whiteboard_Stand_01']},
     "office_cubicle": {"script": OFFICE_PY, "globals": {"OFFICE_LIST": ["cubicle"]}, "ids": ['GO_Cubicle_Panel_Low_01', 'GO_Cubicle_Panel_High_01', 'GO_Cubicle_Panel_Glass_01', 'GO_Cubicle_Worksurface_01', 'GO_Cubicle_OverheadBin_01', 'GO_Cubicle_Pod_01']},
     "office_equipment": {"script": OFFICE_PY, "globals": {"OFFICE_LIST": ["Copier", "Printer_Desktop", "WaterCooler", "Shredder", "Wastebasket", "desktop"]}, "ids": ['GO_Copier_01', 'GO_Printer_Desktop_01', 'GO_WaterCooler_01', 'GO_Shredder_01', 'GO_Wastebasket_01', 'GO_Workstation_01', 'GO_Phone_01']},
-    "people": {"kind": "people", "clips": ["Idle", "Walk", "WalkFast", "Jog", "PlayerWalk", "Run", "Sprint", "Sit", "Look", "Crouch", "CrouchWalk", "CrouchCarry", "Carry", "CarryWalk", "CarryOne"],
+    "people": {"kind": "people", "clips": ["Idle", "Walk", "WalkFast", "Jog", "PlayerWalk", "Run", "Sprint", "Sit", "Look", "Crouch", "CrouchWalk", "CrouchCarry", "Carry", "CarryWalk", "CarryOne", "SitDown", "StandUp"],
                    "people": {"farmer": "GP_Farmer_01", "sheriff": "GP_Sheriff_01", "farmer_kid": "GP_FarmerKid_01", "waitress": "GP_Waitress_01", "grey": "GP_Grey_01",
                            "farmer_spouse": "GP_FarmerSpouse_01", "grandparent": "GP_Grandparent_01", "worker": "GP_Worker_01", "deputy": "GP_Deputy_01",
                            "fbi_agent": "GP_FbiAgent_01", "fbi_agent_f": "GP_FbiAgentF_01", "mib": "GP_Mib_01",
-                           "nordic": "GP_Nordic_01", "shadow": "GP_Shadow_01", "reptilian": "GP_Reptilian_01"}},
+                           "nordic": "GP_Nordic_01", "shadow": "GP_Shadow_01", "reptilian": "GP_Reptilian_01",
+                           "reptilian_heavy": "GP_Reptilian_02", "reptilian_slim": "GP_Reptilian_03", "reptilian_frilled": "GP_Reptilian_04",
+                           "reptilian_elder": "GP_Reptilian_05", "reptilian_scout": "GP_Reptilian_06", "reptilian_smooth": "GP_Reptilian_07"}},
     "animals": {"kind": "animals", "clips": ["Idle", "Walk"], "dog_clips": ["Trot", "Run"],
                     "animals": {"cow": "GN_Cow_faceted_01", "horse": "GN_Horse_faceted_01", "dog_collie": "GN_DogCollie_faceted_01",
                              "dog_collie_merle": "GN_DogCollieMerle_faceted_01", "dog_collie_brindle": "GN_DogCollieBrindle_faceted_01",
@@ -245,7 +254,7 @@ BUILD = {
                      "animals": {"raccoon": "GN_Raccoon_faceted_01", "opossum": "GN_Opossum_faceted_01", "skunk": "GN_Skunk_faceted_01", "fox": "GN_Fox_faceted_01",
                               "deer_doe": "GN_DeerDoe_faceted_01", "deer_buck": "GN_DeerBuck_faceted_01", "deer_fawn": "GN_DeerFawn_faceted_01", "bear": "GN_Bear_faceted_01"}},
     "small_pets": {"kind": "animals", "clips": ["Idle", "Walk"], "animals": {"hamster": "GN_Hamster_01"}},
-    "birds": {"kind": "animals", "birds": True, "clips": [], "bird_clips": {"turkey_tom": ["Display"], "great_horned_owl": ["Idle", "TakeOff", "Fly", "Glide", "Land"]},
+    "birds": {"kind": "animals", "birds": True, "clips": [], "bird_clips": {"chicken_hen": ["Idle", "Walk", "Peck"], "turkey_tom": ["Display"], "great_horned_owl": ["Idle", "TakeOff", "Fly", "Glide", "Land"]},
                   "animals": {"chicken_hen": "GN_ChickenHen_faceted_01", "turkey_tom": "GN_TurkeyTom_faceted_01", "turkey_hen": "GN_TurkeyHen_faceted_01",
                               "great_horned_owl": "GN_OwlGreatHorned_faceted_01"}},
     "nature_rocks": {"script": "nature_rocks.py", "ids": [
@@ -767,16 +776,102 @@ PAINTS.update({
         "Painted white": ("#E9E6DC", "#A9A398", "#3A3F4A", "#2B3A55"),
         "Painted blue": ("#6E8698", "#EAE4D4", "#56595E", "#D9A441")}),
 })
+
+# The mobile homes (art/scripts/mobile_homes.py): the houses' section names where the part is the same; both floors and, to keep within the
+# ten sections, the skirt and the steps share a box where a home has more parts than boxes.
+LOWER_WALLS, STRIPE, RUST_STREAKS = "Lower walls", "Stripe", "Rust streaks"
+SKIRT, DECK_AND_STEPS, SKIRT_AND_STEPS = "Skirt", "Deck and steps", "Skirt and steps"
+FLOORS = "Floors"
+SUN_FADED, SUN_BLEACHED = "Sun-faded", "Sun-bleached"
+
+
+def _mobile(base, outside, inside, presets):
+    """A mobile home's paints: `outside` [(section, swatch or swatches)], then the walls inside, the room doors and both floors. presets: {name:
+    colours in the order of `outside`, None for one left as built}. Rust streaks a preset leaves out take the upper wall's colour: not seen."""
+    parts = dict(outside)
+    parts.update({INSIDE_WALLS: inside, ROOM_DOORS: "wood_light", FLOORS: (HOUSE_FLOOR, "office_grey")})
+    out = {}
+    for name, colours in presets.items():
+        given = {section: colour for (section, _), colour in zip(outside, colours) if colour}
+        if RUST_STREAKS in parts:
+            given.setdefault(RUST_STREAKS, given[OUTER_WALLS])
+        out[name] = {"set": given}
+    return {"base": base, "parts": parts, "presets": out}
+
+
+def _sided_home(walls, roof, door, shutters):
+    """The outside sections of a home with shutters and wooden steps."""
+    return [(OUTER_WALLS, walls), (TRIM_AND_FRAMES, ("paint_white", "label_white")), (ROOF, roof), (DOOR_PART, door), (SHUTTERS, shutters),
+            (SKIRT, "fabric_grey"), (DECK_AND_STEPS, "wood_grey")]
+
+
+PAINTS.update({
+    MOBILE_SINGLE_1: _mobile("Cream", _sided_home("cream", "fabric_brown", "book_green", "roof_green"), "linen", {
+        "Blue": ("#8FAEC4", "#F1EDE2", "#4A4C52", "#8E2F2A", "#2B3A55", "#6A727C"),
+        "Sage": ("#A8BDA0", "#F1EDE2", "#5A4630", "#6B4A2E", "#2F4F3A"),
+        "Clay": ("#C98E6B", "#EAE0CC", "#3F4A38", "#2B3A55", "#7A3428", "#8A7B6C"),
+        "White": ("#E9E7DF", "#BFC3C4", "#3A3F4A", "#2F5F8F", "#2E2E32", "#7C8083"),
+        SUN_FADED: ("#E6DFCB", "#DDDAD0", "#96847A", "#6F8F7C", "#7E8C80", "#A6A8AA", "#A8A298"),
+        SUN_BLEACHED: ("#EBE8DF", "#E2E0DA", "#A8A29C", "#93A79A", "#9BA49D", "#B5B6B6", "#BAB6AE")}),
+    MOBILE_SINGLE_2: _mobile("White and tan", [
+        (OUTER_WALLS, "paint_white"), (LOWER_WALLS, "tan"), (STRIPE, "roof_red"), (TRIM_AND_FRAMES, ("grey_suit", "beard_grey")),
+        (ROOF, "siding_grey"), (DOOR_PART, "rust"), (SKIRT_AND_STEPS, ("fabric_grey", "fur_grey"))], "wood_dark", {
+        "Aqua": ("#E9E7DF", "#5FA5A0", "#2F5F6B", "#6E7378", "#B8BDC0", "#2F5F6B"),
+        "Avocado": ("#E9DFC0", "#8E8F5A", "#5A4630", "#5A5040", "#A8A498", "#6B4A2E"),
+        "Gold": ("#EFE8D2", "#C9A23E", "#6B4A2E", "#6A4E36", "#B5A88E", "#8E2F2A"),
+        "Blue": ("#E6E8EA", "#5F7FA0", "#2B3A55", "#4A4C52", "#AEB4BA", "#2B3A55"),
+        "Brown": ("#D9CDB4", "#7A5A44", "#D9741F", "#4A3A2E", "#8B8578", "#4A3A2E"),
+        SUN_FADED: ("#E2E0D8", "#CBB595", "#A87A70", "#8A8E92", "#B6BABC", "#B08A74", "#A4A6A8"),
+        SUN_BLEACHED: ("#E9E8E2", "#D6C9B4", "#BDA29C", "#A4A7AA", "#C6C8C9", "#C2A998", "#B8B9BA")}),
+    MOBILE_SINGLE_3: _mobile("White and teal", [
+        (OUTER_WALLS, "paper"), (LOWER_WALLS, "trailer_teal"), (TRIM_AND_FRAMES, ("fur_grey", "beard_grey")), (ROOF, "siding_grey"),
+        (DOOR_PART, "paint_yellow"), (RUST_STREAKS, "egg_white"), (SKIRT_AND_STEPS, ("dead_wood", "wood_grey"))], "wood_dark", {
+        "Rose": ("#EFE6DA", "#C27C7E", "#7A5C5E", "#B8A9A6", "#F1EDE2"),
+        "Butter": ("#F2E8C4", "#7A9A5A", "#6E5F4C", "#BDB49C", "#8E2F2A"),
+        "Sky": ("#E8EEF0", "#6F8FB0", "#7C8A96", "#AEB4BA", "#B23A33"),
+        "Mint": ("#E4EFE4", "#7FAE8E", "#5E7466", "#B4C0B2", "#2F5A3A"),
+        SUN_FADED: ("#E8E6DD", "#9FBBB8", "#A4A4A0", "#B6BABC", "#D6C088", None, "#94908A"),
+        SUN_BLEACHED: ("#ECEBE6", "#BCC9C6", "#B6B6B2", "#C6C8C9", "#DDD0AC", None, "#A8A5A0"),
+        "Worn, rusty": ("#D9D2C0", "#5F8480", "#77706A", "#8A8478", "#B8953E", "#8A4B2A", "#5F574E")}),
+    MOBILE_DOUBLE_1: _mobile("Blue", _sided_home("siding_blue", "shingle", "barn_red", "navy"), "linen", {
+        "Tan": ("#C9B58E", "#F1EDE2", "#5B4636", "#2F5A3A", "#5B4636", "#8B8578"),
+        "Sage": ("#A8BDA0", "#F1EDE2", "#4A3A2E", "#6B4A2E", "#2F4F3A"),
+        "White": ("#E9E7DF", "#BFC3C4", "#3A3F4A", "#2F5F8F", "#2E2E32", "#7C8083"),
+        "Gray": ("#9DA1A3", "#E9E7DF", "#2E2E32", "#C9A23E", "#3A3F4A", "#6E6F73"),
+        SUN_FADED: ("#B6C4CD", "#DDDAD0", "#8E9092", "#A87A70", "#7E889A", "#A6A8AA", "#A8A298"),
+        SUN_BLEACHED: ("#CDD4D8", "#E2E0DA", "#A8A8A8", "#BDA29C", "#A0A7B2", "#B5B6B6", "#BAB6AE")}),
+})
 PAINTS.update(_people_paints())
 # the Reptilian's hide after real reptiles (docs/assets/briefs/reptilian.md): back and sides take one box, each preset shading the sides apart (`also`);
 # the teeth, the mouth line and the eye rims keep their colours
 PAINTS["GP_Reptilian_01"] = _coat_paints("Forest", {"Back and sides": ("roof_green", "mould"), "Bands": "dark_brown", "Belly": "wallpaper",
-                                                   "Belly lines": "tan_uniform", "Horns and claws": ("dead_wood", "horn_cream"), "Eyes": "paint_yellow"}, {
+                                                   "Belly lines": "tan_uniform", HORNS_AND_CLAWS: ("dead_wood", "horn_cream"), "Eyes": "paint_yellow"}, {
     "Desert sand": (("#A87F52", "#6E4A30", "#EBDDB9", "#C9AE7E", "#7E654A", "#C2641C"), {"mould": "#C6A270", "horn_cream": "#EFE6CC"}),
     "River gray-green": (("#47564F", "#27312C", "#C4C6A8", "#989C80", "#53564E", "#C8AE34"), {"mould": "#6C7D70", "horn_cream": "#C9C5AE"}),
     "Black with red bands": (("#1F1D20", "#B23A2C", "#8C6456", "#5E403A", "#2C2729", "#E69A24"), {"mould": "#36302F", "horn_cream": "#B9AC98"}),
     "Pale cave": (("#D5C3B8", "#B98F8A", "#F3E8DE", "#D8C0B4", "#C3B0A0", "#94302A"), {"mould": "#E5D5CA", "horn_cream": "#F4EDDF"}),
 })
+
+# The Nordic: its suit's colours and its hair's are boxes of their own, and the brows and lips follow the preset (`also`).
+NORDIC_SUIT = ("Suit", "Side panels", "Trim", "Soles")
+NORDIC_SUITS = {"Silver clothes": ("#AEB6BF", "#6A717A", "#DDE2E8", "#3C4046"), "Deep blue clothes": ("#2F4674", "#1B2847", "#8FAEC4", "#14171F"),
+                "Sand and gold clothes": ("#DCC79C", "#B98F3E", "#EFE6CC", "#6A5138")}
+NORDIC_HAIR = {"Platinum hair": ("#EFEBD8", "#C9BF9C"), "Golden hair": ("#D6A93F", "#A9822F"), "White hair": ("#F6F6F2", "#C4C4BC"),
+               "Copper hair": ("#B4613A", "#8A4628")}                                                      # (hair, brows)
+NORDIC_SKIN = {"Fair skin": ("skin", "#B57563"), "Tan skin": ("skin_tan", "#9C5E4A"), "Brown skin": ("skin_dark", "#6B3B2C"),
+               "Deep skin": ("skin_deep", "#7A4238")}                                                      # (skin, lips)
+
+
+def _nordic_paints(parts):
+    """One Nordic's paints: `parts` {part: swatch or swatches} of the suit (NORDIC_SUIT), then the hair (with the brows) and the skin."""
+    presets = {name: {"set": dict(zip(NORDIC_SUIT, colours))} for name, colours in NORDIC_SUITS.items()}
+    presets.update({name: {"set": {"Hair": hair}, "also": {"hair_blond": brows}} for name, (hair, brows) in NORDIC_HAIR.items()})
+    presets.update({name: {"set": {"Skin": skin}, "also": {"skin_tan": lips}} for name, (skin, lips) in NORDIC_SKIN.items()})
+    return {"base": "As drawn", "parts": parts, "presets": presets, "chip": "changed"}
+
+
+PAINTS["GP_Nordic_01"] = _nordic_paints({"Suit": "porcelain", "Side panels": "truck_blue", "Trim": "siding_blue", "Soles": "metal_dark",
+                                         "Hair": "lamp_shade", "Skin": "skin_pale"})
 
 
 def _space_paints(base, parts, part, presets):
@@ -1402,6 +1497,53 @@ _a("GO_Copier_01", "Copier", "appliances/office/copier", "office copier printer 
 _a("GO_Printer_Desktop_01", "Desktop printer", "appliances/office/printer", "office printer laser tray cover new")
 _a("GO_WaterCooler_01", "Water cooler", "appliances/office/water-cooler", "office water jug taps cabinet new")
 _a("GO_Shredder_01", "Paper shredder", "appliances/office/shredder", "office paper bin black new")
+# the other shapes of the Reptilian wear the same five paints, each part by the area of the hide it is (art/scripts/reptilian_shapes.py has the swatches).
+# The areas in order: back, flank, band, belly, belly line, horn, horn tip, claw, eye, then a frill's or crest's skin, its second shade, ribs and back
+_HIDE = ("back", "flank", "band", "belly", "line", "horn", "tip", "claw", "eye", "frill", "frill2", "rib", "under")
+_HIDES = {
+    "Forest": "#3F5F46 #6F7F4A #4A3322 #D9C9A8 #B79A6A #7A7064 #E8DDBE #E8DDBE #E0B83A #D9A441 #B0552F #2F3F2A #B79A6A",
+    "Desert sand": "#A87F52 #C6A270 #6E4A30 #EBDDB9 #C9AE7E #7E654A #EFE6CC #EFE6CC #C2641C #D9823A #9A4A30 #6E4A30 #C9AE7E",
+    "River gray-green": "#47564F #6C7D70 #27312C #C4C6A8 #989C80 #53564E #C9C5AE #C9C5AE #C8AE34 #B9A23E #4F7A6A #27312C #989C80",
+    "Black with red bands": "#1F1D20 #36302F #B23A2C #8C6456 #5E403A #2C2729 #B9AC98 #B9AC98 #E69A24 #C2402F #E07A2C #141214 #7A2A22",
+    "Pale cave": "#D5C3B8 #E5D5CA #B98F8A #F3E8DE #D8C0B4 #C3B0A0 #F4EDDF #F4EDDF #94302A #E8B8B0 #C98A8A #A87A76 #F0DAD2",
+}
+
+
+def _reptile(back, band, belly, own, eye):
+    """A PAINTS entry of one shape, from its swatches: the back and sides, the bands, then `belly` and `own` ({part: {area: swatch}}: what the shape names
+    for itself, as a frill or its horns) and the eyes. Every paint colors all the areas."""
+    parts = {"Back and sides": {"back": back[0], "flank": back[1]}, "Bands": {"band": band}, **belly, **own, "Eyes": {"eye": eye}}
+    presets = {}
+    for name, row in _HIDES.items():
+        hide = dict(zip(_HIDE, row.split()))
+        also = {swatch: hide[area] for areas in parts.values() for area, swatch in list(areas.items())[1:]}
+        presets[name] = ([hide[next(iter(areas))] for areas in parts.values()], also)
+    swatches = {part: tuple(areas.values()) if len(areas) > 1 else next(iter(areas.values())) for part, areas in parts.items()}
+    return _coat_paints(AS_BUILT, swatches, presets)
+
+
+def _belly(plates, lines=None):
+    """The belly and its lines as two parts, or as one where the shape needs the sixth part for something else."""
+    if lines:
+        return {"Belly": {"belly": plates[0]}, "Belly lines": {"line": lines}}
+    return {"Belly": {"belly": plates[0], "line": plates[1]}}
+
+
+PAINTS.update({
+    "GP_Reptilian_02": _reptile(("rust_dark", "fabric_brown"), "hair_black", _belly(("tan",), "teddy"),
+                                {"Plates and claws": {"horn": "wood_grey", "tip": "stucco", "claw": "horn_cream"}}, "food_orange"),
+    "GP_Reptilian_03": _reptile(("fabric_mustard", "straw"), "wood_dark", _belly(("enamel_cream", "dough")),
+                                {"Crest": {"frill": "barn_red"}, "Claws": {"claw": "hair_black"}}, "cloth_red"),
+    "GP_Reptilian_04": _reptile(("bark", "brown_coat"), "hair_black", _belly(("dough", "crust")),
+                                {"Frill": {"frill": "food_orange", "frill2": "cloth_red", "rib": "wood_dark", "under": "fabric_mustard"},
+                                 HORNS_AND_CLAWS: {"horn": "dead_wood", "tip": "horn_cream"}}, "paint_yellow"),
+    "GP_Reptilian_05": _reptile(("wood_grey", "fur_grey"), "grey_suit", _belly(("hair_grey",), "concrete"),
+                                {HORNS_AND_CLAWS: {"horn": "horn_cream", "tip": "wood_dark", "claw": "dead_wood"}}, "gold"),
+    "GP_Reptilian_06": _reptile(("plant_green", "corn_leaf"), "hair_black", _belly(("lamp_shade",), "corn_green"),
+                                {HORNS_AND_CLAWS: {"horn": "horn_cream", "tip": "rubber"}}, "food_orange"),
+    "GP_Reptilian_07": _reptile(("navy", "fabric_blue"), "book_blue", _belly(("siding_grey",), "fabric_grey"), {"Claws": {"claw": "rubber"}}, "gold"),
+})
+
 _a("GO_Wastebasket_01", "Wastebasket", "furniture/office/wastebasket", "office bin trash paper new")
 _a("GO_Workstation_01", "Monitor and keyboard", "decor/electronics/computer", "office computer monitor keyboard mouse screen new")
 _a("GO_Phone_01", "Desk phone", "decor/electronics/phone", "office telephone handset keypad new")
@@ -1410,7 +1552,7 @@ _a("GP_Farmer_01", "Farmer", "people/civilian/farmer", "rural farm adult man cap
 _a("GP_FarmerKid_01", "Farmer's kid", "people/civilian/kid", "rural farm child kid human")
 _a("GP_Waitress_01", "Waitress", "people/civilian/waitress", "diner retro adult woman red human")
 _a("GP_Sheriff_01", "Sheriff", "people/law/sheriff", "rural law enforcement adult uniform tan hat human")
-_a("GP_Grey_01", "Grey alien", "people/alien/grey", "sci-fi alien grey humanoid")
+_a("GP_Grey_01", "Grey alien", "people/alien/grey", "sci-fi alien grey humanoid", "grey-alien")
 _a("GP_FarmerSpouse_01", "Farmer's spouse", "people/civilian/spouse", "rural farm adult woman dress long-hair human")
 _a("GP_Grandparent_01", "Grandparent", "people/civilian/grandparent", "rural farm elder fedora cardigan grey human")
 _a("GP_Worker_01", "Worker", "people/civilian/worker", "town industrial adult man hard-hat hi-vis vest human")
@@ -1418,9 +1560,15 @@ _a("GP_Deputy_01", "Deputy", "people/law/deputy", "rural law enforcement adult m
 _a("GP_FbiAgent_01", "FBI agent, man", "people/law/fbi-agent", "urban government adult man suit tie navy human", "fbi-agent")
 _a("GP_FbiAgentF_01", "FBI agent, woman", "people/law/fbi-agent", "urban government adult woman suit tie navy human", "fbi-agent")
 _a("GP_Mib_01", "Man in Black", "people/law/mib", "urban government adult man suit tie black sunglasses conspiracy human")
-_a("GP_Nordic_01", "Nordic alien", "people/alien/nordic", "sci-fi alien tall pale blond robe glow humanoid")
-_a("GP_Shadow_01", "Shadow entity", "people/alien/shadow", "sci-fi alien tall dark glow horror humanoid")
-_a("GP_Reptilian_01", "Reptilian alien", "people/alien/reptilian", "sci-fi alien green scaled tail horns lizard humanoid")
+_a("GP_Nordic_01", "Nordic alien", "people/alien/nordic", "sci-fi alien tall pale blond long-hair suit humanoid")
+_a("GP_Shadow_01", "Shadow entity", "people/alien/shadow", "sci-fi alien tall dark glow horror humanoid", "shadow-entity")
+_a("GP_Reptilian_01", "Reptilian alien", REPTILIAN_TYPE, "sci-fi alien green scaled tail horns lizard humanoid", "reptilian")
+_a("GP_Reptilian_02", "Reptilian alien, heavy", REPTILIAN_TYPE, "sci-fi alien scaled tail lizard humanoid heavy broad armor plates spikes", "reptilian")
+_a("GP_Reptilian_03", "Reptilian alien, slim", REPTILIAN_TYPE, "sci-fi alien scaled tail lizard humanoid slim long snout crest", "reptilian")
+_a("GP_Reptilian_04", "Reptilian alien, frilled", REPTILIAN_TYPE, "sci-fi alien scaled tail lizard humanoid frill horns", "reptilian")
+_a("GP_Reptilian_05", "Reptilian alien, elder", REPTILIAN_TYPE, "sci-fi alien scaled tail lizard humanoid elder old curled horns scars", "reptilian")
+_a("GP_Reptilian_06", "Reptilian alien, young scout", REPTILIAN_TYPE, "sci-fi alien scaled tail lizard humanoid young small child scout", "reptilian")
+_a("GP_Reptilian_07", "Reptilian alien, smooth", REPTILIAN_TYPE, "sci-fi alien scaled lizard humanoid smooth disguise hornless tailless", "reptilian")
 # appliances and storage that open
 _a("GI_Fridge_01", "Fridge, two-door", FRIDGE_TYPE, "classic kitchen white new cold two-door freezer-top", "fridge")
 _a("GI_Fridge_Modern_01", "Fridge, French door", FRIDGE_TYPE, "modern kitchen steel new cold french-door bottom-freezer drawer", "fridge")
@@ -1603,7 +1751,7 @@ _a("GT_CarBattery_01", "Car battery", "tools/workshop/car-battery", "battery car
 _a("GT_BootScraper_01", "Boot scraper", "tools/household/boot-scraper", "boot scraper iron black new porch farm")
 _a("GT_ToiletBrush_01", "Toilet brush", "tools/household/toilet-brush", "toilet brush white black new bathroom")
 _a("GT_WorkLight_01", "Clip-on work light", "tools/workshop/work-light", "work light clamp steel yellow new garage")
-_a("FM_Scarecrow_01", "Scarecrow", "farm/props/scarecrow", "rural field straw weathered")
+_a("FM_Scarecrow_01", "Scarecrow", "farm/props/scarecrow", "rural field straw weathered", "fm-scarecrow")
 _a("FM_DogHouse_01", "Doghouse", "farm/structures/doghouse", "rural wood new")
 # buildings (art/scripts/buildings.py): one skin each (the other skins are not built and have no paints yet, see docs/assets/briefs/buildings.md); the New / Damaged pairs are variants of each other
 _a("FM_Farmhouse_01", "Farmhouse", "building/farm/farmhouse", "rural farm house two-storey porch white siding exterior new", "farmhouse")
@@ -1634,6 +1782,11 @@ _a("GB_House_Bungalow_01", "Bungalow", TOWN_HOUSE, "suburban urban craftsman hou
 _a("GB_House_Colonial_01", "Colonial house", TOWN_HOUSE, "suburban town house home siding shutters chimneys two-story interior enterable walk-through stairs new")
 _a("GB_House_Foursquare_01", "Foursquare house", TOWN_HOUSE, "suburban urban house home porch dormer pyramid-roof two-story interior enterable walk-through stairs new")
 _a("GB_House_RowHouse_01", "Row house", TOWN_HOUSE, "urban town house home brick stoop cornice terrace three-story interior enterable walk-through stairs new")
+MOBILE_HOME = "building/town/mobile-home"
+_a(MOBILE_SINGLE_1, "Mobile home, 1990s", MOBILE_HOME, "trailer-park rural house home single-wide siding shutters deck one-story interior enterable walk-through new")
+_a(MOBILE_SINGLE_2, "Mobile home, 1970s", MOBILE_HOME, "trailer-park rural house home single-wide metal stripe awning one-story interior enterable walk-through weathered")
+_a(MOBILE_SINGLE_3, "Mobile home, old", MOBILE_HOME, "trailer-park rural house home single-wide retro hitch awning one-story interior enterable walk-through weathered")
+_a(MOBILE_DOUBLE_1, "Double-wide mobile home", MOBILE_HOME, "trailer-park rural suburban house home double-wide porch shutters one-story interior enterable walk-through new")
 _a("GB_SchoolWing_01", "School wing", "building/civic/school", "school town brick two-story interior enterable walk-through stairs elevator new")
 _a("GB_UniversityHall_01", "University hall", "building/civic/university", "town university college lecture theater stone columns three-story interior enterable walk-through stairs elevator new")
 _a("GB_Skyscraper_01", "Glass tower", "building/civic/skyscraper", "urban office skyscraper tower glass twenty-four-story interior enterable walk-through stairs elevators terrace new")
@@ -1772,6 +1925,14 @@ PAINTS.update(catalog_aliens.PAINTS_ALIENS)
 for _id, _r in catalog_aliens.ASSETS_ALIENS.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
 
+# ===== The Greys beside GP_Grey_01 (tools/catalog_greys.py) ==========================================================
+import catalog_greys  # noqa: E402
+
+BUILD.update(catalog_greys.build_greys(BUILD["people"]["clips"]))
+PAINTS.update(catalog_greys.PAINTS_GREYS)
+for _id, _r in catalog_greys.ASSETS_GREYS.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
 # ===== Containers and street furniture (tools/catalog_street.py) =====================================================
 import catalog_street  # noqa: E402
 
@@ -1874,10 +2035,38 @@ PAINTS.update(catalog_alien_tech.PAINTS_ALIEN_TECH)
 for _id, _r in catalog_alien_tech.ASSETS_ALIEN_TECH.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
 
+# ===== First-person hands (art/scripts/fp_hands.py) =================================================================
+BUILD["fp_hands"] = {"kind": "hands", "hands": catalog_greys.BUILD_HANDS, "ids": list(catalog_greys.BUILD_HANDS.values())}
+# not people/: a pair of arms has no walk, no head and no feet for those rules to hold
+_a("FP_Grey_01", "Grey's first-person hands", "hands/alien/grey", "sci-fi alien grey first-person hands vr", catalog_greys.HANDS_GROUP)
+for _id, _r in catalog_greys.ASSETS_HANDS.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+# a body and its own first-person hands: the manifest names each on the other ("hands" on the body, "body" on the hands)
+HANDS = catalog_greys.HANDS
+# Models whose origin is not on the floor: {id: what it is at}. The viewer frames them on their own bounds and draws no floor shadow.
+ORIGINS = dict.fromkeys(catalog_greys.HANDS.values(), "eyes")            # the player's eyes, so that an engine hangs the pair from the camera: the arms lie below
+
 # ===== Small finds (tools/catalog_finds.py) ============================================================================
 import catalog_finds  # noqa: E402
 
 BUILD.update(catalog_finds.BUILD_FINDS)
 PAINTS.update(catalog_finds.PAINTS_FINDS)
 for _id, _r in catalog_finds.ASSETS_FINDS.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
+
+# ===== The Shadow entity's variations (tools/catalog_shadow.py) =========================================================
+import catalog_shadow  # noqa: E402
+
+BUILD["people"]["people"].update(catalog_shadow.PEOPLE_SHADOW)
+PAINTS.update(catalog_shadow.PAINTS_SHADOW)
+for _id, _r in catalog_shadow.ASSETS_SHADOW.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
+# ===== Holiday decorations (tools/catalog_holiday.py) ===================================================================
+import catalog_holiday  # noqa: E402
+
+BUILD.update(catalog_holiday.BUILD_HOLIDAY)
+PAINTS.update(catalog_holiday.PAINTS_HOLIDAY)
+for _id, _r in catalog_holiday.ASSETS_HOLIDAY.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])

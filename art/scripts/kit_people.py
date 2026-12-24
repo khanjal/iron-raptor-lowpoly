@@ -13,6 +13,7 @@ import builds
 import common
 import fresh_people
 import gp_clips
+import gp_seat
 import humanoid_rig
 import quadruped_rig
 import kit_pieces
@@ -23,7 +24,8 @@ from mathutils.bvhtree import BVHTree
 ROOT = Path(__file__).resolve().parents[2]
 SKIN_TONES = {"Pale": "skin_pale", "Fair": "skin", "Tan": "skin_tan", "Brown": "skin_dark", "Deep": "skin_deep"}
 DARK_SKIN = (SKIN_TONES["Brown"], SKIN_TONES["Deep"])      # lips are lighter on these, so the mouth still reads
-CLIPS = ("Idle", "Walk", "WalkFast", "Jog", "PlayerWalk", "Run", "Sprint", "Sit", "Crouch", "CrouchWalk", "CrouchCarry", "Carry", "CarryWalk", "CarryOne")
+CLIPS = ("Idle", "Walk", "WalkFast", "Jog", "PlayerWalk", "Run", "Sprint", "Sit", "Crouch", "CrouchWalk", "CrouchCarry", "Carry", "CarryWalk", "CarryOne",
+         "SitDown", "StandUp")
 
 from kit_cast import OUTFITS, RECIPES, WEAR, outfit_recipes
 
@@ -114,9 +116,13 @@ def dress(recipe, mf=None, skin=None, body=True):
     figure.skin_body(look["skin"], head["chin"])
     if not body:
         figure.hidden.update(range(len(s.faces)))
+    figure.loose = set()                                  # the layers of skirts and coats
     for number, worn in enumerate(pieces, 1):
         s.layer = number
+        figure.hangs = False
         worn.draw(figure, head)
+        if figure.hangs:
+            figure.loose.add(number)
     s.layer = 0
     figure.hidden.update(under_cloth(figure, pieces) - figure.lined)
     return figure
@@ -144,9 +150,33 @@ def add_mesh(recipe, name, coll, rig, **options):
         rig["skirted"] = True
     mesh = figure.s.make(name, coll, figure.hidden)
     quadruped_rig.bind(mesh, rig)
+    flatten_seat(mesh, figure.loose)
     tall = figure.s.verts
     top, low = max(v.z for v in tall), min(v.z for v in tall)
     return mesh, recipe["height"] / (top - low)
+
+
+FLAT_LINE = .08          # how far behind the leg's bone the cloth of a seat lies (rest pose, metres at scale 1)
+FLAT_KEEP = .2           # the part of what stands out beyond it that is left, which keeps a skirt's two walls apart
+FLAT_FROM, FLAT_TO = .85, .97   # the flattening fades out up this stretch, to the hips
+
+
+def flatten_seat(mesh, loose):
+    """The shape key "Seated": the backs of skirts and coats pressed against the legs, as sitting on them does. Sit and the sitting one-shots key it."""
+    layers = mesh["layers"]
+    moved = {}
+    for vertex in mesh.data.vertices:
+        x, y, z = vertex.co
+        if layers[vertex.index] in loose and z < FLAT_TO and y > FLAT_LINE:
+            share = min(1.0, (FLAT_TO - z) / (FLAT_TO - FLAT_FROM))
+            moved[vertex.index] = (x, y - share * (1.0 - FLAT_KEEP) * (y - FLAT_LINE), z)
+    if not moved:
+        return
+    mesh.shape_key_add(name="Basis", from_mix=False)
+    key = mesh.shape_key_add(name=gp_seat.SHAPE, from_mix=False)
+    for index, at in moved.items():
+        key.data[index].co = at
+    key.value = 0.0
 
 
 def option(mesh, name, order, default):
@@ -159,6 +189,7 @@ def build_into(key, coll):
     """One person of the cast in the given collection, without clips; returns its rig (tools/build_site_assets.py keys them and exports)."""
     recipe = RECIPES[key]
     mesh, rig, _scale = make(recipe, recipe["id"], coll)
+    rig["soft_seat"] = True
     first, others = OUTFITS.get(key, (None, {}))
     if others:
         option(mesh, first, 0, True)
@@ -175,8 +206,11 @@ def export(recipe, out, file_name=None, clips=None, **options):
     common.configure(reset=True, out=str(ROOT / "out"), glb=str(out), formats="glb", only={name})
     coll = common.fresh_collection(name)
     mesh, rig, scale = make(recipe, name, coll, **options)
+    rig["soft_seat"] = True
     for clip in CLIPS if clips is None else clips:
         fresh_people.key_clip(rig, clip, *gp_clips.CLIPS[clip])
+    gp_clips.reset(rig)
+    gp_clips.CLIPS["Idle"][0](rig, 0.0)                     # measured standing, not in the last clip's first key
     common.export_glb(coll, name)
     mesh.data.calc_loop_triangles()
     tris = len(mesh.data.loop_triangles)

@@ -245,6 +245,12 @@
  "GH_Table_Coffee_01": {
   "$main": "Table"
  },
+ "FP_Grey_01": {
+  "$parts": [
+   "alien_grey"
+  ],
+  "$main": "Skin"
+ },
  "GP_Grey_01": {
   "$parts": [
    "alien_grey"
@@ -2426,16 +2432,6 @@
   "hair_grey": "Hair",
   "wood_dark": "Shoes"
  },
- "GP_Nordic_01": {
-  "$parts": [
-   "linen",
-   "skin_pale",
-   "hair_blond"
-  ],
-  "$main": "Robe",
-  "skin_pale": "Skin",
-  "hair_blond": "Hair"
- },
  "CP_GasCanister_01": {
   "$main": "Label stripe",
   "metal_dark": "Valve and foot",
@@ -2671,5 +2667,52 @@
  "SP_Rock_02": {"$main": "Surface", "dark_brown": "Craters"},
  "SP_Rock_03": {"$main": "Crater faces", "hair_grey": "Surface"},
  "SP_RockCluster_01": {"$main": "Small warm rocks", "rock": "Large rock", "hair_grey": "Small cold rocks"},
- "SP_Comet_01": {"$main": "Icy head"}
+ "SP_Comet_01": {"$main": "Icy head"},
+ "GD_Sleigh_01": {
+  "$main": "Sleigh and suit",
+  "brown_coat": "Reindeer",
+  "wood_dark": "Reins and yokes",
+  "gold": "Runners and trim",
+  "cream": "Reindeer chests"
+ },
+ "GD_Snowman_01": {
+  "$main": "Snow",
+  "black": "Coal and hat",
+  "cloth_red": "Scarf and band",
+  "bark": "Arms"
+ },
+ "GD_Snowman_02": {
+  "$main": "Snow",
+  "fabric_green": "Scarf",
+  "cloth_red": "Cap brim",
+  "fabric_blue": "Cap",
+  "bark": "Arms"
+ },
+ "GD_ChristmasTree_01": {
+  "$main": "Dark needles",
+  "leaf_dark": "Middle needles",
+  "plant_green": "Light needles",
+  "bark": "Trunk and branches",
+  "wood_dark": "Stand"
+ },
+ "GD_ChristmasTree_02": {
+  "$main": "Light needles",
+  "enamel_white": "Snow",
+  "leaf_dark": "Middle needles",
+  "pine": "Dark needles",
+  "bark": "Trunk and branches"
+ },
+ "GD_Wreath_01": {
+  "$main": "Dark needles",
+  "leaf_dark": "Middle needles",
+  "plant_green": "Light needles",
+  "cloth_red": "Bow",
+  "berry_red": "Berries"
+ },
+ "GD_Wreath_02": {
+  "$main": "Dark twigs and cones",
+  "dead_wood": "Pale twigs",
+  "bark": "Middle twigs",
+  "gold": "Bow"
+ }
 }

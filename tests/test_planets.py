@@ -24,7 +24,7 @@ LAND = {"Florida": (28, -81.7), "Italy": (42.5, 12.8), "Horn of Africa": (8, 47)
 SEA = {"North Atlantic": (30, -45), "Pacific": (0, -140), "Indian Ocean": (-30, 80), "Gulf of Mexico": (25, -90),
        "Mediterranean": (34.5, 19), "Hudson Bay": (59, -86), "Arabian Sea": (15, 65), "Sea of Japan": (40, 134),
        "North Sea": (56.5, 3), "Tasman Sea": (-40, 160)}
-LAND_FROM = 0.99            # sea faces are at 0.986 m, land at 1 m; a flat face sags a little below both
+SEA_AT, LAND_STEP = 0.9965, 0.0065    # sea faces are at SEA_AT, land at 1 m; the highest land stands LAND_STEP above the sea
 
 
 def nodes(mid):
@@ -107,6 +107,56 @@ def reach(tris, lat, lon):
     return far
 
 
+def islands(tris):
+    """The triangles of each piece of a mesh (pieces share no point)."""
+    out = []
+    for t in tris:
+        keys, held = {tuple(round(c, 4) for c in p) for p in t}, [t]
+        for other in [o for o in out if o[0] & keys]:
+            keys |= other[0]
+            held += other[1]
+            out.remove(other)
+        out.append((keys, held))
+    return [held for _, held in out]
+
+
+def apart_2d(a, b):
+    """True when an edge of one of two flat triangles has all of the other on its far side."""
+    for one, other in ((a, b), (b, a)):
+        for k in range(3):
+            (x, y), (x2, y2), (x3, y3) = one[k], one[(k + 1) % 3], one[(k + 2) % 3]
+            nx, ny = y - y2, x2 - x
+            inner = math.copysign(1.0, nx * (x3 - x) + ny * (y3 - y))
+            if all((nx * (px - x) + ny * (py - y)) * inner <= 1e-9 for px, py in other):
+                return True
+    return False
+
+
+def cuts(one, other):
+    """True when two pieces cover the same ground, seen from the center of the globe."""
+    at = [sum(p[k] for t in one for p in t) for k in range(3)]
+    at = [c / math.hypot(*at) for c in at]
+    b = other[0][0]
+    if sum(x * y for x, y in zip(at, b)) / math.dist((0, 0, 0), b) < math.cos(math.radians(26)):
+        return False
+    east = (at[2] / math.hypot(at[0], at[2]), 0.0, -at[0] / math.hypot(at[0], at[2]))
+    north = (at[1] * east[2] - at[2] * east[1], at[2] * east[0] - at[0] * east[2], at[0] * east[1] - at[1] * east[0])
+
+    def flat(t):
+        return [tuple(sum(x * y for x, y in zip(p, axis)) / sum(x * y for x, y in zip(p, at)) for axis in (east, north)) for p in t]
+
+    mine = [flat(t) for t in one]
+    return any(not apart_2d(a, b) for b in (flat(t) for t in other) for a in mine
+               if abs((a[0][0] - a[1][0]) * (a[0][1] - a[2][1]) - (a[0][1] - a[1][1]) * (a[0][0] - a[2][0])) > 1e-7
+               and abs((b[0][0] - b[1][0]) * (b[0][1] - b[2][1]) - (b[0][1] - b[1][1]) * (b[0][0] - b[2][0])) > 1e-7)
+
+
+def stands_on_land(tris, lat, lon):
+    """True when the outermost face at a place has all its corners above the sea (a flat face sags, so its own height does not tell)."""
+    far, corners = max((reach([t], lat, lon), t) for t in tris)
+    return far > 0 and min(math.dist((0, 0, 0), p) for p in corners) > (SEA_AT + 1.0) / 2
+
+
 class Planets(unittest.TestCase):
     def test_parts(self):
         self.assertEqual(nodes(DAY), {DAY, *WEATHER})
@@ -115,7 +165,7 @@ class Planets(unittest.TestCase):
 
     def test_every_surface_is_closed(self):
         for mid in (DAY, NIGHT, MOON):
-            for name in nodes(mid):
+            for name in nodes(mid) - {"CityLights"}:              # the lights are flat dots, see below
                 with self.subTest(model=mid, part=name):
                     self.assertEqual(open_edges(part(mid, name)), [])
 
@@ -125,12 +175,54 @@ class Planets(unittest.TestCase):
             for places, wanted in ((LAND, True), (SEA, False)):
                 for place, at in places.items():
                     with self.subTest(model=mid, place=place):
-                        self.assertEqual(reach(body, *at) > LAND_FROM, wanted)
+                        self.assertEqual(stands_on_land(body, *at), wanted)
+
+    def test_the_land_is_low(self):
+        for mid in (DAY, NIGHT):
+            with self.subTest(model=mid):
+                radii = {round(math.dist((0, 0, 0), p), 4) for tri in part(mid, mid) for p in tri}
+                self.assertAlmostEqual(min(radii), SEA_AT, delta=0.0002)
+                self.assertLessEqual(max(radii) - min(radii), LAND_STEP)
+
+    def test_storms_are_small(self):
+        for name, (lat, lon) in STORMS.items():
+            d = direction(lat, lon)
+            far = max(math.degrees(math.acos(min(1.0, sum(a * b for a, b in zip(d, p)) / math.dist((0, 0, 0), p)))) for t in part(DAY, name) for p in t)
+            with self.subTest(storm=name):
+                self.assertGreaterEqual(far, 3.0)
+                self.assertLessEqual(far, 5.2)
+
+    def test_city_lights_are_small_flat_round_dots(self):
+        dots = []
+        for t in part(NIGHT, "CityLights"):
+            keys = {tuple(round(c, 5) for c in p) for p in t}
+            for other in [d for d in dots if d & keys]:
+                keys |= other
+                dots.remove(other)
+            dots.append(keys)
+        self.assertGreater(len(dots), 420)
+        for dot in dots:
+            corners = list(dot)
+            middle = [sum(c[k] for c in corners) / len(corners) for k in range(3)]
+            self.assertGreaterEqual(len(corners), 6)
+            across = 2 * max(math.dist(middle, c) for c in corners)
+            self.assertTrue(0.0019 <= across <= 0.0072, across)
+            up = [m / math.hypot(*middle) for m in middle]
+            heights = [sum((c[k] - middle[k]) * up[k] for k in range(3)) for c in corners]
+            self.assertLess(max(heights) - min(heights), 0.0012)          # flat: it lies on its face of the ground
+
+    def test_cloud_patches_of_a_set_keep_apart(self):
+        for mid in (DAY, NIGHT):
+            for name in BANDS:
+                patches = islands(part(mid, name))
+                cut = sum(cuts(a, b) for i, a in enumerate(patches) for b in patches[i + 1:])
+                with self.subTest(model=mid, part=name):
+                    self.assertEqual(cut, 0)
 
     def test_clouds_clear_the_land(self):
         for mid in (DAY, NIGHT):
             for name in BANDS:
-                self.assertGreater(lowest(part(mid, name)), 1.009)          # the mountains stand 1.008 m out
+                self.assertGreater(lowest(part(mid, name)), 1.009)          # the mountains stand 1.002 m out
 
     def test_storms_ride_above_every_band(self):
         """Apart in distance from the center, so nothing cuts at any turn of the bands or the storms."""
@@ -186,7 +278,7 @@ class Planets(unittest.TestCase):
         for mid in (DAY, NIGHT):
             total = len(triangles(MODELS / f"{mid}.glb", without=set(BANDS[1:])))      # what is shown at once
             self.assertGreaterEqual(total, 3000, mid)
-            self.assertLessEqual(total, 5000, mid)
+            self.assertLessEqual(total, 7350 if mid == NIGHT else 6300, mid)      # the weather and the lights are many
         moon = triangles(MODELS / f"{MOON}.glb")
         self.assertLessEqual(len(moon), 2500)
         radius = max(math.dist((0, 0, 0), p) for _, t in moon for p in t)

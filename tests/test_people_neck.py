@@ -7,10 +7,12 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import glbrig  # noqa: E402
-from peoplerig import people  # noqa: E402
+from peoplerig import PALETTE, PEOPLE, people, surfaces  # noqa: E402
 
 
 HATS = ("GP_Sheriff_01", "GP_Grandparent_01", "GP_Farmer_01", "GP_Worker_01")
+HEIGHTS = (-.3, 0.0, .3, .6, .9, 1.2)          # places up the neck, in half widths of it
+BENT = {"GP_Shadow_05": HEIGHTS[:3]}          # its head hangs in front of the shoulders, so there is open air over the neck
 
 
 def under_the_hat(model):
@@ -58,13 +60,14 @@ class PeopleNeck(unittest.TestCase):
 
     def test_no_background_between_collar_neck_and_skull(self):
         for name, model in self.models.items():
+            heights = BENT.get(name.split("#")[0], HEIGHTS)
             for yaw, pitch in ((0, 0), (70, 0), (-70, 0), (0, 35), (0, -40)):
-                self.assertEqual(background(model, model.turned(yaw, pitch))[:4], [], f"{name} head {yaw}, {pitch}")
+                self.assertEqual(background(model, model.turned(yaw, pitch), hair(name), heights)[:4], [], f"{name} head {yaw}, {pitch}")
             for clip in model.model.clips:
                 keys = model.model.keys(clip)
                 for key in (keys // 4, 3 * keys // 4):
                     posed = model.skinned(model.pose(clip, key))
-                    self.assertEqual(background(model, posed)[:4], [], f"{name} {clip} key {key}")
+                    self.assertEqual(background(model, posed, hair(name), heights)[:4], [], f"{name} {clip} key {key}")
 
 
 class Screen:
@@ -96,10 +99,22 @@ def seen(points, faces, origin, way):
     return False
 
 
-def background(model, points):
+def hair(name):
+    """The swatches of the hair of the person named "id#mesh"."""
+    asset = next(a for a in PEOPLE if a["id"] == name.split("#")[0])
+    return {PALETTE[part["swatch"]] for part in asset.get("paintable", ()) if part["part"] == "Hair"}
+
+
+def background(model, points, hairs=(), heights=HEIGHTS):
     """The places of the neck that show background: rays from the side, the back, back three-quarter and below, through the neck itself from its
-    root up into the skull."""
-    neck = [p for p, lead in zip(model.points, model.lead) if lead == "neck_01"]
+    root up into the skull. Long hair hangs partly with the neck's bone and is no part of the neck: it is left out of where the neck is, and so are
+    thin blades."""
+    bare = {i for face, swatch in zip(model.faces, model.swatches) if swatch not in hairs for i in face}
+    place = [tuple(round(c, 5) for c in p) for p in model.points]
+    for surface in surfaces(model, place.__getitem__):
+        if max(model.points[i][0] for i in surface) - min(model.points[i][0] for i in surface) < .02:    # nor thin blades (a lizard's crest)
+            bare -= surface
+    neck = [p for i, (p, lead) in enumerate(zip(model.points, model.lead)) if lead == "neck_01" and i in bare]
     middle = tuple(sum(c) / len(neck) for c in zip(*neck))
     r = (max(p[0] for p in neck) - min(p[0] for p in neck)) / 2
     low, high = middle[1] - 2 * r, middle[1] + 4 * r
@@ -107,7 +122,7 @@ def background(model, points):
     views = ((1.0, 0.0, 0.0), (0.0, 0.0, 1.0), (.75, -.1, 1.0), (.3, 1.0, .2))
     screens = [Screen(points, near, tuple(-v for v in view)) for view in views]
     found = []
-    for up in (-.3, 0.0, .3, .6, .9, 1.2):
+    for up in heights:
         for back in (0.0, -.15, -.3):
             spot = carried(model, points, (middle[0] + .2 * r, middle[1] + up * r, middle[2] + back * r))
             for view, screen in zip(views, screens):

@@ -19,6 +19,7 @@ import os
 from types import SimpleNamespace
 
 import leg_weld
+import pet_lids
 
 CM = 0.01
 FINE = os.environ.get("LOWPOLY_FINE", "1") == "1"       # the finer version of every pet (about 2,000 triangles); LOWPOLY_FINE=0 builds the plain one (about 1,000)
@@ -570,6 +571,8 @@ def make_eyes(ctx, p, tree, e):
     seats = _seats(tree, e)
     if e.get("clear"):
         seats = [(s, _clear(tree, e, at, n, s * slant), n) for s, at, n in seats]
+    if e.get("lids"):
+        pet_lids.make(ctx, seats, e)
     pw, ph = e.get("pupil", (0.6, 0.6))
 
     def part(name, letter, fn):

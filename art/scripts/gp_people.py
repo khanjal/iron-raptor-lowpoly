@@ -1,4 +1,4 @@
-"""The people and the humanoid aliens as build_all builds them: the same character the browser shows (the kit's cast and fresh_people's aliens), with
+"""The people and the humanoid aliens as build_all builds them: the same character the browser shows (the kit's cast and the aliens of fresh_people and grey_cast), with
 its clips, exported as FBX and GLB under out/. tools/build_site_assets.py writes the site's copies.
 
 Run in Blender:  runpy.run_path(r"<repo>/art/scripts/gp_people.py", run_name="__main__")   (CAST_LIST, a list of keys, limits the build)
@@ -6,15 +6,17 @@ Run in Blender:  runpy.run_path(r"<repo>/art/scripts/gp_people.py", run_name="__
 import common
 import fresh_people
 import gp_clips
+import grey_cast
 import kit_people
+import nordic_body
 
 
 def build(key):
     """One of them in a collection of its own, rigged and with its clips; returns its id."""
-    alien = key in fresh_people.CAST
-    pid = fresh_people.CAST[key][0] if alien else kit_people.RECIPES[key]["id"]
+    own = next((module for module in (fresh_people, grey_cast, nordic_body) if key in module.CAST), None)  # an alien, built by its own script
+    pid = own.CAST[key][0] if own else kit_people.RECIPES[key]["id"]
     coll = common.fresh_collection(pid)
-    rig = fresh_people.assemble(key, coll)[1] if alien else kit_people.build_into(key, coll)
+    rig = own.assemble(key, coll)[1] if own else kit_people.build_into(key, coll)
     for clip in gp_clips.CLIPS:
         fresh_people.key_clip(rig, clip, *gp_clips.CLIPS[clip])
     path = f"Assets/Art/Global/People/{pid}.fbx"
@@ -24,6 +26,6 @@ def build(key):
 
 
 if __name__ == "__main__":
-    names = globals().get("CAST_LIST") or [*kit_people.RECIPES, *fresh_people.CAST]
+    names = globals().get("CAST_LIST") or [*kit_people.RECIPES, *fresh_people.CAST, *grey_cast.CAST, *nordic_body.CAST]
     for who in names:
         print("done", build(who))

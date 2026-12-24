@@ -93,7 +93,7 @@ TAILS = {
 def _dog_drawing(leg=ELBOW, length=1.0, width=1.0, body=None, body_w=None, slope=0.0, thick=1.0, stance=1.0,  # NOSONAR
                  neck=(11.0, 14.5), neck_w=1.0, ruff=1.0, head=1.15, skull=(8.0, 13.6), muzzle=(9.8, 4.4, 7.6), stop=5.6, cheek=1.0, jowl=0.0,
                  ears="drop", ears_right=None, ear_k=1.0, ear_inner=None, tail="sweep", tail_k=1.0, tail_r=1.0, eye=1.0, eye_x=1.0, nose=1.0, iris=None, lips=False, mane=None,
-                 depth=(0.63, 0.43)):
+                 depth=(0.63, 0.43), lids=None, own_fur=False):
     """A dog in cm. leg: height to the elbow; length, width: the trunk's factors, body_w one more per section, body: its own sections; slope: how far the croup
     falls below the withers; thick: the legs' girth, stance: how wide they stand; neck: (forward, up) from its root to the skull, neck_w its width, ruff its fur at the
     chest; skull: (half width, height); muzzle: (length, half width, depth); stop: how far the brow stands above the muzzle; cheek: the brow ring's width against the
@@ -138,6 +138,8 @@ def _dog_drawing(leg=ELBOW, length=1.0, width=1.0, body=None, body_w=None, slope
     path = [(rump.y + a * tail_k, (rump.top + rump.bottom) / 2 + 1.5 + b * tail_k, r * tail_r) for a, b, r in TAILS[tail]]
     eyes = {"x": sw * 0.60 * head * eye_x, "y": hy - (6.4 if lips else 3.6) * head, "z": hz + (up - 4.4) * head, "out": 34, "up": 8, "w": 1.5 * head * eye, "h": 1.65 * head * eye, "rim": 0.0,
             "dome": 0.75, "pupil": (0.0, 0.0), "glint": 0.34, "iris": "K"}
+    if lids:                                                          # eyelids, set back this many cm when open (pet_lids); without, none
+        eyes.update(lids=lids, own_fur=own_fur)
     if iris:
         eyes.update(iris="E", rim=0.38, pupil=(0.55, 0.55), glint=0.26, clear=True)
     crown = face[1]
@@ -230,7 +232,7 @@ def _dog(name, d, size, colours, table):
     return sp
 
 
-FARM_DOG = {"ears": "fold", "ear_k": 1.05, "ruff": 1.30, "neck_w": 1.10, "muzzle": (9.2, 4.0, 7.5), "stop": 4.0, "tail": "sweep", "tail_r": 1.12, "mane": (1.20, 11.0)}
+FARM_DOG = {"ears": "fold", "ear_k": 1.05, "ruff": 1.30, "neck_w": 1.10, "muzzle": (9.2, 4.0, 7.5), "stop": 4.0, "tail": "sweep", "tail_r": 1.12, "mane": (1.20, 11.0), "lids": 1.05}
 
 
 def make_farm_dog(name, skin=DEFAULT_SKIN):
@@ -252,19 +254,19 @@ _BULLDOG_BODY = ((-26.0, 45.0, 26.0, 9.5), (-21.5, 50.5, 23.0, 15.2), (-11.0, 52
 _DACHSHUND_BODY = ((-37.0, 45.0, 29.0, 5.6), (-31.5, 50.5, 26.0, 9.2), (-19.0, 52.6, 24.9, 10.8), (-3.0, 51.6, 25.4, 10.4), (14.0, 51.0, 28.0, 9.4), (27.0, 51.6, 29.0, 9.6),
                    (34.5, 49.0, 31.5, 7.8), (38.0, 45.5, 37.0, 4.2))
 BREEDS = {
-    "husky": {"size": 1.0, "width": 1.08, "neck_w": 1.12, "ruff": 1.20, "skull": (8.8, 14.0), "cheek": 1.10, "muzzle": (8.6, 4.6, 8.1), "stop": 4.2, "ears": "up", "ear_k": 0.80,
+    "husky": {"lids": 1.15, "size": 1.0, "width": 1.08, "neck_w": 1.12, "ruff": 1.20, "skull": (8.8, 14.0), "cheek": 1.10, "muzzle": (8.6, 4.6, 8.1), "stop": 4.2, "ears": "up", "ear_k": 0.80,
               "ear_inner": ("P", 0.62), "tail": "curl", "thick": 1.03, "iris": True, "mane": (1.10, 8.0)},
-    "retriever": {"size": 1.09, "length": 0.96, "width": 1.08, "neck_w": 1.12, "ruff": 1.04, "skull": (8.8, 14.2), "muzzle": (8.8, 5.2, 9.0), "stop": 4.6, "depth": (0.68, 0.52), "ears": "drop", "ear_k": 1.0,
+    "retriever": {"lids": 0.95, "size": 1.09, "length": 0.96, "width": 1.08, "neck_w": 1.12, "ruff": 1.04, "skull": (8.8, 14.2), "muzzle": (8.8, 5.2, 9.0), "stop": 4.6, "depth": (0.68, 0.52), "ears": "drop", "ear_k": 1.0,
                   "tail": "flag", "thick": 1.1, "nose": 0.95},
-    "shepherd": {"size": 1.165, "length": 1.0, "slope": 5.0, "neck": (11.0, 15.5), "neck_w": 1.12, "ruff": 1.10, "skull": (7.6, 13.2), "muzzle": (9.8, 4.3, 7.7), "stop": 3.8, "ears": "up",
+    "shepherd": {"lids": 0.95, "size": 1.165, "length": 1.0, "slope": 5.0, "neck": (11.0, 15.5), "neck_w": 1.12, "ruff": 1.10, "skull": (7.6, 13.2), "muzzle": (9.8, 4.3, 7.7), "stop": 3.8, "ears": "up",
                  "ear_k": 1.04, "ear_inner": ("A", 0.62), "tail": "sabre", "eye": 0.95},
-    "beagle": {"size": 0.74, "leg": 23.0, "width": 1.06, "neck": (10.0, 14.0), "neck_w": 1.0, "skull": (8.2, 14.2), "muzzle": (7.7, 4.8, 8.6), "stop": 5.0, "depth": (0.68, 0.52), "ears": "long",
+    "beagle": {"lids": 1.35, "size": 0.74, "leg": 23.0, "width": 1.06, "neck": (10.0, 14.0), "neck_w": 1.0, "skull": (8.2, 14.2), "muzzle": (7.7, 4.8, 8.6), "stop": 5.0, "depth": (0.68, 0.52), "ears": "long",
                "tail": "stern", "thick": 1.08, "eye": 1.12, "head": 1.2},
-    "bulldog": {"size": 0.86, "leg": 15.0, "body": _BULLDOG_BODY, "neck": (9.0, 8.5), "neck_w": 1.75, "head": 1.0, "skull": (12.4, 15.6), "muzzle": (3.0, 7.6, 8.2), "stop": 5.6, "cheek": 1.06, "lips": True,
+    "bulldog": {"lids": 0.5, "size": 0.86, "leg": 15.0, "body": _BULLDOG_BODY, "neck": (9.0, 8.5), "neck_w": 1.75, "head": 1.0, "skull": (12.4, 15.6), "muzzle": (3.0, 7.6, 8.2), "stop": 5.6, "cheek": 1.06, "lips": True,
                 "ears": "rose", "ear_k": 0.86, "tail": "stub", "thick": 1.36, "stance": 1.62, "eye": 1.05, "eye_x": 0.92, "nose": 0.95},
-    "dachshund": {"size": 0.58, "leg": 10.0, "body": _DACHSHUND_BODY, "length": 1.0, "neck": (10.0, 13.5), "neck_w": 0.98, "skull": (7.4, 13.0), "muzzle": (12.2, 4.1, 8.1), "stop": 2.4, "depth": (0.60, 0.42),
+    "dachshund": {"lids": 0.95, "size": 0.58, "leg": 10.0, "body": _DACHSHUND_BODY, "length": 1.0, "neck": (10.0, 13.5), "neck_w": 0.98, "skull": (7.4, 13.0), "muzzle": (12.2, 4.1, 8.1), "stop": 2.4, "depth": (0.60, 0.42),
                   "ears": "long", "ear_k": 1.0, "tail": "whip", "thick": 1.12, "stance": 0.94, "eye": 1.05, "head": 1.15},
-    "stray": {"size": 0.88, "length": 0.96, "width": 0.94, "neck_w": 0.96, "skull": (8.0, 13.8), "ears": "fold", "ears_right": "up", "ear_k": 0.95, "muzzle": (8.6, 4.5, 8.8), "stop": 4.2, "tail": "jaunty",
+    "stray": {"lids": 1.05, "own_fur": True, "size": 0.88, "length": 0.96, "width": 0.94, "neck_w": 0.96, "skull": (8.0, 13.8), "ears": "fold", "ears_right": "up", "ear_k": 0.95, "muzzle": (8.6, 4.5, 8.8), "stop": 4.2, "tail": "jaunty",
               "eye": 1.0},
 }
 DOGS = {"dog_collie": make_farm_dog("DogCollie"), **{"dog_" + breed: make_breed("Dog" + breed.capitalize(), BREED_SKINS[breed], **spec) for breed, spec in BREEDS.items()}}

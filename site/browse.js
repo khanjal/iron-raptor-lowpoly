@@ -1,5 +1,31 @@
-// Previous and next in the viewer: where the open model stands in the list, which keys and swipes move on, and loading the next file ahead.
+// Searching and counting the models, and previous and next in the viewer: where the open model stands in the list, which keys and swipes move on,
+// and loading the next file ahead.
 // This file imports nothing, so the tests can run it in node (tests/test_site_browse.py).
+
+// "gray" and "grey" are one word, in the search box and in a tag link.
+export const oneSpelling = (s) => s.replaceAll('grey', 'gray');
+
+const add = (counts, key) => counts.set(key, (counts.get(key) || 0) + 1);
+
+// One pass over the models: the list under all filters, how many of those carry each tag and feature, and how many models each category path holds
+// under the other filters (so the tree shows where the search has results). A model needs `haystack`, `type` and `tags`.
+export function tally(assets, { q = '', category = '', tags = new Set(), features = [] }) {
+  const words = oneSpelling(q.toLowerCase()).split(/\s+/).filter(Boolean);
+  const wanted = [...tags];
+  const needed = features.filter((f) => f.on);
+  const out = { list: [], tags: new Map(), features: new Map(), categories: new Map() };
+  for (const a of assets) {
+    if (!words.every((w) => a.haystack.includes(w)) || !wanted.every((t) => a.tags.includes(t)) || !needed.every((f) => f.has(a))) continue;
+    add(out.categories, '');
+    for (let i = a.type.indexOf('/'); i > 0; i = a.type.indexOf('/', i + 1)) add(out.categories, a.type.slice(0, i));
+    add(out.categories, a.type);
+    if (category && a.type !== category && !a.type.startsWith(category + '/')) continue;
+    out.list.push(a);
+    for (const t of new Set(a.tags)) add(out.tags, t);
+    for (const f of features) if (f.has(a)) add(out.features, f.id);
+  }
+  return out;
+}
 
 const SWIPE_PX = 60; // shorter is a tap or a wobble
 

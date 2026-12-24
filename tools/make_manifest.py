@@ -109,11 +109,13 @@ def _entry_parts(aid, meta, inter):
 
 
 def people_gaits(glb):
-    """The gaits of a person, who shares its clips with all the others: each clip's speed at scale 1 times the person's size, and its length."""
+    """The gaits of a person, who shares its clips with all the others: each clip's speed at scale 1 times the person's size (and its own share of a
+    stride, `_carriage` in gaits.json), and its length."""
     raw = glb.read_bytes()
     length = struct.unpack_from("<I", raw, 12)[0]
     doc = json.loads(raw[20:20 + length])
     scale = next((node["scale"][0] for node in doc["nodes"] if node.get("name", "").endswith("_Rig") and "scale" in node), 1.0)
+    scale *= GAITS["_carriage"].get(glb.stem, {}).get("stride", 1.0)
     seconds = {}                                                      # first key to last: the keys do not start at nought
     for clip in doc.get("animations", []):
         times = [doc["accessors"][s["input"]] for s in clip["samplers"]]
@@ -131,15 +133,22 @@ def build_entry(aid, a, meta, inter, groups):
         "parts": parts, "clips": list(meta["clips"]),
         "variants": [v for v in groups.get(a["group"], []) if v != aid] if a["group"] else [],
     }
+    once = [c for c in entry["clips"] if c in catalog.HELD_CLIPS]
+    if once:
+        entry["once"] = once                                        # played once and held, not looped
     if aid in GAITS:
         entry["gaits"] = GAITS[aid]                                  # the ground speed each moving clip is made for
     if aid.startswith("GP_"):
         entry["gaits"] = people_gaits(ROOT / "site" / "models" / f"{aid}.glb")
+    apply_origin(entry)
+    apply_partner(entry)
     if meta.get("options"):
         entry["options"] = meta["options"]                          # parts shown one choice at a time (the buck's antler sets): common.option_groups
     if aid.startswith("GP_"):
         # the mesh's height, in the outfit shown first; width and depth stay as built, with the arms down
         entry["size"][1] = glb_size.size(ROOT / "site" / entry["glb"], glb_size.hidden_nodes(entry))[1]
+    if meta.get("eyelids"):
+        entry["eyelids"] = meta["eyelids"]                          # {turn, shift}: how a blink moves the eyelid bones (common._eyelids)
     if meta.get("storeys"):
         entry["storeys"] = meta["storeys"]                          # a walk-through building's storey nodes, bottom first: common.describe
     if inter:
@@ -148,6 +157,13 @@ def build_entry(aid, a, meta, inter, groups):
         if lights:
             entry["lights"] = lights
     return entry
+
+
+def apply_origin(entry):
+    """entry["origin"] on a model that does not stand on the floor (catalog.ORIGINS)."""
+    entry.pop("origin", None)
+    if entry["id"] in catalog.ORIGINS:
+        entry["origin"] = catalog.ORIGINS[entry["id"]]
 
 
 def variant_groups(assets):
@@ -255,6 +271,17 @@ def catalog_only():
     print("updated site/manifest.json from the catalog:", len(doc["assets"]), "assets")
 
 
+def apply_partner(entry):
+    """A body's first-person hands (entry["hands"]) and the hands' body (entry["body"]), from catalog.HANDS."""
+    entry.pop("hands", None)
+    entry.pop("body", None)
+    if entry["id"] in catalog.HANDS:
+        entry["hands"] = catalog.HANDS[entry["id"]]
+    body = next((body for body, hands in catalog.HANDS.items() if hands == entry["id"]), None)
+    if body:
+        entry["body"] = body
+
+
 def refreshed_from_catalog(doc):
     """The manifest document `doc` brought in line with the catalog (see catalog_only); changes and returns it. A committed manifest comes back unchanged
     (tests/test_manifest.py), so a refresh shows only what a catalog change did."""
@@ -276,6 +303,8 @@ def refreshed_from_catalog(doc):
         a.pop("paintable", None)
         a.pop("paints", None)
         a.pop("themes", None)
+        apply_origin(a)
+        apply_partner(a)
         a.update(name=row["name"], type=row["type"], tags=sorted(set(row["tags"])), variants=[v for v in groups.get(row["group"], []) if v != a["id"]] if row["group"] else [])
         assets.append(a)
     assets.sort(key=lambda x: (x["type"], x["id"]))
@@ -291,8 +320,9 @@ def refreshed_from_catalog(doc):
     return doc
 
 
-BUILD_ORDER = ("id", "name", "type", "tags", "rigged", "interactive", "triangles", "size", "glb", "thumb", "parts", "clips", "gaits", "variants", "options", "storeys", "interactions",
-               "lights", "paintable", "paints", "themes", "aliases")
+BUILD_ORDER = ("id", "name", "type", "tags", "rigged", "interactive", "triangles", "size", "glb", "thumb", "parts", "clips", "once", "gaits", "variants", "options", "eyelids", "storeys", "interactions",
+               "lights", "paintable", "paints", "themes", "aliases", "origin",
+               "hands", "body")
 
 
 def _in_build_order(entry):
