@@ -14,7 +14,7 @@ ROTATION = 0.001                                                     # 1 - |dot|
 TRANSLATION = 0.001                                                  # metres
 ONCE = ("SitDown", "StandUp", "LieDown")                             # played once, from one pose to another
 # Clips that are not loops: {GLB: clips}. The first-person hands come up from being put away (Raise) and go back there (Lower).
-ONE_SHOT = {"FP_Grey_01.glb": ("Raise", "Lower")}
+ONE_SHOT = {f"FP_Grey_0{n}.glb": ("Raise", "Lower") for n in range(1, 7)}
 
 
 def read(path):

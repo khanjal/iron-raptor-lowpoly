@@ -22,6 +22,7 @@ from mathutils.bvhtree import BVHTree
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import cage_hands                   # noqa: E402  (the path comes first)
 import common                       # noqa: E402
+import fp_hands_sleeves             # noqa: E402
 import fp_hands_looks as looks      # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -156,10 +157,10 @@ def rig_object(frame, coll, name):
 
 
 def mesh_object(frame, skins, coll, name):
-    """Both arms as one mesh with the palette colours and the weights."""
+    """Both arms as one mesh with the palette colours and the weights. skins: the Skins it is made of, the hands and then any sleeves."""
     verts, faces, weights, roles = [], [], [], []
-    for side in looks.SIDES:
-        skin, base = skins[side], len(verts)
+    for skin in skins:
+        base = len(verts)
         verts += skin.verts
         weights += skin.weights
         faces += [[i + base for i in ids] for ids, _p, _r in skin.faces]
@@ -205,16 +206,22 @@ def assemble(race):
     ident = frame.look["id"]
     coll = common.fresh_collection(ident)
     rig = rig_object(frame, coll, f"{ident}_Rig")
-    mesh = mesh_object(frame, skins, coll, ident)
+    sleeves = fp_hands_sleeves.sleeves(frame, skins)
+    mesh = mesh_object(frame, [part[side] for part in (skins, sleeves) if part for side in looks.SIDES], coll, ident)
     mesh.parent = rig
     mesh.modifiers.new("Armature", "ARMATURE").object = rig
-    add_markers(rig, frame, skins["l"], coll)
+    add_markers(rig, frame, skins["l"], coll, sleeves.get("l"))
     return frame, skins, rig, mesh
 
 
-def marker_places(frame, skin):
-    """{name: (point, matrix columns x y z)} of looks.MARKERS on the left arm's skin, each found by looking down on it."""
-    surface = BVHTree.FromPolygons(skin.verts, [ids for ids, _p, _r in skin.faces])
+def marker_places(frame, skin, sleeve=None):
+    """{name: (point, matrix columns x y z)} of looks.MARKERS on the left arm's skin, or on the sleeve where one covers it, each found by
+    looking down on it."""
+    verts, faces = list(skin.verts), [ids for ids, _p, _r in skin.faces]
+    if sleeve:
+        faces += [[i + len(verts) for i in ids] for ids, _p, _r in sleeve.faces]
+        verts += sleeve.verts
+    surface = BVHTree.FromPolygons(verts, faces)
 
     def middle(name, share):
         points = [skin.verts[i] for i in skin.flat[name]]
@@ -246,9 +253,9 @@ def marker_places(frame, skin):
     return out
 
 
-def add_markers(rig, frame, skin, coll):
+def add_markers(rig, frame, skin, coll, sleeve=None):
     """The empties of looks.MARKERS, each the child of its bone: plain nodes in the export, never joints."""
-    places = marker_places(frame, skin)
+    places = marker_places(frame, skin, sleeve)
     for name, joint in looks.MARKERS:
         at, (x, y, z) = places[name]
         empty = bpy.data.objects.new(name, None)
