@@ -463,8 +463,8 @@ def _gown(f, c):
     hands(f)
     f.breeches([(1.07, .006), (.98, .006)], [(z, .004) for z in (.81, .485, .10)], lambda _z: c["under"])
     for _side, sgn in SIDES:
-        rows = [(1.185, .130, .122, .100, .000), (.93, .186, .128, .132, .010), (.70, .200, .134, .124, .017),
-                (.46, .224, .146, .116, .022), (.09, .262, .170, .130, .028)]
+        rows = [(1.185, .130, .122, .100, .000), (.93, .186, .132, .140, .010), (.70, .200, .145, .142, .017),
+                (.46, .224, .170, .152, .022), (.21, .250, .200, .170, .028)]
         loose(f, f.hems, fluted, sgn, c, rows)
     for side, sgn in SIDES:
         low_boot(f, side, sgn, (sgn * (f.leg_x() + .004), .80), (c["boot"], c["sole"]))
@@ -508,7 +508,7 @@ def _captain(f, c):
                   lambda m: abs(m.x) < .215 and 1.06 < m.z < 1.45)
     f.s.inlay(start, [(-.175, 1.505), (-.105, 1.53), (.120, 1.075), (.050, 1.05)], sash, front)
     seat(f, start, suit)
-    belt(f, sash, 1.025, 1.095, .022, (trim, c["line"]))
+    belt(f, sash, 1.025, 1.095, .022, (trim, c["line"]), proud=.008)
     s = f.s                                                          # the sash's end, down over the left hip
     s.part()
     ends = [(1.04, .060, .100, -.100), (.90, .068, .116, -.092), (.74, .072, .128, -.087)]     # just clear of the trousers' front

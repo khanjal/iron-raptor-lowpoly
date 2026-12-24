@@ -25,15 +25,28 @@ def garment(model, swatch):
     """(the faces of the cloth, the faces of the legs): the cloth is every surface of that swatch that reaches up the back or down past the thighs."""
     place = [tuple(round(c, 5) for c in p) for p in model.points]
     coloured = {i for face, colour in zip(model.faces, model.swatches) if colour == swatch for i in face}
-    worn = set()
+    worn, under = set(), set()
     for found in surfaces(model, place.__getitem__):
         tall = model.at("Head")[1]
         if found & coloured and (any(model.lead[i] == "spine_03" for i in found) or min(model.points[i][1] for i in found) < .5 * tall):
             worn |= found
-    cloth = [f for f in model.faces if all(i in worn for i in f)]
+            under.update(trousers_under(model, found, swatch))
+    cloth = [f for n, f in enumerate(model.faces) if all(i in worn for i in f) and n not in under]
     rest = bones(model, model.model.pose())
-    legs = [f for f in model.faces if not any(i in worn for i in f) and all(model.lead[i].startswith(LEG_BONES) and close(model, rest, i) for i in f)]
+    legs = [f for n, f in enumerate(model.faces) if (n in under or not any(i in worn for i in f))
+            and all(model.lead[i].startswith(LEG_BONES) and close(model, rest, i) for i in f)]
     return cloth, legs
+
+
+def trousers_under(model, found, swatch):
+    """The faces of a surface that are trousers painted only at the seat in the cloth's color (what would press through a coat, sitting): the leg faces
+    of another color, when the surface reaches down both legs and most of its leg faces are not the cloth's. They are legs, not the garment."""
+    if not {"pelvis", "thigh_l", "thigh_r"} <= {model.lead[i] for i in found} or min(model.points[i][1] for i in found) > .3 * model.at("Head")[1]:
+        return []
+    legs = [(n, colour) for n, (face, colour) in enumerate(zip(model.faces, model.swatches))
+            if face[0] in found and all(model.lead[i].startswith(LEG_BONES) for i in face)]
+    other = [n for n, colour in legs if colour != swatch]
+    return other if len(other) > .5 * len(legs) else []
 
 
 def close(model, rest, i):
