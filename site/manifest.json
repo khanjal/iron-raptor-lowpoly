@@ -58691,7 +58691,7 @@
    "lights": 2,
    "paintable": [
     {
-     "part": "Light needles",
+     "part": "Middle needles",
      "swatch": 50,
      "hex": "#4F7A32"
     },
@@ -58701,7 +58701,7 @@
      "hex": "#2F5A3A"
     },
     {
-     "part": "Plant green",
+     "part": "Light needles",
      "swatch": 78,
      "hex": "#3F7A3A"
     },
