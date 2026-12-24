@@ -421,7 +421,9 @@ export class Viewer {
     for (const e of Object.values(doc.emitters || {})) {
       if (e.kind !== 'light' || e.working === false || e.when === 'trigger') continue;
       const colour = LIGHT_COLOURS[e.colour] || LIGHT_COLOURS.warm;
-      if (e.part) this.tints[e.part] = colour;
+      // a part whose marker says how brightly it shines keeps its own colours: many colours in one lamp, which a tint or a hard shine would turn alike
+      if (e.part && e.shine) this.shines[e.part] = e.shine;
+      else if (e.part) this.tints[e.part] = colour;
       const spot = e.shape === 'spot';
       const base = 3.2 * size * size * (e.intensity || 1);
       const light = spot ? new THREE.SpotLight(colour, base * 2, e.range, e.angle || 0.9, 0.55, 2) : new THREE.PointLight(colour, base, e.range, 2);
@@ -459,7 +461,7 @@ export class Viewer {
       m.userData.unlit ||= { strength: m.emissiveIntensity, colour: m.emissive.clone() };
       const { strength, colour } = m.userData.unlit;
       m.emissiveMap = this.lightsOn ? m.map : m.userData.dark;
-      m.emissiveIntensity = this.lightsOn ? LAMP_SHINE : strength;
+      m.emissiveIntensity = this.lightsOn ? this.shines[m.userData.lamp] ?? LAMP_SHINE : strength;
       m.emissive = this.lightsOn ? new THREE.Color(this.tints[m.userData.lamp] ?? 0xffffff) : colour.clone();
       m.needsUpdate = true;
     }
@@ -505,6 +507,7 @@ export class Viewer {
     const defs = asset.parts || {};
     this.lamps = []; // the materials of the lamp nodes: nothing to open, lit by the Lights switch
     this.tints = {}; // lamp node -> the colour of its light, filled from the interactions file
+    this.shines = {}; // lamp node -> its own shine, where the marker has one
     for (const [role, d] of Object.entries(defs)) {
       const node = root.getObjectByName(role);
       if (!node) continue;
