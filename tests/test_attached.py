@@ -10,13 +10,24 @@ ANIMALS = sorted(p.stem for p in (ROOT / "site" / "models").glob("GN_*_faceted_0
                  if p.stem.split("_")[1].startswith(("Cat", "Dog", "Cow", "Horse", "Sheep", "Pig", "Goat", "Fox", "Deer", "Bear", "Raccoon", "Opossum", "Skunk", "Chicken", "Turkey"))) + ["GN_Hamster_01"]
 
 
+def _lids(doc, binary, primitive):
+    """The vertices of the dogs' open eyelids, which lie inside the skull on purpose (tests/test_dog_eyelids.py holds them there)."""
+    if "JOINTS_0" not in primitive["attributes"]:
+        return set()
+    names = [doc["nodes"][j]["name"] for j in doc["skins"][0]["joints"]]
+    held = glbrig.accessor(doc, binary, primitive["attributes"]["JOINTS_0"])
+    weights = glbrig.accessor(doc, binary, primitive["attributes"]["WEIGHTS_0"])
+    return {i for i, (joints, share) in enumerate(zip(held, weights)) if names[joints[share.index(max(share))]].startswith("eyelid")}
+
+
 def shells(name):
     """The connected pieces of a model at rest, each a list of triangles (three corners each)."""
     doc, binary = glbrig.read(ROOT / "site" / "models" / f"{name}.glb")
     triangles = []
     for primitive in doc["meshes"][0]["primitives"]:
         places = [tuple(round(c, 5) for c in p) for p in glbrig.accessor(doc, binary, primitive["attributes"]["POSITION"])]
-        corners = [places[i[0]] for i in glbrig.accessor(doc, binary, primitive["indices"])]
+        lids = _lids(doc, binary, primitive)
+        corners = [places[i[0]] for i in glbrig.accessor(doc, binary, primitive["indices"]) if i[0] not in lids]
         triangles += [t for t in zip(corners[::3], corners[1::3], corners[2::3]) if len(set(t)) == 3]
     parent = {}
 
