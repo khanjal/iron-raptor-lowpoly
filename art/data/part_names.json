@@ -2689,18 +2689,18 @@
   "bark": "Arms"
  },
  "GD_ChristmasTree_01": {
+  "$main": "Middle needles",
   "pine": "Dark needles",
-  "leaf_dark": "Middle needles",
+  "plant_green": "Light needles",
   "bark": "Trunk and branches",
-  "wood_dark": "Stand",
-  "$main": "Light needles"
+  "wood_dark": "Stand"
  },
  "GD_ChristmasTree_02": {
+  "$main": "Light needles",
+  "enamel_white": "Snow",
   "pine": "Dark needles",
   "leaf_dark": "Middle needles",
-  "bark": "Trunk and branches",
-  "enamel_white": "Snow",
-  "$main": "Light needles"
+  "bark": "Trunk and branches"
  },
  "GD_Wreath_01": {
   "$main": "Dark needles",
