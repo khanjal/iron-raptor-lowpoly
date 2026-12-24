@@ -211,11 +211,15 @@ def _legs(rig, gp, move, ends, s, fit, extra):
     plant()
     if extra or not fit:
         return None
-    on_seat = s >= move.z[-1][0] if move.end == "Sit" else s <= move.z[0][0]
-    if fit["hang"]:                                           # feet that never reach the floor are up wherever the hips are at the seat's edge
-        edge = move.y[1][0]
-        on_seat = s >= edge - HANG_EARLY if move.end == "Sit" else s <= edge
-    return _ride_over(rig, gp, fit, curve(s, list(move.pressed)), ankles, (dangle and on_seat, sitting), plant)
+    return _ride_over(rig, gp, fit, curve(s, list(move.pressed)), ankles, (dangle and _on_seat(move, s, fit["hang"]), sitting), plant)
+
+
+def _on_seat(move, s, hang):
+    """Whether the hips are over the seat at s. Feet that never reach the floor (hang) are up wherever the hips are at the seat's edge."""
+    edge = move.y[1][0] if hang else (move.z[-1][0] if move.end == "Sit" else move.z[0][0])
+    if move.end != "Sit":
+        return s <= edge
+    return s >= (edge - HANG_EARLY if hang else edge)
 
 
 def _ride_over(rig, gp, fit, pressed, ankles, feet, plant):
