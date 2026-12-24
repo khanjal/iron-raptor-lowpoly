@@ -19,7 +19,10 @@ CLOSE = 160.0                  # degrees, about each lid bone's +X
 BONES = ("eyelid_l", "eyelid_r")
 LID_TRIANGLES = 96             # both lids
 SHUTTING = 0.7                 # of LieDown: the eyes are still open here
-SKIN = 0.002                   # metres: a point of a hidden lid may lie this far proud of the skin
+SKIN = 0.0001                  # metres: a point of a hidden lid may lie this far proud of the skin
+BROW = 0.009                   # metres: what of a lid on its way shows above the eye, past where it reaches shut (the husky's wide eye the most)
+PAST = 62.0                    # degrees up from the line it looks along
+TWO_COLOURS = ("GN_DogStray_faceted_01",)        # a dark patch over one eye
 OFF = 0.5                      # degrees
 EYE = 0.035                    # metres: an eye's parts are this near the line its lid looks along (a dog as drawn, before its scale)
 TILTS = (0.0, 20.0, -20.0)     # degrees off that line, across and up: where the eye is looked at from
@@ -105,9 +108,9 @@ class Eyes:
                    and all(off_line(model.points[i], at, way) < EYE * scale and math.dist(model.points[i], at) < far + 0.01 for i in p)]
             self.lids[bone] = (at, axes, lid, [f for f in model.faces if f[0] in lid], sorted(set().union(*eye)) if eye else [])
 
-    def proud(self, lid):
-        """How far the furthest point of the lid stands outside the head."""
-        points = self.model.points
+    def proud(self, lid, points=None):
+        """How far the furthest point of the lid (at rest, or as `points` places it) stands outside the head."""
+        points = points or self.model.points
         outside = lid - set(depth(points, lid, self.head_faces))
         return max((min(_nearest(points[i], *(points[k] for k in f)) for f in self.head_faces) for i in outside), default=0.0)
 
@@ -154,11 +157,30 @@ class Eyelids(unittest.TestCase):
                     self.assertIn(model.model.joints[names.index(bone)], nodes[head]["children"])
                 self.assertEqual(sum(model.lead[f[0]] in BONES for f in model.faces), LID_TRIANGLES)
 
+    def test_the_left_lid_is_the_right_one_mirrored(self):
+        for aid, model in self.models.items():
+            left, right = (sorted(tuple(round(c, 4) for c in model.points[i]) for i, lead in enumerate(model.lead) if lead == bone) for bone in BONES)
+            with self.subTest(aid):
+                self.assertEqual(left, sorted((-x + 0.0, y, z) for x, y, z in right))
+
+    def test_on_its_way_a_lid_stays_under_the_brow(self):
+        for aid, eyes in self.eyes.items():
+            for bone, (at, (side, way, _), lid, _, _) in eyes.lids.items():
+                up = cross(way, side)
+                worst = 0.0
+                for share in (0.2, 0.3, 0.4, 0.5, 0.6, 0.7):
+                    points = dict(enumerate(eyes.model.points))
+                    points.update({i: turned(points[i], at, side, CLOSE * share) for i in lid})
+                    past = {i for i in lid if math.degrees(math.atan2(dot(minus(points[i], at), up), dot(minus(points[i], at), way))) > PAST}
+                    worst = max(worst, eyes.proud(past, points))
+                with self.subTest(aid, bone=bone):
+                    self.assertLessEqual(worst, BROW)
+
     def test_both_lids_are_one_colour(self):
         for aid, model in self.models.items():
             left, right = ({model.swatches[n] for n, f in enumerate(model.faces) if model.lead[f[0]] == bone} for bone in BONES)
             with self.subTest(aid):
-                self.assertEqual(left, right)
+                self.assertEqual(left != right, aid in TWO_COLOURS)
 
     def test_open_the_eye_is_bare_and_the_lid_out_of_sight(self):
         for aid, eyes in self.eyes.items():

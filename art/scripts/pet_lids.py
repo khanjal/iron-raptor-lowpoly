@@ -9,37 +9,22 @@ import math
 CM = 0.01
 CLOSE = 160.0                  # degrees about the bone's +X that shut the eye; the same on every dog
 NAMES = {1: "eyelid_l", -1: "eyelid_r"}            # by side (+X is the dog's left)
-HALF = 58.0                    # degrees: the cap reaches this far above and below the middle of the eye
 ACROSS = (-0.92, -0.62, -0.31, 0.0, 0.31, 0.62, 0.92)          # the columns, as shares of the half width
-ROWS = (-HALF, -21.0, -11.0, 20.0, HALF)                      # degrees up; the strip from -21 to -11 is the lash line
-LASH = 0                                                      # no strip below this one is fur
-SLACK = 0.25                   # cm the cap stands over the eye's face
+LASH_EDGES = (-21.0, -11.0)                                   # degrees up: the strip between is the lash line
+ABOVE = 20.0                                                  # and one more row, so that the cap stays round above it
+ROWS = 4                                                      # strips of faces
 STEM = 1.5 * CM                                               # the bone's length
 
 
-def _clears(e, across, radius, back):
-    """Whether the closed cap passes over the eye's flat face: points round its edge, with room for the cap's flat strips to cut inside the curve."""
-    reach = 0.85 if e.get("pupil", (0.6, 0.6))[0] else 0.6              # a bead narrows to a small top, an iris keeps its width
-    high = e.get("dome", 0.55) + SLACK
-    for k in range(16):
-        a = math.tau * k / 16
-        x, y = reach * e["w"] * math.cos(a), reach * e["h"] * math.sin(a)
-        if radius * radius * (1.0 - (x / across) ** 2) - y * y < (back + high) ** 2:
-            return False
-    return True
-
-
 def _size(e):
-    """(half width across, the radius, how far behind the eye's foot the hinge is) in cm, for an eye of the drawing e."""
+    """(half width across, the radius, how far behind the eye's foot the hinge is, how far below it, half the arc) of an eye's lid, in cm and degrees.
+    e["lids"] holds the dog's own numbers: the width and height as shares of the eye's, how far the cap stands over the eye's foot, how far the hinge
+    is lowered and how far the cap reaches above and below the eye's middle; found by searching for the least that shows through the brow."""
+    wide, tall, proud, down, half = e["lids"]
     rim = e.get("rim", 0.35)
-    tall = max((e["h"] + rim) * 1.12 + 0.25, 2.25)
-    proud = e.get("dome", 0.55) + 0.25
-    while True:
-        radius = (tall * tall + proud * proud) / (2 * proud)
-        size = ((e["w"] + rim) * 1.12 + 0.3) * radius / tall, radius, radius - proud
-        if _clears(e, *size) or proud > tall / 2:
-            return size
-        proud += 0.05
+    height = max((e["h"] + rim) * 1.12 + 0.25, 2.25)
+    radius = ((height * tall) ** 2 + proud * proud) / (2 * proud)
+    return ((e["w"] + rim) * 1.12 + 0.3) * wide * radius / (height * tall), radius, radius - proud, down, half
 
 
 def _axes(n):
@@ -62,16 +47,17 @@ def _bone(rig, name, hinge, n):
     bpy.ops.object.mode_set(mode="OBJECT")
 
 
-def _cap(bm, hinge, n, half, radius):
+def _cap(bm, hinge, n, size):
     """The lid as it lies open: the closed cap turned CLOSE degrees up and back."""
+    across, radius, half = size
     side, up = _axes(n)
 
     def at(share, angle):
         a = math.radians(angle + CLOSE)
         out = radius * math.sqrt(1.0 - share * share)
-        return hinge + side * (share * half * CM) + (n * math.cos(a) + up * math.sin(a)) * (out * CM)
+        return hinge + side * (share * across * CM) + (n * math.cos(a) + up * math.sin(a)) * (out * CM)
 
-    grid = [[bm.verts.new(at(share, angle)) for share in ACROSS] for angle in ROWS]
+    grid = [[bm.verts.new(at(share, angle)) for share in ACROSS] for angle in (-half, *LASH_EDGES, ABOVE, half)]
     for low, high in zip(grid, grid[1:]):
         for i in range(len(ACROSS) - 1):
             bm.faces.new((low[i], low[i + 1], high[i + 1], high[i]))
@@ -84,9 +70,8 @@ def _bright(name):
     return max(int(rgb[i:i + 2], 16) for i in (0, 2, 4)) > 0x50
 
 
-def _fur(ctx, seats, e):
-    """The palette colour of both lids: the commonest fur on a ring of points about each eye, a light one if there is one. One colour for the pair:
-    a twisted face can put a marking's edge a little differently on the two sides."""
+def _ring(ctx, seats, e):
+    """The palette colour of the head at points on a ring about each of the eyes."""
     from mathutils.bvhtree import BVHTree
     import common
     head = next(o for o in ctx._parts if o.name.endswith("_head")).data
@@ -100,22 +85,42 @@ def _fur(ctx, seats, e):
             face = tree.find_nearest(at + (side * math.cos(a) + up * math.sin(a)) * out)[2]
             uv = head.uv_layers.active.data[head.polygons[face].loop_start].uv
             seen.append(common.PALETTE[common.swatch_of_uv(*uv)][0])
-    wanted = [name for name in seen if _bright(name)] or seen
-    return max(dict.fromkeys(wanted), key=wanted.count)
+    return seen
+
+
+def _fur(ctx, seats, e):
+    """{side: the lid's palette colour}. One colour for the pair, the commonest light one round the eyes (a twisted face can put a marking's edge a
+    little differently on the two sides); a coat that really differs (e["own_fur"], a patch over one eye) has each lid in the colour round its eye."""
+    out = {}
+    for seat in seats:
+        seen = _ring(ctx, [seat] if e.get("own_fur") else seats, e)
+        if not e.get("own_fur"):
+            seen = [name for name in seen if _bright(name)] or seen
+        out[seat[0]] = max(dict.fromkeys(seen), key=seen.count)
+    return out
+
+
+def _mirror(v):
+    from mathutils import Vector
+    return Vector((-v.x, v.y, v.z))
 
 
 def make(ctx, seats, e):
-    """The pair of lids on the eyes' seats ((side, point, normal), as pet_shapes._seats gives them)."""
-    half, radius, back = _size(e)
+    """The pair of lids on the eyes' seats ((side, point, normal), as pet_shapes._seats gives them). The two lids mirror each other: they sit
+    half way between the left eye's seat and the right one's mirrored."""
+    across, radius, back, down, half = _size(e)
     fur = _fur(ctx, seats, e)
-    for s, at, n in seats:
-        name = NAMES[s]
-        hinge = at - n * (back * CM)
+    where = {s: (at, n) for s, at, n in seats}
+    middle = (where[1][0] + _mirror(where[-1][0])) / 2
+    facing = (where[1][1] + _mirror(where[-1][1])).normalized()
+    for s, name in NAMES.items():
+        at, n = (middle, facing) if s > 0 else (_mirror(middle), _mirror(facing))
+        hinge = at - n * (back * CM) + _axes(n)[1] * (down * CM)
         _bone(ctx.rig, name, hinge, n)
-        ctx.make(name, lambda bm, hinge=hinge, n=n: _cap(bm, hinge, n, half, radius), _colours(fur), [name], sub=0, smooth=False)
+        ctx.make(name, lambda bm, hinge=hinge, n=n: _cap(bm, hinge, n, (across, radius, half)), _colours(fur[s]), [name], sub=0, smooth=False)
 
 
 def _colours(fur):
-    """The colour of each face in the order _cap makes them: the lash line's strip is dark, the rest the fur's."""
-    colours = iter(["rubber" if row == LASH + 1 else fur for row in range(len(ROWS) - 1) for _ in ACROSS[1:]])
+    """The colour of each face in the order _cap makes them: the lash line's strip (the second) is dark, the rest the fur's."""
+    colours = iter(["rubber" if row == 1 else fur for row in range(ROWS) for _ in ACROSS[1:]])
     return lambda _centre, _normal: next(colours)
