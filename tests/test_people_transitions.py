@@ -39,6 +39,9 @@ ARM_CUTS = 2                    # the grid on the faces of the forearms and hand
 CELL = .08                      # the side of the cells the triangles are sorted into
 BAND = .06                      # the bottom: bands this deep, front to back, 12 cm either side of the hip joint
 BANDS = (-.12, -.06, 0.0, .06)
+HIP_JOLT = .012                 # metres a key squared the hips may change their step
+HALT = 6                        # keys the hips may be all but still half way through a move
+FLICK = .018                    # metres a hand may be faster in one key than in the keys on both sides
 ROUNDED = .03                   # the rearmost band: metres a rounded bottom may be over the seat
 BARE = .1                        # metres over the seat: what hangs this high in the rearmost band is the back, not the bottom
 BOTTOM_HALF = .15               # and this far either side of the middle
@@ -327,6 +330,32 @@ class PeopleTransitions(unittest.TestCase):
                     if min(min(model.moved(pose, i)[1] for i in own) - soles[side] for side, own in feet.items()) > .03:
                         self.assertLessEqual(height, heights[-1] + .02, f"in the air at {key / RATE:.2f} s")
                         break
+
+    def test_the_hips_move_evenly(self):
+        """No jolt of the hips, and no halt half way."""
+        for name, model in self.models.items():
+            for clip in JOINS:
+                with self.subTest(name, clip=clip):
+                    n = model.model.names.index("pelvis")
+                    at = [glbrig.apply(model.pose(clip, k)[n], model.at("pelvis")) for k in range(model.model.keys(clip))]
+                    steps = [math.dist(a, b) for a, b in zip(at, at[1:])]
+                    jolts = [math.dist([2 * c for c in b], [p + q for p, q in zip(a, c)]) for a, b, c in zip(at, at[1:], at[2:])]
+                    self.assertLessEqual(max(jolts), HIP_JOLT)
+                    moving = [k for k, step in enumerate(steps) if step > .002]
+                    still = "".join("s" if step < .001 else "m" for step in steps[moving[0]:moving[-1] + 1])
+                    self.assertNotIn("s" * (HALT + 1), still, "the hips halt")
+
+    def test_the_hands_do_not_flick(self):
+        for name, model in self.models.items():
+            for clip in JOINS:
+                with self.subTest(name, clip=clip):
+                    for bone in ("hand_l", "hand_r"):
+                        n = model.model.names.index(bone)
+                        at = [glbrig.apply(model.pose(clip, k)[n], model.at(bone)) for k in range(model.model.keys(clip))]
+                        steps = [math.dist(a, b) for a, b in zip(at, at[1:])]
+                        for k in range(1, len(steps) - 1):
+                            spike = min(steps[k] - steps[k - 1], steps[k] - steps[k + 1])
+                            self.assertLessEqual(spike, FLICK, f"{bone} at {k / RATE:.2f} s")
 
     def test_the_arms_do_not_snap(self):
         for name, model in self.models.items():
