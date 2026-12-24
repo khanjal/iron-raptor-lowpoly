@@ -14,7 +14,7 @@ import math
 from typing import NamedTuple
 
 import bpy
-from mathutils import Vector
+from mathutils import Quaternion, Vector
 
 import common
 import gp_seat
@@ -30,6 +30,10 @@ LEGS = tuple(f"{bone}_{side}" for side in "lr" for bone in ("thigh", "calf", "fo
 # the lean of the trunk and how it is shared down the back; the neck and head take some of it back, so the face stays ahead
 BACK = (("pelvis", 0.45), ("spine_01", 0.25), ("spine_02", 0.2), ("spine_03", 0.1))
 LOOK_BACK = (("neck_01", -0.2), ("Head", -0.35))
+JOLT = 0.012              # metres a key squared: the most the hips' rise may change before it is evened out
+ROUND_JOLT = (12, 34)     # keys before and after the jolt over which the rise is made even
+FLICK = 0.018             # metres: a hand this much faster in one key than in the keys on both sides flicks
+CALM = (4, 9)             # keys either side of a flick that are smoothed in full, and where the smoothing has faded out
 DATA = common.REPO / "art" / "data" / "sit_moves.json"
 
 
@@ -276,15 +280,90 @@ def _table(rig, gp, move, ends, fit):
     best = 0.0
     for k in range(keys, -1, -1) if move.end == "Sit" else range(keys + 1):          # the hips never turn back
         best = heights[k] = max(best, heights[k])
+    if move.end == "Idle":
+        heights = _even_rise(heights, rig.scale.x)
     table["height"] = heights
-    hands = []
+    hands, arms = [], []
     for k, s in enumerate(at):
         _body(rig, gp, move, ends, s, fit, heights[k])
         _legs(rig, gp, move, ends, s, fit, {part: [table[part][n][k] for n in (0, 1)] for part in ("lift", "push")})
         hands.append(_hands(rig, move, s, fit, None))
     table.update(_smoothed(hands, ("clear", "up"), ramp))
+    for k, s in enumerate(at):
+        _body(rig, gp, move, ends, s, fit, heights[k])
+        _legs(rig, gp, move, ends, s, fit, {part: [table[part][n][k] for n in (0, 1)] for part in ("lift", "push")})
+        _hands(rig, move, s, fit, {part: [table[part][n][k] for n in (0, 1)] for part in ("clear", "up")})
+        arms.append({side: (list(rig.pose.bones[f"hand_{side}"].head * rig.scale.x),
+                            [list(rig.pose.bones[f"{bone}_{side}"].rotation_quaternion) for bone in ARMS]) for side, _ in SIDES})
+    table["arm"] = _calmed(arms)
     rig[name] = json.dumps(table)
     return table
+
+
+def _hull(values, first, last):
+    """The least concave line over values[first..last]: never under them, with no flat stretch before a jump."""
+    corners = []
+    for k in range(first, last + 1):
+        while len(corners) > 1:
+            (a, va), (b, vb) = corners[-2], corners[-1]
+            if (vb - va) * (k - a) > (values[k] - va) * (b - a):
+                break
+            corners.pop()
+        corners.append((k, values[k]))
+    out = list(values)
+    for (a, va), (b, vb) in zip(corners, corners[1:]):
+        for k in range(a, b + 1):
+            out[k] = va + (vb - va) * (k - a) / (b - a)
+    return out
+
+
+def _even_rise(heights, scale):
+    """Where the hips jolt on their way up (and then wait for the move to catch up), one even rise instead."""
+    turns = [abs(heights[k - 1] - 2 * heights[k] + heights[k + 1]) * scale for k in range(1, len(heights) - 1)]
+    if max(turns) <= JOLT:
+        return heights
+    at = turns.index(max(turns)) + 1
+    first, last = max(0, at - ROUND_JOLT[0]), min(len(heights) - 1, at + ROUND_JOLT[1])
+    line = _hull(heights, first, last)
+    soft = [sum(part) / len(part) for part in (line[max(0, k - SPREAD):k + SPREAD + 1] for k in range(len(line)))]
+    return [soft[k] if first <= k <= last else line[k] for k in range(len(line))]
+
+
+def _flicks(places):
+    """The keys after which a hand is much faster than just before and just after."""
+    steps = [math.dist(a, b) for a, b in zip(places, places[1:])]
+    return [k for k in range(1, len(steps) - 1) if min(steps[k] - steps[k - 1], steps[k] - steps[k + 1]) > FLICK]
+
+
+def _mean_turn(turns):
+    """The mean of quaternions that are near each other."""
+    total = Vector((0.0,) * 4)
+    for turn in turns:
+        q = Vector(turn)
+        total += q if q.dot(Vector(turns[0])) >= 0 else -q
+    return list(Quaternion(total[:]).normalized())                  # (a four-long Vector normalizes three of them only)
+
+
+def _calmed(arms):
+    """side -> (key -> the arm's turns) for the keys round a hand's flick, smoothed over a few more keys; the other keys are left as they are."""
+    out, last = {}, len(arms) - 1
+    for side, _ in SIDES:
+        found = {}
+        for flick in _flicks([key[side][0] for key in arms]):
+            for k in range(max(1, flick - CALM[1]), min(last, flick + CALM[1] + 1)):
+                share = min(1.0, (CALM[1] - abs(k - flick)) / (CALM[1] - CALM[0]))
+                found[k] = max(share, found.get(k, 0.0))
+        calm = {}
+        for k, share in found.items():
+            near = min(CALM[0], k, last - k)
+            turns = []
+            for bone in range(len(ARMS)):
+                own = Quaternion(arms[k][side][1][bone])
+                mean = Quaternion(_mean_turn([arms[i][side][1][bone] for i in range(k - near, k + near + 1)]))
+                turns.append(list(own.slerp(mean, share)))
+            calm[str(k)] = turns
+        out[side] = calm
+    return out
 
 
 def _smoothed(found, parts, ramp):
@@ -305,6 +384,10 @@ def play(rig, t, gp, move):
         _body(rig, gp, move, ends, s, fit, table["height"][k])
         _legs(rig, gp, move, ends, s, fit, now)
         _hands(rig, move, s, fit, now)
+        for side, _ in SIDES:
+            for bone, turn in zip(ARMS, table["arm"][side].get(str(k), ())):
+                rig.pose.bones[f"{bone}_{side}"].rotation_quaternion = turn
+        bpy.context.view_layer.update()
     else:
         _body(rig, gp, move, ends, s, fit)
         _legs(rig, gp, move, ends, s, fit, None)
