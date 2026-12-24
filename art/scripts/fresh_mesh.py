@@ -303,7 +303,7 @@ class Skin:
         if marks:
             self.inlays = [self._grown(inlay, size, centre) for inlay in self.inlays]
         for i, weights in enumerate(self.weights):
-            share = sum(weights.get(bone, 0.0) for bone in ("Head", "Eye_L", "Eye_R")) / sum(weights.values())
+            share = sum(weights.get(bone, 0.0) for bone in ("Head", "Eye_L", "Eye_R", "eyelid_l", "eyelid_r")) / sum(weights.values())
             self.verts[i] = centre + (self.verts[i] - centre) * (1.0 + (size - 1.0) * share)
 
     def surface(self, first=0):

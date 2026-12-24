@@ -55,6 +55,7 @@ class Body:
     def __init__(self):
         self.s = Skin()
         self.eyes = {}                      # side -> the point an eye turns about (before the head is grown)
+        self.lids = {}                      # bone -> (hinge, way, across) of an eyelid (people_lids), likewise
 
     # ---------------------------------------------------------------- torso: (z, half width, front y, back y, colour)
     def torso_ring(self, z, w, front, back):

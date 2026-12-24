@@ -13,6 +13,7 @@ import builds
 from fresh_mesh import blend, ellipse, leg_round
 from fresh_people import Body, HEAD, TORSO_STOPS, X, Y, Z
 from kit_hands import hand
+import people_lids
 
 TORSO, ARM, LEG, NECK, FOOT, HAND = "torso", "arm", "leg", "neck", "foot", "hand"
 OVERLAP = .015                 # how far the skin goes on under the open edge of a piece
@@ -446,9 +447,10 @@ class Figure(Body):
         hit = self.s.surface(first)
         w = head["size"][0]
         big = {"woman": 1.10, "kid": 1.25}.get(self.base, 1.0) * own["eyes"]
+        eyes = []
         for sgn in (1, -1):
             apart = own["apart"]
-            self.calm_eye(hit, (sgn * .046 * w * apart, chin + .148), (.023 * big, .0115 * big), look)
+            eyes.append(self.calm_eye(hit, (sgn * .046 * w * apart, chin + .148), (.023 * big, .0115 * big), look))
             thick, rise = own["brow"], own["tilt"]
             brows = chin - (.0115 * big + .0075) * (1.0 - EYE_SIZE)          # down with the upper lid's top edge
             inner, middle, outer = (sgn * .022 * w * apart, brows + .181 - rise), (sgn * .050 * w * apart, brows + .189), (sgn * .075 * w * apart, brows + .182 + rise)
@@ -461,6 +463,7 @@ class Figure(Body):
             for (x0, z0), (x1, z1) in zip(smile, smile[1:]):
                 self.bar(hit, x0 * w * own["mouth"], chin + z0, x1 * w * own["mouth"], chin + z1, .0040, look["mouth"], proud=.004)
         self.ears(head, look["skin"])
+        people_lids.add(self, *eyes, (look["skin"], PUPIL))
         head["first"], head["hit"] = first, hit
         return head
 
@@ -490,6 +493,7 @@ class Figure(Body):
         lay(low, .0064, skin)
         for (u0, v0), (u1, v1) in zip(lid[:3], lid[1:4]):
             self.bar(lambda at, _z: front + slope * (at - x), x + k * u0, z + k * v0, x + k * u1, z + k * v1, .0017 * k, PUPIL, proud=.0070)
+        return Vector((x, front, z)), Vector((slope, -1.0, 0.0)), Vector((1.0, slope, 0.0)), k * w, k * h + .0012, k * (h - .0005)
 
     def nose(self, hit, head, colour, size=1.0):
         """A short nose with a blunt tip."""

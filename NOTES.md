@@ -923,3 +923,8 @@ The people's bottoms hung up to 9 cm over the 0.45 m seat: the hips had been low
 Seen through a window the storms and clouds were too big and the lights read as triangles. Storms are 3 to 5 degrees in radius with a ringed eye, each cloud set is
 ragged patches (broken equator band, curved fronts, puffy fields, flecks), and about 480 lights are flat hexagons 2 to 7 mm across lying on the land, with
 dense cores and strings along coasts. Names, origins and heights are as before; triangles are up to 1.5 times as many.
+
+## People's eyelids (2026-12-24)
+
+- The eleven people and the Nordic have two more bones, `eyelid_l` and `eyelid_r` (children of `Head`), each with an upper lid in the person's own skin swatch (so it follows the skin picker and the presets) and a dark lash line (`art/scripts/people_lids.py`, 48 triangles a lid, the two exact mirrors). At rest the eye is open and the lid lies inside the skull; **+160 degrees about the bone's own X axis shuts it**, the same angle and sign as the dogs' lids. Every clip holds them open; there is no sleep clip and no blinking yet. The Man in Black has eyes behind the dark glasses, so it has lids too. `tests/test_people_eyelids.py`.
+- The Greys, Shadows, Reptilians and the other aliens have no lids.
