@@ -17,12 +17,14 @@ Match the surrounding style. Don't refactor unrelated code in passing. For a mod
 
 ## 3. Run the checks and report real results
 
+Locally, run only the test modules you touched and the site check:
+
 ```bash
-python tools/run_tests.py                     # unit tests, several modules at a time
+python -m unittest tests.test_<name>          # the touched modules
 python tools/check_site.py                    # manifest, GLBs, thumbnails, pivots, credit lines, page files
 ```
 
-GitHub can run them instead, for any pushed branch: `gh workflow run tests.yml --ref <branch>`, then `gh run watch <id>` (the id: `gh run list --workflow tests.yml --branch <branch>`).
+GitHub runs the full suite for every PR. To run it before there is one, for any pushed branch: `gh workflow run tests.yml --ref <branch>`, then `gh run watch <id>` (the id: `gh run list --workflow tests.yml --branch <branch>`).
 It runs the unit tests in four parts, the site check and the tests that need Blender's Python; the job `tests` sums them up.
 
 Report what each printed: PASS, FAIL or SKIPPED. **SKIPPED is not a pass**, and nothing here compiles or renders the Blender scripts in CI: if you changed `art/scripts/`, say which models you rebuilt and looked at, and which you did not. Never write "works" for something nobody ran or looked at. For anything visible in the browser, run the site locally and look (see `blender-assets`, "After the build").

@@ -94,8 +94,8 @@ def heart_garland():
 @piece("HeartStick")
 def heart_stick():
     p = Prop("GD_PaperHeart_03")
-    lib.sweep(p, STICK, [(0, 0, 0), (0, 0, 0.29)], 0.0042, n=6)
-    heart(p, 0.13, at=(0, 0, 0.375), thick=0.009, fold=0.0)
+    lib.sweep(p, STICK, [(0, 0, 0), (0, 0, 0.36)], 0.0042, n=6)          # up the back of the heart, to just under its dip
+    heart(p, 0.13, at=(0, -0.004, 0.375), thick=0.0015, fold=0.0)        # one paper's thickness, the stick's front sunk 0.4 mm into it
     return p
 
 

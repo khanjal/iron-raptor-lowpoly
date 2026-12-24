@@ -29,6 +29,7 @@ def export(coll, name):
     out = common.out_dir() / "Assets" / "Art" / "Global" / "Aliens" / f"{name}.fbx"
     out.parent.mkdir(parents=True, exist_ok=True)
     bpy.ops.object.select_all(action="DESELECT")
+    common.apply_rig_scale(coll)
     bpy.ops.export_scene.fbx(
         filepath=str(out), collection=coll.name, object_types={"MESH", "ARMATURE"},
         use_mesh_modifiers=False, mesh_smooth_type="FACE", axis_forward="-Z", axis_up="Y", global_scale=1.0,
@@ -36,6 +37,7 @@ def export(coll, name):
         use_armature_deform_only=False, primary_bone_axis="Y", secondary_bone_axis="X",
         bake_anim=True, bake_anim_use_all_actions=False, bake_anim_use_nla_strips=True, bake_anim_force_startend_keying=True,
         bake_anim_step=1.0, bake_anim_simplify_factor=0.0, path_mode="AUTO", embed_textures=False)
+    common.slim_fbx(out)
     return out
 
 
