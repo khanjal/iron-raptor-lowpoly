@@ -56082,6 +56082,1406 @@
    ]
   },
   {
+   "id": "GD_Bunting_01",
+   "name": "Bunting",
+   "type": "decor/holiday/bunting",
+   "tags": [
+    "birthday",
+    "cord",
+    "decoration",
+    "festive",
+    "fete",
+    "flags",
+    "garland",
+    "halloween",
+    "hanging",
+    "holiday",
+    "modular",
+    "new",
+    "party",
+    "pastel",
+    "red-white-and-blue"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 312,
+   "size": [
+    2.0,
+    0.374,
+    0.033
+   ],
+   "glb": "models/GD_Bunting_01.glb",
+   "thumb": "thumbs/GD_Bunting_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "First flags",
+     "swatch": 13,
+     "hex": "#B8443B"
+    },
+    {
+     "part": "Second flags",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Third flags",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red, white and blue",
+     "hex": "#B8443B",
+     "swap": {}
+    },
+    {
+     "name": "Pastel",
+     "hex": "#D9A0A8",
+     "swap": {
+      "13": "#D9A0A8",
+      "6": "#E8D9A0",
+      "40": "#7FB3C8"
+     }
+    },
+    {
+     "name": "Halloween",
+     "hex": "#E8922A",
+     "swap": {
+      "13": "#E8922A",
+      "6": "#5A2E6B",
+      "40": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_Cobweb_01",
+   "name": "Cobweb corner",
+   "type": "decor/holiday/cobweb",
+   "tags": [
+    "autumn",
+    "black",
+    "corner",
+    "decoration",
+    "grey",
+    "halloween",
+    "holiday",
+    "new",
+    "purple",
+    "spider",
+    "spooky",
+    "wall",
+    "web",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 358,
+   "size": [
+    0.562,
+    0.554,
+    0.004
+   ],
+   "glb": "models/GD_Cobweb_01.glb",
+   "thumb": "thumbs/GD_Cobweb_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Threads",
+     "swatch": 31,
+     "hex": "#B9B6B0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Grey",
+     "hex": "#B9B6B0",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "31": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Purple",
+     "hex": "#5A2E6B",
+     "swap": {
+      "31": "#5A2E6B"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_EggBasket_01",
+   "name": "Basket of painted eggs",
+   "type": "decor/holiday/egg",
+   "tags": [
+    "basket",
+    "dark",
+    "decoration",
+    "easter",
+    "eggs",
+    "festive",
+    "handle",
+    "holiday",
+    "natural",
+    "new",
+    "spring",
+    "straw",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1990,
+   "size": [
+    0.222,
+    0.219,
+    0.222
+   ],
+   "glb": "models/GD_EggBasket_01.glb",
+   "thumb": "thumbs/GD_EggBasket_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GD_Egg_01",
+    "GD_Egg_02",
+    "GD_Egg_03",
+    "GD_Egg_04",
+    "GD_Egg_05",
+    "GD_Egg_06"
+   ],
+   "paintable": [
+    {
+     "part": "Weave",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    },
+    {
+     "part": "Light weave",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Handle and rim",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Natural",
+     "hex": "#C49A5E",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "35": "#E6E2D6",
+      "0": "#E6DFCF",
+      "1": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Dark",
+     "hex": "#6B4A2E",
+     "swap": {
+      "35": "#6B4A2E",
+      "0": "#7A4A2E",
+      "1": "#5A4630"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_Egg_01",
+   "name": "Painted egg, stripes",
+   "type": "decor/holiday/egg",
+   "tags": [
+    "blue",
+    "decoration",
+    "easter",
+    "egg",
+    "festive",
+    "holiday",
+    "new",
+    "painted",
+    "pattern",
+    "purple",
+    "red",
+    "spring",
+    "stripes"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 288,
+   "size": [
+    0.057,
+    0.043,
+    0.043
+   ],
+   "glb": "models/GD_Egg_01.glb",
+   "thumb": "thumbs/GD_Egg_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GD_Egg_02",
+    "GD_Egg_03",
+    "GD_Egg_04",
+    "GD_Egg_05",
+    "GD_Egg_06",
+    "GD_EggBasket_01"
+   ],
+   "paintable": [
+    {
+     "part": "Shell",
+     "swatch": 71,
+     "hex": "#7FB3C8"
+    },
+    {
+     "part": "Stripes",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Trim lines",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#7FB3C8",
+     "swap": {}
+    },
+    {
+     "name": "Purple",
+     "hex": "#6E4FA0",
+     "swap": {
+      "71": "#6E4FA0",
+      "6": "#E6E2D6",
+      "20": "#E8D9A0"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "71": "#B8443B",
+      "6": "#E6E2D6",
+      "20": "#D4AF37"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_Egg_02",
+   "name": "Painted egg, zigzag",
+   "type": "decor/holiday/egg",
+   "tags": [
+    "decoration",
+    "easter",
+    "egg",
+    "festive",
+    "holiday",
+    "new",
+    "painted",
+    "pattern",
+    "pink",
+    "purple",
+    "red",
+    "spring",
+    "zigzag"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 288,
+   "size": [
+    0.057,
+    0.043,
+    0.043
+   ],
+   "glb": "models/GD_Egg_02.glb",
+   "thumb": "thumbs/GD_Egg_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GD_Egg_01",
+    "GD_Egg_03",
+    "GD_Egg_04",
+    "GD_Egg_05",
+    "GD_Egg_06",
+    "GD_EggBasket_01"
+   ],
+   "paintable": [
+    {
+     "part": "Shell",
+     "swatch": 66,
+     "hex": "#D9A0A8"
+    },
+    {
+     "part": "Zigzag",
+     "swatch": 123,
+     "hex": "#C8243A"
+    },
+    {
+     "part": "Trim lines",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Pink",
+     "hex": "#D9A0A8",
+     "swap": {}
+    },
+    {
+     "name": "Purple",
+     "hex": "#6E4FA0",
+     "swap": {
+      "66": "#6E4FA0",
+      "123": "#E6E2D6",
+      "6": "#E8D9A0"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "66": "#B8443B",
+      "123": "#E6E2D6",
+      "6": "#D4AF37"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_Egg_03",
+   "name": "Painted egg, dots",
+   "type": "decor/holiday/egg",
+   "tags": [
+    "decoration",
+    "dots",
+    "easter",
+    "egg",
+    "festive",
+    "holiday",
+    "new",
+    "painted",
+    "pattern",
+    "purple",
+    "red",
+    "spots",
+    "spring",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 864,
+   "size": [
+    0.057,
+    0.043,
+    0.043
+   ],
+   "glb": "models/GD_Egg_03.glb",
+   "thumb": "thumbs/GD_Egg_03.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GD_Egg_01",
+    "GD_Egg_02",
+    "GD_Egg_04",
+    "GD_Egg_05",
+    "GD_Egg_06",
+    "GD_EggBasket_01"
+   ],
+   "paintable": [
+    {
+     "part": "Shell",
+     "swatch": 73,
+     "hex": "#E8D9A0"
+    },
+    {
+     "part": "Dots",
+     "swatch": 103,
+     "hex": "#2F6F9F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Yellow",
+     "hex": "#E8D9A0",
+     "swap": {}
+    },
+    {
+     "name": "Purple",
+     "hex": "#6E4FA0",
+     "swap": {
+      "73": "#6E4FA0",
+      "103": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "73": "#B8443B",
+      "103": "#E6E2D6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_Egg_04",
+   "name": "Painted egg, bands",
+   "type": "decor/holiday/egg",
+   "tags": [
+    "bands",
+    "decoration",
+    "easter",
+    "egg",
+    "festive",
+    "green",
+    "holiday",
+    "new",
+    "painted",
+    "pattern",
+    "purple",
+    "red",
+    "spring"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 320,
+   "size": [
+    0.057,
+    0.043,
+    0.043
+   ],
+   "glb": "models/GD_Egg_04.glb",
+   "thumb": "thumbs/GD_Egg_04.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GD_Egg_01",
+    "GD_Egg_02",
+    "GD_Egg_03",
+    "GD_Egg_05",
+    "GD_Egg_06",
+    "GD_EggBasket_01"
+   ],
+   "paintable": [
+    {
+     "part": "Shell",
+     "swatch": 72,
+     "hex": "#7FA98A"
+    },
+    {
+     "part": "Bands",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Trim lines",
+     "swatch": 121,
+     "hex": "#5A2E6B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#7FA98A",
+     "swap": {}
+    },
+    {
+     "name": "Purple",
+     "hex": "#6E4FA0",
+     "swap": {
+      "72": "#6E4FA0",
+      "6": "#E6E2D6",
+      "121": "#E8D9A0"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "72": "#B8443B",
+      "6": "#E6E2D6",
+      "121": "#D4AF37"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_Egg_05",
+   "name": "Painted egg, waves",
+   "type": "decor/holiday/egg",
+   "tags": [
+    "decoration",
+    "easter",
+    "egg",
+    "festive",
+    "holiday",
+    "new",
+    "painted",
+    "pattern",
+    "purple",
+    "red",
+    "spring",
+    "waves",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 288,
+   "size": [
+    0.057,
+    0.043,
+    0.043
+   ],
+   "glb": "models/GD_Egg_05.glb",
+   "thumb": "thumbs/GD_Egg_05.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GD_Egg_01",
+    "GD_Egg_02",
+    "GD_Egg_03",
+    "GD_Egg_04",
+    "GD_Egg_06",
+    "GD_EggBasket_01"
+   ],
+   "paintable": [
+    {
+     "part": "Shell",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Waves",
+     "swatch": 132,
+     "hex": "#8CC8E8"
+    },
+    {
+     "part": "Trim lines",
+     "swatch": 100,
+     "hex": "#E8922A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {}
+    },
+    {
+     "name": "Purple",
+     "hex": "#6E4FA0",
+     "swap": {
+      "6": "#6E4FA0",
+      "132": "#E6E2D6",
+      "100": "#E8D9A0"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "6": "#B8443B",
+      "132": "#E6E2D6",
+      "100": "#D4AF37"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_Egg_06",
+   "name": "Painted egg, diamonds",
+   "type": "decor/holiday/egg",
+   "tags": [
+    "decoration",
+    "diamonds",
+    "easter",
+    "egg",
+    "festive",
+    "gold",
+    "holiday",
+    "new",
+    "painted",
+    "pattern",
+    "purple",
+    "red",
+    "spring"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 256,
+   "size": [
+    0.057,
+    0.042,
+    0.042
+   ],
+   "glb": "models/GD_Egg_06.glb",
+   "thumb": "thumbs/GD_Egg_06.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GD_Egg_01",
+    "GD_Egg_02",
+    "GD_Egg_03",
+    "GD_Egg_04",
+    "GD_Egg_05",
+    "GD_EggBasket_01"
+   ],
+   "paintable": [
+    {
+     "part": "Shell",
+     "swatch": 57,
+     "hex": "#C9A43A"
+    },
+    {
+     "part": "Diamonds",
+     "swatch": 121,
+     "hex": "#5A2E6B"
+    },
+    {
+     "part": "Trim lines",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gold",
+     "hex": "#C9A43A",
+     "swap": {}
+    },
+    {
+     "name": "Purple",
+     "hex": "#6E4FA0",
+     "swap": {
+      "57": "#6E4FA0",
+      "121": "#E6E2D6",
+      "6": "#E8D9A0"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "57": "#B8443B",
+      "121": "#E6E2D6",
+      "6": "#D4AF37"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_PaperHeart_01",
+   "name": "Paper heart",
+   "type": "decor/holiday/heart",
+   "tags": [
+    "cutout",
+    "decoration",
+    "festive",
+    "hanging",
+    "holiday",
+    "love",
+    "new",
+    "paper",
+    "pink",
+    "red",
+    "valentine",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 244,
+   "size": [
+    0.15,
+    0.168,
+    0.023
+   ],
+   "glb": "models/GD_PaperHeart_01.glb",
+   "thumb": "thumbs/GD_PaperHeart_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GD_PaperHeart_02",
+    "GD_PaperHeart_03"
+   ],
+   "paintable": [
+    {
+     "part": "Hearts",
+     "swatch": 13,
+     "hex": "#B8443B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {}
+    },
+    {
+     "name": "Pink",
+     "hex": "#D9A0A8",
+     "swap": {
+      "13": "#D9A0A8"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "13": "#E6E2D6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_PaperHeart_02",
+   "name": "Paper heart garland",
+   "type": "decor/holiday/heart",
+   "tags": [
+    "cord",
+    "decoration",
+    "festive",
+    "garland",
+    "hanging",
+    "holiday",
+    "love",
+    "new",
+    "paper",
+    "pink",
+    "red",
+    "valentine",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 984,
+   "size": [
+    1.244,
+    0.194,
+    0.02
+   ],
+   "glb": "models/GD_PaperHeart_02.glb",
+   "thumb": "thumbs/GD_PaperHeart_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GD_PaperHeart_01",
+    "GD_PaperHeart_03"
+   ],
+   "paintable": [
+    {
+     "part": "Hearts",
+     "swatch": 13,
+     "hex": "#B8443B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {}
+    },
+    {
+     "name": "Pink",
+     "hex": "#D9A0A8",
+     "swap": {
+      "13": "#D9A0A8"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "13": "#E6E2D6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_PaperHeart_03",
+   "name": "Heart on a stick",
+   "type": "decor/holiday/heart",
+   "tags": [
+    "decoration",
+    "festive",
+    "holiday",
+    "love",
+    "new",
+    "paper",
+    "pink",
+    "prop",
+    "red",
+    "stick",
+    "valentine",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 208,
+   "size": [
+    0.13,
+    0.403,
+    0.009
+   ],
+   "glb": "models/GD_PaperHeart_03.glb",
+   "thumb": "thumbs/GD_PaperHeart_03.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GD_PaperHeart_01",
+    "GD_PaperHeart_02"
+   ],
+   "paintable": [
+    {
+     "part": "Hearts",
+     "swatch": 13,
+     "hex": "#B8443B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {}
+    },
+    {
+     "name": "Pink",
+     "hex": "#D9A0A8",
+     "swap": {
+      "13": "#D9A0A8"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "13": "#E6E2D6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_PaperBat_01",
+   "name": "Paper bat",
+   "type": "decor/holiday/paper-bat",
+   "tags": [
+    "autumn",
+    "bat",
+    "black",
+    "cutout",
+    "decoration",
+    "halloween",
+    "holiday",
+    "new",
+    "orange",
+    "purple",
+    "spooky",
+    "wall",
+    "window"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 248,
+   "size": [
+    0.3,
+    0.109,
+    0.046
+   ],
+   "glb": "models/GD_PaperBat_01.glb",
+   "thumb": "thumbs/GD_PaperBat_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GD_PaperBat_02",
+    "GD_PaperBat_03"
+   ],
+   "paintable": [
+    {
+     "part": "Bats",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {}
+    },
+    {
+     "name": "Orange",
+     "hex": "#E8922A",
+     "swap": {
+      "7": "#E8922A"
+     }
+    },
+    {
+     "name": "Purple",
+     "hex": "#5A2E6B",
+     "swap": {
+      "7": "#5A2E6B"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_PaperBat_02",
+   "name": "Paper bats on a string",
+   "type": "decor/holiday/paper-bat",
+   "tags": [
+    "autumn",
+    "bat",
+    "black",
+    "cutout",
+    "decoration",
+    "halloween",
+    "hanging",
+    "holiday",
+    "new",
+    "orange",
+    "purple",
+    "spooky",
+    "string"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1296,
+   "size": [
+    0.205,
+    0.861,
+    0.1
+   ],
+   "glb": "models/GD_PaperBat_02.glb",
+   "thumb": "thumbs/GD_PaperBat_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GD_PaperBat_01",
+    "GD_PaperBat_03"
+   ],
+   "paintable": [
+    {
+     "part": "Bats",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {}
+    },
+    {
+     "name": "Orange",
+     "hex": "#E8922A",
+     "swap": {
+      "7": "#E8922A"
+     }
+    },
+    {
+     "name": "Purple",
+     "hex": "#5A2E6B",
+     "swap": {
+      "7": "#5A2E6B"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_PaperBat_03",
+   "name": "Paper bats, wall cluster",
+   "type": "decor/holiday/paper-bat",
+   "tags": [
+    "autumn",
+    "bat",
+    "black",
+    "cutout",
+    "decoration",
+    "flock",
+    "halloween",
+    "holiday",
+    "new",
+    "orange",
+    "purple",
+    "spooky",
+    "wall"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1732,
+   "size": [
+    0.863,
+    0.407,
+    0.059
+   ],
+   "glb": "models/GD_PaperBat_03.glb",
+   "thumb": "thumbs/GD_PaperBat_03.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GD_PaperBat_01",
+    "GD_PaperBat_02"
+   ],
+   "paintable": [
+    {
+     "part": "Bats",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {}
+    },
+    {
+     "name": "Orange",
+     "hex": "#E8922A",
+     "swap": {
+      "7": "#E8922A"
+     }
+    },
+    {
+     "name": "Purple",
+     "hex": "#5A2E6B",
+     "swap": {
+      "7": "#5A2E6B"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_PaperCrown_01",
+   "name": "Paper crown",
+   "type": "decor/holiday/party-hat",
+   "tags": [
+    "birthday",
+    "crown",
+    "decoration",
+    "festive",
+    "gold",
+    "holiday",
+    "jewels",
+    "new",
+    "party",
+    "red",
+    "silver",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 360,
+   "size": [
+    0.184,
+    0.092,
+    0.184
+   ],
+   "glb": "models/GD_PaperCrown_01.glb",
+   "thumb": "thumbs/GD_PaperCrown_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GD_PartyHat_01",
+    "GD_PartyHat_02",
+    "GD_PartyHat_03"
+   ],
+   "paintable": [
+    {
+     "part": "Band",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Front and back jewels",
+     "swatch": 123,
+     "hex": "#C8243A"
+    },
+    {
+     "part": "Side jewels",
+     "swatch": 103,
+     "hex": "#2F6F9F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gold",
+     "hex": "#D4AF37",
+     "swap": {}
+    },
+    {
+     "name": "Silver",
+     "hex": "#A9B4BC",
+     "swap": {
+      "27": "#A9B4BC",
+      "123": "#C8243A",
+      "103": "#2F6F9F"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "27": "#B8443B",
+      "123": "#D4AF37",
+      "103": "#E6E2D6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_PartyHat_01",
+   "name": "Party hat, stripes",
+   "type": "decor/holiday/party-hat",
+   "tags": [
+    "birthday",
+    "blue-and-yellow",
+    "cone",
+    "decoration",
+    "elastic",
+    "festive",
+    "green-and-white",
+    "holiday",
+    "new",
+    "party",
+    "pink-and-purple",
+    "pompom",
+    "stripes",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 482,
+   "size": [
+    0.124,
+    0.321,
+    0.124
+   ],
+   "glb": "models/GD_PartyHat_01.glb",
+   "thumb": "thumbs/GD_PartyHat_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GD_PartyHat_02",
+    "GD_PartyHat_03",
+    "GD_PaperCrown_01"
+   ],
+   "paintable": [
+    {
+     "part": "Stripes",
+     "swatch": 103,
+     "hex": "#2F6F9F"
+    },
+    {
+     "part": "Between stripes",
+     "swatch": 73,
+     "hex": "#E8D9A0"
+    },
+    {
+     "part": "Pompom",
+     "swatch": 123,
+     "hex": "#C8243A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue and yellow",
+     "hex": "#2F6F9F",
+     "swap": {}
+    },
+    {
+     "name": "Green and white",
+     "hex": "#3F7D3A",
+     "swap": {
+      "103": "#3F7D3A",
+      "73": "#E6E2D6",
+      "123": "#D4AF37"
+     }
+    },
+    {
+     "name": "Pink and purple",
+     "hex": "#D9A0A8",
+     "swap": {
+      "103": "#D9A0A8",
+      "73": "#5A2E6B",
+      "123": "#E6E2D6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_PartyHat_02",
+   "name": "Party hat, dots",
+   "type": "decor/holiday/party-hat",
+   "tags": [
+    "birthday",
+    "blue-and-yellow",
+    "cone",
+    "decoration",
+    "dots",
+    "elastic",
+    "festive",
+    "green-and-pink",
+    "holiday",
+    "new",
+    "party",
+    "pompom",
+    "red-and-white",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 842,
+   "size": [
+    0.124,
+    0.321,
+    0.124
+   ],
+   "glb": "models/GD_PartyHat_02.glb",
+   "thumb": "thumbs/GD_PartyHat_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GD_PartyHat_01",
+    "GD_PartyHat_03",
+    "GD_PaperCrown_01"
+   ],
+   "paintable": [
+    {
+     "part": "Cone",
+     "swatch": 123,
+     "hex": "#C8243A"
+    },
+    {
+     "part": "Dots and pompom",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red and white",
+     "hex": "#C8243A",
+     "swap": {}
+    },
+    {
+     "name": "Blue and yellow",
+     "hex": "#2F6F9F",
+     "swap": {
+      "123": "#2F6F9F",
+      "6": "#E8D9A0"
+     }
+    },
+    {
+     "name": "Green and pink",
+     "hex": "#3F7D3A",
+     "swap": {
+      "123": "#3F7D3A",
+      "6": "#D9A0A8"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_PartyHat_03",
+   "name": "Party hat, zigzag",
+   "type": "decor/holiday/party-hat",
+   "tags": [
+    "birthday",
+    "cone",
+    "decoration",
+    "elastic",
+    "festive",
+    "halloween",
+    "holiday",
+    "new",
+    "party",
+    "pompom",
+    "purple-green-and-gold",
+    "red-white-and-blue",
+    "wearable",
+    "zigzag"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 482,
+   "size": [
+    0.124,
+    0.321,
+    0.124
+   ],
+   "glb": "models/GD_PartyHat_03.glb",
+   "thumb": "thumbs/GD_PartyHat_03.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GD_PartyHat_01",
+    "GD_PartyHat_02",
+    "GD_PaperCrown_01"
+   ],
+   "paintable": [
+    {
+     "part": "Outer rows",
+     "swatch": 121,
+     "hex": "#5A2E6B"
+    },
+    {
+     "part": "Middle rows",
+     "swatch": 72,
+     "hex": "#7FA98A"
+    },
+    {
+     "part": "Pompom and rows",
+     "swatch": 57,
+     "hex": "#C9A43A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Purple, green and gold",
+     "hex": "#5A2E6B",
+     "swap": {}
+    },
+    {
+     "name": "Red, white and blue",
+     "hex": "#B8443B",
+     "swap": {
+      "121": "#B8443B",
+      "72": "#E6E2D6",
+      "57": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Halloween",
+     "hex": "#1B1B1E",
+     "swap": {
+      "121": "#1B1B1E",
+      "72": "#E8922A",
+      "57": "#D4AF37"
+     }
+    }
+   ]
+  },
+  {
    "id": "GD_Present_01",
    "name": "Wrapped present",
    "type": "decor/holiday/present",
@@ -56222,6 +57622,541 @@
       "39": "#C49A5E",
       "6": "#B8443B"
      }
+    }
+   ]
+  },
+  {
+   "id": "GD_Pumpkin_01",
+   "name": "Carved pumpkin, friendly",
+   "type": "decor/holiday/pumpkin",
+   "tags": [
+    "autumn",
+    "candle",
+    "carved",
+    "decoration",
+    "glow",
+    "green",
+    "halloween",
+    "holiday",
+    "jack-o-lantern",
+    "lid",
+    "new",
+    "orange",
+    "smile",
+    "spooky",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1644,
+   "size": [
+    0.3,
+    0.294,
+    0.299
+   ],
+   "glb": "models/GD_Pumpkin_01.glb",
+   "thumb": "thumbs/GD_Pumpkin_01.png",
+   "parts": {
+    "Glow": {
+     "kind": "lamp",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "limit": 0,
+     "rest": 0.0,
+     "label": "Glow",
+     "short": "Glow",
+     "group": "Other"
+    },
+    "Lid": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.228,
+      -0.0
+     ],
+     "limit": 0.2,
+     "rest": 0.0,
+     "label": "Lid",
+     "short": "Lid",
+     "group": "Lids"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GD_Pumpkin_02",
+    "GD_Pumpkin_03",
+    "GD_Pumpkin_04"
+   ],
+   "interactions": "models/GD_Pumpkin_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Skin",
+     "swatch": 100,
+     "hex": "#E8922A"
+    },
+    {
+     "part": "Stem",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Orange",
+     "hex": "#E8922A",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "100": "#E6E2D6",
+      "50": "#7A7064"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#B5C24A",
+     "swap": {
+      "100": "#B5C24A",
+      "50": "#5A4630"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_Pumpkin_02",
+   "name": "Carved pumpkin, scary",
+   "type": "decor/holiday/pumpkin",
+   "tags": [
+    "autumn",
+    "candle",
+    "carved",
+    "decoration",
+    "glow",
+    "green",
+    "halloween",
+    "holiday",
+    "jack-o-lantern",
+    "lid",
+    "new",
+    "orange",
+    "spooky",
+    "teeth",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1792,
+   "size": [
+    0.3,
+    0.294,
+    0.3
+   ],
+   "glb": "models/GD_Pumpkin_02.glb",
+   "thumb": "thumbs/GD_Pumpkin_02.png",
+   "parts": {
+    "Glow": {
+     "kind": "lamp",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "limit": 0,
+     "rest": 0.0,
+     "label": "Glow",
+     "short": "Glow",
+     "group": "Other"
+    },
+    "Lid": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.228,
+      -0.0
+     ],
+     "limit": 0.2,
+     "rest": 0.0,
+     "label": "Lid",
+     "short": "Lid",
+     "group": "Lids"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GD_Pumpkin_01",
+    "GD_Pumpkin_03",
+    "GD_Pumpkin_04"
+   ],
+   "interactions": "models/GD_Pumpkin_02.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Skin",
+     "swatch": 100,
+     "hex": "#E8922A"
+    },
+    {
+     "part": "Stem",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Orange",
+     "hex": "#E8922A",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "100": "#E6E2D6",
+      "50": "#7A7064"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#B5C24A",
+     "swap": {
+      "100": "#B5C24A",
+      "50": "#5A4630"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_Pumpkin_03",
+   "name": "Carved pumpkin, crooked",
+   "type": "decor/holiday/pumpkin",
+   "tags": [
+    "autumn",
+    "candle",
+    "carved",
+    "decoration",
+    "glow",
+    "green",
+    "halloween",
+    "holiday",
+    "jack-o-lantern",
+    "lid",
+    "new",
+    "orange",
+    "spooky",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1656,
+   "size": [
+    0.3,
+    0.294,
+    0.298
+   ],
+   "glb": "models/GD_Pumpkin_03.glb",
+   "thumb": "thumbs/GD_Pumpkin_03.png",
+   "parts": {
+    "Glow": {
+     "kind": "lamp",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "limit": 0,
+     "rest": 0.0,
+     "label": "Glow",
+     "short": "Glow",
+     "group": "Other"
+    },
+    "Lid": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.228,
+      -0.0
+     ],
+     "limit": 0.2,
+     "rest": 0.0,
+     "label": "Lid",
+     "short": "Lid",
+     "group": "Lids"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GD_Pumpkin_01",
+    "GD_Pumpkin_02",
+    "GD_Pumpkin_04"
+   ],
+   "interactions": "models/GD_Pumpkin_03.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Skin",
+     "swatch": 100,
+     "hex": "#E8922A"
+    },
+    {
+     "part": "Stem",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Orange",
+     "hex": "#E8922A",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "100": "#E6E2D6",
+      "50": "#7A7064"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#B5C24A",
+     "swap": {
+      "100": "#B5C24A",
+      "50": "#5A4630"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_Pumpkin_04",
+   "name": "Pumpkin, uncarved",
+   "type": "decor/holiday/pumpkin",
+   "tags": [
+    "autumn",
+    "decoration",
+    "green",
+    "halloween",
+    "holiday",
+    "new",
+    "orange",
+    "porch",
+    "spooky",
+    "white",
+    "whole"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 620,
+   "size": [
+    0.3,
+    0.294,
+    0.3
+   ],
+   "glb": "models/GD_Pumpkin_04.glb",
+   "thumb": "thumbs/GD_Pumpkin_04.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GD_Pumpkin_01",
+    "GD_Pumpkin_02",
+    "GD_Pumpkin_03"
+   ],
+   "paintable": [
+    {
+     "part": "Skin",
+     "swatch": 100,
+     "hex": "#E8922A"
+    },
+    {
+     "part": "Stem",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Orange",
+     "hex": "#E8922A",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "100": "#E6E2D6",
+      "50": "#7A7064"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#B5C24A",
+     "swap": {
+      "100": "#B5C24A",
+      "50": "#5A4630"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_PumpkinHead_01",
+   "name": "Pumpkin head",
+   "type": "decor/holiday/pumpkin-head",
+   "tags": [
+    "autumn",
+    "decoration",
+    "green",
+    "halloween",
+    "holiday",
+    "jack-o-lantern",
+    "mask",
+    "new",
+    "orange",
+    "scarecrow",
+    "spooky",
+    "wearable",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1088,
+   "size": [
+    0.43,
+    0.371,
+    0.43
+   ],
+   "glb": "models/GD_PumpkinHead_01.glb",
+   "thumb": "thumbs/GD_PumpkinHead_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Skin",
+     "swatch": 100,
+     "hex": "#E8922A"
+    },
+    {
+     "part": "Stem",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Orange",
+     "hex": "#E8922A",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "100": "#E6E2D6",
+      "50": "#7A7064"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#B5C24A",
+     "swap": {
+      "100": "#B5C24A",
+      "50": "#5A4630"
+     }
+    }
+   ]
+  },
+  {
+   "id": "FM_Scarecrow_02",
+   "name": "Scarecrow with pumpkin head",
+   "type": "decor/holiday/scarecrow",
+   "tags": [
+    "autumn",
+    "decoration",
+    "field",
+    "halloween",
+    "holiday",
+    "jack-o-lantern",
+    "new",
+    "spooky",
+    "straw",
+    "yard"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1984,
+   "size": [
+    1.284,
+    2.04,
+    0.437
+   ],
+   "glb": "models/FM_Scarecrow_02.glb",
+   "thumb": "thumbs/FM_Scarecrow_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "FM_Scarecrow_01"
+   ],
+   "paintable": [
+    {
+     "part": "Shirt",
+     "swatch": 13,
+     "hex": "#B8443B"
+    },
+    {
+     "part": "Overalls",
+     "swatch": 12,
+     "hex": "#3F5F8C"
+    },
+    {
+     "part": "Post and hat",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    },
+    {
+     "part": "Behind the face",
+     "swatch": 44,
+     "hex": "#15131A"
+    },
+    {
+     "part": "Pumpkin head",
+     "swatch": 100,
+     "hex": "#E8922A"
     }
    ]
   },
@@ -56896,6 +58831,98 @@
      "part": "Trunk and branches",
      "swatch": 51,
      "hex": "#5A4630"
+    }
+   ]
+  },
+  {
+   "id": "GD_Witch_01",
+   "name": "Witch on a broom",
+   "type": "decor/holiday/witch",
+   "tags": [
+    "all-black",
+    "autumn",
+    "broomstick",
+    "cloak",
+    "decoration",
+    "flying",
+    "halloween",
+    "hat",
+    "holiday",
+    "new",
+    "night",
+    "purple-cloak",
+    "red-cloak",
+    "silhouette",
+    "sky",
+    "spooky"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 786,
+   "size": [
+    0.5,
+    1.379,
+    1.962
+   ],
+   "glb": "models/GD_Witch_01.glb",
+   "thumb": "thumbs/GD_Witch_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Cloak",
+     "swatch": 121,
+     "hex": "#5A2E6B"
+    },
+    {
+     "part": "Hair",
+     "swatch": 100,
+     "hex": "#E8922A"
+    },
+    {
+     "part": "Face and hands",
+     "swatch": 120,
+     "hex": "#B5C24A"
+    },
+    {
+     "part": "Stockings",
+     "swatch": 56,
+     "hex": "#5E7F5A"
+    },
+    {
+     "part": "Band and belt",
+     "swatch": 81,
+     "hex": "#6E4FA0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Purple cloak",
+     "hex": "#5A2E6B",
+     "swap": {}
+    },
+    {
+     "name": "All black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "121": "#1B1B1E",
+      "100": "#1B1B1E",
+      "120": "#1B1B1E",
+      "56": "#1B1B1E",
+      "81": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Red cloak",
+     "hex": "#9A3A38",
+     "swap": {
+      "121": "#9A3A38",
+      "100": "#B9B6B0",
+      "120": "#B5C24A",
+      "56": "#5E7F5A",
+      "81": "#1B1B1E"
+     }
     }
    ]
   },
@@ -61204,7 +63231,10 @@
    "thumb": "thumbs/FM_Scarecrow_01.png",
    "parts": {},
    "clips": [],
-   "variants": [],
+   "variants": [
+    "FM_Scarecrow_02"
+   ],
+   "interactions": "models/FM_Scarecrow_01.interactions.json",
    "paintable": [
     {
      "part": "Shirt",
