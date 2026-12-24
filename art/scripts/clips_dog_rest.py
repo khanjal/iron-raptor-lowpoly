@@ -19,6 +19,7 @@ from mathutils import Euler, Matrix, Vector
 import clip_gallop as gallop
 import clip_kit as kit
 import clips_wild
+import pet_lids
 
 FRONT = ("LF", "RF")
 HIND = ("LH", "RH")
@@ -340,6 +341,12 @@ def _sitting(rig, key, t):
     return s
 
 
+def _lids(rig, shut):
+    """Turn both eyelids `shut` of the way to closed, about their own X axes."""
+    for name in pet_lids.NAMES.values():
+        rig.pose.bones[name].matrix_basis = Matrix.Rotation(math.radians(pet_lids.CLOSE * shut), 4, "X")
+
+
 def sit(key, rig, t):
     s = _sitting(rig, key, t)
     kit.reset(rig)
@@ -421,6 +428,7 @@ _SLEEP_STATES = {}
 _ROLLS = {}
 SITTING = 0.30                          # LieDown on the scale of the timings below: it starts here, sitting, and ends at 1, asleep
 ROLL_FROM = 0.40                        # and here the roll, worked out for all its frames at once, begins
+SHUTTING = 0.72                         # and the eyelids start to close
 EASE = 7                                # frames: how far a correction in the roll is spread, so that it comes and goes gently
 
 
@@ -612,6 +620,7 @@ def sleep(key, rig, t):
     q, found = _sleep_state(rig, key)
     legs = gallop.legs_of(rig)
     _asleep(rig, legs, q, found)
+    _lids(rig, 1.0)
     _breathe(rig, q["breath"] * _chest_depth(rig) * (0.5 - 0.5 * math.cos(2 * math.pi * BREATHS["Sleep"] * t)))
     flick = _flicks(t, (0.62,))
     if flick:
@@ -855,8 +864,13 @@ def _tau(t):
 
 
 def lie_down(key, rig, t):
-    """From Sit's first pose: chest down, then the roll onto the side, the head last, ending on Sleep's first pose."""
+    """From Sit's first pose: chest down, then the roll onto the side, the head last, ending on Sleep's first pose. The eyes shut at the end."""
     tau = _tau(t)
+    _lie_body(key, rig, t, tau)
+    _lids(rig, _phase(t, SHUTTING, 1.0))
+
+
+def _lie_body(key, rig, t, tau):
     if t >= 1.0:
         q, found = _sleep_state(rig, key)
         kit.reset(rig)
