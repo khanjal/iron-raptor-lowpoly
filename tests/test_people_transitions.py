@@ -40,6 +40,8 @@ CELL = .08                      # the side of the cells the triangles are sorted
 BAND = .06                      # the bottom: bands this deep, front to back, 12 cm either side of the hip joint
 BANDS = (-.12, -.06, 0.0, .06)
 BOTTOM_HALF = .15               # and this far either side of the middle
+GROWN = 1.7                     # the bands of someone shorter than this are smaller, as they are
+HEIGHTS = {a["id"]: a["size"][1] for a in PEOPLE}
 CUTS = 4                        # a face is looked at on a grid of this many parts along its edges
 STEP = 1 if os.environ.get("LOWPOLY_ALL_KEYS") else 4     # the surface is looked at on every 4th key (every one with LOWPOLY_ALL_KEYS=1)
 
@@ -422,8 +424,9 @@ class PeopleTransitions(unittest.TestCase):
                 model = surface.model
                 hip = glbrig.apply(model.pose("Sit", 0)[model.model.names.index("thigh_l")], model.at("thigh_l"))[2]
                 corners = surface.corners("Sit", 0)
+                size = min(1.0, HEIGHTS[name.split("#")[0]] / GROWN)             # a child's bottom is as much smaller
                 for start in BANDS:
-                    box = (-BOTTOM_HALF, BOTTOM_HALF), (0.0, SEAT["top"] + .2), (hip + start, hip + start + BAND)
+                    box = (-BOTTOM_HALF, BOTTOM_HALF), (0.0, SEAT["top"] + .2), (hip + start * size, hip + (start + BAND) * size)
                     low = min(p[1] for p in surface.near(corners, cloth_but_head, box))
                     self.assertTrue(SEAT["top"] - SINK <= low <= SEAT["top"] + .001, f"{start * 100:+.0f} cm from the hip: {low:.3f}")
 
