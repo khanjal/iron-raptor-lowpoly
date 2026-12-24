@@ -14,6 +14,9 @@ NEW_IDS = [f"GD_{stem}_{n:02d}" for stem, count in (("Witch", 1), ("Pumpkin", 4)
                                                     ("Egg", 6), ("EggBasket", 1), ("Bunting", 1), ("PaperHeart", 3), ("PartyHat", 3),
                                                     ("PaperCrown", 1)) for n in range(1, count + 1)] + ["FM_Scarecrow_02"]
 CARVED = tuple(f"GD_Pumpkin_{n:02d}" for n in (1, 2, 3))
+ON_THE_FLOOR = tuple(f"GD_Pumpkin_{n:02d}" for n in range(1, 5)) + tuple(f"GD_Egg_{n:02d}" for n in range(1, 7)) + (
+    "GD_PumpkinHead_01", "FM_Scarecrow_02", "GD_EggBasket_01", "GD_PaperHeart_03")
+ON_THE_WALL = ("GD_PaperBat_01", "GD_PaperBat_03", "GD_Cobweb_01")
 HEAD_AT = (0.0, 0.0, 1.57)          # where the pumpkin head goes on the scarecrow (art/scripts/holiday_pumpkin.py)
 TREES = ("GD_ChristmasTree_01", "GD_ChristmasTree_02")
 # each string piece's couplers: (where its outer face is, which way it looks), in Blender space
@@ -61,7 +64,7 @@ class Solids(unittest.TestCase):
 
     def test_closed_solids_face_outward(self):
         for aid in IDS + NEW_IDS:
-            for role, tris in model(aid, ["Bulbs", "Lights", "Lid"]).items():
+            for role, tris in model(aid, ["Bulbs", "Lights", "Lid", "Glow"]).items():
                 for piece in touching.split(role, tris):
                     if not piece.closed:
                         continue
@@ -108,8 +111,19 @@ def hits(start, way, tris):
     return False
 
 
+def unjoined(pieces):
+    """The indices of the pieces that no chain of touching pieces joins to the first."""
+    joined, rest = [0], set(range(1, len(pieces)))
+    for here in joined:                                                     # grows as it is walked
+        for other in sorted(rest):
+            if touching.meet(pieces[here].box, pieces[other].box) and touching.touching(pieces[here], pieces[other]):
+                rest.remove(other)
+                joined.append(other)
+    return sorted(rest)
+
+
 def every(aid):
-    return [t for tris in model(aid, ["Lid"]).values() for t in tris]
+    return [t for tris in model(aid, ["Lid", "Glow"]).values() for t in tris]
 
 
 class Halloween(unittest.TestCase):
@@ -130,6 +144,20 @@ class Halloween(unittest.TestCase):
             self.assertFalse(hits(clear, way, every(aid)), f"{aid}: the left eye is not cut through")
             self.assertTrue(hits(light, (0, 1, 0), every(aid)), f"{aid}: no wall behind the candle")
             self.assertTrue(model(aid, ["Lid"])["Lid"], f"{aid}: no lid of its own")
+
+    def test_nothing_floats(self):
+        """Every piece leads to what carries the model: the floor, the wall behind it, or (for what hangs or is worn) one another."""
+        for aid in NEW_IDS:
+            pieces = [piece for role, tris in model(aid, ["Lid", "Glow"]).items() for piece in touching.split(role, tris)]
+            mount = touching.FLOOR if aid in ON_THE_FLOOR else touching.WALL if aid in ON_THE_WALL else None
+            loose = touching.loose(pieces, mount) if mount else unjoined(pieces)
+            self.assertEqual([(pieces[i].group, pieces[i].box[0]) for i in loose], [], f"{aid}: pieces touching nothing")
+
+    def test_the_candle_lights_its_own_part(self):
+        for aid in CARVED:
+            light = markers(aid)["Light_Candle"]
+            self.assertEqual((light["part"], light["shine"]), ("Glow", 1.0), f"{aid}: the viewer would bleach the glow")
+            self.assertTrue(model(aid, ["Glow"])["Glow"], f"{aid}: no lit part")
 
     def test_the_pumpkin_head_covers_the_scarecrows_head(self):
         head = every("GD_PumpkinHead_01")

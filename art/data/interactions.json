@@ -30943,6 +30943,17 @@
   },
   "GD_Pumpkin_01": {
    "parts": {
+    "Glow": {
+     "kind": "lamp",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "limit": 0,
+     "rest": 0.0
+    },
     "Lid": {
      "kind": "slide",
      "axis": "z",
@@ -30966,15 +30977,28 @@
      ],
      "colour": "warm",
      "range": 1.6,
-     "intensity": 0.6,
+     "intensity": 0.03,
      "flicker": true,
      "when": "on",
-     "shape": "point"
+     "shape": "point",
+     "part": "Glow",
+     "shine": 1.0
     }
    }
   },
   "GD_Pumpkin_02": {
    "parts": {
+    "Glow": {
+     "kind": "lamp",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "limit": 0,
+     "rest": 0.0
+    },
     "Lid": {
      "kind": "slide",
      "axis": "z",
@@ -30998,15 +31022,28 @@
      ],
      "colour": "warm",
      "range": 1.6,
-     "intensity": 0.6,
+     "intensity": 0.03,
      "flicker": true,
      "when": "on",
-     "shape": "point"
+     "shape": "point",
+     "part": "Glow",
+     "shine": 1.0
     }
    }
   },
   "GD_Pumpkin_03": {
    "parts": {
+    "Glow": {
+     "kind": "lamp",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "limit": 0,
+     "rest": 0.0
+    },
     "Lid": {
      "kind": "slide",
      "axis": "z",
@@ -31030,10 +31067,12 @@
      ],
      "colour": "warm",
      "range": 1.6,
-     "intensity": 0.6,
+     "intensity": 0.03,
      "flicker": true,
      "when": "on",
-     "shape": "point"
+     "shape": "point",
+     "part": "Glow",
+     "shine": 1.0
     }
    }
   },

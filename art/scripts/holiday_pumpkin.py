@@ -7,6 +7,7 @@ middle of its bottom opening: on FM_Scarecrow_01 it goes at HEAD_AT.
 """
 
 from bisect import bisect_right
+from contextlib import nullcontext
 from math import cos, hypot, pi, sin
 import sys
 from pathlib import Path
@@ -24,6 +25,7 @@ PIECES, piece = lib.registry()
 
 SKIN, FLESH, INSIDE, STEM = "food_orange", "dough", "glow_amber", "leaf_dark"
 WAX, FLAME, SHADE = "cream", "glow_warm", "shadow"
+GLOW = "Glow"
 RIBS = 8
 RIB = (0.86, 0.97, 1.0, 0.97)  # one rib from groove to groove: a pumpkin is eight of these round
 HEAD_RIB = (0.88, 1.0)         # the pumpkin head has two steps to a rib, to stay light on the scarecrow
@@ -147,9 +149,10 @@ def _flat_mesh(shape, holes):
     return points, [tri for tri in tris if kept(tri)]
 
 
-def shell(p, outer, inner, holes, colours):
+def shell(p, outer, inner, holes, colours, lining_part=nullcontext):
     """A hollow wall between two shapes with the holes cut right through it. colours: (skin, inside, cut face). The top and bottom
-    edges of the outline are left open with a cut face across the wall; close them with a cap where the real one is closed."""
+    edges of the outline are left open with a cut face across the wall; close them with a cap where the real one is closed.
+    lining_part() is a context the inside faces are added in, for a part of their own."""
     skin, lining, cut = colours
     points, tris = _flat_mesh(outer, holes)
     out = [outer.at(x / ARC, v) for x, v in points]
@@ -157,7 +160,8 @@ def shell(p, outer, inner, holes, colours):
     sides = set()
     for a, b, c in tris:
         hol.facet(p, skin, (out[a], out[b], out[c]))
-        hol.facet(p, lining, (ins[c], ins[b], ins[a]))
+        with lining_part():
+            hol.facet(p, lining, (ins[c], ins[b], ins[a]))
         sides.update(((a, b), (b, c), (c, a)))
     seam = pi * ARC - 1e-5
     for a, b in sides:
@@ -211,21 +215,28 @@ def _lid(p):
         _stem(p, LID[-1][0] - 0.002)
 
 
+def _glowing(p):
+    """The part the viewer lights up: the inside of the wall and the flame."""
+    return p.part(GLOW, pivot=(0, 0, 0), kind="lamp", limit=0)
+
+
 def _candle(p, floor):
     lib.pin(p, WAX, (0, 0), 0.022, floor - 0.004, floor + 0.05)
-    lib.tube(p, FLAME, "z", [(floor + 0.048, 0.003, 0.003, 0, 0), (floor + 0.062, 0.009, 0.009, 0, 0),
-                             (floor + 0.094, 0.001, 0.001, 0, 0)], n=6)
-    p.emit("light", "Candle", pos=(0, 0, floor + 0.066), colour="warm", range=1.6, intensity=0.6, flicker=True, when="on",
-           shape="point")
+    with _glowing(p):
+        lib.tube(p, FLAME, "z", [(floor + 0.048, 0.003, 0.003, 0, 0), (floor + 0.062, 0.009, 0.009, 0, 0),
+                                 (floor + 0.094, 0.001, 0.001, 0, 0)], n=6)
+    p.emit("light", "Candle", pos=(0, 0, floor + 0.066), colour="warm", range=1.6, intensity=0.03, flicker=True, when="on",
+           shape="point", part=GLOW, shine=hol.SHINE)
 
 
 def _carved(name, face):
     p = Prop(name)
     outer, inner = Shape(BODY), Shape(BODY, wall=WALL, lift=0.018)
-    shell(p, outer, inner, face, (SKIN, INSIDE, FLESH))
+    shell(p, outer, inner, face, (SKIN, INSIDE, FLESH), lambda: _glowing(p))
     hol.fan(p, SKIN, _loop(outer, 0.0), Vector((0, 0, BODY[0][0])), flip=True)
     floor = inner.at(0, 0).z
-    hol.fan(p, INSIDE, _loop(inner, 0.0), Vector((0, 0, floor)))
+    with _glowing(p):
+        hol.fan(p, INSIDE, _loop(inner, 0.0), Vector((0, 0, floor)))
     _candle(p, floor)
     _lid(p)
     return p

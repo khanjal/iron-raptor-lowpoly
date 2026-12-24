@@ -57657,6 +57657,24 @@
    "glb": "models/GD_Pumpkin_01.glb",
    "thumb": "thumbs/GD_Pumpkin_01.png",
    "parts": {
+    "Glow": {
+     "kind": "lamp",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "limit": 0,
+     "rest": 0.0,
+     "label": "Glow",
+     "short": "Glow",
+     "group": "Other"
+    },
     "Lid": {
      "kind": "slide",
      "axis": [
@@ -57752,6 +57770,24 @@
    "glb": "models/GD_Pumpkin_02.glb",
    "thumb": "thumbs/GD_Pumpkin_02.png",
    "parts": {
+    "Glow": {
+     "kind": "lamp",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "limit": 0,
+     "rest": 0.0,
+     "label": "Glow",
+     "short": "Glow",
+     "group": "Other"
+    },
     "Lid": {
      "kind": "slide",
      "axis": [
@@ -57846,6 +57882,24 @@
    "glb": "models/GD_Pumpkin_03.glb",
    "thumb": "thumbs/GD_Pumpkin_03.png",
    "parts": {
+    "Glow": {
+     "kind": "lamp",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "limit": 0,
+     "rest": 0.0,
+     "label": "Glow",
+     "short": "Glow",
+     "group": "Other"
+    },
     "Lid": {
      "kind": "slide",
      "axis": [

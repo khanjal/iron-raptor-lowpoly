@@ -7,7 +7,7 @@ Our own generic designs, no brands or characters from other works. Built by `art
 | Sleigh with reindeer | reindeer 1.1 m at the shoulder; about 7 m long in all | curled runners, high back, driver in a tasseled cap, sack, two pairs galloping, reins | under the runners, middle |
 | String lights: straight, corner, end with plug | 2 m, two 0.5 m legs, 1 m; bulbs 5 cm | sagging green cord, a socket and a hanging bulb every 20 cm, couplers that meet | the hanging line, middle (corner: the corner hook) |
 | Wreath (fir with red bow; twig with gold bow) | 45 cm across | needle tufts or crossing twigs, berries, bow; flat back | middle of the back |
-| Tree (decorated; snowy) | 1.56 m and 1.44 m high, about 1.2 m across; 2,986 and 2,874 triangles | nine overlapping tiers of drooping, needle-tufted branches around a bare trunk, baubles hung under the tips, lights, star; wooden cross stand; snow as uneven caps, some branches bare | floor, middle |
+| Tree (decorated; snowy) | 1.56 m and 1.44 m high, about 1.2 m across; 3,178 and 3,066 triangles | nine overlapping tiers of drooping, needle-tufted branches around a bare trunk, baubles hung under the tips, lights, star; wooden cross stand; snow as uneven caps, some branches bare | floor, middle |
 | Snowman; child's snowman | 1.5 m, about 1.05 m | three uneven balls, arms raised, top hat; the small one two balls, head to one side, arms hanging, knit cap; both coal in the surface, carrot, scarf | floor, middle |
 | Presents (two) | 30 x 30 x 28 cm and 42 x 28 x 17 cm (bow on top) | ribbon in the paper, bow | floor, middle |
 
