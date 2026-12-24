@@ -907,3 +907,8 @@ The goat and the sheep have Graze, the pig has Root (its snout working in the gr
 
 ## Faster search (2026-12-23)
 Searching froze the page for 1.5 to 2.5 s per letter with 1,851 models: every filter chip (almost 3,000) was recounted against all models, and every card was rebuilt. Now one pass counts everything (`tally` in `site/browse.js`), the cards stay in the page and are shown or hidden, and the address follows when the typing pauses: about 0.1 s per letter in the same browser, page layout included. Not checked: a real phone. `content-visibility` on the cards was tried and made narrow searches slower.
+
+## People sit on the seat
+
+The people's bottoms hung up to 9 cm over the 0.45 m seat: the hips had been lowered until the lowest cloth anywhere over the seat touched it, which was mid-thigh. Now the hips are set by the underside under the hip joint, and the shape key `Seated` (which only pressed skirts and coats before) also flattens the underside of the pelvis and thighs onto the seat, measured from each body in its Sit pose (`gp_seat.py`, rigs marked `soft_seat`: the eleven people and the Nordic). The aliens sit as before.
+

@@ -37,6 +37,9 @@ TOUCH = .006                    # metres over the seat the lowest cloth of one s
 HAND_DEEP = .015                # metres a hand may go into its thigh, and be off it while sitting
 ARM_CUTS = 2                    # the grid on the faces of the forearms and hands
 CELL = .08                      # the side of the cells the triangles are sorted into
+BAND = .06                      # the bottom: bands this deep, front to back, 12 cm either side of the hip joint
+BANDS = (-.12, -.06, 0.0, .06)
+BOTTOM_HALF = .15               # and this far either side of the middle
 CUTS = 4                        # a face is looked at on a grid of this many parts along its edges
 STEP = 1 if os.environ.get("LOWPOLY_ALL_KEYS") else 4     # the surface is looked at on every 4th key (every one with LOWPOLY_ALL_KEYS=1)
 
@@ -139,6 +142,10 @@ class Surface:
 
 def cloth(name):
     return not name.startswith(("foot", "ball", "calf", *ARMS))
+
+
+def cloth_but_head(name):
+    return cloth(name) and not name.startswith("Head")
 
 
 def calf(name):
@@ -407,6 +414,18 @@ class PeopleTransitions(unittest.TestCase):
                         for name, surface in self.surfaces.items() if name.split("#")[0] == person]
                 self.assertTrue(SEAT["top"] - SINK <= min(lows) <= SEAT["top"] + TOUCH, f"the lowest cloth over the seat is at {min(lows):.3f}")
                 self.assertLessEqual(max(lows), SEAT["top"] + .015)
+
+    def test_the_bottom_rests_on_the_seat(self):
+        """Contact is where the weight is: under the hip joint and beside it, band by band from front to back, not wherever the lowest vertex is."""
+        for name, surface in self.surfaces.items():
+            with self.subTest(name):
+                model = surface.model
+                hip = glbrig.apply(model.pose("Sit", 0)[model.model.names.index("thigh_l")], model.at("thigh_l"))[2]
+                corners = surface.corners("Sit", 0)
+                for start in BANDS:
+                    box = (-BOTTOM_HALF, BOTTOM_HALF), (0.0, SEAT["top"] + .2), (hip + start, hip + start + BAND)
+                    low = min(p[1] for p in surface.near(corners, cloth_but_head, box))
+                    self.assertTrue(SEAT["top"] - SINK <= low <= SEAT["top"] + .001, f"{start * 100:+.0f} cm from the hip: {low:.3f}")
 
     def test_forearms_and_hands_keep_out_of_the_belly_and_the_legs(self):
         """From the first frame to the last. A big belly already meets the hanging arms of Idle, which is left as it was: beside that end of a
