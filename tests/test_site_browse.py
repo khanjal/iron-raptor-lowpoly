@@ -83,6 +83,7 @@ class Page(unittest.TestCase):
         self.assertEqual(1, APP.count("state.assets.map(card)"))
         self.assertEqual(1, APP.count("tally(state.assets"))
         self.assertIn("urlLater = setTimeout(writeUrlState", APP)
+        self.assertIn("$('search').addEventListener('change', () => { clearTimeout(urlLater); writeUrlState(); });", APP)
 
     def test_the_buttons_are_named_and_large_enough(self):
         for name in ("v-prev", "v-next"):

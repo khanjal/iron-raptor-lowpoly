@@ -513,6 +513,7 @@ $('search').addEventListener('input', (e) => {
   clearTimeout(urlLater);
   urlLater = setTimeout(writeUrlState, 300);
 });
+$('search').addEventListener('change', () => { clearTimeout(urlLater); writeUrlState(); });   // leaving the box: before a card opened from it makes a new history entry
 $('clear').addEventListener('click', () => { state.q = ''; state.category = ''; state.tags.clear(); state.features.clear(); $('search').value = ''; writeUrlState(); render(); });
 $('home').addEventListener('click', (e) => { e.preventDefault(); $('clear').click(); closeViewer(); });
 $('filters-toggle').addEventListener('click', () => {
