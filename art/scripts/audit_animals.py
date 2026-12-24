@@ -17,7 +17,7 @@ It builds every species in species.py (no export: it audits the parts the builde
    - the eyes sit one on each side of the head, above its middle where they are, in front of the ears, no wider than the head there (plus 30%), and each
      shows: at least 4 mm of the eyeball is outside the head's surface (a buried eye is invisible) and no more than three quarters of its radius
      (a bulging eye looks wrong: they are set in). Inlaid eyes (colour in the head's own faces) are found from the species' eye data and held to the same
-     places, and seen from straight in front, face shows outside each
+     places; their rims lie on the head, and seen from straight in front, face shows outside each that looks ahead
    - the ears are a pair, no wider apart than 2.9 times the head where they are (a goat's flare out)
 
  SIZE (against the real animal: REFERENCE below, from docs/art/animal-notes.md)
@@ -98,6 +98,7 @@ REFERENCE = {
 }
 COMMON = ["body", "head", "tail", "eyes", "ears", "leg_front_l", "leg_front_r", "leg_hind_l", "leg_hind_r"]
 ATTACH = 0.015                      # metres
+SIDEWAYS = 0.75                     # an eye whose normal points further to the side than this looks sideways, as a deer's does
 
 
 def _bvh(parts, skip):
@@ -180,15 +181,22 @@ def _eye_width_problems(parts, ev, near, ez, inlaid=False):
     return problems
 
 
-def _inlaid_eyes(sp):
-    """The corners of an inlaid pair's rims, where pet_shapes cuts them into the head (metres): {"eyes": (corners, [])}."""
+def _inlaid_eyes(sp, skin):
+    """An inlaid pair's rims where they lie on the built head `skin` (metres): ({"eyes": (corners, [])}, how many corners miss the head, whether the eyes
+    look ahead). An oval is drawn flat and then cut into the skin, so its corners are carried onto the skin first: on a head that falls away behind the eye
+    the flat ones hang up to 6 mm in the air."""
     if not sp.get("painted_eyes"):
-        return {}
+        return {}, 0, False
     head, e = sp["eye_data"]
     rim, slant = e.get("rim", 0.35), e.get("slant", 0.0)
-    corners = [q for s, at, n in pet_shapes._seats(pet_shapes.head_tree(head), e)
-               for q in pet_shapes.oval(at, n, e["w"] + rim, e["h"] + rim, 24, s * slant, e.get("almond", 0.0))]
-    return {"eyes": (corners, [])}
+    tree, corners, missed, ahead = _bvh({"head": skin}, None), [], 0, True
+    for s, at, n in pet_shapes._seats(pet_shapes.head_tree(head), e):
+        ahead = ahead and abs(n.x) <= SIDEWAYS
+        for q in pet_shapes.oval(at, n, e["w"] + rim, e["h"] + rim, 24, s * slant, e.get("almond", 0.0)):
+            hit = tree.ray_cast(q + n * 0.03, -n, 0.06)[0]
+            missed += hit is None
+            corners.append(hit or q)
+    return {"eyes": (corners, [])}, missed, ahead
 
 
 def _half_width_at(head, z):
@@ -217,8 +225,8 @@ def _face_beside_problems(parts):
     return problems
 
 
-def _eye_problems(parts, inlaid=False):
-    """The eyes sit one on each side of the head, in front of the ears."""
+def _eye_problems(parts, inlaid=False, ahead=False):
+    """The eyes sit one on each side of the head, in front of the ears; inlaid ones that look ahead have face outside them."""
     problems = []
     if "head" in parts and "eyes" in parts:
         hv = parts["head"][0]
@@ -230,7 +238,7 @@ def _eye_problems(parts, inlaid=False):
             problems.append("the eyes are not one on each side of the head")
         elif near:
             problems += _eye_width_problems(parts, ev, near, ez, inlaid)
-        if inlaid:
+        if ahead:
             problems += _face_beside_problems(parts)
         if "ears" in parts:
             ay = sum(v.y for v in parts["ears"][0]) / len(parts["ears"][0])
@@ -295,11 +303,11 @@ def audit(key):
     quadruped_builder.build(sp, "faceted")
     parts = dict(quadruped_builder.LAST_PARTS)
     options = dict(quadruped_builder.LAST_OPTIONS)
-    inlaid = _inlaid_eyes(sp)
-    problems = []
+    inlaid, missed, ahead = _inlaid_eyes(sp, parts["head"])
+    problems = [f"{missed} corners of the eyes' rims lie off the head"] if missed else []
     problems += _part_problems(key, {**parts, **inlaid}, options)
     problems += _join_problems(parts, options)
-    problems += _eye_problems({**parts, **inlaid}, bool(inlaid))
+    problems += _eye_problems({**parts, **inlaid}, bool(inlaid), ahead)
     problems += _ear_problems(parts)
     problems += _size_problems(key, sp, parts)
     problems += _proportion_problems(key, sp)

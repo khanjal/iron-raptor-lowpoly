@@ -133,7 +133,7 @@ def fly(t):
     up = _stroke(t)
     bob = -0.012 * math.cos(math.pi * kit.curve(t, ((0.0, 0.0), (DOWN_SHARE, 1.0), (1.0, 2.0))))
     lag = 14.0 * math.cos(math.tau * (t - 0.62))
-    return Pose(pitch=LEVEL, rise=FLY_RISE + bob, head_lift=-0.7 * bob, crane=1.0, wing=1.0, flap=_beat(t, 45.0, -36.0), lag=lag, sweep=-7.0 + 20.0 * up,
+    return Pose(pitch=LEVEL, rise=FLY_RISE + bob, head_lift=-0.7 * bob, crane=1.0, wing=1.0, flap=_beat(t, 42.0, -36.0), lag=lag, sweep=-7.0 + 20.0 * up,
                 flex=22.0 * up, tail=-18.0, fan=2.0, free=1.0, front=CLOSED_FRONT, hind=CLOSED_HIND)
 
 
@@ -160,13 +160,14 @@ def _keys(t, keys):
 
 
 CROUCH = replace(PERCH, pitch=26.0, rise=-0.028, tail=8.0)
-READY = replace(CROUCH, wing=OPEN, flap=20.0, crane=0.5)
+READY = replace(CROUCH, wing=0.6, flap=20.0, crane=0.5)                # far enough out to hang clear of the legs
 RAISE = Pose(crane=1.0, pitch=38.0, rise=-0.006, wing=1.0, flap=42.0, sweep=14.0, tail=-4.0, fan=8.0, front=GRIP_FRONT, hind=GRIP_HIND)
 PUSH = Pose(crane=1.0, pitch=55.0, rise=0.03, wing=1.0, flap=8.0, lag=14.0, sweep=-16.0, tail=-14.0, fan=8.0, free=0.35, front=30.0, hind=30.0)
 STRUCK = Pose(crane=1.0, pitch=62.0, rise=0.055, wing=1.0, flap=-38.0, lag=12.0, sweep=-10.0, tail=-18.0, fan=5.0, free=1.0, front=CLOSED_FRONT, hind=CLOSED_HIND)
 RECOVER = replace(STRUCK, pitch=66.0, flap=5.0, lag=-14.0, sweep=13.0, flex=22.0, fan=3.0)
-TAKE_OFF = ((0.0, PERCH), (0.19, CROUCH))
-TAKE_OFF_OPEN = ((0.2, READY), (0.38, RAISE), (0.52, PUSH), (0.68, STRUCK), (0.84, RECOVER), (1.0, fly(0.0)))
+TAKE_OFF_KEYS = 48
+TAKE_OFF = ((0.0, PERCH), (12 / TAKE_OFF_KEYS, CROUCH))
+TAKE_OFF_OPEN = tuple((key / TAKE_OFF_KEYS, pose) for key, pose in ((13, READY), (24, RAISE), (30, PUSH), (36, STRUCK), (42, RECOVER), (48, fly(0.0))))
 
 
 def take_off(t):
@@ -180,7 +181,7 @@ BRAKE_UP = Pose(crane=1.0, pitch=24.0, rise=0.085, wing=1.0, flap=38.0, sweep=2.
 BRAKE_DOWN = replace(BRAKE_UP, pitch=12.0, rise=0.07, flap=-12.0, lag=14.0, sweep=-34.0, reach=0.07)
 BRAKE_AGAIN = replace(BRAKE_UP, pitch=6.0, rise=0.05, flap=36.0, lag=-10.0, reach=0.07, free=0.8)
 GRAB = replace(BRAKE_DOWN, pitch=4.0, rise=0.01, flap=-4.0, tail=14.0, free=0.0, reach=0.0, front=GRIP_FRONT, hind=GRIP_HIND)
-CLOSING = Pose(crane=0.3, pitch=18.0, rise=-0.022, wing=OPEN, flap=10.0, tail=6.0, front=GRIP_FRONT, hind=GRIP_HIND)
+CLOSING = Pose(crane=0.3, pitch=18.0, rise=-0.022, wing=0.5, flap=10.0, tail=6.0, front=GRIP_FRONT, hind=GRIP_HIND)
 FOLDED = replace(CLOSING, wing=0.0, flap=0.0, pitch=16.0)
 LAND = ((0.0, fly(0.0)), (0.2, BRAKE_UP), (0.34, BRAKE_DOWN), (0.48, BRAKE_AGAIN), (0.64, GRAB), (0.79, CLOSING))
 SETTLE = ((0.8, FOLDED), (1.0, PERCH))
@@ -194,7 +195,7 @@ def land(t):
 
 
 # clip: (pose over t 0..1, seconds, frames a second, loops)
-CLIPS = {"Idle": (idle, 8.0, 30, True), "TakeOff": (take_off, 1.0, 60, False), "Fly": (fly, BEAT, 60, True), "Glide": (glide, 3.0, 30, True),
+CLIPS = {"Idle": (idle, 8.0, 30, True), "TakeOff": (take_off, TAKE_OFF_KEYS / 60, 60, False), "Fly": (fly, BEAT, 60, True), "Glide": (glide, 3.0, 30, True),
          "Land": (land, 1.2, 60, False)}
 
 

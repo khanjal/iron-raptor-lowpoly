@@ -51,6 +51,7 @@ FLAT_HALF = ((0.36, 0.0), (0.76, 0.6), (0.98, None), (1.0, None), (0.78, None), 
 SIDE_BACK = ((-0.45, 0.0), (0.0, 0.15), (0.0, 0.72), (0.0, 0.98))                                       # the flat ring's side points: shares of (front, back)
 SCALE = 10.0                             # the hidden open wing is drawn at 1/SCALE
 SWAP, FULL, SHIELD_SMALL, WING_START = 0.1, 0.35, 0.6, 0.65          # wing_pose: the amounts where the swap ends and the wing is full size, and the sizes on the way
+FINGER_DROP, FINGER_STEP = -0.2, 0.3        # how far (cm) the first primary lies under the hand, and each under the one before it: no two sheets in one plane
 WING_BONES = ("Wing1", "Wing2", "Wing3")
 TRUNK_BONES = ("Hips", "Spine", "Neck")
 SHIELD_SHARES = (0.0, 0.18, 0.40, 0.62, 0.82, 1.0)                    # across the shield, front to back
@@ -383,7 +384,7 @@ def _finger(p, sp, bm, side, n, finger):
     def at(x, y, dz):
         across = min(1.0, max(0.0, (y - hand_lead) / (hand_trail - hand_lead)))
         arch = thick * sp["wing"]["camber"] * (1.0 - abs(across - 0.45) / 0.55) * max(0.0, (tx - x) / (tx - bx))            # as the sheet it grows from
-        return bm.verts.new(_hidden(sp, side, x, y, _wing_z(sp, x) + arch - 0.12 * n + dz))
+        return bm.verts.new(_hidden(sp, side, x, y, _wing_z(sp, x) + arch - FINGER_DROP - FINGER_STEP * n + dz))
 
     reach = bx + (tx - bx) * 0.62
     shift = (ty - middle) * 0.62
