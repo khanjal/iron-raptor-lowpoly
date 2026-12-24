@@ -911,3 +911,10 @@ Searching froze the page for 1.5 to 2.5 s per letter with 1,851 models: every fi
 ## First-person hands for every Grey (2026-12-23)
 
 `FP_Grey_02` to `_06` are the pairs of the worker, leader, elder, scout and medic; the site goes to 1,856. The joints, clips, poses, markers, slots and the skin itself are `FP_Grey_01`'s, which did not change; a pair differs in its colors and its sleeves (`art/scripts/fp_hands_sleeves.py`, data in `fp_hands_looks.SLEEVES`), and where a sleeve covers a marker, the marker sits on the cloth. Each has its body's paintable parts (those it shows) and preset names. The manifest names the partners: `hands` on a body, `body` on the hands, and the site's button goes from one to the other with the colors. `tests/test_fp_hands.py`. **Looked at:** headless renders of all six from the eyes (slate, carried from below, tap, fist) and from the side. **Not done:** the worker wears nothing on the arm, so its pair differs from `FP_Grey_01` only in its presets; not tried in a headset or an engine.
+
+
+## Smaller weather and round city lights on the Earth (2026-12-23)
+
+Seen through a window the storms and clouds were too big and the lights read as triangles. Storms are 3 to 5 degrees in radius with a ringed eye, each cloud set is
+ragged patches (broken equator band, curved fronts, puffy fields, flecks), and about 480 lights are flat hexagons 2 to 7 mm across lying on the land, with
+dense cores and strings along coasts. Names, origins and heights are as before; triangles are up to 1.5 times as many.
