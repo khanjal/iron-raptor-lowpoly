@@ -46,9 +46,9 @@ SHAPE = "Seated"                        # the shape key of skirts and coats pres
 HAND_SINK = 0.004
 THIGH_DEEP = (0.095, 0.125)             # the wrist off the thigh's bone before it is measured: trousers, a long skirt
 ON_THIGH = 0.5                          # the part of the way from hip to knee where a wrist rests
-LEANS = (0, 8, 16, 24, 30)              # degrees the trunk may lean forward, sitting, for the forearms to get past the belly
+LEANS = (0, 8, 16, 24, 30, 36)              # degrees the trunk may lean forward, sitting, for the forearms to get past the belly
 ON = (ON_THIGH, 0.65, 0.85, 0.4)        # where along the thigh the wrist may rest
-APART = (0.0, 0.04, 0.07)               # how far out from over the thigh's bone it may lie (armature units)
+APART = (0.0, 0.04, 0.07, 0.1)               # how far out from over the thigh's bone it may lie (armature units)
 BREATHS = (0.125, 0.375, 0.875)        # places in the Sit loop where the breath and the sway are furthest out
 ELBOWS = (0.0, -0.7)                    # which way the elbow turns: 0 straight out
 OVER_THIGH = 40                         # this many points of the hand have to be over the thigh for it to count as resting on it
@@ -320,9 +320,10 @@ def _under_hip(rig, body):
     return max(float(points[band & (of_mesh == m), 2].min()) for m in np.unique(of_mesh[band]))
 
 
-def _more_squash(rig, gp, high, more):
+def _more_squash(rig, gp, lift, more):
     """How much lower than usual a grown person's hips go, the flesh and cloth there pressed the more, so that the feet reach the floor."""
     scale = rig.scale.x
+    high = gp.seat_hip(rig).z * scale + lift
     if rig.data.bones["Head"].head_local.z * scale < GROWN:
         return 0.0
     thigh, shin = (length * scale for length in gp.leg_parts(rig))
@@ -406,7 +407,7 @@ def _settle(rig, gp, body, found, soft):
         calf_back = float(forward[shin].min()) if shin.any() else knee - 0.07 * rig.scale.x
         found["chair"] = min(back + BACKREST, calf_back - SEAT_FRONT - CALF_CLEAR)
         over = seated_on & (forward > behind) & _over_seat(points, found["chair"])
-        wanted = _more_squash(rig, gp, high, more) if soft else 0.0
+        wanted = _more_squash(rig, gp, found["lift"], more) if soft else 0.0
         found["under"] = _under_hip(rig, body) - SQUASH + wanted if soft else float(points[over, 2].min())
         target = REST_AT if soft else SEAT_TOP - SEAT_SINK
         settled = abs(wanted - more) < 0.002

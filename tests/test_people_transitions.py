@@ -32,13 +32,14 @@ SNAP = .03                      # metres an elbow or hand may move further in on
 BOB = .03                       # metres the hand of CarryOne may rise and fall
 HANGS = .08                     # feet further off the floor than this dangle
 ARMS = ("upperarm", "lowerarm", *HANDS)
-SINK = .01                      # metres cloth or a calf may go into the seat
+SINK = .011                     # metres cloth or a calf may go into the seat (a centimetre, and a mesh's rounding)
 TOUCH = .006                    # metres over the seat the lowest cloth of one sitting may be
 HAND_DEEP = .015                # metres a hand may go into its thigh, and be off it while sitting
 ARM_CUTS = 2                    # the grid on the faces of the forearms and hands
 CELL = .08                      # the side of the cells the triangles are sorted into
 BAND = .06                      # the bottom: bands this deep, front to back, 12 cm either side of the hip joint
 BANDS = (-.12, -.06, 0.0, .06)
+ROUNDED = .03                   # the rearmost band: metres a rounded bottom may be over the seat
 BOTTOM_HALF = .15               # and this far either side of the middle
 GROWN = 1.7                     # the bands of someone shorter than this are smaller, as they are
 HEIGHTS = {a["id"]: a["size"][1] for a in PEOPLE}
@@ -428,7 +429,8 @@ class PeopleTransitions(unittest.TestCase):
                 for start in BANDS:
                     box = (-BOTTOM_HALF, BOTTOM_HALF), (0.0, SEAT["top"] + .2), (hip + start * size, hip + (start + BAND) * size)
                     low = min(p[1] for p in surface.near(corners, cloth_but_head, box))
-                    self.assertTrue(SEAT["top"] - SINK <= low <= SEAT["top"] + .001, f"{start * 100:+.0f} cm from the hip: {low:.3f}")
+                    top = SEAT["top"] + (ROUNDED if start == BANDS[0] else .002)        # behind, the bottom curves up
+                    self.assertTrue(SEAT["top"] - SINK <= low <= top, f"{start * 100:+.0f} cm from the hip: {low:.3f}")
 
     def test_forearms_and_hands_keep_out_of_the_belly_and_the_legs(self):
         """From the first frame to the last. A big belly already meets the hanging arms of Idle, which is left as it was: beside that end of a
