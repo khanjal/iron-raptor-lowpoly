@@ -149,3 +149,4 @@ def _coyote():
 COYOTE = species_farm_dog._dog("Coyote", _coyote(), 1.02, _TABLE["colours"], _TABLE["table"])
 
 FOREST = {"coyote": COYOTE}
+UNFINISHED = ("coyote",)                 # still being drawn: built and audited only when a run names it

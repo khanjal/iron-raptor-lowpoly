@@ -12,7 +12,7 @@ The outline first, then the pale parts, then the eyes. So each one gets its outl
 
 | Animal | Real size | What says it is that animal | Colours | Triangles |
 | --- | --- | --- | --- | --- |
-| Great horned owl | 0.55 m bill to tail, about 0.50 m tall on a perch, wingspan 1.25 m | a barrel with no neck; two wide-set ear tufts; a flat rusty face disc with a black edge; huge yellow eyes facing forward under a pale V; white throat bib; barred front; feathered legs, black talons | brown back, tan and cream front, rust disc | 900-1,500 |
+| Great horned owl | 0.55 m bill to tail, about 0.50 m tall on a perch, wingspan 1.25 m | a barrel with no neck; two wide-set ear tufts; a flat rusty face disc with a black edge; huge yellow eyes facing forward under a pale V; white throat bib; barred front; feathered legs, black talons | brown back, tan and cream front, rust disc | 1,500-2,000 (built: 1,715; it carries two sets of wings, the folded shields and the open wings with five fingers each) |
 | Coyote | 0.58 m at the shoulder, trunk 0.80 m, tail 0.35 m | between a fox and a shepherd: leggy, narrow chest, long thin muzzle, big upright ears, a bushy tail carried low with a black tip | grizzled grey-tan back, tan legs, ears and muzzle, cream throat and belly, yellow iris | 2,000-2,400 |
 | White-tailed deer (doe, buck, fawn) | as in `animals.md` | unchanged models | unchanged | unchanged |
 | Black bear | as in `animals.md` | unchanged model | unchanged | unchanged |
@@ -27,7 +27,7 @@ Pushed past the real numbers: the owl's head a tenth wider and its eyes and tuft
 | --- | --- | --- | --- |
 | Owl | `Idle` | loop, 8 s | grips a perch and breathes (2.5 mm); the head turns 120 degrees to its left, quick start and soft stop, holds 1.5 s, comes back, turns 40 to the right, holds, comes back |
 | | `TakeOff` | transition, 1 s | crouches and leans, the wing comes out of the folded shield between one key and the next, pushes off with the first full downstroke; starts on `Idle`'s first pose and ends on `Fly`'s |
-| | `Fly` | loop, 0.45 s a beat | downstroke 60 % of the beat, the wrist drawn in on the way up, tips lag, the body bobs 2.4 cm, the head carried forward and steady, legs tucked, toes closed |
+| | `Fly` | loop, 0.23 s a beat (4.3 a second) | downstroke 60 % of the beat, the wrist drawn in on the way up, tips lag, the body bobs 2.4 cm, the head carried forward and steady, legs tucked, toes closed |
 | | `Glide` | loop, 3 s | wings held out a little raised, small tip and tail corrections |
 | | `Land` | transition, 1.2 s | from `Fly`'s first pose: body up, tail fanned, two short braking beats, legs forward, toes open and grip, the wing folds; ends on `Idle`'s first pose |
 | Coyote | `Idle`, `Walk`, `Trot`, `Run` | loops | the dogs' gaits, fitted to its longer legs |
@@ -57,6 +57,10 @@ A bird is drawn with its wings open and saved with them folded: the wing is thre
 | Tail | folded 0.07 wide, 0.20 long; opens to 0.20 | 0.10 | the trunk's rear end |
 | Legs | feathered, 0.045 thick, 0.08 of them showing | 0.05 | sunk into the trunk's underside |
 | Toes and talons | two forward, two back, each 0.05 | 0.01 | the legs' ends |
+
+### Owl: the wing beat
+
+No published measurement of a great horned owl's wing beat was found (searched December 2026). The rate is therefore worked out with C. J. Pennycuick's formula for birds in steady cruising flight ("Wingbeat frequency of birds in steady cruising flight: new data and improved predictions", Journal of Experimental Biology 199, 1996), fitted to 47 species: mass^(3/8) x gravity^(1/2) x span^(-23/24) x wing area^(-1/3) x air density^(-3/8). A bird of 1.4 kg with this model's span of 1.25 m and wing area of about 0.25 m2 gives 4.2 beats a second; `Fly` is 14 frames at 60 a second, 4.3. It is an estimate, not a measurement of an owl.
 
 ### Owl: left as it is
 

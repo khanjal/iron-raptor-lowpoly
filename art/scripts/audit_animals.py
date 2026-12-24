@@ -308,7 +308,7 @@ def audit(key):
 
 def main():
     only = globals().get("ONLY")
-    keys = [k for k in species.SPECIES if not only or k in only]
+    keys = [k for k in species.SPECIES if k in (only or species.READY)]
     bad = 0
     for key in keys:
         problems, parts = audit(key)

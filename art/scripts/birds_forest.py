@@ -24,7 +24,7 @@ def _face():
     """The face disc (x > 0 half, mirrored): a thin black edge with the rust half disc in it, and the pale V whose arms are the brows, running into the tufts."""
     return [(_disc(4.1, 43.7, 4.1, 4.6), "K", True),
             (_disc(3.95, 43.7, 3.6, 4.15), "R", True),
-            ([(-0.5, 40.4), (0.5, 40.4), (0.65, 45.2), (3.4, 47.3), (6.0, 49.1), (4.5, 49.6), (0.0, 46.7), (-4.5, 49.6), (-6.0, 49.1), (-3.4, 47.3), (-0.65, 45.2)], "W", False)]
+            ([(-0.5, 40.4), (0.5, 40.4), (0.65, 45.2), (3.4, 47.3), (6.0, 49.1), (4.5, 49.4), (0.0, 46.7), (-4.5, 49.4), (-6.0, 49.1), (-3.4, 47.3), (-0.65, 45.2)], "W", False)]
 
 
 # The folded wing's rows, top to bottom: (height, front angle, back angle, lift, notch, the colour of the stretch below). Angles round the trunk from its side (0)

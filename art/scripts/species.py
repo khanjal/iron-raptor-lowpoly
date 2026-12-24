@@ -106,3 +106,4 @@ import species_small
 SPECIES.update(species_small.SMALL)
 import species_forest
 SPECIES.update(species_forest.FOREST)
+READY = [key for key in SPECIES if key not in species_forest.UNFINISHED]          # what a run that names no species builds

@@ -23,6 +23,7 @@ NECK_SHARE, CRANE = 0.75, 0.042                   # the neck's share of the head
 LEVEL = 68.0                                      # the body's pitch in level flight
 FLY_RISE = 0.05                                   # how far above its perched place the body flies
 DOWN_SHARE = 0.6                                  # of a beat
+BEAT = 14 / 60                                    # seconds a wing beat, 4.3 a second (the brief, "Owl: the wing beat")
 
 
 @dataclass(frozen=True)
@@ -50,10 +51,24 @@ class Pose:
 PERCH = Pose()
 
 
+def _tether(rig, p):
+    """How far the body gives way so that its legs reach the feet that hold the branch: nothing once they are free. A leg is all but straight at rest, so a
+    body that leans must come forward over its feet."""
+    bones = rig.data.bones
+    hip, knee, foot = (bones[f"{name}_L"].head_local for name in ("LegUpper", "LegLower", "Foot"))
+    at = Matrix.Rotation(math.radians(p.pitch), 3, "X") @ (hip - CENTRE) + CENTRE + Vector((0.0, -p.ahead, p.rise))
+    away = at - foot
+    level = Vector((0.0, away.y, away.z))
+    longest = math.sqrt((kit.REACH * ((knee - hip).length + (foot - knee).length)) ** 2 - away.x ** 2)
+    if level.length <= longest:
+        return Vector((0.0, 0.0, 0.0))
+    return level.normalized() * (longest - level.length) * (1.0 - p.free)
+
+
 def _body(rig, p):
     head = rig.pose.bones["Hips"].head.copy()
     moved = Matrix.Rotation(math.radians(p.pitch), 3, "X") @ (head - CENTRE) + CENTRE - head
-    kit.turn(rig, "Hips", x=p.pitch, shift=moved + Vector((0.0, -p.ahead, p.rise)))
+    kit.turn(rig, "Hips", x=p.pitch, shift=moved + Vector((0.0, -p.ahead, p.rise)) + _tether(rig, p))
     kit.turn(rig, "Spine", shift=(0.0, -p.breath, p.breath * 0.6))
     kit.turn(rig, "Neck", x=-NECK_SHARE * p.pitch, shift=(0.0, -CRANE * p.crane, CRANE * 0.3 * p.crane + p.head_lift))
     kit.turn(rig, "Head", x=-(1.0 - NECK_SHARE) * p.pitch)
@@ -179,7 +194,7 @@ def land(t):
 
 
 # clip: (pose over t 0..1, seconds, frames a second, loops)
-CLIPS = {"Idle": (idle, 8.0, 30, True), "TakeOff": (take_off, 1.0, 60, False), "Fly": (fly, 0.45, 60, True), "Glide": (glide, 3.0, 30, True),
+CLIPS = {"Idle": (idle, 8.0, 30, True), "TakeOff": (take_off, 1.0, 60, False), "Fly": (fly, BEAT, 60, True), "Glide": (glide, 3.0, 30, True),
          "Land": (land, 1.2, 60, False)}
 
 
