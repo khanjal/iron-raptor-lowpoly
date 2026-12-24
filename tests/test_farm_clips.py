@@ -259,6 +259,8 @@ class FarmClips(unittest.TestCase):
             faces = [f for f in model.faces if f[0] in body]
             at_rest = max((min(to_triangle(model.points[i], *(model.points[k] for k in f)) for f in faces) for i in depth(model.points, horns, faces)),
                           default=0.0)
+            if aid == COW:
+                self.assertEqual(at_rest, 0.0, "the cow's horns stand free at rest")
             skin = Skinning(model.points, model.held, {*horns, *body})
             for clip in ("Graze", "Run"):
                 for key in range(0, model.model.keys(clip), 3):

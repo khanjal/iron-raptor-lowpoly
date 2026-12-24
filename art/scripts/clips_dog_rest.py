@@ -19,6 +19,7 @@ from mathutils import Euler, Matrix, Vector
 import clip_gallop as gallop
 import clip_kit as kit
 import clips_wild
+import pet_lids
 
 FRONT = ("LF", "RF")
 HIND = ("LH", "RH")
@@ -36,9 +37,11 @@ BASE = {
     "lie_back": 0.20, "lie_shoulder": 0.17, "lie_front_out": 0.20, "lie_elbows_out": 0.11, "lie_long": 1.06,
     "lie_hind_out": 0.09, "lie_knee_out": 0.25,
     "paw_follow": 0.55, "hind_turn": -4.0, "sit_knee_up": 0.1,
+    "tail_clear": 0.001,                        # a tail nearer the floor than this (armature units) is raised
     "lie_spine": 0.0, "lie_chest": 0.0,  # the spine and chest bent down (degrees) to lower a deep-chested dog's brisket
 }
 BREED = {
+    "dog_shepherd": {"tail_clear": 0.006},       # its low tail passed through a hind leg as it rolled
     "dog_beagle": {"lie_front_out": 0.27, "lie_elbows_out": 0.15},
     "dog_husky": {"lie_front_out": 0.23, "lie_elbows_out": 0.13},
     "dog_retriever": {"lie_front_out": 0.24, "lie_elbows_out": 0.14},
@@ -169,13 +172,24 @@ def _neck(rig, s):
 
 
 def _tail(rig, legs, s):
-    """The tail turned as s says, then raised until none of it is under the floor."""
+    """The tail turned as s says, then raised until none of it is under the floor, by the least angle: raising it in steps made the tip tick."""
     for i, name in enumerate(TAIL):
         kit.turn(rig, name, x=s[f"tail{i}"], z=s[f"swing{i}"])
-    for _ in range(20):
-        if _lowest(rig, legs, TAIL) > 0.001:
-            return
-        kit.turn(rig, "Tail1", x=2.0)
+    clear = s["tail_clear"]
+    if _lowest(rig, legs, TAIL) > clear:
+        return
+    held = rig.pose.bones["Tail1"].matrix_basis.copy()
+    low = 0.0
+    for high in range(2, 41, 2):
+        _turned_tail(rig, "Tail1", held, high)
+        if _lowest(rig, legs, TAIL) > clear:
+            break
+        low = high
+    for _ in range(7):
+        middle = (low + high) / 2
+        _turned_tail(rig, "Tail1", held, middle)
+        low, high = (middle, high) if _lowest(rig, legs, TAIL) <= clear else (low, middle)
+    _turned_tail(rig, "Tail1", held, high)
 
 
 def build(rig, s):
@@ -195,7 +209,7 @@ def build(rig, s):
 def _blank():
     s = dict.fromkeys(("pitch", "spine", "chest", "back", "up", "breath", "front_out", "straight", "toe_y", "hind_out", "hind_turn", "knee_out",
                        "neck", "head", "look", "ear_l", "ear_r", "elbows_out", "rump", "knee_up", "paw_follow"), 0.0)
-    s["long"] = 1.0
+    s["long"], s["tail_clear"] = 1.0, BASE["tail_clear"]
     for foot in gallop.FEET:
         s.update({f"{foot}_y": 0.0, f"{foot}_lift": 0.0, f"{foot}_up": 0.0, f"{foot}_raise": 0.0})
     for i in range(3):
@@ -268,6 +282,7 @@ def _lay_tail(rig, legs, s):
 
 def _sit(rig, legs, p):
     s = _blank()
+    s["tail_clear"] = p["tail_clear"]
     s.update({"pitch": -p["sit_pitch"], "spine": -p["sit_spine"], "chest": -p["sit_chest"], "straight": 1.0, "toe_y": p["sit_toe"],
               "hind_out": p["sit_hind_out"], "hind_turn": p["hind_turn"], "knee_out": p["sit_knee_out"], "knee_up": p["sit_knee_up"],
               "paw_follow": p["paw_follow"], "head": 4.0, "long": p["sit_long"]})
@@ -283,6 +298,7 @@ def _sit(rig, legs, p):
 
 def _lie(rig, legs, p):
     s = _blank()
+    s["tail_clear"] = p["tail_clear"]
     s.update({"spine": p["lie_spine"], "chest": p["lie_chest"], "back": p["lie_back"], "front_out": p["lie_front_out"], "elbows_out": p["lie_elbows_out"],
               "long": p["lie_long"],
               "hind_out": p["lie_hind_out"], "hind_turn": p["hind_turn"],
@@ -338,6 +354,14 @@ def _sitting(rig, key, t):
     for i, share in enumerate((10.0, 9.0, 8.0)):
         s[f"swing{i}"] = share * math.sin(2 * math.pi * t - 0.7 * i)
     return s
+
+
+def _lids(rig, shut):
+    """Shut both eyelids `shut` of the way: a turn about their own X axes and, in the second half of it, a slide forward by the bone's length."""
+    slide = min(1.0, max(0.0, 2.0 * shut - 1.0))
+    for name in pet_lids.NAMES.values():
+        turn = Matrix.Rotation(math.radians(pet_lids.CLOSE * shut), 4, "X")
+        rig.pose.bones[name].matrix_basis = Matrix.Translation((0.0, rig.data.bones[name].length * slide, 0.0)) @ turn
 
 
 def sit(key, rig, t):
@@ -421,6 +445,7 @@ _SLEEP_STATES = {}
 _ROLLS = {}
 SITTING = 0.30                          # LieDown on the scale of the timings below: it starts here, sitting, and ends at 1, asleep
 ROLL_FROM = 0.40                        # and here the roll, worked out for all its frames at once, begins
+SHUTTING = 0.72                         # and the eyelids start to close
 EASE = 7                                # frames: how far a correction in the roll is spread, so that it comes and goes gently
 
 
@@ -574,6 +599,7 @@ def _asleep(rig, legs, q, found):
     _about_body(rig, "Ear_R", q["roll"], x=x, y=y, z=z)
     for name in clips_wild.EARS:                    # an ear still under the floor is turned up until it lies on it
         _raise_chain(rig, legs, (name,))
+    _lids(rig, 1.0)                                  # shut lids stand proud of the eye the dog may lie on
     under = -_lowest(rig, legs, None)
     if under > _units(rig, 0.0008):
         kit.turn(rig, "Hips", shift=(0.0, 0.0, _stepped(rig, under)))
@@ -843,6 +869,7 @@ def _roll_frames(rig, key):
         _clear_chain(rig, legs, poses, TAIL[i:])
     for k, pose in enumerate(poses):
         _wear(rig, pose)
+        _lids(rig, _shut(frames[k] / count))
         _ground(rig, legs)
         poses[k] = _pose_of(rig)
     _ROLLS[at] = dict(zip(frames, poses))
@@ -855,8 +882,18 @@ def _tau(t):
 
 
 def lie_down(key, rig, t):
-    """From Sit's first pose: chest down, then the roll onto the side, the head last, ending on Sleep's first pose."""
+    """From Sit's first pose: chest down, then the roll onto the side, the head last, ending on Sleep's first pose. The eyes shut at the end."""
     tau = _tau(t)
+    _lie_body(key, rig, t, tau)
+    _lids(rig, _shut(t))
+
+
+def _shut(t):
+    """How far the eyes are shut at t of LieDown."""
+    return _phase(t, SHUTTING, 1.0)
+
+
+def _lie_body(key, rig, t, tau):
     if t >= 1.0:
         q, found = _sleep_state(rig, key)
         kit.reset(rig)

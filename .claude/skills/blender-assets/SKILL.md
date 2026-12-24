@@ -124,6 +124,7 @@ Then go through the themes below.
 - **A size is measured from vertices, and an FBX is read back.** A turned mesh's own box reaches past the mesh (17 sizes were up to 11 cm too big), and Blender's FBX exporter displaces a part hung on another part (`tests/test_model_sizes.py`; `tests/test_fbx_export.py`, needs `bpy`).
 - **A hip marker is 7-9 cm above its cushion**, the same in every model (`tests/test_vehicle_marks.py`, which also holds stripes and checks flush).
 - **Each part has its real size, not only the whole.** A right longest side hid a probe's dish a fifth too wide, a record three times too big and a short telescope tube (`test_each_part_is_the_briefs_size`, same file).
+- **A correction does not push a part into another.** A leg turned up off the floor can be turned into the body: judge the finished frames, not the pose before the clean-up (`clips_dog_rest._axes`); and a step search ("raise 2 degrees until clear") makes a tip tick, so bisect to the least angle.
 
 ### Markings, patterns and paint
 
