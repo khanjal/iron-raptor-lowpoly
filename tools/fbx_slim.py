@@ -1,13 +1,10 @@
 """Make the animation in a binary FBX small: constant curves that only repeat the rest value go, and the baked keys are thinned.
 
-    python tools/fbx_slim.py <file.fbx> [<out.fbx>]
-
 Every FBX export runs it (common.slim_fbx). Texture paths are made relative; of the rest only AnimationCurve / AnimationCurveNode records change; meshes, bones, names and takes stay as written.
 The first and last key of every curve that stays are exact. A blend shape keeps a curve in every take, so no take inherits another's value.
 """
 import array
 import os
-import sys
 import tempfile
 from collections import defaultdict
 from pathlib import Path
@@ -283,8 +280,3 @@ def _slim(path, out):
         slim_tree(root)
     encode_bin.init_version(version)
     _replace(out or path, lambda temporary: encode_bin.write(temporary, encoded(root), version))
-
-
-if __name__ == "__main__":
-    import bpy  # noqa: F401  (puts Blender's FBX add-on on the path)
-    slim(*sys.argv[1:3])
