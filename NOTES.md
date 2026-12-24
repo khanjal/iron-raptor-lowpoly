@@ -923,3 +923,7 @@ The people's bottoms hung up to 9 cm over the 0.45 m seat: the hips had been low
 Seen through a window the storms and clouds were too big and the lights read as triangles. Storms are 3 to 5 degrees in radius with a ringed eye, each cloud set is
 ragged patches (broken equator band, curved fronts, puffy fields, flecks), and about 480 lights are flat hexagons 2 to 7 mm across lying on the land, with
 dense cores and strings along coasts. Names, origins and heights are as before; triangles are up to 1.5 times as many.
+
+## Holiday set
+
+`art/scripts/holiday.py`, `holiday_sleigh.py`, `holiday_tree.py` (brief `docs/assets/briefs/holiday.md`): a sleigh with two pairs of reindeer, string lights (straight, corner, end with plug; multicolor with warm and cool white paints), two wreaths, a decorated and a snowy tree, two snowmen and two presents; 12 models, the site goes to 1,868. `glow_warm` is appended to the palette. The trees are 3,000 to 3,200 triangles, over the usual small-model range. Nothing was tried in a game engine.
