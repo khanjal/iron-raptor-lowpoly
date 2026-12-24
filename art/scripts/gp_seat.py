@@ -430,7 +430,6 @@ def fit(rig, gp):
     gp.reset(rig)
     gp.standing(rig, 0.0)
     points = body.points()
-    calf = body.of("calf")
     band = body.of("calf", "thigh") & (points[:, 2] > LEG_BAND[0]) & (points[:, 2] < LEG_BAND[1])
     stand_calf = float((-points[band, 1]).min())                    # the back of the legs at the seat's height
     found = {"lift": 0.0, "chair": 0.0, "offset": 0.0, "ankle": [0.0, 0.0], "dangle": False, "hang": False, "toe": 0.0, "lean": 0, "arm": [list(REST), list(REST)], "depth": [THIGH_DEEP[bool(rig.get("skirted"))]] * 2}
