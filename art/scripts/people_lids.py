@@ -73,7 +73,7 @@ def add(figure, left, right, colours):
         return turn(facing(hit, middle.x, middle.z, middle.y))
 
     def column(share, down, upward, lift):
-        if abs(share) == 1.0:
+        if abs(share) >= 1.0:
             return [opened(shut(share, .35 * high * end, 0.0)) for end in ENDS]
         low = -high * down
         rows = ((low, lift), (low + LASH, lift), (low * .3, lift), (high * upward * .92, lift), (high * upward, 0.0))
