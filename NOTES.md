@@ -923,3 +923,7 @@ The people's bottoms hung up to 9 cm over the 0.45 m seat: the hips had been low
 Seen through a window the storms and clouds were too big and the lights read as triangles. Storms are 3 to 5 degrees in radius with a ringed eye, each cloud set is
 ragged patches (broken equator band, curved fronts, puffy fields, flecks), and about 480 lights are flat hexagons 2 to 7 mm across lying on the land, with
 dense cores and strings along coasts. Names, origins and heights are as before; triangles are up to 1.5 times as many.
+
+## Eight more Nordics, concepts (2026-12-22)
+
+`GP_Nordic_02` to `_09` are built by `art/scripts/nordic_people.py` (brief `docs/assets/briefs/nordic.md`), with `Look`, `Build`, hair and clothes now parameters of `nordic_body.py`. Nothing is wired to the site: no manifest entry, paints or tests until the owner picks.

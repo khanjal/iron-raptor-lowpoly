@@ -22,7 +22,8 @@ DEEP_BACK = .003                                   # m the sheet down the back m
 GAP = .012                                         # m that sheet may stand off the back from the shoulder blades down
 BLADES = .07                                       # m the shoulder blades are under the neck bone
 CELL = .03                                         # m: the squares the body's faces are filed in
-LONG_HAIR = ("GP_Nordic_01",)
+LONG_HAIR = ("GP_Nordic_01", "GP_Nordic_02", "GP_Nordic_03", "GP_Nordic_04", "GP_Nordic_05",
+             "GP_Nordic_06", "GP_Nordic_07", "GP_Nordic_08", "GP_Nordic_09")
 BODY = ("spine", "clavicle", "upperarm", "pelvis", "neck")
 
 

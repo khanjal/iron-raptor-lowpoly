@@ -17,6 +17,7 @@ CUBES = 10.0          # cubes to a metre: 10 cm ones
 LONG = {"GP_Waitress_01#0": "cloth_red", "GP_FarmerSpouse_01#0": "cream", "GP_FbiAgent_01#0": "navy",
         "GP_FbiAgentF_01#0": "navy", "GP_Mib_01#0": "black", "GP_Grandparent_01#0": "grey_suit", "GP_Worker_01#0": "hi_vis",
         "GP_Grey_04#0": "fabric_red", "GP_Grey_06#0": "enamel_white",
+        "GP_Nordic_04#0": "book_green", "GP_Nordic_07#0": "paper", "GP_Nordic_09#0": "enamel_white",
         **{f"{person}#0": "shadow" for person in SHADOWS_ROBED}}
 
 
