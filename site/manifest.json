@@ -32,6 +32,11 @@
     "name": "glow_violet",
     "index": 152,
     "hex": "#B98CFF"
+   },
+   {
+    "name": "glow_warm",
+    "index": 159,
+    "hex": "#FFD58A"
    }
   ],
   "common": [
@@ -56073,6 +56078,945 @@
       "56": "#7A5A44",
       "138": "#2F5F8F"
      }
+    }
+   ]
+  },
+  {
+   "id": "GD_Present_01",
+   "name": "Wrapped present",
+   "type": "decor/holiday/present",
+   "tags": [
+    "blue-and-silver",
+    "bow",
+    "box",
+    "christmas",
+    "decoration",
+    "festive",
+    "gift",
+    "gold",
+    "green-and-red",
+    "holiday",
+    "new",
+    "red",
+    "red-and-gold",
+    "ribbon",
+    "winter"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 184,
+   "size": [
+    0.3,
+    0.337,
+    0.3
+   ],
+   "glb": "models/GD_Present_01.glb",
+   "thumb": "thumbs/GD_Present_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GD_Present_02"
+   ],
+   "paintable": [
+    {
+     "part": "Paper",
+     "swatch": 13,
+     "hex": "#B8443B"
+    },
+    {
+     "part": "Ribbon",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red and gold",
+     "hex": "#B8443B",
+     "swap": {}
+    },
+    {
+     "name": "Blue and silver",
+     "hex": "#2F5F8F",
+     "swap": {
+      "13": "#2F5F8F",
+      "27": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Green and red",
+     "hex": "#3F7D3A",
+     "swap": {
+      "13": "#3F7D3A",
+      "27": "#B8443B"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_Present_02",
+   "name": "Wrapped present, flat",
+   "type": "decor/holiday/present",
+   "tags": [
+    "bow",
+    "box",
+    "christmas",
+    "decoration",
+    "festive",
+    "gift",
+    "green",
+    "green-and-white",
+    "holiday",
+    "kraft-and-red",
+    "new",
+    "purple-and-gold",
+    "ribbon",
+    "white",
+    "winter"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 184,
+   "size": [
+    0.42,
+    0.222,
+    0.28
+   ],
+   "glb": "models/GD_Present_02.glb",
+   "thumb": "thumbs/GD_Present_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GD_Present_01"
+   ],
+   "paintable": [
+    {
+     "part": "Paper",
+     "swatch": 39,
+     "hex": "#3F7D3A"
+    },
+    {
+     "part": "Ribbon",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green and white",
+     "hex": "#3F7D3A",
+     "swap": {}
+    },
+    {
+     "name": "Purple and gold",
+     "hex": "#5A2E6B",
+     "swap": {
+      "39": "#5A2E6B",
+      "6": "#D4AF37"
+     }
+    },
+    {
+     "name": "Kraft and red",
+     "hex": "#C49A5E",
+     "swap": {
+      "39": "#C49A5E",
+      "6": "#B8443B"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_Sleigh_01",
+   "name": "Sleigh with reindeer",
+   "type": "decor/holiday/sleigh",
+   "tags": [
+    "christmas",
+    "decoration",
+    "festive",
+    "flying",
+    "holiday",
+    "new",
+    "night",
+    "reindeer",
+    "rooftop",
+    "sky",
+    "sled",
+    "sleigh",
+    "winter",
+    "yard"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1492,
+   "size": [
+    1.555,
+    2.774,
+    7.736
+   ],
+   "glb": "models/GD_Sleigh_01.glb",
+   "thumb": "thumbs/GD_Sleigh_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Sleigh and suit",
+     "swatch": 13,
+     "hex": "#B8443B"
+    },
+    {
+     "part": "Reindeer",
+     "swatch": 18,
+     "hex": "#7A4A2E"
+    },
+    {
+     "part": "Reins and yokes",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    },
+    {
+     "part": "Runners and trim",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Reindeer chests",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    }
+   ]
+  },
+  {
+   "id": "GD_Snowman_01",
+   "name": "Snowman",
+   "type": "decor/holiday/snowman",
+   "tags": [
+    "carrot",
+    "christmas",
+    "decoration",
+    "festive",
+    "holiday",
+    "new",
+    "scarf",
+    "snow",
+    "top-hat",
+    "white",
+    "winter",
+    "yard"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1078,
+   "size": [
+    1.325,
+    1.52,
+    0.73
+   ],
+   "glb": "models/GD_Snowman_01.glb",
+   "thumb": "thumbs/GD_Snowman_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GD_Snowman_02"
+   ],
+   "paintable": [
+    {
+     "part": "Snow",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Coal and hat",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Scarf and band",
+     "swatch": 13,
+     "hex": "#B8443B"
+    },
+    {
+     "part": "Arms",
+     "swatch": 51,
+     "hex": "#5A4630"
+    }
+   ]
+  },
+  {
+   "id": "GD_Snowman_02",
+   "name": "Snowman, small",
+   "type": "decor/holiday/snowman",
+   "tags": [
+    "cap",
+    "carrot",
+    "child",
+    "christmas",
+    "decoration",
+    "festive",
+    "holiday",
+    "new",
+    "scarf",
+    "snow",
+    "white",
+    "winter",
+    "yard"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1114,
+   "size": [
+    0.874,
+    1.014,
+    0.482
+   ],
+   "glb": "models/GD_Snowman_02.glb",
+   "thumb": "thumbs/GD_Snowman_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GD_Snowman_01"
+   ],
+   "paintable": [
+    {
+     "part": "Snow",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Scarf",
+     "swatch": 56,
+     "hex": "#5E7F5A"
+    },
+    {
+     "part": "Cap brim",
+     "swatch": 13,
+     "hex": "#B8443B"
+    },
+    {
+     "part": "Cap",
+     "swatch": 63,
+     "hex": "#56708F"
+    },
+    {
+     "part": "Arms",
+     "swatch": 51,
+     "hex": "#5A4630"
+    }
+   ]
+  },
+  {
+   "id": "GD_StringLights_01",
+   "name": "String lights, straight",
+   "type": "decor/holiday/string-lights",
+   "tags": [
+    "bulbs",
+    "christmas",
+    "cool-white",
+    "cord",
+    "decoration",
+    "festive",
+    "hanging",
+    "holiday",
+    "lights",
+    "modular",
+    "multicolor",
+    "new",
+    "night",
+    "warm-white",
+    "winter"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 620,
+   "size": [
+    2.0,
+    0.241,
+    0.056
+   ],
+   "glb": "models/GD_StringLights_01.glb",
+   "thumb": "thumbs/GD_StringLights_01.png",
+   "parts": {
+    "Bulbs": {
+     "kind": "lamp",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "limit": 0,
+     "rest": 0.0,
+     "label": "Bulbs",
+     "short": "Bulbs",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GD_StringLights_02",
+    "GD_StringLights_03"
+   ],
+   "interactions": "models/GD_StringLights_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "First bulbs",
+     "swatch": 106,
+     "hex": "#FF4B3E"
+    },
+    {
+     "part": "Second bulbs",
+     "swatch": 107,
+     "hex": "#FFB938"
+    },
+    {
+     "part": "Third bulbs",
+     "swatch": 105,
+     "hex": "#5DF28A"
+    },
+    {
+     "part": "Fourth bulbs",
+     "swatch": 14,
+     "hex": "#6FE8E0"
+    },
+    {
+     "part": "Fifth bulbs",
+     "swatch": 152,
+     "hex": "#B98CFF"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Multicolor",
+     "hex": "#FF4B3E",
+     "swap": {}
+    },
+    {
+     "name": "Warm white",
+     "hex": "#FFD58A",
+     "swap": {
+      "106": "#FFD58A",
+      "107": "#FFD58A",
+      "105": "#FFD58A",
+      "14": "#FFD58A",
+      "152": "#FFD58A"
+     }
+    },
+    {
+     "name": "Cool white",
+     "hex": "#E6FFFB",
+     "swap": {
+      "106": "#E6FFFB",
+      "107": "#E6FFFB",
+      "105": "#E6FFFB",
+      "14": "#E6FFFB",
+      "152": "#E6FFFB"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_StringLights_02",
+   "name": "String lights, corner",
+   "type": "decor/holiday/string-lights",
+   "tags": [
+    "bulbs",
+    "christmas",
+    "cool-white",
+    "cord",
+    "corner",
+    "decoration",
+    "festive",
+    "hanging",
+    "holiday",
+    "lights",
+    "modular",
+    "multicolor",
+    "new",
+    "night",
+    "warm-white",
+    "winter"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 572,
+   "size": [
+    0.531,
+    0.154,
+    0.528
+   ],
+   "glb": "models/GD_StringLights_02.glb",
+   "thumb": "thumbs/GD_StringLights_02.png",
+   "parts": {
+    "Bulbs": {
+     "kind": "lamp",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "limit": 0,
+     "rest": 0.0,
+     "label": "Bulbs",
+     "short": "Bulbs",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GD_StringLights_01",
+    "GD_StringLights_03"
+   ],
+   "interactions": "models/GD_StringLights_02.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "First bulbs",
+     "swatch": 106,
+     "hex": "#FF4B3E"
+    },
+    {
+     "part": "Second bulbs",
+     "swatch": 107,
+     "hex": "#FFB938"
+    },
+    {
+     "part": "Third bulbs",
+     "swatch": 105,
+     "hex": "#5DF28A"
+    },
+    {
+     "part": "Fourth bulbs",
+     "swatch": 14,
+     "hex": "#6FE8E0"
+    },
+    {
+     "part": "Fifth bulbs",
+     "swatch": 152,
+     "hex": "#B98CFF"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Multicolor",
+     "hex": "#FF4B3E",
+     "swap": {}
+    },
+    {
+     "name": "Warm white",
+     "hex": "#FFD58A",
+     "swap": {
+      "106": "#FFD58A",
+      "107": "#FFD58A",
+      "105": "#FFD58A",
+      "14": "#FFD58A",
+      "152": "#FFD58A"
+     }
+    },
+    {
+     "name": "Cool white",
+     "hex": "#E6FFFB",
+     "swap": {
+      "106": "#E6FFFB",
+      "107": "#E6FFFB",
+      "105": "#E6FFFB",
+      "14": "#E6FFFB",
+      "152": "#E6FFFB"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_StringLights_03",
+   "name": "String lights, end with plug",
+   "type": "decor/holiday/string-lights",
+   "tags": [
+    "bulbs",
+    "christmas",
+    "cool-white",
+    "cord",
+    "decoration",
+    "festive",
+    "hanging",
+    "holiday",
+    "lights",
+    "modular",
+    "multicolor",
+    "new",
+    "night",
+    "plug",
+    "warm-white",
+    "winter"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 508,
+   "size": [
+    1.015,
+    0.474,
+    0.056
+   ],
+   "glb": "models/GD_StringLights_03.glb",
+   "thumb": "thumbs/GD_StringLights_03.png",
+   "parts": {
+    "Bulbs": {
+     "kind": "lamp",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "limit": 0,
+     "rest": 0.0,
+     "label": "Bulbs",
+     "short": "Bulbs",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GD_StringLights_01",
+    "GD_StringLights_02"
+   ],
+   "interactions": "models/GD_StringLights_03.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "First bulbs",
+     "swatch": 106,
+     "hex": "#FF4B3E"
+    },
+    {
+     "part": "Second bulbs",
+     "swatch": 107,
+     "hex": "#FFB938"
+    },
+    {
+     "part": "Third bulbs",
+     "swatch": 105,
+     "hex": "#5DF28A"
+    },
+    {
+     "part": "Fourth bulbs",
+     "swatch": 14,
+     "hex": "#6FE8E0"
+    },
+    {
+     "part": "Fifth bulbs",
+     "swatch": 152,
+     "hex": "#B98CFF"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Multicolor",
+     "hex": "#FF4B3E",
+     "swap": {}
+    },
+    {
+     "name": "Warm white",
+     "hex": "#FFD58A",
+     "swap": {
+      "106": "#FFD58A",
+      "107": "#FFD58A",
+      "105": "#FFD58A",
+      "14": "#FFD58A",
+      "152": "#FFD58A"
+     }
+    },
+    {
+     "name": "Cool white",
+     "hex": "#E6FFFB",
+     "swap": {
+      "106": "#E6FFFB",
+      "107": "#E6FFFB",
+      "105": "#E6FFFB",
+      "14": "#E6FFFB",
+      "152": "#E6FFFB"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_ChristmasTree_01",
+   "name": "Christmas tree, decorated",
+   "type": "decor/holiday/tree",
+   "tags": [
+    "baubles",
+    "christmas",
+    "decoration",
+    "festive",
+    "fir",
+    "green",
+    "holiday",
+    "indoor",
+    "lights",
+    "new",
+    "ornaments",
+    "stand",
+    "star",
+    "tree",
+    "winter"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 3210,
+   "size": [
+    1.077,
+    1.56,
+    1.108
+   ],
+   "glb": "models/GD_ChristmasTree_01.glb",
+   "thumb": "thumbs/GD_ChristmasTree_01.png",
+   "parts": {
+    "Lights": {
+     "kind": "lamp",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "limit": 0,
+     "rest": 0.0,
+     "label": "Lights",
+     "short": "Lights",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GD_ChristmasTree_02"
+   ],
+   "interactions": "models/GD_ChristmasTree_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Dark needles",
+     "swatch": 52,
+     "hex": "#2F5A3A"
+    },
+    {
+     "part": "Trunk and branches",
+     "swatch": 51,
+     "hex": "#5A4630"
+    },
+    {
+     "part": "Middle needles",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Light needles",
+     "swatch": 78,
+     "hex": "#3F7A3A"
+    },
+    {
+     "part": "Stand",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    }
+   ]
+  },
+  {
+   "id": "GD_ChristmasTree_02",
+   "name": "Christmas tree, snowy",
+   "type": "decor/holiday/tree",
+   "tags": [
+    "bare",
+    "christmas",
+    "decoration",
+    "festive",
+    "fir",
+    "green",
+    "holiday",
+    "new",
+    "outdoor",
+    "snow",
+    "stand",
+    "tree",
+    "white",
+    "winter"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2246,
+   "size": [
+    1.139,
+    1.45,
+    0.997
+   ],
+   "glb": "models/GD_ChristmasTree_02.glb",
+   "thumb": "thumbs/GD_ChristmasTree_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GD_ChristmasTree_01"
+   ],
+   "paintable": [
+    {
+     "part": "Dark needles",
+     "swatch": 52,
+     "hex": "#2F5A3A"
+    },
+    {
+     "part": "Snow",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Trunk and branches",
+     "swatch": 51,
+     "hex": "#5A4630"
+    },
+    {
+     "part": "Light needles",
+     "swatch": 78,
+     "hex": "#3F7A3A"
+    },
+    {
+     "part": "Stand",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    }
+   ]
+  },
+  {
+   "id": "GD_Wreath_01",
+   "name": "Wreath with red bow",
+   "type": "decor/holiday/wreath",
+   "tags": [
+    "berries",
+    "christmas",
+    "decoration",
+    "door",
+    "evergreen",
+    "festive",
+    "fir",
+    "green",
+    "holiday",
+    "new",
+    "red",
+    "ribbon",
+    "wall",
+    "winter"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1392,
+   "size": [
+    0.476,
+    0.513,
+    0.11
+   ],
+   "glb": "models/GD_Wreath_01.glb",
+   "thumb": "thumbs/GD_Wreath_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GD_Wreath_02"
+   ],
+   "paintable": [
+    {
+     "part": "Dark needles",
+     "swatch": 52,
+     "hex": "#2F5A3A"
+    },
+    {
+     "part": "Middle needles",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Light needles",
+     "swatch": 78,
+     "hex": "#3F7A3A"
+    },
+    {
+     "part": "Bow",
+     "swatch": 13,
+     "hex": "#B8443B"
+    },
+    {
+     "part": "Berries",
+     "swatch": 123,
+     "hex": "#C8243A"
+    }
+   ]
+  },
+  {
+   "id": "GD_Wreath_02",
+   "name": "Twig wreath with gold bow",
+   "type": "decor/holiday/wreath",
+   "tags": [
+    "brown",
+    "christmas",
+    "decoration",
+    "door",
+    "festive",
+    "gold",
+    "holiday",
+    "new",
+    "pinecone",
+    "ribbon",
+    "rustic",
+    "twig",
+    "wall",
+    "winter"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1004,
+   "size": [
+    0.41,
+    0.428,
+    0.098
+   ],
+   "glb": "models/GD_Wreath_02.glb",
+   "thumb": "thumbs/GD_Wreath_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GD_Wreath_01"
+   ],
+   "paintable": [
+    {
+     "part": "Dark twigs and cones",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    },
+    {
+     "part": "Pale twigs",
+     "swatch": 55,
+     "hex": "#7A7064"
+    },
+    {
+     "part": "Middle twigs",
+     "swatch": 51,
+     "hex": "#5A4630"
+    },
+    {
+     "part": "Bow",
+     "swatch": 27,
+     "hex": "#D4AF37"
     }
    ]
   },

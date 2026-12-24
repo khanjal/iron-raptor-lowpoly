@@ -2052,3 +2052,11 @@ BUILD["people"]["people"].update(catalog_shadow.PEOPLE_SHADOW)
 PAINTS.update(catalog_shadow.PAINTS_SHADOW)
 for _id, _r in catalog_shadow.ASSETS_SHADOW.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
+# ===== Holiday decorations (tools/catalog_holiday.py) ===================================================================
+import catalog_holiday  # noqa: E402
+
+BUILD.update(catalog_holiday.BUILD_HOLIDAY)
+PAINTS.update(catalog_holiday.PAINTS_HOLIDAY)
+for _id, _r in catalog_holiday.ASSETS_HOLIDAY.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])

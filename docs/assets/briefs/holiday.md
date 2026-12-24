@@ -1,0 +1,16 @@
+# Holiday (Christmas) set
+
+Our own generic designs, no brands or characters from other works. Built by `art/scripts/holiday*.py`; type `decor/holiday/<kind>`; ids `GD_*`. Front is -Y.
+
+| model | real size | what makes it read | origin |
+|---|---|---|---|
+| Sleigh with reindeer | reindeer 1.1 m at the shoulder; about 7 m long in all | curled runners, high back, driver in a tasseled cap, sack, two pairs galloping, reins | under the runners, middle |
+| String lights: straight, corner, end with plug | 2 m, two 0.5 m legs, 1 m; bulbs 5 cm | sagging green cord, a socket and a hanging bulb every 20 cm, couplers that meet | the hanging line, middle (corner: the corner hook) |
+| Wreath (fir with red bow; twig with gold bow) | 45 cm across | needle tufts or crossing twigs, berries, bow; flat back | middle of the back |
+| Tree (decorated; snowy) | 1.5 m | tiers of drooping branches with needle tufts, baubles hung under branches, lights, star; wooden cross stand | floor, middle |
+| Snowman (1.5 m; child size) | 1.5 m, 1.0 m | three uneven balls, stick arms, coal in the surface, carrot, scarf, hat | floor, middle |
+| Presents (two) | 30 cm, 40 x 25 x 18 cm | ribbon in the paper, bow | floor, middle |
+
+Colours are palette names. Bulbs and tree lights use `glow_*` swatches and carry a `light` marker; the string bulbs are their own `lamp` part. String lights have paint presets (warm white, cool white) over the multicolor base. `glow_warm` is new, appended to the palette.
+
+Reindeer: a short, deep body, a thick neck carried forward, a blunt muzzle, both sexes antlered (a long beam curving back then forward, a brow tine over the face), pale neck and rump.
