@@ -114,11 +114,14 @@ for _number in range(1, 5):
            (("White", ("paint_white", "dead_wood")), ("Green", ("pear_green", "bark"))))
 _paint("GD_PumpkinHead_01", "Orange", {"Skin": "food_orange", "Stem": "leaf_dark"},
        (("White", ("paint_white", "dead_wood")), ("Green", ("pear_green", "bark"))))
-_paint("GD_Witch_01", "Purple cloak", {"Cloak": "grape_purple", "Hair": "food_orange", "Face and hands": "pear_green"},
-       (("All black", ("black", "black", "black")), ("Red cloak", ("fabric_red", "hair_grey", "pear_green"))))
+_WITCH = {"Cloak": "grape_purple", "Hair": "food_orange", "Face and hands": "pear_green", "Stockings": "fabric_green",
+          "Band and belt": "alien_violet"}
+_paint("GD_Witch_01", "Purple cloak", _WITCH,
+       (("All black", ("black",) * len(_WITCH)),
+        ("Red cloak", ("fabric_red", "hair_grey", "pear_green", "fabric_green", "black"))))
 for _number in range(1, 4):
     _paint(f"GD_PaperBat_{_number:02d}", "Black", {"Bats": "black"}, (("Orange", ("food_orange",)), ("Purple", ("grape_purple",))))
-_paint("GD_Cobweb_01", "Grey", {"Threads": "linen"}, (("Black", ("black",)), ("Purple", ("grape_purple",))))
+_paint("GD_Cobweb_01", "Grey", {"Threads": "hair_grey"}, (("Black", ("black",)), ("Purple", ("grape_purple",))))
 
 _EGG_SETS = (("Blue", "Stripes"), ("Pink", "Zigzag"), ("Yellow", "Dots"), ("Green", "Bands"), ("White", "Waves"), ("Gold", "Diamonds"))
 _EGG_TONES = (("tile_blue", "paint_white", "navy"), ("fabric_pink", "berry_red", "paint_white"), ("lamp_shade", "label_blue"),
@@ -127,7 +130,7 @@ _EGG_TONES = (("tile_blue", "paint_white", "navy"), ("fabric_pink", "berry_red",
 for _number, ((_base, _mark), _tones) in enumerate(zip(_EGG_SETS, _EGG_TONES), 1):
     _areas = dict(zip(("Shell", _mark, "Trim lines"), _tones))
     _paint(f"GD_Egg_{_number:02d}", _base, _areas,
-           (("Lilac", ("alien_violet", "paint_white", "lamp_shade")), ("Red", ("cloth_red", "paint_white", "gold"))))
+           (("Purple", ("alien_violet", "paint_white", "lamp_shade")), ("Red", ("cloth_red", "paint_white", "gold"))))
 
 _paint("GD_EggBasket_01", "Natural", {"Weave": "tan", "Light weave": "wood_light", "Handle and rim": "wood_dark"},
        (("White", ("paint_white", "linen", "paint_white")), ("Dark", ("wood_dark", "brown_coat", "bark"))))
@@ -141,5 +144,5 @@ _paint("GD_PartyHat_02", "Red and white", {"Cone": "berry_red", "Dots and pompom
        (("Blue and yellow", ("label_blue", "lamp_shade")), ("Green and pink", ("tractor_green", "fabric_pink"))))
 _paint("GD_PartyHat_03", "Purple, green and gold", {"Outer rows": "grape_purple", "Middle rows": "tile_green", "Pompom and rows": "fabric_mustard"},
        (("Red, white and blue", ("cloth_red", "paint_white", "truck_blue")), ("Halloween", ("black", "food_orange", "gold"))))
-_paint("GD_PaperCrown_01", "Gold", {"Band": "gold", "Front jewels": "berry_red", "Side jewels": "label_blue"},
+_paint("GD_PaperCrown_01", "Gold", {"Band": "gold", "Front and back jewels": "berry_red", "Side jewels": "label_blue"},
        (("Silver", ("metal_galv", "berry_red", "label_blue")), ("Red", ("cloth_red", "gold", "paint_white"))))

@@ -34,6 +34,7 @@ ARC = 0.14                     # m: the radius at which a face drawing's x is me
 BODY = ((0.026, 0.035), (0.0, 0.085), (0.046, 0.135), (0.124, 0.150), (0.201, 0.132), (0.228, 0.108))
 LID = ((0.228, 0.108), (0.244, 0.085), (0.247, 0.036), (0.230, 0.008))
 WALL = 0.018
+FLOOR_FADE = 0.046             # m: up to this height the inside is raised off the base
 LID_GAP = 0.0001               # m: the lid's cut face sits this far above the body's
 HEAD = ((0.0, 0.135), (0.035, 0.185), (0.095, 0.215), (0.165, 0.215), (0.23, 0.195), (0.262, 0.165), (0.285, 0.108), (0.315, 0.072))
 HEAD_WALL = 0.022
@@ -94,8 +95,9 @@ class Shape:
         first = k + per // 2 - self.count // 2
         rib = self.rib[first % per] * (1 - step + k) + self.rib[(first + 1) % per] * (step - k)
         radius = (r0 + (r1 - r0) * t) * rib - self.wall
-        low = self.lift if i < 1 and z0 + (z1 - z0) * t < 0.03 else 0.0
-        z = z0 + (z1 - z0) * t + low - self.under * (v / self.along[-1]) ** 4
+        z = z0 + (z1 - z0) * t
+        low = self.lift * max(0.0, 1.0 - z / FLOOR_FADE)           # the floor inside stays a wall's thickness above the base
+        z = z + low - self.under * (v / self.along[-1]) ** 4
         return Vector((radius * sin(turn), -radius * cos(turn), z))
 
     def up(self, z):

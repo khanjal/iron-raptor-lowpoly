@@ -20,8 +20,8 @@ from mathutils import Matrix, Vector
 PIECES, piece = lib.registry()
 
 HAT, CLOAK, DRESS, SKINNY, HAIR, BOOT = "shadow", "grape_purple", "black", "pear_green", "food_orange", "rubber"
-STICK, BRISTLE, BAND, STOCKING = "wood_dark", "straw", "alien_violet", "fabric_green"
-PAPER, THREAD, WEB = "black", "metal_dark", "linen"
+STICK, BRISTLE, BAND, STOCKING, BUCKLE = "wood_dark", "straw", "alien_violet", "fabric_green", "gold"
+PAPER, THREAD, WEB = "black", "metal_dark", "hair_grey"
 
 
 # ---- the witch -----------------------------------------------------------------------------------------------------------------------
@@ -51,14 +51,14 @@ def _cloak(p):
 
 def _body(p):
     lib.sweep(p, DRESS, [(0, 0.04, 0.02), (0, 0.0, 0.2), (0, -0.07, 0.37), (0, -0.12, 0.47)], [0.11, 0.092, 0.115, 0.06], n=5)
-    lib.sweep(p, DRESS, [(0, 0.0, 0.16), (0, 0.1, 0.03), (0, 0.24, -0.07)], [0.09, 0.14, 0.17], n=6)
-    lib.sweep(p, BAND, [(0, 0.035, 0.095), (0, 0.012, 0.135)], [0.108, 0.104], n=5)
+    lib.sweep(p, DRESS, [(0, 0.0, 0.15), (0, 0.1, 0.03), (0, 0.24, -0.07)], [0.07, 0.14, 0.17], n=6)
+    lib.sweep(p, BAND, [(0, 0.0, 0.2), (0, -0.013, 0.232)], [0.108, 0.108], n=5)
     lib.sweep(p, SKINNY, [(0, -0.11, 0.45), (0, -0.16, 0.55)], 0.033, n=4)
 
 
 def _limbs(p, side):
     x = side
-    lib.sweep(p, DRESS, [(x * 0.1, -0.06, 0.40), (x * 0.17, -0.19, 0.21), (x * 0.06, -0.38, 0.07)], [0.052, 0.04, 0.03], n=4)
+    lib.sweep(p, DRESS, [(x * 0.1, -0.06, 0.40), (x * 0.17, -0.19, 0.21), (x * 0.035, -0.41, 0.045)], [0.052, 0.04, 0.03], n=4)
     p.box(SKINNY, (x * 0.028, -0.42, 0.035), (0.05, 0.06, 0.055))
     lib.sweep(p, STOCKING, [(x * 0.08, 0.03, 0.04), (x * 0.11, -0.25, 0.0), (x * 0.11, -0.17, -0.27)], [0.065, 0.042, 0.028], n=4)
     lib.sweep(p, BOOT, [(x * 0.11, -0.185, -0.23), (x * 0.11, -0.16, -0.32), (x * 0.11, -0.27, -0.345), (x * 0.11, -0.38, -0.30)],
@@ -85,7 +85,9 @@ def _hat(p):
     cone = [at(0, 0, 0.0), at(0, 0.005, 0.11), at(0, 0.035, 0.23), at(0, 0.12, 0.33), at(0, 0.23, 0.34)]
     lib.sweep(p, HAT, cone, [0.108, 0.076, 0.048, 0.026, 0.003], n=6)
     lib.sweep(p, BAND, [at(0, 0.0, 0.022), at(0, 0.002, 0.07)], [0.108, 0.095], n=6)
-    lib.block(p, "gold", (-0.028, -0.30, 0.70), (0.028, -0.275, 0.75))
+    # the buckle: on the front of the band, clear of the brim, leaning as the hat does
+    lib.skin(p, BUCKLE, [[at(x, y, z) for x, z in ((-0.026, 0.03), (0.026, 0.03), (0.026, 0.064), (-0.026, 0.064))]
+                         for y in (-0.097, -0.082)])
 
 
 def _hair(p):

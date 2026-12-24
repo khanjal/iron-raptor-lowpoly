@@ -135,7 +135,7 @@ class Halloween(unittest.TestCase):
         self.assertLess(len(every("GD_Witch_01")), 800)
 
     def test_a_carved_pumpkin_lets_its_candle_out(self):
-        eye = {"GD_Pumpkin_01": (-0.052, -0.13, 0.155), "GD_Pumpkin_02": (-0.06, -0.13, 0.155),
+        eye = {"GD_Pumpkin_01": (-0.052, -0.13, 0.155), "GD_Pumpkin_02": (-0.06, -0.13, 0.162),
                "GD_Pumpkin_03": (-0.052, -0.13, 0.158)}
         for aid in CARVED:
             light = markers(aid)["Light_Candle"]["position"]
@@ -152,6 +152,30 @@ class Halloween(unittest.TestCase):
             mount = touching.FLOOR if aid in ON_THE_FLOOR else touching.WALL if aid in ON_THE_WALL else None
             loose = touching.loose(pieces, mount) if mount else unjoined(pieces)
             self.assertEqual([(pieces[i].group, pieces[i].box[0]) for i in loose], [], f"{aid}: pieces touching nothing")
+
+    def test_the_witch_holds_together_without_her_broom_stick(self):
+        """A hand, boot or buckle that only meets the broom is not on her: without the stick there are two clusters, she and the bristles."""
+        pieces = touching.split("", every("GD_Witch_01"))
+        stick = max(pieces, key=lambda p: p.box[1][1] - p.box[0][1])
+        rest = [p for p in pieces if p is not stick]
+        clusters = 0
+        while rest:
+            loose = unjoined(rest)
+            rest, clusters = [rest[i] for i in loose], clusters + 1
+        self.assertEqual(clusters, 2)
+
+    def test_the_glow_stays_inside_the_pumpkin(self):
+        for aid in CARVED:
+            lowest = min(p[2] for tri in model(aid, ["Glow"])["Glow"] for p in tri)
+            self.assertGreater(lowest, 0.015, f"{aid}: the lit inside comes through the base")
+
+    def test_no_straw_comes_through_the_basket(self):
+        straws = [p for p in touching.split("", every("GD_EggBasket_01")) if len(p.faces) == 8]
+        self.assertGreater(len(straws), 10)
+        for straw in straws:
+            for face in straw.faces:
+                for x, y, z in face.tri:
+                    self.assertTrue(z > 0.087 or (x * x + y * y) ** 0.5 < 0.094, f"a straw at {(x, y, z)}")
 
     def test_the_candle_lights_its_own_part(self):
         for aid in CARVED:

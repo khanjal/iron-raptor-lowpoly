@@ -56194,28 +56194,28 @@
    "paintable": [
     {
      "part": "Threads",
-     "swatch": 62,
-     "hex": "#E6DFCF"
+     "swatch": 31,
+     "hex": "#B9B6B0"
     }
    ],
    "paints": [
     {
      "name": "Grey",
-     "hex": "#E6DFCF",
+     "hex": "#B9B6B0",
      "swap": {}
     },
     {
      "name": "Black",
      "hex": "#1B1B1E",
      "swap": {
-      "62": "#1B1B1E"
+      "31": "#1B1B1E"
      }
     },
     {
      "name": "Purple",
      "hex": "#5A2E6B",
      "swap": {
-      "62": "#5A2E6B"
+      "31": "#5A2E6B"
      }
     }
    ]
@@ -56243,7 +56243,7 @@
    "interactive": false,
    "triangles": 1990,
    "size": [
-    0.224,
+    0.222,
     0.219,
     0.222
    ],
@@ -56313,10 +56313,10 @@
     "egg",
     "festive",
     "holiday",
-    "lilac",
     "new",
     "painted",
     "pattern",
+    "purple",
     "red",
     "spring",
     "stripes"
@@ -56365,7 +56365,7 @@
      "swap": {}
     },
     {
-     "name": "Lilac",
+     "name": "Purple",
      "hex": "#6E4FA0",
      "swap": {
       "71": "#6E4FA0",
@@ -56394,11 +56394,11 @@
     "egg",
     "festive",
     "holiday",
-    "lilac",
     "new",
     "painted",
     "pattern",
     "pink",
+    "purple",
     "red",
     "spring",
     "zigzag"
@@ -56447,7 +56447,7 @@
      "swap": {}
     },
     {
-     "name": "Lilac",
+     "name": "Purple",
      "hex": "#6E4FA0",
      "swap": {
       "66": "#6E4FA0",
@@ -56477,10 +56477,10 @@
     "egg",
     "festive",
     "holiday",
-    "lilac",
     "new",
     "painted",
     "pattern",
+    "purple",
     "red",
     "spots",
     "spring",
@@ -56525,7 +56525,7 @@
      "swap": {}
     },
     {
-     "name": "Lilac",
+     "name": "Purple",
      "hex": "#6E4FA0",
      "swap": {
       "73": "#6E4FA0",
@@ -56554,10 +56554,10 @@
     "festive",
     "green",
     "holiday",
-    "lilac",
     "new",
     "painted",
     "pattern",
+    "purple",
     "red",
     "spring"
    ],
@@ -56605,7 +56605,7 @@
      "swap": {}
     },
     {
-     "name": "Lilac",
+     "name": "Purple",
      "hex": "#6E4FA0",
      "swap": {
       "72": "#6E4FA0",
@@ -56634,10 +56634,10 @@
     "egg",
     "festive",
     "holiday",
-    "lilac",
     "new",
     "painted",
     "pattern",
+    "purple",
     "red",
     "spring",
     "waves",
@@ -56687,7 +56687,7 @@
      "swap": {}
     },
     {
-     "name": "Lilac",
+     "name": "Purple",
      "hex": "#6E4FA0",
      "swap": {
       "6": "#6E4FA0",
@@ -56718,10 +56718,10 @@
     "festive",
     "gold",
     "holiday",
-    "lilac",
     "new",
     "painted",
     "pattern",
+    "purple",
     "red",
     "spring"
    ],
@@ -56769,7 +56769,7 @@
      "swap": {}
     },
     {
-     "name": "Lilac",
+     "name": "Purple",
      "hex": "#6E4FA0",
      "swap": {
       "57": "#6E4FA0",
@@ -57212,7 +57212,7 @@
      "hex": "#D4AF37"
     },
     {
-     "part": "Front jewels",
+     "part": "Front and back jewels",
      "swatch": 123,
      "hex": "#C8243A"
     },
@@ -57273,7 +57273,7 @@
    "triangles": 482,
    "size": [
     0.124,
-    0.319,
+    0.321,
     0.124
    ],
    "glb": "models/GD_PartyHat_01.glb",
@@ -57353,7 +57353,7 @@
    "triangles": 842,
    "size": [
     0.124,
-    0.319,
+    0.321,
     0.124
    ],
    "glb": "models/GD_PartyHat_02.glb",
@@ -57426,7 +57426,7 @@
    "triangles": 482,
    "size": [
     0.124,
-    0.319,
+    0.321,
     0.124
    ],
    "glb": "models/GD_PartyHat_03.glb",
@@ -58884,6 +58884,16 @@
      "part": "Face and hands",
      "swatch": 120,
      "hex": "#B5C24A"
+    },
+    {
+     "part": "Stockings",
+     "swatch": 56,
+     "hex": "#5E7F5A"
+    },
+    {
+     "part": "Band and belt",
+     "swatch": 81,
+     "hex": "#6E4FA0"
     }
    ],
    "paints": [
@@ -58898,7 +58908,9 @@
      "swap": {
       "121": "#1B1B1E",
       "100": "#1B1B1E",
-      "120": "#1B1B1E"
+      "120": "#1B1B1E",
+      "56": "#1B1B1E",
+      "81": "#1B1B1E"
      }
     },
     {
@@ -58907,7 +58919,9 @@
      "swap": {
       "121": "#9A3A38",
       "100": "#B9B6B0",
-      "120": "#B5C24A"
+      "120": "#B5C24A",
+      "56": "#5E7F5A",
+      "81": "#1B1B1E"
      }
     }
    ]

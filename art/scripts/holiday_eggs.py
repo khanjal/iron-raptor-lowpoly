@@ -129,7 +129,7 @@ def _weave(p):
 
 def _straw(p):
     rng = Random(6)
-    rows = [hol.ring(r, z, 12) for z, r in ((0.014, 0.064), (0.040, 0.091), (0.052, 0.062))]
+    rows = [hol.ring(r, z, 12) for z, r in ((0.014, 0.064), (0.040, 0.087), (0.052, 0.062))]
     hol.surface(p, rows, lambda _i, _j: "hay")
     hol.fan(p, "hay", rows[0], Vector((0, 0, 0.014)), flip=True)
     hol.fan(p, "hay", rows[-1], Vector((0, 0, 0.056)))
@@ -138,8 +138,8 @@ def _straw(p):
         inner = rng.uniform(0.035, 0.07)
         root = Vector((inner * cos(turn), inner * sin(turn), 0.047))
         aim = turn + rng.uniform(-0.9, 0.9)
-        reach = rng.uniform(0.085, 0.118)
-        tip = Vector((reach * cos(aim), reach * sin(aim), rng.uniform(0.062, 0.096)))
+        reach = rng.uniform(0.070, 0.088)                        # short of the weave, which is 0.093 across inside
+        tip = Vector((reach * cos(aim), reach * sin(aim), rng.uniform(0.060, 0.090)))
         lib.sweep(p, "straw", [root, tip], [0.0035, 0.0006], n=3)
 
 

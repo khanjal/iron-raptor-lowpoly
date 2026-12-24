@@ -124,7 +124,7 @@ def _party_hat(name, levels, paint_of, pompom, wave=None):
     hol.surface(p, [lining, rows[0]], lambda _i, _j: LINING)
     hol.fan(p, LINING, lining, Vector((0, 0, TALL - 0.008)), flip=True)
     hol.ball(p, pompom, (0, 0, TALL + 0.01), 0.019, n=8)
-    elastic = [(-(BASE - 0.002) * cos(pi * k / 10), 0, 0.006 - 0.125 * sin(pi * k / 10)) for k in range(11)]
+    elastic = [(-(BASE - 0.004) * cos(pi * k / 10), 0, 0.004 - 0.125 * sin(pi * k / 10)) for k in range(11)]
     lib.sweep(p, ELASTIC, elastic, 0.0012, n=3)
     return p
 
@@ -176,7 +176,8 @@ def crown():
 
     def paint_of(row, column):
         if row == 0 and column % 4 in (0, 3):
-            jewel = "berry_red" if column % 8 in (0, 7) else "label_blue"
+            pair = (column + 1) // 4 % 5                        # 0 the front pair, then round: mirrored pairs share a colour
+            jewel = "label_blue" if min(pair, 5 - pair) == 1 else "berry_red"
             return "gold", jewel
         return "gold"
 
