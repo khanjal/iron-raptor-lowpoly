@@ -14,9 +14,10 @@ from pathlib import Path
 import numpy as np
 
 # largest difference a thinned curve may have from the baked one, per property (degrees, file units = metres, factor, per cent)
-TOLERANCE = {b"Lcl Rotation": 0.02, b"Lcl Translation": 0.0001, b"Lcl Scaling": 0.0001, b"DeformPercent": 0.05}
-CONSTANT = {b"Lcl Rotation": 0.001, b"Lcl Translation": 0.00001, b"Lcl Scaling": 0.0001}
-REST = {b"Lcl Rotation": (0.0, 0.0, 0.0), b"Lcl Translation": (0.0, 0.0, 0.0), b"Lcl Scaling": (1.0, 1.0, 1.0)}
+MOVE, TURN, SIZE, SHAPE = b"Lcl Translation", b"Lcl Rotation", b"Lcl Scaling", b"DeformPercent"
+TOLERANCE = {TURN: 0.02, MOVE: 0.0001, SIZE: 0.0001, SHAPE: 0.05}
+CONSTANT = {TURN: 0.001, MOVE: 0.00001, SIZE: 0.0001}
+REST = {TURN: (0.0, 0.0, 0.0), MOVE: (0.0, 0.0, 0.0), SIZE: (1.0, 1.0, 1.0)}
 ADDERS = {"Z": "add_bool", "B": "add_bool", "C": "add_char", "Y": "add_int16", "I": "add_int32", "L": "add_int64", "F": "add_float32", "D": "add_float64",
           "R": "add_bytes", "S": "add_string", "i": "add_int32_array", "l": "add_int64_array", "f": "add_float32_array", "d": "add_float64_array",
           "b": "add_bool_array", "c": "add_byte_array"}
@@ -51,7 +52,7 @@ def _set_keys(curve, times, values):
         if elem is None:
             continue
         if elem.id == b"KeyTime":
-            elem.props[0] = array.array("q", times.tolist())
+            elem.props[0] = array.array(elem.props[0].typecode, times.tolist())      # int64 is "q" on Windows, "l" on Linux
         elif elem.id == b"KeyValueFloat":
             elem.props[0] = array.array(elem.props[0].typecode, values.tolist())
         elif elem.id == b"KeyAttrRefCount":
@@ -75,27 +76,36 @@ def _turn(angle, axis):
     return m
 
 
-def _posed(objects, links):
-    """Models whose own transform is not their bind pose (a file written while posed): a reader of the bind pose needs all their curves."""
-    parent = {c.props[1]: c.props[2] for c in links if c.props[0] == b"OO" and c.props[1] in objects and c.props[2] in objects
-              and objects[c.props[1]].id == b"Model" and objects[c.props[2]].id == b"Model"}
+def _bind_poses(objects):
+    """{model: its world matrix in the bind pose}."""
     bind = {}
     for pose in [o for o in objects.values() if o.id == b"Pose"]:
         for node in [e for e in pose.elems if e is not None and e.id == b"PoseNode"]:
             bind[_child(node, b"Node").props[0]] = np.array(_child(node, b"Matrix").props[0]).reshape(4, 4).T
-    posed = set()
+    return bind
+
+
+def _own_matrix(model):
+    """A Model's own transform as a matrix."""
+    rest = _rest_values(model)
+    own = np.eye(4)
+    own[:3, 3] = rest[MOVE]
+    for axis in (2, 1, 0):
+        own = own @ _turn(np.radians(rest[TURN][axis]), axis)
+    return own @ np.diag([*rest[SIZE], 1.0])
+
+
+def _posed(objects, links):
+    """Models whose own transform is not their bind pose (a file written while posed): a reader of the bind pose needs all their curves."""
+    parent = {c.props[1]: c.props[2] for c in links if c.props[0] == b"OO" and c.props[1] in objects and c.props[2] in objects
+              and objects[c.props[1]].id == b"Model" and objects[c.props[2]].id == b"Model"}
+    bind, posed = _bind_poses(objects), set()
     for uid, world in bind.items():
         above = parent.get(uid)
         if uid not in objects or (above is not None and above not in bind):
             continue
-        move, turn, size = (_rest_values(objects[uid])[p] for p in (b"Lcl Translation", b"Lcl Rotation", b"Lcl Scaling"))
-        own = np.eye(4)
-        own[:3, 3] = move
-        for axis in (2, 1, 0):
-            own = own @ _turn(np.radians(turn[axis]), axis)
-        own = own @ np.diag([*size, 1.0])
         local = world if above is None else np.linalg.inv(bind[above]) @ world
-        if np.abs(own - local).max() > 1e-3:
+        if np.abs(_own_matrix(objects[uid]) - local).max() > 1e-3:
             posed.add(uid)
     return posed
 
@@ -105,10 +115,18 @@ def _records(root):
     return top, {e.props[0]: e for e in top[b"Objects"].elems if e is not None}
 
 
-def slim_tree(root):
-    """Thin the curves of a parsed file in place."""
-    top, objects = _records(root)
-    links = [c for c in top[b"Connections"].elems if c is not None]
+def _keys(curve):
+    return (np.array(_child(curve, b"KeyTime").props[0], dtype=np.int64),
+            np.array(_child(curve, b"KeyValueFloat").props[0], dtype=np.float64))
+
+
+def _keep_ends(curve):
+    times, values = _keys(curve)
+    _set_keys(curve, times[[0, -1]], values[[0, -1]])
+
+
+def _animation(objects, links):
+    """What the curve nodes drive, the curves each holds and the layer each is in."""
     target, curves_of, layer_of = {}, defaultdict(list), {}
     for c in links:
         kind, child, parent = c.props[0], c.props[1], c.props[2]
@@ -122,38 +140,46 @@ def slim_tree(root):
                 layer_of[child] = parent
         elif record.id == b"AnimationCurve" and kind == b"OP":
             curves_of[parent].append((child, c.props[3]))
+    return target, curves_of, layer_of
+
+
+def _slim_curve(curve, prop, rest, posed):
+    """Thin one curve; False, and left as it was, when it only repeats the rest value."""
+    times, values = _keys(curve)
+    if rest is not None and np.ptp(values) <= CONSTANT[prop]:
+        if not posed and abs(values[0] - rest) <= CONSTANT[prop]:
+            return False
+        _keep_ends(curve)
+    else:
+        kept = thin(times.astype(np.float64), values, TOLERANCE.get(prop, TOLERANCE[SHAPE]))
+        _set_keys(curve, times[kept], values[kept])
+    return True
+
+
+def slim_tree(root):
+    """Thin the curves of a parsed file in place."""
+    top, objects = _records(root)
+    links = [c for c in top[b"Connections"].elems if c is not None]
+    target, curves_of, layer_of = _animation(objects, links)
     gone, spare = set(), {}
     posed = _posed(objects, links)
-    alive = defaultdict(int)          # curve nodes left in a layer
+    alive = set()                     # layers with a curve node left
     for node, curves in curves_of.items():
         model, prop = target[node]
-        rest = _rest_values(objects[model]) if prop in REST else None
-        left = 0
-        for curve_id, axis in curves:
-            curve = objects[curve_id]
-            times = np.array(_child(curve, b"KeyTime").props[0], dtype=np.int64)
-            values = np.array(_child(curve, b"KeyValueFloat").props[0], dtype=np.float64)
-            if rest is not None and np.ptp(values) <= CONSTANT[prop]:
-                if model not in posed and abs(values[0] - rest[prop][b"XYZ".index(axis[-1:])]) <= CONSTANT[prop]:
-                    spare.setdefault(layer_of.get(node), (node, curve_id))
-                    gone.add(curve_id)
-                    continue
-                kept = np.array([0, len(values) - 1])
-            else:
-                kept = thin(times.astype(np.float64), values, TOLERANCE.get(prop, TOLERANCE[b"DeformPercent"]))
-            _set_keys(curve, times[kept], values[kept])
-            left += 1
-        if left:
-            alive[layer_of.get(node)] += 1
+        rest = _rest_values(objects[model])[prop] if prop in REST else None
+        dropped = [curve_id for curve_id, axis in curves
+                   if not _slim_curve(objects[curve_id], prop, None if rest is None else rest[b"XYZ".index(axis[-1:])], model in posed)]
+        gone.update(dropped)
+        if dropped:
+            spare.setdefault(layer_of.get(node), (node, dropped[0]))
+        if len(dropped) < len(curves):
+            alive.add(layer_of.get(node))
         else:
             gone.add(node)
     for layer, (node, curve_id) in spare.items():          # a take keeps at least one curve, or an importer drops it
-        if not alive[layer]:
+        if layer not in alive:
             gone -= {node, curve_id}
-            curve = objects[curve_id]
-            times = np.array(_child(curve, b"KeyTime").props[0], dtype=np.int64)
-            values = np.array(_child(curve, b"KeyValueFloat").props[0], dtype=np.float64)
-            _set_keys(curve, times[[0, -1]], values[[0, -1]])
+            _keep_ends(objects[curve_id])
     top[b"Objects"].elems[:] = [e for e in top[b"Objects"].elems if e is None or e.props[0] not in gone]
     top[b"Connections"].elems[:] = [c for c in top[b"Connections"].elems if c is None or not (c.props[1] in gone or c.props[2] in gone)]
     _count(top)
