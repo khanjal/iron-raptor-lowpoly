@@ -444,6 +444,9 @@ def key_clip(rig, name, pose, frames):
     bpy.ops.object.mode_set(mode="POSE")
     gp_clips.reset(rig)
     gp_clips.REST_LOW = gp_clips.lowest_foot(rig)
+    if rig.get("soft_seat"):                               # measured before the first clip: it adds the seated shape every clip keys
+        gp_seat.fit(rig, gp_clips.SEATING)
+        gp_clips.reset(rig)
     action = bpy.data.actions.new(f"{rig.name}:{name}")
     rig.animation_data_create()
     rig.animation_data.action = action

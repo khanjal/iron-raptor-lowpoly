@@ -189,6 +189,7 @@ def build_into(key, coll):
     """One person of the cast in the given collection, without clips; returns its rig (tools/build_site_assets.py keys them and exports)."""
     recipe = RECIPES[key]
     mesh, rig, _scale = make(recipe, recipe["id"], coll)
+    rig["soft_seat"] = True
     first, others = OUTFITS.get(key, (None, {}))
     if others:
         option(mesh, first, 0, True)
@@ -205,6 +206,7 @@ def export(recipe, out, file_name=None, clips=None, **options):
     common.configure(reset=True, out=str(ROOT / "out"), glb=str(out), formats="glb", only={name})
     coll = common.fresh_collection(name)
     mesh, rig, scale = make(recipe, name, coll, **options)
+    rig["soft_seat"] = True
     for clip in CLIPS if clips is None else clips:
         fresh_people.key_clip(rig, clip, *gp_clips.CLIPS[clip])
     gp_clips.reset(rig)

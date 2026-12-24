@@ -39,10 +39,10 @@
   }
  },
  "GP_FarmerSpouse_01": {
-  "offset": 0.41349,
+  "offset": 0.41301,
   "seat": 0.45,
-  "chair": -0.0017,
-  "dangle": true,
+  "chair": -0.0022,
+  "dangle": false,
   "events": {
    "SitDown": {
     "seat": 1.0
@@ -53,10 +53,10 @@
   }
  },
  "GP_Farmer_01": {
-  "offset": 0.27549,
+  "offset": 0.26857,
   "seat": 0.45,
-  "chair": -0.0863,
-  "dangle": true,
+  "chair": -0.0932,
+  "dangle": false,
   "events": {
    "SitDown": {
     "seat": 1.0
@@ -70,7 +70,7 @@
   "offset": 0.26555,
   "seat": 0.45,
   "chair": -0.0475,
-  "dangle": true,
+  "dangle": false,
   "events": {
    "SitDown": {
     "seat": 1.0
@@ -109,9 +109,9 @@
   }
  },
  "GP_Mib_01": {
-  "offset": 0.26226,
+  "offset": 0.25911,
   "seat": 0.45,
-  "chair": -0.0848,
+  "chair": -0.0879,
   "dangle": false,
   "events": {
    "SitDown": {
@@ -123,9 +123,9 @@
   }
  },
  "GP_Nordic_01": {
-  "offset": 0.27393,
+  "offset": 0.27959,
   "seat": 0.45,
-  "chair": -0.0564,
+  "chair": -0.0508,
   "dangle": false,
   "events": {
    "SitDown": {
@@ -154,7 +154,7 @@
   "offset": 0.38845,
   "seat": 0.45,
   "chair": -0.0306,
-  "dangle": true,
+  "dangle": false,
   "events": {
    "SitDown": {
     "seat": 1.0
@@ -168,7 +168,7 @@
   "offset": 0.25714,
   "seat": 0.45,
   "chair": -0.0982,
-  "dangle": true,
+  "dangle": false,
   "events": {
    "SitDown": {
     "seat": 1.0
