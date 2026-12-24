@@ -106115,7 +106115,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2588,
+   "triangles": 2568,
    "size": [
     0.863,
     1.942,
@@ -106366,11 +106366,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2425,
+   "triangles": 2427,
    "size": [
-    0.985,
-    2.217,
-    0.414
+    0.976,
+    2.196,
+    0.41
    ],
    "glb": "models/GP_Nordic_03.glb",
    "thumb": "thumbs/GP_Nordic_03.png",
@@ -106400,35 +106400,35 @@
    ],
    "gaits": {
     "Walk": {
-     "speed": 2.15,
+     "speed": 2.13,
      "seconds": 0.9
     },
     "WalkFast": {
-     "speed": 2.86,
+     "speed": 2.84,
      "seconds": 0.7
     },
     "Jog": {
-     "speed": 3.22,
+     "speed": 3.19,
      "seconds": 0.6667
     },
     "PlayerWalk": {
-     "speed": 4.18,
+     "speed": 4.14,
      "seconds": 0.6333
     },
     "Run": {
-     "speed": 5.73,
+     "speed": 5.67,
      "seconds": 0.6333
     },
     "Sprint": {
-     "speed": 7.4,
+     "speed": 7.33,
      "seconds": 0.5333
     },
     "CrouchWalk": {
-     "speed": 2.15,
+     "speed": 2.13,
      "seconds": 0.5
     },
     "CarryWalk": {
-     "speed": 2.15,
+     "speed": 2.13,
      "seconds": 0.9
     }
    },
@@ -106848,11 +106848,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2506,
+   "triangles": 2526,
    "size": [
     0.832,
     1.866,
-    0.443
+    0.375
    ],
    "glb": "models/GP_Nordic_05.glb",
    "thumb": "thumbs/GP_Nordic_05.png",
@@ -107584,11 +107584,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2765,
+   "triangles": 2768,
    "size": [
     0.94,
     2.125,
-    0.475
+    0.444
    ],
    "glb": "models/GP_Nordic_08.glb",
    "thumb": "thumbs/GP_Nordic_08.png",
@@ -107824,7 +107824,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2708,
+   "triangles": 2712,
    "size": [
     0.841,
     1.896,

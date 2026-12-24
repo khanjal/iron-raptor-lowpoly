@@ -151,9 +151,9 @@
   }
  },
  "GP_Nordic_03": {
-  "offset": 0.28485,
+  "offset": 0.28579,
   "seat": 0.45,
-  "chair": -0.0521,
+  "chair": -0.0505,
   "dangle": false,
   "events": {
    "SitDown": {
@@ -221,9 +221,9 @@
   }
  },
  "GP_Nordic_08": {
-  "offset": 0.23719,
+  "offset": 0.28938,
   "seat": 0.45,
-  "chair": -0.1054,
+  "chair": -0.0532,
   "dangle": false,
   "events": {
    "SitDown": {
