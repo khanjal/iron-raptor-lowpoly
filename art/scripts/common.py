@@ -920,6 +920,17 @@ def option_groups(meshes):
     return list(groups.values())
 
 
+def _eyelids(rigs):
+    """{turn, shift} of the eyelids of a rig that has them, for a game that blinks them itself (pet_lids): degrees about each bone's +X, and metres
+    along its +Y, as the model stands (its root carries the dog's scale)."""
+    import pet_lids
+    for r in rigs:
+        bone = r.data.bones.get(pet_lids.NAMES[1])
+        if bone:
+            return {"turn": pet_lids.CLOSE, "shift": round(bone.length * r.matrix_world.to_scale().y, 4)}
+    return None
+
+
 def describe(coll):
     """Facts about a built collection, in Blender's axes (x right, y back, z up, front is -y), metres: triangles, the bounding box of the meshes in their exported pose,
     the moving-part objects (child meshes of the body: their name and origin, which is the pivot), the clips on a rig, the option groups (option_groups)
@@ -944,6 +955,9 @@ def describe(coll):
     info = {"triangles": tris, "bbox_min": [round(v, 4) for v in lo], "bbox_max": [round(v, 4) for v in hi], "rigged": bool(rigs), "clips": clips, "part_nodes": parts}
     if options:
         info["options"] = options
+    lids = _eyelids(rigs)
+    if lids:
+        info["eyelids"] = lids
     storeys = sorted((o for o in meshes if "storey" in o), key=lambda o: o["storey"])
     if storeys:
         info["storeys"] = [{"name": o["storey_name"], "node": plain(o.name)} for o in storeys]
