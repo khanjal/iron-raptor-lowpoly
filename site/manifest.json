@@ -180778,9 +180778,9 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 4172,
+   "triangles": 5284,
    "size": [
-    2.009,
+    2.028,
     2.0,
     1.993
    ],
@@ -181004,11 +181004,11 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 4888,
+   "triangles": 7204,
    "size": [
-    2.009,
+    2.028,
     2.0,
-    1.999
+    1.993
    ],
    "glb": "models/SP_Earth_Night_01.glb",
    "thumb": "thumbs/SP_Earth_Night_01.png",
