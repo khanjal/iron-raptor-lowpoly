@@ -68,8 +68,8 @@ def round_rings(*rows):
 
 
 SLEEVES = {
-    "leader": round_rings((-270, 3, "sleeve"), (-254, 3, "sleeve"), (-216, 3, "sleeve"), (-168, 3, "sleeve"), (-124, 3, "sleeve"), (-92, 2.8, "sleeve"),
-                          (-57, 2.6, "cuff"), (-55, 5.5, "cuff"), (-36, 5, "cuff"), (-33, -.6, "cuff")),
+    "leader": round_rings((-270, 4, "sleeve"), (-254, 4, "sleeve"), (-236, 4.2, "sleeve"), (-216, 4, "sleeve"), (-168, 4, "sleeve"), (-124, 4, "sleeve"), (-92, 3.8, "sleeve"),
+                          (-57, 3.2, "cuff"), (-55, 5.5, "cuff"), (-36, 5, "cuff"), (-33, -.6, "cuff")),
     "scout": round_rings((-270, 4, "sleeve"), (-254, 5, "sleeve"), (-216, 6.5, "sleeve"), (-168, 7, "sleeve"), (-124, 6, "sleeve"), (-92, 4.5, "sleeve"),
                          (-57, 3, "cuff"), (-55, 6.5, "cuff"), (-36, 5.5, "cuff"), (-33, -.6, "cuff")),
     # the coat's sleeve ends halfway down the forearm, turned up, as the medic's body wears it

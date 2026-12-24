@@ -83,6 +83,12 @@ export function handAfterPreset(hand, row) {
   return Object.fromEntries(Object.entries(hand).filter(([s]) => !row.swatches.has(s)));
 }
 
+// The hand-picked colors that go along to a model's partner (a body and its first-person hands): those of swatches it has a part for.
+export function carriedHand(hand, parts) {
+  const has = new Set(parts.flatMap(swatchesOf).map(String));
+  return Object.fromEntries(Object.entries(hand || {}).filter(([s]) => has.has(s)));
+}
+
 // What is painted: the style, under the presets, under the hand colors. A null hand color means "the model's own", whatever a preset says.
 export function shownSwap(style, presets, hand) {
   return Object.fromEntries(Object.entries({ ...style, ...presets, ...hand }).filter(([, hex]) => hex));
@@ -115,8 +121,9 @@ export class Panel {
   viewer = null;
   asset = null;
 
-  constructor({ onOpen, themes = () => ({}), common = () => [] }) {
+  constructor({ onOpen, onPartner = onOpen, themes = () => ({}), common = () => [] }) {
     this.onOpen = onOpen;
+    this.onPartner = onPartner;
     this.themes = themes;
     this.common = common;
     this._reset();
@@ -164,10 +171,28 @@ export class Panel {
       el('button', { class: 'pill', type: 'button', 'aria-current': v.id === a.id ? 'true' : 'false', onclick: () => this.onOpen(v.id) }, v.name)));
     $('v-variants').hidden = all.length === 0;
     if (had) list.querySelector('[aria-current="true"]')?.focus();
+    this.showPartner(a);
     this.syncVariation();
   }
 
-  // The model is loaded: build the controls. want = { paint, theme } from an old link.
+  // From a body to its first-person hands and back.
+  showPartner(a) {
+    const box = $('v-partner');
+    const had = box.contains(document.activeElement);
+    const to = a.hands || a.body;
+    const button = to && el('button', { class: 'pill', type: 'button', onclick: () => this.onPartner(to) }, a.hands ? 'First-person hands' : 'Whole body');
+    box.replaceChildren(...(button ? [button] : []));
+    box.hidden = !button;
+    if (had) button?.focus();
+  }
+
+  // The colors chosen now, as render's `want`: the preset by name and the hand-picked colors.
+  look() {
+    const paint = this.rows.map((r, i) => (this.chosen[i] ? r.presets[this.chosen[i]].name : null)).find(Boolean);
+    return { paint, hand: { ...this.hand } };
+  }
+
+  // The model is loaded: build the controls. want = { paint, theme } from an old link, or { paint, hand } carried from the partner.
   render(a, info, want = {}) {
     const v = this.viewer;
     this._reset();
@@ -177,6 +202,7 @@ export class Panel {
     this.rows = presetRows(a.paints);
     this.chosen = this.rows.map((r) => Math.max(0, r.presets.findIndex((p) => p.name === want.paint)));
     this.theme = (a.themes || []).some((t) => t.name === want.theme) ? want.theme : '';
+    this.hand = carriedHand(want.hand, this.parts);
     this.visible = v.visibleSwatches();
     this.buildStyles(a.themes || []);
     this.buildOptions();
@@ -248,7 +274,7 @@ export class Panel {
   }
 
   syncVariation() {
-    const shown = ['v-themes', 'v-variants'].some((id) => !$(id).hidden) || this.options.length > 0;
+    const shown = ['v-themes', 'v-partner', 'v-variants'].some((id) => !$(id).hidden) || this.options.length > 0;
     $('v-variation').hidden = !shown;
     $('v-variation-note').textContent = this.options.length > 4 ? this.options.length + ' choices' : 'changes the shape';
   }

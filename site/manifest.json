@@ -71631,11 +71631,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 3952,
+   "triangles": 3992,
    "size": [
     1.351,
     0.078,
-    0.085
+    0.086
    ],
    "glb": "models/FP_Grey_03.glb",
    "thumb": "thumbs/FP_Grey_03.png",

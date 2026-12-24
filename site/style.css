@@ -115,6 +115,8 @@ main { padding: 1rem; min-width: 0; }
 .chip-group { margin-bottom: .9rem; }
 .chips, .pills { display: flex; flex-wrap: wrap; gap: .35rem; }
 /* a building's storey can have dozens of doors */
+#v-partner { margin-bottom: .45rem; }
+#v-partner[hidden] { display: none; }
 .pills.scrolls { max-height: 9rem; overflow-y: auto; }
 #v-part-list.scrolls { max-height: 14rem; overflow-y: auto; }
 .chip {

@@ -1,6 +1,7 @@
 """The hands' data and joint names (art/scripts/fp_hands_looks.py), the hand drawn from them (cage_hands.py, no Blender) and the built pair's
 markers. How the skin looks is checked by looking."""
 
+import dataclasses
 import json
 import math
 import struct
@@ -111,6 +112,7 @@ class Hands(unittest.TestCase):
 
 
 GLB = ROOT / "site" / "models" / "FP_Grey_01.glb"
+PAIRS = [ROOT / "site" / "models" / f"FP_Grey_0{n}.glb" for n in range(1, 7)]
 POSES = ROOT / "art" / "data" / "fp_hand_poses.json"
 CREASE = .25    # the least area share of a finger's triangle in the Fist: it is shut inside a fully closed crease, where none sees it
 ONE_HANDED = ("HoldRim", "HoldUnder", "Tap", "Raise", "Lower")      # the slate is in one hand: every other clip does the same with both
@@ -203,8 +205,13 @@ def turned(one, other):
 
 
 class Markers(unittest.TestCase):
-    def test_the_six_nodes_hang_from_their_joints_with_z_out_of_the_skin(self):
-        gltf, blob = read_glb(GLB)
+    def test_the_six_nodes_hang_from_their_joints_with_z_out_of_the_surface(self):
+        for path in PAIRS:
+            with self.subTest(path.stem):
+                self.check_nodes(path)
+
+    def check_nodes(self, path):
+        gltf, blob = read_glb(path)
         nodes = gltf["nodes"]
         parents = {child: i for i, node in enumerate(nodes) for child in node.get("children", ())}
         named = {node.get("name"): i for i, node in enumerate(nodes)}
@@ -229,7 +236,12 @@ class Markers(unittest.TestCase):
                 self.assertGreater(ahead[0], .9)        # the left arm runs along +x
 
     def test_the_markers_lie_along_the_arm_in_order(self):
-        gltf, _blob = read_glb(GLB)
+        for path in PAIRS:
+            with self.subTest(path.stem):
+                self.check_order(path)
+
+    def check_order(self, path):
+        gltf, _blob = read_glb(path)
         nodes = gltf["nodes"]
         parents = {child: i for i, node in enumerate(nodes) for child in node.get("children", ())}
         named = {node.get("name"): i for i, node in enumerate(nodes)}
@@ -339,6 +351,121 @@ class Clips(unittest.TestCase):
                         first, second, third = (matrices[f"{digit}_0{n}_{side}"] for n in (1, 2, 3))
                         with self.subTest(clip=clip, digit=digit, side=side, key=key):
                             self.assertLessEqual(turned(second, third), turned(first, second) * 2 / 3 + 2)
+
+
+# rest x, from the wrist, past which the skin is not under the sleeve's mouth
+COVERED = {"FP_Grey_03": -.040, "FP_Grey_04": -.064, "FP_Grey_05": -.040, "FP_Grey_06": -.100}
+TWO_HANDED = ("HoldRim", "HoldUnder", "HoldSlate", "Tap", "Raise", "Lower")
+
+
+def parts_of(rig):
+    """The mesh's closed pieces as face lists, the largest first: the two hands, then any sleeves."""
+    top = list(range(len(rig.points)))
+
+    def find(i):
+        while top[i] != i:
+            top[i] = top[top[i]]
+            i = top[i]
+        return i
+
+    for face in rig.faces:
+        for i in face[1:]:
+            top[find(i)] = find(face[0])
+    pieces = {}
+    for face in rig.faces:
+        pieces.setdefault(find(face[0]), []).append(face)
+    return sorted(pieces.values(), key=len, reverse=True)
+
+
+def middle(points):
+    return tuple(sum(c) / len(points) for c in zip(*points))
+
+
+class Family(unittest.TestCase):
+    """The pairs of the other five Greys: the plain Grey's hands and movements, their own colors and sleeves."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.manifest = {a["id"]: a for a in json.loads((ROOT / "site" / "manifest.json").read_text(encoding="utf-8"))["assets"]}
+
+    def test_each_body_and_its_hands_name_each_other_and_show_the_same_presets(self):
+        for n in range(1, 7):
+            body, hands = self.manifest[f"GP_Grey_0{n}"], self.manifest[f"FP_Grey_0{n}"]
+            with self.subTest(n):
+                self.assertEqual((body["hands"], hands["body"]), (hands["id"], body["id"]))
+                self.assertEqual(sorted(hands["variants"]), [f"FP_Grey_0{k}" for k in range(1, 7) if k != n])
+                swatches = {p["swatch"]: p["part"] for p in body.get("paintable", [])}
+                for part in hands["paintable"]:
+                    self.assertEqual(swatches.get(part["swatch"]), part["part"])
+                theirs = {p["name"]: p["swap"] for p in body.get("paints", [])}
+                ours = {p["name"]: p["swap"] for p in hands.get("paints", [])}
+                self.assertEqual(list(ours), list(theirs))
+                for name, swap in ours.items():
+                    self.assertLessEqual(swap.items(), theirs[name].items(), name)
+
+    def test_joints_clips_and_poses_are_the_plain_pairs(self):
+        plain = glbrig.Model(GLB)
+        for path in PAIRS[1:]:
+            model = glbrig.Model(path)
+            with self.subTest(path.stem):
+                self.assertEqual((model.names, list(model.clips)), (plain.names, list(plain.clips)))
+                for clip in [None, *plain.clips]:
+                    for key in range(plain.keys(clip) if clip else 1):
+                        for one, other in zip(model.pose(clip, key), plain.pose(clip, key)):
+                            self.assertLess(max(abs(p - q) for a, b in zip(one, other) for p, q in zip(a, b)), 1e-5, (clip, key))
+
+    def test_the_skin_is_the_plain_pairs_and_the_sleeves_keep_to_the_budget(self):
+        def shape(rig, piece):
+            return sorted(sorted(tuple(round(c, 5) for c in rig.points[i]) for i in face) for face in piece)
+
+        plain = vr_check.load(GLB)[0]
+        hands = sorted(shape(plain, piece) for piece in parts_of(plain))
+        for path in PAIRS[1:]:
+            rig = vr_check.load(path)[0]
+            pieces = parts_of(rig)
+            with self.subTest(path.stem):
+                self.assertEqual(sorted(shape(rig, piece) for piece in pieces[:2]), hands)
+                self.assertEqual(len(pieces), 4 if path.stem in COVERED else 2)
+                self.assertTrue(2500 <= len(rig.faces) <= 4200, len(rig.faces))
+
+    def test_no_clip_takes_the_skin_or_the_other_hand_through_a_sleeve(self):
+        for name, mouth in COVERED.items():
+            path = ROOT / "site" / "models" / f"{name}.glb"
+            with self.subTest(name):
+                self.check_sleeves(glbrig.Model(path), vr_check.load(path)[0], mouth)
+
+    def check_sleeves(self, model, rig, mouth):
+        wrist = vr_check.joint_positions(model)["hand_l"]
+        pieces = parts_of(rig)
+        side_of = [("l" if rig.points[piece[0][0]][0] > 0 else "r") for piece in pieces]
+        hands = {side: piece for side, piece in zip(side_of[:2], pieces[:2])}
+        sleeves = {side: piece for side, piece in zip(side_of[2:], pieces[2:])}
+        covered, pushed, shares = {}, [], []
+        for side, faces in hands.items():
+            under = sorted({i for face in faces for i in face if abs(rig.points[i][0]) - wrist[0] < mouth})
+            covered[side] = under
+            for i in under:                                             # a point 1 mm further out (a hair along, so no ray runs in the plane of a ring), moved with the skin's own weights
+                x, y, z = rig.points[i]
+                length = math.hypot(y - wrist[1], z - wrist[2]) or 1.0
+                pushed.append((x + .00005, y + (y - wrist[1]) / length * .001, z + (z - wrist[2]) / length * .001))
+                shares.append(rig.shares[i])
+        order = covered["l"] + covered["r"]
+        outward = dataclasses.replace(rig, points=pushed, shares=shares)
+        for clip in [None, *model.clips]:
+            for key in range(model.keys(clip) if clip else 1):
+                matrices = dict(zip(model.names, model.pose(clip, key)))
+                moved, further = vr_check.posed(rig, matrices), dict(zip(order, vr_check.posed(outward, matrices)))
+                for side, sleeve in sleeves.items():
+                    cloth = [[moved[i] for i in face] for face in sleeve]
+                    with self.subTest(clip=clip, key=key, side=side):
+                        bare = sum(1 for i in covered[side]
+                                   if not any((glbrig.hit(moved[i], tuple(b - a for a, b in zip(moved[i], further[i])), t) or -1.0) > 0 for t in cloth))
+                        self.assertEqual(bare, 0, "skin through the cloth")
+                        if clip in TWO_HANDED:
+                            other = hands["r" if side == "l" else "l"]
+                            box = [(min(c), max(c)) for c in zip(*(p for t in cloth for p in t))]
+                            near = [p for p in (moved[i] for i in {i for f in other for i in f}) if all(lo <= v <= hi for v, (lo, hi) in zip(p, box))]
+                            self.assertFalse(any(vr_check.inside(p, cloth) for p in near), "the other hand in the sleeve")
 
 
 if __name__ == "__main__":

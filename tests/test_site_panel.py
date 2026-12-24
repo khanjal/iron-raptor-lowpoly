@@ -51,6 +51,12 @@ class PanelLogic(unittest.TestCase):
         self.assertEqual(["#A8641E"], dots(1, [66, 95]))
         self.assertFalse(self.run_js(f"presetShown(presetRows({json.dumps(paints)})[0], 1, new Set([95]))"))
 
+    def test_only_the_partners_own_swatches_carry_over(self):
+        parts = [{"part": "Suit", "swatch": 130}, {"part": "Skin", "swatch": 43, "with": [44]}]
+        hand = {"130": "#111111", "44": None, "19": "#222222"}
+        self.assertEqual({"130": "#111111", "44": None}, self.run_js(f"carriedHand({json.dumps(hand)}, {json.dumps(parts)})"))
+        self.assertEqual({}, self.run_js("carriedHand(undefined, [])"))
+
     def test_a_part_without_a_label_is_named_from_its_role(self):
         self.assertEqual(["Door FL", "Door freezer", "Glove box"], self.run_js("['Door_FL', 'DoorFreezer', 'GloveBox'].map(roleWords)"))
         self.assertEqual({"label": "Door FL", "group": "Door", "short": "Door FL"}, self.run_js("partNames('Door_FL')"))
