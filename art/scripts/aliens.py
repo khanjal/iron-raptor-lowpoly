@@ -29,14 +29,25 @@ def export(coll, name):
     out = common.out_dir() / "Assets" / "Art" / "Global" / "Aliens" / f"{name}.fbx"
     out.parent.mkdir(parents=True, exist_ok=True)
     bpy.ops.object.select_all(action="DESELECT")
-    common.apply_rig_scale(coll)
-    bpy.ops.export_scene.fbx(
-        filepath=str(out), collection=coll.name, object_types={"MESH", "ARMATURE"},
-        use_mesh_modifiers=False, mesh_smooth_type="FACE", axis_forward="-Z", axis_up="Y", global_scale=1.0,
-        apply_unit_scale=True, apply_scale_options="FBX_SCALE_ALL", bake_space_transform=False, add_leaf_bones=False,
-        use_armature_deform_only=False, primary_bone_axis="Y", secondary_bone_axis="X",
-        bake_anim=True, bake_anim_use_all_actions=False, bake_anim_use_nla_strips=True, bake_anim_force_startend_keying=True,
-        bake_anim_step=1.0, bake_anim_simplify_factor=0.0, path_mode="AUTO", embed_textures=False)
+    # the exporter skips muted tracks (stash_clip mutes them) and samples at the scene's rate, so both are set for the write and put back
+    tracks = [t for o in coll.all_objects if o.type == "ARMATURE" and o.animation_data for t in o.animation_data.nla_tracks]
+    sc = bpy.context.scene
+    saved = sc.render.fps, sc.render.fps_base, [t.mute for t in tracks]
+    sc.render.fps, sc.render.fps_base = common.GLB_FPS, 1.0
+    for t in tracks:
+        t.mute = False
+    try:
+        bpy.ops.export_scene.fbx(
+            filepath=str(out), collection=coll.name, object_types={"MESH", "ARMATURE"},
+            use_mesh_modifiers=False, mesh_smooth_type="FACE", axis_forward="-Z", axis_up="Y", global_scale=1.0,
+            apply_unit_scale=True, apply_scale_options="FBX_SCALE_ALL", bake_space_transform=False, add_leaf_bones=False,
+            use_armature_deform_only=False, primary_bone_axis="Y", secondary_bone_axis="X",
+            bake_anim=True, bake_anim_use_all_actions=False, bake_anim_use_nla_strips=True, bake_anim_force_startend_keying=True,
+            bake_anim_step=1.0, bake_anim_simplify_factor=0.0, path_mode="AUTO", embed_textures=False)
+    finally:
+        sc.render.fps, sc.render.fps_base = saved[:2]
+        for t, mute in zip(tracks, saved[2]):
+            t.mute = mute
     common.slim_fbx(out)
     return out
 

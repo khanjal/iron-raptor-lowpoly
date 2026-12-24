@@ -8,6 +8,7 @@ The first and last key of every curve that stays are exact. A blend shape keeps 
 import array
 import os
 import sys
+import tempfile
 from collections import defaultdict
 from pathlib import Path
 
@@ -16,6 +17,7 @@ import numpy as np
 # largest difference a thinned curve may have from the baked one, per property (degrees, file units = metres, factor, per cent)
 MOVE, TURN, SIZE, SHAPE = b"Lcl Translation", b"Lcl Rotation", b"Lcl Scaling", b"DeformPercent"
 TOLERANCE = {TURN: 0.02, MOVE: 0.0001, SIZE: 0.0001, SHAPE: 0.05}
+STEP = {TURN: 30.0}       # the most a value may change between two keys that stay: a reader turns 0 and 360 degrees into the same pose
 CONSTANT = {TURN: 0.001, MOVE: 0.00001, SIZE: 0.0001}
 REST = {TURN: (0.0, 0.0, 0.0), MOVE: (0.0, 0.0, 0.0), SIZE: (1.0, 1.0, 1.0)}
 ADDERS = {"Z": "add_bool", "B": "add_bool", "C": "add_char", "Y": "add_int16", "I": "add_int32", "L": "add_int64", "F": "add_float32", "D": "add_float64",
@@ -27,8 +29,9 @@ def _child(elem, name):
     return next((e for e in elem.elems if e is not None and e.id == name), None)
 
 
-def thin(times, values, tolerance):
-    """Indices of the keys to keep, so that straight lines between them stay within tolerance of every baked key."""
+def thin(times, values, tolerance, step=np.inf):
+    """Indices of the keys to keep, so that straight lines between them stay within tolerance of every baked key, and no two of them differ by more than
+    step (unless they were baked next to each other)."""
     last = len(values) - 1
     keep = np.zeros(last + 1, dtype=bool)
     keep[0] = keep[last] = True
@@ -42,8 +45,12 @@ def thin(times, values, tolerance):
         worst = int(off.argmax())
         if off[worst] > tolerance:
             middle = a + 1 + worst
-            keep[middle] = True
-            spans += [(a, middle), (middle, b)]
+        elif abs(values[b] - values[a]) > step:
+            middle = (a + b) // 2
+        else:
+            continue
+        keep[middle] = True
+        spans += [(a, middle), (middle, b)]
     return np.flatnonzero(keep)
 
 
@@ -151,7 +158,7 @@ def _slim_curve(curve, prop, rest, posed):
             return False
         _keep_ends(curve)
     else:
-        kept = thin(times.astype(np.float64), values, TOLERANCE.get(prop, TOLERANCE[SHAPE]))
+        kept = thin(times.astype(np.float64), values, TOLERANCE.get(prop, TOLERANCE[SHAPE]), STEP.get(prop, np.inf))
         _set_keys(curve, times[kept], values[kept])
     return True
 
@@ -228,8 +235,32 @@ def portable(root, fbx):
     return changed
 
 
+def _replace(path, write):
+    """write(temporary file beside path), then put that file in path's place, so path is never left half written."""
+    handle, temporary = tempfile.mkstemp(suffix=".fbx", dir=Path(path).resolve().parent)
+    os.close(handle)
+    try:
+        write(temporary)
+        os.replace(temporary, path)
+    finally:
+        Path(temporary).unlink(missing_ok=True)
+
+
 def slim(path, out=None):
-    """Rewrite one binary FBX (in place unless out is given): curves thinned, texture paths made relative."""
+    """Rewrite one binary FBX (in place unless out is given): curves thinned, texture paths made relative.
+
+    A failure raises RuntimeError. In place, the file is then removed, since as written it names this computer's folders; with out, path is left as it was
+    and out is not written."""
+    try:
+        _slim(path, out)
+    except Exception as error:
+        if out is None:
+            Path(path).unlink(missing_ok=True)
+        fate = "removed it, as it may hold this computer's folders" if out is None else "wrote nothing"
+        raise RuntimeError(f"FBX slimming of {Path(path).name} failed, {fate}: {error!r}") from error
+
+
+def _slim(path, out):
     from io_scene_fbx import encode_bin, parse_fbx
 
     def mutable(elem):
@@ -251,7 +282,7 @@ def slim(path, out=None):
     if curves:
         slim_tree(root)
     encode_bin.init_version(version)
-    encode_bin.write(str(out or path), encoded(root), version)
+    _replace(out or path, lambda temporary: encode_bin.write(temporary, encoded(root), version))
 
 
 if __name__ == "__main__":
