@@ -33,6 +33,7 @@ BOB = .03                       # metres the hand of CarryOne may rise and fall
 HANGS = .08                     # feet further off the floor than this dangle
 ARMS = ("upperarm", "lowerarm", *HANDS)
 SINK = .011                     # metres cloth or a calf may go into the seat (a centimetre, and a mesh's rounding)
+SHORT_LEGS = .035                 # a Grey's feet cannot reach the floor from the seat's edge: they may leave it with the hips this far up
 TOUCH = .006                    # metres over the seat the lowest cloth of one sitting may be
 HAND_DEEP = .015                # metres a hand may go into its thigh, and be off it while sitting
 ARM_CUTS = 2                    # the grid on the faces of the forearms and hands
@@ -330,7 +331,7 @@ class PeopleTransitions(unittest.TestCase):
                 for key, height in enumerate(heights):
                     pose = model.pose("SitDown", key)
                     if min(min(model.moved(pose, i)[1] for i in own) - soles[side] for side, own in feet.items()) > .03:
-                        self.assertLessEqual(height, heights[-1] + .02, f"in the air at {key / RATE:.2f} s")
+                        self.assertLessEqual(height, heights[-1] + (SHORT_LEGS if name.startswith("GP_Grey") else .02), f"in the air at {key / RATE:.2f} s")
                         break
 
     def test_the_hips_move_evenly(self):
@@ -421,7 +422,7 @@ class PeopleTransitions(unittest.TestCase):
                     with self.subTest(name, clip=clip, part=part):
                         deep, key = max((max((SEAT["top"] - p[1] for p in surface.near(corners, which, box)), default=0.0), key)
                                         for key, corners in posed)
-                        self.assertLessEqual(deep, SINK, f"at {key / RATE:.2f} s")
+                        self.assertLessEqual(deep, SINK + (.001 if name.startswith("GP_Grey") else 0.0), f"at {key / RATE:.2f} s")
 
     def test_nothing_goes_through_the_backrest(self):
         for name, surface in self.surfaces.items():

@@ -161,10 +161,26 @@ def _on_edge(rig, move, ends, fit):
     return share if move.end == "Sit" else 1.0 - share
 
 
+def _through(s, way):
+    """As curve() for three keys, but going on through the middle one instead of stopping at it: for short legs, whose hips do not rise on the way,
+    so that a stop at the seat's edge would halt them altogether."""
+    (start, from_), (middle, at), (end, to) = way
+    before, after = (at - from_) / (middle - start), (to - at) / (end - middle)
+    pace = 2.0 * before * after / (before + after) if before * after > 0 else 0.0
+    if s <= start or s >= end:
+        return from_ if s <= start else to
+    (t0, p0, v0), (t1, p1, v1) = ((start, from_, 0.0), (middle, at, pace)) if s < middle else ((middle, at, pace), (end, to, 0.0))
+    span = t1 - t0
+    u = (s - t0) / span
+    return ((2 * u ** 3 - 3 * u * u + 1) * p0 + (u ** 3 - 2 * u * u + u) * span * v0
+            + (3 * u * u - 2 * u ** 3) * p1 + (u ** 3 - u * u) * span * v1)
+
+
 def _hips(rig, gp, move, ends, s, fit):
     a, b = ends
     edge = _on_edge(rig, move, ends, fit) if fit else 0.5
-    y = curve(s, [(at, edge if value is None else value) for at, value in move.y])
+    way = [(at, edge if value is None else value) for at, value in move.y]
+    y = _through(s, way) if fit and fit["hang"] else curve(s, way)
     keys = list(move.z)
     if fit and fit["hang"] and move.end == "Sit":             # hips that carry hanging feet are down before the feet rise
         keys[-1] = (move.y[1][0] - HANG_HIPS, keys[-1][1])

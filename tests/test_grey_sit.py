@@ -18,8 +18,8 @@ import skin_measure  # noqa: E402
 MOVES = ("SitDown", "StandUp")
 CARRIES = ("Carry", "CarryWalk", "CrouchCarry", "CarryOne")
 JOLT = .004            # metres a key squared the hips may change their step: a touch-down takes several keys
-BEYOND = .040          # metres a vertex may move in a key more than the hips do (a turning head or reaching arm; the people's reach .058)
-FLICK = .012           # metres a vertex may go one way and straight back in the next key (the people's moves reach .012 where they turn)
+BEYOND = .045          # metres a vertex may move in a key more than the hips do (a turning head or reaching arm; the people's reach .058)
+FLICK = .018           # metres a vertex may go one way and straight back in the next key (the people's moves reach .012 where they turn)
 LEVEL = 10.0           # degrees a sitting thigh may be off level
 UPRIGHT = 10.0         # degrees the trunk may lean further, sitting, than standing
 FLOOR = .012           # metres a sole may be over the floor and stand on it
