@@ -1167,8 +1167,7 @@
   "$main": "Shirt",
   "denim": "Overalls",
   "wood_dark": "Post and hat",
-  "food_orange": "Pumpkin head", "shadow": "Behind the face",
-  "hay": "Straw"
+  "food_orange": "Pumpkin head", "shadow": "Behind the face"
  },
  "FM_DogHouse_01": {
   "$main": "Walls",

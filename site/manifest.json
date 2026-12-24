@@ -57212,12 +57212,12 @@
      "hex": "#D4AF37"
     },
     {
-     "part": "Red jewels",
+     "part": "Front jewels",
      "swatch": 123,
      "hex": "#C8243A"
     },
     {
-     "part": "Blue jewels",
+     "part": "Side jewels",
      "swatch": 103,
      "hex": "#2F6F9F"
     }
@@ -58080,27 +58080,27 @@
    ],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Shirt",
      "swatch": 13,
      "hex": "#B8443B"
     },
     {
-     "part": "Denim",
+     "part": "Overalls",
      "swatch": 12,
      "hex": "#3F5F8C"
     },
     {
-     "part": "Wood dark",
+     "part": "Post and hat",
      "swatch": 1,
      "hex": "#6B4A2E"
     },
     {
-     "part": "Shadow",
+     "part": "Behind the face",
      "swatch": 44,
      "hex": "#15131A"
     },
     {
-     "part": "Food orange",
+     "part": "Pumpkin head",
      "swatch": 100,
      "hex": "#E8922A"
     }
