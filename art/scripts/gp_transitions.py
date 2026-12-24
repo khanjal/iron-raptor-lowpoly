@@ -26,6 +26,8 @@ ARMS = ("upperarm", "lowerarm", "hand")
 SPREAD = 4                # keys either side over which a correction is carried, so that nothing jumps
 EASE = 6                  # keys over which the arms leave Idle's hanging and come back to it
 ON_EDGE = 0.05            # metres the hips are ahead of the seat's front edge when they meet it, so that the thighs never cross it
+HANG_EARLY = 0.17         # seconds before the hips meet the seat's edge from which short legs' feet may rise
+HANG_HIPS = 0.17          # seconds before that at which their hips are down, so that the feet do not leave the floor under high hips
 LEGS = tuple(f"{bone}_{side}" for side in "lr" for bone in ("thigh", "calf", "foot", "ball"))
 # the lean of the trunk and how it is shared down the back; the neck and head take some of it back, so the face stays ahead
 BACK = (("pelvis", 0.45), ("spine_01", 0.25), ("spine_02", 0.2), ("spine_03", 0.1))
@@ -156,7 +158,10 @@ def _hips(rig, gp, move, ends, s, fit):
     a, b = ends
     edge = _on_edge(rig, move, ends, fit) if fit else 0.5
     y = curve(s, [(at, edge if value is None else value) for at, value in move.y])
-    z = curve(s, list(move.z))
+    keys = list(move.z)
+    if fit and fit["hang"] and move.end == "Sit":             # hips that carry hanging feet are down before the feet rise
+        keys[-1] = (move.y[1][0] - HANG_HIPS, keys[-1][1])
+    z = curve(s, keys)
     hip = Vector((0.0, a["hip"].y + (b["hip"].y - a["hip"].y) * y, a["hip"].z + (b["hip"].z - a["hip"].z) * z))
     gp.turn(rig, "pelvis", shift=hip - rig.pose.bones["pelvis"].head)
 
@@ -184,6 +189,9 @@ def _legs(rig, gp, move, ends, s, fit, extra):
     if extra or not fit:
         return None
     on_seat = s >= move.z[-1][0] if move.end == "Sit" else s <= move.z[0][0]
+    if fit["hang"]:                                           # feet that never reach the floor are up wherever the hips are at the seat's edge
+        edge = move.y[1][0]
+        on_seat = s >= edge - HANG_EARLY if move.end == "Sit" else s <= edge
     return _ride_over(rig, gp, fit, curve(s, list(move.pressed)), ankles, (dangle and on_seat, sitting), plant)
 
 

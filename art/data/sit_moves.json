@@ -108,6 +108,90 @@
    }
   }
  },
+ "GP_Grey_01": {
+  "offset": 0.26681,
+  "seat": 0.45,
+  "chair": -0.0071,
+  "dangle": true,
+  "events": {
+   "SitDown": {
+    "seat": 1.0
+   },
+   "StandUp": {
+    "off": 0.68
+   }
+  }
+ },
+ "GP_Grey_02": {
+  "offset": 0.24084,
+  "seat": 0.45,
+  "chair": -0.0647,
+  "dangle": true,
+  "events": {
+   "SitDown": {
+    "seat": 1.0
+   },
+   "StandUp": {
+    "off": 0.68
+   }
+  }
+ },
+ "GP_Grey_03": {
+  "offset": 0.27289,
+  "seat": 0.45,
+  "chair": 0.004,
+  "dangle": false,
+  "events": {
+   "SitDown": {
+    "seat": 1.0
+   },
+   "StandUp": {
+    "off": 0.68
+   }
+  }
+ },
+ "GP_Grey_04": {
+  "offset": 0.2368,
+  "seat": 0.45,
+  "chair": -0.1344,
+  "dangle": true,
+  "events": {
+   "SitDown": {
+    "seat": 1.0
+   },
+   "StandUp": {
+    "off": 0.68
+   }
+  }
+ },
+ "GP_Grey_05": {
+  "offset": 0.25459,
+  "seat": 0.45,
+  "chair": -0.0349,
+  "dangle": true,
+  "events": {
+   "SitDown": {
+    "seat": 1.0
+   },
+   "StandUp": {
+    "off": 0.68
+   }
+  }
+ },
+ "GP_Grey_06": {
+  "offset": 0.283,
+  "seat": 0.45,
+  "chair": -0.1046,
+  "dangle": true,
+  "events": {
+   "SitDown": {
+    "seat": 1.0
+   },
+   "StandUp": {
+    "off": 0.68
+   }
+  }
+ },
  "GP_Mib_01": {
   "offset": 0.25911,
   "seat": 0.45,

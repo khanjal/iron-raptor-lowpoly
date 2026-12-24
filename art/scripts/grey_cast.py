@@ -143,6 +143,7 @@ def draw(key, coll, scheme=0, dressed=True):
     body, parts, _head = grey_forms.bare(form, skin)
     humanoid_rig.add_eyes(rig, fresh_people.grown_eyes(body.eyes, 1.0))
     humanoid_rig.add_hand_slots(rig)
+    fresh_people.seat_grey(rig)
     pieces = [getattr(grey_clothes, f"{key}_{name}")(form, body, wear) for name in WEARS[key]] if dressed else []
     if any(piece.skirted for piece in pieces):
         rig["skirted"] = True                              # crouches less deeply and runs with a shorter stride (gp_clips.py)

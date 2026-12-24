@@ -40,6 +40,7 @@ CELL = .08                      # the side of the cells the triangles are sorted
 BAND = .06                      # the bottom: bands this deep, front to back, 12 cm either side of the hip joint
 BANDS = (-.12, -.06, 0.0, .06)
 ROUNDED = .03                   # the rearmost band: metres a rounded bottom may be over the seat
+BARE = .1                        # metres over the seat: what hangs this high in the rearmost band is the back, not the bottom
 BOTTOM_HALF = .15               # and this far either side of the middle
 GROWN = 1.7                     # the bands of someone shorter than this are smaller, as they are
 HEIGHTS = {a["id"]: a["size"][1] for a in PEOPLE}
@@ -428,7 +429,10 @@ class PeopleTransitions(unittest.TestCase):
                 size = min(1.0, HEIGHTS[name.split("#")[0]] / GROWN)             # a child's bottom is as much smaller
                 for start in BANDS:
                     box = (-BOTTOM_HALF, BOTTOM_HALF), (0.0, SEAT["top"] + .2), (hip + start * size, hip + (start + BAND) * size)
-                    low = min(p[1] for p in surface.near(corners, cloth_but_head, box))
+                    low = min((p[1] for p in surface.near(corners, cloth_but_head, box)), default=None)
+                    if start == BANDS[0] and (low is None or low > SEAT["top"] + BARE):   # a lean one ends before the rearmost band: only its back is there
+                        continue
+                    self.assertIsNotNone(low, f"nothing {start * 100:+.0f} cm from the hip")
                     top = SEAT["top"] + (ROUNDED if start == BANDS[0] else .002)        # behind, the bottom curves up
                     self.assertTrue(SEAT["top"] - SINK <= low <= top, f"{start * 100:+.0f} cm from the hip: {low:.3f}")
 

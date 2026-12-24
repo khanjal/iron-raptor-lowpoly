@@ -438,6 +438,12 @@ CAST = {
 }
 
 
+def seat_grey(rig):
+    """What the shared clips need to know of a Grey: it sits on the seat as the people do (gp_seat.py), and holds a crate with its own grip."""
+    rig["soft_seat"] = True
+    rig["grip"] = "grip_grey"
+
+
 def key_clip(rig, name, pose, frames):
     """Key one of the shared clips on this rig."""
     bpy.context.view_layer.objects.active = rig
@@ -502,6 +508,8 @@ def assemble(key, coll):
     body.s.grow_head(head_size, marks=getattr(body, "grown_marks", False))
     humanoid_rig.add_eyes(rig, grown_eyes(body.eyes, head_size))
     humanoid_rig.add_hand_slots(rig)
+    if key == "grey":
+        seat_grey(rig)
     mesh = body.s.make(pid, coll)
     quadruped_rig.bind(mesh, rig)
     top = max(v.co.z for v in mesh.data.vertices)

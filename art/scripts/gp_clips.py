@@ -180,7 +180,7 @@ def held_crate(rig, t, chest=None):
             turn(rig, spine, x=lean + 0.6 * breath)
     out, ahead, over = CRATE
     for side, sgn in (("l", 1), ("r", -1)):
-        kit_hands.close(rig, sgn, "grip")
+        kit_hands.close(rig, sgn, rig.get("grip", "grip"))
         at = Vector((0.0, ahead, rig.pose.bones["thigh_l"].head.z + over)) if chest is None else rig.pose.bones["spine_03"].head + chest
         wrist = Vector((sgn * out, at.y, at.z + 0.004 * breath))
         forward = Matrix.Rotation(math.radians(sgn * 80), 3, "Y") @ Matrix.Rotation(math.radians(-sgn * 90), 3, "Z")     # palms facing each other
@@ -222,7 +222,7 @@ def _one_arm_body(rig, t):
     kit_hands.close(rig, 1, "relaxed")
     arm(rig, "l", 1, 72 + 1.5 * breath, swing=-4 + 2 * sway, bend=-14 + 2 * breath)
     turn(rig, "clavicle_r", y=-2.5 * breath)
-    kit_hands.close(rig, -1, "grip")
+    kit_hands.close(rig, -1, rig.get("grip", "grip"))
     arm(rig, "r", -1, 74, swing=-3, bend=-8)
 
 
@@ -232,7 +232,7 @@ ONE_AHEAD = 0.27                                   # the carrying hand in front 
 SHORT = 0.004                                      # metres the carrying wrist may miss its place by
 # The ways a carrying arm is tried, the plainest first: (the wrist out from under its shoulder, armature units; the part of the reach it hangs below the
 # shoulder; which way the elbow turns, 0 straight out)
-CARRY = tuple((out, low, elbow) for low in (0.8, 0.65, 0.5) for out in (0.04, 0.09, 0.14, 0.2, 0.26) for elbow in (0.25, -0.5, 1.0))
+CARRY = tuple((out, low, elbow) for low in (0.8, 0.65, 0.5, 0.3) for out in (0.04, 0.09, 0.14, 0.2, 0.26) for elbow in (0.25, -0.5, 1.0))   # (0.3: short arms)
 
 
 def carry_ahead(rig):
