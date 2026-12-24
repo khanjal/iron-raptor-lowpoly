@@ -22,8 +22,8 @@ JOINTS = {"GD_StringLights_01": (((-1.0, 0, 0), (-1, 0, 0)), ((1.0, 0, 0), (1, 0
           "GD_StringLights_03": (((0, 0, 0), (-1, 0, 0)),),
           "GD_Bunting_01": (((-1.0, 0, 0), (-1, 0, 0)), ((1.0, 0, 0), (1, 0, 0)))}
 # the part that glows and the markers that stand for it
-GLOWING = {"GD_StringLights_01": ("Bulbs", "Light_Bulbs"), "GD_StringLights_02": ("Bulbs", "Light_Bulbs"),
-           "GD_StringLights_03": ("Bulbs", "Light_Bulbs"), "GD_ChristmasTree_01": ("Lights", "Light_Lights")}
+GLOWING = {"GD_StringLights_01": "Light_Bulbs", "GD_StringLights_02": "Light_Bulbs", "GD_StringLights_03": "Light_Bulbs"}
+TREE_GLOWS = ("Light_Lights_Low", "Light_Lights_Middle", "Light_Lights_High")
 STAR = (0.0, 0.0, 1.475)
 
 
@@ -75,10 +75,17 @@ class Solids(unittest.TestCase):
 
 class Markers(unittest.TestCase):
     def test_each_glowing_group_has_a_light_in_it(self):
-        for aid, (part, name) in GLOWING.items():
-            corners = [p for tri in model(aid, [part])[part] for p in tri]
+        for aid, name in GLOWING.items():
+            corners = [p for tri in model(aid, ["Bulbs"])["Bulbs"] for p in tri]
             at = markers(aid)[name]["position"]
             self.assertLess(min(sum(v * v for v in sub(p, at)) for p in corners) ** 0.5, 0.03, f"{aid}: {name} is in no bulb")
+
+    def test_the_trees_lights_are_deep_among_its_bulbs(self):
+        corners = [p for tri in model("GD_ChristmasTree_01", ["Lights"])["Lights"] for p in tri]
+        for name in TREE_GLOWS:
+            at = markers("GD_ChristmasTree_01")[name]["position"]
+            self.assertLess((at[0] ** 2 + at[1] ** 2) ** 0.5, 0.12, f"{name} is near the outside")
+            self.assertTrue(min(p[2] for p in corners) < at[2] < max(p[2] for p in corners), f"{name} is above or below the lights")
 
     def test_the_star_has_its_own_light(self):
         self.assertLess(max(abs(v) for v in sub(markers("GD_ChristmasTree_01")["Light_Star"]["position"], STAR)), 0.01)

@@ -10,6 +10,7 @@ import leaf_lib
 from mathutils import Vector
 
 FOLDER = "Decor"
+SHINE = 1.0                       # a colored bulb lit in the viewer: its own color, not brightened past it
 NEEDLES = leaf_lib.Foliage(floor=-10.0, base=-10.0)          # no floor to keep the leaves above: a wreath's origin is at its middle
 GREENS = (("pine", "leaf_dark"), ("leaf_dark", "plant_green"), ("pine", "plant_green"))
 
