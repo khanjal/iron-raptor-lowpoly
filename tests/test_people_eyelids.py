@@ -21,6 +21,8 @@ OFF = 0.5                      # degrees
 SWEEP = (0.0, 20.0, 40.0, 60.0, 80.0, 100.0, 120.0, 140.0, CLOSE)
 TILTS = (0.0, 20.0, -20.0)     # degrees off the way the eye looks, across and up
 WHITE = "label_white"
+FLAT = 0.0025                  # m: how far the shut lid may stand in front of the eye it covers
+LARGER = 1.12                  # of the eye's width and height: the most of a shut lid that may show
 AROUND = 0.03                  # m: the head's faces this near an eye's middle are the skin round it
 # directions from which a lid might be seen: all round, but not from underneath the chin
 SEEN_FROM = [(math.cos(up) * math.sin(yaw), math.sin(up), math.cos(up) * math.cos(yaw))
@@ -191,6 +193,32 @@ class Eyelids(unittest.TestCase):
                     lid = [face.corners(n) for n in face.lids[bone]]
                     self.assertEqual([p for p in points if blocked(p, way, lid)], [], "the open lid is over the eye")
                     self.assertEqual(self.bare(face, bone, CLOSE, False)[1], 0.0)
+
+    def test_a_shut_lid_is_little_larger_than_the_eye(self):
+        for name, face in self.faces.items():
+            for bone in BONES:
+                with self.subTest(name, bone=bone):
+                    points, box = face.eye(bone)
+                    at, (side, way, _) = frame(face.model, bone)
+                    shown = min(glbrig.dot(p, way) for p in points)          # what of the lid stands in front of the white is what is seen
+                    lid = [turned(face.model.points[i], at, side, CLOSE) for n in face.lids[bone] for i in face.model.faces[n]]
+                    seen = [p for p in lid if glbrig.dot(p, way) > shown]
+                    eye = [p for n in face.head if face.of_the_eye(n, box) for p in face.corners(n)
+                           if face.model.swatches[n] in LASHES and glbrig.dot(p, way) > shown] + points
+                    for k in (0, 1):
+                        size = [max(p[k] for p in group) - min(p[k] for p in group) for group in (seen, eye)]
+                        self.assertLessEqual(size[0], size[1] * LARGER + 0.0001, "wider" if k == 0 else "taller")
+
+    def test_a_shut_lid_lies_flat_on_the_eye(self):
+        for name, face in self.faces.items():
+            for bone in BONES:
+                with self.subTest(name, bone=bone):
+                    points, box = face.eye(bone)
+                    at, (side, way, _) = frame(face.model, bone)
+                    line = [p for n in face.head if face.of_the_eye(n, box) and face.model.swatches[n] in LASHES for p in face.corners(n)]
+                    eye = max(glbrig.dot(p, way) for p in points + line)
+                    lid = max(glbrig.dot(turned(face.model.points[i], at, side, CLOSE), way) for n in face.lids[bone] for i in face.model.faces[n])
+                    self.assertLessEqual(lid - eye, FLAT, "the shut lid stands out like a box")
 
     def test_shutting_a_lid_cuts_through_no_brow_glasses_hair_or_nose(self):
         for name, face in self.faces.items():

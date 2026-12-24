@@ -1,8 +1,8 @@
-"""The people's eyelids: two bones, eyelid_l and eyelid_r (children of Head), each with a thin curved cap in the person's own skin and a dark lash line at
+"""The people's eyelids: two bones, eyelid_l and eyelid_r (children of Head), each with a thin cap in the person's own skin and a dark lash line at
 its lower edge. Same names, sense and angle as the dogs' lids.
 
-A cap is a slice of a barrel whose axis is the bone's X (across the eye), so it stays on the same surface as it turns: at rest (open) it lies inside the
-skull, above and behind the eye; turned by CLOSE degrees it covers the eye, its ends and top edge sunk in the lids that are already drawn."""
+A cap is drawn as it looks shut, lying low over the eye with its outer and upper edges run into the face, and then turned CLOSE degrees about the bone's X
+(across the eye) to where it rests: inside the skull, above and behind the eye. Turned by the same angle it comes back over the eye."""
 
 import math
 
@@ -11,13 +11,15 @@ from mathutils import Vector
 
 CLOSE = 160.0                  # degrees about the bone's +X that shut the eye; the same on every person
 NAMES = {1: "eyelid_l", -1: "eyelid_r"}            # by side (+X is the person's left)
-RADIUS = .022                  # m as built: the barrel's radius
-OVER = .0075                   # how far in front of the eye's plane the shut lid is where the open eye's upper line ends (that line is .007 proud)
-WIDE = 1.34                    # the cap's half width, in half widths of the eye's white
-# (share of the half width, of the reach downwards, of the reach upwards): an almond
-COLUMNS = ((-1.0, .2, .2), (-.86, .6, .72), (-.52, 1.0, .96), (0.0, 1.0, 1.0), (.52, 1.0, .96), (.86, .6, .72), (1.0, .2, .2))
-LINE = .007                    # how far in front of the face the open eye's upper line stands (kit_body.calm_eye, nordic_body.eye)
-LASH = 7.0                     # degrees of the barrel: the strip along the lower edge that is the lash line
+DEPTH = .016                    # m as built: the hinge behind the eye's plane; small, so that the lid stays low under the brow on its way down
+LIFT = .0025                    # how far in front of the eye's plane the shut lid lies: just over the open eye's upper line
+LINE = .0018                    # the most that line stands in front of the plane (kit_body.calm_eye, nordic_body.eye)
+WIDE = 1.3                     # the cap's half width, in half widths of the eye's white
+# (share of the half width, of the reach downwards, of the reach upwards, of LIFT): an almond; the two ends lie on the face and take ENDS instead
+COLUMNS = ((-1.0, 0, 0, 0), (-.9, .55, .7, .7), (-.55, 1.0, .96, 1.0), (0.0, 1.0, 1.0, 1.0), (.55, 1.0, .96, 1.0), (.9, .55, .7, .7), (1.0, 0, 0, 0))
+LASH = .0022                    # m: the strip along the lower edge that is the lash line
+ENDS = (-1.0, -.5, 0.0, .5, 1.0)             # the rows of the two ends, spread evenly so that no point lies in line with its neighbors
+SINK = .0002                    # m: how far an edge of the lid goes under the face
 STEM = .015                    # the bone's length
 
 
@@ -25,38 +27,67 @@ def mirrored(v):
     return Vector((-v.x, v.y, v.z))
 
 
-def add(figure, left, right, colours, radius=RADIUS):
+def _back(v, across, way, up):
+    """A point from the hinge, shut, from where it rests."""
+    along, ahead, above = v.dot(across), v.dot(way), v.dot(up)
+    a, r = math.atan2(above, ahead) - math.radians(CLOSE), math.hypot(ahead, above)
+    return across * along + (way * math.cos(a) + up * math.sin(a)) * r
+
+
+def facing(hit, x, z, y):
+    """The way the face looks at (x, z), where it lies at about y."""
+    d = .001
+    return Vector(((hit(x + d, z, y) - hit(x - d, z, y)) / (2 * d), -1.0, (hit(x, z + d, y) - hit(x, z - d, y)) / (2 * d))).normalized()
+
+
+def add(figure, left, right, colours):
     """Draw both lids, open, on the figure's Skin and note their bones. left, right: each eye as (middle on its plane, the way that plane looks, the way
-    across it towards +X, half width of the white, half height to cover, height of the upper line above the middle). colours: (skin, lash line).
-    radius: the barrel's; a smaller one swings lower over the eye on its way down, for a brow that sits close.
+    across it towards +X, half width of the white, half height to cover, the face: hit(x, z, fallback)). colours: (skin, lash line).
     The two are exact mirrors of one another, on the mean of the two eyes' ways and whichever plane stands further forward."""
-    at, way, across, wide, high, line = left
+    at, way, across, wide, high, hit = left
     way = (way.normalized() + mirrored(right[1].normalized())).normalized()
     across = (across - way * across.dot(way)).normalized()
     at = Vector((at.x, min(at.y, right[0].y), at.z))
-    front = OVER + radius - math.sqrt(radius ** 2 - line ** 2)
-    # the eye's plates stand straight forward from a face that leans away, so the lid is moved across to lie over the line, not over the plane's middle
-    hinge = at - way * (radius - front) - across * (LINE * across.y)
-    half = math.degrees(math.asin(high / radius))
+    up = way.cross(across)
+    hinge = at - way * DEPTH
 
-    def rows(down, up):
-        low = -half * down
-        return (low, low + LASH, low * .3, half * up * .45, half * up)
+    def shut(share, rise, lift):
+        """A point of the shut lid: lift in front of the eye's plane, or on the face if that is none."""
+        p = at + across * (share * wide * WIDE) + up * rise
+        if lift:
+            return p + way * lift
+        return Vector((p.x, hit(p.x, p.z, p.y) + SINK, p.z))
 
-    def point(share, angle):
-        a = math.radians(angle + CLOSE)
-        r = radius if abs(share) < 1.0 else radius - front - .002          # the two ends go back under the face
-        return hinge + across * (share * wide * WIDE) + (way * math.cos(a) + way.cross(across) * math.sin(a)) * r
+    def turn(v):
+        """A direction as it is at rest, from how it is when the eye is shut."""
+        along, ahead, above = v.dot(across), v.dot(way), v.dot(up)
+        a, r = math.atan2(above, ahead) + math.radians(CLOSE), math.hypot(ahead, above)
+        return across * along + (way * math.cos(a) + up * math.sin(a)) * r
 
-    open_grid = [[point(share, angle) for angle in rows(down, up)] for share, down, up in COLUMNS]
+    def opened(p):
+        return hinge + turn(p - hinge)
+
+    def lit(corners):
+        """The normal at rest of a face of the shut lid: the face's under its middle, so that shut it is shaded as the skin round it."""
+        middle = sum((hinge + _back(c - hinge, across, way, up) for c in corners), Vector()) / len(corners)
+        return turn(facing(hit, middle.x, middle.z, middle.y))
+
+    def column(share, down, upward, lift):
+        if abs(share) == 1.0:
+            return [opened(shut(share, .35 * high * end, 0.0)) for end in ENDS]
+        low = -high * down
+        rows = ((low, lift), (low + LASH, lift), (low * .3, lift), (high * upward * .92, lift), (high * upward, 0.0))
+        return [opened(shut(share, rise, LIFT * part)) for rise, part in rows]
+
+    open_grid = [column(*c) for c in COLUMNS]
     for sgn in (1, -1):
         axis = across if sgn > 0 else -mirrored(across)                     # towards +X on both sides, so that one sense shuts both
         pivot = hinge if sgn > 0 else mirrored(hinge)
         figure.lids[NAMES[sgn]] = (pivot, way if sgn > 0 else mirrored(way), axis)
-        _cap(figure.s, NAMES[sgn], open_grid if sgn > 0 else [[mirrored(p) for p in column] for column in open_grid], (pivot, axis), sgn, colours)
+        _cap(figure.s, NAMES[sgn], open_grid if sgn > 0 else [[mirrored(p) for p in c] for c in open_grid], (pivot, axis), sgn, colours, lit)
 
 
-def _cap(s, name, points, hinge, sgn, colours):
+def _cap(s, name, points, hinge, sgn, colours, lit):
     """One lid's faces, columns of points joined, each looking away from the barrel's axis."""
     pivot, axis = hinge
     s.part()
@@ -67,6 +98,25 @@ def _cap(s, name, points, hinge, sgn, colours):
             s.face(face if sgn > 0 else face[::-1], colours[1] if row == 0 else colours[0])      # mirrored, so wound the other way round
             middle = sum((s.verts[i] for i in face), Vector()) / 4 - pivot
             s.aims[len(s.faces) - 1] = middle - axis * middle.dot(axis)
+            corners = [s.verts[i] for i in face]
+            s.normals[len(s.faces) - 1] = lit(corners) if sgn > 0 else mirrored(lit([mirrored(p) for p in corners]))
+
+
+def rim(figure, outline, plane, lift, hit, colour, bone):
+    """The skin above or below an open eye, as a plate that runs into the face: outline is (x, z) round it, the two ends first and last of the four
+    along the eye, then the two outer corners. The edge along the eye stands lift in front of the eye's plane; the ends and the outer edge lie on the
+    face, so there is no rim or side wall round the eye. plane(x): the eye's plane; hit(x, z, fallback): the face."""
+    on_face = (0, 3, 4, 5)
+    front = [Vector((x, hit(x, z, plane(x)) - .0002 if i in on_face else plane(x) - lift, z)) for i, (x, z) in enumerate(outline)]
+    back = [p + Vector((0, .010, 0)) for p in front]
+    n = len(front)
+    caps = [(0, 1, 5), (1, 2, 4, 5), (2, 3, 4)]
+    faces = caps + [tuple(n + i for i in face[::-1]) for face in caps] + [(i, i + n, (i + 1) % n + n, (i + 1) % n) for i in range(n)]
+    start = len(figure.s.faces)
+    figure.s.solid(front + back, faces, colour, bone)
+    for at, cap in enumerate(caps):
+        middle = sum((front[i] for i in cap), Vector()) / len(cap)
+        figure.s.normals[start + at] = facing(hit, middle.x, middle.z, middle.y)
 
 
 def bones(rig, lids, grow):

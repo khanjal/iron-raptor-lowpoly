@@ -38,6 +38,7 @@ class Skin:
         self.layers, self.layer = [], 0          # which piece each vertex belongs to (0 the skin)
         self.aims, self.groups, self.group, self.last = {}, [], 0, 0    # which connected surface each face belongs to, for telling its inside from its outside
         self.inlays = []                         # details cut into the surface, made when the mesh is
+        self.normals = {}                        # faces lit as though they looked another way, to lie unseen on the surface under them
 
     def vert(self, co, weights):
         self.verts.append(Vector(co))
@@ -361,6 +362,13 @@ class Skin:
         bm.free()
         return out
 
+    def _light(self, me, numbers):
+        """Give every face of me its own normal at all its corners, or the one asked for in self.normals."""
+        looks = [self.normals.get(number) or poly.normal.copy() for poly, number in zip(me.polygons, numbers)]
+        for poly in me.polygons:
+            poly.use_smooth = True
+        me.normals_split_custom_set([looks[poly.index][:] for poly in me.polygons for _ in poly.loop_indices])
+
     def make(self, name, coll, hidden=()):
         """The mesh object, flat shaded, normals out, painted from the palette and grouped by bone. hidden: face numbers to leave out."""
         me = bpy.data.meshes.new(name)
@@ -374,9 +382,11 @@ class Skin:
         new = {old: at for at, old in enumerate(used)}
         me.from_pydata([self.verts[v][:] for v in used], [], [[new[v] for v in faces[i]] for i in shown])
         me.update()
+        if self.normals:
+            self._light(me, [numbers[i] for i in shown])
         uv = me.uv_layers.new(name="UVMap").data
         for poly, colour in zip(me.polygons, (colours[i] for i in shown)):
-            poly.use_smooth = False
+            poly.use_smooth = bool(self.normals)         # custom normals count only on smooth faces
             idx = common.swatch_index(colour)
             u, v = (idx % common.GRID + 0.5) / common.GRID, 1.0 - (idx // common.GRID + 0.5) / common.GRID
             for li in poly.loop_indices:

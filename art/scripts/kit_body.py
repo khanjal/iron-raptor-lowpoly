@@ -484,16 +484,16 @@ class Figure(Body):
             self.s.plate(pts, (0, lift + .010, 0), colour, bone)
 
         # the white is flat-ended, so that the iris can slide 8 mm to either side and stay on it; the lids cover what slides up or down
-        lay(((-w, 0), (-w * .70, h), (w * .70, h), (w, 0), (w * .70, -h), (-w * .70, -h)), .002, WHITE)
-        lay(((-.0085, .001), (-.0060, h), (.0060, h), (.0085, .001), (.0055, -h), (-.0055, -h)), .0042, pupil, turns)
-        lay(((.0010, .0045), (.0042, .0010), (.0072, .0045), (.0042, .0080)), .0052, WHITE, turns)
+        lay(((-w, 0), (-w * .70, h), (w * .70, h), (w, 0), (w * .70, -h), (-w * .70, -h)), .0003, WHITE)
+        lay(((-.0085, .001), (-.0060, h), (.0060, h), (.0085, .001), (.0055, -h), (-.0055, -h)), .0006, pupil, turns)
+        lay(((.0010, .0045), (.0042, .0010), (.0072, .0045), (.0042, .0080)), .0008, WHITE, turns)
         lid = ((-w * 1.10, .0010), (-w * .70, h - .0022), (w * .70, h - .0022), (w * 1.10, .0010), (w * .72, h + .0075), (-w * .74, h + .0075))
-        lay(lid, .0064, skin)
         low = ((-w * 1.10, -.0006), (-w * .70, .0012 - h), (w * .70, .0012 - h), (w * 1.10, -.0006), (w * .72, -h - .0075), (-w * .74, -h - .0075))
-        lay(low, .0064, skin)
+        for points, lift in ((lid, .0011), (low, .0009)):
+            people_lids.rim(self, [(x + k * u, z + k * v) for u, v in points], lambda at: front + slope * (at - x), lift, hit, skin, HEAD)
         for (u0, v0), (u1, v1) in zip(lid[:3], lid[1:4]):
-            self.bar(lambda at, _z: front + slope * (at - x), x + k * u0, z + k * v0, x + k * u1, z + k * v1, .0017 * k, PUPIL, proud=.0070)
-        return Vector((x, front, z)), Vector((slope, -1.0, 0.0)), Vector((1.0, slope, 0.0)), k * w, k * h + .0012, k * (h - .0005)
+            self.bar(lambda at, _z: front + slope * (at - x), x + k * u0, z + k * v0, x + k * u1, z + k * v1, .0017 * k, PUPIL, proud=people_lids.LINE)
+        return Vector((x, front, z)), Vector((slope, -1.0, 0.0)), Vector((1.0, slope, 0.0)), k * w, k * h * 1.12, hit
 
     def nose(self, hit, head, colour, size=1.0):
         """A short nose with a blunt tip."""
