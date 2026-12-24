@@ -64,7 +64,7 @@ jobs:
       - name: Tests that need bpy
         shell: bash
         run: |
-          python -m unittest -v tests.test_fbx_export 2>&1 | tee bpy-tests.log
+          python -m unittest -v tests.test_fbx_export tests.test_fbx_slim 2>&1 | tee bpy-tests.log
           if grep -q skipped bpy-tests.log; then exit 1; fi
 
   tests:

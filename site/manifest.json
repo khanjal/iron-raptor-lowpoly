@@ -56267,8 +56267,8 @@
     },
     {
      "part": "Light weave",
-     "swatch": 0,
-     "hex": "#C9A06A"
+     "swatch": 33,
+     "hex": "#E9DCC0"
     },
     {
      "part": "Handle and rim",
@@ -56284,19 +56284,19 @@
     },
     {
      "name": "White",
-     "hex": "#E6E2D6",
+     "hex": "#B9B6B0",
      "swap": {
-      "35": "#E6E2D6",
-      "0": "#E6DFCF",
-      "1": "#E6E2D6"
+      "35": "#B9B6B0",
+      "33": "#E6E2D6",
+      "1": "#E6DFCF"
      }
     },
     {
      "name": "Dark",
-     "hex": "#6B4A2E",
+     "hex": "#4A3322",
      "swap": {
-      "35": "#6B4A2E",
-      "0": "#7A4A2E",
+      "35": "#4A3322",
+      "33": "#7A5A44",
       "1": "#5A4630"
      }
     }
@@ -56939,7 +56939,7 @@
    "size": [
     0.13,
     0.403,
-    0.009
+    0.008
    ],
    "glb": "models/GD_PaperHeart_03.glb",
    "thumb": "thumbs/GD_PaperHeart_03.png",
@@ -58107,12 +58107,15 @@
    "type": "decor/holiday/scarecrow",
    "tags": [
     "autumn",
+    "blue-shirt",
     "decoration",
     "field",
+    "green-shirt-white-pumpkin",
     "halloween",
     "holiday",
     "jack-o-lantern",
     "new",
+    "red-shirt",
     "spooky",
     "straw",
     "yard"
@@ -58149,14 +58152,43 @@
      "hex": "#6B4A2E"
     },
     {
-     "part": "Behind the face",
-     "swatch": 44,
-     "hex": "#15131A"
-    },
-    {
      "part": "Pumpkin head",
      "swatch": 100,
      "hex": "#E8922A"
+    },
+    {
+     "part": "Straw",
+     "swatch": 45,
+     "hex": "#D8BE6A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red shirt",
+     "hex": "#B8443B",
+     "swap": {}
+    },
+    {
+     "name": "Blue shirt",
+     "hex": "#2F5F8F",
+     "swap": {
+      "13": "#2F5F8F",
+      "12": "#3F5F8C",
+      "1": "#6B4A2E",
+      "100": "#E8922A",
+      "45": "#D8BE6A"
+     }
+    },
+    {
+     "name": "Green shirt, white pumpkin",
+     "hex": "#5E7F5A",
+     "swap": {
+      "13": "#5E7F5A",
+      "12": "#4A3322",
+      "1": "#6B4A2E",
+      "100": "#E6E2D6",
+      "45": "#D9B957"
+     }
     }
    ]
   },
