@@ -14,12 +14,13 @@ import fresh_vehicles as fv
 import props_lib
 import rescue_parts as rp
 
-STRIPE = (1.02, 1.22)                 # the ambulances' belt stripe
+# red stripes, a layout for each type, so that they are told apart: (low, high) of each band
+STRIPES = {"I": [(1.02, 1.26)], "II": [(0.82, 0.99), (1.03, 1.09)], "III": [(1.02, 1.09), (1.18, 1.25)]}
 
 
-def paint_of(name):
-    body, stripe, ink = rp.US["ambulance_paint"][name]
-    return body, [(*STRIPE, stripe)], ink
+def paint_of(kind):
+    body, stripe, ink = rp.US["ambulance_paint"]["red"]
+    return body, [(lo, hi, stripe) for lo, hi in STRIPES[kind]], ink
 
 
 # ----- ambulances' patient room --------------------------------------------------------------------------------------------------
@@ -232,7 +233,7 @@ def type_i(name="GV_Ambulance_TypeI_01"):
     box = (-0.55, y1)
     lockers = [(1, -0.43, 0.32, 0.62, 2.22, "Locker_1"), (1, 1.25, 2.05, 1.10, 2.22, "Locker_2"),
                (1, 2.55, 3.23, 0.62, 2.22, "Locker_3"), (-1, 2.55, 3.23, 0.62, 2.22, "Locker_4")]
-    truck_ambulance(p, "orange", 1.03, 1.22, -3.30, -1.90, -0.66, box, 1.65, lockers)
+    truck_ambulance(p, "I", 1.03, 1.22, -3.30, -1.90, -0.66, box, 1.65, lockers)
     return p
 
 
@@ -241,9 +242,9 @@ def type_iii(name="GV_Ambulance_TypeIII_01"):
     box = (-0.90, 3.50)
     lockers = [(1, -0.78, -0.02, 0.62, 2.22, "Locker_1"), (1, 1.30, 2.10, 1.10, 2.22, "Locker_2"),
                (1, 2.70, 3.38, 0.62, 2.22, "Locker_3"), (-1, 2.70, 3.38, 0.62, 2.22, "Locker_4")]
-    truck_ambulance(p, "blue", 1.01, 1.22, -3.45, -2.25, -1.01, box, 1.80, lockers, r=0.40)
-    body, _, _ = paint_of("blue")
-    rp.roof(p, body, [(-1.75, 0.8, 2.26, 2.34), (-1.3, 0.94, 2.26, 2.55), (-0.89, 0.96, 2.26, 2.6)])      # the cap into the box
+    truck_ambulance(p, "III", 1.01, 1.22, -3.45, -2.25, -1.01, box, 1.80, lockers, r=0.40)
+    body, _, _ = paint_of("III")
+    rp.roof(p, body, [(-1.75, 0.8, 2.26, 2.34), (-1.3, 0.94, 2.26, 2.40), (-0.89, 0.96, 2.26, 2.44)])     # the cap into the box, under its lamps
     return p
 
 
@@ -252,7 +253,7 @@ VAN = (2.45, 1.98)          # the van's roof and the foot of its word's panel
 
 def _van_side(p, s, hw, r, floor, rear_y, y_cab, y1, side_door, stripes):
     """One side wall of the van."""
-    body, _, ink = paint_of("red")
+    body, _, ink = paint_of("II")
     word = rp.US["words"]["ambulance"]
     z_top, z_word = VAN
     holes = [(*side_door, floor - 0.02, z_word - 0.04)] if s < 0 else []
@@ -269,8 +270,7 @@ def _van_side(p, s, hw, r, floor, rear_y, y_cab, y1, side_door, stripes):
 def type_ii(name="GV_Ambulance_TypeII_01"):
     """A high-roof van: cab and patient room in one body."""
     p = props_lib.Prop(name)
-    body, _, ink = paint_of("red")
-    stripes = [(0.86, 1.06, rp.US["ambulance_paint"]["red"][1])]
+    body, stripes, ink = paint_of("II")
     word = rp.US["words"]["ambulance"]
     hw, r, floor = 1.02, 0.37, 0.62
     y_nose, y_cowl, y_cab, y1, rear_y = -2.95, -1.95, -0.62, 3.05, 1.95
@@ -302,11 +302,11 @@ def type_ii(name="GV_Ambulance_TypeII_01"):
     rp.rear_step(p, hw, y1, y1 - 0.1, 0.30, 0.42, deep=0.22)
     fv.driveline(p, y_cowl + 0.2, rear_y - 0.3, rear_y, 0.28, r)
     for s in (-1, 1):
-        rp.lamp_box(p, "main", (s * (hw - 0.3), y_cab - 0.2, 2.43), (0.3, 0.05, 0.12))
+        rp.lamp_box(p, "main", (s * (hw - 0.3), y_cab + 0.2, z_top + 0.2), (0.3, 0.05, 0.12))       # on the raised roof
         rp.lamp_box(p, "main", (s * (hw - 0.24), y1 + 0.02, 2.30), (0.24, 0.045, 0.13), rear=True)
         for y in (-0.3, y1 - 0.25):
             rp.lamp_box(p, "main", (s * (hw + 0.012), y, 2.36), (0.045, 0.26, 0.13))
-    rp.lamp_box(p, "front_centre", (0.0, y_cab - 0.2, 2.43), (0.26, 0.05, 0.12))
+    rp.lamp_box(p, "front_centre", (0.0, y_cab + 0.2, z_top + 0.2), (0.26, 0.05, 0.12))
     rp.lamp_box(p, "rear_centre", (0.0, y1 + 0.02, 2.32), (0.24, 0.045, 0.11), rear=True)
     face_lamps(p, hw, y_nose, 0.84, 1.15)
     return p

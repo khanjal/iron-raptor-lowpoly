@@ -193380,10 +193380,10 @@
    "tags": [
     "blue-stripe",
     "emergency",
-    "green-stripe",
     "medical",
     "new",
     "old",
+    "orange-stripe",
     "red",
     "red-body",
     "red-stripe",
@@ -193394,7 +193394,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 6702,
+   "triangles": 6980,
    "size": [
     2.37,
     2.2,
@@ -193491,6 +193491,42 @@
      "rest": 0.0,
      "label": "Hood",
      "short": "Hood",
+     "group": "Other"
+    },
+    "Light_Head_L": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.73,
+      0.7,
+      3.204
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Left light head",
+     "short": "Left light head",
+     "group": "Other"
+    },
+    "Light_Head_R": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.73,
+      0.7,
+      3.204
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Right light head",
+     "short": "Right light head",
      "group": "Other"
     },
     "Door_FL": {
@@ -193623,7 +193659,7 @@
    "clips": [],
    "variants": [],
    "interactions": "models/GV_Ambulance_Classic_01.interactions.json",
-   "lights": 4,
+   "lights": 6,
    "paintable": [
     {
      "part": "Body",
@@ -193650,10 +193686,10 @@
      }
     },
     {
-     "name": "Green stripe",
+     "name": "Orange stripe",
      "hex": "#E6E2D6",
      "swap": {
-      "102": "#2F6B45"
+      "102": "#E8922A"
      }
     },
     {
@@ -193671,7 +193707,6 @@
    "name": "Ambulance, Type III",
    "type": "vehicles/road/ambulance",
    "tags": [
-    "blue",
     "blue-stripe",
     "box",
     "emergency",
@@ -193679,6 +193714,7 @@
     "modern",
     "new",
     "orange-stripe",
+    "red",
     "red-body",
     "red-stripe",
     "suburban",
@@ -193688,7 +193724,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 8969,
+   "triangles": 9599,
    "size": [
     2.525,
     2.84,
@@ -193785,6 +193821,42 @@
      "rest": 0.0,
      "label": "Hood",
      "short": "Hood",
+     "group": "Other"
+    },
+    "Light_Head_L": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.74,
+      0.95,
+      3.454
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Left light head",
+     "short": "Left light head",
+     "group": "Other"
+    },
+    "Light_Head_R": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.74,
+      0.95,
+      3.454
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Right light head",
+     "short": "Right light head",
      "group": "Other"
     },
     "Door_FL": {
@@ -194115,7 +194187,7 @@
    "clips": [],
    "variants": [],
    "interactions": "models/GV_Ambulance_TypeIII_01.interactions.json",
-   "lights": 14,
+   "lights": 16,
    "paintable": [
     {
      "part": "Body",
@@ -194124,28 +194196,28 @@
     },
     {
      "part": "Stripe and lettering",
-     "swatch": 75,
-     "hex": "#2E4A7A"
+     "swatch": 102,
+     "hex": "#C0392B"
     }
    ],
    "paints": [
     {
-     "name": "Blue stripe",
+     "name": "Red stripe",
      "hex": "#E6E2D6",
      "swap": {}
     },
     {
-     "name": "Red stripe",
+     "name": "Blue stripe",
      "hex": "#E6E2D6",
      "swap": {
-      "75": "#C0392B"
+      "102": "#2E4A7A"
      }
     },
     {
      "name": "Orange stripe",
      "hex": "#E6E2D6",
      "swap": {
-      "75": "#E8922A"
+      "102": "#E8922A"
      }
     },
     {
@@ -194153,7 +194225,7 @@
      "hex": "#C0392B",
      "swap": {
       "6": "#C0392B",
-      "75": "#E9E7DF"
+      "102": "#E9E7DF"
      }
     }
    ]
@@ -194179,10 +194251,10 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 7754,
+   "triangles": 8218,
    "size": [
     2.41,
-    2.615,
+    2.728,
     6.445
    ],
    "glb": "models/GV_Ambulance_TypeII_01.glb",
@@ -194276,6 +194348,42 @@
      "rest": 0.0,
      "label": "Hood",
      "short": "Hood",
+     "group": "Other"
+    },
+    "Light_Head_L": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.75,
+      0.84,
+      2.954
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Left light head",
+     "short": "Left light head",
+     "group": "Other"
+    },
+    "Light_Head_R": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.75,
+      0.84,
+      2.954
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Right light head",
+     "short": "Right light head",
      "group": "Other"
     },
     "Door_FL": {
@@ -194431,8 +194539,8 @@
      ],
      "pivot": [
       0.0,
-      2.43,
-      0.82
+      2.65,
+      0.42
      ],
      "limit": 0.0,
      "rest": 0.0,
@@ -194467,8 +194575,8 @@
      ],
      "pivot": [
       0.0,
-      2.43,
-      0.82
+      2.65,
+      0.42
      ],
      "limit": 0.0,
      "rest": 0.0,
@@ -194503,8 +194611,8 @@
      ],
      "pivot": [
       0.0,
-      2.43,
-      0.82
+      2.65,
+      0.42
      ],
      "limit": 0.0,
      "rest": 0.0,
@@ -194534,7 +194642,7 @@
    "clips": [],
    "variants": [],
    "interactions": "models/GV_Ambulance_TypeII_01.interactions.json",
-   "lights": 14,
+   "lights": 16,
    "paintable": [
     {
      "part": "Body",
@@ -194585,12 +194693,11 @@
     "blue-stripe",
     "box",
     "emergency",
-    "green-stripe",
     "medical",
     "modern",
     "new",
-    "orange",
     "orange-stripe",
+    "red",
     "red-body",
     "red-stripe",
     "rural",
@@ -194601,7 +194708,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 8906,
+   "triangles": 9170,
    "size": [
     2.525,
     2.84,
@@ -194698,6 +194805,42 @@
      "rest": 0.0,
      "label": "Hood",
      "short": "Hood",
+     "group": "Other"
+    },
+    "Light_Head_L": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.76,
+      0.95,
+      3.304
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Left light head",
+     "short": "Left light head",
+     "group": "Other"
+    },
+    "Light_Head_R": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.76,
+      0.95,
+      3.304
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Right light head",
+     "short": "Right light head",
      "group": "Other"
     },
     "Door_FL": {
@@ -195028,7 +195171,7 @@
    "clips": [],
    "variants": [],
    "interactions": "models/GV_Ambulance_TypeI_01.interactions.json",
-   "lights": 14,
+   "lights": 16,
    "paintable": [
     {
      "part": "Body",
@@ -195036,43 +195179,29 @@
      "hex": "#E6E2D6"
     },
     {
-     "part": "Stripe",
-     "swatch": 100,
-     "hex": "#E8922A"
-    },
-    {
-     "part": "Lettering",
-     "swatch": 75,
-     "hex": "#2E4A7A"
+     "part": "Stripe and lettering",
+     "swatch": 102,
+     "hex": "#C0392B"
     }
    ],
    "paints": [
     {
-     "name": "Orange stripe",
-     "hex": "#E6E2D6",
-     "swap": {}
-    },
-    {
      "name": "Red stripe",
      "hex": "#E6E2D6",
-     "swap": {
-      "100": "#C0392B",
-      "75": "#C0392B"
-     }
+     "swap": {}
     },
     {
      "name": "Blue stripe",
      "hex": "#E6E2D6",
      "swap": {
-      "100": "#2E4A7A"
+      "102": "#2E4A7A"
      }
     },
     {
-     "name": "Green stripe",
+     "name": "Orange stripe",
      "hex": "#E6E2D6",
      "swap": {
-      "100": "#2F6B45",
-      "75": "#2F6B45"
+      "102": "#E8922A"
      }
     },
     {
@@ -195080,8 +195209,7 @@
      "hex": "#C0392B",
      "swap": {
       "6": "#C0392B",
-      "100": "#E9E7DF",
-      "75": "#E9E7DF"
+      "102": "#E9E7DF"
      }
     }
    ]
@@ -195488,7 +195616,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 5812,
+   "triangles": 6092,
    "size": [
     2.47,
     2.57,
@@ -195585,6 +195713,42 @@
      "rest": 0.0,
      "label": "Hood",
      "short": "Hood",
+     "group": "Other"
+    },
+    "Light_Head_L": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.78,
+      1.05,
+      3.204
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Left light head",
+     "short": "Left light head",
+     "group": "Other"
+    },
+    "Light_Head_R": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.78,
+      1.05,
+      3.204
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Right light head",
+     "short": "Right light head",
      "group": "Other"
     },
     "Door_FL": {
@@ -195807,7 +195971,7 @@
    "clips": [],
    "variants": [],
    "interactions": "models/GV_Fire_Brush_01.interactions.json",
-   "lights": 10,
+   "lights": 12,
    "paintable": [
     {
      "part": "Body",
@@ -195818,11 +195982,6 @@
      "part": "Stripe and water tank",
      "swatch": 6,
      "hex": "#E6E2D6"
-    },
-    {
-     "part": "Lettering",
-     "swatch": 27,
-     "hex": "#D4AF37"
     }
    ],
    "paints": [
@@ -195850,16 +196009,14 @@
      "hex": "#E9E7DF",
      "swap": {
       "102": "#E9E7DF",
-      "6": "#C0392B",
-      "27": "#C0392B"
+      "6": "#C0392B"
      }
     },
     {
      "name": "Lime yellow",
      "hex": "#C9D43A",
      "swap": {
-      "102": "#C9D43A",
-      "27": "#232326"
+      "102": "#C9D43A"
      }
     }
    ]
@@ -195884,11 +196041,11 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 5908,
+   "triangles": 5836,
    "size": [
     2.03,
     1.97,
-    5.045
+    4.94
    ],
    "glb": "models/GV_Fire_Chief_01.glb",
    "thumb": "thumbs/GV_Fire_Chief_01.png",
@@ -196055,6 +196212,42 @@
      "short": "Hood",
      "group": "Other"
     },
+    "Light_Head_L": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.575,
+      0.68,
+      2.396
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Left light head",
+     "short": "Left light head",
+     "group": "Other"
+    },
+    "Light_Head_R": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.575,
+      0.68,
+      2.396
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Right light head",
+     "short": "Right light head",
+     "group": "Other"
+    },
     "GloveBox": {
      "kind": "hinge",
      "axis": [
@@ -196203,7 +196396,7 @@
    "clips": [],
    "variants": [],
    "interactions": "models/GV_Fire_Chief_01.interactions.json",
-   "lights": 8,
+   "lights": 10,
    "paintable": [
     {
      "part": "Body",
@@ -196279,11 +196472,11 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 4222,
+   "triangles": 5152,
    "size": [
     2.54,
     2.37,
-    7.71
+    7.82
    ],
    "glb": "models/GV_Fire_Classic_01.glb",
    "thumb": "thumbs/GV_Fire_Classic_01.png",
@@ -196360,22 +196553,76 @@
      "short": "Rear right",
      "group": "Wheels"
     },
-    "Hood": {
-     "kind": "hinge",
+    "Light_Head_R": {
+     "kind": "lamp",
      "axis": [
       1,
       0,
       0
      ],
      "pivot": [
-      0.0,
-      1.33,
-      1.55
+      -0.68,
+      1.14,
+      3.2112
      ],
-     "limit": -55.0,
+     "limit": 0.0,
      "rest": 0.0,
-     "label": "Hood",
-     "short": "Hood",
+     "label": "Right light head",
+     "short": "Right light head",
+     "group": "Other"
+    },
+    "Light_Head_L": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.68,
+      1.14,
+      3.2112
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Left light head",
+     "short": "Left light head",
+     "group": "Other"
+    },
+    "Hood_L": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.0,
+      1.74,
+      1.553
+     ],
+     "limit": -60.0,
+     "rest": 0.0,
+     "label": "Left hood",
+     "short": "Left hood",
+     "group": "Other"
+    },
+    "Hood_R": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.0,
+      1.74,
+      1.553
+     ],
+     "limit": 60.0,
+     "rest": 0.0,
+     "label": "Right hood",
+     "short": "Right hood",
      "group": "Other"
     },
     "Door_FL": {
@@ -196414,7 +196661,7 @@
      "short": "Front right",
      "group": "Doors"
     },
-    "Bell": {
+    "GloveBox": {
      "kind": "hinge",
      "axis": [
       1,
@@ -196422,11 +196669,65 @@
       0
      ],
      "pivot": [
-      0.0,
-      2.135,
-      1.62
+      -0.5,
+      1.419,
+      1.119
      ],
-     "limit": 40.0,
+     "limit": -80.0,
+     "rest": 0.0,
+     "label": "Glove box",
+     "short": "Glove box",
+     "group": "Other"
+    },
+    "Locker_L1": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      1.162,
+      0.995,
+      -2.82
+     ],
+     "limit": -110.0,
+     "rest": 0.0,
+     "label": "Left locker 1",
+     "short": "Left locker 1",
+     "group": "Other"
+    },
+    "Locker_R1": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -1.162,
+      0.995,
+      -2.82
+     ],
+     "limit": 110.0,
+     "rest": 0.0,
+     "label": "Right locker 1",
+     "short": "Right locker 1",
+     "group": "Other"
+    },
+    "Bell": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.0,
+      1.08,
+      3.48
+     ],
+     "limit": 35.0,
      "rest": 0.0,
      "label": "Bell",
      "short": "Bell",
@@ -196508,7 +196809,7 @@
    "clips": [],
    "variants": [],
    "interactions": "models/GV_Fire_Classic_01.interactions.json",
-   "lights": 5,
+   "lights": 7,
    "paintable": [
     {
      "part": "Body",
@@ -196565,7 +196866,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 12970,
+   "triangles": 13388,
    "size": [
     2.97,
     3.56,
@@ -196753,6 +197054,42 @@
      "label": "Rear right door",
      "short": "Rear right",
      "group": "Doors"
+    },
+    "Light_Head_L": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      1.01,
+      1.02,
+      4.604
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Left light head",
+     "short": "Left light head",
+     "group": "Other"
+    },
+    "Light_Head_R": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -1.01,
+      1.02,
+      4.604
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Right light head",
+     "short": "Right light head",
+     "group": "Other"
     },
     "GloveBox": {
      "kind": "hinge",
@@ -197114,6 +197451,110 @@
      "short": "Ladder bed",
      "group": "Other"
     },
+    "Ram_L": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.46,
+      2.75,
+      -4.4
+     ],
+     "limit": -68.24,
+     "rest": 0.0,
+     "follow": {
+      "part": "LadderBed",
+      "pin": [
+       0.0,
+       2.75,
+       -3.0
+      ]
+     },
+     "label": "Left ram",
+     "short": "Left ram",
+     "group": "Other"
+    },
+    "RamRod_L": {
+     "kind": "slide",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.46,
+      2.75,
+      -4.1
+     ],
+     "limit": -0.588,
+     "rest": 0.0,
+     "follow": {
+      "part": "LadderBed",
+      "pin": [
+       0.0,
+       2.75,
+       -3.0
+      ]
+     },
+     "label": "Left ram rod",
+     "short": "Left ram rod",
+     "group": "Other"
+    },
+    "Ram_R": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.46,
+      2.75,
+      -4.4
+     ],
+     "limit": -68.24,
+     "rest": 0.0,
+     "follow": {
+      "part": "LadderBed",
+      "pin": [
+       0.0,
+       2.75,
+       -3.0
+      ]
+     },
+     "label": "Right ram",
+     "short": "Right ram",
+     "group": "Other"
+    },
+    "RamRod_R": {
+     "kind": "slide",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      -0.46,
+      2.75,
+      -4.1
+     ],
+     "limit": -0.588,
+     "rest": 0.0,
+     "follow": {
+      "part": "LadderBed",
+      "pin": [
+       0.0,
+       2.75,
+       -3.0
+      ]
+     },
+     "label": "Right ram rod",
+     "short": "Right ram rod",
+     "group": "Other"
+    },
     "Fly_1": {
      "kind": "slide",
      "axis": [
@@ -197262,7 +197703,7 @@
    "clips": [],
    "variants": [],
    "interactions": "models/GV_Fire_Ladder_01.interactions.json",
-   "lights": 16,
+   "lights": 18,
    "paintable": [
     {
      "part": "Body",
@@ -197341,7 +197782,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 9978,
+   "triangles": 10230,
    "size": [
     2.97,
     3.025,
@@ -197493,6 +197934,42 @@
      "label": "Rear right door",
      "short": "Rear right",
      "group": "Doors"
+    },
+    "Light_Head_L": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      1.01,
+      1.02,
+      4.604
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Left light head",
+     "short": "Left light head",
+     "group": "Other"
+    },
+    "Light_Head_R": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -1.01,
+      1.02,
+      4.604
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Right light head",
+     "short": "Right light head",
+     "group": "Other"
     },
     "GloveBox": {
      "kind": "hinge",
@@ -197786,7 +198263,7 @@
    "clips": [],
    "variants": [],
    "interactions": "models/GV_Fire_Pumper_01.interactions.json",
-   "lights": 18,
+   "lights": 20,
    "paintable": [
     {
      "part": "Body",
@@ -197864,7 +198341,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 6542,
+   "triangles": 7640,
    "size": [
     2.81,
     2.67,
@@ -197999,6 +198476,42 @@
      "short": "Hood",
      "group": "Other"
     },
+    "Light_Head_L": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.95,
+      1.15,
+      4.304
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Left light head",
+     "short": "Left light head",
+     "group": "Other"
+    },
+    "Light_Head_R": {
+     "kind": "lamp",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.95,
+      1.15,
+      4.304
+     ],
+     "limit": 0.0,
+     "rest": 0.0,
+     "label": "Right light head",
+     "short": "Right light head",
+     "group": "Other"
+    },
     "Door_FL": {
      "kind": "hinge",
      "axis": [
@@ -198107,6 +198620,78 @@
      "short": "Light c",
      "group": "Other"
     },
+    "Locker_L1": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      1.232,
+      0.93,
+      0.95
+     ],
+     "limit": -110.0,
+     "rest": 0.0,
+     "label": "Left locker 1",
+     "short": "Left locker 1",
+     "group": "Other"
+    },
+    "Locker_L2": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      1.232,
+      0.93,
+      -0.35
+     ],
+     "limit": -110.0,
+     "rest": 0.0,
+     "label": "Left locker 2",
+     "short": "Left locker 2",
+     "group": "Other"
+    },
+    "Locker_R1": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -1.232,
+      0.93,
+      0.95
+     ],
+     "limit": 110.0,
+     "rest": 0.0,
+     "label": "Right locker 1",
+     "short": "Right locker 1",
+     "group": "Other"
+    },
+    "Locker_R2": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -1.232,
+      0.93,
+      -0.35
+     ],
+     "limit": 110.0,
+     "rest": 0.0,
+     "label": "Right locker 2",
+     "short": "Right locker 2",
+     "group": "Other"
+    },
     "Light_Rear_R": {
      "kind": "lamp",
      "axis": [
@@ -198165,7 +198750,7 @@
    "clips": [],
    "variants": [],
    "interactions": "models/GV_Fire_Tanker_01.interactions.json",
-   "lights": 10,
+   "lights": 12,
    "paintable": [
     {
      "part": "Body",

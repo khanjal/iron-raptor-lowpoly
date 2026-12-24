@@ -58,6 +58,28 @@
    "limit": -55.0,
    "rest": 0.0
   },
+  "Light_Head_L": {
+   "kind": "lamp",
+   "axis": "x",
+   "pivot": [
+    0.75,
+    -2.954,
+    0.84
+   ],
+   "limit": 0.0,
+   "rest": 0.0
+  },
+  "Light_Head_R": {
+   "kind": "lamp",
+   "axis": "x",
+   "pivot": [
+    -0.75,
+    -2.954,
+    0.84
+   ],
+   "limit": 0.0,
+   "rest": 0.0
+  },
   "Door_FL": {
    "kind": "hinge",
    "axis": "z",
@@ -151,8 +173,8 @@
    "axis": "x",
    "pivot": [
     0.0,
-    -0.82,
-    2.43
+    -0.42,
+    2.65
    ],
    "limit": 0.0,
    "rest": 0.0
@@ -173,8 +195,8 @@
    "axis": "x",
    "pivot": [
     0.0,
-    -0.82,
-    2.43
+    -0.42,
+    2.65
    ],
    "limit": 0.0,
    "rest": 0.0
@@ -195,8 +217,8 @@
    "axis": "x",
    "pivot": [
     0.0,
-    -0.82,
-    2.43
+    -0.42,
+    2.65
    ],
    "limit": 0.0,
    "rest": 0.0
@@ -311,229 +333,273 @@
   }
  },
  "emitters": {
-  "Light_Lamp1_R": {
+  "Light_Head_Head_L": {
    "kind": "light",
    "position": [
-    -0.72,
-    -0.875,
-    2.43
+    0.75,
+    -3.074,
+    0.84
    ],
-   "colour": "red",
-   "range": 1.0,
-   "intensity": 0.04,
+   "colour": "cool",
+   "range": 8.0,
+   "intensity": 0.15,
    "flicker": false,
    "when": "on",
-   "shape": "point",
-   "part": "Light_R",
-   "shine": 1.0
+   "shape": "spot",
+   "part": "Light_Head_L",
+   "aim": [
+    0.0,
+    -1.0,
+    -0.15
+   ],
+   "angle": 0.6,
+   "shine": 0.8
   },
-  "Light_Lamp2_Rear_R": {
+  "Light_Head_Head_R": {
    "kind": "light",
    "position": [
-    -0.78,
-    3.123,
-    2.3
+    -0.75,
+    -3.074,
+    0.84
    ],
-   "colour": "red",
-   "range": 1.0,
-   "intensity": 0.04,
+   "colour": "cool",
+   "range": 8.0,
+   "intensity": 0.15,
    "flicker": false,
    "when": "on",
-   "shape": "point",
-   "part": "Light_Rear_R",
-   "shine": 1.0
+   "shape": "spot",
+   "part": "Light_Head_R",
+   "aim": [
+    0.0,
+    -1.0,
+    -0.15
+   ],
+   "angle": 0.6,
+   "shine": 0.8
   },
   "Light_Lamp3_R": {
    "kind": "light",
    "position": [
-    -1.085,
-    -0.3,
-    2.36
+    -0.72,
+    -0.595,
+    2.65
    ],
    "colour": "red",
    "range": 1.0,
-   "intensity": 0.04,
+   "intensity": 0.01,
    "flicker": false,
    "when": "on",
    "shape": "point",
    "part": "Light_R",
-   "shine": 1.0
+   "shine": 0.8
   },
-  "Light_Lamp4_R": {
+  "Light_Lamp4_Rear_R": {
    "kind": "light",
    "position": [
-    -1.085,
-    2.8,
-    2.36
-   ],
-   "colour": "red",
-   "range": 1.0,
-   "intensity": 0.04,
-   "flicker": false,
-   "when": "on",
-   "shape": "point",
-   "part": "Light_R",
-   "shine": 1.0
-  },
-  "Light_Lamp5_L": {
-   "kind": "light",
-   "position": [
-    0.72,
-    -0.875,
-    2.43
-   ],
-   "colour": "red",
-   "range": 1.0,
-   "intensity": 0.04,
-   "flicker": false,
-   "when": "on",
-   "shape": "point",
-   "part": "Light_L",
-   "shine": 1.0
-  },
-  "Light_Lamp6_Rear_L": {
-   "kind": "light",
-   "position": [
-    0.78,
-    3.123,
+    -0.78,
+    3.242,
     2.3
    ],
    "colour": "red",
    "range": 1.0,
-   "intensity": 0.04,
+   "intensity": 0.01,
    "flicker": false,
    "when": "on",
    "shape": "point",
-   "part": "Light_Rear_L",
-   "shine": 1.0
+   "part": "Light_Rear_R",
+   "shine": 0.8
   },
-  "Light_Lamp7_L": {
+  "Light_Lamp5_R": {
    "kind": "light",
    "position": [
-    1.085,
+    -1.204,
     -0.3,
     2.36
    ],
    "colour": "red",
    "range": 1.0,
-   "intensity": 0.04,
+   "intensity": 0.01,
    "flicker": false,
    "when": "on",
    "shape": "point",
-   "part": "Light_L",
-   "shine": 1.0
+   "part": "Light_R",
+   "shine": 0.8
   },
-  "Light_Lamp8_L": {
+  "Light_Lamp6_R": {
    "kind": "light",
    "position": [
-    1.085,
+    -1.204,
     2.8,
     2.36
    ],
    "colour": "red",
    "range": 1.0,
-   "intensity": 0.04,
+   "intensity": 0.01,
+   "flicker": false,
+   "when": "on",
+   "shape": "point",
+   "part": "Light_R",
+   "shine": 0.8
+  },
+  "Light_Lamp7_L": {
+   "kind": "light",
+   "position": [
+    0.72,
+    -0.595,
+    2.65
+   ],
+   "colour": "red",
+   "range": 1.0,
+   "intensity": 0.01,
    "flicker": false,
    "when": "on",
    "shape": "point",
    "part": "Light_L",
-   "shine": 1.0
+   "shine": 0.8
   },
-  "Light_Lamp9_C": {
+  "Light_Lamp8_Rear_L": {
+   "kind": "light",
+   "position": [
+    0.78,
+    3.242,
+    2.3
+   ],
+   "colour": "red",
+   "range": 1.0,
+   "intensity": 0.01,
+   "flicker": false,
+   "when": "on",
+   "shape": "point",
+   "part": "Light_Rear_L",
+   "shine": 0.8
+  },
+  "Light_Lamp9_L": {
+   "kind": "light",
+   "position": [
+    1.204,
+    -0.3,
+    2.36
+   ],
+   "colour": "red",
+   "range": 1.0,
+   "intensity": 0.01,
+   "flicker": false,
+   "when": "on",
+   "shape": "point",
+   "part": "Light_L",
+   "shine": 0.8
+  },
+  "Light_Lamp10_L": {
+   "kind": "light",
+   "position": [
+    1.204,
+    2.8,
+    2.36
+   ],
+   "colour": "red",
+   "range": 1.0,
+   "intensity": 0.01,
+   "flicker": false,
+   "when": "on",
+   "shape": "point",
+   "part": "Light_L",
+   "shine": 0.8
+  },
+  "Light_Lamp11_C": {
    "kind": "light",
    "position": [
     0.0,
-    -0.875,
-    2.43
+    -0.595,
+    2.65
    ],
    "colour": "cool",
    "range": 1.0,
-   "intensity": 0.04,
+   "intensity": 0.01,
    "flicker": false,
    "when": "on",
    "shape": "point",
    "part": "Light_C",
-   "shine": 1.0
+   "shine": 0.8
   },
-  "Light_Lamp10_Rear_C": {
+  "Light_Lamp12_Rear_C": {
    "kind": "light",
    "position": [
     0.0,
-    3.123,
+    3.242,
     2.32
    ],
    "colour": "amber",
    "range": 1.0,
-   "intensity": 0.04,
+   "intensity": 0.01,
    "flicker": false,
    "when": "on",
    "shape": "point",
    "part": "Light_Rear_C",
-   "shine": 1.0
+   "shine": 0.8
   },
-  "Light_Lamp11_R": {
+  "Light_Lamp13_R": {
    "kind": "light",
    "position": [
     -0.33,
-    -3.047,
+    -3.167,
     0.84
    ],
    "colour": "red",
    "range": 1.0,
-   "intensity": 0.04,
+   "intensity": 0.01,
    "flicker": false,
    "when": "on",
    "shape": "point",
    "part": "Light_R",
-   "shine": 1.0
+   "shine": 0.8
   },
-  "Light_Lamp12_R": {
+  "Light_Lamp14_R": {
    "kind": "light",
    "position": [
-    -1.082,
+    -1.202,
     -2.75,
     1.15
    ],
    "colour": "red",
    "range": 1.0,
-   "intensity": 0.04,
+   "intensity": 0.01,
    "flicker": false,
    "when": "on",
    "shape": "point",
    "part": "Light_R",
-   "shine": 1.0
+   "shine": 0.8
   },
-  "Light_Lamp13_L": {
+  "Light_Lamp15_L": {
    "kind": "light",
    "position": [
     0.33,
-    -3.047,
+    -3.167,
     0.84
    ],
    "colour": "red",
    "range": 1.0,
-   "intensity": 0.04,
+   "intensity": 0.01,
    "flicker": false,
    "when": "on",
    "shape": "point",
    "part": "Light_L",
-   "shine": 1.0
+   "shine": 0.8
   },
-  "Light_Lamp14_L": {
+  "Light_Lamp16_L": {
    "kind": "light",
    "position": [
-    1.082,
+    1.202,
     -2.75,
     1.15
    ],
    "colour": "red",
    "range": 1.0,
-   "intensity": 0.04,
+   "intensity": 0.01,
    "flicker": false,
    "when": "on",
    "shape": "point",
    "part": "Light_L",
-   "shine": 1.0
+   "shine": 0.8
   }
  }
 }

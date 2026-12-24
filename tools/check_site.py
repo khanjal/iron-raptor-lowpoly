@@ -211,6 +211,18 @@ def _check_part(role, p, roles, err):
     if "rest" not in p:
         err(f"part {role}: rest missing")
     _check_cover(role, p.get("under", []), roles, err)
+    _check_follow(role, p.get("follow"), roles, err)
+
+
+def _check_follow(role, follow, roles, err):
+    """A part that another drives names a hinged part of the model, not itself or another follower, and a pin."""
+    if follow is None:
+        return
+    leader = roles.get(follow.get("part"), {})
+    if follow.get("part") == role or leader.get("kind") != "hinge" or leader.get("follow"):
+        err(f"part {role}: follow should name a hinged part that nothing else drives")
+    if len(follow.get("pin", [])) != 3:
+        err(f"part {role}: follow pin should be three numbers")
 
 
 def check_parts(a, err):

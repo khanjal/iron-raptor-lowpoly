@@ -11,11 +11,12 @@ import unittest
 from tests.test_furniture_hinges import ROOT, accessor, add, read_glb, rotate, triangles
 
 MODELS = ROOT / "site" / "models"
-BUDGET = {"GV_Ambulance_TypeI_01": 9000, "GV_Ambulance_TypeII_01": 9000, "GV_Ambulance_TypeIII_01": 9000, "GV_Fire_Pumper_01": 10000}
-SECOND = {"GV_Fire_Ladder_01": 14000, "GV_Fire_Tanker_01": 10000, "GV_Fire_Brush_01": 6000, "GV_Fire_Chief_01": 6000,
+BUDGET = {"GV_Ambulance_TypeI_01": 10000, "GV_Ambulance_TypeII_01": 10000, "GV_Ambulance_TypeIII_01": 10000, "GV_Fire_Pumper_01": 10500}
+SECOND = {"GV_Fire_Ladder_01": 14000, "GV_Fire_Tanker_01": 10000, "GV_Fire_Brush_01": 6500, "GV_Fire_Chief_01": 6000,
           "GV_Ambulance_Classic_01": 7000, "GV_Fire_Classic_01": 7000}
 AMBULANCES = ("GV_Ambulance_White_01", "GV_Ambulance_TypeI_01", "GV_Ambulance_TypeII_01", "GV_Ambulance_TypeIII_01")
-NODES = {"Light_L", "Light_R", "Light_C", "Light_Rear_L", "Light_Rear_R", "Light_Rear_C"}
+NODES = {"Light_L", "Light_R", "Light_C", "Light_Rear_L", "Light_Rear_R", "Light_Rear_C", "Light_Head_L", "Light_Head_R"}
+WHITE_LAMPS = {"Light_C": "cool", "Light_Head_L": "cool", "Light_Head_R": "cool", "Light_Rear_C": "amber"}      # the others red
 TOUCH = 0.004                                       # m: parts this close hold on to each other
 
 
@@ -422,7 +423,7 @@ class Rescue(unittest.TestCase):
                         self.assertTrue(0.055 <= arch_gap(parts, wheel) <= 0.09, f"{wheel} {arch_gap(parts, wheel):.3f}")
                 for e in sidecar(aid)["emitters"].values():
                     if e["kind"] == "light" and e["part"] in NODES:
-                        want = {"Light_C": "cool", "Light_Rear_C": "amber"}.get(e["part"], "red")
+                        want = WHITE_LAMPS.get(e["part"], "red")
                         self.assertEqual(e["colour"], want, e["part"])
 
     def test_no_lamp_or_window_on_the_lettering(self):
@@ -481,7 +482,7 @@ class Rescue(unittest.TestCase):
             self.assertEqual({e["part"] for e in lights}, NODES, aid)
             for e in lights:
                 part, colour = e["part"], e["colour"]
-                want = {"Light_C": "cool", "Light_Rear_C": "amber"}.get(part, "red")
+                want = WHITE_LAMPS.get(part, "red")
                 self.assertEqual(colour, want, f"{aid} {part}")
             for name, tris in model(aid).items():
                 if name.startswith("Light_"):
@@ -533,6 +534,257 @@ class Rescue(unittest.TestCase):
         self.assertEqual(len(crosses(plus)), 1)
         self.assertEqual(crosses(quad(-0.3, 0.3, -0.3, 0.3)), [])
 
+
+# ----- what moves, what the wheels and the lamps show -----------------------------------------------------------------------------
+TOUCHING = 0.006                                    # m: a cut this near the face's own edge is two parts meeting
+BITE = 0.008                                        # m: an edge this far through a face on both sides of it is a cut, not a touch
+AT_HINGE = 0.09                                     # m: round a hinge's own line its barrel and knuckles sit in the body
+
+
+def cuts(edges, tris):
+    """Where an edge (a, b) runs through one of the triangles, BITE or more to both sides of it."""
+    boxes = [([min(p[i] for p in t) for i in range(3)], [max(p[i] for p in t) for i in range(3)], t) for t in tris]
+    for a, b in edges:
+        lo, hi = [min(a[i], b[i]) for i in range(3)], [max(a[i], b[i]) for i in range(3)]
+        for low, high, (p, q, r) in boxes:
+            if any(lo[i] > high[i] or hi[i] < low[i] for i in range(3)):
+                continue
+            u, v = [q[i] - p[i] for i in range(3)], [r[i] - p[i] for i in range(3)]
+            n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]]
+            size = math.sqrt(sum(x * x for x in n))
+            if size < 1e-9:
+                continue
+            da, db = (sum((c[i] - p[i]) * n[i] for i in range(3)) / size for c in (a, b))
+            if not (min(da, db) < -BITE and max(da, db) > BITE):
+                continue
+            at = [a[i] + (b[i] - a[i]) * da / (da - db) for i in range(3)]
+            drop = max(range(3), key=lambda i: abs(n[i]))
+            i, j = [k for k in range(3) if k != drop]
+            if _inside((at[i], at[j]), [[(c[i], c[j]) for c in (p, q, r)]]) and min(off_line(at, *e) for e in ((p, q), (q, r), (r, p))) > TOUCHING:
+                yield at
+
+
+def off_line(at, a, b):
+    """How far `at` is from the line through a and b."""
+    along = [b[i] - a[i] for i in range(3)]
+    size = sum(x * x for x in along) or 1.0
+    share = sum((at[i] - a[i]) * along[i] for i in range(3)) / size
+    return math.dist(at, [a[i] + share * along[i] for i in range(3)])
+
+
+def edges_of(tris):
+    return list({tuple(sorted((tuple(round(c, 4) for c in a), tuple(round(c, 4) for c in b)))) for t in tris
+                 for a, b in ((t[0], t[1]), (t[1], t[2]), (t[2], t[0]))})
+
+
+def posed(tris, info, share):
+    """The part's triangles `share` of the way through its travel."""
+    k = "xyz".index(info["axis"])
+    if info["kind"] == "slide":
+        return [[[p[i] + (info["limit"] * share if i == k else 0.0) for i in range(3)] for p in t] for t in tris]
+    return [[turned(p, info["pivot"], info["axis"], info["limit"] * share) for p in t] for t in tris]
+
+
+def run_into(part, info, body, shares):
+    """The places where the part cuts the body anywhere along its travel."""
+    found = []
+    k = "xyz".index(info["axis"])
+    i, j = [n for n in range(3) if n != k]
+    for share in shares:
+        moved = posed(part, info, share)
+        low = [min(p[n] for t in moved for p in t) for n in range(3)]
+        high = [max(p[n] for t in moved for p in t) for n in range(3)]
+        near = [t for t in body if all(min(p[n] for p in t) <= high[n] and max(p[n] for p in t) >= low[n] for n in range(3))]
+        for at in list(cuts(edges_of(moved), near)) + list(cuts(edges_of(near), moved)):
+            if info["kind"] == "slide" or math.hypot(at[i] - info["pivot"][i], at[j] - info["pivot"][j]) > AT_HINGE:
+                found.append((share, tuple(round(c, 2) for c in at)))
+    return found
+
+
+def front_first(faces, origin, way):
+    """The node of the first face met from `origin` along the unit axis `way` = (axis, +1 or -1), faces seen from behind not there."""
+    axis, sign = way
+    i, j = [k for k in range(3) if k != axis]
+    best, found = 1e9, None
+    for node, (a, b, c), _ in faces:
+        det = (b[i] - a[i]) * (c[j] - a[j]) - (c[i] - a[i]) * (b[j] - a[j])
+        if abs(det) < 1e-10:
+            continue
+        normal = (b[i] - a[i]) * (c[j] - a[j]) - (b[j] - a[j]) * (c[i] - a[i])      # the normal's component along `axis`
+        if axis == 1:
+            normal = -normal
+        if normal * sign >= 0:
+            continue
+        u = ((origin[i] - a[i]) * (c[j] - a[j]) - (c[i] - a[i]) * (origin[j] - a[j])) / det
+        v = ((b[i] - a[i]) * (origin[j] - a[j]) - (origin[i] - a[i]) * (b[j] - a[j])) / det
+        if u >= 0 and v >= 0 and u + v <= 1:
+            far = sign * (a[axis] + u * (b[axis] - a[axis]) + v * (c[axis] - a[axis]) - origin[axis])
+            if 0 <= far < best:
+                best, found = far, node
+    return found
+
+
+def wheel_box(tris):
+    lo, hi = ([f(p[i] for t in tris for p in t) for i in range(3)] for f in (min, max))
+    return lo, hi, (hi[2] - lo[2]) / 2, (lo[1] + hi[1]) / 2, (lo[2] + hi[2]) / 2
+
+
+def covered_from(faces, point, way):
+    """Whether, going from `point` along `way` = (axis, +1 or -1), a face of the body is passed that is seen from beyond it: what hides
+    the point from someone looking back at it."""
+    axis, sign = way
+    i, j = [k for k in range(3) if k != axis]
+    for node, (a, b, c), _ in faces:
+        det = (b[i] - a[i]) * (c[j] - a[j]) - (c[i] - a[i]) * (b[j] - a[j])
+        if node.startswith("Wheel") or abs(det) < 1e-10 or (-det if axis == 1 else det) * sign <= 0:
+            continue
+        u = ((point[i] - a[i]) * (c[j] - a[j]) - (c[i] - a[i]) * (point[j] - a[j])) / det
+        v = ((b[i] - a[i]) * (point[j] - a[j]) - (point[i] - a[i]) * (b[j] - a[j])) / det
+        if u >= 0 and v >= 0 and u + v <= 1 and sign * (a[axis] + u * (b[axis] - a[axis]) + v * (c[axis] - a[axis]) - point[axis]) >= 0:
+            return True
+    return False
+
+
+def tyre_seen(faces, tris):
+    """Points of a wheel that show from inside the vehicle: of its top, from above, and of its inner face, from between the frame rails."""
+    lo, hi, r, y, z = wheel_box(tris)
+    side = 1 if lo[0] + hi[0] > 0 else -1
+    inner = min(abs(lo[0]), abs(hi[0]))
+    seen = []
+    for f in (-0.7, -0.35, 0.0, 0.35, 0.7):
+        for x in (inner + 0.05, inner + 0.12):
+            if not covered_from(faces, (side * x, y + f * r, z + r * math.sqrt(1 - f * f)), (2, 1)):
+                seen.append(("above", round(x, 2), round(y + f * r, 2)))
+        for h in (0.45, 0.6):
+            if not covered_from(faces, (side * inner, y + f * r * 0.8, z + h * r), (0, -side)):
+                seen.append(("inboard", round(y + f * r * 0.8, 2), round(z + h * r, 2)))
+    return seen
+
+
+def boxes_of(tris):
+    """The bounding boxes of the separate solids of a node: one per lens."""
+    found = []
+    for t in tris:
+        keys = {tuple(round(c, 3) for c in p) for p in t}
+        near = [f for f in found if f[0] & keys]
+        found = [f for f in found if not f[0] & keys] + [(keys.union(*[f[0] for f in near]), [t] + [q for f in near for q in f[1]])]
+    return [([min(p[i] for p in k) for i in range(3)], [max(p[i] for p in k) for i in range(3)]) for k, _ in found]
+
+
+def lens_share(faces, box, way):
+    """How much of a lens shows to someone looking along `way` at it: the part of a 5 x 5 grid of rays that meets a lamp first."""
+    lo, hi = box
+    axis, sign = way
+    i, j = [k for k in range(3) if k != axis]
+    hits = 0
+    for u in range(5):
+        for v in range(5):
+            origin = [0.0, 0.0, 0.0]
+            origin[axis] = (lo[axis] if sign > 0 else hi[axis]) - sign * 0.5
+            origin[i], origin[j] = lo[i] + (hi[i] - lo[i]) * (u + 0.5) / 5, lo[j] + (hi[j] - lo[j]) * (v + 0.5) / 5
+            node = front_first(faces, origin, way)
+            hits += bool(node and node.startswith("Light"))
+    return hits / 25
+
+
+class RescueMoving(unittest.TestCase):
+    def test_nothing_that_moves_cuts_the_body(self):
+        for aid in TEN:
+            parts, doc = model(aid), sidecar(aid)["parts"]
+            body = parts[""]
+            for name, info in doc.items():
+                if info["kind"] not in ("hinge", "slide") or name not in parts or info.get("follow"):
+                    continue
+                if name.startswith(("LadderBed", "Fly_", "Jack_", "Outrigger_")):       # their own tests: they ride on, or in, other things
+                    continue
+                with self.subTest(f"{aid} {name}"):
+                    self.assertEqual(run_into(parts[name], info, body, (0.25, 0.5, 0.75, 1.0))[:4], [])
+
+    def test_a_made_up_lid_through_a_screen_is_caught(self):
+        def slab(a, b, c, d):
+            return [(a, b, c), (a, c, d)]
+        screen = slab((-1, 0.5, 0.0), (1, 0.5, 0.0), (1, 0.5, 2.0), (-1, 0.5, 2.0))
+        lid = slab((-0.5, -0.5, 1.0), (0.5, -0.5, 1.0), (0.5, 0.45, 1.0), (-0.5, 0.45, 1.0))
+        info = {"kind": "hinge", "axis": "x", "pivot": [0, 0.45, 1.0], "limit": -55.0}
+        self.assertEqual(run_into(lid, info, screen, (1.0,)), [])
+        self.assertTrue(run_into(lid, dict(info, kind="slide", axis="y", limit=0.4), screen, (1.0,)))
+
+    def test_no_tyre_shows_from_inside_a_wheel_well(self):
+        for aid in TEN:
+            if aid == "GV_Fire_Chief_01":
+                continue
+            faces = coloured(aid)
+            for name, tris in model(aid).items():
+                if name.startswith("Wheel"):
+                    with self.subTest(f"{aid} {name}"):
+                        self.assertEqual(tyre_seen(faces, tris)[:4], [])
+
+    def test_a_made_up_open_well_is_caught(self):
+        def wall(x, way):
+            a, b, c, d = (x, -1, 0), (x, 1, 0), (x, 1, 1), (x, -1, 1)
+            return [("", t, "") for t in (((a, b, c), (a, c, d)) if way > 0 else ((a, c, b), (a, d, c)))]
+        self.assertFalse(covered_from(wall(0.8, 1), (1.0, 0.0, 0.5), (0, -1)), "a lining one face thick, turned to the road")
+        self.assertTrue(covered_from(wall(0.8, -1), (1.0, 0.0, 0.5), (0, -1)))
+
+    def test_every_lens_shows_from_where_it_faces(self):
+        for aid in TEN:
+            faces = coloured(aid)
+            lights = [e for e in sidecar(aid)["emitters"].values() if e["kind"] == "light"]
+            for name, tris in model(aid).items():
+                if not name.startswith("Light_"):
+                    continue
+                for box in boxes_of(tris):
+                    lo, hi = box
+                    mid = [(lo[k] + hi[k]) / 2 for k in range(3)]
+                    near = min((e for e in lights if e["part"] == name), key=lambda e: math.dist(e["position"], mid))
+                    off = [near["position"][k] - mid[k] for k in range(3)]
+                    axis = max(range(3), key=lambda k: abs(off[k]))
+                    ways = [(axis, -1 if off[axis] > 0 else 1)]
+                    if axis == 2:                                       # a lamp on a roof: from the front and from behind
+                        ways = [(1, 1), (1, -1)]
+                    shares = [lens_share(faces, box, way) for way in ways]
+                    with self.subTest(f"{aid} {name} at {[round(c, 2) for c in mid]}"):
+                        self.assertGreaterEqual(max(shares) if axis == 2 else min(shares), 0.55, shares)
+
+    def test_headlamps_are_white_and_lit(self):
+        for aid in TEN:
+            lights = [e for e in sidecar(aid)["emitters"].values() if e["kind"] == "light"]
+            for part in ("Light_Head_L", "Light_Head_R"):
+                found = [e for e in lights if e["part"] == part]
+                self.assertEqual([(e["colour"], e["aim"][1] < 0) for e in found], [("cool", True)], f"{aid} {part}")
+
+    def test_the_lift_rams_stay_on_their_pins(self):
+        parts, doc = model("GV_Fire_Ladder_01"), sidecar("GV_Fire_Ladder_01")["parts"]
+        bed = doc["LadderBed"]
+        for side in "LR":
+            ram, rod = doc[f"Ram_{side}"], doc[f"RamRod_{side}"]
+            foot, pin = ram["pivot"], ram["follow"]["pin"]
+            pin = [foot[0], pin[1], pin[2]]
+            for name in ("", "LadderBed"):
+                at = foot if name == "" else pin
+                body = parts["Turntable"] if name == "" else parts[name]
+                self.assertLess(min(math.dist(p[1:], at[1:]) for t in body for p in t if abs(p[0] - at[0]) < 0.2), 0.06, f"no pin {name}")
+            reach = max(math.dist(p[1:], foot[1:]) for t in parts[f"Ram_{side}"] for p in t)
+            tail = min(math.dist(p[1:], foot[1:]) for t in parts[f"RamRod_{side}"] for p in t)
+            tip = max(p[1] for t in parts[f"RamRod_{side}"] for p in t), min(p[1] for t in parts[f"RamRod_{side}"] for p in t)
+            self.assertAlmostEqual(tip[1], pin[1], delta=0.06, msg="the rod's end is not on its pin at rest")
+            length = math.dist(pin[1:], foot[1:])
+            moved = turned(pin, bed["pivot"], "x", bed["limit"])
+            self.assertAlmostEqual(-ram["limit"], abs(math.degrees(math.atan2(moved[2] - foot[2], moved[1] - foot[1])
+                                                                   - math.atan2(pin[2] - foot[2], pin[1] - foot[1]))), delta=0.5)
+            stretch = math.dist(moved[1:], foot[1:]) - length
+            self.assertAlmostEqual(abs(rod["limit"]), stretch, delta=0.02, msg="full up, the rod's end is off its pin")
+            for share in (0.0, 0.25, 0.5, 0.75, 1.0):
+                out = math.dist(turned(pin, bed["pivot"], "x", bed["limit"] * share)[1:], foot[1:]) - length
+                self.assertLess(tail + out, reach - 0.05, f"the rod leaves its cylinder at {share}")
+
+    def test_the_outrigger_beams_stay_in_their_housing(self):
+        parts, doc = model("GV_Fire_Ladder_01"), sidecar("GV_Fire_Ladder_01")["parts"]
+        for name in (n for n in parts if n.startswith("Outrigger_")):
+            side = 1 if name.endswith("L") else -1
+            beam = [side * p[0] for t in parts[name] for p in t]
+            self.assertLess(min(beam) + abs(doc[name]["limit"]), 0.45, f"{name} comes out of its housing")
+            self.assertGreater(max(beam), 1.0)
 
 if __name__ == "__main__":
     unittest.main()

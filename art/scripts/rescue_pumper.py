@@ -12,6 +12,7 @@ FRONT_Y, REAR_Y = -2.95, 2.45
 FLOOR, BELT, TOP = 1.05, 1.82, 2.66            # the cab's floor, window line and door heads
 RED, STRIPE_COLOUR, INK = rp.US["fire_paint"]["red"]
 STRIPE = [(1.34, 1.52, STRIPE_COLOUR)]
+BRASS = rp.BRASS                               # fittings: not the lettering's gold, which a paint recolors
 
 
 CAB_FRONT, CAB_REAR = (CAB_Y0 + 0.13, -3.62), (-3.44, -2.12)          # the two doorways, front and back edge
@@ -123,7 +124,8 @@ def front_panel(p):
         fv.plate(p, fv.TRIM, -0.65, 0.65, y0 - 0.052, z, z + 0.035, -1)
     for x in (-0.33, 0.0, 0.33):
         fv.span(p, fv.TRIM, x - 0.02, x + 0.02, y0 - 0.06, y0 - 0.036, 0.95, 1.61)
-    fv.lamps_front(p, HW - 0.24, y0 - 0.004, 1.02, w=0.22, h=0.17)
+    rp.headlamps(p, HW - 0.24, y0 - 0.004, 1.02, 0.22, 0.17)
+    rp.turn_lamps(p, HW - 0.24, y0 - 0.004, 1.02, 0.22, 0.17)
     fv.span(p, fv.TRIM, -HW - 0.02, HW + 0.02, y0 - 0.42, y0 - 0.17, 0.58, 0.86)             # the extended bumper
     fv.span(p, fv.DARK, -HW + 0.1, HW - 0.1, y0 - 0.19, y0 + 0.01, 0.80, 0.84)               # its tread deck
     for s in (-1, 1):
@@ -182,12 +184,12 @@ def pump_panel(p):
             p.poly(fv.RED, [a, c, (s * (HW + 0.0055), y - 0.022, z)], facing=(s, 0, 0))
         for k in range(5):
             y = y0 + 0.17 + k * 0.19
-            p.cyl(("cloth_red", "truck_blue", "food_orange", "paint_yellow", "paint_white")[k], (s * (HW + 0.01), y, 1.62), 0.035,
+            p.cyl(("cloth_red", "truck_blue", "food_orange", "paint_yellow", "label_white")[k], (s * (HW + 0.01), y, 1.62), 0.035,
                   0.09, n=8, axis="x")
         for y, z, r in ((y0 + 0.3, 1.18, 0.14), (y0 + 0.72, 1.18, 0.095), (y0 + 0.93, 1.18, 0.095), (y0 + 0.3, 0.84, 0.08),
                         (y0 + 0.62, 0.84, 0.08)):
             p.cyl(fv.DARK, (s * (HW + 0.005), y, z), r, 0.07, n=10, axis="x")
-            p.cyl("gold", (s * (HW + 0.055), y, z), r * 0.82, 0.05, n=10, axis="x")
+            p.cyl(BRASS, (s * (HW + 0.055), y, z), r * 0.82, 0.05, n=10, axis="x")
             fv.disc(p, fv.BLK, "x", (s * (HW + 0.081), y, z), r * 0.3, 8, s)
             fv._rod(p, fv.DARK, (s * (HW + 0.07), y, z + r * 0.8), (s * (HW - 0.02), y + r, z + r * 0.9), 0.012)
         fv.span(p, fv.TRIM, s * (HW - 0.06), s * (HW + 0.16), y0, y1, 0.645, 0.705)                  # the operator's step
@@ -210,7 +212,7 @@ def _side(p, s, side, lockers, first):
     rp.wall(p, s, HW, y0, y1, split, top, RED, lockers, STRIPE)
     for k, (a, b, c, d) in enumerate(lockers, 1):
         rp.compartment(p, f"Locker_{side}{k}", s, HW, a, b, c, d, RED, f"Cargo_{first + k}", STRIPE, depth=deep)
-    rp.arch_trim(p, s, HW, HW - 0.7, REAR_Y, R, 0.66)
+    rp.arch_trim(p, s, HW, HW - 0.75, REAR_Y, R, 0.66)
     fv.span(p, fv.TRIM, s * (HW - deep - 0.03), s * (HW + 0.004), y0 - 0.005, y1, top - 0.002, top + 0.03)   # tread plate caps
 
 
@@ -239,7 +241,7 @@ def _ladders_and_hoses(p, y1, top):
     for x, z in ((HW - 0.16, 2.37), (HW - 0.36, 2.37)):
         fv._barrel(p, fv.TYRE, (x, 1.7, z), 0.09, 4.2, "y", n=10)
         for y in (-0.45, 3.85):
-            fv._barrel(p, "gold", (x, y, z), 0.105, 0.14, "y", n=10)
+            fv._barrel(p, BRASS, (x, y, z), 0.105, 0.14, "y", n=10)
         for y in (0.3, 1.7, 3.1):
             fv.span(p, fv.DARK, x - 0.11, x + 0.11, y, y + 0.06, top + 0.028, z - 0.06)
     for s in (-1, 1):                                                                   # grab rails at the tail

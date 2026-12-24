@@ -17,15 +17,18 @@ COUNTRIES = {
     "us": {
         "words": {"ambulance": "AMBULANCE", "fire": "FIRE"},
         "lamps": {"main": ("cloth_red", "red"), "front_centre": ("label_white", "cool"), "rear_centre": ("orange_cat", "amber")},
-        "ambulance_paint": {"orange": ("paint_white", "food_orange", "book_blue"), "red": ("paint_white", "label_red", "label_red"),
-                            "blue": ("paint_white", "book_blue", "book_blue")},
+        "ambulance_paint": {"red": ("paint_white", "label_red", "label_red")},        # body, stripes, word; other liveries are paints
         "fire_paint": {"red": ("label_red", "paint_white", "gold")},         # body, stripe, lettering
     },
 }
 US = COUNTRIES["us"]
 
 LIP = fv.BLK
-SHINE = 1.0                           # a lit warning lamp keeps its own color, not brightened past it
+HEAD_LENS = "label_white"
+BRASS = "golden"                      # fittings, apart from the lettering's "gold"
+SHINE = 0.8                           # a lit warning lamp stays its own color: brighter, a red lens turns white
+GLOW = 0.01                           # its light, weak for the same reason
+OFF_FACE = 0.15                       # m: how far the light stands off its lens
 ARCH_GAP = 0.075                      # between a tyre and its arch
 WALL = 0.05
 SKIN = 0.04                           # a flush door's thickness
@@ -153,7 +156,7 @@ def skirt(p, s, hw, y0, y1, zb, top, base, arches=()):
 
 
 def arch_trim(p, s, hw, x_in, y, r, zb):
-    """The lip round an arch and the dark well behind the tyre."""
+    """The lip round an arch and a closed well round the tyre: solid, so that it shows from the road and from inside the body."""
     radius = r + ARCH_GAP
     pts = fv.arch_points(y, r, radius, zb, y - radius - 0.1, y + radius + 0.1)[1:-1]
     x = s * (hw + 0.012)
@@ -161,7 +164,17 @@ def arch_trim(p, s, hw, x_in, y, r, zb):
     for i in range(len(pts) - 1):
         fv.hexa(p, LIP, [(x, *pts[i]), (x, *pts[i + 1]), (x, *outer[i + 1]), (x, *outer[i])],
                 [(s * (hw - 0.02), *pts[i]), (s * (hw - 0.02), *pts[i + 1]), (s * (hw - 0.02), *outer[i + 1]), (s * (hw - 0.02), *outer[i])])
-    fv.wheel_liner(p, s * x_in, s * (hw - 0.03), y, r, radius + 0.02, zb)
+    wheel_well(p, s, x_in, hw - 0.04, y, r, radius + 0.02, zb)
+
+
+def wheel_well(p, s, x_in, x_out, yc, zc, r, zb):
+    """A back wall at x = s * x_in and a thick lining under the arch out to s * x_out: the wheel's own box, closed to the body."""
+    pts = fv.arch_points(yc, zc, r, zb, yc - r - 0.1, yc + r + 0.1)[1:-1]
+    fv.prism(p, fv.BLK, pts, s * (x_in - 0.02), s * x_in)
+    grown = [(yc + (y - yc) * (r + 0.015) / r, zc + (z - zc) * (r + 0.015) / r) for y, z in pts]
+    for i in range(len(pts) - 1):
+        ends = (pts[i], pts[i + 1], grown[i + 1], grown[i])
+        fv.hexa(p, fv.BLK, [(s * (x_in - 0.001), *q) for q in ends], [(s * x_out, *q) for q in ends])
 
 
 def flush_door(p, role, s, hw, y0, y1, z0, z1, base, stripes=(), **opts):
@@ -281,29 +294,55 @@ def _way(at, thin, rear):
 
 
 def lamp_box(p, role, pos, size, rear=False):
-    """One warning lamp: a lens in a chrome bezel, in the node of its side, with its light marker."""
+    """One warning lamp: a lens in the node of its side, with its light marker. A flat lamp on a face has a chrome rim behind it; one on a
+    roof (thinnest up and down) stands on a chrome base, so that its lens shows from every side."""
     colour, glow = US["lamps"][role]
     x, y, z = pos
     side = NODES[role][0 if x >= 0 else 1]
     if role == "main" and rear:
         side = f"Rear_{side}"
     thin = min(range(3), key=lambda i: size[i])
-    bezel = [size[i] + (0.035 if i != thin else -0.014) for i in range(3)]
-    back = list(pos)
-    way = _way(pos[thin], thin, rear)
+    way = _way(pos[thin], thin, rear) if thin < 2 else 1
     if thin < 2:
+        back = list(pos)
         back[thin] -= way * 0.012
+        p.box(fv.TRIM, tuple(back), tuple(size[i] + (0.035 if i != thin else -0.014) for i in range(3)))
     else:
-        back[2] -= 0.012
-    p.box(fv.TRIM, tuple(back), tuple(bezel))
+        p.box(fv.TRIM, (x, y, z - size[2] / 2 - 0.008), (size[0] + 0.035, size[1] + 0.035, 0.024))
     with lamp.node(p, side, (0.0, y, z)):
         p.box(colour, pos, size)
     at = [pos[0], pos[1], pos[2]]
-    at[thin] += way * (size[thin] / 2 + 0.03)
-    lamp.marker(p, f"Lamp{len(p.emitters) + 1}", side, tuple(round(c, 3) for c in at), glow, 1.0, 0.04, shine=SHINE)
+    at[thin] += way * (size[thin] / 2 + OFF_FACE)
+    lamp.marker(p, f"Lamp{len(p.emitters) + 1}", side, tuple(round(c, 3) for c in at), glow, 1.0, GLOW, shine=SHINE)
+
+
+def headlamps(p, x, y, z, w, h):
+    """A white headlamp each side of the face at y, on a chrome backing, lit with the other lamps and throwing light ahead."""
+    for s, side in ((1, "Head_L"), (-1, "Head_R")):
+        fv.span(p, fv.TRIM, s * (x - w / 2 - 0.02), s * (x + w / 2 + 0.02), y - 0.006, y + 0.02, z - h / 2 - 0.02, z + h / 2 + 0.02)
+        with lamp.node(p, side, (s * x, y, z)):
+            fv.span(p, HEAD_LENS, s * (x - w / 2), s * (x + w / 2), y - 0.018, y - 0.004, z - h / 2, z + h / 2)
+        head_marker(p, side, (s * x, y - 0.12, z))
+
+
+def head_marker(p, side, at):
+    lamp.marker(p, "Head", side, tuple(round(c, 3) for c in at), "cool", 8.0, 0.15, aim=(0.0, -1.0, -0.15), angle=0.6, shine=SHINE)
+
+
+def turn_lamps(p, x, y, z, w, h):
+    """The amber lamp outboard of each headlamp."""
+    for s in (-1, 1):
+        fv.span(p, fv.AMBER, s * (x + w / 2 + 0.03), s * (x + w / 2 + 0.09), y - 0.01, y + 0.02, z - h / 2, z + h / 2)
 
 
 # ----- cabs -----------------------------------------------------------------------------------------------------------------------
+def stripe_inlay(p, s, x_out, y0, y1, stripes):
+    """All a panel's stripes in one go: the panel's face is cut once."""
+    marks = [(fv.rect(y0 + 0.004, y1 - 0.004, lo, hi), colour) for lo, hi, colour in stripes]
+    if marks:
+        fv.inlay(p, s, x_out, *[(mark, [(colour, mark, [])]) for mark, colour in marks])
+
+
 def nose(p, body, hw, y0, y1, z_front, z_cowl, z_bay, wheel_y, r, zb, stripes=(), **extra):
     """A bonneted truck's front: wings with round arches, a hood that opens on the diesel, grille, lamps and a bumper on irons."""
     word, ink, size = extra.get("word"), extra.get("ink"), extra.get("size", (1.30, 1.05, 1.15))
@@ -311,9 +350,7 @@ def nose(p, body, hw, y0, y1, z_front, z_cowl, z_bay, wheel_y, r, zb, stripes=()
     lid = hw - 0.25
     for s in (-1, 1):
         fv.side_body(p, body, s * hw, y0, y1, zb, belt, arch=(wheel_y, r, r + ARCH_GAP), drop=0.13)
-        for lo, hi, colour in stripes:
-            mark = fv.rect(y0 + 0.004, y1 - 0.004, lo, hi)
-            fv.inlay(p, s, hw, (mark, [(colour, mark, [])]))
+        stripe_inlay(p, s, hw, y0, y1, stripes)
         arch_trim(p, s, hw, 0.62, wheel_y, r, zb)
         fv.slope(p, body, s * (lid + 0.006), s * (hw - 0.04), (y0 + 0.006, z_front - 0.002), (y1, z_cowl - 0.012), 0.045)
         fv.span(p, body, s * lid, s * (hw - 0.05), y0, y0 + 0.06, zb + 0.2, z_front - 0.03)
@@ -339,7 +376,8 @@ def nose(p, body, hw, y0, y1, z_front, z_cowl, z_bay, wheel_y, r, zb, stripes=()
     fv.grille(p, 0.41, y0 - 0.022, zb + 0.30, grille_top - 0.03, bars=5)
     for x in (-0.2, 0.0, 0.2):
         fv.span(p, fv.TRIM, x - 0.012, x + 0.012, y0 - 0.04, y0 - 0.028, zb + 0.30, grille_top - 0.03)
-    fv.lamps_front(p, hw - 0.27, y0 - 0.004, zb + 0.40, w=0.2, h=0.13)
+    headlamps(p, hw - 0.27, y0 - 0.004, zb + 0.40, 0.2, 0.13)
+    turn_lamps(p, hw - 0.27, y0 - 0.004, zb + 0.40, 0.2, 0.13)
     fv.span(p, fv.TRIM, -hw - 0.01, hw + 0.01, y0 - 0.2, y0 - 0.06, zb + 0.02, zb + 0.2)
     for s in (-1, 1):
         fv.span(p, fv.TRIM, s * (hw - 0.14), s * (hw + 0.01), y0 - 0.14, y0 + 0.03, zb + 0.02, zb + 0.2)
@@ -364,9 +402,7 @@ def interp_top(belt, y):
 
 def _cab_paint(p, s, x_out, y0, y1, *, stripes, hw, door0, z_belt):
     """The stripes and the mirror's arms on a cab door."""
-    for lo, hi, colour in stripes:
-        mark = fv.rect(y0 + 0.004, y1 - 0.004, lo, hi)
-        fv.inlay(p, s, abs(x_out), (mark, [(colour, mark, [])]))
+    stripe_inlay(p, s, abs(x_out), y0, y1, stripes)
     for y in (door0 + 0.11, door0 + 0.19):                                   # the mirror's arms off the door
         fv._rod(p, fv.BLK, (s * (hw - 0.02), y, z_belt - 0.15), (s * (hw + 0.14), door0 + 0.1, z_belt - 0.09), 0.022)
 

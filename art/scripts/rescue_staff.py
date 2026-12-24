@@ -43,6 +43,16 @@ class Chief(agency_cars.Deputy):
     door_colour = None
     roof_colour = "paint_white"
 
+    def face(self):
+        """The agency cars' face with its headlamps as lamps to light."""
+        p, hw = self.p, self.hw
+        fv.grille(p, 0.32, -2.405, 0.55, 0.75, bars=3)
+        rp.headlamps(p, 0.575, -2.396, 0.68, 0.31, 0.09)
+        for s in (-1, 1):
+            fv.plate(p, fv.AMBER, s * 0.76, s * 0.83, -2.408, 0.635, 0.725, -1)
+        fv.bumper(p, hw + 0.012, -2.395, -1, 0.37, 0.50)
+        fv.span(p, fv.BLK, -0.80, 0.80, -2.38, -2.33, 0.28, 0.42)
+
     def door_paint(self, front):
         base = sedans.Sedan.door_paint(self, front)
 
@@ -120,7 +130,7 @@ def wagon(name="GV_Ambulance_Classic_01"):
     fv.FACTS[name][fv.CEILING] = 1.9
     for s in (-1, 1):                                                                                  # chrome bumper guards
         fv.span(p, fv.TRIM, s * 0.4, s * 0.48, y_nose - 0.24, y_nose - 0.19, 0.3, 0.6)
-    rp.rear_step(p, hw, y1, y1 - 0.1, 0.34, 0.46, deep=0.16)
+    rp.rear_step(p, hw, y1, y1 - 0.1, 0.30, 0.42, deep=0.16)          # under the rear doors' foot
     rp.tank(p, 1, hw - 0.3, 0.2, 1.1, 0.27, 0.11, frame_x=0.38)
     fv.driveline(p, y_cowl + 0.2, rear - 0.3, rear, 0.24, r)
     for y, z in ((-0.45, 1.79), (2.9, 2.04)):                                                          # beacons on their bases
@@ -129,6 +139,9 @@ def wagon(name="GV_Ambulance_Classic_01"):
     for s in (-1, 1):
         rp.lamp_box(p, "main", (s * 0.62, 0.62, 2.02), (0.2, 0.16, 0.1))
     return p
+
+
+HOOD_TOP = 1.74
 
 
 def rounded(y, half, z0, z1, n=10):
@@ -163,7 +176,9 @@ def _old_front(p, hw, r, front, rear):
         fv.span(p, fv.DARK, s * 0.44, s * 0.75, -0.9, -0.75, 0.54, 0.6)
         fv.span(p, fv.DARK, s * 0.44, s * 0.75, 0.7, 0.85, 0.54, 0.6)
         p.cyl(fv.TRIM, (s * 0.68, -3.13, 1.14), 0.13, 0.16, n=12, axis="y")          # headlamps on stalks
-        fv.disc(p, "paint_white", "y", (s * 0.68, -3.2112, 1.14), 0.1, 12, -1)
+        with lamp.node(p, "Head_L" if s > 0 else "Head_R", (s * 0.68, -3.2112, 1.14)):
+            fv.disc(p, rp.HEAD_LENS, "y", (s * 0.68, -3.2112, 1.14), 0.1, 12, -1)
+        rp.head_marker(p, "Head_L" if s > 0 else "Head_R", (s * 0.68, -3.33, 1.14))
         fv._rod(p, fv.DARK, (s * 0.68, -3.1, 1.04), (s * 0.45, -3.05, 0.95), 0.05)
 
 
@@ -185,7 +200,9 @@ def _old_cab(p, y_cowl):
         fv.span(p, RED, s * 0.9, s * 0.97, -0.45, -0.25, 0.7, 1.45)
     hip = 0.8 + fv.SEAT_DROP
     with fv.tag(p, fv.CABIN_TAG):
-        fv.steering_wheel(p, (0.5, y_cowl + 0.52, hip + 0.36), 0.25, (0.5, y_cowl + 0.3, hip + 0.18))
+        fv.dashboard(p, 0.8, y_cowl + 0.27, y_cowl + 0.42, hip, -0.5, screen)
+        fv.pedals(p, 0.5, y_cowl + 0.31, 0.8)
+        fv.steering_wheel(p, (0.5, y_cowl + 0.6, hip + 0.36), 0.23, (0.5, y_cowl + 0.42, hip + 0.2))
         hips = [(0.5, -0.62, hip), (-0.5, -0.62, hip)]
         fv.bench_seat(p, hips, 0.8, 0.55, 0.62, 0.85, base_from=-0.2)
     for n, at in enumerate(hips, 1):
@@ -193,8 +210,13 @@ def _old_cab(p, y_cowl):
 
 
 def _old_side(p, s, hw, r, rear, y1):
-    """One side of the 1950s body: skirt, pump panel, rear fender and the word."""
-    rp.skirt(p, s, hw, 0.9, y1, 0.62, 1.7, RED, [(rear, r)])
+    """One side of the 1950s body: skirt, pump panel, rear fender, a locker and the word."""
+    door = (2.82, 3.74, 0.72, 1.27)
+    rp.skirt(p, s, hw, 0.9, 2.7, 0.62, 1.7, RED, [(rear, r)])
+    rp.skirt(p, s, hw, 2.7, y1, 0.62, door[2], RED)
+    rp.wall(p, s, hw, 2.7, y1, door[2], 1.7, RED, [door])
+    side = "L" if s > 0 else "R"
+    rp.compartment(p, f"Locker_{side}1", s, hw, *door, RED, f"Cargo_{1 if s > 0 else 2}", depth=0.4)
     fv.span(p, fv.TRIM, s * (hw - 0.06), s * hw, -0.25, 0.9, 0.66, 1.75)        # the pump panel
     for k, (y, z) in enumerate(((0.0, 1.5), (0.3, 1.5), (0.6, 1.5))):
         fv.disc(p, "gold", "x", (s * (hw + 0.004), y, z), 0.1, 10, s, deep=0.03)
@@ -208,14 +230,36 @@ def _old_side(p, s, hw, r, rear, y1):
              foot=1.39)
 
 
-def _old_bell(p, y_cowl):
-    for s in (-1, 1):                                                                # the bell's yoke on the cowl
-        fv._rod(p, fv.TRIM, (s * 0.17, y_cowl + 0.03, 1.6), (s * 0.17, y_cowl + 0.03, 2.15), 0.035)
-        fv._rod(p, fv.TRIM, (s * 0.17, y_cowl + 0.03, 2.135), (s * 0.17, y_cowl - 0.07, 2.135), 0.03)   # its arms, forward of the glass
-    fv._rod(p, fv.TRIM, (-0.17, y_cowl - 0.07, 2.135), (0.17, y_cowl - 0.07, 2.135), 0.025)
-    with p.part("Bell", pivot=(0.0, y_cowl - 0.07, 2.135), kind=fv.HINGE, axis="x", limit=40.0):
-        p.loft_rings("gold", [[V((rad * math.cos(math.tau * k / 12), y_cowl - 0.07 + rad * math.sin(math.tau * k / 12), z))
-                               for k in range(12)] for z, rad in ((1.875, 0.15), (1.935, 0.11), (2.075, 0.09), (2.13, 0.03))])
+BELL = (-3.48, 1.08)                                 # (y, z) of the bell's pin, over the front bumper
+
+
+def _old_bell(p):
+    y, z = BELL
+    for s in (-1, 1):                                                                # its yoke on the bumper
+        fv._rod(p, fv.TRIM, (s * 0.35, y, 0.69), (s * 0.35, y, z + 0.02), 0.035)
+    fv._rod(p, fv.TRIM, (-0.36, y, z), (0.36, y, z), 0.025)
+    with p.part("Bell", pivot=(0.0, y, z), kind=fv.HINGE, axis="y", limit=35.0):
+        fv._rod(p, fv.TRIM, (0.0, y, z), (0.0, y, z - 0.1), 0.012)                    # its hanger, so that the bell clears the bar
+        p.loft_rings(rp.BRASS, [[V((rad * math.cos(math.tau * k / 12), y + rad * math.sin(math.tau * k / 12), h))
+                                 for k in range(12)] for h, rad in ((z - 0.33, 0.13), (z - 0.27, 0.1), (z - 0.14, 0.08), (z - 0.09, 0.03))])
+
+
+def _old_hood(p, y0, y1, half0, half1):
+    """Two side-opening halves hinged along a level centre line, as the real ones: they lift away from cowl and windscreen."""
+    z0, z1 = 1.34, HOOD_TOP
+    fv._rod(p, fv.TRIM, (0, y0 - 0.02, z1 - 0.012), (0, y1 + 0.02, z1 - 0.012), 0.012)        # the hinge rod
+    loft_y = ((y0, half0), (y1, half1))
+    for s, side in ((1, "L"), (-1, "R")):
+        with p.part(f"Hood_{side}", pivot=(0.0, y1, z1), kind=fv.HINGE, axis="y", limit=-60.0 * s):
+            for k in range(5):                                                       # the curved leaf, a shell 2 cm thick
+                ends = []
+                for y, half in loft_y:
+                    def at(n, in_by, y=y, half=half):
+                        a = math.pi / 2 * n / 5
+                        x = max(0.008, (half - in_by) * math.cos(a))
+                        return (s * x, y, z0 + (z1 - z0 - in_by) * math.sin(a))
+                    ends.append([at(k, 0.0), at(k + 1, 0.0), at(k + 1, 0.02), at(k, 0.02)])
+                fv.hexa(p, RED, *ends)
 
 
 def classic(name="GV_Fire_Classic_01"):
@@ -227,14 +271,13 @@ def classic(name="GV_Fire_Classic_01"):
     _old_front(p, hw, r, front, rear)
     # the radiator shell and the hood over the engine
     y_grille, y_cowl = -3.3, -1.55
-    p.loft_rings(fv.TRIM, [rounded(y_grille, 0.47, 1.35, 1.7), rounded(y_grille + 0.12, 0.47, 1.35, 1.7)])
+    p.loft_rings(fv.TRIM, [rounded(y_grille, 0.47, 1.35, HOOD_TOP), rounded(y_grille + 0.12, 0.47, 1.35, HOOD_TOP)])
+    p.loft_rings(RED, [rounded(y_cowl, 0.57, 1.34, HOOD_TOP), rounded(y_cowl + 0.06, 0.57, 1.34, HOOD_TOP)])     # the scuttle
     fv.span(p, fv.TRIM, -0.47, 0.47, y_grille, y_grille + 0.12, 0.66, 1.332)
     fv.grille(p, 0.36, y_grille - 0.012, 0.78, 1.52, bars=7)
     for s in (-1, 1):
         fv.span(p, RED, s * 0.44, s * 0.48, y_grille + 0.12, y_cowl, 0.66, 1.337)     # up to the hood, so it shuts
-    pivot = (0.0, y_cowl, 1.33)
-    with p.part("Hood", pivot=pivot, kind=fv.HINGE, axis="x", limit=-55.0):
-        p.loft_rings(RED, [rounded(y_grille + 0.123, 0.47, 1.34, 1.68), rounded(y_cowl - 0.003, 0.56, 1.34, 1.8)])
+    _old_hood(p, y_grille + 0.123, y_cowl - 0.003, 0.47, 0.56)
     fv.span(p, fv.DARK, -0.44, 0.44, y_grille + 0.12, y_cowl, 0.66, 0.69)
     with fv.tag(p, fv.ENGINE):
         engines.place(p, "v8", (0.0, -2.4, 0.66), scale=sedans.V8_SIZE)
@@ -255,7 +298,7 @@ def classic(name="GV_Fire_Classic_01"):
     fv._barrel(p, fv.TYRE, (hw + 0.06, 2.3, 1.78), 0.08, 3.0, "y", n=10)
     for y in (1.0, 3.6):
         fv.span(p, fv.DARK, hw - 0.01, hw + 0.07, y, y + 0.05, 1.75, 1.8)
-    _old_bell(p, y_cowl)
+    _old_bell(p)
     fv.span(p, fv.TRIM, -0.9, 0.9, -3.5, -3.34, 0.55, 0.7)                           # bumper
     for s in (-1, 1):
         fv.span(p, fv.DARK, s * 0.34, s * 0.44, -3.35, -3.2, 0.56, 0.66)

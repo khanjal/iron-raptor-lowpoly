@@ -19,14 +19,17 @@ RED, WHITE_STRIPE, INK = rp.US["fire_paint"]["red"]
 FIRE = rp.US["words"]["fire"]
 
 
+OUT = 0.9                       # m: how far each outrigger beam slides out
+
+
 def outriggers(p, hw, ys):
     """Two pairs of beams that slide out sideways under the body, each with its jack and pad."""
     for y, end in zip(ys, ("F", "R")):
         fv.span(p, fv.DARK, -0.5, 0.5, y - 0.13, y + 0.13, 0.46, 0.665)          # the beams' housing on the frame
         for s, side in ((1, "L"), (-1, "R")):
             role, dy = f"Outrigger_{end}{side}", 0.065 * s
-            with p.part(role, pivot=(s * 0.5, y + dy, 0.55), kind="slide", axis="x", limit=0.9 * s):
-                fv.span(p, fv.TRIM, s * 0.12, s * (hw - 0.05), y + dy - 0.055, y + dy + 0.055, 0.49, 0.61)
+            with p.part(role, pivot=(s * 0.5, y + dy, 0.55), kind="slide", axis="x", limit=OUT * s):
+                fv.span(p, fv.TRIM, -s * 0.48, s * (hw - 0.05), y + dy - 0.055, y + dy + 0.055, 0.49, 0.61)
                 p.cyl(fv.DARK, (s * (hw - 0.12), y + dy, 0.5), 0.07, 0.32, n=8, axis="z")
             with p.part(f"Jack_{end}{side}", pivot=(s * (hw - 0.12), y + dy, 0.5), kind="slide", axis="z", limit=-0.3, on=role):
                 p.cyl(fv.TRIM, (s * (hw - 0.12), y + dy, 0.5), 0.045, 0.3, n=8, axis="z")
@@ -49,6 +52,36 @@ def ladder_section(p, y0, y1, half, z, depth):
         fv.span(p, fv.TRIM, -half + 0.04, half - 0.04, y, y + 0.035, z + 0.008, z + 0.035)
 
 
+BED_LIFT = 70.0                              # degrees the ladder's bed rises
+RAM_FOOT, RAM_HEAD = (4.4, 2.75), (3.0, 2.75)          # (y, z): the lifting rams' pins with the ladder down, on the turntable and the bed
+RAM_X = 0.46
+
+
+def raised(point, pivot, degrees):
+    """(y, z) `point` of the bed, the bed lifted `degrees` about its hinge: its forward end goes up."""
+    a = math.radians(-degrees)
+    u, v = point[0] - pivot[1], point[1] - pivot[2]
+    return pivot[1] + u * math.cos(a) - v * math.sin(a), pivot[2] + u * math.sin(a) + v * math.cos(a)
+
+
+def lift_rams(p, pivot):
+    """The two rams under the ladder. Each cylinder turns on the turntable's pin and its rod slides out of it, so that both ends stay on
+    their pins: `follow` has the viewer work both out from the bed's angle, and the limits are where they end up with the ladder full up."""
+    head = raised(RAM_HEAD, pivot, BED_LIFT)
+    dy, dz = head[0] - RAM_FOOT[0], head[1] - RAM_FOOT[1]
+    rest = RAM_FOOT[0] - RAM_HEAD[0]
+    swing = 180.0 - math.degrees(math.atan2(dz, dy))
+    stretch = math.hypot(dy, dz) - rest
+    follow = {"part": "LadderBed", "pin": [0.0, *RAM_HEAD]}
+    for s, side in ((1, "L"), (-1, "R")):
+        x, ram = s * RAM_X, f"Ram_{side}"
+        with p.part(ram, pivot=(x, *RAM_FOOT), kind=fv.HINGE, axis="x", limit=-round(swing, 2), on="Turntable", follow=follow):
+            fv._rod(p, fv.DARK, (x, *RAM_FOOT), (x, RAM_FOOT[0] - 1.0, RAM_FOOT[1]), 0.08)
+        with p.part(f"RamRod_{side}", pivot=(x, RAM_FOOT[0] - 0.3, RAM_FOOT[1]), kind="slide", axis="y", limit=-round(stretch, 3),
+                    on=ram, follow=follow):
+            fv._rod(p, fv.TRIM, (x, RAM_FOOT[0] - 0.3, RAM_FOOT[1]), (x, *RAM_HEAD), 0.045)
+
+
 def turntable_and_ladder(p, y):
     """The turntable turns; the bed rides on it and lifts; two fly sections slide out of the bed toward the tip (forward)."""
     p.cyl(fv.DARK, (0, y, 2.33), 0.85, 0.18, n=16, axis="z")                       # fixed ring on the body
@@ -61,10 +94,13 @@ def turntable_and_ladder(p, y):
         fv.span(p, fv.BLK, 0.66, 1.0, y - 0.2, y + 0.3, 2.54, 2.6)                  # the operator's stand
         fv.span(p, fv.DARK, 0.66, 0.9, y - 0.25, y - 0.17, 2.6, 3.1)                # and control pedestal
         fv._rod(p, fv.DARK, (-0.55, pivot[1], pivot[2]), (0.55, pivot[1], pivot[2]), 0.12)
-    with p.part("LadderBed", pivot=pivot, kind=fv.HINGE, axis="x", limit=-70.0, on="Turntable"):
+        fv._rod(p, fv.TRIM, (-0.57, *RAM_FOOT), (0.57, *RAM_FOOT), 0.045)             # the rams' foot pin
+    with p.part("LadderBed", pivot=pivot, kind=fv.HINGE, axis="x", limit=-BED_LIFT, on="Turntable"):
         ladder_section(p, -3.9, y + 0.7, 0.54, 3.14, 0.42)
-        for s in (-1, 1):
-            fv._rod(p, fv.DARK, (s * 0.46, y - 0.25, 2.65), (s * 0.46, y - 1.5, 3.17), 0.09)   # lifting rams
+        for s in (-1, 1):                                                           # the lugs the lifting rams push on
+            fv.span(p, fv.DARK, s * 0.50, s * 0.54, RAM_HEAD[0] - 0.1, RAM_HEAD[0] + 0.1, RAM_HEAD[1] - 0.09, 3.19)
+            fv._rod(p, fv.TRIM, (s * 0.40, *RAM_HEAD), (s * 0.52, *RAM_HEAD), 0.045)
+    lift_rams(p, pivot)
     with p.part("Fly_1", pivot=(0.0, y, 3.24), kind="slide", axis="y", limit=-7.0, on="LadderBed"):
         ladder_section(p, -4.15, y + 0.45, 0.46, 3.19, 0.34)
     with p.part("Fly_2", pivot=(0.0, y, 3.29), kind="slide", axis="y", limit=-7.0, on="Fly_1"):
@@ -99,7 +135,7 @@ def ladder(name="GV_Fire_Ladder_01"):
             number += 1
             rp.compartment(p, f"Locker_{side}{k}", s, hw, a, b, c, d, RED, f"Cargo_{number}", pm.STRIPE, depth=0.52)
         for y in axles:
-            rp.arch_trim(p, s, hw, hw - 0.7, y, r, 0.66)
+            rp.arch_trim(p, s, hw, hw - 0.75, y, r, 0.66)
         fv.span(p, fv.TRIM, s * 0.55, s * (hw + 0.004), y0 - 0.005, y1, 2.248, 2.28)   # the deck
     fv.span(p, RED, -hw, hw, y0, y0 + 0.05, 0.9, 2.25)
     fv.span(p, RED, -hw, hw, y1 - 0.05, y1 - 0.001, 0.66, 2.25)
@@ -186,14 +222,19 @@ def tanker(name="GV_Fire_Tanker_01"):
     front = bonneted(p, hw, r, -4.3, -2.85, -1.45, axles)
     rp.frame_rails(p, -4.2, y1 - 0.1, 0.5, 0.72)
     tank_shell(p, -1.25, 4.55)
+    lockers = [(-0.95, 0.2, 0.72, 1.14), (0.35, 1.45, 0.72, 1.14)]          # low in the sides, between cab and rear wheels
     fv.span(p, RED, -hw + rp.WALL - 0.001, hw - rp.WALL + 0.001, -1.249, -1.21, 0.621, 1.397)     # the front bulkhead
     reach = r + rp.ARCH_GAP + 0.04
     floors(p, hw, ((-1.211, axles[0] - reach), (axles[1] + reach, y1 - 0.19)))
     for y in (-0.9, 0.6, 2.0, 3.3, 4.2):                                           # saddles from the frame into the tank
-        fv.span(p, fv.DARK, -0.7, 0.7, y - 0.08, y + 0.08, 0.7, 1.3)
+        fv.span(p, fv.DARK, -0.5, 0.5, y - 0.08, y + 0.08, 0.7, 1.3)
     p.cyl(fv.TRIM, (0, 0.2, 2.42), 0.3, 0.1, n=12, axis="z")                       # the fill hatch
     for s in (1, -1):
-        rp.skirt(p, s, hw, -1.25, 1.55, 0.62, 1.19, RED)
+        rp.skirt(p, s, hw, -1.25, 1.55, 0.62, lockers[0][2], RED)
+        rp.wall(p, s, hw, -1.25, 1.55, lockers[0][2], 1.19, RED, lockers)
+        side = "L" if s > 0 else "R"
+        for k, door in enumerate(lockers, 1):
+            rp.compartment(p, f"Locker_{side}{k}", s, hw, *door, RED, f"Cargo_{k if s > 0 else k + 2}", depth=0.4)
         rp.skirt(p, s, hw, 1.55, y1 - 0.15, 0.62, 1.19, RED, [(y, r) for y in axles])
         rp.wall(p, s, hw, -1.25, y1 - 0.15, 1.19, 1.4, RED, (), stripes)
         for y in axles:
@@ -202,10 +243,10 @@ def tanker(name="GV_Fire_Tanker_01"):
     for x, z in ((hw - 0.02, 1.53), ):                                              # hard suction hose on the walkway, under the word
         fv._barrel(p, fv.TYRE, (x, 1.5, z), 0.09, 4.6, "y", n=10)
         for y in (-0.75, 3.75):
-            fv._barrel(p, "gold", (x, y, z), 0.105, 0.14, "y", n=10)
+            fv._barrel(p, rp.BRASS, (x, y, z), 0.105, 0.14, "y", n=10)
     p.cyl(fv.TRIM, (0, 4.66, 1.45), 0.19, 0.3, n=12, axis="y")                     # the dump valve
     fv.span(p, fv.DARK, -0.24, 0.24, 4.78, 4.84, 1.21, 1.69)
-    p.cyl("gold", (-0.55, 4.6, 1.5), 0.08, 0.16, n=10, axis="y")
+    p.cyl(rp.BRASS, (-0.55, 4.6, 1.5), 0.08, 0.16, n=10, axis="y")
     fv._rod(p, fv.TRIM, (0.75, 4.55, 1.1), (0.75, 4.55, 2.2), 0.04)
     rp.tank(p, 1, hw - 0.3, -1.35, -0.35, 0.45, 0.19, frame_x=0.44)
     rp.rear_step(p, hw, y1, y1 - 0.15, 0.55, 0.72)
@@ -232,7 +273,7 @@ def brush(name="GV_Fire_Brush_01"):
         for k, (a, b, c, d) in enumerate(lockers, 1):
             number += 1
             rp.compartment(p, f"Locker_{side}{k}", s, 1.17, a, b, c, d, RED, f"Cargo_{number}", stripes, depth=0.4)
-        rp.arch_trim(p, s, 1.17, 0.6, rear, r, 0.62)
+        rp.arch_trim(p, s, 1.17, 0.5, rear, r, 0.62)
     fv.span(p, fv.TRIM, -1.18, 1.18, -0.46, y1, 1.378, 1.42)                        # the flat bed
     reach = r + rp.ARCH_GAP + 0.04
     floors(p, 1.17, ((-0.411, rear - reach), (rear + reach, y1 - 0.039)))
@@ -244,8 +285,8 @@ def brush(name="GV_Fire_Brush_01"):
     for y in (0.3, 1.8):
         fv.span(p, fv.DARK, -0.75, 0.75, y - 0.05, y + 0.05, 1.419, 1.53)
     p.cyl(fv.BLK, (0, 0.6, 2.13), 0.16, 0.05, n=10, axis="z")
-    fv.span(p, fv.TRIM, -0.45, 0.45, 2.15, 2.6, 1.418, 1.78)                        # pump and its engine
-    p.cyl("gold", (0.47, 2.3, 1.6), 0.07, 0.08, n=10, axis="x")
+    fv.span(p, fv.TRIM, -0.45, 0.45, 2.1, 2.5, 1.418, 1.78)                        # pump and its engine
+    p.cyl(rp.BRASS, (0.47, 2.3, 1.6), 0.07, 0.08, n=10, axis="x")
     for s in (-1, 1):
         fv.span(p, fv.DARK, s * 0.36, s * 0.42, 2.7, 2.92, 1.419, 1.86)             # the reel's cheeks
     with p.part("HoseReel", pivot=(0, 2.81, 1.8), kind="spin", axis="x", limit=360.0):
