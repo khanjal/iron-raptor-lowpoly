@@ -221,7 +221,8 @@ export class Panel {
     this.syncLights();
     this.syncEven(); // no color is open yet: the last model's note goes
     this.start = {
-      chosen: [...this.chosen], theme: this.theme, open: new Set(v.partStates().filter((p) => p.open).map((p) => p.role)),
+      chosen: want.hand ? this.chosen.map(() => 0) : [...this.chosen], theme: want.hand ? '' : this.theme, // carried colors: over means as drawn
+      open: new Set(v.partStates().filter((p) => p.open).map((p) => p.role)),
       clip: v.clip, speed: v.speed, playing: v.playing, lights: v.lightsOn,
     };
     this.syncStartOver();

@@ -442,6 +442,7 @@ async function loadModel(a) {
     const now = scrollPlace(); // the person may have scrolled while it loaded
     const carried = [state.carry, history.state].find((c) => c?.id === a.id);
     panel.render(a, info, carried || { paint: state.wantPaint, theme: state.wantTheme });
+    if (history.state) history.replaceState(null, ''); // used once: a reload after "Start over" must not bring the old colors back
     state.viewer.refit(); // the hint may take two lines now
     scrollTo(now);
     state.wantPaint = state.wantTheme = state.carry = null;
