@@ -157,6 +157,11 @@ def build_people(g):
 def run_animal(g, key):
     """Build one animal or bird with its art script; returns (the script's namespace, the clips to add)."""
     import species_pets
+    import birds_forest
+    if key in birds_forest.BIRDS:
+        import bird_kit
+        mesh, rig, coll = bird_kit.build(birds_forest.BIRDS[key])
+        return {"mesh": mesh, "rig": rig, "coll": coll}, g["bird_clips"][key]
     if g.get("birds"):
         ns = runpy.run_path(str(SCRIPTS / "gn_birds.py"), init_globals={"SPECIES_LIST": [key]}, run_name="__main__")
         return ns, g.get("bird_clips", {}).get(key, [])            # a bird has no walk yet; the tom turkey has his Display
@@ -166,9 +171,14 @@ def run_animal(g, key):
 
 def add_clip(rig, anim_prefix, clip, key, report):
     """Run the clip's script on the rig and stash its action under the clip's name."""
+    import birds_forest
     import quadruped_rig
     import species_pets
     import species_small
+    if key in birds_forest.BIRDS:
+        import clips_birds
+        clips_birds.key(rig, clip)                                  # keys and stashes it itself
+        return
     import clips_hen
     if key in clips_hen.CLIPS:                                        # the hen's own clips (clips_hen.py), keyed by clip_kit
         clips_hen.key(key, rig, clip)

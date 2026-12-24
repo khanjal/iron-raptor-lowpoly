@@ -221,7 +221,7 @@ def montage(pictures, path):
 
 
 def times(clip, frames):
-    if clip in catalog.ONE_SHOT_CLIPS:
+    if clip in catalog.ONE_SHOT_CLIPS + catalog.TRANSITION_CLIPS:
         return [k / (frames - 1) for k in range(frames)]
     return [k / frames for k in range(frames)]
 

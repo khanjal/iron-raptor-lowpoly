@@ -31,7 +31,7 @@ REPO = HERE.parents[1]
 SPEED_FILE = common.out_dir() / "Assets" / "Art" / "Global" / "Animals" / "Anims" / "gait-speeds.json"
 DOG_SLIDE = 0.45                                           # the walk's slide, as a fraction of the leg length (the trot and run have their own in quadruped_walk.py)
 
-names = globals().get("SPECIES_LIST") or list(species.SPECIES)
+names = globals().get("SPECIES_LIST") or species.READY
 styles = globals().get("STYLES_LIST") or ["faceted"]
 clips = globals().get("CLIPS") or ["walk", "idle", "trot", "run"]
 export = globals().get("EXPORT", True)                     # False: build and report only, write nothing

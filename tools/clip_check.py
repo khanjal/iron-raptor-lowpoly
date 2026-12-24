@@ -400,7 +400,7 @@ class Clip:
         self.times = times
         self.matrices = [model.matrices(name, t) for t in times]
         self.verts = [model.vertices(m) for m in self.matrices]
-        self.loop = name not in catalog.ONE_SHOT_CLIPS
+        self.loop = name not in catalog.ONE_SHOT_CLIPS + catalog.TRANSITION_CLIPS
         self.dt = float((times[-1] - times[0]) / max(1, len(times) - 1))
         self.seconds = float(times[-1] - times[0])
 
@@ -427,6 +427,8 @@ def pose_difference(a, b):
 def check_ends(model, clip, idle):
     """Loop closure, or a one-shot's first (and last) pose against Idle's first."""
     limit = max(CLOSE_MM, CLOSE_SHARE * model.length * 1000)
+    if clip.name in catalog.TRANSITION_CLIPS:
+        return {}, ["  ends: a transition between two loops (tests/test_bird_clips.py holds it to their poses)"]
     if clip.loop:
         pairs = [("closure", clip.matrices[0], clip.matrices[-1])]
     elif idle is None:

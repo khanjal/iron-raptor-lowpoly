@@ -313,6 +313,16 @@ def _linear(action):
             point.interpolation = "LINEAR"
 
 
+def _key_scales(rig, scales):
+    """Scale keys [(frame, {bone: scale})], only for the bones some frame scales: a clip that scales nothing gets no scale curves."""
+    scaled = {name for _, pose in scales for name, s in pose.items() if max(abs(v - 1.0) for v in s) > 1e-6}
+    for frame, pose in scales:
+        for name in scaled:
+            pb = rig.pose.bones[name]
+            pb.scale = pose[name]
+            pb.keyframe_insert("scale", frame=frame)
+
+
 def _key(rig, frames):
     """Insert {frame: {bone: (quaternion, location or None)}} into the rig's current action, the quaternion signs kept continuous."""
     before = {}
@@ -334,21 +344,24 @@ def key_clip(rig, name, pose, seconds, fps=30, loop=True):
     """Key pose(rig, t) on every bone at every frame and park the action on the rig as the clip `name` (common.stash_clip). A loop takes t = (i % n) / n for
     i = 0..n, so the last key is the first; a one-shot takes t = i / n, so it ends at t = 1."""
     count = max(1, round(seconds * fps))
-    taken = []
+    taken, scales = [], []
     for i in range(count + 1):
         if loop and i == count:
             taken.append(taken[0])
+            scales.append(scales[0])
             break
         reset(rig)
         pose(rig, i / count)
         update()
         taken.append({pb.name: (pb.rotation_quaternion.copy() if pb.rotation_mode == "QUATERNION" else pb.matrix_basis.to_quaternion(),
                                 pb.location.copy()) for pb in rig.pose.bones})
+        scales.append({pb.name: pb.scale.copy() for pb in rig.pose.bones})
     reset(rig)
     action = bpy.data.actions.new(name)
     rig.animation_data_create()
     rig.animation_data.action = action
     _key(rig, [(i + 1, p) for i, p in enumerate(taken)])
+    _key_scales(rig, [(i + 1, p) for i, p in enumerate(scales)])
     if loop:                                                      # exactly the first key again, whatever sign continuity made of it
         for _, fc in fcurves(action):
             fc.keyframe_points[-1].co.y = fc.keyframe_points[0].co.y

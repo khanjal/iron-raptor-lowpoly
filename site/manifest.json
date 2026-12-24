@@ -10821,6 +10821,113 @@
    ]
   },
   {
+   "id": "GN_OwlGreatHorned_faceted_01",
+   "name": "Great horned owl",
+   "type": "animals/wild/owl",
+   "tags": [
+    "animal",
+    "bird",
+    "brown",
+    "dark",
+    "great",
+    "horned",
+    "night",
+    "owl",
+    "pale-gray-brown",
+    "pale-grey-brown",
+    "rural",
+    "wild",
+    "woodland"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 1712,
+   "size": [
+    0.249,
+    0.526,
+    0.309
+   ],
+   "glb": "models/GN_OwlGreatHorned_faceted_01.glb",
+   "thumb": "thumbs/GN_OwlGreatHorned_faceted_01.png",
+   "parts": {},
+   "clips": [
+    "Idle",
+    "TakeOff",
+    "Fly",
+    "Glide",
+    "Land"
+   ],
+   "once": [
+    "TakeOff",
+    "Land"
+   ],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Back and wings",
+     "swatch": 18,
+     "hex": "#7A4A2E"
+    },
+    {
+     "part": "Belly",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    },
+    {
+     "part": "Head and wing bands",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    },
+    {
+     "part": "Barring",
+     "swatch": 36,
+     "hex": "#4A3322"
+    },
+    {
+     "part": "Face disc",
+     "swatch": 4,
+     "hex": "#9A5A3A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown",
+     "hex": "#7A4A2E",
+     "swap": {}
+    },
+    {
+     "name": "Pale gray-brown",
+     "hex": "#8C8C88",
+     "swap": {
+      "18": "#8C8C88",
+      "33": "#E6E2D6",
+      "35": "#E6DFCF",
+      "36": "#7A5A44",
+      "4": "#C49A5E",
+      "51": "#7A7064"
+     },
+     "also": [
+      51
+     ]
+    },
+    {
+     "name": "Dark",
+     "hex": "#4A3322",
+     "swap": {
+      "18": "#4A3322",
+      "33": "#C49A5E",
+      "35": "#9A5530",
+      "36": "#1F1A17",
+      "4": "#6B3A28",
+      "51": "#1B1B1E"
+     },
+     "also": [
+      51
+     ]
+    }
+   ]
+  },
+  {
    "id": "GN_Raccoon_faceted_01",
    "name": "Raccoon",
    "type": "animals/wild/raccoon",

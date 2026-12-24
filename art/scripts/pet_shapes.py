@@ -106,6 +106,14 @@ class Painter:
         bm.faces.new(verts)
         self.queue.append(letter)
 
+    def _split(self, bm, quad, above, below, way):
+        """A facet in two colours, parted along its diagonal so that a marking's edge can slant. way: "up" rises from the first ring to the second, "down" falls."""
+        al, au = sorted(quad[:2], key=lambda v: v.co.z)
+        bl, bu = sorted(quad[2:], key=lambda v: v.co.z)
+        upper, lower = ((au, al, bu), (al, bl, bu)) if way == "up" else ((au, bl, bu), (au, al, bl))
+        self.face(bm, upper, above)
+        self.face(bm, lower, below)
+
     def loft(self, bm, rings, rows, caps, gaps=()):
         """Skin the rings; rows: a string per stretch (one letter: all of it; five or eight: see the module's text; else one per plane); caps: the two ends' letters
         (a space: that end stays open); gaps: (stretch, plane) pairs left open."""
@@ -118,7 +126,11 @@ class Painter:
         planes = [(i, j, letter) for i, row in enumerate(rows) for j, letter in enumerate(row_letters(row, n)) if (i, j) not in gaps]
         for i, j, letter in planes:
             a, b = vr[i], vr[i + 1]
-            self.face(bm, (a[j], a[(j + 1) % n], b[(j + 1) % n], b[j]), letter)
+            quad = (a[j], a[(j + 1) % n], b[(j + 1) % n], b[j])
+            if isinstance(letter, tuple):
+                self._split(bm, quad, *letter)
+            else:
+                self.face(bm, quad, letter)
         for end, letter in ((vr[0], caps[0]), (vr[-1][::-1], caps[1])):
             if letter != " ":
                 self.face(bm, end, letter)
@@ -930,10 +942,11 @@ def _caps(coat, key):
     return coat.get(key + "_caps") or coat[key][0][0] + coat[key][-1][0]
 
 
-def _lofted(p, coat, key, rings):
+def _lofted(p, coat, key, rings, ridges=()):
     def build(bm):
         p.begin()
         p.loft(bm, rings(), coat[key], _caps(coat, key))
+        paint_ridges(p, bm, ridges)
     return build
 
 
@@ -968,10 +981,37 @@ def _fine_body(p, d, coat):
     def build(bm):
         sections, source = _fine_sections(d)
         p.begin()
-        p.loft(bm, sections, fine_rows(coat["body"], source), _caps(coat, "body"), leg_weld.openings(_weld(d)))
+        p.loft(bm, sections, d.get("body_planes") or fine_rows(coat["body"], source), _caps(coat, "body"), leg_weld.openings(_weld(d)))
         paint_stripes(p, bm, d)
         paint_spots(p, bm, d)
+        paint_ridges(p, bm, d.get("body_ridges", ()))
     return build
+
+
+def paint_ridges(p, bm, ridges):
+    """Narrow marks along the top of a part, cut into its faces: (y0, y1, half width in cm, the way its faces look (x, y, z), letter)."""
+    if not ridges:
+        return
+    import bmesh
+    from mathutils import Vector
+    letters = bm.faces.layers.int.new("letter")
+    for face, letter in zip(bm.faces, p.queue):
+        face[letters] = ord(letter)
+    for y0, y1, half, way, letter in ridges:
+        way = Vector(way).normalized()
+
+        def on_top():
+            bm.normal_update()
+            return [f for f in bm.faces if f.normal.dot(way) > 0.6 and y0 * CM < f.calc_center_median().y < y1 * CM]
+
+        for side in (half, -half):
+            faces = on_top()
+            geom = [*faces, *dict.fromkeys(e for f in faces for e in f.edges), *dict.fromkeys(v for f in faces for v in f.verts)]
+            bmesh.ops.bisect_plane(bm, geom=geom, plane_co=Vector((side * CM, 0, 0)), plane_no=Vector((1, 0, 0)))
+        for face in on_top():
+            if abs(face.calc_center_median().x) < half * CM:
+                face[letters] = ord(letter)
+    p.queue = [chr(face[letters]) for face in bm.faces]
 
 
 def hide_points(section, muscles=()):
@@ -1082,10 +1122,16 @@ def _toes(p, bm, leg, letter, s):
         pebble(p, bm, (s * leg["x"] + t * hx, leg["y"] + dy - hd * (0.80 if t else 0.94), z * 0.55), (hx * 0.34, hd * 0.34, z * 0.54), letter, n=5)
 
 
+def _right_leg(rows):
+    """Leg rows drawn plane by plane for the left leg, as the right leg's: its outer planes are the ones across from the left's."""
+    return ["".join(row[(3 - j) % 8] for j in range(8)) if len(row) == 8 else row for row in rows]
+
+
 def _fine_leg(p, d, coat):
     """The legs; d["feet"]: "cloven" (two claws), "hoof" (one, plain) or, left out, a paw with toes."""
     def build(bm, kind, s):
         leg, letter = d[kind], coat[kind][-1][0]
+        rows = _right_leg(coat[kind]) if s < 0 and d.get("one_sided_legs") else coat[kind]
         profile, source = more_rings(leg["profile"], () if "hide" in d or _weld(d) else (0, 1, 2))
         feet = d.get("feet", "paw")
         if feet == "cloven":                                               # the last stretch is drawn in between the claws
@@ -1094,9 +1140,9 @@ def _fine_leg(p, d, coat):
         p.begin()
         weld = _weld(d).get(kind)
         if weld:                                                           # one skin with the trunk: the first ring is the opening in its side
-            p.loft(bm, leg_weld.rings(_trunk_sections(d), leg, weld, profile, s), coat[kind], " " + letter)
+            p.loft(bm, leg_weld.rings(_trunk_sections(d), leg, weld, profile, s), rows, " " + letter)
         else:
-            p.loft(bm, _leg_rings(leg, profile, s, 8, 2.4), [coat[kind][i] for i in source], coat[kind][0][0] + letter)
+            p.loft(bm, _leg_rings(leg, profile, s, 8, 2.4), [rows[i] for i in source], rows[0][0] + letter)
         if feet == "cloven":
             _claws(p, bm, leg, letter, s)
         elif feet == "paw":
@@ -1145,7 +1191,7 @@ def _extras(p, d, coat):
 
 
 def _shapes(p, d, coat):
-    tail = _lofted(p, coat, "tail", lambda: round_path(d["tail"]))
+    tail = _lofted(p, coat, "tail", lambda: round_path(d["tail"]), d.get("tail_ridges", ()))
     plain = _lofted(p, coat, "head", lambda: [points(r) for r in d["head"]])
 
     def plain_head(bm):
@@ -1174,4 +1220,4 @@ def pet(name, colours, d, coat):
             "ear_x": first[0] * CM, "ear_y": crown[0], "ear_z": crown[1] + crown[3] * 0.8, "shapes": _shapes(p, d, coat),
             "body_bones": ["Hips", "Spine", "Chest", *(["Neck1", "Neck2"] if "hide" in d else [])], "head_bones": ["Head"], "coat": p.next, "head_coat": p.next, "leg_coat": p.next, "tail_coat": p.next,
             "gait_leg": d["gait_leg"] * CM, "even_walk": "hide" in d, "weld": _weld(d), "extras": _extras(p, d, coat),
-            "painted_nose": "marks_on_nose" in d, "painted_eyes": bool(d["eyes"].get("inlaid"))}
+            "painted_nose": "marks_on_nose" in d, "painted_eyes": bool(d["eyes"].get("inlaid")), "eye_data": (d["head"], d["eyes"])}

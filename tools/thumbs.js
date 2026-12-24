@@ -9,6 +9,8 @@ v.renderer.setPixelRatio(1);
 v.resize();
 // ceiling pieces whose face is underneath: looked at from below
 const FROM_BELOW = new Set(['SL_Vent_03']);
+// Birds that perch are pictured as they stand; framed for their open wings they would be tiny. Insects keep the framing they have.
+const PERCHED = new Set(['animals/wild/owl']);
 // First-person hands rest with the arms straight out, a game placing each on its controller. For their picture each arm (from the elbow)
 // is turned forward, as two controllers held before the body would put it, and both are seen from above and a little to one side.
 // {origin: {apart: m from the middle to a hand, toeIn: radians each hand turns inward, way: from the hands to the camera}}
@@ -40,6 +42,7 @@ for (const a of doc.assets) {
   // one canvas, so the models are rendered, saved and replaced one at a time
   await v.load(asset); // NOSONAR: one canvas, so the models are rendered one at a time
   v.setPlaying(false);
+  if (PERCHED.has(a.type)) v.frameAtRest(a.size);
   v.setLights(!Object.values(a.parts).some((p) => p.kind === 'lamp')); // hidden lamps are pictured unlit, in full daylight
   if (v.mixer) v.mixer.update(0); // the Idle pose at time 0
   if (HELD_UP[a.origin]) pictureHeldUp(HELD_UP[a.origin]);

@@ -716,6 +716,13 @@ export class Viewer {
     home.pos.copy(home.target).addScaledVector(dir, home.dist);
   }
 
+  // Closer, on the model as it stands, without the room its clips need (the thumbnail of a bird).
+  frameAtRest(size) {
+    this._home.size = size;
+    this._placeHome();
+    this._goHome();
+  }
+
   // The model's size with room for what its clips do: a swimming walrus trails its flippers behind the middle of its rig. A few moments of every clip are
   // measured, on every fourth vertex; the first clip plays from its start again afterwards.
   _reach([w, h, d], centre) {

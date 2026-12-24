@@ -6,10 +6,15 @@ The one-shots (ONCE) are not loops: test_people_transitions.py holds their ends 
 """
 import json
 import struct
+import sys
 import unittest
 from pathlib import Path
 
-MODELS = Path(__file__).resolve().parents[1] / "site" / "models"
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+import catalog  # noqa: E402
+
+MODELS = ROOT / "site" / "models"
 ROTATION = 0.001                                                     # 1 - |dot| of the two quaternions (about 5 degrees); the original glitches were 0.007 to 0.4
 TRANSLATION = 0.001                                                  # metres
 ONCE = ("SitDown", "StandUp", "LieDown")                             # played once, from one pose to another
@@ -45,7 +50,7 @@ class ClipLoops(unittest.TestCase):
         for glb in sorted(MODELS.glob("*.glb")):
             doc, binary = read(glb)
             for anim in doc.get("animations", []):
-                if anim["name"] in ONCE + ONE_SHOT.get(glb.name, ()):
+                if anim["name"] in catalog.TRANSITION_CLIPS + ONCE + ONE_SHOT.get(glb.name, ()):   # the owl's are held to it by tests/test_bird_clips.py
                     continue
                 for ch in anim["channels"]:
                     if ch["target"]["path"] not in ("rotation", "translation"):

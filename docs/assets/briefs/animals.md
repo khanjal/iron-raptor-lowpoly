@@ -71,7 +71,7 @@ The ratios above held, and the animals still looked like a straight tube on four
 
 | Measure | Meaning | Limit |
 | --- | --- | --- |
-| `tuck` | how far the underline rises from the deepest point of the chest to the loin | at least 0.08 for the cats and dogs, 0.03 for the horse, cow, fox and deer, 0 for the rest |
+| `tuck` | how far the underline rises from the deepest point of the chest to the loin | at least 0.08 for the cats and dogs, 0.03 for the horse, cow, fox, coyote and deer, 0 for the rest |
 | `front_in`, `hind_in` | how far the top of each leg is inside the body above its underside | at least 0.10 |
 | `stifle` | how far the stifle (the most forward hind ring above 30 % of H) is in front of the hip | at least 0.03 |
 | `hock` | how far the hock (the rearmost hind ring below the stifle) is behind the stifle | at least 0.06 |
@@ -175,6 +175,7 @@ These are the ranges in `animal_proportions.RANGES` (the test checks that the sc
 | opossum | 1.15-1.60 | 0.50-0.75 | 0.55-0.80 | 0.22-0.38 | 0.36-0.52 | 0.42-0.62 | 0.78-1.00 | 0.15-0.24 | 0.10-0.17 | 0.18-0.30 |
 | skunk | 1.15-1.60 | 0.55-0.80 | 0.60-0.85 | 0.18-0.34 | 0.26-0.38 | 0.62-0.90 | 0.82-1.05 | 0.16-0.26 | 0.10-0.18 | 0.18-0.30 |
 | fox | 1.05-1.40 | 0.32-0.48 | 0.40-0.56 | 0.44-0.58 | 0.32-0.44 | 0.45-0.95 | 1.05-1.30 | 0.10-0.16 | 0.055-0.09 | 0.09-0.22 |
+| coyote | 1.15-1.45 | 0.30-0.45 | 0.42-0.56 | 0.44-0.58 | 0.28-0.42 | 0.45-0.95 | 1.05-1.30 | 0.10-0.16 | 0.055-0.095 | 0.09-0.22 |
 | deer | 0.95-1.25 | 0.26-0.38 | 0.40-0.52 | 0.52-0.62 | 0.28-0.40 | 0.32-0.48 | 1.20-1.50 | 0.08-0.13 | 0.04-0.065 | 0.06-0.10 |
 | fawn | 0.75-1.00 | 0.24-0.38 | 0.36-0.50 | 0.54-0.66 | 0.26-0.40 | 0.45-0.68 | 1.20-1.55 | 0.07-0.13 | 0.035-0.065 | 0.055-0.10 |
 | bear | 1.20-1.55 | 0.48-0.68 | 0.50-0.66 | 0.36-0.50 | 0.22-0.32 | 0.75-0.95 | 0.82-1.02 | 0.20-0.30 | 0.13-0.20 | 0.20-0.30 |
