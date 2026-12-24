@@ -56774,11 +56774,11 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 3066,
+   "triangles": 2986,
    "size": [
-    1.251,
+    1.224,
     1.56,
-    1.139
+    1.141
    ],
    "glb": "models/GD_ChristmasTree_01.glb",
    "thumb": "thumbs/GD_ChristmasTree_01.png",
@@ -56807,15 +56807,10 @@
     "GD_ChristmasTree_02"
    ],
    "interactions": "models/GD_ChristmasTree_01.interactions.json",
-   "lights": 1,
+   "lights": 2,
    "paintable": [
     {
      "part": "Light needles",
-     "swatch": 78,
-     "hex": "#3F7A3A"
-    },
-    {
-     "part": "Middle needles",
      "swatch": 50,
      "hex": "#4F7A32"
     },
@@ -56823,6 +56818,11 @@
      "part": "Dark needles",
      "swatch": 52,
      "hex": "#2F5A3A"
+    },
+    {
+     "part": "Plant green",
+     "swatch": 78,
+     "hex": "#3F7A3A"
     },
     {
      "part": "Trunk and branches",
@@ -56858,11 +56858,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 2954,
+   "triangles": 2874,
    "size": [
-    1.247,
-    1.435,
-    1.08
+    1.236,
+    1.437,
+    1.053
    ],
    "glb": "models/GD_ChristmasTree_02.glb",
    "thumb": "thumbs/GD_ChristmasTree_02.png",

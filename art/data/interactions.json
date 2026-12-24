@@ -28999,12 +28999,26 @@
    },
    "slots": {},
    "emitters": {
+    "Light_Star": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      1.475
+     ],
+     "colour": "warm",
+     "range": 1.2,
+     "intensity": 0.4,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    },
     "Light_Lights": {
      "kind": "light",
      "position": [
-      0.0124,
-      -0.3208,
-      0.7037
+      0.0116,
+      -0.3023,
+      0.6997
      ],
      "colour": "warm",
      "range": 3.0,
