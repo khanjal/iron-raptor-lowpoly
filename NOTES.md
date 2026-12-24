@@ -907,3 +907,10 @@ The goat and the sheep have Graze, the pig has Root (its snout working in the gr
 
 ## Faster search (2026-12-23)
 Searching froze the page for 1.5 to 2.5 s per letter with 1,851 models: every filter chip (almost 3,000) was recounted against all models, and every card was rebuilt. Now one pass counts everything (`tally` in `site/browse.js`), the cards stay in the page and are shown or hidden, and the address follows when the typing pauses: about 0.1 s per letter in the same browser, page layout included. Not checked: a real phone. `content-visibility` on the cards was tried and made narrow searches slower.
+
+
+## Smaller weather and round city lights on the Earth (2026-12-23)
+
+Seen through a window the storms and clouds were too big and the lights read as triangles. Storms are 3 to 5 degrees in radius with a ringed eye, each cloud set is
+ragged patches (broken equator band, curved fronts, puffy fields, flecks), and about 480 lights are flat hexagons 2 to 7 mm across lying on the land, with
+dense cores and strings along coasts. Names, origins and heights are as before; triangles are up to 1.5 times as many.

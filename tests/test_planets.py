@@ -121,7 +121,7 @@ class Planets(unittest.TestCase):
 
     def test_every_surface_is_closed(self):
         for mid in (DAY, NIGHT, MOON):
-            for name in nodes(mid):
+            for name in nodes(mid) - {"CityLights"}:              # the lights are flat dots, see below
                 with self.subTest(model=mid, part=name):
                     self.assertEqual(open_edges(part(mid, name)), [])
 
@@ -139,6 +139,33 @@ class Planets(unittest.TestCase):
                 radii = {round(math.dist((0, 0, 0), p), 4) for tri in part(mid, mid) for p in tri}
                 self.assertAlmostEqual(min(radii), SEA_AT, delta=0.0002)
                 self.assertLessEqual(max(radii) - min(radii), LAND_STEP)
+
+    def test_storms_are_small(self):
+        for name, (lat, lon) in STORMS.items():
+            d = direction(lat, lon)
+            far = max(math.degrees(math.acos(min(1.0, sum(a * b for a, b in zip(d, p)) / math.dist((0, 0, 0), p)))) for t in part(DAY, name) for p in t)
+            with self.subTest(storm=name):
+                self.assertGreaterEqual(far, 3.0)
+                self.assertLessEqual(far, 5.2)
+
+    def test_city_lights_are_small_flat_round_dots(self):
+        dots = []
+        for t in part(NIGHT, "CityLights"):
+            keys = {tuple(round(c, 5) for c in p) for p in t}
+            for other in [d for d in dots if d & keys]:
+                keys |= other
+                dots.remove(other)
+            dots.append(keys)
+        self.assertGreater(len(dots), 420)
+        for dot in dots:
+            corners = list(dot)
+            middle = [sum(c[k] for c in corners) / len(corners) for k in range(3)]
+            self.assertGreaterEqual(len(corners), 6)
+            across = 2 * max(math.dist(middle, c) for c in corners)
+            self.assertTrue(0.0019 <= across <= 0.0072, across)
+            up = [m / math.hypot(*middle) for m in middle]
+            heights = [sum((c[k] - middle[k]) * up[k] for k in range(3)) for c in corners]
+            self.assertLess(max(heights) - min(heights), 0.0012)          # flat: it lies on its face of the ground
 
     def test_clouds_clear_the_land(self):
         for mid in (DAY, NIGHT):
@@ -199,7 +226,7 @@ class Planets(unittest.TestCase):
         for mid in (DAY, NIGHT):
             total = len(triangles(MODELS / f"{mid}.glb", without=set(BANDS[1:])))      # what is shown at once
             self.assertGreaterEqual(total, 3000, mid)
-            self.assertLessEqual(total, 5000, mid)
+            self.assertLessEqual(total, 7350 if mid == NIGHT else 6300, mid)      # the weather and the lights are many
         moon = triangles(MODELS / f"{MOON}.glb")
         self.assertLessEqual(len(moon), 2500)
         radius = max(math.dist((0, 0, 0), p) for _, t in moon for p in t)

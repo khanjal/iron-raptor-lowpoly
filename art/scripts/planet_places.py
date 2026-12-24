@@ -119,7 +119,7 @@ CLOUD_SETS = (("Clouds", "A", CLOUD_BANDS), ("Clouds_B", "B", CLOUD_BANDS_B), ("
 
 # cyclones: (lat, lon, radius in degrees, turn). turn is how the arms wind going OUTWARD from the eye, seen from above:
 # -1 clockwise (north of the equator, where the air turns anticlockwise as it flows inward), 1 anticlockwise (south)
-CYCLONES = [(45, -155, 13, -1), (19, -58, 11, -1), (-34, 86, 12, 1), (21, 132, 11, -1)]
+CYCLONES = [(45, -155, 4.7, -1), (19, -58, 3.2, -1), (-34, 86, 4.2, 1), (21, 132, 3.7, -1)]
 STORMS = ("Storm_N_01", "Storm_N_02", "Storm_S_01", "Storm_N_03")          # the part of each cyclone, in the same order
 
 
@@ -129,11 +129,11 @@ def cyclone(centre, radius, turn):
     arms = []
     for arm in range(2):
         spine = []
-        for k in range(8):
-            f = k / 7
-            r = radius * (0.17 + 0.83 * f)
+        for k in range(6):
+            f = k / 5
+            r = radius * (0.3 + 0.64 * f)
             a = radians(arm * 180 + turn * 225 * f)
-            spine.append((lat + r * sin(a), lon + r * cos(a) / max(0.3, cos(radians(lat))), radius * (0.2 - 0.12 * f)))
+            spine.append((lat + r * sin(a), lon + r * cos(a) / max(0.3, cos(radians(lat))), radius * (0.13 - 0.08 * f)))
         arms.append(spine)
     return arms
 
