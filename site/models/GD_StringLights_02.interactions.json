@@ -1,0 +1,41 @@
+{
+ "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
+ "id": "GD_StringLights_02",
+ "space": "blender",
+ "parts": {
+  "Bulbs": {
+   "kind": "lamp",
+   "axis": "z",
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "limit": 0,
+   "rest": 0.0
+  }
+ },
+ "slots": {},
+ "emitters": {
+  "Light_Bulbs": {
+   "kind": "light",
+   "position": [
+    -0.0767,
+    0.012,
+    -0.0825
+   ],
+   "colour": "warm",
+   "range": 1.8,
+   "intensity": 0.03,
+   "flicker": false,
+   "when": "on",
+   "shape": "point",
+   "part": "Bulbs",
+   "shine": 1.0
+  }
+ },
+ "traits": [
+  "blackout",
+  "power"
+ ]
+}

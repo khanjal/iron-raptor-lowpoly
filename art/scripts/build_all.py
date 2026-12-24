@@ -25,7 +25,8 @@ school_canteen, school_canteen_more, school_lab, school_lab_glass, school_models
 school_gym_more, school_gym_small,
 gadget_sense, gadget_talk, gadget_drones, gadget_wear,
 gadget_tools, gadget_power, gadget_beams, gadget_traps,
-alien_dev_grey, alien_dev_nordic, alien_dev_reptilian, alien_dev_insectoid, alien_dev_shadow, alien_dev_energy.
+alien_dev_grey, alien_dev_nordic, alien_dev_reptilian, alien_dev_insectoid, alien_dev_shadow, alien_dev_energy,
+holiday_sleigh, holiday, holiday_tree.
 Not in any group (run it directly, it exports its own FBX): gp_clips.py (the people's Idle, Sit, Walk and Run).
 """
 
@@ -46,6 +47,7 @@ SCRIPTS = {
     "cars": "cars.py", "other_vehicles": "other_vehicles.py", "cars_fresh": "fresh_site.py",
     "ground": "ground.py", "contents": "contents.py", "interactive": "interactive.py", "terminals": "terminals.py",
     "ship_props": "ship_props.py", "ship_hulls": "ship_hulls.py", "ufo": "ufo.py",
+    **{n: f"{n}.py" for n in ("holiday_sleigh", "holiday", "holiday_tree")},
     **{f"fresh_{n}": f"fresh_{n}.py" for n in ("tools", "garden", "household", "workshop", "sports", "nets", "balls",
                                               "drums", "boxes", "pallets", "cases", "container", "roadside", "signs", "street", "shelter",
                                               "tanks", "cartons", "baskets", "bins",
