@@ -193378,10 +193378,15 @@
    "name": "Ambulance, 1970s",
    "type": "vehicles/road/ambulance",
    "tags": [
+    "blue-stripe",
     "emergency",
+    "green-stripe",
     "medical",
+    "new",
     "old",
     "red",
+    "red-body",
+    "red-stripe",
     "seventies",
     "us",
     "wagon",
@@ -193621,29 +193626,43 @@
    "lights": 4,
    "paintable": [
     {
-     "part": "Main",
+     "part": "Body",
      "swatch": 6,
      "hex": "#E6E2D6"
     },
     {
-     "part": "Office dark",
-     "swatch": 130,
-     "hex": "#5C6066"
+     "part": "Stripe and lettering",
+     "swatch": 102,
+     "hex": "#C0392B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red stripe",
+     "hex": "#E6E2D6",
+     "swap": {}
     },
     {
-     "part": "Black",
-     "swatch": 7,
-     "hex": "#1B1B1E"
+     "name": "Blue stripe",
+     "hex": "#E6E2D6",
+     "swap": {
+      "102": "#2E4A7A"
+     }
     },
     {
-     "part": "Metal dark",
-     "swatch": 3,
-     "hex": "#4A525A"
+     "name": "Green stripe",
+     "hex": "#E6E2D6",
+     "swap": {
+      "102": "#2F6B45"
+     }
     },
     {
-     "part": "Metal galv",
-     "swatch": 2,
-     "hex": "#A9B4BC"
+     "name": "Red body",
+     "hex": "#C0392B",
+     "swap": {
+      "6": "#C0392B",
+      "102": "#E9E7DF"
+     }
     }
    ]
   },
@@ -193653,11 +193672,15 @@
    "type": "vehicles/road/ambulance",
    "tags": [
     "blue",
+    "blue-stripe",
     "box",
     "emergency",
     "medical",
     "modern",
     "new",
+    "orange-stripe",
+    "red-body",
+    "red-stripe",
     "suburban",
     "urban",
     "us",
@@ -194095,29 +194118,43 @@
    "lights": 14,
    "paintable": [
     {
-     "part": "Main",
+     "part": "Body",
      "swatch": 6,
      "hex": "#E6E2D6"
     },
     {
-     "part": "Office dark",
-     "swatch": 130,
-     "hex": "#5C6066"
+     "part": "Stripe and lettering",
+     "swatch": 75,
+     "hex": "#2E4A7A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue stripe",
+     "hex": "#E6E2D6",
+     "swap": {}
     },
     {
-     "part": "Metal dark",
-     "swatch": 3,
-     "hex": "#4A525A"
+     "name": "Red stripe",
+     "hex": "#E6E2D6",
+     "swap": {
+      "75": "#C0392B"
+     }
     },
     {
-     "part": "Metal galv",
-     "swatch": 2,
-     "hex": "#A9B4BC"
+     "name": "Orange stripe",
+     "hex": "#E6E2D6",
+     "swap": {
+      "75": "#E8922A"
+     }
     },
     {
-     "part": "Black",
-     "swatch": 7,
-     "hex": "#1B1B1E"
+     "name": "Red body",
+     "hex": "#C0392B",
+     "swap": {
+      "6": "#C0392B",
+      "75": "#E9E7DF"
+     }
     }
    ]
   },
@@ -194126,11 +194163,15 @@
    "name": "Ambulance, Type II",
    "type": "vehicles/road/ambulance",
    "tags": [
+    "blue-stripe",
     "emergency",
     "medical",
     "modern",
     "new",
+    "orange-stripe",
     "red",
+    "red-body",
+    "red-stripe",
     "urban",
     "us",
     "van",
@@ -194496,29 +194537,43 @@
    "lights": 14,
    "paintable": [
     {
-     "part": "Main",
+     "part": "Body",
      "swatch": 6,
      "hex": "#E6E2D6"
     },
     {
-     "part": "Office dark",
-     "swatch": 130,
-     "hex": "#5C6066"
+     "part": "Stripe and lettering",
+     "swatch": 102,
+     "hex": "#C0392B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red stripe",
+     "hex": "#E6E2D6",
+     "swap": {}
     },
     {
-     "part": "Black",
-     "swatch": 7,
-     "hex": "#1B1B1E"
+     "name": "Blue stripe",
+     "hex": "#E6E2D6",
+     "swap": {
+      "102": "#2E4A7A"
+     }
     },
     {
-     "part": "Metal dark",
-     "swatch": 3,
-     "hex": "#4A525A"
+     "name": "Orange stripe",
+     "hex": "#E6E2D6",
+     "swap": {
+      "102": "#E8922A"
+     }
     },
     {
-     "part": "Metal galv",
-     "swatch": 2,
-     "hex": "#A9B4BC"
+     "name": "Red body",
+     "hex": "#C0392B",
+     "swap": {
+      "6": "#C0392B",
+      "102": "#E9E7DF"
+     }
     }
    ]
   },
@@ -194527,12 +194582,17 @@
    "name": "Ambulance, Type I",
    "type": "vehicles/road/ambulance",
    "tags": [
+    "blue-stripe",
     "box",
     "emergency",
+    "green-stripe",
     "medical",
     "modern",
     "new",
     "orange",
+    "orange-stripe",
+    "red-body",
+    "red-stripe",
     "rural",
     "truck",
     "urban",
@@ -194971,29 +195031,58 @@
    "lights": 14,
    "paintable": [
     {
-     "part": "Main",
+     "part": "Body",
      "swatch": 6,
      "hex": "#E6E2D6"
     },
     {
-     "part": "Office dark",
-     "swatch": 130,
-     "hex": "#5C6066"
+     "part": "Stripe",
+     "swatch": 100,
+     "hex": "#E8922A"
     },
     {
-     "part": "Metal dark",
-     "swatch": 3,
-     "hex": "#4A525A"
+     "part": "Lettering",
+     "swatch": 75,
+     "hex": "#2E4A7A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Orange stripe",
+     "hex": "#E6E2D6",
+     "swap": {}
     },
     {
-     "part": "Metal galv",
-     "swatch": 2,
-     "hex": "#A9B4BC"
+     "name": "Red stripe",
+     "hex": "#E6E2D6",
+     "swap": {
+      "100": "#C0392B",
+      "75": "#C0392B"
+     }
     },
     {
-     "part": "Black",
-     "swatch": 7,
-     "hex": "#1B1B1E"
+     "name": "Blue stripe",
+     "hex": "#E6E2D6",
+     "swap": {
+      "100": "#2E4A7A"
+     }
+    },
+    {
+     "name": "Green stripe",
+     "hex": "#E6E2D6",
+     "swap": {
+      "100": "#2F6B45",
+      "75": "#2F6B45"
+     }
+    },
+    {
+     "name": "Red body",
+     "hex": "#C0392B",
+     "swap": {
+      "6": "#C0392B",
+      "100": "#E9E7DF",
+      "75": "#E9E7DF"
+     }
     }
    ]
   },
@@ -195383,14 +195472,18 @@
    "name": "Fire brush truck",
    "type": "vehicles/road/fire",
    "tags": [
+    "black-trim",
+    "dark-red",
     "emergency",
     "firefighter",
+    "lime-yellow",
     "modern",
     "new",
     "pickup",
     "red",
     "rural",
     "us",
+    "white",
     "wildland"
    ],
    "rigged": false,
@@ -195717,29 +195810,57 @@
    "lights": 10,
    "paintable": [
     {
-     "part": "Main",
+     "part": "Body",
      "swatch": 102,
      "hex": "#C0392B"
     },
     {
-     "part": "Metal dark",
-     "swatch": 3,
-     "hex": "#4A525A"
-    },
-    {
-     "part": "Metal galv",
-     "swatch": 2,
-     "hex": "#A9B4BC"
-    },
-    {
-     "part": "Black",
-     "swatch": 7,
-     "hex": "#1B1B1E"
-    },
-    {
-     "part": "Paint white",
+     "part": "Stripe and water tank",
      "swatch": 6,
      "hex": "#E6E2D6"
+    },
+    {
+     "part": "Lettering",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#C0392B",
+     "swap": {}
+    },
+    {
+     "name": "Dark red",
+     "hex": "#6E1B1A",
+     "swap": {
+      "102": "#6E1B1A"
+     }
+    },
+    {
+     "name": "Black trim",
+     "hex": "#C0392B",
+     "swap": {
+      "6": "#232326"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E9E7DF",
+     "swap": {
+      "102": "#E9E7DF",
+      "6": "#C0392B",
+      "27": "#C0392B"
+     }
+    },
+    {
+     "name": "Lime yellow",
+     "hex": "#C9D43A",
+     "swap": {
+      "102": "#C9D43A",
+      "27": "#232326"
+     }
     }
    ]
   },
@@ -195748,8 +195869,11 @@
    "name": "Fire chief's SUV",
    "type": "vehicles/road/fire",
    "tags": [
+    "black-trim",
     "command",
+    "dark-red",
     "emergency",
+    "lime-yellow",
     "modern",
     "new",
     "red",
@@ -196082,29 +196206,57 @@
    "lights": 8,
    "paintable": [
     {
-     "part": "Main",
+     "part": "Body",
      "swatch": 102,
      "hex": "#C0392B"
     },
     {
-     "part": "Office dark",
-     "swatch": 130,
-     "hex": "#5C6066"
-    },
-    {
-     "part": "Metal dark",
-     "swatch": 3,
-     "hex": "#4A525A"
-    },
-    {
-     "part": "Black",
-     "swatch": 7,
-     "hex": "#1B1B1E"
-    },
-    {
-     "part": "Paint white",
+     "part": "Roof",
      "swatch": 6,
      "hex": "#E6E2D6"
+    },
+    {
+     "part": "Lettering",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#C0392B",
+     "swap": {}
+    },
+    {
+     "name": "Dark red",
+     "hex": "#6E1B1A",
+     "swap": {
+      "102": "#6E1B1A"
+     }
+    },
+    {
+     "name": "Black trim",
+     "hex": "#C0392B",
+     "swap": {
+      "6": "#232326"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E9E7DF",
+     "swap": {
+      "102": "#E9E7DF",
+      "6": "#C0392B",
+      "27": "#C0392B"
+     }
+    },
+    {
+     "name": "Lime yellow",
+     "hex": "#C9D43A",
+     "swap": {
+      "102": "#C9D43A",
+      "27": "#232326"
+     }
     }
    ]
   },
@@ -196113,14 +196265,17 @@
    "name": "Fire engine, 1950s pumper",
    "type": "vehicles/road/fire",
    "tags": [
+    "dark-red",
     "emergency",
     "engine",
     "fifties",
     "fire",
+    "new",
     "old",
     "red",
     "truck",
-    "us"
+    "us",
+    "white"
    ],
    "rigged": false,
    "interactive": true,
@@ -196356,29 +196511,36 @@
    "lights": 5,
    "paintable": [
     {
-     "part": "Main",
+     "part": "Body",
      "swatch": 102,
      "hex": "#C0392B"
     },
     {
-     "part": "Metal dark",
-     "swatch": 3,
-     "hex": "#4A525A"
+     "part": "Lettering",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#C0392B",
+     "swap": {}
     },
     {
-     "part": "Metal galv",
-     "swatch": 2,
-     "hex": "#A9B4BC"
+     "name": "Dark red",
+     "hex": "#6E1B1A",
+     "swap": {
+      "102": "#6E1B1A"
+     }
     },
     {
-     "part": "Black",
-     "swatch": 7,
-     "hex": "#1B1B1E"
-    },
-    {
-     "part": "Rubber",
-     "swatch": 15,
-     "hex": "#2E2E32"
+     "name": "White",
+     "hex": "#E9E7DF",
+     "swap": {
+      "102": "#E9E7DF",
+      "27": "#C0392B"
+     }
     }
    ]
   },
@@ -196388,8 +196550,11 @@
    "type": "vehicles/road/fire",
    "tags": [
     "aerial",
+    "black-trim",
+    "dark-red",
     "emergency",
     "firefighter",
+    "lime-yellow",
     "modern",
     "new",
     "red",
@@ -197100,29 +197265,57 @@
    "lights": 16,
    "paintable": [
     {
-     "part": "Main",
+     "part": "Body",
      "swatch": 102,
      "hex": "#C0392B"
     },
     {
-     "part": "Metal galv",
-     "swatch": 2,
-     "hex": "#A9B4BC"
+     "part": "Stripe",
+     "swatch": 6,
+     "hex": "#E6E2D6"
     },
     {
-     "part": "Metal dark",
-     "swatch": 3,
-     "hex": "#4A525A"
+     "part": "Lettering",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#C0392B",
+     "swap": {}
     },
     {
-     "part": "Black",
-     "swatch": 7,
-     "hex": "#1B1B1E"
+     "name": "Dark red",
+     "hex": "#6E1B1A",
+     "swap": {
+      "102": "#6E1B1A"
+     }
     },
     {
-     "part": "Rubber",
-     "swatch": 15,
-     "hex": "#2E2E32"
+     "name": "Black trim",
+     "hex": "#C0392B",
+     "swap": {
+      "6": "#232326"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E9E7DF",
+     "swap": {
+      "102": "#E9E7DF",
+      "6": "#C0392B",
+      "27": "#C0392B"
+     }
+    },
+    {
+     "name": "Lime yellow",
+     "hex": "#C9D43A",
+     "swap": {
+      "102": "#C9D43A",
+      "27": "#232326"
+     }
     }
    ]
   },
@@ -197131,10 +197324,13 @@
    "name": "Fire engine, pumper",
    "type": "vehicles/road/fire",
    "tags": [
+    "black-trim",
+    "dark-red",
     "emergency",
     "engine",
     "fire",
     "firefighter",
+    "lime-yellow",
     "modern",
     "new",
     "red",
@@ -197593,29 +197789,57 @@
    "lights": 18,
    "paintable": [
     {
-     "part": "Main",
+     "part": "Body",
      "swatch": 102,
      "hex": "#C0392B"
     },
     {
-     "part": "Metal galv",
-     "swatch": 2,
-     "hex": "#A9B4BC"
+     "part": "Stripe",
+     "swatch": 6,
+     "hex": "#E6E2D6"
     },
     {
-     "part": "Metal dark",
-     "swatch": 3,
-     "hex": "#4A525A"
+     "part": "Lettering",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#C0392B",
+     "swap": {}
     },
     {
-     "part": "Black",
-     "swatch": 7,
-     "hex": "#1B1B1E"
+     "name": "Dark red",
+     "hex": "#6E1B1A",
+     "swap": {
+      "102": "#6E1B1A"
+     }
     },
     {
-     "part": "Rubber",
-     "swatch": 15,
-     "hex": "#2E2E32"
+     "name": "Black trim",
+     "hex": "#C0392B",
+     "swap": {
+      "6": "#232326"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E9E7DF",
+     "swap": {
+      "102": "#E9E7DF",
+      "6": "#C0392B",
+      "27": "#C0392B"
+     }
+    },
+    {
+     "name": "Lime yellow",
+     "hex": "#C9D43A",
+     "swap": {
+      "102": "#C9D43A",
+      "27": "#232326"
+     }
     }
    ]
   },
@@ -197624,15 +197848,19 @@
    "name": "Fire engine, water tanker",
    "type": "vehicles/road/fire",
    "tags": [
+    "black-trim",
+    "dark-red",
     "emergency",
     "firefighter",
+    "lime-yellow",
     "modern",
     "new",
     "red",
     "rural",
     "tender",
     "truck",
-    "us"
+    "us",
+    "white"
    ],
    "rigged": false,
    "interactive": true,
@@ -197940,29 +198168,57 @@
    "lights": 10,
    "paintable": [
     {
-     "part": "Main",
+     "part": "Body",
      "swatch": 102,
      "hex": "#C0392B"
     },
     {
-     "part": "Metal dark",
-     "swatch": 3,
-     "hex": "#4A525A"
+     "part": "Stripe",
+     "swatch": 6,
+     "hex": "#E6E2D6"
     },
     {
-     "part": "Black",
-     "swatch": 7,
-     "hex": "#1B1B1E"
+     "part": "Lettering",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#C0392B",
+     "swap": {}
     },
     {
-     "part": "Metal galv",
-     "swatch": 2,
-     "hex": "#A9B4BC"
+     "name": "Dark red",
+     "hex": "#6E1B1A",
+     "swap": {
+      "102": "#6E1B1A"
+     }
     },
     {
-     "part": "Rubber",
-     "swatch": 15,
-     "hex": "#2E2E32"
+     "name": "Black trim",
+     "hex": "#C0392B",
+     "swap": {
+      "6": "#232326"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E9E7DF",
+     "swap": {
+      "102": "#E9E7DF",
+      "6": "#C0392B",
+      "27": "#C0392B"
+     }
+    },
+    {
+     "name": "Lime yellow",
+     "hex": "#C9D43A",
+     "swap": {
+      "102": "#C9D43A",
+      "27": "#232326"
+     }
     }
    ]
   },

@@ -206,7 +206,8 @@
    "flicker": false,
    "when": "on",
    "shape": "point",
-   "part": "Light_L"
+   "part": "Light_L",
+   "shine": 1.0
   },
   "Light_Lamp2_L": {
    "kind": "light",
@@ -221,7 +222,8 @@
    "flicker": false,
    "when": "on",
    "shape": "point",
-   "part": "Light_L"
+   "part": "Light_L",
+   "shine": 1.0
   },
   "Light_Lamp3_R": {
    "kind": "light",
@@ -236,7 +238,8 @@
    "flicker": false,
    "when": "on",
    "shape": "point",
-   "part": "Light_R"
+   "part": "Light_R",
+   "shine": 1.0
   },
   "Light_Lamp4_L": {
    "kind": "light",
@@ -251,7 +254,8 @@
    "flicker": false,
    "when": "on",
    "shape": "point",
-   "part": "Light_L"
+   "part": "Light_L",
+   "shine": 1.0
   }
  }
 }

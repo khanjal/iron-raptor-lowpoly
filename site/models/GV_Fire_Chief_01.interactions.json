@@ -303,7 +303,8 @@
    "flicker": false,
    "when": "on",
    "shape": "point",
-   "part": "Light_R"
+   "part": "Light_R",
+   "shine": 1.0
   },
   "Light_Lamp2_C": {
    "kind": "light",
@@ -318,7 +319,8 @@
    "flicker": false,
    "when": "on",
    "shape": "point",
-   "part": "Light_C"
+   "part": "Light_C",
+   "shine": 1.0
   },
   "Light_Lamp3_L": {
    "kind": "light",
@@ -333,7 +335,8 @@
    "flicker": false,
    "when": "on",
    "shape": "point",
-   "part": "Light_L"
+   "part": "Light_L",
+   "shine": 1.0
   },
   "Light_Lamp4_Rear_C": {
    "kind": "light",
@@ -348,7 +351,8 @@
    "flicker": false,
    "when": "on",
    "shape": "point",
-   "part": "Light_Rear_C"
+   "part": "Light_Rear_C",
+   "shine": 1.0
   },
   "Light_Lamp5_R": {
    "kind": "light",
@@ -363,7 +367,8 @@
    "flicker": false,
    "when": "on",
    "shape": "point",
-   "part": "Light_R"
+   "part": "Light_R",
+   "shine": 1.0
   },
   "Light_Lamp6_Rear_R": {
    "kind": "light",
@@ -378,7 +383,8 @@
    "flicker": false,
    "when": "on",
    "shape": "point",
-   "part": "Light_Rear_R"
+   "part": "Light_Rear_R",
+   "shine": 1.0
   },
   "Light_Lamp7_L": {
    "kind": "light",
@@ -393,7 +399,8 @@
    "flicker": false,
    "when": "on",
    "shape": "point",
-   "part": "Light_L"
+   "part": "Light_L",
+   "shine": 1.0
   },
   "Light_Lamp8_Rear_L": {
    "kind": "light",
@@ -408,7 +415,8 @@
    "flicker": false,
    "when": "on",
    "shape": "point",
-   "part": "Light_Rear_L"
+   "part": "Light_Rear_L",
+   "shine": 1.0
   }
  }
 }
