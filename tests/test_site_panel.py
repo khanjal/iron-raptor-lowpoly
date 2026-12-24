@@ -51,11 +51,14 @@ class PanelLogic(unittest.TestCase):
         self.assertEqual(["#A8641E"], dots(1, [66, 95]))
         self.assertFalse(self.run_js(f"presetShown(presetRows({json.dumps(paints)})[0], 1, new Set([95]))"))
 
-    def test_only_the_partners_own_swatches_carry_over(self):
-        parts = [{"part": "Suit", "swatch": 130}, {"part": "Skin", "swatch": 43, "with": [44]}]
+    def test_the_partner_takes_its_own_swatches_and_the_rest_go_back_with_it(self):
+        body = [{"part": "Robe", "swatch": 130}, {"part": "Shawl", "swatch": 19}, {"part": "Skin", "swatch": 43, "with": [44]}]
+        hands = [body[0], body[2]]
         hand = {"130": "#111111", "44": None, "19": "#222222"}
-        self.assertEqual({"130": "#111111", "44": None}, self.run_js(f"carriedHand({json.dumps(hand)}, {json.dumps(parts)})"))
-        self.assertEqual({}, self.run_js("carriedHand(undefined, [])"))
+        mine, aside = self.run_js(f"splitHand({json.dumps(hand)}, {json.dumps(hands)})")
+        self.assertEqual(({"130": "#111111", "44": None}, {"19": "#222222"}), (mine, aside))
+        self.assertEqual([hand, {}], self.run_js(f"splitHand({json.dumps({**aside, **mine})}, {json.dumps(body)})"))
+        self.assertEqual([{}, {}], self.run_js("splitHand(undefined, [])"))
 
     def test_a_part_without_a_label_is_named_from_its_role(self):
         self.assertEqual(["Door FL", "Door freezer", "Glove box"], self.run_js("['Door_FL', 'DoorFreezer', 'GloveBox'].map(roleWords)"))

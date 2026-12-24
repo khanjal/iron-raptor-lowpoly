@@ -303,6 +303,7 @@ function open(id) {
 // A body's first-person hands, or the hands' body, in the colors chosen on this one.
 function openPartner(id) {
   state.carry = state.loaded === state.current ? { id, ...panel.look() } : null;
+  if (state.carry) history.replaceState({ ...panel.look(), id: state.current }, '');   // so that the browser's Back brings the colors back
   open(id);
 }
 
@@ -439,7 +440,8 @@ async function loadModel(a) {
     $('status').textContent = '';
     stage.classList.remove('loading');
     const now = scrollPlace(); // the person may have scrolled while it loaded
-    panel.render(a, info, state.carry?.id === a.id ? state.carry : { paint: state.wantPaint, theme: state.wantTheme });
+    const carried = [state.carry, history.state].find((c) => c?.id === a.id);
+    panel.render(a, info, carried || { paint: state.wantPaint, theme: state.wantTheme });
     state.viewer.refit(); // the hint may take two lines now
     scrollTo(now);
     state.wantPaint = state.wantTheme = state.carry = null;

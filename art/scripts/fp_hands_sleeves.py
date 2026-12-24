@@ -1,4 +1,4 @@
-"""The sleeves of the first-person hands (fp_hands_looks.CLOTH): closed shells round the forearm of the built skin, each point standing off the skin
+"""The sleeves of the first-person hands (fp_hands_looks.SLEEVES): closed shells round the forearm of the built skin, each point standing off the skin
 along a ray from the arm's axis and weighted as the skin under it, so that the cloth bends with the arm. The skin itself is not changed."""
 
 import math

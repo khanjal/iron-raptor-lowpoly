@@ -83,10 +83,12 @@ export function handAfterPreset(hand, row) {
   return Object.fromEntries(Object.entries(hand).filter(([s]) => !row.swatches.has(s)));
 }
 
-// The hand-picked colors that go along to a model's partner (a body and its first-person hands): those of swatches it has a part for.
-export function carriedHand(hand, parts) {
+// The hand-picked colors that go along to a model's partner (a body and its first-person hands), in two: those of swatches it has a part for, and the
+// rest, which are put aside to go back with.
+export function splitHand(hand, parts) {
   const has = new Set(parts.flatMap(swatchesOf).map(String));
-  return Object.fromEntries(Object.entries(hand || {}).filter(([s]) => has.has(s)));
+  const all = Object.entries(hand || {});
+  return [true, false].map((mine) => Object.fromEntries(all.filter(([s]) => has.has(s) === mine)));
 }
 
 // What is painted: the style, under the presets, under the hand colors. A null hand color means "the model's own", whatever a preset says.
@@ -142,6 +144,7 @@ export class Panel {
     this.rows = [];
     this.chosen = [];
     this.hand = {};
+    this.aside = {};
     this.theme = '';
     this.options = [];
     this.picked = new Map();
@@ -189,7 +192,7 @@ export class Panel {
   // The colors chosen now, as render's `want`: the preset by name and the hand-picked colors.
   look() {
     const paint = this.rows.map((r, i) => (this.chosen[i] ? r.presets[this.chosen[i]].name : null)).find(Boolean);
-    return { paint, hand: { ...this.hand } };
+    return { paint, hand: { ...this.aside, ...this.hand } };
   }
 
   // The model is loaded: build the controls. want = { paint, theme } from an old link, or { paint, hand } carried from the partner.
@@ -202,7 +205,7 @@ export class Panel {
     this.rows = presetRows(a.paints);
     this.chosen = this.rows.map((r) => Math.max(0, r.presets.findIndex((p) => p.name === want.paint)));
     this.theme = (a.themes || []).some((t) => t.name === want.theme) ? want.theme : '';
-    this.hand = carriedHand(want.hand, this.parts);
+    [this.hand, this.aside] = splitHand(want.hand, this.parts);
     this.visible = v.visibleSwatches();
     this.buildStyles(a.themes || []);
     this.buildOptions();
@@ -319,6 +322,7 @@ export class Panel {
   choosePreset(r, i) {
     this.chosen[r] = i;
     this.hand = handAfterPreset(this.hand, this.rows[r]);
+    this.aside = {};
     this.endFlash();
     this.apply();
     this.syncStartOver();
@@ -411,6 +415,7 @@ export class Panel {
   resetColors() {
     const hadFocus = document.activeElement === $('reset-colors');
     this.hand = {};
+    this.aside = {};
     this.chosen = this.rows.map(() => 0);
     this.endFlash();
     this.apply();
@@ -643,6 +648,7 @@ export class Panel {
     this.picked.clear();
     this.visible = v.visibleSwatches();
     this.hand = {};
+    this.aside = {};
     this.chosen = [...s.chosen];
     this.theme = s.theme;
     this.syncVisible();
