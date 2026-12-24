@@ -927,3 +927,5 @@ dense cores and strings along coasts. Names, origins and heights are as before; 
 ## Holiday set
 
 `art/scripts/holiday.py`, `holiday_sleigh.py`, `holiday_tree.py` (brief `docs/assets/briefs/holiday.md`): a sleigh with two pairs of reindeer, string lights (straight, corner, end with plug; multicolor with warm and cool white paints), two wreaths, a decorated and a snowy tree, two snowmen and two presents; 12 models, the site goes to 1,868. `glow_warm` is appended to the palette. The trees are 3,000 to 3,200 triangles, over the usual small-model range. Nothing was tried in a game engine.
+
+`holiday_halloween.py`, `holiday_pumpkin.py`, `holiday_eggs.py`, `holiday_party.py` (same brief): a witch on a broom made to read from far off, three carved pumpkins with cut-out faces, candles and lifting lids, an uncarved one, a pumpkin head and `FM_Scarecrow_02` wearing it, paper bats, a cobweb corner, six painted eggs and a basket, bunting that joins the string lights, paper hearts, party hats and a paper crown; 26 models, the site goes to 1,894. No palette additions. No paper ghost. Nothing was tried in a game engine.
