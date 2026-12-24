@@ -275,7 +275,9 @@ def apply_partner(entry):
     entry.pop("body", None)
     if entry["id"] in catalog.HANDS:
         entry["hands"] = catalog.HANDS[entry["id"]]
-    entry.update({"body": body for body, hands in catalog.HANDS.items() if hands == entry["id"]})
+    body = next((body for body, hands in catalog.HANDS.items() if hands == entry["id"]), None)
+    if body:
+        entry["body"] = body
 
 
 def refreshed_from_catalog(doc):
