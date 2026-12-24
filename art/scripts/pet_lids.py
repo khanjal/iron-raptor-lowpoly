@@ -84,20 +84,22 @@ def _bright(name):
     return max(int(rgb[i:i + 2], 16) for i in (0, 2, 4)) > 0x50
 
 
-def _fur(ctx, at, n, e):
-    """The palette colour of the fur round the eye: the commonest one on a ring of points about it, a light one if there is one."""
+def _fur(ctx, seats, e):
+    """The palette colour of both lids: the commonest fur on a ring of points about each eye, a light one if there is one. One colour for the pair:
+    a twisted face can put a marking's edge a little differently on the two sides."""
     from mathutils.bvhtree import BVHTree
     import common
     head = next(o for o in ctx._parts if o.name.endswith("_head")).data
     tree = BVHTree.FromPolygons([v.co for v in head.vertices], [list(p.vertices) for p in head.polygons])
-    side, up = _axes(n)
     out = (max(e["w"], e["h"]) + e.get("rim", 0.35) + 0.5) * CM
     seen = []
-    for k in range(12):
-        a = math.tau * k / 12
-        face = tree.find_nearest(at + (side * math.cos(a) + up * math.sin(a)) * out)[2]
-        uv = head.uv_layers.active.data[head.polygons[face].loop_start].uv
-        seen.append(common.PALETTE[common.swatch_of_uv(*uv)][0])
+    for _, at, n in seats:
+        side, up = _axes(n)
+        for k in range(12):
+            a = math.tau * k / 12
+            face = tree.find_nearest(at + (side * math.cos(a) + up * math.sin(a)) * out)[2]
+            uv = head.uv_layers.active.data[head.polygons[face].loop_start].uv
+            seen.append(common.PALETTE[common.swatch_of_uv(*uv)][0])
     wanted = [name for name in seen if _bright(name)] or seen
     return max(dict.fromkeys(wanted), key=wanted.count)
 
@@ -105,10 +107,10 @@ def _fur(ctx, at, n, e):
 def make(ctx, seats, e):
     """The pair of lids on the eyes' seats ((side, point, normal), as pet_shapes._seats gives them)."""
     half, radius, back = _size(e)
+    fur = _fur(ctx, seats, e)
     for s, at, n in seats:
         name = NAMES[s]
         hinge = at - n * (back * CM)
-        fur = _fur(ctx, at, n, e)
         _bone(ctx.rig, name, hinge, n)
         ctx.make(name, lambda bm, hinge=hinge, n=n: _cap(bm, hinge, n, half, radius), _colours(fur), [name], sub=0, smooth=False)
 

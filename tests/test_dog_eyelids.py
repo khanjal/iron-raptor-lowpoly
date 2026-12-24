@@ -154,6 +154,12 @@ class Eyelids(unittest.TestCase):
                     self.assertIn(model.model.joints[names.index(bone)], nodes[head]["children"])
                 self.assertEqual(sum(model.lead[f[0]] in BONES for f in model.faces), LID_TRIANGLES)
 
+    def test_both_lids_are_one_colour(self):
+        for aid, model in self.models.items():
+            left, right = ({model.swatches[n] for n, f in enumerate(model.faces) if model.lead[f[0]] == bone} for bone in BONES)
+            with self.subTest(aid):
+                self.assertEqual(left, right)
+
     def test_open_the_eye_is_bare_and_the_lid_out_of_sight(self):
         for aid, eyes in self.eyes.items():
             for bone, (_, _, lid, _, eye) in eyes.lids.items():
