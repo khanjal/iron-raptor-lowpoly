@@ -413,8 +413,8 @@ def _legs_as(lf, rf, lh, rh, front, hind, via_lh=(0.0, -30.0), via_rh=(0.0, 0.0)
 
 
 _CURLED = {"spine_curl": 20.0, "chest_curl": 20.0}
-_COLLIE = _legs_as((-22.0, 90.0, -6.0), (-17.0, 72.0, 0.0), (-55.0, 70.0, -50.0), (-65.0, 70.0, -50.0), 0.070, 0.067, (30.0, -30.0), (0.0, 60.0),
-                   neck_fold=59.0, head_fold=25.0, ear_r=(40.0, 80.0, 0.0), via_RF=(0.0, 30.0), start_RH=0.42, **_CURLED)
+_COLLIE = _legs_as((-22.0, 90.0, -6.0), (-17.0, 72.0, 0.0), (-55.0, 70.0, -50.0), (-65.0, 70.0, -50.0), 0.070, 0.067, (30.0, -30.0), (30.0, 0.0),
+                   neck_fold=59.0, head_fold=25.0, ear_r=(40.0, 80.0, 0.0), via_RF=(0.0, 30.0), **_CURLED)
 SLEEP_BREED = {
     "dog_collie": _COLLIE, "dog_collie_merle": _COLLIE, "dog_collie_brindle": _COLLIE,
     "dog_bulldog": _legs_as((0.0, 80.0, 20.0), (20.0, 60.0, -20.0), (0.0, 80.0, 20.0), (0.0, 60.0, -20.0), 0.025, 0.033, (0.0, -30.0), (0.0, 30.0),
@@ -592,6 +592,7 @@ def _asleep(rig, legs, q, found):
     _about_body(rig, "Ear_R", q["roll"], x=x, y=y, z=z)
     for name in clips_wild.EARS:                    # an ear still under the floor is turned up until it lies on it
         _raise_chain(rig, legs, (name,))
+    _lids(rig, 1.0)                                  # shut lids stand proud of the eye the dog may lie on
     under = -_lowest(rig, legs, None)
     if under > _units(rig, 0.0008):
         kit.turn(rig, "Hips", shift=(0.0, 0.0, _stepped(rig, under)))
@@ -630,7 +631,6 @@ def sleep(key, rig, t):
     q, found = _sleep_state(rig, key)
     legs = gallop.legs_of(rig)
     _asleep(rig, legs, q, found)
-    _lids(rig, 1.0)
     _breathe(rig, q["breath"] * _chest_depth(rig) * (0.5 - 0.5 * math.cos(2 * math.pi * BREATHS["Sleep"] * t)))
     flick = _flicks(t, (0.62,))
     if flick:
@@ -774,10 +774,7 @@ def _clearing(rig, legs, axis, bones):
 
 
 def _axes(rig, bones):
-    """The ways a chain might be turned up: square to the floor line it lies along, or about one of the floor's own axes. The right hind leg, the
-    one rolled onto, has one way only, out from under the belly: the others took its paw up through the trunk."""
-    if bones[-1] == "HindFoot_R":
-        return [Vector((0.0, 1.0, 0.0))]
+    """The ways a chain might be turned up: square to the floor line it lies along, or about one of the floor's own axes."""
     along = rig.pose.bones[bones[-1]].tail - rig.pose.bones[bones[0]].head
     own = along.cross(Vector((0.0, 0.0, 1.0)))
     ways = [own.normalized()] if own.length > 0.25 * along.length else []
@@ -865,6 +862,7 @@ def _roll_frames(rig, key):
         _clear_chain(rig, legs, poses, TAIL[i:])
     for k, pose in enumerate(poses):
         _wear(rig, pose)
+        _lids(rig, _shut(frames[k] / count))
         _ground(rig, legs)
         poses[k] = _pose_of(rig)
     _ROLLS[at] = dict(zip(frames, poses))
@@ -880,7 +878,12 @@ def lie_down(key, rig, t):
     """From Sit's first pose: chest down, then the roll onto the side, the head last, ending on Sleep's first pose. The eyes shut at the end."""
     tau = _tau(t)
     _lie_body(key, rig, t, tau)
-    _lids(rig, _phase(t, SHUTTING, 1.0))
+    _lids(rig, _shut(t))
+
+
+def _shut(t):
+    """How far the eyes are shut at t of LieDown."""
+    return _phase(t, SHUTTING, 1.0)
 
 
 def _lie_body(key, rig, t, tau):

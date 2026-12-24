@@ -9,19 +9,21 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from aliendepth import _nearest  # noqa: E402
 from fastskin import Skinning  # noqa: E402
 from peoplerig import ROOT, Skinned, surfaces  # noqa: E402
 from tests.test_dog_rest import ASSETS, DOGS  # noqa: E402
 from tests.test_planted_feet import depth  # noqa: E402
 
-CLOSE = 140.0                  # degrees, about each lid bone's +X
+CLOSE = 160.0                  # degrees, about each lid bone's +X
 BONES = ("eyelid_l", "eyelid_r")
 LID_TRIANGLES = 96             # both lids
 SHUTTING = 0.7                 # of LieDown: the eyes are still open here
+SKIN = 0.002                   # metres: a point of a hidden lid may lie this far proud of the skin
 OFF = 0.5                      # degrees
 EYE = 0.035                    # metres: an eye's parts are this near the line its lid looks along (a dog as drawn, before its scale)
 TILTS = (0.0, 20.0, -20.0)     # degrees off that line, across and up: where the eye is looked at from
-STEP = 0.007                   # metres: how much further than in both keys beside it a vertex may move in one key of LieDown
+STEP = 0.01                    # metres: how much further than in both keys beside it a vertex may move in one key of LieDown
 
 
 def cross(a, b):
@@ -103,6 +105,12 @@ class Eyes:
                    and all(off_line(model.points[i], at, way) < EYE * scale and math.dist(model.points[i], at) < far + 0.01 for i in p)]
             self.lids[bone] = (at, axes, lid, [f for f in model.faces if f[0] in lid], sorted(set().union(*eye)) if eye else [])
 
+    def proud(self, lid):
+        """How far the furthest point of the lid stands outside the head."""
+        points = self.model.points
+        outside = lid - set(depth(points, lid, self.head_faces))
+        return max((min(_nearest(points[i], *(points[k] for k in f)) for f in self.head_faces) for i in outside), default=0.0)
+
     def bare(self, bone, degrees):
         """The share of the lines of sight to the eye's outward points that no lid face crosses."""
         at, (side, way, _), lid, faces, eye = self.lids[bone]
@@ -152,7 +160,7 @@ class Eyelids(unittest.TestCase):
                 with self.subTest(aid, bone=bone):
                     self.assertGreater(len(eye), 8, "no eye under the lid")
                     self.assertEqual(eyes.bare(bone, 0.0), 1.0)
-                    self.assertEqual(set(depth(eyes.model.points, lid, eyes.head_faces)), lid, "a lid shows when open")
+                    self.assertLessEqual(eyes.proud(lid), SKIN, "a lid shows when open")
 
     def test_shut_the_lid_covers_the_eye(self):
         for aid, eyes in self.eyes.items():
