@@ -1,4 +1,4 @@
-"""Previous and next in the viewer: the order, the keys and the swipe (needs Node), and how the page wires them."""
+"""Searching and counting, and previous and next in the viewer: the order, the keys and the swipe (needs Node), and how the page wires them."""
 import json
 import re
 import shutil
@@ -34,6 +34,35 @@ class Logic(unittest.TestCase):
         self.assertEqual((2, 4, "b", "d"), self.place(["a", "b"], "c"))
         self.assertEqual((2, 4, "b", "d"), self.place([], "c"))
 
+    MODELS = """[
+        {id: 'a', type: 'animals/dog/collie', tags: ['red', 'brown'], haystack: 'collie dog red brown', clips: 1},
+        {id: 'b', type: 'animals/dog/beagle', tags: ['brown'], haystack: 'beagle dog brown', clips: 0},
+        {id: 'c', type: 'vehicle/car', tags: ['red', 'gray'], haystack: 'car red gray', clips: 0}]"""
+
+    def tally(self, filters):
+        return self.run_js(f"(() => {{ const r = tally({self.MODELS}, {filters}); return {{ list: r.list.map((a) => a.id), tags: Object.fromEntries(r.tags), "
+                           "features: Object.fromEntries(r.features), categories: Object.fromEntries(r.categories) }; })()")
+
+    def test_one_pass_gives_the_list_and_every_count(self):
+        found = self.tally("{ features: [{ id: 'animated', has: (a) => a.clips > 0, on: false }] }")
+        self.assertEqual(["a", "b", "c"], found["list"])
+        self.assertEqual({"red": 2, "brown": 2, "gray": 1}, found["tags"])
+        self.assertEqual({"animated": 1}, found["features"])
+        self.assertEqual({"": 3, "animals": 2, "animals/dog": 2, "animals/dog/collie": 1, "animals/dog/beagle": 1, "vehicle": 1, "vehicle/car": 1}, found["categories"])
+
+    def test_every_word_tag_and_feature_must_match_in_either_spelling(self):
+        self.assertEqual(["c"], self.tally("{ q: 'RED Grey' }")["list"])
+        self.assertEqual(["a"], self.tally("{ q: 'dog', tags: new Set(['red']) }")["list"])
+        self.assertEqual(["a"], self.tally("{ features: [{ id: 'animated', has: (a) => a.clips > 0, on: true }] }")["list"])
+        self.assertEqual([], self.tally("{ q: 'boat' }")["list"])
+
+    def test_the_tree_counts_other_categories_too_and_a_name_is_not_a_prefix(self):
+        found = self.tally("{ q: 'red', category: 'animals' }")
+        self.assertEqual(["a"], found["list"])
+        self.assertEqual(1, found["categories"]["vehicle"])
+        self.assertEqual({"red": 1, "brown": 1}, found["tags"])
+        self.assertEqual([], self.tally("{ category: 'animal' }")["list"])
+
     def test_the_arrows_move_on_except_in_fields_and_with_modifiers(self):
         self.assertEqual([-1, 1, 0, 0, 0, 0], self.run_js(
             "[{key:'ArrowLeft'}, {key:'ArrowRight'}, {key:'ArrowDown'}, {key:'ArrowLeft', altKey:true}, {key:'ArrowRight', repeat:true},"
@@ -50,6 +79,11 @@ class Logic(unittest.TestCase):
 
 
 class Page(unittest.TestCase):
+    def test_typing_reuses_the_cards_and_counts_once(self):
+        self.assertEqual(1, APP.count("state.assets.map(card)"))
+        self.assertEqual(1, APP.count("tally(state.assets"))
+        self.assertIn("urlLater = setTimeout(writeUrlState", APP)
+
     def test_the_buttons_are_named_and_large_enough(self):
         for name in ("v-prev", "v-next"):
             self.assertRegex(HTML, rf'<button id="{name}" [^>]*type="button" aria-label="')
