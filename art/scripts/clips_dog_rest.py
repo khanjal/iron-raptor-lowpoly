@@ -170,13 +170,23 @@ def _neck(rig, s):
 
 
 def _tail(rig, legs, s):
-    """The tail turned as s says, then raised until none of it is under the floor."""
+    """The tail turned as s says, then raised until none of it is under the floor, by the least angle: raising it in steps made the tip tick."""
     for i, name in enumerate(TAIL):
         kit.turn(rig, name, x=s[f"tail{i}"], z=s[f"swing{i}"])
-    for _ in range(20):
+    if _lowest(rig, legs, TAIL) > 0.001:
+        return
+    held = rig.pose.bones["Tail1"].matrix_basis.copy()
+    low = 0.0
+    for high in range(2, 41, 2):
+        _turned_tail(rig, "Tail1", held, high)
         if _lowest(rig, legs, TAIL) > 0.001:
-            return
-        kit.turn(rig, "Tail1", x=2.0)
+            break
+        low = high
+    for _ in range(7):
+        middle = (low + high) / 2
+        _turned_tail(rig, "Tail1", held, middle)
+        low, high = (middle, high) if _lowest(rig, legs, TAIL) <= 0.001 else (low, middle)
+    _turned_tail(rig, "Tail1", held, high)
 
 
 def build(rig, s):
@@ -403,8 +413,8 @@ def _legs_as(lf, rf, lh, rh, front, hind, via_lh=(0.0, -30.0), via_rh=(0.0, 0.0)
 
 
 _CURLED = {"spine_curl": 20.0, "chest_curl": 20.0}
-_COLLIE = _legs_as((-22.0, 90.0, -6.0), (-17.0, 72.0, 0.0), (-55.0, 70.0, -50.0), (-65.0, 70.0, -50.0), 0.070, 0.067, (30.0, -30.0), (30.0, 0.0),
-                   neck_fold=59.0, head_fold=25.0, ear_r=(40.0, 80.0, 0.0), via_RF=(0.0, 30.0), **_CURLED)
+_COLLIE = _legs_as((-22.0, 90.0, -6.0), (-17.0, 72.0, 0.0), (-55.0, 70.0, -50.0), (-65.0, 70.0, -50.0), 0.070, 0.067, (30.0, -30.0), (0.0, 60.0),
+                   neck_fold=59.0, head_fold=25.0, ear_r=(40.0, 80.0, 0.0), via_RF=(0.0, 30.0), start_RH=0.42, **_CURLED)
 SLEEP_BREED = {
     "dog_collie": _COLLIE, "dog_collie_merle": _COLLIE, "dog_collie_brindle": _COLLIE,
     "dog_bulldog": _legs_as((0.0, 80.0, 20.0), (20.0, 60.0, -20.0), (0.0, 80.0, 20.0), (0.0, 60.0, -20.0), 0.025, 0.033, (0.0, -30.0), (0.0, 30.0),
@@ -764,7 +774,10 @@ def _clearing(rig, legs, axis, bones):
 
 
 def _axes(rig, bones):
-    """The ways a chain might be turned up: square to the floor line it lies along, or about one of the floor's own axes."""
+    """The ways a chain might be turned up: square to the floor line it lies along, or about one of the floor's own axes. The right hind leg, the
+    one rolled onto, has one way only, out from under the belly: the others took its paw up through the trunk."""
+    if bones[-1] == "HindFoot_R":
+        return [Vector((0.0, 1.0, 0.0))]
     along = rig.pose.bones[bones[-1]].tail - rig.pose.bones[bones[0]].head
     own = along.cross(Vector((0.0, 0.0, 1.0)))
     ways = [own.normalized()] if own.length > 0.25 * along.length else []

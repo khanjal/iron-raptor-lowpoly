@@ -7,7 +7,7 @@ shut eye's lash line."""
 import math
 
 CM = 0.01
-CLOSE = 125.0                  # degrees about the bone's +X that shut the eye; the same on every dog
+CLOSE = 140.0                  # degrees about the bone's +X that shut the eye; the same on every dog
 NAMES = {1: "eyelid_l", -1: "eyelid_r"}            # by side (+X is the dog's left)
 HALF = 58.0                    # degrees: the cap reaches this far above and below the middle of the eye
 ACROSS = (-0.92, -0.62, -0.31, 0.0, 0.31, 0.62, 0.92)          # the columns, as shares of the half width
