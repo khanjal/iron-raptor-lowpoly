@@ -69,8 +69,8 @@ def collar(f, colour, height=.030, flare=.004):
     f.s.loft(rings, colour, lambda p, _i: blend(p.z, [(1.52, SPINE), (1.62, "neck_01")]), caps=(False, False))
 
 
-def belt(f, colour, low, high, ease, buckle=None):
-    """A belt all round the waist, turned in at both edges. buckle: (its frame's swatch, its lens's)."""
+def belt(f, colour, low, high, ease, buckle=None, proud=.010):
+    """A belt all round the waist, turned in at both edges. buckle: (its frame's swatch, its lens's), its face `proud` of the belt."""
     levels = [(low, ease - .014), (low, ease), (high, ease), (high, ease - .014)]
     first = len(f.s.faces)
     f.s.loft([f.torso_skin(z, e) for z, e in levels], colour, f.torso_weights, caps=(False, False))
@@ -80,7 +80,7 @@ def belt(f, colour, low, high, ease, buckle=None):
     tall, wide = (high - low) * .40, (high - low) * .50
     shape = [(-wide, 0), (-wide * .5, -tall), (wide * .5, -tall), (wide, 0), (wide * .5, tall), (-wide * .5, tall)]
     outer = [Vector((x, hit(x, z) - .006, z + v)) for x, v in shape]
-    inner = [Vector((x * .62, hit(0, z) - .010, z + v * .62)) for x, v in shape]
+    inner = [Vector((x * .62, hit(0, z) - proud, z + v * .62)) for x, v in shape]
     s.part()
     rows = [[s.vert(p, PELVIS) for p in ring] for ring in ([p + Vector((0, .016, 0)) for p in outer], outer, inner)]
     for a, b in ((0, 1), (1, 2)):
@@ -383,7 +383,7 @@ def _light_armor(f, c):
         f.s.inlay(start, [(0, 1.262), (sgn * .105, 1.318), (sgn * .105, 1.330), (0, 1.276)], c["line"], front)
         f.s.inlay(start, [(sgn * .105, 1.318), (sgn * .150, 1.300), (sgn * .150, 1.312), (sgn * .105, 1.330)], c["line"], front)
     collar(f, suit, .030)
-    belt(f, trim, 1.030, 1.095, .020, (shell, c["line"]))
+    belt(f, trim, 1.030, 1.095, .020, (shell, c["line"]), proud=.008)
     hip, fore, back = f.torso_at(.94)
     waist = f.torso_at(1.045)
     rows = [(1.045, waist[0] + .018, waist[1] - .018, waist[2] + .018), (.93, hip + .034, fore - .030, back + .030), (.79, hip + .050, fore - .034, back + .036), (.770, hip + .046, fore - .030, back + .034)]
@@ -427,7 +427,7 @@ def drape(f, c):
     """One full length of cloth from the shoulders down the back to the calves, in three folds."""
     s = f.s
     # (height, half width, how far behind the back, how deep its folds)
-    rows = [(1.487, .158, .006, .000), (1.37, .208, .048, .010), (.96, .245, .085, .022), (.74, .275, .092, .030), (.56, .300, .100, .034)]
+    rows = [(1.487, .158, .006, .000), (1.37, .208, .048, .004), (.96, .245, .085, .010), (.74, .275, .092, .026), (.56, .300, .100, .034)]
     for _side, sgn in SIDES:
         s.part()
         walls = ([], [])
