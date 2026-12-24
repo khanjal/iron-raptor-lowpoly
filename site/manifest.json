@@ -3997,7 +3997,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2022,
+   "triangles": 2118,
    "size": [
     0.211,
     0.554,
@@ -4019,6 +4019,10 @@
     "LieDown"
    ],
    "variants": [],
+   "eyelids": {
+    "turn": -160.0,
+    "shift": 0.01
+   },
    "paintable": [
     {
      "part": "Saddle",
@@ -4101,7 +4105,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2060,
+   "triangles": 2156,
    "size": [
     0.324,
     0.475,
@@ -4123,6 +4127,10 @@
     "LieDown"
    ],
    "variants": [],
+   "eyelids": {
+    "turn": -160.0,
+    "shift": 0.0043
+   },
    "paintable": [
     {
      "part": "Patches",
@@ -4202,7 +4210,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 3152,
+   "triangles": 3248,
    "size": [
     0.332,
     0.759,
@@ -4227,6 +4235,10 @@
     "GN_DogCollie_faceted_01",
     "GN_DogCollieMerle_faceted_01"
    ],
+   "eyelids": {
+    "turn": -160.0,
+    "shift": 0.0105
+   },
    "paintable": [
     {
      "part": "Coat",
@@ -4324,7 +4336,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2708,
+   "triangles": 2804,
    "size": [
     0.332,
     0.759,
@@ -4349,6 +4361,10 @@
     "GN_DogCollie_faceted_01",
     "GN_DogCollieBrindle_faceted_01"
    ],
+   "eyelids": {
+    "turn": -160.0,
+    "shift": 0.0105
+   },
    "paintable": [
     {
      "part": "Coat",
@@ -4434,7 +4450,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2094,
+   "triangles": 2190,
    "size": [
     0.332,
     0.759,
@@ -4459,6 +4475,10 @@
     "GN_DogCollieMerle_faceted_01",
     "GN_DogCollieBrindle_faceted_01"
    ],
+   "eyelids": {
+    "turn": -160.0,
+    "shift": 0.0105
+   },
    "paintable": [
     {
      "part": "Coat",
@@ -4635,7 +4655,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2014,
+   "triangles": 2110,
    "size": [
     0.146,
     0.297,
@@ -4657,6 +4677,10 @@
     "LieDown"
    ],
    "variants": [],
+   "eyelids": {
+    "turn": -160.0,
+    "shift": 0.0055
+   },
    "paintable": [
     {
      "part": "Coat",
@@ -4729,7 +4753,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2306,
+   "triangles": 2402,
    "size": [
     0.29,
     0.78,
@@ -4751,6 +4775,10 @@
     "LieDown"
    ],
    "variants": [],
+   "eyelids": {
+    "turn": -160.0,
+    "shift": 0.0115
+   },
    "paintable": [
     {
      "part": "Back and mask",
@@ -4829,7 +4857,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2022,
+   "triangles": 2118,
    "size": [
     0.317,
     0.742,
@@ -4851,6 +4879,10 @@
     "LieDown"
    ],
    "variants": [],
+   "eyelids": {
+    "turn": -160.0,
+    "shift": 0.0104
+   },
    "paintable": [
     {
      "part": "Coat",
@@ -4942,7 +4974,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2058,
+   "triangles": 2154,
    "size": [
     0.313,
     0.949,
@@ -4964,6 +4996,10 @@
     "LieDown"
    ],
    "variants": [],
+   "eyelids": {
+    "turn": -160.0,
+    "shift": 0.0111
+   },
    "paintable": [
     {
      "part": "Coat",
@@ -5037,7 +5073,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2014,
+   "triangles": 2110,
    "size": [
     0.222,
     0.702,
@@ -5059,6 +5095,10 @@
     "LieDown"
    ],
    "variants": [],
+   "eyelids": {
+    "turn": -160.0,
+    "shift": 0.0092
+   },
    "paintable": [
     {
      "part": "Coat",
@@ -56267,8 +56307,8 @@
     },
     {
      "part": "Light weave",
-     "swatch": 0,
-     "hex": "#C9A06A"
+     "swatch": 33,
+     "hex": "#E9DCC0"
     },
     {
      "part": "Handle and rim",
@@ -56284,19 +56324,19 @@
     },
     {
      "name": "White",
-     "hex": "#E6E2D6",
+     "hex": "#B9B6B0",
      "swap": {
-      "35": "#E6E2D6",
-      "0": "#E6DFCF",
-      "1": "#E6E2D6"
+      "35": "#B9B6B0",
+      "33": "#E6E2D6",
+      "1": "#E6DFCF"
      }
     },
     {
      "name": "Dark",
-     "hex": "#6B4A2E",
+     "hex": "#4A3322",
      "swap": {
-      "35": "#6B4A2E",
-      "0": "#7A4A2E",
+      "35": "#4A3322",
+      "33": "#7A5A44",
       "1": "#5A4630"
      }
     }
@@ -56939,7 +56979,7 @@
    "size": [
     0.13,
     0.403,
-    0.009
+    0.008
    ],
    "glb": "models/GD_PaperHeart_03.glb",
    "thumb": "thumbs/GD_PaperHeart_03.png",
@@ -58107,12 +58147,15 @@
    "type": "decor/holiday/scarecrow",
    "tags": [
     "autumn",
+    "blue-shirt",
     "decoration",
     "field",
+    "green-shirt-white-pumpkin",
     "halloween",
     "holiday",
     "jack-o-lantern",
     "new",
+    "red-shirt",
     "spooky",
     "straw",
     "yard"
@@ -58149,14 +58192,43 @@
      "hex": "#6B4A2E"
     },
     {
-     "part": "Behind the face",
-     "swatch": 44,
-     "hex": "#15131A"
-    },
-    {
      "part": "Pumpkin head",
      "swatch": 100,
      "hex": "#E8922A"
+    },
+    {
+     "part": "Straw",
+     "swatch": 45,
+     "hex": "#D8BE6A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red shirt",
+     "hex": "#B8443B",
+     "swap": {}
+    },
+    {
+     "name": "Blue shirt",
+     "hex": "#2F5F8F",
+     "swap": {
+      "13": "#2F5F8F",
+      "12": "#3F5F8C",
+      "1": "#6B4A2E",
+      "100": "#E8922A",
+      "45": "#D8BE6A"
+     }
+    },
+    {
+     "name": "Green shirt, white pumpkin",
+     "hex": "#5E7F5A",
+     "swap": {
+      "13": "#5E7F5A",
+      "12": "#4A3322",
+      "1": "#6B4A2E",
+      "100": "#E6E2D6",
+      "45": "#D9B957"
+     }
     }
    ]
   },

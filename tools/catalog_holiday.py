@@ -132,8 +132,12 @@ for _number, ((_base, _mark), _tones) in enumerate(zip(_EGG_SETS, _EGG_TONES), 1
     _paint(f"GD_Egg_{_number:02d}", _base, _areas,
            (("Purple", ("alien_violet", "paint_white", "lamp_shade")), ("Red", ("cloth_red", "paint_white", "gold"))))
 
-_paint("GD_EggBasket_01", "Natural", {"Weave": "tan", "Light weave": "wood_light", "Handle and rim": "wood_dark"},
-       (("White", ("paint_white", "linen", "paint_white")), ("Dark", ("wood_dark", "brown_coat", "bark"))))
+_paint("GD_EggBasket_01", "Natural", {"Weave": "tan", "Light weave": "cream", "Handle and rim": "wood_dark"},
+       (("White", ("hair_grey", "paint_white", "linen")), ("Dark", ("dark_brown", "fabric_brown", "bark"))))
+_paint("FM_Scarecrow_02", "Red shirt", {"Shirt": "cloth_red", "Overalls": "denim", "Post and hat": "wood_dark", "Pumpkin head": "food_orange",
+                                        "Straw": "hay"},
+       (("Blue shirt", ("truck_blue", "denim", "wood_dark", "food_orange", "hay")),
+        ("Green shirt, white pumpkin", ("fabric_green", "dark_brown", "wood_dark", "paint_white", "straw"))))
 _paint("GD_Bunting_01", "Red, white and blue", {"First flags": "cloth_red", "Second flags": "paint_white", "Third flags": "truck_blue"},
        (("Pastel", ("fabric_pink", "lamp_shade", "tile_blue")), ("Halloween", ("food_orange", "grape_purple", "black"))))
 for _number in range(1, 4):

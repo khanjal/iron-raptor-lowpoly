@@ -101,6 +101,9 @@ def _influences(obj, vertex, bones):
     return sorted(out, key=lambda p: -p[1])
 
 
+CUT_POINT = "cut_point"            # a vertex attribute: a point cut into a skin for its markings (collie_marks.py)
+
+
 class Skin:
     """The rig's child meshes, skinned with numpy (the armature modifier's linear blend). Build it once per rig; it reads the current pose on each call."""
 
@@ -111,8 +114,10 @@ class Skin:
         deform = {b.name: i for i, b in enumerate(rig.data.bones) if b.use_deform}
         self.rest_inv = [b.matrix_local.inverted() for b in rig.data.bones]
         to_rig = rig.matrix_world.inverted()
-        co, rows = [], []
+        co, rows, plain = [], [], []
         for obj in _meshes(rig):
+            cut = obj.data.attributes.get(CUT_POINT)
+            plain += [not (cut and cut.data[i].value) for i in range(len(obj.data.vertices))]
             m = to_rig @ obj.matrix_world
             for v in obj.data.vertices:
                 co.append(m @ v.co)
@@ -122,6 +127,7 @@ class Skin:
                     rows.append(_influences(obj, v, deform))
         width = max([len(r) for r in rows] + [1])
         still = len(self.names)                                   # an extra matrix, identity, for vertices no bone moves
+        self.plain = np.array(plain)
         self.co = np.array([(c.x, c.y, c.z, 1.0) for c in co])
         self.index = np.full((len(rows), width), still)
         self.weight = np.zeros((len(rows), width))
@@ -154,8 +160,9 @@ class Skin:
         return self.world()[self.mask(bones)]
 
     def lowest(self, bones=None):
-        """The lowest world z, optionally only of the vertices dominated by the named bones."""
-        return float(self.points(bones)[:, 2].min())
+        """The lowest world z, optionally only of the vertices dominated by the named bones. Points cut in for a coat's markings do not count, so that
+        a marked coat rests exactly as the plain one does."""
+        return float(self.world()[self.mask(bones) & self.plain][:, 2].min())
 
     def check(self):
         """The largest distance (m) between this skinning and Blender's own evaluated meshes, in the current pose."""

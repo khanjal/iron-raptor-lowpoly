@@ -119,7 +119,7 @@ def _weave(p):
     outside = ((0.0, 0.070), (0.022, 0.092), (0.048, 0.104), (0.078, 0.110))
     inside = ((0.078, 0.099), (0.048, 0.093), (0.024, 0.081), (0.012, 0.062))
     rows = [hol.ring(r, z, 16) for z, r in outside + inside]
-    hol.surface(p, rows, lambda i, j: "wood_light" if (i + j) % 2 or i == 3 else "tan")
+    hol.surface(p, rows, lambda i, j: "cream" if (i + j) % 2 or i == 3 else "tan")
     hol.fan(p, "tan", rows[0], Vector((0, 0, 0.0)), flip=True)
     hol.fan(p, "tan", rows[-1], Vector((0, 0, 0.012)))
     lib.sweep(p, "wood_dark", hol.ring(0.1045, 0.079, 16), 0.008, n=5, closed=True)

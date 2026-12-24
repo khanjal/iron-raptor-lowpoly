@@ -148,6 +148,8 @@ def build_entry(aid, a, meta, inter, groups):
     if aid.startswith("GP_"):
         # the mesh's height, in the outfit shown first; width and depth stay as built, with the arms down
         entry["size"][1] = glb_size.size(ROOT / "site" / entry["glb"], glb_size.hidden_nodes(entry))[1]
+    if meta.get("eyelids"):
+        entry["eyelids"] = meta["eyelids"]                          # {turn, shift}: how a blink moves the eyelid bones (common._eyelids)
     if meta.get("storeys"):
         entry["storeys"] = meta["storeys"]                          # a walk-through building's storey nodes, bottom first: common.describe
     if inter:
@@ -319,7 +321,7 @@ def refreshed_from_catalog(doc):
     return doc
 
 
-BUILD_ORDER = ("id", "name", "type", "tags", "rigged", "interactive", "triangles", "size", "glb", "thumb", "parts", "clips", "once", "gaits", "variants", "options", "storeys", "interactions",
+BUILD_ORDER = ("id", "name", "type", "tags", "rigged", "interactive", "triangles", "size", "glb", "thumb", "parts", "clips", "once", "gaits", "variants", "options", "eyelids", "storeys", "interactions",
                "lights", "paintable", "paints", "themes", "aliases", "origin",
                "hands", "body")
 
