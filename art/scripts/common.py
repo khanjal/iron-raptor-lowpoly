@@ -253,6 +253,7 @@ PALETTE = [
     ("clear_tint",   "8FAFC6"),   # 156 see-through blue-grey: a tower's curtain glass
     ("curtain_dark", "41576B"),   # 157 the dark glass band over each floor of a curtain wall
     ("clear_smoke",  "20262B"),   # 158 see-through near-black: the smoked windows of the agency cars
+    ("glow_warm",    "FFD58A"),   # 159 lit warm white: holiday bulbs
 ]
 GRID = 16
 SWATCH_PX = 4
