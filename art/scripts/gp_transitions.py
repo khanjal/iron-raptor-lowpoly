@@ -26,7 +26,7 @@ ARMS = ("upperarm", "lowerarm", "hand")
 SPREAD = 4                # keys either side over which a correction is carried, so that nothing jumps
 EASE = 6                  # keys over which the arms leave Idle's hanging and come back to it
 ON_EDGE = 0.05            # metres the hips are ahead of the seat's front edge when they meet it, so that the thighs never cross it
-HANG_EARLY = 0.17         # seconds before the hips meet the seat's edge from which short legs' feet may rise
+HANG_EARLY = 0.16         # seconds before the hips meet the seat's edge from which short legs' feet may rise
 HANG_HIPS = 0.17          # seconds before that at which their hips are down, so that the feet do not leave the floor under high hips
 LEGS = tuple(f"{bone}_{side}" for side in "lr" for bone in ("thigh", "calf", "foot", "ball"))
 # the lean of the trunk and how it is shared down the back; the neck and head take some of it back, so the face stays ahead
@@ -34,6 +34,9 @@ BACK = (("pelvis", 0.45), ("spine_01", 0.25), ("spine_02", 0.2), ("spine_03", 0.
 LOOK_BACK = (("neck_01", -0.2), ("Head", -0.35))
 JOLT = 0.012              # metres a key squared: the most the hips' rise may change before it is evened out
 ROUND_JOLT = (12, 34)     # keys before and after the jolt over which the rise is made even
+EASED_JOLT = 0.0032       # metres a key squared, for those whose hips are eased (the Greys)
+SEATED_OVER = 0.018       # metres over their sitting height at which short legs' hips count as on the seat
+NEARLY = 0.006            # metres over that from which they are brought down to it
 FLICK = 0.018             # metres: a hand this much faster in one key than in the keys on both sides flicks
 CALM = (4, 9)             # keys either side of a flick that are smoothed in full, and where the smoothing has faded out
 DATA = common.REPO / "art" / "data" / "sit_moves.json"
@@ -288,7 +291,12 @@ def _table(rig, gp, move, ends, fit):
     best = 0.0
     for k in range(keys, -1, -1) if move.end == "Sit" else range(keys + 1):          # the hips never turn back
         best = heights[k] = max(best, heights[k])
-    if move.end == "Idle":
+    if rig.get("eased_hips"):
+        if fit["hang"] and move.end == "Sit":                # a wait a hair over the seat's height, brought down to it: the feet are up by then
+            cap, over = heights[-1] + SEATED_OVER / rig.scale.x, NEARLY / rig.scale.x
+            heights = [cap if cap < h <= cap + over else h for h in heights]
+        heights = _eased(heights, EASED_JOLT / rig.scale.x)
+    elif move.end == "Idle":
         heights = _even_rise(heights, rig.scale.x)
     table["height"] = heights
     hands, arms = [], []
@@ -335,6 +343,28 @@ def _even_rise(heights, scale):
     line = _hull(heights, first, last)
     soft = [sum(part) / len(part) for part in (line[max(0, k - SPREAD):k + SPREAD + 1] for k in range(len(line)))]
     return [soft[k] if first <= k <= last else line[k] for k in range(len(line))]
+
+
+def _eased(heights, limit):
+    """The heights raised (never lowered) until the hips' step changes by no more than `limit` a key: a touch-down or a lift eased over several keys."""
+    line = list(heights)
+    for _ in range(4000):
+        worst = 0.0
+        for k in range(1, len(line) - 1):
+            turn = line[k - 1] - 2 * line[k] + line[k + 1]
+            over = abs(turn) - limit
+            if over <= 1e-7:
+                continue
+            worst = max(worst, over)
+            if turn > 0:                                     # a key below the line of those beside it: raise it
+                line[k] += over / 2
+            else:                                            # a key above it: raise the lower one beside it (not the fixed ends)
+                low = k - 1 if line[k - 1] < line[k + 1] else k + 1
+                if 0 < low < len(line) - 1:
+                    line[low] += over
+        if worst <= 1e-7:
+            break
+    return line
 
 
 def _flicks(places):

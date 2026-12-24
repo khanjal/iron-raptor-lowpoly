@@ -57,6 +57,8 @@ ARMS = ("upperarm", "lowerarm", "hand")
 PROPERTY = "sit_fit"
 FINGERS = ("thumb", "index", "middle", "ring", "pinky")
 BELLY = 0.0015                          # how far a forearm may sink into the belly
+LONG_ON = (0.3, 0.2, 0.4, 0.1)         # as ON, for long hands: further back, so that the fingers stop on the thigh
+LONG_DEEP = 0.001                       # and as LEG_DEEP: they rest on it
 LEG_DEEP = 0.008                        # how far a hand may sink into a thigh or the seat before it is lifted
 CLEAR_OUT, CLEAR_AHEAD = 0.12, 0.12     # how far the hand moves apart and toward the knee at clear = 1 (armature units)
 ARC = 0.12                              # how high the hand swings on its way to the thigh
@@ -200,7 +202,8 @@ class Arms:
         self.body.press(pressed)
         meshes = range(int(self.body.mesh.max()) + 1)
         self.trunks = [(self.body.mesh_faces == m) & self.body.face_of("pelvis", "spine") for m in meshes]
-        self.thighs = [(self.body.mesh_faces == m) & self.body.face_of(f"thigh_{side}") for m in meshes for side in "lr"]
+        legs = ("thigh", "calf") if rig.get("long_hands") else ("thigh",)          # (long fingers reach past the knee)
+        self.thighs = [(self.body.mesh_faces == m) & self.body.face_of(*[f"{n}_{side}" for n in legs]) for m in meshes for side in "lr"]
         self.arm = {side: self.body.of(*[f"{n}_{side}" for n in ("lowerarm", "hand")], *[f"{n}_0{k}_{side}" for n in FINGERS for k in (1, 2, 3, 4)])
                     for side in "lr"}
 
@@ -487,10 +490,12 @@ def _rest_hands(rig, gp, found):
 def _place_hand(rig, gp, found, arms, n):
     """Try the places for one hand with the trunk as found["lean"] has it and keep the first that is clear; returns how deep it still is (metres)."""
     best = None
-    for place in ((on, apart, elbow) for on in ON for apart in APART for elbow in ELBOWS):
+    long_hands = rig.get("long_hands")
+    deep = LONG_DEEP if long_hands else LEG_DEEP
+    for place in ((on, apart, elbow) for on in (LONG_ON if long_hands else ON) for apart in APART for elbow in ELBOWS):
         found["arm"][n] = list(place)
         into, leg, over = _try_hand(rig, gp, found, arms, n)
-        bad = max(into, leg - LEG_DEEP + BELLY) if over >= OVER_THIGH else 1.0 + into
+        bad = max(into, leg - deep + BELLY) if over >= OVER_THIGH else 1.0 + into
         if best is None or bad < best[0]:
             best = bad, list(place), found["depth"][n]
         if bad <= BELLY:
@@ -510,12 +515,14 @@ def _try_hand(rig, gp, found, arms, n):
         gp.reset(rig)
         gp.seated(rig, 0.0)
         own = arms.body.points()[hands]
-        gap = own[:, 2] - top_under(own, arms.body.triangles(f"thigh_{side}", "pelvis"))
+        under = [f"thigh_{side}", "pelvis"] + ([f"calf_{side}"] if rig.get("long_hands") else [])
+        gap = own[:, 2] - top_under(own, arms.body.triangles(*under))
         gap = gap[np.isfinite(gap)]
         over = len(gap)
         if not over:
             break
-        found["depth"][n] -= float(gap.min() + HAND_SINK) / rig.scale.x
+        sink = -LONG_DEEP if rig.get("long_hands") else HAND_SINK          # long thin fingers lie on the leg, not in it
+        found["depth"][n] -= float(gap.min() + sink) / rig.scale.x
     rig[PROPERTY] = json.dumps(found)
     gp.reset(rig)
     gp.seated(rig, 0.0)

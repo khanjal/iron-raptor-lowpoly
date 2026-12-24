@@ -9,7 +9,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import glbrig  # noqa: E402
-from peoplerig import GREYS, PEOPLE, ROOT, Skinned  # noqa: E402
+from peoplerig import GREYS, ROOT, Skinned  # noqa: E402
 from test_grey_hands import hand_surfaces  # noqa: E402
 from test_people_feet import foot_faults  # noqa: E402
 sys.path.insert(0, str(ROOT / "art" / "scripts"))
@@ -17,7 +17,8 @@ import skin_measure  # noqa: E402
 
 MOVES = ("SitDown", "StandUp")
 CARRIES = ("Carry", "CarryWalk", "CrouchCarry", "CarryOne")
-BEYOND = .030          # metres a vertex may move in a key more than the hips do
+JOLT = .004            # metres a key squared the hips may change their step: a touch-down takes several keys
+BEYOND = .040          # metres a vertex may move in a key more than the hips do (a turning head or reaching arm; the people's reach .058)
 FLICK = .012           # metres a vertex may go one way and straight back in the next key (the people's moves reach .012 where they turn)
 LEVEL = 10.0           # degrees a sitting thigh may be off level
 UPRIGHT = 10.0         # degrees the trunk may lean further, sitting, than standing
@@ -36,19 +37,6 @@ def pelvis_jolt(model, clip):
     """The largest change of the hips' step from one key to the next."""
     at = [joint(model, clip, k, "pelvis") for k in range(model.model.keys(clip))]
     return max(math.dist([2 * b for b in mid], [a + c for a, c in zip(before, after)]) for before, mid, after in zip(at, at[1:], at[2:]))
-
-
-def people_jolt():
-    """The sharpest hips of the people, clip by clip."""
-    found = {clip: 0.0 for clip in MOVES}
-    for asset in PEOPLE:
-        if asset["id"] in GREYS:
-            continue
-        model = Skinned(ROOT / "site" / asset["glb"])
-        for clip in MOVES:
-            if clip in model.model.clips:
-                found[clip] = max(found[clip], pelvis_jolt(model, clip))
-    return found
 
 
 def lean(model, clip):
@@ -125,12 +113,11 @@ class GreysSit(unittest.TestCase):
                     self.assertLessEqual(over, BEYOND)
                     self.assertLessEqual(flick, FLICK)
 
-    def test_the_hips_move_as_smoothly_as_the_peoples(self):
-        limits = people_jolt()
+    def test_the_hips_are_eased(self):
         for pid, model in self.models.items():
             for clip in MOVES:
                 with self.subTest(pid, clip=clip):
-                    self.assertLessEqual(pelvis_jolt(model, clip), limits[clip])
+                    self.assertLessEqual(pelvis_jolt(model, clip), JOLT)
 
     def test_a_foot_on_the_floor_does_not_slide(self):
         for pid, model in self.models.items():

@@ -103557,9 +103557,9 @@
    "interactive": false,
    "triangles": 1872,
    "size": [
-    0.55,
+    0.565,
     1.402,
-    0.291
+    0.295
    ],
    "glb": "models/GP_Grey_01.glb",
    "thumb": "thumbs/GP_Grey_01.png",
@@ -103579,7 +103579,13 @@
     "CrouchCarry",
     "Carry",
     "CarryWalk",
-    "CarryOne"
+    "CarryOne",
+    "SitDown",
+    "StandUp"
+   ],
+   "once": [
+    "SitDown",
+    "StandUp"
    ],
    "gaits": {
     "Walk": {
@@ -103658,9 +103664,9 @@
    "interactive": false,
    "triangles": 2634,
    "size": [
-    0.43,
+    0.441,
     1.15,
-    0.273
+    0.274
    ],
    "glb": "models/GP_Grey_02.glb",
    "thumb": "thumbs/GP_Grey_02.png",
@@ -103680,7 +103686,13 @@
     "CrouchCarry",
     "Carry",
     "CarryWalk",
-    "CarryOne"
+    "CarryOne",
+    "SitDown",
+    "StandUp"
+   ],
+   "once": [
+    "SitDown",
+    "StandUp"
    ],
    "gaits": {
     "Walk": {
@@ -103855,9 +103867,9 @@
    "interactive": false,
    "triangles": 2516,
    "size": [
-    0.637,
+    0.654,
     1.75,
-    0.326
+    0.334
    ],
    "glb": "models/GP_Grey_03.glb",
    "thumb": "thumbs/GP_Grey_03.png",
@@ -103877,7 +103889,13 @@
     "CrouchCarry",
     "Carry",
     "CarryWalk",
-    "CarryOne"
+    "CarryOne",
+    "SitDown",
+    "StandUp"
+   ],
+   "once": [
+    "SitDown",
+    "StandUp"
    ],
    "gaits": {
     "Walk": {
@@ -104026,9 +104044,9 @@
    "interactive": false,
    "triangles": 2676,
    "size": [
-    0.571,
+    0.582,
     1.34,
-    0.322
+    0.321
    ],
    "glb": "models/GP_Grey_04.glb",
    "thumb": "thumbs/GP_Grey_04.png",
@@ -104048,7 +104066,13 @@
     "CrouchCarry",
     "Carry",
     "CarryWalk",
-    "CarryOne"
+    "CarryOne",
+    "SitDown",
+    "StandUp"
+   ],
+   "once": [
+    "SitDown",
+    "StandUp"
    ],
    "gaits": {
     "Walk": {
@@ -104223,9 +104247,9 @@
    "interactive": false,
    "triangles": 2550,
    "size": [
-    0.587,
+    0.606,
     1.45,
-    0.411
+    0.413
    ],
    "glb": "models/GP_Grey_05.glb",
    "thumb": "thumbs/GP_Grey_05.png",
@@ -104245,7 +104269,13 @@
     "CrouchCarry",
     "Carry",
     "CarryWalk",
-    "CarryOne"
+    "CarryOne",
+    "SitDown",
+    "StandUp"
+   ],
+   "once": [
+    "SitDown",
+    "StandUp"
    ],
    "gaits": {
     "Walk": {
@@ -104419,9 +104449,9 @@
    "interactive": false,
    "triangles": 2686,
    "size": [
-    0.606,
+    0.623,
     1.58,
-    0.299
+    0.305
    ],
    "glb": "models/GP_Grey_06.glb",
    "thumb": "thumbs/GP_Grey_06.png",
@@ -104441,7 +104471,13 @@
     "CrouchCarry",
     "Carry",
     "CarryWalk",
-    "CarryOne"
+    "CarryOne",
+    "SitDown",
+    "StandUp"
+   ],
+   "once": [
+    "SitDown",
+    "StandUp"
    ],
    "gaits": {
     "Walk": {

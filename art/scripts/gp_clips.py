@@ -232,7 +232,7 @@ ONE_AHEAD = 0.27                                   # the carrying hand in front 
 SHORT = 0.004                                      # metres the carrying wrist may miss its place by
 # The ways a carrying arm is tried, the plainest first: (the wrist out from under its shoulder, armature units; the part of the reach it hangs below the
 # shoulder; which way the elbow turns, 0 straight out)
-CARRY = tuple((out, low, elbow) for low in (0.8, 0.65, 0.5, 0.3) for out in (0.04, 0.09, 0.14, 0.2, 0.26) for elbow in (0.25, -0.5, 1.0))   # (0.3: short arms)
+CARRY = tuple((out, low, elbow) for low in (0.8, 0.65, 0.5) for out in (0.04, 0.09, 0.14, 0.2, 0.26) for elbow in (0.25, -0.5, 1.0))
 
 
 def carry_ahead(rig):
