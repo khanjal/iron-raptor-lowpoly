@@ -19,7 +19,7 @@ The origin is at the **centre**, north is +Z and longitude 0 faces -Y (towards t
 | Part | Size | Sits on |
 |---|---|---|
 | body | sea at 0.9965 m, land at 1.000 m, mountains 1.002 m | itself: coast walls join sea and land, the surface is closed |
-| `Clouds`, `Clouds_B`, `Clouds_C` | ragged closed patches, 1 to 10 degrees across (some ringed, some with tails, flecks round them), 1.014 to 1.018 m: a usual day, a clear one and an overcast one | over the body without touching it; each turns about the north pole (`spin` on Blender's Z); option group "Clouds" (A shown, B, C, none) |
+| `Clouds`, `Clouds_B`, `Clouds_C` | ragged closed patches, 1 to 17 degrees across (some ringed, some with tails, flecks round them), 1.014 to 1.018 m: a usual day, a clear one and an overcast one | over the body without touching it; each turns about the north pole (`spin` on Blender's Z); option group "Clouds" (A shown, B, C, none) |
 | `Storm_N_01`, `_02`, `_03`, `Storm_S_01` | a ringed eye and two fine spiral arms, 3 to 5 degrees in radius, 1.022 to 1.027 m | above every band, so nothing cuts when the bands turn; origin in the storm's middle, its outward axis is Blender's local Z, the node's +Y in the GLB and the FBX; option group "Storms" (on, off) |
 | `CityLights` (night) | flat hexagons, 2 to 7 mm across (about 480: a dense core on each great urban area, strings along coasts, then other cities) | lying 0.8 mm over the land; its own mesh, offered as the "City lights" option (On, Off) |
 
@@ -45,4 +45,4 @@ Coastlines are hand-typed from general knowledge (no map data was used), about 4
 
 ## Triangles
 
-As shown (the default choices), Earth by day is about 5,500 triangles and by night about 7,300 (body 2,920, storms 580, the rest clouds and lights); the Moon about 1,950.
+As shown (the default choices), Earth by day is about 5,300 triangles and by night about 7,200 (body 2,920, storms 580, the rest clouds and lights); the Moon about 1,950.

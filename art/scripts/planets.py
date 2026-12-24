@@ -25,7 +25,7 @@ sys.path.insert(0, str(_HERE))
 
 import bmesh
 from mathutils import Matrix, Vector
-from mathutils.geometry import intersect_ray_tri
+from mathutils.geometry import intersect_line_line_2d, intersect_ray_tri
 
 import common
 import props_lib
@@ -223,7 +223,7 @@ def eye(p, colour, centre, radius, edge):
 
 
 # the weather of each set: (fronts in each half of the globe, clusters round the equator, puffy fields, patches with a hole, flecks)
-WEATHER = {"Clouds": (2, 5, 5, 3, 26), "Clouds_B": (1, 4, 3, 2, 16), "Clouds_C": (3, 7, 6, 5, 40)}
+WEATHER = {"Clouds": (2, 2, 5, 3, 10), "Clouds_B": (1, 3, 2, 2, 6), "Clouds_C": (3, 6, 6, 3, 24)}
 
 
 def _near(at, rng, spread):
@@ -232,18 +232,44 @@ def _near(at, rng, spread):
     return (at + shake * radians(spread) * 0.7).normalized()
 
 
-def _join(made, middle, radius, kind):
-    """Add a patch (middle, radius in degrees, kind, level) unless it would lie mostly on another. Patches that overlap get different levels."""
-    taken = set()
-    for other, size, _, level in made:
-        gap = mesh.angle(middle, other)
-        if gap < 0.55 * (radius + size):
+def _flat(points, at):
+    """Directions as seen from the globe's center on the plane touching it at `at`: great circles come out as straight lines."""
+    east = Vector((0, 0, 1)).cross(at).normalized()
+    north = at.cross(east)
+    return [Vector((q.dot(east) / q.dot(at), q.dot(north) / q.dot(at))) for q in points]
+
+
+def _within(point, ring):
+    hit = False
+    for a, b in zip(ring, ring[1:] + ring[:1]):
+        if (a.y > point.y) != (b.y > point.y) and point.x < a.x + (point.y - a.y) * (b.x - a.x) / (b.y - a.y):
+            hit = not hit
+    return hit
+
+
+def _overlap(one, other):
+    """True when two flat outlines cross or one lies inside the other."""
+    if _within(one[0], other) or _within(other[0], one):
+        return True
+    return any(intersect_line_line_2d(a, b, c, d) is not None
+               for a, b in zip(one, one[1:] + one[:1]) for c, d in zip(other, other[1:] + other[:1]))
+
+
+def _clear(middle, rim, made):
+    """True when a patch with this outline touches none of those already made (none reaches 12 degrees from its middle)."""
+    grown = _flat([(middle + (q - middle) * 1.04).normalized() for q in rim], middle)
+    return not any(mesh.angle(middle, other) < 24 and _overlap(grown, _flat(theirs, middle)) for other, _, _, theirs in made)
+
+
+def _join(made, middle, radius, kind, rng):
+    """Add a patch (middle, radius in degrees, kind, outline); one that would cut into another is moved off it, or left out."""
+    for attempt in range(14):
+        at = _near(middle, rng, radius * 0.35 * attempt) if attempt else middle
+        size = radius * (1 - 0.02 * attempt)
+        rim = _rim(at, size, kind, rng)
+        if _clear(at, rim, made):
+            made.append((at, size, kind, rim))
             return
-        if gap < 1.5 * (radius + size):
-            taken.add(level)
-    free = [k for k in range(3) if k not in taken]
-    if free:
-        made.append((middle, radius, kind, free[0]))
 
 
 def _front(made, lat, lon, rng):
@@ -252,35 +278,52 @@ def _front(made, lat, lon, rng):
     for k in range(9):
         t = k / 8
         d = mesh.direction(lat + north * 24 * t * t, lon + 46 * t)
-        _join(made, _near(d, rng, 1.6), rng.uniform(4.5, 7.5) * (1 - 0.4 * t), "tail" if k % 3 == 0 else "patch")
+        _join(made, _near(d, rng, 1.6), rng.uniform(4.5, 7.5) * (1 - 0.4 * t), "tail" if k % 3 == 0 else "patch", rng)
+
+
+def _holes(made, count, rng):
+    for k in range(count):
+        lat = rng.uniform(8, 45) * (1 if k % 2 else -1)
+        _join(made, mesh.direction(lat, rng.uniform(-180, 180)), rng.uniform(5.0, 7.5), "hole", rng)
+
+
+def _fronts(made, count, rng):
+    for half in (1, -1):
+        for k in range(count):
+            _front(made, half * rng.uniform(29, 36), -180 + 360 * (k + rng.uniform(0.0, 0.6)) / count + (0 if half > 0 else 70), rng)
+
+
+def _clusters(made, count, rng):
+    """The broken band round the equator."""
+    for k in range(count):
+        at = mesh.direction(rng.uniform(-4, 10), -180 + 360 * (k + rng.uniform(0.1, 0.8)) / count)
+        for _ in range(5):
+            _join(made, _near(at, rng, 8.0), rng.uniform(2.5, 7.0), "patch", rng)
+
+
+def _fields(made, count, rng):
+    for k in range(count):
+        at = mesh.direction(rng.uniform(14, 30) * (1 if k % 2 else -1), -180 + 360 * (k + rng.uniform(0.2, 0.9)) / count)
+        for _ in range(7):
+            _join(made, _near(at, rng, 9.0), rng.uniform(2.0, 3.8), "puff", rng)
+
+
+def _flecks(made, count, rng):
+    big = [patch for patch in made if patch[1] > 3.5]
+    target = len(made) + count
+    for k in range(3000):
+        if len(made) == target:
+            return
+        middle, radius = big[k % len(big)][:2]
+        _join(made, _near(middle, rng, radius * 1.5), rng.uniform(0.7, 1.3), "fleck", rng)
 
 
 def weather_patches(role):
-    """The cloud of one set as (middle, radius, kind, level): a broken band at the equator, curved fronts and puffy fields."""
+    """The cloud of one set as (middle, radius, kind, outline): a broken band at the equator, curved fronts and puffy fields."""
     rng = random.Random(f"weather {role}")           # seeded modelling variation, not security  # NOSONAR
-    fronts, clusters, fields, holes, flecks = WEATHER[role]
     made = []
-    for k in range(holes):
-        lat = rng.uniform(8, 45) * (1 if k % 2 else -1)
-        _join(made, mesh.direction(lat, rng.uniform(-180, 180)), rng.uniform(5.0, 7.5), "hole")
-    for half in (1, -1):
-        for k in range(fronts):
-            _front(made, half * rng.uniform(29, 36), -180 + 360 * (k + rng.uniform(0.0, 0.6)) / fronts + (0 if half > 0 else 70), rng)
-    for k in range(clusters):
-        at = mesh.direction(rng.uniform(-4, 10), -180 + 360 * (k + rng.uniform(0.1, 0.8)) / clusters)
-        for _ in range(5):
-            _join(made, _near(at, rng, 8.0), rng.uniform(2.5, 7.0), "patch")
-    for k in range(fields):
-        at = mesh.direction(rng.uniform(14, 30) * (1 if k % 2 else -1), -180 + 360 * (k + rng.uniform(0.2, 0.9)) / fields)
-        for _ in range(7):
-            _join(made, _near(at, rng, 9.0), rng.uniform(2.0, 3.8), "puff")
-    big = [patch for patch in made if patch[1] > 3.5]
-    target = len(made) + flecks
-    for k in range(3000):
-        if len(made) == target:
-            break
-        middle, radius, _, _ = big[k % len(big)]
-        _join(made, _near(middle, rng, radius * 1.5), rng.uniform(0.7, 1.3), "fleck")
+    for lay, count in zip((_holes, _fronts, _clusters, _fields, _flecks), (WEATHER[role][i] for i in (3, 0, 1, 2, 4))):
+        lay(made, count, rng)
     return made
 
 
@@ -304,11 +347,11 @@ def _rim(middle, radius, kind, rng):
     return [(middle + (east * cos(a) * 1.15 + north * sin(a) * 0.85) * radians(min(r, 8.0))).normalized() for a, r in corners]        # longer faces would sag to the ground
 
 
-def patch_shell(p, colour, patch, rng):
+def patch_shell(p, colour, patch, level):
     """A thin closed ragged patch; one with a hole is a ring."""
-    middle, radius, kind, level = patch
+    middle, _, kind, outline = patch
     edge = 1.0146 + 0.0007 * level
-    rim = [q * edge for q in _rim(middle, radius, kind, rng)]
+    rim = [q * edge for q in outline]
     faces = []
     if kind == "hole":
         inner = [(middle * 1.6 + q.normalized()).normalized() for q in rim]
@@ -328,11 +371,10 @@ def patch_shell(p, colour, patch, rng):
 
 def clouds(p, colour):
     """The weather as parts: three sets of bands that turn about the poles, and each storm above them on an axis of its own."""
-    for role, _, _ in places.CLOUD_SETS:
+    for role, _ in places.CLOUD_SETS:
         with p.part(role, pivot=(0, 0, 0), kind="spin", axis="z", limit=360):
-            rng = random.Random(f"rims {role}")          # seeded modelling variation, not security  # NOSONAR
-            for patch in weather_patches(role):
-                patch_shell(p, colour, patch, rng)
+            for k, patch in enumerate(weather_patches(role)):
+                patch_shell(p, colour, patch, k % 3)
     for k, (role, (lat, lon, radius, turn)) in enumerate(zip(places.STORMS, places.CYCLONES)):
         # about the part's own outward axis: anticlockwise seen from above in the north, clockwise in the south
         axis = (0, 0, 1) if lat > 0 else (0, 0, -1)
@@ -350,7 +392,7 @@ def _option(obj, group, choice, default, order, none):
 def weather(coll):
     """Mark the cloud sets and storms as options, and turn each storm's frame so that its Z points away from the globe."""
     named = {common.plain(o.name): o for o in coll.all_objects}
-    for order, (role, choice, _) in enumerate(places.CLOUD_SETS):
+    for order, (role, choice) in enumerate(places.CLOUD_SETS):
         _option(named[role], "Clouds", choice, order == 0, order, "None")
     for order, (role, (lat, lon, *_)) in enumerate(zip(places.STORMS, places.CYCLONES)):
         obj = named[role]

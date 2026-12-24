@@ -107,6 +107,50 @@ def reach(tris, lat, lon):
     return far
 
 
+def islands(tris):
+    """The triangles of each piece of a mesh (pieces share no point)."""
+    out = []
+    for t in tris:
+        keys, held = {tuple(round(c, 4) for c in p) for p in t}, [t]
+        for other in [o for o in out if o[0] & keys]:
+            keys |= other[0]
+            held += other[1]
+            out.remove(other)
+        out.append((keys, held))
+    return [held for _, held in out]
+
+
+def apart_2d(a, b):
+    """True when an edge of one of two flat triangles has all of the other on its far side."""
+    for one, other in ((a, b), (b, a)):
+        for k in range(3):
+            (x, y), (x2, y2), (x3, y3) = one[k], one[(k + 1) % 3], one[(k + 2) % 3]
+            nx, ny = y - y2, x2 - x
+            inner = math.copysign(1.0, nx * (x3 - x) + ny * (y3 - y))
+            if all((nx * (px - x) + ny * (py - y)) * inner <= 1e-9 for px, py in other):
+                return True
+    return False
+
+
+def cuts(one, other):
+    """True when two pieces cover the same ground, seen from the center of the globe."""
+    at = [sum(p[k] for t in one for p in t) for k in range(3)]
+    at = [c / math.hypot(*at) for c in at]
+    b = other[0][0]
+    if sum(x * y for x, y in zip(at, b)) / math.dist((0, 0, 0), b) < math.cos(math.radians(26)):
+        return False
+    east = (at[2] / math.hypot(at[0], at[2]), 0.0, -at[0] / math.hypot(at[0], at[2]))
+    north = (at[1] * east[2] - at[2] * east[1], at[2] * east[0] - at[0] * east[2], at[0] * east[1] - at[1] * east[0])
+
+    def flat(t):
+        return [tuple(sum(x * y for x, y in zip(p, axis)) / sum(x * y for x, y in zip(p, at)) for axis in (east, north)) for p in t]
+
+    mine = [flat(t) for t in one]
+    return any(not apart_2d(a, b) for b in (flat(t) for t in other) for a in mine
+               if abs((a[0][0] - a[1][0]) * (a[0][1] - a[2][1]) - (a[0][1] - a[1][1]) * (a[0][0] - a[2][0])) > 1e-7
+               and abs((b[0][0] - b[1][0]) * (b[0][1] - b[2][1]) - (b[0][1] - b[1][1]) * (b[0][0] - b[2][0])) > 1e-7)
+
+
 def stands_on_land(tris, lat, lon):
     """True when the outermost face at a place has all its corners above the sea (a flat face sags, so its own height does not tell)."""
     far, corners = max((reach([t], lat, lon), t) for t in tris)
@@ -166,6 +210,14 @@ class Planets(unittest.TestCase):
             up = [m / math.hypot(*middle) for m in middle]
             heights = [sum((c[k] - middle[k]) * up[k] for k in range(3)) for c in corners]
             self.assertLess(max(heights) - min(heights), 0.0012)          # flat: it lies on its face of the ground
+
+    def test_cloud_patches_of_a_set_keep_apart(self):
+        for mid in (DAY, NIGHT):
+            for name in BANDS:
+                patches = islands(part(mid, name))
+                cut = sum(cuts(a, b) for i, a in enumerate(patches) for b in patches[i + 1:])
+                with self.subTest(model=mid, part=name):
+                    self.assertEqual(cut, 0)
 
     def test_clouds_clear_the_land(self):
         for mid in (DAY, NIGHT):
