@@ -1,6 +1,7 @@
-"""The dogs' eyelids (art/scripts/pet_lids.py): two bones under the head, a lid round each eye. Open, the lid is inside the skull and the eye is bare;
-turned CLOSE degrees about the bone's X axis it covers the eye, its rim under the skin. Shut all through Sleep, shutting at the end of LieDown,
-open in every other clip; no vertex moves in steps on the way down."""
+"""The dogs' eyelids (art/scripts/pet_lids.py): two bones under the head, a round cap for each eye. Open, the lid is turned down and set back inside
+the skull and the eye is bare; turned CLOSE degrees about the bone's X axis and slid forward by the bone's length (the manifest's `eyelids`) it
+covers the eye, no larger than 1.15 of it. Shut all through Sleep, shutting at the end of LieDown, open in every other clip; no vertex moves in
+steps on the way down."""
 
 import math
 import sys
@@ -15,13 +16,13 @@ from peoplerig import ROOT, Skinned, surfaces  # noqa: E402
 from tests.test_dog_rest import ASSETS, DOGS  # noqa: E402
 from tests.test_planted_feet import depth  # noqa: E402
 
-CLOSE = 160.0                  # degrees, about each lid bone's +X
+CLOSE = -160.0                 # degrees, about each lid bone's +X
 BONES = ("eyelid_l", "eyelid_r")
 LID_TRIANGLES = 96             # both lids
 SHUTTING = 0.7                 # of LieDown: the eyes are still open here
 SKIN = 0.0001                  # metres: a point of a hidden lid may lie this far proud of the skin
-BROW = 0.009                   # metres: what of a lid on its way shows above the eye, past where it reaches shut (the husky's wide eye the most)
-PAST = 62.0                    # degrees up from the line it looks along
+BROW = 0.001                   # metres: how far out of the head a lid on its way may stand above where it reaches shut
+WIDEST = 1.15                  # the shut cap's radius, as a share of the eye's
 TWO_COLOURS = ("GN_DogStray_faceted_01",)        # a dark patch over one eye
 OFF = 0.5                      # degrees
 EYE = 0.035                    # metres: an eye's parts are this near the line its lid looks along (a dog as drawn, before its scale)
@@ -92,8 +93,8 @@ def angles(model, clip, bone):
 class Eyes:
     """One dog's lids, eyes and head."""
 
-    def __init__(self, model, scale):
-        self.model = model
+    def __init__(self, model, scale, shift):
+        self.model, self.shift = model, shift
         pieces = surfaces(model, lambda i: i)
         head = [p for p in pieces if model.lead[min(p)] == "Head"]
         self.head = max(head, key=len)
@@ -104,8 +105,10 @@ class Eyes:
             lid = {i for i, lead in enumerate(model.lead) if lead == bone}
             way = axes[1]
             far = max(math.dist(model.points[i], at) for i in lid)
+            seat = tuple(a + w * shift for a, w in zip(at, way))
+            behind = tuple(a - w * 0.03 for a, w in zip(seat, way))          # the eye reaches back into the head, past a short hinge
             eye = [p for p in head if p is not self.head
-                   and all(off_line(model.points[i], at, way) < EYE * scale and math.dist(model.points[i], at) < far + 0.01 for i in p)]
+                   and all(off_line(model.points[i], behind, way) < EYE * scale and math.dist(model.points[i], seat) < far + 0.01 for i in p)]
             self.lids[bone] = (at, axes, lid, [f for f in model.faces if f[0] in lid], sorted(set().union(*eye)) if eye else [])
 
     def proud(self, lid, points=None):
@@ -114,10 +117,21 @@ class Eyes:
         outside = lid - set(depth(points, lid, self.head_faces))
         return max((min(_nearest(points[i], *(points[k] for k in f)) for f in self.head_faces) for i in outside), default=0.0)
 
-    def bare(self, bone, degrees):
+    def seat(self, bone):
+        """Where the eye sits on the head: the bone's length forward of its hinge."""
+        at, (_, way, _), _, _, _ = self.lids[bone]
+        return tuple(a + w * self.shift for a, w in zip(at, way))
+
+    def placed(self, bone, share):
+        """The lid's points `share` of the way to shut: turned, and in the second half of the turn slid forward."""
+        at, (side, way, _), lid, _, _ = self.lids[bone]
+        slide = self.shift * min(1.0, max(0.0, 2.0 * share - 1.0))
+        return {i: tuple(p + w * slide for p, w in zip(turned(self.model.points[i], at, side, CLOSE * share), way)) for i in lid}
+
+    def bare(self, bone, share):
         """The share of the lines of sight to the eye's outward points that no lid face crosses."""
         at, (side, way, _), lid, faces, eye = self.lids[bone]
-        points = {i: turned(self.model.points[i], at, side, degrees) for i in lid}
+        points = self.placed(bone, share)
         triangles = [tuple(points[i] for i in f) for f in faces]
         seen = [i for i in eye if dot(minus(self.model.points[i], at), way) > 0.0]
         front = max(dot(minus(self.model.points[i], at), way) for i in seen)
@@ -146,7 +160,7 @@ class Eyelids(unittest.TestCase):
         cls.eyes = {}
         for aid, model in cls.models.items():
             height = max(p[1] for p in model.points)
-            cls.eyes[aid] = Eyes(model, max(1.0, height / 0.759))
+            cls.eyes[aid] = Eyes(model, max(1.0, height / 0.759), ASSETS[aid]["eyelids"]["shift"])
 
     def test_each_lid_has_a_bone_under_the_head(self):
         for aid, model in self.models.items():
@@ -167,14 +181,25 @@ class Eyelids(unittest.TestCase):
         for aid, eyes in self.eyes.items():
             for bone, (at, (side, way, _), lid, _, _) in eyes.lids.items():
                 up = cross(way, side)
+                top = max(dot(minus(p, at), up) for p in eyes.placed(bone, 1.0).values()) + 0.0001
                 worst = 0.0
-                for share in (0.2, 0.3, 0.4, 0.5, 0.6, 0.7):
+                for share in (0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9):
                     points = dict(enumerate(eyes.model.points))
-                    points.update({i: turned(points[i], at, side, CLOSE * share) for i in lid})
-                    past = {i for i in lid if math.degrees(math.atan2(dot(minus(points[i], at), up), dot(minus(points[i], at), way))) > PAST}
-                    worst = max(worst, eyes.proud(past, points))
+                    points.update(eyes.placed(bone, share))
+                    worst = max(worst, eyes.proud({i for i in lid if dot(minus(points[i], at), up) > top}, points))
                 with self.subTest(aid, bone=bone):
                     self.assertLessEqual(worst, BROW)
+
+    def test_shut_the_lid_is_little_wider_than_the_eye(self):
+        for aid, eyes in self.eyes.items():
+            for bone, (_, (side, way, _), _, _, eye) in eyes.lids.items():
+                seat, up = eyes.seat(bone), cross(way, side)
+                across, high = (max(abs(dot(minus(eyes.model.points[i], seat), axis)) for i in eye) for axis in (side, up))
+                def widest(points):
+                    return max(math.hypot(dot(minus(p, seat), side) / across, dot(minus(p, seat), up) / high) for p in points)
+
+                with self.subTest(aid, bone=bone):
+                    self.assertLessEqual(widest(eyes.placed(bone, 1.0).values()) / widest(eyes.model.points[i] for i in eye), WIDEST)
 
     def test_both_lids_are_one_colour(self):
         for aid, model in self.models.items():
@@ -194,7 +219,7 @@ class Eyelids(unittest.TestCase):
         for aid, eyes in self.eyes.items():
             for bone in BONES:
                 with self.subTest(aid, bone=bone):
-                    self.assertEqual(eyes.bare(bone, CLOSE), 0.0)
+                    self.assertEqual(eyes.bare(bone, 1.0), 0.0)
 
     def test_the_clips_shut_and_open_the_eyes(self):
         for aid, model in self.models.items():
@@ -208,9 +233,20 @@ class Eyelids(unittest.TestCase):
                             early = turns[:int(SHUTTING * (len(turns) - 1))]
                             self.assertLess(max(abs(a) for a in early), OFF, "shut too soon")
                             self.assertLess(abs(turns[-1] - CLOSE), OFF, "not shut at the end")
-                            self.assertGreaterEqual(min(b - a for a, b in zip(turns, turns[1:])), -OFF, "blinks")
+                            self.assertLessEqual(max(b - a for a, b in zip(turns, turns[1:])), OFF, "blinks")
                         else:
                             self.assertLess(max(abs(a) for a in turns), OFF)
+
+    def test_shut_the_lid_has_slid_forward_by_the_bone(self):
+        for aid, model in self.models.items():
+            scale = next((n.get("scale", (1.0,))[0] for n in model.model.doc["nodes"] if n.get("name", "").endswith("_Rig")), 1.0)
+            for bone in BONES:
+                node = model.model.joints[model.model.names.index(bone)]
+                rest = model.model.doc["nodes"][node]["translation"]
+                moved = [math.dist(key, rest) for key in model.model.clips["Sleep"][(node, "translation")][1]]
+                with self.subTest(aid, bone=bone):
+                    for distance in moved:
+                        self.assertAlmostEqual(distance * scale, ASSETS[aid]["eyelids"]["shift"], delta=0.0002)
 
     def test_lying_down_no_vertex_moves_in_steps(self):
         for aid, model in self.models.items():

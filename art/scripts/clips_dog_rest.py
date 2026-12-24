@@ -357,9 +357,11 @@ def _sitting(rig, key, t):
 
 
 def _lids(rig, shut):
-    """Turn both eyelids `shut` of the way to closed, about their own X axes."""
+    """Shut both eyelids `shut` of the way: a turn about their own X axes and, in the second half of it, a slide forward by the bone's length."""
+    slide = min(1.0, max(0.0, 2.0 * shut - 1.0))
     for name in pet_lids.NAMES.values():
-        rig.pose.bones[name].matrix_basis = Matrix.Rotation(math.radians(pet_lids.CLOSE * shut), 4, "X")
+        turn = Matrix.Rotation(math.radians(pet_lids.CLOSE * shut), 4, "X")
+        rig.pose.bones[name].matrix_basis = Matrix.Translation((0.0, rig.data.bones[name].length * slide, 0.0)) @ turn
 
 
 def sit(key, rig, t):

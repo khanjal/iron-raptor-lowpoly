@@ -4018,6 +4018,10 @@
    "once": [
     "LieDown"
    ],
+   "eyelids": {
+    "turn": -160.0,
+    "shift": 0.01
+   },
    "variants": [],
    "paintable": [
     {
@@ -4122,6 +4126,10 @@
    "once": [
     "LieDown"
    ],
+   "eyelids": {
+    "turn": -160.0,
+    "shift": 0.0043
+   },
    "variants": [],
    "paintable": [
     {
@@ -4223,6 +4231,10 @@
    "once": [
     "LieDown"
    ],
+   "eyelids": {
+    "turn": -160.0,
+    "shift": 0.0105
+   },
    "variants": [
     "GN_DogCollie_faceted_01",
     "GN_DogCollieMerle_faceted_01"
@@ -4345,6 +4357,10 @@
    "once": [
     "LieDown"
    ],
+   "eyelids": {
+    "turn": -160.0,
+    "shift": 0.0105
+   },
    "variants": [
     "GN_DogCollie_faceted_01",
     "GN_DogCollieBrindle_faceted_01"
@@ -4455,6 +4471,10 @@
    "once": [
     "LieDown"
    ],
+   "eyelids": {
+    "turn": -160.0,
+    "shift": 0.0105
+   },
    "variants": [
     "GN_DogCollieMerle_faceted_01",
     "GN_DogCollieBrindle_faceted_01"
@@ -4656,6 +4676,10 @@
    "once": [
     "LieDown"
    ],
+   "eyelids": {
+    "turn": -160.0,
+    "shift": 0.0055
+   },
    "variants": [],
    "paintable": [
     {
@@ -4750,6 +4774,10 @@
    "once": [
     "LieDown"
    ],
+   "eyelids": {
+    "turn": -160.0,
+    "shift": 0.0115
+   },
    "variants": [],
    "paintable": [
     {
@@ -4850,6 +4878,10 @@
    "once": [
     "LieDown"
    ],
+   "eyelids": {
+    "turn": -160.0,
+    "shift": 0.0104
+   },
    "variants": [],
    "paintable": [
     {
@@ -4963,6 +4995,10 @@
    "once": [
     "LieDown"
    ],
+   "eyelids": {
+    "turn": -160.0,
+    "shift": 0.0111
+   },
    "variants": [],
    "paintable": [
     {
@@ -5058,6 +5094,10 @@
    "once": [
     "LieDown"
    ],
+   "eyelids": {
+    "turn": -160.0,
+    "shift": 0.0092
+   },
    "variants": [],
    "paintable": [
     {
