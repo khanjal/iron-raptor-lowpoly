@@ -2424,6 +2424,26 @@
     }
    }
   },
+  "FM_Scarecrow_01": {
+   "parts": {},
+   "slots": {
+    "PumpkinHead": {
+     "position": [
+      0,
+      0,
+      1.57
+     ],
+     "size": [
+      0.45,
+      0.45,
+      0.36
+     ],
+     "part": null
+    }
+   },
+   "emitters": {},
+   "traits": []
+  },
   "FM_Shed_Weathered_01": {
    "parts": {
     "Door": {

@@ -1163,6 +1163,13 @@
   "cream": "Face",
   "hay": "Straw"
  },
+ "FM_Scarecrow_02": {
+  "$main": "Shirt",
+  "denim": "Overalls",
+  "wood_dark": "Post and hat",
+  "food_orange": "Pumpkin head", "shadow": "Behind the face",
+  "hay": "Straw"
+ },
  "FM_DogHouse_01": {
   "$main": "Walls",
   "dark_brown": "Roof",

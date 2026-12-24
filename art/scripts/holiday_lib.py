@@ -77,21 +77,22 @@ def facet(p, colour, points):
     bm.faces.new([bm.verts.new(Vector(q)) for q in points])
 
 
-def sheet(p, colour, outline, thick=0.0015, y=0.0, lift=None):
-    """A piece of paper or card: an outline of (x, z) pulled to a thickness along Y, closed all round. lift(x) moves a point along Y,
-    which bends the piece; keep it straight across the outline (cut the outline where the paper folds)."""
-    pts = lib.counter_clockwise(outline)
+def sheet(p, colour, panels, thick=0.0015, lift=None, place=None):
+    """Paper or card: outlines of (x, z) pulled to a thickness along Y. Panels that share a side make one piece, with walls only round
+    the outside; give a fold as that shared side. lift(x) moves a point along Y; place(point) moves every point last of all."""
+    def at(q, back):
+        x, z = q
+        v = Vector((x, (lift(x) if lift else 0.0) + (thick / 2 if back else -thick / 2), z))
+        return place(v) if place else v
 
-    def at(x, z, back):
-        return (x, y + (lift(x) if lift else 0.0) + (thick / 2 if back else -thick / 2), z)
-
-    front = [at(x, z, False) for x, z in pts]
-    behind = [at(x, z, True) for x, z in pts]
-    facet(p, colour, front)
-    facet(p, colour, behind[::-1])
-    for i, here in enumerate(front):
-        j = (i + 1) % len(front)
-        facet(p, colour, (front[j], here, behind[i], behind[j]))
+    panels = [lib.counter_clockwise([tuple(q) for q in panel]) for panel in panels]
+    sides = {(a, b) for panel in panels for a, b in zip(panel, panel[1:] + panel[:1])}
+    for panel in panels:
+        facet(p, colour, [at(q, False) for q in panel])
+        facet(p, colour, [at(q, True) for q in panel[::-1]])
+        for a, b in zip(panel, panel[1:] + panel[:1]):
+            if (b, a) not in sides:
+                facet(p, colour, (at(b, False), at(a, False), at(a, True), at(b, True)))
 
 
 def inlaid(p, corners, colour, mark, share=0.62):

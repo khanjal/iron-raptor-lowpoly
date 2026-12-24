@@ -9,11 +9,18 @@ from tests.test_furniture_hinges import ROOT, triangles
 MODELS = ROOT / "site" / "models"
 IDS = [f"GD_{stem}_{n:02d}" for stem, count in (("Sleigh", 1), ("StringLights", 3), ("Wreath", 2), ("ChristmasTree", 2),
                                                  ("Snowman", 2), ("Present", 2)) for n in range(1, count + 1)]
+# the Halloween, Easter and party models
+NEW_IDS = [f"GD_{stem}_{n:02d}" for stem, count in (("Witch", 1), ("Pumpkin", 4), ("PumpkinHead", 1), ("PaperBat", 3), ("Cobweb", 1),
+                                                    ("Egg", 6), ("EggBasket", 1), ("Bunting", 1), ("PaperHeart", 3), ("PartyHat", 3),
+                                                    ("PaperCrown", 1)) for n in range(1, count + 1)] + ["FM_Scarecrow_02"]
+CARVED = tuple(f"GD_Pumpkin_{n:02d}" for n in (1, 2, 3))
+HEAD_AT = (0.0, 0.0, 1.57)          # where the pumpkin head goes on the scarecrow (art/scripts/holiday_pumpkin.py)
 TREES = ("GD_ChristmasTree_01", "GD_ChristmasTree_02")
 # each string piece's couplers: (where its outer face is, which way it looks), in Blender space
 JOINTS = {"GD_StringLights_01": (((-1.0, 0, 0), (-1, 0, 0)), ((1.0, 0, 0), (1, 0, 0))),
           "GD_StringLights_02": (((-0.5, 0, 0), (-1, 0, 0)), ((0, -0.5, 0), (0, -1, 0))),
-          "GD_StringLights_03": (((0, 0, 0), (-1, 0, 0)),)}
+          "GD_StringLights_03": (((0, 0, 0), (-1, 0, 0)),),
+          "GD_Bunting_01": (((-1.0, 0, 0), (-1, 0, 0)), ((1.0, 0, 0), (1, 0, 0)))}
 # the part that glows and the markers that stand for it
 GLOWING = {"GD_StringLights_01": ("Bulbs", "Light_Bulbs"), "GD_StringLights_02": ("Bulbs", "Light_Bulbs"),
            "GD_StringLights_03": ("Bulbs", "Light_Bulbs"), "GD_ChristmasTree_01": ("Lights", "Light_Lights")}
@@ -53,8 +60,8 @@ class Solids(unittest.TestCase):
             self.assertEqual([(pieces[i].group, pieces[i].box[0]) for i in loose], [], f"{aid}: pieces touching nothing")
 
     def test_closed_solids_face_outward(self):
-        for aid in IDS:
-            for role, tris in model(aid, ["Bulbs", "Lights"]).items():
+        for aid in IDS + NEW_IDS:
+            for role, tris in model(aid, ["Bulbs", "Lights", "Lid"]).items():
                 for piece in touching.split(role, tris):
                     if not piece.closed:
                         continue
@@ -75,6 +82,56 @@ class Markers(unittest.TestCase):
 
     def test_the_star_has_its_own_light(self):
         self.assertLess(max(abs(v) for v in sub(markers("GD_ChristmasTree_01")["Light_Star"]["position"], STAR)), 0.01)
+
+
+def hits(start, way, tris):
+    """Whether a ray from `start` along `way` meets any of the triangles."""
+    for a, b, c in tris:
+        e1, e2 = sub(b, a), sub(c, a)
+        across = cross(way, e2)
+        det = dot(e1, across)
+        if abs(det) < 1e-12:
+            continue
+        off = sub(start, a)
+        u = dot(off, across) / det
+        other = cross(off, e1)
+        v = dot(way, other) / det
+        if u >= 0 and v >= 0 and u + v <= 1 and dot(e2, other) / det > 1e-6:
+            return True
+    return False
+
+
+def every(aid):
+    return [t for tris in model(aid, ["Lid"]).values() for t in tris]
+
+
+class Halloween(unittest.TestCase):
+    def test_the_new_models_stay_in_their_budget(self):
+        for aid in NEW_IDS:
+            self.assertTrue(200 <= len(every(aid)) <= 2000, f"{aid}: {len(every(aid))} triangles")
+
+    def test_the_witch_is_light_enough_for_the_distance(self):
+        self.assertLess(len(every("GD_Witch_01")), 800)
+
+    def test_a_carved_pumpkin_lets_its_candle_out(self):
+        eye = {"GD_Pumpkin_01": (-0.052, -0.13, 0.155), "GD_Pumpkin_02": (-0.06, -0.13, 0.155),
+               "GD_Pumpkin_03": (-0.052, -0.13, 0.158)}
+        for aid in CARVED:
+            light = markers(aid)["Light_Candle"]["position"]
+            way = sub(eye[aid], light)
+            clear = tuple(c + 0.3 * w for c, w in zip(light, way))                  # past the flame the light sits in
+            self.assertFalse(hits(clear, way, every(aid)), f"{aid}: the left eye is not cut through")
+            self.assertTrue(hits(light, (0, 1, 0), every(aid)), f"{aid}: no wall behind the candle")
+            self.assertTrue(model(aid, ["Lid"])["Lid"], f"{aid}: no lid of its own")
+
+    def test_the_pumpkin_head_covers_the_scarecrows_head(self):
+        head = every("GD_PumpkinHead_01")
+        corners = {p for tri in every("FM_Scarecrow_01") for p in tri if 1.6 < p[2] < 1.82 and p[0] ** 2 + p[1] ** 2 < 0.16 ** 2}
+        self.assertTrue(corners)
+        for corner in corners:
+            start = sub(corner, HEAD_AT)
+            out = (start[0], start[1], 0.0) if abs(start[0]) + abs(start[1]) > 1e-6 else (0.0, 1.0, 0.0)
+            self.assertTrue(hits(start, out, head), f"the sack head pokes out at {corner}")
 
 
 if __name__ == "__main__":
