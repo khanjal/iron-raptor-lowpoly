@@ -110,7 +110,7 @@ def boots(f, colour, sole, top, ease=.012, cuff=None, spread=1.0):
         f.s.face(rows[-1][::-1], colour)
         low = [(.095, None), (.17, ease - .002), *([(.30, ease)] if top > .42 else []), (top - .03, ease + .004), (top, ease + .008)]
         shaft = [leg_ring(f, sgn, z, e) if e is not None else leg_round(sgn, abs(cx), .026, .042 * k * spread, .052 * k, z) for z, e in low]
-        f.s.loft(shaft, lambda b, _s: cuff if cuff and b == len(low) - 2 else colour, f.leg_weights(side), caps=(True, False))
+        f.s.loft(shaft, lambda b, _s, band=len(low) - 2: cuff if cuff and b == band else colour, f.leg_weights(side), caps=(True, False))
         lip(f, shaft[-1], (sgn * f.leg_x(), f.leg_at(top)[0], top), .024, (0, 0, -.03), cuff or colour, f.leg_weights(side))
 
 
@@ -125,7 +125,7 @@ def hang(p, share=1.0, above=0.0):
     leg's way it goes, the hips keep the rest; above: cloth that ends over the knee does not bend with it."""
     back = max(0.0, min(1.0, p.y / .10)) * max(0.0, min(1.0, (p.z - .55) / .2))
     bones = skirt_weights(Vector((p.x, p.y, max(p.z, above) + .05 * back)))
-    if share == 1.0:
+    if share >= 1.0:
         return bones
     out = {bone: part * (share if bone.startswith(("thigh", "calf")) else 1.0) for bone, part in bones.items()}
     out[PELVIS] = out.get(PELVIS, 0.0) + 1.0 - sum(out.values())
@@ -151,42 +151,66 @@ def to_thigh(weights, share):
     return out
 
 
+def walled(s, outer, inner, paint, lining, edges=()):
+    """The two walls of a hanging piece, band by band from the top. paint(band, column): the outer wall's swatch; edges: (column, paint(band)) for each
+    side where the walls are closed."""
+    for b in range(len(outer) - 1):
+        for k in range(len(outer[b]) - 1):
+            s.face((outer[b][k], outer[b][k + 1], outer[b + 1][k + 1], outer[b + 1][k]), paint(b, k))
+            s.face((inner[b][k], inner[b + 1][k], inner[b + 1][k + 1], inner[b][k + 1]), lining)
+        for k, side in edges:
+            s.face((outer[b][k], outer[b + 1][k], inner[b + 1][k], inner[b][k]), side(b))
+
+
+def rim(s, outer, inner, paint):
+    """The strip that closes the two walls along one row."""
+    for k in range(len(outer) - 1):
+        s.face((outer[k], outer[k + 1], inner[k + 1], inner[k]), paint)
+
+
+def _panel_rings(f, z, w, fore, back, gap):
+    """The outer and the inner ring of one row of a panel, their front and back middles drawn apart by the gap."""
+    ring = f.torso_ring(z, w, fore, back)
+    thin = f.torso_ring(z, w - .010, fore + .010, back - .010)
+    for i, apart in zip((0, 6), gap(z) if gap else (.004, .004)):
+        for r in (ring, thin):
+            near = r[1 if i == 0 else 5]
+            r[i] = r[i].lerp(near, min(.9, apart / near.x))
+    return ring, thin
+
+
+def _panel_weights(sgn, z, pts, above, knee):
+    """Those of one row of a panel; see to_thigh for what is behind at the knee."""
+    weights = [hang(Vector((sgn * max(.035, abs(p.x)), p.y, p.z)), above=above) for p in pts]
+    if not .4 < z < .7:
+        return weights
+    return [to_thigh(w, knee) if p.y >= 0 else w for p, w in zip(pts, weights)]
+
+
 def panel(f, sgn, rows, columns, colour, lining, border, gap=None, placket=False, above=0.0, knee=0.0):
     """One side of what hangs from the waist, two walls thick, going with that side's leg. rows: (z, half width, front y, back y) from the top down;
-    above: see hang; knee: see to_thigh, for what is behind at the knee; columns: which of the seven points from the front's middle to the back's; gap: fn(z) -> (how far off the middle its front and its back edge hang);
-    border: the swatch of the hem (the last row) and, with placket, of the front edge's own column."""
+    above: see hang; knee: see to_thigh, for what is behind at the knee; columns: which of the seven points from the front's middle to the back's;
+    gap: fn(z) -> (how far off the middle its front and its back edge hang); border: the swatch of the hem (the last row) and, with placket, of the
+    front edge's own column."""
     s = f.s
     s.part()
-    outer, inner, moves = [], [], []
+    outer, inner = [], []
     for z, w, fore, back in rows:
-        ring = f.torso_ring(z, w, fore, back)
-        thin = f.torso_ring(z, w - .010, fore + .010, back - .010)
-        for i, g in zip((0, 6), gap(z) if gap else (.004, .004)):
-            for r in (ring, thin):
-                near = r[1 if i == 0 else 5]
-                t = min(.9, g / near.x)
-                r[i] = r[i].lerp(near, t)
-        pts, back_pts = ([Vector((sgn * r[i].x, r[i].y, r[i].z)) for i in columns] for r in (ring, thin))
-        weights = [hang(Vector((sgn * max(.035, abs(p.x)), p.y, p.z)), above=above) for p in pts]
-        if .4 < z < .7:
-            weights = [to_thigh(w, knee) if p.y >= 0 else w for p, w in zip(pts, weights)]
-        moves.append(weights)
+        pts, back_pts = ([Vector((sgn * r[i].x, r[i].y, r[i].z)) for i in columns] for r in _panel_rings(f, z, w, fore, back, gap))
+        weights = _panel_weights(sgn, z, pts, above, knee)
         outer.append([s.vert(p, w_) for p, w_ in zip(pts, weights)])
         inner.append([s.vert(p, w_) for p, w_ in zip(back_pts, weights)])
-    n = len(columns)
-    for b in range(len(rows) - 1):
-        for k in range(n - 1):
-            edge = b == len(rows) - 2 or (placket and k == 0)
-            s.face((outer[b][k], outer[b][k + 1], outer[b + 1][k + 1], outer[b + 1][k]), border if edge else colour)
-            s.face((inner[b][k], inner[b + 1][k], inner[b + 1][k + 1], inner[b][k + 1]), lining)
-        for k in (0, n - 1):
-            s.face((outer[b][k], outer[b + 1][k], inner[b + 1][k], inner[b][k]), border if placket or b == len(rows) - 2 else colour)
-    for b in (0, len(rows) - 1):
-        for k in range(n - 1):
-            s.face((outer[b][k], outer[b][k + 1], inner[b][k + 1], inner[b][k]), border if b else colour)
+    hem = len(rows) - 2
+
+    def side(b):
+        return border if placket or b == hem else colour
+
+    walled(s, outer, inner, lambda b, k: border if b == hem or (placket and k == 0) else colour, lining, [(0, side), (len(columns) - 1, side)])
+    rim(s, outer[0], inner[0], colour)
+    rim(s, outer[-1], inner[-1], border)
 
 
-def pauldron(f, side, sgn, span, ease, colour, rim, weights, arc=108):
+def pauldron(f, sgn, span, ease, colour, rim, weights, arc=108):
     """A shell over the shoulder: part of the arm's own rings standing off it, so it turns with the arm and never sinks into it."""
     s = f.s
     s.part()
@@ -266,14 +290,11 @@ def high_collar(f, c):
             s.face((o[b], o[b + 1], i[b + 1], i[b]), c["line"])
 
 
-def _slit_robe(f, c):
-    """An elder's: a robe open from the belt down in front and behind over close trousers, wide sleeves over tight ones, a pointed mantle."""
-    f.out, f.skirted = .046, True
-    robe, under = c["robe"], c["under"]
-    body = f.upper([1.05, 1.19, 1.33, 1.43, 1.505], lambda z: .020 if z < 1.25 else .004 if z < 1.40 else -.004 if z < 1.45 else -.012, robe)
-    f.s.group = f.s.last
+def _wide_sleeves(f, body, c):
+    """A wide sleeve, lined, and the tight one that comes out of it."""
+    robe = c["robe"]
     wide = [(0, .008), (.28, .018), (.42, .028), (.60, .074)]
-    for side, sgn in SIDES:                                          # the wide sleeve, lined, and the tight one that comes out of it
+    for side, sgn in SIDES:
         last, was = f.armhole(body, sgn), .15
         for x in (.22, .28, .42, .565, .60):
             ids = f._arm_verts(body, side, sgn, x, table(x, wide))
@@ -284,8 +305,22 @@ def _slit_robe(f, c):
         last = f._arm_verts(body, side, sgn, .51, .006)
         for x, e in ((WRIST, .013), (WRIST - .02, -.006)):
             ids = f._arm_verts(body, side, sgn, x, e)
-            f.band(last, ids, sgn, under)
+            f.band(last, ids, sgn, c["under"])
             last = ids
+
+
+def _robe_ease(z):
+    """How far the robe's body stands off at a height."""
+    return next(ease for top, ease in ((1.25, .020), (1.40, .004), (1.45, -.004), (math.inf, -.012)) if z < top)
+
+
+def _slit_robe(f, c):
+    """An elder's: a robe open from the belt down in front and behind over close trousers, wide sleeves over tight ones, a pointed mantle."""
+    f.out, f.skirted = .046, True
+    robe, under = c["robe"], c["under"]
+    body = f.upper([1.05, 1.19, 1.33, 1.43, 1.505], _robe_ease, robe)
+    f.s.group = f.s.last
+    _wide_sleeves(f, body, c)
     start = len(f.s.faces)
     f.breeches([(1.05, .006), (.98, .006)], [(z, .008) for z in (.81, .60, .49, .20)], lambda _z: under)
     seat(f, start, robe)
@@ -355,6 +390,13 @@ def loose(f, note, draw, *args):
     note.update(range(first, len(f.s.verts)))
 
 
+def draped(sgn, p, share, above=0.0):
+    """Those of cloth that falls from the shoulders: the back's down to the waist, below it a share of that side's leg."""
+    if p.z > 1.0:
+        return blend(p.z, TORSO_STOPS)
+    return hang(Vector((sgn * max(.04, abs(p.x)) if p.x else 0.0, .12, p.z)), share, above)
+
+
 def cloak(f, c):
     """Two tails from the shoulders to above the knee; each goes half of its leg's way, so that it stays behind the leg in the run and round the seat in a crouch."""
     s = f.s
@@ -369,17 +411,15 @@ def cloak(f, c):
             tail = .050 if z < .65 else 0.0                          # the hem falls to a point on the outside
             pts = [Vector((sgn * x, y, z - tail * k / 3)) for k, (x, y) in enumerate(line)]
             for wall, shift in zip(walls, (0.0, -.009)):
-                wall.append([s.vert(p + Vector((0, shift, 0)), blend(p.z, TORSO_STOPS) if p.z > 1.0 else hang(Vector((sgn * max(.04, abs(p.x)), .12, p.z)), .5, .64)) for p in pts])
+                wall.append([s.vert(p + Vector((0, shift, 0)), draped(sgn, p, .5, .64)) for p in pts])
         outer, inner = walls
-        for b in range(len(rows) - 1):
-            last = b == len(rows) - 2
-            for k in range(3):
-                s.face((outer[b][k], outer[b][k + 1], outer[b + 1][k + 1], outer[b + 1][k]), c["trim"] if last else c["cloak"])
-                s.face((inner[b][k], inner[b + 1][k], inner[b + 1][k + 1], inner[b][k + 1]), c["lining"])
-            for k in (0, 3):
-                s.face((outer[b][k], outer[b + 1][k], inner[b + 1][k], inner[b][k]), c["trim"] if last else c["cloak"])
-        for k in range(3):
-            s.face((outer[-1][k], outer[-1][k + 1], inner[-1][k + 1], inner[-1][k]), c["trim"])
+        hem = len(rows) - 2
+
+        def paint(b, _k=0):
+            return c["trim"] if b == hem else c["cloak"]
+
+        walled(s, outer, inner, paint, c["lining"], [(0, paint), (3, paint)])
+        rim(s, outer[-1], inner[-1], c["trim"])
 
 
 def _light_armor(f, c):
@@ -400,9 +440,24 @@ def _light_armor(f, c):
     waist = f.torso_at(1.045)
     rows = [(1.045, waist[0] + .018, waist[1] - .018, waist[2] + .018), (.93, hip + .034, fore - .030, back + .030), (.79, hip + .050, fore - .034, back + .036), (.770, hip + .046, fore - .030, back + .034)]
     for side, sgn in SIDES:
-        pauldron(f, side, sgn, (.160, .345), (.034, .076, .068), shell, trim, lambda x, side=side: f.arm_weight(side, x))
+        pauldron(f, sgn, (.160, .345), (.034, .076, .068), shell, trim, lambda x, side=side: f.arm_weight(side, x))
         panel(f, sgn, rows, (2, 3, 4), shell, suit, trim)
     boots(f, c["boot"], c["sole"], .19, ease=.010, spread=1.10)
+
+
+def _fluted_ring(sgn, row, columns):
+    """The outer and the inner points of one row of a gown's half."""
+    z, wide, fore, back, fold = row
+    ring, thin = [], []
+    for k in range(columns):
+        a = math.pi * k / (columns - 1)
+        ridge = fold if k % 2 else -fold * .6
+        side = 0.0 if k in (0, columns - 1) else max(math.sin(a) * (wide + ridge), .002)
+        depth = -math.cos(a)
+        y = depth * ((fore if depth < 0 else back) + ridge * abs(depth))
+        ring.append(Vector((sgn * side, y + .004, z)))
+        thin.append(Vector((sgn * max(side - .008, .002) if side else 0.0, y * .94 + .004, z)))
+    return ring, thin
 
 
 def fluted(f, sgn, c, rows, columns=7):
@@ -412,58 +467,57 @@ def fluted(f, sgn, c, rows, columns=7):
     s = f.s
     s.part()
     outer, inner = [], []
-    for z, wide, fore, back, fold in rows:
-        ring, thin = [], []
-        for k in range(columns):
-            a = math.pi * k / (columns - 1)
-            ridge = fold if k % 2 else -fold * .6
-            side = 0.0 if k in (0, columns - 1) else max(math.sin(a) * (wide + ridge), .002)
-            depth = -math.cos(a)
-            y = depth * ((fore if depth < 0 else back) + ridge * abs(depth))
-            ring.append(Vector((sgn * side, y + .004, z)))
-            thin.append(Vector((sgn * max(side - .008, .002) if side else 0.0, y * .94 + .004, z)))
+    for row in rows:
+        ring, thin = _fluted_ring(sgn, row, columns)
         weights = [hang(Vector((sgn * max(.035, abs(p.x)) if p.x else 0.0, p.y, p.z))) for p in ring]
         outer.append([s.vert(p, w) for p, w in zip(ring, weights)])
         inner.append([s.vert(p, w) for p, w in zip(thin, weights)])
-    for b in range(len(rows) - 1):
-        for k in range(columns - 1):
-            paint = c["trim"] if b == len(rows) - 2 else c["fold"] if k % 2 == 0 else c["robe"]
-            s.face((outer[b][k], outer[b][k + 1], outer[b + 1][k + 1], outer[b + 1][k]), paint)
-            s.face((inner[b][k], inner[b + 1][k], inner[b + 1][k + 1], inner[b][k + 1]), c["lining"])
-    for b in (0, len(rows) - 1):
-        for k in range(columns - 1):
-            s.face((outer[b][k], outer[b][k + 1], inner[b][k + 1], inner[b][k]), c["trim"])
+    hem = len(rows) - 2
+
+    def paint(b, k):
+        if b == hem:
+            return c["trim"]
+        return c["robe"] if k % 2 else c["fold"]
+
+    walled(s, outer, inner, paint, c["lining"])
+    rim(s, outer[0], inner[0], c["trim"])
+    rim(s, outer[-1], inner[-1], c["trim"])
+
+
+def _drape_level(f, z, off):
+    """How far back the drape hangs at a height. off None: on the straight from 1.37 to .96, so that no face there is longer than the hair over it can
+    follow when the back bends."""
+    if off is not None:
+        return f.torso_at(max(z, .94))[2] + off
+    top, foot = f.torso_at(1.37)[2] + .042, f.torso_at(.96)[2] + .083
+    return top + (foot - top) * (1.37 - z) / (1.37 - .96)
 
 
 def drape(f, c):
     """One full length of cloth from the shoulders down the back to the calves, in three folds."""
     s = f.s
     # (height, half width, how far behind the back, how deep its folds)
-    rows = [(1.487, .158, -.0035, .000), (1.37, .208, .042, .000), (1.28, .216, None, .000), (1.19, .224, None, .000), (1.09, .233, None, .000), (.96, .245, .083, .000), (.74, .275, .092, .026), (.56, .300, .100, .034)]
+    rows = [(1.487, .158, -.0035, .000), (1.37, .208, .042, .000), (1.28, .216, None, .000), (1.19, .224, None, .000), (1.09, .233, None, .000),
+            (.96, .245, .083, .000), (.74, .275, .092, .026), (.56, .300, .100, .034)]
+    hem = len(rows) - 2
+
+    def paint(b, k):
+        if b == hem:
+            return c["trim"]
+        return c["robe"] if k % 2 else c["fold"]
+
     for _side, sgn in SIDES:
         s.part()
         walls = ([], [])
         for z, wide, off, fold in rows:
-            # no distance given: on the straight from 1.37 to .96, so that no face there is longer than the hair over it can follow when the back bends
-            if off is None:
-                top, foot, t = f.torso_at(1.37)[2] + .042, f.torso_at(.96)[2] + .083, (1.37 - z) / (1.37 - .96)
-                level = top + (foot - top) * t
-            else:
-                level = f.torso_at(max(z, .94))[2] + off
+            level = _drape_level(f, z, off)
             line = [(.000, level + fold), (wide * .25, level - fold * .4), (wide * .50, level + fold), (wide * .75, level - fold * .6), (wide, level - .045 - fold)]
             pts = [Vector((sgn * x, y, z)) for x, y in line]
             for wall, shift in zip(walls, (0.0, -.008)):
-                wall.append([s.vert(p + Vector((0, shift, 0)), blend(p.z, TORSO_STOPS) if p.z > 1.0 else hang(Vector((sgn * max(.04, abs(p.x)) if p.x else 0.0, .12, p.z)), .55))
-                             for p in pts])
+                wall.append([s.vert(p + Vector((0, shift, 0)), draped(sgn, p, .55)) for p in pts])
         outer, inner = walls
-        for b in range(len(rows) - 1):
-            low = b == len(rows) - 2
-            for k in range(4):
-                s.face((outer[b][k], outer[b][k + 1], outer[b + 1][k + 1], outer[b + 1][k]), c["trim"] if low else c["fold"] if k in (0, 2) else c["robe"])
-                s.face((inner[b][k], inner[b + 1][k], inner[b + 1][k + 1], inner[b][k + 1]), c["lining"])
-            s.face((outer[b][4], outer[b + 1][4], inner[b + 1][4], inner[b][4]), c["trim"])
-        for k in range(4):
-            s.face((outer[-1][k], outer[-1][k + 1], inner[-1][k + 1], inner[-1][k]), c["trim"])
+        walled(s, outer, inner, paint, c["lining"], [(4, lambda _b: c["trim"])])
+        rim(s, outer[-1], inner[-1], c["trim"])
 
 
 def _gown(f, c):
@@ -541,7 +595,7 @@ def _captain(f, c):
         for k in (0, 1):
             s.face((one[0][k], two[0][k], two[1][k], one[1][k]), trim)
     s.face((walls[-1][0][0], walls[-1][0][1], walls[-1][1][1], walls[-1][1][0]), trim)
-    pauldron(f, "r", -1, (.150, .285), (.022, .058, .040), suit, trim, lambda x: f.arm_weight("r", x), arc=96)
+    pauldron(f, -1, (.150, .285), (.022, .058, .040), suit, trim, lambda x: f.arm_weight("r", x), arc=96)
     loose(f, f.trails, half_cape, c)
     boots(f, c["boot"], c["sole"], .47, cuff=trim)
     collar(f, trim, .040, .006)
@@ -549,7 +603,7 @@ def _captain(f, c):
 
 def wrist_device(f, c):
     """A small flat instrument on the left wrist, its face lit."""
-    ry, up, _down = f.arm_section(.67)
+    _ry, up, _down = f.arm_section(.67)
     top = 1.441 + up + .010
     s = f.s
     s.part()

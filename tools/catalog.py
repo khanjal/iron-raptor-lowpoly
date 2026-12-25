@@ -14,6 +14,7 @@ INSECT_BROWN_TAGS = "wild garden insect bug brown tiny"
 CUBICLE_PANEL_TYPE = "furniture/cubicle/panel"
 FRIDGE_TYPE = "appliances/kitchen/fridge"
 REPTILIAN_TYPE = "people/alien/reptilian"
+NORDIC_TYPE = "people/alien/nordic"
 HORNS_AND_CLAWS = "Horns and claws"              # a color box of the Reptilians
 CAT_PALE = "Patches and socks"        # the tabby's pale part (art/data/part_names.json names it the same)
 SOFA_TYPE = "furniture/seating/sofa"
@@ -1599,15 +1600,15 @@ _a("GP_Deputy_01", "Deputy", "people/law/deputy", "rural law enforcement adult m
 _a("GP_FbiAgent_01", "FBI agent, man", "people/law/fbi-agent", "urban government adult man suit tie navy human", "fbi-agent")
 _a("GP_FbiAgentF_01", "FBI agent, woman", "people/law/fbi-agent", "urban government adult woman suit tie navy human", "fbi-agent")
 _a("GP_Mib_01", "Man in Black", "people/law/mib", "urban government adult man suit tie black sunglasses conspiracy human")
-_a("GP_Nordic_01", "Nordic alien", "people/alien/nordic", "sci-fi alien tall pale blond long-hair suit humanoid", "nordic")
-_a("GP_Nordic_02", "Nordic alien, pilot", "people/alien/nordic", "sci-fi alien tall humanoid woman pilot suit long-hair cream", "nordic")
-_a("GP_Nordic_03", "Nordic alien, envoy", "people/alien/nordic", "sci-fi alien tall humanoid man envoy coat uniform platinum dark-skin", "nordic")
-_a("GP_Nordic_04", "Nordic alien, elder", "people/alien/nordic", "sci-fi alien tall humanoid woman elder robe mantle white-hair old", "nordic")
-_a("GP_Nordic_05", "Nordic alien, scout", "people/alien/nordic", "sci-fi alien tall humanoid woman scout cloak braid copper traveler", "nordic")
-_a("GP_Nordic_06", "Nordic alien, guard", "people/alien/nordic", "sci-fi alien tall humanoid man guard armor cropped black-hair", "nordic")
-_a("GP_Nordic_07", "Nordic alien, robed one", "people/alien/nordic", "sci-fi alien tall humanoid man robe gown gold blond", "nordic")
-_a("GP_Nordic_08", "Nordic alien, captain", "people/alien/nordic", "sci-fi alien tall humanoid man captain uniform cape golden", "nordic")
-_a("GP_Nordic_09", "Nordic alien, healer", "people/alien/nordic", "sci-fi alien tall humanoid woman healer coat medic bob", "nordic")
+_a("GP_Nordic_01", "Nordic alien", NORDIC_TYPE, "sci-fi alien tall pale blond long-hair suit humanoid", "nordic")
+_a("GP_Nordic_02", "Nordic alien, pilot", NORDIC_TYPE, "sci-fi alien tall humanoid woman pilot suit long-hair cream", "nordic")
+_a("GP_Nordic_03", "Nordic alien, envoy", NORDIC_TYPE, "sci-fi alien tall humanoid man envoy coat uniform platinum dark-skin", "nordic")
+_a("GP_Nordic_04", "Nordic alien, elder", NORDIC_TYPE, "sci-fi alien tall humanoid woman elder robe mantle white-hair old", "nordic")
+_a("GP_Nordic_05", "Nordic alien, scout", NORDIC_TYPE, "sci-fi alien tall humanoid woman scout cloak braid copper traveler", "nordic")
+_a("GP_Nordic_06", "Nordic alien, guard", NORDIC_TYPE, "sci-fi alien tall humanoid man guard armor cropped black-hair", "nordic")
+_a("GP_Nordic_07", "Nordic alien, robed one", NORDIC_TYPE, "sci-fi alien tall humanoid man robe gown gold blond", "nordic")
+_a("GP_Nordic_08", "Nordic alien, captain", NORDIC_TYPE, "sci-fi alien tall humanoid man captain uniform cape golden", "nordic")
+_a("GP_Nordic_09", "Nordic alien, healer", NORDIC_TYPE, "sci-fi alien tall humanoid woman healer coat medic bob", "nordic")
 _a("GP_Shadow_01", "Shadow entity", "people/alien/shadow", "sci-fi alien tall dark glow horror humanoid", "shadow-entity")
 _a("GP_Reptilian_01", "Reptilian alien", REPTILIAN_TYPE, "sci-fi alien green scaled tail horns lizard humanoid", "reptilian")
 _a("GP_Reptilian_02", "Reptilian alien, heavy", REPTILIAN_TYPE, "sci-fi alien scaled tail lizard humanoid heavy broad armor plates spikes", "reptilian")

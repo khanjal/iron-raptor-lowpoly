@@ -53,6 +53,17 @@ def ridged(low, high):
     return lambda number: high if number % 2 else low
 
 
+def _turned_in(skull, row, side, span, colour):
+    """The lower edge of combed hair over the ear, turned in to the skin."""
+    s, inner = skull.f.s, []
+    for step in STEPS:
+        over = span[0] + (span[1] - span[0]) * step
+        point, way = skull.skin(over, side * along(FLARE, over))
+        inner.append(s.vert(point - way * .35 * skull.k, HEAD))
+    for i in range(len(STEPS) - 1):
+        s.face((row[i], row[i + 1], inner[i + 1], inner[i]), colour)
+
+
 def combed(skull, colour, ends, thick, other=None, lines=LINES, streak=None):
     """Hair combed from the brow over the head to the nape. ends: (front, back), each [(side, over), ...], where it starts and ends along each line
     (other: the front of the right side); thick(side, over, line's number) -> cm. lines: the lines' places; streak: (how far out, swatch) painted along
@@ -74,18 +85,13 @@ def combed(skull, colour, ends, thick, other=None, lines=LINES, streak=None):
     n = len(STEPS)
     for k in range(len(rows) - 1):
         one, two = rows[k], rows[k + 1]
+        paint = streak[1] if streak and max(abs(lines[k]), abs(lines[k + 1])) <= streak[0] else colour
         for i in range(n - 1):
-            s.face((one[i], one[i + 1], two[i + 1], two[i]), streak[1] if streak and max(abs(lines[k]), abs(lines[k + 1])) <= streak[0] else colour)
+            s.face((one[i], one[i + 1], two[i + 1], two[i]), paint)
         s.face((edges[2 * k], one[0], two[0], edges[2 * k + 2]), colour)
         s.face((one[-1], edges[2 * k + 1], edges[2 * k + 3], two[-1]), colour)
-    for k in (0, len(rows) - 1):                                     # its lower edge over the ear, turned in to the skin
-        inner = []
-        for step in STEPS:
-            over = spans[lines[k]][0] + (spans[lines[k]][1] - spans[lines[k]][0]) * step
-            point, way = skull.skin(over, lines[k] * along(FLARE, over))
-            inner.append(s.vert(point - way * .35 * skull.k, HEAD))
-        for i in range(n - 1):
-            s.face((rows[k][i], rows[k][i + 1], inner[i + 1], inner[i]), colour)
+    for k in (0, len(rows) - 1):
+        _turned_in(skull, rows[k], lines[k], spans[lines[k]], colour)
     bare(skull, front, other or front, back)
 
 
@@ -159,35 +165,45 @@ def smooth_up(skull, colour, lift):
     combed(skull, colour, ends, lambda side, over, number: ridge(number) + lift(side, over))
 
 
+def _braid(skull, colour, shade):
+    """A flat rope round the head that turns as it goes, like the turns of a braid."""
+    s, k, n, sides = skull.f.s, skull.k, 14, 4
+    s.part()
+    rings = []
+    for i in range(n):                                               # a flat rope that turns as it goes round, like the turns of a braid
+        angle = 2 * math.pi * i / n
+        aim = Vector((math.sin(angle), -math.cos(angle), 0))
+        way_in = (aim + Vector((0, 0, .98 - .76 * (1 - math.cos(angle)) / 2))).normalized()       # high over the brow, low behind
+        point, way = skull.skin(math.degrees(math.atan2(way_in.z, -way_in.y)) % 360, math.degrees(math.asin(way_in.x)))
+        run = Vector((math.cos(angle), math.sin(angle), 0))
+        up = way.cross(run).normalized()
+        up = up if up.z > 0 else -up
+        twist, thick = math.pi / 2 * i, 1.75 if i % 2 else 1.05
+        middle = point + way * 1.25 * k
+        rings.append([s.vert(middle + (up * math.cos(twist + math.pi * (q + .5) / 2) * thick * 1.15
+                                       + way * math.sin(twist + math.pi * (q + .5) / 2) * thick) * k, HEAD) for q in range(sides)])
+    for i in range(n):
+        one, two = rings[i], rings[(i + 1) % n]
+        for q in range(sides):
+            r = (q + 1) % sides
+            for face in ((one[q], one[r], two[q]), (one[r], two[r], two[q])):
+                s.face(face, shade if i % 2 else colour)
+
+
 def braided_crown(colour, shade):
     """One thick braid laid round the head like a crown; its end hangs forward over the right shoulder."""
     def style(f, head):
         skull = Skull(f, head)
         ends = ([(0, 46), (15, 43), (30, 40), (45, 34), (58, 27), (70, 21)], [(0, 214), (30, 212), (45, 206), (58, 196), (70, 184)])
         lines = tuple(sorted((*LINES, -4, 4)))                           # two more beside the middle: the parting is narrow
-        combed(skull, colour, ends, lambda side, _over, number: .12 if lines[number] == 0 else .95 if abs(side) <= 15 else .6 + .35 * (number % 2),
-               lines=lines, streak=(4, shade))
-        s, k, n, sides = f.s, skull.k, 14, 4
-        s.part()
-        rings = []
-        for i in range(n):                                               # a flat rope that turns as it goes round, like the turns of a braid
-            angle = 2 * math.pi * i / n
-            aim = Vector((math.sin(angle), -math.cos(angle), 0))
-            way_in = (aim + Vector((0, 0, .98 - .76 * (1 - math.cos(angle)) / 2))).normalized()       # high over the brow, low behind
-            point, way = skull.skin(math.degrees(math.atan2(way_in.z, -way_in.y)) % 360, math.degrees(math.asin(way_in.x)))
-            run = Vector((math.cos(angle), math.sin(angle), 0))
-            up = way.cross(run).normalized()
-            up = up if up.z > 0 else -up
-            twist, thick = math.pi / 2 * i, 1.75 if i % 2 else 1.05
-            middle = point + way * 1.25 * k
-            rings.append([s.vert(middle + (up * math.cos(twist + math.pi * (q + .5) / 2) * thick * 1.15
-                                           + way * math.sin(twist + math.pi * (q + .5) / 2) * thick) * k, HEAD) for q in range(sides)])
-        for i in range(n):
-            one, two = rings[i], rings[(i + 1) % n]
-            for q in range(sides):
-                r = (q + 1) % sides
-                for face in ((one[q], one[r], two[q]), (one[r], two[r], two[q])):
-                    s.face(face, shade if i % 2 else colour)
+
+        def thick(side, _over, number):
+            if lines[number] == 0:
+                return .12                                               # the parting
+            return .95 if abs(side) <= 15 else .6 + .35 * (number % 2)
+
+        combed(skull, colour, ends, thick, lines=lines, streak=(4, shade))
+        _braid(skull, colour, shade)
         c, front = head["chin"], f.torso_at(1.33)[1] - f.out
         widths = (.017, .026, .019, .027, .019, .023, .019, .024, .013, .019)
         path = [(.072, .050, c + .140), (.086, .048, c + .070), (.100, .030, c + .010), (.116, -.010, c - .030), (.122, -.068, 1.515),
