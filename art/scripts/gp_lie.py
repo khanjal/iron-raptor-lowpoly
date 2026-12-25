@@ -604,7 +604,7 @@ def _hold(keys):
     for state, like, out in keys:
         state["held"] = 1.0
         state["elbow"] = [state["elbow"][0], [-1.0, 0.4, 0.0]]          # and its elbow out to the side, clear of the hips
-        state["rel"] = [like["rel"][0], like["rel"][1] - out, like["rel"][2]]
+        state["rel"] = [like["rel"][0] - out * .8, like["rel"][1] - out, like["rel"][2]]      # as far out to its side, nearly
 
 
 def _down_keys(rig, sit, lie, y_edge):
