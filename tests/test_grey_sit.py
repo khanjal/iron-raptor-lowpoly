@@ -19,6 +19,7 @@ MOVES = ("SitDown", "StandUp")
 CARRIES = ("Carry", "CarryWalk", "CrouchCarry", "CarryOne")
 JOLT = .004            # metres a key squared the hips may change their step: a touch-down takes several keys
 OUT = .05               # metres a sitting wrist may be further out than its hip: more and the elbows stick out, the hands beside the legs
+OUT_AT = {pid: .09 for pid in ("GP_Grey_02", "GP_Grey_03", "GP_Grey_05")}     # worker, leader, scout: out beside the thigh, their wrists bend less
 BEYOND = .045          # metres a vertex may move in a key more than the hips do (a turning head or reaching arm; the people's reach .058)
 FLICK = .018           # metres a vertex may go one way and straight back in the next key (the people's moves reach .012 where they turn)
 LEVEL = 10.0           # degrees a sitting thigh may be off level
@@ -120,7 +121,7 @@ class GreysSit(unittest.TestCase):
             for side in "lr":
                 with self.subTest(pid, side=side):
                     wrist, hip = (abs(glbrig.apply(pose[model.model.names.index(n)], model.at(n))[0]) for n in (f"hand_{side}", f"thigh_{side}"))
-                    self.assertLessEqual(wrist - hip, OUT)
+                    self.assertLessEqual(wrist - hip, OUT_AT.get(pid, OUT))
 
     def test_the_hips_are_eased(self):
         for pid, model in self.models.items():

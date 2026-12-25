@@ -144,8 +144,8 @@ def draw(key, coll, scheme=0, dressed=True):
     humanoid_rig.add_eyes(rig, fresh_people.grown_eyes(body.eyes, 1.0))
     humanoid_rig.add_hand_slots(rig)
     fresh_people.seat_grey(rig)
-    if key == "leader":
-        rig["wrist_most"] = 45                              # the hands bend no further back than this over the gold cuffs (gp_seat.py)
+    if key in ("worker", "leader", "scout"):
+        rig["wrist_most"] = 40                              # their hands, bent further back, go through cuffs, belt or legs: a little further out instead (gp_seat.py)
     pieces = [getattr(grey_clothes, f"{key}_{name}")(form, body, wear) for name in WEARS[key]] if dressed else []
     if any(piece.skirted for piece in pieces):
         rig["skirted"] = True                              # crouches less deeply and runs with a shorter stride (gp_clips.py)
