@@ -41,6 +41,50 @@ def facing(hit, x, z, y):
     return Vector(((hit(x + d, z, y) - hit(x - d, z, y)) / (2 * d), -1.0, (hit(x, z + d, y) - hit(x, z - d, y)) / (2 * d))).normalized()
 
 
+class _Shut:
+    """One lid as it looks shut, over an eye, and where its points lie at rest, turned open about its hinge."""
+
+    def __init__(self, at, way, across, wide, high, hit):
+        self.at, self.way, self.across, self.wide, self.high, self.hit = at, way, across, wide, high, hit
+        self.up = way.cross(across)
+        self.hinge = at - way * DEPTH
+
+    def point(self, share, rise, lift):
+        """A point of the shut lid: lift in front of the eye's plane, or on the face if that is none."""
+        p = self.at + self.across * (share * self.wide * WIDE) + self.up * rise
+        if lift:
+            return p + self.way * lift
+        return Vector((p.x, self.hit(p.x, p.z, p.y) + SINK, p.z))
+
+    def turn(self, v):
+        """A direction as it is at rest, from how it is when the eye is shut."""
+        along, ahead, above = v.dot(self.across), v.dot(self.way), v.dot(self.up)
+        a, r = math.atan2(above, ahead) + math.radians(CLOSE), math.hypot(ahead, above)
+        return self.across * along + (self.way * math.cos(a) + self.up * math.sin(a)) * r
+
+    def opened(self, p):
+        return self.hinge + self.turn(p - self.hinge)
+
+    def lit(self, corners):
+        """The normal at rest of a face of the shut lid: the face's under its middle, so that shut it is shaded as the skin round it."""
+        middle = sum((self.hinge + _back(c - self.hinge, self.across, self.way, self.up) for c in corners), Vector()) / len(corners)
+        return self.turn(facing(self.hit, middle.x, middle.z, middle.y))
+
+    def column(self, share, down, upward, lift):
+        """The points of one column of the cap, at rest, from the lower edge up."""
+        if abs(share) >= 1.0:
+            return [self.opened(self.point(share, .35 * self.high * end, 0.0)) for end in ENDS]
+        low = -self.high * down
+        rows = ((low, lift), (low + LASH, lift), (low * .3, lift), (self.high * upward * .92, lift), (self.high * upward, 0.0))
+        return [self.opened(self.point(share, rise, LIFT * part)) for rise, part in rows]
+
+    def under(self, share, down):
+        """The foot of the wall under the lower edge, which closes the gap to the face so that no eye shows from below or from the side."""
+        rise = -self.high * (.35 if abs(share) >= 1.0 else down)
+        p = self.point(share, rise, 0.0)
+        return self.opened(Vector((p.x, max(p.y, self.at.y) + BEHIND, p.z)))
+
+
 def add(figure, left, right, colours):
     """Draw both lids, open, on the figure's Skin and note their bones. left, right: each eye as (middle on its plane, the way that plane looks, the way
     across it towards +X, half width of the white, half height to cover, the face: hit(x, z, fallback)). colours: (skin, lash line).
@@ -48,57 +92,19 @@ def add(figure, left, right, colours):
     at, way, across, wide, high, hit = left
     way = (way.normalized() + mirrored(right[1].normalized())).normalized()
     across = (across - way * across.dot(way)).normalized()
-    at = Vector((at.x, min(at.y, right[0].y), at.z))
-    up = way.cross(across)
-    hinge = at - way * DEPTH
+    lid = _Shut(Vector((at.x, min(at.y, right[0].y), at.z)), way, across, wide, high, hit)
 
-    def shut(share, rise, lift):
-        """A point of the shut lid: lift in front of the eye's plane, or on the face if that is none."""
-        p = at + across * (share * wide * WIDE) + up * rise
-        if lift:
-            return p + way * lift
-        return Vector((p.x, hit(p.x, p.z, p.y) + SINK, p.z))
-
-    def turn(v):
-        """A direction as it is at rest, from how it is when the eye is shut."""
-        along, ahead, above = v.dot(across), v.dot(way), v.dot(up)
-        a, r = math.atan2(above, ahead) + math.radians(CLOSE), math.hypot(ahead, above)
-        return across * along + (way * math.cos(a) + up * math.sin(a)) * r
-
-    def opened(p):
-        return hinge + turn(p - hinge)
-
-    def lit(corners):
-        """The normal at rest of a face of the shut lid: the face's under its middle, so that shut it is shaded as the skin round it."""
-        middle = sum((hinge + _back(c - hinge, across, way, up) for c in corners), Vector()) / len(corners)
-        return turn(facing(hit, middle.x, middle.z, middle.y))
-
-    def column(share, down, upward, lift):
-        if abs(share) >= 1.0:
-            return [opened(shut(share, .35 * high * end, 0.0)) for end in ENDS]
-        low = -high * down
-        rows = ((low, lift), (low + LASH, lift), (low * .3, lift), (high * upward * .92, lift), (high * upward, 0.0))
-        return [opened(shut(share, rise, LIFT * part)) for rise, part in rows]
-
-    def under(share, down):
-        """The foot of the wall under the lower edge, which closes the gap to the face so that no eye shows from below or from the side."""
-        if abs(share) >= 1.0:
-            p = shut(share, -.35 * high, 0.0)
-        else:
-            p = shut(share, -high * down, 0.0)
-        return opened(Vector((p.x, max(p.y, at.y) + BEHIND, p.z)))
-
-    open_grid = [column(*c) for c in COLUMNS]
-    wall = [under(share, down) for share, down, _up, _part in COLUMNS]
-    below = turn(-up)
+    open_grid = [lid.column(*c) for c in COLUMNS]
+    wall = [lid.under(share, down) for share, down, _up, _part in COLUMNS]
+    below = lid.turn(-lid.up)
     for sgn in (1, -1):
         axis = across if sgn > 0 else -mirrored(across)                     # towards +X on both sides, so that one sense shuts both
-        pivot = hinge if sgn > 0 else mirrored(hinge)
+        pivot = lid.hinge if sgn > 0 else mirrored(lid.hinge)
         figure.lids[NAMES[sgn]] = (pivot, way if sgn > 0 else mirrored(way), axis)
-        _cap(figure.s, NAMES[sgn], open_grid if sgn > 0 else [[mirrored(p) for p in c] for c in open_grid], (pivot, axis), sgn, colours, lit)
+        _cap(figure.s, NAMES[sgn], open_grid if sgn > 0 else [[mirrored(p) for p in c] for c in open_grid], (pivot, axis), sgn, colours, lid.lit)
         feet = wall if sgn > 0 else [mirrored(p) for p in wall]
         edge = [c[0] if sgn > 0 else mirrored(c[0]) for c in open_grid]
-        _wall(figure.s, NAMES[sgn], (feet, edge), below if sgn > 0 else mirrored(below), sgn, colours[0], lit)
+        _wall(figure.s, NAMES[sgn], (feet, edge), below if sgn > 0 else mirrored(below), sgn, colours[0], lid.lit)
 
 
 def _cap(s, name, points, hinge, sgn, colours, lit):
