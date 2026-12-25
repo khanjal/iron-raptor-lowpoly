@@ -1,7 +1,10 @@
 """The people's eyelids (art/scripts/people_lids.py): the bones eyelid_l and eyelid_r under the head, a lid for each eye, the two exact mirrors. Open, no
-part of a lid can be seen and the eye is bare; turned CLOSE degrees about the bone's X axis it covers the eye. On the way it cuts through no brow, glasses,
-hair or nose. The lid is the colour of the skin round the eye; every clip leaves it open."""
+part of a lid can be seen, the eye is bare and no iris shows under the lower lid; turned CLOSE degrees about the bone's X axis it covers the eye, from
+60 degrees to either side and 20 above and below. The turn is looked at every 5 degrees: where a lid passes through a brow, glasses, hair or nose, the
+crossing is inside the skull, where nothing of it shows. The lid is the colour of the skin round the eye; every clip leaves it open. The manifest says
+how each model shuts its lids (the dogs' values are their own)."""
 
+import json
 import math
 import sys
 import unittest
@@ -12,13 +15,16 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import glbrig  # noqa: E402
 from peoplerig import ALIENS, GREYS, PEOPLE, ROOT, Skinned, surfaces  # noqa: E402
 
-CLOSE = 160.0                  # degrees, about each lid bone's +X: the same as the dogs'
+CLOSE = 160.0                  # degrees, about each lid bone's +X; no slide
 BONES = ("eyelid_l", "eyelid_r")
-TRIANGLES = 96                 # both lids together
+TRIANGLES = 120                # both lids together
 LASHES = ("shadow", "dark_brown")                    # the dark line at a lid's lower edge
 OUT = 0.0001                   # m: how far a point of an open lid may stand out of what hides it
 OFF = 0.5                      # degrees
-SWEEP = (0.0, 20.0, 40.0, 60.0, 80.0, 100.0, 120.0, 140.0, CLOSE)
+SWEEP = tuple(float(a) for a in range(0, int(CLOSE) + 1, 5))
+YAWS = (-60, -45, -30, -15, 0, 15, 30, 45, 60)      # degrees off the way the eye looks, from which a shut eye is looked at
+PITCHES = (-20, -10, 0, 10, 20)
+STRIP = 0.00005                # m: the most of an open eye's iris that may show under the lower lid
 TILTS = (0.0, 20.0, -20.0)     # degrees off the way the eye looks, across and up
 WHITE = "label_white"
 FLAT = 0.0025                  # m: how far the shut lid may stand in front of the eye it covers
@@ -64,14 +70,39 @@ def blocked(start, way, triangles):
     return any((glbrig.hit(start, way, t) or -1.0) > 0.0 for t in triangles)
 
 
-def crosses(first, second):
-    """Whether an edge of either triangle passes through the other."""
+def crossings(first, second):
+    """Where an edge of either triangle passes through the other."""
     for one, other in ((first, second), (second, first)):
         for a, b in zip(one, one[1:] + one[:1]):
             t = glbrig.hit(a, glbrig.sub(b, a), other)
             if t is not None and 0.0 <= t <= 1.0:
-                return True
-    return False
+                yield tuple(a[k] + (b[k] - a[k]) * t for k in range(3))
+
+
+def looks(side, way, up):
+    """The directions from which a shut eye is looked at."""
+    for yaw in map(math.radians, YAWS):
+        for pitch in map(math.radians, PITCHES):
+            yield tuple(way[i] * math.cos(yaw) * math.cos(pitch) + side[i] * math.sin(yaw) * math.cos(pitch) + up[i] * math.sin(pitch) for i in range(3))
+
+
+def seen(point, way, triangles):
+    """Whether nothing stands between a point and a viewer that way. The triangle that was in the way last is tried first."""
+    start = tuple(point[i] + way[i] * 3e-5 for i in range(3))
+    for at, triangle in enumerate(triangles):
+        if (glbrig.hit(start, way, triangle) or -1.0) > 0.0:
+            triangles.insert(0, triangles.pop(at))
+            return False
+    return True
+
+
+def samples(corners, n=3):
+    """Points spread over a triangle, just inside its edges."""
+    a, b, c = corners
+    for i in range(n + 1):
+        for j in range(n + 1 - i):
+            u, v = (i + .05) / (n + .15), (j + .05) / (n + .15)
+            yield tuple(a[k] + (b[k] - a[k]) * u + (c[k] - a[k]) * v for k in range(3))
 
 
 class Face:
@@ -99,6 +130,15 @@ class Face:
         front = max(glbrig.dot(p, way) for p in points)
         box = tuple(f(p[k] for p in points) for k in (0, 1) for f in (min, max))
         return [p for p in points if glbrig.dot(p, way) > front - 0.006], box
+
+    def eye_faces(self, bone):
+        """The faces of an eye: its iris and catch light (on the eye's bone), its white and its upper line."""
+        sign = 1 if bone == "eyelid_l" else -1
+        iris = "Eye_L" if sign > 0 else "Eye_R"
+        _, box = self.eye(bone)
+        turning = [n for n, f in enumerate(self.model.faces) if all(self.model.lead[i] == iris for i in f)]
+        still = [n for n in self.head if not self.model.swatches[n].startswith("skin") and self.of_the_eye(n, box) and self.corners(n)[0][0] * sign > 0]
+        return turning, still
 
     def of_the_eye(self, n, box):
         """Whether a face lies wholly within an eye's white, as its iris, catch light and upper line do."""
@@ -194,6 +234,56 @@ class Eyelids(unittest.TestCase):
                     self.assertEqual([p for p in points if blocked(p, way, lid)], [], "the open lid is over the eye")
                     self.assertEqual(self.bare(face, bone, CLOSE, False)[1], 0.0)
 
+    def test_shut_no_eye_shows_from_the_sides_above_or_below(self):
+        for name, face in self.faces.items():
+            for bone in BONES:
+                with self.subTest(name, bone=bone):
+                    at, (side, way, _) = frame(face.model, bone)
+                    turning, still = face.eye_faces(bone)
+                    eye = set(turning) | set(still)
+                    occluders = [[turned(p, at, side, CLOSE) for p in face.corners(n)] for n in face.lids[bone]]
+                    occluders += [face.corners(n) for n in face.head if n not in eye and near(at, face.corners(n), 0.09)]
+                    points = []
+                    for n in eye:
+                        a, b, c = face.corners(n)
+                        out = glbrig.cross(glbrig.sub(b, a), glbrig.sub(c, a))
+                        points += [(p, out) for p in samples((a, b, c))]
+                    shows = [(p, d) for d in looks(side, way, glbrig.cross(way, side)) for p, out in points
+                             if glbrig.dot(out, d) > 0 and seen(p, d, occluders)]
+                    self.assertEqual(shows[:3], [])
+
+    def test_open_no_iris_shows_under_the_lower_lid(self):
+        for name, face in self.faces.items():
+            for bone in BONES:
+                with self.subTest(name, bone=bone):
+                    at, (side, way, _) = frame(face.model, bone)
+                    up = glbrig.cross(way, side)
+                    iris = [face.corners(n) for n in face.eye_faces(bone)[0]]
+                    skin = [face.corners(n) for n in face.head if face.model.swatches[n].startswith("skin")]
+                    across, height = ([glbrig.dot(glbrig.sub(p, at), axis) for f in iris for p in f] for axis in (side, up))
+                    middle, centre = (min(across) + max(across)) / 2, (min(height) + max(height)) / 2
+                    for u in (middle - .003, middle, middle + .003):
+                        v, hidden, strip = centre, None, 0.0
+                        while v > min(height):
+                            start = tuple(at[k] + side[k] * u + up[k] * v + way[k] * .1 for k in range(3))
+                            back = tuple(-w for w in way)
+                            hits = [t for t in (glbrig.hit(start, back, f) for f in iris) if t is not None and t > 0]
+                            if hits:
+                                point = tuple(start[k] + back[k] * min(hits) for k in range(3))
+                                if not seen(point, way, skin):
+                                    hidden = v if hidden is None else hidden
+                                elif hidden is not None:
+                                    strip = max(strip, hidden - v)
+                            v -= STRIP / 2
+                        self.assertLessEqual(strip, STRIP, "iris under the lower lid")
+
+    def test_the_manifest_says_how_each_person_shuts_them(self):
+        manifest = json.loads((ROOT / "site" / "manifest.json").read_text(encoding="utf-8"))
+        shut = {a["id"]: a["eyelids"] for a in manifest["assets"] if "eyelids" in a}
+        for aid in {name.split("#")[0] for name in self.models}:
+            self.assertEqual(shut.get(aid), {"turn": CLOSE, "shift": 0.0}, aid)
+        self.assertEqual({v["turn"] for k, v in shut.items() if "Dog" in k}, {-CLOSE})
+
     def test_a_shut_lid_is_little_larger_than_the_eye(self):
         for name, face in self.faces.items():
             for bone in BONES:
@@ -225,7 +315,7 @@ class Eyelids(unittest.TestCase):
             for bone in BONES:
                 with self.subTest(name, bone=bone):
                     _, box = face.eye(bone)
-                    at, (side, _, _) = frame(face.model, bone)
+                    at, (side, way, _) = frame(face.model, bone)
                     things = [face.corners(n) for n in face.head if not face.model.swatches[n].startswith("skin")
                               and face.model.swatches[n] != WHITE and not face.of_the_eye(n, box)]
                     things += [face.corners(n) for n in nose(face)]
@@ -234,7 +324,11 @@ class Eyelids(unittest.TestCase):
                     things = [t for t in things if near(at, t, reach)]
                     for degrees in SWEEP:
                         moved = [[turned(p, at, side, degrees) for p in f] for f in lid]
-                        self.assertFalse(any(crosses(f, t) for f in moved for t in things), f"cuts at {degrees} degrees")
+                        cut = [p for f in moved for t in things for p in crossings(f, t)]
+                        if cut:
+                            occluders = moved + [face.corners(n) for n in face.head]
+                            shows = [p for p in cut if any(seen(p, d, occluders) for d in looks(side, way, glbrig.cross(way, side)))]
+                            self.assertEqual(shows[:3], [], f"cuts where it shows at {degrees} degrees")
 
     def test_every_clip_leaves_the_eyes_open(self):
         for name, face in self.faces.items():

@@ -1,5 +1,5 @@
 """The people's eyelids: two bones, eyelid_l and eyelid_r (children of Head), each with a thin cap in the person's own skin and a dark lash line at
-its lower edge. Same names, sense and angle as the dogs' lids.
+its lower edge. The bone names are the dogs'; the closing values are its own (turn CLOSE, no slide), written on the rig for the manifest.
 
 A cap is drawn as it looks shut, lying low over the eye with its outer and upper edges run into the face, and then turned CLOSE degrees about the bone's X
 (across the eye) to where it rests: inside the skull, above and behind the eye. Turned by the same angle it comes back over the eye."""
@@ -16,10 +16,11 @@ LIFT = .0025                    # how far in front of the eye's plane the shut l
 LINE = .0018                    # the most that line stands in front of the plane (kit_body.calm_eye, nordic_body.eye)
 WIDE = 1.3                     # the cap's half width, in half widths of the eye's white
 # (share of the half width, of the reach downwards, of the reach upwards, of LIFT): an almond; the two ends lie on the face and take ENDS instead
-COLUMNS = ((-1.0, 0, 0, 0), (-.9, .55, .7, .7), (-.55, 1.0, .96, 1.0), (0.0, 1.0, 1.0, 1.0), (.55, 1.0, .96, 1.0), (.9, .55, .7, .7), (1.0, 0, 0, 0))
+COLUMNS = ((-1.0, 0, 0, 0), (-.96, .55, .7, .82), (-.55, 1.0, .96, 1.0), (0.0, 1.0, 1.0, 1.0), (.55, 1.0, .96, 1.0), (.96, .55, .7, .82), (1.0, 0, 0, 0))
 LASH = .0022                    # m: the strip along the lower edge that is the lash line
 ENDS = (-1.0, -.5, 0.0, .5, 1.0)             # the rows of the two ends, spread evenly so that no point lies in line with its neighbors
 SINK = .0002                    # m: how far an edge of the lid goes under the face
+BEHIND = .002                   # m: how far behind the face and the eye's plane the wall under the lower edge ends
 STEM = .015                    # the bone's length
 
 
@@ -79,12 +80,25 @@ def add(figure, left, right, colours):
         rows = ((low, lift), (low + LASH, lift), (low * .3, lift), (high * upward * .92, lift), (high * upward, 0.0))
         return [opened(shut(share, rise, LIFT * part)) for rise, part in rows]
 
+    def under(share, down):
+        """The foot of the wall under the lower edge, which closes the gap to the face so that no eye shows from below or from the side."""
+        if abs(share) >= 1.0:
+            p = shut(share, -.35 * high, 0.0)
+        else:
+            p = shut(share, -high * down, 0.0)
+        return opened(Vector((p.x, max(p.y, at.y) + BEHIND, p.z)))
+
     open_grid = [column(*c) for c in COLUMNS]
+    wall = [under(share, down) for share, down, _up, _part in COLUMNS]
+    below = turn(-up)
     for sgn in (1, -1):
         axis = across if sgn > 0 else -mirrored(across)                     # towards +X on both sides, so that one sense shuts both
         pivot = hinge if sgn > 0 else mirrored(hinge)
         figure.lids[NAMES[sgn]] = (pivot, way if sgn > 0 else mirrored(way), axis)
         _cap(figure.s, NAMES[sgn], open_grid if sgn > 0 else [[mirrored(p) for p in c] for c in open_grid], (pivot, axis), sgn, colours, lit)
+        feet = wall if sgn > 0 else [mirrored(p) for p in wall]
+        edge = [c[0] if sgn > 0 else mirrored(c[0]) for c in open_grid]
+        _wall(figure.s, NAMES[sgn], (feet, edge), below if sgn > 0 else mirrored(below), sgn, colours[0], lit)
 
 
 def _cap(s, name, points, hinge, sgn, colours, lit):
@@ -100,6 +114,17 @@ def _cap(s, name, points, hinge, sgn, colours, lit):
             s.aims[len(s.faces) - 1] = middle - axis * middle.dot(axis)
             corners = [s.verts[i] for i in face]
             s.normals[len(s.faces) - 1] = lit(corners) if sgn > 0 else mirrored(lit([mirrored(p) for p in corners]))
+
+
+def _wall(s, name, rows, below, sgn, skin, lit):
+    """The wall from a lid's lower edge back into the head: rows (its foot, the edge), both as they lie open."""
+    feet, edge = ([s.vert(p, name) for p in row] for row in rows)
+    for at in range(len(edge) - 1):
+        face = (feet[at], feet[at + 1], edge[at + 1], edge[at])
+        s.face(face if sgn > 0 else face[::-1], skin)
+        s.aims[len(s.faces) - 1] = below
+        corners = [s.verts[i] for i in face]
+        s.normals[len(s.faces) - 1] = lit(corners) if sgn > 0 else mirrored(lit([mirrored(p) for p in corners]))
 
 
 def rim(figure, outline, plane, lift, hit, colour, bone):
@@ -131,3 +156,4 @@ def bones(rig, lids, grow):
         bone.align_roll(across.cross(way))
         bone.parent = rig.data.edit_bones["Head"]
     bpy.ops.object.mode_set(mode="OBJECT")
+    rig["eyelid_turn"], rig["eyelid_shift"] = CLOSE, 0.0        # how a person's lids shut (common._eyelids)

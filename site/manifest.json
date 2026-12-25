@@ -108021,6 +108021,10 @@
     }
    },
    "variants": [],
+   "eyelids": {
+    "turn": 160.0,
+    "shift": 0.0
+   },
    "paintable": [
     {
      "part": "Suit",
@@ -112221,6 +112225,10 @@
      ]
     }
    ],
+   "eyelids": {
+    "turn": 160.0,
+    "shift": 0.0
+   },
    "paintable": [
     {
      "part": "Shirt",
@@ -112452,6 +112460,10 @@
     }
    },
    "variants": [],
+   "eyelids": {
+    "turn": 160.0,
+    "shift": 0.0
+   },
    "paintable": [
     {
      "part": "Cardigan",
@@ -112699,6 +112711,10 @@
      ]
     }
    ],
+   "eyelids": {
+    "turn": 160.0,
+    "shift": 0.0
+   },
    "paintable": [
     {
      "part": "Shirt",
@@ -112922,6 +112938,10 @@
     }
    },
    "variants": [],
+   "eyelids": {
+    "turn": 160.0,
+    "shift": 0.0
+   },
    "paintable": [
     {
      "part": "Dress",
@@ -113144,6 +113164,10 @@
     }
    },
    "variants": [],
+   "eyelids": {
+    "turn": 160.0,
+    "shift": 0.0
+   },
    "paintable": [
     {
      "part": "Dress",
@@ -113368,6 +113392,10 @@
     }
    },
    "variants": [],
+   "eyelids": {
+    "turn": 160.0,
+    "shift": 0.0
+   },
    "paintable": [
     {
      "part": "Vest",
@@ -113602,6 +113630,10 @@
     }
    },
    "variants": [],
+   "eyelids": {
+    "turn": 160.0,
+    "shift": 0.0
+   },
    "paintable": [
     {
      "part": "Shirt",
@@ -113828,6 +113860,10 @@
    "variants": [
     "GP_FbiAgent_01"
    ],
+   "eyelids": {
+    "turn": 160.0,
+    "shift": 0.0
+   },
    "paintable": [
     {
      "part": "Suit",
@@ -114054,6 +114090,10 @@
    "variants": [
     "GP_FbiAgentF_01"
    ],
+   "eyelids": {
+    "turn": 160.0,
+    "shift": 0.0
+   },
    "paintable": [
     {
      "part": "Suit",
@@ -114289,6 +114329,10 @@
     }
    },
    "variants": [],
+   "eyelids": {
+    "turn": 160.0,
+    "shift": 0.0
+   },
    "paintable": [
     {
      "part": "Suit",
@@ -114522,6 +114566,10 @@
     }
    },
    "variants": [],
+   "eyelids": {
+    "turn": 160.0,
+    "shift": 0.0
+   },
    "paintable": [
     {
      "part": "Shirt",
