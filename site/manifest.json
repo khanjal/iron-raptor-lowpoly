@@ -193466,7 +193466,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 6980,
+   "triangles": 7020,
    "size": [
     2.37,
     2.2,
@@ -193796,7 +193796,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 9592,
+   "triangles": 9834,
    "size": [
     2.525,
     2.84,
@@ -194323,7 +194323,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 8226,
+   "triangles": 8342,
    "size": [
     2.41,
     2.728,
@@ -194780,7 +194780,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 9170,
+   "triangles": 9314,
    "size": [
     2.525,
     2.84,
@@ -195688,7 +195688,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 6092,
+   "triangles": 6140,
    "size": [
     2.47,
     2.57,
@@ -196544,7 +196544,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 5152,
+   "triangles": 5180,
    "size": [
     2.54,
     2.37,
@@ -196938,7 +196938,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 13388,
+   "triangles": 13560,
    "size": [
     2.97,
     3.56,
@@ -197540,7 +197540,7 @@
      "follow": {
       "part": "LadderBed",
       "pin": [
-       0.0,
+       0.46,
        2.75,
        -3.0
       ]
@@ -197566,7 +197566,7 @@
      "follow": {
       "part": "LadderBed",
       "pin": [
-       0.0,
+       0.46,
        2.75,
        -3.0
       ]
@@ -197592,7 +197592,7 @@
      "follow": {
       "part": "LadderBed",
       "pin": [
-       0.0,
+       -0.46,
        2.75,
        -3.0
       ]
@@ -197618,7 +197618,7 @@
      "follow": {
       "part": "LadderBed",
       "pin": [
-       0.0,
+       -0.46,
        2.75,
        -3.0
       ]
@@ -197854,7 +197854,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 10230,
+   "triangles": 10426,
    "size": [
     2.97,
     3.025,
@@ -198413,7 +198413,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 7640,
+   "triangles": 7656,
    "size": [
     2.81,
     2.67,

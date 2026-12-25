@@ -72,9 +72,9 @@ def lift_rams(p, pivot):
     rest = RAM_FOOT[0] - RAM_HEAD[0]
     swing = 180.0 - math.degrees(math.atan2(dz, dy))
     stretch = math.hypot(dy, dz) - rest
-    follow = {"part": "LadderBed", "pin": [0.0, *RAM_HEAD]}
     for s, side in ((1, "L"), (-1, "R")):
         x, ram = s * RAM_X, f"Ram_{side}"
+        follow = {"part": "LadderBed", "pin": [x, *RAM_HEAD]}          # its own side's pin: the viewer measures from the cylinder's pivot
         with p.part(ram, pivot=(x, *RAM_FOOT), kind=fv.HINGE, axis="x", limit=-round(swing, 2), on="Turntable", follow=follow):
             fv._rod(p, fv.DARK, (x, *RAM_FOOT), (x, RAM_FOOT[0] - 1.0, RAM_FOOT[1]), 0.08)
         with p.part(f"RamRod_{side}", pivot=(x, RAM_FOOT[0] - 0.3, RAM_FOOT[1]), kind="slide", axis="y", limit=-round(stretch, 3),

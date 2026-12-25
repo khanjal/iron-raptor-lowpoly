@@ -50,7 +50,7 @@ No red cross on white, no Star of Life (both protected, although the specificati
 
 Doors that open, cabs with seats and wheel, a walk-in patient room with stretcher and bench, roll-up or hinged compartments that hold
 things, an engine under the bonnet or a tilting cab, each warning lamp its own node (`vehicle_lamps`; L, R, C grouping is not enough
-if the game flashes them singly), and a ladder whose turntable turns, whose bed lifts and whose two fly sections slide out (about 30 m
+if an engine flashes them singly), and a ladder whose turntable turns, whose bed lifts and whose two fly sections slide out (about 30 m
 extended). Budget 7,000 to 14,000 triangles.
 
 ## The models
@@ -66,7 +66,7 @@ the wheel arch.
 | Pumper | 4 wheels, 4 cab doors, engine hatch, 8 lockers, 5 seats; pump panel, hose bed, ground ladders, suction hoses | frame rails |
 | Ladder | pumper's cab; tandem rear; Turntable (turns), LadderBed (lifts, rides on it), Fly_1 and Fly_2 (slide), 4 Outriggers (slide) with 4 drop Jacks, 2 lift rams (cylinder and rod, following the bed), 8 lockers | torque box to the frame |
 | Tanker | bonneted 2-door cab, hood, tandem rear; oval tank with FIRE, 4 low lockers, walkways, suction hose, dump valve | tank on saddles |
-| Brush | bonneted cab, flat bed, white tank, pump, HoseReel (turns), 4 lockers, brush guard | bed on frame posts |
+| Brush | bonneted cab, flat bed, white tank, pump, HoseReel (turns), 2 lockers, brush guard | bed on frame posts |
 | Chief | the deputy's SUV in red with white roof, FIRE cut into the front doors | agency cars' platform |
 | 1970s | V8 hood, 2-door cab, raised rear roof with windows, 2 rear doors, stretcher, fins, chrome, beacons | frame rails |
 | 1950s | rounded hood (two side-opening halves) and fenders, open cab with 2 doors, dash, pedals and glove box, Bell on the bumper (swings), 2 lockers, running boards, round rear fenders, pump panel, hose bed | frame rails |

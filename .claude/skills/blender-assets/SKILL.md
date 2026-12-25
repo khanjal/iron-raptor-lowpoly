@@ -234,6 +234,8 @@ On the floor is on the floor too: wheels, feet and bases at z = 0.
 - **A shut door touches only its frame; an open one clears the wall with its handle.** A 6 mm frame on a flat leaf cut into the hinges and the stop, and handles ran into a side wall at 95 degrees; pictures show neither, so run the swing test, and hinge a corner door on the side away from the wall.
 - **A wheel well is a closed box.** A lining one face thick shows from the road and is not there from inside: tyres and road showed in ambulance rooms and cab footwells. Cast rays down and out at each wheel from inside, faces seen from behind not counted (`test_no_tyre_shows_from_inside_a_wheel_well` in `tests/test_rescue.py`).
 - **A raised roof meets the roof under it all the way, and nothing runs through a locker.** A sloped roof over a cab roof left a see-through triangle each side, and a hose bed's floor crossed two shut locker doors (`test_no_daylight_under_a_raised_roof`, `test_nothing_runs_into_a_shut_locker_door`).
+- **The gap under a shut door, and a colour that goes right through a wall.** A missing sill left a slit under the 1950s cab doors, straight through the truck; stripes built as full-thickness boxes striped the rooms inside, so only a skin of the wall takes the stripe (`rescue_parts.faced`; `test_no_daylight_under_a_side_door`, `test_no_stripe_shows_inside`).
+- **A follower's pin is on its own side.** One shared pin at x = 0 for two rams at x = ±0.46 made the viewer lift them 4 degrees short, the rod 137 mm off its pin; a test that "corrected" the x hid it. Test with the data as it is (`test_the_rod_ends_stay_on_their_pins`).
 
 ### Flicker and shared planes
 

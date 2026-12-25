@@ -106,7 +106,7 @@ def rear_doors(p, hw, y1, floor, z_top, body, stripes, half, win=None):
     fv.span(p, body, -half - fv.GAP, half + fv.GAP, y1 - rp.WALL + 0.001, y1 - 0.002, z0 - 0.061, z0 - 0.003)        # the sill
     for s, side in ((1, "L"), (-1, "R")):
         for lo, hi, colour in rp.bands(z0 - 0.06, z_top + 0.001, stripes, body):             # the corner posts
-            fv.span(p, colour, s * (half + fv.GAP), s * hw, y1 - rp.WALL, y1, lo, hi)
+            rp.faced(p, colour, body, (s * (half + fv.GAP), s * hw), (y1 - rp.WALL, y1), (lo, hi))
         fv.span(p, fv.BLK, s * (half - 0.022), s * (half + 0.02), y1 - rp.SKIN - 0.012, y1 - rp.SKIN - 0.002, z0, z_top)
         role, pivot = f"RearDoor_{side}", (s * (half + 0.004), y1 + 0.014, (z0 + z_top) / 2)
         with p.part(role, pivot=pivot, kind=fv.HINGE, axis="z", limit=-100.0 * s):
@@ -115,7 +115,7 @@ def rear_doors(p, hw, y1, floor, z_top, body, stripes, half, win=None):
                 fv.span(p, fv.BLK, -0.014, 0.014, y1 - rp.SKIN - 0.012, y1 - rp.SKIN - 0.001, z0 + 0.025, z_top - 0.025)
             for lo, hi, colour in rp.bands(z0, z_top - fv.GAP, stripes, body):
                 for a, b in [(a, b) for a, b in ((lo, min(hi, win[0])), (max(lo, win[1]), hi)) if b > a]:
-                    fv.span(p, colour, s * 0.0015, s * half, y1 - rp.SKIN, y1, a, b)
+                    rp.faced(p, colour, body, (s * 0.0015, s * half), (y1 - rp.SKIN, y1), (a, b))
             for x0, x1 in ((0.0015, 0.16), (half - 0.14, half)):
                 fv.span(p, body, s * x0, s * x1, y1 - rp.SKIN, y1, *win)
             quad = [(s * x, y1 - 0.012, z) for x, z in ((0.16, win[0]), (half - 0.14, win[0]), (half - 0.14, win[1]), (0.16, win[1]))]
@@ -181,7 +181,7 @@ def module(p, hw, y0, y1, floor, z_top, paint, rear_y, r, lockers):
         fv.span(p, fv.DARK, -(hw - 0.3), -(hw - 0.33), y, y + 0.03, 0.30, floor)
         fv.span(p, fv.DARK, -(hw - 0.31), -0.42, y, y + 0.03, 0.40, 0.46)
     for lo, hi, colour in rp.bands(floor - 0.08, z_top, stripes, body):               # the front wall
-        fv.span(p, colour, -hw + rp.WALL - 0.001, hw - rp.WALL + 0.001, y0 + 0.001, y0 + rp.WALL, lo, hi)
+        rp.faced(p, colour, body, (-hw + rp.WALL - 0.001, hw - rp.WALL + 0.001), (y0 + rp.WALL, y0 + 0.001), (lo, hi))
     half = hw - 0.22
     rear_doors(p, hw, y1, floor, z_word - 0.04, body, stripes, half)
     fv.span(p, body, -hw, hw, y1 - rp.WALL, y1 - 0.001, floor - 0.2, floor - 0.08)

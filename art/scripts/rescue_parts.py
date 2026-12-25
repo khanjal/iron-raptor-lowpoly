@@ -3,6 +3,8 @@
 -Y is forward, +X the driver's side (role names keep L for +X). Sizes are in docs/assets/briefs/fire-ems.md.
 """
 
+import math
+
 from mathutils import Vector as V
 from mathutils.geometry import tessellate_polygon
 
@@ -32,6 +34,7 @@ OFF_FACE = 0.15                       # m: how far the light stands off its lens
 ARCH_GAP = 0.075                      # between a tyre and its arch
 WALL = 0.05
 SKIN = 0.04                           # a flush door's thickness
+FILM = 0.004                          # a stripe's depth in a wall: the face inside stays plain
 
 
 # ----- lettering -------------------------------------------------------------------------------------------------------------------
@@ -117,15 +120,29 @@ def bands(z0, z1, stripes, base):
     return [(lo, hi, next((c for a, b, c in stripes if a < (lo + hi) / 2 < b), base)) for lo, hi in zip(cuts, cuts[1:])]
 
 
-def _strip(p, s, hw, y0, y1, za, zb, colour, holes):
+def faced(p, colour, base, x, y, z):
+    """A piece of wall from x[0], y[0] to x[1], y[1], the second of its thin axis the outer side. In a colour that is not the body's (a
+    stripe) only its outer FILM takes it: inside it is the body's colour."""
+    box = [list(x), list(y), list(z)]
+    if colour != base:
+        thin = 0 if abs(x[1] - x[0]) < abs(y[1] - y[0]) else 1
+        inner, outer = box[thin]
+        skin = outer - math.copysign(FILM, outer - inner)
+        box[thin] = [inner, skin]
+        fv.span(p, base, *box[0], *box[1], *box[2])
+        box[thin] = [skin, outer]
+    fv.span(p, colour, *box[0], *box[1], *box[2])
+
+
+def _strip(p, s, hw, y0, y1, za, zb, colour, base, holes):
     """One level strip of a wall, broken at the openings it crosses."""
     at = y0
     for a, b in sorted((a, b) for a, b, c, d in holes if c < (za + zb) / 2 < d):
         if a > at:
-            fv.span(p, colour, s * (hw - WALL), s * hw, at, a, za, zb)
+            faced(p, colour, base, (s * (hw - WALL), s * hw), (at, a), (za, zb))
         at = max(at, b)
     if at < y1:
-        fv.span(p, colour, s * (hw - WALL), s * hw, at, y1, za, zb)
+        faced(p, colour, base, (s * (hw - WALL), s * hw), (at, y1), (za, zb))
 
 
 def wall(p, s, hw, y0, y1, z0, z1, base, holes=(), stripes=()):
@@ -134,7 +151,7 @@ def wall(p, s, hw, y0, y1, z0, z1, base, holes=(), stripes=()):
     for lo, hi, colour in bands(z0, z1, stripes, base):
         cuts = sorted({lo, hi} | {z for _, _, a, b in holes for z in (a, b) if lo < z < hi})
         for za, zb in zip(cuts, cuts[1:]):
-            _strip(p, s, hw, y0, y1, za, zb, colour, holes)
+            _strip(p, s, hw, y0, y1, za, zb, colour, base, holes)
     for a, b, c, d in holes:
         for ya, yb, za, zb in ((a - 0.02, a + 0.022, c, d), (b - 0.022, b + 0.02, c, d), (a, b, c - 0.02, c + 0.022),
                                (a, b, d - 0.022, d + 0.02)):
@@ -191,7 +208,7 @@ def flush_door(p, role, s, hw, y0, y1, z0, z1, base, stripes=(), **opts):
             if window:
                 parts = [(a, b) for a, b in ((lo, min(hi, window[0])), (max(lo, window[1]), hi)) if b > a]
             for a, b in parts:
-                fv.span(p, colour, s * (hw - SKIN), s * hw, ya, yb, a, b)
+                faced(p, colour, base, (s * (hw - SKIN), s * hw), (ya, yb), (a, b))
         if window:
             for a, b in ((ya, ya + 0.09), (yb - 0.09, yb)):
                 fv.span(p, base, s * (hw - SKIN), s * hw, a, b, window[0], window[1])
@@ -419,7 +436,7 @@ def _cab_side(p, s, side, body, stripes, c):
             window, limit=70.0, mirror_at=(fv.BLK, hw + 0.11, door0 + 0.1, z_belt - 0.14), extra=partial(_cab_paint, stripes=stripes, hw=hw, door0=door0, z_belt=z_belt), sides=8)
     fv.screen_pillar(p, body, s, screen, wide, ((win[0], door0 + 0.12, z_belt), (win[1], door0 + 0.38, top)), 0.06)
     for lo, hi, colour in bands(zb - 0.1, z_roof - 0.02, stripes, body):         # the post behind the door
-        fv.span(p, colour, s * (hw - 0.09 if lo > z_belt - 0.2 else hw - 0.07), s * hw, door1 + 0.003, y_back, lo, min(hi, z_belt))
+        faced(p, colour, body, (s * (hw - 0.09 if lo > z_belt - 0.2 else hw - 0.07), s * hw), (door1 + 0.003, y_back), (lo, min(hi, z_belt)))
     fv.span(p, body, s * (win[1] - 0.04), s * post, door1 - 0.05, y_back, z_belt - 0.01, z_roof - 0.001)
     fv.span(p, body, s * (win[1] - 0.05), s * rail, y_cowl + 0.3, y_back, top + 0.022, z_roof + 0.001)
     fv.span(p, body, s * (hw - 0.075), s * (hw - 0.005), y_cowl - 0.001, door1 + 0.01, zb - 0.1, zb - 0.0004)

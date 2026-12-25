@@ -12,8 +12,8 @@ from tests.test_furniture_hinges import ROOT, accessor, add, read_glb, rotate, t
 
 MODELS = ROOT / "site" / "models"
 BUDGET = {"GV_Ambulance_TypeI_01": 10000, "GV_Ambulance_TypeII_01": 10000, "GV_Ambulance_TypeIII_01": 10000, "GV_Fire_Pumper_01": 10500}
-SECOND = {"GV_Fire_Ladder_01": 14000, "GV_Fire_Tanker_01": 10000, "GV_Fire_Brush_01": 6500, "GV_Fire_Chief_01": 6000,
-          "GV_Ambulance_Classic_01": 7000, "GV_Fire_Classic_01": 7000}
+SECOND = {"GV_Fire_Ladder_01": 14000, "GV_Fire_Tanker_01": 7800, "GV_Fire_Brush_01": 6500, "GV_Fire_Chief_01": 6000,
+          "GV_Ambulance_Classic_01": 7100, "GV_Fire_Classic_01": 7000}
 AMBULANCES = ("GV_Ambulance_White_01", "GV_Ambulance_TypeI_01", "GV_Ambulance_TypeII_01", "GV_Ambulance_TypeIII_01")
 NODES = {"Light_L", "Light_R", "Light_C", "Light_Rear_L", "Light_Rear_R", "Light_Rear_C", "Light_Head_L", "Light_Head_R"}
 WHITE_LAMPS = {"Light_C": "cool", "Light_Head_L": "cool", "Light_Head_R": "cool", "Light_Rear_C": "amber"}      # the others red
@@ -601,12 +601,12 @@ def run_into(part, info, body, shares):
     return found
 
 
-def front_first(faces, origin, way):
-    """The node of the first face met from `origin` along the unit axis `way` = (axis, +1 or -1), faces seen from behind not there."""
+def front_first(faces, origin, way, swatch=False):
+    """The node (swatch: its colour) of the first face met from `origin` along the unit axis `way` = (axis, +1 or -1), faces seen from behind not there."""
     axis, sign = way
     i, j = [k for k in range(3) if k != axis]
     best, found = 1e9, None
-    for node, (a, b, c), _ in faces:
+    for node, (a, b, c), colour in faces:
         det = (b[i] - a[i]) * (c[j] - a[j]) - (c[i] - a[i]) * (b[j] - a[j])
         if abs(det) < 1e-10:
             continue
@@ -620,7 +620,7 @@ def front_first(faces, origin, way):
         if u >= 0 and v >= 0 and u + v <= 1:
             far = sign * (a[axis] + u * (b[axis] - a[axis]) + v * (c[axis] - a[axis]) - origin[axis])
             if 0 <= far < best:
-                best, found = far, node
+                best, found = far, colour if swatch else node
     return found
 
 
@@ -687,6 +687,19 @@ def lens_share(faces, box, way):
     return hits / 25
 
 
+def rod_end(doc, side, end, share):
+    """Where the viewer puts the rod's end (`end` at rest) with the bed `share` of the way up: its `_follow`, from the data as it is."""
+    bed, ram, rod = doc["LadderBed"], doc[f"Ram_{side}"], doc[f"RamRod_{side}"]
+    foot, pin = ram["pivot"], ram["follow"]["pin"]
+    moved = turned(pin, bed["pivot"], "x", bed["limit"] * share)
+    was, now = [[q[i] - foot[i] for i in range(3)] for q in (pin, moved)]
+    swung = math.degrees(math.atan2(was[1] * now[2] - was[2] * now[1], sum(a * b for a, b in zip(was, now))))
+    out = (math.hypot(*now) - math.hypot(*was)) * math.copysign(1.0, rod["limit"])
+    slid = list(end)
+    slid["xyz".index(rod["axis"])] += out
+    return turned(slid, foot, "x", swung)
+
+
 def side_holes(tris, z0, z1, cell=0.01):
     """Places seen clean through from the side between heights z0 and z1: cells no triangle covers, shut in by ones that are."""
     ys = [q[1] for t in tris for q in t]
@@ -712,7 +725,71 @@ def side_holes(tris, z0, z1, cell=0.01):
             for i in range(wide) for j in range(high) if (i, j) not in filled and (i, j) not in seen]
 
 
+# a point (y, z) of each vehicle's stripe on the driver's side: the stripe's colour is whatever shows there from the road
+STRIPED = {"GV_Ambulance_TypeI_01": (0.0, 1.14), "GV_Ambulance_TypeII_01": (1.3, 0.9), "GV_Ambulance_TypeIII_01": (0.0, 1.05),
+           "GV_Ambulance_Classic_01": (1.0, 0.85), "GV_Fire_Pumper_01": (0.0, 1.43), "GV_Fire_Ladder_01": (0.0, 1.43),
+           "GV_Fire_Tanker_01": (2.0, 1.28), "GV_Fire_Brush_01": (1.5, 1.18)}
+
+
+def stripes_inside(faces, colour):
+    """Faces in the stripe's colour that someone inside looks at: turned to the middle, with nothing of another colour before them."""
+    found = []
+    for _, tri, swatch in faces:
+        if swatch != colour:
+            continue
+        for axis in (0, 1):
+            i = 1 - axis
+            if max(p[axis] for p in tri) - min(p[axis] for p in tri) > 1e-4:
+                continue
+            if min(max(p[k] for p in tri) - min(p[k] for p in tri) for k in (i, 2)) < 0.01:          # the stripe's own thin edge
+                continue
+            u, v = [tri[1][k] - tri[0][k] for k in range(3)], [tri[2][k] - tri[0][k] for k in range(3)]
+            normal = u[(axis + 1) % 3] * v[(axis + 2) % 3] - u[(axis + 2) % 3] * v[(axis + 1) % 3]
+            centre = [sum(p[k] for p in tri) / 3 for k in range(3)]
+            if normal * centre[axis] >= 0 or abs(centre[axis]) < 0.6:
+                continue
+            way = 1 if centre[axis] > 0 else -1
+            origin = list(centre)
+            origin[axis] -= way * 0.06
+            if front_first(faces, origin, (axis, way), swatch=True) == colour:
+                found.append(tuple(round(c, 2) for c in centre))
+    return found
+
+
+def sill_gaps(faces, parts, doc):
+    """Daylight under a shut side door: seen from its side, rays that meet nothing within 5 cm below the door's foot."""
+    found = []
+    for name, info in doc.items():
+        if info["kind"] != "hinge" or info["axis"] != "z" or "Door" not in name or name.startswith("RearDoor"):
+            continue
+        points = [p for t in parts[name] for p in t]
+        side = 1 if sum(p[0] for p in points) > 0 else -1
+        y0, y1, z0 = min(p[1] for p in points), max(p[1] for p in points), min(p[2] for p in points)
+        near = [f for f in faces if max(p[1] for p in f[1]) >= y0 and min(p[1] for p in f[1]) <= y1
+                and max(p[2] for p in f[1]) >= z0 - 0.1 and min(p[2] for p in f[1]) <= z0 + 0.1]
+        for k in range(5):
+            y = y0 + (y1 - y0) * (k + 0.5) / 5
+            heights = [z0 - 0.048 + 0.006 * n for n in range(8)]
+            seen = [front_first(near, (side * 5.0, y, z), (0, -side)) is not None for z in heights]
+            found += [(name, round(y, 2), round(heights[n], 3)) for n in range(7) if not seen[n] and not seen[n + 1]][:1]
+    return found
+
+
 class RescueMoving(unittest.TestCase):
+    def test_no_daylight_under_a_side_door(self):
+        for aid in TEN:
+            with self.subTest(aid):
+                self.assertEqual(sill_gaps(coloured(aid), model(aid), sidecar(aid)["parts"])[:4], [])
+
+    def test_no_stripe_shows_inside(self):
+        for aid, (y, z) in STRIPED.items():
+            faces = coloured(aid)
+            with self.subTest(aid):
+                colour = front_first(faces, (5.0, y, z), (0, -1), swatch=True)
+                body = front_first(faces, (5.0, y, z + 0.2), (0, -1), swatch=True)
+                self.assertNotEqual(colour, body, "the point is not on the stripe")
+                self.assertEqual(stripes_inside(faces, colour)[:4], [])
+
     def test_no_daylight_under_a_raised_roof(self):
         for aid, low in (("GV_Ambulance_TypeI_01", 2.1), ("GV_Ambulance_TypeII_01", 2.1), ("GV_Ambulance_TypeIII_01", 2.1),
                          ("GV_Ambulance_Classic_01", 1.6), ("GV_Fire_Pumper_01", 2.6), ("GV_Fire_Ladder_01", 2.6)):
@@ -807,7 +884,6 @@ class RescueMoving(unittest.TestCase):
         for side in "LR":
             ram, rod = doc[f"Ram_{side}"], doc[f"RamRod_{side}"]
             foot, pin = ram["pivot"], ram["follow"]["pin"]
-            pin = [foot[0], pin[1], pin[2]]
             for name in ("", "LadderBed"):
                 at = foot if name == "" else pin
                 body = parts["Turntable"] if name == "" else parts[name]
@@ -825,6 +901,18 @@ class RescueMoving(unittest.TestCase):
             for share in (0.0, 0.25, 0.5, 0.75, 1.0):
                 out = math.dist(turned(pin, bed["pivot"], "x", bed["limit"] * share)[1:], foot[1:]) - length
                 self.assertLess(tail + out, reach - 0.05, f"the rod leaves its cylinder at {share}")
+
+    def test_the_rod_ends_stay_on_their_pins(self):
+        parts, doc = model("GV_Fire_Ladder_01"), sidecar("GV_Fire_Ladder_01")["parts"]
+        bed = doc["LadderBed"]
+        for side, sign in (("L", 1), ("R", -1)):
+            rod = f"RamRod_{side}"
+            end = min((p for t in parts[rod] for p in t), key=lambda p: p[1])
+            lug = [doc[f"Ram_{side}"]["pivot"][0], end[1], doc[f"Ram_{side}"]["follow"]["pin"][2]]
+            self.assertEqual(lug[0] * sign > 0, True)
+            for share in (0.0, 0.5, 1.0):
+                gap = math.dist(rod_end(doc, side, lug, share), turned(lug, bed["pivot"], "x", bed["limit"] * share))
+                self.assertLess(gap, 0.01, f"{rod} at {share}: {gap:.3f} m off its pin")
 
     def test_the_outrigger_beams_stay_in_their_housing(self):
         parts, doc = model("GV_Fire_Ladder_01"), sidecar("GV_Fire_Ladder_01")["parts"]

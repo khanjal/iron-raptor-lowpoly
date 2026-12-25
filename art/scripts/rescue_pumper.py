@@ -50,9 +50,9 @@ def _cab_wall(p, s, screen, wide):
     fv.screen_pillar(p, RED, s, screen, wide, ((HW - 0.045, CAB_FRONT[0] + 0.07, BELT), (HW - 0.09, CAB_FRONT[0] + 0.26, TOP - 0.08)), 0.07)
     rp.skirt(p, s, HW, y0, CAB_FRONT[0] - 0.035, 0.62, 0.95, RED)
     for lo, hi, colour in rp.bands(0.95, BELT - 0.14, STRIPE, RED):
-        fv.span(p, colour, s * (HW - 0.06), s * HW, y0, CAB_FRONT[0] - 0.035, lo, hi)
+        rp.faced(p, colour, RED, (s * (HW - 0.06), s * HW), (y0, CAB_FRONT[0] - 0.035), (lo, hi))
         for a, b in ((CAB_FRONT[1] + 0.003, CAB_REAR[0] - 0.029), (CAB_REAR[1] + 0.003, CAB_Y1)):
-            fv.span(p, colour, s * (HW - 0.06), s * HW, a, b, lo, hi)
+            rp.faced(p, colour, RED, (s * (HW - 0.06), s * HW), (a, b), (lo, hi))
     for a, b in ((y0, CAB_FRONT[0] - 0.035), (CAB_FRONT[1] + 0.003, CAB_REAR[0] - 0.029), (CAB_REAR[1] + 0.003, CAB_Y1)):
         rings = [[(s * (HW - 0.06), y, BELT - 0.14), (s * HW, y, BELT - 0.14), (s * (HW - 0.042), y, BELT), (s * (HW - 0.061), y, BELT)]
                  for y in (a, b)]

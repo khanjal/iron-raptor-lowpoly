@@ -189,6 +189,9 @@ def _old_cab(p, y_cowl):
         fv.span(p, RED, s * 0.81, s * 0.97, y_cowl, y_cowl + 0.29, 0.66, 1.45)
         fv.span(p, fv.BLK, s * 0.905, s * 0.915, y_cowl + 0.27, y_cowl + 0.33, 0.66, 1.42)          # behind the hinge
     fv.span(p, fv.FLOOR, -0.95, 0.95, y_cowl + 0.29, -0.25, 0.74, 0.8)
+    for s in (-1, 1):                                                             # the sill under each door, and the lip behind their seam
+        fv.span(p, RED, s * 0.9, s * 0.97, y_cowl + 0.289, -0.449, 0.66, 0.72)
+        fv.span(p, fv.BLK, s * 0.918, s * 0.928, y_cowl + 0.29, -0.45, 0.714, 0.74)
     screen = ((y_cowl + 0.08, 1.63), (y_cowl + 0.2, 2.2))
     for s, side in ((1, "L"), (-1, "R")):
         for x in (s * 0.02, s * 0.76):
