@@ -483,7 +483,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2108,
+   "triangles": 2204,
    "size": [
     0.802,
     1.547,
@@ -505,6 +505,10 @@
     }
    },
    "variants": [],
+   "eyelids": {
+    "turn": -160.0,
+    "shift": 0.023
+   },
    "paintable": [
     {
      "part": "Coat",
@@ -591,7 +595,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2036,
+   "triangles": 2132,
    "size": [
     0.397,
     1.214,
@@ -613,6 +617,10 @@
     }
    },
    "variants": [],
+   "eyelids": {
+    "turn": -160.0,
+    "shift": 0.017
+   },
    "paintable": [
     {
      "part": "Coat",
@@ -792,7 +800,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 1772,
+   "triangles": 1868,
    "size": [
     0.617,
     2.23,
@@ -814,6 +822,10 @@
     }
    },
    "variants": [],
+   "eyelids": {
+    "turn": -160.0,
+    "shift": 0.024
+   },
    "paintable": [
     {
      "part": "Coat",
@@ -920,7 +932,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 1668,
+   "triangles": 1764,
    "size": [
     0.627,
     0.91,
@@ -942,6 +954,10 @@
     }
    },
    "variants": [],
+   "eyelids": {
+    "turn": -160.0,
+    "shift": 0.011
+   },
    "paintable": [
     {
      "part": "Coat",
@@ -1015,7 +1031,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 1818,
+   "triangles": 1914,
    "size": [
     0.576,
     0.889,
@@ -1037,6 +1053,10 @@
     }
    },
    "variants": [],
+   "eyelids": {
+    "turn": -160.0,
+    "shift": 0.01
+   },
    "paintable": [
     {
      "part": "Wool",
@@ -3529,7 +3549,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2146,
+   "triangles": 2242,
    "size": [
     0.164,
     0.427,
@@ -3547,6 +3567,10 @@
     "GN_CatTuxedo_faceted_01",
     "GN_CatSiamese_faceted_01"
    ],
+   "eyelids": {
+    "turn": -160.0,
+    "shift": 0.008
+   },
    "paintable": [
     {
      "part": "Light patches",
@@ -3619,7 +3643,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2650,
+   "triangles": 2746,
    "size": [
     0.105,
     0.228,
@@ -3633,6 +3657,10 @@
     "Walk"
    ],
    "variants": [],
+   "eyelids": {
+    "turn": -160.0,
+    "shift": 0.009
+   },
    "paintable": [
     {
      "part": "Coat",
@@ -3716,7 +3744,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2194,
+   "triangles": 2290,
    "size": [
     0.16,
     0.471,
@@ -3734,6 +3762,10 @@
     "GN_CatTuxedo_faceted_01",
     "GN_CatCalico_faceted_01"
    ],
+   "eyelids": {
+    "turn": -160.0,
+    "shift": 0.0175
+   },
    "paintable": [
     {
      "part": "Points",
@@ -3806,7 +3838,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2602,
+   "triangles": 2698,
    "size": [
     0.164,
     0.428,
@@ -3824,6 +3856,10 @@
     "GN_CatCalico_faceted_01",
     "GN_CatSiamese_faceted_01"
    ],
+   "eyelids": {
+    "turn": -160.0,
+    "shift": 0.008
+   },
    "paintable": [
     {
      "part": "Stripes",
@@ -3908,7 +3944,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2106,
+   "triangles": 2202,
    "size": [
     0.164,
     0.427,
@@ -3926,6 +3962,10 @@
     "GN_CatCalico_faceted_01",
     "GN_CatSiamese_faceted_01"
    ],
+   "eyelids": {
+    "turn": -160.0,
+    "shift": 0.008
+   },
    "paintable": [
     {
      "part": "Coat",
@@ -10671,7 +10711,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2302,
+   "triangles": 2398,
    "size": [
     0.198,
     0.629,
@@ -10685,6 +10725,10 @@
     "Walk"
    ],
    "variants": [],
+   "eyelids": {
+    "turn": -160.0,
+    "shift": 0.008
+   },
    "paintable": [
     {
      "part": "Coat",

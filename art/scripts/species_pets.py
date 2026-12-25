@@ -287,6 +287,10 @@ def _letter_m(d):
     return [(middle, look, "C"), (side, look, "C")]
 
 
+# how far each cat's open lid is set back into its head, cm (pet_lids)
+_CAT_LIDS = {"CatTabby": 0.8, "CatTuxedo": 0.8, "CatCalico": 0.8, "CatSiamese": 1.75, "CatKitten": 0.9}
+
+
 def make_cat(name, size=1.0, pattern="solid", c1="orange_cat", c2="paint_white", c3="dark_brown", iris="corn_green", **build):
     """A house cat, 0.27 m to the back at size 1. pattern: solid, tabby, tuxedo, calico or siamese; c1, c2, c3: its colours; build: _cat_drawing's arguments.
     Stylised (docs/assets/briefs/animals.md, "Stylised"): a head as wide as the body with cheeks, tall ears and big eyes on planes that look forward and out."""
@@ -302,6 +306,7 @@ def make_cat(name, size=1.0, pattern="solid", c1="orange_cat", c2="paint_white",
     if pattern == "solid" and c1 == "black" or pattern == "tuxedo":
         d["eyes"]["rim_c"] = "R"
     colours["R"] = "rubber"
+    d["eyes"].update(lids=_CAT_LIDS.get(name, 0.8), any_fur=True, own_fur=pattern == _CALICO, lid_proud=0.4, lid_edge=0.17)
     colours["M"] = "pink" if pattern == "solid" and c1 == "black" else "rubber_b"            # the mouth: a dark line would not show on a black cat
     coat = dict(_CAT_COATS[pattern])
     coat["head"] = [coat["head"][i] for i in _HEAD_ROWS]

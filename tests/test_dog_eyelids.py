@@ -1,8 +1,9 @@
-"""The dogs' eyelids (art/scripts/pet_lids.py): two bones under the head, a round cap for each eye. Open, the lid is turned down and set back inside
+"""The animals' eyelids (art/scripts/pet_lids.py): two bones under the head, a cap for each eye. Open, the lid is turned down and set back inside
 the skull and the eye is bare; turned CLOSE degrees about the bone's X axis and slid forward by the bone's length (the manifest's `eyelids`) it
-covers the eye, no larger than 1.15 of it. Shut all through Sleep, shutting at the end of LieDown, open in every other clip; no vertex moves in
-steps on the way down."""
+covers the eye, no larger than 1.15 of it. The dogs shut them all through Sleep and at the end of LieDown; every other clip, and every clip of an
+animal that has neither, holds them open; no vertex moves in steps on the way down."""
 
+import json
 import math
 import sys
 import unittest
@@ -13,17 +14,28 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from aliendepth import _nearest  # noqa: E402
 from fastskin import Skinning  # noqa: E402
 from peoplerig import ROOT, Skinned, surfaces  # noqa: E402
-from tests.test_dog_rest import ASSETS, DOGS  # noqa: E402
+from tests.test_dog_rest import DOGS  # noqa: E402
 from tests.test_planted_feet import depth  # noqa: E402
 
 CLOSE = -160.0                 # degrees, about each lid bone's +X
 BONES = ("eyelid_l", "eyelid_r")
+# the animals that only carry the lids (they have no clip that shuts them), with the colours their eyes are drawn in
+CAT_INKS = ("rubber", "enamel_white")
+OTHERS = {
+    "GN_Horse_faceted_01": ("shadow", "enamel_white"), "GN_Cow_faceted_01": (*CAT_INKS, "bark"), "GN_Pig_faceted_01": (*CAT_INKS, "fabric_pink"),
+    "GN_Goat_faceted_01": (*CAT_INKS, "paint_yellow"), "GN_Sheep_faceted_01": (*CAT_INKS, "paint_yellow"),
+    "GN_Fox_faceted_01": (*CAT_INKS, "paint_yellow"), "GN_CatTabby_faceted_01": (*CAT_INKS, "corn_green"),
+    "GN_CatCalico_faceted_01": (*CAT_INKS, "corn_green"), "GN_CatTuxedo_faceted_01": (*CAT_INKS, "paint_yellow"),
+    "GN_CatSiamese_faceted_01": (*CAT_INKS, "tile_blue"), "GN_CatKitten_faceted_01": (*CAT_INKS, "tile_blue"),
+}
+PAINTED = tuple(a for a in OTHERS if "_Cat" in a)          # eyes that are colour in the head's own faces
+ASSETS = {a["id"]: a for a in json.loads((ROOT / "site" / "manifest.json").read_text(encoding="utf-8"))["assets"] if a["id"] in (*DOGS, *OTHERS)}
 LID_TRIANGLES = 96             # both lids
 SHUTTING = 0.7                 # of LieDown: the eyes are still open here
 SKIN = 0.0001                  # metres: a point of a hidden lid may lie this far proud of the skin
 BROW = 0.001                   # metres: how far out of the head a lid on its way may stand above where it reaches shut
 WIDEST = 1.15                  # the shut cap's radius, as a share of the eye's
-TWO_COLOURS = ("GN_DogStray_faceted_01",)        # a dark patch over one eye
+TWO_COLOURS = ("GN_DogStray_faceted_01", "GN_CatCalico_faceted_01")        # a dark patch over one eye
 OFF = 0.5                      # degrees
 EYE = 0.035                    # metres: an eye's parts are this near the line its lid looks along (a dog as drawn, before its scale)
 TILTS = (0.0, 20.0, -20.0)     # degrees off that line, across and up: where the eye is looked at from
@@ -91,10 +103,10 @@ def angles(model, clip, bone):
 
 
 class Eyes:
-    """One dog's lids, eyes and head."""
+    """One animal's lids, eyes and head. inks: the colours of an eye that is not a dog's; painted: the eye is colour on the head."""
 
-    def __init__(self, model, scale, shift):
-        self.model, self.shift = model, shift
+    def __init__(self, model, scale, shift, inks=None, painted=False):
+        self.model, self.shift, self.painted = model, shift, painted
         pieces = surfaces(model, lambda i: i)
         head = [p for p in pieces if model.lead[min(p)] == "Head"]
         self.head = max(head, key=len)
@@ -109,7 +121,13 @@ class Eyes:
             behind = tuple(a - w * 0.03 for a, w in zip(seat, way))          # the eye reaches back into the head, past a short hinge
             eye = [p for p in head if p is not self.head
                    and all(off_line(model.points[i], behind, way) < EYE * scale and math.dist(model.points[i], seat) < far + 0.01 for i in p)]
-            self.lids[bone] = (at, axes, lid, [f for f in model.faces if f[0] in lid], sorted(set().union(*eye)) if eye else [])
+            verts = sorted(set().union(*eye)) if eye else []
+            if inks:                                                     # by colour, within the shut cap's reach of where the eye sits
+                turn = {i: tuple(p + w * shift for p, w in zip(turned(model.points[i], at, axes[0], CLOSE), way)) for i in lid}
+                reach = max(math.dist(p, seat) for p in turn.values())
+                verts = sorted({i for n, f in enumerate(model.faces) if f[0] not in lid and model.lead[f[0]] == "Head" and model.swatches[n] in inks
+                                and all(math.dist(model.points[k], seat) < reach for k in f) for i in f})
+            self.lids[bone] = (at, axes, lid, [f for f in model.faces if f[0] in lid], verts)
 
     def proud(self, lid, points=None):
         """How far the furthest point of the lid (at rest, or as `points` places it) stands outside the head."""
@@ -135,7 +153,8 @@ class Eyes:
         triangles = [tuple(points[i] for i in f) for f in faces]
         seen = [i for i in eye if dot(minus(self.model.points[i], at), way) > 0.0]
         front = max(dot(minus(self.model.points[i], at), way) for i in seen)
-        seen = [i for i in seen if dot(minus(self.model.points[i], at), way) > front - 0.006]
+        if not self.painted:                                          # a disc's face, not its sides or back
+            seen = [i for i in seen if dot(minus(self.model.points[i], at), way) > front - 0.006]
         total = open_ = 0
         up = cross(way, side)
         for tilt in TILTS:
@@ -156,11 +175,11 @@ def off_line(point, at, way):
 class Eyelids(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.models = {aid: Skinned(ROOT / "site" / ASSETS[aid]["glb"]) for aid in DOGS}
+        cls.models = {aid: Skinned(ROOT / "site" / ASSETS[aid]["glb"]) for aid in ASSETS}
         cls.eyes = {}
         for aid, model in cls.models.items():
             height = max(p[1] for p in model.points)
-            cls.eyes[aid] = Eyes(model, max(1.0, height / 0.759), ASSETS[aid]["eyelids"]["shift"])
+            cls.eyes[aid] = Eyes(model, max(1.0, height / 0.759), ASSETS[aid]["eyelids"]["shift"], OTHERS.get(aid), aid in PAINTED)
 
     def test_each_lid_has_a_bone_under_the_head(self):
         for aid, model in self.models.items():
@@ -181,7 +200,8 @@ class Eyelids(unittest.TestCase):
         for aid, eyes in self.eyes.items():
             for bone, (at, (side, way, _), lid, _, _) in eyes.lids.items():
                 up = cross(way, side)
-                top = max(dot(minus(p, at), up) for p in eyes.placed(bone, 1.0).values()) + 0.0001
+                # a slanted, painted eye's lid is turned about a level line, so a corner of it passes a hair above where it shuts
+                top = max(dot(minus(p, at), up) for p in eyes.placed(bone, 1.0).values()) + (0.001 if eyes.painted else 0.0001)
                 worst = 0.0
                 for share in (0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9):
                     points = dict(enumerate(eyes.model.points))
@@ -238,7 +258,8 @@ class Eyelids(unittest.TestCase):
                             self.assertLess(max(abs(a) for a in turns), OFF)
 
     def test_shut_the_lid_has_slid_forward_by_the_bone(self):
-        for aid, model in self.models.items():
+        for aid in DOGS:
+            model = self.models[aid]
             scale = next((n.get("scale", (1.0,))[0] for n in model.model.doc["nodes"] if n.get("name", "").endswith("_Rig")), 1.0)
             for bone in BONES:
                 node = model.model.joints[model.model.names.index(bone)]
@@ -249,7 +270,8 @@ class Eyelids(unittest.TestCase):
                         self.assertAlmostEqual(distance * scale, ASSETS[aid]["eyelids"]["shift"], delta=0.0002)
 
     def test_lying_down_no_vertex_moves_in_steps(self):
-        for aid, model in self.models.items():
+        for aid in DOGS:
+            model = self.models[aid]
             skin = Skinning(model.points, model.held, range(len(model.points)))
             placed = [skin.place(model.model.pose("LieDown", key)) for key in range(model.model.keys("LieDown"))]
             moved = [[math.dist(a, b) for a, b in zip(first, second)] for first, second in zip(placed, placed[1:])]

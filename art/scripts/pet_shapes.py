@@ -553,8 +553,10 @@ def make_eyes(ctx, p, tree, e):
     """The eyes: a dark rim lying on the face's plane, the iris in it, the pupil and a highlight. e: x, y, z (cm: the point aimed at), out (how far they look
     outwards, degrees), up, w and h (the iris' half width and height), rim, dome, pupil ((w, h) shares of the iris), slant and the letters."""
     from mathutils import Vector
-    if e.get("inlaid"):
-        return                                                       # colour in the head's own faces (paint_face)
+    if e.get("inlaid"):                                              # colour in the head's own faces (paint_face): only the lids are parts
+        if e.get("lids"):
+            pet_lids.make(ctx, _seats(tree, e), e)
+        return
     dome, rim, slant = e.get("dome", 0.55), e.get("rim", 0.35), e.get("slant", 0.0)
     seats = _seats(tree, e)
     if e.get("clear"):
