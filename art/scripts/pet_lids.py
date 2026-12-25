@@ -111,6 +111,17 @@ def _area(polygon):
     return sum(p[0] * q[1] - q[0] * p[1] for p, q in zip(polygon, polygon[1:] + polygon[:1])) / 2
 
 
+def _cut(faces, grid):
+    """The head's flat faces cut by the eye outline's grid: (row, part, corners, normal) for each piece with an area."""
+    for row, (low, high) in enumerate(zip(grid, grid[1:])):
+        for i in range(len(ACROSS) - 1):
+            cell = [low[i], low[i + 1], high[i + 1], high[i]]
+            for flat, corners, normal in faces:
+                part = _clipped(flat, cell)
+                if len(part) >= 3 and _area(part) >= 1e-7:
+                    yield row, part, corners, normal
+
+
 def _shell(bm, at, n, shift, e, s, planes):
     """The lid of an eye that is colour in the head, as it lies open: shut, it is the head's own faces within the eye's outline, lifted LIFT off them, so
     nothing of it cuts through the face and it is lit as the face is. Returns each face's row. The right lid is the left one's mirror image."""
@@ -137,17 +148,11 @@ def _shell(bm, at, n, shift, e, s, planes):
         return made[key]
 
     faces = [([((c - at).dot(side), (c - at).dot(up)) for c in corners], corners, normal) for corners, normal in planes[0]]
-    for row, (low, high) in enumerate(zip(grid, grid[1:])):
-        for i in range(len(ACROSS) - 1):
-            cell = [low[i], low[i + 1], high[i + 1], high[i]]
-            for flat, corners, normal in faces:
-                part = _clipped(flat, cell)
-                if len(part) < 3 or _area(part) < 1e-7:
-                    continue
-                verts = list(dict.fromkeys(vert(corners, normal, p) for p in part))
-                if len(verts) > 2 and bm.faces.get(verts) is None:
-                    bm.faces.new(verts)
-                    rows.append(row)
+    for row, part, corners, normal in _cut(faces, grid):
+        verts = list(dict.fromkeys(vert(corners, normal, p) for p in part))
+        if len(verts) > 2 and bm.faces.get(verts) is None:
+            bm.faces.new(verts)
+            rows.append(row)
     return rows
 
 
