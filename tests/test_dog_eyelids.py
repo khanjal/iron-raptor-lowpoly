@@ -111,6 +111,26 @@ def along(start, way, triangle):
     return far if far > 1e-6 else None
 
 
+class Sight:
+    """Triangles looked at along one way: only those a line of sight passes near are tried."""
+
+    def __init__(self, triangles, way):
+        self.way = way
+        least = min(range(3), key=lambda k: abs(way[k]))
+        self.u = cross(way, tuple(float(k == least) for k in range(3)))
+        self.v = cross(way, self.u)
+        self.boxes = []
+        for t in triangles:
+            us, vs = [dot(p, self.u) for p in t], [dot(p, self.v) for p in t]
+            self.boxes.append((min(us) - 1e-9, max(us) + 1e-9, min(vs) - 1e-9, max(vs) + 1e-9, t))
+
+    def along(self, start):
+        """How far along the way from `start` each triangle is that it crosses."""
+        u, v = dot(start, self.u), dot(start, self.v)
+        found = (along(start, self.way, t) for low, high, down, up, t in self.boxes if low <= u <= high and down <= v <= up)
+        return [d for d in found if d]
+
+
 def spread(triangle, n):
     """Points all over a triangle, n steps to a side."""
     a, b, c = triangle
@@ -247,15 +267,15 @@ def crossing_of(eyes, bone, share, others):
     every = [*eyes.model.points, *samples]
     first = len(eyes.model.points)
     hidden = set(depth(every, range(first, len(every)), eyes.head_faces)) | set(depth(every, range(first, len(every)), others))
-    solid = [tuple(eyes.model.points[i] for i in f) for f in others]
+    solid, covered, ahead = Sight([tuple(eyes.model.points[i] for i in f) for f in others], back), Sight(shut, back), Sight(shut, way)
     worst = 0.0
     for k, p in enumerate(samples):
         near = tuple(a - CROSSING * w + EDGEWISE * d for a, w, d in zip(p, way, down))    # on the shut lid or its rim counts as behind it
-        if first + k in hidden or any(along(near, way, t) for t in shut):
+        if first + k in hidden or ahead.along(near):
             continue
-        over = [d for d in (along(p, back, t) for t in solid) if d and d < 0.015]
+        over = [d for d in solid.along(p) if d < 0.015]
         if over:
-            worst = max(worst, min([*over, *(d for d in (along(p, back, t) for t in shut) if d)]))
+            worst = max(worst, min([*over, *covered.along(p)]))
     return worst
 
 
@@ -268,12 +288,12 @@ def poking_of(eyes, bone, share):
     if eyes.rolled:                       # its sides run into the eyeball on the way, unseen: only its front can be pierced
         full = eyes.placed(bone, 1.0)
         lid = [t for f, t in zip(faces, lid) if faces_way(full, f, way)]
-    seen, behind = [], []
+    lid, seen, behind = Sight(lid, back), [], []
     for f in eyes.model.faces:
         if set(f) <= set(eye):
             for p in spread([eyes.model.points[i] for i in f], 2):
-                for d in (along(p, back, t) for t in lid):
-                    if d and d < 0.03:
+                for d in lid.along(p):
+                    if d < 0.03:
                         seen.append(tuple(a + b * d for a, b in zip(p, back)))
                         behind.append(d)
     every = [*eyes.model.points, *seen]
@@ -304,14 +324,14 @@ def bare_from_around(eyes, bone):
     worst = 0.0
     for axis, degrees in ((down, 0.0), (down, BESIDE), (down, -BESIDE), (side, ABOVE), (side, -ABOVE)):
         look = turned(way, (0.0, 0.0, 0.0), axis, degrees)
-        cover = [[points[i] for i in f] for f in near if dot(normal(f, points), look) > 0.0]
+        cover = Sight([[points[i] for i in f] for f in near if dot(normal(f, points), look) > 0.0], look)
         shown = 0.0
         for f in m.faces:
             n = normal(f, m.points) if set(f) <= set(eye) else None
             if n is None or dot(n, way) <= 0.0 or dot(n, look) <= 0.0:          # not the eyeball's front, or turned away
                 continue
             samples = spread([m.points[i] for i in f], 3)
-            open_ = sum(not any(along(p, look, t) for t in cover) for p in samples)
+            open_ = sum(not cover.along(p) for p in samples)
             shown += math.sqrt(dot(n, n)) / 2 * open_ / len(samples)
         worst = max(worst, shown)
     return worst
@@ -321,12 +341,11 @@ def standing_through(eyes, bone):
     """How far a part beside the eye (a fixed upper lid) stands out through the front of the shut lid."""
     _, (_, way, _), _, faces, _ = eyes.lids[bone]
     full = eyes.placed(bone, 1.0)
-    front = [[full[i] for i in f] for f in faces if faces_way(full, f, way)]
-    back = tuple(-w for w in way)
+    front = Sight([[full[i] for i in f] for f in faces if faces_way(full, f, way)], tuple(-w for w in way))
     worst = 0.0
     for f in other_parts(eyes, bone):
         for p in spread([eyes.model.points[i] for i in f], 6):
-            worst = max([worst, *(d for d in (along(p, back, t) for t in front) if d and d < 0.02)])
+            worst = max([worst, *(d for d in front.along(p) if d < 0.02)])
     return worst
 
 
@@ -353,7 +372,7 @@ def showing_beside(eyes, bone, side_of):
     m, seat = eyes.model, eyes.seat(bone)
     points = dict(enumerate(m.points))
     points.update(eyes.placed(bone, 1.0))
-    near = [t for t in (tuple(points[i] for i in f) for f in m.faces) if min(math.dist(p, seat) for p in t) < 0.4]
+    near = Sight([t for t in (tuple(points[i] for i in f) for f in m.faces) if min(math.dist(p, seat) for p in t) < 0.4], look)
     shown = 0.0
     for f in m.faces:
         if not set(f) <= set(eye):
@@ -364,7 +383,7 @@ def showing_beside(eyes, bone, side_of):
             continue
         middle = tuple((a[k] + b[k] + c[k]) / 3 for k in range(3))
         samples = [tuple(0.97 * p[k] + 0.03 * middle[k] for k in range(3)) for p in spread((a, b, c), 6)]
-        open_ = sum(not any(along(p, look, t) for t in near) for p in samples)
+        open_ = sum(not near.along(p) for p in samples)
         shown += math.sqrt(dot(normal, normal)) / 2 * open_ / len(samples)
     return shown
 
@@ -480,7 +499,10 @@ class Eyelids(unittest.TestCase):
                            for i, j, h in faces for a in range(5) for b in range(5 - a)]          # its corners, its rim and between
                 every = [*eyes.model.points, *samples]
                 under = depth(every, range(len(eyes.model.points), len(every)), eyes.head_faces)
-                high = max(min(_nearest(p, *(eyes.model.points[k] for k in f)) for f in eyes.head_faces) for p in samples)
+                box = [(min(p[k] for p in samples) - 0.005, max(p[k] for p in samples) + 0.005) for k in range(3)]
+                near = [t for t in ([eyes.model.points[i] for i in f] for f in eyes.head_faces)
+                        if all(min(p[k] for p in t) < most and max(p[k] for p in t) > least for k, (least, most) in enumerate(box))]
+                high = max(min(_nearest(p, *t) for t in near) for p in samples)
                 with self.subTest(aid, bone=bone):
                     self.assertFalse(under, "the lid sinks into the head")
                     self.assertLessEqual(high, SHELL, "the lid stands off the face")

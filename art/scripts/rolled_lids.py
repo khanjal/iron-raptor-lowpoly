@@ -253,13 +253,11 @@ def _skirt(bm, roll, skin, faces):
             feet[v] = bm.verts.new(v.co - roll.n * max(deep, 0.0) * CM) if deep > UNDER else None
         return feet[v]
 
-    for face in list(faces):
-        for loop in face.loops:
-            if len(loop.edge.link_faces) == 1:
-                a, b = loop.vert, loop.link_loop_next.vert
-                corners = [b, a, *(f for f in (foot(a), foot(b)) if f)]
-                if len(corners) > 2:
-                    faces[bm.faces.new(corners)] = faces[face][0], *skin.beside(*skin.across((a.co + b.co) / 2))
+    edge = [(faces[face][0], loop.vert, loop.link_loop_next.vert) for face in faces for loop in face.loops if len(loop.edge.link_faces) == 1]
+    for row, a, b in edge:
+        corners = [b, a, *(f for f in (foot(a), foot(b)) if f)]
+        if len(corners) > 2:
+            faces[bm.faces.new(corners)] = row, *skin.beside(*skin.across((a.co + b.co) / 2))
 
 
 def _shut(bm, roll, skin):
@@ -284,6 +282,20 @@ def _light(me, looks):
     me.normals_split_custom_set([looks[poly.index][:] for poly in me.polygons for _ in poly.loop_indices])
 
 
+def _colour(face, lash):
+    row, _, colour = face
+    return lash if row else colour
+
+
+def _open(bm, roll, skin, opened, turned):
+    """The whole lid as it lies open, made shut and moved by `opened`, its normals turned by `turned`; returns each face's (row, normal, colour)."""
+    faces = _shut(bm, roll, skin)
+    bm.faces.index_update()
+    for v in bm.verts:
+        v.co = opened(v.co)
+    return [(row, turned(normal), colour) for row, normal, colour in (faces[face] for face in bm.faces)]
+
+
 def make(ctx, seats, e, fur, eyeballs):
     """The pair of lids, one shape and its mirror image, half way between the left eye's seat and the right one's mirrored; eyeballs: the parts they pass over."""
     from mathutils import Matrix
@@ -299,25 +311,16 @@ def make(ctx, seats, e, fur, eyeballs):
     undone = Matrix.Rotation(math.radians(-how["turn"]), 3, side)
     hinge, back = at - n * roll.deep * CM, n * how["back"] * CM
     for s, name in pet_lids.NAMES.items():
-        colours, looks = [], []
+        turns = (lambda v: v) if s > 0 else pet_lids._mirror
+        made = []
 
-        def build(bm, s=s, colours=colours, looks=looks):
+        def build(bm, s=s, turns=turns, made=made):
             import bmesh
-            faces = _shut(bm, roll, skin)
-            bm.faces.index_update()
-            for face in bm.faces:
-                row, normal, colour = faces[face]
-                colours.append(lash if row else colour)
-                looks.append(undone @ normal if s > 0 else pet_lids._mirror(undone @ normal))
-            for v in bm.verts:
-                v.co = hinge - back + undone @ (v.co - hinge)
-                if s < 0:
-                    v.co = pet_lids._mirror(v.co)
+            made += _open(bm, roll, skin, lambda p: turns(hinge - back + undone @ (p - hinge)), lambda normal: turns(undone @ normal))
             if s < 0:
                 bmesh.ops.reverse_faces(bm, faces=bm.faces[:])
 
-        turns = (lambda v: v) if s > 0 else pet_lids._mirror
         pet_lids.lid_bone(ctx.rig, name, turns(hinge - back), turns(at - back), turns(n))
         pet_lids._note(ctx.rig, how["turn"], how["back"] * CM, "ahead")
-        obj = ctx.make(name, build, lambda _centre, _normal, left=iter(colours): next(left), [name], sub=0, smooth=False)
-        _light(obj.data, looks)
+        obj = ctx.make(name, build, lambda _centre, _normal, left=iter(made): _colour(next(left), lash), [name], sub=0, smooth=False)
+        _light(obj.data, [normal for _, normal, _ in made])
