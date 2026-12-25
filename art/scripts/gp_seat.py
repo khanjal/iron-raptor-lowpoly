@@ -58,7 +58,6 @@ PROPERTY = "sit_fit"
 FINGERS = ("thumb", "index", "middle", "ring", "pinky")
 BELLY = 0.0015                          # how far a forearm may sink into the belly
 LONG_ON = (0.4, 0.3, 0.2, 0.1)         # as ON, for long hands: further back, so that the fingers stop on the thigh
-WRIST_MOST = 40.0                       # degrees a long hand may bend from its forearm
 SKIRT_OVER = 0.004
 LONG_DEEP = 0.001                       # and as LEG_DEEP: they rest on it
 LEG_DEEP = 0.008                        # how far a hand may sink into a thigh or the seat before it is lifted
@@ -498,8 +497,8 @@ def _place_hand(rig, gp, found, arms, n):
         found["arm"][n] = list(place)
         into, leg, over = _try_hand(rig, gp, found, arms, n)
         bad = max(into, leg - deep + BELLY) if over >= OVER_THIGH else 1.0 + into
-        if long_hands:                                        # a hand bent far back over its cuff goes through it
-            bad += max(0.0, _wrist_bend(rig, "lr"[n]) - WRIST_MOST) * 0.0005
+        if "wrist_most" in rig:                               # a hand bent far back over its cuff goes through it
+            bad += max(0.0, _wrist_bend(rig, "lr"[n]) - rig["wrist_most"]) * 0.0005
         if best is None or bad < best[0]:
             best = bad, list(place), found["depth"][n]
         if bad <= BELLY:

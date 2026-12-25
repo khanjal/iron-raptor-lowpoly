@@ -216,10 +216,9 @@ def _legs(rig, gp, move, ends, s, fit, extra):
 
 def _on_seat(move, s, hang):
     """Whether the hips are over the seat at s. Feet that never reach the floor (hang) are up wherever the hips are at the seat's edge."""
-    edge = move.y[1][0] if hang else (move.z[-1][0] if move.end == "Sit" else move.z[0][0])
-    if move.end != "Sit":
-        return s <= edge
-    return s >= (edge - HANG_EARLY if hang else edge)
+    if move.end == "Sit":
+        return s >= (move.y[1][0] - HANG_EARLY if hang else move.z[-1][0])
+    return s <= (move.y[1][0] if hang else move.z[0][0])
 
 
 def _ride_over(rig, gp, fit, pressed, ankles, feet, plant):
