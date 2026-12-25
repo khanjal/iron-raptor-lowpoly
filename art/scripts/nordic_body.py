@@ -544,21 +544,23 @@ class Strand:
         """Draw the strand taut: each ring towards the line between its neighbours, but never into the clothes nor, once it lies, off them."""
         for _ in range(rounds):
             for i in range(1, len(self.at)):
-                if self.at[i].z >= REST_TOP + REST_BEND:
-                    continue
-                bound, y = self.bound(i), self.at[i].y
-                if i < len(self.at) - 1:
-                    above, below = self.at[i - 1], self.at[i + 1]
-                    share = (above.z - self.at[i].z) / max(above.z - below.z, 1e-6)
-                    y = above.y + (below.y - above.y) * min(1.0, max(0.0, share))
-                elif bound is not None:
-                    y = bound                                       # the tip rests
-                if bound is not None:
-                    y = min(y, bound)
-                    if self.lying[i] >= 1.0:
-                        y = max(y, bound - REST_SLACK)
-                self.at[i].y = y
+                if self.at[i].z < REST_TOP + REST_BEND:
+                    self.at[i].y = self.drawn(i)
         return self.bedded([self.ring(i) for i in range(len(self.at))])
+
+    def drawn(self, i):
+        """The y that one ring is drawn to."""
+        bound, y = self.bound(i), self.at[i].y
+        if i < len(self.at) - 1:
+            above, below = self.at[i - 1], self.at[i + 1]
+            share = (above.z - self.at[i].z) / max(above.z - below.z, 1e-6)
+            y = above.y + (below.y - above.y) * min(1.0, max(0.0, share))
+        elif bound is not None:
+            y = bound                                               # the tip rests
+        if bound is None:
+            return y
+        y = min(y, bound)
+        return max(y, bound - REST_SLACK) if self.lying[i] >= 1.0 else y
 
     def bedded(self, rings):
         """The underside of the lying rings let back onto the clothes, so that it follows their curve edge to edge: each corner by no more than the
