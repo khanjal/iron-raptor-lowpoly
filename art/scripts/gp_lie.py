@@ -875,7 +875,7 @@ def _push_on(rig, gp, name, table, arms, soon, pushes):
 def _keep_arms_out(rig, gp, name, table, ramp):
     """The wrists' pushes and the arms' evened turns: pushed the way out until the arms as they are played keep out of the body."""
     count = len(ramp) - 1
-    soon = [min(1.0, k / 3, (count - k) / 3) for k in range(count + 1)]      # an arm is pushed clear sooner than the rest leaves Sit's pose
+    soon = [min(1.0, k / END, (count - k) / END) for k in range(count + 1)]      # an arm is pushed clear sooner than the rest leaves Sit's pose
     arms = gp_seat.Arms(rig, 1.0, cuts=2)
     pushes = [[Vector((0.0, 0.0, 0.0)) for _ in ramp] for _ in SIDES]
     best = None
@@ -932,6 +932,8 @@ def _slow_hands(rig, gp, name, table):
     print(f"{name}: a hand or fingertip moves {max(steps)[0] * 1000:.0f} mm at the most, from key {max(steps)[1]}", flush=True)
     for k in (0, 1, 22, 23, 24, count - 2, count - 1, count):
         print(name, "TIPS", k, [[round(float(v), 3) for v in p] for p in _tips(rig, gp, name, table, k)], flush=True)
+    for k in range(0, count + 1, 4):
+        print(name, "CORR", k, round(table["wrist"][0][k], 3), [round(float(v), 3) for v in table["push"][0][k]], flush=True)
 
 
 def _table(rig, gp, name, keys, edge):
