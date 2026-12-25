@@ -928,6 +928,10 @@ def _slow_hands(rig, gp, name, table):
                     _even_at(turns, fast[n])
         for k in sorted({k for keys in fast.values() for k in keys if 0 <= k <= count}):
             places[k] = _tips(rig, gp, name, table, k)
+    steps = [(max((b - a).length for a, b in zip(places[k], places[k + 1])), k) for k in range(count)]
+    print(f"{name}: a hand or fingertip moves {max(steps)[0] * 1000:.0f} mm at the most, from key {max(steps)[1]}", flush=True)
+    for k in (0, 1, 22, 23, 24, count - 2, count - 1, count):
+        print(name, "TIPS", k, [[round(float(v), 3) for v in p] for p in _tips(rig, gp, name, table, k)], flush=True)
 
 
 def _table(rig, gp, name, keys, edge):
