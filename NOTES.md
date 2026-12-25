@@ -888,7 +888,26 @@ The ten dogs have Sit, LieDown (once; it starts on Sit's first pose and ends on 
 
 ## Dog eyelids (2026-12-23)
 
-- The ten dogs have two more bones, `eyelid_l` and `eyelid_r` (children of `Head`), each with a round cap 1.12 of the eye's radius in the colour of the fur round its eye and a dark lash line low on it (`art/scripts/pet_lids.py`, 48 triangles a lid). At rest the eye is open: the cap is turned down and back and set into the head, where nothing of it shows. **Shutting takes both a turn and a shift:** -160 degrees about the bone's own +X, the same on every dog, and a slide forward along its own +Y in the second half of the turn, each dog's own. The manifest carries both (`eyelids`: `turn` in degrees, `shift` in metres as the dog stands; a game that moves the bone itself divides by the scale of the rig's root). Shifts in mm: beagle 10.0, bulldog 4.3, collie 10.5 (brindle and merle the same), dachshund 5.5, husky 11.5, retriever 10.4, shepherd 11.1, stray 9.2. The lid comes out upper rim first and covers the eye from the top down, never standing higher than it does shut, so it does not cut the brow. `Sleep` holds the lids shut, `LieDown` shuts them over its last part, every other clip holds them open. No blinking. The two lids mirror each other; the stray's differ in colour, as its two sides do. The fox, drawn as the dogs are, has none yet. `tests/test_dog_eyelids.py`.
+- The ten dogs have two more bones, `eyelid_l` and `eyelid_r` (children of `Head`), each with a round cap 1.12 of the eye's radius in the colour of the fur round its eye and a dark lash line low on it (`art/scripts/pet_lids.py`, 48 triangles a lid). At rest the eye is open: the cap is turned down and back and set into the head, where nothing of it shows. **Shutting takes both a turn and a shift:** -160 degrees about the bone's own +X, the same on every dog, and a slide forward along its own +Y in the second half of the turn, each dog's own. The manifest carries both (`eyelids`: `turn` in degrees, `shift` in metres as the dog stands; a game that moves the bone itself divides by the scale of the rig's root). Shifts in mm: beagle 10.0, bulldog 4.3, collie 10.5 (brindle and merle the same), dachshund 5.5, husky 11.5, retriever 10.4, shepherd 11.1, stray 9.2. The lid comes out upper rim first and covers the eye from the top down, never standing higher than it does shut, so it does not cut the brow. `Sleep` holds the lids shut, `LieDown` shuts them over its last part, every other clip holds them open. No blinking. The two lids mirror each other; the stray's differ in colour, as its two sides do. `tests/test_dog_eyelids.py`.
+
+## Eyelids for the other animals (2026-12-24)
+
+- The horse, cow, sheep, goat, pig, the five cats and the fox have the same two bones, turn (-160 degrees) and slide as the dogs (96 triangles a pair). **None of them has a Sleep or LieDown clip**, so every clip holds their eyes open; a game shuts them from the manifest's `eyelids`.
+
+| Animal | Slide, mm | Lid over |
+| --- | --- | --- |
+| Horse | 24 | bead, under the fixed upper lid |
+| Cow | 23 | bead, under the fixed upper lid |
+| Goat | 17 | slit pupil, under the fixed upper lid |
+| Sheep | 10 | slit pupil |
+| Pig | 11 | bead, under the fixed upper lid |
+| Cat: tabby, tuxedo, calico | 8 | painted almond eye |
+| Cat, Siamese | 17.5 | painted almond eye |
+| Cat, kitten | 9 | painted round eye |
+| Fox | 8 | round eye |
+
+- The cats' eyes are colour in the head, so their lids are skins 4 mm proud that follow the head's surface, in the eye's almond and slant; on a slanted one a corner passes up to 1 mm above where it shuts. The farm animals' lids go out as far as the further of the two eyes (`lids_proudest`), and dome further over the wide eyes (`lid_over`). The calico's lids differ, as its two sides do.
+- **Not done:** clips that shut them (the farm animals and cats have none for resting). There is no calf, lamb or kid model. On black fur (tuxedo, Siamese mask, sheep) the dark lash line barely shows. A half shut lid stands as a separate shape above the eye on the cats.
 - The same rebuild: the tail is raised off the floor by the least angle, not in steps of 2 degrees (the tip ticked); points cut into a coat for its markings no longer count as the lowest point, so the merle collie has exactly the plain collie's clips.
 
 ## Farm clips, third batch: goat, sheep and pig (2026-12-23)
