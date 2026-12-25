@@ -20,7 +20,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # Seconds each slower module took on a GitHub runner with four side by side (2026-12-22). Used to start the longest first and to share the modules
 # out evenly between the --part runs, so it only needs to be roughly right; every run prints each module's seconds. A module not listed counts as DEFAULT_SECONDS.
 SECONDS = {
-    "test_planted_feet": 113, "test_people_transitions": 120, "test_roadside": 100, "test_ship_interior": 89, "test_food_glb": 71, "test_vehicle_seams": 63, "test_check_site": 60,
+    "test_planted_feet": 113, "test_people_transitions": 90, "test_people_transitions_rest": 90, "test_roadside": 100, "test_ship_interior": 89, "test_food_glb": 71, "test_vehicle_seams": 63, "test_check_site": 60,
     "test_alien_signal": 59, "test_alien_watcher": 44, "test_people_cloth_coats": 44, "test_sea_life": 34, "test_alien_insectoid": 33,
     "test_alien_synthetic": 30, "test_people_feet": 28, "test_people_cloth": 27, "test_school_contact": 27, "test_people_neck": 25,
     "test_alien_crawler": 19, "test_paw_slide": 19, "test_people_feet_rest": 19, "test_vehicle_flat_parts": 18, "test_alien_energy": 17,
