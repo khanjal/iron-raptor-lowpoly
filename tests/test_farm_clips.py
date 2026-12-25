@@ -24,8 +24,8 @@ HORSE = "GN_Horse_faceted_01"
 GOAT, SHEEP, PIG = "GN_Goat_faceted_01", "GN_Sheep_faceted_01", "GN_Pig_faceted_01"
 CLIPS = {COW: ("Idle", "Walk", "Graze", "Run"), HEN: ("Idle", "Walk", "Peck"), HORSE: ("Idle", "Walk", "Graze", "Run"),
          GOAT: ("Idle", "Walk", "Graze", "Run"), SHEEP: ("Idle", "Walk", "Graze", "Run"), PIG: ("Idle", "Walk", "Root", "Run")}
-TRIANGLES = {COW: 2108, HEN: 930, HORSE: 1772, GOAT: 2036, SHEEP: 1818, PIG: 1668}
-BONES = {COW: 24, HEN: 18, HORSE: 24, GOAT: 24, SHEEP: 24, PIG: 24}
+TRIANGLES = {COW: 2204, HEN: 930, HORSE: 1868, GOAT: 2132, SHEEP: 1914, PIG: 1764}       # the four-footed ones with their 96 of eyelids
+BONES = {COW: 26, HEN: 18, HORSE: 26, GOAT: 26, SHEEP: 26, PIG: 26}                # the four-footed ones with their two eyelids
 FEEDS = {COW: "Graze", HORSE: "Graze", GOAT: "Graze", SHEEP: "Graze", PIG: "Root"}
 SMALL = {GOAT: 5.0, SHEEP: 4.5, PIG: 4.0}                     # the least speed (m/s) of their gallops
 TOES = ("Foot_L", "Foot_R")

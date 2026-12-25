@@ -29,7 +29,7 @@ NOT_FUR = {"DeerDoe": DEER, "DeerBuck": DEER, "DeerFawn": DEER,
            "DogRetriever": DOG, "DogBeagle": DOG, "DogBulldog": {**DOG, NOSE: 2.6}, "DogDachshund": DOG, "DogStray": DOG,
            "DogShepherd": {**DOG, "grey_suit": 0.1},                                              # the mouth's line on the black muzzle
            "CatTuxedo": {**CAT, "paint_yellow": 0.3}, "CatCalico": {**CAT, "corn_green": 0.3},
-           "CatSiamese": {**CAT, "tile_blue": 0.4}, "CatKitten": {**CAT, NOSE: 0.8, "tile_blue": 0.5},      # (the redrawn faces: larger eyes; the eye rims and the mouth line)
+           "CatSiamese": {**CAT, NOSE: 0.5, "tile_blue": 0.4}, "CatKitten": {**CAT, NOSE: 0.8, "tile_blue": 0.5},      # (the redrawn faces: larger eyes; the eye rims, the mouth line, the lash lines)
            "Horse": {HOOF: 3.2, NOSE: 2.5, "shadow": 0.8, "paint_white": 0.9, GLINT: 0.1},    # hooves, nose, eyes, the blaze
            "Cow": {HOOF: 8.5, "horn_cream": 1.2, NOSE: 0.5, "bark": 0.3, "fabric_pink": 0.6, GLINT: 0.1},    # hooves, horns, nose, eyes, ears' insides
            "Pig": {HOOF: 6.0, NOSE: 0.6, "rust_dark": 0.4, GLINT: 0.1},
