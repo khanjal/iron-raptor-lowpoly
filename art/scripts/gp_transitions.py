@@ -57,6 +57,7 @@ class Move(NamedTuple):
     eyes: tuple                       # the same for the eyes
     twist: tuple                      # degrees the chest turns with the head
     events: dict                      # name -> seconds, what a game may want to time a sound or a chair to
+    long_hands: tuple = None          # `hands` for long ones, which have further to go; None: the same
 
 
 # Sitting down: a glance back at the seat, then the hips down in one curve onto the seat's front edge while the trunk leans out over the standing feet, the
@@ -86,6 +87,7 @@ STAND_UP = Move(
     pressed=((0.95, 1.0), (1.35, 0.0)),
     blend=((0.8, 0.0), (1.48, 1.0)),
     hands=((0.0, 1.0), (0.84, 1.0), (1.26, 0.0)),
+    long_hands=((0.0, 1.0), (0.74, 1.0), (1.34, 0.0)),
     head=((0.0, (0.0, 0.0)), (0.3, (0.0, -12.0)), (0.75, (0.0, -6.0)), (1.25, (0.0, 0.0))),
     eyes=((0.0, (0.0, 0.0)), (0.2, (0.0, -10.0)), (0.8, (0.0, 0.0))),
     twist=((0.0, 0.0), (1.6, 0.0)),
@@ -263,7 +265,7 @@ def _ease(rig, posed, share):
 def _hands(rig, move, s, fit, extra):
     """The hands on their way to or from the thighs. extra: {"clear": [left, right], "up": [left, right]} as measured before; None: find them, kept
     out of the belly, the legs and the seat, and return them."""
-    weight = curve(s, list(move.hands))
+    weight = curve(s, list(rig.get("long_hands") and move.long_hands or move.hands))
     arms = None if extra else gp_seat.Arms(rig, curve(s, list(move.pressed)))
     found = {"clear": [0.0, 0.0], "up": [0.0, 0.0]}
     for n, side in enumerate("lr"):

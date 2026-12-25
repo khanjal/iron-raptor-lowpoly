@@ -63,6 +63,7 @@ LONG_ELBOWS = (0.0, -0.7, 0.7)
 LONG_PITCH = (14, 4, 24, -8, -16, 34)           # degrees the hand may tip, to lie along the leg
 LONG_LEANS = (0, 8)                     # (the back stays upright)
 PAST_WRIST = 0.012                      # metres past the wrist joint from which a point is hand, not the joint that meets the arm
+UNCROSS = ((0.0, 0.0), (0.0, 0.025), (0.25, 0.0), (0.0, 0.05), (0.25, 0.04), (0.5, 0.03), (0.0, 0.09), (0.6, 0.08))   # (clear, metres up)
 SKIRT_OVER = 0.004
 LONG_DEEP = 0.001                       # and as LEG_DEEP: they rest on it
 LEG_DEEP = 0.008                        # how far a hand may sink into a thigh or the seat before it is lifted
@@ -288,6 +289,22 @@ def _raising(rig, lay, clear, leg):
     return up
 
 
+def _uncrossed(rig, arms, side, lay, way):
+    """(clear, up) for a long hand on the move, a little further out or up than `way` where a finger would go through cloth, cuff or leg: the first
+    of UNCROSS that is clear, else the one with the least through."""
+    best = None
+    for out, up in UNCROSS:
+        tried = way[0] + out, way[1] + up / rig.scale.x
+        lay(*tried)
+        count = crossings(rig, arms.body, side)
+        if best is None or count < best[0]:
+            best = count, tried
+        if not count:
+            break
+    lay(*best[1])
+    return best[1]
+
+
 def keep_hand_out(rig, arms, side, deep, weight, chair=None, place=REST):
     """Pose one hand as lay_hand does, as little further out of the way and up as keeps it and its forearm out of the belly,
     the thigh and the seat. Returns (clear, up)."""
@@ -302,7 +319,10 @@ def keep_hand_out(rig, arms, side, deep, weight, chair=None, place=REST):
 
     clear = _clearing(lay)
     leg = lay(clear, 0.0)[1]
-    return clear, _raising(rig, lay, clear, leg)
+    up = _raising(rig, lay, clear, leg)
+    if rig.get("uncross") and weight > 0.0:
+        clear, up = _uncrossed(rig, arms, side, lay, (clear, up))
+    return clear, up
 
 
 def read(rig):

@@ -144,6 +144,8 @@ def draw(key, coll, scheme=0, dressed=True):
     humanoid_rig.add_eyes(rig, fresh_people.grown_eyes(body.eyes, 1.0))
     humanoid_rig.add_hand_slots(rig)
     fresh_people.seat_grey(rig)
+    if key in ("worker", "scout"):
+        rig["uncross"] = True                              # their fingers would go through a cuff or a leg on the way to or from the lap (gp_seat.py)
     pieces = [getattr(grey_clothes, f"{key}_{name}")(form, body, wear) for name in WEARS[key]] if dressed else []
     if any(piece.skirted for piece in pieces):
         rig["skirted"] = True                              # crouches less deeply and runs with a shorter stride (gp_clips.py)
