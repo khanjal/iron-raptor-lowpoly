@@ -40,7 +40,7 @@ DIGITS = ("thumb", "index", "middle", "ring", "pinky")
 SPREAD = 8                      # keys either side over which a correction is carried
 LIMIT = 7.0                   # degrees an arm bone turns from one key to the next at the most
 FASTEST = .064                  # metres a hand or a fingertip moves from one key to the next at the most
-REACH = 5                       # keys about a fast step over which a turn is spread
+REACH = 3                       # keys a fast step's even turn reaches further each way at a time
 ELBOW_OUT = 9.0                 # how much an elbow's pole turns out for each metre its wrist is pushed out of the body
 CLEAR = .006                    # metres a moving forearm or hand may be in the trunk or a thigh
 ARM_BONES = tuple(f"{bone}_{side}" for side in "lr" for bone in ARMS)
@@ -902,15 +902,34 @@ def _tips(rig, gp, name, table, k):
     return [point for side, _sgn in SIDES for point in (pose[f"hand_{side}"].head * rig.scale.x, pose[f"index_03_{side}"].tail * rig.scale.x)]
 
 
-def _even_at(turns, keys):
-    """One bone's turns with those at `keys` set to the mean of them and their neighbors; the ends stay."""
-    for k in sorted(keys):
-        if 0 < k < len(turns) - 1:
-            before, here, after = (Quaternion(turns[j]) for j in (k - 1, k, k + 1))
-            for other in (before, after):
-                if other.dot(here) < 0:
-                    other.negate()
-            turns[k] = list(Quaternion([(before[c] + 2 * here[c] + after[c]) / 4 for c in range(4)]).normalized())
+def _bridge(turns, first, last):
+    """One bone's turns between two keys as an even turn from the one to the other."""
+    a, b = Quaternion(turns[first]), Quaternion(turns[last])
+    for k in range(first + 1, last):
+        turns[k] = list(a.slerp(b, (k - first) / (last - first)))
+
+
+def _step(places, k, n):
+    """How far the hand or the fingertip of side n moves from key k to the next."""
+    return max((places[k + 1][i] - places[k][i]).length for i in (2 * n, 2 * n + 1))
+
+
+def _slow_side(rig, gp, name, table, places, n):
+    """Wherever hand n or its fingertip would move further than FASTEST in one key, turn that arm evenly over as many keys about it as that takes."""
+    count = len(table["hips"]) - 1
+    arm = table["arm"][n * len(ARMS):(n + 1) * len(ARMS)]
+    for _ in range(40):
+        fast = [k for k in range(count) if _step(places, k, n) > FASTEST]
+        if not fast:
+            return
+        first, last = fast[0], fast[0] + 1
+        while (first, last) != (0, count):
+            first, last = max(0, first - REACH), min(count, last + REACH)
+            for turns in arm:
+                _bridge(turns, first, last)
+            places[first:last + 1] = [_tips(rig, gp, name, table, k) for k in range(first, last + 1)]
+            if max(_step(places, k, n) for k in range(first, last)) <= FASTEST:
+                break
 
 
 def _slow_hands(rig, gp, name, table):
@@ -918,18 +937,9 @@ def _slow_hands(rig, gp, name, table):
     rig[f"lie_{name}"] = json.dumps(table)
     count = len(table["hips"]) - 1
     places = [_tips(rig, gp, name, table, k) for k in range(count + 1)]
-    for _ in range(200):
-        fast = {n: {j for k in range(count) if max((places[k + 1][i] - places[k][i]).length for i in (2 * n, 2 * n + 1)) > FASTEST
-                    for j in range(k - REACH, k + REACH + 2)} for n in range(len(SIDES))}
-        if not any(fast.values()):
-            break
-        for n in range(len(SIDES)):
-            for turns in table["arm"][n * len(ARMS):(n + 1) * len(ARMS)]:
-                for _again in range(4):
-                    _even_at(turns, fast[n])
-        for k in sorted({k for keys in fast.values() for k in keys if 0 <= k <= count}):
-            places[k] = _tips(rig, gp, name, table, k)
-    steps = [(max((b - a).length for a, b in zip(places[k], places[k + 1])), k) for k in range(count)]
+    for n in range(len(SIDES)):
+        _slow_side(rig, gp, name, table, places, n)
+    steps = [(max(_step(places, k, n) for n in range(len(SIDES))), k) for k in range(count)]
     print(f"{name}: a hand or fingertip moves {max(steps)[0] * 1000:.0f} mm at the most, from key {max(steps)[1]}", flush=True)
 
 
