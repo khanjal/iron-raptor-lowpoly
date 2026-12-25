@@ -80,7 +80,7 @@ It has to be served over http (a `file://` page cannot load the models). Publish
 | `parts` | moving parts: `kind` (`hinge`, `slide`, `spin` for a wheel that turns freely about its axis, its `limit` 360, or `lift` for a lift car, which slides and is left alone by "Open all"), `axis` (a unit vector), `pivot`, `limit` (degrees to open, or metres to slide; the sign is the direction), `rest` (how far open the exported pose is; 0 = shut), **in glTF axes** |
 | `clips` | animation names in the GLB |
 | `storeys` | (walk-through buildings) `name` and GLB `node` of each storey and the roof, bottom first |
-| `eyelids` | (dogs) how to shut the bones `eyelid_l` and `eyelid_r`: `turn` degrees about each one's own +X and, in the second half of the turn, `shift` metres forward along its +Y (divide by the scale of the rig's root when moving the bone itself) |
+| `eyelids` | (dogs, people) how to shut the bones `eyelid_l` and `eyelid_r`: `turn` degrees about each one's own +X and, in the second half of the turn, `shift` metres forward along its +Y (divide by the scale of the rig's root when moving the bone itself). Every model has its own two values: the dogs turn -160 and slide, the people turn 160 with a shift of 0 |
 | `variants` | ids of the same model in another skin |
 | `options` | (some models) groups of separate meshes of which one is shown at a time: `name` (`Antlers`), `default`, `none` (the label of showing none, or `null`), `choices` (`name` and the GLB `node`, plus `with` when several meshes are shown together); `triangles` and `size` are of the default choice |
 

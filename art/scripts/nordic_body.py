@@ -26,6 +26,7 @@ from fresh_people import HEAD, TORSO_STOPS, X, Y
 from kit_body import HIP_GIRTH, HIP_TOP, Figure, interpolate
 from kit_hands import hand
 from kit_wardrobe_footwear import low_boot
+import people_lids
 
 PID, HEIGHT = "GP_Nordic_01", 2.108
 CLIPS = ("Idle", "Walk", "WalkFast", "Jog", "PlayerWalk", "Run", "Sprint", "Sit", "Look", "Crouch", "CrouchWalk", "CrouchCarry", "Carry", "CarryWalk",
@@ -177,20 +178,21 @@ def eye(f, hit, sgn, chin):
     def mirrored_u(outline):
         return [(sgn * u, v) for u, v in outline]
 
-    lay(mirrored_u(((-w, 0), (-w * .62, h), (w * .55, h * 1.02), (w, .001), (w * .55, -h * .86), (-w * .62, -h * .86))), .002, "label_white")
+    lay(mirrored_u(((-w, 0), (-w * .62, h), (w * .55, h * 1.02), (w, .001), (w * .55, -h * .86), (-w * .62, -h * .86))), .0003, "label_white")
     # a dark rim round a bright blue, so that the eye's colour carries across a room; none of these is a swatch a paint changes
-    disc(.0103, .0042, "navy")
-    disc(.0087, .0048, "wing_blue", (0.0, -.0004))
-    disc(.0050, .0053, "water_blue", (0.0, -.0018))
-    disc(.0030, .0058, "navy")
-    disc(.0021, .0062, "paint_white", (.0036, .0030), step=90)
+    disc(.0103, .0005, "navy")
+    disc(.0087, .0007, "wing_blue", (0.0, -.0004))
+    disc(.0050, .0009, "water_blue", (0.0, -.0018))
+    disc(.0030, .0011, "navy")
+    disc(.0021, .0013, "paint_white", (.0036, .0030), step=90)
     lid = mirrored_u(((-w * 1.12, .0004), (-w * .62, h - .0022), (w * .55, h - .0020), (w * 1.16, .0014), (w * .60, h + .0058), (-w * .66, h + .0054)))
-    lay(lid, .0064, SKIN)
     low = mirrored_u(((-w * 1.12, -.0004), (-w * .62, .0016 - h * .86), (w * .55, .0016 - h * .86), (w * 1.14, .0006), (w * .60, -h * .86 - .0054),
                       (-w * .66, -h * .86 - .0054)))
-    lay(low, .0064, SKIN)
+    for outline, lift in ((lid, .0015), (low, .0013)):
+        people_lids.rim(f, [(x + u, z + v + tilt * sgn * u) for u, v in outline], lambda at: front + slope * (at - x), lift, hit, SKIN, HEAD)
     line = lid[:4]
-    lay([(u, v - .0015) for u, v in line] + [(u, v + .0016) for u, v in line[::-1]], .0070, "dark_brown")
+    lay([(u, v - .0015) for u, v in line] + [(u, v + .0016) for u, v in line[::-1]], .0018, "dark_brown")
+    return Vector((x, front, z)), Vector((slope, -1.0, 0.0)), Vector((1.0, slope, tilt * sgn)), w, h * 1.07, hit
 
 
 def face(f):
@@ -200,8 +202,9 @@ def face(f):
     first = f.head(SKULL, head, SKIN)
     head["first"], head["skull"] = first, len(f.s.faces)
     hit = f.s.surface(first)
+    eyes = []
     for sgn in (1, -1):
-        eye(f, hit, sgn, chin)
+        eyes.append(eye(f, hit, sgn, chin))
         brow = chin + EYE_Z
         f.bar(hit, sgn * .014, brow + .0200, sgn * .038, brow + .0250, .0022, "hair_blond", proud=.003)
         f.bar(hit, sgn * .038, brow + .0250, sgn * .060, brow + .0232, .0017, "hair_blond", proud=.003)
@@ -211,6 +214,7 @@ def face(f):
     points = [(0, hit(0, top) - .001, top), (.0055, base - .015, tip), (.0125, hit(.0125, under) + .002, under + .003),
               (-.0055, base - .015, tip), (-.0125, hit(-.0125, under) + .002, under + .003), (0, base - .006, under - .002)]
     f.s.solid(points, [(0, 3, 1), (0, 1, 2), (0, 4, 3), (1, 3, 5), (1, 5, 2), (3, 4, 5), (0, 2, 5), (0, 5, 4)], SKIN, HEAD)
+    people_lids.add(f, *eyes, (SKIN, "dark_brown"))
     # calm full lips, the corners very slightly up
     for sgn in (1, -1):
         f.bar(hit, 0, chin + .0435, sgn * .011, chin + .0456, .0028, LIPS, proud=.0030)
@@ -396,6 +400,7 @@ def assemble(key, coll):
     rig = humanoid_rig.build(f"{pid}_Rig", coll)
     f = make()
     humanoid_rig.add_eyes(rig, fresh_people.grown_eyes(f.eyes, 1.0))
+    people_lids.bones(rig, f.lids, 1.0)
     humanoid_rig.add_hand_slots(rig)
     mesh = f.s.make(pid, coll, f.hidden)
     quadruped_rig.bind(mesh, rig)

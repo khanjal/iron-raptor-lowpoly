@@ -17,6 +17,7 @@ import gp_seat
 import humanoid_rig
 import quadruped_rig
 import kit_pieces
+import people_lids
 from kit_body import HEAD_SIZE, Figure
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
@@ -145,6 +146,7 @@ def add_mesh(recipe, name, coll, rig, **options):
     grow = HEAD_SIZE[recipe["base"]]
     figure.s.grow_head(grow)
     humanoid_rig.add_eyes(rig, fresh_people.grown_eyes(figure.eyes, grow))
+    people_lids.bones(rig, figure.lids, grow)
     humanoid_rig.add_hand_slots(rig)
     if getattr(figure, "skirted", False):
         rig["skirted"] = True

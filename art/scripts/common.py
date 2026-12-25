@@ -921,13 +921,11 @@ def option_groups(meshes):
 
 
 def _eyelids(rigs):
-    """{turn, shift} of the eyelids of a rig that has them, for a game that blinks them itself (pet_lids): degrees about each bone's +X, and metres
-    along its +Y, as the model stands (its root carries the dog's scale)."""
-    import pet_lids
+    """{turn, shift} of the eyelids of a rig that has them, for a game that blinks them itself: degrees about each bone's +X, and metres along its +Y, as the
+    model stands (its root may carry a scale). Each builder writes its own two numbers on its rig (pet_lids, people_lids)."""
     for r in rigs:
-        bone = r.data.bones.get(pet_lids.NAMES[1])
-        if bone:
-            return {"turn": pet_lids.CLOSE, "shift": round(bone.length * r.matrix_world.to_scale().y, 4)}
+        if "eyelid_turn" in r:
+            return {"turn": r["eyelid_turn"], "shift": round(r["eyelid_shift"] * r.matrix_world.to_scale().y, 4)}
     return None
 
 
