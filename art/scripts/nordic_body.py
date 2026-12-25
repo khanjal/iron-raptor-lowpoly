@@ -482,6 +482,14 @@ def finer(path):
     return fine
 
 
+def _evened(room):
+    """The room of each ring's corners, evened out along the strand and never past what there is room for."""
+    drops = room
+    for _ in range(2):
+        drops = [[min(own, sum(values) / len(values)) for own, values in zip(room[i], zip(*drops[max(i - 1, 0):i + 2]))] for i in range(len(room))]
+    return drops
+
+
 class Strand:
     """A strand on its way from beside the face over the collar onto the chest: one ring at each place of its path, moved only to the front or the
     back until it passes the collar in one bend and lies on what is under it."""
@@ -556,11 +564,7 @@ class Strand:
         """The underside of the lying rings let back onto the clothes, so that it follows their curve edge to edge: each corner by no more than the
         same corner of the rings above and below it, so that no ring is pulled out of line with the next."""
         room = [[self.room(ring[k]) * lying for k in UNDER] for ring, lying in zip(rings, self.lying)]
-        drops = room
-        for _ in range(2):                                          # evened out along the strand, never past what there is room for
-            drops = [[min(own, sum(values) / len(values)) for own, values in zip(room[i], zip(*drops[max(i - 1, 0):i + 2]))]
-                     for i in range(len(rings))]
-        for ring, back in zip(rings, drops):
+        for ring, back in zip(rings, _evened(room)):
             for k, drop in zip(UNDER, back):
                 ring[k].y += drop
             ring[2].y += (back[0] + back[-1]) / 2                  # the outer side with it, as thick as before

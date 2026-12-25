@@ -875,7 +875,7 @@ def _by_parts(zones, colours):
     shades = iter(colours)
     chosen, also = {}, {}
     for part, swatches in zones.items():
-        first, *others = (swatches,) if isinstance(swatches, str) else swatches
+        _, *others = (swatches,) if isinstance(swatches, str) else swatches
         chosen[part] = next(shades)
         also.update({swatch: next(shades) for swatch in others})
     if next(shades, None) is not None:
