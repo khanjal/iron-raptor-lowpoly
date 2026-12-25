@@ -2102,7 +2102,6 @@ PAINTS.update(catalog_finds.PAINTS_FINDS)
 for _id, _r in catalog_finds.ASSETS_FINDS.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
 
-
 # ===== The Shadow entity's variations (tools/catalog_shadow.py) =========================================================
 import catalog_shadow  # noqa: E402
 
@@ -2117,4 +2116,12 @@ import catalog_holiday  # noqa: E402
 BUILD.update(catalog_holiday.BUILD_HOLIDAY)
 PAINTS.update(catalog_holiday.PAINTS_HOLIDAY)
 for _id, _r in catalog_holiday.ASSETS_HOLIDAY.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
+# ===== Ambulances and fire engines (tools/catalog_rescue.py) ===========================================================
+import catalog_rescue  # noqa: E402
+
+BUILD.update(catalog_rescue.BUILD_RESCUE)
+PAINTS.update(catalog_rescue.PAINTS_RESCUE)
+for _id, _r in catalog_rescue.ASSETS_RESCUE.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
