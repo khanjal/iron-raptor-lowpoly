@@ -146,6 +146,31 @@ class Face:
         still = [n for n in self.head if not self.model.swatches[n].startswith("skin") and self.of_the_eye(n, box) and self.corners(n)[0][0] * sign > 0]
         return turning, still
 
+    def plates(self, bone):
+        """The skin plates above and below an open eye: (the outline in front, the faces) of each."""
+        sign = 1 if bone == "eyelid_l" else -1
+        _, box = self.eye(bone)
+        middle = ((box[0] + box[1]) / 2, (box[2] + box[3]) / 2)
+        out = []
+        for piece in surfaces(self.model, lambda i: i):
+            faces = [n for n in self.head if self.model.faces[n][0] in piece and self.model.swatches[n].startswith("skin")]
+            points = {tuple(round(c, 5) for c in self.model.points[i]) for n in faces for i in self.model.faces[n]}
+            near_eye = points and all(p[0] * sign > 0 and abs(p[0] - middle[0]) < .035 and abs(p[1] - middle[1]) < .028 for p in points)
+            if len(points) == 12 and near_eye:
+                front_of = {}
+                for p in sorted(points, key=lambda p: p[2]):
+                    front_of[(p[0], p[1])] = p
+                out.append((list(front_of.values()), set(faces)))
+        return out
+
+    def outer(self, bone, plate):
+        """The points of a plate's outline that should lie on the face: its two ends along the eye and its two outer corners."""
+        _, box = self.eye(bone)
+        across, height = (box[0] + box[1]) / 2, (box[2] + box[3]) / 2
+        ends = sorted(plate, key=lambda p: abs(p[0] - across))[-2:]
+        corners = sorted((p for p in plate if p not in ends), key=lambda p: abs(p[1] - height))[-2:]
+        return ends + corners
+
     def of_the_eye(self, n, box):
         """Whether a face lies wholly within an eye's white, as its iris, catch light and upper line do."""
         return all(box[0] - 0.004 <= p[0] <= box[1] + 0.004 and box[2] - 0.003 <= p[1] <= box[3] + 0.003 for p in self.corners(n))
@@ -282,6 +307,23 @@ class Eyelids(unittest.TestCase):
                                     strip = max(strip, hidden - v)
                             v -= STRIP / 2
                         self.assertLessEqual(strip, STRIP, "iris under the lower lid")
+
+    def test_the_skin_round_the_open_eyes_lies_on_the_face_left_and_right_alike(self):
+        for name, face in self.faces.items():
+            if "Nordic" in name:
+                continue
+            with self.subTest(name):
+                plates = {bone: face.plates(bone) for bone in BONES}
+                left, right = ([p for plate, _ in plates[bone] for p in plate] for bone in BONES)
+                self.assertEqual([len(plates[bone]) for bone in BONES], [2, 2], "an upper and a lower plate to each eye")
+                worst = max(min(math.dist((-p[0], p[1], p[2]), q) for q in right) for p in left)
+                self.assertLess(worst, 0.0005, "left and right differ")
+                for bone in BONES:
+                    for plate, faces in plates[bone]:
+                        under = [face.corners(n) for n in face.head if n not in faces and face.model.swatches[n].startswith("skin")]
+                        for p in face.outer(bone, plate):
+                            depths = [1.0 - t for t in (glbrig.hit((p[0], p[1], 1.0), (0.0, 0.0, -1.0), c) for c in under) if t is not None and t > 0]
+                            self.assertLess(abs(p[2] - max(depths)), 0.0005, f"{bone}: stands off the face or sunk in it at {p}")
 
     def test_the_manifest_says_how_each_person_shuts_them(self):
         manifest = json.loads((ROOT / "site" / "manifest.json").read_text(encoding="utf-8"))

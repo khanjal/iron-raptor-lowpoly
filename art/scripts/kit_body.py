@@ -443,6 +443,7 @@ class Figure(Body):
         head = {"chin": chin, "size": (self.factor["face"] * (.98 if self.base == "woman" else 1.02) * own["width"], 1.0, 1.0),
                 "y": -.004 + self.lean(1.6)}
         first = self.head(FACE_HEAD, head, look["skin"])
+        self.s.split_mirrored(first, keep_look=True)         # the same facets under both eyes, so that the skin round them lies on the face on both sides
         head["skull"] = len(self.s.faces)
         hit = self.s.surface(first)
         w = head["size"][0]
@@ -487,8 +488,8 @@ class Figure(Body):
         lay(((-w, 0), (-w * .70, h), (w * .70, h), (w, 0), (w * .70, -h), (-w * .70, -h)), .0003, WHITE)
         lay(((-.0085, .001), (-.0060, h), (.0060, h), (.0085, .001), (.0055, .001 - h), (-.0055, .001 - h)), .0006, pupil, turns)
         lay(((.0010, .0045), (.0042, .0010), (.0072, .0045), (.0042, .0080)), .0008, WHITE, turns)
-        lid = ((-w * 1.10, .0010), (-w * .70, h - .0022), (w * .70, h - .0022), (w * 1.10, .0010), (w * .72, h + .0075), (-w * .74, h + .0075))
-        low = ((-w * 1.10, -.0006), (-w * .70, .0012 - h), (w * .70, .0012 - h), (w * 1.10, -.0006), (w * .72, -h - .0075), (-w * .74, -h - .0075))
+        lid = ((-w * 1.10, .0010), (-w * .70, h - .0022), (w * .70, h - .0022), (w * 1.10, .0010), (w * .73, h + .0075), (-w * .73, h + .0075))
+        low = ((-w * 1.10, -.0006), (-w * .70, .0012 - h), (w * .70, .0012 - h), (w * 1.10, -.0006), (w * .73, -h - .0075), (-w * .73, -h - .0075))
         for points, lift in ((lid, .0011), (low, .0009)):
             people_lids.rim(self, [(x + k * u, z + k * v) for u, v in points], lambda at: front + slope * (at - x), lift, hit, skin, HEAD)
         for (u0, v0), (u1, v1) in zip(lid[:3], lid[1:4]):

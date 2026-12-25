@@ -106,15 +106,19 @@ class Skin:
             t = (k + 1) % len(near)
             self.face((near[k], near[t], far[t], far[k]), colour)
 
-    def split_mirrored(self, first):
+    def split_mirrored(self, first, keep_look=False):
         """Cut every quad made since face `first` into two triangles, the diagonals on the -x side mirroring those on the +x side: a bent quad cut the
-        same way round on both sides leaves the two halves of a face centimetres apart."""
+        same way round on both sides leaves the two halves of a face centimetres apart. keep_look: light both halves as the quad was lit."""
         made = []
         for face, colour, group in zip(self.faces[first:], self.colours[first:], self.groups[first:]):
             if len(face) != 4:
                 made.append((face, colour, group))
                 continue
             a, b, c, d = face if sum(self.verts[i].x for i in face) > 0 else [*face[1:], face[0]]
+            if keep_look:
+                points = [self.verts[i] for i in face]
+                flat = sum((p.cross(q) for p, q in zip(points, points[1:] + points[:1])), Vector()).normalized()
+                self.normals[first + len(made)] = self.normals[first + len(made) + 1] = flat
             made += [([a, b, c], colour, group), ([a, c, d], colour, group)]
         self.faces[first:], self.colours[first:], self.groups[first:] = (list(column) for column in zip(*made))
 
@@ -365,6 +369,7 @@ class Skin:
     def _light(self, me, numbers):
         """Give every face of me its own normal at all its corners, or the one asked for in self.normals."""
         looks = [self.normals.get(number) or poly.normal.copy() for poly, number in zip(me.polygons, numbers)]
+        looks = [n if n.dot(poly.normal) >= 0 else -n for n, poly in zip(looks, me.polygons)]          # a face wound round after its normal was asked
         for poly in me.polygons:
             poly.use_smooth = True
         me.normals_split_custom_set([looks[poly.index][:] for poly in me.polygons for _ in poly.loop_indices])
