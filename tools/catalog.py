@@ -24,6 +24,7 @@ DEER_MARKS = "Face and ear markings"
 CAT_TYPE = "animals/pet/cat"
 BLACK_CAT_MOUTH = {"rubber_b": "pink"}                # a dark mouth line does not show on a black coat
 BLACK_AND_WHITE, BLACK_AND_TAN, BROWN_AND_WHITE, RED_AND_WHITE = "Black and white", "Black and tan", "Brown and white", "Red and white"
+GRAY_AND_WHITE = "Gray and white"
 DOG_TYPE = "animals/pet/dog"
 DEER_TYPE = "animals/wild/deer"
 BOULDER_TYPE = "nature/rocks/boulder"
@@ -512,7 +513,7 @@ PAINTS = {
             "Red brindle": (("copper", "rust_dark", None, "tan"), {"brown_coat": "rust_dark"}),
             "Gray brindle": (("fur_grey", "grey_suit", None, "linen"), {"brown_coat": "grey_suit"}),
         }),
-    "GN_DogHusky_faceted_01": _coat_paints("Gray and white",
+    "GN_DogHusky_faceted_01": _coat_paints(GRAY_AND_WHITE,
         {"Back and mask": "grey_suit", "Face and underside": "paint_white"},
         {
             BLACK_AND_WHITE: (("hair_black", None),),
@@ -574,7 +575,7 @@ PAINTS = {
     "GN_CatTuxedo_faceted_01": _coat_paints(BLACK_AND_WHITE,
         {"Coat": "black", "Bib and paws": "paint_white"},
         {
-            "Gray and white": (("grey_cat", None),),
+            GRAY_AND_WHITE: (("grey_cat", None),),
             "Orange and white": (("orange_cat", None),),
             BROWN_AND_WHITE: (("brown_coat", None),),
             "Lilac and white": (("wood_grey", None),),
@@ -984,7 +985,7 @@ LASHES = {
     "GN_Sheep_faceted_01": {"White face": {"teddy": "tash_black"}},
     "GN_Fox_faceted_01": {"Silver": {"tash_black": "fur_grey"}},
     "GN_CatTabby_faceted_01": {"Black": {"tash_black": "fur_grey"}},
-    "GN_CatTuxedo_faceted_01": {"Gray and white": {"fur_grey": "tash_black"}, "Orange and white": {"fur_grey": "tash_black"}, BROWN_AND_WHITE: {"fur_grey": "tash_black"}, "Lilac and white": {"fur_grey": "tash_black"}},
+    "GN_CatTuxedo_faceted_01": {GRAY_AND_WHITE: {"fur_grey": "tash_black"}, "Orange and white": {"fur_grey": "tash_black"}, BROWN_AND_WHITE: {"fur_grey": "tash_black"}, "Lilac and white": {"fur_grey": "tash_black"}},
     "GN_CatCalico_faceted_01": {"Dilute calico": {"fur_grey": "tash_black"}, BLACK_AND_WHITE: {"tash_black": "fur_grey"}},
     "GN_CatSiamese_faceted_01": {"Chocolate point": {"teddy": "tash_black"}, "Blue point": {"teddy": "tash_black"}, "Lilac point": {"teddy": "tash_black"}, "Flame point": {"teddy": "tash_black"}},
     "GN_CatKitten_faceted_01": {"Black": {"tash_black": "fur_grey"}},
