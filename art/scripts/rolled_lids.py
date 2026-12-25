@@ -316,7 +316,7 @@ def make(ctx, seats, e, fur, eyeballs):
 
         def build(bm, s=s, turns=turns, made=made):
             import bmesh
-            made += _open(bm, roll, skin, lambda p: turns(hinge - back + undone @ (p - hinge)), lambda normal: turns(undone @ normal))
+            made.extend(_open(bm, roll, skin, lambda p: turns(hinge - back + undone @ (p - hinge)), lambda normal: turns(undone @ normal)))
             if s < 0:
                 bmesh.ops.reverse_faces(bm, faces=bm.faces[:])
 
