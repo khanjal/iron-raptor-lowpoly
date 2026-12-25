@@ -36,7 +36,7 @@ The suit (`porcelain`), side panels (`truck_blue`), trim (`siding_blue`), soles 
 
 ## Size, pivot, rig
 
-2.108 m, facing -Y, origin on the floor, the 65-bone people skeleton plus `Eye_L`, `Eye_R`, `HandSlot_L`, `HandSlot_R`, five-fingered hands, the same clips as the people, SitDown and StandUp among them. No moving parts or markers. About 2,750 triangles (the variants are 2,400 to 2,950). Being trousered now, it takes the ordinary crouch and run, not the robe's short stride.
+2.108 m, facing -Y, origin on the floor, the 65-bone people skeleton plus `Eye_L`, `Eye_R`, `HandSlot_L`, `HandSlot_R`, `eyelid_l` and `eyelid_r` (each Nordic has lids in its own skin with a `shadow` lash line, see `people_lids.py`), five-fingered hands, the same clips as the people, SitDown and StandUp among them. No moving parts or markers. About 2,900 triangles with its lids (the variants are 2,600 to 3,250). Being trousered now, it takes the ordinary crouch and run, not the robe's short stride.
 
 ## Parts
 
@@ -75,7 +75,7 @@ The suit (`porcelain`), side panels (`truck_blue`), trim (`siding_blue`), soles 
 - **Long hair** lies on the back and goes with it on the Nordic, the Pilot and the Robed One; on the others it ends at the shoulders or above. What comes down in front (the Pilot's lock, the Scout's braid, the Robed One's locks) lies on the clothes to its tip.
 - **Capes** are narrow enough that no forearm or hand passes through them in any clip.
 
-Each has its own face, body, height and stride, the Nordic's clips keyed on that body, and 2,400 to 2,950 triangles. The Robed One (2,950) and the Healer (2,808) are over 2,800: their long cloth has the extra rows and columns it needs to bend with the knees and to lie under the hair.
+Each has its own face, body, height and stride, the Nordic's clips keyed on that body, and 2,600 to 3,250 triangles, lids included. Six of the nine are over 2,800 (the most: the Robed One, 3,250): the lids are 120 of them, and long cloth and hair have the rows and columns they need to bend with the knees and to lie on the body.
 
 ### Parts (metres on the skeleton before scaling)
 

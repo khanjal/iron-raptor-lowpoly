@@ -28,6 +28,7 @@ from fresh_people import HEAD, TORSO_STOPS, X, Y
 from kit_body import HIP_GIRTH, HIP_TOP, Figure, interpolate
 from kit_hands import hand
 from kit_wardrobe_footwear import low_boot
+import people_lids
 
 PID, HEIGHT = "GP_Nordic_01", 2.108
 CLIPS = ("Idle", "Walk", "WalkFast", "Jog", "PlayerWalk", "Run", "Sprint", "Sit", "Look", "Crouch", "CrouchWalk", "CrouchCarry", "Carry", "CarryWalk",
@@ -199,6 +200,7 @@ def neck(f, skin=SKIN):
 
 
 # ------------------------------------------------------------------------------------------------ the face
+LINE_END, LID_WIDE, LID_HIGH = .96, .99, 1.12       # the upper line's outer end; the half width and half height of the lid that shuts over the eye
 def eye(f, hit, sgn, chin, look):
     """A large clear eye, its outer corner a little raised: white, a wide blue iris with a bright centre, a small pupil and a glint, under lids."""
     x, z, w, h = sgn * EYE_X, chin + EYE_Z, EYE_W * look.eye, EYE_H
@@ -223,21 +225,22 @@ def eye(f, hit, sgn, chin, look):
     def mirrored_u(outline):
         return [(sgn * u, v) for u, v in outline]
 
-    lay(mirrored_u(((-w, 0), (-w * .62, h), (w * .55, h * 1.02), (w, .001), (w * .55, -h * .86), (-w * .62, -h * .86))), .002, "label_white")
+    lay(mirrored_u(((-w, 0), (-w * .62, h), (w * .55, h * 1.02), (w, .001), (w * .55, -h * .86), (-w * .62, -h * .86))), .0003, "label_white")
     # a dark rim round a bright blue, so that the eye's colour carries across a room; none of these is a swatch a paint changes
-    disc(.0103, .0042, "navy")
-    disc(.0087, .0048, look.iris, (0.0, -.0004))
-    disc(.0050, .0053, look.iris_light, (0.0, -.0018))
-    disc(.0030, .0058, "navy")
-    disc(.0021, .0062, "paint_white", (.0036, .0030), step=90)
+    disc(.0103, .0005, "navy")
+    disc(.0087, .0007, look.iris, (0.0, -.0004))
+    disc(.0050, .0009, look.iris_light, (0.0, -.0018))
+    disc(.0030, .0011, "navy")
+    disc(.0021, .0013, "paint_white", (.0036, .0030), step=90)
     lid = mirrored_u(((-w * 1.12, .0004), (-w * .62, h - .0022 - look.lid), (w * .55, h - .0020 - look.lid), (w * 1.16, .0014), (w * .60, h + .0058),
                       (-w * .66, h + .0054)))
-    lay(lid, .0064, look.skin)
     low = mirrored_u(((-w * 1.12, -.0004), (-w * .62, .0016 - h * .86), (w * .55, .0016 - h * .86), (w * 1.14, .0006), (w * .60, -h * .86 - .0054),
                       (-w * .66, -h * .86 - .0054)))
-    lay(low, .0064, look.skin)
-    line = lid[:4]
-    lay([(u, v - .0015) for u, v in line] + [(u, v + .0016) for u, v in line[::-1]], .0070, "dark_brown")
+    for outline, lift in ((lid, .0015), (low, .0013)):
+        people_lids.rim(f, [(x + u, z + v + tilt * sgn * u) for u, v in outline], lambda at: front + slope * (at - x), lift, hit, look.skin, HEAD)
+    line = [*lid[:3], (lid[3][0] * LINE_END, lid[3][1])]          # its outer end short of where the face turns away: seen under a shut lid else
+    lay([(u, v - .0015) for u, v in line] + [(u, v + .0016) for u, v in line[::-1]], .0018, "dark_brown")
+    return Vector((x, front, z)), Vector((slope, -1.0, 0.0)), Vector((1.0, slope, tilt * sgn)), w * LID_WIDE, h * LID_HIGH, hit
 
 
 def shaped(look):
@@ -275,10 +278,12 @@ def face(f, look=Look()):
     chin = f.chin()
     head = {"chin": chin, "size": (1.0, 1.0, 1.0), "y": -.004}
     first = f.head(shaped(look), head, look.skin)
+    f.s.split_mirrored(first, keep_look=True)         # the same facets under both eyes, so that the skin round them lies on the face on both sides
     head["first"], head["skull"] = first, len(f.s.faces)
     hit = f.s.surface(first)
+    eyes = []
     for sgn in (1, -1):
-        eye(f, hit, sgn, chin, look)
+        eyes.append(eye(f, hit, sgn, chin, look))
         brow = chin + EYE_Z - look.brow_low
         t, arch = look.brow_thick, look.brow_arch
         f.bar(hit, sgn * .014, brow + .0200, sgn * .038, brow + .0200 + .0050 * arch, .0022 * t, look.brow, proud=.003)
@@ -289,6 +294,7 @@ def face(f, look=Look()):
     points = [(0, hit(0, top) - .001, top), (.0055, base - .015 - look.nose, tip), (.0125, hit(.0125, under) + .002, under + .003),
               (-.0055, base - .015 - look.nose, tip), (-.0125, hit(-.0125, under) + .002, under + .003), (0, base - .006, under - .002)]
     f.s.solid(points, [(0, 3, 1), (0, 1, 2), (0, 4, 3), (1, 3, 5), (1, 5, 2), (3, 4, 5), (0, 2, 5), (0, 5, 4)], look.skin, HEAD)
+    people_lids.add(f, *eyes, (look.skin, "shadow"))       # the lash line dark enough for the deepest skin
     # calm full lips, the corners very slightly up
     for sgn in (1, -1):
         f.bar(hit, 0, chin + .0435, sgn * .011, chin + .0456, .0028 * look.lip, look.lips, proud=.0030)
@@ -447,8 +453,9 @@ class Front(Back):
 
 
 REST_TOP, REST_ALL = 1.540, 1.505      # m as built: from here down a strand comes onto the clothes, and from here down it lies on them
-REST_GAP = .0028                       # ... this far off them
+REST_GAP = .0030                       # ... this far off them
 REST_REACH = .045                      # ... its underside drawn onto them from no further than this
+HANDOVER = .035                        # m under REST_TOP over which a lying strand passes from the head to the clothes
 REST_STEP = .024                       # ... in stretches no longer than this, so that it follows the shoulder and the chest
 # the section of a strand lying on the clothes, point for point as round it is beside the face: (towards the body, across), of its half thickness and
 # half width. Flat against the clothes, its sides close over them, so that no edge of it stands off.
@@ -566,7 +573,9 @@ def lock(f, sgn, path, colour=HAIR, rest=False):
         rings.append(bedded(f, section(point, t, w, deep, across, lying), deep, t, lying))
 
     def weights(p, i=0):
-        return f.front.weights(p) if p.z < REST_TOP else lock_weights(p, i)
+        share = max(0.0, min(1.0, (p.z - REST_TOP) / HANDOVER + 1.0))        # over a stretch, so that a turned head draws no edge out long
+        near, far = f.front.weights(p) if share < 1.0 else {}, lock_weights(p, i) if share > 0.0 else {}
+        return {bone: near.get(bone, 0.0) * (1.0 - share) + far.get(bone, 0.0) * share for bone in {**near, **far}}
 
     f.s.loft(rings, colour, weights)
 
@@ -625,6 +634,7 @@ def assemble(key, coll, cast=None):
     if f.skirted:
         rig["skirted"] = True                             # the shared moves then step shorter and crouch less deeply
     humanoid_rig.add_eyes(rig, fresh_people.grown_eyes(f.eyes, 1.0))
+    people_lids.bones(rig, f.lids, 1.0)
     humanoid_rig.add_hand_slots(rig)
     mesh = f.s.make(pid, coll, f.hidden)
     for name, noted in (("seat_trails", f.trails), ("seat_hems", f.hems)):
