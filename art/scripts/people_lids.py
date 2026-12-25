@@ -100,17 +100,20 @@ def add(figure, left, right, colours):
     across = (across - way * across.dot(way)).normalized()
     lid = _Shut(Vector((at.x, min(at.y, right[0].y), at.z)), way, across, wide, high, hit)
 
-    open_grid = [lid.column(*c) for c in COLUMNS]
-    wall = [lid.under(share, down) for share, down, _up, _part in COLUMNS]
-    below, ahead = lid.turn(-lid.up), lid.turn(way)
-    for sgn in (1, -1):
-        axis = across if sgn > 0 else -mirrored(across)                     # towards +X on both sides, so that one sense shuts both
-        pivot = lid.hinge if sgn > 0 else mirrored(lid.hinge)
-        figure.lids[NAMES[sgn]] = (pivot, way if sgn > 0 else mirrored(way), axis)
-        _cap(figure.s, NAMES[sgn], open_grid if sgn > 0 else [[mirrored(p) for p in c] for c in open_grid], ahead if sgn > 0 else mirrored(ahead), sgn, colours, lid.lit)
-        feet = wall if sgn > 0 else [mirrored(p) for p in wall]
-        edge = [c[0] if sgn > 0 else mirrored(c[0]) for c in open_grid]
-        _wall(figure.s, NAMES[sgn], (feet, edge), below if sgn > 0 else mirrored(below), sgn, colours[0], lid.lit)
+    drawn = ([lid.column(*c) for c in COLUMNS], [lid.under(share, down) for share, down, _up, _part in COLUMNS], lid.turn(-lid.up), lid.turn(way))
+    figure.lids[NAMES[1]] = (lid.hinge, way, across)
+    _side(figure.s, NAMES[1], drawn, 1, colours, lid.lit)
+    figure.lids[NAMES[-1]] = (mirrored(lid.hinge), mirrored(way), -mirrored(across))       # towards +X on both sides, so that one sense shuts both
+    columns, wall, below, ahead = drawn
+    other = ([[mirrored(p) for p in c] for c in columns], [mirrored(p) for p in wall], mirrored(below), mirrored(ahead))
+    _side(figure.s, NAMES[-1], other, -1, colours, lid.lit)
+
+
+def _side(s, name, drawn, sgn, colours, lit):
+    """One eye's lid: its cap and the wall under it. drawn: (the cap's columns, the wall's foot, the way the wall looks, the way the cap looks)."""
+    columns, feet, below, ahead = drawn
+    _cap(s, name, columns, ahead, sgn, colours, lit)
+    _wall(s, name, (feet, [c[0] for c in columns]), below, sgn, colours[0], lit)
 
 
 def _cap(s, name, points, ahead, sgn, colours, lit):
