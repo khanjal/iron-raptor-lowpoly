@@ -45,7 +45,7 @@ def add(rig, figure, pieces, grow):
         found = _shares(skin, number)
         if tail and skin.layers[tail[1]] == number:
             _move_tail(rig, skin, tail, back)
-            found = [(i, share) for i, share in found if not tail[1] <= i < tail[2]]
+            continue                                                    # the rest of that piece stays on the head, which the pillow holds
         hat = worn.fills[0] == "headwear"
         behind = max((skin.verts[i].y for i, share in found if share > .5), default=back) - back
         if not found or behind <= (-CLEARED if hat else HAIR) or getattr(skin, "soft", None) == number:

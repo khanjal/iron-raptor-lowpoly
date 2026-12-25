@@ -31,7 +31,7 @@ PILLOW = 0.08                   # the pillow's top over it
 INTO = 0.40                     # from the bed's side edge (at the seat's front edge) to the middle of the sleeper
 SINK = 0.007                    # how far the lowest cloth of what rests goes into the surface
 HAND_SINK = 0.004
-FINGER_GIVE = .005
+FINGER_GIVE = .007
 BREATHS = 2                     # in one loop of Sleep
 LOOP = 7.0                      # seconds
 SIDES = (("l", 1), ("r", -1))
@@ -39,6 +39,7 @@ ARMS = ("upperarm", "lowerarm", "hand")
 DIGITS = ("thumb", "index", "middle", "ring", "pinky")
 SPREAD = 8                      # keys either side over which a correction is carried
 LIMIT = 7.0                   # degrees an arm bone turns from one key to the next at the most
+FASTEST = .064                  # metres a hand or a fingertip moves from one key to the next at the most
 ELBOW_OUT = 9.0                 # how much an elbow's pole turns out for each metre its wrist is pushed out of the body
 CLEAR = .006                    # metres a moving forearm or hand may be in the trunk or a thigh
 ARM_BONES = tuple(f"{bone}_{side}" for side in "lr" for bone in ARMS)
@@ -50,7 +51,7 @@ LEGS_APART, TURN_OUT, BEND = (5.0, 8.0), (14.0, 30.0), (4.0, 8.0)
 HEAD_TURN = 9.0                 # degrees the sleeping face is turned toward the edge
 HEAD_SINK = .014                # how far the back of the head goes into the pillow, which is soft
 TILT = 24.0                     # degrees the sleeping hand tilts from flat at the most, to follow the belly
-PALM_SINK = .0042                # how far the sleeping hand goes into the cloth of the belly
+PALM_SINK = .005                # how far the sleeping hand goes into the cloth of the belly
 BREATH = {"spine_01": .7, "spine_02": .8, "spine_03": -1.5, "neck_01": -.6}      # degrees a full breath bends: the chest rises, the head stays
 
 
@@ -362,14 +363,15 @@ def _lay_trunk(rig, gp, st, look_):
 
     for _ in range(3):
         st["hip"][2] = _solve(st["hip"][2], .02, hips)
-        st["lean"] = _solve(st["lean"], 4.0, lean, limit=(60.0, 94.0))      # hardly head down
-        st["nod"] = _solve(st["nod"], 6.0, nod, limit=(-12.0, 28.0))        # as the pillow has it: the face up, the chin a little down
+        st["lean"] = _solve(st["lean"], 4.0, lean, limit=(60.0, 98.0))      # hardly head down
+        st["nod"] = _solve(st["nod"], 6.0, nod, limit=(-24.0, 30.0))        # as the pillow has it: the face up, the chin a little down
     for _ in range(2):
         st["hip"][2] = _solve(st["hip"][2], .02, hips)
-        st["lean"] = _solve(st["lean"], 2.0, lean, limit=(60.0, 94.0))
-        st["nod"] = _solve(st["nod"], 4.0, nod, limit=(-12.0, 28.0))         # again: the trunk has moved under the head
+        st["lean"] = _solve(st["lean"], 2.0, lean, limit=(60.0, 98.0))
+        st["nod"] = _solve(st["nod"], 4.0, nod, limit=(-24.0, 30.0))         # again: the trunk has moved under the head
     st["hip"][2] = _solve(st["hip"][2], .02, hips)
     _clear_hat(rig, gp, st, look_)
+    print(f"lying: lean {st['lean']:.1f}, nod {st['nod']:.1f}", flush=True)
 
 
 def _clear_hat(rig, gp, st, look_):
@@ -437,7 +439,8 @@ def _on_belly(rig, gp, st, look_, arms, breath):
     """(points, how far each point of the right hand is over the belly, which of them are over it) as the hand is."""
     points = _pose_lying(rig, gp, st, look_, breath)
     own = points[look_.regions["hand"]["r"]]
-    top = _under(own, arms.body.triangles("pelvis", "spine", "thigh"))
+    body = arms.body                        # the first outfit's, which the game shows: a thicker coat gives way under the hand
+    top = _under(own, body.skin.world()[body.faces[(body.mesh_faces == 0) & body.face_of("pelvis", "spine", "thigh")]])
     over = np.isfinite(top)
     return own, np.where(over, own[:, 2] - np.where(over, top, 0.0), np.inf), over
 
@@ -886,7 +889,45 @@ def _keep_arms_out(rig, gp, name, table, ramp):
         if worst <= CLEAR + .003:
             break
     table.update(json.loads(best[1]))
-    rig[f"lie_{name}"] = best[1]
+    _slow_hands(rig, gp, name, table)
+    rig[f"lie_{name}"] = json.dumps(table)
+
+
+def _tips(rig, gp, name, table, k):
+    """Where the hands and the first fingers' ends are at key k of a move as the table has it."""
+    _framed(rig, k / (len(table["hips"]) - 1), gp, name)
+    _turn_arms(rig, table, k)
+    pose = rig.pose.bones
+    return [point for side, _sgn in SIDES for point in (pose[f"hand_{side}"].head * rig.scale.x, pose[f"index_03_{side}"].tail * rig.scale.x)]
+
+
+def _even_at(turns, keys):
+    """One bone's turns with those at `keys` set to the mean of them and their neighbors; the ends stay."""
+    for k in sorted(keys):
+        if 0 < k < len(turns) - 1:
+            before, here, after = (Quaternion(turns[j]) for j in (k - 1, k, k + 1))
+            for other in (before, after):
+                if other.dot(here) < 0:
+                    other.negate()
+            turns[k] = list(Quaternion([(before[c] + 2 * here[c] + after[c]) / 4 for c in range(4)]).normalized())
+
+
+def _slow_hands(rig, gp, name, table):
+    """Where a hand or a fingertip would move further than FASTEST from one key to the next, spread the arm's turn over the keys about it."""
+    rig[f"lie_{name}"] = json.dumps(table)
+    count = len(table["hips"]) - 1
+    places = [_tips(rig, gp, name, table, k) for k in range(count + 1)]
+    for _ in range(60):
+        fast = {n: {j for k in range(count) if max((places[k + 1][i] - places[k][i]).length for i in (2 * n, 2 * n + 1)) > FASTEST
+                    for j in range(k - 1, k + 3)} for n in range(len(SIDES))}
+        if not any(fast.values()):
+            break
+        for n in range(len(SIDES)):
+            for turns in table["arm"][n * len(ARMS):(n + 1) * len(ARMS)]:
+                for _again in range(4):
+                    _even_at(turns, fast[n])
+        for k in sorted({k for keys in fast.values() for k in keys if 0 <= k <= count}):
+            places[k] = _tips(rig, gp, name, table, k)
 
 
 def _table(rig, gp, name, keys, edge):
