@@ -1,18 +1,29 @@
 """The animals' eyelids (the dogs first): two bones, eyelid_l and eyelid_r (children of the head), each with a round cap just larger than the eye, in the colour of the
 coat round it, a dark line low on it for the shut eye's lashes.
 
-Shutting a lid is a turn about its bone's own +X together with a slide along its own +Y. At rest (open) the lid is turned back inside the head, where
-nothing of it shows. Each animal's drawing gives the turn (`turn`, CLOSE if not said), the slide (`lids`, cm), how far behind the eye the bone's head
-sits beyond the slide (`pivot`, cm: the lid then rolls down about a point inside the head) and how the slide runs with the turn (`slide`):
+A dog's or a cat's lid: shutting it is a turn about its bone's own +X together with a slide along its own +Y. At rest (open) the lid is turned back inside the head, where
+nothing of it shows. Each animal's drawing gives the turn (`turn`, CLOSE if not said), the slide (`lids`, cm; the bone is as long) and how
+the slide runs with the turn (`slide`):
     none      the second half of the turn (the dogs: their lid comes out upper rim first, then slides forward);
-    "even"    along with the turn, the share of the slide that the turn has done (farm animals and fox);
     "ahead"   p (3 - 2p) of the slide at the share p of the turn, a little past its place before it settles (the cats: a flat lid on a flat face).
+
+A lid over an eye that stands out of the face (`blind`: farm animals and fox) does not turn: it grows down from the eye's top edge. At rest it is a small
+copy of the shut lid, set back inside the head. At the share p of the way shut, with q = min(1, p / EARLY), its bone slides forward q of the way and its
+scale out (Y) goes q of the way from 1 to the shut scale; its scales across (X) and down (Z) go p of the way ("early"). The shut lid follows the eyeball
+CLEAR over it (and over a fixed upper lid, which it covers as it comes), its sides running down onto the head all round.
 The manifest's `eyelids` carries all of it, so that a game can shut them."""
 
 import math
 
 CM = 0.01
 CLOSE = -160.0                 # degrees about the bone's +X that shut the eye, unless the drawing says otherwise
+EARLY = 0.2                    # a blind is at its full depth this share of the way shut
+CLEAR = 0.15                   # cm a blind stands off the eyeball
+BACK = 3.0                     # cm behind the eye's top edge where a blind lies open
+KEPT = (0.5, 0.2, 0.15)         # the share of the shut blind's size it has open: across, out, down
+EDGE = 1.02                    # its front's outline, as a share of the eye's with its rim
+BLIND_ROWS = (-1.0, -0.45, -0.22, 0.34, 0.7, 1.0)          # a blind's rows; the strip from -0.45 to -0.22 is the lash line
+FOOT = 1.1                     # and the outline where its sides meet the head
 NAMES = {1: "eyelid_l", -1: "eyelid_r"}            # by side (+X is the dog's left)
 LIFT = 0.05                    # cm a painted eye's shut lid stands off the face
 LASH_LIFT = 0.03               # cm more for its lash line, which lies on the lid
@@ -25,10 +36,9 @@ ROWS = (-1.0, -0.45, -0.22, 0.34, 1.0)                        # and the rows, of
 def shut_point(e, u, v, s=1):
     """(across, up, out) of the shut cap's point for a column u and row v, in cm from where the eye sits on the head, for an eye of the drawing e on
     side s: the square of columns and rows drawn into a disc, then into the eye's own outline (its almond and slant), domed just over the eye (over its
-    iris too, on an eye that has one), its rim at the face. e["lid_over"] domes a lid further over a wide eye whose rim the flat faces would otherwise
-    cut under. An eye that is colour in the head takes only the outline from here (_shell)."""
+    iris too, on an eye that has one), its rim at the face. An eye that is colour in the head takes only the outline from here (_shell)."""
     rim = e.get("rim", 0.35)
-    proud = e.get("dome", 0.55) + (0.55 if e.get("pupil", (0.6, 0.6))[0] else 0.25) + e.get("lid_over", 0.0)
+    proud = e.get("dome", 0.55) + (0.55 if e.get("pupil", (0.6, 0.6))[0] else 0.25)
     x, y = u * math.sqrt(1.0 - v * v / 2), v * math.sqrt(1.0 - u * u / 2)
     across = x * (e["w"] + rim) * SIZE
     up = y * (e["h"] + rim) * SIZE * (1.0 - e.get("almond", 0.0) * x * x)
@@ -58,16 +68,15 @@ def _bone(rig, name, at, n, shift):
 
 
 def _cap(bm, at, n, shift, e, s):
-    """The lid as it lies open: the shut cap turned back about its bone's head, which is `shift` and e["pivot"] behind the eye's seat. Returns each face's
-    row. e["skirt"] (cm) puts a wall that deep under the rim, so that no edge of the eye shows under it from the side."""
+    """The lid as it lies open: the shut cap turned back about its bone's head, which is `shift` behind the eye's seat. Returns each face's
+    row."""
     from mathutils import Matrix
     side, up = _axes(n)
     undone = Matrix.Rotation(math.radians(-e.get("turn", CLOSE)), 3, side)
-    pivot = e.get("pivot", 0.0)
 
-    def point(u, v, sunk=0.0):
+    def point(u, v):
         x, y, z = shut_point(e, u, v, s)
-        return at - n * (shift + pivot * CM) + undone @ ((side * x + up * y + n * (z - sunk + pivot)) * CM)
+        return at - n * shift + undone @ ((side * x + up * y + n * z) * CM)
 
     grid = [[bm.verts.new(point(u, v)) for u in ACROSS] for v in ROWS]
     rows = []
@@ -75,20 +84,7 @@ def _cap(bm, at, n, shift, e, s):
         for i in range(len(ACROSS) - 1):
             bm.faces.new((low[i], low[i + 1], high[i + 1], high[i]))
             rows.append(row)
-    if e.get("skirt"):
-        _wall(bm, grid, point, e["skirt"], rows)
     return rows
-
-
-def _wall(bm, grid, point, depth, rows):
-    """A wall `depth` cm deep under the cap's rim, its faces in the lid's own colour."""
-    rim = [(0, i) for i in range(len(ACROSS) - 1)] + [(j, len(ACROSS) - 1) for j in range(len(ROWS) - 1)]
-    rim += [(len(ROWS) - 1, i) for i in range(len(ACROSS) - 1, 0, -1)] + [(j, 0) for j in range(len(ROWS) - 1, 0, -1)]
-    low = [bm.verts.new(point(ACROSS[i], ROWS[j], depth)) for j, i in rim]
-    for k, (j, i) in enumerate(rim):
-        after = (k + 1) % len(rim)
-        bm.faces.new((grid[j][i], low[k], low[after], grid[rim[after][0]][rim[after][1]]))
-        rows.append(0)
 
 
 def _planes(head, at, n):
@@ -248,26 +244,25 @@ def _mirror(v):
 def _note(bone, shift, e):
     """What the manifest says of a lid's bone (common._eyelids)."""
     bone["turn"], bone["slide"] = e.get("turn", CLOSE), shift
-    if e.get("pivot"):
-        bone["pivot"] = e["pivot"] * CM
     if e.get("slide"):
         bone["law"] = e["slide"]
 
 
-def make(ctx, seats, e):
+def make(ctx, seats, e, eyeballs=()):
     """The pair of lids on the eyes' seats ((side, point, normal), as pet_shapes._seats gives them). The two lids mirror each other: they sit
     half way between the left eye's seat and the right one's mirrored. e["lids"] is the slide, in cm (see the top of this file)."""
-    shift = e["lids"] * CM
     fur = _fur(ctx, seats, e)
+    if e.get("blind"):
+        _blinds(ctx, seats, e, fur, eyeballs)
+        return
+    shift = e["lids"] * CM
     head = _head(ctx)[0]
     where = {s: (at, n) for s, at, n in seats}
     middle = (where[1][0] + _mirror(where[-1][0])) / 2
     facing = (where[1][1] + _mirror(where[-1][1])).normalized()
-    if e.get("lids_proudest"):                  # a twisted head carries one eye further out than the other: both lids go out as far as that one
-        middle += facing * abs((where[1][0] - _mirror(where[-1][0])).dot(facing)) / 2
     for s, name in NAMES.items():
         at, n = (middle, facing) if s > 0 else (_mirror(middle), _mirror(facing))
-        _bone(ctx.rig, name, at, n, shift + e.get("pivot", 0.0) * CM)
+        _bone(ctx.rig, name, at, n, shift)
         _note(ctx.rig.data.bones[name], shift, e)
         rows = []
         if e.get("inlaid"):
@@ -275,6 +270,125 @@ def make(ctx, seats, e):
             build = lambda bm, s=s, at=at, n=n, rows=rows, planes=planes: rows.extend(_shell(bm, at, n, shift, e, s, planes))
         else:
             build = lambda bm, s=s, at=at, n=n, rows=rows: rows.extend(_cap(bm, at, n, shift, e, s))
+        ctx.make(name, build, _colours(rows, fur[s], _lash(fur[s], e)), [name], sub=0, smooth=False)
+
+
+def _reach(trees, at, n, side, up, x, z):
+    """How far out of the eye's seat along n (cm) the furthest of the surfaces `trees` lies behind the place x across and z up, or None."""
+    start = at + (side * x + up * z) * CM + n * 0.1
+    hits = [tree.ray_cast(start, -n, 0.16)[0] for tree in trees]
+    return max(((hit - at).dot(n) / CM for hit in hits if hit is not None), default=None)
+
+
+def _outline():
+    """The rim of a blind's columns and rows, in order, as (row, column)."""
+    top, side = len(BLIND_ROWS) - 1, len(ACROSS) - 1
+    return [(0, i) for i in range(side)] + [(j, side) for j in range(top)] + [(top, i) for i in range(side, 0, -1)] + [(j, 0) for j in range(top, 0, -1)]
+
+
+def _blind_point(u, v):
+    """A blind's outline as shares of the eye: a disc below the middle; above it a straight top, over the eye's upper rim."""
+    if v > 0:
+        return u * (1.0 - 0.55 * v * v), v
+    return u * math.sqrt(1.0 - v * v / 2), v * math.sqrt(1.0 - u * u / 2)
+
+
+def _blind_shape(sides, e):
+    """The shut blind of an eye that stands out of the face, as (across, up, out) in cm from its seat: its front by row and column, its foot on the head
+    round it. sides: (seat, normal, head's tree, eyeball's trees) of this eye and, mirrored onto it, of the other, so that the pair can be one shape."""
+    across, high = (e["w"] + e.get("rim", 0.35)) * EDGE, (e["h"] + e.get("rim", 0.35)) * EDGE
+
+    def deepest(x, z, eyeball):
+        found = []
+        for at, n, head, eyes in sides:
+            side, up = _axes(n)
+            found.append(_reach(eyes if eyeball else [head], at, n, side, up, x, z))
+        return max((d for d in found if d is not None), default=-0.3)
+
+    near = across * 0.2
+    tall = [high * k / 32 for k in range(-32, 33)]          # fine enough not to step over the ridge of a fixed lid
+    front = []
+    for v in BLIND_ROWS:
+        line = []
+        for u in ACROSS:
+            x, y = _blind_point(u, v)
+            # one profile from top to bottom, so that the lid stands clear of the eyeball wherever its lower edge is on the way
+            out = max(deepest(max(-across, min(across, x * across + near * k / 6)), z, True) for k in range(-6, 7) for z in tall
+                      if (z / high) ** 2 + (x * across / across) ** 2 <= 1.3)
+            line.append((x * across, y * high, out + CLEAR))
+        front.append(line)
+    foot = []
+    for j, i in _outline():
+        x, z = front[j][i][0] * FOOT, front[j][i][1] * (FOOT if front[j][i][1] < 0 else 1.0)          # straight back at the top
+        foot.append((x, z, min(deepest(x, z, False), front[j][i][2]) - 0.1))
+    return front, foot
+
+
+def _blind(bm, at, n, shape):
+    """A blind as it lies open. Returns each face's row and the bone's head."""
+    from mathutils import Vector
+    side, up = _axes(n)
+    front, foot = shape
+    top = max(z for _, z, _ in front[-1])          # it grows down from its front's top edge, so it never rises above where it shuts
+    edge = max(o for _, _, o in front[-1])
+    pivot = at + (up * top + n * (edge - BACK)) * CM
+
+    def vert(p):
+        x, z, o = p
+        return bm.verts.new(pivot + (side * x * KEPT[0] + n * (o - edge) * KEPT[1] + up * (z - top) * KEPT[2]) * CM)
+
+    grid = [[vert(p) for p in line] for line in front]
+    rows = []
+    for row, (low, high) in enumerate(zip(grid, grid[1:])):
+        for i in range(len(ACROSS) - 1):
+            bm.faces.new((low[i], low[i + 1], high[i + 1], high[i]))
+            rows.append(row)
+    rim = _outline()
+    base = [vert(p) for p in foot]
+    for k, (j, i) in enumerate(rim):
+        after = (k + 1) % len(rim)
+        bm.faces.new((grid[j][i], base[k], base[after], grid[rim[after][0]][rim[after][1]]))
+        rows.append(0)
+    return rows, Vector(pivot)
+
+
+def _blinds(ctx, seats, e, fur, eyeballs):
+    """The pair of blinds, one shape and its mirror image. eyeballs: the eyes' own parts and the fixed upper lids, which a blind stands clear of."""
+    from mathutils.bvhtree import BVHTree
+
+    def tree(mesh, mirrored):
+        verts = [_mirror(v.co) if mirrored else v.co for v in mesh.vertices]
+        return BVHTree.FromPolygons(verts, [list(p.vertices) for p in mesh.polygons])
+
+    head = _head(ctx)[0]
+    where = {s: (at, n) for s, at, n in seats}
+    at = (where[1][0] + _mirror(where[-1][0])) / 2
+    n = (where[1][1] + _mirror(where[-1][1])).normalized()
+    sides = [(at, n, tree(head, flip), [tree(o.data, flip) for o in eyeballs]) for flip in (False, True)]
+    shape = _blind_shape(sides, e)
+    for s, name in NAMES.items():
+        rows, made = [], {}
+
+        def build(bm, s=s, rows=rows, made=made):
+            found, made["pivot"] = _blind(bm, at, n, shape)
+            rows.extend(found)
+            if s < 0:
+                import bmesh
+                for v in bm.verts:
+                    v.co.x = -v.co.x
+                bmesh.ops.reverse_faces(bm, faces=bm.faces[:])
+
+        import bmesh
+        probe = bmesh.new()
+        _, pivot = _blind(probe, at, n, shape)
+        probe.free()
+        facing = n
+        if s < 0:
+            pivot, facing = _mirror(pivot), _mirror(n)
+        _bone(ctx.rig, name, pivot + facing * BACK * CM, facing, BACK * CM)
+        bone = ctx.rig.data.bones[name]
+        bone["turn"], bone["slide"], bone["law"] = 0.0, BACK * CM, "early"
+        bone["scale"] = [1.0 / k for k in KEPT]
         ctx.make(name, build, _colours(rows, fur[s], _lash(fur[s], e)), [name], sub=0, smooth=False)
 
 

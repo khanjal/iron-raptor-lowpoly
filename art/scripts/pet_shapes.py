@@ -561,7 +561,7 @@ def make_eyes(ctx, p, tree, e):
     seats = _seats(tree, e)
     if e.get("clear"):
         seats = [(s, _clear(tree, e, at, n, s * slant), n) for s, at, n in seats]
-    if e.get("lids") is not None:
+    if e.get("lids") is not None and not e.get("blind"):          # a blind is made later, over the fixed parts (_extras)
         pet_lids.make(ctx, seats, e)
     pw, ph = e.get("pupil", (0.6, 0.6))
 
@@ -582,6 +582,7 @@ def make_eyes(ctx, p, tree, e):
         centre, g = _glint(e, at, n)                                 # in the eye's surface, not a block on it: 0.3 to 0.8 mm proud
         disc(p, bm, centre, n, g, g, dome - 0.1, dome + (0.08 if pw else 0.03), c, n=4, top=1.0)
     part("glints", "H", glint)
+
 
 
 def make_neck(ctx, p, neck, rows):
@@ -1137,11 +1138,16 @@ def _extras(p, d, coat):
             make_mane(ctx, p, neck, *d["mane"], coat["neck"][0])
         if not net:
             make_ears(ctx, p, d["ears"], coat["ears"], d.get("ear_inner"), d.get("ears_right"), coat.get("ears_right"))
+        before = len(ctx._parts)
         make_eyes(ctx, p, tree, d["eyes"])
+        eyeballs = ctx._parts[before:]
         if d.get("nose"):
             make_nose(ctx, p, head[-1], *d["nose"], out=d.get("nose_out", 0.4), shape=d.get("nose_face", NOSE_FACE), flat=d.get("nose_flat"))
         for fn in d.get("more", ()):
             fn(ctx, p, tree)
+        if d["eyes"].get("blind"):                  # shaped to stand clear of the eyeball and of a fixed upper lid over it, so after both
+            fixed = [o for o in ctx._parts if o.name.endswith("_eyelids")]
+            pet_lids.make(ctx, _seats(tree, d["eyes"]), d["eyes"], [*eyeballs, *fixed])
         _fine_face(ctx, p, d, coat)
     return extras
 

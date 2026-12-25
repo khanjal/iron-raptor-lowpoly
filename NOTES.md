@@ -893,26 +893,25 @@ The ten dogs have Sit, LieDown (once; it starts on Sit's first pose and ends on 
 
 ## Eyelids for the other animals (2026-12-24)
 
-- The horse, cow, sheep, goat, pig, the five cats and the fox have the same two bones, `eyelid_l` and `eyelid_r`: open at rest, shut by a turn about the bone's own +X together with a slide along its own +Y. **None of them has a Sleep or LieDown clip**, so every clip holds their eyes open; a game shuts them from the manifest's `eyelids`: `turn` (degrees), `shift` (metres of slide, negative backwards), `slide` (how the two run together) and, where there is one, `pivot` (metres the bone's head sits behind the slide; the game needs nothing from it).
-- **How to run them**, p going from 0 (open) to 1 (shut): turn the bone `turn` x p, and slide it `shift` x p where `slide` is `even` (farm animals and fox), `shift` x p x (3 - 2p) where it is `ahead` (the cats: a little past its place before it settles). The dogs' entries have no `slide`: their slide runs in the second half of the turn, as above.
+- The horse, cow, sheep, goat, pig, the five cats and the fox have the same two bones, `eyelid_l` and `eyelid_r`: open at rest, shut as the manifest's `eyelids` says. **None of them has a Sleep or LieDown clip**, so every clip holds their eyes open. All shut from above. The cats turn and slide their lids as the dogs do; the farm animals and the fox, whose eyes stand out of the face, have a **blind** that grows down from the top of the eye.
+- **How to run them**, p going from 0 (open) to 1 (shut), q = min(1, p / 0.2). Cats (`slide: ahead`): turn the bone `turn` x p about its +X and slide it along +Y by `shift` x p x (3 - 2p). Farm animals and fox (`slide: early`, `turn` 0, `scale` [x, y, z]): slide it `shift` x q; its scale about its own axes is x = 1 + p (`scale`x - 1), y = 1 + q (`scale`y - 1), z = 1 + p (`scale`z - 1). At rest a blind is a small flat copy of the shut one, inside the head.
 
-| Animal | Turn | Slide, mm | `slide` | Triangles, both lids | Lid over |
-| --- | --- | --- | --- | --- | --- |
-| Horse | -160 | -3.5 | even | 176 | bead, under the fixed upper lid; a wall under the rim |
-| Cow | -160 | 0 | even | 96 | bead, under the fixed upper lid |
-| Goat | -160 | -14 | even | 176 | slit pupil, under the fixed upper lid; a wall under the rim |
-| Sheep | -160 | 0 | even | 96 | slit pupil |
-| Pig | -160 | 0 | even | 96 | bead, under the fixed upper lid |
-| Fox | -160 | 0 | even | 176 | round eye; a wall under the rim |
-| Cat: tabby, tuxedo, calico | -40 | 16 | ahead | 182 to 186 | painted almond eye |
-| Cat, Siamese | -40 | 17.5 | ahead | 134 | painted almond eye |
-| Cat, kitten | -40 | 12.6 | ahead | 112 | painted round eye |
+| Animal | Turn | Slide, mm | `slide` | Triangles, both lids |
+| --- | --- | --- | --- | --- |
+| Horse | 0 | 30 | early | 208 |
+| Cow | 0 | 30 | early | 208 |
+| Goat | 0 | 30 | early | 208 |
+| Sheep | 0 | 30 | early | 208 |
+| Pig | 0 | 30 | early | 208 |
+| Fox | 0 | 24 | early | 208 |
+| Cat: tabby, tuxedo, calico | -40 | 16 | ahead | 182 to 186 |
+| Cat, Siamese | -40 | 17.5 | ahead | 134 |
+| Cat, kitten | -40 | 12.6 | ahead | 112 |
 
-- A farm animal's or the fox's lid rolls about a point behind its eye (9 to 45 mm), so it passes under the fixed upper lid. **It rises from below, unlike the dogs' and cats' lids:** coming from above, the same roll put the eyeball up to 14 mm through the lid and the lid into the brow. On its way it stands out over another part by 2.5 mm at most, and an eyeball through it by 4 mm at most; it comes into view late in the closing (most of the eye is covered between 0.6 and 0.9). The cats' lids cover in step with p (at 0.9 all but 15% at most).
-- The wall under a rim is 1 cm deep, so that no edge of the eye shows under it from 60 degrees to a side.
-- The cats' eyes are colour in the head, so their shut lids are the head's own faces cut to the eye's outline (almond and slant) and lifted 0.5 mm: one clean outline, lit as the face, points closer than 0.7 mm welded so no triangle is a sliver, the lash line a strip 0.3 mm above. The farm animals' lids go out as far as the further of the two eyes (`lids_proudest`), and dome further over the wide eyes (`lid_over`). The calico's lids differ, as its two sides do.
+- A blind's front stands 1.5 mm clear of the eyeball, with one profile from top to bottom (so it never cuts into the eye on its way; above and below the middle of a domed eye it stands further off), and its sides run down onto the head. Its straight top edge is where it grows from; the lash line is a strip low on it. **It covers the fixed upper lid** where that lies over the eye, standing clear of its edge (a few mm more than the eyeball needs), rather than passing under it, which cut the lid into black wedges. About half the eye (0.5 to 0.8) is behind it at p = 0.5 and at least 0.85 at 0.9. The cats' lids cover in step with p.
+- The cats' eyes are colour in the head, so their shut lids are the head's own faces cut to the eye's outline (almond and slant) and lifted 0.5 mm: one clean outline, lit as the face, points closer than 0.7 mm welded so no triangle is a sliver, the lash line a strip 0.3 mm above. The calico's lids differ, as its two sides do.
 - **The lash line shows in every coat:** it is a swatch of its own on each of these animals (`tash_black` on a light lid, `teddy` or `fur_grey` on a dark one, each side of the calico its own), and a paint that turns a lid dark or light gives the line the other one (`catalog.LASHES`; 15 apart in CIE L* at least). A colour of one's own for the coat does not move it. The dogs keep their `rubber` line.
-- **Not done:** clips that shut them (the farm animals and cats have none for resting). There is no calf, lamb or kid model. The farm animals' and fox's lids come up from below. A half shut lid stands as a separate shape above the eye on the cats. The goat's eyeball shows up to 4 mm through its lid on the way.
+- **Not done:** clips that shut them (the farm animals and cats have none for resting). There is no calf, lamb or kid model. A half shut lid stands as a separate shape above the eye on the cats. A shut blind is as round as the eye it covers, and on the horse and goat the points of the fixed upper lid show beside it. The bones of a blind are scaled, not only turned: an engine that drops bone scale cannot shut them.
 
 ## Farm clips, third batch: goat, sheep and pig (2026-12-23)
 

@@ -483,7 +483,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2204,
+   "triangles": 2316,
    "size": [
     0.802,
     1.547,
@@ -506,10 +506,14 @@
    },
    "variants": [],
    "eyelids": {
-    "turn": -160.0,
-    "shift": 0.0,
-    "pivot": 0.045,
-    "slide": "even"
+    "turn": 0.0,
+    "shift": 0.03,
+    "slide": "early",
+    "scale": [
+     2.0,
+     5.0,
+     6.667
+    ]
    },
    "paintable": [
     {
@@ -601,7 +605,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2212,
+   "triangles": 2244,
    "size": [
     0.397,
     1.214,
@@ -624,10 +628,14 @@
    },
    "variants": [],
    "eyelids": {
-    "turn": -160.0,
-    "shift": -0.014,
-    "pivot": 0.026,
-    "slide": "even"
+    "turn": 0.0,
+    "shift": 0.03,
+    "slide": "early",
+    "scale": [
+     2.0,
+     5.0,
+     6.667
+    ]
    },
    "paintable": [
     {
@@ -820,7 +828,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 1948,
+   "triangles": 1980,
    "size": [
     0.617,
     2.23,
@@ -843,10 +851,14 @@
    },
    "variants": [],
    "eyelids": {
-    "turn": -160.0,
-    "shift": -0.0035,
-    "pivot": 0.045,
-    "slide": "even"
+    "turn": 0.0,
+    "shift": 0.03,
+    "slide": "early",
+    "scale": [
+     2.0,
+     5.0,
+     6.667
+    ]
    },
    "paintable": [
     {
@@ -956,7 +968,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 1764,
+   "triangles": 1876,
    "size": [
     0.627,
     0.91,
@@ -979,10 +991,14 @@
    },
    "variants": [],
    "eyelids": {
-    "turn": -160.0,
-    "shift": 0.0,
-    "pivot": 0.032,
-    "slide": "even"
+    "turn": 0.0,
+    "shift": 0.03,
+    "slide": "early",
+    "scale": [
+     2.0,
+     5.0,
+     6.667
+    ]
    },
    "paintable": [
     {
@@ -1061,7 +1077,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 1914,
+   "triangles": 2026,
    "size": [
     0.576,
     0.889,
@@ -1084,10 +1100,14 @@
    },
    "variants": [],
    "eyelids": {
-    "turn": -160.0,
-    "shift": 0.0,
-    "pivot": 0.012,
-    "slide": "even"
+    "turn": 0.0,
+    "shift": 0.03,
+    "slide": "early",
+    "scale": [
+     2.0,
+     5.0,
+     6.667
+    ]
    },
    "paintable": [
     {
@@ -10796,7 +10816,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2478,
+   "triangles": 2510,
    "size": [
     0.198,
     0.629,
@@ -10811,10 +10831,14 @@
    ],
    "variants": [],
    "eyelids": {
-    "turn": -160.0,
-    "shift": 0.0,
-    "pivot": 0.0072,
-    "slide": "even"
+    "turn": 0.0,
+    "shift": 0.024,
+    "slide": "early",
+    "scale": [
+     2.0,
+     5.0,
+     6.667
+    ]
    },
    "paintable": [
     {
