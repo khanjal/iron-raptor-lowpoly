@@ -114,6 +114,8 @@ POSES = {
                    "ring": finger(STRAIGHT, 13), "pinky": finger(STRAIGHT, 17)}),
     "grip": (0, {"thumb": [Vector((.62, -.30, -.72)), Vector((.62, .20, -.76)), Vector((.40, .55, -.73))],
                  **{name: finger((34, 92, 138)) for name in FINGERS}}),
+    "rest": (0, {"thumb": [Vector((.50, -.36, .79))] * 3, "index": finger((0, 2, 5), -6), "middle": finger((0, 2, 5), -2),
+                 "ring": finger((0, 3, 6), 3), "pinky": finger((0, 3, 6), 8)}),          # flat on something, the fingers barely curved
     "relaxed": (0, {"thumb": [Vector((.74, -.62, -.26)), Vector((.76, -.50, -.41)), Vector((.72, -.40, -.56))], "index": finger((12, 32, 48), -3),
                     "middle": finger((15, 37, 55), -1), "ring": finger((18, 42, 62), 3), "pinky": finger((21, 47, 68), 6)}),
 }

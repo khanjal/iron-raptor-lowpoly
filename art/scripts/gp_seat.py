@@ -195,8 +195,8 @@ def buried(points, triangles):
 class Arms:
     """What a rig's forearms and hands must stay out of, outfit by outfit: the trunk and the thighs; and the seat."""
 
-    def __init__(self, rig, pressed):
-        self.body = Body(rig, cuts=3)
+    def __init__(self, rig, pressed, cuts=3):
+        self.body = Body(rig, cuts=cuts)
         self.body.press(pressed)
         meshes = range(int(self.body.mesh.max()) + 1)
         self.trunks = [(self.body.mesh_faces == m) & self.body.face_of("pelvis", "spine") for m in meshes]

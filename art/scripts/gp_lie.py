@@ -11,6 +11,7 @@ Everything is measured from the rig's own meshes, so another body needs no numbe
 metres in the root's frame: +x the person's left, -y ahead, z up), how the trunk and head are turned, and which way hands, feet, knees and elbows point.
 """
 
+import contextlib
 import json
 import math
 
@@ -30,7 +31,7 @@ PILLOW = 0.08                   # the pillow's top over it
 INTO = 0.40                     # from the bed's side edge (at the seat's front edge) to the middle of the sleeper
 SINK = 0.007                    # how far the lowest cloth of what rests goes into the surface
 HAND_SINK = 0.004
-FINGER_GIVE = 0.006
+FINGER_GIVE = .005
 BREATHS = 2                     # in one loop of Sleep
 LOOP = 7.0                      # seconds
 SIDES = (("l", 1), ("r", -1))
@@ -43,9 +44,13 @@ ARM_BONES = tuple(f"{bone}_{side}" for side in "lr" for bone in ARMS)
 END = 14                        # keys over which a move leaves Sit's exact pose, or comes to it
 PROPERTY = "lie_fit"
 DATA = common.REPO / "art" / "data" / "lie_moves.json"
-# the legs asleep, left then right: degrees apart from the middle line, how far the toes turn out, how far they point
-LEGS_APART, TURN_OUT, TOES = (5.0, 8.0), (14.0, 30.0), (22.0, 34.0)
+# the legs asleep, left then right: degrees apart from the middle line, how far the toes turn out, how far the knee is bent
+LEGS_APART, TURN_OUT, BEND = (5.0, 8.0), (14.0, 30.0), (4.0, 8.0)
 HEAD_TURN = 9.0                 # degrees the sleeping face is turned toward the edge
+HEAD_SINK = .014                # how far the back of the head goes into the pillow, which is soft
+TILT = 24.0                     # degrees the sleeping hand tilts from flat at the most, to follow the belly
+PALM_SINK = .0042                # how far the sleeping hand goes into the cloth of the belly
+BREATH = {"spine_01": .7, "spine_02": .8, "spine_03": -1.5, "neck_01": -.6}      # degrees a full breath bends: the chest rises, the head stays
 
 
 def _rot(x=0.0, y=0.0, z=0.0):
@@ -64,6 +69,18 @@ def _lens(rig, a, b, c):
 
 
 # ----------------------------------------------------------------------------------------------------------------- one state -> a pose
+
+@contextlib.contextmanager
+def _bare(rig):
+    """The meshes not deformed in the viewport while poses are tried by the hundred: gp_seat.Body skins them itself."""
+    shown = [m for o in clip_kit._meshes(rig) for m in o.modifiers if m.show_viewport]
+    for modifier in shown:
+        modifier.show_viewport = False
+    try:
+        yield
+    finally:
+        for modifier in shown:
+            modifier.show_viewport = True
 
 def apply(rig, gp, st, breath=0.0):
     """Pose the rig as the state has it."""
@@ -84,9 +101,9 @@ def apply(rig, gp, st, breath=0.0):
 
     for name, part in (("spine_01", .3), ("spine_02", .35), ("spine_03", .35)):
         bend(name, st["curl"] * part)
-    for name, degrees in (("spine_01", .7), ("spine_02", .8), ("spine_03", -1.5), ("neck_01", -.6)):
-        bend(name, degrees * breath)                                   # the chest rises and the head stays where it lies
-    for name, part in (("neck_01", .55), ("Head", .45)):
+    for name, degrees in BREATH.items():
+        bend(name, degrees * breath)
+    for name, part in (("neck_01", .35), ("Head", .65)):
         bend(name, st["nod"] * part)
     for name, part in (("neck_01", .4), ("Head", .6)):
         pb = rig.pose.bones[name]
@@ -98,8 +115,8 @@ def apply(rig, gp, st, breath=0.0):
         foot = Quaternion(st["foot"][n]).to_matrix() @ rig.data.bones[f"foot_{side}"].matrix_local.to_3x3()
         rig.pose.bones[f"ball_{side}"].rotation_quaternion = (1, 0, 0, 0)
         clip_kit.plant(rig, f"thigh_{side}", f"calf_{side}", f"foot_{side}", ankle, foot, Vector(st["knee"][n]).normalized())
-        kit_hands.close(rig, sgn, "relaxed")
-        wrist = Vector(st["wrist"][n]) / s
+        _fingers(rig, sgn, st["flat"] if side == "r" else 0.0)
+        wrist = _wrist(rig, st, n) / s
         hand = Quaternion(st["hand"][n]).to_matrix() @ rig.data.bones[f"hand_{side}"].matrix_local.to_3x3()
         clip_kit.plant(rig, f"upperarm_{side}", f"lowerarm_{side}", f"hand_{side}", wrist, hand, Vector(st["elbow"][n]).normalized())
         for name in (f"{b}_{side}" for b in (*ARMS, "thigh", "calf", "foot")):
@@ -108,6 +125,57 @@ def apply(rig, gp, st, breath=0.0):
     bpy.context.view_layer.update()
     people_tuck.pose(rig, st["tuck"])
     shut(rig, st["lids"])
+
+
+def _wrist(rig, st, n):
+    """Where wrist n goes (world): where the state says, or, for the right one, `held` of the way to its place against the trunk as that is turned."""
+    wrist = Vector(st["wrist"][n])
+    if n == 1 and st.get("held", 0.0) > 0:
+        near = rig.pose.bones["spine_02"].head * rig.scale.x + _delta(rig, "spine_02") @ Vector(st["rel"])
+        wrist = wrist.lerp(near, st["held"])
+    if "push" in st:
+        wrist += Vector(st["push"][n])
+    return wrist
+
+
+def _rel(rig, wrist):
+    """A world point as _wrist takes it: against the trunk as posed."""
+    return list(_delta(rig, "spine_02").inverted() @ (Vector(wrist) - rig.pose.bones["spine_02"].head * rig.scale.x))
+
+
+def _fingers(rig, sgn, flat):
+    """A hand relaxed, or `flat` of the way to lying flat on something."""
+    kit_hands.close(rig, sgn, "relaxed")
+    if flat <= 0:
+        return
+    side = "l" if sgn > 0 else "r"
+    digits = [pb for pb in rig.pose.bones if pb.name.startswith(DIGITS) and pb.name.endswith(side)]
+    curled = {pb.name: pb.rotation_quaternion.copy() for pb in digits}
+    kit_hands.close(rig, sgn, "rest")
+    for pb in digits:
+        pb.rotation_quaternion = curled[pb.name].slerp(pb.rotation_quaternion.copy(), flat)
+
+
+def _under(points, triangles):
+    """gp_seat.top_under, all points at once: the height of the highest triangle straight under or over each point (-inf where there is none)."""
+    out = np.full(len(points), -np.inf)
+    low, high = points[:, :2].min(axis=0), points[:, :2].max(axis=0)
+    xy = triangles[:, :, :2]
+    triangles = triangles[((xy.max(axis=1) >= low) & (xy.min(axis=1) <= high)).all(axis=1)]
+    a, b, c = triangles[:, 0], triangles[:, 1], triangles[:, 2]
+    det = (b[:, 1] - c[:, 1]) * (a[:, 0] - c[:, 0]) + (c[:, 0] - b[:, 0]) * (a[:, 1] - c[:, 1])
+    flat = np.abs(det) > 1e-10
+    a, b, c, det = a[flat], b[flat], c[flat], det[flat]
+    if not len(det):
+        return out
+    for start in range(0, len(points), 256):
+        p = points[start:start + 256]
+        px, py = p[:, 0, None] - c[:, 0], p[:, 1, None] - c[:, 1]
+        u = ((b[:, 1] - c[:, 1]) * px + (c[:, 0] - b[:, 0]) * py) / det
+        v = ((c[:, 1] - a[:, 1]) * px + (a[:, 0] - c[:, 0]) * py) / det
+        height = np.where((u >= 0) & (v >= 0) & (u + v <= 1), u * a[:, 2] + v * b[:, 2] + (1 - u - v) * c[:, 2], -np.inf)
+        out[start:start + 256] = height.max(axis=1)
+    return out
 
 
 def _about(rig, name, axis, degrees):
@@ -130,7 +198,7 @@ def read_state(rig):
     """The state of the pose the rig is in (Sit's, to start a move from)."""
     s, pose = rig.scale.x, rig.pose.bones
     st = {"hip": list(pose["pelvis"].head * s), "tuck": 0.0, "yaw": 0.0, "lean": 0.0, "roll": 0.0, "curl": 0.0, "nod": 0.0, "look": 0.0, "lids": 0.0,
-          "ankle": [], "foot": [], "knee": [], "wrist": [], "hand": [], "elbow": []}
+          "flat": 0.0, "ankle": [], "foot": [], "knee": [], "wrist": [], "hand": [], "elbow": []}
     for side, _sgn in SIDES:
         for upper, lower, end, joint, key, carried in (("thigh", "calf", "foot", "ankle", "knee", "pelvis"),
                                                        ("upperarm", "lowerarm", "hand", "wrist", "elbow", f"clavicle_{side}")):
@@ -140,6 +208,7 @@ def read_state(rig):
             st[joint].append(list(tip * s))
             st[key].append(list(_delta(rig, carried).inverted() @ out.normalized()))
             st["foot" if end == "foot" else "hand"].append(list(_delta(rig, f"{end}_{side}")))
+    st["held"], st["rel"] = 0.0, _rel(rig, st["wrist"][1])
     return st
 
 
@@ -149,20 +218,23 @@ class Look:
     """The rig's surface in regions."""
 
     def __init__(self, rig):
-        self.body = gp_seat.Body(rig, cuts=3)
+        self.body = gp_seat.Body(rig, cuts=2)
         self.body.press(1.0)
         of = self.body.of
         self.of_mesh = self.body.mesh_faces.repeat(len(self.body.shares))
         self.regions = {
             "back": of("spine", "clavicle"), "bottom": of("pelvis", "thigh"), "calf": of("calf"), "heel": of("foot", "ball"),
             "head": of("Head", "neck", "Eye", "eyelid"),
+            "skull": of("Head", "Eye", "eyelid") & ~of("HeadTuck"), "hand_bone": {side: of(f"hand_{side}") for side in "lr"},
             "arm": {side: of(*[f"{n}_{side}" for n in ("lowerarm", "hand")], *[f"{f}_0{k}_{side}" for f in DIGITS for k in (1, 2, 3, 4)]) for side in "lr"},
             "leg": {side: of(*[f"{n}_{side}" for n in ("calf", "foot", "ball")]) for side in "lr"},
             "hand": {side: of(f"hand_{side}", *[f"{f}_0{k}_{side}" for f in DIGITS for k in (1, 2, 3, 4)]) for side in "lr"},
             "trunk": of("pelvis", "spine", "thigh"),
             "palm": of("hand"), "upper": of("upperarm"), "upper_l": of("upperarm_l"),
         }
-        self.cache = None
+        rest = np.einsum("sk,fkc->fsc", self.body.shares, self.body.rest[self.body.faces]).reshape(-1, 4)
+        right = self.regions["hand_bone"]["r"]                          # at rest the palms face down
+        self.regions["palm_under"] = right & (rest[:, 2] < np.median(rest[right, 2]))
 
     def points(self):
         return self.body.points()
@@ -173,18 +245,18 @@ class Look:
         return min(found), max(found)
 
 
-def _leg_state(st, n, hip_joint, bend, lift, lengths):
-    """Put ankle n where a knee bent `bend` degrees has it, `lift` degrees up from the hip joint, feet toward -x; the knee points up."""
+def _leg_state(st, n, hip_joint, lift, toes, lengths):
+    """Put ankle n `lift` degrees up from the hip joint, feet toward -x, the toes pointed `toes` degrees; the knee points up."""
     thigh, shin = lengths
     sgn = SIDES[n][1]
     apart = math.radians(LEGS_APART[n])
-    far = math.sqrt(thigh * thigh + shin * shin + 2 * thigh * shin * math.cos(math.radians(bend)))
+    far = math.sqrt(thigh * thigh + shin * shin + 2 * thigh * shin * math.cos(math.radians(BEND[n])))
     up = math.radians(lift)
     way = Vector((-math.cos(up) * math.cos(apart), -sgn * math.cos(up) * math.sin(apart), math.sin(up)))      # lying, their left is toward -y
     body = Matrix.Rotation(math.radians(-90), 3, "Z") @ _rot(x=-90)
     st["ankle"][n] = list(hip_joint + way * far)
     st["knee"][n] = [sgn * math.sin(math.radians(TURN_OUT[n] * .4)), -1.0, 0.0]
-    st["foot"][n] = list((body @ _rot(z=sgn * TURN_OUT[n]) @ _rot(x=TOES[n] + lift)).to_quaternion())
+    st["foot"][n] = list((body @ _rot(z=sgn * TURN_OUT[n]) @ _rot(x=toes + lift)).to_quaternion())
 
 
 def _lying_hands(rig, st):
@@ -200,9 +272,9 @@ def _lying_hands(rig, st):
     st["elbow"][0] = [1.0, 0.25, 0.0]
     pelvis = pose["pelvis"].head * s
     spine = pose["spine_02"].head * s
-    st["wrist"][1] = [pelvis.x + (spine.x - pelvis.x) * .55, spine.y + st["off"], st["rest"]]
-    st["hand"][1] = list((body @ _rot(y=180 + 20) @ _rot(x=90)).to_quaternion())
-    st["elbow"][1] = [-1.0, 0.55, 0.0]
+    st["wrist"][1] = [pelvis.x + (spine.x - pelvis.x) * st.get("along", .55), spine.y + st["off"], st["rest"]]
+    st["hand"][1] = st.get("hand_set") or _on_bed_hand(112.0)       # palm down, the fingers across the belly
+    st["elbow"][1] = [-1.0, 0.55 - st.get("up", 0.0) * .5, st.get("up", 0.0)]
 
 
 def _solve(value, step, miss, rounds=8, limit=None):
@@ -227,20 +299,20 @@ def _solve(value, step, miss, rounds=8, limit=None):
 def _base_lying(rig):
     """A first guess at the sleeping state."""
     s = rig.scale.x
-    st = {"hip": [0.0, 0.0, SURFACE + .13 * s], "yaw": -90.0, "lean": 82.0, "roll": 0.0, "curl": 0.0, "nod": 16.0, "look": HEAD_TURN, "lids": 1.0, "tuck": 1.0, "ankle": [[-.8, -.1, .55], [-.8, .1, .55]], "foot": [[1, 0, 0, 0]] * 2, "knee": [[0, -1, 0]] * 2,
-          "wrist": [[0, -.3, .5], [0, 0, .75]], "hand": [[1, 0, 0, 0]] * 2, "elbow": [[1, 0, 0], [-1, 0, 0]], "out": .12, "off": .13, "rest": SURFACE + .34, "left": SURFACE + .06}
-    st["leg"] = [[10.0, -3.0], [10.0, -3.0]]
-    return st
+    return {"hip": [0.0, 0.0, SURFACE + .13 * s], "yaw": -90.0, "lean": 82.0, "roll": 0.0, "curl": 0.0, "nod": 0.0, "look": HEAD_TURN, "lids": 1.0,
+            "tuck": 1.0, "flat": 1.0, "ankle": [[-.8, -.1, .55], [-.8, .1, .55]], "foot": [[1, 0, 0, 0]] * 2, "knee": [[0, -1, 0]] * 2,
+            "wrist": [[0, -.3, .5], [0, 0, .75]], "hand": [[1, 0, 0, 0]] * 2, "elbow": [[1, 0, 0], [-1, 0, 0]], "out": .12, "off": .13,
+            "rest": SURFACE + .34, "rise": .007, "left": SURFACE + .06, "leg": [[-3.0, 30.0], [-3.0, 30.0]]}
 
 
-def _pose_lying(rig, gp, st, look_):
+def _pose_lying(rig, gp, st, look_, breath=0.0):
     lengths = [v * rig.scale.x for v in _lens(rig, "thigh_l", "calf_l", "foot_l")]
-    apply(rig, gp, st)                                              # the trunk first: the hip joints come from it
+    apply(rig, gp, st, breath)                                      # the trunk first: the hip joints come from it
     for n, (side, _) in enumerate(SIDES):
         joint = rig.pose.bones[f"thigh_{side}"].head * rig.scale.x
         _leg_state(st, n, joint, *st["leg"][n], lengths)
     _lying_hands(rig, st)
-    apply(rig, gp, st)
+    apply(rig, gp, st, breath)
     return look_.points()
 
 
@@ -253,54 +325,93 @@ def sleeping(rig, gp):
     edge = fit["chair"] + gp_seat.SEAT_FRONT
     st = _base_lying(rig)
     st["hip"][1] = -edge + INTO
-    reg = look_.regions
-
-    def measure(mask):
-        points = _pose_lying(rig, gp, st, look_)
-        return look_.low(points, mask)[0]
-
-    def hips(z):
-        st["hip"][2] = z
-        return measure(reg["bottom"]) - (SURFACE - SINK)
-
-    def lean(v):
-        st["lean"] = v
-        return measure(reg["back"]) - (SURFACE - SINK)
-
-    def nod(v):
-        st["nod"] = v
-        return measure(reg["head"]) - (SURFACE + PILLOW - SINK)
-
-    for _ in range(3):
-        st["hip"][2] = _solve(st["hip"][2], .02, hips)
-        st["lean"] = _solve(st["lean"], 4.0, lean, limit=(60.0, 100.0))
-    st["nod"] = _solve(st["nod"], 8.0, nod, limit=(-20.0, 55.0))
-    for _ in range(3):
-        for n in (0, 1):
-            side = "lr"[n]
-
-            def calf(v, n=n, side=side):
-                st["leg"][n][0] = v
-                return measure(reg["calf"] & reg["leg"][side]) - (SURFACE - SINK)
-
-            def heel(v, n=n, side=side):
-                st["leg"][n][1] = v
-                return measure(reg["heel"] & reg["leg"][side]) - (SURFACE - SINK)
-
-            st["leg"][n][0] = _solve(st["leg"][n][0], 4.0, calf, rounds=6, limit=(3.0, 50.0))
-            st["leg"][n][1] = _solve(st["leg"][n][1], 4.0, heel, rounds=6, limit=(-22.0, 18.0))
-    _settle_hands(rig, gp, st, look_)
+    with _bare(rig):
+        _lay_trunk(rig, gp, st, look_)
+        _lay_legs(rig, gp, st, look_)
+        _settle_hands(rig, gp, st, look_)
     points = _pose_lying(rig, gp, st, look_)
     st["head_at"] = [float(v) for v in points[look_.body.of("Head")].mean(axis=0)]
+    st["held"], st["rel"] = 0.0, _rel(rig, st["wrist"][1])
     st["cover"] = _cover(rig, points, look_)
     rig[PROPERTY] = json.dumps(st)
     gp.reset(rig)
     return st
 
 
+def _miss(rig, gp, st, look_, mask, level):
+    """How far over `level` the lowest point of a region of the lying state is."""
+    return look_.low(_pose_lying(rig, gp, st, look_), mask)[0] - level
+
+
+def _lay_trunk(rig, gp, st, look_):
+    """Hips and back onto the bed, the back of the head into the pillow with the neck easy."""
+    reg = look_.regions
+
+    def hips(z):
+        st["hip"][2] = z
+        return _miss(rig, gp, st, look_, reg["bottom"], SURFACE - SINK)
+
+    def lean(v):
+        st["lean"] = v
+        return _miss(rig, gp, st, look_, reg["back"], SURFACE - SINK)
+
+    def nod(v):
+        st["nod"] = v
+        return _miss(rig, gp, st, look_, reg["skull"], SURFACE + PILLOW - HEAD_SINK)
+
+    for _ in range(3):
+        st["hip"][2] = _solve(st["hip"][2], .02, hips)
+        st["lean"] = _solve(st["lean"], 4.0, lean, limit=(60.0, 94.0))      # hardly head down
+        st["nod"] = _solve(st["nod"], 6.0, nod, limit=(-12.0, 28.0))        # as the pillow has it: the face up, the chin a little down
+    for _ in range(2):
+        st["hip"][2] = _solve(st["hip"][2], .02, hips)
+        st["lean"] = _solve(st["lean"], 2.0, lean, limit=(60.0, 94.0))
+    st["hip"][2] = _solve(st["hip"][2], .02, hips)
+    _clear_hat(rig, gp, st, look_)
+
+
+def _clear_hat(rig, gp, st, look_):
+    """A hat, or a swung tail, further toward the face until it lies on the pillow and not in it, as the head is tipped on this body."""
+    worn = look_.body.of("HeadTuck", "TailTuck")
+    hat = "tuck_drop" in rig and rig["tuck_drop"] > 0 or "tuck_turn" in rig
+    if not worn.any() or not (hat or "tail_turn" in rig):
+        return
+    give = .012 if hat else .02                                  # hair gives more than a brim
+    move = "tuck_shift" if hat else "tail_shift"
+    for _ in range(12):
+        low = look_.low(_pose_lying(rig, gp, st, look_), worn)[0] - (SURFACE + PILLOW - give)
+        if low >= -.001:
+            break
+        if hat and rig["tuck_drop"] > 0 and rig["tuck_turn"] < 28:
+            rig["tuck_turn"] = rig["tuck_turn"] + 4.0
+        else:
+            rig[move] = rig[move] - low
+
+
+def _lay_legs(rig, gp, st, look_):
+    """Each leg down until it rests, the toes pointed so far that calf and heel rest together."""
+    reg = look_.regions
+
+    def lows(n, side, toes):
+        st["leg"][n][1] = toes
+        points = _pose_lying(rig, gp, st, look_)
+        return [look_.low(points, reg[part] & reg["leg"][side])[0] for part in ("calf", "heel")]
+
+    for _ in range(2):
+        for n, side in enumerate("lr"):
+            apart = {toes: lows(n, side, toes) for toes in range(-10, 65, 8)}
+            st["leg"][n][1] = float(min(apart, key=lambda toes: abs(apart[toes][0] - apart[toes][1]) + abs(toes - 20) * .00005))
+
+            def low(v, n=n, side=side):
+                st["leg"][n][0] = v
+                return min(lows(n, side, st["leg"][n][1])) - (SURFACE - SINK)
+
+            st["leg"][n][0] = _solve(st["leg"][n][0], 3.0, low, rounds=6, limit=(-25.0, 18.0))
+
+
 def _settle_hands(rig, gp, st, look_):
     """The left hand down onto the bed clear of the body; the right hand down onto the belly."""
-    arms = gp_seat.Arms(rig, 1.0)
+    arms = gp_seat.Arms(rig, 1.0, cuts=2)
     _settle_left(rig, gp, st, look_, arms)
     _settle_right(rig, gp, st, look_, arms)
 
@@ -317,35 +428,79 @@ def _settle_left(rig, gp, st, look_, arms):
         points = _pose_lying(rig, gp, st, look_)
         hand = SURFACE - HAND_SINK - look_.low(points, reg["arm"]["l"])[0]
         sleeve = SURFACE - SINK - look_.low(points, reg["upper_l"])[0]       # a thick sleeve: lifting the wrist raises the upper arm half as much
-        st["left"] += max(hand, 2 * sleeve)
+        st["left"] += max(hand, min(2 * sleeve, hand + .008))
+
+
+def _on_belly(rig, gp, st, look_, arms, breath):
+    """(points, how far each point of the right hand is over the belly, which of them are over it) as the hand is."""
+    points = _pose_lying(rig, gp, st, look_, breath)
+    own = points[look_.regions["hand"]["r"]]
+    top = _under(own, arms.body.triangles("pelvis", "spine", "thigh"))
+    over = np.isfinite(top)
+    return own, np.where(over, own[:, 2] - np.where(over, top, 0.0), np.inf), over
+
+
+def _flatten(rig, gp, st, look_, arms):
+    """Turn the right hand toward the slope of what is under its palm, never more than a relaxed wrist would."""
+    palm = look_.regions["palm_under"][look_.regions["hand"]["r"]]
+    tilt = [0.0, 0.0]
+    for _ in range(4):
+        own, gap, over = _on_belly(rig, gp, st, look_, arms, 0.0)
+        use = palm & over
+        if use.sum() < 12:
+            return
+        slope = np.linalg.lstsq(np.c_[own[use, 0], own[use, 1], np.ones(use.sum())], gap[use], rcond=None)[0]
+        step = [.7 * math.degrees(math.atan(float(v))) for v in slope[:2]]
+        step = [max(-TILT - t, min(TILT - t, v)) for t, v in zip(tilt, step)]
+        tilt = [t + v for t, v in zip(tilt, step)]
+        turn = _rot(x=-step[1]) @ _rot(y=step[0])
+        st["hand_set"] = list((turn @ Quaternion(st["hand"][1]).to_matrix()).to_quaternion())
+
+
+def _rest_hand(rig, gp, st, look_, arms, breath):
+    """Lower (or raise) the right wrist until the palm lies on the belly and no finger is deep in it; False where the palm is not over the body."""
+    palm = look_.regions["palm_under"][look_.regions["hand"]["r"]]
+    for _ in range(6):
+        _own, gap, over = _on_belly(rig, gp, st, look_, arms, breath)
+        if not (over & palm).any():
+            return False
+        st["rest"] -= float(min(gap[over & palm].min() + PALM_SINK, gap[over].min() + FINGER_GIVE))
+    return True
 
 
 def _settle_right(rig, gp, st, look_, arms):
-    reg = look_.regions
+    """Where on the belly the hand lies best: the palm on it, near flat all over, the forearm out of the body."""
+    palm = look_.regions["palm_under"][look_.regions["hand"]["r"]]
     best = None
-    for off in (.13, .17, .21, .25, .09, .05):                   # the last two for a narrow body
-        st["off"], st["rest"] = off, SURFACE + .34
-        over = False
-        for _ in range(5):
-            points = _pose_lying(rig, gp, st, look_)
-            own = points[reg["hand"]["r"]]
-            top = gp_seat.top_under(own, arms.body.triangles("pelvis", "spine", "thigh"))
-            palm = reg["palm"][reg["hand"]["r"]]
-            gap = own[:, 2] - top + np.where(palm, 0.0, FINGER_GIVE)          # the palm rests; the curled fingers may press a little into the cloth
-            gap = gap[np.isfinite(gap)]
-            over = len(gap) > 0
-            if not over:
-                break
-            st["rest"] -= float(gap.min() + HAND_SINK)
-        if not over:                                                # beside the body, not on it
-            continue
+    for off, along, roll in ((off, along, roll) for off in (.09, .13, .05, .17) for along in (.55, .3, .8) for roll in (28.0, 42.0)):
+        st.pop("hand_set", None)
+        st["off"], st["along"], st["rest"] = off, along, SURFACE + .34
         _pose_lying(rig, gp, st, look_)
-        deep = arms.depth("r")[0]
-        if best is None or deep < best[0]:
-            best = deep, off, st["rest"]
-        if deep <= .006:
+        fingers = _rot(z=112.0) @ Vector((-1.0, 0.0, 0.0))                  # rolled about the fingers: the thumb's side up off the belly
+        st["hand_set"] = list((Matrix.Rotation(math.radians(-roll), 3, fingers) @ Quaternion(st["hand"][1]).to_matrix()).to_quaternion())
+        if not _rest_hand(rig, gp, st, look_, arms, 0.0):
+            continue
+        _flatten(rig, gp, st, look_, arms)
+        if not _rest_hand(rig, gp, st, look_, arms, 0.0):
+            continue
+        _own, gap, over = _on_belly(rig, gp, st, look_, arms, 0.0)
+        under = gap[over & palm]
+        score = max(0.0, float(under.min()) - .0035) * 30 + float(np.median(under)) + max(0.0, arms.depth("r")[0] - .007) * 20
+        if best is None or score < best[0]:
+            best = score, off, along, st["rest"], st["hand"][1]
+        if score < .04:
             break
-    _, st["off"], st["rest"] = best
+    _, st["off"], st["along"], st["rest"], st["hand_set"] = best
+    deep = {}
+    for up in (0.0, .35, .7, -.35):                                    # the elbow where the forearm is least in the side
+        st["up"] = up
+        _rest_hand(rig, gp, st, look_, arms, 0.0)
+        deep[up] = arms.depth("r")[0]
+    st["up"] = min(deep, key=lambda up: (max(deep[up], .006), abs(up)))
+    _rest_hand(rig, gp, st, look_, arms, 0.0)
+    still = st["rest"]
+    _rest_hand(rig, gp, st, look_, arms, 1.0)
+    st["rise"], st["rest"] = st["rest"] - still, still
 
 
 def _cover(rig, points, look_):
@@ -374,7 +529,7 @@ def sleep(rig, t, gp):
     st = sleeping(rig, gp)
     breath = .5 - .5 * math.cos(2 * math.pi * BREATHS * t)
     now = dict(st, wrist=[list(w) for w in st["wrist"]])
-    now["wrist"][1][2] += .007 * breath
+    now["wrist"][1][2] += st["rise"] * breath
     apply(rig, gp, now, breath)
 
 
@@ -402,7 +557,7 @@ def _pchip(times, values, t):
             + values[k + 1] * (-2 * u ** 3 + 3 * u * u) + slope(k + 1) * h * (u ** 3 - u * u))
 
 
-NUMBERS = ("yaw", "lean", "roll", "curl", "nod", "look", "lids", "tuck")
+NUMBERS = ("yaw", "lean", "roll", "curl", "nod", "look", "lids", "tuck", "flat", "held")
 VECTORS = ("ankle", "knee", "wrist", "elbow")
 TURNS = ("foot", "hand")
 
@@ -411,7 +566,7 @@ def _track(keys, t):
     """The state at t of keys [(seconds, state)]."""
     times = [at for at, _ in keys]
     out = {name: _pchip(times, [k[name] for _, k in keys], t) for name in NUMBERS}
-    out["hip"] = [_pchip(times, [k["hip"][i] for _, k in keys], t) for i in range(3)]
+    out["hip"], out["rel"] = ([_pchip(times, [k[name][i] for _, k in keys], t) for i in range(3)] for name in ("hip", "rel"))
     for name in VECTORS:
         out[name] = [[_pchip(times, [k[name][n][i] for _, k in keys], t) for i in range(3)] for n in (0, 1)]
     for name in TURNS:
@@ -429,7 +584,7 @@ def _track(keys, t):
 
 
 def _state(base, **changes):
-    out = json.loads(json.dumps({k: base[k] for k in (*NUMBERS, "hip", *VECTORS, *TURNS)}))
+    out = json.loads(json.dumps({k: base[k] for k in (*NUMBERS, "hip", "rel", *VECTORS, *TURNS)}))
     out.update(changes)
     return out
 
@@ -441,6 +596,13 @@ def _q(m):
 def _on_bed_hand(yaw):
     """A hand flat on the bed, its fingers pointing `yaw` degrees from the person's own side."""
     return _q(Matrix.Rotation(math.radians(yaw), 3, "Z"))
+
+
+def _hold(keys):
+    """Hold the right hand of each (state, pose to take its place from, metres further out in front of the trunk) against the trunk."""
+    for state, like, out in keys:
+        state["held"] = 1.0
+        state["rel"] = [like["rel"][0], like["rel"][1] - out, like["rel"][2]]
 
 
 def _down_keys(rig, sit, lie, y_edge):
@@ -457,15 +619,15 @@ def _down_keys(rig, sit, lie, y_edge):
     lean_on["wrist"] = [plant, [sit["wrist"][1][0] + .02, sit["wrist"][1][1] - .02, sit["wrist"][1][2] + .03]]
     lean_on["hand"] = [hand_l, sit["hand"][1]]
     lean_on["elbow"] = [[1.0, 0.45, 0.0], sit["elbow"][1]]
-    swing = _state(lie, lids=0.0, tuck=0.0, lean=46.0, yaw=-58.0, roll=8.0, curl=14.0, nod=16.0, look=0.0, hip=mid_hip)
+    swing = _state(lie, lids=0.0, tuck=0.0, lean=56.0, yaw=-58.0, roll=8.0, curl=14.0, nod=16.0, look=0.0, hip=mid_hip)
     # knees drawn up, the feet over the edge of the bed, before they go along it
-    swing["ankle"] = [[-.22 * s, y_edge - .06, top + .24], [-.10 * s, y_edge + .08, top + .27]]
+    swing["ankle"] = [[-.46 * s, y_edge - .06, top + .15], [-.36 * s, y_edge + .08, top + .18]]
     swing["knee"] = [[0.1, -1.0, 0.0], [-0.1, -1.0, 0.0]]
     swing["foot"] = [_q(Matrix.Rotation(math.radians(-58), 3, "Z") @ _rot(x=16))] * 2
     swing["wrist"] = [plant, [mid_hip[0] - .16 * s, mid_hip[1] - .05, mid_hip[2] + .20]]
     swing["hand"] = [hand_l, lie["hand"][1]]
     swing["elbow"] = [[1.0, 0.45, 0.0], [-1.0, 0.6, 0.0]]
-    lifting = _state(swing, yaw=-36.0, lean=34.0, roll=12.0, curl=10.0,
+    lifting = _state(swing, yaw=-36.0, lean=40.0, roll=12.0, curl=10.0,
                      hip=[0.01, sit["hip"][1] + .14, sit["hip"][2] + .03])
     lifting["ankle"] = [[.02, y_edge - .26, top - .02], [.14 * s, y_edge - .12, top + .08]]
     lifting["foot"] = [_q(Matrix.Rotation(math.radians(-28), 3, "Z") @ _rot(x=20))] * 2
@@ -481,6 +643,9 @@ def _down_keys(rig, sit, lie, y_edge):
     head = _state(lie, lids=0.45)
     head["wrist"] = [lie["wrist"][0], [lie["wrist"][1][0], lie["wrist"][1][1], lie["wrist"][1][2] + .012]]
     end = _state(lie)
+    # the right hand goes with the trunk, off it while the body turns, so that it never passes through it
+    _hold(((look, sit, .02), (lean_on, sit, .04), (lifting, sit, .05), (swing, lie, .07), (along, lie, .05), (down, lie, .02), (head, lie, .01),
+           (end, lie, 0.0)))
     return [(0.0, k0), (.22, look), (.62, lean_on), (1.02, lifting), (1.38, swing), (1.86, along), (2.34, down), (2.70, head), (3.0, end)]
 
 
@@ -498,9 +663,9 @@ def _up_keys(rig, sit, lie, y_edge):
     roll["elbow"] = [[1.0, 0.5, 0.0], [-0.4, -0.4, -1.0]]
     roll["ankle"] = [[lie["ankle"][0][0] * .82, lie["ankle"][0][1] - .07, lie["ankle"][0][2] + .05],
                      [lie["ankle"][1][0] * .84, lie["ankle"][1][1] - .12, lie["ankle"][1][2] + .09]]
-    push = _state(roll, tuck=0.0, roll=20.0, yaw=-62.0, lean=42.0, curl=12.0, look=4.0, nod=12.0,
+    push = _state(roll, tuck=0.0, roll=20.0, yaw=-62.0, lean=52.0, curl=12.0, look=4.0, nod=12.0,
                   hip=[lay[0], lay[1] - .12, max(sit["hip"][2], lay[2]) + .02])
-    push["ankle"] = [[-.30 * s, y_edge - .12, top + .16], [-.36 * s, y_edge - .02, top + .24]]
+    push["ankle"] = [[-.48 * s, y_edge - .12, top + .10], [-.54 * s, y_edge - .02, top + .15]]
     push["knee"] = [[0.1, -1.0, 0.0], [-0.1, -1.0, 0.0]]
     push["foot"] = [_q(Matrix.Rotation(math.radians(-58), 3, "Z") @ _rot(x=20))] * 2
     push["wrist"] = [roll["wrist"][0], [sit["hip"][0] - .24 * s, sit["hip"][1] - .10, sit["hip"][2] + .26]]
@@ -513,39 +678,54 @@ def _up_keys(rig, sit, lie, y_edge):
     land = _state(sit, lean=-12.0, curl=6.0, nod=6.0)
     land["wrist"] = [[sit["wrist"][0][0] + .06, sit["wrist"][0][1] + .02, sit["wrist"][0][2] + .07], sit["wrist"][1]]
     end = _state(sit)
+    _hold(((start, lie, 0.0), (wake, lie, .01), (roll, lie, .05), (push, lie, .07), (over, lie, .07), (land, sit, .03)))
     return [(0.0, start), (.40, wake), (.95, roll), (1.50, push), (2.05, over), (2.55, land), (3.0, end)]
 
 
-def _over_edge(points, mask, edge):
+def _over_edge(points, mask, edge, level=SURFACE - .0085):
     """How far (metres) the deepest of a region's points is inside the bed: behind its edge and under its top."""
-    inside = mask & (points[:, 1] > edge + .004) & (points[:, 2] < SURFACE - .0085)
-    return float(SURFACE - .0085 - points[inside, 2].min()) if inside.any() else 0.0
+    inside = mask & (points[:, 1] > edge + .004) & (points[:, 2] < level)
+    return float(level - points[inside, 2].min()) if inside.any() else 0.0
 
 
-def _correct(rig, gp, look_, st, edge):
-    """What keeping out of the bed takes of this state: (hips up, [ankles up], [wrists up]), metres."""
-    hips, ankles, wrists = 0.0, [0.0, 0.0], [0.0, 0.0]
-    for _ in range(10):
-        now = dict(st, hip=[st["hip"][0], st["hip"][1], st["hip"][2] + hips],
-                   ankle=[[a[0], a[1], a[2] + ankles[n]] for n, a in enumerate(st["ankle"])],
-                   wrist=[[w[0], w[1], w[2] + wrists[n]] for n, w in enumerate(st["wrist"])])
-        apply(rig, gp, now)
+def _moved(st, hips, ankles, wrists, up):
+    """A state with what keeps it out of the bed and on it: hips, ankles and wrists higher, the trunk `up` degrees less far back."""
+    return dict(st, hip=[st["hip"][0], st["hip"][1], st["hip"][2] + hips], lean=st["lean"] - up,
+                ankle=[[a[0], a[1], a[2] + ankles[n]] for n, a in enumerate(st["ankle"])],
+                wrist=[[w[0], w[1], w[2] + wrists[n]] for n, w in enumerate(st["wrist"])])
+
+
+def _correct(rig, gp, look_, st, edge, head_x):
+    """What this state takes to rest on the bed without going into it: (hips up, [ankles up], [wrists up], degrees the trunk comes up)."""
+    hips, up, ankles, wrists = 0.0, 0.0, [0.0, 0.0], [0.0, 0.0]
+    reg = look_.regions
+    upper = reg["back"] | reg["head"] | reg["upper"]
+    for _ in range(12):
+        apply(rig, gp, _moved(st, hips, ankles, wrists, up))
         points = look_.points()
-        deep = [_over_edge(points, look_.regions["trunk"] | look_.regions["back"] | look_.regions["head"] | look_.regions["upper"], edge)]
-        deep += [_over_edge(points, look_.regions["leg"][side], edge) for side in "lr"]
-        deep += [_over_edge(points, look_.regions["arm"][side], edge) for side in "lr"]
-        if max(deep) <= .0006:
+        seated = reg["bottom"] & (points[:, 1] > edge + .004)
+        over = float(points[seated, 2].min()) - (SURFACE - SINK) if seated.any() else 0.0        # the weight is on the hips all the way
+        pillow = reg["skull"] & (np.abs(points[:, 0] - head_x) < .3)
+        high = max(_over_edge(points, upper, edge), _over_edge(points, pillow, edge, SURFACE + PILLOW - .022))
+        deep = [_over_edge(points, reg["leg"][side], edge) for side in "lr"] + [_over_edge(points, reg["arm"][side], edge) for side in "lr"]
+        if max(deep) <= .0006 and abs(over) <= .0015 and high <= .0006:
             break
-        hips += deep[0]
+        hips -= over
+        up += min(8.0, high * 160)
         for n in (0, 1):
-            ankles[n] += 1.15 * deep[1 + n]
-            wrists[n] += 1.15 * deep[3 + n]
-    return hips, ankles, wrists
+            ankles[n] += 1.15 * deep[n]
+            wrists[n] += 1.15 * deep[2 + n]
+    return hips, ankles, wrists, up
 
 
 def _spread(values):
     wide = [max(values[max(0, k - SPREAD):k + SPREAD + 1]) for k in range(len(values))]
     return [sum(part) / len(part) for part in (wide[max(0, k - SPREAD):k + SPREAD + 1] for k in range(len(wide)))]
+
+
+def _even(values, reach=3):
+    """The mean over `reach` keys either side: for what goes down as well as up."""
+    return [sum(part) / len(part) for part in (values[max(0, k - reach):k + reach + 1] for k in range(len(values)))]
 
 
 SECONDS = {"LieDown": 3.0, "GetUp": 3.0}
@@ -566,8 +746,13 @@ def _ends(rig, gp):
 
 
 def _moves(rig, gp, name):
-    sit, lie, edge, turns, slide = _ends(rig, gp)
-    return KEYS[name](rig, sit, lie, edge), edge, turns, slide
+    """(the keys of a move, the bed edge's y, Sit's turns and slide), worked out once and kept on the rig: it is asked for at every key."""
+    key = f"moves_{name}"
+    if key not in rig:
+        sit, lie, edge, turns, slide = _ends(rig, gp)
+        rig[key] = json.dumps([KEYS[name](rig, sit, lie, edge), edge, {bone: list(q) for bone, q in turns.items()}, list(slide)])
+    keys, edge, turns, slide = json.loads(rig[key])
+    return keys, edge, {bone: Quaternion(q) for bone, q in turns.items()}, Vector(slide)
 
 
 def _calmed(turns):
@@ -588,21 +773,22 @@ def _calmed(turns):
     return [list(q) for q in out]
 
 
-def _out_of_body(rig, gp, arms, st):
-    """How far each wrist has to move (world, metres) for its forearm and hand to stay out of the trunk (out to the chest's front) and the thighs (up)."""
-    pushes = [Vector((0.0, 0.0, 0.0)), Vector((0.0, 0.0, 0.0))]
-    for _ in range(10):
-        apply(rig, gp, dict(st, wrist=[list(Vector(w) + push) for w, push in zip(st["wrist"], pushes)]))
-        front = _delta(rig, "spine_02") @ Vector((0.0, -1.0, 0.0))
-        depths = [arms.depth(side) for side, _ in SIDES]
-        if max(max(d) for d in depths) <= CLEAR:
-            break
-        for push, (trunk, thigh) in zip(pushes, depths):
-            if trunk > CLEAR:
-                push += front * min(trunk, .08)
-            if thigh > CLEAR:
-                push.z += min(thigh, .08)
-    return pushes
+def _away(rig, side, trunk, thigh):
+    """Where a wrist goes for its forearm and hand to come out of the trunk (away from the spine) and a thigh (up)."""
+    push = Vector((0.0, 0.0, 0.0))
+    if trunk > CLEAR:
+        s, pose = rig.scale.x, rig.pose.bones
+        low, high = pose["pelvis"].head * s, pose["neck_01"].head * s
+        line = (high - low).normalized()
+        out = (pose[f"hand_{side}"].head + pose[f"lowerarm_{side}"].head) * s / 2 - low
+        out -= line * out.dot(line)
+        way = out.normalized()
+        if side == "r":                                       # that hand lies on the belly: out to the front of the chest
+            way = (way + _delta(rig, "spine_02") @ Vector((0.0, -2.0, 0.0))).normalized()
+        push += way * min(trunk, .06) * 1.25
+    if thigh > CLEAR:
+        push.z += min(thigh, .06)
+    return push
 
 
 def _spread_ways(ways):
@@ -611,34 +797,67 @@ def _spread_ways(ways):
     return [sum(part, Vector((0.0, 0.0, 0.0))) / len(part) for part in (wide[max(0, k - SPREAD):k + SPREAD + 1] for k in range(len(wide)))]
 
 
+def _arms_of(rig):
+    return [list(rig.pose.bones[bone].rotation_quaternion) for bone in ARM_BONES]
+
+
+def _turn_arms(rig, table, k):
+    for bone, turns in zip(ARM_BONES, table["arm"]):
+        rig.pose.bones[bone].rotation_quaternion = turns[k]
+    bpy.context.view_layer.update()
+
+
+def _keep_arms_out(rig, gp, name, table, ramp):
+    """The wrists' pushes and the arms' evened turns: pushed until the arms as they are played keep out of the body."""
+    count = len(ramp) - 1
+    soon = [min(1.0, k / 3, (count - k) / 3) for k in range(count + 1)]      # an arm is pushed clear sooner than the rest leaves Sit's pose
+    arms = gp_seat.Arms(rig, 1.0, cuts=2)
+    pushes = [[Vector((0.0, 0.0, 0.0)) for _ in ramp] for _ in SIDES]
+    for round_ in range(7):
+        table["push"] = [[list(v * r) for v, r in zip(_spread_ways(p) if round_ else p, soon)] for p in pushes]
+        rig[f"lie_{name}"] = json.dumps(table)
+        frames = []
+        for k in range(count + 1):
+            _framed(rig, k / count, gp, name)
+            frames.append(_arms_of(rig))
+        table["arm"] = [_calmed([frame[n] for frame in frames]) for n in range(len(ARM_BONES))]
+        worst = 0.0
+        for k in range(0, count + 1, 2):                        # every other key: the pushes are spread over more than that
+            _framed(rig, k / count, gp, name)
+            _turn_arms(rig, table, k)
+            for n, (side, _sgn) in enumerate(SIDES):
+                trunk, thigh = arms.depth(side)
+                worst = max(worst, trunk * (soon[k] > 0), thigh * (soon[k] > 0))
+                where.append((round(max(trunk, thigh) * 1000), k, side, "trunk" if trunk > thigh else "thigh"))
+                push = _away(rig, side, trunk, thigh)
+                for near in range(k, min(k + 2, count + 1)):
+                    pushes[n][near] += push
+        print(f"{name}: arms in the body by {worst * 1000:.0f} mm after round {round_}", flush=True)
+        if worst <= CLEAR + .003:
+            break
+    rig[f"lie_{name}"] = json.dumps(table)
+
+
 def _table(rig, gp, name, keys, edge):
+    if f"lie_{name}" in rig:
+        return json.loads(rig[f"lie_{name}"])
+    with _bare(rig):
+        return _corrections(rig, gp, name, keys, edge)
+
+
+def _corrections(rig, gp, name, keys, edge):
     """The corrections at every key of a move, smoothed over the whole of it, kept on the rig."""
-    key = f"lie_{name}"
-    if key in rig:
-        return json.loads(rig[key])
     look_ = Look(rig)
+    head_x = sleeping(rig, gp)["head_at"][0]
     count = round(SECONDS[name] * FPS)
-    found = [_correct(rig, gp, look_, _track(keys, k / count * SECONDS[name]), edge) for k in range(count + 1)]
+    found = [_correct(rig, gp, look_, _track(keys, k / count * SECONDS[name]), edge, head_x) for k in range(count + 1)]
     ramp = [min(1.0, k / END, (count - k) / END) for k in range(count + 1)]
-    arms = gp_seat.Arms(rig, 1.0)
-    pushes = []
-    for k, (hips, _ankles, wrists) in enumerate(found):
-        st = _track(keys, k / count * SECONDS[name])
-        st["hip"][2] += hips
-        for n in (0, 1):
-            st["wrist"][n][2] += wrists[n]
-        pushes.append(_out_of_body(rig, gp, arms, st))
-    table = {"hips": [v * r for v, r in zip(_spread([f[0] for f in found]), ramp)],
+    sat = [min(1.0, (k if name == "LieDown" else count - k) / END) for k in range(count + 1)]       # none at Sit's end; asleep it is solved
+    table = {"hips": [v * r for v, r in zip(_even([f[0] for f in found]), sat)],
              "ankle": [[v * r for v, r in zip(_spread([f[1][n] for f in found]), ramp)] for n in (0, 1)],
              "wrist": [[v * r for v, r in zip(_spread([f[2][n] for f in found]), ramp)] for n in (0, 1)],
-             "push": [[list(v * r) for v, r in zip(_spread_ways([p[n] for p in pushes]), ramp)] for n in (0, 1)]}
-    rig[key] = json.dumps(table)
-    arms = []
-    for k in range(count + 1):
-        _framed(rig, k / count, gp, name)
-        arms.append([list(rig.pose.bones[bone].rotation_quaternion) for bone in ARM_BONES])
-    table["arm"] = [_calmed([frame[n] for frame in arms]) for n in range(len(ARM_BONES))]
-    rig[key] = json.dumps(table)
+             "up": [v * r for v, r in zip(_spread([f[3] for f in found]), ramp)]}
+    _keep_arms_out(rig, gp, name, table, ramp)
     return table
 
 
@@ -650,10 +869,11 @@ def _framed(rig, t, gp, name):
     k = round(t * count)
     st = _track(keys, t * SECONDS[name])
     st["hip"][2] += table["hips"][k]
+    st["lean"] -= table["up"][k]
     for n in (0, 1):
         st["ankle"][n][2] += table["ankle"][n][k]
         st["wrist"][n][2] += table["wrist"][n][k]
-        st["wrist"][n] = list(Vector(st["wrist"][n]) + Vector(table["push"][n][k]))
+    st["push"] = [table["push"][n][k] for n in (0, 1)]
     apply(rig, gp, st)
     from_sit = (t if name == "LieDown" else 1.0 - t) * count / END          # out of Sit's exact pose, or into it
     if from_sit < 1.0:
@@ -670,10 +890,7 @@ def play(rig, t, gp, name):
     keys, edge = _moves(rig, gp, name)[:2]
     table = _table(rig, gp, name, keys, edge)
     _framed(rig, t, gp, name)
-    k = round(t * (len(table["hips"]) - 1))
-    for bone, turns in zip(ARM_BONES, table["arm"]):
-        rig.pose.bones[bone].rotation_quaternion = turns[k]
-    bpy.context.view_layer.update()
+    _turn_arms(rig, table, round(t * (len(table["hips"]) - 1)))
 
 
 def clips(gp):

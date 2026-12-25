@@ -24,18 +24,24 @@ SLEEPERS = tuple(f"GP_{who}_01" for who in ("Farmer", "FarmerSpouse", "FarmerKid
 DATA = ROOT / "art" / "data" / "lie_moves.json"
 STEP = 1 if os.environ.get("LOWPOLY_ALL_KEYS") else 4
 SINK = .0101                    # metres anything may be inside the bed or the pillow
+GIVE = .0251                    # and the head, its hair and hat in the pillow, which is soft
 REST = .0101                    # metres over it the lowest of a part that bears weight may be, asleep
-RESTS = {"calf_l": .02, "calf_r": .031, "back": .015}       # a boot's heel stands further out than the calf, so a straight leg rests on the heel
+RESTS = {"calf_l": .0151, "calf_r": .0151}
 TURN = 30.0                     # degrees a joint may turn from one key to the next
 MOVE = .075                     # metres a joint (a fingertip) may move from one key to the next
 CLOSE = 160.0
 HANDS = ("hand", "thumb", "index", "middle", "ring", "pinky")
 FOREARMS = ("lowerarm", *HANDS)
-BELLY_DEEP = .012               # metres a sleeper's forearm or hand may be inside the trunk or a thigh
-MOVING_DEEP = .06               # the same while lying down and getting up, where the arm passes close by the body
+DEEP = .0101                    # metres a forearm or hand may be inside the trunk or a thigh
+PALM_GAP, PALM_SINK = .0081, .0051      # the sleeping palm on the belly: metres over it at the most, and into it
+NECK = 40.0                     # degrees a sleeper's head may be bent on the chest
+FACE_UP = 45.0                  # degrees the sleeping face may look away from straight up
+TUCKS = ("HeadTuck", "TailTuck")
 # what bears the weight of a sleeper: name -> the bones that lead it, per side where there is one
 BEARING = {"back": ("spine", "clavicle"), "bottom": ("pelvis", "thigh"), "calf_l": ("calf",), "calf_r": ("calf",), "heel_l": ("foot", "ball"),
-           "heel_r": ("foot", "ball"), "head": ("Head", "neck", "Eye", "eyelid")}
+           "heel_r": ("foot", "ball"), "head": ("Head", "Eye", "eyelid")}
+SUPPORT = ("pelvis", "thigh", "spine", "clavicle", "upperarm", "lowerarm", "hand")      # what a body can put its weight on beside a bed
+HIPS = ("pelvis", "thigh")
 
 
 def files():
@@ -56,7 +62,26 @@ class Person:
             skin = Skinning(model.points, model.held, range(len(model.points)))
             self.outfits.append((model, skin, Skinning(flat, model.held, range(len(model.points))) if flat != model.points else None, mesh))
         self.model = self.outfits[0][0]
-        self.posed = {}
+        self.posed, self.picked = {}, {}
+
+    def tucked(self, outfit):
+        """Which points are a hat or a tail of hair that the pillow moves."""
+        model = self.outfits[outfit][0]
+        return [any(model.model.names[b] in TUCKS and w > .5 for b, w in model.held[i]) for i in range(len(model.points))]
+
+    def only(self, clip, key, outfit, mine):
+        """Some of an outfit's points at a key."""
+        model, _skin, flat, mesh = self.outfits[outfit]
+        picked = self.picked.get((outfit, mine))
+        if picked is None:
+            picked = self.picked[outfit, mine] = (Skinning(model.points, model.held, mine),
+                                                  Skinning(pressed_points(model), model.held, mine) if flat else None)
+        matrices = model.pose(clip, key)
+        out = picked[0].place(matrices)
+        share = pressed_share(model.model, mesh, clip, key) if picked[1] else 0.0
+        if share:
+            out = [tuple(a + share * (b - a) for a, b in zip(here, there)) for here, there in zip(out, picked[1].place(matrices))]
+        return out
 
     def keys(self, clip):
         return self.model.model.keys(clip)
@@ -143,34 +168,62 @@ class Sleeping(unittest.TestCase):
     def test_the_weight_of_a_sleeper_rests_on_the_bed(self):
         for who, person in self.people.items():
             facts = self.facts[who]
-            for (model, *_), points in zip(person.outfits, person.points("Sleep", 0)):
+            for n, ((model, *_), points) in enumerate(zip(person.outfits, person.points("Sleep", 0))):
+                tucked = person.tucked(n)
                 for name, bones in BEARING.items():
                     side = name[-2:] if name[-2:] in ("_l", "_r") else ""
-                    mine = [p for p, lead in zip(points, model.lead) if lead.startswith(bones) and lead.endswith(side)]
+                    mine = [p for p, lead, worn in zip(points, model.lead, tucked) if lead.startswith(bones) and lead.endswith(side) and not worn]
                     on = facts["surface"] + (facts["pillow"] if name == "head" else 0.0)
                     with self.subTest(who=who, outfit=model.path.name, part=name):
                         low = min(p[1] for p in mine) - on
-                        self.assertGreater(low, -SINK)
+                        self.assertGreater(low, -(GIVE if name == "head" else SINK))
                         self.assertLess(low, RESTS.get(name, REST))
+
+    def test_a_sleeper_lies_face_up_with_an_easy_neck(self):
+        for who, person in self.people.items():
+            head, chest = person.turn("Sleep", 0, "Head"), person.turn("Sleep", 0, "spine_03")
+            with self.subTest(who=who):
+                self.assertLess(angle(head, chest), NECK)
+                self.assertGreater(head[1][2], math.cos(math.radians(FACE_UP)))          # the face (+z at rest) looks up (+y)
 
     def test_nothing_goes_into_the_bed_or_the_pillow(self):
         for who, person in self.people.items():
             facts = self.facts[who]
+            tucked = [person.tucked(n) for n in range(len(person.outfits))]
             for clip in CLIPS:
                 for key in sampled(person, clip):
-                    for (model, *_), points in zip(person.outfits, person.points(clip, key)):
-                        deep = 0.0
-                        for point, lead in zip(points, model.lead):
-                            top = bed_top(facts, point, lead.startswith(BEARING["head"]))
-                            if top is not None:
+                    for n, ((model, *_), points) in enumerate(zip(person.outfits, person.points(clip, key))):
+                        deep = soft = 0.0
+                        for point, lead, worn in zip(points, model.lead, tucked[n]):
+                            head = worn or lead.startswith((*BEARING["head"], "neck"))
+                            top = bed_top(facts, point, head)
+                            if top is not None and head:
+                                soft = max(soft, top - point[1])
+                            elif top is not None:
                                 deep = max(deep, top - point[1])
                         with self.subTest(who=who, clip=clip, key=key):
                             self.assertLess(deep, SINK)
+                            self.assertLess(soft, GIVE)
+
+    def test_the_weight_is_borne_all_the_way_down_and_up(self):
+        """Every key of LieDown and GetUp: something that can carry the body is on the bed, and the hips have not left it."""
+        for who, person in self.people.items():
+            facts = self.facts[who]
+            model = person.model
+            for name, bones in (("support", SUPPORT), ("hips", HIPS)):
+                mine = tuple(i for i, lead in enumerate(model.lead) if lead.startswith(bones))
+                for clip in ("LieDown", "GetUp"):
+                    worst = -1.0
+                    for key in range(person.keys(clip)):
+                        on = [p[1] for p in person.only(clip, key, 0, mine) if p[2] < facts["edge"] - .004]
+                        worst = max(worst, (min(on) if on else 9.0) - facts["surface"])
+                    with self.subTest(who=who, clip=clip, part=name):
+                        self.assertLess(worst, REST)
 
     def test_the_hands_keep_out_of_the_body(self):
         for who, person in self.people.items():
             for clip in CLIPS:
-                for key in sampled(person, clip)[::2]:
+                for key in sampled(person, clip):
                     for (model, *_), points in zip(person.outfits, person.points(clip, key)):
                         for side in ("_l", "_r"):
                             arm = [p for p, lead in zip(points, model.lead) if lead.startswith(FOREARMS) and lead.endswith(side)]
@@ -178,17 +231,23 @@ class Sleeping(unittest.TestCase):
                                 body = [[points[i] for i in face] for face in model.faces
                                         if all(model.lead[i].startswith(part) and (part != ("thigh",) or model.lead[i].endswith(side)) for i in face)]
                                 with self.subTest(who=who, clip=clip, key=key, side=side, part=part[0]):
-                                    self.assertLess(buried(arm, sorted_into_cells(body)), BELLY_DEEP if clip == "Sleep" else MOVING_DEEP)
+                                    self.assertLess(buried(arm, sorted_into_cells(body)), DEEP)
 
-    def test_the_right_hand_rests_on_the_belly(self):
+    def test_the_right_palm_lies_on_the_belly_as_it_breathes(self):
         for who, person in self.people.items():
-            for (model, *_), points in zip(person.outfits, person.points("Sleep", 0)):
-                trunk = [[points[i] for i in face] for face in model.faces if all(model.lead[i].startswith(("pelvis", "spine", "thigh")) for i in face)]
-                gaps = [p[1] - top for p, lead in zip(points, model.lead) if lead.startswith(HANDS) and lead.endswith("_r")
-                        for top in [top_over(p, trunk)] if top is not None]
-                with self.subTest(who=who, outfit=model.path.name):
-                    self.assertTrue(gaps, "the right hand is not over the body")
-                    self.assertLess(min(gaps), .025)
+            for n, (model, *_) in enumerate(person.outfits):
+                palm = tuple(i for i, lead in enumerate(model.lead) if lead == "hand_r")
+                under = tuple(i for i, lead in enumerate(model.lead) if lead.startswith(("pelvis", "spine", "thigh")))
+                at = {i: k for k, i in enumerate(under)}
+                faces = [[at[i] for i in face] for face in model.faces if all(i in at for i in face)]
+                for key in range(0, person.keys("Sleep"), 21):
+                    trunk = person.only("Sleep", key, n, under)
+                    body = [[trunk[i] for i in face] for face in faces]
+                    gaps = [p[1] - top for p in person.only("Sleep", key, n, palm) for top in [top_over(p, body)] if top is not None]
+                    with self.subTest(who=who, outfit=model.path.name, key=key):
+                        self.assertTrue(gaps, "the right palm is not over the body")
+                        self.assertLess(min(gaps), PALM_GAP)
+                        self.assertGreater(min(gaps), -PALM_SINK)
 
     def test_hair_stays_on_the_head(self):
         """What is pressed aside is behind the head: the hair in front of it stays where the head has it."""
