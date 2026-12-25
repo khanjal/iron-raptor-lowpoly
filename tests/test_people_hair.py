@@ -163,8 +163,10 @@ def body_of(model, pieces):
 
 
 class PeopleHair(unittest.TestCase):
+    walked = LONG_HAIR[::2]    # every other one: test_people_hair_rest.py walks the rest, and the runner runs the two side by side
+
     def test_pieces_that_touch_still_touch(self):
-        for asset in (a for a in PEOPLE if a["id"] in LONG_HAIR):
+        for asset in (a for a in PEOPLE if a["id"] in self.walked):
             model, pieces = hair_of(asset)
             together = joined(model.points, pieces)
             for name, points in poses(model):
@@ -172,13 +174,13 @@ class PeopleHair(unittest.TestCase):
                 self.assertEqual(apart, [], f"{asset['id']} {name}")
 
     def test_long_hair_is_not_left_behind(self):
-        for asset in (a for a in PEOPLE if a["id"] in LONG_HAIR):
+        for asset in (a for a in PEOPLE if a["id"] in self.walked):
             model, pieces = hair_of(asset)
             for name, points in poses(model):
                 self.assertLessEqual(grown(model.points, points, pieces), GROWN, f"{asset['id']} {name}")
 
     def test_long_hair_stays_out_of_the_body(self):
-        for asset in (a for a in PEOPLE if a["id"] in LONG_HAIR):
+        for asset in (a for a in PEOPLE if a["id"] in self.walked):
             model, pieces = hair_of(asset)
             body = body_of(model, pieces)
             limits = [DEEP_BACK if under_side(model, piece) else DEEP for piece in pieces]
@@ -188,7 +190,7 @@ class PeopleHair(unittest.TestCase):
                     self.assertLessEqual(solid.depth(spots(points, piece)), limits[n], f"{asset['id']} piece {n}, {name}")
 
     def test_long_hair_lies_on_the_back(self):
-        for asset in (a for a in PEOPLE if a["id"] in DOWN_THE_BACK):
+        for asset in (a for a in PEOPLE if a["id"] in DOWN_THE_BACK and a["id"] in self.walked):
             model, pieces = hair_of(asset)
             body = body_of(model, pieces)
             under = [f for piece in pieces for f in under_side(model, piece)]
