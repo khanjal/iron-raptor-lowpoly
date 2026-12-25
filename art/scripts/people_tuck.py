@@ -15,6 +15,8 @@ PIVOT = 1.56                  # the height the head grows about (fresh_mesh.Skin
 BRIM = .235                   # the hat line over that, before growing
 PAST = .03                    # metres a brim or a tail may stand further back than the skull and stay as it is
 KEEP = .012                   # how far past the skull what has been moved may still stand
+NECK = .07                    # metres further a tail's head end is pressed in than its length on the back
+DEEP = .015                   # and its length on the back, so that it does not lie under the back
 MOST = 60                     # degrees a hat tips at the most
 
 
@@ -44,7 +46,9 @@ def add(rig, figure, pieces, grow):
             turn = _tip(pivot, [skin.verts[i] for i, _share in found], back + KEEP)
         else:
             shift = max(skin.verts[i].y for i, share in found if share > .5) - (back + KEEP)
-            shift = max(shift, _hand_down(rig, skin, number))          # where the two bones share a vertex, both must take it all the way
+            down = _hand_down(rig, skin, number)
+            if down:
+                shift = max(shift, down + NECK)         # the top of the tail lies under the neck: into the neck, not the pillow
         _make(rig, NAME, "Head", pivot)
         rig["tuck_turn"] = max(turn, rig.get("tuck_turn", 0.0))
         rig["tuck_shift"] = max(shift, rig.get("tuck_shift", 0.0))
@@ -68,7 +72,7 @@ def _hand_down(rig, skin, number):
     under = [v.y for i, v in enumerate(skin.verts) if skin.layers[i] != number and skin.weights[i].get("spine_03", 0.0) > .99]
     if not hung or not under:
         return 0.0
-    out = max(skin.verts[i].y for i in hung) - (max(under) + KEEP)
+    out = max(skin.verts[i].y for i in hung) - (max(under) + KEEP) + DEEP
     if out <= 0:
         return 0.0
     _make(rig, TAIL, "spine_03", Vector((0.0, max(under), min(skin.verts[i].z for i in hung))))

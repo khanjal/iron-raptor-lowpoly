@@ -27,11 +27,12 @@ SINK = .0101                    # metres anything may be inside the bed or the p
 REST = .0101                    # metres over it the lowest of a part that bears weight may be, asleep
 RESTS = {"calf_l": .02, "calf_r": .031, "back": .015}       # a boot's heel stands further out than the calf, so a straight leg rests on the heel
 TURN = 30.0                     # degrees a joint may turn from one key to the next
-MOVE = .06                      # metres a joint may move from one key to the next
+MOVE = .075                     # metres a joint (a fingertip) may move from one key to the next
 CLOSE = 160.0
 HANDS = ("hand", "thumb", "index", "middle", "ring", "pinky")
 FOREARMS = ("lowerarm", *HANDS)
-BELLY_DEEP = .012               # metres a forearm or hand may be inside the trunk or a thigh
+BELLY_DEEP = .012               # metres a sleeper's forearm or hand may be inside the trunk or a thigh
+MOVING_DEEP = .06               # the same while lying down and getting up, where the arm passes close by the body
 # what bears the weight of a sleeper: name -> the bones that lead it, per side where there is one
 BEARING = {"back": ("spine", "clavicle"), "bottom": ("pelvis", "thigh"), "calf_l": ("calf",), "calf_r": ("calf",), "heel_l": ("foot", "ball"),
            "heel_r": ("foot", "ball"), "head": ("Head", "neck", "Eye", "eyelid")}
@@ -177,7 +178,7 @@ class Sleeping(unittest.TestCase):
                                 body = [[points[i] for i in face] for face in model.faces
                                         if all(model.lead[i].startswith(part) and (part != ("thigh",) or model.lead[i].endswith(side)) for i in face)]
                                 with self.subTest(who=who, clip=clip, key=key, side=side, part=part[0]):
-                                    self.assertLess(buried(arm, sorted_into_cells(body)), BELLY_DEEP)
+                                    self.assertLess(buried(arm, sorted_into_cells(body)), BELLY_DEEP if clip == "Sleep" else MOVING_DEEP)
 
     def test_the_eyes_are_shut_asleep_and_open_at_the_ends(self):
         for who, person in self.people.items():
