@@ -58,7 +58,8 @@ def convert_part(p):
     axis = p["axis"]                                               # a name, or a slanted unit vector, turned into glTF space like a point
     axis = AXES[axis] if isinstance(axis, str) else [round(axis[0], 8), round(axis[2], 8), round(-axis[1], 8)]
     return {"kind": p["kind"], "axis": axis, "pivot": to_gltf(p["pivot"]), "limit": p["limit"], "rest": p["rest"],
-            **({"under": p["under"]} if p.get("under") else {})}
+            **({"under": p["under"]} if p.get("under") else {}),
+            **({"follow": {"part": p["follow"]["part"], "pin": to_gltf(p["follow"]["pin"])}} if p.get("follow") else {})}
 
 
 def size_of(meta):

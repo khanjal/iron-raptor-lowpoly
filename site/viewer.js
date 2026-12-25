@@ -524,7 +524,7 @@ export class Viewer {
       }
       const axis = new THREE.Vector3(...d.axis).normalize();
       const rest = d.rest || 0;
-      const st = { role, node, kind: d.kind, axis, limit: d.limit, rest, under: d.under || [], meshes: [], s: 0, target: 0, storey: this._storeyOf(node) };
+      const st = { role, node, kind: d.kind, axis, limit: d.limit, rest, under: d.under || [], follow: d.follow, pivot: d.pivot, meshes: [], s: 0, target: 0, storey: this._storeyOf(node) };
       this._shutPose(st);
       // what rides on a hinged or sliding part (a claw's prongs, a zip pull, a latch) lights with it; a car's doors are on their own
       const meshes = d.kind === 'lift' ? partMeshes(node, defs) : [];
@@ -568,8 +568,26 @@ export class Viewer {
     if (st.kind === 'lift') this._hideAboveCut(st);
   }
 
+  // A ram's halves (`follow`) are not moved on their own: the cylinder turns to stay aimed at the pin on the part that drives it, and the rod
+  // slides out of it as far as that pin goes from the cylinder's pivot. Exact at every angle, so both ends stay on their pins.
+  _follow(st) {
+    const lead = this.parts[st.follow.part];
+    if (!lead) return;
+    const hinge = st.kind === 'hinge' ? st : this.parts[st.node.parent?.userData.part];
+    if (!hinge) return;
+    const foot = new THREE.Vector3(...hinge.pivot), pin = new THREE.Vector3(...st.follow.pin), turn = new THREE.Vector3(...lead.pivot);
+    const moved = pin.clone().sub(turn).applyAxisAngle(lead.axis, THREE.MathUtils.degToRad(lead.limit * lead.s)).add(turn);
+    const from = pin.sub(foot), to = moved.sub(foot);
+    const swung = THREE.MathUtils.radToDeg(Math.atan2(from.clone().cross(to).dot(st.axis), from.dot(to)));
+    const out = st.kind === 'hinge' ? swung : (to.length() - from.length()) * Math.sign(st.limit);
+    const s = out / st.limit;
+    if (Math.abs(s - st.s) < 1e-6) return;
+    st.s = st.target = s;
+    this._applyPart(st);
+  }
+
   togglePart(role) {
-    const st = this.parts[role];
+    const st = this.parts[this.parts[role]?.follow?.part || role];
     if (!st) return;
     this._setTarget(st, st.target > 0.5 ? 0 : 1);
     this.onPartsChanged(this.partStates());
@@ -840,7 +858,8 @@ export class Viewer {
     this._raf = requestAnimationFrame(this._frame);
     const dt = Math.min(this.clock.getDelta(), 0.1);
     if (this.mixer) this.mixer.update(dt);
-    for (const st of Object.values(this.parts)) this._stepPart(st, dt);
+    for (const st of Object.values(this.parts)) if (!st.follow) this._stepPart(st, dt);
+    for (const st of Object.values(this.parts)) if (st.follow) this._follow(st);
     this._flickerLights();
     if (this._hoverPending) { this._setHover(this._hitAt(this._hoverPending)); this._hoverPending = null; }
     this.controls.update();

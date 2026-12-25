@@ -19,7 +19,7 @@ REAR_DOORS = ("RearDoor_L", "RearDoor_R")
 
 
 CELL = 0.003                                        # m, the grid the side view is drawn on
-SHELL = (0.6, 1.0)                                  # m from the middle: the side walls of a cab, without the mirrors
+SHELL = (0.6, 1.0)                                  # m from the middle: a car cab's side walls, without the mirrors (a truck's: to its tyres)
 STEP = 0.002                                        # m between the square rays across a seam
 RECESS = 0.012                                      # m behind the door's skin that counts as a gap
 WIDEST_GAP = 0.016                                  # m, the widest shut line
@@ -198,11 +198,12 @@ def through_cab(parts, ajar):
     """[(side, y, z)] of enclosed openings in a side of the cab near its doors, seen square from the side."""
     shell = [t for role, tris in parts.items() if not role.startswith("Wheel") for t in tris]
     found = []
+    outer = max([SHELL[1]] + [abs(p[0]) + 0.02 for role, tris in parts.items() if role.startswith("Wheel") for t in tris for p in t])
     for side, sign in (("L", 1), ("R", -1)):
         doors = [role for role in ("Door_F" + side, "Door_R" + side) if role in parts]
         if not doors or ajar & set(doors):
             continue
-        got = covered([t for t in shell if all(SHELL[0] < sign * p[0] < SHELL[1] for p in t)])
+        got = covered([t for t in shell if all(SHELL[0] < sign * p[0] < outer for p in t)])
         points = [p for role in doors for t in parts[role] for p in t]
         ys, zs = [p[1] for p in points], [p[2] for p in points]
         low = int((min(ys) - 0.25) // CELL), int((min(zs) - 0.2) // CELL)
