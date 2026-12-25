@@ -415,7 +415,7 @@ def cloak(f, c):
         outer, inner = walls
         hem = len(rows) - 2
 
-        def paint(b, _k=0):
+        def paint(b, _k=0, hem=hem):
             return c["trim"] if b == hem else c["cloak"]
 
         walled(s, outer, inner, paint, c["lining"], [(0, paint), (3, paint)])

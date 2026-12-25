@@ -77,6 +77,7 @@ class Look:
     nose: float = 0.0                   # m the nose's tip stands further out
     tilt: float = .15                   # rise of the eye's outer corner per metre outwards
     lid: float = 0.0                    # m the upper lid hangs lower
+    eye: float = 1.0                    # the eye's width
     brow_thick: float = 1.0
     brow_arch: float = 1.0
     brow_low: float = 0.0               # m the brows sit lower
@@ -200,7 +201,7 @@ def neck(f, skin=SKIN):
 # ------------------------------------------------------------------------------------------------ the face
 def eye(f, hit, sgn, chin, look):
     """A large clear eye, its outer corner a little raised: white, a wide blue iris with a bright centre, a small pupil and a glint, under lids."""
-    x, z, w, h = sgn * EYE_X, chin + EYE_Z, EYE_W, EYE_H
+    x, z, w, h = sgn * EYE_X, chin + EYE_Z, EYE_W * look.eye, EYE_H
     turns = f.turns(hit, x, z, w, travel=.72)
     slope = (hit(x + w, z, hit(x, z)) - hit(x - w, z, hit(x, z))) / (2 * w)
     front = min(hit(x + u, z + v, hit(x, z)) - slope * u for u in (-w, -w * .5, 0.0, w * .5, w) for v in (-h, 0.0, h))

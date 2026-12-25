@@ -385,6 +385,7 @@ def _trailing(rig, body, world, chair):
     skin = body.skin
     calf = np.array([(skin.names[i] if i < len(skin.names) else "").startswith(("calf", "foot")) for i in skin.dominant])
     height, ahead, out = world[:, 2], -world[:, 1], np.abs(world[:, 0])
+    calf &= ~_marked(rig, TRAILS)          # what trails is behind the sitter, whichever leg leads it: it lies on the seat, never goes over the front
     near = marked & (height < SEAT_TOP + 0.02) & (out < SEAT_HALF + BESIDE_SEAT)
     low = near & (height < SEAT_TOP)
     lying = low & ~calf & (ahead > chair + SEAT_BACK - BEHIND_SEAT)

@@ -19,10 +19,12 @@ LONG = {"GP_Waitress_01#0": "cloth_red", "GP_FarmerSpouse_01#0": "cream", "GP_Fb
         "GP_Grey_04#0": "fabric_red", "GP_Grey_06#0": "enamel_white",
         "GP_Nordic_04#0": "book_green", "GP_Nordic_07#0": "paper", "GP_Nordic_09#0": "enamel_white",
         **{f"{person}#0": "shadow" for person in SHADOWS_ROBED}}
+PAINTED_SEATS = ("GP_Nordic_04", "GP_Nordic_07", "GP_Nordic_09")
 
 
-def garment(model, swatch):
-    """(the faces of the cloth, the faces of the legs): the cloth is every surface of that swatch that reaches up the back or down past the thighs."""
+def garment(model, swatch, painted_seat=False):
+    """(the faces of the cloth, the faces of the legs): the cloth is every surface of that swatch that reaches up the back or down past the thighs.
+    painted_seat: the person's trousers wear the cloth's color at the seat, see trousers_under."""
     place = [tuple(round(c, 5) for c in p) for p in model.points]
     coloured = {i for face, colour in zip(model.faces, model.swatches) if colour == swatch for i in face}
     worn, under = set(), set()
@@ -30,7 +32,8 @@ def garment(model, swatch):
         tall = model.at("Head")[1]
         if found & coloured and (any(model.lead[i] == "spine_03" for i in found) or min(model.points[i][1] for i in found) < .5 * tall):
             worn |= found
-            under.update(trousers_under(model, found, swatch))
+            if painted_seat:
+                under.update(trousers_under(model, found, swatch))
     cloth = [f for n, f in enumerate(model.faces) if all(i in worn for i in f) and n not in under]
     rest = bones(model, model.model.pose())
     legs = [f for n, f in enumerate(model.faces) if (n in under or not any(i in worn for i in f))
@@ -185,9 +188,9 @@ def through(model, cloth, spots, matrices, moving=None):
     return out
 
 
-def faults(model, swatch):
+def faults(model, swatch, painted_seat=False):
     """{clip: (keys with a leg through the cloth, the most places at one key)}."""
-    cloth, legs = garment(model, swatch)
+    cloth, legs = garment(model, swatch, painted_seat)
     if not cloth or not legs:
         raise AssertionError(f"no cloth or no legs found for {swatch}")
     spots, found = places(legs), {}
@@ -216,7 +219,7 @@ class PeopleCloth(unittest.TestCase):
             person, mesh = name.split("#")
             with self.subTest(name):
                 model = Skinned(ROOT / "site" / "models" / f"{person}.glb", int(mesh))
-                found = faults(model, swatch)
+                found = faults(model, swatch, person in PAINTED_SEATS)
                 # in a squat a shin lies against the back of a skirt below its hem (PeopleSkirts holds what is above it), and a thigh folds up into the
                 # belly, through a vest or a cardigan that stops at the hips
                 # the Nordic Healer's shin-long coat: a squat folds the thighs through it in the same way (eight places, all in the fold)

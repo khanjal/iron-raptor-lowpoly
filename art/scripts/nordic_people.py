@@ -54,12 +54,12 @@ BUILDS = {
                      (1.43, .164, -.082, .106), (1.505, .070, -.040, .068), (1.53, .046, -.036, .052)], limbs(ARM_F, 1.04), legs(LEG_F, 1.02), .040, .85, .96),
 }
 
-WOMAN = {"width": .95, "jaw": .86, "brow_thick": .7, "lip": 1.25, "brow_arch": 1.3}
+WOMAN = {"width": .95, "eye": .985, "jaw": .86, "brow_thick": .7, "lip": 1.25, "brow_arch": 1.3}
 LOOKS = {
     "pilot": body.Look(skin="skin_tan", lips="terracotta", brow="wood_dark", iris="trailer_teal", iris_light="water_blue", tilt=.24, nose=-.003,
                        cheek=.0015, **WOMAN),
     "envoy": body.Look(skin="skin_deep", lips="skin_dark", brow="hair_grey", iris="copper", iris_light="golden", width=.93, jaw=.95, chin_drop=.008,
-                       cheek=.004, nose=.003, lid=.0012, lip=1.15, brow_arch=.6, ears=True),
+                       cheek=.004, nose=.003, lid=.0012, lip=1.15, brow_arch=.6, ears=True, eye=.985),
     "elder": body.Look(skin="skin", lips="fabric_pink", brow="hair_grey", iris="alien_violet", iris_light="siding_blue", width=.94, jaw=.88, cheek=.004,
                        lid=.0022, lip=.8, brow_thick=.65, brow_arch=.5, nose=.001, ears=True),
     "scout": body.Look(skin="skin_pale", lips="pink", brow="rust", iris="plant_green", iris_light="apple_green", width=1.0, jaw=.82, chin_drop=-.004,

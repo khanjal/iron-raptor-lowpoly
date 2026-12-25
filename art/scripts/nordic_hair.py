@@ -64,6 +64,13 @@ def _turned_in(skull, row, side, span, colour):
         s.face((row[i], row[i + 1], inner[i + 1], inner[i]), colour)
 
 
+def _parted(streak, pair, colour):
+    """The swatch between two lines of combed hair: the streak's near the middle, where there is one."""
+    if streak and max(map(abs, pair)) <= streak[0]:
+        return streak[1]
+    return colour
+
+
 def combed(skull, colour, ends, thick, other=None, lines=LINES, streak=None):
     """Hair combed from the brow over the head to the nape. ends: (front, back), each [(side, over), ...], where it starts and ends along each line
     (other: the front of the right side); thick(side, over, line's number) -> cm. lines: the lines' places; streak: (how far out, swatch) painted along
@@ -85,7 +92,7 @@ def combed(skull, colour, ends, thick, other=None, lines=LINES, streak=None):
     n = len(STEPS)
     for k in range(len(rows) - 1):
         one, two = rows[k], rows[k + 1]
-        paint = streak[1] if streak and max(abs(lines[k]), abs(lines[k + 1])) <= streak[0] else colour
+        paint = _parted(streak, lines[k:k + 2], colour)
         for i in range(n - 1):
             s.face((one[i], one[i + 1], two[i + 1], two[i]), paint)
         s.face((edges[2 * k], one[0], two[0], edges[2 * k + 2]), colour)
@@ -296,7 +303,7 @@ def bob(colour):
         ends = ([(0, 46), (15, 42), (30, 36), (45, 30), (58, 24), (70, 18)], [(0, 205), (45, 205), (58, 200), (70, 190)])
         combed(Skull(f, head), colour, ends, thick)
         c = head["chin"]
-        mane(f, [(c + .150, .086, .058, .046), (c + .080, .102, .054, .054), (c + .020, .104, .052, .052), (c - .012, .094, .054, .040)], colour=colour)
+        mane(f, [(c + .150, .086, .058, .046), (c + .080, .102, .068, .040), (c + .020, .104, .082, .022), (c - .012, .094, .084, .016)], colour=colour)
         for sgn in (1, -1):
             lock(f, sgn, [(.078, -.030, c + .178, .018, .009), (.092, -.008, c + .110, .030, .014), (.096, -.008, c + .050, .034, .016),
                           (.090, -.026, c + .004, .026, .012), (.074, -.050, c - .018, .008, .006)], colour)

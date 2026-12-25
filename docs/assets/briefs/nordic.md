@@ -36,7 +36,7 @@ The suit (`porcelain`), side panels (`truck_blue`), trim (`siding_blue`), soles 
 
 ## Size, pivot, rig
 
-2.108 m, facing -Y, origin on the floor, the 65-bone people skeleton plus `Eye_L`, `Eye_R`, `HandSlot_L`, `HandSlot_R`, five-fingered hands, the same clips as the people, SitDown and StandUp among them. No moving parts or markers. About 2,750 triangles (the variants stay within 2,000-2,800). Being trousered now, it takes the ordinary crouch and run, not the robe's short stride.
+2.108 m, facing -Y, origin on the floor, the 65-bone people skeleton plus `Eye_L`, `Eye_R`, `HandSlot_L`, `HandSlot_R`, five-fingered hands, the same clips as the people, SitDown and StandUp among them. No moving parts or markers. About 2,750 triangles (the variants are 2,400 to 2,950). Being trousered now, it takes the ordinary crouch and run, not the robe's short stride.
 
 ## Parts
 
@@ -58,7 +58,7 @@ The suit (`porcelain`), side panels (`truck_blue`), trim (`siding_blue`), soles 
 | `GP_Nordic_04` | the Elder, a woman | 1.86 m | wide sleeves, pointed mantle, robe split from the belt, a tall coil | white, drawn up, held by a gold ring | fair, violet |
 | `GP_Nordic_05` | the Scout, a young woman | 1.88 m | cowl, cloak in two tails to the knee | copper braid laid round the head, its end over the right shoulder | pale, green |
 | `GP_Nordic_06` | the Guard, a man | 2.08 m | broadest: shoulder shells, breastplate, shin guards | black, clipped, cut off level on top | dark, teal |
-| `GP_Nordic_07` | the Robed One, a man | 2.04 m | a column of deep folds to the floor, flared cuffs, one cloth down the back | long, waved, a gold band round the brow | tan, grey-blue |
+| `GP_Nordic_07` | the Robed One, a man | 2.04 m | a column of deep folds to the ankles, flared cuffs, one cloth down the back | long, waved, a gold band round the brow | tan, grey-blue |
 | `GP_Nordic_08` | the Captain, a man | 2.12 m | a short cape on the left shoulder alone, a shell on the right, a sash across with its end hanging, tall boots | swept back to the shoulders, golden | fair, blue |
 | `GP_Nordic_09` | the Healer, a woman | 1.90 m | long open coat to the shins, a flat instrument on the left wrist | short, cut to the jaw, ashen | dark, amber |
 
