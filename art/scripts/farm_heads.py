@@ -176,12 +176,35 @@ def _over_the_eye(flat, highs, eye):
     return raised
 
 
+def _eye_trees(parts):
+    """A tree of the triangles of each of the eyes' parts."""
+    from mathutils.bvhtree import BVHTree
+    trees = []
+    for part in parts:
+        if part.name.endswith(EYE_PARTS):
+            part.data.calc_loop_triangles()
+            trees.append(BVHTree.FromPolygons([v.co for v in part.data.vertices], [t.vertices[:] for t in part.data.loop_triangles]))
+    return trees
+
+
+def _lid_faces(p, bm, front, back, letter):
+    """A fixed lid's faces: its front, its rim and its back, all facing out."""
+    import bmesh
+    first = len(bm.faces)
+    for face in LID_FACES:
+        p.face(bm, [front[i] for i in face], letter)
+    for i in range(6):
+        p.face(bm, (front[i], front[(i + 1) % 6], back[(i + 1) % 6], back[i]), letter)
+    p.face(bm, back[::-1], letter)
+    bm.faces.ensure_lookup_table()
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[first:])
+
+
 def lids(frame, aim, look, size, slant, letter, droop=0.45, proud=0.9, corner=(-0.7, 1.35), foot=0.0):
     """The upper eyelids: a visor over each eye, flush with the skin above it but where the eye under it needs room, its lower edge `droop` of the eye's half height above
     the middle; slant: degrees, the front corner down; proud: how far that edge stands out, cm; corner: where the front upper corner lies, foot: how high its two lowest
     corners do, in shares of the eye."""
     def draw(bm, p, tree, eyeballs):
-        import bmesh
         from mathutils import Vector
         w, h = size
         shape = [(-1.2, foot, None), (-0.62, droop, proud), (0.62, droop, proud), (1.2, foot, None), (0.7, 1.35, None), (*corner, None)]
@@ -207,22 +230,10 @@ def lids(frame, aim, look, size, slant, letter, droop=0.45, proud=0.9, corner=(-
             highs = _over_the_eye(flat, highs, eye)
             front = [bm.verts.new(place(q, high)) for q, high in zip(flat, highs)]
             back = [bm.verts.new(_drop(tree, place(q), nrm, -0.8)) for q in flat[:6]]
-            first = len(bm.faces)
-            for face in LID_FACES:
-                p.face(bm, [front[i] for i in face], letter)
-            for i in range(6):
-                p.face(bm, (front[i], front[(i + 1) % 6], back[(i + 1) % 6], back[i]), letter)
-            p.face(bm, back[::-1], letter)
-            bm.faces.ensure_lookup_table()
-            bmesh.ops.recalc_face_normals(bm, faces=bm.faces[first:])
+            _lid_faces(p, bm, front, back, letter)
 
     def make(ctx, p, tree):
-        from mathutils.bvhtree import BVHTree
-        eyeballs = []
-        for part in ctx._parts:
-            if part.name.endswith(EYE_PARTS):
-                part.data.calc_loop_triangles()
-                eyeballs.append(BVHTree.FromPolygons([v.co for v in part.data.vertices], [t.vertices[:] for t in part.data.loop_triangles]))
+        eyeballs = _eye_trees(ctx._parts)
 
         def build(bm):
             p.begin()
