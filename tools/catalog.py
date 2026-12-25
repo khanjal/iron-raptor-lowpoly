@@ -24,6 +24,7 @@ DEER_MARKS = "Face and ear markings"
 CAT_TYPE = "animals/pet/cat"
 BLACK_CAT_MOUTH = {"rubber_b": "pink"}                # a dark mouth line does not show on a black coat
 BLACK_AND_WHITE, BLACK_AND_TAN, BROWN_AND_WHITE, RED_AND_WHITE = "Black and white", "Black and tan", "Brown and white", "Red and white"
+GRAY_AND_WHITE = "Gray and white"
 DOG_TYPE = "animals/pet/dog"
 DEER_TYPE = "animals/wild/deer"
 BOULDER_TYPE = "nature/rocks/boulder"
@@ -515,7 +516,7 @@ PAINTS = {
             "Red brindle": (("copper", "rust_dark", None, "tan"), {"brown_coat": "rust_dark"}),
             "Gray brindle": (("fur_grey", "grey_suit", None, "linen"), {"brown_coat": "grey_suit"}),
         }),
-    "GN_DogHusky_faceted_01": _coat_paints("Gray and white",
+    "GN_DogHusky_faceted_01": _coat_paints(GRAY_AND_WHITE,
         {"Back and mask": "grey_suit", "Face and underside": "paint_white"},
         {
             BLACK_AND_WHITE: (("hair_black", None),),
@@ -577,7 +578,7 @@ PAINTS = {
     "GN_CatTuxedo_faceted_01": _coat_paints(BLACK_AND_WHITE,
         {"Coat": "black", "Bib and paws": "paint_white"},
         {
-            "Gray and white": (("grey_cat", None),),
+            GRAY_AND_WHITE: (("grey_cat", None),),
             "Orange and white": (("orange_cat", None),),
             BROWN_AND_WHITE: (("brown_coat", None),),
             "Lilac and white": (("wood_grey", None),),
@@ -976,6 +977,25 @@ PAINTS.update({f"NT_{kind}": spec for spec, kinds in (
     (_NT_AGARIC, ("FlyAgaric_01", "FlyAgaric_02")), (_NT_MOREL, ("Morel_01", "Morel_02")), (_NT_CONK, ("BracketFungus_01",)),
     (_NT_TAIL, ("BracketFungus_02",)), (_NT_GIANT, ("Puffball_01",)), (_NT_PUFFS, ("Puffball_02",)),
     (_NT_HONEY, ("MushroomCluster_01",)), (_NT_INK, ("MushroomCluster_02",))) for kind in kinds})
+
+# The eyelids' lash lines (art/scripts/pet_lids.py) are swatches of their own: a preset that turns a lid dark gives its line a light colour, and one that
+# turns a dark lid light gives it the dark one
+LASHES = {
+    "GN_Horse_faceted_01": {"Black": {"tash_black": "teddy"}},
+    "GN_Cow_faceted_01": {"Black": {"tash_black": "fur_grey"}},
+    "GN_Pig_faceted_01": {"Black": {"tash_black": "teddy"}},
+    "GN_Goat_faceted_01": {"Black and white": {"tash_black": "teddy"}, "Black": {"tash_black": "teddy"}, "Chocolate": {"tash_black": "teddy"}},
+    "GN_Sheep_faceted_01": {"White face": {"teddy": "tash_black"}},
+    "GN_Fox_faceted_01": {"Silver": {"tash_black": "fur_grey"}},
+    "GN_CatTabby_faceted_01": {"Black": {"tash_black": "fur_grey"}},
+    "GN_CatTuxedo_faceted_01": {GRAY_AND_WHITE: {"fur_grey": "tash_black"}, "Orange and white": {"fur_grey": "tash_black"}, BROWN_AND_WHITE: {"fur_grey": "tash_black"}, "Lilac and white": {"fur_grey": "tash_black"}},
+    "GN_CatCalico_faceted_01": {"Dilute calico": {"fur_grey": "tash_black"}, BLACK_AND_WHITE: {"tash_black": "fur_grey"}},
+    "GN_CatSiamese_faceted_01": {"Chocolate point": {"teddy": "tash_black"}, "Blue point": {"teddy": "tash_black"}, "Lilac point": {"teddy": "tash_black"}, "Flame point": {"teddy": "tash_black"}},
+    "GN_CatKitten_faceted_01": {"Black": {"tash_black": "fur_grey"}},
+}
+for _model, _presets in LASHES.items():
+    for _name, _also in _presets.items():
+        PAINTS[_model]["presets"][_name].setdefault("also", {}).update(_also)
 
 # nature: wild plants, cacti and tumbleweeds (same form as the fungi)
 _NT_FERN = _fungus("Green", ("Autumn", "Dry"), ("Fronds", "plant_green", "golden", "tan"),
