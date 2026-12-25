@@ -616,6 +616,7 @@ def _down_keys(rig, sit, lie, y_edge):
     mid_hip = [0.02, (sit["hip"][1] + lay[1]) * .5 + .02, max(sit["hip"][2], lay[2]) + .02]
     k0 = _state(sit)
     look = _state(sit, look=24.0, nod=6.0)
+    look["wrist"][0] = [sit["wrist"][0][0] + .07, sit["wrist"][0][1], sit["wrist"][0][2] + .06]       # out round the hip on its way back
     lean_on = _state(sit, lean=22.0, roll=12.0, yaw=-14.0, curl=4.0, look=14.0, nod=10.0,
                      hip=[0.0, sit["hip"][1] + .07, sit["hip"][2] + .012])
     lean_on["wrist"] = [plant, [sit["wrist"][1][0] + .02, sit["wrist"][1][1] - .02, sit["wrist"][1][2] + .03]]
@@ -646,7 +647,7 @@ def _down_keys(rig, sit, lie, y_edge):
     head["wrist"] = [lie["wrist"][0], [lie["wrist"][1][0], lie["wrist"][1][1], lie["wrist"][1][2] + .012]]
     end = _state(lie)
     # the right hand goes with the trunk, off it while the body turns, so that it never passes through it
-    _hold(((look, sit, .02), (lean_on, sit, .04), (lifting, sit, .05), (swing, lie, .07), (along, lie, .05), (down, lie, .02), (head, lie, .01),
+    _hold(((look, sit, .05), (lean_on, sit, .09), (lifting, sit, .09), (swing, lie, .07), (along, lie, .05), (down, lie, .02), (head, lie, .01),
            (end, lie, 0.0)))
     return [(0.0, k0), (.22, look), (.62, lean_on), (1.02, lifting), (1.38, swing), (1.86, along), (2.34, down), (2.70, head), (3.0, end)]
 
