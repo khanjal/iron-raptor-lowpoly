@@ -15,7 +15,7 @@ PIVOT = 1.56                  # the height the head grows about (fresh_mesh.Skin
 BRIM = .235                   # the hat line over that, before growing
 PAST = .03                    # metres a brim or a tail may stand further back than the skull and stay as it is
 KEEP = .012                   # how far past the skull what has been moved may still stand
-NECK = .10                    # metres further a tail's head end is pressed in than its length on the back
+NECK = .14                    # metres further a tail's head end is pressed in than its length on the back
 DEEP = .015                   # and its length on the back, so that it does not lie under the back
 MOST = 60                     # degrees a hat tips at the most
 
