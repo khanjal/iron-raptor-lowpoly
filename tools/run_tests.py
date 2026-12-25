@@ -17,11 +17,13 @@ import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-# Seconds each slower module took on a GitHub runner with four side by side (2026-12-22). Used to start the longest first and to share the modules
+# Seconds each slower module took on a GitHub runner with four side by side (2026-12-25). Used to start the longest first and to share the modules
 # out evenly between the --part runs, so it only needs to be roughly right; every run prints each module's seconds. A module not listed counts as DEFAULT_SECONDS.
 SECONDS = {
-    "test_planted_feet": 113, "test_people_transitions": 90, "test_people_transitions_rest": 90, "test_roadside": 100, "test_ship_interior": 89, "test_food_glb": 71, "test_vehicle_seams": 63, "test_check_site": 60,
-    "test_alien_signal": 59, "test_alien_watcher": 44, "test_people_cloth_coats": 44, "test_sea_life": 34, "test_alien_insectoid": 33,
+    "test_roadside": 220, "test_planted_feet": 190, "test_vehicle_seams": 180, "test_people_hair": 170, "test_people_cloth_coats": 140,
+    "test_people_transitions_rest": 130, "test_farm_clips": 110, "test_food_glb": 100, "test_reptilian": 100, "test_ship_interior": 89,
+    "test_people_transitions": 70, "test_check_site": 60,
+    "test_alien_signal": 59, "test_alien_watcher": 44, "test_sea_life": 34, "test_alien_insectoid": 33,
     "test_alien_synthetic": 30, "test_people_feet": 28, "test_people_cloth": 27, "test_school_contact": 27, "test_people_neck": 25,
     "test_alien_crawler": 19, "test_paw_slide": 19, "test_people_feet_rest": 19, "test_vehicle_flat_parts": 18, "test_alien_energy": 17,
     "test_tails_and_hooves": 17, "test_people_moves": 16, "test_ship_shut": 16, "test_big_hospital": 15, "test_house_colonial": 15,
