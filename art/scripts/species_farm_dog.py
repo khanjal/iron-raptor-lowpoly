@@ -93,7 +93,7 @@ TAILS = {
 def _dog_drawing(leg=ELBOW, length=1.0, width=1.0, body=None, body_w=None, slope=0.0, thick=1.0, stance=1.0,  # NOSONAR
                  neck=(11.0, 14.5), neck_w=1.0, ruff=1.0, head=1.15, skull=(8.0, 13.6), muzzle=(9.8, 4.4, 7.6), stop=5.6, cheek=1.0, jowl=0.0,
                  ears="drop", ears_right=None, ear_k=1.0, ear_inner=None, tail="sweep", tail_k=1.0, tail_r=1.0, eye=1.0, eye_x=1.0, nose=1.0, iris=None, lips=False, mane=None,
-                 depth=(0.63, 0.43), lids=None, own_fur=False):
+                 depth=(0.63, 0.43), lids=None, own_fur=False, lash=None, lid=None):
     """A dog in cm. leg: height to the elbow; length, width: the trunk's factors, body_w one more per section, body: its own sections; slope: how far the croup
     falls below the withers; thick: the legs' girth, stance: how wide they stand; neck: (forward, up) from its root to the skull, neck_w its width, ruff its fur at the
     chest; skull: (half width, height); muzzle: (length, half width, depth); stop: how far the brow stands above the muzzle; cheek: the brow ring's width against the
@@ -138,8 +138,10 @@ def _dog_drawing(leg=ELBOW, length=1.0, width=1.0, body=None, body_w=None, slope
     path = [(rump.y + a * tail_k, (rump.top + rump.bottom) / 2 + 1.5 + b * tail_k, r * tail_r) for a, b, r in TAILS[tail]]
     eyes = {"x": sw * 0.60 * head * eye_x, "y": hy - (6.4 if lips else 3.6) * head, "z": hz + (up - 4.4) * head, "out": 34, "up": 8, "w": 1.5 * head * eye, "h": 1.65 * head * eye, "rim": 0.0,
             "dome": 0.75, "pupil": (0.0, 0.0), "glint": 0.34, "iris": "K"}
-    if lids:                                                          # eyelids, set back this many cm when open (pet_lids); without, none
-        eyes.update(lids=lids, own_fur=own_fur)
+    if lids is not None:                                              # eyelids, sliding this many cm (pet_lids), with anything else of theirs in `lid`; without, none
+        eyes.update(lids=lids, own_fur=own_fur, **(lid or {}))
+    if lash:
+        eyes.update(lash=lash)
     if iris:
         eyes.update(iris="E", rim=0.38, pupil=(0.55, 0.55), glint=0.26, clear=True)
     crown = face[1]

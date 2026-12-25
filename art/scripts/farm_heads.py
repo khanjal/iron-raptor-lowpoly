@@ -127,32 +127,119 @@ def nostrils(frame, aim, look, outline, letter="K"):
     return _part("nostrils", letter, draw)
 
 
-def lids(frame, aim, look, size, slant, letter, droop=0.45, dome=1.0):
-    """The upper eyelids: a visor over each eye, flush with the skin above it, its lower edge `droop` of the eye's half height above the middle; slant: degrees, the front
-    corner down."""
-    def draw(p, bm, tree, coat):
-        import bmesh
+# the front of a fixed upper lid: the six corners of its outline from the front one round over its lower edge, then two on the ridge over the eye
+RIDGE = 0.72                   # of the way from the lower edge to the top
+LID_FACES = ((0, 1, 6), (0, 6, 5), (1, 2, 7), (1, 7, 6), (6, 7, 4), (6, 4, 5), (2, 3, 7), (3, 4, 7))
+LID_STEPS = 12                 # places looked at along a face
+EYE_PARTS = ("_eye_rims", "_eyes", "_pupils", "_glints")          # make_eyes' parts
+OVER_EYE = 0.04                # cm: how far a fixed lid stays off the eye under it
+
+
+def _mixed(shares, values):
+    return sum(share * value for share, value in zip(shares, values))
+
+
+def _needs_room(flat, eye):
+    """The places on a fixed lid that have the eye under them: (face, the share of each of its corners, the least height there)."""
+    steps = [(i / LID_STEPS, j / LID_STEPS, (LID_STEPS - i - j) / LID_STEPS) for i in range(LID_STEPS + 1) for j in range(LID_STEPS + 1 - i)]
+    held = []
+    for face in LID_FACES:
+        for shares in steps:
+            out = eye(*(_mixed(shares, [flat[c][k] for c in face]) for k in range(2)))
+            if out is not None:
+                held.append((face, shares, out + OVER_EYE))
+    return held
+
+
+def _lift(raised, face, shares, least):
+    """Raise a face's corners until it is `least` high at one place: not the lower edge or the top, which the shut lid goes over, unless the place is all but on them."""
+    short = least - _mixed(shares, [raised[c] for c in face])
+    if short <= 0.0:
+        return
+    pull = [0.0 if c in (1, 2, 4, 5) else share for share, c in zip(shares, face)]
+    if max(pull) <= 0.15:
+        pull = shares
+    for part, c in zip(pull, face):
+        raised[c] += short * part / _mixed(pull, shares)
+
+
+def _over_the_eye(flat, highs, eye):
+    """Raise the corners of a fixed lid (`flat` as (x, z), `highs` how far out, all in cm) until none of its faces lets the eye through; eye: how far out it stands
+    at (x, z), or None."""
+    held, raised = _needs_room(flat, eye), list(highs)
+    for _ in range(200):
+        for place in held:
+            _lift(raised, *place)
+    for c in (5, 4, 0, 3, 1, 2, 6, 7):                     # then let each down again as far as it can go
+        slack = [(_mixed(shares, [raised[k] for k in face]) - least) / shares[face.index(c)] for face, shares, least in held if c in face and shares[face.index(c)] > 0.0]
+        raised[c] -= max(0.0, min([raised[c] - highs[c], *slack]))
+    return raised
+
+
+def _eye_trees(parts):
+    """A tree of the triangles of each of the eyes' parts."""
+    from mathutils.bvhtree import BVHTree
+    trees = []
+    for part in parts:
+        if part.name.endswith(EYE_PARTS):
+            part.data.calc_loop_triangles()
+            trees.append(BVHTree.FromPolygons([v.co for v in part.data.vertices], [t.vertices[:] for t in part.data.loop_triangles]))
+    return trees
+
+
+def _lid_faces(p, bm, front, back, letter):
+    """A fixed lid's faces: its front, its rim and its back, all facing out."""
+    import bmesh
+    first = len(bm.faces)
+    for face in LID_FACES:
+        p.face(bm, [front[i] for i in face], letter)
+    for i in range(6):
+        p.face(bm, (front[i], front[(i + 1) % 6], back[(i + 1) % 6], back[i]), letter)
+    p.face(bm, back[::-1], letter)
+    bm.faces.ensure_lookup_table()
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[first:])
+
+
+def lids(frame, aim, look, size, slant, letter, droop=0.45, proud=0.9, corner=(-0.7, 1.35), foot=0.0):
+    """The upper eyelids: a visor over each eye, flush with the skin above it but where the eye under it needs room, its lower edge `droop` of the eye's half height above
+    the middle; slant: degrees, the front corner down; proud: how far that edge stands out, cm; corner: where the front upper corner lies, foot: how high its two lowest
+    corners do, in shares of the eye."""
+    def draw(bm, p, tree, eyeballs):
         from mathutils import Vector
         w, h = size
-        shape = [(-1.2, 0.0, 0.05), (-0.62, droop, dome + 0.6), (0.62, droop, dome + 0.6), (1.2, 0.0, 0.05), (0.7, 1.35, 0.05), (-0.7, 1.35, 0.05)]
+        shape = [(-1.2, foot, None), (-0.62, droop, proud), (0.62, droop, proud), (1.2, foot, None), (0.7, 1.35, None), (*corner, None)]
         a = math.radians(slant)
         for s in (1, -1):
             at, nrm = _seat(tree, frame, aim, look, s)
             side = Vector((0, 0, 1)).cross(nrm).normalized() * s                       # towards the back of the head
             up = (Vector((0, 0, 1)) - nrm * nrm.z).normalized()
             side, up = side * math.cos(a) + up * math.sin(a), up * math.cos(a) - side * math.sin(a)
-            flat = [(at + (side * (x * w) + up * (z * h)) * ps.CM, high) for x, z, high in shape]
-            front = [bm.verts.new(q + nrm * high * ps.CM if high > 0.1 else _drop(tree, q, nrm, high)) for q, high in flat]          # its edges lie on the skin
-            back = [bm.verts.new(_drop(tree, q, nrm, -0.8)) for q, _ in flat]
-            first = len(bm.faces)
-            for face in ((0, 1, 5), (1, 2, 4, 5), (2, 3, 4)):
-                p.face(bm, [front[i] for i in face], coat)
-            for i in range(6):
-                p.face(bm, (front[i], front[(i + 1) % 6], back[(i + 1) % 6], back[i]), coat)
-            p.face(bm, back[::-1], coat)
-            bm.faces.ensure_lookup_table()
-            bmesh.ops.recalc_face_normals(bm, faces=bm.faces[first:])
-    return _part("eyelids", letter, draw)
+
+            def place(q, high=0.0, at=at, nrm=nrm, side=side, up=up):
+                return at + (side * q[0] + up * q[1] + nrm * high) * ps.CM
+
+            def eye(x, z, nrm=nrm, at=at, place=place):
+                hits = [part.ray_cast(place((x, z), 8.0), -nrm, 0.16)[0] for part in eyeballs]
+                return max(((hit - at).dot(nrm) / ps.CM for hit in hits if hit is not None), default=None)
+
+            flat = [(x * w, z * h) for x, z, _ in shape]
+            highs = [high or (_drop(tree, place(q), nrm, -0.1) - at).dot(nrm) / ps.CM for q, (*_, high) in zip(flat, shape)]          # its edges lie just under the skin
+            for low, top in ((1, 5), (2, 4)):
+                flat.append(tuple(m + (n - m) * RIDGE for m, n in zip(flat[low], flat[top])))
+                highs.append(highs[low] + (highs[top] - highs[low]) * RIDGE)
+            highs = _over_the_eye(flat, highs, eye)
+            front = [bm.verts.new(place(q, high)) for q, high in zip(flat, highs)]
+            back = [bm.verts.new(_drop(tree, place(q), nrm, -0.8)) for q in flat[:6]]
+            _lid_faces(p, bm, front, back, letter)
+
+    def make(ctx, p, tree):
+        eyeballs = _eye_trees(ctx._parts)
+
+        def build(bm):
+            p.begin()
+            draw(bm, p, tree, eyeballs)
+        ctx.make("eyelids", build, p.next, ["Head"], sub=0, smooth=False)
+    return make
 
 
 def seam(name, frame, paths, letter):
@@ -235,13 +322,13 @@ def horse():
     ear = [((6.4, -110, 193), (3.4, 0.9, 0), (0, 2.3, 0)), ((8.2, -110.6, 203), (4.4, 1.5, 0), (0.4, 2.8, 0.2)), ((9.2, -111.6, 213), (3.2, 1.1, 0), (0.3, 2.0, 0.2)), ((8.6, -113, 223), (0.4, 0.1, 0), (0, 0.4, 0))]
     more = [
         ears(ear, ["AD", "AD", "AD"]),
-        lids(f, eye, look, gaze, 12, "A", droop=0.62),
+        lids(f, eye, look, gaze, 12, "A", droop=0.62, proud=1.2, foot=0.15, corner=(-0.55, 1.2)),
         nostrils(f, (7, 58.2, -6.1), (1.0, 0.25, 0.15), [(-2.6, 0.2), (-1.9, 1.9), (0.0, 2.8), (1.9, 2.1), (1.6, 0.3), (0.1, -1.9), (-1.7, -1.6)]),
         lofted("jaw", f, lip([(44, 3.4, -11, -14.6), (52, 4.4, -11, -16.4), (58, 4.4, -11.4, -16.6), (62, 2.8, -12, -15)]), "SSS"),
         seam("mouth", f, [([(4.6, 62.8, -11.8), (5.7, 59.5, -11.9), (5.9, 55, -11.6), (5.6, 50.5, -10.8)], (1, 0.0, -0.1), 0.8)], "K"),
         lofted("forelock", f, [[(3.4, -5, 1), (0, -5, 4), (-3.4, -5, 1), (0, -5, -3)], [(4.2, 1, 1), (0.6, 1, 4.4), (-3.6, 1, 1), (0, 1, -3)],
                                [(3.8, 8, 1.4), (0.8, 8, 3.6), (-2.6, 8, 1.6), (0.4, 8, -1)], [(2.2, 19, 1.0), (1.6, 19, 2.0), (1.0, 19, 1.0), (1.6, 19, 0)]], "MMM")]
-    return {"net": net, "ears": ear, "more": more, "eyes": eyes(f, eye, look, gaze, rim=0.45, rim_c="K", dome=1.0, iris="K", pupil=(0.0, 0.0), glint=0.32),
+    return {"net": net, "ears": ear, "more": more, "eyes": eyes(f, eye, look, gaze, rim=0.45, rim_c="K", lids=0.0, roll={"deep": 6.5, "turn": 58.0, "back": 2.6}, lash=("tash_black", "teddy"), dome=1.0, flat=0.62, clear=0.26, mirrored=True, iris="K", pupil=(0.0, 0.0), glint=0.32),
             "coat": ["AAAAAA", "AAAAAA", "WAAAAA", "WAAAAA", "WAAAAA", "WAAAAA", "SSSSSS", "SSSSSS", "SSSSSS"], "caps": "AS"}
 
 
@@ -266,11 +353,11 @@ def pig():
     ear = [((9.5, -71.5, 75), (4.4, -1.0, -3.2), (0.4, 1.8, 1.4)), ((14.5, -73.5, 83), (6.6, -1.6, -3.6), (0.6, 2.4, 1.0)), ((20, -78, 88), (4.8, -1.4, -3.0), (0.6, 1.6, 1.4)), ((24.5, -85, 85), (0.6, -0.2, -0.4), (0, 0.4, 0.4))]
     more = [
         ears(ear, ["AE", "AE", "AE"]),
-        lids(f, eye, look, gaze, 0, "A", droop=0.6),
+        lids(f, eye, look, gaze, 0, "A", droop=0.6, proud=1.15, foot=0.06),
         lofted("snout", f, [_oval(39, 47, 6.4, 6.4, 0.12), _oval(40.2, 47, 9.8, 8.4, 0.12), _oval(43.2, 47, 9.8, 8.4, 0.12), _oval(44, 47, 8.4, 7.1, 0.12)], "NNN"),
         lofted("nostrils", f, [_oval(42, 47.4, 1.8, 2.6, 0.12, 7, 3.6), _oval(44.2, 47.4, 1.7, 2.5, 0.12, 7, 3.6)], "K", both=True),
         seam("mouth", f, [([(5.8, 38, 40), (7.8, 33, 40), (10, 27.5, 40.5), (12.6, 22.5, 44)], (1, 0.45, 0), 1.0)], "D")]
-    return {"net": net, "ears": ear, "more": more, "eyes": eyes(f, eye, look, gaze, rim=0.35, rim_c="N", dome=0.9, iris="K", pupil=(0.0, 0.0), glint=0.34),
+    return {"net": net, "ears": ear, "more": more, "eyes": eyes(f, eye, look, gaze, rim=0.35, rim_c="N", lids=0.0, roll={"deep": 4.1, "turn": 62.0, "back": 2.3}, lash=("tash_black", "teddy"), dome=0.9, flat=0.55, clear=0.38, mirrored=True, iris="K", pupil=(0.0, 0.0), glint=0.34),
             "coat": ["AAAAAA"] * 6, "caps": "AA"}
 
 
@@ -307,12 +394,12 @@ def goat():
         horns([(2.6, -58.8, 89, 2.1), (3.7, -60.6, 98, 2.9), (4.6, -59.5, 104, 2.6), (5.8, -56.5, 110, 2.4), (7.6, -52, 115, 2.1), (10, -46, 118.5, 1.8),
                (12.8, -39.5, 120, 1.4), (15.6, -33, 119, 0.5)]),
         ears(ear, ["AP", "AP", "AP"]),
-        lids(f, eye, look, gaze, 12, "A", droop=0.55, dome=0.8),
+        lids(f, eye, look, gaze, 12, "A", droop=0.55, proud=0.85, foot=0.1, corner=(-0.5, 1.1)),
         nostrils(f, (2.8, 29.0, -2.4), (0.8, 0.8, 0.6), [(-1.5, -0.9), (-0.9, 0.2), (0.4, 0.9), (1.5, 0.9), (1.2, 0.1), (0.0, -0.5)]),
         lofted("jaw", f, lip([(20, 2.6, -8, -11), (25.5, 3.0, -7.8, -11.8), (28.6, 2.2, -8, -11)]), "BB"),
         lofted("beard", level, beard, "BBB"),
         seam("mouth", f, [([(2.4, 29.8, -7.9), (3.6, 27.2, -7.9), (3.9, 23, -7.6)], (1, 0.2, -0.1), 0.5), ([(0, 30.6, -3.4), (0, 30.2, -5.6), (0, 29.7, -8)], (0, 1, 0.1), 0.6)], "K")]
-    return {"net": net, "ears": ear, "more": more, "eyes": eyes(f, eye, look, gaze, rim=0.35, rim_c="K", dome=0.8, iris="E", pupil=(0.78, 0.32), glint=0.22),
+    return {"net": net, "ears": ear, "more": more, "eyes": eyes(f, eye, look, gaze, rim=0.35, rim_c="K", lids=0.0, roll={"deep": 3.8, "turn": 66.0, "back": 3.6}, lash=("tash_black", "teddy"), dome=0.8, flat=0.56, clear=0.04, iris="E", pupil=(0.78, 0.32), glint=0.22),
             "coat": ["AAAAAA", "ABAAAA", "ABAAAA", "ABAAAA", "ABAAAA", "BBBBBB", "BBBBBB"], "caps": "AB"}
 
 
@@ -339,11 +426,11 @@ def cow():
     more = [
         horns([(10, -104, 138, 4.0), (17, -104, 141, 3.8), (22.5, -106, 146, 2.9), (23.5, -108, 151.5, 1.7), (22.6, -109, 154.5, 0.5)]),
         ears(ear, ["BE", "BE", "BE", "BB"]),
-        lids(f, eye, look, gaze, -4, "B", droop=0.6, dome=1.5),
+        lids(f, eye, look, gaze, -4, "B", droop=0.6, proud=0.85),
         nostrils(f, (10.5, 47.4, -3.6), (0.5, 0.58, 0.68), [(-2.9, -1.9), (-3.0, 0.3), (-1.5, 1.9), (0.9, 2.1), (2.5, 1.1), (2.2, -0.3), (-0.3, -1.2)]),
         lofted("jaw", f, lip([(31, 8.5, -15, -23), (38.5, 11, -16.5, -24.6), (45, 10.6, -17.5, -24), (48.6, 7.6, -18, -22)]), "AAA"),
         seam("mouth", f, [([(6, 48.2, -17.8), (11, 46.4, -18.2), (12.2, 42.5, -18), (12.2, 37, -18)], (1, 0.1, -0.2), 1.0)], "K"),
         lofted("poll", f, [[(w, t, u), (0, t1, u + d), (-w, t, u), (0, t, low)] for w, t, t1, u, d, low in
                            ((7, -6, -6, -1, 3.4, -5), (9.5, -2, -2, 1, 4.4, -4), (8.8, 2.4, 2.8, 2.6, 2.8, -2), (8.3, 5.2, 7.4, 3.3, 0.5, 0.5))], "BBB")]
-    return {"net": net, "ears": ear, "more": more, "eyes": eyes(f, eye, look, gaze, rim=0.5, rim_c="R", dome=1.4, iris="K", pupil=(0.0, 0.0), glint=0.36),
+    return {"net": net, "ears": ear, "more": more, "eyes": eyes(f, eye, look, gaze, rim=0.5, rim_c="R", lids=0.0, roll={"deep": 6.4, "turn": 58.0, "back": 2.8}, lash=("tash_black", "fur_grey"), any_fur=True, dome=1.4, flat=0.54, clear=0.05, mirrored=True, iris="K", pupil=(0.0, 0.0), glint=0.36),
             "coat": ["BBBBBB", "BBBBBB", "ABBBBB", "AAABBB", "AAAAAB", "AAAAAA", "PPPAAA", "PPPPAA"], "caps": "BP"}
