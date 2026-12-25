@@ -38,23 +38,28 @@ def add(rig, figure, pieces, grow):
         found = _shares(skin, number)
         if not found or max(skin.verts[i].y for i, share in found if share > .5) <= back + PAST:
             continue
-        height = PIVOT + BRIM * grow
-        brow = min(v.y for v in skull if abs(v.z - height) < .05)
-        pivot = Vector((0.0, brow, height))
-        turn, shift = 0.0, 0.0
-        if worn.fills[0] == "headwear":
-            turn = _tip(pivot, [skin.verts[i] for i, _share in found], back + KEEP)
-        else:
-            shift = max(skin.verts[i].y for i, share in found if share > .5) - (back + KEEP)
-            down = _hand_down(rig, skin, number)
-            if down:
-                shift = max(shift, down + NECK)         # the top of the tail lies under the neck: into the neck, not the pillow
-        _make(rig, NAME, "Head", pivot)
-        rig["tuck_turn"] = max(turn, rig.get("tuck_turn", 0.0))
-        rig["tuck_shift"] = max(shift, rig.get("tuck_shift", 0.0))
-        for i, _share in found:
-            weights = skin.weights[i]
-            skin.weights[i] = {NAME if bone == "Head" else bone: w for bone, w in weights.items()}
+        _move_aside(rig, skin, number, worn, found, skull, back, grow)
+
+
+def _move_aside(rig, skin, number, worn, found, skull, back, grow):
+    """One piece's vertices `found` onto the bone, and how far the bone has to take them."""
+    height = PIVOT + BRIM * grow
+    brow = min(v.y for v in skull if abs(v.z - height) < .05)
+    pivot = Vector((0.0, brow, height))
+    turn, shift = 0.0, 0.0
+    if worn.fills[0] == "headwear":
+        turn = _tip(pivot, [skin.verts[i] for i, _share in found], back + KEEP)
+    else:
+        shift = max(skin.verts[i].y for i, share in found if share > .5) - (back + KEEP)
+        down = _hand_down(rig, skin, number)
+        if down:
+            shift = max(shift, down + NECK)         # the top of the tail lies under the neck: into the neck, not the pillow
+    _make(rig, NAME, "Head", pivot)
+    rig["tuck_turn"] = max(turn, rig.get("tuck_turn", 0.0))
+    rig["tuck_shift"] = max(shift, rig.get("tuck_shift", 0.0))
+    for i, _share in found:
+        weights = skin.weights[i]
+        skin.weights[i] = {NAME if bone == "Head" else bone: w for bone, w in weights.items()}
 
 
 def _tip(pivot, verts, limit):

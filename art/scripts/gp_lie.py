@@ -167,7 +167,7 @@ class Look:
     def points(self):
         return self.body.points()
 
-    def low(self, points, mask, side=None):
+    def low(self, points, mask):
         """The lowest point of each mesh in a region (metres): (the lowest of those, the highest of those)."""
         found = [float(points[mask & (self.of_mesh == m), 2].min()) for m in np.unique(self.of_mesh[mask])]
         return min(found), max(found)
@@ -300,8 +300,13 @@ def sleeping(rig, gp):
 
 def _settle_hands(rig, gp, st, look_):
     """The left hand down onto the bed clear of the body; the right hand down onto the belly."""
-    reg = look_.regions
     arms = gp_seat.Arms(rig, 1.0)
+    _settle_left(rig, gp, st, look_, arms)
+    _settle_right(rig, gp, st, look_, arms)
+
+
+def _settle_left(rig, gp, st, look_, arms):
+    reg = look_.regions
     for _ in range(6):
         _pose_lying(rig, gp, st, look_)
         trunk = arms.depth("l")[0]
@@ -313,6 +318,10 @@ def _settle_hands(rig, gp, st, look_):
         hand = SURFACE - HAND_SINK - look_.low(points, reg["arm"]["l"])[0]
         sleeve = SURFACE - SINK - look_.low(points, reg["upper_l"])[0]       # a thick sleeve: lifting the wrist raises the upper arm half as much
         st["left"] += max(hand, 2 * sleeve)
+
+
+def _settle_right(rig, gp, st, look_, arms):
+    reg = look_.regions
     best = None
     for off in (.13, .17, .21, .25, .09, .05):                   # the last two for a narrow body
         st["off"], st["rest"] = off, SURFACE + .34
@@ -507,7 +516,7 @@ def _up_keys(rig, sit, lie, y_edge):
     return [(0.0, start), (.40, wake), (.95, roll), (1.50, push), (2.05, over), (2.55, land), (3.0, end)]
 
 
-def _over_edge(look_, points, mask, edge):
+def _over_edge(points, mask, edge):
     """How far (metres) the deepest of a region's points is inside the bed: behind its edge and under its top."""
     inside = mask & (points[:, 1] > edge + .004) & (points[:, 2] < SURFACE - .0085)
     return float(SURFACE - .0085 - points[inside, 2].min()) if inside.any() else 0.0
@@ -522,9 +531,9 @@ def _correct(rig, gp, look_, st, edge):
                    wrist=[[w[0], w[1], w[2] + wrists[n]] for n, w in enumerate(st["wrist"])])
         apply(rig, gp, now)
         points = look_.points()
-        deep = [_over_edge(look_, points, look_.regions["trunk"] | look_.regions["back"] | look_.regions["head"] | look_.regions["upper"], edge)]
-        deep += [_over_edge(look_, points, look_.regions["leg"][side], edge) for side in "lr"]
-        deep += [_over_edge(look_, points, look_.regions["arm"][side], edge) for side in "lr"]
+        deep = [_over_edge(points, look_.regions["trunk"] | look_.regions["back"] | look_.regions["head"] | look_.regions["upper"], edge)]
+        deep += [_over_edge(points, look_.regions["leg"][side], edge) for side in "lr"]
+        deep += [_over_edge(points, look_.regions["arm"][side], edge) for side in "lr"]
         if max(deep) <= .0006:
             break
         hips += deep[0]
