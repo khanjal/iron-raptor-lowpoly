@@ -27,6 +27,7 @@ class SuvShape:
     lift = 0.14
     duct_z = 0.85                                # the air duct meets the filter, not the taller hood
     shelf = (2.24, 2.29, 1.66, 1.8015)           # the back lamps hang under the rear header
+    post_colour = fv.BLK
 
     def screen(self):
         return (-0.928, 1.135), (-0.52, self.ceiling - 0.008)
@@ -37,8 +38,8 @@ class SuvShape:
         fv.screen_pillar(p, body, s, self.screen(), (hw - 0.095, hw - 0.205), ((hw - 0.025, -0.78, low), (hw - 0.145, -0.45, top - 0.045)), 0.04)
         b = sedans.R_DOOR - fv.DOOR_R - fv.GAP - 0.03
         fv.side_body(p, body, s * hw, b, b + 0.03, 0.23, self.belt)
-        fv._rod(p, fv.BLK, (s * (hw - 0.16), b + 0.015, 0.24), (s * (hw - 0.16), b + 0.015, 1.14), 0.05)
-        fv._rod(p, fv.BLK, (s * (hw - 0.155), b + 0.015, 1.13), (s * (hw - 0.19), b + 0.015, top - 0.005), 0.05)
+        fv._rod(p, self.post_colour, (s * (hw - 0.16), b + 0.015, 0.24), (s * (hw - 0.16), b + 0.015, 1.14), 0.05)
+        fv._rod(p, self.post_colour, (s * (hw - 0.155), b + 0.015, 1.13), (s * (hw - 0.19), b + 0.015, top - 0.005), 0.05)
         fv.belt_strap(p, s, (hw - 0.19, b + 0.015, 0.36), (hw - 0.203, b + 0.015, 1.50))
         for y_low, y_high in (((0.898, 1.035), (0.945, 1.06)), ((2.25, 2.40), (2.215, GATE_Y))):      # the middle and rear posts
             post = [(hw - 0.04, y_low[0], 1.12), (hw - 0.02, y_low[1], 1.12), (hw - 0.17, y_high[1], top), (hw - 0.17, y_high[0], top)]
