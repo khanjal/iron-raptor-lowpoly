@@ -43,6 +43,7 @@ def _bone(rig, name, at, n, shift):
     bone.parent = rig.data.edit_bones["Head"]
     bone.use_connect = False
     bpy.ops.object.mode_set(mode="OBJECT")
+    rig["eyelid_turn"], rig["eyelid_shift"] = CLOSE, shift        # how this dog's lids shut (common._eyelids)
 
 
 def _cap(bm, at, n, shift, e):

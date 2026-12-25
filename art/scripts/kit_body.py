@@ -13,6 +13,7 @@ import builds
 from fresh_mesh import blend, ellipse, leg_round
 from fresh_people import Body, HEAD, TORSO_STOPS, X, Y, Z
 from kit_hands import hand
+import people_lids
 
 TORSO, ARM, LEG, NECK, FOOT, HAND = "torso", "arm", "leg", "neck", "foot", "hand"
 OVERLAP = .015                 # how far the skin goes on under the open edge of a piece
@@ -442,13 +443,15 @@ class Figure(Body):
         head = {"chin": chin, "size": (self.factor["face"] * (.98 if self.base == "woman" else 1.02) * own["width"], 1.0, 1.0),
                 "y": -.004 + self.lean(1.6)}
         first = self.head(FACE_HEAD, head, look["skin"])
+        self.s.split_mirrored(first, keep_look=True)         # the same facets under both eyes, so that the skin round them lies on the face on both sides
         head["skull"] = len(self.s.faces)
         hit = self.s.surface(first)
         w = head["size"][0]
         big = {"woman": 1.10, "kid": 1.25}.get(self.base, 1.0) * own["eyes"]
+        eyes = []
         for sgn in (1, -1):
             apart = own["apart"]
-            self.calm_eye(hit, (sgn * .046 * w * apart, chin + .148), (.023 * big, .0115 * big), look)
+            eyes.append(self.calm_eye(hit, (sgn * .046 * w * apart, chin + .148), (.023 * big, .0115 * big), look))
             thick, rise = own["brow"], own["tilt"]
             brows = chin - (.0115 * big + .0075) * (1.0 - EYE_SIZE)          # down with the upper lid's top edge
             inner, middle, outer = (sgn * .022 * w * apart, brows + .181 - rise), (sgn * .050 * w * apart, brows + .189), (sgn * .075 * w * apart, brows + .182 + rise)
@@ -461,6 +464,7 @@ class Figure(Body):
             for (x0, z0), (x1, z1) in zip(smile, smile[1:]):
                 self.bar(hit, x0 * w * own["mouth"], chin + z0, x1 * w * own["mouth"], chin + z1, .0040, look["mouth"], proud=.004)
         self.ears(head, look["skin"])
+        people_lids.add(self, *eyes, (look["skin"], PUPIL))
         head["first"], head["hit"] = first, hit
         return head
 
@@ -481,15 +485,16 @@ class Figure(Body):
             self.s.plate(pts, (0, lift + .010, 0), colour, bone)
 
         # the white is flat-ended, so that the iris can slide 8 mm to either side and stay on it; the lids cover what slides up or down
-        lay(((-w, 0), (-w * .70, h), (w * .70, h), (w, 0), (w * .70, -h), (-w * .70, -h)), .002, WHITE)
-        lay(((-.0085, .001), (-.0060, h), (.0060, h), (.0085, .001), (.0055, -h), (-.0055, -h)), .0042, pupil, turns)
-        lay(((.0010, .0045), (.0042, .0010), (.0072, .0045), (.0042, .0080)), .0052, WHITE, turns)
-        lid = ((-w * 1.10, .0010), (-w * .70, h - .0022), (w * .70, h - .0022), (w * 1.10, .0010), (w * .72, h + .0075), (-w * .74, h + .0075))
-        lay(lid, .0064, skin)
-        low = ((-w * 1.10, -.0006), (-w * .70, .0012 - h), (w * .70, .0012 - h), (w * 1.10, -.0006), (w * .72, -h - .0075), (-w * .74, -h - .0075))
-        lay(low, .0064, skin)
+        lay(((-w, 0), (-w * .70, h), (w * .70, h), (w, 0), (w * .70, -h), (-w * .70, -h)), .0003, WHITE)
+        lay(((-.0085, .001), (-.0060, h), (.0060, h), (.0085, .001), (.0055, .001 - h), (-.0055, .001 - h)), .0006, pupil, turns)
+        lay(((.0010, .0045), (.0042, .0010), (.0072, .0045), (.0042, .0080)), .0008, WHITE, turns)
+        lid = ((-w * 1.10, .0010), (-w * .70, h - .0022), (w * .70, h - .0022), (w * 1.10, .0010), (w * .73, h + .0075), (-w * .73, h + .0075))
+        low = ((-w * 1.10, -.0006), (-w * .70, .0012 - h), (w * .70, .0012 - h), (w * 1.10, -.0006), (w * .73, -h - .0075), (-w * .73, -h - .0075))
+        for points, lift in ((lid, .0011), (low, .0009)):
+            people_lids.rim(self, [(x + k * u, z + k * v) for u, v in points], lambda at: front + slope * (at - x), lift, hit, skin, HEAD)
         for (u0, v0), (u1, v1) in zip(lid[:3], lid[1:4]):
-            self.bar(lambda at, _z: front + slope * (at - x), x + k * u0, z + k * v0, x + k * u1, z + k * v1, .0017 * k, PUPIL, proud=.0070)
+            self.bar(lambda at, _z: front + slope * (at - x), x + k * u0, z + k * v0, x + k * u1, z + k * v1, .0017 * k, PUPIL, proud=people_lids.LINE)
+        return Vector((x, front, z)), Vector((slope, -1.0, 0.0)), Vector((1.0, slope, 0.0)), k * w, k * h * 1.12, hit
 
     def nose(self, hit, head, colour, size=1.0):
         """A short nose with a blunt tip."""
