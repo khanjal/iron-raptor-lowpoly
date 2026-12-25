@@ -418,9 +418,13 @@ def _state(base, **changes):
     return out
 
 
+def _q(m):
+    return list(m.to_quaternion())
+
+
 def _on_bed_hand(yaw):
     """A hand flat on the bed, its fingers pointing `yaw` degrees from the person's own side."""
-    return list(Matrix.Rotation(math.radians(yaw), 3, "Z").to_quaternion())
+    return _q(Matrix.Rotation(math.radians(yaw), 3, "Z"))
 
 
 def _down_keys(rig, sit, lie, y_edge):
