@@ -162,7 +162,7 @@ def seated(rig, t):
     turn(rig, "Head", x=-0.8 * lean + 2.0 * math.sin(w - 0.8), z=4.0 * math.sin(w - 0.4))
     for side, sgn in (("l", 1), ("r", -1)):
         turn(rig, f"clavicle_{side}", y=sgn * 2.0 * breath)
-        kit_hands.close(rig, sgn, "relaxed")
+        kit_hands.close(rig, sgn, rig.get("lap", "relaxed"))
     for n, side in enumerate("lr"):
         gp_seat.lay_hand(rig, side, gp_seat.depths(rig)[n], breath=0.003 * breath, place=fit["arm"][n] if fit else gp_seat.REST)
 

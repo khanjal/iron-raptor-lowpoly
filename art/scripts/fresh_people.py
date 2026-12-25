@@ -442,6 +442,7 @@ def seat_grey(rig):
     """What the shared clips need to know of a Grey: it sits on the seat as the people do (gp_seat.py), and holds a crate with its own grip."""
     rig["soft_seat"] = True
     rig["grip"] = "grip_grey"
+    rig["lap"] = "lie_grey"
     rig["long_hands"] = True
 
 

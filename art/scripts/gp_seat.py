@@ -58,6 +58,11 @@ PROPERTY = "sit_fit"
 FINGERS = ("thumb", "index", "middle", "ring", "pinky")
 BELLY = 0.0015                          # how far a forearm may sink into the belly
 LONG_ON = (0.4, 0.3, 0.2, 0.1)         # as ON, for long hands: further back, so that the fingers stop on the thigh
+LONG_APART = (0.0, 0.015, 0.03)        # as APART: never so far out that the hand misses the thigh
+LONG_ELBOWS = (0.0, -0.7, 0.7)
+LONG_PITCH = (14, 4, 24, -8, -16, 34)           # degrees the hand may tip, to lie along the leg
+LONG_LEANS = (0, 8)                     # (the back stays upright)
+PAST_WRIST = 0.012                      # metres past the wrist joint from which a point is hand, not the joint that meets the arm
 SKIRT_OVER = 0.004
 LONG_DEEP = 0.001                       # and as LEG_DEEP: they rest on it
 LEG_DEEP = 0.008                        # how far a hand may sink into a thigh or the seat before it is lifted
@@ -139,7 +144,8 @@ def _thigh_target(rig, side, sgn, deep, breath, place):
     along = (knee - thigh).normalized()
     out = Vector((0.0, along.z, -along.y)).normalized()                       # off the top of a level thigh, the front of a hanging one
     pitch = math.atan2(-along.z, -along.y) if along.y < 0 else 0.0            # the hand lies along the thigh
-    flat = Matrix.Rotation(pitch + math.radians(14), 3, "X") @ Matrix.Rotation(math.radians(-sgn * 80), 3, "Z")
+    tilt = place[3] if len(place) > 3 else 14                                  # degrees; long hands try others (LONG_PITCH)
+    flat = Matrix.Rotation(pitch + math.radians(tilt), 3, "X") @ Matrix.Rotation(math.radians(-sgn * 80), 3, "Z")
     return thigh.lerp(knee, place[0]) + out * deep + Vector((sgn * place[1], 0.0, breath)), flat @ rig.data.bones[f"hand_{side}"].matrix_local.to_3x3()
 
 
@@ -193,6 +199,41 @@ def buried(points, triangles):
             first = np.where(inside & (along * way > 0), along * way, np.inf).min(axis=1)
             depth = np.where(np.isinf(first), -1.0, np.minimum(depth, first))          # one open way: outside for good
     return float(max(0.0, depth.max()))
+
+
+def _through(start, way, triangles):
+    """Which of the segments from `start` along `way` go through one of the triangles (Moller-Trumbore, all against all)."""
+    one, two = triangles[:, 1] - triangles[:, 0], triangles[:, 2] - triangles[:, 0]
+    cross = np.cross(way[:, None, :], two[None, :, :])
+    det = (one[None] * cross).sum(axis=2)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        rel = start[:, None, :] - triangles[None, :, 0]
+        u = (rel * cross).sum(axis=2) / det
+        other = np.cross(rel, one[None])
+        v = (way[:, None, :] * other).sum(axis=2) / det
+        t = (two[None] * other).sum(axis=2) / det
+    return ((np.abs(det) > 1e-14) & (u >= 0) & (v >= 0) & (u + v <= 1) & (t > 0) & (t < 1)).any(axis=1)
+
+
+def crossings(rig, body, side):
+    """How many edges of one hand, past the wrist joint, go through the cloth, the body or the cuff (what tests/test_grey_hands.py looks for)."""
+    skin = body.skin
+    lead = np.array([skin.names[i] if i < len(skin.names) else "" for i in skin.dominant])
+    mine = np.array([n.startswith((*FINGERS, "hand")) and n.endswith(f"_{side}") for n in lead])
+    wrist, elbow = (np.array(rig.data.bones[f"{n}_{side}"].head_local) for n in ("hand", "lowerarm"))
+    along = (body.rest[:, :3] - wrist) @ ((wrist - elbow) / np.linalg.norm(wrist - elbow)) * rig.scale.x
+    faces = body.faces
+    hand = faces[mine[faces].all(axis=1)]
+    edges = np.unique(np.sort(np.concatenate([hand[:, [0, 1]], hand[:, [1, 2]], hand[:, [2, 0]]]), axis=1), axis=0)
+    edges = edges[(along[edges] > PAST_WRIST).all(axis=1)]
+    own = (lead[faces[:, 0]] == f"lowerarm_{side}") & (along[faces].max(axis=1) > -0.02)
+    others = faces[~mine[faces].any(axis=1) & ~own]
+    world = skin.world()
+    start, way = world[edges[:, 0]], world[edges[:, 1]] - world[edges[:, 0]]
+    ends = np.concatenate([start, start + way])
+    tris = world[others]
+    near = ((tris.max(axis=1) >= ends.min(axis=0)) & (tris.min(axis=1) <= ends.max(axis=0))).all(axis=1)
+    return int(_through(start, way, tris[near]).sum()) if near.any() else 0
 
 
 class Arms:
@@ -478,7 +519,7 @@ def _rest_hands(rig, gp, found):
     and the most ordinary place that do it (or the nearest there is to it)."""
     arms = Arms(rig, 1.0)
     best = None
-    for lean in LEANS:
+    for lean in (LONG_LEANS if rig.get("long_hands") else LEANS):
         found["lean"] = lean
         worst = max(_place_hand(rig, gp, found, arms, n) for n in (0, 1))
         if best is None or worst < best[0]:
@@ -493,12 +534,14 @@ def _place_hand(rig, gp, found, arms, n):
     best = None
     long_hands = rig.get("long_hands")
     deep = LONG_DEEP if long_hands else LEG_DEEP
-    for place in ((on, apart, elbow) for on in (LONG_ON if long_hands else ON) for apart in APART for elbow in ELBOWS):
+    places = (((on, apart, elbow, tilt) for tilt in LONG_PITCH for apart in LONG_APART for on in LONG_ON for elbow in LONG_ELBOWS) if long_hands
+              else ((on, apart, elbow) for on in ON for apart in APART for elbow in ELBOWS))
+    for place in places:
         found["arm"][n] = list(place)
         into, leg, over = _try_hand(rig, gp, found, arms, n)
         bad = max(into, leg - deep + BELLY) if over >= OVER_THIGH else 1.0 + into
-        if "wrist_most" in rig:                               # a hand bent far back over its cuff goes through it
-            bad += max(0.0, _wrist_bend(rig, "lr"[n]) - rig["wrist_most"]) * 0.0005
+        if long_hands and bad <= BELLY + 0.02:                # and no finger through cloth or cuff (only worth counting for a place that is near)
+            bad += 0.001 * crossings(rig, arms.body, "lr"[n])
         if best is None or bad < best[0]:
             best = bad, list(place), found["depth"][n]
         if bad <= BELLY:
@@ -507,16 +550,12 @@ def _place_hand(rig, gp, found, arms, n):
     return best[0]
 
 
-def _wrist_bend(rig, side):
-    """Degrees between the forearm and the hand of the posed rig."""
-    arm, hand = (rig.pose.bones[f"{name}_{side}"] for name in ("lowerarm", "hand"))
-    return math.degrees((arm.tail - arm.head).angle(hand.tail - hand.head))
-
-
 def _try_hand(rig, gp, found, arms, n):
     """Sit with one hand at found["arm"][n], its palm brought down onto the thigh: (into the belly, into a thigh, points of it over the thigh)."""
     side = "lr"[n]
     hands = arms.body.of(*[f"{name}_{side}" for name in ("hand",)], *[f"{f}_0{k}_{side}" for f in FINGERS for k in (1, 2, 3, 4)])
+    if rig.get("long_hands"):                             # the palm is what rests: brought down by itself, the fingers lie along
+        hands = arms.body.of(f"hand_{side}")
     found["depth"][n] = THIGH_DEEP[bool(rig.get("skirted"))]
     over = 0
     for _ in range(2):

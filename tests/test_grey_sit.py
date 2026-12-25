@@ -14,12 +14,13 @@ from test_grey_hands import hand_surfaces  # noqa: E402
 from test_people_feet import foot_faults  # noqa: E402
 sys.path.insert(0, str(ROOT / "art" / "scripts"))
 import skin_measure  # noqa: E402
+sys.path.insert(0, str(ROOT / "tools"))
+from vr_check import triangle_distance as distance  # noqa: E402
 
 MOVES = ("SitDown", "StandUp")
 CARRIES = ("Carry", "CarryWalk", "CrouchCarry", "CarryOne")
 JOLT = .004            # metres a key squared the hips may change their step: a touch-down takes several keys
-OUT = .05               # metres a sitting wrist may be further out than its hip: more and the elbows stick out, the hands beside the legs
-OUT_AT = {pid: .09 for pid in ("GP_Grey_02", "GP_Grey_03", "GP_Grey_05")}     # worker, leader, scout: out beside the thigh, their wrists bend less
+PALM = .010           # metres a sitting palm may be from the thigh or the cloth under it: a resting hand rests on something
 BEYOND = .045          # metres a vertex may move in a key more than the hips do (a turning head or reaching arm; the people's reach .058)
 FLICK = .018           # metres a vertex may go one way and straight back in the next key (the people's moves reach .012 where they turn)
 LEVEL = 10.0           # degrees a sitting thigh may be off level
@@ -75,6 +76,18 @@ def worst_fold(model, side, clip):
     return worst
 
 
+def palm_gaps(model, side):
+    """How far (metres) the nearest point of one sitting palm is from the body or cloth under it, at the start of Sit."""
+    points = model.skinned(model.pose("Sit", 0))
+    arm = tuple(f"{name}_{side}" for name in ("lowerarm", "hand")) + tuple(f"{f}_0{k}_{side}" for f in ("thumb", "index", "middle", "ring", "pinky")
+                                                                          for k in (1, 2, 3, 4))
+    palm = [points[i] for i, bone in enumerate(model.lead) if bone == f"hand_{side}"]
+    low, high = ([pick(p[k] for p in palm) + way * PALM for k in range(3)] for pick, way in ((min, -2), (max, 2)))
+    under = [tri for tri in (tuple(points[i] for i in f) for f in model.faces if not any(model.lead[i] in arm for i in f))
+             if all(min(p[k] for p in tri) <= high[k] and max(p[k] for p in tri) >= low[k] for k in range(3))]
+    return min((distance(p, tri) for p in palm for tri in under), default=1.0)
+
+
 class GreysSit(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -115,13 +128,12 @@ class GreysSit(unittest.TestCase):
                     self.assertLessEqual(over, BEYOND)
                     self.assertLessEqual(flick, FLICK)
 
-    def test_sitting_the_hands_are_over_the_thighs(self):
+    def test_sitting_the_palms_rest_on_something(self):
         for pid, model in self.models.items():
-            pose = model.pose("Sit", 0)
-            for side in "lr":
+            palms = {side: palm_gaps(model, side) for side in "lr"}
+            for side, gap in palms.items():
                 with self.subTest(pid, side=side):
-                    wrist, hip = (abs(glbrig.apply(pose[model.model.names.index(n)], model.at(n))[0]) for n in (f"hand_{side}", f"thigh_{side}"))
-                    self.assertLessEqual(wrist - hip, OUT_AT.get(pid, OUT))
+                    self.assertLessEqual(gap, PALM)
 
     def test_the_hips_are_eased(self):
         for pid, model in self.models.items():
