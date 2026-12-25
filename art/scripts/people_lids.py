@@ -52,9 +52,15 @@ class _Shut:
     def point(self, share, rise, lift):
         """A point of the shut lid: lift in front of the eye's plane, or on the face if that is none."""
         p = self.at + self.across * (share * self.wide * WIDE) + self.up * rise
-        if lift:
-            return p + self.way * lift
-        return Vector((p.x, self.hit(p.x, p.z, p.y) + SINK, p.z))
+        return p + self.way * lift if lift else self.on_face(p)
+
+    def on_face(self, p):
+        """p taken back to the face along the way the eye looks, so that it stays where it is across and up: moved straight back instead, the ends
+        of a lid on a leaning eye would fold under it and show their backs."""
+        q = p
+        for _ in range(8):
+            q = q + self.way * ((self.hit(q.x, q.z, q.y) + SINK - q.y) / self.way.y)
+        return q
 
     def turn(self, v):
         """A direction as it is at rest, from how it is when the eye is shut."""
@@ -82,7 +88,7 @@ class _Shut:
         """The foot of the wall under the lower edge, which closes the gap to the face so that no eye shows from below or from the side."""
         rise = -self.high * (.35 if abs(share) >= 1.0 else down)
         p = self.point(share, rise, 0.0)
-        return self.opened(Vector((p.x, max(p.y, self.at.y) + BEHIND, p.z)))
+        return self.opened(p - self.way * (max(0.0, (p - self.at).dot(self.way)) + BEHIND))
 
 
 def add(figure, left, right, colours):
@@ -96,28 +102,27 @@ def add(figure, left, right, colours):
 
     open_grid = [lid.column(*c) for c in COLUMNS]
     wall = [lid.under(share, down) for share, down, _up, _part in COLUMNS]
-    below = lid.turn(-lid.up)
+    below, ahead = lid.turn(-lid.up), lid.turn(way)
     for sgn in (1, -1):
         axis = across if sgn > 0 else -mirrored(across)                     # towards +X on both sides, so that one sense shuts both
         pivot = lid.hinge if sgn > 0 else mirrored(lid.hinge)
         figure.lids[NAMES[sgn]] = (pivot, way if sgn > 0 else mirrored(way), axis)
-        _cap(figure.s, NAMES[sgn], open_grid if sgn > 0 else [[mirrored(p) for p in c] for c in open_grid], (pivot, axis), sgn, colours, lid.lit)
+        _cap(figure.s, NAMES[sgn], open_grid if sgn > 0 else [[mirrored(p) for p in c] for c in open_grid], ahead if sgn > 0 else mirrored(ahead), sgn, colours, lid.lit)
         feet = wall if sgn > 0 else [mirrored(p) for p in wall]
         edge = [c[0] if sgn > 0 else mirrored(c[0]) for c in open_grid]
         _wall(figure.s, NAMES[sgn], (feet, edge), below if sgn > 0 else mirrored(below), sgn, colours[0], lid.lit)
 
 
-def _cap(s, name, points, hinge, sgn, colours, lit):
-    """One lid's faces, columns of points joined, each looking away from the barrel's axis."""
-    pivot, axis = hinge
+def _cap(s, name, points, ahead, sgn, colours, lit):
+    """One lid's faces, columns of points joined. Shut, every one is seen from in front, the steep ones at the two ends too: ahead is that way as the
+    lid lies open."""
     s.part()
     grid = [[s.vert(p, name) for p in column] for column in points]
     for left, right in zip(grid, grid[1:]):
         for row in range(len(left) - 1):
             face = (left[row], right[row], right[row + 1], left[row + 1])
             s.face(face if sgn > 0 else face[::-1], colours[1] if row == 0 else colours[0])      # mirrored, so wound the other way round
-            middle = sum((s.verts[i] for i in face), Vector()) / 4 - pivot
-            s.aims[len(s.faces) - 1] = middle - axis * middle.dot(axis)
+            s.aims[len(s.faces) - 1] = ahead
             corners = [s.verts[i] for i in face]
             s.normals[len(s.faces) - 1] = lit(corners) if sgn > 0 else mirrored(lit([mirrored(p) for p in corners]))
 

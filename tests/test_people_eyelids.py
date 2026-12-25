@@ -86,11 +86,17 @@ def looks(side, way, up):
             yield tuple(way[i] * math.cos(yaw) * math.cos(pitch) + side[i] * math.sin(yaw) * math.cos(pitch) + up[i] * math.sin(pitch) for i in range(3))
 
 
+def front(triangle, way):
+    """Whether a triangle is drawn for a viewer that way: the models are one-sided, a face seen from behind is not there."""
+    a, b, c = triangle
+    return glbrig.dot(glbrig.cross(glbrig.sub(b, a), glbrig.sub(c, a)), way) > 0
+
+
 def seen(point, way, triangles):
     """Whether nothing stands between a point and a viewer that way. The triangle that was in the way last is tried first."""
     start = tuple(point[i] + way[i] * 3e-5 for i in range(3))
     for at, triangle in enumerate(triangles):
-        if (glbrig.hit(start, way, triangle) or -1.0) > 0.0:
+        if front(triangle, way) and (glbrig.hit(start, way, triangle) or -1.0) > 0.0:
             triangles.insert(0, triangles.pop(at))
             return False
     return True
@@ -219,7 +225,7 @@ class Eyelids(unittest.TestCase):
                     if blocked(p, look, skin):
                         continue
                     total += 1
-                    open_ += ignore or not blocked(p, look, lid)
+                    open_ += ignore or not blocked(p, look, [t for t in lid if front(t, look)])
         return total, open_ / total if total else 0.0
 
     def test_open_the_eye_is_bare_and_shut_it_is_covered(self):
