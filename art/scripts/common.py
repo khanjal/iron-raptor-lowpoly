@@ -15,6 +15,7 @@ Typical use from a build script in this folder:
 import contextlib
 import json
 import os
+import sys
 from pathlib import Path
 
 import bpy
@@ -654,6 +655,7 @@ def export_anim_fbx(rig_obj, rel_path, only_active=False):
         bake_anim_simplify_factor=0.0,
         path_mode="AUTO",
     )
+    slim_fbx(out)
     return out
 
 
@@ -759,6 +761,49 @@ def export_fbx(coll, rel_path, rigged=False, sockets=True, every_choice=False, e
     return out
 
 
+def apply_rig_scale(coll):
+    """Bake each rig's object scale into its bones, its skinned meshes (shape keys too) and its clips' bone locations, leaving scale 1 on the armature, so an
+    engine gets a unit root and everything stands and moves as before. It changes the build, so it is for after anything else has been written from it."""
+    from mathutils import Matrix
+    for rig in [o for o in coll.all_objects if o.type == "ARMATURE"]:
+        sx, sy, sz = rig.scale
+        if max(abs(sx - 1), abs(sy - 1), abs(sz - 1)) < 1e-6:
+            continue
+        if max(abs(sx - sy), abs(sx - sz)) > 1e-6:
+            raise ValueError(f"{rig.name}: cannot apply an uneven scale {tuple(rig.scale)}")
+        scale = Matrix.Scale(sx, 4)
+        for o in [o for o in coll.all_objects if o.type == "MESH" and o.parent == rig]:
+            o.data.transform(scale @ o.matrix_parent_inverse @ o.matrix_basis, shape_keys=True)
+            o.matrix_parent_inverse = Matrix.Identity(4)
+            o.matrix_basis = Matrix.Identity(4)
+        rig.data.transform(scale)
+        rig.scale = (1.0, 1.0, 1.0)
+        tracks = rig.animation_data.nla_tracks if rig.animation_data else []
+        for action in {strip.action for track in tracks for strip in track.strips}:
+            _scale_bone_locations(action, sx)
+
+
+def _scale_bone_locations(action, factor):
+    curves = [fc for layer in action.layers for strip in layer.strips for bag in strip.channelbags for fc in bag.fcurves]
+    for fc in curves:
+        if fc.data_path.startswith("pose.bones") and fc.data_path.endswith(".location"):
+            for key in fc.keyframe_points:
+                for point in (key.co, key.handle_left, key.handle_right):
+                    point.y *= factor
+            fc.update()
+
+
+def slim_fbx(path):
+    """Every FBX export ends with this: texture paths made relative, constant curves at rest dropped and baked keys thinned (tools/fbx_slim.py)."""
+    if not Path(path).is_file():
+        return
+    tools = str(Path(__file__).resolve().parents[2] / "tools")
+    if tools not in sys.path:
+        sys.path.append(tools)
+    import fbx_slim
+    fbx_slim.slim(path)
+
+
 def _write_fbx(coll, out, rigged, sockets, empties):
     """export_fbx's file: the FBX of coll as it stands, with its sockets."""
     made = add_sockets(coll) if sockets else []
@@ -790,6 +835,7 @@ def _write_fbx(coll, out, rigged, sockets, empties):
     finally:
         for e in made:
             bpy.data.objects.remove(e, do_unlink=True)
+    slim_fbx(out)
 
 
 # ===== glTF (GLB) for the web viewer ============================================================================
@@ -874,6 +920,17 @@ def option_groups(meshes):
     return list(groups.values())
 
 
+def _eyelids(rigs):
+    """{turn, shift} of the eyelids of a rig that has them, for a game that blinks them itself (pet_lids): degrees about each bone's +X, and metres
+    along its +Y, as the model stands (its root carries the dog's scale)."""
+    import pet_lids
+    for r in rigs:
+        bone = r.data.bones.get(pet_lids.NAMES[1])
+        if bone:
+            return {"turn": pet_lids.CLOSE, "shift": round(bone.length * r.matrix_world.to_scale().y, 4)}
+    return None
+
+
 def describe(coll):
     """Facts about a built collection, in Blender's axes (x right, y back, z up, front is -y), metres: triangles, the bounding box of the meshes in their exported pose,
     the moving-part objects (child meshes of the body: their name and origin, which is the pivot), the clips on a rig, the option groups (option_groups)
@@ -898,6 +955,9 @@ def describe(coll):
     info = {"triangles": tris, "bbox_min": [round(v, 4) for v in lo], "bbox_max": [round(v, 4) for v in hi], "rigged": bool(rigs), "clips": clips, "part_nodes": parts}
     if options:
         info["options"] = options
+    lids = _eyelids(rigs)
+    if lids:
+        info["eyelids"] = lids
     storeys = sorted((o for o in meshes if "storey" in o), key=lambda o: o["storey"])
     if storeys:
         info["storeys"] = [{"name": o["storey_name"], "node": plain(o.name)} for o in storeys]

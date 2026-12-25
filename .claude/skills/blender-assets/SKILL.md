@@ -124,6 +124,7 @@ Then go through the themes below.
 - **A size is measured from vertices, and an FBX is read back.** A turned mesh's own box reaches past the mesh (17 sizes were up to 11 cm too big), and Blender's FBX exporter displaces a part hung on another part (`tests/test_model_sizes.py`; `tests/test_fbx_export.py`, needs `bpy`).
 - **A hip marker is 7-9 cm above its cushion**, the same in every model (`tests/test_vehicle_marks.py`, which also holds stripes and checks flush).
 - **Each part has its real size, not only the whole.** A right longest side hid a probe's dish a fifth too wide, a record three times too big and a short telescope tube (`test_each_part_is_the_briefs_size`, same file).
+- **A correction does not push a part into another.** A leg turned up off the floor can be turned into the body: judge the finished frames, not the pose before the clean-up (`clips_dog_rest._axes`); and a step search ("raise 2 degrees until clear") makes a tip tick, so bisect to the least angle.
 
 ### Markings, patterns and paint
 
@@ -300,7 +301,7 @@ A new or changed model is not finished until the browser has it. In this order:
 2. Build it: in Blender, `runpy.run_path(r"<repo>/tools/build_site_assets.py", init_globals={"GROUPS": ["<group>"]}, run_name="__main__")`, one group per call (group names are the keys of `BUILD` in `tools/catalog.py`; `ONLY=[...]` limits an animals or people group). It runs the art script, writes the GLB into `site/models/` and the facts file into `out/meta/`, and removes what it built. Writing GLBs with `common.configure(formats="fbx,glb")` alone goes to `out/glb/`, which the site does not read. New builds carry the credit line (`GLB_COPYRIGHT` in `common.py`); older files: `python tools/stamp_glb.py`.
 3. `python tools/make_manifest.py`, then thumbnails: `python tools/thumb_server.py` and open `http://localhost:8766/tools/thumbs.html` (`?only=ID,ID` for some).
 3b. (A branch built before sizes came from vertices fails `tests/test_model_sizes.py` after merging `main`: `python tools/make_manifest.py --sizes` fixes its static entries, no Blender.) Name the colour-picker parts in `art/data/part_names.json` (`{id: {swatch name: area}}`, and `"$main": "Case"` for a model with a single colour); a one-colour model left as "Main" fails `tests/test_paints.py`. `python tools/make_manifest.py --part-names` applies it to the committed manifest. Names follow `tools/color_names.py` (`tests/test_color_names.py` checks them): a thing you can point at, at most 4 words, no hue or bare material words, American spelling, at most two things joined, unique in the model. Moving parts get their names from the node names (`Door_FL`, `DoorLeft`, `Drawer1`; `tools/part_labels.py`).
-4. `python tools/check_site.py` and `python -m unittest discover -s tests -t .`.
+4. `python tools/check_site.py` and, locally, only the test modules you touched (`python -m unittest tests.test_<name>`); the full suite runs on GitHub for every PR.
 5. Run the site (`cd site && python -m http.server 8000`) and open the model: size, which way it faces, moving parts turn about the right pivots, clips play. Say what you looked at.
 
 Keep the counts in README and NOTES.md in step with the manifest (the count appears in the badge, the intro and "The asset browser"); docs whose counts did not match the code were a repeated review finding.
