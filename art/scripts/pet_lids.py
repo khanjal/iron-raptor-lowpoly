@@ -11,6 +11,7 @@ import math
 CM = 0.01
 CLOSE = -160.0                 # degrees about the bone's +X that shut the eye; the same on every animal
 NAMES = {1: "eyelid_l", -1: "eyelid_r"}            # by side (+X is the dog's left)
+LIFT = 0.05                    # cm a painted eye's shut lid stands off the face
 SIZE = 1.12                    # the shut cap's radius, as a share of the eye's in every direction
 ACROSS = (-1.0, -0.67, -0.34, 0.0, 0.34, 0.67, 1.0)           # the columns, as shares of the radius across
 ROWS = (-1.0, -0.45, -0.22, 0.34, 1.0)                        # and the rows, of the radius up; the strip from -0.45 to -0.22 is the lash line
@@ -19,20 +20,16 @@ ROWS = (-1.0, -0.45, -0.22, 0.34, 1.0)                        # and the rows, of
 def shut_point(e, u, v, s=1):
     """(across, up, out) of the shut cap's point for a column u and row v, in cm from where the eye sits on the head, for an eye of the drawing e on
     side s: the square of columns and rows drawn into a disc, then into the eye's own outline (its almond and slant), domed just over the eye (over its
-    iris too, on an eye that has one), its rim at the face. An eye that is colour in the head (e["inlaid"]) has no dome of its own: its lid is a skin
-    e["lid_proud"] thick over the head's surface (e["lid_edge"] at its rim), so `out` is measured from that surface. e["lid_over"] domes a lid further
-    over a wide eye whose rim the flat faces would otherwise cut under."""
+    iris too, on an eye that has one), its rim at the face. e["lid_over"] domes a lid further over a wide eye whose rim the flat faces would otherwise
+    cut under. An eye that is colour in the head takes only the outline from here (_shell)."""
     rim = e.get("rim", 0.35)
-    if e.get("inlaid"):
-        proud, edge = e.get("lid_proud", 0.2), e.get("lid_edge", 0.03)
-    else:
-        proud, edge = e.get("dome", 0.55) + (0.55 if e.get("pupil", (0.6, 0.6))[0] else 0.25) + e.get("lid_over", 0.0), 0.0
+    proud = e.get("dome", 0.55) + (0.55 if e.get("pupil", (0.6, 0.6))[0] else 0.25) + e.get("lid_over", 0.0)
     x, y = u * math.sqrt(1.0 - v * v / 2), v * math.sqrt(1.0 - u * u / 2)
     across = x * (e["w"] + rim) * SIZE
     up = y * (e["h"] + rim) * SIZE * (1.0 - e.get("almond", 0.0) * x * x)
     turn = s * math.radians(e.get("slant", 0.0))
     across, up = across * math.cos(turn) - up * math.sin(turn), across * math.sin(turn) + up * math.cos(turn)
-    return across, up, edge + (proud - edge) * (1.0 - (x * x + y * y) ** 2)
+    return across, up, proud * (1.0 - (x * x + y * y) ** 2)
 
 
 def _axes(n):
@@ -55,35 +52,103 @@ def _bone(rig, name, at, n, shift):
     bpy.ops.object.mode_set(mode="OBJECT")
 
 
-def _surface(tree, q, n):
-    """How far the head's surface stands out of the plane through q that faces n, at q, in metres."""
-    hit = tree.ray_cast(q + n * 0.05, -n, 0.1)[0]
-    if hit is None:
-        hit = tree.find_nearest(q)[0]
-    return (hit - q).dot(n)
-
-
-def _cap(bm, at, n, shift, e, s, tree):
-    """The lid as it lies open: the shut cap turned back by CLOSE degrees about the eye's seat, then set back by `shift`."""
+def _cap(bm, at, n, shift, e, s):
+    """The lid as it lies open: the shut cap turned back by CLOSE degrees about the eye's seat, then set back by `shift`. Returns each face's row."""
     from mathutils import Matrix
-    def point(u, v):
-        # painted eyes: the head's faces under the two eyes need not mirror to the last digit, so the right lid is the left one's mirror image
-        if e.get("inlaid") and s < 0:
-            return _mirror(drawn(-u, v, 1, _mirror(at), _mirror(n)))
-        return drawn(u, v, s, at, n)
+    side, up = _axes(n)
+    undone = Matrix.Rotation(math.radians(-CLOSE), 3, side)
 
-    def drawn(u, v, s, at, n):
-        side, up = _axes(n)
-        undone = Matrix.Rotation(math.radians(-CLOSE), 3, side)
+    def point(u, v):
         x, y, z = shut_point(e, u, v, s)
-        flat = (side * x + up * y) * CM
-        out = z * CM + (_surface(tree, at + flat, n) if e.get("inlaid") else 0.0)
-        return at - n * shift + undone @ (flat + n * out)
+        return at - n * shift + undone @ ((side * x + up * y + n * z) * CM)
 
     grid = [[bm.verts.new(point(u, v)) for u in ACROSS] for v in ROWS]
-    for low, high in zip(grid, grid[1:]):
+    rows = []
+    for row, (low, high) in enumerate(zip(grid, grid[1:])):
         for i in range(len(ACROSS) - 1):
             bm.faces.new((low[i], low[i + 1], high[i + 1], high[i]))
+            rows.append(row)
+    return rows
+
+
+def _planes(head, at, n):
+    """The faces of the head that look the way the eye does, flat neighbours as one, as triangles: (corners, normal)."""
+    import bmesh
+    bm = bmesh.new()
+    bm.from_mesh(head)
+    bmesh.ops.dissolve_limit(bm, angle_limit=math.radians(0.1), verts=bm.verts[:], edges=bm.edges[:])
+    bmesh.ops.triangulate(bm, faces=bm.faces[:])
+    bm.normal_update()
+    out = [([v.co.copy() for v in f.verts], f.normal.copy()) for f in bm.faces
+           if f.normal.dot(n) > 0.2 and abs((f.calc_center_median() - at).dot(n)) < 0.04]
+    bm.free()
+    return out
+
+
+def _inside(p, a, b):
+    """Positive where p is left of the edge from a to b."""
+    return (b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0])
+
+
+def _clipped(polygon, cell):
+    """The part of a flat polygon inside a convex cell, both as (across, up) points, the cell's anticlockwise."""
+    for start, end in zip(cell, cell[1:] + cell[:1]):
+        kept = []
+        for p, q in zip(polygon, polygon[1:] + polygon[:1]):
+            a, b = _inside(p, start, end), _inside(q, start, end)
+            if a >= 0:
+                kept.append(p)
+            if (a >= 0) != (b >= 0):
+                t = a / (a - b)
+                kept.append((p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t))
+        polygon = kept
+        if not polygon:
+            break
+    return polygon
+
+
+def _area(polygon):
+    return sum(p[0] * q[1] - q[0] * p[1] for p, q in zip(polygon, polygon[1:] + polygon[:1])) / 2
+
+
+def _shell(bm, at, n, shift, e, s, planes):
+    """The lid of an eye that is colour in the head, as it lies open: shut, it is the head's own faces within the eye's outline, lifted LIFT off them, so
+    nothing of it cuts through the face and it is lit as the face is. Returns each face's row. The right lid is the left one's mirror image."""
+    from mathutils import Matrix
+    if s < 0:
+        rows = _shell(bm, _mirror(at), _mirror(n), shift, e, 1, (planes[1], planes[0]))
+        for v in bm.verts:
+            v.co.x = -v.co.x
+        import bmesh
+        bmesh.ops.reverse_faces(bm, faces=bm.faces[:])
+        return rows
+    side, up = _axes(n)
+    undone = Matrix.Rotation(math.radians(-CLOSE), 3, side)
+    grid = [[tuple(c * CM for c in shut_point(e, u, v, s)[:2]) for u in ACROSS] for v in ROWS]
+    made, rows = {}, []
+
+    def vert(corners, normal, p):
+        flat = at + side * p[0] + up * p[1]
+        on = flat + n * ((corners[0] - flat).dot(normal) / n.dot(normal) + LIFT * CM)
+        where = at - n * shift + undone @ (on - at)
+        key = tuple(round(c, 5) for c in where)
+        if key not in made:
+            made[key] = bm.verts.new(where)
+        return made[key]
+
+    faces = [([((c - at).dot(side), (c - at).dot(up)) for c in corners], corners, normal) for corners, normal in planes[0]]
+    for row, (low, high) in enumerate(zip(grid, grid[1:])):
+        for i in range(len(ACROSS) - 1):
+            cell = [low[i], low[i + 1], high[i + 1], high[i]]
+            for flat, corners, normal in faces:
+                part = _clipped(flat, cell)
+                if len(part) < 3 or _area(part) < 1e-7:
+                    continue
+                verts = list(dict.fromkeys(vert(corners, normal, p) for p in part))
+                if len(verts) > 2 and bm.faces.get(verts) is None:
+                    bm.faces.new(verts)
+                    rows.append(row)
+    return rows
 
 
 def _bright(name):
@@ -160,7 +225,7 @@ def make(ctx, seats, e):
     half way between the left eye's seat and the right one's mirrored. e["lids"] is how far the open lid is set back, in cm."""
     shift = e["lids"] * CM
     fur = _fur(ctx, seats, e)
-    tree = _head(ctx)[1]
+    head = _head(ctx)[0]
     where = {s: (at, n) for s, at, n in seats}
     middle = (where[1][0] + _mirror(where[-1][0])) / 2
     facing = (where[1][1] + _mirror(where[-1][1])).normalized()
@@ -169,12 +234,16 @@ def make(ctx, seats, e):
     for s, name in NAMES.items():
         at, n = (middle, facing) if s > 0 else (_mirror(middle), _mirror(facing))
         _bone(ctx.rig, name, at, n, shift)
-        cap = ctx.make(name, lambda bm, s=s, at=at, n=n: _cap(bm, at, n, shift, e, s, tree), _colours(fur[s], _lash(fur[s], e)), [name], sub=0, smooth=False)
-        if e.get("lit_as_head"):
-            _as_the_head(cap, at, n, shift, tree)
+        rows = []
+        if e.get("inlaid"):
+            planes = _planes(head, at, n), _planes(head, _mirror(at), _mirror(n))          # this lid's side and the other
+            build = lambda bm, s=s, at=at, n=n, rows=rows, planes=planes: rows.extend(_shell(bm, at, n, shift, e, s, planes))
+        else:
+            build = lambda bm, s=s, at=at, n=n, rows=rows: rows.extend(_cap(bm, at, n, shift, e, s))
+        ctx.make(name, build, _colours(rows, fur[s], _lash(fur[s], e)), [name], sub=0, smooth=False)
 
 
-def _colours(fur, lash):
-    """The colour of each face in the order _cap makes them: the lash line's strip (the second) is the lash's, the rest the fur's."""
-    colours = iter([lash if row == 1 else fur for row in range(len(ROWS) - 1) for _ in ACROSS[1:]])
+def _colours(rows, fur, lash):
+    """The colour of each face in the order the lid's faces were made (`rows`, filled as they are): the lash line's strip (the second) is the lash's."""
+    colours = (lash if row == 1 else fur for row in rows)
     return lambda _centre, _normal: next(colours)

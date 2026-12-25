@@ -34,6 +34,7 @@ PAINTED = tuple(a for a in OTHERS if "_Cat" in a)          # eyes that are colou
 ASSETS = {a["id"]: a for a in json.loads((ROOT / "site" / "manifest.json").read_text(encoding="utf-8"))["assets"] if a["id"] in (*DOGS, *OTHERS)}
 LID_TRIANGLES = 96             # both lids
 SHUTTING = 0.7                 # of LieDown: the eyes are still open here
+SHELL = 0.001                  # metres: how far off the face a painted eye's shut lid may stand
 SKIN = 0.0001                  # metres: a point of a hidden lid may lie this far proud of the skin
 BROW = 0.001                   # metres: how far out of the head a lid on its way may stand above where it reaches shut
 WIDEST = 1.15                  # the shut cap's radius, as a share of the eye's
@@ -217,7 +218,8 @@ class Eyelids(unittest.TestCase):
                 head = model.model.joints[names.index("Head")]
                 for bone in BONES:
                     self.assertIn(model.model.joints[names.index(bone)], nodes[head]["children"])
-                self.assertEqual(sum(model.lead[f[0]] in BONES for f in model.faces), LID_TRIANGLES)
+                if aid not in PAINTED:                    # a painted eye's lid is cut along the head's faces
+                    self.assertEqual(sum(model.lead[f[0]] in BONES for f in model.faces), LID_TRIANGLES)
 
     def test_the_left_lid_is_the_right_one_mirrored(self):
         for aid, model in self.models.items():
@@ -249,6 +251,20 @@ class Eyelids(unittest.TestCase):
 
                 with self.subTest(aid, bone=bone):
                     self.assertLessEqual(widest(eyes.placed(bone, 1.0).values()) / widest(eyes.model.points[i] for i in eye), WIDEST)
+
+    def test_a_painted_eye_s_shut_lid_never_cuts_through_the_face(self):
+        for aid in PAINTED:
+            eyes = self.eyes[aid]
+            for bone, (_, (_, way, _), _, faces, _) in eyes.lids.items():
+                points = eyes.placed(bone, 1.0)
+                samples = [tuple((a * points[i][k] + b * points[j][k] + (4 - a - b) * points[h][k]) / 4 for k in range(3))
+                           for i, j, h in faces for a in range(5) for b in range(5 - a)]          # its corners, its rim and between
+                every = [*eyes.model.points, *samples]
+                under = depth(every, range(len(eyes.model.points), len(every)), eyes.head_faces)
+                high = max(min(_nearest(p, *(eyes.model.points[k] for k in f)) for f in eyes.head_faces) for p in samples)
+                with self.subTest(aid, bone=bone):
+                    self.assertFalse(under, "the lid sinks into the head")
+                    self.assertLessEqual(high, SHELL, "the lid stands off the face")
 
     def test_both_lids_are_one_colour(self):
         for aid, model in self.models.items():

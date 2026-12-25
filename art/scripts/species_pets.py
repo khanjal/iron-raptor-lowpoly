@@ -288,7 +288,6 @@ def _letter_m(d):
 
 
 # how far each cat's open lid is set back into its head, cm (pet_lids)
-_DARK_CATS = ("CatTuxedo", "CatCalico", "CatSiamese")    # their shut lids are lit as the head under them
 _CAT_LIDS = {"CatTabby": 0.8, "CatTuxedo": 0.8, "CatCalico": 0.8, "CatSiamese": 1.75, "CatKitten": 0.9}
 
 
@@ -307,8 +306,8 @@ def make_cat(name, size=1.0, pattern="solid", c1="orange_cat", c2="paint_white",
     if pattern == "solid" and c1 == "black" or pattern == "tuxedo":
         d["eyes"]["rim_c"] = "R"
     colours["R"] = "rubber"
-    d["eyes"].update(lids=_CAT_LIDS.get(name, 0.8), any_fur=True, own_fur=pattern == _CALICO, lid_proud=0.4, lid_edge=0.17,
-                     lash=("tash_black", "teddy" if name == "CatSiamese" else "fur_grey"), lit_as_head=name in _DARK_CATS)
+    d["eyes"].update(lids=_CAT_LIDS.get(name, 0.8), any_fur=True, own_fur=pattern == _CALICO,
+                     lash=("tash_black", "teddy" if name == "CatSiamese" else "fur_grey"))
     colours["M"] = "pink" if pattern == "solid" and c1 == "black" else "rubber_b"            # the mouth: a dark line would not show on a black cat
     coat = dict(_CAT_COATS[pattern])
     coat["head"] = [coat["head"][i] for i in _HEAD_ROWS]
