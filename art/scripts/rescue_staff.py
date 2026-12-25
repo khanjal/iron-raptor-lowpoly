@@ -211,7 +211,7 @@ def _old_cab(p, y_cowl):
 
 def _old_side(p, s, hw, r, rear, y1):
     """One side of the 1950s body: skirt, pump panel, rear fender, a locker and the word."""
-    door = (2.82, 3.74, 0.72, 1.27)
+    door = (2.82, 3.74, 0.72, 1.17)                       # its frame ends under the hose bed's floor
     rp.skirt(p, s, hw, 0.9, 2.7, 0.62, 1.7, RED, [(rear, r)])
     rp.skirt(p, s, hw, 2.7, y1, 0.62, door[2], RED)
     rp.wall(p, s, hw, 2.7, y1, door[2], 1.7, RED, [door])

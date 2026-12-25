@@ -233,6 +233,7 @@ On the floor is on the floor too: wheels, feet and bases at z = 0.
 - **An open door leaves the way free**: judge a doorway with its leaves in their open pose, not removed (`test_a_tall_person_walks_into_the_booths`). Measure the clear width exactly, every leaf open: a walker on a 0.1 m grid is too coarse near its own width (`tests/mobile_checks.py`).
 - **A shut door touches only its frame; an open one clears the wall with its handle.** A 6 mm frame on a flat leaf cut into the hinges and the stop, and handles ran into a side wall at 95 degrees; pictures show neither, so run the swing test, and hinge a corner door on the side away from the wall.
 - **A wheel well is a closed box.** A lining one face thick shows from the road and is not there from inside: tyres and road showed in ambulance rooms and cab footwells. Cast rays down and out at each wheel from inside, faces seen from behind not counted (`test_no_tyre_shows_from_inside_a_wheel_well` in `tests/test_rescue.py`).
+- **A raised roof meets the roof under it all the way, and nothing runs through a locker.** A sloped roof over a cab roof left a see-through triangle each side, and a hose bed's floor crossed two shut locker doors (`test_no_daylight_under_a_raised_roof`, `test_nothing_runs_into_a_shut_locker_door`).
 
 ### Flicker and shared planes
 

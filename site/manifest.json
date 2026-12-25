@@ -193796,7 +193796,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 9599,
+   "triangles": 9592,
    "size": [
     2.525,
     2.84,
@@ -194323,7 +194323,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 8218,
+   "triangles": 8226,
    "size": [
     2.41,
     2.728,
@@ -196760,7 +196760,7 @@
      ],
      "pivot": [
       1.162,
-      0.995,
+      0.945,
       -2.82
      ],
      "limit": -110.0,
@@ -196778,7 +196778,7 @@
      ],
      "pivot": [
       -1.162,
-      0.995,
+      0.945,
       -2.82
      ],
      "limit": 110.0,

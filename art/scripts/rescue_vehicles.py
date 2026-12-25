@@ -216,7 +216,7 @@ def truck_ambulance(p, paint, cab_hw, box_hw, y_nose, y_cowl, y_cab, box, rear_y
     for s in (-1, 1):
         rp.step(p, s, cab_hw, max(y_cowl + 0.06, front_y + r + 0.08), y_cab - 0.05, 0.48)
     module(p, box_hw, *box, 0.78, 2.68, paint, rear_y, r, lockers)
-    fv.span(p, fv.TYRE, -(cab_hw - 0.05), cab_hw - 0.05, y_cab - 0.02, box[0] + 0.02, 0.9, 2.22)          # the boot between cab and box
+    fv.span(p, fv.TYRE, -(cab_hw - 0.05), cab_hw - 0.05, y_cab - 0.02, box[0] + 0.02, 0.9, 2.265)          # the boot between cab and box
     fv.span(p, fv.DARK, -0.44, 0.44, y_cab - 0.1, box[0] + 0.3, 0.50, 0.76)          # the body's mounts on the frame
     for y in (rear_y - 0.9, box[1] - 0.45):
         fv.span(p, fv.DARK, -0.6, 0.6, y - 0.05, y + 0.05, 0.50, 0.735)
@@ -290,8 +290,10 @@ def type_ii(name="GV_Ambulance_TypeII_01"):
     rp.panel(p, body, "+y", y1, -hw, hw, z_word - 0.04, z_top, text=word, ink=ink, h=0.15, foot=z_word + 0.0)
     rp.roof(p, body, [(y_cab - 0.55, hw - 0.03, 2.24, 2.30), (y_cab + 0.05, hw, z_top - 0.002, z_top + 0.14),
                       (y1 + 0.001, hw, z_top - 0.002, z_top + 0.14)])
-    for s in (-1, 1):                                                                  # the raised roof's cheeks over the cab
-        fv.prism(p, body, [(y_cab - 0.3, 2.22), (y_cab + 0.01, 2.22), (y_cab + 0.01, z_top)], s * (hw - rp.WALL), s * hw)
+    for s in (-1, 1):                                       # the raised roof's cheeks: from the cab roof up to the underside of its slope
+        ends = [[(s * x, y, z) for x, z in ((hw - rp.WALL, 2.17), (wide, 2.17), (wide, top), (hw - rp.WALL, top))]
+                for y, wide, top in ((y_cab - 0.55, hw - 0.031, 2.242), (y_cab + 0.05, hw - 0.001, z_top - 0.001))]
+        fv.hexa(p, body, *ends)
     fv.span(p, body, -hw, hw, y_cab - 0.01, y_cab + 0.04, 2.20, z_top + 0.001)
     interior_trim(p, floor, hw - rp.WALL, y_cab - 0.02, y1 - rp.WALL + 0.001, z_top)
     stretcher(p, 0.12, 0.75, floor)

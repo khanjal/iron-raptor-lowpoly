@@ -687,7 +687,55 @@ def lens_share(faces, box, way):
     return hits / 25
 
 
+def side_holes(tris, z0, z1, cell=0.01):
+    """Places seen clean through from the side between heights z0 and z1: cells no triangle covers, shut in by ones that are."""
+    ys = [q[1] for t in tris for q in t]
+    lo, hi = min(ys), max(ys)
+    wide, high = int((hi - lo) / cell) + 1, int((z1 - z0) / cell) + 1
+    filled = set()
+    for t in tris:
+        a, b, c = ((q[1], q[2]) for q in t)
+        us, vs = (a[0], b[0], c[0]), (a[1], b[1], c[1])
+        for i in range(max(0, int((min(us) - lo) / cell)), min(wide, int((max(us) - lo) / cell) + 1)):
+            for j in range(max(0, int((min(vs) - z0) / cell)), min(high, int((max(vs) - z0) / cell) + 1)):
+                if (i, j) not in filled and _inside((lo + (i + 0.5) * cell, z0 + (j + 0.5) * cell), [[a, b, c]]):
+                    filled.add((i, j))
+    open_to = [(i, j) for i in range(wide) for j in range(high) if (i in (0, wide - 1) or j in (0, high - 1)) and (i, j) not in filled]
+    seen = set(open_to)
+    while open_to:
+        i, j = open_to.pop()
+        for q in ((i + 1, j), (i - 1, j), (i, j + 1), (i, j - 1)):
+            if 0 <= q[0] < wide and 0 <= q[1] < high and q not in filled and q not in seen:
+                seen.add(q)
+                open_to.append(q)
+    return [(round(lo + (i + 0.5) * cell, 2), round(z0 + (j + 0.5) * cell, 2))
+            for i in range(wide) for j in range(high) if (i, j) not in filled and (i, j) not in seen]
+
+
 class RescueMoving(unittest.TestCase):
+    def test_no_daylight_under_a_raised_roof(self):
+        for aid, low in (("GV_Ambulance_TypeI_01", 2.1), ("GV_Ambulance_TypeII_01", 2.1), ("GV_Ambulance_TypeIII_01", 2.1),
+                         ("GV_Ambulance_Classic_01", 1.6), ("GV_Fire_Pumper_01", 2.6), ("GV_Fire_Ladder_01", 2.6)):
+            with self.subTest(aid):
+                holes = side_holes(model(aid)[""], low, low + 0.6)
+                self.assertEqual([q for q in holes if q[0] < 0.0][:4], [])              # the cab's end: no ladder, no hose bed
+
+    def test_a_made_up_gap_under_a_roof_is_caught(self):
+        def slab(y0, y1, z0, z1):
+            a, b, c, d = (0, y0, z0), (0, y1, z0), (0, y1, z1), (0, y0, z1)
+            return [(a, b, c), (a, c, d)]
+        frame = slab(0, 1, 0.0, 0.1) + slab(0, 1, 0.3, 0.4) + slab(0, 0.1, 0.1, 0.3)
+        self.assertEqual(side_holes(frame, -0.1, 0.5), [])                      # open at one end: a notch, not a hole
+        self.assertTrue(side_holes(frame + slab(0.9, 1, 0.1, 0.3), -0.1, 0.5))
+
+    def test_nothing_runs_into_a_shut_locker_door(self):
+        for aid in TEN:
+            parts, doc = model(aid), sidecar(aid)["parts"]
+            for name, info in doc.items():
+                if name.startswith("Locker"):
+                    with self.subTest(f"{aid} {name}"):
+                        self.assertEqual(run_into(parts[name], info, parts[""], (0.0,))[:4], [])
+
     def test_nothing_that_moves_cuts_the_body(self):
         for aid in TEN:
             parts, doc = model(aid), sidecar(aid)["parts"]
