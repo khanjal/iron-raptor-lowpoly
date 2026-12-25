@@ -42,7 +42,7 @@ for _m in (common, clip_kit, humanoid_rig, quadruped_rig, gp_seat, gp_transition
 
 FPS = 60                                           # every clip is keyed at the rate the GLBs are sampled at
 LOOP_FRAMES = 240                                  # a 4 second loop
-SLIDES = ("pelvis", "Eye_L", "Eye_R", "HeadTuck")              # the bones whose place is keyed, not only their turn
+SLIDES = ("pelvis", "Eye_L", "Eye_R", "HeadTuck", "TailTuck")              # the bones whose place is keyed, not only their turn
 SEAT_THIGH = 86.0                                  # degrees the thighs of a sitting person are turned from hanging
 
 

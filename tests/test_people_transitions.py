@@ -517,7 +517,7 @@ class MorphsRest(unittest.TestCase):
                         values = [pressed_share(model, mesh, clip, key) for key in range(model.keys(clip))]
                         self.assertTrue(keys_weights(model, mesh, clip), "no weights track")
                         first, last = values[0], values[-1]
-                        if clip == "Sit":
+                        if clip in ("Sit", "LieDown", "Sleep", "GetUp"):
                             self.assertEqual({round(v, 3) for v in values}, {1.0})
                         elif clip == "SitDown":
                             self.assertAlmostEqual(first, 0.0, places=3)

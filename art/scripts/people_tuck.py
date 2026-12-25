@@ -9,6 +9,7 @@ import bpy
 from mathutils import Matrix, Vector
 
 NAME = "HeadTuck"
+TAIL = "TailTuck"               # a child of spine_03: the length of a braid that hangs down the back
 PIVOT = 1.56                  # the height the head grows about (fresh_mesh.Skin.grow_head)
 BRIM = .235                   # the hat line over that, before growing
 PAST = .03                    # metres a brim or a tail may stand further back than the skull and stay as it is
@@ -42,7 +43,8 @@ def add(rig, figure, pieces, grow):
             turn = _tip(pivot, [skin.verts[i] for i, _share in found], back + KEEP)
         else:
             shift = max(skin.verts[i].y for i, share in found if share > .5) - (back + KEEP)
-        _make(rig, pivot)
+            _hand_down(rig, skin, number)
+        _make(rig, NAME, "Head", pivot)
         rig["tuck_turn"] = max(turn, rig.get("tuck_turn", 0.0))
         rig["tuck_shift"] = max(shift, rig.get("tuck_shift", 0.0))
         for i, _share in found:
@@ -59,17 +61,35 @@ def _tip(pivot, verts, limit):
     return float(MOST)
 
 
-def _make(rig, pivot):
+def _hand_down(rig, skin, number):
+    """The part of a tail that rides on the back goes to TAIL, to be pressed in until it stands no further back than the back it hangs on."""
+    hung = [i for i, weights in enumerate(skin.weights) if skin.layers[i] == number and weights.get("spine_03", 0.0) > 0]
+    under = [v.y for i, v in enumerate(skin.verts) if skin.layers[i] != number and skin.weights[i].get("spine_03", 0.0) > .99]
+    if not hung or not under:
+        return
+    out = max(skin.verts[i].y for i in hung) - (max(under) + KEEP)
+    if out <= 0:
+        return
+    _make(rig, TAIL, "spine_03", Vector((0.0, max(under), min(skin.verts[i].z for i in hung))))
+    rig["tuck_tail"] = max(out, rig.get("tuck_tail", 0.0))
+    for i in hung:
+        skin.weights[i] = {TAIL if bone == "spine_03" else bone: w for bone, w in skin.weights[i].items()}
+
+
+def _make(rig, name, parent, pivot):
     bpy.context.view_layer.objects.active = rig
     bpy.ops.object.mode_set(mode="EDIT")
-    bone = rig.data.edit_bones.get(NAME) or rig.data.edit_bones.new(NAME)
+    bone = rig.data.edit_bones.get(name) or rig.data.edit_bones.new(name)
     bone.head, bone.tail = pivot, pivot + Vector((0.0, 0.0, .03))
-    bone.parent = rig.data.edit_bones["Head"]
+    bone.parent = rig.data.edit_bones[parent]
     bpy.ops.object.mode_set(mode="OBJECT")
 
 
 def pose(rig, share):
-    """The bone `share` of the way out of the pillow's way (rigs without it are left as they are)."""
+    """The bones `share` of the way out of the pillow's way (rigs without them are left as they are)."""
+    tail = rig.pose.bones.get(TAIL)
+    if tail is not None:
+        tail.location = tail.bone.matrix_local.to_3x3().inverted() @ Vector((0.0, -rig["tuck_tail"] * share, 0.0))
     bone = rig.pose.bones.get(NAME)
     if bone is None:
         return

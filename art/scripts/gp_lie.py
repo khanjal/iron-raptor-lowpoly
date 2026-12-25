@@ -37,7 +37,7 @@ SIDES = (("l", 1), ("r", -1))
 ARMS = ("upperarm", "lowerarm", "hand")
 DIGITS = ("thumb", "index", "middle", "ring", "pinky")
 SPREAD = 8                      # keys either side over which a correction is carried
-LIMIT = 22.0                    # degrees an arm bone turns from one key to the next at the most
+LIMIT = 14.0                    # degrees an arm bone turns from one key to the next at the most
 ARM_BONES = tuple(f"{bone}_{side}" for side in "lr" for bone in ARMS)
 END = 14                        # keys over which a move leaves Sit's exact pose, or comes to it
 PROPERTY = "lie_fit"
@@ -159,7 +159,7 @@ class Look:
             "leg": {side: of(*[f"{n}_{side}" for n in ("calf", "foot", "ball")]) for side in "lr"},
             "hand": {side: of(f"hand_{side}", *[f"{f}_0{k}_{side}" for f in DIGITS for k in (1, 2, 3, 4)]) for side in "lr"},
             "trunk": of("pelvis", "spine", "thigh"),
-            "palm": of("hand"), "upper": of("upperarm"),
+            "palm": of("hand"), "upper": of("upperarm"), "upper_l": of("upperarm_l"),
         }
         self.cache = None
 
@@ -307,9 +307,11 @@ def _settle_hands(rig, gp, st, look_):
         if trunk <= .001:
             break
         st["out"] += max(.02, trunk * 1.2)
-    for _ in range(3):
+    for _ in range(5):
         points = _pose_lying(rig, gp, st, look_)
-        st["left"] += SURFACE - HAND_SINK - look_.low(points, reg["arm"]["l"])[0]
+        hand = SURFACE - HAND_SINK - look_.low(points, reg["arm"]["l"])[0]
+        sleeve = SURFACE - SINK - look_.low(points, reg["upper_l"])[0]       # a thick sleeve: lifting the wrist raises the upper arm half as much
+        st["left"] += max(hand, 2 * sleeve)
     best = None
     for off in (.13, .17, .21, .25):
         st["off"], st["rest"] = off, SURFACE + .34

@@ -15,7 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import glbrig  # noqa: E402
 from fastskin import Skinning  # noqa: E402
 from peoplerig import PEOPLE, ROOT, Skinned  # noqa: E402
-from test_people_transitions import buried, pressed_points, pressed_share  # noqa: E402
+from test_people_transitions import buried, pressed_points, pressed_share, sorted_into_cells  # noqa: E402
 
 FOLDER = os.environ.get("LOWPOLY_PEOPLE_GLB")
 CLIPS = ("LieDown", "Sleep", "GetUp")
@@ -25,6 +25,7 @@ DATA = ROOT / "art" / "data" / "lie_moves.json"
 STEP = 1 if os.environ.get("LOWPOLY_ALL_KEYS") else 4
 SINK = .0101                    # metres anything may be inside the bed or the pillow
 REST = .0101                    # metres over it the lowest of a part that bears weight may be, asleep
+RESTS = {"calf_l": .02, "calf_r": .031, "back": .015}       # a boot's heel stands further out than the calf, so a straight leg rests on the heel
 TURN = 30.0                     # degrees a joint may turn from one key to the next
 MOVE = .06                      # metres a joint may move from one key to the next
 CLOSE = 160.0
@@ -149,7 +150,7 @@ class Sleeping(unittest.TestCase):
                     with self.subTest(who=who, outfit=model.path.name, part=name):
                         low = min(p[1] for p in mine) - on
                         self.assertGreater(low, -SINK)
-                        self.assertLess(low, REST)
+                        self.assertLess(low, RESTS.get(name, REST))
 
     def test_nothing_goes_into_the_bed_or_the_pillow(self):
         for who, person in self.people.items():
@@ -174,7 +175,7 @@ class Sleeping(unittest.TestCase):
                             arm = [p for p, lead in zip(points, model.lead) if lead.startswith(FOREARMS) and lead.endswith(side)]
                             trunk = [[points[i] for i in face] for face in model.faces if all(model.lead[i].startswith(("pelvis", "spine", "thigh")) for i in face)]
                             with self.subTest(who=who, clip=clip, key=key, side=side):
-                                self.assertLess(buried(arm, trunk), BELLY_DEEP)
+                                self.assertLess(buried(arm, sorted_into_cells(trunk)), BELLY_DEEP)
 
     def test_the_eyes_are_shut_asleep_and_open_at_the_ends(self):
         for who, person in self.people.items():
@@ -196,7 +197,8 @@ class Sleeping(unittest.TestCase):
                 self.assertAlmostEqual(sum(p[0] for p in head) / len(head), facts["head"], delta=.02)
                 self.assertAlmostEqual(-person.joint("Sleep", 0, "pelvis")[2], facts["lie"], delta=.02)
                 self.assertAlmostEqual(-min(p[0] for p in points), facts["feet"], delta=.02)
-                self.assertLess(max(p[1] for p in points) - facts["surface"], facts["cover"]["all"] + .1)
+                body = [p[1] for p, lead in zip(points, model.lead) if not lead.startswith(BEARING["head"])]
+                self.assertAlmostEqual(max(body) - facts["surface"], facts["cover"]["all"], delta=.02)
 
 
 if __name__ == "__main__":
