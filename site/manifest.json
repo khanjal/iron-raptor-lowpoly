@@ -108113,7 +108113,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2756,
+   "triangles": 2876,
    "size": [
     0.911,
     2.108,
@@ -108180,6 +108180,10 @@
     }
    },
    "variants": [],
+   "eyelids": {
+    "turn": 160.0,
+    "shift": 0.0
+   },
    "paintable": [
     {
      "part": "Suit",
@@ -112296,7 +112300,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 3016,
+   "triangles": 3140,
    "size": [
     0.785,
     1.931,
@@ -112380,6 +112384,10 @@
      ]
     }
    ],
+   "eyelids": {
+    "turn": 160.0,
+    "shift": 0.0
+   },
    "paintable": [
     {
      "part": "Shirt",
@@ -112544,7 +112552,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 3068,
+   "triangles": 3187,
    "size": [
     0.746,
     1.8,
@@ -112611,6 +112619,10 @@
     }
    },
    "variants": [],
+   "eyelids": {
+    "turn": 160.0,
+    "shift": 0.0
+   },
    "paintable": [
     {
      "part": "Cardigan",
@@ -112774,7 +112786,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2346,
+   "triangles": 2466,
    "size": [
     0.53,
     1.382,
@@ -112858,6 +112870,10 @@
      ]
     }
    ],
+   "eyelids": {
+    "turn": 160.0,
+    "shift": 0.0
+   },
    "paintable": [
     {
      "part": "Shirt",
@@ -113014,7 +113030,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 3192,
+   "triangles": 3310,
    "size": [
     0.7,
     1.69,
@@ -113081,6 +113097,10 @@
     }
    },
    "variants": [],
+   "eyelids": {
+    "turn": 160.0,
+    "shift": 0.0
+   },
    "paintable": [
     {
      "part": "Dress",
@@ -113236,7 +113256,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 3378,
+   "triangles": 3498,
    "size": [
     0.719,
     1.728,
@@ -113303,6 +113323,10 @@
     }
    },
    "variants": [],
+   "eyelids": {
+    "turn": 160.0,
+    "shift": 0.0
+   },
    "paintable": [
     {
      "part": "Dress",
@@ -113460,7 +113484,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2798,
+   "triangles": 2918,
    "size": [
     0.774,
     1.917,
@@ -113527,6 +113551,10 @@
     }
    },
    "variants": [],
+   "eyelids": {
+    "turn": 160.0,
+    "shift": 0.0
+   },
    "paintable": [
     {
      "part": "Vest",
@@ -113694,7 +113722,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2845,
+   "triangles": 2962,
    "size": [
     0.756,
     1.841,
@@ -113761,6 +113789,10 @@
     }
    },
    "variants": [],
+   "eyelids": {
+    "turn": 160.0,
+    "shift": 0.0
+   },
    "paintable": [
     {
      "part": "Shirt",
@@ -113918,7 +113950,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2918,
+   "triangles": 3035,
    "size": [
     0.72,
     1.747,
@@ -113987,6 +114019,10 @@
    "variants": [
     "GP_FbiAgent_01"
    ],
+   "eyelids": {
+    "turn": 160.0,
+    "shift": 0.0
+   },
    "paintable": [
     {
      "part": "Suit",
@@ -114144,7 +114180,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2794,
+   "triangles": 2912,
    "size": [
     0.774,
     1.878,
@@ -114213,6 +114249,10 @@
    "variants": [
     "GP_FbiAgentF_01"
    ],
+   "eyelids": {
+    "turn": 160.0,
+    "shift": 0.0
+   },
    "paintable": [
     {
      "part": "Suit",
@@ -114381,7 +114421,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2960,
+   "triangles": 3080,
    "size": [
     0.779,
     1.878,
@@ -114448,6 +114488,10 @@
     }
    },
    "variants": [],
+   "eyelids": {
+    "turn": 160.0,
+    "shift": 0.0
+   },
    "paintable": [
     {
      "part": "Suit",
@@ -114614,7 +114658,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2935,
+   "triangles": 3055,
    "size": [
     0.83,
     2.064,
@@ -114681,6 +114725,10 @@
     }
    },
    "variants": [],
+   "eyelids": {
+    "turn": 160.0,
+    "shift": 0.0
+   },
    "paintable": [
     {
      "part": "Shirt",

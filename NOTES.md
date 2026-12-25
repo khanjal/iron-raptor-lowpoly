@@ -957,6 +957,14 @@ dense cores and strings along coasts. Names, origins and heights are as before; 
 
 `holiday_halloween.py`, `holiday_pumpkin.py`, `holiday_eggs.py`, `holiday_party.py` (same brief): a witch on a broom made to read from far off, three carved pumpkins with cut-out faces, candles and lifting lids, an uncarved one, a pumpkin head and `FM_Scarecrow_02` wearing it, paper bats, a cobweb corner, six painted eggs and a basket, bunting that joins the string lights, paper hearts, party hats and a paper crown; 26 models, the site goes to 1,894. No palette additions. No paper ghost. Nothing was tried in a game engine.
 
+## People's eyelids (2026-12-24)
+
+- The eleven people and the Nordic have two more bones, `eyelid_l` and `eyelid_r` (children of `Head`), each with an upper lid in the person's own skin swatch (so it follows the skin picker and the presets) and a dark lash line (`art/scripts/people_lids.py`, 60 triangles a lid, the two exact mirrors). At rest the eye is open and the lid lies inside the skull; **+160 degrees about the bone's own X axis shuts it, with no slide**. The bone names are the dogs', the closing values are each model's own (the dogs turn -160 and slide); both are in the manifest's `eyelids`, which each builder writes on its rig. Every clip holds them open; there is no sleep clip and no blinking yet. The Man in Black has eyes behind the dark glasses, so it has lids too. `tests/test_people_eyelids.py`.
+- The Greys, Shadows, Reptilians and the other aliens have no lids.
+- Shut, a lid lies flat over the eye: its outer and upper edges run into the face and it is lit like the face under it (custom normals, `fresh_mesh.Skin.normals`), so only the lash line shows. To make that possible the eyes' own plates stand less far proud than before (a few millimeters at most); their outlines and the front view are as they were.
+- The eleven people's face quads are cut into triangles the same way on both sides (`split_mirrored`, lit as before), so that the skin round the eyes lies on the face, left and right alike.
+- A turn at even speed covers nothing until about half way (some 50 % of the eye at three quarters, all of it at the end). To ease a blink, run the first 80 degrees quickly and spend the time between 80 and 160.
+
 ## Small finds, 2026-12-24
 
 Every FBX export ends with `tools/fbx_slim.py`: texture paths relative to the file (they named the exporting computer's folders), constant curves dropped and baked keys thinned (0.02 degrees, 0.1 mm). `common.apply_rig_scale` bakes a rig's scale into bones, meshes and shape keys; no build calls it yet, so rigged exports still write the scale on the armature. `aliens.py` now writes its clips. Also: the heart on a stick is paper thin, the egg basket's weave shows, and `FM_Scarecrow_02` has a Straw part and two presets. No FBX was tried in an engine.

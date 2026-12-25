@@ -241,11 +241,13 @@ def _mirror(v):
     return Vector((-v.x, v.y, v.z))
 
 
-def _note(bone, shift, e):
-    """What the manifest says of a lid's bone (common._eyelids)."""
-    bone["turn"], bone["slide"] = e.get("turn", CLOSE), shift
-    if e.get("slide"):
-        bone["law"] = e["slide"]
+def _note(rig, turn, shift, law=None, scale=None):
+    """How the rig's lids shut, for the manifest (common._eyelids). shift in metres before the rig's own scale."""
+    rig["eyelid_turn"], rig["eyelid_shift"] = turn, shift
+    if law:
+        rig["eyelid_law"] = law
+    if scale:
+        rig["eyelid_scale"] = scale
 
 
 def make(ctx, seats, e, eyeballs=()):
@@ -263,7 +265,7 @@ def make(ctx, seats, e, eyeballs=()):
     for s, name in NAMES.items():
         at, n = (middle, facing) if s > 0 else (_mirror(middle), _mirror(facing))
         _bone(ctx.rig, name, at, n, shift)
-        _note(ctx.rig.data.bones[name], shift, e)
+        _note(ctx.rig, e.get("turn", CLOSE), shift, e.get("slide"))
         rows = []
         if e.get("inlaid"):
             planes = _planes(head, at, n), _planes(head, _mirror(at), _mirror(n))          # this lid's side and the other
@@ -386,9 +388,7 @@ def _blinds(ctx, seats, e, fur, eyeballs):
         if s < 0:
             pivot, facing = _mirror(pivot), _mirror(n)
         _bone(ctx.rig, name, pivot + facing * BACK * CM, facing, BACK * CM)
-        bone = ctx.rig.data.bones[name]
-        bone["turn"], bone["slide"], bone["law"] = 0.0, BACK * CM, "early"
-        bone["scale"] = [1.0 / k for k in KEPT]
+        _note(ctx.rig, 0.0, BACK * CM, "early", [1.0 / k for k in KEPT])
         ctx.make(name, build, _colours(rows, fur[s], _lash(fur[s], e)), [name], sub=0, smooth=False)
 
 
