@@ -8,6 +8,7 @@ import math
 import random
 
 import bpy
+import clip_kit
 import common
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
@@ -530,6 +531,7 @@ def _replace(obj, skin, faces):
         poly.use_smooth = False
         for li in poly.loop_indices:
             layer.data[li].uv = colour
+    mesh.attributes.new(clip_kit.CUT_POINT, "BOOLEAN", "POINT").data.foreach_set("value", [v >= len(old.vertices) for v in used])
     name, old.name = old.name, old.name + "_uncut"
     obj.data = mesh
     mesh.name = name

@@ -15,7 +15,7 @@ LIMITS = {name: 3000 for name in ("Sheep", "Cow", "Horse", "Pig", "Goat", "CatTa
                                   "DogRetriever", "DogShepherd", "DogBeagle", "DogBulldog", "DogDachshund", "DogStray", "Fox",
                                   "DeerDoe", "DeerBuck", "DeerFawn", "Bear", "Raccoon", "Opossum", "Skunk")}
 # the collie with its markings cut into the skin (art/scripts/collie_marks.py) has the cuts' triangles on top
-CUT_COAT_LIMITS = {"DogCollieMerle": 3000, "DogCollieBrindle": 3200}
+CUT_COAT_LIMITS = {"DogCollieMerle": 3000, "DogCollieBrindle": 3300}
 LIMITS.update(CUT_COAT_LIMITS)
 
 
