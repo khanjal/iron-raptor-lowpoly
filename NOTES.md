@@ -904,7 +904,7 @@ The ten dogs have Sit, LieDown (once; it starts on Sit's first pose and ends on 
 | Sheep | 66 | 19 | ahead | 270 |
 | Pig | 62 | 23 | ahead | 258 |
 | Fox | 78 | 16.8 | ahead | 266 |
-| Cat: tabby, tuxedo, calico | -40 | 16 | ahead | 182 to 186 |
+| Cat: tabby, tuxedo, calico | -40 | 16 | ahead | 182 to 184 |
 | Cat, Siamese | -40 | 17.5 | ahead | 134 |
 | Cat, kitten | -40 | 12.6 | ahead | 112 |
 
