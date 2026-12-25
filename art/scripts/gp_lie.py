@@ -933,7 +933,6 @@ def _slow_hands(rig, gp, name, table):
     print(f"{name}: a hand or fingertip moves {max(steps)[0] * 1000:.0f} mm at the most, from key {max(steps)[1]}", flush=True)
 
 
-
 def _table(rig, gp, name, keys, edge):
     if f"lie_{name}" in rig:
         return json.loads(rig[f"lie_{name}"])
