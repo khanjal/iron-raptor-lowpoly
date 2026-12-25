@@ -892,23 +892,26 @@ The ten dogs have Sit, LieDown (once; it starts on Sit's first pose and ends on 
 
 ## Eyelids for the other animals (2026-12-24)
 
-- The horse, cow, sheep, goat, pig, the five cats and the fox have the same two bones, turn (-160 degrees) and slide as the dogs (96 triangles a pair). **None of them has a Sleep or LieDown clip**, so every clip holds their eyes open; a game shuts them from the manifest's `eyelids`.
+- The horse, cow, sheep, goat, pig, the five cats and the fox have the same two bones, `eyelid_l` and `eyelid_r`: open at rest, shut by a turn about the bone's own +X together with a slide along its own +Y. **None of them has a Sleep or LieDown clip**, so every clip holds their eyes open; a game shuts them from the manifest's `eyelids`: `turn` (degrees), `shift` (metres of slide, negative backwards), `slide` (how the two run together) and, where there is one, `pivot` (metres the bone's head sits behind the slide; the game needs nothing from it).
+- **How to run them**, p going from 0 (open) to 1 (shut): turn the bone `turn` x p, and slide it `shift` x p where `slide` is `even` (farm animals and fox), `shift` x p x (3 - 2p) where it is `ahead` (the cats: a little past its place before it settles). The dogs' entries have no `slide`: their slide runs in the second half of the turn, as above.
 
-| Animal | Slide, mm | Lid over |
-| --- | --- | --- |
-| Horse | 24 | bead, under the fixed upper lid |
-| Cow | 23 | bead, under the fixed upper lid |
-| Goat | 17 | slit pupil, under the fixed upper lid |
-| Sheep | 10 | slit pupil |
-| Pig | 11 | bead, under the fixed upper lid |
-| Cat: tabby, tuxedo, calico | 8 | painted almond eye |
-| Cat, Siamese | 17.5 | painted almond eye |
-| Cat, kitten | 9 | painted round eye |
-| Fox | 8 | round eye |
+| Animal | Turn | Slide, mm | `slide` | Triangles, both lids | Lid over |
+| --- | --- | --- | --- | --- | --- |
+| Horse | -160 | -3.5 | even | 176 | bead, under the fixed upper lid; a wall under the rim |
+| Cow | -160 | 0 | even | 96 | bead, under the fixed upper lid |
+| Goat | -160 | -14 | even | 176 | slit pupil, under the fixed upper lid; a wall under the rim |
+| Sheep | -160 | 0 | even | 96 | slit pupil |
+| Pig | -160 | 0 | even | 96 | bead, under the fixed upper lid |
+| Fox | -160 | 0 | even | 176 | round eye; a wall under the rim |
+| Cat: tabby, tuxedo, calico | -40 | 16 | ahead | cut to the face | painted almond eye |
+| Cat, Siamese | -40 | 17.5 | ahead | cut to the face | painted almond eye |
+| Cat, kitten | -40 | 12.6 | ahead | cut to the face | painted round eye |
 
+- A farm animal's lid rolls down about a point behind its eye (9 to 45 mm), so it passes under the fixed upper lid. On its way it stands out over another part by 2.5 mm at most, and an eyeball through it by 4 mm at most; it comes into view late in the closing (most of the eye is covered between 0.6 and 0.9). The cats' lids cover in step with p (at 0.9 all but 15% at most).
+- The wall under a rim is 1 cm deep, so that no edge of the eye shows under it from 60 degrees to a side.
 - The cats' eyes are colour in the head, so their shut lids are the head's own faces cut to the eye's outline (almond and slant) and lifted 0.5 mm: one clean outline, lit as the face, points closer than 0.7 mm welded so no triangle is a sliver, the lash line a strip 0.3 mm above. The farm animals' lids go out as far as the further of the two eyes (`lids_proudest`), and dome further over the wide eyes (`lid_over`). The calico's lids differ, as its two sides do.
 - **The lash line shows in every coat:** it is a swatch of its own on each of these animals (`tash_black` on a light lid, `teddy` or `fur_grey` on a dark one, each side of the calico its own), and a paint that turns a lid dark or light gives the line the other one (`catalog.LASHES`; 15 apart in CIE L* at least). A colour of one's own for the coat does not move it. The dogs keep their `rubber` line.
-- **Not done:** clips that shut them (the farm animals and cats have none for resting). There is no calf, lamb or kid model. A half shut lid stands as a separate shape above the eye on the cats.
+- **Not done:** clips that shut them (the farm animals and cats have none for resting). There is no calf, lamb or kid model. A half shut lid stands as a separate shape above the eye on the cats. The goat's eyeball shows up to 4 mm through its lid on the way.
 - The same rebuild: the tail is raised off the floor by the least angle, not in steps of 2 degrees (the tip ticked); points cut into a coat for its markings no longer count as the lowest point, so the merle collie has exactly the plain collie's clips.
 
 ## Farm clips, third batch: goat, sheep and pig (2026-12-23)

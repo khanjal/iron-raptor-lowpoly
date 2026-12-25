@@ -922,12 +922,19 @@ def option_groups(meshes):
 
 def _eyelids(rigs):
     """{turn, shift} of the eyelids of a rig that has them, for a game that blinks them itself (pet_lids): degrees about each bone's +X, and metres
-    along its +Y, as the model stands (its root carries the dog's scale)."""
+    along its +Y, as the model stands (its root carries the dog's scale). "slide" says how the two run together where it is not in the turn's second
+    half, and "pivot" (metres) how much longer than the shift the bone is."""
     import pet_lids
     for r in rigs:
         bone = r.data.bones.get(pet_lids.NAMES[1])
         if bone:
-            return {"turn": pet_lids.CLOSE, "shift": round(bone.length * r.matrix_world.to_scale().y, 4)}
+            scale = r.matrix_world.to_scale().y
+            out = {"turn": bone.get("turn", pet_lids.CLOSE), "shift": round(bone.get("slide", bone.length) * scale, 4)}
+            if bone.get("pivot"):
+                out["pivot"] = round(bone["pivot"] * scale, 4)
+            if bone.get("law"):
+                out["slide"] = bone["law"]
+            return out
     return None
 
 

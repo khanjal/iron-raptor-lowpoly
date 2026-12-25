@@ -33,11 +33,20 @@ OTHERS = {
 PAINTED = tuple(a for a in OTHERS if "_Cat" in a)          # eyes that are colour in the head's own faces
 ASSETS = {a["id"]: a for a in json.loads((ROOT / "site" / "manifest.json").read_text(encoding="utf-8"))["assets"] if a["id"] in (*DOGS, *OTHERS)}
 LID_TRIANGLES = 96             # both lids
+WALL_TRIANGLES = 80
+SKIRTED = ("GN_Horse_faceted_01", "GN_Goat_faceted_01", "GN_Fox_faceted_01")        # with a wall under the rim: 40 triangles a lid more
 SHUTTING = 0.7                 # of LieDown: the eyes are still open here
 SHELL = 0.001                  # metres: how far off the face a painted eye's shut lid may stand
 SKIN = 0.0001                  # metres: a point of a hidden lid may lie this far proud of the skin
 BROW = 0.001                   # metres: how far out of the head a lid on its way may stand above where it reaches shut
 WIDEST = 1.15                  # the shut cap's radius, as a share of the eye's
+CROSSING = 0.0025              # metres: how far a lid on its way may stand out over another part, above where it stands shut
+POKING = 0.004                 # metres: how far an eyeball may stand out through a lid on its way
+ON_THE_WAY = (0.25, 0.5, 0.7, 0.8, 0.9, 0.95)
+BEHIND = 0.15                  # of the eye: how far the covered share of a painted eye may lag behind the closing
+AT_NINE_TENTHS = 0.85          # of a painted eye, covered nine tenths of the way
+BESIDE = 60.0                  # degrees to one side of the way a lid faces
+SHOWING = 20e-6                # m2 of a shut eye that may show from there
 TWO_COLOURS = ("GN_DogStray_faceted_01", "GN_CatCalico_faceted_01")        # a dark patch over one eye
 OFF = 0.5                      # degrees
 EYE = 0.035                    # metres: an eye's parts are this near the line its lid looks along (a dog as drawn, before its scale)
@@ -70,6 +79,30 @@ def hits(start, way, triangle):
     q = cross(s, e1)
     v = dot(way, q) / det
     return u >= 0.0 and v >= 0.0 and u + v <= 1.0 and dot(e2, q) / det > 0.0
+
+
+def along(start, way, triangle):
+    """How far along the ray from `start` it crosses the triangle, or None."""
+    a, b, c = triangle
+    e1, e2 = minus(b, a), minus(c, a)
+    p = cross(way, e2)
+    det = dot(e1, p)
+    if abs(det) < 1e-12:
+        return None
+    s = minus(start, a)
+    u = dot(s, p) / det
+    q = cross(s, e1)
+    v = dot(way, q) / det
+    if u < 0.0 or v < 0.0 or u + v > 1.0:
+        return None
+    far = dot(e2, q) / det
+    return far if far > 1e-6 else None
+
+
+def spread(triangle, n):
+    """Points all over a triangle, n steps to a side."""
+    a, b, c = triangle
+    return [tuple((i * a[k] + j * b[k] + (n - i - j) * c[k]) / n for k in range(3)) for i in range(n + 1) for j in range(n + 1 - i)]
 
 
 def joint_frame(model, name):
@@ -106,10 +139,13 @@ def angles(model, clip, bone):
 
 
 class Eyes:
-    """One animal's lids, eyes and head. inks: the colours of an eye that is not a dog's; painted: the eye is colour on the head."""
+    """One animal's lids, eyes and head. lids: its manifest's `eyelids`. inks: the colours of an eye that is not a dog's; painted: the eye is colour on the head."""
 
-    def __init__(self, model, scale, shift, inks=None, painted=False):
-        self.model, self.shift, self.painted = model, shift, painted
+    def __init__(self, model, scale, lids, inks=None, painted=False):
+        self.model, self.painted = model, painted
+        self.shift, self.turn, self.law = lids["shift"], lids["turn"], lids.get("slide")
+        self.reach = self.shift + lids.get("pivot", 0.0)            # the bone's length: from its head to where the eye sits
+        shift = self.reach
         pieces = surfaces(model, lambda i: i)
         head = [p for p in pieces if model.lead[min(p)] == "Head"]
         self.head = max(head, key=len)
@@ -126,7 +162,7 @@ class Eyes:
                    and all(off_line(model.points[i], behind, way) < EYE * scale and math.dist(model.points[i], seat) < far + 0.01 for i in p)]
             verts = sorted(set().union(*eye)) if eye else []
             if inks:                                                     # by colour, within the shut cap's reach of where the eye sits
-                turn = {i: tuple(p + w * shift for p, w in zip(turned(model.points[i], at, axes[0], CLOSE), way)) for i in lid}
+                turn = {i: tuple(p + w * self.shift for p, w in zip(turned(model.points[i], at, axes[0], self.turn), way)) for i in lid}
                 reach = max(math.dist(p, seat) for p in turn.values())
                 verts = sorted({i for n, f in enumerate(model.faces) if f[0] not in lid and model.lead[f[0]] == "Head" and model.swatches[n] in inks
                                 and all(math.dist(model.points[k], seat) < reach for k in f) for i in f})
@@ -141,13 +177,13 @@ class Eyes:
     def seat(self, bone):
         """Where the eye sits on the head: the bone's length forward of its hinge."""
         at, (_, way, _), _, _, _ = self.lids[bone]
-        return tuple(a + w * self.shift for a, w in zip(at, way))
+        return tuple(a + w * self.reach for a, w in zip(at, way))
 
     def placed(self, bone, share):
-        """The lid's points `share` of the way to shut: turned, and in the second half of the turn slid forward."""
+        """The lid's points `share` of the way to shut: turned, and slid forward as the manifest's `slide` says (none: in the second half of the turn)."""
         at, (side, way, _), lid, _, _ = self.lids[bone]
-        slide = self.shift * min(1.0, max(0.0, 2.0 * share - 1.0))
-        return {i: tuple(p + w * slide for p, w in zip(turned(self.model.points[i], at, side, CLOSE * share), way)) for i in lid}
+        done = {"even": share, "ahead": share * (3.0 - 2.0 * share), None: min(1.0, max(0.0, 2.0 * share - 1.0))}[self.law]
+        return {i: tuple(p + w * self.shift * done for p, w in zip(turned(self.model.points[i], at, side, self.turn * share), way)) for i in lid}
 
     def bare(self, bone, share):
         """The share of the lines of sight to the eye's outward points that no lid face crosses."""
@@ -167,6 +203,77 @@ class Eyes:
                     total += 1
                     open_ += not any(hits(self.model.points[i], look, t) for t in triangles)
         return open_ / total
+
+
+def crossing_of(eyes, bone, share, others):
+    """How far the lid, `share` of the way shut, stands out over the triangles of `others` (the other parts) where it does not when shut."""
+    _, (_, way, _), _, faces, _ = eyes.lids[bone]
+    back = tuple(-w for w in way)
+    now, full = eyes.placed(bone, share), eyes.placed(bone, 1.0)
+    shut = [tuple(full[i] for i in f) for f in faces]
+    samples = [p for f in faces for p in spread([now[i] for i in f], 3)]
+    every = [*eyes.model.points, *samples]
+    first = len(eyes.model.points)
+    hidden = set(depth(every, range(first, len(every)), eyes.head_faces)) | set(depth(every, range(first, len(every)), others))
+    solid = [tuple(eyes.model.points[i] for i in f) for f in others]
+    worst = 0.0
+    for k, p in enumerate(samples):
+        if first + k in hidden or any(along(p, way, t) for t in shut):
+            continue
+        over = [d for d in (along(p, back, t) for t in solid) if d and d < 0.015]
+        if over:
+            worst = max(worst, min([*over, *(d for d in (along(p, back, t) for t in shut) if d)]))
+    return worst
+
+
+def poking_of(eyes, bone, share):
+    """How far the eyeball stands out through the lid that is `share` of the way shut, where the lid is out of the head to be seen."""
+    _, (_, way, _), _, faces, eye = eyes.lids[bone]
+    back = tuple(-w for w in way)
+    now = eyes.placed(bone, share)
+    lid = [tuple(now[i] for i in f) for f in faces]
+    seen, behind = [], []
+    for f in eyes.model.faces:
+        if set(f) <= set(eye):
+            for p in spread([eyes.model.points[i] for i in f], 2):
+                for d in (along(p, back, t) for t in lid):
+                    if d and d < 0.03:
+                        seen.append(tuple(a + b * d for a, b in zip(p, back)))
+                        behind.append(d)
+    every = [*eyes.model.points, *seen]
+    hidden = depth(every, range(len(eyes.model.points), len(every)), eyes.head_faces)
+    return max((d for k, d in enumerate(behind) if len(eyes.model.points) + k not in hidden), default=0.0)
+
+
+def other_parts(eyes, bone):
+    """The faces near the eye that are neither lid, eye nor the head's own skin: fixed lids, ears, horns."""
+    _, _, _, _, eye = eyes.lids[bone]
+    m, seat, mine = eyes.model, eyes.seat(bone), set(eye)
+    return [f for f in m.faces if m.lead[f[0]] not in BONES and f[0] not in eyes.head and not set(f) <= mine
+            and min(math.dist(m.points[i], seat) for i in f) < 0.12]
+
+
+def showing_beside(eyes, bone, side_of):
+    """The area of the eye that shows past the shut lid to an eye BESIDE degrees to one side (side_of: 1 or -1) of the way the lid faces."""
+    at, (side, way, _), _, _, eye = eyes.lids[bone]
+    look = turned(way, (0.0, 0.0, 0.0), cross(way, side), BESIDE * side_of)
+    m, seat = eyes.model, eyes.seat(bone)
+    points = dict(enumerate(m.points))
+    points.update(eyes.placed(bone, 1.0))
+    near = [t for t in (tuple(points[i] for i in f) for f in m.faces) if min(math.dist(p, seat) for p in t) < 0.4]
+    shown = 0.0
+    for f in m.faces:
+        if not set(f) <= set(eye):
+            continue
+        a, b, c = (m.points[i] for i in f)
+        normal = cross(minus(b, a), minus(c, a))
+        if dot(normal, look) <= 0.0:
+            continue
+        middle = tuple((a[k] + b[k] + c[k]) / 3 for k in range(3))
+        samples = [tuple(0.97 * p[k] + 0.03 * middle[k] for k in range(3)) for p in spread((a, b, c), 6)]
+        open_ = sum(not any(along(p, look, t) for t in near) for p in samples)
+        shown += math.sqrt(dot(normal, normal)) / 2 * open_ / len(samples)
+    return shown
 
 
 def off_line(point, at, way):
@@ -191,7 +298,7 @@ class Eyelids(unittest.TestCase):
         cls.eyes = {}
         for aid, model in cls.models.items():
             height = max(p[1] for p in model.points)
-            cls.eyes[aid] = Eyes(model, max(1.0, height / 0.759), ASSETS[aid]["eyelids"]["shift"], OTHERS.get(aid), aid in PAINTED)
+            cls.eyes[aid] = Eyes(model, max(1.0, height / 0.759), ASSETS[aid]["eyelids"], OTHERS.get(aid), aid in PAINTED)
 
     def test_in_every_coat_the_lash_line_shows(self):
         entries = palette_entries()
@@ -219,7 +326,7 @@ class Eyelids(unittest.TestCase):
                 for bone in BONES:
                     self.assertIn(model.model.joints[names.index(bone)], nodes[head]["children"])
                 if aid not in PAINTED:                    # a painted eye's lid is cut along the head's faces
-                    self.assertEqual(sum(model.lead[f[0]] in BONES for f in model.faces), LID_TRIANGLES)
+                    self.assertEqual(sum(model.lead[f[0]] in BONES for f in model.faces), LID_TRIANGLES + (WALL_TRIANGLES if aid in SKIRTED else 0))
 
     def test_the_left_lid_is_the_right_one_mirrored(self):
         for aid, model in self.models.items():
@@ -285,6 +392,35 @@ class Eyelids(unittest.TestCase):
             for bone in BONES:
                 with self.subTest(aid, bone=bone):
                     self.assertEqual(eyes.bare(bone, 1.0), 0.0)
+
+    def test_on_its_way_a_lid_crosses_no_other_part(self):
+        for aid in OTHERS:
+            if aid in PAINTED:
+                continue
+            eyes = self.eyes[aid]
+            for bone in BONES:
+                others = other_parts(eyes, bone)
+                for share in ON_THE_WAY:
+                    with self.subTest(aid, bone=bone, share=share):
+                        self.assertLessEqual(crossing_of(eyes, bone, share, others), CROSSING, "over a fixed lid, an ear or a horn")
+                        self.assertLessEqual(poking_of(eyes, bone, share), POKING, "the eyeball stands out through the lid")
+
+    def test_a_painted_eye_is_covered_as_the_lid_comes(self):
+        for aid in PAINTED:
+            for bone in BONES:
+                for share in (0.25, 0.5, 0.75, 0.9):
+                    covered = 1.0 - self.eyes[aid].bare(bone, share)
+                    with self.subTest(aid, bone=bone, share=share):
+                        self.assertGreaterEqual(covered, AT_NINE_TENTHS if share == 0.9 else share - BEHIND)
+
+    def test_shut_no_edge_of_the_eye_shows_from_the_side(self):
+        for aid in OTHERS:
+            if aid in PAINTED:
+                continue
+            for bone in BONES:
+                for side in (1, -1):
+                    with self.subTest(aid, bone=bone, side=side):
+                        self.assertLessEqual(showing_beside(self.eyes[aid], bone, side), SHOWING)
 
     def test_the_clips_shut_and_open_the_eyes(self):
         for aid, model in self.models.items():

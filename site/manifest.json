@@ -507,7 +507,9 @@
    "variants": [],
    "eyelids": {
     "turn": -160.0,
-    "shift": 0.023
+    "shift": 0.0,
+    "pivot": 0.045,
+    "slide": "even"
    },
    "paintable": [
     {
@@ -599,7 +601,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2132,
+   "triangles": 2212,
    "size": [
     0.397,
     1.214,
@@ -623,7 +625,9 @@
    "variants": [],
    "eyelids": {
     "turn": -160.0,
-    "shift": 0.017
+    "shift": -0.014,
+    "pivot": 0.026,
+    "slide": "even"
    },
    "paintable": [
     {
@@ -816,7 +820,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 1868,
+   "triangles": 1948,
    "size": [
     0.617,
     2.23,
@@ -840,7 +844,9 @@
    "variants": [],
    "eyelids": {
     "turn": -160.0,
-    "shift": 0.024
+    "shift": -0.0035,
+    "pivot": 0.045,
+    "slide": "even"
    },
    "paintable": [
     {
@@ -974,7 +980,9 @@
    "variants": [],
    "eyelids": {
     "turn": -160.0,
-    "shift": 0.011
+    "shift": 0.0,
+    "pivot": 0.032,
+    "slide": "even"
    },
    "paintable": [
     {
@@ -1077,7 +1085,9 @@
    "variants": [],
    "eyelids": {
     "turn": -160.0,
-    "shift": 0.01
+    "shift": 0.0,
+    "pivot": 0.012,
+    "slide": "even"
    },
    "paintable": [
     {
@@ -3594,8 +3604,9 @@
     "GN_CatSiamese_faceted_01"
    ],
    "eyelids": {
-    "turn": -160.0,
-    "shift": 0.008
+    "turn": -40.0,
+    "shift": 0.016,
+    "slide": "ahead"
    },
    "paintable": [
     {
@@ -3692,8 +3703,9 @@
    ],
    "variants": [],
    "eyelids": {
-    "turn": -160.0,
-    "shift": 0.009
+    "turn": -40.0,
+    "shift": 0.0126,
+    "slide": "ahead"
    },
    "paintable": [
     {
@@ -3799,8 +3811,9 @@
     "GN_CatCalico_faceted_01"
    ],
    "eyelids": {
-    "turn": -160.0,
-    "shift": 0.0175
+    "turn": -40.0,
+    "shift": 0.0175,
+    "slide": "ahead"
    },
    "paintable": [
     {
@@ -3909,8 +3922,9 @@
     "GN_CatSiamese_faceted_01"
    ],
    "eyelids": {
-    "turn": -160.0,
-    "shift": 0.008
+    "turn": -40.0,
+    "shift": 0.016,
+    "slide": "ahead"
    },
    "paintable": [
     {
@@ -4017,8 +4031,9 @@
     "GN_CatSiamese_faceted_01"
    ],
    "eyelids": {
-    "turn": -160.0,
-    "shift": 0.008
+    "turn": -40.0,
+    "shift": 0.016,
+    "slide": "ahead"
    },
    "paintable": [
     {
@@ -10781,7 +10796,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2398,
+   "triangles": 2478,
    "size": [
     0.198,
     0.629,
@@ -10797,7 +10812,9 @@
    "variants": [],
    "eyelids": {
     "turn": -160.0,
-    "shift": 0.008
+    "shift": 0.0,
+    "pivot": 0.0072,
+    "slide": "even"
    },
    "paintable": [
     {

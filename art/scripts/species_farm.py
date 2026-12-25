@@ -105,7 +105,7 @@ def _sheep():
         "weld": {"front": {"at": 2, "start": 4, "rings": [(30, -2, 3.8, 4.6, 1.5, 1.5, 0), (20.5, -0.2, 3.5, 4, 0, 0, 0)], "pull": (0.1, 0.15, 0.35, 0.45, 0.45, 0.4, 0.3, 0.1), "blend": (0.85,), "swell": 2.8},
                  "hind": {"at": 9, "start": 4, "rings": [(30.5, 0.3, 4.1, 6.2, 1.4, 1.5, 1.5), (22, 4.5, 3.5, 4.2, 0, 0, 1)], "pull": (0.2, 0.45, 0.5, 0.5, 0.5, 0.55, 0.4, 0.15), "blend": (0.85,), "swell": 3.2}},
         "tail": [(40, 66, 4.0), (45, 63, 4.4), (48, 57, 4.4), (49, 50, 4.2), (49, 44, 3.8), (48.5, 38, 3.2), (48, 33, 1.2)],
-        "eyes": _side_eyes(7, -59.5, 73, 1.6, iris="E", rim=0.35, rim_c="K", pupil=(0.78, 0.34), glint=0.24, lids=1.0, lid_over=0.25, lash=("tash_black", "teddy")), "feet": "cloven", "gait_leg": 40.0, "wool": 0.11,
+        "eyes": _side_eyes(7, -59.5, 73, 1.6, iris="E", rim=0.35, rim_c="K", pupil=(0.78, 0.34), glint=0.24, lids=0.0, pivot=1.2, slide="even", lid_over=0.25, lash=("tash_black", "teddy")), "feet": "cloven", "gait_leg": 40.0, "wool": 0.11,
         "more": [_pebbles("topknot", [((0, -49.5, 82.5), (7.8, 8.5, 6.4))], "A", ["Head"])],
         # two slanted nostrils, the split of the upper lip and the mouth, and the mouth's line back along each side
         "marks_on_nose": {"letter": "S", "lip": ((-76.5, 57.4), (-70.0, 59.0), 0.55),

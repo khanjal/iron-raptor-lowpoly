@@ -1,15 +1,18 @@
 """The animals' eyelids (the dogs first): two bones, eyelid_l and eyelid_r (children of the head), each with a round cap just larger than the eye, in the colour of the
 coat round it, a dark line low on it for the shut eye's lashes.
 
-Shutting a lid takes both a turn and a shift. At rest (open) the cap is turned down and back and set back into the head, where nothing of it shows.
-To shut it, turn its bone CLOSE degrees about its own +X, the same on every animal, and slide it forward along its own +Y by the bone's length (each
-animal's own, `lids` in its drawing), the slide in the second half of the turn. The cap's upper rim comes out first and the cover grows downward,
-and no part of it ever stands higher than it does shut, so it does not cut through the brow."""
+Shutting a lid is a turn about its bone's own +X together with a slide along its own +Y. At rest (open) the lid is turned back inside the head, where
+nothing of it shows. Each animal's drawing gives the turn (`turn`, CLOSE if not said), the slide (`lids`, cm), how far behind the eye the bone's head
+sits beyond the slide (`pivot`, cm: the lid then rolls down about a point inside the head) and how the slide runs with the turn (`slide`):
+    none      the second half of the turn (the dogs: their lid comes out upper rim first, then slides forward);
+    "even"    along with the turn, the share of the slide that the turn has done (farm animals and fox);
+    "ahead"   p (3 - 2p) of the slide at the share p of the turn, a little past its place before it settles (the cats: a flat lid on a flat face).
+The manifest's `eyelids` carries all of it, so that a game can shut them."""
 
 import math
 
 CM = 0.01
-CLOSE = -160.0                 # degrees about the bone's +X that shut the eye; the same on every animal
+CLOSE = -160.0                 # degrees about the bone's +X that shut the eye, unless the drawing says otherwise
 NAMES = {1: "eyelid_l", -1: "eyelid_r"}            # by side (+X is the dog's left)
 LIFT = 0.05                    # cm a painted eye's shut lid stands off the face
 LASH_LIFT = 0.03               # cm more for its lash line, which lies on the lid
@@ -55,14 +58,16 @@ def _bone(rig, name, at, n, shift):
 
 
 def _cap(bm, at, n, shift, e, s):
-    """The lid as it lies open: the shut cap turned back by CLOSE degrees about the eye's seat, then set back by `shift`. Returns each face's row."""
+    """The lid as it lies open: the shut cap turned back about its bone's head, which is `shift` and e["pivot"] behind the eye's seat. Returns each face's
+    row. e["skirt"] (cm) puts a wall that deep under the rim, so that no edge of the eye shows under it from the side."""
     from mathutils import Matrix
     side, up = _axes(n)
-    undone = Matrix.Rotation(math.radians(-CLOSE), 3, side)
+    undone = Matrix.Rotation(math.radians(-e.get("turn", CLOSE)), 3, side)
+    pivot = e.get("pivot", 0.0)
 
-    def point(u, v):
+    def point(u, v, sunk=0.0):
         x, y, z = shut_point(e, u, v, s)
-        return at - n * shift + undone @ ((side * x + up * y + n * z) * CM)
+        return at - n * (shift + pivot * CM) + undone @ ((side * x + up * y + n * (z - sunk + pivot)) * CM)
 
     grid = [[bm.verts.new(point(u, v)) for u in ACROSS] for v in ROWS]
     rows = []
@@ -70,7 +75,20 @@ def _cap(bm, at, n, shift, e, s):
         for i in range(len(ACROSS) - 1):
             bm.faces.new((low[i], low[i + 1], high[i + 1], high[i]))
             rows.append(row)
+    if e.get("skirt"):
+        _wall(bm, grid, point, e["skirt"], rows)
     return rows
+
+
+def _wall(bm, grid, point, depth, rows):
+    """A wall `depth` cm deep under the cap's rim, its faces in the lid's own colour."""
+    rim = [(0, i) for i in range(len(ACROSS) - 1)] + [(j, len(ACROSS) - 1) for j in range(len(ROWS) - 1)]
+    rim += [(len(ROWS) - 1, i) for i in range(len(ACROSS) - 1, 0, -1)] + [(j, 0) for j in range(len(ROWS) - 1, 0, -1)]
+    low = [bm.verts.new(point(ACROSS[i], ROWS[j], depth)) for j, i in rim]
+    for k, (j, i) in enumerate(rim):
+        after = (k + 1) % len(rim)
+        bm.faces.new((grid[j][i], low[k], low[after], grid[rim[after][0]][rim[after][1]]))
+        rows.append(0)
 
 
 def _planes(head, at, n):
@@ -150,7 +168,7 @@ def _shell(bm, at, n, shift, e, s, planes):
         bmesh.ops.reverse_faces(bm, faces=bm.faces[:])
         return rows
     side, up = _axes(n)
-    undone = Matrix.Rotation(math.radians(-CLOSE), 3, side)
+    undone = Matrix.Rotation(math.radians(-e.get("turn", CLOSE)), 3, side)
     grid = [[tuple(c * CM for c in shut_point(e, u, v, s)[:2]) for u in ACROSS] for v in ROWS]
     made, rows = {}, []
 
@@ -210,19 +228,6 @@ def _lash(fur, e):
     return dark if _bright(fur) else light
 
 
-def _as_the_head(obj, at, n, shift, tree):
-    """Light each face of a lid as the face of the head it shuts over is lit, so a shut lid in dark fur does not stand out as a lighter disc."""
-    from mathutils import Matrix
-    side = _axes(n)[0]
-    shut = Matrix.Rotation(math.radians(CLOSE), 3, side)
-    normals = []
-    for face in obj.data.polygons:
-        _, normal, _, _ = tree.find_nearest(at + shut @ (face.center - (at - n * shift)))
-        normals += [(shut.inverted() @ (normal if normal.dot(n) > 0 else -normal)).normalized()] * face.loop_total
-        face.use_smooth = True
-    obj.data.normals_split_custom_set(normals)
-
-
 def _fur(ctx, seats, e):
     """{side: the lid's palette colour}. One colour for the pair, the commonest light one round the eyes (a twisted face can put a marking's edge a
     little differently on the two sides), or the commonest of any where the face round the eyes is black (e["any_fur"]); a coat that really differs (e["own_fur"], a patch over one eye) has each lid in the colour round its eye."""
@@ -240,9 +245,18 @@ def _mirror(v):
     return Vector((-v.x, v.y, v.z))
 
 
+def _note(bone, shift, e):
+    """What the manifest says of a lid's bone (common._eyelids)."""
+    bone["turn"], bone["slide"] = e.get("turn", CLOSE), shift
+    if e.get("pivot"):
+        bone["pivot"] = e["pivot"] * CM
+    if e.get("slide"):
+        bone["law"] = e["slide"]
+
+
 def make(ctx, seats, e):
     """The pair of lids on the eyes' seats ((side, point, normal), as pet_shapes._seats gives them). The two lids mirror each other: they sit
-    half way between the left eye's seat and the right one's mirrored. e["lids"] is how far the open lid is set back, in cm."""
+    half way between the left eye's seat and the right one's mirrored. e["lids"] is the slide, in cm (see the top of this file)."""
     shift = e["lids"] * CM
     fur = _fur(ctx, seats, e)
     head = _head(ctx)[0]
@@ -253,7 +267,8 @@ def make(ctx, seats, e):
         middle += facing * abs((where[1][0] - _mirror(where[-1][0])).dot(facing)) / 2
     for s, name in NAMES.items():
         at, n = (middle, facing) if s > 0 else (_mirror(middle), _mirror(facing))
-        _bone(ctx.rig, name, at, n, shift)
+        _bone(ctx.rig, name, at, n, shift + e.get("pivot", 0.0) * CM)
+        _note(ctx.rig.data.bones[name], shift, e)
         rows = []
         if e.get("inlaid"):
             planes = _planes(head, at, n), _planes(head, _mirror(at), _mirror(n))          # this lid's side and the other
