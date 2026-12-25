@@ -62,7 +62,8 @@ class Skinned:
             index = [i[0] for i in glbrig.accessor(doc, binary, prim["indices"])]
             self.faces += [(ids[index[i]], ids[index[i + 1]], ids[index[i + 2]]) for i in range(0, len(index), 3)]
             self.swatches += [PALETTE[int(uvs[index[i]][1] * GRID) * GRID + int(uvs[index[i]][0] * GRID)] for i in range(0, len(index), 3)]
-        self.lead = [self.model.names[max(skin, key=lambda s: s[1])[0]] for skin in self.held]
+        # HeadTuck carries a hat or a tail of hair out of the pillow's way (art/scripts/people_tuck.py); it is the head's in every other way
+        self.lead = [self.model.names[max(skin, key=lambda s: s[1])[0]].replace("HeadTuck", "Head") for skin in self.held]
         self.world = {name: self._world(joint, self.model.parent) for name, joint in zip(self.model.names, self.model.joints)}
 
     def _world(self, node, parents):

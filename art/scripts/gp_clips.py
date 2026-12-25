@@ -36,12 +36,13 @@ import humanoid_rig
 import quadruped_rig
 import gp_seat
 import gp_transitions
-for _m in (common, clip_kit, humanoid_rig, quadruped_rig, gp_seat, gp_transitions):
+import gp_lie
+for _m in (common, clip_kit, humanoid_rig, quadruped_rig, gp_seat, gp_transitions, gp_lie):
     importlib.reload(_m)
 
 FPS = 60                                           # every clip is keyed at the rate the GLBs are sampled at
 LOOP_FRAMES = 240                                  # a 4 second loop
-SLIDES = ("pelvis", "Eye_L", "Eye_R")              # the bones whose place is keyed, not only their turn
+SLIDES = ("pelvis", "Eye_L", "Eye_R", "HeadTuck")              # the bones whose place is keyed, not only their turn
 SEAT_THIGH = 86.0                                  # degrees the thighs of a sitting person are turned from hanging
 
 
@@ -713,7 +714,8 @@ def settled(rig):
 SEATING = SimpleNamespace(CLIPS=CLIPS, reset=settled, turn=turn, leg_parts=leg_parts, plant_foot=plant_foot, look_to=look_to,
                           standing=standing, seated=seated, seat_hip=seat_hip)
 CLIPS.update(gp_transitions.clips(SEATING))
-ONCE = tuple(gp_transitions.MOVES)                  # played once: keyed to t = 1, never looped
+CLIPS.update(gp_lie.clips(SEATING))
+ONCE = (*gp_transitions.MOVES, *gp_lie.SECONDS)                  # played once: keyed to t = 1, never looped
 
 
 def clip_time(name, frame, frames):

@@ -14,6 +14,7 @@ from mathutils import Vector
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import common
 import gp_clips
+import gp_lie
 import cage_hands
 import fp_hands_looks
 import gp_seat
@@ -466,6 +467,8 @@ def key_clip(rig, name, pose, frames):
     key_pressed(rig, name, frames)
     if name == "SitDown":                                  # what a game needs of this person's sitting
         gp_transitions.record(rig, rig.name.split("_Rig")[0])
+    if name == "Sleep":                                    # and of their lying
+        gp_lie.record(rig, gp_clips.SEATING, rig.name.split("_Rig")[0])
 
 
 def key_pressed(rig, name, frames):

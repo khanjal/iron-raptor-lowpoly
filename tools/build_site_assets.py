@@ -143,7 +143,7 @@ def build_people(g):
             else:
                 rig = kit_people.build_into(key, coll)
             rig.location = (0, 0, 0)
-            for clip in g["clips"]:
+            for clip in g["clips"] + (g.get("sleep_clips", []) if key in g.get("sleepers", ()) else []):
                 pose, frames = gp_clips.CLIPS[clip]
                 fresh_people.key_clip(rig, clip, pose, frames)
             stand(rig)
