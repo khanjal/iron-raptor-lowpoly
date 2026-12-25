@@ -87,7 +87,7 @@ HAIR = {
 
 WEAR = {
     "pilot": wear.flight_suit(suit="siding_blue", yoke="screen", belt="alien_gold", trim="screen", line="glow_cyan", boot="screen", sole="rubber"),
-    "envoy": wear.high_uniform(coat="alien_violet", trim="grape_purple", line="glow_amber", under="alien_dark", lining="shadow", boot="alien_dark", sole="rubber"),
+    "envoy": wear.high_uniform(coat="alien_violet", trim="grape_purple", line="glow_amber", under="alien_dark", lining="black", boot="alien_dark", sole="rubber"),
     "elder": wear.slit_robe(robe="book_green", mantle="alien_gold", trim="alien_gold", sash="roof_green", line="glow_violet", under="roof_green",
                             lining="roof_green", boot="roof_green", sole="rubber"),
     "scout": wear.split_cloak(suit="alien_dark", tunic="siding_grey", cloak="trailer_teal", lining="roof_green", trim="roof_green", line="glow_green",

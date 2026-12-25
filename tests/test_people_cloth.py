@@ -29,6 +29,13 @@ NO_GARMENT = "GP_Nordic_02"
 ALLOWED = {"GP_Nordic_03": {"CrouchWalk": 6}, "GP_Nordic_08": {"CrouchWalk": 6}}
 
 
+def hugs(model, found):
+    """Whether a surface's corners at the legs lie on them, as trousers do and a skirt does not."""
+    rest = bones(model, model.model.pose())
+    at_legs = [i for i in found if model.lead[i].startswith(LEG_BONES)]
+    return bool(at_legs) and sum(close(model, rest, i) for i in at_legs) >= .9 * len(at_legs)
+
+
 def garment(model, swatch, painted_seat=False):
     """(the faces of the cloth, the faces of the legs): the cloth is every surface of that swatch that reaches up the back or down past the thighs.
     painted_seat: the person's trousers wear the cloth's color at the seat, see trousers_under."""
@@ -39,7 +46,7 @@ def garment(model, swatch, painted_seat=False):
         tall = model.at("Head")[1]
         if found & coloured and (any(model.lead[i] == "spine_03" for i in found) or min(model.points[i][1] for i in found) < .5 * tall):
             worn |= found
-            if painted_seat:
+            if painted_seat and hugs(model, found):
                 under.update(trousers_under(model, found, swatch))
     cloth = [f for n, f in enumerate(model.faces) if all(i in worn for i in f) and n not in under]
     rest = bones(model, model.model.pose())
@@ -229,8 +236,7 @@ class PeopleCloth(unittest.TestCase):
                 found = faults(model, swatch, person in PAINTED_SEATS)
                 # in a squat a shin lies against the back of a skirt below its hem (PeopleSkirts holds what is above it), and a thigh folds up into the
                 # belly, through a vest or a cardigan that stops at the hips
-                # the Nordic Healer's shin-long coat: a squat folds the thighs through it in the same way (eight places, all in the fold)
-                if person in (*SKIRTED, "GP_Grandparent_01", "GP_Worker_01", "GP_Nordic_09"):
+                if person in (*SKIRTED, "GP_Grandparent_01", "GP_Worker_01"):
                     found = {clip: seen for clip, seen in found.items() if not clip.startswith("Crouch")}
                 if person == "GP_Worker_01":                  # getting down to the seat folds the thighs up into the hem of the vest, as a crouch does
                     found = {clip: seen for clip, seen in found.items() if clip not in ("SitDown", "StandUp")}

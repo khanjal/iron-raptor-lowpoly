@@ -453,41 +453,123 @@ class Front(Back):
 
 
 REST_TOP, REST_ALL = 1.540, 1.505      # m as built: from here down a strand comes onto the clothes, and from here down it lies on them
+REST_TURN = .08                        # ... it starts turning flat this far over REST_TOP, so that no ring turns much against the next
+REST_BEND = .07                        # ... and starts bending forward over the collar this far over it
 REST_GAP = .0030                       # ... this far off them
-REST_REACH = .045                      # ... its underside drawn onto them from no further than this
+REST_SLACK = .003                     # ... and as much more where one smooth bend needs it
+REST_REACH = .020                      # ... a corner of its underside let back onto them from no further than this
 HANDOVER = .035                        # m under REST_TOP over which a lying strand passes from the head to the clothes
-REST_STEP = .024                       # ... in stretches no longer than this, so that it follows the shoulder and the chest
+REST_STEP = .022                       # ... in stretches no longer than this, so that it follows the shoulder and the chest
 # the section of a strand lying on the clothes, point for point as round it is beside the face: (towards the body, across), of its half thickness and
 # half width. Flat against the clothes, its sides close over them, so that no edge of it stands off.
 LYING = ((1.0, .6), (.6, 1.0), (-1.0, 0.0), (.6, -1.0), (1.0, -.6))
 UNDER = (0, 1, 3, 4)                   # ... of which these are towards the body
 
 
-def resting(f, sgn, path):
-    """A strand's path with its lower part laid on the clothes, each ring as (middle, half thickness, half width, how far turned, into the body or
-    None). Beside the face the strip is thin from the side and deep from front to back; coming down it turns until it lies flat."""
+def eased(share):
+    """0 to 1, gently at both ends."""
+    share = min(1.0, max(0.0, share))
+    return share * share * (3.0 - 2.0 * share)
+
+
+def finer(path):
+    """The path with no stretch near the clothes longer than REST_STEP."""
     fine = [path[0]]
     for above, below in zip(path, path[1:]):
-        low = below[2] < REST_TOP + .05
-        parts = max(1, math.ceil(math.dist(above[:3], below[:3]) / REST_STEP - 1e-6)) if low else 1
+        near = below[2] < REST_TOP + REST_TURN
+        parts = max(1, math.ceil(math.dist(above[:3], below[:3]) / REST_STEP - 1e-6)) if near else 1
         fine += [tuple(a + (b - a) * k / parts for a, b in zip(above, below)) for k in range(1, parts + 1)]
-    out = []
-    for i, (x, y, z, w, t) in enumerate(fine):
-        down = min(1.0, max(0.0, (REST_TOP + .015 - z) / (REST_TOP + .015 - REST_ALL)))     # not higher: the shoulder is there
-        share = min(1.0, max(0.0, (REST_TOP - z) / (REST_TOP - REST_ALL)))
-        point, inward = Vector((sgn * x, y, z)), None
-        if share:
-            before, after = (Vector((sgn * p[0], p[1], p[2])) for p in (fine[max(i - 1, 0)], fine[min(i + 1, len(fine) - 1)]))
-            on, inward = f.front.bed(point, (after - before).normalized(), w * .6)
-            flat = min(t, w * .5) * .7           # a thick braid is pressed flatter than it hangs
-            hits = [y for y in (f.front.facing(point.x + dx, point.z) for dx in (0.0, w * .5, -w * .5)) if y is not None]
-            target = Vector((point.x, min(hits), point.z)) if hits else on      # straight back onto them: nearest would gather the rings on an edge
-            point = point.lerp(target - inward * (flat + REST_GAP), share)
-            t = t + (flat - t) * share
-        out.append((point, t, w, down, inward))
-    point, t, w, down, inward = out[-1]
-    out[-1] = (point, t * .6, w, down, inward)      # the tip is thin, so that it rests as well
-    return out
+    return fine
+
+
+class Strand:
+    """A strand on its way from beside the face over the collar onto the chest: one ring at each place of its path, moved only to the front or the
+    back until it passes the collar in one bend and lies on what is under it."""
+    def __init__(self, f, sgn, path):
+        self.front = f.front
+        fine = finer(path)
+        self.at = [Vector((sgn * x, y, z)) for x, y, z, _w, _t in fine]
+        self.wide = [w for _x, _y, _z, w, _t in fine]
+        self.turn = [eased((REST_TOP + REST_TURN - z) / (REST_TOP + REST_TURN - REST_ALL)) for _x, _y, z, _w, _t in fine]
+        self.lying = [eased((REST_TOP - z) / (REST_TOP - REST_ALL)) for _x, _y, z, _w, _t in fine]
+        # a thick braid is pressed flatter than it hangs
+        self.thick = [t + (min(t, w * .5) * .7 - t) * turn for (_x, _y, _z, w, t), turn in zip(fine, self.turn)]
+        self.thick[-1] *= .45                                       # the tip is thin, so that it rests as well
+        self.slope = [self.cross_slope(i) for i in range(len(fine))]
+        for _ in range(3):
+            self.slope[1:-1] = [(a + 2 * b + c) / 4 for a, b, c in zip(self.slope, self.slope[1:], self.slope[2:])]
+
+    def cross_slope(self, i):
+        """How much further back the clothes are a step to the side there."""
+        at, reach = self.at[i], self.wide[i] * .7
+        left, right = self.front.facing(at.x - reach, at.z), self.front.facing(at.x + reach, at.z)
+        if left is None or right is None:
+            return 0.0
+        return max(-1.2, min(1.2, (right - left) / (2 * reach)))
+
+    def frame(self, i):
+        """(towards the body, across) of ring i."""
+        along = (self.at[min(i + 1, len(self.at) - 1)] - self.at[max(i - 1, 0)]).normalized()
+        beside = along.cross(Vector(X)).normalized()
+        turn = Matrix.Rotation(math.pi / 2 * self.turn[i], 3, "Z")  # a quarter turn about the upright, from beside the face to flat
+        deep, across = turn @ (along.cross(beside).normalized() * -1), turn @ beside
+        flat = Vector((1.0, self.slope[i], 0.0))
+        flat = (flat - along * flat.dot(along)).normalized()
+        lying = self.lying[i]
+        return deep.lerp(flat.cross(along).normalized(), lying).normalized(), across.lerp(flat, lying).normalized()
+
+    def ring(self, i):
+        return section(self.at[i], self.thick[i], self.wide[i], *self.frame(i), self.lying[i])
+
+    def bound(self, i):
+        """The furthest back the middle of ring i may be with its underside clear of the clothes; None: nothing is under it."""
+        ring = self.ring(i)
+        under = [ring[k] - self.at[i] for k in UNDER] + [(ring[0] + ring[4]) / 2 - self.at[i]]
+        found = []
+        for offset in under:
+            y = self.front.facing(self.at[i].x + offset.x, self.at[i].z + offset.z)
+            if y is not None:
+                found.append(y - REST_GAP - offset.y)
+        return min(found, default=None)
+
+    def settle(self, rounds=40):
+        """Draw the strand taut: each ring towards the line between its neighbours, but never into the clothes nor, once it lies, off them."""
+        for _ in range(rounds):
+            for i in range(1, len(self.at)):
+                if self.at[i].z >= REST_TOP + REST_BEND:
+                    continue
+                bound, y = self.bound(i), self.at[i].y
+                if i < len(self.at) - 1:
+                    above, below = self.at[i - 1], self.at[i + 1]
+                    share = (above.z - self.at[i].z) / max(above.z - below.z, 1e-6)
+                    y = above.y + (below.y - above.y) * min(1.0, max(0.0, share))
+                elif bound is not None:
+                    y = bound                                       # the tip rests
+                if bound is not None:
+                    y = min(y, bound)
+                    if self.lying[i] >= 1.0:
+                        y = max(y, bound - REST_SLACK)
+                self.at[i].y = y
+        return self.bedded([self.ring(i) for i in range(len(self.at))])
+
+    def bedded(self, rings):
+        """The underside of the lying rings let back onto the clothes, so that it follows their curve edge to edge: each corner by no more than the
+        same corner of the rings above and below it, so that no ring is pulled out of line with the next."""
+        room = [[self.room(ring[k]) * lying for k in UNDER] for ring, lying in zip(rings, self.lying)]
+        drops = room
+        for _ in range(2):                                          # evened out along the strand, never past what there is room for
+            drops = [[min(own, sum(values) / len(values)) for own, values in zip(room[i], zip(*drops[max(i - 1, 0):i + 2]))]
+                     for i in range(len(rings))]
+        for ring, back in zip(rings, drops):
+            for k, drop in zip(UNDER, back):
+                ring[k].y += drop
+            ring[2].y += (back[0] + back[-1]) / 2                  # the outer side with it, as thick as before
+        return rings
+
+    def room(self, p):
+        """How far back a corner of the underside can go before it meets the clothes."""
+        y = self.front.facing(p.x, p.z)
+        return 0.0 if y is None else max(0.0, min(REST_REACH, y - REST_GAP - p.y))
 
 
 def mane(f, rows, lie=(), colour=HAIR, curl=.006, off=LIE):
@@ -532,16 +614,6 @@ def section(point, t, w, deep, across, lying):
     return out
 
 
-def bedded(f, ring, deep, t, lying):
-    """The underside of a lying ring put on the clothes themselves (lying: how far, 0 to 1), so that it follows their curve edge to edge."""
-    for k in UNDER:
-        y = f.front.facing(ring[k].x, ring[k].z)
-        if y is not None and abs(y - REST_GAP - ring[k].y) < REST_REACH:
-            ring[k] = ring[k].lerp(Vector((ring[k].x, y - REST_GAP, ring[k].z)), lying)
-    ring[2] = ring[2].lerp((ring[0] + ring[4]) / 2 - deep * (2 * t), lying)     # the outer side as far over the underside as the strand is thick
-    return ring
-
-
 def lock(f, sgn, path, colour=HAIR, rest=False):
     """The curtain beside the face: (x, y, z, half width, half thickness) from the temple down onto the chest, one strip whose rings stand square to it,
     so that no stretch of it is ever seen edge on. The path goes down all the way. rest: what comes down onto the chest lies on the clothes there."""
@@ -554,23 +626,7 @@ def lock(f, sgn, path, colour=HAIR, rest=False):
             rings.append(ellipse(point, t, w, 5, along.cross(across).normalized() * -1, across))
         f.s.loft(rings, colour, lock_weights)
         return
-    laid = resting(f, sgn, path)
-    rings = []
-    for i, (point, t, w, down, inward) in enumerate(laid):
-        along = (laid[min(i + 1, len(laid) - 1)][0] - laid[max(i - 1, 0)][0]).normalized()
-        across = along.cross(Vector(X)).normalized()
-        deep = along.cross(across).normalized() * -1
-        lying = 0.0
-        if down > 0:                                    # turn from beside the face to flat on the chest: a quarter turn about the upright
-            turn = Matrix.Rotation(math.pi / 2 * down, 3, "Z")
-            deep, across = turn @ deep, turn @ across
-        if inward is not None:
-            lying = max(0.0, min(1.0, (REST_TOP - point.z) / (REST_TOP - REST_ALL)))
-            flat = along.cross(inward).normalized()     # across the clothes, on the same hand as it was
-            flat = flat if flat.dot(across) >= 0 else -flat
-            deep = deep.lerp(inward, lying).normalized()
-            across = across.lerp(flat, lying).normalized()
-        rings.append(bedded(f, section(point, t, w, deep, across, lying), deep, t, lying))
+    rings = Strand(f, sgn, path).settle()
 
     def weights(p, i=0):
         share = max(0.0, min(1.0, (p.z - REST_TOP) / HANDOVER + 1.0))        # over a stretch, so that a turned head draws no edge out long

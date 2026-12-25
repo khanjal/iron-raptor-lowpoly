@@ -51,22 +51,24 @@ The suit (`porcelain`), side panels (`truck_blue`), trim (`siding_blue`), soles 
 
 ## The variants
 
-| Id | Who | Height | Outline | Hair | Skin, eyes |
+| Id | Who | Over all | Outline | Hair | Skin, eyes |
 | --- | --- | --- | --- | --- | --- |
-| `GP_Nordic_02` | the Pilot, a woman | 1.95 m | gathered wrists and ankles, wide belt, hair to the waist | long, straight, parted off the middle, a lock over the left shoulder | tan, teal |
-| `GP_Nordic_03` | the Envoy, a man | 2.18 m | tallest and narrowest: collar open round the head, coat tails behind | swept back in one high wave, pale | deep, amber |
-| `GP_Nordic_04` | the Elder, a woman | 1.86 m | wide sleeves, pointed mantle, robe split from the belt, a tall coil | white, drawn up, held by a gold ring | fair, violet |
-| `GP_Nordic_05` | the Scout, a young woman | 1.88 m | cowl, cloak in two tails to the knee | copper braid laid round the head, its end over the right shoulder | pale, green |
-| `GP_Nordic_06` | the Guard, a man | 2.08 m | broadest: shoulder shells, breastplate, shin guards | black, clipped, cut off level on top | dark, teal |
+| `GP_Nordic_02` | the Pilot, a woman | 1.94 m | gathered wrists and ankles, wide belt, hair to the waist | long, straight, parted off the middle, a lock over the left shoulder | tan, teal |
+| `GP_Nordic_03` | the Envoy, a man | 2.20 m | tallest and narrowest: collar open round the head, coat tails behind | swept back in one high wave, pale | deep, amber |
+| `GP_Nordic_04` | the Elder, a woman | 1.94 m | wide sleeves, pointed mantle, robe split from the belt, a tall coil | white, drawn up, held by a gold ring | fair, violet |
+| `GP_Nordic_05` | the Scout, a young woman | 1.87 m | cowl, cloak in two tails to the knee | copper braid laid round the head, its end over the right shoulder | pale, green |
+| `GP_Nordic_06` | the Guard, a man | 2.09 m | broadest: shoulder shells, breastplate, shin guards | black, clipped, cut off level on top | dark, teal |
 | `GP_Nordic_07` | the Robed One, a man | 2.04 m | a column of deep folds to the ankles, flared cuffs, one cloth down the back | long, waved, a gold band round the brow | tan, grey-blue |
-| `GP_Nordic_08` | the Captain, a man | 2.12 m | a short cape on the left shoulder alone, a shell on the right, a sash across with its end hanging, tall boots | swept back to the shoulders, golden | fair, blue |
+| `GP_Nordic_08` | the Captain, a man | 2.13 m | a short cape on the left shoulder alone, a shell on the right, a sash across with its end hanging, tall boots | swept back to the shoulders, golden | fair, blue |
 | `GP_Nordic_09` | the Healer, a woman | 1.90 m | long open coat to the shins, a flat instrument on the left wrist | short, cut to the jaw, ashen | dark, amber |
+
+"Over all" is the model as it stands, hair and soles included (the manifest's height); each is scaled by the crown of its head, so the Elder, whose coil stands on top, is head for head the shortest.
 
 **The Robed One is not a bathrobe:** no lapels, no tie, no belt ends. The gown is gathered under the chest and falls in folds that deepen downwards (ridges and valleys in two shades of white), with a broad gold collar, a gold hem, and a drape down the back.
 
 ## How the variants are built
 
-- `art/scripts/nordic_body.py` takes a `Look` (the face: widths, jaw, chin, cheeks, nose, lids, brows, lips, swatches), a `Build` (torso, arm and leg rows, neck, hands, feet), a hair function and a clothes function. The defaults are `GP_Nordic_01`, whose mesh is unchanged.
+- `art/scripts/nordic_body.py` takes a `Look` (the face: widths, jaw, chin, cheeks, nose, lids, brows, lips, swatches), a `Build` (torso, arm and leg rows, neck, hands, feet), a hair function and a clothes function. The defaults are `GP_Nordic_01`, whose mesh changed only in its eyes: the lids, and eye rims drawn level.
 - `art/scripts/nordic_hair.py`: one function per style. `art/scripts/nordic_wear.py`: one function per outfit, drawn from the figure's measurements, so any Nordic can wear any of them. `art/scripts/nordic_people.py`: the cast.
 - One mesh each, the shared skeleton and clips, one uniform scale to the height (to the crown of the skull, without the hair).
 - What is worn is one surface where it can be: shells, cuffs and gathers are places where it stands further out, and nothing under it is drawn.

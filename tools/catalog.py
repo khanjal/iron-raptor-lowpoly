@@ -858,14 +858,28 @@ NORDIC_SKIN = {"Fair skin": ("skin", "#B57563"), "Tan skin": ("skin_tan", "#9C5E
 
 def _nordic_paints(parts, clothes=NORDIC_SUITS, brow="hair_blond", lips="skin_tan", without=()):
     """One Nordic's paints: `parts` {part: swatch or swatches}, the clothing ones first, then "Hair" and "Skin". clothes: {preset: one colour for
-    each clothing part}; brow and lips: the swatches that follow the hair and the skin (brow None: the brows are the hair's own swatch); without: hair
+    each clothing swatch, part by part}; brow and lips: the swatches that follow the hair and the skin (brow None: the brows are the hair's own swatch); without: hair
     presets that are the colour it already has."""
     zones = [part for part in parts if part not in ("Hair", "Skin")]
-    presets = {name: {"set": dict(zip(zones, colours, strict=True))} for name, colours in clothes.items()}
+    presets = {name: _by_parts({zone: parts[zone] for zone in zones}, colours) for name, colours in clothes.items()}
     presets.update({name: {"set": {"Hair": hair}, **({"also": {brow: brows}} if brow else {})}
                     for name, (hair, brows) in NORDIC_HAIR.items() if name not in without})
     presets.update({name: {"set": {"Skin": skin}, "also": {lips: mouth}} for name, (skin, mouth) in NORDIC_SKIN.items() if skin != parts["Skin"]})
     return {"base": "As drawn", "parts": parts, "presets": presets, "chip": "changed"}
+
+
+def _by_parts(zones, colours):
+    """One preset of clothes from a colour for every swatch of `zones`, in order: a part takes its first swatch's colour, and a further swatch of it keeps
+    a shade of its own."""
+    shades = iter(colours)
+    chosen, also = {}, {}
+    for part, swatches in zones.items():
+        first, *others = (swatches,) if isinstance(swatches, str) else swatches
+        chosen[part] = next(shades)
+        also.update({swatch: next(shades) for swatch in others})
+    if next(shades, None) is not None:
+        raise ValueError(f"more colours than swatches in {zones}")
+    return {"set": chosen, **({"also": also} if also else {})}
 
 
 def _nordic_others():
@@ -881,33 +895,40 @@ def _nordic_others():
         clothes(Gray_and_orange=("#9AA1A8", "#C4622D", "#3C4046", "#25272B"), Olive=("#7F8B5E", "#3F4A2E", "#B98F3E", "#2A2A22"),
                 White_and_red=("#DADDE0", "#8E2F2F", "#4A4F57", "#33363B")), brow="wood_dark", lips="terracotta")
     PAINTS["GP_Nordic_03"] = _nordic_paints(
-        {**zones("Coat, Trim, Underlayer and boots, Lining", "alien_violet", "grape_purple", "alien_dark", "shadow"), "Hair": "porcelain", "Skin": "skin_deep"},
-        clothes(Midnight_blue=("#2F4674", "#8FAEC4", "#151C2E", "#1B2847"), Wine_red=("#7A2E3B", "#C9A45C", "#2A171B", "#4A1C25"),
-                Ivory=("#E6DFCC", "#B98F3E", "#6A5A45", "#9C8A66")), brow="hair_grey", lips="skin_dark", without=("Platinum hair",))
+        {**zones("Coat, Trim, Underlayer and boots, Lining and soles", "alien_violet", "grape_purple", "alien_dark", ("black", "rubber")), "Hair": "porcelain",
+         "Skin": "skin_deep"},
+        clothes(Midnight_blue=("#2F4674", "#8FAEC4", "#151C2E", "#1B2847", "#10141F"), Wine_red=("#7A2E3B", "#C9A45C", "#2A171B", "#4A1C25", "#1E1214"),
+                Ivory=("#E6DFCC", "#B98F3E", "#6A5A45", "#9C8A66", "#3A3128")), brow="hair_grey", lips="skin_dark", without=("Platinum hair",))
     PAINTS["GP_Nordic_04"] = _nordic_paints(
-        {**zones("Robe, Mantle and trim, Underlayer, Soles", "book_green", "alien_gold", "roof_green", "rubber"), "Hair": "egg_white", "Skin": "skin"},
+        {**zones("Robe, Mantle and trim, Underlayer and accessories, Soles", "book_green", "alien_gold", "roof_green", "rubber"), "Hair": "egg_white", "Skin": "skin"},
         clothes(Blue_and_silver=("#33517E", "#C3CAD3", "#1D2F4A", "#22252B"), Rust_and_cream=("#9A4A2A", "#E8DCBB", "#5A2C1C", "#2A211C"),
                 Gray_and_violet=("#7C7F88", "#8C6FB0", "#44464E", "#222327")), brow="hair_grey", lips="fabric_pink", without=("White hair",))
     PAINTS["GP_Nordic_05"] = _nordic_paints(
-        {**zones("Tunic, Cloak, Suit, Trim", "siding_grey", "trailer_teal", "alien_dark", "roof_green"), "Hair": "copper", "Skin": "skin_pale"},
-        clothes(Forest=("#8C7A52", "#3F5E36", "#2B2A1F", "#22361E"), Desert=("#D2B989", "#B5733F", "#5A4431", "#7A4A2A"),
-                Night=("#4A4F5E", "#232A3D", "#14161D", "#0F1320")), brow="rust", lips="pink", without=("Copper hair",))
+        {**zones("Tunic, Cloak, Suit and accessories, Trim and lining", "siding_grey", "trailer_teal", ("alien_dark", "rubber", "black"), "roof_green"),
+         "Hair": "copper", "Skin": "skin_pale"},
+        clothes(Forest=("#8C7A52", "#3F5E36", "#2B2A1F", "#3A2E1E", "#221A10", "#22361E"),
+                Desert=("#D2B989", "#B5733F", "#5A4431", "#6B4A2E", "#3A2A1C", "#7A4A2A"),
+                Night=("#4A4F5E", "#232A3D", "#14161D", "#1A1C24", "#0A0C12", "#0F1320")), brow="rust", lips="pink", without=("Copper hair",))
     PAINTS["GP_Nordic_06"] = _nordic_paints(
         {**zones("Armor, Suit and boots, Armor trim, Soles", "office_grey", "alien_dark", "metal_dark", "rubber"), "Hair": "hair_black", "Skin": "skin_dark"},
         clothes(Gold_armor=("#C7A24C", "#2A2622", "#6E5524", "#1E1B17"), White_armor=("#E4E7EA", "#3A414C", "#7A828C", "#2A2D33"),
                 Blue_armor=("#3E5F93", "#141A2A", "#B9C4D0", "#0E1220")), brow=None, lips="skin_tan")
     PAINTS["GP_Nordic_07"] = _nordic_paints(
-        {**zones("Robe, Folds, Trim, Lining", "paper", "cream", "gold", "straw"), "Hair": "hair_blond", "Skin": "skin_tan"},
-        clothes(Blue=("#5F7FB0", "#4C6A99", "#D5DCE5", "#2E4570"), Rose=("#D9A6A6", "#C48C8E", "#EFE2C8", "#8A4A55"),
-                Charcoal=("#4A4C52", "#3B3D42", "#B98F3E", "#26272B")), brow="wood_dark", lips="skin_dark")
+        {**zones("Robe, Trim and shoes, Lining and underlayer, Soles", ("paper", "cream"), ("gold", "alien_gold"), ("straw", "porcelain"), "rubber"),
+         "Hair": "hair_blond", "Skin": "skin_tan"},
+        clothes(Blue=("#5F7FB0", "#4C6A99", "#D5DCE5", "#2E4570", "#2E4570", "#C9D2DE", "#1B2236"),
+                Rose=("#D9A6A6", "#C48C8E", "#EFE2C8", "#8A4A55", "#8A4A55", "#EFE2C8", "#3A2226"),
+                Charcoal=("#4A4C52", "#3B3D42", "#B98F3E", "#2E2F33", "#26272B", "#5A5C62", "#18191C")), brow="wood_dark", lips="skin_dark")
     PAINTS["GP_Nordic_08"] = _nordic_paints(
-        {**zones("Uniform, Panel, Sash, Trim and cape", "truck_blue", "fabric_blue", "straw", "screen"), "Hair": "golden", "Skin": "skin"},
-        clothes(Crimson=("#8E2F33", "#B0494B", "#E1C16E", "#3A1416"), Forest=("#2F5A45", "#4A7C62", "#D9D2B8", "#16301F"),
-                Graphite=("#4B4F56", "#6C7179", "#C9CED6", "#1E2024")), brow="wood_dark", lips="skin_dark", without=("Golden hair",))
+        {**zones("Uniform, Sash and lining, Cape and accessories, Soles", ("truck_blue", "fabric_blue"), "straw", "screen", "rubber"),
+         "Hair": "golden", "Skin": "skin"},
+        clothes(Crimson=("#8E2F33", "#B0494B", "#E1C16E", "#3A1416", "#220C0E"), Forest=("#2F5A45", "#4A7C62", "#D9D2B8", "#16301F", "#0E1C12"),
+                Graphite=("#4B4F56", "#6C7179", "#C9CED6", "#1E2024", "#101114")), brow="wood_dark", lips="skin_dark", without=("Golden hair",))
     PAINTS["GP_Nordic_09"] = _nordic_paints(
-        {**zones("Coat, Trim, Suit, Boots", "enamel_white", "siding_blue", "trailer_teal", "grey_suit"), "Hair": "horn_cream", "Skin": "skin_dark"},
-        clothes(Sand=("#E5D6B4", "#B98F3E", "#7A5E3C", "#4E3E2C"), Green=("#D5E4D4", "#5E8F6A", "#2F5A45", "#24362B"),
-                Dark=("#3B4252", "#8FAEC4", "#232A36", "#14171F")), brow="hair_black", lips="meat_red")
+        {**zones("Coat, Trim and lining, Suit, Boots and soles", "enamel_white", "siding_blue", "trailer_teal", ("grey_suit", "rubber")), "Hair": "horn_cream",
+         "Skin": "skin_dark"},
+        clothes(Sand=("#E5D6B4", "#B98F3E", "#7A5E3C", "#4E3E2C", "#2E2418"), Green=("#D5E4D4", "#5E8F6A", "#2F5A45", "#24362B", "#16221A"),
+                Dark=("#3B4252", "#8FAEC4", "#232A36", "#14171F", "#0C0E12")), brow="hair_black", lips="meat_red")
 
 
 PAINTS["GP_Nordic_01"] = _nordic_paints({"Suit": "porcelain", "Side panels": "truck_blue", "Trim": "siding_blue", "Soles": "metal_dark",

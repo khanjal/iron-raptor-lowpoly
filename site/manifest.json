@@ -108221,7 +108221,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2848,
+   "triangles": 2888,
    "size": [
     0.863,
     1.942,
@@ -108573,9 +108573,12 @@
      "hex": "#3A3F4A"
     },
     {
-     "part": "Lining",
-     "swatch": 44,
-     "hex": "#15131A"
+     "part": "Lining and soles",
+     "swatch": 7,
+     "hex": "#1B1B1E",
+     "with": [
+      15
+     ]
     },
     {
      "part": "Hair",
@@ -108601,8 +108604,12 @@
       "81": "#2F4674",
       "121": "#8FAEC4",
       "84": "#151C2E",
-      "44": "#1B2847"
-     }
+      "7": "#1B2847",
+      "15": "#10141F"
+     },
+     "also": [
+      15
+     ]
     },
     {
      "name": "Wine red clothes",
@@ -108611,8 +108618,12 @@
       "81": "#7A2E3B",
       "121": "#C9A45C",
       "84": "#2A171B",
-      "44": "#4A1C25"
-     }
+      "7": "#4A1C25",
+      "15": "#1E1214"
+     },
+     "also": [
+      15
+     ]
     },
     {
      "name": "Ivory clothes",
@@ -108621,8 +108632,12 @@
       "81": "#E6DFCC",
       "121": "#B98F3E",
       "84": "#6A5A45",
-      "44": "#9C8A66"
-     }
+      "7": "#9C8A66",
+      "15": "#3A3128"
+     },
+     "also": [
+      15
+     ]
     },
     {
      "name": "Golden hair",
@@ -108813,7 +108828,7 @@
      "hex": "#C9A94A"
     },
     {
-     "part": "Underlayer",
+     "part": "Underlayer and accessories",
      "swatch": 91,
      "hex": "#3F5F46"
     },
@@ -108966,11 +108981,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2816,
+   "triangles": 2826,
    "size": [
     0.832,
     1.866,
-    0.39
+    0.317
    ],
    "glb": "models/GP_Nordic_05.glb",
    "thumb": "thumbs/GP_Nordic_05.png",
@@ -109058,12 +109073,16 @@
      "hex": "#5FA5A0"
     },
     {
-     "part": "Suit",
+     "part": "Suit and accessories",
      "swatch": 84,
-     "hex": "#3A3F4A"
+     "hex": "#3A3F4A",
+     "with": [
+      15,
+      7
+     ]
     },
     {
-     "part": "Trim",
+     "part": "Trim and lining",
      "swatch": 91,
      "hex": "#3F5F46"
     },
@@ -109091,8 +109110,14 @@
       "88": "#8C7A52",
       "89": "#3F5E36",
       "84": "#2B2A1F",
+      "15": "#3A2E1E",
+      "7": "#221A10",
       "91": "#22361E"
-     }
+     },
+     "also": [
+      15,
+      7
+     ]
     },
     {
      "name": "Desert clothes",
@@ -109101,8 +109126,14 @@
       "88": "#D2B989",
       "89": "#B5733F",
       "84": "#5A4431",
+      "15": "#6B4A2E",
+      "7": "#3A2A1C",
       "91": "#7A4A2A"
-     }
+     },
+     "also": [
+      15,
+      7
+     ]
     },
     {
      "name": "Night clothes",
@@ -109111,8 +109142,14 @@
       "88": "#4A4F5E",
       "89": "#232A3D",
       "84": "#14161D",
+      "15": "#1A1C24",
+      "7": "#0A0C12",
       "91": "#0F1320"
-     }
+     },
+     "also": [
+      15,
+      7
+     ]
     },
     {
      "name": "Platinum hair",
@@ -109464,7 +109501,7 @@
    "size": [
     0.95,
     2.04,
-    0.451
+    0.507
    ],
    "glb": "models/GP_Nordic_07.glb",
    "thumb": "thumbs/GP_Nordic_07.png",
@@ -109544,22 +109581,31 @@
     {
      "part": "Robe",
      "swatch": 77,
-     "hex": "#F0EBDD"
+     "hex": "#F0EBDD",
+     "with": [
+      33
+     ]
     },
     {
-     "part": "Folds",
-     "swatch": 33,
-     "hex": "#E9DCC0"
-    },
-    {
-     "part": "Trim",
+     "part": "Trim and shoes",
      "swatch": 27,
-     "hex": "#D4AF37"
+     "hex": "#D4AF37",
+     "with": [
+      83
+     ]
     },
     {
-     "part": "Lining",
+     "part": "Lining and underlayer",
      "swatch": 10,
-     "hex": "#D9B957"
+     "hex": "#D9B957",
+     "with": [
+      59
+     ]
+    },
+    {
+     "part": "Soles",
+     "swatch": 15,
+     "hex": "#2E2E32"
     },
     {
      "part": "Hair",
@@ -109585,8 +109631,16 @@
       "77": "#5F7FB0",
       "33": "#4C6A99",
       "27": "#D5DCE5",
-      "10": "#2E4570"
-     }
+      "83": "#2E4570",
+      "10": "#2E4570",
+      "59": "#C9D2DE",
+      "15": "#1B2236"
+     },
+     "also": [
+      33,
+      83,
+      59
+     ]
     },
     {
      "name": "Rose clothes",
@@ -109595,8 +109649,16 @@
       "77": "#D9A6A6",
       "33": "#C48C8E",
       "27": "#EFE2C8",
-      "10": "#8A4A55"
-     }
+      "83": "#8A4A55",
+      "10": "#8A4A55",
+      "59": "#EFE2C8",
+      "15": "#3A2226"
+     },
+     "also": [
+      33,
+      83,
+      59
+     ]
     },
     {
      "name": "Charcoal clothes",
@@ -109605,8 +109667,16 @@
       "77": "#4A4C52",
       "33": "#3B3D42",
       "27": "#B98F3E",
-      "10": "#26272B"
-     }
+      "83": "#2E2F33",
+      "10": "#26272B",
+      "59": "#5A5C62",
+      "15": "#18191C"
+     },
+     "also": [
+      33,
+      83,
+      59
+     ]
     },
     {
      "name": "Platinum hair",
@@ -109798,22 +109868,25 @@
     {
      "part": "Uniform",
      "swatch": 40,
-     "hex": "#2F5F8F"
+     "hex": "#2F5F8F",
+     "with": [
+      63
+     ]
     },
     {
-     "part": "Panel",
-     "swatch": 63,
-     "hex": "#56708F"
-    },
-    {
-     "part": "Sash",
+     "part": "Sash and lining",
      "swatch": 10,
      "hex": "#D9B957"
     },
     {
-     "part": "Trim and cape",
+     "part": "Cape and accessories",
      "swatch": 61,
      "hex": "#1E2A33"
+    },
+    {
+     "part": "Soles",
+     "swatch": 15,
+     "hex": "#2E2E32"
     },
     {
      "part": "Hair",
@@ -109839,8 +109912,12 @@
       "40": "#8E2F33",
       "63": "#B0494B",
       "10": "#E1C16E",
-      "61": "#3A1416"
-     }
+      "61": "#3A1416",
+      "15": "#220C0E"
+     },
+     "also": [
+      63
+     ]
     },
     {
      "name": "Forest clothes",
@@ -109849,8 +109926,12 @@
       "40": "#2F5A45",
       "63": "#4A7C62",
       "10": "#D9D2B8",
-      "61": "#16301F"
-     }
+      "61": "#16301F",
+      "15": "#0E1C12"
+     },
+     "also": [
+      63
+     ]
     },
     {
      "name": "Graphite clothes",
@@ -109859,8 +109940,12 @@
       "40": "#4B4F56",
       "63": "#6C7179",
       "10": "#C9CED6",
-      "61": "#1E2024"
-     }
+      "61": "#1E2024",
+      "15": "#101114"
+     },
+     "also": [
+      63
+     ]
     },
     {
      "name": "Platinum hair",
@@ -109962,7 +110047,7 @@
    "size": [
     0.841,
     1.896,
-    0.37
+    0.419
    ],
    "glb": "models/GP_Nordic_09.glb",
    "thumb": "thumbs/GP_Nordic_09.png",
@@ -110045,7 +110130,7 @@
      "hex": "#F2F2EE"
     },
     {
-     "part": "Trim",
+     "part": "Trim and lining",
      "swatch": 86,
      "hex": "#8FAEC4"
     },
@@ -110055,9 +110140,12 @@
      "hex": "#5FA5A0"
     },
     {
-     "part": "Boots",
+     "part": "Boots and soles",
      "swatch": 26,
-     "hex": "#5A5F66"
+     "hex": "#5A5F66",
+     "with": [
+      15
+     ]
     },
     {
      "part": "Hair",
@@ -110083,8 +110171,12 @@
       "68": "#E5D6B4",
       "86": "#B98F3E",
       "89": "#7A5E3C",
-      "26": "#4E3E2C"
-     }
+      "26": "#4E3E2C",
+      "15": "#2E2418"
+     },
+     "also": [
+      15
+     ]
     },
     {
      "name": "Green clothes",
@@ -110093,8 +110185,12 @@
       "68": "#D5E4D4",
       "86": "#5E8F6A",
       "89": "#2F5A45",
-      "26": "#24362B"
-     }
+      "26": "#24362B",
+      "15": "#16221A"
+     },
+     "also": [
+      15
+     ]
     },
     {
      "name": "Dark clothes",
@@ -110103,8 +110199,12 @@
       "68": "#3B4252",
       "86": "#8FAEC4",
       "89": "#232A36",
-      "26": "#14171F"
-     }
+      "26": "#14171F",
+      "15": "#0C0E12"
+     },
+     "also": [
+      15
+     ]
     },
     {
      "name": "Platinum hair",
