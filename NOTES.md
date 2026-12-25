@@ -907,7 +907,9 @@ The ten dogs have Sit, LieDown (once; it starts on Sit's first pose and ends on 
 | Fox | 8 | round eye |
 
 - The cats' eyes are colour in the head, so their lids are skins 4 mm proud that follow the head's surface, in the eye's almond and slant; on a slanted one a corner passes up to 1 mm above where it shuts. The farm animals' lids go out as far as the further of the two eyes (`lids_proudest`), and dome further over the wide eyes (`lid_over`). The calico's lids differ, as its two sides do.
-- **Not done:** clips that shut them (the farm animals and cats have none for resting). There is no calf, lamb or kid model. On black fur (tuxedo, Siamese mask, sheep) the dark lash line barely shows. A half shut lid stands as a separate shape above the eye on the cats.
+- **The lash line shows in every coat:** it is a swatch of its own on each of these animals (`tash_black` on a light lid, `teddy` or `fur_grey` on a dark one, each side of the calico its own), and a paint that turns a lid dark or light gives the line the other one (`catalog.LASHES`; 15 apart in CIE L* at least). A colour of one's own for the coat does not move it. The dogs keep their `rubber` line.
+- The shut lids of the tuxedo, calico and Siamese are lit as the head under them (custom normals), so no lighter disc stands in the dark fur.
+- **Not done:** clips that shut them (the farm animals and cats have none for resting). There is no calf, lamb or kid model. A half shut lid stands as a separate shape above the eye on the cats.
 - The same rebuild: the tail is raised off the floor by the least angle, not in steps of 2 degrees (the tip ticked); points cut into a coat for its markings no longer count as the lowest point, so the merle collie has exactly the plain collie's clips.
 
 ## Farm clips, third batch: goat, sheep and pig (2026-12-23)

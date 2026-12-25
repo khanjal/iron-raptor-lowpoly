@@ -116,6 +116,28 @@ def _ring(ctx, seats, e):
     return seen
 
 
+def _lash(fur, e):
+    """The swatch of the shut eye's line. e["lash"] is (the dark one, the light one for a lid too dark to show it): swatches of no other part of the
+    animal, so that a coat preset can give the line another colour with the lid's (catalog.PAINTS "also"). The dogs have no lash of their own."""
+    if "lash" not in e:
+        return "rubber"
+    dark, light = e["lash"]
+    return dark if _bright(fur) else light
+
+
+def _as_the_head(obj, at, n, shift, tree):
+    """Light each face of a lid as the face of the head it shuts over is lit, so a shut lid in dark fur does not stand out as a lighter disc."""
+    from mathutils import Matrix
+    side = _axes(n)[0]
+    shut = Matrix.Rotation(math.radians(CLOSE), 3, side)
+    normals = []
+    for face in obj.data.polygons:
+        _, normal, _, _ = tree.find_nearest(at + shut @ (face.center - (at - n * shift)))
+        normals += [(shut.inverted() @ (normal if normal.dot(n) > 0 else -normal)).normalized()] * face.loop_total
+        face.use_smooth = True
+    obj.data.normals_split_custom_set(normals)
+
+
 def _fur(ctx, seats, e):
     """{side: the lid's palette colour}. One colour for the pair, the commonest light one round the eyes (a twisted face can put a marking's edge a
     little differently on the two sides), or the commonest of any where the face round the eyes is black (e["any_fur"]); a coat that really differs (e["own_fur"], a patch over one eye) has each lid in the colour round its eye."""
@@ -147,10 +169,12 @@ def make(ctx, seats, e):
     for s, name in NAMES.items():
         at, n = (middle, facing) if s > 0 else (_mirror(middle), _mirror(facing))
         _bone(ctx.rig, name, at, n, shift)
-        ctx.make(name, lambda bm, s=s, at=at, n=n: _cap(bm, at, n, shift, e, s, tree), _colours(fur[s]), [name], sub=0, smooth=False)
+        cap = ctx.make(name, lambda bm, s=s, at=at, n=n: _cap(bm, at, n, shift, e, s, tree), _colours(fur[s], _lash(fur[s], e)), [name], sub=0, smooth=False)
+        if e.get("lit_as_head"):
+            _as_the_head(cap, at, n, shift, tree)
 
 
-def _colours(fur):
-    """The colour of each face in the order _cap makes them: the lash line's strip (the second) is dark, the rest the fur's."""
-    colours = iter(["rubber" if row == 1 else fur for row in range(len(ROWS) - 1) for _ in ACROSS[1:]])
+def _colours(fur, lash):
+    """The colour of each face in the order _cap makes them: the lash line's strip (the second) is the lash's, the rest the fur's."""
+    colours = iter([lash if row == 1 else fur for row in range(len(ROWS) - 1) for _ in ACROSS[1:]])
     return lambda _centre, _normal: next(colours)

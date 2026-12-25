@@ -7,6 +7,7 @@ import json
 import math
 import sys
 import unittest
+from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -16,6 +17,7 @@ from fastskin import Skinning  # noqa: E402
 from peoplerig import ROOT, Skinned, surfaces  # noqa: E402
 from tests.test_dog_rest import DOGS  # noqa: E402
 from tests.test_planted_feet import depth  # noqa: E402
+from tools.paints import palette_entries  # noqa: E402
 
 CLOSE = -160.0                 # degrees, about each lid bone's +X
 BONES = ("eyelid_l", "eyelid_r")
@@ -172,6 +174,15 @@ def off_line(point, at, way):
     return math.sqrt(max(0.0, dot(v, v) - along * along)) if along > 0.0 else math.inf
 
 
+LASH_APART = 15.0              # CIE L*: how far the shut eye's line is from its lid in lightness, in every coat
+
+
+def lightness(colour):
+    linear = [c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in (int(colour[i:i + 2], 16) / 255 for i in (1, 3, 5))]
+    y = dot((0.2126, 0.7152, 0.0722), linear)
+    return 116 * y ** (1 / 3) - 16 if y > 0.008856 else 903.3 * y
+
+
 class Eyelids(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -180,6 +191,24 @@ class Eyelids(unittest.TestCase):
         for aid, model in cls.models.items():
             height = max(p[1] for p in model.points)
             cls.eyes[aid] = Eyes(model, max(1.0, height / 0.759), ASSETS[aid]["eyelids"]["shift"], OTHERS.get(aid), aid in PAINTED)
+
+    def test_in_every_coat_the_lash_line_shows(self):
+        entries = palette_entries()
+        names = [name for name, _ in entries]
+        for aid in OTHERS:
+            model = self.models[aid]
+            lids = [n for n, f in enumerate(model.faces) if model.lead[f[0]] in BONES]
+            lines = set()
+            for bone in BONES:
+                colours = Counter(model.swatches[n] for n in lids if model.lead[model.faces[n][0]] == bone)
+                (lid, _), (lash, _) = colours.most_common()
+                lines.add(lash)
+                for preset in ASSETS[aid]["paints"]:
+                    shown = [lightness(preset["swap"].get(str(names.index(n)), entries[names.index(n)][1])) for n in (lid, lash)]
+                    with self.subTest(aid, bone=bone, preset=preset["name"]):
+                        self.assertGreaterEqual(abs(shown[0] - shown[1]), LASH_APART)
+            with self.subTest(aid):                                       # a swatch of its own, so a preset can recolour it
+                self.assertFalse(lines & {model.swatches[n] for n in range(len(model.faces)) if n not in set(lids)})
 
     def test_each_lid_has_a_bone_under_the_head(self):
         for aid, model in self.models.items():

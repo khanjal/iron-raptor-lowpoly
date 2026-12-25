@@ -974,6 +974,25 @@ PAINTS.update({f"NT_{kind}": spec for spec, kinds in (
     (_NT_TAIL, ("BracketFungus_02",)), (_NT_GIANT, ("Puffball_01",)), (_NT_PUFFS, ("Puffball_02",)),
     (_NT_HONEY, ("MushroomCluster_01",)), (_NT_INK, ("MushroomCluster_02",))) for kind in kinds})
 
+# The eyelids' lash lines (art/scripts/pet_lids.py) are swatches of their own: a preset that turns a lid dark gives its line a light colour, and one that
+# turns a dark lid light gives it the dark one
+LASHES = {
+    "GN_Horse_faceted_01": {"Black": {"tash_black": "teddy"}},
+    "GN_Cow_faceted_01": {"Black": {"tash_black": "fur_grey"}},
+    "GN_Pig_faceted_01": {"Black": {"tash_black": "teddy"}},
+    "GN_Goat_faceted_01": {"Black and white": {"tash_black": "teddy"}, "Black": {"tash_black": "teddy"}, "Chocolate": {"tash_black": "teddy"}},
+    "GN_Sheep_faceted_01": {"White face": {"teddy": "tash_black"}},
+    "GN_Fox_faceted_01": {"Silver": {"tash_black": "fur_grey"}},
+    "GN_CatTabby_faceted_01": {"Black": {"tash_black": "fur_grey"}},
+    "GN_CatTuxedo_faceted_01": {"Gray and white": {"fur_grey": "tash_black"}, "Orange and white": {"fur_grey": "tash_black"}, BROWN_AND_WHITE: {"fur_grey": "tash_black"}, "Lilac and white": {"fur_grey": "tash_black"}},
+    "GN_CatCalico_faceted_01": {"Dilute calico": {"fur_grey": "tash_black"}, BLACK_AND_WHITE: {"tash_black": "fur_grey"}},
+    "GN_CatSiamese_faceted_01": {"Chocolate point": {"teddy": "tash_black"}, "Blue point": {"teddy": "tash_black"}, "Lilac point": {"teddy": "tash_black"}, "Flame point": {"teddy": "tash_black"}},
+    "GN_CatKitten_faceted_01": {"Black": {"tash_black": "fur_grey"}},
+}
+for _model, _presets in LASHES.items():
+    for _name, _also in _presets.items():
+        PAINTS[_model]["presets"][_name].setdefault("also", {}).update(_also)
+
 # nature: wild plants, cacti and tumbleweeds (same form as the fungi)
 _NT_FERN = _fungus("Green", ("Autumn", "Dry"), ("Fronds", "plant_green", "golden", "tan"),
                    ("Ribs and undersides", "corn_leaf", "straw", "wood_light"), ("Crown", "brown_coat", "dark_brown", "fabric_brown"))

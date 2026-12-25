@@ -29,7 +29,7 @@ NOT_FUR = {"DeerDoe": DEER, "DeerBuck": DEER, "DeerFawn": DEER,
            "DogRetriever": DOG, "DogBeagle": DOG, "DogBulldog": {**DOG, NOSE: 2.6}, "DogDachshund": DOG, "DogStray": DOG,
            "DogShepherd": {**DOG, "grey_suit": 0.1},                                              # the mouth's line on the black muzzle
            "CatTuxedo": {**CAT, "paint_yellow": 0.3}, "CatCalico": {**CAT, "corn_green": 0.3},
-           "CatSiamese": {**CAT, NOSE: 0.5, "tile_blue": 0.4}, "CatKitten": {**CAT, NOSE: 0.8, "tile_blue": 0.5},      # (the redrawn faces: larger eyes; the eye rims, the mouth line, the lash lines)
+           "CatSiamese": {**CAT, "tile_blue": 0.4}, "CatKitten": {**CAT, NOSE: 0.8, "tile_blue": 0.5},      # (the redrawn faces: larger eyes; the eye rims, the mouth line, the lash lines)
            "Horse": {HOOF: 3.2, NOSE: 2.5, "shadow": 0.8, "paint_white": 0.9, GLINT: 0.1},    # hooves, nose, eyes, the blaze
            "Cow": {HOOF: 8.5, "horn_cream": 1.2, NOSE: 0.5, "bark": 0.3, "fabric_pink": 0.6, GLINT: 0.1},    # hooves, horns, nose, eyes, ears' insides
            "Pig": {HOOF: 6.0, NOSE: 0.6, "rust_dark": 0.4, GLINT: 0.1},
@@ -37,6 +37,10 @@ NOT_FUR = {"DeerDoe": DEER, "DeerBuck": DEER, "DeerFawn": DEER,
            "Sheep": {HOOF: 5.7, "metal_dark": 0.8, NOSE: 0.4, "pink": 0.3, "paint_yellow": 0.3, "shadow": 0.1, GLINT: 0.1},
            "ChickenHen": {"straw": 11.5, "cloth_red": 1.5, "paint_white": 0.6, "shadow": 0.3},    # legs and beak, comb, eyes
            "Fox": {NOSE: 0.8, "paint_yellow": 0.4, MOUTH: 0.1, GLINT: 0.1}}
+
+
+# the eyelids' lash lines, swatches of their own (catalog.LASHES)
+LASH = {"tash_black": 0.5, "fur_grey": 0.5, "teddy": 0.5}
 
 
 # what the model as built may show besides: a bay's ears are brown, and every other coat paints them
@@ -73,6 +77,8 @@ class CoatPaints(unittest.TestCase):
             named = {entries[i][0] for part in parts for i in (part["swatch"], *part.get("with", ()))}
             area = paints.surface_by_swatch(ROOT / "site" / "models" / f"{model}.glb")
             total = sum(area.values())
+            if not animal.startswith("Dog"):
+                allowed = {**LASH, **allowed}
             for preset in presets:
                 kept = allowed if preset["swap"] else {**allowed, **AS_BUILT.get(animal, {})}
                 with self.subTest(animal, preset=preset["name"]):
