@@ -909,7 +909,7 @@ class RescueMoving(unittest.TestCase):
             rod = f"RamRod_{side}"
             end = min((p for t in parts[rod] for p in t), key=lambda p: p[1])
             lug = [doc[f"Ram_{side}"]["pivot"][0], end[1], doc[f"Ram_{side}"]["follow"]["pin"][2]]
-            self.assertEqual(lug[0] * sign > 0, True)
+            self.assertTrue(lug[0] * sign > 0)
             for share in (0.0, 0.5, 1.0):
                 gap = math.dist(rod_end(doc, side, lug, share), turned(lug, bed["pivot"], "x", bed["limit"] * share))
                 self.assertLess(gap, 0.01, f"{rod} at {share}: {gap:.3f} m off its pin")
