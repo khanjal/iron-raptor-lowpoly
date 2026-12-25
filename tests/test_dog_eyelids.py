@@ -36,6 +36,8 @@ ROLLED = tuple(a for a in OTHERS if a not in PAINTED)      # eyes that stand out
 ASSETS = {a["id"]: a for a in json.loads((ROOT / "site" / "manifest.json").read_text(encoding="utf-8"))["assets"] if a["id"] in (*DOGS, *OTHERS)}
 LID_TRIANGLES = 96             # both lids
 ROLLED_TRIANGLES = 320         # the most both lids of a farm animal or the fox may have
+PAINTED_TRIANGLES = 190        # and those of a cat
+THIN = 0.0001                  # m: no triangle of a cat's or a rolled lid is lower than this
 SHUTTING = 0.7                 # of LieDown: the eyes are still open here
 SHELL = 0.001                  # metres: how far off the face a painted eye's shut lid may stand
 SKIN = 0.0001                  # metres: a point of a hidden lid may lie this far proud of the skin
@@ -66,6 +68,9 @@ SLIVER = 2e-6                  # m2 of a shut eye that may show from there
 # the skin hid less of the rim, for both sides
 OPEN_EYE = {"GN_Horse_faceted_01": (3497, None, 0), "GN_Cow_faceted_01": (3446, "bark", 1285), "GN_Pig_faceted_01": (1531, "fabric_pink", 672),
             "GN_Goat_faceted_01": (1365, "paint_yellow", 635), "GN_Sheep_faceted_01": (978, "paint_yellow", 390), "GN_Fox_faceted_01": (689, "paint_yellow", 257)}
+FIXED_LIDS = ("GN_Horse_faceted_01", "GN_Cow_faceted_01", "GN_Pig_faceted_01", "GN_Goat_faceted_01")
+COMES_OUT = {"GN_Goat_faceted_01": 1e-5, "GN_Cow_faceted_01": 4e-5}  # m2 of the lid beside the fixed one a quarter of the way: their heads change colour there
+COMES_THROUGH = 1e-6           # m2 of the eye that may stand out of a fixed upper lid: a few lines of sight on its very edge
 OPEN_WITHIN = 0.03             # of that
 THROUGH = 0.0005               # m: the most a fixed part may stand through a shut rolled lid
 EYE = 0.035                    # metres: an eye's parts are this near the line its lid looks along (a dog as drawn, before its scale)
@@ -348,8 +353,8 @@ def bare_from_around(eyes, bone):
     return worst
 
 
-def in_sight(model, places, eye, look, step=0.0005):
-    """{colour: m2} of what is seen of the eye (a set of points) from where `look` points, along lines `step` apart; places: the model's points. Faces show from
+def lines_to(model, places, eye, look, step=0.0005):
+    """(face, point) of what is seen of the eye (a set of points) from where `look` points, along lines `step` apart; places: the model's points. Faces show from
     their front only."""
     back = tuple(-c for c in look)
     seat = tuple(sum(places[i][k] for i in eye) / len(eye) for k in range(3))
@@ -361,20 +366,26 @@ def in_sight(model, places, eye, look, step=0.0005):
             front.append((n, (a, b, c)))
     of_eye = Sight([corners for own, (_, corners) in zip(mine, front) if own], back)
     if not of_eye.boxes:
-        return {}
+        return
     low, high, down, up = (pick(box[k] for box in of_eye.boxes) for k, pick in enumerate((min, max, min, max)))
     sight = Sight([corners for _, corners in front], back)
     sight.boxes = [box for box in sight.boxes if box[0] <= high and box[1] >= low and box[2] <= up and box[3] >= down]          # what may hide it
     long, tall = (math.sqrt(dot(axis, axis)) for axis in (sight.u, sight.v))
-    seen = {}
     for i in range(int((high - low) / long / step) + 1):
         for j in range(int((up - down) / tall / step) + 1):
             u, v = (low / long + (i + 0.31) * step) / long, (down / tall + (j + 0.17) * step) / tall
             start = tuple(u * sight.u[k] + v * sight.v[k] + (dot(seat, look) + 0.3) * look[k] for k in range(3))
             first = min(sight.crossed(start), default=None) if of_eye.crossed(start) else None
             if first and mine[first[1]]:
-                colour = model.swatches[front[first[1]][0]]
-                seen[colour] = seen.get(colour, 0.0) + step * step
+                yield front[first[1]][0], tuple(p + first[0] * b for p, b in zip(start, back))
+
+
+def in_sight(model, places, eye, look, step=0.0005):
+    """{colour: m2} of what is seen of the eye along the lines of lines_to."""
+    seen = {}
+    for face, _ in lines_to(model, places, eye, look, step):
+        colour = model.swatches[face]
+        seen[colour] = seen.get(colour, 0.0) + step * step
     return seen
 
 
@@ -385,11 +396,38 @@ def eye_in_sight(eyes, bone, share, look):
     return in_sight(eyes.model, points, set(eyes.lids[bone][4]), look)
 
 
+def through_the_fixed_lid(eyes, bone, look, step=0.0005):
+    """The area (m2) of the open eye that is seen from where `look` points and stands out of its fixed upper lid: with a face of that lid right behind it, the
+    way the eye looks."""
+    _, (_, way, _), _, _, eye = eyes.lids[bone]
+    apart, model = {id(f) for f in beyond_the_lid(eyes, bone)}, eyes.model
+    fixed = [[model.points[i] for i in f] for f in other_parts(eyes, bone) if id(f) not in apart]
+    behind = Sight([(a, b, c) for a, b, c in fixed if dot(cross(minus(b, a), minus(c, a)), way) > 0.0], tuple(-c for c in way))
+    points = dict(enumerate(model.points))
+    return step * step * sum(any(d < 0.03 for d in behind.along(p)) for _, p in lines_to(model, points, set(eye), look, step))
+
+
+def out_beside_the_fixed_lid(eyes, bone, share, step=0.0005):
+    """The area (m2) of the lid that stands out of the head `share` of the way to shut, seen along the eye's line, but for where it comes through its fixed lid."""
+    _, (_, way, _), lid, _, _ = eyes.lids[bone]
+    points = dict(enumerate(eyes.model.points))
+    points.update(eyes.placed(bone, share))
+    apart, back = {id(f) for f in beyond_the_lid(eyes, bone)}, tuple(-c for c in way)
+    fixed = Sight([tuple(points[i] for i in f) for f in other_parts(eyes, bone) if id(f) not in apart], back)
+    return step * step * sum(not any(d < 0.03 for d in fixed.along(p)) for _, p in lines_to(eyes.model, points, lid, way, step))
+
+
 def edges_twice(eyes, bone):
     """The lid's edges that two of its faces run along the same way: they overlap there, or one of them is inside out."""
     place = {i: tuple(round(c, 5) for c in eyes.model.points[i]) for i in eyes.lids[bone][2]}
     runs = [(place[f[k]], place[f[(k + 1) % 3]]) for f in eyes.lids[bone][3] for k in range(3)]
     return sorted({run for run in runs if runs.count(run) > 1})
+
+
+def lowest_triangle(eyes, bone):
+    """The height (m) over its longest side of the lid's flattest triangle."""
+    corners = [[eyes.model.points[i] for i in f] for f in eyes.lids[bone][3]]
+    return min(2 * area(a, b, c) / max(math.dist(a, b), math.dist(b, c), math.dist(c, a)) for a, b, c in corners)
 
 
 def outward(eyes, bone):
@@ -513,7 +551,7 @@ class Eyelids(unittest.TestCase):
                 if aid in DOGS:
                     self.assertEqual(triangles, LID_TRIANGLES)
                 else:                                     # cut along the head's faces
-                    self.assertLessEqual(triangles, ROLLED_TRIANGLES)
+                    self.assertLessEqual(triangles, PAINTED_TRIANGLES if aid in PAINTED else ROLLED_TRIANGLES)
 
     def test_a_lid_shuts_by_a_turn_and_a_slide_alone(self):
         for aid in ASSETS:
@@ -528,7 +566,7 @@ class Eyelids(unittest.TestCase):
 
     def test_on_its_way_a_lid_stays_under_the_brow(self):
         for aid, eyes in self.eyes.items():
-            if eyes.rolled:                              # it comes out of the head above the eye (a_shut_rolled_lid_is_a_low_mound holds how far)
+            if eyes.rolled:      # not held to this: it lies rolled up in the head above the eye, so it has to come out there (the next test, and a_low_mound)
                 continue
             for bone, (at, (side, way, _), lid, _, _) in eyes.lids.items():
                 up = cross(way, side)
@@ -541,6 +579,13 @@ class Eyelids(unittest.TestCase):
                     worst = max(worst, eyes.proud({i for i in lid if dot(minus(points[i], at), up) > top}, points))
                 with self.subTest(aid, bone=bone):
                     self.assertLessEqual(worst, BROW)
+
+    def test_at_first_a_rolled_lid_comes_out_nowhere_but_from_its_fixed_lid(self):
+        for aid in COMES_OUT:
+            eyes = self.eyes[aid]
+            for bone in BONES:
+                with self.subTest(aid, bone=bone):
+                    self.assertLessEqual(out_beside_the_fixed_lid(eyes, bone, 0.25), COMES_OUT[aid])
 
     def test_shut_the_lid_is_little_wider_than_the_eye(self):
         for aid, eyes in self.eyes.items():
@@ -666,18 +711,29 @@ class Eyelids(unittest.TestCase):
                     if colour:
                         self.assertAlmostEqual(1e6 * seen[colour] / size, 1.0, delta=OPEN_WITHIN)
 
+    def test_open_no_part_of_the_eye_comes_through_its_fixed_lid(self):
+        for aid in FIXED_LIDS:
+            eyes = self.eyes[aid]
+            for bone in BONES:
+                way = eyes.lids[bone][1][1]
+                beside = math.copysign(math.sqrt(0.5), way[0])
+                for name, look in (("along its line", way), ("three quarters", (beside, 0.0, math.sqrt(0.5))), ("above", (beside, math.sqrt(0.5), 0.0))):
+                    with self.subTest(aid, bone=bone, seen=name):
+                        self.assertLessEqual(through_the_fixed_lid(eyes, bone, look), COMES_THROUGH)
+
     def test_shut_the_eye_is_covered_from_the_front_below(self):
         for aid in OTHERS:
             for bone in BONES:
                 with self.subTest(aid, bone=bone):
                     self.assertLessEqual(sum(eye_in_sight(self.eyes[aid], bone, 1.0, FROM_BELOW).values()), SLIVER)
 
-    def test_no_face_of_a_rolled_lid_is_inside_out_or_doubled(self):
-        for aid in ROLLED:
+    def test_no_face_of_a_lid_is_inside_out_doubled_or_a_sliver(self):
+        for aid in OTHERS:
             for bone in BONES:
                 with self.subTest(aid, bone=bone):
                     self.assertEqual(edges_twice(self.eyes[aid], bone), [])
                     self.assertGreater(outward(self.eyes[aid], bone), 0.99)
+                    self.assertGreater(lowest_triangle(self.eyes[aid], bone), THIN)
 
     def test_shut_no_fixed_part_cuts_through_a_rolled_lid(self):
         for aid, eyes in self.eyes.items():

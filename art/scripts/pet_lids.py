@@ -18,6 +18,7 @@ NAMES = {1: "eyelid_l", -1: "eyelid_r"}            # by side (+X is the dog's le
 LIFT = 0.05                    # cm a painted eye's shut lid stands off the face
 LASH_LIFT = 0.03               # cm more for its lash line, which lies on the lid
 WELD = 0.07                    # cm: points of a shut lid closer than this are one, so that none of its triangles is a sliver
+STRAIGHT = 0.001               # cm: a point nearer than this to the line between its neighbors lies on it
 SIZE = 1.12                    # the shut cap's radius, as a share of the eye's in every direction
 ACROSS = (-1.0, -0.67, -0.34, 0.0, 0.34, 0.67, 1.0)           # the columns, as shares of the radius across
 ROWS = (-1.0, -0.45, -0.22, 0.34, 1.0)                        # and the rows, of the radius up; the strip from -0.45 to -0.22 is the lash line
@@ -143,8 +144,19 @@ def _cut(faces, grid):
 
 
 def _welded(made, p):
-    """The key of a point already made within WELD of p, or p itself."""
+    """The first of the points already made that lies within WELD of p, or p itself."""
     return next((q for q in made if math.dist(p, q) < WELD * CM), p)
+
+
+def _plain(points):
+    """A flat outline (metres) without the points that lie on the line between their neighbors: a triangle with one has no area."""
+    kept = list(points)
+    for p in points:
+        i = kept.index(p)
+        a, b = kept[i - 1], kept[(i + 1) % len(kept)]
+        if len(kept) > 2 and abs(_inside(p, a, b)) <= STRAIGHT * CM * math.dist(a, b):
+            kept.remove(p)
+    return kept
 
 
 def _shell(bm, at, n, shift, e, s, planes):
@@ -161,10 +173,16 @@ def _shell(bm, at, n, shift, e, s, planes):
     side, up = _axes(n)
     undone = Matrix.Rotation(math.radians(-e.get("turn", CLOSE)), 3, side)
     grid = [[tuple(c * CM for c in shut_point(e, u, v, s)[:2]) for u in ACROSS] for v in ROWS]
-    made, rows = {}, []
+    made, rows, known = {}, [], ([], [])                     # known: the points of each row's layer
+
+    def weld(points, p):
+        q = _welded(points, p)
+        if q not in points:
+            points.append(q)
+        return q
 
     def vert(row, corners, normal, p):
-        key = row, _welded([q for layer, q in made if layer == row], p)
+        key = row, p
         if key not in made:
             flat = at + side * p[0] + up * p[1]
             on = flat + n * ((corners[0] - flat).dot(normal) / n.dot(normal) + (LIFT + row * LASH_LIFT) * CM)
@@ -173,7 +191,8 @@ def _shell(bm, at, n, shift, e, s, planes):
 
     faces = [([((c - at).dot(side), (c - at).dot(up)) for c in corners], corners, normal) for corners, normal in planes[0]]
     for row, part, corners, normal in _cut(faces, grid):
-        verts = list(dict.fromkeys(vert(row, corners, normal, p) for p in part))
+        joined = list(dict.fromkeys(weld(known[row], p) for p in part))
+        verts = [vert(row, corners, normal, p) for p in _plain(joined)]
         if len(verts) > 2 and bm.faces.get(verts) is None:
             bm.faces.new(verts)
             rows.append(row)

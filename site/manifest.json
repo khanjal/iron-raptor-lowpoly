@@ -483,7 +483,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2380,
+   "triangles": 2408,
    "size": [
     0.802,
     1.547,
@@ -600,7 +600,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2338,
+   "triangles": 2348,
    "size": [
     0.397,
     1.214,
@@ -624,7 +624,7 @@
    "variants": [],
    "eyelids": {
     "turn": 66.0,
-    "shift": 0.02,
+    "shift": 0.036,
     "slide": "ahead"
    },
    "paintable": [
@@ -818,7 +818,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2048,
+   "triangles": 2054,
    "size": [
     0.617,
     2.23,
@@ -953,7 +953,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 1926,
+   "triangles": 1934,
    "size": [
     0.627,
     0.91,
@@ -4007,7 +4007,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2292,
+   "triangles": 2290,
    "size": [
     0.164,
     0.427,
