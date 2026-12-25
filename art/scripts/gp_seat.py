@@ -57,15 +57,12 @@ ARMS = ("upperarm", "lowerarm", "hand")
 PROPERTY = "sit_fit"
 FINGERS = ("thumb", "index", "middle", "ring", "pinky")
 BELLY = 0.0015                          # how far a forearm may sink into the belly
-LONG_ON = (0.4, 0.3, 0.2, 0.1)         # as ON, for long hands: further back, so that the fingers stop on the thigh
-LONG_APART = (0.0, 0.015, 0.03)        # as APART: never so far out that the hand misses the thigh
-LONG_ELBOWS = (0.0, -0.7, 0.7)
-LONG_PITCH = (14, 4, 24, -8, -16, 34)           # degrees the hand may tip, to lie along the leg
-LONG_LEANS = (0, 8)                     # (the back stays upright)
+HIP_ROW, HIP_SIDE = 0.02, 0.05        # metres: how far from the hips' height, and at least how far out from the middle, that row's cloth is
+HIP_HELD = (0.03, 0.07)                # metres forward and up it is held
+PALM_ON = 0.005                        # metres a long hand's lowest palm point lies over what is straight below it
 PAST_WRIST = 0.012                      # metres past the wrist joint from which a point is hand, not the joint that meets the arm
-UNCROSS = ((0.0, 0.0), (0.0, 0.025), (0.25, 0.0), (0.0, 0.05), (0.25, 0.04), (0.5, 0.03), (0.0, 0.09), (0.6, 0.08))   # (clear, metres up)
-SKIRT_OVER = 0.004
-LONG_DEEP = 0.001                       # and as LEG_DEEP: they rest on it
+UNCROSS = ((0.0, 0.0), (0.0, 0.025), (0.25, 0.0), (0.0, 0.05), (0.25, 0.04), (0.5, 0.03), (0.0, 0.09), (0.6, 0.08),
+           (0.25, 0.09), (1.0, 0.08), (0.0, 0.13))   # (clear, metres up)
 LEG_DEEP = 0.008                        # how far a hand may sink into a thigh or the seat before it is lifted
 CLEAR_OUT, CLEAR_AHEAD = 0.12, 0.12     # how far the hand moves apart and toward the knee at clear = 1 (armature units)
 ARC = 0.12                              # how high the hand swings on its way to the thigh
@@ -145,7 +142,7 @@ def _thigh_target(rig, side, sgn, deep, breath, place):
     along = (knee - thigh).normalized()
     out = Vector((0.0, along.z, -along.y)).normalized()                       # off the top of a level thigh, the front of a hanging one
     pitch = math.atan2(-along.z, -along.y) if along.y < 0 else 0.0            # the hand lies along the thigh
-    tilt = place[3] if len(place) > 3 else 14                                  # degrees; long hands try others (LONG_PITCH)
+    tilt = place[3] if len(place) > 3 else 14                                  # degrees; long hands have their own (rig["lap_places"])
     flat = Matrix.Rotation(pitch + math.radians(tilt), 3, "X") @ Matrix.Rotation(math.radians(-sgn * 80), 3, "Z")
     return thigh.lerp(knee, place[0]) + out * deep + Vector((sgn * place[1], 0.0, breath)), flat @ rig.data.bones[f"hand_{side}"].matrix_local.to_3x3()
 
@@ -430,8 +427,12 @@ def _press_seat(rig, chair):
     mats = [np.array(rig.pose.bones[n].matrix @ inv) for n, inv in zip(skin.names, skin.rest_inv)]
     mats = np.array([*mats, np.eye(4)])
     blended = np.einsum("nkij,nk->nij", mats[skin.index], skin.weight)[:, :3, :3]
-    up = np.linalg.inv(np.array(rig.matrix_world)[:3, :3]) @ np.array((0.0, 0.0, 1.0))
-    deltas = np.linalg.solve(blended, np.broadcast_to(up, (len(now), 3))[..., None])[..., 0] * (want - now)[:, None]
+    move = np.zeros((len(now), 3))
+    move[:, 2] = want - now
+    if rig.get("hip_row"):
+        move += _hip_row(rig, body)
+    move = move @ np.linalg.inv(np.array(rig.matrix_world)[:3, :3]).T
+    deltas = np.linalg.solve(blended, move[..., None])[..., 0]
     start, to_rig = 0, rig.matrix_world.inverted()
     for obj in clip_kit._meshes(rig):
         turn = (to_rig @ obj.matrix_world).to_3x3().inverted()
@@ -447,6 +448,16 @@ def _press_seat(rig, chair):
         for i in moved:
             key.data[int(i)].co += turn @ Vector(own[i])
         key.value = 0.0
+
+
+def _hip_row(rig, body):
+    """A robe's row of cloth level with the hips would swing back and down with the thighs, and the side panels over it turn inside out: it is held
+    up and forward instead (metres, a move for each vertex)."""
+    skin = body.skin
+    led = np.array([i < len(skin.names) and skin.names[i].startswith("thigh") for i in skin.dominant])
+    hip = rig.data.bones["thigh_l"].head_local.z
+    row = led & (np.abs(body.rest[:, 2] - hip) * rig.scale.x < HIP_ROW) & (np.abs(body.rest[:, 0]) * rig.scale.x > HIP_SIDE)
+    return row[:, None] * np.array((0.0, -HIP_HELD[0], HIP_HELD[1]))
 
 
 def _settle(rig, gp, body, found, soft):
@@ -538,8 +549,11 @@ def _rest_hands(rig, gp, found):
     """How far the trunk leans and where each wrist lies, so that both palms rest on their thighs with the forearms out of the belly: the least lean
     and the most ordinary place that do it (or the nearest there is to it)."""
     arms = Arms(rig, 1.0)
+    if rig.get("long_hands"):
+        _lap_hands(rig, gp, found, arms)
+        return
     best = None
-    for lean in (LONG_LEANS if rig.get("long_hands") else LEANS):
+    for lean in LEANS:
         found["lean"] = lean
         worst = max(_place_hand(rig, gp, found, arms, n) for n in (0, 1))
         if best is None or worst < best[0]:
@@ -552,16 +566,10 @@ def _rest_hands(rig, gp, found):
 def _place_hand(rig, gp, found, arms, n):
     """Try the places for one hand with the trunk as found["lean"] has it and keep the first that is clear; returns how deep it still is (metres)."""
     best = None
-    long_hands = rig.get("long_hands")
-    deep = LONG_DEEP if long_hands else LEG_DEEP
-    places = (((on, apart, elbow, tilt) for tilt in LONG_PITCH for apart in LONG_APART for on in LONG_ON for elbow in LONG_ELBOWS) if long_hands
-              else ((on, apart, elbow) for on in ON for apart in APART for elbow in ELBOWS))
-    for place in places:
+    for place in ((on, apart, elbow) for on in ON for apart in APART for elbow in ELBOWS):
         found["arm"][n] = list(place)
         into, leg, over = _try_hand(rig, gp, found, arms, n)
-        bad = max(into, leg - deep + BELLY) if over >= OVER_THIGH else 1.0 + into
-        if long_hands and bad <= BELLY + 0.02:                # and no finger through cloth or cuff (only worth counting for a place that is near)
-            bad += 0.001 * crossings(rig, arms.body, "lr"[n])
+        bad = max(into, leg - LEG_DEEP + BELLY) if over >= OVER_THIGH else 1.0 + into
         if best is None or bad < best[0]:
             best = bad, list(place), found["depth"][n]
         if bad <= BELLY:
@@ -574,8 +582,6 @@ def _try_hand(rig, gp, found, arms, n):
     """Sit with one hand at found["arm"][n], its palm brought down onto the thigh: (into the belly, into a thigh, points of it over the thigh)."""
     side = "lr"[n]
     hands = arms.body.of(*[f"{name}_{side}" for name in ("hand",)], *[f"{f}_0{k}_{side}" for f in FINGERS for k in (1, 2, 3, 4)])
-    if rig.get("long_hands"):                             # the palm is what rests: brought down by itself, the fingers lie along
-        hands = arms.body.of(f"hand_{side}")
     found["depth"][n] = THIGH_DEEP[bool(rig.get("skirted"))]
     over = 0
     for _ in range(2):
@@ -583,16 +589,12 @@ def _try_hand(rig, gp, found, arms, n):
         gp.reset(rig)
         gp.seated(rig, 0.0)
         own = arms.body.points()[hands]
-        under = [f"thigh_{side}", "pelvis"] + ([f"calf_{side}"] if rig.get("long_hands") else [])
-        gap = own[:, 2] - top_under(own, arms.body.triangles(*under))
+        gap = own[:, 2] - top_under(own, arms.body.triangles(f"thigh_{side}", "pelvis"))
         gap = gap[np.isfinite(gap)]
         over = len(gap)
         if not over:
             break
-        sink = HAND_SINK
-        if rig.get("long_hands"):                             # long thin fingers lie on the leg, not in it; over a robe's folds, higher
-            sink = -SKIRT_OVER if rig.get("skirted") else -LONG_DEEP
-        found["depth"][n] -= float(gap.min() + sink) / rig.scale.x
+        found["depth"][n] -= float(gap.min() + HAND_SINK) / rig.scale.x
     rig[PROPERTY] = json.dumps(found)
     gp.reset(rig)
     gp.seated(rig, 0.0)
@@ -604,3 +606,29 @@ def _try_hand(rig, gp, found, arms, n):
         gp.seated(rig, t)
         into, leg = (max(a, b) for a, b in zip((into, leg), arms.depth(side)))
     return into, leg, over
+
+
+def _lap_hands(rig, gp, found, arms):
+    """Long hands lie where the rig says (rig["lap_places"]: the lean, then (along the thigh, apart, elbow, tilt) for each hand), each moved up or down
+    until its palm rests on the thigh or the cloth over it."""
+    found["lean"], places = json.loads(rig["lap_places"])
+    for n, side in enumerate("lr"):
+        found["arm"][n] = list(places[n])
+        depth = THIGH_DEEP[bool(rig.get("skirted"))]
+        for _ in range(4):
+            found["depth"][n] = depth
+            depth -= (_palm_gap(rig, gp, found, arms.body, side) - PALM_ON) / rig.scale.x
+        found["depth"][n] = depth
+
+
+def _palm_gap(rig, gp, found, body, side):
+    """Metres the lowest point of a sitting palm is over the thigh or lap straight below it."""
+    rig[PROPERTY] = json.dumps(found)
+    gp.reset(rig)
+    gp.seated(rig, 0.0)
+    palm = body.points()[body.of(f"hand_{side}")]
+    gap = palm[:, 2] - top_under(palm, body.triangles(f"thigh_{side}", f"calf_{side}", "pelvis"))
+    gap = gap[np.isfinite(gap)]
+    if not len(gap):
+        raise ValueError(f"{rig.name}: hand_{side} is not over the lap")
+    return float(gap.min())

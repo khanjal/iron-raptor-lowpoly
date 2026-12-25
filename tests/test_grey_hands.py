@@ -4,6 +4,7 @@ The carry and crouch clips bend the wrist by up to a right angle, and the hand i
 behind the arm's end plane. Instead it is closed and stays within the arm's own half thickness of the wrist joint: a ball joint."""
 
 import collections
+import copy
 import math
 import sys
 import unittest
@@ -12,6 +13,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import glbrig  # noqa: E402
 from peoplerig import GREYS, ROOT, Skinned, surfaces  # noqa: E402
+from test_people_transitions import pressed_points, pressed_share  # noqa: E402
 sys.path.insert(0, str(ROOT / "tools"))
 from vr_check import triangle_distance as distance  # noqa: E402
 
@@ -71,6 +73,17 @@ def crossings(edges, faces, points):
     return found
 
 
+def shown(model, clip, key):
+    """The model as seen at a key: the pressed shape on as far as the clip has it."""
+    model.mesh_number = 0
+    share = pressed_share(model.model, 0, clip, key)
+    if not share:
+        return model
+    seen = copy.copy(model)
+    seen.points = [tuple(a + (b - a) * share for a, b in zip(p, q)) for p, q in zip(model.points, pressed_points(model))]
+    return seen
+
+
 class GreyHands(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -96,7 +109,7 @@ class GreyHands(unittest.TestCase):
                           and not (f[0] in own and max(along(model, side, model.points[i]) for i in f) > -.02)]
                 for clip, key, pose in sampled(model):
                     with self.subTest(f"{pid} {side} {clip} {key}"):
-                        self.assertEqual(crossings(edges, others, model.skinned(pose)), 0)
+                        self.assertEqual(crossings(edges, others, shown(model, clip, key).skinned(pose)), 0)
 
     def test_the_hand_is_a_closed_shell(self):
         for pid, model in self.models.items():

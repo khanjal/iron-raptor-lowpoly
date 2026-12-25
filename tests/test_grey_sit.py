@@ -2,6 +2,7 @@
 key of every one of the six: the thighs level and the back upright on the seat, the feet down or hanging side by side, no vertex that jumps or flicks,
 the hips no more sharply moved than the people's, a foot on the floor still, and in the carry clips no finger skin folded past the hands' limit."""
 
+import copy
 import math
 import sys
 import unittest
@@ -12,15 +13,16 @@ import glbrig  # noqa: E402
 from peoplerig import GREYS, ROOT, Skinned  # noqa: E402
 from test_grey_hands import hand_surfaces  # noqa: E402
 from test_people_feet import foot_faults  # noqa: E402
+from test_people_transitions import pressed_points  # noqa: E402
 sys.path.insert(0, str(ROOT / "art" / "scripts"))
 import skin_measure  # noqa: E402
-sys.path.insert(0, str(ROOT / "tools"))
-from vr_check import triangle_distance as distance  # noqa: E402
 
 MOVES = ("SitDown", "StandUp")
 CARRIES = ("Carry", "CarryWalk", "CrouchCarry", "CarryOne")
 JOLT = .004            # metres a key squared the hips may change their step: a touch-down takes several keys
-PALM = .010           # metres a sitting palm may be from the thigh or the cloth under it: a resting hand rests on something
+PALM = (-.005, .010)   # metres the lowest point of a sitting palm may be under, and over, what is straight below it on the thigh or the lap
+LAP = (.40, .66)       # where along the thigh, hip to knee, the middle of a resting palm lies: not at the belt or the belly
+EVERY = 6              # keys between looks at the Sit loop
 BEYOND = .045          # metres a vertex may move in a key more than the hips do (a turning head or reaching arm; the people's reach .058)
 FLICK = .018           # metres a vertex may go one way and straight back in the next key (the people's moves reach .012 where they turn)
 LEVEL = 10.0           # degrees a sitting thigh may be off level
@@ -76,22 +78,78 @@ def worst_fold(model, side, clip):
     return worst
 
 
-def palm_gaps(model, side):
-    """How far (metres) the nearest point of one sitting palm is from the body or cloth under it, at the start of Sit."""
-    points = model.skinned(model.pose("Sit", 0))
-    arm = tuple(f"{name}_{side}" for name in ("lowerarm", "hand")) + tuple(f"{f}_0{k}_{side}" for f in ("thumb", "index", "middle", "ring", "pinky")
-                                                                          for k in (1, 2, 3, 4))
+def height_under(p, triangles):
+    """The height of the highest triangle straight under or over p (y is up), or None."""
+    found = None
+    for a, b, c in triangles:
+        det = (b[2] - c[2]) * (a[0] - c[0]) + (c[0] - b[0]) * (a[2] - c[2])
+        if abs(det) < 1e-10:
+            continue
+        u = ((b[2] - c[2]) * (p[0] - c[0]) + (c[0] - b[0]) * (p[2] - c[2])) / det
+        v = ((c[2] - a[2]) * (p[0] - c[0]) + (a[0] - c[0]) * (p[2] - c[2])) / det
+        if u >= 0 and v >= 0 and u + v <= 1:
+            height = u * a[1] + v * b[1] + (1 - u - v) * c[1]
+            found = height if found is None else max(found, height)
+    return found
+
+
+def resting_palm(model, side, key):
+    """(metres the lowest point of one palm is over the thigh or lap straight below it, how far along the thigh its middle is) at a key of Sit."""
+    points = model.skinned(model.pose("Sit", key))
     palm = [points[i] for i, bone in enumerate(model.lead) if bone == f"hand_{side}"]
-    low, high = ([pick(p[k] for p in palm) + way * PALM for k in range(3)] for pick, way in ((min, -2), (max, 2)))
-    under = [tri for tri in (tuple(points[i] for i in f) for f in model.faces if not any(model.lead[i] in arm for i in f))
-             if all(min(p[k] for p in tri) <= high[k] and max(p[k] for p in tri) >= low[k] for k in range(3))]
-    return min((distance(p, tri) for p in palm for tri in under), default=1.0)
+    lap = (f"thigh_{side}", f"calf_{side}", "pelvis")
+    low, high = ([pick(p[k] for p in palm) for k in range(3)] for pick in (min, max))
+    under = [tri for tri in (tuple(points[i] for i in f) for f in model.faces if any(model.lead[i] in lap for i in f))
+             if all(min(p[k] for p in tri) <= high[k] and max(p[k] for p in tri) >= low[k] for k in (0, 2))]
+    gaps = [p[1] - top for p in palm for top in [height_under(p, under)] if top is not None]
+    hip, knee = (joint(model, "Sit", key, f"{bone}_{side}") for bone in ("thigh", "calf"))
+    along = [k - h for k, h in zip(knee, hip)]
+    middle = [sum(p[k] for p in palm) / len(palm) for k in range(3)]
+    at = sum((m - h) * a for m, h, a in zip(middle, hip, along)) / sum(a * a for a in along)
+    return min(gaps, default=1.0), at
+
+
+def inside_seen(model, side):
+    """How many of a grid of level rays from one side (side: -1 or 1 in x) at the sitting waist meet first the back of a face."""
+    points = model.skinned(model.pose("Sit", 0))
+    pelvis = joint(model, "Sit", 0, "pelvis")
+    near = [[points[i] for i in f] for f in model.faces
+            if max(points[i][1] for i in f) > pelvis[1] - .05 and min(points[i][1] for i in f) < pelvis[1] + .12]
+    seen = 0
+    for up in range(-6, 19):
+        for ahead in range(-8, 22):
+            y, z = pelvis[1] + up * .006, pelvis[2] + ahead * .006
+            first = max((found for found in (_met(t, y, z, side) for t in near) if found), default=None)
+            seen += first is not None and not first[1]
+    return seen
+
+
+def _met(triangle, y, z, side):
+    """(how near the side, whether its front faces it) of where the level ray along x at (y, z) meets the triangle; None where it does not."""
+    a, b, c = triangle
+    det = (b[1] - a[1]) * (c[2] - a[2]) - (c[1] - a[1]) * (b[2] - a[2])
+    if abs(det) < 1e-12:
+        return None
+    u = ((y - a[1]) * (c[2] - a[2]) - (c[1] - a[1]) * (z - a[2])) / det
+    v = ((b[1] - a[1]) * (z - a[2]) - (y - a[1]) * (b[2] - a[2])) / det
+    if u < 0 or v < 0 or u + v > 1:
+        return None
+    return side * (a[0] + u * (b[0] - a[0]) + v * (c[0] - a[0])), det * side > 0
+
+
+def sitting(model):
+    """The model as it is seen while sitting: with the shape Sit keys fully on (lap and skirt pressed)."""
+    model.mesh_number = 0
+    seen = copy.copy(model)
+    seen.points = pressed_points(model)
+    return seen
 
 
 class GreysSit(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.models = {pid: Skinned(path(pid)) for pid in GREYS}
+        cls.sat = {pid: sitting(model) for pid, model in cls.models.items()}
 
     def test_all_six_have_the_clips(self):
         for pid, model in self.models.items():
@@ -128,12 +186,21 @@ class GreysSit(unittest.TestCase):
                     self.assertLessEqual(over, BEYOND)
                     self.assertLessEqual(flick, FLICK)
 
-    def test_sitting_the_palms_rest_on_something(self):
-        for pid, model in self.models.items():
-            palms = {side: palm_gaps(model, side) for side in "lr"}
-            for side, gap in palms.items():
-                with self.subTest(pid, side=side):
-                    self.assertLessEqual(gap, PALM)
+    def test_sitting_the_palms_rest_on_the_thighs(self):
+        for pid, model in self.sat.items():
+            for side in "lr":
+                for key in range(0, model.model.keys("Sit"), EVERY):
+                    with self.subTest(pid, side=side, key=key):
+                        gap, at = resting_palm(model, side, key)
+                        self.assertGreaterEqual(gap, PALM[0])
+                        self.assertLessEqual(gap, PALM[1])
+                        self.assertGreaterEqual(at, LAP[0])
+                        self.assertLessEqual(at, LAP[1])
+
+    def test_the_elders_robe_shows_no_inside_at_the_waist(self):
+        for side in (-1, 1):
+            with self.subTest(side=side):
+                self.assertEqual(inside_seen(self.sat["GP_Grey_04"], side), 0)
 
     def test_the_hips_are_eased(self):
         for pid, model in self.models.items():

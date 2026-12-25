@@ -164,7 +164,8 @@ def seated(rig, t):
         turn(rig, f"clavicle_{side}", y=sgn * 2.0 * breath)
         kit_hands.close(rig, sgn, rig.get("lap", "relaxed"))
     for n, side in enumerate("lr"):
-        gp_seat.lay_hand(rig, side, gp_seat.depths(rig)[n], breath=0.003 * breath, place=fit["arm"][n] if fit else gp_seat.REST)
+        rise = 0.0 if rig.get("long_hands") else 0.003 * breath          # long ones lie flat on a lap that stays where it is
+        gp_seat.lay_hand(rig, side, gp_seat.depths(rig)[n], breath=rise, place=fit["arm"][n] if fit else gp_seat.REST)
 
 
 # where the wrists are with a crate held at the belly: out from the middle, ahead of the hip, over the hip joint
