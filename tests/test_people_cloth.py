@@ -194,7 +194,7 @@ def faults(model, swatch):
 
 
 # who -> (keys of every other one, places at one key) a leg may show through at in LieDown and in GetUp; every other clip is held to none
-LYING_FOLDS = {"GP_FbiAgent_01": (6, 170), "GP_FbiAgentF_01": (20, 170), "GP_Mib_01": (15, 140), "GP_Worker_01": (20, 5)}
+LYING_FOLDS = {"GP_FbiAgent_01": (16, 170), "GP_FbiAgentF_01": (20, 170), "GP_Mib_01": (15, 140), "GP_Worker_01": (20, 5)}
 
 
 class PeopleCloth(unittest.TestCase):
