@@ -46,7 +46,7 @@ def _move_aside(rig, skin, number, worn, found, skull, back, grow):
     height = PIVOT + BRIM * grow
     brow = min(v.y for v in skull if abs(v.z - height) < .05)
     pivot = Vector((0.0, brow, height))
-    turn, shift = 0.0, 0.0
+    turn, shift, down, deeper = 0.0, 0.0, 0.0, 0.0
     if worn.fills[0] == "headwear":
         turn = _tip(pivot, [skin.verts[i] for i, _share in found], back + KEEP)
     else:
@@ -59,15 +59,16 @@ def _move_aside(rig, skin, number, worn, found, skull, back, grow):
     rig["tuck_shift"] = max(shift, rig.get("tuck_shift", 0.0))
     for i, _share in found:
         v = skin.verts[i]
-        part = 1.0 if turn else _part(v.y - (back + KEEP), deeper if v.z < PIVOT else 0.0, shift)         # a hat tips whole
+        braid = down and v.z < PIVOT and v.y > 0.0                 # the length of a braid down the back goes whole
+        part = 1.0 if turn or braid else _part(v.y - (back + KEEP), shift)                         # a hat tips whole
         skin.weights[i] = _split(skin.weights[i], "Head", NAME, part)
 
 
-def _part(excess, deeper, shift):
-    """The share of the bone's move a point of a tail takes: none in front of the back of the head, else what brings it up to it (and `deeper`)."""
+def _part(excess, shift):
+    """The share of the bone's move a point of a tail takes: none in front of the back of the head, else what brings it up to it."""
     if excess <= 0 or shift <= 0:
         return 0.0
-    return min(1.0, (excess + deeper) / shift)
+    return min(1.0, excess / shift)
 
 
 def _split(weights, bone, onto, part):
@@ -95,14 +96,13 @@ def _hand_down(rig, skin, number):
     under = [v.y for i, v in enumerate(skin.verts) if skin.layers[i] != number and skin.weights[i].get("spine_03", 0.0) > .99]
     if not hung or not under:
         return 0.0
-    limit = max(under) + KEEP - DEEP
-    out = max(skin.verts[i].y for i in hung) - limit
+    out = max(skin.verts[i].y for i in hung) - (max(under) + KEEP - DEEP)
     if out <= 0:
         return 0.0
     _make(rig, TAIL, "spine_03", Vector((0.0, max(under), min(skin.verts[i].z for i in hung))))
     rig["tuck_tail"] = max(out, rig.get("tuck_tail", 0.0))
     for i in hung:
-        skin.weights[i] = _split(skin.weights[i], "spine_03", TAIL, _part(skin.verts[i].y - limit, 0.0, out))
+        skin.weights[i] = _split(skin.weights[i], "spine_03", TAIL, 1.0)
     return out
 
 
