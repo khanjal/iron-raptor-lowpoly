@@ -11,7 +11,7 @@ place and the event times of each person are in art/data/sit_moves.json (gp_seat
 
 import json
 import math
-from typing import NamedTuple
+from typing import NamedTuple, Optional
 
 import bpy
 import numpy as np
@@ -57,7 +57,7 @@ class Move(NamedTuple):
     eyes: tuple                       # the same for the eyes
     twist: tuple                      # degrees the chest turns with the head
     events: dict                      # name -> seconds, what a game may want to time a sound or a chair to
-    long_hands: tuple = None          # `hands` for long ones, which have further to go; None: the same
+    long_hands: Optional[tuple] = None          # `hands` for long ones, which have further to go; None: the same
 
 
 # Sitting down: a glance back at the seat, then the hips down in one curve onto the seat's front edge while the trunk leans out over the standing feet, the
