@@ -602,6 +602,7 @@ def _hold(keys):
     """Hold the right hand of each (state, pose to take its place from, metres further out in front of the trunk) against the trunk."""
     for state, like, out in keys:
         state["held"] = 1.0
+        state["elbow"] = [state["elbow"][0], [-1.0, 0.4, 0.0]]          # and its elbow out to the side, clear of the hips
         state["rel"] = [like["rel"][0], like["rel"][1] - out, like["rel"][2]]
 
 
@@ -843,7 +844,7 @@ def _keep_arms_out(rig, gp, name, table, ramp):
     arms = gp_seat.Arms(rig, 1.0, cuts=2)
     pushes = [[Vector((0.0, 0.0, 0.0)) for _ in ramp] for _ in SIDES]
     best = None
-    for round_ in range(7):
+    for round_ in range(10):
         table["push"] = [[list(v * r) for v, r in zip(_spread_ways(p) if round_ else p, soon)] for p in pushes]
         rig[f"lie_{name}"] = json.dumps(table)
         frames = []
