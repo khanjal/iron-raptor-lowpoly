@@ -173,9 +173,11 @@ class Sleeping(unittest.TestCase):
                     for (model, *_), points in zip(person.outfits, person.points(clip, key)):
                         for side in ("_l", "_r"):
                             arm = [p for p, lead in zip(points, model.lead) if lead.startswith(FOREARMS) and lead.endswith(side)]
-                            trunk = [[points[i] for i in face] for face in model.faces if all(model.lead[i].startswith(("pelvis", "spine", "thigh")) for i in face)]
-                            with self.subTest(who=who, clip=clip, key=key, side=side):
-                                self.assertLess(buried(arm, sorted_into_cells(trunk)), BELLY_DEEP)
+                            for part in (("pelvis", "spine"), ("thigh",)):        # apart: the crook between lap and chest is not inside
+                                body = [[points[i] for i in face] for face in model.faces
+                                        if all(model.lead[i].startswith(part) and (part != ("thigh",) or model.lead[i].endswith(side)) for i in face)]
+                                with self.subTest(who=who, clip=clip, key=key, side=side, part=part[0]):
+                                    self.assertLess(buried(arm, sorted_into_cells(body)), BELLY_DEEP)
 
     def test_the_eyes_are_shut_asleep_and_open_at_the_ends(self):
         for who, person in self.people.items():

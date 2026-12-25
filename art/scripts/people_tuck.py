@@ -10,6 +10,7 @@ from mathutils import Matrix, Vector
 
 NAME = "HeadTuck"
 TAIL = "TailTuck"               # a child of spine_03: the length of a braid that hangs down the back
+TAIL = "TailTuck"               # a child of spine_03: the length of a braid that hangs down the back
 PIVOT = 1.56                  # the height the head grows about (fresh_mesh.Skin.grow_head)
 BRIM = .235                   # the hat line over that, before growing
 PAST = .03                    # metres a brim or a tail may stand further back than the skull and stay as it is
@@ -43,7 +44,7 @@ def add(rig, figure, pieces, grow):
             turn = _tip(pivot, [skin.verts[i] for i, _share in found], back + KEEP)
         else:
             shift = max(skin.verts[i].y for i, share in found if share > .5) - (back + KEEP)
-            _hand_down(rig, skin, number)
+            shift = max(shift, _hand_down(rig, skin, number))          # where the two bones share a vertex, both must take it all the way
         _make(rig, NAME, "Head", pivot)
         rig["tuck_turn"] = max(turn, rig.get("tuck_turn", 0.0))
         rig["tuck_shift"] = max(shift, rig.get("tuck_shift", 0.0))
@@ -66,14 +67,15 @@ def _hand_down(rig, skin, number):
     hung = [i for i, weights in enumerate(skin.weights) if skin.layers[i] == number and weights.get("spine_03", 0.0) > 0]
     under = [v.y for i, v in enumerate(skin.verts) if skin.layers[i] != number and skin.weights[i].get("spine_03", 0.0) > .99]
     if not hung or not under:
-        return
+        return 0.0
     out = max(skin.verts[i].y for i in hung) - (max(under) + KEEP)
     if out <= 0:
-        return
+        return 0.0
     _make(rig, TAIL, "spine_03", Vector((0.0, max(under), min(skin.verts[i].z for i in hung))))
     rig["tuck_tail"] = max(out, rig.get("tuck_tail", 0.0))
     for i in hung:
         skin.weights[i] = {TAIL if bone == "spine_03" else bone: w for bone, w in skin.weights[i].items()}
+    return out
 
 
 def _make(rig, name, parent, pivot):

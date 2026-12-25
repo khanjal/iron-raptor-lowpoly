@@ -37,7 +37,8 @@ SIDES = (("l", 1), ("r", -1))
 ARMS = ("upperarm", "lowerarm", "hand")
 DIGITS = ("thumb", "index", "middle", "ring", "pinky")
 SPREAD = 8                      # keys either side over which a correction is carried
-LIMIT = 14.0                    # degrees an arm bone turns from one key to the next at the most
+LIMIT = 7.0                    # degrees an arm bone turns from one key to the next at the most
+CLEAR = .006                    # metres a moving forearm or hand may be in the trunk or a thigh
 ARM_BONES = tuple(f"{bone}_{side}" for side in "lr" for bone in ARMS)
 END = 14                        # keys over which a move leaves Sit's exact pose, or comes to it
 PROPERTY = "lie_fit"
@@ -564,7 +565,7 @@ def _calmed(turns):
         if q.dot(out[-1]) < 0:
             q.negate()
         out.append(q)
-    for _ in range(400):
+    for _ in range(3000):
         fast = {i for k, (a, b) in enumerate(zip(out, out[1:])) if a.dot(b) < math.cos(math.radians(LIMIT / 2)) for i in (k, k + 1)}
         fast -= {0, len(out) - 1}
         if not fast:
@@ -572,6 +573,29 @@ def _calmed(turns):
         for i in sorted(fast):
             out[i] = Quaternion([(out[i - 1][c] + 2 * out[i][c] + out[i + 1][c]) / 4 for c in range(4)]).normalized()
     return [list(q) for q in out]
+
+
+def _out_of_body(rig, gp, arms, st):
+    """How far each wrist has to move (world, metres) for its forearm and hand to stay out of the trunk (out to the chest's front) and the thighs (up)."""
+    pushes = [Vector((0.0, 0.0, 0.0)), Vector((0.0, 0.0, 0.0))]
+    for _ in range(10):
+        apply(rig, gp, dict(st, wrist=[list(Vector(w) + push) for w, push in zip(st["wrist"], pushes)]))
+        front = _delta(rig, "spine_02") @ Vector((0.0, -1.0, 0.0))
+        depths = [arms.depth(side) for side, _ in SIDES]
+        if max(max(d) for d in depths) <= CLEAR:
+            break
+        for push, (trunk, thigh) in zip(pushes, depths):
+            if trunk > CLEAR:
+                push += front * min(trunk, .08)
+            if thigh > CLEAR:
+                push.z += min(thigh, .08)
+    return pushes
+
+
+def _spread_ways(ways):
+    """Like _spread, for the wrists' pushes: the longest within reach, then evened out."""
+    wide = [max(ways[max(0, k - SPREAD):k + SPREAD + 1], key=lambda w: w.length) for k in range(len(ways))]
+    return [sum(part, Vector((0.0, 0.0, 0.0))) / len(part) for part in (wide[max(0, k - SPREAD):k + SPREAD + 1] for k in range(len(wide)))]
 
 
 def _table(rig, gp, name, keys, edge):
@@ -583,9 +607,18 @@ def _table(rig, gp, name, keys, edge):
     count = round(SECONDS[name] * FPS)
     found = [_correct(rig, gp, look_, _track(keys, k / count * SECONDS[name]), edge) for k in range(count + 1)]
     ramp = [min(1.0, k / END, (count - k) / END) for k in range(count + 1)]
+    arms = gp_seat.Arms(rig, 1.0)
+    pushes = []
+    for k, (hips, _ankles, wrists) in enumerate(found):
+        st = _track(keys, k / count * SECONDS[name])
+        st["hip"][2] += hips
+        for n in (0, 1):
+            st["wrist"][n][2] += wrists[n]
+        pushes.append(_out_of_body(rig, gp, arms, st))
     table = {"hips": [v * r for v, r in zip(_spread([f[0] for f in found]), ramp)],
              "ankle": [[v * r for v, r in zip(_spread([f[1][n] for f in found]), ramp)] for n in (0, 1)],
-             "wrist": [[v * r for v, r in zip(_spread([f[2][n] for f in found]), ramp)] for n in (0, 1)]}
+             "wrist": [[v * r for v, r in zip(_spread([f[2][n] for f in found]), ramp)] for n in (0, 1)],
+             "push": [[list(v * r) for v, r in zip(_spread_ways([p[n] for p in pushes]), ramp)] for n in (0, 1)]}
     rig[key] = json.dumps(table)
     arms = []
     for k in range(count + 1):
@@ -607,6 +640,7 @@ def _framed(rig, t, gp, name):
     for n in (0, 1):
         st["ankle"][n][2] += table["ankle"][n][k]
         st["wrist"][n][2] += table["wrist"][n][k]
+        st["wrist"][n] = list(Vector(st["wrist"][n]) + Vector(table["push"][n][k]))
     apply(rig, gp, st)
     from_sit = (t if name == "LieDown" else 1.0 - t) * count / END          # out of Sit's exact pose, or into it
     if from_sit < 1.0:
