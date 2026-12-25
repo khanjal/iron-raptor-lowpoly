@@ -314,8 +314,9 @@ def _settle_hands(rig, gp, st, look_):
         sleeve = SURFACE - SINK - look_.low(points, reg["upper_l"])[0]       # a thick sleeve: lifting the wrist raises the upper arm half as much
         st["left"] += max(hand, 2 * sleeve)
     best = None
-    for off in (.13, .17, .21, .25):
+    for off in (.13, .17, .21, .25, .09, .05):                   # the last two for a narrow body
         st["off"], st["rest"] = off, SURFACE + .34
+        over = False
         for _ in range(5):
             points = _pose_lying(rig, gp, st, look_)
             own = points[reg["hand"]["r"]]
@@ -323,9 +324,12 @@ def _settle_hands(rig, gp, st, look_):
             palm = reg["palm"][reg["hand"]["r"]]
             gap = own[:, 2] - top + np.where(palm, 0.0, FINGER_GIVE)          # the palm rests; the curled fingers may press a little into the cloth
             gap = gap[np.isfinite(gap)]
-            if not len(gap):
+            over = len(gap) > 0
+            if not over:
                 break
             st["rest"] -= float(gap.min() + HAND_SINK)
+        if not over:                                                # beside the body, not on it
+            continue
         _pose_lying(rig, gp, st, look_)
         deep = arms.depth("r")[0]
         if best is None or deep < best[0]:

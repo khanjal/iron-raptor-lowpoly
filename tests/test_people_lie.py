@@ -15,7 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import glbrig  # noqa: E402
 from fastskin import Skinning  # noqa: E402
 from peoplerig import PEOPLE, ROOT, Skinned  # noqa: E402
-from test_people_transitions import buried, pressed_points, pressed_share, sorted_into_cells  # noqa: E402
+from test_people_transitions import buried, pressed_points, pressed_share, sorted_into_cells, top_over  # noqa: E402
 
 FOLDER = os.environ.get("LOWPOLY_PEOPLE_GLB")
 CLIPS = ("LieDown", "Sleep", "GetUp")
@@ -179,6 +179,16 @@ class Sleeping(unittest.TestCase):
                                         if all(model.lead[i].startswith(part) and (part != ("thigh",) or model.lead[i].endswith(side)) for i in face)]
                                 with self.subTest(who=who, clip=clip, key=key, side=side, part=part[0]):
                                     self.assertLess(buried(arm, sorted_into_cells(body)), BELLY_DEEP if clip == "Sleep" else MOVING_DEEP)
+
+    def test_the_right_hand_rests_on_the_belly(self):
+        for who, person in self.people.items():
+            for (model, *_), points in zip(person.outfits, person.points("Sleep", 0)):
+                trunk = [[points[i] for i in face] for face in model.faces if all(model.lead[i].startswith(("pelvis", "spine", "thigh")) for i in face)]
+                gaps = [p[1] - top for p, lead in zip(points, model.lead) if lead.startswith(HANDS) and lead.endswith("_r")
+                        for top in [top_over(p, trunk)] if top is not None]
+                with self.subTest(who=who, outfit=model.path.name):
+                    self.assertTrue(gaps, "the right hand is not over the body")
+                    self.assertLess(min(gaps), .025)
 
     def test_the_eyes_are_shut_asleep_and_open_at_the_ends(self):
         for who, person in self.people.items():
