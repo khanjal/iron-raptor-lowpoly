@@ -141,9 +141,19 @@ def seat(f, start, colour):
             s.colours[i] = colour
 
 
-def panel(f, sgn, rows, columns, colour, lining, border, gap=None, placket=False, above=0.0):
+def to_thigh(weights, share):
+    """That share of what a calf takes given to its thigh: behind the knee a long skirt that goes wholly with the shin folds up into the thigh."""
+    out = dict(weights)
+    for bone, part in weights.items():
+        if bone.startswith("calf"):
+            out[bone] -= part * share
+            out["thigh" + bone[4:]] = out.get("thigh" + bone[4:], 0.0) + part * share
+    return out
+
+
+def panel(f, sgn, rows, columns, colour, lining, border, gap=None, placket=False, above=0.0, knee=0.0):
     """One side of what hangs from the waist, two walls thick, going with that side's leg. rows: (z, half width, front y, back y) from the top down;
-    above: see hang; columns: which of the seven points from the front's middle to the back's; gap: fn(z) -> (how far off the middle its front and its back edge hang);
+    above: see hang; knee: see to_thigh, for what is behind at the knee; columns: which of the seven points from the front's middle to the back's; gap: fn(z) -> (how far off the middle its front and its back edge hang);
     border: the swatch of the hem (the last row) and, with placket, of the front edge's own column."""
     s = f.s
     s.part()
@@ -158,6 +168,8 @@ def panel(f, sgn, rows, columns, colour, lining, border, gap=None, placket=False
                 r[i] = r[i].lerp(near, t)
         pts, back_pts = ([Vector((sgn * r[i].x, r[i].y, r[i].z)) for i in columns] for r in (ring, thin))
         weights = [hang(Vector((sgn * max(.035, abs(p.x)), p.y, p.z)), above=above) for p in pts]
+        if .4 < z < .7:
+            weights = [to_thigh(w, knee) if p.y >= 0 else w for p, w in zip(pts, weights)]
         moves.append(weights)
         outer.append([s.vert(p, w_) for p, w_ in zip(pts, weights)])
         inner.append([s.vert(p, w_) for p, w_ in zip(back_pts, weights)])
@@ -279,10 +291,10 @@ def _slit_robe(f, c):
     seat(f, start, robe)
     hip, fore, back = f.torso_at(.94)
     waist = f.torso_at(1.05)
-    rows = [(1.05, waist[0] + .022, waist[1] - .022, waist[2] + .022), (.94, hip + .038, fore - .042, back + .040), (.79, hip + .060, fore - .060, back + .066),
-            (.56, hip + .076, fore - .062, back + .075), (.485, hip + .088, fore - .062, back + .083), (.27, hip + .120, fore - .066, back + .108), (.215, hip + .126, fore - .068, back + .112)]
+    rows = [(1.05, waist[0] + .022, waist[1] - .022, waist[2] + .022), (.94, hip + .040, fore - .046, back + .044), (.79, hip + .080, fore - .070, back + .074),
+            (.56, hip + .118, fore - .072, back + .104), (.485, hip + .122, fore - .070, back + .108), (.27, hip + .130, fore - .082, back + .108), (.215, hip + .126, fore - .086, back + .112)]
     for _side, sgn in SIDES:
-        panel(f, sgn, rows, (0, 1, 3, 5, 6), robe, c["lining"], c["trim"], gap=lambda z: (.006 + max(0, 1.0 - z) * .095, .003 + max(0, .90 - z) * .012), placket=True)
+        panel(f, sgn, rows, (0, 1, 3, 5, 6), robe, c["lining"], c["trim"], gap=lambda z: (.006 + max(0, 1.0 - z) * .095, .003 + max(0, .90 - z) * .012), placket=True, knee=.5)
     hands(f)
     belt(f, c["sash"], 1.025, 1.100, .028, (c["trim"], c["line"]))
     # the mantle: from the neck over the shoulders, a point down the chest and one down the back
@@ -427,16 +439,17 @@ def drape(f, c):
     """One full length of cloth from the shoulders down the back to the calves, in three folds."""
     s = f.s
     # (height, half width, how far behind the back, how deep its folds)
-    rows = [(1.487, .158, .006, .000), (1.37, .208, .048, .004), (.96, .245, .085, .010), (.74, .275, .092, .026), (.56, .300, .100, .034)]
+    rows = [(1.487, .158, .000, .000), (1.37, .208, .042, .000), (1.165, .227, None, .000), (.96, .245, .083, .000), (.74, .275, .092, .026), (.56, .300, .100, .034)]
     for _side, sgn in SIDES:
         s.part()
         walls = ([], [])
         for z, wide, off, fold in rows:
-            level = f.torso_at(max(z, .94))[2] + off
+            # no distance given: halfway along the straight of its neighbours, so that no face there is longer than the hair over it can follow
+            level = (sum(f.torso_at(end)[2] + d for end, d in ((1.37, .042), (.96, .083))) / 2 if off is None else f.torso_at(max(z, .94))[2] + off)
             line = [(.000, level + fold), (wide * .25, level - fold * .4), (wide * .50, level + fold), (wide * .75, level - fold * .6), (wide, level - .045 - fold)]
             pts = [Vector((sgn * x, y, z)) for x, y in line]
             for wall, shift in zip(walls, (0.0, -.008)):
-                wall.append([s.vert(p + Vector((0, shift, 0)), blend(p.z, TORSO_STOPS) if p.z > 1.0 else hang(Vector((sgn * max(.04, abs(p.x)) if p.x else 0.0, .12, p.z)), .7))
+                wall.append([s.vert(p + Vector((0, shift, 0)), blend(p.z, TORSO_STOPS) if p.z > 1.0 else hang(Vector((sgn * max(.04, abs(p.x)) if p.x else 0.0, .12, p.z)), .55))
                              for p in pts])
         outer, inner = walls
         for b in range(len(rows) - 1):
@@ -463,7 +476,7 @@ def _gown(f, c):
     hands(f)
     f.breeches([(1.07, .006), (.98, .006)], [(z, .004) for z in (.81, .485, .10)], lambda _z: c["under"])
     for _side, sgn in SIDES:
-        rows = [(1.185, .130, .122, .100, .000), (.93, .186, .132, .140, .010), (.70, .200, .145, .142, .017),
+        rows = [(1.185, .130, .122, .100, .000), (1.04, .176, .130, .128, .005), (.93, .196, .134, .150, .010), (.70, .210, .148, .160, .017),
                 (.46, .224, .170, .152, .022), (.21, .250, .200, .170, .028)]
         loose(f, f.hems, fluted, sgn, c, rows)
     for side, sgn in SIDES:
@@ -560,10 +573,10 @@ def _long_coat(f, c):
     seat(f, start, coat)                                             # what presses through the coat, sitting, is its own colour
     hip, fore, back = f.torso_at(.94)
     waist = f.torso_at(1.05)
-    rows = [(1.05, waist[0] + .018, waist[1] - .018, waist[2] + .018), (.94, hip + .040, fore - .030, back + .034), (.79, hip + .058, fore - .034, back + .050),
-            (.56, hip + .070, fore - .024, back + .058), (.33, hip + .088, fore - .026, back + .076), (.295, hip + .090, fore - .026, back + .078)]
+    rows = [(1.05, waist[0] + .018, waist[1] - .018, waist[2] + .018), (.94, hip + .048, fore - .046, back + .048), (.79, hip + .078, fore - .074, back + .072),
+            (.56, hip + .108, fore - .050, back + .074), (.44, hip + .122, fore - .056, back + .082), (.33, hip + .128, fore - .042, back + .090), (.295, hip + .130, fore - .042, back + .092)]
     for _side, sgn in SIDES:
-        panel(f, sgn, rows, (0, 1, 3, 5, 6), coat, c["lining"], trim, gap=lambda z: (.026 + max(0, 1.0 - z) * .13, .003 + max(0, .90 - z) * .02), placket=True)
+        panel(f, sgn, rows, (0, 1, 2, 3, 5, 6), coat, c["lining"], trim, gap=lambda z: (.026 + max(0, 1.0 - z) * .13, .003 + max(0, .90 - z) * .02), placket=True, knee=.5)
     collar(f, coat, .030, .012)
     for side, sgn in SIDES:
         low_boot(f, side, sgn, (sgn * (f.leg_x() + .004), .82), (c["boot"], c["sole"]))

@@ -402,10 +402,11 @@ class Back:
         return {bone: part for bone, part in out.items() if part > 1e-4}
 
 
-def mane(f, rows, lie=(), colour=HAIR):
+def mane(f, rows, lie=(), colour=HAIR, curl=.006):
     """A sheet of hair down the back. rows, from the crown to the shoulder blades: (height, half width, middle y, half thickness), its edges wrapping
     forward (hardly at the nape, where they would go into the neck). lie, from there down: (height, half width, thickness), laid on the back LIE off
-    it (f.back, the clothes under it), its edges rolled in against it so that no light shows from the side. Without lie the hair ends above."""
+    it (f.back, the clothes under it), its edges rolled in against it so that no light shows from the side. Without lie the hair ends above; curl: how far
+    the edges come forward where it passes the nape."""
     def laid(z, w, thick):
         """One ring of what lies on the back: the two edges, and three places against the back with three over them."""
         def put(share, off):
@@ -426,7 +427,7 @@ def mane(f, rows, lie=(), colour=HAIR):
     rings = []
     for z, w, y, t in fine[:-1] if lie else fine:
         outer = .022 if z < 1.72 else .010
-        wrap = .006 if MANE_STOPS[0][0] < z < 1.60 else outer
+        wrap = curl if MANE_STOPS[0][0] < z < 1.60 else outer
         angles = (math.radians(a) for a in (22.5, 67.5, 90, 112.5, 157.5, 202.5, 247.5, 270, 292.5, 337.5))
         rings.append([Vector((w * math.cos(a), y + t * math.sin(a) - wrap * math.cos(a) ** 2, z)) for a in angles])
     rings += [laid(*row) for row in lie]

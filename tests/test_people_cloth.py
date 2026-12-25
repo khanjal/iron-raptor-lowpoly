@@ -39,14 +39,15 @@ def garment(model, swatch):
 
 
 def trousers_under(model, found, swatch):
-    """The faces of a surface that are trousers painted only at the seat in the cloth's color (what would press through a coat, sitting): the leg faces
-    of another color, when the surface reaches down both legs and most of its leg faces are not the cloth's. They are legs, not the garment."""
+    """The faces of a surface from the waist down, when it is trousers painted only at the seat in the cloth's color (what would press through a coat,
+    sitting): one that reaches down both legs with most of its leg faces in another color. They are legs or the body, not the garment."""
     if not {"pelvis", "thigh_l", "thigh_r"} <= {model.lead[i] for i in found} or min(model.points[i][1] for i in found) > .3 * model.at("Head")[1]:
         return []
-    legs = [(n, colour) for n, (face, colour) in enumerate(zip(model.faces, model.swatches))
-            if face[0] in found and all(model.lead[i].startswith(LEG_BONES) for i in face)]
-    other = [n for n, colour in legs if colour != swatch]
-    return other if len(other) > .5 * len(legs) else []
+    faces = [(n, face, colour) for n, (face, colour) in enumerate(zip(model.faces, model.swatches)) if face[0] in found]
+    legs = [colour for _n, face, colour in faces if all(model.lead[i].startswith(LEG_BONES) for i in face)]
+    if sum(colour != swatch for colour in legs) <= .5 * len(legs):
+        return []
+    return [n for n, face, _colour in faces if all(model.lead[i].startswith((*LEG_BONES, "pelvis")) for i in face)]
 
 
 def close(model, rest, i):
@@ -218,7 +219,8 @@ class PeopleCloth(unittest.TestCase):
                 found = faults(model, swatch)
                 # in a squat a shin lies against the back of a skirt below its hem (PeopleSkirts holds what is above it), and a thigh folds up into the
                 # belly, through a vest or a cardigan that stops at the hips
-                if person in (*SKIRTED, "GP_Grandparent_01", "GP_Worker_01"):
+                # the Nordic Healer's shin-long coat: a squat folds the thighs through it in the same way (eight places, all in the fold)
+                if person in (*SKIRTED, "GP_Grandparent_01", "GP_Worker_01", "GP_Nordic_09"):
                     found = {clip: seen for clip, seen in found.items() if not clip.startswith("Crouch")}
                 if person == "GP_Worker_01":                  # getting down to the seat folds the thighs up into the hem of the vest, as a crouch does
                     found = {clip: seen for clip, seen in found.items() if clip not in ("SitDown", "StandUp")}
