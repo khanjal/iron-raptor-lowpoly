@@ -22,7 +22,8 @@ def nearest_hand_to_head(model, clip, key):
     """Metres from the nearest corner of a hand to the nearest corner of the head; 1 when no corner of a hand is within a hand's breadth of the head's
     box, which spares measuring every pair."""
     matrices = model.pose(clip, key)
-    head = [model.moved(matrices, i) for i, bone in enumerate(model.lead) if bone == "Head" or bone.startswith("Eye")]
+    head = [model.moved(matrices, i) for i, bone in enumerate(model.lead) if (bone == "Head" or bone.startswith("Eye"))
+            and not (clip in ("LieDown", "Sleep", "GetUp") and any(model.model.names[b] == "HeadTuck" for b, _ in model.held[i]))]   # a braid, not the face
     low, high = [min(c) - .1 for c in zip(*head)], [max(c) + .1 for c in zip(*head)]
     near = [p for p in (model.moved(matrices, i) for i in of_hands(model)) if all(a <= v <= b for a, v, b in zip(low, p, high))]
     return min((math.dist(p, q) for p in near for q in head), default=1.0)

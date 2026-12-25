@@ -385,6 +385,8 @@ class Eyelids(unittest.TestCase):
                 node = model.joints[model.names.index(bone)]
                 rest = model.doc["nodes"][node].get("rotation", (0, 0, 0, 1))
                 for clip, channels in model.clips.items():
+                    if clip in ("LieDown", "Sleep", "GetUp"):            # these shut them: tests/test_people_lie.py
+                        continue
                     with self.subTest(name, bone=bone, clip=clip):
                         for q in channels[(node, "rotation")][1]:
                             off = 2 * math.degrees(math.acos(min(1.0, abs(sum(a * b for a, b in zip(q, rest))))))
