@@ -40,6 +40,7 @@ DIGITS = ("thumb", "index", "middle", "ring", "pinky")
 SPREAD = 8                      # keys either side over which a correction is carried
 LIMIT = 7.0                   # degrees an arm bone turns from one key to the next at the most
 FASTEST = .064                  # metres a hand or a fingertip moves from one key to the next at the most
+REACH = 5                       # keys about a fast step over which a turn is spread
 ELBOW_OUT = 9.0                 # how much an elbow's pole turns out for each metre its wrist is pushed out of the body
 CLEAR = .006                    # metres a moving forearm or hand may be in the trunk or a thigh
 ARM_BONES = tuple(f"{bone}_{side}" for side in "lr" for bone in ARMS)
@@ -917,9 +918,9 @@ def _slow_hands(rig, gp, name, table):
     rig[f"lie_{name}"] = json.dumps(table)
     count = len(table["hips"]) - 1
     places = [_tips(rig, gp, name, table, k) for k in range(count + 1)]
-    for _ in range(60):
+    for _ in range(200):
         fast = {n: {j for k in range(count) if max((places[k + 1][i] - places[k][i]).length for i in (2 * n, 2 * n + 1)) > FASTEST
-                    for j in range(k - 1, k + 3)} for n in range(len(SIDES))}
+                    for j in range(k - REACH, k + REACH + 2)} for n in range(len(SIDES))}
         if not any(fast.values()):
             break
         for n in range(len(SIDES)):
@@ -930,10 +931,7 @@ def _slow_hands(rig, gp, name, table):
             places[k] = _tips(rig, gp, name, table, k)
     steps = [(max((b - a).length for a, b in zip(places[k], places[k + 1])), k) for k in range(count)]
     print(f"{name}: a hand or fingertip moves {max(steps)[0] * 1000:.0f} mm at the most, from key {max(steps)[1]}", flush=True)
-    for k in (0, 1, 22, 23, 24, count - 2, count - 1, count):
-        print(name, "TIPS", k, [[round(float(v), 3) for v in p] for p in _tips(rig, gp, name, table, k)], flush=True)
-    for k in range(0, count + 1, 4):
-        print(name, "CORR", k, round(table["wrist"][0][k], 3), [round(float(v), 3) for v in table["push"][0][k]], flush=True)
+
 
 
 def _table(rig, gp, name, keys, edge):
