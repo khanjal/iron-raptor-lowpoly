@@ -15,6 +15,7 @@ PIVOT = 1.56                  # the height the head grows about (fresh_mesh.Skin
 BRIM = .235                   # the hat line over that, before growing
 PAST = .03                    # metres a brim or a tail may stand further back than the skull and stay as it is
 KEEP = .012                   # how far past the skull what has been moved may still stand
+NAPE = .03                    # over the chin: where a braid leaves the head
 NECK = .14                    # metres further a tail's head end is pressed in than its length on the back
 DEEP = .015                   # and its length on the back, so that it does not lie under the back
 MOST = 60                     # degrees a hat tips at the most
@@ -59,7 +60,7 @@ def _move_aside(rig, skin, number, worn, found, skull, back, grow):
     rig["tuck_shift"] = max(shift, rig.get("tuck_shift", 0.0))
     for i, _share in found:
         v = skin.verts[i]
-        braid = down and v.z < PIVOT and v.y > 0.0                 # the length of a braid down the back goes whole
+        braid = down and v.z < PIVOT + NAPE and v.y > 0.0          # the length of a braid from the nape down goes whole
         part = 1.0 if turn or braid else _part(v.y - (back + KEEP), shift)                         # a hat tips whole
         skin.weights[i] = _split(skin.weights[i], "Head", NAME, part)
 
