@@ -483,7 +483,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2316,
+   "triangles": 2384,
    "size": [
     0.802,
     1.547,
@@ -506,14 +506,9 @@
    },
    "variants": [],
    "eyelids": {
-    "turn": 0.0,
-    "shift": 0.03,
-    "slide": "early",
-    "scale": [
-     2.0,
-     5.0,
-     6.667
-    ]
+    "turn": 58.0,
+    "shift": 0.028,
+    "slide": "ahead"
    },
    "paintable": [
     {
@@ -605,7 +600,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2244,
+   "triangles": 2340,
    "size": [
     0.397,
     1.214,
@@ -628,14 +623,9 @@
    },
    "variants": [],
    "eyelids": {
-    "turn": 0.0,
-    "shift": 0.03,
-    "slide": "early",
-    "scale": [
-     2.0,
-     5.0,
-     6.667
-    ]
+    "turn": 66.0,
+    "shift": 0.02,
+    "slide": "ahead"
    },
    "paintable": [
     {
@@ -828,7 +818,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 1980,
+   "triangles": 2070,
    "size": [
     0.617,
     2.23,
@@ -851,14 +841,9 @@
    },
    "variants": [],
    "eyelids": {
-    "turn": 0.0,
-    "shift": 0.03,
-    "slide": "early",
-    "scale": [
-     2.0,
-     5.0,
-     6.667
-    ]
+    "turn": 58.0,
+    "shift": 0.026,
+    "slide": "ahead"
    },
    "paintable": [
     {
@@ -968,7 +953,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 1876,
+   "triangles": 1916,
    "size": [
     0.627,
     0.91,
@@ -991,14 +976,9 @@
    },
    "variants": [],
    "eyelids": {
-    "turn": 0.0,
-    "shift": 0.03,
-    "slide": "early",
-    "scale": [
-     2.0,
-     5.0,
-     6.667
-    ]
+    "turn": 62.0,
+    "shift": 0.023,
+    "slide": "ahead"
    },
    "paintable": [
     {
@@ -1077,7 +1057,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2026,
+   "triangles": 2102,
    "size": [
     0.576,
     0.889,
@@ -1100,14 +1080,9 @@
    },
    "variants": [],
    "eyelids": {
-    "turn": 0.0,
-    "shift": 0.03,
-    "slide": "early",
-    "scale": [
-     2.0,
-     5.0,
-     6.667
-    ]
+    "turn": 66.0,
+    "shift": 0.019,
+    "slide": "ahead"
    },
    "paintable": [
     {
@@ -10816,7 +10791,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2510,
+   "triangles": 2582,
    "size": [
     0.198,
     0.629,
@@ -10831,14 +10806,9 @@
    ],
    "variants": [],
    "eyelids": {
-    "turn": 0.0,
-    "shift": 0.024,
-    "slide": "early",
-    "scale": [
-     2.0,
-     5.0,
-     6.667
-    ]
+    "turn": 78.0,
+    "shift": 0.0168,
+    "slide": "ahead"
    },
    "paintable": [
     {

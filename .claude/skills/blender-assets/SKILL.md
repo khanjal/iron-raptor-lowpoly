@@ -122,6 +122,7 @@ Then go through the themes below.
 - **A tray or shelf reaches both ledges**, bearing on each runner by at least 5 mm (`tests/test_school.py`, `Fits`).
 - **A spring or coil shows** its loops, clear of what it hangs beside, and tapers into both ends.
 - **A size is measured from vertices, and an FBX is read back.** A turned mesh's own box reaches past the mesh (17 sizes were up to 11 cm too big), and Blender's FBX exporter displaces a part hung on another part (`tests/test_model_sizes.py`; `tests/test_fbx_export.py`, needs `bpy`).
+- **Look at the exported GLB, not only the scene.** The exporter splits faces its own way: a face with a point on one of its straight edges came out with a hole that no Blender render showed. Triangulate such faces in the script, and compare surfaces by the mesh's loop triangles (a bent quad has two shapes).
 - **A hip marker is 7-9 cm above its cushion**, the same in every model (`tests/test_vehicle_marks.py`, which also holds stripes and checks flush).
 - **Each part has its real size, not only the whole.** A right longest side hid a probe's dish a fifth too wide, a record three times too big and a short telescope tube (`test_each_part_is_the_briefs_size`, same file).
 - **A correction does not push a part into another.** A leg turned up off the floor can be turned into the body: judge the finished frames, not the pose before the clean-up (`clips_dog_rest._axes`); and a step search ("raise 2 degrees until clear") makes a tip tick, so bisect to the least angle.

@@ -518,13 +518,13 @@ def _seats(tree, e):
 
 
 def _clear(tree, e, at, n, slant):
-    """`at` moved out along the eye's normal until the skin covers no part of the rim: its face stands dome * 0.45 above `at`."""
+    """`at` moved out along the eye's normal until the skin covers no part of the rim: its face stands rim_high (dome * 0.45) above `at`."""
     rim = e.get("rim", 0.35)
     over = [0.0]
     for q in oval(at, n, e["w"] + rim * 0.6, e["h"] + rim * 0.6, n=24, slant=slant):
         hit = tree.ray_cast(q + n * 0.03, -n, 0.06)[0]
         if hit is not None:
-            over.append((hit - at).dot(n) - (e.get("dome", 0.55) * 0.45 - 0.1) * CM)
+            over.append((hit - at).dot(n) - (e.get("rim_high", e.get("dome", 0.55) * 0.45) - 0.1) * CM)
     return at + n * max(over)
 
 
@@ -561,7 +561,7 @@ def make_eyes(ctx, p, tree, e):
     seats = _seats(tree, e)
     if e.get("clear"):
         seats = [(s, _clear(tree, e, at, n, s * slant), n) for s, at, n in seats]
-    if e.get("lids") is not None and not e.get("blind"):          # a blind is made later, over the fixed parts (_extras)
+    if e.get("lids") is not None and not e.get("roll"):          # one that rolls is made later, over the fixed parts (_extras)
         pet_lids.make(ctx, seats, e)
     pw, ph = e.get("pupil", (0.6, 0.6))
 
@@ -573,7 +573,7 @@ def make_eyes(ctx, p, tree, e):
         ctx.make(name, build, p.next, ["Head"], sub=0, smooth=False)
 
     if rim:
-        part("eye_rims", e.get("rim_c", "K"), lambda bm, s, at, n, c: disc(p, bm, at, n, e["w"] + rim, e["h"] + rim, -0.9, dome * 0.45, c, slant=s * slant, top=0.92))
+        part("eye_rims", e.get("rim_c", "K"), lambda bm, s, at, n, c: disc(p, bm, at, n, e["w"] + rim, e["h"] + rim, -0.9, e.get("rim_high", dome * 0.45), c, slant=s * slant, top=0.92))
     part("eyes", e.get("iris", "E"), lambda bm, s, at, n, c: disc(p, bm, at, n, e["w"], e["h"], -0.6, dome, c, slant=s * slant, top=0.80 if pw else 0.45))      # an eye with no iris is a dark bead
     if pw:
         part("pupils", "K", lambda bm, s, at, n, c: disc(p, bm, at, n, e["w"] * pw, e["h"] * ph, dome * 0.5, dome + 0.05, c, slant=s * slant, top=0.92))
@@ -582,7 +582,6 @@ def make_eyes(ctx, p, tree, e):
         centre, g = _glint(e, at, n)                                 # in the eye's surface, not a block on it: 0.3 to 0.8 mm proud
         disc(p, bm, centre, n, g, g, dome - 0.1, dome + (0.08 if pw else 0.03), c, n=4, top=1.0)
     part("glints", "H", glint)
-
 
 
 def make_neck(ctx, p, neck, rows):
@@ -1145,7 +1144,7 @@ def _extras(p, d, coat):
             make_nose(ctx, p, head[-1], *d["nose"], out=d.get("nose_out", 0.4), shape=d.get("nose_face", NOSE_FACE), flat=d.get("nose_flat"))
         for fn in d.get("more", ()):
             fn(ctx, p, tree)
-        if d["eyes"].get("blind"):                  # shaped to stand clear of the eyeball and of a fixed upper lid over it, so after both
+        if d["eyes"].get("roll"):                  # shaped to stand clear of the eyeball and of a fixed upper lid over it, so after both
             fixed = [o for o in ctx._parts if o.name.endswith("_eyelids")]
             pet_lids.make(ctx, _seats(tree, d["eyes"]), d["eyes"], [*eyeballs, *fixed])
         _fine_face(ctx, p, d, coat)

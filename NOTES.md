@@ -893,25 +893,28 @@ The ten dogs have Sit, LieDown (once; it starts on Sit's first pose and ends on 
 
 ## Eyelids for the other animals (2026-12-24)
 
-- The horse, cow, sheep, goat, pig, the five cats and the fox have the same two bones, `eyelid_l` and `eyelid_r`: open at rest, shut as the manifest's `eyelids` says. **None of them has a Sleep or LieDown clip**, so every clip holds their eyes open. All shut from above. The cats turn and slide their lids as the dogs do; the farm animals and the fox, whose eyes stand out of the face, have a **blind** that grows down from the top of the eye.
-- **How to run them**, p going from 0 (open) to 1 (shut), q = min(1, p / 0.2). Cats (`slide: ahead`): turn the bone `turn` x p about its +X and slide it along +Y by `shift` x p x (3 - 2p). Farm animals and fox (`slide: early`, `turn` 0, `scale` [x, y, z]): slide it `shift` x q; its scale about its own axes is x = 1 + p (`scale`x - 1), y = 1 + q (`scale`y - 1), z = 1 + p (`scale`z - 1). At rest a blind is a small flat copy of the shut one, inside the head.
+- The horse, cow, sheep, goat, pig, the five cats and the fox have the same two bones, `eyelid_l` and `eyelid_r`: open at rest, shut as the manifest's `eyelids` says. **None of them has a Sleep or LieDown clip**, so every clip holds their eyes open. All shut from above, by a turn and a slide of the bone; no bone is scaled. The eyes of the farm animals and the fox stand out of the side of the head, so theirs are another shape, a **rolled lid** (`art/scripts/rolled_lids.py`).
+- **How to run them**, p going from 0 (open) to 1 (shut), all of `slide: ahead`: turn the bone `turn` x p about its +X and slide it along +Y by `shift` x p x (3 - 2p).
 
 | Animal | Turn | Slide, mm | `slide` | Triangles, both lids |
 | --- | --- | --- | --- | --- |
-| Horse | 0 | 30 | early | 208 |
-| Cow | 0 | 30 | early | 208 |
-| Goat | 0 | 30 | early | 208 |
-| Sheep | 0 | 30 | early | 208 |
-| Pig | 0 | 30 | early | 208 |
-| Fox | 0 | 24 | early | 208 |
+| Horse | 58 | 26 | ahead | 298 |
+| Cow | 58 | 28 | ahead | 276 |
+| Goat | 66 | 20 | ahead | 304 |
+| Sheep | 66 | 19 | ahead | 284 |
+| Pig | 62 | 23 | ahead | 248 |
+| Fox | 78 | 16.8 | ahead | 280 |
 | Cat: tabby, tuxedo, calico | -40 | 16 | ahead | 182 to 186 |
 | Cat, Siamese | -40 | 17.5 | ahead | 134 |
 | Cat, kitten | -40 | 12.6 | ahead | 112 |
 
-- A blind's front stands 1.5 mm clear of the eyeball, with one profile from top to bottom (so it never cuts into the eye on its way; above and below the middle of a domed eye it stands further off), and its sides run down onto the head. Its straight top edge is where it grows from; the lash line is a strip low on it. **It covers the fixed upper lid** where that lies over the eye, standing clear of its edge (a few mm more than the eyeball needs), rather than passing under it, which cut the lid into black wedges. About half the eye (0.5 to 0.8) is behind it at p = 0.5 and at least 0.85 at 0.9. The cats' lids cover in step with p.
+- **How low:** shut, it stands off the head within 3 mm of what the open eye with its fixed lid did before (7 to 26 mm), and reaches a fifth of the eye's half width past the rim beside it and a tenth below. `tests/test_dog_eyelids.py` holds this, that it is lit as the head within a degree, and that none of the eye shows from the front, 60 degrees to either side and 45 above and below.
+- **A rolled lid** is a piece of a surface of revolution about the line its bone turns on, which lies 26 to 65 mm behind the eye: turning, it slides along itself, close over the eyeball and the fixed upper lid, and open it is rolled up into the head above the eye. **Shut** it is a low mound a little wider than the eye; its top runs into the head and covers the fixed lid. It is cut along the edges of the head's own flat faces, and each piece has the colour of the face under it and that face's normal, so it is lit as the head is and mainly the lash line shows. The fox's lash line lies on the lid's lower edge, which would otherwise show the white of the cheek on its way over the eye.
+- The eyes of these six stand out less than they did (eyeball 3.5 to 6.5 mm less, the fixed upper lid's edge 4 to 12.5 mm less), so that the shut lid can be low. From the front, the side and three quarters the open eye looks as before; the horse's and the pig's rim goes a little further under the skin at the front.
+- How evenly they come: hardly any of the eye is covered at p = 0.25, 0.46 to 0.79 of it at 0.5, 0.84 to 0.88 at 0.75 and at least 0.93 at 0.9: the lid first comes out of the head. The cats' lids cover in step with p.
 - The cats' eyes are colour in the head, so their shut lids are the head's own faces cut to the eye's outline (almond and slant) and lifted 0.5 mm: one clean outline, lit as the face, points closer than 0.7 mm welded so no triangle is a sliver, the lash line a strip 0.3 mm above. The calico's lids differ, as its two sides do.
 - **The lash line shows in every coat:** it is a swatch of its own on each of these animals (`tash_black` on a light lid, `teddy` or `fur_grey` on a dark one, each side of the calico its own), and a paint that turns a lid dark or light gives the line the other one (`catalog.LASHES`; 15 apart in CIE L* at least). A colour of one's own for the coat does not move it. The dogs keep their `rubber` line.
-- **Not done:** clips that shut them (the farm animals and cats have none for resting). There is no calf, lamb or kid model. A half shut lid stands as a separate shape above the eye on the cats. A shut blind is as round as the eye it covers, and on the horse and goat the points of the fixed upper lid show beside it. The bones of a blind are scaled, not only turned: an engine that drops bone scale cannot shut them.
+- **Not done:** clips that shut them (the farm animals and cats have none for resting). There is no calf, lamb or kid model. A half shut lid stands as a separate shape above the eye on the cats. On its way a rolled lid stands out of the head above the eye as a small cap, up to 6 mm further than shut, and on the goat its front corner is white, as the face there is; a blink passes that in a moment, a half shut eye held still shows it.
 
 ## Farm clips, third batch: goat, sheep and pig (2026-12-23)
 

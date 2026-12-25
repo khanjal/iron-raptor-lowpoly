@@ -923,14 +923,12 @@ def option_groups(meshes):
 def _eyelids(rigs):
     """{turn, shift} of the eyelids of a rig that has them, for a game that blinks them itself: degrees about each bone's +X, and metres along its +Y, as the
     model stands (its root may carry a scale). Where they do not run as the dogs' do (the shift in the second half of the turn), "slide" names the way they
-    run together, and "scale" is what a lid that grows down over the eye is scaled to. Each builder writes its own on its rig (pet_lids, people_lids)."""
+    run together. Each builder writes its own on its rig (pet_lids, people_lids)."""
     for r in rigs:
         if "eyelid_turn" in r:
             out = {"turn": r["eyelid_turn"], "shift": round(r["eyelid_shift"] * r.matrix_world.to_scale().y, 4)}
             if "eyelid_law" in r:
                 out["slide"] = r["eyelid_law"]
-            if "eyelid_scale" in r:
-                out["scale"] = [round(k, 3) for k in r["eyelid_scale"]]
             return out
     return None
 
