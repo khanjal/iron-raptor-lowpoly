@@ -945,4 +945,4 @@ Every FBX export ends with `tools/fbx_slim.py`: texture paths relative to the fi
 
 - **Cloth that trails behind** (the Scout's cloak, the Captain's cape, the Robed One's gown and drape) went through the seat of a chair: the seat only pressed what was over it, and a face from there to a corner beside or under the seat cut it. A builder now lists such vertices (`seat_trails` on the mesh; `seat_hems` for a long skirt, which also stands between the calves and the seat), and `gp_seat.py` lays them on the seat, or hangs them in front of it where the calves lead them. Nobody without the list changed.
 - **Sitting, the Healer's suit showed through the coat** at the hips: the seat of the trousers is painted the coat's color (`nordic_wear.seat`), as under the Scout's cloak.
-- **Not done:** not tried in a game engine. A cape or cloak has no cloth motion of its own; it goes with the bones it is weighted to.
+- **Not done:** not tried in an engine. A cape or cloak has no cloth motion of its own; it goes with the bones it is weighted to.

@@ -179,15 +179,38 @@ def _panel_rings(f, z, w, fore, back, gap):
     return ring, thin
 
 
-def _panel_weights(sgn, z, pts, above, knee):
-    """Those of one row of a panel; see to_thigh for what is behind at the knee."""
-    weights = [hang(Vector((sgn * max(.035, abs(p.x)), p.y, p.z)), above=above) for p in pts]
+def heeled(weights, z, top, most=.3):
+    """A share of what the thighs lead given to the calves, growing downward from the height top: the end of loose cloth follows a heel that kicks back."""
+    heel = most * max(0.0, min(1.0, (top - z) / .25))
+    out = dict(weights)
+    for bone, part in weights.items():
+        if bone.startswith("thigh"):
+            calf = "calf" + bone[5:]
+            out[calf] = out.get(calf, 0.0) + part * heel
+            out[bone] -= part * heel
+    return out
+
+
+def tailed(weights, p, share):
+    """The back of a coat's tails (share 0: not tails, unchanged). At the waist that share stays on the hips, less and less of it downward: the thighs
+    fold away from under the seat in a squat, and the tails must not go with them. Toward their ends they follow the leg, and the heel a little."""
+    if not share or p.y <= 0:
+        return weights
+    hips = share * max(0.0, min(1.0, (p.z - .45) / .50)) * (1.0 - .4 * max(0.0, min(1.0, (.85 - p.z) / .30)))
+    out = {bone: part * (1.0 - hips) for bone, part in weights.items()}
+    out[PELVIS] = out.get(PELVIS, 0.0) + hips
+    return heeled(out, p.z, .80, .2)       # more, and a sprint's kick throws the tails through the front of the thigh
+
+
+def _panel_weights(sgn, z, pts, above, knee, hips):
+    """Those of one row of a panel; see to_thigh for what is behind at the knee, tailed for the back of tails."""
+    weights = [tailed(hang(Vector((sgn * max(.035, abs(p.x)), p.y, p.z)), above=above), p, hips) for p in pts]
     if not .4 < z < .7:
         return weights
     return [to_thigh(w, knee) if p.y >= 0 else w for p, w in zip(pts, weights)]
 
 
-def panel(f, sgn, rows, columns, colour, lining, border, gap=None, placket=False, above=0.0, knee=0.0):
+def panel(f, sgn, rows, columns, colour, lining, border, gap=None, placket=False, above=0.0, knee=0.0, hips=0.0):
     """One side of what hangs from the waist, two walls thick, going with that side's leg. rows: (z, half width, front y, back y) from the top down;
     above: see hang; knee: see to_thigh, for what is behind at the knee; columns: which of the seven points from the front's middle to the back's;
     gap: fn(z) -> (how far off the middle its front and its back edge hang); border: the swatch of the hem (the last row) and, with placket, of the
@@ -197,7 +220,7 @@ def panel(f, sgn, rows, columns, colour, lining, border, gap=None, placket=False
     outer, inner = [], []
     for z, w, fore, back in rows:
         pts, back_pts = ([Vector((sgn * r[i].x, r[i].y, r[i].z)) for i in columns] for r in _panel_rings(f, z, w, fore, back, gap))
-        weights = _panel_weights(sgn, z, pts, above, knee)
+        weights = _panel_weights(sgn, z, pts, above, knee, hips)
         outer.append([s.vert(p, w_) for p, w_ in zip(pts, weights)])
         inner.append([s.vert(p, w_) for p, w_ in zip(back_pts, weights)])
     hem = len(rows) - 2
@@ -259,10 +282,11 @@ def _high_uniform(f, c):
     belt(f, trim, 1.030, 1.090, .024)
     hip, fore, back = f.torso_at(.94)
     waist = f.torso_at(1.05)
-    rows = [(1.05, waist[0] + .018, waist[1] - .018, waist[2] + .018), (.94, hip + .036, fore - .030, back + .034), (.80, hip + .056, fore - .034, back + .062),
-            (.59, hip + .076, fore + .004, back + .106), (.555, hip + .077, fore + .008, back + .112)]
+    rows = [(1.05, waist[0] + .018, waist[1] - .018, waist[2] + .018), (.94, hip + .054, fore - .030, back + .054), (.87, hip + .064, fore - .032, back + .068),
+            (.80, hip + .074, fore - .034, back + .082), (.70, hip + .084, fore - .016, back + .104), (.59, hip + .094, fore + .004, back + .126),
+            (.555, hip + .095, fore + .008, back + .132)]
     for _side, sgn in SIDES:
-        panel(f, sgn, rows, (2, 3, 4, 5, 6), coat, c["lining"], trim, gap=lambda z: (.004, .004 + max(0, 1.0 - z) * .05), above=.62)
+        panel(f, sgn, rows, (2, 3, 4, 5, 6), coat, c["lining"], trim, gap=lambda z: (.004, .004 + max(0, 1.0 - z) * .05), above=.62, hips=.7)
     boots(f, c["boot"], c["sole"], .47, cuff=trim)
     high_collar(f, c)
 
@@ -372,7 +396,7 @@ def _split_cloak(f, c):
     r, y = f.neck_radius(), f.lean(1.5) + .004
     rings = []
     # (height, half width, depth in front, depth behind, how much lower its front falls)
-    for z, wide, fore, back, dip in ((1.488, .130, .080, .080, 0), (1.478, .196, .130, .128, .060), (1.548, r * 1.95, r * 1.95, r * 1.7, .012), (1.520, r * 1.15, r * 1.15, r * 1.15, 0)):
+    for z, wide, fore, back, dip in ((1.488, .130, .080, .080, 0), (1.478, .196, .106, .128, .060), (1.548, r * 1.95, r * 1.95, r * 1.7, .012), (1.520, r * 1.15, r * 1.15, r * 1.15, 0)):
         ring = ellipse((0, y, z), wide, 1.0, 8, X, Y)
         for p in ring:
             lean = p.y - y
@@ -400,7 +424,7 @@ def draped(sgn, p, share, above=0.0):
 def cloak(f, c):
     """Two tails from the shoulders to above the knee; each goes half of its leg's way, so that it stays behind the leg in the run and round the seat in a crouch."""
     s = f.s
-    rows = [(1.485, .150, .024, .010), (1.41, .196, .040, .034), (1.02, .242, .066, .054), (.86, .272, .100, .040), (.69, .298, .128, .024), (.62, .310, .136, .014)]
+    rows = [(1.485, .150, .024, .010), (1.41, .196, .040, .034), (1.02, .198, .066, .054), (.86, .212, .100, .040), (.69, .232, .128, .024), (.62, .240, .136, .014)]
     for _side, sgn in SIDES:
         s.part()
         walls = ([], [])
@@ -411,7 +435,7 @@ def cloak(f, c):
             tail = .050 if z < .65 else 0.0                          # the hem falls to a point on the outside
             pts = [Vector((sgn * x, y, z - tail * k / 3)) for k, (x, y) in enumerate(line)]
             for wall, shift in zip(walls, (0.0, -.009)):
-                wall.append([s.vert(p + Vector((0, shift, 0)), draped(sgn, p, .5, .64)) for p in pts])
+                wall.append([s.vert(p + Vector((0, shift, 0)), heeled(draped(sgn, p, .65, .64), p.z, .82)) for p in pts])
         outer, inner = walls
         hem = len(rows) - 2
 
@@ -497,8 +521,8 @@ def drape(f, c):
     """One full length of cloth from the shoulders down the back to the calves, in three folds."""
     s = f.s
     # (height, half width, how far behind the back, how deep its folds)
-    rows = [(1.487, .158, -.0035, .000), (1.37, .208, .042, .000), (1.28, .216, None, .000), (1.19, .224, None, .000), (1.09, .233, None, .000),
-            (.96, .245, .083, .000), (.74, .275, .092, .026), (.56, .300, .100, .034)]
+    rows = [(1.487, .158, -.0035, .000), (1.37, .208, .042, .000), (1.28, .188, None, .000), (1.19, .190, None, .000), (1.09, .195, None, .000),
+            (.96, .208, .083, .000), (.74, .232, .092, .026), (.56, .248, .100, .034)]
     hem = len(rows) - 2
 
     def paint(b, k):
@@ -547,7 +571,7 @@ def half_cape(f, c):
     """Over the left shoulder alone and down behind that side to the thigh."""
     s = f.s
     s.part()
-    rows = [(1.492, .140, .020), (1.43, .235, .042), (1.20, .268, .066), (.92, .318, .100), (.68, .352, .122)]
+    rows = [(1.492, .140, .020), (1.43, .232, .042), (1.20, .190, .066), (.92, .212, .100), (.68, .235, .122)]
     walls = ([], [])
     for z, wide, off in rows:
         level = f.torso_at(max(z, .94))[2] + off

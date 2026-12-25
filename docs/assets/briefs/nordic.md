@@ -2,7 +2,7 @@
 
 `GP_Nordic_01` was drawn from scratch (`art/scripts/nordic_body.py`) and picked by the owner as the replacement for the robed one. `_02` to `_09` are more people of the same race on the same builder, picked by the owner from the concept sheet.
 
-In the game the players are these visitors, so several of them in one crew must be told apart at a glance, and none may pass for an ordinary person. No real religious or national signs.
+Several of them may stand together, so each must be told apart from the others at a glance, and none may pass for an ordinary person. No real religious or national signs.
 
 ## The reports
 
@@ -71,8 +71,9 @@ The suit (`porcelain`), side panels (`truck_blue`), trim (`siding_blue`), soles 
 - One mesh each, the shared skeleton and clips, one uniform scale to the height (to the crown of the skull, without the hair).
 - What is worn is one surface where it can be: shells, cuffs and gathers are places where it stands further out, and nothing under it is drawn.
 - **Nothing long is closed.** Gown, robe, coat and tails are split, and each half is weighted like the leg it hangs over.
-- **Sitting** (0.45 m seat): the shape key `Seated` presses what is under the hips onto the seat. Cloak, cape and drape (`seat_trails`) and the gown's skirt (`seat_hems`) lie on the seat or hang in front of it, never through it.
-- **Long hair** lies on the back and goes with it on the Nordic, the Pilot and the Robed One; on the others it ends at the shoulders or above, but for the Scout's braid, which hangs in front.
+- **Sitting** (0.45 m seat): the shape key `Seated` presses what is under the hips onto the seat. Cloak, cape and drape (`seat_trails`) go down between the back and a chair's backrest and end on the seat behind the hips; the gown's skirt (`seat_hems`) lies on the seat or hangs in front of it. Nothing goes through seat or backrest.
+- **Long hair** lies on the back and goes with it on the Nordic, the Pilot and the Robed One; on the others it ends at the shoulders or above. What comes down in front (the Pilot's lock, the Scout's braid, the Robed One's locks) lies on the clothes to its tip.
+- **Capes** are narrow enough that no forearm or hand passes through them in any clip.
 
 Each has its own face, body, height and stride, the Nordic's clips keyed on that body, and 2,400 to 2,950 triangles. The Robed One (2,950) and the Healer (2,808) are over 2,800: their long cloth has the extra rows and columns it needs to bend with the knees and to lie under the hair.
 
