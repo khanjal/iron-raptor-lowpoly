@@ -108713,7 +108713,7 @@
    "size": [
     0.838,
     1.943,
-    0.4
+    0.411
    ],
    "glb": "models/GP_Nordic_04.glb",
    "thumb": "thumbs/GP_Nordic_04.png",
@@ -109436,11 +109436,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2794,
+   "triangles": 2950,
    "size": [
     0.95,
     2.04,
-    0.424
+    0.46
    ],
    "glb": "models/GP_Nordic_07.glb",
    "thumb": "thumbs/GP_Nordic_07.png",
@@ -109926,11 +109926,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2712,
+   "triangles": 2808,
    "size": [
     0.841,
     1.896,
-    0.336
+    0.37
    ],
    "glb": "models/GP_Nordic_09.glb",
    "thumb": "thumbs/GP_Nordic_09.png",

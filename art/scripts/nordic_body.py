@@ -402,11 +402,11 @@ class Back:
         return {bone: part for bone, part in out.items() if part > 1e-4}
 
 
-def mane(f, rows, lie=(), colour=HAIR, curl=.006):
+def mane(f, rows, lie=(), colour=HAIR, curl=.006, off=LIE):
     """A sheet of hair down the back. rows, from the crown to the shoulder blades: (height, half width, middle y, half thickness), its edges wrapping
     forward (hardly at the nape, where they would go into the neck). lie, from there down: (height, half width, thickness), laid on the back LIE off
     it (f.back, the clothes under it), its edges rolled in against it so that no light shows from the side. Without lie the hair ends above; curl: how far
-    the edges come forward where it passes the nape."""
+    the edges come forward where it passes the nape; off: how far off the back it lies."""
     def laid(z, w, thick):
         """One ring of what lies on the back: the two edges, and three places against the back with three over them."""
         def put(share, off):
@@ -414,12 +414,12 @@ def mane(f, rows, lie=(), colour=HAIR, curl=.006):
             return Vector((x, f.back.y(x, z) + off, z))
 
         edge = min(thick, EDGE)
-        return [put(1, LIE_EDGE + edge), put(.66, LIE + thick), put(0, LIE + thick), put(-.66, LIE + thick), put(-1, LIE_EDGE + edge), put(-1, LIE_EDGE),
-                put(-.66, LIE), put(0, LIE), put(.66, LIE), put(1, LIE_EDGE)]
+        return [put(1, LIE_EDGE + edge), put(.66, off + thick), put(0, off + thick), put(-.66, off + thick), put(-1, LIE_EDGE + edge), put(-1, LIE_EDGE),
+                put(-.66, off), put(0, off), put(.66, off), put(1, LIE_EDGE)]
 
     if lie:
         z, w, thick = lie[0]
-        rows = [*rows, (z, w, f.back.y(0, z) + LIE + thick / 2, thick / 2)]
+        rows = [*rows, (z, w, f.back.y(0, z) + off + thick / 2, thick / 2)]
     fine = [rows[0]]
     for above, below in zip(rows, rows[1:]):
         parts = max(1, math.ceil((above[0] - below[0]) / RING_GAP - 1e-6)) if above[0] > MANE_STOPS[0][0] + .02 else 1

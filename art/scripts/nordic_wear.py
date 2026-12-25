@@ -439,13 +439,17 @@ def drape(f, c):
     """One full length of cloth from the shoulders down the back to the calves, in three folds."""
     s = f.s
     # (height, half width, how far behind the back, how deep its folds)
-    rows = [(1.487, .158, .000, .000), (1.37, .208, .042, .000), (1.165, .227, None, .000), (.96, .245, .083, .000), (.74, .275, .092, .026), (.56, .300, .100, .034)]
+    rows = [(1.487, .158, -.0035, .000), (1.37, .208, .042, .000), (1.28, .216, None, .000), (1.19, .224, None, .000), (1.09, .233, None, .000), (.96, .245, .083, .000), (.74, .275, .092, .026), (.56, .300, .100, .034)]
     for _side, sgn in SIDES:
         s.part()
         walls = ([], [])
         for z, wide, off, fold in rows:
-            # no distance given: halfway along the straight of its neighbours, so that no face there is longer than the hair over it can follow
-            level = (sum(f.torso_at(end)[2] + d for end, d in ((1.37, .042), (.96, .083))) / 2 if off is None else f.torso_at(max(z, .94))[2] + off)
+            # no distance given: on the straight from 1.37 to .96, so that no face there is longer than the hair over it can follow when the back bends
+            if off is None:
+                top, foot, t = f.torso_at(1.37)[2] + .042, f.torso_at(.96)[2] + .083, (1.37 - z) / (1.37 - .96)
+                level = top + (foot - top) * t
+            else:
+                level = f.torso_at(max(z, .94))[2] + off
             line = [(.000, level + fold), (wide * .25, level - fold * .4), (wide * .50, level + fold), (wide * .75, level - fold * .6), (wide, level - .045 - fold)]
             pts = [Vector((sgn * x, y, z)) for x, y in line]
             for wall, shift in zip(walls, (0.0, -.008)):
