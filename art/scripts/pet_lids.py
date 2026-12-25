@@ -12,6 +12,8 @@ CM = 0.01
 CLOSE = -160.0                 # degrees about the bone's +X that shut the eye; the same on every animal
 NAMES = {1: "eyelid_l", -1: "eyelid_r"}            # by side (+X is the dog's left)
 LIFT = 0.05                    # cm a painted eye's shut lid stands off the face
+LASH_LIFT = 0.03               # cm more for its lash line, which lies on the lid
+WELD = 0.07                    # cm: points of a shut lid closer than this are one, so that none of its triangles is a sliver
 SIZE = 1.12                    # the shut cap's radius, as a share of the eye's in every direction
 ACROSS = (-1.0, -0.67, -0.34, 0.0, 0.34, 0.67, 1.0)           # the columns, as shares of the radius across
 ROWS = (-1.0, -0.45, -0.22, 0.34, 1.0)                        # and the rows, of the radius up; the strip from -0.45 to -0.22 is the lash line
@@ -111,15 +113,29 @@ def _area(polygon):
     return sum(p[0] * q[1] - q[0] * p[1] for p, q in zip(polygon, polygon[1:] + polygon[:1])) / 2
 
 
+def _hull(points):
+    """The convex outline round flat points, anticlockwise."""
+    from mathutils.geometry import convex_hull_2d
+    hull = [points[i] for i in convex_hull_2d(points)]
+    return hull if _area(hull) > 0 else hull[::-1]
+
+
 def _cut(faces, grid):
-    """The head's flat faces cut by the eye outline's grid: (row, part, corners, normal) for each piece with an area."""
-    for row, (low, high) in enumerate(zip(grid, grid[1:])):
-        for i in range(len(ACROSS) - 1):
-            cell = [low[i], low[i + 1], high[i + 1], high[i]]
-            for flat, corners, normal in faces:
-                part = _clipped(flat, cell)
-                if len(part) >= 3 and _area(part) >= 1e-7:
-                    yield row, part, corners, normal
+    """The head's flat faces cut by the eye's outline, and again by each column of the lash line that lies on them: (row, part, corners, normal) for each
+    piece with an area. Row 0 is the lid, row 1 the lash line."""
+    outline = _hull([p for line in grid for p in line])
+    low, high = grid[1], grid[2]
+    cells = [(0, outline)] + [(1, [low[i], low[i + 1], high[i + 1], high[i]]) for i in range(len(ACROSS) - 1)]
+    for row, cell in cells:
+        for flat, corners, normal in faces:
+            part = _clipped(flat, cell)
+            if len(part) >= 3 and _area(part) >= 1e-7:
+                yield row, part, corners, normal
+
+
+def _welded(made, p):
+    """The key of a point already made within WELD of p, or p itself."""
+    return next((q for q in made if math.dist(p, q) < WELD * CM), p)
 
 
 def _shell(bm, at, n, shift, e, s, planes):
@@ -138,18 +154,17 @@ def _shell(bm, at, n, shift, e, s, planes):
     grid = [[tuple(c * CM for c in shut_point(e, u, v, s)[:2]) for u in ACROSS] for v in ROWS]
     made, rows = {}, []
 
-    def vert(corners, normal, p):
-        flat = at + side * p[0] + up * p[1]
-        on = flat + n * ((corners[0] - flat).dot(normal) / n.dot(normal) + LIFT * CM)
-        where = at - n * shift + undone @ (on - at)
-        key = tuple(round(c, 5) for c in where)
+    def vert(row, corners, normal, p):
+        key = row, _welded([q for layer, q in made if layer == row], p)
         if key not in made:
-            made[key] = bm.verts.new(where)
+            flat = at + side * p[0] + up * p[1]
+            on = flat + n * ((corners[0] - flat).dot(normal) / n.dot(normal) + (LIFT + row * LASH_LIFT) * CM)
+            made[key] = bm.verts.new(at - n * shift + undone @ (on - at))
         return made[key]
 
     faces = [([((c - at).dot(side), (c - at).dot(up)) for c in corners], corners, normal) for corners, normal in planes[0]]
     for row, part, corners, normal in _cut(faces, grid):
-        verts = list(dict.fromkeys(vert(corners, normal, p) for p in part))
+        verts = list(dict.fromkeys(vert(row, corners, normal, p) for p in part))
         if len(verts) > 2 and bm.faces.get(verts) is None:
             bm.faces.new(verts)
             rows.append(row)
