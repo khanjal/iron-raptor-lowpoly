@@ -1,5 +1,7 @@
 """Lessons from reviews that the built GLBs can show (.claude/skills/blender-assets, "Is it like the real thing?"): a part that spins in a clip is
-keyed closely enough to turn the right way, and no eyelid's lash line is drawn in a swatch that a paint part recolors. Standard library only."""
+keyed closely enough to turn the right way, and no eyelid's lash line is drawn in a swatch that a paint part recolors. Standard library only.
+
+Two keys are read as the short way round between them, as a viewer plays them, so a step of 345 degrees looks like 15 backwards and cannot be caught."""
 
 import json
 import math
@@ -13,7 +15,8 @@ import glbrig  # noqa: E402
 from peoplerig import PALETTE, ROOT, Skinned  # noqa: E402
 
 WIDEST_STEP = 30.0             # degrees between two keys of a spinning part
-SPINS = 300.0                  # degrees turned one way over a clip, from which a part is spinning and not swinging
+SPINS = 300.0                  # degrees turned over a clip, from which a part is spinning and not swinging
+FLIP = 150.0                   # degrees: a step near 180 has no sure direction, in any clip
 ROUNDING = 0.5                 # degrees
 # the swatches the lash lines are drawn in, on animals (GN_) and people (GP_)
 LASHES = {"GN": {"tash_black", "fur_grey", "teddy", "rubber"}, "GP": {"shadow", "dark_brown"}}
@@ -37,11 +40,14 @@ def turn(a, b):
 
 
 def wide_steps(keys):
-    """The widest step of a turning part in degrees, or 0.0 when it does not go round."""
+    """The widest step in degrees of a part that turns round, or 0.0 for one that swings. It turns round when it goes a long way, when it never turns
+    back (a part with a symmetry may loop after 90 degrees) or when a step is so wide that its direction is a guess."""
     steps = [turn(a, b) for a, b in zip(keys, keys[1:])]
-    if math.hypot(*(sum(s[i] for s in steps) for i in range(3))) < SPINS:
-        return 0.0
-    return max(math.hypot(*s) for s in steps)
+    sizes = [math.hypot(*s) for s in steps]
+    widest = max(sizes, default=0.0)
+    net = math.hypot(*(sum(s[i] for s in steps) for i in range(3)))
+    one_way = sum(sizes) - net < ROUNDING
+    return widest if net >= SPINS or one_way or widest > FLIP else 0.0
 
 
 def animated(path):
@@ -76,7 +82,9 @@ class SpinKeys(unittest.TestCase):
     def test_it_catches_a_coarse_spin_and_leaves_a_swing(self):
         def about_z(degrees):
             return (0.0, 0.0, math.sin(math.radians(degrees) / 2), math.cos(math.radians(degrees) / 2))
-        self.assertAlmostEqual(wide_steps([about_z(d) for d in range(0, 361, 90)]), 90.0)
+        for keys, widest in ((range(0, 361, 90), 90), ((0, 90), 90), ((0, 90, 180), 90), ((0, 180), 180), ((0, 179, 0), 179), ((0, 345), 15)):
+            with self.subTest(keys=list(keys)):
+                self.assertAlmostEqual(wide_steps([about_z(d) for d in keys]), widest)
         self.assertEqual(wide_steps([about_z(d) for d in (0, 80, 0, -80, 0)]), 0.0)
 
 
