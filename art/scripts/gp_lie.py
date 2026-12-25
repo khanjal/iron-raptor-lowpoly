@@ -38,7 +38,7 @@ SIDES = (("l", 1), ("r", -1))
 ARMS = ("upperarm", "lowerarm", "hand")
 DIGITS = ("thumb", "index", "middle", "ring", "pinky")
 SPREAD = 8                      # keys either side over which a correction is carried
-LIMIT = 7.0                    # degrees an arm bone turns from one key to the next at the most
+LIMIT = 10.0                   # degrees an arm bone turns from one key to the next at the most
 CLEAR = .006                    # metres a moving forearm or hand may be in the trunk or a thigh
 ARM_BONES = tuple(f"{bone}_{side}" for side in "lr" for bone in ARMS)
 END = 14                        # keys over which a move leaves Sit's exact pose, or comes to it
@@ -773,22 +773,51 @@ def _calmed(turns):
     return [list(q) for q in out]
 
 
-def _away(rig, side, trunk, thigh):
-    """Where a wrist goes for its forearm and hand to come out of the trunk (away from the spine) and a thigh (up)."""
-    push = Vector((0.0, 0.0, 0.0))
-    if trunk > CLEAR:
-        s, pose = rig.scale.x, rig.pose.bones
-        low, high = pose["pelvis"].head * s, pose["neck_01"].head * s
-        line = (high - low).normalized()
-        out = (pose[f"hand_{side}"].head + pose[f"lowerarm_{side}"].head) * s / 2 - low
-        out -= line * out.dot(line)
-        way = out.normalized()
-        if side == "r":                                       # that hand lies on the belly: out to the front of the chest
-            way = (way + _delta(rig, "spine_02") @ Vector((0.0, -2.0, 0.0))).normalized()
-        push += way * min(trunk, .06) * 1.25
-    if thigh > CLEAR:
-        push.z += min(thigh, .06)
-    return push
+def _exit(points, triangles):
+    """gp_seat.buried with the way out: the move that brings the deepest of the points to the surface along the nearest of the six axis directions."""
+    if not len(points) or not len(triangles):
+        return Vector((0.0, 0.0, 0.0))
+    low, high = points.min(axis=0), points.max(axis=0)
+    depth, out = np.full(len(points), np.inf), np.zeros((len(points), 3))
+    inside_all = np.ones(len(points), dtype=bool)
+    for axis in range(3):
+        u, v = [k for k in range(3) if k != axis]
+        near = ((triangles[:, :, u].max(axis=1) >= low[u]) & (triangles[:, :, u].min(axis=1) <= high[u])
+                & (triangles[:, :, v].max(axis=1) >= low[v]) & (triangles[:, :, v].min(axis=1) <= high[v]))
+        a, b, c = triangles[near, 0], triangles[near, 1], triangles[near, 2]
+        det = (b[:, v] - c[:, v]) * (a[:, u] - c[:, u]) + (c[:, u] - b[:, u]) * (a[:, v] - c[:, v])
+        keep = np.abs(det) > 1e-12
+        a, b, c, det = a[keep], b[keep], c[keep], det[keep]
+        if not len(det):
+            return Vector((0.0, 0.0, 0.0))
+        pu, pv = points[:, u, None] - c[:, u], points[:, v, None] - c[:, v]
+        s = ((b[:, v] - c[:, v]) * pu + (c[:, u] - b[:, u]) * pv) / det
+        t = ((c[:, v] - a[:, v]) * pu + (a[:, u] - c[:, u]) * pv) / det
+        along = s * a[:, axis] + t * b[:, axis] + (1 - s - t) * c[:, axis] - points[:, axis, None]
+        hit = (s >= 0) & (t >= 0) & (s + t <= 1)
+        for way in (1, -1):
+            first = np.where(hit & (along * way > 0), along * way, np.inf).min(axis=1)
+            inside_all &= np.isfinite(first)
+            better = first < depth
+            depth = np.where(better, first, depth)
+            out[better] = 0.0
+            out[better, axis] = way * first[better]
+    if not inside_all.any():
+        return Vector((0.0, 0.0, 0.0))
+    return Vector(out[np.where(inside_all, depth, -1.0).argmax()])
+
+
+def _away(arms, side):
+    """(how deep the forearm and hand of one side are in the trunk or a thigh, where the wrist goes to come out)."""
+    corners = arms.body.skin.world()[arms.body.faces]
+    points = np.einsum("sk,fkc->fsc", arms.body.shares, corners).reshape(-1, 3)[arms.arm[side]]
+    worst, push = 0.0, Vector((0.0, 0.0, 0.0))
+    for part in (*arms.trunks, *arms.thighs):
+        way = _exit(points, corners[part])
+        worst = max(worst, way.length)
+        if way.length > CLEAR and way.length > push.length:
+            push = way
+    return worst, push
 
 
 def _spread_ways(ways):
@@ -808,11 +837,12 @@ def _turn_arms(rig, table, k):
 
 
 def _keep_arms_out(rig, gp, name, table, ramp):
-    """The wrists' pushes and the arms' evened turns: pushed until the arms as they are played keep out of the body."""
+    """The wrists' pushes and the arms' evened turns: pushed the way out until the arms as they are played keep out of the body."""
     count = len(ramp) - 1
     soon = [min(1.0, k / 3, (count - k) / 3) for k in range(count + 1)]      # an arm is pushed clear sooner than the rest leaves Sit's pose
     arms = gp_seat.Arms(rig, 1.0, cuts=2)
     pushes = [[Vector((0.0, 0.0, 0.0)) for _ in ramp] for _ in SIDES]
+    best = None
     for round_ in range(7):
         table["push"] = [[list(v * r) for v, r in zip(_spread_ways(p) if round_ else p, soon)] for p in pushes]
         rig[f"lie_{name}"] = json.dumps(table)
@@ -826,15 +856,19 @@ def _keep_arms_out(rig, gp, name, table, ramp):
             _framed(rig, k / count, gp, name)
             _turn_arms(rig, table, k)
             for n, (side, _sgn) in enumerate(SIDES):
-                trunk, thigh = arms.depth(side)
-                worst = max(worst, trunk * (soon[k] > 0), thigh * (soon[k] > 0))
-                push = _away(rig, side, trunk, thigh)
+                deep, push = _away(arms, side)
+                if soon[k] <= 0:
+                    continue
+                worst = max(worst, deep)
                 for near in range(k, min(k + 2, count + 1)):
-                    pushes[n][near] += push
+                    pushes[n][near] += push * (1.2 / soon[k])
         print(f"{name}: arms in the body by {worst * 1000:.0f} mm after round {round_}", flush=True)
+        if best is None or worst < best[0]:
+            best = worst, json.dumps(table)
         if worst <= CLEAR + .003:
             break
-    rig[f"lie_{name}"] = json.dumps(table)
+    table.update(json.loads(best[1]))
+    rig[f"lie_{name}"] = best[1]
 
 
 def _table(rig, gp, name, keys, edge):
