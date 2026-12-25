@@ -39,6 +39,7 @@ ARMS = ("upperarm", "lowerarm", "hand")
 DIGITS = ("thumb", "index", "middle", "ring", "pinky")
 SPREAD = 8                      # keys either side over which a correction is carried
 LIMIT = 10.0                   # degrees an arm bone turns from one key to the next at the most
+ELBOW_OUT = 9.0                 # how much an elbow's pole turns out for each metre its wrist is pushed out of the body
 CLEAR = .006                    # metres a moving forearm or hand may be in the trunk or a thigh
 ARM_BONES = tuple(f"{bone}_{side}" for side in "lr" for bone in ARMS)
 END = 14                        # keys over which a move leaves Sit's exact pose, or comes to it
@@ -472,7 +473,7 @@ def _settle_right(rig, gp, st, look_, arms):
     """Where on the belly the hand lies best: the palm on it, near flat all over, the forearm out of the body."""
     palm = look_.regions["palm_under"][look_.regions["hand"]["r"]]
     best = None
-    for off, along, roll in ((off, along, roll) for off in (.09, .13, .05, .17) for along in (.55, .3, .8) for roll in (28.0, 42.0)):
+    for off, along, roll in ((off, along, roll) for off in (.09, .13, .05, .17, .21) for along in (.55, .3, .8) for roll in (28.0, 42.0)):
         st.pop("hand_set", None)
         st["off"], st["along"], st["rest"] = off, along, SURFACE + .34
         _pose_lying(rig, gp, st, look_)
@@ -492,7 +493,7 @@ def _settle_right(rig, gp, st, look_, arms):
             break
     _, st["off"], st["along"], st["rest"], st["hand_set"] = best
     deep = {}
-    for up in (0.0, .35, .7, -.35):                                    # the elbow where the forearm is least in the side
+    for up in (0.0, .35, .7, 1.2, -.35, -.7):                                    # the elbow where the forearm is least in the side
         st["up"] = up
         _rest_hand(rig, gp, st, look_, arms, 0.0)
         deep[up] = arms.depth("r")[0]
@@ -837,6 +838,34 @@ def _turn_arms(rig, table, k):
     bpy.context.view_layer.update()
 
 
+def _even_arms(rig, gp, name, table):
+    """The arms' turns over a move as its table's pushes have them, evened out, into the table."""
+    rig[f"lie_{name}"] = json.dumps(table)
+    count = len(table["hips"]) - 1
+    frames = []
+    for k in range(count + 1):
+        _framed(rig, k / count, gp, name)
+        frames.append(_arms_of(rig))
+    table["arm"] = [_calmed([frame[n] for frame in frames]) for n in range(len(ARM_BONES))]
+
+
+def _push_on(rig, gp, name, table, arms, soon, pushes):
+    """Play the move, add to the wrists' pushes what brings each arm out of the body, and give how deep the worst was (metres)."""
+    count = len(soon) - 1
+    worst = 0.0
+    for k in range(0, count + 1, 2):                            # every other key: the pushes are spread over more than that
+        if soon[k] <= 0:
+            continue
+        _framed(rig, k / count, gp, name)
+        _turn_arms(rig, table, k)
+        for n, (side, _sgn) in enumerate(SIDES):
+            deep, push = _away(arms, side)
+            worst = max(worst, deep)
+            for near in range(k, min(k + 2, count + 1)):
+                pushes[n][near] += push * (1.2 / soon[k])
+    return worst
+
+
 def _keep_arms_out(rig, gp, name, table, ramp):
     """The wrists' pushes and the arms' evened turns: pushed the way out until the arms as they are played keep out of the body."""
     count = len(ramp) - 1
@@ -846,23 +875,8 @@ def _keep_arms_out(rig, gp, name, table, ramp):
     best = None
     for round_ in range(10):
         table["push"] = [[list(v * r) for v, r in zip(_spread_ways(p) if round_ else p, soon)] for p in pushes]
-        rig[f"lie_{name}"] = json.dumps(table)
-        frames = []
-        for k in range(count + 1):
-            _framed(rig, k / count, gp, name)
-            frames.append(_arms_of(rig))
-        table["arm"] = [_calmed([frame[n] for frame in frames]) for n in range(len(ARM_BONES))]
-        worst = 0.0
-        for k in range(0, count + 1, 2):                        # every other key: the pushes are spread over more than that
-            _framed(rig, k / count, gp, name)
-            _turn_arms(rig, table, k)
-            for n, (side, _sgn) in enumerate(SIDES):
-                deep, push = _away(arms, side)
-                if soon[k] <= 0:
-                    continue
-                worst = max(worst, deep)
-                for near in range(k, min(k + 2, count + 1)):
-                    pushes[n][near] += push * (1.2 / soon[k])
+        _even_arms(rig, gp, name, table)
+        worst = _push_on(rig, gp, name, table, arms, soon, pushes)
         print(f"{name}: arms in the body by {worst * 1000:.0f} mm after round {round_}", flush=True)
         if best is None or worst < best[0]:
             best = worst, json.dumps(table)
@@ -908,6 +922,9 @@ def _framed(rig, t, gp, name):
         st["ankle"][n][2] += table["ankle"][n][k]
         st["wrist"][n][2] += table["wrist"][n][k]
     st["push"] = [table["push"][n][k] for n in (0, 1)]
+    for n, (_side, sgn) in enumerate(SIDES):                 # a wrist pushed far takes its elbow out and up with it: the forearm's near end follows
+        far = Vector(st["push"][n]).length
+        st["elbow"][n] = [st["elbow"][n][0] + sgn * far * ELBOW_OUT, st["elbow"][n][1], st["elbow"][n][2] + far * ELBOW_OUT * .5]
     apply(rig, gp, st)
     from_sit = (t if name == "LieDown" else 1.0 - t) * count / END          # out of Sit's exact pose, or into it
     if from_sit < 1.0:
