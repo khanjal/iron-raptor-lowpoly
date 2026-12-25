@@ -190,6 +190,17 @@ class Sleeping(unittest.TestCase):
                     self.assertTrue(gaps, "the right hand is not over the body")
                     self.assertLess(min(gaps), .025)
 
+    def test_hair_stays_on_the_head(self):
+        """What is pressed aside is behind the head: the hair in front of it stays where the head has it."""
+        for who, person in self.people.items():
+            if who not in ("GP_FarmerSpouse_01", "GP_Waitress_01"):                     # the braid and the ponytail
+                continue
+            for (model, *_), points in zip(person.outfits, person.points("Sleep", 0)):
+                head = model.pose("Sleep", 0)[model.model.names.index("Head")]
+                front = [i for i, lead in enumerate(model.lead) if lead == "Head" and model.points[i][2] > 0]
+                with self.subTest(who=who, outfit=model.path.name):
+                    self.assertLess(max(math.dist(points[i], glbrig.apply(head, model.points[i])) for i in front), .01)
+
     def test_the_eyes_are_shut_asleep_and_open_at_the_ends(self):
         for who, person in self.people.items():
             def shut(clip, key, side, person=person):
