@@ -208,9 +208,6 @@ class PeopleCloth(unittest.TestCase):
                     found = {clip: seen for clip, seen in found.items() if not clip.startswith("Crouch")}
                 if person == "GP_Worker_01":                  # getting down to the seat folds the thighs up into the hem of the vest, as a crouch does
                     found = {clip: seen for clip, seen in found.items() if clip not in ("SitDown", "StandUp")}
-                # and drawing the knees up onto a bed folds the thighs up into a jacket or a vest the same way
-                if person in ("GP_FbiAgent_01", "GP_FbiAgentF_01", "GP_Mib_01", "GP_Grandparent_01", "GP_Worker_01"):
-                    found = {clip: seen for clip, seen in found.items() if clip not in ("LieDown", "GetUp")}
                 self.assertEqual(found, {})
 
 

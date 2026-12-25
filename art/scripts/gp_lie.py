@@ -828,7 +828,6 @@ def _keep_arms_out(rig, gp, name, table, ramp):
             for n, (side, _sgn) in enumerate(SIDES):
                 trunk, thigh = arms.depth(side)
                 worst = max(worst, trunk * (soon[k] > 0), thigh * (soon[k] > 0))
-                where.append((round(max(trunk, thigh) * 1000), k, side, "trunk" if trunk > thigh else "thigh"))
                 push = _away(rig, side, trunk, thigh)
                 for near in range(k, min(k + 2, count + 1)):
                     pushes[n][near] += push

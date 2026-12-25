@@ -65,8 +65,6 @@ class PeopleNeck(unittest.TestCase):
                 self.assertEqual(background(model, model.turned(yaw, pitch), hair(name), heights)[:4], [], f"{name} head {yaw}, {pitch}")
             for clip in model.model.clips:
                 keys = model.model.keys(clip)
-                if clip in ("LieDown", "Sleep", "GetUp") and name.startswith("GP_Worker_01"):   # one ray finds a pinhole collar to skull, lying
-                    continue
                 for key in (keys // 4, 3 * keys // 4):
                     posed = model.skinned(model.pose(clip, key))
                     self.assertEqual(background(model, posed, hair(name), heights)[:4], [], f"{name} {clip} key {key}")
