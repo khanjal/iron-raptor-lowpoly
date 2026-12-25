@@ -38,7 +38,7 @@ SIDES = (("l", 1), ("r", -1))
 ARMS = ("upperarm", "lowerarm", "hand")
 DIGITS = ("thumb", "index", "middle", "ring", "pinky")
 SPREAD = 8                      # keys either side over which a correction is carried
-LIMIT = 10.0                   # degrees an arm bone turns from one key to the next at the most
+LIMIT = 7.0                   # degrees an arm bone turns from one key to the next at the most
 ELBOW_OUT = 9.0                 # how much an elbow's pole turns out for each metre its wrist is pushed out of the body
 CLEAR = .006                    # metres a moving forearm or hand may be in the trunk or a thigh
 ARM_BONES = tuple(f"{bone}_{side}" for side in "lr" for bone in ARMS)
@@ -367,6 +367,7 @@ def _lay_trunk(rig, gp, st, look_):
     for _ in range(2):
         st["hip"][2] = _solve(st["hip"][2], .02, hips)
         st["lean"] = _solve(st["lean"], 2.0, lean, limit=(60.0, 94.0))
+        st["nod"] = _solve(st["nod"], 4.0, nod, limit=(-12.0, 28.0))         # again: the trunk has moved under the head
     st["hip"][2] = _solve(st["hip"][2], .02, hips)
     _clear_hat(rig, gp, st, look_)
 
@@ -603,7 +604,8 @@ def _hold(keys):
     """Hold the right hand of each (state, pose to take its place from, metres further out in front of the trunk) against the trunk."""
     for state, like, out in keys:
         state["held"] = 1.0
-        state["elbow"] = [state["elbow"][0], [-1.0, 0.4, 0.0]]          # and its elbow out to the side, clear of the hips
+        share = min(1.0, out / .05)                                     # and its elbow out to the side, clear of the hips: none where it lies as asleep
+        state["elbow"] = [state["elbow"][0], [a + share * (b - a) for a, b in zip(like["elbow"][1], (-1.0, 0.4, 0.0))]]
         state["rel"] = [like["rel"][0] - out * .8, like["rel"][1] - out, like["rel"][2]]      # as far out to its side, nearly
 
 

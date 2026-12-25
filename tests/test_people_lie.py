@@ -80,8 +80,8 @@ class Person:
         out = picked[0].place(matrices)
         share = pressed_share(model.model, mesh, clip, key) if picked[1] else 0.0
         if share:
-            out = [tuple(a + share * (b - a) for a, b in zip(here, there)) for here, there in zip(out, picked[1].place(matrices))]
-        return out
+            out = [here and tuple(a + share * (b - a) for a, b in zip(here, there)) for here, there in zip(out, picked[1].place(matrices))]
+        return [out[i] for i in mine]
 
     def keys(self, clip):
         return self.model.model.keys(clip)
