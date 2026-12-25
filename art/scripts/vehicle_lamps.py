@@ -12,10 +12,10 @@ def node(p, side, pivot):
         yield
 
 
-def marker(p, where, side, pos, colour, reach, strength, aim=None, angle=None):
+def marker(p, where, side, pos, colour, reach, strength, aim=None, angle=None, **extra):
     """A light at one lamp of the node Light_<side>. With an aim it is a spot that lights only what is in front of the lamp."""
     info = {"colour": colour, "range": reach, "intensity": strength, "flicker": False, "when": "on", "shape": "point",
             "part": f"Light_{side}"}
     if aim:
         info.update(shape="spot", aim=list(aim), angle=angle)
-    p.emit("light", f"{where}_{side}", pos=pos, **info)
+    p.emit("light", f"{where}_{side}", pos=pos, **info, **extra)
