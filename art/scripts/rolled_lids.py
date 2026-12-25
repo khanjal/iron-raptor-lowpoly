@@ -18,7 +18,7 @@ CM = 0.01
 CLEAR = 0.05                   # how far the lid stands off the eyeball, as a share of the eye's half height
 # the columns, as shares of the half width of the eye with its rim, and how far each comes down, of the half height: just round the rim, an octagon
 COLUMNS = ((-1.12, 0.36), (-0.96, 0.46), (-0.70, 0.76), (-0.41, 1.02), (0.0, 1.03), (0.41, 1.02), (0.70, 0.76), (0.96, 0.46), (1.12, 0.36))
-LINE = ((0.21, 0.03), (0.35, 0.11), (0.60, 0.14), (0.78, 0.16), (0.86, 0.17), (0.78, 0.16), (0.60, 0.14), (0.35, 0.11), (0.21, 0.03))      # the lash line at each: how low, how wide
+LINE = ((0.21, 0.0), (0.35, 0.11), (0.60, 0.14), (0.78, 0.16), (0.86, 0.17), (0.78, 0.16), (0.60, 0.14), (0.35, 0.11), (0.21, 0.0))      # the lash line at each: how low, how wide (its ends are points)
 MIDDLE = 0.5                   # the one line between the lash line and the top, of the way up
 TOP = 1.6                      # the highest an eye or its fixed lid is looked for, of the half height
 BROW = 0.8                     # below this, of the half height, the lid passes over all that stands out; above it, it comes out of a fixed lid as out of the skin
@@ -39,10 +39,11 @@ def _raise(values, i, t, short, least=0.5):
 
 
 class Roll:
-    """The shape of one shut lid, in cm from the eye's seat: x across, z up, o out of the head. eyes: what it has to pass over; head: the skin; both as trees."""
+    """The shape of one shut lid, in cm from the eye's seat: x across, z up, o out of the head. eyes: what it has to pass over; heads: the skin of the
+    left side and of the right one mirrored, whose bent faces differ a little; all as trees."""
 
-    def __init__(self, at, n, side, e, head, eyes):
-        self.at, self.n, self.side, self.up, self.head, self.eyes = at, n, side, n.cross(side), head, eyes
+    def __init__(self, at, n, side, e, heads, eyes):
+        self.at, self.n, self.side, self.up, self.heads, self.eyes = at, n, side, n.cross(side), heads, eyes
         rim = e.get("rim", 0.35)
         self.wide, self.high, self.deep = e["w"] + rim, e["h"] + rim, e["roll"]["deep"]
         self.sunk = e["roll"].get("sunk", 0.0)
@@ -70,15 +71,15 @@ class Roll:
         out = []
         for k in range(-40, 41):
             z = TOP * self.high * k / 40
-            eye, skin = self.out(self.eyes, x, z), self.out([self.head], x, z)
-            if eye is not None and eye > (-0.5 * self.high if skin is None else skin):
+            eye = self.out(self.eyes, x, z)
+            if eye is not None and eye > self.skin(x, z):
                 out.append((z, eye))
         return out
 
     def skin(self, x, z):
-        """How far out the head lies there; well in past its edge."""
-        skin = self.out([self.head], x, z)
-        return -0.5 * self.high if skin is None else skin
+        """How far out the head lies there, on the side where it lies deeper; well in past its edge."""
+        depths = [self.out([head], x, z) for head in self.heads]
+        return min(-0.5 * self.high if depth is None else depth for depth in depths)
 
     def _radii(self):
         """The radius at each column: just under the skin, then raised until the lid stands clear of the eye and bulges nowhere inwards."""
@@ -185,15 +186,6 @@ class _Skin:
     def across(self, point):
         return (point - self.roll.at).dot(self.roll.side) / CM, (point - self.roll.at).dot(self.roll.up) / CM
 
-    def under(self, cell):
-        """The parts of a cell over each face: (points as (x, z), normal, colour)."""
-        out = []
-        for face, normal, colour in self.flat:
-            part = pet_lids._clipped(face, cell)
-            if len(part) > 2 and pet_lids._area(part) > 1e-3:
-                out.append((part, normal, colour))
-        return out
-
     def beside(self, x, z):
         """(normal, colour) of the face at (x, z), or of the nearest one past the head's edge."""
         def away(face):
@@ -201,46 +193,46 @@ class _Skin:
         return min(self.flat, key=lambda f: away(f[0]))[1:]
 
 
-def _pieces(roll, skin):
-    """The cells cut along the edges of the head's flat faces: (row, points as (x, z), the head's normal there, its colour)."""
-    for row, cell in roll.cells():
-        parts = skin.under(cell)
-        if sum(pet_lids._area(part) for part, *_ in parts) < 0.97 * pet_lids._area(cell):          # part of it lies past the head's edge
-            parts = [(cell, *skin.beside(*(sum(c) / 4 for c in zip(*cell))))]
-        for part, normal, colour in parts:
-            yield row, part, normal, colour
+def _outline(roll, skin):
+    """Every edge the shut lid is cut along, as (points as (x, z), pairs of them): its own lines and columns first, then the edges of the head's flat faces."""
+    points, edges = [], []
+
+    def run(corners, closed):
+        first = len(points)
+        points.extend(corners)
+        edges.extend((first + i, first + i + 1) for i in range(len(corners) - 1))
+        if closed:
+            edges.append((len(points) - 1, first))
+
+    lines = roll.grid()
+    for line in [*lines, *zip(*lines)]:
+        run(line, False)
+    cells = [cell for _, cell in roll.cells()]
+    for face, *_ in skin.flat:
+        if any(pet_lids._area(pet_lids._clipped(face, cell) or [(0.0, 0.0)]) > 1e-3 for cell in cells):
+            run(face, True)
+    return points, edges
 
 
 def _front(bm, roll, skin):
-    """The shut lid's own faces; returns {face: (row, normal, colour)}."""
-    made, faces = {}, {}
-
-    def vert(p):
-        key = next((q for q in made if math.dist(p, q) < WELD * roll.high), p)
-        if key not in made:
-            made[key] = bm.verts.new(roll.place(*key, roll.flat(*key)))
-        return made[key]
-
-    for p in (p for line in roll.grid() for p in line):          # the lid's own corners first: a cut that passes close by goes to them
-        vert(p)
-    for row, part, normal, colour in _pieces(roll, skin):
-        verts = list(dict.fromkeys(vert(p) for p in part))
-        if len(verts) > 2 and bm.faces.get(verts) is None:
-            faces[bm.faces.new(verts)] = row, normal, colour
-    return _triangles(bm, faces)
-
-
-def _triangles(bm, faces):
-    """Split the faces here: a point on a straight edge of one makes the exporter's own triangles overlap."""
-    import bmesh
-    looks = list(faces.values())
-    for i, face in enumerate(faces):
-        face.material_index = i                          # carried over to a face's triangles
-    bmesh.ops.triangulate(bm, faces=list(faces), quad_method="BEAUTY", ngon_method="BEAUTY")
-    split = {face: looks[face.material_index] for face in bm.faces}
-    for face in split:
-        face.material_index = 0
-    return split
+    """The shut lid's own faces; returns {face: (row, normal, colour)}. All its edges are cut into one net of triangles, so that neighbors share whole edges."""
+    from mathutils import Vector
+    from mathutils.geometry import delaunay_2d_cdt
+    points, edges = _outline(roll, skin)
+    points, _, triangles, *_ = delaunay_2d_cdt([Vector(p) for p in points], edges, [], 0, WELD * roll.high)
+    cells, verts, faces = list(roll.cells()), {}, {}
+    for corners in triangles:
+        middle = tuple(sum(points[i][k] for i in corners) / 3 for k in range(2))
+        row = next((row for row, cell in cells if all(pet_lids._inside(middle, a, b) >= 0 for a, b in zip(cell, cell[1:] + cell[:1]))), None)
+        if row is None:                                      # outside the lid
+            continue
+        for i in corners:
+            if i not in verts:
+                verts[i] = bm.verts.new(roll.place(*points[i], roll.flat(*points[i])))
+        if pet_lids._area([points[i] for i in corners]) < 0.0:
+            corners = corners[::-1]
+        faces[bm.faces.new([verts[i] for i in corners])] = row, *skin.beside(*middle)
+    return faces
 
 
 def _skirt(bm, roll, skin, faces):
@@ -305,7 +297,7 @@ def make(ctx, seats, e, fur, eyeballs):
     at = (where[1][0] + pet_lids._mirror(where[-1][0])) / 2
     n = (where[1][1] + pet_lids._mirror(where[-1][1])).normalized()
     side, _ = pet_lids._axes(n)
-    roll = Roll(at, n, side, e, _tree(head, False), [_tree(o.data, flip) for o in eyeballs for flip in (False, True)])
+    roll = Roll(at, n, side, e, [_tree(head, flip) for flip in (False, True)], [_tree(o.data, flip) for o in eyeballs for flip in (False, True)])
     skin = _Skin(roll, _faces(head, at, n))
     lash = pet_lids._lash(fur[1], e)
     undone = Matrix.Rotation(math.radians(-how["turn"]), 3, side)

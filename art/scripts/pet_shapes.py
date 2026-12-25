@@ -518,14 +518,20 @@ def _seats(tree, e):
 
 
 def _clear(tree, e, at, n, slant):
-    """`at` moved out along the eye's normal until the skin covers no part of the rim: its face stands rim_high (dome * 0.45) above `at`."""
-    rim = e.get("rim", 0.35)
+    """How far (m) an eye at `at` has to come out along its normal until the skin covers no part of the rim, whose face stands dome * 0.45 above `at`."""
+    rim, high = e.get("rim", 0.35), e.get("dome", 0.55) * 0.45 * e.get("flat", 1.0)
     over = [0.0]
     for q in oval(at, n, e["w"] + rim * 0.6, e["h"] + rim * 0.6, n=24, slant=slant):
         hit = tree.ray_cast(q + n * 0.03, -n, 0.06)[0]
         if hit is not None:
-            over.append((hit - at).dot(n) - (e.get("rim_high", e.get("dome", 0.55) * 0.45) - 0.1) * CM)
-    return at + n * max(over)
+            over.append((hit - at).dot(n) - (high - 0.1) * CM)
+    return max(over)
+
+
+def _cleared(tree, e, seats):
+    """The seats moved out as e["clear"] says: this many cm, or (True) each as far as it needs."""
+    far = [_clear(tree, e, at, n, s * e.get("slant", 0.0)) if e["clear"] is True else e["clear"] * CM for s, at, n in seats]
+    return [(s, at + n * out, n) for (s, at, n), out in zip(seats, far)]
 
 
 def _glint(e, at, n):
@@ -551,16 +557,18 @@ def _cut_eyes(bm, letters, tree, e):
 # ---- the parts ------------------------------------------------------------------------------------------------------------------------------------------------
 def make_eyes(ctx, p, tree, e):
     """The eyes: a dark rim lying on the face's plane, the iris in it, the pupil and a highlight. e: x, y, z (cm: the point aimed at), out (how far they look
-    outwards, degrees), up, w and h (the iris' half width and height), rim, dome, pupil ((w, h) shares of the iris), slant and the letters."""
+    outwards, degrees), up, w and h (the iris' half width and height), rim, dome, flat (the share of its height an eye keeps, pressed along its normal: its outline
+    stays), pupil ((w, h) shares of the iris), slant and the letters."""
     from mathutils import Vector
     if e.get("inlaid"):                                              # colour in the head's own faces (paint_face): only the lids are parts
         if e.get("lids") is not None:
             pet_lids.make(ctx, _seats(tree, e), e)
         return
-    dome, rim, slant = e.get("dome", 0.55), e.get("rim", 0.35), e.get("slant", 0.0)
+    rim, slant, flat = e.get("rim", 0.35), e.get("slant", 0.0), e.get("flat", 1.0)
+    dome = e.get("dome", 0.55) * flat
     seats = _seats(tree, e)
     if e.get("clear"):
-        seats = [(s, _clear(tree, e, at, n, s * slant), n) for s, at, n in seats]
+        seats = _cleared(tree, e, seats)
     if e.get("lids") is not None and not e.get("roll"):          # one that rolls is made later, over the fixed parts (_extras)
         pet_lids.make(ctx, seats, e)
     pw, ph = e.get("pupil", (0.6, 0.6))
@@ -573,8 +581,8 @@ def make_eyes(ctx, p, tree, e):
         ctx.make(name, build, p.next, ["Head"], sub=0, smooth=False)
 
     if rim:
-        part("eye_rims", e.get("rim_c", "K"), lambda bm, s, at, n, c: disc(p, bm, at, n, e["w"] + rim, e["h"] + rim, -0.9, e.get("rim_high", dome * 0.45), c, slant=s * slant, top=0.92))
-    part("eyes", e.get("iris", "E"), lambda bm, s, at, n, c: disc(p, bm, at, n, e["w"], e["h"], -0.6, dome, c, slant=s * slant, top=0.80 if pw else 0.45))      # an eye with no iris is a dark bead
+        part("eye_rims", e.get("rim_c", "K"), lambda bm, s, at, n, c: disc(p, bm, at, n, e["w"] + rim, e["h"] + rim, -0.9, dome * 0.45, c, slant=s * slant, top=0.92))
+    part("eyes", e.get("iris", "E"), lambda bm, s, at, n, c: disc(p, bm, at, n, e["w"], e["h"], -0.6 * flat, dome, c, slant=s * slant, top=0.80 if pw else 0.45))      # an eye with no iris is a dark bead
     if pw:
         part("pupils", "K", lambda bm, s, at, n, c: disc(p, bm, at, n, e["w"] * pw, e["h"] * ph, dome * 0.5, dome + 0.05, c, slant=s * slant, top=0.92))
 

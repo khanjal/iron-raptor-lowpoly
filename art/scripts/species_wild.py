@@ -50,7 +50,7 @@ _FOX_COAT = species_farm_dog._coat(
     ["A", "A", "A", "B", "B"], ["ASAA", "SSSS"], body_caps="BA", head_caps="AB")
 FOX = species_farm_dog._dog("Fox", species_farm_dog._dog_drawing(
     width=0.92, neck=(10.0, 13.0), neck_w=1.02, ruff=1.16, skull=(8.2, 12.6), muzzle=(9.6, 3.1, 5.8), stop=3.4, depth=(0.50, 0.25), cheek=1.10, ears="up", ear_k=1.05, ear_inner=("B", 0.60), tail="brush",
-    thick=0.84, eye=0.92, nose=0.75, iris=True, mane=(1.06, 6.0), lids=0.0, lid={"dome": 0.4, "roll": {"deep": 2.6, "turn": 78.0, "back": 2.1, "sunk": 1.0}}, lash=("tash_black", "fur_grey")), 0.80, _FOX_COAT["colours"], _FOX_COAT["table"])
+    thick=0.84, eye=0.92, nose=0.75, iris=True, mane=(1.06, 6.0), lids=0.0, lid={"flat": 0.54, "roll": {"deep": 2.6, "turn": 78.0, "back": 2.1, "sunk": 1.0}}, lash=("tash_black", "fur_grey")), 0.80, _FOX_COAT["colours"], _FOX_COAT["table"])
 
 
 # The buck's antlers: a main beam sweeping up and forward from each side, a brow tine low on the beam and tines rising from it. Every set is a choice of the

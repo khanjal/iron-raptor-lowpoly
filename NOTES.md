@@ -898,23 +898,23 @@ The ten dogs have Sit, LieDown (once; it starts on Sit's first pose and ends on 
 
 | Animal | Turn | Slide, mm | `slide` | Triangles, both lids |
 | --- | --- | --- | --- | --- |
-| Horse | 58 | 26 | ahead | 298 |
-| Cow | 58 | 28 | ahead | 276 |
-| Goat | 66 | 20 | ahead | 304 |
-| Sheep | 66 | 19 | ahead | 284 |
-| Pig | 62 | 23 | ahead | 248 |
-| Fox | 78 | 16.8 | ahead | 280 |
+| Horse | 58 | 26 | ahead | 276 |
+| Cow | 58 | 28 | ahead | 272 |
+| Goat | 66 | 20 | ahead | 302 |
+| Sheep | 66 | 19 | ahead | 270 |
+| Pig | 62 | 23 | ahead | 258 |
+| Fox | 78 | 16.8 | ahead | 266 |
 | Cat: tabby, tuxedo, calico | -40 | 16 | ahead | 182 to 186 |
 | Cat, Siamese | -40 | 17.5 | ahead | 134 |
 | Cat, kitten | -40 | 12.6 | ahead | 112 |
 
-- **How low:** shut, it stands off the head within 3 mm of what the open eye with its fixed lid did before (7 to 26 mm), and reaches a fifth of the eye's half width past the rim beside it and a tenth below. `tests/test_dog_eyelids.py` holds this, that it is lit as the head within a degree, and that none of the eye shows from the front, 60 degrees to either side and 45 above and below.
-- **A rolled lid** is a piece of a surface of revolution about the line its bone turns on, which lies 26 to 65 mm behind the eye: turning, it slides along itself, close over the eyeball and the fixed upper lid, and open it is rolled up into the head above the eye. **Shut** it is a low mound a little wider than the eye; its top runs into the head and covers the fixed lid. It is cut along the edges of the head's own flat faces, and each piece has the colour of the face under it and that face's normal, so it is lit as the head is and mainly the lash line shows. The fox's lash line lies on the lid's lower edge, which would otherwise show the white of the cheek on its way over the eye.
-- The eyes of these six stand out less than they did (eyeball 3.5 to 6.5 mm less, the fixed upper lid's edge 4 to 12.5 mm less), so that the shut lid can be low. From the front, the side and three quarters the open eye looks as before; the horse's and the pig's rim goes a little further under the skin at the front.
-- How evenly they come: hardly any of the eye is covered at p = 0.25, 0.46 to 0.79 of it at 0.5, 0.84 to 0.88 at 0.75 and at least 0.93 at 0.9: the lid first comes out of the head. The cats' lids cover in step with p.
+- **How low:** shut, it stands off the head within 3 mm of what the open eye with its fixed lid did before (8 to 26 mm), and reaches a fifth of the eye's half width past the rim beside it and a tenth below. `tests/test_dog_eyelids.py` holds this, that it is lit as the head within a degree, and that none of the eye shows along its own line, 60 degrees to either side of it, 45 above and below it, and from 45 degrees below the front of the head. The cats' shut eyes are covered from there too, to about 1 mm2; from 45 degrees below the side of the head a hair-thin line of a cat's eye still shows under its lid's edge, left as it is.
+- **A rolled lid** is a piece of a surface of revolution about the line its bone turns on, which lies 26 to 65 mm behind the eye: turning, it slides along itself, close over the eyeball and the fixed upper lid, and open it is rolled up into the head above the eye. **Shut** it is a low mound a little wider than the eye; its top runs into the head and covers the fixed lid. It is cut along the edges of the head's own flat faces into one net of triangles, with no edge shared by more than two, and each piece has the colour of the face under it and that face's normal, so it is lit as the head is and mainly the lash line shows. The fox's lash line lies on the lid's lower edge, which would otherwise show the white of the cheek on its way over the eye.
+- The eyes of these six stand out less than they did (eyeball up to 6 mm less, the fixed upper lid's edge 4 to 12.5 mm less), so that the shut lid can be low. They are pressed along the way they look (`flat`), so their outlines are the same, and all but the fox's are then set out by a few tenths of a millimetre to 3.8 mm (`clear`) so that the skin hides no more of the rim. Seen along the eye's line, the open eye and its iris (the cow's and the pig's rim) are within 3 % of the area they had before, on the side where more showed then: the skin used to hide part of the horse's and the pig's left rim, and both sides now show it whole. The test holds this against stored areas. The horse's, pig's and goat's fixed lids are a little different in shape for it (`lift`).
+- How evenly they come: up to a ninth of the eye is covered at p = 0.25, 0.47 to 0.79 of it at 0.5, 0.78 to 0.86 at 0.75 and at least 0.95 at 0.9: the lid first comes out of the head. The cats' lids cover in step with p.
 - The cats' eyes are colour in the head, so their shut lids are the head's own faces cut to the eye's outline (almond and slant) and lifted 0.5 mm: one clean outline, lit as the face, points closer than 0.7 mm welded so no triangle is a sliver, the lash line a strip 0.3 mm above. The calico's lids differ, as its two sides do.
 - **The lash line shows in every coat:** it is a swatch of its own on each of these animals (`tash_black` on a light lid, `teddy` or `fur_grey` on a dark one, each side of the calico its own), and a paint that turns a lid dark or light gives the line the other one (`catalog.LASHES`; 15 apart in CIE L* at least). A colour of one's own for the coat does not move it. The dogs keep their `rubber` line.
-- **Not done:** clips that shut them (the farm animals and cats have none for resting). There is no calf, lamb or kid model. A half shut lid stands as a separate shape above the eye on the cats. On its way a rolled lid stands out of the head above the eye as a small cap, up to 6 mm further than shut, and on the goat its front corner is white, as the face there is; a blink passes that in a moment, a half shut eye held still shows it.
+- **Not done:** clips that shut them (the farm animals and cats have none for resting). There is no calf, lamb or kid model. A half shut lid stands as a separate shape above the eye on the cats. On its way a rolled lid stands out of the head above the eye as a small cap, up to 6 mm further than shut, on the goat its front corner is white, as the face there is, and on the cow it is white over the black fixed lid, so half shut it reads as a second lid. A blink passes that in a moment, a half shut eye held still shows it. Another colour for either would show on the shut eye, so a sleepy look would need a lid of its own.
 
 ## Farm clips, third batch: goat, sheep and pig (2026-12-23)
 

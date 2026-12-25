@@ -127,14 +127,15 @@ def nostrils(frame, aim, look, outline, letter="K"):
     return _part("nostrils", letter, draw)
 
 
-def lids(frame, aim, look, size, slant, letter, droop=0.45, proud=0.9, corner=(-0.7, 1.35)):
+def lids(frame, aim, look, size, slant, letter, droop=0.45, proud=0.9, corner=(-0.7, 1.35), lift=0.05):
     """The upper eyelids: a visor over each eye, flush with the skin above it, its lower edge `droop` of the eye's half height above the middle; slant: degrees, the front
-    corner down; proud: how far that edge stands out, cm; corner: where the front upper corner lies, in shares of the eye."""
+    corner down; proud: how far that edge stands out, cm; corner: where the front upper corner lies, in shares of the eye; lift: how
+    far its other corners stand off the skin, cm."""
     def draw(p, bm, tree, coat):
         import bmesh
         from mathutils import Vector
         w, h = size
-        shape = [(-1.2, 0.0, 0.05), (-0.62, droop, proud), (0.62, droop, proud), (1.2, 0.0, 0.05), (0.7, 1.35, 0.05), (*corner, 0.05)]
+        shape = [(-1.2, 0.0, None), (-0.62, droop, proud), (0.62, droop, proud), (1.2, 0.0, None), (0.7, 1.35, None), (*corner, None)]
         a = math.radians(slant)
         for s in (1, -1):
             at, nrm = _seat(tree, frame, aim, look, s)
@@ -142,7 +143,7 @@ def lids(frame, aim, look, size, slant, letter, droop=0.45, proud=0.9, corner=(-
             up = (Vector((0, 0, 1)) - nrm * nrm.z).normalized()
             side, up = side * math.cos(a) + up * math.sin(a), up * math.cos(a) - side * math.sin(a)
             flat = [(at + (side * (x * w) + up * (z * h)) * ps.CM, high) for x, z, high in shape]
-            front = [bm.verts.new(q + nrm * high * ps.CM if high > 0.1 else _drop(tree, q, nrm, high)) for q, high in flat]          # its edges lie on the skin
+            front = [bm.verts.new(q + nrm * high * ps.CM if high else _drop(tree, q, nrm, lift)) for q, high in flat]          # its edges lie on the skin
             back = [bm.verts.new(_drop(tree, q, nrm, -0.8)) for q, _ in flat]
             first = len(bm.faces)
             for face in ((0, 1, 5), (1, 2, 4, 5), (2, 3, 4)):
@@ -235,13 +236,13 @@ def horse():
     ear = [((6.4, -110, 193), (3.4, 0.9, 0), (0, 2.3, 0)), ((8.2, -110.6, 203), (4.4, 1.5, 0), (0.4, 2.8, 0.2)), ((9.2, -111.6, 213), (3.2, 1.1, 0), (0.3, 2.0, 0.2)), ((8.6, -113, 223), (0.4, 0.1, 0), (0, 0.4, 0))]
     more = [
         ears(ear, ["AD", "AD", "AD"]),
-        lids(f, eye, look, gaze, 12, "A", droop=0.62, proud=1.18),
+        lids(f, eye, look, gaze, 12, "A", droop=0.62, proud=1.2, lift=0.4),
         nostrils(f, (7, 58.2, -6.1), (1.0, 0.25, 0.15), [(-2.6, 0.2), (-1.9, 1.9), (0.0, 2.8), (1.9, 2.1), (1.6, 0.3), (0.1, -1.9), (-1.7, -1.6)]),
         lofted("jaw", f, lip([(44, 3.4, -11, -14.6), (52, 4.4, -11, -16.4), (58, 4.4, -11.4, -16.6), (62, 2.8, -12, -15)]), "SSS"),
         seam("mouth", f, [([(4.6, 62.8, -11.8), (5.7, 59.5, -11.9), (5.9, 55, -11.6), (5.6, 50.5, -10.8)], (1, 0.0, -0.1), 0.8)], "K"),
         lofted("forelock", f, [[(3.4, -5, 1), (0, -5, 4), (-3.4, -5, 1), (0, -5, -3)], [(4.2, 1, 1), (0.6, 1, 4.4), (-3.6, 1, 1), (0, 1, -3)],
                                [(3.8, 8, 1.4), (0.8, 8, 3.6), (-2.6, 8, 1.6), (0.4, 8, -1)], [(2.2, 19, 1.0), (1.6, 19, 2.0), (1.0, 19, 1.0), (1.6, 19, 0)]], "MMM")]
-    return {"net": net, "ears": ear, "more": more, "eyes": eyes(f, eye, look, gaze, rim=0.45, rim_c="K", lids=0.0, roll={"deep": 6.5, "turn": 58.0, "back": 2.6}, lash=("tash_black", "teddy"), dome=0.62, rim_high=0.3, iris="K", pupil=(0.0, 0.0), glint=0.32),
+    return {"net": net, "ears": ear, "more": more, "eyes": eyes(f, eye, look, gaze, rim=0.45, rim_c="K", lids=0.0, roll={"deep": 6.5, "turn": 58.0, "back": 2.6}, lash=("tash_black", "teddy"), dome=1.0, flat=0.62, clear=0.26, mirrored=True, iris="K", pupil=(0.0, 0.0), glint=0.32),
             "coat": ["AAAAAA", "AAAAAA", "WAAAAA", "WAAAAA", "WAAAAA", "WAAAAA", "SSSSSS", "SSSSSS", "SSSSSS"], "caps": "AS"}
 
 
@@ -266,11 +267,11 @@ def pig():
     ear = [((9.5, -71.5, 75), (4.4, -1.0, -3.2), (0.4, 1.8, 1.4)), ((14.5, -73.5, 83), (6.6, -1.6, -3.6), (0.6, 2.4, 1.0)), ((20, -78, 88), (4.8, -1.4, -3.0), (0.6, 1.6, 1.4)), ((24.5, -85, 85), (0.6, -0.2, -0.4), (0, 0.4, 0.4))]
     more = [
         ears(ear, ["AE", "AE", "AE"]),
-        lids(f, eye, look, gaze, 0, "A", droop=0.6, proud=0.92),
+        lids(f, eye, look, gaze, 0, "A", droop=0.6, proud=1.15, lift=0.55),
         lofted("snout", f, [_oval(39, 47, 6.4, 6.4, 0.12), _oval(40.2, 47, 9.8, 8.4, 0.12), _oval(43.2, 47, 9.8, 8.4, 0.12), _oval(44, 47, 8.4, 7.1, 0.12)], "NNN"),
         lofted("nostrils", f, [_oval(42, 47.4, 1.8, 2.6, 0.12, 7, 3.6), _oval(44.2, 47.4, 1.7, 2.5, 0.12, 7, 3.6)], "K", both=True),
         seam("mouth", f, [([(5.8, 38, 40), (7.8, 33, 40), (10, 27.5, 40.5), (12.6, 22.5, 44)], (1, 0.45, 0), 1.0)], "D")]
-    return {"net": net, "ears": ear, "more": more, "eyes": eyes(f, eye, look, gaze, rim=0.35, rim_c="N", lids=0.0, roll={"deep": 4.1, "turn": 62.0, "back": 2.3}, lash=("tash_black", "teddy"), dome=0.5, rim_high=0.22, iris="K", pupil=(0.0, 0.0), glint=0.34),
+    return {"net": net, "ears": ear, "more": more, "eyes": eyes(f, eye, look, gaze, rim=0.35, rim_c="N", lids=0.0, roll={"deep": 4.1, "turn": 62.0, "back": 2.3}, lash=("tash_black", "teddy"), dome=0.9, flat=0.55, clear=0.38, mirrored=True, iris="K", pupil=(0.0, 0.0), glint=0.34),
             "coat": ["AAAAAA"] * 6, "caps": "AA"}
 
 
@@ -307,12 +308,12 @@ def goat():
         horns([(2.6, -58.8, 89, 2.1), (3.7, -60.6, 98, 2.9), (4.6, -59.5, 104, 2.6), (5.8, -56.5, 110, 2.4), (7.6, -52, 115, 2.1), (10, -46, 118.5, 1.8),
                (12.8, -39.5, 120, 1.4), (15.6, -33, 119, 0.5)]),
         ears(ear, ["AP", "AP", "AP"]),
-        lids(f, eye, look, gaze, 12, "A", droop=0.55, proud=0.78, corner=(-0.45, 1.25)),
+        lids(f, eye, look, gaze, 12, "A", droop=0.55, proud=0.85, lift=-0.1, corner=(-0.45, 1.25)),
         nostrils(f, (2.8, 29.0, -2.4), (0.8, 0.8, 0.6), [(-1.5, -0.9), (-0.9, 0.2), (0.4, 0.9), (1.5, 0.9), (1.2, 0.1), (0.0, -0.5)]),
         lofted("jaw", f, lip([(20, 2.6, -8, -11), (25.5, 3.0, -7.8, -11.8), (28.6, 2.2, -8, -11)]), "BB"),
         lofted("beard", level, beard, "BBB"),
         seam("mouth", f, [([(2.4, 29.8, -7.9), (3.6, 27.2, -7.9), (3.9, 23, -7.6)], (1, 0.2, -0.1), 0.5), ([(0, 30.6, -3.4), (0, 30.2, -5.6), (0, 29.7, -8)], (0, 1, 0.1), 0.6)], "K")]
-    return {"net": net, "ears": ear, "more": more, "eyes": eyes(f, eye, look, gaze, rim=0.35, rim_c="K", lids=0.0, roll={"deep": 3.8, "turn": 66.0, "back": 2.0}, lash=("tash_black", "teddy"), dome=0.45, iris="E", pupil=(0.78, 0.32), glint=0.22),
+    return {"net": net, "ears": ear, "more": more, "eyes": eyes(f, eye, look, gaze, rim=0.35, rim_c="K", lids=0.0, roll={"deep": 3.8, "turn": 66.0, "back": 2.0}, lash=("tash_black", "teddy"), dome=0.8, flat=0.56, clear=0.04, iris="E", pupil=(0.78, 0.32), glint=0.22),
             "coat": ["AAAAAA", "ABAAAA", "ABAAAA", "ABAAAA", "ABAAAA", "BBBBBB", "BBBBBB"], "caps": "AB"}
 
 
@@ -345,5 +346,5 @@ def cow():
         seam("mouth", f, [([(6, 48.2, -17.8), (11, 46.4, -18.2), (12.2, 42.5, -18), (12.2, 37, -18)], (1, 0.1, -0.2), 1.0)], "K"),
         lofted("poll", f, [[(w, t, u), (0, t1, u + d), (-w, t, u), (0, t, low)] for w, t, t1, u, d, low in
                            ((7, -6, -6, -1, 3.4, -5), (9.5, -2, -2, 1, 4.4, -4), (8.8, 2.4, 2.8, 2.6, 2.8, -2), (8.3, 5.2, 7.4, 3.3, 0.5, 0.5))], "BBB")]
-    return {"net": net, "ears": ear, "more": more, "eyes": eyes(f, eye, look, gaze, rim=0.5, rim_c="R", lids=0.0, roll={"deep": 6.4, "turn": 58.0, "back": 2.8}, lash=("tash_black", "fur_grey"), any_fur=True, dome=0.75, iris="K", pupil=(0.0, 0.0), glint=0.36),
+    return {"net": net, "ears": ear, "more": more, "eyes": eyes(f, eye, look, gaze, rim=0.5, rim_c="R", lids=0.0, roll={"deep": 6.4, "turn": 58.0, "back": 2.8}, lash=("tash_black", "fur_grey"), any_fur=True, dome=1.4, flat=0.54, clear=0.05, mirrored=True, iris="K", pupil=(0.0, 0.0), glint=0.36),
             "coat": ["BBBBBB", "BBBBBB", "ABBBBB", "AAABBB", "AAAAAB", "AAAAAA", "PPPAAA", "PPPPAA"], "caps": "BP"}

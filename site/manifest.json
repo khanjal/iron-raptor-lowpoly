@@ -483,7 +483,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2384,
+   "triangles": 2380,
    "size": [
     0.802,
     1.547,
@@ -600,7 +600,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2340,
+   "triangles": 2338,
    "size": [
     0.397,
     1.214,
@@ -818,7 +818,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2070,
+   "triangles": 2048,
    "size": [
     0.617,
     2.23,
@@ -953,7 +953,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 1916,
+   "triangles": 1926,
    "size": [
     0.627,
     0.91,
@@ -1057,7 +1057,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2102,
+   "triangles": 2088,
    "size": [
     0.576,
     0.889,
@@ -10791,7 +10791,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2582,
+   "triangles": 2568,
    "size": [
     0.198,
     0.629,
