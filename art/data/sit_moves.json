@@ -235,9 +235,9 @@
   }
  },
  "GP_Nordic_09": {
-  "offset": 0.4093,
+  "offset": 0.41648,
   "seat": 0.45,
-  "chair": -0.0473,
+  "chair": -0.04,
   "dangle": false,
   "events": {
    "SitDown": {

@@ -700,10 +700,12 @@ def _long_coat(f, c):
     waist = f.torso_at(1.05)
     # cut as the Elder's robe is, which goes through a squat without lumps: broad faces, long at the back, and room there for a heel
     rows = [(1.05, waist[0] + .018, waist[1] - .018, waist[2] + .018), (.94, hip + .044, fore - .046, back + .044),
-            (.79, hip + .068, fore - .070, back + .074, .050), (.56, hip + .100, fore - .072, back + .104, .040), (.485, hip + .108, fore - .070, back + .108),
-            (.27, hip + .118, fore - .082, back + .108), (.215, hip + .118, fore - .086, back + .112)]
+            (.79, hip + .062, fore - .074, back + .074, .050), (.56, hip + .082, fore - .050, back + .104, .040), (.485, hip + .088, fore - .056, back + .108),
+            (.27, hip + .100, fore - .042, back + .108), (.215, hip + .102, fore - .042, back + .112)]
+    first = len(f.s.verts)
     for _side, sgn in SIDES:
-        panel(f, sgn, rows, (0, 1, 2, 3, 5, 6), coat, c["lining"], trim, gap=lambda z: (.022 + max(0, 1.0 - z) * .07, _coat_split(z)), placket=True, knee=.8)
+        panel(f, sgn, rows, (0, 1, 2, 3, 5, 6), coat, c["lining"], trim, gap=lambda z: (.026 + max(0, 1.0 - z) * .13, _coat_split(z)), placket=True, knee=.8)
+    f.hems.update(range(first, len(f.s.verts)))                                # a long skirt, sitting: it lies on the seat, and stands between calves and chair
     collar(f, coat, .030, .012)
     for side, sgn in SIDES:
         low_boot(f, side, sgn, (sgn * (f.leg_x() + .004), .82), (c["boot"], c["sole"]))
