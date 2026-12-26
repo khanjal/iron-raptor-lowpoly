@@ -181,10 +181,11 @@ def _leg(rig, legs, m, sp, s, foot):
         middle, ankle = top + _direction(a, math.sqrt(max(1e-9, l1 * l1 - (info["rest"][1].x - info["rest"][0].x) ** 2))), planted.copy()
         middle.x = info["rest"][1].x + top.x - info["rest"][0].x
     ankle.z += _units(rig, s[f"{foot}_lift"] * step - s[f"{foot}_drop"] * w)
-    # a knee bends forward and a hock back of the line from the leg's top to its hoof, however that line points (a straight leg must not choose)
+    # where the joint is meant to be, leaning a little to the side a knee or hock always takes: a leg that is nearly straight must not pick a side
     line = (ankle - top).normalized()
-    pole = Vector((0.0, line.z, -line.y)) * (-1.0 if hind else 1.0)
-    pole.x = (middle - (top + ankle) / 2).x / (l1 if l1 > 0 else 1.0)
+    out = middle - top
+    pole = out - line * out.dot(line)
+    pole += Vector((0.0, line.z, -line.y)) * (-0.2 if hind else 0.2) * l1
     parent = rig.pose.bones[upper].parent                       # plant() reads the pole as at rest, turned with the hips or chest
     carried = parent.matrix.to_3x3().normalized() @ parent.bone.matrix_local.to_3x3().normalized().inverted()
     pole = carried.inverted() @ pole
