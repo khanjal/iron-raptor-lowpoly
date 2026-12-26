@@ -33,13 +33,13 @@ BREATHS = 2
 SPECIES = {
     # fold: per leg (dx of the middle joint from the leg's top, m; dx of the hoof from the middle joint, m; the lower bone's angle from straight
     # down, positive forward). The upper bone's angle is whatever puts the middle joint on the floor.
-    "cow": {"step": 1.0, "seconds": (3.6, 7.0, 4.3), "hind": {"LH": (35.0, 0.85, 0.95), "RH": (58.0, 0.95, 1.05)}, "udder_forward": 0.06, "udder_out": 0.0, "level": 0.065, "settle": -0.002, "order": "cattle", "roll": 15.5, "back": 0.0, "knee": 0.075, "hock": 0.019,
+    "cow": {"step": 1.0, "seconds": (3.6, 7.0, 4.3), "hind": {"LH": (35.0, 0.85, 0.95), "RH": (58.0, 0.95, 1.05)}, "udder_forward": 0.052, "udder_out": 0.0, "level": 0.065, "order": "cattle", "roll": 15.5, "back": 0.0, "knee": 0.075, "hock": 0.019,
             "fold": {"LF": (0.0, 0.02, -97.0), "RF": (0.01, -0.02, -97.0), "LH": (-0.07, -0.08, 94.0), "RH": (-0.17, -0.05, 96.0)},
             "gaze": -52.0, "split": 0.55, "yaw": -23.0, "udder": True, "breath": 0.016},
-    "horse": {"step": 1.1, "seconds": (3.4, 7.0, 4.6), "hind": {"LH": (35.0, 0.85, 0.95), "RH": (35.0, 0.95, 1.05)}, "settle": -0.006, "order": "horse", "roll": 14.0, "back": 0.0, "knee": 0.06, "hock": 0.075,
+    "horse": {"step": 1.1, "seconds": (3.4, 7.0, 4.6), "hind": {"LH": (35.0, 0.85, 0.95), "RH": (35.0, 0.95, 1.05)}, "order": "horse", "roll": 14.0, "back": 0.0, "knee": 0.06, "hock": 0.075,
               "fold": {"LF": (0.0, 0.01, -97.0), "RF": (0.01, -0.01, -97.0), "LH": (-0.07, -0.08, 94.0), "RH": (-0.17, -0.05, 96.0)},
               "gaze": -48.0, "split": 0.55, "yaw": -8.0, "udder": False, "breath": 0.014},
-    "goat": {"step": 0.45, "seconds": (3.2, 7.0, 4.0), "hind": {"LH": (40.0, 0.85, 0.95), "RH": (40.0, 0.95, 1.05)}, "settle": -0.008, "order": "cattle", "roll": 14.0, "back": 0.0, "knee": 0.04, "hock": 0.045,
+    "goat": {"step": 0.45, "seconds": (3.2, 7.0, 4.3), "hind": {"LH": (40.0, 0.85, 0.95), "RH": (40.0, 0.95, 1.05)}, "order": "cattle", "roll": 14.0, "back": 0.0, "knee": 0.04, "hock": 0.045,
              "fold": {"LF": (0.0, 0.02, -97.0), "RF": (0.005, -0.02, -97.0), "LH": (-0.035, -0.045, 94.0), "RH": (-0.09, -0.028, 96.0)},
              "gaze": -30.0, "split": 0.55, "yaw": -14.0, "udder": False, "breath": 0.016},
     "sheep": {"swing": 0.0, "tail_held": 0.2, "tail_up": 50.0, "step": 0.4, "seconds": (3.2, 7.0, 3.8), "hind": {"LH": (40.0, 0.42, 0.5), "RH": (40.0, 0.48, 0.55)}, "order": "cattle", "roll": 12.0, "back": 0.0, "knee": 0.045, "hock": 0.045, "settle": 0.002,
@@ -730,20 +730,26 @@ KNELT = 0.4                     # a foreleg folded this far is down on its knee
 _SOLVED = {}
 
 
+def _leg_record(rig, m, foot):
+    """Where the hoof of the posed rig is, how it is turned, and the way the leg's middle joints stand from its top."""
+    bones = rig.pose.bones
+    upper, lower, paw = m.legs[foot]["chain"]
+    turned = bones[paw].matrix.to_3x3().normalized() @ rig.data.bones[paw].matrix_local.to_3x3().normalized().inverted()
+    out = {f"{foot}_hoof": tuple(bones[paw].head), f"{foot}_turn": (math.atan2(turned[2][1], turned[1][1]),),
+           f"{foot}_mid": tuple(bones[lower].head - bones[upper].head)}
+    if foot in HIND:
+        out[f"{foot}_stifle"] = tuple(bones[SHIN.format(foot[0])].head - bones[upper].head)
+        out[f"{foot}_length"] = ((bones[lower].head - bones[upper].head).length,)
+    return out
+
+
 def _record(rig, m, s):
     """What the posed rig is made of at a key: {name: tuple of floats}."""
     bones = rig.pose.bones
     out = {name: (s[name],) for name in PARAMS}
     for foot in FEET:
-        upper, lower, paw = m.legs[foot]["chain"]
-        turned = bones[paw].matrix.to_3x3().normalized() @ rig.data.bones[paw].matrix_local.to_3x3().normalized().inverted()
-        out[f"{foot}_hoof"] = tuple(bones[paw].head)
-        out[f"{foot}_turn"] = (math.atan2(turned[2][1], turned[1][1]),)
-        out[f"{foot}_mid"] = tuple(bones[lower].head - bones[upper].head)          # the way the knee or hock stands from the leg's top
+        out.update(_leg_record(rig, m, foot))
         out[f"{foot}_knelt"] = (1.0 if foot in FRONT and s[f"{foot}_w"] >= KNELT else 0.0,)
-        if foot in HIND:
-            out[f"{foot}_stifle"] = tuple(bones[SHIN.format(foot[0])].head - bones[upper].head)
-            out[f"{foot}_length"] = ((bones[lower].head - bones[upper].head).length,)
     for name in TAIL:
         out[name] = tuple(bones[name].rotation_quaternion)
     out["udder"] = tuple(bones["Udder"].location) if "Udder" in bones else (0.0,)
@@ -916,16 +922,7 @@ def _pose(rig, sp, got, pins):
     for foot in FEET:
         x, y, z = got[f"{foot}_hoof"]
         got[f"{foot}_hoof"] = (x, y, z + _units(rig, got.get(f"{foot}_up", 0.0)))
-    for foot in FEET:
-        if foot in FRONT:
-            _front_leg(rig, m, got, foot, pins)
-        else:
-            _rear_leg(rig, m, got, foot)
-        paw = m.legs[foot]["chain"][2]
-        rotation = Matrix.Rotation(got[f"{foot}_turn"][0], 3, "X") @ rig.data.bones[paw].matrix_local.to_3x3()
-        hoof = rig.pose.bones[paw]
-        kit.update()
-        hoof.matrix = Matrix.Translation(hoof.head.copy()) @ rotation.to_4x4()
+    _legs(rig, m, got, pins)
     _neck(rig, s, pitch)
     for name in TAIL:
         rig.pose.bones[name].rotation_quaternion = Quaternion(got[name]).normalized()
@@ -937,6 +934,47 @@ def _pose(rig, sp, got, pins):
             kit.turn(rig, "Udder", shift=(0.0, 0.0, _units(rig, got["udder_up"])))
     _lids(rig, s["lids"])
     kit.update()
+    return got
+
+
+def _legs(rig, m, got, pins):
+    """The four legs by IK to their hoofs, and the hoofs turned."""
+    for foot in FEET:
+        if foot in FRONT:
+            _front_leg(rig, m, got, foot, pins)
+        else:
+            _rear_leg(rig, m, got, foot)
+        paw = m.legs[foot]["chain"][2]
+        rotation = Matrix.Rotation(got[f"{foot}_turn"][0], 3, "X") @ rig.data.bones[paw].matrix_local.to_3x3()
+        hoof = rig.pose.bones[paw]
+        kit.update()
+        hoof.matrix = Matrix.Translation(hoof.head.copy()) @ rotation.to_4x4()
+    kit.update()
+
+
+def _stood(rig, m):
+    """The legs' record of the Idle rest pose."""
+    at = (rig.name, rig.as_pointer(), "stood")
+    if at not in _SOLVED:
+        idle = _idle(rig)
+        kit.reset(rig)
+        _blend_idle(rig, idle, 1.0)
+        kit.update()
+        _SOLVED[at] = {name: value for foot in FEET for name, value in _leg_record(rig, m, foot).items()}
+        kit.reset(rig)
+    return _SOLVED[at]
+
+
+def _blend_legs(rig, m, idle, share):
+    """The legs alone, `share` of the way to the Idle pose."""
+    if share <= 0.0:
+        return
+    bones = {name for foot in FEET for name in m.legs[foot]["chain"]} | {SHIN.format(side) for side in "LR"}
+    kept = {pb.name: pb.matrix_basis.copy() for pb in rig.pose.bones if pb.name not in bones}
+    _blend_idle(rig, idle, share)
+    for name, basis in kept.items():
+        rig.pose.bones[name].matrix_basis = basis
+    kit.update()
 
 
 def _curve(rig, key, way, t, more):
@@ -946,11 +984,18 @@ def _curve(rig, key, way, t, more):
     pins = _knees(rig, measures(rig), sp, rest)
     got = {name: _spline(times, [r[name] for r in records], t) for name in records[0]}
     got.update(more)
+    standing = 1.0 - gallop.smooth(t / 0.08) if way == "down" else gallop.smooth((t - 0.82) / 0.18)
+    m = measures(rig)
+    if standing > 0.0:                               # the hoofs go straight to where they stand: a blend of turns alone would swing them
+        for name, value in _stood(rig, m).items():
+            got[name] = tuple((1.0 - standing) * a + standing * b for a, b in zip(got[name], value))
     idle = _idle(rig)
     kit.reset(rig)
-    _pose(rig, sp, got, pins)
-    standing = 1.0 - gallop.smooth(t / 0.08) if way == "down" else gallop.smooth((t - 0.82) / 0.18)
-    _blend_idle(rig, idle, standing)
+    posed = _pose(rig, sp, got, pins)
+    if standing > 0.0:
+        _blend_idle(rig, idle, standing)
+        _legs(rig, m, posed, pins)
+        _blend_legs(rig, m, idle, gallop.smooth((standing - 0.85) / 0.15))
 
 
 # The floor: whatever still dips under it between the key poses is lifted by a curve of its own, which rises and falls over 2 * EASE keys, never
