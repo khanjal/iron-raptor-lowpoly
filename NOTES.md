@@ -12,7 +12,7 @@ Done: an output-folder setting and GLB export in `art/scripts/common.py`; 63 mod
 Not done in the slice:
 - Not all assets (the catalog in `tools/catalog.py` lists 63 of the many hundreds the scripts can make); no Blender CI (the GLBs, thumbnails and manifest are committed for now); the generic / game-specific split; the licence; renaming the repo.
 - Animals and people play their clips, but nothing else in the browser is data-driven from the art scripts yet: the category path and tags are written by hand in `tools/catalog.py`.
-- Clip lists: dogs have Idle, Walk, Trot, Run, Sit, LieDown, Sleep; other animals Idle, Walk (the deer, the bear and the farm's four-legged animals have more); people Idle, Look, Sit, the gaits (Walk, WalkFast, Jog, PlayerWalk, Run, Sprint), Crouch, CrouchWalk, CrouchCarry, Carry, CarryWalk, CarryOne (the hand 0.27 m in front), and on the people, the Nordics and the six Greys SitDown and StandUp (played once; the Shadow and Reptilian do not have them yet); the hen has Idle, Walk, Peck. The turkey's Display clip is not exported.
+- Clip lists: dogs have Idle, Walk, Trot, Run, Sit, LieDown, Sleep; other animals Idle, Walk (the deer, the bear and the farm's four-legged animals have more; the farm's also LieDown, Sleep, GetUp); people Idle, Look, Sit, the gaits (Walk, WalkFast, Jog, PlayerWalk, Run, Sprint), Crouch, CrouchWalk, CrouchCarry, Carry, CarryWalk, CarryOne (the hand 0.27 m in front), and on the people, the Nordics and the six Greys SitDown and StandUp (played once; the Shadow and Reptilian do not have them yet); the hen has Idle, Walk, Peck. The turkey's Display clip is not exported.
 - Lights, sounds, switches and item slots (`interactions.json` emitters and slots) are not shown.
 - The thumbnails are rendered by the site's own viewer in a browser (`tools/thumbs.html`), not by Blender: a Blender render would have needed a second scene in the shared Blender, and two earlier tries at that (a new scene with `temp_override`) closed Blender's connection.
 - Cars, ships and the food scripts here are the versions from the game repo's `main`; the open PRs #357-#359 (lofted vehicle and ship bodies) are not in.
@@ -1001,3 +1001,18 @@ Every FBX export ends with `tools/fbx_slim.py`: texture paths relative to the fi
 ## Orange, black and gray cats (2026-12-25)
 
 `GN_CatOrange_faceted_01`, `GN_CatBlack_faceted_01` and `GN_CatGrey_faceted_01` (`species_pets.CATS`; `python tools/build_site_assets.py --groups animals --only cat_orange,cat_black,cat_grey`) are in the library as variants of the tabby, with Idle, Walk and the closing eyelids of the other cats; the site goes to 1,915. Orange: a cream muzzle, chin and a chest bib that ends between the forelegs (the new `bib` coat; the belly, legs and paws are orange) and a straight tail. Black: yellow eyes, a sweeping tail, a pink nose and mouth so the face reads. Gray: blue-gray, slimmer, a slightly narrower face, larger ears, green eyes, a question-mark tail. Each has its own paint presets. The five older cats were not rebuilt.
+
+## Farm animals lie down, sleep and get up (2026-12-26)
+
+The cow, horse, goat, sheep and pig have `LieDown` (once, from Idle), `Sleep` (a loop, on the breastbone, rolled onto the left hip, legs folded, muzzle on the floor, breathing, eyes shut) and `GetUp` (once, back to Idle), in `art/scripts/clips_farm_rest.py`; rebuild with `python tools/build_site_assets.py --groups animals --only cow,horse,goat,sheep,pig`. All go down front knees first; the cow, goat and sheep get up hind end first, the horse with both forelegs ahead and a push from behind, the pig front first through a sit. The cow has one more bone, `Udder` (child of `Hips`), so that lying down it is pushed up into her belly; in every other clip it rests. The dogs' clips and GLBs are unchanged.
+
+| Key pose | Cow, goat, sheep | Horse | Pig |
+| --- | --- | --- | --- |
+| Starting down | stands (Idle) | brings the feet together under it | stands (Idle) |
+| Down, first half | front knees on the floor | front knees on the floor | front knees on the floor |
+| Down, second half | hind end down, rolled to the left | the same | the same |
+| Asleep | breastbone, legs folded, muzzle down, eyes shut | the same | the same |
+| Up, first | hind end up, knees still down | both forelegs out ahead, chest up on them | forelegs out, sitting on the haunches |
+| Up, last | front legs one at a time | hind legs push from behind | hind end up |
+
+**Not checked:** not tried in a game engine or on a phone; no cross-fade from Walk, Graze or Run into LieDown (it starts from Idle's first pose). The rigs have no elbow or stifle bone, so a folded leg is two straight pieces: the forearm and knee stick out ahead of the breast, the hind legs are partly inside the body (the under one mostly), and the skin at the folded joints is pinched. The pig's and sheep's short legs barely show asleep. The mane follows the neck by skin weights and was checked on the horse only. No collision is measured between the legs and the trunk they are folded against, or between a horn or an ear and the body beyond the head test. Part way down and up the cow's and the sheep's head folds up to 6-7 cm further into its own neck than at rest, and the sheep's and goat's hind legs stretch out behind for a moment before they gather.

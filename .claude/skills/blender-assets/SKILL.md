@@ -223,6 +223,10 @@ Loops, reset, extremes, joints and size of motion: "Animation".
 - **A hand near a moving leg follows the leg.** Moved through the room from standing to the lap, it goes through the thigh that rises under it: keep its place in the thigh's own frame (`grey_moves.py`, `tests/test_people_transitions.py`).
 - **What lies on a long face parts from it in a bend.** Skinning blends a face's corners, so hair or a badge weighted from a face 20 cm long stands centimeters off it when the back folds (a drape under long hair: 18 mm in Crouch): give the cloth underneath rows close enough that no face there outlasts what lies on it, and check every clip, not only the first pose a test stops at (`tests/test_people_hair.py`).
 - **A run is a run**: land under the hips on a bent knee, sink, push off and fly; never a split or a foot under the floor between keys, elbows bent, a shorter swing in a long skirt (`tests/test_people_run.py`).
+- **A body lies on all of its skin**, not on the trunk bones' points: the thigh's and shoulder's skin hangs below them, and resting the trunk alone buries it 6 cm (19 cm on the pig's jaw). Settle what is lowest of trunk and upper legs, and hold a folded joint's skin (not its bone) off the floor at every key, not only the end poses (`tests/test_farm_rest.py`).
+- **A hoof that steps is lifted more than it travels** (at least 0.8 of the way it goes), or it slides flat along the floor for the last centimetres of the step (`test_a_flat_hoof_does_not_slide`).
+- **What cannot be squashed by its bones gets one**: the cow's udder hangs below her belly and would sink into the floor lying down; it has a bone of its own that pushes it up into the belly and rests in every other clip.
+- **A neck bent sharply at one joint parts from its mane**: share the bend between the neck bones and hang the head steeper (`test_the_mane_stays_on_the_neck`).
 
 ### What holds it up
 
