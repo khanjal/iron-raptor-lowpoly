@@ -162,6 +162,7 @@ def _folded(rig, info, sp, s, foot, top, planted, a, c):
     ankle = middle + _direction(c, short2)
     beside = top.x + _units(rig, dx_fold + dxf_fold)               # to the side only as far as it is folded: a hoof coming to stand arrives where it stands
     ankle.x = planted.x + (beside - planted.x) * w
+    ankle = planted + (ankle - planted) * min(1.0, w * 3.0)     # nearly unfolded, the hoof is where a standing one goes: no jump at w = 0
     return a, c, middle, ankle
 
 
