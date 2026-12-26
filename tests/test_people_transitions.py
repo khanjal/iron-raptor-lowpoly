@@ -255,9 +255,11 @@ def arm_depths(surface, clip, key, side=""):
 
 
 class PeopleTransitions(unittest.TestCase):
+    FIRST = 0          # every other person: test_people_transitions_rest.py walks the rest, and the runner runs the two side by side
+
     @classmethod
     def setUpClass(cls):
-        cls.models = {path.stem: Skinned(path) for path in files()}
+        cls.models = {path.stem: Skinned(path) for path in files()[cls.FIRST::2]}
         if not cls.models:
             raise unittest.SkipTest("no person has SitDown and StandUp yet (set LOWPOLY_PEOPLE_GLB to a trial build)")
         cls.data = json.loads(DATA.read_text(encoding="utf-8"))

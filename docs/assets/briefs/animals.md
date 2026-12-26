@@ -240,11 +240,14 @@ With the right sizes the cats and dogs still read as thin and generic next to pu
 
 ## Variants as paints (see #48)
 
-A variant is a recolour (the paint system, `tools/paints.py`), not a second model. Existing ids keep their coat. None of these animals has a `catalog.PAINTS` entry yet: the coats below are what to declare there once a rebuilt animal's coat colours are separate swatches (a follow-up of #48, not part of the proportions work).
+A variant is a recolour (the paint system, `tools/paints.py`), not a second model; a coat gets a model of its own when the shape differs too (the solid cats below). Existing ids keep their coat. None of these animals has a `catalog.PAINTS` entry yet: the coats below are what to declare there once a rebuilt animal's coat colours are separate swatches (a follow-up of #48, not part of the proportions work).
 
 | Model | Coats (paints) |
 | --- | --- |
 | `GN_CatTabby_faceted_01` | orange tabby (default), grey tabby, orange, black, grey (declared in `catalog.PAINTS`, issue #125). Tuxedo, calico and Siamese put their colours on other faces, so they are models of their own (variants of the tabby), as is the kitten |
+| `GN_CatOrange_faceted_01` | orange with a cream muzzle, chin and chest bib ending between the forelegs (default), red, cinnamon, cream, fawn; straight tail |
+| `GN_CatBlack_faceted_01` | black with yellow eyes (default), chocolate, cream, white; sweeping tail |
+| `GN_CatGrey_faceted_01` | blue-gray with green eyes (default), dark blue, silver, taupe; slimmer, question-mark tail |
 | `GN_DogCollie_faceted_01` | black and tan with a white collar, chest, paws and tail tip (default), brown and white, blue merle, yellow, brindle (the farm dog's coats, already in `DOG_SKINS`) |
 | `GN_DogHusky_faceted_01` | grey and white (default), black and white, red and white, all white; eyes blue or brown |
 

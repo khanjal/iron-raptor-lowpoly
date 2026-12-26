@@ -115,16 +115,15 @@ def build_people(g):
     import grey_cast
     import kit_people
     import nordic_body
+    import nordic_hair
+    import nordic_people
+    import nordic_wear
     import reptilian_body
-    import shadow_variations
-    importlib.reload(gp_clips)
-    importlib.reload(fresh_people)
-    importlib.reload(grey_cast)
-    importlib.reload(nordic_body)
     import reptilian_shapes
-    importlib.reload(reptilian_body)
-    importlib.reload(reptilian_shapes)
-    importlib.reload(shadow_variations)
+    import shadow_variations
+    for module in (gp_clips, fresh_people, grey_cast, nordic_body, nordic_hair, nordic_wear, nordic_people, reptilian_body, reptilian_shapes,
+                   shadow_variations):
+        importlib.reload(module)
     done = []
     for key, pid in g["people"].items():
         if ONLY and key not in ONLY:
@@ -140,6 +139,8 @@ def build_people(g):
                 rig = nordic_body.assemble(key, coll)[1]
             elif key in shadow_variations.CAST:
                 rig = shadow_variations.assemble(key, coll)[1]
+            elif key in nordic_people.CAST:
+                rig = nordic_people.assemble(key, coll)[1]
             else:
                 rig = kit_people.build_into(key, coll)
             rig.location = (0, 0, 0)

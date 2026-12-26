@@ -9,30 +9,62 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import glbrig  # noqa: E402
 from fastskin import Skinning  # noqa: E402
+from test_people_capes import cape_of  # noqa: E402
 from peoplerig import ROOT, SHADOWS_ROBED, SKIRTED, Skinned, surfaces  # noqa: E402
 
 LEG_BONES = ("thigh", "calf", "foot", "ball")
 CUBES = 10.0          # cubes to a metre: 10 cm ones
-# the long garments, by "id#mesh" (the outfit) and the swatch of their cloth
+CAPE = "cape"        # for a cape whose color the boots wear too: found by its shape, not by a swatch
+# the long garments, by "id#mesh" (the outfit) and the swatch of their cloth. The eighth Nordic of the variants, the Pilot, wears none: see NO_GARMENT
 LONG = {"GP_Waitress_01#0": "cloth_red", "GP_FarmerSpouse_01#0": "cream", "GP_FbiAgent_01#0": "navy",
         "GP_FbiAgentF_01#0": "navy", "GP_Mib_01#0": "black", "GP_Grandparent_01#0": "grey_suit", "GP_Worker_01#0": "hi_vis",
         "GP_Grey_04#0": "fabric_red", "GP_Grey_06#0": "enamel_white",
+        "GP_Nordic_03#0": "alien_violet", "GP_Nordic_04#0": "book_green", "GP_Nordic_05#0": "trailer_teal", "GP_Nordic_06#0": "office_grey",
+        "GP_Nordic_07#0": "paper", "GP_Nordic_08#0": CAPE, "GP_Nordic_09#0": "enamel_white",
         **{f"{person}#0": "shadow" for person in SHADOWS_ROBED}}
+PAINTED_SEATS = ("GP_Nordic_03", "GP_Nordic_04", "GP_Nordic_06", "GP_Nordic_07", "GP_Nordic_09")
+# a one-piece flight suit: nothing hangs over the legs, so nothing can be shown through
+NO_GARMENT = "GP_Nordic_02"
+# the most places through at one key, for long cloth that hangs behind nearly to the floor: the crouch walk lifts a heel into its end
+ALLOWED = {"GP_Nordic_03": {"CrouchWalk": 6}, "GP_Nordic_08": {"CrouchWalk": 6}}
 
 
-def garment(model, swatch):
-    """(the faces of the cloth, the faces of the legs): the cloth is every surface of that swatch that reaches up the back or down past the thighs."""
+def hugs(model, found):
+    """Whether a surface's corners at the legs lie on them, as trousers do and a skirt does not."""
+    rest = bones(model, model.model.pose())
+    at_legs = [i for i in found if model.lead[i].startswith(LEG_BONES)]
+    return bool(at_legs) and sum(close(model, rest, i) for i in at_legs) >= .9 * len(at_legs)
+
+
+def garment(model, swatch, painted_seat=False):
+    """(the faces of the cloth, the faces of the legs): the cloth is every surface of that swatch that reaches up the back or down past the thighs.
+    painted_seat: the person's trousers wear the cloth's color at the seat, see trousers_under."""
     place = [tuple(round(c, 5) for c in p) for p in model.points]
     coloured = {i for face, colour in zip(model.faces, model.swatches) if colour == swatch for i in face}
-    worn = set()
+    worn, under = ({i for face in cape_of(model) for i in face}, set()) if swatch == CAPE else (set(), set())
     for found in surfaces(model, place.__getitem__):
         tall = model.at("Head")[1]
         if found & coloured and (any(model.lead[i] == "spine_03" for i in found) or min(model.points[i][1] for i in found) < .5 * tall):
             worn |= found
-    cloth = [f for f in model.faces if all(i in worn for i in f)]
+            if painted_seat and hugs(model, found):
+                under.update(trousers_under(model, found, swatch))
+    cloth = [f for n, f in enumerate(model.faces) if all(i in worn for i in f) and n not in under]
     rest = bones(model, model.model.pose())
-    legs = [f for f in model.faces if not any(i in worn for i in f) and all(model.lead[i].startswith(LEG_BONES) and close(model, rest, i) for i in f)]
+    legs = [f for n, f in enumerate(model.faces) if (n in under or not any(i in worn for i in f))
+            and all(model.lead[i].startswith(LEG_BONES) and close(model, rest, i) for i in f)]
     return cloth, legs
+
+
+def trousers_under(model, found, swatch):
+    """The faces of a surface from the waist down, when it is trousers painted only at the seat in the cloth's color (what would press through a coat,
+    sitting): one that reaches down both legs with most of its leg faces in another color. They are legs or the body, not the garment."""
+    if not {"pelvis", "thigh_l", "thigh_r"} <= {model.lead[i] for i in found} or min(model.points[i][1] for i in found) > .3 * model.at("Head")[1]:
+        return []
+    faces = [(n, face, colour) for n, (face, colour) in enumerate(zip(model.faces, model.swatches)) if face[0] in found]
+    legs = [colour for _n, face, colour in faces if all(model.lead[i].startswith(LEG_BONES) for i in face)]
+    if sum(colour != swatch for colour in legs) <= .5 * len(legs):
+        return []
+    return [n for n, face, _colour in faces if all(model.lead[i].startswith((*LEG_BONES, "pelvis")) for i in face)]
 
 
 def close(model, rest, i):
@@ -170,9 +202,9 @@ def through(model, cloth, spots, matrices, moving=None):
     return out
 
 
-def faults(model, swatch):
+def faults(model, swatch, painted_seat=False):
     """{clip: (keys with a leg through the cloth, the most places at one key)}."""
-    cloth, legs = garment(model, swatch)
+    cloth, legs = garment(model, swatch, painted_seat)
     if not cloth or not legs:
         raise AssertionError(f"no cloth or no legs found for {swatch}")
     spots, found = places(legs), {}
@@ -205,7 +237,7 @@ class PeopleCloth(unittest.TestCase):
             person, mesh = name.split("#")
             with self.subTest(name):
                 model = Skinned(ROOT / "site" / "models" / f"{person}.glb", int(mesh))
-                found = faults(model, swatch)
+                found = faults(model, swatch, person in PAINTED_SEATS)
                 # in a squat a shin lies against the back of a skirt below its hem (PeopleSkirts holds what is above it), and a thigh folds up into the
                 # belly, through a vest or a cardigan that stops at the hips
                 if person in (*SKIRTED, "GP_Grandparent_01", "GP_Worker_01"):
