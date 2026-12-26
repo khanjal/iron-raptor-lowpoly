@@ -146,8 +146,9 @@ def inside_seen(model, side):
     """How many of a grid of level rays from one side (side: -1 or 1 in x) from the hips to behind the knee meet first the back of a face."""
     points = model.skinned(model.pose("Sit", 0))
     pelvis = joint(model, "Sit", 0, "pelvis")
+    arm = ("lowerarm", "hand", "thumb", "index", "middle", "ring", "pinky")        # a finger's crumpled joint is not cloth
     near = [[points[i] for i in f] for f in model.faces
-            if max(points[i][1] for i in f) > pelvis[1] - .11 and min(points[i][1] for i in f) < pelvis[1] + .12]
+            if not all(model.lead[i].startswith(arm) for i in f) and max(points[i][1] for i in f) > pelvis[1] - .11 and min(points[i][1] for i in f) < pelvis[1] + .12]
     seen = 0
     for up in range(-18, 19):
         for ahead in range(-10, 42):

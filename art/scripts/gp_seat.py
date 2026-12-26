@@ -61,12 +61,14 @@ HIP_ROW, HIP_SIDE = 0.02, 0.05        # metres: how far from the hips' height, a
 HIP_HELD = (0.03, 0.07)                # metres forward and up it is held
 UNFOLDED = ("pelvis", "spine", "thigh", "calf")      # what leads the cloth whose sides are unfolded
 UNFOLD_GRID, UNFOLD_WALLS = 0.004, 0.016                             # metres between the rays; how near the other wall's corner is
+ARM_LED = ("lowerarm", "hand", "thumb", "index", "middle", "ring", "pinky")     # arms and hands: not cloth the rays look for
 UNFOLD_STEPS = (0.04, 0.02, 0.01, 0.005)                             # metres a corner is moved at a time
 UNFOLD_WAYS = np.array([(x, y, z) for x in (-1, 0, 1) for y in (-1, 0, 1) for z in (-1, 0, 1) if x or y or z], float)
-PALM_ON = 0.003                        # metres a long hand's lowest palm point lies over what is straight below it
+PALM_ON = 0.002                        # metres a long hand's lowest palm point lies over what is straight below it
 CURLS = (-35.0, 25.0)                  # degrees a finger of a long hand may be straightened or bent to come down on what is under it
 BEYOND_KNUCKLE = (0.0, 70.0)           # and degrees its end may be bent further, past the knuckle's segment
 FINGER_ON = 0.004                      # metres the lowest point of such a finger lies over it
+ROOT_DEEP = -0.003                     # metres its root may be in it
 LEG_DEEP = 0.008                        # how far a hand may sink into a thigh or the seat before it is lifted
 CLEAR_OUT, CLEAR_AHEAD = 0.12, 0.12     # how far the hand moves apart and toward the knee at clear = 1 (armature units)
 ARC = 0.12                              # how high the hand swings on its way to the thigh
@@ -437,7 +439,8 @@ def _unfold(rig, body, points):
     grid = np.array([(-hip.y + ahead * UNFOLD_GRID, hip.z + up * UNFOLD_GRID) for ahead in range(-15, 63) for up in range(-27, 28)])
     faces = np.asarray(body.faces)
     height = points[faces][:, :, 2]
-    faces = faces[(height.max(axis=1) > hip.z - 0.14) & (height.min(axis=1) < hip.z + 0.15)]
+    arm = np.array([(body.skin.names[i] if i < len(body.skin.names) else "").startswith(ARM_LED) for i in body.skin.dominant])
+    faces = faces[(height.max(axis=1) > hip.z - 0.14) & (height.min(axis=1) < hip.z + 0.15) & ~arm[faces].all(axis=1)]
     led = np.array([(body.skin.names[i] if i < len(body.skin.names) else "").startswith(UNFOLDED) for i in body.skin.dominant])
     together = np.linalg.norm(body.rest[:, None] - body.rest[led][None], axis=2).T * rig.scale.x < UNFOLD_WALLS if led.any() else None
     index = np.flatnonzero(led)
@@ -633,21 +636,25 @@ def _curl(rig, gp, found, body, which):
     """(degrees added to the lap pose along one finger, further degrees beyond its knuckle's segment): as far down as all of it goes with FINGER_ON left
     over the thigh, lap or other hand under it, and then its end further, where it was the knuckle that stopped it."""
     n, side, digit = which
-    own = np.array([name.startswith(digit) and name.endswith(f"_{side}") and not name.startswith(f"{digit}_01")          # (the root is the palm's)
-                    for name in body.lead])
+    mine = [name.startswith(digit) and name.endswith(f"_{side}") for name in body.lead]
+    root = np.array([own and name.startswith(f"{digit}_01") for own, name in zip(mine, body.lead)])
+    rest = np.array(mine) & ~root
+    end = rest & np.array([not name.startswith(f"{digit}_02") for name in body.lead])
 
-    def clear(bend):
+    def gap(bend, own):
+        """The least of the points `own` over what is straight under or over them (infinite: nothing there), the finger bent so."""
         found["curl"][n][digit] = bend
         rig[PROPERTY] = json.dumps(found)
         gp.reset(rig)
         gp.seated(rig, 0.0)
         points = body.points()[own]
-        gap = points[:, 2] - top_under(points, body.triangles(f"thigh_{side}", f"calf_{side}", "pelvis"))
-        gap = gap[np.isfinite(gap)]
-        return not len(gap) or float(gap.min()) >= FINGER_ON
+        over = points[:, 2] - top_under(points, body.triangles(f"thigh_{side}", f"calf_{side}", "pelvis"))
+        over = over[np.isfinite(over)]
+        return float(over.min()) if len(over) else np.inf
 
-    base = _most(lambda bend: clear((bend, 0.0)), CURLS)
-    return base, _most(lambda more: clear((base, more)), BEYOND_KNUCKLE)
+    deepest = min(ROOT_DEEP, gap((0.0, 0.0), root))                   # the root is the palm's: no deeper for the bend than it is without
+    base = _most(lambda bend: gap((bend, 0.0), rest) >= FINGER_ON and gap((bend, 0.0), root) >= deepest, CURLS)
+    return base, _most(lambda more: gap((base, more), end) >= FINGER_ON, BEYOND_KNUCKLE)
 
 
 def _most(clear, between):
