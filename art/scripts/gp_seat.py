@@ -61,7 +61,8 @@ HIP_ROW, HIP_SIDE = 0.02, 0.05        # metres: how far from the hips' height, a
 HIP_HELD = (0.03, 0.07)                # metres forward and up it is held
 UNFOLDED = ("pelvis", "spine", "thigh", "calf")      # what leads the cloth whose sides are unfolded
 UNFOLD_GRID, UNFOLD_WALLS = 0.004, 0.016                             # metres between the rays; how near the other wall's corner is
-UNFOLD_STEPS = (0.02, 0.01, 0.005)                                   # metres a corner is moved at a time
+UNFOLD_STEPS = (0.04, 0.02, 0.01, 0.005)                             # metres a corner is moved at a time
+UNFOLD_WAYS = np.array([(x, y, z) for x in (-1, 0, 1) for y in (-1, 0, 1) for z in (-1, 0, 1) if x or y or z], float)
 PALM_ON = 0.005                        # metres a long hand's lowest palm point lies over what is straight below it
 CURLS = (-35.0, 25.0)                  # degrees a finger of a long hand may be straightened or bent to come down on what is under it
 BEYOND_KNUCKLE = (0.0, 70.0)           # and degrees its end may be bent further, past the knuckle's segment
@@ -453,7 +454,7 @@ def _unfold(rig, body, points):
             better = False
             for corner in [v for v in np.unique(faces[which]) if led[v]]:
                 group = np.flatnonzero(together[np.searchsorted(index, corner)])
-                for move in np.concatenate([np.eye(3), -np.eye(3)]) * step:
+                for move in UNFOLD_WAYS * step:
                     tried = out.copy()
                     tried[group] += move
                     now, faced = seen(tried)
