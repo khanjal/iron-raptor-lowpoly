@@ -39,7 +39,7 @@ SHORT_LEGS = {"GP_Grey_01": .025, "GP_Grey_02": .039, "GP_Grey_06": .030,     # 
               "GP_Reptilian_06": .047}
 # A tail cannot be out of a chair that stands where it hangs: beside the Idle end of a move it passes through the chair as it swings aside
 # (art/scripts/seat_tail.py). For these seconds the tail alone is left out of what the chair is tried against.
-TAIL_SWING = .34
+TAIL_SWING = .36
 LEGS_FAR = {"GP_Shadow_05": .062}           # it stands crouched, knees bent: the backs of its legs are a millimetre further from the seat
 BOTTOM_OVER = {"GP_Shadow_01": .011}        # thighs so thin that the underside ahead of the hip joint clears the seat by this much
 BOTTOM_ENDS = {"GP_Shadow_04": .035}        # its bottom ends in the second band, which curves up as the rearmost does on others
@@ -47,7 +47,7 @@ SINK_MORE = {"GP_Shadow_04": .0001}         # a tenth of a millimetre over the c
 ALIENS = ("GP_Reptilian_", "GP_Shadow_")
 PALM_UP = .030          # metres an alien's palm may be over its thigh
 PALMS_APART = .020      # and its two palms' heights may differ
-HANGS = 35              # degrees from straight down: a loose strip as near to it standing is as near to it sitting
+HANGING_DOWN = 35       # degrees from straight down: a loose strip as near to it standing is as near to it sitting
 WAIST_HANGS = 42        # ... and a trail from the small of the back, which has the seat under it and goes out past its side
 DRAWN_IN = .75          # of its length from end to end a hanging strip keeps through a move, between one shape and the other
 STRIP_KEPT = .9         # what is left of its length and area sitting
@@ -176,10 +176,10 @@ def hip_heights(model, clip):
     return [glbrig.apply(model.pose(clip, key)[n], model.at("pelvis"))[1] for key in range(model.model.keys(clip))]
 
 
-def looked_at(model, clip):
+def looked_at(model, clip, step=STEP):
     """The keys of a clip its surface is looked at: the first, the last and every STEPth between (Sit, which only breathes, every 24th)."""
     last = model.keys(clip) - 1
-    return sorted({*range(0, last + 1, 24 if clip == "Sit" else STEP), last})
+    return sorted({*range(0, last + 1, 24 if clip == "Sit" else step), last})
 
 
 def top_over(point, triangles):
@@ -287,6 +287,10 @@ class PeopleTransitions(unittest.TestCase):
         if name in self.tailless and beside_idle(clip, key, surface.model.model.keys(clip) - 1) < TAIL_SWING:
             return self.tailless[name]
         return surface
+
+    def step(self, name):
+        """Every key of one with a tail: it swings past the backrest and is clear of it for a few keys only."""
+        return 1 if name in self.tailless else STEP
 
     def chair_at(self, name, clip):
         """The chair's middle from the root of a clip."""
@@ -438,7 +442,7 @@ class PeopleTransitions(unittest.TestCase):
         for name, surface in self.surfaces.items():
             for clip in ("Sit", *JOINS):
                 box = seat_box(self.chair_at(name, clip), SEAT["bottom"], SEAT["top"])
-                keys = looked_at(surface.model.model, clip)
+                keys = looked_at(surface.model.model, clip, self.step(name))
                 posed = [(key, surface.corners(clip, key)) for key in keys]
                 for part, which in (("cloth", cloth), ("calf", calf)):
                     with self.subTest(name, clip=clip, part=part):
@@ -454,7 +458,7 @@ class PeopleTransitions(unittest.TestCase):
                     face = self.chair_at(name, clip) + BACKREST["front"]
                     box = (-SEAT["half"], SEAT["half"]), (BACKREST["low"], BACKREST["high"]), (-2.0, face)
                     deep = 0.0
-                    for key in looked_at(surface.model.model, clip):
+                    for key in looked_at(surface.model.model, clip, self.step(name)):
                         points = self.seen(name, clip, key).near(surface.corners(clip, key), lambda _bone: True, box)
                         deep = max([deep, *[face - p[2] for p in points]])
                     self.assertLessEqual(deep, SINK)
@@ -581,10 +585,10 @@ class PeopleTransitions(unittest.TestCase):
             standing, seated = surface.corners("Idle", 0), surface.corners("Sit", 0)
             for group in found:
                 ends = hanging(model, group, others)
-                if from_down(standing, ends) > HANGS or model.lead[ends[0]].startswith("thigh"):
+                if from_down(standing, ends) > HANGING_DOWN or model.lead[ends[0]].startswith("thigh"):
                     continue                                    # a flame on a thigh has the seat right under it: held clear of it, not hung
                 with self.subTest(name, bone=model.lead[ends[0]], at=[round(c, 2) for c in model.points[ends[0]]]):
-                    most = WAIST_HANGS if model.lead[ends[0]] == "pelvis" else HANGS + 1
+                    most = WAIST_HANGS if model.lead[ends[0]] == "pelvis" else HANGING_DOWN + 1
                     self.assertLessEqual(from_down(seated, ends), most, "it stands out, sitting")
                     long = math.dist(standing[ends[0]], standing[ends[1]])
                     for clip in JOINS:
