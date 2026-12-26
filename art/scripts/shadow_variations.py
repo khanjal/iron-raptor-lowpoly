@@ -19,7 +19,7 @@ import gp_clips
 import humanoid_rig
 import quadruped_rig
 from fresh_mesh import blend, ellipse, mirrored
-from fresh_people import HEAD, SIDES, TORSO_STOPS, Body, flat_foot, grown_eyes, key_clip, long_fingers, plain_foot
+from fresh_people import HEAD, SIDES, TORSO_STOPS, Body, alien_seat, flat_foot, grown_eyes, key_clip, long_fingers, plain_foot, seat_marks
 from shadow_shapes import Cloth, Dark, around, skirt_weights, strand, torn
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -41,6 +41,7 @@ class Shadow(Body):
         self.unseen = set()                                                # faces that lie under the cloth in every pose: left out
         self.folded = None                                                 # (first face, bands, sides) of a loft that twists: Dark.fold_alike
         self.skirted = False                                               # long cloth: gp_clips then crouches and strides less deeply
+        self.marks = {}                                                    # loose cloth sitting has to know of (gp_seat.py)
 
     def blind_eyes(self, first, x, z):
         """Eye bones for a face without eyes, where they would be: the shared clips and a headset find them on every person."""
@@ -53,6 +54,10 @@ class Shadow(Body):
         for i in range(first, len(self.s.faces)):
             if all(low <= self.s.verts[v][2] <= high for v in self.s.faces[i]):
                 self.unseen.add(i)
+
+    def loose(self, name, start):
+        """What was made since vertex `start` is loose: "seat_trails" hang behind, "seat_hems" hang from the legs."""
+        self.marks.setdefault(name, set()).update(range(start, len(self.s.verts)))
 
     def hands(self, fingers):
         for side, sgn in SIDES:
@@ -226,8 +231,13 @@ def cowl(body):
     body.folded = (len(c.faces), len(HOOD) - 1, 2 * len(HOOD[0]) - 2)
     c.loft([mirrored(row) for row in HOOD], lambda band, _s: ("void", "tip", "cloth", "cloth", "cloth", "cloth")[band], hood_weights)
     throat(c)
+    start = len(c.verts)
     mantle(c)
+    body.marks.setdefault("seat_trails", set()).update(i for i in range(start, len(c.verts)) if c.verts[i].y > .15)     # its flap down the back
+    start = len(c.verts)
     robe(c)
+    # the back of the robe over the hips goes in front of a backrest
+    body.marks.setdefault("seat_trails", set()).update(i for i in range(start, len(c.verts)) if c.verts[i].z > 1.0 and c.verts[i].y > 0)
     for side, sgn in SIDES:
         sleeve(c, side, sgn, [(.17, .064, 1.436, .074, .070), (.23, .067, 1.441, .074, .072), (.42, .072, 1.441, .066, .064), (.56, .086, 1.439, .090, .080),
                               (.680, .118, 1.436, .118, .100)], tears=((1, .1, .15), (.5, -.8, .10), (.5, .85, .11)))
@@ -314,7 +324,9 @@ def wick(body):
     for side, sgn in SIDES:
         plain_foot(body, side, sgn, "body")
     cape(c)
+    start = len(c.verts)
     scarf(c)
+    body.loose("seat_trails", start)
 
 
 def cape(c):
@@ -375,7 +387,9 @@ def creep(body):
         flat_foot(body, side, sgn, "body")
         strand(s, [(sgn * .50, .095, 1.441), (sgn * .44, .160, 1.446), (sgn * .39, .215, 1.436), (sgn * .33, .250, 1.440)], [.040, .040, .026, .010], f"lowerarm_{side}",
                count=6, face=(0, 0, 1), thick=.4, colours=("body", "rim", "tip"))
+    start = len(c.verts)
     mane(c)
+    body.loose("seat_trails", start)
 
 
 def mane(c):
@@ -415,16 +429,20 @@ def plume(body):
     body.hands(((.030, .270, .0120), (.064, .298, .0120), (.098, .245, .0110)))
     for side, sgn in SIDES:
         wisp_foot(s, side, sgn)
+        start = len(s.verts)
         leg_flames(s, side, sgn)
+        body.loose("seat_hems", start)
         strand(s, [(sgn * .150, .060, 1.460), (sgn * .240, .105, 1.545), (sgn * .262, .180, 1.650), (sgn * .325, .250, 1.700)], [.070, .066, .044, .016], "spine_03",
                count=7, face=(0, 1, 0), thick=.5)
         for at, length, width in ((.30, .34, .060), (.47, .42, .066), (.62, .23, .052)):      # tatters along the arms, trailing back once these hang
             bone = f"upperarm_{side}" if at < .45 else f"lowerarm_{side}"
             strand(s, [(sgn * at, .070, 1.441), (sgn * (at + length * .22), .170, 1.438), (sgn * (at + length * .60), .215, 1.444), (sgn * (at + length), .290, 1.436)],
                    [width, width, width * .7, width * .28], bone, count=5, face=(0, .2, 1), thick=.22)
+    start = len(s.verts)
     for z, size, width in ((1.03, 1.0, .068), (1.13, .70, .052)):                            # two trails that flow down from the small of the back, one over the other
         strand(s, [(0, .040, z), (0, .125, z - .040), (0, .125 + size * .080, z - .040 - size * .150), (0, .125 + size * .170, z - .040 - size * .330),
                    (0, .125 + size * .285, z - .040 - size * .420)], [width, width, width * .85, width * .55, width * .22], "pelvis", count=7, face=(1, 0, 0), thick=.36)
+    body.loose("seat_trails", start)
 
 
 def horns(s):
@@ -479,6 +497,9 @@ def draw(key):
     return body
 
 
+GLANCE = 0.3              # of the look back over the shoulder that one sitting down takes
+
+
 def assemble(key, coll):
     """One Shadow in the given collection, without clips; returns (mesh, rig, scale), as fresh_people.assemble does."""
     pid, height = CAST[key][:2]
@@ -488,7 +509,16 @@ def assemble(key, coll):
     humanoid_rig.add_hand_slots(rig)
     if body.skirted:
         rig["skirted"] = True
+    alien_seat(rig)
+    rig["stiff_strips"] = True
+    if key != "wick":
+        rig["glance"] = GLANCE             # what they wear on their heads meets their shoulders in a full look back at the chair
+    if key == "plume":
+        rig["early_hands"] = True          # getting up late off the lap, their fingers pass through the tatters of their forearms
+    if key == "wick":
+        rig["back_up"] = True                  # its hips stand hardly higher than they sit: rising has nowhere to go, so it gets off as it got on
     mesh = body.s.make(pid, coll, body.unseen)
+    seat_marks(rig, mesh, body)
     quadruped_rig.bind(mesh, rig)
     levels = [v.co.z for v in mesh.data.vertices]
     scale = height / (max(levels) - min(levels))

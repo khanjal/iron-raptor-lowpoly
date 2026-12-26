@@ -75,6 +75,7 @@ def tail_plates(numbers):
     def draw(body, look):
         first, end = body.tail_span
         tree = BVHTree.FromPolygons(body.s.verts, body.s.faces[first:end])
+        start = len(body.s.verts)
         for k in numbers:
             y, z, rx, rz = look.tail[k]
             out, along = Vector((0, .53, .85)), Vector((0, .85, -.53))
@@ -82,6 +83,7 @@ def tail_plates(numbers):
             ring = [top - along * rz * .9, top + Vector((-rx * .6, 0, 0)), top + along * rz * .9, top + Vector((rx * .6, 0, 0))]
             under = [skin_under(body, tree, first, p + out * .5, -out) for p in ring]
             plate(body, look, under, top + out * rz * .8 + along * rz * .5)
+        rb.mark_tail(body, start)
     return draw
 
 

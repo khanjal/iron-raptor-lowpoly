@@ -1,0 +1,136 @@
+"""A tail sitting. It has a chain of bones of its own, tail_01 to tail_06 from the hips, so that it keeps its length as it moves: at rest they turn
+with the pelvis and the tail is as modelled. Straight behind, it would run through the backrest of any chair (the calves stand 4.5 cm from the seat's
+edge), so for sitting its joints turn to carry it off the hips to the sitter's left, over the side of the seat past the backrest's post, and onto the
+floor, curled forward.
+
+A rig takes part by rig["tail_line"] (JSON rows y, z, half width, half depth of the tail's rings at rest, root first) with the vertices of the tail
+listed in mesh["seat_tail"].
+"""
+
+import json
+
+import bpy
+import numpy as np
+from mathutils import Matrix, Vector
+
+MARK = "seat_tail"
+LINE = "tail_line"
+BONES = tuple(f"tail_{n:02}" for n in range(1, 7))
+SEAT_TOP = 0.45
+SINK = 0.004                   # metres its underside goes into the seat
+SIDE = 0.21                    # half the seat's width
+OUT = 0.07                     # metres it passes outside the seat's side edge
+BACK = 0.155                   # behind the chair's middle, at most: the backrest's face is 0.17 behind it
+FLOOR_GAP = 0.006
+
+
+def _along(points):
+    """The length of a polyline up to each of its points."""
+    out = [0.0]
+    for a, b in zip(points, points[1:]):
+        out.append(out[-1] + (b - a).length)
+    return out
+
+
+def _at(points, lengths, s):
+    """The point a length s along a polyline, going on straight past its ends."""
+    k = max(0, min(len(points) - 2, int(np.searchsorted(lengths, s, side="right")) - 1))
+    return points[k].lerp(points[k + 1], (s - lengths[k]) / max(1e-9, lengths[k + 1] - lengths[k]))
+
+
+def joints(rows):
+    """(the places of the joints, root first and the tip last; the half depth of the tail at each) at rest, rig space."""
+    line = [Vector((0.0, y, z)) for y, z, _rx, _rz in rows]
+    lengths = _along(line)
+    places = [lengths[-1] * k / len(BONES) for k in range(len(BONES) + 1)]
+    return [_at(line, lengths, s) for s in places], [float(np.interp(s, lengths, [row[3] for row in rows])) for s in places]
+
+
+def add_bones(rig, rows):
+    """The chain of the tail's bones, under the pelvis."""
+    places, _depths = joints(rows)
+    bpy.context.view_layer.objects.active = rig
+    bpy.ops.object.mode_set(mode="EDIT")
+    bones = rig.data.edit_bones
+    parent = bones["pelvis"]
+    for name, head, tail in zip(BONES, places, places[1:]):
+        bone = bones.new(name)
+        bone.head, bone.tail, bone.roll, bone.parent = head, tail, 0.0, parent
+        parent = bone
+    bpy.ops.object.mode_set(mode="OBJECT")
+
+
+def weigh(skin, marked, rows):
+    """Give the tail's vertices (their numbers in `skin`, a fresh_mesh.Skin) to its bones, shared with the neighbour near a joint."""
+    places, _depths = joints(rows)
+    lengths = _along(places)
+    for i in marked:
+        p = skin.verts[i]
+        best = None
+        for k, (a, b) in enumerate(zip(places, places[1:])):
+            way = b - a
+            u = min(1.0, max(0.0, (p - a).dot(way) / way.length_squared))
+            off = (p - a - way * u).length
+            if best is None or off < best[0]:
+                best = off, k, u
+        _off, k, u = best
+        s = lengths[k] + (lengths[k + 1] - lengths[k]) * u
+        middles = [(a + b) / 2 for a, b in zip(lengths, lengths[1:])]
+        names, middles = ["pelvis", *BONES], [-middles[0], *middles]              # the root is the hips'
+        n = max(0, min(len(middles) - 2, int(np.searchsorted(middles, s, side="right")) - 1))
+        share = min(1.0, max(0.0, (s - middles[n]) / (middles[n + 1] - middles[n])))
+        skin.weights[i] = {name: part for name, part in ((names[n], 1.0 - share), (names[n + 1], share)) if part > 0.001}
+
+
+def _seated_way(root, radius, depth, chair_y):
+    """The line (rig space times scale: world) a sitting tail follows from its root: fixed corners beside the seat."""
+    y = chair_y + BACK - radius[2]       # as far back as the backrest lets it: hanging arms stay in front of it, standing
+    on = SEAT_TOP + depth[2] - SINK
+    low = radius[-3] + FLOOR_GAP
+    far = SIDE + OUT + radius[3]
+    return [root, Vector((0.10, y, max(on, root.z - 0.02))), Vector((SIDE, y, on + 0.01)), Vector((far, y, SEAT_TOP - 0.01)),
+            Vector((far + 0.07, y - 0.01, 0.20)), Vector((far + 0.09, y - 0.09, low)), Vector((far + 0.06, y - 0.30, low)),
+            Vector((far - 0.02, y - 0.55, low)), Vector((far - 0.10, y - 0.80, low)), Vector((far - 0.40, y - 1.60, low))]
+
+
+def pose(rig, share, chair_y):
+    """Turn the posed rig's tail `share` of the way from as modelled to as it sits by a chair whose middle is at chair_y (world), every joint clear of
+    the floor. The rest of the body is posed first."""
+    if LINE not in rig:
+        return
+    rows = json.loads(rig[LINE])
+    scale = rig.scale.x
+    for name in BONES:
+        pb = rig.pose.bones[name]
+        pb.rotation_mode = "QUATERNION"
+        pb.rotation_quaternion, pb.location, pb.scale = (1, 0, 0, 0), (0, 0, 0), (1, 1, 1)
+    bpy.context.view_layer.update()
+    places, depths = joints(rows)
+    line = [Vector((0.0, y, z)) for y, z, _rx, _rz in rows]
+    lengths = _along(line)
+    widths = [float(np.interp(lengths[-1] * k / len(BONES), lengths, [row[2] for row in rows])) * scale for k in range(len(BONES) + 1)]
+    world = rig.matrix_world
+    root = world @ rig.pose.bones[BONES[0]].head
+    way = _seated_way(root, widths, [d * scale for d in depths], chair_y)
+    way_lengths = _along(way)
+    steps = _along(places)
+    seated = [_at(way, way_lengths, s * scale) for s in steps]
+    for k, name in enumerate(BONES):
+        pb = rig.pose.bones[name]
+        head, tip = world @ pb.head, world @ pb.tail
+        now = (tip - head).normalized()
+        want = (seated[k + 1] - seated[k]).normalized()
+        turn = now.rotation_difference(want)
+        aim = Matrix.Identity(3).to_quaternion().slerp(turn, share) @ now
+        long = (tip - head).length
+        floor = depths[k + 1] * scale + FLOOR_GAP
+        if head.z + aim.z * long < floor:                                 # along the floor, then, not through it
+            rise = max(-1.0, min(1.0, (floor - head.z) / long))
+            flat = Vector((aim.x, aim.y, 0.0))
+            flat = flat.normalized() if flat.length > 1e-6 else Vector((0.0, 1.0, 0.0))
+            aim = flat * (1.0 - rise * rise) ** 0.5 + Vector((0.0, 0.0, rise))
+        own = world.to_quaternion().inverted()
+        spin = (own @ now).rotation_difference(own @ aim).to_matrix().to_4x4()
+        at = Matrix.Translation(pb.head.copy())
+        pb.matrix = at @ spin @ at.inverted() @ pb.matrix
+        bpy.context.view_layer.update()

@@ -23,6 +23,7 @@ import grey_moves
 import kit_hands
 import humanoid_rig
 import quadruped_rig
+import seat_tail
 from fresh_mesh import Skin, blend, ellipse, mirrored, leg_round
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -403,8 +404,10 @@ def shadow(body):
                     (1.45, .232, -.070, .122, skin), (1.51, .140, -.040, .100, skin), (1.55, .046, -.030, .054, skin)],
                    [(.82, .000, .056, .064), (.57, .000, .034, .036), (.52, -.008, .040, .044), (.38, .018, .042, .050), (.22, .028, .024, .028),
                     (.07, .036, .022, .026)], skin)
+    start = len(body.s.verts)
     for bone, width, path in SHADOW_BACK:
         strip(body, bone, width, path)
+    body.marks = {"seat_trails": set(range(start, len(body.s.verts))), "seat_hems": set()}
     for side, sgn in SIDES:
         body.arm(side, sgn, [(.13, .060, .060), (.21, .068, .066), (.34, .038, .036), (.452, .028, .028), (.50, .038, .036), (.62, .028, .024),
                              (.74, .018, .015)], [skin] * 6)
@@ -412,7 +415,9 @@ def shadow(body):
         for x, length, width in ((.52, .22, .052), (.62, .17, .040)):
             strip(body, f"lowerarm_{side}", width, [(sgn * x, .072, 1.441), (sgn * (x + length * .35), .150, 1.437),
                                                     (sgn * (x + length * .70), .186, 1.444), (sgn * (x + length), .250, 1.438)])
+        start = len(body.s.verts)
         strip(body, f"calf_{side}", .058, [(sgn * .092, .040, .430), (sgn * .102, .136, .350), (sgn * .088, .160, .265), (sgn * .106, .215, .175)])
+        body.marks["seat_hems"].update(range(start, len(body.s.verts)))
         plain_foot(body, side, sgn, skin)
 
 
@@ -488,13 +493,13 @@ def key_clip(rig, name, pose, frames):
     common.stash_clip(rig, action, name, fps=gp_clips.FPS)
     key_pressed(rig, name, frames)
     if name == "SitDown":                                  # what a game needs of this person's sitting
-        gp_transitions.record(rig, rig.name.split("_Rig")[0], grey_moves.moves(rig) if rig.get("long_hands") else None)
+        gp_transitions.record(rig, rig.name.split("_Rig")[0], grey_moves.moves(rig) if rig.get("long_hands") else gp_transitions.moves_of(rig))
 
 
 def key_pressed(rig, name, frames):
     """Key the shape of pressed skirts and coats on a track of each clip's own name (the export puts them together): in every clip, 0 where it is not
     pressed, so that an engine going from one clip to another cannot leave it on."""
-    values = [gp_transitions.pressed(name, gp_clips.clip_time(name, frame, frames)) for frame in range(1, frames + 2)]
+    values = [gp_transitions.pressed(name, gp_clips.clip_time(name, frame, frames), "back_up" in rig) for frame in range(1, frames + 2)]
     for obj in rig.children:
         keys = obj.type == "MESH" and obj.data.shape_keys
         if not keys:
@@ -515,6 +520,23 @@ def key_pressed(rig, name, frames):
         strip.scale = common.GLB_FPS / float(gp_clips.FPS)
 
 
+def alien_seat(rig):
+    """A Reptilian or a Shadow sitting: the soft seat of the people, the palms on the thighs and the long fingers laid forward along them."""
+    rig["soft_seat"] = True
+    rig["flat_hands"] = True
+    rig["lap"] = "lie_grey"
+
+
+def seat_marks(rig, mesh, body):
+    """Note on the mesh and rig what sitting has to know of this body: its loose cloth (body.marks: list name -> vertex numbers of the skin) and its
+    tail (body.tail_line)."""
+    for name, noted in getattr(body, "marks", {}).items():
+        places = {tuple(body.s.verts[i]) for i in noted}
+        mesh[name] = [v.index for v in mesh.data.vertices if tuple(v.co) in places]
+    if getattr(body, "tail_line", None):
+        rig["tail_line"] = json.dumps(body.tail_line)
+
+
 def assemble(key, coll):
     """One alien in the given collection, without clips; returns (mesh, rig, scale)."""
     pid, height, make, head_size = CAST[key]
@@ -528,7 +550,15 @@ def assemble(key, coll):
     humanoid_rig.add_hand_slots(rig)
     if key == "grey":
         seat_grey(rig)
+    else:
+        alien_seat(rig)
+        if getattr(body, "tail_line", None):
+            seat_tail.add_bones(rig, body.tail_line)
+            seat_tail.weigh(body.s, sorted(body.marks[seat_tail.MARK]), body.tail_line)
+        if key == "shadow":
+            rig["stiff_strips"] = True
     mesh = body.s.make(pid, coll)
+    seat_marks(rig, mesh, body)
     quadruped_rig.bind(mesh, rig)
     top = max(v.co.z for v in mesh.data.vertices)
     low = min(v.co.z for v in mesh.data.vertices)

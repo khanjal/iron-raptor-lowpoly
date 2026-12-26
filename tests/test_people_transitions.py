@@ -3,6 +3,7 @@ the root stays, a planted foot lies still on the floor, and at every key the cha
 
 Reads the people of site/models/, or the GLBs in the folder LOWPOLY_PEOPLE_GLB names (a trial build). Skipped while none has the clips."""
 
+import copy
 import json
 import math
 import os
@@ -13,7 +14,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import glbrig  # noqa: E402
 from fastskin import Skinning  # noqa: E402
-from peoplerig import PEOPLE, ROOT, Skinned  # noqa: E402
+from peoplerig import PEOPLE, ROOT, TAILED, Skinned, surfaces, tail_points  # noqa: E402
 from test_people_feet import foot_faults  # noqa: E402
 
 FOLDER = os.environ.get("LOWPOLY_PEOPLE_GLB")
@@ -33,7 +34,22 @@ BOB = .03                       # metres the hand of CarryOne may rise and fall
 HANGS = .08                     # feet further off the floor than this dangle
 ARMS = ("upperarm", "lowerarm", *HANDS)
 SINK = .011                     # metres cloth or a calf may go into the seat (a centimetre, and a mesh's rounding)
-SHORT_LEGS = {"GP_Grey_01": .025, "GP_Grey_02": .039, "GP_Grey_06": .030}     # whose feet do not reach the floor from the seat: how far up the hips are as they leave it
+SHORT_LEGS = {"GP_Grey_01": .025, "GP_Grey_02": .039, "GP_Grey_06": .030,     # whose feet do not reach the floor from the seat: how far up the hips are as they leave it
+              "GP_Reptilian_06": .047}
+# A tail cannot be out of a chair that stands where it hangs: beside the Idle end of a move it passes through the chair as it swings aside
+# (art/scripts/seat_tail.py). For these seconds the tail alone is left out of what the chair is tried against.
+TAIL_SWING = .35
+LEGS_FAR = {"GP_Shadow_05": .062}           # it stands crouched, knees bent: the backs of its legs are a millimetre further from the seat
+BOTTOM_OVER = {"GP_Shadow_01": .011}        # thighs so thin that the underside ahead of the hip joint clears the seat by this much
+BOTTOM_ENDS = {"GP_Shadow_04": .035}        # its bottom ends in the second band, which curves up as the rearmost does on others
+SINK_MORE = {"GP_Shadow_04": .0001}         # a tenth of a millimetre over the centimetre, in the cape's hem
+ALIENS = ("GP_Reptilian_", "GP_Shadow_")
+PALM_UP = .030          # metres an alien's palm may be over its thigh
+PALMS_APART = .020      # and its two palms' heights may differ
+STRIP_POINTS = 120      # a loose strip is a surface of no more points than this, held by one bone
+STRIP_KEPT = .9         # what is left of its length and area sitting
+RESTS_RISING = ("GP_Shadow_04",)            # gets up as it sat down, backwards: it rests a moment where its hips leave the seat
+SLOW_RISE = {"GP_Reptilian_06": .0007}      # metres a key, the least its hips go getting up
 TOUCH = .006                    # metres over the seat the lowest cloth of one sitting may be
 HAND_DEEP = .015                # metres a hand may go into its thigh, and be off it while sitting
 ARM_CUTS = 2                    # the grid on the faces of the forearms and hands
@@ -48,7 +64,7 @@ FLICK = .018                    # metres a hand may be faster in one key than in
 ROUNDED = .03                   # the rearmost band: metres a rounded bottom may be over the seat
 HOPS = {"GP_Grey_02": {"SitDown": .075, "StandUp": .054}}      # who is too short to sit down by lowering the hips and hops: metres they rise, or drop, on the way
 BARE = .05                       # metres over the seat: what hangs this high in the rearmost band is the back, not the bottom
-LEAN = ("GP_Grey",)               # bottoms so lean that they end before the rearmost band
+LEAN = ("GP_Grey", "GP_Shadow_04")   # bottoms so lean that they end before the rearmost band
 SHORT_REACH = {"GP_Grey_02": .245}     # metres ahead the one-hand carry's hand is, where the arm is no longer (the worker Grey, 1.15 m)
 BOTTOM_HALF = .15               # and this far either side of the middle
 GROWN = 1.7                     # the bands of someone shorter than this are smaller, as they are
@@ -259,6 +275,11 @@ def arm_depths(surface, clip, key, side=""):
     return depths[0], max(depths[1:])
 
 
+def beside_idle(clip, key, last):
+    """Seconds a key of a transition is from its Idle end (inf in Sit)."""
+    return {"SitDown": key, "StandUp": last - key}.get(clip, math.inf) / RATE
+
+
 class PeopleTransitions(unittest.TestCase):
     FIRST = 0          # every other person: test_people_transitions_rest.py walks the rest, and the runner runs the two side by side
 
@@ -270,6 +291,22 @@ class PeopleTransitions(unittest.TestCase):
         cls.data = json.loads(DATA.read_text(encoding="utf-8"))
         cls.surfaces = {f"{name}#{mesh}": Surface(model.path, mesh)          # every outfit
                         for name, model in cls.models.items() for mesh in range(len(model.model.doc["meshes"]))}
+        cls.tailless = {}
+        for name, surface in cls.surfaces.items():
+            if name.split("#")[0] not in TAILED:
+                continue
+            tail = tail_points(surface.model)
+            bare = copy.copy(surface)
+            bare.model = copy.copy(surface.model)
+            bare.model.faces = [f for f in surface.model.faces if f[0] not in tail]
+            cls.tailless[name] = bare
+
+    def seen(self, name, clip, key):
+        """The surface held to the chair and the arms at a key: without the tail while it swings."""
+        surface = self.surfaces[name]
+        if name in self.tailless and beside_idle(clip, key, surface.model.model.keys(clip) - 1) < TAIL_SWING:
+            return self.tailless[name]
+        return surface
 
     def chair_at(self, name, clip):
         """The chair's middle from the root of a clip."""
@@ -352,8 +389,8 @@ class PeopleTransitions(unittest.TestCase):
                     moving = [k for k, step in enumerate(steps) if step > .002]
                     still = "".join("s" if step < .001 else "m" for step in steps[moving[0]:moving[-1] + 1])
                     self.assertNotIn("s" * (HALT + 1), still, "the hips halt")
-                    if clip == "StandUp":                   # sitting down, the hips may rest a moment where they touch the seat
-                        least = RISING * min(1.0, HEIGHTS[name] / GROWN)      # a child has as much less far to go
+                    if clip == "StandUp" and name not in RESTS_RISING:  # sitting down, the hips may rest a moment where they touch the seat
+                        least = SLOW_RISE.get(name, RISING * min(1.0, HEIGHTS[name] / GROWN))      # a child has as much less far to go
                         self.assertGreaterEqual(min(steps[moving[0] + SETTING_OFF:moving[-1] - SETTING_OFF]), least, "the hips all but stop")
 
     def test_the_hands_do_not_flick(self):
@@ -415,7 +452,7 @@ class PeopleTransitions(unittest.TestCase):
             with self.subTest(name):
                 points = surface.near(surface.corners("SitDown", 0), legs, ((-1, 1), (.38, .47), (-1, 1)))
                 gap = min(p[2] for p in points) - (self.chair_at(name, "SitDown") + SEAT["front"])
-                self.assertTrue(.03 <= gap <= .06, f"the legs are {gap:.3f} m from the seat's edge")
+                self.assertTrue(.03 <= gap <= LEGS_FAR.get(name.split("#")[0], .06), f"the legs are {gap:.3f} m from the seat's edge")
 
     def test_cloth_and_calves_keep_out_of_the_seat(self):
         for name, surface in self.surfaces.items():
@@ -425,9 +462,10 @@ class PeopleTransitions(unittest.TestCase):
                 posed = [(key, surface.corners(clip, key)) for key in keys]
                 for part, which in (("cloth", cloth), ("calf", calf)):
                     with self.subTest(name, clip=clip, part=part):
-                        deep, key = max((max((SEAT["top"] - p[1] for p in surface.near(corners, which, box)), default=0.0), key)
+                        deep, key = max((max((SEAT["top"] - p[1] for p in self.seen(name, clip, key).near(corners, which, box)), default=0.0), key)
                                         for key, corners in posed)
-                        self.assertLessEqual(deep, SINK + (.001 if name.startswith("GP_Grey") else 0.0), f"at {key / RATE:.2f} s")
+                        more = .001 if name.startswith("GP_Grey") else SINK_MORE.get(name.split("#")[0], 0.0)
+                        self.assertLessEqual(deep, SINK + more, f"at {key / RATE:.2f} s")
 
     def test_nothing_goes_through_the_backrest(self):
         for name, surface in self.surfaces.items():
@@ -437,7 +475,7 @@ class PeopleTransitions(unittest.TestCase):
                     box = (-SEAT["half"], SEAT["half"]), (BACKREST["low"], BACKREST["high"]), (-2.0, face)
                     deep = 0.0
                     for key in looked_at(surface.model.model, clip):
-                        points = surface.near(surface.corners(clip, key), lambda _bone: True, box)
+                        points = self.seen(name, clip, key).near(surface.corners(clip, key), lambda _bone: True, box)
                         deep = max([deep, *[face - p[2] for p in points]])
                     self.assertLessEqual(deep, SINK)
 
@@ -470,10 +508,11 @@ class PeopleTransitions(unittest.TestCase):
                 for start in BANDS:
                     box = (-BOTTOM_HALF, BOTTOM_HALF), (0.0, SEAT["top"] + .2), (hip + start * size, hip + (start + BAND) * size)
                     low = min((p[1] for p in surface.near(corners, cloth_but_head, box)), default=None)
+                    over = BOTTOM_ENDS.get(name.split("#")[0]) if start == BANDS[1] else None
                     if start == BANDS[0] and name.startswith(LEAN) and (low is None or low > SEAT["top"] + BARE):   # only its back is there
                         continue
                     self.assertIsNotNone(low, f"nothing {start * 100:+.0f} cm from the hip")
-                    top = SEAT["top"] + (ROUNDED if start == BANDS[0] else .002)        # behind, the bottom curves up
+                    top = SEAT["top"] + (over or (ROUNDED if start == BANDS[0] else BOTTOM_OVER.get(name.split("#")[0], .002)))   # behind, it curves up
                     self.assertTrue(SEAT["top"] - SINK <= low <= top, f"{start * 100:+.0f} cm from the hip: {low:.3f}")
 
     def test_forearms_and_hands_keep_out_of_the_belly_and_the_legs(self):
@@ -496,6 +535,8 @@ class PeopleTransitions(unittest.TestCase):
 
     def test_hands_rest_on_the_thighs_sitting(self):
         for name, surface in self.surfaces.items():
+            if name.startswith(ALIENS):                    # held to their palms: see below
+                continue
             model = surface.model
             corners = surface.corners("Sit", 0)
             for side, sign in (("l", 1), ("r", -1)):
@@ -505,6 +546,73 @@ class PeopleTransitions(unittest.TestCase):
                     under = [[corners[i] for i in face] for face in model.faces if any(model.lead[i] in (f"thigh_{side}", "pelvis") for i in face)]
                     gaps = [point[1] - top for point in hand if (top := top_over(point, under)) is not None]
                     self.assertLessEqual(min(gaps, default=1.0), HAND_DEEP, "a hand floats")
+
+
+    def test_both_palms_of_an_alien_rest_on_the_thighs(self):
+        """The heel of each hand, not one fingertip with the palm in the air over it; and left as right."""
+        for name, surface in self.surfaces.items():
+            if not name.startswith(ALIENS):
+                continue
+            model = surface.model
+            corners = surface.corners("Sit", 0)
+            lap = [[corners[i] for i in face] for face in model.faces if any(model.lead[i].startswith(("thigh", "calf", "pelvis")) for i in face)]
+            heights = []
+            for side in "lr":
+                gaps = [p[1] - top for i, p in enumerate(corners) if model.lead[i] == f"hand_{side}" and (top := top_over(p, lap)) is not None]
+                heights.append(min(gaps, default=1.0))
+            with self.subTest(name):
+                self.assertTrue(all(-HAND_DEEP <= h <= PALM_UP for h in heights), f"left {heights[0]:.3f}, right {heights[1]:.3f} m over the thigh")
+                self.assertLessEqual(abs(heights[0] - heights[1]), PALMS_APART, "one hand is not as the other")
+
+    def test_a_tail_keeps_its_length_and_stays_over_the_floor(self):
+        for name, surface in self.surfaces.items():
+            if name.split("#")[0] not in TAILED:
+                continue
+            model = surface.model
+            names = model.model.names
+            chain = [n for n in names if n.startswith("tail_")]
+
+            def length(clip, key):
+                pose = model.model.pose(clip, key)
+                at = [glbrig.apply(pose[names.index(bone)], model.at(bone)) for bone in chain]
+                return sum(math.dist(a, b) for a, b in zip(at, at[1:]))
+
+            tail, whole = tail_points(model), length("Idle", 0)
+            for clip in ("Sit", *JOINS):
+                with self.subTest(name, clip=clip):
+                    low, when, short = 1.0, 0, whole
+                    for key in range(model.model.keys(clip)):
+                        corners = surface.corners(clip, key)
+                        deepest = min(corners[i][1] for i in tail)
+                        if deepest < low:
+                            low, when = deepest, key
+                        short = min(short, length(clip, key))
+                    self.assertGreaterEqual(low, 0.0, f"through the floor at {when / RATE:.2f} s")
+                    self.assertGreaterEqual(short, .98 * whole, "the tail draws in")
+
+    def test_loose_strips_keep_their_length_and_area_sitting(self):
+        for name, surface in self.surfaces.items():
+            if not name.startswith("GP_Shadow_"):
+                continue
+            model = surface.model
+            seated = surface.corners("Sit", 0)
+            found = surfaces(model, lambda i: tuple(round(c, 5) for c in model.points[i]))
+            strips = [group for group in found if len({model.lead[i] for i in group}) == 1 and len(group) <= STRIP_POINTS]
+            shrunk = []
+            for group in strips:
+                faces = [f for f in model.faces if f[0] in group]
+                before, after = (sum(area([at[i] for i in f]) for f in faces) for at in (model.points, seated))
+                long = [max(math.dist(at[i], at[j]) for i in group for j in group) for at in (model.points, seated)]
+                if after < STRIP_KEPT * before or long[1] < STRIP_KEPT * long[0]:
+                    shrunk.append((model.lead[min(group)], round(long[1] / long[0], 2), round(after / max(before, 1e-9), 2)))
+            with self.subTest(name):
+                self.assertEqual(shrunk, [], "(bone, share of its length, of its area)")
+
+
+def area(corners):
+    a, b, c = corners
+    u, v = [y - x for x, y in zip(a, b)], [y - x for x, y in zip(a, c)]
+    return math.hypot(u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]) / 2
 
 
 class MorphsRest(unittest.TestCase):

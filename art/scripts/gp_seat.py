@@ -21,6 +21,9 @@ from mathutils import Matrix, Vector
 
 import clip_kit
 import grey_seat
+import seat_palms
+import seat_strips
+import seat_tail
 
 SEAT_TOP = 0.45
 SEAT_HALF = 0.21
@@ -100,7 +103,8 @@ class Body:
         self.shares = np.array([(i, j, cuts - i - j) for i in range(cuts + 1) for j in range(cuts + 1 - i)]) / cuts
         of_faces = [_marked(rig, name)[self.faces].all(axis=1).repeat(len(self.shares)) for name in (TRAILS, HEMS)]
         self.trails, self.hems = of_faces          # points of capes and drapes, which the chair does not stand clear of, and of long skirts
-        self.loose = self.trails | self.hems       # all loose cloth: not what one sits by
+        self.tail = _marked(rig, seat_tail.MARK)[self.faces].all(axis=1).repeat(len(self.shares))
+        self.loose = self.trails | self.hems | self.tail      # all loose cloth, and a tail: not what one sits by
         lead = np.array([self.skin.names[i] if i < len(self.skin.names) else "" for i in self.skin.dominant])
         corner = self.shares.argmax(axis=1)
         self.lead = lead[self.faces[:, corner]].ravel()
@@ -436,7 +440,9 @@ def _press_seat(rig, chair):
     blended = np.einsum("nkij,nk->nij", mats[skin.index], skin.weight)[:, :3, :3]
     body.press(1.0)
     move = _trailing(rig, body, skin.world(), chair)
-    pressed = move.any(axis=1) | _marked(rig, TRAILS)                  # loose cloth goes where it says, everything else up or down
+    tail = _marked(rig, seat_tail.MARK)                                # (it has bones of its own: seat_tail.py)
+    stiff = seat_strips.turned(rig, body, skin.world(), chair, move) if rig.get("stiff_strips") else tail
+    pressed = move.any(axis=1) | _marked(rig, TRAILS) | tail | stiff   # loose cloth goes where it says, everything else up or down
     move[~pressed, 2] = (want - now)[~pressed]
     if rig.get("robe"):
         move = grey_seat.unfold_robe(rig, body, skin.world(), move)
@@ -476,7 +482,7 @@ def _settle(rig, gp, body, found, soft):
         forward = -points[:, 1]
         hip = gp.seat_hip(rig)
         behind = -hip.y * rig.scale.x - TAIL
-        back = max(behind, float(forward[leaning & ~body.trails & (points[:, 2] < BACK_TOP)].min()))
+        back = max(behind, float(forward[leaning & ~body.trails & ~body.tail & (points[:, 2] < BACK_TOP)].min()))
         shin = calf & (points[:, 2] > 0.36) & (points[:, 2] < 0.47)
         knee = -rig.pose.bones["calf_l"].head.y * rig.scale.x
         calf_back = float(forward[shin].min()) if shin.any() else knee - 0.07 * rig.scale.x
@@ -548,6 +554,9 @@ def _rest_hands(rig, gp, found):
     """How far the trunk leans and where each wrist lies, so that both palms rest on their thighs with the forearms out of the belly: the least lean
     and the most ordinary place that do it (or the nearest there is to it)."""
     arms = Arms(rig, 1.0)
+    if rig.get("flat_hands"):
+        seat_palms.lap(rig, gp, found, arms)
+        return
     if rig.get("long_hands"):
         grey_seat.lap_hands(rig, gp, found, arms)
         return

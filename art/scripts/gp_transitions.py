@@ -19,6 +19,7 @@ from mathutils import Quaternion, Vector
 
 import common
 import gp_seat
+import seat_tail
 from clip_kit import curve
 
 FPS = 60
@@ -422,8 +423,22 @@ def _smoothed(found, parts, ramp):
     return {part: [[v * r for v, r in zip(_spread([key[part][n] for key in found]), ramp)] for n in (0, 1)] for part in parts}
 
 
+def _as_made_by(rig, t, move):
+    """(move, t) as this rig makes it: what tails, hoods and short hips change."""
+    if "back_up" in rig and move.start == "Sit":
+        move, t = SIT_DOWN, 1.0 - t                    # gets up as it sat down, run backwards
+    if "glance" in rig and move.end == "Sit":
+        move = move._replace(head=tuple((at, (yaw * rig["glance"], pitch * rig["glance"])) for at, (yaw, pitch) in move.head))
+    if "tail_line" in rig and move.end == "Sit":
+        move = move._replace(hands=TAIL_HANDS)
+    if "early_hands" in rig and move.end == "Idle":
+        move = move._replace(hands=EARLY_OFF)
+    return move, t
+
+
 def play(rig, t, gp, move):
     """Pose the rig at t (0..1) of a move."""
+    move, t = _as_made_by(rig, t, move)
     fit = gp_seat.fit(rig, gp)
     behind = fit["offset"] / rig.scale.x if fit else 0.0
     ends = _snapshot(rig, gp, move.start, behind), _snapshot(rig, gp, move.end, behind)
@@ -443,10 +458,33 @@ def play(rig, t, gp, move):
         _body(rig, gp, move, ends, s, fit)
         _legs(rig, gp, move, ends, s, fit, None)
     gp.look_to(rig, curve(s, list(move.head)), curve(s, list(move.eyes)))
+    if fit:
+        seat_tail.pose(rig, tail_share(move, t), fit["offset"] - fit["chair"])
 
 
-def pressed(clip, t):
-    """How flat the seat of a skirt or coat is at t (0..1) of a clip."""
+TAIL_OUT = 0.55             # seconds a tail takes to swing aside, or back
+TAIL_HANDS = ((0.1, 0.0), (0.65, 1.0), (1.6, 1.0))      # sitting down, their hands go to the thighs sooner: hanging, a forearm is where the tail goes
+
+EARLY_OFF = ((0.0, 1.0), (0.3, 1.0), (1.1, 0.0))        # getting up, early_hands leave the lap this much sooner
+
+
+def moves_of(rig):
+    """MOVES as this rig makes them, for record()."""
+    if "back_up" not in rig:
+        return MOVES
+    return {**MOVES, "StandUp": STAND_UP._replace(events={"off": round(SIT_DOWN.seconds - SIT_DOWN.events["seat"], 2)})}
+
+
+def tail_share(move, t):
+    """How far a tail has swung to where it sits, at t (0..1) of a move: aside before the hips are near the chair, and back once they have left it."""
+    share = min(1.0, (t if move.end == "Sit" else 1.0 - t) * move.seconds / TAIL_OUT)
+    return share * share * (3.0 - 2.0 * share)
+
+
+def pressed(clip, t, back_up=False):
+    """How flat the seat of a skirt or coat is at t (0..1) of a clip. back_up: of one who gets up as it sat down, backwards."""
+    if back_up and clip == "StandUp":
+        clip, t = "SitDown", 1.0 - t
     if clip in MOVES:
         move = MOVES[clip]
         return curve(t * move.seconds, list(move.pressed))

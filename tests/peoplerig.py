@@ -113,6 +113,14 @@ class Skinned:
         return self.skinned(matrices)
 
 
+TAILED = tuple(f"GP_Reptilian_0{n}" for n in range(1, 7))
+
+
+def tail_points(model):
+    """The points of a Reptilian's tail and of what grows on it: those its own bones lead."""
+    return {i for i, bone in enumerate(model.lead) if bone.startswith("tail_")}
+
+
 def surfaces(model, key):
     """The connected surfaces of the faces, as sets of vertex numbers; key(i) says which vertices are one."""
     root = {}
