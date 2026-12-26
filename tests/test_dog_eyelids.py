@@ -773,6 +773,24 @@ class Eyelids(unittest.TestCase):
                         else:
                             self.assertLess(max(abs(a) for a in turns), OFF)
 
+    def test_wherever_a_lid_is_shut_it_has_slid_as_far_as_the_manifest_says(self):
+        """Every animal with lids, every clip: the slide is the manifest's `shift` in metres, which on the farm animals is not the bone's length."""
+        everyone = json.loads((ROOT / "site" / "manifest.json").read_text(encoding="utf-8"))["assets"]
+        self.assertEqual({a["id"] for a in everyone if a.get("eyelids") and a["id"].startswith("GN_")}, set(ASSETS))
+        for aid, model in self.models.items():
+            close, shift = ASSETS[aid]["eyelids"]["turn"], ASSETS[aid]["eyelids"]["shift"]
+            scale = next((n.get("scale", (1.0,))[0] for n in model.model.doc["nodes"] if n.get("name", "").endswith("_Rig")), 1.0)
+            for clip, channels in model.model.clips.items():
+                for bone in BONES:
+                    node = model.model.joints[model.model.names.index(bone)]
+                    if (node, "translation") not in channels:
+                        continue
+                    rest = model.model.doc["nodes"][node]["translation"]
+                    with self.subTest(aid, clip=clip, bone=bone):
+                        for turn, key in zip(angles(model, clip, bone), channels[(node, "translation")][1]):
+                            if abs(turn - close) < 0.5:
+                                self.assertAlmostEqual(math.dist(key, rest) * scale, shift, delta=0.0003)
+
     def test_shut_the_lid_has_slid_forward_by_the_bone(self):
         for aid in DOGS:
             model = self.models[aid]

@@ -25,9 +25,11 @@ RATE = 60
 SINK = 0.002                   # metres a part may go under the floor
 TOUCH = 0.012                  # metres: the breast, the belly and the muzzle are this near it asleep
 FLAT = 0.004                   # metres: a sole is flat on the floor when every point of it is this near
-SLIDE = 0.012                  # metres a flat sole may move while it stays flat
+SLIDE = 0.007                  # metres a flat sole may move while it stays flat
 BEND = 0.01                    # metres a middle joint may be on the wrong side of the line from the leg's top to its hoof
-DEEPER = 0.06                  # metres the head may go into the neck or a leg beyond what it does at rest (the dogs' 2.5 cm on a cow's size)
+DEEPER = {"Cow": 0.02, "Horse": 0.032, "Goat": 0.01, "Sheep": 0.056, "Pig": 0.042}      # metres the head may go into the neck or a leg beyond rest: just over what these poses reach
+AHEAD = {"Pig": 0.01}          # metres the rearmost point of a hind leg is ahead of the rump asleep, at least (3 cm; the pig's short legs 1 cm)
+HIND = ("HindUpper", "HindShin", "HindLower", "HindFoot")
 LEGS = {"Front": "FrontUpper", "Hind": "HindUpper"}
 STILL = 0.002
 PARTED = 0.045                 # metres the mane may stand further off the neck than at rest
@@ -42,7 +44,8 @@ def name_of(aid):
 
 def trunk_halves(model):
     """(the points of the front half of the trunk, of the back half): what the hips, spine, chest and the upper legs hold."""
-    mine = part(model, ("Hips", "Spine", "Chest", "FrontUpper_L", "FrontUpper_R", "HindUpper_L", "HindUpper_R"))
+    mine = part(model, ("Hips", "Spine", "Chest", "FrontUpper_L", "FrontUpper_R", "HindUpper_L", "HindUpper_R",
+                        "HindShin_L", "HindShin_R"))
     middle = (model.at("FrontUpper_L")[2] + model.at("HindUpper_L")[2]) / 2
     return [i for i in mine if model.points[i][2] > middle], [i for i in mine if model.points[i][2] <= middle]
 
@@ -130,6 +133,23 @@ class FarmRest(unittest.TestCase):
                     for turn in angles(model=self.models[aid], clip="Sleep", bone=bone):
                         self.assertAlmostEqual(turn, ASSETS[aid]["eyelids"]["turn"], delta=0.5)
 
+    def test_asleep_no_hind_leg_trails_behind_the_rump(self):
+        for aid in FARM:
+            model = self.models[aid]
+            rump = Skinning(model.points, model.held, part(model, ("Hips",)))
+            behind = [(side, tuple(f"{piece}_{side}" for piece in HIND)) for side in "LR"]
+            if aid == FARM[0]:
+                behind.append(("udder", ("Udder",)))
+            for label, bones in behind:
+                skin = Skinning(model.points, model.held, part(model, bones))
+                with self.subTest(aid, part=label):
+                    for key in range(0, model.model.keys("Sleep"), 30):
+                        pose = model.model.pose("Sleep", key)
+                        back, end = (min(p[2] for p in s.place(pose) if p) for s in (skin, rump))
+                        self.assertGreaterEqual(back - end, AHEAD.get(name_of(aid), 0.03))
+                    if label == "udder":
+                        self.assertLessEqual(skin.lowest(model.model.pose("Sleep", 0)), TOUCH, "the udder hangs free")
+
     def test_a_flat_hoof_does_not_slide(self):
         for aid in FARM:
             model = self.models[aid]
@@ -166,7 +186,7 @@ class FarmRest(unittest.TestCase):
             for clip in CLIPS:
                 with self.subTest(aid, clip=clip):
                     for key, neck, other in head_sinks(self.models[aid], clip, step=6):
-                        self.assertLessEqual(max(neck, other), DEEPER, f"at key {key}")
+                        self.assertLessEqual(max(neck, other), DEEPER[name_of(aid)], f"at key {key}")
 
     def test_the_eyes_shut_late_stay_shut_and_open_early(self):
         for aid in FARM:
