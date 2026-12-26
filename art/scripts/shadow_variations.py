@@ -510,6 +510,8 @@ def assemble(key, coll):
     if body.skirted:
         rig["skirted"] = True
     alien_seat(rig)
+    if key == "cowl":
+        rig["palms_apart"] = 0.07      # the robe is wide: nearer in, the forearms pass through it on the way down and up
     rig["stiff_strips"] = True
     if key != "wick":
         rig["glance"] = GLANCE             # what they wear on their heads meets their shoulders in a full look back at the chair

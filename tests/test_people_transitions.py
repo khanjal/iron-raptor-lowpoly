@@ -38,7 +38,7 @@ SHORT_LEGS = {"GP_Grey_01": .025, "GP_Grey_02": .039, "GP_Grey_06": .030,     # 
               "GP_Reptilian_06": .047}
 # A tail cannot be out of a chair that stands where it hangs: beside the Idle end of a move it passes through the chair as it swings aside
 # (art/scripts/seat_tail.py). For these seconds the tail alone is left out of what the chair is tried against.
-TAIL_SWING = .35
+TAIL_SWING = .25
 LEGS_FAR = {"GP_Shadow_05": .062}           # it stands crouched, knees bent: the backs of its legs are a millimetre further from the seat
 BOTTOM_OVER = {"GP_Shadow_01": .011}        # thighs so thin that the underside ahead of the hip joint clears the seat by this much
 BOTTOM_ENDS = {"GP_Shadow_04": .035}        # its bottom ends in the second band, which curves up as the rearmost does on others
@@ -63,7 +63,7 @@ FLICK = .018                    # metres a hand may be faster in one key than in
 ROUNDED = .03                   # the rearmost band: metres a rounded bottom may be over the seat
 HOPS = {"GP_Grey_02": {"SitDown": .075, "StandUp": .054}}      # who is too short to sit down by lowering the hips and hops: metres they rise, or drop, on the way
 BARE = .05                       # metres over the seat: what hangs this high in the rearmost band is the back, not the bottom
-LEAN = ("GP_Grey", "GP_Shadow_04")   # bottoms so lean that they end before the rearmost band
+LEAN = ("GP_Grey", "GP_Shadow_04", "GP_Shadow_06")   # bottoms so lean that they end before the rearmost band
 SHORT_REACH = {"GP_Grey_02": .245}     # metres ahead the one-hand carry's hand is, where the arm is no longer (the worker Grey, 1.15 m)
 BOTTOM_HALF = .15               # and this far either side of the middle
 GROWN = 1.7                     # the bands of someone shorter than this are smaller, as they are

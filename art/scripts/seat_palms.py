@@ -72,7 +72,7 @@ def lap(rig, gp, found, arms):
     """The least lean and the most ordinary place, the same for both hands, with both palms on the thighs and the forearms clear (or the nearest)."""
     found["curl"] = [{}, {}]
     best = None
-    places = [(on, apart, elbow) for elbow in gp_seat.ELBOWS for apart in gp_seat.APART for on in (0.4, gp_seat.ON_THIGH, 0.65, 0.8)]
+    places = [(on, apart, elbow) for elbow in gp_seat.ELBOWS for apart in gp_seat.APART if apart >= rig.get("palms_apart", 0.0) for on in (0.4, gp_seat.ON_THIGH, 0.65, 0.8)]
     for lean, place in ((lean, place) for lean in gp_seat.LEANS for place in places):
         found["lean"] = lean
         found["arm"] = [[*place, TILT, ROLL], [*place, TILT, ROLL]]

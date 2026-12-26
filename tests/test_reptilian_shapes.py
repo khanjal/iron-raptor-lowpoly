@@ -9,7 +9,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import glbrig  # noqa: E402
-from peoplerig import ROOT, Skinned  # noqa: E402
+from peoplerig import ROOT, TAILED, Skinned  # noqa: E402
 from test_reptilian import DEEP, REPTILIANS, parts, sunk  # noqa: E402
 
 IDS = [f"GP_Reptilian_0{n}" for n in range(1, 8)]
@@ -67,9 +67,12 @@ class Shapes(unittest.TestCase):
     def test_they_share_the_first_ones_rig_and_clips(self):
         first = rig_of(ROOT / "site" / self.entries[IDS[0]]["glb"])
         self.assertLessEqual({"Eye_L", "Eye_R", "HandSlot_L", "HandSlot_R"}, set(json.dumps(glbrig.read(ROOT / "site" / self.entries[IDS[0]]["glb"])[0]["nodes"]).split('"')))
+        tail = [f"tail_{n:02}" for n in range(1, 9)]
         for aid, a in self.entries.items():
             with self.subTest(aid):
-                self.assertEqual(first, rig_of(ROOT / "site" / a["glb"]))
+                names, clips = rig_of(ROOT / "site" / a["glb"])
+                self.assertEqual([n for n in names if n.startswith("tail_")], tail if aid in TAILED else [])     # a tail's own bones
+                self.assertEqual(([n for n in first[0] if n not in tail], first[1]), ([n for n in names if n not in tail], clips))
 
     def test_the_triangle_budget(self):
         for aid, a in self.entries.items():
