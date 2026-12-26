@@ -23,6 +23,8 @@ OUT = 0.08                     # metres it passes outside the seat's side edge
 BACK = 0.155                   # behind the chair's middle, at most: the backrest's face is 0.17 behind it
 MARGIN = 0.02                  # and what grows on it stands out this much further than its rings
 FLOOR_GAP = 0.006
+ROUNDS = 3                     # times the corners of the seated way are cut: a joint passing a sharp one would jump
+NEAR_FLOOR = 0.3               # how soon before the floor a falling bone starts to level out (of its length, as a slope)
 
 
 def _along(points):
@@ -94,14 +96,32 @@ def _seated_way(root, radius, depth, chair_y):
             Vector((far - 0.02, y - 0.55, low)), Vector((far - 0.10, y - 0.80, low)), Vector((far - 0.40, y - 1.60, low))]
 
 
+def _rounded(way):
+    """The way with its corners cut, again and again (the ends stay)."""
+    for _ in range(ROUNDS):
+        way = [way[0], *[a.lerp(b, f) for a, b in zip(way, way[1:]) for f in (0.25, 0.75)], way[-1]]
+    return way
+
+
 def _on_way(way, lengths, long):
-    """Where the joints of bones `long` sit, each on the way and its bone's length from the one before."""
+    """Where the joints of bones `long` sit, each on the way and its bone's length from the one before. The place is found to a hair, not to a step:
+    as the root moves, a joint slides along."""
     out, s = [way[0]], 0.0
     for length in long:
+        low = s
         while (_at(way, lengths, s) - out[-1]).length < length:
-            s += 0.002
+            low, s = s, s + 0.01
+        for _ in range(20):
+            middle = (low + s) / 2
+            low, s = (middle, s) if (_at(way, lengths, middle) - out[-1]).length < length else (low, middle)
         out.append(_at(way, lengths, s))
     return out
+
+
+def _over(a, b, soft):
+    """The larger of a and b, the turn from one to the other rounded over `soft`; never less than either."""
+    near = max(0.0, soft - abs(a - b))
+    return max(a, b) + (near * near / (4.0 * soft) if soft > 0.0 else 0.0)
 
 
 def pose(rig, share, chair_y):
@@ -122,7 +142,7 @@ def pose(rig, share, chair_y):
     widths = [float(np.interp(lengths[-1] * k / len(BONES), lengths, [row[2] for row in rows])) * scale for k in range(len(BONES) + 1)]
     world = rig.matrix_world
     root = world @ rig.pose.bones[BONES[0]].head
-    way = _seated_way(root, widths, [d * scale for d in depths], chair_y)
+    way = _rounded(_seated_way(root, widths, [d * scale for d in depths], chair_y))
     way_lengths = _along(way)
     seated = _on_way(way, way_lengths, [(b - a).length * scale for a, b in zip(places, places[1:])])
     for k, name in enumerate(BONES):
@@ -134,11 +154,12 @@ def pose(rig, share, chair_y):
         aim = Matrix.Identity(3).to_quaternion().slerp(turn, share) @ now
         long = (tip - head).length
         floor = depths[k + 1] * scale + FLOOR_GAP
-        if head.z + aim.z * long < floor:                                 # along the floor, then, not through it
-            rise = max(-1.0, min(1.0, (floor - head.z) / long))
-            flat = Vector((aim.x, aim.y, 0.0))
+        rise = max(-1.0, min(1.0, (floor - head.z) / long))
+        level = min(1.0, _over(aim.z, rise, NEAR_FLOOR * min(1.0, 4.0 * share)))   # (none as modelled, so the joins stay exact)
+        if level > aim.z:                                                 # along the floor, then, not through it
+            flat = Vector((aim.x + 0.15 * want.x, aim.y + 0.15 * want.y, 0.0))  # (a bone hanging straight down levels the way it is bound)
             flat = flat.normalized() if flat.length > 1e-6 else Vector((0.0, 1.0, 0.0))
-            aim = flat * (1.0 - rise * rise) ** 0.5 + Vector((0.0, 0.0, rise))
+            aim = flat * max(0.0, 1.0 - level * level) ** 0.5 + Vector((0.0, 0.0, level))
         own = world.to_quaternion().inverted()
         spin = (own @ now).rotation_difference(own @ aim).to_matrix().to_4x4()
         at = Matrix.Translation(pb.head.copy())

@@ -548,6 +548,23 @@ class PeopleTransitions(unittest.TestCase):
                 self.assertTrue(all(-HAND_DEEP <= h <= PALM_UP for h in heights), f"left {heights[0]:.3f}, right {heights[1]:.3f} m over the thigh")
                 self.assertLessEqual(abs(heights[0] - heights[1]), PALMS_APART, "one hand is not as the other")
 
+    def test_a_tail_does_not_flick(self):
+        for name, surface in self.surfaces.items():
+            if name.split("#")[0] not in TAILED:
+                continue
+            tail = sorted(tail_points(surface.model))
+            for clip in JOINS:
+                with self.subTest(name, clip=clip):
+                    posed = [surface.corners(clip, key) for key in range(surface.model.model.keys(clip))]
+                    spike, at = 0.0, 0
+                    for i in tail:
+                        steps = [math.dist(a[i], b[i]) for a, b in zip(posed, posed[1:])]
+                        for k in range(1, len(steps) - 1):
+                            jump = min(steps[k] - steps[k - 1], steps[k] - steps[k + 1])
+                            if jump > spike:
+                                spike, at = jump, k
+                    self.assertLessEqual(spike, FLICK, f"at {at / RATE:.2f} s")
+
     def test_a_tail_keeps_its_length_and_stays_over_the_floor(self):
         for name, surface in self.surfaces.items():
             if name.split("#")[0] not in TAILED:
