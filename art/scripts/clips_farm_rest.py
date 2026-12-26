@@ -632,26 +632,30 @@ def _state_at(table, t):
 
 # ===== the clips ==================================================================================================
 
+def _clear_leg(legs, sp, s, foot, missed, late):
+    """One leg of _clear_legs. Whether anything changed."""
+    found = False
+    end = "fd" if foot in FRONT else "hd"
+    if s[f"{foot}_w"] <= 0.0 and s[f"{foot}_lift"] <= 0.02 and missed > 0.002:
+        s[end] += missed * 1.5
+        found = True
+    paw = -legs.skin.lowest([legs.feet[foot]["chain"][2]])
+    if paw > 0.0015:                                        # a hoof turned on its toe: lift it, holding its joint up does not move it
+        s[f"{foot}_lift"] += paw / sp["step"]
+        found = True
+    under = -legs.skin.lowest(list(legs.feet[foot]["chain"]) + ([SHIN.format(foot[0])] if foot in HIND else []))
+    if under > 0.001:
+        s[f"{foot}_rise"] += under
+        if s[f"{foot}_w"] < 0.5 or (late and under > 0.004):
+            s[end] -= under * 0.5
+        found = True
+    return found
+
+
 def _clear_legs(legs, sp, s, missed, late):
     """Hold up a folded leg that is under the floor; where a planted hoof is out of its leg's reach, or a leg under the floor will not come up, let
     the shoulders or the hips give. Whether anything changed."""
-    found = False
-    for foot in FEET:
-        end = "fd" if foot in FRONT else "hd"
-        if s[f"{foot}_w"] <= 0.0 and s[f"{foot}_lift"] <= 0.02 and missed[foot] > 0.002:
-            s[end] += missed[foot] * 1.5
-            found = True
-        paw = -legs.skin.lowest([legs.feet[foot]["chain"][2]])
-        if paw > 0.0015:                                    # a hoof turned on its toe: lift it, holding its joint up does not move it
-            s[f"{foot}_lift"] += paw / sp["step"]
-            found = True
-        under = -legs.skin.lowest(list(legs.feet[foot]["chain"]) + ([SHIN.format(foot[0])] if foot in HIND else []))
-        if under > 0.001:
-            s[f"{foot}_rise"] += under
-            if s[f"{foot}_w"] < 0.5 or (late and under > 0.004):
-                s[end] -= under * 0.5
-            found = True
-    return found
+    return any([_clear_leg(legs, sp, s, foot, missed[foot], late) for foot in FEET])         # every leg, in order: not any() of a generator
 
 
 def _clear_rest(legs, s):
