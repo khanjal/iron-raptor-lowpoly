@@ -1,6 +1,6 @@
 """A Shadow's loose strips, sitting. Each is a surface of its own, held at one end: pressed flat like a cape it shrank to a stub or thinned to a line,
 so where it would go through the chair it is turned whole about its root instead, the least way that clears the seat, the backrest and the body,
-and keeps its length and width. One that hangs from the trunk standing hangs sitting too: out past the side of the chair from its root and down.
+and keeps its length and width. One that hangs from the trunk standing hangs sitting too: out from its root, past the side of the chair, and down.
 """
 
 import itertools
@@ -16,6 +16,7 @@ YAWS = range(0, 131, 10)              # degrees a strip may turn from the back t
 PITCHES = range(-40, 121, 10)         # degrees its end may rise (or, below none, drop)
 ROOT_IN = 0.07                        # metres of its root that may be in the body
 IN_BODY = 0.015                       # metres the rest of it may be
+HANG = "seat_hang"                    # a mesh's list of strips that are no trailing cloth or hem but hang too: from the arms
 RING = 4                              # vertices a ring of a strip has (fresh_people.strip)
 HANGING, HANGING_SEATED = 40.0, 33.0  # degrees from straight down: what counts as hanging at rest, and the most such a strip is from it sitting
 CHORD = 0.93                          # of its length from end to end that a bent strip keeps
@@ -29,7 +30,7 @@ def _spread(faces, world, steps=5):
 
 def _loose(obj):
     """The vertex numbers of each surface of a mesh that is loose cloth from end to end."""
-    marked = set(obj.get(gp_seat.TRAILS, ())) | set(obj.get(gp_seat.HEMS, ()))
+    marked = set(obj.get(gp_seat.TRAILS, ())) | set(obj.get(gp_seat.HEMS, ())) | set(obj.get(HANG, ()))
     near = {i: set() for i in range(len(obj.data.vertices))}
     for edge in obj.data.edges:
         a, b = edge.vertices
@@ -88,9 +89,16 @@ def _clearest(points, spread, pivot, side, chair, trunk):
     return best[1]
 
 
-def _hangs(points):
-    """Whether a strip (vertices in the order it was lofted: ring by ring from its root, points at rest) hangs there."""
+def _hangs(body, group):
+    """Whether a strip (its vertices in the order it was lofted: ring by ring from its root) hangs as one stands: at rest it points down, or, on an arm
+    (straight out at rest), along the arm to the hand."""
+    if len(group) % RING:
+        return False
+    points = body.rest[group, :3]
     way = points[-RING:].mean(axis=0) - points[:RING].mean(axis=0)
+    bone = body.skin.names[body.skin.dominant[group[0]]]
+    if bone.startswith(("upperarm", "lowerarm")):
+        way = np.array((0.0, way[1], -math.copysign(1.0, points[:, 0].mean()) * way[0]))
     return _from_down(way) <= HANGING
 
 
@@ -100,12 +108,13 @@ def _from_down(way):
 
 
 def _bent(points, ways):
-    """The strip with its three lengths pointing the three ways, each ring turned with it: as long and as wide as it was."""
+    """The strip with each third of its length pointing its way, each ring turned with it: as long and as wide as it was."""
     rings = points.reshape(-1, RING, 3)
     old = rings.mean(axis=1)
     new = [old[0]]
-    for length, way in zip(np.linalg.norm(np.diff(old, axis=0), axis=1), ways):
-        new.append(new[-1] + length * way)
+    lengths = np.linalg.norm(np.diff(old, axis=0), axis=1)
+    for k, length in enumerate(lengths):
+        new.append(new[-1] + length * ways[min(2, 3 * k // len(lengths))])
     new = np.array(new)
     out = []
     for k, ring in enumerate(rings):
@@ -138,7 +147,7 @@ def _draped(points, faces, side, chair, body_faces):
         if _from_down(way) > HANGING_SEATED or np.linalg.norm(way) < CHORD * long:
             continue
         spread = _spread(faces, there)
-        bad = _in_chair(spread, chair)
+        bad = _in_chair(spread, chair) + int((spread[:, 2] < 0.005).sum())        # nor through the floor
         if not bad:
             free = spread[np.linalg.norm(spread - there[:RING].mean(axis=0), axis=1) > ROOT_IN]
             bad = int(gp_seat.buried(free, body_faces) > IN_BODY)
@@ -149,8 +158,31 @@ def _draped(points, faces, side, chair, body_faces):
     return best[1]
 
 
-def _on_the_trunk(body, group):
-    return body.skin.names[body.skin.dominant[group[0]]].startswith(("spine", "pelvis"))
+def _side(points):
+    """Which side of the sitter (1 or -1) a strip goes out to: its own, or for two down the middle of the back one each way."""
+    middle = points[:, 0].mean()
+    if abs(middle) > 0.01:
+        return math.copysign(1.0, middle)
+    return 1.0 if np.linalg.norm(points[-RING:].mean(axis=0) - points[:RING].mean(axis=0)) > 0.4 else -1.0
+
+
+def _sitting(body, world, group, chair, around):
+    """Where one strip's vertices go, sitting. world: every vertex's seated place; around: the triangles of the body."""
+    points = world[group]
+    faces = body.faces[np.isin(body.faces, group).all(axis=1)]
+    spread = _spread(faces, world)
+    if _hangs(body, group):
+        way = points[-RING:].mean(axis=0) - points[:RING].mean(axis=0)
+        if _in_chair(spread, chair) or _from_down(way) > HANGING_SEATED:
+            return _draped(points, np.searchsorted(group, faces), _side(points), chair, around)
+        return points
+    if not _in_chair(spread, chair):
+        return points
+    others = world[~np.isin(np.arange(len(world)), group)]
+    away = np.array([np.sqrt(((others - p) ** 2).sum(axis=1).min()) for p in points])
+    pivot = points[np.argsort(away)[:4]].mean(axis=0)                  # its root: what is nearest the rest of the model
+    trunk = world[body.faces[~np.isin(body.faces, group).any(axis=1) & body.face_of("pelvis", "spine")]]
+    return _clearest(points, spread, pivot, _side(points), chair, trunk)
 
 
 def turned(rig, body, world, chair, move):
@@ -159,23 +191,7 @@ def turned(rig, body, world, chair, move):
     found = strips(rig)
     for group in found:
         mine[group] = True
-    trunk = world[body.faces[~mine[body.faces].any(axis=1) & body.face_of("pelvis", "spine")]]
-    around = world[body.faces[~mine[body.faces].any(axis=1) & body.face_of("pelvis", "spine", "upperarm", "lowerarm")]]
-    others = world[~mine]
+    around = world[body.faces[~mine[body.faces].any(axis=1) & body.face_of("pelvis", "spine", "thigh", "calf", "upperarm", "lowerarm")]]
     for group in found:
-        points = world[group]
-        move[group] = 0.0
-        faces = body.faces[np.isin(body.faces, group).all(axis=1)]
-        spread = _spread(faces, world)
-        side = 1.0 if points[:, 0].mean() >= 0 else -1.0
-        if len(group) == 4 * RING and _on_the_trunk(body, group) and _hangs(body.rest[group]):
-            way = points[-RING:].mean(axis=0) - points[:RING].mean(axis=0)
-            if _in_chair(spread, chair) or _from_down(way) > HANGING_SEATED:
-                move[group] = _draped(points, np.searchsorted(group, faces), side, chair, around) - points
-            continue
-        if not _in_chair(spread, chair):
-            continue
-        away = np.array([np.sqrt(((others - p) ** 2).sum(axis=1).min()) for p in points])
-        pivot = points[np.argsort(away)[:4]].mean(axis=0)              # its root: what is nearest the rest of the model
-        move[group] = _clearest(points, spread, pivot, side, chair, trunk) - points
+        move[group] = _sitting(body, world, group, chair, around) - world[group]
     return mine

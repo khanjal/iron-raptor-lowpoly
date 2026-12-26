@@ -434,10 +434,12 @@ def plume(body):
         body.loose("seat_hems", start)
         strand(s, [(sgn * .150, .060, 1.460), (sgn * .240, .105, 1.545), (sgn * .262, .180, 1.650), (sgn * .325, .250, 1.700)], [.070, .066, .044, .016], "spine_03",
                count=7, face=(0, 1, 0), thick=.5)
+        start = len(s.verts)
         for at, length, width in ((.30, .34, .060), (.47, .42, .066), (.62, .23, .052)):      # tatters along the arms, trailing back once these hang
             bone = f"upperarm_{side}" if at < .45 else f"lowerarm_{side}"
             strand(s, [(sgn * at, .070, 1.441), (sgn * (at + length * .22), .170, 1.438), (sgn * (at + length * .60), .215, 1.444), (sgn * (at + length), .290, 1.436)],
                    [width, width, width * .7, width * .28], bone, count=5, face=(0, .2, 1), thick=.22)
+        body.loose("seat_hang", start)
     start = len(s.verts)
     for z, size, width in ((1.03, 1.0, .068), (1.13, .70, .052)):                            # two trails that flow down from the small of the back, one over the other
         strand(s, [(0, .040, z), (0, .125, z - .040), (0, .125 + size * .080, z - .040 - size * .150), (0, .125 + size * .170, z - .040 - size * .330),
