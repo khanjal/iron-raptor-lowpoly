@@ -14,7 +14,7 @@ from test_people_lie import CLIPS, HANDS, Person, files  # noqa: E402
 CELL = .05
 TWO_WALLS = .25                 # the part of a piece that faces inward from which it has an inner wall
 IN_CLOTH = .011                 # metres a hand may be in what is worn, or a hair deeper than Sit has it
-IN_SECOND = .030                # the same in a second outfit, which the clips are not fitted to
+IN_SECOND = .011                # the same in a second outfit, which the clips are not fitted to
 AXES = ((1, 0, 2), (0, 1, 2), (2, 0, 1))         # a ray's axis and the two across it: up first
 
 

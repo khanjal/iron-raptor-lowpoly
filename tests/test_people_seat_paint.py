@@ -114,8 +114,8 @@ class SeatPaint(unittest.TestCase):
         self.assertGreater(after, .9 * before)
 
     def test_no_hidden_paint_comes_into_view_sitting(self):
-        """The Greys, Nordics, Reptilians, Shadows and the farmer's spouse so far: GP_FbiAgentF_01 still has the fault slightly (NOTES.md)."""
-        for pid in [*GREYS, *NORDICS, "GP_FarmerSpouse_01", *OTHERS]:
+        """The Greys, Nordics, Reptilians, Shadows, the farmer's spouse and the FBI woman so far."""
+        for pid in [*GREYS, *NORDICS, "GP_FarmerSpouse_01", "GP_FbiAgentF_01", *OTHERS]:
             model = Skinned(ROOT / "site" / "models" / f"{pid}.glb", 0)
             model.mesh_number = 0
             over = tail_points(model) if pid in TAILED else frozenset()

@@ -71,9 +71,10 @@ def _led_by(skin, *starts):
     return np.array([(skin.names[i] if i < len(skin.names) else "").startswith(starts) for i in skin.dominant])
 
 
-def worn_over(body):
+def worn_over(body, share=0.0):
     """Which vertices are of a surface that no thigh leads: a jacket, a belt, a pouch. It ends over the seat, and what lies on the seat is the trousers or
-    the skin under it; drawn down to the seat, its underside came round the hips as a block in the hem's color."""
+    the skin under it; drawn down to the seat, its underside came round the hips as a block in the hem's color. share: the part of a surface's points a thigh may lead
+    and it still counts (the skirts of a suit jacket)."""
     names = np.unique(np.round(body.rest[:, :3], 5), axis=0, return_inverse=True)[1].reshape(-1)
     surface = np.arange(names.max() + 1)
     corners = names[body.faces]
@@ -84,13 +85,15 @@ def worn_over(body):
         if (after == surface).all():
             break
         surface = after
-    return ~np.isin(surface[names], surface[names[_led_by(body.skin, "thigh")]])
+    thigh = np.bincount(surface[names], _led_by(body.skin, "thigh"), minlength=len(surface))
+    total = np.bincount(surface[names], minlength=len(surface))
+    return thigh[surface[names]] <= share * total[surface[names]]
 
 
-def under_worn(body, height, rest):
+def under_worn(body, height, rest, share=0.0):
     """Which vertices the seat may press on a rig with something worn over what it sits on: all that is in the seat (under `rest`), and else only what
     is lower than the lowest edge of that. A belly over the belt, drawn down to the seat, hid the belt."""
-    worn = worn_over(body)
+    worn = worn_over(body, share)
     belt = worn & _led_by(body.skin, "pelvis")
     return (height < rest) | (~worn & (height < height[belt].min()))
 
