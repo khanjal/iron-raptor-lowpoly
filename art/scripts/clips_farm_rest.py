@@ -171,7 +171,7 @@ def _leg(rig, legs, m, sp, s, foot):
     upper, lower, paw = info["chain"]
     kit.update()
     top = rig.pose.bones[upper].head.copy()
-    w, l1, l2 = s[f"{foot}_w"], info["L1"], info["L2"]
+    w, l1 = s[f"{foot}_w"], info["L1"]
     step = sp["step"]                                                                        # the keys are written for a cow's legs
     planted = info["ankle"] + Vector((0.0, _units(rig, s[f"{foot}_y"] * step), _units(rig, s[f"{foot}_up"] * step)))
     a, c = _planted_angles(info, top, planted, hind)
@@ -214,7 +214,7 @@ def _ears(rig, s):
     clips_wild.ears(rig, (s["ear"], 0.0), (s["ear"], 0.0))
 
 
-def _udder(rig, m, s):
+def _udder(rig):
     """The udder pushed up into the belly as far as the floor asks."""
     if "Udder" not in rig.data.bones:
         return
@@ -242,7 +242,7 @@ def build(rig, sp, s):
     _neck(rig, s, pitch)
     _tail(rig, s)
     _ears(rig, s)
-    _udder(rig, m, s)
+    _udder(rig)
     _lids(rig, s["lids"])
     kit.update()
     return missed
@@ -440,7 +440,7 @@ def _table(order, way, lie):
     base.update({f"{foot}_drop": lie[f"{foot}_drop"] for foot in FEET})
     start = dict(base, **{k: lie[k] for k in lie}) if way == "up" else base
     shares = {name: (1.0 if way == "up" else 0.0) for name in SHARED}
-    held = {k: v for k, v in start.items()}
+    held = dict(start)
     out = []
     for time, changes in _keys(order, way):
         for name, value in changes.items():
@@ -465,7 +465,7 @@ def _state_at(table, t):
 
 # ===== the clips ==================================================================================================
 
-def _clear_legs(rig, legs, sp, s, missed, late):
+def _clear_legs(legs, sp, s, missed, late):
     """Hold up a folded leg that is under the floor; where a planted hoof is out of its leg's reach, or a leg under the floor will not come up, let
     the shoulders or the hips give. Whether anything changed."""
     found = False
@@ -509,7 +509,7 @@ def _clear(rig, sp, s, missed):
     """Posed, a part may be a little under the floor between two good poses, or a hoof out of reach: put that right and pose again. Changes s."""
     legs = gallop.legs_of(rig)
     for turn in range(24):
-        found = _clear_legs(rig, legs, sp, s, missed, turn > 5)
+        found = _clear_legs(legs, sp, s, missed, turn > 5)
         found = _clear_rest(legs, s) or found
         if not found:
             under = -legs.skin.lowest(None)
