@@ -15,7 +15,7 @@ import functools
 import math
 
 import bpy
-from mathutils import Matrix, Vector
+from mathutils import Matrix, Quaternion, Vector
 
 import clip_gallop as gallop
 import clip_kit as kit
@@ -41,7 +41,7 @@ SPECIES = {
     "goat": {"step": 0.45, "seconds": (2.7, 7.0, 3.4), "hind": {"LH": (40.0, 0.85, 0.95), "RH": (40.0, 0.95, 1.05)}, "order": "cattle", "roll": 14.0, "back": 0.0, "knee": 0.04, "hock": 0.045,
              "fold": {"LF": (0.0, 0.02, -97.0), "RF": (0.005, -0.02, -97.0), "LH": (-0.035, -0.045, 94.0), "RH": (-0.09, -0.028, 96.0)},
              "gaze": -30.0, "split": 0.55, "yaw": -14.0, "udder": False, "breath": 0.016},
-    "sheep": {"swing": 12.0, "tail_held": 0.2, "tail_up": 30.0, "step": 0.4, "seconds": (2.7, 7.0, 3.4), "hind": {"LH": (40.0, 0.55, 0.62), "RH": (40.0, 0.62, 0.68)}, "order": "cattle", "roll": 12.0, "back": 0.0, "knee": 0.045, "hock": 0.045, "settle": 0.002,
+    "sheep": {"swing": 0.0, "tail_held": 0.2, "tail_up": 50.0, "step": 0.4, "seconds": (2.7, 7.0, 3.4), "hind": {"LH": (40.0, 0.55, 0.62), "RH": (40.0, 0.62, 0.68)}, "order": "cattle", "roll": 12.0, "back": 0.0, "knee": 0.045, "hock": 0.045, "settle": 0.002,
               "fold": {"LF": (0.0, 0.052, -97.0), "RF": (0.005, -0.052, -97.0), "LH": (-0.035, -0.045, 94.0), "RH": (-0.09, -0.028, 96.0)},
               "gaze": -45.0, "split": 0.55, "yaw": -14.0, "udder": False, "breath": 0.016},
     "pig": {"level": 0.055, "step": 0.4, "seconds": (2.6, 7.0, 3.0), "hind": {"LH": (40.0, 0.75, 0.85), "RH": (40.0, 0.75, 0.85)}, "order": "pig", "roll": 12.0, "back": 0.0, "knee": 0.055, "hock": 0.035,
@@ -545,7 +545,7 @@ def _keys(order, way):
     front_w = functools.partial(_both, "w")
     if way == "down":
         lower = [(0.00, {}), (0.14, {"neck": 0.08, "level": 0.5, "gaze": 0.2})]
-        knees = [(0.28, {**front_w(0.45), "fd": 0.6, "neck": 0.05}),
+        knees = [(0.30, {**front_w(0.45), "fd": 0.6, "neck": 0.05}),
                  (0.40, {**front_w(1.0), "fd": 0.95, "hd": 0.05, "neck": 0.08, "back": 0.25, "tail0": 0.2})]
         rump = [(0.54, {"hd": 0.45, "roll": 0.2, "back": 0.5, "tail0": 0.4}),             # hooves planted while the hips carry weight
                 (0.64, {"hd": 0.72, "roll": 0.45, **front_w(0.4, HIND), "LH_lift": 0.08, "RH_lift": 0.08, "back": 0.7, "tail0": 0.6}),
@@ -577,7 +577,7 @@ def _keys(order, way):
         # one forefoot set on the floor ahead, the shoulders up onto it, the other one, then each stepped back to its place
         front = [(0.72, {"LF_w": 0.0, "LF_y": -0.26, "LF_lift": 0.12, "neck": 0.45, "fd": 0.8}),
                  (0.765, {"LF_lift": 0.0, "fd": 0.62}),
-                 (0.825, {"RF_w": 0.0, "RF_y": -0.22, "RF_lift": 0.2, "fd": 0.3, "neck": 0.3}),
+                 (0.825, {"RF_w": 0.0, "RF_y": -0.22, "RF_lift": 0.15, "fd": 0.3, "neck": 0.3}),
                  (0.865, {"RF_lift": 0.0, "fd": 0.17, "back": 0.0, "neck": 0.1}),
                  (0.89, {"LF_y": -0.11, "LF_lift": 0.12}),
                  (0.915, {"LF_y": 0.0, "LF_lift": 0.0}),
@@ -743,6 +743,8 @@ def _record(rig, m, s):
         if foot in HIND:
             out[f"{foot}_stifle"] = tuple(bones[SHIN.format(foot[0])].head - bones[upper].head)
             out[f"{foot}_length"] = ((bones[lower].head - bones[upper].head).length,)
+    for name in TAIL:
+        out[name] = tuple(bones[name].rotation_quaternion)
     out["udder"] = tuple(bones["Udder"].location) if "Udder" in bones else (0.0,)
     return out
 
@@ -799,6 +801,9 @@ def _keys_solved(way, key, rig):
             for foot in FRONT:                             # down on its knee, a foreleg is where it lies asleep: the knee does not move
                 if got[f"{foot}_knelt"][0]:
                     got[f"{foot}_hoof"], got[f"{foot}_mid"] = rest[f"{foot}_hoof"], rest[f"{foot}_mid"]
+            for name in TAIL:                                # a turn and its negative are the same: take the one near the key before
+                if records and sum(a * b for a, b in zip(got[name], records[-1][name])) < 0.0:
+                    got[name] = tuple(-a for a in got[name])
             times.append(time)
             records.append(got)
         _SOLVED[at] = (times, records, rest)
@@ -891,7 +896,8 @@ def _pose(rig, sp, got, pins):
         kit.update()
         hoof.matrix = Matrix.Translation(hoof.head.copy()) @ rotation.to_4x4()
     _neck(rig, s, pitch)
-    _tail(rig, s)
+    for name in TAIL:
+        rig.pose.bones[name].rotation_quaternion = Quaternion(got[name]).normalized()
     _ears(rig, s)
     if "Udder" in rig.pose.bones:
         rig.pose.bones["Udder"].location = got["udder"]
