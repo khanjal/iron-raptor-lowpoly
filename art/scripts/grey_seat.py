@@ -14,7 +14,7 @@ FINGERS = ("thumb", "index", "middle", "ring", "pinky")
 HIP_ROW, HIP_SIDE = 0.02, 0.05         # metres: how far from the hips' height, and at least how far out from the middle, a robe's row there is
 HIP_HELD = (0.03, 0.07)                # metres forward and up it is held
 UNFOLDED = ("pelvis", "spine", "thigh", "calf")                       # what leads the cloth whose sides are unfolded
-UNFOLD_GRID, UNFOLD_WALLS = 0.004, 0.016                             # metres between the rays; how near the other wall's corner is
+UNFOLD_GRID, UNFOLD_WALLS = 0.003, 0.016                             # metres between the rays; how near the other wall's corner is
 ARM_LED = ("lowerarm", "hand", *FINGERS)                             # arms and hands: not cloth the rays look for
 UNFOLD_STEPS = (0.04, 0.02, 0.01, 0.005)                             # metres a corner is moved at a time
 UNFOLD_WAYS = np.array([(x, y, z) for x in (-1, 0, 1) for y in (-1, 0, 1) for z in (-1, 0, 1) if x or y or z], float)
@@ -22,10 +22,13 @@ PALM_ON = 0.004                        # metres a palm's lowest point lies over 
 CURLS = (-35.0, 25.0)                  # degrees a finger may be straightened or bent to come down on what is under it
 BEYOND_KNUCKLE = (0.0, 70.0)           # and degrees its end may be bent further, past the knuckle's segment
 FINGER_ON = 0.0025                     # metres a finger's lowest point lies over it
+TIP_NEAR = 0.008                       # metres a fingertip may stay over it before other bends are tried
+TIP_END = 0.008                        # metres from a finger's far end that are its tip
+DROOP = 0.04                           # metres: what is further under a finger than this is not under it (the shin, past the knee)
 ROOT_DEEP = -0.001                     # metres its root may be in it
 PAST_WRIST = 0.012                     # metres past the wrist joint from which a point is hand, not the joint that meets the arm
 THUMB_ROLL = 9.0                       # degrees the hand is rolled, its thumb's side up: the thumb's root is thicker than the palm
-SWAY = (0.0, *gp_seat.BREATHS, 0.25, 0.75)        # places in the Sit loop looked at for a finger's clearance
+SWAY = (0.0, 0.125, 0.25, 0.375, 0.75, 0.875)     # places in the Sit loop looked at for a finger's clearance
 
 
 def _through(start, way, triangles):
@@ -97,7 +100,7 @@ def _unfold(rig, body, points):
     """The seated places (world metres) with no side of a tunic seen from within, from the hips to behind the knee: a corner of a face that shows its
     back, with the cloth of the other wall beside it, is moved a little at a time to wherever fewer rays meet a back, until none does."""
     hip = rig.matrix_world @ rig.pose.bones["pelvis"].head
-    grid = np.array([(-hip.y + ahead * UNFOLD_GRID, hip.z + up * UNFOLD_GRID) for ahead in range(-15, 63) for up in range(-27, 28)])
+    grid = np.array([(-hip.y + ahead * UNFOLD_GRID, hip.z + up * UNFOLD_GRID) for ahead in range(-20, 83) for up in range(-36, 37)])
     faces = np.asarray(body.faces)
     height = points[faces][:, :, 2]
     arm = _led_by(body.skin, *ARM_LED)
@@ -153,45 +156,54 @@ def lap_hands(rig, gp, found, arms):
 
 def _curl(rig, gp, found, body, which):
     """(degrees added to the lap pose along one finger, further degrees beyond its knuckle's segment): as far down as all of it goes with FINGER_ON left
-    over the thigh, lap or other hand under it, and then its end further, where it was the knuckle that stopped it."""
+    over the thigh, lap or other hand under it, and then its end further, where it was the knuckle that stopped it. A thumb, or a finger whose tip is
+    still over TIP_NEAR up, is tried with every bend of its root, for the one whose tip lies lowest without anything in."""
     n, side, digit = which
-    mine = [name.startswith(digit) and name.endswith(f"_{side}") for name in body.lead]
-    root = np.array([own and name.startswith(f"{digit}_01") for own, name in zip(mine, body.lead)])
-    rest = np.array(mine) & ~root
-    end = rest & np.array([not name.startswith(f"{digit}_02") for name in body.lead])
+    mine = np.array([name.startswith(digit) and name.endswith(f"_{side}") for name in body.lead])
 
-    def gap(bend, own):
-        """The least of the points `own` over what is straight under or over them (infinite: nothing there), the finger bent so."""
+    if not mine.any():                                                    # a hand of three fingers has the bones of the fourth, and nothing on them
+        return 0.0, 0.0
+
+    def segments(*numbers):
+        return mine & np.array([name.startswith(tuple(f"{digit}_0{number}" for number in numbers)) for name in body.lead])
+    root, rest, end = segments(1), segments(2, 3, 4), segments(3, 4)
+    away = np.linalg.norm(np.einsum("sk,fkc->fsc", body.shares, body.rest[body.faces][:, :, :3]).reshape(-1, 3)
+                          - np.array(rig.data.bones[f"{digit}_01_{side}"].head_local), axis=1) * rig.scale.x
+    tip = mine & (away > away[mine].max() - TIP_END)
+
+    def gaps(bend, own):
+        """(the least over the loop, the most) of the lowest of the points `own` over what is straight under or over them, the finger bent so."""
         found["curl"][n][digit] = bend
         rig[gp_seat.PROPERTY] = json.dumps(found)
-        least = np.inf
+        lows = []
         for t in SWAY:
             gp.reset(rig)
             gp.seated(rig, t)
             points = body.points()[own]
             over = points[:, 2] - gp_seat.top_under(points, body.triangles(f"thigh_{side}", f"calf_{side}", "pelvis"))
-            least = float(min([least, *over[np.isfinite(over)]]))
-        return least
+            lows.append(float(min(over[over <= DROOP], default=np.inf)))
+        return min(lows), max(low if np.isfinite(low) else 0.0 for low in lows)
 
-    deepest = min(ROOT_DEEP, gap((0.0, 0.0), root))                   # the root is the palm's: no deeper for the bend than it is without
-    def best(base):
-        return base, _most(lambda more: gap((base, more), end) >= FINGER_ON, BEYOND_KNUCKLE)
+    deepest = min(ROOT_DEEP, gaps((0.0, 0.0), root)[0])                   # the root is the palm's: no deeper for the bend than it is without
 
-    if digit != "thumb":
-        return best(_most(lambda bend: gap((bend, 0.0), rest) >= FINGER_ON and gap((bend, 0.0), root) >= deepest, CURLS))
-    tip = np.array(mine) & np.array([name.startswith((f"{digit}_03", f"{digit}_04")) for name in body.lead])
+    def with_end(base):
+        return base, _most(lambda more: gaps((base, more), end)[0] >= FINGER_ON, BEYOND_KNUCKLE)
 
-    def cost(bends):                              # a thumb: every bend of its root is tried, for the one whose end lies nearest without anything in
-        height = gap(bends, tip)
-        inside = max(0.0, FINGER_ON - gap(bends, rest)) + max(0.0, deepest - gap(bends, root))
-        through = 0
-        for t in SWAY:                            # (the pose gap() left has the bends on)
+    def cost(bends):
+        inside = max(0.0, FINGER_ON - gaps(bends, rest)[0]) + max(0.0, deepest - gaps(bends, root)[0])
+        height, through = gaps(bends, tip)[1], 0
+        for t in SWAY:                            # (the pose gaps() left has the bends on)
             gp.reset(rig)
             gp.seated(rig, t)
             through += crossings(rig, body, side)
         return through, 20.0 * inside + min(height, 0.05), abs(bends[0])
 
-    return min((best(float(base)) for base in range(-45, 26, 5)), key=cost)
+    if digit != "thumb":
+        plain = with_end(_most(lambda bend: gaps((bend, 0.0), rest)[0] >= FINGER_ON and gaps((bend, 0.0), root)[0] >= deepest, CURLS))
+        if gaps(plain, tip)[1] <= TIP_NEAR:
+            return plain
+        return min((plain, *(with_end(float(base)) for base in range(-35, 26, 5))), key=cost)
+    return min((with_end(float(base)) for base in range(-45, 26, 5)), key=cost)
 
 
 def _most(clear, between):

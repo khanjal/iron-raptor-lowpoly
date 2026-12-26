@@ -33,7 +33,7 @@ BOB = .03                       # metres the hand of CarryOne may rise and fall
 HANGS = .08                     # feet further off the floor than this dangle
 ARMS = ("upperarm", "lowerarm", *HANDS)
 SINK = .011                     # metres cloth or a calf may go into the seat (a centimetre, and a mesh's rounding)
-SHORT_LEGS = .035                 # a Grey's feet cannot reach the floor from the seat's edge: they may leave it with the hips this far up
+SHORT_LEGS = {"GP_Grey_01": .025, "GP_Grey_02": .039, "GP_Grey_06": .030}     # whose feet do not reach the floor from the seat: how far up the hips are as they leave it
 TOUCH = .006                    # metres over the seat the lowest cloth of one sitting may be
 HAND_DEEP = .015                # metres a hand may go into its thigh, and be off it while sitting
 ARM_CUTS = 2                    # the grid on the faces of the forearms and hands
@@ -46,6 +46,7 @@ SETTING_OFF = 8                 # keys at either end of getting up that are not 
 HALT = 6                        # keys the hips may be all but still half way through a move
 FLICK = .018                    # metres a hand may be faster in one key than in the keys on both sides
 ROUNDED = .03                   # the rearmost band: metres a rounded bottom may be over the seat
+HOPS = {"GP_Grey_02": {"SitDown": .075, "StandUp": .054}}      # who is too short to sit down by lowering the hips and hops: metres they rise, or drop, on the way
 BARE = .05                       # metres over the seat: what hangs this high in the rearmost band is the back, not the bottom
 LEAN = ("GP_Grey",)               # bottoms so lean that they end before the rearmost band
 SHORT_REACH = {"GP_Grey_02": .245}     # metres ahead the one-hand carry's hand is, where the arm is no longer (the worker Grey, 1.15 m)
@@ -324,7 +325,7 @@ class PeopleTransitions(unittest.TestCase):
                             best = height                    # still on the seat
                         against = max(against, way * (best - height))
                         best = height if way * (height - best) > 0 else best
-                    self.assertLessEqual(against, .002)
+                    self.assertLessEqual(against, HOPS.get(name, {}).get(clip, .002))
 
     def test_feet_stay_on_the_floor_until_the_hips_are_at_the_seats_height(self):
         for name, model in self.models.items():
@@ -335,7 +336,7 @@ class PeopleTransitions(unittest.TestCase):
                 for key, height in enumerate(heights):
                     pose = model.pose("SitDown", key)
                     if min(min(model.moved(pose, i)[1] for i in own) - soles[side] for side, own in feet.items()) > .03:
-                        self.assertLessEqual(height, heights[-1] + (SHORT_LEGS if name.startswith("GP_Grey") else .02), f"in the air at {key / RATE:.2f} s")
+                        self.assertLessEqual(height, heights[-1] + SHORT_LEGS.get(name, .02), f"in the air at {key / RATE:.2f} s")
                         break
 
     def test_the_hips_move_evenly(self):

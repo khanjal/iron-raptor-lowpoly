@@ -8,6 +8,7 @@ The worker (1.15 m) stands no higher than it sits, so it cannot sit down by lowe
 up onto it, and gets down the same way (HOP_DOWN, HOP_OFF).
 """
 
+import functools
 import json
 import math
 from typing import NamedTuple
@@ -30,9 +31,10 @@ HANG_EARLY = 0.16         # seconds before that from which hanging feet may rise
 OFFS = (0.0, 0.01, 0.02, 0.03, 0.045, 0.06, 0.08, 0.1, 0.13)     # metres further off that are tried for a hand that touches something
 SPARE = 0.006             # metres added to what is found, for the keys between
 SPREAD = 6                # keys either side over which a hand held further off gets there
+SETTLE = 18               # keys over which the legs come down from what lifts them over the seat's edge
 LEG_IN = 0.002            # metres a hand on its way may be in a leg
-FULL = 0.985              # the part of an arm's length a hand may be from the shoulder
-LEAVE = 0.3               # how far a hand is on its way when the arm has gone over from hanging as posed to being led by the hand
+FULL, NEARLY = 0.985, 0.88      # the part of an arm's length a hand may be from the shoulder, and from where on a hop's is eased up to that
+LEAVE = 0.7               # how far a hand is on its way when the arm has gone over from hanging as posed to being led by the hand
 
 
 class Hands(NamedTuple):
@@ -56,7 +58,7 @@ class Hop(NamedTuple):
 
 # Onto the seat: the hands reach back for its edge, the knees bend, a hop with the knees drawn up, and the weight comes down on the seat.
 DOWN_HOP = Hop(
-    hips=((0.14, 0.0, 0.015), (0.5, 0.0, -0.024), (0.66, 0.12, 0.012), (0.79, 0.42, 0.048), (0.93, 0.84, 0.016), (1.08, 1.0, 0.0)),
+    hips=((0.14, 0.0, 0.015), (0.5, 0.0, -0.024), (0.66, 0.12, 0.012), (0.79, 0.42, 0.048), (0.93, 0.84, 0.02), (1.08, 0.99, 0.004), (1.26, 1.0, 0.0)),
     feet=((0.62, 0.0, 0.0, 0.0, 0.0), (0.76, 0.3, 0.05, 0.04, 12.0), (0.9, 0.85, 0.05, 0.03, 18.0), (1.16, 1.0, 0.0, 0.0, 8.0)))
 UP_HOP = Hop(
     hips=((0.26, 1.0, 0.0), (0.52, 0.74, 0.03), (0.72, 0.28, 0.034), (0.88, 0.1, -0.004), (1.02, 0.05, -0.012), (1.42, 0.0, 0.015)),
@@ -65,10 +67,10 @@ HOP_DOWN = people.SIT_DOWN._replace(
     lean=((0.12, 0.0), (0.5, 14.0), (0.78, 26.0), (1.0, 20.0), (1.45, 0.0)), blend=((0.6, 0.0), (1.45, 1.0)), events={"seat": 1.0})
 HOP_OFF = people.STAND_UP._replace(
     lean=((0.1, 0.0), (0.5, 24.0), (0.86, 20.0), (1.4, 0.0)), blend=((0.6, 0.0), (1.4, 1.0)), events={"off": 0.6})
-HOP_DOWN_HANDS = Hands(round=((0.76, 0.0), (1.34, 1.0)), off=((0.7, 0.0), (0.95, 0.05), (1.25, 0.03), (1.54, 0.0)), flat=((0.8, 0.0), (1.3, 1.0)),
-                       edge=((0.1, 0.0), (0.46, 1.0), (0.7, 1.0), (1.05, 0.0)))
-HOP_OFF_HANDS = Hands(round=((0.04, 1.0), (0.42, 0.0)), off=((0.0, 0.0), (0.2, 0.05), (0.42, 0.0)), flat=((0.05, 1.0), (0.4, 0.0)),
-                      edge=((0.06, 0.0), (0.42, 1.0), (0.7, 1.0), (1.2, 0.0)))
+HOP_DOWN_HANDS = Hands(round=((0.44, 0.0), (0.72, 1.0)), off=((0.6, 0.0), (0.95, 0.05), (1.25, 0.03), (1.54, 0.0)), flat=((0.2, 0.0), (0.9, 1.0)),
+                       edge=((0.02, 0.0), (0.46, 1.0), (0.7, 1.0), (1.2, 0.0)))
+HOP_OFF_HANDS = Hands(round=((0.42, 1.0), (0.72, 0.0)), off=((0.0, 0.0), (0.24, 0.05), (0.5, 0.0)), flat=((0.6, 1.0), (1.3, 0.0)),
+                      edge=((0.02, 0.0), (0.44, 1.0), (0.7, 1.0), (1.3, 0.0)))
 EDGE = (0.150, 0.006, 0.020)          # the wrist holding the seat's edge: metres out from the middle, behind the edge, over the seat's top
 EDGE_YAW = 28.0                        # degrees its fingers point outward from straight ahead
 
@@ -149,7 +151,8 @@ def _thigh(rig, side, sgn):
 
 def _held(rig, side, sgn):
     """Where a hand is about its thigh as posed: (along it, off its bone, round it from the front to the outside in radians), its turn in the thigh's
-    axes, and the way the elbow points in the shoulder's."""
+    axes, the way the elbow points in the shoulder's, and how far the upper arm and the forearm are rolled from where clip_kit.plant would have them
+    (radians)."""
     hip, axes = _thigh(rig, side, sgn)
     hand = rig.pose.bones[f"hand_{side}"]
     at = axes.transposed() @ (hand.head - hip)
@@ -158,8 +161,16 @@ def _held(rig, side, sgn):
     line = (hand.head - shoulder.head).normalized()
     pole = elbow - shoulder.head - line * (elbow - shoulder.head).dot(line)
     carried = shoulder.parent.matrix.to_3x3() @ shoulder.parent.bone.matrix_local.to_3x3().inverted()
-    return {"place": (at.y, math.hypot(out, at.z), math.atan2(out, at.z)), "turn": (_right(axes).transposed() @ hand.matrix.to_3x3()).to_quaternion(),
-            "pole": (carried.inverted() @ pole).normalized()}
+    names = [f"{bone}_{side}" for bone in ARMS]
+    wrist, turn, pole = hand.head.copy(), hand.matrix.to_3x3(), (carried.inverted() @ pole).normalized()
+    posed = [rig.pose.bones[name].matrix.to_3x3() for name in names[:2]]
+    kept = (at.y, math.hypot(out, at.z), math.atan2(out, at.z)), (_right(axes).transposed() @ turn).to_quaternion()
+    clip_kit.plant(rig, *names, wrist, turn, pole)
+    rolls = []
+    for name, matrix in zip(names, posed):
+        by = (rig.pose.bones[name].matrix.to_3x3().transposed() @ matrix).to_quaternion()
+        rolls.append(math.remainder(2.0 * math.atan2(by.y, by.w), math.tau))
+    return {"place": kept[0], "turn": kept[1], "pole": pole, "roll": rolls}
 
 
 def _right(axes):
@@ -180,13 +191,25 @@ def _edge(rig, side, sgn, fit):
     return Vector((sgn * out, behind - front, gp_seat.SEAT_TOP + over)) / scale, flat.to_quaternion()
 
 
-def _reach(rig, side, wrist):
-    """The wrist brought in to where the arm reaches."""
+def _reach(rig, side, wrist, ease):
+    """The wrist brought in to where the arm reaches; ease (0..1): how much it slows down on the way there."""
     bones = rig.data.bones
     top = rig.pose.bones[f"upperarm_{side}"].head
     longest = FULL * sum((bones[a].head_local - bones[b].head_local).length for a, b in ((f"upperarm_{side}", f"lowerarm_{side}"), (f"lowerarm_{side}", f"hand_{side}")))
     way = wrist - top
-    return top + way * min(1.0, longest / way.length)
+    far, near = way.length, longest * NEARLY / FULL
+    held = min(far, longest)
+    if ease and far > near:
+        held += (near + (longest - near) * math.tanh((far - near) / (longest - near)) - held) * ease
+    return top + way * (held / far)
+
+
+def _rolled(rig, names, rolls, hand):
+    """Turn the upper arm and the forearm about their own length, the hand staying as it is."""
+    turned = [rig.pose.bones[name].matrix @ Matrix.Rotation(angle, 4, "Y") for name, angle in zip(names, rolls)]
+    for name, matrix in zip(names, (*turned, hand)):                     # (each carries the next with it)
+        rig.pose.bones[name].matrix = matrix
+        bpy.context.view_layer.update()
 
 
 def _lead(rig, side, sgn, ways, hands, s, off, fit):
@@ -207,7 +230,8 @@ def _lead(rig, side, sgn, ways, hands, s, off, fit):
         wrist = wrist.lerp(held, edge) + Vector((0.0, 0.0, off * edge / rig.scale.x))
         turn = turn.slerp(flat, edge)
         pole = pole.lerp(Vector((0.5 * sgn, 1.0, 0.0)), edge)
-    clip_kit.plant(rig, *names, _reach(rig, side, wrist), turn.to_matrix(), pole)
+    clip_kit.plant(rig, *names, _reach(rig, side, wrist, min(1.0, 3.0 * edge)), turn.to_matrix(), pole)
+    _rolled(rig, names, [a + (b - a) * gone for a, b in zip(hanging["roll"], lap["roll"])], rig.pose.bones[names[2]].matrix.copy())
     share = min(1.0, max(gone, edge) / LEAVE)                   # beside Idle the arm hangs from the trunk, which may already lean and turn
     share = share * share * (3.0 - 2.0 * share)
     for name in names:
@@ -287,11 +311,11 @@ def _ways(rig, gp):
 
 def _stored(ways):
     """_ways as plain lists, and back."""
-    return {side: [{"place": list(w["place"]), "turn": list(w["turn"]), "pole": list(w["pole"])} for w in both] for side, both in ways.items()}
+    return {side: [{"place": list(w["place"]), "turn": list(w["turn"]), "pole": list(w["pole"]), "roll": list(w["roll"])} for w in both] for side, both in ways.items()}
 
 
 def _read(ways):
-    return {side: [{"place": w["place"], "turn": Quaternion(w["turn"]), "pole": Vector(w["pole"])} for w in both] for side, both in ways.items()}
+    return {side: [{"place": w["place"], "turn": Quaternion(w["turn"]), "pole": Vector(w["pole"]), "roll": w["roll"]} for w in both] for side, both in ways.items()}
 
 
 def play(rig, t, gp, move, fit):
@@ -305,7 +329,7 @@ def play(rig, t, gp, move, fit):
     ends = people._snapshot(rig, gp, move.start, behind), people._snapshot(rig, gp, move.end, behind)
     name = f"grey_{move.end}"
     if name not in rig:
-        rides = None if rig["hops"] else _rides(people.ride_table(rig, gp, move, ends, fit))
+        rides = None if rig["hops"] else _rides(people.ride_table(rig, gp, move, ends, fit), down)
         rig[name] = json.dumps({"rides": rides, "off": _arms(rig, gp, move, hands, ends, fit, rides), "ways": _stored(_ways(rig, gp))})
     table = json.loads(rig[name])
     s, k = t * move.seconds, round(t * move.seconds * people.FPS)
@@ -319,6 +343,35 @@ def play(rig, t, gp, move, fit):
     gp.look_to(rig, curve(s, list(move.head)), curve(s, list(move.eyes)))
 
 
-def _rides(table):
+def moves(rig):
+    """{name: this Grey's version of each move}, once its clips are made."""
+    return {name: own(rig, gp_seat.read(rig), move) for name, move in people.MOVES.items()}
+
+
+def clips(gp, shared):
+    """`shared` (gp_transitions.clips) with the Greys going their own way."""
+    shared = {name: shared[name] for name in people.MOVES}
+
+    def pose(rig, t, name):
+        fit = gp_seat.fit(rig, gp) if rig.get("long_hands") else None
+        if fit:
+            play(rig, t, gp, people.MOVES[name], fit)
+        else:
+            shared[name][0](rig, t)
+    return {name: (functools.partial(pose, name=name), shared[name][1]) for name in people.MOVES}
+
+
+def _settled(values, sit):
+    """What a correction of the legs comes to at every key with its last linear drop to nothing at the key `sit` drawn out over SETTLE keys and
+    rounded: over a few keys the knees, and the hands on them, would drop with a jolt."""
+    full = [value / min(1.0, abs(k - sit) / people.EASE) if k != sit else None for k, value in enumerate(values)]
+    full[sit] = full[sit - 1 if sit else 1]
+    shares = [min(1.0, abs(k - sit) / SETTLE) for k in range(len(full))]
+    return [value * share * share * (3.0 - 2.0 * share) for value, share in zip(full, shares)]
+
+
+def _rides(table, down):
     """gp_transitions.ride_table key by key."""
+    sit = len(table["height"]) - 1 if down else 0
+    table = {**table, **{part: [_settled(side, sit) for side in table[part]] for part in ("lift", "push")}}
     return [{"height": height, "lift": [side[k] for side in table["lift"]], "push": [side[k] for side in table["push"]]} for k, height in enumerate(table["height"])]

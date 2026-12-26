@@ -10,10 +10,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import glbrig  # noqa: E402
-from peoplerig import GREYS, ROOT, Skinned  # noqa: E402
+from peoplerig import GREYS, ROOT, Skinned, surfaces  # noqa: E402
 from test_grey_hands import hand_surfaces, shown  # noqa: E402
 from test_people_feet import foot_faults  # noqa: E402
-from test_people_transitions import pressed_points  # noqa: E402
+from test_people_transitions import FOLDER, pressed_points  # noqa: E402
 sys.path.insert(0, str(ROOT / "art" / "scripts"))
 import skin_measure  # noqa: E402
 
@@ -31,11 +31,16 @@ BEYOND = .045          # metres a vertex may move in a key more than the hips do
 FLICK = .018           # metres a vertex may go one way and straight back in the next key (the people's moves reach .012 where they turn)
 LEVEL = 10.0           # degrees a sitting thigh may be off level
 UPRIGHT = 10.0         # degrees the trunk may lean further, sitting, than standing
+HIP = .16              # metres round the hips in which cloth is looked at for folding through itself
+THROUGH = .004         # metres both ends of an edge are from a face it goes through, to count: less is two layers lying on each other
+LOOSE = {"GP_Grey_04": 41, "GP_Grey_06": 0}       # who wears loose cloth at the hips: how many edges go through it sitting (the elder's: in the crease under
+#                                                   the sash, where it does not show; the knee-length coat the medic had before: 33, and it looked torn)
+NOT_CLOTH = ("upperarm", "lowerarm", "hand", "thumb", "index", "middle", "ring", "pinky", "neck", "Head", "foot", "ball")
 FLOOR = .012           # metres a sole may be over the floor and stand on it
 
 
 def path(pid):
-    return ROOT / "site" / "models" / f"{pid}.glb"
+    return Path(FOLDER or ROOT / "site" / "models") / f"{pid}.glb"
 
 
 def joint(model, clip, key, bone):
@@ -148,9 +153,9 @@ def inside_seen(model, side):
     """How many of a grid of level rays from one side (side: -1 or 1 in x) from the hips to behind the knee meet first the back of a face."""
     points = model.skinned(model.pose("Sit", 0))
     pelvis = joint(model, "Sit", 0, "pelvis")
-    arm = ("lowerarm", "hand", "thumb", "index", "middle", "ring", "pinky")        # a finger's crumpled joint is not cloth
+    arm = ("lowerarm", "hand", "thumb", "index", "middle", "ring", "pinky")        # a finger's crumpled joint is not cloth, and a wide sleeve has its lining
     near = [[points[i] for i in f] for f in model.faces
-            if not all(model.lead[i].startswith(arm) for i in f) and max(points[i][1] for i in f) > pelvis[1] - .11 and min(points[i][1] for i in f) < pelvis[1] + .12]
+            if not any(model.lead[i].startswith(arm) for i in f) and max(points[i][1] for i in f) > pelvis[1] - .11 and min(points[i][1] for i in f) < pelvis[1] + .12]
     seen = 0
     for up in range(-18, 19):
         for ahead in range(-10, 42):
@@ -171,6 +176,36 @@ def _met(triangle, y, z, side):
     if u < 0 or v < 0 or u + v > 1:
         return None
     return side * (a[0] + u * (b[0] - a[0]) + v * (c[0] - a[0])), det * side > 0
+
+
+def folded_through(points, faces, parts):
+    """How many edges of a surface go through a face of the same surface that they do not touch, by more than THROUGH at both ends. parts: the number of
+    each point's surface."""
+    boxes = [[(min(c), max(c)) for c in zip(*(points[i] for i in face))] for face in faces]
+    count = 0
+    for a, b in sorted({tuple(sorted(pair)) for f in faces for pair in zip(f, (*f[1:], f[0]))}):
+        way = glbrig.sub(points[b], points[a])
+        span = [(min(c), max(c)) for c in zip(points[a], points[b])]
+        for face, box in zip(faces, boxes):
+            if parts[a] != parts[face[0]] or a in face or b in face or any(low > s[1] or high < s[0] for (low, high), s in zip(box, span)):
+                continue
+            tri = [points[i] for i in face]
+            if not 0 < (glbrig.hit(points[a], way, tri) or 0) < 1:
+                continue
+            across = glbrig.cross(glbrig.sub(tri[1], tri[0]), glbrig.sub(tri[2], tri[0]))
+            count += min(abs(glbrig.dot(glbrig.sub(points[i], tri[0]), across)) for i in (a, b)) > THROUGH * math.hypot(*across)
+    return count
+
+
+def hip_folds(model, clip, key, jacket=False):
+    """folded_through of the cloth round the hips at a key of a clip, the model as `shown` or `sitting` has it. jacket: only what hangs from the chest."""
+    points, hips = model.skinned(model.pose(clip, key)), joint(model, clip, key, "pelvis")
+    parts = {i: n for n, found in enumerate(surfaces(model, lambda i: tuple(round(c, 5) for c in model.points[i]))) for i in found}
+    if jacket:
+        hung = {parts[i] for i, bone in enumerate(model.lead) if bone == "spine_03"}
+        parts = {i: n if n in hung else None for i, n in parts.items()}
+    faces = [f for f in model.faces if parts[f[0]] is not None and not any(model.lead[i].startswith(NOT_CLOTH) for i in f) and min(math.dist(points[i], hips) for i in f) < HIP]
+    return folded_through(points, faces, parts)
 
 
 def sitting(model):
@@ -255,6 +290,22 @@ class GreysSit(unittest.TestCase):
             for side in (-1, 1):
                 with self.subTest(pid, side=side):
                     self.assertEqual(inside_seen(model, side), 0)
+
+    def test_loose_cloth_does_not_fold_through_itself_at_the_hips(self):
+        for pid, most in LOOSE.items():
+            with self.subTest(pid):
+                self.assertLessEqual(hip_folds(self.sat[pid], "Sit", 0), most)
+        for clip in ("Walk", "Run", "Crouch", "CrouchWalk"):
+            model = self.models["GP_Grey_06"]
+            for key in range(0, model.model.keys(clip), 12):
+                with self.subTest("GP_Grey_06", clip=clip, key=key):
+                    self.assertEqual(hip_folds(model, clip, key, jacket=True), 0)
+
+    def test_a_fold_through_a_layer_is_seen(self):
+        wall = [(0.0, 0.0, 0.0), (.1, 0.0, 0.0), (0.0, .1, 0.0), (.03, .03, -.02), (.03, .03, .02), (.2, .2, .02)]
+        faces, one = [(0, 1, 2), (3, 4, 5)], dict.fromkeys(range(6), 0)
+        self.assertGreater(folded_through(wall, faces, one), 0)
+        self.assertEqual(folded_through([(x, y, z + .03) if i > 2 else (x, y, z) for i, (x, y, z) in enumerate(wall)], faces, one), 0)
 
     def test_the_hips_are_eased(self):
         for pid, model in self.models.items():

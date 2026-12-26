@@ -19,6 +19,7 @@ import cage_hands
 import fp_hands_looks
 import gp_seat
 import gp_transitions
+import grey_moves
 import kit_hands
 import humanoid_rig
 import quadruped_rig
@@ -487,7 +488,7 @@ def key_clip(rig, name, pose, frames):
     common.stash_clip(rig, action, name, fps=gp_clips.FPS)
     key_pressed(rig, name, frames)
     if name == "SitDown":                                  # what a game needs of this person's sitting
-        gp_transitions.record(rig, rig.name.split("_Rig")[0])
+        gp_transitions.record(rig, rig.name.split("_Rig")[0], grey_moves.moves(rig) if rig.get("long_hands") else None)
 
 
 def key_pressed(rig, name, frames):

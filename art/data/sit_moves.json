@@ -132,7 +132,7 @@
     "seat": 1.0
    },
    "StandUp": {
-    "off": 0.68
+    "off": 0.6
    }
   }
  },
@@ -179,9 +179,9 @@
   }
  },
  "GP_Grey_06": {
-  "offset": 0.283,
+  "offset": 0.26123,
   "seat": 0.45,
-  "chair": -0.1046,
+  "chair": -0.0199,
   "dangle": true,
   "events": {
    "SitDown": {

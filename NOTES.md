@@ -824,9 +824,9 @@ GP_Grey_02 to GP_Grey_06 (brief `docs/assets/briefs/grey.md`; `art/scripts/grey_
 - **One hand for all six:** `fresh_people.grey_hand`. A new Grey hand goes in there, and the six are rebuilt.
 - **Clothes** are drawn as separate pieces and joined to the body, because the browser reads every mesh of a person as an outfit.
 - **Capes and straps lie on the body:** `ring_cape` puts the columns of the chest and back 8 mm off the garment under them, with that garment's own weights, so that they bend with it; only the part over the arms hangs free.
-- **Robe and coat** follow the wardrobe's skirts (two walls, `skirted`). Their walls cross over a bent knee, so inside and outside are painted alike.
+- **The robe** follows the wardrobe's skirts (two walls, `skirted`). Its walls cross over a bent knee, so inside and outside are painted alike.
 - **Checked:** every key of every clip for surfaces that cross and did not at rest, against GP_Grey_01 and GP_Nordic_01 as the measure; the people's tests.
-- **Weak:** in a crouch the thighs fold into the belly, as on GP_Grey_01, most on the worker's pot belly; the scout's hands touch the point of the cape in CrouchWalk; the medic's kicked-up shin grazes the inside of the hem in a run. Not tried in a game engine.
+- **Weak:** in a crouch the thighs fold into the belly, as on GP_Grey_01, most on the worker's pot belly; the scout's hands touch the point of the cape in CrouchWalk. Not tried in a game engine.
 
 ## Tests run in parts on GitHub (2026-12-22)
 
@@ -956,7 +956,15 @@ dense cores and strings along coasts. Names, origins and heights are as before; 
 
 ## The Greys sit down (2026-12-23)
 
-`GP_Grey_01` to `_06` have SitDown and StandUp and sit on the 0.45 m seat as the people do (`soft_seat`, the `Seated` shape key, entries in `art/data/sit_moves.json`). Their short legs hang: the hips are down before the feet are lifted and pass the seat's edge without stopping (`gp_transitions.py`, `fit["hang"]`); long hands (`rig["long_hands"]`) lie along the thighs, fingers and all (`kit_hands.POSES["lie_grey"]`): each Grey's hands have their place in `fresh_people.LAPS` (about 53% of the way from hip to knee), are moved up or down until the palm is just over the thigh, or the robe or tunic on it (`gp_seat._lap_hands`), and each finger is then curled or straightened until it lies on what is under it (`gp_seat._curl`, kept in the fit). The test measures straight down, so a hand against belly or belt does not count: palm at most 10 mm clear and 5 mm in, each fingertip with leg or cloth under it at most 12 mm clear, both hands, over the whole Sit loop, with the `Seated` shape on; past the knee or beside the leg a finger may hang. Long hands do not rise with the breath. The elder's robe has its row at the hips held up and forward in `Seated` (`rig["hip_row"]`), and the elder's robe and the medic's tunic have their sides unfolded (`rig["unfold"]`, `gp_seat._unfold`: a corner of a face that would show its back is moved until no level ray from the side meets one). Getting up, long hands leave the thighs over a longer stretch (`long_hands` in `gp_transitions.STAND_UP`), and in both moves the arms' turns are averaged over neighbouring keys, so that a hand, elbow or fingertip changes its speed by no more than 9 mm a key. In the carry clips the fingers take a grip of their own (`kit_hands.POSES["grip_grey"]`: joints at 42, 36 and 68 degrees for 34, 58 and 46), so no finger root folds past 110 degrees; the box stays where it was. The rebuild also brought them the one-hand carry's hand in front, which the people already had; the 1.15 m worker's arm ends 2 cm short of it. Meshes, bones and the other clips are unchanged. `tests/test_grey_sit.py`; `tests/test_people_transitions.py` takes them in (a lean bottom ends before the rearmost band).
+`GP_Grey_01` to `_06` have SitDown and StandUp and sit on the 0.45 m seat as the people do (`soft_seat`, the `Seated` shape key, entries in `art/data/sit_moves.json`). The feet of the short ones hang.
+
+- **Hands lie on the thighs, palm down** (`grey_seat.lap_hands`; places in `fresh_people.LAPS`). Each finger is then bent until it lies on what is under it (`grey_seat._curl`).
+- **On the way down and up a hand is kept in its thigh's own frame** (`grey_moves.py`: how far along it, how far off it, which way round), not in the room's. Moved in a straight line through the room, hand and forearm went through the thigh that rose under them.
+- **The worker hops** (`grey_moves.DOWN_HOP`, `UP_HOP`). At 1.15 m the seat is higher than its hips, so it bends, takes the seat's edge in both hands, pushes off and lands; lowering the hips slid it through the air.
+- **The elder's robe** is opened out at the hips in `Seated` (`grey_seat.unfold_robe`).
+- **The medic wears a hip-length jacket over trousers** instead of the knee-length coat, whose walls went through each other at the bent hip. Colors, stripe, cuffs and collar are as before.
+- In the carry clips the fingers take a grip of their own (`kit_hands.POSES["grip_grey"]`), so no finger root folds past 110 degrees; the box stays where it was. The worker's arm ends 2 cm short of the one-hand carry's hand in front.
+- **Tests:** `tests/test_grey_sit.py`, `tests/test_people_transitions.py`. The limits that are the Greys' own are named there with what was measured.
 
 ## Holiday set
 

@@ -19,7 +19,6 @@ from mathutils import Quaternion, Vector
 
 import common
 import gp_seat
-import grey_moves
 from clip_kit import curve
 
 FPS = 60
@@ -426,9 +425,6 @@ def _smoothed(found, parts, ramp):
 def play(rig, t, gp, move):
     """Pose the rig at t (0..1) of a move."""
     fit = gp_seat.fit(rig, gp)
-    if fit and rig.get("long_hands"):
-        grey_moves.play(rig, t, gp, move, fit)
-        return
     behind = fit["offset"] / rig.scale.x if fit else 0.0
     ends = _snapshot(rig, gp, move.start, behind), _snapshot(rig, gp, move.end, behind)
     s = t * move.seconds
@@ -462,12 +458,12 @@ def clips(gp):
     return {name: (lambda rig, t, move=move: play(rig, t, gp, move), round(move.seconds * FPS)) for name, move in MOVES.items()}
 
 
-def record(rig, who):
-    """Write what a game needs about this person's sitting into art/data/sit_moves.json, under its model id."""
+def record(rig, who, moves=None):
+    """Write what a game needs about this person's sitting into art/data/sit_moves.json, under its model id. moves: its own, where not MOVES."""
     fit = gp_seat.read(rig)
     data = json.loads(DATA.read_text(encoding="utf-8")) if DATA.exists() else {}
     data[who] = {"offset": round(fit["offset"], 5), "seat": gp_seat.SEAT_TOP, "chair": round(fit["chair"], 4), "dangle": fit["dangle"],
-                 "events": {name: grey_moves.own(rig, fit, move).events if rig.get("long_hands") else move.events for name, move in MOVES.items()}}
+                 "events": {name: move.events for name, move in (moves or MOVES).items()}}
     data["_about"] = ABOUT
     DATA.write_text(json.dumps(dict(sorted(data.items(), key=lambda item: (item[0] != "_about", item[0]))), indent=1) + "\n", encoding="utf-8", newline="\n")
 
