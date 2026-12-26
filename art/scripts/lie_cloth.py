@@ -7,6 +7,7 @@ under the head and neck). Order in depth is kept, much squeezed, so that the two
 import numpy as np
 
 import lie_body
+import lie_skirt
 
 OVER = (.027, .000)     # metres from the skin to the cloth draped on it: on a leg, and on the trunk, where a hand lies on it
 FLAT = (.055, .004)     # how far beside what it lies on cloth still keeps that height: beside a leg, beside the trunk
@@ -81,4 +82,19 @@ def shape(body, posed, bed, pillow, edge):
     out[numbers] = np.linalg.solve(blended, (goal - there)[..., None])[..., 0]
     draped = np.zeros(len(body.points), dtype=bool)
     draped[numbers[front]] = True
+    return out, draped
+
+
+def settle(body, posed, bed, pillow, edge):
+    """(how far each point of a skirt's rings (lie_skirt.py) and of the loose hair and cloth goes, at rest, from the pressed one; which are draped or
+    ringed: those that follow the legs)."""
+    out, draped = np.zeros_like(body.points), np.zeros(len(body.points), dtype=bool)
+    if body.skirt:
+        kept = body.settled
+        lie_skirt.settle(body, posed, bed)
+        out, body.settled = body.settled, kept
+        draped[list(body.skirt["tags"])] = True
+    if body.loose.any():
+        others, over = shape(body, posed, bed, pillow, edge)
+        out, draped = out + others, draped | over
     return out, draped

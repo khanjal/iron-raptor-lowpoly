@@ -27,6 +27,9 @@ def table(value, rows):
     return rows[-1][1]
 
 
+UNDER_SUIT = .008          # how far what is worn under a gown stands off the leg
+
+
 def front(m):
     return m.y < .0
 
@@ -552,7 +555,11 @@ def fluted(f, sgn, c, rows, columns=7):
     walled(s, outer, inner, paint, c["lining"])
     rim(s, outer[0], inner[0], c["trim"])
     rim(s, outer[-1], inner[-1], c["trim"])
-
+    for row, (z, _wide, _fore, _back, _fold) in enumerate(rows):
+        for k, numbers in enumerate(zip(outer[row], inner[row])):
+            # the column of lie_skirt.py's ring of fourteen: 0..6 front to back on the left, 13..7 on the right; the middle two go with both halves
+            column = {0: 13.5, columns - 1: 6.5}.get(k, k if sgn > 0 else 13 - k)
+            f.skirt["tags"].update({numbers[0]: (row, column, 0.0), numbers[1]: (row, column, -.008)})
 
 def _drape_level(f, z, off):
     """How far back the drape hangs at a height. off None: on the straight from 1.37 to .96, so that no face there is longer than the hair over it can
@@ -605,9 +612,14 @@ def _gown(f, c):
     start = len(f.s.faces)
     f.breeches([(1.07, .006), (.98, .006)], [(z, .004) for z in (.81, .485, .10)], lambda _z: c["under"])
     seat(f, start, robe)                                             # what comes through the gown, sitting, is its own colour
+    rows = [(1.185, .130, .122, .100, .000), (1.04, .176, .152, .128, .005), (.93, .196, .156, .150, .010), (.70, .210, .168, .192, .017),
+            (.46, .224, .198, .204, .022), (.21, .250, .220, .222, .028)]
+    legs = []
+    for z, *_rest in rows:
+        y, across, deep = f.leg_at(z)
+        legs.append((f.leg_x(), y, (across + deep) / 2 + UNDER_SUIT))
+    f.skirt = {"rows": [(z, wide, leg) for (z, wide, *_rest), leg in zip(rows, legs)], "tags": {}}       # how it lies on a sleeper (lie_skirt.py)
     for _side, sgn in SIDES:
-        rows = [(1.185, .130, .122, .100, .000), (1.04, .176, .152, .128, .005), (.93, .196, .156, .150, .010), (.70, .210, .168, .192, .017),
-                (.46, .224, .198, .204, .022), (.21, .250, .220, .222, .028)]
         loose(f, f.hems, fluted, sgn, c, rows)
     for side, sgn in SIDES:
         low_boot(f, side, sgn, (sgn * (f.leg_x() + .004), .80), (c["boot"], c["sole"]))

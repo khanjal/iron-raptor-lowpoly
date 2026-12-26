@@ -11,7 +11,6 @@ import numpy as np
 
 import lie_body
 import lie_cloth
-import lie_skirt
 from lie_body import DIGITS, DRAWN, LYING, SIDES, across, rot, unit
 
 SURFACE = 0.45                  # the lying surface in the clips, metres: Sit's seat (gp_seat.SEAT_TOP)
@@ -239,10 +238,8 @@ def sleeping(person):
         _lay_back(person, st)
         _lay_head(person, st)
     _lay_legs(person, st)
-    if person.body.skirt:
-        lie_skirt.settle(person.body, person.with_legs(st)[2], SURFACE)
-    elif person.body.loose.any():
-        person.body.settled, _draped = lie_cloth.shape(person.body, person.with_legs(st)[2], SURFACE, PILLOW, person.edge)
+    if person.body.skirt or person.body.loose.any():
+        person.body.settled, _draped = lie_cloth.settle(person.body, person.with_legs(st)[2], SURFACE, PILLOW, person.edge)
     posed = person.with_legs(st)[2]
     points = person.body.skin(posed)
     st["arms"] = [_left_on_bed(person, posed, points), _right_on_belly(person, st, posed, points)]

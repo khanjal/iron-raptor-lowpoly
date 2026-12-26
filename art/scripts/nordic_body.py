@@ -711,6 +711,8 @@ def assemble(key, coll, cast=None):
     for shape in (lie_body.LYING, *((lie_body.DRAWN,) if f.hems or f.trails else ())):
         mesh.shape_key_add(name=shape, from_mix=False).value = 0.0          # empty until gp_lie.py has the pose asleep
     quadruped_rig.bind(mesh, rig)
+    if hasattr(f, "skirt"):
+        kit_people.skirt_tags(mesh, f)
     low = min(v.co.z for v in mesh.data.vertices)
     scale = height / (CHIN + CROWN + .004 - low)        # to the crown of the head; what stands on it (a coil of hair) is over that
     rig.scale = (scale, scale, scale)
