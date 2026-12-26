@@ -50,7 +50,8 @@ def _lay(rig, gp, found, arms, n):
 
 def _bad(rig, gp, found, arms):
     """How far into the belly or a leg the worse arm is, with both palms laid; None where one misses its thigh."""
-    if not all([_lay(rig, gp, found, arms, n) for n in (0, 1)]):
+    laid = [_lay(rig, gp, found, arms, n) for n in (0, 1)]        # both, though the first misses
+    if not all(laid):
         return None
     rig[gp_seat.PROPERTY] = json.dumps(found)
     worst = 0.0
