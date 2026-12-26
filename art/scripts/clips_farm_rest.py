@@ -725,7 +725,7 @@ def _blend_idle(rig, idle, share):
 # hoof and for where each knee and hock points. The legs are then worked from those. Nothing is corrected on a single frame, so nothing can jump.
 
 PARAMS = ("fd", "hd", "back", "roll", "flex", "neck", "yaw", "gaze", "level", "swing", "tail0", "tail1", "tail2", "ear", "lids", "split")
-KNELT = 0.5                     # a foreleg folded this far is down on its knee
+KNELT = 0.4                     # a foreleg folded this far is down on its knee
 _SOLVED = {}
 
 
@@ -907,7 +907,7 @@ def moving(way, key, rig, t):
     idle = _idle(rig)
     kit.reset(rig)
     _pose(rig, sp, got, pins)
-    standing = 1.0 - gallop.smooth(t / 0.08) if way == "down" else gallop.smooth((t - 0.92) / 0.08)
+    standing = 1.0 - gallop.smooth(t / 0.08) if way == "down" else gallop.smooth((t - 0.82) / 0.18)
     _blend_idle(rig, idle, standing)
 
 
