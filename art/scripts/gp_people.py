@@ -9,11 +9,12 @@ import gp_clips
 import grey_cast
 import kit_people
 import nordic_body
+import nordic_people
 
 
 def build(key):
     """One of them in a collection of its own, rigged and with its clips; returns its id."""
-    own = next((module for module in (fresh_people, grey_cast, nordic_body) if key in module.CAST), None)  # an alien, built by its own script
+    own = next((module for module in (fresh_people, grey_cast, nordic_body, nordic_people) if key in module.CAST), None)  # an alien, built by its own script
     pid = own.CAST[key][0] if own else kit_people.RECIPES[key]["id"]
     coll = common.fresh_collection(pid)
     rig = own.assemble(key, coll)[1] if own else kit_people.build_into(key, coll)
@@ -26,6 +27,6 @@ def build(key):
 
 
 if __name__ == "__main__":
-    names = globals().get("CAST_LIST") or [*kit_people.RECIPES, *fresh_people.CAST, *grey_cast.CAST, *nordic_body.CAST]
+    names = globals().get("CAST_LIST") or [*kit_people.RECIPES, *fresh_people.CAST, *grey_cast.CAST, *nordic_body.CAST, *nordic_people.CAST]
     for who in names:
         print("done", build(who))
