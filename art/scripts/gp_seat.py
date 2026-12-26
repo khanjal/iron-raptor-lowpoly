@@ -379,14 +379,14 @@ def _press_seat(rig, chair):
     blended = np.einsum("nkij,nk->nij", mats[skin.index], skin.weight)[:, :3, :3]
     up = np.linalg.inv(np.array(rig.matrix_world)[:3, :3]) @ np.array((0.0, 0.0, 1.0))
     deltas = np.linalg.solve(blended, np.broadcast_to(up, (len(now), 3))[..., None])[..., 0] * (want - now)[:, None]
-    if rig.get("hip_row"):
-        held = _hip_row(rig, body) @ np.linalg.inv(np.array(rig.matrix_world)[:3, :3]).T
-        deltas = deltas + np.linalg.solve(blended, held[..., None])[..., 0]
-    if rig.get("unfold"):
-        moved = body.skin.world() + 0.0
-        moved[:, 2] += want - now
-        flat = _unfold(rig, body, moved) - moved
-        deltas = deltas + np.linalg.solve(blended, (flat @ np.linalg.inv(np.array(rig.matrix_world)[:3, :3]).T)[..., None])[..., 0]
+    if rig.get("hip_row") or rig.get("unfold"):
+        held = _hip_row(rig, body) if rig.get("hip_row") else np.zeros((len(now), 3))
+        if rig.get("unfold"):
+            moved = body.skin.world() + held
+            moved[:, 2] += want - now
+            held = held + _unfold(rig, body, moved) - moved
+        own = held @ np.linalg.inv(np.array(rig.matrix_world)[:3, :3]).T
+        deltas = deltas + np.linalg.solve(blended, own[..., None])[..., 0]
     start, to_rig = 0, rig.matrix_world.inverted()
     for obj in clip_kit._meshes(rig):
         turn = (to_rig @ obj.matrix_world).to_3x3().inverted()
@@ -633,7 +633,8 @@ def _curl(rig, gp, found, body, which):
     """(degrees added to the lap pose along one finger, further degrees beyond its knuckle's segment): as far down as all of it goes with FINGER_ON left
     over the thigh, lap or other hand under it, and then its end further, where it was the knuckle that stopped it."""
     n, side, digit = which
-    own = np.array([name.startswith(digit) and name.endswith(f"_{side}") for name in body.lead])
+    own = np.array([name.startswith(digit) and name.endswith(f"_{side}") and not name.startswith(f"{digit}_01")          # (the root is the palm's)
+                    for name in body.lead])
 
     def clear(bend):
         found["curl"][n][digit] = bend
