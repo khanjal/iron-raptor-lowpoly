@@ -960,10 +960,10 @@ FLAT, STEP, CREEP = 0.006, 0.025, 0.0006      # a hoof this low that goes this f
 HEAD = ("Neck2", "Head", "Ear", "eyelid")
 
 
-def _parts(skin):
+def _parts(skin, paws):
     """{what a lift is called: which vertices ask for it}."""
     names = [skin.names[i] if i < len(skin.names) else "" for i in skin.dominant]
-    groups = {f"{foot}_up": [n == foot for n in names] for foot in FEET}
+    groups = {f"{foot}_up": [n == paws[foot] for n in names] for foot in FEET}
     groups["neck_up"] = [n.startswith(HEAD) for n in names]
     groups["udder_up"] = [n == "Udder" for n in names]
     groups["body_up"] = [not any(g[i] for g in groups.values()) for i in range(len(names))]
@@ -1030,7 +1030,8 @@ def _lifts(key, rig):
     if at in _SOLVED:
         return _SOLVED[at]
     skin = gallop.legs_of(rig).skin
-    parts = _parts(skin)
+    m = measures(rig)
+    parts = _parts(skin, {foot: m.legs[foot]["chain"][2] for foot in FEET})
     soles = _soles_down(skin, parts)
     seconds = dict(zip(("down", "rest", "up"), SPECIES[key]["seconds"]))
     reach = rig.data.bones["Head"].tail_local - rig.data.bones["Neck1"].head_local
