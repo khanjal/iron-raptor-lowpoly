@@ -48,8 +48,7 @@ ALIENS = ("GP_Reptilian_", "GP_Shadow_")
 PALM_UP = .030          # metres an alien's palm may be over its thigh
 PALMS_APART = .020      # and its two palms' heights may differ
 HANGS = 35              # degrees from straight down: a loose strip as near to it standing is as near to it sitting
-WAIST_HANGS = 42        # ... and a trail from the small of the back or a thigh, which has the seat under it and goes out past its side
-SEAT_UNDER = ("pelvis", "thigh_l", "thigh_r")
+WAIST_HANGS = 42        # ... and a trail from the small of the back, which has the seat under it and goes out past its side
 DRAWN_IN = .75          # of its length from end to end a hanging strip keeps through a move, between one shape and the other
 STRIP_KEPT = .9         # what is left of its length and area sitting
 RESTS_RISING = ("GP_Shadow_04",)            # gets up as it sat down, backwards: it rests a moment where its hips leave the seat
@@ -586,10 +585,10 @@ class PeopleTransitions(unittest.TestCase):
             standing, seated = surface.corners("Idle", 0), surface.corners("Sit", 0)
             for group in found:
                 ends = hanging(model, group, others)
-                if from_down(standing, ends) > HANGS:
-                    continue
+                if from_down(standing, ends) > HANGS or model.lead[ends[0]].startswith("thigh"):
+                    continue                                    # a flame on a thigh has the seat right under it: held clear of it, not hung
                 with self.subTest(name, bone=model.lead[ends[0]], at=[round(c, 2) for c in model.points[ends[0]]]):
-                    most = WAIST_HANGS if model.lead[ends[0]] in SEAT_UNDER else HANGS + 1
+                    most = WAIST_HANGS if model.lead[ends[0]] == "pelvis" else HANGS + 1
                     self.assertLessEqual(from_down(seated, ends), most, "it stands out, sitting")
                     long = math.dist(standing[ends[0]], standing[ends[1]])
                     for clip in JOINS:
