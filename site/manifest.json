@@ -496,7 +496,14 @@
     "Idle",
     "Walk",
     "Graze",
-    "Run"
+    "Run",
+    "LieDown",
+    "Sleep",
+    "GetUp"
+   ],
+   "once": [
+    "LieDown",
+    "GetUp"
    ],
    "gaits": {
     "Run": {
@@ -613,7 +620,14 @@
     "Idle",
     "Walk",
     "Graze",
-    "Run"
+    "Run",
+    "LieDown",
+    "Sleep",
+    "GetUp"
+   ],
+   "once": [
+    "LieDown",
+    "GetUp"
    ],
    "gaits": {
     "Run": {
@@ -831,7 +845,14 @@
     "Idle",
     "Walk",
     "Graze",
-    "Run"
+    "Run",
+    "LieDown",
+    "Sleep",
+    "GetUp"
+   ],
+   "once": [
+    "LieDown",
+    "GetUp"
    ],
    "gaits": {
     "Run": {
@@ -966,7 +987,14 @@
     "Idle",
     "Walk",
     "Root",
-    "Run"
+    "Run",
+    "LieDown",
+    "Sleep",
+    "GetUp"
+   ],
+   "once": [
+    "LieDown",
+    "GetUp"
    ],
    "gaits": {
     "Run": {
@@ -1070,7 +1098,14 @@
     "Idle",
     "Walk",
     "Graze",
-    "Run"
+    "Run",
+    "LieDown",
+    "Sleep",
+    "GetUp"
+   ],
+   "once": [
+    "LieDown",
+    "GetUp"
    ],
    "gaits": {
     "Run": {

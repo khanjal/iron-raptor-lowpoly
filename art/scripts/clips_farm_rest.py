@@ -1,0 +1,574 @@
+"""The farm animals' resting clips (tools/build_site_assets.py adds them after their own clips): LieDown (once, from the standing Idle pose to
+the sleeping one), Sleep (a loop, on the breastbone, slightly on one hip) and GetUp (once, back to Idle), for the cow, horse, goat, sheep and pig.
+
+Each species is a row of SPECIES: the order it goes down and gets up in (the times in DOWN and UP), how it lies, and how long each clip lasts.
+The lying pose is measured from the rig: the trunk is dropped (and tipped) until the breast and the belly are on the floor, the legs are folded
+to the floor, and the neck is bent until the muzzle rests on it. A moving pose is a table of numbers (a "state") mixed between keys and posed by
+build(). Legs are worked as two angles each, seen from the side (the upper bone and the lower, from straight down, positive forward), so that
+a planted leg and a folded one can be mixed, and a knee or hock is kept on top of the floor.
+
+The cattle and the pig go down front first; the cow, goat and sheep get up hind end first, the horse and the pig front first (the pig sits on
+its haunches on the way). Lengths are metres, angles degrees (positive pitch lowers the front), times shares of the clip.
+"""
+
+import functools
+import math
+
+from mathutils import Matrix, Vector
+
+import clip_gallop as gallop
+import clip_kit as kit
+import clips_dog_rest as dog
+import clips_wild
+
+FRONT = ("LF", "RF")
+HIND = ("LH", "RH")
+FEET = gallop.FEET
+TRUNK = ("Hips", "Spine", "Chest")
+TAIL = clips_wild.TAIL
+RATE = 60
+BREATHS = 2
+SPECIES = {
+    # fold: per leg (dx of the middle joint from the leg's top, m; dx of the hoof from the middle joint, m; the lower bone's angle from straight
+    # down, positive forward). The upper bone's angle is whatever puts the middle joint on the floor.
+    "cow": {"step": 1.0, "seconds": (3.6, 7.0, 3.6), "order": "cattle", "roll": 18.0, "back": 0.0, "knee": 0.075, "hock": 0.09,
+            "fold": {"LF": (0.0, -0.005, -97.0), "RF": (0.01, 0.005, -97.0), "LH": (-0.07, -0.08, 94.0), "RH": (-0.17, -0.05, 96.0)},
+            "gaze": -52.0, "split": 0.55, "yaw": -23.0, "udder": True, "breath": 0.016},
+    "horse": {"step": 1.1, "seconds": (3.4, 7.0, 3.0), "order": "horse", "roll": 14.0, "back": 0.0, "knee": 0.06, "hock": 0.075,
+              "fold": {"LF": (0.0, 0.01, -97.0), "RF": (0.01, -0.01, -97.0), "LH": (-0.07, -0.08, 94.0), "RH": (-0.17, -0.05, 96.0)},
+              "gaze": -48.0, "split": 0.55, "yaw": -8.0, "udder": False, "breath": 0.014},
+    "goat": {"step": 0.45, "seconds": (2.4, 7.0, 2.3), "order": "cattle", "roll": 14.0, "back": 0.0, "knee": 0.04, "hock": 0.045,
+             "fold": {"LF": (0.0, 0.02, -97.0), "RF": (0.005, -0.02, -97.0), "LH": (-0.035, -0.045, 94.0), "RH": (-0.09, -0.028, 96.0)},
+             "gaze": -30.0, "split": 0.55, "yaw": -14.0, "udder": False, "breath": 0.016},
+    "sheep": {"swing": 45.0, "tail_held": 0.36, "step": 0.4, "seconds": (2.4, 7.0, 2.3), "order": "cattle", "roll": 12.0, "back": 0.0, "knee": 0.045, "hock": 0.045,
+              "fold": {"LF": (0.0, 0.052, -97.0), "RF": (0.005, -0.052, -97.0), "LH": (-0.035, -0.045, 94.0), "RH": (-0.09, -0.028, 96.0)},
+              "gaze": -45.0, "split": 0.55, "yaw": -14.0, "udder": False, "breath": 0.016},
+    "pig": {"step": 0.4, "seconds": (2.6, 7.0, 2.4), "order": "pig", "roll": 12.0, "back": 0.0, "knee": 0.055, "hock": 0.055,
+            "fold": {"LF": (0.0, 0.02, -97.0), "RF": (0.005, -0.02, -97.0), "LH": (-0.05, -0.05, 94.0), "RH": (-0.11, -0.03, 96.0)},
+            "gaze": -25.0, "yaw": -12.0, "udder": False, "breath": 0.016},
+}
+_STATES = {}
+_MEASURES = {}
+
+
+# ===== the rig's measures =========================================================================================
+
+def _units(rig, metres):
+    return metres / rig.matrix_world.to_scale().z
+
+
+def _lowest(rig, legs, bones=None):
+    return _units(rig, legs.skin.lowest(bones))
+
+
+class Measures:
+    """What a rig's pose needs: the trunk's vertices (front and back halves, for resting them on the floor) and the legs' lengths."""
+
+    def __init__(self, rig, legs):
+        kit.reset(rig)
+        skin = legs.skin
+        names = skin.names
+        lead = [names[i] for i in skin.dominant]
+        co = skin.co[:, :3]
+        belly = min(co[i][2] for i, bone in enumerate(lead) if bone == "Spine")
+        trunk = [bone in TRUNK or "Upper_" in bone for bone in lead]
+        top = rig.data.bones
+        self.shoulder = (top["FrontUpper_L"].head_local + top["FrontUpper_R"].head_local) / 2
+        self.hip = (top["HindUpper_L"].head_local + top["HindUpper_R"].head_local) / 2
+        middle = (self.shoulder.y + self.hip.y) / 2
+        import numpy as np
+        self.front = np.array([t and co[i][1] < middle for i, t in enumerate(trunk)]) & skin.plain
+        self.back = np.array([t and co[i][1] >= middle for i, t in enumerate(trunk)]) & skin.plain
+        self.length = abs(self.shoulder.y - self.hip.y)
+        self.udder_low = min((co[i][2] for i, bone in enumerate(lead) if bone == "Udder"), default=None)
+        self.belly = belly
+        self.legs = {}
+        for foot in FEET:
+            upper, lower, paw = legs.feet[foot]["chain"]
+            heads = [top[n].head_local.copy() for n in (upper, lower, paw)]
+            self.legs[foot] = {"chain": (upper, lower, paw), "L1": (heads[1] - heads[0]).length, "L2": (heads[2] - heads[1]).length,
+                               "ankle": heads[2], "rest": heads}
+
+    def lows(self, skin):
+        z = skin.world()[:, 2]
+        return float(z[self.front].min()), float(z[self.back].min())
+
+
+def measures(rig):
+    key = (rig.name, rig.as_pointer())
+    if key not in _MEASURES:
+        _MEASURES[key] = Measures(rig, gallop.legs_of(rig))
+    return _MEASURES[key]
+
+
+# ===== posing a state =============================================================================================
+
+def _body(rig, m, s):
+    """The trunk: the shoulders `fd` and the hips `hd` lower than standing (the trunk is tipped by the difference), moved `back` and rolled
+    onto the left hip by `roll` degrees."""
+    pitch = math.degrees(math.atan2(s["fd"] - s["hd"], m.length))
+    clips_wild.hips_about(rig, m.hip, pitch, (0.0, _units(rig, s["back"]), -_units(rig, s["hd"])))
+    if s["roll"]:
+        kit.turn(rig, "Hips", y=s["roll"])
+    if s["flex"]:
+        kit.turn(rig, "Chest", x=s["flex"])
+    return pitch
+
+
+def _from_down(vector):
+    """The angle of a direction from straight down, positive forward (-Y), seen from the side."""
+    return math.degrees(math.atan2(-vector.y, -vector.z))
+
+
+def _direction(angle, length):
+    """A side-plane step of `length` at `angle` from straight down, positive forward."""
+    a = math.radians(angle)
+    return Vector((0.0, -math.sin(a) * length, -math.cos(a) * length))
+
+
+def _planted_angles(info, top, ankle, hind):
+    """The upper and lower angles of a leg from `top` to `ankle`, the knee bent forward and the hock back."""
+    l1, l2 = info["L1"], info["L2"]
+    reach = ankle - top
+    d = min(max(math.hypot(reach.y, reach.z), abs(l1 - l2) * 1.001), (l1 + l2) * 0.999)
+    line = _from_down(reach)
+    bend = math.degrees(math.acos(max(-1.0, min(1.0, (l1 * l1 + d * d - l2 * l2) / (2 * l1 * d)))))
+    a = line - bend if hind else line + bend
+    middle = top + _direction(a, l1)
+    return a, _from_down(ankle - middle)
+
+
+def _folded(rig, info, sp, s, foot, top, planted, a, c):
+    """The two angles, the middle joint and the hoof joint of a leg `w` of the way from planted to folded, the joints held on top of the floor."""
+    hind, w, l1, l2 = foot in HIND, s[f"{foot}_w"], info["L1"], info["L2"]
+    dx_fold, dxf_fold, c_fold = sp["fold"][foot]
+    radius = _units(rig, sp["hock" if hind else "knee"] + s[f"{foot}_rise"])
+    dx = (info["rest"][1].x - info["rest"][0].x) * (1 - w) + _units(rig, dx_fold) * w
+    dxf = (info["rest"][2].x - info["rest"][1].x) * (1 - w) + _units(rig, dxf_fold) * w
+    short1, short2 = math.sqrt(max(1e-9, l1 * l1 - dx * dx)), math.sqrt(max(1e-9, l2 * l2 - dxf * dxf))
+    # the knee or hock on the floor, wherever the shoulder or hip is: the knee as far forward as it must be, the hock as far back
+    on_floor = math.degrees(math.acos(max(-1.0, min(1.0, (top.z - radius) / short1))))
+    a, c = a + (on_floor * (-1.0 if hind else 1.0) - a) * w, c + (c_fold - c) * w
+    least = max(-1.0, min(1.0, (top.z - radius) / short1))
+    if math.cos(math.radians(a)) > least:
+        a = math.degrees(math.acos(least)) * (-1.0 if hind else 1.0)
+    middle = top + _direction(a, short1)
+    middle.x = top.x + dx
+    floor = min(radius, planted.z + (radius - planted.z) * w)
+    limit = max(-1.0, min(1.0, (middle.z - floor) / short2))
+    if math.cos(math.radians(c)) > limit:
+        c = math.degrees(math.acos(limit)) * (1.0 if hind else -1.0)
+    c = max(c, a) if hind else min(c, a)                        # a knee bends forward, a hock back, whatever was held off the floor
+    ankle = middle + _direction(c, short2)
+    beside = top.x + _units(rig, dx_fold + dxf_fold)               # to the side only as far as it is folded: a hoof coming to stand arrives where it stands
+    ankle.x = planted.x + (beside - planted.x) * w
+    return a, c, middle, ankle
+
+
+def _leg(rig, legs, m, sp, s, foot):
+    """One leg: planted at its rest place (moved by the state's offsets), folded to the floor, or between the two by `w`."""
+    info, hind = m.legs[foot], foot in HIND
+    upper, lower, paw = info["chain"]
+    kit.update()
+    top = rig.pose.bones[upper].head.copy()
+    w, l1, l2 = s[f"{foot}_w"], info["L1"], info["L2"]
+    step = sp["step"]                                                                        # the keys are written for a cow's legs
+    planted = info["ankle"] + Vector((0.0, _units(rig, s[f"{foot}_y"] * step), _units(rig, s[f"{foot}_up"] * step)))
+    a, c = _planted_angles(info, top, planted, hind)
+    if w > 0.0:
+        a, c, middle, ankle = _folded(rig, info, sp, s, foot, top, planted, a, c)
+    else:                                                                   # a planted hoof goes exactly where it stands
+        middle, ankle = top + _direction(a, math.sqrt(max(1e-9, l1 * l1 - (info["rest"][1].x - info["rest"][0].x) ** 2))), planted.copy()
+        middle.x = info["rest"][1].x + top.x - info["rest"][0].x
+    ankle.z += _units(rig, s[f"{foot}_lift"] * step - s[f"{foot}_drop"] * w)
+    mid = (top + ankle) / 2
+    pole = middle - mid
+    if pole.length < 1e-4:
+        pole = Vector((0.0, 1.0 if hind else -1.0, 0.0))
+    parent = rig.pose.bones[upper].parent                       # plant() reads the pole as at rest, turned with the hips or chest
+    carried = parent.matrix.to_3x3().normalized() @ parent.bone.matrix_local.to_3x3().normalized().inverted()
+    pole = carried.inverted() @ pole
+    turned = -c * w * s[f"{foot}_toe"] + s[f"{foot}_curl"]
+    rotation = Matrix.Rotation(math.radians(turned), 3, "X") @ rig.data.bones[paw].matrix_local.to_3x3()
+    return kit.plant(rig, upper, lower, paw, ankle, foot_rotation=rotation, pole=pole)
+
+
+def _neck(rig, s, pitch):
+    """The neck bent down by `neck` degrees and turned `yaw`, the head left at `gaze` degrees from the level whatever the trunk does."""
+    kit.turn(rig, "Neck1", x=s["neck"] * s["split"], z=s["yaw"])
+    kit.turn(rig, "Neck2", x=s["neck"] * (1.0 - s["split"]), z=s["yaw"] * 0.5)
+    bone = rig.data.bones["Head"]
+    along = bone.tail_local - bone.head_local
+    rest = math.degrees(math.atan2(along.z, -along.y))
+    level = rest - s["gaze"] - pitch - s["flex"] - s["neck"]
+    kit.turn(rig, "Head", x=level * s["level"])
+
+
+def _tail(rig, s):
+    kit.turn(rig, "Tail1", z=s["swing"])
+    for i, name in enumerate(TAIL):
+        dog._tilt(rig, name, -s[f"tail{i}"])
+
+
+def _ears(rig, s):
+    clips_wild.ears(rig, (s["ear"], 0.0), (s["ear"], 0.0))
+
+
+def _udder(rig, m, s):
+    """The udder pushed up into the belly as far as the floor asks."""
+    if "Udder" not in rig.data.bones:
+        return
+    low = _lowest(rig, gallop.legs_of(rig), ["Udder"])
+    if low < 0.0:
+        kit.turn(rig, "Udder", shift=(0.0, 0.0, -low))
+
+
+def _lids(rig, shut):
+    """Shut both eyelids `shut` of the way, as the farm animals' lids run ("ahead": the slide goes a little ahead of the turn)."""
+    if "eyelid_turn" not in rig:
+        return
+    share = min(1.0, max(0.0, shut))
+    for name in ("eyelid_l", "eyelid_r"):
+        turn = Matrix.Rotation(math.radians(rig["eyelid_turn"] * share), 4, "X")
+        slide = rig.data.bones[name].length * share * share * (3.0 - 2.0 * share)
+        rig.pose.bones[name].matrix_basis = Matrix.Translation((0.0, slide, 0.0)) @ turn
+
+
+def build(rig, sp, s):
+    """Pose the (reset) rig as the state s."""
+    legs, m = gallop.legs_of(rig), measures(rig)
+    pitch = _body(rig, m, s)
+    missed = {foot: _leg(rig, legs, m, sp, s, foot) for foot in FEET}
+    _neck(rig, s, pitch)
+    _tail(rig, s)
+    _ears(rig, s)
+    _udder(rig, m, s)
+    _lids(rig, s["lids"])
+    kit.update()
+    return missed
+
+
+# ===== the standing and lying states ==============================================================================
+
+def _blank():
+    s = dict.fromkeys(("fd", "hd", "back", "roll", "flex", "neck", "yaw", "gaze", "level", "swing", "tail0", "tail1", "tail2", "ear", "lids",
+                       "breath"), 0.0)
+    s["split"] = 0.7
+    for foot in FEET:
+        s.update({f"{foot}_w": 0.0, f"{foot}_y": 0.0, f"{foot}_up": 0.0, f"{foot}_lift": 0.0, f"{foot}_curl": 0.0, f"{foot}_toe": 1.0, f"{foot}_rise": 0.0, f"{foot}_drop": 0.0})
+    return s
+
+
+def _rest_trunk(rig, sp, m, s):
+    """Lower the shoulders and the hips until the front half and the back half of the trunk are on the floor."""
+    legs = gallop.legs_of(rig)
+    for _ in range(40):
+        kit.reset(rig)
+        build(rig, sp, s)
+        front, back = m.lows(legs.skin)
+        if max(abs(front), abs(back)) < 0.0005:
+            break
+        s["fd"] += front * 0.6
+        s["hd"] += back * 0.6
+    kit.reset(rig)
+
+
+def _rest_head(rig, sp, s, floor=0.004):
+    """The neck bent until the muzzle is `floor` metres over the floor (bisection), or as far as it goes."""
+    legs = gallop.legs_of(rig)
+
+    def low(angle):
+        kit.reset(rig)
+        build(rig, sp, dict(s, neck=angle))
+        return legs.skin.lowest(["Head"])
+
+    start, end = -50.0, 110.0
+    step = start
+    while step < end and low(step) > floor:
+        step += 5.0
+    a, b = max(start, step - 5.0), min(step, end)
+    for _ in range(9):
+        middle = (a + b) / 2
+        a, b = (middle, b) if low(middle) > floor else (a, middle)
+    s["neck"] = a
+    kit.reset(rig)
+
+
+def _lay_tail(rig, sp, s):
+    """Each tail bone turned down until it lies on the floor (or as far as it goes), and swung clear of the legs."""
+    legs = gallop.legs_of(rig)
+    s["tail0"] = s["tail1"] = s["tail2"] = 0.0
+    for i, name in enumerate(TAIL):
+        def low(angle, index=i):
+            kit.reset(rig)
+            build(rig, sp, dict(s, **{f"tail{index}": angle}))
+            return legs.skin.lowest(TAIL[index:])
+
+        angle = 0.0
+        while angle < 75.0 and low(angle) > 0.004:
+            angle += 5.0
+        while angle > -40.0 and low(angle) < 0.0:
+            angle -= 2.0
+        s[f"tail{i}"] = angle
+    kit.reset(rig)
+
+
+def lying(rig, key):
+    """The sleeping pose's state, solved once."""
+    at = (rig.name, rig.as_pointer())
+    if at not in _STATES:
+        sp, m = SPECIES[key], measures(rig)
+        s = _blank()
+        s.update({"split": sp.get("split", 0.7), "back": sp["back"], "roll": sp["roll"], "gaze": sp["gaze"], "level": 1.0, "yaw": sp["yaw"], "lids": 1.0, "swing": sp.get("swing", -22.0), "ear": 14.0})
+        for foot in FEET:
+            s[f"{foot}_w"] = 1.0
+        s["fd"] = s["hd"] = m.shoulder.z - m.belly
+        _rest_trunk(rig, sp, m, s)
+        kit.reset(rig)
+        build(rig, sp, s)
+        print("REPORT %s trunk rests: front %.3f, back %.3f" % (rig.name, *m.lows(gallop.legs_of(rig).skin)))
+        kit.reset(rig)
+        _rest_head(rig, sp, s)
+        print(f"REPORT {rig.name} lying: shoulders {s['fd']:.2f} m down, hips {s['hd']:.2f}, neck bent {s['neck']:.0f} deg")
+        _lay_tail(rig, sp, s)
+        kit.reset(rig)
+        before = (s["fd"], s["hd"])
+        _clear(rig, sp, s, build(rig, sp, s))
+        _rest_trunk(rig, sp, m, s)                             # a leg held up off the floor may have taken the breast with it
+        _clear(rig, sp, s, build(rig, sp, s))                  # baked in: the lying pose is the same for Sleep and for the clips into and out of it
+        for _ in range(4):                                     # a folded hoof rests on the floor, it does not hang over it
+            legs = gallop.legs_of(rig)
+            kit.reset(rig)
+            build(rig, sp, s)
+            high = {foot: legs.skin.lowest([legs.feet[foot]["chain"][2]]) for foot in FEET}
+            if max(high.values()) <= 0.004:
+                break
+            for foot, over in high.items():
+                if over > 0.004:
+                    s[f"{foot}_drop"] += over - 0.002
+            kit.reset(rig)
+            _clear(rig, sp, s, build(rig, sp, s))
+        kit.reset(rig)
+        build(rig, sp, s)
+        print("REPORT", rig.name, "hooves over the floor", {f: round(float(gallop.legs_of(rig).skin.lowest([gallop.legs_of(rig).feet[f]["chain"][2]])), 3) for f in FEET})
+        print("REPORT %s trunk lifted clearing: %.3f, %.3f" % (rig.name, before[0] - s["fd"], before[1] - s["hd"]))
+        kit.reset(rig)
+        _STATES[at] = s
+    return _STATES[at]
+
+
+# ===== the ways down and up =======================================================================================
+# A key is (time, {field: (share of the lying state, or an added amount)}). Fields not named stay as they were at the key before; "share"
+# fields are shares of the way from standing to lying, the others are added amounts.
+
+SHARED = ("fd", "hd", "back", "roll", "neck", "yaw", "gaze", "level", "swing", "tail0", "tail1", "tail2", "ear", "lids",
+          "LF_w", "RF_w", "LH_w", "RH_w")
+
+
+def _both(name, value, feet=FRONT):
+    return {f"{foot}_{name}": value for foot in feet}
+
+
+def _keys(order, way):
+    """The keys of a way down ("down") or up ("up"), for one order of going down and getting up."""
+    front_w = functools.partial(_both, "w")
+    if way == "down":
+        lower = [(0.00, {}), (0.14, {"neck": 0.08, "level": 0.5, "gaze": 0.2})]
+        knees = [(0.28, {**front_w(0.45), "fd": 0.6, "neck": 0.05}),
+                 (0.40, {**front_w(1.0), "fd": 0.95, "hd": 0.05, "neck": 0.08, "back": 0.25, "tail0": 0.2})]
+        rump = [(0.60, {"hd": 0.45, "roll": 0.25, **front_w(0.55, HIND), "LH_lift": 0.05, "RH_lift": 0.05, "back": 0.6, "tail0": 0.5}),
+                (0.76, {"level": 1.0, "hd": 0.95, "fd": 1.0, "roll": 0.9, **front_w(1.0, HIND), "LH_lift": 0.0, "RH_lift": 0.0, "back": 1.0, "tail0": 1.0, "tail1": 0.7, "tail2": 0.5, "swing": 1.0})]
+        settle = [(0.90, {"hd": 1.0, "roll": 1.0, "neck": 0.9, "tail1": 1.0, "tail2": 1.0, "ear": 1.0, "yaw": 0.8, "gaze": 1.0, "lids": 0.55}),
+                  (1.00, {"neck": 1.0, "yaw": 1.0, "lids": 1.0, "gaze": 1.0})]
+        if order == "horse":
+            # feet together under it, then the knees, then the hindquarters
+            lower = [(0.00, {}), (0.07, {"neck": 0.2, "gaze": 0.3, "level": 1.0, "LH_y": -0.06, "LH_lift": 0.09, "RF_y": 0.04, "RF_lift": 0.07}),
+                     (0.14, {"LH_y": -0.12, "LH_lift": 0.0, "RF_y": 0.08, "RF_lift": 0.0}),
+                     (0.21, {"RH_y": -0.06, "RH_lift": 0.09, "LF_y": 0.04, "LF_lift": 0.07}),
+                     (0.28, {"RH_y": -0.12, "RH_lift": 0.0, "LF_y": 0.08, "LF_lift": 0.0, "neck": 0.25})]
+            knees = [(0.42, {**front_w(0.55), "fd": 0.45, "neck": 0.45}),
+                     (0.56, {**front_w(1.0), "fd": 0.92, "hd": 0.08, "neck": 0.40, "back": 0.25})]
+            rump = [(0.68, {"hd": 0.5, "roll": 0.25, **front_w(0.55, HIND), "LH_lift": 0.05, "RH_lift": 0.05, "back": 0.65, "tail0": 0.5}),
+                    (0.82, {"hd": 0.96, "fd": 1.0, "roll": 0.9, **front_w(1.0, HIND), "LH_lift": 0.0, "RH_lift": 0.0, "back": 1.0, "tail0": 1.0, "tail1": 0.8, "tail2": 0.6, "swing": 1.0})]
+            settle = [(0.93, {"hd": 1.0, "roll": 1.0, "neck": 0.9, "tail1": 1.0, "tail2": 1.0, "ear": 1.0, "yaw": 0.8, "gaze": 1.0, "lids": 0.6}),
+                      (1.00, {"neck": 1.0, "yaw": 1.0, "lids": 1.0, "gaze": 1.0})]
+        return lower + knees + rump + settle
+    # up, from the lying state (all shares 1) to standing (all 0)
+    wake = [(0.00, {}), (0.08, {"lids": 0.0}), (0.18, {"neck": 0.2, "yaw": 0.0, "gaze": 0.3, "ear": 0.0})]
+    if order == "cattle":
+        # a lunge forward, the hind end up while the knees stay down, then the front legs one at a time
+        hind = [(0.30, {"neck": 0.15, "gaze": 0.0, "level": 0.3, "roll": 0.4, "back": 0.6, **front_w(0.55, HIND), "LH_lift": 0.05, "RH_lift": 0.05, "swing": 0.3}),
+                (0.44, {"hd": 0.45, "roll": 0.0, **front_w(0.0, HIND), "LH_lift": 0.0, "RH_lift": 0.0, "back": 0.25, "neck": 0.25, "tail0": 0.3, "tail1": 0.0, "tail2": 0.0, "swing": 0.0}),
+                (0.60, {"hd": 0.0, "back": 0.1, "neck": 0.3, "tail0": 0.0})]
+        # one forefoot set on the floor ahead, the shoulders up onto it, the other one, then each stepped back to its place
+        front = [(0.69, {"LF_w": 0.0, "LF_y": -0.22, "LF_lift": 0.2, "neck": 0.45}),
+                 (0.74, {"LF_lift": 0.0, "fd": 0.62}),
+                 (0.82, {"RF_w": 0.0, "RF_y": -0.22, "RF_lift": 0.2, "fd": 0.3, "neck": 0.3}),
+                 (0.88, {"RF_lift": 0.0, "fd": 0.17, "back": 0.0, "neck": 0.1}),
+                 (0.91, {"LF_y": -0.11, "LF_lift": 0.22}),
+                 (0.94, {"LF_y": 0.0, "LF_lift": 0.0, "RF_y": -0.11, "RF_lift": 0.22}),
+                 (0.95, {"RF_y": 0.0, "RF_lift": 0.0, "fd": 0.0}),
+                 (1.00, {"fd": 0.0, "neck": 0.0, "gaze": 0.0, "level": 0.0})]
+    elif order == "horse":
+        # both forelegs stretched out ahead, the chest up on them, the hind hooves gathered under and a push from behind
+        hind = [(0.28, {**front_w(0.45), **_both("y", -0.1), **_both("lift", 0.14), "roll": 0.5, "neck": 0.05}),
+                (0.40, {**front_w(0.0), **_both("y", -0.18), **_both("lift", 0.0), "fd": 0.62, "roll": 0.35, "neck": -0.1}),
+                (0.52, {"fd": 0.24, "roll": 0.2, "neck": -0.15, "back": 0.9})]
+        front = [(0.62, {**front_w(0.0, HIND), "LH_lift": 0.05, "RH_lift": 0.05, "hd": 0.75, "roll": 0.0, "fd": 0.2, "tail0": 0.5, "tail1": 0.2, "tail2": 0.0, "swing": 0.0}),
+                 (0.68, {"LH_lift": 0.0, "RH_lift": 0.0}),
+                 (0.82, {"hd": 0.0, "fd": 0.16, "back": 0.0, "neck": 0.2, "tail0": 0.0, "tail1": 0.0}),
+                 (0.87, {"LF_y": -0.13, "LF_lift": 0.2}),
+                 (0.91, {"LF_y": 0.0, "LF_lift": 0.0, "RF_y": -0.13, "RF_lift": 0.2}),
+                 (0.94, {"RF_y": 0.0, "RF_lift": 0.0, "neck": 0.0, "fd": 0.0}),
+                 (1.00, {"gaze": 0.0, "level": 0.0, "fd": 0.0})]
+    else:
+        # the pig: forelegs out, sitting on its haunches, then the hind end
+        hind = [(0.30, {**front_w(0.45), "roll": 0.6, "neck": 0.15}),
+                (0.46, {**front_w(0.0), "fd": 0.02, "roll": 0.3, "neck": -0.1}),
+                (0.56, {"fd": 0.0, "roll": 0.0, "neck": -0.1})]
+        front = [(0.72, {"hd": 0.55, **front_w(0.5, HIND), "LH_lift": 0.04, "RH_lift": 0.04, "back": 0.5, "tail0": 0.4, "tail1": 0.0, "tail2": 0.0, "swing": 0.0}),
+                 (0.88, {"hd": 0.0, **front_w(0.0, HIND), "LH_lift": 0.0, "RH_lift": 0.0, "back": 0.0, "tail0": 0.0}),
+                 (1.00, {"neck": 0.0, "gaze": 0.0, "level": 0.0})]
+    return wake + hind + front
+
+
+def _table(order, way, lie):
+    """[(time, state)] of a way: the keys' shares turned into the values of the pose."""
+    base = _blank()
+    base["split"] = lie["split"]
+    base.update({f"{foot}_drop": lie[f"{foot}_drop"] for foot in FEET})
+    start = dict(base, **{k: lie[k] for k in lie}) if way == "up" else base
+    shares = {name: (1.0 if way == "up" else 0.0) for name in SHARED}
+    held = {k: v for k, v in start.items()}
+    out = []
+    for time, changes in _keys(order, way):
+        for name, value in changes.items():
+            if name in shares:
+                shares[name] = value
+            else:
+                held[name] = value
+        state = dict(held)
+        for name in SHARED:
+            state[name] = base[name] + (lie[name] - base[name]) * shares[name]
+        out.append((time, state))
+    if way == "down":
+        out[-1] = (out[-1][0], dict(lie))                  # the last key is the lying pose itself, with the last touches it was given
+    return out
+
+
+def _state_at(table, t):
+    names = table[0][1].keys()
+    values = kit.curve(t, [(time, tuple(state[n] for n in names)) for time, state in table])
+    return dict(zip(names, values))
+
+
+# ===== the clips ==================================================================================================
+
+def _clear_legs(rig, legs, sp, s, missed, late):
+    """Hold up a folded leg that is under the floor; where a planted hoof is out of its leg's reach, or a leg under the floor will not come up, let
+    the shoulders or the hips give. Whether anything changed."""
+    found = False
+    for foot in FEET:
+        end = "fd" if foot in FRONT else "hd"
+        if s[f"{foot}_w"] <= 0.0 and s[f"{foot}_lift"] <= 0.02 and missed[foot] > 0.002:
+            s[end] += missed[foot] * 1.5
+            found = True
+        paw = -legs.skin.lowest([legs.feet[foot]["chain"][2]])
+        if paw > 0.0015:                                    # a hoof turned on its toe: lift it, holding its joint up does not move it
+            s[f"{foot}_lift"] += paw / sp["step"]
+            found = True
+        under = -legs.skin.lowest(list(legs.feet[foot]["chain"]))
+        if under > 0.001:
+            s[f"{foot}_rise"] += under
+            if s[f"{foot}_w"] < 0.5 or (late and under > 0.004):
+                s[end] -= under * 0.5
+            found = True
+    return found
+
+
+def _clear_rest(legs, s):
+    """Raise a head or a tail that is under the floor, and lift a trunk that is. Whether anything changed."""
+    found = False
+    if -legs.skin.lowest(["Head"]) > 0.001:
+        s["neck"] -= 4.0
+        found = True
+    if -legs.skin.lowest(list(TAIL)) > 0.001:
+        s["tail0"] -= 3.0
+        s["tail1"] -= 3.0
+        found = True
+    under = -legs.skin.lowest(list(TRUNK))
+    if under > 0.001:
+        s["fd"] -= under
+        s["hd"] -= under
+        found = True
+    return found
+
+
+def _clear(rig, sp, s, missed):
+    """Posed, a part may be a little under the floor between two good poses, or a hoof out of reach: put that right and pose again. Changes s."""
+    legs = gallop.legs_of(rig)
+    for turn in range(24):
+        found = _clear_legs(rig, legs, sp, s, missed, turn > 5)
+        found = _clear_rest(legs, s) or found
+        if not found:
+            under = -legs.skin.lowest(None)
+            if -0.008 <= under <= 0.001:                # something is on the floor and nothing under it
+                return
+            s["fd"] -= under
+            s["hd"] -= under
+        kit.reset(rig)
+        missed = build(rig, sp, s)
+
+
+def _idle(rig):
+    """The standing pose the clips start and end on."""
+    return kit.clip_pose(rig, "Idle", 0.0)
+
+
+def _blend_idle(rig, idle, share):
+    if share <= 0.0:
+        return
+    clips_wild.blend(rig, idle, share)
+
+
+def moving(way, key, rig, t):
+    sp = SPECIES[key]
+    lie = lying(rig, key)
+    s = _state_at(_table(sp["order"], way, lie), t)
+    if way == "up" and "tail_held" in sp:                      # this tail stays where it lies until the hind legs are out from beside it
+        s["swing"] = lie["swing"] * (1.0 - gallop.smooth((t - sp["tail_held"]) / 0.15))
+    idle = _idle(rig)
+    kit.reset(rig)
+    _clear(rig, sp, s, build(rig, sp, s))
+    standing = 1.0 - gallop.smooth(t / 0.05) if way == "down" else gallop.smooth((t - 0.95) / 0.05)
+    _blend_idle(rig, idle, standing)
+
+
+def _breathe(rig, rise):
+    """The ribs and back rise; the belly, legs and head stay."""
+    kit.turn(rig, "Spine", shift=(0.0, 0.0, rise))
+    for name in ("FrontUpper_L", "FrontUpper_R", "Neck1"):
+        kit.turn(rig, name, shift=(0.0, 0.0, -rise))
+
+
+def sleep(key, rig, t):
+    sp = SPECIES[key]
+    s = dict(lying(rig, key))
+    _clear(rig, sp, s, build(rig, sp, s))                      # the same last touches as LieDown's last key gets, so that the clips join
+    rise = sp["breath"] * (0.5 - 0.5 * math.cos(2 * math.pi * BREATHS * t))
+    _breathe(rig, _units(rig, rise))
+
+
+def _table_of(key):
+    down, rest, up = SPECIES[key]["seconds"]
+    return {
+        "LieDown": (functools.partial(moving, "down", key), down, RATE, False),
+        "Sleep": (functools.partial(sleep, key), rest, RATE, True),
+        "GetUp": (functools.partial(moving, "up", key), up, RATE, False),
+    }
+
+
+def add(key, rig):
+    """Key a farm animal's resting clips (any other animal is left as it was)."""
+    if key in SPECIES:
+        clips_wild.add(key, rig, {key: _table_of(key)})
