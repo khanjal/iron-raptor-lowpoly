@@ -565,6 +565,8 @@ def _rest_hands(rig, gp, found):
         if worst <= BELLY:
             break
     _, found["lean"], found["arm"], found["depth"] = best
+    if rig.get("curl_fingers"):
+        grey_seat.curl_fingers(rig, gp, found, arms.body)
 
 
 def _place_hand(rig, gp, found, arms, n):

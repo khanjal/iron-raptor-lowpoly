@@ -172,10 +172,15 @@ def lap_hands(rig, gp, found, arms):
             found["depth"][n] = depth
             depth -= (_palm_gap(rig, gp, found, arms.body, side) - PALM_ON) / rig.scale.x
         found["depth"][n] = depth
+    curl_fingers(rig, gp, found, arms.body)
+
+
+def curl_fingers(rig, gp, found, body):
+    """Bend each finger of both hands, lying where found has them, until it rests on what is under it."""
     found["curl"] = [{}, {}]
     for n, side in enumerate("lr"):
         for digit in FINGERS:
-            found["curl"][n][digit] = _curl(rig, gp, found, arms.body, (n, side, digit))
+            found["curl"][n][digit] = _curl(rig, gp, found, body, (n, side, digit))
 
 
 def _curl(rig, gp, found, body, which):

@@ -544,6 +544,7 @@ def assemble(key, coll):
         seat_grey(rig)
     else:
         rig["soft_seat"] = True
+        rig["curl_fingers"] = True
     mesh = body.s.make(pid, coll)
     seat_marks(rig, mesh, body)
     quadruped_rig.bind(mesh, rig)
