@@ -32,19 +32,19 @@ BREATHS = 2
 SPECIES = {
     # fold: per leg (dx of the middle joint from the leg's top, m; dx of the hoof from the middle joint, m; the lower bone's angle from straight
     # down, positive forward). The upper bone's angle is whatever puts the middle joint on the floor.
-    "cow": {"step": 1.0, "seconds": (3.6, 7.0, 4.0), "hind": {"LH": (35.0, 0.85, 0.95), "RH": (58.0, 0.95, 1.05)}, "udder_forward": 0.06, "udder_out": 0.0, "level": 0.065, "order": "cattle", "roll": 15.5, "back": 0.0, "knee": 0.075, "hock": 0.019,
+    "cow": {"step": 1.0, "seconds": (3.6, 7.0, 4.0), "hind": {"LH": (35.0, 0.85, 0.95), "RH": (58.0, 0.95, 1.05)}, "udder_forward": 0.06, "udder_out": 0.0, "level": 0.25, "order": "cattle", "roll": 15.5, "back": 0.0, "knee": 0.075, "hock": 0.019,
             "fold": {"LF": (0.0, 0.02, -97.0), "RF": (0.01, -0.02, -97.0), "LH": (-0.07, -0.08, 94.0), "RH": (-0.17, -0.05, 96.0)},
             "gaze": -52.0, "split": 0.55, "yaw": -23.0, "udder": True, "breath": 0.016},
     "horse": {"step": 1.1, "seconds": (3.4, 7.0, 4.6), "hind": {"LH": (35.0, 0.85, 0.95), "RH": (35.0, 0.95, 1.05)}, "order": "horse", "roll": 14.0, "back": 0.0, "knee": 0.06, "hock": 0.075,
               "fold": {"LF": (0.0, 0.01, -97.0), "RF": (0.01, -0.01, -97.0), "LH": (-0.07, -0.08, 94.0), "RH": (-0.17, -0.05, 96.0)},
               "gaze": -48.0, "split": 0.55, "yaw": -8.0, "udder": False, "breath": 0.014},
-    "goat": {"step": 0.45, "seconds": (2.7, 7.0, 3.4), "hind": {"LH": (40.0, 0.85, 0.95), "RH": (40.0, 0.95, 1.05)}, "order": "cattle", "roll": 14.0, "back": 0.0, "knee": 0.04, "hock": 0.045,
+    "goat": {"step": 0.45, "seconds": (3.2, 7.0, 3.8), "hind": {"LH": (40.0, 0.85, 0.95), "RH": (40.0, 0.95, 1.05)}, "order": "cattle", "roll": 14.0, "back": 0.0, "knee": 0.04, "hock": 0.045,
              "fold": {"LF": (0.0, 0.02, -97.0), "RF": (0.005, -0.02, -97.0), "LH": (-0.035, -0.045, 94.0), "RH": (-0.09, -0.028, 96.0)},
              "gaze": -30.0, "split": 0.55, "yaw": -14.0, "udder": False, "breath": 0.016},
-    "sheep": {"swing": 0.0, "tail_held": 0.2, "tail_up": 50.0, "step": 0.4, "seconds": (2.7, 7.0, 3.4), "hind": {"LH": (40.0, 0.55, 0.62), "RH": (40.0, 0.62, 0.68)}, "order": "cattle", "roll": 12.0, "back": 0.0, "knee": 0.045, "hock": 0.045, "settle": 0.002,
+    "sheep": {"swing": 0.0, "tail_held": 0.2, "tail_up": 50.0, "step": 0.4, "seconds": (3.2, 7.0, 3.8), "hind": {"LH": (40.0, 0.42, 0.5), "RH": (40.0, 0.48, 0.55)}, "order": "cattle", "roll": 12.0, "back": 0.0, "knee": 0.045, "hock": 0.045, "settle": 0.002,
               "fold": {"LF": (0.0, 0.052, -97.0), "RF": (0.005, -0.052, -97.0), "LH": (-0.035, -0.045, 94.0), "RH": (-0.09, -0.028, 96.0)},
               "gaze": -45.0, "split": 0.55, "yaw": -14.0, "udder": False, "breath": 0.016},
-    "pig": {"level": 0.055, "step": 0.4, "seconds": (2.6, 7.0, 3.0), "hind": {"LH": (40.0, 0.75, 0.85), "RH": (40.0, 0.75, 0.85)}, "order": "pig", "roll": 12.0, "back": 0.0, "knee": 0.055, "hock": 0.035,
+    "pig": {"level": 0.2, "step": 0.4, "seconds": (2.6, 7.0, 3.0), "hind": {"LH": (40.0, 0.75, 0.85), "RH": (40.0, 0.75, 0.85)}, "order": "pig", "roll": 12.0, "back": 0.0, "knee": 0.055, "hock": 0.035,
             "fold": {"LF": (0.0, 0.02, -97.0), "RF": (0.005, -0.02, -97.0), "LH": (-0.05, -0.05, 94.0), "RH": (-0.11, -0.03, 96.0)},
             "gaze": -25.0, "yaw": -12.0, "udder": False, "breath": 0.016},
 }
@@ -577,7 +577,7 @@ def _keys(order, way):
         # one forefoot set on the floor ahead, the shoulders up onto it, the other one, then each stepped back to its place
         front = [(0.72, {"LF_w": 0.0, "LF_y": -0.26, "LF_lift": 0.12, "neck": 0.45, "fd": 0.8}),
                  (0.765, {"LF_lift": 0.0, "fd": 0.62}),
-                 (0.825, {"RF_w": 0.0, "RF_y": -0.22, "RF_lift": 0.15, "fd": 0.3, "neck": 0.3}),
+                 (0.825, {"RF_w": 0.0, "RF_y": -0.22, "RF_lift": 0.12, "fd": 0.3, "neck": 0.3}),
                  (0.865, {"RF_lift": 0.0, "fd": 0.17, "back": 0.0, "neck": 0.1}),
                  (0.89, {"LF_y": -0.11, "LF_lift": 0.12}),
                  (0.915, {"LF_y": 0.0, "LF_lift": 0.0}),
