@@ -33,7 +33,7 @@ BREATHS = 2
 SPECIES = {
     # fold: per leg (dx of the middle joint from the leg's top, m; dx of the hoof from the middle joint, m; the lower bone's angle from straight
     # down, positive forward). The upper bone's angle is whatever puts the middle joint on the floor.
-    "cow": {"step": 1.0, "seconds": (3.6, 7.0, 4.3), "hind": {"LH": (35.0, 0.85, 0.95), "RH": (58.0, 0.95, 1.05)}, "udder_forward": 0.066, "udder_out": 0.0, "level": 0.065, "order": "cattle", "roll": 15.5, "back": 0.0, "knee": 0.075, "hock": 0.019,
+    "cow": {"step": 1.0, "seconds": (3.6, 7.0, 4.3), "hind": {"LH": (35.0, 0.85, 0.95), "RH": (58.0, 0.95, 1.05)}, "udder_forward": 0.066, "udder_out": -0.012, "level": 0.065, "order": "cattle", "roll": 15.5, "back": 0.0, "knee": 0.075, "hock": 0.019,
             "fold": {"LF": (0.0, 0.02, -97.0), "RF": (0.01, -0.02, -97.0), "LH": (-0.07, -0.08, 94.0), "RH": (-0.17, -0.05, 96.0)},
             "gaze": -52.0, "split": 0.55, "yaw": -23.0, "udder": True, "breath": 0.016},
     "horse": {"step": 1.1, "seconds": (3.4, 7.0, 4.6), "hind": {"LH": (35.0, 0.85, 0.95), "RH": (35.0, 0.95, 1.05)}, "order": "horse", "roll": 14.0, "back": 0.0, "knee": 0.06, "hock": 0.075,
@@ -790,6 +790,19 @@ def _spline(times, values, t):
     return tuple(out)
 
 
+PLANTED = (0.035, 0.012)      # a hoof that would shift no farther than this, along the floor and up (m), has not been picked up: it stays
+
+
+def _plant(rig, records):
+    """From the standing end on, a hoof that a key pose would only nudge is left where it was, so that it does not creep."""
+    along, up = (_units(rig, v) for v in PLANTED)
+    for before, got in zip(records, records[1:]):
+        for foot in FEET:
+            one, two = before[f"{foot}_hoof"], got[f"{foot}_hoof"]
+            if math.dist(one[:2], two[:2]) < along and abs(one[2] - two[2]) < up and not got[f"{foot}_knelt"][0]:
+                got.update({f"{foot}_{part}": before[f"{foot}_{part}"] for part in ("hoof", "turn")})
+
+
 def _keys_solved(way, key, rig):
     """(the key times, the record of each, the lying record) of a way, solved once."""
     at = (rig.name, rig.as_pointer(), way)
@@ -815,6 +828,7 @@ def _keys_solved(way, key, rig):
                     got[name] = tuple(-a for a in got[name])
             times.append(time)
             records.append(got)
+        _plant(rig, records if way == "down" else records[::-1])
         _SOLVED[at] = (times, records, rest)
     return _SOLVED[at]
 
@@ -1002,7 +1016,7 @@ def _curve(rig, key, way, t, more):
 
 # The floor: whatever still dips under it between the key poses is lifted by a curve of its own, which rises and falls over 2 * EASE keys, never
 # on a single one. One curve for the hoofs, one each for the head (by the neck) and the udder, one for everything else (the whole trunk).
-EASE, FOOT_EASE, CLEAR, PASSES, MUZZLE = 12, 7, 0.001, 6, 0.004
+EASE, FOOT_EASE, CLEAR, PASSES, MUZZLE = 12, 10, 0.001, 6, 0.004
 FLAT, STEP, CREEP = 0.006, 0.035, 0.0004      # a hoof this low that goes this far in a key would slide: lift it this high (m)
 HEAD = ("Neck2", "Head", "Ear", "eyelid")
 FORE = ("Chest", "Neck1", "FrontUpper", "FrontLower")
