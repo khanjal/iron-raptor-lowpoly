@@ -332,6 +332,188 @@
    }
   }
  },
+ "GP_Reptilian_01": {
+  "offset": 0.27264,
+  "seat": 0.45,
+  "chair": -0.0925,
+  "dangle": false,
+  "events": {
+   "SitDown": {
+    "seat": 1.0
+   },
+   "StandUp": {
+    "off": 0.68
+   }
+  }
+ },
+ "GP_Reptilian_02": {
+  "offset": 0.29123,
+  "seat": 0.45,
+  "chair": -0.1043,
+  "dangle": false,
+  "events": {
+   "SitDown": {
+    "seat": 1.0
+   },
+   "StandUp": {
+    "off": 0.68
+   }
+  }
+ },
+ "GP_Reptilian_03": {
+  "offset": 0.29586,
+  "seat": 0.45,
+  "chair": -0.0639,
+  "dangle": false,
+  "events": {
+   "SitDown": {
+    "seat": 1.0
+   },
+   "StandUp": {
+    "off": 0.68
+   }
+  }
+ },
+ "GP_Reptilian_04": {
+  "offset": 0.27583,
+  "seat": 0.45,
+  "chair": -0.0785,
+  "dangle": false,
+  "events": {
+   "SitDown": {
+    "seat": 1.0
+   },
+   "StandUp": {
+    "off": 0.68
+   }
+  }
+ },
+ "GP_Reptilian_05": {
+  "offset": 0.30853,
+  "seat": 0.45,
+  "chair": -0.0445,
+  "dangle": false,
+  "events": {
+   "SitDown": {
+    "seat": 1.0
+   },
+   "StandUp": {
+    "off": 0.68
+   }
+  }
+ },
+ "GP_Reptilian_06": {
+  "offset": 0.23059,
+  "seat": 0.45,
+  "chair": -0.0366,
+  "dangle": true,
+  "events": {
+   "SitDown": {
+    "seat": 1.0
+   },
+   "StandUp": {
+    "off": 0.68
+   }
+  }
+ },
+ "GP_Reptilian_07": {
+  "offset": 0.31683,
+  "seat": 0.45,
+  "chair": -0.0405,
+  "dangle": false,
+  "events": {
+   "SitDown": {
+    "seat": 1.0
+   },
+   "StandUp": {
+    "off": 0.68
+   }
+  }
+ },
+ "GP_Shadow_01": {
+  "offset": 0.39665,
+  "seat": 0.45,
+  "chair": -0.0279,
+  "dangle": false,
+  "events": {
+   "SitDown": {
+    "seat": 1.0
+   },
+   "StandUp": {
+    "off": 0.68
+   }
+  }
+ },
+ "GP_Shadow_02": {
+  "offset": 0.41704,
+  "seat": 0.45,
+  "chair": -0.0781,
+  "dangle": false,
+  "events": {
+   "SitDown": {
+    "seat": 1.0
+   },
+   "StandUp": {
+    "off": 0.68
+   }
+  }
+ },
+ "GP_Shadow_03": {
+  "offset": 0.37695,
+  "seat": 0.45,
+  "chair": -0.08,
+  "dangle": false,
+  "events": {
+   "SitDown": {
+    "seat": 1.0
+   },
+   "StandUp": {
+    "off": 0.68
+   }
+  }
+ },
+ "GP_Shadow_04": {
+  "offset": 0.22014,
+  "seat": 0.45,
+  "chair": -0.1572,
+  "dangle": true,
+  "events": {
+   "SitDown": {
+    "seat": 1.0
+   },
+   "StandUp": {
+    "off": 0.6
+   }
+  }
+ },
+ "GP_Shadow_05": {
+  "offset": 0.17734,
+  "seat": 0.45,
+  "chair": -0.0965,
+  "dangle": false,
+  "events": {
+   "SitDown": {
+    "seat": 1.0
+   },
+   "StandUp": {
+    "off": 0.68
+   }
+  }
+ },
+ "GP_Shadow_06": {
+  "offset": 0.40061,
+  "seat": 0.45,
+  "chair": -0.0101,
+  "dangle": false,
+  "events": {
+   "SitDown": {
+    "seat": 1.0
+   },
+   "StandUp": {
+    "off": 0.68
+   }
+  }
+ },
  "GP_Sheriff_01": {
   "offset": 0.2566,
   "seat": 0.45,
