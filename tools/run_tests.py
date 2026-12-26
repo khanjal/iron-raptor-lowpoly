@@ -23,7 +23,7 @@ SECONDS = {
     "test_roadside": 214, "test_people_hair": 200, "test_vehicle_seams": 200, "test_people_hair_rest": 183, "test_reptilian": 156,
     "test_dog_eyelids": 152, "test_planted_feet_rest": 147, "test_planted_feet": 141, "test_people_neck": 124,
     "test_people_cloth_coats": 117, "test_people_transitions": 117, "test_dog_rest": 113, "test_farm_clips": 111,
-    "test_people_lie": 110, "test_people_lie_rest": 110, "test_people_lie_last": 110,
+    "test_people_lie": 110, "test_people_lie_rest": 110, "test_people_lie_last": 110, "test_people_lie_hands": 60,
     "test_people_eyelids": 110, "test_people_transitions_rest": 106, "test_people_cloth_coats_rest": 100, "test_shadow_fit": 85,
     "test_reptilian_ends": 76, "test_alien_signal": 75, "test_people_arms": 65, "test_food_glb": 63, "test_people_arms_rest": 61,
     "test_grey_sit": 60, "test_people_feet": 56, "test_ship_interior": 56, "test_rescue": 55, "test_people_capes": 51, "test_people_feet_rest": 50,

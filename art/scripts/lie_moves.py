@@ -28,6 +28,8 @@ SWIVELS = len(ELBOWS)
 WRUNG = 85.0                    # degrees an upper arm turns about its own length with ease
 LAIN, TAKEN = (2.30, .45), (.15, .75)        # seconds from which, and in which, a braid gets the last of the way aside; and leaves it
 UNHURRIED = .028                # the part of its way aside that hair goes in one key, at the most: it is laid there, and does not swing
+SHALLOW = .05                   # metres of cloth over a hand that it is lifted through; under more it has to go another way
+BESIDE = 15                     # keys from those the left hand bears at in which it goes round what is worn, and not up out of it
 UNROLL = 45                     # keys over which the arm bones leave the roll about their own length that Sit gives them
 REFINED = ((.025, .2), (.025, .2), (.012, .1))         # metres and radians of the grids that ease an arm off what it touches, one after the other
 LIFTED = 11                     # keys in which it is all the way up
@@ -40,12 +42,15 @@ BOW = (.06, -.12, .03)          # how far the left hand's way between lap and be
 RISE = .055                     # and how high it is lifted between bed and side
 HELD = 3                        # keys next to those the left hand bears at in which it does not give way
 # What is tried for each person, until the arms keep clear: (seconds between which the left hand carries the trunk, how far out it swings between bed and
-# side, and getting up when they have woken, rolled over and pushed up, and degrees they roll). Long arms, short arms and wide bodies do not get past their
+# side, getting up when they have woken, rolled over and pushed up, and degrees they roll, how the place for that hand is looked for). Long arms, short arms and wide bodies do not get past their
 # ribs in the same way.
 ROLLS = ((.50, 1.20, 1.65, 22.0), (.40, 1.10, 1.60, 8.0), (.50, 1.20, 1.65, 10.0), (.50, 1.20, 1.65, 16.0), (.40, 1.10, 1.60, 4.0))
-TRIALS = {"LieDown": [((.62, stop), out, None) for out in (.28, .20) for stop in (1.60, 1.70, 1.50)],
-          "GetUp": [((1.0, 2.1), out, roll) for out in (.27, .18) for roll in ROLLS]}
+# How a place for the left hand is looked for: keys between those looked at, and what the worst of them counts for beside all of them together.
+FEW, MANY = (12, 0.0), (6, .2)
+TRIALS = {"LieDown": [((.62, stop), out, None, search) for out, search in ((.28, MANY), (.28, FEW), (.20, MANY)) for stop in (1.60, 1.70, 1.50)],
+          "GetUp": [((1.0, 2.1), out, roll, search) for out, search in ((.27, FEW), (.27, MANY), (.18, FEW)) for roll in ROLLS]}
 CLEAR = (.022, .029)            # metres an arm may be in the trunk or the thigh for a trial to do: the first outfit, a thicker one
+IN_CLOTH = .009                 # and a hand in what is worn, a skirt or a lap too, or as deep as Sit or Sleep has it
 QUICK = .073                    # and a fingertip may go in one key
 SLID = .0048                    # and the palm may go while it is as near the bed as that, before it lifts and once it is down
 
@@ -298,7 +303,7 @@ def goals(person, name, n, posed, lie, trial):
     chest, back = (body.number[b] for b in ("spine_03", "spine_02"))
     out = Goals()
     out.planted = np.zeros(COUNT + 1, bool)
-    plant = None if n else _planted(person, name, posed, trial[0])
+    plant = None if n else _planted(person, name, posed, trial[0], trial[3])
     stages, rises = _stages(name, n, trial, plant)
     if plant:
         out.planted[round(plant[3][0] * FPS):round(plant[3][1] * FPS) + 1] = True
@@ -310,7 +315,7 @@ def goals(person, name, n, posed, lie, trial):
         here, between = held[stages[i][0]](k), t > stages[i][2] and i + 1 < len(stages)
         if between:
             here = _on_the_way(here, held[stages[i + 1][0]](k), stages[i], stages[i + 1], t, np.array(rises[i]) * person.size)
-        out.free.append(between or stages[i][0] == "hover")
+        out.free.append(0 < k < COUNT and (between or stages[i][0] in ("hover", "sit")))
         for row, value in zip((out.wrist, out.hand, out.side, out.digits), here):
             row.append(value)
     return out
@@ -375,13 +380,13 @@ def _borne(person, tops, wrist, start, stop):
     return max(np.split(easy, np.flatnonzero(np.diff(easy) > 1) + 1), key=len) if len(easy) >= 24 else None
 
 
-def _bearing(person, palm, looks, base, best):
+def _bearing(person, palm, looks, base, best, search):
     """What it costs the arm to bear on a planted hand at some keys: palm (wrist, hand turn, digits, keys it bears); looks: (key, trunk, points, shoulder).
     It stops where it is over the best."""
     body, arm = person.body, person.arms[0]
     wrist, hand, digits, span = palm
     head = np.flatnonzero(body.of("Head") & (body.mesh == 0))[::6]
-    cost, total = base, None
+    (step, wary), cost, total, worst = search, base, None, 0.0
     for k, trunk, points, top in looks:
         if cost >= best:
             break
@@ -392,18 +397,19 @@ def _bearing(person, palm, looks, base, best):
         first = across(way, line)
         sides = first * np.cos(ELBOWS)[:, None] + np.cross(line, first) * np.sin(ELBOWS)[:, None]
         found = _cost(person, arm, top, np.tile(wrist, (SWIVELS, 1)), hand, sides, digits, trunk, points, head)[0]
+        worst = max(worst, float(found.min()))
         before = 0.0 if total is None else (total[None] + TURNED * (ELBOWS[:, None] - ELBOWS[None]) ** 2).min(axis=1)       # the elbow goes from where it was
         total = before + found + .25 * (ELBOWS / .7) ** 2
-        cost = base + float(total.min()) * 12 / len(span)
+        cost = base + float(total.min()) * step / len(span) + wary * worst           # one bad key is seen, however good the others are
     return cost
 
 
-def _planted(person, name, posed, bears):
+def _planted(person, name, posed, bears, search):
     """The place on the mattress where the left hand carries the trunk, by what the arm has to do at every key it does: (wrist, hand turn, digits, (from,
     until) in seconds). It may bear for less than `bears` has it, where the arm is too short to reach the bed from an upright back."""
     start, stop = (round(t * FPS) for t in bears)
     tops = np.array([pose.heads[person.arms[0].bones[0]] for pose in posed])
-    looks = [(k, posed[k], person.body.skin(posed[k]), tops[k]) for k in range(start - EARLY, stop + 1, 12)]
+    looks = [(k, posed[k], person.body.skin(posed[k]), tops[k]) for k in range(start - EARLY, stop + 1, search[0])]
     best = (math.inf,)
     for yaw, hand, digits, shape, wrists in _palms(person, name):
         for wrist in wrists:
@@ -411,7 +417,7 @@ def _planted(person, name, posed, bears):
             if span is None or (bed_under(person, shape + wrist) > SURFACE).any():
                 continue
             base = 6.0 * (1 - (len(span) - 1) / (stop - start)) + abs(yaw - 15) * .004
-            cost = _bearing(person, (wrist, hand, digits, span), looks, base, best[0])
+            cost = _bearing(person, (wrist, hand, digits, span), looks, base, best[0], search)
             if cost < best[0]:
                 best = cost, wrist, hand, digits, (span[0] / FPS, span[-1] / FPS)
     print("%s: the left hand planted at %.2f %.2f from %.2f to %.2f s, cost %.2f" % (name, *best[1][:2], *best[4], best[0]), flush=True)
@@ -474,7 +480,7 @@ def _through(person, n, way, posed):
         more, turn = _refined(person, arm, way, posed, (give, angle, room), head, (far * person.size, bent))
         give += more * room[:, None]
         angle += turn
-    for _ in range(3):                                                    # up out of the bed
+    for _ in range(3):                                                    # up out of the bed and the clothes
         up = _spread(np.array([_sunk(person, arm, way, posed[k], k, give[k], angle[k]) for k in every])) * room
         if up.max() < .002:
             break
@@ -524,7 +530,7 @@ def _refined(person, arm, way, posed, now, head, by):
 
 
 def _sunk(person, arm, way, pose, k, give, angle):
-    """How far up a hand has to go for its arm to come out of the bed at one key: twice what the elbow is in it."""
+    """How far up a hand has to go for its arm to come out of the bed (twice what the elbow is in it) and out of what is worn at one key."""
     top = pose.heads[arm.bones[0]]
     wrist = way.wrist[k] + give
     line = unit(wrist - top)
@@ -532,7 +538,18 @@ def _sunk(person, arm, way, pose, k, give, angle):
     side = first * math.cos(angle) + np.cross(line, first) * math.sin(angle)
     fore, high, _swing, _twist, _mid, end = tried_all(arm, top, wrist[None], way.hand[k], side[None])
     parts = ((np.concatenate((fore[0], high[0])), 1.6), (arm.digits_at(way.digits[k]) @ way.hand[k].T + end[0], 1.0))
-    return max(share * np.where(p[:, 1] > person.edge + .002, bed_under(person, p) - SINK - p[:, 2], 0).max() for p, share in parts)
+    out = max(share * np.where(p[:, 1] > person.edge + .002, bed_under(person, p) - SINK - p[:, 2], 0).max() for p, share in parts)
+    bears = way.planted[max(0, k - BESIDE):k + BESIDE + 1].any()                       # beside the skirt then: up would be into it
+    return out if bears else max(out, _covered(person, pose, parts[1][0]))
+
+
+def _covered(person, pose, hand):
+    """How far up a hand has to go to come out of what is worn, where that is the short way out."""
+    points, out = person.body.skin(pose), 0.0
+    for piece in person.body.worn_on():
+        far = lie_body.over_by(hand[lie_body.sunk(hand, points[piece]) > INSIDE], points[piece])
+        out = max(out, float(far[far < SHALLOW].max(initial=0.0)))
+    return out
 
 
 def _cost(person, arm, top, wrists, hand, sides, digits, posed, points, head):
@@ -546,6 +563,10 @@ def _cost(person, arm, top, wrists, hand, sides, digits, posed, points, head):
     cost = np.zeros(count)
     for faces in (body.faces_of(0, "pelvis", "spine"), body.faces_of(0, "thigh_l"), body.faces_of(0, "thigh_r")):
         cost += 2 * over(lie_body.inside(both.reshape(-1, 3), points[faces]).reshape(count, -1).max(axis=1), INSIDE)
+    places, which = np.unique(end.round(5), axis=0, return_inverse=True)       # the elbow does not move the hand
+    spots = (shape[None, ::2] + places[:, None]).reshape(-1, 3)
+    for piece in body.worn_on():
+        cost += 2 * over(lie_body.sunk(spots, points[piece]).reshape(len(places), -1).max(axis=1), INSIDE)[which.reshape(-1)]
     for part in (both, high):
         deep = np.where(part[:, :, 1] > person.edge + .002, bed_under(person, part) - SINK * .6 - part[:, :, 2], 0).max(axis=1)
         cost += (np.clip(deep, 0, None) / .004) ** 2
@@ -608,15 +629,18 @@ def _faults(person, poses, sits):
     places = [(np.flatnonzero((body.mesh == mesh) & body.of(f"lowerarm_{side}", f"hand_{side}", *lie_body.digit_bones(side))), body.faces_of(mesh, *part), CLEAR[min(mesh, 1)])
               for mesh in range(int(body.mesh.max()) + 1) for side, _ in SIDES for part in (("pelvis", "spine"), (f"thigh_{side}",))]
     places = [place for place in places if len(place[0]) and len(place[1])]
+    hands = [np.flatnonzero((body.mesh == 0) & body.of(f"hand_{side}", *lie_body.digit_bones(side))) for side, _ in SIDES]
     tips = [body.number[f"{digit}_03_{side}"] for digit in ("index", "pinky") for side, _ in SIDES]
     deep, ends = [], []
     for pose in poses:
         posed = body.pose(*pose)
         points = body.skin(posed)
-        deep.append([lie_body.inside(points[arm], points[faces]).max() for arm, faces, _ in places])
+        deep.append([lie_body.inside(points[arm], points[faces]).max() for arm, faces, _ in places]
+                    + [max(lie_body.sunk(points[hand], points[piece]).max() for piece in body.worn_on()) for hand in hands])
         ends.append(posed.heads[tips])
     deep = np.array(deep)
-    may = np.maximum([limit for *_, limit in places], deep[sits] + .002)
+    may = np.maximum([limit for *_, limit in places] + [IN_CLOTH] * 2, deep[sits] + .002)
+    may[-2:] = np.maximum(may[-2:], deep[COUNT - sits][-2:] + .002)              # a hand lies on a sleeper's belly as deep as Sleep has it
     return max(float((deep / may).max()), float(np.linalg.norm(np.diff(ends, axis=0), axis=2).max()) / QUICK)
 
 

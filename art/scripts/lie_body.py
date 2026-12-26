@@ -15,6 +15,7 @@ import kit_hands
 DIGITS = kit_hands.DIGITS
 SIDES = (("l", 1), ("r", -1))
 RAY_CHUNK = 3000
+TWO_WALLS = .25                 # the part of a piece of clothing that faces inward from which it has an inner wall
 LYING = "Lying"                 # the shape key of a skirt as it lies on a sleeper (lie_skirt.py), and among the slides of a pose its share
 
 
@@ -130,6 +131,17 @@ class Body:
         key = (mesh, starts, "faces")
         if key not in self.masks:
             self.masks[key] = self.faces[(self.mesh_faces == mesh) & self.of(*starts)[self.faces].all(axis=1)]
+        return self.masks[key]
+
+    def worn_on(self, mesh=0):
+        """[faces] of each closed or tube-like piece of trunk, trousers, skirt, apron or coat of an outfit, whatever bones its corners follow: only the outside
+        of a piece that has two walls, for what is under a skirt is under its outside."""
+        key = (mesh, "pieces")
+        if key not in self.masks:
+            faces = self.faces[self.mesh_faces == mesh]
+            keep = [piece for piece in pieces(self.points, faces) if len(piece) >= 8 and self.of("pelvis", "spine", "thigh")[piece].any()
+                    and not self.of("lowerarm", "hand", "Head")[piece].any()]
+            self.masks[key] = [outside(self.points, piece) for piece in keep]
         return self.masks[key]
 
     def pose(self, turns, hips, slides=None):
@@ -355,6 +367,56 @@ def inside(points, triangles):
             best[~open_] = np.inf
         depth[mine] = np.where(np.isfinite(best), best, 0.0)
     return depth
+
+
+def pieces(points, faces):
+    """The faces, by which hang together (points in one place are one)."""
+    _, same = np.unique(points.round(5), axis=0, return_inverse=True)
+    corners = same.reshape(-1)[faces]
+    label = np.arange(int(corners.max()) + 1)
+    while True:
+        low = label[corners].min(axis=1)
+        after = label.copy()
+        np.minimum.at(after, corners.ravel(), low.repeat(3))
+        if (after == label).all():
+            return [faces[label[corners[:, 0]] == n] for n in np.unique(label[corners[:, 0]])]
+        label = after
+
+
+def outside(points, piece):
+    """The faces of a piece standing at rest without those of an inner wall, where it has one."""
+    a, b, c = (points[piece[:, i]] for i in range(3))
+    way = np.cross(b - a, c - a)
+    inner = (way * ((a + b + c) / 3 - points[np.unique(piece)].mean(axis=0)))[:, :2].sum(axis=1) < 0
+    area = np.linalg.norm(way, axis=1)
+    return piece[~inner] if area[inner].sum() > TWO_WALLS * area.sum() else piece
+
+
+def wound(points, triangles):
+    """How much of the way round each point a surface is: 1 inside a closed one, 0 outside, a little less or more by an open waist or hem."""
+    a, b, c = (triangles[None, :, i] - points[:, None] for i in range(3))
+    la, lb, lc = (np.linalg.norm(v, axis=2) for v in (a, b, c))
+    solid = (a * np.cross(b, c)).sum(axis=2)
+    return np.arctan2(solid, la * lb * lc + (a * b).sum(axis=2) * lc + (b * c).sum(axis=2) * la + (c * a).sum(axis=2) * lb).sum(axis=1) / (2 * math.pi)
+
+
+def sunk(points, triangles):
+    """How deep each point is in a piece of clothing that may be open at waist and hem (0 outside): to the nearest of it straight up or level."""
+    depth = np.zeros(len(points))
+    left = np.flatnonzero(((points > triangles.min(axis=(0, 1))) & (points < triangles.max(axis=(0, 1)))).all(axis=1))
+    if len(left):
+        left = left[np.isfinite(over_by(points[left], triangles))]
+    for start in range(0, len(left), RAY_CHUNK // 4):
+        mine = left[start:start + RAY_CHUNK // 4]
+        mine = mine[wound(points[mine], triangles) > .5]
+        if len(mine):
+            depth[mine] = np.minimum(over_by(points[mine], triangles), np.minimum(*(_rays(points[mine], triangles, axis).min(axis=0) for axis in (0, 1))))
+    return depth
+
+
+def over_by(points, triangles):
+    """How far straight up from each point the first of a surface is (inf: none)."""
+    return _rays(points, triangles, 2)[0] if len(points) else np.zeros(0)
 
 
 def off_line(carrier, turn, along):
