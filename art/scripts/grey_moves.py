@@ -121,7 +121,7 @@ def _hop_body(rig, gp, move, ends, s, fit):
     people._upper(rig, gp, move, ends, s)
     a, b = standing["hip"], sitting["hip"]
     top = (a.z - b.z) * scale
-    hips = [(at, share, top if share == 0.0 and at in (hop.hips[0][0], hop.hips[-1][0]) else up) for at, share, up in hop.hips]
+    hips = [(at, share, top if share < 0.001 and n in (0, len(hop.hips) - 1) else up) for n, (at, share, up) in enumerate(hop.hips)]
     share, up = spline(s, [(at, x) for at, x, _ in hips]), spline(s, [(at, z) for at, _, z in hips])
     gp.turn(rig, "pelvis", shift=Vector((0.0, a.y + (b.y - a.y) * share, b.z + up / scale)) - rig.pose.bones["pelvis"].head)
     for n, (side, _sgn) in enumerate(SIDES):
@@ -286,8 +286,8 @@ def _arms(rig, gp, move, hands, ends, fit, rides):
         arms = gp_seat.Arms(rig, curve(s, list(move.pressed)))
         for side, sgn in SIDES:
             busy = max(curve(s, list(hands.round)), curve(s, list(hands.edge)))
-            resting = curve(s, list(hands.round)) == 1.0 and curve(s, list(hands.off)) == 0.0
-            free = busy == 0.0 or resting
+            resting = curve(s, list(hands.round)) >= 1.0 and curve(s, list(hands.off)) <= 0.0
+            free = busy <= 0.0 or resting
             found[side].append(0.0 if free else _off(rig, arms, lambda off, side=side, sgn=sgn: _lead(rig, side, sgn, ways[side], hands, s, off, fit), side))
     sit = len(at) - 1 if move.end == "Sit" else 0
     out = {}
@@ -324,7 +324,8 @@ def play(rig, t, gp, move, fit):
         rig["hops"] = hops(rig, gp, fit)
     down = move.end == "Sit"
     move = own(rig, fit, move)
-    hands = (HOP_DOWN_HANDS if down else HOP_OFF_HANDS) if rig["hops"] else (DOWN_HANDS if down else UP_HANDS)
+    settling, rising = (HOP_DOWN_HANDS, HOP_OFF_HANDS) if rig["hops"] else (DOWN_HANDS, UP_HANDS)
+    hands = settling if down else rising
     behind = fit["offset"] / rig.scale.x
     ends = people._snapshot(rig, gp, move.start, behind), people._snapshot(rig, gp, move.end, behind)
     name = f"grey_{move.end}"
