@@ -32,7 +32,7 @@ BREATHS = 2
 SPECIES = {
     # fold: per leg (dx of the middle joint from the leg's top, m; dx of the hoof from the middle joint, m; the lower bone's angle from straight
     # down, positive forward). The upper bone's angle is whatever puts the middle joint on the floor.
-    "cow": {"step": 1.0, "seconds": (3.6, 7.0, 3.8), "hind": {"LH": (35.0, 0.85, 0.95), "RH": (35.0, 0.95, 1.05)}, "udder_forward": 0.18, "order": "cattle", "roll": 18.0, "back": 0.0, "knee": 0.075, "hock": 0.09,
+    "cow": {"step": 1.0, "seconds": (3.6, 7.0, 3.8), "hind": {"LH": (35.0, 0.85, 0.95), "RH": (35.0, 0.95, 1.05)}, "udder_forward": 0.12, "udder_out": 0.22, "order": "cattle", "roll": 18.0, "back": 0.0, "knee": 0.075, "hock": 0.09,
             "fold": {"LF": (0.0, -0.005, -97.0), "RF": (0.01, 0.005, -97.0), "LH": (-0.07, -0.08, 94.0), "RH": (-0.17, -0.05, 96.0)},
             "gaze": -52.0, "split": 0.55, "yaw": -23.0, "udder": True, "breath": 0.016},
     "horse": {"step": 1.1, "seconds": (3.4, 7.0, 4.4), "hind": {"LH": (35.0, 0.85, 0.95), "RH": (35.0, 0.95, 1.05)}, "order": "horse", "roll": 14.0, "back": 0.0, "knee": 0.06, "hock": 0.075,
@@ -370,12 +370,12 @@ def _ears(rig, s):
 
 
 def _udder(rig, sp, s):
-    """The udder pushed up into the belly as far as the floor asks; lying, it goes forward between the thighs and rests on the floor."""
+    """The udder pushed up into the belly as far as the floor asks; lying, it goes forward and out to the side that is up, beside the thigh, on the floor."""
     if "Udder" not in rig.data.bones:
         return
     lying_down = min(s["LH_w"], s["RH_w"])
     if lying_down > 0.0:
-        kit.turn(rig, "Udder", shift=(0.0, -_units(rig, sp["udder_forward"]) * lying_down, 0.0))
+        kit.turn(rig, "Udder", shift=(-_units(rig, sp["udder_out"]) * lying_down, -_units(rig, sp["udder_forward"]) * lying_down, 0.0))
     low = _lowest(rig, gallop.legs_of(rig), ["Udder"])
     kit.turn(rig, "Udder", shift=(0.0, 0.0, -low * (1.0 if low < 0.0 else lying_down)))
 
@@ -416,6 +416,9 @@ def _blank():
     return s
 
 
+LEVEL = 0.03                    # metres the hips may lie lower than the shoulders
+
+
 def _rest_trunk(rig, sp, m, s):
     """Lower the shoulders and the hips until the front half and the back half of the trunk are on the floor."""
     legs = gallop.legs_of(rig)
@@ -426,7 +429,8 @@ def _rest_trunk(rig, sp, m, s):
         if max(abs(front), abs(back)) < 0.0005:
             break
         s["fd"] += front * 0.6
-        s["hd"] += back * 0.6
+        # the thighs no longer lie out behind to prop the hips up: the hips come no lower than level with the shoulders, the back does not sag
+        s["hd"] = min(s["hd"] + back * 0.6, s["fd"] + LEVEL)
     kit.reset(rig)
 
 
