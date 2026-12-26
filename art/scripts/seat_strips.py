@@ -3,6 +3,7 @@ so where it would go through the chair it is turned whole about its root instead
 and keeps its length and width. One that hangs from the trunk standing hangs sitting too: out from its root, past the side of the chair, and down.
 """
 
+import functools
 import itertools
 import math
 
