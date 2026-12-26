@@ -307,7 +307,9 @@ def goals(person, name, n, posed, lie, trial, plant=None):
     chest, back = (body.number[b] for b in ("spine_03", "spine_02"))
     out = Goals()
     out.planted = np.zeros(COUNT + 1, bool)
-    if not n and plant is None:
+    if n:
+        plant = None                  # only the left hand is planted
+    elif plant is None:
         plant = _planted(person, name, posed, trial[0], trial[3])
     out.plant = plant
     stages, rises = _stages(name, n, trial, plant)
