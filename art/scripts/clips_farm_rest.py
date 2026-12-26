@@ -33,7 +33,7 @@ BREATHS = 2
 SPECIES = {
     # fold: per leg (dx of the middle joint from the leg's top, m; dx of the hoof from the middle joint, m; the lower bone's angle from straight
     # down, positive forward). The upper bone's angle is whatever puts the middle joint on the floor.
-    "cow": {"step": 1.0, "seconds": (3.6, 7.0, 4.3), "hind": {"LH": (35.0, 0.85, 0.95), "RH": (58.0, 0.95, 1.05)}, "udder_forward": 0.052, "udder_out": 0.0, "level": 0.065, "order": "cattle", "roll": 15.5, "back": 0.0, "knee": 0.075, "hock": 0.019,
+    "cow": {"step": 1.0, "seconds": (3.6, 7.0, 4.3), "hind": {"LH": (35.0, 0.85, 0.95), "RH": (58.0, 0.95, 1.05)}, "udder_forward": 0.052, "udder_out": 0.012, "level": 0.065, "order": "cattle", "roll": 15.5, "back": 0.0, "knee": 0.075, "hock": 0.019,
             "fold": {"LF": (0.0, 0.02, -97.0), "RF": (0.01, -0.02, -97.0), "LH": (-0.07, -0.08, 94.0), "RH": (-0.17, -0.05, 96.0)},
             "gaze": -52.0, "split": 0.55, "yaw": -23.0, "udder": True, "breath": 0.016},
     "horse": {"step": 1.1, "seconds": (3.4, 7.0, 4.6), "hind": {"LH": (35.0, 0.85, 0.95), "RH": (35.0, 0.95, 1.05)}, "order": "horse", "roll": 14.0, "back": 0.0, "knee": 0.06, "hock": 0.075,
@@ -808,6 +808,8 @@ def _keys_solved(way, key, rig):
             for foot in FRONT:                             # down on its knee, a foreleg is where it lies asleep: the knee does not move
                 if got[f"{foot}_knelt"][0]:
                     got.update({f"{foot}_{part}": rest[f"{foot}_{part}"] for part in ("hoof", "turn", "mid")})
+            if time == (0.0 if way == "down" else 1.0):      # standing, the legs are the Idle pose's own
+                got.update(_stood(rig, measures(rig)))
             for name in TAIL:                                # a turn and its negative are the same: take the one near the key before
                 if records and sum(a * b for a, b in zip(got[name], records[-1][name])) < 0.0:
                     got[name] = tuple(-a for a in got[name])
@@ -832,7 +834,7 @@ def _place_body(rig, m, sp, got, pins):
     """The trunk of a record, moved so that a knee that is down stays where it is: the shoulder goes round it."""
     s = {name: got[name][0] for name in PARAMS}
     s["neck"] -= got.get("neck_up", 0.0)
-    lift = got.get("body_up", 0.0)
+    fore, hind = got.get("fore_up", 0.0), got.get("hind_up", 0.0)
     kit.reset(rig)
     pitch = _body(rig, m, s)
     weights = {foot: got[f"{foot}_knelt"][0] for foot in FRONT} if pins else {}
@@ -850,9 +852,9 @@ def _place_body(rig, m, sp, got, pins):
         s["back"] += move.y
         s["fd"] -= move.z
         s["hd"] -= move.z
-    if total > 1e-6 or lift:
-        s["fd"] -= lift
-        s["hd"] -= lift
+    if total > 1e-6 or fore or hind:
+        s["fd"] -= fore
+        s["hd"] -= hind
         kit.reset(rig)
         pitch = _body(rig, m, s)
     return s, pitch
@@ -1000,9 +1002,10 @@ def _curve(rig, key, way, t, more):
 
 # The floor: whatever still dips under it between the key poses is lifted by a curve of its own, which rises and falls over 2 * EASE keys, never
 # on a single one. One curve for the hoofs, one each for the head (by the neck) and the udder, one for everything else (the whole trunk).
-EASE, CLEAR, PASSES = 10, 0.001, 5
+EASE, CLEAR, PASSES, MUZZLE = 12, 0.0012, 6, 0.004
 FLAT, STEP, CREEP = 0.006, 0.025, 0.0006      # a hoof this low that goes this far in a key would slide: lift it this high (m)
 HEAD = ("Neck2", "Head", "Ear", "eyelid")
+FORE = ("Chest", "Neck1", "FrontUpper", "FrontLower")
 
 
 def _parts(skin, paws):
@@ -1011,7 +1014,9 @@ def _parts(skin, paws):
     groups = {f"{foot}_up": [n == paws[foot] for n in names] for foot in FEET}
     groups["neck_up"] = [n.startswith(HEAD) for n in names]
     groups["udder_up"] = [n == "Udder" for n in names]
-    groups["body_up"] = [not any(g[i] for g in groups.values()) for i in range(len(names))]
+    trunk = [not any(g[i] for g in groups.values()) for i in range(len(names))]
+    groups["fore_up"] = [t and n.startswith(FORE) for t, n in zip(trunk, names)]
+    groups["hind_up"] = [t and not n.startswith(FORE) for t, n in zip(trunk, names)]
     return {name: np.array(which) & skin.plain for name, which in groups.items() if any(which)}
 
 
@@ -1037,7 +1042,7 @@ def _sliding(height, soles, before):
 def _measure(rig, key, way, curves, parts, soles, per, need):
     """Pose every key of a way with its lifts and add to `need` what is still under the floor or slides."""
     skin = gallop.legs_of(rig).skin
-    n = len(need["body_up"]) - 1
+    n = len(need["hind_up"]) - 1
     before = None
     for i in range(n + 1):
         _curve(rig, key, way, i / n, {part: float(curves[part][i]) for part in parts})
@@ -1094,6 +1099,8 @@ def _lifts(key, rig):
         height = skin.world()
         for part, which in parts.items():
             asleep[part] += max(0.0, -CLEAR - float(height[which, 2].min())) * per[part]
+        muzzle = float(height[parts["neck_up"], 2].min())             # and the muzzle still rests on it
+        asleep["neck_up"] -= max(0.0, muzzle - MUZZLE) * per["neck_up"]
     for turn in range(PASSES + 1):
         curves = {way: {part: _lift_curve(need[way][part], asleep[part], way) for part in parts} for way in need}
         if turn < PASSES:
