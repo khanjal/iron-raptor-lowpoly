@@ -592,9 +592,9 @@ def _keys(order, way):
         front = [(0.62, {**front_w(0.0, HIND), "LH_lift": 0.05, "RH_lift": 0.05, "hd": 0.75, "roll": 0.0, "fd": 0.03, "tail0": 0.5, "tail1": 0.2, "tail2": 0.0, "swing": 0.0}),
                  (0.68, {"LH_lift": 0.0, "RH_lift": 0.0}),
                  (0.82, {"hd": 0.0, "fd": 0.1, "back": 0.0, "neck": 0.2, "tail0": 0.0, "tail1": 0.0}),
-                 (0.855, {"LF_y": -0.13, "LF_lift": 0.14}),
+                 (0.855, {"LF_y": -0.13, "LF_lift": 0.11}),
                  (0.89, {"LF_y": 0.0, "LF_lift": 0.0}),
-                 (0.92, {"RF_y": -0.13, "RF_lift": 0.14}),
+                 (0.92, {"RF_y": -0.13, "RF_lift": 0.11}),
                  (0.952, {"RF_y": 0.0, "RF_lift": 0.0, "neck": 0.0, "fd": 0.0}),
                  (1.00, {"gaze": 0.0, "level": 0.0})]
     else:
