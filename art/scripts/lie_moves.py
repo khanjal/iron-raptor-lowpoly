@@ -53,6 +53,7 @@ CLEAR = (.022, .029)            # metres an arm may be in the trunk or the thigh
 IN_CLOTH = .009                 # and a hand in what is worn, a skirt or a lap too, or as deep as Sit or Sleep has it
 QUICK = .073                    # and a fingertip may go in one key
 SLID = .0048                    # and the palm may go while it is as near the bed as that, before it lifts and once it is down
+DRIFT = .02                     # how much worse than when it was recorded a recipe may measure (another machine's numbers)
 JOLT = .014                     # metres the speed of an elbow, a knee, a wrist or an ankle may change from one key to the next before the move is eased there
 EASED = 3                       # keys either side of such a key that are evened out
 LIMBS = tuple((f"{a}_{s}", f"{b}_{s}", f"{c}_{s}") for a, b, c in (("upperarm", "lowerarm", "hand"), ("thigh", "calf", "foot")) for s, _ in SIDES)
@@ -298,7 +299,7 @@ def _on_the_way(here, there, stage, following, t, rise):
     return wrist, mix(here[1], there[1], u), unit(here[2] * (1 - u) + there[2] * u), {b: mix(here[3][b], there[3][b], u) for b in here[3]}
 
 
-def goals(person, name, n, posed, lie, trial):
+def goals(person, name, n, posed, lie, trial, plant=None):
     """The way of hand n (0 left, 1 right) through a move."""
     body = person.body
     sat = _rest_of(person, SIDES[n][0])
@@ -306,7 +307,9 @@ def goals(person, name, n, posed, lie, trial):
     chest, back = (body.number[b] for b in ("spine_03", "spine_02"))
     out = Goals()
     out.planted = np.zeros(COUNT + 1, bool)
-    plant = None if n else _planted(person, name, posed, trial[0], trial[3])
+    if not n and plant is None:
+        plant = _planted(person, name, posed, trial[0], trial[3])
+    out.plant = plant
     stages, rises = _stages(name, n, trial, plant)
     if plant:
         out.planted[round(plant[3][0] * FPS):round(plant[3][1] * FPS) + 1] = True
@@ -422,7 +425,7 @@ def _planted(person, name, posed, bears, search):
             base = 6.0 * (1 - (len(span) - 1) / (stop - start)) + abs(yaw - 15) * .004
             cost = _bearing(person, (wrist, hand, digits, span), looks, base, best[0], search)
             if cost < best[0]:
-                best = cost, wrist, hand, digits, (span[0] / FPS, span[-1] / FPS)
+                best = cost, wrist, hand, digits, (span[0] / FPS, span[-1] / FPS), yaw
     print("%s: the left hand planted at %.2f %.2f from %.2f to %.2f s, cost %.2f" % (name, *best[1][:2], *best[4], best[0]), flush=True)
     return best[1:]
 
@@ -609,20 +612,32 @@ def _cheapest(costs, places, size):
 
 # ----------------------------------------------------------------------------------------------------------------- a whole move
 
-def move(person, name, lie, asleep):
-    """[(turns, hips, slides)] of every key of LieDown or GetUp: the first of the trials whose arms keep clear, or the best. asleep: the same for the first
+def move(person, name, lie, asleep, recipe=None):
+    """([(turns, hips, slides)] of every key of LieDown or GetUp, the recipe that gave them). With a recipe, the move is made from it and measured, and it
+    is an error if it no longer passes. Without one the trials are searched: the first whose arms keep clear, or the best. asleep: the same for the first
     pose of Sleep."""
     person.pillow = head_place(person, lie)[:2]
     best = None
-    for trial in TRIALS[name]:
-        poses, planted = _tried(person, name, lie, asleep, trial)
+    for trial in [recipe["trial"]] if recipe else TRIALS[name]:
+        poses, planted, plant = _tried(person, name, lie, asleep, trial, recipe and _recorded(person, recipe["plant"]))
         worst = max(_faults(person, poses, 0 if name == "LieDown" else COUNT), _slid(person, poses, planted))
         print("  tried %s: %.2f of what an arm may" % (trial, worst), flush=True)
         if best is None or worst < best[0]:
-            best = worst, poses, planted
+            best = worst, poses, planted, trial, plant
         if worst <= 1.0:
             break
-    return _eased(person, *best[1:])
+    worst, poses, planted, trial, (wrist, _hand, _digits, span, yaw) = best
+    if recipe and worst > max(1.0, recipe["worst"]) + DRIFT:
+        raise ValueError(f"{name}: the recorded recipe no longer passes ({worst:.2f} of what an arm may); search again (build_site_assets.py --search-lie)")
+    found = {"trial": trial, "plant": [yaw, *map(float, wrist), *map(float, span)], "worst": round(float(worst), 3)}
+    return _eased(person, poses, planted), found
+
+
+def _recorded(person, plant):
+    """A recorded place for the left hand as _planted gives it."""
+    yaw, x, y, z, start, stop = plant
+    hand = rot("z", yaw)
+    return np.array((x, y, z)), hand, drape_flat(person, hand)[0], (start, stop), yaw
 
 
 def _jolts(person, poses, limb):
@@ -693,15 +708,16 @@ def _slid(person, poses, planted):
     return float(np.linalg.norm(places - places[len(places) // 2], axis=1).max()) / SLID
 
 
-def _tried(person, name, lie, asleep, trial):
-    """The whole move as one of TRIALS has it, and at which keys the left hand bears."""
+def _tried(person, name, lie, asleep, trial, plant=None):
+    """The whole move as one of TRIALS has it, at which keys the left hand bears, and the place it bears on."""
     states = trunk_states(person, name, lie, trial[2])
     parts = [person.with_legs(st) for st in states]
     posed = [part[2] for part in parts]
     planted = None
     for n, arm in enumerate(person.arms):
-        way = goals(person, name, n, posed, lie, trial)
-        planted = way.planted if n == 0 else planted
+        way = goals(person, name, n, posed, lie, trial, plant)
+        if n == 0:
+            planted, place = way.planted, way.plant
         give, angle = _through(person, n, way, posed)
         sits = 0 if name == "LieDown" else COUNT
         roll = arm.rolled(person.sat, posed[sits], way.wrist[sits], way.hand[sits], way.side[sits])
@@ -710,7 +726,7 @@ def _tried(person, name, lie, asleep, trial):
             arm.put(parts[k][0], posed[k], way.wrist[k] + give[k], way.hand[k], way.side[k], way.digits[k], angle[k], [mix(np.eye(3), turn, share) for turn in roll])
     out = [(turns, st["hip"], slides) for (turns, slides, _), st in zip(parts, states)]
     ends = {"LieDown": (person.sit, asleep), "GetUp": (asleep, person.sit)}[name]
-    return [_faded(out[k], ends, k, name) for k in range(COUNT + 1)], planted
+    return [_faded(out[k], ends, k, name) for k in range(COUNT + 1)], planted, place
 
 
 def _faded(pose, ends, k, name):
