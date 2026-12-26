@@ -514,10 +514,11 @@ def _handed(weights, take, give, share):
 
 def _gown_weights(p):
     """What hangs from the waist, for a gown to the ankles: in a run the knee drives forward through the front unless that goes mostly with the thigh there,
-    and the heel kicks up through the back unless that follows the shin a little."""
+    and the heel kicks up through the back unless that follows the shin a little. The hem stays with the shin: led by the thigh it stands out sitting
+    like an awning."""
     weights = hang(Vector((math.copysign(max(.035, abs(p.x)), p.x) if p.x else 0.0, p.y, p.z)))
     if p.y < 0:
-        knee = max(0.0, min(1.0, (.75 - p.z) / .10)) * max(0.0, min(1.0, (p.z - .15) / .10))
+        knee = max(0.0, min(1.0, (.75 - p.z) / .10)) * max(0.0, min(1.0, (p.z - .19) / .20))
         return _handed(weights, "calf", "thigh", .8 * knee)
     return _handed(weights, "thigh", "calf", .25 * max(0.0, min(1.0, (.75 - p.z) / .30)))
 
@@ -597,7 +598,7 @@ def _gown(f, c):
     f.breeches([(1.07, .006), (.98, .006)], [(z, .004) for z in (.81, .485, .10)], lambda _z: c["under"])
     for _side, sgn in SIDES:
         rows = [(1.185, .130, .122, .100, .000), (1.04, .176, .152, .128, .005), (.93, .196, .156, .150, .010), (.70, .210, .168, .192, .017),
-                (.46, .224, .190, .204, .022), (.21, .250, .220, .222, .028)]
+                (.46, .224, .198, .204, .022), (.21, .250, .220, .222, .028)]
         loose(f, f.hems, fluted, sgn, c, rows)
     for side, sgn in SIDES:
         low_boot(f, side, sgn, (sgn * (f.leg_x() + .004), .80), (c["boot"], c["sole"]))
@@ -648,7 +649,7 @@ def _captain(f, c):
     walls = []
     for z, a, b, y in ends:
         pts = [Vector((a, y, z)), Vector((b, y + .008, z - (.035 if z < .8 else 0)))]
-        down = .55 * min(1.0, max(0.0, (1.0 - z) / .10))             # half with the thigh: all of it folds the end into the hip in a crouch
+        down = min(1.0, max(0.0, (1.04 - z) / .28))                  # by rows: the end goes with the thigh, the middle half, or a crouch folds it up
         weights = [{"thigh_l": down, PELVIS: 1.0 - down} if down else hang(p) for p in pts]
         walls.append([[s.vert(p + Vector((0, d, 0)), w) for p, w in zip(pts, weights)] for d in (0.0, .006)])
     for (one, two) in zip(walls, walls[1:]):

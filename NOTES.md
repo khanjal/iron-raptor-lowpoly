@@ -980,6 +980,6 @@ Every FBX export ends with `tools/fbx_slim.py`: texture paths relative to the fi
 - **The eight variants' lids** are the Nordic's, each in its own skin, with a `shadow` lash line (the Nordic's too): `dark_brown` was lost in the deep skin preset.
 - **The Healer's coat is a long skirt** (`seat_hems`): deeper at the back for a squat, it pushed the hips up in SitDown until it was listed with the gowns. The Healer's sit offset is larger for it (`sit_moves.json`).
 - **Paint parts:** a person has six boxes at most, so each Nordic's clothes are four parts, some painting two or three swatches (a preset keeps each its own shade).
-- **Still there:** the Envoy's knee crosses the coat tails at the bottom of CrouchWalk (up to six places; eight cuts and weightings tried, none closed it without new faults), and in a deep crouch the Healer's skirts stand out at the sides.
+- **Still there:** the Envoy's knee crosses the coat tails at the bottom of CrouchWalk (up to six places; eight cuts and weightings tried, none closed it without new faults), in a deep crouch the Healer's skirts stand out at the sides, and in Jog, Run and Sprint the Healer's kicked-up calf goes up to about 4 cm into the back of the coat (room there and other weights did not close it).
 - **Sitting, the Healer's suit showed through the coat** at the hips: the seat of the trousers is painted the coat's color (`nordic_wear.seat`), as under the Scout's cloak.
 - **Not done:** not tried in an engine. A cape or cloak has no cloth motion of its own; it goes with the bones it is weighted to.
