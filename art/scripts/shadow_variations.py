@@ -19,7 +19,7 @@ import gp_clips
 import humanoid_rig
 import quadruped_rig
 from fresh_mesh import blend, ellipse, mirrored
-from fresh_people import HEAD, SIDES, TORSO_STOPS, Body, flat_foot, grown_eyes, key_clip, long_fingers, plain_foot, seat_marks
+from fresh_people import HEAD, SIDES, TORSO_STOPS, Body, alien_seat, flat_foot, grown_eyes, key_clip, long_fingers, plain_foot, seat_marks
 from shadow_shapes import Cloth, Dark, around, skirt_weights, strand, torn
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -509,7 +509,8 @@ def assemble(key, coll):
     humanoid_rig.add_hand_slots(rig)
     if body.skirted:
         rig["skirted"] = True
-    rig["soft_seat"] = True
+    alien_seat(rig)
+    rig["stiff_strips"] = True
     if key != "wick":
         rig["glance"] = GLANCE             # what they wear on their heads meets their shoulders in a full look back at the chair
     if key == "plume":

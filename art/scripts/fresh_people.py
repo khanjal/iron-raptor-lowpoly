@@ -23,6 +23,7 @@ import grey_moves
 import kit_hands
 import humanoid_rig
 import quadruped_rig
+import seat_tail
 from fresh_mesh import Skin, blend, ellipse, mirrored, leg_round
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -498,7 +499,7 @@ def key_clip(rig, name, pose, frames):
 def key_pressed(rig, name, frames):
     """Key the shape of pressed skirts and coats on a track of each clip's own name (the export puts them together): in every clip, 0 where it is not
     pressed, so that an engine going from one clip to another cannot leave it on."""
-    values = [gp_transitions.pressed(name, gp_clips.clip_time(name, frame, frames), "tail_line" in rig, "back_up" in rig) for frame in range(1, frames + 2)]
+    values = [gp_transitions.pressed(name, gp_clips.clip_time(name, frame, frames), "back_up" in rig) for frame in range(1, frames + 2)]
     for obj in rig.children:
         keys = obj.type == "MESH" and obj.data.shape_keys
         if not keys:
@@ -517,6 +518,13 @@ def key_pressed(rig, name, frames):
         track.mute = False                                 # (the exporter samples a muted shape track as one value)
         strip = track.strips.new(name, 1, action)
         strip.scale = common.GLB_FPS / float(gp_clips.FPS)
+
+
+def alien_seat(rig):
+    """A Reptilian or a Shadow sitting: the soft seat of the people, the palms on the thighs and the long fingers laid forward along them."""
+    rig["soft_seat"] = True
+    rig["flat_hands"] = True
+    rig["lap"] = "lie_grey"
 
 
 def seat_marks(rig, mesh, body):
@@ -543,7 +551,12 @@ def assemble(key, coll):
     if key == "grey":
         seat_grey(rig)
     else:
-        rig["soft_seat"] = True
+        alien_seat(rig)
+        if getattr(body, "tail_line", None):
+            seat_tail.add_bones(rig, body.tail_line)
+            seat_tail.weigh(body.s, sorted(body.marks[seat_tail.MARK]), body.tail_line)
+        if key == "shadow":
+            rig["stiff_strips"] = True
     mesh = body.s.make(pid, coll)
     seat_marks(rig, mesh, body)
     quadruped_rig.bind(mesh, rig)

@@ -14,7 +14,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import glbrig  # noqa: E402
 from fastskin import Skinning  # noqa: E402
-from peoplerig import PEOPLE, ROOT, TAILED, Skinned, tail_points  # noqa: E402
+from peoplerig import PEOPLE, ROOT, TAILED, Skinned, surfaces, tail_points  # noqa: E402
 from test_people_feet import foot_faults  # noqa: E402
 
 FOLDER = os.environ.get("LOWPOLY_PEOPLE_GLB")
@@ -36,13 +36,18 @@ ARMS = ("upperarm", "lowerarm", *HANDS)
 SINK = .011                     # metres cloth or a calf may go into the seat (a centimetre, and a mesh's rounding)
 SHORT_LEGS = {"GP_Grey_01": .025, "GP_Grey_02": .039, "GP_Grey_06": .030,     # whose feet do not reach the floor from the seat: how far up the hips are as they leave it
               "GP_Reptilian_06": .047}
-# A tail cannot be out of a chair that stands where it hangs: beside the Idle end of a move it passes through the chair, and a hanging arm, as it swings
-# aside (art/scripts/seat_tail.py). For these seconds the tail alone is left out; the rest of the body is held to everything.
+# A tail cannot be out of a chair that stands where it hangs: beside the Idle end of a move it passes through the chair as it swings aside
+# (art/scripts/seat_tail.py). For these seconds the tail alone is left out of what the chair is tried against.
 TAIL_SWING = .35
 LEGS_FAR = {"GP_Shadow_05": .062}           # it stands crouched, knees bent: the backs of its legs are a millimetre further from the seat
 BOTTOM_OVER = {"GP_Shadow_01": .011}        # thighs so thin that the underside ahead of the hip joint clears the seat by this much
 BOTTOM_ENDS = {"GP_Shadow_04": .035}        # its bottom ends in the second band, which curves up as the rearmost does on others
 SINK_MORE = {"GP_Shadow_04": .0001}         # a tenth of a millimetre over the centimetre, in the cape's hem
+ALIENS = ("GP_Reptilian_", "GP_Shadow_")
+PALM_UP = .030          # metres an alien's palm may be over its thigh
+PALMS_APART = .020      # and its two palms' heights may differ
+STRIP_POINTS = 120      # a loose strip is a surface of no more points than this, held by one bone
+STRIP_KEPT = .9         # what is left of its length and area sitting
 RESTS_RISING = ("GP_Shadow_04",)            # gets up as it sat down, backwards: it rests a moment where its hips leave the seat
 SLOW_RISE = {"GP_Reptilian_06": .0007}      # metres a key, the least its hips go getting up
 TOUCH = .006                    # metres over the seat the lowest cloth of one sitting may be
@@ -520,7 +525,7 @@ class PeopleTransitions(unittest.TestCase):
                 with self.subTest(name, clip=clip):
                     over, leg, when, last = 0.0, 0.0, 0, model.keys(clip) - 1
                     for key in looked_at(model, clip):
-                        into, thigh = arm_depths(self.seen(name, clip, key), clip, key)
+                        into, thigh = arm_depths(surface, clip, key)
                         hanging = {"SitDown": key, "StandUp": last - key}.get(clip, last) / RATE < BY_IDLE
                         if into - (idle if hanging else BELLY_DEEP) > over:
                             over, when = into - (idle if hanging else BELLY_DEEP), key
@@ -530,6 +535,8 @@ class PeopleTransitions(unittest.TestCase):
 
     def test_hands_rest_on_the_thighs_sitting(self):
         for name, surface in self.surfaces.items():
+            if name.startswith(ALIENS):                    # held to their palms: see below
+                continue
             model = surface.model
             corners = surface.corners("Sit", 0)
             for side, sign in (("l", 1), ("r", -1)):
@@ -539,6 +546,73 @@ class PeopleTransitions(unittest.TestCase):
                     under = [[corners[i] for i in face] for face in model.faces if any(model.lead[i] in (f"thigh_{side}", "pelvis") for i in face)]
                     gaps = [point[1] - top for point in hand if (top := top_over(point, under)) is not None]
                     self.assertLessEqual(min(gaps, default=1.0), HAND_DEEP, "a hand floats")
+
+
+    def test_both_palms_of_an_alien_rest_on_the_thighs(self):
+        """The heel of each hand, not one fingertip with the palm in the air over it; and left as right."""
+        for name, surface in self.surfaces.items():
+            if not name.startswith(ALIENS):
+                continue
+            model = surface.model
+            corners = surface.corners("Sit", 0)
+            lap = [[corners[i] for i in face] for face in model.faces if any(model.lead[i].startswith(("thigh", "calf", "pelvis")) for i in face)]
+            heights = []
+            for side in "lr":
+                gaps = [p[1] - top for i, p in enumerate(corners) if model.lead[i] == f"hand_{side}" and (top := top_over(p, lap)) is not None]
+                heights.append(min(gaps, default=1.0))
+            with self.subTest(name):
+                self.assertTrue(all(-HAND_DEEP <= h <= PALM_UP for h in heights), f"left {heights[0]:.3f}, right {heights[1]:.3f} m over the thigh")
+                self.assertLessEqual(abs(heights[0] - heights[1]), PALMS_APART, "one hand is not as the other")
+
+    def test_a_tail_keeps_its_length_and_stays_over_the_floor(self):
+        for name, surface in self.surfaces.items():
+            if name.split("#")[0] not in TAILED:
+                continue
+            model = surface.model
+            names = model.model.names
+            chain = [n for n in names if n.startswith("tail_")]
+
+            def length(clip, key):
+                pose = model.model.pose(clip, key)
+                at = [glbrig.apply(pose[names.index(bone)], model.at(bone)) for bone in chain]
+                return sum(math.dist(a, b) for a, b in zip(at, at[1:]))
+
+            tail, whole = tail_points(model), length("Idle", 0)
+            for clip in ("Sit", *JOINS):
+                with self.subTest(name, clip=clip):
+                    low, when, short = 1.0, 0, whole
+                    for key in range(model.model.keys(clip)):
+                        corners = surface.corners(clip, key)
+                        deepest = min(corners[i][1] for i in tail)
+                        if deepest < low:
+                            low, when = deepest, key
+                        short = min(short, length(clip, key))
+                    self.assertGreaterEqual(low, 0.0, f"through the floor at {when / RATE:.2f} s")
+                    self.assertGreaterEqual(short, .98 * whole, "the tail draws in")
+
+    def test_loose_strips_keep_their_length_and_area_sitting(self):
+        for name, surface in self.surfaces.items():
+            if not name.startswith("GP_Shadow_"):
+                continue
+            model = surface.model
+            seated = surface.corners("Sit", 0)
+            found = surfaces(model, lambda i: tuple(round(c, 5) for c in model.points[i]))
+            strips = [group for group in found if len({model.lead[i] for i in group}) == 1 and len(group) <= STRIP_POINTS]
+            shrunk = []
+            for group in strips:
+                faces = [f for f in model.faces if f[0] in group]
+                before, after = (sum(area([at[i] for i in f]) for f in faces) for at in (model.points, seated))
+                long = [max(math.dist(at[i], at[j]) for i in group for j in group) for at in (model.points, seated)]
+                if after < STRIP_KEPT * before or long[1] < STRIP_KEPT * long[0]:
+                    shrunk.append((model.lead[min(group)], round(long[1] / long[0], 2), round(after / max(before, 1e-9), 2)))
+            with self.subTest(name):
+                self.assertEqual(shrunk, [], "(bone, share of its length, of its area)")
+
+
+def area(corners):
+    a, b, c = corners
+    u, v = [y - x for x, y in zip(a, b)], [y - x for x, y in zip(a, c)]
+    return math.hypot(u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]) / 2
 
 
 class MorphsRest(unittest.TestCase):

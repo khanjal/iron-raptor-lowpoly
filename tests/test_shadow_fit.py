@@ -22,6 +22,7 @@ HOLE = 5                # cells of background that count as a hole (7 square cen
 VIEWS = [(around, 0) for around in range(0, 360, 45)] + [(0, 15), (180, 15)]
 ARM = ("upperarm", "lowerarm", "hand", "index", "middle", "ring", "pinky", "thumb")
 FOREARM = ARM[1:]
+SITTING = ("Sit", "SitDown", "StandUp")
 BRUSH = {"SitDown": 1, "StandUp": 1}     # the horned one's finger brushes a tatter in one look each way, as the hand turns to or from the lap
 
 
@@ -184,10 +185,12 @@ class ShadowFit(unittest.TestCase):
             with self.subTest(person):
                 model = Parts(person)
                 arms, back = model.led(*ARM), model.led("spine", "pelvis")
-                back = [[f for f in part if all(model.lead[i].startswith(("spine", "pelvis")) for i in f)] for part in back]   # not the lap: hands rest on it
-                self.assertEqual(comings_through(model, arms, back), {})
+                bare = [[f for f in part if all(model.lead[i].startswith(("spine", "pelvis")) for i in f)] for part in back]    # not the lap
                 lower = [[f for f in arm if all(model.lead[i].startswith(FOREARM) for i in f)] for arm in arms]
-                self.assertEqual(comings_through(model, [part for part in lower if part], back), {})
+                for ones in (arms, [part for part in lower if part]):
+                    found, sitting = comings_through(model, ones, back), comings_through(model, ones, bare)
+                    found.update({clip: sitting.get(clip, 0) for clip in SITTING})       # sitting, the hands rest on the lap
+                    self.assertEqual({clip: times for clip, times in found.items() if times}, {})
 
 
 def seen_through(model, points, around, down):

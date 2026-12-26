@@ -19,6 +19,7 @@ from mathutils import Quaternion, Vector
 
 import common
 import gp_seat
+import seat_tail
 from clip_kit import curve
 
 FPS = 60
@@ -457,9 +458,11 @@ def play(rig, t, gp, move):
         _body(rig, gp, move, ends, s, fit)
         _legs(rig, gp, move, ends, s, fit, None)
     gp.look_to(rig, curve(s, list(move.head)), curve(s, list(move.eyes)))
+    if fit:
+        seat_tail.pose(rig, tail_share(move, t), fit["offset"] - fit["chair"])
 
 
-TAIL_OUT = 0.35             # seconds a tail takes to swing aside, or back
+TAIL_OUT = 0.55             # seconds a tail takes to swing aside, or back
 TAIL_HANDS = ((0.1, 0.0), (0.65, 1.0), (1.6, 1.0))      # sitting down, their hands go to the thighs sooner: hanging, a forearm is where the tail goes
 
 EARLY_OFF = ((0.0, 1.0), (0.3, 1.0), (1.1, 0.0))        # getting up, early_hands leave the lap this much sooner
@@ -472,16 +475,18 @@ def moves_of(rig):
     return {**MOVES, "StandUp": STAND_UP._replace(events={"off": round(SIT_DOWN.seconds - SIT_DOWN.events["seat"], 2)})}
 
 
-def pressed(clip, t, tail=False, back_up=False):
-    """How flat the seat of a skirt or coat is at t (0..1) of a clip. tail: of one with a tail, which the same shape swings aside before the hips are
-    anywhere near the chair, and brings back once they have left it. back_up: of one who gets up as it sat down, backwards."""
+def tail_share(move, t):
+    """How far a tail has swung to where it sits, at t (0..1) of a move: aside before the hips are near the chair, and back once they have left it."""
+    share = min(1.0, (t if move.end == "Sit" else 1.0 - t) * move.seconds / TAIL_OUT)
+    return share * share * (3.0 - 2.0 * share)
+
+
+def pressed(clip, t, back_up=False):
+    """How flat the seat of a skirt or coat is at t (0..1) of a clip. back_up: of one who gets up as it sat down, backwards."""
     if back_up and clip == "StandUp":
         clip, t = "SitDown", 1.0 - t
     if clip in MOVES:
         move = MOVES[clip]
-        if tail:
-            share = min(1.0, (t if move.end == "Sit" else 1.0 - t) * move.seconds / TAIL_OUT)
-            return share * share * (3.0 - 2.0 * share)
         return curve(t * move.seconds, list(move.pressed))
     return 1.0 if clip == "Sit" else 0.0
 

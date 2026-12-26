@@ -117,12 +117,8 @@ TAILED = tuple(f"GP_Reptilian_0{n}" for n in range(1, 7))
 
 
 def tail_points(model):
-    """The points of a Reptilian's tail and of what grows on it: the surfaces the hips alone carry that lie behind them."""
-    out = set()
-    for found in surfaces(model, lambda i: tuple(round(c, 5) for c in model.points[i])):
-        if all(model.lead[i] == "pelvis" for i in found) and min(model.points[i][2] for i in found) < -.2 and max(model.points[i][2] for i in found) < .1:
-            out |= found
-    return out
+    """The points of a Reptilian's tail and of what grows on it: those its own bones lead."""
+    return {i for i, bone in enumerate(model.lead) if bone.startswith("tail_")}
 
 
 def surfaces(model, key):

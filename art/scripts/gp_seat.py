@@ -21,6 +21,8 @@ from mathutils import Matrix, Vector
 
 import clip_kit
 import grey_seat
+import seat_palms
+import seat_strips
 import seat_tail
 
 SEAT_TOP = 0.45
@@ -438,10 +440,9 @@ def _press_seat(rig, chair):
     blended = np.einsum("nkij,nk->nij", mats[skin.index], skin.weight)[:, :3, :3]
     body.press(1.0)
     move = _trailing(rig, body, skin.world(), chair)
-    tail = _marked(rig, seat_tail.MARK)
-    if tail.any():
-        move[tail] = seat_tail.move(rig, body.rest, skin.world(), tail, chair)[tail]
-    pressed = move.any(axis=1) | _marked(rig, TRAILS) | tail           # loose cloth and a tail go where they say, everything else up or down
+    tail = _marked(rig, seat_tail.MARK)                                # (it has bones of its own: seat_tail.py)
+    stiff = seat_strips.turned(rig, body, skin.world(), chair, move) if rig.get("stiff_strips") else tail
+    pressed = move.any(axis=1) | _marked(rig, TRAILS) | tail | stiff   # loose cloth goes where it says, everything else up or down
     move[~pressed, 2] = (want - now)[~pressed]
     if rig.get("robe"):
         move = grey_seat.unfold_robe(rig, body, skin.world(), move)
@@ -553,6 +554,9 @@ def _rest_hands(rig, gp, found):
     """How far the trunk leans and where each wrist lies, so that both palms rest on their thighs with the forearms out of the belly: the least lean
     and the most ordinary place that do it (or the nearest there is to it)."""
     arms = Arms(rig, 1.0)
+    if rig.get("flat_hands"):
+        seat_palms.lap(rig, gp, found, arms)
+        return
     if rig.get("long_hands"):
         grey_seat.lap_hands(rig, gp, found, arms)
         return
