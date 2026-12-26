@@ -8,7 +8,7 @@ import numpy as np
 
 import lie_body
 
-OVER = (.027, .001)     # metres from the skin to the cloth draped on it: on a leg, and on the trunk, where a hand lies on it
+OVER = (.027, .000)     # metres from the skin to the cloth draped on it: on a leg, and on the trunk, where a hand lies on it
 FLAT = (.055, .004)     # how far beside what it lies on cloth still keeps that height: beside a leg, beside the trunk
 SAMPLES = 5             # points a side of each face of the body that cloth is laid on
 FALL = 1.6              # how steeply cloth falls beside what it lies on (rise over run)
