@@ -507,7 +507,6 @@ def assemble(key, coll):
     if body.skirted:
         rig["skirted"] = True
     rig["soft_seat"] = True
-    rig["curl_fingers"] = True
     if key == "wick":
         rig["back_up"] = True                  # its hips stand hardly higher than they sit: rising has nowhere to go, so it gets off as it got on
     mesh = body.s.make(pid, coll, body.unseen)
