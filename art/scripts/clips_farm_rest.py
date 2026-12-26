@@ -40,7 +40,7 @@ SPECIES = {
     "goat": {"step": 0.45, "seconds": (2.4, 7.0, 2.3), "order": "cattle", "roll": 14.0, "back": 0.0, "knee": 0.04, "hock": 0.045,
              "fold": {"LF": (0.0, 0.02, -97.0), "RF": (0.005, -0.02, -97.0), "LH": (-0.035, -0.045, 94.0), "RH": (-0.09, -0.028, 96.0)},
              "gaze": -30.0, "split": 0.55, "yaw": -14.0, "udder": False, "breath": 0.016},
-    "sheep": {"swing": 45.0, "tail_held": 0.36, "step": 0.4, "seconds": (2.4, 7.0, 2.3), "order": "cattle", "roll": 12.0, "back": 0.0, "knee": 0.045, "hock": 0.045,
+    "sheep": {"swing": 45.0, "tail_held": 0.2, "tail_up": -20.0, "step": 0.4, "seconds": (2.4, 7.0, 2.3), "order": "cattle", "roll": 12.0, "back": 0.0, "knee": 0.045, "hock": 0.045,
               "fold": {"LF": (0.0, 0.052, -97.0), "RF": (0.005, -0.052, -97.0), "LH": (-0.035, -0.045, 94.0), "RH": (-0.09, -0.028, 96.0)},
               "gaze": -45.0, "split": 0.55, "yaw": -14.0, "udder": False, "breath": 0.016},
     "pig": {"step": 0.4, "seconds": (2.6, 7.0, 2.4), "order": "pig", "roll": 12.0, "back": 0.0, "knee": 0.055, "hock": 0.055,
@@ -331,6 +331,7 @@ def lying(rig, key):
         _rest_head(rig, sp, s)
         print(f"REPORT {rig.name} lying: shoulders {s['fd']:.2f} m down, hips {s['hd']:.2f}, neck bent {s['neck']:.0f} deg")
         _lay_tail(rig, sp, s)
+        s["tail0"] -= sp.get("tail_up", 0.0)                   # held clear of the hind legs folded beside it
         kit.reset(rig)
         before = (s["fd"], s["hd"])
         _clear(rig, sp, s, build(rig, sp, s))
@@ -537,6 +538,7 @@ def moving(way, key, rig, t):
     s = _state_at(_table(sp["order"], way, lie), t)
     if way == "up" and "tail_held" in sp:                      # this tail stays where it lies until the hind legs are out from beside it
         s["swing"] = lie["swing"] * (1.0 - gallop.smooth((t - sp["tail_held"]) / 0.15))
+        s["tail0"] += 18.0 * gallop.smooth((t - 0.18) / 0.06) * (1.0 - gallop.smooth((t - 0.36) / 0.06))  # and hangs while the hocks pass it
     idle = _idle(rig)
     kit.reset(rig)
     _clear(rig, sp, s, build(rig, sp, s))
