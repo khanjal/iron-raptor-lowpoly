@@ -184,8 +184,10 @@ def _leg(rig, legs, m, sp, s, foot):
     # where the joint is meant to be, leaning a little to the side a knee or hock always takes: a leg that is nearly straight must not pick a side
     line = (ankle - top).normalized()
     out = middle - top
-    pole = out - line * out.dot(line)
-    pole += Vector((0.0, line.z, -line.y)) * (-0.2 if hind else 0.2) * l1
+    side = Vector((0.0, line.z, -line.y)).normalized() * (-1.0 if hind else 1.0)
+    out = (out - line * out.dot(line)) * w                    # a standing or stepping leg has no say: only a folded one
+    out -= side * min(0.0, out.dot(side))
+    pole = side * (0.2 * l1) + out
     parent = rig.pose.bones[upper].parent                       # plant() reads the pole as at rest, turned with the hips or chest
     carried = parent.matrix.to_3x3().normalized() @ parent.bone.matrix_local.to_3x3().normalized().inverted()
     pole = carried.inverted() @ pole
