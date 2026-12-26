@@ -249,6 +249,7 @@ BUILD = {
                              "dog_husky": "GN_DogHusky_faceted_01", "cat_tabby": "GN_CatTabby_faceted_01",
                              "cat_tuxedo": "GN_CatTuxedo_faceted_01", "cat_calico": "GN_CatCalico_faceted_01", "cat_siamese": "GN_CatSiamese_faceted_01",
                              "cat_kitten": "GN_CatKitten_faceted_01",
+                             "cat_orange": "GN_CatOrange_faceted_01", "cat_black": "GN_CatBlack_faceted_01", "cat_grey": "GN_CatGrey_faceted_01",
                              "dog_retriever": "GN_DogRetriever_faceted_01", "dog_shepherd": "GN_DogShepherd_faceted_01", "dog_beagle": "GN_DogBeagle_faceted_01",
                              "dog_bulldog": "GN_DogBulldog_faceted_01", "dog_dachshund": "GN_DogDachshund_faceted_01", "dog_stray": "GN_DogStray_faceted_01",
                              "sheep": "GN_Sheep_faceted_01", "pig": "GN_Pig_faceted_01", "goat": "GN_Goat_faceted_01"}},
@@ -476,7 +477,8 @@ PAINTS = {
         "Blue": {"set": {"Body": "truck_blue"}}, "Black": {"set": {"Body": "black"}}, "Green": {"set": {"Body": "tractor_green"}}}},
     "GN_Butterfly_01": {"base": "Blue", "parts": {"Wings": "wing_blue"}, "presets": {"Monarch": {"was": "GN_Butterfly_Monarch_01", "set": {"Wings": "#E8922A"}}}},
     "GK_Wall_Window_Barn_01": {"base": "Barn red", "parts": {"Siding": "barn_red"}, "presets": {"Clapboard": {"was": "GK_Wall_Window_Clapboard_01", "set": {"Siding": "#E6E2D6"}}}},
-    # the solid cats of species_pets.CATS (black, orange, grey) are offered as the tabby with the stripes and the white blocks in the coat's colour (the generator's own black and grey cats hold their tails differently) (Stripes first: a paint's chip is its first part, so a tabby and its plain coat show different chips); tuxedo, calico, siamese and the kitten are models of their own
+    # the tabby also offers plain coats (stripes and white blocks in the coat's colour; Stripes first: a paint's chip is its first part, so a tabby and its plain coat show different
+    # chips). The solid cats (orange, black, grey) are also models of their own, with their own tails and shapes, as are the tuxedo, calico, siamese and kitten
     "GN_CatTabby_faceted_01": {"base": "Orange tabby", "parts": {"Stripes": "rust", "Coat": "orange_cat", CAT_PALE: "paint_white"}, "presets": {
         "Gray tabby": {"set": {"Coat": "grey_cat", "Stripes": "grey_suit"}}, "Orange": {"set": {"Stripes": "orange_cat", CAT_PALE: "orange_cat"}},
         "Black": {"set": {"Coat": "black", "Stripes": "black", CAT_PALE: "black"}, "also": BLACK_CAT_MOUTH},
@@ -597,6 +599,28 @@ PAINTS = {
             "Blue point": (("grey_cat", "linen"),),
             "Lilac point": (("wood_grey", "enamel_white"),),
             "Flame point": (("orange_cat", "linen"),),
+        }),
+    "GN_CatOrange_faceted_01": _coat_paints("Orange",
+        {"Coat": "orange_cat", "Muzzle and chest": "cream"},
+        {
+            "Red": (("copper", "tan"),),
+            "Cinnamon": (("brown_coat", "tan"),),
+            "Cream": (("cream", "paint_white"),),
+            "Fawn": (("tan", "cream"),),
+        }),
+    "GN_CatBlack_faceted_01": _coat_paints("Black",
+        {"Coat": "black"},
+        {
+            "Chocolate": (("dark_brown",),),
+            "Cream": (("cream",),),
+            "White": (("paint_white",),),
+        }),
+    "GN_CatGrey_faceted_01": _coat_paints("Blue gray",
+        {"Coat": "grey_cat"},
+        {
+            "Charcoal": (("grey_suit",),),
+            "Silver": (("hair_grey",),),
+            "Taupe": (("wood_grey",),),
         }),
     "GN_CatKitten_faceted_01": _coat_paints("Cream tabby",
         {"Coat": "cream", "Stripes": "tan", "Belly and paws": "paint_white"},
@@ -1060,6 +1084,7 @@ LASHES = {
     "GN_CatCalico_faceted_01": {"Dilute calico": {"fur_grey": "tash_black"}, BLACK_AND_WHITE: {"tash_black": "fur_grey"}},
     "GN_CatSiamese_faceted_01": {"Chocolate point": {"teddy": "tash_black"}, "Blue point": {"teddy": "tash_black"}, "Lilac point": {"teddy": "tash_black"}, "Flame point": {"teddy": "tash_black"}},
     "GN_CatKitten_faceted_01": {"Black": {"tash_black": "fur_grey"}},
+    "GN_CatBlack_faceted_01": {"Cream": {"fur_grey": "tash_black"}, "White": {"fur_grey": "tash_black"}},
 }
 for _model, _presets in LASHES.items():
     for _name, _also in _presets.items():
@@ -1496,6 +1521,9 @@ _a("GN_CatTuxedo_faceted_01", "Cat, tuxedo", CAT_TYPE, "pet cat animal quadruped
 _a("GN_CatCalico_faceted_01", "Cat, calico", CAT_TYPE, "pet cat animal quadruped calico orange black white", "cat")
 _a("GN_CatSiamese_faceted_01", "Cat, Siamese", CAT_TYPE, "pet cat animal quadruped siamese cream brown points", "cat")
 _a("GN_CatKitten_faceted_01", "Kitten", CAT_TYPE, "pet cat animal quadruped kitten young small cream tabby")
+_a("GN_CatOrange_faceted_01", "Cat, orange", CAT_TYPE, "pet cat animal quadruped orange ginger cream", "cat")
+_a("GN_CatBlack_faceted_01", "Cat, black", CAT_TYPE, "pet cat animal quadruped black yellow-eyes", "cat")
+_a("GN_CatGrey_faceted_01", "Cat, gray", CAT_TYPE, "pet cat animal quadruped gray grey blue russian-blue", "cat")
 _a("GN_Hamster_01", "Hamster", "animals/pet/hamster", "pet hamster syrian golden rodent small science classroom cage animal quadruped")
 _a("GN_Raccoon_faceted_01", "Raccoon", "animals/wild/raccoon", "wild woodland suburban raccoon mask grey ringed-tail animal quadruped")
 _a("GN_Opossum_faceted_01", "Opossum", "animals/wild/opossum", "wild woodland suburban opossum possum grey white pink animal quadruped")
