@@ -76,6 +76,8 @@ THUMB_ROLL = 9.0                       # degrees a long hand is rolled, its thum
 LEG_DEEP = 0.008                        # how far a hand may sink into a thigh or the seat before it is lifted
 CLEAR_OUT, CLEAR_AHEAD = 0.12, 0.12     # how far the hand moves apart and toward the knee at clear = 1 (armature units)
 ARC = 0.12                              # how high the hand swings on its way to the thigh
+LONG_ARC = 0.18                         # the same for long hands, whose fingers hang far under it
+SWAY = (0.0, *BREATHS, 0.25, 0.75)        # places in the Sit loop looked at for a finger's clearance
 HANGS = 0.08                            # feet further off the floor than this dangle
 
 
@@ -171,7 +173,7 @@ def lay_hand(rig, side, deep, weight=1.0, clear=0.0, up=0.0, breath=0.0, place=R
     hanging, turned = hand.head.copy(), hand.matrix.to_quaternion()
     rest, flat = _thigh_target(rig, side, sgn, deep, breath, place)
     arc = math.sin(math.pi * max(0.0, min(1.0, weight)))
-    wrist = hanging.lerp(rest, weight) + Vector((sgn * (CLEAR_OUT * clear + 0.05 * arc), -CLEAR_AHEAD * clear, ARC * arc + up))
+    wrist = hanging.lerp(rest, weight) + Vector((sgn * (CLEAR_OUT * clear + 0.05 * arc), -CLEAR_AHEAD * clear, (LONG_ARC if rig.get("long_hands") else ARC) * arc + up))
     pole = (sgn, place[2] * (1.0 - min(1.0, clear)), 0.0)
     clip_kit.plant(rig, names[0], names[1], names[2], wrist, turned.slerp(flat.to_quaternion(), weight).to_matrix(), pole)
     share = min(1.0, 2.5 * max(weight, clear, up * 20.0))                     # eases out of the arm as posed, whose elbow may point elsewhere
@@ -705,12 +707,14 @@ def _curl(rig, gp, found, body, which):
         """The least of the points `own` over what is straight under or over them (infinite: nothing there), the finger bent so."""
         found["curl"][n][digit] = bend
         rig[PROPERTY] = json.dumps(found)
-        gp.reset(rig)
-        gp.seated(rig, 0.0)
-        points = body.points()[own]
-        over = points[:, 2] - top_under(points, body.triangles(f"thigh_{side}", f"calf_{side}", "pelvis"))
-        over = over[np.isfinite(over)]
-        return float(over.min()) if len(over) else np.inf
+        least = np.inf
+        for t in SWAY:
+            gp.reset(rig)
+            gp.seated(rig, t)
+            points = body.points()[own]
+            over = points[:, 2] - top_under(points, body.triangles(f"thigh_{side}", f"calf_{side}", "pelvis"))
+            least = float(min([least, *over[np.isfinite(over)]]))
+        return least
 
     deepest = min(ROOT_DEEP, gap((0.0, 0.0), root))                   # the root is the palm's: no deeper for the bend than it is without
     def best(base):
@@ -723,7 +727,12 @@ def _curl(rig, gp, found, body, which):
     def cost(bends):                              # a thumb: every bend of its root is tried, for the one whose end lies nearest without anything in
         height = gap(bends, tip)
         inside = max(0.0, FINGER_ON - gap(bends, rest)) + max(0.0, deepest - gap(bends, root))
-        return 20.0 * inside + min(height, 0.05), abs(bends[0])
+        through = 0
+        for t in SWAY:                            # (the pose gap() left has the bends on)
+            gp.reset(rig)
+            gp.seated(rig, t)
+            through += crossings(rig, body, side)
+        return through, 20.0 * inside + min(height, 0.05), abs(bends[0])
 
     return min((best(float(base)) for base in range(-45, 26, 5)), key=cost)
 
