@@ -118,6 +118,18 @@ class FarmRest(unittest.TestCase):
             with self.subTest(aid):
                 self.assertGreaterEqual(max(tops) - min(tops), BREATH)
 
+    def test_asleep_the_lids_have_turned_and_slid_as_the_manifest_says(self):
+        for aid in FARM:
+            model = self.models[aid].model
+            for bone in ("eyelid_l", "eyelid_r"):
+                node = model.joints[model.names.index(bone)]
+                rest = model.doc["nodes"][node]["translation"]
+                with self.subTest(aid, bone=bone):
+                    for key in model.clips["Sleep"][(node, "translation")][1]:
+                        self.assertAlmostEqual(math.dist(key, rest), ASSETS[aid]["eyelids"]["shift"], delta=0.0002)
+                    for turn in angles(model=self.models[aid], clip="Sleep", bone=bone):
+                        self.assertAlmostEqual(turn, ASSETS[aid]["eyelids"]["turn"], delta=0.5)
+
     def test_a_flat_hoof_does_not_slide(self):
         for aid in FARM:
             model = self.models[aid]
