@@ -101,6 +101,11 @@ def apron(colour="paint_white"):
         f.s.part()
         front, back = ([[f.s.vert((x, y0 + bend - out, z), skirt_weights(Vector((x, y0 + bend, z)))) for x, bend in ((-w, .004), (-PART, .001), (PART, .001), (w, .004))]
                         for z, w, y0 in rows] for out in (.009, .002))
+        if hasattr(f, "skirt"):                          # it lies on a sleeper with the skirt's front, whose ring is here from its last column on to its second
+            edge = (rows[0][1] - PART) / (rows[0][1] * .55 / .42 - PART)
+            for wall, off in ((front, .009), (back, .002)):
+                for row, ring in enumerate(wall):
+                    f.skirt["tags"].update({number: (row, column, off) for number, column in zip(ring, (13 - edge, 13, 0, edge))})
         for wall in (front, back):
             skirt_wall(f.s, wall, [colour] * (len(rows) - 1), closed=False)
         across = range(len(front[0]))
