@@ -22,10 +22,11 @@ from tests.test_wild_clips import DOWN, FEET, RATE, SINK, STRAY, foot_states, pa
 COW, HEN = "GN_Cow_faceted_01", "GN_ChickenHen_faceted_01"
 HORSE = "GN_Horse_faceted_01"
 GOAT, SHEEP, PIG = "GN_Goat_faceted_01", "GN_Sheep_faceted_01", "GN_Pig_faceted_01"
-CLIPS = {COW: ("Idle", "Walk", "Graze", "Run"), HEN: ("Idle", "Walk", "Peck"), HORSE: ("Idle", "Walk", "Graze", "Run"),
-         GOAT: ("Idle", "Walk", "Graze", "Run"), SHEEP: ("Idle", "Walk", "Graze", "Run"), PIG: ("Idle", "Walk", "Root", "Run")}
+REST = ("LieDown", "Sleep", "GetUp")                                                   # tests/test_farm_rest.py measures them
+CLIPS = {COW: ("Idle", "Walk", "Graze", "Run", *REST), HEN: ("Idle", "Walk", "Peck"), HORSE: ("Idle", "Walk", "Graze", "Run", *REST),
+         GOAT: ("Idle", "Walk", "Graze", "Run", *REST), SHEEP: ("Idle", "Walk", "Graze", "Run", *REST), PIG: ("Idle", "Walk", "Root", "Run", *REST)}
 TRIANGLES = {COW: 2408, HEN: 930, HORSE: 2054, GOAT: 2348, SHEEP: 2088, PIG: 1934}       # the four-footed ones with their eyelids
-BONES = {COW: 26, HEN: 18, HORSE: 26, GOAT: 26, SHEEP: 26, PIG: 26}                # the four-footed ones with their two eyelids
+BONES = {COW: 27, HEN: 18, HORSE: 26, GOAT: 26, SHEEP: 26, PIG: 26}                # the four-footed ones with their two eyelids, the cow with her udder's bone
 FEEDS = {COW: "Graze", HORSE: "Graze", GOAT: "Graze", SHEEP: "Graze", PIG: "Root"}
 SMALL = {GOAT: 5.0, SHEEP: 4.5, PIG: 4.0}                     # the least speed (m/s) of their gallops
 TOES = ("Foot_L", "Foot_R")

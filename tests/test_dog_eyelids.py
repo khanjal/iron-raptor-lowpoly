@@ -1,6 +1,6 @@
 """The animals' eyelids (art/scripts/pet_lids.py): two bones under the head, a cap for each eye. Open, the lid is turned down and set back inside
 the skull and the eye is bare; turned CLOSE degrees about the bone's X axis and slid forward by the bone's length (the manifest's `eyelids`) it
-covers the eye, no larger than 1.15 of it. The dogs shut them all through Sleep and at the end of LieDown; every other clip, and every clip of an
+covers the eye, no larger than 1.15 of it. The dogs and the farm animals shut them all through Sleep and at the end of LieDown (GetUp opens them); every other clip, and every clip of an
 animal that has neither, holds them open; no vertex moves in steps on the way down."""
 
 import json
@@ -757,14 +757,19 @@ class Eyelids(unittest.TestCase):
             for bone in BONES:
                 for clip in ASSETS[aid]["clips"]:
                     turns = angles(model, clip, bone)
+                    close = ASSETS[aid]["eyelids"]["turn"]                  # a farm animal's lids turn the other way
                     with self.subTest(aid, bone=bone, clip=clip):
                         if clip == "Sleep":
-                            self.assertLess(max(abs(a - CLOSE) for a in turns), OFF)
+                            self.assertLess(max(abs(a - close) for a in turns), OFF)
+                        elif clip == "GetUp":                                # tests/test_farm_rest.py: they open early
+                            self.assertLess(abs(turns[0] - close), OFF)
+                            self.assertLess(abs(turns[-1]), OFF)
                         elif clip == "LieDown":
                             early = turns[:int(SHUTTING * (len(turns) - 1))]
                             self.assertLess(max(abs(a) for a in early), OFF, "shut too soon")
-                            self.assertLess(abs(turns[-1] - CLOSE), OFF, "not shut at the end")
-                            self.assertLessEqual(max(b - a for a, b in zip(turns, turns[1:])), OFF, "blinks")
+                            self.assertLess(abs(turns[-1] - close), OFF, "not shut at the end")
+                            sign = math.copysign(1.0, close)
+                            self.assertLessEqual(max(sign * (a - b) for a, b in zip(turns, turns[1:])), OFF, "blinks")
                         else:
                             self.assertLess(max(abs(a) for a in turns), OFF)
 
