@@ -638,7 +638,7 @@ def _clear_legs(legs, sp, s, missed, late):
         if paw > 0.0015:                                    # a hoof turned on its toe: lift it, holding its joint up does not move it
             s[f"{foot}_lift"] += paw / sp["step"]
             found = True
-        under = -legs.skin.lowest(list(legs.feet[foot]["chain"]) + ([SHIN.format(foot[1])] if foot in HIND else []))
+        under = -legs.skin.lowest(list(legs.feet[foot]["chain"]) + ([SHIN.format(foot[0])] if foot in HIND else []))
         if under > 0.001:
             s[f"{foot}_rise"] += under
             if s[f"{foot}_w"] < 0.5 or (late and under > 0.004):
