@@ -57,7 +57,8 @@ class Solved:
             shape_skirts(rig, body.settled, LYING)
         if (body.cloth & body.loose).any():
             knees = self.person.with_legs(dict(lie_moves.drawn_up(self.person, self.lie), cloth=0.0))[2]
-            body.drawn = lie_cloth.shape(body, knees, lie_sleep.SURFACE, lie_sleep.PILLOW, self.person.edge)
+            drawn, draped = lie_cloth.shape(body, knees, lie_sleep.SURFACE, lie_sleep.PILLOW, self.person.edge)
+            body.drawn = np.where(draped[:, None], drawn, body.settled)         # what is behind the body lies as it does asleep
             shape_skirts(rig, body.drawn, DRAWN)
 
     def asleep(self, breath=0.0):

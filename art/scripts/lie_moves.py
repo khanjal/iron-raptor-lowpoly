@@ -213,9 +213,9 @@ def cloth_shares(name, t):
     """How much of its lying and of its drawn-up shape hanging cloth has at t seconds: the drawn-up one while the knees are up, then the lying one."""
     if name == "LieDown":
         along = _ease((t - 1.45) / .6)
-        return along, _ease((t - .45) / .45) * (1.0 - along)
-    up = _ease((t - .40) / .60)
-    return 1.0 - up, up * (1.0 - _ease((t - 2.10) / .50))
+        return along, _ease((t - .85) / .40) * (1.0 - along)
+    up = _ease((t - .50) / .60)
+    return 1.0 - up, up * (1.0 - _ease((t - 1.60) / .40))
 
 
 def drawn_up(person, lie):

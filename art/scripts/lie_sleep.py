@@ -242,7 +242,7 @@ def sleeping(person):
     if person.body.skirt:
         lie_skirt.settle(person.body, person.with_legs(st)[2], SURFACE)
     elif person.body.loose.any():
-        person.body.settled = lie_cloth.shape(person.body, person.with_legs(st)[2], SURFACE, PILLOW, person.edge)
+        person.body.settled, _draped = lie_cloth.shape(person.body, person.with_legs(st)[2], SURFACE, PILLOW, person.edge)
     posed = person.with_legs(st)[2]
     points = person.body.skin(posed)
     st["arms"] = [_left_on_bed(person, posed, points), _right_on_belly(person, st, posed, points)]

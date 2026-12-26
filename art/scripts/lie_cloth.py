@@ -8,8 +8,8 @@ import numpy as np
 
 import lie_body
 
-OVER = .027             # metres from the skin to the cloth draped on it
-FLAT = .055             # how far beside what it lies on cloth still keeps that height
+OVER = (.027, .007)     # metres from the skin to the cloth draped on it: on a leg, and on the trunk, where a hand lies on it
+FLAT = (.055, .015)     # how far beside what it lies on cloth still keeps that height: beside a leg, beside the trunk
 SAMPLES = 5             # points a side of each face of the body that cloth is laid on
 FALL = 1.6              # how steeply cloth falls beside what it lies on (rise over run)
 THIN = .12              # what is left of a point's distance from where it comes to rest, which keeps two walls apart
@@ -25,27 +25,35 @@ def _floor(points, head_x, on_pillow, bed, pillow, edge):
     return np.where(points[:, 1] > edge, on_bed, -1.0)
 
 
-def _draped(points, skin, floor):
-    """The height cloth comes to over each point: on the skin under it, or falling beside it, and never under the floor."""
+def _draped(points, skin, reach, floor):
+    """The height cloth comes to over each point: on the skin under it (reach: how far beside each of its points it keeps that height), or falling
+    beside it, and never under the floor."""
     out = floor.copy()
     for start in range(0, len(points), 400):
         here = points[start:start + 400]
-        away = np.maximum(np.hypot(here[:, 0, None] - skin[None, :, 0], here[:, 1, None] - skin[None, :, 1]) - FLAT, 0.0)
-        out[start:start + 400] = np.maximum(floor[start:start + 400], (skin[None, :, 2] + OVER - FALL * away).max(axis=1))
+        away = np.hypot(here[:, 0, None] - skin[None, :, 0], here[:, 1, None] - skin[None, :, 1])
+        out[start:start + 400] = np.maximum(floor[start:start + 400], (skin[None, :, 2] - FALL * np.maximum(away - reach, 0.0)).max(axis=1))
     return out
 
 
 def _surface(body, standing):
-    """Points all over the faces of the body that hanging cloth lies on."""
-    solid = ~body.loose & body.of("pelvis", "spine", "thigh", "calf", "foot", "ball", "clavicle")
-    faces = body.faces[(body.mesh_faces == 0) & solid[body.faces].all(axis=1)]
-    corners = body.skin(standing)[faces]
+    """(points all over the faces of the body that hanging cloth lies on, how far beside each it keeps its height); the points are raised by the
+    cloth's distance from the skin."""
     shares = np.array([(i, j, SAMPLES - i - j) for i in range(SAMPLES + 1) for j in range(SAMPLES + 1 - i)]) / SAMPLES
-    return np.unique(np.einsum("sc,fcd->fsd", shares, corners).reshape(-1, 3).round(2), axis=0)
+    skin = body.skin(standing)
+    found, reach = [], []
+    for bones, over, flat in zip((("thigh", "calf", "foot", "ball"), ("pelvis", "spine", "clavicle")), OVER, FLAT):
+        solid = ~body.loose & body.of(*bones)
+        faces = body.faces[(body.mesh_faces == 0) & solid[body.faces].all(axis=1)]
+        points = np.unique(np.einsum("sc,fcd->fsd", shares, skin[faces]).reshape(-1, 3).round(2), axis=0)
+        found.append(points + (0.0, 0.0, over))
+        reach.append(np.full(len(points), flat))
+    return np.concatenate(found), np.concatenate(reach)
 
 
 def shape(body, posed, bed, pillow, edge):
-    """How far each marked point goes, at rest, from the pressed one, to come to rest in a pose (without any shape of its own)."""
+    """(how far each marked point goes, at rest, from the pressed one, to come to rest in a pose without any shape of its own; which of the points are
+    cloth in front of the body, draped over it)."""
     numbers = np.flatnonzero(body.loose)
     standing = lie_body.Posed(posed.turned, posed.heads)
     turned = np.concatenate((posed.turned, np.eye(3)[None]))
@@ -61,7 +69,7 @@ def shape(body, posed, bed, pillow, edge):
     # in front of the body at rest (-y) and not hair: draped over what it covers
     front = ~hair & (body.upright[numbers, 1] < body.middle_y(numbers))
     if front.any():
-        rest = _draped(unpressed[front], _surface(body, standing), np.maximum(floor[front], bed - UNDER))
+        rest = _draped(unpressed[front], *_surface(body, standing), np.maximum(floor[front], bed - UNDER))
         goal[front, 2] = rest + THIN * (unpressed[front, 2] - rest)
     # behind it: flat under it; hair: only what would be in the bed or the pillow is pressed out of it
     back = ~hair & ~front
@@ -71,4 +79,6 @@ def shape(body, posed, bed, pillow, edge):
     goal[low, 2] = floor[low] + THIN * (unpressed[low, 2] - floor[low]) * .5
     out = np.zeros_like(body.points)
     out[numbers] = np.linalg.solve(blended, (goal - there)[..., None])[..., 0]
-    return out
+    draped = np.zeros(len(body.points), dtype=bool)
+    draped[numbers[front]] = True
+    return out, draped
