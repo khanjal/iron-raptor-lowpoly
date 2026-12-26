@@ -426,8 +426,12 @@ def play(rig, t, gp, move):
     """Pose the rig at t (0..1) of a move."""
     if "back_up" in rig and move.start == "Sit":
         move, t = SIT_DOWN, 1.0 - t                    # gets up as it sat down, run backwards
+    if "glance" in rig and move.end == "Sit":
+        move = move._replace(head=tuple((at, (yaw * rig["glance"], pitch * rig["glance"])) for at, (yaw, pitch) in move.head))
     if "tail_line" in rig and move.end == "Sit":
         move = move._replace(hands=TAIL_HANDS)
+    if "early_hands" in rig and move.end == "Idle":
+        move = move._replace(hands=EARLY_OFF)
     fit = gp_seat.fit(rig, gp)
     behind = fit["offset"] / rig.scale.x if fit else 0.0
     ends = _snapshot(rig, gp, move.start, behind), _snapshot(rig, gp, move.end, behind)
@@ -451,6 +455,8 @@ def play(rig, t, gp, move):
 
 TAIL_OUT = 0.35             # seconds a tail takes to swing aside, or back
 TAIL_HANDS = ((0.1, 0.0), (0.65, 1.0), (1.6, 1.0))      # sitting down, their hands go to the thighs sooner: hanging, a forearm is where the tail goes
+
+EARLY_OFF = ((0.0, 1.0), (0.3, 1.0), (1.1, 0.0))        # getting up, early_hands leave the lap this much sooner
 
 
 def moves_of(rig):

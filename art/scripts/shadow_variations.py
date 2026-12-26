@@ -497,6 +497,9 @@ def draw(key):
     return body
 
 
+GLANCE = 0.3              # of the look back over the shoulder that one sitting down takes
+
+
 def assemble(key, coll):
     """One Shadow in the given collection, without clips; returns (mesh, rig, scale), as fresh_people.assemble does."""
     pid, height = CAST[key][:2]
@@ -507,6 +510,10 @@ def assemble(key, coll):
     if body.skirted:
         rig["skirted"] = True
     rig["soft_seat"] = True
+    if key != "wick":
+        rig["glance"] = GLANCE             # what they wear on their heads meets their shoulders in a full look back at the chair
+    if key == "plume":
+        rig["early_hands"] = True          # getting up late off the lap, their fingers pass through the tatters of their forearms
     if key == "wick":
         rig["back_up"] = True                  # its hips stand hardly higher than they sit: rising has nowhere to go, so it gets off as it got on
     mesh = body.s.make(pid, coll, body.unseen)
