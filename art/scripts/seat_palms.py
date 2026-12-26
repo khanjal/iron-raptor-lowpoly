@@ -5,6 +5,7 @@ fingers leaves the palm in the air over one fingertip.)
 A rig takes part by rig["flat_hands"]; its lap pose is kit_hands' "lie_grey".
 """
 
+import itertools
 import json
 
 import numpy as np
@@ -73,7 +74,7 @@ def lap(rig, gp, found, arms):
     found["curl"] = [{}, {}]
     best = None
     places = [(on, apart, elbow) for elbow in gp_seat.ELBOWS for apart in gp_seat.APART if apart >= rig.get("palms_apart", 0.0) for on in (0.4, gp_seat.ON_THIGH, 0.65, 0.8)]
-    for lean, place in ((lean, place) for lean in gp_seat.LEANS for place in places):
+    for lean, place in itertools.product(gp_seat.LEANS, places):
         found["lean"] = lean
         found["arm"] = [[*place, TILT, ROLL], [*place, TILT, ROLL]]
         bad = _bad(rig, gp, found, arms)
@@ -100,6 +101,11 @@ def _bend(rig, gp, found, body, n, side, digit):
         gap = _gap(rig, gp, found, body, side, own)
         return gap is None or gap >= FINGER_IN
 
-    bend = grey_seat._most(clear, CURLS) if digit != "thumb" else (0.0 if clear(0.0) else grey_seat._most(clear, (CURLS[0], 0.0)))
+    if digit != "thumb":
+        bend = grey_seat._most(clear, CURLS)
+    elif clear(0.0):                                       # a thumb is only straightened
+        bend = 0.0
+    else:
+        bend = grey_seat._most(clear, (CURLS[0], 0.0))
     found["curl"][n][digit] = (bend, bend * 0.5)
     return bend, bend * 0.5

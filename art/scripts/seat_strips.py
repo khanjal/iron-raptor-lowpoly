@@ -23,28 +23,33 @@ def _spread(faces, world, steps=5):
     return np.concatenate([a + (b - a) * i / steps + (c - a) * j / steps for i in range(steps + 1) for j in range(steps + 1 - i)])
 
 
+def _loose(obj):
+    """The vertex numbers of each surface of a mesh that is loose cloth from end to end."""
+    marked = set(obj.get(gp_seat.TRAILS, ())) | set(obj.get(gp_seat.HEMS, ()))
+    near = {i: set() for i in range(len(obj.data.vertices))}
+    for edge in obj.data.edges:
+        a, b = edge.vertices
+        near[a].add(b)
+        near[b].add(a)
+    seen = set()
+    for first in sorted(marked):
+        if first in seen:
+            continue
+        group, todo = {first}, [first]
+        while todo:
+            for j in near[todo.pop()] - group:
+                group.add(j)
+                todo.append(j)
+        seen |= group
+        if group <= marked:
+            yield np.array(sorted(group))
+
+
 def strips(rig):
-    """The vertex numbers (over all the rig's meshes in turn) of each loose surface that is cloth that hangs or trails from end to end."""
+    """The vertex numbers (over all the rig's meshes in turn) of each loose surface that hangs or trails from end to end."""
     found, start = [], 0
     for obj in clip_kit._meshes(rig):
-        marked = set(obj.get(gp_seat.TRAILS, ())) | set(obj.get(gp_seat.HEMS, ()))
-        near = {i: set() for i in range(len(obj.data.vertices))}
-        for edge in obj.data.edges:
-            a, b = edge.vertices
-            near[a].add(b)
-            near[b].add(a)
-        seen = set()
-        for first in sorted(marked):
-            if first in seen:
-                continue
-            group, todo = {first}, [first]
-            while todo:
-                for j in near[todo.pop()] - group:
-                    group.add(j)
-                    todo.append(j)
-            seen |= group
-            if group <= marked:
-                found.append(np.array(sorted(group)) + start)
+        found += [group + start for group in _loose(obj)]
         start += len(obj.data.vertices)
     return found
 
@@ -57,6 +62,28 @@ def _in_chair(points, chair):
     return int((seat | back).sum())
 
 
+def _ways():
+    """The turns a strip is tried with, the least first: (cost, yaw, pitch), out to the side sooner than standing up."""
+    return sorted((0.6 * yaw + abs(pitch), yaw, pitch) for yaw in YAWS for pitch in PITCHES)
+
+
+def _clearest(points, spread, pivot, side, chair, trunk):
+    """The strip's points turned about its root the first way that clears the chair and the body, or else the way that is least in the chair."""
+    best = None
+    for _cost, yaw, pitch in _ways():
+        turn = np.array(Matrix.Rotation(math.radians(-side * yaw), 3, "Z") @ Matrix.Rotation(math.radians(pitch), 3, "X"))
+        over = (spread - pivot) @ turn.T + pivot
+        bad = _in_chair(over, chair)
+        if not bad:
+            free = over[np.sqrt(((over - pivot) ** 2).sum(axis=1)) > ROOT_IN]
+            bad = int(gp_seat.buried(free, trunk) > IN_BODY)
+        if best is None or bad < best[0]:
+            best = bad, (points - pivot) @ turn.T + pivot
+        if not bad:
+            break
+    return best[1]
+
+
 def turned(rig, body, world, chair, move):
     """Set `move` (world metres a vertex; world: the seated places) for every strip, and return which vertices are a strip's."""
     mine = np.zeros(len(world), dtype=bool)
@@ -65,35 +92,14 @@ def turned(rig, body, world, chair, move):
         mine[group] = True
     trunk = world[body.faces[~mine[body.faces].any(axis=1) & body.face_of("pelvis", "spine")]]
     others = world[~mine]
-    angles = []
-    for yaw in YAWS:
-        for pitch in PITCHES:
-            angles.append((yaw, pitch))
     for group in found:
         points = world[group]
-        away = np.array([np.sqrt(((others - p) ** 2).sum(axis=1).min()) for p in points])
-        pivot = points[np.argsort(away)[:4]].mean(axis=0)
-        side = 1.0 if points[:, 0].mean() >= 0 else -1.0
         move[group] = 0.0
-        faces = body.faces[np.isin(body.faces, group).all(axis=1)]
-        spread = _spread(faces, world)
+        spread = _spread(body.faces[np.isin(body.faces, group).all(axis=1)], world)
         if not _in_chair(spread, chair):
             continue
-        turns = []
-        for yaw, pitch in angles:
-            turn = Matrix.Rotation(math.radians(-side * yaw), 3, "Z") @ Matrix.Rotation(math.radians(pitch), 3, "X")
-            turns.append((0.6 * yaw + abs(pitch), yaw, pitch, np.array(turn)))     # out to the side sooner than standing up
-        best = None
-        for _cost, _yaw, _pitch, turn in sorted(turns, key=lambda t: t[:3]):
-            there = (points - pivot) @ turn.T + pivot
-            over = (spread - pivot) @ turn.T + pivot
-            bad = _in_chair(over, chair)
-            if not bad:
-                free = over[np.sqrt(((over - pivot) ** 2).sum(axis=1)) > ROOT_IN]
-                bad = int(gp_seat.buried(free, trunk) > IN_BODY)
-            if best is None or bad < best[0]:
-                best = bad, there
-            if not bad:
-                break
-        move[group] = best[1] - points
+        away = np.array([np.sqrt(((others - p) ** 2).sum(axis=1).min()) for p in points])
+        pivot = points[np.argsort(away)[:4]].mean(axis=0)              # its root: what is nearest the rest of the model
+        side = 1.0 if points[:, 0].mean() >= 0 else -1.0
+        move[group] = _clearest(points, spread, pivot, side, chair, trunk) - points
     return mine

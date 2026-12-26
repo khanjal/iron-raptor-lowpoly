@@ -148,6 +148,18 @@ def _curled(fit, sgn):
     return fit["curl"][sgn < 0] if fit and "curl" in fit else None
 
 
+def _sitting_feet(rig, fit):
+    """The feet of one sitting: where gp_seat.fit measured them, or out ahead under the thighs."""
+    thigh, _shin = leg_parts(rig)
+    for side in ("l", "r"):
+        ankle = rest_ankle(rig, side)
+        if fit:
+            ankle.y, ankle.z = -fit["ankle"][0] / rig.scale.x, fit["ankle"][1] / rig.scale.x
+        else:
+            ankle.y += 0.04 - thigh * math.sin(math.radians(SEAT_THIGH))
+        plant_foot(rig, side, ankle, fit["toe"] if fit else 0.0)
+
+
 def seated(rig, t):
     """Sitting upright on a chair SEAT_TOP high (gp_seat.fit measures how for each body): thighs forward, feet on the floor or hanging, the palms on
     the thighs, a breath."""
@@ -158,14 +170,7 @@ def seated(rig, t):
     scale = rig.scale.x
     low = seat_hip(rig).z - rig.data.bones["thigh_l"].head_local.z + (fit["lift"] / scale if fit else 0.0)
     turn(rig, "pelvis", z=0.8 * sway, shift=(0, 0.04, low))
-    thigh, _shin = leg_parts(rig)
-    for side in ("l", "r"):
-        ankle = rest_ankle(rig, side)
-        if fit:
-            ankle.y, ankle.z = -fit["ankle"][0] / scale, fit["ankle"][1] / scale
-        else:
-            ankle.y += 0.04 - thigh * math.sin(math.radians(SEAT_THIGH))
-        plant_foot(rig, side, ankle, fit["toe"] if fit else 0.0)
+    _sitting_feet(rig, fit)
     lean = fit["lean"] if fit else 0                          # forward, for the forearms to get past a belly
     turn(rig, "spine_01", x=0.5 * breath)                    # the lean is above the waist: the hem of a vest stays over the thighs
     turn(rig, "spine_02", x=0.6 * lean + 1.0 * breath)
