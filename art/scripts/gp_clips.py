@@ -137,6 +137,11 @@ def seat_hip(rig):
     return Vector((0.0, hip.y + 0.04, hip.z + low))
 
 
+def _curled(fit, sgn):
+    """The further bend of each finger of one sitting hand, where the fit measured one."""
+    return fit["curl"][sgn < 0] if fit and "curl" in fit else None
+
+
 def seated(rig, t):
     """Sitting upright on a chair SEAT_TOP high (gp_seat.fit measures how for each body): thighs forward, feet on the floor or hanging, the palms on
     the thighs, a breath."""
@@ -162,7 +167,7 @@ def seated(rig, t):
     turn(rig, "Head", x=-0.8 * lean + 2.0 * math.sin(w - 0.8), z=4.0 * math.sin(w - 0.4))
     for side, sgn in (("l", 1), ("r", -1)):
         turn(rig, f"clavicle_{side}", y=sgn * 2.0 * breath)
-        kit_hands.close(rig, sgn, rig.get("lap", "relaxed"), fit["curl"][sgn < 0] if fit and "curl" in fit else None)
+        kit_hands.close(rig, sgn, rig.get("lap", "relaxed"), _curled(fit, sgn))
     for n, side in enumerate("lr"):
         rise = 0.0 if rig.get("long_hands") else 0.003 * breath          # long ones lie flat on a lap that stays where it is
         gp_seat.lay_hand(rig, side, gp_seat.depths(rig)[n], breath=rise, place=fit["arm"][n] if fit else gp_seat.REST)

@@ -518,15 +518,21 @@ def _unfold(rig, body, points):
         while count and better:
             better = False
             for corner in [v for v in np.unique(faces[which]) if led[v]]:
-                group = np.flatnonzero(together[np.searchsorted(index, corner)])
-                for move in UNFOLD_WAYS * step:
-                    tried = out.copy()
-                    tried[group] += move
-                    now, faced = seen(tried)
-                    if now < count:
-                        out, count, which, better = tried, now, faced, True
-                        break
+                found = _nudged(seen, out, np.flatnonzero(together[np.searchsorted(index, corner)]), step, count)
+                if found:
+                    out, count, which, better = *found, True
     return out
+
+
+def _nudged(seen, points, group, step, count):
+    """(places, rays meeting a back, their faces) with the corners `group` moved a step the first way that leaves fewer than `count`; None if none."""
+    for move in UNFOLD_WAYS * step:
+        tried = points.copy()
+        tried[group] += move
+        now, faced = seen(tried)
+        if now < count:
+            return tried, now, faced
+    return None
 
 
 def _settle(rig, gp, body, found, soft):
@@ -722,7 +728,7 @@ def _curl(rig, gp, found, body, which):
 
     if digit != "thumb":
         return best(_most(lambda bend: gap((bend, 0.0), rest) >= FINGER_ON and gap((bend, 0.0), root) >= deepest, CURLS))
-    tip = np.array(mine) & np.array([name.startswith(f"{digit}_03") or name.startswith(f"{digit}_04") for name in body.lead])
+    tip = np.array(mine) & np.array([name.startswith((f"{digit}_03", f"{digit}_04")) for name in body.lead])
 
     def cost(bends):                              # a thumb: every bend of its root is tried, for the one whose end lies nearest without anything in
         height = gap(bends, tip)
