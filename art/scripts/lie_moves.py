@@ -78,7 +78,7 @@ def _down_keys(p, sit, lie, _way):
     lifting = dict(swing, yaw=-36.0, lean=40.0, roll=12.0, curl=10.0, hip=np.array((.01, sit["hip"][1] + .14, sit["hip"][2] + .03)),
                    foot=[rot("z", -28) @ rot("x", 20)] * 2,
                    ankle=[np.array((-.08 * s, edge - .26, top - .02)), np.array((-.28 * s, edge - .14, top + .08))])
-    along = dict(lie, lids=0.0, tuck=.3, lean=56.0, roll=6.0, curl=12.0, neck=8.0, head=14.0, look=0.0,
+    along = dict(lie, lids=0.0, tuck=0.0, lean=56.0, roll=6.0, curl=12.0, neck=8.0, head=14.0, look=0.0,
                  ankle=[lie["ankle"][0] * (.9, 1, 1) + (0, 0, .07), lie["ankle"][1] * (.88, 1, 1) + (0, 0, .09)])
     down = dict(lie, lids=.15, lean=lie["lean"] - 3.0, curl=4.0, neck=lie["neck"] + 5.0, head=lie["head"] + 9.0, look=2.0)
     return [(0.0, sit), (.22, look), (.62, lean_on), (1.02, lifting), (1.38, swing), (1.86, along), (2.34, down), (2.70, dict(lie, lids=.45)), (3.0, lie)]
