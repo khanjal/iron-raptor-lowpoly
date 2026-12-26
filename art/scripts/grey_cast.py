@@ -146,8 +146,8 @@ def draw(key, coll, scheme=0, dressed=True):
     fresh_people.seat_grey(rig, key)
     if key == "elder":
         rig["hip_row"] = True                              # holds its robe's row at the hips up, sitting (gp_seat.py)
-    if key == "medic":
-        rig["unfold"] = True                               # its tunic's sides, which fold inward at the hips sitting
+    if key in ("elder", "medic"):
+        rig["unfold"] = True                               # the sides of a robe or tunic, which fold inward at the hips sitting
     pieces = [getattr(grey_clothes, f"{key}_{name}")(form, body, wear) for name in WEARS[key]] if dressed else []
     if any(piece.skirted for piece in pieces):
         rig["skirted"] = True                              # crouches less deeply and runs with a shorter stride (gp_clips.py)
