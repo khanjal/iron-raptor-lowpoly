@@ -33,7 +33,7 @@ BREATHS = 2
 SPECIES = {
     # fold: per leg (dx of the middle joint from the leg's top, m; dx of the hoof from the middle joint, m; the lower bone's angle from straight
     # down, positive forward). The upper bone's angle is whatever puts the middle joint on the floor.
-    "cow": {"step": 1.0, "seconds": (3.6, 7.0, 4.3), "hind": {"LH": (35.0, 0.85, 0.95), "RH": (58.0, 0.95, 1.05)}, "udder_forward": 0.06, "udder_out": 0.0, "level": 0.065, "order": "cattle", "roll": 15.5, "back": 0.0, "knee": 0.075, "hock": 0.019,
+    "cow": {"step": 1.0, "seconds": (3.6, 7.0, 4.3), "hind": {"LH": (35.0, 0.85, 0.95), "RH": (58.0, 0.95, 1.05)}, "udder_forward": 0.066, "udder_out": 0.0, "level": 0.065, "order": "cattle", "roll": 15.5, "back": 0.0, "knee": 0.075, "hock": 0.019,
             "fold": {"LF": (0.0, 0.02, -97.0), "RF": (0.01, -0.02, -97.0), "LH": (-0.07, -0.08, 94.0), "RH": (-0.17, -0.05, 96.0)},
             "gaze": -52.0, "split": 0.55, "yaw": -23.0, "udder": True, "breath": 0.016},
     "horse": {"step": 1.1, "seconds": (3.4, 7.0, 4.6), "hind": {"LH": (35.0, 0.85, 0.95), "RH": (35.0, 0.95, 1.05)}, "order": "horse", "roll": 14.0, "back": 0.0, "knee": 0.06, "hock": 0.075,
@@ -997,12 +997,12 @@ def _curve(rig, key, way, t, more):
     if standing > 0.0:
         _blend_idle(rig, idle, standing)
         _legs(rig, m, posed, pins)
-        _blend_legs(rig, m, idle, gallop.smooth((standing - 0.85) / 0.15))
+        _blend_legs(rig, m, idle, gallop.smooth((standing - 0.7) / 0.3))
 
 
 # The floor: whatever still dips under it between the key poses is lifted by a curve of its own, which rises and falls over 2 * EASE keys, never
 # on a single one. One curve for the hoofs, one each for the head (by the neck) and the udder, one for everything else (the whole trunk).
-EASE, CLEAR, PASSES, MUZZLE = 12, 0.0012, 6, 0.004
+EASE, FOOT_EASE, CLEAR, PASSES, MUZZLE = 12, 7, 0.001, 6, 0.004
 FLAT, STEP, CREEP = 0.006, 0.035, 0.0004      # a hoof this low that goes this far in a key would slide: lift it this high (m)
 HEAD = ("Neck2", "Head", "Ear", "eyelid")
 FORE = ("Chest", "Neck1", "FrontUpper", "FrontLower")
@@ -1020,10 +1020,10 @@ def _parts(skin, paws):
     return {name: np.array(which) & skin.plain for name, which in groups.items() if any(which)}
 
 
-def _eased(need):
-    """A smooth curve nowhere under `need`: the greatest within EASE keys, averaged twice over half as far."""
-    half = EASE // 2
-    out = np.array([need[max(0, i - EASE):i + EASE + 1].max() for i in range(len(need))])
+def _eased(need, ease):
+    """A smooth curve nowhere under `need`: the greatest within `ease` keys, averaged twice over half as far."""
+    half = ease // 2
+    out = np.array([need[max(0, i - ease):i + ease + 1].max() for i in range(len(need))])
     for _ in range(2):
         out = np.convolve(np.pad(out, half, mode="edge"), np.ones(2 * half + 1) / (2 * half + 1), mode="valid")
     return out
@@ -1066,11 +1066,11 @@ def _soles_down(skin, parts):
     return out
 
 
-def _lift_curve(need, asleep, way):
+def _lift_curve(need, asleep, way, ease):
     """The eased lift of one part: what the sleeping pose asks at that end of the way, nothing at the standing end."""
     if way == "up":
-        return _lift_curve(need[::-1], asleep, "down")[::-1]
-    out = asleep + _eased(np.maximum(need - asleep, 0.0))
+        return _lift_curve(need[::-1], asleep, "down", ease)[::-1]
+    out = asleep + _eased(np.maximum(need - asleep, 0.0), ease)
     keys = np.arange(len(out))
     lying = np.clip(keys[::-1] / EASE, 0.0, 1.0)
     standing = np.clip(keys / (2.0 * EASE), 0.0, 1.0)
@@ -1102,7 +1102,7 @@ def _lifts(key, rig):
         muzzle = float(height[parts["neck_up"], 2].min())             # and the muzzle still rests on it
         asleep["neck_up"] -= max(0.0, muzzle - MUZZLE) * per["neck_up"]
     for turn in range(PASSES + 1):
-        curves = {way: {part: _lift_curve(need[way][part], asleep[part], way) for part in parts} for way in need}
+        curves = {way: {part: _lift_curve(need[way][part], asleep[part], way, FOOT_EASE if part[:2] in FEET else EASE) for part in parts} for way in need}
         if turn < PASSES:
             for way in need:
                 _measure(rig, key, way, curves[way], parts, soles, per, need[way])
