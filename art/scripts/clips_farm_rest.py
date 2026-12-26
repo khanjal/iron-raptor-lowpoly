@@ -33,7 +33,7 @@ SPECIES = {
     # fold: per leg (dx of the middle joint from the leg's top, m; dx of the hoof from the middle joint, m; the lower bone's angle from straight
     # down, positive forward). The upper bone's angle is whatever puts the middle joint on the floor.
     "cow": {"step": 1.0, "seconds": (3.6, 7.0, 3.8), "hind": {"LH": (35.0, 0.85, 0.95), "RH": (35.0, 0.95, 1.05)}, "udder_forward": 0.12, "udder_out": 0.22, "level": 0.065, "order": "cattle", "roll": 18.0, "back": 0.0, "knee": 0.075, "hock": 0.055,
-            "fold": {"LF": (0.0, -0.005, -97.0), "RF": (0.01, 0.005, -97.0), "LH": (-0.07, -0.08, 94.0), "RH": (-0.17, -0.05, 96.0)},
+            "fold": {"LF": (0.0, 0.02, -97.0), "RF": (0.01, -0.02, -97.0), "LH": (-0.07, -0.08, 94.0), "RH": (-0.17, -0.05, 96.0)},
             "gaze": -52.0, "split": 0.55, "yaw": -23.0, "udder": True, "breath": 0.016},
     "horse": {"step": 1.1, "seconds": (3.4, 7.0, 4.6), "hind": {"LH": (35.0, 0.85, 0.95), "RH": (35.0, 0.95, 1.05)}, "order": "horse", "roll": 14.0, "back": 0.0, "knee": 0.06, "hock": 0.075,
               "fold": {"LF": (0.0, 0.01, -97.0), "RF": (0.01, -0.01, -97.0), "LH": (-0.07, -0.08, 94.0), "RH": (-0.17, -0.05, 96.0)},
@@ -655,7 +655,8 @@ def _clear_leg(legs, sp, s, foot, missed, late):
 def _clear_legs(legs, sp, s, missed, late):
     """Hold up a folded leg that is under the floor; where a planted hoof is out of its leg's reach, or a leg under the floor will not come up, let
     the shoulders or the hips give. Whether anything changed."""
-    return any([_clear_leg(legs, sp, s, foot, missed[foot], late) for foot in FEET])         # a list, so that every leg is looked at
+    found = [_clear_leg(legs, sp, s, foot, missed[foot], late) for foot in FEET]          # a list first, so that every leg is looked at
+    return any(found)
 
 
 def _clear_rest(legs, s):
