@@ -796,7 +796,7 @@ PLANTED = (0.035, 0.012)      # a hoof that would shift no farther than this, al
 def _plant(rig, records):
     """From the standing end on, a hoof that a key pose would only nudge is left where it was, so that it does not creep."""
     along, up = (_units(rig, v) for v in PLANTED)
-    for before, got in zip(records, records[1:]):
+    for before, got in zip(records, records[1:-1]):          # the sleeping pose, at the far end, is not touched
         for foot in FEET:
             one, two = before[f"{foot}_hoof"], got[f"{foot}_hoof"]
             if math.dist(one[:2], two[:2]) < along and abs(one[2] - two[2]) < up and not got[f"{foot}_knelt"][0]:
@@ -1017,7 +1017,7 @@ def _curve(rig, key, way, t, more):
 # The floor: whatever still dips under it between the key poses is lifted by a curve of its own, which rises and falls over 2 * EASE keys, never
 # on a single one. One curve for the hoofs, one each for the head (by the neck) and the udder, one for everything else (the whole trunk).
 EASE, FOOT_EASE, CLEAR, PASSES, MUZZLE = 12, 10, 0.001, 6, 0.004
-FLAT, STEP, CREEP = 0.006, 0.035, 0.0004      # a hoof this low that goes this far in a key would slide: lift it this high (m)
+FLAT, STEP, CREEP = 0.006, 0.009, 0.0004      # a hoof this low that goes this far in a key would slide: lift it this high (m)
 HEAD = ("Neck2", "Head", "Ear", "eyelid")
 FORE = ("Chest", "Neck1", "FrontUpper", "FrontLower")
 
