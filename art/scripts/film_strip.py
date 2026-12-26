@@ -55,8 +55,27 @@ def clips_of(rig):
     return {t.name: (t.strips[0].action, t.strips[0].action_slot) for t in rig.animation_data.nla_tracks}
 
 
+def _drive(keys, clip):
+    """Have a mesh's shape keys move as the clip has them, and rest at 0 where it does not (left alone, every clip's track plays at once)."""
+    for block in keys.key_blocks:
+        block.value = 0.0
+    ad = keys.animation_data
+    if not ad:
+        return
+    own = next((t.strips[0] for t in ad.nla_tracks if t.name == clip), None)
+    for track in ad.nla_tracks:
+        track.mute = True
+    ad.action = own.action if own else None
+    if own:
+        ad.action_slot = own.action_slot
+
+
 def play(rig, clip):
-    """Make the clip the only thing that moves the rig; returns its (first, last) frame."""
+    """Make the clip the only thing that moves the rig and its meshes' shape keys (the pressed seat); returns its (first, last) frame."""
+    for obj in rig.children_recursive:
+        keys = obj.data.shape_keys if obj.type == "MESH" else None
+        if keys:
+            _drive(keys, clip)
     action, slot = clips_of(rig)[clip]
     ad = rig.animation_data
     for track in ad.nla_tracks:

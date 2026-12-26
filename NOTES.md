@@ -963,6 +963,7 @@ dense cores and strings along coasts. Names, origins and heights are as before; 
 - **The worker hops** (`grey_moves.DOWN_HOP`, `UP_HOP`). At 1.15 m the seat is higher than its hips, so it bends, takes the seat's edge in both hands, pushes off and lands; lowering the hips slid it through the air.
 - **The elder's robe** is opened out at the hips in `Seated` (`grey_seat.unfold_robe`).
 - **The medic wears a hip-length jacket over trousers** instead of the knee-length coat, whose walls went through each other at the bent hip. Colors, stripe, cuffs and collar are as before.
+- **A jacket or belt over the seat is not pressed with it** (`rig["worn_over"]`, `grey_seat.under_worn`): only the trousers or skin under it is. The same paint pulled out by the pressing shows on `GP_FarmerSpouse_01`, `GP_Nordic_07` and `GP_Nordic_09` (150 to 230 cm2) and a little on `GP_FbiAgentF_01` and `GP_Nordic_04` (12 to 19); not fixed yet.
 - In the carry clips the fingers take a grip of their own (`kit_hands.POSES["grip_grey"]`), so no finger root folds past 110 degrees; the box stays where it was. The worker's arm ends 2 cm short of the one-hand carry's hand in front.
 - **Tests:** `tests/test_grey_sit.py`, `tests/test_people_transitions.py`. The limits that are the Greys' own are named there with what was measured.
 

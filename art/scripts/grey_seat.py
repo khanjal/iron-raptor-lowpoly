@@ -71,6 +71,30 @@ def _led_by(skin, *starts):
     return np.array([(skin.names[i] if i < len(skin.names) else "").startswith(starts) for i in skin.dominant])
 
 
+def worn_over(body):
+    """Which vertices are of a surface that no thigh leads: a jacket, a belt, a pouch. It ends over the seat, and what lies on the seat is the trousers or
+    the skin under it; drawn down to the seat, its underside came round the hips as a block in the hem's color."""
+    names = np.unique(np.round(body.rest[:, :3], 5), axis=0, return_inverse=True)[1].reshape(-1)
+    surface = np.arange(names.max() + 1)
+    corners = names[body.faces]
+    while True:                                                            # each point takes the least number of its faces' points, until nothing changes
+        least = surface[corners].min(axis=1)
+        after = surface.copy()
+        np.minimum.at(after, corners.reshape(-1), np.repeat(least, 3))
+        if (after == surface).all():
+            break
+        surface = after
+    return ~np.isin(surface[names], surface[names[_led_by(body.skin, "thigh")]])
+
+
+def under_worn(body, height, rest):
+    """Which vertices the seat may press on a rig with something worn over what it sits on: all that is in the seat (under `rest`), and else only what
+    is lower than the lowest edge of that. A belly over the belt, drawn down to the seat, hid the belt."""
+    worn = worn_over(body)
+    belt = worn & _led_by(body.skin, "pelvis")
+    return (height < rest) | (~worn & (height < height[belt].min()))
+
+
 def unfold_robe(rig, body, seated, move):
     """`move` (metres, one a vertex; seated: the places it starts from) with a robe's sides kept outside sitting: its row level with the hips, which would
     swing back and down with the thighs, is held up and forward, and then no side is left folded in."""

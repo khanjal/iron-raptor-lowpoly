@@ -34,7 +34,7 @@ UPRIGHT = 10.0         # degrees the trunk may lean further, sitting, than stand
 HIP = .16              # metres round the hips in which cloth is looked at for folding through itself
 THROUGH = .004         # metres both ends of an edge are from a face it goes through, to count: less is two layers lying on each other
 LOOSE = {"GP_Grey_04": 41, "GP_Grey_06": 0}       # who wears loose cloth at the hips: how many edges go through it sitting (the elder's: in the crease under
-#                                                   the sash, where it does not show; the knee-length coat the medic had before: 33, and it looked torn)
+#                                                   the sash, where it does not show; the knee-length coat the medic had at 90a26e0f: 33, and it looked torn)
 NOT_CLOTH = ("upperarm", "lowerarm", "hand", "thumb", "index", "middle", "ring", "pinky", "neck", "Head", "foot", "ball")
 FLOOR = .012           # metres a sole may be over the floor and stand on it
 

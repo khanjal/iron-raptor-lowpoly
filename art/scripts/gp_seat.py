@@ -381,6 +381,8 @@ def _pressed_heights(rig, body, chair):
     flat = (over & (height >= REST_AT) & (height < REST_AT + FLAT_REACH) & (ahead > hip + FLAT_BAND[0]) & (ahead < hip + FLAT_BAND[1])
             & (_normals(world, body.faces)[:, 2] < -0.3))
     moved = deep | flat
+    if rig.get("worn_over"):
+        moved &= grey_seat.under_worn(body, height, REST_AT)
     height[moved] = REST_AT + (height[moved] - REST_AT) * KEPT
     return world[:, 2], height
 
