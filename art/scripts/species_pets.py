@@ -232,6 +232,9 @@ def _cat_drawing(slim=1.0, head=1.06, wedge=0.0, leg=1.0, body_len=1.0, ear=1.0,
 _PLAIN = {"body": ["A"] * 6, "neck": ["A"] * 2, "head": ["A"] * 4, "front": ["A"] * 6, "hind": ["A"] * 7, "tail": ["A"] * 6, "ears": ["A"] * 2}
 _CAT_COATS = {
     "solid": _PLAIN,
+    # one colour with a paler muzzle, chin and chest
+    "bib": {"body": ["AAABB", "AAAAB", "AAAAB", "AAAAA", "AAAAA", "AAAAA"], "body_caps": "BA", "neck": ["AAABB", "AAABB"], "head": ["A", "AAAAA", "AAAAB", "BBBBB"],
+            "head_caps": "AB", "front": ["A"] * 6, "hind": ["A"] * 7, "tail": ["A"] * 6, "ears": ["A"] * 2},
     # ginger with a white muzzle, bib, belly and socks, the stripes laid over the back and round the tail and the thighs
     "tabby": {"body": ["AABBB", "AAABB", "AAAAB", "AAAAB", "AAAAB", "AAAAA"], "body_caps": "BA", "neck": ["AAABB", "AAABB"], "head": ["A", "AAABB", "AAABB", "BBBBB"],
               "head_caps": "AB", "front": ["A", "A", "A", "B", "B", "B"], "hind": ["A", "A", "C", "A", "B", "B", "B"], "tail": ["A", "C", "A", "C", "A", "C"], "ears": ["A"] * 2},
@@ -288,11 +291,12 @@ def _letter_m(d):
 
 
 # how far each cat's lid slides as it turns, cm (pet_lids)
-_CAT_LIDS = {"CatTabby": 1.6, "CatTuxedo": 1.6, "CatCalico": 1.6, "CatSiamese": 1.75, "CatKitten": 1.26}
+_CAT_LIDS = {"CatTabby": 1.6, "CatTuxedo": 1.6, "CatCalico": 1.6, "CatSiamese": 1.75, "CatKitten": 1.26,
+             "CatOrange": 1.6, "CatBlack": 1.6, "CatGrey": 1.6}
 
 
 def make_cat(name, size=1.0, pattern="solid", c1="orange_cat", c2="paint_white", c3="dark_brown", iris="corn_green", **build):
-    """A house cat, 0.27 m to the back at size 1. pattern: solid, tabby, tuxedo, calico or siamese; c1, c2, c3: its colours; build: _cat_drawing's arguments.
+    """A house cat, 0.27 m to the back at size 1. pattern: solid, bib, tabby, tuxedo, calico or siamese; c1, c2, c3: its colours; build: _cat_drawing's arguments.
     Stylised (docs/assets/briefs/animals.md, "Stylised"): a head as wide as the body with cheeks, tall ears and big eyes on planes that look forward and out."""
     d = ps.scaled(_cat_drawing(**build), size)
     if pattern == "tabby":
@@ -351,10 +355,10 @@ def _laid_bands(d, ctx, p, tree):
 CATS = {
     "cat_tabby":   make_cat("CatTabby", pattern="tabby", c1="orange_cat", c3="rust"),
     "cat_black":   make_cat("CatBlack", c1="black", iris="paint_yellow", tail_shape="sweep"),
-    "cat_orange":  make_cat("CatOrange", c1="orange_cat"),
+    "cat_orange":  make_cat("CatOrange", pattern="bib", c1="orange_cat", c2="cream", tail_shape="straight"),
     "cat_tuxedo":  make_cat("CatTuxedo", pattern="tuxedo", c1="black", iris="paint_yellow", tail_shape="question"),
     "cat_calico":  make_cat("CatCalico", pattern=_CALICO, c1="orange_cat", c3="black", tail_shape="sweep"),
     "cat_siamese": make_cat("CatSiamese", face=_WEDGE, pattern=_SIAMESE, c1="cream", c3="dark_brown", iris="tile_blue", size=1.05, slim=0.94, wedge=1.0, ear=1.10, tail_shape="straight"),
-    "cat_grey":    make_cat("CatGrey", c1="grey_cat", slim=1.08, iris="paint_yellow", tail_shape="question"),
+    "cat_grey":    make_cat("CatGrey", c1="grey_cat", slim=0.93, wedge=0.3, ear=1.12, iris="corn_green", tail_shape="question"),
     "cat_kitten":  make_cat("CatKitten", face=_KITTEN, pattern="tabby", c1="cream", c3="tan", iris="tile_blue", size=0.55, head=1.24, leg=0.86, body_len=0.88, eye=1.12, ear=0.82, tail=0.72, tail_shape="straight"),
 }

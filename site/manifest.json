@@ -3562,6 +3562,93 @@
    ]
   },
   {
+   "id": "GN_CatBlack_faceted_01",
+   "name": "Cat, black",
+   "type": "animals/pet/cat",
+   "tags": [
+    "animal",
+    "black",
+    "cat",
+    "chocolate",
+    "cream",
+    "pet",
+    "quadruped",
+    "white",
+    "yellow-eyes"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 2268,
+   "size": [
+    0.164,
+    0.427,
+    0.691
+   ],
+   "glb": "models/GN_CatBlack_faceted_01.glb",
+   "thumb": "thumbs/GN_CatBlack_faceted_01.png",
+   "parts": {},
+   "clips": [
+    "Idle",
+    "Walk"
+   ],
+   "variants": [
+    "GN_CatTabby_faceted_01",
+    "GN_CatTuxedo_faceted_01",
+    "GN_CatCalico_faceted_01",
+    "GN_CatSiamese_faceted_01",
+    "GN_CatOrange_faceted_01",
+    "GN_CatGrey_faceted_01"
+   ],
+   "eyelids": {
+    "turn": -40.0,
+    "shift": 0.016,
+    "slide": "ahead"
+   },
+   "paintable": [
+    {
+     "part": "Coat",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {}
+    },
+    {
+     "name": "Chocolate",
+     "hex": "#4A3322",
+     "swap": {
+      "7": "#4A3322"
+     }
+    },
+    {
+     "name": "Cream",
+     "hex": "#E9DCC0",
+     "swap": {
+      "7": "#E9DCC0",
+      "19": "#1F1A17"
+     },
+     "also": [
+      19
+     ]
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "7": "#E6E2D6",
+      "19": "#1F1A17"
+     },
+     "also": [
+      19
+     ]
+    }
+   ]
+  },
+  {
    "id": "GN_CatCalico_faceted_01",
    "name": "Cat, calico",
    "type": "animals/pet/cat",
@@ -3596,7 +3683,10 @@
    "variants": [
     "GN_CatTabby_faceted_01",
     "GN_CatTuxedo_faceted_01",
-    "GN_CatSiamese_faceted_01"
+    "GN_CatSiamese_faceted_01",
+    "GN_CatOrange_faceted_01",
+    "GN_CatBlack_faceted_01",
+    "GN_CatGrey_faceted_01"
    ],
    "eyelids": {
     "turn": -40.0,
@@ -3657,6 +3747,89 @@
      "also": [
       142
      ]
+    }
+   ]
+  },
+  {
+   "id": "GN_CatGrey_faceted_01",
+   "name": "Cat, gray",
+   "type": "animals/pet/cat",
+   "tags": [
+    "animal",
+    "blue",
+    "blue-gray",
+    "blue-grey",
+    "cat",
+    "dark-blue",
+    "gray",
+    "grey",
+    "lilac",
+    "pet",
+    "quadruped",
+    "russian-blue",
+    "silver"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 2242,
+   "size": [
+    0.159,
+    0.437,
+    0.563
+   ],
+   "glb": "models/GN_CatGrey_faceted_01.glb",
+   "thumb": "thumbs/GN_CatGrey_faceted_01.png",
+   "parts": {},
+   "clips": [
+    "Idle",
+    "Walk"
+   ],
+   "variants": [
+    "GN_CatTabby_faceted_01",
+    "GN_CatTuxedo_faceted_01",
+    "GN_CatCalico_faceted_01",
+    "GN_CatSiamese_faceted_01",
+    "GN_CatOrange_faceted_01",
+    "GN_CatBlack_faceted_01"
+   ],
+   "eyelids": {
+    "turn": -40.0,
+    "shift": 0.016,
+    "slide": "ahead"
+   },
+   "paintable": [
+    {
+     "part": "Coat",
+     "swatch": 37,
+     "hex": "#7C8088"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue gray",
+     "hex": "#7C8088",
+     "swap": {}
+    },
+    {
+     "name": "Dark blue",
+     "hex": "#5A5F66",
+     "swap": {
+      "37": "#5A5F66"
+     }
+    },
+    {
+     "name": "Silver",
+     "hex": "#B9B6B0",
+     "swap": {
+      "37": "#B9B6B0"
+     }
+    },
+    {
+     "name": "Lilac",
+     "hex": "#8B8578",
+     "swap": {
+      "37": "#8B8578"
+     }
     }
    ]
   },
@@ -3767,6 +3940,102 @@
    ]
   },
   {
+   "id": "GN_CatOrange_faceted_01",
+   "name": "Cat, orange",
+   "type": "animals/pet/cat",
+   "tags": [
+    "animal",
+    "cat",
+    "cinnamon",
+    "cream",
+    "fawn",
+    "ginger",
+    "orange",
+    "pet",
+    "quadruped",
+    "red"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 2268,
+   "size": [
+    0.164,
+    0.448,
+    0.518
+   ],
+   "glb": "models/GN_CatOrange_faceted_01.glb",
+   "thumb": "thumbs/GN_CatOrange_faceted_01.png",
+   "parts": {},
+   "clips": [
+    "Idle",
+    "Walk"
+   ],
+   "variants": [
+    "GN_CatTabby_faceted_01",
+    "GN_CatTuxedo_faceted_01",
+    "GN_CatCalico_faceted_01",
+    "GN_CatSiamese_faceted_01",
+    "GN_CatBlack_faceted_01",
+    "GN_CatGrey_faceted_01"
+   ],
+   "eyelids": {
+    "turn": -40.0,
+    "shift": 0.016,
+    "slide": "ahead"
+   },
+   "paintable": [
+    {
+     "part": "Coat",
+     "swatch": 32,
+     "hex": "#E08A3C"
+    },
+    {
+     "part": "Muzzle and chest",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Orange",
+     "hex": "#E08A3C",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#B06A3B",
+     "swap": {
+      "32": "#B06A3B",
+      "33": "#C49A5E"
+     }
+    },
+    {
+     "name": "Cinnamon",
+     "hex": "#7A4A2E",
+     "swap": {
+      "32": "#7A4A2E",
+      "33": "#C49A5E"
+     }
+    },
+    {
+     "name": "Cream",
+     "hex": "#E9DCC0",
+     "swap": {
+      "32": "#E9DCC0",
+      "33": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Fawn",
+     "hex": "#C49A5E",
+     "swap": {
+      "32": "#C49A5E",
+      "33": "#E9DCC0"
+     }
+    }
+   ]
+  },
+  {
    "id": "GN_CatSiamese_faceted_01",
    "name": "Cat, Siamese",
    "type": "animals/pet/cat",
@@ -3803,7 +4072,10 @@
    "variants": [
     "GN_CatTabby_faceted_01",
     "GN_CatTuxedo_faceted_01",
-    "GN_CatCalico_faceted_01"
+    "GN_CatCalico_faceted_01",
+    "GN_CatOrange_faceted_01",
+    "GN_CatBlack_faceted_01",
+    "GN_CatGrey_faceted_01"
    ],
    "eyelids": {
     "turn": -40.0,
@@ -3914,7 +4186,10 @@
    "variants": [
     "GN_CatTuxedo_faceted_01",
     "GN_CatCalico_faceted_01",
-    "GN_CatSiamese_faceted_01"
+    "GN_CatSiamese_faceted_01",
+    "GN_CatOrange_faceted_01",
+    "GN_CatBlack_faceted_01",
+    "GN_CatGrey_faceted_01"
    ],
    "eyelids": {
     "turn": -40.0,
@@ -4023,7 +4298,10 @@
    "variants": [
     "GN_CatTabby_faceted_01",
     "GN_CatCalico_faceted_01",
-    "GN_CatSiamese_faceted_01"
+    "GN_CatSiamese_faceted_01",
+    "GN_CatOrange_faceted_01",
+    "GN_CatBlack_faceted_01",
+    "GN_CatGrey_faceted_01"
    ],
    "eyelids": {
     "turn": -40.0,

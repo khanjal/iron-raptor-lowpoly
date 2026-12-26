@@ -30,6 +30,7 @@ OTHERS = {
     "GN_Fox_faceted_01": (*CAT_INKS, "paint_yellow"), "GN_CatTabby_faceted_01": (*CAT_INKS, "corn_green"),
     "GN_CatCalico_faceted_01": (*CAT_INKS, "corn_green"), "GN_CatTuxedo_faceted_01": (*CAT_INKS, "paint_yellow"),
     "GN_CatSiamese_faceted_01": (*CAT_INKS, "tile_blue"), "GN_CatKitten_faceted_01": (*CAT_INKS, "tile_blue"),
+    "GN_CatOrange_faceted_01": (*CAT_INKS, "corn_green"), "GN_CatBlack_faceted_01": (*CAT_INKS, "paint_yellow"), "GN_CatGrey_faceted_01": (*CAT_INKS, "corn_green"),
 }
 PAINTED = tuple(a for a in OTHERS if "_Cat" in a)          # eyes that are colour in the head's own faces
 ROLLED = tuple(a for a in OTHERS if a not in PAINTED)      # eyes that stand out of the head: their lids are rolled up into it (art/scripts/rolled_lids.py)

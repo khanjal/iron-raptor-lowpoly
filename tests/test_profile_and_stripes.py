@@ -136,7 +136,7 @@ class Faces(unittest.TestCase):
 
     def test_the_heads_are_closed(self):
         """The eyes, the markings and the mouth are colour in the head: no open rim, and no pinhole at a corner of the mouth."""
-        for name in (*MUZZLES, "DogBulldog", "CatCalico", "CatKitten", "CatSiamese", "CatTabby", "CatTuxedo"):
+        for name in (*MUZZLES, "DogBulldog", "CatBlack", "CatCalico", "CatGrey", "CatKitten", "CatOrange", "CatSiamese", "CatTabby", "CatTuxedo"):
             with self.subTest(name):
                 eyes = of_swatch(name, "rubber", ("Head",))
                 self.assertTrue(eyes)

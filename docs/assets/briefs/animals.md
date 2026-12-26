@@ -245,6 +245,9 @@ A variant is a recolour (the paint system, `tools/paints.py`), not a second mode
 | Model | Coats (paints) |
 | --- | --- |
 | `GN_CatTabby_faceted_01` | orange tabby (default), grey tabby, orange, black, grey (declared in `catalog.PAINTS`, issue #125). Tuxedo, calico and Siamese put their colours on other faces, so they are models of their own (variants of the tabby), as is the kitten |
+| `GN_CatOrange_faceted_01` | orange with a cream muzzle and chest (default), red, cinnamon, cream, fawn; straight tail |
+| `GN_CatBlack_faceted_01` | black with yellow eyes (default), chocolate, cream, white; sweeping tail |
+| `GN_CatGrey_faceted_01` | blue-gray with green eyes (default), dark blue, silver, lilac; slimmer, question-mark tail |
 | `GN_DogCollie_faceted_01` | black and tan with a white collar, chest, paws and tail tip (default), brown and white, blue merle, yellow, brindle (the farm dog's coats, already in `DOG_SKINS`) |
 | `GN_DogHusky_faceted_01` | grey and white (default), black and white, red and white, all white; eyes blue or brown |
 

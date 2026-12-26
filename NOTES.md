@@ -971,3 +971,7 @@ dense cores and strings along coasts. Names, origins and heights are as before; 
 ## Small finds, 2026-12-24
 
 Every FBX export ends with `tools/fbx_slim.py`: texture paths relative to the file (they named the exporting computer's folders), constant curves dropped and baked keys thinned (0.02 degrees, 0.1 mm). `common.apply_rig_scale` bakes a rig's scale into bones, meshes and shape keys; no build calls it yet, so rigged exports still write the scale on the armature. `aliens.py` now writes its clips. Also: the heart on a stick is paper thin, the egg basket's weave shows, and `FM_Scarecrow_02` has a Straw part and two presets. No FBX was tried in an engine.
+
+## Orange, black and gray cats (2026-12-25)
+
+`GN_CatOrange_faceted_01`, `GN_CatBlack_faceted_01` and `GN_CatGrey_faceted_01` (`species_pets.CATS`; `python tools/build_site_assets.py --groups animals --only cat_orange,cat_black,cat_grey`) are in the library as variants of the tabby, with Idle, Walk and the closing eyelids of the other cats; the site goes to 1,907. Orange: a cream muzzle and chest (the new `bib` coat) and a straight tail. Black: yellow eyes, a sweeping tail, a pink nose and mouth so the face reads. Gray: blue-gray, slimmer, a slightly narrower face, larger ears, green eyes, a question-mark tail. Each has its own paint presets. The five older cats were not rebuilt.

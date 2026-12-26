@@ -10,9 +10,9 @@ from tests.test_paw_slide import Skin, path_of
 from tests.test_profile_and_stripes import swatches
 from tools import paints
 
-CATS = ("CatTabby", "CatTuxedo", "CatCalico", "CatSiamese", "CatKitten")
+CATS = ("CatTabby", "CatTuxedo", "CatCalico", "CatSiamese", "CatKitten", "CatOrange", "CatBlack", "CatGrey")
 INKS = ("rubber_b", "pink")
-IRIS = {"CatTabby": "corn_green", "CatTuxedo": "paint_yellow", "CatCalico": "corn_green", "CatSiamese": "tile_blue", "CatKitten": "tile_blue"}
+IRIS = {"CatTabby": "corn_green", "CatTuxedo": "paint_yellow", "CatCalico": "corn_green", "CatSiamese": "tile_blue", "CatKitten": "tile_blue", "CatOrange": "corn_green", "CatBlack": "paint_yellow", "CatGrey": "corn_green"}
 GLINT = "enamel_white"      # not mirrored: it lies on the same side of both eyes
 NECK_DEEP = 0.0029          # m: how far inside the skull the neck's end is at rest
 MIRRORED = 0.0003           # m
