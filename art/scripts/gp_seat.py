@@ -67,7 +67,7 @@ UNFOLD_WAYS = np.array([(x, y, z) for x in (-1, 0, 1) for y in (-1, 0, 1) for z 
 PALM_ON = 0.002                        # metres a long hand's lowest palm point lies over what is straight below it
 CURLS = (-35.0, 25.0)                  # degrees a finger of a long hand may be straightened or bent to come down on what is under it
 BEYOND_KNUCKLE = (0.0, 70.0)           # and degrees its end may be bent further, past the knuckle's segment
-FINGER_ON = 0.004                      # metres the lowest point of such a finger lies over it
+FINGER_ON = 0.0025                     # metres the lowest point of such a finger lies over it
 ROOT_DEEP = -0.003                     # metres its root may be in it
 LEG_DEEP = 0.008                        # how far a hand may sink into a thigh or the seat before it is lifted
 CLEAR_OUT, CLEAR_AHEAD = 0.12, 0.12     # how far the hand moves apart and toward the knee at clear = 1 (armature units)
