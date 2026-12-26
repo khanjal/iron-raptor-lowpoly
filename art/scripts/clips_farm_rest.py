@@ -655,7 +655,7 @@ def _clear_leg(legs, sp, s, foot, missed, late):
 def _clear_legs(legs, sp, s, missed, late):
     """Hold up a folded leg that is under the floor; where a planted hoof is out of its leg's reach, or a leg under the floor will not come up, let
     the shoulders or the hips give. Whether anything changed."""
-    return any([_clear_leg(legs, sp, s, foot, missed[foot], late) for foot in FEET])         # every leg, in order: not any() of a generator
+    return any([_clear_leg(legs, sp, s, foot, missed[foot], late) for foot in FEET])         # a list, so that every leg is looked at
 
 
 def _clear_rest(legs, s):
