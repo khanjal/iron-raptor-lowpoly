@@ -126,7 +126,7 @@ To rebuild the browser's slice:
 ### Formats
 
 - **FBX** (`art/scripts/common.py`, `export_fbx`): `-Z` forward, `Y` up, scale 1, flat (face) normals, no leaf bones. Static meshes are exported with the axis conversion baked in; **rigged ones are not** (baking rotates the bones), so the importer has to apply the conversion (in Unity, "Bake Axis Conversion"). Rigged models are in a T-pose; their clips are separate FBX files named `Model@Clip.fbx` (Unity names the clip from the `@`), except the alien races (`GA_*`), whose clips are inside their files.
-- **GLB** (`common.export_glb`, what the site uses): binary glTF 2.0, Y up, metres, per-face normals, the palette as an embedded 64 x 64 PNG with a nearest-neighbour sampler. A rig's clips are animations (the site's people have `Idle`, `Walk`, `Run`, `Sit`, `Look`; dogs `Idle`, `Walk`, `Trot`, `Run`; the farm animals also `LieDown`, `Sleep`, `GetUp`), sampled at 60 fps. A moving part is its own node with its origin on the pivot. Only meshes and armatures are exported: the marker empties (below) are **not** in the GLBs.
+- **GLB** (`common.export_glb`, what the site uses): binary glTF 2.0, Y up, metres, per-face normals, the palette as an embedded 64 x 64 PNG with a nearest-neighbour sampler. A rig's clips are animations (the site's people have `Idle`, `Walk`, `Run`, `Sit`, `Look`; dogs `Idle`, `Walk`, `Trot`, `Run`; the farm animals also `LieDown`, `Sleep`, `GetUp`, and have a stifle bone, `HindShin_L`/`_R`, in each hind leg), sampled at 60 fps. A moving part is its own node with its origin on the pivot. Only meshes and armatures are exported: the marker empties (below) are **not** in the GLBs.
 
 ### Units, axes and facing
 
