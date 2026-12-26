@@ -185,9 +185,8 @@ def _hind_folded(rig, m, sp, s, foot, top, planted, reach, a, c):
     length = reach + (folded - reach) * w
     a += (down - a) * w
     floor = min(radius, planted.z + (radius - planted.z) * w)
-    least = max(-1.0, min(1.0, (top.z - floor) / length))
-    if math.cos(math.radians(a)) > least:
-        a = math.degrees(math.acos(least)) * (1.0 if a >= 0 else -1.0)
+    # a hock that would be under the floor comes up by the leg shortening; turning it instead could jump from behind the hip to ahead of it
+    length = max(0.42 * l1, min(length, (top.z - floor) / max(0.05, math.cos(math.radians(a)))))
     off = info["rest"][1].x - info["rest"][0].x
     dx = off * (1 - w) + (sign * max(abs(top.x), m.half * out_hock) - top.x) * w
     hock = top + _direction(a, math.sqrt(max(1e-9, length * length - dx * dx)))
@@ -223,19 +222,23 @@ def _hind_leg(rig, m, sp, s, foot):
         hock.x = top.x + off
     ankle.z += _units(rig, s[f"{foot}_lift"] * step - s[f"{foot}_drop"] * w)
     length = min(l1, max(length, (ankle - top).length - l2 * 0.999))
-    hock = _joint(top, ankle, length, l2, hock - top)
     sign = 1.0 if info["rest"][0].x > 0 else -1.0
-    parent = rig.pose.bones[upper].parent
-    carried = parent.matrix.to_3x3().normalized() @ parent.bone.matrix_local.to_3x3().normalized().inverted()
-    pole = (carried @ Vector((0.0, -1.0, 0.0))) * (1.0 - w) + Vector((sign * 0.35, -1.0, 0.0)) * w
+    # the hock stays behind (below) the line from hip to hoof and the stifle ahead of (above) the line from hip to hock, however those lines point
+    line = (ankle - top).normalized()
+    hock = _joint(top, ankle, length, l2, Vector(((hock.x - top.x) / l1, -line.z, line.y)))
+    line = (hock - top).normalized()
     rest = [rig.data.bones[n].head_local for n in (upper, shin, lower)]
     thigh, gaskin = (rest[1] - rest[0]).length, (rest[2] - rest[1]).length
     radius = _units(rig, sp["hock"])
-    for _ in range(12):                                          # a stifle that would be under the floor turns up and out
-        stifle = _joint(top, hock, thigh, gaskin, pole)
-        if stifle.z >= radius:
-            break
-        pole += Vector((sign * 0.3, 0.0, 0.4))
+    ahead, out = Vector((0.0, line.z, -line.y)).normalized(), Vector((sign, 0.0, 1.0))
+    stifle = _joint(top, hock, thigh, gaskin, ahead + Vector((sign * 0.35 * w, 0.0, 0.0)))
+    if stifle.z < radius:                                          # a stifle that would be under the floor turns up and out, just far enough
+        low, high = 0.0, 4.0
+        for _ in range(12):
+            middle = (low + high) / 2
+            under = _joint(top, hock, thigh, gaskin, ahead + out * middle).z < radius
+            low, high = (middle, high) if under else (low, middle)
+        stifle = _joint(top, hock, thigh, gaskin, ahead + out * high)
     _aim(rig, upper, shin, stifle)
     _aim(rig, shin, lower, hock)
     _aim(rig, lower, paw, ankle)
