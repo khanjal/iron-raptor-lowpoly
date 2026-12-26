@@ -491,6 +491,11 @@ def lying(rig, key):
         _rest_trunk(rig, sp, m, s)
         kit.reset(rig)
         build(rig, sp, s)
+        # lying, the body is as far back as brings the folded forefeet to where they stood: they stay planted while the knees go down round them
+        went = [rig.pose.bones[m.legs[foot]["chain"][2]].head.y - m.legs[foot]["ankle"].y for foot in FRONT]
+        s["back"] -= sum(went) / len(went) * rig.matrix_world.to_scale().z
+        kit.reset(rig)
+        build(rig, sp, s)
         print("REPORT %s trunk rests: front %.3f, back %.3f" % (rig.name, *m.lows(gallop.legs_of(rig).skin)))
         kit.reset(rig)
         _rest_head(rig, sp, s)
@@ -843,7 +848,7 @@ def _front_leg(rig, m, got, foot, pins):
     top = rig.pose.bones[upper].head.copy()
     ankle, l1, l2 = Vector(got[f"{foot}_hoof"]), info["L1"], info["L2"]
     line = (ankle - top).normalized()
-    pole = Vector(got[f"{foot}_mid"]) + Vector((0.0, -line.z, line.y)) * (0.2 * l1)          # always a little forward: it cannot turn over
+    pole = Vector(got[f"{foot}_mid"]) + Vector((0.0, line.z, -line.y)) * (0.2 * l1)          # always a little forward: it cannot turn over
     knee = _joint(top, ankle, l1, l2, pole)
     down = got[f"{foot}_knelt"][0]
     if pins and down > 0.0:
@@ -865,7 +870,7 @@ def _rear_leg(rig, m, got, foot):
     line = (hock - top).normalized()
     rest = [rig.data.bones[n].head_local for n in (upper, shin, lower)]
     stifle = _joint(top, hock, (rest[1] - rest[0]).length, (rest[2] - rest[1]).length,
-                    Vector(got[f"{foot}_stifle"]) + Vector((0.0, -line.z, line.y)) * (0.1 * l1))
+                    Vector(got[f"{foot}_stifle"]) + Vector((0.0, line.z, -line.y)) * (0.1 * l1))
     _aim(rig, upper, shin, stifle)
     _aim(rig, shin, lower, hock)
     _aim(rig, lower, paw, ankle)
