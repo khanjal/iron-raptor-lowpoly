@@ -157,7 +157,7 @@ def walled(s, outer, inner, paint, lining, edges=()):
     for b in range(len(outer) - 1):
         for k in range(len(outer[b]) - 1):
             s.face((outer[b][k], outer[b][k + 1], outer[b + 1][k + 1], outer[b + 1][k]), paint(b, k))
-            s.face((inner[b][k], inner[b + 1][k], inner[b + 1][k + 1], inner[b][k + 1]), lining)
+            s.face((inner[b][k], inner[b + 1][k], inner[b + 1][k + 1], inner[b][k + 1]), lining(b, k) if callable(lining) else lining)
         for k, side in edges:
             s.face((outer[b][k], outer[b + 1][k], inner[b + 1][k], inner[b][k]), side(b))
 
@@ -217,12 +217,13 @@ def _roomier(rings, room):
         ring[6] = ring[6] + Vector((0, room, 0))
 
 
-def panel(f, sgn, rows, columns, colour, lining, border, gap=None, placket=False, above=0.0, knee=0.0, hips=0.0):
+def panel(f, sgn, rows, columns, colour, lining, border, gap=None, placket=False, above=0.0, knee=0.0, hips=0.0, faced=None):
     """One side of what hangs from the waist, two walls thick, going with that side's leg. rows: (z, half width, front y, back y) from the top down, and,
     where a heel needs room in a squat, how much further back the back's middle stands (see _roomier);
     above: see hang; knee: see to_thigh, for what is behind at the knee; columns: which of the seven points from the front's middle to the back's;
     gap: fn(z) -> (how far off the middle its front and its back edge hang); border: the swatch of the hem (the last row) and, with placket, of the
-    front edge's own column."""
+    front edge's own column; faced: from this column back the inner wall is painted as the outer one, for a tail that sitting presses flat: its two walls
+    then lie in one plane, and the lining would show through."""
     s = f.s
     s.part()
     outer, inner = [], []
@@ -239,7 +240,13 @@ def panel(f, sgn, rows, columns, colour, lining, border, gap=None, placket=False
     def side(b):
         return border if placket or b == hem else colour
 
-    walled(s, outer, inner, lambda b, k: border if b == hem or (placket and k == 0) else colour, lining, [(0, side), (len(columns) - 1, side)])
+    def paint(b, k):
+        return border if b == hem or (placket and k == 0) else colour
+
+    def inside(b, k):
+        return lining if faced is None or k < faced else paint(b, k)
+
+    walled(s, outer, inner, paint, inside, [(0, side), (len(columns) - 1, side)])
     rim(s, outer[0], inner[0], colour)
     rim(s, outer[-1], inner[-1], border)
 
@@ -595,7 +602,9 @@ def _gown(f, c):
     arms_of(f, body, lambda x: table(x, [(0, .008), (.42, .010), (.55, .026), (.705, .048), (WRIST, .050)]), lambda x: trim if x > .70 else robe,
             stations=(.22, .28, .42, .55, .70))
     hands(f)
+    start = len(f.s.faces)
     f.breeches([(1.07, .006), (.98, .006)], [(z, .004) for z in (.81, .485, .10)], lambda _z: c["under"])
+    seat(f, start, robe)                                             # what comes through the gown, sitting, is its own colour
     for _side, sgn in SIDES:
         rows = [(1.185, .130, .122, .100, .000), (1.04, .176, .152, .128, .005), (.93, .196, .156, .150, .010), (.70, .210, .168, .192, .017),
                 (.46, .224, .198, .204, .022), (.21, .250, .220, .222, .028)]
@@ -705,7 +714,7 @@ def _long_coat(f, c):
             (.27, hip + .100, fore - .042, back + .108), (.215, hip + .102, fore - .042, back + .112)]
     first = len(f.s.verts)
     for _side, sgn in SIDES:
-        panel(f, sgn, rows, (0, 1, 2, 3, 5, 6), coat, c["lining"], trim, gap=lambda z: (.026 + max(0, 1.0 - z) * .13, _coat_split(z)), placket=True, knee=.8)
+        panel(f, sgn, rows, (0, 1, 2, 3, 5, 6), coat, c["lining"], trim, gap=lambda z: (.026 + max(0, 1.0 - z) * .13, _coat_split(z)), placket=True, knee=.8, faced=3)
     f.hems.update(range(first, len(f.s.verts)))                                # a long skirt, sitting: it lies on the seat, and stands between calves and chair
     collar(f, coat, .030, .012)
     for side, sgn in SIDES:
