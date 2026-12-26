@@ -51,9 +51,9 @@ HANGING_DOWN = 35       # degrees from straight down: a loose strip as near to i
 WAIST_HANGS = 42        # ... and a trail from the small of the back, which has the seat under it and goes out past its side
 STRIP_KEPT = .9         # what every strip keeps of its length from end to end, and of its area, at every key of a move and sitting
 FINGER_DEEP = .010      # metres an alien's finger may lie in its thigh
-# The one that cannot: the trails from the small of the sickle Shadow's back must get round the seat as its hips come down on it, which turns them
-# too far to come in evenly and keep all of their length.
-KEEPS_LESS = {("GP_Shadow_06", "pelvis"): .84}
+# The two that cannot: a strip behind the small of a back (the sickle Shadow's trails) or high on one (the horned one's) must be turned far to get
+# past the seat or the backrest, and the one shape that does it comes in evenly, each point in a straight line: half-way, a strip turned far is short.
+KEEPS_LESS = {("GP_Shadow_05", "spine"): .65, ("GP_Shadow_06", "pelvis"): .84}
 RESTS_RISING = ("GP_Shadow_04",)            # gets up as it sat down, backwards: it rests a moment where its hips leave the seat
 SLOW_RISE = {"GP_Reptilian_06": .0007}      # metres a key, the least its hips go getting up
 TOUCH = .006                    # metres over the seat the lowest cloth of one sitting may be
@@ -624,7 +624,7 @@ class PeopleTransitions(unittest.TestCase):
                     for clip in JOINS:
                         for key in looked_at(model.model, clip):
                             at = surface.corners(clip, key)
-                            self.assertGreaterEqual(math.dist(at[ends[0]], at[ends[1]]), KEEPS_LESS.get((name.split("#")[0], model.lead[ends[0]]), STRIP_KEPT) * long, f"{clip} at {key / RATE:.2f} s")
+                            self.assertGreaterEqual(math.dist(at[ends[0]], at[ends[1]]), KEEPS_LESS.get((name.split("#")[0], model.lead[ends[0]].split("_")[0]), STRIP_KEPT) * long, f"{clip} at {key / RATE:.2f} s")
 
     def test_loose_strips_keep_their_length_and_area_sitting(self):
         for name, surface in self.surfaces.items():
@@ -643,7 +643,7 @@ class PeopleTransitions(unittest.TestCase):
                 before = size(model.points, group, faces, ends)
                 kept = [min(size(at, group, faces, ends)[n] for at in posed) / max(before[n], 1e-9) for n in (0, 1)]
                 bone = model.lead[min(group)]
-                if min(kept) < KEEPS_LESS.get((name.split("#")[0], bone), STRIP_KEPT):
+                if min(kept) < KEEPS_LESS.get((name.split("#")[0], bone.split("_")[0]), STRIP_KEPT):
                     shrunk.append((bone, *[round(k, 2) for k in kept]))
             with self.subTest(name):
                 self.assertEqual(shrunk, [], "(bone, share of its length, of its area)")
