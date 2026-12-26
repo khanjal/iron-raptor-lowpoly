@@ -14,7 +14,7 @@ are built under their own names, which nothing else in the file uses, and only t
 selection and the active object are put back.
 
 Without Blender's window, with its Python module (bpy): python tools/build_site_assets.py --groups bld_shed,farm_bucket, or --groups people --only farmer (--only drops
-every asked group that holds none of its names). PART=2/4 in the environment takes every fourth group from the second, of all groups without --groups. An unknown group, or an --only name in none of the groups, ends with 2, or through the MCP raises.
+every asked group that holds none of its names). --search-lie searches again the recipes of art/data/lie_recipes.json. PART=2/4 in the environment takes every fourth group from the second, of all groups without --groups. An unknown group, or an --only name in none of the groups, ends with 2, or through the MCP raises.
 """
 
 import argparse
@@ -362,6 +362,9 @@ def chosen(groups, only, argv, env, build):
 
 if __name__ == "__main__":
     through_mcp = bool(globals().get("GROUPS") or ONLY)
+    if "--search-lie" in sys.argv:                                    # search again how each sleeper lies down and gets up (art/scripts/gp_lie.py): slow
+        sys.argv.remove("--search-lie")
+        os.environ["LIE_SEARCH"] = "1"
     try:
         wanted, ONLY = chosen(globals().get("GROUPS"), ONLY, sys.argv[1:], os.environ, catalog.BUILD)
     except ValueError as problem:

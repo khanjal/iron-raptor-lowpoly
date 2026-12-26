@@ -203,11 +203,17 @@ def option(mesh, name, order, default):
         mesh[prop] = value
 
 
+# a jacket over what is sat on, which the seat does not pull down (grey_seat.worn_over): the part of its points a thigh may lead for it to count as one
+WORN_OVER = {"fbi_agent_f": .1}
+
+
 def build_into(key, coll):
     """One person of the cast in the given collection, without clips; returns its rig (tools/build_site_assets.py keys them and exports)."""
     recipe = RECIPES[key]
     mesh, rig, _scale = make(recipe, recipe["id"], coll, lies=True)
     rig["soft_seat"] = True
+    if key in WORN_OVER:
+        rig["worn_over"], rig["thigh_share"] = True, WORN_OVER[key]
     first, others = OUTFITS.get(key, (None, {}))
     if others:
         option(mesh, first, 0, True)
