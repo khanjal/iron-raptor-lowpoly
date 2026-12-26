@@ -129,7 +129,7 @@ def brim(body):
     for side, sgn in SIDES:
         plain_foot(body, side, sgn, "body")
     hat(c)
-    coat(body)
+    coat(c)
 
 
 def hat(c):
@@ -168,9 +168,8 @@ def collar_weights(p):
     return {"spine_03": .45, "neck_01": .35, HEAD: .20} if p.z < 1.59 else {"neck_01": .40, HEAD: .60}
 
 
-def coat(body):
+def coat(c):
     """A long coat: square shoulders, a collar that stands up round the jaw, and sleeves."""
-    c = body.s
     trunk = [(1.545, .080, -.056, .084), (1.512, .178, -.074, .118), (1.455, .226, -.094, .134), (1.37, .208, -.128, .140), (1.24, .160, -.116, .118), (1.09, .134, -.092, .104)]
     c.loft([lapels(around(*row, 12), *edges) for row, edges in zip(trunk, ((.40, .80), (.32, .60), (.36, .74), (.34, .70), (.20, .46), (.02, .08)))],
            lambda band, side: "rim" if side in (1, 14) and 0 < band else "cloth", skirt_weights)
@@ -182,9 +181,7 @@ def coat(body):
     for side, sgn in SIDES:
         sleeve(c, side, sgn, [(.14, .040, 1.430, .072, .072), (.215, .060, 1.438, .086, .088), (.45, .067, 1.441, .058, .056), (.60, .069, 1.441, .054, .050),
                               (.705, .072, 1.441, .062, .056)])
-    start = len(c.verts)
     tails(c)
-    body.loose("seat_hems", start)
 
 
 def tails(c):
@@ -235,9 +232,7 @@ def cowl(body):
     c.loft([mirrored(row) for row in HOOD], lambda band, _s: ("void", "tip", "cloth", "cloth", "cloth", "cloth")[band], hood_weights)
     throat(c)
     mantle(c)
-    start = len(c.verts)
     robe(c)
-    body.loose("seat_hems", start)
     for side, sgn in SIDES:
         sleeve(c, side, sgn, [(.17, .064, 1.436, .074, .070), (.23, .067, 1.441, .074, .072), (.42, .072, 1.441, .066, .064), (.56, .086, 1.439, .090, .080),
                               (.680, .118, 1.436, .118, .100)], tears=((1, .1, .15), (.5, -.8, .10), (.5, .85, .11)))
@@ -323,9 +318,7 @@ def wick(body):
     body.hands(((.030, .160, .0165), (.066, .175, .0165), (.102, .145, .0155)))
     for side, sgn in SIDES:
         plain_foot(body, side, sgn, "body")
-    start = len(c.verts)
     cape(c)
-    body.loose("seat_hems", start)
     start = len(c.verts)
     scarf(c)
     body.loose("seat_trails", start)

@@ -62,7 +62,7 @@ def _frames(points):
 def _new_line(old, radius, depth, chair_y):
     """The swung tail's middle line (world): as long as the old one, through fixed corners beside the seat."""
     root = old[0]
-    y = min(root.y + 0.05, chair_y + BACK - radius[1])
+    y = chair_y + BACK - radius[2]       # as far back as the backrest lets it: hanging arms stay in front of it, standing
     on = SEAT_TOP + depth[2] - SINK
     low = radius[-3] + FLOOR_GAP
     far = SIDE + OUT + radius[3]
