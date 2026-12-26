@@ -150,7 +150,7 @@ def build_people(g):
                 rig = kit_people.build_into(key, coll)
             rig.location = (0, 0, 0)
             for clip in people_clips(g, key):
-                pose, frames = gp_clips.CLIPS[clip]
+                pose, frames = {**gp_clips.CLIPS, **gp_clips.SLEEP}[clip]
                 fresh_people.key_clip(rig, clip, pose, frames)
             stand(rig)
             common.export_glb(coll, pid)

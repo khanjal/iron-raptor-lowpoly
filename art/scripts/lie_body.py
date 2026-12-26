@@ -1,5 +1,6 @@
-"""A person's body as plain numbers, for solving where it touches a bed (lie_solve.py): bones, skin and what of it is where in a pose, without Blender, so
-that a pose costs a few milliseconds and thousands of them can be tried.
+"""A person's body as plain numbers, for solving where it touches a bed (lie_sleep.py, lie_moves.py): bones, skin and what of it is where in a pose, without
+Blender's scene, so that a pose costs a few milliseconds and thousands of them can be tried. (The hands' shapes come from kit_hands.py, whose vectors are
+Blender's `mathutils`: it runs in Blender's Python.)
 
 Everything is in the world's metres, Blender's axes: +x the person's left, -y ahead, z up. A pose is a turn per bone, from rest, carried by its parent
 (`turns`, 3x3 about the axes as at rest), where the hips are, and how far a few bones slide. `Posed` has it worked out: how each bone is turned (`turned`)
@@ -14,6 +15,7 @@ import kit_hands
 DIGITS = kit_hands.DIGITS
 SIDES = (("l", 1), ("r", -1))
 RAY_CHUNK = 3000
+LYING = "Lying"                 # the shape key of a skirt as it lies on a sleeper (lie_skirt.py), and among the slides of a pose its share
 
 
 def rot(axis, degrees):
@@ -77,6 +79,13 @@ def mix(a, b, share):
     return matrix((math.sin((1 - share) * angle) * p + math.sin(share * angle) * q) / math.sin(angle))
 
 
+def between(a, b):
+    """The shortest turn from one direction to another."""
+    axis = np.cross(a, b)
+    size = np.linalg.norm(axis)
+    return np.eye(3) if size < 1e-9 else rot(axis, math.degrees(math.atan2(size, a @ b)))
+
+
 def about(line, turn):
     """What of a turn is about a line."""
     q, along = quat(turn), unit(line)
@@ -86,17 +95,17 @@ def about(line, turn):
 
 
 class Posed:
-    """A body in one pose."""
+    """A body in one pose; lying: how much of its lying shape a skirt has."""
 
-    def __init__(self, turned, heads):
-        self.turned, self.heads = turned, heads
+    def __init__(self, turned, heads, lying=0.0):
+        self.turned, self.heads, self.lying = turned, heads, lying
 
 
 class Body:
     """names, parents (numbers, -1 for none), heads: the bones in an order where a parent comes first; points, index, weight: the skin; faces with the
-    number of the mesh (outfit) each is of; worn: the bones that move a hat or a tail of hair."""
+    number of the mesh (outfit) each is of; worn: the bones that move a hat or a tail of hair; skirt: the rings of a skirt, whose lying shape (`settled`) lie_skirt.py works out."""
 
-    def __init__(self, names, parents, heads, points, index, weight, faces, mesh_faces, worn=()):
+    def __init__(self, names, parents, heads, points, index, weight, faces, mesh_faces, worn=(), skirt=None):
         self.names, self.parents, self.heads = list(names), list(parents), np.asarray(heads, float)
         self.number = {name: i for i, name in enumerate(self.names)}
         self.points, self.index, self.weight, self.faces, self.mesh_faces = points, index, weight, faces, mesh_faces
@@ -107,6 +116,8 @@ class Body:
         self.mesh[faces.ravel()] = mesh_faces.repeat(3)
         self.meshes = range(int(mesh_faces.max()) + 1)
         self.masks = {}
+        self.skirt, self.settled = skirt, None
+        self.cloth = np.isin(np.arange(len(points)), list(skirt["tags"]) if skirt else [])
 
     def of(self, *starts):
         """Which points are led by a bone whose name starts so."""
@@ -137,11 +148,13 @@ class Body:
                 heads[i] = heads[parent] + carried @ away
             else:
                 heads[i] = self.heads[i]
-        return Posed(turned, heads)
+        return Posed(turned, heads, float(slides[LYING][0]) if slides and LYING in slides else 0.0)
 
     def skin(self, posed, which=None):
         """Where the points (or some of them) are."""
         index, weight, points = (self.index, self.weight, self.points) if which is None else (self.index[which], self.weight[which], self.points[which])
+        if posed.lying and self.settled is not None:
+            points = points + posed.lying * (self.settled if which is None else self.settled[which])
         turned = np.concatenate((posed.turned, np.eye(3)[None]))
         moved = np.concatenate((posed.heads - np.einsum("bij,bj->bi", posed.turned, self.heads), np.zeros((1, 3))))
         return np.einsum("nkij,nj,nk->ni", turned[index], points, weight) + np.einsum("nki,nk->ni", moved[index], weight)
@@ -198,13 +211,6 @@ def _segment(sgn, curl, spread):
     return np.array((sgn * way.x, way.y, way.z))
 
 
-def _between(a, b):
-    """The shortest turn from one direction to another."""
-    axis = np.cross(a, b)
-    size = np.linalg.norm(axis)
-    return np.eye(3) if size < 1e-9 else rot(axis, math.degrees(math.atan2(size, a @ b)))
-
-
 SPREADS = {"index": -4.0, "middle": -1.5, "ring": 3.0, "pinky": 8.0}
 
 
@@ -214,7 +220,7 @@ def digit_turns(digit, sgn, ways):
     points = [np.array(p) for p in points]
     out, reached = {}, np.eye(3)
     for start, end, way, bone in zip(points, points[1:], ways, bones):
-        turned = _between(unit(end - start), unit(way))
+        turned = between(unit(end - start), unit(way))
         out[bone] = reached.T @ turned
         reached = turned
     return out

@@ -22,10 +22,12 @@ STEP = 3                        # every so many keys the arms are solved; betwee
 SPREAD = 8                      # keys either side over which a correction is carried
 PILLOW_SIZE = (.17, .33)       # half its length along the bed and its width across
 SOFT = .015                     # how far a moving head or tail of hair may go into the pillow
-NUMBERS = ("yaw", "lean", "roll", "curl", "neck", "head", "look", "lids", "tuck")
+NUMBERS = ("yaw", "lean", "roll", "curl", "neck", "head", "look", "lids", "tuck", "hang", "cloth")
 ELBOWS = np.radians(np.arange(-150.0, 151.0, 12.5))          # how far an elbow may be turned from the way it points by choice
 SWIVELS = len(ELBOWS)
 WRUNG = 85.0                    # degrees an upper arm turns about its own length with ease
+LAIN, TAKEN = (2.30, .45), (.15, .75)        # seconds from which, and in which, a braid gets the last of the way aside; and leaves it
+UNHURRIED = .028                # the part of its way aside that hair goes in one key, at the most: it is laid there, and does not swing
 UNROLL = 45                     # keys over which the arm bones leave the roll about their own length that Sit gives them
 REFINED = ((.025, .2), (.025, .2), (.012, .1))         # metres and radians of the grids that ease an arm off what it touches, one after the other
 LIFTED = 11                     # keys in which it is all the way up
@@ -72,10 +74,10 @@ def _down_keys(p, sit, lie, _way):
     turned = [rot("z", -58) @ rot("x", 16)] * 2
     ahead = [np.array((.1, -1.0, 0.0)), np.array((-.1, -1.0, 0.0))]
     look = dict(sit, look=24.0, neck=2.0, head=4.0)
-    lean_on = dict(sit, lean=22.0, roll=12.0, yaw=-14.0, curl=4.0, look=14.0, neck=4.0, head=6.0, hip=sit["hip"] + (0.0, .07, .012))
+    lean_on = dict(sit, lean=22.0, roll=12.0, yaw=-14.0, curl=4.0, look=14.0, neck=4.0, head=6.0, hang=1.0, hip=sit["hip"] + (0.0, .07, .012))
     swing = dict(lie, lids=0.0, tuck=0.0, lean=56.0, yaw=-58.0, roll=8.0, curl=14.0, neck=6.0, head=10.0, look=0.0, hip=middle, foot=turned, knee=ahead,
-                 ankle=[np.array((-.46 * s, edge - .06, top + .15)), np.array((-.36 * s, edge + .08, top + .18))])
-    lifting = dict(swing, yaw=-36.0, lean=40.0, roll=12.0, curl=10.0, hip=np.array((.01, sit["hip"][1] + .14, sit["hip"][2] + .03)),
+                 ankle=[np.array((-.46 * s, edge - .06, top + .15)), np.array((-.42 * s, edge + .07 + .06 * s, top + .18))])          # side by side
+    lifting = dict(swing, cloth=.5, yaw=-36.0, lean=40.0, roll=12.0, curl=10.0, hip=np.array((.01, sit["hip"][1] + .14, sit["hip"][2] + .03)),
                    foot=[rot("z", -28) @ rot("x", 20)] * 2,
                    ankle=[np.array((-.08 * s, edge - .26, top - .02)), np.array((-.28 * s, edge - .14, top + .08))])
     along = dict(lie, lids=0.0, tuck=0.0, lean=56.0, roll=6.0, curl=12.0, neck=8.0, head=14.0, look=0.0,
@@ -89,14 +91,15 @@ def _up_keys(p, sit, lie, way):
     s, edge, top = p.size, p.edge, SURFACE
     woken, turned, pushed, roll = way
     lay = lie["hip"]
-    wake = dict(lie, lids=0.0, look=20.0, neck=lie["neck"] + 2.0, head=lie["head"] + 4.0)
+    nod = 6.0 if "tail" in p.tuck else 4.0                                 # the chin comes down further where hair is under the head: it lifts off the pillow
+    wake = dict(lie, lids=0.0, look=20.0, neck=lie["neck"] + 2.0, head=lie["head"] + nod)
     rolled = dict(lie, lids=0.0, tuck=.85, roll=roll, look=22.0, neck=lie["neck"] + 4.0, head=lie["head"] + 8.0, curl=10.0, hip=lay + (0.0, -.06, .015),
                   ankle=[lie["ankle"][0] * (.82, 1, 1) + (0, -.07, .05), lie["ankle"][1] * (.84, 1, 1) + (0, -.12, .09)])
     push = dict(rolled, tuck=0.0, roll=min(roll, 18.0), yaw=-62.0, lean=52.0, curl=12.0, look=4.0, neck=4.0, head=8.0,
                 hip=np.array((lay[0], lay[1] - .12, max(sit["hip"][2], lay[2]) + .02)), foot=[rot("z", -58) @ rot("x", 20)] * 2,
                 knee=[np.array((.1, -1.0, 0.0)), np.array((-.1, -1.0, 0.0))],
                 ankle=[np.array((-.48 * s, edge - .12, top + .10)), np.array((-.54 * s, edge - .02, top + .15))])
-    over_ = dict(sit, yaw=-15.0, lean=14.0, roll=10.0, curl=8.0, neck=3.0, head=5.0, hip=sit["hip"] + (0.0, .06, .015),
+    over_ = dict(sit, yaw=-15.0, lean=14.0, roll=10.0, curl=8.0, neck=3.0, head=5.0, hang=1.0, cloth=.4, hip=sit["hip"] + (0.0, .06, .015),
                  ankle=[sit["ankle"][0] + (-.05 * s, -.02, .06), np.array((-.17 * s, edge - .20, top - .10))])
     land = dict(sit, lean=-4.0, curl=5.0, neck=2.0, head=3.0)
     return [(0.0, lie), (woken, wake), (turned, rolled), (pushed, push), (2.05, over_), (2.55, land), (3.0, sit)]
@@ -177,11 +180,11 @@ def _corrected(person, st, head_x, masks, first):
     return fix
 
 
-def _spread(values):
+def _spread(values, reach=SPREAD):
     """What covers every one of a row of corrections, evened out."""
     n = len(values)
-    wide = np.array([values[max(0, k - SPREAD):k + SPREAD + 1].max() for k in range(n)])
-    return np.array([wide[max(0, k - SPREAD):k + SPREAD + 1].mean() for k in range(n)])
+    wide = np.array([values[max(0, k - reach):k + reach + 1].max() for k in range(n)])
+    return np.array([wide[max(0, k - reach):k + reach + 1].mean() for k in range(n)])
 
 
 def _smooth(values, sigma=2.5):
@@ -214,10 +217,22 @@ def trunk_states(person, name, lie, way):
     fixes = np.stack([_smooth(fixes[:, 0]) * seated, *(_spread(fixes[:, i]) * ends for i in (1, 2, 3))], axis=1)
     states = [_moved(st, fix) for st, fix in zip(states, fixes)]
     if "tail" in person.tuck:
-        shares = _spread(np.array([_tail_share(person, st, head_x) for st in states]))
-        for st, share in zip(states, shares):
-            st["tuck"] = max(st["tuck"], float(share))
+        _lay_tail(person, name, states, head_x)
     return states
+
+
+def _lay_tail(person, name, states, head_x):
+    """How far aside a tail of hair is at each state. A ponytail turns there with the head; a braid hangs until it meets the bed, lies down along it as the
+    head comes nearer, and is all the way aside only with the head on the pillow."""
+    if person.tuck["tail"]["axis"] == "y":
+        for k, st in enumerate(states):
+            t = k / FPS
+            st["tuck"] = _ease((t - LAIN[0]) / LAIN[1]) if name == "LieDown" else 1.0 - _ease((t - TAKEN[0]) / TAKEN[1])
+    least = np.array([_tail_share(person, st, head_x) for st in states])
+    apart = np.abs(np.arange(len(states))[:, None] - np.arange(len(states)))
+    shares = _spread((least[None] - UNHURRIED * apart).max(axis=1), 4)
+    for st, share in zip(states, shares):
+        st["tuck"] = max(st["tuck"], float(share))
 
 
 def head_place(person, lie):
@@ -229,7 +244,7 @@ def head_place(person, lie):
 def _tail_share(person, st, head_x):
     """The least a braid or ponytail has to be out of the way at a state for it not to be in the bed."""
     body = person.body
-    for share in np.arange(st["tuck"], 1.0001, .1):
+    for share in np.arange(st["tuck"], 1.0001, .04):
         points = body.skin(person.with_legs(dict(st, tuck=share))[2], body.worn)
         pillow = np.abs(points[:, 0] - head_x) < .3
         if _in_bed(points[~pillow], person.edge) < .004 and _in_bed(points[pillow], person.edge, SURFACE + PILLOW - SOFT) < .004:

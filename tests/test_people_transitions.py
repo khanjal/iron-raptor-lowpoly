@@ -12,6 +12,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import glbrig  # noqa: E402
+import shapekeys  # noqa: E402
 from fastskin import Skinning  # noqa: E402
 from peoplerig import PEOPLE, ROOT, Skinned  # noqa: E402
 from test_people_feet import foot_faults  # noqa: E402
@@ -63,36 +64,13 @@ def files():
 
 
 def pressed_points(model):
-    """Skinned's points with the morph target of pressed skirts and coats applied (the same points where there is none)."""
-    doc, binary = model.model.doc, model.model.binary
-    out, moved = list(model.points), {}
-    at = {(tuple(round(c, 6) for c in p), skin): i for i, (p, skin) in enumerate(zip(model.points, model.held))}
-    for prim in doc["meshes"][model.mesh_number]["primitives"]:
-        if not prim.get("targets"):
-            continue
-        attributes = prim["attributes"]
-        position, joints, weights = (glbrig.accessor(doc, binary, attributes[n]) for n in ("POSITION", "JOINTS_0", "WEIGHTS_0"))
-        for p, j, w, delta in zip(position, joints, weights, glbrig.accessor(doc, binary, prim["targets"][0]["POSITION"])):
-            skin = tuple(sorted((bone, round(share / sum(w), 3)) for bone, share in zip(j, w) if share > 0))
-            moved[at[(tuple(round(c, 6) for c in p), skin)]] = tuple(c + d for c, d in zip(p, delta))
-    for i, p in moved.items():
-        out[i] = p
-    return out
+    """Skinned's points with the shape of pressed skirts and coats applied (the same points where there is none)."""
+    return shapekeys.moved_points(model, "Seated")
 
 
 def pressed_share(model, mesh, clip, key):
-    """The morph weight of one outfit at a key of a clip (keys as the bones', 60 a second)."""
-    doc = model.doc
-    animation = next(a for a in doc["animations"] if a["name"] == clip)
-    mesh_node = next(i for i, node in enumerate(doc["nodes"]) if node.get("mesh") == mesh)
-    for channel in animation["channels"]:
-        if channel["target"] == {"node": mesh_node, "path": "weights"}:
-            sampler = animation["samplers"][channel["sampler"]]
-            times = [t[0] for t in glbrig.accessor(doc, model.binary, sampler["input"])]
-            values = [v[0] for v in glbrig.accessor(doc, model.binary, sampler["output"])]
-            now = key / RATE
-            return values[min(range(len(times)), key=lambda i: abs(times[i] - times[0] - now))]
-    return 0.0
+    """The weight of that shape for one outfit at a key of a clip."""
+    return shapekeys.shares(model, mesh, clip, key).get("Seated", 0.0)
 
 
 def keys_weights(model, mesh, clip):
@@ -527,14 +505,16 @@ class MorphsRest(unittest.TestCase):
                         values = [pressed_share(model, mesh, clip, key) for key in range(model.keys(clip))]
                         self.assertTrue(keys_weights(model, mesh, clip), "no weights track")
                         first, last = values[0], values[-1]
-                        if clip in ("Sit", "LieDown", "Sleep", "GetUp"):
-                            self.assertEqual({round(v, 3) for v in values}, {1.0})
+                        lying = [shapekeys.shares(model, mesh, clip, key).get("Lying", 0.0) for key in range(model.keys(clip))]
+                        if clip in ("Sit", "LieDown", "Sleep", "GetUp"):          # a skirt goes from the one shape to the other
+                            self.assertEqual({round(v + more, 3) for v, more in zip(values, lying)}, {1.0})
                         elif clip == "SitDown":
                             self.assertAlmostEqual(first, 0.0, places=3)
                         elif clip == "StandUp":
                             self.assertAlmostEqual(last, 0.0, places=3)
                         else:
                             self.assertEqual({round(v, 3) for v in values}, {0.0})
+                        self.assertTrue(clip in ("LieDown", "Sleep", "GetUp") or not any(lying))
 
 
 if __name__ == "__main__":

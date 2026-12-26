@@ -1,4 +1,4 @@
-"""The other half of test_people_lie.py's people: a module of their own so that the runner walks both halves at once."""
+"""The second third of test_people_lie.py's people: a module of their own so that the runner walks the parts at once."""
 
 import sys
 import unittest
@@ -10,7 +10,7 @@ import test_people_lie as whole  # noqa: E402
 
 @unittest.skipUnless(whole.files(), "no GLB has the sleep clips yet")
 class SleepingRest(whole.Sleeping):
-    HALF = 1
+    PART = 1
 
 
 if __name__ == "__main__":

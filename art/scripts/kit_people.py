@@ -3,6 +3,7 @@
 Run headless:  python art/scripts/kit_people.py [farmer,farmer_spouse]      (writes out/fresh/<id>.glb; site/models is not touched)
 """
 
+import json
 import sys
 from pathlib import Path
 
@@ -15,6 +16,7 @@ import fresh_people
 import gp_clips
 import gp_seat
 import humanoid_rig
+import lie_body
 import quadruped_rig
 import kit_pieces
 import people_lids
@@ -27,7 +29,7 @@ ROOT = Path(__file__).resolve().parents[2]
 SKIN_TONES = {"Pale": "skin_pale", "Fair": "skin", "Tan": "skin_tan", "Brown": "skin_dark", "Deep": "skin_deep"}
 DARK_SKIN = (SKIN_TONES["Brown"], SKIN_TONES["Deep"])      # lips are lighter on these, so the mouth still reads
 CLIPS = ("Idle", "Walk", "WalkFast", "Jog", "PlayerWalk", "Run", "Sprint", "Sit", "Crouch", "CrouchWalk", "CrouchCarry", "Carry", "CarryWalk", "CarryOne",
-         "SitDown", "StandUp", "LieDown", "Sleep", "GetUp")
+         "SitDown", "StandUp")
 
 from kit_cast import OUTFITS, RECIPES, WEAR, outfit_recipes
 
@@ -141,8 +143,8 @@ def make(recipe, name, coll, **options):
     return mesh, rig, scale
 
 
-def add_mesh(recipe, name, coll, rig, **options):
-    """One dressed figure bound to a rig; returns (mesh, the scale that gives it the recipe's height)."""
+def add_mesh(recipe, name, coll, rig, lies=False, **options):
+    """One dressed figure bound to a rig; returns (mesh, the scale that gives it the recipe's height). lies: it has the sleep clips."""
     figure = dress(recipe, **options)
     grow = HEAD_SIZE[recipe["base"]]
     figure.s.grow_head(grow)
@@ -155,9 +157,21 @@ def add_mesh(recipe, name, coll, rig, **options):
     mesh = figure.s.make(name, coll, figure.hidden)
     quadruped_rig.bind(mesh, rig)
     flatten_seat(mesh, figure.loose)
+    if lies and hasattr(figure, "skirt"):
+        skirt_rings(mesh, figure)
     tall = figure.s.verts
     top, low = max(v.z for v in tall), min(v.z for v in tall)
     return mesh, recipe["height"] / (top - low)
+
+
+def skirt_rings(mesh, figure):
+    """The shape key a skirt lies in on a sleeper, empty until gp_lie.py has the pose asleep, and what that needs: which ring and column of the skirt each
+    vertex is of, and how far off its outside."""
+    skirt = figure.skirt
+    at = {tuple(round(c, 6) for c in figure.s.verts[number]): tag for number, tag in skirt["tags"].items()}
+    tags = [(vertex.index, *at[key]) for vertex in mesh.data.vertices if (key := tuple(round(c, 6) for c in vertex.co)) in at]
+    mesh["skirt"] = json.dumps({"rows": skirt["rows"], "tags": tags})
+    mesh.shape_key_add(name=lie_body.LYING, from_mix=False).value = 0.0
 
 
 FLAT_LINE = .08          # how far behind the leg's bone the cloth of a seat lies (rest pose, metres at scale 1)
@@ -192,13 +206,13 @@ def option(mesh, name, order, default):
 def build_into(key, coll):
     """One person of the cast in the given collection, without clips; returns its rig (tools/build_site_assets.py keys them and exports)."""
     recipe = RECIPES[key]
-    mesh, rig, _scale = make(recipe, recipe["id"], coll)
+    mesh, rig, _scale = make(recipe, recipe["id"], coll, lies=True)
     rig["soft_seat"] = True
     first, others = OUTFITS.get(key, (None, {}))
     if others:
         option(mesh, first, 0, True)
         for order, (name, pieces) in enumerate(others.items(), 1):
-            extra, _own = add_mesh({**recipe, "pieces": pieces}, f"{recipe['id']}_{order}", coll, rig)
+            extra, _own = add_mesh({**recipe, "pieces": pieces}, f"{recipe['id']}_{order}", coll, rig, lies=True)
             option(extra, name, order, False)
     return rig
 

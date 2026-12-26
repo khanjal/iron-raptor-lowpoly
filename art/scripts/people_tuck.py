@@ -1,7 +1,8 @@
 """What holds a lying head off its pillow gets out of the way, on bones only the people who need them have.
 
 A hat stays on the head. It is tipped a touch forward about its back edge, so that no bare scalp shows behind it, and the back of a wide brim turns up
-against the crown, as a pillow turns it. A ponytail swings to one side and a braid comes up beside the head, both whole, at their own thickness. Other hair
+against the crown, as a pillow turns it. A ponytail swings to one side. A braid hangs from the head by its weight and is laid out beside the head, to the
+side away from the hand they lean on. Both go whole, at their own thickness. Other hair
 is what the head lies on; what stands far out behind is pressed in, as a pillow presses it.
 
 HeadTuck is a child of Head and BrimTuck of HeadTuck. TailTuck is a child of spine_03 and takes the part of a braid that rides on the back, so that the
@@ -24,7 +25,7 @@ FORWARD = .010                # metres it goes forward with that, off the back o
 WIDE = .055                   # a brim that stands this far past the skull behind turns up
 FOLD = 80.0                   # degrees it turns up
 HAIR = .020                   # how far past the skull other hair stands once it is pressed
-RAISED = 115                  # degrees a braid swings from hanging down, up beside the head
+RAISED = 115                  # degrees a braid lies from where it hangs standing, up beside the head
 
 
 def _shares(skin, number):
@@ -81,7 +82,7 @@ def _move_tail(rig, skin, tail, back):
     else:
         root = max(verts, key=lambda v: v.z)
         pivot = Vector((0.0, root.y, root.z))
-        axis, way, turn = "Y", -1, RAISED
+        axis, way, turn = "Y", 1, RAISED
     turned = [pivot + Matrix.Rotation(math.radians(way * turn), 3, axis) @ (v - pivot) for v in verts]
     _make(rig, NAME, "Head", pivot)
     _make(rig, TAIL, "spine_03", pivot)

@@ -10,7 +10,8 @@ import math
 import numpy as np
 
 import lie_body
-from lie_body import DIGITS, SIDES, across, rot, unit
+import lie_skirt
+from lie_body import DIGITS, LYING, SIDES, across, rot, unit
 
 SURFACE = 0.45                  # the lying surface in the clips, metres: Sit's seat (gp_seat.SEAT_TOP)
 PILLOW = 0.08                   # the pillow's top over it
@@ -32,6 +33,8 @@ WRIST, TWIST = 40.0, 70.0       # degrees a wrist bends, and turns on the forear
 INSIDE = .004                   # metres a forearm may lie in the cloth of the trunk with ease
 SPINES = (("spine_01", .3), ("spine_02", .35), ("spine_03", .35))
 BREATH = {"spine_01": .7, "spine_02": .8, "spine_03": -1.5, "neck_01": -.6}      # degrees a full breath bends: the chest rises, the head stays
+OFF_BACK = .05                 # how far a braid stands off the back it hangs on, against its length
+DROOP = -.04                    # and how much its end is lower than its root, lying
 SHRUG = 2.4                     # and lifts the shoulders
 WALL = np.array(((0.0, 1.0, 0.0), (-1.0, 0.0, 0.0), (0.0, 0.0, 1.0)))            # turned to their right: the yaw of one who lies
 
@@ -76,11 +79,14 @@ class Person:
         for n, (side, _sgn) in enumerate(SIDES):
             upper, lower, _knee, _ankle = self.legs[n].solve(body.head_of(posed, f"thigh_{side}"), np.asarray(st["ankle"][n]), pelvis @ np.asarray(st["knee"][n]))
             turns[f"thigh_{side}"], turns[f"calf_{side}"], turns[f"foot_{side}"] = pelvis.T @ upper, upper.T @ lower, lower.T @ np.asarray(st["foot"][n])
-        slides = self.tucked(turns, posed, st["tuck"])
+        slides = self.tucked(turns, posed, st)
+        if body.settled is not None:
+            slides[LYING] = np.array((st["cloth"], 0.0, 0.0))
         return turns, slides, body.pose(turns, st["hip"], slides)
 
-    def tucked(self, turns, posed, share):
-        """Put a hat or a tail of hair `share` of the way out of the pillow's way into the turns; returns the slides."""
+    def tucked(self, turns, posed, st):
+        """Put a hat or a tail of hair as far out of the pillow's way as the state has it into the turns; returns the slides."""
+        share = st["tuck"]
         hat, tail, hair = (self.tuck.get(name) for name in ("hat", "tail", "hair"))
         slides = {}
         if hair:
@@ -91,17 +97,35 @@ class Person:
             if hat["fold"]:
                 turns["BrimTuck"] = rot("x", hat["fold"] * share)
         if tail:
-            body = self.body
-            pivot = body.heads[body.number["HeadTuck"]]
-            head, at_head = body.turn_of(posed, "Head"), body.head_of(posed, "Head")
-            goal = head @ rot(tail["axis"], tail["turn"])
-            to = at_head + head @ (pivot - np.array((0.0, tail["shift"], 0.0)) - body.heads[body.number["Head"]])
-            for name, parent in (("HeadTuck", "Head"), ("TailTuck", "spine_03")):
-                own = body.turn_of(posed, parent)
-                at = body.head_of(posed, parent) + own @ (pivot - body.heads[body.number[parent]])
-                turns[name] = own.T @ lie_body.mix(own, goal, share)
-                slides[name] = own.T @ (to - at) * share
+            self._tail(turns, slides, posed, st)
         return slides
+
+    def _tail(self, turns, slides, posed, st):
+        """A ponytail turned to one side; a braid hung from the head by its weight, and from there laid out to one side."""
+        body, tail, share = self.body, self.tuck["tail"], st["tuck"]
+        pivot = body.heads[body.number["HeadTuck"]]
+        head, at_head = body.turn_of(posed, "Head"), body.head_of(posed, "Head")
+        goal, loose = head @ rot(tail["axis"], tail["turn"]), share
+        shift = 1.0
+        if tail["axis"] == "y":
+            goal, loose, shift = self._hung(head, body.turn_of(posed, "spine_03"), goal, share), st["hang"], share
+        to = at_head + head @ (pivot - np.array((0.0, tail["shift"] * shift, 0.0)) - body.heads[body.number["Head"]])
+        for name, parent in (("HeadTuck", "Head"), ("TailTuck", "spine_03")):
+            own = body.turn_of(posed, parent)
+            at = body.head_of(posed, parent) + own @ (pivot - body.heads[body.number[parent]])
+            turns[name] = own.T @ lie_body.mix(own, goal, loose)
+            slides[name] = own.T @ (to - at) * loose
+
+    @staticmethod
+    def _hung(head, chest, aside, share):
+        """How a braid is turned that hangs straight down, but not into the back, or `share` of the way from there to where it lies aside."""
+        back = chest @ np.array((0.0, 1.0, 0.0))
+        way = -np.eye(3)[2]
+        way = unit(way + max(0.0, OFF_BACK - way @ back) * back)
+        along = head @ -np.eye(3)[2]
+        flat = unit(aside @ -np.eye(3)[2] * (1, 1, 0) + (0, 0, DROOP))              # along the pillow, however the head is turned
+        lain = lie_body.mix(np.eye(3), lie_body.between(way, flat), share) @ way
+        return lie_body.between(along, lain) @ head
 
 
 # ----------------------------------------------------------------------------------------------------------------- arms
@@ -205,12 +229,15 @@ def _level(find, low, high, rounds=14):
 def sleeping(person):
     """The state asleep: trunk and legs solved, then both arms (`arms`: per side (wrist, hand turn, elbow's way, {digit bone: turn}))."""
     st = {"hip": np.array((0.0, person.edge + INTO, SURFACE + .13 * person.size)), "yaw": -90.0, "lean": 84.0, "roll": 0.0, "curl": 0.0, "neck": 10.0, "head": -8.0,
-          "look": LOOK, "lids": 1.0, "tuck": 1.0, "ankle": [None, None], "foot": [None, None], "knee": [None, None]}
+          "look": LOOK, "lids": 1.0, "tuck": 1.0, "hang": 1.0, "cloth": 1.0,
+          "ankle": [None, None], "foot": [None, None], "knee": [None, None]}
     _legs_ahead(person, st)
     for _ in range(3):
         _lay_back(person, st)
         _lay_head(person, st)
     _lay_legs(person, st)
+    if person.body.skirt:
+        lie_skirt.settle(person.body, person.with_legs(st)[2], SURFACE)
     posed = person.with_legs(st)[2]
     points = person.body.skin(posed)
     st["arms"] = [_left_on_bed(person, posed, points), _right_on_belly(person, st, posed, points)]
@@ -286,7 +313,7 @@ def _lay_legs(person, st):
     posed = body.pose(person.trunk(st), st["hip"])
     for n, (side, sgn) in enumerate(SIDES):
         leg, joint = person.legs[n], body.head_of(posed, f"thigh_{side}")
-        calf, heel = body.of(f"calf_{side}"), body.of(f"foot_{side}", f"ball_{side}")
+        calf, heel = body.of(f"calf_{side}") & ~body.cloth, body.of(f"foot_{side}", f"ball_{side}")
         best = None
 
         def put(lift, bent, toes, n=n, sgn=sgn, leg=leg, joint=joint):
@@ -372,6 +399,7 @@ def _left_on_bed(person, posed, points):
     arm = person.arms[0]
     top = person.body.head_of(posed, "upperarm_l")
     trunk = _trunk_of(person, points)[1]
+    skirt = points[person.body.faces[person.body.cloth[person.body.faces].all(axis=1)]]
     best = None
     for out in (4.0, 10.0, 16.0, 22.0):
         hand = rot("z", 180.0 + out)                                   # palm down, the fingers toward the feet and a little out
@@ -383,7 +411,10 @@ def _left_on_bed(person, posed, points):
                 wrist = np.array((top[0] - flat, top[1] - wide, height))
                 sides = _swivels(unit(wrist - top))
                 deep, fore, high, swing, twist, _mid = tried(arm, top, wrist, hand, sides, trunk)
-                hits = lie_body.inside(shape @ hand.T + wrist, trunk).max()
+                placed = shape @ hand.T + wrist
+                hits = lie_body.inside(placed, trunk).max()
+                if len(skirt):                                         # open at the hem: what is under it is not inside it
+                    hits = max(hits, .5 * float((lie_body.under(placed, skirt) - placed[:, 2]).max()))
                 low = np.minimum(fore, high) - (SURFACE - SINK)
                 cost = (over(deep, INSIDE) + 4 * over(np.full(len(sides), hits), INSIDE) + (np.clip(-low, 0, None) / .003) ** 2 + (np.clip(low, 0, None) / .007) ** 2
                         + (np.clip(high - SURFACE, 0, None) / .03) ** 2 + over(swing, WRIST) + over(twist, TWIST) + wide * 1.5 + abs(far - .91) * 2)

@@ -722,8 +722,8 @@ def settled(rig):
 SEATING = SimpleNamespace(CLIPS=CLIPS, reset=settled, turn=turn, leg_parts=leg_parts, plant_foot=plant_foot, look_to=look_to,
                           standing=standing, seated=seated, seat_hip=seat_hip)
 CLIPS.update(gp_transitions.clips(SEATING))
-CLIPS.update(gp_lie.clips(SEATING))
 CLIPS.update(grey_moves.clips(SEATING, CLIPS))
+SLEEP = gp_lie.clips(SEATING)                                    # not in CLIPS, which every race is given: only who has a bed's clips asks for these
 ONCE = (*gp_transitions.MOVES, *gp_lie.SECONDS)                  # played once: keyed to t = 1, never looped
 
 

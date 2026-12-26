@@ -1,11 +1,13 @@
-"""The people's sleep clips: LieDown (once, from Sit on a bed's side), Sleep (loop) and GetUp (once, back to Sit). gp_clips.py adds them to its CLIPS.
+"""The people's sleep clips: LieDown (once, from Sit on a bed's side), Sleep (loop) and GetUp (once, back to Sit). gp_clips.py has them apart from
+its CLIPS, for the people named in tools/catalog.py ("sleepers"): another race's body may not be one they can be solved for.
 
 The chain is SitDown, Sit, LieDown, Sleep, GetUp, Sit, StandUp. The root stays where Sit has it: the person sits on the bed's side facing away from it,
 swings the legs up to their right and lies down on the back with the head toward their left (the root's +x in the GLB). One convention, not mirrored:
 the bed's headboard is on the sitter's left. art/data/lie_moves.json says where the head, the heels and the bed's edge are for each person.
 
 The lying surface in the clips is as high as Sit's seat (gp_seat.SEAT_TOP): for a mattress of another height a game moves the root up by the difference.
-The head lies on a pillow lie_sleep.PILLOW higher than that. The skirts and coats keep the shape of pressed cloth ("Seated") all through.
+The head lies on a pillow lie_sleep.PILLOW higher than that. Coats keep the shape of pressed cloth ("Seated") all through; a skirt goes from it to a
+shape of its own, "Lying" (lie_skirt.py).
 
 This file is the way between Blender and the solving, which is done on plain numbers (lie_body.py): lie_sleep.py finds how this body lies, lie_moves.py how
 it gets there and back. Both are measured from the rig's own meshes, so another body needs no numbers of its own."""
@@ -24,6 +26,7 @@ import lie_body
 import lie_moves
 import lie_sleep
 import people_tuck
+from lie_body import LYING
 
 FPS = lie_moves.FPS
 BREATHS = 2                     # in one loop of Sleep
@@ -35,13 +38,16 @@ SOLVED = {}                     # {rig name: Solved}: worked out once a rig, ask
 
 
 class Solved:
-    """One rig's sleep: the person as numbers, the state asleep and the two moves (each made when it is first asked for)."""
+    """One rig's sleep: the person as numbers, the state asleep and the two moves (each made when it is first asked for). A skirt's lying shape goes into
+    the meshes' shape key."""
 
     def __init__(self, rig, gp):
         self.mark = rig.as_pointer()
         self.person = person(rig, gp)
         self.lie = lie_sleep.sleeping(self.person)
         self.moves = {}
+        if self.person.body.settled is not None:
+            shape_skirts(rig, self.person.body.settled)
 
     def asleep(self, breath=0.0):
         return lie_sleep.breathing(self.person, self.lie, breath)
@@ -69,7 +75,41 @@ def body(rig):
     if any(parent >= i for i, parent in enumerate(parents)):
         raise ValueError("a bone comes before its parent")
     return lie_body.Body(names, parents, [b.head_local * s for b in bones], skin.skin.co[:, :3] * s, skin.skin.index, skin.skin.weight, skin.faces, skin.mesh_faces,
-                         () if "hair" in people_tuck.read(rig, s) else people_tuck.BONES)
+                         () if "hair" in people_tuck.read(rig, s) else people_tuck.BONES, skirts(rig))
+
+
+def skirts(rig):
+    """The rings of the skirts of a rig's outfits (kit_people.skirt_rings) in the world's metres, as lie_skirt.py takes them; None where there are none."""
+    s = rig.scale.x
+    rows, tags, start = [], {}, 0
+    for obj in clip_kit._meshes(rig):
+        kept = json.loads(obj["skirt"]) if "skirt" in obj else {"rows": [], "tags": []}
+        for number, row, column, out in kept["tags"]:
+            tags[start + number] = (len(rows) + row, column, out * s)
+        rows += [{"drawn": z, "z": z * s, "wide": wide * s, "leg": [value * s for value in leg]} for z, wide, leg in kept["rows"]]
+        start += len(obj.data.vertices)
+    return {"rows": rows, "tags": tags} if tags else None
+
+
+def shape_skirts(rig, settled):
+    """Write how far each point of a skirt goes from the pressed shape to the lying one into the shape key LYING."""
+    start, s = 0, rig.scale.x
+    for obj in clip_kit._meshes(rig):
+        own = settled[start:start + len(obj.data.vertices)]
+        start += len(obj.data.vertices)
+        keys = obj.data.shape_keys.key_blocks if obj.data.shape_keys else ()
+        if LYING not in keys:
+            continue
+        turn = (rig.matrix_world.inverted() @ obj.matrix_world).to_3x3().inverted()
+        for i, away in enumerate(own):
+            keys[LYING].data[i].co = keys[gp_seat.SHAPE].data[i].co + turn @ Vector((away / s).tolist())
+
+
+def lying(rig, name, t, gp):
+    """How much of its lying shape a skirt has at t (0..1) of a clip; the rest is the pressed one's."""
+    if name == "Sleep":
+        return 1.0
+    return float(solved(rig, gp).move(name)[round(t * lie_moves.COUNT)][2].get(LYING, (0.0,))[0]) if name in SECONDS else 0.0
 
 
 def turns_of(rig):
@@ -118,7 +158,7 @@ def play(rig, t, gp, name):
 
 
 def clips(gp):
-    """{name: (pose(rig, t), frames)} as gp_clips.CLIPS has them; gp: gp_clips' own names."""
+    """{name: (pose(rig, t), frames)} as gp_clips.SLEEP has them; gp: gp_clips' own names."""
     out = {name: (lambda rig, t, name=name: play(rig, t, gp, name), lie_moves.COUNT) for name in SECONDS}
     out["Sleep"] = (lambda rig, t: sleep(rig, t, gp), round(LOOP * FPS))
     return out
@@ -137,6 +177,8 @@ ABOUT = {
     "lie": "the line the body lies along, measured BACK from the root (negative z in the GLB)",
     "head": "the middle of the sleeping head, toward the person's left (+x) from the root: put the pillow's middle there",
     "feet": "the far end of the feet, toward the person's right (-x) from the root; head side end: top (hat or hair included)",
+    "shape": "only on who wears a skirt: the shape key that lays it on the legs and the bed. LieDown brings it in as \"Seated\" goes, Sleep holds it, GetUp "
+             "takes it back; every other clip keys it 0",
     "cover": "what a blanket over the sleeper must pass over, over the surface: hip, shoulder, feet (toes), the highest of the body but the head (all), "
              "and width: from the lie line toward the edge (+z) and toward the wall side (-z)",
 }
@@ -169,5 +211,7 @@ def record(rig, gp, who):
     data = json.loads(DATA.read_text(encoding="utf-8")) if DATA.exists() else {}
     data[who] = {"surface": lie_sleep.SURFACE, "pillow": lie_sleep.PILLOW, "edge": round(-kept.person.edge, 3), "lie": round(float(kept.lie["hip"][1]), 3),
                  "head": round(head, 3), "feet": round(-feet, 3), "top": round(top, 3), "cover": over}
+    if kept.person.body.skirt:
+        data[who]["shape"] = LYING
     data["_about"] = ABOUT
     DATA.write_text(json.dumps(dict(sorted(data.items(), key=lambda item: (item[0] != "_about", item[0]))), indent=1) + "\n", encoding="utf-8", newline="\n")

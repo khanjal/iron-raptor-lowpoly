@@ -494,23 +494,34 @@ def key_clip(rig, name, pose, frames):
         gp_lie.record(rig, gp_clips.SEATING, rig.name.split("_Rig")[0])
 
 
+def key_shape(key, values):
+    """One key a frame of a shape key's value."""
+    for frame, value in enumerate(values, 1):
+        key.value = value
+        key.keyframe_insert("value", frame=frame)
+
+
 def key_pressed(rig, name, frames):
-    """Key the shape of pressed skirts and coats on a track of each clip's own name (the export puts them together): in every clip, 0 where it is not
-    pressed, so that an engine going from one clip to another cannot leave it on."""
-    values = [gp_transitions.pressed(name, gp_clips.clip_time(name, frame, frames)) for frame in range(1, frames + 2)]
+    """Key the shapes of pressed skirts and coats, and of skirts on a sleeper, on a track of each clip's own name (the export puts them together): in every
+    clip, 0 where it is not so, so that an engine going from one clip to another cannot leave them on."""
+    times = [gp_clips.clip_time(name, frame, frames) for frame in range(1, frames + 2)]
+    pressed = [gp_transitions.pressed(name, t) for t in times]
     for obj in rig.children:
         keys = obj.type == "MESH" and obj.data.shape_keys
         if not keys:
             continue
-        key = keys.key_blocks[gp_seat.SHAPE]
+        shapes = {gp_seat.SHAPE: pressed}
+        if gp_lie.LYING in keys.key_blocks:                # which takes over from the other
+            lying = [gp_lie.lying(rig, name, t, gp_clips.SEATING) for t in times]
+            shapes = {gp_seat.SHAPE: [a - b for a, b in zip(pressed, lying)], gp_lie.LYING: lying}
         keys.animation_data_create()
         action = bpy.data.actions.new(f"{obj.name}:{name}")
         keys.animation_data.action = action
-        for frame, value in enumerate(values, 1):
-            key.value = value
-            key.keyframe_insert("value", frame=frame)
+        for shape, values in shapes.items():
+            key_shape(keys.key_blocks[shape], values)
         keys.animation_data.action = None
-        key.value = 0.0
+        for shape in shapes:
+            keys.key_blocks[shape].value = 0.0
         track = keys.animation_data.nla_tracks.new()
         track.name = name
         track.mute = False                                 # (the exporter samples a muted shape track as one value)
