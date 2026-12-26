@@ -629,10 +629,15 @@ def move(person, name, lie, asleep, recipe=None):
         if worst <= 1.0:
             break
     worst, poses, planted, trial, (wrist, _hand, _digits, span, yaw) = best
-    if recipe and worst > max(1.0, recipe["worst"]) + DRIFT:
-        raise ValueError(f"{name}: the recorded recipe no longer passes ({worst:.2f} of what an arm may); search again (build_site_assets.py --search-lie)")
-    found = {"trial": trial, "plant": [yaw, *map(float, wrist), *map(float, span)], "worst": round(float(worst), 3)}
-    return _eased(person, poses, planted), found
+    poses = _eased(person, poses, planted)                                # what is keyed is held to the same limits as what was tried
+    eased = max(_faults(person, poses, 0 if name == "LieDown" else COUNT), _slid(person, poses, planted))
+    print("  %s as keyed: %.2f of what an arm may" % (name, eased), flush=True)
+    if recipe and max(worst, eased) > max(1.0, recipe["worst"]) + DRIFT:
+        raise ValueError(f"{name}: the recorded recipe no longer passes ({max(worst, eased):.2f} of what an arm may); search again (build_site_assets.py --search-lie)")
+    if not recipe and max(worst, eased) > 1.0:
+        print(f"WARNING: {name}: NO TRIAL KEEPS WITHIN THE LIMITS, the best is at {max(worst, eased):.2f} of what an arm may", flush=True)
+    found = {"trial": trial, "plant": [yaw, *map(float, wrist), *map(float, span)], "worst": round(float(max(worst, eased)), 3)}
+    return poses, found
 
 
 def _recorded(person, plant):
