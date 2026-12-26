@@ -47,6 +47,8 @@ SINK_MORE = {"GP_Shadow_04": .0001}         # a tenth of a millimetre over the c
 ALIENS = ("GP_Reptilian_", "GP_Shadow_")
 PALM_UP = .030          # metres an alien's palm may be over its thigh
 PALMS_APART = .020      # and its two palms' heights may differ
+HANGS = 35              # degrees from straight down: a loose strip as near to it standing is as near to it sitting
+DRAWN_IN = .85          # of its length from end to end a hanging strip keeps through a move, between one shape and the other
 STRIP_KEPT = .9         # what is left of its length and area sitting
 RESTS_RISING = ("GP_Shadow_04",)            # gets up as it sat down, backwards: it rests a moment where its hips leave the seat
 SLOW_RISE = {"GP_Reptilian_06": .0007}      # metres a key, the least its hips go getting up
@@ -567,6 +569,27 @@ class PeopleTransitions(unittest.TestCase):
                     self.assertGreaterEqual(low, 0.0, f"through the floor at {when / RATE:.2f} s")
                     self.assertGreaterEqual(short, .98 * whole, "the tail draws in")
 
+    def test_a_strip_that_hangs_standing_hangs_sitting(self):
+        for name, surface in self.surfaces.items():
+            if not name.startswith("GP_Shadow_"):
+                continue
+            model = surface.model
+            found = strips(model)
+            loose = set().union(*found)
+            others = [p for i, p in enumerate(model.points) if i not in loose]
+            standing, seated = surface.corners("Idle", 0), surface.corners("Sit", 0)
+            for group in found:
+                ends = hanging(model, group, others)
+                if from_down(standing, ends) > HANGS:
+                    continue
+                with self.subTest(name, bone=model.lead[ends[0]], at=[round(c, 2) for c in model.points[ends[0]]]):
+                    self.assertLessEqual(from_down(seated, ends), HANGS + 1, "it stands out, sitting")
+                    long = math.dist(standing[ends[0]], standing[ends[1]])
+                    for clip in JOINS:
+                        for key in looked_at(model.model, clip):
+                            at = surface.corners(clip, key)
+                            self.assertGreaterEqual(math.dist(at[ends[0]], at[ends[1]]), DRAWN_IN * long, f"{clip} at {key / RATE:.2f} s")
+
     def test_loose_strips_keep_their_length_and_area_sitting(self):
         for name, surface in self.surfaces.items():
             if not name.startswith("GP_Shadow_"):
@@ -582,6 +605,18 @@ class PeopleTransitions(unittest.TestCase):
                     shrunk.append((model.lead[min(group)], round(long[1] / long[0], 2), round(after / max(before, 1e-9), 2)))
             with self.subTest(name):
                 self.assertEqual(shrunk, [], "(bone, share of its length, of its area)")
+
+
+def hanging(model, group, others):
+    """(root, tip) of a loose strip: the point of it nearest the rest of the model at rest, and the one furthest from that."""
+    root = min(group, key=lambda i: min(math.dist(model.points[i], p) for p in others))
+    return root, max(group, key=lambda i: math.dist(model.points[i], model.points[root]))
+
+
+def from_down(at, ends):
+    """Degrees the line from a strip's root to its tip is from straight down."""
+    root, tip = ends
+    return math.degrees(math.acos(max(-1.0, min(1.0, (at[root][1] - at[tip][1]) / math.dist(at[root], at[tip])))))
 
 
 def area(corners):

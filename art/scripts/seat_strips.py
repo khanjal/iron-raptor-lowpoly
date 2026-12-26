@@ -1,12 +1,13 @@
 """A Shadow's loose strips, sitting. Each is a surface of its own, held at one end: pressed flat like a cape it shrank to a stub or thinned to a line,
 so where it would go through the chair it is turned whole about its root instead, the least way that clears the seat, the backrest and the body,
-and keeps its length and width.
+and keeps its length and width. One that hangs from the trunk standing hangs sitting too: out past the side of the chair from its root and down.
 """
 
+import itertools
 import math
 
 import numpy as np
-from mathutils import Matrix
+from mathutils import Matrix, Vector
 
 import clip_kit
 import gp_seat
@@ -15,6 +16,9 @@ YAWS = range(0, 131, 10)              # degrees a strip may turn from the back t
 PITCHES = range(-40, 121, 10)         # degrees its end may rise (or, below none, drop)
 ROOT_IN = 0.07                        # metres of its root that may be in the body
 IN_BODY = 0.015                       # metres the rest of it may be
+RING = 4                              # vertices a ring of a strip has (fresh_people.strip)
+HANGING, HANGING_SEATED = 40.0, 33.0  # degrees from straight down: what counts as hanging at rest, and the most such a strip is from it sitting
+CHORD = 0.93                          # of its length from end to end that a bent strip keeps
 
 
 def _spread(faces, world, steps=5):
@@ -84,6 +88,71 @@ def _clearest(points, spread, pivot, side, chair, trunk):
     return best[1]
 
 
+def _hangs(points):
+    """Whether a strip (vertices in the order it was lofted: ring by ring from its root, points at rest) hangs there."""
+    way = points[-RING:].mean(axis=0) - points[:RING].mean(axis=0)
+    return _from_down(way) <= HANGING
+
+
+def _from_down(way):
+    """Degrees a direction is from straight down."""
+    return math.degrees(math.acos(float(np.clip(-way[2] / np.linalg.norm(way), -1.0, 1.0))))
+
+
+def _bent(points, ways):
+    """The strip with its three lengths pointing the three ways, each ring turned with it: as long and as wide as it was."""
+    rings = points.reshape(-1, RING, 3)
+    old = rings.mean(axis=1)
+    new = [old[0]]
+    for length, way in zip(np.linalg.norm(np.diff(old, axis=0), axis=1), ways):
+        new.append(new[-1] + length * way)
+    new = np.array(new)
+    out = []
+    for k, ring in enumerate(rings):
+        a, b = max(k - 1, 0), min(k + 1, len(rings) - 1)
+        turn = np.array(Vector(old[b] - old[a]).rotation_difference(Vector(new[b] - new[a])).to_matrix())
+        out.append((ring - old[k]) @ turn.T + new[k])
+    return np.concatenate(out)
+
+
+def _drapes(side):
+    """The ways a hanging strip is tried in, the plainest first: (cost, three directions): out from the root, then down."""
+    found = []
+    for out, then, end, back in itertools.product(range(0, 71, 10), range(0, 31, 10), range(0, 31, 10), range(-20, 31, 10)):
+        ways = []
+        for tilt in (out, then, end):
+            a, b = math.radians(tilt), math.radians(back)
+            ways.append(np.array((side * math.sin(a), math.cos(a) * math.sin(b), -math.cos(a) * math.cos(b))))
+        found.append((out + 2 * (then + end) + 2 * abs(back), (out, then, end, back), ways))
+    return [ways for _cost, _key, ways in sorted(found, key=lambda f: f[:2])]
+
+
+def _draped(points, faces, side, chair, body_faces):
+    """A strip that hangs standing, hanging beside or behind the sitter: over the side from its root and down, clear of the chair, the body and the
+    arms, or else the way that is least in them. faces: its triangles, by its own vertex numbers."""
+    long = np.linalg.norm(points[-RING:].mean(axis=0) - points[:RING].mean(axis=0))
+    best = None
+    for ways in _drapes(side):
+        there = _bent(points, ways)
+        way = there[-RING:].mean(axis=0) - there[:RING].mean(axis=0)
+        if _from_down(way) > HANGING_SEATED or np.linalg.norm(way) < CHORD * long:
+            continue
+        spread = _spread(faces, there)
+        bad = _in_chair(spread, chair)
+        if not bad:
+            free = spread[np.linalg.norm(spread - there[:RING].mean(axis=0), axis=1) > ROOT_IN]
+            bad = int(gp_seat.buried(free, body_faces) > IN_BODY)
+        if best is None or bad < best[0]:
+            best = bad, there
+        if not bad:
+            break
+    return best[1]
+
+
+def _on_the_trunk(body, group):
+    return body.skin.names[body.skin.dominant[group[0]]].startswith(("spine", "pelvis"))
+
+
 def turned(rig, body, world, chair, move):
     """Set `move` (world metres a vertex; world: the seated places) for every strip, and return which vertices are a strip's."""
     mine = np.zeros(len(world), dtype=bool)
@@ -91,15 +160,22 @@ def turned(rig, body, world, chair, move):
     for group in found:
         mine[group] = True
     trunk = world[body.faces[~mine[body.faces].any(axis=1) & body.face_of("pelvis", "spine")]]
+    around = world[body.faces[~mine[body.faces].any(axis=1) & body.face_of("pelvis", "spine", "upperarm", "lowerarm")]]
     others = world[~mine]
     for group in found:
         points = world[group]
         move[group] = 0.0
-        spread = _spread(body.faces[np.isin(body.faces, group).all(axis=1)], world)
+        faces = body.faces[np.isin(body.faces, group).all(axis=1)]
+        spread = _spread(faces, world)
+        side = 1.0 if points[:, 0].mean() >= 0 else -1.0
+        if len(group) == 4 * RING and _on_the_trunk(body, group) and _hangs(body.rest[group]):
+            way = points[-RING:].mean(axis=0) - points[:RING].mean(axis=0)
+            if _in_chair(spread, chair) or _from_down(way) > HANGING_SEATED:
+                move[group] = _draped(points, np.searchsorted(group, faces), side, chair, around) - points
+            continue
         if not _in_chair(spread, chair):
             continue
         away = np.array([np.sqrt(((others - p) ** 2).sum(axis=1).min()) for p in points])
         pivot = points[np.argsort(away)[:4]].mean(axis=0)              # its root: what is nearest the rest of the model
-        side = 1.0 if points[:, 0].mean() >= 0 else -1.0
         move[group] = _clearest(points, spread, pivot, side, chair, trunk) - points
     return mine
