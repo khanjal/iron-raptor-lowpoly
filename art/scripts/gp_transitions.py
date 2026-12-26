@@ -11,7 +11,7 @@ place and the event times of each person are in art/data/sit_moves.json (gp_seat
 
 import json
 import math
-from typing import NamedTuple
+from typing import NamedTuple, Optional
 
 import bpy
 import numpy as np
@@ -55,6 +55,8 @@ class Move(NamedTuple):
     eyes: tuple                       # the same for the eyes
     twist: tuple                      # degrees the chest turns with the head
     events: dict                      # name -> seconds, what a game may want to time a sound or a chair to
+    through: bool = False             # the hips go on through the middle key of y instead of stopping at it
+    legs_up: Optional[float] = None   # from when (sitting down) or until when (getting up) short legs may be raised; None: while the hips are down
 
 
 # Sitting down: a glance back at the seat, then the hips down in one curve onto the seat's front edge while the trunk leans out over the standing feet, the
@@ -159,10 +161,25 @@ def _on_edge(rig, move, ends, fit):
     return share if move.end == "Sit" else 1.0 - share
 
 
+def through(s, way):
+    """As curve() for three keys, but going on through the middle one instead of stopping at it."""
+    (start, from_), (middle, at), (end, to) = way
+    before, after = (at - from_) / (middle - start), (to - at) / (end - middle)
+    pace = 2.0 * before * after / (before + after) if before * after > 0 else 0.0
+    if s <= start or s >= end:
+        return from_ if s <= start else to
+    (t0, p0, v0), (t1, p1, v1) = ((start, from_, 0.0), (middle, at, pace)) if s < middle else ((middle, at, pace), (end, to, 0.0))
+    span = t1 - t0
+    u = (s - t0) / span
+    return ((2 * u ** 3 - 3 * u * u + 1) * p0 + (u ** 3 - 2 * u * u + u) * span * v0
+            + (3 * u * u - 2 * u ** 3) * p1 + (u ** 3 - u * u) * span * v1)
+
+
 def _hips(rig, gp, move, ends, s, fit):
     a, b = ends
     edge = _on_edge(rig, move, ends, fit) if fit else 0.5
-    y = curve(s, [(at, edge if value is None else value) for at, value in move.y])
+    way = [(at, edge if value is None else value) for at, value in move.y]
+    y = through(s, way) if move.through else curve(s, way)
     z = curve(s, list(move.z))
     hip = Vector((0.0, a["hip"].y + (b["hip"].y - a["hip"].y) * y, a["hip"].z + (b["hip"].z - a["hip"].z) * z))
     gp.turn(rig, "pelvis", shift=hip - rig.pose.bones["pelvis"].head)
@@ -190,7 +207,8 @@ def _legs(rig, gp, move, ends, s, fit, extra):
     plant()
     if extra or not fit:
         return None
-    on_seat = s >= move.z[-1][0] if move.end == "Sit" else s <= move.z[0][0]
+    from_, until = (move.z[-1][0] if move.legs_up is None else move.legs_up), (move.z[0][0] if move.legs_up is None else move.legs_up)
+    on_seat = s >= from_ if move.end == "Sit" else s <= until
     return _ride_over(rig, gp, fit, curve(s, list(move.pressed)), ankles, (dangle and on_seat, sitting), plant)
 
 
@@ -265,15 +283,17 @@ def _spread(values):
     return [sum(part) / len(part) for part in (wide[max(0, k - SPREAD):k + SPREAD + 1] for k in range(len(wide)))]
 
 
-def _table(rig, gp, move, ends, fit):
-    """What keeping out of the seat and the body takes at every key of a move, smoothed over the whole of it, and kept on the rig: first the feet and
-    the hips, then the hands round the body as they leave it."""
-    name = f"move_{move.end}"
-    if name in rig:
-        return json.loads(rig[name])
+def key_times(move):
+    """(the seconds of each key of a move, how much of a correction each key gets: down to nothing at the Sit end; _ease sees to Idle's)."""
     keys = round(move.seconds * FPS)
-    at = [k / keys * move.seconds for k in range(keys + 1)]
-    ramp = [min(1.0, (keys - k if move.end == "Sit" else k) / EASE) for k in range(keys + 1)]     # to nothing at the Sit end; _ease sees to Idle's
+    return [k / keys * move.seconds for k in range(keys + 1)], [min(1.0, (keys - k if move.end == "Sit" else k) / EASE) for k in range(keys + 1)]
+
+
+def ride_table(rig, gp, move, ends, fit):
+    """What keeping out of the seat takes at every key of a move, smoothed over the whole of it: how far the feet are lifted and pushed, and the
+    hips' height."""
+    at, ramp = key_times(move)
+    keys = len(at) - 1
     heights, legs = [], []
     for s in at:
         _body(rig, gp, move, ends, s, fit)
@@ -288,8 +308,19 @@ def _table(rig, gp, move, ends, fit):
         _body(rig, gp, move, ends, s, fit, max(heights) + REACH_OVER)
         _legs(rig, gp, move, ends, s, fit, {part: [table[part][n][k] for n in (0, 1)] for part in ("lift", "push")})
         reach.append(rig.pose.bones["pelvis"].head.z)
-    table["height"] = heights = _eased(heights, reach, rig.scale.x, move.end == "Idle")
-    hands, arms = [], []
+    table["height"] = _eased(heights, reach, rig.scale.x, move.end == "Idle")
+    return table
+
+
+def _table(rig, gp, move, ends, fit):
+    """What keeping out of the seat and the body takes at every key of a move, kept on the rig: first the feet and the hips, then the hands round the
+    body as they leave it."""
+    name = f"move_{move.end}"
+    if name in rig:
+        return json.loads(rig[name])
+    table = ride_table(rig, gp, move, ends, fit)
+    at, ramp = key_times(move)
+    heights, hands, arms = table["height"], [], []
     for k, s in enumerate(at):
         _body(rig, gp, move, ends, s, fit, heights[k])
         _legs(rig, gp, move, ends, s, fit, {part: [table[part][n][k] for n in (0, 1)] for part in ("lift", "push")})
@@ -427,12 +458,12 @@ def clips(gp):
     return {name: (lambda rig, t, move=move: play(rig, t, gp, move), round(move.seconds * FPS)) for name, move in MOVES.items()}
 
 
-def record(rig, who):
-    """Write what a game needs about this person's sitting into art/data/sit_moves.json, under its model id."""
+def record(rig, who, moves=None):
+    """Write what a game needs about this person's sitting into art/data/sit_moves.json, under its model id. moves: its own, where not MOVES."""
     fit = gp_seat.read(rig)
     data = json.loads(DATA.read_text(encoding="utf-8")) if DATA.exists() else {}
     data[who] = {"offset": round(fit["offset"], 5), "seat": gp_seat.SEAT_TOP, "chair": round(fit["chair"], 4), "dangle": fit["dangle"],
-                 "events": {name: move.events for name, move in MOVES.items()}}
+                 "events": {name: move.events for name, move in (moves or MOVES).items()}}
     data["_about"] = ABOUT
     DATA.write_text(json.dumps(dict(sorted(data.items(), key=lambda item: (item[0] != "_about", item[0]))), indent=1) + "\n", encoding="utf-8", newline="\n")
 

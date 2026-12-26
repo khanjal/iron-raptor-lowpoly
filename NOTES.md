@@ -12,7 +12,7 @@ Done: an output-folder setting and GLB export in `art/scripts/common.py`; 63 mod
 Not done in the slice:
 - Not all assets (the catalog in `tools/catalog.py` lists 63 of the many hundreds the scripts can make); no Blender CI (the GLBs, thumbnails and manifest are committed for now); the generic / game-specific split; the licence; renaming the repo.
 - Animals and people play their clips, but nothing else in the browser is data-driven from the art scripts yet: the category path and tags are written by hand in `tools/catalog.py`.
-- Clip lists: dogs have Idle, Walk, Trot, Run, Sit, LieDown, Sleep; other animals Idle, Walk (the deer, the bear and the farm's four-legged animals have more); people Idle, Look, Sit, the gaits (Walk, WalkFast, Jog, PlayerWalk, Run, Sprint), Crouch, CrouchWalk, CrouchCarry, Carry, CarryWalk, CarryOne (the hand 0.27 m in front), and on the people and the Nordics SitDown and StandUp (played once; the Grey, Shadow and Reptilian do not have them yet); the hen has Idle, Walk, Peck. The turkey's Display clip is not exported.
+- Clip lists: dogs have Idle, Walk, Trot, Run, Sit, LieDown, Sleep; other animals Idle, Walk (the deer, the bear and the farm's four-legged animals have more); people Idle, Look, Sit, the gaits (Walk, WalkFast, Jog, PlayerWalk, Run, Sprint), Crouch, CrouchWalk, CrouchCarry, Carry, CarryWalk, CarryOne (the hand 0.27 m in front), and on the people, the Nordics and the six Greys SitDown and StandUp (played once; the Shadow and Reptilian do not have them yet); the hen has Idle, Walk, Peck. The turkey's Display clip is not exported.
 - Lights, sounds, switches and item slots (`interactions.json` emitters and slots) are not shown.
 - The thumbnails are rendered by the site's own viewer in a browser (`tools/thumbs.html`), not by Blender: a Blender render would have needed a second scene in the shared Blender, and two earlier tries at that (a new scene with `temp_override`) closed Blender's connection.
 - Cars, ships and the food scripts here are the versions from the game repo's `main`; the open PRs #357-#359 (lofted vehicle and ship bodies) are not in.
@@ -824,9 +824,9 @@ GP_Grey_02 to GP_Grey_06 (brief `docs/assets/briefs/grey.md`; `art/scripts/grey_
 - **One hand for all six:** `fresh_people.grey_hand`. A new Grey hand goes in there, and the six are rebuilt.
 - **Clothes** are drawn as separate pieces and joined to the body, because the browser reads every mesh of a person as an outfit.
 - **Capes and straps lie on the body:** `ring_cape` puts the columns of the chest and back 8 mm off the garment under them, with that garment's own weights, so that they bend with it; only the part over the arms hangs free.
-- **Robe and coat** follow the wardrobe's skirts (two walls, `skirted`). Their walls cross over a bent knee, so inside and outside are painted alike.
+- **The robe** follows the wardrobe's skirts (two walls, `skirted`). Its walls cross over a bent knee, so inside and outside are painted alike.
 - **Checked:** every key of every clip for surfaces that cross and did not at rest, against GP_Grey_01 and GP_Nordic_01 as the measure; the people's tests.
-- **Weak:** in a crouch the thighs fold into the belly, as on GP_Grey_01, most on the worker's pot belly; the scout's hands touch the point of the cape in CrouchWalk; the medic's kicked-up shin grazes the inside of the hem in a run. Not tried in a game engine.
+- **Weak:** in a crouch the thighs fold into the belly, as on GP_Grey_01, most on the worker's pot belly; the scout's hands touch the point of the cape in CrouchWalk. Not tried in a game engine.
 
 ## Tests run in parts on GitHub (2026-12-22)
 
@@ -953,6 +953,19 @@ The people's bottoms hung up to 9 cm over the 0.45 m seat: the hips had been low
 Seen through a window the storms and clouds were too big and the lights read as triangles. Storms are 3 to 5 degrees in radius with a ringed eye, each cloud set is
 ragged patches (broken equator band, curved fronts, puffy fields, flecks), and about 480 lights are flat hexagons 2 to 7 mm across lying on the land, with
 dense cores and strings along coasts. Names, origins and heights are as before; triangles are up to 1.5 times as many.
+
+## The Greys sit down (2026-12-23)
+
+`GP_Grey_01` to `_06` have SitDown and StandUp and sit on the 0.45 m seat as the people do (`soft_seat`, the `Seated` shape key, entries in `art/data/sit_moves.json`). The feet of the short ones hang.
+
+- **Hands lie on the thighs, palm down** (`grey_seat.lap_hands`; places in `fresh_people.LAPS`). Each finger is then bent until it lies on what is under it (`grey_seat._curl`).
+- **On the way down and up a hand is kept in its thigh's own frame** (`grey_moves.py`: how far along it, how far off it, which way round), not in the room's. Moved in a straight line through the room, hand and forearm went through the thigh that rose under them.
+- **The worker hops** (`grey_moves.DOWN_HOP`, `UP_HOP`). At 1.15 m its hips stand hardly higher than they sit, so it bends, takes the seat's edge in both hands, pushes off and lands; lowering the hips slid it through the air.
+- **The elder's robe** is opened out at the hips in `Seated` (`grey_seat.unfold_robe`).
+- **The medic wears a hip-length jacket over trousers** instead of the knee-length coat, whose walls went through each other at the bent hip. Colors, stripe, cuffs and collar are as before.
+- **A jacket or belt over the seat is not pressed with it** (`rig["worn_over"]`, `grey_seat.under_worn`): only the trousers or skin under it is. The same paint pulled out by the pressing shows on `GP_FarmerSpouse_01`, `GP_Nordic_07` and `GP_Nordic_09` (150 to 230 cm2) and a little on `GP_FbiAgentF_01` and `GP_Nordic_04` (12 to 19); not fixed yet.
+- In the carry clips the fingers take a grip of their own (`kit_hands.POSES["grip_grey"]`), so no finger root folds past 110 degrees; the box stays where it was. The worker's arm ends 2 cm short of the one-hand carry's hand in front.
+- **Tests:** `tests/test_grey_sit.py`, `tests/test_people_transitions.py`. The limits that are the Greys' own are named there with what was measured.
 
 ## Holiday set
 
