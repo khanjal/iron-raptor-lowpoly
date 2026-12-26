@@ -55,9 +55,9 @@ class Solved:
         body = self.person.body
         if body.settled is not None:
             shape_skirts(rig, body.settled, LYING)
-        if (body.cloth & body.loose).any() or (body.skirt and keyed(rig, DRAWN)):
+        if not body.skirt and (body.cloth & body.loose).any():          # a skirt goes from sitting to lying as the other people's do
             knees = self.person.with_legs(dict(lie_moves.drawn_up(self.person, self.lie), cloth=0.0))[2]
-            drawn, draped = lie_cloth.settle(body, knees, lie_sleep.SURFACE, lie_sleep.PILLOW, self.person.edge)
+            drawn, draped = lie_cloth.shape(body, knees, lie_sleep.SURFACE, lie_sleep.PILLOW, self.person.edge)
             body.drawn = np.where(draped[:, None], drawn, body.settled)         # what is behind the body lies as it does asleep
             shape_skirts(rig, body.drawn, DRAWN)
 
@@ -126,11 +126,6 @@ def loose_points(rig):
             cloth += [start + i for name in (gp_seat.TRAILS, gp_seat.HEMS) for i in obj.get(name, []) if i not in ringed]
         start += len(obj.data.vertices)
     return hair, cloth
-
-
-def keyed(rig, shape):
-    """Whether one of the rig's meshes has a shape key of this name."""
-    return any(obj.data.shape_keys and shape in obj.data.shape_keys.key_blocks for obj in clip_kit._meshes(rig))
 
 
 def skirts(rig):

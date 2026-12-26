@@ -27,7 +27,7 @@ def table(value, rows):
     return rows[-1][1]
 
 
-UNDER_SUIT = .008          # how far what is worn under a gown stands off the leg
+UNDER_SUIT = .012          # how far what is worn under a gown stands off the leg
 
 
 def front(m):
