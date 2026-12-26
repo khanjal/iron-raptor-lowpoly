@@ -43,7 +43,7 @@ TAIL_SWING = .36
 LEGS_FAR = {"GP_Shadow_05": .062}           # it stands crouched, knees bent: the backs of its legs are a millimetre further from the seat
 BOTTOM_OVER = {"GP_Shadow_01": .011}        # thighs so thin that the underside ahead of the hip joint clears the seat by this much
 BOTTOM_ENDS = {"GP_Shadow_04": .035}        # its bottom ends in the second band, which curves up as the rearmost does on others
-SINK_MORE = {"GP_Shadow_04": .0001}         # a tenth of a millimetre over the centimetre, in the cape's hem
+SINK_MORE = {"GP_Shadow_04": .0001, "GP_Shadow_06": .003}         # over the centimetre: a tenth of a millimetre in a cape's hem; 3 mm, one key, where a waist trail passes the seat
 ALIENS = ("GP_Reptilian_", "GP_Shadow_")
 PALM_UP = .030          # metres an alien's palm may be over its thigh
 PALMS_APART = .020      # and its two palms' heights may differ
@@ -297,8 +297,8 @@ class PeopleTransitions(unittest.TestCase):
         return surface
 
     def step(self, name):
-        """Every key of one with a tail: it swings past the backrest and is clear of it for a few keys only."""
-        return 1 if name in self.tailless else STEP
+        """Every key of one with a tail or loose strips: either swings past the chair and is in it, or not, for a key or two only."""
+        return 1 if name in self.tailless or name.startswith("GP_Shadow_") else STEP
 
     def chair_at(self, name, clip):
         """The chair's middle from the root of a clip."""
