@@ -108363,9 +108363,9 @@
    "interactive": false,
    "triangles": 2876,
    "size": [
-    0.911,
+    0.934,
     2.108,
-    0.353
+    0.361
    ],
    "glb": "models/GP_Nordic_01.glb",
    "thumb": "thumbs/GP_Nordic_01.png",
@@ -108427,7 +108427,16 @@
      "seconds": 0.9
     }
    },
-   "variants": [],
+   "variants": [
+    "GP_Nordic_02",
+    "GP_Nordic_03",
+    "GP_Nordic_04",
+    "GP_Nordic_05",
+    "GP_Nordic_06",
+    "GP_Nordic_07",
+    "GP_Nordic_08",
+    "GP_Nordic_09"
+   ],
    "eyelids": {
     "turn": 160.0,
     "shift": 0.0
@@ -108586,6 +108595,2099 @@
      },
      "also": [
       24
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GP_Nordic_02",
+   "name": "Nordic alien, pilot",
+   "type": "people/alien/nordic",
+   "tags": [
+    "alien",
+    "as-drawn",
+    "brown-skin",
+    "copper-hair",
+    "cream",
+    "deep-skin",
+    "fair-skin",
+    "golden-hair",
+    "gray-and-orange-clothes",
+    "grey-and-orange-clothes",
+    "humanoid",
+    "long-hair",
+    "olive-clothes",
+    "pilot",
+    "platinum-hair",
+    "sci-fi",
+    "suit",
+    "tall",
+    "white-and-red-clothes",
+    "white-hair",
+    "woman"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 2888,
+   "size": [
+    0.863,
+    1.942,
+    0.343
+   ],
+   "glb": "models/GP_Nordic_02.glb",
+   "thumb": "thumbs/GP_Nordic_02.png",
+   "parts": {},
+   "clips": [
+    "Idle",
+    "Walk",
+    "WalkFast",
+    "Jog",
+    "PlayerWalk",
+    "Run",
+    "Sprint",
+    "Sit",
+    "Look",
+    "Crouch",
+    "CrouchWalk",
+    "CrouchCarry",
+    "Carry",
+    "CarryWalk",
+    "CarryOne",
+    "SitDown",
+    "StandUp"
+   ],
+   "once": [
+    "SitDown",
+    "StandUp"
+   ],
+   "gaits": {
+    "Walk": {
+     "speed": 1.9,
+     "seconds": 0.9
+    },
+    "WalkFast": {
+     "speed": 2.54,
+     "seconds": 0.7
+    },
+    "Jog": {
+     "speed": 2.86,
+     "seconds": 0.6667
+    },
+    "PlayerWalk": {
+     "speed": 3.7,
+     "seconds": 0.6333
+    },
+    "Run": {
+     "speed": 5.08,
+     "seconds": 0.6333
+    },
+    "Sprint": {
+     "speed": 6.56,
+     "seconds": 0.5333
+    },
+    "CrouchWalk": {
+     "speed": 1.9,
+     "seconds": 0.5
+    },
+    "CarryWalk": {
+     "speed": 1.9,
+     "seconds": 0.9
+    }
+   },
+   "variants": [
+    "GP_Nordic_01",
+    "GP_Nordic_03",
+    "GP_Nordic_04",
+    "GP_Nordic_05",
+    "GP_Nordic_06",
+    "GP_Nordic_07",
+    "GP_Nordic_08",
+    "GP_Nordic_09"
+   ],
+   "eyelids": {
+    "turn": 160.0,
+    "shift": 0.0
+   },
+   "paintable": [
+    {
+     "part": "Suit",
+     "swatch": 86,
+     "hex": "#8FAEC4"
+    },
+    {
+     "part": "Trim and boots",
+     "swatch": 61,
+     "hex": "#1E2A33"
+    },
+    {
+     "part": "Belt",
+     "swatch": 83,
+     "hex": "#C9A94A"
+    },
+    {
+     "part": "Soles",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    },
+    {
+     "part": "Hair",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    },
+    {
+     "part": "Skin",
+     "swatch": 24,
+     "hex": "#C58C65"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As drawn",
+     "hex": "#8FAEC4",
+     "swap": {}
+    },
+    {
+     "name": "Gray and orange clothes",
+     "hex": "#9AA1A8",
+     "swap": {
+      "86": "#9AA1A8",
+      "61": "#C4622D",
+      "83": "#3C4046",
+      "15": "#25272B"
+     }
+    },
+    {
+     "name": "Olive clothes",
+     "hex": "#7F8B5E",
+     "swap": {
+      "86": "#7F8B5E",
+      "61": "#3F4A2E",
+      "83": "#B98F3E",
+      "15": "#2A2A22"
+     }
+    },
+    {
+     "name": "White and red clothes",
+     "hex": "#DADDE0",
+     "swap": {
+      "86": "#DADDE0",
+      "61": "#8E2F2F",
+      "83": "#4A4F57",
+      "15": "#33363B"
+     }
+    },
+    {
+     "name": "Platinum hair",
+     "hex": "#EFEBD8",
+     "swap": {
+      "33": "#EFEBD8",
+      "1": "#C9BF9C"
+     },
+     "also": [
+      1
+     ]
+    },
+    {
+     "name": "Golden hair",
+     "hex": "#D6A93F",
+     "swap": {
+      "33": "#D6A93F",
+      "1": "#A9822F"
+     },
+     "also": [
+      1
+     ]
+    },
+    {
+     "name": "White hair",
+     "hex": "#F6F6F2",
+     "swap": {
+      "33": "#F6F6F2",
+      "1": "#C4C4BC"
+     },
+     "also": [
+      1
+     ]
+    },
+    {
+     "name": "Copper hair",
+     "hex": "#B4613A",
+     "swap": {
+      "33": "#B4613A",
+      "1": "#8A4628"
+     },
+     "also": [
+      1
+     ]
+    },
+    {
+     "name": "Fair skin",
+     "hex": "#D9A98B",
+     "swap": {
+      "24": "#D9A98B",
+      "79": "#B57563"
+     },
+     "also": [
+      79
+     ]
+    },
+    {
+     "name": "Brown skin",
+     "hex": "#8D5A3B",
+     "swap": {
+      "24": "#8D5A3B",
+      "79": "#6B3B2C"
+     },
+     "also": [
+      79
+     ]
+    },
+    {
+     "name": "Deep skin",
+     "hex": "#5C3A28",
+     "swap": {
+      "24": "#5C3A28",
+      "79": "#7A4238"
+     },
+     "also": [
+      79
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GP_Nordic_03",
+   "name": "Nordic alien, envoy",
+   "type": "people/alien/nordic",
+   "tags": [
+    "alien",
+    "as-drawn",
+    "brown-skin",
+    "coat",
+    "copper-hair",
+    "dark-skin",
+    "envoy",
+    "fair-skin",
+    "golden-hair",
+    "humanoid",
+    "ivory-clothes",
+    "man",
+    "midnight-blue-clothes",
+    "platinum",
+    "sci-fi",
+    "tall",
+    "tan-skin",
+    "uniform",
+    "white-hair",
+    "wine-red-clothes"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 2627,
+   "size": [
+    0.976,
+    2.196,
+    0.457
+   ],
+   "glb": "models/GP_Nordic_03.glb",
+   "thumb": "thumbs/GP_Nordic_03.png",
+   "parts": {},
+   "clips": [
+    "Idle",
+    "Walk",
+    "WalkFast",
+    "Jog",
+    "PlayerWalk",
+    "Run",
+    "Sprint",
+    "Sit",
+    "Look",
+    "Crouch",
+    "CrouchWalk",
+    "CrouchCarry",
+    "Carry",
+    "CarryWalk",
+    "CarryOne",
+    "SitDown",
+    "StandUp"
+   ],
+   "once": [
+    "SitDown",
+    "StandUp"
+   ],
+   "gaits": {
+    "Walk": {
+     "speed": 2.13,
+     "seconds": 0.9
+    },
+    "WalkFast": {
+     "speed": 2.84,
+     "seconds": 0.7
+    },
+    "Jog": {
+     "speed": 3.19,
+     "seconds": 0.6667
+    },
+    "PlayerWalk": {
+     "speed": 4.14,
+     "seconds": 0.6333
+    },
+    "Run": {
+     "speed": 5.67,
+     "seconds": 0.6333
+    },
+    "Sprint": {
+     "speed": 7.33,
+     "seconds": 0.5333
+    },
+    "CrouchWalk": {
+     "speed": 2.13,
+     "seconds": 0.5
+    },
+    "CarryWalk": {
+     "speed": 2.13,
+     "seconds": 0.9
+    }
+   },
+   "variants": [
+    "GP_Nordic_01",
+    "GP_Nordic_02",
+    "GP_Nordic_04",
+    "GP_Nordic_05",
+    "GP_Nordic_06",
+    "GP_Nordic_07",
+    "GP_Nordic_08",
+    "GP_Nordic_09"
+   ],
+   "eyelids": {
+    "turn": 160.0,
+    "shift": 0.0
+   },
+   "paintable": [
+    {
+     "part": "Coat",
+     "swatch": 81,
+     "hex": "#6E4FA0"
+    },
+    {
+     "part": "Trim",
+     "swatch": 121,
+     "hex": "#5A2E6B"
+    },
+    {
+     "part": "Underlayer and boots",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    },
+    {
+     "part": "Lining and soles",
+     "swatch": 7,
+     "hex": "#1B1B1E",
+     "with": [
+      15
+     ]
+    },
+    {
+     "part": "Hair",
+     "swatch": 59,
+     "hex": "#EDEDE8"
+    },
+    {
+     "part": "Skin",
+     "swatch": 137,
+     "hex": "#5C3A28"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As drawn",
+     "hex": "#6E4FA0",
+     "swap": {}
+    },
+    {
+     "name": "Midnight blue clothes",
+     "hex": "#2F4674",
+     "swap": {
+      "81": "#2F4674",
+      "121": "#8FAEC4",
+      "84": "#151C2E",
+      "7": "#1B2847",
+      "15": "#10141F"
+     },
+     "also": [
+      15
+     ]
+    },
+    {
+     "name": "Wine red clothes",
+     "hex": "#7A2E3B",
+     "swap": {
+      "81": "#7A2E3B",
+      "121": "#C9A45C",
+      "84": "#2A171B",
+      "7": "#4A1C25",
+      "15": "#1E1214"
+     },
+     "also": [
+      15
+     ]
+    },
+    {
+     "name": "Ivory clothes",
+     "hex": "#E6DFCC",
+     "swap": {
+      "81": "#E6DFCC",
+      "121": "#B98F3E",
+      "84": "#6A5A45",
+      "7": "#9C8A66",
+      "15": "#3A3128"
+     },
+     "also": [
+      15
+     ]
+    },
+    {
+     "name": "Golden hair",
+     "hex": "#D6A93F",
+     "swap": {
+      "59": "#D6A93F",
+      "31": "#A9822F"
+     },
+     "also": [
+      31
+     ]
+    },
+    {
+     "name": "White hair",
+     "hex": "#F6F6F2",
+     "swap": {
+      "59": "#F6F6F2",
+      "31": "#C4C4BC"
+     },
+     "also": [
+      31
+     ]
+    },
+    {
+     "name": "Copper hair",
+     "hex": "#B4613A",
+     "swap": {
+      "59": "#B4613A",
+      "31": "#8A4628"
+     },
+     "also": [
+      31
+     ]
+    },
+    {
+     "name": "Fair skin",
+     "hex": "#D9A98B",
+     "swap": {
+      "137": "#D9A98B",
+      "23": "#B57563"
+     },
+     "also": [
+      23
+     ]
+    },
+    {
+     "name": "Tan skin",
+     "hex": "#C58C65",
+     "swap": {
+      "137": "#C58C65",
+      "23": "#9C5E4A"
+     },
+     "also": [
+      23
+     ]
+    },
+    {
+     "name": "Brown skin",
+     "hex": "#8D5A3B",
+     "swap": {
+      "137": "#8D5A3B",
+      "23": "#6B3B2C"
+     },
+     "also": [
+      23
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GP_Nordic_04",
+   "name": "Nordic alien, elder",
+   "type": "people/alien/nordic",
+   "tags": [
+    "alien",
+    "as-drawn",
+    "blue-and-silver-clothes",
+    "brown-skin",
+    "copper-hair",
+    "deep-skin",
+    "elder",
+    "golden-hair",
+    "gray-and-violet-clothes",
+    "grey-and-violet-clothes",
+    "humanoid",
+    "mantle",
+    "old",
+    "platinum-hair",
+    "robe",
+    "rust-and-cream-clothes",
+    "sci-fi",
+    "tall",
+    "tan-skin",
+    "white-hair",
+    "woman"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 2600,
+   "size": [
+    0.838,
+    1.943,
+    0.411
+   ],
+   "glb": "models/GP_Nordic_04.glb",
+   "thumb": "thumbs/GP_Nordic_04.png",
+   "parts": {},
+   "clips": [
+    "Idle",
+    "Walk",
+    "WalkFast",
+    "Jog",
+    "PlayerWalk",
+    "Run",
+    "Sprint",
+    "Sit",
+    "Look",
+    "Crouch",
+    "CrouchWalk",
+    "CrouchCarry",
+    "Carry",
+    "CarryWalk",
+    "CarryOne",
+    "SitDown",
+    "StandUp"
+   ],
+   "once": [
+    "SitDown",
+    "StandUp"
+   ],
+   "gaits": {
+    "Walk": {
+     "speed": 1.82,
+     "seconds": 0.9
+    },
+    "WalkFast": {
+     "speed": 2.42,
+     "seconds": 0.7
+    },
+    "Jog": {
+     "speed": 2.72,
+     "seconds": 0.6667
+    },
+    "PlayerWalk": {
+     "speed": 3.53,
+     "seconds": 0.6333
+    },
+    "Run": {
+     "speed": 4.84,
+     "seconds": 0.6333
+    },
+    "Sprint": {
+     "speed": 6.25,
+     "seconds": 0.5333
+    },
+    "CrouchWalk": {
+     "speed": 1.82,
+     "seconds": 0.5
+    },
+    "CarryWalk": {
+     "speed": 1.82,
+     "seconds": 0.9
+    }
+   },
+   "variants": [
+    "GP_Nordic_01",
+    "GP_Nordic_02",
+    "GP_Nordic_03",
+    "GP_Nordic_05",
+    "GP_Nordic_06",
+    "GP_Nordic_07",
+    "GP_Nordic_08",
+    "GP_Nordic_09"
+   ],
+   "eyelids": {
+    "turn": 160.0,
+    "shift": 0.0
+   },
+   "paintable": [
+    {
+     "part": "Robe",
+     "swatch": 76,
+     "hex": "#2E6A4A"
+    },
+    {
+     "part": "Mantle and trim",
+     "swatch": 83,
+     "hex": "#C9A94A"
+    },
+    {
+     "part": "Underlayer and accessories",
+     "swatch": 91,
+     "hex": "#3F5F46"
+    },
+    {
+     "part": "Soles",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    },
+    {
+     "part": "Hair",
+     "swatch": 108,
+     "hex": "#F2EBDD"
+    },
+    {
+     "part": "Skin",
+     "swatch": 11,
+     "hex": "#D9A98B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As drawn",
+     "hex": "#2E6A4A",
+     "swap": {}
+    },
+    {
+     "name": "Blue and silver clothes",
+     "hex": "#33517E",
+     "swap": {
+      "76": "#33517E",
+      "83": "#C3CAD3",
+      "91": "#1D2F4A",
+      "15": "#22252B"
+     }
+    },
+    {
+     "name": "Rust and cream clothes",
+     "hex": "#9A4A2A",
+     "swap": {
+      "76": "#9A4A2A",
+      "83": "#E8DCBB",
+      "91": "#5A2C1C",
+      "15": "#2A211C"
+     }
+    },
+    {
+     "name": "Gray and violet clothes",
+     "hex": "#7C7F88",
+     "swap": {
+      "76": "#7C7F88",
+      "83": "#8C6FB0",
+      "91": "#44464E",
+      "15": "#222327"
+     }
+    },
+    {
+     "name": "Platinum hair",
+     "hex": "#EFEBD8",
+     "swap": {
+      "108": "#EFEBD8",
+      "31": "#C9BF9C"
+     },
+     "also": [
+      31
+     ]
+    },
+    {
+     "name": "Golden hair",
+     "hex": "#D6A93F",
+     "swap": {
+      "108": "#D6A93F",
+      "31": "#A9822F"
+     },
+     "also": [
+      31
+     ]
+    },
+    {
+     "name": "Copper hair",
+     "hex": "#B4613A",
+     "swap": {
+      "108": "#B4613A",
+      "31": "#8A4628"
+     },
+     "also": [
+      31
+     ]
+    },
+    {
+     "name": "Tan skin",
+     "hex": "#C58C65",
+     "swap": {
+      "11": "#C58C65",
+      "66": "#9C5E4A"
+     },
+     "also": [
+      66
+     ]
+    },
+    {
+     "name": "Brown skin",
+     "hex": "#8D5A3B",
+     "swap": {
+      "11": "#8D5A3B",
+      "66": "#6B3B2C"
+     },
+     "also": [
+      66
+     ]
+    },
+    {
+     "name": "Deep skin",
+     "hex": "#5C3A28",
+     "swap": {
+      "11": "#5C3A28",
+      "66": "#7A4238"
+     },
+     "also": [
+      66
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GP_Nordic_05",
+   "name": "Nordic alien, scout",
+   "type": "people/alien/nordic",
+   "tags": [
+    "alien",
+    "as-drawn",
+    "braid",
+    "brown-skin",
+    "cloak",
+    "copper",
+    "deep-skin",
+    "desert-clothes",
+    "fair-skin",
+    "forest-clothes",
+    "golden-hair",
+    "humanoid",
+    "night-clothes",
+    "platinum-hair",
+    "sci-fi",
+    "scout",
+    "tall",
+    "tan-skin",
+    "traveler",
+    "white-hair",
+    "woman"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 2826,
+   "size": [
+    0.832,
+    1.866,
+    0.317
+   ],
+   "glb": "models/GP_Nordic_05.glb",
+   "thumb": "thumbs/GP_Nordic_05.png",
+   "parts": {},
+   "clips": [
+    "Idle",
+    "Walk",
+    "WalkFast",
+    "Jog",
+    "PlayerWalk",
+    "Run",
+    "Sprint",
+    "Sit",
+    "Look",
+    "Crouch",
+    "CrouchWalk",
+    "CrouchCarry",
+    "Carry",
+    "CarryWalk",
+    "CarryOne",
+    "SitDown",
+    "StandUp"
+   ],
+   "once": [
+    "SitDown",
+    "StandUp"
+   ],
+   "gaits": {
+    "Walk": {
+     "speed": 1.84,
+     "seconds": 0.9
+    },
+    "WalkFast": {
+     "speed": 2.45,
+     "seconds": 0.7
+    },
+    "Jog": {
+     "speed": 2.75,
+     "seconds": 0.6667
+    },
+    "PlayerWalk": {
+     "speed": 3.57,
+     "seconds": 0.6333
+    },
+    "Run": {
+     "speed": 4.89,
+     "seconds": 0.6333
+    },
+    "Sprint": {
+     "speed": 6.32,
+     "seconds": 0.5333
+    },
+    "CrouchWalk": {
+     "speed": 1.84,
+     "seconds": 0.5
+    },
+    "CarryWalk": {
+     "speed": 1.84,
+     "seconds": 0.9
+    }
+   },
+   "variants": [
+    "GP_Nordic_01",
+    "GP_Nordic_02",
+    "GP_Nordic_03",
+    "GP_Nordic_04",
+    "GP_Nordic_06",
+    "GP_Nordic_07",
+    "GP_Nordic_08",
+    "GP_Nordic_09"
+   ],
+   "eyelids": {
+    "turn": 160.0,
+    "shift": 0.0
+   },
+   "paintable": [
+    {
+     "part": "Tunic",
+     "swatch": 88,
+     "hex": "#9EA3A6"
+    },
+    {
+     "part": "Cloak",
+     "swatch": 89,
+     "hex": "#5FA5A0"
+    },
+    {
+     "part": "Suit and accessories",
+     "swatch": 84,
+     "hex": "#3A3F4A",
+     "with": [
+      15,
+      7
+     ]
+    },
+    {
+     "part": "Trim and lining",
+     "swatch": 91,
+     "hex": "#3F5F46"
+    },
+    {
+     "part": "Hair",
+     "swatch": 70,
+     "hex": "#B06A3B"
+    },
+    {
+     "part": "Skin",
+     "swatch": 25,
+     "hex": "#F0C9B0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As drawn",
+     "hex": "#9EA3A6",
+     "swap": {}
+    },
+    {
+     "name": "Forest clothes",
+     "hex": "#8C7A52",
+     "swap": {
+      "88": "#8C7A52",
+      "89": "#3F5E36",
+      "84": "#2B2A1F",
+      "15": "#3A2E1E",
+      "7": "#221A10",
+      "91": "#22361E"
+     },
+     "also": [
+      15,
+      7
+     ]
+    },
+    {
+     "name": "Desert clothes",
+     "hex": "#D2B989",
+     "swap": {
+      "88": "#D2B989",
+      "89": "#B5733F",
+      "84": "#5A4431",
+      "15": "#6B4A2E",
+      "7": "#3A2A1C",
+      "91": "#7A4A2A"
+     },
+     "also": [
+      15,
+      7
+     ]
+    },
+    {
+     "name": "Night clothes",
+     "hex": "#4A4F5E",
+     "swap": {
+      "88": "#4A4F5E",
+      "89": "#232A3D",
+      "84": "#14161D",
+      "15": "#1A1C24",
+      "7": "#0A0C12",
+      "91": "#0F1320"
+     },
+     "also": [
+      15,
+      7
+     ]
+    },
+    {
+     "name": "Platinum hair",
+     "hex": "#EFEBD8",
+     "swap": {
+      "70": "#EFEBD8",
+      "4": "#C9BF9C"
+     },
+     "also": [
+      4
+     ]
+    },
+    {
+     "name": "Golden hair",
+     "hex": "#D6A93F",
+     "swap": {
+      "70": "#D6A93F",
+      "4": "#A9822F"
+     },
+     "also": [
+      4
+     ]
+    },
+    {
+     "name": "White hair",
+     "hex": "#F6F6F2",
+     "swap": {
+      "70": "#F6F6F2",
+      "4": "#C4C4BC"
+     },
+     "also": [
+      4
+     ]
+    },
+    {
+     "name": "Fair skin",
+     "hex": "#D9A98B",
+     "swap": {
+      "25": "#D9A98B",
+      "16": "#B57563"
+     },
+     "also": [
+      16
+     ]
+    },
+    {
+     "name": "Tan skin",
+     "hex": "#C58C65",
+     "swap": {
+      "25": "#C58C65",
+      "16": "#9C5E4A"
+     },
+     "also": [
+      16
+     ]
+    },
+    {
+     "name": "Brown skin",
+     "hex": "#8D5A3B",
+     "swap": {
+      "25": "#8D5A3B",
+      "16": "#6B3B2C"
+     },
+     "also": [
+      16
+     ]
+    },
+    {
+     "name": "Deep skin",
+     "hex": "#5C3A28",
+     "swap": {
+      "25": "#5C3A28",
+      "16": "#7A4238"
+     },
+     "also": [
+      16
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GP_Nordic_06",
+   "name": "Nordic alien, guard",
+   "type": "people/alien/nordic",
+   "tags": [
+    "alien",
+    "armor",
+    "as-drawn",
+    "black-hair",
+    "blue-armor-clothes",
+    "copper-hair",
+    "cropped",
+    "deep-skin",
+    "fair-skin",
+    "gold-armor-clothes",
+    "golden-hair",
+    "guard",
+    "humanoid",
+    "man",
+    "platinum-hair",
+    "sci-fi",
+    "tall",
+    "tan-skin",
+    "white-armor-clothes",
+    "white-hair"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 2602,
+   "size": [
+    0.924,
+    2.088,
+    0.438
+   ],
+   "glb": "models/GP_Nordic_06.glb",
+   "thumb": "thumbs/GP_Nordic_06.png",
+   "parts": {},
+   "clips": [
+    "Idle",
+    "Walk",
+    "WalkFast",
+    "Jog",
+    "PlayerWalk",
+    "Run",
+    "Sprint",
+    "Sit",
+    "Look",
+    "Crouch",
+    "CrouchWalk",
+    "CrouchCarry",
+    "Carry",
+    "CarryWalk",
+    "CarryOne",
+    "SitDown",
+    "StandUp"
+   ],
+   "once": [
+    "SitDown",
+    "StandUp"
+   ],
+   "gaits": {
+    "Walk": {
+     "speed": 2.03,
+     "seconds": 0.9
+    },
+    "WalkFast": {
+     "speed": 2.71,
+     "seconds": 0.7
+    },
+    "Jog": {
+     "speed": 3.05,
+     "seconds": 0.6667
+    },
+    "PlayerWalk": {
+     "speed": 3.95,
+     "seconds": 0.6333
+    },
+    "Run": {
+     "speed": 5.41,
+     "seconds": 0.6333
+    },
+    "Sprint": {
+     "speed": 6.99,
+     "seconds": 0.5333
+    },
+    "CrouchWalk": {
+     "speed": 2.03,
+     "seconds": 0.5
+    },
+    "CarryWalk": {
+     "speed": 2.03,
+     "seconds": 0.9
+    }
+   },
+   "variants": [
+    "GP_Nordic_01",
+    "GP_Nordic_02",
+    "GP_Nordic_03",
+    "GP_Nordic_04",
+    "GP_Nordic_05",
+    "GP_Nordic_07",
+    "GP_Nordic_08",
+    "GP_Nordic_09"
+   ],
+   "eyelids": {
+    "turn": 160.0,
+    "shift": 0.0
+   },
+   "paintable": [
+    {
+     "part": "Armor",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    },
+    {
+     "part": "Suit and boots",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    },
+    {
+     "part": "Armor trim",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Soles",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    },
+    {
+     "part": "Hair",
+     "swatch": 29,
+     "hex": "#1F1A17"
+    },
+    {
+     "part": "Skin",
+     "swatch": 23,
+     "hex": "#8D5A3B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As drawn",
+     "hex": "#B8BBBE",
+     "swap": {}
+    },
+    {
+     "name": "Gold armor clothes",
+     "hex": "#C7A24C",
+     "swap": {
+      "129": "#C7A24C",
+      "84": "#2A2622",
+      "3": "#6E5524",
+      "15": "#1E1B17"
+     }
+    },
+    {
+     "name": "White armor clothes",
+     "hex": "#E4E7EA",
+     "swap": {
+      "129": "#E4E7EA",
+      "84": "#3A414C",
+      "3": "#7A828C",
+      "15": "#2A2D33"
+     }
+    },
+    {
+     "name": "Blue armor clothes",
+     "hex": "#3E5F93",
+     "swap": {
+      "129": "#3E5F93",
+      "84": "#141A2A",
+      "3": "#B9C4D0",
+      "15": "#0E1220"
+     }
+    },
+    {
+     "name": "Platinum hair",
+     "hex": "#EFEBD8",
+     "swap": {
+      "29": "#EFEBD8"
+     }
+    },
+    {
+     "name": "Golden hair",
+     "hex": "#D6A93F",
+     "swap": {
+      "29": "#D6A93F"
+     }
+    },
+    {
+     "name": "White hair",
+     "hex": "#F6F6F2",
+     "swap": {
+      "29": "#F6F6F2"
+     }
+    },
+    {
+     "name": "Copper hair",
+     "hex": "#B4613A",
+     "swap": {
+      "29": "#B4613A"
+     }
+    },
+    {
+     "name": "Fair skin",
+     "hex": "#D9A98B",
+     "swap": {
+      "23": "#D9A98B",
+      "24": "#B57563"
+     },
+     "also": [
+      24
+     ]
+    },
+    {
+     "name": "Tan skin",
+     "hex": "#C58C65",
+     "swap": {
+      "23": "#C58C65",
+      "24": "#9C5E4A"
+     },
+     "also": [
+      24
+     ]
+    },
+    {
+     "name": "Deep skin",
+     "hex": "#5C3A28",
+     "swap": {
+      "23": "#5C3A28",
+      "24": "#7A4238"
+     },
+     "also": [
+      24
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GP_Nordic_07",
+   "name": "Nordic alien, robed one",
+   "type": "people/alien/nordic",
+   "tags": [
+    "alien",
+    "as-drawn",
+    "blond",
+    "blue-clothes",
+    "brown-skin",
+    "charcoal-clothes",
+    "copper-hair",
+    "deep-skin",
+    "fair-skin",
+    "gold",
+    "golden-hair",
+    "gown",
+    "humanoid",
+    "man",
+    "platinum-hair",
+    "robe",
+    "rose-clothes",
+    "sci-fi",
+    "tall",
+    "white-hair"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 3250,
+   "size": [
+    0.95,
+    2.04,
+    0.487
+   ],
+   "glb": "models/GP_Nordic_07.glb",
+   "thumb": "thumbs/GP_Nordic_07.png",
+   "parts": {},
+   "clips": [
+    "Idle",
+    "Walk",
+    "WalkFast",
+    "Jog",
+    "PlayerWalk",
+    "Run",
+    "Sprint",
+    "Sit",
+    "Look",
+    "Crouch",
+    "CrouchWalk",
+    "CrouchCarry",
+    "Carry",
+    "CarryWalk",
+    "CarryOne",
+    "SitDown",
+    "StandUp"
+   ],
+   "once": [
+    "SitDown",
+    "StandUp"
+   ],
+   "gaits": {
+    "Walk": {
+     "speed": 1.99,
+     "seconds": 0.9
+    },
+    "WalkFast": {
+     "speed": 2.66,
+     "seconds": 0.7
+    },
+    "Jog": {
+     "speed": 2.99,
+     "seconds": 0.6667
+    },
+    "PlayerWalk": {
+     "speed": 3.87,
+     "seconds": 0.6333
+    },
+    "Run": {
+     "speed": 5.31,
+     "seconds": 0.6333
+    },
+    "Sprint": {
+     "speed": 6.86,
+     "seconds": 0.5333
+    },
+    "CrouchWalk": {
+     "speed": 1.99,
+     "seconds": 0.5
+    },
+    "CarryWalk": {
+     "speed": 1.99,
+     "seconds": 0.9
+    }
+   },
+   "variants": [
+    "GP_Nordic_01",
+    "GP_Nordic_02",
+    "GP_Nordic_03",
+    "GP_Nordic_04",
+    "GP_Nordic_05",
+    "GP_Nordic_06",
+    "GP_Nordic_08",
+    "GP_Nordic_09"
+   ],
+   "eyelids": {
+    "turn": 160.0,
+    "shift": 0.0
+   },
+   "paintable": [
+    {
+     "part": "Robe",
+     "swatch": 77,
+     "hex": "#F0EBDD",
+     "with": [
+      33
+     ]
+    },
+    {
+     "part": "Trim and shoes",
+     "swatch": 27,
+     "hex": "#D4AF37",
+     "with": [
+      83
+     ]
+    },
+    {
+     "part": "Lining and underlayer",
+     "swatch": 10,
+     "hex": "#D9B957",
+     "with": [
+      59
+     ]
+    },
+    {
+     "part": "Soles",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    },
+    {
+     "part": "Hair",
+     "swatch": 30,
+     "hex": "#C9A25A"
+    },
+    {
+     "part": "Skin",
+     "swatch": 24,
+     "hex": "#C58C65"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As drawn",
+     "hex": "#F0EBDD",
+     "swap": {}
+    },
+    {
+     "name": "Blue clothes",
+     "hex": "#5F7FB0",
+     "swap": {
+      "77": "#5F7FB0",
+      "33": "#4C6A99",
+      "27": "#D5DCE5",
+      "83": "#2E4570",
+      "10": "#2E4570",
+      "59": "#C9D2DE",
+      "15": "#1B2236"
+     },
+     "also": [
+      33,
+      83,
+      59
+     ]
+    },
+    {
+     "name": "Rose clothes",
+     "hex": "#D9A6A6",
+     "swap": {
+      "77": "#D9A6A6",
+      "33": "#C48C8E",
+      "27": "#EFE2C8",
+      "83": "#8A4A55",
+      "10": "#8A4A55",
+      "59": "#EFE2C8",
+      "15": "#3A2226"
+     },
+     "also": [
+      33,
+      83,
+      59
+     ]
+    },
+    {
+     "name": "Charcoal clothes",
+     "hex": "#4A4C52",
+     "swap": {
+      "77": "#4A4C52",
+      "33": "#3B3D42",
+      "27": "#B98F3E",
+      "83": "#2E2F33",
+      "10": "#26272B",
+      "59": "#5A5C62",
+      "15": "#18191C"
+     },
+     "also": [
+      33,
+      83,
+      59
+     ]
+    },
+    {
+     "name": "Platinum hair",
+     "hex": "#EFEBD8",
+     "swap": {
+      "30": "#EFEBD8",
+      "1": "#C9BF9C"
+     },
+     "also": [
+      1
+     ]
+    },
+    {
+     "name": "Golden hair",
+     "hex": "#D6A93F",
+     "swap": {
+      "30": "#D6A93F",
+      "1": "#A9822F"
+     },
+     "also": [
+      1
+     ]
+    },
+    {
+     "name": "White hair",
+     "hex": "#F6F6F2",
+     "swap": {
+      "30": "#F6F6F2",
+      "1": "#C4C4BC"
+     },
+     "also": [
+      1
+     ]
+    },
+    {
+     "name": "Copper hair",
+     "hex": "#B4613A",
+     "swap": {
+      "30": "#B4613A",
+      "1": "#8A4628"
+     },
+     "also": [
+      1
+     ]
+    },
+    {
+     "name": "Fair skin",
+     "hex": "#D9A98B",
+     "swap": {
+      "24": "#D9A98B",
+      "23": "#B57563"
+     },
+     "also": [
+      23
+     ]
+    },
+    {
+     "name": "Brown skin",
+     "hex": "#8D5A3B",
+     "swap": {
+      "24": "#8D5A3B",
+      "23": "#6B3B2C"
+     },
+     "also": [
+      23
+     ]
+    },
+    {
+     "name": "Deep skin",
+     "hex": "#5C3A28",
+     "swap": {
+      "24": "#5C3A28",
+      "23": "#7A4238"
+     },
+     "also": [
+      23
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GP_Nordic_08",
+   "name": "Nordic alien, captain",
+   "type": "people/alien/nordic",
+   "tags": [
+    "alien",
+    "as-drawn",
+    "brown-skin",
+    "cape",
+    "captain",
+    "copper-hair",
+    "crimson-clothes",
+    "deep-skin",
+    "forest-clothes",
+    "golden",
+    "graphite-clothes",
+    "humanoid",
+    "man",
+    "platinum-hair",
+    "sci-fi",
+    "tall",
+    "tan-skin",
+    "uniform",
+    "white-hair"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 2888,
+   "size": [
+    0.94,
+    2.125,
+    0.438
+   ],
+   "glb": "models/GP_Nordic_08.glb",
+   "thumb": "thumbs/GP_Nordic_08.png",
+   "parts": {},
+   "clips": [
+    "Idle",
+    "Walk",
+    "WalkFast",
+    "Jog",
+    "PlayerWalk",
+    "Run",
+    "Sprint",
+    "Sit",
+    "Look",
+    "Crouch",
+    "CrouchWalk",
+    "CrouchCarry",
+    "Carry",
+    "CarryWalk",
+    "CarryOne",
+    "SitDown",
+    "StandUp"
+   ],
+   "once": [
+    "SitDown",
+    "StandUp"
+   ],
+   "gaits": {
+    "Walk": {
+     "speed": 2.07,
+     "seconds": 0.9
+    },
+    "WalkFast": {
+     "speed": 2.76,
+     "seconds": 0.7
+    },
+    "Jog": {
+     "speed": 3.1,
+     "seconds": 0.6667
+    },
+    "PlayerWalk": {
+     "speed": 4.02,
+     "seconds": 0.6333
+    },
+    "Run": {
+     "speed": 5.52,
+     "seconds": 0.6333
+    },
+    "Sprint": {
+     "speed": 7.13,
+     "seconds": 0.5333
+    },
+    "CrouchWalk": {
+     "speed": 2.07,
+     "seconds": 0.5
+    },
+    "CarryWalk": {
+     "speed": 2.07,
+     "seconds": 0.9
+    }
+   },
+   "variants": [
+    "GP_Nordic_01",
+    "GP_Nordic_02",
+    "GP_Nordic_03",
+    "GP_Nordic_04",
+    "GP_Nordic_05",
+    "GP_Nordic_06",
+    "GP_Nordic_07",
+    "GP_Nordic_09"
+   ],
+   "eyelids": {
+    "turn": 160.0,
+    "shift": 0.0
+   },
+   "paintable": [
+    {
+     "part": "Uniform",
+     "swatch": 40,
+     "hex": "#2F5F8F",
+     "with": [
+      63
+     ]
+    },
+    {
+     "part": "Sash and lining",
+     "swatch": 10,
+     "hex": "#D9B957"
+    },
+    {
+     "part": "Cape and accessories",
+     "swatch": 61,
+     "hex": "#1E2A33"
+    },
+    {
+     "part": "Soles",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    },
+    {
+     "part": "Hair",
+     "swatch": 34,
+     "hex": "#D9A441"
+    },
+    {
+     "part": "Skin",
+     "swatch": 11,
+     "hex": "#D9A98B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As drawn",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "Crimson clothes",
+     "hex": "#8E2F33",
+     "swap": {
+      "40": "#8E2F33",
+      "63": "#B0494B",
+      "10": "#E1C16E",
+      "61": "#3A1416",
+      "15": "#220C0E"
+     },
+     "also": [
+      63
+     ]
+    },
+    {
+     "name": "Forest clothes",
+     "hex": "#2F5A45",
+     "swap": {
+      "40": "#2F5A45",
+      "63": "#4A7C62",
+      "10": "#D9D2B8",
+      "61": "#16301F",
+      "15": "#0E1C12"
+     },
+     "also": [
+      63
+     ]
+    },
+    {
+     "name": "Graphite clothes",
+     "hex": "#4B4F56",
+     "swap": {
+      "40": "#4B4F56",
+      "63": "#6C7179",
+      "10": "#C9CED6",
+      "61": "#1E2024",
+      "15": "#101114"
+     },
+     "also": [
+      63
+     ]
+    },
+    {
+     "name": "Platinum hair",
+     "hex": "#EFEBD8",
+     "swap": {
+      "34": "#EFEBD8",
+      "1": "#C9BF9C"
+     },
+     "also": [
+      1
+     ]
+    },
+    {
+     "name": "White hair",
+     "hex": "#F6F6F2",
+     "swap": {
+      "34": "#F6F6F2",
+      "1": "#C4C4BC"
+     },
+     "also": [
+      1
+     ]
+    },
+    {
+     "name": "Copper hair",
+     "hex": "#B4613A",
+     "swap": {
+      "34": "#B4613A",
+      "1": "#8A4628"
+     },
+     "also": [
+      1
+     ]
+    },
+    {
+     "name": "Tan skin",
+     "hex": "#C58C65",
+     "swap": {
+      "11": "#C58C65",
+      "23": "#9C5E4A"
+     },
+     "also": [
+      23
+     ]
+    },
+    {
+     "name": "Brown skin",
+     "hex": "#8D5A3B",
+     "swap": {
+      "11": "#8D5A3B",
+      "23": "#6B3B2C"
+     },
+     "also": [
+      23
+     ]
+    },
+    {
+     "name": "Deep skin",
+     "hex": "#5C3A28",
+     "swap": {
+      "11": "#5C3A28",
+      "23": "#7A4238"
+     },
+     "also": [
+      23
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GP_Nordic_09",
+   "name": "Nordic alien, healer",
+   "type": "people/alien/nordic",
+   "tags": [
+    "alien",
+    "as-drawn",
+    "bob",
+    "coat",
+    "copper-hair",
+    "dark-clothes",
+    "deep-skin",
+    "fair-skin",
+    "golden-hair",
+    "green-clothes",
+    "healer",
+    "humanoid",
+    "medic",
+    "platinum-hair",
+    "sand-clothes",
+    "sci-fi",
+    "tall",
+    "tan-skin",
+    "white-hair",
+    "woman"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 2928,
+   "size": [
+    0.841,
+    1.896,
+    0.372
+   ],
+   "glb": "models/GP_Nordic_09.glb",
+   "thumb": "thumbs/GP_Nordic_09.png",
+   "parts": {},
+   "clips": [
+    "Idle",
+    "Walk",
+    "WalkFast",
+    "Jog",
+    "PlayerWalk",
+    "Run",
+    "Sprint",
+    "Sit",
+    "Look",
+    "Crouch",
+    "CrouchWalk",
+    "CrouchCarry",
+    "Carry",
+    "CarryWalk",
+    "CarryOne",
+    "SitDown",
+    "StandUp"
+   ],
+   "once": [
+    "SitDown",
+    "StandUp"
+   ],
+   "gaits": {
+    "Walk": {
+     "speed": 1.85,
+     "seconds": 0.9
+    },
+    "WalkFast": {
+     "speed": 2.47,
+     "seconds": 0.7
+    },
+    "Jog": {
+     "speed": 2.78,
+     "seconds": 0.6667
+    },
+    "PlayerWalk": {
+     "speed": 3.61,
+     "seconds": 0.6333
+    },
+    "Run": {
+     "speed": 4.95,
+     "seconds": 0.6333
+    },
+    "Sprint": {
+     "speed": 6.39,
+     "seconds": 0.5333
+    },
+    "CrouchWalk": {
+     "speed": 1.85,
+     "seconds": 0.5
+    },
+    "CarryWalk": {
+     "speed": 1.85,
+     "seconds": 0.9
+    }
+   },
+   "variants": [
+    "GP_Nordic_01",
+    "GP_Nordic_02",
+    "GP_Nordic_03",
+    "GP_Nordic_04",
+    "GP_Nordic_05",
+    "GP_Nordic_06",
+    "GP_Nordic_07",
+    "GP_Nordic_08"
+   ],
+   "eyelids": {
+    "turn": 160.0,
+    "shift": 0.0
+   },
+   "paintable": [
+    {
+     "part": "Coat",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "Trim and lining",
+     "swatch": 86,
+     "hex": "#8FAEC4"
+    },
+    {
+     "part": "Suit",
+     "swatch": 89,
+     "hex": "#5FA5A0"
+    },
+    {
+     "part": "Boots and soles",
+     "swatch": 26,
+     "hex": "#5A5F66",
+     "with": [
+      15
+     ]
+    },
+    {
+     "part": "Hair",
+     "swatch": 17,
+     "hex": "#E8DDBE"
+    },
+    {
+     "part": "Skin",
+     "swatch": 23,
+     "hex": "#8D5A3B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As drawn",
+     "hex": "#F2F2EE",
+     "swap": {}
+    },
+    {
+     "name": "Sand clothes",
+     "hex": "#E5D6B4",
+     "swap": {
+      "68": "#E5D6B4",
+      "86": "#B98F3E",
+      "89": "#7A5E3C",
+      "26": "#4E3E2C",
+      "15": "#2E2418"
+     },
+     "also": [
+      15
+     ]
+    },
+    {
+     "name": "Green clothes",
+     "hex": "#D5E4D4",
+     "swap": {
+      "68": "#D5E4D4",
+      "86": "#5E8F6A",
+      "89": "#2F5A45",
+      "26": "#24362B",
+      "15": "#16221A"
+     },
+     "also": [
+      15
+     ]
+    },
+    {
+     "name": "Dark clothes",
+     "hex": "#3B4252",
+     "swap": {
+      "68": "#3B4252",
+      "86": "#8FAEC4",
+      "89": "#232A36",
+      "26": "#14171F",
+      "15": "#0C0E12"
+     },
+     "also": [
+      15
+     ]
+    },
+    {
+     "name": "Platinum hair",
+     "hex": "#EFEBD8",
+     "swap": {
+      "17": "#EFEBD8",
+      "29": "#C9BF9C"
+     },
+     "also": [
+      29
+     ]
+    },
+    {
+     "name": "Golden hair",
+     "hex": "#D6A93F",
+     "swap": {
+      "17": "#D6A93F",
+      "29": "#A9822F"
+     },
+     "also": [
+      29
+     ]
+    },
+    {
+     "name": "White hair",
+     "hex": "#F6F6F2",
+     "swap": {
+      "17": "#F6F6F2",
+      "29": "#C4C4BC"
+     },
+     "also": [
+      29
+     ]
+    },
+    {
+     "name": "Copper hair",
+     "hex": "#B4613A",
+     "swap": {
+      "17": "#B4613A",
+      "29": "#8A4628"
+     },
+     "also": [
+      29
+     ]
+    },
+    {
+     "name": "Fair skin",
+     "hex": "#D9A98B",
+     "swap": {
+      "23": "#D9A98B",
+      "97": "#B57563"
+     },
+     "also": [
+      97
+     ]
+    },
+    {
+     "name": "Tan skin",
+     "hex": "#C58C65",
+     "swap": {
+      "23": "#C58C65",
+      "97": "#9C5E4A"
+     },
+     "also": [
+      97
+     ]
+    },
+    {
+     "name": "Deep skin",
+     "hex": "#5C3A28",
+     "swap": {
+      "23": "#5C3A28",
+      "97": "#7A4238"
+     },
+     "also": [
+      97
      ]
     }
    ]
