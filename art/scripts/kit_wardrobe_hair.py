@@ -269,7 +269,9 @@ def ponytail(colour="hair_black", tie="paint_white"):
         z = .200 if head["hat"] < NO_HAT else .235
         path = ((.100, z, .026), (.130, z + .008, .030), (.162, z - .010, .046), (.188, z - .070, .050), (.190, z - .140, .038), (.176, z - .205, .006))
         rings = [ellipse((0, y + y0, chin + zz), r, r * .8, 6, X, (0, .5, .85)) for y, zz, r in path]
+        first = len(f.s.verts)
         f.s.loft(rings, lambda band, _s: tie if band == 0 else shade, HEAD)
+        f.s.tail = ("swing", first, len(f.s.verts))            # a lying head swings it to one side (people_tuck)
 
     return haircut(colour, {"line": PULLED, "thick": even(.010, .014)}, tail)
 
@@ -287,7 +289,9 @@ def braid_hair(colour="hair_blond", tie="wood_dark"):
         for yy, z, r in path:
             behind = f.torso_at(chin + z)[2] + over + r * .75 if z < -.04 else 0.0       # the braid lies on whatever is worn on the back
             rings.append(ellipse((0, max(yy + y0, behind), chin + z), r, r * .75, 6, X, Y))
+        first = len(f.s.verts)
         f.s.loft(rings, lambda band, _s: tie if band == 6 else shade, lambda p, _i: blend(p.z, stops))
+        f.s.tail = ("lift", first, len(f.s.verts))             # a lying head has it up beside it on the pillow (people_tuck)
 
     line = ((0, .250), (22, .228), (44, .200), (63, .150), (83, .135), (119, .095), (148, .070), (180, .070))
 
