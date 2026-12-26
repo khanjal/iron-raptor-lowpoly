@@ -1,6 +1,6 @@
 """The people's LieDown, Sleep and GetUp (art/scripts/gp_lie.py): the chain joins Sit and itself, the loop closes, the weight of a sleeper rests on the bed
 and the pillow, nothing goes far into the bed, a planted palm stays where it is, the hands keep out of the body and lie along the belly, a hat stays on the
-head, the eyes are shut asleep, and art/data/lie_moves.json says what the GLBs hold. Every key is looked at.
+head, the eyes are shut asleep, no joint jerks, and art/data/lie_moves.json says what the GLBs hold. Every key is looked at.
 
 Reads the people of site/models/, or the GLBs in the folder LOWPOLY_PEOPLE_GLB names (a trial build). Skipped while none has the clips."""
 
@@ -32,6 +32,7 @@ REST = .0121                    # metres over it the lowest of a part that bears
 RESTS = {"calf_l": .0151, "calf_r": .0151}
 TURN = 30.0                     # degrees a joint may turn from one key to the next
 MOVE = .075                     # metres a joint (a fingertip) may move from one key to the next
+CHANGE = .015                   # metres by which its speed may change from one key to the next: more is seen as a jerk
 CLOSE = 160.0
 HANDS = ("hand", "thumb", "index", "middle", "ring", "pinky")
 FOREARMS = ("lowerarm", *HANDS)
@@ -198,7 +199,10 @@ class Sleeping(unittest.TestCase):
                     places = [person.joint(clip, key, bone) for key in range(person.keys(clip))]
                     with self.subTest(who=who, clip=clip, bone=bone):
                         self.assertLess(max(angle(a, b) for a, b in zip(turns, turns[1:])), TURN)
-                        self.assertLess(max(math.dist(a, b) for a, b in zip(places, places[1:])), MOVE)
+                        speeds = [math.dist(a, b) for a, b in zip(places, places[1:])]
+                        self.assertLess(max(speeds), MOVE)
+                        jerk, key = max((abs(b - a), k) for k, (a, b) in enumerate(zip(speeds, speeds[1:]), 1))
+                        self.assertLess(jerk, CHANGE, f"at key {key}")
 
     def test_the_weight_of_a_sleeper_rests_on_the_bed(self):
         for who, person in self.people.items():
