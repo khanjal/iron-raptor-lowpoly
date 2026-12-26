@@ -235,44 +235,53 @@ CURLS = np.arange(75.0, -31.0, -3.0)          # how far a finger's segment may p
 ROOTS, LOWS = np.arange(18.0, -43.0, -3.0), np.arange(42.0, -43.0, -3.0)      # and a thumb's root and end
 
 
-def drape(body, side, sgn, hand, wrist, height, into, most=(26.0, 34.0, 38.0)):
-    """{bone: turn} of the digits of a hand (turned `hand`, its joint at `wrist`) let down until each segment lies on what is under it. height(points) is
-    how high that is under each point; into: how far a segment may sink; most: how far each joint of a finger curls where nothing is under it."""
-    out = {}
-    base = body.number[f"hand_{side}"]
-    turned, heads = np.zeros((len(body.names), 3, 3)), np.zeros((len(body.names), 3))
-    turned[:], heads[:] = hand, wrist
-    own = {digit: [body.number[f"{digit}_0{k}_{side}"] for k in (1, 2, 3)] for digit in DIGITS}
+class _Fingers:
+    """The digits of one hand (turned `hand`, its joint at `wrist`) over what is under it: height(points) is how high that is."""
 
-    def lowest(turns, digit, mine=None):
+    def __init__(self, body, side, hand, wrist, height):
+        self.body, self.hand, self.wrist, self.height = body, hand, wrist, height
+        self.base = body.number[f"hand_{side}"]
+        self.turned, self.heads = np.zeros((len(body.names), 3, 3)), np.zeros((len(body.names), 3))
+        self.turned[:], self.heads[:] = hand, wrist
+        self.own = {digit: [body.number[f"{digit}_0{k}_{side}"] for k in (1, 2, 3)] for digit in DIGITS}
+        self.whole = {}
+        for digit in DIGITS:
+            root = (body.index == self.own[digit][0]) * body.weight
+            self.whole[digit] = body.of(*[f"{digit}_0{k}_{side}" for k in (1, 2, 3)]) & (body.mesh == 0) & (root.sum(axis=1) < .95)
+
+    def lowest(self, turns, digit, mine=None):
         """How far over what is under it the lowest of a digit is (its root, inside the palm, does not count)."""
-        parent, reached = base, hand
-        for i in own[digit]:
-            heads[i] = (wrist if parent == base else heads[parent]) + reached @ (body.heads[i] - body.heads[parent])
+        body, turned, heads = self.body, self.turned, self.heads
+        parent, reached = self.base, self.hand
+        for i in self.own[digit]:
+            heads[i] = (self.wrist if parent == self.base else heads[parent]) + reached @ (body.heads[i] - body.heads[parent])
             reached = reached @ turns[body.names[i]]
             turned[i], parent = reached, i
-        points = body.skin(Posed(turned, heads), whole[digit] if mine is None else mine)
-        return float((points[:, 2] - height(points)).min())
+        points = body.skin(Posed(turned, heads), self.whole[digit] if mine is None else mine)
+        return float((points[:, 2] - self.height(points)).min())
 
-    whole = {}
-    for digit in DIGITS:
-        root = (body.index == own[digit][0]) * body.weight
-        whole[digit] = body.of(*[f"{digit}_0{k}_{side}" for k in (1, 2, 3)]) & (body.mesh == 0) & (root.sum(axis=1) < .95)
-    knuckle = whole["thumb"] & ((body.index == own["thumb"][0]) * body.weight).sum(axis=1).astype(bool)
-    for digit in DIGITS[1:]:
+    def curled(self, digit, sgn, into, most):
+        """The curl of each joint of a finger let down until each segment lies on something."""
         curls = [0.0, 0.0, 0.0]
         for k in range(3):
             before = curls[k - 1] if k else 0.0
-            for curl in CURLS:
-                if curl > before + most[k] or curl < before - 12.0:
-                    continue
-                trial = curls[:k] + [curl] * (3 - k)
-                if lowest(finger_turns(digit, sgn, trial), digit) >= -into:
+            for curl in (c for c in CURLS if before - 12.0 <= c <= before + most[k]):
+                if self.lowest(finger_turns(digit, sgn, curls[:k] + [curl] * (3 - k)), digit) >= -into:
                     break
             curls[k:] = [curl] * (3 - k)
-        out.update(finger_turns(digit, sgn, curls))
-    root = next((root for root in ROOTS if lowest(thumb_turns(sgn, root, root), "thumb", knuckle) >= -into), ROOTS[-1])
-    turns = next((turns for turns in (thumb_turns(sgn, root, low) for low in LOWS if abs(low - root) < 32) if lowest(turns, "thumb") >= -into),
+        return curls
+
+
+def drape(body, side, sgn, hand, wrist, height, into, most=(26.0, 34.0, 38.0)):
+    """{bone: turn} of the digits of a hand (turned `hand`, its joint at `wrist`) let down until each segment lies on what is under it. height(points) is
+    how high that is under each point; into: how far a segment may sink; most: how far each joint of a finger curls where nothing is under it."""
+    fingers = _Fingers(body, side, hand, wrist, height)
+    out = {}
+    for digit in DIGITS[1:]:
+        out.update(finger_turns(digit, sgn, fingers.curled(digit, sgn, into, most)))
+    knuckle = fingers.whole["thumb"] & ((body.index == fingers.own["thumb"][0]) * body.weight).sum(axis=1).astype(bool)
+    root = next((root for root in ROOTS if fingers.lowest(thumb_turns(sgn, root, root), "thumb", knuckle) >= -into), ROOTS[-1])
+    turns = next((turns for turns in (thumb_turns(sgn, root, low) for low in LOWS if abs(low - root) < 32) if fingers.lowest(turns, "thumb") >= -into),
                  thumb_turns(sgn, root, root))
     out.update(turns)
     return out

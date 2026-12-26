@@ -160,14 +160,16 @@ def facing(points, faces):
 
 @unittest.skipUnless(files(), "no GLB has the sleep clips yet")
 class Sleeping(unittest.TestCase):
+    HALF = 0                                                       # every other person; the others are in test_people_lie_rest.py
+
     @classmethod
     def setUpClass(cls):
-        cls.people = {path.stem: Person(path) for path in files()}
+        cls.people = {path.stem: Person(path) for path in files()[cls.HALF::2]}
         cls.facts = json.loads(DATA.read_text(encoding="utf-8"))
 
     def test_every_person_has_the_clips_and_the_facts(self):
         if not FOLDER:
-            self.assertEqual(sorted(self.people), sorted(SLEEPERS))
+            self.assertEqual(sorted(path.stem for path in files()), sorted(SLEEPERS))
         for who in self.people:
             self.assertIn(who, self.facts)
 

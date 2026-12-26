@@ -1,0 +1,17 @@
+"""The other half of test_people_lie.py's people: a module of their own so that the runner walks both halves at once."""
+
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import test_people_lie as whole  # noqa: E402
+
+
+@unittest.skipUnless(whole.files(), "no GLB has the sleep clips yet")
+class SleepingRest(whole.Sleeping):
+    HALF = 1
+
+
+if __name__ == "__main__":
+    unittest.main()

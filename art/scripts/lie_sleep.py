@@ -211,7 +211,7 @@ def sleeping(person):
         _lay_back(person, st)
         _lay_head(person, st)
     _lay_legs(person, st)
-    turns, _slides, posed = person.with_legs(st)
+    posed = person.with_legs(st)[2]
     points = person.body.skin(posed)
     st["arms"] = [_left_on_bed(person, posed, points), _right_on_belly(person, st, posed, points)]
     return st

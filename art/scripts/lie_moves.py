@@ -53,7 +53,7 @@ SLID = .0048                    # and the palm may go while it is as near the be
 def sitting(person):
     """Sit's first pose as a state."""
     body, sat = person.body, person.sat
-    st = {name: 0.0 for name in NUMBERS}
+    st = dict.fromkeys(NUMBERS, 0.0)
     st.update(hip=np.array(person.sit[1]), ankle=[], foot=[], knee=[])
     pelvis = body.turn_of(sat, "pelvis")
     for n, (side, _sgn) in enumerate(SIDES):
@@ -252,43 +252,50 @@ def _ease(u):
     return u * u * u * (u * (6 * u - 15) + 10)
 
 
+def _stages(name, n, trial, plant):
+    """What a hand does from when to when (seconds), and how far each of its two ways between bows out (across, ahead, up)."""
+    down = name == "LieDown"
+    if n:
+        if down:
+            return [("sit", 0.0, .15), ("hover", .85, 2.10), ("lie", 2.75, 3.0)], ((-.05, -.08, .02), (0, 0, 0))
+        return [("lie", 0.0, .35), ("hover", .85, 2.05), ("sit", 2.95, 3.0)], ((0, 0, 0), (-.05, -.08, .02))
+    bears = ("plant", *plant[3])
+    if down:
+        return [("sit", 0.0, .10), bears, ("lie", 2.75, 3.0)], (BOW, (0, -trial[1], RISE))
+    return [("lie", 0.0, .12), bears, ("sit", 2.95, 3.0)], ((0, -trial[1], RISE), BOW)
+
+
+def _on_the_way(here, there, stage, following, t, rise):
+    """Where a hand is at t seconds between two stages: here and there are where they have it."""
+    kind, _from, until = stage
+    part = (t - until) / (following[1] - until)
+    u = _ease((part - LIFTS * (kind == "plant")) / (1 - LIFTS))               # a palm is lifted before it goes, and comes to its place before it is put down
+    up = _ease((t - until) * FPS / LIFTED) * _ease((following[1] - t) * FPS / LIFTED)
+    wrist = here[0] + (there[0] - here[0]) * u + rise * (*[math.sin(math.pi * u) ** 2] * 2, up)
+    return wrist, mix(here[1], there[1], u), unit(here[2] * (1 - u) + there[2] * u), {b: mix(here[3][b], there[3][b], u) for b in here[3]}
+
+
 def goals(person, name, n, posed, lie, trial):
     """The way of hand n (0 left, 1 right) through a move."""
-    body, (side, sgn) = person.body, SIDES[n]
-    sat = _rest_of(person, side)
+    body = person.body
+    sat = _rest_of(person, SIDES[n][0])
     asleep = _in_trunk(person, posed_asleep(person, lie), lie["arms"][n][:4])
-    trunk = [body.number[b] for b in ("spine_03", "spine_02", "pelvis")]
-    down = name == "LieDown"
-    planted = np.zeros(COUNT + 1, bool)
-    if n == 0:
-        plant = _planted(person, name, posed, trial[0])
-        start, stop = plant[3]
-        planted[round(start * FPS):round(stop * FPS) + 1] = True
-        stages = [("sit", 0.0, .10), ("plant", start, stop), ("lie", 2.75, 3.0)] if down else [("lie", 0.0, .12), ("plant", start, stop), ("sit", 2.95, 3.0)]
-        rises = (BOW, (0, -trial[1], RISE)) if down else ((0, -trial[1], RISE), BOW)
-    else:
-        plant = None
-        stages = [("sit", 0.0, .15), ("hover", .85, 2.10), ("lie", 2.75, 3.0)] if down else [("lie", 0.0, .35), ("hover", .85, 2.05), ("sit", 2.95, 3.0)]
-        rises = ((-.05, -.08, .02), (0, 0, 0)) if down else ((0, 0, 0), (-.05, -.08, .02))
-    held = {"sit": lambda k: _seated_hand(person, sat, posed[k]), "plant": lambda k: _leaning(posed[k], plant, trunk[0]), "lie": lambda k: _carried(posed[k], asleep, trunk[1]) if n else lie["arms"][0][:4],
-            "hover": lambda k: _hovering(posed[k], asleep, trunk[1], person.size)}
+    chest, back = (body.number[b] for b in ("spine_03", "spine_02"))
     out = Goals()
-    out.planted = planted
+    out.planted = np.zeros(COUNT + 1, bool)
+    plant = None if n else _planted(person, name, posed, trial[0])
+    stages, rises = _stages(name, n, trial, plant)
+    if plant:
+        out.planted[round(plant[3][0] * FPS):round(plant[3][1] * FPS) + 1] = True
+    held = {"sit": lambda k: _seated_hand(person, sat, posed[k]), "plant": lambda k: _leaning(posed[k], plant, chest),
+            "lie": lambda k: _carried(posed[k], asleep, back) if n else lie["arms"][0][:4], "hover": lambda k: _hovering(posed[k], asleep, back, person.size)}
     for k in range(COUNT + 1):
         t = k / FPS
         i = max(j for j, stage in enumerate(stages) if stage[1] <= t)
-        kind, _from, until = stages[i]
-        here = held[kind](k)
-        if t > until and i + 1 < len(stages):
-            there = held[stages[i + 1][0]](k)
-            part = (t - until) / (stages[i + 1][1] - until)
-            u = _ease((part - LIFTS * (kind == "plant")) / (1 - LIFTS))               # a palm is lifted before it goes, and comes to its place before it is put down
-            up = _ease((t - until) * FPS / LIFTED) * _ease((stages[i + 1][1] - t) * FPS / LIFTED)
-            wrist = here[0] + (there[0] - here[0]) * u + np.array(rises[i]) * person.size * (*[math.sin(math.pi * u) ** 2] * 2, up)
-            here = (wrist, mix(here[1], there[1], u), unit(here[2] * (1 - u) + there[2] * u), {b: mix(here[3][b], there[3][b], u) for b in here[3]})
-            out.free.append(True)
-        else:
-            out.free.append(kind == "hover")
+        here, between = held[stages[i][0]](k), t > stages[i][2] and i + 1 < len(stages)
+        if between:
+            here = _on_the_way(here, held[stages[i + 1][0]](k), stages[i], stages[i + 1], t, np.array(rises[i]) * person.size)
+        out.free.append(between or stages[i][0] == "hover")
         for row, value in zip((out.wrist, out.hand, out.side, out.digits), here):
             row.append(value)
     return out
@@ -331,45 +338,66 @@ def _hovering(posed, arm, i, size):
     return wrist, hand, unit(posed.turned[i] @ np.array((-.7, .3, 0.0)) + (0, 0, -.8)), digits                # the elbow hangs
 
 
+def _palms(person, name):
+    """The ways a palm may lie on the mattress, its fingers away from the body, and the places for each: (yaw, hand turn, digits, points from the wrist,
+    [wrist])."""
+    s = person.size
+    # getting up, the hand pushes off beside the hip or the ribs, near where it lay; sitting, it reaches back
+    down = name == "LieDown"
+    west, far_side = (.20, math.inf) if down else (-.04, person.pillow[1] - .15 * s)
+    for yaw in (-15.0, 15.0, 45.0) if down else (-75.0, -45.0, -15.0, 15.0):
+        hand = rot("z", yaw)
+        digits, height = drape_flat(person, hand)
+        shape = person.arms[0].digits_at(digits) @ hand.T
+        front = float(shape[:, 1].min())
+        rows = [y for y in np.arange(.02, .50, .05) * s + person.edge - front if y < far_side]
+        yield yaw, hand, digits, shape, [np.array((x, y, height)) for x in np.arange(west, .66, .06) * s for y in rows]
+
+
+def _borne(person, tops, wrist, start, stop):
+    """The keys between start and stop in which the arm reaches a wrist with ease, the longest run of them (None: too few)."""
+    easy = np.flatnonzero(np.linalg.norm(tops[start:stop + 1] - wrist, axis=1) < EASY * person.reach) + start
+    return max(np.split(easy, np.flatnonzero(np.diff(easy) > 1) + 1), key=len) if len(easy) >= 24 else None
+
+
+def _bearing(person, palm, looks, base, best):
+    """What it costs the arm to bear on a planted hand at some keys: palm (wrist, hand turn, digits, keys it bears); looks: (key, trunk, points, shoulder).
+    It stops where it is over the best."""
+    body, arm = person.body, person.arms[0]
+    wrist, hand, digits, span = palm
+    head = np.flatnonzero(body.of("Head") & (body.mesh == 0))[::6]
+    cost, total = base, None
+    for k, trunk, points, top in looks:
+        if cost >= best:
+            break
+        if not span[0] - EARLY <= k <= span[-1]:
+            continue
+        way = _leaning(trunk, (wrist, hand, digits), body.number["spine_03"])[2]
+        line = unit(wrist - top)
+        first = across(way, line)
+        sides = first * np.cos(ELBOWS)[:, None] + np.cross(line, first) * np.sin(ELBOWS)[:, None]
+        found = _cost(person, arm, top, np.tile(wrist, (SWIVELS, 1)), hand, sides, digits, trunk, points, head)[0]
+        before = 0.0 if total is None else (total[None] + TURNED * (ELBOWS[:, None] - ELBOWS[None]) ** 2).min(axis=1)       # the elbow goes from where it was
+        total = before + found + .25 * (ELBOWS / .7) ** 2
+        cost = base + float(total.min()) * 12 / len(span)
+    return cost
+
+
 def _planted(person, name, posed, bears):
     """The place on the mattress where the left hand carries the trunk, by what the arm has to do at every key it does: (wrist, hand turn, digits, (from,
     until) in seconds). It may bear for less than `bears` has it, where the arm is too short to reach the bed from an upright back."""
-    arm, body = person.arms[0], person.body
     start, stop = (round(t * FPS) for t in bears)
-    tops = np.array([pose.heads[arm.bones[0]] for pose in posed])
-    looks = [(k, body.skin(posed[k])) for k in range(start - EARLY, stop + 1, 12)]
-    head = np.flatnonzero(body.of("Head") & (body.mesh == 0))[::6]
-    s = person.size
-    # getting up, the hand pushes off beside the hip or the ribs, near where it lay; sitting, it reaches back
-    west, far_side = (.20, math.inf) if name == "LieDown" else (-.04, person.pillow[1] - .15 * s)
-    best = None
-    for yaw in (-15.0, 15.0, 45.0) if name == "LieDown" else (-75.0, -45.0, -15.0, 15.0):
-        hand = rot("z", yaw)                                              # palm down, the fingers away from the body
-        digits, height = drape_flat(person, hand)
-        shape = arm.digits_at(digits) @ hand.T
-        front = float(shape[:, 1].min())
-        for x, y in ((x, y) for x in np.arange(west, .66, .06) * s for y in np.arange(.02, .50, .05) * s + person.edge - front if y < far_side):
-            wrist = np.array((x, y, height))
-            easy = np.flatnonzero(np.linalg.norm(tops[start:stop + 1] - wrist, axis=1) < EASY * person.reach) + start
-            if len(easy) < 24 or (bed_under(person, shape + wrist) > SURFACE).any():
+    tops = np.array([pose.heads[person.arms[0].bones[0]] for pose in posed])
+    looks = [(k, posed[k], person.body.skin(posed[k]), tops[k]) for k in range(start - EARLY, stop + 1, 12)]
+    best = (math.inf,)
+    for yaw, hand, digits, shape, wrists in _palms(person, name):
+        for wrist in wrists:
+            span = _borne(person, tops, wrist, start, stop)
+            if span is None or (bed_under(person, shape + wrist) > SURFACE).any():
                 continue
-            span = max(np.split(easy, np.flatnonzero(np.diff(easy) > 1) + 1), key=len)
             base = 6.0 * (1 - (len(span) - 1) / (stop - start)) + abs(yaw - 15) * .004
-            cost, total = base, 0.0
-            for k, points in looks:
-                if best is not None and cost >= best[0]:
-                    break
-                if span[0] - EARLY <= k <= span[-1]:
-                    way = _leaning(posed[k], (wrist, hand, digits), body.number["spine_03"])[2]
-                    line = unit(wrist - tops[k])
-                    first = across(way, line)
-                    sides = first * np.cos(ELBOWS)[:, None] + np.cross(line, first) * np.sin(ELBOWS)[:, None]
-                    found = _cost(person, arm, tops[k], np.tile(wrist, (SWIVELS, 1)), hand, sides, digits, posed[k], points, head)[0]
-                    if np.ndim(total):                                    # the elbow goes from where it was at the last look
-                        total = (total[None] + TURNED * (ELBOWS[:, None] - ELBOWS[None]) ** 2).min(axis=1)
-                    total = total + found + .25 * (ELBOWS / .7) ** 2
-                    cost = base + float(total.min()) * 12 / len(span)
-            if best is None or cost < best[0]:
+            cost = _bearing(person, (wrist, hand, digits, span), looks, base, best[0])
+            if cost < best[0]:
                 best = cost, wrist, hand, digits, (span[0] / FPS, span[-1] / FPS)
     print("%s: the left hand planted at %.2f %.2f from %.2f to %.2f s, cost %.2f" % (name, *best[1][:2], *best[4], best[0]), flush=True)
     return best[1:]
@@ -615,8 +643,8 @@ def _tried(person, name, lie, asleep, trial):
 def _faded(pose, ends, k, name):
     """A pose near an end of a move brought into the pose the next clip begins with."""
     turns, hips, slides = pose
-    for (goal, far) in ((ends[0], k), (ends[1], COUNT - k)):
-        reach = END if goal is ends[0 if name == "LieDown" else 1] else END // 2
+    before, after = (END, END // 2) if name == "LieDown" else (END // 2, END)       # longer where it meets Sit
+    for goal, far, reach in ((ends[0], k, before), (ends[1], COUNT - k, after)):
         share = _ease(far / reach)
         if share >= 1.0:
             continue

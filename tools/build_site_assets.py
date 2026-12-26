@@ -109,6 +109,11 @@ def stand(rig):
     gp_clips.CLIPS["Idle"][0](rig, 0.0)
 
 
+def people_clips(g, key):
+    """The clips of one person: the group's, and lying down, sleeping and getting up for those who have a bed's clips."""
+    return g["clips"] + (g.get("sleep_clips", []) if key in g.get("sleepers", ()) else [])
+
+
 def build_people(g):
     import fresh_people
     import gp_clips
@@ -144,7 +149,7 @@ def build_people(g):
             else:
                 rig = kit_people.build_into(key, coll)
             rig.location = (0, 0, 0)
-            for clip in g["clips"] + (g.get("sleep_clips", []) if key in g.get("sleepers", ()) else []):
+            for clip in people_clips(g, key):
                 pose, frames = gp_clips.CLIPS[clip]
                 fresh_people.key_clip(rig, clip, pose, frames)
             stand(rig)
