@@ -68,7 +68,7 @@ PALM_ON = 0.004                        # metres a long hand's lowest palm point 
 CURLS = (-35.0, 25.0)                  # degrees a finger of a long hand may be straightened or bent to come down on what is under it
 BEYOND_KNUCKLE = (0.0, 70.0)           # and degrees its end may be bent further, past the knuckle's segment
 FINGER_ON = 0.0025                     # metres the lowest point of such a finger lies over it
-ROOT_DEEP = -0.003                     # metres its root may be in it
+ROOT_DEEP = -0.001                     # metres its root may be in it
 PAST_WRIST = 0.012                     # metres past the wrist joint from which a point is hand, not the joint that meets the arm
 UNCROSS = ((0.0, 0.0), (0.0, 0.025), (0.25, 0.0), (0.0, 0.05), (0.25, 0.04), (0.5, 0.03), (0.0, 0.09), (0.6, 0.08),
            (0.25, 0.09), (1.0, 0.08), (0.0, 0.13))   # (clear, metres up)
@@ -713,10 +713,19 @@ def _curl(rig, gp, found, body, which):
         return float(over.min()) if len(over) else np.inf
 
     deepest = min(ROOT_DEEP, gap((0.0, 0.0), root))                   # the root is the palm's: no deeper for the bend than it is without
-    base = 0.0                                    # (a thumb's root runs along the thigh's top, so only its end comes down)
+    def best(base):
+        return base, _most(lambda more: gap((base, more), end) >= FINGER_ON, BEYOND_KNUCKLE)
+
     if digit != "thumb":
-        base = _most(lambda bend: gap((bend, 0.0), rest) >= FINGER_ON and gap((bend, 0.0), root) >= deepest, CURLS)
-    return base, _most(lambda more: gap((base, more), end) >= FINGER_ON, BEYOND_KNUCKLE)
+        return best(_most(lambda bend: gap((bend, 0.0), rest) >= FINGER_ON and gap((bend, 0.0), root) >= deepest, CURLS))
+    tip = np.array(mine) & np.array([name.startswith(f"{digit}_03") or name.startswith(f"{digit}_04") for name in body.lead])
+
+    def cost(bends):                              # a thumb: every bend of its root is tried, for the one whose end lies nearest without anything in
+        height = gap(bends, tip)
+        inside = max(0.0, FINGER_ON - gap(bends, rest)) + max(0.0, deepest - gap(bends, root))
+        return 20.0 * inside + min(height, 0.05), abs(bends[0])
+
+    return min((best(float(base)) for base in range(-45, 26, 5)), key=cost)
 
 
 def _most(clear, between):
@@ -731,7 +740,8 @@ def _most(clear, between):
 
 
 def _palm_gap(rig, gp, found, body, side):
-    """Metres the lowest point of a sitting palm is over the thigh or lap straight below it."""
+    """Metres the lowest point of a sitting palm is over the thigh or lap straight below it; less where its thumb's root, which bulges under it,
+    would be in the lap (so that PALM_ON keeps that out too)."""
     rig[PROPERTY] = json.dumps(found)
     gp.reset(rig)
     gp.seated(rig, 0.0)
@@ -740,4 +750,7 @@ def _palm_gap(rig, gp, found, body, side):
     gap = gap[np.isfinite(gap)]
     if not len(gap):
         raise ValueError(f"{rig.name}: hand_{side} is not over the lap")
-    return float(gap.min())
+    root = body.points()[body.of(f"thumb_01_{side}")]
+    under = root[:, 2] - top_under(root, body.triangles(f"thigh_{side}", f"calf_{side}", "pelvis"))
+    under = under[np.isfinite(under)]
+    return float(min(gap.min(), under.min() + PALM_ON if len(under) else np.inf))

@@ -24,6 +24,7 @@ PALM = (-.005, .010)   # metres the lowest point of a sitting palm may be under,
 LAP = (.40, .66)       # where along the thigh, hip to knee, the middle of a resting palm lies: not at the belt or the belly
 DIGITS = ("thumb", "index", "middle", "ring")
 TIP_OVER = .012        # metres a fingertip may be over the leg or cloth under it; where nothing is under it, it hangs as it likes
+DROOP = .04            # metres down: what is further under a finger than this is not under it (the shin, past the knee)
 TIP_END = .008         # metres from a finger's far end that are its tip
 SPEED = .009           # metres a key: the most a hand, elbow or fingertip changes its speed from one key to the next in a move
 BEYOND = .045          # metres a vertex may move in a key more than the hips do (a turning head or reaching arm; the people's reach .058)
@@ -110,7 +111,8 @@ def lap_under(model, side, points, own):
 
 def over_lap(points, which, under):
     """How far each of the points `which` is over what is straight below it, where there is something."""
-    return [points[i][1] - top for i in which for top in [height_under(points[i], under)] if top is not None]
+    found = [points[i][1] - top for i in which for top in [height_under(points[i], under)] if top is not None]
+    return [gap for gap in found if gap <= DROOP]
 
 
 def digit(model, side, name):
