@@ -38,7 +38,7 @@ def posed(path, clip, key):
     return rig(path).pose(clip, key)
 
 
-TUCKS = {"HeadTuck": "Head", "BrimTuck": "Head", "TailTuck": "spine_03"}
+TUCKS = {"HeadTuck": "Head", "BrimTuck": "Head", "TailTuck": "spine_03", "HindShin_L": "HindUpper_L", "HindShin_R": "HindUpper_R"}
 
 
 class Skinned:
