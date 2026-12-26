@@ -9,7 +9,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import glbrig  # noqa: E402
-from peoplerig import GREYS, ROOT, TAILED, Skinned, tail_points  # noqa: E402
+from peoplerig import GREYS, ROOT, TAILED, Skinned, strips, tail_points  # noqa: E402
 from test_people_transitions import pressed_points, pressed_share  # noqa: E402
 
 CELL = .006                 # metres between the level lines of sight
@@ -22,8 +22,7 @@ SHOWN = .0010               # square metres of such paint that may come into vie
 ALIKE = {"cream": "paper"}  # the two stripes of the Robed One's gown and drape: one cloth, whichever of them ends up over the other
 NORDICS = [f"GP_Nordic_{n:02}" for n in range(1, 10)]
 MORE = {"GP_Nordic_04": .0013,        # the robe's own greens settling onto the seat, nearly all where nothing was (12 cm2)
-        "GP_Nordic_09": .0015,        # the coat's hem moves forward of the seat and its own white shows where the blue hem was (14 cm2)
-        "GP_Shadow_06": .0012}        # black on black behind the plume's root
+        "GP_Nordic_09": .0015}        # the coat's hem moves forward of the seat and its own white shows where the blue hem was (14 cm2)
 DRAWN = .010                # metres the pressing moves a face that it draws into view; a leg that a lifted skirt uncovers stays where it is
 MOMENTS = (("Sit", 0.0), ("SitDown", .55), ("SitDown", .75), ("StandUp", .35))         # clips and how far through them
 
@@ -65,7 +64,7 @@ def hips(model, pose):
 
 def hidden_standing(model, over=frozenset()):
     """The faces near the hips that no level look from around shows, standing. over: points of parts that hide nothing for this (a tail, which
-    moves aside to sit: the hide behind it is the body's own, seen whenever it does)."""
+    moves aside to sit: the hide behind it is the body's own, seen whenever it does; a loose strip, which is turned whole)."""
     pose = model.pose("Idle", 0)
     points = model.skinned(pose)
     looked = [number for number, face in enumerate(model.faces) if face[0] not in over]
@@ -120,6 +119,8 @@ class SeatPaint(unittest.TestCase):
             model = Skinned(ROOT / "site" / "models" / f"{pid}.glb", 0)
             model.mesh_number = 0
             over = tail_points(model) if pid in TAILED else frozenset()
+            if pid.startswith("GP_Shadow_"):
+                over = frozenset().union(*strips(model))                  # turned whole beside the chair, each shows its own paint
             for (clip, part, side), area in uncovered(model, over).items():
                 with self.subTest(pid, clip=clip, part=part, side=side):
                     self.assertLessEqual(area, MORE.get(pid, SHOWN))

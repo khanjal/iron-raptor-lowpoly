@@ -121,6 +121,15 @@ def tail_points(model):
     return {i for i, bone in enumerate(model.lead) if bone.startswith("tail_")}
 
 
+STRIP_POINTS = 120      # a loose strip of a Shadow is a surface of no more points than this, held by one bone
+
+
+def strips(model):
+    """The points of each of those strips."""
+    found = surfaces(model, lambda i: tuple(round(c, 5) for c in model.points[i]))
+    return [group for group in found if len({model.lead[i] for i in group}) == 1 and len(group) <= STRIP_POINTS]
+
+
 def surfaces(model, key):
     """The connected surfaces of the faces, as sets of vertex numbers; key(i) says which vertices are one."""
     root = {}

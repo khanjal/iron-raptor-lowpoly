@@ -15,6 +15,7 @@ import grey_seat
 PALM_ON = 0.004                # metres a palm's lowest point lies over the thigh
 TILT, ROLL = 2, grey_seat.THUMB_ROLL      # degrees the hand points down along the thigh, and is rolled, its thumb's side up
 CURLS = (-30.0, 18.0)          # degrees a finger may be straightened or bent
+BACK_IN = 0.008                # metres the trunk may be in the backrest
 FINGER_IN = -0.002             # metres a finger may lie in what is under it
 
 
@@ -58,6 +59,10 @@ def _bad(rig, gp, found, arms):
         for side in "lr":
             into, leg = arms.depth(side)
             worst = max(worst, into, leg - gp_seat.LEG_DEEP + gp_seat.BELLY)
+        points = arms.body.points()[arms.body.of("spine_02", "spine_01", "pelvis")]
+        behind = points[(np.abs(points[:, 0]) < gp_seat.SEAT_HALF) & (points[:, 2] > 0.6) & (points[:, 2] < gp_seat.BACK_TOP), 1]
+        if len(behind):
+            worst = max(worst, float(behind.max()) + found["chair"] - gp_seat.BACKREST_FACE - BACK_IN + gp_seat.BELLY)
         if worst > gp_seat.BELLY:
             break
     return worst

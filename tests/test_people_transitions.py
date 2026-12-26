@@ -14,7 +14,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import glbrig  # noqa: E402
 from fastskin import Skinning  # noqa: E402
-from peoplerig import PEOPLE, ROOT, TAILED, Skinned, surfaces, tail_points  # noqa: E402
+from peoplerig import PEOPLE, ROOT, TAILED, Skinned, strips, tail_points  # noqa: E402
 from test_people_feet import foot_faults  # noqa: E402
 
 FOLDER = os.environ.get("LOWPOLY_PEOPLE_GLB")
@@ -46,7 +46,6 @@ SINK_MORE = {"GP_Shadow_04": .0001}         # a tenth of a millimetre over the c
 ALIENS = ("GP_Reptilian_", "GP_Shadow_")
 PALM_UP = .030          # metres an alien's palm may be over its thigh
 PALMS_APART = .020      # and its two palms' heights may differ
-STRIP_POINTS = 120      # a loose strip is a surface of no more points than this, held by one bone
 STRIP_KEPT = .9         # what is left of its length and area sitting
 RESTS_RISING = ("GP_Shadow_04",)            # gets up as it sat down, backwards: it rests a moment where its hips leave the seat
 SLOW_RISE = {"GP_Reptilian_06": .0007}      # metres a key, the least its hips go getting up
@@ -596,10 +595,8 @@ class PeopleTransitions(unittest.TestCase):
                 continue
             model = surface.model
             seated = surface.corners("Sit", 0)
-            found = surfaces(model, lambda i: tuple(round(c, 5) for c in model.points[i]))
-            strips = [group for group in found if len({model.lead[i] for i in group}) == 1 and len(group) <= STRIP_POINTS]
             shrunk = []
-            for group in strips:
+            for group in strips(model):
                 faces = [f for f in model.faces if f[0] in group]
                 before, after = (sum(area([at[i] for i in f]) for f in faces) for at in (model.points, seated))
                 long = [max(math.dist(at[i], at[j]) for i in group for j in group) for at in (model.points, seated)]

@@ -1,4 +1,4 @@
-"""A tail sitting. It has a chain of bones of its own, tail_01 to tail_06 from the hips, so that it keeps its length as it moves: at rest they turn
+"""A tail sitting. It has a chain of bones of its own, tail_01 to tail_08 from the hips, so that it keeps its length as it moves: at rest they turn
 with the pelvis and the tail is as modelled. Straight behind, it would run through the backrest of any chair (the calves stand 4.5 cm from the seat's
 edge), so for sitting its joints turn to carry it off the hips to the sitter's left, over the side of the seat past the backrest's post, and onto the
 floor, curled forward.
@@ -15,12 +15,13 @@ from mathutils import Matrix, Vector
 
 MARK = "seat_tail"
 LINE = "tail_line"
-BONES = tuple(f"tail_{n:02}" for n in range(1, 7))
+BONES = tuple(f"tail_{n:02}" for n in range(1, 9))
 SEAT_TOP = 0.45
 SINK = 0.004                   # metres its underside goes into the seat
 SIDE = 0.21                    # half the seat's width
-OUT = 0.07                     # metres it passes outside the seat's side edge
+OUT = 0.08                     # metres it passes outside the seat's side edge
 BACK = 0.155                   # behind the chair's middle, at most: the backrest's face is 0.17 behind it
+MARGIN = 0.02                  # and what grows on it stands out this much further than its rings
 FLOOR_GAP = 0.006
 
 
@@ -84,13 +85,23 @@ def weigh(skin, marked, rows):
 
 def _seated_way(root, radius, depth, chair_y):
     """The line (rig space times scale: world) a sitting tail follows from its root: fixed corners beside the seat."""
-    y = chair_y + BACK - radius[2]       # as far back as the backrest lets it: hanging arms stay in front of it, standing
+    y = chair_y + BACK - MARGIN - max(radius[1:len(radius) // 2])   # as far back as the backrest lets it: hanging arms stay in front, standing
     on = SEAT_TOP + depth[2] - SINK
     low = radius[-3] + FLOOR_GAP
     far = SIDE + OUT + radius[3]
-    return [root, Vector((0.10, y, max(on, root.z - 0.02))), Vector((SIDE, y, on + 0.01)), Vector((far, y, SEAT_TOP - 0.01)),
+    return [root, Vector((0.10, y, max(on, root.z - 0.02))), Vector((SIDE, y, on + 0.01)), Vector((SIDE + OUT, y, on)), Vector((far + 0.03, y, SEAT_TOP - 0.05)),
             Vector((far + 0.07, y - 0.01, 0.20)), Vector((far + 0.09, y - 0.09, low)), Vector((far + 0.06, y - 0.30, low)),
             Vector((far - 0.02, y - 0.55, low)), Vector((far - 0.10, y - 0.80, low)), Vector((far - 0.40, y - 1.60, low))]
+
+
+def _on_way(way, lengths, long):
+    """Where the joints of bones `long` sit, each on the way and its bone's length from the one before."""
+    out, s = [way[0]], 0.0
+    for length in long:
+        while (_at(way, lengths, s) - out[-1]).length < length:
+            s += 0.002
+        out.append(_at(way, lengths, s))
+    return out
 
 
 def pose(rig, share, chair_y):
@@ -113,8 +124,7 @@ def pose(rig, share, chair_y):
     root = world @ rig.pose.bones[BONES[0]].head
     way = _seated_way(root, widths, [d * scale for d in depths], chair_y)
     way_lengths = _along(way)
-    steps = _along(places)
-    seated = [_at(way, way_lengths, s * scale) for s in steps]
+    seated = _on_way(way, way_lengths, [(b - a).length * scale for a, b in zip(places, places[1:])])
     for k, name in enumerate(BONES):
         pb = rig.pose.bones[name]
         head, tip = world @ pb.head, world @ pb.tail

@@ -17,11 +17,17 @@ ROOT_IN = 0.07                        # metres of its root that may be in the bo
 IN_BODY = 0.015                       # metres the rest of it may be
 
 
+def _spread(faces, world, steps=5):
+    """Points all over triangles, not at their corners alone: a long strip can pass through a backrest between two of them."""
+    a, b, c = (world[faces[:, k]] for k in range(3))
+    return np.concatenate([a + (b - a) * i / steps + (c - a) * j / steps for i in range(steps + 1) for j in range(steps + 1 - i)])
+
+
 def strips(rig):
-    """The vertex numbers (over all the rig's meshes in turn) of each loose surface that is trailing cloth from end to end."""
+    """The vertex numbers (over all the rig's meshes in turn) of each loose surface that is cloth that hangs or trails from end to end."""
     found, start = [], 0
     for obj in clip_kit._meshes(rig):
-        marked = set(obj.get(gp_seat.TRAILS, ()))
+        marked = set(obj.get(gp_seat.TRAILS, ())) | set(obj.get(gp_seat.HEMS, ()))
         near = {i: set() for i in range(len(obj.data.vertices))}
         for edge in obj.data.edges:
             a, b = edge.vertices
@@ -69,7 +75,9 @@ def turned(rig, body, world, chair, move):
         pivot = points[np.argsort(away)[:4]].mean(axis=0)
         side = 1.0 if points[:, 0].mean() >= 0 else -1.0
         move[group] = 0.0
-        if not _in_chair(points, chair):
+        faces = body.faces[np.isin(body.faces, group).all(axis=1)]
+        spread = _spread(faces, world)
+        if not _in_chair(spread, chair):
             continue
         turns = []
         for yaw, pitch in angles:
@@ -78,9 +86,10 @@ def turned(rig, body, world, chair, move):
         best = None
         for _cost, _yaw, _pitch, turn in sorted(turns, key=lambda t: t[:3]):
             there = (points - pivot) @ turn.T + pivot
-            bad = _in_chair(there, chair)
+            over = (spread - pivot) @ turn.T + pivot
+            bad = _in_chair(over, chair)
             if not bad:
-                free = there[np.sqrt(((there - pivot) ** 2).sum(axis=1)) > ROOT_IN]
+                free = over[np.sqrt(((over - pivot) ** 2).sum(axis=1)) > ROOT_IN]
                 bad = int(gp_seat.buried(free, trunk) > IN_BODY)
             if best is None or bad < best[0]:
                 best = bad, there
