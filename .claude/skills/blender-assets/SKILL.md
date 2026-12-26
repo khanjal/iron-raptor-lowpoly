@@ -208,6 +208,7 @@ Loops, reset, extremes, joints and size of motion: "Animation".
   | paws in walk, trot, run (`tests/test_paw_slide.py`): large / small / cats | 10, 5, 1 / 10, 5, 2 mm | 10, 5, 2 mm |
   | bear and deer (`tests/test_wild_clips.py`) | 1 mm under | 10 mm |
 
+- **A hand, a head or a back that rests on something is solved for each body**, not keyed once and corrected: find the place by what touches (palm on the cloth, each finger bent until it meets it), then the arm to it, then test every key between. One shared pose with corrections left hands 70 mm in a mattress and fingers standing in the air. Look for jumps too: a bone rolled about its own length by another clip must be unrolled over many keys (`art/scripts/lie_moves.py`).
 - **Legs that gather are measured against each other** on every clip: at most 10 mm of one inside another (`tests/test_planted_feet.py`; `python -m tests.test_planted_feet` prints every quadruped; its `KNOWN` list holds older clips to fix). A side strip shows neither this (a front leg 20 mm through a hind one) nor a hoof 26 mm up.
 - **A tail passes through no leg, in any frame**: swing a hanging tail less and carry it higher (`quadruped_rig.tail_carry`; `tests/test_tails_and_hooves.py`).
 - **No limb passes through another**, at any key or half way to the next, for every pair (`tests/alienlimbs.py`). Key a fast clip at the file's own rate, or the guessed keys between dip the feet.

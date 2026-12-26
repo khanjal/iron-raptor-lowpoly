@@ -22,7 +22,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SECONDS = {
     "test_roadside": 220, "test_planted_feet": 110, "test_planted_feet_rest": 110, "test_vehicle_seams": 180, "test_people_hair": 100, "test_people_hair_rest": 80, "test_people_cloth_coats": 140, "test_people_hanging": 70,
     "test_people_transitions_rest": 130, "test_farm_clips": 110, "test_food_glb": 100, "test_reptilian": 100, "test_ship_interior": 89,
-    "test_people_transitions": 70, "test_check_site": 60,
+    "test_people_lie": 197, "test_people_transitions": 70, "test_check_site": 60,
     "test_alien_signal": 59, "test_alien_watcher": 44, "test_sea_life": 34, "test_alien_insectoid": 33,
     "test_alien_synthetic": 30, "test_people_feet": 28, "test_people_cloth": 27, "test_school_contact": 27, "test_people_neck": 25,
     "test_alien_crawler": 19, "test_paw_slide": 19, "test_people_feet_rest": 19, "test_vehicle_flat_parts": 18, "test_alien_energy": 17,

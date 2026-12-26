@@ -12,7 +12,6 @@ from test_people_moves import scale_of, soles  # noqa: E402
 from test_people_skirts import pierced  # noqa: E402
 
 RUNS = ("Jog", "PlayerWalk", "Run", "Sprint")
-PASSING = .01            # metres: rolling over to get up, a hand may pass close by the head (and a hat pushed over the face), but not touch it
 
 
 def of_hands(model):
@@ -53,7 +52,7 @@ class PeopleArms(unittest.TestCase):
                 with self.subTest(asset["id"], clip=clip):
                     keys = model.model.keys(clip)
                     nearest = min(nearest_hand_to_head(model, clip, k) for k in range(0, keys, max(1, keys // 16)))
-                    self.assertGreater(nearest, PASSING if clip == "GetUp" else .05, "a hand at the face")
+                    self.assertGreater(nearest, .05, "a hand at the face")
 
     def test_a_running_hand_stays_below_the_shoulder(self):
         for asset, model in self.people:

@@ -89,7 +89,7 @@ def campaign_hat(colour="hat_brown", band="gold"):
 
     def draw(f, head, worn=piece.draw):
         worn(f, head)
-        f.s.nap = f.s.layer                  # lying down, it slides over the eyes (people_tuck)
+        f.s.nap = 16.0                       # degrees it is tipped over the eyes, lying down (people_tuck)
 
     return replace(piece, draw=draw)
 

@@ -38,6 +38,9 @@ def posed(path, clip, key):
     return rig(path).pose(clip, key)
 
 
+TUCKS = {"HeadTuck": "Head", "BrimTuck": "Head", "TailTuck": "spine_03"}
+
+
 class Skinned:
     """One mesh of a GLB (each outfit is a mesh): welded points with all their weights, triangles and each one's palette swatch. glTF axes: +y up, +z
     the front."""
@@ -62,7 +65,7 @@ class Skinned:
             index = [i[0] for i in glbrig.accessor(doc, binary, prim["indices"])]
             self.faces += [(ids[index[i]], ids[index[i + 1]], ids[index[i + 2]]) for i in range(0, len(index), 3)]
             self.swatches += [PALETTE[int(uvs[index[i]][1] * GRID) * GRID + int(uvs[index[i]][0] * GRID)] for i in range(0, len(index), 3)]
-        # HeadTuck and TailTuck carry a hat or a tail of hair out of the pillow's way (art/scripts/people_tuck.py); they are the head's and the chest's in every other way
+        # the tucks carry a hat, its brim or a tail of hair out of the pillow's way (art/scripts/people_tuck.py); they are the head's and the chest's otherwise
         self.lead = [self._leader(skin) for skin in self.held]
         self.world = {name: self._world(joint, self.model.parent) for name, joint in zip(self.model.names, self.model.joints)}
 
@@ -75,7 +78,7 @@ class Skinned:
         """The bone with the largest share of a point."""
         shares = {}
         for bone, weight in skin:
-            name = self.model.names[bone].replace("HeadTuck", "Head").replace("TailTuck", "spine_03")
+            name = TUCKS.get(self.model.names[bone], self.model.names[bone])
             shares[name] = shares.get(name, 0.0) + weight
         return max(shares, key=shares.get)
 

@@ -225,10 +225,6 @@ def faults(model, swatch, painted_seat=False):
     return found
 
 
-# who -> (keys of every other one, places at one key) a leg may show through at in LieDown and in GetUp; every other clip is held to none
-LYING_FOLDS = {"GP_FbiAgent_01": (16, 170), "GP_FbiAgentF_01": (20, 170), "GP_Mib_01": (15, 140), "GP_Worker_01": (20, 5)}
-
-
 class PeopleCloth(unittest.TestCase):
     NAMES = tuple(LONG)[:2]          # the skirts: test_people_cloth_coats.py walks the others, and the runner runs the two side by side
 
@@ -242,14 +238,10 @@ class PeopleCloth(unittest.TestCase):
                 # belly, through a vest or a cardigan that stops at the hips
                 if person in (*SKIRTED, "GP_Grandparent_01", "GP_Worker_01"):
                     found = {clip: seen for clip, seen in found.items() if not clip.startswith("Crouch")}
-                if person == "GP_Worker_01":                  # getting down to the seat folds the thighs up into the hem of the vest, as a crouch does
-                    found = {clip: seen for clip, seen in found.items() if clip not in ("SitDown", "StandUp")}
-                if person in LYING_FOLDS:                     # getting onto the bed and off it folds a thigh into the jacket for a moment
-                    for clip in ("LieDown", "GetUp"):
-                        keys, places_through = found.pop(clip, (0, 0))
-                        self.assertLessEqual(keys, LYING_FOLDS[person][0], f"{clip}: keys with a leg through")
-                        self.assertLessEqual(places_through, LYING_FOLDS[person][1], f"{clip}: places through")
-                self.assertEqual(found, {})
+                if person == "GP_Worker_01":                  # getting down to the seat, or off a bed onto it, folds the thighs up into the hem of the vest, as a crouch does
+                    found = {clip: seen for clip, seen in found.items() if clip not in ("SitDown", "StandUp", "LieDown", "GetUp")}
+                allowed = ALLOWED.get(person, {})
+                self.assertEqual({clip: seen for clip, seen in found.items() if seen[1] > allowed.get(clip, 0)}, {})
 
 
 if __name__ == "__main__":

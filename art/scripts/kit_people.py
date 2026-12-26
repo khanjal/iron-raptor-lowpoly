@@ -146,7 +146,7 @@ def add_mesh(recipe, name, coll, rig, **options):
     figure = dress(recipe, **options)
     grow = HEAD_SIZE[recipe["base"]]
     figure.s.grow_head(grow)
-    people_tuck.add(rig, figure, recipe["pieces"], grow)
+    people_tuck.add(rig, figure, recipe["pieces"])
     humanoid_rig.add_eyes(rig, fresh_people.grown_eyes(figure.eyes, grow))
     people_lids.bones(rig, figure.lids, grow)
     humanoid_rig.add_hand_slots(rig)
