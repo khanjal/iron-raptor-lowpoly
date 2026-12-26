@@ -92,6 +92,8 @@ def solved(rig, gp):
 def body(rig):
     """The rig's bones and skin, its skirts and coats pressed as they are sitting and lying, in the world's metres."""
     skin = gp_seat.Body(rig, cuts=1)
+    skin.press(0.0)
+    upright = skin.skin.co[:, :3].copy()
     skin.press(1.0)
     s = rig.scale.x
     bones = rig.data.bones
@@ -99,8 +101,23 @@ def body(rig):
     parents = [names.index(b.parent.name) if b.parent else -1 for b in bones]
     if any(parent >= i for i, parent in enumerate(parents)):
         raise ValueError("a bone comes before its parent")
-    return lie_body.Body(names, parents, [b.head_local * s for b in bones], skin.skin.co[:, :3] * s, skin.skin.index, skin.skin.weight, skin.faces, skin.mesh_faces,
-                         () if "hair" in people_tuck.read(rig, s) else people_tuck.BONES, skirts(rig))
+    found = lie_body.Body(names, parents, [b.head_local * s for b in bones], skin.skin.co[:, :3] * s, skin.skin.index, skin.skin.weight, skin.faces,
+                          skin.mesh_faces, () if "hair" in people_tuck.read(rig, s) else people_tuck.BONES, skirts(rig))
+    hair, cloth = loose_points(rig)
+    if hair or cloth:
+        found.mark_loose(hair, cloth, upright * s)
+    return found
+
+
+def loose_points(rig):
+    """The numbers of the hair and the hanging cloth that a rig's meshes mark for a lying shape of their own (lie_cloth.py): of all meshes, in turn."""
+    hair, cloth, start = [], [], 0
+    for obj in clip_kit._meshes(rig):
+        if LYING in (obj.data.shape_keys.key_blocks if obj.data.shape_keys else ()) and "lie_hair" in obj:
+            hair += [start + i for i in obj["lie_hair"]]
+            cloth += [start + i for name in (gp_seat.TRAILS, gp_seat.HEMS) for i in obj.get(name, [])]
+        start += len(obj.data.vertices)
+    return hair, cloth
 
 
 def skirts(rig):
@@ -236,7 +253,7 @@ def record(rig, gp, who):
     data = json.loads(DATA.read_text(encoding="utf-8")) if DATA.exists() else {}
     data[who] = {"surface": lie_sleep.SURFACE, "pillow": lie_sleep.PILLOW, "edge": round(-kept.person.edge, 3), "lie": round(float(kept.lie["hip"][1]), 3),
                  "head": round(head, 3), "feet": round(-feet, 3), "top": round(top, 3), "cover": over}
-    if kept.person.body.skirt:
+    if kept.person.body.settled is not None:
         data[who]["shape"] = LYING
     data["_about"] = ABOUT
     DATA.write_text(json.dumps(dict(sorted(data.items(), key=lambda item: (item[0] != "_about", item[0]))), indent=1) + "\n", encoding="utf-8", newline="\n")

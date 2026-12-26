@@ -237,7 +237,8 @@ BUILD = {
     "people": {"kind": "people", "clips": ["Idle", "Walk", "WalkFast", "Jog", "PlayerWalk", "Run", "Sprint", "Sit", "Look", "Crouch", "CrouchWalk", "CrouchCarry", "Carry", "CarryWalk", "CarryOne", "SitDown", "StandUp"],
                    # the people who lie down and sleep (gp_lie.py)
                    "sleep_clips": ["LieDown", "Sleep", "GetUp"],
-                   "sleepers": ["farmer", "sheriff", "farmer_kid", "waitress", "farmer_spouse", "grandparent", "worker", "deputy", "fbi_agent", "fbi_agent_f", "mib"],
+                   "sleepers": ["farmer", "sheriff", "farmer_kid", "waitress", "farmer_spouse", "grandparent", "worker", "deputy", "fbi_agent", "fbi_agent_f", "mib",
+                                "nordic", "nordic_pilot", "nordic_robed"],
                    "people": {"farmer": "GP_Farmer_01", "sheriff": "GP_Sheriff_01", "farmer_kid": "GP_FarmerKid_01", "waitress": "GP_Waitress_01", "grey": "GP_Grey_01",
                            "farmer_spouse": "GP_FarmerSpouse_01", "grandparent": "GP_Grandparent_01", "worker": "GP_Worker_01", "deputy": "GP_Deputy_01",
                            "fbi_agent": "GP_FbiAgent_01", "fbi_agent_f": "GP_FbiAgentF_01", "mib": "GP_Mib_01",

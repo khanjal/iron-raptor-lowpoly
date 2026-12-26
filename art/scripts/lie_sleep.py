@@ -10,6 +10,7 @@ import math
 import numpy as np
 
 import lie_body
+import lie_cloth
 import lie_skirt
 from lie_body import DIGITS, LYING, SIDES, across, rot, unit
 
@@ -238,6 +239,8 @@ def sleeping(person):
     _lay_legs(person, st)
     if person.body.skirt:
         lie_skirt.settle(person.body, person.with_legs(st)[2], SURFACE)
+    elif person.body.loose.any():
+        lie_cloth.settle(person.body, person.with_legs(st)[2], SURFACE, PILLOW)
     posed = person.with_legs(st)[2]
     points = person.body.skin(posed)
     st["arms"] = [_left_on_bed(person, posed, points), _right_on_belly(person, st, posed, points)]
@@ -246,7 +249,7 @@ def sleeping(person):
 
 def _first(person, *starts):
     body = person.body
-    return body.of(*starts) & (body.mesh == 0) & ~body.worn
+    return body.of(*starts) & (body.mesh == 0) & ~body.worn & ~body.loose
 
 
 def _legs_ahead(person, st):
@@ -268,7 +271,8 @@ def _lay_back(person, st):
     """Hips and shoulder blades down on the mattress."""
     body = person.body
     bottom = body.of("pelvis", "thigh") & (body.points[:, 2] > body.heads[body.number["pelvis"], 2] - .12 * person.size)      # a skirt goes with the thighs
-    back = body.of("spine", "clavicle") & ~body.worn
+    bottom &= ~body.loose
+    back = body.of("spine", "clavicle") & ~body.worn & ~body.loose
 
     def blades(lean):
         st["lean"] = lean
@@ -313,7 +317,7 @@ def _lay_legs(person, st):
     posed = body.pose(person.trunk(st), st["hip"])
     for n, (side, sgn) in enumerate(SIDES):
         leg, joint = person.legs[n], body.head_of(posed, f"thigh_{side}")
-        calf, heel = body.of(f"calf_{side}") & ~body.cloth, body.of(f"foot_{side}", f"ball_{side}")
+        calf, heel = body.of(f"calf_{side}") & ~body.cloth & ~body.hair, body.of(f"foot_{side}", f"ball_{side}")
         best = None
 
         def put(lift, bent, toes, n=n, sgn=sgn, leg=leg, joint=joint):

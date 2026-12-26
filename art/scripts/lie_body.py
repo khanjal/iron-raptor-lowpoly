@@ -119,6 +119,25 @@ class Body:
         self.masks = {}
         self.skirt, self.settled = skirt, None
         self.cloth = np.isin(np.arange(len(points)), list(skirt["tags"]) if skirt else [])
+        self.hair = np.zeros(len(points), dtype=bool)           # hair and cloth that nothing rests on: they give way (mark_loose, lie_cloth.py)
+        self.loose = self.hair.copy()
+        self.upright = points
+
+    def mark_loose(self, hair, cloth, upright):
+        """Which points are hair and which hanging cloth, and where all of them are when not pressed for sitting."""
+        ids = np.arange(len(self.points))
+        self.hair = np.isin(ids, list(hair))
+        loose_cloth = np.isin(ids, list(cloth))
+        self.loose, self.cloth, self.upright = self.hair | loose_cloth, self.cloth | loose_cloth, upright
+
+    def middle_y(self, numbers):
+        """The middle, front to back, of the body at rest at the height of each of some points."""
+        solid = ~self.loose & self.of("pelvis", "spine", "thigh", "calf")
+        z, y = self.upright[solid, 2], self.upright[solid, 1]
+        steps = np.arange(z.min(), z.max() + .05, .05)
+        middles = [(y[np.abs(z - at) < .06].max() + y[np.abs(z - at) < .06].min()) / 2 if (np.abs(z - at) < .06).any() else float("nan") for at in steps]
+        good = ~np.isnan(middles)
+        return np.interp(self.upright[numbers, 2], steps[good], np.asarray(middles)[good])
 
     def of(self, *starts):
         """Which points are led by a bone whose name starts so."""

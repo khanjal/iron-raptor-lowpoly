@@ -213,10 +213,10 @@ def trunk_states(person, name, lie, way):
     """The state at every key of a move, on the bed all the way."""
     keys = KEYS[name](person, sitting(person), lie, way)
     body = person.body
-    first = (body.mesh == 0) & ~body.worn
-    masks = {"seat": body.of("pelvis", "thigh"), "head": body.of("Head", "Eye", "neck") & first,
+    first = (body.mesh == 0) & ~body.worn & ~body.loose
+    masks = {"seat": body.of("pelvis", "thigh") & ~body.loose, "head": body.of("Head", "Eye", "neck") & first,
              "upper": body.of("spine", "clavicle", "upperarm", "Head", "neck") & first,
-             "legs": [body.of(f"calf_{s}", f"foot_{s}", f"ball_{s}") for s, _ in SIDES]}
+             "legs": [body.of(f"calf_{s}", f"foot_{s}", f"ball_{s}") & ~body.loose for s, _ in SIDES]}
     masks["upper"] &= ~body.of("upperarm")
     head_x = head_place(person, lie)[0]
     states = [tracked(keys, k / FPS) for k in range(COUNT + 1)]
