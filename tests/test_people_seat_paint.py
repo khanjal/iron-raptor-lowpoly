@@ -100,6 +100,7 @@ class SeatPaint(unittest.TestCase):
         self.assertGreater(after, .9 * before)
 
     def test_no_hidden_paint_comes_into_view_sitting(self):
+        """Only the Greys so far: GP_FarmerSpouse_01, GP_Nordic_07 and GP_Nordic_09 still have the fault, GP_FbiAgentF_01 and GP_Nordic_04 slightly (NOTES.md)."""
         for pid in GREYS:
             model = Skinned(ROOT / "site" / "models" / f"{pid}.glb", 0)
             model.mesh_number = 0

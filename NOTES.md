@@ -960,7 +960,7 @@ dense cores and strings along coasts. Names, origins and heights are as before; 
 
 - **Hands lie on the thighs, palm down** (`grey_seat.lap_hands`; places in `fresh_people.LAPS`). Each finger is then bent until it lies on what is under it (`grey_seat._curl`).
 - **On the way down and up a hand is kept in its thigh's own frame** (`grey_moves.py`: how far along it, how far off it, which way round), not in the room's. Moved in a straight line through the room, hand and forearm went through the thigh that rose under them.
-- **The worker hops** (`grey_moves.DOWN_HOP`, `UP_HOP`). At 1.15 m the seat is higher than its hips, so it bends, takes the seat's edge in both hands, pushes off and lands; lowering the hips slid it through the air.
+- **The worker hops** (`grey_moves.DOWN_HOP`, `UP_HOP`). At 1.15 m its hips stand hardly higher than they sit, so it bends, takes the seat's edge in both hands, pushes off and lands; lowering the hips slid it through the air.
 - **The elder's robe** is opened out at the hips in `Seated` (`grey_seat.unfold_robe`).
 - **The medic wears a hip-length jacket over trousers** instead of the knee-length coat, whose walls went through each other at the bent hip. Colors, stripe, cuffs and collar are as before.
 - **A jacket or belt over the seat is not pressed with it** (`rig["worn_over"]`, `grey_seat.under_worn`): only the trousers or skin under it is. The same paint pulled out by the pressing shows on `GP_FarmerSpouse_01`, `GP_Nordic_07` and `GP_Nordic_09` (150 to 230 cm2) and a little on `GP_FbiAgentF_01` and `GP_Nordic_04` (12 to 19); not fixed yet.

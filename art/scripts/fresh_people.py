@@ -441,7 +441,7 @@ CAST = {
 }
 
 
-# where each Grey's long hands lie, sitting (gp_seat._lap_hands): the degrees the trunk leans, then left and right as (how far along the thigh the
+# where each Grey's long hands lie, sitting (grey_seat.lap_hands): the degrees the trunk leans, then left and right as (how far along the thigh the
 # wrist is, how far out, which way the elbow turns (+ back), degrees the hand tips; 0: along the thigh, the fingers curled onto it)
 LAPS = {
     "grey": (8, ((0.41, 0.035, 0.7, 0), (0.41, 0.035, -0.7, 0))),
