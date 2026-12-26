@@ -8,6 +8,7 @@ listed in mesh["seat_tail"].
 """
 
 import json
+import math
 
 import bpy
 import numpy as np
@@ -24,7 +25,6 @@ BACK = 0.155                   # behind the chair's middle, at most: the backres
 MARGIN = 0.02                  # and what grows on it stands out this much further than its rings
 FLOOR_GAP = 0.006
 ROUNDS = 3                     # times the corners of the seated way are cut: a joint passing a sharp one would jump
-NEAR_FLOOR = 0.3               # how soon before the floor a falling bone starts to level out (of its length, as a slope)
 
 
 def _along(points):
@@ -118,10 +118,43 @@ def _on_way(way, lengths, long):
     return out
 
 
-def _over(a, b, soft):
-    """The larger of a and b, the turn from one to the other rounded over `soft`; never less than either."""
-    near = max(0.0, soft - abs(a - b))
-    return max(a, b) + (near * near / (4.0 * soft) if soft > 0.0 else 0.0)
+def _swung(now, want, share):
+    """A direction `share` of the way from one to another, its bearing and its rise each on their own: the tail swings out sideways, and never dips
+    under both the ways it goes between (the shortest turn would send it through the floor on the way)."""
+    a, b = math.atan2(now.x, now.y), math.atan2(want.x, want.y)
+    bearing = a + ((b - a + math.pi) % (2.0 * math.pi) - math.pi) * share
+    low, high = (math.asin(max(-1.0, min(1.0, v.z))) for v in (now, want))
+    rise = low + (high - low) * share
+    return Vector((math.sin(bearing) * math.cos(rise), math.cos(bearing) * math.cos(rise), math.sin(rise)))
+
+
+def turns(root, hips, rows, scale, share, chair_y):
+    """For each bone of the tail in turn, the turn (world) from where it then is to where it goes, `share` of the way from as modelled to as it sits.
+    root: the first joint's place in the world; hips: how the pelvis is turned from as modelled."""
+    places, depths = joints(rows)
+    line = [Vector((0.0, y, z)) for y, z, _rx, _rz in rows]
+    lengths = _along(line)
+    widths = [float(np.interp(lengths[-1] * k / len(BONES), lengths, [row[2] for row in rows])) * scale for k in range(len(BONES) + 1)]
+    way = _rounded(_seated_way(root, widths, [d * scale for d in depths], chair_y))
+    way_lengths = _along(way)
+    seated = _on_way(way, way_lengths, [(b - a).length * scale for a, b in zip(places, places[1:])])
+    head, turned = root.copy(), hips.copy()
+    for k in range(len(BONES)):
+        along = places[k + 1] - places[k]
+        now = turned @ along.normalized()
+        want = (seated[k + 1] - seated[k]).normalized()
+        aim = _swung(now, want, share) if share > 0.0 else now.copy()
+        long = along.length * scale
+        floor = depths[k + 1] * scale + FLOOR_GAP
+        if head.z + aim.z * long < floor:                                 # along the floor, then, not through it
+            rise = max(-1.0, min(1.0, (floor - head.z) / long))
+            flat = Vector((aim.x + 0.15 * want.x, aim.y + 0.15 * want.y, 0.0))  # (a bone hanging straight down levels the way it is bound)
+            flat = flat.normalized() if flat.length > 1e-6 else Vector((0.0, 1.0, 0.0))
+            aim = flat * (1.0 - rise * rise) ** 0.5 + Vector((0.0, 0.0, rise))
+        spin = now.rotation_difference(aim)
+        yield spin
+        turned = spin @ turned
+        head = head + aim.normalized() * long
 
 
 def pose(rig, share, chair_y):
@@ -129,39 +162,19 @@ def pose(rig, share, chair_y):
     the floor. The rest of the body is posed first."""
     if LINE not in rig:
         return
-    rows = json.loads(rig[LINE])
-    scale = rig.scale.x
     for name in BONES:
         pb = rig.pose.bones[name]
         pb.rotation_mode = "QUATERNION"
         pb.rotation_quaternion, pb.location, pb.scale = (1, 0, 0, 0), (0, 0, 0), (1, 1, 1)
     bpy.context.view_layer.update()
-    places, depths = joints(rows)
-    line = [Vector((0.0, y, z)) for y, z, _rx, _rz in rows]
-    lengths = _along(line)
-    widths = [float(np.interp(lengths[-1] * k / len(BONES), lengths, [row[2] for row in rows])) * scale for k in range(len(BONES) + 1)]
     world = rig.matrix_world
-    root = world @ rig.pose.bones[BONES[0]].head
-    way = _rounded(_seated_way(root, widths, [d * scale for d in depths], chair_y))
-    way_lengths = _along(way)
-    seated = _on_way(way, way_lengths, [(b - a).length * scale for a, b in zip(places, places[1:])])
-    for k, name in enumerate(BONES):
+    own = world.to_quaternion().inverted()
+    pelvis = rig.pose.bones["pelvis"]
+    hips = (world @ pelvis.matrix @ pelvis.bone.matrix_local.inverted() @ world.inverted()).to_quaternion()
+    spins = turns(world @ rig.pose.bones[BONES[0]].head, hips, json.loads(rig[LINE]), rig.scale.x, share, chair_y)
+    for name, spin in zip(BONES, spins):
         pb = rig.pose.bones[name]
-        head, tip = world @ pb.head, world @ pb.tail
-        now = (tip - head).normalized()
-        want = (seated[k + 1] - seated[k]).normalized()
-        turn = now.rotation_difference(want)
-        aim = Matrix.Identity(3).to_quaternion().slerp(turn, share) @ now
-        long = (tip - head).length
-        floor = depths[k + 1] * scale + FLOOR_GAP
-        rise = max(-1.0, min(1.0, (floor - head.z) / long))
-        level = min(1.0, _over(aim.z, rise, NEAR_FLOOR * min(1.0, 4.0 * share)))   # (none as modelled, so the joins stay exact)
-        if level > aim.z:                                                 # along the floor, then, not through it
-            flat = Vector((aim.x + 0.15 * want.x, aim.y + 0.15 * want.y, 0.0))  # (a bone hanging straight down levels the way it is bound)
-            flat = flat.normalized() if flat.length > 1e-6 else Vector((0.0, 1.0, 0.0))
-            aim = flat * max(0.0, 1.0 - level * level) ** 0.5 + Vector((0.0, 0.0, level))
-        own = world.to_quaternion().inverted()
-        spin = (own @ now).rotation_difference(own @ aim).to_matrix().to_4x4()
+        local = (own @ spin @ own.inverted()).to_matrix().to_4x4()
         at = Matrix.Translation(pb.head.copy())
-        pb.matrix = at @ spin @ at.inverted() @ pb.matrix
+        pb.matrix = at @ local @ at.inverted() @ pb.matrix
         bpy.context.view_layer.update()

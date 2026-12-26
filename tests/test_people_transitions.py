@@ -157,6 +157,11 @@ def cloth_but_head(name):
     return cloth(name) and not name.startswith("Head")
 
 
+def cloth_and_sleeves(name):
+    """cloth, and on a Shadow what hangs from its arms too (an arm over a seat is nowhere near as low)."""
+    return cloth(name) or name.startswith(("upperarm", "lowerarm"))
+
+
 def calf(name):
     return name.startswith("calf")
 
@@ -444,7 +449,8 @@ class PeopleTransitions(unittest.TestCase):
                 box = seat_box(self.chair_at(name, clip), SEAT["bottom"], SEAT["top"])
                 keys = looked_at(surface.model.model, clip, self.step(name))
                 posed = [(key, surface.corners(clip, key)) for key in keys]
-                for part, which in (("cloth", cloth), ("calf", calf)):
+                hanging_too = cloth_and_sleeves if name.startswith("GP_Shadow_") else cloth
+                for part, which in (("cloth", hanging_too), ("calf", calf)):
                     with self.subTest(name, clip=clip, part=part):
                         deep, key = max((max((SEAT["top"] - p[1] for p in self.seen(name, clip, key).near(corners, which, box)), default=0.0), key)
                                         for key, corners in posed)

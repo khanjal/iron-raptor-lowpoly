@@ -13,6 +13,7 @@ from mathutils import Matrix, Vector
 import clip_kit
 import gp_seat
 
+SHIFTS = (0.0, 0.025, 0.05)          # metres a strip may be moved forward, where turning it is not enough
 YAWS = range(0, 131, 10)              # degrees a strip may turn from the back toward the side
 PITCHES = range(-40, 121, 10)         # degrees its end may rise (or, below none, drop)
 ROOT_IN = 0.07                        # metres of its root that may be in the body
@@ -102,17 +103,19 @@ def _ways():
 
 
 def _clearest(points, spread, pivot, side, chair, trunk, keeps):
-    """The strip's points turned about its root the first way that clears the chair and the body, or else the way that is least in the chair."""
+    """The strip's points turned about its root the first way that clears the chair and the body, or else the way that is least in the chair. Where no
+    turn does (it may only turn so far, see _keeper), it is moved forward too, its root on into the body: that shrinks nothing."""
     best = None
-    for _cost, yaw, pitch in _ways():
+    for shift, (_cost, yaw, pitch) in itertools.product(SHIFTS, _ways()):
         turn = np.array(Matrix.Rotation(math.radians(-side * yaw), 3, "Z") @ Matrix.Rotation(math.radians(pitch), 3, "X"))
-        there = (points - pivot) @ turn.T + pivot
+        ahead = np.array((0.0, -shift, 0.0))
+        there = (points - pivot) @ turn.T + pivot + ahead
         if not keeps(there):
             continue
-        over = (spread - pivot) @ turn.T + pivot
+        over = (spread - pivot) @ turn.T + pivot + ahead
         bad = _in_chair(over, chair)
         if not bad:
-            free = over[np.sqrt(((over - pivot) ** 2).sum(axis=1)) > ROOT_IN]
+            free = over[np.sqrt(((over - pivot - ahead) ** 2).sum(axis=1)) > ROOT_IN]
             bad = int(gp_seat.buried(free, trunk) > IN_BODY)
         if best is None or bad < best[0]:
             best = bad, there
@@ -206,6 +209,8 @@ def _sitting(rig, body, world, group, chair, around):
     faces = body.faces[np.isin(body.faces, group).all(axis=1)]
     spread = _spread(faces, world)
     keeps = _keeper(rig, body, group, np.searchsorted(group, faces), points)
+    if body.skin.names[body.skin.dominant[group[0]]] == "pelvis":
+        keeps = lambda _there: True     # a trail from the small of the back must get round the seat as the hips come down on it, however far that turns it
     on_leg = body.skin.names[body.skin.dominant[group[0]]].startswith("thigh")   # a flame on a thigh has the seat right under it
     if _hangs(body, group) and not on_leg:
         way = points[-RING:].mean(axis=0) - points[:RING].mean(axis=0)

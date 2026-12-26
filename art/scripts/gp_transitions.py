@@ -462,7 +462,8 @@ def play(rig, t, gp, move):
         seat_tail.pose(rig, tail_share(move, t), fit["offset"] - fit["chair"])
 
 
-TAIL_OUT = 0.55             # seconds a tail takes to swing aside, or back
+TAIL_OUT = 0.62             # seconds a tail takes to swing aside, or back
+TAIL_EVEN = 0.3             # how much of its way goes at an even pace, the rest gathering and losing speed: a swing all of the latter has a faster tip
 TAIL_HANDS = ((0.1, 0.0), (0.65, 1.0), (1.6, 1.0))      # sitting down, their hands go to the thighs sooner: hanging, a forearm is where the tail goes
 
 EARLY_OFF = ((0.0, 1.0), (0.3, 1.0), (1.1, 0.0))        # getting up, early_hands leave the lap this much sooner
@@ -477,8 +478,8 @@ def moves_of(rig):
 
 def tail_share(move, t):
     """How far a tail has swung to where it sits, at t (0..1) of a move: aside before the hips are near the chair, and back once they have left it."""
-    share = min(1.0, (t if move.end == "Sit" else 1.0 - t) * move.seconds / TAIL_OUT)
-    return share * share * (3.0 - 2.0 * share)
+    u = min(1.0, (t if move.end == "Sit" else 1.0 - t) * move.seconds / TAIL_OUT)
+    return TAIL_EVEN * u + (1.0 - TAIL_EVEN) * u * u * (3.0 - 2.0 * u)
 
 
 def pressed(clip, t, back_up=False):
