@@ -14,7 +14,8 @@ import gp_seat
 import grey_seat
 
 PALM_ON = 0.004                # metres a palm's lowest point lies over the thigh
-THUMB_IN = -0.006              # ... and the root of the thumb, which is not bent out of the way, may lie in it
+THUMB_IN = -0.006              # ... and the root of the thumb, which is not bent out of the way, may lie in it, of those below
+THUMB_CLEAR = ("GP_Shadow_01", "GP_Reptilian_02")     # whose thumbs' roots sank over a centimetre with the palm down: their palms rest a little higher
 TILT, ROLL = 2, grey_seat.THUMB_ROLL      # degrees the hand points down along the thigh, and is rolled, its thumb's side up
 CURLS = (-30.0, 18.0)          # degrees a finger may be straightened or bent
 BACK_IN = 0.008                # metres the trunk may be in the backrest
@@ -43,7 +44,7 @@ def _lay(rig, gp, found, arms, n):
         gap = _gap(rig, gp, found, arms.body, side, palm)
         if gap is None:
             return False
-        root = _gap(rig, gp, found, arms.body, side, thumb) if thumb.any() else None
+        root = _gap(rig, gp, found, arms.body, side, thumb) if thumb.any() and rig.name.startswith(THUMB_CLEAR) else None
         if root is not None:
             gap = min(gap, root - THUMB_IN + PALM_ON)
         if abs(gap - PALM_ON) < 0.001:
