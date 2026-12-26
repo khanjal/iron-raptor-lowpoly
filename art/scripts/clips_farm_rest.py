@@ -1087,7 +1087,7 @@ def _lift_curve(need, asleep, way, ease):
     out = asleep + _eased(np.maximum(need - asleep, 0.0), ease)
     keys = np.arange(len(out))
     lying = np.clip(keys[::-1] / EASE, 0.0, 1.0)
-    standing = np.clip(keys / (2.0 * EASE), 0.0, 1.0)
+    standing = np.clip(keys / float(EASE), 0.0, 1.0)
     lying, standing = (x * x * (3.0 - 2.0 * x) for x in (lying, standing))
     return (asleep + (out - asleep) * lying) * standing
 
