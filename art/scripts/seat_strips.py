@@ -16,9 +16,10 @@ YAWS = range(0, 131, 10)              # degrees a strip may turn from the back t
 PITCHES = range(-40, 121, 10)         # degrees its end may rise (or, below none, drop)
 ROOT_IN = 0.07                        # metres of its root that may be in the body
 IN_BODY = 0.015                       # metres the rest of it may be
+BACKREST_LOW = 0.585                  # metres the backrest's lower edge is over the floor, or a little less: under it is open
 HANG = "seat_hang"                    # a mesh's list of strips that are no trailing cloth or hem but hang too: from the arms
 RING = 4                              # vertices a ring of a strip has (fresh_people.strip)
-HANGING, HANGING_SEATED = 40.0, 33.0  # degrees from straight down: what counts as hanging at rest, and the most such a strip is from it sitting
+HANGING, HANGING_SEATED = 40.0, 35.0  # degrees from straight down: what counts as hanging at rest, and the most such a strip is from it sitting
 CHORD = 0.93                          # of its length from end to end that a bent strip keeps
 
 
@@ -63,7 +64,7 @@ def _in_chair(points, chair):
     """How many of the points (world) are in the seat or behind the backrest's face."""
     height, ahead, out = points[:, 2], -points[:, 1], np.abs(points[:, 0])
     seat = (height < gp_seat.SEAT_TOP + 0.004) & (out < gp_seat.SEAT_HALF + 0.01) & (ahead > chair + gp_seat.SEAT_BACK - 0.02) & (ahead < chair + gp_seat.SEAT_FRONT)
-    back = (ahead < chair - gp_seat.BACKREST_FACE + 0.006) & (height < gp_seat.BACK_TOP + 0.02) & (out < gp_seat.SEAT_HALF + 0.03)
+    back = (ahead < chair - gp_seat.BACKREST_FACE + 0.006) & (height > BACKREST_LOW) & (height < gp_seat.BACK_TOP + 0.02) & (out < gp_seat.SEAT_HALF + 0.03)
     return int((seat | back).sum())
 
 
@@ -124,15 +125,17 @@ def _bent(points, ways):
     return np.concatenate(out)
 
 
+@functools.lru_cache(maxsize=None)
 def _drapes(side):
-    """The ways a hanging strip is tried in, the plainest first: (cost, three directions): out from the root, then down."""
+    """The ways a hanging strip is tried in, the plainest first, each three directions: out from the root, then down. The first may lean further back
+    than the rest, to take a strip low on the back past the rear of the seat, under the backrest."""
     found = []
-    for out, then, end, back in itertools.product(range(0, 71, 10), range(0, 31, 10), range(0, 31, 10), range(-20, 31, 10)):
+    for out, then, end, first, back in itertools.product(range(0, 71, 10), range(0, 31, 10), range(0, 31, 10), range(-20, 71, 10), range(-20, 31, 10)):
         ways = []
-        for tilt in (out, then, end):
-            a, b = math.radians(tilt), math.radians(back)
+        for tilt, lean in ((out, first), (then, back), (end, back)):
+            a, b = math.radians(tilt), math.radians(lean)
             ways.append(np.array((side * math.sin(a), math.cos(a) * math.sin(b), -math.cos(a) * math.cos(b))))
-        found.append((out + 2 * (then + end) + 2 * abs(back), (out, then, end, back), ways))
+        found.append((out + 2 * (then + end) + abs(first) + 2 * abs(back), (out, then, end, first, back), ways))
     return [ways for _cost, _key, ways in sorted(found, key=lambda f: f[:2])]
 
 
@@ -185,13 +188,15 @@ def _sitting(body, world, group, chair, around):
     return _clearest(points, spread, pivot, _side(points), chair, trunk)
 
 
-def turned(rig, body, world, chair, move):
-    """Set `move` (world metres a vertex; world: the seated places) for every strip, and return which vertices are a strip's."""
+def turned(rig, body, world, chair, move, arms=False):
+    """Set `move` (world metres a vertex; world: the seated places) for the strips of the trunk and legs, or (arms) of the arms, and return which
+    vertices are any strip's. The arms' are done last, when they rest where they will."""
     mine = np.zeros(len(world), dtype=bool)
     found = strips(rig)
     for group in found:
         mine[group] = True
     around = world[body.faces[~mine[body.faces].any(axis=1) & body.face_of("pelvis", "spine", "thigh", "calf", "upperarm", "lowerarm")]]
     for group in found:
-        move[group] = _sitting(body, world, group, chair, around) - world[group]
+        if body.skin.names[body.skin.dominant[group[0]]].startswith(("upperarm", "lowerarm")) == arms:
+            move[group] = _sitting(body, world, group, chair, around) - world[group]
     return mine

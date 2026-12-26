@@ -409,13 +409,16 @@ def shadow(body):
     for bone, width, path in SHADOW_BACK:
         strip(body, bone, width, path)
     body.marks = {"seat_trails": set(range(start, len(body.s.verts))), "seat_hems": set()}
+    body.marks["seat_hang"] = set()
     for side, sgn in SIDES:
         body.arm(side, sgn, [(.13, .060, .060), (.21, .068, .066), (.34, .038, .036), (.452, .028, .028), (.50, .038, .036), (.62, .028, .024),
                              (.74, .018, .015)], [skin] * 6)
         long_fingers(body, side, sgn, skin, ((.030, .295, .012), (.064, .330, .012), (.098, .270, .011)))
+        start = len(body.s.verts)
         for x, length, width in ((.52, .22, .052), (.62, .17, .040)):
             strip(body, f"lowerarm_{side}", width, [(sgn * x, .072, 1.441), (sgn * (x + length * .35), .150, 1.437),
                                                     (sgn * (x + length * .70), .186, 1.444), (sgn * (x + length), .250, 1.438)])
+        body.marks["seat_hang"].update(range(start, len(body.s.verts)))
         start = len(body.s.verts)
         strip(body, f"calf_{side}", .058, [(sgn * .092, .040, .430), (sgn * .102, .136, .350), (sgn * .088, .160, .265), (sgn * .106, .215, .175)])
         body.marks["seat_hems"].update(range(start, len(body.s.verts)))

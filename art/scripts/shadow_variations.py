@@ -89,7 +89,7 @@ def slash(skin, first, line, width, colour="light"):
 
 def sleeve(skin, side, sgn, rings, tears=()):
     """A sleeve over the arm: (x, centre y, centre z, radius y, radius z) from the shoulder to the cuff, turned in at its end; tears: torn licks at the cuff,
-    (how far round in y and z, length)."""
+    (how far round in y and z, length). Returns the licks' vertex numbers."""
     stops = [(.15, "spine_03"), (.20, f"upperarm_{side}"), (.425, f"upperarm_{side}"), (.51, f"lowerarm_{side}")]
 
     def weights(p, _i=0):
@@ -100,10 +100,12 @@ def sleeve(skin, side, sgn, rings, tears=()):
     points = [ellipse((sgn * a, b, c), d, e, 8, Y, Z) for a, b, c, d, e in shape]
     bands = ["cloth"] * (len(rings) - 1) + ["rim", "void"]
     skin.loft(points, lambda band, _s: bands[band], weights)
+    start = len(skin.verts)
     for v, w, length in tears:
         at = Vector((sgn * (x - .02), cy + ry * .90 * v, cz + rz * .90 * w))
         strand(skin, [at, at + Vector((sgn * length * .45, .020 * v, .012 * w)), at + Vector((sgn * length, .055 * v + .02, -.01))],
                [.034, .028, .012], f"lowerarm_{side}", count=5, face=(0, v, w), thick=.22)
+    return range(start, len(skin.verts))
 
 
 # ==================================================================================================== Brim: the man in the hat
@@ -239,8 +241,9 @@ def cowl(body):
     # the back of the robe over the hips goes in front of a backrest
     body.marks.setdefault("seat_trails", set()).update(i for i in range(start, len(c.verts)) if c.verts[i].z > 1.0 and c.verts[i].y > 0)
     for side, sgn in SIDES:
-        sleeve(c, side, sgn, [(.17, .064, 1.436, .074, .070), (.23, .067, 1.441, .074, .072), (.42, .072, 1.441, .066, .064), (.56, .086, 1.439, .090, .080),
+        licks = sleeve(c, side, sgn, [(.17, .064, 1.436, .074, .070), (.23, .067, 1.441, .074, .072), (.42, .072, 1.441, .066, .064), (.56, .086, 1.439, .090, .080),
                               (.680, .118, 1.436, .118, .100)], tears=((1, .1, .15), (.5, -.8, .10), (.5, .85, .11)))
+        body.marks.setdefault("seat_hang", set()).update(licks)
 
 
 def hood_weights(p, _i=0):

@@ -430,22 +430,12 @@ def _trailing(rig, body, world, chair):
     return move
 
 
-def _press_seat(rig, chair):
-    """Write the pressing of the seat into each mesh's shape key, on top of what is there: the move up or down, taken back through the skin's weights."""
-    body = Body(rig, cuts=1)
-    now, want = _pressed_heights(rig, body, chair)
+def _write_shape(rig, body, move):
+    """Add to each mesh's shape key the moves (world metres a vertex, as the rig is posed), taken back through the skin's weights."""
     skin = body.skin
     mats = [np.array(rig.pose.bones[n].matrix @ inv) for n, inv in zip(skin.names, skin.rest_inv)]
     mats = np.array([*mats, np.eye(4)])
     blended = np.einsum("nkij,nk->nij", mats[skin.index], skin.weight)[:, :3, :3]
-    body.press(1.0)
-    move = _trailing(rig, body, skin.world(), chair)
-    tail = _marked(rig, seat_tail.MARK)                                # (it has bones of its own: seat_tail.py)
-    stiff = seat_strips.turned(rig, body, skin.world(), chair, move) if rig.get("stiff_strips") else tail
-    pressed = move.any(axis=1) | _marked(rig, TRAILS) | tail | stiff   # loose cloth goes where it says, everything else up or down
-    move[~pressed, 2] = (want - now)[~pressed]
-    if rig.get("robe"):
-        move = grey_seat.unfold_robe(rig, body, skin.world(), move)
     local = move @ np.linalg.inv(np.array(rig.matrix_world)[:3, :3]).T
     deltas = np.linalg.solve(blended, local[..., None])[..., 0]
     start, to_rig = 0, rig.matrix_world.inverted()
@@ -463,6 +453,31 @@ def _press_seat(rig, chair):
         for i in moved:
             key.data[int(i)].co += turn @ Vector(own[i])
         key.value = 0.0
+
+
+def _press_seat(rig, chair):
+    """Write the pressing of the seat into each mesh's shape key, on top of what is there: the move up or down, taken back through the skin's weights."""
+    body = Body(rig, cuts=1)
+    now, want = _pressed_heights(rig, body, chair)
+    body.press(1.0)
+    skin = body.skin
+    move = _trailing(rig, body, skin.world(), chair)
+    tail = _marked(rig, seat_tail.MARK)                                # (it has bones of its own: seat_tail.py)
+    stiff = seat_strips.turned(rig, body, skin.world(), chair, move) if rig.get("stiff_strips") else tail
+    pressed = move.any(axis=1) | _marked(rig, TRAILS) | tail | stiff   # loose cloth goes where it says, everything else up or down
+    move[~pressed, 2] = (want - now)[~pressed]
+    if rig.get("robe"):
+        move = grey_seat.unfold_robe(rig, body, skin.world(), move)
+    _write_shape(rig, body, move)
+
+
+def _hang_from_arms(rig, chair):
+    """The strips that hang from the arms, hung with the arms as they rest sitting."""
+    body = Body(rig, cuts=1)
+    body.press(1.0)
+    move = np.zeros_like(body.skin.world())
+    seat_strips.turned(rig, body, body.skin.world(), chair, move, arms=True)
+    _write_shape(rig, body, move)
 
 
 def _settle(rig, gp, body, found, soft):
@@ -526,6 +541,10 @@ def fit(rig, gp):
         _press_seat(rig, found["chair"])
     _rest_hands(rig, gp, found)
     rig[PROPERTY] = json.dumps(found)
+    if soft and rig.get("stiff_strips"):
+        gp.reset(rig)
+        gp.seated(rig, 0.0)                                    # the arms are where they rest only now, and what hangs from them with them
+        _hang_from_arms(rig, found["chair"])
     gp.reset(rig)
     return found
 
