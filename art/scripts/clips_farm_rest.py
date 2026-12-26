@@ -32,19 +32,19 @@ BREATHS = 2
 SPECIES = {
     # fold: per leg (dx of the middle joint from the leg's top, m; dx of the hoof from the middle joint, m; the lower bone's angle from straight
     # down, positive forward). The upper bone's angle is whatever puts the middle joint on the floor.
-    "cow": {"step": 1.0, "seconds": (3.6, 7.0, 4.2), "hind": {"LH": (35.0, 0.85, 0.95), "RH": (58.0, 0.95, 1.05)}, "udder_forward": 0.06, "udder_out": 0.0, "level": 0.25, "order": "cattle", "roll": 15.5, "back": 0.0, "knee": 0.075, "hock": 0.019,
+    "cow": {"step": 1.0, "seconds": (3.6, 7.0, 4.3), "hind": {"LH": (35.0, 0.85, 0.95), "RH": (58.0, 0.95, 1.05)}, "udder_forward": 0.06, "udder_out": 0.0, "level": 0.065, "order": "cattle", "roll": 15.5, "back": 0.0, "knee": 0.075, "hock": 0.019,
             "fold": {"LF": (0.0, 0.02, -97.0), "RF": (0.01, -0.02, -97.0), "LH": (-0.07, -0.08, 94.0), "RH": (-0.17, -0.05, 96.0)},
             "gaze": -52.0, "split": 0.55, "yaw": -23.0, "udder": True, "breath": 0.016},
     "horse": {"step": 1.1, "seconds": (3.4, 7.0, 4.6), "hind": {"LH": (35.0, 0.85, 0.95), "RH": (35.0, 0.95, 1.05)}, "order": "horse", "roll": 14.0, "back": 0.0, "knee": 0.06, "hock": 0.075,
               "fold": {"LF": (0.0, 0.01, -97.0), "RF": (0.01, -0.01, -97.0), "LH": (-0.07, -0.08, 94.0), "RH": (-0.17, -0.05, 96.0)},
               "gaze": -48.0, "split": 0.55, "yaw": -8.0, "udder": False, "breath": 0.014},
-    "goat": {"step": 0.45, "seconds": (3.2, 7.0, 3.8), "hind": {"LH": (40.0, 0.85, 0.95), "RH": (40.0, 0.95, 1.05)}, "settle": -0.007, "order": "cattle", "roll": 14.0, "back": 0.0, "knee": 0.04, "hock": 0.045,
+    "goat": {"step": 0.45, "seconds": (3.2, 7.0, 4.0), "hind": {"LH": (40.0, 0.85, 0.95), "RH": (40.0, 0.95, 1.05)}, "order": "cattle", "roll": 14.0, "back": 0.0, "knee": 0.04, "hock": 0.045,
              "fold": {"LF": (0.0, 0.02, -97.0), "RF": (0.005, -0.02, -97.0), "LH": (-0.035, -0.045, 94.0), "RH": (-0.09, -0.028, 96.0)},
              "gaze": -30.0, "split": 0.55, "yaw": -14.0, "udder": False, "breath": 0.016},
     "sheep": {"swing": 0.0, "tail_held": 0.2, "tail_up": 50.0, "step": 0.4, "seconds": (3.2, 7.0, 3.8), "hind": {"LH": (40.0, 0.42, 0.5), "RH": (40.0, 0.48, 0.55)}, "order": "cattle", "roll": 12.0, "back": 0.0, "knee": 0.045, "hock": 0.045, "settle": 0.002,
               "fold": {"LF": (0.0, 0.052, -97.0), "RF": (0.005, -0.052, -97.0), "LH": (-0.035, -0.045, 94.0), "RH": (-0.09, -0.028, 96.0)},
               "gaze": -45.0, "split": 0.55, "yaw": -14.0, "udder": False, "breath": 0.016},
-    "pig": {"level": 0.2, "step": 0.4, "seconds": (2.6, 7.0, 3.0), "hind": {"LH": (40.0, 0.75, 0.85), "RH": (40.0, 0.75, 0.85)}, "order": "pig", "roll": 12.0, "back": 0.0, "knee": 0.055, "hock": 0.035,
+    "pig": {"level": 0.055, "step": 0.4, "seconds": (2.6, 7.0, 3.0), "hind": {"LH": (40.0, 0.75, 0.85), "RH": (40.0, 0.75, 0.85)}, "order": "pig", "roll": 12.0, "back": 0.0, "knee": 0.055, "hock": 0.035,
             "fold": {"LF": (0.0, 0.02, -97.0), "RF": (0.005, -0.02, -97.0), "LH": (-0.05, -0.05, 94.0), "RH": (-0.11, -0.03, 96.0)},
             "gaze": -25.0, "yaw": -12.0, "udder": False, "breath": 0.016},
 }
@@ -783,6 +783,19 @@ def _spline(times, values, t):
     return tuple(out)
 
 
+def _picked_up(times, records, t, got):
+    """A hoof on its way from one place to another is lifted as far as it goes, so that it does not slide."""
+    if not times[0] < t < times[-1]:
+        return
+    i = next(i for i in range(len(times) - 1) if t <= times[i + 1])
+    u = (t - times[i]) / (times[i + 1] - times[i])
+    for foot in FEET:
+        one, two = Vector(records[i][f"{foot}_hoof"]), Vector(records[i + 1][f"{foot}_hoof"])
+        way, rise = math.hypot(two.x - one.x, two.y - one.y), abs(two.z - one.z)
+        x, y, z = got[f"{foot}_hoof"]
+        got[f"{foot}_hoof"] = (x, y, z + max(0.0, 0.6 * way - rise) * 16.0 * (u * (1.0 - u)) ** 2)
+
+
 def _keys_solved(way, key, rig):
     """(the key times, the record of each, the lying record) of a way, solved once."""
     at = (rig.name, rig.as_pointer(), way)
@@ -853,11 +866,11 @@ def _front_leg(rig, m, got, foot, pins):
     top = rig.pose.bones[upper].head.copy()
     ankle, l1, l2 = Vector(got[f"{foot}_hoof"]), info["L1"], info["L2"]
     line = (ankle - top).normalized()
-    pole = Vector(got[f"{foot}_mid"]) + Vector((0.0, line.z, -line.y)) * (0.2 * l1)          # always a little forward: it cannot turn over
-    knee = _joint(top, ankle, l1, l2, pole)
+    pole = Vector(got[f"{foot}_mid"])
     down = got[f"{foot}_knelt"][0]
     if pins and down > 0.0:
-        knee = top + (knee - top).lerp(pins[foot] - top, down).normalized() * l1
+        pole = pole.lerp(pins[foot] - top, down)
+    knee = _joint(top, ankle, l1, l2, pole + Vector((0.0, line.z, -line.y)) * (0.2 * l1))     # always a little forward: it cannot turn over
     _aim(rig, upper, lower, knee)
     _aim(rig, lower, paw, ankle)
 
@@ -910,6 +923,7 @@ def moving(way, key, rig, t):
     times, records, rest = _keys_solved(way, key, rig)
     pins = _knees(rig, measures(rig), sp, rest)
     got = {name: _spline(times, [r[name] for r in records], t) for name in records[0]}
+    _picked_up(times, records, t, got)
     idle = _idle(rig)
     kit.reset(rig)
     _pose(rig, sp, got, pins)

@@ -20,7 +20,7 @@ from tests.test_dog_rest import depth, head_sinks, part, same_pose  # noqa: E402
 
 FARM = tuple(f"GN_{name}_faceted_01" for name in ("Cow", "Horse", "Goat", "Sheep", "Pig"))
 CLIPS = ("LieDown", "Sleep", "GetUp")
-SECONDS = {"Cow": (3.6, 7.0, 4.2), "Horse": (3.4, 7.0, 4.6), "Goat": (3.2, 7.0, 3.8), "Sheep": (3.2, 7.0, 3.8), "Pig": (2.6, 7.0, 3.0)}
+SECONDS = {"Cow": (3.6, 7.0, 4.3), "Horse": (3.4, 7.0, 4.6), "Goat": (3.2, 7.0, 4.0), "Sheep": (3.2, 7.0, 3.8), "Pig": (2.6, 7.0, 3.0)}
 RATE = 60
 SINK = 0.002                   # metres a part may go under the floor
 TOUCH = 0.012                  # metres: the breast, the belly and the muzzle are this near it asleep
@@ -30,7 +30,7 @@ BEND = 0.01                    # metres a middle joint may be on the wrong side 
 DEEPER = {"Cow": 0.02, "Horse": 0.032, "Goat": 0.01, "Sheep": 0.056, "Pig": 0.044}      # metres the head may go into the neck or a leg beyond rest: just over what these poses reach
 AHEAD = {"Pig": 0.01}          # metres the rearmost point of a hind leg is ahead of the rump asleep, at least (3 cm; the pig's short legs 1 cm)
 HIND = ("HindUpper", "HindShin", "HindLower", "HindFoot")
-BELLY = {"Cow": 0.095, "Pig": 0.04}     # metres the hind end of the trunk stays up: the udder and the folded thighs are under a cow's, a pig's is all but down
+BELLY = {"Cow": 0.14, "Pig": 0.10}     # metres the hind end of the trunk stays up: the udder and the folded thighs are under a cow's, a pig's is all but down
 HOCK = 0.06            # metres a folded hock may be over the floor
 KNEE = 0.03            # metres a knee that is down may move
 SPLAY = 25.0           # degrees a folded hind leg may point out from the line of the body
