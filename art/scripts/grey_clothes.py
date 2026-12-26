@@ -392,23 +392,32 @@ def scout_hood(form, _body, c):
 
 
 # ------------------------------------------------------------------------------------------------ the medic
-def medic_coat(form, body, c):
-    """A coat to the knees that flares from a narrow waist and closes down one side, a standing collar, turned-up cuffs, and a round mirror on a band."""
-    piece = Piece("Coat", ("trunk", "thighs", "arms", "elbows"))
-    s = piece.skin
-    first = len(s.faces)
-    top = [(1.507, .058, -.044, .060), (1.475, .108, -.052, .094), (1.412, .144, -.076, .110), (1.33, .124, -.094, .100), (1.20, .104, -.088, .076), (1.10, .108, -.082, .076), (1.046, .122, -.084, .082)]
-    s.loft([pleated(*r, n=12) for r in top], c["coat"], lambda p, _i: blend(p.z, TORSO_STOPS), caps=(True, False))
-    rows = [(1.052, .120, -.084, .082), (.95, .190, -.120, .130), (.78, .216, -.144, .160), (.66, .232, -.156, .176), (.56, .249, -.166, .192), (.49, .259, -.180, .198), (.445, .265, -.186, .200)]
-    left, right = cloth.PART + .002, cloth.PART + .040     # the closing runs down one side: on the strip between the legs a stride would stretch it
-    bodice = BVHTree.FromPolygons(s.verts, s.faces[first:])
-    s.inlay(first, [(left, 1.04), (right, 1.04), (right, 1.440), (left, 1.440)], c["panel"], lambda p: p.y < -.02)
+MEDIC_LEG = [(.82, .004, .060, .066), (.68, .000, .050, .053), (.56, -.006, .043, .047), (.50, .002, .044, .047), (.36, .024, .043, .049), (.105, .036, .035, .040)]
+MEDIC_HEM = (1.004, 1.002, .984, .962, .954, .952, .952)          # the jacket's hem from the middle of the front (over the lap, sitting) round to the back
 
-    def marks(first):
-        s.inlay(first, [(left, .40), (right, .40), (right, 1.11), (left, 1.11)], c["panel"], lambda p: p.y < -.02)
-        for sgn in (1, -1):                                # a pocket's edge
-            s.inlay(first, [(sgn * .122, .838), (sgn * .178, .850), (sgn * .178, .868), (sgn * .122, .856)][::sgn], c["panel"], lambda p: p.y < -.02)
-    hung(piece, rows, [c["coat"]] * 5 + [c["panel"]], mark=marks, under=bodice)
+
+def medic_coat(form, body, c):
+    """A jacket to the hips that flares from a narrow waist and closes down one side, a standing collar, turned-up cuffs, straight trousers with the same
+    cuffs, and a round mirror on a band. The jacket ends over the crease of the hip in front, so that a thigh that comes up never meets it."""
+    piece = Piece("Coat", ("trunk", "thighs", "shins", "arms", "elbows"))
+    s = piece.skin
+    trunk(piece, {**form, "leg": MEDIC_LEG}, c["coat"], high=1.2)
+    for side, sgn in SIDES:
+        s.loft([ellipse((sgn * .092, y, z), rx, ry, 8, X, Y) for z, y, rx, ry in ((.168, .034, .037, .042), (.160, .034, .044, .049), (.098, .036, .042, .047), (.100, .036, .030, .034))],
+               c["panel"], lambda p, _i, held=((.14, f"foot_{side}"), (.20, f"calf_{side}")): blend(p.z, held))
+    first = len(s.faces)
+
+    def hem(w, front, back, up):
+        return [Vector((p.x, p.y, MEDIC_HEM[min(k, 12 - k)] + up)) for k, p in enumerate(pleated(0, w, front, back, n=12))]
+    rings = [pleated(*r, n=12) for r in ((1.507, .058, -.044, .060), (1.475, .108, -.052, .094), (1.412, .144, -.076, .110), (1.33, .124, -.094, .100), (1.20, .106, -.090, .078),
+                                         (1.12, .114, -.090, .082), (1.055, .150, -.106, .108))]
+    rings += [hem(.176, -.120, .134, .030), hem(.185, -.127, .143, 0.0), hem(.172, -.114, .130, .004), hem(.080, -.045, .055, .040)]          # (its floor lies in the trunk)
+    paints = [c["coat"]] * 7 + [c["panel"]] * 3
+    s.loft(rings, lambda band, _k: paints[band], lambda p, _i: blend(p.z, TORSO_STOPS))
+    left, right = cloth.PART + .002, cloth.PART + .040     # the closing runs down one side
+    s.inlay(first, [(left, .94), (right, .94), (right, 1.440), (left, 1.440)], c["panel"], lambda p: p.y < -.05)
+    for sgn in (1, -1):                                    # a pocket's edge
+        s.inlay(first, [(sgn * .084, 1.046), (sgn * .132, 1.056), (sgn * .132, 1.072), (sgn * .084, 1.062)][::sgn], c["panel"], lambda p: p.y < -.02)
     s.loft([ellipse((0, y, z), rx, ry, 8, X, Y) for z, y, rx, ry in ((1.480, .010, .070, .066), (1.550, -.004, .062, .062), (1.510, .004, .044, .044))],
            lambda band, _k: c["panel"] if band < 1 else c["coat"], lambda p, _i: blend(p.z, [(1.50, "spine_03"), (1.56, "neck_01")]))
     table = grey_forms.arm_table(form, .010, .600)
