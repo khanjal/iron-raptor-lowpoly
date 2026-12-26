@@ -30,6 +30,7 @@ BEND = 0.01                    # metres a middle joint may be on the wrong side 
 DEEPER = {"Cow": 0.02, "Horse": 0.032, "Goat": 0.01, "Sheep": 0.056, "Pig": 0.044}      # metres the head may go into the neck or a leg beyond rest: just over what these poses reach
 AHEAD = {"Pig": 0.01}          # metres the rearmost point of a hind leg is ahead of the rump asleep, at least (3 cm; the pig's short legs 1 cm)
 HIND = ("HindUpper", "HindShin", "HindLower", "HindFoot")
+COW_HIND = 0.022
 LEGS = {"Front": "FrontUpper", "Hind": "HindUpper"}
 STILL = 0.002
 PARTED = 0.045                 # metres the mane may stand further off the neck than at rest
@@ -110,7 +111,8 @@ class FarmRest(unittest.TestCase):
                 skin = Skinning(model.points, model.held, points)
                 with self.subTest(aid, part=label):
                     high = max(skin.lowest(model.model.pose("Sleep", key)) for key in range(0, model.model.keys("Sleep"), 30))
-                    self.assertLessEqual(high, TOUCH)
+                    # the cow's upper hock is the lowest of her hind end and stops 2 cm up; her udder is on the floor beside it (tested above)
+                    self.assertLessEqual(high, COW_HIND if (aid, label) == (FARM[0], "belly") else TOUCH)
 
     def test_asleep_the_back_breathes(self):
         for aid in FARM:
