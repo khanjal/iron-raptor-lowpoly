@@ -69,6 +69,7 @@ CURLS = (-35.0, 25.0)                  # degrees a finger of a long hand may be 
 BEYOND_KNUCKLE = (0.0, 70.0)           # and degrees its end may be bent further, past the knuckle's segment
 FINGER_ON = 0.0025                     # metres the lowest point of such a finger lies over it
 ROOT_DEEP = -0.003                     # metres its root may be in it
+PAST_WRIST = 0.012                     # metres past the wrist joint from which a point is hand, not the joint that meets the arm
 UNCROSS = ((0.0, 0.0), (0.0, 0.025), (0.25, 0.0), (0.0, 0.05), (0.25, 0.04), (0.5, 0.03), (0.0, 0.09), (0.6, 0.08),
            (0.25, 0.09), (1.0, 0.08), (0.0, 0.13))   # (clear, metres up)
 THUMB_ROLL = 9.0                       # degrees a long hand is rolled, its thumb's side up: the thumb's root is thicker than the palm
@@ -208,6 +209,41 @@ def buried(points, triangles):
             first = np.where(inside & (along * way > 0), along * way, np.inf).min(axis=1)
             depth = np.where(np.isinf(first), -1.0, np.minimum(depth, first))          # one open way: outside for good
     return float(max(0.0, depth.max()))
+
+
+def _through(start, way, triangles):
+    """Which of the segments from `start` along `way` go through one of the triangles (Moller-Trumbore, all against all)."""
+    one, two = triangles[:, 1] - triangles[:, 0], triangles[:, 2] - triangles[:, 0]
+    cross = np.cross(way[:, None, :], two[None, :, :])
+    det = (one[None] * cross).sum(axis=2)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        rel = start[:, None, :] - triangles[None, :, 0]
+        u = (rel * cross).sum(axis=2) / det
+        other = np.cross(rel, one[None])
+        v = (way[:, None, :] * other).sum(axis=2) / det
+        t = (two[None] * other).sum(axis=2) / det
+    return ((np.abs(det) > 1e-14) & (u >= 0) & (v >= 0) & (u + v <= 1) & (t > 0) & (t < 1)).any(axis=1)
+
+
+def crossings(rig, body, side):
+    """How many edges of one hand, past the wrist joint, go through the cloth, the body or the cuff (what tests/test_grey_hands.py looks for)."""
+    skin = body.skin
+    lead = np.array([skin.names[i] if i < len(skin.names) else "" for i in skin.dominant])
+    mine = np.array([n.startswith((*FINGERS, "hand")) and n.endswith(f"_{side}") for n in lead])
+    wrist, elbow = (np.array(rig.data.bones[f"{n}_{side}"].head_local) for n in ("hand", "lowerarm"))
+    along = (body.rest[:, :3] - wrist) @ ((wrist - elbow) / np.linalg.norm(wrist - elbow)) * rig.scale.x
+    faces = body.faces
+    hand = faces[mine[faces].all(axis=1)]
+    edges = np.unique(np.sort(np.concatenate([hand[:, [0, 1]], hand[:, [1, 2]], hand[:, [2, 0]]]), axis=1), axis=0)
+    edges = edges[(along[edges] > PAST_WRIST).all(axis=1)]
+    own = (lead[faces[:, 0]] == f"lowerarm_{side}") & (along[faces].max(axis=1) > -0.02)
+    others = faces[~mine[faces].any(axis=1) & ~own]
+    world = skin.world()
+    start, way = world[edges[:, 0]], world[edges[:, 1]] - world[edges[:, 0]]
+    ends = np.concatenate([start, start + way])
+    tris = world[others]
+    near = ((tris.max(axis=1) >= ends.min(axis=0)) & (tris.min(axis=1) <= ends.max(axis=0))).all(axis=1)
+    return int(_through(start, way, tris[near]).sum()) if near.any() else 0
 
 
 class Arms:
