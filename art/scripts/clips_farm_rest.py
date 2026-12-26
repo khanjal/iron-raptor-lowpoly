@@ -14,6 +14,7 @@ its haunches on the way). Lengths are metres, angles degrees (positive pitch low
 import functools
 import math
 
+import bpy
 from mathutils import Matrix, Vector
 
 import clip_gallop as gallop
@@ -31,19 +32,19 @@ BREATHS = 2
 SPECIES = {
     # fold: per leg (dx of the middle joint from the leg's top, m; dx of the hoof from the middle joint, m; the lower bone's angle from straight
     # down, positive forward). The upper bone's angle is whatever puts the middle joint on the floor.
-    "cow": {"step": 1.0, "seconds": (3.6, 7.0, 3.8), "order": "cattle", "roll": 18.0, "back": 0.0, "knee": 0.075, "hock": 0.09,
+    "cow": {"step": 1.0, "seconds": (3.6, 7.0, 3.8), "hind": {"LH": (35.0, 0.85, 0.95), "RH": (35.0, 0.95, 1.05)}, "udder_forward": 0.18, "order": "cattle", "roll": 18.0, "back": 0.0, "knee": 0.075, "hock": 0.09,
             "fold": {"LF": (0.0, -0.005, -97.0), "RF": (0.01, 0.005, -97.0), "LH": (-0.07, -0.08, 94.0), "RH": (-0.17, -0.05, 96.0)},
             "gaze": -52.0, "split": 0.55, "yaw": -23.0, "udder": True, "breath": 0.016},
-    "horse": {"step": 1.1, "seconds": (3.4, 7.0, 4.4), "order": "horse", "roll": 14.0, "back": 0.0, "knee": 0.06, "hock": 0.075,
+    "horse": {"step": 1.1, "seconds": (3.4, 7.0, 4.4), "hind": {"LH": (35.0, 0.85, 0.95), "RH": (35.0, 0.95, 1.05)}, "order": "horse", "roll": 14.0, "back": 0.0, "knee": 0.06, "hock": 0.075,
               "fold": {"LF": (0.0, 0.01, -97.0), "RF": (0.01, -0.01, -97.0), "LH": (-0.07, -0.08, 94.0), "RH": (-0.17, -0.05, 96.0)},
               "gaze": -48.0, "split": 0.55, "yaw": -8.0, "udder": False, "breath": 0.014},
-    "goat": {"step": 0.45, "seconds": (2.4, 7.0, 2.9), "order": "cattle", "roll": 14.0, "back": 0.0, "knee": 0.04, "hock": 0.045,
+    "goat": {"step": 0.45, "seconds": (2.4, 7.0, 2.9), "hind": {"LH": (40.0, 0.85, 0.95), "RH": (40.0, 0.95, 1.05)}, "order": "cattle", "roll": 14.0, "back": 0.0, "knee": 0.04, "hock": 0.045,
              "fold": {"LF": (0.0, 0.02, -97.0), "RF": (0.005, -0.02, -97.0), "LH": (-0.035, -0.045, 94.0), "RH": (-0.09, -0.028, 96.0)},
              "gaze": -30.0, "split": 0.55, "yaw": -14.0, "udder": False, "breath": 0.016},
-    "sheep": {"swing": 45.0, "tail_held": 0.2, "tail_up": -20.0, "step": 0.4, "seconds": (2.4, 7.0, 2.9), "order": "cattle", "roll": 12.0, "back": 0.0, "knee": 0.045, "hock": 0.045,
+    "sheep": {"swing": 45.0, "tail_held": 0.2, "tail_up": -20.0, "step": 0.4, "seconds": (2.4, 7.0, 2.9), "hind": {"LH": (40.0, 0.85, 0.95), "RH": (40.0, 0.95, 1.05)}, "order": "cattle", "roll": 12.0, "back": 0.0, "knee": 0.045, "hock": 0.045,
               "fold": {"LF": (0.0, 0.052, -97.0), "RF": (0.005, -0.052, -97.0), "LH": (-0.035, -0.045, 94.0), "RH": (-0.09, -0.028, 96.0)},
               "gaze": -45.0, "split": 0.55, "yaw": -14.0, "udder": False, "breath": 0.016},
-    "pig": {"step": 0.4, "seconds": (2.6, 7.0, 3.0), "order": "pig", "roll": 12.0, "back": 0.0, "knee": 0.055, "hock": 0.055,
+    "pig": {"step": 0.4, "seconds": (2.6, 7.0, 3.0), "hind": {"LH": (40.0, 0.85, 0.95), "RH": (40.0, 0.95, 1.05)}, "order": "pig", "roll": 12.0, "back": 0.0, "knee": 0.055, "hock": 0.055,
             "fold": {"LF": (0.0, 0.02, -97.0), "RF": (0.005, -0.02, -97.0), "LH": (-0.05, -0.05, 94.0), "RH": (-0.11, -0.03, 96.0)},
             "gaze": -25.0, "yaw": -12.0, "udder": False, "breath": 0.016},
 }
@@ -82,6 +83,7 @@ class Measures:
         self.length = abs(self.shoulder.y - self.hip.y)
         self.udder_low = min((co[i][2] for i, bone in enumerate(lead) if bone == "Udder"), default=None)
         self.belly = belly
+        self.half = max(abs(co[i][0]) for i, bone in enumerate(lead) if bone in ("Hips", "Spine"))
         self.legs = {}
         for foot in FEET:
             upper, lower, paw = legs.feet[foot]["chain"]
@@ -99,6 +101,150 @@ def measures(rig):
     if key not in _MEASURES:
         _MEASURES[key] = Measures(rig, gallop.legs_of(rig))
     return _MEASURES[key]
+
+
+# ===== the stifle =================================================================================================
+# The rigs these five are built with have two bones from hip to hoof behind the hip (HindUpper to the hock, HindLower to the hoof). A leg cannot fold
+# under the belly like that, so a third is added here: HindShin_L/R, from the stifle to the hock, between the two. It is added after the other clips are
+# keyed and they do not key it, so they pose every vertex as before.
+
+SHIN = "HindShin_{}"
+STIFLE = 0.14                  # how far forward of the hip-to-hock line the stifle stands, as a share of that line
+SPLIT = (0.3, 0.35)            # along hip to hock, where the thigh's weights start going to the shin, and over how much of it
+
+
+def _split(rig):
+    """Cut each HindUpper in two at the stifle: the bone and, by position along the leg, its weights."""
+    if SHIN.format("L") in rig.data.bones:
+        return
+    bpy.context.view_layer.objects.active = rig
+    bpy.ops.object.mode_set(mode="EDIT")
+    bones, ends = rig.data.edit_bones, {}
+    for side in "LR":
+        hip, hock = bones[f"HindUpper_{side}"].head.copy(), bones[f"HindLower_{side}"].head.copy()
+        shin = bones.new(SHIN.format(side))
+        shin.head, shin.tail, shin.roll = hip.lerp(hock, 0.5) + Vector((0.0, -STIFLE * (hock - hip).length, 0.0)), hock, 0.0
+        shin.parent = bones[f"HindUpper_{side}"]
+        bones[f"HindLower_{side}"].parent = shin
+        ends[side] = (hip, hock)
+    bpy.ops.object.mode_set(mode="OBJECT")
+    for obj in rig.children_recursive:
+        if obj.type == "MESH":
+            for side, (hip, hock) in ends.items():
+                _share_weights(obj, rig.matrix_world.inverted() @ obj.matrix_world, side, hip, hock - hip)
+    gallop._MEASURED.pop((rig.name, rig.as_pointer()), None)          # measured before the bone was there
+
+
+def _share_weights(obj, to_rig, side, hip, axis):
+    upper = obj.vertex_groups.get(f"HindUpper_{side}")
+    if upper is None:
+        return
+    shin = obj.vertex_groups.new(name=SHIN.format(side))
+    for v in obj.data.vertices:
+        weight = next((g.weight for g in v.groups if g.group == upper.index), 0.0)
+        if weight <= 0.0:
+            continue
+        along = (to_rig @ v.co - hip).dot(axis) / axis.length_squared
+        share = min(1.0, max(0.0, (along - SPLIT[0]) / SPLIT[1]))
+        upper.add([v.index], weight * (1.0 - share), "REPLACE")
+        shin.add([v.index], weight * share, "REPLACE")
+
+
+def _joint(top, end, l1, l2, pole):
+    """The middle joint of two bones of lengths l1 and l2 from `top` towards `end`, bent towards `pole`."""
+    line = end - top
+    d = min(max(line.length, abs(l1 - l2) * 1.001), (l1 + l2) * 0.9999)
+    line.normalize()
+    along = (l1 * l1 - l2 * l2 + d * d) / (2 * d)
+    out = pole - line * pole.dot(line)
+    return top + line * along + out.normalized() * math.sqrt(max(0.0, l1 * l1 - along * along))
+
+
+def _aim(rig, name, child, target):
+    """Turn a bone, the shortest way, so that the head of `child` lies towards `target`."""
+    kit.update()
+    bone = rig.pose.bones[name]
+    head = bone.head.copy()
+    turn = (rig.pose.bones[child].head - head).rotation_difference(target - head).to_matrix().to_4x4()
+    bone.matrix = Matrix.Translation(head) @ turn @ Matrix.Translation(-head) @ bone.matrix
+    kit.update()
+
+
+def _hind_folded(rig, m, sp, s, foot, top, planted, reach, a, c):
+    """The hip-to-hock length, the hock and the hoof joint of a hind leg `w` of the way to lying: the thigh forward along the flank, the hock under it
+    and the cannon on the floor ahead of the hock."""
+    info, w = m.legs[foot], s[f"{foot}_w"]
+    l1, l2 = info["L1"], info["L2"]
+    forward, out_hock, out_hoof = sp["hind"][foot]
+    sign = 1.0 if info["rest"][0].x > 0 else -1.0
+    radius = _units(rig, sp["hock"] + s[f"{foot}_rise"])
+    drop = top.z - radius
+    # the hock on the floor `forward` degrees ahead of the hip: the leg shortens, stifle and hock bending together, until it does
+    folded = min(l1, max(0.42 * l1, drop / math.cos(math.radians(forward))))
+    down = math.degrees(math.acos(max(-1.0, min(1.0, drop / folded))))
+    length = reach + (folded - reach) * w
+    a += (down - a) * w
+    floor = min(radius, planted.z + (radius - planted.z) * w)
+    least = max(-1.0, min(1.0, (top.z - floor) / length))
+    if math.cos(math.radians(a)) > least:
+        a = math.degrees(math.acos(least)) * (1.0 if a >= 0 else -1.0)
+    off = info["rest"][1].x - info["rest"][0].x
+    dx = off * (1 - w) + (sign * max(abs(top.x), m.half * out_hock) - top.x) * w
+    hock = top + _direction(a, math.sqrt(max(1e-9, length * length - dx * dx)))
+    hock.x = top.x + dx
+    short = math.sqrt(max(1e-9, l2 * l2 - ((info["rest"][2].x - info["rest"][1].x) * (1 - w)) ** 2))
+    c += (sp["fold"][foot][2] - c) * w
+    limit = max(-1.0, min(1.0, (hock.z - floor) / short))
+    if math.cos(math.radians(c)) > limit:
+        c = math.degrees(math.acos(limit))
+    ankle = hock + _direction(max(c, a), short)
+    ankle.x = planted.x + (sign * max(abs(top.x), m.half * out_hoof) - planted.x) * w
+    return length, hock, planted + (ankle - planted) * min(1.0, w * 3.0), max(c, a)
+
+
+def _hind_leg(rig, m, sp, s, foot):
+    """One hind leg, hip, stifle, hock and hoof. Returns how far (m) the hoof missed where it was to go."""
+    info, w, step = m.legs[foot], s[f"{foot}_w"], sp["step"]
+    upper, lower, paw = info["chain"]
+    shin = SHIN.format(upper[-1])
+    kit.update()
+    top = rig.pose.bones[upper].head.copy()
+    l1, l2 = info["L1"], info["L2"]
+    planted = info["ankle"] + Vector((0.0, _units(rig, s[f"{foot}_y"] * step), _units(rig, s[f"{foot}_up"] * step)))
+    # a hip brought down towards its planted hoof shortens the leg a little at the stifle too, not at the hock alone
+    reach = l1 * min(1.0, max(0.8, (planted - top).length / (info["ankle"] - info["rest"][0]).length))
+    a, c = _planted_angles(dict(info, L1=reach), top, planted, True)
+    if w > 0.0:
+        length, hock, ankle, c = _hind_folded(rig, m, sp, s, foot, top, planted, reach, a, c)
+    else:
+        off = info["rest"][1].x - info["rest"][0].x
+        length, ankle = reach, planted.copy()
+        hock = top + _direction(a, math.sqrt(max(1e-9, reach * reach - off * off)))
+        hock.x = top.x + off
+    ankle.z += _units(rig, s[f"{foot}_lift"] * step - s[f"{foot}_drop"] * w)
+    length = min(l1, max(length, (ankle - top).length - l2 * 0.999))
+    hock = _joint(top, ankle, length, l2, hock - top)
+    sign = 1.0 if info["rest"][0].x > 0 else -1.0
+    parent = rig.pose.bones[upper].parent
+    carried = parent.matrix.to_3x3().normalized() @ parent.bone.matrix_local.to_3x3().normalized().inverted()
+    pole = (carried @ Vector((0.0, -1.0, 0.0))) * (1.0 - w) + Vector((sign * 0.35, -1.0, 0.0)) * w
+    rest = [rig.data.bones[n].head_local for n in (upper, shin, lower)]
+    thigh, gaskin = (rest[1] - rest[0]).length, (rest[2] - rest[1]).length
+    radius = _units(rig, sp["hock"])
+    for _ in range(12):                                          # a stifle that would be under the floor turns up and out
+        stifle = _joint(top, hock, thigh, gaskin, pole)
+        if stifle.z >= radius:
+            break
+        pole += Vector((sign * 0.3, 0.0, 0.4))
+    _aim(rig, upper, shin, stifle)
+    _aim(rig, shin, lower, hock)
+    _aim(rig, lower, paw, ankle)
+    turned = -c * w * s[f"{foot}_toe"] + s[f"{foot}_curl"]
+    rotation = Matrix.Rotation(math.radians(turned), 3, "X") @ rig.data.bones[paw].matrix_local.to_3x3()
+    hoof = rig.pose.bones[paw]
+    hoof.matrix = Matrix.Translation(hoof.head.copy()) @ rotation.to_4x4()
+    kit.update()
+    return (hoof.head - ankle).length * rig.matrix_world.to_scale().z
 
 
 # ===== posing a state =============================================================================================
@@ -168,7 +314,9 @@ def _folded(rig, info, sp, s, foot, top, planted, a, c):
 
 def _leg(rig, legs, m, sp, s, foot):
     """One leg: planted at its rest place (moved by the state's offsets), folded to the floor, or between the two by `w`."""
-    info, hind = m.legs[foot], foot in HIND
+    if foot in HIND:
+        return _hind_leg(rig, m, sp, s, foot)
+    info, hind = m.legs[foot], False
     upper, lower, paw = info["chain"]
     kit.update()
     top = rig.pose.bones[upper].head.copy()
@@ -218,13 +366,15 @@ def _ears(rig, s):
     clips_wild.ears(rig, (s["ear"], 0.0), (s["ear"], 0.0))
 
 
-def _udder(rig):
-    """The udder pushed up into the belly as far as the floor asks."""
+def _udder(rig, sp, s):
+    """The udder pushed up into the belly as far as the floor asks; lying, it goes forward between the thighs and rests on the floor."""
     if "Udder" not in rig.data.bones:
         return
+    lying_down = min(s["LH_w"], s["RH_w"])
+    if lying_down > 0.0:
+        kit.turn(rig, "Udder", shift=(0.0, -_units(rig, sp["udder_forward"]) * lying_down, 0.0))
     low = _lowest(rig, gallop.legs_of(rig), ["Udder"])
-    if low < 0.0:
-        kit.turn(rig, "Udder", shift=(0.0, 0.0, -low))
+    kit.turn(rig, "Udder", shift=(0.0, 0.0, -low * (1.0 if low < 0.0 else lying_down)))
 
 
 def _lids(rig, shut):
@@ -246,7 +396,7 @@ def build(rig, sp, s):
     _neck(rig, s, pitch)
     _tail(rig, s)
     _ears(rig, s)
-    _udder(rig)
+    _udder(rig, sp, s)
     _lids(rig, s["lids"])
     kit.update()
     return missed
@@ -381,8 +531,9 @@ def _keys(order, way):
         lower = [(0.00, {}), (0.14, {"neck": 0.08, "level": 0.5, "gaze": 0.2})]
         knees = [(0.28, {**front_w(0.45), "fd": 0.6, "neck": 0.05}),
                  (0.40, {**front_w(1.0), "fd": 0.95, "hd": 0.05, "neck": 0.08, "back": 0.25, "tail0": 0.2})]
-        rump = [(0.60, {"hd": 0.45, "roll": 0.25, **front_w(0.55, HIND), "LH_lift": 0.05, "RH_lift": 0.05, "back": 0.6, "tail0": 0.5}),
-                (0.76, {"level": 1.0, "hd": 0.95, "fd": 1.0, "roll": 0.9, **front_w(1.0, HIND), "LH_lift": 0.0, "RH_lift": 0.0, "back": 1.0, "tail0": 1.0, "tail1": 0.7, "tail2": 0.5, "swing": 1.0})]
+        rump = [(0.54, {"hd": 0.45, "roll": 0.2, "back": 0.5, "tail0": 0.4}),             # hooves planted while the hips carry weight
+                (0.64, {"hd": 0.72, "roll": 0.45, **front_w(0.4, HIND), "LH_lift": 0.08, "RH_lift": 0.08, "back": 0.7, "tail0": 0.6}),
+                (0.78, {"level": 1.0, "hd": 0.95, "fd": 1.0, "roll": 0.9, **front_w(1.0, HIND), "LH_lift": 0.0, "RH_lift": 0.0, "back": 1.0, "tail0": 1.0, "tail1": 0.7, "tail2": 0.5, "swing": 1.0})]
         settle = [(0.90, {"hd": 1.0, "roll": 1.0, "neck": 0.9, "tail1": 1.0, "tail2": 1.0, "ear": 1.0, "yaw": 0.8, "gaze": 1.0, "lids": 0.55}),
                   (1.00, {"neck": 1.0, "yaw": 1.0, "lids": 1.0, "gaze": 1.0})]
         if order == "horse":
@@ -393,8 +544,9 @@ def _keys(order, way):
                      (0.28, {"RH_y": -0.12, "RH_lift": 0.0, "LF_y": 0.08, "LF_lift": 0.0, "neck": 0.25})]
             knees = [(0.42, {**front_w(0.55), "fd": 0.45, "neck": 0.45}),
                      (0.56, {**front_w(1.0), "fd": 0.92, "hd": 0.08, "neck": 0.40, "back": 0.25})]
-            rump = [(0.68, {"hd": 0.5, "roll": 0.25, **front_w(0.55, HIND), "LH_lift": 0.05, "RH_lift": 0.05, "back": 0.65, "tail0": 0.5}),
-                    (0.82, {"hd": 0.96, "fd": 1.0, "roll": 0.9, **front_w(1.0, HIND), "LH_lift": 0.0, "RH_lift": 0.0, "back": 1.0, "tail0": 1.0, "tail1": 0.8, "tail2": 0.6, "swing": 1.0})]
+            rump = [(0.66, {"hd": 0.55, "roll": 0.2, "back": 0.6, "tail0": 0.4}),
+                    (0.73, {"hd": 0.76, "roll": 0.45, **front_w(0.4, HIND), "LH_lift": 0.08, "RH_lift": 0.08, "tail0": 0.6}),
+                    (0.84, {"hd": 0.96, "fd": 1.0, "roll": 0.9, **front_w(1.0, HIND), "LH_lift": 0.0, "RH_lift": 0.0, "back": 1.0, "tail0": 1.0, "tail1": 0.8, "tail2": 0.6, "swing": 1.0})]
             settle = [(0.93, {"hd": 1.0, "roll": 1.0, "neck": 0.9, "tail1": 1.0, "tail2": 1.0, "ear": 1.0, "yaw": 0.8, "gaze": 1.0, "lids": 0.6}),
                       (1.00, {"neck": 1.0, "yaw": 1.0, "lids": 1.0, "gaze": 1.0})]
         return lower + knees + rump + settle
@@ -402,8 +554,9 @@ def _keys(order, way):
     wake = [(0.00, {}), (0.08, {"lids": 0.0}), (0.18, {"neck": 0.2, "yaw": 0.0, "gaze": 0.3, "ear": 0.0})]
     if order == "cattle":
         # a lunge forward, the hind end up while the knees stay down, then the front legs one at a time
-        hind = [(0.30, {"neck": 0.15, "gaze": 0.0, "level": 0.3, "roll": 0.4, "back": 0.6, **front_w(0.55, HIND), "LH_lift": 0.05, "RH_lift": 0.05, "swing": 0.3}),
-                (0.44, {"hd": 0.45, "roll": 0.0, **front_w(0.0, HIND), "LH_lift": 0.0, "RH_lift": 0.0, "back": 0.25, "neck": 0.25, "tail0": 0.3, "tail1": 0.0, "tail2": 0.0, "swing": 0.0}),
+        hind = [(0.28, {"neck": 0.15, "gaze": 0.0, "level": 0.3, "roll": 0.5, "back": 0.6, **front_w(0.5, HIND), "LH_lift": 0.08, "RH_lift": 0.08, "swing": 0.3}),
+                (0.38, {"hd": 0.75, "roll": 0.2, **front_w(0.0, HIND), "LH_lift": 0.0, "RH_lift": 0.0, "back": 0.4, "neck": 0.25, "tail0": 0.5, "tail1": 0.1, "tail2": 0.0, "swing": 0.0}),
+                (0.48, {"hd": 0.4, "roll": 0.0, "back": 0.25, "tail0": 0.3, "tail1": 0.0}),       # hooves planted, the hips go up
                 (0.60, {"hd": 0.0, "back": 0.1, "neck": 0.3, "tail0": 0.0})]
         # one forefoot set on the floor ahead, the shoulders up onto it, the other one, then each stepped back to its place
         front = [(0.73, {"LF_w": 0.0, "LF_y": -0.26, "LF_lift": 0.12, "neck": 0.45, "fd": 0.8}),
@@ -417,12 +570,12 @@ def _keys(order, way):
                  (1.00, {"gaze": 0.0, "level": 0.0})]
     elif order == "horse":
         # both forelegs stretched out ahead, the chest up on them, the hind hooves gathered under and a push from behind
-        hind = [(0.26, {**front_w(0.45), **_both("y", -0.1), **_both("lift", 0.1), "roll": 0.5, "neck": 0.05}),
-                (0.46, {**front_w(0.0), **_both("y", -0.2), **_both("lift", 0.0), "fd": 0.62, "roll": 0.35, "neck": -0.1}),
-                (0.52, {"fd": 0.24, "roll": 0.2, "neck": -0.15, "back": 0.9})]
-        front = [(0.62, {**front_w(0.0, HIND), "LH_lift": 0.05, "RH_lift": 0.05, "hd": 0.75, "roll": 0.0, "fd": 0.2, "tail0": 0.5, "tail1": 0.2, "tail2": 0.0, "swing": 0.0}),
+        hind = [(0.24, {**front_w(0.45), **_both("y", -0.12), **_both("lift", 0.12), "roll": 0.5, "neck": 0.05}),
+                (0.36, {**front_w(0.0), **_both("y", -0.22), **_both("lift", 0.0), "fd": 0.45, "roll": 0.35, "neck": -0.05}),
+                (0.48, {"fd": 0.03, "roll": 0.2, "neck": -0.12, "back": 0.9})]
+        front = [(0.62, {**front_w(0.0, HIND), "LH_lift": 0.05, "RH_lift": 0.05, "hd": 0.75, "roll": 0.0, "fd": 0.03, "tail0": 0.5, "tail1": 0.2, "tail2": 0.0, "swing": 0.0}),
                  (0.68, {"LH_lift": 0.0, "RH_lift": 0.0}),
-                 (0.82, {"hd": 0.0, "fd": 0.16, "back": 0.0, "neck": 0.2, "tail0": 0.0, "tail1": 0.0}),
+                 (0.82, {"hd": 0.0, "fd": 0.1, "back": 0.0, "neck": 0.2, "tail0": 0.0, "tail1": 0.0}),
                  (0.855, {"LF_y": -0.13, "LF_lift": 0.14}),
                  (0.89, {"LF_y": 0.0, "LF_lift": 0.0}),
                  (0.92, {"RF_y": -0.13, "RF_lift": 0.14}),
@@ -433,8 +586,9 @@ def _keys(order, way):
         hind = [(0.30, {**front_w(0.45), "roll": 0.6, "neck": 0.15}),
                 (0.46, {**front_w(0.0), "fd": 0.02, "roll": 0.3, "neck": -0.1}),
                 (0.56, {"fd": 0.0, "roll": 0.0, "neck": -0.1})]
-        front = [(0.72, {"hd": 0.55, **front_w(0.5, HIND), "LH_lift": 0.04, "RH_lift": 0.04, "back": 0.5, "tail0": 0.4, "tail1": 0.0, "tail2": 0.0, "swing": 0.0}),
-                 (0.88, {"hd": 0.0, **front_w(0.0, HIND), "LH_lift": 0.0, "RH_lift": 0.0, "back": 0.0, "tail0": 0.0}),
+        front = [(0.68, {**front_w(0.5, HIND), "LH_lift": 0.08, "RH_lift": 0.08, "hd": 0.85, "back": 0.6, "tail1": 0.0, "tail2": 0.0, "swing": 0.0}),
+                 (0.76, {**front_w(0.0, HIND), "LH_lift": 0.0, "RH_lift": 0.0, "hd": 0.7, "back": 0.5, "tail0": 0.4}),
+                 (0.90, {"hd": 0.0, "back": 0.0, "tail0": 0.0}),
                  (1.00, {"neck": 0.0, "gaze": 0.0, "level": 0.0})]
     return wake + hind + front
 
@@ -484,7 +638,7 @@ def _clear_legs(legs, sp, s, missed, late):
         if paw > 0.0015:                                    # a hoof turned on its toe: lift it, holding its joint up does not move it
             s[f"{foot}_lift"] += paw / sp["step"]
             found = True
-        under = -legs.skin.lowest(list(legs.feet[foot]["chain"]))
+        under = -legs.skin.lowest(list(legs.feet[foot]["chain"]) + ([SHIN.format(foot[1])] if foot in HIND else []))
         if under > 0.001:
             s[f"{foot}_rise"] += under
             if s[f"{foot}_w"] < 0.5 or (late and under > 0.004):
@@ -590,4 +744,5 @@ def _table_of(key):
 def add(key, rig):
     """Key a farm animal's resting clips (any other animal is left as it was)."""
     if key in SPECIES:
+        _split(rig)
         clips_wild.add(key, rig, {key: _table_of(key)})
