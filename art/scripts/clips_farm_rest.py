@@ -234,7 +234,7 @@ def _lids(rig, shut):
     share = min(1.0, max(0.0, shut))
     for name in ("eyelid_l", "eyelid_r"):
         turn = Matrix.Rotation(math.radians(rig["eyelid_turn"] * share), 4, "X")
-        slide = rig.data.bones[name].length * share * share * (3.0 - 2.0 * share)
+        slide = rig["eyelid_shift"] * share * share * (3.0 - 2.0 * share)      # the manifest's slide: these lids' bones are longer than it
         rig.pose.bones[name].matrix_basis = Matrix.Translation((0.0, slide, 0.0)) @ turn
 
 
