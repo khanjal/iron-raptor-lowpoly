@@ -53,6 +53,9 @@ CLEAR = (.022, .029)            # metres an arm may be in the trunk or the thigh
 IN_CLOTH = .009                 # and a hand in what is worn, a skirt or a lap too, or as deep as Sit or Sleep has it
 QUICK = .073                    # and a fingertip may go in one key
 SLID = .0048                    # and the palm may go while it is as near the bed as that, before it lifts and once it is down
+JOLT = .014                     # metres the speed of an elbow, a knee, a wrist or an ankle may change from one key to the next before the move is eased there
+EASED = 3                       # keys either side of such a key that are evened out
+LIMBS = tuple((f"{a}_{s}", f"{b}_{s}", f"{c}_{s}") for a, b, c in (("upperarm", "lowerarm", "hand"), ("thigh", "calf", "foot")) for s, _ in SIDES)
 
 
 # ----------------------------------------------------------------------------------------------------------------- the keyed states
@@ -616,10 +619,41 @@ def move(person, name, lie, asleep):
         worst = max(_faults(person, poses, 0 if name == "LieDown" else COUNT), _slid(person, poses, planted))
         print("  tried %s: %.2f of what an arm may" % (trial, worst), flush=True)
         if best is None or worst < best[0]:
-            best = worst, poses
+            best = worst, poses, planted
         if worst <= 1.0:
             break
-    return best[1]
+    return _eased(person, *best[1:])
+
+
+def _jolts(person, poses, limb):
+    """By how much the speed of a limb's middle joint or end changes at each key, the more of the two."""
+    body = person.body
+    at = np.array([body.pose(*pose).heads[[body.number[name] for name in limb[1:]]] for pose in poses])
+    speed = np.linalg.norm(np.diff(at, axis=0), axis=2)
+    out = np.zeros(len(poses))
+    out[1:-1] = np.abs(np.diff(speed, axis=0)).max(axis=1)
+    return out
+
+
+def _eased(person, poses, planted):
+    """A limb that jumps in speed (it straightens all at once, or its elbow swings round into the pose the next clip begins with) is evened out over
+    the keys next to the jump. The first and last key stay, and so does the left arm where its hand bears."""
+    for limb in LIMBS:
+        held = planted if limb[2] == "hand_l" else np.zeros(len(poses), bool)
+        for _ in range(40):
+            near = np.flatnonzero(_jolts(person, poses, limb) > JOLT)
+            keys = sorted({k for at in near for k in range(at - EASED, at + EASED + 1) if 0 < k < COUNT and not held[k]})
+            if not keys:
+                break
+            evened = {k: {bone: _between(*(poses[j][0].get(bone, np.eye(3)) for j in (k - 1, k, k + 1))) for bone in limb} for k in keys}
+            for k in keys:
+                poses[k] = ({**poses[k][0], **evened[k]}, *poses[k][1:])
+    return poses
+
+
+def _between(before, here, after):
+    """A turn evened with the one before it and the one after."""
+    return mix(mix(before, after, .5), here, .5)
 
 
 def _faults(person, poses, sits):
