@@ -31,6 +31,7 @@ DEEPER = {"Cow": 0.02, "Horse": 0.032, "Goat": 0.01, "Sheep": 0.056, "Pig": 0.04
 AHEAD = {"Pig": 0.01}          # metres the rearmost point of a hind leg is ahead of the rump asleep, at least (3 cm; the pig's short legs 1 cm)
 HIND = ("HindUpper", "HindShin", "HindLower", "HindFoot")
 COW_HIND = 0.022
+LURCH = 0.018          # metres the step of a joint may change from one key to the next, per metre of hip height
 LEGS = {"Front": "FrontUpper", "Hind": "HindUpper"}
 STILL = 0.002
 PARTED = 0.045                 # metres the mane may stand further off the neck than at rest
@@ -49,6 +50,29 @@ def trunk_halves(model):
                         "HindShin_L", "HindShin_R"))
     middle = (model.at("FrontUpper_L")[2] + model.at("HindUpper_L")[2]) / 2
     return [i for i in mine if model.points[i][2] > middle], [i for i in mine if model.points[i][2] <= middle]
+
+
+def moved_points(model, clip):
+    """{name: its place at every key} of every joint, hoof joint among them, and of the tip of the head and of the tail."""
+    names = model.model.names
+    tips = {bone: max(part(model, (bone,)), key=lambda i: math.dist(model.points[i], model.at(bone))) for bone in ("Head", "Tail3")}
+    out = {}
+    for key in range(model.model.keys(clip)):
+        matrices = model.model.pose(clip, key)
+        for n, name in enumerate(names):
+            out.setdefault(name, []).append(glbrig.apply(matrices[n], model.at(name)))
+        for bone, i in tips.items():
+            out.setdefault(f"{bone} tip", []).append(glbrig.apply(matrices[names.index(bone)], model.points[i]))
+    return out
+
+
+def lurches(model, clip):
+    """[(how much the step changes from one key to the next in metres, the joint, the key)], the worst first."""
+    out = []
+    for name, p in moved_points(model, clip).items():
+        for k in range(1, len(p) - 1):
+            out.append((math.dist([a + c for a, c in zip(p[k - 1], p[k + 1])], [2 * b for b in p[k]]), name, k))
+    return sorted(out, reverse=True)
 
 
 def soles(model, foot):
@@ -151,6 +175,15 @@ class FarmRest(unittest.TestCase):
                         self.assertGreaterEqual(back - end, AHEAD.get(name_of(aid), 0.03))
                     if label == "udder":
                         self.assertLessEqual(skin.lowest(model.model.pose("Sleep", 0)), TOUCH, "the udder hangs free")
+
+    def test_no_joint_lurches(self):
+        for aid in FARM:
+            model = self.models[aid]
+            most = LURCH * model.at("HindUpper_L")[1]                     # as for an animal 1 m at the hip
+            for clip in ("LieDown", "GetUp"):
+                with self.subTest(aid, clip=clip):
+                    worst = lurches(model, clip)[0]
+                    self.assertLessEqual(worst[0], most, f"{worst[1]} at key {worst[2]}")
 
     def test_a_flat_hoof_does_not_slide(self):
         for aid in FARM:

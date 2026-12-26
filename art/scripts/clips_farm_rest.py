@@ -628,12 +628,6 @@ def _table(order, way, lie):
     return out
 
 
-def _state_at(table, t):
-    names = table[0][1].keys()
-    values = kit.curve(t, [(time, tuple(state[n] for n in names)) for time, state in table])
-    return dict(zip(names, values))
-
-
 # ===== the clips ==================================================================================================
 
 def _clear_leg(legs, sp, s, foot, missed, late):
@@ -721,17 +715,194 @@ def _blend_idle(rig, idle, share):
     clips_wild.blend(rig, idle, share)
 
 
-def moving(way, key, rig, t):
-    sp = SPECIES[key]
-    lie = lying(rig, key)
-    s = _state_at(_table(sp["order"], way, lie), t)
-    if way == "up" and "tail_held" in sp:                      # this tail stays where it lies until the hind legs are out from beside it
-        s["swing"] = lie["swing"] * (1.0 - gallop.smooth((t - sp["tail_held"]) / 0.15))
-        s["tail0"] += 18.0 * gallop.smooth((t - 0.18) / 0.06) * (1.0 - gallop.smooth((t - 0.36) / 0.06))  # and hangs while the hocks pass it
-    idle = _idle(rig)
+# ----- key poses and the curves between them ----------------------------------------------------------------------
+# A moving clip is its keys, each solved and kept clear of the floor once, and smooth curves between them: for the trunk, neck and tail, for each
+# hoof and for where each knee and hock points. The legs are then worked from those. Nothing is corrected on a single frame, so nothing can jump.
+
+PARAMS = ("fd", "hd", "back", "roll", "flex", "neck", "yaw", "gaze", "level", "swing", "tail0", "tail1", "tail2", "ear", "lids", "split")
+KNELT = 0.9                     # a foreleg folded this far is down on its knee
+_SOLVED = {}
+
+
+def _record(rig, m, s):
+    """What the posed rig is made of at a key: {name: tuple of floats}."""
+    bones = rig.pose.bones
+    out = {name: (s[name],) for name in PARAMS}
+    for foot in FEET:
+        upper, lower, paw = m.legs[foot]["chain"]
+        turned = bones[paw].matrix.to_3x3().normalized() @ rig.data.bones[paw].matrix_local.to_3x3().normalized().inverted()
+        out[f"{foot}_hoof"] = tuple(bones[paw].head)
+        out[f"{foot}_turn"] = (math.atan2(turned[2][1], turned[1][1]),)
+        out[f"{foot}_mid"] = tuple(bones[lower].head - bones[upper].head)          # the way the knee or hock stands from the leg's top
+        out[f"{foot}_knelt"] = (1.0 if foot in FRONT and s[f"{foot}_w"] >= KNELT else 0.0,)
+        if foot in HIND:
+            out[f"{foot}_stifle"] = tuple(bones[SHIN.format(foot[0])].head - bones[upper].head)
+            out[f"{foot}_length"] = ((bones[lower].head - bones[upper].head).length,)
+    out["udder"] = tuple(bones["Udder"].location) if "Udder" in bones else (0.0,)
+    return out
+
+
+def _solve(rig, sp, s):
+    """A key pose: built, kept clear of the floor, and read off."""
+    s = dict(s)
     kit.reset(rig)
     _clear(rig, sp, s, build(rig, sp, s))
-    standing = 1.0 - gallop.smooth(t / 0.05) if way == "down" else gallop.smooth((t - 0.95) / 0.05)
+    got = _record(rig, measures(rig), s)
+    kit.reset(rig)
+    return got
+
+
+def _spline(times, values, t):
+    """The monotone cubic through `values` at `times` (Fritsch and Carlson): smooth, never past a key, and still where two keys are alike."""
+    if t <= times[0]:
+        return values[0]
+    if t >= times[-1]:
+        return values[-1]
+    i = next(i for i in range(len(times) - 1) if t <= times[i + 1])
+    out = []
+    for n in range(len(values[0])):
+        def slope(k):
+            if k in (0, len(times) - 1):
+                return 0.0
+            h0, h1 = times[k] - times[k - 1], times[k + 1] - times[k]
+            d0, d1 = (values[k][n] - values[k - 1][n]) / h0, (values[k + 1][n] - values[k][n]) / h1
+            if d0 * d1 <= 0.0:
+                return 0.0
+            return 3.0 * (h0 + h1) / ((2.0 * h1 + h0) / d0 + (h1 + 2.0 * h0) / d1)
+        h = times[i + 1] - times[i]
+        u = (t - times[i]) / h
+        out.append(values[i][n] * (1 + 2 * u) * (1 - u) ** 2 + slope(i) * h * u * (1 - u) ** 2
+                   + values[i + 1][n] * u * u * (3 - 2 * u) + slope(i + 1) * h * u * u * (u - 1))
+    return tuple(out)
+
+
+def _keys_solved(way, key, rig):
+    """(the key times, the record of each, the lying record) of a way, solved once."""
+    at = (rig.name, rig.as_pointer(), way)
+    if at not in _SOLVED:
+        sp = SPECIES[key]
+        lie = lying(rig, key)
+        rest = _solve(rig, sp, lie)
+        times, records = [], []
+        for time, state in _table(sp["order"], way, lie):
+            state = dict(state)
+            if way == "up" and "tail_held" in sp:          # this tail stays where it lies until the hind legs are out from beside it
+                state["swing"] = lie["swing"] * (1.0 - gallop.smooth((time - sp["tail_held"]) / 0.15))
+            got = _solve(rig, sp, state)
+            if (way == "down" and time >= 1.0) or (way == "up" and time <= 0.0):
+                got = rest
+            for foot in FRONT:                             # down on its knee, a foreleg is where it lies asleep: the knee does not move
+                if got[f"{foot}_knelt"][0]:
+                    got[f"{foot}_hoof"], got[f"{foot}_mid"] = rest[f"{foot}_hoof"], rest[f"{foot}_mid"]
+            times.append(time)
+            records.append(got)
+        _SOLVED[at] = (times, records, rest)
+    return _SOLVED[at]
+
+
+def _knees(rig, m, sp, rest):
+    """Where each knee lies asleep (armature space): the floor point it is pinned to while down."""
+    at = (rig.name, rig.as_pointer(), "knees")
+    if at not in _SOLVED:
+        kit.reset(rig)
+        _pose(rig, sp, rest, None)
+        _SOLVED[at] = {foot: rig.pose.bones[m.legs[foot]["chain"][1]].head.copy() for foot in FRONT}
+        kit.reset(rig)
+    return _SOLVED[at]
+
+
+def _place_body(rig, m, sp, got, pins):
+    """The trunk of a record, moved so that a knee that is down stays where it is: the shoulder goes round it."""
+    s = {name: got[name][0] for name in PARAMS}
+    kit.reset(rig)
+    pitch = _body(rig, m, s)
+    weights = {foot: got[f"{foot}_knelt"][0] for foot in FRONT} if pins else {}
+    total = sum(weights.values())
+    if total > 1e-6:
+        move = Vector((0.0, 0.0, 0.0))
+        for foot, weight in weights.items():
+            upper = m.legs[foot]["chain"][0]
+            out = rig.pose.bones[upper].head - pins[foot]
+            out.x = 0.0
+            aside = rig.pose.bones[upper].head.x - pins[foot].x
+            length = math.sqrt(max(1e-9, m.legs[foot]["L1"] ** 2 - aside * aside))
+            move += (out.normalized() * length - out) * weight / total
+        move *= max(weights.values()) * rig.matrix_world.to_scale().z
+        s["back"] += move.y
+        s["fd"] -= move.z
+        s["hd"] -= move.z
+        kit.reset(rig)
+        pitch = _body(rig, m, s)
+    return s, pitch
+
+
+def _front_leg(rig, m, got, foot, pins):
+    info = m.legs[foot]
+    upper, lower, paw = info["chain"]
+    kit.update()
+    top = rig.pose.bones[upper].head.copy()
+    ankle, l1, l2 = Vector(got[f"{foot}_hoof"]), info["L1"], info["L2"]
+    line = (ankle - top).normalized()
+    pole = Vector(got[f"{foot}_mid"]) + Vector((0.0, -line.z, line.y)) * (0.2 * l1)          # always a little forward: it cannot turn over
+    knee = _joint(top, ankle, l1, l2, pole)
+    down = got[f"{foot}_knelt"][0]
+    if pins and down > 0.0:
+        knee = top + (knee - top).lerp(pins[foot] - top, down).normalized() * l1
+    _aim(rig, upper, lower, knee)
+    _aim(rig, lower, paw, ankle)
+
+
+def _rear_leg(rig, m, got, foot):
+    info = m.legs[foot]
+    upper, lower, paw = info["chain"]
+    shin = SHIN.format(upper[-1])
+    kit.update()
+    top = rig.pose.bones[upper].head.copy()
+    ankle, l1, l2 = Vector(got[f"{foot}_hoof"]), info["L1"], info["L2"]
+    length = min(l1, max(got[f"{foot}_length"][0], (ankle - top).length - l2 * 0.999, 0.42 * l1))
+    line = (ankle - top).normalized()
+    hock = _joint(top, ankle, length, l2, Vector(got[f"{foot}_mid"]) + Vector((0.0, line.z, -line.y)) * (0.2 * l1))
+    line = (hock - top).normalized()
+    rest = [rig.data.bones[n].head_local for n in (upper, shin, lower)]
+    stifle = _joint(top, hock, (rest[1] - rest[0]).length, (rest[2] - rest[1]).length,
+                    Vector(got[f"{foot}_stifle"]) + Vector((0.0, -line.z, line.y)) * (0.1 * l1))
+    _aim(rig, upper, shin, stifle)
+    _aim(rig, shin, lower, hock)
+    _aim(rig, lower, paw, ankle)
+
+
+def _pose(rig, sp, got, pins):
+    """The (reset) rig posed as a record, or as what lies between records."""
+    m = measures(rig)
+    s, pitch = _place_body(rig, m, sp, got, pins)
+    for foot in FEET:
+        if foot in FRONT:
+            _front_leg(rig, m, got, foot, pins)
+        else:
+            _rear_leg(rig, m, got, foot)
+        paw = m.legs[foot]["chain"][2]
+        rotation = Matrix.Rotation(got[f"{foot}_turn"][0], 3, "X") @ rig.data.bones[paw].matrix_local.to_3x3()
+        hoof = rig.pose.bones[paw]
+        kit.update()
+        hoof.matrix = Matrix.Translation(hoof.head.copy()) @ rotation.to_4x4()
+    _neck(rig, s, pitch)
+    _tail(rig, s)
+    _ears(rig, s)
+    if "Udder" in rig.pose.bones:
+        rig.pose.bones["Udder"].location = got["udder"]
+    _lids(rig, s["lids"])
+    kit.update()
+
+
+def moving(way, key, rig, t):
+    sp = SPECIES[key]
+    times, records, rest = _keys_solved(way, key, rig)
+    pins = _knees(rig, measures(rig), sp, rest)
+    got = {name: _spline(times, [r[name] for r in records], t) for name in records[0]}
+    idle = _idle(rig)
+    kit.reset(rig)
+    _pose(rig, sp, got, pins)
+    standing = 1.0 - gallop.smooth(t / 0.08) if way == "down" else gallop.smooth((t - 0.92) / 0.08)
     _blend_idle(rig, idle, standing)
 
 
@@ -744,8 +915,10 @@ def _breathe(rig, rise):
 
 def sleep(key, rig, t):
     sp = SPECIES[key]
-    s = dict(lying(rig, key))
-    _clear(rig, sp, s, build(rig, sp, s))                      # the same last touches as LieDown's last key gets, so that the clips join
+    _times, _records, rest = _keys_solved("down", key, rig)     # the pose LieDown ends on, to the last bone
+    pins = _knees(rig, measures(rig), sp, rest)
+    kit.reset(rig)
+    _pose(rig, sp, rest, pins)
     rise = sp["breath"] * (0.5 - 0.5 * math.cos(2 * math.pi * BREATHS * t))
     _breathe(rig, _units(rig, rise))
 
