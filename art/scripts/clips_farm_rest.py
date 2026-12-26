@@ -31,19 +31,19 @@ BREATHS = 2
 SPECIES = {
     # fold: per leg (dx of the middle joint from the leg's top, m; dx of the hoof from the middle joint, m; the lower bone's angle from straight
     # down, positive forward). The upper bone's angle is whatever puts the middle joint on the floor.
-    "cow": {"step": 1.0, "seconds": (3.6, 7.0, 3.6), "order": "cattle", "roll": 18.0, "back": 0.0, "knee": 0.075, "hock": 0.09,
+    "cow": {"step": 1.0, "seconds": (3.6, 7.0, 3.8), "order": "cattle", "roll": 18.0, "back": 0.0, "knee": 0.075, "hock": 0.09,
             "fold": {"LF": (0.0, -0.005, -97.0), "RF": (0.01, 0.005, -97.0), "LH": (-0.07, -0.08, 94.0), "RH": (-0.17, -0.05, 96.0)},
             "gaze": -52.0, "split": 0.55, "yaw": -23.0, "udder": True, "breath": 0.016},
-    "horse": {"step": 1.1, "seconds": (3.4, 7.0, 3.0), "order": "horse", "roll": 14.0, "back": 0.0, "knee": 0.06, "hock": 0.075,
+    "horse": {"step": 1.1, "seconds": (3.4, 7.0, 3.6), "order": "horse", "roll": 14.0, "back": 0.0, "knee": 0.06, "hock": 0.075,
               "fold": {"LF": (0.0, 0.01, -97.0), "RF": (0.01, -0.01, -97.0), "LH": (-0.07, -0.08, 94.0), "RH": (-0.17, -0.05, 96.0)},
               "gaze": -48.0, "split": 0.55, "yaw": -8.0, "udder": False, "breath": 0.014},
-    "goat": {"step": 0.45, "seconds": (2.4, 7.0, 2.3), "order": "cattle", "roll": 14.0, "back": 0.0, "knee": 0.04, "hock": 0.045,
+    "goat": {"step": 0.45, "seconds": (2.4, 7.0, 2.9), "order": "cattle", "roll": 14.0, "back": 0.0, "knee": 0.04, "hock": 0.045,
              "fold": {"LF": (0.0, 0.02, -97.0), "RF": (0.005, -0.02, -97.0), "LH": (-0.035, -0.045, 94.0), "RH": (-0.09, -0.028, 96.0)},
              "gaze": -30.0, "split": 0.55, "yaw": -14.0, "udder": False, "breath": 0.016},
-    "sheep": {"swing": 45.0, "tail_held": 0.2, "tail_up": -20.0, "step": 0.4, "seconds": (2.4, 7.0, 2.3), "order": "cattle", "roll": 12.0, "back": 0.0, "knee": 0.045, "hock": 0.045,
+    "sheep": {"swing": 45.0, "tail_held": 0.2, "tail_up": -20.0, "step": 0.4, "seconds": (2.4, 7.0, 2.9), "order": "cattle", "roll": 12.0, "back": 0.0, "knee": 0.045, "hock": 0.045,
               "fold": {"LF": (0.0, 0.052, -97.0), "RF": (0.005, -0.052, -97.0), "LH": (-0.035, -0.045, 94.0), "RH": (-0.09, -0.028, 96.0)},
               "gaze": -45.0, "split": 0.55, "yaw": -14.0, "udder": False, "breath": 0.016},
-    "pig": {"step": 0.4, "seconds": (2.6, 7.0, 2.4), "order": "pig", "roll": 12.0, "back": 0.0, "knee": 0.055, "hock": 0.055,
+    "pig": {"step": 0.4, "seconds": (2.6, 7.0, 3.0), "order": "pig", "roll": 12.0, "back": 0.0, "knee": 0.055, "hock": 0.055,
             "fold": {"LF": (0.0, 0.02, -97.0), "RF": (0.005, -0.02, -97.0), "LH": (-0.05, -0.05, 94.0), "RH": (-0.11, -0.03, 96.0)},
             "gaze": -25.0, "yaw": -12.0, "udder": False, "breath": 0.016},
 }
@@ -405,26 +405,26 @@ def _keys(order, way):
                 (0.44, {"hd": 0.45, "roll": 0.0, **front_w(0.0, HIND), "LH_lift": 0.0, "RH_lift": 0.0, "back": 0.25, "neck": 0.25, "tail0": 0.3, "tail1": 0.0, "tail2": 0.0, "swing": 0.0}),
                 (0.60, {"hd": 0.0, "back": 0.1, "neck": 0.3, "tail0": 0.0})]
         # one forefoot set on the floor ahead, the shoulders up onto it, the other one, then each stepped back to its place
-        front = [(0.69, {"LF_w": 0.0, "LF_y": -0.22, "LF_lift": 0.2, "neck": 0.45}),
-                 (0.74, {"LF_lift": 0.0, "fd": 0.62}),
-                 (0.82, {"RF_w": 0.0, "RF_y": -0.22, "RF_lift": 0.2, "fd": 0.3, "neck": 0.3}),
+        front = [(0.72, {"LF_w": 0.0, "LF_y": -0.22, "LF_lift": 0.2, "neck": 0.45}),
+                 (0.76, {"LF_lift": 0.0, "fd": 0.62}),
+                 (0.84, {"RF_w": 0.0, "RF_y": -0.22, "RF_lift": 0.2, "fd": 0.3, "neck": 0.3}),
                  (0.88, {"RF_lift": 0.0, "fd": 0.17, "back": 0.0, "neck": 0.1}),
-                 (0.91, {"LF_y": -0.11, "LF_lift": 0.22}),
-                 (0.94, {"LF_y": 0.0, "LF_lift": 0.0, "RF_y": -0.11, "RF_lift": 0.22}),
-                 (0.95, {"RF_y": 0.0, "RF_lift": 0.0, "fd": 0.0}),
-                 (1.00, {"fd": 0.0, "neck": 0.0, "gaze": 0.0, "level": 0.0})]
+                 (0.915, {"LF_y": -0.11, "LF_lift": 0.12}),
+                 (0.945, {"LF_y": 0.0, "LF_lift": 0.0}),
+                 (0.975, {"RF_y": -0.11, "RF_lift": 0.12}),
+                 (1.00, {"RF_y": 0.0, "RF_lift": 0.0, "fd": 0.0, "neck": 0.0, "gaze": 0.0, "level": 0.0})]
     elif order == "horse":
         # both forelegs stretched out ahead, the chest up on them, the hind hooves gathered under and a push from behind
         hind = [(0.28, {**front_w(0.45), **_both("y", -0.1), **_both("lift", 0.14), "roll": 0.5, "neck": 0.05}),
-                (0.40, {**front_w(0.0), **_both("y", -0.18), **_both("lift", 0.0), "fd": 0.62, "roll": 0.35, "neck": -0.1}),
+                (0.42, {**front_w(0.0), **_both("y", -0.18), **_both("lift", 0.0), "fd": 0.62, "roll": 0.35, "neck": -0.1}),
                 (0.52, {"fd": 0.24, "roll": 0.2, "neck": -0.15, "back": 0.9})]
         front = [(0.62, {**front_w(0.0, HIND), "LH_lift": 0.05, "RH_lift": 0.05, "hd": 0.75, "roll": 0.0, "fd": 0.2, "tail0": 0.5, "tail1": 0.2, "tail2": 0.0, "swing": 0.0}),
                  (0.68, {"LH_lift": 0.0, "RH_lift": 0.0}),
                  (0.82, {"hd": 0.0, "fd": 0.16, "back": 0.0, "neck": 0.2, "tail0": 0.0, "tail1": 0.0}),
-                 (0.87, {"LF_y": -0.13, "LF_lift": 0.2}),
-                 (0.91, {"LF_y": 0.0, "LF_lift": 0.0, "RF_y": -0.13, "RF_lift": 0.2}),
-                 (0.94, {"RF_y": 0.0, "RF_lift": 0.0, "neck": 0.0, "fd": 0.0}),
-                 (1.00, {"gaze": 0.0, "level": 0.0, "fd": 0.0})]
+                 (0.89, {"LF_y": -0.13, "LF_lift": 0.14}),
+                 (0.93, {"LF_y": 0.0, "LF_lift": 0.0}),
+                 (0.97, {"RF_y": -0.13, "RF_lift": 0.14}),
+                 (1.00, {"RF_y": 0.0, "RF_lift": 0.0, "neck": 0.0, "fd": 0.0, "gaze": 0.0, "level": 0.0})]
     else:
         # the pig: forelegs out, sitting on its haunches, then the hind end
         hind = [(0.30, {**front_w(0.45), "roll": 0.6, "neck": 0.15}),
