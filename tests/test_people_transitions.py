@@ -49,8 +49,11 @@ PALM_UP = .030          # metres an alien's palm may be over its thigh
 PALMS_APART = .020      # and its two palms' heights may differ
 HANGING_DOWN = 35       # degrees from straight down: a loose strip as near to it standing is as near to it sitting
 WAIST_HANGS = 42        # ... and a trail from the small of the back, which has the seat under it and goes out past its side
-DRAWN_IN = .75          # of its length from end to end a hanging strip keeps through a move, between one shape and the other
-STRIP_KEPT = .9         # what is left of its length and area sitting
+STRIP_KEPT = .9         # what every strip keeps of its length from end to end, and of its area, at every key of a move and sitting
+FINGER_DEEP = .010      # metres an alien's finger may lie in its thigh
+# The one that cannot: the trails from the small of the sickle Shadow's back must get round the seat as its hips come down on it, which turns them
+# too far to come in evenly and keep all of their length.
+KEEPS_LESS = {("GP_Shadow_06", "pelvis"): .84}
 RESTS_RISING = ("GP_Shadow_04",)            # gets up as it sat down, backwards: it rests a moment where its hips leave the seat
 SLOW_RISE = {"GP_Reptilian_06": .0007}      # metres a key, the least its hips go getting up
 TOUCH = .006                    # metres over the seat the lowest cloth of one sitting may be
@@ -546,11 +549,15 @@ class PeopleTransitions(unittest.TestCase):
             model = surface.model
             corners = surface.corners("Sit", 0)
             lap = [[corners[i] for i in face] for face in model.faces if any(model.lead[i].startswith(("thigh", "calf", "pelvis")) for i in face)]
-            heights = []
+            heights, deep = [], 0.0
             for side in "lr":
                 gaps = [p[1] - top for i, p in enumerate(corners) if model.lead[i] == f"hand_{side}" and (top := top_over(p, lap)) is not None]
                 heights.append(min(gaps, default=1.0))
+                for i, p in enumerate(corners):
+                    if model.lead[i].startswith(HANDS[1:]) and model.lead[i].endswith(f"_{side}") and (top := top_over(p, lap)) is not None and top - p[1] < .05:
+                        deep = max(deep, top - p[1])
             with self.subTest(name):
+                self.assertLessEqual(deep, FINGER_DEEP, "a finger in a thigh")
                 self.assertTrue(all(-HAND_DEEP <= h <= PALM_UP for h in heights), f"left {heights[0]:.3f}, right {heights[1]:.3f} m over the thigh")
                 self.assertLessEqual(abs(heights[0] - heights[1]), PALMS_APART, "one hand is not as the other")
 
@@ -617,21 +624,27 @@ class PeopleTransitions(unittest.TestCase):
                     for clip in JOINS:
                         for key in looked_at(model.model, clip):
                             at = surface.corners(clip, key)
-                            self.assertGreaterEqual(math.dist(at[ends[0]], at[ends[1]]), DRAWN_IN * long, f"{clip} at {key / RATE:.2f} s")
+                            self.assertGreaterEqual(math.dist(at[ends[0]], at[ends[1]]), KEEPS_LESS.get((name.split("#")[0], model.lead[ends[0]]), STRIP_KEPT) * long, f"{clip} at {key / RATE:.2f} s")
 
     def test_loose_strips_keep_their_length_and_area_sitting(self):
         for name, surface in self.surfaces.items():
             if not name.startswith("GP_Shadow_"):
                 continue
             model = surface.model
-            seated = surface.corners("Sit", 0)
+            found = [(group, [f for f in model.faces if f[0] in group]) for group in strips(model)]
+            posed = [surface.corners("Sit", 0)] + [surface.corners(clip, key) for clip in JOINS for key in looked_at(model.model, clip)]
+
+            def size(at, group, faces, ends):
+                return math.dist(at[ends[0]], at[ends[1]]), sum(area([at[i] for i in f]) for f in faces)
+
             shrunk = []
-            for group in strips(model):
-                faces = [f for f in model.faces if f[0] in group]
-                before, after = (sum(area([at[i] for i in f]) for f in faces) for at in (model.points, seated))
-                long = [max(math.dist(at[i], at[j]) for i in group for j in group) for at in (model.points, seated)]
-                if after < STRIP_KEPT * before or long[1] < STRIP_KEPT * long[0]:
-                    shrunk.append((model.lead[min(group)], round(long[1] / long[0], 2), round(after / max(before, 1e-9), 2)))
+            for group, faces in found:
+                ends = max(((i, j) for i in group for j in group), key=lambda e: math.dist(model.points[e[0]], model.points[e[1]]))
+                before = size(model.points, group, faces, ends)
+                kept = [min(size(at, group, faces, ends)[n] for at in posed) / max(before[n], 1e-9) for n in (0, 1)]
+                bone = model.lead[min(group)]
+                if min(kept) < KEEPS_LESS.get((name.split("#")[0], bone), STRIP_KEPT):
+                    shrunk.append((bone, *[round(k, 2) for k in kept]))
             with self.subTest(name):
                 self.assertEqual(shrunk, [], "(bone, share of its length, of its area)")
 

@@ -462,7 +462,7 @@ def play(rig, t, gp, move):
         seat_tail.pose(rig, tail_share(move, t), fit["offset"] - fit["chair"])
 
 
-TAIL_OUT = 0.62             # seconds a tail takes to swing aside, or back
+TAIL_OUT = 0.60             # seconds a tail takes to swing aside, or back
 TAIL_EVEN = 0.3             # how much of its way goes at an even pace, the rest gathering and losing speed: a swing all of the latter has a faster tip
 TAIL_HANDS = ((0.1, 0.0), (0.65, 1.0), (1.6, 1.0))      # sitting down, their hands go to the thighs sooner: hanging, a forearm is where the tail goes
 
