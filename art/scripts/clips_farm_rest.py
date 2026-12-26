@@ -406,18 +406,18 @@ def _keys(order, way):
                 (0.44, {"hd": 0.45, "roll": 0.0, **front_w(0.0, HIND), "LH_lift": 0.0, "RH_lift": 0.0, "back": 0.25, "neck": 0.25, "tail0": 0.3, "tail1": 0.0, "tail2": 0.0, "swing": 0.0}),
                 (0.60, {"hd": 0.0, "back": 0.1, "neck": 0.3, "tail0": 0.0})]
         # one forefoot set on the floor ahead, the shoulders up onto it, the other one, then each stepped back to its place
-        front = [(0.72, {"LF_w": 0.0, "LF_y": -0.22, "LF_lift": 0.2, "neck": 0.45}),
-                 (0.76, {"LF_lift": 0.0, "fd": 0.62}),
-                 (0.84, {"RF_w": 0.0, "RF_y": -0.22, "RF_lift": 0.2, "fd": 0.3, "neck": 0.3}),
-                 (0.88, {"RF_lift": 0.0, "fd": 0.17, "back": 0.0, "neck": 0.1}),
+        front = [(0.74, {"LF_w": 0.0, "LF_y": -0.26, "LF_lift": 0.08, "neck": 0.45, "fd": 0.8}),
+                 (0.78, {"LF_lift": 0.0, "fd": 0.62}),
+                 (0.85, {"RF_w": 0.0, "RF_y": -0.22, "RF_lift": 0.1, "fd": 0.3, "neck": 0.3}),
+                 (0.89, {"RF_lift": 0.0, "fd": 0.17, "back": 0.0, "neck": 0.1}),
                  (0.915, {"LF_y": -0.11, "LF_lift": 0.12}),
                  (0.945, {"LF_y": 0.0, "LF_lift": 0.0}),
                  (0.975, {"RF_y": -0.11, "RF_lift": 0.12}),
                  (1.00, {"RF_y": 0.0, "RF_lift": 0.0, "fd": 0.0, "neck": 0.0, "gaze": 0.0, "level": 0.0})]
     elif order == "horse":
         # both forelegs stretched out ahead, the chest up on them, the hind hooves gathered under and a push from behind
-        hind = [(0.28, {**front_w(0.45), **_both("y", -0.1), **_both("lift", 0.14), "roll": 0.5, "neck": 0.05}),
-                (0.42, {**front_w(0.0), **_both("y", -0.18), **_both("lift", 0.0), "fd": 0.62, "roll": 0.35, "neck": -0.1}),
+        hind = [(0.26, {**front_w(0.45), **_both("y", -0.1), **_both("lift", 0.1), "roll": 0.5, "neck": 0.05}),
+                (0.46, {**front_w(0.0), **_both("y", -0.2), **_both("lift", 0.0), "fd": 0.62, "roll": 0.35, "neck": -0.1}),
                 (0.52, {"fd": 0.24, "roll": 0.2, "neck": -0.15, "back": 0.9})]
         front = [(0.62, {**front_w(0.0, HIND), "LH_lift": 0.05, "RH_lift": 0.05, "hd": 0.75, "roll": 0.0, "fd": 0.2, "tail0": 0.5, "tail1": 0.2, "tail2": 0.0, "swing": 0.0}),
                  (0.68, {"LH_lift": 0.0, "RH_lift": 0.0}),
