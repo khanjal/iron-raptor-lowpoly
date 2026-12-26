@@ -34,7 +34,7 @@ SPECIES = {
     "cow": {"step": 1.0, "seconds": (3.6, 7.0, 3.8), "order": "cattle", "roll": 18.0, "back": 0.0, "knee": 0.075, "hock": 0.09,
             "fold": {"LF": (0.0, -0.005, -97.0), "RF": (0.01, 0.005, -97.0), "LH": (-0.07, -0.08, 94.0), "RH": (-0.17, -0.05, 96.0)},
             "gaze": -52.0, "split": 0.55, "yaw": -23.0, "udder": True, "breath": 0.016},
-    "horse": {"step": 1.1, "seconds": (3.4, 7.0, 4.0), "order": "horse", "roll": 14.0, "back": 0.0, "knee": 0.06, "hock": 0.075,
+    "horse": {"step": 1.1, "seconds": (3.4, 7.0, 4.2), "order": "horse", "roll": 14.0, "back": 0.0, "knee": 0.06, "hock": 0.075,
               "fold": {"LF": (0.0, 0.01, -97.0), "RF": (0.01, -0.01, -97.0), "LH": (-0.07, -0.08, 94.0), "RH": (-0.17, -0.05, 96.0)},
               "gaze": -48.0, "split": 0.55, "yaw": -8.0, "udder": False, "breath": 0.014},
     "goat": {"step": 0.45, "seconds": (2.4, 7.0, 2.9), "order": "cattle", "roll": 14.0, "back": 0.0, "knee": 0.04, "hock": 0.045,
