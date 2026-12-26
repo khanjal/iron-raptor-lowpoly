@@ -784,19 +784,6 @@ def _spline(times, values, t):
     return tuple(out)
 
 
-def _picked_up(times, records, t, got):
-    """A hoof on its way from one place to another is lifted as far as it goes, so that it does not slide."""
-    if not times[0] < t < times[-1]:
-        return
-    i = next(i for i in range(len(times) - 1) if t <= times[i + 1])
-    u = (t - times[i]) / (times[i + 1] - times[i])
-    for foot in FEET:
-        one, two = Vector(records[i][f"{foot}_hoof"]), Vector(records[i + 1][f"{foot}_hoof"])
-        way, rise = math.hypot(two.x - one.x, two.y - one.y), abs(two.z - one.z)
-        x, y, z = got[f"{foot}_hoof"]
-        got[f"{foot}_hoof"] = (x, y, z + max(0.0, 0.8 * way - rise) * 16.0 * (u * (1.0 - u)) ** 2)
-
-
 def _keys_solved(way, key, rig):
     """(the key times, the record of each, the lying record) of a way, solved once."""
     at = (rig.name, rig.as_pointer(), way)
@@ -865,20 +852,6 @@ def _place_body(rig, m, sp, got, pins):
     return s, pitch
 
 
-def _on_side(line, mid, side, least):
-    """A pole on the given side of the leg's line: as far out as `mid` is (`least` at the least), never across to the other side."""
-    out = side(line)
-    return Vector((mid.x, 0.0, 0.0)) + out * max(mid.dot(out), least)
-
-
-def _forward(line):
-    return Vector((0.0, line.z, -line.y))
-
-
-def _backward(line):
-    return Vector((0.0, -line.z, line.y))
-
-
 def _front_leg(rig, m, got, foot, pins):
     info = m.legs[foot]
     upper, lower, paw = info["chain"]
@@ -890,7 +863,7 @@ def _front_leg(rig, m, got, foot, pins):
     down = got[f"{foot}_knelt"][0]
     if pins and down > 0.0:
         pole = pole.lerp(pins[foot] - top, down)
-    knee = _joint(top, ankle, l1, l2, _on_side(line, pole, _forward, 0.2 * l1))
+    knee = _joint(top, ankle, l1, l2, pole + Vector((0.0, line.z, -line.y)) * (0.2 * l1))     # always a little forward: it cannot turn over
     _aim(rig, upper, lower, knee)
     _aim(rig, lower, paw, ankle)
 
@@ -904,11 +877,11 @@ def _rear_leg(rig, m, got, foot):
     ankle, l1, l2 = Vector(got[f"{foot}_hoof"]), info["L1"], info["L2"]
     length = min(l1, max(got[f"{foot}_length"][0], (ankle - top).length - l2 * 0.999, 0.42 * l1))
     line = (ankle - top).normalized()
-    hock = _joint(top, ankle, length, l2, _on_side(line, Vector(got[f"{foot}_mid"]), _backward, 0.2 * l1))
+    hock = _joint(top, ankle, length, l2, Vector(got[f"{foot}_mid"]) + Vector((0.0, -line.z, line.y)) * (0.2 * l1))
     line = (hock - top).normalized()
     rest = [rig.data.bones[n].head_local for n in (upper, shin, lower)]
     stifle = _joint(top, hock, (rest[1] - rest[0]).length, (rest[2] - rest[1]).length,
-                    _on_side(line, Vector(got[f"{foot}_stifle"]), _forward, 0.45 * l1))
+                    Vector(got[f"{foot}_stifle"]) + Vector((0.0, line.z, -line.y)) * (0.45 * l1))
     _aim(rig, upper, shin, stifle)
     _aim(rig, shin, lower, hock)
     _aim(rig, lower, paw, ankle)
@@ -959,6 +932,7 @@ def _pose(rig, sp, got, pins):
     _ears(rig, s)
     if "Udder" in rig.pose.bones:
         rig.pose.bones["Udder"].location = got["udder"]
+        kit.update()
         if got.get("udder_up", 0.0):
             kit.turn(rig, "Udder", shift=(0.0, 0.0, _units(rig, got["udder_up"])))
     _lids(rig, s["lids"])
@@ -971,7 +945,6 @@ def _curve(rig, key, way, t, more):
     times, records, rest = _keys_solved(way, key, rig)
     pins = _knees(rig, measures(rig), sp, rest)
     got = {name: _spline(times, [r[name] for r in records], t) for name in records[0]}
-    _picked_up(times, records, t, got)
     got.update(more)
     idle = _idle(rig)
     kit.reset(rig)
@@ -982,7 +955,8 @@ def _curve(rig, key, way, t, more):
 
 # The floor: whatever still dips under it between the key poses is lifted by a curve of its own, which rises and falls over 2 * EASE keys, never
 # on a single one. One curve for the hoofs, one each for the head (by the neck) and the udder, one for everything else (the whole trunk).
-EASE, CLEAR, PASSES = 10, 0.001, 4
+EASE, CLEAR, PASSES = 10, 0.001, 5
+FLAT, STEP, CREEP = 0.006, 0.025, 0.0006      # a hoof this low that goes this far in a key would slide: lift it this high (m)
 HEAD = ("Neck2", "Head", "Ear", "eyelid")
 
 
@@ -1005,41 +979,76 @@ def _eased(need):
     return out
 
 
+def _sliding(height, soles, before):
+    """Which hoofs are down and on the move, and where each is now (for the next key)."""
+    now, out = {}, []
+    for foot, sole in soles.items():
+        now[foot] = height[sole, :2].mean(axis=0)
+        if before and height[sole, 2].max() < FLAT and math.dist(now[foot], before[foot]) > CREEP:
+            out.append(foot)
+    return out, now
+
+
+def _measure(rig, key, way, curves, parts, soles, per, need):
+    """Pose every key of a way with its lifts and add to `need` what is still under the floor or slides."""
+    skin = gallop.legs_of(rig).skin
+    n = len(need["body_up"]) - 1
+    before = None
+    for i in range(n + 1):
+        _curve(rig, key, way, i / n, {part: float(curves[part][i]) for part in parts})
+        height = skin.world()
+        for part, which in parts.items():
+            under = -CLEAR - float(height[which, 2].min())
+            if under > 0.0:
+                need[part][i] += under * per[part]
+        sliding, before = _sliding(height, soles, before)
+        for foot in sliding:
+            need[f"{foot}_up"][i] = max(need[f"{foot}_up"][i], STEP)
+
+
+def _soles_down(skin, parts):
+    """{hoof: the vertices on the floor at rest}."""
+    out = {}
+    for foot in FEET:
+        mine = np.flatnonzero(parts[f"{foot}_up"])
+        low = skin.co[mine, 2].min()
+        out[foot] = mine[skin.co[mine, 2] < low + 0.003]
+    return out
+
+
+def _lift_curve(need, asleep, way):
+    """The eased lift of one part, brought to what the sleeping pose asks at that end of the way."""
+    out = asleep + _eased(np.maximum(need - asleep, 0.0))
+    taper = np.clip(np.arange(len(out)) / EASE, 0.0, 1.0)
+    taper = taper * taper * (3.0 - 2.0 * taper)
+    return asleep + (out - asleep) * (taper[::-1] if way == "down" else taper)
+
+
 def _lifts(key, rig):
-    """({way: {part: curve}}, the lift asleep), measured on the posed skin at every key until nothing is under the floor."""
+    """({way: {part: curve}}, the lift asleep), measured on the posed skin at every key until nothing is under the floor or slides."""
     at = (rig.name, rig.as_pointer(), "lifts")
     if at in _SOLVED:
         return _SOLVED[at]
     skin = gallop.legs_of(rig).skin
     parts = _parts(skin)
+    soles = _soles_down(skin, parts)
     seconds = dict(zip(("down", "rest", "up"), SPECIES[key]["seconds"]))
-    frames = {way: round(seconds[way] * RATE) for way in ("down", "up")}
-    need = {way: {part: np.zeros(n + 1) for part in parts} for way, n in frames.items()}
     reach = rig.data.bones["Head"].tail_local - rig.data.bones["Neck1"].head_local
     per = {part: 1.0 for part in parts}
     per["neck_up"] = math.degrees(1.0 / (reach.length * rig.matrix_world.to_scale().z))       # degrees of neck a metre of muzzle takes
+    need = {way: {part: np.zeros(round(seconds[way] * RATE) + 1) for part in parts} for way in ("down", "up")}
+    # what the sleeping pose itself asks: the end of the way down, as it lies
     asleep = {part: 0.0 for part in parts}
+    for _ in range(3):
+        _curve(rig, key, "down", 1.0, asleep)
+        height = skin.world()
+        for part, which in parts.items():
+            asleep[part] += max(0.0, -CLEAR - float(height[which, 2].min())) * per[part]
     for turn in range(PASSES + 1):
-        curves = {}
-        for way, n in frames.items():
-            curves[way] = {}
-            for part in parts:
-                end = slice(-2 * EASE, None) if way == "down" else slice(0, 2 * EASE)
-                wanted = need[way][part].copy()
-                wanted[end] = asleep[part]                    # both ways meet the sleeping pose with the same lift
-                curves[way][part] = _eased(wanted)
-        if turn == PASSES:
-            break
-        for way, n in frames.items():
-            for i in range(n + 1):
-                _curve(rig, key, way, i / n, {part: float(curves[way][part][i]) for part in parts})
-                height = skin.world()[:, 2]
-                for part, which in parts.items():
-                    under = -CLEAR - float(height[which].min())
-                    if under > 0.0:
-                        need[way][part][i] += under * per[part]
-        for part in parts:
-            asleep[part] = float(max(asleep[part], need["down"][part][-2 * EASE:].max(), need["up"][part][:2 * EASE].max()))
+        curves = {way: {part: _lift_curve(need[way][part], asleep[part], way) for part in parts} for way in need}
+        if turn < PASSES:
+            for way in need:
+                _measure(rig, key, way, curves[way], parts, soles, per, need[way])
     kit.reset(rig)
     _SOLVED[at] = (curves, asleep)
     return _SOLVED[at]
