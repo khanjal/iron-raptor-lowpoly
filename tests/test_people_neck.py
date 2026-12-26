@@ -12,6 +12,7 @@ from peoplerig import PALETTE, PEOPLE, people, surfaces  # noqa: E402
 
 HATS = ("GP_Sheriff_01", "GP_Grandparent_01", "GP_Farmer_01", "GP_Worker_01")
 HEIGHTS = (-.3, 0.0, .3, .6, .9, 1.2)          # places up the neck, in half widths of it
+LYING = ("LieDown", "Sleep", "GetUp")          # looked at with the chest stood up again: the places and the views are those of an upright body
 BENT = {"GP_Shadow_05": HEIGHTS[:3]}          # its head hangs in front of the shoulders, so there is open air over the neck
 
 
@@ -67,7 +68,15 @@ class PeopleNeck(unittest.TestCase):
                 keys = model.model.keys(clip)
                 for key in (keys // 4, 3 * keys // 4):
                     posed = model.skinned(model.pose(clip, key))
+                    if clip in LYING:
+                        posed = upright(posed, model.pose(clip, key)[model.model.names.index("spine_03")])
                     self.assertEqual(background(model, posed, hair(name), heights)[:4], [], f"{name} {clip} key {key}")
+
+
+def upright(points, chest):
+    """Posed points moved as one so that the chest (its skinning matrix) is where it is at rest."""
+    size = sum(row[0] ** 2 for row in chest[:3])
+    return [tuple(sum(row[k] * (p[i] - row[3]) for i, row in enumerate(chest[:3])) / size for k in range(3)) for p in points]
 
 
 class Screen:

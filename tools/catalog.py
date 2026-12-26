@@ -108,8 +108,8 @@ def site_id(generator_id):
 
 
 # clips that play once; every other clip loops (tools/clip_check.py, art/scripts/film_strip.py)
-ONE_SHOT_CLIPS = ("RearUp", "SitDown", "StandUp", "LieDown")
-HELD_CLIPS = ("SitDown", "StandUp", "LieDown")   # one-shot clips held in their last pose instead of going back to Idle; the manifest lists them under "once"
+ONE_SHOT_CLIPS = ("RearUp", "SitDown", "StandUp", "LieDown", "GetUp")
+HELD_CLIPS = ("SitDown", "StandUp", "LieDown", "GetUp")   # one-shot clips held in their last pose instead of going back to Idle; the manifest lists them under "once"
 
 
 # ===== How to build ==============================================================================================
@@ -235,6 +235,9 @@ BUILD = {
     "office_cubicle": {"script": OFFICE_PY, "globals": {"OFFICE_LIST": ["cubicle"]}, "ids": ['GO_Cubicle_Panel_Low_01', 'GO_Cubicle_Panel_High_01', 'GO_Cubicle_Panel_Glass_01', 'GO_Cubicle_Worksurface_01', 'GO_Cubicle_OverheadBin_01', 'GO_Cubicle_Pod_01']},
     "office_equipment": {"script": OFFICE_PY, "globals": {"OFFICE_LIST": ["Copier", "Printer_Desktop", "WaterCooler", "Shredder", "Wastebasket", "desktop"]}, "ids": ['GO_Copier_01', 'GO_Printer_Desktop_01', 'GO_WaterCooler_01', 'GO_Shredder_01', 'GO_Wastebasket_01', 'GO_Workstation_01', 'GO_Phone_01']},
     "people": {"kind": "people", "clips": ["Idle", "Walk", "WalkFast", "Jog", "PlayerWalk", "Run", "Sprint", "Sit", "Look", "Crouch", "CrouchWalk", "CrouchCarry", "Carry", "CarryWalk", "CarryOne", "SitDown", "StandUp"],
+                   # the people who lie down and sleep (gp_lie.py)
+                   "sleep_clips": ["LieDown", "Sleep", "GetUp"],
+                   "sleepers": ["farmer", "sheriff", "farmer_kid", "waitress", "farmer_spouse", "grandparent", "worker", "deputy", "fbi_agent", "fbi_agent_f", "mib"],
                    "people": {"farmer": "GP_Farmer_01", "sheriff": "GP_Sheriff_01", "farmer_kid": "GP_FarmerKid_01", "waitress": "GP_Waitress_01", "grey": "GP_Grey_01",
                            "farmer_spouse": "GP_FarmerSpouse_01", "grandparent": "GP_Grandparent_01", "worker": "GP_Worker_01", "deputy": "GP_Deputy_01",
                            "fbi_agent": "GP_FbiAgent_01", "fbi_agent_f": "GP_FbiAgentF_01", "mib": "GP_Mib_01",

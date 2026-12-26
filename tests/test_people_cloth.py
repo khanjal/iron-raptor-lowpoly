@@ -8,6 +8,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import glbrig  # noqa: E402
+import shapekeys  # noqa: E402
 from fastskin import Skinning  # noqa: E402
 from test_people_capes import cape_of  # noqa: E402
 from peoplerig import ROOT, SHADOWS_ROBED, SKIRTED, Skinned, surfaces  # noqa: E402
@@ -26,7 +27,8 @@ PAINTED_SEATS = ("GP_Nordic_03", "GP_Nordic_04", "GP_Nordic_06", "GP_Nordic_07",
 # a one-piece flight suit: nothing hangs over the legs, so nothing can be shown through
 NO_GARMENT = "GP_Nordic_02"
 # the most places through at one key, for long cloth that hangs behind nearly to the floor: the crouch walk lifts a heel into its end
-ALLOWED = {"GP_Nordic_03": {"CrouchWalk": 6}, "GP_Nordic_08": {"CrouchWalk": 6}}
+ALLOWED = {"GP_Nordic_03": {"CrouchWalk": 6}, "GP_Nordic_08": {"CrouchWalk": 6},
+           "GP_Worker_01": {"LieDown": 1, "GetUp": 1}}          # the hem of the vest on a folded thigh, at the bed's edge
 
 
 def hugs(model, found):
@@ -183,13 +185,21 @@ def nearest(p, segments):
 
 def skinning(model, cloth, spots):
     """What moves the cloth and the places."""
-    used = {i for pair in spots for i in pair} | {i for f in cloth for i in f}
-    return Skinning(model.points, model.held, used)
+    return Skinning(model.points, model.held, vertices(cloth, spots))
+
+
+def vertices(cloth, spots):
+    """The vertices of the cloth and the places."""
+    return {i for pair in spots for i in pair} | {i for f in cloth for i in f}
 
 
 def through(model, cloth, spots, matrices, moving=None):
     """The places of the legs that show through the cloth in one pose."""
-    points = (moving or skinning(model, cloth, spots)).place(matrices)
+    return showing(model, cloth, spots, matrices, (moving or skinning(model, cloth, spots)).place(matrices))
+
+
+def showing(model, cloth, spots, matrices, points):
+    """The same with every vertex where it already is."""
     worn = Cloth([[points[i] for i in f] for f in cloth])
     legs = {side: ready(segments) for side, segments in bones(model, matrices).items()}
     out = []
@@ -218,8 +228,13 @@ def faults(model, swatch, painted_seat=False):
             known[state] = len(through(model, cloth, spots, matrices, moving))
         return known[state]
 
+    shaped = shapekeys.Shaped(model, vertices(cloth, spots)) if "Lying" in shapekeys.names(model) else None          # a skirt has a shape of its own on a bed
     for clip in model.model.clips:
-        counts = [count(model.pose(clip, key)) for key in range(0, model.model.keys(clip), 2)]
+        keys = range(0, model.model.keys(clip), 2)
+        if shaped and clip in ("LieDown", "Sleep", "GetUp"):
+            counts = [len(showing(model, cloth, spots, model.pose(clip, key), shaped.place(clip, key))) for key in keys[::20 if clip == "Sleep" else 1]]
+        else:
+            counts = [count(model.pose(clip, key)) for key in keys]
         if any(counts):
             found[clip] = (sum(1 for n in counts if n), max(counts))
     return found
@@ -233,6 +248,7 @@ class PeopleCloth(unittest.TestCase):
             person, mesh = name.split("#")
             with self.subTest(name):
                 model = Skinned(ROOT / "site" / "models" / f"{person}.glb", int(mesh))
+                model.mesh_number = int(mesh)
                 found = faults(model, swatch, person in PAINTED_SEATS)
                 # in a squat a shin lies against the back of a skirt below its hem (PeopleSkirts holds what is above it), and a thigh folds up into the
                 # belly, through a vest or a cardigan that stops at the hips

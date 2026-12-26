@@ -205,6 +205,12 @@ def short_skirt(colour="denim", belt="leather_brown"):
     return Piece(draw, ((TORSO, 0.0, 1.085), (LEG, hem + .05, 1.2)), ("bottom",), LAYERS["bottom"])
 
 
+def leg_middle(f, z):
+    """(front to back, radius) of the leg at a height."""
+    y, across, deep = f.leg_at(z)
+    return y, (across + deep) / 2
+
+
 def tube(f, rows, paints, border, behind=BEHIND):
     """A skirt's two walls and the strips that close them at the waist and hem."""
     f.hangs = True                                    # loose cloth behind the legs: flattened in the seat (kit_people.flatten_seat)
@@ -215,6 +221,10 @@ def tube(f, rows, paints, border, behind=BEHIND):
     outer_ids = [[f.s.vert(p, skirt_weights(p, behind=behind)) for p in ring] for ring in outer]
     # an inner vertex moves exactly as the outer one beside it, so the two walls never cross
     inner_ids = [[f.s.vert(p, skirt_weights(q, behind=behind)) for p, q in zip(ring, twin)] for ring, twin in zip(inner, outer)]
+    f.skirt = {"rows": [(z, w, (f.leg_x(), *leg_middle(f, z))) for z, w, _front, _back in rows], "tags": {}}          # how it lies on a sleeper (lie_skirt.py)
+    for row, (outside, inside, wall) in enumerate(zip(outer_ids, inner_ids, walls)):
+        for column, (out, within) in enumerate(zip(outside, inside)):
+            f.skirt["tags"].update({out: (row, column, 0.0), within: (row, column, -wall)})
     first = len(f.s.faces)
     f.s.part()
     skirt_wall(f.s, outer_ids, paints)

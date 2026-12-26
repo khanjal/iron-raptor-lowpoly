@@ -1,5 +1,7 @@
 """Headwear: each says in hat_line how high the hair under it still shows, and clears hair HAT_ROOM thick (see kit_pieces)."""
 
+from dataclasses import replace
+
 from mathutils import Vector
 
 from fresh_people import HEAD
@@ -83,7 +85,13 @@ def hat(brim, rows, colour, band):
 @piece
 def campaign_hat(colour="hat_brown", band="gold"):
     """The ranger's flat stiff brim and tall pinched crown."""
-    return hat((1.75, .05, 0.0), ((1.03, .228), (1.00, .262), (.92, .325), ((.40, .62), .370)), colour, band)
+    piece = hat((1.75, .05, 0.0), ((1.03, .228), (1.00, .262), (.92, .325), ((.40, .62), .370)), colour, band)
+
+    def draw(f, head, worn=piece.draw):
+        worn(f, head)
+        f.s.nap = 16.0                       # degrees it is tipped over the eyes, lying down (people_tuck)
+
+    return replace(piece, draw=draw)
 
 
 @piece
@@ -127,7 +135,13 @@ def hard_hat(colour="paint_yellow", band="metal_galv"):
 @piece
 def beanie(colour="cloth_red", band="book_red"):
     """A knitted cap with a turned-up edge."""
-    return hat((0, 0.0, 0.0), ((1.09, .205), (1.11, .250), (.98, .315), (.55, .365), (.12, .378)), colour, band)
+    piece = hat((0, 0.0, 0.0), ((1.09, .205), (1.11, .250), (.98, .315), (.55, .365), (.12, .378)), colour, band)
+
+    def draw(f, head, worn=piece.draw):
+        worn(f, head)
+        f.s.soft = f.s.layer                 # knitted: a pillow flattens it, it does not slide (people_tuck)
+
+    return replace(piece, draw=draw)
 
 
 @piece

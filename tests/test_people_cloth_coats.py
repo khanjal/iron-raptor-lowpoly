@@ -93,7 +93,7 @@ class PeopleWithout(unittest.TestCase):
 
 
 class PeopleCoats(cloth.PeopleCloth):
-    NAMES = tuple(cloth.LONG)[len(cloth.PeopleCloth.NAMES):]
+    NAMES = tuple(cloth.LONG)[len(cloth.PeopleCloth.NAMES)::2]          # the others are in test_people_cloth_coats_rest.py
 
 
 if __name__ == "__main__":

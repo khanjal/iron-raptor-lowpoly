@@ -1,0 +1,227 @@
+{
+ "_about": {
+  "what": "How each person lies down on a bed, sleeps and gets up, one entry per model id. Clips LieDown (once), Sleep (loop) and GetUp (once).",
+  "chain": "SitDown, Sit (on the bed's side), LieDown, Sleep, GetUp, Sit, StandUp: each clip starts on the last pose of the one before",
+  "units": "metres in the world, at the model's own size; the root is the Sit root (sit_moves.json) and never moves",
+  "direction": "sitting, the bed is behind the person and its headboard on their LEFT (+x in the GLB, +z is the way they face). They swing the legs up to their right and lie on the back with the head toward +x. Not mirrored.",
+  "surface": "the height the clips lie on. For a mattress of another height, move the root up by (mattress height - surface) before LieDown and back after GetUp (or during the clips' first and last second).",
+  "pillow": "the pillow's top over the surface",
+  "edge": "the bed's side edge, measured forward from the root",
+  "lie": "the line the body lies along, measured BACK from the root (negative z in the GLB)",
+  "head": "the middle of the sleeping head, toward the person's left (+x) from the root: put the pillow's middle there",
+  "feet": "the far end of the feet, toward the person's right (-x) from the root; head side end: top (hat or hair included)",
+  "shape": "only on who wears a skirt: the shape key that lays it on the legs and the bed. LieDown brings it in as \"Seated\" goes, Sleep holds it, GetUp takes it back; every other clip keys it 0",
+  "cover": "what a blanket over the sleeper must pass over, over the surface: hip, shoulder, feet (toes), the highest of the body but the head (all), and width: from the lie line toward the edge (+z) and toward the wall side (-z)"
+ },
+ "GP_Deputy_01": {
+  "surface": 0.45,
+  "pillow": 0.08,
+  "edge": 0.184,
+  "lie": 0.216,
+  "head": 0.742,
+  "feet": 0.883,
+  "top": 0.96,
+  "cover": {
+   "hip": 0.234,
+   "shoulder": 0.257,
+   "feet": 0.222,
+   "all": 0.271,
+   "width": [
+    0.316,
+    0.415
+   ]
+  }
+ },
+ "GP_Farmer_01": {
+  "surface": 0.45,
+  "pillow": 0.08,
+  "edge": 0.131,
+  "lie": 0.269,
+  "head": 0.787,
+  "feet": 0.916,
+  "top": 1.048,
+  "cover": {
+   "hip": 0.348,
+   "shoulder": 0.358,
+   "feet": 0.253,
+   "all": 0.364,
+   "width": [
+    0.35,
+    0.375
+   ]
+  }
+ },
+ "GP_FarmerKid_01": {
+  "surface": 0.45,
+  "pillow": 0.08,
+  "edge": 0.157,
+  "lie": 0.243,
+  "head": 0.527,
+  "feet": 0.619,
+  "top": 0.762,
+  "cover": {
+   "hip": 0.184,
+   "shoulder": 0.18,
+   "feet": 0.164,
+   "all": 0.187,
+   "width": [
+    0.264,
+    0.287
+   ]
+  }
+ },
+ "GP_FarmerSpouse_01": {
+  "surface": 0.45,
+  "pillow": 0.08,
+  "edge": 0.222,
+  "lie": 0.178,
+  "head": 0.688,
+  "feet": 0.816,
+  "top": 0.893,
+  "cover": {
+   "hip": 0.234,
+   "shoulder": 0.248,
+   "feet": 0.18,
+   "all": 0.248,
+   "width": [
+    0.347,
+    0.396
+   ]
+  },
+  "shape": "Lying"
+ },
+ "GP_FbiAgent_01": {
+  "surface": 0.45,
+  "pillow": 0.08,
+  "edge": 0.155,
+  "lie": 0.245,
+  "head": 0.782,
+  "feet": 0.903,
+  "top": 0.983,
+  "cover": {
+   "hip": 0.282,
+   "shoulder": 0.331,
+   "feet": 0.223,
+   "all": 0.347,
+   "width": [
+    0.361,
+    0.416
+   ]
+  }
+ },
+ "GP_FbiAgentF_01": {
+  "surface": 0.45,
+  "pillow": 0.08,
+  "edge": 0.177,
+  "lie": 0.223,
+  "head": 0.654,
+  "feet": 0.84,
+  "top": 0.87,
+  "cover": {
+   "hip": 0.243,
+   "shoulder": 0.281,
+   "feet": 0.191,
+   "all": 0.281,
+   "width": [
+    0.329,
+    0.394
+   ]
+  }
+ },
+ "GP_Grandparent_01": {
+  "surface": 0.45,
+  "pillow": 0.08,
+  "edge": 0.177,
+  "lie": 0.223,
+  "head": 0.733,
+  "feet": 0.875,
+  "top": 0.938,
+  "cover": {
+   "hip": 0.261,
+   "shoulder": 0.301,
+   "feet": 0.207,
+   "all": 0.301,
+   "width": [
+    0.341,
+    0.38
+   ]
+  }
+ },
+ "GP_Mib_01": {
+  "surface": 0.45,
+  "pillow": 0.08,
+  "edge": 0.136,
+  "lie": 0.264,
+  "head": 0.782,
+  "feet": 0.909,
+  "top": 0.977,
+  "cover": {
+   "hip": 0.346,
+   "shoulder": 0.345,
+   "feet": 0.231,
+   "all": 0.361,
+   "width": [
+    0.381,
+    0.398
+   ]
+  }
+ },
+ "GP_Sheriff_01": {
+  "surface": 0.45,
+  "pillow": 0.08,
+  "edge": 0.123,
+  "lie": 0.277,
+  "head": 0.845,
+  "feet": 0.966,
+  "top": 1.097,
+  "cover": {
+   "hip": 0.332,
+   "shoulder": 0.362,
+   "feet": 0.264,
+   "all": 0.417,
+   "width": [
+    0.398,
+    0.404
+   ]
+  }
+ },
+ "GP_Waitress_01": {
+  "surface": 0.45,
+  "pillow": 0.08,
+  "edge": 0.193,
+  "lie": 0.207,
+  "head": 0.706,
+  "feet": 0.836,
+  "top": 0.881,
+  "cover": {
+   "hip": 0.273,
+   "shoulder": 0.278,
+   "feet": 0.198,
+   "all": 0.287,
+   "width": [
+    0.389,
+    0.36
+   ]
+  },
+  "shape": "Lying"
+ },
+ "GP_Worker_01": {
+  "surface": 0.45,
+  "pillow": 0.08,
+  "edge": 0.126,
+  "lie": 0.274,
+  "head": 0.808,
+  "feet": 0.903,
+  "top": 1.019,
+  "cover": {
+   "hip": 0.43,
+   "shoulder": 0.448,
+   "feet": 0.252,
+   "all": 0.48,
+   "width": [
+    0.37,
+    0.399
+   ]
+  }
+ }
+}

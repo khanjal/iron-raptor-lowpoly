@@ -21,6 +21,8 @@ TRIANGLES = 120                # both lids together
 LASHES = ("shadow", "dark_brown")                    # the dark line at a lid's lower edge
 OUT = 0.0001                   # m: how far a point of an open lid may stand out of what hides it
 OFF = 0.5                      # degrees
+SHUT = 160.0                     # degrees a shut lid has turned (the models' "eyelids" value)
+SHUTS = {"LieDown": (False, True), "Sleep": (True, True), "GetUp": (True, False)}      # whether the eyes are shut at the first and last key
 SWEEP = tuple(float(a) for a in range(0, int(CLOSE) + 1, 5))
 YAWS = (-60, -45, -30, -15, 0, 15, 30, 45, 60)      # degrees off the way the eye looks, from which a shut eye is looked at
 PITCHES = (-20, -10, 0, 10, 20)
@@ -384,9 +386,16 @@ class Eyelids(unittest.TestCase):
                 rest = model.doc["nodes"][node].get("rotation", (0, 0, 0, 1))
                 for clip, channels in model.clips.items():
                     with self.subTest(name, bone=bone, clip=clip):
-                        for q in channels[(node, "rotation")][1]:
-                            off = 2 * math.degrees(math.acos(min(1.0, abs(sum(a * b for a, b in zip(q, rest))))))
-                            self.assertLess(off, OFF)
+                        turned = [2 * math.degrees(math.acos(min(1.0, abs(sum(a * b for a, b in zip(q, rest)))))) for q in channels[(node, "rotation")][1]]
+                        if clip not in SHUTS:
+                            self.assertLess(max(turned), OFF)
+                            continue
+                        # a sleep clip shuts them: each end is as that clip begins and ends, and between they are never past shut
+                        self.assertLess(max(turned), SHUT + OFF)
+                        for off, shut in zip((turned[0], turned[-1]), SHUTS[clip]):
+                            self.assertAlmostEqual(off, SHUT if shut else 0.0, delta=OFF)
+                        if all(SHUTS[clip]):
+                            self.assertGreater(min(turned), SHUT - OFF)
 
 
 def near(at, triangle, reach):
