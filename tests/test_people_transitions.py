@@ -54,9 +54,6 @@ STRIP_KEPT = .9         # what is left of its length and area sitting
 RESTS_RISING = ("GP_Shadow_04",)            # gets up as it sat down, backwards: it rests a moment where its hips leave the seat
 SLOW_RISE = {"GP_Reptilian_06": .0007}      # metres a key, the least its hips go getting up
 TOUCH = .006                    # metres over the seat the lowest cloth of one sitting may be
-# A known limit, on the way down only: the shape that hangs this one's sleeve tatters comes in evenly while the arms move, and half-way one
-# of them brushes through the back of a hip.
-TATTER_THROUGH = {"GP_Shadow_06": .055}
 HAND_DEEP = .015                # metres a hand may go into its thigh, and be off it while sitting
 ARM_CUTS = 2                    # the grid on the faces of the forearms and hands
 CELL = .08                      # the side of the cells the triangles are sorted into
@@ -514,8 +511,7 @@ class PeopleTransitions(unittest.TestCase):
                             over, when = into - (idle if hanging else BELLY_DEEP), key
                         leg = max(leg, thigh)
                     self.assertEqual(over, 0.0, f"a forearm in the belly at {when / RATE:.2f} s")
-                    limit = HAND_DEEP if clip == "Sit" else TATTER_THROUGH.get(name.split("#")[0], HAND_DEEP)
-                    self.assertLessEqual(leg, limit, "a hand in a thigh")
+                    self.assertLessEqual(leg, HAND_DEEP, "a hand in a thigh")
 
     def test_hands_rest_on_the_thighs_sitting(self):
         for name, surface in self.surfaces.items():
