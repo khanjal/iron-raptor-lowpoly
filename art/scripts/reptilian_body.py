@@ -345,6 +345,12 @@ def tail_shape(length=1.0, thick=1.0, curl=0.0, lift=0.0):
     return tuple(rows)
 
 
+def mark_tail(body, start):
+    """The vertices made since number `start` are the tail's (seat_tail.py swings them aside, sitting)."""
+    body.marks = getattr(body, "marks", {})
+    body.marks.setdefault("seat_tail", set()).update(range(start, len(body.s.verts)))
+
+
 def tail(body, look):
     coat, rows = look.coat, look.tail
     if not rows:
@@ -365,13 +371,15 @@ def tail(body, look):
             return coat.band                                     # rings of the tail
         return coat.back if height > .6 else coat.flank
 
-    first = len(body.s.faces)
+    first, start = len(body.s.faces), len(body.s.verts)
     body.s.loft(rings, colour, "pelvis")
+    body.tail_line = [list(row) for row in rows]
     body.tail_span = (first, len(body.s.faces))
     for k in range(look.tail_from, look.tail_from + look.tail_blades):
         y, z, _rx, rz = rows[k]
         top = Vector((0, y, z)) + ups[k] * rz * .80
         scale_blade(body, top.y, top.z + .006, rz * look.tail_blade, "pelvis", coat.horn)
+    mark_tail(body, start)
 
 
 ARM = [(.15, .104, .104), (.215, .124, .120), (.31, .088, .092), (.452, .058, .058), (.51, .070, .072), (.60, .063, .062), (.69, .046, .040),

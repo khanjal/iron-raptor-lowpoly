@@ -41,6 +41,7 @@ class Shadow(Body):
         self.unseen = set()                                                # faces that lie under the cloth in every pose: left out
         self.folded = None                                                 # (first face, bands, sides) of a loft that twists: Dark.fold_alike
         self.skirted = False                                               # long cloth: gp_clips then crouches and strides less deeply
+        self.marks = {}                                                    # loose cloth sitting has to know of (gp_seat.py)
 
     def blind_eyes(self, first, x, z):
         """Eye bones for a face without eyes, where they would be: the shared clips and a headset find them on every person."""
@@ -53,6 +54,10 @@ class Shadow(Body):
         for i in range(first, len(self.s.faces)):
             if all(low <= self.s.verts[v][2] <= high for v in self.s.faces[i]):
                 self.unseen.add(i)
+
+    def loose(self, name, start):
+        """What was made since vertex `start` is loose: "seat_trails" hang behind, "seat_hems" hang from the legs."""
+        self.marks.setdefault(name, set()).update(range(start, len(self.s.verts)))
 
     def hands(self, fingers):
         for side, sgn in SIDES:
@@ -124,7 +129,7 @@ def brim(body):
     for side, sgn in SIDES:
         plain_foot(body, side, sgn, "body")
     hat(c)
-    coat(c)
+    coat(body)
 
 
 def hat(c):
@@ -163,8 +168,9 @@ def collar_weights(p):
     return {"spine_03": .45, "neck_01": .35, HEAD: .20} if p.z < 1.59 else {"neck_01": .40, HEAD: .60}
 
 
-def coat(c):
+def coat(body):
     """A long coat: square shoulders, a collar that stands up round the jaw, and sleeves."""
+    c = body.s
     trunk = [(1.545, .080, -.056, .084), (1.512, .178, -.074, .118), (1.455, .226, -.094, .134), (1.37, .208, -.128, .140), (1.24, .160, -.116, .118), (1.09, .134, -.092, .104)]
     c.loft([lapels(around(*row, 12), *edges) for row, edges in zip(trunk, ((.40, .80), (.32, .60), (.36, .74), (.34, .70), (.20, .46), (.02, .08)))],
            lambda band, side: "rim" if side in (1, 14) and 0 < band else "cloth", skirt_weights)
@@ -176,7 +182,9 @@ def coat(c):
     for side, sgn in SIDES:
         sleeve(c, side, sgn, [(.14, .040, 1.430, .072, .072), (.215, .060, 1.438, .086, .088), (.45, .067, 1.441, .058, .056), (.60, .069, 1.441, .054, .050),
                               (.705, .072, 1.441, .062, .056)])
+    start = len(c.verts)
     tails(c)
+    body.loose("seat_hems", start)
 
 
 def tails(c):
@@ -227,7 +235,9 @@ def cowl(body):
     c.loft([mirrored(row) for row in HOOD], lambda band, _s: ("void", "tip", "cloth", "cloth", "cloth", "cloth")[band], hood_weights)
     throat(c)
     mantle(c)
+    start = len(c.verts)
     robe(c)
+    body.loose("seat_hems", start)
     for side, sgn in SIDES:
         sleeve(c, side, sgn, [(.17, .064, 1.436, .074, .070), (.23, .067, 1.441, .074, .072), (.42, .072, 1.441, .066, .064), (.56, .086, 1.439, .090, .080),
                               (.680, .118, 1.436, .118, .100)], tears=((1, .1, .15), (.5, -.8, .10), (.5, .85, .11)))
@@ -313,8 +323,12 @@ def wick(body):
     body.hands(((.030, .160, .0165), (.066, .175, .0165), (.102, .145, .0155)))
     for side, sgn in SIDES:
         plain_foot(body, side, sgn, "body")
+    start = len(c.verts)
     cape(c)
+    body.loose("seat_hems", start)
+    start = len(c.verts)
     scarf(c)
+    body.loose("seat_trails", start)
 
 
 def cape(c):
@@ -375,7 +389,9 @@ def creep(body):
         flat_foot(body, side, sgn, "body")
         strand(s, [(sgn * .50, .095, 1.441), (sgn * .44, .160, 1.446), (sgn * .39, .215, 1.436), (sgn * .33, .250, 1.440)], [.040, .040, .026, .010], f"lowerarm_{side}",
                count=6, face=(0, 0, 1), thick=.4, colours=("body", "rim", "tip"))
+    start = len(c.verts)
     mane(c)
+    body.loose("seat_trails", start)
 
 
 def mane(c):
@@ -415,16 +431,20 @@ def plume(body):
     body.hands(((.030, .270, .0120), (.064, .298, .0120), (.098, .245, .0110)))
     for side, sgn in SIDES:
         wisp_foot(s, side, sgn)
+        start = len(s.verts)
         leg_flames(s, side, sgn)
+        body.loose("seat_hems", start)
         strand(s, [(sgn * .150, .060, 1.460), (sgn * .240, .105, 1.545), (sgn * .262, .180, 1.650), (sgn * .325, .250, 1.700)], [.070, .066, .044, .016], "spine_03",
                count=7, face=(0, 1, 0), thick=.5)
         for at, length, width in ((.30, .34, .060), (.47, .42, .066), (.62, .23, .052)):      # tatters along the arms, trailing back once these hang
             bone = f"upperarm_{side}" if at < .45 else f"lowerarm_{side}"
             strand(s, [(sgn * at, .070, 1.441), (sgn * (at + length * .22), .170, 1.438), (sgn * (at + length * .60), .215, 1.444), (sgn * (at + length), .290, 1.436)],
                    [width, width, width * .7, width * .28], bone, count=5, face=(0, .2, 1), thick=.22)
+    start = len(s.verts)
     for z, size, width in ((1.03, 1.0, .068), (1.13, .70, .052)):                            # two trails that flow down from the small of the back, one over the other
         strand(s, [(0, .040, z), (0, .125, z - .040), (0, .125 + size * .080, z - .040 - size * .150), (0, .125 + size * .170, z - .040 - size * .330),
                    (0, .125 + size * .285, z - .040 - size * .420)], [width, width, width * .85, width * .55, width * .22], "pelvis", count=7, face=(1, 0, 0), thick=.36)
+    body.loose("seat_trails", start)
 
 
 def horns(s):
@@ -488,7 +508,9 @@ def assemble(key, coll):
     humanoid_rig.add_hand_slots(rig)
     if body.skirted:
         rig["skirted"] = True
+    rig["soft_seat"] = True
     mesh = body.s.make(pid, coll, body.unseen)
+    seat_marks(rig, mesh, body)
     quadruped_rig.bind(mesh, rig)
     levels = [v.co.z for v in mesh.data.vertices]
     scale = height / (max(levels) - min(levels))

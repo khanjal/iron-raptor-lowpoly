@@ -445,10 +445,17 @@ def play(rig, t, gp, move):
     gp.look_to(rig, curve(s, list(move.head)), curve(s, list(move.eyes)))
 
 
-def pressed(clip, t):
-    """How flat the seat of a skirt or coat is at t (0..1) of a clip."""
+TAIL_OUT = 0.35             # seconds a tail takes to swing aside, or back
+
+
+def pressed(clip, t, tail=False):
+    """How flat the seat of a skirt or coat is at t (0..1) of a clip. tail: of one with a tail, which the same shape swings aside before the hips are
+    anywhere near the chair, and brings back once they have left it."""
     if clip in MOVES:
         move = MOVES[clip]
+        if tail:
+            share = min(1.0, (t if move.end == "Sit" else 1.0 - t) * move.seconds / TAIL_OUT)
+            return share * share * (3.0 - 2.0 * share)
         return curve(t * move.seconds, list(move.pressed))
     return 1.0 if clip == "Sit" else 0.0
 
