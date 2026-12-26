@@ -36,7 +36,7 @@ SEEN_FROM = [(math.cos(up) * math.sin(yaw), math.sin(up), math.cos(up) * math.co
 
 
 def humans():
-    """(name, mesh) of every human person and the Nordic, every outfit, by "id#mesh"."""
+    """(name, mesh) of every human person and every Nordic, every outfit, by "id#mesh"."""
     out = {}
     for asset in PEOPLE:
         if asset["id"] in (*ALIENS, *GREYS):
@@ -183,7 +183,7 @@ class Eyelids(unittest.TestCase):
         cls.faces = {name: Face(model) for name, model in cls.models.items()}
 
     def test_every_person_is_looked_at(self):
-        self.assertEqual(len({name.split("#")[0] for name in self.models}), 12)
+        self.assertEqual(len({name.split("#")[0] for name in self.models}), 20)
 
     def test_each_lid_has_a_bone_under_the_head_and_few_triangles(self):
         for name, face in self.faces.items():
@@ -310,8 +310,6 @@ class Eyelids(unittest.TestCase):
 
     def test_the_skin_round_the_open_eyes_lies_on_the_face_left_and_right_alike(self):
         for name, face in self.faces.items():
-            if "Nordic" in name:
-                continue
             with self.subTest(name):
                 plates = {bone: face.plates(bone) for bone in BONES}
                 left, right = ([p for plate, _ in plates[bone] for p in plate] for bone in BONES)

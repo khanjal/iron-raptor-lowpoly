@@ -19,6 +19,7 @@ from mathutils import Quaternion, Vector
 
 import common
 import gp_seat
+import grey_moves
 from clip_kit import curve
 
 FPS = 60
@@ -27,8 +28,6 @@ ARMS = ("upperarm", "lowerarm", "hand")
 SPREAD = 4                # keys either side over which a correction is carried, so that nothing jumps
 EASE = 6                  # keys over which the arms leave Idle's hanging and come back to it
 ON_EDGE = 0.05            # metres the hips are ahead of the seat's front edge when they meet it, so that the thighs never cross it
-HANG_EARLY = 0.16         # seconds before the hips meet the seat's edge from which short legs' feet may rise
-HANG_HIPS = 0.17          # seconds before that at which their hips are down, so that the feet do not leave the floor under high hips
 LEGS = tuple(f"{bone}_{side}" for side in "lr" for bone in ("thigh", "calf", "foot", "ball"))
 # the lean of the trunk and how it is shared down the back; the neck and head take some of it back, so the face stays ahead
 BACK = (("pelvis", 0.45), ("spine_01", 0.25), ("spine_02", 0.2), ("spine_03", 0.1))
@@ -38,7 +37,6 @@ DIP = 0.002               # metres the smoothed hips may pass under what keeping
 ROUNDS = 20000            # steps of the smoothing
 REACH_OVER = 0.2          # armature units over the highest, to read how high the legs let the hips be
 FLICK = 0.018             # metres: a hand this much faster in one key than in the keys on both sides flicks
-EVEN = (5, 3)             # keys either side and passes over which a long hand's arm is averaged
 CALM = (4, 9)             # keys either side of a flick that are smoothed in full, and where the smoothing has faded out
 DATA = common.REPO / "art" / "data" / "sit_moves.json"
 
@@ -58,7 +56,8 @@ class Move(NamedTuple):
     eyes: tuple                       # the same for the eyes
     twist: tuple                      # degrees the chest turns with the head
     events: dict                      # name -> seconds, what a game may want to time a sound or a chair to
-    long_hands: Optional[tuple] = None          # `hands` for long ones, which have further to go; None: the same
+    through: bool = False             # the hips go on through the middle key of y instead of stopping at it
+    legs_up: Optional[float] = None   # from when (sitting down) or until when (getting up) short legs may be raised; None: while the hips are down
 
 
 # Sitting down: a glance back at the seat, then the hips down in one curve onto the seat's front edge while the trunk leans out over the standing feet, the
@@ -88,7 +87,6 @@ STAND_UP = Move(
     pressed=((0.95, 1.0), (1.35, 0.0)),
     blend=((0.8, 0.0), (1.48, 1.0)),
     hands=((0.0, 1.0), (0.84, 1.0), (1.26, 0.0)),
-    long_hands=((0.0, 1.0), (0.74, 1.0), (1.34, 0.0)),
     head=((0.0, (0.0, 0.0)), (0.3, (0.0, -12.0)), (0.75, (0.0, -6.0)), (1.25, (0.0, 0.0))),
     eyes=((0.0, (0.0, 0.0)), (0.2, (0.0, -10.0)), (0.8, (0.0, 0.0))),
     twist=((0.0, 0.0), (1.6, 0.0)),
@@ -164,9 +162,8 @@ def _on_edge(rig, move, ends, fit):
     return share if move.end == "Sit" else 1.0 - share
 
 
-def _through(s, way):
-    """As curve() for three keys, but going on through the middle one instead of stopping at it: for short legs, whose hips do not rise on the way,
-    so that a stop at the seat's edge would halt them altogether."""
+def through(s, way):
+    """As curve() for three keys, but going on through the middle one instead of stopping at it."""
     (start, from_), (middle, at), (end, to) = way
     before, after = (at - from_) / (middle - start), (to - at) / (end - middle)
     pace = 2.0 * before * after / (before + after) if before * after > 0 else 0.0
@@ -183,12 +180,8 @@ def _hips(rig, gp, move, ends, s, fit):
     a, b = ends
     edge = _on_edge(rig, move, ends, fit) if fit else 0.5
     way = [(at, edge if value is None else value) for at, value in move.y]
-    short = bool(fit and fit["hang"] and rig.get("long_hands"))          # a Grey's legs; a child's move as they always have
-    y = _through(s, way) if short else curve(s, way)
-    keys = list(move.z)
-    if short and move.end == "Sit":             # hips that carry hanging feet are down before the feet rise
-        keys[-1] = (move.y[1][0] - HANG_HIPS, keys[-1][1])
-    z = curve(s, keys)
+    y = through(s, way) if move.through else curve(s, way)
+    z = curve(s, list(move.z))
     hip = Vector((0.0, a["hip"].y + (b["hip"].y - a["hip"].y) * y, a["hip"].z + (b["hip"].z - a["hip"].z) * z))
     gp.turn(rig, "pelvis", shift=hip - rig.pose.bones["pelvis"].head)
 
@@ -215,14 +208,9 @@ def _legs(rig, gp, move, ends, s, fit, extra):
     plant()
     if extra or not fit:
         return None
-    return _ride_over(rig, gp, fit, curve(s, list(move.pressed)), ankles, (dangle and _on_seat(move, s, fit["hang"] and rig.get("long_hands")), sitting), plant)
-
-
-def _on_seat(move, s, hang):
-    """Whether the hips are over the seat at s. Feet that never reach the floor (hang) are up wherever the hips are at the seat's edge."""
-    if move.end == "Sit":
-        return s >= (move.y[1][0] - HANG_EARLY if hang else move.z[-1][0])
-    return s <= (move.y[1][0] if hang else move.z[0][0])
+    from_, until = (move.z[-1][0] if move.legs_up is None else move.legs_up), (move.z[0][0] if move.legs_up is None else move.legs_up)
+    on_seat = s >= from_ if move.end == "Sit" else s <= until
+    return _ride_over(rig, gp, fit, curve(s, list(move.pressed)), ankles, (dangle and on_seat, sitting), plant)
 
 
 def _ride_over(rig, gp, fit, pressed, ankles, feet, plant):
@@ -267,7 +255,7 @@ def _ease(rig, posed, share):
 def _hands(rig, move, s, fit, extra):
     """The hands on their way to or from the thighs. extra: {"clear": [left, right], "up": [left, right]} as measured before; None: find them, kept
     out of the belly, the legs and the seat, and return them."""
-    weight = curve(s, list(rig.get("long_hands") and move.long_hands or move.hands))
+    weight = curve(s, list(move.hands))
     arms = None if extra else gp_seat.Arms(rig, curve(s, list(move.pressed)))
     found = {"clear": [0.0, 0.0], "up": [0.0, 0.0]}
     for n, side in enumerate("lr"):
@@ -296,15 +284,17 @@ def _spread(values):
     return [sum(part) / len(part) for part in (wide[max(0, k - SPREAD):k + SPREAD + 1] for k in range(len(wide)))]
 
 
-def _table(rig, gp, move, ends, fit):
-    """What keeping out of the seat and the body takes at every key of a move, smoothed over the whole of it, and kept on the rig: first the feet and
-    the hips, then the hands round the body as they leave it."""
-    name = f"move_{move.end}"
-    if name in rig:
-        return json.loads(rig[name])
+def key_times(move):
+    """(the seconds of each key of a move, how much of a correction each key gets: down to nothing at the Sit end; _ease sees to Idle's)."""
     keys = round(move.seconds * FPS)
-    at = [k / keys * move.seconds for k in range(keys + 1)]
-    ramp = [min(1.0, (keys - k if move.end == "Sit" else k) / EASE) for k in range(keys + 1)]     # to nothing at the Sit end; _ease sees to Idle's
+    return [k / keys * move.seconds for k in range(keys + 1)], [min(1.0, (keys - k if move.end == "Sit" else k) / EASE) for k in range(keys + 1)]
+
+
+def ride_table(rig, gp, move, ends, fit):
+    """What keeping out of the seat takes at every key of a move, smoothed over the whole of it: how far the feet are lifted and pushed, and the
+    hips' height."""
+    at, ramp = key_times(move)
+    keys = len(at) - 1
     heights, legs = [], []
     for s in at:
         _body(rig, gp, move, ends, s, fit)
@@ -319,8 +309,19 @@ def _table(rig, gp, move, ends, fit):
         _body(rig, gp, move, ends, s, fit, max(heights) + REACH_OVER)
         _legs(rig, gp, move, ends, s, fit, {part: [table[part][n][k] for n in (0, 1)] for part in ("lift", "push")})
         reach.append(rig.pose.bones["pelvis"].head.z)
-    table["height"] = heights = _eased(heights, reach, rig.scale.x, move.end == "Idle")
-    hands, arms = [], []
+    table["height"] = _eased(heights, reach, rig.scale.x, move.end == "Idle")
+    return table
+
+
+def _table(rig, gp, move, ends, fit):
+    """What keeping out of the seat and the body takes at every key of a move, kept on the rig: first the feet and the hips, then the hands round the
+    body as they leave it."""
+    name = f"move_{move.end}"
+    if name in rig:
+        return json.loads(rig[name])
+    table = ride_table(rig, gp, move, ends, fit)
+    at, ramp = key_times(move)
+    heights, hands, arms = table["height"], [], []
     for k, s in enumerate(at):
         _body(rig, gp, move, ends, s, fit, heights[k])
         _legs(rig, gp, move, ends, s, fit, {part: [table[part][n][k] for n in (0, 1)] for part in ("lift", "push")})
@@ -332,7 +333,7 @@ def _table(rig, gp, move, ends, fit):
         _hands(rig, move, s, fit, {part: [table[part][n][k] for n in (0, 1)] for part in ("clear", "up")})
         arms.append({side: (list(rig.pose.bones[f"hand_{side}"].head * rig.scale.x),
                             [list(rig.pose.bones[f"{bone}_{side}"].rotation_quaternion) for bone in ARMS]) for side, _ in SIDES})
-    table["arm"] = _evened(arms) if rig.get("long_hands") else _calmed(arms)
+    table["arm"] = _calmed(arms)
     rig[name] = json.dumps(table)
     return table
 
@@ -417,19 +418,6 @@ def _calmed(arms):
     return out
 
 
-def _evened(arms):
-    """As _calmed, for long hands, which carry any unevenness of an arm far: every key's turns are averaged with those round it, EVEN times over, fewer
-    of them near the ends so that the two loops' poses stay as they are."""
-    last, out = len(arms) - 1, {}
-    for side, _ in SIDES:
-        turns = [key[side][1] for key in arms]
-        for _pass in range(EVEN[1]):
-            turns = [[_mean_turn([turns[i][bone] for i in range(k - near, k + near + 1)]) for bone in range(len(ARMS))]
-                     for k in range(last + 1) for near in (min(EVEN[0], k, last - k),)]
-        out[side] = {str(k): found for k, found in enumerate(turns)}
-    return out
-
-
 def _smoothed(found, parts, ramp):
     """{part: [left, right] over the keys} of what was found key by key, spread out, and eased to nothing at the Sit end."""
     return {part: [[v * r for v, r in zip(_spread([key[part][n] for key in found]), ramp)] for n in (0, 1)] for part in parts}
@@ -438,6 +426,9 @@ def _smoothed(found, parts, ramp):
 def play(rig, t, gp, move):
     """Pose the rig at t (0..1) of a move."""
     fit = gp_seat.fit(rig, gp)
+    if fit and rig.get("long_hands"):
+        grey_moves.play(rig, t, gp, move, fit)
+        return
     behind = fit["offset"] / rig.scale.x if fit else 0.0
     ends = _snapshot(rig, gp, move.start, behind), _snapshot(rig, gp, move.end, behind)
     s = t * move.seconds
@@ -476,7 +467,7 @@ def record(rig, who):
     fit = gp_seat.read(rig)
     data = json.loads(DATA.read_text(encoding="utf-8")) if DATA.exists() else {}
     data[who] = {"offset": round(fit["offset"], 5), "seat": gp_seat.SEAT_TOP, "chair": round(fit["chair"], 4), "dangle": fit["dangle"],
-                 "events": {name: move.events for name, move in MOVES.items()}}
+                 "events": {name: grey_moves.own(rig, fit, move).events if rig.get("long_hands") else move.events for name, move in MOVES.items()}}
     data["_about"] = ABOUT
     DATA.write_text(json.dumps(dict(sorted(data.items(), key=lambda item: (item[0] != "_about", item[0]))), indent=1) + "\n", encoding="utf-8", newline="\n")
 

@@ -9,7 +9,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from peoplerig import PEOPLE, ROOT, Skinned  # noqa: E402
 from test_reptilian import junctions  # noqa: E402
 
-SKINS = ("GP_Nordic_01",)
+SKINS = ("GP_Nordic_01", "GP_Nordic_02", "GP_Nordic_03", "GP_Nordic_04", "GP_Nordic_05",
+         "GP_Nordic_06", "GP_Nordic_07", "GP_Nordic_08", "GP_Nordic_09")
 
 
 class Seams(unittest.TestCase):

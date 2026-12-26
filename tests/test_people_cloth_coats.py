@@ -6,7 +6,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import test_people_cloth as cloth  # noqa: E402
-from peoplerig import people, surfaces  # noqa: E402
+from peoplerig import ROOT, Skinned, people, surfaces  # noqa: E402
 
 # who wears trousers: every top of theirs, in every outfit, has to stay over the seat it covers at rest
 TROUSERED = ("GP_Farmer_01#0", "GP_Farmer_01#1", "GP_FarmerKid_01#0", "GP_FarmerKid_01#1", "GP_Sheriff_01#0", "GP_Deputy_01#0", "GP_FbiAgent_01#0",
@@ -78,6 +78,18 @@ class PeopleSeats(unittest.TestCase):
                 with self.subTest(person, clip=clip):
                     keys = model.model.keys(clip)
                     self.assertEqual(max(bare(model, over, places, model.pose(clip, k)) for k in range(0, keys, max(1, keys // 8))), 0)
+
+
+class PeopleWithout(unittest.TestCase):
+    def test_the_one_without_a_long_garment_wears_nothing_over_the_legs(self):
+        """The eight Nordic variants are all listed: seven with their long garment, and the Pilot, whose flight suit is one piece to the boots."""
+        listed = {name.split("#")[0] for name in cloth.LONG} | {cloth.NO_GARMENT}
+        self.assertEqual({f"GP_Nordic_0{n}" for n in range(2, 10)} - listed, set())
+        model = Skinned(ROOT / "site" / "models" / f"{cloth.NO_GARMENT}.glb")
+        place = [tuple(round(c, 5) for c in p) for p in model.points]
+        hanging = [found for found in surfaces(model, place.__getitem__) if all(model.lead[i].startswith(("pelvis", "thigh")) for i in found)
+                   and min(model.points[i][1] for i in found) < .4 * model.at("Head")[1]]
+        self.assertEqual(hanging, [])
 
 
 class PeopleCoats(cloth.PeopleCloth):

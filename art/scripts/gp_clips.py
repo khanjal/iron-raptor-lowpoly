@@ -36,7 +36,9 @@ import humanoid_rig
 import quadruped_rig
 import gp_seat
 import gp_transitions
-for _m in (common, clip_kit, humanoid_rig, quadruped_rig, gp_seat, gp_transitions):
+import grey_moves
+import grey_seat
+for _m in (common, clip_kit, humanoid_rig, quadruped_rig, gp_seat, grey_seat, gp_transitions, grey_moves):
     importlib.reload(_m)
 
 FPS = 60                                           # every clip is keyed at the rate the GLBs are sampled at

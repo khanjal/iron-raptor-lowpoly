@@ -22,7 +22,11 @@ DEEP_BACK = .003                                   # m the sheet down the back m
 GAP = .012                                         # m that sheet may stand off the back from the shoulder blades down
 BLADES = .07                                       # m the shoulder blades are under the neck bone
 CELL = .03                                         # m: the squares the body's faces are filed in
-LONG_HAIR = ("GP_Nordic_01",)
+LONG_HAIR = ("GP_Nordic_01", "GP_Nordic_02", "GP_Nordic_03", "GP_Nordic_04", "GP_Nordic_05",
+             "GP_Nordic_06", "GP_Nordic_07", "GP_Nordic_08", "GP_Nordic_09")
+DOWN_THE_BACK = ("GP_Nordic_01", "GP_Nordic_02", "GP_Nordic_07")     # hair long enough to lie on the back; the others' ends at the shoulders or above
+DOWN_THE_CHEST = ("GP_Nordic_02", "GP_Nordic_05", "GP_Nordic_07")    # a strand or a braid comes down onto the chest
+ON_CHEST = .010                                    # m the most it may stand off the clothes there
 BODY = ("spine", "clavicle", "upperarm", "pelvis", "neck")
 
 
@@ -132,6 +136,18 @@ def joined(points, pieces, limit=TOUCH):
     return [(i, j) for i in range(len(pieces)) for j in range(i + 1, len(pieces)) if near(points, pieces[i], pieces[j], limit)]
 
 
+def on_chest(model, piece):
+    """The faces of a piece in front of the body, from just under the neck bone down, that are turned to it: what lies on the shoulder and the chest."""
+    top = model.at("neck_01")[1] - .02
+    out = []
+    for f in piece:
+        a, b, c = (model.points[i] for i in f)
+        normal = glbrig.cross(glbrig.sub(b, a), glbrig.sub(c, a))
+        if a[1] + b[1] + c[1] <= 3 * top and a[2] + b[2] + c[2] > .15 and -(normal[1] + normal[2]) > .7 * math.hypot(*normal):
+            out.append(f)
+    return out
+
+
 class Solid:
     """The body's faces, filed by where they stand as seen from the front, so that a point is asked only about the few in front of and behind it."""
 
@@ -161,8 +177,10 @@ def body_of(model, pieces):
 
 
 class PeopleHair(unittest.TestCase):
+    walked = LONG_HAIR[::2]    # every other one: test_people_hair_rest.py walks the rest, and the runner runs the two side by side
+
     def test_pieces_that_touch_still_touch(self):
-        for asset in (a for a in PEOPLE if a["id"] in LONG_HAIR):
+        for asset in (a for a in PEOPLE if a["id"] in self.walked):
             model, pieces = hair_of(asset)
             together = joined(model.points, pieces)
             for name, points in poses(model):
@@ -170,13 +188,13 @@ class PeopleHair(unittest.TestCase):
                 self.assertEqual(apart, [], f"{asset['id']} {name}")
 
     def test_long_hair_is_not_left_behind(self):
-        for asset in (a for a in PEOPLE if a["id"] in LONG_HAIR):
+        for asset in (a for a in PEOPLE if a["id"] in self.walked):
             model, pieces = hair_of(asset)
             for name, points in poses(model):
                 self.assertLessEqual(grown(model.points, points, pieces), GROWN, f"{asset['id']} {name}")
 
     def test_long_hair_stays_out_of_the_body(self):
-        for asset in (a for a in PEOPLE if a["id"] in LONG_HAIR):
+        for asset in (a for a in PEOPLE if a["id"] in self.walked):
             model, pieces = hair_of(asset)
             body = body_of(model, pieces)
             limits = [DEEP_BACK if under_side(model, piece) else DEEP for piece in pieces]
@@ -186,13 +204,22 @@ class PeopleHair(unittest.TestCase):
                     self.assertLessEqual(solid.depth(spots(points, piece)), limits[n], f"{asset['id']} piece {n}, {name}")
 
     def test_long_hair_lies_on_the_back(self):
-        for asset in (a for a in PEOPLE if a["id"] in LONG_HAIR):
+        for asset in (a for a in PEOPLE if a["id"] in DOWN_THE_BACK and a["id"] in self.walked):
             model, pieces = hair_of(asset)
             body = body_of(model, pieces)
             under = [f for piece in pieces for f in under_side(model, piece)]
             self.assertTrue(under, f"{asset['id']}: no hair lies on its back")
             for name, points in poses(model):
                 self.assertLessEqual(standing_off(points, under, body), GAP, f"{asset['id']} {name}")
+
+    def test_hair_lies_on_the_chest(self):
+        for asset in (a for a in PEOPLE if a["id"] in DOWN_THE_CHEST and a["id"] in self.walked):
+            model, pieces = hair_of(asset)
+            body = body_of(model, pieces)
+            under = [f for piece in pieces for f in on_chest(model, piece)]
+            self.assertTrue(under, f"{asset['id']}: no hair lies on its chest")
+            for name, points in poses(model):
+                self.assertLessEqual(standing_off(points, under, body), ON_CHEST, f"{asset['id']} {name}")
 
 
 if __name__ == "__main__":
