@@ -441,14 +441,14 @@ CAST = {
 
 
 # where each Grey's long hands lie, sitting (gp_seat._lap_hands): the degrees the trunk leans, then left and right as (how far along the thigh the
-# wrist is, how far out, which way the elbow turns (+ back), degrees the hand tips)
+# wrist is, how far out, which way the elbow turns (+ back), degrees the hand tips; 0: along the thigh, the fingers curled onto it)
 LAPS = {
-    "grey": (8, ((0.41, 0.035, 0.7, -16), (0.41, 0.035, -0.7, -16))),
-    "worker": (8, ((0.41, 0.035, 0.0, -8), (0.41, 0.035, 0.0, -8))),
-    "leader": (8, ((0.41, 0.035, 0.0, -16), (0.41, 0.035, -0.7, -16))),
-    "elder": (8, ((0.408, 0.035, 0.0, -8), (0.408, 0.035, 0.0, -8))),
-    "scout": (0, ((0.412, 0.035, 3.0, -16), (0.409, 0.035, 3.0, -8))),
-    "medic": (8, ((0.409, 0.035, 0.0, -8), (0.409, 0.035, 0.0, -8))),
+    "grey": (8, ((0.41, 0.035, 0.7, 0), (0.41, 0.035, -0.7, 0))),
+    "worker": (8, ((0.41, 0.035, 0.0, 0), (0.41, 0.035, 0.0, 0))),
+    "leader": (8, ((0.41, 0.035, 0.0, 0), (0.41, 0.035, -0.7, 0))),
+    "elder": (8, ((0.408, 0.035, 0.0, 0), (0.408, 0.035, 0.0, 0))),
+    "scout": (0, ((0.412, 0.035, 3.0, 0), (0.409, 0.035, 3.0, 0))),
+    "medic": (8, ((0.409, 0.035, 0.0, 0), (0.409, 0.035, 0.0, 0))),
 }
 
 
@@ -458,7 +458,6 @@ def seat_grey(rig, kind="grey"):
     rig["grip"] = "grip_grey"
     rig["lap"] = "lie_grey"
     rig["long_hands"] = True
-    rig["uncross"] = True                                  # its fingers would go through cloth, cuff or leg on the way to or from the lap (gp_seat.py)
     rig["lap_places"] = json.dumps(LAPS[kind])
 
 

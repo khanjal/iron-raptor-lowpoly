@@ -47,6 +47,8 @@ HALT = 6                        # keys the hips may be all but still half way th
 FLICK = .018                    # metres a hand may be faster in one key than in the keys on both sides
 ROUNDED = .03                   # the rearmost band: metres a rounded bottom may be over the seat
 BARE = .05                       # metres over the seat: what hangs this high in the rearmost band is the back, not the bottom
+LEAN = ("GP_Grey",)               # bottoms so lean that they end before the rearmost band
+SHORT_REACH = {"GP_Grey_02": .245}     # metres ahead the one-hand carry's hand is, where the arm is no longer (the worker Grey, 1.15 m)
 BOTTOM_HALF = .15               # and this far either side of the middle
 GROWN = 1.7                     # the bands of someone shorter than this are smaller, as they are
 HEIGHTS = {a["id"]: a["size"][1] for a in PEOPLE}
@@ -443,7 +445,7 @@ class PeopleTransitions(unittest.TestCase):
                     continue
                 matrices = model.pose("CarryOne", 0)
                 ahead = {side: glbrig.apply(matrices[model.model.names.index(f"hand_{side}")], model.at(f"hand_{side}"))[2] for side in "lr"}
-                self.assertGreaterEqual(ahead["r"] - ahead["l"], .245)          # (the worker Grey, 1.15 m, has arms this long and no more)
+                self.assertGreaterEqual(ahead["r"] - ahead["l"], SHORT_REACH.get(name.split("#")[0], .25))
 
     def test_sitting_is_on_the_seat(self):
         """One lift serves all of a person's outfits: the lowest of them rests on the seat, none hangs far over it."""
@@ -465,7 +467,7 @@ class PeopleTransitions(unittest.TestCase):
                 for start in BANDS:
                     box = (-BOTTOM_HALF, BOTTOM_HALF), (0.0, SEAT["top"] + .2), (hip + start * size, hip + (start + BAND) * size)
                     low = min((p[1] for p in surface.near(corners, cloth_but_head, box)), default=None)
-                    if start == BANDS[0] and (low is None or low > SEAT["top"] + BARE):   # a lean one ends before the rearmost band: only its back is there
+                    if start == BANDS[0] and name.startswith(LEAN) and (low is None or low > SEAT["top"] + BARE):   # only its back is there
                         continue
                     self.assertIsNotNone(low, f"nothing {start * 100:+.0f} cm from the hip")
                     top = SEAT["top"] + (ROUNDED if start == BANDS[0] else .002)        # behind, the bottom curves up

@@ -11,7 +11,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import glbrig  # noqa: E402
 from peoplerig import GREYS, ROOT, Skinned  # noqa: E402
-from test_grey_hands import hand_surfaces  # noqa: E402
+from test_grey_hands import hand_surfaces, shown  # noqa: E402
 from test_people_feet import foot_faults  # noqa: E402
 from test_people_transitions import pressed_points  # noqa: E402
 sys.path.insert(0, str(ROOT / "art" / "scripts"))
@@ -22,7 +22,10 @@ CARRIES = ("Carry", "CarryWalk", "CrouchCarry", "CarryOne")
 JOLT = .004            # metres a key squared the hips may change their step: a touch-down takes several keys
 PALM = (-.005, .010)   # metres the lowest point of a sitting palm may be under, and over, what is straight below it on the thigh or the lap
 LAP = (.40, .66)       # where along the thigh, hip to knee, the middle of a resting palm lies: not at the belt or the belly
-EVERY = 6              # keys between looks at the Sit loop
+DIGITS = ("thumb", "index", "middle", "ring")
+TIP_OVER = .012        # metres a fingertip may be over the leg or cloth under it; where nothing is under it, it hangs as it likes
+TIP_END = .008         # metres from a finger's far end that are its tip
+SPEED = .009           # metres a key: the most a hand, elbow or fingertip changes its speed from one key to the next in a move
 BEYOND = .045          # metres a vertex may move in a key more than the hips do (a turning head or reaching arm; the people's reach .058)
 FLICK = .018           # metres a vertex may go one way and straight back in the next key (the people's moves reach .012 where they turn)
 LEVEL = 10.0           # degrees a sitting thigh may be off level
@@ -40,8 +43,7 @@ def joint(model, clip, key, bone):
 
 def pelvis_jolt(model, clip):
     """The largest change of the hips' step from one key to the next."""
-    at = [joint(model, clip, k, "pelvis") for k in range(model.model.keys(clip))]
-    return max(math.dist([2 * b for b in mid], [a + c for a, c in zip(before, after)]) for before, mid, after in zip(at, at[1:], at[2:]))
+    return speed_change([joint(model, clip, k, "pelvis") for k in range(model.model.keys(clip))])
 
 
 def lean(model, clip):
@@ -53,7 +55,7 @@ def jumps(model, clip):
     """(the most a vertex outruns the hips in a key, the largest step a vertex takes and takes straight back)."""
     over, flick, before, step = 0.0, 0.0, None, None
     for key in range(model.model.keys(clip)):
-        now = model.skinned(model.pose(clip, key))
+        now = shown(model, clip, key).skinned(model.pose(clip, key))
         hips = joint(model, clip, key, "pelvis")
         if before:
             moved = [glbrig.sub(p, q) for p, q in zip(now, before[0])]
@@ -64,6 +66,11 @@ def jumps(model, clip):
             step = moved
         before = now, hips
     return over, flick
+
+
+def speed_change(track):
+    """The largest change of a point's step from one key to the next."""
+    return max(math.dist([2 * b for b in mid], [a + c for a, c in zip(before, after)]) for before, mid, after in zip(track, track[1:], track[2:]))
 
 
 def worst_fold(model, side, clip):
@@ -93,31 +100,57 @@ def height_under(p, triangles):
     return found
 
 
-def resting_palm(model, side, key):
-    """(metres the lowest point of one palm is over the thigh or lap straight below it, how far along the thigh its middle is) at a key of Sit."""
-    points = model.skinned(model.pose("Sit", key))
-    palm = [points[i] for i, bone in enumerate(model.lead) if bone == f"hand_{side}"]
+def lap_under(model, side, points, own):
+    """The faces of one thigh and the hips (and the cloth on them) under or over the points `own`."""
     lap = (f"thigh_{side}", f"calf_{side}", "pelvis")
-    low, high = ([pick(p[k] for p in palm) for k in range(3)] for pick in (min, max))
-    under = [tri for tri in (tuple(points[i] for i in f) for f in model.faces if any(model.lead[i] in lap for i in f))
-             if all(min(p[k] for p in tri) <= high[k] and max(p[k] for p in tri) >= low[k] for k in (0, 2))]
-    gaps = [p[1] - top for p in palm for top in [height_under(p, under)] if top is not None]
+    low, high = ([pick(points[i][k] for i in own) for k in range(3)] for pick in (min, max))
+    return [tri for tri in (tuple(points[i] for i in f) for f in model.faces if any(model.lead[i] in lap for i in f))
+            if all(min(p[k] for p in tri) <= high[k] and max(p[k] for p in tri) >= low[k] for k in (0, 2))]
+
+
+def over_lap(points, which, under):
+    """How far each of the points `which` is over what is straight below it, where there is something."""
+    return [points[i][1] - top for i in which for top in [height_under(points[i], under)] if top is not None]
+
+
+def digit(model, side, name):
+    """(all of one finger's points, those of its tip)."""
+    own = [i for i, bone in enumerate(model.lead) if bone.startswith(name) and bone.endswith(f"_{side}")]
+    knuckle = model.at(f"{name}_01_{side}")
+    far = max(math.dist(model.points[i], knuckle) for i in own)
+    return own, [i for i in own if math.dist(model.points[i], knuckle) > far - TIP_END]
+
+
+def resting_palm(model, side, points, key):
+    """(metres the lowest point of one palm is over the thigh or lap straight below it, how far along the thigh its middle is) at a key of Sit."""
+    own = [i for i, bone in enumerate(model.lead) if bone == f"hand_{side}"]
+    gaps = over_lap(points, own, lap_under(model, side, points, own))
     hip, knee = (joint(model, "Sit", key, f"{bone}_{side}") for bone in ("thigh", "calf"))
     along = [k - h for k, h in zip(knee, hip)]
-    middle = [sum(p[k] for p in palm) / len(palm) for k in range(3)]
+    middle = [sum(points[i][k] for i in own) / len(own) for k in range(3)]
     at = sum((m - h) * a for m, h, a in zip(middle, hip, along)) / sum(a * a for a in along)
     return min(gaps, default=1.0), at
 
 
+def resting_fingers(model, side, points, parts):
+    """(the deepest any point of one hand's fingers is in the lap, the highest a fingertip with something under it is over it) at a key of Sit."""
+    low, high = 0.0, 0.0
+    for own, tip in parts:
+        under = lap_under(model, side, points, own)
+        low = min([low, *over_lap(points, own, under)])
+        high = max(high, min(over_lap(points, tip, under), default=0.0))
+    return low, high
+
+
 def inside_seen(model, side):
-    """How many of a grid of level rays from one side (side: -1 or 1 in x) at the sitting waist meet first the back of a face."""
+    """How many of a grid of level rays from one side (side: -1 or 1 in x) from the hips to behind the knee meet first the back of a face."""
     points = model.skinned(model.pose("Sit", 0))
     pelvis = joint(model, "Sit", 0, "pelvis")
     near = [[points[i] for i in f] for f in model.faces
-            if max(points[i][1] for i in f) > pelvis[1] - .05 and min(points[i][1] for i in f) < pelvis[1] + .12]
+            if max(points[i][1] for i in f) > pelvis[1] - .11 and min(points[i][1] for i in f) < pelvis[1] + .12]
     seen = 0
-    for up in range(-6, 19):
-        for ahead in range(-8, 22):
+    for up in range(-18, 19):
+        for ahead in range(-10, 42):
             y, z = pelvis[1] + up * .006, pelvis[2] + ahead * .006
             first = max((found for found in (_met(t, y, z, side) for t in near) if found), default=None)
             seen += first is not None and not first[1]
@@ -186,21 +219,39 @@ class GreysSit(unittest.TestCase):
                     self.assertLessEqual(over, BEYOND)
                     self.assertLessEqual(flick, FLICK)
 
-    def test_sitting_the_palms_rest_on_the_thighs(self):
+    def test_the_arms_move_evenly(self):
+        for pid, model in self.models.items():
+            for clip in MOVES:
+                keys = range(model.model.keys(clip))
+                posed = [model.skinned(model.pose(clip, k)) for k in keys]
+                for side in "lr":
+                    tip = digit(model, side, "index")[1][0]
+                    tracks = {bone: [joint(model, clip, k, f"{bone}_{side}") for k in keys] for bone in ("lowerarm", "hand")}
+                    for name, track in (*tracks.items(), ("fingertip", [points[tip] for points in posed])):
+                        with self.subTest(pid, clip=clip, side=side, part=name):
+                            self.assertLessEqual(speed_change(track), SPEED)
+
+    def test_sitting_the_hands_lie_on_the_thighs(self):
         for pid, model in self.sat.items():
             for side in "lr":
-                for key in range(0, model.model.keys("Sit"), EVERY):
+                parts = [digit(model, side, name) for name in DIGITS]
+                for key in range(model.model.keys("Sit")):
                     with self.subTest(pid, side=side, key=key):
-                        gap, at = resting_palm(model, side, key)
+                        points = model.skinned(model.pose("Sit", key))
+                        gap, at = resting_palm(model, side, points, key)
                         self.assertGreaterEqual(gap, PALM[0])
                         self.assertLessEqual(gap, PALM[1])
                         self.assertGreaterEqual(at, LAP[0])
                         self.assertLessEqual(at, LAP[1])
+                        deep, high = resting_fingers(model, side, points, parts)
+                        self.assertGreaterEqual(deep, PALM[0])
+                        self.assertLessEqual(high, TIP_OVER)
 
-    def test_the_elders_robe_shows_no_inside_at_the_waist(self):
-        for side in (-1, 1):
-            with self.subTest(side=side):
-                self.assertEqual(inside_seen(self.sat["GP_Grey_04"], side), 0)
+    def test_no_robe_or_tunic_shows_its_inside_sitting(self):
+        for pid, model in self.sat.items():
+            for side in (-1, 1):
+                with self.subTest(pid, side=side):
+                    self.assertEqual(inside_seen(model, side), 0)
 
     def test_the_hips_are_eased(self):
         for pid, model in self.models.items():

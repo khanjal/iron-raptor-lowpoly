@@ -38,6 +38,7 @@ DIP = 0.002               # metres the smoothed hips may pass under what keeping
 ROUNDS = 20000            # steps of the smoothing
 REACH_OVER = 0.2          # armature units over the highest, to read how high the legs let the hips be
 FLICK = 0.018             # metres: a hand this much faster in one key than in the keys on both sides flicks
+EVEN = (5, 3)             # keys either side and passes over which a long hand's arm is averaged
 CALM = (4, 9)             # keys either side of a flick that are smoothed in full, and where the smoothing has faded out
 DATA = common.REPO / "art" / "data" / "sit_moves.json"
 
@@ -182,9 +183,10 @@ def _hips(rig, gp, move, ends, s, fit):
     a, b = ends
     edge = _on_edge(rig, move, ends, fit) if fit else 0.5
     way = [(at, edge if value is None else value) for at, value in move.y]
-    y = _through(s, way) if fit and fit["hang"] else curve(s, way)
+    short = bool(fit and fit["hang"] and rig.get("long_hands"))          # a Grey's legs; a child's move as they always have
+    y = _through(s, way) if short else curve(s, way)
     keys = list(move.z)
-    if fit and fit["hang"] and move.end == "Sit":             # hips that carry hanging feet are down before the feet rise
+    if short and move.end == "Sit":             # hips that carry hanging feet are down before the feet rise
         keys[-1] = (move.y[1][0] - HANG_HIPS, keys[-1][1])
     z = curve(s, keys)
     hip = Vector((0.0, a["hip"].y + (b["hip"].y - a["hip"].y) * y, a["hip"].z + (b["hip"].z - a["hip"].z) * z))
@@ -213,7 +215,7 @@ def _legs(rig, gp, move, ends, s, fit, extra):
     plant()
     if extra or not fit:
         return None
-    return _ride_over(rig, gp, fit, curve(s, list(move.pressed)), ankles, (dangle and _on_seat(move, s, fit["hang"]), sitting), plant)
+    return _ride_over(rig, gp, fit, curve(s, list(move.pressed)), ankles, (dangle and _on_seat(move, s, fit["hang"] and rig.get("long_hands")), sitting), plant)
 
 
 def _on_seat(move, s, hang):
@@ -330,7 +332,7 @@ def _table(rig, gp, move, ends, fit):
         _hands(rig, move, s, fit, {part: [table[part][n][k] for n in (0, 1)] for part in ("clear", "up")})
         arms.append({side: (list(rig.pose.bones[f"hand_{side}"].head * rig.scale.x),
                             [list(rig.pose.bones[f"{bone}_{side}"].rotation_quaternion) for bone in ARMS]) for side, _ in SIDES})
-    table["arm"] = _calmed(arms)
+    table["arm"] = _evened(arms) if rig.get("long_hands") else _calmed(arms)
     rig[name] = json.dumps(table)
     return table
 
@@ -412,6 +414,19 @@ def _calmed(arms):
                 turns.append(list(own.slerp(mean, share)))
             calm[str(k)] = turns
         out[side] = calm
+    return out
+
+
+def _evened(arms):
+    """As _calmed, for long hands, which carry any unevenness of an arm far: every key's turns are averaged with those round it, EVEN times over, fewer
+    of them near the ends so that the two loops' poses stay as they are."""
+    last, out = len(arms) - 1, {}
+    for side, _ in SIDES:
+        turns = [key[side][1] for key in arms]
+        for _pass in range(EVEN[1]):
+            turns = [[_mean_turn([turns[i][bone] for i in range(k - near, k + near + 1)]) for bone in range(len(ARMS))]
+                     for k in range(last + 1) for near in (min(EVEN[0], k, last - k),)]
+        out[side] = {str(k): found for k, found in enumerate(turns)}
     return out
 
 

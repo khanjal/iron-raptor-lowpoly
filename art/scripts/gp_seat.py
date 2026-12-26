@@ -59,10 +59,12 @@ FINGERS = ("thumb", "index", "middle", "ring", "pinky")
 BELLY = 0.0015                          # how far a forearm may sink into the belly
 HIP_ROW, HIP_SIDE = 0.02, 0.05        # metres: how far from the hips' height, and at least how far out from the middle, that row's cloth is
 HIP_HELD = (0.03, 0.07)                # metres forward and up it is held
+UNFOLDED = ("Coat",)                   # the clothes whose sides are unfolded
+UNFOLD_REACH, UNFOLD_TURNED, UNFOLD_ROUNDS = 0.16, -0.05, 80     # metres round the hips' height; a side turned this far inward; tries
 PALM_ON = 0.005                        # metres a long hand's lowest palm point lies over what is straight below it
-PAST_WRIST = 0.012                      # metres past the wrist joint from which a point is hand, not the joint that meets the arm
-UNCROSS = ((0.0, 0.0), (0.0, 0.025), (0.25, 0.0), (0.0, 0.05), (0.25, 0.04), (0.5, 0.03), (0.0, 0.09), (0.6, 0.08),
-           (0.25, 0.09), (1.0, 0.08), (0.0, 0.13))   # (clear, metres up)
+CURLS = (-35.0, 25.0)                  # degrees a finger of a long hand may be straightened or bent to come down on what is under it
+BEYOND_KNUCKLE = (0.0, 70.0)           # and degrees its end may be bent further, past the knuckle's segment
+FINGER_ON = 0.004                      # metres the lowest point of such a finger lies over it
 LEG_DEEP = 0.008                        # how far a hand may sink into a thigh or the seat before it is lifted
 CLEAR_OUT, CLEAR_AHEAD = 0.12, 0.12     # how far the hand moves apart and toward the knee at clear = 1 (armature units)
 ARC = 0.12                              # how high the hand swings on its way to the thigh
@@ -199,41 +201,6 @@ def buried(points, triangles):
     return float(max(0.0, depth.max()))
 
 
-def _through(start, way, triangles):
-    """Which of the segments from `start` along `way` go through one of the triangles (Moller-Trumbore, all against all)."""
-    one, two = triangles[:, 1] - triangles[:, 0], triangles[:, 2] - triangles[:, 0]
-    cross = np.cross(way[:, None, :], two[None, :, :])
-    det = (one[None] * cross).sum(axis=2)
-    with np.errstate(divide="ignore", invalid="ignore"):
-        rel = start[:, None, :] - triangles[None, :, 0]
-        u = (rel * cross).sum(axis=2) / det
-        other = np.cross(rel, one[None])
-        v = (way[:, None, :] * other).sum(axis=2) / det
-        t = (two[None] * other).sum(axis=2) / det
-    return ((np.abs(det) > 1e-14) & (u >= 0) & (v >= 0) & (u + v <= 1) & (t > 0) & (t < 1)).any(axis=1)
-
-
-def crossings(rig, body, side):
-    """How many edges of one hand, past the wrist joint, go through the cloth, the body or the cuff (what tests/test_grey_hands.py looks for)."""
-    skin = body.skin
-    lead = np.array([skin.names[i] if i < len(skin.names) else "" for i in skin.dominant])
-    mine = np.array([n.startswith((*FINGERS, "hand")) and n.endswith(f"_{side}") for n in lead])
-    wrist, elbow = (np.array(rig.data.bones[f"{n}_{side}"].head_local) for n in ("hand", "lowerarm"))
-    along = (body.rest[:, :3] - wrist) @ ((wrist - elbow) / np.linalg.norm(wrist - elbow)) * rig.scale.x
-    faces = body.faces
-    hand = faces[mine[faces].all(axis=1)]
-    edges = np.unique(np.sort(np.concatenate([hand[:, [0, 1]], hand[:, [1, 2]], hand[:, [2, 0]]]), axis=1), axis=0)
-    edges = edges[(along[edges] > PAST_WRIST).all(axis=1)]
-    own = (lead[faces[:, 0]] == f"lowerarm_{side}") & (along[faces].max(axis=1) > -0.02)
-    others = faces[~mine[faces].any(axis=1) & ~own]
-    world = skin.world()
-    start, way = world[edges[:, 0]], world[edges[:, 1]] - world[edges[:, 0]]
-    ends = np.concatenate([start, start + way])
-    tris = world[others]
-    near = ((tris.max(axis=1) >= ends.min(axis=0)) & (tris.min(axis=1) <= ends.max(axis=0))).all(axis=1)
-    return int(_through(start, way, tris[near]).sum()) if near.any() else 0
-
-
 class Arms:
     """What a rig's forearms and hands must stay out of, outfit by outfit: the trunk and the thighs; and the seat."""
 
@@ -286,22 +253,6 @@ def _raising(rig, lay, clear, leg):
     return up
 
 
-def _uncrossed(rig, arms, side, lay, way):
-    """(clear, up) for a long hand on the move, a little further out or up than `way` where a finger would go through cloth, cuff or leg: the first
-    of UNCROSS that is clear, else the one with the least through."""
-    best = None
-    for out, up in UNCROSS:
-        tried = way[0] + out, way[1] + up / rig.scale.x
-        lay(*tried)
-        count = crossings(rig, arms.body, side)
-        if best is None or count < best[0]:
-            best = count, tried
-        if not count:
-            break
-    lay(*best[1])
-    return best[1]
-
-
 def keep_hand_out(rig, arms, side, deep, weight, chair=None, place=REST):
     """Pose one hand as lay_hand does, as little further out of the way and up as keeps it and its forearm out of the belly,
     the thigh and the seat. Returns (clear, up)."""
@@ -316,10 +267,7 @@ def keep_hand_out(rig, arms, side, deep, weight, chair=None, place=REST):
 
     clear = _clearing(lay)
     leg = lay(clear, 0.0)[1]
-    up = _raising(rig, lay, clear, leg)
-    if rig.get("uncross") and weight > 0.0:
-        clear, up = _uncrossed(rig, arms, side, lay, (clear, up))
-    return clear, up
+    return clear, _raising(rig, lay, clear, leg)
 
 
 def read(rig):
@@ -427,12 +375,16 @@ def _press_seat(rig, chair):
     mats = [np.array(rig.pose.bones[n].matrix @ inv) for n, inv in zip(skin.names, skin.rest_inv)]
     mats = np.array([*mats, np.eye(4)])
     blended = np.einsum("nkij,nk->nij", mats[skin.index], skin.weight)[:, :3, :3]
-    move = np.zeros((len(now), 3))
-    move[:, 2] = want - now
+    up = np.linalg.inv(np.array(rig.matrix_world)[:3, :3]) @ np.array((0.0, 0.0, 1.0))
+    deltas = np.linalg.solve(blended, np.broadcast_to(up, (len(now), 3))[..., None])[..., 0] * (want - now)[:, None]
     if rig.get("hip_row"):
-        move += _hip_row(rig, body)
-    move = move @ np.linalg.inv(np.array(rig.matrix_world)[:3, :3]).T
-    deltas = np.linalg.solve(blended, move[..., None])[..., 0]
+        held = _hip_row(rig, body) @ np.linalg.inv(np.array(rig.matrix_world)[:3, :3]).T
+        deltas = deltas + np.linalg.solve(blended, held[..., None])[..., 0]
+    if rig.get("unfold"):
+        moved = body.skin.world() + 0.0
+        moved[:, 2] += want - now
+        flat = _unfold(rig, body, moved) - moved
+        deltas = deltas + np.linalg.solve(blended, (flat @ np.linalg.inv(np.array(rig.matrix_world)[:3, :3]).T)[..., None])[..., 0]
     start, to_rig = 0, rig.matrix_world.inverted()
     for obj in clip_kit._meshes(rig):
         turn = (to_rig @ obj.matrix_world).to_3x3().inverted()
@@ -458,6 +410,33 @@ def _hip_row(rig, body):
     hip = rig.data.bones["thigh_l"].head_local.z
     row = led & (np.abs(body.rest[:, 2] - hip) * rig.scale.x < HIP_ROW) & (np.abs(body.rest[:, 0]) * rig.scale.x > HIP_SIDE)
     return row[:, None] * np.array((0.0, -HIP_HELD[0], HIP_HELD[1]))
+
+
+def _unfold(rig, body, points):
+    """The seated places (world metres) with no side of a coat turned inside out: the corners of a triangle that faces inward are drawn toward their
+    neighbours, forward and up only as those are, until none does."""
+    cloth, start = np.zeros(len(points), bool), 0
+    for obj in clip_kit._meshes(rig):
+        cloth[start:start + len(obj.data.vertices)] = obj.name.startswith(UNFOLDED)
+        start += len(obj.data.vertices)
+    hip = rig.pose.bones["thigh_l"].head.z * rig.scale.x
+    faces = np.asarray(body.faces)
+    middle = points[faces].mean(axis=1)
+    faces = faces[cloth[faces].all(axis=1) & (np.abs(middle[:, 2] - hip) < UNFOLD_REACH) & (np.abs(middle[:, 0]) > HIP_SIDE)]
+    ends = np.concatenate([faces[:, [a, b]] for a, b in ((0, 1), (1, 2), (2, 0), (1, 0), (2, 1), (0, 2))])
+    out = points.copy()
+    for _ in range(UNFOLD_ROUNDS):
+        a, b, c = (out[faces[:, k]] for k in range(3))
+        normal = np.cross(b - a, c - a)
+        away = normal[:, 0] * np.sign((a + b + c)[:, 0]) / np.maximum(np.linalg.norm(normal, axis=1), 1e-12)
+        bad = np.unique(faces[away < UNFOLD_TURNED])
+        if not len(bad):
+            break
+        total, count = np.zeros_like(out), np.zeros(len(out))
+        np.add.at(total, ends[:, 0], out[ends[:, 1]])
+        np.add.at(count, ends[:, 0], 1)
+        out[bad, 1:] += 0.4 * (total[bad, 1:] / count[bad, None] - out[bad, 1:])
+    return out
 
 
 def _settle(rig, gp, body, found, soft):
@@ -619,6 +598,41 @@ def _lap_hands(rig, gp, found, arms):
             found["depth"][n] = depth
             depth -= (_palm_gap(rig, gp, found, arms.body, side) - PALM_ON) / rig.scale.x
         found["depth"][n] = depth
+    found["curl"] = [{}, {}]
+    for n, side in enumerate("lr"):
+        for digit in FINGERS:
+            found["curl"][n][digit] = _curl(rig, gp, found, arms.body, (n, side, digit))
+
+
+def _curl(rig, gp, found, body, which):
+    """(degrees added to the lap pose along one finger, further degrees beyond its knuckle's segment): as far down as all of it goes with FINGER_ON left
+    over the thigh, lap or other hand under it, and then its end further, where it was the knuckle that stopped it."""
+    n, side, digit = which
+    own = np.array([name.startswith(digit) and name.endswith(f"_{side}") for name in body.lead])
+
+    def clear(bend):
+        found["curl"][n][digit] = bend
+        rig[PROPERTY] = json.dumps(found)
+        gp.reset(rig)
+        gp.seated(rig, 0.0)
+        points = body.points()[own]
+        gap = points[:, 2] - top_under(points, body.triangles(f"thigh_{side}", f"calf_{side}", "pelvis"))
+        gap = gap[np.isfinite(gap)]
+        return not len(gap) or float(gap.min()) >= FINGER_ON
+
+    base = _most(lambda bend: clear((bend, 0.0)), CURLS)
+    return base, _most(lambda more: clear((base, more)), BEYOND_KNUCKLE)
+
+
+def _most(clear, between):
+    """The most of the range for which clear() holds, to half a degree (its least where nothing does)."""
+    low, high = between
+    if clear(high):
+        return high
+    for _ in range(7):
+        middle = (low + high) / 2
+        low, high = (middle, high) if clear(middle) else (low, middle)
+    return round(low, 2)
 
 
 def _palm_gap(rig, gp, found, body, side):
