@@ -995,7 +995,7 @@ def _curve(rig, key, way, t, more):
     if standing > 0.0:
         _blend_idle(rig, idle, standing)
         _legs(rig, m, posed, pins)
-        _blend_legs(rig, m, idle, gallop.smooth((standing - 0.85) / 0.15))
+        _blend_legs(rig, m, idle, gallop.smooth((standing - 0.5) / 0.5))
 
 
 # The floor: whatever still dips under it between the key poses is lifted by a curve of its own, which rises and falls over 2 * EASE keys, never
@@ -1062,11 +1062,15 @@ def _soles_down(skin, parts):
 
 
 def _lift_curve(need, asleep, way):
-    """The eased lift of one part, brought to what the sleeping pose asks at that end of the way."""
+    """The eased lift of one part: what the sleeping pose asks at that end of the way, nothing at the standing end."""
+    if way == "up":
+        return _lift_curve(need[::-1], asleep, "down")[::-1]
     out = asleep + _eased(np.maximum(need - asleep, 0.0))
-    taper = np.clip(np.arange(len(out)) / EASE, 0.0, 1.0)
-    taper = taper * taper * (3.0 - 2.0 * taper)
-    return asleep + (out - asleep) * (taper[::-1] if way == "down" else taper)
+    keys = np.arange(len(out))
+    lying = np.clip(keys[::-1] / EASE, 0.0, 1.0)
+    standing = np.clip(keys / (2.0 * EASE), 0.0, 1.0)
+    lying, standing = (x * x * (3.0 - 2.0 * x) for x in (lying, standing))
+    return (asleep + (out - asleep) * lying) * standing
 
 
 def _lifts(key, rig):
