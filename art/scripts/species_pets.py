@@ -233,7 +233,7 @@ _PLAIN = {"body": ["A"] * 6, "neck": ["A"] * 2, "head": ["A"] * 4, "front": ["A"
 _CAT_COATS = {
     "solid": _PLAIN,
     # one colour with a paler muzzle, chin and chest
-    "bib": {"body": ["AAABB", "AAAAB", "AAAAB", "AAAAA", "AAAAA", "AAAAA"], "body_caps": "BA", "neck": ["AAABB", "AAABB"], "head": ["A", "AAAAA", "AAAAB", "BBBBB"],
+    "bib": {"body": ["AABBB", "AAAAA", "AAAAA", "AAAAA", "AAAAA", "AAAAA"], "body_caps": "BA", "neck": ["AAABB", "AAABB"], "head": ["A", "AAAAA", "AAAAB", "BBBBB"],
             "head_caps": "AB", "front": ["A"] * 6, "hind": ["A"] * 7, "tail": ["A"] * 6, "ears": ["A"] * 2},
     # ginger with a white muzzle, bib, belly and socks, the stripes laid over the back and round the tail and the thighs
     "tabby": {"body": ["AABBB", "AAABB", "AAAAB", "AAAAB", "AAAAB", "AAAAA"], "body_caps": "BA", "neck": ["AAABB", "AAABB"], "head": ["A", "AAABB", "AAABB", "BBBBB"],

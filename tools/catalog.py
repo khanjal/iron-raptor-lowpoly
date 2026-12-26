@@ -620,7 +620,7 @@ PAINTS = {
         {
             "Dark blue": (("grey_suit",),),
             "Silver": (("hair_grey",),),
-            "Lilac": (("wood_grey",),),
+            "Taupe": (("wood_grey",),),
         }),
     "GN_CatKitten_faceted_01": _coat_paints("Cream tabby",
         {"Coat": "cream", "Stripes": "tan", "Belly and paws": "paint_white"},

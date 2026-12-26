@@ -3763,11 +3763,11 @@
     "dark-blue",
     "gray",
     "grey",
-    "lilac",
     "pet",
     "quadruped",
     "russian-blue",
-    "silver"
+    "silver",
+    "taupe"
    ],
    "rigged": true,
    "interactive": false,
@@ -3825,7 +3825,7 @@
      }
     },
     {
-     "name": "Lilac",
+     "name": "Taupe",
      "hex": "#8B8578",
      "swap": {
       "37": "#8B8578"
