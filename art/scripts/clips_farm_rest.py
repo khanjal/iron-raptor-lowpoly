@@ -725,7 +725,7 @@ def _blend_idle(rig, idle, share):
 # hoof and for where each knee and hock points. The legs are then worked from those. Nothing is corrected on a single frame, so nothing can jump.
 
 PARAMS = ("fd", "hd", "back", "roll", "flex", "neck", "yaw", "gaze", "level", "swing", "tail0", "tail1", "tail2", "ear", "lids", "split")
-KNELT = 0.9                     # a foreleg folded this far is down on its knee
+KNELT = 0.5                     # a foreleg folded this far is down on its knee
 _SOLVED = {}
 
 
@@ -866,7 +866,7 @@ def _rear_leg(rig, m, got, foot):
     ankle, l1, l2 = Vector(got[f"{foot}_hoof"]), info["L1"], info["L2"]
     length = min(l1, max(got[f"{foot}_length"][0], (ankle - top).length - l2 * 0.999, 0.42 * l1))
     line = (ankle - top).normalized()
-    hock = _joint(top, ankle, length, l2, Vector(got[f"{foot}_mid"]) + Vector((0.0, line.z, -line.y)) * (0.2 * l1))
+    hock = _joint(top, ankle, length, l2, Vector(got[f"{foot}_mid"]) + Vector((0.0, -line.z, line.y)) * (0.2 * l1))
     line = (hock - top).normalized()
     rest = [rig.data.bones[n].head_local for n in (upper, shin, lower)]
     stifle = _joint(top, hock, (rest[1] - rest[0]).length, (rest[2] - rest[1]).length,
