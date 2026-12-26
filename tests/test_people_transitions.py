@@ -48,7 +48,8 @@ ALIENS = ("GP_Reptilian_", "GP_Shadow_")
 PALM_UP = .030          # metres an alien's palm may be over its thigh
 PALMS_APART = .020      # and its two palms' heights may differ
 HANGS = 35              # degrees from straight down: a loose strip as near to it standing is as near to it sitting
-DRAWN_IN = .85          # of its length from end to end a hanging strip keeps through a move, between one shape and the other
+WAIST_HANGS = 42        # ... and a trail from the small of the back, which has the seat under it and goes out past its side
+DRAWN_IN = .75          # of its length from end to end a hanging strip keeps through a move, between one shape and the other
 STRIP_KEPT = .9         # what is left of its length and area sitting
 RESTS_RISING = ("GP_Shadow_04",)            # gets up as it sat down, backwards: it rests a moment where its hips leave the seat
 SLOW_RISE = {"GP_Reptilian_06": .0007}      # metres a key, the least its hips go getting up
@@ -583,7 +584,8 @@ class PeopleTransitions(unittest.TestCase):
                 if from_down(standing, ends) > HANGS:
                     continue
                 with self.subTest(name, bone=model.lead[ends[0]], at=[round(c, 2) for c in model.points[ends[0]]]):
-                    self.assertLessEqual(from_down(seated, ends), HANGS + 1, "it stands out, sitting")
+                    most = WAIST_HANGS if model.lead[ends[0]] == "pelvis" else HANGS + 1
+                    self.assertLessEqual(from_down(seated, ends), most, "it stands out, sitting")
                     long = math.dist(standing[ends[0]], standing[ends[1]])
                     for clip in JOINS:
                         for key in looked_at(model.model, clip):

@@ -20,7 +20,8 @@ IN_BODY = 0.015                       # metres the rest of it may be
 BACKREST_LOW = 0.585                  # metres the backrest's lower edge is over the floor, or a little less: under it is open
 HANG = "seat_hang"                    # a mesh's list of strips that are no trailing cloth or hem but hang too: from the arms
 RING = 4                              # vertices a ring of a strip has (fresh_people.strip)
-HANGING, HANGING_SEATED = 40.0, 35.0  # degrees from straight down: what counts as hanging at rest, and the most such a strip is from it sitting
+HANGING, HANGING_SEATED = 46.0, 40.0  # degrees from straight down: what counts as hanging at rest, and the most such a strip is from it sitting
+SWUNG = 28.0                          # degrees from straight down (ring to ring) past which a strip that should hang is hung again
 CHORD = 0.93                          # of its length from end to end that a bent strip keeps
 
 
@@ -131,7 +132,7 @@ def _drapes(side):
     """The ways a hanging strip is tried in, the plainest first, each three directions: out from the root, then down. The first may lean further back
     than the rest, to take a strip low on the back past the rear of the seat, under the backrest."""
     found = []
-    for out, then, end, first, back in itertools.product(range(0, 71, 10), range(0, 31, 10), range(0, 31, 10), range(-20, 71, 10), range(-20, 31, 10)):
+    for out, then, end, first, back in itertools.product(range(0, 71, 10), range(0, 61, 10), range(0, 31, 10), range(-20, 71, 10), range(-20, 31, 10)):
         ways = []
         for tilt, lean in ((out, first), (then, back), (end, back)):
             a, b = math.radians(tilt), math.radians(lean)
@@ -177,7 +178,7 @@ def _sitting(body, world, group, chair, around):
     spread = _spread(faces, world)
     if _hangs(body, group):
         way = points[-RING:].mean(axis=0) - points[:RING].mean(axis=0)
-        if _in_chair(spread, chair) or _from_down(way) > HANGING_SEATED:
+        if _in_chair(spread, chair) or _from_down(way) > SWUNG:
             return _draped(points, np.searchsorted(group, faces), _side(points), chair, around)
         return points
     if not _in_chair(spread, chair):
@@ -198,6 +199,7 @@ def turned(rig, body, world, chair, move, arms=False):
         mine[group] = True
     around = world[body.faces[~mine[body.faces].any(axis=1) & body.face_of("pelvis", "spine", "thigh", "calf", "upperarm", "lowerarm")]]
     for group in found:
+        print("DBG", arms, len(group), body.skin.names[body.skin.dominant[group[0]]], _hangs(body, group), round(_from_down(world[group][-RING:].mean(axis=0) - world[group][:RING].mean(axis=0))), flush=True)
         if body.skin.names[body.skin.dominant[group[0]]].startswith(("upperarm", "lowerarm")) == arms:
             move[group] = _sitting(body, world, group, chair, around) - world[group]
     return mine
