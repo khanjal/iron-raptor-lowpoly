@@ -422,8 +422,8 @@ def _smoothed(found, parts, ramp):
     return {part: [[v * r for v, r in zip(_spread([key[part][n] for key in found]), ramp)] for n in (0, 1)] for part in parts}
 
 
-def play(rig, t, gp, move):
-    """Pose the rig at t (0..1) of a move."""
+def _as_made_by(rig, t, move):
+    """(move, t) as this rig makes it: what tails, hoods and short hips change."""
     if "back_up" in rig and move.start == "Sit":
         move, t = SIT_DOWN, 1.0 - t                    # gets up as it sat down, run backwards
     if "glance" in rig and move.end == "Sit":
@@ -432,6 +432,12 @@ def play(rig, t, gp, move):
         move = move._replace(hands=TAIL_HANDS)
     if "early_hands" in rig and move.end == "Idle":
         move = move._replace(hands=EARLY_OFF)
+    return move, t
+
+
+def play(rig, t, gp, move):
+    """Pose the rig at t (0..1) of a move."""
+    move, t = _as_made_by(rig, t, move)
     fit = gp_seat.fit(rig, gp)
     behind = fit["offset"] / rig.scale.x if fit else 0.0
     ends = _snapshot(rig, gp, move.start, behind), _snapshot(rig, gp, move.end, behind)
