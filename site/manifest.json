@@ -3760,7 +3760,7 @@
     "blue-gray",
     "blue-grey",
     "cat",
-    "dark-blue",
+    "charcoal",
     "gray",
     "grey",
     "pet",
@@ -3811,7 +3811,7 @@
      "swap": {}
     },
     {
-     "name": "Dark blue",
+     "name": "Charcoal",
      "hex": "#5A5F66",
      "swap": {
       "37": "#5A5F66"

@@ -618,7 +618,7 @@ PAINTS = {
     "GN_CatGrey_faceted_01": _coat_paints("Blue gray",
         {"Coat": "grey_cat"},
         {
-            "Dark blue": (("grey_suit",),),
+            "Charcoal": (("grey_suit",),),
             "Silver": (("hair_grey",),),
             "Taupe": (("wood_grey",),),
         }),

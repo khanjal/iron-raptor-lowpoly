@@ -240,7 +240,7 @@ With the right sizes the cats and dogs still read as thin and generic next to pu
 
 ## Variants as paints (see #48)
 
-A variant is a recolour (the paint system, `tools/paints.py`), not a second model. Existing ids keep their coat. None of these animals has a `catalog.PAINTS` entry yet: the coats below are what to declare there once a rebuilt animal's coat colours are separate swatches (a follow-up of #48, not part of the proportions work).
+A variant is a recolour (the paint system, `tools/paints.py`), not a second model; a coat gets a model of its own when the shape differs too (the solid cats below). Existing ids keep their coat. None of these animals has a `catalog.PAINTS` entry yet: the coats below are what to declare there once a rebuilt animal's coat colours are separate swatches (a follow-up of #48, not part of the proportions work).
 
 | Model | Coats (paints) |
 | --- | --- |
