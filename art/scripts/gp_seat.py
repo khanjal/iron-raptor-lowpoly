@@ -60,7 +60,8 @@ BELLY = 0.0015                          # how far a forearm may sink into the be
 HIP_ROW, HIP_SIDE = 0.02, 0.05        # metres: how far from the hips' height, and at least how far out from the middle, that row's cloth is
 HIP_HELD = (0.03, 0.07)                # metres forward and up it is held
 UNFOLDED = ("pelvis", "spine", "thigh", "calf")      # what leads the cloth whose sides are unfolded
-UNFOLD_REACH, UNFOLD_TURNED, UNFOLD_ROUNDS = 0.16, -0.05, 80     # metres round the hips' height; a side turned this far inward; tries
+UNFOLD_GRID, UNFOLD_WALLS = 0.004, 0.016                             # metres between the rays; how near the other wall's corner is
+UNFOLD_STEPS = (0.02, 0.01, 0.005)                                   # metres a corner is moved at a time
 PALM_ON = 0.005                        # metres a long hand's lowest palm point lies over what is straight below it
 CURLS = (-35.0, 25.0)                  # degrees a finger of a long hand may be straightened or bent to come down on what is under it
 BEYOND_KNUCKLE = (0.0, 70.0)           # and degrees its end may be bent further, past the knuckle's segment
@@ -412,28 +413,53 @@ def _hip_row(rig, body):
     return row[:, None] * np.array((0.0, -HIP_HELD[0], HIP_HELD[1]))
 
 
+def _backs(points, faces, grid, side):
+    """(how many of the grid's level rays from one side meet the back of a face first, the faces they meet). grid: (ahead, up), world metres."""
+    a, b, c = (points[faces[:, k]] for k in range(3))
+    ab, ac = b - a, c - a
+    det = ab[:, 2] * -ac[:, 1] - ac[:, 2] * -ab[:, 1]                          # its sign: which way the face looks along x
+    keep = np.abs(det) > 1e-12
+    a, ab, ac, det = a[keep], ab[keep], ac[keep], det[keep]
+    ahead, up = grid[:, 0, None] + a[:, 1], grid[:, 1, None] - a[:, 2]
+    u = (up * -ac[:, 1] - ac[:, 2] * ahead) / det
+    v = (ab[:, 2] * ahead - up * -ab[:, 1]) / det
+    near = np.where((u >= 0) & (v >= 0) & (u + v <= 1), side * (a[:, 0] + u * ab[:, 0] + v * ac[:, 0]), -np.inf)
+    first = near.argmax(axis=1)
+    back = np.isfinite(near.max(axis=1)) & (det[first] * side <= 0)
+    return int(back.sum()), np.flatnonzero(keep)[np.unique(first[back])]
+
+
 def _unfold(rig, body, points):
-    """The seated places (world metres) with no side of a coat turned inside out: the corners of a triangle that faces inward are drawn toward their
-    neighbours, forward and up only as those are, until none does."""
-    skin = body.skin
-    led = np.array([(skin.names[i] if i < len(skin.names) else "").startswith(UNFOLDED) for i in skin.dominant])
-    hip = rig.pose.bones["thigh_l"].head.z * rig.scale.x
+    """The seated places (world metres) with no side of a tunic seen from within, from the hips to behind the knee: a corner of a face that shows its
+    back, with the cloth of the other wall beside it, is moved a little at a time to wherever fewer rays meet a back, until none does."""
+    hip = rig.matrix_world @ rig.pose.bones["pelvis"].head
+    grid = np.array([(-hip.y + ahead * UNFOLD_GRID, hip.z + up * UNFOLD_GRID) for ahead in range(-15, 63) for up in range(-27, 28)])
     faces = np.asarray(body.faces)
-    middle = points[faces].mean(axis=1)
-    faces = faces[led[faces].all(axis=1) & (np.abs(middle[:, 2] - hip) < UNFOLD_REACH) & (np.abs(middle[:, 0]) > HIP_SIDE)]
-    ends = np.concatenate([faces[:, [a, b]] for a, b in ((0, 1), (1, 2), (2, 0), (1, 0), (2, 1), (0, 2))])
+    height = points[faces][:, :, 2]
+    faces = faces[(height.max(axis=1) > hip.z - 0.14) & (height.min(axis=1) < hip.z + 0.15)]
+    led = np.array([(body.skin.names[i] if i < len(body.skin.names) else "").startswith(UNFOLDED) for i in body.skin.dominant])
+    together = np.linalg.norm(body.rest[:, None] - body.rest[led][None], axis=2).T * rig.scale.x < UNFOLD_WALLS if led.any() else None
+    index = np.flatnonzero(led)
+
+    def seen(at):
+        found = [_backs(at, faces, grid, side) for side in (-1, 1)]
+        return sum(count for count, _ in found), np.concatenate([which for _, which in found])
+
     out = points.copy()
-    for _ in range(UNFOLD_ROUNDS):
-        a, b, c = (out[faces[:, k]] for k in range(3))
-        normal = np.cross(b - a, c - a)
-        away = normal[:, 0] * np.sign((a + b + c)[:, 0]) / np.maximum(np.linalg.norm(normal, axis=1), 1e-12)
-        bad = np.unique(faces[away < UNFOLD_TURNED])
-        if not len(bad):
-            break
-        total, count = np.zeros_like(out), np.zeros(len(out))
-        np.add.at(total, ends[:, 0], out[ends[:, 1]])
-        np.add.at(count, ends[:, 0], 1)
-        out[bad, 1:] += 0.4 * (total[bad, 1:] / count[bad, None] - out[bad, 1:])
+    count, which = seen(out)
+    for step in UNFOLD_STEPS:
+        better = True
+        while count and better:
+            better = False
+            for corner in [v for v in np.unique(faces[which]) if led[v]]:
+                group = np.flatnonzero(together[np.searchsorted(index, corner)])
+                for move in np.concatenate([np.eye(3), -np.eye(3)]) * step:
+                    tried = out.copy()
+                    tried[group] += move
+                    now, faced = seen(tried)
+                    if now < count:
+                        out, count, which, better = tried, now, faced, True
+                        break
     return out
 
 
