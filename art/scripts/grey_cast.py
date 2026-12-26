@@ -144,8 +144,10 @@ def draw(key, coll, scheme=0, dressed=True):
     humanoid_rig.add_eyes(rig, fresh_people.grown_eyes(body.eyes, 1.0))
     humanoid_rig.add_hand_slots(rig)
     fresh_people.seat_grey(rig, key)
-    if key in ("elder", "medic"):
-        rig["hip_row"] = True                              # holds its robe's or tunic's row at the hips up, sitting (gp_seat.py)
+    if key == "elder":
+        rig["hip_row"] = True                              # holds its robe's row at the hips up, sitting (gp_seat.py)
+    if key == "medic":
+        rig["unfold"] = True                               # its tunic's sides, which fold inward at the hips sitting
     pieces = [getattr(grey_clothes, f"{key}_{name}")(form, body, wear) for name in WEARS[key]] if dressed else []
     if any(piece.skirted for piece in pieces):
         rig["skirted"] = True                              # crouches less deeply and runs with a shorter stride (gp_clips.py)

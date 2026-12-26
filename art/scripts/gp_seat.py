@@ -59,7 +59,7 @@ FINGERS = ("thumb", "index", "middle", "ring", "pinky")
 BELLY = 0.0015                          # how far a forearm may sink into the belly
 HIP_ROW, HIP_SIDE = 0.02, 0.05        # metres: how far from the hips' height, and at least how far out from the middle, that row's cloth is
 HIP_HELD = (0.03, 0.07)                # metres forward and up it is held
-UNFOLDED = ("Coat",)                   # the clothes whose sides are unfolded
+UNFOLDED = ("pelvis", "spine", "thigh", "calf")      # what leads the cloth whose sides are unfolded
 UNFOLD_REACH, UNFOLD_TURNED, UNFOLD_ROUNDS = 0.16, -0.05, 80     # metres round the hips' height; a side turned this far inward; tries
 PALM_ON = 0.005                        # metres a long hand's lowest palm point lies over what is straight below it
 CURLS = (-35.0, 25.0)                  # degrees a finger of a long hand may be straightened or bent to come down on what is under it
@@ -415,14 +415,12 @@ def _hip_row(rig, body):
 def _unfold(rig, body, points):
     """The seated places (world metres) with no side of a coat turned inside out: the corners of a triangle that faces inward are drawn toward their
     neighbours, forward and up only as those are, until none does."""
-    cloth, start = np.zeros(len(points), bool), 0
-    for obj in clip_kit._meshes(rig):
-        cloth[start:start + len(obj.data.vertices)] = obj.name.startswith(UNFOLDED)
-        start += len(obj.data.vertices)
+    skin = body.skin
+    led = np.array([(skin.names[i] if i < len(skin.names) else "").startswith(UNFOLDED) for i in skin.dominant])
     hip = rig.pose.bones["thigh_l"].head.z * rig.scale.x
     faces = np.asarray(body.faces)
     middle = points[faces].mean(axis=1)
-    faces = faces[cloth[faces].all(axis=1) & (np.abs(middle[:, 2] - hip) < UNFOLD_REACH) & (np.abs(middle[:, 0]) > HIP_SIDE)]
+    faces = faces[led[faces].all(axis=1) & (np.abs(middle[:, 2] - hip) < UNFOLD_REACH) & (np.abs(middle[:, 0]) > HIP_SIDE)]
     ends = np.concatenate([faces[:, [a, b]] for a, b in ((0, 1), (1, 2), (2, 0), (1, 0), (2, 1), (0, 2))])
     out = points.copy()
     for _ in range(UNFOLD_ROUNDS):
