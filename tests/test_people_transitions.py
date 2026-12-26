@@ -41,6 +41,7 @@ SHORT_LEGS = {"GP_Grey_01": .025, "GP_Grey_02": .039, "GP_Grey_06": .030,     # 
 TAIL_SWING = .35
 LEGS_FAR = {"GP_Shadow_05": .062}           # it stands crouched, knees bent: the backs of its legs are a millimetre further from the seat
 BOTTOM_OVER = {"GP_Shadow_01": .011}        # thighs so thin that the underside ahead of the hip joint clears the seat by this much
+BOTTOM_ENDS = {"GP_Shadow_04": .035}        # its bottom ends in the second band, which curves up as the rearmost does on others
 SINK_MORE = {"GP_Shadow_04": .0001}         # a tenth of a millimetre over the centimetre, in the cape's hem
 RESTS_RISING = ("GP_Shadow_04",)            # gets up as it sat down, backwards: it rests a moment where its hips leave the seat
 SLOW_RISE = {"GP_Reptilian_06": .0007}      # metres a key, the least its hips go getting up
@@ -502,10 +503,11 @@ class PeopleTransitions(unittest.TestCase):
                 for start in BANDS:
                     box = (-BOTTOM_HALF, BOTTOM_HALF), (0.0, SEAT["top"] + .2), (hip + start * size, hip + (start + BAND) * size)
                     low = min((p[1] for p in surface.near(corners, cloth_but_head, box)), default=None)
+                    over = BOTTOM_ENDS.get(name.split("#")[0]) if start == BANDS[1] else None
                     if start == BANDS[0] and name.startswith(LEAN) and (low is None or low > SEAT["top"] + BARE):   # only its back is there
                         continue
                     self.assertIsNotNone(low, f"nothing {start * 100:+.0f} cm from the hip")
-                    top = SEAT["top"] + (ROUNDED if start == BANDS[0] else BOTTOM_OVER.get(name.split("#")[0], .002))      # behind, the bottom curves up
+                    top = SEAT["top"] + (over or (ROUNDED if start == BANDS[0] else BOTTOM_OVER.get(name.split("#")[0], .002)))   # behind, it curves up
                     self.assertTrue(SEAT["top"] - SINK <= low <= top, f"{start * 100:+.0f} cm from the hip: {low:.3f}")
 
     def test_forearms_and_hands_keep_out_of_the_belly_and_the_legs(self):
