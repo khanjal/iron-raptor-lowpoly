@@ -4,6 +4,7 @@ shared-skeleton mesh, the torso ring, a head from a table of rings, eyes and bar
 Run headless:  python art/scripts/fresh_people.py [grey,reptilian]      (writes out/fresh/<id>.glb; site/models is not touched)
 """
 
+import json
 import math
 import sys
 from pathlib import Path
@@ -19,6 +20,7 @@ import cage_hands
 import fp_hands_looks
 import gp_seat
 import gp_transitions
+import grey_moves
 import kit_hands
 import humanoid_rig
 import quadruped_rig
@@ -440,6 +442,27 @@ CAST = {
 }
 
 
+# where each Grey's long hands lie, sitting (grey_seat.lap_hands): the degrees the trunk leans, then left and right as (how far along the thigh the
+# wrist is, how far out, which way the elbow turns (+ back), degrees the hand tips; 0: along the thigh, the fingers curled onto it)
+LAPS = {
+    "grey": (8, ((0.41, 0.035, 0.7, 0), (0.41, 0.035, -0.7, 0))),
+    "worker": (8, ((0.41, 0.035, 0.0, 0), (0.41, 0.029, 0.0, 0))),
+    "leader": (8, ((0.41, 0.035, 0.0, 0), (0.41, 0.035, -0.7, 0))),
+    "elder": (8, ((0.39, 0.031, 0.0, 0), (0.39, 0.029, 0.0, 0))),
+    "scout": (0, ((0.412, 0.035, 3.0, 0), (0.409, 0.035, 3.0, 0))),
+    "medic": (8, ((0.409, 0.035, 0.0, 0), (0.409, 0.035, 0.0, 0))),
+}
+
+
+def seat_grey(rig, kind="grey"):
+    """What the shared clips need to know of a Grey: it sits on the seat as the people do (gp_seat.py), and holds a crate with its own grip."""
+    rig["soft_seat"] = True
+    rig["grip"] = "grip_grey"
+    rig["lap"] = "lie_grey"
+    rig["long_hands"] = True
+    rig["lap_places"] = json.dumps(LAPS[kind])
+
+
 def key_clip(rig, name, pose, frames):
     """Key one of the shared clips on this rig."""
     bpy.context.view_layer.objects.active = rig
@@ -466,7 +489,7 @@ def key_clip(rig, name, pose, frames):
     common.stash_clip(rig, action, name, fps=gp_clips.FPS)
     key_pressed(rig, name, frames)
     if name == "SitDown":                                  # what a game needs of this person's sitting
-        gp_transitions.record(rig, rig.name.split("_Rig")[0])
+        gp_transitions.record(rig, rig.name.split("_Rig")[0], grey_moves.moves(rig) if rig.get("long_hands") else None)
     if name == "Sleep":                                    # and of their lying
         gp_lie.record(rig, gp_clips.SEATING, rig.name.split("_Rig")[0])
 
@@ -506,6 +529,8 @@ def assemble(key, coll):
     body.s.grow_head(head_size, marks=getattr(body, "grown_marks", False))
     humanoid_rig.add_eyes(rig, grown_eyes(body.eyes, head_size))
     humanoid_rig.add_hand_slots(rig)
+    if key == "grey":
+        seat_grey(rig)
     mesh = body.s.make(pid, coll)
     quadruped_rig.bind(mesh, rig)
     top = max(v.co.z for v in mesh.data.vertices)

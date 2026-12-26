@@ -95,6 +95,12 @@ def aim(curl, spread=0.0):
     return Vector((math.cos(c) * math.cos(s), math.cos(c) * math.sin(s), -math.sin(c)))
 
 
+def _bent(direction, degrees):
+    """A segment's direction curled down by so many degrees more."""
+    way = direction.normalized()
+    return aim(math.degrees(math.asin(max(-1.0, min(1.0, -way.z)))) + degrees, math.degrees(math.atan2(way.y, way.x)))
+
+
 def finger(curls, spread=0.0):
     return [aim(c, spread) for c in curls]
 
@@ -116,6 +122,10 @@ POSES = {
                  **{name: finger((34, 92, 138)) for name in FINGERS}}),
     "rest": (0, {"thumb": [Vector((.50, -.36, .79))] * 3, "index": finger((0, 2, 5), -6), "middle": finger((0, 2, 5), -2),
                  "ring": finger((0, 3, 6), 3), "pinky": finger((0, 3, 6), 8)}),          # flat on something, the fingers barely curved
+    "grip_grey": (0, {"thumb": [Vector((.62, -.30, -.72)), Vector((.62, .20, -.76)), Vector((.40, .55, -.73))],      # the Greys' cage hand: the same hold,
+                      **{name: finger((42, 78, 146)) for name in FINGERS}}),                                               # its bend shared so no root folds
+    "lie_grey": (0, {"thumb": [Vector((.76, -.62, .42)), Vector((.66, -.75, .24)), Vector((.55, -.83, .10))], "index": finger((2, 6, 12), -4),
+                     "middle": finger((2, 6, 12), -1), "ring": finger((3, 7, 14), 3), "pinky": finger((4, 9, 16), 7)}),      # flat, lying on a lap
     "relaxed": (0, {"thumb": [Vector((.74, -.62, -.26)), Vector((.76, -.50, -.41)), Vector((.72, -.40, -.56))], "index": finger((12, 32, 48), -3),
                     "middle": finger((15, 37, 55), -1), "ring": finger((18, 42, 62), 3), "pinky": finger((21, 47, 68), 6)}),
 }
@@ -136,12 +146,15 @@ def pose(rig, name):
         close(rig, sgn, name)
 
 
-def close(rig, sgn, name):
-    """Put the digits of one hand into one of POSES; the hand itself is left as it is."""
+def close(rig, sgn, name, bend=None):
+    """Put the digits of one hand into one of POSES; the hand itself is left as it is. bend: digit -> degrees it is curled further than the pose, (all of it, further beyond the
+    knuckle's segment)."""
     for digit, directions in POSES[name][1].items():
         points, bones = joints(digit, sgn)
         reached = Quaternion()
-        for start, end, direction, bone in zip(points, points[1:], directions, bones):
+        for n, (start, end, direction, bone) in enumerate(zip(points, points[1:], directions, bones)):
+            if bend and digit in bend:
+                direction = _bent(direction, bend[digit][0] + (bend[digit][1] if n else 0.0))
             wanted = Vector((sgn * direction.x, direction.y, direction.z)).normalized()
             turned = (end - start).normalized().rotation_difference(wanted)
             turn(rig.pose.bones[bone], reached.inverted() @ turned)

@@ -20,6 +20,7 @@ import numpy as np
 from mathutils import Matrix, Vector
 
 import clip_kit
+import grey_seat
 
 SEAT_TOP = 0.45
 SEAT_HALF = 0.21
@@ -158,7 +159,11 @@ def _thigh_target(rig, side, sgn, deep, breath, place):
     along = (knee - thigh).normalized()
     out = Vector((0.0, along.z, -along.y)).normalized()                       # off the top of a level thigh, the front of a hanging one
     pitch = math.atan2(-along.z, -along.y) if along.y < 0 else 0.0            # the hand lies along the thigh
-    flat = Matrix.Rotation(pitch + math.radians(14), 3, "X") @ Matrix.Rotation(math.radians(-sgn * 80), 3, "Z")
+    tilt, roll = place[3:5] if len(place) > 3 else (14, 0)                     # degrees; long hands have their own (grey_seat.py)
+    flat = Matrix.Rotation(pitch + math.radians(tilt), 3, "X")
+    if roll:
+        flat = flat @ Matrix.Rotation(math.radians(sgn * roll), 3, "Y")
+    flat = flat @ Matrix.Rotation(math.radians(-sgn * 80), 3, "Z")
     return thigh.lerp(knee, place[0]) + out * deep + Vector((sgn * place[1], 0.0, breath)), flat @ rig.data.bones[f"hand_{side}"].matrix_local.to_3x3()
 
 
@@ -222,7 +227,8 @@ class Arms:
         self.body.press(pressed)
         meshes = range(int(self.body.mesh.max()) + 1)
         self.trunks = [(self.body.mesh_faces == m) & self.body.face_of("pelvis", "spine") for m in meshes]
-        self.thighs = [(self.body.mesh_faces == m) & self.body.face_of(f"thigh_{side}") for m in meshes for side in "lr"]
+        legs = ("thigh", "calf") if rig.get("long_hands") else ("thigh",)          # (long fingers reach past the knee)
+        self.thighs = [(self.body.mesh_faces == m) & self.body.face_of(*[f"{n}_{side}" for n in legs]) for m in meshes for side in "lr"]
         self.arm = {side: self.body.of(*[f"{n}_{side}" for n in ("lowerarm", "hand")], *[f"{n}_0{k}_{side}" for n in FINGERS for k in (1, 2, 3, 4)])
                     for side in "lr"}
 
@@ -375,6 +381,8 @@ def _pressed_heights(rig, body, chair):
     flat = (over & (height >= REST_AT) & (height < REST_AT + FLAT_REACH) & (ahead > hip + FLAT_BAND[0]) & (ahead < hip + FLAT_BAND[1])
             & (_normals(world, body.faces)[:, 2] < -0.3))
     moved = deep | flat
+    if rig.get("worn_over"):
+        moved &= grey_seat.under_worn(body, height, REST_AT)
     height[moved] = REST_AT + (height[moved] - REST_AT) * KEPT
     return world[:, 2], height
 
@@ -430,6 +438,8 @@ def _press_seat(rig, chair):
     move = _trailing(rig, body, skin.world(), chair)
     pressed = move.any(axis=1) | _marked(rig, TRAILS)                  # loose cloth goes where it says, everything else up or down
     move[~pressed, 2] = (want - now)[~pressed]
+    if rig.get("robe"):
+        move = grey_seat.unfold_robe(rig, body, skin.world(), move)
     local = move @ np.linalg.inv(np.array(rig.matrix_world)[:3, :3]).T
     deltas = np.linalg.solve(blended, local[..., None])[..., 0]
     start, to_rig = 0, rig.matrix_world.inverted()
@@ -538,6 +548,9 @@ def _rest_hands(rig, gp, found):
     """How far the trunk leans and where each wrist lies, so that both palms rest on their thighs with the forearms out of the belly: the least lean
     and the most ordinary place that do it (or the nearest there is to it)."""
     arms = Arms(rig, 1.0)
+    if rig.get("long_hands"):
+        grey_seat.lap_hands(rig, gp, found, arms)
+        return
     best = None
     for lean in LEANS:
         found["lean"] = lean

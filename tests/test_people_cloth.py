@@ -18,7 +18,7 @@ CAPE = "cape"        # for a cape whose color the boots wear too: found by its s
 # the long garments, by "id#mesh" (the outfit) and the swatch of their cloth. The eighth Nordic of the variants, the Pilot, wears none: see NO_GARMENT
 LONG = {"GP_Waitress_01#0": "cloth_red", "GP_FarmerSpouse_01#0": "cream", "GP_FbiAgent_01#0": "navy",
         "GP_FbiAgentF_01#0": "navy", "GP_Mib_01#0": "black", "GP_Grandparent_01#0": "grey_suit", "GP_Worker_01#0": "hi_vis",
-        "GP_Grey_04#0": "fabric_red", "GP_Grey_06#0": "enamel_white",
+        "GP_Grey_04#0": "fabric_red",
         "GP_Nordic_03#0": "alien_violet", "GP_Nordic_04#0": "book_green", "GP_Nordic_05#0": "trailer_teal", "GP_Nordic_06#0": "office_grey",
         "GP_Nordic_07#0": "paper", "GP_Nordic_08#0": CAPE, "GP_Nordic_09#0": "enamel_white",
         **{f"{person}#0": "shadow" for person in SHADOWS_ROBED}}

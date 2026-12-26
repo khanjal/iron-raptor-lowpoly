@@ -27,7 +27,7 @@ What people who say they met Greys describe, from written summaries only ([Grey 
 | `GP_Grey_03` | the tall one who decides, and never hurries | 1.75 m | long, narrow, swept up and back | narrow, steep, under a straight lid | long neck, wide flat shoulders over a wasp waist, stick limbs, upright | seamless suit, boots; mantle: pointed shoulders, a high collar in two leaves; a panel edged in gold down the front, in the surface | a swept egg between two points |
 | `GP_Grey_04` | the old one who has been here before | 1.34 m | broad and heavy, overhanging a small lined face, carried forward and low | small, half shut under heavy lids | bent back, thin arms | robe to the ankles in panels of two shades, the feet showing, with bell sleeves, sash, shawl, cowl | a bell with a mushroom leaning out of it |
 | `GP_Grey_05` | the first out of the door and the last seen | 1.45 m | low and wide, a wedge | the longest, reaching round the sides | broad V of a chest, thick arms and legs | seamless suit with boots and gloves; hood that runs back into a drooping point, short cape | a pointed hood on a caped, booted figure |
-| `GP_Grey_06` | the examiner, curious about everyone | 1.58 m | high and narrow, with a long drooping nose | oval, wide apart, almost level | a pear: narrow sloping shoulders, wide hips, thin shins | knee-length flared coat closing down one side, standing collar, turned-up cuffs, head band with a round mirror | a nose and an A-shaped coat over bare shins |
+| `GP_Grey_06` | the examiner, curious about everyone | 1.58 m | high and narrow, with a long drooping nose | oval, wide apart, almost level | a pear: narrow sloping shoulders, wide hips, thin shins | hip-length flared jacket closing down one side, over trousers with a cuff at the ankle; standing collar, turned-up cuffs, head band with a round mirror | a nose and an A-shaped jacket over thin legs |
 
 ## Colors (palette names)
 
@@ -51,7 +51,8 @@ Missing from the palette (nothing was added): a Grey's shadow tone one step dark
 - **Creases, blotches, the belly and trims** are cut into the surface as color (`Skin.inlay`).
 - **Hands** are `GP_Grey_01`'s on all six, from the one function `fresh_people.grey_hand` (the Scout's are gloves, a hair larger): a new Grey hand is put in there and reaches every Grey. It is the cage hand's light version (`vr.md`, "Hands on the bodies").
 - **Clothes** are drawn as pieces of their own from the form's tables, so a piece can be cut for another form. Each says what it covers, and that skin is left out. The model is one mesh.
-- **The robe and the coat** hang as the wardrobe's skirts do (`kit_wardrobe_bottoms`): two walls, a row where a leg bends, each side going with its leg. Both models carry the `skirted` mark, so they crouch less deeply and run with a shorter stride.
+- **The robe** hangs as the wardrobe's skirts do (`kit_wardrobe_bottoms`): two walls, a row where a leg bends, each side going with its leg. It carries the `skirted` mark, so the Elder crouches less deeply and runs with a shorter stride.
+- **The Medic's jacket** ends at the hips, above the bend of the legs. A knee-length coat was tried first: its walls went through each other at the hips of a sitter and it looked torn.
 
 ## Where the proportions stress the skeleton
 
@@ -59,10 +60,10 @@ Missing from the palette (nothing was added): a Grey's shadow tone one step dark
 - **Elder:** the head hangs 10 cm in front of its joint, so a turn swings it sideways; the bent back is in the mesh, not the pose.
 - **Scout:** the hood turns with the head and its lower edge with the chest; the suit stops under the cape, so no shoulder comes through when an arm lifts.
 - **Worker:** the tank is short enough for the arms to swing past; the pouches sit behind the hips, out of the way of a lifted thigh.
-- **Robe and coat:** over a bent knee the two walls of the cloth pass through each other, as those of every skirt here do; both are painted alike, so it does not show.
+- **Robe:** over a bent knee the two walls of the cloth pass through each other, as those of every skirt here do; both are painted alike, so it does not show.
 
 ## Triangles
 
 | `GP_Grey_01` | Worker | Leader | Elder | Scout | Medic |
 | --- | --- | --- | --- | --- | --- |
-| 1,872 | 2,634 | 2,516 | 2,676 | 2,550 | 2,686 |
+| 1,872 | 2,634 | 2,516 | 2,676 | 2,550 | 2,640 |

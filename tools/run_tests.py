@@ -17,20 +17,28 @@ import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-# Seconds each slower module took on a GitHub runner with four side by side (2026-12-25). Used to start the longest first and to share the modules
+# Seconds each slower module took on a GitHub runner with four side by side (2026-12-26). Used to start the longest first and to share the modules
 # out evenly between the --part runs, so it only needs to be roughly right; every run prints each module's seconds. A module not listed counts as DEFAULT_SECONDS.
 SECONDS = {
-    "test_roadside": 220, "test_planted_feet": 110, "test_planted_feet_rest": 110, "test_vehicle_seams": 180, "test_people_hair": 100, "test_people_hair_rest": 80, "test_people_cloth_coats": 130, "test_people_cloth_coats_rest": 110, "test_people_hanging": 70,
-    "test_people_transitions_rest": 130, "test_farm_clips": 110, "test_food_glb": 100, "test_reptilian": 100, "test_ship_interior": 89,
-    "test_people_lie": 160, "test_people_lie_rest": 80, "test_people_transitions": 70, "test_check_site": 60,
-    "test_alien_signal": 59, "test_alien_watcher": 44, "test_sea_life": 34, "test_alien_insectoid": 33,
-    "test_alien_synthetic": 30, "test_people_feet": 28, "test_people_cloth": 27, "test_school_contact": 27, "test_people_neck": 25,
-    "test_alien_crawler": 19, "test_paw_slide": 19, "test_people_feet_rest": 19, "test_vehicle_flat_parts": 18, "test_alien_energy": 17,
-    "test_tails_and_hooves": 17, "test_people_moves": 16, "test_ship_shut": 16, "test_big_hospital": 15, "test_house_colonial": 15,
-    "test_street_joints": 15, "test_big_hospital_doors": 14, "test_house_cape": 14, "test_people_arms": 14, "test_people_arms_rest": 14,
-    "test_house_foursquare": 13, "test_people_skirts": 10, "test_alien_playable": 9, "test_alien_watcher_limbs": 9, "test_big_tower": 9,
-    "test_camp_lookout": 9, "test_house_bungalow": 9, "test_scifi_devices": 9, "test_alien_insectoid_limbs": 8, "test_alien_watcher_robe": 8,
-    "test_big_cut": 8, "test_big_tower_doors": 8, "test_house_ranch": 8, "test_stamp_glb": 8, "test_wild_clips": 8,
+    "test_roadside": 214, "test_people_hair": 200, "test_vehicle_seams": 200, "test_people_hair_rest": 183, "test_reptilian": 156,
+    "test_dog_eyelids": 152, "test_planted_feet_rest": 147, "test_people_lie": 146, "test_planted_feet": 141, "test_people_neck": 124,
+    "test_people_cloth_coats": 117, "test_people_transitions": 117, "test_people_lie_rest": 115, "test_dog_rest": 113, "test_farm_clips": 111,
+    "test_people_eyelids": 110, "test_people_transitions_rest": 106, "test_people_cloth_coats_rest": 100, "test_shadow_fit": 85,
+    "test_reptilian_ends": 76, "test_alien_signal": 75, "test_people_arms": 65, "test_food_glb": 63, "test_people_arms_rest": 61,
+    "test_grey_sit": 60, "test_people_feet": 56, "test_ship_interior": 56, "test_rescue": 55, "test_people_capes": 51, "test_people_feet_rest": 50,
+    "test_alien_watcher": 48, "test_people_moves": 48, "test_mobile_double1": 46, "test_fp_hands": 45, "test_people_hanging": 44,
+    "test_alien_synthetic": 43, "test_mobile_single3": 42, "test_people_skirts": 41, "test_tails_and_hooves": 40, "test_sea_life": 39,
+    "test_check_site": 35, "test_mobile_single2": 35, "test_house_foursquare": 34, "test_alien_insectoid": 33, "test_people_cloth": 33,
+    "test_house_cape": 32, "test_paw_slide": 30, "test_mobile_single1": 29, "test_alien_energy": 28, "test_people_joints": 28,
+    "test_alien_crawler": 27, "test_big_hospital": 27, "test_shadow_variations": 26, "test_school_contact": 23, "test_ship_shut": 23,
+    "test_vehicle_flat_parts": 23, "test_grey_hands": 22, "test_house_colonial": 21, "test_scifi_devices": 21, "test_alien_watcher_limbs": 20,
+    "test_big_cut": 16, "test_big_hospital_doors": 16, "test_big_tower": 16, "test_eye_rims": 16, "test_house_ranch": 16, "test_people_run": 16,
+    "test_alien_playable": 15, "test_big_tower_doors": 14, "test_review_lessons": 14, "test_stamp_glb": 14, "test_street_joints": 14,
+    "test_wild_clips": 13, "test_alien_insectoid_limbs": 12, "test_alien_watcher_robe": 12, "test_cat_faces": 12, "test_house_rowhouse": 12,
+    "test_ship_marks": 12, "test_attached": 11, "test_big_university": 11, "test_house_bungalow": 11, "test_insect_markings": 11,
+    "test_mirrored_writing": 11, "test_release_zips": 11, "test_arcade_paths": 10, "test_big_tower_stairs": 10, "test_bushes": 10,
+    "test_camp_lookout": 10, "test_collie_coats": 10, "test_camp_cabin": 9, "test_color_names": 9, "test_farm_extras": 9, "test_outdoor_doors": 9,
+    "test_people_hands": 9, "test_undefined_names": 9, "test_camping": 8, "test_planets": 8, "test_school_moving": 8,
 }
 DEFAULT_SECONDS = 4
 
