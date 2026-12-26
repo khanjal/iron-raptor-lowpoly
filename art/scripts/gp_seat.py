@@ -69,6 +69,9 @@ CURLS = (-35.0, 25.0)                  # degrees a finger of a long hand may be 
 BEYOND_KNUCKLE = (0.0, 70.0)           # and degrees its end may be bent further, past the knuckle's segment
 FINGER_ON = 0.0025                     # metres the lowest point of such a finger lies over it
 ROOT_DEEP = -0.003                     # metres its root may be in it
+UNCROSS = ((0.0, 0.0), (0.0, 0.025), (0.25, 0.0), (0.0, 0.05), (0.25, 0.04), (0.5, 0.03), (0.0, 0.09), (0.6, 0.08),
+           (0.25, 0.09), (1.0, 0.08), (0.0, 0.13))   # (clear, metres up)
+THUMB_ROLL = 9.0                       # degrees a long hand is rolled, its thumb's side up: the thumb's root is thicker than the palm
 LEG_DEEP = 0.008                        # how far a hand may sink into a thigh or the seat before it is lifted
 CLEAR_OUT, CLEAR_AHEAD = 0.12, 0.12     # how far the hand moves apart and toward the knee at clear = 1 (armature units)
 ARC = 0.12                              # how high the hand swings on its way to the thigh
@@ -149,7 +152,9 @@ def _thigh_target(rig, side, sgn, deep, breath, place):
     out = Vector((0.0, along.z, -along.y)).normalized()                       # off the top of a level thigh, the front of a hanging one
     pitch = math.atan2(-along.z, -along.y) if along.y < 0 else 0.0            # the hand lies along the thigh
     tilt = place[3] if len(place) > 3 else 14                                  # degrees; long hands have their own (rig["lap_places"])
-    flat = Matrix.Rotation(pitch + math.radians(tilt), 3, "X") @ Matrix.Rotation(math.radians(-sgn * 80), 3, "Z")
+    roll = THUMB_ROLL if len(place) > 3 else 0.0
+    flat = (Matrix.Rotation(pitch + math.radians(tilt), 3, "X") @ Matrix.Rotation(math.radians(sgn * roll), 3, "Y")
+            @ Matrix.Rotation(math.radians(-sgn * 80), 3, "Z"))
     return thigh.lerp(knee, place[0]) + out * deep + Vector((sgn * place[1], 0.0, breath)), flat @ rig.data.bones[f"hand_{side}"].matrix_local.to_3x3()
 
 
@@ -257,6 +262,22 @@ def _raising(rig, lay, clear, leg):
     return up
 
 
+def _uncrossed(rig, arms, side, lay, way):
+    """(clear, up) for a long hand on the move, a little further out or up than `way` where a finger would go through cloth, cuff or leg: the first
+    of UNCROSS that is clear, else the one with the least through."""
+    best = None
+    for out, up in UNCROSS:
+        tried = way[0] + out, way[1] + up / rig.scale.x
+        lay(*tried)
+        count = crossings(rig, arms.body, side)
+        if best is None or count < best[0]:
+            best = count, tried
+        if not count:
+            break
+    lay(*best[1])
+    return best[1]
+
+
 def keep_hand_out(rig, arms, side, deep, weight, chair=None, place=REST):
     """Pose one hand as lay_hand does, as little further out of the way and up as keeps it and its forearm out of the belly,
     the thigh and the seat. Returns (clear, up)."""
@@ -271,7 +292,10 @@ def keep_hand_out(rig, arms, side, deep, weight, chair=None, place=REST):
 
     clear = _clearing(lay)
     leg = lay(clear, 0.0)[1]
-    return clear, _raising(rig, lay, clear, leg)
+    up = _raising(rig, lay, clear, leg)
+    if rig.get("long_hands") and weight > 0.0:
+        clear, up = _uncrossed(rig, arms, side, lay, (clear, up))
+    return clear, up
 
 
 def read(rig):
