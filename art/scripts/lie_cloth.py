@@ -10,7 +10,7 @@ import lie_body
 
 OVER = .020             # metres from the skin to the cloth draped on it
 FLAT = .025             # how far beside what it lies on cloth still keeps that height
-SAMPLES = 9             # points a side of each face of the body that cloth is laid on
+SAMPLES = 5             # points a side of each face of the body that cloth is laid on
 FALL = 1.6              # how steeply cloth falls beside what it lies on (rise over run)
 THIN = .12              # what is left of a point's distance from where it comes to rest, which keeps two walls apart
 UNDER = .004            # how far under the lying surface the flattest of it goes
@@ -41,7 +41,7 @@ def _surface(body, standing):
     faces = body.faces[(body.mesh_faces == 0) & solid[body.faces].all(axis=1)]
     corners = body.skin(standing)[faces]
     shares = np.array([(i, j, SAMPLES - i - j) for i in range(SAMPLES + 1) for j in range(SAMPLES + 1 - i)]) / SAMPLES
-    return np.unique(np.einsum("sc,fcd->fsd", shares, corners).reshape(-1, 3).round(3), axis=0)
+    return np.unique(np.einsum("sc,fcd->fsd", shares, corners).reshape(-1, 3).round(2), axis=0)
 
 
 def shape(body, posed, bed, pillow, edge):

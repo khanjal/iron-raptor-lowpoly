@@ -147,10 +147,10 @@ class Body:
         return self.masks[starts]
 
     def faces_of(self, mesh, *starts):
-        """The faces of one outfit whose corners are all led so."""
+        """The faces of one outfit whose corners are all led so, of the body itself: not of hair or hanging cloth."""
         key = (mesh, starts, "faces")
         if key not in self.masks:
-            self.masks[key] = self.faces[(self.mesh_faces == mesh) & self.of(*starts)[self.faces].all(axis=1)]
+            self.masks[key] = self.faces[(self.mesh_faces == mesh) & (self.of(*starts) & ~self.loose)[self.faces].all(axis=1)]
         return self.masks[key]
 
     def worn_on(self, mesh=0):
