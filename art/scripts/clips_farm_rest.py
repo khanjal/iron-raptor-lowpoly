@@ -558,8 +558,8 @@ def _keys(order, way):
     if order == "cattle":
         # a lunge forward, the hind end up while the knees stay down, then the front legs one at a time
         hind = [(0.28, {"neck": 0.15, "gaze": 0.0, "level": 0.3, "roll": 0.5, "back": 0.6, **front_w(0.5, HIND), "LH_lift": 0.08, "RH_lift": 0.08, "swing": 0.3}),
-                (0.38, {"hd": 0.75, "roll": 0.2, **front_w(0.0, HIND), "LH_lift": 0.0, "RH_lift": 0.0, "back": 0.4, "neck": 0.25, "tail0": 0.5, "tail1": 0.1, "tail2": 0.0, "swing": 0.0}),
-                (0.48, {"hd": 0.4, "roll": 0.0, "back": 0.25, "tail0": 0.3, "tail1": 0.0}),       # hooves planted, the hips go up
+                (0.41, {"hd": 0.75, "roll": 0.2, **front_w(0.0, HIND), "LH_lift": 0.0, "RH_lift": 0.0, "back": 0.4, "neck": 0.25, "tail0": 0.5, "tail1": 0.1, "tail2": 0.0, "swing": 0.0}),
+                (0.50, {"hd": 0.4, "roll": 0.0, "back": 0.25, "tail0": 0.3, "tail1": 0.0}),       # hooves planted, the hips go up
                 (0.60, {"hd": 0.0, "back": 0.1, "neck": 0.3, "tail0": 0.0})]
         # one forefoot set on the floor ahead, the shoulders up onto it, the other one, then each stepped back to its place
         front = [(0.73, {"LF_w": 0.0, "LF_y": -0.26, "LF_lift": 0.12, "neck": 0.45, "fd": 0.8}),
@@ -574,8 +574,8 @@ def _keys(order, way):
     elif order == "horse":
         # both forelegs stretched out ahead, the chest up on them, the hind hooves gathered under and a push from behind
         hind = [(0.24, {**front_w(0.45), **_both("y", -0.12), **_both("lift", 0.12), "roll": 0.5, "neck": 0.05}),
-                (0.36, {**front_w(0.0), **_both("y", -0.22), **_both("lift", 0.0), "fd": 0.45, "roll": 0.35, "neck": -0.05}),
-                (0.48, {"fd": 0.03, "roll": 0.2, "neck": -0.12, "back": 0.9})]
+                (0.39, {**front_w(0.0), **_both("y", -0.22), **_both("lift", 0.0), "fd": 0.45, "roll": 0.35, "neck": -0.05}),
+                (0.50, {"fd": 0.03, "roll": 0.2, "neck": -0.12, "back": 0.9})]
         front = [(0.62, {**front_w(0.0, HIND), "LH_lift": 0.05, "RH_lift": 0.05, "hd": 0.75, "roll": 0.0, "fd": 0.03, "tail0": 0.5, "tail1": 0.2, "tail2": 0.0, "swing": 0.0}),
                  (0.68, {"LH_lift": 0.0, "RH_lift": 0.0}),
                  (0.82, {"hd": 0.0, "fd": 0.1, "back": 0.0, "neck": 0.2, "tail0": 0.0, "tail1": 0.0}),
