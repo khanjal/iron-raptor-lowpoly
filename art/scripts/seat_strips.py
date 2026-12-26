@@ -180,8 +180,8 @@ def _sitting(body, world, group, chair, around):
     if _hangs(body, group):
         way = points[-RING:].mean(axis=0) - points[:RING].mean(axis=0)
         if _in_chair(spread, chair) or _from_down(way) > SWUNG:
-            waist = body.skin.names[body.skin.dominant[group[0]]] == "pelvis"       # the seat is under it
-            return _draped(points, np.searchsorted(group, faces), _side(points), chair, around, HANGING_SEATED if waist else HANGING_FREE)
+            under = body.skin.names[body.skin.dominant[group[0]]] in ("pelvis", "thigh_l", "thigh_r")   # the seat is under it
+            return _draped(points, np.searchsorted(group, faces), _side(points), chair, around, HANGING_SEATED if under else HANGING_FREE)
         return points
     if not _in_chair(spread, chair):
         return points
