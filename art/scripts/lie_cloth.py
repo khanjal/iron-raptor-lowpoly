@@ -1,14 +1,16 @@
 """How long hair and hanging cloth lie on a sleeper who has no skirt rings (the Nordics: nordic_body.py marks them on the mesh, gp_lie.py reads the marks).
 
 Both go into the shape key lie_body.LYING as a skirt's rings do (lie_skirt.py): each marked point is taken from where it would be standing to where it
-comes to rest. Cloth over the legs or trunk drapes onto them and falls beside them, cloth and hair behind the body lie flat on the mattress (the pillow
+comes to rest. Hanging cloth has a second shape, lie_body.DRAWN, worked out with the knees drawn up, for the part of a move in which the legs are. Cloth over the legs or trunk drapes onto them and falls beside them, cloth and hair behind the body lie flat on the mattress (the pillow
 under the head and neck). Order in depth is kept, much squeezed, so that the two walls of a panel stay two."""
 
 import numpy as np
 
 import lie_body
 
-OVER = .012             # metres from the skin to the cloth draped on it
+OVER = .020             # metres from the skin to the cloth draped on it
+FLAT = .025             # how far beside what it lies on cloth still keeps that height
+SAMPLES = 9             # points a side of each face of the body that cloth is laid on
 FALL = 1.6              # how steeply cloth falls beside what it lies on (rise over run)
 THIN = .12              # what is left of a point's distance from where it comes to rest, which keeps two walls apart
 UNDER = .004            # how far under the lying surface the flattest of it goes
@@ -16,10 +18,11 @@ PRESS = .012            # and under the pillow's top, for what the head lies on
 EDGE = (.24, .34)       # metres along the bed from the head's middle at which the pillow ends, softened
 
 
-def _floor(points, head_x, on_pillow, bed, pillow):
-    """The height of the mattress, or for what belongs to the head the pillow, under each point."""
+def _floor(points, head_x, on_pillow, bed, pillow, edge):
+    """The height of the mattress, or for what belongs to the head the pillow, under each point; beyond the bed's side edge there is none."""
     near = np.clip((EDGE[1] - np.abs(points[:, 0] - head_x)) / (EDGE[1] - EDGE[0]), 0.0, 1.0)
-    return bed - UNDER + np.where(on_pillow, (pillow - PRESS + UNDER) * near, 0.0)
+    on_bed = bed - UNDER + np.where(on_pillow, (pillow - PRESS + UNDER) * near, 0.0)
+    return np.where(points[:, 1] > edge, on_bed, -1.0)
 
 
 def _draped(points, skin, floor):
@@ -27,14 +30,22 @@ def _draped(points, skin, floor):
     out = floor.copy()
     for start in range(0, len(points), 400):
         here = points[start:start + 400]
-        away = np.hypot(here[:, 0, None] - skin[None, :, 0], here[:, 1, None] - skin[None, :, 1])
+        away = np.maximum(np.hypot(here[:, 0, None] - skin[None, :, 0], here[:, 1, None] - skin[None, :, 1]) - FLAT, 0.0)
         out[start:start + 400] = np.maximum(floor[start:start + 400], (skin[None, :, 2] + OVER - FALL * away).max(axis=1))
     return out
 
 
-def settle(body, posed, bed, pillow):
-    """Give a body with marked hair or cloth its lying shape: how far each of those points goes, at rest, from the pressed one (body.settled).
-    posed: the pose asleep, without any lying shape."""
+def _surface(body, standing):
+    """Points all over the faces of the body that hanging cloth lies on."""
+    solid = ~body.loose & body.of("pelvis", "spine", "thigh", "calf", "foot", "ball", "clavicle")
+    faces = body.faces[(body.mesh_faces == 0) & solid[body.faces].all(axis=1)]
+    corners = body.skin(standing)[faces]
+    shares = np.array([(i, j, SAMPLES - i - j) for i in range(SAMPLES + 1) for j in range(SAMPLES + 1 - i)]) / SAMPLES
+    return np.unique(np.einsum("sc,fcd->fsd", shares, corners).reshape(-1, 3).round(3), axis=0)
+
+
+def shape(body, posed, bed, pillow, edge):
+    """How far each marked point goes, at rest, from the pressed one, to come to rest in a pose (without any shape of its own)."""
     numbers = np.flatnonzero(body.loose)
     standing = lie_body.Posed(posed.turned, posed.heads)
     turned = np.concatenate((posed.turned, np.eye(3)[None]))
@@ -44,20 +55,20 @@ def settle(body, posed, bed, pillow):
     unpressed = there + np.einsum("nij,nj->ni", blended, body.upright[numbers] - body.points[numbers])
     head = body.of("Head", "neck")
     head_x = float(body.skin(standing, head & ~body.loose)[:, 0].mean())
-    floor = _floor(unpressed, head_x, head[numbers], bed, pillow)
+    floor = _floor(unpressed, head_x, head[numbers], bed, pillow, edge)
     goal = unpressed.copy()
     hair = body.hair[numbers]
     # in front of the body at rest (-y) and not hair: draped over what it covers
     front = ~hair & (body.upright[numbers, 1] < body.middle_y(numbers))
     if front.any():
-        solid = ~body.loose & body.of("pelvis", "spine", "thigh", "calf", "foot", "ball", "clavicle")
-        skin = body.skin(standing, solid)
-        rest = _draped(unpressed[front], skin, floor[front])
+        rest = _draped(unpressed[front], _surface(body, standing), np.maximum(floor[front], bed - UNDER))
         goal[front, 2] = rest + THIN * (unpressed[front, 2] - rest)
     # behind it: flat under it; hair: only what would be in the bed or the pillow is pressed out of it
     back = ~hair & ~front
+    back &= floor > 0
     goal[back, 2] = floor[back] + THIN * np.maximum(unpressed[back, 2] - floor[back], -.2)
     low = hair & (unpressed[:, 2] < floor)
     goal[low, 2] = floor[low] + THIN * (unpressed[low, 2] - floor[low]) * .5
-    body.settled = np.zeros_like(body.points)
-    body.settled[numbers] = np.linalg.solve(blended, (goal - there)[..., None])[..., 0]
+    out = np.zeros_like(body.points)
+    out[numbers] = np.linalg.solve(blended, (goal - there)[..., None])[..., 0]
+    return out

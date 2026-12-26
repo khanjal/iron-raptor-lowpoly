@@ -25,10 +25,11 @@ import clip_kit
 import common
 import gp_seat
 import lie_body
+import lie_cloth
 import lie_moves
 import lie_sleep
 import people_tuck
-from lie_body import LYING
+from lie_body import DRAWN, LYING
 
 FPS = lie_moves.FPS
 BREATHS = 2                     # in one loop of Sleep
@@ -51,8 +52,13 @@ class Solved:
         self.person = person(rig, gp)
         self.lie = lie_sleep.sleeping(self.person)
         self.moves = {}
-        if self.person.body.settled is not None:
-            shape_skirts(rig, self.person.body.settled)
+        body = self.person.body
+        if body.settled is not None:
+            shape_skirts(rig, body.settled, LYING)
+        if (body.cloth & body.loose).any():
+            knees = self.person.with_legs(dict(lie_moves.drawn_up(self.person, self.lie), cloth=0.0))[2]
+            body.drawn = lie_cloth.shape(body, knees, lie_sleep.SURFACE, lie_sleep.PILLOW, self.person.edge)
+            shape_skirts(rig, body.drawn, DRAWN)
 
     def asleep(self, breath=0.0):
         return lie_sleep.breathing(self.person, self.lie, breath)
@@ -133,25 +139,25 @@ def skirts(rig):
     return {"rows": rows, "tags": tags} if tags else None
 
 
-def shape_skirts(rig, settled):
-    """Write how far each point of a skirt goes from the pressed shape to the lying one into the shape key LYING."""
+def shape_skirts(rig, settled, shape):
+    """Write how far each point of a skirt goes from the pressed shape to another into that shape key."""
     start, s = 0, rig.scale.x
     for obj in clip_kit._meshes(rig):
         own = settled[start:start + len(obj.data.vertices)]
         start += len(obj.data.vertices)
         keys = obj.data.shape_keys.key_blocks if obj.data.shape_keys else ()
-        if LYING not in keys:
+        if shape not in keys:
             continue
         turn = (rig.matrix_world.inverted() @ obj.matrix_world).to_3x3().inverted()
         for i, away in enumerate(own):
-            keys[LYING].data[i].co = keys[gp_seat.SHAPE].data[i].co + turn @ Vector((away / s).tolist())
+            keys[shape].data[i].co = keys[gp_seat.SHAPE].data[i].co + turn @ Vector((away / s).tolist())
 
 
-def lying(rig, name, t, gp):
-    """How much of its lying shape a skirt has at t (0..1) of a clip; the rest is the pressed one's."""
+def lying(rig, name, t, gp, shape=LYING):
+    """How much of its lying shape (or another) a skirt has at t (0..1) of a clip; the rest is the pressed one's."""
     if name == "Sleep":
-        return 1.0
-    return float(solved(rig, gp).move(name)[round(t * lie_moves.COUNT)][2].get(LYING, (0.0,))[0]) if name in SECONDS else 0.0
+        return 1.0 if shape == LYING else 0.0
+    return float(solved(rig, gp).move(name)[round(t * lie_moves.COUNT)][2].get(shape, (0.0,))[0]) if name in SECONDS else 0.0
 
 
 def turns_of(rig):

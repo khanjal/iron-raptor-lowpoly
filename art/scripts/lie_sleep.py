@@ -12,7 +12,7 @@ import numpy as np
 import lie_body
 import lie_cloth
 import lie_skirt
-from lie_body import DIGITS, LYING, SIDES, across, rot, unit
+from lie_body import DIGITS, DRAWN, LYING, SIDES, across, rot, unit
 
 SURFACE = 0.45                  # the lying surface in the clips, metres: Sit's seat (gp_seat.SEAT_TOP)
 PILLOW = 0.08                   # the pillow's top over it
@@ -83,6 +83,8 @@ class Person:
         slides = self.tucked(turns, posed, st)
         if body.settled is not None:
             slides[LYING] = np.array((st["cloth"], 0.0, 0.0))
+        if body.drawn is not None:
+            slides[DRAWN] = np.array((st.get("drawn", 0.0), 0.0, 0.0))
         return turns, slides, body.pose(turns, st["hip"], slides)
 
     def tucked(self, turns, posed, st):
@@ -240,7 +242,7 @@ def sleeping(person):
     if person.body.skirt:
         lie_skirt.settle(person.body, person.with_legs(st)[2], SURFACE)
     elif person.body.loose.any():
-        lie_cloth.settle(person.body, person.with_legs(st)[2], SURFACE, PILLOW)
+        person.body.settled = lie_cloth.shape(person.body, person.with_legs(st)[2], SURFACE, PILLOW, person.edge)
     posed = person.with_legs(st)[2]
     points = person.body.skin(posed)
     st["arms"] = [_left_on_bed(person, posed, points), _right_on_belly(person, st, posed, points)]

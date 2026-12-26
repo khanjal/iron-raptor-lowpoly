@@ -209,6 +209,21 @@ def _smooth(values, sigma=2.5):
     return out
 
 
+def cloth_shares(name, t):
+    """How much of its lying and of its drawn-up shape hanging cloth has at t seconds: the drawn-up one while the knees are up, then the lying one."""
+    if name == "LieDown":
+        along = _ease((t - 1.45) / .6)
+        return along, _ease((t - .45) / .45) * (1.0 - along)
+    up = _ease((t - .40) / .60)
+    return 1.0 - up, up * (1.0 - _ease((t - 2.10) / .50))
+
+
+def drawn_up(person, lie):
+    """The state in LieDown with the knees highest."""
+    keys = _down_keys(person, sitting(person), lie, None)
+    return tracked(keys, 1.2)
+
+
 def trunk_states(person, name, lie, way):
     """The state at every key of a move, on the bed all the way."""
     keys = KEYS[name](person, sitting(person), lie, way)
@@ -225,6 +240,9 @@ def trunk_states(person, name, lie, way):
     seated = np.array([min(1.0, (k if name == "LieDown" else COUNT - k) / END) for k in range(COUNT + 1)])       # lying, the hips are right as they are
     fixes = np.stack([_smooth(fixes[:, 0]) * seated, *(_spread(fixes[:, i]) * ends for i in (1, 2, 3))], axis=1)
     states = [_moved(st, fix) for st, fix in zip(states, fixes)]
+    if body.drawn is not None:
+        for k, st in enumerate(states):
+            st["cloth"], st["drawn"] = cloth_shares(name, k / FPS)
     if "tail" in person.tuck:
         _lay_tail(person, name, states, head_x)
     return states

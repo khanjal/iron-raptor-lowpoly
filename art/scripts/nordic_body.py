@@ -708,7 +708,8 @@ def assemble(key, coll, cast=None):
     places = {tuple(f.s.verts[i]) for i in f.locks}
     mesh["lie_hair"] = [v.index for v in mesh.data.vertices if tuple(v.co) in places]
     mesh.shape_key_add(name="Basis", from_mix=False)
-    mesh.shape_key_add(name=lie_body.LYING, from_mix=False).value = 0.0       # empty until gp_lie.py has the pose asleep
+    for shape in (lie_body.LYING, *((lie_body.DRAWN,) if f.hems or f.trails else ())):
+        mesh.shape_key_add(name=shape, from_mix=False).value = 0.0          # empty until gp_lie.py has the pose asleep
     quadruped_rig.bind(mesh, rig)
     low = min(v.co.z for v in mesh.data.vertices)
     scale = height / (CHIN + CROWN + .004 - low)        # to the crown of the head; what stands on it (a coil of hair) is over that
