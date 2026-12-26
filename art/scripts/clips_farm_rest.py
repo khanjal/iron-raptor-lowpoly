@@ -33,7 +33,7 @@ BREATHS = 2
 SPECIES = {
     # fold: per leg (dx of the middle joint from the leg's top, m; dx of the hoof from the middle joint, m; the lower bone's angle from straight
     # down, positive forward). The upper bone's angle is whatever puts the middle joint on the floor.
-    "cow": {"step": 1.0, "seconds": (3.6, 7.0, 4.3), "hind": {"LH": (35.0, 0.85, 0.95), "RH": (58.0, 0.95, 1.05)}, "udder_forward": 0.052, "udder_out": 0.012, "level": 0.065, "order": "cattle", "roll": 15.5, "back": 0.0, "knee": 0.075, "hock": 0.019,
+    "cow": {"step": 1.0, "seconds": (3.6, 7.0, 4.3), "hind": {"LH": (35.0, 0.85, 0.95), "RH": (58.0, 0.95, 1.05)}, "udder_forward": 0.06, "udder_out": 0.0, "level": 0.065, "order": "cattle", "roll": 15.5, "back": 0.0, "knee": 0.075, "hock": 0.019,
             "fold": {"LF": (0.0, 0.02, -97.0), "RF": (0.01, -0.02, -97.0), "LH": (-0.07, -0.08, 94.0), "RH": (-0.17, -0.05, 96.0)},
             "gaze": -52.0, "split": 0.55, "yaw": -23.0, "udder": True, "breath": 0.016},
     "horse": {"step": 1.1, "seconds": (3.4, 7.0, 4.6), "hind": {"LH": (35.0, 0.85, 0.95), "RH": (35.0, 0.95, 1.05)}, "order": "horse", "roll": 14.0, "back": 0.0, "knee": 0.06, "hock": 0.075,
@@ -997,13 +997,13 @@ def _curve(rig, key, way, t, more):
     if standing > 0.0:
         _blend_idle(rig, idle, standing)
         _legs(rig, m, posed, pins)
-        _blend_legs(rig, m, idle, gallop.smooth((standing - 0.5) / 0.5))
+        _blend_legs(rig, m, idle, gallop.smooth((standing - 0.85) / 0.15))
 
 
 # The floor: whatever still dips under it between the key poses is lifted by a curve of its own, which rises and falls over 2 * EASE keys, never
 # on a single one. One curve for the hoofs, one each for the head (by the neck) and the udder, one for everything else (the whole trunk).
 EASE, CLEAR, PASSES, MUZZLE = 12, 0.0012, 6, 0.004
-FLAT, STEP, CREEP = 0.006, 0.025, 0.0006      # a hoof this low that goes this far in a key would slide: lift it this high (m)
+FLAT, STEP, CREEP = 0.006, 0.035, 0.0004      # a hoof this low that goes this far in a key would slide: lift it this high (m)
 HEAD = ("Neck2", "Head", "Ear", "eyelid")
 FORE = ("Chest", "Neck1", "FrontUpper", "FrontLower")
 
