@@ -492,13 +492,13 @@ def key_clip(rig, name, pose, frames):
     common.stash_clip(rig, action, name, fps=gp_clips.FPS)
     key_pressed(rig, name, frames)
     if name == "SitDown":                                  # what a game needs of this person's sitting
-        gp_transitions.record(rig, rig.name.split("_Rig")[0], grey_moves.moves(rig) if rig.get("long_hands") else None)
+        gp_transitions.record(rig, rig.name.split("_Rig")[0], grey_moves.moves(rig) if rig.get("long_hands") else gp_transitions.moves_of(rig))
 
 
 def key_pressed(rig, name, frames):
     """Key the shape of pressed skirts and coats on a track of each clip's own name (the export puts them together): in every clip, 0 where it is not
     pressed, so that an engine going from one clip to another cannot leave it on."""
-    values = [gp_transitions.pressed(name, gp_clips.clip_time(name, frame, frames), "tail_line" in rig) for frame in range(1, frames + 2)]
+    values = [gp_transitions.pressed(name, gp_clips.clip_time(name, frame, frames), "tail_line" in rig, "back_up" in rig) for frame in range(1, frames + 2)]
     for obj in rig.children:
         keys = obj.type == "MESH" and obj.data.shape_keys
         if not keys:

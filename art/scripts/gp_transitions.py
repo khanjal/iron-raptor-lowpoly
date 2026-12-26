@@ -424,6 +424,10 @@ def _smoothed(found, parts, ramp):
 
 def play(rig, t, gp, move):
     """Pose the rig at t (0..1) of a move."""
+    if "back_up" in rig and move.start == "Sit":
+        move, t = SIT_DOWN, 1.0 - t                    # gets up as it sat down, run backwards
+    if "tail_line" in rig and move.end == "Sit":
+        move = move._replace(hands=TAIL_HANDS)
     fit = gp_seat.fit(rig, gp)
     behind = fit["offset"] / rig.scale.x if fit else 0.0
     ends = _snapshot(rig, gp, move.start, behind), _snapshot(rig, gp, move.end, behind)
@@ -446,11 +450,21 @@ def play(rig, t, gp, move):
 
 
 TAIL_OUT = 0.35             # seconds a tail takes to swing aside, or back
+TAIL_HANDS = ((0.1, 0.0), (0.65, 1.0), (1.6, 1.0))      # sitting down, their hands go to the thighs sooner: hanging, a forearm is where the tail goes
 
 
-def pressed(clip, t, tail=False):
+def moves_of(rig):
+    """MOVES as this rig makes them, for record()."""
+    if "back_up" not in rig:
+        return MOVES
+    return {**MOVES, "StandUp": STAND_UP._replace(events={"off": round(SIT_DOWN.seconds - SIT_DOWN.events["seat"], 2)})}
+
+
+def pressed(clip, t, tail=False, back_up=False):
     """How flat the seat of a skirt or coat is at t (0..1) of a clip. tail: of one with a tail, which the same shape swings aside before the hips are
-    anywhere near the chair, and brings back once they have left it."""
+    anywhere near the chair, and brings back once they have left it. back_up: of one who gets up as it sat down, backwards."""
+    if back_up and clip == "StandUp":
+        clip, t = "SitDown", 1.0 - t
     if clip in MOVES:
         move = MOVES[clip]
         if tail:

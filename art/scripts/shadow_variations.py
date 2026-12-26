@@ -231,8 +231,13 @@ def cowl(body):
     body.folded = (len(c.faces), len(HOOD) - 1, 2 * len(HOOD[0]) - 2)
     c.loft([mirrored(row) for row in HOOD], lambda band, _s: ("void", "tip", "cloth", "cloth", "cloth", "cloth")[band], hood_weights)
     throat(c)
+    start = len(c.verts)
     mantle(c)
+    body.marks.setdefault("seat_trails", set()).update(i for i in range(start, len(c.verts)) if c.verts[i].y > .15)     # its flap down the back
+    start = len(c.verts)
     robe(c)
+    # the back of the robe over the hips goes in front of a backrest
+    body.marks.setdefault("seat_trails", set()).update(i for i in range(start, len(c.verts)) if c.verts[i].z > 1.0 and c.verts[i].y > 0)
     for side, sgn in SIDES:
         sleeve(c, side, sgn, [(.17, .064, 1.436, .074, .070), (.23, .067, 1.441, .074, .072), (.42, .072, 1.441, .066, .064), (.56, .086, 1.439, .090, .080),
                               (.680, .118, 1.436, .118, .100)], tears=((1, .1, .15), (.5, -.8, .10), (.5, .85, .11)))
@@ -502,6 +507,8 @@ def assemble(key, coll):
     if body.skirted:
         rig["skirted"] = True
     rig["soft_seat"] = True
+    if key == "wick":
+        rig["back_up"] = True                  # its hips stand hardly higher than they sit: rising has nowhere to go, so it gets off as it got on
     mesh = body.s.make(pid, coll, body.unseen)
     seat_marks(rig, mesh, body)
     quadruped_rig.bind(mesh, rig)
