@@ -104,7 +104,8 @@ class Body:
         of_faces = [_marked(rig, name)[self.faces].all(axis=1).repeat(len(self.shares)) for name in (TRAILS, HEMS)]
         self.trails, self.hems = of_faces          # points of capes and drapes, which the chair does not stand clear of, and of long skirts
         self.tail = _marked(rig, seat_tail.MARK)[self.faces].all(axis=1).repeat(len(self.shares))
-        self.loose = self.trails | self.hems | self.tail      # all loose cloth, and a tail: not what one sits by
+        hung = _marked(rig, seat_strips.HANG)[self.faces].all(axis=1).repeat(len(self.shares))     # a sleeve's tatters: no arm is steered by them
+        self.loose = self.trails | self.hems | self.tail | hung   # all loose cloth, and a tail: not what one sits by
         lead = np.array([self.skin.names[i] if i < len(self.skin.names) else "" for i in self.skin.dominant])
         corner = self.shares.argmax(axis=1)
         self.lead = lead[self.faces[:, corner]].ravel()
