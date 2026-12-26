@@ -181,10 +181,10 @@ def _leg(rig, legs, m, sp, s, foot):
         middle, ankle = top + _direction(a, math.sqrt(max(1e-9, l1 * l1 - (info["rest"][1].x - info["rest"][0].x) ** 2))), planted.copy()
         middle.x = info["rest"][1].x + top.x - info["rest"][0].x
     ankle.z += _units(rig, s[f"{foot}_lift"] * step - s[f"{foot}_drop"] * w)
-    mid = (top + ankle) / 2
-    pole = middle - mid
-    if pole.length < 1e-4:
-        pole = Vector((0.0, 1.0 if hind else -1.0, 0.0))
+    # a knee bends forward and a hock back of the line from the leg's top to its hoof, however that line points (a straight leg must not choose)
+    line = (ankle - top).normalized()
+    pole = Vector((0.0, line.z, -line.y)) * (-1.0 if hind else 1.0)
+    pole.x = (middle - (top + ankle) / 2).x / (l1 if l1 > 0 else 1.0)
     parent = rig.pose.bones[upper].parent                       # plant() reads the pole as at rest, turned with the hips or chest
     carried = parent.matrix.to_3x3().normalized() @ parent.bone.matrix_local.to_3x3().normalized().inverted()
     pole = carried.inverted() @ pole
@@ -505,9 +505,19 @@ def _clear_rest(legs, s):
     return found
 
 
+def _held_near(s, start, step):
+    """Keep the corrections small: a few centimetres and degrees from what the keys ask, so that one key cannot fly off from the next."""
+    for name, most in (("fd", 0.1 * step), ("hd", 0.1 * step), ("neck", 20.0), ("tail0", 30.0), ("tail1", 30.0)):
+        s[name] = min(max(s[name], start[name] - most), start[name] + most)
+    for foot in FEET:
+        for name in ("rise", "lift"):
+            s[f"{foot}_{name}"] = min(s[f"{foot}_{name}"], start[f"{foot}_{name}"] + 0.1)
+
+
 def _clear(rig, sp, s, missed):
     """Posed, a part may be a little under the floor between two good poses, or a hoof out of reach: put that right and pose again. Changes s."""
     legs = gallop.legs_of(rig)
+    start = dict(s)
     for turn in range(24):
         found = _clear_legs(legs, sp, s, missed, turn > 5)
         found = _clear_rest(legs, s) or found
@@ -517,6 +527,7 @@ def _clear(rig, sp, s, missed):
                 return
             s["fd"] -= under
             s["hd"] -= under
+        _held_near(s, start, sp["step"])
         kit.reset(rig)
         missed = build(rig, sp, s)
 
