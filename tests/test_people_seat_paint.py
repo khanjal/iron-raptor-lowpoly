@@ -20,7 +20,7 @@ AROUND = [(math.sin(math.radians(a)), math.cos(math.radians(a))) for a in range(
 SHOWN = .0010               # square metres of such paint that may come into view on one side
 ALIKE = {"cream": "paper"}  # the two stripes of the Robed One's gown and drape: one cloth, whichever of them ends up over the other
 NORDICS = [f"GP_Nordic_{n:02}" for n in range(1, 10)]
-MORE = {"GP_Nordic_04": .0013,        # the robe's own green settling onto the seat where nothing was: no other colour (12 cm2)
+MORE = {"GP_Nordic_04": .0013,        # the robe's own greens settling onto the seat, nearly all where nothing was (12 cm2)
         "GP_Nordic_09": .0015}        # the coat's hem moves forward of the seat and its own white shows where the blue hem was (14 cm2)
 DRAWN = .010                # metres the pressing moves a face that it draws into view; a leg that a lifted skirt uncovers stays where it is
 MOMENTS = (("Sit", 0.0), ("SitDown", .55), ("SitDown", .75), ("StandUp", .35))         # clips and how far through them
@@ -110,8 +110,8 @@ class SeatPaint(unittest.TestCase):
         self.assertGreater(after, .9 * before)
 
     def test_no_hidden_paint_comes_into_view_sitting(self):
-        """The Greys and the Nordics so far: GP_FarmerSpouse_01 still has the fault, GP_FbiAgentF_01 slightly (NOTES.md)."""
-        for pid in [*GREYS, *NORDICS]:
+        """The Greys, the Nordics and the farmer's spouse so far: GP_FbiAgentF_01 still has the fault slightly (NOTES.md)."""
+        for pid in [*GREYS, *NORDICS, "GP_FarmerSpouse_01"]:
             model = Skinned(ROOT / "site" / "models" / f"{pid}.glb", 0)
             model.mesh_number = 0
             for (clip, part, side), area in uncovered(model).items():
