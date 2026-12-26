@@ -18,7 +18,7 @@ def build(key):
     pid = own.CAST[key][0] if own else kit_people.RECIPES[key]["id"]
     coll = common.fresh_collection(pid)
     rig = own.assemble(key, coll)[1] if own else kit_people.build_into(key, coll)
-    for clip, made in {**gp_clips.CLIPS, **({} if own else gp_clips.SLEEP)}.items():          # only these people have a bed's clips
+    for clip, made in {**gp_clips.CLIPS, **({} if own or pid.endswith("_Test") else gp_clips.SLEEP)}.items():          # only these people have a bed's clips, and no test recipe
         fresh_people.key_clip(rig, clip, *made)
     path = f"Assets/Art/Global/People/{pid}.fbx"
     common.export_fbx(coll, path, rigged=True)
