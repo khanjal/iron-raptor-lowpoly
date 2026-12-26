@@ -488,7 +488,7 @@ def pressed(clip, t, back_up=False):
     if clip in MOVES:
         move = MOVES[clip]
         return curve(t * move.seconds, list(move.pressed))
-    return 1.0 if clip == "Sit" else 0.0
+    return 1.0 if clip in ("Sit", "LieDown", "Sleep", "GetUp") else 0.0      # sitting and lying (gp_lie.py)
 
 
 def clips(gp):

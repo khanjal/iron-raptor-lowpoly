@@ -12,7 +12,7 @@ from pathlib import Path
 MODELS = Path(__file__).resolve().parents[1] / "site" / "models"
 ROTATION = 0.001                                                     # 1 - |dot| of the two quaternions (about 5 degrees); the original glitches were 0.007 to 0.4
 TRANSLATION = 0.001                                                  # metres
-ONCE = ("SitDown", "StandUp", "LieDown")                             # played once, from one pose to another
+ONCE = ("SitDown", "StandUp", "LieDown", "GetUp")                             # played once, from one pose to another
 # Clips that are not loops: {GLB: clips}. The first-person hands come up from being put away (Raise) and go back there (Lower).
 ONE_SHOT = {f"FP_Grey_0{n}.glb": ("Raise", "Lower") for n in range(1, 7)}
 
