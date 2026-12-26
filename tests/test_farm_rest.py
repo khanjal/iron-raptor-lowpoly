@@ -20,7 +20,7 @@ from tests.test_dog_rest import head_sinks, part, same_pose  # noqa: E402
 
 FARM = tuple(f"GN_{name}_faceted_01" for name in ("Cow", "Horse", "Goat", "Sheep", "Pig"))
 CLIPS = ("LieDown", "Sleep", "GetUp")
-SECONDS = {"Cow": (3.6, 7.0, 3.8), "Horse": (3.4, 7.0, 4.4), "Goat": (2.4, 7.0, 2.9), "Sheep": (2.4, 7.0, 2.9), "Pig": (2.6, 7.0, 3.0)}
+SECONDS = {"Cow": (3.6, 7.0, 3.8), "Horse": (3.4, 7.0, 4.6), "Goat": (2.4, 7.0, 2.9), "Sheep": (2.4, 7.0, 2.9), "Pig": (2.6, 7.0, 3.0)}
 RATE = 60
 SINK = 0.002                   # metres a part may go under the floor
 TOUCH = 0.012                  # metres: the breast, the belly and the muzzle are this near it asleep
