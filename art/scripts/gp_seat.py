@@ -64,7 +64,7 @@ UNFOLD_GRID, UNFOLD_WALLS = 0.004, 0.016                             # metres be
 ARM_LED = ("lowerarm", "hand", "thumb", "index", "middle", "ring", "pinky")     # arms and hands: not cloth the rays look for
 UNFOLD_STEPS = (0.04, 0.02, 0.01, 0.005)                             # metres a corner is moved at a time
 UNFOLD_WAYS = np.array([(x, y, z) for x in (-1, 0, 1) for y in (-1, 0, 1) for z in (-1, 0, 1) if x or y or z], float)
-PALM_ON = 0.002                        # metres a long hand's lowest palm point lies over what is straight below it
+PALM_ON = 0.004                        # metres a long hand's lowest palm point lies over what is straight below it
 CURLS = (-35.0, 25.0)                  # degrees a finger of a long hand may be straightened or bent to come down on what is under it
 BEYOND_KNUCKLE = (0.0, 70.0)           # and degrees its end may be bent further, past the knuckle's segment
 FINGER_ON = 0.0025                     # metres the lowest point of such a finger lies over it
@@ -653,7 +653,9 @@ def _curl(rig, gp, found, body, which):
         return float(over.min()) if len(over) else np.inf
 
     deepest = min(ROOT_DEEP, gap((0.0, 0.0), root))                   # the root is the palm's: no deeper for the bend than it is without
-    base = _most(lambda bend: gap((bend, 0.0), rest) >= FINGER_ON and gap((bend, 0.0), root) >= deepest, CURLS)
+    base = 0.0                                    # (a thumb's root runs along the thigh's top, so only its end comes down)
+    if digit != "thumb":
+        base = _most(lambda bend: gap((bend, 0.0), rest) >= FINGER_ON and gap((bend, 0.0), root) >= deepest, CURLS)
     return base, _most(lambda more: gap((base, more), end) >= FINGER_ON, BEYOND_KNUCKLE)
 
 

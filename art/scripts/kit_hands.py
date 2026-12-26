@@ -122,7 +122,7 @@ POSES = {
                  **{name: finger((34, 92, 138)) for name in FINGERS}}),
     "grip_grey": (0, {"thumb": [Vector((.62, -.30, -.72)), Vector((.62, .20, -.76)), Vector((.40, .55, -.73))],      # the Greys' cage hand: the same hold,
                       **{name: finger((42, 78, 146)) for name in FINGERS}}),                                               # its bend shared so no root folds
-    "lie_grey": (0, {"thumb": [Vector((.78, -.62, .34)), Vector((.66, -.75, .30)), Vector((.55, -.83, .26))], "index": finger((2, 6, 12), -4),
+    "lie_grey": (0, {"thumb": [Vector((.76, -.62, .42)), Vector((.66, -.75, .24)), Vector((.55, -.83, .10))], "index": finger((2, 6, 12), -4),
                      "middle": finger((2, 6, 12), -1), "ring": finger((3, 7, 14), 3), "pinky": finger((4, 9, 16), 7)}),      # flat, lying on a lap
     "relaxed": (0, {"thumb": [Vector((.74, -.62, -.26)), Vector((.76, -.50, -.41)), Vector((.72, -.40, -.56))], "index": finger((12, 32, 48), -3),
                     "middle": finger((15, 37, 55), -1), "ring": finger((18, 42, 62), 3), "pinky": finger((21, 47, 68), 6)}),
