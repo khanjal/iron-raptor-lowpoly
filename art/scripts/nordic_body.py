@@ -22,6 +22,7 @@ import common
 import fresh_people
 import gp_clips
 import humanoid_rig
+import kit_people
 import lie_body
 import quadruped_rig
 from fresh_mesh import blend, ellipse
