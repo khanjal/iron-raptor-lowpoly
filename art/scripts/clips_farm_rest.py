@@ -32,7 +32,7 @@ BREATHS = 2
 SPECIES = {
     # fold: per leg (dx of the middle joint from the leg's top, m; dx of the hoof from the middle joint, m; the lower bone's angle from straight
     # down, positive forward). The upper bone's angle is whatever puts the middle joint on the floor.
-    "cow": {"step": 1.0, "seconds": (3.6, 7.0, 3.8), "hind": {"LH": (35.0, 0.85, 0.95), "RH": (35.0, 0.95, 1.05)}, "udder_forward": 0.12, "udder_out": 0.22, "level": 0.065, "order": "cattle", "roll": 18.0, "back": 0.0, "knee": 0.075, "hock": 0.03,
+    "cow": {"step": 1.0, "seconds": (3.6, 7.0, 3.8), "hind": {"LH": (35.0, 0.85, 0.95), "RH": (35.0, 0.95, 1.05)}, "udder_forward": 0.12, "udder_out": 0.22, "level": 0.065, "order": "cattle", "roll": 15.5, "back": 0.0, "knee": 0.075, "hock": 0.03,
             "fold": {"LF": (0.0, 0.02, -97.0), "RF": (0.01, -0.02, -97.0), "LH": (-0.07, -0.08, 94.0), "RH": (-0.17, -0.05, 96.0)},
             "gaze": -52.0, "split": 0.55, "yaw": -23.0, "udder": True, "breath": 0.016},
     "horse": {"step": 1.1, "seconds": (3.4, 7.0, 4.6), "hind": {"LH": (35.0, 0.85, 0.95), "RH": (35.0, 0.95, 1.05)}, "order": "horse", "roll": 14.0, "back": 0.0, "knee": 0.06, "hock": 0.075,
@@ -109,6 +109,7 @@ def measures(rig):
 # keyed and they do not key it, so they pose every vertex as before.
 
 SHIN = "HindShin_{}"
+INFLUENCES = 4                          # the bones a point can follow in a GLB
 STIFLE = 0.14                  # how far forward of the hip-to-hock line the stifle stands, as a share of that line
 SPLIT = (0.3, 0.35)            # along hip to hock, where the thigh's weights start going to the shin, and over how much of it
 
@@ -146,6 +147,8 @@ def _share_weights(obj, to_rig, side, hip, axis):
             continue
         along = (to_rig @ v.co - hip).dot(axis) / axis.length_squared
         share = min(1.0, max(0.0, (along - SPLIT[0]) / SPLIT[1]))
+        if sum(g.weight > 0.0 for g in v.groups) >= INFLUENCES:
+            share = round(share)            # no room for one more bone: the export would drop another, and every clip would move the point
         upper.add([v.index], weight * (1.0 - share), "REPLACE")
         shin.add([v.index], weight * share, "REPLACE")
 
