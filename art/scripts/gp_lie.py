@@ -14,6 +14,8 @@ it gets there and back. Both are measured from the rig's own meshes, so another 
 
 import json
 import math
+import os
+import time
 
 import bpy
 import numpy as np
@@ -34,6 +36,8 @@ LOOP = 7.0                      # seconds
 SECONDS = {"LieDown": lie_moves.SECONDS, "GetUp": lie_moves.SECONDS}      # the moves, played once
 NAMES = ("LieDown", "Sleep", "GetUp")
 DATA = common.REPO / "art" / "data" / "lie_moves.json"
+RECIPES = common.REPO / "art" / "data" / "lie_recipes.json"     # per model id and move: the trial and the planted hand that the search found
+SEARCH = "LIE_SEARCH"           # set in the environment (build_site_assets.py --search-lie), the recipes are searched for anew
 SOLVED = {}                     # {rig name: Solved}: worked out once a rig, asked for at every key
 
 
@@ -43,6 +47,7 @@ class Solved:
 
     def __init__(self, rig, gp):
         self.mark = rig.as_pointer()
+        self.who = rig.name.split("_Rig")[0]
         self.person = person(rig, gp)
         self.lie = lie_sleep.sleeping(self.person)
         self.moves = {}
@@ -54,8 +59,28 @@ class Solved:
 
     def move(self, name):
         if name not in self.moves:
-            self.moves[name] = lie_moves.move(self.person, name, self.lie, self.asleep())
+            kept = _recipes().get(self.who, {}).get(name)
+            if os.environ.get(SEARCH):
+                kept = None
+            elif not kept:
+                print(f"{self.who} {name}: no recorded recipe, searching for one (slow)", flush=True)
+            began = time.time()
+            self.moves[name], found = lie_moves.move(self.person, name, self.lie, self.asleep(), kept)
+            print(f"{self.who} {name}: {'made from its recipe' if kept else 'searched'} in {time.time() - began:.0f} s", flush=True)
+            if not kept:
+                _keep(self.who, name, found)
         return self.moves[name]
+
+
+def _recipes():
+    return json.loads(RECIPES.read_text(encoding="utf-8")) if RECIPES.exists() else {}
+
+
+def _keep(who, name, recipe):
+    """Write a searched recipe into art/data/lie_recipes.json."""
+    data = _recipes()
+    data.setdefault(who, {})[name] = recipe
+    RECIPES.write_text(json.dumps(data, indent=1, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
 
 
 def solved(rig, gp):
