@@ -10,13 +10,16 @@ such poses.
 
 import math
 
+import bpy
 from mathutils import Matrix, Quaternion, Vector
+from mathutils.bvhtree import BVHTree
 
 import clip_gallop as gallop
 import clip_kit as kit
 import clips_wild
 
 TRUNK = ("Hips", "Spine", "Chest")
+TAIL_STIR = 14.0                         # degrees the tip of a sitting cat's tail stirs either way
 BRISKET = ("Chest", "Neck1")             # the foot of the neck is the front of the chest's skin
 TAIL = ("Tail1", "Tail2", "Tail3")
 FRONT = ("LF", "RF")
@@ -172,6 +175,76 @@ def lids(rig, shut):
     kit.update()
 
 
+# ===== the tail beside the legs ====================================================================================
+
+def _faces(obj, mesh, starts):
+    """The mesh's faces whose every point follows a bone named in `starts` more than any other."""
+    names = [group.name for group in obj.vertex_groups]
+    lead = [names[max(v.groups, key=lambda g: g.weight).group] if v.groups else "" for v in mesh.vertices]
+    return [list(face.vertices) for face in mesh.polygons if all(lead[i].startswith(starts) for i in face.vertices)]
+
+
+def _crossing(rig):
+    """Whether a face of the tail and one of a hind lower leg or paw cross, as posed now."""
+    graph = bpy.context.evaluated_depsgraph_get()
+    for obj in (o for o in rig.children_recursive if o.type == "MESH"):
+        posed = obj.evaluated_get(graph)
+        mesh = posed.to_mesh()
+        points = [v.co.copy() for v in mesh.vertices]
+        tail, legs = (_faces(obj, mesh, starts) for starts in (("Tail",), ("HindLower", "HindFoot")))
+        posed.to_mesh_clear()
+        if tail and legs and BVHTree.FromPolygons(points, tail).overlap(BVHTree.FromPolygons(points, legs)):
+            return True
+    return False
+
+
+def _swing_tail(rig, angle):
+    """The tail past its first bone turned about the vertical."""
+    if angle:
+        _lift(rig, ("Tail2",), angle, (0.0, 0.0, 1.0))
+
+
+def _clear_of_legs(rig, sign, spread=(0.0,)):
+    """The smallest swing to `sign`'s side (radians) with which the tail crosses no hind leg, also `spread` either way of it; None if none does."""
+    held = _held(rig)
+    for step in range(31):
+        angle = sign * math.radians(3.0 * step)
+        clear = True
+        for more in spread:
+            _restore(rig, held)
+            _swing_tail(rig, angle + more)
+            clear = clear and not _crossing(rig)
+        _restore(rig, held)
+        if clear:
+            return angle
+    return None
+
+
+def _tail_past_legs(rig, poses, reach):
+    """Swing the tail, by an amount smoothed over the clip, wherever it would pass through a hind leg; all to the one side that needs the least."""
+    needs = {}
+    for sign in (1.0, -1.0):
+        found = []
+        for pose in poses:
+            _wear(rig, pose)
+            angle = _clear_of_legs(rig, sign)
+            if angle is None:
+                break
+            found.append(abs(angle))
+        else:
+            needs[sign] = found
+    if not needs:
+        raise ValueError(f"{rig.name}: the tail passes through a hind leg whichever way it is swung")
+    sign = min(needs, key=lambda s_: sum(needs[s_]))
+    if not any(needs[sign]):
+        return
+    for k, angle in enumerate(_smoothed(needs[sign], reach)):
+        if angle > 0.0:
+            _wear(rig, poses[k])
+            _swing_tail(rig, sign * angle)
+            poses[k] = _pose_of(rig)
+
+
 # ===== sitting ====================================================================================================
 
 def _draw_in(rig, name, share):
@@ -241,6 +314,11 @@ def sit(rig, p=SIT):
     _put(rig, "Neck2", _frame(0.0, p["neck"][1], 0.0))
     _put(rig, "Head", _frame(0.0, p["head"], 0.0))
     _lay_tail(rig, legs, p["tail"])
+    stir = math.radians(TAIL_STIR)
+    found = [a for a in (_clear_of_legs(rig, sign, (-stir, 0.0, stir)) for sign in (1.0, -1.0)) if a is not None]
+    if not found:
+        raise ValueError(f"{rig.name}: no way round the hind paw for the sitting tail")
+    _swing_tail(rig, min(found, key=abs))
 
 
 # ===== asleep =====================================================================================================
@@ -672,6 +750,7 @@ def moving(rig, clip):
         _level(rig, legs, poses, legs.feet[foot]["chain"], reach)
     for i in (2, 1, 0):
         _clear(rig, legs, poses, TAIL[i:], reach)
+    _tail_past_legs(rig, poses, reach)
     return poses
 
 
@@ -691,7 +770,7 @@ def sit_loop(rig, t):
     legs = gallop.legs_of(rig)
     _wear(rig, _keys(rig)["sit"][0])
     _breathe(rig, 0.012 * legs.length * (0.5 - 0.5 * math.cos(6 * math.pi * t)))
-    for name, share, lag in (("Tail2", 3.0, 0.0), ("Tail3", 14.0, 0.9)):      # the tip of the tail stirs on the floor
+    for name, share, lag in (("Tail2", 3.0, 0.0), ("Tail3", TAIL_STIR - 3.0, 0.9)):      # the tip of the tail stirs on the floor
         kit.turn(rig, name, z=share * math.sin(2 * math.pi * t - lag) * math.sin(math.pi * t) ** 2)
     kit.turn(rig, "Head", z=3.0 * math.sin(2 * math.pi * t))
     kit.turn(rig, "Ear_R", z=-18.0 * _flick(t, 0.62))
