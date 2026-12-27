@@ -1,0 +1,216 @@
+"""Measurements of the cats' resting clips (Sit, LieDown, Sleep, GetUp) on the exported GLBs, for tests/test_cat_rest.py and test_cat_rest_rest.py.
+One pass over every key of a cat: where each point of its skin is, which paws stand, what carries the body, and how much of a leg is in the trunk.
+glTF axes: +y up, +z the cat's front. Standard library only."""
+
+import functools
+import json
+import math
+
+from fastskin import Skinning
+from peoplerig import ROOT, Skinned, surfaces
+
+CATS = tuple(f"GN_Cat{coat}_faceted_01" for coat in ("Black", "Calico", "Grey", "Kitten", "Orange", "Siamese", "Tabby", "Tuxedo"))
+SECONDS = {"Sit": 5.0, "LieDown": 4.8, "Sleep": 7.0, "GetUp": 5.4}
+ONCE = ("LieDown", "GetUp")
+LEGS = {foot: tuple(f"{end}{piece}_{foot[0]}" for piece in ("Upper", "Lower", "Foot"))
+        for foot, end in (("LF", "Front"), ("RF", "Front"), ("LH", "Hind"), ("RH", "Hind"))}
+FRONT, HIND = ("LF", "RF"), ("LH", "RH")
+TRUNK = ("Hips", "Spine", "Chest")
+LYING = ("Hips", "Spine", "Chest")        # a cat that lies on one of these is carried by it, front and back
+FOLDED = ("HindUpper_L", "HindUpper_R", "HindLower_L", "HindLower_R")          # and by a hind leg folded flat under it, at the back
+ENDS = {"front": (FRONT, LYING), "hind": (HIND, LYING + FOLDED)}
+GROWN = 0.2                     # metres: the height of a grown cat's shoulder joint; a smaller cat's limits are smaller by as much
+SOLE = 0.0015                   # metres: the points of a paw this near the floor at rest are its sole
+TIPPED = 0.015                  # metres (grown): no point of a planted sole is higher: flat to about 12 degrees
+TOUCH = 0.001                   # metres: a point of a sole this near the floor presses on it
+RESTS = 0.003                   # metres: a body this near the floor lies on it
+APART = 0.01                    # metres (grown): a paw set down this far from where it stood has taken a step
+LOOPS = 6                       # every so many keys of Sit and Sleep the insides are looked at (in the two moves: at every key)
+
+GLB = ROOT / "site" / "models"
+ASSETS = {a["id"]: a for a in json.loads((ROOT / "site" / "manifest.json").read_text(encoding="utf-8"))["assets"] if a["id"] in CATS}
+
+
+class Solid:
+    """A closed skin, its triangles sorted into columns along x, so that asking whether a point is in it is quick."""
+
+    CELLS = 14
+
+    def __init__(self, points, faces):
+        corners = [[points[i] for i in face] for face in faces]
+        self.low = [min(p[c] for t in corners for p in t) for c in range(3)]
+        self.high = [max(p[c] for t in corners for p in t) for c in range(3)]
+        self.size = [(self.high[c] - self.low[c]) / self.CELLS or 1.0 for c in range(3)]
+        self.columns = {}
+        for a, b, c in corners:
+            area = (b[1] - a[1]) * (c[2] - a[2]) - (c[1] - a[1]) * (b[2] - a[2])
+            if abs(area) < 1e-13:
+                continue
+            for row in self._cells(1, a[1], b[1], c[1]):
+                for column in self._cells(2, a[2], b[2], c[2]):
+                    self.columns.setdefault((row, column), []).append((a, b, c, area))
+
+    def _cell(self, axis, value):
+        return min(self.CELLS - 1, max(0, int((value - self.low[axis]) / self.size[axis])))
+
+    def _cells(self, axis, *values):
+        return range(self._cell(axis, min(values)), self._cell(axis, max(values)) + 1)
+
+    def holds(self, p):
+        """Whether the point is inside: a line from it along x comes out through the skin an odd number of times, both ways."""
+        if any(not low < c < high for c, low, high in zip(p, self.low, self.high)):
+            return False
+        x, y, z = p[0], p[1] + 1.3e-7, p[2] + 1.7e-7                # never exactly along an edge
+        left = right = 0
+        for a, b, c, area in self.columns.get((self._cell(1, y), self._cell(2, z)), ()):
+            u = ((y - a[1]) * (c[2] - a[2]) - (c[1] - a[1]) * (z - a[2])) / area
+            v = ((b[1] - a[1]) * (z - a[2]) - (y - a[1]) * (b[2] - a[2])) / area
+            if u >= 0.0 and v >= 0.0 and u + v <= 1.0:
+                if a[0] + u * (b[0] - a[0]) + v * (c[0] - a[0]) < x:
+                    left += 1
+                else:
+                    right += 1
+        return left % 2 == 1 and right % 2 == 1
+
+
+def fold(matrices, names, foot):
+    """Degrees between a foreleg and its paw, against how they are at rest (a turn about the leg's own length is no fold)."""
+    ways = []
+    for name in (LEGS[foot][0], LEGS[foot][2]):
+        down = [-row[1] for row in matrices[names.index(name)][:3]]          # where the matrix takes straight down
+        size = math.sqrt(sum(c * c for c in down))
+        ways.append([c / size for c in down])
+    return math.degrees(math.acos(max(-1.0, min(1.0, sum(a * b for a, b in zip(*ways))))))
+
+
+class Paw:
+    """What one paw does over a clip: how far it slips while it stands, and how high it is carried from one place to the next."""
+
+    def __init__(self, sole, size):
+        self.sole, self.size = sole, size
+        self.slip = self.most_slip = self.carried = 0.0
+        self.last, self.stood, self.steps = None, None, []
+
+    def key(self, points, stands):
+        """Take the next key; `stands`: the paw is on the floor and may carry weight."""
+        now = [points[i] for i in self.sole]
+        if not stands:
+            self.slip, self.last = 0.0, None
+            self.carried = max(self.carried, min(p[1] for p in now))
+            return
+        middle = [sum(p[c] for p in now) / len(now) for c in (0, 2)]
+        if self.last:
+            pressed = [math.dist(a, b) for a, b in zip(self.last, now) if a[1] < TOUCH and b[1] < TOUCH]
+            self.slip += min(pressed, default=0.0)
+            self.most_slip = max(self.most_slip, self.slip)
+        elif self.stood and math.dist(self.stood, middle) > APART * self.size:
+            self.steps.append(self.carried)
+        self.last, self.stood, self.carried = now, middle, 0.0
+
+
+class Worst:
+    """The highest value of each measurement and the key it was at."""
+
+    def __init__(self):
+        self.found = {}
+
+    def note(self, name, value, key):
+        if name not in self.found or value > self.found[name][0]:
+            self.found[name] = (value, key)
+
+
+class Cat:
+    """One cat's GLB and what is measured of it."""
+
+    def __init__(self, aid):
+        self.aid = aid
+        self.model = Skinned(GLB / f"{aid}.glb")
+        lead = self.model.lead
+        self.skin = Skinning(self.model.points, self.model.held, range(len(self.model.points)))
+        self.idle = self.place("Idle", 0)
+        self.size = min(1.0, self.model.at("FrontUpper_L")[1] / GROWN)
+        pieces = surfaces(self.model, lambda i: i)
+        self.trunk, self.head = self._faces(pieces, TRUNK), self._faces(pieces, ("Head",))
+        self.led = {bone: [i for i, name in enumerate(lead) if name == bone] for bone in set(lead)}
+        sit = self.place("Sit", 0)                                    # the top of a leg is in the trunk, standing and sitting: not counted
+        sockets = (self.idle, Solid(self.idle, self.trunk)), (sit, Solid(sit, self.trunk))
+        self.legs = {foot: [i for bone in LEGS[foot] for i in self.led[bone] if not any(solid.holds(points[i]) for points, solid in sockets)]
+                     for foot in LEGS}
+        head = Solid(self.idle, self.head)
+        self.neck = [i for bone in ("Neck1", "Neck2") for i in self.led[bone] if not head.holds(self.idle[i])]
+        self.limbs = {foot: [face for face in self.model.faces if all(lead[i] in LEGS[foot] for i in face)] for foot in LEGS}
+        self.soles = {foot: [i for i in self.led[LEGS[foot][2]] if self.idle[i][1] < SOLE] for foot in LEGS}
+
+    def _faces(self, pieces, bones):
+        """The triangles of the largest piece of skin that these bones lead."""
+        mine = max((p for p in pieces if self.model.lead[min(p)] in bones), key=len)
+        return [face for face in self.model.faces if face[0] in mine]
+
+    def place(self, clip, key):
+        return self.skin.place(self.model.model.pose(clip, key))
+
+    def low(self, points, bones):
+        return min(points[i][1] for bone in bones for i in self.led.get(bone, ()))
+
+    def stands(self, points, foot):
+        heights = [points[i][1] for i in self.soles[foot]]
+        return min(heights) < TOUCH and max(heights) < TIPPED * self.size
+
+    @functools.lru_cache(maxsize=None)
+    def measure(self, clip):
+        """{"worst": {what: (value, key)}, "slip": {paw: metres}, "steps": {paw: [how high each was]}, "first", "last": the skin's points,
+        "paws moved": metres any point of a paw is from where the clip began}."""
+        model, worst = self.model.model, Worst()
+        paws = {foot: Paw(self.soles[foot], self.size) for foot in LEGS}
+        before, first = [], None
+        feet = [i for bones in LEGS.values() for i in self.led[bones[2]]]
+        for key in range(model.keys(clip)):
+            matrices = model.pose(clip, key)
+            points = self.skin.place(matrices)
+            first = first or points
+            worst.note("paws moved", max(math.dist(first[i], points[i]) for i in feet), key)
+            low = min(p[1] for p in points)
+            worst.note("under the floor", -low, key)
+            worst.note("over the floor", low, key)
+            if len(before) == 2:
+                worst.note("jump", max(math.hypot(p - 2 * q + r, s - 2 * t + u, v - 2 * w + x)
+                                       for (p, s, v), (q, t, w), (r, u, x) in zip(*before, points)), key - 1)
+            before = [*before[-1:], points]
+            self._carried(points, paws, worst, key)
+            for foot in FRONT:
+                worst.note("wrist", fold(matrices, model.names, foot), key)
+            if clip in ONCE or key % LOOPS == 0:
+                self._insides(points, worst, key)
+        return {"worst": worst.found, "paws moved": worst.found["paws moved"][0], "slip": {foot: paw.most_slip for foot, paw in paws.items()}, "steps": {foot: paw.steps for foot, paw in paws.items()},
+                "first": first, "last": points}
+
+    def _carried(self, points, paws, worst, key):
+        """Who carries each end of the body. While the body lies on the floor the hind legs carry nothing: they may slide out as it rolls. A forepaw, and a
+        hind paw of a cat that stands, sits or tips over, may not move while any of it presses on the floor."""
+        lies = self.low(points, LYING) < RESTS
+        for end, (feet, bones) in ENDS.items():
+            carried = any(self.stands(points, foot) for foot in feet) or self.low(points, bones) < RESTS
+            worst.note(f"{end} end in the air", 0 if carried else 1, key)
+            for foot in feet:
+                down = min(points[i][1] for i in self.soles[foot]) < TOUCH
+                paws[foot].key(points, down and not (lies and foot in HIND))
+
+    def _insides(self, points, worst, key):
+        """How much of the legs, in percent of their points, is in the trunk, in the head or in each other."""
+        def share(which, solid):
+            return 100.0 * sum(solid.holds(points[i]) for i in which) / len(which)
+
+        trunk, head = Solid(points, self.trunk), Solid(points, self.head)
+        for foot in LEGS:
+            worst.note("front leg in the trunk" if foot in FRONT else "hind leg in the trunk", share(self.legs[foot], trunk), key)
+            worst.note("paw in the head", share(self.led[LEGS[foot][2]], head), key)
+            worst.note("leg in the head", share(self.legs[foot], head), key)
+        worst.note("neck in the head", share(self.neck, head), key)
+        for one, other in (HIND, HIND[::-1]):
+            worst.note("hind legs in each other", share(self.legs[one], Solid(points, self.limbs[other])), key)
+
+
+@functools.lru_cache(maxsize=1)
+def cat(aid):
+    """One cat at a time: every key of eight of them does not fit in a small computer's memory."""
+    return Cat(aid)

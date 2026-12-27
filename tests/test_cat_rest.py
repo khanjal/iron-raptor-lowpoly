@@ -1,7 +1,7 @@
-"""The cats' Sit, LieDown, Sleep and GetUp: they are there and each starts where the one before ends, nothing jumps, nothing goes under the floor,
-the sleeping cat lies on it, its eyes are shut, and the root stays where it is."""
+"""The cats' Sit, LieDown, Sleep and GetUp, measured at every key of the GLBs (tests/catrest.py): each starts where the one before ends, a paw that carries
+the cat stands still and one that steps is lifted, something carries both ends of the body, no leg goes through the body, no wrist folds up, nothing
+jumps. Lengths are for a grown cat; the kitten's are smaller by as much as it is. Every other cat: test_cat_rest_rest.py takes the others."""
 
-import json
 import math
 import sys
 import unittest
@@ -9,91 +9,113 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from fastskin import Skinning  # noqa: E402
-from peoplerig import ROOT, Skinned  # noqa: E402
+import catrest  # noqa: E402
+from catrest import CATS, ONCE, SECONDS  # noqa: E402
 
-CATS = tuple(f"GN_Cat{coat}_faceted_01" for coat in ("Black", "Calico", "Grey", "Kitten", "Orange", "Siamese", "Tabby", "Tuxedo"))
-SECONDS = {"Sit": 5.0, "LieDown": 3.8, "Sleep": 7.0, "GetUp": 4.8}
-ONCE = ("LieDown", "GetUp")
 RATE = 60                       # keys a second in the GLB
 SINK = 0.002                    # metres a part may go under the floor
-JUMP = 0.006                    # metres the speed of any point may change from one key to the next
+HOVER = 0.002                   # metres the lowest part of the cat may be over the floor
+JUMP = 0.006                    # metres the speed of any point of a grown cat may change from one key to the next
+SLIP = 0.002                    # metres a paw may move, all told, while it carries the cat (which paws do: catrest.Cat._carried)
+CLEAR, CLEAR_SMALL = 0.008, 0.005         # metres a step lifts the whole paw off the floor: a grown cat, the kitten
+IN_TRUNK = 5.0                  # percent of a hind leg's skin that may be in the trunk: where the thigh and the belly press together
+SHOULDER = 10.0                 # and of a foreleg's: it has no elbow, so a lifted paw pushes the top of the leg up into the chest
+IN_LEG = 8.0                    # percent of a hind leg's skin that may be in the other one, folded on each other
+IN_HEAD = 5.0                   # percent of a leg's skin that may be in the head resting on it, and none of a paw's
+WRIST = 90.0                    # degrees a foreleg's wrist may fold
 TOUCH = 0.01                    # metres: a part this near the floor rests on it
-HOVER = 0.01                    # metres the lowest part of the cat may be over the floor, in the middle of a move too
 STILL = 0.002
 SLIDE = 0.003                   # metres a resting paw may move
 
-ASSETS = {a["id"]: a for a in json.loads((ROOT / "site" / "manifest.json").read_text(encoding="utf-8"))["assets"] if a["id"] in CATS}
-
 
 class CatRest(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        cls.models = {aid: Skinned(ROOT / "site" / ASSETS[aid]["glb"]) for aid in CATS}
-        cls.placed = {}
-        for aid, model in cls.models.items():
-            skin = Skinning(model.points, model.held, range(len(model.points)))
-            for clip in SECONDS:
-                cls.placed[aid, clip] = [skin.place(model.model.pose(clip, key)) for key in range(model.model.keys(clip))]
+    HALF = 0
 
-    def same(self, first, second):
-        self.assertLessEqual(max(math.dist(a, b) for a, b in zip(first, second)), STILL)
-
-    def test_every_clip_is_there_and_lasts_as_said(self):
-        for aid in CATS:
+    def each(self, check):
+        """check(cat) for this module's cats, one cat in memory at a time."""
+        for aid in CATS[self.HALF::2]:
             with self.subTest(aid):
-                self.assertLessEqual(set(SECONDS), set(ASSETS[aid]["clips"]))
-                self.assertLessEqual(set(ONCE), set(ASSETS[aid].get("once", ())))
-                for clip, seconds in SECONDS.items():
-                    self.assertAlmostEqual((len(self.placed[aid, clip]) - 1) / RATE, seconds, delta=0.05)
+                check(catrest.cat(aid))
 
-    def test_each_clip_starts_where_the_one_before_ends(self):
-        for aid in CATS:
-            model = self.models[aid]
-            skin = Skinning(model.points, model.held, range(len(model.points)))
-            idle = skin.place(model.model.pose("Idle", 0))
-            with self.subTest(aid):
-                sit, down, sleep, up = (self.placed[aid, clip] for clip in SECONDS)
-                self.same(sit[-1], sit[0])
-                self.same(down[0], sit[0])
-                self.same(down[-1], sleep[0])
-                self.same(sleep[-1], sleep[0])
-                self.same(up[0], sleep[0])
-                self.same(up[-1], idle)
+    def limit(self, cat, what, most, clips=tuple(SECONDS)):
+        for clip in clips:
+            value, key = cat.measure(clip)["worst"][what]
+            self.assertLessEqual(value, most, f"{cat.aid} {clip} key {key}: {what}")
 
-    def test_nothing_jumps(self):
-        for aid in CATS:
-            for clip in SECONDS:
-                keys = self.placed[aid, clip]
-                with self.subTest(aid, clip=clip):
-                    worst = max(math.hypot(*(a - 2.0 * b + c for a, b, c in zip(p, q, r)))
-                                for first, second, third in zip(keys, keys[1:], keys[2:]) for p, q, r in zip(first, second, third))
-                    self.assertLessEqual(worst, JUMP)
+    def test_every_cat(self):
+        """One pass over each cat, all its checks as sub-tests, so that no cat is measured twice."""
+        checks = [getattr(self, name) for name in dir(self) if name.startswith("check_")]
+        self.assertGreater(len(checks), 10)
 
-    def test_the_cat_is_on_the_floor(self):
-        for aid in CATS:
-            for clip in SECONDS:
-                lows = [min(p[1] for p in points) for points in self.placed[aid, clip]]
-                with self.subTest(aid, clip=clip):
-                    self.assertGreaterEqual(min(lows), -SINK, "a part is under the floor")
-                    self.assertLessEqual(max(lows), HOVER, "nothing touches the floor")
+        def all_of_them(cat):
+            for check in checks:
+                with self.subTest(cat.aid, check=check.__name__):
+                    check(cat)
 
-    def test_asleep_the_hips_and_waist_lie_on_the_floor(self):
-        for aid in CATS:
-            model = self.models[aid]
-            for bone in ("Hips", "Spine"):
-                part = [i for i, lead in enumerate(model.lead) if lead == bone]
-                with self.subTest(aid, bone=bone):
-                    self.assertLessEqual(min(self.placed[aid, "Sleep"][0][i][1] for i in part), TOUCH)
+        self.each(all_of_them)
 
-    def test_resting_paws_do_not_slide(self):
-        for aid in CATS:
-            model = self.models[aid]
-            paws = [i for i, lead in enumerate(model.lead) if lead.startswith(("FrontFoot", "HindFoot"))]
-            for clip in ("Sit", "Sleep"):
-                keys = self.placed[aid, clip]
-                with self.subTest(aid, clip=clip):
-                    self.assertLessEqual(max(math.dist(keys[0][i], points[i]) for points in keys for i in paws), SLIDE)
+    def check_every_clip_is_there_and_lasts_as_said(self, cat):
+        asset = catrest.ASSETS[cat.aid]
+        self.assertLessEqual(set(SECONDS), set(asset["clips"]))
+        self.assertLessEqual(set(ONCE), set(asset.get("once", ())))
+        for clip, seconds in SECONDS.items():
+            self.assertAlmostEqual((cat.model.model.keys(clip) - 1) / RATE, seconds, delta=0.05)
+
+    def check_each_clip_starts_where_the_one_before_ends(self, cat):
+        def same(first, second, what):
+            self.assertLessEqual(max(math.dist(a, b) for a, b in zip(first, second)), STILL, what)
+
+        sit, down, asleep, up = (cat.measure(clip) for clip in SECONDS)
+        same(sit["last"], sit["first"], "Sit closes")
+        same(down["first"], sit["first"], "Sit to LieDown")
+        same(down["last"], asleep["first"], "LieDown to Sleep")
+        same(asleep["last"], asleep["first"], "Sleep closes")
+        same(up["first"], asleep["first"], "Sleep to GetUp")
+        same(up["last"], cat.idle, "GetUp to Idle")
+
+    def check_nothing_jumps(self, cat):
+        self.limit(cat, "jump", JUMP * cat.size)
+
+    def check_the_cat_is_on_the_floor(self, cat):
+        self.limit(cat, "under the floor", SINK)
+        self.limit(cat, "over the floor", HOVER)
+
+    def check_something_carries_each_end_of_the_body(self, cat):
+        self.limit(cat, "front end in the air", 0)
+        self.limit(cat, "hind end in the air", 0)
+
+    def check_paws_that_carry_stand_still(self, cat):
+        for clip in SECONDS:
+            for foot, slip in cat.measure(clip)["slip"].items():
+                self.assertLessEqual(slip, SLIP, f"{clip} {foot}")
+
+    def check_a_step_is_lifted(self, cat):
+        clear = CLEAR if cat.size == 1.0 else CLEAR_SMALL
+        for clip in ONCE:
+            for foot, steps in cat.measure(clip)["steps"].items():
+                self.assertTrue(steps, f"{clip} {foot} takes no step")
+                self.assertGreaterEqual(min(steps), clear, f"{clip} {foot}")
+
+    def check_no_leg_goes_through_the_body(self, cat):
+        self.limit(cat, "hind leg in the trunk", IN_TRUNK)
+        self.limit(cat, "front leg in the trunk", SHOULDER)
+        self.limit(cat, "hind legs in each other", IN_LEG)
+
+    def check_paws_legs_and_neck_against_the_head(self, cat):
+        self.limit(cat, "paw in the head", 0.0)
+        self.limit(cat, "leg in the head", IN_HEAD)
+        self.limit(cat, "neck in the head", cat.measure("Sleep")["worst"]["neck in the head"][0], ONCE)           # curled up it is drawn into the head
+
+    def check_no_wrist_folds_up(self, cat):
+        self.limit(cat, "wrist", WRIST)
+
+    def check_asleep_the_hips_and_waist_lie_on_the_floor(self, cat):
+        for bone in ("Hips", "Spine"):
+            self.assertLessEqual(cat.low(cat.measure("Sleep")["first"], (bone,)), TOUCH, bone)
+
+    def check_resting_paws_do_not_slide(self, cat):
+        for clip in ("Sit", "Sleep"):
+            self.assertLessEqual(cat.measure(clip)["paws moved"], SLIDE, clip)
 
 
 if __name__ == "__main__":

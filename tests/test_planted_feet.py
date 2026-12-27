@@ -21,6 +21,7 @@ STEP = 5                               # every so many keys of a long clip are l
 SHORT = 80                             # keys: a clip up to this long is looked at in full
 FEET = tuple(f"{end}Foot_{side}" for end in ("Front", "Hind") for side in "LR")
 UPPER_PAWS = ("FrontFoot_L never comes nearer the floor", "HindFoot_L never comes nearer the floor")
+UPPER_MOST = 0.015                     # metres over the floor of the cats' upper paws asleep: they lie on the lower ones, no more than a paw's thickness up
 STANDING = ("Idle", "Alert", "Graze", "Eat", "RearUp")
 LIFTED = {"RearUp": FEET[:2]}          # the feet that a standing clip does take off the floor
 KNOWN = {                              # legs that still cross in older clips: to be fixed in a change of its own, and taken off this list there
@@ -146,6 +147,8 @@ class PlantedFeet(unittest.TestCase):
                 with self.subTest(aid, clip=clip):
                     found = faults(model, clip)
                     if clip == "Sleep" and "_Cat" in aid:                 # curled, the upper paws lie on the lower ones and the chin
+                        low = {foot: height for foot, (height, _high) in soles(model, clip).items()}
+                        self.assertLessEqual(max(low["FrontFoot_L"], low["HindFoot_L"]), UPPER_MOST)
                         found = [fault for fault in found if not fault.startswith(UPPER_PAWS)]
                     if clip == "Sleep" and "_Dog" in aid:                 # asleep on its side, the upper paws lie on the lower ones
                         barrel = "Bulldog" in aid or "Dachshund" in aid     # the body rests on the thigh and holds this hind paw a little up
