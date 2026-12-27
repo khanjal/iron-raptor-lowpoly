@@ -54,7 +54,7 @@ TRIALS["GetUp"] += [(seconds, out, roll, FEW) for seconds in ((.9, 1.9), (1.1, 2
 CLEAR = (.022, .029)            # metres an arm may be in the trunk or the thigh for a trial to do: the first outfit, a thicker one
 IN_CLOTH = .009                 # and a hand in what is worn, a skirt or a lap too, or as deep as Sit or Sleep has it
 QUICK = .073                    # and a fingertip may go in one key
-FASTEST = .0749                 # metres a knee, an elbow, a wrist or an ankle may go in one key before the move is eased there
+LIMB_MOST = .0749               # metres a knee, an elbow, a wrist or an ankle may go in one key before the move is eased there
 SLID = .0048                    # and the palm may go while it is as near the bed as that, before it lifts and once it is down
 DRIFT = .02                     # how much worse than when it was recorded a recipe may measure (another machine's numbers)
 JOLT = .014                     # metres the speed of an elbow, a knee, a wrist or an ankle may change from one key to the next before the move is eased there
@@ -691,7 +691,7 @@ def _eased(person, poses, planted):
     for limb in LIMBS:
         held = planted if limb[2] == "hand_l" else np.zeros(len(poses), bool)
         for _ in range(40):
-            fast = _speeds(person, poses, limb) > (FASTEST if person.body.loose.any() else math.inf)
+            fast = _speeds(person, poses, limb) > (LIMB_MOST if person.body.loose.any() else math.inf)
             near = np.flatnonzero((_jolts(person, poses, limb) > JOLT) | fast)
             keys = sorted({k for at in near for k in range(at - EASED, at + EASED + 1) if 0 < k < COUNT and not held[k]})
             if not keys:

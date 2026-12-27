@@ -15,6 +15,7 @@ SAMPLES = 5             # points a side of each face of the body that cloth is l
 FALL = 1.6              # how steeply cloth falls beside what it lies on (rise over run)
 THIN = .12              # what is left of a point's distance from where it comes to rest, which keeps two walls apart
 UNDER = .004            # how far under the lying surface the flattest of it goes
+SPREAD = .007           # metres lower than that for what lies behind the body
 PRESS = .012            # and under the pillow's top, for what the head lies on
 LOCK = (.003, .004)     # how far over the skin the hair drawn forward lies on neck and chest, and how far beside them it keeps that height
 HANG = .10              # metres over which such hair comes to lie on what is under it, from BESIDE over the head's joint down: a lock beside the face falls
@@ -78,7 +79,8 @@ def shape(body, posed, bed, pillow, edge):
     # behind it: flat under it; hair: only what would be in the bed or the pillow is pressed out of it
     back = ~hair & ~front
     back &= floor > 0
-    goal[back, 2] = floor[back] + THIN * np.maximum(unpressed[back, 2] - floor[back], -.2)
+    # spread a little way into the mattress, so that the hand beside the body lies on a cape and not under its top
+    goal[back, 2] = floor[back] - SPREAD + THIN * np.maximum(unpressed[back, 2] - floor[back], -.1)
     low = hair & (unpressed[:, 2] < floor)
     goal[low, 2] = floor[low] + THIN * (unpressed[low, 2] - floor[low]) * .5
     # the locks, drawn forward: down onto the neck and chest, from under the head's joint on
