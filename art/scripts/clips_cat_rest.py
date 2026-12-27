@@ -475,7 +475,7 @@ def _ramp(t, keys):
     return keys[-1][1]
 
 
-def _pin(rig, legs, foot, place, turn, weight, last):
+def _pin(rig, legs, foot, place, turn, weight):
     """Hold the paw at `place` by `weight`: the whole leg swings about its top and lengthens or draws in there, so that its bend is kept."""
     if weight <= 0.0:
         return
@@ -489,16 +489,11 @@ def _pin(rig, legs, foot, place, turn, weight, last):
     top.matrix = at @ swing @ at.inverted() @ top.matrix
     kit.update()
     _move(rig, upper, want.normalized() * (want.length - (end.head - top.head).length))
-    # the way round from the paw as it is to the paw as held is kept from key to key: the short way changes sides at half a turn, and the paw would jump
+    # near half a turn apart the short way changes sides and the paw would jump: the hold fades out before that
     was = end.matrix.to_quaternion()
-    delta = turn @ was.inverted()
-    if delta.dot(last.get(foot, Quaternion())) < 0.0:
-        delta.negate()
-    last[foot] = delta
-    axis, angle = delta.to_axis_angle()
-    half = angle * weight / 2                 # by hand: mathutils would bring a turn past half round the short way again
-    part = Quaternion((math.cos(half), *(math.sin(half) * axis.normalized())))
-    held = (part @ was).to_matrix().to_4x4()
+    apart = math.degrees(2.0 * math.acos(min(1.0, abs(was.dot(turn)))))
+    share = weight * (1.0 - gallop.smooth((apart - 80.0) / 70.0))
+    held = was.slerp(turn, share).to_matrix().to_4x4()
     held.translation = end.head.copy()
     end.matrix = held
     end.scale = (1, 1, 1)
@@ -642,7 +637,7 @@ def _lid_share(clip, t):
     return 1.0 - gallop.smooth((t - 0.05) / 0.10)
 
 
-def _hold_paws(rig, legs, path, clip, t, last):
+def _hold_paws(rig, legs, path, clip, t):
     """The paws the plan holds at t, each on its curve and lifted while it steps."""
     plan = PLAN[clip]
     for foot in FRONT + HIND:
@@ -650,7 +645,7 @@ def _hold_paws(rig, legs, path, clip, t, last):
         for a, b in plan["step"].get(foot, ()):
             if a < t < b:
                 place.z += STEP_HEIGHT * legs.length * math.sin(math.pi * (t - a) / (b - a)) ** 2
-        _pin(rig, legs, foot, place, turn, _ramp(t, plan["pin"][foot]), last)
+        _pin(rig, legs, foot, place, turn, _ramp(t, plan["pin"][foot]))
 
 
 def moving(rig, clip):
@@ -671,11 +666,10 @@ def moving(rig, clip):
     for pose in poses:
         _wear(rig, pose)
         needed.append(max(0.0, -_low(rig, legs, list(TRUNK) + ["Neck1", "Head", "Neck2"])))
-    last = {}
     for k, up in enumerate(_smoothed(needed, reach)):
         _wear(rig, poses[k])
         _move(rig, "Hips", (0.0, 0.0, up))
-        _hold_paws(rig, legs, path, clip, k / count, last)
+        _hold_paws(rig, legs, path, clip, k / count)
         lids(rig, _lid_share(clip, k / count))
         poses[k] = _pose_of(rig)
     for foot in FRONT + HIND:
