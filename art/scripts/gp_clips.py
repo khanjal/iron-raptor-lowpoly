@@ -35,11 +35,14 @@ import kit_hands
 import humanoid_rig
 import quadruped_rig
 import gp_seat
+import seat_palms
+import seat_strips
+import seat_tail
 import gp_transitions
 import gp_lie
 import grey_moves
 import grey_seat
-for _m in (common, clip_kit, humanoid_rig, quadruped_rig, gp_seat, grey_seat, gp_transitions, grey_moves, gp_lie):
+for _m in (common, clip_kit, humanoid_rig, quadruped_rig, seat_tail, gp_seat, grey_seat, seat_palms, seat_strips, gp_transitions, grey_moves, gp_lie):
     importlib.reload(_m)
 
 FPS = 60                                           # every clip is keyed at the rate the GLBs are sampled at
@@ -145,6 +148,18 @@ def _curled(fit, sgn):
     return fit["curl"][sgn < 0] if fit and "curl" in fit else None
 
 
+def _sitting_feet(rig, fit):
+    """The feet of one sitting: where gp_seat.fit measured them, or out ahead under the thighs."""
+    thigh, _shin = leg_parts(rig)
+    for side in ("l", "r"):
+        ankle = rest_ankle(rig, side)
+        if fit:
+            ankle.y, ankle.z = -fit["ankle"][0] / rig.scale.x, fit["ankle"][1] / rig.scale.x
+        else:
+            ankle.y += 0.04 - thigh * math.sin(math.radians(SEAT_THIGH))
+        plant_foot(rig, side, ankle, fit["toe"] if fit else 0.0)
+
+
 def seated(rig, t):
     """Sitting upright on a chair SEAT_TOP high (gp_seat.fit measures how for each body): thighs forward, feet on the floor or hanging, the palms on
     the thighs, a breath."""
@@ -155,14 +170,7 @@ def seated(rig, t):
     scale = rig.scale.x
     low = seat_hip(rig).z - rig.data.bones["thigh_l"].head_local.z + (fit["lift"] / scale if fit else 0.0)
     turn(rig, "pelvis", z=0.8 * sway, shift=(0, 0.04, low))
-    thigh, _shin = leg_parts(rig)
-    for side in ("l", "r"):
-        ankle = rest_ankle(rig, side)
-        if fit:
-            ankle.y, ankle.z = -fit["ankle"][0] / scale, fit["ankle"][1] / scale
-        else:
-            ankle.y += 0.04 - thigh * math.sin(math.radians(SEAT_THIGH))
-        plant_foot(rig, side, ankle, fit["toe"] if fit else 0.0)
+    _sitting_feet(rig, fit)
     lean = fit["lean"] if fit else 0                          # forward, for the forearms to get past a belly
     turn(rig, "spine_01", x=0.5 * breath)                    # the lean is above the waist: the hem of a vest stays over the thighs
     turn(rig, "spine_02", x=0.6 * lean + 1.0 * breath)
@@ -172,8 +180,10 @@ def seated(rig, t):
         turn(rig, f"clavicle_{side}", y=sgn * 2.0 * breath)
         kit_hands.close(rig, sgn, rig.get("lap", "relaxed"), _curled(fit, sgn))
     for n, side in enumerate("lr"):
-        rise = 0.0 if rig.get("long_hands") else 0.003 * breath          # long ones lie flat on a lap that stays where it is
+        rise = 0.0 if rig.get("long_hands") or rig.get("flat_hands") else 0.003 * breath          # long ones lie flat on a lap that stays where it is
         gp_seat.lay_hand(rig, side, gp_seat.depths(rig)[n], breath=rise, place=fit["arm"][n] if fit else gp_seat.REST)
+    if fit:
+        seat_tail.pose(rig, 1.0, -fit["chair"])
 
 
 # where the wrists are with a crate held at the belly: out from the middle, ahead of the hip, over the hip joint

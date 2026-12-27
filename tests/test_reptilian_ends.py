@@ -58,7 +58,7 @@ class Ends(unittest.TestCase):
 def tails(model):
     """The tail's faces (none on the one without a tail)."""
     at = place(model)
-    return [p[1] for p in parts(model) if len({at[i] for i in p[0]}) == TAIL_PLACES and all(model.lead[i] == "pelvis" for i in p[0])]
+    return [p[1] for p in parts(model) if len({at[i] for i in p[0]}) == TAIL_PLACES and all(model.lead[i] == "pelvis" or model.lead[i].startswith("tail_") for i in p[0])]
 
 
 def deepest(model, pose, spots, faces, corners):

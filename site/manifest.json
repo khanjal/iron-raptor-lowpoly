@@ -111045,7 +111045,13 @@
     "CrouchCarry",
     "Carry",
     "CarryWalk",
-    "CarryOne"
+    "CarryOne",
+    "SitDown",
+    "StandUp"
+   ],
+   "once": [
+    "SitDown",
+    "StandUp"
    ],
    "gaits": {
     "Walk": {
@@ -111257,7 +111263,13 @@
     "CrouchCarry",
     "Carry",
     "CarryWalk",
-    "CarryOne"
+    "CarryOne",
+    "SitDown",
+    "StandUp"
+   ],
+   "once": [
+    "SitDown",
+    "StandUp"
    ],
    "gaits": {
     "Walk": {
@@ -111497,7 +111509,13 @@
     "CrouchCarry",
     "Carry",
     "CarryWalk",
-    "CarryOne"
+    "CarryOne",
+    "SitDown",
+    "StandUp"
+   ],
+   "once": [
+    "SitDown",
+    "StandUp"
    ],
    "gaits": {
     "Walk": {
@@ -111724,7 +111742,13 @@
     "CrouchCarry",
     "Carry",
     "CarryWalk",
-    "CarryOne"
+    "CarryOne",
+    "SitDown",
+    "StandUp"
+   ],
+   "once": [
+    "SitDown",
+    "StandUp"
    ],
    "gaits": {
     "Walk": {
@@ -112002,7 +112026,13 @@
     "CrouchCarry",
     "Carry",
     "CarryWalk",
-    "CarryOne"
+    "CarryOne",
+    "SitDown",
+    "StandUp"
+   ],
+   "once": [
+    "SitDown",
+    "StandUp"
    ],
    "gaits": {
     "Walk": {
@@ -112242,7 +112272,13 @@
     "CrouchCarry",
     "Carry",
     "CarryWalk",
-    "CarryOne"
+    "CarryOne",
+    "SitDown",
+    "StandUp"
+   ],
+   "once": [
+    "SitDown",
+    "StandUp"
    ],
    "gaits": {
     "Walk": {
@@ -112470,7 +112506,13 @@
     "CrouchCarry",
     "Carry",
     "CarryWalk",
-    "CarryOne"
+    "CarryOne",
+    "SitDown",
+    "StandUp"
+   ],
+   "once": [
+    "SitDown",
+    "StandUp"
    ],
    "gaits": {
     "Walk": {
@@ -112676,7 +112718,13 @@
     "CrouchCarry",
     "Carry",
     "CarryWalk",
-    "CarryOne"
+    "CarryOne",
+    "SitDown",
+    "StandUp"
+   ],
+   "once": [
+    "SitDown",
+    "StandUp"
    ],
    "gaits": {
     "Walk": {
@@ -112777,7 +112825,13 @@
     "CrouchCarry",
     "Carry",
     "CarryWalk",
-    "CarryOne"
+    "CarryOne",
+    "SitDown",
+    "StandUp"
+   ],
+   "once": [
+    "SitDown",
+    "StandUp"
    ],
    "gaits": {
     "Walk": {
@@ -112998,7 +113052,13 @@
     "CrouchCarry",
     "Carry",
     "CarryWalk",
-    "CarryOne"
+    "CarryOne",
+    "SitDown",
+    "StandUp"
+   ],
+   "once": [
+    "SitDown",
+    "StandUp"
    ],
    "gaits": {
     "Walk": {
@@ -113220,7 +113280,13 @@
     "CrouchCarry",
     "Carry",
     "CarryWalk",
-    "CarryOne"
+    "CarryOne",
+    "SitDown",
+    "StandUp"
+   ],
+   "once": [
+    "SitDown",
+    "StandUp"
    ],
    "gaits": {
     "Walk": {
@@ -113440,7 +113506,13 @@
     "CrouchCarry",
     "Carry",
     "CarryWalk",
-    "CarryOne"
+    "CarryOne",
+    "SitDown",
+    "StandUp"
+   ],
+   "once": [
+    "SitDown",
+    "StandUp"
    ],
    "gaits": {
     "Walk": {
@@ -113632,7 +113704,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2233,
+   "triangles": 2234,
    "size": [
     0.784,
     2.12,
@@ -113656,7 +113728,13 @@
     "CrouchCarry",
     "Carry",
     "CarryWalk",
-    "CarryOne"
+    "CarryOne",
+    "SitDown",
+    "StandUp"
+   ],
+   "once": [
+    "SitDown",
+    "StandUp"
    ],
    "gaits": {
     "Walk": {
