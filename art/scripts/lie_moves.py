@@ -691,7 +691,8 @@ def _eased(person, poses, planted):
     for limb in LIMBS:
         held = planted if limb[2] == "hand_l" else np.zeros(len(poses), bool)
         for _ in range(40):
-            near = np.flatnonzero((_jolts(person, poses, limb) > JOLT) | (_speeds(person, poses, limb) > FASTEST))
+            fast = _speeds(person, poses, limb) > (FASTEST if person.body.loose.any() else math.inf)
+            near = np.flatnonzero((_jolts(person, poses, limb) > JOLT) | fast)
             keys = sorted({k for at in near for k in range(at - EASED, at + EASED + 1) if 0 < k < COUNT and not held[k]})
             if not keys:
                 break

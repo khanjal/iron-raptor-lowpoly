@@ -427,7 +427,8 @@ def _left_on_bed(person, posed, points):
         hand = rot("z", 180.0 + out)                                   # palm down, the fingers toward the feet and a little out
         digits, height = drape_flat(person, hand, (8.0, 12.0, 14.0))
         shape = arm.digits_at(digits)
-        height = max(height, SURFACE - CUFF_SINK + _cuff(person.body))
+        if person.body.loose.any():                                      # these three: the Nordics only, so the others' recorded moves stay
+            height = max(height, SURFACE - CUFF_SINK + _cuff(person.body))
         for far in (.86, .91, .95):
             for wide in np.arange(.02, .26, .03) * person.size:
                 flat = math.sqrt(max((person.reach * far) ** 2 - wide ** 2 - (top[2] - height) ** 2, .01))
@@ -466,7 +467,7 @@ def _right_on_belly(person, st, posed, points):
         digits = lie_body.drape(body, "r", -1, hand, wrist, bed_too, .003)
         deep = float(lie_body.inside(arm.digits_at(digits) @ hand.T + wrist, trunk).max())
         cost += (max(0.0, deep - HEEL_SINK) / .003) ** 2 * .1 + (max(0.0, _highest_end(arm, digits, hand, wrist, bed_too) - .008) / .006) ** 2 * .3
-        cost += (max(0.0, _highest_thumb(arm, digits, hand, wrist, bed_too) - .0245) / .003) ** 2
+        cost += body.loose.any() * (max(0.0, _highest_thumb(arm, digits, hand, wrist, bed_too) - .0245) / .003) ** 2
         if best is None or cost < best[0]:
             best = cost, wrist, hand, side, digits, (*facts, deep)
     print("right hand on the belly: cost %.2f; the forearm in the trunk %.3f, over the bed %.3f, wrist %.0f %.0f; along %.2f aside %.2f heading %.0f roll %.0f; "
