@@ -373,7 +373,7 @@ def standing(rig, p):
             flat = Vector((target.x - top.x, target.y - top.y, 0.0)).length
             wanted = target.z + math.sqrt(max(0.0, span * span - flat * flat))
             _move(rig, upper, (0.0, 0.0, min(0.0, wanted - top.z)))
-        kit.plant(rig, upper, lower, paw, target, pole=(0.0, -1.0, 0.0) if foot in FRONT else (0.0, 1.0, 0.0))
+        kit.plant(rig, upper, lower, paw, target, pole=(0.0, -1.0, 0.0))   # both middle joints forward, as at rest
     _put(rig, "Neck1", _frame(0.0, p["neck"][0], 0.0))
     _put(rig, "Neck2", _frame(0.0, p["neck"][1], 0.0))
     _put(rig, "Head", _frame(0.0, p["head"], 0.0))
