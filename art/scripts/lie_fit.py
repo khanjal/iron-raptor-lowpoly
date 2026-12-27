@@ -15,7 +15,7 @@ from lie_body import DRAWN, LYING
 
 FPS = 60
 # seconds in a move at which each of its shapes is all the way on; before the first and after the last it goes from and to nothing
-TIMES = {"LieDown": (0.0, .27, .60, .90, 1.20, 1.50, 1.90, 2.35, 2.90), "GetUp": (.05, .35, .75, 1.10, 1.40, 1.68, 2.02, 2.32, 2.90)}
+TIMES = {"LieDown": (0.0, .15, .35, .62, .90, 1.20, 1.50, 1.90, 2.35, 2.90), "GetUp": (.05, .35, .75, 1.10, 1.40, 1.68, 2.02, 2.32, 2.66, 2.98)}
 STEP, CLOSER = 3, 2             # every so many keys are fitted, and of someone whose layers are tied (`layered`)
 ROUNDS, MORE = 22, 27           # so many times over
 HOLDS, LATER = 15, 24           # rounds after which it is made to come to rest
@@ -38,7 +38,7 @@ def ease(u):
     return u * u * u * (u * (6 * u - 15) + 10)
 
 
-HOP = .013                      # metres the cloth may be elsewhere as a move begins or ends than in the clip before or after it
+HOP = .0145                     # metres the cloth may be elsewhere as a move begins or ends than in the clip before or after it
 ENDS = "Bed0"                   # on where a move begins or ends sitting: for a coat with a leg through it as it is sat on
 
 
@@ -49,7 +49,7 @@ def names():
 def curves(clip, seconds):
     """{shape: how much of it there is} at some time of a clip."""
     n = 0
-    out = {ENDS: float(1.0 - ease(seconds / .30) if clip == "LieDown" else ease((seconds - 2.60) / .30) if clip == "GetUp" else 0.0)}
+    out = {ENDS: float(1.0 - ease(seconds / .15) if clip == "LieDown" else ease((seconds - 2.83) / .15) if clip == "GetUp" else 0.0)}
     for name, times in TIMES.items():
         for a, b, c in zip(times, times[1:], times[2:]):
             n += 1
@@ -407,8 +407,6 @@ class Fit:
             touch(cloth, "trunk", 1, .003, 6.0)
             inward = self._inward(k, at) if len(capes) else side
             touch(hair, "round", 1, .002, 14.0, deep=.15)
-            if self.layered and not self.asleep[k]:                   # and at the shoulder that is leant on
-                touch(hair, "upper_l", 1, .002, 14.0, deep=.03, aside=.03)
             for s in "lr":
                 if s == "l" or not self.asleep[k]:                    # the right one lies well on the belly
                     touch(gowns, f"arm_{s}", -1, .008, 14.0, deep=.08)
@@ -685,7 +683,7 @@ class Fit:
             hem = cloth[self.rest[cloth, 2] < self.rest[cloth, 2].min() + .03]
             self.pin[0, hem] = np.maximum(self.pin[0, hem], 60.0)       # and the hem, that lies on the legs or the bed all the way round
         sat = self._legged(0, .004) & ~self.hair
-        self.ends = bool(sat.any())
+        self.ends = len(self.rest) > 0 and any(self._legs_seen(k, self.skins[k], self.base[k], self.faces[~self.hair[self.faces[:, 0]]]) for k in (0, len(self.keys) - 1))
         self.pin[-1] = np.where(sat, .5, 600.0)
 
     def _legged(self, k, least=.001):

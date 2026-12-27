@@ -43,7 +43,7 @@ class Leaning:
         faces = body.faces[behind[body.faces].all(axis=1)]
         # the corners of what hangs behind, the middles of its edges and of its faces
         self.hung = np.concatenate([faces, faces[:, [0, 1, 1]], faces[:, [1, 2, 2]], faces[:, [2, 0, 0]]] + [np.repeat(faces[:, :1], 3, axis=1)]) if len(faces) else faces
-        self.gives = np.where(body.hair[self.hung[:, 0]], .012 if body.hair[self.hung[:, 0]].all() else .004, .024) if len(faces) else np.zeros(0)      # a cape has more room to go round an arm
+        self.gives = np.where(body.hair[self.hung[:, 0]], .012, .024) if len(faces) else np.zeros(0)      # a cape has more room to go round an arm
         self.room = .010 if len(faces) and not body.hair[faces].any(axis=1).all() else -.002              # over the bed: a cape lies there under the arm
         still = body.skin(body.pose(*seated))
         self.sat = lie_body.inside(still[self.upper], still[self.trunk]).max()                       # a wide body sits with its arms in its sides
