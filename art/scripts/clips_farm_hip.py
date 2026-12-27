@@ -12,12 +12,12 @@ import clip_kit as kit
 # the breast and the hips are rolled (degrees). hind: per side (the hock aside, as a share of the trunk's half width there; splay: each leg to its
 # own side). udder: (aside, forward) in m.
 HIP = {
-    "cow": {"seconds": 0.8, "pitch": -9.0, "bend": 11.0, "sag": -5.0, "croll": 4.0, "hroll": 24.0, "hind": (0.2, 1.15),
+    "cow": {"seconds": 0.8, "pitch": -6.0, "bend": 11.0, "sag": 0.0, "croll": 4.0, "hroll": 24.0, "hind": (0.2, 1.15),
             "udder": (0.2, 0.1)},
-    "horse": {"seconds": 0.8, "pitch": -5.7, "bend": 11.3, "sag": -5.0, "croll": 4.0, "hroll": 23.9, "hind": (0.2, 1.15)},
-    "goat": {"seconds": 0.6, "pitch": -1.5, "bend": 15.8, "sag": -2.85, "croll": 3.0, "hroll": 19.0, "hind": (0.2, 1.15)},
-    "sheep": {"seconds": 0.6, "pitch": 3.9, "bend": 3.4, "sag": -5.0, "croll": 3.0, "hroll": 19.0, "hind": (0.2, 1.1)},
-    "pig": {"seconds": 0.6, "pitch": -4.0, "bend": 4.9, "sag": -5.0, "croll": 0.0, "hroll": 0.0, "hind": (1.2, 1.2), "splay": True},
+    "horse": {"seconds": 0.8, "pitch": -9.0, "bend": 15.3, "sag": -5.0, "croll": 4.0, "hroll": 23.9, "hind": (0.2, 1.15)},
+    "goat": {"seconds": 0.6, "pitch": -9.0, "bend": 19.8, "sag": -5.0, "croll": 3.0, "hroll": 19.0, "hind": (0.2, 1.15)},
+    "sheep": {"seconds": 0.6, "pitch": -9.0, "bend": 3.4, "sag": 0.0, "croll": 3.0, "hroll": 19.0, "hind": (0.2, 1.1)},
+    "pig": {"seconds": 0.6, "pitch": -3.0, "bend": 1.9, "sag": -5.0, "croll": 0.0, "hroll": 0.0, "hind": (1.2, 1.2), "splay": True},
 }
 FRONT, HIND = ("LF", "RF"), ("LH", "RH")
 TRUNK_BONES = ("Chest", "Spine", "Hips")
