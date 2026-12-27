@@ -26,7 +26,6 @@ import common
 import gp_seat
 import lie_body
 import lie_cloth
-import lie_skirt
 import lie_moves
 import lie_sleep
 import people_tuck
@@ -66,13 +65,7 @@ class Solved:
         body = self.person.body
         knees = self.person.with_legs(dict(lie_moves.drawn_up(self.person, self.lie), cloth=0.0))[2]
         if body.skirt:
-            kept = body.settled
-            lie_skirt.settle(body, knees, lie_sleep.SURFACE)
-            ringed, body.settled = body.settled, kept
-            drawn = kept.copy()
-            tagged = list(body.skirt["tags"])
-            drawn[tagged] = ringed[tagged]
-            return drawn
+            return lie_cloth.over_knees(body, knees)
         drawn, draped = lie_cloth.shape(body, knees, lie_sleep.SURFACE, lie_sleep.PILLOW, self.person.edge)
         return np.where(draped[:, None], drawn, body.settled)         # what is behind the body lies as it does asleep
 

@@ -22,6 +22,9 @@ HANG = .10              # metres over which such hair comes to lie on what is un
 BESIDE = .06            # to the pillow or along the neck
 FALLS_FROM, FALLS_OVER = .15, .08        # metres over the head's joint where a bob's side starts to fall back, and over which it comes to lie flat
 OUTWARD = .02           # metres further from the head's middle line that it then lies
+KNEE = (.030, .055)     # how far over a raised leg's skin a coat's front is held, and how far beside it
+MOST_LIFT = .16         # and the most it is raised
+HAIR_SINK = .010        # metres further down that hair under the back lies, so that it is not pushed up into it
 EDGE = (.24, .34)       # metres along the bed from the head's middle at which the pillow ends, softened
 
 
@@ -84,7 +87,7 @@ def shape(body, posed, bed, pillow, edge):
     # spread a little way into the mattress, so that the hand beside the body lies on a cape and not under its top
     goal[back, 2] = floor[back] - SPREAD + THIN * np.maximum(unpressed[back, 2] - floor[back], -.1)
     low = hair & (unpressed[:, 2] < floor)
-    goal[low, 2] = floor[low] + THIN * (unpressed[low, 2] - floor[low]) * .5
+    goal[low, 2] = floor[low] - HAIR_SINK + THIN * (unpressed[low, 2] - floor[low]) * .5
     # the locks, drawn forward: down onto the neck and chest, from under the head's joint on
     share = np.clip((body.heads[body.number["Head"], 2] + BESIDE - body.upright[numbers, 2]) / HANG, 0.0, 1.0)
     locks = hair & (body.upright[numbers, 1] < body.middle_y(numbers)) & (share > 0)
@@ -102,6 +105,21 @@ def shape(body, posed, bed, pillow, edge):
     draped = np.zeros(len(body.points), dtype=bool)
     draped[numbers[front]] = True
     return out, draped
+
+
+def over_knees(body, knees):
+    """A gown's or coat's shape with the knees drawn up: the pressed one, its front raised wherever a thigh or shin would come through it. A lift and no
+    more, so that no panel is torn or laid anew half way through a move."""
+    numbers = np.array(sorted(body.skirt["tags"]))
+    numbers = numbers[body.upright[numbers, 1] < body.middle_y(numbers)]
+    turned = np.concatenate((knees.turned, np.eye(3)[None]))
+    blended = np.einsum("nkij,nk->nij", turned[body.index[numbers]], body.weight[numbers])
+    there = body.skin(lie_body.Posed(knees.turned, knees.heads), numbers)
+    skin, reach = _surface(body, lie_body.Posed(knees.turned, knees.heads), (("thigh", "calf"),), KNEE)
+    lift = np.clip(_draped(there, skin, reach, there[:, 2]) - there[:, 2], 0.0, MOST_LIFT)
+    out = np.zeros_like(body.points)
+    out[numbers] = np.linalg.solve(blended, (lift[:, None] * (0.0, 0.0, 1.0))[..., None])[..., 0]
+    return out
 
 
 def settle(body, posed, bed, pillow, edge):
