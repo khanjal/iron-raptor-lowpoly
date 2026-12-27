@@ -21,7 +21,7 @@ OVER = (0.18, 0.86)                      # the part of a step in which the paw t
 FOLD = 78.0                     # degrees between a foreleg and its paw: a carried paw that would fold more hangs down instead
 SOFT = 0.07                              # seconds: how far either way a track is evened out
 FLOOR = 0.0006                           # metres: what lies on the floor is this far over it
-LAID = 0.002                             # metres more than that the lower hind paw of a sleeper may be
+LAID = 0.0004                            # metres more than that the lower hind paw of a sleeper may be
 ENDS = ("sit", "sleep", "stand")
 
 
