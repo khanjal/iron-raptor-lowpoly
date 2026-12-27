@@ -5,6 +5,7 @@
     kneel   (x, y) metres from where each fore hoof lies asleep to where it lies while the animal kneels (0, 0: it does not move again)
     under   how far each hind hoof is brought under the body in its first step, as shares (sideways, along) of the way to where it will lie
     places  other places a hoof is set down flat, (x, y) metres from where it stands
+    tuck    (forward, up) metres the udder moves for each radian the thighs swing forward: it keeps between them
     breath  metres the ribs rise asleep: the skin of the back rises about half of it
     seconds the length of the clip
     tracks  [(seconds, value), ...] of the body: shares from standing (0) to asleep (1) of
@@ -23,6 +24,7 @@ COW = {
     "breath": 0.0205,
     "knee": 0.085,
     "out": 0.05,
+    "tuck": (0.38, 0.28),
     "kneel": {"LF": (0, 0.12), "RF": (0, 0)},
     "under": {"LH": (0.4, 0.5), "RH": (0.5, 0.5)},
     "down": {
@@ -39,7 +41,7 @@ COW = {
             "tail": [(2.3, 0), (3.7, 1)],
             "tail2": [(1.5, 0), (3.3, 1)],
             "ears": [(3, 0), (4.2, 1)],
-            "udder": [(2.6, 0), (3.6, 1)],
+            "udder": [(1.8, 0), (3.1, 1)],
         },
         "feet": {
             "LF": ["stand", (0.45, 1, "step", "kneel", 0.05), (3.5, 3.95, "step", "asleep", 0.05)],
@@ -62,7 +64,7 @@ COW = {
             "tail": [(0.7, 1), (2.2, 0)],
             "tail2": [(1.2, 1), (2.8, 0)],
             "ears": [(0.3, 1), (1, 0)],
-            "udder": [(0.8, 1), (1.7, 0)],
+            "udder": [(1.1, 1), (2.4, 0)],
         },
         "feet": {
             "LF": ["asleep", (0.45, 0.9, "step", "kneel", 0.05), (3.75, 4.3, "step", "stand", 0.05)],

@@ -293,9 +293,10 @@ class Moves:
         pose.place()
         for foot in FEET:
             (self._fore if foot in FRONT else self._hind)(pose, foot, t)
+        pose.place()
         if "Udder" in body.number:
             self._udder(pose, t)
-        pose.place()
+            pose.place()
         return pose
 
     def _follow(self, pose, name, above, share):
@@ -363,11 +364,21 @@ class Moves:
             pose.set(name, fb.pitch(more) @ fb.part_way(self.stand.turn(name), self.sleep.turn(name), share))
 
     def _udder(self, pose, t):
-        pose.set("Udder", pose.turn("Hips") @ self.sleep.turn("Hips").T @ self.sleep.turn("Udder"))
-        shift = self.sleep.turn("Hips").T @ self.sleep.shifts["Udder"]
-        pose.shifts["Udder"] = pose.turn("Hips") @ shift * self.track("udder", t)
+        """The udder keeps between the thighs: as they swing forward under the belly it goes forward and up with them (`tuck` metres for each radian),
+        and `udder` of the way from there to where it lies asleep, pushed up into the belly."""
+        hips, lies, share = pose.turn("Hips"), self.sleep.turn("Hips").T, self.track("udder", t)
+        pose.set("Udder", hips @ lies @ self.sleep.turn("Udder"))
+        ahead, up = self.plan["tuck"]
+        tucked = (AHEAD * ahead + UP * up) * (self._swing(pose) - self._swing(self.stand))
+        pose.shifts["Udder"] = hips @ (tucked * (1.0 - share) + lies @ self.sleep.shifts["Udder"] * share)
         pose.place()
         pose.shifts["Udder"] = pose.shifts["Udder"] + UP * _clear(pose.points(self.body.held_by("Udder")))
+
+    @staticmethod
+    def _swing(pose):
+        """How far forward of straight down from the hips the thighs point, on the average (radians)."""
+        thighs = [pose.turn("Hips").T @ (pose.at(CHAINS[foot][1]) - pose.at(CHAINS[foot][0])) for foot in HIND]
+        return sum(math.atan2(-thigh[1], -thigh[2]) for thigh in thighs) / len(thighs)
 
     # ----- the legs -----------------------------------------------------------------------------------------------
 

@@ -42,6 +42,7 @@ LURCH = 0.018          # metres the step of a joint may change from one key to t
 LEGS = {"Front": "FrontUpper", "Hind": "HindUpper"}
 STILL = 0.002
 PARTED = 0.045                 # metres the mane may stand further off the neck than at rest
+OUT = 0.01                     # metres the udder may show behind the hind legs, more than it does standing
 BREATH = 0.008                 # metres the back rises in Sleep, at least
 
 ASSETS = {a["id"]: a for a in json.loads((ROOT / "site" / "manifest.json").read_text(encoding="utf-8"))["assets"] if a["id"] in FARM}
@@ -104,6 +105,33 @@ def underside(model, pose):
             if 0 <= n < 10 and (low[n] is None or y < low[n]):
                 low[n] = y
     return {name: max((low[n] for n in which if low[n] is not None), default=0.0) for name, which in SLICES.items()}
+
+
+def rear_edge(placed, faces, row=0.02):
+    """{row of height: the rearmost z of the faces in it}, seen from the side."""
+    out = {}
+    for face in faces:
+        points = [placed[i] for i in face]
+        for a, b in zip(points, points[1:] + points[:1]):
+            low, high = (a, b) if a[1] <= b[1] else (b, a)
+            for n in range(math.ceil(low[1] / row), math.floor(high[1] / row) + 1):
+                share = (n * row - low[1]) / (high[1] - low[1]) if high[1] > low[1] else 0.0
+                z = low[2] + (high[2] - low[2]) * share
+                out[n] = min(out.get(n, z), z)
+    return out
+
+
+def udder_behind(model, clip, keys):
+    """[how far (m) the udder stands out behind the hind legs and the rump, seen from the side, at each of the keys]."""
+    hind = ("Hips", *(f"{piece}_{side}" for piece in HIND for side in "LR"))
+    udder, legs = (set(part(model, bones)) for bones in (("Udder",), hind))
+    sets = [[f for f in model.faces if set(f) <= which] for which in (udder, legs)]
+    skin, out = Skinning(model.points, model.held, sorted(udder | legs)), []
+    for key in keys:
+        placed = skin.place(model.model.pose(clip, key))
+        mine, over = (rear_edge(placed, faces) for faces in sets)
+        out.append(max(over[n] - z for n, z in mine.items() if n in over))
+    return out
 
 
 def area(points):
@@ -263,6 +291,15 @@ class FarmRest(unittest.TestCase):
         legs = [i for i in range(len(model.points)) if model.lead[i].startswith("Hind")]
         skin = Skinning(model.points, model.held, range(len(model.points)))
         self.assertEqual([], list(depth(skin.place(model.model.pose("Sleep", 0)), legs, faces)))
+
+    def test_the_udder_keeps_between_the_thighs(self):
+        """The hind legs step under the belly, and an udder that stays with the pelvis is left hanging behind them, under the tail."""
+        model = self.models[FARM[0]]
+        rest = udder_behind(model, "Idle", (0,))[0]
+        for clip in ("LieDown", "GetUp"):
+            behind = udder_behind(model, clip, range(model.model.keys(clip)))
+            with self.subTest(clip=clip):
+                self.assertLessEqual(max(behind), rest + OUT, f"key {behind.index(max(behind))}")
 
     def test_asleep_the_back_breathes(self):
         for aid in FARM:
