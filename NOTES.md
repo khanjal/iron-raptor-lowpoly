@@ -1026,8 +1026,8 @@ The cow, horse, goat, sheep and pig have `LieDown` (once, from Idle), `Sleep` (a
 | --- | --- | --- | --- |
 | Down, first | one front knee, then the other | hind feet stepped under, then the front knees | one front knee, then the other |
 | Down, then | hind feet walk under it, one at a time | the same | the same |
-| Down, last | the hips sink and roll onto the left hip, the hind hoofs tipping onto their sides where they stand | the same | the same, both hoofs outward |
-| Up, first | rolls off the hip onto its knees, hind end up | forelegs set out ahead one after the other, chest up on them until it sits | forelegs out, sits on its haunches |
+| Down, last | the hips sink onto the left hip over flat hoofs, then the hind hoofs tip onto their sides where they stand | the same | the same, both hoofs outward |
+| Up, first | hind hoofs set flat under it, then off the hip onto its knees, hind end up | forelegs set out ahead one after the other, hind hoofs set flat while the haunch still lies, chest up until it sits | the same as the horse |
 | Up, last | front legs one at a time | hind legs push up, then each foot steps home | the same as the horse |
 
 **How the motion is made** (`farm_rest_moves.py`, numpy only; `clips_farm_rest.py` puts it on the rig): from what carries the animal, not from key poses. The two ends are given: Idle's first pose, and the sleeping pose, kept as data (`art/data/farm_sleep.json`). For each animal a table (`farm_rest_plans.py`) says where each hoof is and when it changes place: it stands, is knelt on, is under the body, lies. In a place it does not move; between places it is carried in a step, or rolls over its own edge without slipping. A second set of curves moves the shoulders, hips, roll, back, neck and tail. The legs are then solved to the hoofs, and a knee that is down is pinned, the shoulder blade giving the few centimetres that asks. There is no repair pass afterwards. To change a move, change the table.
@@ -1036,15 +1036,16 @@ Measured on the five GLBs at every key of LieDown and GetUp, the worst (`tests/t
 
 | mm | Cow | Horse | Goat | Sheep | Pig | Limit |
 | --- | --- | --- | --- | --- | --- | --- |
-| Under the floor | 0 | 0 | 0 | 0 | 0.5 | 2 |
-| A hoof on the floor slides | 4.2 | 0.1 | 4.9 | 1.7 | 6.5 | 7 |
-| Off the floor in front (leg or breast, the nearest) | 3.0 | 2.5 | 1.0 | 1.0 | 7.9 | 12 |
-| The same behind (leg or hip) | 3.5 | 2.0 | 2.0 | 2.0 | 3.7 | 12 |
-| One leg inside another | 0 | 0 | 0 | 0 | 0 | 10 |
+| Under the floor | 0 | 1.7 | 0 | 0 | 0.5 | 2 |
+| A hoof on the floor slides | 0.5 | 0.1 | 4.9 | 1.7 | 4.7 | 7 |
+| Off the floor in front (leg or breast, the nearest) | 3.0 | 1.0 | 1.0 | 1.0 | 4.6 | 12 |
+| The same behind (leg or hip) | 3.5 | 2.0 | 2.0 | 2.0 | 1.1 | 12 |
+| Tilt of the hoof that carries, degrees | 0 | 27 | 4 | 1 | 1 | 35 |
+| One leg inside another | 0 | 2.8 | 0 | 0 | 0 | 10 |
 | A front knee bends the wrong way | 0.8 | 4.6 | 4.4 | 0 | 0 | 10 |
-| The step of a joint changes in one key | 9.6 | 12.2 | 6.1 | 7.0 | 8.5 | 19.8, 23.9, 11.7, 9.7, 10.4 |
+| The step of a joint changes in one key | 9.6 | 12.2 | 7.7 | 8.3 | 8.5 | 19.8, 23.9, 11.7, 9.7, 10.4 |
 
-On the way a stifle or hock folds at most 6 degrees further than asleep (the horse's stifle was at 156 degrees in GetUp against 126 asleep, and its hocks stood out as shards: its hips now rise sooner). Single faces in the folds still shrink to about 1 % of their area for a moment in LieDown and GetUp, and to 2 % on the sleeping horse; what is held is their share of the hind legs' skin (5 % at most).
+On the way a stifle or hock folds at most 6 degrees further than asleep (the horse's stifle was at 156 degrees in GetUp against 126 asleep, and its hocks stood out as shards: its hips now rise sooner). While an end of the trunk is more than 12 mm off the floor, a hoof tipped less than 35 degrees stands under it, or a knee or hock lies on the floor (`test_what_carries_an_end_can_carry_it`): the horse used to rise 46 cm over hoofs lying on their sides, and the other four did the same for 8 to 24 keys. Kneeling knees stood 18 to 43 mm over the floor (cow, horse, goat, sheep) and now touch it. An end of the trunk counts as lying when it is within 20 mm of its height asleep: the old 12 cm took a sheep whose hip had 6 cm to go for one that lay. Single faces in the folds still shrink to about 1 % of their area for a moment in LieDown and GetUp, and to 2 % on the sleeping horse; what is held is their share of the hind legs' skin (5 % at most).
 
 The sleeping goat's and pig's tails ride on the hips: laid down, they were crushed (a face kept 0.06 of its area on the pig). Asleep the breast stays down and the back rises 8 to 9 mm.
 

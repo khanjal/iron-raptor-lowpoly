@@ -42,9 +42,11 @@ LURCH = 0.018          # metres the step of a joint may change from one key to t
 LEGS = {"Front": "FrontUpper", "Hind": "HindUpper"}
 STILL = 0.002
 PARTED = 0.045                 # metres the mane may stand further off the neck than at rest
+SETTLED = 0.02                 # metres over its height asleep at which an end lies: a sheep whose hip is at 12 cm still has 6 cm to go
+TIPPED = 35                    # degrees a hoof that carries may be tipped (the heel up, on the toe)
 FOLD = 6                       # degrees a stifle or hock may bend further on the way than asleep
 CRUSHED, MOST_CRUSHED = 0.1, 0.06       # a face is crushed under this share of its area; the share of the hind legs' skin that may be
-PRESSED = 0.005                # metres a hind leg may go deeper into the udder than standing
+PRESSED = 0.005                # metres a hind leg may go into the udder asleep, and deeper than standing on the way
 OUT = 0.01                     # metres the udder may show behind the hind legs, more than it does standing
 BREATH = 0.008                 # metres the back rises in Sleep, at least
 
@@ -149,6 +151,13 @@ def joints(model, matrices, end, side):
     return [glbrig.apply(matrices[model.model.names.index(n)], model.at(n)) for n in names]
 
 
+def tilt(model, matrices, bone):
+    """How far a hoof is tipped from the way it stands (degrees)."""
+    n = model.model.names.index(bone)
+    up = [[row[1] for row in at[n][:3]] for at in (matrices, model.model.pose("Idle", 0))]
+    return math.degrees(math.acos(max(-1.0, min(1.0, sum(a * b for a, b in zip(*up)) / (math.hypot(*up[0]) * math.hypot(*up[1]))))))
+
+
 def hind_bends(model, matrices):
     """[left stifle, left hock, right stifle, right hock]: how far each is bent from straight (degrees)."""
     out = []
@@ -234,13 +243,33 @@ class FarmRest(unittest.TestCase):
                         gaps = [skin.lowest(model.model.pose(clip, key)) for key in range(model.model.keys(clip))]
                         self.assertLessEqual(max(gaps), TOUCH, f"nothing carries it at key {gaps.index(max(gaps))}")
 
+    def test_what_carries_an_end_can_carry_it(self):
+        # an end of the trunk that is off the floor stands on a hoof that is nearly flat, or lies on a knee or a hock: not on a hoof on its side
+        for aid in self.models:
+            model = self.models[aid]
+            for end, half in zip(("Front", "Hind"), trunk_halves(model)):
+                legs = [i for i, bone in enumerate(model.lead) if bone.startswith((f"{end}Lower", f"{end}Shin"))]
+                rests = Skinning(model.points, model.held, sorted({*legs, *half}))
+                hoofs = [(f"{end}Foot_{side}", Skinning(model.points, model.held, part(model, (f"{end}Foot_{side}",)))) for side in "LR"]
+                for clip in ("LieDown", "GetUp"):
+                    tipped = []
+                    for key in range(model.model.keys(clip)):
+                        pose = model.model.pose(clip, key)
+                        planted = [tilt(model, pose, name) for name, hoof in hoofs if hoof.lowest(pose) <= FLAT]
+                        if min(planted, default=180.0) > TIPPED and rests.lowest(pose) > TOUCH:
+                            tipped.append(key)
+                    with self.subTest(aid, end=end, clip=clip):
+                        self.assertEqual([], tipped)
+
     def test_the_belly_lies_down_with_the_breast_and_the_hip(self):
         # while neither end lies the belly hangs free between the legs; as soon as both do, it has to be down too
         for aid in self.models:
             model = self.models[aid]
+            asleep = underside(model, model.model.pose("Sleep", 0))
+            down = {end: min(UNDERSIDE[end], asleep[end] + SETTLED) for end in ("chest", "hip")}
             for clip in ("LieDown", "GetUp"):
                 gaps = [underside(model, model.model.pose(clip, key)) for key in range(0, model.model.keys(clip), 4)]
-                lying = [gap["belly"] for gap in gaps if all(gap[end] <= UNDERSIDE[end] for end in ("chest", "hip"))]
+                lying = [gap["belly"] for gap in gaps if all(gap[end] <= down[end] for end in down)]
                 with self.subTest(aid, clip=clip):
                     self.assertGreater(len(lying), 0)
                     self.assertLessEqual(max(lying), UNDERSIDE["belly"])
@@ -469,7 +498,7 @@ class OneAnimal(unittest.TestCase):
         for clip in CLIPS:
             with self.subTest(clip=clip):
                 worst = [deepest(clip, key) for key in range(model.model.keys(clip) if clip != "Sleep" else 1)]
-                self.assertLessEqual(max(worst), rest + PRESSED, f"key {worst.index(max(worst))}")
+                self.assertLessEqual(max(worst), PRESSED if clip == "Sleep" else rest + PRESSED, f"key {worst.index(max(worst))}")
 
     def test_the_udder_keeps_between_the_thighs(self):
         """The hind legs step under the belly, and an udder that stays with the pelvis is left hanging behind them, under the tail."""
