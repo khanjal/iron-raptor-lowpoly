@@ -188,7 +188,12 @@ def ringed_row(f, sgn, row, columns, walls, joined=()):
     if len(columns) == 5:           # a panel with no points over the leg's shoulder: its own go to the ring's places so that none cuts through the leg
         columns = (0, 1, 2, 3, 6)
     for k, (column, outer, inner) in enumerate(zip(columns, *walls)):
-        place = (13.5 if column == 0 else 6.5) if k in joined else column if sgn > 0 else 13 - column
+        if k in joined:
+            place = 13.5 if column == 0 else 6.5
+        elif sgn > 0:
+            place = column
+        else:
+            place = 13 - column
         f.skirt["tags"].update({outer: (row, place, 0.0), inner: (row, place, -.008)})
 
 

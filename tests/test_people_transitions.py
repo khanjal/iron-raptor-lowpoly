@@ -687,7 +687,8 @@ class MorphsRest(unittest.TestCase):
                         values = [pressed_share(model, mesh, clip, key) for key in range(model.keys(clip))]
                         self.assertTrue(keys_weights(model, mesh, clip), "no weights track")
                         first, last = values[0], values[-1]
-                        lying = [shapekeys.shares(model, mesh, clip, key).get("Lying", 0.0) for key in range(model.keys(clip))]
+                        worn = [shapekeys.shares(model, mesh, clip, key) for key in range(model.keys(clip))]
+                        lying = [share.get("Lying", 0.0) + share.get("Drawn", 0.0) for share in worn]           # Drawn: a cape with the knees up
                         if clip in ("Sit", "LieDown", "Sleep", "GetUp"):          # a skirt goes from the one shape to the other
                             self.assertEqual({round(v + more, 3) for v, more in zip(values, lying)}, {1.0})
                         elif clip == "SitDown":
