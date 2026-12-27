@@ -20,6 +20,8 @@ PRESS = .012            # and under the pillow's top, for what the head lies on
 LOCK = (.003, .004)     # how far over the skin the hair drawn forward lies on neck and chest, and how far beside them it keeps that height
 HANG = .10              # metres over which such hair comes to lie on what is under it, from BESIDE over the head's joint down: a lock beside the face falls
 BESIDE = .06            # to the pillow or along the neck
+FALLS_FROM, FALLS_OVER = .15, .08        # metres over the head's joint where a bob's side starts to fall back, and over which it comes to lie flat
+OUTWARD = .02           # metres further from the head's middle line that it then lies
 EDGE = (.24, .34)       # metres along the bed from the head's middle at which the pillow ends, softened
 
 
@@ -86,7 +88,13 @@ def shape(body, posed, bed, pillow, edge):
     # the locks, drawn forward: down onto the neck and chest, from under the head's joint on
     share = np.clip((body.heads[body.number["Head"], 2] + BESIDE - body.upright[numbers, 2]) / HANG, 0.0, 1.0)
     locks = hair & (body.upright[numbers, 1] < body.middle_y(numbers)) & (share > 0)
-    if locks.any():
+    # hair that all ends above the neck (a bob) has nothing to lie on in front: beside the face it falls back to the pillow, clear of cheek and mouth
+    if hair.any() and body.upright[numbers[hair], 2].min() > body.heads[body.number["neck_01"], 2]:
+        falls = np.clip((body.heads[body.number["Head"], 2] + FALLS_FROM - body.upright[numbers, 2]) / FALLS_OVER, 0.0, 1.0) * (hair & (body.upright[numbers, 1] < body.middle_y(numbers)))
+        middle = float(body.skin(standing, head & ~body.loose)[:, 1].mean())
+        goal[:, 2] += falls * (floor + THIN * (unpressed[:, 2] - floor) - goal[:, 2])
+        goal[:, 1] += falls * OUTWARD * np.sign(unpressed[:, 1] - middle)
+    elif locks.any():
         under = _draped(goal[locks], *_surface(body, standing, (("pelvis", "spine", "clavicle", "neck"),), LOCK), np.maximum(floor[locks], bed - UNDER))
         goal[locks, 2] += share[locks] * (under + THIN * (goal[locks, 2] - under) - goal[locks, 2])
     out = np.zeros_like(body.points)

@@ -9,6 +9,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import glbrig  # noqa: E402
+import shapekeys  # noqa: E402
 from peoplerig import PEOPLE, PALETTE, ROOT, Skinned, surfaces  # noqa: E402
 
 # degrees to the side and up: turned, nodded and both together. 51 up is how far the head is from the chest in a crouch
@@ -50,10 +51,13 @@ def poses(model):
     yield "rest", model.points
     for yaw, pitch in HEADS:
         yield f"head {yaw}, {pitch}", model.turned(yaw, pitch)
+    model.mesh_number = 0
+    shaped = shapekeys.Shaped(model)
     for clip in model.model.clips:
         keys = model.model.keys(clip)
         for key in range(0, keys, max(1, keys // KEYS)):
-            yield f"{clip} key {key}", model.skinned(model.pose(clip, key))
+            # on a bed hair has a shape of its own, and it is drawn with it
+            yield f"{clip} key {key}", shaped.place(clip, key) if clip in ("LieDown", "Sleep", "GetUp") else model.skinned(model.pose(clip, key))
 
 
 def distance(p, tri):

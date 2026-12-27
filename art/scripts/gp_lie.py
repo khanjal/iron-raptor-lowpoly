@@ -26,6 +26,7 @@ import common
 import gp_seat
 import lie_body
 import lie_cloth
+import lie_skirt
 import lie_moves
 import lie_sleep
 import people_tuck
@@ -55,11 +56,25 @@ class Solved:
         body = self.person.body
         if body.settled is not None:
             shape_skirts(rig, body.settled, LYING)
-        if not body.skirt and (body.cloth & body.loose).any():          # a skirt goes from sitting to lying as the other people's do
-            knees = self.person.with_legs(dict(lie_moves.drawn_up(self.person, self.lie), cloth=0.0))[2]
-            drawn, draped = lie_cloth.shape(body, knees, lie_sleep.SURFACE, lie_sleep.PILLOW, self.person.edge)
-            body.drawn = np.where(draped[:, None], drawn, body.settled)         # what is behind the body lies as it does asleep
+        # the Nordics only (they have loose points): a second shape for the part of a move in which the knees are up
+        if body.loose.any() and (body.skirt or (body.cloth & body.loose).any()):
+            body.drawn = self.knees_up()
             shape_skirts(rig, body.drawn, DRAWN)
+
+    def knees_up(self):
+        """How far each point goes, at rest, to lie with the knees drawn up: a skirt's rings round the raised legs, loose cloth draped on them."""
+        body = self.person.body
+        knees = self.person.with_legs(dict(lie_moves.drawn_up(self.person, self.lie), cloth=0.0))[2]
+        if body.skirt:
+            kept = body.settled
+            lie_skirt.settle(body, knees, lie_sleep.SURFACE)
+            ringed, body.settled = body.settled, kept
+            drawn = kept.copy()
+            tagged = list(body.skirt["tags"])
+            drawn[tagged] = ringed[tagged]
+            return drawn
+        drawn, draped = lie_cloth.shape(body, knees, lie_sleep.SURFACE, lie_sleep.PILLOW, self.person.edge)
+        return np.where(draped[:, None], drawn, body.settled)         # what is behind the body lies as it does asleep
 
     def asleep(self, breath=0.0):
         return lie_sleep.breathing(self.person, self.lie, breath)

@@ -7,6 +7,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import shapekeys  # noqa: E402
 import test_people_transitions as transitions  # noqa: E402
 from fastskin import Skinning  # noqa: E402
 from peoplerig import ROOT, Skinned, surfaces  # noqa: E402
@@ -14,6 +15,7 @@ from peoplerig import ROOT, Skinned, surfaces  # noqa: E402
 CAPED = ("GP_Nordic_05", "GP_Nordic_07", "GP_Nordic_08")
 FOREARM = ("lowerarm", "hand", "thumb", "index", "middle", "ring", "pinky")
 SITTING = ("Sit", "SitDown", "StandUp")
+LYING = ("LieDown", "Sleep", "GetUp")
 BACKREST_TOP, BACKREST_DEEP = 1.0, .06          # m: how high a chair's back may stand over the floor, and how far behind its face it is looked in
 
 
@@ -77,11 +79,14 @@ class PeopleCapes(unittest.TestCase):
             arm = [face for face in model.faces if all(model.lead[i].startswith(FOREARM) for i in face)]
             edges = sorted({tuple(sorted(pair)) for a, b, c in arm for pair in ((a, b), (b, c), (c, a))})
             skin = Skinning(model.points, model.held, range(len(model.points)))
+            model.mesh_number = 0
+            shaped = shapekeys.Shaped(model)          # on a bed a cape has shapes of its own, and it is drawn with them
             for clip in model.model.clips:
                 if clip in SITTING:          # the chair's test holds those
                     continue
                 with self.subTest(person, clip=clip):
-                    through = [key for key in range(model.model.keys(clip)) if crossings(skin.place(model.pose(clip, key)), edges, cape)]
+                    place = (lambda key: shaped.place(clip, key)) if clip in LYING else (lambda key: skin.place(model.pose(clip, key)))
+                    through = [key for key in range(model.model.keys(clip)) if crossings(place(key), edges, cape)]
                     self.assertEqual(through, [], "keys with the forearm or hand through the cape")
 
     def test_a_cape_sits_between_the_back_and_the_backrest(self):

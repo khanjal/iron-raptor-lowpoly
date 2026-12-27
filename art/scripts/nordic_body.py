@@ -709,7 +709,7 @@ def assemble(key, coll, cast=None):
     places = {tuple(f.s.verts[i]) for i in f.locks}
     mesh["lie_hair"] = [v.index for v in mesh.data.vertices if tuple(v.co) in places]
     mesh.shape_key_add(name="Basis", from_mix=False)
-    for shape in (lie_body.LYING, *((lie_body.DRAWN,) if (f.hems or f.trails) and not hasattr(f, "skirt") else ())):
+    for shape in (lie_body.LYING, *((lie_body.DRAWN,) if f.hems or f.trails or hasattr(f, "skirt") else ())):
         mesh.shape_key_add(name=shape, from_mix=False).value = 0.0          # empty until gp_lie.py has the pose asleep
     quadruped_rig.bind(mesh, rig)
     if hasattr(f, "skirt"):
