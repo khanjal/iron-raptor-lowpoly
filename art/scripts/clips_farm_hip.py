@@ -227,10 +227,10 @@ def rolled(rig, sp, hip_of, start):
     for _ in range(2):
         _fold_legs(rig, m, sp, hip_of, front, low)
         low = _low(rig, *FLOOR_BONES) / scale
-    pressed = BREAST_BONES                          # the breast and belly are on the floor; the thighs are laid flat round them
+    pressed = FLOOR_BONES if hip_of.get("splay") else BREAST_BONES    # breast and belly on the floor, the thighs laid flat round them
     _drop(rig, _low(rig, *pressed) - 0.002)
     rise, fore, knee = {"L": 0.0, "R": 0.0}, {f: 0.0 for f in FRONT}, {"L": 0.0, "R": 0.0}
-    for _ in range(6):
+    for _ in range(10):
         _fore(rig, m, front, fore)
         for side in "LR":
             _hind(rig, m, sp, hip_of, side, rise[side], knee[side])
@@ -239,10 +239,10 @@ def rolled(rig, sp, hip_of, start):
             if under < -0.003:
                 fore[f] = min(0.12 / scale, fore[f] - under / scale)
         for side in "LR":
-            under = min(_low(rig, "HindLower_" + side), _low(rig, "HindFoot_" + side))
-            if under < 0.0:
+            under = min(_low(rig, "HindShin_" + side), _low(rig, "HindLower_" + side), _low(rig, "HindFoot_" + side))
+            if under < -0.001:
                 rise[side] -= under / scale
-            under = min(_low(rig, "HindShin_" + side), _low(rig, "HindUpper_" + side))
+            under = _low(rig, "HindUpper_" + side)
             if under < -0.003:                                  # the thigh lies flat on the floor, not in it
                 knee[side] = min(0.15 / scale, knee[side] - under / scale)
         over = _low(rig, *pressed)
