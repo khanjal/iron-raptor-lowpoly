@@ -597,6 +597,17 @@ def _lift(rig, bones, angle, axis):
     kit.update()
 
 
+def _lift_needed(rig, legs, pose, bones, axis):
+    """The smallest turn of the chain about `axis` (radians, up to 1.2) that brings it out of the floor."""
+    low, high = 0.0, 1.2
+    for _ in range(9):
+        middle = (low + high) / 2
+        _wear(rig, pose)
+        _lift(rig, bones, middle, axis)
+        low, high = (middle, high) if _low(rig, legs, list(bones)) < -_units(rig, 0.0005) else (low, middle)
+    return high
+
+
 def _clear(rig, legs, poses, bones, reach):
     """Turn the chain up, about the level axis square to it, by a smoothed amount in every pose where it would be under the floor."""
     needed, axes = [], []
@@ -608,13 +619,7 @@ def _clear(rig, legs, poses, bones, reach):
         axes.append(axis.normalized() if axis.length > 1e-6 else Vector((1.0, 0.0, 0.0)))
         angle = 0.0
         if _low(rig, legs, list(bones)) < -_units(rig, 0.001):
-            low, high = 0.0, 1.2
-            for _ in range(9):
-                middle = (low + high) / 2
-                _wear(rig, pose)
-                _lift(rig, bones, middle, axes[-1])
-                low, high = (middle, high) if _low(rig, legs, list(bones)) < -_units(rig, 0.0005) else (low, middle)
-            angle = high
+            angle = _lift_needed(rig, legs, pose, bones, axes[-1])
         needed.append(angle)
     if not any(needed):
         return
