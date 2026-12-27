@@ -20,6 +20,7 @@ from mathutils import Matrix, Quaternion, Vector
 
 import clip_gallop as gallop
 import clip_kit as kit
+import clips_farm_hip as hip
 import clips_dog_rest as dog
 import clips_wild
 
@@ -1028,7 +1029,7 @@ def _curve(rig, key, way, t, more):
 # The floor: whatever still dips under it between the key poses is lifted by a curve of its own, which rises and falls over 2 * EASE keys, never
 # on a single one. One curve for the hoofs, one each for the head (by the neck) and the udder, one for everything else (the whole trunk).
 EASE, FOOT_EASE, CLEAR, PASSES, MUZZLE = 12, 10, 0.001, 6, 0.004
-FLAT, STEP, CREEP = 0.006, 0.009, 0.0004      # a hoof this low that goes this far in a key would slide: lift it this high (m)
+FLAT, STEP, CREEP = 0.006, 0.03, 0.0008      # a point of a hoof this low that goes this far in a key would slide: lift the hoof this high (m)
 HEAD = ("Neck2", "Head", "Ear", "eyelid")
 FORE = ("Chest", "Neck1", "FrontUpper", "FrontLower")
 
@@ -1054,17 +1055,19 @@ def _eased(need, ease):
     return out
 
 
-def _sliding(height, soles, before):
-    """Which hoofs are down and on the move, and where each is now (for the next key)."""
+def _sliding(height, hoofs, before):
+    """Which hoofs have a point that was on the floor, still is, and has moved (flat or tipped on its toe), and where each hoof is now."""
     now, out = {}, []
-    for foot, sole in soles.items():
-        now[foot] = height[sole, :2].mean(axis=0)
-        if before and height[sole, 2].max() < FLAT and math.dist(now[foot], before[foot]) > CREEP:
-            out.append(foot)
+    for foot, mine in hoofs.items():
+        now[foot] = height[mine]
+        if before:
+            down = (now[foot][:, 2] < FLAT) & (before[foot][:, 2] < FLAT)
+            if down.any() and float(np.linalg.norm(now[foot][down, :2] - before[foot][down, :2], axis=1).max()) > CREEP:
+                out.append(foot)
     return out, now
 
 
-def _measure(rig, key, way, curves, parts, soles, per, need):
+def _measure(rig, key, way, curves, parts, hoofs, per, need):
     """Pose every key of a way with its lifts and add to `need` what is still under the floor or slides."""
     skin = gallop.legs_of(rig).skin
     n = len(need["hind_up"]) - 1
@@ -1076,19 +1079,9 @@ def _measure(rig, key, way, curves, parts, soles, per, need):
             under = -CLEAR - float(height[which, 2].min())
             if under > 0.0:
                 need[part][i] += under * per[part]
-        sliding, before = _sliding(height, soles, before)
+        sliding, before = _sliding(height, hoofs, before)
         for foot in sliding:
             need[f"{foot}_up"][i] = max(need[f"{foot}_up"][i], STEP)
-
-
-def _soles_down(skin, parts):
-    """{hoof: the vertices on the floor at rest}."""
-    out = {}
-    for foot in FEET:
-        mine = np.flatnonzero(parts[f"{foot}_up"])
-        low = skin.co[mine, 2].min()
-        out[foot] = mine[skin.co[mine, 2] < low + 0.003]
-    return out
 
 
 def _put_down(height, parts, asleep):
@@ -1120,7 +1113,7 @@ def _lifts(key, rig):
     skin = gallop.legs_of(rig).skin
     m = measures(rig)
     parts = _parts(skin, {foot: m.legs[foot]["chain"][2] for foot in FEET})
-    soles = _soles_down(skin, parts)
+    hoofs = {foot: np.flatnonzero(parts[f"{foot}_up"]) for foot in FEET}
     seconds = dict(zip(("down", "rest", "up"), SPECIES[key]["seconds"]))
     reach = rig.data.bones["Head"].tail_local - rig.data.bones["Neck1"].head_local
     per = dict.fromkeys(parts, 1.0)
@@ -1140,15 +1133,88 @@ def _lifts(key, rig):
         curves = {way: {part: _lift_curve(need[way][part], asleep[part], way, FOOT_EASE if part[:2] in FEET else EASE) for part in parts} for way in need}
         if turn < PASSES:
             for way in need:
-                _measure(rig, key, way, curves[way], parts, soles, per, need[way])
+                _measure(rig, key, way, curves[way], parts, hoofs, per, need[way])
     kit.reset(rig)
     _SOLVED[at] = (curves, asleep)
     return _SOLVED[at]
 
 
+# ----- onto the hip and off it ------------------------------------------------------------------------------------
+# The way down ends, and the way up begins, between the pose on the breast alone (where the curves above end) and the pose on one hip (clips_farm_hip).
+
+ROLL_EASE = 8
+
+
+def _ends(key, rig):
+    """(the snapshot on the breast alone, the one on the hip)."""
+    at = (rig.name, rig.as_pointer(), "ends")
+    if at not in _SOLVED:
+        _times, _records, rest = _keys_solved("down", key, rig)
+        curves, _asleep = _lifts(key, rig)
+        m = measures(rig)
+        _curve(rig, key, "down", 1.0, {part: float(c[-1]) for part, c in curves["down"].items()})
+        one = hip.snapshot(rig, m)
+        kit.reset(rig)
+        hip.rolled(rig, SPECIES[key], hip.HIP[key], one["basis"])
+        two = hip.snapshot(rig, m)
+        kit.reset(rig)
+        _SOLVED[at] = (one, two)
+    return _SOLVED[at]
+
+
+def _roll_lifts(key, rig):
+    """{part: curve} over the roll, nothing at either end: what keeps the way between the two poses on top of the floor."""
+    at = (rig.name, rig.as_pointer(), "roll")
+    if at in _SOLVED:
+        return _SOLVED[at]
+    one, two = _ends(key, rig)
+    skin, m = gallop.legs_of(rig).skin, measures(rig)
+    parts = _parts(skin, {foot: m.legs[foot]["chain"][2] for foot in FEET})
+    parts["trunk_up"] = parts.pop("fore_up") | parts.pop("hind_up")
+    per = dict.fromkeys(parts, 1.0)
+    reach = rig.data.bones["Head"].tail_local - rig.data.bones["Neck1"].head_local
+    per["neck_up"] = math.degrees(1.0 / (reach.length * rig.matrix_world.to_scale().z))
+    n = round(hip.HIP[key]["seconds"] * RATE)
+    need = {part: np.zeros(n + 1) for part in parts}
+    curves = {part: np.zeros(n + 1) for part in parts}
+    for _ in range(PASSES):
+        for i in range(n + 1):
+            kit.reset(rig)
+            hip.mix(rig, m, one, two, gallop.smooth(i / n), {part: float(c[i]) for part, c in curves.items()})
+            height = skin.world()
+            for part, which in parts.items():
+                under = -CLEAR - float(height[which, 2].min())
+                if under > 0.0:
+                    need[part][i] += under * per[part]
+        ramp = np.clip(np.minimum(np.arange(n + 1), np.arange(n + 1)[::-1]) / float(ROLL_EASE), 0.0, 1.0)
+        curves = {part: _eased(need[part], ROLL_EASE) * ramp * ramp * (3.0 - 2.0 * ramp) for part in parts}
+    kit.reset(rig)
+    _SOLVED[at] = curves
+    return curves
+
+
+def _roll(key, rig, x):
+    """The rig `x` (0 to 1, in time) of the way onto the hip."""
+    one, two = _ends(key, rig)
+    curves = _roll_lifts(key, rig)
+    lifts = {part: float(np.interp(x, np.linspace(0.0, 1.0, len(c)), c)) for part, c in curves.items()}
+    kit.reset(rig)
+    hip.mix(rig, measures(rig), one, two, gallop.smooth(x), lifts)
+
+
 def moving(way, key, rig, t):
+    """LieDown or GetUp at `t`: the curves between the key poses, then the roll onto the hip (first the roll off it, getting up)."""
+    base = SPECIES[key]["seconds"][0 if way == "down" else 2]
+    extra = hip.HIP[key]["seconds"]
+    at = t * (base + extra)
     curves, _asleep = _lifts(key, rig)
-    _curve(rig, key, way, t, {part: float(np.interp(t, np.linspace(0.0, 1.0, len(c)), c)) for part, c in curves[way].items()})
+    if way == "down" and at > base:
+        _roll(key, rig, min(1.0, (at - base) / extra))
+    elif way == "up" and at < extra:
+        _roll(key, rig, 1.0 - at / extra)
+    else:
+        u = min(1.0, max(0.0, (at if way == "down" else at - extra) / base))
+        _curve(rig, key, way, u, {part: float(np.interp(u, np.linspace(0.0, 1.0, len(c)), c)) for part, c in curves[way].items()})
 
 
 def _breathe(rig, rise):
@@ -1159,23 +1225,18 @@ def _breathe(rig, rise):
 
 
 def sleep(key, rig, t):
-    sp = SPECIES[key]
-    _times, _records, rest = _keys_solved("down", key, rig)     # the pose LieDown ends on, to the last bone
-    pins = _knees(rig, measures(rig), rest)
-    kit.reset(rig)
-    _curves, asleep = _lifts(key, rig)
-    kit.reset(rig)
-    _pose(rig, dict(rest, **asleep), pins)
-    rise = sp["breath"] * (0.5 - 0.5 * math.cos(2 * math.pi * BREATHS * t))
+    _roll(key, rig, 1.0)                                       # the pose LieDown ends on, to the last bone
+    rise = SPECIES[key]["breath"] * (0.5 - 0.5 * math.cos(2 * math.pi * BREATHS * t))
     _breathe(rig, _units(rig, rise))
 
 
 def _table_of(key):
     down, rest, up = SPECIES[key]["seconds"]
+    extra = hip.HIP[key]["seconds"]
     return {
-        "LieDown": (functools.partial(moving, "down", key), down, RATE, False),
+        "LieDown": (functools.partial(moving, "down", key), down + extra, RATE, False),
         "Sleep": (functools.partial(sleep, key), rest, RATE, True),
-        "GetUp": (functools.partial(moving, "up", key), up, RATE, False),
+        "GetUp": (functools.partial(moving, "up", key), up + extra, RATE, False),
     }
 
 
