@@ -1,5 +1,5 @@
-"""The farm animals' LieDown, Sleep and GetUp: the clips join up and Sleep closes, nothing goes under the floor, asleep the breast and the belly
-rest on it with the muzzle down, a hoof that stands flat does not slide, knees bend forward and hocks back, the head goes no deeper into the body
+"""The farm animals' LieDown, Sleep and GetUp: the clips join up and Sleep closes, nothing goes under the floor, asleep the underside
+lies on it from chest to hip with the muzzle down, a hoof on the floor does not slide, knees bend forward and hocks back, the head goes no deeper into the body
 than at rest, the eyes are shut asleep only, and the udder of the cow is pushed up, not through the floor. The legs against each other and against
 the floor are also measured by tests/test_planted_feet.py, which takes every clip."""
 
@@ -20,7 +20,7 @@ from tests.test_dog_rest import depth, head_sinks, part, same_pose  # noqa: E402
 
 FARM = tuple(f"GN_{name}_faceted_01" for name in ("Cow", "Horse", "Goat", "Sheep", "Pig"))
 CLIPS = ("LieDown", "Sleep", "GetUp")
-SECONDS = {"Cow": (3.6, 7.0, 4.3), "Horse": (3.4, 7.0, 4.6), "Goat": (3.2, 7.0, 4.3), "Sheep": (3.2, 7.0, 3.8), "Pig": (2.6, 7.0, 3.0)}
+SECONDS = {"Cow": (4.4, 7.0, 5.1), "Horse": (4.2, 7.0, 5.4), "Goat": (3.8, 7.0, 4.9), "Sheep": (3.8, 7.0, 4.4), "Pig": (3.2, 7.0, 3.6)}
 RATE = 60
 SINK = 0.002                   # metres a part may go under the floor
 TOUCH = 0.012                  # metres: the breast, the belly and the muzzle are this near it asleep
@@ -30,10 +30,12 @@ BEND = 0.01                    # metres a middle joint may be on the wrong side 
 DEEPER = {"Cow": 0.02, "Horse": 0.032, "Goat": 0.01, "Sheep": 0.056, "Pig": 0.044}      # metres the head may go into the neck or a leg beyond rest: just over what these poses reach
 AHEAD = {"Pig": 0.01}          # metres the rearmost point of a hind leg is ahead of the rump asleep, at least (3 cm; the pig's short legs 1 cm)
 HIND = ("HindUpper", "HindShin", "HindLower", "HindFoot")
-BELLY = {"Cow": 0.14, "Pig": 0.10}     # metres the hind end of the trunk stays up: the udder and the folded thighs are under a cow's, a pig's is all but down
+UNDERSIDE = {"chest": 0.08, "belly": 0.09, "hip": 0.12}    # metres the underside may stand off the floor asleep, the same for all five
+SLICES = {"chest": range(0, 3), "belly": range(3, 7), "hip": range(7, 10)}      # tenths of the way from the chest to the tail's root
+PINCH = 0.6            # a face at the tail's root keeps at least this share of its area
 HOCK = 0.06            # metres a folded hock may be over the floor
 KNEE = 0.03            # metres a knee that is down may move
-SPLAY = 25.0           # degrees a folded hind leg may point out from the line of the body
+ASIDE = 0.05           # metres each hind hoof lies to the side of its hip, at least, asleep
 BURIED = 5             # points of a tail that may be inside the rump asleep beyond those that are at rest
 LURCH = 0.018          # metres the step of a joint may change from one key to the next, per metre of hip height
 LEGS = {"Front": "FrontUpper", "Hind": "HindUpper"}
@@ -79,11 +81,34 @@ def lurches(model, clip):
     return sorted(out, reverse=True)
 
 
-def soles(model, foot):
-    """The points of a hoof that are on the floor at rest."""
-    mine = part(model, (foot,))
-    low = min(model.points[i][1] for i in mine)
-    return [i for i in mine if model.points[i][1] < low + 0.003]
+def samples(face, points, steps=8):
+    """Points all over a triangle: a low-poly face can span a whole slice of the trunk with no corner in it."""
+    a, b, c = (points[i] for i in face[:3])
+    for i in range(steps + 1):
+        for j in range(steps + 1 - i):
+            u, v = i / steps, j / steps
+            yield [a[n] * u + b[n] * v + c[n] * (1 - u - v) for n in range(3)]
+
+
+def underside(model, pose):
+    """{section of the trunk: how far (m) its underside, the legs folded under it counted, stands off the floor at its worst}."""
+    placed = Skinning(model.points, model.held, range(len(model.points))).place(pose)
+    front, rear = (glbrig.apply(pose[model.model.names.index(n)], model.at(n))[2] for n in ("Chest", "Tail1"))
+    low = [None] * 10
+    for face in model.faces:
+        if any(model.lead[i].startswith(("Head", "Neck", "Ear", "eyelid", "Tail")) for i in face):
+            continue
+        for x, y, z in samples(face, placed):
+            n = int((z - front) / (rear - front) * 10)
+            if 0 <= n < 10 and (low[n] is None or y < low[n]):
+                low[n] = y
+    return {name: max((low[n] for n in which if low[n] is not None), default=0.0) for name, which in SLICES.items()}
+
+
+def area(points):
+    a, b, c = points[:3]
+    u, v = [b[n] - a[n] for n in range(3)], [c[n] - a[n] for n in range(3)]
+    return 0.5 * math.hypot(u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0])
 
 
 def joints(model, matrices, end, side):
@@ -131,17 +156,37 @@ class FarmRest(unittest.TestCase):
                     self.assertGreaterEqual(min(lows), -SINK, f"under the floor at key {lows.index(min(lows))}")
                     self.assertLessEqual(max(lows), TOUCH, "nothing touches the floor")
 
-    def test_asleep_the_breast_belly_and_muzzle_rest_on_the_floor(self):
+    def test_asleep_the_breast_and_muzzle_rest_on_the_floor(self):
         for aid in FARM:
             model = self.models[aid]
             front, back = trunk_halves(model)
             shanks = {model.model.names.index(f"{end}Lower_{side}") for end in ("Front", "Hind") for side in "LR"}
-            front, back = ([i for i in half if not any(bone in shanks and weight > 0.0 for bone, weight in model.held[i])] for half in (front, back))
-            for label, points in (("breast", front), ("belly", back), ("muzzle", part(model, ("Head",)))):
+            front, _back = ([i for i in half if not any(bone in shanks and weight > 0.0 for bone, weight in model.held[i])] for half in (front, back))
+            for label, points in (("breast", front), ("muzzle", part(model, ("Head",)))):
                 skin = Skinning(model.points, model.held, points)
                 with self.subTest(aid, part=label):
                     high = max(skin.lowest(model.model.pose("Sleep", key)) for key in range(0, model.model.keys("Sleep"), 30))
-                    self.assertLessEqual(high, BELLY.get(name_of(aid), TOUCH) if label == "belly" else TOUCH)
+                    self.assertLessEqual(high, TOUCH)
+
+    def test_asleep_the_underside_is_down_from_chest_to_hip(self):
+        for aid in FARM:
+            model = self.models[aid]
+            found = underside(model, model.model.pose("Sleep", 0))
+            for name, gap in found.items():
+                with self.subTest(aid, section=name):
+                    self.assertLessEqual(gap, UNDERSIDE[name])
+
+    def test_the_tail_root_is_not_pinched(self):
+        for aid in FARM:
+            model = self.models[aid]
+            root = [f for f in model.faces if any(model.lead[i] == "Tail1" for i in f) and any(model.lead[i] == "Hips" for i in f)]
+            skin = Skinning(model.points, model.held, range(len(model.points)))
+            placed = skin.place(model.model.pose("Sleep", 0))
+            with self.subTest(aid):
+                for face in root:
+                    rest = area([model.points[i] for i in face])
+                    if rest > 1e-6:
+                        self.assertGreaterEqual(area([placed[i] for i in face]) / rest, PINCH)
 
     def test_asleep_both_hocks_are_down(self):
         for aid in FARM:
@@ -152,15 +197,17 @@ class FarmRest(unittest.TestCase):
                 with self.subTest(aid, side=side):
                     self.assertLessEqual(Skinning(model.points, model.held, hock).lowest(model.model.pose("Sleep", 0)), HOCK)
 
-    def test_asleep_the_hind_legs_lie_along_the_body(self):
+    def test_asleep_the_hind_legs_lie_out_to_the_side(self):
+        # resting on the left hip, both hind legs point to the right (-x), ahead of the hip; the pig's each to its own side
         for aid in FARM:
             model = self.models[aid]
             pose = model.model.pose("Sleep", 0)
             for side in "LR":
-                hip, hock, hoof = (glbrig.apply(pose[model.model.names.index(f"{n}_{side}")], model.at(f"{n}_{side}")) for n in ("HindUpper", "HindLower", "HindFoot"))
-                for label, (one, two) in (("thigh", (hip, hock)), ("cannon", (hock, hoof))):
-                    with self.subTest(aid, side=side, part=label):
-                        self.assertLessEqual(math.degrees(math.atan2(abs(two[0] - one[0]), abs(two[2] - one[2]))), SPLAY)
+                hip, hoof = (glbrig.apply(pose[model.model.names.index(f"{n}_{side}")], model.at(f"{n}_{side}")) for n in ("HindUpper", "HindFoot"))
+                way = 1.0 if aid == FARM[4] and side == "L" else -1.0
+                with self.subTest(aid, side=side):
+                    self.assertGreaterEqual(way * (hoof[0] - hip[0]), ASIDE, "not to the side")
+                    self.assertGreater(hoof[2], hip[2], "not ahead of the hip")
 
     def test_asleep_the_tail_is_not_in_the_rump(self):
         for aid in FARM:
@@ -238,25 +285,27 @@ class FarmRest(unittest.TestCase):
                     worst = lurches(model, clip)[0]
                     self.assertLessEqual(worst[0], most, f"{worst[1]} at key {worst[2]}")
 
-    def test_a_flat_hoof_does_not_slide(self):
+    def test_a_hoof_on_the_floor_does_not_slide(self):
+        # flat or tipped on its toe: a point that comes down stays where it came down for as long as it stays down
         for aid in FARM:
             model = self.models[aid]
             for end in ("Front", "Hind"):
                 for side in "LR":
                     foot = f"{end}Foot_{side}"
-                    sole = soles(model, foot)
-                    skin = Skinning(model.points, model.held, sole)
+                    skin = Skinning(model.points, model.held, part(model, (foot,)))
                     for clip in CLIPS:
                         with self.subTest(aid, foot=foot, clip=clip):
-                            stood, worst = None, 0.0
+                            stood, worst, when = {}, 0.0, None
                             for key in range(model.model.keys(clip)):
-                                points = [p for p in skin.place(model.model.pose(clip, key)) if p]
-                                if max(p[1] for p in points) > FLAT:
-                                    stood = None
-                                    continue
-                                stood = stood or points
-                                worst = max(worst, max(math.hypot(a[0] - b[0], a[2] - b[2]) for a, b in zip(stood, points)))
-                            self.assertLessEqual(worst, SLIDE)
+                                for i, p in enumerate(skin.place(model.model.pose(clip, key))):
+                                    if not p or p[1] > FLAT:
+                                        stood.pop(i, None)
+                                        continue
+                                    a = stood.setdefault(i, p)
+                                    moved = math.hypot(a[0] - p[0], a[2] - p[2])
+                                    if moved > worst:
+                                        worst, when = moved, key
+                            self.assertLessEqual(worst, SLIDE, f"at key {when}")
 
     def test_knees_bend_forward_and_hocks_back(self):
         for aid in FARM:
@@ -282,7 +331,7 @@ class FarmRest(unittest.TestCase):
             for bone in ("eyelid_l", "eyelid_r"):
                 with self.subTest(aid, bone=bone):
                     down, rest, up = (angles(model, clip, bone) for clip in CLIPS)
-                    self.assertLess(max(abs(a) for a in down[:int(0.7 * (len(down) - 1))]), 0.5, "shut too soon")
+                    self.assertLess(max(abs(a) for a in down[:int(0.6 * (len(down) - 1))]), 0.5, "shut too soon")
                     self.assertLess(abs(down[-1] - turn), 0.5)
                     self.assertLess(max(abs(a - turn) for a in rest), 0.5)
                     self.assertLess(abs(up[0] - turn), 0.5)

@@ -1215,6 +1215,9 @@ def moving(way, key, rig, t):
     else:
         u = min(1.0, max(0.0, (at if way == "down" else at - extra) / base))
         _curve(rig, key, way, u, {part: float(np.interp(u, np.linspace(0.0, 1.0, len(c)), c)) for part, c in curves[way].items()})
+    if way == "up":                                            # the eyes open first, while it is still coming off the hip
+        _lids(rig, 1.0 - gallop.smooth(at / (0.7 * extra)))
+        kit.update()
 
 
 def _breathe(rig, rise):

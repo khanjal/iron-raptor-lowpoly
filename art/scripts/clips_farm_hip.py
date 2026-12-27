@@ -10,13 +10,13 @@ import clip_kit as kit
 
 # seconds: the roll onto the hip (and off it). pitch: nose down; bend: the hindquarters down; sag: the middle of the back down; croll, hroll: how far
 # the breast and the hips are rolled (degrees). hind: per side (the hock aside, as a share of the trunk's half width there; splay: each leg to its
-# own side). press: "trunk" lowers until anything of trunk or thigh touches, "breast" until the breast and belly do. udder: (aside, forward) in m.
+# own side). udder: (aside, forward) in m.
 HIP = {
-    "cow": {"seconds": 0.8, "pitch": -9.0, "bend": 11.0, "sag": -5.0, "croll": 4.0, "hroll": 24.0, "hind": (0.8, 1.1), "press": "breast",
+    "cow": {"seconds": 0.8, "pitch": -9.0, "bend": 11.0, "sag": -5.0, "croll": 4.0, "hroll": 24.0, "hind": (0.2, 1.15),
             "udder": (0.2, 0.1)},
-    "horse": {"seconds": 0.8, "pitch": -5.7, "bend": 11.3, "sag": -5.0, "croll": 4.0, "hroll": 23.9, "hind": (0.8, 1.1)},
-    "goat": {"seconds": 0.6, "pitch": -1.5, "bend": 15.8, "sag": -2.85, "croll": 3.0, "hroll": 19.0, "hind": (0.8, 1.1)},
-    "sheep": {"seconds": 0.6, "pitch": 3.9, "bend": 3.4, "sag": -5.0, "croll": 3.0, "hroll": 19.0, "hind": (0.8, 1.05)},
+    "horse": {"seconds": 0.8, "pitch": -5.7, "bend": 11.3, "sag": -5.0, "croll": 4.0, "hroll": 23.9, "hind": (0.2, 1.15)},
+    "goat": {"seconds": 0.6, "pitch": -1.5, "bend": 15.8, "sag": -2.85, "croll": 3.0, "hroll": 19.0, "hind": (0.2, 1.15)},
+    "sheep": {"seconds": 0.6, "pitch": 3.9, "bend": 3.4, "sag": -5.0, "croll": 3.0, "hroll": 19.0, "hind": (0.2, 1.1)},
     "pig": {"seconds": 0.6, "pitch": -4.0, "bend": 4.9, "sag": -5.0, "croll": 0.0, "hroll": 0.0, "hind": (1.2, 1.2), "splay": True},
 }
 FRONT, HIND = ("LF", "RF"), ("LH", "RH")
@@ -227,7 +227,7 @@ def rolled(rig, sp, hip_of, start):
     for _ in range(2):
         _fold_legs(rig, m, sp, hip_of, front, low)
         low = _low(rig, *FLOOR_BONES) / scale
-    pressed = BREAST_BONES if hip_of.get("press") == "breast" else FLOOR_BONES
+    pressed = BREAST_BONES                          # the breast and belly are on the floor; the thighs are laid flat round them
     _drop(rig, _low(rig, *pressed) - 0.002)
     rise, fore, knee = {"L": 0.0, "R": 0.0}, {f: 0.0 for f in FRONT}, {"L": 0.0, "R": 0.0}
     for _ in range(6):
