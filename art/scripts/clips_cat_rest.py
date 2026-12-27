@@ -322,7 +322,7 @@ POSES = {"Sit": sit, "Sleep": sleep}
 SPHINX = {
     "Hips": (0.0, 0.0, 0.0), "Spine": (0.0, 0.0, 0.0), "Chest": (0.0, -2.0, 0.0),
     "Neck1": (0.0, -14.0, 0.0), "Neck2": (0.0, -6.0, 0.0), "Head": (0.0, 2.0, 0.0),
-    "LH": {"upper": (22.0, None), "lower": (176.0, -5.0), "foot": (4.0, -5.0), "height": 0.0, "slide": 0.0},
+    "LH": {"upper": (22.0, None), "lower": (-184.0, -5.0), "foot": (4.0, -5.0), "height": 0.0, "slide": 0.0},
     "RH": {"upper": (-22.0, None), "lower": (-176.0, -5.0), "foot": (-4.0, -5.0), "height": 0.0, "slide": 0.0},
     "LF": {"upper": (4.0, None), "lower": (2.0, -6.0), "foot": (0.0, -6.0), "height": 0.0, "slide": 0.14},
     "RF": {"upper": (-4.0, None), "lower": (-2.0, -6.0), "foot": (0.0, -6.0), "height": 0.0, "slide": 0.14},
