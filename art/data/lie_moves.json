@@ -176,7 +176,7 @@
   "top": 1.056,
   "cover": {
    "hip": 0.219,
-   "shoulder": 0.282,
+   "shoulder": 0.276,
    "feet": 0.255,
    "all": 0.284,
    "width": [
@@ -196,9 +196,9 @@
   "top": 0.969,
   "cover": {
    "hip": 0.239,
-   "shoulder": 0.286,
+   "shoulder": 0.277,
    "feet": 0.267,
-   "all": 0.286,
+   "all": 0.277,
    "width": [
     0.352,
     0.437
