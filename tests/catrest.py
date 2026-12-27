@@ -283,8 +283,7 @@ class Cat:
         for foot in FRONT:
             worst.note("shoulder out of the chest", self.shoulder_out(points, foot, trunk), key)
         for foot in HIND:
-            if key % LOOPS == 0:
-                worst.note("top of a thigh out of the body", self.shoulder_out(points, foot, trunk), key)
+            worst.note("top of a thigh out of the body", self.shoulder_out(points, foot, trunk), key)
             worst.note("hip joint out of the body", self.joint_out(points, matrices, foot, trunk), key)
         for foot in LEGS:
             worst.note("front leg in the trunk" if foot in FRONT else "hind leg in the trunk", share(self.legs[foot], trunk), key)

@@ -55,19 +55,22 @@ def farthest(lids, found):
 
 class LidSlides(unittest.TestCase):
     def test_at_every_key_a_lid_has_slid_as_far_as_its_turn_says(self):
-        shut = set()
+        shut, sleepers = set(), set()
         for aid, asset in ASSETS.items():
             model = glbrig.Model(MODELS / asset["glb"])
             scale = next((n.get("scale", (1.0,))[0] for n in model.doc["nodes"] if n.get("name", "").endswith("_Rig")), 1.0)
+            if "Sleep" in model.clips:
+                sleepers.add(aid)
             for clip in model.clips:
                 for bone in BONES:
                     found = rows(model, clip, bone, scale)
                     if max(turn / asset["eyelids"]["turn"] for turn, _ in found) > 0.99:
-                        shut.add(aid.split("_")[0] + asset["eyelids"].get("slide", ""))
+                        shut.add(aid)
                     off, key, turn = farthest(asset["eyelids"], found)
                     with self.subTest(aid, clip=clip, bone=bone):
                         self.assertLessEqual(off, NEAR, f"key {key}, turned {turn:.0f} degrees")
-        self.assertEqual(shut, {"GP", "GN", "GNahead"})                     # people, dogs, cats and farm animals: none was passed over
+        self.assertEqual(shut, sleepers)                    # every one that sleeps shuts its eyes, and none was passed over
+        self.assertGreaterEqual(len(sleepers), 24)          # the people, dogs, cats and farm animals
 
     def test_a_slide_kept_for_the_second_half_of_the_turn_is_caught(self):
         lids = {"turn": -40.0, "shift": 0.016, "slide": "ahead"}

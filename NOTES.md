@@ -893,7 +893,7 @@ The ten dogs have Sit, LieDown (once; it starts on Sit's first pose and ends on 
 
 ## Eyelids for the other animals (2026-12-24)
 
-- The horse, cow, sheep, goat, pig, the five cats and the fox have the same two bones, `eyelid_l` and `eyelid_r`: open at rest, shut as the manifest's `eyelids` says. **None of them has a Sleep or LieDown clip**, so every clip holds their eyes open. All shut from above, by a turn and a slide of the bone; no bone is scaled. The eyes of the farm animals and the fox stand out of the side of the head, so theirs are another shape, a **rolled lid** (`art/scripts/rolled_lids.py`).
+- The horse, cow, sheep, goat, pig, the five cats and the fox have the same two bones, `eyelid_l` and `eyelid_r`: open at rest, shut as the manifest's `eyelids` says. The farm animals and the cats shut them in LieDown, Sleep and GetUp; the fox has none of these clips yet, so its clips hold its eyes open. All shut from above, by a turn and a slide of the bone; no bone is scaled. The eyes of the farm animals and the fox stand out of the side of the head, so theirs are another shape, a **rolled lid** (`art/scripts/rolled_lids.py`).
 - **How to run them**, p going from 0 (open) to 1 (shut), all of `slide: ahead`: turn the bone `turn` x p about its +X and slide it along +Y by `shift` x p x (3 - 2p).
 
 | Animal | Turn | Slide, mm | `slide` | Triangles, both lids |
