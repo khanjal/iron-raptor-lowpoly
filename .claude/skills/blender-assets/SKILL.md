@@ -241,6 +241,8 @@ Loops, reset, extremes, joints and size of motion: "Animation".
 - **Per-key corrections make limbs jump.** A fix that switches on at one key and off at the next (pushing a part out of the floor, or a hoof into reach) reads as a lurch. Solve a few key poses once, curve between them, and make whatever is still needed an eased curve over many keys; test the change of step of every joint and tip at every key (`test_no_joint_lurches`).
 - **A turn-only blend to the standing pose swings the hoofs.** Blend the hoofs' places, then put the legs to them by IK, and hand over to the Idle turns only at the very end.
 - **What cannot be squashed by its bones gets one**: the cow's udder hangs below her belly and would sink into the floor lying down; it has a bone of its own that pushes it up into the belly and rests in every other clip.
+- **A tipped hoof skates too.** A check of flat soles misses a hoof that slides on its toe: follow every point of a hoof from where it came down (`test_a_hoof_on_the_floor_does_not_slide`), and move a hoof only while it is carried.
+- **Lying down is measured along the whole underside, and looked at from a standing person's height.** One lowest point lets legs under a floating chest pass: take the lowest point of the chest, belly and hip each (`test_asleep_the_underside_is_down_from_chest_to_hip`), and render from 1.6 m up, 3 m away, from both sides and behind, where light under the body shows.
 - **A neck bent sharply at one joint parts from its mane**: share the bend between the neck bones and hang the head steeper (`test_the_mane_stays_on_the_neck`).
 
 ### What holds it up
