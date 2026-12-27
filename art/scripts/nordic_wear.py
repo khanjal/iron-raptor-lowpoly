@@ -171,6 +171,25 @@ def rim(s, outer, inner, paint):
         s.face((outer[k], outer[k + 1], inner[k + 1], inner[k]), paint)
 
 
+def ringed(f, rows):
+    """Say that what is drawn next, in rows (z, half width, ...), is a skirt that lies on a sleeper as lie_skirt.py lays one (kit_people.skirt_tags)."""
+    legs = []
+    for z, *_rest in rows:
+        y, across, deep = f.leg_at(z)
+        legs.append((f.leg_x(), y, (across + deep) / 2 + UNDER_SUIT))
+    f.skirt = {"rows": [(z, wide, leg) for (z, wide, *_rest), leg in zip(rows, legs)], "tags": {}, "lift": .008}
+
+
+def ringed_row(f, sgn, row, columns, walls, joined=()):
+    """Tag one row of a skirt's half with its place in lie_skirt.py's ring of fourteen: columns run 0..6 front to back on the left and 13..7 on the
+    right. walls: its outer and inner vertices; joined: the places in it, the front's and back's middle, that go with both halves."""
+    if not hasattr(f, "skirt"):
+        return
+    for k, (column, outer, inner) in enumerate(zip(columns, *walls)):
+        place = (13.5 if column == 0 else 6.5) if k in joined else column if sgn > 0 else 13 - column
+        f.skirt["tags"].update({outer: (row, place, 0.0), inner: (row, place, -.008)})
+
+
 def _panel_rings(f, z, w, fore, back, gap):
     """The outer and the inner ring of one row of a panel, their front and back middles drawn apart by the gap."""
     ring = f.torso_ring(z, w, fore, back)
@@ -238,6 +257,8 @@ def panel(f, sgn, rows, columns, colour, lining, border, gap=None, placket=False
         weights = _panel_weights(sgn, z, pts, above, knee, hips)
         outer.append([s.vert(p, w_) for p, w_ in zip(pts, weights)])
         inner.append([s.vert(p, w_) for p, w_ in zip(back_pts, weights)])
+    for row, numbers in enumerate(zip(outer, inner)):
+        ringed_row(f, sgn, row, columns, numbers)
     hem = len(rows) - 2
 
     def side(b):
@@ -373,6 +394,7 @@ def _slit_robe(f, c):
     waist = f.torso_at(1.05)
     rows = [(1.05, waist[0] + .022, waist[1] - .022, waist[2] + .022), (.94, hip + .040, fore - .046, back + .044), (.79, hip + .080, fore - .070, back + .074),
             (.56, hip + .118, fore - .072, back + .104), (.485, hip + .122, fore - .070, back + .108), (.27, hip + .130, fore - .082, back + .108), (.215, hip + .126, fore - .086, back + .112)]
+    ringed(f, rows)
     for _side, sgn in SIDES:
         panel(f, sgn, rows, (0, 1, 3, 5, 6), robe, c["lining"], c["trim"], gap=lambda z: (.006 + max(0, 1.0 - z) * .095, .003 + max(0, .90 - z) * .012), placket=True, knee=.5)
     hands(f)
@@ -555,11 +577,8 @@ def fluted(f, sgn, c, rows, columns=7):
     walled(s, outer, inner, paint, c["lining"])
     rim(s, outer[0], inner[0], c["trim"])
     rim(s, outer[-1], inner[-1], c["trim"])
-    for row, (z, _wide, _fore, _back, _fold) in enumerate(rows):
-        for k, numbers in enumerate(zip(outer[row], inner[row])):
-            # the column of lie_skirt.py's ring of fourteen: 0..6 front to back on the left, 13..7 on the right; the middle two go with both halves
-            column = {0: 13.5, columns - 1: 6.5}.get(k, k if sgn > 0 else 13 - k)
-            f.skirt["tags"].update({numbers[0]: (row, column, 0.0), numbers[1]: (row, column, -.008)})
+    for row, numbers in enumerate(zip(outer, inner)):
+        ringed_row(f, sgn, row, range(columns), numbers, joined=(0, columns - 1))
 
 def _drape_level(f, z, off):
     """How far back the drape hangs at a height. off None: on the straight from 1.37 to .96, so that no face there is longer than the hair over it can
@@ -614,11 +633,7 @@ def _gown(f, c):
     seat(f, start, robe)                                             # what comes through the gown, sitting, is its own colour
     rows = [(1.185, .130, .122, .100, .000), (1.04, .176, .152, .128, .005), (.93, .196, .156, .150, .010), (.70, .210, .168, .192, .017),
             (.46, .224, .198, .204, .022), (.21, .250, .220, .222, .028)]
-    legs = []
-    for z, *_rest in rows:
-        y, across, deep = f.leg_at(z)
-        legs.append((f.leg_x(), y, (across + deep) / 2 + UNDER_SUIT))
-    f.skirt = {"rows": [(z, wide, leg) for (z, wide, *_rest), leg in zip(rows, legs)], "tags": {}, "lift": .008}       # how it lies on a sleeper (lie_skirt.py)
+    ringed(f, rows)
     for _side, sgn in SIDES:
         loose(f, f.hems, fluted, sgn, c, rows)
     for side, sgn in SIDES:
@@ -725,6 +740,7 @@ def _long_coat(f, c):
             (.79, hip + .062, fore - .074, back + .074, .050), (.56, hip + .082, fore - .050, back + .104, .040), (.485, hip + .088, fore - .056, back + .108),
             (.27, hip + .100, fore - .042, back + .108), (.215, hip + .102, fore - .042, back + .112)]
     first = len(f.s.verts)
+    ringed(f, rows)
     for _side, sgn in SIDES:
         panel(f, sgn, rows, (0, 1, 2, 3, 5, 6), coat, c["lining"], trim, gap=lambda z: (.026 + max(0, 1.0 - z) * .13, _coat_split(z)), placket=True, knee=.8, faced=3)
     f.hems.update(range(first, len(f.s.verts)))                                # a long skirt, sitting: it lies on the seat, and stands between calves and chair

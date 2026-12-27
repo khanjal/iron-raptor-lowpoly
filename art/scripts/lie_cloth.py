@@ -16,7 +16,7 @@ FALL = 1.6              # how steeply cloth falls beside what it lies on (rise o
 THIN = .12              # what is left of a point's distance from where it comes to rest, which keeps two walls apart
 UNDER = .004            # how far under the lying surface the flattest of it goes
 PRESS = .012            # and under the pillow's top, for what the head lies on
-LOCK = (.006, .004)     # how far over the skin the hair drawn forward lies on neck and chest, and how far beside them it keeps that height
+LOCK = (.003, .004)     # how far over the skin the hair drawn forward lies on neck and chest, and how far beside them it keeps that height
 HANG = .08              # metres under the head's joint over which such hair comes to lie on what is under it
 EDGE = (.24, .34)       # metres along the bed from the head's middle at which the pillow ends, softened
 
