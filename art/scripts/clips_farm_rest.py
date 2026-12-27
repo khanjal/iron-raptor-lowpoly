@@ -803,6 +803,29 @@ def _plant(rig, records):
                 got.update({f"{foot}_{part}": before[f"{foot}_{part}"] for part in ("hoof", "turn")})
 
 
+def _key_record(rig, sp, way, time, state, lie, rest):
+    """The record of one key pose of a way."""
+    state = dict(state)
+    if way == "up" and "tail_held" in sp:          # this tail stays where it lies until the hind legs are out from beside it
+        state["swing"] = lie["swing"] * (1.0 - gallop.smooth((time - sp["tail_held"]) / 0.15))
+    got = _solve(rig, sp, state)
+    if (way == "down" and time >= 1.0) or (way == "up" and time <= 0.0):
+        got = rest
+    for foot in FRONT:                             # down on its knee, a foreleg is where it lies asleep: the knee does not move
+        if got[f"{foot}_knelt"][0]:
+            got.update({f"{foot}_{part}": rest[f"{foot}_{part}"] for part in ("hoof", "turn", "mid")})
+    if time == (0.0 if way == "down" else 1.0):    # standing, the legs are the Idle pose's own
+        got.update(_stood(rig, measures(rig)))
+    return got
+
+
+def _same_side(got, before):
+    """A turn and its negative are the same: take the one near the key before."""
+    for name in TAIL:
+        if sum(a * b for a, b in zip(got[name], before[name])) < 0.0:
+            got[name] = tuple(-a for a in got[name])
+
+
 def _keys_solved(way, key, rig):
     """(the key times, the record of each, the lying record) of a way, solved once."""
     at = (rig.name, rig.as_pointer(), way)
@@ -812,20 +835,9 @@ def _keys_solved(way, key, rig):
         rest = _solve(rig, sp, lie)
         times, records = [], []
         for time, state in _table(sp["order"], way, lie):
-            state = dict(state)
-            if way == "up" and "tail_held" in sp:          # this tail stays where it lies until the hind legs are out from beside it
-                state["swing"] = lie["swing"] * (1.0 - gallop.smooth((time - sp["tail_held"]) / 0.15))
-            got = _solve(rig, sp, state)
-            if (way == "down" and time >= 1.0) or (way == "up" and time <= 0.0):
-                got = rest
-            for foot in FRONT:                             # down on its knee, a foreleg is where it lies asleep: the knee does not move
-                if got[f"{foot}_knelt"][0]:
-                    got.update({f"{foot}_{part}": rest[f"{foot}_{part}"] for part in ("hoof", "turn", "mid")})
-            if time == (0.0 if way == "down" else 1.0):      # standing, the legs are the Idle pose's own
-                got.update(_stood(rig, measures(rig)))
-            for name in TAIL:                                # a turn and its negative are the same: take the one near the key before
-                if records and sum(a * b for a, b in zip(got[name], records[-1][name])) < 0.0:
-                    got[name] = tuple(-a for a in got[name])
+            got = _key_record(rig, sp, way, time, state, lie, rest)
+            if records:
+                _same_side(got, records[-1])
             times.append(time)
             records.append(got)
         _plant(rig, records if way == "down" else records[::-1])
@@ -844,7 +856,7 @@ def _knees(rig, m, sp, rest):
     return _SOLVED[at]
 
 
-def _place_body(rig, m, sp, got, pins):
+def _place_body(rig, m, got, pins):
     """The trunk of a record, moved so that a knee that is down stays where it is: the shoulder goes round it."""
     s = {name: got[name][0] for name in PARAMS}
     s["neck"] -= got.get("neck_up", 0.0)
@@ -933,7 +945,7 @@ def _off_the_floor(rig, m, got, foot):
 def _pose(rig, sp, got, pins):
     """The (reset) rig posed as a record, or as what lies between records."""
     m = measures(rig)
-    s, pitch = _place_body(rig, m, sp, got, pins)
+    s, pitch = _place_body(rig, m, got, pins)
     got = dict(got, **{f"{foot}_hoof": _off_the_floor(rig, m, got, foot) for foot in FEET})
     for foot in FEET:
         x, y, z = got[f"{foot}_hoof"]
@@ -1103,11 +1115,11 @@ def _lifts(key, rig):
     soles = _soles_down(skin, parts)
     seconds = dict(zip(("down", "rest", "up"), SPECIES[key]["seconds"]))
     reach = rig.data.bones["Head"].tail_local - rig.data.bones["Neck1"].head_local
-    per = {part: 1.0 for part in parts}
+    per = dict.fromkeys(parts, 1.0)
     per["neck_up"] = math.degrees(1.0 / (reach.length * rig.matrix_world.to_scale().z))       # degrees of neck a metre of muzzle takes
     need = {way: {part: np.zeros(round(seconds[way] * RATE) + 1) for part in parts} for way in ("down", "up")}
     # what the sleeping pose itself asks: the end of the way down, as it lies
-    asleep = {part: 0.0 for part in parts}
+    asleep = dict.fromkeys(parts, 0.0)
     for _ in range(3):
         _curve(rig, key, "down", 1.0, asleep)
         height = skin.world()
