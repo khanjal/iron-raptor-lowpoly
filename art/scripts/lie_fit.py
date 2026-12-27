@@ -15,7 +15,7 @@ from lie_body import DRAWN, LYING
 
 FPS = 60
 # seconds in a move at which each of its shapes is all the way on; before the first and after the last it goes from and to nothing
-TIMES = {"LieDown": (0.0, .15, .35, .62, .90, 1.20, 1.50, 1.90, 2.35, 2.90), "GetUp": (.05, .35, .75, 1.10, 1.40, 1.68, 2.02, 2.32, 2.66, 2.98)}
+TIMES = {"LieDown": (0.0, .27, .60, .90, 1.20, 1.50, 1.90, 2.35, 2.90), "GetUp": (.05, .35, .75, 1.10, 1.40, 1.68, 2.02, 2.32, 2.90)}
 STEP, CLOSER = 3, 2             # every so many keys are fitted, and of someone whose layers are tied (`layered`)
 ROUNDS, MORE = 22, 27           # so many times over
 HOLDS, LATER = 15, 24           # rounds after which it is made to come to rest
@@ -38,6 +38,7 @@ def ease(u):
     return u * u * u * (u * (6 * u - 15) + 10)
 
 
+PLACE = "pc,pcd->pd"            # shares of corners, the corners -> places
 HOP = .0145                     # metres the cloth may be elsewhere as a move begins or ends than in the clip before or after it
 ENDS = "Bed0"                   # on where a move begins or ends sitting: for a coat with a leg through it as it is sat on
 
@@ -46,10 +47,17 @@ def names():
     return [f"Bed{n + 1}" for n in range(sum(len(t) - 2 for t in TIMES.values()))]
 
 
+def sitting(clip, seconds):
+    """How much of ENDS is on."""
+    if clip == "LieDown":
+        return float(1.0 - ease(seconds / .30))
+    return float(ease((seconds - 2.60) / .30)) if clip == "GetUp" else 0.0
+
+
 def curves(clip, seconds):
     """{shape: how much of it there is} at some time of a clip."""
     n = 0
-    out = {ENDS: float(1.0 - ease(seconds / .15) if clip == "LieDown" else ease((seconds - 2.83) / .15) if clip == "GetUp" else 0.0)}
+    out = {ENDS: sitting(clip, seconds)}
     for name, times in TIMES.items():
         for a, b, c in zip(times, times[1:], times[2:]):
             n += 1
@@ -76,14 +84,14 @@ def _places(points, faces, spacing):
         corners.append(np.tile(face, (len(grid), 1)))
         shares.append(grid)
     corners, shares = np.concatenate(corners), np.concatenate(shares)
-    at = np.einsum("pc,pcd->pd", shares, points[corners])
+    at = np.einsum(PLACE, shares, points[corners])
     _, first = np.unique(np.c_[(at / (.5 * spacing)).round(), np.concatenate(ways).round()], axis=0, return_index=True)
     return corners[first], shares[first]
 
 
 def crossings(points, triangles, way, under=None):
     """(how far each point has to go along `way` to be out of everything the triangles close in, 0 for one that is in nothing), which triangle it comes
-    out of), and with `under` (which triangles count for it) also how far back against it the first of their fronts is, and which that is."""
+    out of), and between them, with `under` (which triangles count for it), how far back against it the first of their fronts is (and then which that is)."""
     across = lie_body.unit(np.cross(way, (1.0, 0.0, 0.0) if abs(way[0]) < .9 else (0.0, 1.0, 0.0)))
     frame = np.stack((across, np.cross(way, across), way))
     p, t = (points @ frame.T).astype(np.float32) + np.float32((1.3e-6, 1.7e-6, 0)), (triangles @ frame.T).astype(np.float32)
@@ -113,9 +121,9 @@ def crossings(points, triangles, way, under=None):
         first, at = np.unique(w[clear_], return_index=True)
         out[first] = f[clear_[at]]
         met[first] = use[which[on][order][clear_[at]]]
-    if under is None:
-        return out, met
     back = np.full(len(points), np.inf)
+    if under is None:
+        return out, back, met
     on = (far <= 0) & (leaves > 0) & (out[who] == 0) & under[use[which]]
     order = np.lexsort((-far[on], who[on]))
     first, at = np.unique(who[on][order], return_index=True)
@@ -207,7 +215,7 @@ class Fit:
         long = np.linalg.norm(rest[self.edges[:, 0]] - rest[self.edges[:, 1]], axis=1)
         self.edges, self.long = self.edges[long > 1e-4], long[long > 1e-4]
         self.corner, self.part = _places(rest, self.faces, SPACING)
-        self.side = lie_body.unit(np.einsum("pc,pcd->pd", self.part, self.out[self.corner]))
+        self.side = lie_body.unit(np.einsum(PLACE, self.part, self.out[self.corner]))
         self.cape = self._capes()
         self.is_hair = self.hair[self.corner[:, 0]]
         self.is_cape = self.cape[self.corner[:, 0]]
@@ -245,7 +253,7 @@ class Fit:
             skin = body.skin(key[2])
             here = {}
             for group, (corner, part, own) in self.solid.items():
-                at = np.einsum("pc,pcd->pd", part, skin[corner])
+                at = np.einsum(PLACE, part, skin[corner])
                 here[group] = at, lie_body.unit(np.cross(skin[own[:, 1]] - skin[own[:, 0]], skin[own[:, 2]] - skin[own[:, 0]]))
             here["round"] = self._round(here)
             knees = max(key[2].heads[body.number[f"calf_{side}"]][2] - key[2].heads[body.number[f"thigh_{side}"]][2] for side in "lr")
@@ -261,7 +269,7 @@ class Fit:
         goes straight from one to the other and does not hang down between them."""
         body = self.body
         corner, part, own = self.solid["legs"]
-        at = np.einsum("pc,pcd->pd", part, body.upright[corner])
+        at = np.einsum(PLACE, part, body.upright[corner])
         way = lie_body.unit(np.cross(body.upright[own[:, 1]] - body.upright[own[:, 0]], body.upright[own[:, 2]] - body.upright[own[:, 0]]))
         low, high = body.heads[body.number["foot_l"], 2], body.heads[body.number["thigh_l"], 2]
         out = []
@@ -315,9 +323,9 @@ class Fit:
         for n, piece in enumerate(lie_body.pieces(rest, self.faces)):
             label[np.unique(piece)] = n
         cc, cp = _places(rest, self.faces, .02)
-        cat = np.einsum("pc,pcd->pd", cp, rest[cc])
+        cat = np.einsum(PLACE, cp, rest[cc])
         bc, bp = _places(body.upright, bodyfaces, .02)
-        bat = np.einsum("pc,pcd->pd", bp, body.upright[bc])
+        bat = np.einsum(PLACE, bp, body.upright[bc])
         head = body.heads[body.number["Head"], 2]
         for i, p in enumerate(at):
             if self.hair[i] and p[2] > head + .02:
@@ -385,7 +393,6 @@ class Fit:
 
     def _asked(self, x):
         out = []
-        edge, surface, pillow = self.bed[2], self.bed[0], self.bed[1]
         cloth = np.flatnonzero(~self.is_hair)
         # over the hips cloth lies on a thigh that is drawn up to it with either side
         waist = np.einsum("pc,pc->p", self.part[cloth], self.rest[self.corner[cloth], 2]) > self.body.heads[self.body.number["thigh_l"], 2] + .06
@@ -394,7 +401,7 @@ class Fit:
         hair = np.flatnonzero(self.is_hair)
         for k in range(len(self.keys)):
             first = len(out)
-            at = np.einsum("pc,pcd->pd", self.part, x[k][self.corner])
+            at = np.einsum(PLACE, self.part, x[k][self.corner])
             side = lie_body.unit(np.einsum("pc,pcij,pj->pi", self.part, self.blend[k][self.corner], self.side))
 
             def touch(which, group, facing, margin, weight, way=side, k=k, at=at, **more):
@@ -405,18 +412,8 @@ class Fit:
             touch(below, "legs", 1, .003 if self.asleep[k] else .015, 8.0)
             touch(above, "legs", 0, .003 if self.asleep[k] else .010, 8.0, deep=.10)
             touch(cloth, "trunk", 1, .003, 6.0)
-            inward = self._inward(k, at) if len(capes) else side
             touch(hair, "round", 1, .002, 14.0, deep=.15)
-            for s in "lr":
-                if s == "l" or not self.asleep[k]:                    # the right one lies well on the belly
-                    touch(gowns, f"arm_{s}", -1, .008, 14.0, deep=.08)
-                if len(capes):
-                    if (k, s) in self.sided:                          # it is known which side of this arm it goes by
-                        by = np.tile(self._ways(k)[self.sided[k, s]], (len(at), 1))
-                        touch(capes, f"arm_{s}", 1, .016, 16.0, way=by, deep=.30, aside=.05)
-                        continue
-                    touch(np.setdiff1d(capes, self._under_hand(k, at, capes, s, out)), f"arm_{s}", 1, .016, 16.0, way=inward, deep=.30, aside=.05)
-                    touch(capes, f"upper_{s}", 1, .003, 5.0, way=inward, deep=.10, aside=.04)
+            self._round_arms(k, at, side, gowns, capes, touch, out)
             if self.asleep[k] and len(gowns):
                 self._beside_hand(k, at, gowns, out)
             self._on_bed(k, at, out)
@@ -427,6 +424,19 @@ class Fit:
             out[first:] = [(*row[:3], row[3] * often * np.where(row[2] > 0, here, 1.0)) for row in out[first:]]
             self._kept(k, x[k], out)
         return [np.concatenate(part) for part in zip(*out)]
+
+    def _round_arms(self, k, at, side, gowns, capes, touch, out):
+        """Gowns outside the arms, capes on the back's side of them."""
+        inward = self._inward(k, at) if len(capes) else side
+        for s in "lr":
+            if s == "l" or not self.asleep[k]:                        # the right one lies well on the belly
+                touch(gowns, f"arm_{s}", -1, .008, 14.0, deep=.08)
+            if len(capes) and (k, s) in self.sided:                   # it is known which side of this arm it goes by
+                by = np.tile(self._ways(k)[self.sided[k, s]], (len(at), 1))
+                touch(capes, f"arm_{s}", 1, .016, 16.0, way=by, deep=.30, aside=.05)
+            elif len(capes):
+                touch(np.setdiff1d(capes, self._under_hand(k, at, capes, s, out)), f"arm_{s}", 1, .016, 16.0, way=inward, deep=.30, aside=.05)
+                touch(capes, f"upper_{s}", 1, .003, 5.0, way=inward, deep=.10, aside=.04)
 
     def _beside_hand(self, k, at, gowns, out):
         """A sleeper's left hand lies beside the skirt and not under it."""
@@ -467,17 +477,21 @@ class Fit:
         run = []
         for k in [*sorted(met), None]:
             if run and (k is None or k - run[-1] > 6 or self.keys[k][0] != self.keys[run[-1]][0]):
-                far = np.max([met[j][3].max(axis=1) for j in run], axis=0)
-                had = [self.sided[j, side] for j in run if (j, side) in self.sided]
-                best = max(set(had), key=had.count) if had else int(far.argmin())
-                if far.min() < .5 * far[best]:
-                    best = int(far.argmin())
-                for j in range(max(run[0] - 2, 0), min(run[-1] + 3, len(self.keys))):
-                    if self.keys[j][0] == self.keys[run[0]][0] and self.sided.get((j, side)) != best:
-                        self.sided[j, side] = best
-                        self.held[j] = {name: ask for name, ask in self.held[j].items() if name[0] != side}
+                self._take_side(side, met, run)
                 run = []
             run.append(k)
+
+    def _take_side(self, side, met, run):
+        """The side of an arm for a run of keys."""
+        far = np.max([met[j][3].max(axis=1) for j in run], axis=0)
+        had = [self.sided[j, side] for j in run if (j, side) in self.sided]
+        best = max(set(had), key=had.count) if had else int(far.argmin())
+        if far.min() < .5 * far[best]:
+            best = int(far.argmin())
+        for j in range(max(run[0] - 2, 0), min(run[-1] + 3, len(self.keys))):
+            if self.keys[j][0] == self.keys[run[0]][0] and self.sided.get((j, side)) != best:
+                self.sided[j, side] = best
+                self.held[j] = {name: ask for name, ask in self.held[j].items() if name[0] != side}
 
     def _legs_seen(self, k, skin, x, cloth):
         """Places halfway along the edges of a leg with cloth between them and the bone and none beyond."""
@@ -507,10 +521,10 @@ class Fit:
         """Where the edges of a forearm or a hand go through a cape: (corners and shares of those places, where they are, how far each has to go each way
         to be clear of the arm), or None."""
         edges = self.arms[side]
-        i, f, t, part = across(skin[edges[:, 0]], skin[edges[:, 1]], x[capes])
+        i, f, _far, part = across(skin[edges[:, 0]], skin[edges[:, 1]], x[capes])
         if not len(i):
             return None
-        at = np.einsum("pc,pcd->pd", part, x[capes[f]])
+        at = np.einsum(PLACE, part, x[capes[f]])
         points = skin[np.unique(edges)]
         points = points[((points > at.min(axis=0) - .1) & (points < at.max(axis=0) + .1)).all(axis=1)]
         reach = []
@@ -525,7 +539,7 @@ class Fit:
         """Ask for what _look found."""
         if self.held[k]:
             corner, part, way, target, weight = (np.array(v) for v in zip(*self.held[k].values()))
-            now = (np.einsum("pc,pcd->pd", part, x[corner]) * way).sum(axis=1)
+            now = (np.einsum(PLACE, part, x[corner]) * way).sum(axis=1)
             near = now < target + .008
             self._rows(k, corner[near], part[near], way[near], np.maximum(target, now)[near], np.where(now < target, weight, .3 * weight)[near], out)
 
@@ -554,7 +568,7 @@ class Fit:
         return lie_body.unit(way - (way @ line)[:, None] * line)
 
     def _on_bed(self, k, at, out):
-        surface, pillow, edge, (px, py) = self.bed
+        surface, pillow, edge, (px, _py) = self.bed
         may = np.where(self.behind_place, .017 if self.asleep[k] else .050, .009)
         top = np.full(len(at), surface)
         on = self.head_place & (np.abs(at[:, 0] - px) < .28)
@@ -568,7 +582,7 @@ class Fit:
         pushed = at[low, 2] < (top - may)[low]
         self._rows(k, self.corner[low], self.part[low], np.tile((0.0, 0.0, 1.0), (len(low), 1)), np.maximum(top - may, at[:, 2])[low], np.where(pushed, 14.0, 3.0), out)
         # what lies on the bed by itself stays down on it
-        was = np.einsum("pc,pcd->pd", self.part, self.base[k][self.corner])
+        was = np.einsum(PLACE, self.part, self.base[k][self.corner])
         up = np.flatnonzero(self.behind_place & ~self.is_hair & (was[:, 1] > edge + .02) & (was[:, 2] < surface + .009) & (at[:, 2] > surface + .004))
         self._rows(k, self.corner[up], self.part[up], np.tile((0.0, 0.0, 1.0), (len(up), 1)), np.full(len(up), surface + .002), 15.0, out)
 
@@ -582,7 +596,7 @@ class Fit:
         way = self._ahead(k, sign)
         _inside, far, _met = crossings(x[mine] + SUNK * way, triangles, way, under=self.lain_on)     # it may lie a little in what is worn under it
         far = np.maximum(far - SUNK, 0.0)
-        inside, _met = crossings(x[mine], triangles, way)
+        inside, _back, _met = crossings(x[mine], triangles, way)
         far[inside > 0] = 0.0
         return far
 
@@ -610,7 +624,7 @@ class Fit:
         i, corner, part, apart = (v[own] for v in self.on_cloth)
         if len(i):
             way = turned[i]
-            now = ((x[i] - np.einsum("pc,pcd->pd", part, x[corner])) * way).sum(axis=1)
+            now = ((x[i] - np.einsum(PLACE, part, x[corner])) * way).sum(axis=1)
             front = self.hair[i] & ~self.behind[i]
             hair = self.hair[i]
             most = np.where(self.layered & ~hair, .06, np.where(front, .001, .006))              # a cape may come away from the gown under it for a while
@@ -627,7 +641,7 @@ class Fit:
         i, corner, part, apart = self.on_body
         if len(i):
             way = turned[i]
-            under = (np.einsum("pc,pcd->pd", part, self.skins[k][corner]) * way).sum(axis=1)
+            under = (np.einsum(PLACE, part, self.skins[k][corner]) * way).sum(axis=1)
             now = (x[i] * way).sum(axis=1) - under
             most = np.where(self.hair[i], np.minimum(apart, .006) + .002, 9.0)
             want = np.clip(now, np.minimum(apart, .012) - .001, most)
@@ -663,7 +677,6 @@ class Fit:
         self.on_cloth = self._tied(cloth, 1, self.rest)
         self._carried()
         self.on_body = self._tied(body, 3, self.body.upright)
-        neck = self.body.heads[self.body.number["neck_01"], 2]
         head = self.body.heads[self.body.number["Head"], 2]
         pin = np.full(len(self.free), .03)
         for piece in lie_body.pieces(self.rest, self.faces):
@@ -688,7 +701,7 @@ class Fit:
 
     def _legged(self, k, least=.001):
         """Which points of the cloth are near a place that has a leg through it at a key, by so much."""
-        at = np.einsum("pc,pcd->pd", self.part, self.base[k][self.corner])
+        at = np.einsum(PLACE, self.part, self.base[k][self.corner])
         side = lie_body.unit(np.einsum("pc,pcij,pj->pi", self.part, self.blend[k][self.corner], self.side))
         out = np.zeros(len(self.free), dtype=bool)
         if "legs" in self.posed[k]:
@@ -704,7 +717,7 @@ class Fit:
             return (np.zeros(0, int),) * 4
         i = np.array([t[0] for t in ties])
         corner, part = np.array([t[n] for t in ties]), np.array([t[n + 1] for t in ties])
-        apart = ((self.rest[i] - np.einsum("pc,pcd->pd", part, under[corner])) * self.out[i]).sum(axis=1)
+        apart = ((self.rest[i] - np.einsum(PLACE, part, under[corner])) * self.out[i]).sum(axis=1)
         return i, corner, part, apart
 
     def solve(self, rounds=None):
@@ -756,6 +769,16 @@ class Fit:
 
     LIKE, TIME = .15, .01
 
+    @staticmethod
+    def _squares(sets, size):
+        """How much each place at each key is asked in all, per axis."""
+        total = np.zeros((size, 3))
+        for at, pull, _r, w in sets:
+            push = (pull ** 2 * w[:, None, None]).reshape(-1, 3)
+            for axis in range(3):
+                total[:, axis] += np.bincount(at.ravel(), push[:, axis], size)
+        return total
+
     def _least(self, sets, calm=0.0):
         """The unknowns that come nearest to all that is asked (conjugate gradients)."""
         n, v = len(self.shapes), len(self.free)
@@ -792,11 +815,7 @@ class Fit:
         def times(d):
             return back([w * r for (_a, _p, _r, w), r in zip(sets, forward(d))]) + smooth(d)
 
-        diagonal = np.zeros((size, 3))
-        for at, pull, _r, w in sets:
-            push = (pull ** 2 * w[:, None, None]).reshape(-1, 3)
-            for axis in range(3):
-                diagonal[:, axis] += np.bincount(at.ravel(), push[:, axis], size)
+        diagonal = self._squares(sets, size)
         diagonal = np.tensordot(self.share ** 2, diagonal.reshape(shape), axes=(0, 0)) + (self.LIKE * 6 + self.pin[:, :, None] * .3) * len(self.keys) / n + calm
         d = self.d.copy()
         r = back([w * t for _a, _p, t, w in sets]) + calm * d - times(d)

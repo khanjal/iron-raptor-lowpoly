@@ -85,7 +85,7 @@ class Leaning:
 def clear(body, poses, surface, edge, seated):
     """The poses of a move (seated: the one of them that is Sit's) with the leaning arm's elbow swung clear of the back; and the most it is swung, in degrees."""
     arm, last = Leaning(body, surface, edge, seated), len(poses) - 1
-    keys = [k for k in range(0, last + 1, STEP)]
+    keys = list(range(0, last + 1, STEP))
     looked = [[arm.cost(poses[k], a) if STILL <= k <= last - STILL else ((0.0 if abs(a) < 1e-6 else 1e6), None) for a in ANGLES] for k in keys]
     costs = np.array([[cost for cost, _ in row] for row in looked])
     total, came = costs[0], []
@@ -118,7 +118,7 @@ AMOUNTS = (.004, .007, .010, .014, .018, .023, .028)     # metres it is tried to
 
 def moved(body, pose, by, side="l"):
     """The pose with a wrist so many metres further on: the shoulder stays, the elbow bends in the plane it bends in, the hand keeps its turn."""
-    if not np.abs(by).max() > 1e-7:
+    if np.abs(by).max() <= 1e-7:
         return pose
     turns, hips, slides = pose
     posed = body.pose(turns, hips, slides)
@@ -138,64 +138,81 @@ def moved(body, pose, by, side="l"):
     return {**turns, f"upperarm_{side}": carried.T @ first, f"lowerarm_{side}": first.T @ second, f"hand_{side}": second.T @ hand}, hips, slides
 
 
+class Giving:
+    """An arm that still goes through a cape, and how far its hand is held off at each key of a move (`given`)."""
+
+    def __init__(self, body, poses, shown, edges, capes, bed, side):
+        self.body, self.poses, self.shown, self.edges, self.capes, self.side = body, poses, shown, edges, capes, side
+        self.surface, self.edge = bed
+        self.given, self.keys = np.zeros((len(poses), 3)), np.arange(len(poses))
+        self.ends = np.clip(np.minimum(self.keys, self.keys[-1] - self.keys) / STILL, 0, 1)
+        self.own, self.trunk = np.unique(edges), body.faces_of(0, "spine", "pelvis")
+        self.palm = self.own[body.of(f"hand_{side}")[self.own]]
+        self.was = [self.placed(k, self.given[k]) for k in self.keys]
+        self.bears = np.array([low < self.surface + .030 for _over, _deep, low in self.was])
+
+    def through(self, k, by):
+        points = self.shown(k, moved(self.body, self.poses[k], by, self.side))
+        return len(np.unique(lie_fit.across(points[self.edges[:, 0]], points[self.edges[:, 1]], points[self.capes])[0]))
+
+    def met(self):
+        """{key: how many of the arm's edges go through the cape}, where any does."""
+        return {k: n for k in self.keys[1:-1] if (n := self.through(k, self.given[k]))}
+
+    def placed(self, k, by):
+        """(how low the arm is over the bed, how deep in the trunk, how low the palm is) at a key."""
+        points = self.body.skin(self.body.pose(*moved(self.body, self.poses[k], by, self.side)))
+        over = points[self.own][points[self.own, 1] > self.edge + .002]
+        return (over[:, 2].min() if len(over) else 9.0), lie_body.inside(points[self.own], points[self.trunk]).max(), points[self.palm, 2].min()
+
+    def allowed(self, tried, near):
+        if (np.linalg.norm(tried[near], axis=1)[self.bears[near]] > .003).any() or np.linalg.norm(tried, axis=1).max() > MOST:
+            return False
+        for k in near[::2]:
+            low, deep, _palm = self.placed(k, tried[k])
+            if low < min(self.was[k][0], self.surface + .002) - .001 or deep > max(self.was[k][1], .010) + .001:
+                return False
+        return True
+
+    def left(self, tried, near, most):
+        """How often the arm still goes through at these keys, counted no further than `most`."""
+        count = 0
+        for k in near:
+            count += self.through(k, tried[k])
+            if count >= most:
+                break
+        return count
+
+    def better(self, met):
+        """Where the hand goes to be through the cape less at the first keys that it is, or None."""
+        run = [k for k in met if k - min(met) <= 12]
+        near = np.arange(max(1, run[0] - 9), min(self.keys[-1], run[-1] + 10))
+        frame = self.body.turn_of(self.body.pose(*self.poses[run[len(run) // 2]]), "spine_03")
+        ways = [lie_body.unit(np.array(w, float) - 1) @ frame.T for w in np.ndindex(3, 3, 3) if w != (1, 1, 1)]
+        away = np.maximum(np.maximum(run[0] - self.keys, self.keys - run[-1]), 0)
+        bump = np.exp(-.5 * (away / WIDE) ** 2) * self.ends
+        fewest, best = sum(met.get(k, 0) for k in near), None
+        for far, way in ((far, way) for far in AMOUNTS for way in ways):
+            tried = self.given + (far * bump)[:, None] * way
+            left = self.left(tried, near, fewest)
+            if left < fewest and self.allowed(tried, near):
+                fewest, best = left, tried
+            if fewest == 0:
+                break
+        return best
+
+
 def give_way(body, poses, shown, edges, capes, bed, side="l", rounds=8):
     """The poses of a move with the arm a little aside where it still goes through a cape. A cape has few points and cannot go round a finger: there it is
     the hand that is held a few millimetres off. shown(k, pose): where all points are at a key, the fitted cloth's too. Also how far each key gives.
     edges: the arm's, capes: their faces, bed: (its surface, its edge). It gives way neither into the bed nor into the body, and not where the palm bears."""
-    given, keys = np.zeros((len(poses), 3)), np.arange(len(poses))
-    ends = np.clip(np.minimum(keys, keys[-1] - keys) / STILL, 0, 1)
-
-    def through(k, by):
-        points = shown(k, moved(body, poses[k], by, side))
-        return len(np.unique(lie_fit.across(points[edges[:, 0]], points[edges[:, 1]], points[capes])[0]))
-
-    surface, edge = bed
-    own, trunk = np.unique(edges), body.faces_of(0, "spine", "pelvis")
-    palm = own[body.of(f"hand_{side}")[own]]
-
-    def placed(k, by):
-        """(how low the arm is over the bed, how deep in the trunk) at a key."""
-        points = body.skin(body.pose(*moved(body, poses[k], by, side)))
-        over = points[own][points[own, 1] > edge + .002]
-        return (over[:, 2].min() if len(over) else 9.0), lie_body.inside(points[own], points[trunk]).max(), points[palm, 2].min()
-
-    was = [placed(k, given[k]) for k in keys] if len(capes) else []
-    bears = np.array([low < surface + .030 for _over, _deep, low in was])
-
-    def allowed(tried, near):
-        if (np.linalg.norm(tried[near], axis=1)[bears[near]] > .003).any() or np.linalg.norm(tried, axis=1).max() > MOST:
-            return False
-        for k in near[::2]:
-            low, deep, _palm = placed(k, tried[k])
-            if low < min(was[k][0], surface + .002) - .001 or deep > max(was[k][1], .010) + .001:
-                return False
-        return True
-
-    met = {k: n for k in keys[1:-1] if len(capes) and (n := through(k, given[k]))}
+    if not len(capes):
+        return list(poses), np.zeros((len(poses), 3))
+    arm = Giving(body, poses, shown, edges, capes, bed, side)
     for _ in range(rounds):
-        if not met:
+        met = arm.met()
+        best = arm.better(met) if met else None
+        if best is None:
             break
-        run = [k for k in met if k - min(met) <= 12]
-        near = np.arange(max(1, run[0] - 9), min(keys[-1], run[-1] + 10))
-        frame = body.turn_of(body.pose(*poses[run[len(run) // 2]]), "spine_03")
-        ways = [lie_body.unit(np.array(w, float)) @ frame.T for w in np.ndindex(3, 3, 3) if w != (1, 1, 1) for w in [np.array(w) - 1]]
-        away = np.maximum(np.maximum(run[0] - keys, keys - run[-1]), 0)
-        bump = np.exp(-.5 * (away / WIDE) ** 2) * ends
-        best = sum(met.get(k, 0) for k in near), 0.0, None
-        for far in AMOUNTS:
-            for way in ways:
-                tried = given + (far * bump)[:, None] * way
-                left = 0
-                for k in near:
-                    left += through(k, tried[k])
-                    if left >= best[0]:
-                        break
-                if left < best[0] and allowed(tried, near):
-                    best = left, far, tried
-            if best[0] == 0:
-                break
-        if best[2] is None:
-            break
-        given = best[2]
-        met = {k: n for k in keys[1:-1] if (n := through(k, given[k]))}
-    return [moved(body, pose, by, side) for pose, by in zip(poses, given)], given
+        arm.given = best
+    return [moved(body, pose, by, side) for pose, by in zip(poses, arm.given)], arm.given
