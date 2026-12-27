@@ -19,7 +19,6 @@ PRESS = .012            # and under the pillow's top, for what the head lies on
 LOCK = (.003, .004)     # how far over the skin the hair drawn forward lies on neck and chest, and how far beside them it keeps that height
 HANG = .10              # metres over which such hair comes to lie on what is under it, from BESIDE over the head's joint down: a lock beside the face falls
 BESIDE = .06            # to the pillow or along the neck
-GIVEN = .006            # metres at the most that cloth behind a sleeper is pressed under where it lies
 EDGE = (.24, .34)       # metres along the bed from the head's middle at which the pillow ends, softened
 
 
@@ -79,8 +78,7 @@ def shape(body, posed, bed, pillow, edge):
     # behind it: flat under it; hair: only what would be in the bed or the pillow is pressed out of it
     back = ~hair & ~front
     back &= floor > 0
-    deep = unpressed[back, 2] - floor[back]           # what would be far below goes only GIVEN below, or the two walls of a cape end up deep in the bed
-    goal[back, 2] = floor[back] + np.where(deep < 0, -GIVEN * np.tanh(-deep / .08), THIN * deep)
+    goal[back, 2] = floor[back] + THIN * np.maximum(unpressed[back, 2] - floor[back], -.2)
     low = hair & (unpressed[:, 2] < floor)
     goal[low, 2] = floor[low] + THIN * (unpressed[low, 2] - floor[low]) * .5
     # the locks, drawn forward: down onto the neck and chest, from under the head's joint on

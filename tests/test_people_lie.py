@@ -384,7 +384,8 @@ class Sleeping(unittest.TestCase):
                 shins = [[points[i] for i in face] for face in legs]
                 for a, b in hem:
                     # an edge from over a leg down to the bed is the cloth's side falling beside that leg: its ends are measured, not its middle
-                    falls = abs(points[a][1] - points[b][1]) > 2 * SETTLED
+                    # (the Nordics' gown and coats lie over boots, which stand higher than the eleven's shins)
+                    falls = who in BACK_CLOTH and abs(points[a][1] - points[b][1]) > SETTLED
                     for p in (points[a], points[b] if falls else tuple((u + v) / 2 for u, v in zip(points[a], points[b]))):
                         away = min(abs(p[1] - self.facts[who]["surface"]), min(from_face(p, face) for face in shins))
                         with self.subTest(who=who, outfit=n, at=[round(v, 2) for v in p]):

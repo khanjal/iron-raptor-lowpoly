@@ -12,7 +12,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import glbrig  # noqa: E402
 from shapekeys import moved_points  # noqa: E402
-from test_people_lie import CLIPS, DATA, Person, files  # noqa: E402
+from test_people_lie import BACK_ASLEEP, BACK_MOVING, CLIPS, DATA, Person, back_cloth, files  # noqa: E402
 from test_people_transitions import grid, top_over  # noqa: E402
 
 WEARERS = ("GP_FarmerSpouse_01", "GP_Waitress_01", "GP_Nordic_04", "GP_Nordic_07", "GP_Nordic_09")          # a skirt, a gown, a robe or a long coat
@@ -59,12 +59,28 @@ class Cloth:
         self.rest = [normal(*[model.points[i] for i in f]) for f in self.faces]
         self.carrier = [max(model.held[f[0]], key=lambda held: held[1])[0] for f in self.faces]
 
-    def parted(self, p, sheet, facts):
-        """Whether a place of a leg that nothing is over is between the fronts of a coat open in front: there is cloth above it to either side."""
-        def over(side):
-            found = [top_over((p[0], p[1], p[2] + side * step / 100), sheet) for step in range(1, 26)]
-            return any(height is not None and height > p[1] for height in found)
-        return facts.get("open_front", False) and over(1) and over(-1)
+    def fronts(self, points):
+        """The two front edges of a coat, posed: per side of the person [(x, z)] along it, of the points innermost in front at each height at rest."""
+        rest, edges = self.model.points, []
+        for side in (1, -1):
+            inner = {}
+            for i in self.points:
+                x, y, z = rest[i]
+                if z > 0 and x * side > 0 and x * side < inner.get(round(y, 2), (9.0, None))[0]:
+                    inner[round(y, 2)] = (x * side, i)
+            edges.append(sorted((points[i][0], points[i][2]) for _x, i in inner.values()))
+        return edges
+
+    @staticmethod
+    def parted(p, edges):
+        """Whether a place of a leg is between the front edges of an open coat."""
+        across = []
+        for edge in edges:
+            after = next((n for n, (x, _z) in enumerate(edge) if x >= p[0]), len(edge) - 1)
+            (x0, z0), (x1, z1) = edge[max(after - 1, 0)], edge[after]
+            share = min(1.0, max(0.0, (p[0] - x0) / (x1 - x0))) if x1 > x0 else 0.0
+            across.append(z0 + (z1 - z0) * share)
+        return min(across) - .01 < p[2] < max(across) + .01
 
     def outside(self, facts):
         """Asleep: (the least the sheet is over a leg's skin, where), over the upward half of the legs under it; None where it does not cover."""
@@ -72,7 +88,7 @@ class Cloth:
         sheet = [[points[i] for i in f] for f in self.faces]
         along = [points[i][0] for i in self.points]
         low, high = min(along) + MARGIN, max(along) - MARGIN
-        worst = (9.0, None)
+        worst, edges = (9.0, None), self.fronts(points) if facts.get("open_front") else None
         for face in self.legs:
             corners = [points[i] for i in face]
             if normal(*corners)[1] <= 0:
@@ -83,7 +99,7 @@ class Cloth:
                     continue
                 over = top_over(p, sheet)
                 found = (-9.0 if over is None else over - p[1])
-                if found < worst[0] and not (found < OUTSIDE and self.parted(p, sheet, facts)):
+                if found < worst[0] and not (edges and self.parted(p, edges)):
                     worst = (found, [round(v, 2) for v in p])
         return worst
 
@@ -100,6 +116,7 @@ class Cloth:
     def moves(self, facts):
         """Over every key: (deepest under the mattress, clip, key), (most faces crumpled, clip, key), (most faces turned over, clip, key)."""
         below, crumpled, turned = (0.0, "", 0), (0, "", 0), (0, "", 0)
+        behind = back_cloth(self.person.path.stem, self.model)
         for clip in CLIPS:
             count = self.person.keys(clip)
             ends = self.faced(clip, 0), self.faced(clip, count - 1)
@@ -107,8 +124,11 @@ class Cloth:
                 points = self.person.points(clip, key)[self.n]
                 for i in self.points:
                     p = points[i]
-                    if p[2] < facts["edge"] - .004 and facts["surface"] - p[1] > below[0]:
-                        below = (facts["surface"] - p[1], clip, key)
+                    depth = facts["surface"] - p[1]
+                    if behind[i]:          # nobody sees it: it counts only past what it may, above what anything else may
+                        depth -= (BACK_ASLEEP if clip == "Sleep" else BACK_MOVING) - BELOW
+                    if p[2] < facts["edge"] - .004 and depth > below[0]:
+                        below = (depth, clip, key)
                 found = self.faced(clip, key)
                 small = sum(s < SHRUNK * min(a[0], b[0], 1.0) for (s, _), a, b in zip(found, *ends))
                 over = sum(t and not (a[1] or b[1]) for (_, t), a, b in zip(found, *ends))
