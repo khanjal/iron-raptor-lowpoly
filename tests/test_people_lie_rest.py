@@ -1,4 +1,4 @@
-"""The second third of test_people_lie.py's people: a module of their own so that the runner walks the parts at once."""
+"""The second fifth of test_people_lie.py's people: a module of their own so that the runner walks the parts at once."""
 
 import sys
 import unittest

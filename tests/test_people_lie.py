@@ -180,11 +180,11 @@ def from_face(p, face):
 
 @unittest.skipUnless(files(), "no GLB has the sleep clips yet")
 class Sleeping(unittest.TestCase):
-    PART = 0                                                       # every third person; the others are in test_people_lie_rest.py and _last.py
+    PART = 0                                                       # every fifth person; the others are in test_people_lie_rest.py, _third.py, _fourth.py and _last.py
 
     @classmethod
     def setUpClass(cls):
-        cls.people = {path.stem: Person(path) for path in files()[cls.PART::3]}
+        cls.people = {path.stem: Person(path) for path in files()[cls.PART::5]}
         cls.facts = json.loads(DATA.read_text(encoding="utf-8"))
 
     def test_every_person_has_the_clips_and_the_facts(self):

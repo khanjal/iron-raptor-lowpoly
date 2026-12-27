@@ -414,8 +414,6 @@ class Fit:
             touch(cloth, "trunk", 1, .003, 6.0)
             touch(hair, "round", 1, .002, 14.0, deep=.15)
             self._round_arms(k, at, side, gowns, capes, touch, out)
-            if self.asleep[k] and len(gowns):
-                self._beside_hand(k, at, gowns, out)
             self._on_bed(k, at, out)
             self._seen_through(k, x[k], out)
             # near a move's ends little of the shapes is on: what is not right there is as Sit has it, and not worth tearing the cloth for
@@ -437,6 +435,8 @@ class Fit:
             elif len(capes):
                 touch(np.setdiff1d(capes, self._under_hand(k, at, capes, s, out)), f"arm_{s}", 1, .016, 16.0, way=inward, deep=.30, aside=.05)
                 touch(capes, f"upper_{s}", 1, .003, 5.0, way=inward, deep=.10, aside=.04)
+        if self.asleep[k] and len(gowns):
+            self._beside_hand(k, at, gowns, out)
 
     def _beside_hand(self, k, at, gowns, out):
         """A sleeper's left hand lies beside the skirt and not under it."""
