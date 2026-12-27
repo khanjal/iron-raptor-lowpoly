@@ -139,7 +139,7 @@ class Moves:
         self.states, self.knees = {}, {}
         for foot in FEET:
             self.states[foot] = self._states_of(foot)
-        self.tracks = {name: self._keys(name, keys) for name, keys in self.way["tracks"].items()}
+        self.tracks = {name: self._keys(keys) for name, keys in self.way["tracks"].items()}
         self.rolls = {}
         self.tail = self._tips(sleep)
         self.belly = np.concatenate([body.held_by(name) for name in TRUNK])
@@ -199,7 +199,7 @@ class Moves:
 
     # ----- the curves ---------------------------------------------------------------------------------------------
 
-    def _keys(self, name, keys):
+    def _keys(self, keys):
         """A track's keys, "knees" replaced by the height at which both knees carry the shoulders."""
         return [(t, self._over_knees(curve(self.way["tracks"]["sy"], t)) if value == "knees" else value) for t, value in keys]
 
