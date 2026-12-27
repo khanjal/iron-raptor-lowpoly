@@ -176,7 +176,7 @@ def skirt_tags(mesh, figure):
     skirt = figure.skirt
     at = {tuple(round(c, 6) for c in figure.s.verts[number]): tag for number, tag in skirt["tags"].items()}
     tags = [(vertex.index, *at[key]) for vertex in mesh.data.vertices if (key := tuple(round(c, 6) for c in vertex.co)) in at]
-    mesh["skirt"] = json.dumps({"rows": skirt["rows"], "tags": tags})
+    mesh["skirt"] = json.dumps({**skirt, "tags": tags})
 
 
 FLAT_LINE = .08          # how far behind the leg's bone the cloth of a seat lies (rest pose, metres at scale 1)

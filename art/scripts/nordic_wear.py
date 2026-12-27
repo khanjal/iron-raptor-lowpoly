@@ -618,7 +618,7 @@ def _gown(f, c):
     for z, *_rest in rows:
         y, across, deep = f.leg_at(z)
         legs.append((f.leg_x(), y, (across + deep) / 2 + UNDER_SUIT))
-    f.skirt = {"rows": [(z, wide, leg) for (z, wide, *_rest), leg in zip(rows, legs)], "tags": {}}       # how it lies on a sleeper (lie_skirt.py)
+    f.skirt = {"rows": [(z, wide, leg) for (z, wide, *_rest), leg in zip(rows, legs)], "tags": {}, "lift": .008}       # how it lies on a sleeper (lie_skirt.py)
     for _side, sgn in SIDES:
         loose(f, f.hems, fluted, sgn, c, rows)
     for side, sgn in SIDES:

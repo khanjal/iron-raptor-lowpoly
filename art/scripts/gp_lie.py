@@ -55,10 +55,13 @@ class Solved:
         body = self.person.body
         if body.settled is not None:
             shape_skirts(rig, body.settled, LYING)
-        if not body.skirt and (body.cloth & body.loose).any():          # a skirt goes from sitting to lying as the other people's do
+        if (body.cloth & body.loose).any():
             knees = self.person.with_legs(dict(lie_moves.drawn_up(self.person, self.lie), cloth=0.0))[2]
             drawn, draped = lie_cloth.shape(body, knees, lie_sleep.SURFACE, lie_sleep.PILLOW, self.person.edge)
-            body.drawn = np.where(draped[:, None], drawn, body.settled)         # what is behind the body lies as it does asleep
+            if body.skirt:          # the gown's rings lie the same with the knees up; the cloth behind it is laid for that pose
+                drawn[list(body.skirt["tags"])] = body.settled[list(body.skirt["tags"])]
+            else:
+                drawn = np.where(draped[:, None], drawn, body.settled)          # what is behind the body lies as it does asleep
             shape_skirts(rig, body.drawn, DRAWN)
 
     def asleep(self, breath=0.0):
@@ -136,7 +139,7 @@ def skirts(rig):
         kept = json.loads(obj["skirt"]) if "skirt" in obj else {"rows": [], "tags": []}
         for number, row, column, out in kept["tags"]:
             tags[start + number] = (len(rows) + row, column, out * s)
-        rows += [{"drawn": z, "z": z * s, "wide": wide * s, "leg": [value * s for value in leg]} for z, wide, leg in kept["rows"]]
+        rows += [{"lift": kept.get("lift", 0.0) * s, "drawn": z, "z": z * s, "wide": wide * s, "leg": [value * s for value in leg]} for z, wide, leg in kept["rows"]]
         start += len(obj.data.vertices)
     return {"rows": rows, "tags": tags} if tags else None
 

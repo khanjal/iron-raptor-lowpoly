@@ -62,7 +62,8 @@ def _ring(body, posed, row, bed):
         bone = body.number[f"{'thigh' if row['z'] > body.heads[body.number['calf_l'], 2] else 'calf'}_{side}"]
         legs.append(posed.heads[bone] + posed.turned[bone] @ (np.array((sgn * row["leg"][0], row["leg"][1], row["z"])) - body.heads[bone]))
     middle = (legs[0][1] + legs[1][1]) / 2
-    left, right = (_outline(abs(leg[1] - middle), leg[2], row["leg"][2] + OFF, row["wide"], bed) for leg in legs)
+    under = bed + row.get("lift", 0.0)                                              # where its underside rests
+    left, right = (_outline(abs(leg[1] - middle), leg[2], row["leg"][2] + OFF, row["wide"], under) for leg in legs)
     ring = np.concatenate((left * (-1, 1), right[::-1])) + (middle, 0.0)             # their left is toward -y
     return (legs[0][0] + legs[1][0]) / 2, ring, _outward(ring)
 
