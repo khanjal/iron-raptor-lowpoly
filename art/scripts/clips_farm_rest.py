@@ -43,7 +43,7 @@ SPECIES = {
              "fold": {"LF": (0.0, 0.02, -97.0), "RF": (0.005, -0.02, -97.0), "LH": (-0.035, -0.045, 94.0), "RH": (-0.09, -0.028, 96.0)},
              "gaze": -30.0, "split": 0.55, "yaw": -14.0, "udder": False, "breath": 0.016},
     "sheep": {"swing": 0.0, "tail_held": 0.2, "tail_up": 50.0, "step": 0.4, "seconds": (3.2, 7.0, 3.8), "hind": {"LH": (40.0, 0.42, 0.5), "RH": (40.0, 0.48, 0.55)}, "order": "cattle", "roll": 12.0, "back": 0.0, "knee": 0.045, "hock": 0.045, "settle": 0.002,
-              "fold": {"LF": (0.0, 0.052, -97.0), "RF": (0.005, -0.052, -97.0), "LH": (-0.035, -0.045, 94.0), "RH": (-0.09, -0.028, 96.0)},
+              "fold": {"LF": (0.0, 0.052, -97.0), "RF": (0.005, -0.068, -97.0), "LH": (-0.035, -0.045, 94.0), "RH": (-0.09, -0.028, 96.0)},
               "gaze": -45.0, "split": 0.55, "yaw": -14.0, "udder": False, "breath": 0.016},
     "pig": {"level": 0.055, "step": 0.4, "seconds": (2.6, 7.0, 3.0), "hind": {"LH": (40.0, 0.75, 0.85), "RH": (40.0, 0.75, 0.85)}, "order": "pig", "roll": 12.0, "back": 0.0, "knee": 0.055, "hock": 0.035,
             "fold": {"LF": (0.0, 0.02, -97.0), "RF": (0.005, -0.02, -97.0), "LH": (-0.05, -0.05, 94.0), "RH": (-0.11, -0.03, 96.0)},
@@ -1091,6 +1091,15 @@ def _soles_down(skin, parts):
     return out
 
 
+def _put_down(height, parts, asleep):
+    """A hoof that the trunk's lift has left just off the floor, asleep, is set back on it."""
+    for foot in FEET:
+        part = f"{foot}_up"
+        gap = float(height[parts[part], 2].min())
+        if 0.002 < gap < 0.03:
+            asleep[part] -= gap - 0.001
+
+
 def _lift_curve(need, asleep, way, ease):
     """The eased lift of one part: what the sleeping pose asks at that end of the way, nothing at the standing end."""
     if way == "up":
@@ -1126,6 +1135,7 @@ def _lifts(key, rig):
             asleep[part] += max(0.0, -CLEAR - float(height[which, 2].min())) * per[part]
         muzzle = float(height[parts["neck_up"], 2].min())             # and the muzzle still rests on it
         asleep["neck_up"] -= max(0.0, muzzle - MUZZLE) * per["neck_up"]
+        _put_down(height, parts, asleep)
     for turn in range(PASSES + 1):
         curves = {way: {part: _lift_curve(need[way][part], asleep[part], way, FOOT_EASE if part[:2] in FEET else EASE) for part in parts} for way in need}
         if turn < PASSES:
