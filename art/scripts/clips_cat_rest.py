@@ -476,24 +476,20 @@ def _ramp(t, keys):
 
 
 def _pin(rig, legs, foot, place, turn, weight):
-    """Hold the paw at `place` by `weight`: the whole leg swings about its top and lengthens or draws in there, so that its bend is kept."""
-    if weight <= 0.0:
-        return
+    """Turn the paw as its own curve has it (the three bones' curves together can spin it a whole turn on the way) and hold it at `place` by `weight`:
+    the whole leg swings about its top and lengthens or draws in there, so that its bend is kept."""
     upper, _, paw = legs.feet[foot]["chain"]
     top, end = rig.pose.bones[upper], rig.pose.bones[paw]
-    head = top.head.copy()
-    now = end.head - head
-    want = end.head.lerp(place, weight) - head
-    swing = now.rotation_difference(want).to_matrix().to_4x4()
-    at = Matrix.Translation(head)
-    top.matrix = at @ swing @ at.inverted() @ top.matrix
-    kit.update()
-    _move(rig, upper, want.normalized() * (want.length - (end.head - top.head).length))
-    # near half a turn apart the short way changes sides and the paw would jump: the hold fades out before that
-    was = end.matrix.to_quaternion()
-    apart = math.degrees(2.0 * math.acos(min(1.0, abs(was.dot(turn)))))
-    share = weight * (1.0 - gallop.smooth((apart - 80.0) / 70.0))
-    held = was.slerp(turn, share).to_matrix().to_4x4()
+    if weight > 0.0:
+        head = top.head.copy()
+        now = end.head - head
+        want = end.head.lerp(place, weight) - head
+        swing = now.rotation_difference(want).to_matrix().to_4x4()
+        at = Matrix.Translation(head)
+        top.matrix = at @ swing @ at.inverted() @ top.matrix
+        kit.update()
+        _move(rig, upper, want.normalized() * (want.length - (end.head - top.head).length))
+    held = turn.to_matrix().to_4x4()
     held.translation = end.head.copy()
     end.matrix = held
     end.scale = (1, 1, 1)
