@@ -12,7 +12,7 @@ import clip_kit as kit
 # the breast and the hips are rolled (degrees). hind: per side (the hock aside, as a share of the trunk's half width there; splay: each leg to its
 # own side). press: "trunk" lowers until anything of trunk or thigh touches, "breast" until the breast and belly do. udder: (aside, forward) in m.
 HIP = {
-    "cow": {"seconds": 0.8, "pitch": -5.7, "bend": 11.0, "sag": -5.0, "croll": 4.0, "hroll": 24.0, "hind": (0.8, 1.1), "press": "breast",
+    "cow": {"seconds": 0.8, "pitch": -9.0, "bend": 11.0, "sag": -5.0, "croll": 4.0, "hroll": 24.0, "hind": (0.8, 1.1), "press": "breast",
             "udder": (0.2, 0.1)},
     "horse": {"seconds": 0.8, "pitch": -5.7, "bend": 11.3, "sag": -5.0, "croll": 4.0, "hroll": 23.9, "hind": (0.8, 1.1)},
     "goat": {"seconds": 0.6, "pitch": -1.5, "bend": 15.8, "sag": -2.85, "croll": 3.0, "hroll": 19.0, "hind": (0.8, 1.1)},
@@ -72,7 +72,7 @@ def _fore(rig, m, front, rise):
         _turn_paw(rig, paw, hoof.to_3x3())
 
 
-def _hind(rig, m, sp, hip_of, side, rise=0.0):
+def _hind(rig, m, sp, hip_of, side, rise=0.0, knee=0.0):
     """One hind leg laid to the side: the hock on the floor beside the belly, the cannon forward from it, the hoof on its front."""
     fr = _rest()
     foot = side + "H"
@@ -108,11 +108,12 @@ def _hind(rig, m, sp, hip_of, side, rise=0.0):
     # the stifle lies over to the other side from the resting hip and a little forward, never under the floor
     out = Vector(((1.0 if side == "L" else -1.0) if hip_of.get("splay") else -1.0, -0.6, -1.0))
     stifle = fr._joint(hip, hock, thigh, gaskin, out)
-    if stifle.z < 2 * r:
+    least = 2 * r + knee
+    if stifle.z < least:
         low, high = 0.0, 1.0
         for _ in range(14):
             middle = (low + high) / 2
-            under = fr._joint(hip, hock, thigh, gaskin, out.lerp(Vector((out.x, out.y, 1.0)), middle)).z < 2 * r
+            under = fr._joint(hip, hock, thigh, gaskin, out.lerp(Vector((out.x, out.y, 1.0)), middle)).z < least
             low, high = (middle, high) if under else (low, middle)
         stifle = fr._joint(hip, hock, thigh, gaskin, out.lerp(Vector((out.x, out.y, 1.0)), high))
     fr._aim(rig, upper, shin, stifle)
@@ -228,11 +229,11 @@ def rolled(rig, sp, hip_of, start):
         low = _low(rig, *FLOOR_BONES) / scale
     pressed = BREAST_BONES if hip_of.get("press") == "breast" else FLOOR_BONES
     _drop(rig, _low(rig, *pressed) - 0.002)
-    rise, fore = {"L": 0.0, "R": 0.0}, {f: 0.0 for f in FRONT}
+    rise, fore, knee = {"L": 0.0, "R": 0.0}, {f: 0.0 for f in FRONT}, {"L": 0.0, "R": 0.0}
     for _ in range(6):
         _fore(rig, m, front, fore)
         for side in "LR":
-            _hind(rig, m, sp, hip_of, side, rise[side])
+            _hind(rig, m, sp, hip_of, side, rise[side], knee[side])
         for f in FRONT:
             under = min(_low(rig, "FrontLower_" + f[0]), _low(rig, "FrontFoot_" + f[0]))
             if under < -0.003:
@@ -241,12 +242,15 @@ def rolled(rig, sp, hip_of, start):
             under = min(_low(rig, "HindLower_" + side), _low(rig, "HindFoot_" + side))
             if under < 0.0:
                 rise[side] -= under / scale
+            under = min(_low(rig, "HindShin_" + side), _low(rig, "HindUpper_" + side))
+            if under < -0.003:                                  # the thigh lies flat on the floor, not in it
+                knee[side] = min(0.15 / scale, knee[side] - under / scale)
         over = _low(rig, *pressed)
         if abs(over - 0.002) > 0.003:
             _drop(rig, over - 0.002)
     _fore(rig, m, front, fore)
     for side in "LR":
-        _hind(rig, m, sp, hip_of, side, rise[side])
+        _hind(rig, m, sp, hip_of, side, rise[side], knee[side])
     _tail(rig, m)
     _muzzle(rig)
     _udder(rig, hip_of)
