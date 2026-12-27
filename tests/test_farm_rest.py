@@ -42,6 +42,9 @@ LURCH = 0.018          # metres the step of a joint may change from one key to t
 LEGS = {"Front": "FrontUpper", "Hind": "HindUpper"}
 STILL = 0.002
 PARTED = 0.045                 # metres the mane may stand further off the neck than at rest
+FOLD = 6                       # degrees a stifle or hock may bend further on the way than asleep
+CRUSHED, MOST_CRUSHED = 0.1, 0.06       # a face is crushed under this share of its area; the share of the hind legs' skin that may be
+PRESSED = 0.005                # metres a hind leg may go deeper into the udder than standing
 OUT = 0.01                     # metres the udder may show behind the hind legs, more than it does standing
 BREATH = 0.008                 # metres the back rises in Sleep, at least
 
@@ -146,6 +149,17 @@ def joints(model, matrices, end, side):
     return [glbrig.apply(matrices[model.model.names.index(n)], model.at(n)) for n in names]
 
 
+def hind_bends(model, matrices):
+    """[left stifle, left hock, right stifle, right hock]: how far each is bent from straight (degrees)."""
+    out = []
+    for side in "LR":
+        hip, stifle, hock, hoof = (glbrig.apply(matrices[model.model.names.index(f"{piece}_{side}")], model.at(f"{piece}_{side}")) for piece in HIND)
+        for a, b, c in ((hip, stifle, hock), (stifle, hock, hoof)):
+            u, v = [y - x for x, y in zip(a, b)], [y - x for x, y in zip(b, c)]
+            out.append(math.degrees(math.acos(max(-1.0, min(1.0, sum(x * y for x, y in zip(u, v)) / (math.hypot(*u) * math.hypot(*v)))))))
+    return out
+
+
 def off_line(top, middle, end):
     """How far (m) the middle joint is in front of (+z) the straight line from the top to the end, seen from the side."""
     share = max(0.0, min(1.0, (middle[1] - top[1]) / (end[1] - top[1]))) if abs(end[1] - top[1]) > 1e-6 else 0.5
@@ -153,12 +167,14 @@ def off_line(top, middle, end):
 
 
 class FarmRest(unittest.TestCase):
+    MINE = ("Cow", "Sheep")          # test_farm_rest_rest.py takes the rest, about as long, and the runner runs the two side by side
+
     @classmethod
     def setUpClass(cls):
-        cls.models = {aid: Skinned(ROOT / "site" / ASSETS[aid]["glb"]) for aid in FARM}
+        cls.models = {aid: Skinned(ROOT / "site" / ASSETS[aid]["glb"]) for aid in FARM if name_of(aid) in cls.MINE}
 
     def test_every_clip_is_there_and_lasts_as_said(self):
-        for aid in FARM:
+        for aid in self.models:
             with self.subTest(aid):
                 self.assertLessEqual(set(CLIPS), set(ASSETS[aid]["clips"]))
                 self.assertLessEqual({"LieDown", "GetUp"}, set(ASSETS[aid]["once"]))
@@ -166,7 +182,7 @@ class FarmRest(unittest.TestCase):
                     self.assertAlmostEqual((self.models[aid].model.keys(clip) - 1) / RATE, seconds, delta=0.05)
 
     def test_the_clips_join_up_and_sleep_closes(self):
-        for aid in FARM:
+        for aid in self.models:
             model = self.models[aid].model
             with self.subTest(aid):
                 same_pose(self, model.pose("Idle", 0), model.pose("LieDown", 0))
@@ -176,7 +192,7 @@ class FarmRest(unittest.TestCase):
                 same_pose(self, model.pose("Idle", 0), model.pose("GetUp", model.keys("GetUp") - 1))
 
     def test_nothing_goes_under_the_floor(self):
-        for aid in FARM:
+        for aid in self.models:
             model = self.models[aid]
             skin = Skinning(model.points, model.held, range(len(model.points)))
             for clip in CLIPS:
@@ -186,7 +202,7 @@ class FarmRest(unittest.TestCase):
                     self.assertLessEqual(max(lows), TOUCH, "nothing touches the floor")
 
     def test_asleep_the_breast_and_muzzle_rest_on_the_floor(self):
-        for aid in FARM:
+        for aid in self.models:
             model = self.models[aid]
             front, back = trunk_halves(model)
             shanks = {model.model.names.index(f"{end}Lower_{side}") for end in ("Front", "Hind") for side in "LR"}
@@ -198,7 +214,7 @@ class FarmRest(unittest.TestCase):
                     self.assertLessEqual(high, TOUCH)
 
     def test_asleep_the_underside_is_down_from_chest_to_hip(self):
-        for aid in FARM:
+        for aid in self.models:
             model = self.models[aid]
             found = underside(model, model.model.pose("Sleep", 0))
             for name, gap in found.items():
@@ -207,7 +223,7 @@ class FarmRest(unittest.TestCase):
 
     def test_both_ends_are_carried_all_the_way(self):
         # a front leg or the breast, and a hind leg or the hip, is on the floor at every key: no end of the body floats down or up on nothing
-        for aid in FARM:
+        for aid in self.models:
             model = self.models[aid]
             halves = trunk_halves(model)
             for end, half in zip(("Front", "Hind"), halves):
@@ -218,17 +234,53 @@ class FarmRest(unittest.TestCase):
                         gaps = [skin.lowest(model.model.pose(clip, key)) for key in range(model.model.keys(clip))]
                         self.assertLessEqual(max(gaps), TOUCH, f"nothing carries it at key {gaps.index(max(gaps))}")
 
+    def test_the_belly_lies_down_with_the_breast_and_the_hip(self):
+        # while neither end lies the belly hangs free between the legs; as soon as both do, it has to be down too
+        for aid in self.models:
+            model = self.models[aid]
+            for clip in ("LieDown", "GetUp"):
+                gaps = [underside(model, model.model.pose(clip, key)) for key in range(0, model.model.keys(clip), 4)]
+                lying = [gap["belly"] for gap in gaps if all(gap[end] <= UNDERSIDE[end] for end in ("chest", "hip"))]
+                with self.subTest(aid, clip=clip):
+                    self.assertGreater(len(lying), 0)
+                    self.assertLessEqual(max(lying), UNDERSIDE["belly"])
+
+    def test_no_hind_leg_folds_further_than_asleep(self):
+        for aid in self.models:
+            model = self.models[aid]
+            most = [bend + FOLD for bend in hind_bends(model, model.model.pose("Sleep", 0))]
+            for clip in ("LieDown", "GetUp"):
+                bends = [hind_bends(model, model.model.pose(clip, key)) for key in range(model.model.keys(clip))]
+                for n, name in enumerate(("left stifle", "left hock", "right stifle", "right hock")):
+                    with self.subTest(aid, clip=clip, joint=name):
+                        track = [bend[n] for bend in bends]
+                        self.assertLessEqual(max(track), most[n], f"key {track.index(max(track))}")
+
+    def test_little_of_the_hind_legs_skin_is_crushed(self):
+        # single faces in the fold of a joint pass through nothing in every one of these, asleep too: it is how much of the skin does that counts
+        for aid in self.models:
+            model = self.models[aid]
+            faces = [f for f in model.faces if any(model.lead[i].startswith(HIND) for i in f)]
+            areas = [area([model.points[i] for i in f]) for f in faces]
+            skin = Skinning(model.points, model.held, sorted({i for f in faces for i in f}))
+            for clip in ("LieDown", "GetUp"):
+                with self.subTest(aid, clip=clip):
+                    for key in range(0, model.model.keys(clip), 3):
+                        placed = skin.place(model.model.pose(clip, key))
+                        crushed = sum(was for f, was in zip(faces, areas) if area([placed[i] for i in f]) < CRUSHED * was)
+                        self.assertLessEqual(crushed / sum(areas), MOST_CRUSHED, f"key {key}")
+
     def test_no_leg_goes_through_another_on_the_way(self):
-        # looked at closer than test_planted_feet.py does: a leg passes through another in three or four keys
-        for aid in FARM:
+        # at every key, which test_planted_feet.py does not look at: a leg passes through another in three or four
+        for aid in self.models:
             model = self.models[aid]
             for clip in ("LieDown", "GetUp"):
                 with self.subTest(aid, clip=clip):
-                    found = tangles(model, clip, range(0, model.model.keys(clip), 2))
+                    found = tangles(model, clip, range(model.model.keys(clip)))
                     self.assertEqual({}, {pair: worst for pair, worst in found.items() if worst[0] > DEEP})
 
     def test_the_tail_is_not_pinched(self):
-        for aid in FARM:
+        for aid in self.models:
             model = self.models[aid]
             tail = [f for f in model.faces if all(model.lead[i].startswith("Tail") for i in f)]
             skin = Skinning(model.points, model.held, range(len(model.points)))
@@ -242,7 +294,7 @@ class FarmRest(unittest.TestCase):
                         self.assertGreaterEqual(least, PINCH, f"at key {key}")
 
     def test_asleep_both_hocks_are_down(self):
-        for aid in FARM:
+        for aid in self.models:
             model = self.models[aid]
             for side in "LR":
                 both = {f"HindShin_{side}", f"HindLower_{side}"}
@@ -252,7 +304,7 @@ class FarmRest(unittest.TestCase):
 
     def test_asleep_the_hind_legs_lie_out_to_the_side(self):
         # resting on the left hip, both hind legs point to the right (-x), ahead of the hip; the pig's each to its own side
-        for aid in FARM:
+        for aid in self.models:
             model = self.models[aid]
             pose = model.model.pose("Sleep", 0)
             for side in "LR":
@@ -263,7 +315,7 @@ class FarmRest(unittest.TestCase):
                     self.assertGreater(hoof[2], hip[2], "not ahead of the hip")
 
     def test_asleep_the_tail_is_not_in_the_rump(self):
-        for aid in FARM:
+        for aid in self.models:
             model = self.models[aid]
             rump = [f for piece in surfaces(model, lambda i: i) if any(model.lead[i] == "Hips" for i in piece) for f in model.faces if f[0] in piece]
             tail = [i for i in range(len(model.points)) if model.lead[i].startswith("Tail")]
@@ -273,7 +325,7 @@ class FarmRest(unittest.TestCase):
                 self.assertLessEqual(len(list(depth(skin.place(model.model.pose("Sleep", 0)), tail, rump))), rest + BURIED)
 
     def test_a_knee_that_is_down_stays_put(self):
-        for aid in FARM:
+        for aid in self.models:
             model = self.models[aid]
             for side in "LR":
                 bone = f"FrontLower_{side}"
@@ -284,25 +336,8 @@ class FarmRest(unittest.TestCase):
                     with self.subTest(aid, side=side, clip=clip):
                         self.assertLessEqual(max(math.hypot(p[0] - down[last][0], p[2] - down[last][2]) for p in down), KNEE)
 
-    def test_no_leg_is_inside_the_udder(self):
-        model = self.models[FARM[0]]
-        udder = set(part(model, ("Udder",)))
-        faces = [f for f in model.faces if set(f) <= udder]
-        legs = [i for i in range(len(model.points)) if model.lead[i].startswith("Hind")]
-        skin = Skinning(model.points, model.held, range(len(model.points)))
-        self.assertEqual([], list(depth(skin.place(model.model.pose("Sleep", 0)), legs, faces)))
-
-    def test_the_udder_keeps_between_the_thighs(self):
-        """The hind legs step under the belly, and an udder that stays with the pelvis is left hanging behind them, under the tail."""
-        model = self.models[FARM[0]]
-        rest = udder_behind(model, "Idle", (0,))[0]
-        for clip in ("LieDown", "GetUp"):
-            behind = udder_behind(model, clip, range(model.model.keys(clip)))
-            with self.subTest(clip=clip):
-                self.assertLessEqual(max(behind), rest + OUT, f"key {behind.index(max(behind))}")
-
     def test_asleep_the_back_breathes(self):
-        for aid in FARM:
+        for aid in self.models:
             model = self.models[aid]
             mine = part(model, ("Spine",))
             skin = Skinning(model.points, model.held, mine)
@@ -311,7 +346,7 @@ class FarmRest(unittest.TestCase):
                 self.assertGreaterEqual(max(tops) - min(tops), BREATH)
 
     def test_asleep_the_lids_have_turned_and_slid_as_the_manifest_says(self):
-        for aid in FARM:
+        for aid in self.models:
             model = self.models[aid].model
             for bone in ("eyelid_l", "eyelid_r"):
                 node = model.joints[model.names.index(bone)]
@@ -323,7 +358,7 @@ class FarmRest(unittest.TestCase):
                         self.assertAlmostEqual(turn, ASSETS[aid]["eyelids"]["turn"], delta=0.5)
 
     def test_asleep_no_hind_leg_trails_behind_the_rump(self):
-        for aid in FARM:
+        for aid in self.models:
             model = self.models[aid]
             rump = Skinning(model.points, model.held, part(model, ("Hips",)))
             behind = [(side, tuple(f"{piece}_{side}" for piece in HIND)) for side in "LR"]
@@ -340,7 +375,7 @@ class FarmRest(unittest.TestCase):
                         self.assertLessEqual(skin.lowest(model.model.pose("Sleep", 0)), TOUCH, "the udder hangs free")
 
     def test_no_joint_lurches(self):
-        for aid in FARM:
+        for aid in self.models:
             model = self.models[aid]
             most = LURCH * model.at("HindUpper_L")[1]                     # as for an animal 1 m at the hip
             for clip in ("LieDown", "GetUp"):
@@ -350,7 +385,7 @@ class FarmRest(unittest.TestCase):
 
     def test_no_skin_lurches(self):
         # a bone that flips over about its own length leaves every joint where it was: only the skin round it shows the jump
-        for aid in FARM:
+        for aid in self.models:
             model = self.models[aid]
             most = LURCH * model.at("HindUpper_L")[1]
             skin = Skinning(model.points, model.held, range(len(model.points)))
@@ -365,7 +400,7 @@ class FarmRest(unittest.TestCase):
 
     def test_a_hoof_on_the_floor_does_not_slide(self):
         # flat or tipped on its toe: a point that comes down stays where it came down for as long as it stays down
-        for aid in FARM:
+        for aid in self.models:
             model = self.models[aid]
             for end in ("Front", "Hind"):
                 for side in "LR":
@@ -386,7 +421,7 @@ class FarmRest(unittest.TestCase):
                             self.assertLessEqual(worst, SLIDE, f"at key {when}")
 
     def test_knees_bend_forward_and_hocks_back(self):
-        for aid in FARM:
+        for aid in self.models:
             model = self.models[aid]
             for clip in CLIPS:
                 for end, wrong in (("Front", -1.0), ("Hind", 1.0)):
@@ -397,14 +432,14 @@ class FarmRest(unittest.TestCase):
                             self.assertLessEqual(worst, BEND)
 
     def test_the_head_goes_little_deeper_than_at_rest(self):
-        for aid in FARM:
+        for aid in self.models:
             for clip in CLIPS:
                 with self.subTest(aid, clip=clip):
                     for key, neck, other in head_sinks(self.models[aid], clip, step=6):
                         self.assertLessEqual(max(neck, other), DEEPER[name_of(aid)], f"at key {key}")
 
     def test_the_eyes_shut_late_stay_shut_and_open_early(self):
-        for aid in FARM:
+        for aid in self.models:
             model, turn = self.models[aid], ASSETS[aid]["eyelids"]["turn"]
             for bone in ("eyelid_l", "eyelid_r"):
                 with self.subTest(aid, bone=bone):
@@ -414,6 +449,36 @@ class FarmRest(unittest.TestCase):
                     self.assertLess(max(abs(a - turn) for a in rest), 0.5)
                     self.assertLess(abs(up[0] - turn), 0.5)
                     self.assertLess(max(abs(a) for a in up[int(0.15 * (len(up) - 1)):]), 0.5, "open late")
+
+
+class OneAnimal(unittest.TestCase):
+    """The cow's udder and the horse's mane."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.models = {aid: Skinned(ROOT / "site" / ASSETS[aid]["glb"]) for aid in FARM[:2]}
+
+    def test_no_leg_is_inside_the_udder(self):
+        model = self.models[FARM[0]]
+        udder = set(part(model, ("Udder",)))
+        faces = [f for f in model.faces if set(f) <= udder]
+        legs = [i for i in range(len(model.points)) if model.lead[i].startswith("Hind")]
+        skin = Skinning(model.points, model.held, sorted({*udder, *legs}))
+        deepest = lambda clip, key: max(depth(skin.place(model.model.pose(clip, key)), legs, faces).values(), default=0.0)
+        rest = deepest("Idle", 0)                                         # the thighs' tops are in the udder's root
+        for clip in CLIPS:
+            with self.subTest(clip=clip):
+                worst = [deepest(clip, key) for key in range(model.model.keys(clip) if clip != "Sleep" else 1)]
+                self.assertLessEqual(max(worst), rest + PRESSED, f"key {worst.index(max(worst))}")
+
+    def test_the_udder_keeps_between_the_thighs(self):
+        """The hind legs step under the belly, and an udder that stays with the pelvis is left hanging behind them, under the tail."""
+        model = self.models[FARM[0]]
+        rest = udder_behind(model, "Idle", (0,))[0]
+        for clip in ("LieDown", "GetUp"):
+            behind = udder_behind(model, clip, range(model.model.keys(clip)))
+            with self.subTest(clip=clip):
+                self.assertLessEqual(max(behind), rest + OUT, f"key {behind.index(max(behind))}")
 
     def test_the_mane_stays_on_the_neck(self):
         model = self.models["GN_Horse_faceted_01"]

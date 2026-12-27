@@ -1018,7 +1018,7 @@ Every FBX export ends with `tools/fbx_slim.py`: texture paths relative to the fi
 
 ## Farm animals lie down, sleep and get up (2026-12-26)
 
-The cow, horse, goat, sheep and pig have `LieDown` (once, from Idle), `Sleep` (a loop, on the breastbone, rolled onto the left hip, legs folded, muzzle on the floor, breathing, eyes shut) and `GetUp` (once, back to Idle), in `art/scripts/clips_farm_rest.py`; rebuild with `python tools/build_site_assets.py --groups animals --only cow,horse,goat,sheep,pig`. All kneel in front first; the cow, goat and sheep get up hind end first, the horse and the pig front end first, through a sit. The cow has one more bone, `Udder` (child of `Hips`), so that lying down it is pushed up into her belly; on the way it goes forward and up with the thighs (seen from the side it shows at most 57 mm behind the hind legs, as standing; it was 626 mm when it stayed with the pelvis); in every other clip it rests. The dogs' clips and GLBs are unchanged.
+The cow, horse, goat, sheep and pig have `LieDown` (once, from Idle), `Sleep` (a loop, on the breastbone, rolled onto the left hip, legs folded, muzzle on the floor, breathing, eyes shut) and `GetUp` (once, back to Idle), in `art/scripts/clips_farm_rest.py`; rebuild with `python tools/build_site_assets.py --groups animals --only cow,horse,goat,sheep,pig`. All kneel in front first; the cow, goat and sheep get up hind end first, the horse and the pig front end first, through a sit. The cow has one more bone, `Udder` (child of `Hips`), so that lying down it is pushed up into her belly; on the way it goes forward and up with the thighs (seen from the side it shows at most 60 mm behind the hind legs, 57 standing; it was 626 mm when it stayed with the pelvis; no leg goes deeper into it than the 26 mm of standing); in every other clip it rests. The dogs' clips and GLBs are unchanged.
 
 **New bones: all five have `HindShin_L` and `HindShin_R`** (the stifle: child of `HindUpper_*`, parent of `HindLower_*`), split off the thigh's weights. The clips that were there before pose every vertex where they did (compared within 0.1 mm), but a clip of your own made for these rigs does not key the new bone, and one that rebinds by bone name or hierarchy needs it.
 
@@ -1039,10 +1039,12 @@ Measured on the five GLBs at every key of LieDown and GetUp, the worst (`tests/t
 | Under the floor | 0 | 0 | 0 | 0 | 0.5 | 2 |
 | A hoof on the floor slides | 4.2 | 0.1 | 4.9 | 1.7 | 6.5 | 7 |
 | Off the floor in front (leg or breast, the nearest) | 3.0 | 2.5 | 1.0 | 1.0 | 7.9 | 12 |
-| The same behind (leg or hip) | 3.5 | 2.0 | 2.0 | 2.0 | 3.8 | 12 |
-| One leg inside another | 0 | 2.2 | 0 | 0 | 0 | 10 |
-| A front knee bends the wrong way | 0.8 | 3.6 | 4.4 | 0 | 0 | 10 |
-| The step of a joint changes in one key | 9.6 | 15.9 | 6.1 | 7.0 | 8.9 | 19.8, 23.9, 11.7, 9.7, 10.4 |
+| The same behind (leg or hip) | 3.5 | 2.0 | 2.0 | 2.0 | 3.7 | 12 |
+| One leg inside another | 0 | 0 | 0 | 0 | 0 | 10 |
+| A front knee bends the wrong way | 0.8 | 4.6 | 4.4 | 0 | 0 | 10 |
+| The step of a joint changes in one key | 9.6 | 12.2 | 6.1 | 7.0 | 8.5 | 19.8, 23.9, 11.7, 9.7, 10.4 |
+
+On the way a stifle or hock folds at most 6 degrees further than asleep (the horse's stifle was at 156 degrees in GetUp against 126 asleep, and its hocks stood out as shards: its hips now rise sooner). Single faces in the folds still shrink to about 1 % of their area for a moment in LieDown and GetUp, and to 2 % on the sleeping horse; what is held is their share of the hind legs' skin (5 % at most).
 
 The sleeping goat's and pig's tails ride on the hips: laid down, they were crushed (a face kept 0.06 of its area on the pig). Asleep the breast stays down and the back rises 8 to 9 mm.
 

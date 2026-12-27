@@ -369,8 +369,9 @@ class Moves:
         hips, lies, share = pose.turn("Hips"), self.sleep.turn("Hips").T, self.track("udder", t)
         pose.set("Udder", hips @ lies @ self.sleep.turn("Udder"))
         ahead, up = self.plan["tuck"]
-        tucked = (AHEAD * ahead + UP * up) * (self._swing(pose) - self._swing(self.stand))
-        pose.shifts["Udder"] = hips @ (tucked * (1.0 - share) + lies @ self.sleep.shifts["Udder"] * share)
+        stands, asleep = self._swing(self.stand), self._swing(self.sleep)
+        tucked = (AHEAD * ahead + UP * up) * (self._swing(pose) - stands - (asleep - stands) * share)
+        pose.shifts["Udder"] = hips @ (tucked + lies @ self.sleep.shifts["Udder"] * share)
         pose.place()
         pose.shifts["Udder"] = pose.shifts["Udder"] + UP * _clear(pose.points(self.body.held_by("Udder")))
 
