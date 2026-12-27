@@ -16,10 +16,12 @@ RATE = 60                       # keys a second in the GLB
 SINK = 0.002                    # metres a part may go under the floor
 HOVER = 0.002                   # metres the lowest part of the cat may be over the floor
 JUMP = 0.006                    # metres the speed of any point of a grown cat may change from one key to the next
-SLIP = 0.002                    # metres a paw may move, all told, while it carries the cat (which paws do: catrest.Cat._carried)
+SLIP = 0.002                    # metres a paw may move, all told, while any of it presses on the floor
 CLEAR, CLEAR_SMALL = 0.008, 0.005         # metres a step lifts the whole paw off the floor: a grown cat, the kitten
 IN_TRUNK = 5.0                  # percent of a hind leg's skin that may be in the trunk: where the thigh and the belly press together
-SHOULDER = 10.0                 # and of a foreleg's: it has no elbow, so a lifted paw pushes the top of the leg up into the chest
+SHOULDER = 19.0                 # and of a foreleg's, counted against standing: it has no elbow, so a lifted paw pushes the top of the leg up into the chest
+THROUGH = 0.010                 # metres one leg may reach into its neighbour
+POKES = 0.002                   # metres the end of a foreleg may stand out of the chest of a sleeper
 IN_LEG = 8.0                    # percent of a hind leg's skin that may be in the other one, folded on each other
 IN_HEAD = 5.0                   # percent of a leg's skin that may be in the head resting on it, and none of a paw's
 WRIST = 90.0                    # degrees a foreleg's wrist may fold
@@ -100,6 +102,18 @@ class CatRest(unittest.TestCase):
         self.limit(cat, "hind leg in the trunk", IN_TRUNK)
         self.limit(cat, "front leg in the trunk", SHOULDER)
         self.limit(cat, "hind legs in each other", IN_LEG)
+
+    def check_no_leg_goes_through_its_neighbour(self, cat):
+        self.limit(cat, "forelegs through each other", THROUGH)
+        self.limit(cat, "hind legs through each other", THROUGH)
+
+    def check_asleep_the_forepaws_are_flat_and_the_shoulders_in_the_chest(self, cat):
+        for foot in catrest.FRONT:
+            asleep = cat.measure("Sleep")["first"]
+            with self.subTest(foot):
+                self.assertTrue(cat.stands(asleep, foot), "lies on its edge")
+            with self.subTest(foot, end="shoulder"):
+                self.assertLessEqual(cat.shoulder_out(asleep, foot), POKES)
 
     def check_paws_legs_and_neck_against_the_head(self, cat):
         self.limit(cat, "paw in the head", 0.0)

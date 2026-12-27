@@ -76,7 +76,7 @@ class Paw:
 # ===== the moves ==================================================================================================
 
 def laid(pose, plan):
-    """The curled pose as LieDown leaves it: its hind legs loosened, its chin so much higher and its tail swung so far aside
+    """The curled pose as LieDown leaves it: its hind legs loosened, its forepaws flat on the floor side by side, its chin so much higher and its tail swung so far aside
     as the plan says, and where on the floor the plan has it."""
     out = pose.moved(np.array((*plan["lie"], 0.0)) * pose.body.leg)
     for name, turn in plan["loose"].items():
@@ -89,7 +89,28 @@ def laid(pose, plan):
     if "chin" in plan:
         out.put("Head", out.at("Head") + UP * plan["chin"] * pose.body.leg)
         out.place()
+    for foot, arm in plan.get("arms", {}).items():
+        _lay_arm(out, foot, *arm)
     return out
+
+
+def _lay_arm(out, foot, x, y, heading, along, rise, bend, roll):
+    """A foreleg on the floor: its paw flat at (x, y) legs from the hips, toes to `heading`; the leg comes to it from the chest along (`along`, `rise`) degrees,
+    turned `roll` about its length; the short bone between them leans `bend` of the way from upright to the leg's own line."""
+    body, (upper, lower, paw) = out.body, CHAINS[foot]
+    flat = cb.about(UP, math.radians(heading))
+    at = np.array((x, y, 0.0)) * body.leg + out.at("Hips") * np.array((1.0, 1.0, 0.0))
+    at[2] = body.low(foot, flat) + FLOOR
+    rest, line = body.offset[body.number[lower]], cb.way(along, rise)
+    arm = cb.about(line, math.radians(roll)) @ cb.swing(flat @ rest, line) @ flat
+    shin = cb.part_way(flat, arm, bend)
+    wrist = at - shin @ body.offset[body.number[paw]]
+    out.set(upper, arm)
+    out.put(upper, wrist - arm @ rest)
+    out.shifts[body.number[lower]] = out.shifts[body.number[paw]] = 0.0
+    out.set(lower, shin)
+    out.set(paw, flat)
+    out.place()
 
 
 class Moves:

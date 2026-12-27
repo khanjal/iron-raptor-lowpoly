@@ -80,7 +80,8 @@ def depth(points, inner, triangles):
 
 
 def below_the_belly(points, trunk, inner):
-    """The points of `inner` that hang under the trunk: what a leg does inside the body does not show."""
+    """The points of `inner` that hang under the trunk: what a leg does inside the body does not show. (Of an animal that lies, that is none of them:
+    tests/test_cat_rest.py looks at the legs of a lying cat.)"""
     out = []
     for i in inner:
         over = [points[k][1] for k in trunk if abs(points[k][2] - points[i][2]) < NEAR]
