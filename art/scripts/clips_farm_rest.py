@@ -845,12 +845,12 @@ def _keys_solved(way, key, rig):
     return _SOLVED[at]
 
 
-def _knees(rig, m, sp, rest):
+def _knees(rig, m, rest):
     """Where each knee lies asleep (armature space): the floor point it is pinned to while down."""
     at = (rig.name, rig.as_pointer(), "knees")
     if at not in _SOLVED:
         kit.reset(rig)
-        _pose(rig, sp, rest, None)
+        _pose(rig, rest, None)
         _SOLVED[at] = {foot: rig.pose.bones[m.legs[foot]["chain"][1]].head.copy() for foot in FRONT}
         kit.reset(rig)
     return _SOLVED[at]
@@ -942,7 +942,7 @@ def _off_the_floor(rig, m, got, foot):
     return (x, y, 0.5 * (z + least + math.hypot(z - least, soft)))
 
 
-def _pose(rig, sp, got, pins):
+def _pose(rig, got, pins):
     """The (reset) rig posed as a record, or as what lies between records."""
     m = measures(rig)
     s, pitch = _place_body(rig, m, got, pins)
@@ -1007,9 +1007,8 @@ def _blend_legs(rig, m, idle, share):
 
 def _curve(rig, key, way, t, more):
     """The rig posed as it is at `t` of a way, with what `more` adds to stay on top of the floor."""
-    sp = SPECIES[key]
     times, records, rest = _keys_solved(way, key, rig)
-    pins = _knees(rig, measures(rig), sp, rest)
+    pins = _knees(rig, measures(rig), rest)
     got = {name: _spline(times, [r[name] for r in records], t) for name in records[0]}
     got.update(more)
     standing = 1.0 - gallop.smooth(t / 0.08) if way == "down" else gallop.smooth((t - 0.82) / 0.18)
@@ -1019,7 +1018,7 @@ def _curve(rig, key, way, t, more):
             got[name] = tuple((1.0 - standing) * a + standing * b for a, b in zip(got[name], value))
     idle = _idle(rig)
     kit.reset(rig)
-    posed = _pose(rig, sp, got, pins)
+    posed = _pose(rig, got, pins)
     if standing > 0.0:
         _blend_idle(rig, idle, standing)
         _legs(rig, m, posed, pins)
@@ -1152,11 +1151,11 @@ def _breathe(rig, rise):
 def sleep(key, rig, t):
     sp = SPECIES[key]
     _times, _records, rest = _keys_solved("down", key, rig)     # the pose LieDown ends on, to the last bone
-    pins = _knees(rig, measures(rig), sp, rest)
+    pins = _knees(rig, measures(rig), rest)
     kit.reset(rig)
     _curves, asleep = _lifts(key, rig)
     kit.reset(rig)
-    _pose(rig, sp, dict(rest, **asleep), pins)
+    _pose(rig, dict(rest, **asleep), pins)
     rise = sp["breath"] * (0.5 - 0.5 * math.cos(2 * math.pi * BREATHS * t))
     _breathe(rig, _units(rig, rise))
 
