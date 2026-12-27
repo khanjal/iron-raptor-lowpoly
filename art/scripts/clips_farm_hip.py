@@ -307,9 +307,9 @@ def snapshot(rig, m):
 def _clear_tail(rig):
     """A tail bone that the way between two poses takes under the floor is turned up onto it."""
     fr = _rest()
-    for name in ("Tail2", "Tail3"):
+    for name in ("Tail2", "Tail3") * 4:                       # turning a tip up raises its lowest point by less than asked
         low = _low(rig, name)
-        if low < 0.0:
+        if low < -0.001:
             _point(rig, name, rig.pose.bones[name].tail.copy() + Vector((0.0, 0.0, fr._units(rig, -low))))
 
 
@@ -341,6 +341,8 @@ def mix(rig, m, one, two, u, lifts):
                 top = goal[1]
             pole = goal[-2] - top
             goal[-2] = fr._joint(top.copy(), goal[-1], (before[-2] - before[-3]).length, (before[-1] - before[-2]).length, pole)
+            if 0.0 < u < 1.0:                                           # and is never below its way from one pose to the other
+                goal[-2].z = max(goal[-2].z, before[-2].lerp(after[-2], u).z)
         for i, name in enumerate(chain[:-1]):
             fr._aim(rig, name, chain[i + 1], goal[i + 1])
         turned = one["paw"][foot].to_quaternion().slerp(two["paw"][foot].to_quaternion(), u)
