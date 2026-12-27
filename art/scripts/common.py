@@ -885,6 +885,21 @@ def _mute_clips(rigs):
     return muted
 
 
+def _mute_shape_clips(meshes):
+    """The same for clips on shape keys (the pressed seat of one who sits), with their shapes put back to 0; returns the tracks it muted."""
+    muted = []
+    for o in meshes:
+        keys = o.data.shape_keys
+        tracks = keys.animation_data.nla_tracks if keys and keys.animation_data else []
+        for t in tracks:
+            if not t.mute:
+                t.mute = True
+                muted.append(t)
+        for block in (keys.key_blocks[1:] if tracks else []):
+            block.value = 0.0
+    return muted
+
+
 def _measure(meshes):
     """(triangles, lowest corner, highest corner) of the meshes in their current pose; the corners are zeros when there are no meshes. Measured from the
     vertices as modifiers and bones leave them: the corners of a turned mesh's own box reach past the mesh (an open lid, a sagging door)."""
@@ -939,9 +954,9 @@ def describe(coll):
     and a building's storeys (meshes tagged "storey", bottom first; their moving parts are their children).
     The triangles and the box are of the model as shown first: an option's other choices are left out."""
     rigs = [o for o in coll.all_objects if o.type == "ARMATURE"]
-    muted = _mute_clips(rigs)
-    bpy.context.view_layer.update()
     meshes = [o for o in coll.all_objects if o.type == "MESH"]
+    muted = _mute_clips(rigs) + _mute_shape_clips(meshes)
+    bpy.context.view_layer.update()
     options = option_groups(meshes)
     tris, lo, hi = _measure([o for o in meshes if "option_group" not in o or o["option_default"]])
     for t in muted:

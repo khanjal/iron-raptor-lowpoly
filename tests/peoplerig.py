@@ -125,6 +125,23 @@ class Skinned:
         return self.skinned(matrices)
 
 
+TAILED = tuple(f"GP_Reptilian_0{n}" for n in range(1, 7))
+
+
+def tail_points(model):
+    """The points of a Reptilian's tail and of what grows on it: those its own bones lead."""
+    return {i for i, bone in enumerate(model.lead) if bone.startswith("tail_")}
+
+
+STRIP_POINTS = 120      # a loose strip of a Shadow is a surface of no more points than this, held by one bone
+
+
+def strips(model):
+    """The points of each of those strips."""
+    found = surfaces(model, lambda i: tuple(round(c, 5) for c in model.points[i]))
+    return [group for group in found if len({model.lead[i] for i in group}) == 1 and len(group) <= STRIP_POINTS]
+
+
 def surfaces(model, key):
     """The connected surfaces of the faces, as sets of vertex numbers; key(i) says which vertices are one."""
     root = {}
