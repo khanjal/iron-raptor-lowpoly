@@ -66,6 +66,8 @@ class Solved:
         knees = self.person.with_legs(dict(lie_moves.drawn_up(self.person, self.lie), cloth=0.0))[2]
         if body.skirt:
             return lie_cloth.over_knees(body, knees)
+        if (body.loose & ~body.hair).any():          # a cape gives way to the arm that leans behind: held close along the back while one moves
+            return lie_cloth.close_to_back(body)
         drawn, draped = lie_cloth.shape(body, knees, lie_sleep.SURFACE, lie_sleep.PILLOW, self.person.edge)
         return np.where(draped[:, None], drawn, body.settled)         # what is behind the body lies as it does asleep
 

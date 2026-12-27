@@ -25,6 +25,7 @@ OUTWARD = .02           # metres further from the head's middle line that it the
 KNEE = (.030, .055)     # how far over a raised leg's skin a coat's front is held, and how far beside it
 MOST_LIFT = .16         # and the most it is raised
 HAIR_SINK = .010        # metres further down that hair under the back lies, so that it is not pushed up into it
+HUG, NARROW = .012, .12         # a cape held close: metres behind the back, and the most to either side
 EDGE = (.24, .34)       # metres along the bed from the head's middle at which the pillow ends, softened
 
 
@@ -119,6 +120,26 @@ def over_knees(body, knees):
     lift = np.clip(_draped(there, skin, reach, there[:, 2]) - there[:, 2], 0.0, MOST_LIFT)
     out = np.zeros_like(body.points)
     out[numbers] = np.linalg.solve(blended, (lift[:, None] * (0.0, 0.0, 1.0))[..., None])[..., 0]
+    return out
+
+
+def close_to_back(body):
+    """A cape's shape while its wearer moves on a bed: drawn in close along the back and narrow, so that the arm that leans behind passes outside it.
+    Worked out on the body at rest, so it follows the back however that bends."""
+    numbers = np.flatnonzero(body.loose & ~body.hair)
+    numbers = numbers[body.upright[numbers, 1] > body.middle_y(numbers)]
+    goal = body.upright[numbers].copy()
+    trunk = ~body.loose & (body.mesh == 0) & body.of("pelvis", "spine", "thigh")
+    z, y = body.upright[trunk, 2], body.upright[trunk, 1]
+    steps = np.arange(z.min(), z.max() + .05, .05)
+    backs = [y[np.abs(z - at) < .06].max() if (np.abs(z - at) < .06).any() else float("nan") for at in steps]
+    good = ~np.isnan(backs)
+    back = np.interp(goal[:, 2], steps[good], np.asarray(backs)[good])
+    goal[:, 1] = back + HUG + THIN * (goal[:, 1] - back)
+    wide = np.abs(goal[:, 0])
+    goal[:, 0] = np.sign(goal[:, 0]) * np.minimum(wide, NARROW + THIN * (wide - NARROW))
+    out = np.zeros_like(body.points)
+    out[numbers] = goal - body.points[numbers]
     return out
 
 
