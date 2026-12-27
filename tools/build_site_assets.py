@@ -220,6 +220,8 @@ def build_animals(g):
             clips_farm.add(key, rig)                                          # the farm animals' own clips
             import clips_dog_rest
             clips_dog_rest.add(key, rig)                                      # the dogs' Sit, LieDown and Sleep
+            import clips_cat_rest
+            clips_cat_rest.add(key, rig)                                      # the cats' Sit, LieDown, Sleep and GetUp
             import species_small
             species_small.finish(key, rig, ns["mesh"])                        # a small one is drawn large, shrunk once its clips are keyed
             common.export_glb(coll, aid)
