@@ -55,6 +55,7 @@ CLEAR = (.022, .029)            # metres an arm may be in the trunk or the thigh
 IN_CLOTH = .009                 # and a hand in what is worn, a skirt or a lap too, or as deep as Sit or Sleep has it
 QUICK = .073                    # and a fingertip may go in one key
 LIMB_MOST = .0732               # metres a knee, an elbow, a wrist or an ankle may go in one key before the move is eased there
+TIP_MOST = .0741                # and the end of its middle finger, whose bone goes on a little past the skin
 SLID = .0048                    # and the palm may go while it is as near the bed as that, before it lifts and once it is down
 DRIFT = .02                     # how much worse than when it was recorded a recipe may measure (another machine's numbers)
 JOLT = .014                     # metres the speed of an elbow, a knee, a wrist or an ankle may change from one key to the next before the move is eased there
@@ -679,9 +680,16 @@ def _jolts(person, poses, limb):
 
 
 def _speeds(person, poses, limb):
-    """The metres a limb's middle joint or end goes into or out of each key, the more of the two."""
-    at = np.array([person.body.pose(*pose).heads[[person.body.number[name] for name in limb[1:]]] for pose in poses])
+    """The metres a limb's middle joint or end goes into or out of each key, the more of the two; a fingertip's count for the less, as it may go faster."""
+    body = person.body
+    posed = [body.pose(*pose) for pose in poses]
+    at = np.array([pose.heads[[body.number[name] for name in limb[1:]]] for pose in posed])
     speed = np.linalg.norm(np.diff(at, axis=0), axis=2).max(axis=1)
+    if body.loose.any() and limb[2].startswith("hand"):                # the Nordics only
+        finger = np.flatnonzero(body.of(f"middle_03{limb[2][-2:]}") & (body.mesh == 0))
+        tip = finger[[np.linalg.norm(body.points[finger] - body.heads[body.number[limb[2]]], axis=1).argmax()]]
+        ends = np.array([body.skin(pose, tip)[0] for pose in posed])
+        speed = np.maximum(speed, np.linalg.norm(np.diff(ends, axis=0), axis=1) * LIMB_MOST / TIP_MOST)
     return np.maximum(np.r_[speed, 0.0], np.r_[0.0, speed])
 
 

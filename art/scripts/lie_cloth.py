@@ -1,8 +1,11 @@
 """How long hair and hanging cloth lie on a sleeper who has no skirt rings (the Nordics: nordic_body.py marks them on the mesh, gp_lie.py reads the marks).
 
 Both go into the shape key lie_body.LYING as a skirt's rings do (lie_skirt.py): each marked point is taken from where it would be standing to where it
-comes to rest. Hanging cloth has a second shape, lie_body.DRAWN, worked out with the knees drawn up, for the part of a move in which the legs are. Cloth over the legs or trunk drapes onto them and falls beside them, cloth and hair behind the body lie flat on the mattress (the pillow
-under the head and neck). Order in depth is kept, much squeezed, so that the two walls of a panel stay two."""
+comes to rest. Cloth over the legs or trunk drapes onto them and falls beside them, cloth and hair behind the body lie flat on the mattress (the pillow
+under the head and neck). Order in depth is kept, much squeezed, so that the two walls of a panel stay two.
+
+The moves are found with a second shape, lie_body.DRAWN, for the part in which the knees are drawn up (`over_knees`, `close_to_back`). It is not on the
+model: what the cloth does there is fitted to the finished move by lie_fit.py, which starts from the lying shape alone."""
 
 import numpy as np
 
@@ -24,7 +27,6 @@ FALLS_FROM, FALLS_OVER = .15, .08        # metres over the head's joint where a 
 OUTWARD = .02           # metres further from the head's middle line that it then lies
 KNEE = (.030, .055)     # how far over a raised leg's skin a coat's front is held, and how far beside it
 MOST_LIFT = .16         # and the most it is raised
-HAIR_SINK = .010        # metres further down that hair under the back lies, so that it is not pushed up into it
 HUG, NARROW = .012, .12         # a cape held close: metres behind the back, and the most to either side
 EDGE = (.24, .34)       # metres along the bed from the head's middle at which the pillow ends, softened
 
@@ -88,7 +90,7 @@ def shape(body, posed, bed, pillow, edge):
     # spread a little way into the mattress, so that the hand beside the body lies on a cape and not under its top
     goal[back, 2] = floor[back] - SPREAD + THIN * np.maximum(unpressed[back, 2] - floor[back], -.1)
     low = hair & (unpressed[:, 2] < floor)
-    goal[low, 2] = floor[low] - HAIR_SINK + THIN * (unpressed[low, 2] - floor[low]) * .5
+    goal[low, 2] = floor[low] + THIN * (unpressed[low, 2] - floor[low]) * .5
     # the locks, drawn forward: down onto the neck and chest, from under the head's joint on
     share = np.clip((body.heads[body.number["Head"], 2] + BESIDE - body.upright[numbers, 2]) / HANG, 0.0, 1.0)
     locks = hair & (body.upright[numbers, 1] < body.middle_y(numbers)) & (share > 0)

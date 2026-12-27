@@ -26,6 +26,8 @@ import common
 import gp_seat
 import lie_body
 import lie_cloth
+import lie_elbow
+import lie_fit
 import lie_moves
 import lie_sleep
 import people_tuck
@@ -39,6 +41,7 @@ NAMES = ("LieDown", "Sleep", "GetUp")
 DATA = common.REPO / "art" / "data" / "lie_moves.json"
 RECIPES = common.REPO / "art" / "data" / "lie_recipes.json"     # per model id and move: the trial and the planted hand that the search found
 SEARCH = "LIE_SEARCH"           # set in the environment (build_site_assets.py --search-lie), the recipes are searched for anew
+LAYERED = ("GP_Nordic_07", "GP_Nordic_08", "GP_Nordic_09")          # whose cape and hair, or coat, take the closer fit of lie_fit.py
 SOLVED = {}                     # {rig name: Solved}: worked out once a rig, asked for at every key
 
 
@@ -55,10 +58,34 @@ class Solved:
         body = self.person.body
         if body.settled is not None:
             shape_skirts(rig, body.settled, LYING)
-        # the Nordics only (they have loose points): a second shape for the part of a move in which the knees are up
+        # the Nordics only (they have loose points): the moves are found with the cloth as it lies while the knees are up, too
         if body.loose.any() and (body.skirt or (body.cloth & body.loose).any()):
             body.drawn = self.knees_up()
-            shape_skirts(rig, body.drawn, DRAWN)
+        self.beds = {}
+        if body.loose.any() and lie_fit.needed(body):
+            self.fit(rig)
+
+    def fit(self, rig):
+        """Fit the hanging cloth and the long hair to the whole of the three clips (lie_fit.py): what "Lying" is put right by, and the shapes of the moves."""
+        body = self.person.body
+        poses = {**{name: self.move(name) for name in SECONDS}, "Sleep": [self.asleep(breath) for breath in (0.0, .5, 1.0)]}
+        began = time.time()
+        fit = lie_fit.Fit(body, {name: poses[name] for name in NAMES}, (lie_sleep.SURFACE, lie_sleep.PILLOW, self.person.edge, self.person.pillow), self.who in LAYERED)
+        fit.solve()
+        print(f"{self.who}: cloth and hair fitted in {time.time() - began:.0f} s", flush=True)
+        for name in SECONDS if fit.cape.any() else ():
+            self.moves[name], given = lie_elbow.give_way(body, poses[name], lambda k, pose, name=name: fit.shown(name, k, pose), fit.arms["l"], fit.capes(), (lie_sleep.SURFACE, self.person.edge))
+            print(f"{self.who} {name}: the hand gives way by up to {np.linalg.norm(given, axis=1).max() * 1000:.0f} mm", flush=True)
+        away = np.zeros((len(fit.shapes), len(body.points), 3))
+        away[:, fit.free] = fit.d
+        body.settled = body.settled + away[0]
+        shape_skirts(rig, body.settled, LYING)
+        self.beds = {shape: own for shape, own in zip(fit.shapes[1:], away[1:]) if np.abs(own).max() > 1e-5}
+        for shape, own in self.beds.items():
+            for obj in clip_kit._meshes(rig):
+                if "lie_hair" in obj:
+                    obj.shape_key_add(name=shape, from_mix=False).value = 0.0
+            shape_skirts(rig, own, shape, "Basis")
 
     def knees_up(self):
         """How far each point goes, at rest, to lie with the knees drawn up: a skirt's rings round the raised legs, loose cloth draped on them."""
@@ -83,6 +110,9 @@ class Solved:
                 print(f"{self.who} {name}: no recorded recipe, searching for one (slow)", flush=True)
             began = time.time()
             self.moves[name], found = lie_moves.move(self.person, name, self.lie, self.asleep(), kept)
+            if self.person.body.loose.any() and lie_fit.needed(self.person.body):
+                self.moves[name], swung = lie_elbow.clear(self.person.body, self.moves[name], lie_sleep.SURFACE, self.person.edge, self.moves[name][0 if name == "LieDown" else -1])
+                print(f"{self.who} {name}: the elbow is swung by {swung.min():.0f} to {swung.max():.0f} degrees", flush=True)
             print(f"{self.who} {name}: {'made from its recipe' if kept else 'searched'} in {time.time() - began:.0f} s", flush=True)
             if not kept:
                 _keep(self.who, name, found)
@@ -151,8 +181,8 @@ def skirts(rig):
     return {"rows": rows, "tags": tags} if tags else None
 
 
-def shape_skirts(rig, settled, shape):
-    """Write how far each point of a skirt goes from the pressed shape to another into that shape key."""
+def shape_skirts(rig, settled, shape, start_from=gp_seat.SHAPE):
+    """Write how far each point of a skirt goes from the pressed shape (or another) to a shape into that one's shape key."""
     start, s = 0, rig.scale.x
     for obj in clip_kit._meshes(rig):
         own = settled[start:start + len(obj.data.vertices)]
@@ -162,14 +192,24 @@ def shape_skirts(rig, settled, shape):
             continue
         turn = (rig.matrix_world.inverted() @ obj.matrix_world).to_3x3().inverted()
         for i, away in enumerate(own):
-            keys[shape].data[i].co = keys[gp_seat.SHAPE].data[i].co + turn @ Vector((away / s).tolist())
+            keys[shape].data[i].co = keys[start_from].data[i].co + turn @ Vector((away / s).tolist())
 
 
-def lying(rig, name, t, gp, shape=LYING):
-    """How much of its lying shape (or another) a skirt has at t (0..1) of a clip; the rest is the pressed one's."""
+def lying(rig, name, t, gp):
+    """How much of its lying shape a skirt has at t (0..1) of a clip; the rest is the pressed one's."""
     if name == "Sleep":
-        return 1.0 if shape == LYING else 0.0
-    return float(solved(rig, gp).move(name)[round(t * lie_moves.COUNT)][2].get(shape, (0.0,))[0]) if name in SECONDS else 0.0
+        return 1.0
+    slides = solved(rig, gp).move(name)[round(t * lie_moves.COUNT)][2] if name in SECONDS else {}
+    return sum(float(slides[shape][0]) for shape in (LYING, DRAWN) if shape in slides)
+
+
+def bed_shapes(rig, name, times, gp):
+    """{shape: its values at some times (0..1) of a clip} of the shapes that come on top of those two while one lies down and gets up (lie_fit.py)."""
+    if not any("lie_hair" in obj for obj in clip_kit._meshes(rig)):
+        return {}
+    seconds = SECONDS.get(name, 0.0)
+    keyed = [lie_fit.curves(name, t * seconds) for t in times]
+    return {shape: [on[shape] for on in keyed] for shape in solved(rig, gp).beds}
 
 
 def turns_of(rig):

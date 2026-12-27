@@ -183,13 +183,14 @@ class Body:
         lying, drawn = (float(slides[name][0]) if slides and name in slides else 0.0 for name in (LYING, DRAWN))
         return Posed(turned, heads, lying, drawn)
 
-    def skin(self, posed, which=None):
-        """Where the points (or some of them) are."""
+    def skin(self, posed, which=None, away=0.0):
+        """Where the points (or some of them) are; away: how far each is moved at rest, on top of its lying shape."""
         index, weight, points = (self.index, self.weight, self.points) if which is None else (self.index[which], self.weight[which], self.points[which])
         if posed.lying and self.settled is not None:
             points = points + posed.lying * (self.settled if which is None else self.settled[which])
         if posed.drawn and self.drawn is not None:
             points = points + posed.drawn * (self.drawn if which is None else self.drawn[which])
+        points = points + away
         turned = np.concatenate((posed.turned, np.eye(3)[None]))
         moved = np.concatenate((posed.heads - np.einsum("bij,bj->bi", posed.turned, self.heads), np.zeros((1, 3))))
         return np.einsum("nkij,nj,nk->ni", turned[index], points, weight) + np.einsum("nki,nk->ni", moved[index], weight)

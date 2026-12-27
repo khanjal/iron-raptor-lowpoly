@@ -520,9 +520,9 @@ def key_pressed(rig, name, frames):
             continue
         shapes = {gp_seat.SHAPE: pressed}
         if gp_lie.LYING in keys.key_blocks:                # which takes over from the other
-            taken = {shape: [gp_lie.lying(rig, name, t, gp_clips.SEATING, shape) for t in times]
-                     for shape in (gp_lie.LYING, gp_lie.DRAWN) if shape in keys.key_blocks}
-            shapes = {gp_seat.SHAPE: [a - sum(b) for a, *b in zip(pressed, *taken.values())], **taken}
+            taken = [gp_lie.lying(rig, name, t, gp_clips.SEATING) for t in times]
+            shapes = {gp_seat.SHAPE: [a - b for a, b in zip(pressed, taken)], gp_lie.LYING: taken}
+            shapes |= gp_lie.bed_shapes(rig, name, times, gp_clips.SEATING)
         keys.animation_data_create()
         action = bpy.data.actions.new(f"{obj.name}:{name}")
         keys.animation_data.action = action
