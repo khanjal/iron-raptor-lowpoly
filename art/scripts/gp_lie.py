@@ -62,6 +62,7 @@ class Solved:
                 drawn[list(body.skirt["tags"])] = body.settled[list(body.skirt["tags"])]
             else:
                 drawn = np.where(draped[:, None], drawn, body.settled)          # what is behind the body lies as it does asleep
+            body.drawn = drawn
             shape_skirts(rig, body.drawn, DRAWN)
 
     def asleep(self, breath=0.0):
