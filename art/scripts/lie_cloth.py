@@ -16,6 +16,8 @@ FALL = 1.6              # how steeply cloth falls beside what it lies on (rise o
 THIN = .12              # what is left of a point's distance from where it comes to rest, which keeps two walls apart
 UNDER = .004            # how far under the lying surface the flattest of it goes
 PRESS = .012            # and under the pillow's top, for what the head lies on
+LOCK = (.006, .004)     # how far over the skin the hair drawn forward lies on neck and chest, and how far beside them it keeps that height
+HANG = .08              # metres under the head's joint over which such hair comes to lie on what is under it
 EDGE = (.24, .34)       # metres along the bed from the head's middle at which the pillow ends, softened
 
 
@@ -37,13 +39,13 @@ def _draped(points, skin, reach, floor):
     return out
 
 
-def _surface(body, standing):
+def _surface(body, standing, parts=(("thigh", "calf", "foot", "ball"), ("pelvis", "spine", "clavicle")), lie=None):
     """(points all over the faces of the body that hanging cloth lies on, how far beside each it keeps its height); the points are raised by the
     cloth's distance from the skin."""
     shares = np.array([(i, j, SAMPLES - i - j) for i in range(SAMPLES + 1) for j in range(SAMPLES + 1 - i)]) / SAMPLES
     skin = body.skin(standing)
     found, reach = [], []
-    for bones, over, flat in zip((("thigh", "calf", "foot", "ball"), ("pelvis", "spine", "clavicle")), OVER, FLAT):
+    for bones, over, flat in (zip(parts, OVER, FLAT) if lie is None else ((part, *lie) for part in parts)):
         solid = ~body.loose & body.of(*bones)
         faces = body.faces[(body.mesh_faces == 0) & solid[body.faces].all(axis=1)]
         points = np.unique(np.einsum("sc,fcd->fsd", shares, skin[faces]).reshape(-1, 3).round(2), axis=0)
@@ -78,6 +80,12 @@ def shape(body, posed, bed, pillow, edge):
     goal[back, 2] = floor[back] + THIN * np.maximum(unpressed[back, 2] - floor[back], -.2)
     low = hair & (unpressed[:, 2] < floor)
     goal[low, 2] = floor[low] + THIN * (unpressed[low, 2] - floor[low]) * .5
+    # the locks, drawn forward: down onto the neck and chest, from under the head's joint on
+    share = np.clip((body.heads[body.number["Head"], 2] - body.upright[numbers, 2]) / HANG, 0.0, 1.0)
+    locks = hair & (body.upright[numbers, 1] < body.middle_y(numbers)) & (share > 0)
+    if locks.any():
+        under = _draped(goal[locks], *_surface(body, standing, (("pelvis", "spine", "clavicle", "neck"),), LOCK), np.maximum(floor[locks], bed - UNDER))
+        goal[locks, 2] += share[locks] * (under + THIN * (goal[locks, 2] - under) - goal[locks, 2])
     out = np.zeros_like(body.points)
     out[numbers] = np.linalg.solve(blended, (goal - there)[..., None])[..., 0]
     draped = np.zeros(len(body.points), dtype=bool)
