@@ -17,7 +17,9 @@ THIN = .12              # what is left of a point's distance from where it comes
 UNDER = .004            # how far under the lying surface the flattest of it goes
 PRESS = .012            # and under the pillow's top, for what the head lies on
 LOCK = (.003, .004)     # how far over the skin the hair drawn forward lies on neck and chest, and how far beside them it keeps that height
-HANG = .08              # metres under the head's joint over which such hair comes to lie on what is under it
+HANG = .10              # metres over which such hair comes to lie on what is under it, from BESIDE over the head's joint down: a lock beside the face falls
+BESIDE = .06            # to the pillow or along the neck
+GIVEN = .006            # metres at the most that cloth behind a sleeper is pressed under where it lies
 EDGE = (.24, .34)       # metres along the bed from the head's middle at which the pillow ends, softened
 
 
@@ -77,11 +79,12 @@ def shape(body, posed, bed, pillow, edge):
     # behind it: flat under it; hair: only what would be in the bed or the pillow is pressed out of it
     back = ~hair & ~front
     back &= floor > 0
-    goal[back, 2] = floor[back] + THIN * np.maximum(unpressed[back, 2] - floor[back], -.2)
+    deep = unpressed[back, 2] - floor[back]           # what would be far below goes only GIVEN below, or the two walls of a cape end up deep in the bed
+    goal[back, 2] = floor[back] + np.where(deep < 0, -GIVEN * np.tanh(-deep / .08), THIN * deep)
     low = hair & (unpressed[:, 2] < floor)
     goal[low, 2] = floor[low] + THIN * (unpressed[low, 2] - floor[low]) * .5
     # the locks, drawn forward: down onto the neck and chest, from under the head's joint on
-    share = np.clip((body.heads[body.number["Head"], 2] - body.upright[numbers, 2]) / HANG, 0.0, 1.0)
+    share = np.clip((body.heads[body.number["Head"], 2] + BESIDE - body.upright[numbers, 2]) / HANG, 0.0, 1.0)
     locks = hair & (body.upright[numbers, 1] < body.middle_y(numbers)) & (share > 0)
     if locks.any():
         under = _draped(goal[locks], *_surface(body, standing, (("pelvis", "spine", "clavicle", "neck"),), LOCK), np.maximum(floor[locks], bed - UNDER))

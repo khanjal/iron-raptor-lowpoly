@@ -59,6 +59,13 @@ class Cloth:
         self.rest = [normal(*[model.points[i] for i in f]) for f in self.faces]
         self.carrier = [max(model.held[f[0]], key=lambda held: held[1])[0] for f in self.faces]
 
+    def parted(self, p, sheet, facts):
+        """Whether a place of a leg that nothing is over is between the fronts of a coat open in front: there is cloth above it to either side."""
+        def over(side):
+            found = [top_over((p[0], p[1], p[2] + side * step / 100), sheet) for step in range(1, 26)]
+            return any(height is not None and height > p[1] for height in found)
+        return facts.get("open_front", False) and over(1) and over(-1)
+
     def outside(self, facts):
         """Asleep: (the least the sheet is over a leg's skin, where), over the upward half of the legs under it; None where it does not cover."""
         points = self.person.points("Sleep", 0)[self.n]
@@ -76,7 +83,7 @@ class Cloth:
                     continue
                 over = top_over(p, sheet)
                 found = (-9.0 if over is None else over - p[1])
-                if found < worst[0]:
+                if found < worst[0] and not (found < OUTSIDE and self.parted(p, sheet, facts)):
                     worst = (found, [round(v, 2) for v in p])
         return worst
 

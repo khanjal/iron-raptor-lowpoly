@@ -310,6 +310,9 @@ def _lay_head(person, st):
         _level(straightened, ARCH, 0.0)
 
 
+APART_HEEL = .014               # metres of difference between calf and heel that needs no further looking
+
+
 def _lay_legs(person, st):
     """Each leg down, bent and pointed so that calf and heel rest together."""
     body = person.body
@@ -326,20 +329,23 @@ def _lay_legs(person, st):
             st["knee"][n] = np.array((sgn * math.sin(math.radians(TURN_OUT[n] * .5)), -1.0, 0.0))
             st["foot"][n] = WALL @ rot("x", -90) @ rot("z", sgn * TURN_OUT[n]) @ rot("x", toes)
 
-        for bent in (3.0, 7.0, 11.0, 15.0, 19.0):
-            for toes in (12.0, 20.0, 28.0):
-                def low(lift, bent=bent, toes=toes):
-                    put(lift, bent, toes)
-                    points = body.skin(person.with_legs(st)[2])
-                    low.parts = clear_of(person, points[calf], calf), clear_of(person, points[heel], heel)
-                    return -min(low.parts)
+        tries = list(itertools.product((3.0, 7.0, 11.0, 15.0, 19.0), (12.0, 20.0, 28.0)))
+        more = list(itertools.product((-2.0, 1.0, 3.0, 7.0), (-25.0, -12.0, 0.0, 40.0, 52.0))) if body.loose.any() else []
+        for number, (bent, toes) in enumerate(tries + more):
+            if number == len(tries) and abs(best[5]) < APART_HEEL:          # heel and calf rest together well enough
+                break
+            def low(lift, bent=bent, toes=toes):
+                put(lift, bent, toes)
+                points = body.skin(person.with_legs(st)[2])
+                low.parts = clear_of(person, points[calf], calf), clear_of(person, points[heel], heel)
+                return -min(low.parts)
 
-                lift = _level(low, -25.0, 15.0, 11)
-                low(lift)
-                score = abs(low.parts[0] - low.parts[1]) + .0002 * bent + .0001 * abs(toes - 20)
-                if best is None or score < best[0]:
-                    best = score, lift, bent, toes
-        put(*best[1:])
+            lift = _level(low, -25.0, 15.0, 11)
+            low(lift)
+            score = abs(low.parts[0] - low.parts[1]) + .0002 * bent + .0001 * abs(toes - 20)
+            if best is None or score < best[0]:
+                best = score, lift, bent, toes, 0, low.parts[0] - low.parts[1]
+        put(*best[1:4])
 
 
 def breathing(person, st, breath):
@@ -397,6 +403,19 @@ def drape_flat(person, hand, most=(6.0, 8.0, 8.0)):
     return digits, SURFACE - HAND_SINK - (arm.digits_at(digits) @ hand.T)[:, 2].min()
 
 
+CUFF, CUFF_SINK = .05, .01      # a sleeve's end this far round its arm is a wide one, and may be this far in the mattress
+
+
+def _cuff(body):
+    """The radius of a flared sleeve's end about the left forearm, at rest; 0 for a close one."""
+    elbow, wrist = body.heads[body.number["lowerarm_l"]], body.heads[body.number["hand_l"]]
+    way = (wrist - elbow) / np.linalg.norm(wrist - elbow)
+    points = body.points[body.of("lowerarm_l")] - wrist
+    near = points[np.abs(points @ way) < .05]
+    radius = float(np.linalg.norm(near - np.outer(near @ way, way), axis=1).max()) if len(near) else 0.0
+    return radius if radius > CUFF else 0.0
+
+
 def _left_on_bed(person, posed, points):
     """The left arm beside the body: palm down on the mattress, forearm and elbow resting on it, clear of the hip."""
     arm = person.arms[0]
@@ -408,6 +427,7 @@ def _left_on_bed(person, posed, points):
         hand = rot("z", 180.0 + out)                                   # palm down, the fingers toward the feet and a little out
         digits, height = drape_flat(person, hand, (8.0, 12.0, 14.0))
         shape = arm.digits_at(digits)
+        height = max(height, SURFACE - CUFF_SINK + _cuff(person.body))
         for far in (.86, .91, .95):
             for wide in np.arange(.02, .26, .03) * person.size:
                 flat = math.sqrt(max((person.reach * far) ** 2 - wide ** 2 - (top[2] - height) ** 2, .01))
@@ -446,6 +466,7 @@ def _right_on_belly(person, st, posed, points):
         digits = lie_body.drape(body, "r", -1, hand, wrist, bed_too, .003)
         deep = float(lie_body.inside(arm.digits_at(digits) @ hand.T + wrist, trunk).max())
         cost += (max(0.0, deep - HEEL_SINK) / .003) ** 2 * .1 + (max(0.0, _highest_end(arm, digits, hand, wrist, bed_too) - .008) / .006) ** 2 * .3
+        cost += (max(0.0, _highest_thumb(arm, digits, hand, wrist, bed_too) - .0245) / .003) ** 2
         if best is None or cost < best[0]:
             best = cost, wrist, hand, side, digits, (*facts, deep)
     print("right hand on the belly: cost %.2f; the forearm in the trunk %.3f, over the bed %.3f, wrist %.0f %.0f; along %.2f aside %.2f heading %.0f roll %.0f; "
@@ -464,6 +485,13 @@ def _highest_end(arm, digits, hand, wrist, height):
     shape = arm.digits_at(digits) @ hand.T + wrist
     ends = [np.isin(arm.hand, np.flatnonzero(body.of(f"{digit}_03_{arm.side}"))) for digit in DIGITS[1:]]
     return max(float((shape[end, 2] - height(shape[end])).min()) for end in ends)
+
+
+def _highest_thumb(arm, digits, hand, wrist, height):
+    """How far over what is under it the end of the thumb is."""
+    shape = arm.digits_at(digits) @ hand.T + wrist
+    end = np.isin(arm.hand, np.flatnonzero(arm.body.of(f"thumb_03_{arm.side}")))
+    return float((shape[end, 2] - height(shape[end])).min())
 
 
 def _places_on_belly(person, posed, points, height):

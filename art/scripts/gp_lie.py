@@ -230,6 +230,7 @@ ABOUT = {
     "length": "the sleeper from the far end of the feet to the top of the head: over about 1.9 give them a longer bed (2.3 m clear holds every one)",
     "shape": "only on who wears a skirt: the shape key that lays it on the legs and the bed. LieDown brings it in as \"Seated\" goes, Sleep holds it, GetUp "
              "takes it back; every other clip keys it 0",
+    "open_front": "only on who wears a coat or robe open in front: asleep it parts over the legs",
     "cover": "what a blanket over the sleeper must pass over, over the surface: hip, shoulder, feet (toes), the highest of the body but the head (all), "
              "and width: from the lie line toward the edge (+z) and toward the wall side (-z)",
 }
@@ -264,5 +265,7 @@ def record(rig, gp, who):
                  "head": round(head, 3), "feet": round(-feet, 3), "top": round(top, 3), "length": round(top - feet, 3), "cover": over}
     if kept.person.body.settled is not None:
         data[who]["shape"] = LYING
+    if any(json.loads(obj["skirt"]).get("open") for obj in clip_kit._meshes(rig) if "skirt" in obj):
+        data[who]["open_front"] = True
     data["_about"] = ABOUT
     DATA.write_text(json.dumps(dict(sorted(data.items(), key=lambda item: (item[0] != "_about", item[0]))), indent=1) + "\n", encoding="utf-8", newline="\n")

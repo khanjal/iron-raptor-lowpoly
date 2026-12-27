@@ -49,9 +49,12 @@ ROLLS = ((.50, 1.20, 1.65, 22.0), (.40, 1.10, 1.60, 8.0), (.50, 1.20, 1.65, 10.0
 FEW, MANY = (12, 0.0), (6, .2)
 TRIALS = {"LieDown": [((.62, stop), out, None, search) for out, search in ((.28, MANY), (.28, FEW), (.20, MANY)) for stop in (1.60, 1.70, 1.50)],
           "GetUp": [((1.0, 2.1), out, roll, search) for out, search in ((.27, FEW), (.27, MANY), (.18, FEW)) for roll in ROLLS]}
+# and for who none of those does for: the hand bearing earlier or later, further out or in
+TRIALS["GetUp"] += [(seconds, out, roll, FEW) for seconds in ((.9, 1.9), (1.1, 2.2), (1.0, 1.8)) for out in (.33, .12) for roll in ROLLS[:3]]
 CLEAR = (.022, .029)            # metres an arm may be in the trunk or the thigh for a trial to do: the first outfit, a thicker one
 IN_CLOTH = .009                 # and a hand in what is worn, a skirt or a lap too, or as deep as Sit or Sleep has it
 QUICK = .073                    # and a fingertip may go in one key
+FASTEST = .0749                 # metres a knee, an elbow, a wrist or an ankle may go in one key before the move is eased there
 SLID = .0048                    # and the palm may go while it is as near the bed as that, before it lifts and once it is down
 DRIFT = .02                     # how much worse than when it was recorded a recipe may measure (another machine's numbers)
 JOLT = .014                     # metres the speed of an elbow, a knee, a wrist or an ankle may change from one key to the next before the move is eased there
@@ -675,13 +678,20 @@ def _jolts(person, poses, limb):
     return out
 
 
+def _speeds(person, poses, limb):
+    """The metres a limb's middle joint or end goes into or out of each key, the more of the two."""
+    at = np.array([person.body.pose(*pose).heads[[person.body.number[name] for name in limb[1:]]] for pose in poses])
+    speed = np.linalg.norm(np.diff(at, axis=0), axis=2).max(axis=1)
+    return np.maximum(np.r_[speed, 0.0], np.r_[0.0, speed])
+
+
 def _eased(person, poses, planted):
     """A limb that jumps in speed (it straightens all at once, or its elbow swings round into the pose the next clip begins with) is evened out over
     the keys next to the jump. The first and last key stay, and so does the left arm where its hand bears."""
     for limb in LIMBS:
         held = planted if limb[2] == "hand_l" else np.zeros(len(poses), bool)
         for _ in range(40):
-            near = np.flatnonzero(_jolts(person, poses, limb) > JOLT)
+            near = np.flatnonzero((_jolts(person, poses, limb) > JOLT) | (_speeds(person, poses, limb) > FASTEST))
             keys = sorted({k for at in near for k in range(at - EASED, at + EASED + 1) if 0 < k < COUNT and not held[k]})
             if not keys:
                 break
