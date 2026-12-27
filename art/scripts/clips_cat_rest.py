@@ -188,10 +188,11 @@ def _lay_tail(rig, legs, ways, floor=0.0008):
 
 
 def lids(rig, shut):
-    """Both eyelids `shut` of the way, as the site blinks them: the manifest's turn about +X with the slide along +Y in the second half of it."""
+    """Both eyelids `shut` of the way, as the site blinks them: the manifest's turn about +X with the slide along +Y in the second half of it,
+    done a hair before the turn is: a lid that looks shut has slid all the way."""
     if "eyelid_turn" not in rig:
         raise ValueError(f"{rig.name} has no eyelid values")
-    slide = min(1.0, max(0.0, 2.0 * shut - 1.0))
+    slide = min(1.0, max(0.0, (shut - 0.5) / 0.48))
     for name in ("eyelid_l", "eyelid_r"):
         turn = Matrix.Rotation(math.radians(rig["eyelid_turn"] * shut), 4, "X")
         rig.pose.bones[name].matrix_basis = Matrix.Translation((0.0, rig["eyelid_shift"] * slide, 0.0)) @ turn

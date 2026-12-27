@@ -1,4 +1,4 @@
-"""The other half of test_planted_feet.py's animals: a module of their own so that the runner walks both halves at once."""
+"""The second third of test_planted_feet.py's animals: a module of their own so that the runner walks the thirds at once."""
 
 import sys
 import unittest
@@ -9,7 +9,7 @@ import test_planted_feet as whole  # noqa: E402
 
 
 class PlantedFeetRest(whole.PlantedFeet):
-    HALF = 1
+    FIRST = 1
 
 
 if __name__ == "__main__":

@@ -21,7 +21,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # out evenly between the --part runs, so it only needs to be roughly right; every run prints each module's seconds. A module not listed counts as DEFAULT_SECONDS.
 SECONDS = {
     "test_roadside": 214, "test_people_hair": 200, "test_vehicle_seams": 200, "test_people_hair_rest": 183, "test_reptilian": 156,
-    "test_dog_eyelids": 152, "test_planted_feet_rest": 147, "test_planted_feet": 141, "test_people_neck": 124,
+    "test_dog_eyelids": 205, "test_planted_feet_rest": 170, "test_planted_feet": 170, "test_planted_feet_last": 170, "test_people_neck": 124,
     "test_people_cloth_coats": 117, "test_cat_rest": 60, "test_cat_rest_rest": 60, "test_people_transitions": 90, "test_dog_rest": 113, "test_farm_clips": 111,
     "test_people_lie": 110, "test_people_lie_rest": 110, "test_people_lie_last": 110, "test_people_lie_hands": 60,
     "test_people_eyelids": 110, "test_people_transitions_rest": 80, "test_people_transitions_last": 80, "test_people_cloth_coats_rest": 100, "test_shadow_fit": 85,

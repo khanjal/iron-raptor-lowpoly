@@ -139,10 +139,10 @@ def faults(model, clip):
 
 
 class PlantedFeet(unittest.TestCase):
-    HALF = 0                     # every other animal: test_planted_feet_rest.py takes the others, and the runner runs the two side by side
+    FIRST = 0                    # every third animal: test_planted_feet_rest.py and _last.py take the others, and the runner runs the three side by side
 
     def test_soles_and_legs(self):
-        for aid, asset in list(quadrupeds().items())[self.HALF::2]:
+        for aid, asset in list(quadrupeds().items())[self.FIRST::3]:
             model = Skinned(ROOT / "site" / asset["glb"])
             for clip in (c for c in asset["clips"] if c not in KNOWN.get(aid, ())):
                 with self.subTest(aid, clip=clip):
