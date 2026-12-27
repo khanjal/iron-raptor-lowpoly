@@ -1018,22 +1018,35 @@ Every FBX export ends with `tools/fbx_slim.py`: texture paths relative to the fi
 
 ## Farm animals lie down, sleep and get up (2026-12-26)
 
-The cow, horse, goat, sheep and pig have `LieDown` (once, from Idle), `Sleep` (a loop, on the breastbone, rolled onto the left hip, legs folded, muzzle on the floor, breathing, eyes shut) and `GetUp` (once, back to Idle), in `art/scripts/clips_farm_rest.py`; rebuild with `python tools/build_site_assets.py --groups animals --only cow,horse,goat,sheep,pig`. All go down front knees first; the cow, goat and sheep get up hind end first, the horse with both forelegs ahead and a push from behind, the pig front first through a sit. The cow has one more bone, `Udder` (child of `Hips`), so that lying down it is pushed up into her belly; in every other clip it rests. The dogs' clips and GLBs are unchanged.
+The cow, horse, goat, sheep and pig have `LieDown` (once, from Idle), `Sleep` (a loop, on the breastbone, rolled onto the left hip, legs folded, muzzle on the floor, breathing, eyes shut) and `GetUp` (once, back to Idle), in `art/scripts/clips_farm_rest.py`; rebuild with `python tools/build_site_assets.py --groups animals --only cow,horse,goat,sheep,pig`. All kneel in front first; the cow, goat and sheep get up hind end first, the horse and the pig front end first, through a sit. The cow has one more bone, `Udder` (child of `Hips`), so that lying down it is pushed up into her belly; in every other clip it rests. The dogs' clips and GLBs are unchanged.
 
 **New bones: all five have `HindShin_L` and `HindShin_R`** (the stifle: child of `HindUpper_*`, parent of `HindLower_*`), split off the thigh's weights. The clips that were there before pose every vertex where they did (compared within 0.1 mm), but a clip of your own made for these rigs does not key the new bone, and one that rebinds by bone name or hierarchy needs it.
 
-| Key pose | Cow, goat, sheep | Horse | Pig |
+| | Cow, goat, sheep | Horse | Pig |
 | --- | --- | --- | --- |
-| Starting down | stands (Idle) | brings the feet together under it | stands (Idle) |
-| Down, first half | front knees on the floor | front knees on the floor | front knees on the floor |
-| Down, second half | hind end down, rolled to the left | the same | the same |
-| Asleep | breastbone, legs folded, muzzle down, eyes shut | the same | the same |
-| Up, first | hind end up, knees still down | both forelegs out ahead, chest up on them | forelegs out, sitting on the haunches |
-| Up, last | front legs one at a time | hind legs push from behind | hind end up |
+| Down, first | one front knee, then the other | hind feet stepped under, then the front knees | one front knee, then the other |
+| Down, then | hind feet walk under it, one at a time | the same | the same |
+| Down, last | the hips sink and roll onto the left hip, the hind hoofs tipping onto their sides where they stand | the same | the same, both hoofs outward |
+| Up, first | rolls off the hip onto its knees, hind end up | forelegs set out ahead one after the other, chest up on them until it sits | forelegs out, sits on its haunches |
+| Up, last | front legs one at a time | hind legs push up, then each foot steps home | the same as the horse |
 
-**How the motion is made:** each way is a dozen or so authored poses, each solved and cleared of the floor once. Between them the body, head, tail and each hoof follow monotone cubic curves, the legs are put to their hoofs by IK with a steady pole, and a knee that is down is pinned while the trunk goes round it. Whatever still dips under the floor, or a hoof that would creep, is lifted by a curve that rises and falls over 20 keys or more, never on one key. No joint, hoof, head or tail tip changes its step by more than 18 mm a key for each metre of hip height (`test_no_joint_lurches`). Asleep the cow's hind end is up to 14 cm and the pig's up to 10 cm off the floor, with breast, belly and muzzle down (`tests/test_farm_rest.py` holds the limits).
+**How the motion is made** (`farm_rest_moves.py`, numpy only; `clips_farm_rest.py` puts it on the rig): from what carries the animal, not from key poses. The two ends are given: Idle's first pose, and the sleeping pose, kept as data (`art/data/farm_sleep.json`). For each animal a table (`farm_rest_plans.py`) says where each hoof is and when it changes place: it stands, is knelt on, is under the body, lies. In a place it does not move; between places it is carried in a step, or rolls over its own edge without slipping. A second set of curves moves the shoulders, hips, roll, back, neck and tail. The legs are then solved to the hoofs, and a knee that is down is pinned, the shoulder blade giving the few centimetres that asks. There is no repair pass afterwards. To change a move, change the table.
 
-**Not checked:** not tried in a game engine or on a phone; no cross-fade from Walk, Graze or Run into LieDown (it starts from Idle's first pose). The rigs have no elbow bone, so a folded foreleg is two straight pieces with the knee sticking out ahead of the breast, and the skin at the folded joints is pinched. Folded hind legs are partly inside the body, with blocky hocks seen from three quarters behind. The pig's and sheep's short legs barely show asleep. Where a hoof would creep it is carried about a centimetre above the floor, and at moments all four are. The mane was checked on the horse only. Clipping of horns and ears against the body is covered only by the head test.
+Measured on the five GLBs at every key of LieDown and GetUp, the worst (`tests/test_farm_rest.py` holds the limits):
+
+| mm | Cow | Horse | Goat | Sheep | Pig | Limit |
+| --- | --- | --- | --- | --- | --- | --- |
+| Under the floor | 0 | 0 | 0 | 0 | 0.5 | 2 |
+| A hoof on the floor slides | 4.2 | 0.1 | 4.9 | 1.7 | 6.5 | 7 |
+| Off the floor in front (leg or breast, the nearest) | 3.0 | 2.5 | 1.0 | 1.0 | 7.9 | 12 |
+| The same behind (leg or hip) | 3.5 | 2.0 | 2.0 | 2.0 | 3.8 | 12 |
+| One leg inside another | 0 | 2.2 | 0 | 0 | 0 | 10 |
+| A front knee bends the wrong way | 0.8 | 3.6 | 4.4 | 0 | 0 | 10 |
+| The step of a joint changes in one key | 9.6 | 15.9 | 6.1 | 7.0 | 8.9 | 19.8, 23.9, 11.7, 9.7, 10.4 |
+
+The sleeping goat's and pig's tails ride on the hips: laid down, they were crushed (a face kept 0.06 of its area on the pig). Asleep the breast stays down and the back rises 8 to 9 mm.
+
+**Not checked:** not tried in a game engine or on a phone; no cross-fade from Walk, Graze or Run into LieDown (it starts from Idle's first pose). The rigs have no elbow bone, so a folded foreleg is two straight pieces with the knee sticking out ahead of the breast, and the skin at the folded joints is pinched. Folded hind legs are partly inside the body, with blocky hocks seen from three quarters behind; the sheep's hocks go into its wool on the way. The pig's and sheep's short legs barely show asleep. The mane was checked on the horse only. Clipping of horns and ears against the body is covered only by the head test.
 
 ## Reptilians and Shadows sit down (2026-12-26)
 
