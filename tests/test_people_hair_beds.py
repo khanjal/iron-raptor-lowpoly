@@ -51,14 +51,15 @@ class Hair:
 
 
 class HairInBed(unittest.TestCase):
-    WHO = ("GP_Nordic_01",)          # the others are in test_people_hair_beds_rest.py and _last.py
+    WHO = ("GP_Nordic_01",)          # the others are in test_people_hair_beds_rest.py, _third, _fourth and _last
+    FIRST, STEP = 0, 1               # which of the keys: every one, or a share where another module has the rest
 
     def test_long_hair_at_every_key(self):
         for person in self.WHO:
             worn_ = Hair(person)
             for clip in CLIPS:
                 with self.subTest(person, clip=clip):
-                    found = {key: wrong for key in range(worn_.model.model.keys(clip)) if (wrong := worn_.faults(clip, key))}
+                    found = {key: wrong for key in range(self.FIRST, worn_.model.model.keys(clip), self.STEP) if (wrong := worn_.faults(clip, key))}
                     self.assertEqual(found, {})
 
 
