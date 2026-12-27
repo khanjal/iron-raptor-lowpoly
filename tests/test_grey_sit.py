@@ -217,9 +217,11 @@ def sitting(model):
 
 
 class GreysSit(unittest.TestCase):
+    FIRST = 0          # every other Grey: test_grey_sit_rest.py takes the rest, and the runner runs the two side by side
+
     @classmethod
     def setUpClass(cls):
-        cls.models = {pid: Skinned(path(pid)) for pid in GREYS}
+        cls.models = {pid: Skinned(path(pid)) for pid in GREYS[cls.FIRST::2]}
         cls.sat = {pid: sitting(model) for pid, model in cls.models.items()}
 
     def test_all_six_have_the_clips(self):
@@ -292,11 +294,13 @@ class GreysSit(unittest.TestCase):
                     self.assertEqual(inside_seen(model, side), 0)
 
     def test_loose_cloth_does_not_fold_through_itself_at_the_hips(self):
-        for pid, most in LOOSE.items():
+        for pid in self.sat.keys() & LOOSE.keys():
             with self.subTest(pid):
-                self.assertLessEqual(hip_folds(self.sat[pid], "Sit", 0), most)
+                self.assertLessEqual(hip_folds(self.sat[pid], "Sit", 0), LOOSE[pid])
+        model = self.models.get("GP_Grey_06")
+        if model is None:                                                   # in the other half
+            return
         for clip in ("Walk", "Run", "Crouch", "CrouchWalk"):
-            model = self.models["GP_Grey_06"]
             for key in range(0, model.model.keys(clip), 12):
                 with self.subTest("GP_Grey_06", clip=clip, key=key):
                     self.assertEqual(hip_folds(model, clip, key, jacket=True), 0)

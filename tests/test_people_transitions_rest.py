@@ -1,4 +1,4 @@
-"""The rest of test_people_transitions.py's people, every other one: a module of their own so that the runner walks both halves at once."""
+"""The second third of test_people_transitions.py's people: a module of their own so that the runner walks the thirds at once."""
 
 import sys
 import unittest
