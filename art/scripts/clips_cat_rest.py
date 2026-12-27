@@ -1,10 +1,11 @@
-"""The cats' resting poses on the quadruped rig: Sit (upright, hocks on the floor, tail round the left side) and Sleep (curled on the right
-hip, the spine bent in a C). Poses only so far: the clips that hold and move between them come next.
+"""The cats' resting clips on the quadruped rig: Sit (upright, tail round the left side), LieDown (from Sit to the curl), Sleep (curled on the right
+hip, the spine bent in a C, eyes shut) and GetUp (with a stretch, ending on Idle's first pose).
 
 A pose is a small table. The trunk, neck and head are set outright, bone by bone, as (heading, pitch, roll) in degrees: the bone's turn from rest is
 a roll about the body's length, then a pitch (positive lowers the front), then a heading about the vertical (positive turns the nose to the cat's
 left). Tail and legs are aimed: (heading, elevation) of the way the bone points. Whatever rests on the floor is brought down to it by bisection.
-Lengths are shares of the leg (so the kitten and the siamese use the same table), angles degrees.
+Lengths are shares of the leg (so the kitten and the siamese use the same table), angles degrees. LieDown and GetUp run smooth curves through a few
+such poses.
 """
 
 import math
@@ -244,7 +245,7 @@ def sit(rig, p=SIT):
 
 # ===== asleep =====================================================================================================
 
-def _leg(rig, legs, foot, p, roll):
+def _leg(rig, legs, foot, p):
     """One leg of the curled cat: aimed by the table, the upper bone's elevation solved so that the leg rests at its height."""
     upper, lower, paw = legs.feet[foot]["chain"]
     spec = p[foot]
@@ -302,7 +303,7 @@ def sleep(rig, p=SLEEP):
 
     _bisect(rig, nod, lambda: _low(rig, legs, ["Head", "Neck2"]) - p["head_rest"] * legs.length, -50.0, 60.0)
     for foot in ("RH", "LH", "RF", "LF"):
-        _leg(rig, legs, foot, p, p["Hips"][2])
+        _leg(rig, legs, foot, p)
     _lay_tail(rig, legs, p["tail"])
     lids(rig, p["lids"])
     under = -_low(rig, legs, None)
@@ -495,7 +496,9 @@ def _pin(rig, legs, foot, place, turn, weight, last):
         delta.negate()
     last[foot] = delta
     axis, angle = delta.to_axis_angle()
-    held = (Quaternion(axis, angle * weight) @ was).to_matrix().to_4x4()
+    half = angle * weight / 2                 # by hand: mathutils would bring a turn past half round the short way again
+    part = Quaternion((math.cos(half), *(math.sin(half) * axis.normalized())))
+    held = (part @ was).to_matrix().to_4x4()
     held.translation = end.head.copy()
     end.matrix = held
     end.scale = (1, 1, 1)
@@ -612,7 +615,7 @@ PLAN = {
     },
     "GetUp": {
         "keys": ((0.0, "sleep"), (0.15, "waking"), (0.31, "uncurling"), (0.45, "sphinx"), (0.60, "crouch"), (0.74, "bow"), (0.88, "arch"), (1.0, "stand")),
-        "pin": {"LH": ((0.0, 0.0), (0.37, 0.0), (0.45, 1.0)), "RH": ((0.0, 0.0), (0.37, 0.0), (0.45, 1.0)),
+        "pin": {"LH": ((0.0, 0.0), (0.33, 0.0), (0.47, 1.0)), "RH": ((0.0, 0.0), (0.33, 0.0), (0.47, 1.0)),
                 "LF": ((0.0, 0.0), (0.37, 0.0), (0.45, 1.0)), "RF": ((0.0, 0.0), (0.37, 0.0), (0.45, 1.0))},
         "step": {"LF": ((0.62, 0.73), (0.80, 0.90)), "RF": ((0.66, 0.74), (0.86, 0.96)), "LH": ((0.84, 0.93),), "RH": ((0.90, 0.99),)},
     },
@@ -639,6 +642,17 @@ def _lid_share(clip, t):
     return 1.0 - gallop.smooth((t - 0.05) / 0.10)
 
 
+def _hold_paws(rig, legs, path, clip, t, last):
+    """The paws the plan holds at t, each on its curve and lifted while it steps."""
+    plan = PLAN[clip]
+    for foot in FRONT + HIND:
+        place, turn = path.paw(foot, t)
+        for a, b in plan["step"].get(foot, ()):
+            if a < t < b:
+                place.z += STEP_HEIGHT * legs.length * math.sin(math.pi * (t - a) / (b - a)) ** 2
+        _pin(rig, legs, foot, place, turn, _ramp(t, plan["pin"][foot]), last)
+
+
 def moving(rig, clip):
     """[pose] of a one-shot, a pose for every key at RATE."""
     legs = gallop.legs_of(rig)
@@ -661,14 +675,8 @@ def moving(rig, clip):
     for k, up in enumerate(_smoothed(needed, reach)):
         _wear(rig, poses[k])
         _move(rig, "Hips", (0.0, 0.0, up))
-        t = k / count
-        for foot in FRONT + HIND:
-            place, turn = path.paw(foot, t)
-            for a, b in plan["step"].get(foot, ()):
-                if a < t < b:
-                    place.z += STEP_HEIGHT * legs.length * math.sin(math.pi * (t - a) / (b - a)) ** 2
-            _pin(rig, legs, foot, place, turn, _ramp(t, plan["pin"][foot]), last)
-        lids(rig, _lid_share(clip, t))
+        _hold_paws(rig, legs, path, clip, k / count, last)
+        lids(rig, _lid_share(clip, k / count))
         poses[k] = _pose_of(rig)
     for foot in FRONT + HIND:
         _level(rig, legs, poses, legs.feet[foot]["chain"], reach)
