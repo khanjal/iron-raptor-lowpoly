@@ -269,11 +269,11 @@ def beside_idle(clip, key, last):
 
 
 class PeopleTransitions(unittest.TestCase):
-    FIRST = 0          # every other person: test_people_transitions_rest.py walks the rest, and the runner runs the two side by side
+    FIRST = 0          # every third person: test_people_transitions_rest.py and _last.py walk the others, and the runner runs the three side by side
 
     @classmethod
     def setUpClass(cls):
-        cls.models = {path.stem: Skinned(path) for path in files()[cls.FIRST::2]}
+        cls.models = {path.stem: Skinned(path) for path in files()[cls.FIRST::3]}
         if not cls.models:
             raise unittest.SkipTest("no person has SitDown and StandUp yet (set LOWPOLY_PEOPLE_GLB to a trial build)")
         cls.data = json.loads(DATA.read_text(encoding="utf-8"))

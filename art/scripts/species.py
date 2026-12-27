@@ -43,17 +43,31 @@ def tube(bm, points, radii, n=6):
 
 
 # ===== Cow (Holstein), 1.45 m at the withers: drawn in cm on pet_shapes' planes ===============================
+def _udder_bone(rig):
+    """A bone of its own for the udder, under the hips: lying down, the udder is pushed up into the belly instead of sinking through the floor
+    (clips_farm_rest.py). It rests where the hips would carry it, so every other clip looks the same."""
+    import bpy
+    bpy.context.view_layer.objects.active = rig
+    bpy.ops.object.mode_set(mode="EDIT")
+    bone = rig.data.edit_bones.new("Udder")
+    bone.head, bone.tail = (0.0, 0.62, 0.82), (0.0, 0.62, 0.45)
+    bone.parent = rig.data.edit_bones["Hips"]
+    bone.use_connect = False
+    bpy.ops.object.mode_set(mode="OBJECT")
+
+
 def _cow_udder(ctx, _p, _tree):
     c = ctx.common
+    _udder_bone(ctx.rig)
     # the top ring is inside the belly, so the udder grows out of the body and does not hang under it
     ctx.make("udder", lambda bm: c.loft(bm, [c.ring_z(0.82, 0, 0.62, 0.12, 0.15, n=8), c.ring_z(0.64, 0, 0.62, 0.145, 0.18, n=8),
-                                              c.ring_z(0.52, 0, 0.62, 0.12, 0.14, n=8), c.ring_z(0.45, 0, 0.62, 0.07, 0.08, n=8)]), lambda c_, n: K, ["Hips"], sub=0, smooth=False)
+                                              c.ring_z(0.52, 0, 0.62, 0.12, 0.14, n=8), c.ring_z(0.45, 0, 0.62, 0.07, 0.08, n=8)]), lambda c_, n: K, ["Udder"], sub=0, smooth=False)
 
     def teats(bm):
         for dx in (-0.06, 0.06):
             for dy in (0.55, 0.69):
                 c.loft(bm, [c.ring_z(0.49, dx, dy, 0.02, 0.02, n=6), c.ring_z(0.39, dx, dy, 0.016, 0.016, n=6)])
-    ctx.make("teats", teats, lambda c_, n: K, ["Hips"], sub=0, smooth=False)
+    ctx.make("teats", teats, lambda c_, n: K, ["Udder"], sub=0, smooth=False)
 
 
 def _cow():
