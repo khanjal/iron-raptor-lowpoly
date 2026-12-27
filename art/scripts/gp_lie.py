@@ -55,14 +55,10 @@ class Solved:
         body = self.person.body
         if body.settled is not None:
             shape_skirts(rig, body.settled, LYING)
-        if (body.cloth & body.loose).any():
+        if not body.skirt and (body.cloth & body.loose).any():          # a skirt goes from sitting to lying as the other people's do
             knees = self.person.with_legs(dict(lie_moves.drawn_up(self.person, self.lie), cloth=0.0))[2]
             drawn, draped = lie_cloth.shape(body, knees, lie_sleep.SURFACE, lie_sleep.PILLOW, self.person.edge)
-            if body.skirt:          # the gown's rings lie the same with the knees up; the cloth behind it is laid for that pose
-                drawn[list(body.skirt["tags"])] = body.settled[list(body.skirt["tags"])]
-            else:
-                drawn = np.where(draped[:, None], drawn, body.settled)          # what is behind the body lies as it does asleep
-            body.drawn = drawn
+            body.drawn = np.where(draped[:, None], drawn, body.settled)         # what is behind the body lies as it does asleep
             shape_skirts(rig, body.drawn, DRAWN)
 
     def asleep(self, breath=0.0):
