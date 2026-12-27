@@ -145,6 +145,8 @@ class PlantedFeet(unittest.TestCase):
             for clip in (c for c in asset["clips"] if c not in KNOWN.get(aid, ())):
                 with self.subTest(aid, clip=clip):
                     found = faults(model, clip)
+                    if clip == "Sleep" and "_Cat" in aid:                 # curled, the upper paws lie on the lower ones and the chin
+                        found = [fault for fault in found if not fault.startswith(UPPER_PAWS)]
                     if clip == "Sleep" and "_Dog" in aid:                 # asleep on its side, the upper paws lie on the lower ones
                         barrel = "Bulldog" in aid or "Dachshund" in aid     # the body rests on the thigh and holds this hind paw a little up
                         held_up = UPPER_PAWS + (("HindFoot_R never comes nearer",) if barrel else ())
