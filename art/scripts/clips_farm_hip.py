@@ -14,9 +14,9 @@ import clip_kit as kit
 HIP = {
     "cow": {"seconds": 0.8, "pitch": -6.0, "bend": 7.0, "sag": -5.0, "croll": 4.0, "hroll": 24.0, "hind": (0.2, 1.15),
             "udder": (0.2, 0.1)},
-    "horse": {"seconds": 0.8, "pitch": -6.0, "bend": 19.3, "sag": -5.0, "croll": 4.0, "hroll": 23.9, "hind": (0.2, 1.15)},
-    "goat": {"seconds": 0.6, "pitch": -6.0, "bend": 23.8, "sag": 0.0, "croll": 3.0, "hroll": 19.0, "hind": (0.2, 1.15)},
-    "sheep": {"seconds": 0.8, "pitch": -6.0, "bend": 7.4, "sag": 0.0, "croll": 3.0, "hroll": 19.0, "hind": (0.2, 1.1)},
+    "horse": {"seconds": 0.8, "pitch": 2.0, "bend": 23.3, "sag": 5.0, "croll": 4.0, "hroll": 23.9, "hind": (0.2, 1.15)},
+    "goat": {"seconds": 0.6, "pitch": 2.0, "bend": 27.8, "sag": 5.0, "croll": 3.0, "hroll": 19.0, "hind": (0.2, 1.15)},
+    "sheep": {"seconds": 0.8, "pitch": 2.0, "bend": 11.4, "sag": 5.0, "croll": 3.0, "hroll": 19.0, "hind": (0.2, 1.1)},
     "pig": {"seconds": 0.6, "pitch": -3.0, "bend": 5.9, "sag": -5.0, "croll": 0.0, "hroll": 0.0, "hind": (1.2, 1.2), "splay": True},
 }
 FRONT, HIND = ("LF", "RF"), ("LH", "RH")
@@ -263,7 +263,7 @@ def rolled(rig, sp, hip_of, start):
         for f in FRONT:
             under = min(_low(rig, "FrontLower_" + f[0]), _low(rig, "FrontFoot_" + f[0]))
             if under < -0.003:
-                fore[f] = min(0.12 / scale, fore[f] - under / scale)
+                fore[f] = min(0.2 / scale, fore[f] - under / scale)
             over = _low(rig, "FrontFoot_" + f[0])
             if over > 0.004:
                 low_paw[f] += (over - 0.002) / scale
