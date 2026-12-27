@@ -1,6 +1,7 @@
 """The animals' eyelids (art/scripts/pet_lids.py): two bones under the head, a cap for each eye. Open, the lid is turned down and set back inside
 the skull and the eye is bare; turned CLOSE degrees about the bone's X axis and slid forward by the bone's length (the manifest's `eyelids`) it
-covers the eye, no larger than 1.15 of it. The dogs and the farm animals shut them all through Sleep and at the end of LieDown (GetUp opens them); every other clip, and every clip of an
+covers the eye, no larger than 1.15 of it. The dogs, the cats and the farm animals shut them all through Sleep and at the
+end of LieDown (GetUp opens them); every other clip, and every clip of an
 animal that has neither, holds them open; no vertex moves in steps on the way down."""
 
 import json
@@ -20,7 +21,6 @@ from tests.test_dog_rest import DOGS  # noqa: E402
 from tests.test_planted_feet import depth  # noqa: E402
 from tools.paints import palette_entries  # noqa: E402
 
-CLOSE = -160.0                 # degrees, about each lid bone's +X
 BONES = ("eyelid_l", "eyelid_r")
 # the animals that only carry the lids (they have no clip that shuts them), with the colours their eyes are drawn in
 CAT_INKS = ("rubber", "enamel_white")
@@ -754,16 +754,18 @@ class Eyelids(unittest.TestCase):
 
     def test_the_clips_shut_and_open_the_eyes(self):
         for aid, model in self.models.items():
+            close = ASSETS[aid]["eyelids"]["turn"]                           # a farm animal's lids turn the other way
             for bone in BONES:
                 for clip in ASSETS[aid]["clips"]:
                     turns = angles(model, clip, bone)
-                    close = ASSETS[aid]["eyelids"]["turn"]                  # a farm animal's lids turn the other way
                     with self.subTest(aid, bone=bone, clip=clip):
                         if clip == "Sleep":
                             self.assertLess(max(abs(a - close) for a in turns), OFF)
                         elif clip == "GetUp":                                # tests/test_farm_rest.py: they open early
                             self.assertLess(abs(turns[0] - close), OFF)
                             self.assertLess(abs(turns[-1]), OFF)
+                            sign = math.copysign(1.0, close)
+                            self.assertLessEqual(max(sign * (b - a) for a, b in zip(turns, turns[1:])), OFF, "blinks")
                         elif clip == "LieDown":
                             early = turns[:int(SHUTTING * (len(turns) - 1))]
                             self.assertLess(max(abs(a) for a in early), OFF, "shut too soon")

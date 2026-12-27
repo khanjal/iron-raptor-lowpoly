@@ -21,6 +21,7 @@ STEP = 5                               # every so many keys of a long clip are l
 SHORT = 80                             # keys: a clip up to this long is looked at in full
 FEET = tuple(f"{end}Foot_{side}" for end in ("Front", "Hind") for side in "LR")
 UPPER_PAWS = ("FrontFoot_L never comes nearer the floor", "HindFoot_L never comes nearer the floor")
+UPPER_MOST = 0.015                     # metres over the floor of the cats' upper paws asleep: they lie on the lower ones, no more than a paw's thickness up
 STANDING = ("Idle", "Alert", "Graze", "Eat", "RearUp")
 LIFTED = {"RearUp": FEET[:2]}          # the feet that a standing clip does take off the floor
 KNOWN = {                              # legs that still cross in older clips: to be fixed in a change of its own, and taken off this list there
@@ -79,7 +80,8 @@ def depth(points, inner, triangles):
 
 
 def below_the_belly(points, trunk, inner):
-    """The points of `inner` that hang under the trunk: what a leg does inside the body does not show."""
+    """The points of `inner` that hang under the trunk: what a leg does inside the body does not show. (Of an animal that lies, that is none of them:
+    tests/test_cat_rest.py looks at the legs of a lying cat.)"""
     out = []
     for i in inner:
         over = [points[k][1] for k in trunk if abs(points[k][2] - points[i][2]) < NEAR]
@@ -138,14 +140,18 @@ def faults(model, clip):
 
 
 class PlantedFeet(unittest.TestCase):
-    HALF = 0                     # every other animal: test_planted_feet_rest.py takes the others, and the runner runs the two side by side
+    FIRST = 0                    # every third animal: test_planted_feet_rest.py and _last.py take the others, and the runner runs the three side by side
 
     def test_soles_and_legs(self):
-        for aid, asset in list(quadrupeds().items())[self.HALF::2]:
+        for aid, asset in list(quadrupeds().items())[self.FIRST::3]:
             model = Skinned(ROOT / "site" / asset["glb"])
             for clip in (c for c in asset["clips"] if c not in KNOWN.get(aid, ())):
                 with self.subTest(aid, clip=clip):
                     found = faults(model, clip)
+                    if clip == "Sleep" and "_Cat" in aid:                 # curled, the upper paws lie on the lower ones and the chin
+                        low = {foot: height for foot, (height, _high) in soles(model, clip).items()}
+                        self.assertLessEqual(max(low["FrontFoot_L"], low["HindFoot_L"]), UPPER_MOST)
+                        found = [fault for fault in found if not fault.startswith(UPPER_PAWS)]
                     if clip == "Sleep" and "_Dog" in aid:                 # asleep on its side, the upper paws lie on the lower ones
                         barrel = "Bulldog" in aid or "Dachshund" in aid     # the body rests on the thigh and holds this hind paw a little up
                         held_up = UPPER_PAWS + (("HindFoot_R never comes nearer",) if barrel else ())
