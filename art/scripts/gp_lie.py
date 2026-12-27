@@ -227,7 +227,7 @@ ABOUT = {
     "lie": "the line the body lies along, measured BACK from the root (negative z in the GLB)",
     "head": "the middle of the sleeping head, toward the person's left (+x) from the root: put the pillow's middle there",
     "feet": "the far end of the feet, toward the person's right (-x) from the root; head side end: top (hat or hair included)",
-    "length": "the sleeper from the far end of the feet to the top of the head: over about 1.9 give them a longer bed (2.3 m clear holds every one)",
+    "length": "the sleeper from the far end of the feet to the top of the head, the clear bed length they need: over about 1.9 give them a longer bed (2.4 m clear for GP_Nordic_03, which holds every one)",
     "shape": "only on who wears a skirt: the shape key that lays it on the legs and the bed. LieDown brings it in as \"Seated\" goes, Sleep holds it, GetUp "
              "takes it back; every other clip keys it 0",
     "open_front": "only on who wears a coat or robe open in front: asleep it parts over the legs",
