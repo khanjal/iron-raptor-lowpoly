@@ -1163,14 +1163,22 @@ def _ends(key, rig):
 
 
 def _roll_lifts(key, rig):
-    """{part: curve} over the roll, nothing where it starts: what keeps the way onto the hip, and the pose there, on top of the floor."""
+    """{part: curve} over the roll, nothing at either end: what keeps the way between the two poses on top of the floor."""
     at = (rig.name, rig.as_pointer(), "roll")
     if at in _SOLVED:
         return _SOLVED[at]
     one, two = _ends(key, rig)
     skin, m = gallop.legs_of(rig).skin, measures(rig)
     parts = _parts(skin, {foot: m.legs[foot]["chain"][2] for foot in FEET})
-    parts["trunk_up"] = parts.pop("fore_up") | parts.pop("hind_up")
+    skin_of = [skin.names[i] if i < len(skin.names) else "" for i in skin.dominant]
+    for foot in FEET:                                          # a leg's lower bones ask for their own hoof's lift
+        upper, lower, paw = m.legs[foot]["chain"]
+        mine = (lower, paw) if foot in FRONT else (lower, paw, SHIN.format(upper[-1]))
+        parts[f"{foot}_up"] = np.array([n in mine for n in skin_of]) & skin.plain
+    legs_or_tail = np.array([n.startswith("Tail") for n in skin_of])
+    for foot in FEET:
+        legs_or_tail |= parts[f"{foot}_up"]
+    parts["trunk_up"] = (parts.pop("fore_up") | parts.pop("hind_up")) & ~legs_or_tail
     per = dict.fromkeys(parts, 1.0)
     reach = rig.data.bones["Head"].tail_local - rig.data.bones["Neck1"].head_local
     per["neck_up"] = math.degrees(1.0 / (reach.length * rig.matrix_world.to_scale().z))
@@ -1186,7 +1194,7 @@ def _roll_lifts(key, rig):
                 under = -CLEAR - float(height[which, 2].min())
                 if under > 0.0:
                     need[part][i] += under * per[part]
-        ramp = np.clip(np.arange(n + 1) / float(ROLL_EASE), 0.0, 1.0)
+        ramp = np.clip(np.minimum(np.arange(n + 1), np.arange(n + 1)[::-1]) / float(ROLL_EASE), 0.0, 1.0)
         curves = {part: _eased(need[part], ROLL_EASE) * ramp * ramp * (3.0 - 2.0 * ramp) for part in parts}
     kit.reset(rig)
     _SOLVED[at] = curves

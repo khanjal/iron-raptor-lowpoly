@@ -45,6 +45,21 @@ def _low(rig, *prefixes):
     return float(verts(rig, *prefixes)[:, 2].min())
 
 
+def _breast(rig):
+    """The lowest point of the breast: the skin of the front half of the trunk and the forearms' tops that no knee or hock bends."""
+    at = (rig.name, rig.as_pointer(), "breast")
+    if at not in _CACHE:
+        skin = gallop.legs_of(rig).skin
+        bones = rig.data.bones
+        middle = (bones["FrontUpper_L"].head_local.y + bones["HindUpper_L"].head_local.y) / 2
+        mine = ("Chest", "Spine", "Hips", "FrontUpper_L", "FrontUpper_R")
+        names = [skin.names[i] if i < len(skin.names) else "" for i in skin.dominant]
+        shanks = [skin.names.index(f"{end}Lower_{side}") for end in ("Front", "Hind") for side in "LR"]
+        bent = (np.isin(skin.index, shanks) & (skin.weight > 0.0)).any(axis=1)
+        _CACHE[at] = np.array([n in mine for n in names]) & skin.plain & ~bent & (skin.co[:, 1] < middle)
+    return float(gallop.legs_of(rig).skin.world()[_CACHE[at], 2].min())
+
+
 def _drop(rig, metres):
     kit.turn(rig, "Hips", shift=(0.0, 0.0, -_rest()._units(rig, metres)))
 
@@ -227,8 +242,11 @@ def rolled(rig, sp, hip_of, start):
     for _ in range(2):
         _fold_legs(rig, m, sp, hip_of, front, low)
         low = _low(rig, *FLOOR_BONES) / scale
-    pressed = FLOOR_BONES if hip_of.get("splay") else BREAST_BONES    # breast and belly on the floor, the thighs laid flat round them
-    _drop(rig, _low(rig, *pressed) - 0.002)
+
+    def pressed():                                              # the breast on the floor, and nothing of the belly in it
+        return min(_breast(rig), _low(rig, *BREAST_BONES))
+
+    _drop(rig, pressed() - 0.002)
     rise, fore, knee, sink = {"L": 0.0, "R": 0.0}, {f: 0.0 for f in FRONT}, {"L": 0.0, "R": 0.0}, {"L": 0.0, "R": 0.0}
     for _ in range(10):
         _fore(rig, m, front, fore)
@@ -248,7 +266,7 @@ def rolled(rig, sp, hip_of, start):
             over = _low(rig, "HindFoot_" + side)
             if over > 0.004:                                    # the hoof rests on the floor, it does not hang over it
                 sink[side] += (over - 0.002) / scale
-        over = _low(rig, *pressed)
+        over = pressed()
         if abs(over - 0.002) > 0.003:
             _drop(rig, over - 0.002)
     _fore(rig, m, front, fore)
@@ -273,6 +291,15 @@ def snapshot(rig, m):
         out["joints"][foot] = (chain, [bones[n].head.copy() for n in chain])
         out["paw"][foot] = bones[paw].matrix.to_3x3().normalized()
     return out
+
+
+def _clear_tail(rig):
+    """A tail bone that the way between two poses takes under the floor is turned up onto it."""
+    fr = _rest()
+    for name in ("Tail2", "Tail3"):
+        low = _low(rig, name)
+        if low < 0.0:
+            _point(rig, name, rig.pose.bones[name].tail.copy() + Vector((0.0, 0.0, fr._units(rig, -low))))
 
 
 def mix(rig, m, one, two, u, lifts):
@@ -306,4 +333,6 @@ def mix(rig, m, one, two, u, lifts):
             fr._aim(rig, name, chain[i + 1], goal[i + 1])
         turned = one["paw"][foot].to_quaternion().slerp(two["paw"][foot].to_quaternion(), u)
         _turn_paw(rig, chain[-1], turned.to_matrix())
+    if 0.0 < u < 1.0:
+        _clear_tail(rig)
     kit.update()
