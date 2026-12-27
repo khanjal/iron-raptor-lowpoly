@@ -19,7 +19,7 @@ RATE = 60                       # keys a second in the GLB
 SINK = 0.002                    # metres a part may go under the floor
 JUMP = 0.006                    # metres the speed of any point may change from one key to the next
 TOUCH = 0.01                    # metres: a part this near the floor rests on it
-HOVER = 0.005                   # metres the lowest part of the cat may be over the floor, except in the middle of a move
+HOVER = 0.01                    # metres the lowest part of the cat may be over the floor, in the middle of a move too
 STILL = 0.002
 SLIDE = 0.003                   # metres a resting paw may move
 

@@ -474,7 +474,7 @@ def _ramp(t, keys):
     return keys[-1][1]
 
 
-def _pin(rig, legs, foot, place, turn, weight):
+def _pin(rig, legs, foot, place, turn, weight, last):
     """Hold the paw at `place` by `weight`: the whole leg swings about its top and lengthens or draws in there, so that its bend is kept."""
     if weight <= 0.0:
         return
@@ -488,7 +488,14 @@ def _pin(rig, legs, foot, place, turn, weight):
     top.matrix = at @ swing @ at.inverted() @ top.matrix
     kit.update()
     _move(rig, upper, want.normalized() * (want.length - (end.head - top.head).length))
-    held = end.matrix.to_quaternion().slerp(turn, weight).to_matrix().to_4x4()
+    # the way round from the paw as it is to the paw as held is kept from key to key: the short way changes sides at half a turn, and the paw would jump
+    was = end.matrix.to_quaternion()
+    delta = turn @ was.inverted()
+    if delta.dot(last.get(foot, Quaternion())) < 0.0:
+        delta.negate()
+    last[foot] = delta
+    axis, angle = delta.to_axis_angle()
+    held = (Quaternion(axis, angle * weight) @ was).to_matrix().to_4x4()
     held.translation = end.head.copy()
     end.matrix = held
     end.scale = (1, 1, 1)
@@ -650,6 +657,7 @@ def moving(rig, clip):
     for pose in poses:
         _wear(rig, pose)
         needed.append(max(0.0, -_low(rig, legs, list(TRUNK) + ["Neck1", "Head", "Neck2"])))
+    last = {}
     for k, up in enumerate(_smoothed(needed, reach)):
         _wear(rig, poses[k])
         _move(rig, "Hips", (0.0, 0.0, up))
@@ -659,7 +667,7 @@ def moving(rig, clip):
             for a, b in plan["step"].get(foot, ()):
                 if a < t < b:
                     place.z += STEP_HEIGHT * legs.length * math.sin(math.pi * (t - a) / (b - a)) ** 2
-            _pin(rig, legs, foot, place, turn, _ramp(t, plan["pin"][foot]))
+            _pin(rig, legs, foot, place, turn, _ramp(t, plan["pin"][foot]), last)
         lids(rig, _lid_share(clip, t))
         poses[k] = _pose_of(rig)
     for foot in FRONT + HIND:
