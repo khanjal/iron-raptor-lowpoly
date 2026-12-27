@@ -416,6 +416,9 @@ def _cuff(body):
     return radius if radius > CUFF else 0.0
 
 
+IN_WORN = .008                  # metres of a resting hand that may be under what is worn over hip and thigh
+
+
 def _left_on_bed(person, posed, points):
     """The left arm beside the body: palm down on the mattress, forearm and elbow resting on it, clear of the hip."""
     arm = person.arms[0]
@@ -439,6 +442,10 @@ def _left_on_bed(person, posed, points):
                 hits = lie_body.inside(placed, trunk).max()
                 if len(skirt):                                         # open at the hem: what is under it is not inside it
                     hits = max(hits, .5 * float((lie_body.under(placed, skirt) - placed[:, 2]).max()))
+                if person.body.loose.any():                              # the Nordics only: a hand under a tunic's hip is in what is worn
+                    above = lie_body.under(placed, trunk) - placed[:, 2]
+                    worn = max(0.0, float(above[np.isfinite(above)].max(initial=0.0)) - IN_WORN)
+                    hits = max(hits, INSIDE + worn) if worn else hits
                 low = np.minimum(fore, high) - (SURFACE - SINK)
                 cost = (over(deep, INSIDE) + 4 * over(np.full(len(sides), hits), INSIDE) + (np.clip(-low, 0, None) / .003) ** 2 + (np.clip(low, 0, None) / .007) ** 2
                         + (np.clip(high - SURFACE, 0, None) / .03) ** 2 + over(swing, WRIST) + over(twist, TWIST) + wide * 1.5 + abs(far - .91) * 2)
