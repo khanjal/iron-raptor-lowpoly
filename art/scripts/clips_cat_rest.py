@@ -20,6 +20,7 @@ import clips_wild
 
 TRUNK = ("Hips", "Spine", "Chest")
 TAIL_STIR = 14.0                         # degrees the tip of a sitting cat's tail stirs either way
+TAIL_FLICK = 9.0                         # and a sleeper's twitches
 BRISKET = ("Chest", "Neck1")             # the foot of the neck is the front of the chest's skin
 TAIL = ("Tail1", "Tail2", "Tail3")
 FRONT = ("LF", "RF")
@@ -220,6 +221,15 @@ def _clear_of_legs(rig, sign, spread=(0.0,)):
     return None
 
 
+def _tail_round(rig, stir):
+    """Swing a held pose's tail clear of the hind legs, also while it stirs `stir` degrees either way."""
+    spread = math.radians(stir)
+    found = [a for a in (_clear_of_legs(rig, sign, (-spread, 0.0, spread)) for sign in (1.0, -1.0)) if a is not None]
+    if not found:
+        raise ValueError(f"{rig.name}: no way round the hind leg for the tail")
+    _swing_tail(rig, min(found, key=abs))
+
+
 def _tail_past_legs(rig, poses, reach):
     """Swing the tail, by an amount smoothed over the clip, wherever it would pass through a hind leg; all to the one side that needs the least."""
     needs = {}
@@ -314,11 +324,7 @@ def sit(rig, p=SIT):
     _put(rig, "Neck2", _frame(0.0, p["neck"][1], 0.0))
     _put(rig, "Head", _frame(0.0, p["head"], 0.0))
     _lay_tail(rig, legs, p["tail"])
-    stir = math.radians(TAIL_STIR)
-    found = [a for a in (_clear_of_legs(rig, sign, (-stir, 0.0, stir)) for sign in (1.0, -1.0)) if a is not None]
-    if not found:
-        raise ValueError(f"{rig.name}: no way round the hind paw for the sitting tail")
-    _swing_tail(rig, min(found, key=abs))
+    _tail_round(rig, TAIL_STIR)
 
 
 # ===== asleep =====================================================================================================
@@ -387,6 +393,7 @@ def sleep(rig, p=SLEEP):
     under = -_low(rig, legs, None)
     if under > _units(rig, 0.0015):
         _move(rig, "Hips", (0.0, 0.0, under))
+    _tail_round(rig, TAIL_FLICK)
 
 
 POSES = {"Sit": sit, "Sleep": sleep}
@@ -781,7 +788,7 @@ def sleep_loop(rig, t):
     _wear(rig, _keys(rig)["sleep"][0])
     _breathe(rig, 0.018 * legs.length * (0.5 - 0.5 * math.cos(4 * math.pi * t)))
     kit.turn(rig, "Ear_L", x=16.0 * _flick(t, 0.60))
-    kit.turn(rig, "Tail3", z=9.0 * _flick(t, 0.64, 0.06))
+    kit.turn(rig, "Tail3", z=TAIL_FLICK * _flick(t, 0.64, 0.06))
 
 
 def add(key, rig):
