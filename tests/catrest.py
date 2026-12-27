@@ -22,7 +22,7 @@ GROWN = 0.2                     # metres: the height of a grown cat's shoulder j
 SOLE = 0.0015                   # metres: the points of a paw this near the floor at rest are its sole
 TIPPED = 0.015                  # metres (grown): no point of a planted sole is higher: flat to about 12 degrees
 TOUCH = 0.001                   # metres: a point of a sole this near the floor presses on it
-LIES = 0.005                    # metres: a breast or a hip this near the floor lies on it (curled up asleep they are 1 to 4 mm up)
+LIES = 0.005                    # metres: a breast or a hip this near the floor lies on it (curled up asleep the breast is up to 4 mm up; the hips up to 7, a folded leg under them carries them)
 ENDS = {"front": (FRONT, BREAST), "hind": (HIND, HAUNCH)}
 SHOULDER_END = 0.72             # of a foreleg's height: what is above it is the end that belongs in the chest
 APART = 0.01                    # metres (grown): a paw set down this far from where it stood has taken a step
@@ -99,7 +99,7 @@ def deepest(points, inner, faces):
     solid = Solid(points, faces)
     held = [points[i] for i in inner if solid.holds(points[i])]
     skin = [[points[i] for i in face] for face in faces] if held else []
-    return max((min(_to_face(p, face) for face in skin) for p in held), default=0.0)
+    return max((_to_skin(p, skin) for p in held), default=0.0)
 
 
 def fold(matrices, names, foot):
@@ -146,6 +146,15 @@ class Worst:
     def note(self, name, value, key):
         if name not in self.found or value > self.found[name][0]:
             self.found[name] = (value, key)
+
+
+def _to_skin(p, skin):
+    """How far a point is from the nearest of the faces; one whose first corner is too far for the rest of it to be nearer is not looked at."""
+    near = math.inf
+    for away, face in sorted((math.dist(p, face[0]), face) for face in skin):
+        if away - max(math.dist(face[0], corner) for corner in face) < near:
+            near = min(near, _to_face(p, face))
+    return near
 
 
 class Cat:
@@ -216,11 +225,17 @@ class Cat:
         return {"worst": worst.found, "paws moved": worst.found["paws moved"][0], "slip": {foot: paw.most_slip for foot, paw in paws.items()}, "steps": {foot: paw.steps for foot, paw in paws.items()},
                 "first": first, "last": points}
 
-    def shoulder_out(self, points, foot):
+    def shoulder_out(self, points, foot, trunk=None):
         """How far (metres) the end of a foreleg that belongs in the chest stands out of it."""
-        trunk = Solid(points, self.trunk)
-        skin = [[points[i] for i in face] for face in self.trunk]
-        return max((min(_to_face(points[i], face) for face in skin) for i in self.ends[foot] if not trunk.holds(points[i])), default=0.0)
+        trunk = trunk or Solid(points, self.trunk)
+        out = [points[i] for i in self.ends[foot] if not trunk.holds(points[i])]
+        skin = [[points[i] for i in face] for face in self.trunk] if out else []
+        return max((_to_skin(p, skin) for p in out), default=0.0)
+
+    def shoulders_in_use(self):
+        """The same for both forelegs at the worst key of Walk and Sit: what this cat's build shows in its ordinary clips."""
+        return max(self.shoulder_out(self.place(clip, key), foot)
+                   for clip, step in (("Walk", 1), ("Sit", LOOPS)) for key in range(0, self.model.model.keys(clip), step) for foot in FRONT)
 
     def _carried(self, points, paws, worst, key):
         """Who carries each end of the body: a paw or a part of that same end. No paw may move while any of it presses on the floor, not even one that
@@ -237,6 +252,8 @@ class Cat:
             return 100.0 * sum(solid.holds(points[i]) for i in which) / len(which)
 
         trunk, head = Solid(points, self.trunk), Solid(points, self.head)
+        for foot in FRONT:
+            worst.note("shoulder out of the chest", self.shoulder_out(points, foot, trunk), key)
         for foot in LEGS:
             worst.note("front leg in the trunk" if foot in FRONT else "hind leg in the trunk", share(self.legs[foot], trunk), key)
             worst.note("paw in the head", share(self.led[LEGS[foot][2]], head), key)

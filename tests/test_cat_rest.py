@@ -115,6 +115,10 @@ class CatRest(unittest.TestCase):
             with self.subTest(foot, end="shoulder"):
                 self.assertLessEqual(cat.shoulder_out(asleep, foot), POKES)
 
+    def check_the_shoulders_stay_in_the_chest(self, cat):
+        """No farther out than at the worst key of its Walk."""
+        self.limit(cat, "shoulder out of the chest", cat.shoulders_in_use(), ("LieDown", "Sleep", "GetUp"))
+
     def check_paws_legs_and_neck_against_the_head(self, cat):
         self.limit(cat, "paw in the head", 0.0)
         self.limit(cat, "leg in the head", IN_HEAD)
