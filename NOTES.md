@@ -12,7 +12,7 @@ Done: an output-folder setting and GLB export in `art/scripts/common.py`; 63 mod
 Not done in the slice:
 - Not all assets (the catalog in `tools/catalog.py` lists 63 of the many hundreds the scripts can make); no Blender CI (the GLBs, thumbnails and manifest are committed for now); the generic / game-specific split; the licence; renaming the repo.
 - Animals and people play their clips, but nothing else in the browser is data-driven from the art scripts yet: the category path and tags are written by hand in `tools/catalog.py`.
-- Clip lists: dogs have Idle, Walk, Trot, Run, Sit, LieDown, Sleep; other animals Idle, Walk (the deer, the bear and the farm's four-legged animals have more); people Idle, Look, Sit, the gaits (Walk, WalkFast, Jog, PlayerWalk, Run, Sprint), Crouch, CrouchWalk, CrouchCarry, Carry, CarryWalk, CarryOne (the hand 0.27 m in front), and on the people, the Nordics, the six Greys, the seven Reptilians and the six Shadows SitDown and StandUp (played once), and on the eleven people LieDown, Sleep and GetUp (not yet on the Nordics or the aliens); the hen has Idle, Walk, Peck. The turkey's Display clip is not exported.
+- Clip lists: dogs have Idle, Walk, Trot, Run, Sit, LieDown, Sleep; other animals Idle, Walk (the deer, the bear and the farm's four-legged animals have more; the farm's also LieDown, Sleep, GetUp); people Idle, Look, Sit, the gaits (Walk, WalkFast, Jog, PlayerWalk, Run, Sprint), Crouch, CrouchWalk, CrouchCarry, Carry, CarryWalk, CarryOne (the hand 0.27 m in front), and on the people, the Nordics, the six Greys, the seven Reptilians and the six Shadows SitDown and StandUp (played once), and on the eleven people LieDown, Sleep and GetUp (not yet on the Nordics or the aliens); the hen has Idle, Walk, Peck. The turkey's Display clip is not exported.
 - Lights, sounds, switches and item slots (`interactions.json` emitters and slots) are not shown.
 - The thumbnails are rendered by the site's own viewer in a browser (`tools/thumbs.html`), not by Blender: a Blender render would have needed a second scene in the shared Blender, and two earlier tries at that (a new scene with `temp_override`) closed Blender's connection.
 - Cars, ships and the food scripts here are the versions from the game repo's `main`; the open PRs #357-#359 (lofted vehicle and ship bodies) are not in.
@@ -966,7 +966,7 @@ dense cores and strings along coasts. Names, origins and heights are as before; 
 - **A jacket or belt over the seat is not pressed with it** (`rig["worn_over"]`, `grey_seat.under_worn`): only the trousers or skin under it is. `GP_FbiAgentF_01` is built the same way: her jacket's underside was drawn down to the seat as a navy band (19 cm2 of it in view, sitting down); `GP_FarmerSpouse_01` has none (what was counted there is the hem band, which shows standing too). On the Nordics: `GP_Nordic_09`'s tails are pressed almost into one plane, so their inner wall is painted like the outer one (`panel(faced=)`; standing, a strip of the lining deep in the open coat is white instead of blue for it, seen from the front corners), and `GP_Nordic_07`'s trousers take the gown's color at the back (`seat`). The older figures for them were too high: what stood lower than 30 cm under the hips counted as hidden. `GP_Nordic_04` (12 cm2, the robe's own greens) and `GP_Nordic_09` (14 cm2, the coat's own white) keep their shapes, with their own limits in `tests/test_people_seat_paint.py`.
 - **A Grey rebuilt on another machine can lay its fingers differently** (`GP_Grey_05`: left middle and ring, up to 21 mm, Windows with bpy 5.2.2 against the Linux job with 5.2.3; which of the two differences matters is not known). `grey_cast.tidy` joins flat faces with `dissolve_limit`, which does it in another order there: the same points, other faces, so the lap under a finger lies 0.3 mm elsewhere and the ring finger's tip crosses `grey_seat.TIP_NEAR` (7.5 against 10.0 mm). The committed file is byte for byte what the job builds: build the Greys there. Not fixed: a join of our own would change every Grey's faces, and could move other fingers.
 - In the carry clips the fingers take a grip of their own (`kit_hands.POSES["grip_grey"]`), so no finger root folds past 110 degrees; the box stays where it was. The worker's arm ends 2 cm short of the one-hand carry's hand in front.
-- **Tests:** `tests/test_grey_sit.py`, `tests/test_people_transitions.py`. The limits that are the Greys' own are named there with what was measured.
+- **Tests:** `tests/test_grey_sit.py` (and `test_grey_sit_rest.py`), `tests/test_people_transitions.py`. The limits that are the Greys' own are named there with what was measured.
 
 ## Holiday set
 
@@ -1015,6 +1015,41 @@ Every FBX export ends with `tools/fbx_slim.py`: texture paths relative to the fi
 ## Orange, black and gray cats (2026-12-25)
 
 `GN_CatOrange_faceted_01`, `GN_CatBlack_faceted_01` and `GN_CatGrey_faceted_01` (`species_pets.CATS`; `python tools/build_site_assets.py --groups animals --only cat_orange,cat_black,cat_grey`) are in the library as variants of the tabby, with Idle, Walk and the closing eyelids of the other cats; the site goes to 1,915. Orange: a cream muzzle, chin and a chest bib that ends between the forelegs (the new `bib` coat; the belly, legs and paws are orange) and a straight tail. Black: yellow eyes, a sweeping tail, a pink nose and mouth so the face reads. Gray: blue-gray, slimmer, a slightly narrower face, larger ears, green eyes, a question-mark tail. Each has its own paint presets. The five older cats were not rebuilt.
+
+## Farm animals lie down, sleep and get up (2026-12-26)
+
+The cow, horse, goat, sheep and pig have `LieDown` (once, from Idle), `Sleep` (a loop, on the breastbone, rolled onto the left hip, legs folded, muzzle on the floor, breathing, eyes shut) and `GetUp` (once, back to Idle), in `art/scripts/clips_farm_rest.py`; rebuild with `python tools/build_site_assets.py --groups animals --only cow,horse,goat,sheep,pig`. All kneel in front first; the cow, goat and sheep get up hind end first, the horse and the pig front end first, through a sit. The cow has one more bone, `Udder` (child of `Hips`), so that lying down it is pushed up into her belly; on the way it goes forward and up with the thighs (seen from the side it shows at most 60 mm behind the hind legs, 57 standing; it was 626 mm when it stayed with the pelvis; no leg goes deeper into it than the 26 mm of standing); in every other clip it rests. The dogs' clips and GLBs are unchanged.
+
+**New bones: all five have `HindShin_L` and `HindShin_R`** (the stifle: child of `HindUpper_*`, parent of `HindLower_*`), split off the thigh's weights. The clips that were there before pose every vertex where they did (compared within 0.1 mm), but a clip of your own made for these rigs does not key the new bone, and one that rebinds by bone name or hierarchy needs it.
+
+| | Cow, goat, sheep | Horse | Pig |
+| --- | --- | --- | --- |
+| Down, first | one front knee, then the other | hind feet stepped under, then the front knees | one front knee, then the other |
+| Down, then | hind feet walk under it, one at a time | the same | the same |
+| Down, last | the hips sink onto the left hip over flat hoofs, then the hind hoofs tip onto their sides where they stand | the same | the same, both hoofs outward |
+| Up, first | hind hoofs set flat under it, then off the hip onto its knees, hind end up | forelegs set out ahead one after the other, hind hoofs set flat while the haunch still lies, chest up until it sits | the same as the horse |
+| Up, last | front legs one at a time | hind legs push up, then each foot steps home | the same as the horse |
+
+**How the motion is made** (`farm_rest_moves.py`, numpy only; `clips_farm_rest.py` puts it on the rig): from what carries the animal, not from key poses. The two ends are given: Idle's first pose, and the sleeping pose, kept as data (`art/data/farm_sleep.json`). For each animal a table (`farm_rest_plans.py`) says where each hoof is and when it changes place: it stands, is knelt on, is under the body, lies. In a place it does not move; between places it is carried in a step, or rolls over its own edge without slipping. A second set of curves moves the shoulders, hips, roll, back, neck and tail. The legs are then solved to the hoofs, and a knee that is down is pinned, the shoulder blade giving the few centimetres that asks. There is no repair pass afterwards. To change a move, change the table.
+
+Measured on the five GLBs at every key of LieDown and GetUp, the worst (`tests/test_farm_rest.py` holds the limits):
+
+| mm | Cow | Horse | Goat | Sheep | Pig | Limit |
+| --- | --- | --- | --- | --- | --- | --- |
+| Under the floor | 0 | 1.7 | 0 | 0 | 0.5 | 2 |
+| A hoof on the floor slides | 0.5 | 0.1 | 4.9 | 1.7 | 4.7 | 7 |
+| Off the floor in front (leg or breast, the nearest) | 3.0 | 1.0 | 1.0 | 1.0 | 4.6 | 12 |
+| The same behind (leg or hip) | 3.5 | 2.0 | 2.0 | 2.0 | 1.1 | 12 |
+| Tilt of the hoof that carries, degrees | 0 | 27 | 4 | 1 | 1 | 35 |
+| One leg inside another | 0 | 2.8 | 0 | 0 | 0 | 10 |
+| A front knee bends the wrong way | 0.8 | 4.6 | 4.4 | 0 | 0 | 10 |
+| The step of a joint changes in one key | 9.6 | 12.2 | 7.7 | 8.3 | 8.5 | 19.8, 23.9, 11.7, 9.7, 10.4 |
+
+On the way a stifle or hock folds at most 6 degrees further than asleep (the horse's stifle was at 156 degrees in GetUp against 126 asleep, and its hocks stood out as shards: its hips now rise sooner). While an end of the trunk is more than 12 mm off the floor, a hoof tipped less than 35 degrees stands under it, or a knee or hock lies on the floor (`test_what_carries_an_end_can_carry_it`): the horse used to rise 46 cm over hoofs lying on their sides, and the other four did the same for 8 to 24 keys. Kneeling knees stood 18 to 43 mm over the floor (cow, horse, goat, sheep); each kneeling leg now touches it with the tip of its hoof (1 to 3 mm), while the skin at the knee itself is still up to 35 mm up on the cow, 27 on the horse, 23 on the goat and 15 on the sheep. An end of the trunk counts as lying when it is within 20 mm of its height asleep: the old 12 cm took a sheep whose hip had 6 cm to go for one that lay. Single faces in the folds still shrink to about 1 % of their area for a moment in LieDown and GetUp, and to 2 % on the sleeping horse; what is held is their share of the hind legs' skin (5 % at most).
+
+The sleeping goat's and pig's tails ride on the hips: laid down, they were crushed (a face kept 0.06 of its area on the pig). Asleep the back rises 8 to 9 mm with each breath and the breast stays near the floor (the cow's and the sheep's come up to about 12 mm off it).
+
+**Not checked:** not tried in a game engine or on a phone; no cross-fade from Walk, Graze or Run into LieDown (it starts from Idle's first pose). The rigs have no elbow bone, so a folded foreleg is two straight pieces with the knee sticking out ahead of the breast, and the skin at the folded joints is pinched. Folded hind legs are partly inside the body, with blocky hocks seen from three quarters behind; the sheep's hocks go into its wool on the way. The pig's and sheep's short legs barely show asleep. The mane was checked on the horse only. Clipping of horns and ears against the body is covered only by the head test.
 
 ## Reptilians and Shadows sit down (2026-12-26)
 

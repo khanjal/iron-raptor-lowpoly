@@ -40,7 +40,7 @@ def legs_of(model):
     """{(end, side): (the numbers of its points, its triangles)}"""
     out = {}
     for end, side in itertools.product(("Front", "Hind"), "LR"):
-        bones = {f"{end}{piece}_{side}" for piece in ("Upper", "Lower", "Foot")}
+        bones = {f"{end}{piece}_{side}" for piece in ("Upper", "Shin", "Lower", "Foot")}
         mine = {i for i, bone in enumerate(model.lead) if bone in bones}
         out[end, side] = (sorted(mine), [f for f in model.faces if len(mine.intersection(f)) >= 2])
     return out
@@ -98,8 +98,9 @@ def soles(model, clip):
     return out
 
 
-def tangles(model, clip):
-    """{(leg, leg): (greatest depth in metres, its key, how many of the keys looked at, the bone of the deepest point)}; what already meets at rest, or meets inside the trunk, is left out."""
+def tangles(model, clip, keys=None):
+    """{(leg, leg): (greatest depth in metres, its key, how many of the keys looked at, the bone of the deepest point)}; what already meets at rest, or meets inside the trunk, is left out.
+    `keys` are the keys to look at, instead of every few."""
     legs = legs_of(model)
     trunk = [i for i, bone in enumerate(model.lead) if bone in TRUNK]
     skin = Skinning(model.points, model.held, sorted({*trunk} | {i for own, _ in legs.values() for i in own} | {i for _, faces in legs.values() for f in faces for i in f}))
@@ -107,7 +108,7 @@ def tangles(model, clip):
     rest = skin.place(model.model.pose("Idle", 0))
     joined = {(a, b): set(depth(rest, legs[a][0], legs[b][1])) for a, b in ways}
     out = {}
-    for key in keys_of(model, clip):
+    for key in keys or keys_of(model, clip):
         points = skin.place(model.model.pose(clip, key))
         for a, b in ways:
             found = depth(points, [i for i in legs[a][0] if i not in joined[a, b]], legs[b][1])
