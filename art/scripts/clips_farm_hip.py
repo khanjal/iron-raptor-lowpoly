@@ -72,7 +72,7 @@ def _turn_paw(rig, paw, world):
     kit.update()
 
 
-def _fore(rig, m, front, rise):
+def _fore(rig, m, front, rise, sink=None):
     """The forelegs as they lay: each knee and hoof where it was, `rise` (armature units) higher."""
     fr = _rest()
     for foot, (knee, hoof) in front.items():
@@ -80,7 +80,7 @@ def _fore(rig, m, front, rise):
         kit.update()
         top = rig.pose.bones[upper].head.copy()
         up = Vector((0.0, 0.0, rise[foot]))
-        at = hoof.translation + up
+        at = hoof.translation + up - Vector((0.0, 0.0, sink[foot] if sink else 0.0))
         joint = fr._joint(top, at, m.legs[foot]["L1"], m.legs[foot]["L2"], knee + up - top)
         fr._aim(rig, upper, lower, joint)
         fr._aim(rig, lower, paw, at)
@@ -112,12 +112,19 @@ def _hind(rig, m, sp, hip_of, side, rise=0.0, knee=0.0, sink=0.0):
         return float(edge) / scale * part
 
     most = math.sqrt(max(1e-9, (thigh + gaskin) ** 2 * 0.8 - down * down - ahead_of_hip ** 2))
-    dx = max(-most, min(most, outside(hip.y - ahead_of_hip, share) - hip.x))
+    clear = fr._units(rig, 0.12 * sp["step"] + 0.06)          # the upper leg is out to the side, whatever the belly's width there
+    aim = outside(hip.y - ahead_of_hip, share)
+    if side == "R" and not hip_of.get("splay"):
+        aim = min(aim, hip.x - clear)
+    dx = max(-most, min(most, aim - hip.x))
     hock = Vector((hip.x + dx, hip.y - ahead_of_hip, z))
     hoof_z = max(m.legs[foot]["ankle"].z, r * 0.9) + rise - sink
     dz = hoof_z - hock.z
     level = math.sqrt(max(0.0, cannon * cannon - dz * dz))
-    aside = max(-level * 0.92, min(level * 0.92, outside(hock.y - cannon * 0.6, share + 0.1) - hock.x))
+    aim = outside(hock.y - cannon * 0.6, share + 0.1)
+    if side == "R" and not hip_of.get("splay"):
+        aim = min(aim, hip.x - clear * 1.5)
+    aside = max(-level * 0.92, min(level * 0.92, aim - hock.x))
     ahead = math.sqrt(max(0.0, level * level - aside * aside))
     ankle = hock + Vector((aside, -ahead, dz))
     # the stifle lies over to the other side from the resting hip and a little forward, never under the floor
@@ -243,19 +250,23 @@ def rolled(rig, sp, hip_of, start):
         _fold_legs(rig, m, sp, hip_of, front, low)
         low = _low(rig, *FLOOR_BONES) / scale
 
-    def pressed():                                              # the breast on the floor, and nothing of the belly in it
+    def pressed():                                              # the breast on the floor, and nothing of the belly in it (tune pitch for level)
         return min(_breast(rig), _low(rig, *BREAST_BONES))
 
     _drop(rig, pressed() - 0.002)
     rise, fore, knee, sink = {"L": 0.0, "R": 0.0}, {f: 0.0 for f in FRONT}, {"L": 0.0, "R": 0.0}, {"L": 0.0, "R": 0.0}
+    low_paw = {f: 0.0 for f in FRONT}                           # a forehoof that would hang is brought down to the floor
     for _ in range(10):
-        _fore(rig, m, front, fore)
+        _fore(rig, m, front, fore, low_paw)
         for side in "LR":
             _hind(rig, m, sp, hip_of, side, rise[side], knee[side], sink[side])
         for f in FRONT:
             under = min(_low(rig, "FrontLower_" + f[0]), _low(rig, "FrontFoot_" + f[0]))
             if under < -0.003:
                 fore[f] = min(0.12 / scale, fore[f] - under / scale)
+            over = _low(rig, "FrontFoot_" + f[0])
+            if over > 0.004:
+                low_paw[f] += (over - 0.002) / scale
         for side in "LR":
             under = min(_low(rig, "HindShin_" + side), _low(rig, "HindLower_" + side), _low(rig, "HindFoot_" + side))
             if under < -0.001:
@@ -269,7 +280,7 @@ def rolled(rig, sp, hip_of, start):
         over = pressed()
         if abs(over - 0.002) > 0.003:
             _drop(rig, over - 0.002)
-    _fore(rig, m, front, fore)
+    _fore(rig, m, front, fore, low_paw)
     for side in "LR":
         _hind(rig, m, sp, hip_of, side, rise[side], knee[side], sink[side])
     _tail(rig, m)
@@ -318,12 +329,13 @@ def mix(rig, m, one, two, u, lifts):
         chain, before = one["joints"][foot]
         after = two["joints"][foot][1]
         goal = [a.lerp(b, u) for a, b in zip(before, after)]
+        goal[-1] = before[-1].lerp(after[-1], gallop.smooth((u - 0.2) / 0.6))       # a hoof moves only while it is carried
         up = lifts.get(f"{foot}_up", 0.0)
-        if foot in HIND:
-            up += 0.04 * math.sin(math.pi * u) ** 2                     # a hind hoof that moves out is carried, not dragged
+        if (after[-1] - before[-1]).length * rig.matrix_world.to_scale().z > 0.02:
+            up += 0.04 * gallop.smooth(u / 0.2) * gallop.smooth((1.0 - u) / 0.2)
         goal[-1] = goal[-1] + Vector((0.0, 0.0, fr._units(rig, up)))
         kit.update()
-        if up:                                                          # the middle joint works for the raised hoof
+        if abs(up) > 1e-5 or 0.0 < u < 1.0:                             # the middle joint works for the hoof
             top = rig.pose.bones[chain[-3]].head if foot in HIND else rig.pose.bones[chain[0]].head
             if foot in HIND:
                 top = goal[1]

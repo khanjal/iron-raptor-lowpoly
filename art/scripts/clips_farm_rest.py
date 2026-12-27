@@ -1029,7 +1029,7 @@ def _curve(rig, key, way, t, more):
 # The floor: whatever still dips under it between the key poses is lifted by a curve of its own, which rises and falls over 2 * EASE keys, never
 # on a single one. One curve for the hoofs, one each for the head (by the neck) and the udder, one for everything else (the whole trunk).
 EASE, FOOT_EASE, CLEAR, PASSES, MUZZLE = 12, 10, 0.001, 6, 0.004
-FLAT, STEP, CREEP = 0.006, 0.03, 0.0008      # a point of a hoof this low that goes this far in a key would slide: lift the hoof this high (m)
+FLAT, STEP, CREEP = 0.006, 0.03, 0.005       # a point of a hoof this low that has gone this far since it came down slides: lift it this high (m)
 HEAD = ("Neck2", "Head", "Ear", "eyelid")
 FORE = ("Chest", "Neck1", "FrontUpper", "FrontLower")
 
@@ -1056,15 +1056,19 @@ def _eased(need, ease):
 
 
 def _sliding(height, hoofs, before):
-    """Which hoofs have a point that was on the floor, still is, and has moved (flat or tipped on its toe), and where each hoof is now."""
-    now, out = {}, []
+    """Which hoofs have a point that is on the floor and has moved since it came down (flat or tipped on its toe), and where each point came down."""
+    landed, out = {}, []
     for foot, mine in hoofs.items():
-        now[foot] = height[mine]
+        now = height[mine]
+        down = now[:, 2] < FLAT
+        first = now[:, :2].copy()
         if before:
-            down = (now[foot][:, 2] < FLAT) & (before[foot][:, 2] < FLAT)
-            if down.any() and float(np.linalg.norm(now[foot][down, :2] - before[foot][down, :2], axis=1).max()) > CREEP:
-                out.append(foot)
-    return out, now
+            stayed = down & before[foot][0]
+            first[stayed] = before[foot][1][stayed]
+        landed[foot] = (down, first)
+        if down.any() and float(np.linalg.norm(now[down, :2] - first[down], axis=1).max()) > CREEP:
+            out.append(foot)
+    return out, landed
 
 
 def _measure(rig, key, way, curves, parts, hoofs, per, need):
