@@ -16,7 +16,7 @@ HIP = {
             "udder": (0.2, 0.1)},
     "horse": {"seconds": 0.8, "pitch": -9.0, "bend": 15.3, "sag": -5.0, "croll": 4.0, "hroll": 23.9, "hind": (0.2, 1.15)},
     "goat": {"seconds": 0.6, "pitch": -9.0, "bend": 19.8, "sag": -5.0, "croll": 3.0, "hroll": 19.0, "hind": (0.2, 1.15)},
-    "sheep": {"seconds": 0.6, "pitch": -9.0, "bend": 3.4, "sag": 0.0, "croll": 3.0, "hroll": 19.0, "hind": (0.2, 1.1)},
+    "sheep": {"seconds": 0.8, "pitch": -9.0, "bend": 3.4, "sag": 0.0, "croll": 3.0, "hroll": 19.0, "hind": (0.2, 1.1)},
     "pig": {"seconds": 0.6, "pitch": -3.0, "bend": 1.9, "sag": -5.0, "croll": 0.0, "hroll": 0.0, "hind": (1.2, 1.2), "splay": True},
 }
 FRONT, HIND = ("LF", "RF"), ("LH", "RH")
@@ -72,7 +72,7 @@ def _fore(rig, m, front, rise):
         _turn_paw(rig, paw, hoof.to_3x3())
 
 
-def _hind(rig, m, sp, hip_of, side, rise=0.0, knee=0.0):
+def _hind(rig, m, sp, hip_of, side, rise=0.0, knee=0.0, sink=0.0):
     """One hind leg laid to the side: the hock on the floor beside the belly, the cannon forward from it, the hoof on its front."""
     fr = _rest()
     foot = side + "H"
@@ -87,8 +87,7 @@ def _hind(rig, m, sp, hip_of, side, rise=0.0, knee=0.0):
     z = r + rise
     body = verts(rig, *TRUNK_BONES)
     down = hip.z - z
-    reach = min(thigh + gaskin - 1e-4, max(down * 1.02, (thigh + gaskin) * 0.93))
-    flat = math.sqrt(max(1e-9, reach * reach - down * down))
+    ahead_of_hip = (thigh + gaskin) * 0.2                      # the hock lies by the rump, the stifle out ahead of it
     scale = rig.matrix_world.to_scale().z
 
     def outside(y, part):
@@ -97,16 +96,17 @@ def _hind(rig, m, sp, hip_of, side, rise=0.0, knee=0.0):
         edge = (near[:, 0].max() if left else near[:, 0].min()) if len(near) else 0.0
         return float(edge) / scale * part
 
-    dx = max(-flat * 0.96, min(flat * 0.96, outside(hip.y - flat * 0.7, share) - hip.x))
-    hock = Vector((hip.x + dx, hip.y - math.sqrt(max(0.0, flat * flat - dx * dx)), z))
-    hoof_z = max(m.legs[foot]["ankle"].z, r * 0.9) + rise
+    most = math.sqrt(max(1e-9, (thigh + gaskin) ** 2 * 0.8 - down * down - ahead_of_hip ** 2))
+    dx = max(-most, min(most, outside(hip.y - ahead_of_hip, share) - hip.x))
+    hock = Vector((hip.x + dx, hip.y - ahead_of_hip, z))
+    hoof_z = max(m.legs[foot]["ankle"].z, r * 0.9) + rise - sink
     dz = hoof_z - hock.z
     level = math.sqrt(max(0.0, cannon * cannon - dz * dz))
     aside = max(-level * 0.92, min(level * 0.92, outside(hock.y - cannon * 0.6, share + 0.1) - hock.x))
     ahead = math.sqrt(max(0.0, level * level - aside * aside))
     ankle = hock + Vector((aside, -ahead, dz))
     # the stifle lies over to the other side from the resting hip and a little forward, never under the floor
-    out = Vector(((1.0 if side == "L" else -1.0) if hip_of.get("splay") else -1.0, -0.6, -1.0))
+    out = Vector((0.4 if hip_of.get("splay") and side == "L" else -0.4, -1.0, 0.0))
     stifle = fr._joint(hip, hock, thigh, gaskin, out)
     least = 2 * r + knee
     if stifle.z < least:
@@ -229,11 +229,11 @@ def rolled(rig, sp, hip_of, start):
         low = _low(rig, *FLOOR_BONES) / scale
     pressed = FLOOR_BONES if hip_of.get("splay") else BREAST_BONES    # breast and belly on the floor, the thighs laid flat round them
     _drop(rig, _low(rig, *pressed) - 0.002)
-    rise, fore, knee = {"L": 0.0, "R": 0.0}, {f: 0.0 for f in FRONT}, {"L": 0.0, "R": 0.0}
+    rise, fore, knee, sink = {"L": 0.0, "R": 0.0}, {f: 0.0 for f in FRONT}, {"L": 0.0, "R": 0.0}, {"L": 0.0, "R": 0.0}
     for _ in range(10):
         _fore(rig, m, front, fore)
         for side in "LR":
-            _hind(rig, m, sp, hip_of, side, rise[side], knee[side])
+            _hind(rig, m, sp, hip_of, side, rise[side], knee[side], sink[side])
         for f in FRONT:
             under = min(_low(rig, "FrontLower_" + f[0]), _low(rig, "FrontFoot_" + f[0]))
             if under < -0.003:
@@ -245,12 +245,15 @@ def rolled(rig, sp, hip_of, start):
             under = _low(rig, "HindUpper_" + side)
             if under < -0.003:                                  # the thigh lies flat on the floor, not in it
                 knee[side] = min(0.15 / scale, knee[side] - under / scale)
+            over = _low(rig, "HindFoot_" + side)
+            if over > 0.004:                                    # the hoof rests on the floor, it does not hang over it
+                sink[side] += (over - 0.002) / scale
         over = _low(rig, *pressed)
         if abs(over - 0.002) > 0.003:
             _drop(rig, over - 0.002)
     _fore(rig, m, front, fore)
     for side in "LR":
-        _hind(rig, m, sp, hip_of, side, rise[side], knee[side])
+        _hind(rig, m, sp, hip_of, side, rise[side], knee[side], sink[side])
     _tail(rig, m)
     _muzzle(rig)
     _udder(rig, hip_of)

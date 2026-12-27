@@ -1163,7 +1163,7 @@ def _ends(key, rig):
 
 
 def _roll_lifts(key, rig):
-    """{part: curve} over the roll, nothing at either end: what keeps the way between the two poses on top of the floor."""
+    """{part: curve} over the roll, nothing where it starts: what keeps the way onto the hip, and the pose there, on top of the floor."""
     at = (rig.name, rig.as_pointer(), "roll")
     if at in _SOLVED:
         return _SOLVED[at]
@@ -1186,7 +1186,7 @@ def _roll_lifts(key, rig):
                 under = -CLEAR - float(height[which, 2].min())
                 if under > 0.0:
                     need[part][i] += under * per[part]
-        ramp = np.clip(np.minimum(np.arange(n + 1), np.arange(n + 1)[::-1]) / float(ROLL_EASE), 0.0, 1.0)
+        ramp = np.clip(np.arange(n + 1) / float(ROLL_EASE), 0.0, 1.0)
         curves = {part: _eased(need[part], ROLL_EASE) * ramp * ramp * (3.0 - 2.0 * ramp) for part in parts}
     kit.reset(rig)
     _SOLVED[at] = curves
