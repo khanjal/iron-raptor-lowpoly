@@ -262,6 +262,22 @@ def _note(rig, turn, shift, law=None):
         rig["eyelid_law"] = law
 
 
+def slid(law, share):
+    """How much of the slide a lid has made at the share (0 to 1) of its turn: the manifest's law (see the top of this file)."""
+    return share * (3.0 - 2.0 * share) if law == "ahead" else max(0.0, 2.0 * share - 1.0)
+
+
+def shut(rig, share):
+    """Pose both lids `share` of the way shut, the slide with the turn as the manifest says. A clip keys them with this and no slide of its own: one that
+    comes late leaves the eye open until the last keys, and then it snaps shut."""
+    from mathutils import Matrix
+    share = min(1.0, max(0.0, share))
+    slide = rig["eyelid_shift"] * slid(rig.get("eyelid_law"), share)
+    for name in NAMES.values():
+        turn = Matrix.Rotation(math.radians(rig["eyelid_turn"] * share), 4, "X")
+        rig.pose.bones[name].matrix_basis = Matrix.Translation((0.0, slide, 0.0)) @ turn
+
+
 def make(ctx, seats, e, eyeballs=()):
     """The pair of lids on the eyes' seats ((side, point, normal), as pet_shapes._seats gives them). The two lids mirror each other: they sit
     half way between the left eye's seat and the right one's mirrored. e["lids"] is the slide, in cm (see the top of this file)."""

@@ -3624,7 +3624,15 @@
    "parts": {},
    "clips": [
     "Idle",
-    "Walk"
+    "Walk",
+    "Sit",
+    "LieDown",
+    "Sleep",
+    "GetUp"
+   ],
+   "once": [
+    "LieDown",
+    "GetUp"
    ],
    "variants": [
     "GN_CatTabby_faceted_01",
@@ -3713,7 +3721,15 @@
    "parts": {},
    "clips": [
     "Idle",
-    "Walk"
+    "Walk",
+    "Sit",
+    "LieDown",
+    "Sleep",
+    "GetUp"
+   ],
+   "once": [
+    "LieDown",
+    "GetUp"
    ],
    "variants": [
     "GN_CatTabby_faceted_01",
@@ -3817,7 +3833,15 @@
    "parts": {},
    "clips": [
     "Idle",
-    "Walk"
+    "Walk",
+    "Sit",
+    "LieDown",
+    "Sleep",
+    "GetUp"
+   ],
+   "once": [
+    "LieDown",
+    "GetUp"
    ],
    "variants": [
     "GN_CatTabby_faceted_01",
@@ -3902,7 +3926,15 @@
    "parts": {},
    "clips": [
     "Idle",
-    "Walk"
+    "Walk",
+    "Sit",
+    "LieDown",
+    "Sleep",
+    "GetUp"
+   ],
+   "once": [
+    "LieDown",
+    "GetUp"
    ],
    "variants": [],
    "eyelids": {
@@ -4003,7 +4035,15 @@
    "parts": {},
    "clips": [
     "Idle",
-    "Walk"
+    "Walk",
+    "Sit",
+    "LieDown",
+    "Sleep",
+    "GetUp"
+   ],
+   "once": [
+    "LieDown",
+    "GetUp"
    ],
    "variants": [
     "GN_CatTabby_faceted_01",
@@ -4102,7 +4142,15 @@
    "parts": {},
    "clips": [
     "Idle",
-    "Walk"
+    "Walk",
+    "Sit",
+    "LieDown",
+    "Sleep",
+    "GetUp"
+   ],
+   "once": [
+    "LieDown",
+    "GetUp"
    ],
    "variants": [
     "GN_CatTabby_faceted_01",
@@ -4216,7 +4264,15 @@
    "parts": {},
    "clips": [
     "Idle",
-    "Walk"
+    "Walk",
+    "Sit",
+    "LieDown",
+    "Sleep",
+    "GetUp"
+   ],
+   "once": [
+    "LieDown",
+    "GetUp"
    ],
    "variants": [
     "GN_CatTuxedo_faceted_01",
@@ -4328,7 +4384,15 @@
    "parts": {},
    "clips": [
     "Idle",
-    "Walk"
+    "Walk",
+    "Sit",
+    "LieDown",
+    "Sleep",
+    "GetUp"
+   ],
+   "once": [
+    "LieDown",
+    "GetUp"
    ],
    "variants": [
     "GN_CatTabby_faceted_01",
