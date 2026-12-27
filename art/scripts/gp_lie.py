@@ -227,6 +227,7 @@ ABOUT = {
     "lie": "the line the body lies along, measured BACK from the root (negative z in the GLB)",
     "head": "the middle of the sleeping head, toward the person's left (+x) from the root: put the pillow's middle there",
     "feet": "the far end of the feet, toward the person's right (-x) from the root; head side end: top (hat or hair included)",
+    "length": "the sleeper from the far end of the feet to the top of the head: over about 1.9 give them a longer bed (2.2 clear holds every one)",
     "shape": "only on who wears a skirt: the shape key that lays it on the legs and the bed. LieDown brings it in as \"Seated\" goes, Sleep holds it, GetUp "
              "takes it back; every other clip keys it 0",
     "cover": "what a blanket over the sleeper must pass over, over the surface: hip, shoulder, feet (toes), the highest of the body but the head (all), "
@@ -260,7 +261,7 @@ def record(rig, gp, who):
     over, feet, top, head = cover(kept)
     data = json.loads(DATA.read_text(encoding="utf-8")) if DATA.exists() else {}
     data[who] = {"surface": lie_sleep.SURFACE, "pillow": lie_sleep.PILLOW, "edge": round(-kept.person.edge, 3), "lie": round(float(kept.lie["hip"][1]), 3),
-                 "head": round(head, 3), "feet": round(-feet, 3), "top": round(top, 3), "cover": over}
+                 "head": round(head, 3), "feet": round(-feet, 3), "top": round(top, 3), "length": round(top - feet, 3), "cover": over}
     if kept.person.body.settled is not None:
         data[who]["shape"] = LYING
     data["_about"] = ABOUT

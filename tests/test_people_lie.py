@@ -21,9 +21,9 @@ from test_people_transitions import buried, grid, sorted_into_cells, top_over  #
 FOLDER = os.environ.get("LOWPOLY_PEOPLE_GLB")
 CLIPS = ("LieDown", "Sleep", "GetUp")
 SLEEPERS = tuple(f"GP_{who}_01" for who in ("Farmer", "FarmerSpouse", "FarmerKid", "Sheriff", "Waitress", "Grandparent", "Worker", "Deputy", "FbiAgent",
-                                             "FbiAgentF", "Mib"))
+                                             "FbiAgentF", "Mib")) + tuple(f"GP_Nordic_0{n}" for n in range(1, 10))
 SPOTS = grid(8)
-SKIRTS = ("GP_FarmerSpouse_01", "GP_Waitress_01")
+SKIRTS = ("GP_FarmerSpouse_01", "GP_Waitress_01", "GP_Nordic_04", "GP_Nordic_07", "GP_Nordic_09")
 DATA = ROOT / "art" / "data" / "lie_moves.json"
 SINK = .0155                    # metres a body, an arm or a leg may be in the mattress: a soft one gives more than this
 THICK = .0185                   # the same for a second outfit, with more on its back
@@ -359,7 +359,7 @@ class Sleeping(unittest.TestCase):
         for who, person in self.people.items():
             for n, (model, _shaped) in enumerate(person.outfits):
                 with self.subTest(who=who, outfit=n):
-                    self.assertEqual("Lying" in names(model), who in SKIRTS)
+                    self.assertEqual("Lying" in names(model), who in SKIRTS or who.startswith("GP_Nordic"))       # theirs lays their long hair too
                 if who not in SKIRTS:
                     continue
                 hem, legs = hem_of(model)
