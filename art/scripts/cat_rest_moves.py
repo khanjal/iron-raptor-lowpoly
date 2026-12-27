@@ -157,7 +157,7 @@ class Moves:
         return out
 
     def _states(self, foot):
-        upper, lower, paw = CHAINS[foot]
+        _, lower, paw = CHAINS[foot]
         out = {name: Paw(pose.at(paw), pose.turn(paw), pose.turn(lower)) for name, pose in self.ends.items()}
         flat, asleep = self.ends["stand"], out["sleep"]
         floor = self.body.low(foot, asleep.turn) + FLOOR

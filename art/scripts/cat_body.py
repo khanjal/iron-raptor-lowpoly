@@ -49,7 +49,7 @@ def part_way(one, two, share):
     """The turn `share` of the way from one turn to another, the short way round."""
     step = two @ one.T
     angle = math.acos(max(-1.0, min(1.0, (float(np.trace(step)) - 1.0) / 2.0)))
-    if angle < 1e-6 or share == 0.0:
+    if angle < 1e-6 or share <= 0.0:
         return one
     axis = np.array((step[2, 1] - step[1, 2], step[0, 2] - step[2, 0], step[1, 0] - step[0, 1]))
     if np.linalg.norm(axis) < 1e-5:                              # half a turn: the axis is the column that stays
