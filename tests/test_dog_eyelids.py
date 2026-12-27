@@ -21,7 +21,6 @@ from tests.test_dog_rest import DOGS  # noqa: E402
 from tests.test_planted_feet import depth  # noqa: E402
 from tools.paints import palette_entries  # noqa: E402
 
-CLOSE = -160.0                 # degrees, about each lid bone's +X
 BONES = ("eyelid_l", "eyelid_r")
 # the animals that only carry the lids (they have no clip that shuts them), with the colours their eyes are drawn in
 CAT_INKS = ("rubber", "enamel_white")
@@ -755,11 +754,10 @@ class Eyelids(unittest.TestCase):
 
     def test_the_clips_shut_and_open_the_eyes(self):
         for aid, model in self.models.items():
-            close = CLOSE if aid in DOGS else ASSETS[aid]["eyelids"]["turn"]          # the cats sleep too, their lids turning less far
+            close = ASSETS[aid]["eyelids"]["turn"]                           # a farm animal's lids turn the other way
             for bone in BONES:
                 for clip in ASSETS[aid]["clips"]:
                     turns = angles(model, clip, bone)
-                    close = ASSETS[aid]["eyelids"]["turn"]                  # a farm animal's lids turn the other way
                     with self.subTest(aid, bone=bone, clip=clip):
                         if clip == "Sleep":
                             self.assertLess(max(abs(a - close) for a in turns), OFF)

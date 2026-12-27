@@ -22,9 +22,9 @@ GROWN = 0.2                     # metres: the height of a grown cat's shoulder j
 SOLE = 0.0015                   # metres: the points of a paw this near the floor at rest are its sole
 TIPPED = 0.015                  # metres (grown): no point of a planted sole is higher: flat to about 12 degrees
 TOUCH = 0.001                   # metres: a point of a sole this near the floor presses on it
-LIES = 0.005                    # metres: a breast or a hip this near the floor lies on it (curled up asleep the breast is up to 4 mm up; the hips up to 7, a folded leg under them carries them)
+LIES = 0.005                    # metres: a breast or a hip this near the floor lies on it (asleep the paws and folded legs carry: NOTES.md has the heights)
 ENDS = {"front": (FRONT, BREAST), "hind": (HIND, HAUNCH)}
-SHOULDER_END = 0.72             # of a foreleg's height: what is above it is the end that belongs in the chest
+SHOULDER_END = 0.72             # of a leg's height: what is above it is the end that belongs in the body
 APART = 0.01                    # metres (grown): a paw set down this far from where it stood has taken a step
 LOOPS = 6                       # every so many keys of Sit and Sleep the insides are looked at (in the two moves: at every key)
 
@@ -38,18 +38,22 @@ class Solid:
     CELLS = 14
 
     def __init__(self, points, faces):
-        corners = [[points[i] for i in face] for face in faces]
-        self.low = [min(p[c] for t in corners for p in t) for c in range(3)]
-        self.high = [max(p[c] for t in corners for p in t) for c in range(3)]
+        self.points, self.faces = points, faces
+        self.low, self.high = box(points, {i for face in faces for i in face})
         self.size = [(self.high[c] - self.low[c]) / self.CELLS or 1.0 for c in range(3)]
-        self.columns = {}
-        for a, b, c in corners:
+
+    @functools.cached_property
+    def columns(self):
+        """The triangles by their places in y and z; sorted when the first point inside the box is asked for."""
+        columns = {}
+        for a, b, c in ([self.points[i] for i in face] for face in self.faces):
             area = (b[1] - a[1]) * (c[2] - a[2]) - (c[1] - a[1]) * (b[2] - a[2])
             if abs(area) < 1e-13:
                 continue
             for row in self._cells(1, a[1], b[1], c[1]):
                 for column in self._cells(2, a[2], b[2], c[2]):
-                    self.columns.setdefault((row, column), []).append((a, b, c, area))
+                    columns.setdefault((row, column), []).append((a, b, c, area))
+        return columns
 
     def _cell(self, axis, value):
         return min(self.CELLS - 1, max(0, int((value - self.low[axis]) / self.size[axis])))
@@ -94,6 +98,17 @@ def _to_face(p, face):
     return min(_to_edge(p, a, b), _to_edge(p, b, c), _to_edge(p, c, a))
 
 
+def box(points, which):
+    """The lowest and the highest corner round the points numbered `which`."""
+    axes = list(zip(*(points[i] for i in which)))
+    return tuple(map(min, axes)), tuple(map(max, axes))
+
+
+def meet(one, other):
+    """Whether two boxes have any room in common."""
+    return all(a < d and c < b for a, b, c, d in zip(*one, *other))
+
+
 def deepest(points, inner, faces):
     """How deep (metres) any of the points numbered `inner` is in the closed skin made of `faces`: the way to its nearest place."""
     solid = Solid(points, faces)
@@ -118,20 +133,21 @@ class Paw:
     def __init__(self, skin, size):
         self.skin, self.size = skin, size
         self.slip = self.most_slip = self.carried = 0.0
-        self.last, self.stood, self.steps = None, None, []
+        self.last, self.stood, self.steps, self.trails = None, None, [], {}
 
     def key(self, points, stands):
         """Take the next key; `stands`: some of it is on the floor."""
         now = [points[i] for i in self.skin]
         if not stands:
-            self.slip, self.last = 0.0, None
+            self.slip, self.last, self.trails = 0.0, None, {}
             self.carried = max(self.carried, min(p[1] for p in now))
             return
         middle = [sum(p[c] for p in now) / len(now) for c in (0, 2)]
         if self.last:
-            pressed = [math.dist(a, b) for a, b in zip(self.last, now) if a[1] < TOUCH and b[1] < TOUCH]
-            self.slip += min(pressed, default=0.0)
-            self.most_slip = max(self.most_slip, self.slip)
+            pressed = {i: math.dist(a, b) for i, (a, b) in enumerate(zip(self.last, now)) if a[1] < TOUCH and b[1] < TOUCH}
+            self.slip += min(pressed.values(), default=0.0)                                    # the paw as a whole, whichever point presses
+            self.trails = {i: self.trails.get(i, 0.0) + step for i, step in pressed.items()}   # each point as long as it presses: one that turns too
+            self.most_slip = max(self.most_slip, self.slip, *self.trails.values())
         elif self.stood and math.dist(self.stood, middle) > APART * self.size:
             self.steps.append(self.carried)
         self.last, self.stood, self.carried = now, middle, 0.0
@@ -176,7 +192,8 @@ class Cat:
                             if not any(solid.holds(points[i]) for points, solid in ((stood,) if foot in FRONT else (stood, sat)))] for foot in LEGS}
         whole = {foot: max((p for p in pieces if self.model.lead[min(p)] in LEGS[foot]), key=len) for foot in LEGS}
         self.whole = {foot: (sorted(p), [face for face in self.model.faces if face[0] in p]) for foot, p in whole.items()}
-        self.ends = {foot: [i for i in whole[foot] if self.idle[i][1] > SHOULDER_END * max(self.idle[k][1] for k in whole[foot])] for foot in FRONT}
+        self.ends = {foot: [i for i in whole[foot] if self.idle[i][1] > SHOULDER_END * max(self.idle[k][1] for k in whole[foot])] for foot in LEGS}
+        self.pieces = {foot: [(sorted(p), [face for face in self.model.faces if face[0] in p]) for p in pieces if lead[min(p)] in LEGS[foot]] for foot in LEGS}
         head = Solid(self.idle, self.head)
         self.neck = [i for bone in ("Neck1", "Neck2") for i in self.led[bone] if not head.holds(self.idle[i])]
         self.limbs = {foot: [face for face in self.model.faces if all(lead[i] in LEGS[foot] for i in face)] for foot in LEGS}
@@ -221,21 +238,32 @@ class Cat:
             for foot in FRONT:
                 worst.note("wrist", fold(matrices, model.names, foot), key)
             if clip in ONCE or key % LOOPS == 0:
-                self._insides(points, worst, key)
+                self._insides(points, matrices, worst, key)
         return {"worst": worst.found, "paws moved": worst.found["paws moved"][0], "slip": {foot: paw.most_slip for foot, paw in paws.items()}, "steps": {foot: paw.steps for foot, paw in paws.items()},
                 "first": first, "last": points}
 
     def shoulder_out(self, points, foot, trunk=None):
-        """How far (metres) the end of a foreleg that belongs in the chest stands out of it."""
+        """How far (metres) the end of a leg that belongs in the body stands out of it: a foreleg's shoulder, or the top of a thigh."""
         trunk = trunk or Solid(points, self.trunk)
         out = [points[i] for i in self.ends[foot] if not trunk.holds(points[i])]
         skin = [[points[i] for i in face] for face in self.trunk] if out else []
         return max((_to_skin(p, skin) for p in out), default=0.0)
 
-    def shoulders_in_use(self):
-        """The same for both forelegs at the worst key of Walk and Sit: what this cat's build shows in its ordinary clips."""
+    def in_use(self, feet):
+        """The same for the two forelegs or hind legs at the worst key of Walk and Sit: what this cat's build shows in its ordinary clips."""
         return max(self.shoulder_out(self.place(clip, key), foot)
-                   for clip, step in (("Walk", 1), ("Sit", LOOPS)) for key in range(0, self.model.model.keys(clip), step) for foot in FRONT)
+                   for clip, step in (("Walk", 1), ("Sit", LOOPS)) for key in range(0, self.model.model.keys(clip), step) for foot in feet)
+
+    def _crossed(self, points, boxes, one, other):
+        """How deep (metres) two legs are in each other, their toes too."""
+        pairs = [(a, b) for a, round_a in zip(self.pieces[one], boxes[one]) for b, round_b in zip(self.pieces[other], boxes[other]) if meet(round_a, round_b)]
+        return max((deepest(points, inner[0], outer[1]) for pair in pairs for inner, outer in (pair, pair[::-1])), default=0.0)
+
+    def joint_out(self, points, matrices, foot, trunk):
+        """How far (metres) the joint a leg turns about, its shoulder or its hip, is outside the trunk."""
+        bone = LEGS[foot][0]
+        joint = tuple(sum(m * c for m, c in zip(row, (*self.model.at(bone), 1.0))) for row in matrices[self.model.model.names.index(bone)][:3])
+        return 0.0 if trunk.holds(joint) else _to_skin(joint, [[points[i] for i in face] for face in self.trunk])
 
     def _carried(self, points, paws, worst, key):
         """Who carries each end of the body: a paw or a part of that same end. No paw may move while any of it presses on the floor, not even one that
@@ -246,7 +274,7 @@ class Cat:
             for foot in feet:
                 paws[foot].key(points, min(points[i][1] for i in self.led[LEGS[foot][2]]) < TOUCH)
 
-    def _insides(self, points, worst, key):
+    def _insides(self, points, matrices, worst, key):
         """How much of the legs, in percent of their points, is in the trunk, in the head or in each other."""
         def share(which, solid):
             return 100.0 * sum(solid.holds(points[i]) for i in which) / len(which)
@@ -254,6 +282,10 @@ class Cat:
         trunk, head = Solid(points, self.trunk), Solid(points, self.head)
         for foot in FRONT:
             worst.note("shoulder out of the chest", self.shoulder_out(points, foot, trunk), key)
+        for foot in HIND:
+            if key % LOOPS == 0:
+                worst.note("top of a thigh out of the body", self.shoulder_out(points, foot, trunk), key)
+            worst.note("hip joint out of the body", self.joint_out(points, matrices, foot, trunk), key)
         for foot in LEGS:
             worst.note("front leg in the trunk" if foot in FRONT else "hind leg in the trunk", share(self.legs[foot], trunk), key)
             worst.note("paw in the head", share(self.led[LEGS[foot][2]], head), key)
@@ -261,6 +293,9 @@ class Cat:
         for feet, name in ((FRONT, "forelegs through each other"), (HIND, "hind legs through each other")):
             for one, other in (feet, feet[::-1]):
                 worst.note(name, deepest(points, self.whole[one][0], self.whole[other][1]), key)
+        boxes = {foot: [box(points, mine) for mine, _ in self.pieces[foot]] for foot in LEGS}
+        for fore, hind in ((fore, hind) for fore in FRONT for hind in HIND):
+            worst.note("a foreleg and a hind leg through each other", self._crossed(points, boxes, fore, hind), key)
         worst.note("neck in the head", share(self.neck, head), key)
         for one, other in (HIND, HIND[::-1]):
             worst.note("hind legs in each other", share(self.legs[one], Solid(points, self.limbs[other])), key)

@@ -22,6 +22,7 @@ IN_TRUNK = 5.0                  # percent of a hind leg's skin that may be in th
 SHOULDER = 19.0                 # and of a foreleg's, counted against standing: it has no elbow, so a lifted paw pushes the top of the leg up into the chest
 THROUGH = 0.010                 # metres one leg may reach into its neighbour
 POKES = 0.002                   # metres the end of a foreleg may stand out of the chest of a sleeper
+THIGH = 0.018                   # metres the top of a folded thigh may stand farther out of the flank than at the worst key of Walk or Sit
 IN_LEG = 8.0                    # percent of a hind leg's skin that may be in the other one, folded on each other
 IN_HEAD = 5.0                   # percent of a leg's skin that may be in the head resting on it, and none of a paw's
 WRIST = 90.0                    # degrees a foreleg's wrist may fold
@@ -106,6 +107,7 @@ class CatRest(unittest.TestCase):
     def check_no_leg_goes_through_its_neighbour(self, cat):
         self.limit(cat, "forelegs through each other", THROUGH)
         self.limit(cat, "hind legs through each other", THROUGH)
+        self.limit(cat, "a foreleg and a hind leg through each other", THROUGH)
 
     def check_asleep_the_forepaws_are_flat_and_the_shoulders_in_the_chest(self, cat):
         for foot in catrest.FRONT:
@@ -117,7 +119,12 @@ class CatRest(unittest.TestCase):
 
     def check_the_shoulders_stay_in_the_chest(self, cat):
         """No farther out than at the worst key of its Walk."""
-        self.limit(cat, "shoulder out of the chest", cat.shoulders_in_use(), ("LieDown", "Sleep", "GetUp"))
+        self.limit(cat, "shoulder out of the chest", cat.in_use(catrest.FRONT), ("LieDown", "Sleep", "GetUp"))
+
+    def check_the_hips_stay_in_the_body(self, cat):
+        """The joint is in it at every key. A thigh folded up stands farther out of the flank at its top than in Walk or Sit, by so much and no more."""
+        self.limit(cat, "hip joint out of the body", 0.0)
+        self.limit(cat, "top of a thigh out of the body", cat.in_use(catrest.HIND) + THIGH * cat.size)
 
     def check_paws_legs_and_neck_against_the_head(self, cat):
         self.limit(cat, "paw in the head", 0.0)
@@ -134,6 +141,15 @@ class CatRest(unittest.TestCase):
     def check_resting_paws_do_not_slide(self, cat):
         for clip in ("Sit", "Sleep"):
             self.assertLessEqual(cat.measure(clip)["paws moved"], SLIDE, clip)
+
+    def test_a_paw_that_turns_on_the_spot_is_caught(self):
+        """One of its points stands still, so the paw does not travel; the others are dragged round it."""
+        toes = [(0.0, 0.0, 0.0), (0.03, 0.0, 0.0), (0.0, 0.0, 0.03)]
+        paw = catrest.Paw(range(3), 1.0)
+        for degrees in range(11):
+            c, s = math.cos(math.radians(degrees)), math.sin(math.radians(degrees))
+            paw.key([(c * x + s * z, y, c * z - s * x) for x, y, z in toes], True)
+        self.assertGreater(paw.most_slip, 2 * SLIP)
 
 
 if __name__ == "__main__":

@@ -133,7 +133,6 @@ class Moves:
         self.belly = body.borne_by("Hips", "Spine")
         self.breast = body.held_by("Chest", "Neck1")
         self.shanks = {foot: body.held_by(*CHAINS[foot][:2]) for foot in HIND}
-        self.miss = 0.0                                            # the farthest (metres) a hind paw was from where it should be: a leg too short
         self.chin = body.held_by("Head", "Neck2")
         self.tails = [body.held_by(*TAIL[n:]) for n in range(3)]
 
@@ -324,7 +323,7 @@ class Moves:
         laid = self._laid(foot, t)
         joint = hold.at - hold.shin @ self.body.offset[self.body.number[paw]]
         sit_or_stand = self.last if self.first == "sleep" else self.first
-        socket = self._hold("arms", upper, t) if "arms" in self.held else self.ends[sit_or_stand].shift(upper) * (1 - laid) + self.ends["sleep"].shift(upper) * laid
+        socket = self.ends[sit_or_stand].shift(upper) * (1 - laid) + self.ends["sleep"].shift(upper) * laid
         chest = self.body.number["Chest"]
         shoulder = out.places[chest] + out.turns[chest] @ (self.body.offset[self.body.number[upper]] + socket)
         line = cb.unit(joint - shoulder)
@@ -359,7 +358,6 @@ class Moves:
         a, b = float(np.linalg.norm(thigh)), float(np.linalg.norm(shank))
         line = hold.at - hip
         far = min(max(float(np.linalg.norm(line)), abs(a - b) * 1.001), (a + b) * 0.9995)
-        self.miss = max(self.miss, abs(far - float(np.linalg.norm(line))))
         along = (a * a - b * b + far * far) / (2.0 * far)
         out_by = math.sqrt(max(0.0, a * a - along * along))
         side = cb.across(line, out.turn("Hips") @ self.knee[foot](t))

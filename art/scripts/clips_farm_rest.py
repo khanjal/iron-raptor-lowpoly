@@ -17,6 +17,7 @@ import clip_kit as kit
 import clips_wild
 import farm_body
 import farm_rest_moves as moves
+import pet_lids
 from farm_rest_plans import PLANS
 
 RATE = 60
@@ -112,14 +113,9 @@ def _put(rig, pose):
 
 
 def _lids(rig, shut):
-    """Shut both eyelids `shut` of the way, as the farm animals' lids run ("ahead": the slide goes a little ahead of the turn)."""
-    if "eyelid_turn" not in rig:
-        return
-    share = min(1.0, max(0.0, shut))
-    for name in ("eyelid_l", "eyelid_r"):
-        turn = Matrix.Rotation(math.radians(rig["eyelid_turn"] * share), 4, "X")
-        slide = rig["eyelid_shift"] * share * share * (3.0 - 2.0 * share)      # the manifest's slide: these lids' bones are longer than it
-        rig.pose.bones[name].matrix_basis = Matrix.Translation((0.0, slide, 0.0)) @ turn
+    """Shut both eyelids `shut` of the way."""
+    if "eyelid_turn" in rig:
+        pet_lids.shut(rig, shut)
 
 
 def _breathe(rig, rise):
