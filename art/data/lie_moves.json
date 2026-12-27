@@ -303,27 +303,6 @@
   },
   "shape": "Lying"
  },
- "GP_Nordic_07": {
-  "surface": 0.45,
-  "pillow": 0.08,
-  "edge": 0.12,
-  "lie": 0.28,
-  "head": 0.861,
-  "feet": 0.996,
-  "top": 1.024,
-  "length": 2.02,
-  "cover": {
-   "hip": 0.34,
-   "shoulder": 0.283,
-   "feet": 0.25,
-   "all": 0.34,
-   "width": [
-    0.46,
-    0.375
-   ]
-  },
-  "shape": "Lying"
- },
  "GP_Nordic_08": {
   "surface": 0.45,
   "pillow": 0.08,

@@ -30,6 +30,9 @@ NO_GARMENT = "GP_Nordic_02"
 ALLOWED = {"GP_Nordic_03": {"CrouchWalk": 6}, "GP_Nordic_08": {"CrouchWalk": 6},
            "GP_Worker_01": {"LieDown": 1, "GetUp": 1}}          # the hem of the vest on a folded thigh, at the bed's edge
 
+# a coat whose two knee points are through it in Sit itself: at the keys of a move this near to sitting they may be, no deeper than there
+SAT_THROUGH, NEAR_SIT = ("GP_Nordic_09",), 18
+
 
 def hugs(model, found):
     """Whether a surface's corners at the legs lie on them, as trousers do and a skirt does not."""
@@ -200,6 +203,11 @@ def through(model, cloth, spots, matrices, moving=None):
 
 def showing(model, cloth, spots, matrices, points):
     """The same with every vertex where it already is."""
+    return [p for _spot, p, _deep in seen_through(model, cloth, spots, matrices, points)]
+
+
+def seen_through(model, cloth, spots, matrices, points):
+    """[(which place, where it is, how far it is past the cloth)] of those that show through."""
     worn = Cloth([[points[i] for i in f] for f in cloth])
     legs = {side: ready(segments) for side, segments in bones(model, matrices).items()}
     out = []
@@ -208,11 +216,19 @@ def showing(model, cloth, spots, matrices, points):
         p = ((ax + bx) / 2, (ay + by) / 2, (az + bz) / 2)
         axis = nearest(p, legs[model.lead[a].rsplit("_", 1)[1]])
         if max(p[1], axis[1]) >= worn.floor and worn.shows(axis, p):          # under the lowest of the cloth nothing can lie between
-            out.append(p)
+            way = glbrig.sub(p, axis)
+            last = max(t for t in worn.met(axis, way, p, True) if .02 < t < 1.0)
+            out.append(((a, b), p, (1.0 - last) * math.dist(p, axis)))
     return out
 
 
-def faults(model, swatch, painted_seat=False):
+def as_sitting(person, model, clip, key):
+    """Whether a key is one at which a leg may be through this person's coat as it is in Sit."""
+    last = model.model.keys(clip) - 1
+    return person in SAT_THROUGH and (clip, True) in (("LieDown", key < NEAR_SIT), ("GetUp", key > last - NEAR_SIT))
+
+
+def faults(model, swatch, painted_seat=False, person=None):
     """{clip: (keys with a leg through the cloth, the most places at one key)}."""
     cloth, legs = garment(model, swatch, painted_seat)
     if not cloth or not legs:
@@ -232,7 +248,13 @@ def faults(model, swatch, painted_seat=False):
     for clip in model.model.clips:
         keys = range(0, model.model.keys(clip), 2)
         if shaped and clip in ("LieDown", "Sleep", "GetUp"):
-            counts = [len(showing(model, cloth, spots, model.pose(clip, key), shaped.place(clip, key))) for key in keys[::20 if clip == "Sleep" else 1]]
+            counts = []
+            for key in keys[::20 if clip == "Sleep" else 1]:
+                seen = seen_through(model, cloth, spots, model.pose(clip, key), shaped.place(clip, key))
+                if seen and as_sitting(person, model, clip, key):
+                    sat = {spot: deep for spot, _p, deep in seen_through(model, cloth, spots, model.pose("Sit", 0), shaped.place("Sit", 0))}
+                    seen = [one for one in seen if one[2] > sat.get(one[0], 0.0)]
+                counts.append(len(seen))
         else:
             counts = [count(model.pose(clip, key)) for key in keys]
         if any(counts):
@@ -249,7 +271,7 @@ class PeopleCloth(unittest.TestCase):
             with self.subTest(name):
                 model = Skinned(ROOT / "site" / "models" / f"{person}.glb", int(mesh))
                 model.mesh_number = int(mesh)
-                found = faults(model, swatch, person in PAINTED_SEATS)
+                found = faults(model, swatch, person in PAINTED_SEATS, person)
                 # in a squat a shin lies against the back of a skirt below its hem (PeopleSkirts holds what is above it), and a thigh folds up into the
                 # belly, through a vest or a cardigan that stops at the hips
                 if person in (*SKIRTED, "GP_Grandparent_01", "GP_Worker_01"):

@@ -41,7 +41,7 @@ NAMES = ("LieDown", "Sleep", "GetUp")
 DATA = common.REPO / "art" / "data" / "lie_moves.json"
 RECIPES = common.REPO / "art" / "data" / "lie_recipes.json"     # per model id and move: the trial and the planted hand that the search found
 SEARCH = "LIE_SEARCH"           # set in the environment (build_site_assets.py --search-lie), the recipes are searched for anew
-LAYERED = ("GP_Nordic_07", "GP_Nordic_08", "GP_Nordic_09")          # whose cape and hair, or coat, take the closer fit of lie_fit.py
+LAYERED = ("GP_Nordic_08", "GP_Nordic_09")          # whose cape and hair, or coat, take the closer fit of lie_fit.py
 SOLVED = {}                     # {rig name: Solved}: worked out once a rig, asked for at every key
 
 

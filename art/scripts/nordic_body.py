@@ -692,6 +692,9 @@ def draw(who=Who()):
 CAST = {"nordic": (PID, HEIGHT, draw)}          # the keys of catalog.BUILD["people"] that this file builds
 
 
+AWAKE = ("GP_Nordic_07",)          # does not lie down yet: a gown, a cape and long hair together are not solved (NOTES.md)
+
+
 def assemble(key, coll, cast=None):
     """One of the cast in the given collection, without clips; returns (mesh, rig, scale), as fresh_people.assemble does."""
     pid, height, make = (cast or CAST)[key]
@@ -708,8 +711,9 @@ def assemble(key, coll, cast=None):
         mesh[name] = [v.index for v in mesh.data.vertices if tuple(v.co) in places]
     places = {tuple(f.s.verts[i]) for i in f.locks}
     mesh["lie_hair"] = [v.index for v in mesh.data.vertices if tuple(v.co) in places]
-    mesh.shape_key_add(name="Basis", from_mix=False)
-    mesh.shape_key_add(name=lie_body.LYING, from_mix=False).value = 0.0      # empty until gp_lie.py has the pose asleep
+    if pid not in AWAKE:
+        mesh.shape_key_add(name="Basis", from_mix=False)
+        mesh.shape_key_add(name=lie_body.LYING, from_mix=False).value = 0.0      # empty until gp_lie.py has the pose asleep
     quadruped_rig.bind(mesh, rig)
     if hasattr(f, "skirt"):
         kit_people.skirt_tags(mesh, f)

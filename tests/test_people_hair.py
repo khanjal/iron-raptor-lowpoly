@@ -88,7 +88,7 @@ def spots(points, piece):
         out += [a, b, c]
         out += [tuple((x + y) / 2 for x, y in zip(u, v)) for u, v in ((a, b), (b, c), (c, a))]
         out.append(tuple(sum(v) / 3 for v in zip(a, b, c)))
-    return out
+    return list(dict.fromkeys(out))
 
 
 def boxed(piece, points, margin):
@@ -164,11 +164,25 @@ class Solid:
                 for row in range(min(rows), max(rows) + 1):
                     self.filed.setdefault((column, row), []).append(tri)
 
-    def holds(self, p):
-        """Whether the point is inside: an odd number of faces in front of it and behind it. (The neck is open at the top, so not looked at from above.)"""
+    def odd(self, p):
+        """Whether the faces in front of the point, and those behind it, are an odd number. (The neck is open at the top, so not looked at from above.)"""
         aim = (p[0] + 1.3e-6, p[1] + 1.7e-6, p[2])          # off the edges the faces share
         near_by = self.filed.get((math.floor(aim[0] / CELL), math.floor(aim[1] / CELL)), ())
-        return all(sum((glbrig.hit(aim, (0.0, 0.0, way), tri) or 0) > 0 for tri in near_by) % 2 for way in (1.0, -1.0))
+        return [sum((glbrig.hit(aim, (0.0, 0.0, way), tri) or 0) > 0 for tri in near_by) % 2 == 1 for way in (1.0, -1.0)]
+
+    def holds(self, p):
+        """Whether the point is inside: an odd number of faces to one side of it at least, and the body all round it."""
+        return any(self.odd(p)) and self.around(p) > .5
+
+    def around(self, p):
+        """How much of the way round the point the faces are: near 1 in the body, near 0 outside it. A line that goes in by an open sleeve or neck and out
+        through one wall meets an odd number of faces too, but the wall is on one side of the point only (the body here ends at the elbows)."""
+        total = 0.0
+        for tri in self.tris:
+            a, b, c = (glbrig.sub(q, p) for q in tri)
+            x, y, z = math.hypot(*a), math.hypot(*b), math.hypot(*c)
+            total += math.atan2(glbrig.dot(a, glbrig.cross(b, c)), x * y * z + glbrig.dot(a, b) * z + glbrig.dot(b, c) * x + glbrig.dot(c, a) * y)
+        return total / (2 * math.pi)
 
     def depth(self, spots_):
         """How deep the deepest of the points is inside, in metres."""

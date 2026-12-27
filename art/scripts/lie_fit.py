@@ -29,6 +29,8 @@ CALM = 1.0                      # how much more each round holds on to what the 
 BELOW = .10                     # metres under the neck's joint from which hair lies on the cloth behind it and not on a shoulder
 UPPER = .03                     # metres of cloth that lies on another layer at rest
 ASKED, MOST_ASKED = (20.0, 40.0), 800.0        # what a place found still through counts for at first (and in the closer fit), and at the most
+TOP = .10                       # metres from its top down that a cape stays on the shoulders
+IN_HAIR = .005                  # metres hair is in the body at the most by a way out that is believed: further, the way may go through an arm
 HELD = .006                     # cloth no further than this outside what is asked for is kept from sinking back
 GROUPS = {"legs": ("thigh", "calf", "foot", "ball"), "trunk": ("pelvis", "spine", "clavicle"), "neck": ("neck",), "arm_l": ("lowerarm_l",), "arm_r": ("lowerarm_r",)}
 
@@ -39,6 +41,7 @@ def ease(u):
 
 
 PLACE = "pc,pcd->pd"            # shares of corners, the corners -> places
+SLIT = .03                      # metres between the two halves of a cape that is open down the back
 HOP = .0145                     # metres the cloth may be elsewhere as a move begins or ends than in the clip before or after it
 ENDS = "Bed0"                   # on where a move begins or ends sitting: for a coat with a leg through it as it is sat on
 
@@ -87,6 +90,14 @@ def _places(points, faces, spacing):
     at = np.einsum(PLACE, shares, points[corners])
     _, first = np.unique(np.c_[(at / (.5 * spacing)).round(), np.concatenate(ways).round()], axis=0, return_index=True)
     return corners[first], shares[first]
+
+
+def around(points, triangles):
+    """How much of the way round each point the triangles are: near 1 in what they close in, near 0 outside it, even where that is open somewhere."""
+    a, b, c = (triangles[None, :, n] - points[:, None] for n in range(3))
+    x, y, z = (np.linalg.norm(v, axis=2) for v in (a, b, c))
+    dot = lambda u, v: (u * v).sum(axis=2)
+    return np.arctan2(dot(a, np.cross(b, c)), x * y * z + dot(a, b) * z + dot(b, c) * x + dot(c, a) * y).sum(axis=1) / (2 * np.pi)
 
 
 def crossings(points, triangles, way, under=None):
@@ -463,9 +474,31 @@ class Fit:
                     found[k] += [((side, tuple(c), tuple((p * 3).round().astype(int))), c, p, way, float(here @ way) + far + .006)
                                  for c, p, here, far in zip(corner, part, at, reach[best])]
         for k, here in enumerate(found):
+            here += self._hair_in(k, x[k])
             for name, corner, part, way, target in here:
                 old = self.held[k].get(name)
                 self.held[k][name] = (corner, part, way, target, min(MOST_ASKED, old[4] * 1.8) if old else ASKED[self.layered])
+
+    def _hair_in(self, k, x):
+        """Places of the hair behind, but for what goes with the cloth, that are in the body: out of it the nearest way."""
+        behind = np.flatnonzero(self.is_hair & self.behind[self.corner].all(axis=1) & ~self.carried[self.corner].all(axis=1))
+        if not len(behind) or self.asleep[k]:
+            return []
+        at = np.einsum(PLACE, self.part[behind], x[self.corner[behind]])
+        inside, _back, _met = crossings(at, self.skins[k][self.whole], self._ahead(k, 1))
+        behind, at = behind[inside > .0005], at[inside > .0005]
+        real = around(at, self.skins[k][self.whole]) > .5                 # a way that goes in by an open elbow comes out of the body too
+        behind, at = behind[real], at[real]
+        skin, normal = (np.concatenate(both) for both in zip(*(self.posed[k][group] for group in ("round", "upper_l", "upper_r"))))
+        out = []
+        for n, p in zip(behind, at):
+            j = int(np.linalg.norm(skin - p, axis=1).argmin())
+            here, edge = float(p @ normal[j]), float(skin[j] @ normal[j])
+            if here > edge - .001:                          # past the plane of the nearest place of the skin and in the body all the same
+                deep, _back, _met = crossings(p[None], self.skins[k][self.whole], normal[j])
+                edge = here + deep[0] if deep[0] < IN_HAIR else edge
+            out.append((("in", int(n)), self.corner[n], self.part[n], normal[j], edge + .002))
+        return out
 
     def _ways(self, k):
         """The six ways cloth may go round an arm at a key: to the wearer's left, back, up and the other three."""
@@ -617,7 +650,9 @@ class Fit:
         way = gap / np.maximum(now, 1e-6)[:, None]
         two = np.tile((-1.0, 1.0, 0.0), (len(gap), 1))
         corner = np.c_[self.edges, self.edges[:, :1]]
-        self._rows(k, corner, two, way, self.wanted[k], self.stiff * (1.0 + 6.0 * np.clip((now - self.long - .025) / .02, 0.0, 1.0)), out)
+        drawn = now - self.long
+        torn = np.where(self.cape[self.edges[:, 0]], 40.0, 0.0) * np.clip((drawn - .044) / .006, 0.0, 1.0)
+        self._rows(k, corner, two, way, self.wanted[k], self.stiff * (1.0 + 6.0 * np.clip((drawn - .025) / .02, 0.0, 1.0) + torn), out)
         turned = np.einsum("vij,vj->vi", self.blend[k], self.out)
         self._lies(k, x, out)
         own = ~self.carried[self.on_cloth[0]] if len(self.on_cloth[0]) else slice(0)
@@ -638,6 +673,12 @@ class Fit:
                 for axis in np.eye(3):
                     self.fours.append((k * len(self.free) + four[on], shares[on][..., None] * axis, np.zeros(on.sum()), np.full(on.sum(), 10.0)))
             self.fours.append((k * len(self.free) + four, pull, want - start, np.where(front, 4.0, 2.0)))
+        if len(self.slit):                                            # a slit stays as wide as the bones have it
+            shares = np.tile((-1.0, 1.0), (len(self.slit), 1))
+            for axis in np.eye(3):
+                pull = np.einsum("pcij,i->pcj", self.blend[k][self.slit], axis) * shares[..., None]
+                self.fours.append((k * len(self.free) + np.c_[self.slit, self.slit], np.concatenate((pull, np.zeros_like(pull)), axis=1),
+                                   np.zeros(len(shares)), np.full(len(shares), 10.0)))
         i, corner, part, apart = self.on_body
         if len(i):
             way = turned[i]
@@ -677,6 +718,7 @@ class Fit:
         self.on_cloth = self._tied(cloth, 1, self.rest)
         self._carried()
         self.on_body = self._tied(body, 3, self.body.upright)
+        self.slit = self._slit()
         head = self.body.heads[self.body.number["Head"], 2]
         pin = np.full(len(self.free), .03)
         for piece in lie_body.pieces(self.rest, self.faces):
@@ -686,6 +728,8 @@ class Fit:
                 pin[mine] += .3                                     # it is carried well, but for where something is in its way
                 pin[mine[~self.behind[mine]]] += .3                 # a braid or a strand on the chest lies there well
                 pin[mine] += 3.0 * np.clip((z - head - .04) / .06, 0, 1)
+            elif self.cape[mine].all():
+                pin[mine] += np.where(z > z.max() - TOP / 2, 400.0, np.where(z > z.max() - TOP, 30.0, 0.0))
             else:
                 pin[mine] += 1.5 * np.clip((z - z.max() + .07) / .05, 0, 1)
         self.pin = np.tile(pin, (len(self.shapes), 1))
@@ -697,7 +741,17 @@ class Fit:
             self.pin[0, hem] = np.maximum(self.pin[0, hem], 60.0)       # and the hem, that lies on the legs or the bed all the way round
         sat = self._legged(0, .004) & ~self.hair
         self.ends = len(self.rest) > 0 and any(self._legs_seen(k, self.skins[k], self.base[k], self.faces[~self.hair[self.faces[:, 0]]]) for k in (0, len(self.keys) - 1))
+        self.pin[0, np.unique(self.slit)] = 8.0
         self.pin[-1] = np.where(sat, .5, 600.0)
+
+    def _slit(self):
+        """Pairs of the points of a cape's two halves that are side by side at rest."""
+        capes = [np.unique(piece) for piece in lie_body.pieces(self.rest, self.faces) if self.cape[piece].all()]
+        pairs = []
+        for one, other in ((a, b) for n, a in enumerate(capes) for b in capes[n + 1:]):
+            away = np.linalg.norm(self.rest[one][:, None] - self.rest[other][None], axis=2)
+            pairs += [(one[i], other[away[i].argmin()]) for i in np.flatnonzero(away.min(axis=1) < SLIT)]
+        return np.array(pairs, dtype=int).reshape(-1, 2)
 
     def _legged(self, k, least=.001):
         """Which points of the cloth are near a place that has a leg through it at a key, by so much."""

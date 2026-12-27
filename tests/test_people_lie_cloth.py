@@ -15,7 +15,7 @@ from shapekeys import moved_points  # noqa: E402
 from test_people_lie import BACK_ASLEEP, BACK_MOVING, CLIPS, DATA, Person, back_cloth, files  # noqa: E402
 from test_people_transitions import grid, top_over  # noqa: E402
 
-WEARERS = ("GP_FarmerSpouse_01", "GP_Waitress_01", "GP_Nordic_04", "GP_Nordic_07", "GP_Nordic_09")          # a skirt, a gown, a robe or a long coat
+WEARERS = ("GP_FarmerSpouse_01", "GP_Waitress_01", "GP_Nordic_04", "GP_Nordic_09")          # a skirt, a gown, a robe or a long coat
 CLOTH_LEADS, BODY_LEADS = ("pelvis", "thigh", "calf"), ("thigh", "calf")
 OUTSIDE = .008          # metres the sheet is over a sleeper's legs, at the least
 BELOW = .015            # metres the cloth may be under the mattress's top where it is over the bed
