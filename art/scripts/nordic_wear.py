@@ -742,7 +742,7 @@ def _long_coat(f, c):
             (.79, hip + .062, fore - .074, back + .074, .050), (.56, hip + .082, fore - .050, back + .104, .040), (.485, hip + .088, fore - .056, back + .108),
             (.27, hip + .100, fore - .042, back + .108), (.215, hip + .102, fore - .042, back + .112)]
     first = len(f.s.verts)
-    ringed(f, rows, open_front=True, stand=.012)
+    ringed(f, rows, open_front=True, stand=.004)
     for _side, sgn in SIDES:
         panel(f, sgn, rows, (0, 1, 2, 3, 5, 6), coat, c["lining"], trim, gap=lambda z: (.026 + max(0, 1.0 - z) * .13, _coat_split(z)), placket=True, knee=.8, faced=3)
     f.hems.update(range(first, len(f.s.verts)))                                # a long skirt, sitting: it lies on the seat, and stands between calves and chair
