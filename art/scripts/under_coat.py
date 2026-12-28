@@ -14,6 +14,8 @@ from mathutils.bvhtree import BVHTree
 
 COAT = ("body", "neck", "mane")                  # the parts that are painted; the head covers them too. Not the legs: the top of one that reaches out is its own colour
 MARGIN = 0.003                                   # metres of the drawing under another skin
+SETTLED = "settled"                              # face attribute: `straighten` has given the face its colour
+SIDE = 0.02                                      # metres from the middle: the sides of the trunk, not its back
 GRID = 8                                         # a face is looked at in GRID x GRID places
 STEPS = 24                                       # places along an edge
 NEAR = 0.001                                     # metres: cuts this near each other, or a corner, are one
@@ -102,7 +104,8 @@ class _Painter:
         self.verts = list(self.bm.verts)
         self.uv, self.part = self.bm.loops.layers.uv.active, self.bm.faces.layers.int[collie_marks.PART]
         codes = {collie_marks.REGIONS.index(name) + 1 for name in COAT}
-        self.faces = self._three_cornered([f for f in self.bm.faces if f[self.part] in codes and min(v.co.y for v in f.verts) < -ahead])
+        settled = self.bm.faces.layers.int.get(SETTLED)
+        self.faces = self._three_cornered([f for f in self.bm.faces if f[self.part] in codes and not (settled and f[settled]) and min(v.co.y for v in f.verts) < -ahead])
 
     def _look(self, face, p):
         return self.layers.wanted(p, face[self.part], tuple(face.loops[0][self.uv].uv))
@@ -217,6 +220,40 @@ class _Painter:
         self.bm.free()
         self.mesh.update()
         return sum(done), len(done) - sum(done)
+
+
+def straighten(obj, edge, coat, bib):
+    """Give the pale chest one edge over the shoulders: what of the trunk's sides of colour `coat` lies ahead of and under the line `edge` (places (y, z) from the
+    back to the front, metres of the drawing; the last stretch goes on) becomes `bib`, on both sides, cut on the surface. `paint` leaves these faces alone."""
+    bm = bmesh.new()
+    bm.from_mesh(obj.data)
+    uv, part = bm.loops.layers.uv.active, bm.faces.layers.int[collie_marks.PART]
+    settled = bm.faces.layers.int.new(SETTLED)
+    trunk, spots = collie_marks.REGIONS.index("body") + 1, {common.swatch_of_uv(*f.loops[0][uv].uv): f.loops[0][uv].uv.copy() for f in bm.faces}
+    for f in bm.faces:
+        f[settled] = (f[part] == trunk and common.swatch_of_uv(*f.loops[0][uv].uv) == common.swatch_index(coat)
+                      and max(v.co.y for v in f.verts) < edge[0][0] + NEAR and min(abs(v.co.x) for v in f.verts) > SIDE)
+
+    def cut(at, normal):
+        faces = [f for f in bm.faces if f[settled]]
+        around = [*faces, *{e for f in faces for e in f.edges}, *{v for f in faces for v in f.verts}]
+        bmesh.ops.bisect_plane(bm, geom=around, dist=NEAR / 10, plane_co=at, plane_no=normal)
+
+    lines = []
+    for n, (a, b) in enumerate(zip(edge, edge[1:])):
+        at, normal = Vector((0.0, *a)), Vector((0.0, a[1] - b[1], b[0] - a[0])).normalized()             # down and ahead
+        lines.append((a[0], at, normal))
+        cut(at, normal)
+        if n:
+            cut(at, Vector((0.0, 1.0, 0.0)))
+    for face in [f for f in bm.faces if f[settled]]:
+        middle = face.calc_center_median()
+        _, at, normal = [line for line in lines if middle.y < line[0] + NEAR][-1]
+        if (middle - at).dot(normal) > 0.0:
+            for loop in face.loops:
+                loop[uv].uv = spots[common.swatch_index(bib)]
+    bm.to_mesh(obj.data)
+    bm.free()
 
 
 def paint(obj, ahead):

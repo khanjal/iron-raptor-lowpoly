@@ -15,8 +15,8 @@ import test_cat_rest as whole  # noqa: E402
 from catrest import FOX, FOX_SECONDS  # noqa: E402
 
 NOSE = 0.03                     # metres from the sleeper's nose to its brush
-COAT = 0.0032                   # m2 of the coat that nothing sees standing in sight, in another colour than the coat round it: at any key
-UNCURLED = 0.0010               # the same while the neck is not curled round
+COAT = 0.0014                   # m2 of the coat that nothing sees standing in sight, in another colour than the coat round it: at any key
+UNCURLED = 0.0004               # the same while the neck is not curled round
 STRAIGHT = {"Idle": (0, 239), "Walk": (0, 50), "Sit": (0, 300), "LieDown": (0, 190), "GetUp": (115, 372)}        # the keys in which it is not
 OVER_BACK = 0.004               # metres a hind leg may be higher than the back
 ON = 0.004                      # metres between the upper hind paw asleep and the leg it lies on
@@ -59,6 +59,8 @@ class FoxRest(whole.CatRest):
 
     def check_no_layer_of_the_coat_slides_out_through_another(self, fox):
         coat = coatlayers.Coat(fox)
+        with self.subTest("a strip of the back's colour in the white of the chest"):       # of the skin itself, so at every key of every clip
+            self.assertEqual(sum(size for *_, size in coat.strip), 0)
         for clip in ("Idle", "Walk", *FOX_SECONDS):
             shown = [coat.showing(fox.place(clip, key)) for key in range(fox.model.model.keys(clip))]
             first, last = STRAIGHT.get(clip, (0, -1))

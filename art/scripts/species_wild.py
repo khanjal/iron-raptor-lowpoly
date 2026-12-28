@@ -52,6 +52,7 @@ FOX = species_farm_dog._dog("Fox", species_farm_dog._dog_drawing(
     width=0.92, neck=(10.0, 13.0), neck_w=1.02, ruff=1.16, skull=(8.2, 12.6), muzzle=(9.6, 3.1, 5.8), stop=3.4, depth=(0.50, 0.25), cheek=1.10, ears="up", ear_k=1.05, ear_inner=("B", 0.60), tail="brush",
     thick=0.84, eye=0.92, nose=0.75, iris=True, mane=(1.06, 6.0), lids=0.0, lid={"flat": 0.54, "roll": {"deep": 2.6, "turn": 134.0, "back": 3.5, "sunk": 1.0, "out": 1.525, "gap": 0.25, "plain": True}},
     lash=("tash_black", "fur_grey")), 0.80, _FOX_COAT["colours"], _FOX_COAT["table"])
+FOX["bib"] = (((-0.15, 0.448), (-0.186, 0.465), (-0.256, 0.525)), "orange_cat", W)          # the white chest's edge over the shoulder goes on in the line of the ruff's
 FOX["under_coat"] = 0.0375                                            # the throat is three skins, one in the other: what is hidden takes the colour over it
 
 

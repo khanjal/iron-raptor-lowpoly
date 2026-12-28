@@ -8,6 +8,7 @@ from catrest import FRONT, Solid
 STEP = 0.012                    # metres between the places looked at
 AHEAD = 0.03                    # metres before the body's middle: the coat behind this is one skin
 RUFF = ("Neck1", "Neck2")
+BESIDE = 0.012                  # metres along the body: a place this little farther back is over or under another
 
 
 def _area(corners):
@@ -40,8 +41,16 @@ def _skins(faces):
     return list(skins.values())
 
 
+def _between(place, colour, seen):
+    """Is there coat of one other colour in sight both over and under this place, on its side of the body?"""
+    x, y, z = place
+    column = [(q[1], other) for q, other in seen if other != colour and 0 <= z - q[2] < BESIDE and q[0] * x > 0]
+    return bool({other for height, other in column if height > y} & {other for height, other in column if height < y})
+
+
 class Coat:
-    """The places of the coat that nothing sees as the animal stands, and that have another colour than the coat in sight nearest to them."""
+    """`places`: what nothing sees of the coat as the animal stands, and has another colour than the coat in sight nearest to it. `strip`: what of the trunk, in
+    sight or not, has the colour of the back but lies between coat of one other colour over and under it."""
 
     def __init__(self, animal):
         model, stood = animal.model, animal.idle
@@ -52,7 +61,7 @@ class Coat:
         self.over = [animal.head, *(faces for _, faces in animal.whole.values())]
         solids = self._solids(stood)
         arms = [Solid(stood, animal.whole[foot][1]) for foot in FRONT]
-        hidden, seen = [], []                                       # hidden: (layer, face, its number, shares of its corners, area, place); seen: (place, colour)
+        hidden, seen, shown = [], [], []                            # hidden: (layer, face, its number, shares of its corners, area, place); seen: (place, colour)
         for number, layer in enumerate(self.layers):
             for n, face in layer:
                 if min(stood[i][2] for i in face) < AHEAD:
@@ -65,19 +74,24 @@ class Coat:
                     p = _at(stood, face, shares)
                     if not any(solid.holds(p) for k, solid in enumerate(solids) if k != number):
                         seen.append((p, model.swatches[n]))
+                        shown.append((number, face, n, shares, size / len(spots), p))
                     elif not any(arm.holds(p) for arm in arms):
                         hidden.append((number, face, n, shares, size / len(spots), p))
         self.places = [(number, face, shares, size) for number, face, n, shares, size, p in hidden
                        if min((math.dist(p, q), colour) for q, colour in seen)[1] != model.swatches[n]]                # (layer, face, shares of its corners, area)
 
+        back = max(seen, key=lambda spot: spot[0][1])[1]
+        self.strip = [(number, face, shares, size) for number, face, n, shares, size, p in (*shown, *hidden)
+                      if number == 0 and model.swatches[n] == back and _between(p, model.swatches[n], seen)]
+
     def _solids(self, points):
         return [Solid(points, [face for _, face in layer]) for layer in self.layers]
 
-    def showing(self, points):
-        """How much of what lies hidden as the animal stands is out of every skin, the head and the legs too (m2)."""
+    def showing(self, points, places=None):
+        """How much of these places (`places` when none are given) is out of every skin, the head and the legs too (m2)."""
         solids, seen = self._solids(points), 0.0
         over = [Solid(points, faces) for faces in self.over]
-        for number, face, shares, size in self.places:
+        for number, face, shares, size in (self.places if places is None else places):
             p = _at(points, face, shares)
             if not any(solid.holds(p) for k, solid in enumerate(solids) if k != number) and not any(solid.holds(p) for solid in over):
                 seen += size

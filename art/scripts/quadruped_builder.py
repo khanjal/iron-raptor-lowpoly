@@ -292,6 +292,8 @@ def _finish_coat(mesh, sp):
     """What is done to the colours of the joined animal: a pattern cut in, its hidden side painted, its UVs moved a hair."""
     if "marks" in sp:
         collie_marks.apply(mesh, *sp["marks"])
+    if "bib" in sp:
+        under_coat.straighten(mesh, *sp["bib"])
     if "under_coat" in sp:
         print("under the coat: %d faces painted, %d left" % under_coat.paint(mesh, sp["under_coat"]))
     if sp.get("uv_jitter"):
