@@ -34,6 +34,7 @@ SLIDE = 0.003                   # metres a resting paw may move
 class CatRest(unittest.TestCase):
     HALF = 0
     LASTING = SECONDS
+    LID_JUMP = JUMP
 
     def each(self, check):
         """check(cat) for this module's cats, one cat in memory at a time."""
@@ -79,6 +80,7 @@ class CatRest(unittest.TestCase):
 
     def check_nothing_jumps(self, cat):
         self.limit(cat, "jump", JUMP * cat.size)
+        self.limit(cat, "lid jump", self.LID_JUMP * cat.size)
 
     def check_the_cat_is_on_the_floor(self, cat):
         self.limit(cat, "under the floor", SINK)

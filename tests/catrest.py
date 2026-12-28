@@ -255,6 +255,7 @@ class Cat:
         paws = {foot: Paw(self.led[LEGS[foot][2]], self.size) for foot in LEGS}
         before, first = [], None
         feet = [i for bones in LEGS.values() for i in self.led[bones[2]]]
+        lids = {i for bone in ("eyelid_l", "eyelid_r") for i in self.led[bone]}
         for key in range(model.keys(clip)):
             matrices = self.pose(clip, key)
             points = self.skin.place(matrices)
@@ -264,8 +265,9 @@ class Cat:
             worst.note("under the floor", -low, key)
             worst.note("over the floor", low, key)
             if len(before) == 2:
-                worst.note("jump", max(math.hypot(p - 2 * q + r, s - 2 * t + u, v - 2 * w + x)
-                                       for (p, s, v), (q, t, w), (r, u, x) in zip(*before, points)), key - 1)
+                jumps = [math.hypot(p - 2 * q + r, s - 2 * t + u, v - 2 * w + x) for (p, s, v), (q, t, w), (r, u, x) in zip(*before, points)]
+                worst.note("lid jump", max(jumps[i] for i in lids), key - 1)
+                worst.note("jump", max(jump for i, jump in enumerate(jumps) if i not in lids), key - 1)
             before = [*before[-1:], points]
             self._carried(points, paws, worst, key)
             for foot in FRONT:

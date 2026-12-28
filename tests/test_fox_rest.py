@@ -41,6 +41,7 @@ class Broken(catrest.Cat):
 
 class FoxRest(whole.CatRest):
     LASTING = FOX_SECONDS
+    LID_JUMP = 0.018            # its lids pass the shares at which a splinter of the lash stands clear of the eye in one key (test_dog_eyelids.py)
 
     def each(self, check):
         with self.subTest(FOX):
