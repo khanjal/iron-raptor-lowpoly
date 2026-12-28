@@ -36,8 +36,10 @@ def runs(down):
 class Stride:
     """One loop of a gait. poses: the joints' matrices at every key, the last one that of the first again."""
 
-    def __init__(self, cat, poses):
+    def __init__(self, cat, poses, halves=()):
+        """halves: the poses halfway from each key to the next, as a player shows them (every joint turned half the way)."""
         self.cat, self.poses = cat, poses
+        self.halfway = [cat.skin.place(pose) for pose in halves]
         self.points = [cat.skin.place(pose) for pose in poses]
         self.count = len(poses) - 1
         self.paws = {foot: cat.led[LEGS[foot][2]] for foot in LEGS}
@@ -49,7 +51,8 @@ class Stride:
 
     @classmethod
     def of(cls, cat, clip):
-        return cls(cat, [cat.pose(clip, key) for key in range(cat.model.model.keys(clip))])
+        keys = cat.model.model.keys(clip)
+        return cls(cat, [cat.pose(clip, key) for key in range(keys)], [cat.pose(clip, key + 0.5) for key in range(keys - 1)])
 
     def _cap(self, foot):
         """The very end of a leg, which turns in the shoulder or the hip."""
@@ -93,6 +96,19 @@ class Stride:
             out[foot] = (along, side, height)
         return out
 
+    def between(self, pace):
+        """The same halfway between the keys at which a paw stays down: (how far a point of the sole misses the ground's way in half a step, as a share of it;
+        how far it is off its height at rest, metres; how far the lowest point of the cat is under the floor at any half key, metres)."""
+        along = height = 0.0
+        for foot in LEGS:
+            sole = self.cat.soles[foot]
+            for a, _ in self.steps(foot):
+                half = self.halfway[a]
+                ways = [step[2] for one, two in ((self.points[a], half), (half, self.points[a + 1])) for step in back_step(one, two, sole)]
+                along = max(along, max(abs(way * 2 * RATE / pace - 1.0) for way in ways))
+                height = max(height, max(abs(half[i][1] - self.cat.idle[i][1]) for i in sole))
+        return along, height, max((-min(p[1] for p in points) for points in self.halfway), default=0.0)
+
     def under(self):
         """How far the lowest point of the cat is under the floor."""
         return max(-min(p[1] for p in points) for points in self.points)
@@ -108,6 +124,21 @@ class Stride:
         which = [i for bone in bones for i in self.cat.led.get(bone, ())]
         rows = ((self.points[(k - 1) % self.count], self.points[k], self.points[(k + 1) % self.count]) for k in range(self.count))
         return max(math.dist([a + c for a, c in zip(one[i], three[i])], [2 * b for b in two[i]]) for one, two, three in rows for i in which)
+
+    def twitch(self):
+        """The most a point of a paw is, at one key, off the smooth curve through the two keys before and the two after it."""
+        worst = 0.0
+        for k in range(self.count):
+            far, near, after, last = (self.points[(k + d) % self.count] for d in (-2, -1, 1, 2))
+            for i in (i for paw in self.paws.values() for i in paw):
+                curve = [(4 * (b + c) - a - d) / 6 for a, b, c, d in zip(far[i], near[i], after[i], last[i])]
+                worst = max(worst, math.dist(self.points[k][i], curve))
+        return worst
+
+    def order(self):
+        """The paws in the order they land, from the left hind one on; those that never land are left out."""
+        first = {foot: self.landings(foot)[0][0] for foot in LEGS if self.landings(foot)}
+        return tuple(sorted(first, key=lambda foot: (first[foot] - first.get("LH", 0)) % self.count))
 
     def level(self):
         """How far (degrees) the head tips up or down over the stride, and how far (metres) it goes up and down."""

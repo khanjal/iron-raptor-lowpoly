@@ -27,10 +27,12 @@ PACE = 0.03                     # share by which a planted sole may miss the gro
 WALK_PACE = 0.01                # and by which the speed of Walk in the data may differ from the clip's
 ASIDE = LEVEL = 0.002           # metres a planted sole may go sideways, or be off its height at rest
 SINK = 0.002                    # metres any point may be under the floor
+HALF_PACE = 0.06                # the same halfway between two keys, where a sole goes along a bent line, not a straight one
 FLIGHT = 3                      # keys: the longest the cat is off the floor
 CLOSES = 0.0005                 # metres between the last key and the first
 JERK = {"core": 0.010, "tail": 0.016}              # metres (grown) the step of a point may change from one key to the next
 LEG_JERK = 0.95                 # and of a leg's points: this share of the way of the ground in one key, which a landing paw has to take up
+TWITCH = 0.015                  # metres a paw may be off the smooth curve through its places two keys before and after: a landing takes 0.013
 NOD, BOB = 3.0, 0.012           # degrees and metres (grown) the head may tip and go up and down
 FACE = 0.0001                   # metres the lids and the face may differ from Walk's
 WRIST = 105.0                   # degrees: about as far as a cat's carpus folds
@@ -51,10 +53,12 @@ def faults(run, walk, fast):
     size = run.cat.size
     drift = run.drift(fast) if all(run.landings(foot) for foot in LEGS) else {}
     tip, bob = run.level()
-    found = {"a paw does not land just once": max(abs(len(run.landings(foot)) - 1) for foot in LEGS)}
+    half_along, half_height, half_under = run.between(fast) if drift else (0.0, 0.0, 0.0)
+    found = {"footfalls out of order": run.order() != ORDER, "a paw does not land just once": max(abs(len(run.landings(foot)) - 1) for foot in LEGS)}
     held = {"speed": (abs(run.speed() / fast - 1.0) if drift else 1.0, PACE), "paw off the ground's pace": (max((d[0] for d in drift.values()), default=1.0), PACE),
             "paw goes sideways": (max((d[1] for d in drift.values()), default=1.0), ASIDE), "paw off the floor": (max((d[2] for d in drift.values()), default=1.0), LEVEL),
-            "under the floor": (run.under(), SINK), "carried by nothing": (max(map(len, run.flights()), default=0), FLIGHT), "does not close": (run.gap(), CLOSES),
+            "off the pace between keys": (half_along, HALF_PACE), "off the floor between keys": (half_height, LEVEL), "under the floor between keys": (half_under, SINK),
+            "a paw twitches": (run.twitch(), TWITCH), "under the floor": (run.under(), SINK), "carried by nothing": (max(map(len, run.flights()), default=0), FLIGHT), "does not close": (run.gap(), CLOSES),
             "core jerks": (run.jump(CORE), JERK["core"]), "tail jerks": (run.jump(TAIL), JERK["tail"]),
             "leg jerks": (run.jump([bone for leg in LEGS.values() for bone in leg]), LEG_JERK * fast / RATE),
             "head tips": (tip, NOD), "head bobs": (bob, BOB * size), "face differs from Walk": (run.face(walk), FACE),
@@ -83,7 +87,7 @@ class CatRun(unittest.TestCase):
     def check_the_footfalls(self, run):
         """The hind paws land together, then the forepaws one after the other, each down for three keys at the least; between the pairs the cat flies."""
         first = {foot: run.landings(foot)[0][0] for foot in LEGS}
-        self.assertEqual(list(ORDER), sorted(ORDER, key=lambda foot: (first[foot] - first["LH"]) % run.count))
+        self.assertEqual(ORDER, run.order())
         self.assertGreaterEqual(min(len(run.landings(foot)[0]) for foot in LEGS), 3)
         self.assertLessEqual((first["RH"] - first["LH"]) % run.count, 1)
         self.assertIn((first["LF"] - first["RF"]) % run.count, (1, 2, 3))
@@ -106,6 +110,7 @@ class BrokenRuns(unittest.TestCase):
         cls.cat = catrest.cat(TABBY)
         cls.names = cls.cat.model.model.names
         cls.poses = [cls.cat.pose("Run", key) for key in range(cls.cat.model.model.keys("Run"))]
+        cls.halves = [cls.cat.pose("Run", key + 0.5) for key in range(len(cls.poses) - 1)]
         cls.walk = Stride.of(cls.cat, "Walk")
 
     def spoiled(self, change, keys=None):
@@ -114,7 +119,11 @@ class BrokenRuns(unittest.TestCase):
         for key in keys if keys is not None else range(len(poses)):
             for bone, matrix in zip(self.names, poses[key]):
                 change(bone, matrix)
-        return set(faults(Stride(self.cat, poses), self.walk, GROWN_FAST))
+        return self.found(poses)
+
+    def found(self, poses, halves=None, fast=GROWN_FAST):
+        """The names of the faults of these poses; halves: those between them, the clip's own if not said."""
+        return set(faults(Stride(self.cat, poses, halves or self.halves), self.walk, fast))
 
     @staticmethod
     def move(bones, x=0.0, y=0.0, z=0.0):
@@ -136,6 +145,30 @@ class BrokenRuns(unittest.TestCase):
     def test_a_paw_that_skates(self):
         self.assertIn("paw off the ground's pace", self.spoiled(self.move(LEGS["LH"], z=0.004), keys=(1,)))
         self.assertIn("paw goes sideways", self.spoiled(self.move(LEGS["LH"], x=0.004), keys=(1,)))
+
+    def test_a_clip_played_backwards(self):
+        self.assertLessEqual({"speed", "footfalls out of order"}, self.found(self.poses[::-1], self.halves[::-1]))
+
+    def test_another_speed_than_the_clip_was_made_for(self):
+        self.assertLessEqual({"speed", "paw off the ground's pace"}, self.found(self.poses, fast=GROWN_FAST * 1.05))
+
+    def test_a_swinging_paw_that_twitches(self):
+        """20 mm up at one key only, whichever key of the swing and whichever paw."""
+        whole = Stride(self.cat, self.poses, self.halves)
+        for foot in LEGS:
+            for key in (key for key in range(1, whole.count) if whole.low[foot][key] > catrun.CONTACT):
+                poses = list(self.poses)
+                poses[key] = copy.deepcopy(poses[key])
+                for bone, matrix in zip(self.names, poses[key]):
+                    self.move(LEGS[foot], y=0.02)(bone, matrix)
+                with self.subTest(foot=foot, key=key):
+                    self.assertGreater(Stride(self.cat, poses).twitch(), TWITCH)
+
+    def test_a_cat_in_the_floor_between_two_keys(self):
+        halves = copy.deepcopy(self.halves)
+        for bone, matrix in zip(self.names, halves[1]):
+            self.move(None, y=-0.002)(bone, matrix)
+        self.assertLessEqual({"under the floor between keys", "off the floor between keys"}, self.found(self.poses, halves))
 
     def test_a_loop_that_does_not_close(self):
         self.assertIn("does not close", self.spoiled(self.move(None, z=0.003), keys=(len(self.poses) - 1,)))
@@ -181,6 +214,8 @@ def report():
         legs = [bone for leg in LEGS.values() for bone in leg]
         print("  paws: {:.2%} off the pace, {:.2f} mm aside, {:.2f} mm off the floor".format(*(max(d[n] for d in drift.values()) * (1, 1000, 1000)[n] for n in range(3))),
               f"flights {run.flights()} under {run.under() * 1000:.2f} mm, closes {run.gap() * 1000:.3f} mm")
+        print("  between keys: {:.1%} off the pace, {:.2f} mm off the floor, {:.2f} mm under it".format(*(v * n for v, n in zip(run.between(speed_of(aid)), (1, 1000, 1000)))),
+              f"twitch {run.twitch() * 1000:.1f} mm")
         print("  step changes: core {:.1f}, tail {:.1f}, legs {:.1f} mm".format(*(run.jump(bones) * 1000 for bones in (CORE, TAIL, legs))), "head {:.2f} degrees, {:.4f} m".format(*run.level()),
               f"face {run.face(walk) * 1000:.3f} mm, wrist {max(catrest.fold(p, cat.model.model.names, f) for p in run.poses for f in FRONT):.0f} degrees")
         walking = walk.tops()

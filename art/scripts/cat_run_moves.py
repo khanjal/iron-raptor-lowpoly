@@ -16,7 +16,6 @@ import cat_body as cb
 from cat_body import CHAINS, FEET, FRONT, HIND, NECK, TAIL, TRUNK, UP
 
 RATE = 60                                # keys a second
-FLOOR = 0.0003                           # metres: a planted sole is this far over the floor
 
 RUN = {
     "speed": 3.5, "keys": 16,            # metres a second over the ground; keys in one stride
@@ -27,6 +26,8 @@ RUN = {
     "apart": {"Front": 0.110, "Hind": 0.330},            # how far from the middle line a paw lands
     "swing_apart": {"Front": -0.01, "Hind": 0.06},       # and how much farther out it is halfway through the air
     "lift": {"Front": 0.08, "Hind": 0.17},               # how high the lowest point of a paw is carried
+    # metres a planted sole is over the floor at a key: halfway to the next, where the joints are turned in between, it is as far under it
+    "floor": 0.0016,
     "drop": 0.055, "bob": 0.030, "high": 0.90,            # how much lower than standing the trunk is; how far up and down it goes, twice; when it is highest
     # each (mean, half the way between its ends, when it is at the greatest); positive lowers the front
     "pitch": (0.0, 4.0, 0.62),             # the whole trunk: the front is lifted while the hind paws push and sinks onto the forepaws
@@ -44,7 +45,7 @@ RUN = {
     "tail": ((16.0, 7.0, 0.55), (4.0, 10.0, 0.65), (6.0, 14.0, 0.76)),           # elevation of each bone: (mean, half its way, when highest)
     "tail_side": (0.0, 5.0, 10.0),
 }
-KITTEN = {"speed": 2.4, "keys": 12, "lands": {"LH": 0 / 12, "RH": 1 / 12, "RF": 5 / 12, "LF": 7 / 12},
+KITTEN = {"speed": 2.4, "keys": 12, "floor": 0.0013, "lands": {"LH": 0 / 12, "RH": 1 / 12, "RF": 5 / 12, "LF": 7 / 12},
           "lift": {"Front": 0.11, "Hind": 0.17}, "apart": {"Front": 0.11, "Hind": 0.40}, "middle": {"Front": 0.08, "Hind": -0.16}, "trail": {"Front": 0.3, "Hind": 0.3},
           "blade": 0.10, "hip_in": 0.03, "knee": (0.20, -1.0, 0.10)}
 
@@ -113,7 +114,7 @@ class Run:
         pitch = cb.about((1.0, 0.0, 0.0), math.radians(turn))
         flat = self.stand.turn(CHAINS[foot][2])
         at = np.array((side * out * leg, self.stand.at(CHAINS[foot][2])[1] + middle + back, 0.0))
-        at[2] = self.body.low(foot, pitch @ flat) + FLOOR + lift
+        at[2] = self.body.low(foot, pitch @ flat) + plan["floor"] + lift
         return at, pitch @ flat, middle + back
 
     # ----- the body -----------------------------------------------------------------------------------------------
