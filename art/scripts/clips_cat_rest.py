@@ -406,8 +406,9 @@ SECONDS = {"Sit": 5.0, "LieDown": 4.8, "Sleep": 7.0, "GetUp": 5.4}
 FOX = {
     "seconds": {"Sit": 5.0, "LieDown": fox_rest_plans.DOWN["seconds"], "Sleep": 7.0, "GetUp": fox_rest_plans.UP["seconds"]},
     "stir": 5.0, "flick": 3.0,           # degrees the tip of its brush stirs, sitting, and twitches, asleep: it lies against the hind paw and the nose
-    # as SHUTS and OPENS, timed so that no key falls where the first splinter of the lash comes out of the head by itself (a lid 22 to 24% shut)
-    "lids": {"LieDown": (0.8655, 1.0), "GetUp": (0.0455, 0.1455)},
+    "lids": {"LieDown": (0.8655, 1.0), "GetUp": (0.0455, 0.1455)},          # as SHUTS and OPENS
+    # shares shut between which a lid goes from one key to the next: from 22 to 36% a splinter of the lash stands out of the head clear of the eye
+    "leap": (0.21, 0.38),
 }
 RATE = 60
 WAYS = {"LieDown": "down", "GetUp": "up"}
@@ -476,10 +477,16 @@ def ways(key, rig):
 
 # ===== the clips ==================================================================================================
 
-def _lid_share(clip, t, lids):
+def _lid_share(clip, t, lids, leap=None):
+    """How far shut the lids are. `leap` (from, to): shares no key has; the way before and after them is drawn out to fill the time."""
     start, end = lids[clip]
     share = gallop.smooth((t - start) / (end - start))
-    return share if clip == "LieDown" else 1.0 - share
+    share = share if clip == "LieDown" else 1.0 - share
+    if leap is None:
+        return share
+    low, high = leap
+    kept = 1.0 - (high - low)
+    return share * kept + (high - low if share * kept > low else 0.0)
 
 
 def _breathe(rig, rise):
@@ -513,14 +520,14 @@ def sleep_loop(rig, pose, t, flick=TAIL_FLICK):
 def add(key, rig):
     """Key the resting clips of a cat or the fox after its Idle and Walk (any other animal is left as it was)."""
     if key == "fox":
-        _key(rig, _fox_ways(rig), FOX["seconds"], FOX["stir"], FOX["flick"], FOX["lids"])
+        _key(rig, _fox_ways(rig), FOX["seconds"], FOX["stir"], FOX["flick"], FOX["lids"], FOX["leap"])
     elif key.startswith("cat_"):
         _key(rig, ways(key, rig), SECONDS, TAIL_STIR, TAIL_FLICK, {"LieDown": SHUTS, "GetUp": OPENS})
 
 
-def _key(rig, made, lasting, stir, flick, lids):
+def _key(rig, made, lasting, stir, flick, lids, leap=None):
     """Key the four clips: `made` {clip: the Moves of LieDown and of GetUp}, `lasting` {clip: seconds}, how far the tail stirs and twitches in degrees,
-    `lids` {clip: the shares of it in which they move}."""
+    `lids` {clip: the shares of it in which they move}, `leap` as _lid_share takes it."""
     down = made["LieDown"]
     loops = {"Sit": (functools.partial(sit_loop, stir=stir), down.pose(0.0)), "Sleep": (functools.partial(sleep_loop, flick=flick), down.pose(down.seconds))}
     for name, seconds in lasting.items():
@@ -529,5 +536,5 @@ def _key(rig, made, lasting, stir, flick, lids):
             kit.key_clip(rig, name, lambda r, t, loop=loop, pose=pose: loop(r, pose, t), seconds, fps=30, loop=True)
         else:
             way = made[name]
-            kit.key_clip(rig, name, lambda r, t, way=way, name=name: _wear(r, way.pose(t * way.seconds), _lid_share(name, t, lids)), seconds, fps=RATE, loop=False)
+            kit.key_clip(rig, name, lambda r, t, way=way, name=name: _wear(r, way.pose(t * way.seconds), _lid_share(name, t, lids, leap)), seconds, fps=RATE, loop=False)
     kit.quaternions(rig)
