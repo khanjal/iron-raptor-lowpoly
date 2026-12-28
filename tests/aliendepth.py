@@ -78,6 +78,26 @@ def _nearest(p, a, b, c):
     return min(_to_edge(p, a, b), _to_edge(p, b, c), _to_edge(p, c, a))
 
 
+def boxed(triangles):
+    """[(the box round the triangle: low x, y, z, high x, y, z, the triangle)], for nearest()."""
+    return [(tuple(map(min, *t)) + tuple(map(max, *t)), t) for t in triangles]
+
+
+def nearest(p, boxes):
+    """The distance from p to the nearest of the boxed() triangles (infinite if there are none): one whose box is further off than the best is not asked."""
+    x, y, z = p
+    best = limit = math.inf
+    for (x0, y0, z0, x1, y1, z1), triangle in boxes:
+        dx = x0 - x if x < x0 else x - x1 if x > x1 else 0.0
+        dy = y0 - y if y < y0 else y - y1 if y > y1 else 0.0
+        dz = z0 - z if z < z0 else z - z1 if z > z1 else 0.0
+        if dx * dx + dy * dy + dz * dz <= limit:
+            d = _nearest(p, *triangle)
+            if d < best:
+                best, limit = d, d * d * (1.0 + 1e-9) + 1e-18
+    return best
+
+
 class _Solid:
     """A closed rigid part, asked whether points are inside it."""
 

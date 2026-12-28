@@ -13,7 +13,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from aliendepth import _nearest  # noqa: E402
+from aliendepth import boxed, nearest  # noqa: E402
 from fastskin import Skinning  # noqa: E402
 import glbrig  # noqa: E402
 from peoplerig import ROOT, Skinned, surfaces  # noqa: E402
@@ -85,44 +85,20 @@ def cross(a, b):
 
 
 def minus(a, b):
-    return tuple(x - y for x, y in zip(a, b))
+    return (a[0] - b[0], a[1] - b[1], a[2] - b[2])
 
 
 def dot(a, b):
-    return sum(x * y for x, y in zip(a, b))
+    return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
 
 
-def hits(start, way, triangle):
-    """Whether the ray from `start` along `way` crosses the triangle."""
+def prepared(triangle, way):
+    """(a corner, its two edges, way x the second edge, the determinant): all of a ray test that every ray along `way` shares; None if they run along it."""
     a, b, c = triangle
     e1, e2 = minus(b, a), minus(c, a)
     p = cross(way, e2)
     det = dot(e1, p)
-    if abs(det) < 1e-12:
-        return False
-    s = minus(start, a)
-    u = dot(s, p) / det
-    q = cross(s, e1)
-    v = dot(way, q) / det
-    return u >= 0.0 and v >= 0.0 and u + v <= 1.0 and dot(e2, q) / det > 0.0
-
-
-def along(start, way, triangle):
-    """How far along the ray from `start` it crosses the triangle, or None."""
-    a, b, c = triangle
-    e1, e2 = minus(b, a), minus(c, a)
-    p = cross(way, e2)
-    det = dot(e1, p)
-    if abs(det) < 1e-12:
-        return None
-    s = minus(start, a)
-    u = dot(s, p) / det
-    q = cross(s, e1)
-    v = dot(way, q) / det
-    if u < 0.0 or v < 0.0 or u + v > 1.0:
-        return None
-    far = dot(e2, q) / det
-    return far if far > 1e-6 else None
+    return None if abs(det) < 1e-12 else (*a, *e1, *e2, *p, det)
 
 
 class Sight:
@@ -136,13 +112,34 @@ class Sight:
         self.boxes = []
         for n, t in enumerate(triangles):
             us, vs = [dot(p, self.u) for p in t], [dot(p, self.v) for p in t]
-            self.boxes.append((min(us) - 1e-9, max(us) + 1e-9, min(vs) - 1e-9, max(vs) + 1e-9, t, n))
+            self.boxes.append((min(us) - 1e-9, max(us) + 1e-9, min(vs) - 1e-9, max(vs) + 1e-9, prepared(t, way), n))
 
-    def crossed(self, start):
-        """[(how far along the way from `start`, which triangle)] of those it crosses."""
+    def column(self, u):
+        """The boxes a line of sight at `u` across may pass, with room for the rounding of its start."""
+        return [box for box in self.boxes if box[0] - 1e-9 <= u <= box[1] + 1e-9]
+
+    def crossed(self, start, boxes=None, beyond=1e-6):
+        """[(how far along the way from `start`, which triangle)] of those it crosses further off than `beyond`; boxes: a column() already picked."""
         u, v = dot(start, self.u), dot(start, self.v)
-        found = ((along(start, self.way, t), n) for low, high, down, up, t, n in self.boxes if low <= u <= high and down <= v <= up)
-        return [(d, n) for d, n in found if d]
+        x, y, z = start
+        wx, wy, wz = self.way
+        found = []
+        for low, high, down, up, ready, n in self.boxes if boxes is None else boxes:
+            if not (ready and low <= u <= high and down <= v <= up):
+                continue
+            ax, ay, az, bx, by, bz, cx, cy, cz, px, py, pz, det = ready
+            sx, sy, sz = x - ax, y - ay, z - az
+            along_b = (sx * px + sy * py + sz * pz) / det
+            if along_b < 0.0 or along_b > 1.0:
+                continue
+            qx, qy, qz = sy * bz - sz * by, sz * bx - sx * bz, sx * by - sy * bx
+            along_c = (wx * qx + wy * qy + wz * qz) / det
+            if along_c < 0.0 or along_b + along_c > 1.0:
+                continue
+            far = (cx * qx + cy * qy + cz * qz) / det
+            if far > beyond:
+                found.append((far, n))
+        return found
 
     def along(self, start):
         """How far along the way from `start` each triangle is that it crosses."""
@@ -241,7 +238,8 @@ class Eyes:
         """How far the furthest point of the lid (at rest, or as `points` places it) stands outside the head."""
         points = points or self.model.points
         outside = lid - set(depth(points, lid, self.head_faces))
-        return max((min(_nearest(points[i], *(points[k] for k in f)) for f in self.head_faces) for i in outside), default=0.0)
+        head = boxed([tuple(points[k] for k in f) for f in self.head_faces]) if outside else []
+        return max((nearest(points[i], head) for i in outside), default=0.0)
 
     def seat(self, bone):
         """Where the eye sits on the head."""
@@ -267,9 +265,10 @@ class Eyes:
         for tilt in TILTS:
             for axis in (side, up):
                 look = turned(way, (0, 0, 0), axis, tilt)
+                sight = Sight(triangles, look)
                 for i in seen:
                     total += 1
-                    open_ += not any(hits(self.model.points[i], look, t) for t in triangles)
+                    open_ += not sight.crossed(self.model.points[i], beyond=0.0)
         return open_ / total
 
 
@@ -374,10 +373,12 @@ def lines_to(model, places, eye, look, step=0.0005):
     sight.boxes = [box for box in sight.boxes if box[0] <= high and box[1] >= low and box[2] <= up and box[3] >= down]          # what may hide it
     long, tall = (math.sqrt(dot(axis, axis)) for axis in (sight.u, sight.v))
     for i in range(int((high - low) / long / step) + 1):
+        across = (low / long + (i + 0.31) * step) / long
+        mine_here, all_here = of_eye.column(across * long * long), sight.column(across * long * long)
         for j in range(int((up - down) / tall / step) + 1):
-            u, v = (low / long + (i + 0.31) * step) / long, (down / tall + (j + 0.17) * step) / tall
+            u, v = across, (down / tall + (j + 0.17) * step) / tall
             start = tuple(u * sight.u[k] + v * sight.v[k] + (dot(seat, look) + 0.3) * look[k] for k in range(3))
-            first = min(sight.crossed(start), default=None) if of_eye.crossed(start) else None
+            first = min(sight.crossed(start, all_here), default=None) if of_eye.crossed(start, mine_here) else None
             if first and mine[first[1]]:
                 yield front[first[1]][0], tuple(p + first[0] * b for p, b in zip(start, back))
 
@@ -612,9 +613,9 @@ class Eyelids(unittest.TestCase):
                 every = [*eyes.model.points, *samples]
                 under = depth(every, range(len(eyes.model.points), len(every)), eyes.head_faces)
                 box = [(min(p[k] for p in samples) - 0.005, max(p[k] for p in samples) + 0.005) for k in range(3)]
-                near = [t for t in ([eyes.model.points[i] for i in f] for f in eyes.head_faces)
-                        if all(min(p[k] for p in t) < most and max(p[k] for p in t) > least for k, (least, most) in enumerate(box))]
-                high = max(min(_nearest(p, *t) for t in near) for p in samples)
+                near = boxed([t for t in ([eyes.model.points[i] for i in f] for f in eyes.head_faces)
+                              if all(min(p[k] for p in t) < most and max(p[k] for p in t) > least for k, (least, most) in enumerate(box))])
+                high = max(nearest(p, near) for p in samples)
                 with self.subTest(aid, bone=bone):
                     self.assertFalse(under, "the lid sinks into the head")
                     self.assertLessEqual(high, SHELL, "the lid stands off the face")
