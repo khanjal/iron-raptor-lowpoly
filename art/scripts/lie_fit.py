@@ -645,7 +645,7 @@ class Fit:
         up = np.flatnonzero(self.behind_place & ~self.is_hair & (was[:, 1] > edge + .02) & (was[:, 2] < surface + .009) & (at[:, 2] > surface + .004))
         self._rows(k, self.corner[up], self.part[up], np.tile((0.0, 0.0, 1.0), (len(up), 1)), np.full(len(up), surface + .002), 15.0, out)
 
-        self._shown_on_bed(k, at, out)
+        self._shown_on_bed(k, out)
 
     def _lowest(self):
         """How high each point of the cloth is to be over the bed where nothing hides it: a cape on it, a gown a little in it as the body is."""
@@ -669,7 +669,7 @@ class Fit:
         most = np.where(self.cape[mine], MOST_ASKED, GOWN_ASKED)
         self.bare[k, mine] = np.minimum(np.maximum(self.bare[k, mine] * 1.8, ASKED[1]), most)
 
-    def _shown_on_bed(self, k, at, out):
+    def _shown_on_bed(self, k, out):
         """Hold what _sunk found on the bed."""
         mine = np.flatnonzero(self.bare[k])
         z, want = self.x[k][mine, 2], self._lowest()[mine]
@@ -716,32 +716,8 @@ class Fit:
         self._rows(k, corner, two, way, self.wanted[k], self.stiff * (1.0 + 6.0 * np.clip((drawn - .025) / .02, 0.0, 1.0) + torn), out)
         turned = np.einsum("vij,vj->vi", self.blend[k], self.out)
         self._lies(k, x, out)
-        own = ~self.carried[self.on_cloth[0]] if len(self.on_cloth[0]) else slice(0)
-        i, corner, part, apart = (v[own] for v in self.on_cloth)
-        if len(i):
-            way = turned[i]
-            now = ((x[i] - np.einsum(PLACE, part, x[corner])) * way).sum(axis=1)
-            front = self.hair[i] & ~self.behind[i]
-            hair = self.hair[i]
-            walls = ~hair & (self.cape[i] == self.cape[corner[:, 0]]) & (np.abs(apart) < .016) & (not self.layered)       # the two walls of one cloth
-            most = np.where(walls, .001, np.where(self.layered & ~hair, .06, np.where(front, .001, .006)))              # a cape may come away from the gown under it for a while
-            want = np.clip(now, apart - .002, apart + most)
-            four = np.c_[i, corner]
-            shares = np.c_[np.ones(len(i)), -part]
-            pull = np.einsum("pcij,pi->pcj", self.blend[k][four], way) * shares[..., None]
-            start = np.einsum("pc,pcd,pd->p", shares, self.base[k][four], way)
-            laid = not self.layered and not len(self.under_back) and LAID[self.keys[k][0]](self.keys[k][1])
-            if self.layered or laid:                                           # the two walls of a cape or of hair go together, or it turns inside out
-                on = (hair == self.hair[corner[:, 0]]) & (self.cape[i] == self.cape[corner[:, 0]]) & (np.abs(apart) < .03) & (hair | self.cape[i] | self.ends | laid)
-                for axis in np.eye(3):
-                    self.fours.append((k * len(self.free) + four[on], shares[on][..., None] * axis, np.zeros(on.sum()), np.where((hair | self.cape[i])[on], 10.0, 8.0 if laid else 1.0)))
-            self.fours.append((k * len(self.free) + four, pull, want - start, np.where(walls, 6.0, np.where(front, 4.0, 2.0))))
-        if len(self.slit):                                            # a slit stays as wide as the bones have it
-            shares = np.tile((-1.0, 1.0), (len(self.slit), 1))
-            for axis in np.eye(3):
-                pull = np.einsum("pcij,i->pcj", self.blend[k][self.slit], axis) * shares[..., None]
-                self.fours.append((k * len(self.free) + np.c_[self.slit, self.slit], np.concatenate((pull, np.zeros_like(pull)), axis=1),
-                                   np.zeros(len(shares)), np.full(len(shares), 10.0)))
+        self._layers_kept(k, x, turned)
+        self._slit_kept(k)
         i, corner, part, apart = self.on_body
         if len(i):
             way = turned[i]
@@ -750,6 +726,40 @@ class Fit:
             most = np.where(self.hair[i], np.minimum(apart, .006) + .002, 9.0)
             want = np.clip(now, np.minimum(apart, .012) - .001, most)
             self._rows(k, np.c_[i, i, i], np.tile((1.0, 0.0, 0.0), (len(i), 1)), way, want + under, np.where(self.hair[i], 5.0, 1.0), out)
+
+    def _layers_kept(self, k, x, turned):
+        """What lies on cloth stays as far over it as it is at rest, and the two walls of one cloth stay together."""
+        own = ~self.carried[self.on_cloth[0]] if len(self.on_cloth[0]) else slice(0)
+        i, corner, part, apart = (v[own] for v in self.on_cloth)
+        if not len(i):
+            return
+        way = turned[i]
+        now = ((x[i] - np.einsum(PLACE, part, x[corner])) * way).sum(axis=1)
+        front = self.hair[i] & ~self.behind[i]
+        hair = self.hair[i]
+        walls = ~hair & (self.cape[i] == self.cape[corner[:, 0]]) & (np.abs(apart) < .016) & (not self.layered)       # the two walls of one cloth
+        most = np.where(walls, .001, np.where(self.layered & ~hair, .06, np.where(front, .001, .006)))              # a cape may come away from the gown under it for a while
+        want = np.clip(now, apart - .002, apart + most)
+        four = np.c_[i, corner]
+        shares = np.c_[np.ones(len(i)), -part]
+        pull = np.einsum("pcij,pi->pcj", self.blend[k][four], way) * shares[..., None]
+        start = np.einsum("pc,pcd,pd->p", shares, self.base[k][four], way)
+        laid = not self.layered and not len(self.under_back) and LAID[self.keys[k][0]](self.keys[k][1])
+        if self.layered or laid:                                           # the two walls of a cape or of hair go together, or it turns inside out
+            on = (hair == self.hair[corner[:, 0]]) & (self.cape[i] == self.cape[corner[:, 0]]) & (np.abs(apart) < .03) & (hair | self.cape[i] | self.ends | laid)
+            for axis in np.eye(3):
+                self.fours.append((k * len(self.free) + four[on], shares[on][..., None] * axis, np.zeros(on.sum()), np.where((hair | self.cape[i])[on], 10.0, 8.0 if laid else 1.0)))
+        self.fours.append((k * len(self.free) + four, pull, want - start, np.where(walls, 6.0, np.where(front, 4.0, 2.0))))
+
+    def _slit_kept(self, k):
+        """A slit stays as wide as the bones have it."""
+        if not len(self.slit):
+            return
+        shares = np.tile((-1.0, 1.0), (len(self.slit), 1))
+        for axis in np.eye(3):
+            pull = np.einsum("pcij,i->pcj", self.blend[k][self.slit], axis) * shares[..., None]
+            self.fours.append((k * len(self.free) + np.c_[self.slit, self.slit], np.concatenate((pull, np.zeros_like(pull)), axis=1),
+                               np.zeros(len(shares)), np.full(len(shares), 10.0)))
 
     # ---------------------------------------------------------------------------------------------------------------- the fitting
 
