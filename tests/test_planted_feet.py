@@ -68,12 +68,16 @@ def depth(points, inner, triangles):
     solid = [tuple(points[i] for i in f) for f in triangles]
     low = [min(p[k] for t in solid for p in t) for k in range(3)]
     high = [max(p[k] for t in solid for p in t) for k in range(3)]
+    # a line along x meets only a triangle whose own box, seen along x, holds it
+    boxes = [(min(t[0][1], t[1][1], t[2][1]) - 1e-9, max(t[0][1], t[1][1], t[2][1]) + 1e-9,
+              min(t[0][2], t[1][2], t[2][2]) - 1e-9, max(t[0][2], t[1][2], t[2][2]) + 1e-9, t) for t in solid]
     out = {}
     for i in inner:
         p = points[i]
         if any(not low[k] <= p[k] <= high[k] for k in range(3)):
             continue
-        hits = [x for x in (crossing(p, *t) for t in solid) if x is not None]
+        y, z = p[1], p[2]
+        hits = [x for x in (crossing(p, *t) for y0, y1, z0, z1, t in boxes if y0 <= y <= y1 and z0 <= z <= z1) if x is not None]
         left, right = [p[0] - x for x in hits if x < p[0]], [x - p[0] for x in hits if x > p[0]]
         if len(left) % 2 and len(right) % 2:
             out[i] = min(min(left), min(right))
