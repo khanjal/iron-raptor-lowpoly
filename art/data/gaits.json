@@ -1,5 +1,5 @@
 {
-  "_about": "The ground speed each moving clip is made for (m/s in the model's own units) and the seconds one loop (two steps) takes. Move a character at this speed while the clip plays at its own rate and its planted feet do not slide. tools/make_manifest.py puts it on the model's entry as `gaits`; tests/test_alien_playable.py measures it in the GLB. The `_people` entry holds the speeds of the clips every person shares, for one at scale 1; each person's own speed is that times its size. `_carriage` holds how one person carries itself in those clips: `stoop` degrees of an old back bent over, `stride` the share of the usual step it takes (its speeds are that share too), `girth` metres a broad one holds its wrists further out in a crouch (its elbows too, with a crate) and its arms in a run.",
+  "_about": "The ground speed each moving clip is made for (m/s in the model's own units) and the seconds one loop (two steps) takes. Move a character at this speed while the clip plays at its own rate and its planted feet do not slide. tools/make_manifest.py puts it on the model's entry as `gaits`; tests/test_alien_playable.py and tests/test_cat_run.py measure it in the GLB. The `_people` entry holds the speeds of the clips every person shares, for one at scale 1; each person's own speed is that times its size. `_carriage` holds how one person carries itself in those clips: `stoop` degrees of an old back bent over, `stride` the share of the usual step it takes (its speeds are that share too), `girth` metres a broad one holds its wrists further out in a crouch (its elbows too, with a crate) and its arms in a run.",
   "GA_Insectoid_01": {
     "Walk": {"speed": 0.68, "seconds": 1.3333},
     "Run": {"speed": 4.79, "seconds": 0.6667},
@@ -16,6 +16,14 @@
   "GN_Goat_faceted_01": {"Run": {"speed": 5.08, "seconds": 0.3833}},
   "GN_Sheep_faceted_01": {"Run": {"speed": 4.52, "seconds": 0.3833}},
   "GN_Pig_faceted_01": {"Run": {"speed": 4.48, "seconds": 0.3333}},
+  "GN_CatBlack_faceted_01": {"Walk": {"speed": 0.271, "seconds": 0.7}, "Run": {"speed": 3.5, "seconds": 0.2667}},
+  "GN_CatCalico_faceted_01": {"Walk": {"speed": 0.271, "seconds": 0.7}, "Run": {"speed": 3.5, "seconds": 0.2667}},
+  "GN_CatGrey_faceted_01": {"Walk": {"speed": 0.271, "seconds": 0.7}, "Run": {"speed": 3.5, "seconds": 0.2667}},
+  "GN_CatKitten_faceted_01": {"Walk": {"speed": 0.158, "seconds": 0.6667}, "Run": {"speed": 2.4, "seconds": 0.2}},
+  "GN_CatOrange_faceted_01": {"Walk": {"speed": 0.271, "seconds": 0.7}, "Run": {"speed": 3.5, "seconds": 0.2667}},
+  "GN_CatSiamese_faceted_01": {"Walk": {"speed": 0.285, "seconds": 0.7}, "Run": {"speed": 3.5, "seconds": 0.2667}},
+  "GN_CatTabby_faceted_01": {"Walk": {"speed": 0.271, "seconds": 0.7}, "Run": {"speed": 3.5, "seconds": 0.2667}},
+  "GN_CatTuxedo_faceted_01": {"Walk": {"speed": 0.271, "seconds": 0.7}, "Run": {"speed": 3.5, "seconds": 0.2667}},
   "GN_ChickenHen_faceted_01": {"Walk": {"speed": 0.35, "seconds": 0.4167}},
   "_people": {"Walk": 1.8, "WalkFast": 2.4, "Jog": 2.7, "PlayerWalk": 3.5, "Run": 4.8, "Sprint": 6.2, "CrouchWalk": 1.8, "CarryWalk": 1.8},
   "_carriage": {"GP_Reptilian_02": {"girth": 0.06}, "GP_Reptilian_05": {"stoop": 22.0, "stride": 0.74}}

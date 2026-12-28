@@ -143,6 +143,30 @@ For the campground at night. The models are unchanged; only clips are added (`ar
 
 Not done: jaws do not move; no lying down.
 
+## The cats' Run (2026-12-28)
+
+For a cat that flees. The models and their other clips are unchanged (`art/scripts/cat_run_moves.py`, keyed by `clips_cat_run.py`).
+
+| | Grown cats (seven) | Kitten |
+| --- | --- | --- |
+| Speed over the ground | 3.5 m/s | 2.4 m/s: the grown cats' times the square root of the leg's length (0.10 against 0.20 m) gives 2.5; rounded down so that a stride is a whole number of keys |
+| Stride | 0.93 m in 0.267 s, 3.75 a second | 0.48 m in 0.2 s, 5 a second |
+| A paw on the ground | a fifth of the stride, 53 ms | the same share, 40 ms |
+
+Order: left hind and right hind a moment apart, a short flight stretched out, right fore, left fore, a flight gathered with the back round and the hind paws passing outside the forepaws. The forepaw on the other side lands first (a rotary gallop).
+
+What it is based on (read as abstracts or summaries, not in full):
+
+- Cats gallop on a treadmill at 2.25 and 4.0 m/s, in the rotary and in the transverse form (J. L. Smith and others, *Exp. Brain Res.* 94, 1993, 308-322): 3.5 m/s is a gallop, and either order is right.
+- The lower back adds much to the step in a gallop and a half-bound, little in a walk or trot (A. W. English, *J. Morphol.*, 1980).
+- The back is roundest from the last third of the hind legs' swing to their landing and most stretched just after they leave the ground (small mammals: *J. Exp. Biol.* 209, 2006, 3925).
+- Within a gallop the strides get longer, hardly quicker; small animals take more of them (Heglund and Taylor, *J. Exp. Biol.* 138, 1988, 301-318).
+- On the ground a paw stays shorter the faster the cat goes (Halbertsma, *The stride cycle of the cat*, 1983).
+
+**Not found:** measured stride rates or shares on the ground for a cat at just this speed. 3.75 strides a second and a fifth are chosen from the above and from what the rig's legs reach.
+
+**Where the rig limits it:** a foreleg has no elbow, so it reaches less far ahead in the stretched flight than a real cat's, and folds only at the wrist; the hind paws stay flat until they leave the ground.
+
 ## Golden hamster (`GN_Hamster_01`, the school's science room)
 
 A Syrian hamster, 13 cm nose to tail tip, 7 cm high, 7 cm wide (`species_small.py`: drawn four times that size, shrunk once its clips are keyed). Idle and Walk (about 6 cm/s).

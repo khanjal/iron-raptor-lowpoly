@@ -83,7 +83,7 @@ class FoxRest(whole.CatRest):
     def check_asleep_the_upper_hind_paw_lies_on_the_lower_leg(self, fox):
         points = fox.measure("Sleep")["first"]
         under = [[points[i] for i in face] for face in fox.limbs["RH"]]
-        self.assertLessEqual(min(catrest._to_skin(points[i], under) for i in fox.led["HindFoot_L"]), ON)
+        self.assertLessEqual(min(catrest.to_skin(points[i], under) for i in fox.led["HindFoot_L"]), ON)
 
 
 class BrokenClips(unittest.TestCase):
