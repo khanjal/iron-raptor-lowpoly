@@ -8,7 +8,9 @@ flat faces and each piece has the colour of the face under it and is lit as that
 
 e["roll"], from the animal's drawing: deep, how far behind the eye's seat the line lies (cm); turn, the degrees that shut it; back, cm it is set back besides
 while open (it comes forward as "ahead" does, see pet_lids); sunk, how far the lash line lies towards the lid's own edge (1: on it; 0, if not said: as LINE has
-it)."""
+it). Three more, for an eye the head falls away behind, where the lid would come out beside the eye before it is over it: out, how far outward of its place
+the line lies (cm; the lid then turns further, close over the top of the eye); gap, how far the lid clears the eye besides CLEAR (cm); plain, the whole lid
+has the fur's colour, where scraps of a marking at its edge would show as splinters on its way."""
 
 import math
 
@@ -47,6 +49,7 @@ class Roll:
         rim = e.get("rim", 0.35)
         self.wide, self.high, self.deep = e["w"] + rim, e["h"] + rim, e["roll"]["deep"]
         self.sunk = e["roll"].get("sunk", 0.0)
+        self.gap = e["roll"].get("gap", 0.0)
         self.x = [x * self.wide for x, _ in COLUMNS]
         self.low = [-z * self.high for _, z in COLUMNS]
         self.standing = [(i, k / STEPS, *seen) for i, (a, b) in enumerate(zip(self.x, self.x[1:])) for k in range(STEPS + 1)
@@ -83,7 +86,7 @@ class Roll:
 
     def _radii(self):
         """The radius at each column: just under the skin, then raised until the lid stands clear of the eye and bulges nowhere inwards."""
-        gap = CLEAR * self.high
+        gap = CLEAR * self.high + self.gap
         samples = [(i, t, math.hypot(z, out + self.deep)) for i, t, z, out in self.standing if z < BROW * self.high]
         radii = [max([r + gap for i, t, r in samples if i + t == k] + [self.deep + self.skin(x, 0.5 * self.low[k]) - UNDER]) for k, x in enumerate(self.x)]
         for _ in range(60):
@@ -128,7 +131,7 @@ class Roll:
         """Raise the lid where its flat faces, which lie a little inside the round surface, would let the eye through."""
         for _ in range(20):
             for i, t, z, out in self.standing:
-                short = out + 1.2 * CLEAR * self.high - self.flat(self.x[i] * (1 - t) + self.x[i + 1] * t, z)
+                short = out + 1.2 * CLEAR * self.high + self.gap - self.flat(self.x[i] * (1 - t) + self.x[i + 1] * t, z)
                 if short > 0.0 and self.low[4] < z:
                     _raise(self.radius, i, t, short)
 
@@ -139,7 +142,7 @@ class Roll:
             for i, t, z, out in self.standing:
                 middle, top = (v[i] * (1 - t) + v[i + 1] * t for v in self.lines[3:])
                 share = min(1.0, (z - middle) / (top - middle))
-                short = out + 0.5 * CLEAR * self.high - self.lid(self.x[i] * (1 - t) + self.x[i + 1] * t, z) - share * (lifts[i] * (1 - t) + lifts[i + 1] * t)
+                short = out + 0.5 * CLEAR * self.high + self.gap - self.lid(self.x[i] * (1 - t) + self.x[i + 1] * t, z) - share * (lifts[i] * (1 - t) + lifts[i + 1] * t)
                 if short > 0.0 and share > 0.0 and z >= BROW * self.high:
                     _raise(lifts, i, t, short / share)
                 elif short > 0.0 and share > 0.0:                     # here the surface of revolution clears the eye by itself
@@ -274,9 +277,9 @@ def _light(me, looks):
     me.normals_split_custom_set([looks[poly.index][:] for poly in me.polygons for _ in poly.loop_indices])
 
 
-def _colour(face, lash):
+def _colour(face, lash, plain=None):
     row, _, colour = face
-    return lash if row else colour
+    return lash if row else plain or colour
 
 
 def _open(bm, roll, skin, opened, turned):
@@ -299,9 +302,10 @@ def make(ctx, seats, e, fur, eyeballs):
     side, _ = pet_lids._axes(n)
     roll = Roll(at, n, side, e, [_tree(head, flip) for flip in (False, True)], [_tree(o.data, flip) for o in eyeballs for flip in (False, True)])
     skin = _Skin(roll, _faces(head, at, n))
-    lash = pet_lids._lash(fur[1], e)
+    lash, plain = pet_lids._lash(fur[1], e), fur[1] if how.get("plain") else None
     undone = Matrix.Rotation(math.radians(-how["turn"]), 3, side)
-    hinge, back = at - n * roll.deep * CM, n * how["back"] * CM
+    out = n * how.get("out", 0.0) * CM
+    hinge, back = at - n * roll.deep * CM + out, n * how["back"] * CM
     for s, name in pet_lids.NAMES.items():
         turns = (lambda v: v) if s > 0 else pet_lids._mirror
         made = []
@@ -312,7 +316,7 @@ def make(ctx, seats, e, fur, eyeballs):
             if s < 0:
                 bmesh.ops.reverse_faces(bm, faces=bm.faces[:])
 
-        pet_lids.lid_bone(ctx.rig, name, turns(hinge - back), turns(at - back), turns(n))
+        pet_lids.lid_bone(ctx.rig, name, turns(hinge - back), turns(at - back + out), turns(n))
         pet_lids._note(ctx.rig, how["turn"], how["back"] * CM, "ahead")
-        obj = ctx.make(name, build, lambda _centre, _normal, left=iter(made): _colour(next(left), lash), [name], sub=0, smooth=False)
+        obj = ctx.make(name, build, lambda _centre, _normal, left=iter(made): _colour(next(left), lash, plain), [name], sub=0, smooth=False)
         _light(obj.data, [normal for _, normal, _ in made])

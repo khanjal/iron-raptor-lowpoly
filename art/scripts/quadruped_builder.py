@@ -27,6 +27,7 @@ import collie_marks
 import common
 import leg_weld
 import quadruped_rig
+import under_coat
 
 LAST_PARTS = {}                  # the parts of the last animal built (see the end of build)
 LAST_OPTIONS = {}                # of those, the option choices: part name -> (group, choice, default)
@@ -287,6 +288,18 @@ def _make_leg(ctx, sp, st, kind, s):
         _pin_paw(obj, max(0.6 * sp[kind]["profile"][sp[kind]["joints"][1]][0], 0.022 / sp.get("scale", 1.0)), bones[2])
 
 
+def _finish_coat(mesh, sp):
+    """What is done to the colours of the joined animal: a pattern cut in, its hidden side painted, its UVs moved a hair."""
+    if "marks" in sp:
+        collie_marks.apply(mesh, *sp["marks"])
+    if "bib" in sp:
+        under_coat.straighten(mesh, *sp["bib"])
+    if "under_coat" in sp:
+        print("under the coat: %d faces painted, %d left" % under_coat.paint(mesh, sp["under_coat"]))
+    if sp.get("uv_jitter"):
+        _jitter_uvs(mesh)
+
+
 def build(sp, style="smooth", rig_name=None):
     """Build the species in the given style; returns (mesh object, rig object). Exports nothing."""
     st = STYLES[style]
@@ -324,17 +337,14 @@ def build(sp, style="smooth", rig_name=None):
 
     _record_parts(name, parts + options)
     seam = [v.co.copy() for o in parts if sp.get("weld") and "_leg_" in o.name for v in o.data.vertices[:8]]
-    if "marks" in sp:
+    if "marks" in sp or "under_coat" in sp:
         collie_marks.tag(parts)
     mesh = common.join(parts, name)
     if seam:
         leg_weld.close_seams(mesh, seam)
     mesh.location = (0, 0, 0)
     quadruped_rig.bind(mesh, rig)
-    if "marks" in sp:
-        collie_marks.apply(mesh, *sp["marks"])
-    if sp.get("uv_jitter"):
-        _jitter_uvs(mesh)
+    _finish_coat(mesh, sp)
     for o in options:                                                               # each option choice skinned on its own, beside the joined animal
         quadruped_rig.bind(o, rig)
     if not math.isclose(sp.get("scale", 1.0), 1.0):                                 # the drawn animal scaled to its real size (the wildlife, the fawn)
