@@ -109569,16 +109569,11 @@
     "CarryWalk",
     "CarryOne",
     "SitDown",
-    "StandUp",
-    "LieDown",
-    "Sleep",
-    "GetUp"
+    "StandUp"
    ],
    "once": [
     "SitDown",
-    "StandUp",
-    "LieDown",
-    "GetUp"
+    "StandUp"
    ],
    "gaits": {
     "Walk": {

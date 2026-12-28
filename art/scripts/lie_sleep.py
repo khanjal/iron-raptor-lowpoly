@@ -416,6 +416,7 @@ def _cuff(body):
     return radius if radius > CUFF else 0.0
 
 
+ROOT_OF_ARM, UPPER_INSIDE = .09, .015      # metres of an upper arm from the shoulder that are in the body on anyone, and that the rest may be in the ribs
 IN_WORN = .008                  # metres of a resting hand that may be under what is worn over hip and thigh
 
 
@@ -435,11 +436,20 @@ def _hand_hits(person, placed, trunk, skirt, hits):
     return hits
 
 
+def _upper_in(arm, top, wrist, hand, sides, ribs):
+    """What it costs, for each way the elbow may point, that the upper arm and what is worn on it is in the ribs."""
+    far = np.linalg.norm(arm.body.points[arm.upper] - arm.body.heads[arm.bones[0]], axis=1) > ROOT_OF_ARM
+    high = tried_all(arm, top, np.broadcast_to(wrist, sides.shape), hand, sides)[1][:, far]
+    deep = lie_body.inside(high.reshape(-1, 3), ribs).reshape(len(sides), -1).max(axis=1)
+    return over(deep, UPPER_INSIDE)
+
+
 def _left_on_bed(person, posed, points):
     """The left arm beside the body: palm down on the mattress, forearm and elbow resting on it, clear of the hip."""
     arm = person.arms[0]
     top = person.body.head_of(posed, "upperarm_l")
     trunk = _trunk_of(person, points)[1]
+    ribs = points[person.body.faces_of(0, "pelvis", "spine")]
     skirt = points[person.body.faces[person.body.cloth[person.body.faces].all(axis=1)]]
     best = None
     for out in (4.0, 10.0, 16.0, 22.0):
@@ -459,6 +469,8 @@ def _left_on_bed(person, posed, points):
                 low = np.minimum(fore, high) - (SURFACE - SINK)
                 cost = (over(deep, INSIDE) + 4 * over(np.full(len(sides), hits), INSIDE) + (np.clip(-low, 0, None) / .003) ** 2 + (np.clip(low, 0, None) / .007) ** 2
                         + (np.clip(high - SURFACE, 0, None) / .03) ** 2 + over(swing, WRIST) + over(twist, TWIST) + wide * 1.5 + abs(far - .91) * 2)
+                if person.body.keeps_out:
+                    cost = cost + _upper_in(arm, top, wrist, hand, sides, ribs)
                 k = int(cost.argmin())
                 if best is None or cost[k] < best[0]:
                     best = cost[k], wrist, hand, sides[k], digits, (deep[k], hits, fore[k] - SURFACE, high[k] - SURFACE, swing[k], twist[k])

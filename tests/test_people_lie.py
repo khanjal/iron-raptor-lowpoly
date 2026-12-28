@@ -21,12 +21,12 @@ from test_people_transitions import buried, grid, sorted_into_cells, top_over  #
 FOLDER = os.environ.get("LOWPOLY_PEOPLE_GLB")
 CLIPS = ("LieDown", "Sleep", "GetUp")
 SLEEPERS = tuple(f"GP_{who}_01" for who in ("Farmer", "FarmerSpouse", "FarmerKid", "Sheriff", "Waitress", "Grandparent", "Worker", "Deputy", "FbiAgent",
-                                             "FbiAgentF", "Mib")) + tuple(f"GP_Nordic_0{n}" for n in range(1, 10) if n != 7)          # 07 does not lie down yet (NOTES.md)
+                                             "FbiAgentF", "Mib")) + tuple(f"GP_Nordic_0{n}" for n in range(1, 10) if n not in (5, 7))          # 05 and 07 do not lie down yet (NOTES.md)
 SPOTS = grid(8)
-# The Nordics' capes and the backs of their coats and gowns are loose cloth with one shape for lying: sitting on a bed's side they go into the mattress,
-# where nobody can see them (behind the body and under the top of the bed, which is all that is measured here). Everything else keeps the limits above.
-BACK_CLOTH = tuple(f"GP_Nordic_0{n}" for n in range(1, 10) if n != 7)
-BACK_ASLEEP, BACK_MOVING = .025, .080           # metres such cloth may be in the mattress
+# The Nordics' capes and the backs of their coats and gowns are loose cloth: moving, they are held where they can be seen, beside the body
+# (test_people_lie_sheet.py), and asleep no part of them is deeper in the mattress than this, under the body either.
+BACK_CLOTH = tuple(f"GP_Nordic_0{n}" for n in range(1, 10) if n not in (5, 7))
+BACK_ASLEEP = .025              # metres
 SKIRTS = ("GP_FarmerSpouse_01", "GP_Waitress_01", "GP_Nordic_04", "GP_Nordic_09")
 DATA = ROOT / "art" / "data" / "lie_moves.json"
 SINK = .0155                    # metres a body, an arm or a leg may be in the mattress: a soft one gives more than this
@@ -253,7 +253,7 @@ class Sleeping(unittest.TestCase):
                             top = bed_top(self.facts[who], point, part == "head")
                             if top is not None and top - point[1] > deepest[part][0]:
                                 deepest[part] = (top - point[1], key)
-                    limits = {"head": GIVE, "body": THICK if n else SINK, "back cloth": BACK_ASLEEP if clip == "Sleep" else BACK_MOVING}
+                    limits = {"head": GIVE, "body": THICK if n else SINK, "back cloth": BACK_ASLEEP if clip == "Sleep" else math.inf}
                     for part, (depth, key) in deepest.items():
                         with self.subTest(who=who, clip=clip, outfit=n, part=part, key=key):
                             self.assertLess(depth, limits[part])

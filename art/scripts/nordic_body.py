@@ -692,7 +692,7 @@ def draw(who=Who()):
 CAST = {"nordic": (PID, HEIGHT, draw)}          # the keys of catalog.BUILD["people"] that this file builds
 
 
-AWAKE = ("GP_Nordic_07",)          # does not lie down yet: a gown, a cape and long hair together are not solved (NOTES.md)
+AWAKE = ("GP_Nordic_05", "GP_Nordic_07")          # do not lie down yet: a long cape with an arm coming out from under it, and a gown, a cape and long hair together (NOTES.md)
 
 
 def assemble(key, coll, cast=None):

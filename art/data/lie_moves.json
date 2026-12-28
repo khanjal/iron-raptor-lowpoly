@@ -261,27 +261,6 @@
   "shape": "Lying",
   "open_front": true
  },
- "GP_Nordic_05": {
-  "surface": 0.45,
-  "pillow": 0.08,
-  "edge": 0.2,
-  "lie": 0.2,
-  "head": 0.788,
-  "feet": 0.93,
-  "top": 0.928,
-  "length": 1.858,
-  "cover": {
-   "hip": 0.229,
-   "shoulder": 0.237,
-   "feet": 0.258,
-   "all": 0.258,
-   "width": [
-    0.354,
-    0.386
-   ]
-  },
-  "shape": "Lying"
- },
  "GP_Nordic_06": {
   "surface": 0.45,
   "pillow": 0.08,
@@ -297,7 +276,7 @@
    "feet": 0.339,
    "all": 0.4,
    "width": [
-    0.483,
+    0.544,
     0.475
    ]
   },
@@ -334,10 +313,10 @@
   "top": 0.948,
   "length": 1.873,
   "cover": {
-   "hip": 0.302,
+   "hip": 0.301,
    "shoulder": 0.276,
    "feet": 0.239,
-   "all": 0.302,
+   "all": 0.301,
    "width": [
     0.445,
     0.378

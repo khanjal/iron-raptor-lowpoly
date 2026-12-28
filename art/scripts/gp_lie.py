@@ -42,6 +42,7 @@ DATA = common.REPO / "art" / "data" / "lie_moves.json"
 RECIPES = common.REPO / "art" / "data" / "lie_recipes.json"     # per model id and move: the trial and the planted hand that the search found
 SEARCH = "LIE_SEARCH"           # set in the environment (build_site_assets.py --search-lie), the recipes are searched for anew
 LAYERED = ("GP_Nordic_08", "GP_Nordic_09")          # whose cape and hair, or coat, take the closer fit of lie_fit.py
+ARM_KEPT_OUT = ("GP_Nordic_03", "GP_Nordic_06")     # with nothing that hangs to be fitted, but an upper arm (06: and its armour) that goes into the ribs
 SOLVED = {}                     # {rig name: Solved}: worked out once a rig, asked for at every key
 
 
@@ -53,6 +54,7 @@ class Solved:
         self.mark = rig.as_pointer()
         self.who = rig.name.split("_Rig")[0]
         self.person = person(rig, gp)
+        self.person.body.keeps_out = self.who in ARM_KEPT_OUT
         self.lie = lie_sleep.sleeping(self.person)
         self.moves = {}
         body = self.person.body
@@ -110,7 +112,7 @@ class Solved:
                 print(f"{self.who} {name}: no recorded recipe, searching for one (slow)", flush=True)
             began = time.time()
             self.moves[name], found = lie_moves.move(self.person, name, self.lie, self.asleep(), kept)
-            if self.person.body.loose.any() and lie_fit.needed(self.person.body):
+            if self.person.body.keeps_out or self.person.body.loose.any() and lie_fit.needed(self.person.body):
                 self.moves[name], swung = lie_elbow.clear(self.person.body, self.moves[name], lie_sleep.SURFACE, self.person.edge, self.moves[name][0 if name == "LieDown" else -1])
                 print(f"{self.who} {name}: the elbow is swung by {swung.min():.0f} to {swung.max():.0f} degrees", flush=True)
             print(f"{self.who} {name}: {'made from its recipe' if kept else 'searched'} in {time.time() - began:.0f} s", flush=True)
@@ -208,8 +210,9 @@ def bed_shapes(rig, name, times, gp):
     if not any("lie_hair" in obj for obj in clip_kit._meshes(rig)):
         return {}
     seconds = SECONDS.get(name, 0.0)
+    who = solved(rig, gp)
     keyed = [lie_fit.curves(name, t * seconds) for t in times]
-    return {shape: [on[shape] for on in keyed] for shape in solved(rig, gp).beds}
+    return {shape: [on[shape] for on in keyed] for shape in who.beds}
 
 
 def turns_of(rig):

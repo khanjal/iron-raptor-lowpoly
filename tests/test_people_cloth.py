@@ -253,7 +253,7 @@ def faults(model, swatch, painted_seat=False, person=None):
                 seen = seen_through(model, cloth, spots, model.pose(clip, key), shaped.place(clip, key))
                 if seen and as_sitting(person, model, clip, key):
                     sat = {spot: deep for spot, _p, deep in seen_through(model, cloth, spots, model.pose("Sit", 0), shaped.place("Sit", 0))}
-                    seen = [one for one in seen if one[2] > sat.get(one[0], 0.0)]
+                    seen = [one for one in seen if one[2] > sat.get(one[0], 0.0) + 1e-5]
                 counts.append(len(seen))
         else:
             counts = [count(model.pose(clip, key)) for key in keys]

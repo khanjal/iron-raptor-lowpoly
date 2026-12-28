@@ -123,6 +123,7 @@ class Body:
         self.hair = np.zeros(len(points), dtype=bool)           # hair and cloth that nothing rests on: they give way (mark_loose, lie_cloth.py)
         self.loose = self.hair.copy()
         self.upright = points
+        self.keeps_out = False                                  # whether the upper arm, too, is kept out of the ribs (gp_lie.py)
 
     def mark_loose(self, hair, cloth, upright):
         """Which points are hair and which hanging cloth, and where all of them are when not pressed for sitting."""

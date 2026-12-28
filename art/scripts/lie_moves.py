@@ -675,6 +675,10 @@ def _jolts(person, poses, limb):
     at = np.array([body.pose(*pose).heads[[body.number[name] for name in limb[1:]]] for pose in poses])
     speed = np.linalg.norm(np.diff(at, axis=0), axis=2)
     out = np.zeros(len(poses))
+    if body.keeps_out or body.loose.any():                             # and of any place of its skin and what is worn on it: it may turn about its own length
+        skin = body.of(*limb[:2]) & ~body.loose & (body.mesh == 0)
+        on = np.array([body.skin(body.pose(*pose), skin) for pose in poses])
+        speed = np.concatenate((speed, np.linalg.norm(np.diff(on, axis=0), axis=2)), axis=1)
     out[1:-1] = np.abs(np.diff(speed, axis=0)).max(axis=1)
     return out
 

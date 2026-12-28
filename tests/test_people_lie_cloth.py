@@ -12,7 +12,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import glbrig  # noqa: E402
 from shapekeys import moved_points  # noqa: E402
-from test_people_lie import BACK_ASLEEP, BACK_MOVING, CLIPS, DATA, Person, back_cloth, files  # noqa: E402
+from test_people_lie import BACK_ASLEEP, CLIPS, DATA, Person, back_cloth, files  # noqa: E402
 from test_people_transitions import grid, top_over  # noqa: E402
 
 WEARERS = ("GP_FarmerSpouse_01", "GP_Waitress_01", "GP_Nordic_04", "GP_Nordic_09")          # a skirt, a gown, a robe or a long coat
@@ -125,8 +125,8 @@ class Cloth:
                 for i in self.points:
                     p = points[i]
                     depth = facts["surface"] - p[1]
-                    if behind[i]:          # nobody sees it: it counts only past what it may, above what anything else may
-                        depth -= (BACK_ASLEEP if clip == "Sleep" else BACK_MOVING) - BELOW
+                    if behind[i]:          # under the body it counts only past what it may, above what anything else may
+                        depth = depth - BACK_ASLEEP + BELOW if clip == "Sleep" else 0.0             # moving: test_people_lie_sheet.py
                     if p[2] < facts["edge"] - .004 and depth > below[0]:
                         below = (depth, clip, key)
                 found = self.faced(clip, key)

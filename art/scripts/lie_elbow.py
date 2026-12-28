@@ -18,6 +18,8 @@ STILL = 9                       # keys at each end that stay as they are
 ROOT = .09                      # metres of the upper arm from the shoulder joint that are in the body on anyone
 FAST = .05                      # metres the elbow may go from one key looked at to the next at little cost
 EVEN = 3.0                      # keys the swing is evened out over
+NEAR = .005                     # metres deeper in a wide chest that cost as much as
+WIDER = 4.5                     # and where it is swung far round, past a wide chest
 
 
 def about(axis, angle):
@@ -46,7 +48,17 @@ class Leaning:
         self.gives = np.where(body.hair[self.hung[:, 0]], .012, .024) if len(faces) else np.zeros(0)      # a cape has more room to go round an arm
         self.room = .010 if len(faces) and not body.hair[faces].any(axis=1).all() else -.002              # over the bed: a cape lies there under the arm
         still = body.skin(body.pose(*seated))
-        self.sat = lie_body.inside(still[self.upper], still[self.trunk]).max()                       # a wide body sits with its arms in its sides
+        sat = lie_body.inside(still[self.upper], still[self.trunk])
+        self.sat = self._by_piece(sat) if body.keeps_out else sat.max()                       # a wide body sits with its arms in its sides
+
+    def _by_piece(self, sat):
+        """For each point of the upper arm the most that its piece is in the trunk sitting: armour on the shoulder overlaps the chest's, the arm does not."""
+        body, out = self.body, np.zeros(len(self.upper))
+        for piece in lie_body.pieces(body.points, body.faces[body.mesh_faces == 0]):
+            mine = np.isin(self.upper, piece)
+            if mine.any():
+                out[mine] = sat[mine].max()
+        return out
 
     def swung(self, pose, angle):
         """The pose with the elbow turned about the line from the shoulder to the wrist."""
@@ -70,7 +82,7 @@ class Leaning:
         posed = body.pose(turns, hips, {**{bone: slide for bone, slide in slides.items() if bone != DRAWN}, LYING: lying})
         points = body.skin(posed)
         out = (angle / 1.2) ** 2
-        out += (max(0.0, lie_body.inside(points[self.upper], points[self.trunk]).max() - self.sat) / .010) ** 2
+        out += (max(0.0, (lie_body.inside(points[self.upper], points[self.trunk]) - self.sat).max()) / (NEAR if self.body.keeps_out else .010)) ** 2
         for faces in (self.trunk, self.thigh):
             out += (max(0.0, lie_body.inside(points[self.fore], points[faces]).max() - .004) / .003) ** 2
         if len(self.hung):
@@ -102,8 +114,9 @@ def clear(body, poses, surface, edge, seated):
     for back in reversed(came):
         at.append(int(back[at[-1]]))
     swing = np.interp(np.arange(last + 1), keys, ANGLES[at[::-1]])
-    reach = np.arange(-int(3 * EVEN), int(3 * EVEN) + 1)
-    share = np.exp(-.5 * (reach / EVEN) ** 2)
+    even = WIDER if body.keeps_out else EVEN
+    reach = np.arange(-int(3 * even), int(3 * even) + 1)
+    share = np.exp(-.5 * (reach / even) ** 2)
     swing = np.convolve(np.pad(swing, len(reach) // 2, mode="edge"), share / share.sum(), mode="valid")
     swing *= np.clip(np.minimum(np.arange(last + 1), last - np.arange(last + 1)) / STILL, 0, 1)
     return [arm.swung(pose, float(angle)) for pose, angle in zip(poses, swing)], np.degrees(swing)

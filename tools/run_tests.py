@@ -24,7 +24,7 @@ SECONDS = {
     "test_dog_eyelids": 205, "test_planted_feet_rest": 170, "test_planted_feet": 170, "test_planted_feet_last": 170, "test_people_neck": 124,
     "test_people_cloth_coats": 117, "test_cat_rest": 60, "test_cat_rest_rest": 60, "test_people_transitions": 90, "test_dog_rest": 113, "test_farm_clips": 111,
     "test_people_lie": 110, "test_people_lie_rest": 110, "test_people_lie_third": 110, "test_people_lie_fourth": 110, "test_people_lie_last": 110,
-    "test_people_lie_hands": 60, "test_people_lie_shapes": 150, "test_people_hair_beds": 120, "test_people_hair_beds_rest": 120, "test_people_hair_beds_third": 120, "test_people_hair_beds_fourth": 125,
+    "test_people_lie_hands": 60, "test_people_lie_sheet": 80, "test_people_lie_lining": 40, "test_people_lie_skin": 100, "test_people_lie_skin_rest": 100, "test_people_lie_shapes": 150, "test_people_hair_beds": 120, "test_people_hair_beds_rest": 120, "test_people_hair_beds_third": 120, "test_people_hair_beds_fourth": 125,
     "test_people_hair_beds_last": 90,
     "test_people_eyelids": 110, "test_people_transitions_rest": 80, "test_people_transitions_last": 80, "test_people_cloth_coats_rest": 100, "test_shadow_fit": 85,
     "test_reptilian_ends": 76, "test_alien_signal": 75, "test_people_arms": 65, "test_food_glb": 63, "test_people_arms_rest": 61,

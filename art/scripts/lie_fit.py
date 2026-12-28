@@ -29,10 +29,15 @@ CALM = 1.0                      # how much more each round holds on to what the 
 BELOW = .10                     # metres under the neck's joint from which hair lies on the cloth behind it and not on a shoulder
 UPPER = .03                     # metres of cloth that lies on another layer at rest
 ASKED, MOST_ASKED = (20.0, 40.0), 800.0        # what a place found still through counts for at first (and in the closer fit), and at the most
+LAID = {"LieDown": lambda key: key >= 70, "Sleep": lambda key: True, "GetUp": lambda key: key <= 100}         # when a gown without long hair on it has its two walls held firmly together
+GOWN_ASKED = 120.0              # and at the most for a gown to come out of the bed, or it is pressed flat
 TOP = .10                       # metres from its top down that a cape stays on the shoulders
 IN_HAIR = .005                  # metres hair is in the body at the most by a way out that is believed: further, the way may go through an arm
 HELD = .006                     # cloth no further than this outside what is asked for is kept from sinking back
 GROUPS = {"legs": ("thigh", "calf", "foot", "ball"), "trunk": ("pelvis", "spine", "clavicle"), "neck": ("neck",), "arm_l": ("lowerarm_l",), "arm_r": ("lowerarm_r",)}
+
+
+LENGTH = {"LieDown": 3.0, "GetUp": 3.0}                         # seconds
 
 
 def ease(u):
@@ -42,8 +47,13 @@ def ease(u):
 
 PLACE = "pc,pcd->pd"            # shares of corners, the corners -> places
 SLIT = .03                      # metres between the two halves of a cape that is open down the back
-HOP = .0145                     # metres the cloth may be elsewhere as a move begins or ends than in the clip before or after it
-ENDS = "Bed0"                   # on where a move begins or ends sitting: for a coat with a leg through it as it is sat on
+HOP = .036                      # metres ENDS may move the cloth
+COMES, GOES = .21, {"LieDown": .25, "GetUp": .70}          # seconds from a move's sitting end in which it comes, and then goes
+ON_BED = .0055                  # metres over the bed that cloth lies which the body does not hide
+UNDER = .012                    # and how far a cape may be in it under the body, that is in it too
+IN_BED = .006                   # and how far a gown, that has its under side in the bed as the body has, may be in it
+HIDES = .15                     # metres over a place of cloth that the body hides it from
+ENDS = "Bed0"                   # on just after a move begins and just before it ends sitting: for a coat with a leg through it as it is sat on
 
 
 def names():
@@ -51,10 +61,11 @@ def names():
 
 
 def sitting(clip, seconds):
-    """How much of ENDS is on."""
-    if clip == "LieDown":
-        return float(1.0 - ease(seconds / .30))
-    return float(ease((seconds - 2.60) / .30)) if clip == "GetUp" else 0.0
+    """How much of ENDS is on: nothing at the very end, where the pose is Sit's."""
+    if clip not in LENGTH:
+        return 0.0
+    since = seconds if clip == "LieDown" else LENGTH[clip] - seconds
+    return float(ease(since / COMES) * (1.0 - ease((since - COMES) / GOES[clip])))
 
 
 def curves(clip, seconds):
@@ -98,6 +109,19 @@ def around(points, triangles):
     x, y, z = (np.linalg.norm(v, axis=2) for v in (a, b, c))
     dot = lambda u, v: (u * v).sum(axis=2)
     return np.arctan2(dot(a, np.cross(b, c)), x * y * z + dot(a, b) * z + dot(b, c) * x + dot(c, a) * y).sum(axis=1) / (2 * np.pi)
+
+
+def hidden(points, triangles):
+    """Which points are in the body, or have it close over them, as seen from straight above."""
+    a, b, c = triangles[:, 0], triangles[:, 1], triangles[:, 2]
+    det = (b[:, 1] - c[:, 1]) * (a[:, 0] - c[:, 0]) + (c[:, 0] - b[:, 0]) * (a[:, 1] - c[:, 1])
+    keep = np.abs(det) > 1e-10
+    a, b, c, det = a[keep], b[keep], c[keep], det[keep]
+    px, py = points[:, 0, None] - c[:, 0], points[:, 1, None] - c[:, 1]
+    u = ((b[:, 1] - c[:, 1]) * px + (c[:, 0] - b[:, 0]) * py) / det
+    v = ((c[:, 1] - a[:, 1]) * px + (a[:, 0] - c[:, 0]) * py) / det
+    over = np.where((u >= 0) & (v >= 0) & (u + v <= 1), u * a[:, 2] + v * b[:, 2] + (1 - u - v) * c[:, 2], -np.inf) - points[:, 2, None]
+    return ((over > 0) & (over < HIDES)).any(axis=1) | ((over > 0).sum(axis=1) % 2 == 1)
 
 
 def crossings(points, triangles, way, under=None):
@@ -420,15 +444,16 @@ class Fit:
                     mine, normal, target, pushed = self._touch(k, at, way, which, group, facing, margin, **more)
                     self._rows(k, self.corner[mine], self.part[mine], normal, target, np.where(pushed, weight, .3 * weight), out)
 
-            touch(below, "legs", 1, .003 if self.asleep[k] else .015, 8.0)
-            touch(above, "legs", 0, .003 if self.asleep[k] else .010, 8.0, deep=.10)
+            through = 14.0 if self.share[k, -1] > .01 else 8.0          # a leg that is through the coat as it is sat on has to come out
+            touch(below, "legs", 1, .003 if self.asleep[k] else .015, through)
+            touch(above, "legs", 0, .003 if self.asleep[k] else .010, through, deep=.10)
             touch(cloth, "trunk", 1, .003, 6.0)
             touch(hair, "round", 1, .002, 14.0, deep=.15)
             self._round_arms(k, at, side, gowns, capes, touch, out)
             self._on_bed(k, at, out)
             self._seen_through(k, x[k], out)
             # near a move's ends little of the shapes is on: what is not right there is as Sit has it, and not worth tearing the cloth for
-            here = 1.0 if self.ends else min(1.0, self.share[k, :-1].sum()) ** 2
+            here = min(1.0, self.share[k, :None if self.ends else -1].sum()) ** 2
             often = 8.0 if self.asleep[k] else 1.0
             out[first:] = [(*row[:3], row[3] * often * np.where(row[2] > 0, here, 1.0)) for row in out[first:]]
             self._kept(k, x[k], out)
@@ -439,7 +464,7 @@ class Fit:
         inward = self._inward(k, at) if len(capes) else side
         for s in "lr":
             if s == "l" or not self.asleep[k]:                        # the right one lies well on the belly
-                touch(gowns, f"arm_{s}", -1, .008, 14.0, deep=.08)
+                touch(gowns, f"arm_{s}", -1, .008, 40.0 if self.layered else 14.0, deep=.08)
             if len(capes) and (k, s) in self.sided:                   # it is known which side of this arm it goes by
                 by = np.tile(self._ways(k)[self.sided[k, s]], (len(at), 1))
                 touch(capes, f"arm_{s}", 1, .016, 16.0, way=by, deep=.30, aside=.05)
@@ -474,6 +499,7 @@ class Fit:
                     found[k] += [((side, tuple(c), tuple((p * 3).round().astype(int))), c, p, way, float(here @ way) + far + .006)
                                  for c, p, here, far in zip(corner, part, at, reach[best])]
         for k, here in enumerate(found):
+            self._sunk(k, x[k])
             here += self._hair_in(k, x[k])
             for name, corner, part, way, target in here:
                 old = self.held[k].get(name)
@@ -602,7 +628,7 @@ class Fit:
 
     def _on_bed(self, k, at, out):
         surface, pillow, edge, (px, _py) = self.bed
-        may = np.where(self.behind_place, .017 if self.asleep[k] else .050, .009)
+        may = np.where(self.behind_place, .017 if self.asleep[k] else np.where(self.is_cape, UNDER, .050), .009)
         top = np.full(len(at), surface)
         on = self.head_place & (np.abs(at[:, 0] - px) < .28)
         top[on] += pillow
@@ -618,6 +644,39 @@ class Fit:
         was = np.einsum(PLACE, self.part, self.base[k][self.corner])
         up = np.flatnonzero(self.behind_place & ~self.is_hair & (was[:, 1] > edge + .02) & (was[:, 2] < surface + .009) & (at[:, 2] > surface + .004))
         self._rows(k, self.corner[up], self.part[up], np.tile((0.0, 0.0, 1.0), (len(up), 1)), np.full(len(up), surface + .002), 15.0, out)
+
+        self._shown_on_bed(k, at, out)
+
+    def _lowest(self):
+        """How high each point of the cloth is to be over the bed where nothing hides it: a cape on it, a gown a little in it as the body is."""
+        return self.bed[0] + np.where(self.cape, ON_BED, -IN_BED)
+
+    def _sunk(self, k, x):
+        """Which points of the cloth behind are in the bed with nothing of the body over them: they count for more every time they are found again."""
+        low = self.behind & ~self.hair & (x[:, 1] > self.bed[2] - .004) & (x[:, 2] < self._lowest() - .001)
+        if not low.any():
+            return
+        near = low.copy()                                             # and the points next to those: what goes down under the body does so where that hides it
+        for n in (0, 1):
+            near[self.edges[low[self.edges[:, n]], 1 - n]] = True
+        near = np.flatnonzero(near)
+        bare = np.zeros(len(x), dtype=bool)
+        bare[near[~hidden(x[near], self.skins[k][self.whole])]] = True
+        shown = bare.copy()
+        for n in (0, 1):
+            shown[self.edges[bare[self.edges[:, n]], 1 - n]] = True
+        mine = np.flatnonzero(low & shown)
+        most = np.where(self.cape[mine], MOST_ASKED, GOWN_ASKED)
+        self.bare[k, mine] = np.minimum(np.maximum(self.bare[k, mine] * 1.8, ASKED[1]), most)
+
+    def _shown_on_bed(self, k, at, out):
+        """Hold what _sunk found on the bed."""
+        mine = np.flatnonzero(self.bare[k])
+        z, want = self.x[k][mine, 2], self._lowest()[mine]
+        near = z < want + HELD
+        mine, z, want = mine[near], z[near], want[near]
+        weight = self.bare[k, mine] * np.where(z < want, 1.0, .3)
+        self._rows(k, np.repeat(mine[:, None], 3, axis=1), np.tile((1.0, 0.0, 0.0), (len(mine), 1)), np.tile((0.0, 0.0, 1.0), (len(mine), 1)), np.maximum(want, z), weight, out)
 
     def _ahead(self, k, sign, angle=0.0):
         """Straight back from the trunk at a key (sign 1) or ahead of it (-1), or so many radians aside of that."""
@@ -652,6 +711,8 @@ class Fit:
         corner = np.c_[self.edges, self.edges[:, :1]]
         drawn = now - self.long
         torn = np.where(self.cape[self.edges[:, 0]], 40.0, 0.0) * np.clip((drawn - .044) / .006, 0.0, 1.0)
+        if self.layered or not self.asleep[k]:               # a gown over a bent knee is not squeezed together
+            torn = torn + np.where(self.hair[self.edges[:, 0]] | self.cape[self.edges[:, 0]], 0.0, 12.0 if self.layered else 1.0) * np.clip((.90 - now / np.maximum(self.long, 1e-6)) / .15, 0.0, 1.0)
         self._rows(k, corner, two, way, self.wanted[k], self.stiff * (1.0 + 6.0 * np.clip((drawn - .025) / .02, 0.0, 1.0) + torn), out)
         turned = np.einsum("vij,vj->vi", self.blend[k], self.out)
         self._lies(k, x, out)
@@ -662,17 +723,19 @@ class Fit:
             now = ((x[i] - np.einsum(PLACE, part, x[corner])) * way).sum(axis=1)
             front = self.hair[i] & ~self.behind[i]
             hair = self.hair[i]
-            most = np.where(self.layered & ~hair, .06, np.where(front, .001, .006))              # a cape may come away from the gown under it for a while
+            walls = ~hair & (self.cape[i] == self.cape[corner[:, 0]]) & (np.abs(apart) < .016) & (not self.layered)       # the two walls of one cloth
+            most = np.where(walls, .001, np.where(self.layered & ~hair, .06, np.where(front, .001, .006)))              # a cape may come away from the gown under it for a while
             want = np.clip(now, apart - .002, apart + most)
             four = np.c_[i, corner]
             shares = np.c_[np.ones(len(i)), -part]
             pull = np.einsum("pcij,pi->pcj", self.blend[k][four], way) * shares[..., None]
             start = np.einsum("pc,pcd,pd->p", shares, self.base[k][four], way)
-            if self.layered:                                           # the two walls of a cape or of hair go together, or it turns inside out
-                on = (hair == self.hair[corner[:, 0]]) & (self.cape[i] == self.cape[corner[:, 0]]) & (np.abs(apart) < .03) & (hair | self.cape[i])
+            laid = not self.layered and not len(self.under_back) and LAID[self.keys[k][0]](self.keys[k][1])
+            if self.layered or laid:                                           # the two walls of a cape or of hair go together, or it turns inside out
+                on = (hair == self.hair[corner[:, 0]]) & (self.cape[i] == self.cape[corner[:, 0]]) & (np.abs(apart) < .03) & (hair | self.cape[i] | self.ends | laid)
                 for axis in np.eye(3):
-                    self.fours.append((k * len(self.free) + four[on], shares[on][..., None] * axis, np.zeros(on.sum()), np.full(on.sum(), 10.0)))
-            self.fours.append((k * len(self.free) + four, pull, want - start, np.where(front, 4.0, 2.0)))
+                    self.fours.append((k * len(self.free) + four[on], shares[on][..., None] * axis, np.zeros(on.sum()), np.where((hair | self.cape[i])[on], 10.0, 8.0 if laid else 1.0)))
+            self.fours.append((k * len(self.free) + four, pull, want - start, np.where(walls, 6.0, np.where(front, 4.0, 2.0))))
         if len(self.slit):                                            # a slit stays as wide as the bones have it
             shares = np.tile((-1.0, 1.0), (len(self.slit), 1))
             for axis in np.eye(3):
@@ -691,7 +754,7 @@ class Fit:
     # ---------------------------------------------------------------------------------------------------------------- the fitting
 
     def ready(self):
-        self.held, self.sided = [{} for _ in self.keys], {}
+        self.held, self.sided, self.bare = [{} for _ in self.keys], {}, np.zeros((len(self.keys), len(self.free)))
         edges_of = lambda *bones: _edges(self.body.faces[(~self.isfree & (self.body.mesh == 0) & self.body.of(*bones))[self.body.faces].all(axis=1)])
         self.legs = {side: edges_of(*(f"{bone}_{side}" for bone in ("thigh", "calf", "foot", "ball"))) for side in "lr"}
         self.arms = {side: edges_of(f"lowerarm_{side}", f"hand_{side}", *lie_body.digit_bones(side)) for side in "lr"}
@@ -741,6 +804,8 @@ class Fit:
             self.pin[0, hem] = np.maximum(self.pin[0, hem], 60.0)       # and the hem, that lies on the legs or the bed all the way round
         sat = self._legged(0, .004) & ~self.hair
         self.ends = len(self.rest) > 0 and any(self._legs_seen(k, self.skins[k], self.base[k], self.faces[~self.hair[self.faces[:, 0]]]) for k in (0, len(self.keys) - 1))
+        if not self.ends:
+            self.share[:, -1] = 0.0                                   # nothing for it to do
         self.pin[0, np.unique(self.slit)] = 8.0
         self.pin[-1] = np.where(sat, .5, 600.0)
 
@@ -778,7 +843,7 @@ class Fit:
         self.ready()
         holds = LATER if self.layered else HOLDS
         for turn in range(rounds or (MORE if self.layered else ROUNDS)):
-            x = self.points()
+            x = self.x = self.points()
             if turn >= LOOKED and (turn - LOOKED) % 2 == 0:
                 self._look(x)
             self.fours = []
