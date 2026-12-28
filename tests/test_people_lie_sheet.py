@@ -17,6 +17,11 @@ OVER = .001                     # metres over the bed one corner of a face has t
 SHEET = .003                    # metres a cape may be in the bed beside the body: less than the weave of a blanket
 HIDES = .15                     # metres over a place that the body has to be to hide it
 PILLOW = .3                     # metres either side of the head's middle where the bed is higher
+# Corners known to go into the bed beside the body, one at a time, each in a face that hangs over the edge too or is in the bed as a whole, so nothing of
+# it comes out of the bed again: metres, just over what is measured. Judged by eye: invisible.
+KNOWN = {("GP_Nordic_04", "LieDown"): .018,       # the gown's hem by the right calf, 17.8 mm at key 12
+         ("GP_Nordic_04", "GetUp"): .0185,        # the same, 18.0 mm at key 128
+         ("GP_Nordic_09", "GetUp"): .068}         # the coat's hem by a calf, 67.2 mm at key 154
 ALONG = (.1, .3, .5, .7, .9)    # places looked at along where a face goes into the bed
 
 
@@ -53,6 +58,12 @@ def bare(ends, roof, surface):
     return False
 
 
+def hidden(point, roof, surface):
+    """Whether a place in the bed is in the body or close under it."""
+    over = [h - surface for tri in roof if (h := height_over(point[0], point[2], tri)) is not None and h > surface]
+    return len(over) % 2 == 1 or min(over, default=HIDES) < HIDES
+
+
 class Sheet:
     """One person's loose cloth behind, by how deep each face of it may be in the bed beside the body."""
 
@@ -64,6 +75,7 @@ class Sheet:
         cape = {i for face in capes.cape_of(self.model) for i in face} if person in capes.CAPED else set()
         self.cloth = [(face, SHEET if face[0] in cape else SINK) for face in self.model.faces if all(loose[i] for i in face)]
         self.body = [face for face in self.model.faces if not any(loose[i] or i in cape for i in face)]
+        self.corners = {i: may for face, may in self.cloth for i in face}
         self.shaped = Shaped(self.model)
 
     def through(self, clip, key):
@@ -81,6 +93,15 @@ class Sheet:
                 found.append(round(-low, 4))
         return found
 
+    def corners_in(self, clip, key):
+        """{corner of the cloth: how deep it is in the bed} of those beside the body, deeper than they may: a face that hangs over the edge too, or is
+        in the bed as a whole, which through() passes over."""
+        points = self.shaped.place(clip, key)
+        deep = {i: self.surface - points[i][1] for i, may in self.corners.items()
+                if self.surface - points[i][1] > may and points[i][2] <= self.edge - .004 and abs(points[i][0] - self.head) >= PILLOW}
+        roof = [[points[i] for i in face] for face in self.body] if deep else []
+        return {i: depth for i, depth in deep.items() if not hidden(points[i], roof, self.surface)}
+
 
 class LyingSheets(unittest.TestCase):
     def test_no_cloth_goes_into_the_bed_beside_the_body(self):
@@ -93,6 +114,19 @@ class LyingSheets(unittest.TestCase):
                 deep, worst = max(((max(found), key) for key, found in met.items()), default=(0.0, None))
                 with self.subTest(person, clip=clip):
                     self.assertEqual(len(met), 0, f"keys with cloth through the bed's top; the deepest {deep * 1000:.0f} mm at {worst}: {sorted(met)}")
+
+    def test_a_corner_in_the_bed_is_one_of_the_known(self):
+        """Every corner of the cloth at every key, also of the faces that the other test passes over."""
+        facts = json.loads(DATA.read_text(encoding="utf-8"))
+        for person in BACK_CLOTH:
+            sheet = Sheet(person, facts[person])
+            for clip in ("LieDown", "Sleep", "GetUp") if sheet.cloth else ():
+                keys = (0,) if clip == "Sleep" else range(sheet.model.model.keys(clip))
+                met = {key: found for key in keys if (found := sheet.corners_in(clip, key))}
+                deep, worst = max(((max(found.values()), key) for key, found in met.items()), default=(0.0, None))
+                with self.subTest(person, clip=clip):
+                    self.assertLessEqual(deep, KNOWN.get((person, clip), 0.0), f"at key {worst}; all: {sorted(met)}")
+                    self.assertLessEqual(max(map(len, met.values()), default=0), 1)
 
 
 if __name__ == "__main__":

@@ -35,11 +35,12 @@ class Hair:
         """[what is wrong, and by how much] at a key."""
         points, out = self.shaped.place(clip, key), []
         solid = hair.Solid(points, self.body)
-        for n, (piece, limit) in enumerate(zip(self.pieces, self.limits)):
-            deep = solid.depth(hair.spots(points, piece))
+        spots = [hair.spots(points, piece) for piece in self.pieces]
+        for n, (mine, limit) in enumerate(zip(spots, self.limits)):
+            deep = solid.depth(mine, limit)
             if deep > limit:
                 out.append((f"piece {n} in the body", round(deep, 4)))
-        out += [("apart", i, j) for i, j in self.together if not hair.near(points, self.pieces[i], self.pieces[j], hair.PARTED)]
+        out += [("apart", i, j) for i, j in self.together if not hair.near(points, self.pieces[i], self.pieces[j], hair.PARTED, (spots[i], spots[j]))]
         grown = hair.grown(self.model.points, points, self.pieces)
         if grown > hair.GROWN:
             out.append(("grown", round(grown, 4)))

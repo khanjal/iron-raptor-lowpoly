@@ -3,7 +3,7 @@
 import functools
 
 import glbrig
-from fastskin import Skinning
+from fastskin import Skinning, blend
 
 RATE = 60
 
@@ -13,20 +13,33 @@ def names(model):
     return model.model.doc["meshes"][model.mesh_number].get("extras", {}).get("targetNames", [])
 
 
+def _written(model):
+    """[(the shape keys of a primitive, the number of the point each of its vertices is)], worked out once for a mesh."""
+    known = model.__dict__.setdefault("written", {})
+    if model.mesh_number not in known:
+        doc, binary = model.model.doc, model.model.binary
+        at = {(tuple(round(c, 6) for c in p), skin): i for i, (p, skin) in enumerate(zip(model.points, model.held))}
+        known[model.mesh_number] = found = []
+        for prim in doc["meshes"][model.mesh_number]["primitives"]:
+            if prim.get("targets"):
+                position, joints, weights = (glbrig.accessor(doc, binary, prim["attributes"][n]) for n in ("POSITION", "JOINTS_0", "WEIGHTS_0"))
+                skins = (tuple(sorted((bone, round(share / sum(w), 3)) for bone, share in zip(j, w) if share > 0)) for j, w in zip(joints, weights))
+                found.append((prim["targets"], [at[(tuple(round(c, 6) for c in p), skin)] for p, skin in zip(position, skins)]))
+    return known[model.mesh_number]
+
+
+def moves(model, name):
+    """{point: how far one shape key moves it all the way on}, of the points it moves."""
+    doc, binary, number = model.model.doc, model.model.binary, names(model).index(name)
+    return {i: delta for targets, numbers in _written(model) for i, delta in zip(numbers, glbrig.accessor(doc, binary, targets[number]["POSITION"])) if any(delta)}
+
+
 def moved_points(model, name):
     """Skinned's points with one shape key all the way on (the same points where the mesh has none of that name)."""
-    if name not in names(model):
-        return list(model.points)
-    doc, binary, number = model.model.doc, model.model.binary, names(model).index(name)
     out = list(model.points)
-    at = {(tuple(round(c, 6) for c in p), skin): i for i, (p, skin) in enumerate(zip(model.points, model.held))}
-    for prim in doc["meshes"][model.mesh_number]["primitives"]:
-        if not prim.get("targets"):
-            continue
-        position, joints, weights = (glbrig.accessor(doc, binary, prim["attributes"][n]) for n in ("POSITION", "JOINTS_0", "WEIGHTS_0"))
-        for p, j, w, delta in zip(position, joints, weights, glbrig.accessor(doc, binary, prim["targets"][number]["POSITION"])):
-            skin = tuple(sorted((bone, round(share / sum(w), 3)) for bone, share in zip(j, w) if share > 0))
-            out[at[(tuple(round(c, 6) for c in p), skin)]] = tuple(c + d for c, d in zip(p, delta))
+    if name in names(model):
+        for i, delta in moves(model, name).items():
+            out[i] = tuple(c + d for c, d in zip(out[i], delta))
     return out
 
 
@@ -63,17 +76,27 @@ class Shaped:
     def __init__(self, model, which=None):
         self.model, which = model, range(len(model.points)) if which is None else which
         self.skin = Skinning(model.points, model.held, which)
-        self.moved = {name: Skinning(moved_points(model, name), model.held, which) for name in names(model)}
+        asked = set(which)
+        self.moves = {name: [(i, *delta) for i, delta in moves(model, name).items() if i in asked] for name in names(model)}
 
     def shares(self, clip, key):
-        return shares(self.model.model, self.model.mesh_number, clip, key) if self.moved else {}
+        return shares(self.model.model, self.model.mesh_number, clip, key) if self.moves else {}
 
-    def place(self, clip, key, matrices=None):
-        """Where each vertex is at a key, by vertex number (None for those not asked for)."""
+    def place(self, clip, key, matrices=None, without=None):
+        """Where each vertex is at a key, by vertex number (None for those not asked for). without: the shapes whose
+        names begin so are off, to show that a test fails without them."""
         matrices = matrices or self.model.pose(clip, key)
-        out = here = self.skin.place(matrices)
+        out, extra = self.skin.place(matrices), {}
         for name, share in self.shares(clip, key).items():
-            if share:
-                out = [p and tuple(c + share * (b - a) for c, a, b in zip(p, start, end))
-                       for p, start, end in zip(out, here, self.moved[name].place(matrices))]
+            for i, x, y, z in self.moves[name] if share and not (without and name.startswith(without)) else ():
+                a, b, c = extra.get(i, (0.0, 0.0, 0.0))
+                extra[i] = (a + share * x, b + share * y, c + share * z)
+        turns = {}                                        # what the shapes add up to is turned as the point is
+        for i, (x, y, z) in extra.items():
+            held = self.model.held[i]
+            if held not in turns:
+                turns[held] = blend(matrices, held)
+            (a, b, c, _d), (e, f, g, _h), (k, l, m, _n) = turns[held]
+            p = out[i]
+            out[i] = (p[0] + a * x + b * y + c * z, p[1] + e * x + f * y + g * z, p[2] + k * x + l * y + m * z)
         return out

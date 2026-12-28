@@ -4,6 +4,7 @@ head, the eyes are shut asleep, no joint jerks, and art/data/lie_moves.json says
 
 Reads the people of site/models/, or the GLBs in the folder LOWPOLY_PEOPLE_GLB names (a trial build). Skipped while none has the clips."""
 
+import functools
 import itertools
 import json
 import math
@@ -63,6 +64,7 @@ SUPPORT = ("pelvis", "thigh", "spine", "clavicle", "upperarm", "lowerarm", "hand
 HIPS = ("pelvis", "thigh")
 
 
+@functools.lru_cache(maxsize=None)
 def files():
     found = sorted(Path(FOLDER).glob("GP_*.glb")) if FOLDER else [ROOT / "site" / a["glb"] for a in PEOPLE]
     return [path for path in found if set(CLIPS) <= set(glbrig.Model(path).clips)]
@@ -79,7 +81,8 @@ class Person:
             model.mesh_number = mesh
             self.outfits.append((model, Shaped(model)))
         self.model = self.outfits[0][0]
-        self.posed, self.picked = {}, {}
+        self.posed, self.picked, self.turned = {}, {}, {}
+        self.number = {bone: n for n, bone in enumerate(self.model.model.names)}
 
     def tucked(self, outfit):
         """Which points are a hat or a tail of hair that the pillow moves."""
@@ -88,10 +91,14 @@ class Person:
 
     def only(self, clip, key, outfit, mine):
         """Some of an outfit's points at a key."""
+        out = self.some(outfit, mine).place(clip, key)
+        return [out[i] for i in mine]
+
+    def some(self, outfit, mine):
+        """An outfit of which only some points are posed, by their numbers: a hand and a thigh take a small part of the time that everything does."""
         if (outfit, mine) not in self.picked:
             self.picked[outfit, mine] = Shaped(self.outfits[outfit][0], mine)
-        out = self.picked[outfit, mine].place(clip, key)
-        return [out[i] for i in mine]
+        return self.picked[outfit, mine]
 
     def keys(self, clip):
         return self.model.model.keys(clip)
@@ -104,21 +111,20 @@ class Person:
         return self.posed[clip, key]
 
     def joint(self, clip, key, bone):
-        n = self.model.model.names.index(bone)
-        return glbrig.apply(self.model.pose(clip, key)[n], self.model.at(bone))
+        return glbrig.apply(self.model.pose(clip, key)[self.number[bone]], self.model.at(bone))
 
     def turn(self, clip, key, bone):
         """The rows of a bone's turn from rest, without its scale."""
-        n = self.model.model.names.index(bone)
-        rows = [row[:3] for row in self.model.pose(clip, key)[n]]
-        columns = [[rows[i][j] for i in range(3)] for j in range(3)]
-        lengths = [math.sqrt(sum(v * v for v in c)) for c in columns]
-        return [[rows[i][j] / lengths[j] for j in range(3)] for i in range(3)]
+        if (clip, key, bone) not in self.turned:
+            (a, b, c, _x), (d, e, f, _y), (g, h, i, _z) = self.model.pose(clip, key)[self.number[bone]]
+            u, v, w = math.sqrt(a * a + d * d + g * g), math.sqrt(b * b + e * e + h * h), math.sqrt(c * c + f * f + i * i)
+            self.turned[clip, key, bone] = ((a / u, b / v, c / w), (d / u, e / v, f / w), (g / u, h / v, i / w))
+        return self.turned[clip, key, bone]
 
 
 def angle(a, b):
     """Degrees between two turns."""
-    trace = sum(a[i][j] * b[i][j] for i in range(3) for j in range(3))
+    trace = sum(p[0] * q[0] + p[1] * q[1] + p[2] * q[2] for p, q in zip(a, b))
     return math.degrees(math.acos(max(-1.0, min(1.0, (trace - 1) / 2))))
 
 
@@ -298,12 +304,13 @@ class Sleeping(unittest.TestCase):
                     arm = [i for i, lead in enumerate(model.lead) if lead.startswith(FOREARMS) and lead.endswith(side)]
                     ends = side if part == ("thigh",) else ""
                     faces = [face for face in model.faces if all(model.lead[i].startswith(part) and model.lead[i].endswith(ends) for i in face)]
-                    seat = person.points("Sit", 0)[n]                  # a wide body sits with its arms in its sides: the clips begin and end there
+                    posed = person.some(n, tuple(sorted({*arm, *(i for face in faces for i in face)})))
+                    seat = posed.place("Sit", 0)                  # a wide body sits with its arms in its sides: the clips begin and end there
                     limit = max(COAT if n else DEEP, buried(*facing([seat[i] for i in arm], [[seat[i] for i in face] for face in faces])) + .003)
                     for clip in CLIPS:
                         deepest = (0.0, 0)
                         for key in range(0, person.keys(clip), 30 if clip == "Sleep" else 1):
-                            points = person.points(clip, key)[n]
+                            points = posed.place(clip, key)
                             near = close_to([points[i] for i in arm], {i for face in faces for i in face}, points)
                             if near:
                                 deepest = max(deepest, (buried(*facing(near, [[points[i] for i in face] for face in faces])), key))
@@ -410,10 +417,11 @@ class Sleeping(unittest.TestCase):
                 for side, other in (("l", "r"), ("r", "l")):
                     shoe = [i for i, lead in enumerate(model.lead) if lead in (f"foot_{side}", f"ball_{side}")]
                     faces = [face for face in model.faces if all(model.lead[i] in (f"calf_{other}", f"foot_{other}", f"ball_{other}") for i in face)]
+                    posed = person.some(n, tuple(sorted({*shoe, *(i for face in faces for i in face)})))
                     for clip in ("LieDown", "GetUp"):
                         deepest = (0.0, 0)
                         for key in range(person.keys(clip)):
-                            points = person.points(clip, key)[n]
+                            points = posed.place(clip, key)
                             near = close_to([points[i] for i in shoe], {i for face in faces for i in face}, points)
                             if near:
                                 deepest = max(deepest, (buried(*facing(near, [[points[i] for i in face] for face in faces])), key))
