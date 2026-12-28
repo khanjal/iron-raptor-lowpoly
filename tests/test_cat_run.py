@@ -92,8 +92,8 @@ class CatRun(unittest.TestCase):
     def check_the_speeds(self, aid, run, walk):
         for clip, stride, within in (("Run", run, PACE), ("Walk", walk, WALK_PACE)):
             said = GAITS[aid][clip]
-            self.assertAlmostEqual(stride.speed() / said["speed"], 1.0, delta=within, msg=clip)
-            self.assertAlmostEqual(stride.count / RATE, said["seconds"], delta=0.0005, msg=clip)
+            self.assertAlmostEqual(1.0, stride.speed() / said["speed"], delta=within, msg=clip)
+            self.assertAlmostEqual(said["seconds"], stride.count / RATE, delta=0.0005, msg=clip)
             self.assertEqual(said, catrest.ASSETS[aid]["gaits"][clip])
         self.assertAlmostEqual(GAITS[aid]["Run"]["speed"], speed_of(aid), delta=0.05)
 
