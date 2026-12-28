@@ -11168,7 +11168,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 2572,
+   "triangles": 2722,
    "size": [
     0.198,
     0.629,
@@ -11191,8 +11191,8 @@
    ],
    "variants": [],
    "eyelids": {
-    "turn": 147.0,
-    "shift": 0.0223,
+    "turn": 134.0,
+    "shift": 0.028,
     "slide": "ahead"
    },
    "paintable": [

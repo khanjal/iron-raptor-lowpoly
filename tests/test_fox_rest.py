@@ -15,9 +15,9 @@ import test_cat_rest as whole  # noqa: E402
 from catrest import FOX, FOX_SECONDS  # noqa: E402
 
 NOSE = 0.03                     # metres from the sleeper's nose to its brush
-COAT = 0.0022                   # m2 of the coat's under layers in sight in another colour than what covers them standing (Sit: 0.0018)
-UNCURLED = {"LieDown": (0, 188), "GetUp": (110, 372)}        # the keys in which the neck is not curled round; curled, the head and the brush are over the throat
-EVERY = 4                       # keys
+COAT = 0.0032                   # m2 of the coat that nothing sees standing in sight, in another colour than the coat round it: at any key
+UNCURLED = 0.0010               # the same while the neck is not curled round
+STRAIGHT = {"Idle": (0, 239), "Walk": (0, 50), "Sit": (0, 300), "LieDown": (0, 190), "GetUp": (115, 372)}        # the keys in which it is not
 OVER_BACK = 0.004               # metres a hind leg may be higher than the back
 ON = 0.004                      # metres between the upper hind paw asleep and the leg it lies on
 SPAN = 14                       # keys of a clip that a broken one is measured over
@@ -59,10 +59,13 @@ class FoxRest(whole.CatRest):
 
     def check_no_layer_of_the_coat_slides_out_through_another(self, fox):
         coat = coatlayers.Coat(fox)
-        for clip, (first, last) in UNCURLED.items():
-            worst = max((coat.showing(fox.place(clip, key)), key) for key in range(first, last + 1, EVERY))
-            with self.subTest(clip, key=worst[1]):
-                self.assertLessEqual(worst[0], COAT)
+        for clip in ("Idle", "Walk", *FOX_SECONDS):
+            shown = [coat.showing(fox.place(clip, key)) for key in range(fox.model.model.keys(clip))]
+            first, last = STRAIGHT.get(clip, (0, -1))
+            for what, limit, keys in (("at all", COAT, shown), ("neck straight", UNCURLED, shown[first:last + 1])):
+                worst = max(keys, default=0.0)
+                with self.subTest(clip, what=what, key=shown.index(worst) if keys else None):
+                    self.assertLessEqual(worst, limit)
 
     def check_a_hind_leg_is_never_held_up_over_the_back(self, fox):
         back = {i for face in fox.trunk for i in face}
@@ -70,7 +73,7 @@ class FoxRest(whole.CatRest):
             for foot in catrest.HIND:
                 points = [i for bone in catrest.LEGS[foot] for i in fox.led[bone] if i not in back]
                 over, key = max((max(p[i][1] for i in points) - max(p[i][1] for i in back), key)
-                                for key in range(0, fox.model.model.keys(clip), EVERY) for p in (fox.place(clip, key),))
+                                for key in range(fox.model.model.keys(clip)) for p in (fox.place(clip, key),))
                 with self.subTest(clip, foot=foot, key=key):
                     self.assertLessEqual(over, OVER_BACK)
 

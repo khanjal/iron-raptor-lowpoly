@@ -41,7 +41,7 @@ def _skins(faces):
 
 
 class Coat:
-    """The places of the coat that lie under another colour as the animal stands."""
+    """The places of the coat that nothing sees as the animal stands, and that have another colour than the coat in sight nearest to them."""
 
     def __init__(self, animal):
         model, stood = animal.model, animal.idle
@@ -49,9 +49,10 @@ class Coat:
         skins = [(skin, {lead[i] for _, face in skin for i in face}) for skin in _skins(faces)]
         trunk = max((skin for skin, bones in skins if "Spine" in bones), key=len)
         self.layers = [trunk, *(skin for skin, bones in skins if skin is not trunk and bones & set(RUFF))]
+        self.over = [animal.head, *(faces for _, faces in animal.whole.values())]
         solids = self._solids(stood)
         arms = [Solid(stood, animal.whole[foot][1]) for foot in FRONT]
-        self.places = []                                           # (layer, face, shares of its corners, area)
+        hidden, seen = [], []                                       # hidden: (layer, face, its number, shares of its corners, area, place); seen: (place, colour)
         for number, layer in enumerate(self.layers):
             for n, face in layer:
                 if min(stood[i][2] for i in face) < AHEAD:
@@ -62,23 +63,22 @@ class Coat:
                 for u, v in spots:
                     shares = (1 - u - v, u, v)
                     p = _at(stood, face, shares)
-                    over = [k for k, solid in enumerate(solids) if k != number and solid.holds(p)]
-                    if over and not any(arm.holds(p) for arm in arms) and self._colour_over(stood, p, over, model.swatches) != model.swatches[n]:
-                        self.places.append((number, face, shares, size / len(spots)))
+                    if not any(solid.holds(p) for k, solid in enumerate(solids) if k != number):
+                        seen.append((p, model.swatches[n]))
+                    elif not any(arm.holds(p) for arm in arms):
+                        hidden.append((number, face, n, shares, size / len(spots), p))
+        self.places = [(number, face, shares, size) for number, face, n, shares, size, p in hidden
+                       if min((math.dist(p, q), colour) for q, colour in seen)[1] != model.swatches[n]]                # (layer, face, shares of its corners, area)
 
     def _solids(self, points):
         return [Solid(points, [face for _, face in layer]) for layer in self.layers]
 
-    def _colour_over(self, points, p, over, swatches):
-        """The colour of the skin nearest over the place."""
-        near = min((math.dist(p, _at(points, face, (1 / 3, 1 / 3, 1 / 3))), n) for k in over for n, face in self.layers[k])
-        return swatches[near[1]]
-
     def showing(self, points):
-        """How much of what lies hidden as the animal stands is in sight (m2)."""
+        """How much of what lies hidden as the animal stands is out of every skin, the head and the legs too (m2)."""
         solids, seen = self._solids(points), 0.0
+        over = [Solid(points, faces) for faces in self.over]
         for number, face, shares, size in self.places:
             p = _at(points, face, shares)
-            if not any(solid.holds(p) for k, solid in enumerate(solids) if k != number):
+            if not any(solid.holds(p) for k, solid in enumerate(solids) if k != number) and not any(solid.holds(p) for solid in over):
                 seen += size
         return seen
