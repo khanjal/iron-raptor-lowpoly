@@ -288,6 +288,16 @@ def _make_leg(ctx, sp, st, kind, s):
         _pin_paw(obj, max(0.6 * sp[kind]["profile"][sp[kind]["joints"][1]][0], 0.022 / sp.get("scale", 1.0)), bones[2])
 
 
+def _finish_coat(mesh, sp):
+    """What is done to the colours of the joined animal: a pattern cut in, its hidden side painted, its UVs moved a hair."""
+    if "marks" in sp:
+        collie_marks.apply(mesh, *sp["marks"])
+    if "under_coat" in sp:
+        print("under the coat: %d faces painted, %d left" % under_coat.paint(mesh, sp["under_coat"]))
+    if sp.get("uv_jitter"):
+        _jitter_uvs(mesh)
+
+
 def build(sp, style="smooth", rig_name=None):
     """Build the species in the given style; returns (mesh object, rig object). Exports nothing."""
     st = STYLES[style]
@@ -332,12 +342,7 @@ def build(sp, style="smooth", rig_name=None):
         leg_weld.close_seams(mesh, seam)
     mesh.location = (0, 0, 0)
     quadruped_rig.bind(mesh, rig)
-    if "marks" in sp:
-        collie_marks.apply(mesh, *sp["marks"])
-    if "under_coat" in sp:
-        print("under the coat: %d faces painted, %d left" % under_coat.paint(mesh, sp["under_coat"]))
-    if sp.get("uv_jitter"):
-        _jitter_uvs(mesh)
+    _finish_coat(mesh, sp)
     for o in options:                                                               # each option choice skinned on its own, beside the joined animal
         quadruped_rig.bind(o, rig)
     if not math.isclose(sp.get("scale", 1.0), 1.0):                                 # the drawn animal scaled to its real size (the wildlife, the fawn)
