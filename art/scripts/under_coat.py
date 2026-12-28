@@ -200,10 +200,18 @@ class _Painter:
             out.append((new if corners == set(new.verts) else whole, colour))
         return out
 
+    @staticmethod
+    def _bent(face):
+        """Whether the face has a corner on the straight line between those beside it."""
+        ring = [v.co for v in face.verts]
+        return len(ring) > 3 and any((b - a).cross(c - b).length < 1e-4 * (b - a).length * (c - b).length for a, b, c in zip(ring, ring[1:] + ring[:1], ring[2:] + ring[:2]))
+
     def run(self):
         """Paint; returns (faces painted, faces of which some was in sight after all)."""
         self._cut_edges()
         done = [self._paint(piece, colour) for face in self.faces for piece, colour in self._pieces(face)]
+        # the exporter would make triangles without area of the points along an edge
+        bmesh.ops.triangulate(self.bm, faces=[f for f in self.bm.faces if self._bent(f)], quad_method="BEAUTY", ngon_method="BEAUTY")
         self.bm.normal_update()
         self.bm.to_mesh(self.mesh)
         self.bm.free()
