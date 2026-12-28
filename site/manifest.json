@@ -11179,7 +11179,15 @@
    "parts": {},
    "clips": [
     "Idle",
-    "Walk"
+    "Walk",
+    "Sit",
+    "LieDown",
+    "Sleep",
+    "GetUp"
+   ],
+   "once": [
+    "LieDown",
+    "GetUp"
    ],
    "variants": [],
    "eyelids": {

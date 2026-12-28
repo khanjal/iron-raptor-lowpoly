@@ -22,7 +22,7 @@ from tests.test_planted_feet import depth  # noqa: E402
 from tools.paints import palette_entries  # noqa: E402
 
 BONES = ("eyelid_l", "eyelid_r")
-# the animals that only carry the lids (they have no clip that shuts them), with the colours their eyes are drawn in
+# the other animals with lids, with the colours their eyes are drawn in
 CAT_INKS = ("rubber", "enamel_white")
 OTHERS = {
     "GN_Horse_faceted_01": ("shadow", "enamel_white"), "GN_Cow_faceted_01": (*CAT_INKS, "bark"), "GN_Pig_faceted_01": (*CAT_INKS, "fabric_pink"),

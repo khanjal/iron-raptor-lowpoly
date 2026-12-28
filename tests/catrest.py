@@ -1,17 +1,22 @@
-"""Measurements of the cats' resting clips (Sit, LieDown, Sleep, GetUp) on the exported GLBs, for tests/test_cat_rest.py and test_cat_rest_rest.py.
-One pass over every key of a cat: where each point of its skin is, which paws stand, what carries the body, and how much of a leg is in the trunk.
+"""Measurements of the resting clips (Sit, LieDown, Sleep, GetUp) of the cats and the fox on the exported GLBs, for tests/test_cat_rest.py,
+test_cat_rest_rest.py and test_fox_rest.py. One pass over every key of a cat: where each point of its skin is, which paws stand, what carries the body, and how much of a leg is in the trunk.
 glTF axes: +y up, +z the cat's front. Standard library only."""
 
 import functools
 import json
 import math
 
+import glbrig
 from fastskin import Skinning
 from peoplerig import ROOT, Skinned, surfaces
 
 CATS = tuple(f"GN_Cat{coat}_faceted_01" for coat in ("Black", "Calico", "Grey", "Kitten", "Orange", "Siamese", "Tabby", "Tuxedo"))
+FOX = "GN_Fox_faceted_01"
 SECONDS = {"Sit": 5.0, "LieDown": 4.8, "Sleep": 7.0, "GetUp": 5.4}
+FOX_SECONDS = {"Sit": 5.0, "LieDown": 5.5, "Sleep": 7.0, "GetUp": 6.2}
 ONCE = ("LieDown", "GetUp")
+TAIL = ("Tail1", "Tail2", "Tail3")
+ROOT_OF_TAIL = 0.07              # metres along its first bone: what is nearer the rump than this is the root of the fox's brush, which is in the body
 LEGS = {foot: tuple(f"{end}{piece}_{foot[0]}" for piece in ("Upper", "Lower", "Foot"))
         for foot, end in (("LF", "Front"), ("RF", "Front"), ("LH", "Hind"), ("RH", "Hind"))}
 FRONT, HIND = ("LF", "RF"), ("LH", "RH")
@@ -29,7 +34,7 @@ APART = 0.01                    # metres (grown): a paw set down this far from w
 LOOPS = 6                       # every so many keys of Sit and Sleep the insides are looked at (in the two moves: at every key)
 
 GLB = ROOT / "site" / "models"
-ASSETS = {a["id"]: a for a in json.loads((ROOT / "site" / "manifest.json").read_text(encoding="utf-8"))["assets"] if a["id"] in CATS}
+ASSETS = {a["id"]: a for a in json.loads((ROOT / "site" / "manifest.json").read_text(encoding="utf-8"))["assets"] if a["id"] in (*CATS, FOX)}
 
 
 class Solid:
@@ -117,6 +122,22 @@ def deepest(points, inner, faces):
     return max((_to_skin(p, skin) for p in held), default=0.0)
 
 
+def crossed(points, faces, others):
+    """How many edges of one skin go through faces of another."""
+    low, high = zip(*(box(points, {i for face in skin for i in face}) for skin in (faces, others)))
+    low, high = tuple(map(max, *low)), tuple(map(min, *high))
+    if any(a > b for a, b in zip(low, high)):
+        return 0
+    near, walls = ([face for face in skin if meet(box(points, face), (low, high))] for skin in (faces, others))
+    edges = {tuple(sorted(pair)) for a, b, c in near for pair in ((a, b), (b, c), (c, a))}
+    found = 0
+    for a, b in edges:
+        way, around = glbrig.sub(points[b], points[a]), box(points, (a, b))
+        hits = (glbrig.hit(points[a], way, [points[i] for i in wall]) for wall in walls if meet(around, box(points, wall)))
+        found += sum(along is not None and 0.0 <= along <= 1.0 for along in hits)
+    return found
+
+
 def fold(matrices, names, foot):
     """Degrees between a foreleg and its paw, against how they are at rest (a turn about the leg's own length is no fold)."""
     ways = []
@@ -197,6 +218,7 @@ class Cat:
         head = Solid(self.idle, self.head)
         self.neck = [i for bone in ("Neck1", "Neck2") for i in self.led[bone] if not head.holds(self.idle[i])]
         self.limbs = {foot: [face for face in self.model.faces if all(lead[i] in LEGS[foot] for i in face)] for foot in LEGS}
+        self.brush = self._brush() if aid == FOX else None
         self.soles = {foot: [i for i in self.led[LEGS[foot][2]] if self.idle[i][1] < SOLE] for foot in LEGS}
 
     def _faces(self, pieces, bones):
@@ -204,8 +226,19 @@ class Cat:
         mine = max((p for p in pieces if self.model.lead[min(p)] in bones), key=len)
         return [face for face in self.model.faces if face[0] in mine]
 
+    def _brush(self):
+        """The triangles of the fox's brush, without its root."""
+        root, after = self.model.at("Tail1"), self.model.at("Tail2")
+        way = [(b - a) / math.dist(root, after) for a, b in zip(root, after)]
+        behind = {i for bone in TAIL for i in self.led[bone] if sum(w * (p - r) for w, p, r in zip(way, self.idle[i], root)) > ROOT_OF_TAIL}
+        return [face for face in self.model.faces if behind.issuperset(face)]
+
+    def pose(self, clip, key):
+        """The joints' matrices at a key."""
+        return self.model.model.pose(clip, key)
+
     def place(self, clip, key):
-        return self.skin.place(self.model.model.pose(clip, key))
+        return self.skin.place(self.pose(clip, key))
 
     def low(self, points, bones):
         return min(points[i][1] for bone in bones for i in self.led.get(bone, ()))
@@ -223,7 +256,7 @@ class Cat:
         before, first = [], None
         feet = [i for bones in LEGS.values() for i in self.led[bones[2]]]
         for key in range(model.keys(clip)):
-            matrices = model.pose(clip, key)
+            matrices = self.pose(clip, key)
             points = self.skin.place(matrices)
             first = first or points
             worst.note("paws moved", max(math.dist(first[i], points[i]) for i in feet), key)
@@ -296,8 +329,18 @@ class Cat:
         for fore, hind in ((fore, hind) for fore in FRONT for hind in HIND):
             worst.note("a foreleg and a hind leg through each other", self._crossed(points, boxes, fore, hind), key)
         worst.note("neck in the head", share(self.neck, head), key)
+        if self.brush:
+            self._brushed(points, worst, key)
         for one, other in (HIND, HIND[::-1]):
             worst.note("hind legs in each other", share(self.legs[one], Solid(points, self.limbs[other])), key)
+
+
+    def _brushed(self, points, worst, key):
+        """What the fox's brush goes through: how many edges of either cross the other, and whether it has swallowed anything whole."""
+        for name, skin in (("body", self.trunk), ("head", self.head), *(("a leg", faces) for leg in self.pieces.values() for _, faces in leg)):
+            worst.note(f"brush through {name}", crossed(points, self.brush, skin) + crossed(points, skin, self.brush), key)
+            solid = Solid(points, skin)
+            worst.note(f"brush inside {name}", sum(solid.holds(points[i]) for i in {i for face in self.brush for i in face}), key)
 
 
 @functools.lru_cache(maxsize=1)
