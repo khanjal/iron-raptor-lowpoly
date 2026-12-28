@@ -24,8 +24,8 @@ RATE = 60
 ASLEEP = 7.0                            # seconds of Sleep
 BREATHS = 2
 SHUTS, OPENS = (0.71, 0.98), (0.0, 0.14)                # shares of LieDown in which the eyes shut, and of GetUp in which they open
-# Shares shut between which a lid goes from one key to the next: as it leaves the goat's or the pig's head there, a corner of it stands out clear of the eye.
-LEAPS = {"goat": (0.16, 0.35), "pig": (0.18, 0.33)}
+# Shares shut between which a lid goes from one key to the next: as it leaves the horse's, the goat's or the pig's head there, a piece of it stands by itself.
+LEAPS = {"horse": (0.13, 0.30), "goat": (0.16, 0.35), "pig": (0.18, 0.33)}
 
 
 # ===== the stifle =================================================================================================

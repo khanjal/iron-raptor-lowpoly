@@ -1,5 +1,6 @@
 """Every animal with eyelids, at the keys of LieDown and GetUp in which they move: while the eye is still open, no part of a lid stands in sight away from the eye,
-that is, where the shut lid is not seen (a lump on the cheek, a shard over the brow). Looked at from the way the eye looks, from the side, the front and between
+that is, where the shut lid is not seen (a lump on the cheek, a shard over the brow),
+and no piece of it stands by itself. Looked at from the way the eye looks, from the side, the front and between
 those two; in the head's own space, so only the lids move and the rest is drawn once. A lid that breaks this on purpose shows that the measure sees it."""
 
 import functools
@@ -22,14 +23,10 @@ PIXEL = 0.001                   # metres to a pixel
 EDGE = 2                        # pixels round the shut lid that still count as its place
 STEP = 3                        # keys from one look to the next
 OPEN = 0.15                     # of the open eye: with less than this in sight it is all but shut
-NEAR = 6                        # pixels: a piece of lid that comes no nearer than this to the open eye stands by itself, a shard or a sliver
 LUMP = 2.2                      # cm2 of lid outside the shut lid's place
-LOOSE = 0.15                    # cm2 of lid in pieces away from the eye
+LOOSE = 0.16                    # cm2 of lid in pieces that stand by themselves, a shard or a sliver
 # found by this measure and not mended here: the most each shows (cm2)
-DOGS = ("CollieBrindle", "CollieMerle", "Collie")
-KNOWN = {"GN_Cow_faceted_01": (3.2, LOOSE), "GN_DogBeagle_faceted_01": (LUMP, 0.25), "GN_DogBulldog_faceted_01": (LUMP, 0.45),
-         "GN_DogRetriever_faceted_01": (LUMP, 0.65), "GN_DogShepherd_faceted_01": (LUMP, 0.6), "GN_DogStray_faceted_01": (LUMP, 0.25),
-         **{f"GN_Dog{name}_faceted_01": (LUMP, 0.35) for name in DOGS}}
+KNOWN = {"GN_Cow_faceted_01": (3.2, LOOSE), "GN_DogHusky_faceted_01": (LUMP, 0.3)}
 
 
 def sub(a, b):
@@ -50,7 +47,7 @@ def unit(a):
 
 
 class Window:
-    """A square of pixels looked at from `way` (towards the camera), its middle at `middle`."""
+    """A square of pixels looked at from `way` (towards the camera), its middle at `middle`. A set of its pixels is an int with a bit for each, a row after a row."""
 
     def __init__(self, way, middle, half):
         self.way = unit(way)
@@ -58,62 +55,100 @@ class Window:
         self.up = cross(self.way, self.right)
         self.middle, self.size = middle, int(2 * half / PIXEL)
 
-    def draw(self, triangles, into, mark):
-        """Draw the triangles into {pixel: (depth, mark)}: the nearest one stays."""
-        size, half = self.size, self.size / 2
-        for triangle in triangles:
-            (ax, ay, az), (bx, by, bz), (cx, cy, cz) = ((dot(q, self.right) / PIXEL + half, dot(q, self.up) / PIXEL + half, dot(q, self.way))
-                                                        for q in (sub(p, self.middle) for p in triangle))
-            area = (bx - ax) * (cy - ay) - (by - ay) * (cx - ax)
-            if abs(area) < 1e-9:
-                continue
-            ux, uy, vx, vy = (cy - ay) / area, -(cx - ax) / area, -(by - ay) / area, (bx - ax) / area
-            for row in range(max(0, int(min(ay, by, cy))), min(size, int(max(ay, by, cy)) + 1)):
-                y = row + 0.5 - ay
-                for column in range(max(0, int(min(ax, bx, cx))), min(size, int(max(ax, bx, cx)) + 1)):
-                    x = column + 0.5 - ax
-                    u, v = ux * x + uy * y, vx * x + vy * y
-                    if u >= 0.0 and v >= 0.0 and u + v <= 1.0:
-                        depth = az + u * (bz - az) + v * (cz - az)
-                        pixel = row * size + column
-                        if pixel not in into or depth > into[pixel][0]:
-                            into[pixel] = depth, mark
+    def flat(self, points):
+        """{vertex: (column, row, depth)} of the {vertex: place} in `points`."""
+        half = self.size / 2
+        (rx, ry, rz), (ux, uy, uz), (wx, wy, wz), (mx, my, mz) = self.right, self.up, self.way, self.middle
+        return {i: (((x - mx) * rx + (y - my) * ry + (z - mz) * rz) / PIXEL + half, ((x - mx) * ux + (y - my) * uy + (z - mz) * uz) / PIXEL + half,
+                    (x - mx) * wx + (y - my) * wy + (z - mz) * wz) for i, (x, y, z) in points.items()}
+
+    def draw(self, flat, faces, into, mark, box=None, floor=-math.inf):
+        """Draw the faces into {pixel: (depth, mark)}: the nearest one stays. Only within `box` (left, right, low, high, in pixels) and only the faces
+        that reach nearer than `floor`: the rest cannot be in front of anything that is asked about."""
+        for face in faces:
+            a, b, c = (flat[i] for i in face)
+            if a[2] >= floor or b[2] >= floor or c[2] >= floor:
+                self.triangle((a, b, c), into, mark, box or (0, self.size, 0, self.size))
+
+    def triangle(self, corners, into, mark, box):
+        (ax, ay, az), (bx, by, bz), (cx, cy, cz) = corners
+        size, (start, stop, bottom, top) = self.size, box
+        left, right, low, high = min(ax, bx, cx), max(ax, bx, cx), min(ay, by, cy), max(ay, by, cy)
+        area = (bx - ax) * (cy - ay) - (by - ay) * (cx - ax)
+        if abs(area) < 1e-9 or right < start or left >= stop or high < bottom or low >= top:
+            return
+        ux, uy, vx, vy = (cy - ay) / area, -(cx - ax) / area, -(by - ay) / area, (bx - ax) / area
+        for row in range(max(bottom, int(low)), min(top, int(high) + 1)):
+            y = row + 0.5 - ay
+            first, last = span(((ux, uy * y), (vx, vy * y), (-ux - vx, 1.0 - (uy + vy) * y)), left - ax, right - ax)
+            for column in range(max(start, int(first + ax - 0.5)), min(stop, int(last + ax - 0.5) + 2)):
+                x = column + 0.5 - ax
+                u, v = ux * x + uy * y, vx * x + vy * y
+                if u >= 0.0 and v >= 0.0 and u + v <= 1.0:
+                    depth = az + u * (bz - az) + v * (cz - az)
+                    pixel = row * size + column
+                    if pixel not in into or depth > into[pixel][0]:
+                        into[pixel] = depth, mark
+
+    def bits(self, pixels):
+        """The int of the pixel numbers in `pixels`."""
+        out = bytearray(self.size * self.size // 8 + 1)
+        for pixel in pixels:
+            out[pixel >> 3] |= 1 << (pixel & 7)
+        return int.from_bytes(out, "little")
+
+    def box(self, flats):
+        """The box of pixels round every corner of `flats`, and how deep the furthest of them lies."""
+        columns, rows, depths = zip(*(point for flat in flats for point in flat.values()))
+        return (max(0, int(min(columns)) - 1), min(self.size, int(max(columns)) + 2), max(0, int(min(rows)) - 1), min(self.size, int(max(rows)) + 2)), min(depths)
 
 
-def seen(static, lid):
+def span(bounds, first, last):
+    """Narrow first..last to where every slope * x + start of `bounds` is not below nothing."""
+    for slope, start in bounds:
+        if slope > 0.0:
+            first = max(first, -start / slope)
+        elif slope < 0.0:
+            last = min(last, -start / slope)
+    return first, last
+
+
+def seen(window, static, lid):
     """The pixels in which the lid is in front."""
-    return {pixel for pixel, (depth, _) in lid.items() if pixel not in static or depth > static[pixel][0]}
+    behind = (-math.inf, False)
+    return window.bits([pixel for pixel, (depth, _) in lid.items() if depth > static.get(pixel, behind)[0]])
 
 
 def widened(pixels, size, by):
     """The pixels and all within `by` of them, in a picture `size` wide."""
-    return {pixel + dy * size + dx for pixel in pixels for dy in range(-by, by + 1) for dx in range(-by, by + 1)}
+    for step in (1, size):
+        for _ in range(by):
+            pixels |= pixels << step | pixels >> step
+    return pixels
 
 
-def loose(front, near, size):
-    """The pixels of the pieces of `front` of which none lies in `near`."""
-    left, found = set(front), 0
+def count(pixels):
+    return bin(pixels).count("1")
+
+
+def apart(front, size):
+    """The pixels of `front` that are not of its biggest piece. Pixels no more than two apart are of one piece."""
+    left, pieces = front, []
     while left:
-        piece, todo = [], [left.pop()]
-        while todo:
-            here = todo.pop()
-            piece.append(here)
-            for other in (here - 1, here + 1, here - size, here + size, here - size - 1, here - size + 1, here + size - 1, here + size + 1):
-                if other in left:
-                    left.remove(other)
-                    todo.append(other)
-        if near.isdisjoint(piece):
-            found += len(piece)
-    return found
+        piece, grown = 0, left & -left
+        while grown != piece:
+            piece, grown = grown, widened(grown, size, 2) & left
+        pieces.append(count(piece))
+        left &= ~piece
+    return sum(pieces) - max(pieces, default=0)
 
 
 def judged(front, place, eye, size):
     """(cm2 outside the shut lid's place, cm2 in loose pieces) of the lid's pixels in sight, or None where the eye is all but shut."""
-    bare = eye - front
-    if len(bare) < OPEN * len(eye):
+    if count(eye & ~front) < OPEN * count(eye):
         return None
     pixel = (PIXEL * 100) ** 2
-    return len(front - place) * pixel, loose(front, widened(bare, size, NEAR), size) * pixel
+    return count(front & ~place) * pixel, apart(front, size) * pixel
 
 
 class Head:
@@ -165,7 +200,7 @@ def eye_faces(model, lid_faces, shut, rest):
     size = max(math.dist(shut[i], middle) for f in lid_faces for i in f)
     window = Window(way, middle, size * 1.2)
     cover = {}
-    window.draw([[shut[i] for i in f] for f in lid_faces], cover, 1)
+    window.draw(window.flat(shut), lid_faces, cover, 1)
     found = []
     for n, face in enumerate(model.faces):
         centre = tuple(sum(rest[i][k] for i in face) / 3 for k in range(3))
@@ -178,25 +213,29 @@ def eye_faces(model, lid_faces, shut, rest):
     return way, middle, size, found
 
 
-def looks_at(head, bone, lid_faces):
-    """{view: (window, what of the head stands still, the shut lid's place, the open eye's pixels)} for one lid."""
+def looks_at(head, lid_faces, poses):
+    """{view: (window, what of the head stands still, the shut lid's place, the open eye's pixels)} for one lid, which takes the places in `poses`."""
     skin = head.skin
     lids = {f for f in skin.faces if skin.lead[f[0]] in BONES}
     shut, rest = head.pose("Sleep", 0), head.pose("Idle", 0)
     way, middle, size, eye = eye_faces(skin, lid_faces, shut, rest)
     inks = {skin.swatches[n] for n in eye} - {skin.swatches[n] for n, f in enumerate(skin.faces) if f in lids}
     eyes = {skin.faces[n] for n in eye if skin.swatches[n] in inks}
+    others = [f for f in skin.faces if f not in lids and f not in eyes]
+    lid_shut = {i: shut[i] for f in lid_faces for i in f}
     side = 1.0 if middle[0] > 0.0 else -1.0
     looks = {}
     for name, view in {"eye": way, "side": (side, 0.0, 0.0), "front": (0.0, 0.0, 1.0), "between": (side, 0.0, 1.0)}.items():
         window = Window(view, middle, size * 1.8)
-        static, closed = {}, {}
-        for f in skin.faces:
-            if f not in lids:
-                window.draw([[rest[i] for i in f]], static, f in eyes)
-        window.draw([[shut[i] for i in f] for f in lid_faces], closed, False)
-        place = widened(seen(static, closed), window.size, EDGE)
-        looks[name] = window, static, place, {pixel for pixel, (_, of_eye) in static.items() if of_eye}
+        static, closed, flat = {}, {}, window.flat(rest)
+        flat_shut = window.flat(lid_shut)
+        box, floor = window.box([flat_shut, {i: flat[i] for f in eyes for i in f}, *(window.flat(points) for points in poses)])
+        floor = min([floor, *(flat[i][2] for f in eyes for i in f)])
+        window.draw(flat, others, static, False, box, floor)
+        window.draw(flat, eyes, static, True, box)
+        window.draw(flat_shut, lid_faces, closed, False)
+        place = widened(seen(window, static, closed), window.size, EDGE)
+        looks[name] = window, static, place, window.bits([pixel for pixel, (_, of_eye) in static.items() if of_eye])
     return looks
 
 
@@ -213,23 +252,24 @@ def lumps(head, bone, spoil=None):
     """The most of one lid that stands outside its shut place, and in loose pieces, while the eye is open, over LieDown and GetUp: two of (cm2, clip, key, from where)."""
     lid_faces = [f for f in head.skin.faces if head.skin.lead[f[0]] == bone]
     lid_points = {i for f in lid_faces for i in f}
-    looks = looks_at(head, bone, lid_faces)
-    worst = [(0.0, None, None, None), (0.0, None, None, None)]
-    for clip in (c for c in ("LieDown", "GetUp") if c in head.model.clips):
-
-        @functools.lru_cache(maxsize=None)
-        def posed(key, clip=clip):
+    keys = {clip: head.moving(clip, bone)[::STEP] for clip in ("LieDown", "GetUp") if clip in head.model.clips}
+    posed = {}
+    for clip, moving in keys.items():
+        for key in {k + near for k in moving for near in (-1, 0, 1)}:
             points = head.pose(clip, key, lid_points)
-            return spoil(points) if spoil else points
+            posed[clip, key] = spoil(points) if spoil else points
+    looks = looks_at(head, lid_faces, posed.values())
+    worst = [(0.0, None, None, None), (0.0, None, None, None)]
+    for clip, moving in keys.items():
 
         @functools.lru_cache(maxsize=None)
-        def looked(key, name, posed=posed):
+        def looked(key, name, clip=clip):
             window, static, place, eye_pixels = looks[name]
-            points, drawn = posed(key), {}
-            window.draw([[points[i] for i in f] for f in lid_faces], drawn, False)
-            return judged(seen(static, drawn), place, eye_pixels, window.size) or (0.0, 0.0)
+            drawn = {}
+            window.draw(window.flat(posed[clip, key]), lid_faces, drawn, False)
+            return judged(seen(window, static, drawn), place, eye_pixels, window.size) or (0.0, 0.0)
 
-        for key in head.moving(clip, bone)[::STEP]:
+        for key in moving:
             for name in looks:
                 held(looked, key, name, worst, clip)
     return worst
@@ -248,9 +288,12 @@ class LidLumps(unittest.TestCase):
         def aside(points):
             return {i: (x * 1.2, y + 0.1, z) for i, (x, y, z) in points.items()}
 
-        outside, apart = lumps(Head("GN_Horse_faceted_01"), BONES[0], aside)
-        self.assertGreater(outside[0], LUMP)
-        self.assertGreater(apart[0], LOOSE)
+        self.assertGreater(lumps(Head("GN_Horse_faceted_01"), BONES[0], aside)[0][0], LUMP)
+
+    def test_a_piece_by_itself_is_caught(self):
+        piece = 0b11 | 0b11 << 100                                   # two pixels by two, in a picture 100 wide
+        self.assertEqual(apart(piece << 500, 100), 0)
+        self.assertEqual(apart(piece | piece << 5, 100), 4)
 
 
 if __name__ == "__main__":
