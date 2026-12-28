@@ -23,7 +23,8 @@ CAPED = {"GP_Nordic_08": .030}
 IN_RIBS = .020                  # metres the rest of it may be deeper in the trunk than it is sitting (19.1 mm measured, on GP_Nordic_01)
 # A chest so wide that the arm is 48 mm deeper in it walking than sitting: held to the deepest that each place is standing, walking or sitting. The plate
 # on the left shoulder goes into the plate on the chest where the arm comes forward (69.7 mm at GetUp 93; the right one 45.0 at LieDown 28), one plate
-# under the other. Judged by eye: not visible but for two tiny dark nicks seen from the headboard, GetUp 87 to 93 (NOTES.md).
+# under the other. Judged by eye: not visible but for two tiny dark nicks seen from the headboard, GetUp 87
+# to 93 and LieDown about 80 to 120 (NOTES.md).
 WIDE_CHEST = "GP_Nordic_06"
 PLATE_IN = .070
 # Two arms that are deeper at one place near the shoulder, just over what is measured. Judged by eye: not visible.

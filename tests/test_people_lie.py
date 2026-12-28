@@ -1,5 +1,5 @@
 """The people's LieDown, Sleep and GetUp (art/scripts/gp_lie.py): the chain joins Sit and itself, the loop closes, the weight of a sleeper rests on the bed
-and the pillow, nothing goes far into the bed, a planted palm stays where it is, the hands keep out of the body and lie along the belly, a hat stays on the
+and the pillow, nothing goes far into the bed, a planted palm stays where it is, the hands keep out of the body and the legs and lie along the belly, a hat stays on the
 head, the eyes are shut asleep, no joint jerks, and art/data/lie_moves.json says what the GLBs hold. Every key is looked at.
 
 Reads the people of site/models/, or the GLBs in the folder LOWPOLY_PEOPLE_GLB names (a trial build). Skipped while none has the clips."""
@@ -16,6 +16,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import glbrig  # noqa: E402
 from peoplerig import PEOPLE, ROOT, TUCKS, Skinned  # noqa: E402
+import test_people_hair as hair  # noqa: E402
 from shapekeys import Shaped, moved_points, names  # noqa: E402
 from test_people_transitions import buried, grid, sorted_into_cells, top_over  # noqa: E402
 
@@ -43,6 +44,7 @@ CLOSE = 160.0
 HANDS = ("hand", "thumb", "index", "middle", "ring", "pinky")
 FOREARMS = ("lowerarm", *HANDS)
 DEEP = .0225                    # metres a forearm or hand may press into the clothes of the trunk or a thigh
+IN_LEG = .011                   # metres a finger may be in a leg, the knee and the calf too, or 2 mm more than Sit has it
 COAT = .0305                    # the same for a second outfit: the clips are fitted to the first, and a thicker coat gives way under the arm
 PALM_GAP, PALM_SINK = .0051, .0081      # the sleeping palm on the belly: metres over it at the most, and into it
 PLANTED = .0051                 # metres a planted palm may be over or in the mattress, and slide while it bears
@@ -167,6 +169,19 @@ def facing(points, faces):
     met = [face for face, (x0, x1, z0, z1, y0, y1) in zip(faces, flat)
            if (x0 <= high[0] and x1 >= low[0]) + (y0 <= high[1] and y1 >= low[1]) + (z0 <= high[2] and z1 >= low[2]) >= 2]
     return inner, sorted_into_cells(met)
+
+
+def leg_of(model, side):
+    """The faces of one leg from the hip down to the foot, with those between two bones, at the knee, the hip and the ankle."""
+    own = [lead in (f"thigh_{side}", f"calf_{side}") for lead in model.lead]
+    more = [mine or lead in ("pelvis", f"foot_{side}") for mine, lead in zip(own, model.lead)]
+    return [face for face in model.faces if all(more[i] for i in face) and any(own[i] for i in face)]
+
+
+def deep_in(points, hand, leg):
+    """How deep the deepest place of a hand is in a leg. The leg is open at the waist: asked for faces to all sides, a finger by the knee passes as outside."""
+    near = close_to([points[i] for i in hand], {i for face in leg for i in face}, points)
+    return hair.Solid(points, leg).depth(near) if near else 0.0
 
 
 def hem_of(model):
@@ -316,6 +331,24 @@ class Sleeping(unittest.TestCase):
                                 deepest = max(deepest, (buried(*facing(near, [[points[i] for i in face] for face in faces])), key))
                         with self.subTest(who=who, clip=clip, outfit=n, side=side, part=part[0], key=deepest[1]):
                             self.assertLess(deepest[0], limit)
+
+    def test_no_finger_goes_into_a_leg(self):
+        """Both hands against both legs, knee and calf too, at every key: a finger in the knee is seen as a stub."""
+        for who, person in self.people.items():
+            for n, (model, *_) in enumerate(person.outfits):
+                hands = [[i for i, lead in enumerate(model.lead) if lead.startswith(HANDS) and lead.endswith(side)] for side in ("_l", "_r")]
+                pairs = list(itertools.product(hands, [leg_of(model, side) for side in "lr"]))
+                posed = person.some(n, tuple(sorted({i for hand, leg in pairs for some in (hand, *leg) for i in some})))
+                sat = posed.place("Sit", 0)
+                limits = [max(IN_LEG, deep_in(sat, *pair) + .002) for pair in pairs]
+                for clip in CLIPS:
+                    over = (0.0, 0, 0.0)
+                    for key in range(0, person.keys(clip), 30 if clip == "Sleep" else 1):
+                        points = posed.place(clip, key)
+                        depths = [deep_in(points, *pair) for pair in pairs]
+                        over = max(over, *((depth - limit, key, depth) for depth, limit in zip(depths, limits)))
+                    with self.subTest(who=who, clip=clip, outfit=n, key=over[1]):
+                        self.assertLessEqual(over[0], 0.0, f"a finger {over[2] * 1000:.1f} mm in a leg")
 
     def test_the_right_palm_lies_on_the_belly_as_it_breathes(self):
         for who, person in self.people.items():

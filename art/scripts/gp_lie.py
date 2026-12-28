@@ -28,6 +28,7 @@ import lie_body
 import lie_cloth
 import lie_elbow
 import lie_fit
+import lie_hand
 import lie_moves
 import lie_sleep
 import people_tuck
@@ -66,6 +67,10 @@ class Solved:
         self.beds = {}
         if body.loose.any() and lie_fit.needed(body):
             self.fit(rig)
+        # last, so that what was fitted to the move (the cloth, the hair, the left arm) stays as it is
+        self.moves["GetUp"], higher = lie_hand.over_thigh(body, self.move("GetUp"))
+        if higher:
+            print(f"{self.who} GetUp: the right hand is carried {higher * 1000:.0f} mm higher over the thigh", flush=True)
 
     def fit(self, rig):
         """Fit the hanging cloth and the long hair to the whole of the three clips (lie_fit.py): what "Lying" is put right by, and the shapes of the moves."""
