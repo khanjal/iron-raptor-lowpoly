@@ -328,7 +328,7 @@ def horse():
         seam("mouth", f, [([(4.6, 62.8, -11.8), (5.7, 59.5, -11.9), (5.9, 55, -11.6), (5.6, 50.5, -10.8)], (1, 0.0, -0.1), 0.8)], "K"),
         lofted("forelock", f, [[(3.4, -5, 1), (0, -5, 4), (-3.4, -5, 1), (0, -5, -3)], [(4.2, 1, 1), (0.6, 1, 4.4), (-3.6, 1, 1), (0, 1, -3)],
                                [(3.8, 8, 1.4), (0.8, 8, 3.6), (-2.6, 8, 1.6), (0.4, 8, -1)], [(2.2, 19, 1.0), (1.6, 19, 2.0), (1.0, 19, 1.0), (1.6, 19, 0)]], "MMM")]
-    return {"net": net, "ears": ear, "more": more, "eyes": eyes(f, eye, look, gaze, rim=0.45, rim_c="K", lids=0.0, roll={"deep": 6.5, "turn": 58.0, "back": 2.6}, lash=("tash_black", "teddy"), dome=1.0, flat=0.62, clear=0.26, mirrored=True, iris="K", pupil=(0.0, 0.0), glint=0.32),
+    return {"net": net, "ears": ear, "more": more, "eyes": eyes(f, eye, look, gaze, rim=0.45, rim_c="K", lids=0.0, roll={"deep": 4.24, "turn": 106.0, "back": 2.73, "out": 2.43, "plain": True}, lash=("tash_black", "teddy"), dome=1.0, flat=0.62, clear=0.26, mirrored=True, iris="K", pupil=(0.0, 0.0), glint=0.32),
             "coat": ["AAAAAA", "AAAAAA", "WAAAAA", "WAAAAA", "WAAAAA", "WAAAAA", "SSSSSS", "SSSSSS", "SSSSSS"], "caps": "AS"}
 
 
@@ -357,7 +357,7 @@ def pig():
         lofted("snout", f, [_oval(39, 47, 6.4, 6.4, 0.12), _oval(40.2, 47, 9.8, 8.4, 0.12), _oval(43.2, 47, 9.8, 8.4, 0.12), _oval(44, 47, 8.4, 7.1, 0.12)], "NNN"),
         lofted("nostrils", f, [_oval(42, 47.4, 1.8, 2.6, 0.12, 7, 3.6), _oval(44.2, 47.4, 1.7, 2.5, 0.12, 7, 3.6)], "K", both=True),
         seam("mouth", f, [([(5.8, 38, 40), (7.8, 33, 40), (10, 27.5, 40.5), (12.6, 22.5, 44)], (1, 0.45, 0), 1.0)], "D")]
-    return {"net": net, "ears": ear, "more": more, "eyes": eyes(f, eye, look, gaze, rim=0.35, rim_c="N", lids=0.0, roll={"deep": 4.1, "turn": 62.0, "back": 2.3}, lash=("tash_black", "teddy"), dome=0.9, flat=0.55, clear=0.38, mirrored=True, iris="K", pupil=(0.0, 0.0), glint=0.34),
+    return {"net": net, "ears": ear, "more": more, "eyes": eyes(f, eye, look, gaze, rim=0.35, rim_c="N", lids=0.0, roll={"deep": 2.56, "turn": 114.0, "back": 2.74, "out": 2.34, "plain": True, "gap": 0.03}, lash=("tash_black", "teddy"), dome=0.9, flat=0.55, clear=0.38, mirrored=True, iris="K", pupil=(0.0, 0.0), glint=0.34),
             "coat": ["AAAAAA"] * 6, "caps": "AA"}
 
 
@@ -399,7 +399,7 @@ def goat():
         lofted("jaw", f, lip([(20, 2.6, -8, -11), (25.5, 3.0, -7.8, -11.8), (28.6, 2.2, -8, -11)]), "BB"),
         lofted("beard", level, beard, "BBB"),
         seam("mouth", f, [([(2.4, 29.8, -7.9), (3.6, 27.2, -7.9), (3.9, 23, -7.6)], (1, 0.2, -0.1), 0.5), ([(0, 30.6, -3.4), (0, 30.2, -5.6), (0, 29.7, -8)], (0, 1, 0.1), 0.6)], "K")]
-    return {"net": net, "ears": ear, "more": more, "eyes": eyes(f, eye, look, gaze, rim=0.35, rim_c="K", lids=0.0, roll={"deep": 3.8, "turn": 66.0, "back": 3.6}, lash=("tash_black", "teddy"), dome=0.8, flat=0.56, clear=0.04, iris="E", pupil=(0.78, 0.32), glint=0.22),
+    return {"net": net, "ears": ear, "more": more, "eyes": eyes(f, eye, look, gaze, rim=0.35, rim_c="K", lids=0.0, roll={"deep": 3.77, "turn": 103.0, "back": 2.22, "sunk": 0.25, "out": 2.85, "plain": True}, lash=("tash_black", "teddy"), dome=0.8, flat=0.56, clear=0.04, iris="E", pupil=(0.78, 0.32), glint=0.22),
             "coat": ["AAAAAA", "ABAAAA", "ABAAAA", "ABAAAA", "ABAAAA", "BBBBBB", "BBBBBB"], "caps": "AB"}
 
 

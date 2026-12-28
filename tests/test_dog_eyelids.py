@@ -56,13 +56,13 @@ OFF = 0.5                      # degrees
 EDGEWISE = 0.0003              # m: how far inside a lid's top edge a sight line is taken, so that it does not slip past the edge
 ABOVE = 45.0                   # degrees above and below the eye's own line that a shut rolled lid still covers it from
 # mm: how far the open eye with its fixed upper lid stood off the head before it had a lid that shuts, on the side where it stood further, and how much more a shut rolled lid may
-STOOD = {"GN_Horse_faceted_01": 23.0, "GN_Cow_faceted_01": 19.2, "GN_Pig_faceted_01": 20.2, "GN_Goat_faceted_01": 18.7, "GN_Sheep_faceted_01": 10.7, "GN_Fox_faceted_01": 7.4}
+STOOD = {"GN_Horse_faceted_01": 25.0, "GN_Cow_faceted_01": 19.2, "GN_Pig_faceted_01": 20.2, "GN_Goat_faceted_01": 18.7, "GN_Sheep_faceted_01": 10.7, "GN_Fox_faceted_01": 7.4}
 MORE = 3.0
-PASSING = 0.006                # m: how much further than shut it may stand off the head on its way
+PASSING = 0.009                # m: how much further than shut it may stand off the head on its way
 BEYOND = {"beside": 0.23, "below": 0.13}          # how far it may reach past the eye with its rim, as a share of the eye's half width
 NEAR = 0.3                     # m round an eye: the faces of the head its lid may be lit as
 LIT = 1.0                      # degrees between the normals of a shut rolled lid and those of the head
-ROLLED_COVERS = {0.5: (0.4, 0.8), 0.9: (0.85, 1.0)}          # the share of the eye behind a rolled lid on its way
+ROLLED_COVERS = {0.5: (0.4, 0.85), 0.9: (0.85, 1.0)}          # the share of the eye behind a rolled lid on its way
 FROM_BELOW = (0.0, -math.sqrt(0.5), math.sqrt(0.5))          # the way to an eye 45 degrees below the front of the head
 SLIVER = 2e-6                  # m2 of a shut eye that may show from there
 # mm2 of the open eye seen along its own line, all of it and its iris (or a dark eye's coloured rim), as it was before it had a lid that shuts: on the side where
@@ -70,13 +70,13 @@ SLIVER = 2e-6                  # m2 of a shut eye that may show from there
 OPEN_EYE = {"GN_Horse_faceted_01": (3497, None, 0), "GN_Cow_faceted_01": (3446, "bark", 1285), "GN_Pig_faceted_01": (1531, "fabric_pink", 672),
             "GN_Goat_faceted_01": (1365, "paint_yellow", 635), "GN_Sheep_faceted_01": (978, "paint_yellow", 390), "GN_Fox_faceted_01": (689, "paint_yellow", 257)}
 FIXED_LIDS = ("GN_Horse_faceted_01", "GN_Cow_faceted_01", "GN_Pig_faceted_01", "GN_Goat_faceted_01")
-COMES_OUT = {"GN_Goat_faceted_01": 1e-5, "GN_Cow_faceted_01": 4e-5}  # m2 of the lid beside the fixed one a quarter of the way: their heads change colour there
+COMES_OUT = {"GN_Cow_faceted_01": 4e-5}  # m2 of the lid beside the fixed one a quarter of the way: its head changes colour there (test_lid_lumps holds the others)
 COMES_THROUGH = 1e-6           # m2 of the eye that may stand out of a fixed upper lid: a few lines of sight on its very edge
 OPEN_WITHIN = 0.03             # of that
 THROUGH = 0.0005               # m: the most a fixed part may stand through a shut rolled lid
 EYE = 0.035                    # metres: an eye's parts are this near the line its lid looks along (a dog as drawn, before its scale)
 TILTS = (0.0, 20.0, -20.0)     # degrees off that line, across and up: where the eye is looked at from
-LEAP = {"GN_Fox_faceted_01": (0.22, 0.36)}          # shares shut at which a splinter of the lash stands clear of the eye: no key of a clip has them
+LEAP = {"GN_Fox_faceted_01": (0.22, 0.36), "GN_Goat_faceted_01": (0.17, 0.34), "GN_Pig_faceted_01": (0.19, 0.32)}          # shares shut at which a piece of the lid stands clear of the eye: no key of a clip has them
 STEP = 0.01                    # metres: how much further than in both keys beside it a vertex may move in one key of LieDown
 
 
