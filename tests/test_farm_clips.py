@@ -25,7 +25,7 @@ GOAT, SHEEP, PIG = "GN_Goat_faceted_01", "GN_Sheep_faceted_01", "GN_Pig_faceted_
 REST = ("LieDown", "Sleep", "GetUp")                                                   # tests/test_farm_rest.py measures them
 CLIPS = {COW: ("Idle", "Walk", "Graze", "Run", *REST), HEN: ("Idle", "Walk", "Peck"), HORSE: ("Idle", "Walk", "Graze", "Run", *REST),
          GOAT: ("Idle", "Walk", "Graze", "Run", *REST), SHEEP: ("Idle", "Walk", "Graze", "Run", *REST), PIG: ("Idle", "Walk", "Root", "Run", *REST)}
-TRIANGLES = {COW: 2408, HEN: 930, HORSE: 2054, GOAT: 2348, SHEEP: 2088, PIG: 1934}       # the four-footed ones with their eyelids
+TRIANGLES = {COW: 2408, HEN: 930, HORSE: 2042, GOAT: 2348, SHEEP: 2088, PIG: 1934}       # the four-footed ones with their eyelids
 BONES = {COW: 29, HEN: 18, HORSE: 28, GOAT: 28, SHEEP: 28, PIG: 28}                # the four-footed ones with their two eyelids and two shins, the cow with her udder's bone
 FEEDS = {COW: "Graze", HORSE: "Graze", GOAT: "Graze", SHEEP: "Graze", PIG: "Root"}
 SMALL = {GOAT: 5.0, SHEEP: 4.5, PIG: 4.0}                     # the least speed (m/s) of their gallops

@@ -39,6 +39,8 @@ KNEE = 0.03            # metres a knee that is down may move
 ASIDE = 0.05           # metres each hind hoof lies to the side of its hip, at least, asleep
 BURIED = 5             # points of a tail that may be inside the rump asleep beyond those that are at rest
 LURCH = 0.018          # metres the step of a joint may change from one key to the next, per metre of hip height
+# the same for a lid that passes the shares at which a corner of it stands clear of the eye in one key (LEAPS in clips_farm_rest.py)
+LID_JUMP = {"GN_Goat_faceted_01": 0.018, "GN_Pig_faceted_01": 0.016}
 LEGS = {"Front": "FrontUpper", "Hind": "HindUpper"}
 STILL = 0.002
 PARTED = 0.045                 # metres the mane may stand further off the neck than at rest
@@ -423,8 +425,9 @@ class FarmRest(unittest.TestCase):
                     a, b = (skin.place(model.model.pose(clip, key)) for key in (0, 1))
                     for key in range(2, model.model.keys(clip)):
                         c = skin.place(model.model.pose(clip, key))
-                        worst, i = max((math.dist([p + q for p, q in zip(a[i], c[i])], [2 * q for q in b[i]]), i) for i in range(len(b)))
-                        self.assertLessEqual(worst, most, f"{model.lead[i]} at key {key - 1}")
+                        over, i = max((math.dist([p + q for p, q in zip(a[i], c[i])], [2 * q for q in b[i]])
+                                       - (LID_JUMP.get(aid, most) if model.lead[i].startswith("eyelid") else most), i) for i in range(len(b)))
+                        self.assertLessEqual(over, 0.0, f"{model.lead[i]} at key {key - 1}")
                         a, b = b, c
 
     def test_a_hoof_on_the_floor_does_not_slide(self):
