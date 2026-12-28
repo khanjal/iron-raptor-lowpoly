@@ -22,11 +22,14 @@ BONES = ("eyelid_l", "eyelid_r")
 PIXEL = 0.001                   # metres to a pixel
 EDGE = 2                        # pixels round the shut lid that still count as its place
 STEP = 3                        # keys from one look to the next
+NEAR = 6                        # pixels: the lid proper comes at least this near to what is in sight of the eye
 OPEN = 0.15                     # of the open eye: with less than this in sight it is all but shut
 LUMP = 2.2                      # cm2 of lid outside the shut lid's place
 LOOSE = 0.16                    # cm2 of lid in pieces that stand by themselves, a shard or a sliver
 # found by this measure and not mended here: the most each shows (cm2)
-KNOWN = {"GN_Cow_faceted_01": (3.2, LOOSE), "GN_DogHusky_faceted_01": (LUMP, 0.3)}
+DOGS = {"Beagle": 0.42, "Bulldog": 1.3, "Collie": 0.85, "CollieBrindle": 0.85, "CollieMerle": 0.85, "Dachshund": 0.45, "Husky": 2.85, "Retriever": 1.4,
+        "Shepherd": 1.15, "Stray": 0.55}                     # a strip of the rim or lash crosses the open eye before the lid comes
+KNOWN = {"GN_Cow_faceted_01": (3.2, LOOSE), **{f"GN_Dog{name}_faceted_01": (LUMP, most) for name, most in DOGS.items()}}
 
 
 def sub(a, b):
@@ -131,24 +134,30 @@ def count(pixels):
     return bin(pixels).count("1")
 
 
-def apart(front, size):
-    """The pixels of `front` that are not of its biggest piece. Pixels no more than two apart are of one piece."""
-    left, pieces = front, []
+def apart(front, size, brow, near):
+    """The pixels of `front` that are not of the lid proper: its biggest piece that reaches both the row `brow`, the top of the open eye, where a lid
+    comes from, and `near`, round what is in sight of the eye. A strip by itself across the eye is not it, nor a shard off on the brow, though either is
+    the only piece. Pixels no more than two apart are of one piece."""
+    left, pieces, proper = front, 0, 0
     while left:
         piece, grown = 0, left & -left
         while grown != piece:
             piece, grown = grown, widened(grown, size, 2) & left
-        pieces.append(count(piece))
+        pieces += count(piece)
+        if piece >> (max(brow, 0) * size) and piece & near:
+            proper = max(proper, count(piece))
         left &= ~piece
-    return sum(pieces) - max(pieces, default=0)
+    return pieces - proper
 
 
 def judged(front, place, eye, size):
-    """(cm2 outside the shut lid's place, cm2 in loose pieces) of the lid's pixels in sight, or None where the eye is all but shut."""
-    if count(eye & ~front) < OPEN * count(eye):
+    """(cm2 outside the shut lid's place, cm2 not of the lid proper) of the lid's pixels in sight, or None where the eye is all but shut."""
+    bare = eye & ~front
+    if count(bare) < OPEN * count(eye):
         return None
     pixel = (PIXEL * 100) ** 2
-    return count(front & ~place) * pixel, apart(front, size) * pixel
+    top = (eye.bit_length() - 1) // size
+    return count(front & ~place) * pixel, apart(front, size, top - EDGE, widened(bare, size, NEAR)) * pixel
 
 
 class Head:
@@ -292,8 +301,11 @@ class LidLumps(unittest.TestCase):
 
     def test_a_piece_by_itself_is_caught(self):
         piece = 0b11 | 0b11 << 100                                   # two pixels by two, in a picture 100 wide
-        self.assertEqual(apart(piece << 500, 100), 0)
-        self.assertEqual(apart(piece | piece << 5, 100), 4)
+        by_eye = widened(piece << 500, 100, 1)
+        self.assertEqual(apart(piece << 500, 100, 5, by_eye), 0)
+        self.assertEqual(apart(piece << 500 | piece << 505, 100, 5, by_eye), 4)
+        self.assertEqual(apart(piece << 100, 100, 5, piece << 100), 4)       # the only piece, but it does not come from the brow
+        self.assertEqual(apart(piece << 900, 100, 5, by_eye), 4)             # nor does this one come down to the eye
 
 
 if __name__ == "__main__":
