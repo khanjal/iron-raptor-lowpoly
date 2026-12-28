@@ -167,11 +167,16 @@ def add_mesh(recipe, name, coll, rig, lies=False, **options):
 def skirt_rings(mesh, figure):
     """The shape key a skirt lies in on a sleeper, empty until gp_lie.py has the pose asleep, and what that needs: which ring and column of the skirt each
     vertex is of, and how far off its outside."""
+    skirt_tags(mesh, figure)
+    mesh.shape_key_add(name=lie_body.LYING, from_mix=False).value = 0.0
+
+
+def skirt_tags(mesh, figure):
+    """Note on the mesh the rings of its figure's skirt, for lie_skirt.py."""
     skirt = figure.skirt
     at = {tuple(round(c, 6) for c in figure.s.verts[number]): tag for number, tag in skirt["tags"].items()}
     tags = [(vertex.index, *at[key]) for vertex in mesh.data.vertices if (key := tuple(round(c, 6) for c in vertex.co)) in at]
-    mesh["skirt"] = json.dumps({"rows": skirt["rows"], "tags": tags})
-    mesh.shape_key_add(name=lie_body.LYING, from_mix=False).value = 0.0
+    mesh["skirt"] = json.dumps({**skirt, "tags": tags})
 
 
 FLAT_LINE = .08          # how far behind the leg's bone the cloth of a seat lies (rest pose, metres at scale 1)

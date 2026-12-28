@@ -116,7 +116,7 @@ class Body:
             keys = obj.data.shape_keys
             for v in obj.data.vertices:
                 rest.append((*(m @ v.co), 1.0))
-                flat.append((*(m @ (keys.key_blocks[SHAPE].data[v.index].co if keys else v.co)), 1.0))
+                flat.append((*(m @ (keys.key_blocks[SHAPE].data[v.index].co if keys and SHAPE in keys.key_blocks else v.co)), 1.0))
         self.rest, self.flat = np.array(rest), np.array(flat)
 
     def press(self, share):

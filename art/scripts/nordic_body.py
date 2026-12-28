@@ -22,6 +22,8 @@ import common
 import fresh_people
 import gp_clips
 import humanoid_rig
+import kit_people
+import lie_body
 import quadruped_rig
 from fresh_mesh import blend, ellipse
 from fresh_people import HEAD, TORSO_STOPS, X, Y
@@ -681,11 +683,16 @@ def draw(who=Who()):
     who.wear(f)
     f.back, f.front = Back(f, first), Front(f, first)   # what hair lies on: the clothes, before the neck goes on
     neck(f, who.look.skin)
+    worn = len(f.s.verts)
     who.hair(f, head)
+    f.locks = range(worn, len(f.s.verts))              # what lies on the pillow and under the back of a sleeper (lie_cloth.py)
     return f
 
 
 CAST = {"nordic": (PID, HEIGHT, draw)}          # the keys of catalog.BUILD["people"] that this file builds
+
+
+AWAKE = ("GP_Nordic_05", "GP_Nordic_07")          # do not lie down yet: a long cape with an arm coming out from under it, and a gown, a cape and long hair together (NOTES.md)
 
 
 def assemble(key, coll, cast=None):
@@ -702,7 +709,14 @@ def assemble(key, coll, cast=None):
     for name, noted in (("seat_trails", f.trails), ("seat_hems", f.hems)):
         places = {tuple(f.s.verts[i]) for i in noted}
         mesh[name] = [v.index for v in mesh.data.vertices if tuple(v.co) in places]
+    places = {tuple(f.s.verts[i]) for i in f.locks}
+    mesh["lie_hair"] = [v.index for v in mesh.data.vertices if tuple(v.co) in places]
+    if pid not in AWAKE:
+        mesh.shape_key_add(name="Basis", from_mix=False)
+        mesh.shape_key_add(name=lie_body.LYING, from_mix=False).value = 0.0      # empty until gp_lie.py has the pose asleep
     quadruped_rig.bind(mesh, rig)
+    if hasattr(f, "skirt"):
+        kit_people.skirt_tags(mesh, f)
     low = min(v.co.z for v in mesh.data.vertices)
     scale = height / (CHIN + CROWN + .004 - low)        # to the crown of the head; what stands on it (a coil of hair) is over that
     rig.scale = (scale, scale, scale)

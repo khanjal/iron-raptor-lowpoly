@@ -1,7 +1,6 @@
 """Hair hangs as one: pieces of a person's hair that touch at rest still touch in every clip and with the head turned or tilted; long hair bends
 without any stretch of it being left behind, lies on the back below the shoulder blades, and goes into neither neck, shoulders nor chest."""
 
-import itertools
 import math
 import sys
 import unittest
@@ -9,6 +8,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import glbrig  # noqa: E402
+import shapekeys  # noqa: E402
 from peoplerig import PEOPLE, PALETTE, ROOT, Skinned, surfaces  # noqa: E402
 
 # degrees to the side and up: turned, nodded and both together. 51 up is how far the head is from the chest in a crouch
@@ -50,56 +50,74 @@ def poses(model):
     yield "rest", model.points
     for yaw, pitch in HEADS:
         yield f"head {yaw}, {pitch}", model.turned(yaw, pitch)
+    model.mesh_number = 0
+    shaped = shapekeys.Shaped(model)
     for clip in model.model.clips:
         keys = model.model.keys(clip)
         for key in range(0, keys, max(1, keys // KEYS)):
-            yield f"{clip} key {key}", model.skinned(model.pose(clip, key))
+            # on a bed hair has a shape of its own, and it is drawn with it
+            yield f"{clip} key {key}", shaped.place(clip, key) if clip in ("LieDown", "Sleep", "GetUp") else model.skinned(model.pose(clip, key))
 
 
 def distance(p, tri):
     """How far the point is from the triangle."""
-    a, b, c = tri
-    ab, ac, ap = glbrig.sub(b, a), glbrig.sub(c, a), glbrig.sub(p, a)
-    normal = glbrig.cross(ab, ac)
-    size = glbrig.dot(normal, normal)
+    (ax, ay, az), (bx, by, bz), (cx, cy, cz) = tri
+    ux, uy, uz, vx, vy, vz = bx - ax, by - ay, bz - az, cx - ax, cy - ay, cz - az
+    px, py, pz = p[0] - ax, p[1] - ay, p[2] - az
+    nx, ny, nz = uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx
+    size = nx * nx + ny * ny + nz * nz
     if size > 0:
-        u = glbrig.dot(glbrig.cross(ap, ac), normal) / size
-        v = glbrig.dot(glbrig.cross(ab, ap), normal) / size
+        u = ((py * vz - pz * vy) * nx + (pz * vx - px * vz) * ny + (px * vy - py * vx) * nz) / size
+        v = ((uy * pz - uz * py) * nx + (uz * px - ux * pz) * ny + (ux * py - uy * px) * nz) / size
         if u >= 0 and v >= 0 and u + v <= 1:
-            return abs(glbrig.dot(ap, normal)) / math.sqrt(size)
+            return abs(px * nx + py * ny + pz * nz) / math.sqrt(size)
+    a, b, c = tri
     return min(to_line(p, a, b), to_line(p, b, c), to_line(p, c, a))
 
 
 def to_line(p, a, b):
-    way = glbrig.sub(b, a)
-    t = max(0.0, min(1.0, glbrig.dot(glbrig.sub(p, a), way) / (glbrig.dot(way, way) or 1.0)))
-    return math.dist(p, tuple(x + w * t for x, w in zip(a, way)))
+    x, y, z = b[0] - a[0], b[1] - a[1], b[2] - a[2]
+    t = max(0.0, min(1.0, ((p[0] - a[0]) * x + (p[1] - a[1]) * y + (p[2] - a[2]) * z) / (x * x + y * y + z * z or 1.0)))
+    return math.dist(p, (a[0] + x * t, a[1] + y * t, a[2] + z * t))
+
+
+def in_boxes(points, faces, margin=0.0):
+    """[(the box round a face, so much wider: low x, y, z, high x, y, z, its corners)]: most faces are told to be too far off by their box alone."""
+    tris = [[points[i] for i in f] for f in faces]
+    return [(*(min(c) - margin for c in zip(*t)), *(max(c) + margin for c in zip(*t)), t) for t in tris]
+
+
+def nearest(p, boxes, best=math.inf):
+    """How far the point is from the nearest of in_boxes(), or `best` where none is nearer than that."""
+    x, y, z = p
+    for x0, y0, z0, x1, y1, z1, tri in boxes:
+        if x - x1 < best and x0 - x < best and y - y1 < best and y0 - y < best and z - z1 < best and z0 - z < best:
+            best = min(best, distance(p, tri))
+    return best
 
 
 def spots(points, piece):
     """The corners, middles of edges and middle of every face of a piece."""
-    out = []
-    for f in piece:
-        a, b, c = (points[i] for i in f)
-        out += [a, b, c]
-        out += [tuple((x + y) / 2 for x, y in zip(u, v)) for u, v in ((a, b), (b, c), (c, a))]
-        out.append(tuple(sum(v) / 3 for v in zip(a, b, c)))
-    return out
+    edges = {(f[i], f[j]) if f[i] < f[j] else (f[j], f[i]) for f in piece for i, j in ((0, 1), (1, 2), (2, 0))}
+    out = [points[i] for i in {i for f in piece for i in f}]
+    for i, j in edges:
+        (a, b, c), (x, y, z) = points[i], points[j]
+        out.append(((a + x) / 2, (b + y) / 2, (c + z) / 2))
+    out += [tuple(sum(v) / 3 for v in zip(*(points[i] for i in f))) for f in piece]
+    return list(dict.fromkeys(out))
 
 
-def boxed(piece, points, margin):
-    lows = [min(points[i][k] for f in piece for i in f) - margin for k in range(3)]
-    highs = [max(points[i][k] for f in piece for i in f) + margin for k in range(3)]
-    return lambda p: all(low <= x <= high for low, x, high in zip(lows, p, highs))
-
-
-def near(points, one, other, limit):
-    """Whether any spot of either piece is within `limit` of the other."""
-    for a, b in ((one, other), (other, one)):
-        within = boxed(b, points, limit)
-        tris = [[points[i] for i in f] for f in b]
-        if any(within(p) and any(distance(p, t) <= limit for t in tris) for p in spots(points, a)):
-            return True
+def near(points, one, other, limit, known=None):
+    """Whether any spot of either piece is within `limit` of the other. known: the spots of the two, where they are at hand."""
+    for a, spotted in ((other, known and known[0]), (one, known and known[1])):
+        boxes = in_boxes(points, a, limit)
+        x0, y0, z0 = (min(box[k] for box in boxes) for k in range(3))
+        x1, y1, z1 = (max(box[k] for box in boxes) for k in range(3, 6))
+        for p in spotted or spots(points, one if a is other else other):
+            x, y, z = p
+            if x0 <= x <= x1 and y0 <= y <= y1 and z0 <= z <= z1 and any(
+                    b[0] <= x <= b[3] and b[1] <= y <= b[4] and b[2] <= z <= b[5] and distance(p, b[6]) <= limit for b in boxes):
+                return True
     return False
 
 
@@ -122,14 +140,9 @@ def under_side(model, piece):
 
 
 def standing_off(points, under, body):
-    """The furthest any spot of those faces is from the body, in metres (no further than CELL is looked for)."""
-    filed = {}
-    for f in body:
-        tri = [points[i] for i in f]
-        spans = [range(math.floor((min(p[k] for p in tri) - CELL) / CELL), math.floor((max(p[k] for p in tri) + CELL) / CELL) + 1) for k in range(3)]
-        for cell in itertools.product(*spans):
-            filed.setdefault(cell, []).append(tri)
-    return max(min((distance(p, tri) for tri in filed.get(tuple(math.floor(x / CELL) for x in p), ())), default=CELL) for p in spots(points, under))
+    """The furthest any spot of those faces is from the body, in metres (CELL where it is further)."""
+    boxes = in_boxes(points, body)
+    return max(nearest(p, boxes, CELL) for p in spots(points, under))
 
 
 def joined(points, pieces, limit=TOUCH):
@@ -152,23 +165,49 @@ class Solid:
     """The body's faces, filed by where they stand as seen from the front, so that a point is asked only about the few in front of and behind it."""
 
     def __init__(self, points, faces):
-        self.tris = [[points[i] for i in f] for f in faces]
+        self.boxes = in_boxes(points, faces)
+        self.tris = [box[6] for box in self.boxes]
         self.filed = {}
-        for tri in self.tris:
+        for box in self.boxes:
+            tri = box[6]
             columns, rows = ({math.floor(p[k] / CELL) for p in tri} for k in (0, 1))
             for column in range(min(columns), max(columns) + 1):
                 for row in range(min(rows), max(rows) + 1):
-                    self.filed.setdefault((column, row), []).append(tri)
+                    self.filed.setdefault((column, row), []).append(box)
 
-    def holds(self, p):
-        """Whether the point is inside: an odd number of faces in front of it and behind it. (The neck is open at the top, so not looked at from above.)"""
+    def odd(self, p):
+        """Whether the faces in front of the point, and those behind it, are an odd number. (The neck is open at the top, so not looked at from above.)"""
         aim = (p[0] + 1.3e-6, p[1] + 1.7e-6, p[2])          # off the edges the faces share
         near_by = self.filed.get((math.floor(aim[0] / CELL), math.floor(aim[1] / CELL)), ())
-        return all(sum((glbrig.hit(aim, (0.0, 0.0, way), tri) or 0) > 0 for tri in near_by) % 2 for way in (1.0, -1.0))
+        met = [box[6] for box in near_by if box[0] <= aim[0] <= box[3] and box[1] <= aim[1] <= box[4]]
+        return [sum((glbrig.hit(aim, (0.0, 0.0, way), tri) or 0) > 0 for tri in met) % 2 == 1 for way in (1.0, -1.0)]
 
-    def depth(self, spots_):
-        """How deep the deepest of the points is inside, in metres."""
-        return max((min(distance(p, tri) for tri in self.tris) for p in spots_ if self.holds(p)), default=0.0)
+    def holds(self, p):
+        """Whether the point is inside: an odd number of faces to one side of it at least, and the body all round it."""
+        return any(self.odd(p)) and self.around(p) > .5
+
+    def around(self, p):
+        """How much of the way round the point the faces are: near 1 in the body, near 0 outside it. A line that goes in by an open sleeve or neck and out
+        through one wall meets an odd number of faces too, but the wall is on one side of the point only (the body here ends at the elbows)."""
+        total, (px, py, pz) = 0.0, p
+        root, turn = math.sqrt, math.atan2
+        for (ax, ay, az), (bx, by, bz), (cx, cy, cz) in self.tris:
+            ax, ay, az, bx, by, bz, cx, cy, cz = ax - px, ay - py, az - pz, bx - px, by - py, bz - pz, cx - px, cy - py, cz - pz
+            x, y, z = root(ax * ax + ay * ay + az * az), root(bx * bx + by * by + bz * bz), root(cx * cx + cy * cy + cz * cz)
+            total += turn(ax * (by * cz - bz * cy) + ay * (bz * cx - bx * cz) + az * (bx * cy - by * cx),
+                          x * y * z + (ax * bx + ay * by + az * bz) * z + (bx * cx + by * cy + bz * cz) * x + (cx * ax + cy * ay + cz * az) * y)
+        return total / (2 * math.pi)
+
+    def depth(self, spots_, least=0.0):
+        """How deep the deepest of the points is inside, in metres (0 if no deeper than `least`): which are inside is asked only of those far enough from
+        the faces to be the deepest."""
+        most = least
+        for p in spots_:
+            if any(self.odd(p)):
+                deep = nearest(p, self.boxes)
+                if deep > most and self.around(p) > .5:
+                    most = deep
+        return most if most > least else 0.0
 
 
 def body_of(model, pieces):

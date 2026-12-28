@@ -49,9 +49,13 @@ ROLLS = ((.50, 1.20, 1.65, 22.0), (.40, 1.10, 1.60, 8.0), (.50, 1.20, 1.65, 10.0
 FEW, MANY = (12, 0.0), (6, .2)
 TRIALS = {"LieDown": [((.62, stop), out, None, search) for out, search in ((.28, MANY), (.28, FEW), (.20, MANY)) for stop in (1.60, 1.70, 1.50)],
           "GetUp": [((1.0, 2.1), out, roll, search) for out, search in ((.27, FEW), (.27, MANY), (.18, FEW)) for roll in ROLLS]}
+# and for who none of those does for: the hand bearing earlier or later, further out or in
+TRIALS["GetUp"] += [(seconds, out, roll, FEW) for seconds in ((.9, 1.9), (1.1, 2.2), (1.0, 1.8)) for out in (.33, .12) for roll in ROLLS[:3]]
 CLEAR = (.022, .029)            # metres an arm may be in the trunk or the thigh for a trial to do: the first outfit, a thicker one
 IN_CLOTH = .009                 # and a hand in what is worn, a skirt or a lap too, or as deep as Sit or Sleep has it
 QUICK = .073                    # and a fingertip may go in one key
+LIMB_MOST = .0732               # metres a knee, an elbow, a wrist or an ankle may go in one key before the move is eased there
+TIP_MOST = .0741                # and the end of its middle finger, whose bone goes on a little past the skin
 SLID = .0048                    # and the palm may go while it is as near the bed as that, before it lifts and once it is down
 DRIFT = .02                     # how much worse than when it was recorded a recipe may measure (another machine's numbers)
 JOLT = .014                     # metres the speed of an elbow, a knee, a wrist or an ankle may change from one key to the next before the move is eased there
@@ -209,14 +213,29 @@ def _smooth(values, sigma=2.5):
     return out
 
 
+def cloth_shares(name, t):
+    """How much of its lying and of its drawn-up shape hanging cloth has at t seconds: the drawn-up one while the knees are up, then the lying one."""
+    if name == "LieDown":
+        along = _ease((t - 1.45) / .6)
+        return along, _ease((t - .85) / .40) * (1.0 - along)
+    up = _ease((t - .50) / .60)
+    return 1.0 - up, up * (1.0 - _ease((t - 1.60) / .40))
+
+
+def drawn_up(person, lie):
+    """The state in LieDown with the knees highest."""
+    keys = _down_keys(person, sitting(person), lie, None)
+    return tracked(keys, 1.2)
+
+
 def trunk_states(person, name, lie, way):
     """The state at every key of a move, on the bed all the way."""
     keys = KEYS[name](person, sitting(person), lie, way)
     body = person.body
-    first = (body.mesh == 0) & ~body.worn
-    masks = {"seat": body.of("pelvis", "thigh"), "head": body.of("Head", "Eye", "neck") & first,
+    first = (body.mesh == 0) & ~body.worn & ~body.loose
+    masks = {"seat": body.of("pelvis", "thigh") & ~body.loose, "head": body.of("Head", "Eye", "neck") & first,
              "upper": body.of("spine", "clavicle", "upperarm", "Head", "neck") & first,
-             "legs": [body.of(f"calf_{s}", f"foot_{s}", f"ball_{s}") for s, _ in SIDES]}
+             "legs": [body.of(f"calf_{s}", f"foot_{s}", f"ball_{s}") & ~body.loose for s, _ in SIDES]}
     masks["upper"] &= ~body.of("upperarm")
     head_x = head_place(person, lie)[0]
     states = [tracked(keys, k / FPS) for k in range(COUNT + 1)]
@@ -225,6 +244,9 @@ def trunk_states(person, name, lie, way):
     seated = np.array([min(1.0, (k if name == "LieDown" else COUNT - k) / END) for k in range(COUNT + 1)])       # lying, the hips are right as they are
     fixes = np.stack([_smooth(fixes[:, 0]) * seated, *(_spread(fixes[:, i]) * ends for i in (1, 2, 3))], axis=1)
     states = [_moved(st, fix) for st, fix in zip(states, fixes)]
+    if body.drawn is not None:
+        for k, st in enumerate(states):
+            st["cloth"], st["drawn"] = cloth_shares(name, k / FPS)
     if "tail" in person.tuck:
         _lay_tail(person, name, states, head_x)
     return states
@@ -653,8 +675,26 @@ def _jolts(person, poses, limb):
     at = np.array([body.pose(*pose).heads[[body.number[name] for name in limb[1:]]] for pose in poses])
     speed = np.linalg.norm(np.diff(at, axis=0), axis=2)
     out = np.zeros(len(poses))
+    if body.keeps_out or body.loose.any():                             # and of any place of its skin and what is worn on it: it may turn about its own length
+        skin = body.of(*limb[:2]) & ~body.loose & (body.mesh == 0)
+        on = np.array([body.skin(body.pose(*pose), skin) for pose in poses])
+        speed = np.concatenate((speed, np.linalg.norm(np.diff(on, axis=0), axis=2)), axis=1)
     out[1:-1] = np.abs(np.diff(speed, axis=0)).max(axis=1)
     return out
+
+
+def _speeds(person, poses, limb):
+    """The metres a limb's middle joint or end goes into or out of each key, the more of the two; a fingertip's count for the less, as it may go faster."""
+    body = person.body
+    posed = [body.pose(*pose) for pose in poses]
+    at = np.array([pose.heads[[body.number[name] for name in limb[1:]]] for pose in posed])
+    speed = np.linalg.norm(np.diff(at, axis=0), axis=2).max(axis=1)
+    if body.loose.any() and limb[2].startswith("hand"):                # the Nordics only
+        finger = np.flatnonzero(body.of(f"middle_03{limb[2][-2:]}") & (body.mesh == 0))
+        tip = finger[[np.linalg.norm(body.points[finger] - body.heads[body.number[limb[2]]], axis=1).argmax()]]
+        ends = np.array([body.skin(pose, tip)[0] for pose in posed])
+        speed = np.maximum(speed, np.linalg.norm(np.diff(ends, axis=0), axis=1) * LIMB_MOST / TIP_MOST)
+    return np.maximum(np.r_[speed, 0.0], np.r_[0.0, speed])
 
 
 def _eased(person, poses, planted):
@@ -663,7 +703,8 @@ def _eased(person, poses, planted):
     for limb in LIMBS:
         held = planted if limb[2] == "hand_l" else np.zeros(len(poses), bool)
         for _ in range(40):
-            near = np.flatnonzero(_jolts(person, poses, limb) > JOLT)
+            fast = _speeds(person, poses, limb) > (LIMB_MOST if person.body.loose.any() else math.inf)
+            near = np.flatnonzero((_jolts(person, poses, limb) > JOLT) | fast)
             keys = sorted({k for at in near for k in range(at - EASED, at + EASED + 1) if 0 < k < COUNT and not held[k]})
             if not keys:
                 break

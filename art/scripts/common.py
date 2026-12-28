@@ -1037,13 +1037,16 @@ def _check_palette_materials(coll, name):
                 raise RuntimeError(f"{name}: material {m.name} has no palette image")
 
 
-def _gltf_options(out, rigged, info, shaped=False):
+MANY_SHAPES = 6                 # a mesh with more shape keys than this keeps only the points that each moves: most of them move few
+
+
+def _gltf_options(out, rigged, info, shaped=False, sparse=False):
     """The glTF export operator's arguments for one model (only those this Blender version knows)."""
     props = bpy.ops.export_scene.gltf.get_rna_type().properties
     want = {"filepath": str(out), "export_format": "GLB", "use_selection": True, "export_apply": not rigged, "export_yup": True,
             "export_cameras": False, "export_lights": False, "export_extras": False, "export_animations": bool(info["clips"]),
             "export_animation_mode": "NLA_TRACKS", "export_force_sampling": True, "export_optimize_animation_size": True,
-            "export_morph": shaped, "export_morph_animation": shaped, "export_morph_normal": False, "export_try_sparse_sk": False, "export_skins": rigged, "export_texcoords": True, "export_normals": True, "export_copyright": GLB_COPYRIGHT}
+            "export_morph": shaped, "export_morph_animation": shaped, "export_morph_normal": False, "export_try_sparse_sk": sparse, "export_skins": rigged, "export_texcoords": True, "export_normals": True, "export_copyright": GLB_COPYRIGHT}
     return {k: v for k, v in want.items() if k in props}
 
 
@@ -1078,8 +1081,8 @@ def export_glb(coll, name, rigged=None, meta=True, empties=False):
     saved_fps = sc.render.fps
     sc.render.fps, sc.render.fps_base = GLB_FPS, 1.0
     try:
-        shaped = any(o.type == "MESH" and o.data.shape_keys for o in objs)
-        bpy.ops.export_scene.gltf(**_gltf_options(out, rigged, info, shaped))
+        shapes = max((len(o.data.shape_keys.key_blocks) for o in objs if o.type == "MESH" and o.data.shape_keys), default=0)
+        bpy.ops.export_scene.gltf(**_gltf_options(out, rigged, info, shapes > 0, shapes > MANY_SHAPES))
     finally:
         sc.render.fps = saved_fps
         for o, loc in saved_loc:

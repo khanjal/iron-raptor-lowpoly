@@ -19,7 +19,21 @@ def read(path):
 
 
 def accessor(doc, binary, index):
+    """The elements of an accessor. One stored sparsely (the shape keys of a mesh with many of them) is its few written elements over the rest."""
     acc = doc["accessors"][index]
+    if "sparse" not in acc:
+        return stored(doc, binary, acc)
+    few = acc["sparse"]
+    out = stored(doc, binary, acc) if "bufferView" in acc else [(0,) * WIDTHS[acc["type"]]] * acc["count"]
+    places = stored(doc, binary, {**few["indices"], "count": few["count"], "type": "SCALAR"})
+    values = stored(doc, binary, {**few["values"], "count": few["count"], "type": acc["type"], "componentType": acc["componentType"]})
+    for (place,), value in zip(places, values):
+        out[place] = value
+    return out
+
+
+def stored(doc, binary, acc):
+    """What an accessor's own buffer view holds."""
     view = doc["bufferViews"][acc["bufferView"]]
     code, size = SIZES[acc["componentType"]]
     width = WIDTHS[acc["type"]]

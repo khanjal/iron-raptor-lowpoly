@@ -17,6 +17,7 @@ SIDES = (("l", 1), ("r", -1))
 RAY_CHUNK = 3000
 TWO_WALLS = .25                 # the part of a piece of clothing that faces inward from which it has an inner wall
 LYING = "Lying"                 # the shape key of a skirt as it lies on a sleeper (lie_skirt.py), and among the slides of a pose its share
+DRAWN = "Drawn"                 # the same for hanging cloth while the knees are drawn up (lie_cloth.py)
 
 
 def rot(axis, degrees):
@@ -98,8 +99,8 @@ def about(line, turn):
 class Posed:
     """A body in one pose; lying: how much of its lying shape a skirt has."""
 
-    def __init__(self, turned, heads, lying=0.0):
-        self.turned, self.heads, self.lying = turned, heads, lying
+    def __init__(self, turned, heads, lying=0.0, drawn=0.0):
+        self.turned, self.heads, self.lying, self.drawn = turned, heads, lying, drawn
 
 
 class Body:
@@ -117,8 +118,28 @@ class Body:
         self.mesh[faces.ravel()] = mesh_faces.repeat(3)
         self.meshes = range(int(mesh_faces.max()) + 1)
         self.masks = {}
-        self.skirt, self.settled = skirt, None
+        self.skirt, self.settled, self.drawn = skirt, None, None
         self.cloth = np.isin(np.arange(len(points)), list(skirt["tags"]) if skirt else [])
+        self.hair = np.zeros(len(points), dtype=bool)           # hair and cloth that nothing rests on: they give way (mark_loose, lie_cloth.py)
+        self.loose = self.hair.copy()
+        self.upright = points
+        self.keeps_out = False                                  # whether the upper arm, too, is kept out of the ribs (gp_lie.py)
+
+    def mark_loose(self, hair, cloth, upright):
+        """Which points are hair and which hanging cloth, and where all of them are when not pressed for sitting."""
+        ids = np.arange(len(self.points))
+        self.hair = np.isin(ids, list(hair))
+        loose_cloth = np.isin(ids, list(cloth))
+        self.loose, self.cloth, self.upright = self.hair | loose_cloth, self.cloth | loose_cloth, upright
+
+    def middle_y(self, numbers):
+        """The middle, front to back, of the body at rest at the height of each of some points."""
+        solid = ~self.loose & self.of("pelvis", "spine", "thigh", "calf")
+        z, y = self.upright[solid, 2], self.upright[solid, 1]
+        steps = np.arange(z.min(), z.max() + .05, .05)
+        middles = [(y[np.abs(z - at) < .06].max() + y[np.abs(z - at) < .06].min()) / 2 if (np.abs(z - at) < .06).any() else float("nan") for at in steps]
+        good = ~np.isnan(middles)
+        return np.interp(self.upright[numbers, 2], steps[good], np.asarray(middles)[good])
 
     def of(self, *starts):
         """Which points are led by a bone whose name starts so."""
@@ -127,10 +148,10 @@ class Body:
         return self.masks[starts]
 
     def faces_of(self, mesh, *starts):
-        """The faces of one outfit whose corners are all led so."""
+        """The faces of one outfit whose corners are all led so, of the body itself: not of hair or hanging cloth."""
         key = (mesh, starts, "faces")
         if key not in self.masks:
-            self.masks[key] = self.faces[(self.mesh_faces == mesh) & self.of(*starts)[self.faces].all(axis=1)]
+            self.masks[key] = self.faces[(self.mesh_faces == mesh) & (self.of(*starts) & ~self.loose)[self.faces].all(axis=1)]
         return self.masks[key]
 
     def worn_on(self, mesh=0):
@@ -160,13 +181,17 @@ class Body:
                 heads[i] = heads[parent] + carried @ away
             else:
                 heads[i] = self.heads[i]
-        return Posed(turned, heads, float(slides[LYING][0]) if slides and LYING in slides else 0.0)
+        lying, drawn = (float(slides[name][0]) if slides and name in slides else 0.0 for name in (LYING, DRAWN))
+        return Posed(turned, heads, lying, drawn)
 
-    def skin(self, posed, which=None):
-        """Where the points (or some of them) are."""
+    def skin(self, posed, which=None, away=0.0):
+        """Where the points (or some of them) are; away: how far each is moved at rest, on top of its lying shape."""
         index, weight, points = (self.index, self.weight, self.points) if which is None else (self.index[which], self.weight[which], self.points[which])
         if posed.lying and self.settled is not None:
             points = points + posed.lying * (self.settled if which is None else self.settled[which])
+        if posed.drawn and self.drawn is not None:
+            points = points + posed.drawn * (self.drawn if which is None else self.drawn[which])
+        points = points + away
         turned = np.concatenate((posed.turned, np.eye(3)[None]))
         moved = np.concatenate((posed.heads - np.einsum("bij,bj->bi", posed.turned, self.heads), np.zeros((1, 3))))
         return np.einsum("nkij,nj,nk->ni", turned[index], points, weight) + np.einsum("nki,nk->ni", moved[index], weight)

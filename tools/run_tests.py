@@ -17,15 +17,19 @@ import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-# Seconds each slower module took on a GitHub runner with four side by side (2026-12-26; the vehicle seam, dog eyelid and planted feet ones 2026-12-28).
+# Seconds each slower module took on a GitHub runner with four side by side (2026-12-26; the vehicle seam, dog eyelid, planted feet, lying and hair ones 2026-12-28).
 # Used to start the longest first and to share the modules out evenly between the --part runs, so it only needs to be roughly right; every run prints each
 # module's seconds. A module not listed counts as DEFAULT_SECONDS.
 SECONDS = {
-    "test_roadside": 214, "test_people_hair": 200, "test_vehicle_seams": 15, "test_people_hair_rest": 183, "test_reptilian": 156,
+    "test_roadside": 214, "test_people_hair": 77, "test_vehicle_seams": 15, "test_people_hair_rest": 65, "test_reptilian": 156,
     "test_dog_eyelids": 31, "test_planted_feet_rest": 37, "test_planted_feet": 32, "test_planted_feet_last": 38, "test_people_neck": 124,
     "test_people_cloth_coats": 117, "test_cat_rest": 60, "test_cat_run": 60, "test_cat_rest_rest": 60, "test_fox_rest": 60, "test_people_transitions": 90, "test_dog_rest": 113,
     "test_farm_clips": 111,
-    "test_people_lie": 110, "test_people_lie_rest": 110, "test_people_lie_last": 110, "test_people_lie_hands": 60,
+    "test_people_lie": 49, "test_people_lie_rest": 52, "test_people_lie_third": 44, "test_people_lie_fourth": 25, "test_people_lie_last": 23,
+    "test_people_lie_hands": 53, "test_people_lie_sheet": 50, "test_people_lie_lining": 50, "test_people_lie_skin": 24, "test_people_lie_skin_rest": 27,
+    "test_people_lie_shapes": 37, "test_people_hair_beds": 54, "test_people_hair_beds_rest": 27, "test_people_hair_beds_third": 45,
+    "test_people_hair_beds_fourth": 46,
+    "test_people_hair_beds_last": 26,
     "test_people_eyelids": 110, "test_people_transitions_rest": 80, "test_people_transitions_last": 80, "test_people_cloth_coats_rest": 100, "test_shadow_fit": 85,
     "test_reptilian_ends": 76, "test_alien_signal": 75, "test_people_arms": 65, "test_food_glb": 63, "test_people_arms_rest": 61,
     "test_grey_sit": 120, "test_grey_sit_rest": 120, "test_farm_rest": 150, "test_farm_rest_rest": 150,
