@@ -10,10 +10,16 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import catrest  # noqa: E402
+import coatlayers  # noqa: E402
 import test_cat_rest as whole  # noqa: E402
 from catrest import FOX, FOX_SECONDS  # noqa: E402
 
 NOSE = 0.03                     # metres from the sleeper's nose to its brush
+COAT = 0.0022                   # m2 of the coat's under layers in sight in another colour than what covers them standing (Sit: 0.0018)
+UNCURLED = {"LieDown": (0, 188), "GetUp": (110, 372)}        # the keys in which the neck is not curled round; curled, the head and the brush are over the throat
+EVERY = 4                       # keys
+OVER_BACK = 0.004               # metres a hind leg may be higher than the back
+ON = 0.004                      # metres between the upper hind paw asleep and the leg it lies on
 SPAN = 14                       # keys of a clip that a broken one is measured over
 
 
@@ -50,6 +56,28 @@ class FoxRest(whole.CatRest):
         nose = max(fox.led["Head"], key=lambda i: fox.idle[i][2])
         near = min(math.dist(points[nose], points[i]) for face in fox.brush for i in face)
         self.assertLessEqual(near, NOSE)
+
+    def check_no_layer_of_the_coat_slides_out_through_another(self, fox):
+        coat = coatlayers.Coat(fox)
+        for clip, (first, last) in UNCURLED.items():
+            worst = max((coat.showing(fox.place(clip, key)), key) for key in range(first, last + 1, EVERY))
+            with self.subTest(clip, key=worst[1]):
+                self.assertLessEqual(worst[0], COAT)
+
+    def check_a_hind_leg_is_never_held_up_over_the_back(self, fox):
+        back = {i for face in fox.trunk for i in face}
+        for clip in catrest.ONCE:
+            for foot in catrest.HIND:
+                points = [i for bone in catrest.LEGS[foot] for i in fox.led[bone] if i not in back]
+                over, key = max((max(p[i][1] for i in points) - max(p[i][1] for i in back), key)
+                                for key in range(0, fox.model.model.keys(clip), EVERY) for p in (fox.place(clip, key),))
+                with self.subTest(clip, foot=foot, key=key):
+                    self.assertLessEqual(over, OVER_BACK)
+
+    def check_asleep_the_upper_hind_paw_lies_on_the_lower_leg(self, fox):
+        points = fox.measure("Sleep")["first"]
+        under = [[points[i] for i in face] for face in fox.limbs["RH"]]
+        self.assertLessEqual(min(catrest._to_skin(points[i], under) for i in fox.led["HindFoot_L"]), ON)
 
 
 class BrokenClips(unittest.TestCase):
