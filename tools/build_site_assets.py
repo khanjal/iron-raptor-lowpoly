@@ -221,7 +221,9 @@ def build_animals(g):
             import clips_dog_rest
             clips_dog_rest.add(key, rig)                                      # the dogs' Sit, LieDown and Sleep
             import clips_cat_rest
-            clips_cat_rest.add(key, rig)                                      # the cats' Sit, LieDown, Sleep and GetUp
+            clips_cat_rest.add(key, rig)                                      # the cats' and the fox's Sit, LieDown, Sleep and GetUp
+            import clips_cat_run
+            clips_cat_run.add(key, rig)                                       # the cats' Run
             import clips_farm_rest
             clips_farm_rest.add(key, rig)                                     # the farm animals' LieDown, Sleep and GetUp
             import species_small

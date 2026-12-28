@@ -22,6 +22,7 @@ SHORT = 80                             # keys: a clip up to this long is looked 
 FEET = tuple(f"{end}Foot_{side}" for end in ("Front", "Hind") for side in "LR")
 UPPER_PAWS = ("FrontFoot_L never comes nearer the floor", "HindFoot_L never comes nearer the floor")
 UPPER_MOST = 0.015                     # metres over the floor of the cats' upper paws asleep: they lie on the lower ones, no more than a paw's thickness up
+FOX_UPPER = 0.030                      # the fox's: twice as long in the leg, its paws are that much thicker
 STANDING = ("Idle", "Alert", "Graze", "Eat", "RearUp")
 LIFTED = {"RearUp": FEET[:2]}          # the feet that a standing clip does take off the floor
 KNOWN = {                              # legs that still cross in older clips: to be fixed in a change of its own, and taken off this list there
@@ -67,12 +68,16 @@ def depth(points, inner, triangles):
     solid = [tuple(points[i] for i in f) for f in triangles]
     low = [min(p[k] for t in solid for p in t) for k in range(3)]
     high = [max(p[k] for t in solid for p in t) for k in range(3)]
+    # a line along x meets only a triangle whose own box, seen along x, holds it
+    boxes = [(min(t[0][1], t[1][1], t[2][1]) - 1e-9, max(t[0][1], t[1][1], t[2][1]) + 1e-9,
+              min(t[0][2], t[1][2], t[2][2]) - 1e-9, max(t[0][2], t[1][2], t[2][2]) + 1e-9, t) for t in solid]
     out = {}
     for i in inner:
         p = points[i]
         if any(not low[k] <= p[k] <= high[k] for k in range(3)):
             continue
-        hits = [x for x in (crossing(p, *t) for t in solid) if x is not None]
+        y, z = p[1], p[2]
+        hits = [x for x in (crossing(p, *t) for y0, y1, z0, z1, t in boxes if y0 <= y <= y1 and z0 <= z <= z1) if x is not None]
         left, right = [p[0] - x for x in hits if x < p[0]], [x - p[0] for x in hits if x > p[0]]
         if len(left) % 2 and len(right) % 2:
             out[i] = min(min(left), min(right))
@@ -148,9 +153,9 @@ class PlantedFeet(unittest.TestCase):
             for clip in (c for c in asset["clips"] if c not in KNOWN.get(aid, ())):
                 with self.subTest(aid, clip=clip):
                     found = faults(model, clip)
-                    if clip == "Sleep" and "_Cat" in aid:                 # curled, the upper paws lie on the lower ones and the chin
+                    if clip == "Sleep" and ("_Cat" in aid or "_Fox" in aid):                 # curled, the upper paws lie on the lower ones and the chin
                         low = {foot: height for foot, (height, _high) in soles(model, clip).items()}
-                        self.assertLessEqual(max(low["FrontFoot_L"], low["HindFoot_L"]), UPPER_MOST)
+                        self.assertLessEqual(max(low["FrontFoot_L"], low["HindFoot_L"]), FOX_UPPER if "_Fox" in aid else UPPER_MOST)
                         found = [fault for fault in found if not fault.startswith(UPPER_PAWS)]
                     if clip == "Sleep" and "_Dog" in aid:                 # asleep on its side, the upper paws lie on the lower ones
                         barrel = "Bulldog" in aid or "Dachshund" in aid     # the body rests on the thigh and holds this hind paw a little up

@@ -6,8 +6,11 @@ turn from rest is a roll about the body's length, then a pitch (positive lowers 
 the cat's left). Tail and legs are aimed: (heading, elevation) of the way the bone points. Whatever rests on the floor is brought down to it by bisection.
 Lengths are shares of the leg (so the kitten and the siamese use the same table), angles degrees. LieDown and GetUp are worked out from the paws, without
 Blender, in cat_rest_moves.py from the plans in cat_rest_plans.py, and put on the rig here.
+
+The fox, whose skeleton is the same, gets the same four clips here by the same moves: its two poses (fox_rest_ends.py) and its plan (fox_rest_plans.py) are its own.
 """
 
+import functools
 import math
 
 import bpy
@@ -20,6 +23,8 @@ import cat_rest_moves as moves
 import clip_gallop as gallop
 import clip_kit as kit
 import clips_wild
+import fox_rest_ends
+import fox_rest_plans
 import pet_lids
 from cat_rest_plans import plan_of
 
@@ -398,12 +403,19 @@ def sleep(rig, p=None):
 # ===== the poses between ==========================================================================================
 
 SECONDS = {"Sit": 5.0, "LieDown": 4.8, "Sleep": 7.0, "GetUp": 5.4}
+FOX = {
+    "seconds": {"Sit": 5.0, "LieDown": fox_rest_plans.DOWN["seconds"], "Sleep": 7.0, "GetUp": fox_rest_plans.UP["seconds"]},
+    "stir": 5.0, "flick": 3.0,           # degrees the tip of its brush stirs, sitting, and twitches, asleep: it lies against the hind paw and the nose
+    "lids": {"LieDown": (0.8655, 1.0), "GetUp": (0.0455, 0.1455)},          # as SHUTS and OPENS
+    # shares shut between which a lid goes from one key to the next: from 22 to 36% a splinter of the lash stands out of the head clear of the eye
+    "leap": (0.21, 0.38),
+}
 RATE = 60
 WAYS = {"LieDown": "down", "GetUp": "up"}
 SHUTS, OPENS = (0.80, 1.0), (0.05, 0.15)            # shares of LieDown in which the eyes shut, and of GetUp in which they open
 
 
-def _body(rig):
+def body_of(rig):
     """The rig and its skin as cat_body wants them."""
     skin, bones = kit.Skin(rig), rig.data.bones
     held = np.where(skin.index < len(skin.names), skin.index, 0)          # the slots a point does not use point past the last bone
@@ -411,7 +423,7 @@ def _body(rig):
     return cat_body.Body(skin.names, parents, [b.head_local for b in bones], skin.co[:, :3], held, skin.weight)
 
 
-def _taken(rig, body):
+def taken(rig, body):
     """The pose the rig is in now, as numbers."""
     kit.update()
     bones = [rig.pose.bones[name] for name in body.names]
@@ -419,7 +431,7 @@ def _taken(rig, body):
     return cat_body.Pose.of(body, turns, [pb.head for pb in bones])
 
 
-def _wear(rig, pose, shut=0.0):
+def wear(rig, pose, shut=0.0):
     """Pose the rig, its eyelids `shut` of the way."""
     placed = {}
     for name in pose.body.names:
@@ -436,19 +448,28 @@ def _wear(rig, pose, shut=0.0):
     lids(rig, shut)
 
 
-def _idle(rig):
+def standing(rig):
     """Idle's first pose."""
     kit.reset(rig)
     for name, (turn, place) in kit.clip_pose(rig, "Idle", 0.0).items():
         rig.pose.bones[name].rotation_quaternion, rig.pose.bones[name].location = turn, place
 
 
+def _fox_ways(rig):
+    """{clip: the Moves that make it} of the fox."""
+    standing(rig)
+    stand = taken(rig, body_of(rig))
+    kit.reset(rig)
+    ends = fox_rest_ends.ends(stand)
+    return {clip: moves.Moves(stand.body, ends, fox_rest_plans.PLANS[way], way) for clip, way in WAYS.items()}
+
+
 def ways(key, rig):
     """{clip: the Moves that make it} of one cat."""
-    body, plan, ends = _body(rig), plan_of(key), {}
-    for name, make in (("sit", sit), ("sleep", sleep), ("stand", _idle)):
+    body, plan, ends = body_of(rig), plan_of(key), {}
+    for name, make in (("sit", sit), ("sleep", sleep), ("stand", standing)):
         make(rig)
-        ends[name] = _taken(rig, body)
+        ends[name] = taken(rig, body)
     kit.reset(rig)
     ends["sleep"] = moves.laid(ends["sleep"], plan)
     return {clip: moves.Moves(body, ends, plan, way) for clip, way in WAYS.items()}
@@ -456,10 +477,16 @@ def ways(key, rig):
 
 # ===== the clips ==================================================================================================
 
-def _lid_share(clip, t):
-    start, end = SHUTS if clip == "LieDown" else OPENS
+def _lid_share(clip, t, lids, leap=None):
+    """How far shut the lids are. `leap` (from, to): shares no key has; the way before and after them is drawn out to fill the time."""
+    start, end = lids[clip]
     share = gallop.smooth((t - start) / (end - start))
-    return share if clip == "LieDown" else 1.0 - share
+    share = share if clip == "LieDown" else 1.0 - share
+    if leap is None:
+        return share
+    low, high = leap
+    kept = 1.0 - (high - low)
+    return share * kept + (high - low if share * kept > low else 0.0)
 
 
 def _breathe(rig, rise):
@@ -474,34 +501,40 @@ def _flick(t, at, width=0.035):
     return clips_wild.pulse(t, at, width)
 
 
-def sit_loop(rig, pose, t):
-    _wear(rig, pose)
+def sit_loop(rig, pose, t, stir=TAIL_STIR):
+    wear(rig, pose)
     _breathe(rig, 0.012 * pose.body.leg * (0.5 - 0.5 * math.cos(6 * math.pi * t)))
-    for name, share, lag in (("Tail2", 3.0, 0.0), ("Tail3", TAIL_STIR - 3.0, 0.9)):      # the tip of the tail stirs on the floor
+    for name, share, lag in (("Tail2", 3.0, 0.0), ("Tail3", stir - 3.0, 0.9)):      # the tip of the tail stirs on the floor
         kit.turn(rig, name, z=share * math.sin(2 * math.pi * t - lag) * math.sin(math.pi * t) ** 2)
     kit.turn(rig, "Head", z=3.0 * math.sin(2 * math.pi * t))
     kit.turn(rig, "Ear_R", z=-18.0 * _flick(t, 0.62))
 
 
-def sleep_loop(rig, pose, t):
-    _wear(rig, pose, 1.0)
+def sleep_loop(rig, pose, t, flick=TAIL_FLICK):
+    wear(rig, pose, 1.0)
     _breathe(rig, 0.018 * pose.body.leg * (0.5 - 0.5 * math.cos(4 * math.pi * t)))
     kit.turn(rig, "Ear_L", x=16.0 * _flick(t, 0.60))
-    kit.turn(rig, "Tail3", z=TAIL_FLICK * _flick(t, 0.64, 0.06))
+    kit.turn(rig, "Tail3", z=flick * _flick(t, 0.64, 0.06))
 
 
 def add(key, rig):
-    """Key a cat's resting clips after its Idle and Walk (an animal that is no cat is left as it was)."""
-    if not key.startswith("cat_"):
-        return
-    made = ways(key, rig)
+    """Key the resting clips of a cat or the fox after its Idle and Walk (any other animal is left as it was)."""
+    if key == "fox":
+        _key(rig, _fox_ways(rig), FOX["seconds"], FOX["stir"], FOX["flick"], FOX["lids"], FOX["leap"])
+    elif key.startswith("cat_"):
+        _key(rig, ways(key, rig), SECONDS, TAIL_STIR, TAIL_FLICK, {"LieDown": SHUTS, "GetUp": OPENS})
+
+
+def _key(rig, made, lasting, stir, flick, lids, leap=None):
+    """Key the four clips: `made` {clip: the Moves of LieDown and of GetUp}, `lasting` {clip: seconds}, how far the tail stirs and twitches in degrees,
+    `lids` {clip: the shares of it in which they move}, `leap` as _lid_share takes it."""
     down = made["LieDown"]
-    loops = {"Sit": (sit_loop, down.pose(0.0)), "Sleep": (sleep_loop, down.pose(down.seconds))}
-    for name, seconds in SECONDS.items():
+    loops = {"Sit": (functools.partial(sit_loop, stir=stir), down.pose(0.0)), "Sleep": (functools.partial(sleep_loop, flick=flick), down.pose(down.seconds))}
+    for name, seconds in lasting.items():
         if name in loops:
             loop, pose = loops[name]
             kit.key_clip(rig, name, lambda r, t, loop=loop, pose=pose: loop(r, pose, t), seconds, fps=30, loop=True)
         else:
             way = made[name]
-            kit.key_clip(rig, name, lambda r, t, way=way, name=name: _wear(r, way.pose(t * way.seconds), _lid_share(name, t)), seconds, fps=RATE, loop=False)
+            kit.key_clip(rig, name, lambda r, t, way=way, name=name: wear(r, way.pose(t * way.seconds), _lid_share(name, t, lids, leap)), seconds, fps=RATE, loop=False)
     kit.quaternions(rig)
