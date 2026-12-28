@@ -24,6 +24,8 @@ RATE = 60
 ASLEEP = 7.0                            # seconds of Sleep
 BREATHS = 2
 SHUTS, OPENS = (0.71, 0.98), (0.0, 0.14)                # shares of LieDown in which the eyes shut, and of GetUp in which they open
+# Shares shut between which a lid goes from one key to the next: as it leaves the horse's, the goat's or the pig's head there, a piece of it stands by itself.
+LEAPS = {"horse": (0.13, 0.30), "goat": (0.16, 0.35), "pig": (0.18, 0.33)}
 
 
 # ===== the stifle =================================================================================================
@@ -124,14 +126,21 @@ def _breathe(rig, rise):
     kit.turn(rig, "Chest", shift=(0.0, 0.0, -rise))
 
 
-def _down(way, rig, t):
-    _put(rig, way.pose(t * way.seconds))
-    _lids(rig, gallop.smooth((t - SHUTS[0]) / (SHUTS[1] - SHUTS[0])))
+def _drawn_out(share, leap):
+    """`share` with no value between the two of `leap`: the way before and after them is drawn out to fill the time."""
+    low, high = leap
+    kept = share * (1.0 - (high - low))
+    return kept + (high - low if kept > low else 0.0)
 
 
-def _up(way, rig, t):
+def _down(way, leap, rig, t):
     _put(rig, way.pose(t * way.seconds))
-    _lids(rig, 1.0 - gallop.smooth((t - OPENS[0]) / (OPENS[1] - OPENS[0])))
+    _lids(rig, _drawn_out(gallop.smooth((t - SHUTS[0]) / (SHUTS[1] - SHUTS[0])), leap))
+
+
+def _up(way, leap, rig, t):
+    _put(rig, way.pose(t * way.seconds))
+    _lids(rig, _drawn_out(1.0 - gallop.smooth((t - OPENS[0]) / (OPENS[1] - OPENS[0])), leap))
 
 
 def _asleep(pose, breath, rig, t):
@@ -148,8 +157,9 @@ def add(key, rig):
     body = _body(rig)
     stand, sleep = _standing(rig, body), moves.asleep(body, key)
     down, up = (moves.Moves(body, stand, sleep, PLANS[key], way) for way in ("down", "up"))
+    leap = LEAPS.get(key, (0.0, 0.0))
     clips_wild.add(key, rig, {key: {
-        "LieDown": (functools.partial(_down, down), down.seconds, RATE, False),
+        "LieDown": (functools.partial(_down, down, leap), down.seconds, RATE, False),
         "Sleep": (functools.partial(_asleep, down.pose(down.seconds), PLANS[key]["breath"]), ASLEEP, RATE, True),
-        "GetUp": (functools.partial(_up, up), up.seconds, RATE, False),
+        "GetUp": (functools.partial(_up, up, leap), up.seconds, RATE, False),
     }})
