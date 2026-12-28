@@ -3628,12 +3628,23 @@
     "Sit",
     "LieDown",
     "Sleep",
-    "GetUp"
+    "GetUp",
+    "Run"
    ],
    "once": [
     "LieDown",
     "GetUp"
    ],
+   "gaits": {
+    "Walk": {
+     "speed": 0.271,
+     "seconds": 0.7
+    },
+    "Run": {
+     "speed": 3.5,
+     "seconds": 0.2667
+    }
+   },
    "variants": [
     "GN_CatTabby_faceted_01",
     "GN_CatTuxedo_faceted_01",
@@ -3725,12 +3736,23 @@
     "Sit",
     "LieDown",
     "Sleep",
-    "GetUp"
+    "GetUp",
+    "Run"
    ],
    "once": [
     "LieDown",
     "GetUp"
    ],
+   "gaits": {
+    "Walk": {
+     "speed": 0.271,
+     "seconds": 0.7
+    },
+    "Run": {
+     "speed": 3.5,
+     "seconds": 0.2667
+    }
+   },
    "variants": [
     "GN_CatTabby_faceted_01",
     "GN_CatTuxedo_faceted_01",
@@ -3837,12 +3859,23 @@
     "Sit",
     "LieDown",
     "Sleep",
-    "GetUp"
+    "GetUp",
+    "Run"
    ],
    "once": [
     "LieDown",
     "GetUp"
    ],
+   "gaits": {
+    "Walk": {
+     "speed": 0.271,
+     "seconds": 0.7
+    },
+    "Run": {
+     "speed": 3.5,
+     "seconds": 0.2667
+    }
+   },
    "variants": [
     "GN_CatTabby_faceted_01",
     "GN_CatTuxedo_faceted_01",
@@ -3930,12 +3963,23 @@
     "Sit",
     "LieDown",
     "Sleep",
-    "GetUp"
+    "GetUp",
+    "Run"
    ],
    "once": [
     "LieDown",
     "GetUp"
    ],
+   "gaits": {
+    "Walk": {
+     "speed": 0.158,
+     "seconds": 0.6667
+    },
+    "Run": {
+     "speed": 2.4,
+     "seconds": 0.2
+    }
+   },
    "variants": [],
    "eyelids": {
     "turn": -40.0,
@@ -4039,12 +4083,23 @@
     "Sit",
     "LieDown",
     "Sleep",
-    "GetUp"
+    "GetUp",
+    "Run"
    ],
    "once": [
     "LieDown",
     "GetUp"
    ],
+   "gaits": {
+    "Walk": {
+     "speed": 0.271,
+     "seconds": 0.7
+    },
+    "Run": {
+     "speed": 3.5,
+     "seconds": 0.2667
+    }
+   },
    "variants": [
     "GN_CatTabby_faceted_01",
     "GN_CatTuxedo_faceted_01",
@@ -4146,12 +4201,23 @@
     "Sit",
     "LieDown",
     "Sleep",
-    "GetUp"
+    "GetUp",
+    "Run"
    ],
    "once": [
     "LieDown",
     "GetUp"
    ],
+   "gaits": {
+    "Walk": {
+     "speed": 0.285,
+     "seconds": 0.7
+    },
+    "Run": {
+     "speed": 3.5,
+     "seconds": 0.2667
+    }
+   },
    "variants": [
     "GN_CatTabby_faceted_01",
     "GN_CatTuxedo_faceted_01",
@@ -4268,12 +4334,23 @@
     "Sit",
     "LieDown",
     "Sleep",
-    "GetUp"
+    "GetUp",
+    "Run"
    ],
    "once": [
     "LieDown",
     "GetUp"
    ],
+   "gaits": {
+    "Walk": {
+     "speed": 0.271,
+     "seconds": 0.7
+    },
+    "Run": {
+     "speed": 3.5,
+     "seconds": 0.2667
+    }
+   },
    "variants": [
     "GN_CatTuxedo_faceted_01",
     "GN_CatCalico_faceted_01",
@@ -4388,12 +4465,23 @@
     "Sit",
     "LieDown",
     "Sleep",
-    "GetUp"
+    "GetUp",
+    "Run"
    ],
    "once": [
     "LieDown",
     "GetUp"
    ],
+   "gaits": {
+    "Walk": {
+     "speed": 0.271,
+     "seconds": 0.7
+    },
+    "Run": {
+     "speed": 3.5,
+     "seconds": 0.2667
+    }
+   },
    "variants": [
     "GN_CatTabby_faceted_01",
     "GN_CatCalico_faceted_01",

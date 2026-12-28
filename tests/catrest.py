@@ -119,7 +119,7 @@ def deepest(points, inner, faces):
     solid = Solid(points, faces)
     held = [points[i] for i in inner if solid.holds(points[i])]
     skin = [[points[i] for i in face] for face in faces] if held else []
-    return max((_to_skin(p, skin) for p in held), default=0.0)
+    return max((to_skin(p, skin) for p in held), default=0.0)
 
 
 def crossed(points, faces, others):
@@ -185,7 +185,7 @@ class Worst:
             self.found[name] = (value, key)
 
 
-def _to_skin(p, skin):
+def to_skin(p, skin):
     """How far a point is from the nearest of the faces; one whose first corner is too far for the rest of it to be nearer is not looked at."""
     near = math.inf
     for away, face in sorted((math.dist(p, face[0]), face) for face in skin):
@@ -282,7 +282,7 @@ class Cat:
         trunk = trunk or Solid(points, self.trunk)
         out = [points[i] for i in self.ends[foot] if not trunk.holds(points[i])]
         skin = [[points[i] for i in face] for face in self.trunk] if out else []
-        return max((_to_skin(p, skin) for p in out), default=0.0)
+        return max((to_skin(p, skin) for p in out), default=0.0)
 
     def in_use(self, feet):
         """The same for the two forelegs or hind legs at the worst key of Walk and Sit: what this cat's build shows in its ordinary clips."""
@@ -298,7 +298,7 @@ class Cat:
         """How far (metres) the joint a leg turns about, its shoulder or its hip, is outside the trunk."""
         bone = LEGS[foot][0]
         joint = tuple(sum(m * c for m, c in zip(row, (*self.model.at(bone), 1.0))) for row in matrices[self.model.model.names.index(bone)][:3])
-        return 0.0 if trunk.holds(joint) else _to_skin(joint, [[points[i] for i in face] for face in self.trunk])
+        return 0.0 if trunk.holds(joint) else to_skin(joint, [[points[i] for i in face] for face in self.trunk])
 
     def _carried(self, points, paws, worst, key):
         """Who carries each end of the body: a paw or a part of that same end. No paw may move while any of it presses on the floor, not even one that
