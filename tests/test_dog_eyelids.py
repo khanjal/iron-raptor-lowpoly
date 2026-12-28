@@ -22,7 +22,7 @@ from tests.test_planted_feet import depth  # noqa: E402
 from tools.paints import palette_entries  # noqa: E402
 
 BONES = ("eyelid_l", "eyelid_r")
-# the animals that only carry the lids (they have no clip that shuts them), with the colours their eyes are drawn in
+# the other animals with lids, with the colours their eyes are drawn in
 CAT_INKS = ("rubber", "enamel_white")
 OTHERS = {
     "GN_Horse_faceted_01": ("shadow", "enamel_white"), "GN_Cow_faceted_01": (*CAT_INKS, "bark"), "GN_Pig_faceted_01": (*CAT_INKS, "fabric_pink"),
@@ -76,6 +76,7 @@ OPEN_WITHIN = 0.03             # of that
 THROUGH = 0.0005               # m: the most a fixed part may stand through a shut rolled lid
 EYE = 0.035                    # metres: an eye's parts are this near the line its lid looks along (a dog as drawn, before its scale)
 TILTS = (0.0, 20.0, -20.0)     # degrees off that line, across and up: where the eye is looked at from
+LEAP = {"GN_Fox_faceted_01": (0.22, 0.36)}          # shares shut at which a splinter of the lash stands clear of the eye: no key of a clip has them
 STEP = 0.01                    # metres: how much further than in both keys beside it a vertex may move in one key of LieDown
 
 
@@ -775,6 +776,17 @@ class Eyelids(unittest.TestCase):
                             self.assertLessEqual(max(sign * (a - b) for a, b in zip(turns, turns[1:])), OFF, "blinks")
                         else:
                             self.assertLess(max(abs(a) for a in turns), OFF)
+
+    def test_no_key_holds_a_lid_where_its_lash_stands_clear_of_the_eye(self):
+        for aid, (low, high) in LEAP.items():
+            model, close = self.models[aid], ASSETS[aid]["eyelids"]["turn"]
+            for bone in BONES:
+                for clip in ASSETS[aid]["clips"]:
+                    shares = [a / close for a in angles(model, clip, bone)]
+                    with self.subTest(aid, bone=bone, clip=clip):
+                        self.assertEqual([key for key, share in enumerate(shares) if low <= share <= high], [])
+                        across = sum((a < low) != (b < low) for a, b in zip(shares, shares[1:]))
+                        self.assertEqual(across, 1 if clip in ("LieDown", "GetUp") else 0)
 
     def test_wherever_a_lid_is_shut_it_has_slid_as_far_as_the_manifest_says(self):
         """Every animal with lids, every clip: the slide is the manifest's `shift` in metres, which on the farm animals is not the bone's length."""

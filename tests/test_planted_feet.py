@@ -22,6 +22,7 @@ SHORT = 80                             # keys: a clip up to this long is looked 
 FEET = tuple(f"{end}Foot_{side}" for end in ("Front", "Hind") for side in "LR")
 UPPER_PAWS = ("FrontFoot_L never comes nearer the floor", "HindFoot_L never comes nearer the floor")
 UPPER_MOST = 0.015                     # metres over the floor of the cats' upper paws asleep: they lie on the lower ones, no more than a paw's thickness up
+FOX_UPPER = 0.030                      # the fox's: twice as long in the leg, its paws are that much thicker
 STANDING = ("Idle", "Alert", "Graze", "Eat", "RearUp")
 LIFTED = {"RearUp": FEET[:2]}          # the feet that a standing clip does take off the floor
 KNOWN = {                              # legs that still cross in older clips: to be fixed in a change of its own, and taken off this list there
@@ -152,9 +153,9 @@ class PlantedFeet(unittest.TestCase):
             for clip in (c for c in asset["clips"] if c not in KNOWN.get(aid, ())):
                 with self.subTest(aid, clip=clip):
                     found = faults(model, clip)
-                    if clip == "Sleep" and "_Cat" in aid:                 # curled, the upper paws lie on the lower ones and the chin
+                    if clip == "Sleep" and ("_Cat" in aid or "_Fox" in aid):                 # curled, the upper paws lie on the lower ones and the chin
                         low = {foot: height for foot, (height, _high) in soles(model, clip).items()}
-                        self.assertLessEqual(max(low["FrontFoot_L"], low["HindFoot_L"]), UPPER_MOST)
+                        self.assertLessEqual(max(low["FrontFoot_L"], low["HindFoot_L"]), FOX_UPPER if "_Fox" in aid else UPPER_MOST)
                         found = [fault for fault in found if not fault.startswith(UPPER_PAWS)]
                     if clip == "Sleep" and "_Dog" in aid:                 # asleep on its side, the upper paws lie on the lower ones
                         barrel = "Bulldog" in aid or "Dachshund" in aid     # the body rests on the thigh and holds this hind paw a little up
