@@ -63,7 +63,7 @@ BODIES = {
     "woman_broad": Shape("GP_Wardrobe_WomanBroad_01", "Broad woman", 1.68, "woman", 1.35, "Day dress", face={"smile": 1.6}),
 }
 SLOTS = {"Hair": Slot("Hair", "Bald"), "Top": Slot("Top"), "Outer": Slot("Jacket", "None"), "Bottom": Slot("Bottoms"), "Shoes": Slot("Shoes"),
-         "Tie": Slot("Tie", "None")}
+         "Tie": Slot("Tie", "None"), "Beard": Slot("Beard", "None")}
 # what a garment is cut with: trousers for a tucked-in top, so that they have their belt (a loose top hides it), and a jacket for a loose one (LOOSE)
 LOOSE = WEAR["tee"]
 CONTEXT = {"Top": WEAR["work_shirt"], "Bottom": WEAR["trousers"], "Shoes": WEAR["dress_shoes"]}
@@ -71,6 +71,11 @@ CONTEXT = {"Top": WEAR["work_shirt"], "Bottom": WEAR["trousers"], "Shoes": WEAR[
 
 def hair(label, name, **more):
     return Garment(label, name, {"colour": ("Hair", HAIR), **more})
+
+
+def beard(label, name):
+    """A beard that closes round the mouth has one of its own, drawn on it."""
+    return hair(label, name, lips=("Mouth", "meat_red"))
 
 
 def wear(label, name, options=None, without=(), repaint=None, socks=None, **parts):
@@ -155,6 +160,10 @@ CLOSET = {
     ],
     "Tie": [
         wear("Tie", "tie", colour=("Tie", "hay")),
+    ],
+    "Beard": [
+        beard("Short beard", "short_beard"), beard("Full beard", "bushy_beard"), beard("Long beard", "long_beard"), beard("Goatee", "goatee"),
+        hair("Chin curtain", "chin_curtain"), hair("Sideburns", "sideburns"), hair("Moustache", "moustache"),
     ],
 }
 

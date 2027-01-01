@@ -16,7 +16,7 @@ LIST = json.loads((ROOT / "site" / "wardrobe.json").read_text(encoding="utf-8"))
 GARMENTS = LIST["garments"]
 SLOTS = [row["slot"] for row in LIST["slots"]]
 ENTRIES = {a["id"]: a for a in json.loads((ROOT / "site" / "manifest.json").read_text(encoding="utf-8"))["assets"] if a["type"] == catalog_wardrobe.TYPE}
-FILE_LIMIT, WORN_LIMIT = 4_000_000, 4000           # bytes of a body with its closet, triangles of one dressed person
+FILE_LIMIT, WORN_LIMIT = 4_500_000, 4000           # bytes of a body with its closet, triangles of one dressed person
 GRID = 16
 
 
@@ -80,7 +80,7 @@ class Wardrobe(unittest.TestCase):
         owner = {row["swatch"]: "Body" for row in LIST["body"]["colors"]}
         for garment in GARMENTS:
             for row in garment["colors"]:
-                slot = "Body" if garment["slot"] == "Hair" and row["part"] == "Hair" else garment["slot"]
+                slot = "Body" if garment["slot"] in ("Hair", "Beard") and row["part"] == "Hair" else garment["slot"]          # (one swatch paints them all)
                 self.assertEqual(owner.setdefault(row["swatch"], slot), slot, f"{garment['label']}: {row['part']}")
 
     def test_a_garment_is_drawn_in_its_listed_colors(self):

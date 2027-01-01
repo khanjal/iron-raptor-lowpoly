@@ -101,6 +101,7 @@ For a first-person office game whose players pick what they wear. Four bodies (m
 | Bottoms | Chinos, jeans, suit pants, cargo pants, wide-leg pants, joggers, shorts, leggings, pencil skirt, plaid skirt, day dress skirt, pajama bottoms, coverall legs, creature suit legs |
 | Shoes | Dress shoes, loafers, sneakers, high tops, Chelsea boots, ballet flats, rain boots, socks, socks and sandals, bunny slippers |
 | Tie | Tie; or none |
+| Beard | Short beard, full beard, long beard, goatee, chin curtain, sideburns, moustache; or none |
 
 **How any top goes with any bottom and any jacket**
 
@@ -109,5 +110,19 @@ For a first-person office game whose players pick what they wear. Four bodies (m
 - A dress or a one-piece suit is a top and a skirt or legs in the same color, each of which also works alone.
 - A shirt's armpit folds come through a sleeved jacket when the arms hang. A roomier jacket did not cure it and looked bulky, so each top has a second mesh of what a jacket leaves to be seen: the front, the collar and the cuffs.
 - Hooded tops leave no room for a jacket, and a tie goes only on the three collared shirts that are tucked in (`without` in the list). Long hair hangs 40 mm further back than on the cast, outside a hood.
+
+**Beards** (`kit_wardrobe_beards.py`; numbers from photographs and barbers' guides, an estimate and not a standard)
+
+| Beard | Covers | Stands off the skin | Hangs below the chin |
+| --- | --- | --- | --- |
+| Short beard | jaw, chin and lip, up in front of the ear to the hair | 7 mm | no |
+| Full beard | the same | 16 mm | 24 mm |
+| Long beard | the same, 30% narrower at its end | 14 mm | 85 mm, to the collar |
+| Goatee | chin and round the mouth, 33 degrees to either side | 8 mm | no |
+| Chin curtain | the edge of the jaw from ear to ear, lip and cheeks bare | 9 mm | no |
+| Sideburns | the cheek in front of the ear, chin bare | 7 mm | no |
+| Moustache | under the nose, past the corners of the mouth | the cast's | no |
+
+Each is the head's own faces pushed out and cut to a cheek line, which dips below the cheekbone: cut straight across, as on the cast's full beard, it read as a mask. All take the hair's swatch. Those that close round the mouth have a small mouth of their own on them.
 
 **Sitting:** a skirt's back is pressed flat as on the cast, and its front is laid on the thighs, its lining just under it, so that the hands lie on the lap. The clips are measured on a plainly dressed person on the same rig, who is then taken away. The broad man's belly gives way 35 mm to his forearms (`soft_belly`): without that they are pushed aside and his hands miss his thighs.
