@@ -60161,7 +60161,7 @@
      "hex": "#D4AF37"
     },
     {
-     "part": "Cap",
+     "part": "Shade",
      "swatch": 89,
      "hex": "#5FA5A0"
     }
@@ -60514,7 +60514,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 912,
+   "triangles": 1004,
    "size": [
     0.56,
     0.42,
@@ -60584,7 +60584,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 936,
+   "triangles": 948,
    "size": [
     0.5,
     0.46,
@@ -60654,7 +60654,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 1224,
+   "triangles": 1458,
    "size": [
     0.66,
     0.44,
@@ -61959,7 +61959,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 515,
+   "triangles": 711,
    "size": [
     0.6,
     0.45,
@@ -73495,7 +73495,7 @@
      "hex": "#4A525A"
     },
     {
-     "part": "Armrests and casters",
+     "part": "Armrests",
      "swatch": 144,
      "hex": "#1B1B1E"
     }

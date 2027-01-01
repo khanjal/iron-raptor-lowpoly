@@ -7,7 +7,7 @@ its plate, on the ceiling. Lit parts are parts of their own (kind "lamp") with a
 Parts tables and what each follows: docs/assets/briefs/office-eras.md.
 """
 
-from math import cos, pi, radians, sin
+from math import cos, dist, hypot, pi, radians, sin
 import sys
 from pathlib import Path
 
@@ -78,8 +78,8 @@ def workstation_fifties():
         lib.lathe(p, CHROME, [(face - 0.006, r), (face + 0.020, r + 0.003)], centre=(x, 0.070), axis="y", n=12)
         lib.lathe(p, BAKELITE, [(face - 0.028, r * 0.55), (face - 0.004, r * 0.72)], centre=(x, 0.070), axis="y", n=10)
     lib.lathe(p, AMBER, [(face - 0.006, 0.007), (face + 0.020, 0.009)], centre=(0.075, 0.070), axis="y", n=8)
-    for k in range(6):                                                                              # the loudspeaker's slots
-        p.box(BAKELITE, (-0.235 + 0.040 * k, 0.037, 0.070), (0.016, 0.020, 0.070))
+    for k in range(6):                                                                              # the loudspeaker's slats, as the face leans
+        p.box(BAKELITE, (-0.235 + 0.040 * k, 0.0445, 0.070), (0.016, 0.012, 0.070), rot=(-7.9, 0, 0))
     _round_keys(p)
     lib.sweep(p, BAKELITE, [(-0.02, -0.090, 0.018), (-0.03, -0.02, 0.008), (-0.01, 0.060, 0.016)], 0.007, n=5)
     return p
@@ -156,6 +156,17 @@ def _rays(x, z, near, far, n, half, phase=0.0):
     return out
 
 
+def _ring(x, z, planet, rx, rz, deg, n=28):
+    """A planet's ring as flat pieces: its near half crosses the planet, its far half is hidden behind it."""
+    a = radians(deg)
+
+    def at(k, size):
+        u, v = size * rx * cos(2 * pi * k / n), size * rz * sin(2 * pi * k / n)
+        return (x + u * cos(a) - v * sin(a), z + u * sin(a) + v * cos(a))
+    hidden = [0 < k + 0.5 < n / 2 and hypot(rx * cos(2 * pi * (k + 0.5) / n), rz * sin(2 * pi * (k + 0.5) / n)) < planet for k in range(n)]
+    return [[at(k, 0.86), at(k, 1.0), at(k + 1, 1.0), at(k + 1, 0.86)] for k in range(n) if not hidden[k]]
+
+
 def _boomerang(x, z, size, deg):
     """A rounded boomerang as two convex halves."""
     a = radians(deg)
@@ -168,9 +179,9 @@ def print_atomic():
     """Starbursts and planets with rings of the atomic age."""
     return _print("GD_Frame_Atomic_01", "cream", (
         (TEAL, [oval(-0.13, 0.02, 0.085, 0.085, 16), turned(0.20, -0.09, 0.006, 0.20)]),
-        ("terracotta", [oval(0.10, -0.10, 0.055, 0.055, 14), turned(-0.13, 0.02, 0.27, 0.010, 20)]),
+        ("terracotta", [oval(0.10, -0.10, 0.055, 0.055, 14), *_ring(-0.13, 0.02, 0.085, 0.145, 0.040, 20)]),
         ("fabric_mustard", _rays(0.15, 0.10, 0.012, 0.085, 12, 0.005) + [oval(0.20, -0.17, 0.016, 0.016, 8)]),
-        (BLACK, _rays(-0.22, -0.13, 0.004, 0.050, 8, 0.004, 0.2) + [oval(-0.13, 0.02, 0.016, 0.016, 8)])))
+        (BLACK, _rays(-0.22, -0.13, 0.004, 0.050, 8, 0.004, 0.2))))
 
 
 @piece("PrintBoomerang")
@@ -309,10 +320,26 @@ def ceiling_lamp_bars():
     return p
 
 
+def _bent(path, closed, reach=0.010):
+    """A path with its sharp corners cut off, as glass tube bends and never folds."""
+    out = []
+    for i, b in enumerate(path):
+        a, c = path[i - 1], path[(i + 1) % len(path)]
+        ab, bc = dist(a, b), dist(b, c)
+        turn = ((b[0] - a[0]) * (c[0] - b[0]) + (b[1] - a[1]) * (c[1] - b[1])) / (ab * bc)
+        if turn > 0.6 or min(ab, bc) < 2 * reach or (not closed and i in (0, len(path) - 1)):
+            out.append(b)
+        else:
+            near, far = min(reach, ab * 0.4) / ab, min(reach, bc * 0.4) / bc
+            out += [tuple(q + (p - q) * near for p, q in zip(a, b)), tuple(q + (p - q) * far for p, q in zip(c, b))]
+    return out
+
+
 def _neon(aid, size, tubes, light):
     """Bent tubes on a dark plate that stands off the wall. tubes: (colour, path of (x, z), closed)."""
     p = Prop(aid)
     w, h = size
+    tubes = [(colour, _bent(path, closed), closed) for colour, path, closed in tubes]
     face = -0.036
     lib.prism(p, BLACK, lib.chamfered(0, 0, w / 2, h / 2, 0.035), face, face + 0.014, bevel=0.003, plane="y")
     for x in (-w / 2 + 0.06, w / 2 - 0.06):
@@ -336,7 +363,7 @@ def _arc(cx, cz, rx, rz, a0, a1, n):
 @piece("NeonNoodles")
 def neon_noodles():
     """A bowl of noodles with two chopsticks and steam."""
-    bowl = [(-0.17, 0.0)] + _arc(0, 0.0, 0.17, 0.15, 180, 360, 12)
+    bowl = _arc(0, 0.0, 0.17, 0.15, 180, 360, 12)
     foot = [(-0.06, -0.165), (0.06, -0.165)]
     noodles = [(-0.125 + 0.0125 * k, 0.040 if k % 2 else 0.028) for k in range(21)]
     sticks = [[(0.02, 0.055), (0.17, 0.175)], [(0.055, 0.050), (0.195, 0.150)]]

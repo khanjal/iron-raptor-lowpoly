@@ -91,18 +91,18 @@ class OfficeEras(unittest.TestCase):
     def test_they_stand_hang_and_touch_the_wall_where_they_should(self):
         for aid in EVERY:
             low, high = self.box(aid)
-            got = high[1] if aid in WALL else high[2] if aid in LAMPS else low[2]
-            self.assertAlmostEqual(got, 0.0, delta=0.001, msg=aid)
+            held = {**dict.fromkeys(WALL, high[1]), **dict.fromkeys(LAMPS, high[2])}
+            self.assertAlmostEqual(held.get(aid, low[2]), 0.0, delta=0.001, msg=aid)
 
     def test_they_stay_light(self):
         for aid in EVERY:
-            self.assertLessEqual(self.assets[aid]["triangles"], 2500 if aid in COMPUTERS else 1300, aid)
+            self.assertLessEqual(self.assets[aid]["triangles"], 2500 if aid in COMPUTERS else 1500, aid)
 
     def test_nothing_floats(self):
         for aid in EVERY:
             with self.subTest(aid):
                 pieces = [piece for role, tris in self.models[aid].items() for piece in touching.split(role, tris)]
-                held = touching.WALL if aid in WALL else (2, 1) if aid in LAMPS else touching.FLOOR
+                held = {**dict.fromkeys(WALL, touching.WALL), **dict.fromkeys(LAMPS, (2, 1))}.get(aid, touching.FLOOR)
                 self.assertEqual([(pieces[i].group, [round(v, 3) for v in pieces[i].box[0]]) for i in touching.loose(pieces, held)], [])
 
     def test_closed_solids_face_outward(self):

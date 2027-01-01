@@ -2725,11 +2725,11 @@
   "$main": "Seat and back",
   "metal_galv": "Frame",
   "metal_dark": "Mechanism",
-  "black_b": "Armrests and casters"
+  "black_b": "Armrests"
  },
  "GD_CeilingLamp_Saucer_01": {
   "$main": "Rim",
-  "trailer_teal": "Cap"
+  "trailer_teal": "Shade"
  },
  "GO_Workstation_Future_01": {
   "$main": "Housing and keyboard",
