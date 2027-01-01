@@ -1232,6 +1232,11 @@
   "plant_green": "Stems and leaves",
   "paint_white": "Daisies"
  },
+ "GD_FishBowl_01": {
+  "$main": "Gravel",
+  "plant_green": "Water plant",
+  "glass": "Rim"
+ },
  "GD_Frame_Landscape_01": {
   "$main": "Frame",
   "tile_blue": "Sky",
