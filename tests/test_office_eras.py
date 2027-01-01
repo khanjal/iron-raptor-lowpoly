@@ -73,7 +73,7 @@ class OfficeEras(unittest.TestCase):
             with self.subTest(aid):
                 faces = [(swatch, turned(tri)) for swatch, tri in painted(MODELS / f"{aid}.glb")]
                 glass = touching.box_of([p for swatch, tri in faces if swatch == names["screen"] for p in tri])
-                self.assertAlmostEqual(glass[0][1], GLASS, delta=0.002)
+                self.assertAlmostEqual(glass[0][1], GLASS, delta=0.0005)
                 self.assertAlmostEqual((glass[0][2] + glass[1][2]) / 2, MIDDLE, delta=0.002)
                 for axis, size in zip((0, 2), PICTURE):
                     self.assertAlmostEqual(glass[1][axis] - glass[0][axis], size, delta=0.01)

@@ -4,7 +4,7 @@ Plain data like catalog_holiday.py; catalog.py merges BUILD_ERAS, ASSETS_ERAS an
 """
 
 COMPUTER, CHAIR, PANEL = "decor/electronics/computer", "furniture/office/chair", "furniture/cubicle/panel"
-FRAME, LAMP, NEON = "decor/wall/frame-portrait", "decor/lighting/ceiling-lamp", "decor/lighting/neon-sign"
+FRAME, LAMP, NEON = "decor/wall/frame-landscape", "decor/lighting/ceiling-lamp", "decor/lighting/neon-sign"
 FIFTIES, FUTURE = "office fifties 1950s retro midcentury atomic", "office future cyberpunk neon dark glow sci-fi"
 PANELS, PRINTS, SIGNS = "cubicle-panel-future", "gd-frame-atomic", "gd-neon-city"
 

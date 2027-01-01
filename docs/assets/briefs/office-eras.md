@@ -35,7 +35,7 @@ Dark, angular and lit by thin lines, as a rainy city at night. Light comes in tw
 | `GO_Desk_Future_01` | 1.60 x 0.75 x 0.74 | slab, two legs of plate, back panel, a line of light under the front edge (`Light`) | 208 |
 | `GO_Cubicle_Panel_High_Future_01`, `_Low_`, `_Glass_` | 1.5 x 0.34 x 1.6, 1.2, 1.6 | the plain panel in dark colors, a line of light along the top on both sides (`Light`) | 120, 120, 156 |
 | `GD_CeilingLamp_Bars_01` | 1.20 x 0.17, 0.21 down | ceiling plate, two rods, one long and one short trough with a bar of light each (`Light`) | 252 |
-| `GD_NeonSign_Noodles_01`, `_Skyline_01`, `_Fish_01` | 0.50 x 0.46; 0.66 x 0.44; 0.56 x 0.42 | dark board on four standoffs, bent tubes on clips (`Tubes`) | 948, 1,458, 1,004 |
+| `GD_NeonSign_Noodles_01`, `_Skyline_01`, `_Fish_01` | 0.50 x 0.46; 0.66 x 0.44; 0.56 x 0.42 | dark board on four standoffs, bent tubes on clips (`Tubes`) | 922, 1,168, 994 |
 
 What is named `Light` or `Tubes` is a part of its own of kind "lamp" with a light marker in it; the small lights on computers and chairs are only color.
 

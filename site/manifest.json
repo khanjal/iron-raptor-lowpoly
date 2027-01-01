@@ -55866,12 +55866,12 @@
      "hex": "#1E2A33"
     },
     {
-     "part": "Bezel and dials",
+     "part": "Bezel and key stems",
      "swatch": 2,
      "hex": "#A9B4BC"
     },
     {
-     "part": "Keys and grille",
+     "part": "Keys and knobs",
      "swatch": 144,
      "hex": "#1B1B1E"
     }
@@ -60514,7 +60514,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 1004,
+   "triangles": 994,
    "size": [
     0.56,
     0.42,
@@ -60584,7 +60584,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 948,
+   "triangles": 922,
    "size": [
     0.5,
     0.46,
@@ -60654,7 +60654,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 1458,
+   "triangles": 1168,
    "size": [
     0.66,
     0.44,
@@ -61784,6 +61784,136 @@
    ]
   },
   {
+   "id": "GD_Frame_Atomic_01",
+   "name": "Framed print, planets",
+   "type": "decor/wall/frame-landscape",
+   "tags": [
+    "1950s",
+    "atomic",
+    "black",
+    "fifties",
+    "frame",
+    "light-oak",
+    "midcentury",
+    "new",
+    "office",
+    "planets",
+    "print",
+    "retro",
+    "starburst",
+    "wall",
+    "walnut"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 711,
+   "size": [
+    0.6,
+    0.45,
+    0.024
+   ],
+   "glb": "models/GD_Frame_Atomic_01.glb",
+   "thumb": "thumbs/GD_Frame_Atomic_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GD_Frame_Atomic_02"
+   ],
+   "paintable": [
+    {
+     "part": "Frame",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Walnut",
+     "hex": "#6B4A2E",
+     "swap": {}
+    },
+    {
+     "name": "Light oak",
+     "hex": "#C9A06A",
+     "swap": {
+      "1": "#C9A06A"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "1": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_Frame_Atomic_02",
+   "name": "Framed print, boomerangs",
+   "type": "decor/wall/frame-landscape",
+   "tags": [
+    "1950s",
+    "atomic",
+    "black",
+    "boomerang",
+    "fifties",
+    "frame",
+    "light-oak",
+    "midcentury",
+    "new",
+    "office",
+    "pattern",
+    "print",
+    "retro",
+    "wall",
+    "walnut"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 352,
+   "size": [
+    0.6,
+    0.45,
+    0.024
+   ],
+   "glb": "models/GD_Frame_Atomic_02.glb",
+   "thumb": "thumbs/GD_Frame_Atomic_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GD_Frame_Atomic_01"
+   ],
+   "paintable": [
+    {
+     "part": "Frame",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Walnut",
+     "hex": "#6B4A2E",
+     "swap": {}
+    },
+    {
+     "name": "Light oak",
+     "hex": "#C9A06A",
+     "swap": {
+      "1": "#C9A06A"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "1": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
    "id": "GD_Frame_Landscape_01",
    "name": "Picture frame, landscape",
    "type": "decor/wall/frame-landscape",
@@ -61933,136 +62063,6 @@
      "part": "Sea",
      "swatch": 71,
      "hex": "#7FB3C8"
-    }
-   ]
-  },
-  {
-   "id": "GD_Frame_Atomic_01",
-   "name": "Framed print, planets",
-   "type": "decor/wall/frame-portrait",
-   "tags": [
-    "1950s",
-    "atomic",
-    "black",
-    "fifties",
-    "frame",
-    "light-oak",
-    "midcentury",
-    "new",
-    "office",
-    "planets",
-    "print",
-    "retro",
-    "starburst",
-    "wall",
-    "walnut"
-   ],
-   "rigged": false,
-   "interactive": false,
-   "triangles": 711,
-   "size": [
-    0.6,
-    0.45,
-    0.024
-   ],
-   "glb": "models/GD_Frame_Atomic_01.glb",
-   "thumb": "thumbs/GD_Frame_Atomic_01.png",
-   "parts": {},
-   "clips": [],
-   "variants": [
-    "GD_Frame_Atomic_02"
-   ],
-   "paintable": [
-    {
-     "part": "Frame",
-     "swatch": 1,
-     "hex": "#6B4A2E"
-    }
-   ],
-   "paints": [
-    {
-     "name": "Walnut",
-     "hex": "#6B4A2E",
-     "swap": {}
-    },
-    {
-     "name": "Light oak",
-     "hex": "#C9A06A",
-     "swap": {
-      "1": "#C9A06A"
-     }
-    },
-    {
-     "name": "Black",
-     "hex": "#1B1B1E",
-     "swap": {
-      "1": "#1B1B1E"
-     }
-    }
-   ]
-  },
-  {
-   "id": "GD_Frame_Atomic_02",
-   "name": "Framed print, boomerangs",
-   "type": "decor/wall/frame-portrait",
-   "tags": [
-    "1950s",
-    "atomic",
-    "black",
-    "boomerang",
-    "fifties",
-    "frame",
-    "light-oak",
-    "midcentury",
-    "new",
-    "office",
-    "pattern",
-    "print",
-    "retro",
-    "wall",
-    "walnut"
-   ],
-   "rigged": false,
-   "interactive": false,
-   "triangles": 352,
-   "size": [
-    0.6,
-    0.45,
-    0.024
-   ],
-   "glb": "models/GD_Frame_Atomic_02.glb",
-   "thumb": "thumbs/GD_Frame_Atomic_02.png",
-   "parts": {},
-   "clips": [],
-   "variants": [
-    "GD_Frame_Atomic_01"
-   ],
-   "paintable": [
-    {
-     "part": "Frame",
-     "swatch": 1,
-     "hex": "#6B4A2E"
-    }
-   ],
-   "paints": [
-    {
-     "name": "Walnut",
-     "hex": "#6B4A2E",
-     "swap": {}
-    },
-    {
-     "name": "Light oak",
-     "hex": "#C9A06A",
-     "swap": {
-      "1": "#C9A06A"
-     }
-    },
-    {
-     "name": "Black",
-     "hex": "#1B1B1E",
-     "swap": {
-      "1": "#1B1B1E"
-     }
     }
    ]
   },

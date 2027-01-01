@@ -2718,8 +2718,8 @@
  "GO_Workstation_Fifties_01": {
   "$main": "Plinth and keyboard",
   "enamel_cream": "Monitor housing",
-  "metal_galv": "Bezel and dials",
-  "black_b": "Keys and grille"
+  "metal_galv": "Bezel and key stems",
+  "black_b": "Keys and knobs"
  },
  "GO_Chair_Fifties_01": {
   "$main": "Seat and back",

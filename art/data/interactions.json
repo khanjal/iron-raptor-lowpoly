@@ -28833,8 +28833,8 @@
       -0.205
      ],
      "colour": "cool",
-     "range": 4.0,
-     "intensity": 0.05,
+     "range": 6.0,
+     "intensity": 1.0,
      "flicker": false,
      "when": "on",
      "shape": "point",
@@ -28871,8 +28871,8 @@
       -0.4
      ],
      "colour": "warm",
-     "range": 4.0,
-     "intensity": 0.05,
+     "range": 6.0,
+     "intensity": 1.0,
      "flicker": false,
      "when": "on",
      "shape": "point",

@@ -32,8 +32,9 @@ SEAT, ARM_X, ARM_TOP = 0.53, 0.30, 0.697                            # GO_Chair_O
 HUB = (0.0, -0.02)
 
 
-def _glow(p, part, at, colour, reach):
-    p.emit("light", part, pos=at, colour=colour, range=reach, intensity=0.05, flicker=False, when="on", shape="point", part=part, shine=hol.SHINE)
+def _glow(p, part, at, colour, reach, intensity=0.05):
+    """A light marker: faint for signs and trim, 1.0 (as the library's other room lights) for what lights a room."""
+    p.emit("light", part, pos=at, colour=colour, range=reach, intensity=intensity, flicker=False, when="on", shape="point", part=part, shine=hol.SHINE)
     p.trait("power", "blackout")
 
 
@@ -44,7 +45,7 @@ def _lamp(p, role=LIGHT):
 def _bezel(p, colour, size, corner, y0, y1, bevel=0.006):
     """A frame round the picture; its opening is the picture's size."""
     outer = rrect(0, SCREEN_Z, *size, corner, 2)
-    inner = rrect(0, SCREEN_Z, SCREEN_W + 0.004, SCREEN_H + 0.004, 0.006, 2)
+    inner = rrect(0, SCREEN_Z, SCREEN_W, SCREEN_H, 0.006, 2)
     lib.frame(p, colour, outer, inner, y0, y1, bevel=bevel, plane="y")
 
 
@@ -61,7 +62,7 @@ def _round_keys(p):
             x = -0.190 + 0.034 * c + (r % 2) * 0.017
             lib.pin(p, CHROME, (x, y), 0.0035, bed(y) - 0.010, bed(y) + 0.008, n=4)
             lib.pin(p, BAKELITE, (x, y), 0.0125, bed(y) + 0.006, bed(y) + 0.013, n=8)
-    p.box(BAKELITE, (-0.02, -0.262, bed(-0.262) + 0.008), (0.20, 0.018, 0.014), rot=(17, 0, 0))
+    p.box(BAKELITE, (-0.02, -0.262, bed(-0.262) + 0.005), (0.20, 0.018, 0.014), rot=(17, 0, 0))
 
 
 @piece("WorkstationFifties")
@@ -71,7 +72,7 @@ def workstation_fifties():
     slab(p, CREAM, (0, SCREEN_Z), (0.660, 0.420), 0.070, 0.074, 0.176, 0.012, steps=3)
     slab(p, CREAM, (0, SCREEN_Z), (0.520, 0.330), 0.080, 0.160, 0.250, 0.030, steps=3)           # the back of the tube
     _bezel(p, CHROME, (0.584, 0.360), 0.040, 0.050, 0.078, 0.005)
-    prism(p, SCREEN, turned(0, SCREEN_Z, SCREEN_W + 0.006, SCREEN_H + 0.006), GLASS - 0.001, GLASS + 0.007)
+    prism(p, SCREEN, turned(0, SCREEN_Z, SCREEN_W + 0.006, SCREEN_H + 0.006), GLASS, GLASS + 0.007)
     side_prism(p, TEAL, [(0.030, 0.0), (0.050, 0.145), (0.215, 0.145), (0.225, 0.0)], 0.290, 0.014)
     face = 0.030
     for x, r in ((0.215, 0.026), (0.140, 0.026)):                                                   # two dials
@@ -132,7 +133,7 @@ def ceiling_lamp_saucer():
     lib.lathe(p, "gold", [(-0.374, 0.270), (-0.360, 0.297), (-0.352, 0.297), (-0.346, 0.280)], n=18)
     with _lamp(p):
         lib.lathe(p, "glow_warm", [(-0.440, 0.060), (-0.425, 0.140), (-0.390, 0.215), (-0.362, 0.245)], n=18)
-    _glow(p, LIGHT, (0, 0, -0.400), "warm", 4.0)
+    _glow(p, LIGHT, (0, 0, -0.400), "warm", 6.0, 1.0)
     return p
 
 
@@ -186,7 +187,7 @@ def print_atomic():
 
 @piece("PrintBoomerang")
 def print_boomerang():
-    """Boomerangs over a field of thin crossed lines."""
+    """Boomerangs over a field of thin upright lines."""
     lines = [turned(-0.24 + 0.08 * k, 0, 0.003, 0.412) for k in range(7)]
     return _print("GD_Frame_Atomic_02", "siding_green", (
         ("paint_white", lines),
@@ -221,7 +222,7 @@ def workstation_future():
     for k in range(4):                                                                              # fins that cool it
         p.box(BLACK, (0, 0.167, SCREEN_Z - 0.075 + 0.05 * k), (0.32, 0.016, 0.014))
     _bezel(p, BLACK, (0.546, 0.322), 0.008, 0.058, 0.074, 0.003)
-    prism(p, SCREEN, turned(0, SCREEN_Z, SCREEN_W + 0.006, SCREEN_H + 0.006), GLASS - 0.001, GLASS + 0.004)
+    prism(p, SCREEN, turned(0, SCREEN_Z, SCREEN_W + 0.006, SCREEN_H + 0.006), GLASS, GLASS + 0.004)
     for s, colour in ((-1, CYAN), (1, VIOLET)):
         p.box(colour, (s * 0.293, 0.0715, SCREEN_Z), (0.010, 0.009, 0.230))
     side_prism(p, TRIM, [(0.000, 0.0), (0.020, 0.030), (0.085, 0.060), (0.095, 0.200), (0.150, 0.200), (0.185, 0.0)], 0.095, 0.010)
@@ -314,9 +315,9 @@ def ceiling_lamp_bars():
         lib.block(p, SHELL, (shift - half, y - 0.030, -0.200), (shift + half, y + 0.030, -0.158), cut=0.006)
         with _lamp(p):
             lib.block(p, colour, (shift - half + 0.02, y - 0.017, -0.207), (shift + half - 0.02, y + 0.017, -0.196))
-    for x in (-0.21, 0.21):
+    for x in (-0.195, 0.21):
         p.box(TRIM, (x, 0, -0.166), (0.030, 0.140, 0.012))
-    _glow(p, LIGHT, (0, 0, -0.205), "cool", 4.0)
+    _glow(p, LIGHT, (0, 0, -0.205), "cool", 6.0, 1.0)
     return p
 
 
@@ -365,7 +366,7 @@ def neon_noodles():
     """A bowl of noodles with two chopsticks and steam."""
     bowl = _arc(0, 0.0, 0.17, 0.15, 180, 360, 12)
     foot = [(-0.06, -0.165), (0.06, -0.165)]
-    noodles = [(-0.125 + 0.0125 * k, 0.040 if k % 2 else 0.028) for k in range(21)]
+    noodles = [(-0.125 + 0.025 * k, 0.046 if k % 2 else 0.026) for k in range(11)]
     sticks = [[(0.02, 0.055), (0.17, 0.175)], [(0.055, 0.050), (0.195, 0.150)]]
     steam = [[(x + 0.016 * sin(k * 1.25), 0.075 + 0.019 * k) for k in range(7)] for x in (-0.10, -0.035)]
     return _neon("GD_NeonSign_Noodles_01", (0.50, 0.46), (
@@ -378,7 +379,7 @@ def neon_skyline():
     """Towers in one line under a moon, and the water below them."""
     sky = [(-0.27, -0.09), (-0.27, 0.02), (-0.21, 0.02), (-0.21, 0.09), (-0.15, 0.09), (-0.15, -0.01), (-0.10, -0.01), (-0.10, 0.13), (-0.065, 0.17), (-0.03, 0.13),
            (-0.03, 0.03), (0.03, 0.03), (0.03, 0.08), (0.09, 0.08), (0.09, -0.02), (0.15, -0.02), (0.15, 0.05), (0.21, 0.02), (0.21, -0.05), (0.27, -0.05), (0.27, -0.09)]
-    water = [[(x0 + 0.02 * k, -0.125 - d) for k in range(n)] for x0, n, d in ((-0.24, 25, 0.0), (-0.17, 18, 0.032))]
+    water = [[(-0.24 + 0.04 * k, z + 0.007 * sin(k * pi / 2)) for k in range(first, last)] for first, last, z in ((0, 13, -0.125), (2, 11, -0.161))]
     return _neon("GD_NeonSign_Skyline_01", (0.66, 0.44), (
         (CYAN, sky, False), ("glow_red", _arc(0.155, 0.125, 0.045, 0.045, 0, 330, 11), True), *((VIOLET, w, False) for w in water)), "cool")
 
@@ -388,11 +389,11 @@ def neon_fish():
     """A carp bent in a leap, with fins and a rising line of bubbles."""
     back = [(-0.19, -0.03), (-0.13, 0.045), (-0.05, 0.085), (0.04, 0.080), (0.12, 0.030), (0.165, -0.045), (0.235, -0.035), (0.215, -0.095), (0.225, -0.155), (0.155, -0.115),
             (0.085, -0.065), (0.01, -0.030), (-0.07, -0.030), (-0.14, -0.055)]
-    fin = [(-0.045, 0.098), (0.00, 0.150), (0.075, 0.135), (0.065, 0.080)]
-    gill = _arc(-0.13, -0.002, 0.035, 0.048, -60, 60, 5)
-    bubbles = [_arc(x, z, r, r, 0, 315, 7) for x, z, r in ((-0.205, 0.065, 0.016), (-0.180, 0.125, 0.022), (-0.215, 0.165, 0.012))]
+    fin = [(-0.045, 0.106), (0.00, 0.155), (0.078, 0.140), (0.068, 0.088)]
+    gill = _arc(-0.13, 0.006, 0.035, 0.048, -35, 35, 4)
+    bubbles = [_arc(x, z, r, r, 0, 315, 7) for x, z, r in ((-0.205, 0.065, 0.017), (-0.175, 0.125, 0.022), (-0.225, 0.172, 0.016))]
     return _neon("GD_NeonSign_Fish_01", (0.56, 0.42), (
-        ("glow_red", back, True), (AMBER, fin, False), (AMBER, gill, False), ("glow_white", _arc(-0.142, -0.008, 0.007, 0.007, 0, 300, 5), True),
+        ("glow_red", back, True), (AMBER, fin, False), (AMBER, gill, False), ("glow_white", _arc(-0.135, -0.010, 0.013, 0.013, 0, 300, 5), True),
         *((CYAN, b, True) for b in bubbles)), "pink")
 
 
