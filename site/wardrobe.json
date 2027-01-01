@@ -690,8 +690,8 @@
   },
   {
    "slot": "Outer",
-   "label": "Long cardigan",
-   "mesh": "Outer_LongCardigan",
+   "label": "Cardigan",
+   "mesh": "Outer_Cardigan",
    "colors": [
     {
      "part": "Cardigan",
@@ -1409,7 +1409,7 @@
    "wears": {
     "Hair": "Hair_Thinning",
     "Top": "Top_ArgyleVest",
-    "Outer": "Outer_LongCardigan",
+    "Outer": "Outer_Cardigan",
     "Bottom": "Bottom_CargoPants",
     "Shoes": "Shoes_ChelseaBoots"
    }

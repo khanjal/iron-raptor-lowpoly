@@ -26,13 +26,17 @@ import people_lids
 import quadruped_rig
 from kit_body import HEAD_SIZE
 from kit_closet_list import BODIES, BODY, CLOSET, CONTEXT, HAIR, LOOSE, OUTFITS, SKIN, SLOTS, mesh_name
+from kit_pieces import TOP_EASE
+from kit_wardrobe_tops import surface_y
 
 ROOM, ROOM_FROM, ROOM_TO = .010, 1.10, 1.20      # how much further out cloth over the waistband hangs, and the heights the extra fades out between
 CUFF, OPENING, COLLAR = .62, .150, 1.51           # what shows of a top under a jacket: past here on the arm, this near the middle in front, above this
 HIPS = 1.0                                       # skin below this height and nearer the middle than a hand belongs to the legs
 LAP_SIDE = .020                                   # how far past the thigh a sitter's skirt reaches at the sides
 LAP_TOP, LAP_CLOTH, LINING = .92, .006, .004       # a sitter's lap: below this height a skirt lies this near the thigh, and its inside this much nearer
-HAIR_OUT, HAIR_FROM = .040, 1.60                   # how much further back long hair hangs, in full from .08 below this height
+HAIR_OUT, HAIR_FROM = .022, 1.60                   # how much further back long hair hangs, in full from .08 below this height
+HOOD_FROM, HOOD_WIDE, HOOD_DEEP = 1.33, .12, .070  # a hood on the back: its lowest height, its half width, and the depth it can only come near
+EAR = .010                                         # how much further out the ears on a hood lie
 WRIST, ANKLE = .745, .101                        # where the hand and the foot begin
 
 
@@ -64,12 +68,47 @@ def repaint(figure, first, garment):
     figure.s.inlays = [(span, outline, new.get(swatch, swatch), *rest) for span, outline, swatch, *rest in figure.s.inlays]
 
 
+def points(figure, first):
+    """The numbers of the vertices of the faces from number first on."""
+    return {at for face in figure.s.faces[first:] for at in face}
+
+
 def clear_hoods(figure, first):
-    """Hang the hair that falls down the back (faces from number first on) further out, outside a hood that lies there."""
-    for at in {v for face in figure.s.faces[first:] for v in face}:
+    """Hang the hair that falls down the back (faces from number first on) a little further out, outside a hood that lies there."""
+    for at in points(figure, first):
         point = figure.s.verts[at]
         if point.y > figure.lean(point.z):
             point.y += HAIR_OUT * max(0.0, min(1.0, (HAIR_FROM - point.z) / .08))
+
+
+def flatten_hood(figure, first, main):
+    """Press a hood (in the faces from number first on) flatter against the back, so that long hair hangs over it. Ears on it, whose colour is not the
+    garment's main one, stay a little proud of it."""
+    ears = {at for face, swatch in zip(figure.s.faces[first:], figure.s.colours[first:]) if swatch != main for at in face}
+    for at in points(figure, first):
+        point = figure.s.verts[at]
+        if point.z > HOOD_FROM and abs(point.x) < HOOD_WIDE and point.y > figure.lean(point.z):
+            back = surface_y(figure, abs(point.x), point.z, 1, TOP_EASE)
+            if point.y > back:
+                point.y = back + (point.y - back) * HOOD_DEEP / (HOOD_DEEP + point.y - back) + (EAR if at in ears else 0.0)
+
+
+def put_on(figure, head, slot, garment, made):
+    """Draw a garment's piece on a bare figure, in the garment's colours and with the room it leaves the others."""
+    first = len(figure.s.faces)
+    figure.hangs = False
+    if made.layer in (kit_pieces.LAYERS["top"], kit_pieces.LAYERS["outer"]):
+        roomy(figure)
+    figure.s.layer = 1
+    made.draw(figure, head)
+    figure.s.layer = 0
+    repaint(figure, first, garment)
+    if slot == "Hair":
+        clear_hoods(figure, first)
+    if garment.hooded:
+        flatten_hood(figure, first, garment.colours()[0][1])
+    if figure.hangs:
+        figure.loose.add(1)
 
 
 def draw(body, slot, garment):
@@ -87,17 +126,7 @@ def draw(body, slot, garment):
     figure.s.colours = [(garment and garment.socks or SKIN) if at >= skull and swatch == kit_body.SOCK else swatch for at, swatch in enumerate(figure.s.colours)]
     figure.loose = set()
     if made:
-        figure.hangs = False
-        if made.layer in (kit_pieces.LAYERS["top"], kit_pieces.LAYERS["outer"]):
-            roomy(figure)
-        figure.s.layer = 1
-        made.draw(figure, head)
-        figure.s.layer = 0
-        repaint(figure, skin, garment)
-        if slot == "Hair":
-            clear_hoods(figure, skin)
-        if figure.hangs:
-            figure.loose.add(1)
+        put_on(figure, head, slot, garment, made)
     own = BODY if not garment else slot
     shown = {i for i in range(skull, skin) if zone(figure, figure.s.faces[i]) == own}          # (shoes bring none: what they leave bare is theirs)
     shown |= set(range(skin, len(figure.s.faces))) if garment else set(range(skull))
@@ -126,20 +155,21 @@ def mesh_of(body, slot, garment, coll, rig, under=False):
 
 
 def lay_lap(figure, mesh):
-    """Press the front of a skirt onto the thighs in its shape "Seated", so that it lies on the lap and the hands rest on it, not in it."""
+    """Press a skirt onto the thighs in its shape "Seated": its front lies on the lap, so that the hands rest on it and not in it, and its sides stay near
+    the thighs in place of standing out like a tray."""
     key = mesh.data.shape_keys.key_blocks[gp_seat.SHAPE]
-    middle = figure.leg_x()
     for vertex in mesh.data.vertices:
         x, y, z = vertex.co
-        edge = middle + figure.leg_at(z)[1] + LAP_SIDE
-        if z < LAP_TOP and abs(x) > edge:
-            key.data[vertex.index].co.x = math.copysign(edge + (abs(x) - edge) * (1.0 - min(1.0, (LAP_TOP - z) / .08)), x)
-        if y < 0 and z < LAP_TOP:
-            middle, _across, deep = figure.leg_at(z)
-            share = min(1.0, (LAP_TOP - z) / .08)
-            limit = middle - deep - LAP_CLOTH + (LINING if vertex.normal.y > 0 else 0.0)
-            if y < limit:
-                key.data[vertex.index].co.y = y + share * (limit - y)
+        share = min(1.0, (LAP_TOP - z) / .08)
+        if share <= 0:
+            continue
+        middle, across, deep = figure.leg_at(z)
+        side = figure.leg_x() + across + LAP_SIDE
+        if abs(x) > side:
+            key.data[vertex.index].co.x = math.copysign(abs(x) + share * (side - abs(x)), x)
+        front = middle - deep - LAP_CLOTH + (LINING if vertex.normal.y > 0 else 0.0)
+        if y < front:
+            key.data[vertex.index].co.y = y + share * (front - y)
 
 
 def under_jacket(figure):
