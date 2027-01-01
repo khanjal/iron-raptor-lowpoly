@@ -272,9 +272,9 @@ def creature_top(colour="apple_green", belly="apple_yellow"):
         f.s.inlay(start, oval, belly, front_of(f))
         hood_back(f, colour)
         for _side, sgn in SIDES:
-            root = Vector((sgn * .055, surface_y(f, .05, 1.47, 1, TOP_EASE) + .030, 1.49))
-            ear = [root + Vector((sgn * x, 0.0, z)) for x, z in ((-.022, 0.0), (.022, 0.0), (.018, .045), (0.0, .060), (-.018, .045))]
-            f.s.plate(ear, (0, .018, 0), belly, SPINE)
+            root = Vector((sgn * .055, surface_y(f, .05, 1.47, 1, TOP_EASE) + .024, 1.475))
+            ear = [root + Vector((sgn * x, 0.0, z)) for x, z in ((-.034, 0.0), (.034, 0.0), (.032, .040), (.016, .066), (-.016, .066), (-.032, .040))]
+            f.s.plate(ear, (0, .024, 0), belly, SPINE)
 
     return pull_on(1.00, .72, draw)
 

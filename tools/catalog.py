@@ -2204,7 +2204,8 @@ import catalog_wardrobe  # noqa: E402
 import paints as _paints  # noqa: E402
 
 BUILD.update(catalog_wardrobe.BUILD_WARDROBE)
-_worn = catalog_wardrobe.parts([_name for _name, _hex in _paints.palette_entries()])
-PAINTS.update({_id: {"base": "As drawn", "parts": _worn, "presets": _person_presets(_worn), "chip": "changed"} for _id in catalog_wardrobe.ASSETS_WARDROBE})
+for _id in catalog_wardrobe.ASSETS_WARDROBE:
+    _worn = catalog_wardrobe.parts([_name for _name, _hex in _paints.palette_entries()], _id)
+    PAINTS[_id] = {"base": "As drawn", "parts": _worn, "presets": _person_presets(_worn), "chip": "changed"}
 for _id, _r in catalog_wardrobe.ASSETS_WARDROBE.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])

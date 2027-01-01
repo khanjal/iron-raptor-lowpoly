@@ -266,6 +266,14 @@ def _check_option_group(g, names, nodes, err):
     _check_option_choices(g, nodes, err)
 
 
+def _check_option_without(groups, names, err):
+    """What a choice leaves empty: other groups of the model."""
+    for g, c in option_choices({"options": groups}):
+        empty = c.get("without", [])
+        if not isinstance(empty, list) or not all(isinstance(n, str) and n in names and n != g.get("name") for n in empty):
+            err(f"options {g.get('name')}: without should be a list of other groups, not {empty!r}")
+
+
 def check_options(a, err):
     """options: [{name, default, none (a label or null), choices: [{name, node}]}], names unique, the default one of the choices, every node named once."""
     groups = a.get("options")
@@ -275,6 +283,7 @@ def check_options(a, err):
     names, nodes = set(), set()
     for g in groups:
         _check_option_group(g, names, nodes, err)
+    _check_option_without(groups, names, err)
 
 
 def check_option_nodes(a, doc, err):

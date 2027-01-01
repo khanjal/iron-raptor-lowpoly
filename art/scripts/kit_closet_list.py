@@ -78,7 +78,8 @@ def wear(label, name, options=None, without=(), repaint=None, socks=None, **part
     return Garment(label, name, parts, options or {}, without, socks, repaint or {})
 
 
-HOODED = ("Outer",)          # a hood on the back leaves no room for a jacket
+HOODED = ("Outer", "Tie")    # a hood on the back leaves no room for a jacket
+TIELESS = ("Tie",)           # a tie goes on a collared shirt, tucked in
 # A game counts on the order: new garments go at the end of their slot, new outfits at the end of the list.
 CLOSET = {
     "Hair": [
@@ -90,21 +91,26 @@ CLOSET = {
         wear(DRESS_SHIRT, "dress_shirt", colour=("Shirt", "enamel_white"), trim=(SLEEVE_ENDS, "linen")),
         wear("Rolled sleeves", "rolled_shirt", colour=("Shirt", "siding_blue"), trim=("Rolled cuffs", "porcelain")),
         wear("Flannel shirt", "work_shirt", repaint={"straw": ("Buttons", "straw")}, colour=("Shirt", "fabric_red"), trim=(SLEEVE_ENDS, "barn_red")),
-        wear("Polo", "polo", colour=("Shirt", "leaf_dark"), trim=("Collar", "enamel_white")),
-        wear("T-shirt", "tee", colour=("Shirt", "rust"), trim=("Neck and sleeve ends", "cream")),
-        wear("Striped jersey", "breton_top", colour=("Shirt", "linen"), stripe=("Stripes", "label_blue")),
-        wear("Flower shirt", "holiday_shirt", colour=("Shirt", "trailer_teal"), flowers=("Flowers", "porcelain"), middles=("Flower middles", "food_orange")),
-        wear("Turtleneck", "turtleneck", colour=("Sweater", "roof_red")),
-        wear("V-neck sweater", "v_neck_sweater", colour=("Sweater", "alien_violet"), trim=("Hem and cuffs", "grape_purple"), shirt=("Shirt", "paper")),
-        wear("Argyle vest", "argyle_vest", colour=("Vest", "fabric_mustard"), trim=("Diamonds", "brick"), shirt=("Shirt", "paper")),
-        wear("Festive sweater", "festive_sweater", colour=("Sweater", "label_red"), trim=("Trees and trim", "pine"), snow=("Snow", "porcelain")),
-        wear("Quarter zip", "quarter_zip", colour=("Fleece", "book_green"), trim=(SLEEVE_ENDS, "beetle_green"), zip_colour=("Zip", "metal_galv")),
+        wear("Polo", "polo", without=TIELESS, colour=("Shirt", "leaf_dark"), trim=("Collar", "enamel_white")),
+        wear("T-shirt", "tee", without=TIELESS, colour=("Shirt", "rust"), trim=("Neck and sleeve ends", "cream")),
+        wear("Striped jersey", "breton_top", without=TIELESS, colour=("Shirt", "linen"), stripe=("Stripes", "label_blue")),
+        wear("Flower shirt", "holiday_shirt", without=TIELESS, colour=("Shirt", "trailer_teal"), flowers=("Flowers", "porcelain"),
+             middles=("Flower middles", "food_orange")),
+        wear("Turtleneck", "turtleneck", without=TIELESS, colour=("Sweater", "roof_red")),
+        wear("V-neck sweater", "v_neck_sweater", without=TIELESS, colour=("Sweater", "alien_violet"), trim=("Hem and cuffs", "grape_purple"),
+             shirt=("Shirt", "paper")),
+        wear("Argyle vest", "argyle_vest", without=TIELESS, colour=("Vest", "fabric_mustard"), trim=("Diamonds", "brick"), shirt=("Shirt", "paper")),
+        wear("Festive sweater", "festive_sweater", without=TIELESS, colour=("Sweater", "label_red"), trim=("Trees and trim", "pine"),
+             snow=("Snow", "porcelain")),
+        wear("Quarter zip", "quarter_zip", without=TIELESS, colour=("Fleece", "book_green"), trim=(SLEEVE_ENDS, "beetle_green"),
+             zip_colour=("Zip", "metal_galv")),
         wear("Hoodie", "hoodie", without=HOODED, colour=("Hoodie", "water_blue"), trim=("Pouch and cuffs", "tile_blue")),
-        wear("Bow blouse", "bow_blouse", colour=("Blouse", "fabric_pink"), bow=("Bow", "cloth_red")),
-        wear("Day dress top", "dress_bodice", colour=("Dress", "cap_red"), trim=("Neck and sleeve ends", "book_red")),
-        wear("Wrap top", "wrap_bodice", colour=("Wrap", "black"), edge=("Edges", "grey_suit")),
-        wear("Pajama top", "pajama_top", colour=("Pajamas", "tile_green"), piping=("Piping", "enamel_cream")),
-        wear("Coverall top", "coverall_top", colour=("Coverall", "tan_b"), trim=("Patches and cuffs", "dead_wood"), zip_colour=("Zip", "metal_galv")),
+        wear("Bow blouse", "bow_blouse", without=TIELESS, colour=("Blouse", "fabric_pink"), bow=("Bow", "cloth_red")),
+        wear("Day dress top", "dress_bodice", without=TIELESS, colour=("Dress", "cap_red"), trim=("Neck and sleeve ends", "book_red")),
+        wear("Wrap top", "wrap_bodice", without=TIELESS, colour=("Wrap", "black"), edge=("Edges", "grey_suit")),
+        wear("Pajama top", "pajama_top", without=TIELESS, colour=("Pajamas", "tile_green"), piping=("Piping", "enamel_cream")),
+        wear("Coverall top", "coverall_top", without=TIELESS, colour=("Coverall", "tan_b"), trim=("Patches and cuffs", "dead_wood"),
+             zip_colour=("Zip", "metal_galv")),
         wear("Creature suit top", "creature_top", without=HOODED, colour=("Fleece", "paint_white"), belly=("Belly and ears", "teddy")),
     ],
     "Outer": [

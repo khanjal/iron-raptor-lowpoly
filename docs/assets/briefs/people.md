@@ -108,6 +108,6 @@ For a first-person office game whose players pick what they wear. Four bodies (m
 - A top brings the bare arms and neck beside it, a bottom the legs, shoes the feet. Long trousers end on the shoe (0.125 m), wide enough for the ankle boots.
 - A dress or a one-piece suit is a top and a skirt or legs in the same color, each of which also works alone.
 - A shirt's armpit folds come through a sleeved jacket when the arms hang. A roomier jacket did not cure it and looked bulky, so each top has a second mesh of what a jacket leaves to be seen: the front, the collar and the cuffs.
-- Hooded tops leave no room for a jacket (`without` in the list).
+- Hooded tops leave no room for a jacket, and a tie goes only on the three collared shirts that are tucked in (`without` in the list). Long hair hangs 40 mm further back than on the cast, outside a hood.
 
 **Sitting:** a skirt's back is pressed flat as on the cast, and its front is laid on the thighs, its lining just under it, so that the hands lie on the lap. The clips are measured on a plainly dressed person on the same rig, who is then taken away. The broad man's belly gives way 35 mm to his forearms (`soft_belly`): without that they are pushed aside and his hands miss his thighs.

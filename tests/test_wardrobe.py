@@ -107,12 +107,13 @@ class Wardrobe(unittest.TestCase):
     def test_the_site_shows_the_same_choices(self):
         for body in LIST["bodies"]:
             starts = next(outfit["wears"] for outfit in LIST["outfits"] if outfit["label"] == body["starts"])
+            label = {row["slot"]: row["label"] for row in LIST["slots"]}
             groups = ENTRIES[body["id"]]["options"]
             self.assertEqual([(g["name"], g["none"]) for g in groups], [(row["label"], row["none"]) for row in LIST["slots"]])
             for slot, group in zip(SLOTS, groups):
                 of_slot = [g for g in GARMENTS if g["slot"] == slot]
-                self.assertEqual([(c["name"], c["node"], c.get("tucked"), c.get("covers", False)) for c in group["choices"]],
-                                 [(g["label"], g["mesh"], g.get("under"), g.get("sleeves", False)) for g in of_slot])
+                self.assertEqual([(c["name"], c["node"], c.get("tucked"), c.get("covers", False), c.get("without", [])) for c in group["choices"]],
+                                 [(g["label"], g["mesh"], g.get("under"), g.get("sleeves", False), [label[s] for s in g.get("without", [])]) for g in of_slot])
                 self.assertEqual(group["default"], next((g["label"] for g in of_slot if g["mesh"] == starts.get(slot)), None))
 
 

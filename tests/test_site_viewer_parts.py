@@ -43,17 +43,22 @@ const group = (name, y, ...children) => { const g = new THREE.Group(); g.name = 
 {
   const v = viewer();
   v._applyLights = () => {};
-  const root = group('root', 0, ...['Shirt', 'ShirtTucked', 'Tee', 'TeeTucked', 'Coat', 'Vest'].map((name) => mesh(name)));
+  const root = group('root', 0, ...['Shirt', 'ShirtTucked', 'Tee', 'TeeTucked', 'Hoodie', 'Coat', 'Vest'].map((name) => mesh(name)));
   const seen = () => root.children.filter((o) => o.visible).map((o) => o.name);
   v.options = {};
   v._options(root, { options: [
-    { name: 'Top', default: 'Shirt', choices: [{ name: 'Shirt', node: 'Shirt', tucked: 'ShirtTucked' }, { name: 'Tee', node: 'Tee', tucked: 'TeeTucked' }] },
+    { name: 'Top', default: 'Shirt', choices: [{ name: 'Shirt', node: 'Shirt', tucked: 'ShirtTucked' }, { name: 'Tee', node: 'Tee', tucked: 'TeeTucked' },
+      { name: 'Hoodie', node: 'Hoodie', without: ['Jacket'] }] },
     { name: 'Jacket', default: null, none: 'None', choices: [{ name: 'Coat', node: 'Coat', covers: true }, { name: 'Vest', node: 'Vest' }] }] });
   assert.deepEqual(seen(), ['Shirt']);
   v.setOption('Jacket', 'Coat');
   assert.deepEqual(seen(), ['ShirtTucked', 'Coat']);
   v.setOption('Top', 'Tee');
   assert.deepEqual(seen(), ['TeeTucked', 'Coat']);
+  v.setOption('Top', 'Hoodie');
+  assert.deepEqual(seen(), ['Hoodie'], 'no jacket over a hood');
+  v.setOption('Top', 'Tee');
+  assert.deepEqual(seen(), ['TeeTucked', 'Coat'], 'and the jacket comes back');
   v.setOption('Jacket', 'Vest');
   assert.deepEqual(seen(), ['Tee', 'Vest'], 'a vest covers no sleeves');
   v.setOption('Jacket', null);

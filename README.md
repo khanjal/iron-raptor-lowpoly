@@ -82,7 +82,7 @@ It has to be served over http (a `file://` page cannot load the models). Publish
 | `storeys` | (walk-through buildings) `name` and GLB `node` of each storey and the roof, bottom first |
 | `eyelids` | (dogs, people, cats, fox, horse, cow, sheep, goat, pig; of the animals the dogs, the cats, the fox and the farm animals have clips that use them) how to shut the bones `eyelid_l` and `eyelid_r`, at a share p of the way shut: turn each about its own +X by `turn` x p degrees and slide it along its +Y by `shift` metres x s, where s is p (3 - 2p) for `slide` `ahead` (cats, farm animals, fox) and, with no `slide` (dogs, people), runs in the second half of p. Divide `shift` by the scale of the rig's root when moving the bone itself. Every model has its own values: the dogs turn -160 and slide, the people turn 160 with a shift of 0 |
 | `variants` | ids of the same model in another skin |
-| `options` | (some models) groups of separate meshes of which one is shown at a time: `name` (`Antlers`), `default`, `none` (the label of showing none, or `null`), `choices` (`name` and the GLB `node`, plus `with` when several meshes are shown together); `triangles` and `size` are of the default choice. On the wardrobe bodies a top also has `tucked`, the node shown in its place while a choice that `covers` (a jacket with sleeves) is shown |
+| `options` | (some models) groups of separate meshes of which one is shown at a time: `name` (`Antlers`), `default`, `none` (the label of showing none, or `null`), `choices` (`name` and the GLB `node`, plus `with` when several meshes are shown together); `triangles` and `size` are of the default choice. On the wardrobe bodies a top also has `tucked`, the node shown in its place while a choice that `covers` (a jacket with sleeves) is shown, and `without` names the groups a choice leaves empty |
 
 ## Rebuilding the assets
 
@@ -176,6 +176,7 @@ A model with `options` in the manifest carries every choice as a mesh of its own
 
 - Show `Body` and one mesh of each slot and hide the rest. Tops bring the bare arms, bottoms the bare legs and shoes the feet, so no skin has to be hidden.
 - With a jacket that has `sleeves`, show a top's `under` mesh in place of its own: the full one would come through the jacket at the armpits.
+- `without` names the slots to leave empty with a garment: no jacket over a hood, no tie over a sweater.
 - No swatch is used in two slots, so a part is recolored by repainting its swatch for that person.
 - Every mesh has the shape key `Seated`, which the Sit clip drives.
 - New garments go at the end of their slot in `art/scripts/kit_closet_list.py`, so that a saved look that counts by place stays what it was.

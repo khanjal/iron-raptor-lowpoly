@@ -10,6 +10,7 @@ mesh of each slot is always a whole person and no skin has to be hidden. Three t
 Slots, garments and ready-made outfits are in kit_closet_list.py. Each slot has swatches of its own (POOLS there), because a game repaints by swatch."""
 
 import json
+import math
 
 import bpy
 
@@ -29,7 +30,9 @@ from kit_closet_list import BODIES, BODY, CLOSET, CONTEXT, HAIR, LOOSE, OUTFITS,
 ROOM, ROOM_FROM, ROOM_TO = .010, 1.10, 1.20      # how much further out cloth over the waistband hangs, and the heights the extra fades out between
 CUFF, OPENING, COLLAR = .62, .150, 1.51           # what shows of a top under a jacket: past here on the arm, this near the middle in front, above this
 HIPS = 1.0                                       # skin below this height and nearer the middle than a hand belongs to the legs
+LAP_SIDE = .020                                   # how far past the thigh a sitter's skirt reaches at the sides
 LAP_TOP, LAP_CLOTH, LINING = .92, .006, .004       # a sitter's lap: below this height a skirt lies this near the thigh, and its inside this much nearer
+HAIR_OUT, HAIR_FROM = .040, 1.60                   # how much further back long hair hangs, in full from .08 below this height
 WRIST, ANKLE = .745, .101                        # where the hand and the foot begin
 
 
@@ -61,6 +64,14 @@ def repaint(figure, first, garment):
     figure.s.inlays = [(span, outline, new.get(swatch, swatch), *rest) for span, outline, swatch, *rest in figure.s.inlays]
 
 
+def clear_hoods(figure, first):
+    """Hang the hair that falls down the back (faces from number first on) further out, outside a hood that lies there."""
+    for at in {v for face in figure.s.faces[first:] for v in face}:
+        point = figure.s.verts[at]
+        if point.y > figure.lean(point.z):
+            point.y += HAIR_OUT * max(0.0, min(1.0, (HAIR_FROM - point.z) / .08))
+
+
 def draw(body, slot, garment):
     """The figure of a body with one garment drawn on it (None: the body itself), everything else hidden."""
     made = garment.make() if garment else None
@@ -83,6 +94,8 @@ def draw(body, slot, garment):
         made.draw(figure, head)
         figure.s.layer = 0
         repaint(figure, skin, garment)
+        if slot == "Hair":
+            clear_hoods(figure, skin)
         if figure.hangs:
             figure.loose.add(1)
     own = BODY if not garment else slot
@@ -115,8 +128,12 @@ def mesh_of(body, slot, garment, coll, rig, under=False):
 def lay_lap(figure, mesh):
     """Press the front of a skirt onto the thighs in its shape "Seated", so that it lies on the lap and the hands rest on it, not in it."""
     key = mesh.data.shape_keys.key_blocks[gp_seat.SHAPE]
+    middle = figure.leg_x()
     for vertex in mesh.data.vertices:
         x, y, z = vertex.co
+        edge = middle + figure.leg_at(z)[1] + LAP_SIDE
+        if z < LAP_TOP and abs(x) > edge:
+            key.data[vertex.index].co.x = math.copysign(edge + (abs(x) - edge) * (1.0 - min(1.0, (LAP_TOP - z) / .08)), x)
         if y < 0 and z < LAP_TOP:
             middle, _across, deep = figure.leg_at(z)
             share = min(1.0, (LAP_TOP - z) / .08)
@@ -178,6 +195,8 @@ def build_into(key, coll, clips, only=None):
         mesh["option_default"] = worn.get(slot) == garment.label
         if sleeved(slot, garment):
             mesh["covers"] = True
+        if garment.without:
+            mesh["without"] = [SLOTS[other].label for other in garment.without]
         if SLOTS[slot].none:
             mesh["option_none"] = SLOTS[slot].none
         if goes_under(slot, garment):

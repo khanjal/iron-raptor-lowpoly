@@ -165,7 +165,10 @@ def build_closets(g):
     import fresh_people
     import gp_clips
     import kit_closet
-    for module in (gp_clips, fresh_people, kit_closet):
+    import kit_closet_list
+    import kit_pieces
+    pieces = [module for name, module in sorted(sys.modules.items()) if name.startswith("kit_wardrobe_")]
+    for module in (gp_clips, fresh_people, kit_pieces, *pieces, kit_closet_list, kit_closet):
         importlib.reload(module)
     done = []
     for key, pid in g["closet"].items():

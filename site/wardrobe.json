@@ -297,7 +297,10 @@
      "hex": "#F2F2EE"
     }
    ],
-   "under": "Top_Polo_Under"
+   "under": "Top_Polo_Under",
+   "without": [
+    "Tie"
+   ]
   },
   {
    "slot": "Top",
@@ -315,7 +318,10 @@
      "hex": "#E9DCC0"
     }
    ],
-   "under": "Top_TShirt_Under"
+   "under": "Top_TShirt_Under",
+   "without": [
+    "Tie"
+   ]
   },
   {
    "slot": "Top",
@@ -333,7 +339,10 @@
      "hex": "#2F6F9F"
     }
    ],
-   "under": "Top_StripedJersey_Under"
+   "under": "Top_StripedJersey_Under",
+   "without": [
+    "Tie"
+   ]
   },
   {
    "slot": "Top",
@@ -356,7 +365,10 @@
      "hex": "#E8922A"
     }
    ],
-   "under": "Top_FlowerShirt_Under"
+   "under": "Top_FlowerShirt_Under",
+   "without": [
+    "Tie"
+   ]
   },
   {
    "slot": "Top",
@@ -369,7 +381,10 @@
      "hex": "#8A3A2E"
     }
    ],
-   "under": "Top_Turtleneck_Under"
+   "under": "Top_Turtleneck_Under",
+   "without": [
+    "Tie"
+   ]
   },
   {
    "slot": "Top",
@@ -392,7 +407,10 @@
      "hex": "#F0EBDD"
     }
    ],
-   "under": "Top_VNeckSweater_Under"
+   "under": "Top_VNeckSweater_Under",
+   "without": [
+    "Tie"
+   ]
   },
   {
    "slot": "Top",
@@ -415,7 +433,10 @@
      "hex": "#F0EBDD"
     }
    ],
-   "under": "Top_ArgyleVest_Under"
+   "under": "Top_ArgyleVest_Under",
+   "without": [
+    "Tie"
+   ]
   },
   {
    "slot": "Top",
@@ -438,7 +459,10 @@
      "hex": "#EDEDE8"
     }
    ],
-   "under": "Top_FestiveSweater_Under"
+   "under": "Top_FestiveSweater_Under",
+   "without": [
+    "Tie"
+   ]
   },
   {
    "slot": "Top",
@@ -461,7 +485,10 @@
      "hex": "#A9B4BC"
     }
    ],
-   "under": "Top_QuarterZip_Under"
+   "under": "Top_QuarterZip_Under",
+   "without": [
+    "Tie"
+   ]
   },
   {
    "slot": "Top",
@@ -480,7 +507,8 @@
     }
    ],
    "without": [
-    "Outer"
+    "Outer",
+    "Tie"
    ]
   },
   {
@@ -499,7 +527,10 @@
      "hex": "#B8443B"
     }
    ],
-   "under": "Top_BowBlouse_Under"
+   "under": "Top_BowBlouse_Under",
+   "without": [
+    "Tie"
+   ]
   },
   {
    "slot": "Top",
@@ -517,7 +548,10 @@
      "hex": "#8A2E2E"
     }
    ],
-   "under": "Top_DayDressTop_Under"
+   "under": "Top_DayDressTop_Under",
+   "without": [
+    "Tie"
+   ]
   },
   {
    "slot": "Top",
@@ -535,7 +569,10 @@
      "hex": "#5A5F66"
     }
    ],
-   "under": "Top_WrapTop_Under"
+   "under": "Top_WrapTop_Under",
+   "without": [
+    "Tie"
+   ]
   },
   {
    "slot": "Top",
@@ -553,7 +590,10 @@
      "hex": "#EBDDB5"
     }
    ],
-   "under": "Top_PajamaTop_Under"
+   "under": "Top_PajamaTop_Under",
+   "without": [
+    "Tie"
+   ]
   },
   {
    "slot": "Top",
@@ -576,7 +616,10 @@
      "hex": "#A9B4BC"
     }
    ],
-   "under": "Top_CoverallTop_Under"
+   "under": "Top_CoverallTop_Under",
+   "without": [
+    "Tie"
+   ]
   },
   {
    "slot": "Top",
@@ -595,7 +638,8 @@
     }
    ],
    "without": [
-    "Outer"
+    "Outer",
+    "Tie"
    ]
   },
   {

@@ -919,7 +919,7 @@ def option_groups(meshes):
     """The option groups among the meshes (the parts quadruped_builder's Context.make kept apart, such as the buck's antler sets), in the order they were
     made: [{"name", "default", "none" (the label of showing no choice, or None), "choices": [{"name", "node"}]}].
     A choice that `covers` (a jacket: the mesh's property "covers") has every choice with a `tucked` node shown by that one in place of its own (a mesh
-    whose property "tucked" names the whole one: what a jacket leaves to be seen of a shirt)."""
+    whose property "tucked" names the whole one: what a jacket leaves to be seen of a shirt). `without` (a list of group names) is what a choice leaves empty."""
     groups = {}
     for o in sorted((o for o in meshes if "option_group" in o), key=lambda o: o["option_order"]):
         g = groups.setdefault(o["option_group"], {"name": o["option_group"], "default": None, "none": None, "choices": []})
@@ -930,6 +930,8 @@ def option_groups(meshes):
             g["choices"].append({"name": o["option"], "node": plain(o.name)})
             if o.get("covers"):
                 g["choices"][-1]["covers"] = True
+            if o.get("without"):
+                g["choices"][-1]["without"] = list(o["without"])
         if o["option_default"]:
             g["default"] = o["option"]
         if "option_none" in o:
