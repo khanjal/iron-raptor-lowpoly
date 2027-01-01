@@ -25,6 +25,7 @@
   "GN_CatTabby_faceted_01": {"Walk": {"speed": 0.271, "seconds": 0.7}, "Run": {"speed": 3.5, "seconds": 0.2667}},
   "GN_CatTuxedo_faceted_01": {"Walk": {"speed": 0.271, "seconds": 0.7}, "Run": {"speed": 3.5, "seconds": 0.2667}},
   "GN_ChickenHen_faceted_01": {"Walk": {"speed": 0.35, "seconds": 0.4167}},
+  "GN_Pigeon_01": {"Walk": {"speed": 0.25, "seconds": 0.3333}},
   "_people": {"Walk": 1.8, "WalkFast": 2.4, "Jog": 2.7, "PlayerWalk": 3.5, "Run": 4.8, "Sprint": 6.2, "CrouchWalk": 1.8, "CarryWalk": 1.8},
   "_carriage": {"GP_Reptilian_02": {"girth": 0.06}, "GP_Reptilian_05": {"stoop": 22.0, "stride": 0.74}}
 }

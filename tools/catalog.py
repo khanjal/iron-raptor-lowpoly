@@ -261,8 +261,9 @@ BUILD = {
                      "animals": {"raccoon": "GN_Raccoon_faceted_01", "opossum": "GN_Opossum_faceted_01", "skunk": "GN_Skunk_faceted_01", "fox": "GN_Fox_faceted_01",
                               "deer_doe": "GN_DeerDoe_faceted_01", "deer_buck": "GN_DeerBuck_faceted_01", "deer_fawn": "GN_DeerFawn_faceted_01", "bear": "GN_Bear_faceted_01"}},
     "small_pets": {"kind": "animals", "clips": ["Idle", "Walk"], "animals": {"hamster": "GN_Hamster_01"}},
-    "birds": {"kind": "animals", "birds": True, "clips": [], "bird_clips": {"chicken_hen": ["Idle", "Walk", "Peck"], "turkey_tom": ["Display"]},
-                  "animals": {"chicken_hen": "GN_ChickenHen_faceted_01", "turkey_tom": "GN_TurkeyTom_faceted_01", "turkey_hen": "GN_TurkeyHen_faceted_01"}},
+    "birds": {"kind": "animals", "birds": True, "clips": [], "bird_clips": {"chicken_hen": ["Idle", "Walk", "Peck"], "turkey_tom": ["Display"], "pigeon": ["Idle", "Walk", "Peck"]},
+                  "animals": {"chicken_hen": "GN_ChickenHen_faceted_01", "turkey_tom": "GN_TurkeyTom_faceted_01", "turkey_hen": "GN_TurkeyHen_faceted_01",
+                              "pigeon": "GN_Pigeon_01"}},
     "nature_rocks": {"script": "nature_rocks.py", "ids": [
         "NT_Boulder_01", "NT_Boulder_02", "NT_Boulder_03", "NT_RockCluster_01", "NT_RockCluster_02", "NT_FlatStone_01",
         "NT_FlatStone_02", "NT_Pebbles_01", "NT_Pebbles_02", "NT_Stalagmite_01", "NT_Stalagmite_02", "NT_Stalactite_01",
@@ -1413,13 +1414,13 @@ THEMED = {}
 
 _a("GV_Sedan_01", "Sedan", "vehicles/road/sedan", "modern urban suburban car blue red new civilian", "sedan")
 _a("GV_Sedan_Damaged_01", "Sedan, wrecked", "vehicles/road/sedan", "modern urban suburban car damaged wreck crashed red abandoned", "sedan")
-_a("GV_Taxi_Yellow_01", "Taxi", "vehicles/road/taxi", "modern urban car yellow new cab service")
-_a("GV_Van_01", "Delivery van", "vehicles/road/van", "modern urban brown new delivery service")
+_a("GV_Taxi_Yellow_01", "Taxi", "vehicles/road/taxi", "modern urban car yellow new cab service", "taxi")
+_a("GV_Van_01", "Delivery van", "vehicles/road/van", "modern urban brown new delivery service", "delivery-van")
 _a("GV_Police_Sheriff_01", "Sheriff's cruiser", "vehicles/road/police", "rural law enforcement car black white new emergency sheriff")
 _a("GV_Ambulance_White_01", "Ambulance", "vehicles/road/ambulance", "modern urban white new emergency medical van")
 _a("GV_Motorcycle_01", "Motorcycle", "vehicles/road/motorcycle", "modern red new bike two-wheeler")
 _a("GV_Tractor_01", "Tractor", "vehicles/farm/tractor", "rural farm green red new machine")
-_a("GV_Pickup_01", "Farm pickup", "vehicles/farm/pickup", "rural farm truck blue new")
+_a("GV_Pickup_01", "Farm pickup", "vehicles/farm/pickup", "rural farm truck blue new", "pickup")
 _a("SH_Scout_01", "Scout ship", "vehicles/ship/scout", "sci-fi alien ship flying saucer ufo violet glow new")
 _a("SH_Lander_01", "Lander", "vehicles/ship/lander", "sci-fi alien ship lander four legs walk-in new")
 _a("SH_Dart_01", "Dart ship", "vehicles/ship/dart", "sci-fi alien ship flyer fast glow new")
@@ -2197,4 +2198,12 @@ import catalog_rescue  # noqa: E402
 BUILD.update(catalog_rescue.BUILD_RESCUE)
 PAINTS.update(catalog_rescue.PAINTS_RESCUE)
 for _id, _r in catalog_rescue.ASSETS_RESCUE.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
+# ===== The view from a high window (tools/catalog_city.py) ==============================================================
+import catalog_city  # noqa: E402
+
+BUILD.update(catalog_city.BUILD_CITY)
+PAINTS.update(catalog_city.PAINTS_CITY)
+for _id, _r in catalog_city.ASSETS_CITY.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])

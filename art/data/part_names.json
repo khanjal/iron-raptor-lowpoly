@@ -2714,5 +2714,93 @@
   "dead_wood": "Pale twigs",
   "bark": "Middle twigs",
   "gold": "Bow"
+ },
+ "GN_GullFlying_01": {
+  "$main": "Body and underwings",
+  "hair_grey": "Upper wings",
+  "black": "Wing tips"
+ },
+ "GN_HawkFlying_01": {
+  "$main": "Back and wings",
+  "cream": "Underside",
+  "black": "Wing fingers",
+  "rust": "Tail"
+ },
+ "GN_PigeonFlying_01": {
+  "$main": "Body and wings",
+  "paint_white": "Underwings",
+  "office_dark": "Wing and tail tips",
+  "roof_green": "Neck"
+ },
+ "GN_Pigeon_01": {
+  "$main": "Body",
+  "hair_grey": "Wings",
+  "cloth_red": "Legs",
+  "office_dark": "Wing bars and tail",
+  "grape_purple": "Breast sheen"
+ },
+ "GB_RoofUnit_01": {
+  "$main": "Casing",
+  "office_dark": "Louvres and fan rims",
+  "concrete": "Curb",
+  "metal_galv": "Duct and fans",
+  "black": "Fan wells"
+ },
+ "GB_RoofMast_01": {
+  "$main": "Mast",
+  "concrete": "Footing",
+  "enamel_white": "Dishes and panels",
+  "metal_dark": "Braces"
+ },
+ "GB_RoofWaterTower_01": {
+  "$main": "Stand and hoops",
+  "wood_grey": "Tank",
+  "shingle": "Cap",
+  "wood_dark": "Deck"
+ },
+ "GB_TowerCrane_01": {
+  "$main": "Steelwork",
+  "concrete": "Footing and weights",
+  "metal_dark": "Slewing ring and ropes",
+  "enamel_white": "Cab"
+ },
+ "NT_Cloud_01": {
+  "$main": "Shaded side",
+  "enamel_white": "Sunlit puffs"
+ },
+ "NT_Cloud_02": {
+  "$main": "Shaded side",
+  "enamel_white": "Sunlit puffs"
+ },
+ "NT_Cloud_03": {
+  "$main": "Shaded side",
+  "enamel_white": "Sunlit puffs"
+ },
+ "NT_StreetTreeFar_01": {
+  "$main": "Leaves",
+  "plant_green": "Lower leaves",
+  "grass": "Top leaves",
+  "bark": "Trunk"
+ },
+ "GV_TaxiFar_01": {
+  "$main": "Body",
+  "office_dark": "Underside",
+  "rubber": "Tires",
+  "glass": "Windows",
+  "black": "Checks and trim"
+ },
+ "GV_FerryFar_01": {
+  "$main": "Windows",
+  "enamel_white": "Deck houses",
+  "concrete": "Deck",
+  "barn_red": "Waterline",
+  "roof_green": "Hull"
+ },
+ "GV_TugFar_01": {
+  "$main": "Windows",
+  "enamel_white": "Deck houses",
+  "black": "Waterline",
+  "wood_grey": "Deck",
+  "barn_red": "Hull"
  }
 }

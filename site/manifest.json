@@ -464,6 +464,329 @@
    ]
   },
   {
+   "id": "GN_GullFlying_01",
+   "name": "Gull, flying",
+   "type": "animals/bird/gull",
+   "tags": [
+    "animal",
+    "bird",
+    "city",
+    "flying",
+    "new",
+    "seagull",
+    "sky",
+    "wings"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 208,
+   "size": [
+    1.35,
+    0.128,
+    0.635
+   ],
+   "glb": "models/GN_GullFlying_01.glb",
+   "thumb": "thumbs/GN_GullFlying_01.png",
+   "parts": {
+    "Wing_L": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.045,
+      0.115,
+      0.02
+     ],
+     "limit": -40.0,
+     "rest": 0.0,
+     "label": "Left wing",
+     "short": "Left wing",
+     "group": "Other"
+    },
+    "Wing_R": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      -0.045,
+      0.115,
+      0.02
+     ],
+     "limit": 40.0,
+     "rest": 0.0,
+     "label": "Right wing",
+     "short": "Right wing",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GN_GullFlying_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Body and underwings",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Upper wings",
+     "swatch": 31,
+     "hex": "#B9B6B0"
+    },
+    {
+     "part": "Wing tips",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ]
+  },
+  {
+   "id": "GN_HawkFlying_01",
+   "name": "Red-tailed hawk, soaring",
+   "type": "animals/bird/hawk",
+   "tags": [
+    "animal",
+    "bird",
+    "city",
+    "flying",
+    "new",
+    "raptor",
+    "sky",
+    "soaring",
+    "wings"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 380,
+   "size": [
+    1.24,
+    0.164,
+    0.565
+   ],
+   "glb": "models/GN_HawkFlying_01.glb",
+   "thumb": "thumbs/GN_HawkFlying_01.png",
+   "parts": {
+    "Wing_L": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.045,
+      0.112,
+      -0.0
+     ],
+     "limit": -30.0,
+     "rest": 0.0,
+     "label": "Left wing",
+     "short": "Left wing",
+     "group": "Other"
+    },
+    "Wing_R": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      -0.045,
+      0.112,
+      -0.0
+     ],
+     "limit": 30.0,
+     "rest": 0.0,
+     "label": "Right wing",
+     "short": "Right wing",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GN_HawkFlying_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Back and wings",
+     "swatch": 36,
+     "hex": "#4A3322"
+    },
+    {
+     "part": "Underside",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    },
+    {
+     "part": "Wing fingers",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Tail",
+     "swatch": 4,
+     "hex": "#9A5A3A"
+    }
+   ]
+  },
+  {
+   "id": "GN_PigeonFlying_01",
+   "name": "Pigeon, flying",
+   "type": "animals/bird/pigeon",
+   "tags": [
+    "animal",
+    "bird",
+    "city",
+    "dove",
+    "flying",
+    "new",
+    "sky",
+    "wings"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 208,
+   "size": [
+    0.66,
+    0.086,
+    0.365
+   ],
+   "glb": "models/GN_PigeonFlying_01.glb",
+   "thumb": "thumbs/GN_PigeonFlying_01.png",
+   "parts": {
+    "Wing_L": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.03,
+      0.07,
+      0.01
+     ],
+     "limit": -40.0,
+     "rest": 0.0,
+     "label": "Left wing",
+     "short": "Left wing",
+     "group": "Other"
+    },
+    "Wing_R": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      -0.03,
+      0.07,
+      0.01
+     ],
+     "limit": 40.0,
+     "rest": 0.0,
+     "label": "Right wing",
+     "short": "Right wing",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GN_PigeonFlying_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Body and wings",
+     "swatch": 65,
+     "hex": "#8A8D91"
+    },
+    {
+     "part": "Underwings",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Wing and tail tips",
+     "swatch": 130,
+     "hex": "#5C6066"
+    },
+    {
+     "part": "Neck",
+     "swatch": 91,
+     "hex": "#3F5F46"
+    }
+   ]
+  },
+  {
+   "id": "GN_Pigeon_01",
+   "name": "Pigeon",
+   "type": "animals/bird/pigeon",
+   "tags": [
+    "animal",
+    "bird",
+    "city",
+    "dove",
+    "gray",
+    "street"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 734,
+   "size": [
+    0.13,
+    0.236,
+    0.321
+   ],
+   "glb": "models/GN_Pigeon_01.glb",
+   "thumb": "thumbs/GN_Pigeon_01.png",
+   "parts": {},
+   "clips": [
+    "Idle",
+    "Walk",
+    "Peck"
+   ],
+   "gaits": {
+    "Walk": {
+     "speed": 0.25,
+     "seconds": 0.3333
+    }
+   },
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 65,
+     "hex": "#8A8D91"
+    },
+    {
+     "part": "Wings",
+     "swatch": 31,
+     "hex": "#B9B6B0"
+    },
+    {
+     "part": "Legs",
+     "swatch": 13,
+     "hex": "#B8443B"
+    },
+    {
+     "part": "Wing bars and tail",
+     "swatch": 130,
+     "hex": "#5C6066"
+    },
+    {
+     "part": "Breast sheen",
+     "swatch": 121,
+     "hex": "#5A2E6B"
+    }
+   ]
+  },
+  {
    "id": "GN_Cow_faceted_01",
    "name": "Cow",
    "type": "animals/farm/cow",
@@ -38003,6 +38326,227 @@
      "part": "Window trim",
      "swatch": 6,
      "hex": "#E6E2D6"
+    }
+   ]
+  },
+  {
+   "id": "GB_RoofUnit_01",
+   "name": "Rooftop air-conditioning unit",
+   "type": "building/roof/air-conditioning",
+   "tags": [
+    "city",
+    "fans",
+    "hvac",
+    "machine",
+    "new",
+    "rooftop",
+    "skyline"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 784,
+   "size": [
+    2.3,
+    2.14,
+    5.1
+   ],
+   "glb": "models/GB_RoofUnit_01.glb",
+   "thumb": "thumbs/GB_RoofUnit_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Casing",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    },
+    {
+     "part": "Louvres and fan rims",
+     "swatch": 130,
+     "hex": "#5C6066"
+    },
+    {
+     "part": "Curb",
+     "swatch": 46,
+     "hex": "#9A9A94"
+    },
+    {
+     "part": "Duct and fans",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Fan wells",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ]
+  },
+  {
+   "id": "GB_RoofMast_01",
+   "name": "Rooftop antenna mast",
+   "type": "building/roof/mast",
+   "tags": [
+    "aerial",
+    "antenna",
+    "city",
+    "dish",
+    "new",
+    "radio",
+    "rooftop",
+    "skyline"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 508,
+   "size": [
+    1.8,
+    11.96,
+    1.8
+   ],
+   "glb": "models/GB_RoofMast_01.glb",
+   "thumb": "thumbs/GB_RoofMast_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Mast",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Footing",
+     "swatch": 46,
+     "hex": "#9A9A94"
+    },
+    {
+     "part": "Dishes and panels",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "Braces",
+     "swatch": 3,
+     "hex": "#4A525A"
+    }
+   ]
+  },
+  {
+   "id": "GB_RoofWaterTower_01",
+   "name": "Rooftop water tower",
+   "type": "building/roof/water-tower",
+   "tags": [
+    "city",
+    "new",
+    "rooftop",
+    "skyline",
+    "tank",
+    "wood"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 944,
+   "size": [
+    3.9,
+    8.2,
+    3.872
+   ],
+   "glb": "models/GB_RoofWaterTower_01.glb",
+   "thumb": "thumbs/GB_RoofWaterTower_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Stand and hoops",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Tank",
+     "swatch": 38,
+     "hex": "#8B8578"
+    },
+    {
+     "part": "Cap",
+     "swatch": 92,
+     "hex": "#5B5F66"
+    },
+    {
+     "part": "Deck",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    }
+   ]
+  },
+  {
+   "id": "GB_TowerCrane_01",
+   "name": "Tower crane",
+   "type": "building/site/tower-crane",
+   "tags": [
+    "city",
+    "construction",
+    "crane",
+    "lifting",
+    "new",
+    "skyline",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1452,
+   "size": [
+    5.0,
+    49.514,
+    55.6
+   ],
+   "glb": "models/GB_TowerCrane_01.glb",
+   "thumb": "thumbs/GB_TowerCrane_01.png",
+   "parts": {
+    "Jib": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      42.5,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Jib",
+     "short": "Jib",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GB_TowerCrane_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Steelwork",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Footing and weights",
+     "swatch": 46,
+     "hex": "#9A9A94"
+    },
+    {
+     "part": "Slewing ring and ropes",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Cab",
+     "swatch": 68,
+     "hex": "#F2F2EE"
     }
    ]
   },
@@ -100377,6 +100921,121 @@
    ]
   },
   {
+   "id": "NT_Cloud_01",
+   "name": "Small cloud",
+   "type": "nature/sky/cloud",
+   "tags": [
+    "city",
+    "cloud",
+    "new",
+    "sky",
+    "weather",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 224,
+   "size": [
+    30.197,
+    7.14,
+    15.471
+   ],
+   "glb": "models/NT_Cloud_01.glb",
+   "thumb": "thumbs/NT_Cloud_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Shaded side",
+     "swatch": 88,
+     "hex": "#9EA3A6"
+    },
+    {
+     "part": "Sunlit puffs",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    }
+   ]
+  },
+  {
+   "id": "NT_Cloud_02",
+   "name": "Long cloud",
+   "type": "nature/sky/cloud",
+   "tags": [
+    "city",
+    "cloud",
+    "new",
+    "sky",
+    "weather",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 392,
+   "size": [
+    59.903,
+    9.18,
+    19.919
+   ],
+   "glb": "models/NT_Cloud_02.glb",
+   "thumb": "thumbs/NT_Cloud_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Shaded side",
+     "swatch": 88,
+     "hex": "#9EA3A6"
+    },
+    {
+     "part": "Sunlit puffs",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    }
+   ]
+  },
+  {
+   "id": "NT_Cloud_03",
+   "name": "Towering cloud",
+   "type": "nature/sky/cloud",
+   "tags": [
+    "city",
+    "cloud",
+    "new",
+    "sky",
+    "tall",
+    "weather",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 392,
+   "size": [
+    48.135,
+    17.34,
+    22.709
+   ],
+   "glb": "models/NT_Cloud_03.glb",
+   "thumb": "thumbs/NT_Cloud_03.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Shaded side",
+     "swatch": 88,
+     "hex": "#9EA3A6"
+    },
+    {
+     "part": "Sunlit puffs",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    }
+   ]
+  },
+  {
    "id": "NT_RockArch_01",
    "name": "Sandstone arch",
    "type": "nature/terrain/arch",
@@ -102009,6 +102668,56 @@
       "52": "#7A5A44",
       "78": "#B79A6A"
      }
+    }
+   ]
+  },
+  {
+   "id": "NT_StreetTreeFar_01",
+   "name": "Street tree, distant",
+   "type": "nature/trees/street-tree",
+   "tags": [
+    "city",
+    "distant",
+    "green",
+    "lod",
+    "new",
+    "park",
+    "plane",
+    "tree"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 256,
+   "size": [
+    6.245,
+    8.95,
+    6.265
+   ],
+   "glb": "models/NT_StreetTreeFar_01.glb",
+   "thumb": "thumbs/NT_StreetTreeFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Lower leaves",
+     "swatch": 78,
+     "hex": "#3F7A3A"
+    },
+    {
+     "part": "Top leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Trunk",
+     "swatch": 51,
+     "hex": "#5A4630"
     }
    ]
   },
@@ -195944,6 +196653,148 @@
    ]
   },
   {
+   "id": "GV_AirlinerFar_01",
+   "name": "Airliner, distant",
+   "type": "vehicles/air/airliner",
+   "tags": [
+    "aircraft",
+    "background",
+    "blue-tail",
+    "city",
+    "distant",
+    "flying",
+    "green-tail",
+    "jet",
+    "lod",
+    "new",
+    "plane",
+    "red-tail",
+    "sky"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 336,
+   "size": [
+    34.84,
+    11.15,
+    38.0
+   ],
+   "glb": "models/GV_AirlinerFar_01.glb",
+   "thumb": "thumbs/GV_AirlinerFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Fuselage",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "Tail and engines",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue tail",
+     "hex": "#F2F2EE",
+     "swap": {}
+    },
+    {
+     "name": "Red tail",
+     "hex": "#B8443B",
+     "swap": {
+      "40": "#B8443B"
+     }
+    },
+    {
+     "name": "Green tail",
+     "hex": "#3F7D3A",
+     "swap": {
+      "40": "#3F7D3A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_PickupFar_01",
+   "name": "Pickup, distant",
+   "type": "vehicles/farm/pickup",
+   "tags": [
+    "background",
+    "blue",
+    "city",
+    "distant",
+    "gray",
+    "green",
+    "grey",
+    "lod",
+    "new",
+    "red",
+    "truck",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 480,
+   "size": [
+    2.06,
+    1.82,
+    5.7
+   ],
+   "glb": "models/GV_PickupFar_01.glb",
+   "thumb": "thumbs/GV_PickupFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_Pickup_01"
+   ],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "40": "#B8443B"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "40": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#8A8D91",
+     "swap": {
+      "40": "#8A8D91"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "40": "#3F7D3A"
+     }
+    }
+   ]
+  },
+  {
    "id": "GV_Pickup_01",
    "name": "Farm pickup",
    "type": "vehicles/farm/pickup",
@@ -196165,7 +197016,9 @@
     }
    },
    "clips": [],
-   "variants": [],
+   "variants": [
+    "GV_PickupFar_01"
+   ],
    "interactions": "models/GV_Pickup_01.interactions.json",
    "paintable": [
     {
@@ -198620,6 +199473,161 @@
      "part": "Bumpers",
      "swatch": 2,
      "hex": "#A9B4BC"
+    }
+   ]
+  },
+  {
+   "id": "GV_BoxTruckFar_01",
+   "name": "Box truck, distant",
+   "type": "vehicles/road/box-truck",
+   "tags": [
+    "background",
+    "city",
+    "delivery",
+    "distant",
+    "green",
+    "lod",
+    "modern",
+    "moving",
+    "new",
+    "red",
+    "truck",
+    "urban",
+    "white",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 368,
+   "size": [
+    2.47,
+    3.38,
+    7.62
+   ],
+   "glb": "models/GV_BoxTruckFar_01.glb",
+   "thumb": "thumbs/GV_BoxTruckFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Cab",
+     "swatch": 13,
+     "hex": "#B8443B"
+    },
+    {
+     "part": "Cargo box",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "Stripe",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "13": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "13": "#3F7D3A",
+      "40": "#3F5F46"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "13": "#E0B83A",
+      "40": "#E8922A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_CityBusFar_01",
+   "name": "City bus, distant",
+   "type": "vehicles/road/city-bus",
+   "tags": [
+    "background",
+    "blue",
+    "bus",
+    "city",
+    "distant",
+    "green",
+    "lod",
+    "modern",
+    "new",
+    "public",
+    "red",
+    "teal",
+    "transit",
+    "urban"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 512,
+   "size": [
+    2.57,
+    3.16,
+    12.02
+   ],
+   "glb": "models/GV_CityBusFar_01.glb",
+   "thumb": "thumbs/GV_CityBusFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Lower body",
+     "swatch": 89,
+     "hex": "#5FA5A0"
+    },
+    {
+     "part": "Upper body",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "89": "#B8443B"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "89": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "89": "#3F7D3A"
+     }
     }
    ]
   },
@@ -204749,6 +205757,94 @@
    ]
   },
   {
+   "id": "GV_SedanFar_01",
+   "name": "Sedan, distant",
+   "type": "vehicles/road/sedan",
+   "tags": [
+    "background",
+    "blue",
+    "car",
+    "city",
+    "civilian",
+    "distant",
+    "gray",
+    "green",
+    "grey",
+    "lod",
+    "modern",
+    "new",
+    "red",
+    "tan",
+    "urban",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 428,
+   "size": [
+    1.89,
+    1.5,
+    4.96
+   ],
+   "glb": "models/GV_SedanFar_01.glb",
+   "thumb": "thumbs/GV_SedanFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_Sedan_01",
+    "GV_Sedan_Damaged_01"
+   ],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "40": "#B8443B"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "40": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#8A8D91",
+     "swap": {
+      "40": "#8A8D91"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "40": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#C49A5E",
+     "swap": {
+      "40": "#C49A5E"
+     }
+    }
+   ]
+  },
+  {
    "id": "GV_Sedan_01",
    "name": "Sedan",
    "type": "vehicles/road/sedan",
@@ -204980,7 +206076,8 @@
    },
    "clips": [],
    "variants": [
-    "GV_Sedan_Damaged_01"
+    "GV_Sedan_Damaged_01",
+    "GV_SedanFar_01"
    ],
    "interactions": "models/GV_Sedan_01.interactions.json",
    "paintable": [
@@ -205271,7 +206368,8 @@
    },
    "clips": [],
    "variants": [
-    "GV_Sedan_01"
+    "GV_Sedan_01",
+    "GV_SedanFar_01"
    ],
    "interactions": "models/GV_Sedan_Damaged_01.interactions.json",
    "paintable": [
@@ -205303,6 +206401,65 @@
    ],
    "aliases": [
     "GV_Sedan_Red_Damaged_01"
+   ]
+  },
+  {
+   "id": "GV_TaxiFar_01",
+   "name": "Taxi, distant",
+   "type": "vehicles/road/taxi",
+   "tags": [
+    "background",
+    "cab",
+    "car",
+    "city",
+    "distant",
+    "lod",
+    "modern",
+    "new",
+    "urban",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 608,
+   "size": [
+    1.89,
+    1.72,
+    4.96
+   ],
+   "glb": "models/GV_TaxiFar_01.glb",
+   "thumb": "thumbs/GV_TaxiFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_Taxi_Yellow_01"
+   ],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Underside",
+     "swatch": 130,
+     "hex": "#5C6066"
+    },
+    {
+     "part": "Tires",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    },
+    {
+     "part": "Windows",
+     "swatch": 41,
+     "hex": "#9FC8D8"
+    },
+    {
+     "part": "Checks and trim",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
    ]
   },
   {
@@ -205529,7 +206686,9 @@
     }
    },
    "clips": [],
-   "variants": [],
+   "variants": [
+    "GV_TaxiFar_01"
+   ],
    "interactions": "models/GV_Taxi_Yellow_01.interactions.json",
    "paintable": [
     {
@@ -205556,6 +206715,75 @@
      "part": "Seats",
      "swatch": 65,
      "hex": "#8A8D91"
+    }
+   ]
+  },
+  {
+   "id": "GV_VanFar_01",
+   "name": "Delivery van, distant",
+   "type": "vehicles/road/van",
+   "tags": [
+    "background",
+    "blue",
+    "brown",
+    "city",
+    "delivery",
+    "distant",
+    "lod",
+    "modern",
+    "new",
+    "urban",
+    "white",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 340,
+   "size": [
+    2.04,
+    2.26,
+    5.74
+   ],
+   "glb": "models/GV_VanFar_01.glb",
+   "thumb": "thumbs/GV_VanFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_Van_01"
+   ],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown",
+     "hex": "#7A5A44",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "58": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "58": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "58": "#E0B83A"
+     }
     }
    ]
   },
@@ -205782,7 +207010,9 @@
     }
    },
    "clips": [],
-   "variants": [],
+   "variants": [
+    "GV_VanFar_01"
+   ],
    "interactions": "models/GV_Van_01.interactions.json",
    "paintable": [
     {
@@ -208514,6 +209744,187 @@
      "part": "Seats",
      "swatch": 126,
      "hex": "#9A5530"
+    }
+   ]
+  },
+  {
+   "id": "GV_FerryFar_01",
+   "name": "Harbor ferry, distant",
+   "type": "vehicles/water/ferry",
+   "tags": [
+    "background",
+    "boat",
+    "city",
+    "distant",
+    "harbor",
+    "lod",
+    "new",
+    "river",
+    "ship",
+    "water"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 264,
+   "size": [
+    9.0,
+    9.6,
+    32.0
+   ],
+   "glb": "models/GV_FerryFar_01.glb",
+   "thumb": "thumbs/GV_FerryFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Windows",
+     "swatch": 61,
+     "hex": "#1E2A33"
+    },
+    {
+     "part": "Deck houses",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "Deck",
+     "swatch": 46,
+     "hex": "#9A9A94"
+    },
+    {
+     "part": "Waterline",
+     "swatch": 5,
+     "hex": "#8E2F2A"
+    },
+    {
+     "part": "Hull",
+     "swatch": 91,
+     "hex": "#3F5F46"
+    }
+   ]
+  },
+  {
+   "id": "GV_SailboatFar_01",
+   "name": "Sailboat, distant",
+   "type": "vehicles/water/sailboat",
+   "tags": [
+    "background",
+    "blue-sails",
+    "boat",
+    "city",
+    "distant",
+    "lod",
+    "new",
+    "red-sails",
+    "river",
+    "sail",
+    "water",
+    "white-sails",
+    "yacht"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 132,
+   "size": [
+    3.2,
+    12.75,
+    9.8
+   ],
+   "glb": "models/GV_SailboatFar_01.glb",
+   "thumb": "thumbs/GV_SailboatFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Sails",
+     "swatch": 77,
+     "hex": "#F0EBDD"
+    },
+    {
+     "part": "Hull",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White sails",
+     "hex": "#F0EBDD",
+     "swap": {}
+    },
+    {
+     "name": "Red sails",
+     "hex": "#9A3A38",
+     "swap": {
+      "77": "#9A3A38"
+     }
+    },
+    {
+     "name": "Blue sails",
+     "hex": "#56708F",
+     "swap": {
+      "77": "#56708F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_TugFar_01",
+   "name": "Tugboat, distant",
+   "type": "vehicles/water/tugboat",
+   "tags": [
+    "background",
+    "boat",
+    "city",
+    "distant",
+    "harbor",
+    "lod",
+    "new",
+    "river",
+    "ship",
+    "water",
+    "work"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 240,
+   "size": [
+    7.2,
+    8.75,
+    20.1
+   ],
+   "glb": "models/GV_TugFar_01.glb",
+   "thumb": "thumbs/GV_TugFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Windows",
+     "swatch": 61,
+     "hex": "#1E2A33"
+    },
+    {
+     "part": "Deck houses",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "Waterline",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Deck",
+     "swatch": 38,
+     "hex": "#8B8578"
+    },
+    {
+     "part": "Hull",
+     "swatch": 5,
+     "hex": "#8E2F2A"
     }
    ]
   }
