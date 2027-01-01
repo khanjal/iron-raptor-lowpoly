@@ -12,7 +12,7 @@ FLOOR = 0.0005                                                      # metres: a 
 TRIANGLES = 1400
 MATERIALS = {"GlobalPalette"}
 HOLD = {"GD_Umbrella_01": 0.11, "GD_Umbrella_02": 0.79, "FD_TakeawayCup_01": 0.055, "GD_Briefcase_01": 0.338, "GD_ToteBag_01": 0.620,
-        "GD_FlowerBunch_01": 0.06}                                  # how high above the floor a hand closes round each one
+        "GD_FlowerBunch_01": 0.05}                                  # how high above the floor a hand closes round each one
 GRIP = 0.045                                                        # metres from the axis: what a hand can close round
 
 

@@ -16,6 +16,7 @@ from decor_shapes import paint
 from fresh_lib import Prop, block, chamfered, lathe, prism, rod, skin, sweep
 
 STEEL, DARK, BRASS, BLACK, WHITE = "metal_galv", "metal_dark", "gold", "black", "paint_white"
+LID = "rubber"                                                            # black enough for a lid, and lighter than the hole in it
 WOOD, LEATHER, STRAP, CANVAS, KRAFT = "wood_dark", "leather_brown", "dark_brown", "linen", "tan"
 NAVY, RED, GREEN, LEAF = "navy", "cloth_red", "fabric_green", "plant_green"
 UP = (0, 0, 1)
@@ -41,7 +42,7 @@ def _canopy_ring(radius, z):
     ring = []
     for k in range(RIBS * 2):
         slack = k % 2
-        r = radius * (1 - 0.05 * slack)
+        r = radius * (1 - 0.10 * slack)
         angle = pi * k / RIBS
         ring.append((r * cos(angle), r * sin(angle), z + slack * 0.03 * radius))
     return ring
@@ -97,8 +98,8 @@ def takeaway_cup():
         return 0.0290 + (0.0430 - 0.0290) * z / 0.106
     lathe(p, WHITE, [(0.0, 0.0270), (0.0015, wall(0.0015)), (0.104, wall(0.104))], n=18)
     lathe(p, KRAFT, [(0.030, wall(0.030) - 0.001), (0.0305, wall(0.030) + 0.0016), (0.0805, wall(0.080) + 0.0016), (0.081, wall(0.080) - 0.001)], n=18)
-    lathe(p, BLACK, [(0.099, 0.0415), (0.099, 0.0455), (0.105, 0.0460), (0.107, 0.0420), (0.119, 0.0400), (0.120, 0.0375), (0.1165, 0.0355)], n=18)
-    paint(p, BLACK, [(DARK, chamfered(0.0, -0.0265, 0.0070, 0.0026, 0.0015))], view=UP, where=lambda c: c.z > 0.116)
+    lathe(p, LID, [(0.099, 0.0415), (0.099, 0.0455), (0.105, 0.0460), (0.107, 0.0420), (0.119, 0.0400), (0.120, 0.0375), (0.1165, 0.0355)], n=18)
+    paint(p, LID, [(BLACK, chamfered(0.0, -0.0265, 0.0070, 0.0026, 0.0015))], view=UP, where=lambda c: c.z > 0.116)
     return p
 
 
@@ -175,8 +176,8 @@ def flower_bunch():
                     paper(0.022, 0.110)])
     lathe(p, RED, [(0.098, 0.0235), (0.099, 0.0285), (0.117, 0.0345), (0.118, 0.0300)], n=n)
     for s in (-1, 1):
-        prism(p, RED, [(s * 0.002, 0.108), (s * 0.034, 0.128), (s * 0.038, 0.106), (s * 0.030, 0.092)], -0.0385, -0.0325, plane="y")
-        prism(p, RED, [(s * 0.001, 0.108), (s * 0.010, 0.106), (s * 0.022, 0.078), (s * 0.011, 0.076)], -0.0365, -0.0270, plane="y")
+        prism(p, RED, [(s * 0.002, 0.108), (s * 0.034, 0.128), (s * 0.038, 0.110), (s * 0.030, 0.099)], -0.0385, -0.0325, plane="y")
+        prism(p, RED, [(s * 0.001, 0.108), (s * 0.010, 0.106), (s * 0.021, 0.094), (s * 0.011, 0.092)], -0.0365, -0.0270, plane="y")
     lathe(p, RED, [(-0.030, 0.008), (-0.041, 0.006)], centre=(0.0, 0.108), axis="y", n=6)
     heads = [("fabric_pink", 0.0, 0.0, 0.385, 0.036)]
     colours = (WHITE, "fabric_pink", "alien_violet")
@@ -218,7 +219,7 @@ def desk_box():
     # books on end along the right wall
     for x, width, high, colour in ((0.1805, 0.028, 0.275, "book_blue"), (0.1510, 0.030, 0.255, "book_red"), (0.1265, 0.018, 0.285, "fabric_mustard")):
         block(p, colour, (x - width / 2, -0.060, 0.006), (x + width / 2, 0.135, high))
-        block(p, "paper", (x - width / 2 + 0.003, -0.056, high - 0.004), (x + width / 2 - 0.003, 0.131, high + 0.0006))
+        block(p, "paper", (x - width / 2 + 0.003, -0.0606, 0.012), (x + width / 2 - 0.003, 0.131, high + 0.0006))      # pages on top and at the end you see
     # a framed picture standing against the front wall, looking out over it
     lib.frame(p, WOOD, [(-0.150, 0.006), (0.030, 0.006), (0.030, 0.310), (-0.150, 0.310)], [(-0.134, 0.022), (0.014, 0.022), (0.014, 0.294), (-0.134, 0.294)],
               -0.1455, -0.1300, plane="y")

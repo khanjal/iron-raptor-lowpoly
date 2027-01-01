@@ -35,7 +35,7 @@ _UMBRELLA = _paint("Navy", {"Cloth": NAVY}, Red=(RED,), Black=(BLACK,), Green=(G
 PAINTS_CARRIED = {
     "GD_Umbrella_01": _UMBRELLA,
     "GD_Umbrella_02": _UMBRELLA,
-    "FD_TakeawayCup_01": _paint("White cup", {"Cup": WHITE, "Sleeve": KRAFT, "Lid": BLACK}, Red_cup=(RED,), Green_cup=(GREEN, None, WHITE), Teal_sleeve=(None, TEAL)),
+    "FD_TakeawayCup_01": _paint("White cup", {"Cup": WHITE, "Sleeve": KRAFT, "Lid": "rubber"}, Red_cup=(RED,), Green_cup=(GREEN, None, WHITE), Teal_sleeve=(None, TEAL)),
     "GD_Briefcase_01": _paint("Brown leather", {"Leather": LEATHER, "Straps and handle": STRAP}, Black_leather=(BLACK, "rubber"), Tan_leather=("tan_uniform", LEATHER)),
     "GD_ToteBag_01": _paint("Natural canvas", {"Canvas": CANVAS, "Handles and print": GREEN}, Navy_handles=(None, NAVY), Red_handles=(None, RED), Black_bag=(BLACK, CANVAS)),
     "GD_FlowerBunch_01": _paint("Pink, white and violet", {"Pink flowers": PINK, "White flowers": WHITE, "Violet flowers": VIOLET, "Ribbon": RED, "Paper": KRAFT},

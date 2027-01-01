@@ -32,7 +32,7 @@ No other artist's low-poly models were looked at.
 
 ## Where a hand goes
 
-Metres above the floor, on the origin's axis: open umbrella 0.11; furled umbrella 0.79; coffee 0.055 (the sleeve); briefcase 0.338 (the handle's bar); tote bag 0.620 (both handles); flowers 0.06 (below the ribbon). The box is held under both ends.
+Metres above the floor, on the origin's axis: open umbrella 0.11; furled umbrella 0.79; coffee 0.055 (the sleeve); briefcase 0.338 (the handle's bar); tote bag 0.620 (both handles); flowers 0.05 (below the ribbon). The box is held under both ends.
 
 ## Choices and limits
 
