@@ -91,7 +91,8 @@ def stocking():
     """A knitted stocking, toe to the right: pale cuff, heel and toe patches, two stripes, a loop to hang it by."""
     p = Prop("GD_Stocking_01")
     top = -0.045
-    outline = [(-0.062, top), (0.062, top), (0.060, top - 0.13), (0.066, top - 0.195), (0.10, top - 0.232), (0.145, top - 0.25), (0.166, top - 0.285),
+    brim = top - 0.045                                                                   # how deep one looks into it
+    outline = [(-0.062, brim), (0.062, brim), (0.060, top - 0.13), (0.066, top - 0.195), (0.10, top - 0.232), (0.145, top - 0.25), (0.166, top - 0.285),
                (0.155, top - 0.325), (0.115, top - 0.342), (0.05, top - 0.335), (-0.01, top - 0.338), (-0.05, top - 0.322), (-0.068, top - 0.282),
                (-0.066, top - 0.22), (-0.062, top - 0.13)]
     ring = lib.counter_clockwise(outline)
@@ -105,8 +106,10 @@ def stocking():
     cut(CREAM, [(0.118, top - 0.21), (0.105, top - 0.285), (0.118, top - 0.36), (0.20, top - 0.36), (0.20, top - 0.21)])
     for z in (0.105, 0.155):
         cut("pine", [(-0.08, top - z - 0.011), (0.08, top - z - 0.011), (0.08, top - z + 0.011), (-0.08, top - z + 0.011)])
-    lib.block(p, CREAM, (-0.073, -0.056, top - 0.062), (0.073, 0.0, top + 0.012), cut=0.012)
-    lib.sweep(p, CREAM, [(-0.056, -0.022, top + 0.006), (-0.06, -0.016, top + 0.03), (-0.052, -0.012, 0.0), (-0.04, -0.012, 0.0), (-0.034, -0.016, top + 0.03), (-0.040, -0.022, top + 0.006)], 0.0045, n=5)
+    outer, inner = lib.chamfered(0, -0.028, 0.073, 0.028, 0.012), lib.chamfered(0, -0.028, 0.063, 0.018, 0.006)
+    lib.frame(p, CREAM, outer, inner, top - 0.062, top + 0.012, bevel=0.002)                       # the cuff is open: the foot is hollow as far as one sees
+    lib.prism(p, RED, lib.chamfered(0, -0.028, 0.065, 0.02, 0.006), brim - 0.014, brim - 0.002)           # the red inside, wall to wall
+    lib.sweep(p, CREAM, [(-0.056, -0.005, top), (-0.06, -0.006, top + 0.03), (-0.052, -0.006, -0.0045), (-0.04, -0.006, -0.0045), (-0.034, -0.006, top + 0.03), (-0.040, -0.005, top)], 0.0045, n=5)
     return p
 
 
@@ -328,8 +331,8 @@ def balloons():
     lib.lathe(p, GOLD, [(0.0, 0.045), (0.012, 0.05), (0.07, 0.032), (0.082, 0.012)], n=8)
     knot = Vector((0, 0, 0.08))
     n = 10
-    spots = ((-0.155, -0.06, 1.17, "label_red"), (0.155, -0.075, 1.25, "truck_blue"), (0.0, 0.135, 1.12, "paint_yellow"), (-0.10, 0.085, 1.44, "trailer_teal"),
-             (0.07, -0.01, 1.5, "fabric_pink"))
+    spots = ((-0.15, -0.085, 1.16, "label_red"), (0.15, -0.085, 1.20, "truck_blue"), (0.0, 0.175, 1.12, "paint_yellow"), (-0.14, 0.08, 1.46, "trailer_teal"),
+             (0.14, 0.08, 1.50, "fabric_pink"))
     for x, y, z, colour in spots:
         r = 0.128
         rows = ((-1.28, 0.10), (-1.12, 0.26), (-0.72, 0.72), (-0.2, 0.97), (0.3, 0.98), (0.72, 0.74), (0.97, 0.3))

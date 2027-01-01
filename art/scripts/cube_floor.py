@@ -31,14 +31,20 @@ def _woven(p, colour, outline, w, d, thick=THICK):
 
 @piece("RugChecker")
 def rug_checker():
-    """Checks with a border: 7 by 5, so that the corners match."""
+    """Checks with a border, 7 by 5 so that the corners match, and a fringe at both short ends."""
     p = Prop("GH_Rug_05")
-    w, d, across, deep = 1.30, 0.94, 7, 5
+    w, d, across, deep, fringe = 1.23, 0.90, 7, 5, 0.035
     art = _woven(p, CREAM, turned(0, 0, w, d), w, d)
     side = (w - 0.12) / across
     squares = [turned((i - (across - 1) / 2) * side, (j - (deep - 1) / 2) * side, side, side)
                for i in range(across) for j in range(deep) if (i + j) % 2 == 0]
     art.draw("fabric_green", *squares)
+    count = 15
+    for s in (-1, 1):
+        for k in range(count):
+            y = (k - (count - 1) / 2) * d / count
+            lib.prism(p, "linen", [(s * (w / 2 - 0.004), y - 0.014), (s * (w / 2 - 0.004), y + 0.014), (s * (w / 2 + fringe), y + 0.019),
+                                   (s * (w / 2 + fringe), y - 0.019)], 0.0, 0.006)
     return p
 
 

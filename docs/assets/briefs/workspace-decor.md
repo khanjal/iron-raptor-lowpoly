@@ -34,15 +34,15 @@ Seat top 0.53 m, arm pads' top 0.697 m at 0.30 m to each side: the places of `GO
 | `GH_Rug_05` to `_09` | 1.3 x 0.94; 0.69 x 0.92; 1.3 x 0.65; 1.23 x 1.02; 1.27 x 1.23 m | checkers with a fringe; an uneven fleece; half-round arches; a fried egg with a raised yolk; seven honeycomb tiles | |
 | `GO_ChairMat_01` | 1.2 x 1.0 m, 6 mm | clear, with the tongue that goes under a desk (towards the front) | |
 | `GH_BeanBag_01`, `GH_Pouf_01` | 0.77 m wide and 0.79 high; 0.54 and 0.335 | a slumped teardrop with a loop; stitched leather panels, a star on top | |
-| `GI_Fridge_Mini_01` | 0.48 x 0.44 x 0.83 m | rounded retro case, bar handle, lined inside, wire shelves, cans, door racks | `Door` opens 110 degrees to the left |
+| `GI_Fridge_Mini_01` | 0.48 x 0.44 x 0.83 m | rounded retro case, bar handle, lined inside, wire shelves, cans, door racks, lead | `Door` opens 110 degrees to the left |
 | `GH_Shelf_Cube_01` | 0.77 x 0.39 x 0.77 m | two by two cubes, two fabric bins, books | `BinLeft`, `BinRight` slide out 27 cm |
-| `GH_Table_Record_01` | 0.56 x 0.40 x 0.67 m | splayed legs, records on edge, a player with platter, arm and counterweight | `Platter` spins |
+| `GH_Table_Record_01` | 0.56 x 0.40 x 0.67 m | splayed legs, records on edge, a player with platter, arm, counterweight and lead | `Platter` spins |
 | `GO_Cart_01` | 0.48 x 0.33 x 0.77 m; a real one is 45 x 36 x 77 cm (Sterilite's three-tier cart) | three deep trays, bent handles, casters | |
 | `GH_Shelf_Ladder_01` | 0.60 x 0.40 x 1.60 m | two leaning rails, four boards that get deeper downwards; its back leans on the wall | |
-| `GH_Shelf_Hex_01` | 0.57 x 0.12 x 0.58 m | three open hexagons side to side, on the wall | |
-| `GH_SpaceHeater_01` | 0.41 x 0.34 x 0.62 m | seven oil-filled fins, a control box with a dial and a lamp, casters, cord | `Lamp` lights |
+| `GH_Shelf_Hex_01` | 0.72 x 0.12 x 0.38 m | three open hexagons side to side on the wall, flat side down so that things stand in them | |
+| `GH_SpaceHeater_01` | 0.41 x 0.34 x 0.62 m | seven oil-filled fins, a control box with a dial and a lamp, casters, lead | `Lamp` lights |
 
-The fridge, both shelves, the cabinet and the cart have `slots` for what a game puts in them.
+The fridge, both shelves, the cabinet and the cart have `slots`, clear of what is modeled in them, for what a game puts in them.
 
 ## On the wall
 
@@ -54,7 +54,7 @@ Posters are 18 x 24 inches (0.457 x 0.610 m, a common print size), paper with a 
 | `GD_Frame_Abstract_01` to `_03`, `GD_Frame_Certificate_01` | arches; balanced stones; hills; AWARD with a seal, and no name |
 | `GD_NeonSign_02`, `_03` | a bolt and a double heart of bent tube on a clear board, standoffs, clips, lead (`Tubes` lights) |
 | `GD_HexLights_01` | seven light panels 20 cm across, linked (`Panels` lights) |
-| `GD_Dartboard_01` | 45.3 cm across; 20 fields, double and triple rings, bull, three darts |
+| `GD_Dartboard_01` | 45.3 cm across; 20 fields, double and triple rings, bull, three darts; no numbers, which would be too small to read at this triangle count |
 | `GD_WallPlanter_01` | a half-round pot on a board, a crown of leaves, three trailing stems |
 | `GD_WallHanging_01` | woven bands and diamonds, pointed foot, fringe, dowel, cord |
 | `GD_PhotoString_01` | six instant photos pegged to a cord |
@@ -69,7 +69,7 @@ Each line hangs from two hooks 1.4 m apart over all. Bulbs are a part of their o
 |---|---|
 | `GD_StringLights_04` to `_07` | 7 globe bulbs; 9 fat stars; a curtain of 10 strands; 5 paper lanterns, lit from below |
 | `GD_TinselGarland_01` | two swags of frilled tinsel over three hooks |
-| `GD_Stocking_01` | 39 cm; cuff, heel, toe and stripes in the knit |
+| `GD_Stocking_01` | 39 cm; open cuff; heel, toe and stripes in the knit |
 | `GD_Snowflakes_01` | five cut paper flakes of two patterns, six arms each, on threads |
 | `GD_ChristmasTree_03` | 44.5 cm in a pot, five ragged tiers, baubles, star |
 | `GD_Menorah_01` | a Hanukkah menorah: eight candles at one height and the ninth above them in the middle, all lit (`Flames` lights) |

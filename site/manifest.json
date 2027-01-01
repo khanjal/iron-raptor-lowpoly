@@ -11624,7 +11624,7 @@
      "hex": "#EBDDB5"
     },
     {
-     "part": "Control box",
+     "part": "Control box and fittings",
      "swatch": 3,
      "hex": "#4A525A"
     }
@@ -12194,11 +12194,11 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 1468,
+   "triangles": 1450,
    "size": [
     0.48,
     0.83,
-    0.534
+    0.567
    ],
    "glb": "models/GI_Fridge_Mini_01.glb",
    "thumb": "thumbs/GI_Fridge_Mini_01.png",
@@ -56964,9 +56964,9 @@
    "interactive": false,
    "triangles": 910,
    "size": [
-    0.561,
+    0.551,
     1.624,
-    0.449
+    0.499
    ],
    "glb": "models/GD_Balloons_01.glb",
    "thumb": "thumbs/GD_Balloons_01.png",
@@ -59946,10 +59946,10 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 352,
+   "triangles": 447,
    "size": [
     0.239,
-    0.391,
+    0.386,
     0.056
    ],
    "glb": "models/GD_Stocking_01.glb",
@@ -62599,11 +62599,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 108,
+   "triangles": 468,
    "size": [
     1.3,
     0.016,
-    0.94
+    0.9
    ],
    "glb": "models/GH_Rug_05.glb",
    "thumb": "thumbs/GH_Rug_05.png",
@@ -62625,6 +62625,11 @@
      "part": "Dark squares",
      "swatch": 56,
      "hex": "#5E7F5A"
+    },
+    {
+     "part": "Fringe",
+     "swatch": 62,
+     "hex": "#E6DFCF"
     }
    ],
    "paints": [
@@ -62638,7 +62643,8 @@
      "hex": "#E6E2D6",
      "swap": {
       "33": "#E6E2D6",
-      "56": "#1B1B1E"
+      "56": "#1B1B1E",
+      "62": "#E6E2D6"
      }
     },
     {
@@ -62646,7 +62652,8 @@
      "hex": "#D9A0A8",
      "swap": {
       "33": "#D9A0A8",
-      "56": "#B8443B"
+      "56": "#B8443B",
+      "62": "#E9DCC0"
      }
     },
     {
@@ -62654,7 +62661,8 @@
      "hex": "#8FAEC4",
      "swap": {
       "33": "#8FAEC4",
-      "56": "#2B3A55"
+      "56": "#2B3A55",
+      "62": "#E6E2D6"
      }
     },
     {
@@ -62662,7 +62670,8 @@
      "hex": "#E9DCC0",
      "swap": {
       "33": "#E9DCC0",
-      "56": "#C9A43A"
+      "56": "#C9A43A",
+      "62": "#E6DFCF"
      }
     }
    ]
@@ -62800,12 +62809,12 @@
      "hex": "#C9A43A"
     },
     {
-     "part": "Third arch",
+     "part": "Stripes between arches",
      "swatch": 33,
      "hex": "#E9DCC0"
     },
     {
-     "part": "Fourth arch",
+     "part": "Third arch",
      "swatch": 66,
      "hex": "#D9A0A8"
     },
@@ -62885,7 +62894,7 @@
    ],
    "paintable": [
     {
-     "part": "Cooked edge",
+     "part": "Around the yolk",
      "swatch": 59,
      "hex": "#EDEDE8"
     },
@@ -62893,6 +62902,11 @@
      "part": "Yolk",
      "swatch": 42,
      "hex": "#E0B83A"
+    },
+    {
+     "part": "Shine on yolk",
+     "swatch": 119,
+     "hex": "#F2DC3C"
     }
    ],
    "paints": [
@@ -62906,7 +62920,8 @@
      "hex": "#B5C24A",
      "swap": {
       "59": "#B5C24A",
-      "42": "#3F7D3A"
+      "42": "#3F7D3A",
+      "119": "#E2EDA0"
      }
     },
     {
@@ -62914,7 +62929,8 @@
      "hex": "#2B3A55",
      "swap": {
       "59": "#2B3A55",
-      "42": "#E8D9A0"
+      "42": "#E8D9A0",
+      "119": "#E6E2D6"
      }
     }
    ]
@@ -64726,7 +64742,7 @@
      "hex": "#F0EBDD"
     },
     {
-     "part": "Planet",
+     "part": "Lower half of planet",
      "swatch": 79,
      "hex": "#C0643A"
     }
@@ -64980,7 +64996,7 @@
      "hex": "#C8243A"
     },
     {
-     "part": "Sun",
+     "part": "Lower half of sun",
      "swatch": 100,
      "hex": "#E8922A"
     }
@@ -65099,7 +65115,7 @@
      "hex": "#F0EBDD"
     },
     {
-     "part": "Mat",
+     "part": "Mat and rower",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
@@ -65165,14 +65181,19 @@
      "hex": "#C0643A"
     },
     {
-     "part": "Diamonds",
+     "part": "Diamonds and border",
      "swatch": 63,
      "hex": "#56708F"
     },
     {
-     "part": "Middle of diamonds",
+     "part": "Diamond centers",
      "swatch": 57,
      "hex": "#C9A43A"
+    },
+    {
+     "part": "Thin stripe",
+     "swatch": 66,
+     "hex": "#D9A0A8"
     }
    ],
    "paints": [
@@ -65188,7 +65209,8 @@
       "33": "#E9DCC0",
       "79": "#5E7F5A",
       "63": "#C9A43A",
-      "57": "#C0643A"
+      "57": "#C0643A",
+      "66": "#7FA98A"
      }
     },
     {
@@ -65198,7 +65220,8 @@
       "33": "#2B3A55",
       "79": "#C9A43A",
       "63": "#D9A0A8",
-      "57": "#E9DCC0"
+      "57": "#E9DCC0",
+      "66": "#8FAEC4"
      }
     }
    ]
@@ -76146,7 +76169,7 @@
    ],
    "paintable": [
     {
-     "part": "Seat and back",
+     "part": "Seat and base",
      "swatch": 0,
      "hex": "#C9A06A"
     },
@@ -76337,6 +76360,11 @@
      "hex": "#B8443B"
     },
     {
+     "part": "Base and arm posts",
+     "swatch": 144,
+     "hex": "#1B1B1E"
+    },
+    {
      "part": "Armrests and wheels",
      "swatch": 130,
      "hex": "#5C6066"
@@ -76354,6 +76382,7 @@
      "swap": {
       "7": "#1B1B1E",
       "13": "#2F5F8F",
+      "144": "#1B1B1E",
       "130": "#5C6066"
      }
     },
@@ -76363,6 +76392,7 @@
      "swap": {
       "7": "#1B1B1E",
       "13": "#3F7D3A",
+      "144": "#1B1B1E",
       "130": "#5C6066"
      }
     },
@@ -76372,6 +76402,7 @@
      "swap": {
       "7": "#E6E2D6",
       "13": "#D9A0A8",
+      "144": "#B8BBBE",
       "130": "#B9B6B0"
      }
     },
@@ -76381,6 +76412,7 @@
      "swap": {
       "7": "#5C6066",
       "13": "#5A2E6B",
+      "144": "#1B1B1E",
       "130": "#1B1B1E"
      }
     }
@@ -77393,6 +77425,11 @@
      "part": "Star",
      "swatch": 79,
      "hex": "#C0643A"
+    },
+    {
+     "part": "Stitching",
+     "swatch": 33,
+     "hex": "#E9DCC0"
     }
    ],
    "paints": [
@@ -77406,7 +77443,8 @@
      "hex": "#1B1B1E",
      "swap": {
       "126": "#1B1B1E",
-      "79": "#5C6066"
+      "79": "#5C6066",
+      "33": "#E9DCC0"
      }
     },
     {
@@ -77414,7 +77452,8 @@
      "hex": "#E9DCC0",
      "swap": {
       "126": "#E9DCC0",
-      "79": "#C49A5E"
+      "79": "#C49A5E",
+      "33": "#9A5530"
      }
     },
     {
@@ -77422,7 +77461,8 @@
      "hex": "#5E7F5A",
      "swap": {
       "126": "#5E7F5A",
-      "79": "#7FA98A"
+      "79": "#7FA98A",
+      "33": "#E9DCC0"
      }
     }
    ]
@@ -78781,8 +78821,8 @@
    "interactive": false,
    "triangles": 204,
    "size": [
-    0.571,
-    0.577,
+    0.723,
+    0.376,
     0.115
    ],
    "glb": "models/GH_Shelf_Hex_01.glb",
@@ -79411,9 +79451,10 @@
    "name": "Side cabinet with record player",
    "type": "furniture/tables/table-side",
    "tags": [
-    "black-red-record",
     "cabinet",
     "cubicle",
+    "gray-red-record",
+    "grey-red-record",
     "indoor",
     "light-oak",
     "music",
@@ -79430,11 +79471,11 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 1124,
+   "triangles": 1186,
    "size": [
     0.56,
     0.674,
-    0.4
+    0.412
    ],
    "glb": "models/GH_Table_Record_01.glb",
    "thumb": "thumbs/GH_Table_Record_01.png",
@@ -79471,6 +79512,11 @@
      "part": "Record",
      "swatch": 7,
      "hex": "#1B1B1E"
+    },
+    {
+     "part": "Record label",
+     "swatch": 102,
+     "hex": "#C0392B"
     }
    ],
    "paints": [
@@ -79484,7 +79530,8 @@
      "hex": "#C9A06A",
      "swap": {
       "1": "#C9A06A",
-      "7": "#1B1B1E"
+      "7": "#1B1B1E",
+      "102": "#C0392B"
      }
     },
     {
@@ -79492,15 +79539,17 @@
      "hex": "#E6E2D6",
      "swap": {
       "1": "#E6E2D6",
-      "7": "#1B1B1E"
+      "7": "#1B1B1E",
+      "102": "#2F5F8F"
      }
     },
     {
-     "name": "Black, red record",
+     "name": "Gray, red record",
      "hex": "#5C6066",
      "swap": {
       "1": "#5C6066",
-      "7": "#C0392B"
+      "7": "#C0392B",
+      "102": "#E0B83A"
      }
     }
    ]

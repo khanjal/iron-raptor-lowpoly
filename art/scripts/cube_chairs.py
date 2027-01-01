@@ -21,15 +21,16 @@ from mathutils import Vector
 PIECES, piece = lib.registry()
 
 BLACK, TYRE, CHROME = "black", "office_dark", "metal_galv"
+BASE = "black_b"                # black as well, so that the base can be painted apart from the padding
 HUB = (0.0, -0.02)
 SEAT = 0.53                     # the top of the seat
 ARM_X, ARM_TOP = 0.30, 0.697    # the arm pads of GO_Chair_Office_01
 PLATE = 0.425                   # the plate under the seat, on top of the column
 
 
-def _under(p, colour=BLACK, rod=CHROME, reach=0.30):
+def _under(p, colour=BASE, rod=CHROME, reach=0.30, tyre=TYRE):
     """What is under the seat: star, column and plate."""
-    cube.star_base(p, colour, TYRE, HUB, reach)
+    cube.star_base(p, colour, tyre, HUB, reach)
     cube.gas_lift(p, colour, rod, HUB, 0.16, PLATE)
     pad(p, colour, (0, 0, PLATE), (0.26, 0.24, 0.044), c=0.05, e=0.008)
 
@@ -101,7 +102,7 @@ def gaming():
     lumbar, neck = y(0.68) - 0.028, y(1.135) - 0.022
     pad(p, red, (0, lumbar, 0.675), (0.25, 0.085, 0.15), c=0.03, e=0.028)
     pad(p, red, (0, neck, 1.14), (0.24, 0.07, 0.105), c=0.025, e=0.024)
-    _t_arm(p, BLACK, TYRE, 0.425)
+    _t_arm(p, BASE, TYRE, 0.425)
     return p
 
 
@@ -117,7 +118,7 @@ def _mesh_line(z):
 def mesh():
     p = Prop("GO_Chair_Mesh_01")
     frame, weave = "office_grey", TYRE
-    _under(p, frame, CHROME, reach=0.315)
+    _under(p, frame, CHROME, reach=0.315, tyre="rubber")
     _cushion_seat(p, weave, 0.25, -0.275, 0.20, 0.447, SEAT, wing=0.006, crown=-0.004)
     # the frame of the back: a closed loop, with the mesh stretched across it as level bands
     levels = [0.60 + 0.50 * k / 5 for k in range(6)]

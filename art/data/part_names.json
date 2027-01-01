@@ -2725,7 +2725,7 @@
  "GD_Poster_03": {
   "$main": "Space",
   "paper": "Border",
-  "terracotta": "Planet"
+  "terracotta": "Lower half of planet"
  },
  "GD_Poster_04": {
   "$main": "Border",
@@ -2750,7 +2750,7 @@
   "navy": "Ground",
   "grape_purple": "Upper sky",
   "berry_red": "Lower sky",
-  "food_orange": "Sun"
+  "food_orange": "Lower half of sun"
  },
  "GD_Poster_08": {
   "$main": "Border",
@@ -2761,7 +2761,7 @@
  },
  "GD_Poster_09": {
   "$main": "Border",
-  "black": "Mat",
+  "black": "Mat and rower",
   "navy": "Water",
   "siding_yellow": "Sky",
   "fabric_blue": "Mountains"

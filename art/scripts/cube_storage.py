@@ -28,6 +28,15 @@ def _box(p, colour, x, y, z):
     p.box(colour, tuple((a + b) / 2 for a, b in (x, y, z)), tuple(b - a for a, b in (x, y, z)))
 
 
+def _lead(p, points):
+    """A black lead through `points`, a plug with two pins at its last one, lying along -X."""
+    lib.sweep(p, BLACK, points, 0.005, n=3)
+    x, y, _ = points[-1]
+    _box(p, BLACK, (x - 0.035, x + 0.004), (y - 0.012, y + 0.012), (0.0, 0.02))
+    for v in (-0.006, 0.006):
+        _box(p, STEEL, (x - 0.052, x - 0.032), (y + v - 0.002, y + v + 0.002), (0.008, 0.012))
+
+
 # ---- compact fridge -----------------------------------------------------------------------------------------------------------------
 
 def _fridge_inside(p, inner, front, back, space):
@@ -38,11 +47,11 @@ def _fridge_inside(p, inner, front, back, space):
             _box(p, STEEL, (-inner, inner), (y - 0.004, y + 0.004), (z - 0.004, z + 0.004))
         for x in (-0.14, 0.0, 0.14):
             _box(p, STEEL, (x - 0.004, x + 0.004), (front + 0.035, back - 0.05), (z - 0.009, z - 0.003))
-    for k, (x, y, z, colour) in enumerate(((-0.13, 0.03, 0.304, "label_red"), (-0.05, 0.03, 0.304, "label_blue"), (0.03, 0.03, 0.304, "label_red"),
-                                           (0.12, 0.03, 0.549, "food_orange"), (0.04, 0.03, 0.549, "label_blue"))):
-        lib.lathe(p, colour, [(z, 0.026), (z + 0.008, 0.032), (z + 0.105, 0.032), (z + 0.118, 0.026 - 0.0002 * k)], centre=(x, y), n=8)
+    for k, (x, y, z, colour) in enumerate(((-0.14, 0.155, 0.304, "label_red"), (-0.065, 0.155, 0.304, "label_blue"), (0.01, 0.155, 0.304, "label_red"),
+                                           (0.14, 0.155, 0.549, "food_orange"), (0.065, 0.155, 0.549, "label_blue"))):
+        lib.lathe(p, colour, [(z, 0.026), (z + 0.008, 0.032), (z + 0.105, 0.032), (z + 0.118, 0.026 - 0.0002 * k)], centre=(x, y), n=6)
     for name, low, high in (("ShelfLow", levels[0], 0.29), ("ShelfMiddle", 0.304, 0.535), ("ShelfHigh", 0.549, space[1])):
-        p.slot(name, (0, 0.03, low), (2 * inner - 0.02, 0.28, high - low - 0.02))
+        p.slot(name, (0, 0.008, low), (2 * inner - 0.02, 0.21, high - low - 0.02))          # between the door racks and the cans
 
 
 @piece("FridgeMini")
@@ -65,6 +74,8 @@ def fridge_mini():
         for y in (front + 0.05, back - 0.05):
             lib.pin(p, RUBBER, (x, y), 0.02, 0.0, foot + 0.006, n=8)
     _fridge_inside(p, inner, front, back, (foot + wall + 0.006, foot + h - wall - 0.01))
+
+    _lead(p, [(0.14, back - 0.008, 0.10), (0.14, back + 0.018, 0.085), (0.15, back + 0.02, 0.02), (0.11, back + 0.012, 0.006), (0.02, back + 0.02, 0.006)])
 
     deep, line = 0.055, front - 0.003                                                   # the door's thickness and its back
     for z in (foot + 0.02, foot + h - 0.02):                                             # a hinge plate under and over the door's corner
@@ -131,8 +142,9 @@ def shelf_cube():
             lib.sweep(p, "leather_brown", [(x - 0.05, front + 0.002, high - 0.07), (x - 0.045, front - 0.018, high - 0.085),
                                            (x + 0.045, front - 0.018, high - 0.085), (x + 0.05, front + 0.002, high - 0.07)], 0.008, n=4)
         p.slot(f"Bin{name}", (x, (front + y1 - 0.02) / 2, low + thick), (2 * half - 0.03, 0.34, 0.28), part=f"Bin{name}")
-        p.slot(f"Cube{name}", (x, 0, level + inner), (cell - 0.02, 0.36, cell - 0.02))
-    _books(p, -w / 2 + side + 0.001, y0 + 0.03, level + inner - 0.0005, BOOKS)
+    end = _books(p, -w / 2 + side + 0.001, y0 + 0.03, level + inner - 0.0005, BOOKS)
+    for name, left, right in (("Left", end, -inner / 2), ("Right", inner / 2, w / 2 - side)):                  # beside the books, and the open cube
+        p.slot(f"Cube{name}", ((left + right) / 2, 0, level + inner), (right - left - 0.02, 0.36, cell - 0.02))
     p.slot("Top", (0, 0, w), (w - 0.04, d - 0.04, 0.4))
     return p
 
@@ -185,7 +197,7 @@ def table_record():
             knee = head.lerp(foot, 0.82)
             p.loft_rings(OAK, [common.ring_z(q.z, q.x, q.y, r, r, n=6) for q, r in ((head, 0.018), (knee, 0.0125))])
             p.loft_rings("gold", [common.ring_z(q.z, q.x, q.y, r, r, n=6) for q, r in ((knee, 0.0135), (foot, 0.0115))])
-    shelf, colours = low + board - 0.0005, ("label_red", "navy", "paint_yellow", "trailer_teal", "label_white", "grape_purple", "food_orange", "book_green", "fabric_pink", BLACK)
+    shelf, colours = low + board - 0.0005, ("cloth_red", "navy", "paint_yellow", "trailer_teal", "label_white", "grape_purple", "food_orange", "book_green", "fabric_pink", "denim")
     x = -w / 2 + board + 0.004
     for k in range(20):                                                                   # records in their sleeves, 31.5 cm square
         out = y0 + 0.022 + 0.005 * ((k * 7) % 4)
@@ -193,6 +205,7 @@ def table_record():
         x += 0.0118
     p.slot("Shelf", (0.197, 0, low + board), (0.115, 0.34, 0.32))
     _player(p, high)
+    _lead(p, [(-0.17, 0.155, high + 0.03), (-0.17, y1 + 0.008, high + 0.02), (-0.172, y1 + 0.008, 0.03), (-0.14, y1 + 0.004, 0.006), (-0.06, y1 - 0.012, 0.006)])
     return p
 
 
@@ -255,14 +268,14 @@ def shelf_ladder():
 def shelf_hex():
     """Three six-sided boxes that share their sides, open to the front, each a place for something small."""
     p = Prop("GH_Shelf_Hex_01")
-    side, deep, thick = 0.165, 0.115, 0.014
-    step = side * sqrt(3) - 0.001
-    for name, x, z in (("Left", -step / 2, -side * 0.5), ("Right", step / 2, -side * 0.5), ("Top", 0.0, side * 1.0 - 0.001)):
-        def ring(r, x=x, z=z):
-            return [(x + r * cos(pi / 6 + pi * k / 3), z + r * sin(pi / 6 + pi * k / 3)) for k in range(6)]
-        lib.frame(p, OAK, ring(side), ring(side - thick * 2 / sqrt(3)), -deep, 0.0, plane="y")
-        lib.prism(p, WALNUT, ring(side - 0.008), -0.006, -0.0008, plane="y")
-        p.slot(name, (x, -deep / 2, z - side * 0.45), (0.14, 0.09, 0.17))
+    side, deep, thick = 0.145, 0.115, 0.014
+    rise = side * sqrt(3) / 2                                                            # from the middle of one to its flat floor
+    for name, x, z in (("Left", -1.5, -0.5), ("Middle", 0.0, 0.5), ("Right", 1.5, -0.5)):
+        x, z = x * (side - 0.0006), z * (rise - 0.0005)
+        outer, inner, back = ([(x + r * cos(pi * k / 3), z + r * sin(pi * k / 3)) for k in range(6)] for r in (side, side - thick * 2 / sqrt(3), side - 0.008))
+        lib.frame(p, OAK, outer, inner, -deep, 0.0, plane="y")
+        lib.prism(p, WALNUT, back, -0.006, -0.0008, plane="y")
+        p.slot(name, (x, -deep / 2 - 0.002, z - rise + thick), (side - 0.025, 0.1, 2 * rise - 2 * thick - 0.02))
     return p
 
 

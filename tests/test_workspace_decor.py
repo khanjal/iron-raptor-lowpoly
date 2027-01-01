@@ -12,6 +12,7 @@ from tests.test_furniture_hinges import ROOT, triangles
 
 sys.path.insert(0, str(ROOT / "tools"))
 import catalog_cube  # noqa: E402
+import paints  # noqa: E402
 
 MODELS = ROOT / "site" / "models"
 
@@ -34,6 +35,8 @@ CEILING = ("GD_PaperLantern_01",)
 EVERY = FLOOR + RUGS + DESK + LINES + WALL + CEILING
 LAMPS = {**dict.fromkeys(ids("GD_StringLights", 4, 5, 6, 7), "Bulbs"), **dict.fromkeys(ids("GD_NeonSign", 2, 3), "Tubes"), "GD_HexLights_01": "Panels",
          "GD_Menorah_01": "Flames", "GH_SpaceHeater_01": "Lamp"}
+# where the last E of COFFEE and the F of FOCUS have ink, and where they have none (x, height)
+WRITING = (("GD_Poster_06", "black", (0.1372, -0.1973), (0.1727, -0.1973)), ("GD_Poster_09", "paint_white", (-0.0870, -0.1559), (-0.0652, -0.1559)))
 SEAT, ARM = 0.53, 0.697                  # the heights of GO_Chair_Office_01's seat and arm pads: who sits there sits in these
 
 
@@ -51,6 +54,28 @@ def top_at(tris, x, y, reach=0.03):
     """The highest corner or face middle near (x, y) below 0.72 m."""
     spots = [p for tri in tris for p in (*tri, tuple(sum(c) / 3 for c in zip(*tri)))]
     return max((p[2] for p in spots if abs(p[0] - x) < reach and abs(p[1] - y) < 0.12 and p[2] < 0.72), default=None)
+
+
+def side(a, b, p):
+    return (b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0])
+
+
+def covers(tri, p):
+    """Whether a triangle, looked at along its third axis, covers the point p."""
+    turns = [side(tri[i - 1], tri[i], p) for i in range(3)]
+    return abs(side(*tri)) > 1e-9 and (min(turns) >= 0 or max(turns) <= 0)
+
+
+def ground(tris, at):
+    """The height of the highest face under (or up to 6 mm over) a point: 1 km down if there is none."""
+    found = [-1000.0]
+    for tri in tris:
+        if covers(tri, at):
+            whole = side(*tri)
+            z = sum(side(tri[i - 2], tri[i - 1], at) / whole * tri[i][2] for i in range(3))
+            if z < at[2] + 0.006:
+                found.append(z)
+    return max(found)
 
 
 class Workspace(unittest.TestCase):
@@ -133,6 +158,39 @@ class Workspace(unittest.TestCase):
                 corners = [p for tri in self.models[aid][role] for p in tri]
                 for at in lights:
                     self.assertLess(min(sum(v * v for v in sub(p, at)) for p in corners) ** 0.5, 0.12)
+
+    def test_what_stands_in_a_slot_stands_on_something_and_in_nothing(self):
+        for aid in EVERY:
+            path = MODELS / f"{aid}.interactions.json"
+            slots = json.loads(path.read_text(encoding="utf-8")).get("slots", {}) if path.exists() else {}
+            tris = [tri for part in self.models[aid].values() for tri in part]
+            for name, slot in slots.items():
+                with self.subTest(aid, slot=name):
+                    at, size = slot["position"], slot["size"]
+                    self.assertLess(at[2] - ground(tris, at), 0.008)
+                    low = [at[0] - size[0] / 2 + 0.004, at[1] - size[1] / 2 + 0.004, at[2] + 0.004]
+                    high = [at[0] + size[0] / 2 - 0.004, at[1] + size[1] / 2 - 0.004, at[2] + size[2] - 0.004]
+                    inside = [p for tri in tris for p in tri if all(low[k] < p[k] < high[k] for k in range(3))]
+                    self.assertEqual(inside, [])
+
+    def test_the_balloons_are_apart(self):
+        pieces = touching.split("", self.models["GD_Balloons_01"][""])
+        balloons = [q for q in pieces if len(q.faces) > 60]
+        ribbons = [q for q in pieces if q.box[1][2] - q.box[0][2] > 0.5]
+        self.assertEqual(len(balloons), 5)
+        self.assertTrue(ribbons)
+        for i, a in enumerate(balloons):
+            for b in balloons[:i] + ribbons:
+                self.assertFalse(touching.meet(a.box, b.box) and touching.touching(a, b), (a.box, b.box))
+
+    def test_the_writing_reads_from_the_front(self):
+        """An E and an F have their stem on the left and are open at the right, above or below the middle bar."""
+        for aid, ink, stem, clear in WRITING:
+            with self.subTest(aid):
+                names = {name: k for k, (name, _) in enumerate(paints.palette_entries())}
+                faces = [tri for swatch, tri in painted(MODELS / f"{aid}.glb") if swatch == names[ink]]
+                self.assertTrue(any(covers(tri, stem) for tri in faces), "no stem")
+                self.assertFalse(any(covers(tri, clear) for tri in faces), "ink where the letter is open")
 
 
 if __name__ == "__main__":
