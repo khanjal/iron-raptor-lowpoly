@@ -1109,3 +1109,7 @@ The horse, goat, pig and sheep's rolled lids left a lump with a dark sliver on t
 ## Things to carry (2027-01-01)
 
 7 new models that go in a person's hand (`art/scripts/carried.py`, group `carried`, `tools/catalog_carried.py`, brief `docs/assets/briefs/carried.md`); the site goes to 1,922. Made for an office game where people walk in with something. The open and the furled umbrella are two models a game swaps, not one that folds. `tests/test_carried.py` holds the floor, that every part touches the rest, that nothing flickers, the materials and that there is something to hold at the height the brief gives. Not checked: not opened in a game engine other than three.js.
+
+## A page for Twitch's player (2027-01-01)
+
+`site/watch.html` (script `site/watch.js`) is an exception to "no third-party content on the site", at the owner's request: a desktop game opens it to show a live stream. Twitch's player works only on a page with a secure web address, and its name must match that address (`parent`). Twitch checks every page around its player, so the game must open this page as a view or window of its own, not in a frame. The page is not linked from the asset browser, loads no script of Twitch's (the player is a frame, and the page's policy allows no other), and keeps no data. **Not checked:** the real player, which cannot be reached from the cloud session that wrote it.
