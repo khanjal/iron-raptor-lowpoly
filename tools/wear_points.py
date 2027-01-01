@@ -20,7 +20,7 @@ import worn_forms as forms
 from tests import glbrig
 
 TABLE = ROOT / "art" / "data" / "wear_points.json"
-NO_HAT = ("hat", "ears", "top")               # of a body whose own hat is part of it
+NO_HAT = ("hat", "brow", "ears", "top")               # of a body whose own hat is part of it
 # the bodies, and the points each one has no room for
 BODIES = {"GP_FbiAgentF_01": (), "GP_FbiAgent_01": (), "GP_Mib_01": ("face",), "GP_Worker_01": NO_HAT, "GP_Waitress_01": (), "GP_Deputy_01": (), "GP_FarmerSpouse_01": (),
           "GP_Sheriff_01": NO_HAT, "GP_Farmer_01": NO_HAT, "GP_Grandparent_01": (*NO_HAT, "face")}
@@ -28,7 +28,6 @@ HAT, EAR, EYE = .226, .140, .148              # heights over the chin in the peo
 HEAD_BONE = .0076                             # and its head bone's height over the chin
 TORSO = ("pelvis", "spine_01", "spine_02", "spine_03", "neck_01", "clavicle_l", "clavicle_r")
 FREE = .05                                     # a hair band's ends are this far over its point
-STOUT = 1.35                                   # the largest collar
 STRAIGHT = (0.0, 0.0, 0.0, 1.0)
 
 
@@ -36,6 +35,7 @@ class BodyMesh:
     """A person's mesh in its rest pose, with the bone each corner mostly follows."""
 
     def __init__(self, name):
+        self.name = name
         doc, blob = glbrig.read(ROOT / "site" / "models" / f"{name}.glb")
         points, bones, faces, count = [], [], [], 0
         joints = [doc["nodes"][j]["name"] for j in doc["skins"][0]["joints"]]
@@ -119,6 +119,14 @@ class Head:
         best = min((forms.head_need([(x, mid - z, y - line) for x, y, z in over]), mid) for mid in np.arange(-.03, .0301, .003))
         return spot("Head", (0, line, best[1]), best[0])
 
+    def brow(self):
+        """For what is open at the top (a visor, a wreath): as the hat, but fitted to the head only where it lies, and as far from it in front as behind."""
+        line = self.chin + HAT * self.unit
+        over = np.concatenate([(ring := cut(self.skin, line + up))[ring[:, 1] < line + up + .001] for up in (0, .015, .030)])
+        over = over[over[:, 2] > -.16 * self.unit]
+        middle = (over[:, 2].max() + over[:, 2].min()) / 2
+        return spot("Head", (0, line, middle), forms.head_need([(x, middle - z, 0) for x, _y, z in over]))
+
     def ears(self):
         """Between the ears. The band passes over the hair in the strip it stands in."""
         height, depth = self.chin + EAR * self.unit, self.body.rest["Head"][2] - .020 * self.unit
@@ -141,6 +149,8 @@ class Head:
                     gap = height + forms.BAND_Z * scale - crown + forms.BAND_X * scale - half
                     best = min(best or (gap, height, scale), (gap, height, scale))
                     break
+        if best is None:
+            raise ValueError(f"{self.body.name}: no hair band goes over its hair")
         _gap, height, scale = best
         return spot("Head", (0, height, ears[2]), scale)
 
@@ -156,6 +166,7 @@ class Trunk:
     def __init__(self, body):
         self.body, self.skin = body, body.of(TORSO)
         self.around = body.of((*TORSO, "upperarm_l", "upperarm_r"))
+        self.throat = body.of((*TORSO, "Head"))
         self.base = body.rest["neck_01"][1] + .041                     # where the collar lies
         self.middle = body.rest["neck_01"][2]
         self.collar = self.front(0.0, -.015)
@@ -167,8 +178,9 @@ class Trunk:
         return -ray(self.skin, np.array((x, self.base + down, 0.0)), (0, 0, -1))
 
     def round(self):
-        """The collar's size against the reference's; a neck that stoops forward is no thicker for it."""
-        return min((self.collar - self.middle) / reference("collar"), STOUT)
+        """The collar's size against the reference's. A neck that stoops forward is no thicker for it: its width sets the most."""
+        wide = min(ray(self.throat, np.array((0.0, self.base + up, self.collar - .05)), (1, 0, 0)) or 1 for up in (.015, .030))
+        return min((self.collar - self.middle) / reference("collar"), 1.15 * wide / reference("neck"))
 
     def neck(self):
         scale = self.round()
@@ -191,8 +203,8 @@ class Trunk:
         for angle in np.radians(np.arange(-16, 16.1, 2)):
             turn = about((1, 0, 0), angle)
             points, faces = turned(strand * scale, turn), turned(ways, turn)
-            for out in np.arange(-.03, .0501, .004):
-                at = np.array((0, self.base, self.middle + out))
+            for out in np.arange(-.05, .0301, .004):
+                at = np.array((0, self.base, self.collar - forms.NECK_Y * scale + out))
                 deep, gap = self.sunk(points[2:] + at, faces[2:])
                 score = gap + 8 * max(0, deep - .002)
                 if best is None or score < best[0]:
@@ -221,11 +233,11 @@ class Trunk:
         rear = min(self.rear(x, down) for x in (0, .05, .1) for down in (-.10, -.15, -.20, -.25, -.30))
         straps = np.array([glb(p) for p in forms.STRAP])
         ways = np.array([glb(w) for w in forms.away(forms.STRAP, forms.STRAP_MIDDLE)])
-        for scale in np.arange(.70, 1.45, .01):
+        for scale in np.arange(.50, 1.45, .01):
             at = np.array((0, self.base, rear))
             if self.sunk(straps[3:-2] * scale + at, ways[3:-2])[0] < .003:
-                break
-        return spot("spine_03", at, scale)
+                return spot("spine_03", at, scale)
+        raise ValueError(f"{self.body.name}: no pack's straps go round it")
 
     def wrist(self):
         """The middle of the left forearm just short of the hand, along the arm."""
@@ -251,7 +263,7 @@ def reference(name):
     if not _REFERENCE:
         body = BodyMesh(forms.REFERENCE)
         trunk = Trunk(body)
-        _REFERENCE.update(eye=body.rest["Eye_L"][0], collar=trunk.collar - trunk.middle,
+        _REFERENCE.update(eye=body.rest["Eye_L"][0], neck=ray(trunk.throat, np.array((0.0, trunk.base + .030, trunk.collar - .05)), (1, 0, 0)), collar=trunk.collar - trunk.middle,
                           wide=ray(trunk.skin, np.array((0.0, trunk.base - .22, 0.0)), (1, 0, 0)))
     return _REFERENCE[name]
 
@@ -259,7 +271,7 @@ def reference(name):
 def points_of(name, without=()):
     body = BodyMesh(name)
     head, trunk = Head(body), Trunk(body)
-    makers = {"hat": head.hat, "ears": head.ears, "top": head.top, "face": head.face, "neck": trunk.neck, "hang": trunk.hang, "chest": trunk.chest, "back": trunk.back,
+    makers = {"hat": head.hat, "brow": head.brow, "ears": head.ears, "top": head.top, "face": head.face, "neck": trunk.neck, "hang": trunk.hang, "chest": trunk.chest, "back": trunk.back,
               "wrist": trunk.wrist}
     return {point: make() for point, make in makers.items() if point not in without}
 

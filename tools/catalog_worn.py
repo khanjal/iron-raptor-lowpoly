@@ -6,14 +6,16 @@ colour: a swatch that nothing else on the item uses, which a game can recolour. 
 
 BUILD_WORN = {name: {"script": f"{name}.py", "ids": []} for name in ("worn_hats", "worn_head", "worn_body")}
 ASSETS_WORN, PAINTS_WORN, WEAR = {}, {}, {}
+HEADWEAR, NECKWEAR, BAND = "clothing/headwear/", "clothing/neckwear/", "Band and shells"
 # wear point -> (build group, type path, tags)
 POINTS = {
-    "hat": ("worn_hats", "clothing/headwear/", "wearable clothing accessory hat headwear head new"),
-    "ears": ("worn_head", "clothing/headwear/", "wearable accessory headwear head ears new"),
-    "top": ("worn_head", "clothing/headwear/", "wearable accessory headwear head ears new"),
+    "hat": ("worn_hats", HEADWEAR, "wearable clothing accessory hat headwear head new"),
+    "brow": ("worn_hats", HEADWEAR, "wearable clothing accessory headwear head new"),
+    "ears": ("worn_head", HEADWEAR, "wearable accessory headwear head ears new"),
+    "top": ("worn_head", HEADWEAR, "wearable accessory headwear head ears new"),
     "face": ("worn_head", "clothing/eyewear/", "wearable accessory face new"),
-    "neck": ("worn_body", "clothing/neckwear/", "wearable clothing accessory neck new"),
-    "hang": ("worn_body", "clothing/neckwear/", "wearable accessory neck chest hanging new"),
+    "neck": ("worn_body", NECKWEAR, "wearable clothing accessory neck new"),
+    "hang": ("worn_body", NECKWEAR, "wearable accessory neck chest hanging new"),
     "chest": ("worn_body", "clothing/pins/", "wearable accessory chest pin new"),
     "back": ("worn_body", "clothing/back/", "wearable accessory back straps new"),
     "wrist": ("worn_body", "clothing/wrist/", "wearable accessory wrist new"),
@@ -24,7 +26,7 @@ def _worn(point, aid, label, kind, extra, base, parts, presets):
     """One item: where it is worn, its words, and its paint areas (the main colour first) with a set of swatches for each preset."""
     group, path, tags = POINTS[point]
     BUILD_WORN[group]["ids"].append(aid)
-    ASSETS_WORN[aid] = {"name": label, "type": path + kind, "tags": " ".join(dict.fromkeys(f"{tags} {extra}".split())), "group": None}
+    ASSETS_WORN[aid] = {"name": label, "type": "clothing/" + kind if "/" in kind else path + kind, "tags": " ".join(dict.fromkeys(f"{tags} {extra}".split())), "group": None}
     PAINTS_WORN[aid] = {"base": base, "parts": parts, "presets": {name: {"set": dict(zip(parts, swatches))} for name, swatches in presets}}
     WEAR[aid] = point
 
@@ -54,9 +56,9 @@ _worn("hat", "GW_TopHat_01", "Top hat", "top-hat", "top hat formal fancy magicia
       {"Silk": "black", "Band": "berry_red"},
       (("White", ("paint_white", "black")), ("Purple", ("grape_purple", "gold"))))
 _worn("hat", "GW_SunHat_01", "Straw sun hat", "sun-hat", "straw sun summer garden beach ribbon pink", "Straw",
-      {"Ribbon": "fabric_pink", "Straw": "straw", "Second straw": "hay"},
-      (("Blue ribbon", ("label_blue", "straw", "hay")), ("White", ("black", "paint_white", "linen"))))
-_worn("hat", "GW_Visor_01", "Sun visor", "visor", "visor sport tennis golf yellow", "Yellow",
+      {"Light straw": "straw", "Dark straw": "hay", "Ribbon": "fabric_pink"},
+      (("Blue ribbon", ("straw", "hay", "label_blue")), ("White", ("paint_white", "linen", "black"))))
+_worn("brow", "GW_Visor_01", "Sun visor", "visor", "visor sport tennis golf yellow", "Yellow",
       {"Visor": "tennis_yellow", "Underside": "fabric_green", "Padding": "paint_white"},
       (("White", ("enamel_white", "fabric_grey", "linen")), ("Pink", ("fabric_pink", "grape_purple", "paint_white"))))
 _worn("hat", "GW_ChefHat_01", "Chef's hat", "chef-hat", "chef cook kitchen toque white", "White",
@@ -83,11 +85,11 @@ _worn("top", "GW_CatEars_01", "Cat ear headband", "cat-ears", "cat ears headband
 _worn("top", "GW_BunnyEars_01", "Bunny ear headband", "bunny-ears", "bunny rabbit ears headband costume easter cute white pink", "White",
       {"Band and ears": "paint_white", "Insides": "pink"},
       (("Brown", ("teddy", "cream")), ("Black", ("black", "fabric_pink"))))
-_worn("hat", "GW_FlowerCrown_01", "Flower crown", "flower-crown", "flower crown spring garden festival pink white yellow", "Pink, white and yellow",
+_worn("brow", "GW_FlowerCrown_01", "Flower crown", "flower-crown", "flower crown spring garden festival pink white yellow", "Pink, white and yellow",
       {"First flowers": "fabric_pink", "Second flowers": "paint_white", "Third flowers": "lemon", "Leaves": "plant_green"},
       (("Purple", ("alien_violet", "paint_white", "fabric_pink", "plant_green")), ("Sunny", ("food_orange", "lemon", "berry_red", "plant_green"))))
 _worn("ears", "GW_Headphones_01", "Headphones", "headphones", "headphones music audio office teal", "Teal",
-      {"Band and shells": "trailer_teal", "Pads": "rubber", "Discs": "paint_white"},
+      {BAND: "trailer_teal", "Pads": "rubber", "Discs": "paint_white"},
       (("Red", ("cloth_red", "rubber", "paint_white")), ("White", ("enamel_white", "fabric_grey", "metal_galv"))))
 _worn("face", "GW_GlassesRound_01", "Round glasses", "glasses", "glasses spectacles round wire gold", "Gold", {"Frame": "gold"},
       (("Black", ("black",)), ("Silver", ("metal_galv",))))
@@ -104,10 +106,10 @@ _worn("back", "GW_Backpack_01", "Backpack, worn", "backpack", "backpack bag ruck
 _worn("wrist", "GW_Smartwatch_01", "Smartwatch", "watch", "watch smartwatch screen fitness pink", "Pink", {"Band": "fabric_pink", "Case": "metal_dark"},
       (("Black", ("black", "metal_galv")), ("Blue", ("label_blue", "metal_dark"))))
 _worn("ears", "GW_Headset_01", "Call headset", "headset", "headset microphone call support office meeting grey", "Grey",
-      {"Band and shells": "office_dark", "Pads and foam": "rubber", "Discs": "label_blue"},
+      {BAND: "office_dark", "Pads and foam": "rubber", "Discs": "label_blue"},
       (("White", ("enamel_white", "fabric_grey", "berry_red")), ("Black", ("black", "rubber", "glow_green"))))
 _worn("ears", "GW_CatHeadphones_01", "Cat ear headphones", "headphones", "headphones cat ears gaming streamer glow music purple", "Purple",
-      {"Band and shells": "alien_violet", "Glow": "glow_violet", "Pads": "rubber"},
+      {BAND: "alien_violet", "Glow": "glow_violet", "Pads": "rubber"},
       (("Pink", ("fabric_pink", "glow_white", "linen")), ("Black", ("black", "glow_cyan", "rubber"))))
 _worn("ears", "GW_Earmuffs_01", "Earmuffs", "earmuffs", "earmuffs winter fleece cold warm blue", "Blue",
       {"Fleece": "tile_blue", "Band": "metal_dark"},
@@ -133,13 +135,13 @@ _worn("face", "GW_Sunglasses_01", "Sunglasses", "sunglasses", "sunglasses shades
 _worn("face", "GW_Monocle_01", "Monocle", "monocle", "monocle fancy chain gentleman gold", "Gold",
       {"Rim and chain": "gold"},
       (("Silver", ("metal_galv",)), ("Black", ("black",))))
-_worn("face", "GW_EyePatch_01", "Eye patch", "eye-patch", "eye patch pirate costume black", "Black",
+_worn("face", "GW_EyePatch_01", "Eye patch", "face/eye-patch", "eye patch pirate costume black", "Black",
       {"Patch": "black", "Strap": "leather_brown"},
       (("Red", ("cloth_red", "black")), ("Pink", ("fabric_pink", "paint_white"))))
-_worn("face", "GW_Moustache_01", "Handlebar moustache", "moustache", "moustache mustache handlebar disguise costume brown", "Brown",
+_worn("face", "GW_Moustache_01", "Handlebar moustache", "face/moustache", "moustache mustache handlebar disguise costume brown", "Brown",
       {"Hair": "dark_brown"},
       (("Black", ("hair_black",)), ("Ginger", ("orange_cat",)), ("Grey", ("hair_grey",))))
-_worn("face", "GW_ClownNose_01", "Clown nose", "clown-nose", "clown nose red circus funny costume", "Red",
+_worn("face", "GW_ClownNose_01", "Clown nose", "face/clown-nose", "clown nose red circus funny costume", "Red",
       {"Nose": "berry_red"},
       (("Blue", ("label_blue",)), ("Yellow", ("paint_yellow",))))
 _worn("hang", "GW_Medal_01", "Winner's medal", "medal", "medal award winner sport ribbon gold blue", "Blue and gold",

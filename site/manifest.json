@@ -50488,7 +50488,8 @@
       "20": "#1B1B1E"
      }
     }
-   ]
+   ],
+   "wear": "back"
   },
   {
    "id": "GW_Cape_01",
@@ -50562,7 +50563,8 @@
       "27": "#D4AF37"
      }
     }
-   ]
+   ],
+   "wear": "back"
   },
   {
    "id": "GW_Jetpack_01",
@@ -50646,7 +50648,8 @@
       "42": "#E6E2D6"
      }
     }
-   ]
+   ],
+   "wear": "back"
   },
   {
    "id": "GW_AngelWings_01",
@@ -50721,7 +50724,8 @@
       "27": "#D4AF37"
      }
     }
-   ]
+   ],
+   "wear": "back"
   },
   {
    "id": "GW_ButterflyWings_01",
@@ -50796,133 +50800,8 @@
       "7": "#5A2E6B"
      }
     }
-   ]
-  },
-  {
-   "id": "GW_ClownNose_01",
-   "name": "Clown nose",
-   "type": "clothing/eyewear/clown-nose",
-   "tags": [
-    "accessory",
-    "blue",
-    "circus",
-    "clown",
-    "costume",
-    "face",
-    "funny",
-    "new",
-    "nose",
-    "red",
-    "wearable",
-    "yellow"
    ],
-   "rigged": false,
-   "interactive": false,
-   "triangles": 86,
-   "size": [
-    0.052,
-    0.053,
-    0.054
-   ],
-   "glb": "models/GW_ClownNose_01.glb",
-   "thumb": "thumbs/GW_ClownNose_01.png",
-   "parts": {},
-   "clips": [],
-   "variants": [],
-   "paintable": [
-    {
-     "part": "Nose",
-     "swatch": 123,
-     "hex": "#C8243A"
-    }
-   ],
-   "paints": [
-    {
-     "name": "Red",
-     "hex": "#C8243A",
-     "swap": {}
-    },
-    {
-     "name": "Blue",
-     "hex": "#2F6F9F",
-     "swap": {
-      "123": "#2F6F9F"
-     }
-    },
-    {
-     "name": "Yellow",
-     "hex": "#E0B83A",
-     "swap": {
-      "123": "#E0B83A"
-     }
-    }
-   ]
-  },
-  {
-   "id": "GW_EyePatch_01",
-   "name": "Eye patch",
-   "type": "clothing/eyewear/eye-patch",
-   "tags": [
-    "accessory",
-    "black",
-    "costume",
-    "eye",
-    "face",
-    "new",
-    "patch",
-    "pink",
-    "pirate",
-    "red",
-    "wearable"
-   ],
-   "rigged": false,
-   "interactive": false,
-   "triangles": 116,
-   "size": [
-    0.242,
-    0.128,
-    0.128
-   ],
-   "glb": "models/GW_EyePatch_01.glb",
-   "thumb": "thumbs/GW_EyePatch_01.png",
-   "parts": {},
-   "clips": [],
-   "variants": [],
-   "paintable": [
-    {
-     "part": "Patch",
-     "swatch": 7,
-     "hex": "#1B1B1E"
-    },
-    {
-     "part": "Strap",
-     "swatch": 126,
-     "hex": "#9A5530"
-    }
-   ],
-   "paints": [
-    {
-     "name": "Black",
-     "hex": "#1B1B1E",
-     "swap": {}
-    },
-    {
-     "name": "Red",
-     "hex": "#B8443B",
-     "swap": {
-      "7": "#B8443B",
-      "126": "#1B1B1E"
-     }
-    },
-    {
-     "name": "Pink",
-     "hex": "#D9A0A8",
-     "swap": {
-      "7": "#D9A0A8",
-      "126": "#E6E2D6"
-     }
-    }
-   ]
+   "wear": "back"
   },
   {
    "id": "GW_GlassesCatEye_01",
@@ -50981,7 +50860,8 @@
       "121": "#5FA5A0"
      }
     }
-   ]
+   ],
+   "wear": "face"
   },
   {
    "id": "GW_GlassesHeart_01",
@@ -51041,7 +50921,8 @@
       "123": "#E6E2D6"
      }
     }
-   ]
+   ],
+   "wear": "face"
   },
   {
    "id": "GW_GlassesRound_01",
@@ -51100,7 +50981,8 @@
       "27": "#A9B4BC"
      }
     }
-   ]
+   ],
+   "wear": "face"
   },
   {
    "id": "GW_GlassesSquare_01",
@@ -51160,7 +51042,8 @@
       "7": "#2F6F9F"
      }
     }
-   ]
+   ],
+   "wear": "face"
   },
   {
    "id": "GW_GlassesStar_01",
@@ -51219,7 +51102,8 @@
       "42": "#2F6F9F"
      }
     }
-   ]
+   ],
+   "wear": "face"
   },
   {
    "id": "GW_Monocle_01",
@@ -51278,75 +51162,8 @@
       "27": "#1B1B1E"
      }
     }
-   ]
-  },
-  {
-   "id": "GW_Moustache_01",
-   "name": "Handlebar moustache",
-   "type": "clothing/eyewear/moustache",
-   "tags": [
-    "accessory",
-    "black",
-    "brown",
-    "costume",
-    "disguise",
-    "face",
-    "ginger",
-    "grey",
-    "handlebar",
-    "moustache",
-    "mustache",
-    "new",
-    "wearable"
    ],
-   "rigged": false,
-   "interactive": false,
-   "triangles": 136,
-   "size": [
-    0.143,
-    0.034,
-    0.036
-   ],
-   "glb": "models/GW_Moustache_01.glb",
-   "thumb": "thumbs/GW_Moustache_01.png",
-   "parts": {},
-   "clips": [],
-   "variants": [],
-   "paintable": [
-    {
-     "part": "Hair",
-     "swatch": 36,
-     "hex": "#4A3322"
-    }
-   ],
-   "paints": [
-    {
-     "name": "Brown",
-     "hex": "#4A3322",
-     "swap": {}
-    },
-    {
-     "name": "Black",
-     "hex": "#1F1A17",
-     "swap": {
-      "36": "#1F1A17"
-     }
-    },
-    {
-     "name": "Ginger",
-     "hex": "#E08A3C",
-     "swap": {
-      "36": "#E08A3C"
-     }
-    },
-    {
-     "name": "Grey",
-     "hex": "#B9B6B0",
-     "swap": {
-      "36": "#B9B6B0"
-     }
-    }
-   ]
+   "wear": "face"
   },
   {
    "id": "GW_Aviators_01",
@@ -51412,7 +51229,8 @@
       "84": "#2E2E32"
      }
     }
-   ]
+   ],
+   "wear": "face"
   },
   {
    "id": "GW_Sunglasses_01",
@@ -51478,7 +51296,205 @@
       "7": "#2B3A55"
      }
     }
-   ]
+   ],
+   "wear": "face"
+  },
+  {
+   "id": "GW_ClownNose_01",
+   "name": "Clown nose",
+   "type": "clothing/face/clown-nose",
+   "tags": [
+    "accessory",
+    "blue",
+    "circus",
+    "clown",
+    "costume",
+    "face",
+    "funny",
+    "new",
+    "nose",
+    "red",
+    "wearable",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 86,
+   "size": [
+    0.052,
+    0.053,
+    0.054
+   ],
+   "glb": "models/GW_ClownNose_01.glb",
+   "thumb": "thumbs/GW_ClownNose_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Nose",
+     "swatch": 123,
+     "hex": "#C8243A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#C8243A",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F6F9F",
+     "swap": {
+      "123": "#2F6F9F"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "123": "#E0B83A"
+     }
+    }
+   ],
+   "wear": "face"
+  },
+  {
+   "id": "GW_EyePatch_01",
+   "name": "Eye patch",
+   "type": "clothing/face/eye-patch",
+   "tags": [
+    "accessory",
+    "black",
+    "costume",
+    "eye",
+    "face",
+    "new",
+    "patch",
+    "pink",
+    "pirate",
+    "red",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 116,
+   "size": [
+    0.242,
+    0.128,
+    0.128
+   ],
+   "glb": "models/GW_EyePatch_01.glb",
+   "thumb": "thumbs/GW_EyePatch_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Patch",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Strap",
+     "swatch": 126,
+     "hex": "#9A5530"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "7": "#B8443B",
+      "126": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#D9A0A8",
+     "swap": {
+      "7": "#D9A0A8",
+      "126": "#E6E2D6"
+     }
+    }
+   ],
+   "wear": "face"
+  },
+  {
+   "id": "GW_Moustache_01",
+   "name": "Handlebar moustache",
+   "type": "clothing/face/moustache",
+   "tags": [
+    "accessory",
+    "black",
+    "brown",
+    "costume",
+    "disguise",
+    "face",
+    "ginger",
+    "grey",
+    "handlebar",
+    "moustache",
+    "mustache",
+    "new",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 136,
+   "size": [
+    0.143,
+    0.034,
+    0.036
+   ],
+   "glb": "models/GW_Moustache_01.glb",
+   "thumb": "thumbs/GW_Moustache_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Hair",
+     "swatch": 36,
+     "hex": "#4A3322"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown",
+     "hex": "#4A3322",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1F1A17",
+     "swap": {
+      "36": "#1F1A17"
+     }
+    },
+    {
+     "name": "Ginger",
+     "hex": "#E08A3C",
+     "swap": {
+      "36": "#E08A3C"
+     }
+    },
+    {
+     "name": "Grey",
+     "hex": "#B9B6B0",
+     "swap": {
+      "36": "#B9B6B0"
+     }
+    }
+   ],
+   "wear": "face"
   },
   {
    "id": "FD_Shoes_Pair_01",
@@ -51726,7 +51742,8 @@
       "6": "#E9DCC0"
      }
     }
-   ]
+   ],
+   "wear": "hat"
   },
   {
    "id": "GW_Beret_01",
@@ -51795,7 +51812,8 @@
       "7": "#1B1B1E"
      }
     }
-   ]
+   ],
+   "wear": "hat"
   },
   {
    "id": "GW_BucketHat_01",
@@ -51865,7 +51883,8 @@
       "34": "#2E2E32"
      }
     }
-   ]
+   ],
+   "wear": "hat"
   },
   {
    "id": "GW_BunnyEars_01",
@@ -51936,7 +51955,8 @@
       "16": "#D9A0A8"
      }
     }
-   ]
+   ],
+   "wear": "top"
   },
   {
    "id": "GW_BaseballCap_01",
@@ -52015,7 +52035,8 @@
       "20": "#1B1B1E"
      }
     }
-   ]
+   ],
+   "wear": "hat"
   },
   {
    "id": "GW_CatEars_01",
@@ -52084,7 +52105,8 @@
       "16": "#E9DCC0"
      }
     }
-   ]
+   ],
+   "wear": "top"
   },
   {
    "id": "GW_ChefHat_01",
@@ -52153,7 +52175,8 @@
       "62": "#E6E2D6"
      }
     }
-   ]
+   ],
+   "wear": "hat"
   },
   {
    "id": "GW_CowboyHat_01",
@@ -52229,7 +52252,8 @@
       "27": "#D4AF37"
      }
     }
-   ]
+   ],
+   "wear": "hat"
   },
   {
    "id": "GW_Crown_01",
@@ -52256,7 +52280,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 640,
+   "triangles": 720,
    "size": [
     0.335,
     0.14,
@@ -52315,7 +52339,8 @@
       "103": "#F2DC3C"
      }
     }
-   ]
+   ],
+   "wear": "hat"
   },
   {
    "id": "GW_Earmuffs_01",
@@ -52384,7 +52409,8 @@
       "3": "#4A3322"
      }
     }
-   ]
+   ],
+   "wear": "ears"
   },
   {
    "id": "GW_Fedora_01",
@@ -52453,7 +52479,8 @@
       "7": "#9A3A38"
      }
     }
-   ]
+   ],
+   "wear": "hat"
   },
   {
    "id": "GW_FlatCap_01",
@@ -52530,7 +52557,8 @@
       "36": "#4A3322"
      }
     }
-   ]
+   ],
+   "wear": "hat"
   },
   {
    "id": "GW_FlowerCrown_01",
@@ -52543,7 +52571,6 @@
     "festival",
     "flower",
     "garden",
-    "hat",
     "head",
     "headwear",
     "new",
@@ -52617,7 +52644,8 @@
       "78": "#3F7A3A"
      }
     }
-   ]
+   ],
+   "wear": "brow"
   },
   {
    "id": "GW_GraduationCap_01",
@@ -52689,7 +52717,8 @@
       "27": "#D4AF37"
      }
     }
-   ]
+   ],
+   "wear": "hat"
   },
   {
    "id": "GW_CatHeadphones_01",
@@ -52766,7 +52795,8 @@
       "15": "#2E2E32"
      }
     }
-   ]
+   ],
+   "wear": "ears"
   },
   {
    "id": "GW_Headphones_01",
@@ -52841,7 +52871,8 @@
       "6": "#A9B4BC"
      }
     }
-   ]
+   ],
+   "wear": "ears"
   },
   {
    "id": "GW_Headset_01",
@@ -52918,7 +52949,8 @@
       "103": "#5DF28A"
      }
     }
-   ]
+   ],
+   "wear": "ears"
   },
   {
    "id": "GW_PropellerCap_01",
@@ -53014,7 +53046,8 @@
       "100": "#C8243A"
      }
     }
-   ]
+   ],
+   "wear": "hat"
   },
   {
    "id": "GW_SantaHat_01",
@@ -53086,7 +53119,8 @@
       "6": "#E6E2D6"
      }
     }
-   ]
+   ],
+   "wear": "hat"
   },
   {
    "id": "GW_SunHat_01",
@@ -53125,46 +53159,47 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Ribbon",
-     "swatch": 66,
-     "hex": "#D9A0A8"
-    },
-    {
-     "part": "Straw",
+     "part": "Light straw",
      "swatch": 10,
      "hex": "#D9B957"
     },
     {
-     "part": "Second straw",
+     "part": "Dark straw",
      "swatch": 45,
      "hex": "#D8BE6A"
+    },
+    {
+     "part": "Ribbon",
+     "swatch": 66,
+     "hex": "#D9A0A8"
     }
    ],
    "paints": [
     {
      "name": "Straw",
-     "hex": "#D9A0A8",
+     "hex": "#D9B957",
      "swap": {}
     },
     {
      "name": "Blue ribbon",
-     "hex": "#2F6F9F",
+     "hex": "#D9B957",
      "swap": {
-      "66": "#2F6F9F",
       "10": "#D9B957",
-      "45": "#D8BE6A"
+      "45": "#D8BE6A",
+      "66": "#2F6F9F"
      }
     },
     {
      "name": "White",
-     "hex": "#1B1B1E",
+     "hex": "#E6E2D6",
      "swap": {
-      "66": "#1B1B1E",
       "10": "#E6E2D6",
-      "45": "#E6DFCF"
+      "45": "#E6DFCF",
+      "66": "#1B1B1E"
      }
     }
-   ]
+   ],
+   "wear": "hat"
   },
   {
    "id": "GW_TopHat_01",
@@ -53235,7 +53270,8 @@
       "123": "#D4AF37"
      }
     }
-   ]
+   ],
+   "wear": "hat"
   },
   {
    "id": "GW_Visor_01",
@@ -53245,7 +53281,6 @@
     "accessory",
     "clothing",
     "golf",
-    "hat",
     "head",
     "headwear",
     "new",
@@ -53311,7 +53346,8 @@
       "6": "#E6E2D6"
      }
     }
-   ]
+   ],
+   "wear": "brow"
   },
   {
    "id": "GW_WizardHat_01",
@@ -53396,7 +53432,8 @@
       "20": "#5A2E6B"
      }
     }
-   ]
+   ],
+   "wear": "hat"
   },
   {
    "id": "FD_Towel_Folded_01",
@@ -53514,7 +53551,8 @@
       "6": "#E6E2D6"
      }
     }
-   ]
+   ],
+   "wear": "hang"
   },
   {
    "id": "GW_BowTie_01",
@@ -53581,7 +53619,8 @@
       "74": "#2B3A55"
      }
     }
-   ]
+   ],
+   "wear": "neck"
   },
   {
    "id": "GW_Lanyard_01",
@@ -53658,7 +53697,8 @@
       "104": "#F0EFE8"
      }
     }
-   ]
+   ],
+   "wear": "hang"
   },
   {
    "id": "GW_FlowerLei_01",
@@ -53745,7 +53785,8 @@
       "50": "#4F7A32"
      }
     }
-   ]
+   ],
+   "wear": "hang"
   },
   {
    "id": "GW_Medal_01",
@@ -53823,7 +53864,8 @@
       "34": "#B97C4B"
      }
     }
-   ]
+   ],
+   "wear": "hang"
   },
   {
    "id": "GW_BeadNecklace_01",
@@ -53899,7 +53941,8 @@
       "6": "#2E2E32"
      }
     }
-   ]
+   ],
+   "wear": "hang"
   },
   {
    "id": "GW_Scarf_01",
@@ -53970,7 +54013,8 @@
       "33": "#D4AF37"
      }
     }
-   ]
+   ],
+   "wear": "hang"
   },
   {
    "id": "GW_SmileyBadge_01",
@@ -54038,7 +54082,8 @@
       "7": "#1B1B1E"
      }
     }
-   ]
+   ],
+   "wear": "chest"
   },
   {
    "id": "GW_NameTag_01",
@@ -54108,7 +54153,8 @@
       "104": "#F0EFE8"
      }
     }
-   ]
+   ],
+   "wear": "chest"
   },
   {
    "id": "GW_StarPin_01",
@@ -54174,7 +54220,8 @@
       "34": "#8A2E2E"
      }
     }
-   ]
+   ],
+   "wear": "chest"
   },
   {
    "id": "GW_Rosette_01",
@@ -54257,7 +54304,8 @@
       "27": "#D4AF37"
      }
     }
-   ]
+   ],
+   "wear": "chest"
   },
   {
    "id": "GW_BeadBracelet_01",
@@ -54332,7 +54380,8 @@
       "27": "#2F6F9F"
      }
     }
-   ]
+   ],
+   "wear": "wrist"
   },
   {
    "id": "GW_DressWatch_01",
@@ -54408,7 +54457,8 @@
       "77": "#7FB3C8"
      }
     }
-   ]
+   ],
+   "wear": "wrist"
   },
   {
    "id": "GW_Smartwatch_01",
@@ -54474,7 +54524,8 @@
       "3": "#4A525A"
      }
     }
-   ]
+   ],
+   "wear": "wrist"
   },
   {
    "id": "GC_CharcoalBag_01",

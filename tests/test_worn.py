@@ -23,7 +23,7 @@ TRIANGLES = 1000
 BACK = (.45, .56, .19)                       # the most that stands out behind a back: width, height, depth
 LINED = .050                                 # the height up to which a hat is lined
 MIDDLE = .02                                 # the lining's ceiling is hidden in the hair: its middle point does not count
-OPEN = {"GW_Visor_01", "GW_Crown_01", "GW_FlowerCrown_01"}
+OPEN = {"GW_Visor_01", "GW_Crown_01", "GW_FlowerCrown_01"}    # no crown over the hair, or a low one
 STRAPS = -.03                                # what lies further back than this is not a strap
 
 
@@ -73,6 +73,8 @@ class Worn(unittest.TestCase):
     def test_every_item_has_a_place_on_the_body_it_is_made_for(self):
         self.assertEqual(set(catalog_worn.WEAR), set(catalog_worn.ASSETS_WORN))
         self.assertLessEqual(set(catalog_worn.WEAR.values()), set(TABLE[forms.REFERENCE]))
+        manifest = json.loads((ROOT / "site" / "manifest.json").read_text(encoding="utf-8"))
+        self.assertEqual({asset["id"]: asset["wear"] for asset in manifest["assets"] if "wear" in asset}, catalog_worn.WEAR)
 
     def test_the_table_names_people_of_the_site_and_known_points(self):
         for body, points in TABLE.items():
@@ -101,7 +103,7 @@ class Worn(unittest.TestCase):
 
     def test_a_hat_leaves_room_for_the_head(self):
         """Round the head nothing stands further in than the lining, and a closed crown ends above the hair."""
-        for aid in (a for a, point in catalog_worn.WEAR.items() if point == "hat"):
+        for aid in (a for a, point in catalog_worn.WEAR.items() if point in ("hat", "brow")):
             points = self.models[aid][0]
             inside = [p for p in points if .004 < p[1] < LINED and max(abs(p[0]), abs(p[2])) > MIDDLE and forms.head_need([(p[0], -p[2], p[1])]) < .93]
             self.assertEqual(inside, [], aid)

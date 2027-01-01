@@ -4,11 +4,12 @@
 
 ## Where they go
 
-An item's origin is its **wear point**, and it is made for `GP_FbiAgent_01`. `art/data/wear_points.json` holds, for each body and point, the bone, the position, the scale and the turn. To put one on: load the body, leave it in its rest pose, place the item, attach it to the bone keeping its place in the world, and then play the clips. A point that is missing is one the body cannot wear (a hard hat, a brimmed hat or glasses are part of some bodies). `python tools/wear_points.py` measures the bodies and writes the table (`--check` compares).
+An item's origin is its **wear point** (`wear` in `site/manifest.json`), and it is made for `GP_FbiAgent_01`. `art/data/wear_points.json` holds, for each body and point, the bone, the position, the scale and the turn. To put one on: load the body, leave it in its rest pose, place the item, attach it to the bone keeping its place in the world, and then play the clips. A point that is missing is one the body cannot wear (a hard hat, a brimmed hat or glasses are part of some bodies). `python tools/wear_points.py` measures the bodies and writes the table (`--check` compares).
 
 | Point | Origin | Bone | Fits |
 | --- | --- | --- | --- |
 | `hat` | middle of the head at the hat's line | Head | the hair fits in the hat; a pony tail may come out under the back |
+| `brow` | as `hat`, for what is open at the top | Head | the head at the hat's line only; hair above it stays outside |
 | `ears` | middle of the head between the ears | Head | the band passes over the hair |
 | `top` | as `ears`, moved so that a hair band lies on the hair | Head | the hair's top and sides |
 | `face` | on the skin between the eyes | Head | the distance between the eyes |
@@ -20,13 +21,14 @@ An item's origin is its **wear point**, and it is made for `GP_FbiAgent_01`. `ar
 
 Print and paint (writing, faces, stars, spots) is flat: in the surface, or within 1 mm of it (`tests/test_worn.py`).
 
-Limits: about 800 triangles; the materials `GlobalPalette` and `GlobalPaletteGlass` only; the first paint part is the main color, a swatch nothing else on the item uses; what stands behind a back is at most 0.45 wide, 0.55 tall and 0.18 deep, so that it can be hidden or cleared on a chair.
+Limits: about 800 triangles; the materials `GlobalPalette` and `GlobalPaletteGlass` only; the first paint part is the main color, a swatch nothing else on the item uses; what stands behind a back is at most 0.45 wide, 0.56 tall and 0.19 deep, so that it can be hidden or cleared on a chair.
 
 ## Members, and what each is recognised by
 
 | Point | Items |
 | --- | --- |
-| hat | BaseballCap (six-panel crown, white front, curved peak, button), PompomBeanie (folded cuff), Fedora (pinched crown, band, brim turned down in front), CowboyHat (creased crown, brim rolled up at the sides), BucketHat (sloping brim), Beret (flat, pulled to one side, stem), FlatCap (low, stitched to a short peak), TopHat (flared tall crown), SunHat (wide straw brim), Visor (no crown), ChefHat (pleated band, puffed top), WizardHat (bent cone, stars), Crown (points with balls, stones), PropellerCap (panels of four colors), GraduationCap (square board, tassel), SantaHat (falls to one side, fur), FlowerCrown |
+| hat | BaseballCap (six-panel crown, white front, curved peak, button), PompomBeanie (folded cuff), Fedora (pinched crown, band, brim turned down in front), CowboyHat (creased crown, brim rolled up at the sides), BucketHat (sloping brim), Beret (flat, pulled to one side, stem), FlatCap (low, stitched to a short peak), TopHat (flared tall crown), SunHat (wide straw brim), ChefHat (pleated band, puffed top), WizardHat (bent cone, stars), Crown (points with balls, stones), PropellerCap (panels of four colors), GraduationCap (square board, tassel), SantaHat (falls to one side, fur) |
+| brow | Visor (no crown), FlowerCrown |
 | ears | Headphones, Headset (one boom microphone on the left), CatHeadphones, Earmuffs |
 | top | CatEars, BunnyEars (one folded) |
 | face | GlassesRound, GlassesSquare, GlassesCatEye, GlassesHeart, GlassesStar, Aviators (drop lenses, double bridge), Sunglasses, Monocle (its chain hooks over the ear), EyePatch, Moustache (handlebar), ClownNose |

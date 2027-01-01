@@ -239,6 +239,10 @@ def backpack():
     return p
 
 
+# how far round the body a cape goes to each side, by how far down it is: below the shoulders it stays behind the arms
+CAPE_TURN = ((.004, 1.95), (.046, 1.40), (.180, 1.05))
+
+
 @piece("Cape")
 def cape():
     """A hero's cape: a stand-up collar, over the shoulders and down the back in folds, held by a chain across the front."""
@@ -248,9 +252,10 @@ def cape():
     lining = []
     for z, wide, deep, middle, fold in ((.036, .088, .088, -.160, 0), (.016, .086, .084, -.160, 0), (.002, .162, .160, -.158, 0), (-.046, .221, .208, -.166, 0),
                                         (-.180, .216, .210, -.166, .007), (-.350, .222, .226, -.160, .011), (-.505, .228, .242, -.150, .014)):
+        round_ = forms.table(CAPE_TURN, -z)
         row = []
         for k in range(columns):
-            a = (k / (columns - 1) * 2 - 1) * (1.95 if z > -.02 else 1.40 if z > -.10 else 1.05)          # (behind the arms below the shoulders)
+            a = (k / (columns - 1) * 2 - 1) * round_
             out = 1 + fold * (6 if k % 2 else -2)
             row.append(Vector((wide * sin(a) * out, middle + deep * max(cos(a), -.45) * out, z)))
         rows.append(row)
@@ -386,9 +391,9 @@ def bead_bracelet():
     p = Prop("GW_BeadBracelet_01")
     r = forms.WRIST + .004
     lib.sweep(p, "black", [(0, r * cos(2 * pi * k / 16), r * sin(2 * pi * k / 16)) for k in range(16)], .002, n=3, closed=True)
-    for k in range(18):
+    for k, bead in enumerate(["gold", "alien_violet", *["tile_blue", "alien_violet"] * 8]):
         a = 2 * pi * k / 18 + pi / 2
-        worn.pearl(p, "gold" if k == 0 else ("alien_violet" if k % 2 else "tile_blue"), (0, (r + .001) * cos(a), (r + .001) * sin(a)), .0076)
+        worn.pearl(p, bead, (0, (r + .001) * cos(a), (r + .001) * sin(a)), .0076)
     return p
 
 

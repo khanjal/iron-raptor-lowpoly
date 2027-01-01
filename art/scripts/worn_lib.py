@@ -69,9 +69,9 @@ def plate(p, grid, over, under, thick):
     for near, far, near_low, far_low in zip(grid, grid[1:], low, low[1:]):
         for k in range(len(near) - 1):
             # in triangles, so that both sides bend along the same line and the underside never comes through
-            for turned, colour, (a, b), (c, d) in ((False, over, near[k:k + 2], far[k:k + 2]), (True, under, near_low[k:k + 2], far_low[k:k + 2])):
-                for corners in ((a, b, d), (a, d, c)):
-                    hol.facet(p, colour, corners[::-1] if turned else corners)
+            (a, b), (c, d), (e, f), (g, h) = (row[k:k + 2] for row in (near, far, near_low, far_low))
+            for colour, corners in ((over, (a, b, d)), (over, (a, d, c)), (under, (h, f, e)), (under, (g, h, e))):
+                hol.facet(p, colour, corners)
     edge = [*[(0, k) for k in range(len(grid[0]))], *[(i, len(grid[0]) - 1) for i in range(1, len(grid))],
             *[(len(grid) - 1, k) for k in range(len(grid[0]) - 2, -1, -1)], *[(i, 0) for i in range(len(grid) - 2, 0, -1)]]
     for (i, k), (m, n) in zip(edge, edge[1:] + edge[:1]):
@@ -206,12 +206,12 @@ def sheet(p, colour, outline, place, thick=.005):
     """A flat cut-out in one colour, seen from both sides; outline and place as in bordered()."""
     if lib.area(outline) < 0:
         outline = outline[::-1]
-    front, back = ([place(x, z, y) for x, z in outline] for y in (-thick / 2, thick / 2))
-    hol.facet(p, colour, front)
-    hol.facet(p, colour, back[::-1])
-    for k, here in enumerate(front):
-        after = (k + 1) % len(front)
-        hol.facet(p, colour, (front[after], here, back[k], back[after]))
+    near, far = ([place(x, z, y) for x, z in outline] for y in (-thick / 2, thick / 2))
+    hol.facet(p, colour, near)
+    hol.facet(p, colour, far[::-1])
+    for k, here in enumerate(near):
+        after = (k + 1) % len(near)
+        hol.facet(p, colour, (near[after], here, far[k], far[after]))
 
 
 def shrunk(outline, share):

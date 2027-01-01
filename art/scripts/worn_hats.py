@@ -43,6 +43,7 @@ def baseball_cap():
     peak(p, "navy", "navy", .088)
     return p
 
+
 def crown(p, rows, paint, lining, top, lift=0.0):
     """A crown from (scale, height) rows, the lower ones tipped with the brim."""
     rings = [worn.ring(scale, z, lift if z < .03 else 0.0) for scale, z in rows]
@@ -157,7 +158,7 @@ def sun_hat():
     rings = [[Vector((q.x * k, q.y * k, z + .012 * cos(4 * pi * j / 16) * (k - 1))) for j, q in enumerate(rim)] for k, z in ((1.28, -.004), (1.52, -.012), (1.78, -.024))]
     worn.brim(p, rim, rings, "straw", "hay")
     rows = [worn.ring(s, z) for s, z in ((1.05, -.004), (1.04, .034), (1.00, .080), (.84, .122), (.48, .146))]
-    worn.shell(p, rows, lambda i, _j: "fabric_pink" if i == 0 else ("straw" if i % 2 else "hay"), "hay", top=(0, 0, .152))
+    worn.shell(p, rows, lambda i, _j: ("fabric_pink", "straw", "hay", "straw", "hay")[i], "hay", top=(0, 0, .152))
     return p
 
 
@@ -238,7 +239,7 @@ def gold_crown():
     for j in range(16):
         side = 2 * pi * j / 16
         if j % 2 == 0:
-            patch(p, outer[:2], side, .014, [(0, -.014), (.011, 0), (0, .014), (-.011, 0)], "berry_red" if j % 4 == 0 else "label_blue", .005)
+            patch(p, outer[:2], side, .014, [(0, -.014), (.011, 0), (0, .014), (-.011, 0)], "berry_red" if j % 4 == 0 else "label_blue")
     crown(p, ((1.00, .010), (.99, .060), (.90, .100), (.62, .126)), "fabric_red", "book_red", (0, 0, .134))
     return p
 
@@ -287,6 +288,7 @@ def santa_hat():
 
 
 # ---- flowers -----------------------------------------------------------------------------------------------------------------------
+
 
 @piece("FlowerCrown")
 def flower_crown():

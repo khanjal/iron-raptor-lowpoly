@@ -79,6 +79,7 @@ It has to be served over http (a `file://` page cannot load the models). Publish
 | `glb`, `thumb` | paths under `site/` |
 | `parts` | moving parts: `kind` (`hinge`, `slide`, `spin` for a wheel that turns freely about its axis, its `limit` 360, or `lift` for a lift car, which slides and is left alone by "Open all"), `axis` (a unit vector), `pivot`, `limit` (degrees to open, or metres to slide; the sign is the direction), `rest` (how far open the exported pose is; 0 = shut), **in glTF axes** |
 | `clips` | animation names in the GLB |
+| `wear` | (worn accessories) the wear point it is made for, a key of `art/data/wear_points.json` |
 | `storeys` | (walk-through buildings) `name` and GLB `node` of each storey and the roof, bottom first |
 | `eyelids` | (dogs, people, cats, fox, horse, cow, sheep, goat, pig; of the animals the dogs, the cats, the fox and the farm animals have clips that use them) how to shut the bones `eyelid_l` and `eyelid_r`, at a share p of the way shut: turn each about its own +X by `turn` x p degrees and slide it along its +Y by `shift` metres x s, where s is p (3 - 2p) for `slide` `ahead` (cats, farm animals, fox) and, with no `slide` (dogs, people), runs in the second half of p. Divide `shift` by the scale of the rig's root when moving the bone itself. Every model has its own values: the dogs turn -160 and slide, the people turn 160 with a shift of 0 |
 | `variants` | ids of the same model in another skin |
@@ -130,7 +131,7 @@ To rebuild the browser's slice:
 
 ### Units, axes and facing
 
-- 1 unit = 1 metre. Origin on the floor at the middle of the base; wall pieces have it at the middle of the mount. The space models (`SP_*`) hang in space: their origin is at the centre. The first-person hands (`FP_*`) have their origin at the player's eyes, so the arms lie below it (`catalog.ORIGINS`). On the planets north is up and longitude 0 is at the front.
+- 1 unit = 1 metre. Origin on the floor at the middle of the base; wall pieces have it at the middle of the mount. The space models (`SP_*`) hang in space: their origin is at the centre. The first-person hands (`FP_*`) have their origin at the player's eyes, so the arms lie below it (`catalog.ORIGINS`). The worn accessories (`GW_*`) have it at their wear point, named by `wear` in the manifest: `art/data/wear_points.json` says where that is on each body and how large the item is there ([how to put one on](docs/assets/briefs/worn.md#where-they-go)). On the planets north is up and longitude 0 is at the front.
 - In Blender and in the scripts: **+Z up, the model faces −Y** (its front is at −Y, its back at +Y), +X is the character's left.
 - In glTF the exporter turns Blender's (x, y, z) into (x, z, −y): **+Y up, the front faces +Z** (the glTF 2.0 spec, section 3.4, "Coordinate System and Units": right-handed, +Y up, the front of an asset faces +Z). So a model's front is at +Z in a GLB.
 - **Unity** (FBX): the game repo's notes say a model faces −Y in Blender and arrives facing +Z in Unity, which is Unity's forward; static meshes need nothing, rigged ones need "Bake Axis Conversion" if they come in with a stray 90° rotation (`art/README.md`, "Axes"). The FBX importer's options (Scale Factor, Convert Units, Bake Axis Conversion, Normals: Import) are described at `docs.unity3d.com/Manual/FBXImporter-Model.html`.

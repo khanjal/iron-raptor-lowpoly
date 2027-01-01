@@ -22,6 +22,7 @@ EYE_X, LENS_Y, HINGE_X = .052, -.018, .094
 
 # ---- over the ears -------------------------------------------------------------------------------------------------------------------
 
+
 def band(p, colour, pad, width=.032, thick=.012, low=.10):
     """A headband over the hair: a cushioned strip under a sprung one."""
     inside = forms.arch(low=low)
@@ -54,6 +55,7 @@ def headphones():
 
 # ---- hair bands ----------------------------------------------------------------------------------------------------------------------
 
+
 def hair_band(p, colour):
     """A thin band over the top of the hair, hugging it from ear to ear."""
     hol.band(p, colour, [(x * 1.03, 0, z * 1.02) for x, _y, z in forms.arch(low=.16)], .016, .007)
@@ -61,7 +63,7 @@ def hair_band(p, colour):
 
 @piece("Headset")
 def headset():
-    """A call headset: one ear cup, a pad on the other side, and a microphone on a boom."""
+    """A call headset: two slim ear cups and a microphone on a boom."""
     p = Prop("GW_Headset_01")
     band(p, "office_dark", "rubber", width=.022, thick=.009)
     for side in (1, -1):
@@ -105,7 +107,6 @@ def cat_ears():
 
 def ear(p, side, colour, inside, foot, tip, deep):
     """A pointed ear standing on the hair band: a closed wedge with its hollow painted in the front."""
-    (x0, z0), (x1, z1) = foot
     a, b, c = (Vector((side * x, -deep, z)) for x, z in (foot[0], foot[1], tip))
     back = [Vector((side * x, deep, z)) for x, z in (foot[0], foot[1])]
     c.y = 0
@@ -147,6 +148,7 @@ def long_ear(p, side, path):
 
 # ---- glasses -------------------------------------------------------------------------------------------------------------------------
 
+
 def temples(p, colour, height=.006, thick=.0032):
     """The arms: a hinge at the frame's corner, straight back past the temple, and down behind the ear."""
     for side in (1, -1):
@@ -171,6 +173,7 @@ def glasses_round():
     rims(p, "gold", "clear_glass", lib.oval(14, .036, .036), thick=.0032)
     temples(p, "gold", thick=.0028)
     return p
+
 
 def eyeglasses(name, frame, lens, outline, thick=.0042, bridge=.010):
     p = Prop(name)

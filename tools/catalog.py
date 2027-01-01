@@ -2205,4 +2205,4 @@ BUILD.update(catalog_worn.BUILD_WORN)
 PAINTS.update(catalog_worn.PAINTS_WORN)
 for _id, _r in catalog_worn.ASSETS_WORN.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
-
+WEAR = catalog_worn.WEAR                  # {id: the wear point it is made for} (art/data/wear_points.json)
