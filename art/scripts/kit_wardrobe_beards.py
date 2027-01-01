@@ -13,7 +13,7 @@ UNDERSIDE = .030
 # high on the lip, down below the cheekbone, and up in front of the ear, where whiskers() go on to the hair
 FULL_LINE = ((0, .100), (20, .098), (38, .074), (60, .088), (76, .160), (92, .100), (119, .040))
 GOATEE = 33                              # degrees: just past the corners of a broad smile
-HAIR = .206                              # inside the lower edge of every haircut in front of the ear
+WIDEST, HAIR = .160, .206                              # the strip in front of the ear: its widest, and inside the lower edge of every haircut
 JAW_LINE = ((0, .034), (22, .036), (44, .044), (60, .064), (76, .160), (92, .100), (119, .040))
 
 
@@ -60,21 +60,21 @@ def own_edge(f, first, start):
 
 
 def whiskers(f, head, colour, foot, thick):
-    """A strip down each cheek in front of the ear, from the hair to a beard: a low ridge that slopes down to the skin on both sides
-    and narrows towards the beard.
-    foot: how high above the chin it starts."""
+    """A strip down each cheek in front of the ear, from the hair to a beard: a low ridge that slopes down to the skin on both sides and narrows
+    towards the beard. It runs out in a point under the hair, which is also how it ends on a bald head. foot: how high above the chin it starts."""
     surface = skull(f, head)
     for sgn in (1, -1):
-        rows, first = [], len(f.s.faces)
-        for height, turns in ((foot, (74, 77, 80)), (HAIR, (66, 74, 81))):
-            row = []
-            for turn, lift in zip(turns, (.002, thick, .002)):
-                point, way = surface(sgn * turn, height)
-                row.append(f.s.vert(point + way * lift, HEAD))
-            rows.append(row)
-        low, high = rows
+        def on_skin(turn, height, lift, sgn=sgn):
+            point, way = surface(sgn * turn, height)
+            return f.s.vert(point + way * lift, HEAD)
+
+        first = len(f.s.faces)
+        low, high = ([on_skin(turn, height, lift) for turn, lift in zip(turns, (.002, thick, .002))]
+                     for height, turns in ((foot, (74, 77, 80)), (WIDEST, (67, 74, 81))))
+        tip = on_skin(76, HAIR, .002)
         for k in (0, 1):
             f.s.face([low[k], low[k + 1], high[k + 1], high[k]], colour)
+            f.s.face([high[k], high[k + 1], tip], colour)
         f.s.aim(first, (sgn, 0, 0))
 
 
