@@ -66,7 +66,7 @@ PAINTS_CITY = {
                                {"Red": {LOWER: RED}, "Blue": {LOWER: BLUE}, "Green": {LOWER: GREEN}}),
     "GV_BoxTruckFar_01": _paint("Red", {CAB: RED, CARGO: WHITE, STRIPE: BLUE},
                                 {"White": {CAB: "paint_white"}, "Green": {CAB: GREEN, STRIPE: "roof_green"}, "Yellow": {CAB: "paint_yellow", STRIPE: "food_orange"}}),
-    "GV_AirlinerFar_01": _paint("Blue tail", {"Fuselage": WHITE, TAIL: BLUE},
+    "GV_AirlinerFar_01": _paint("Blue tail", {TAIL: BLUE, "Fuselage": WHITE},
                                 {"Red tail": {TAIL: RED}, "Green tail": {TAIL: GREEN}}),
     "GV_SailboatFar_01": _paint("White sails", {"Sails": "paper", HULL: WHITE}, {"Red sails": {"Sails": "fabric_red"}, "Blue sails": {"Sails": "fabric_blue"}}),
 }

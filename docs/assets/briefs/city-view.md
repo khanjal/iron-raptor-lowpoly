@@ -19,12 +19,12 @@ Common sizes of the real thing, written from general knowledge; no source was lo
 
 | Id | What | Width x height x length (m) | Parts and what they attach to | Moves |
 |---|---|---|---|---|
-| GV_SedanFar_01 | the sedan far off | 1.89 x 1.47 x 4.96 | lower body, upper body, cabin on the belt line, bumpers, lamps, sills, wheels in the sides | |
-| GV_TaxiFar_01 | the taxi far off | 1.89 x 1.69 x 4.96 | the same, with the roof sign and checks | |
-| GV_VanFar_01 | the delivery van far off | 2.04 x 2.23 x 5.74 | cargo body, nose, cab between them, bumpers, lamps, wheels | |
-| GV_PickupFar_01 | the pickup far off | 2.06 x 1.79 x 5.70 | nose and cab, open bed of a floor and three walls | |
-| GV_CityBusFar_01 | 12 m low-floor bus, doors on the right | 2.57 x 3.12 x 12.02 | lower and upper body, panes, lit destination board, roof unit | |
-| GV_BoxTruckFar_01 | delivery truck with a box body | 2.47 x 3.35 x 7.62 | cab, chassis, box with a stripe | |
+| GV_SedanFar_01 | the sedan far off | 1.93 x 1.50 x 4.96 | lower body, upper body, cabin on the belt line, bumpers, lamps, sills, wheels in the sides | |
+| GV_TaxiFar_01 | the taxi far off | 1.93 x 1.72 x 4.96 | the same, with the roof sign and checks | |
+| GV_VanFar_01 | the delivery van far off | 2.04 x 2.26 x 5.74 | cargo body, nose, cab between them, bumpers, lamps, wheels | |
+| GV_PickupFar_01 | the pickup far off | 2.06 x 1.82 x 5.70 | nose and cab, open bed of a floor and three walls | |
+| GV_CityBusFar_01 | 12 m low-floor bus, doors on the right | 2.63 x 3.16 x 12.02 | lower and upper body, panes, lit destination board, roof unit | |
+| GV_BoxTruckFar_01 | delivery truck with a box body | 2.50 x 3.38 x 7.62 | cab, chassis, box with a stripe | |
 | GV_FerryFar_01 | double-ended harbor ferry | 9.0 x 9.6 x 32.0 | hull, two decks of cabins, a wheelhouse at each end, funnel | |
 | GV_TugFar_01 | harbor tug | 7.2 x 8.75 x 20.1 | hull, bow fender, deck house, wheelhouse, funnel, winch | |
 | GV_SailboatFar_01 | 10 m sloop | 3.2 x 12.75 x 9.8 | hull, cabin top, mast, boom, two sails | |

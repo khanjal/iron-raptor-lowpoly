@@ -196686,20 +196686,20 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Fuselage",
-     "swatch": 68,
-     "hex": "#F2F2EE"
-    },
-    {
      "part": "Tail and engines",
      "swatch": 40,
      "hex": "#2F5F8F"
+    },
+    {
+     "part": "Fuselage",
+     "swatch": 68,
+     "hex": "#F2F2EE"
     }
    ],
    "paints": [
     {
      "name": "Blue tail",
-     "hex": "#F2F2EE",
+     "hex": "#2F5F8F",
      "swap": {}
     },
     {
@@ -199500,7 +199500,7 @@
    "interactive": false,
    "triangles": 368,
    "size": [
-    2.47,
+    2.5,
     3.38,
     7.62
    ],
@@ -199581,7 +199581,7 @@
    "interactive": false,
    "triangles": 512,
    "size": [
-    2.57,
+    2.63,
     3.16,
     12.02
    ],
@@ -205782,7 +205782,7 @@
    "interactive": false,
    "triangles": 428,
    "size": [
-    1.89,
+    1.93,
     1.5,
     4.96
    ],
@@ -206421,9 +206421,9 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 608,
+   "triangles": 584,
    "size": [
-    1.89,
+    1.93,
     1.72,
     4.96
    ],

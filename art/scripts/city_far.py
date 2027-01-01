@@ -81,13 +81,13 @@ def car(name, colour, trim):
     cabin(p, colour, ((-0.93, 1.02, 0.84, 0.82, "glass"), (-0.42, 1.46, 0.84, 0.72, "window"), (0.16, 1.50, 0.85, 0.72, "post"),
                       (0.28, 1.50, 0.85, 0.72, "window"), (0.96, 1.48, 0.84, 0.71, "glass"), (1.50, 1.02, 0.83, 0.80, "glass")), 0.985)
     for side in (-1, 1):                                                   # black sills between the wheels
-        p.box("black", (side * 0.90, 0, 0.255), (0.08, 1.96, 0.25))
+        p.box("black", (side * 0.915, 0, 0.255), (0.09, 1.96, 0.25))
     for y in (-2.43, 2.43):
         p.box(TRIM, (0, y, 0.45), (1.84, 0.10, 0.15))
     p.box("black", (0, -2.405, 0.76), (0.72, 0.04, 0.16))
     lamps(p, LAMP, -2.405, 0.76, 0.68, (0.34, 0.13))
     lamps(p, REAR, 2.372, 0.80, 0.68, (0.34, 0.13))
-    wheels(p, (-1.43, 1.38), 0.35, 0.945, 0.24)
+    wheels(p, (-1.43, 1.38), 0.35, 0.965, 0.26)
     return p
 
 
@@ -101,8 +101,8 @@ def taxi():
     p = car("GV_TaxiFar_01", "paint_yellow", None)
     p.box("label_white", (0, 0.22, 1.60), (0.56, 0.24, 0.24), taper=0.8)
     for side in (-1, 1):                                                    # the row of black checks along the doors
-        for k in range(7):
-            p.box("black", (side * 0.923, -0.78 + 0.34 * k, 0.72), (0.04, 0.17, 0.12))
+        for k in range(6):
+            p.box("black", (side * 0.935, -0.875 + 0.34 * k, 0.72), (0.05, 0.17, 0.12))
     return p
 
 
@@ -144,7 +144,7 @@ def pickup():
     p.box("black", (0, 2.72, 1.02), (1.30, 0.03, 0.22))
     p.box(TRIM, (0, 2.79, 0.55), (1.94, 0.16, 0.16))
     p.box(TRIM, (0, -2.67, 0.95), (1.14, 0.04, 0.38))
-    p.box("black", (0, -2.68, 0.95), (1.00, 0.05, 0.22))
+    p.box("black", (0, -2.69, 0.95), (1.00, 0.07, 0.22))
     lamps(p, LAMP, -2.67, 0.95, 0.72, (0.28, 0.20))
     lamps(p, REAR, 2.72, 1.00, 0.88, (0.12, 0.34))
     wheels(p, (-1.74, 1.77), 0.40, 1.03, 0.26)
@@ -152,11 +152,11 @@ def pickup():
 
 
 def panes(p, x, doors, windows):
-    """Openings on one long side of the bus at `x`: each a dark pane 1 cm proud, doors from the floor up and windows from the belt."""
+    """Openings on one long side of the bus at `x`: each a dark pane 3 cm proud, doors from the floor up and windows from the belt."""
     for y0, y1 in windows:
-        p.box(GLASS, (x, (y0 + y1) / 2, 1.96), (0.03, y1 - y0, 0.98))
+        p.box(GLASS, (x, (y0 + y1) / 2, 1.96), (0.05, y1 - y0, 0.98))
     for y0, y1 in doors:
-        p.box(GLASS, (x, (y0 + y1) / 2, 1.42), (0.03, y1 - y0, 2.06))
+        p.box(GLASS, (x, (y0 + y1) / 2, 1.42), (0.05, y1 - y0, 2.06))
 
 
 @piece("CityBusFar_01")
@@ -169,15 +169,15 @@ def city_bus():
     hull(p, [section(y, 1.30, z, w, w - 0.04) for y, z, w in ((-5.98, 2.86, 1.22), (-5.80, 2.98, 1.275), (5.80, 2.98, 1.275), (5.98, 2.90, 1.24))],
          lambda b, side: body, (body, body))
     p.box(GLASS, (0, -5.985, 1.92), (2.20, 0.05, 1.20))                    # windscreen, with the lit destination board over it
-    p.box("glow_amber", (0, -5.97, 2.68), (1.60, 0.04, 0.22))
+    p.box("glow_amber", (0, -5.98, 2.68), (1.60, 0.06, 0.22))
     p.box(GLASS, (0, 5.985, 2.20), (1.90, 0.04, 0.70))
     doors = ((-5.35, -4.25), (0.30, 1.55))
-    panes(p, -1.265, doors, ((-4.05, -2.75), (-2.65, -1.30), (-1.20, 0.10), (1.75, 3.05), (3.15, 4.50)))
-    panes(p, 1.265, (), ((-5.45, -4.15), (-4.05, -2.75), (-2.65, -1.30), (-1.20, 0.10), (0.20, 1.55), (1.75, 3.05), (3.15, 4.50)))
+    panes(p, -1.28, doors, ((-4.05, -2.75), (-2.65, -1.30), (-1.20, 0.10), (1.75, 3.05), (3.15, 4.50)))
+    panes(p, 1.28, (), ((-5.45, -4.15), (-4.05, -2.75), (-2.65, -1.30), (-1.20, 0.10), (0.20, 1.55), (1.75, 3.05), (3.15, 4.50)))
     p.box(TRIM, (0, 2.60, 3.06), (1.70, 2.60, 0.20), taper=0.9)            # cooling unit on the roof
     lamps(p, LAMP, -5.99, 0.78, 0.92, (0.34, 0.20))
     lamps(p, REAR, 5.99, 1.10, 1.06, (0.16, 0.44))
-    wheels(p, (-3.35, 2.75), 0.48, 1.285, 0.30)
+    wheels(p, (-3.35, 2.75), 0.48, 1.315, 0.33)
     return p
 
 
@@ -191,7 +191,7 @@ def box_truck():
                    (-1.80, 2.38, 1.01, 0.90, "post")), 1.42)
     p.box(DARK, (0, 0.95, 0.74), (1.10, 5.59, 0.30))                       # chassis
     p.box(box, (0, 1.06, 2.13), (2.44, 5.40, 2.50))
-    p.box("truck_blue", (0, 1.06, 1.20), (2.47, 5.42, 0.34))               # the firm's stripe round the box, no name on it
+    p.box("truck_blue", (0, 1.06, 1.20), (2.50, 5.46, 0.34))               # the firm's stripe round the box, no name on it
     p.box(TRIM, (0, 3.80, 0.62), (2.20, 0.12, 0.16))
     p.box(TRIM, (0, -3.68, 0.60), (2.06, 0.16, 0.26))
     p.box("black", (0, -3.63, 1.04), (1.10, 0.04, 0.34))
@@ -215,11 +215,11 @@ def boat_hull(p, colours, stations, deck, flare, boot=0.35):
 
 
 def windows_round(p, size, centre, rows):
-    """A deck house with a dark band of windows round it at each height in `rows`, 2 cm proud."""
+    """A deck house with a dark band of windows round it at each height in `rows`, 3 cm proud."""
     (w, d, h), (x, y, z) = size, centre
     p.box(WHITE, (x, y, z + h / 2), size)
     for low, tall in rows:
-        p.box(GLASS, (x, y, z + low + tall / 2), (w + 0.04, d + 0.04, tall))
+        p.box(GLASS, (x, y, z + low + tall / 2), (w + 0.06, d + 0.06, tall))
 
 
 @piece("FerryFar_01")

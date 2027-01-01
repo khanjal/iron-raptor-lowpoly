@@ -26,8 +26,8 @@ BUDGET = {"NT_Cloud": 400, "GB_Roof": 1000, "GB_TowerCrane": 1500, RIGGED: 800}
 OTHERS = 650
 # id: (width, height, length) in metres, glTF axes
 SIZES = {
-    "GV_SedanFar_01": (1.89, 1.47, 4.96), "GV_TaxiFar_01": (1.89, 1.69, 4.96), "GV_VanFar_01": (2.04, 2.23, 5.74), "GV_PickupFar_01": (2.06, 1.79, 5.70),
-    "GV_CityBusFar_01": (2.57, 3.12, 12.02), "GV_BoxTruckFar_01": (2.47, 3.35, 7.62), "GV_FerryFar_01": (9.0, 9.6, 32.0), "GV_TugFar_01": (7.2, 8.75, 20.1),
+    "GV_SedanFar_01": (1.93, 1.50, 4.96), "GV_TaxiFar_01": (1.93, 1.72, 4.96), "GV_VanFar_01": (2.04, 2.26, 5.74), "GV_PickupFar_01": (2.06, 1.82, 5.70),
+    "GV_CityBusFar_01": (2.63, 3.16, 12.02), "GV_BoxTruckFar_01": (2.50, 3.38, 7.62), "GV_FerryFar_01": (9.0, 9.6, 32.0), "GV_TugFar_01": (7.2, 8.75, 20.1),
     "GV_SailboatFar_01": (3.2, 12.75, 9.8), "GV_AirlinerFar_01": (34.84, 11.15, 38.0), "NT_Cloud_01": (30.2, 7.14, 15.5), "NT_Cloud_02": (59.9, 9.18, 19.9),
     "NT_Cloud_03": (48.1, 17.34, 22.7), "GN_GullFlying_01": (1.35, 0.128, 0.635), "GN_PigeonFlying_01": (0.66, 0.086, 0.365),
     "GN_HawkFlying_01": (1.24, 0.164, 0.565), RIGGED: (0.13, 0.236, 0.321), "GB_RoofWaterTower_01": (3.9, 8.2, 3.87), "GB_RoofUnit_01": (2.3, 2.14, 5.1),
