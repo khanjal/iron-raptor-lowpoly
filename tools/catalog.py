@@ -2198,3 +2198,11 @@ BUILD.update(catalog_rescue.BUILD_RESCUE)
 PAINTS.update(catalog_rescue.PAINTS_RESCUE)
 for _id, _r in catalog_rescue.ASSETS_RESCUE.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
+# ===== Things to carry (tools/catalog_carried.py) =======================================================================
+import catalog_carried  # noqa: E402
+
+BUILD.update(catalog_carried.BUILD_CARRIED)
+PAINTS.update(catalog_carried.PAINTS_CARRIED)
+for _id, _r in catalog_carried.ASSETS_CARRIED.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
