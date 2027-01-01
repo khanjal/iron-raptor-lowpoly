@@ -1,0 +1,262 @@
+"""Work out where worn things go on each body, and write art/data/wear_points.json.
+
+    python tools/wear_points.py            (writes the table)
+    python tools/wear_points.py --check    (fails when the table is not what the bodies give)
+
+For each body: wear point -> {"bone", "position" [x, y, z], "scale", "turn" [x, y, z, w]}, in the GLB's axes (Y up, front +Z), metres, in the body's rest
+pose with its feet at 0. Load the body, leave it in its rest pose, put the item there, hang it on the bone, and then play the clips. A point that is missing is
+one that body cannot wear (a hard hat or dark glasses are part of some bodies). The shapes that are fitted are in art/scripts/worn_forms.py. Needs numpy."""
+
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "art" / "scripts"))
+import worn_forms as forms
+from tests import glbrig
+
+TABLE = ROOT / "art" / "data" / "wear_points.json"
+# the bodies, and the points each one has no room for
+BODIES = {"GP_FbiAgentF_01": (), "GP_FbiAgent_01": (), "GP_Mib_01": ("face",), "GP_Worker_01": ("hat", "ears"), "GP_Waitress_01": ()}
+HAT, EAR, EYE = .226, .140, .148              # heights over the chin in the people kit's head (kit_body.py), which every body's head is a scaling of
+HEAD_BONE = .0076                             # and its head bone's height over the chin
+TORSO = ("pelvis", "spine_01", "spine_02", "spine_03", "neck_01", "clavicle_l", "clavicle_r")
+STRAIGHT = (0.0, 0.0, 0.0, 1.0)
+
+
+class BodyMesh:
+    """A person's mesh in its rest pose, with the bone each corner mostly follows."""
+
+    def __init__(self, name):
+        doc, blob = glbrig.read(ROOT / "site" / "models" / f"{name}.glb")
+        points, bones, faces, count = [], [], [], 0
+        joints = [doc["nodes"][j]["name"] for j in doc["skins"][0]["joints"]]
+        for prim in (p for mesh in doc["meshes"] for p in mesh["primitives"]):
+            at, joint, weight = (np.array(glbrig.accessor(doc, blob, prim["attributes"][key])) for key in ("POSITION", "JOINTS_0", "WEIGHTS_0"))
+            points.append(at)
+            bones += [joints[j[np.argmax(w)]] for j, w in zip(joint, weight)]
+            faces.append(np.array(glbrig.accessor(doc, blob, prim["indices"])).reshape(-1, 3) + count)
+            count += len(at)
+        self.points, self.bones, self.faces = np.concatenate(points), np.array(bones), np.concatenate(faces)
+        binds = np.array(glbrig.accessor(doc, blob, doc["skins"][0]["inverseBindMatrices"])).reshape(-1, 4, 4).transpose(0, 2, 1)
+        self.rest = {name: np.linalg.inv(bind)[:3, 3] for name, bind in zip(joints, binds)}
+
+    def of(self, bones):
+        """The triangles (n, 3, 3) whose corners all follow these bones."""
+        return self.points[self.faces[np.isin(self.bones, bones)[self.faces].all(1)]]
+
+
+def ray(triangles, start, way):
+    """How far along `way` the furthest surface is from `start`, or None."""
+    a, ab, ac = triangles[:, 0], triangles[:, 1] - triangles[:, 0], triangles[:, 2] - triangles[:, 0]
+    p = np.cross(way, ac)
+    det = (ab * p).sum(1)
+    ok = np.abs(det) > 1e-12
+    inv = 1 / np.where(ok, det, 1)
+    t = start - a
+    u = (t * p).sum(1) * inv
+    q = np.cross(t, ab)
+    v = (q @ np.array(way, float)) * inv
+    hit = ok & (u >= -1e-6) & (v >= -1e-6) & (u + v <= 1 + 1e-6)
+    far = (ac * q).sum(1) * inv
+    return float(far[hit].max()) if hit.any() else None
+
+
+def cut(triangles, low):
+    """The corners above the height `low`, with the points where edges cross it."""
+    out = [triangles[triangles[:, :, 1] >= low]]
+    for i in range(3):
+        a, b = triangles[:, i], triangles[:, (i + 1) % 3]
+        over = (a[:, 1] - low) * (b[:, 1] - low) < 0
+        a, b = a[over], b[over]
+        out.append(a + (b - a) * ((low - a[:, 1]) / (b[:, 1] - a[:, 1]))[:, None])
+    return np.concatenate(out)
+
+
+def glb(point):
+    """A point of worn_forms (front -Y, up Z) in a GLB's axes."""
+    x, y, z = point
+    return np.array((x, z, -y))
+
+
+def spot(bone, at, scale=1.0, turn=STRAIGHT):
+    return {"bone": bone, "position": [round(float(v), 4) for v in at], "scale": round(float(scale), 3), "turn": [round(float(v), 4) for v in turn]}
+
+
+def about(axis, angle):
+    """A turn of `angle` radians about an axis as a quaternion."""
+    half = np.sin(angle / 2)
+    return (*(half * np.array(axis, float)), np.cos(angle / 2))
+
+
+def turned(points, turn):
+    x, y, z, w = turn
+    q = np.array((x, y, z))
+    return points + 2 * np.cross(q, np.cross(q, points) + w * points)
+
+
+# ------------------------------------------------------------------ the head
+class Head:
+    def __init__(self, body):
+        self.body, self.skin = body, body.of(["Head"])
+        bone, eye = body.rest["Head"], body.rest["Eye_L"]
+        self.unit = (eye[1] - bone[1]) / (EYE - HEAD_BONE)
+        self.chin, self.eye = eye[1] - EYE * self.unit, eye
+
+    def hat(self):
+        """The middle of the hair at the hat's line, and the least hat that holds all of it. A tail of hair behind is no part of it."""
+        line = self.chin + HAT * self.unit
+        over = cut(self.skin, line)
+        over = over[over[:, 2] > -.16 * self.unit]
+        best = min((forms.head_need([(x, mid - z, y - line) for x, y, z in over]), mid) for mid in np.arange(-.03, .0301, .003))
+        return spot("Head", (0, line, best[1]), best[0])
+
+    def ears(self):
+        """Between the ears. The band passes over the hair in the strip it stands in."""
+        height, depth = self.chin + EAR * self.unit, self.body.rest["Head"][2] - .020 * self.unit
+        strip = self.skin[(np.abs(self.skin[:, :, 2] - depth) < .03).any(1)]
+        over = cut(strip, height)
+        over = over[np.abs(over[:, 2] - depth) < .03]
+        return spot("Head", (0, height, depth), forms.band_need([(x, y - height) for x, y, _z in over]))
+
+    def face(self):
+        """On the skin between the eyes."""
+        height = self.eye[1]
+        front = ray(self.skin, np.array((0.0, height, 0.0)), (0, 0, 1))
+        return spot("Head", (0, height, front), self.eye[0] / reference("eye"))
+
+
+# ------------------------------------------------------------------ the body
+class Trunk:
+    def __init__(self, body):
+        self.body, self.skin = body, body.of(TORSO)
+        self.around = body.of((*TORSO, "upperarm_l", "upperarm_r"))
+        self.base = body.rest["neck_01"][1] + .041                     # where the collar lies
+        self.middle = body.rest["neck_01"][2]
+        self.collar = self.front(0.0, -.015)
+
+    def front(self, x, down):
+        return ray(self.skin, np.array((x, self.base + down, 0.0)), (0, 0, 1))
+
+    def rear(self, x, down):
+        return -ray(self.skin, np.array((x, self.base + down, 0.0)), (0, 0, -1))
+
+    def neck(self):
+        scale = (self.collar - self.middle) / reference("collar")
+        return spot("spine_03", (0, self.base, self.collar - forms.NECK_Y * scale), scale)
+
+    def sunk(self, points, ways):
+        """How deep the worst of these points lies under the body's surface, looking the way each faces; and the middle gap of the rest."""
+        far = [ray(self.around, p, w) for p, w in zip(points, ways)]
+        deep = [d if d is not None and 0 < d < .09 else 0.0 for d in far]
+        gaps = [min(-d, .1) for d in far if d is not None and d < 0]
+        return max(deep), float(np.mean(gaps)) if gaps else .1
+
+    def hang(self):
+        """A lanyard: turned and moved forward until it lies on the chest and no deeper."""
+        scale = (self.collar - self.middle) / reference("collar")
+        scale = (1 + scale) / 2                                        # a small neck still has a whole chest under it
+        strand = np.array([glb(p) for p in forms.STRAND])
+        ways = np.array([glb(w) for w in forms.away(forms.STRAND, (0.0, -.02, -.12))])
+        best = None
+        for angle in np.radians(np.arange(-16, 16.1, 2)):
+            turn = about((1, 0, 0), angle)
+            points, faces = turned(strand * scale, turn), turned(ways, turn)
+            for out in np.arange(-.03, .0501, .004):
+                at = np.array((0, self.base, self.middle + out))
+                deep, gap = self.sunk(points[2:] + at, faces[2:])
+                score = gap + 3 * max(0, deep - .002)
+                if best is None or score < best[0]:
+                    best = (score, at, turn)
+        return spot("spine_03", best[1], scale, best[2])
+
+    def chest(self):
+        """The wearer's left breast, between a lanyard's strand and a pack's strap, where a name tag lies flat."""
+        size = self.size()
+        x, down = max(.078 * size, .068), -.190            # (on a jacket, past the edge of its lapel)
+        at = np.array([(x + a, down + b, self.front(x + a, down + b)) for a, b in ((-.005, 0), (.022, 0), (0, -.012), (0, .012))])
+        side, up = at[1] - at[0], at[3] - at[2]
+        yaw = np.arctan2(-side[2], side[0])
+        pitch = np.arctan2(up[2], up[1])
+        turn = multiply(about((0, 1, 0), yaw), about((1, 0, 0), pitch))
+        front = max(at[:, 2].mean(), self.front(x, down))
+        return spot("spine_03", (x, self.base + down, front), 1.0, turn)
+
+    def size(self):
+        """The body's width under the arms against the reference's."""
+        wide = ray(self.skin, np.array((0.0, self.base - .22, 0.0)), (1, 0, 0))
+        return wide / reference("wide")
+
+    def back(self):
+        """The upper back at the height of the collar. The least size at which the straps clear the chest and shoulders."""
+        rear = min(self.rear(x, down) for x in (0, .05, .1) for down in (-.10, -.15, -.20, -.25, -.30))
+        straps = np.array([glb(p) for p in forms.STRAP])
+        ways = np.array([glb(w) for w in forms.away(forms.STRAP, forms.STRAP_MIDDLE)])
+        for scale in np.arange(.70, 1.45, .01):
+            at = np.array((0, self.base, rear))
+            if self.sunk(straps[3:-2] * scale + at, ways[3:-2])[0] < .003:
+                break
+        return spot("spine_03", at, scale)
+
+    def wrist(self):
+        """The middle of the left forearm just short of the hand, along the arm."""
+        arm, hand = self.body.of(["lowerarm_l"]), self.body.rest["hand_l"]
+        x = hand[0] - .022
+        sides = [np.array(w, float) for w in ((0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1))]
+        up, down, front, rear = (ray(arm, np.array((x, hand[1], hand[2])), way) for way in sides)
+        middle = (hand[1] + (up - down) / 2, hand[2] + (front - rear) / 2)
+        return spot("lowerarm_l", (x, *middle), max(up + down, front + rear) / 2 / forms.WRIST)
+
+
+def multiply(a, b):
+    ax, ay, az, aw = a
+    bx, by, bz, bw = b
+    return (aw * bx + ax * bw + ay * bz - az * by, aw * by - ax * bz + ay * bw + az * bx, aw * bz + ax * by - ay * bx + az * bw, aw * bw - ax * bx - ay * by - az * bz)
+
+
+_REFERENCE = {}
+
+
+def reference(name):
+    """A measurement of the body the items are sized for."""
+    if not _REFERENCE:
+        body = BodyMesh(forms.REFERENCE)
+        trunk = Trunk(body)
+        _REFERENCE.update(eye=body.rest["Eye_L"][0], collar=trunk.collar - trunk.middle,
+                          wide=ray(trunk.skin, np.array((0.0, trunk.base - .22, 0.0)), (1, 0, 0)))
+    return _REFERENCE[name]
+
+
+def points_of(name, without=()):
+    body = BodyMesh(name)
+    head, trunk = Head(body), Trunk(body)
+    makers = {"hat": head.hat, "ears": head.ears, "face": head.face, "neck": trunk.neck, "hang": trunk.hang, "chest": trunk.chest, "back": trunk.back,
+              "wrist": trunk.wrist}
+    return {point: make() for point, make in makers.items() if point not in without}
+
+
+def whole_table():
+    return {name: points_of(name, without) for name, without in BODIES.items()}
+
+
+def written(table):
+    """The table as text, a line for each point."""
+    bodies = []
+    for name, points in table.items():
+        rows = ",\n".join(f'    "{point}": {json.dumps(row)}' for point, row in points.items())
+        bodies.append(f'  "{name}": {{\n{rows}\n  }}')
+    return "{\n" + ",\n".join(bodies) + "\n}\n"
+
+
+if __name__ == "__main__":
+    text = written(whole_table())
+    if "--check" in sys.argv:
+        same = TABLE.read_text(encoding="utf-8") == text
+        print("wear_points:", "up to date" if same else "out of date: run python tools/wear_points.py")
+        sys.exit(0 if same else 1)
+    TABLE.write_text(text, encoding="utf-8", newline="\n")
+    print(text)

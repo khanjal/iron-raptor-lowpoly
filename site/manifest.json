@@ -50416,6 +50416,140 @@
    ]
   },
   {
+   "id": "GW_Backpack_01",
+   "name": "Backpack, worn",
+   "type": "clothing/back/backpack",
+   "tags": [
+    "accessory",
+    "back",
+    "backpack",
+    "bag",
+    "commute",
+    "green",
+    "grey",
+    "navy",
+    "new",
+    "orange",
+    "rucksack",
+    "straps",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 488,
+   "size": [
+    0.492,
+    0.438,
+    0.516
+   ],
+   "glb": "models/GW_Backpack_01.glb",
+   "thumb": "thumbs/GW_Backpack_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Pack",
+     "swatch": 100,
+     "hex": "#E8922A"
+    },
+    {
+     "part": "Pocket",
+     "swatch": 124,
+     "hex": "#D9702A"
+    },
+    {
+     "part": "Straps and trim",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Orange",
+     "hex": "#E8922A",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#5E7F5A",
+     "swap": {
+      "100": "#5E7F5A",
+      "124": "#2E6A4A",
+      "20": "#4A3322"
+     }
+    },
+    {
+     "name": "Grey",
+     "hex": "#8A8D91",
+     "swap": {
+      "100": "#8A8D91",
+      "124": "#5C6066",
+      "20": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GW_GlassesRound_01",
+   "name": "Round glasses",
+   "type": "clothing/eyewear/glasses",
+   "tags": [
+    "accessory",
+    "black",
+    "face",
+    "glasses",
+    "gold",
+    "new",
+    "round",
+    "silver",
+    "spectacles",
+    "wearable",
+    "wire"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 428,
+   "size": [
+    0.266,
+    0.075,
+    0.193
+   ],
+   "glb": "models/GW_GlassesRound_01.glb",
+   "thumb": "thumbs/GW_GlassesRound_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Frame",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gold",
+     "hex": "#D4AF37",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "27": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Silver",
+     "hex": "#A9B4BC",
+     "swap": {
+      "27": "#A9B4BC"
+     }
+    }
+   ]
+  },
+  {
    "id": "FD_Shoes_Pair_01",
    "name": "Pair of shoes",
    "type": "clothing/footwear/shoes",
@@ -50592,6 +50726,160 @@
    ]
   },
   {
+   "id": "GW_BaseballCap_01",
+   "name": "Baseball cap",
+   "type": "clothing/headwear/cap",
+   "tags": [
+    "accessory",
+    "all-black",
+    "blue",
+    "blue-and-white",
+    "cap",
+    "casual",
+    "clothing",
+    "hat",
+    "head",
+    "headwear",
+    "new",
+    "peak",
+    "red",
+    "sport",
+    "trucker",
+    "wearable",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 568,
+   "size": [
+    0.295,
+    0.209,
+    0.421
+   ],
+   "glb": "models/GW_BaseballCap_01.glb",
+   "thumb": "thumbs/GW_BaseballCap_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Crown",
+     "swatch": 103,
+     "hex": "#2F6F9F"
+    },
+    {
+     "part": "Front",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Peak and button",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue and white",
+     "hex": "#2F6F9F",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "103": "#B8443B",
+      "6": "#E6E2D6",
+      "20": "#8A2E2E"
+     }
+    },
+    {
+     "name": "All black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "103": "#1B1B1E",
+      "6": "#2E2E32",
+      "20": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GW_Headphones_01",
+   "name": "Headphones",
+   "type": "clothing/headwear/headphones",
+   "tags": [
+    "accessory",
+    "audio",
+    "ears",
+    "head",
+    "headphones",
+    "headwear",
+    "music",
+    "new",
+    "office",
+    "red",
+    "teal",
+    "wearable",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 680,
+   "size": [
+    0.333,
+    0.269,
+    0.086
+   ],
+   "glb": "models/GW_Headphones_01.glb",
+   "thumb": "thumbs/GW_Headphones_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Band and shells",
+     "swatch": 89,
+     "hex": "#5FA5A0"
+    },
+    {
+     "part": "Pads",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    },
+    {
+     "part": "Discs",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "89": "#B8443B",
+      "15": "#2E2E32",
+      "6": "#E6E2D6"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "89": "#F2F2EE",
+      "15": "#8A8D91",
+      "6": "#A9B4BC"
+     }
+    }
+   ]
+  },
+  {
    "id": "FD_Towel_Folded_01",
    "name": "Stack of folded towels",
    "type": "clothing/linen/towel",
@@ -50630,6 +50918,286 @@
      "part": "Top towel",
      "swatch": 6,
      "hex": "#E6E2D6"
+    }
+   ]
+  },
+  {
+   "id": "GW_BowTie_01",
+   "name": "Bow tie",
+   "type": "clothing/neckwear/bow-tie",
+   "tags": [
+    "accessory",
+    "black",
+    "blue",
+    "bow",
+    "clothing",
+    "formal",
+    "neck",
+    "new",
+    "party",
+    "red",
+    "tie",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 116,
+   "size": [
+    0.116,
+    0.058,
+    0.02
+   ],
+   "glb": "models/GW_BowTie_01.glb",
+   "thumb": "thumbs/GW_BowTie_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Bow",
+     "swatch": 123,
+     "hex": "#C8243A"
+    },
+    {
+     "part": "Knot",
+     "swatch": 74,
+     "hex": "#8A2E2E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#C8243A",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "123": "#1B1B1E",
+      "74": "#2E2E32"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F6F9F",
+     "swap": {
+      "123": "#2F6F9F",
+      "74": "#2B3A55"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GW_Lanyard_01",
+   "name": "ID lanyard",
+   "type": "clothing/neckwear/lanyard",
+   "tags": [
+    "accessory",
+    "badge",
+    "black",
+    "blue",
+    "card",
+    "chest",
+    "green",
+    "hanging",
+    "id",
+    "lanyard",
+    "neck",
+    "new",
+    "office",
+    "wearable",
+    "work"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 320,
+   "size": [
+    0.17,
+    0.419,
+    0.262
+   ],
+   "glb": "models/GW_Lanyard_01.glb",
+   "thumb": "thumbs/GW_Lanyard_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Strap",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    },
+    {
+     "part": "Card stripe",
+     "swatch": 123,
+     "hex": "#C8243A"
+    },
+    {
+     "part": "Card",
+     "swatch": 104,
+     "hex": "#F0EFE8"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "40": "#3F7D3A",
+      "123": "#E8922A",
+      "104": "#F0EFE8"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "40": "#1B1B1E",
+      "123": "#2F6F9F",
+      "104": "#F0EFE8"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GW_NameTag_01",
+   "name": "Name tag",
+   "type": "clothing/pins/name-tag",
+   "tags": [
+    "accessory",
+    "blue",
+    "chest",
+    "green",
+    "hello",
+    "meeting",
+    "name",
+    "new",
+    "office",
+    "pin",
+    "red",
+    "sticker",
+    "tag",
+    "wearable",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 84,
+   "size": [
+    0.074,
+    0.048,
+    0.011
+   ],
+   "glb": "models/GW_NameTag_01.glb",
+   "thumb": "thumbs/GW_NameTag_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Tag",
+     "swatch": 13,
+     "hex": "#B8443B"
+    },
+    {
+     "part": "Field",
+     "swatch": 104,
+     "hex": "#F0EFE8"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F6F9F",
+     "swap": {
+      "13": "#2F6F9F",
+      "104": "#F0EFE8"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "13": "#3F7D3A",
+      "104": "#F0EFE8"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GW_Smartwatch_01",
+   "name": "Smartwatch",
+   "type": "clothing/wrist/watch",
+   "tags": [
+    "accessory",
+    "black",
+    "blue",
+    "fitness",
+    "new",
+    "pink",
+    "screen",
+    "smartwatch",
+    "watch",
+    "wearable",
+    "wrist"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 236,
+   "size": [
+    0.042,
+    0.1,
+    0.086
+   ],
+   "glb": "models/GW_Smartwatch_01.glb",
+   "thumb": "thumbs/GW_Smartwatch_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Band",
+     "swatch": 66,
+     "hex": "#D9A0A8"
+    },
+    {
+     "part": "Case",
+     "swatch": 3,
+     "hex": "#4A525A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Pink",
+     "hex": "#D9A0A8",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "66": "#1B1B1E",
+      "3": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F6F9F",
+     "swap": {
+      "66": "#2F6F9F",
+      "3": "#4A525A"
+     }
     }
    ]
   },
