@@ -29,7 +29,7 @@ SIZES = {
     "GD_TinRobot_01": (0.15, 0.193, 0.101), "GD_PuzzleCube_01": (0.074, 0.057, 0.074), "GD_Bobblehead_01": (0.076, 0.153, 0.074),
     "GD_WaxLamp_01": (0.116, 0.374, 0.116), "GD_DrinkingBird_01": (0.066, 0.204, 0.127), "GD_Hourglass_01": (0.09, 0.16, 0.09),
     "GD_SpringToy_01": (0.172, 0.094, 0.069), "GD_ZenGarden_01": (0.29, 0.048, 0.197), "GD_BurrPuzzle_01": (0.076, 0.076, 0.076),
-    "GD_Pinwheel_01": (0.126, 0.253, 0.08), "GD_PaperCrane_01": (0.166, 0.078, 0.157), "GD_Dice_01": (0.132, 0.09, 0.101),
+    "GD_Pinwheel_01": (0.126, 0.253, 0.08), "GD_PaperCrane_01": (0.166, 0.078, 0.157), "GD_Dice_01": (0.129, 0.09, 0.1),
     "GD_SnowGlobe_01": (0.09, 0.113, 0.09), "GD_NestingDolls_01": (0.167, 0.11, 0.066), "GD_ModelRocket_01": (0.11, 0.242, 0.11),
     "GD_ShipInBottle_01": (0.275, 0.097, 0.092), "GD_Geode_01": (0.113, 0.132, 0.076), "GD_DinoFigure_01": (0.057, 0.134, 0.217),
 }
@@ -122,6 +122,21 @@ class DeskDecor(unittest.TestCase):
             sums[names[swatch]] += area(tri)
         for colour in TILES:
             self.assertAlmostEqual(sums[colour], sums[TILES[0]], delta=3e-5)          # a tile is 3.4e-4
+
+    def test_every_corner_of_the_twist_puzzle_could_be_real(self):
+        """Three colours on each of the eight corner pieces, never two that are opposite on the solved puzzle, and no piece twice."""
+        names = [name for name, _ in paints.palette_entries()]
+        pieces = {}
+        for swatch, tri in self.tris["GD_PuzzleCube_01"]:
+            if names[swatch] in TILES:
+                x, y, z = (sum(c) / 3 for c in zip(*tri))
+                turn = radians(28.0 if y > 0.0285 else 0.0)              # the top layer is part way through a turn
+                x, z = x * cos(turn) - z * sin(turn), x * sin(turn) + z * cos(turn)
+                pieces.setdefault((x > 0, y > 0.0285, z > 0), set()).add(names[swatch])
+        self.assertEqual(sorted(len(p) for p in pieces.values()), [3] * 8)
+        self.assertEqual(len({frozenset(p) for p in pieces.values()}), 8)
+        for pair in ({"trailer_teal", "alien_violet"}, {"food_orange", "hi_vis"}, {"fabric_pink", "book_blue"}):
+            self.assertFalse([p for p in pieces.values() if pair <= p])
 
     def test_the_bird_drinks(self):
         """Tipped all the way, the beak's point is below the water and within the glass."""

@@ -4,6 +4,8 @@ Plain data like catalog.py, which merges BUILD_DESK, ASSETS_DESK and PAINTS_DESK
 """
 
 WHITE, RED, GREEN, YELLOW, NAVY, TEAL = "enamel_white", "label_red", "apple_green", "paint_yellow", "book_blue", "trailer_teal"
+CREAM, VIOLET = "horn_cream", "alien_violet"
+SPOTS, BELLY, SAILS_A, SAILS_B = "Back spots", "Belly", "First sails", "Second sails"          # part names used more than once
 TERRACOTTA, BLACK, PORCELAIN = "terracotta", "black", "porcelain"
 LEAF, DEEP, SOIL, STEEL, WALNUT, ORANGE, SKY, BLUE = "plant_green", "pine", "dirt", "metal_galv", "wood_dark", "food_orange", "tile_blue", "truck_blue"
 
@@ -66,7 +68,7 @@ BUILD_DESK = {
 # What each paintable swatch of a model colors, as the browser shows it. The models without colour variants have theirs in art/data/part_names.json.
 PARTS = {
     "GD_Succulent_01": {"Leaves": "tile_green", "Pot": PORCELAIN, "Soil": SOIL, "Leaf tips": "fabric_pink"},
-    "GD_SucculentTray_01": {"Trough": TERRACOTTA, "Gravel": "horn_cream", "Rosette": "corn_leaf", "Cactus": LEAF},
+    "GD_SucculentTray_01": {"Trough": TERRACOTTA, "Gravel": CREAM, "Rosette": "corn_leaf", "Cactus": LEAF},
     "GD_BarrelCactus_01": {"Pot": NAVY, "Stem": LEAF, "Soil": SOIL, "Spines": YELLOW},
     "GD_Aloe_01": {"Leaves": "fabric_green", "Pot": TERRACOTTA, "Soil": SOIL},
     "GD_Bonsai_01": {"Dish": NAVY, "Moss": "grass", "Inner foliage": DEEP, "Needles": LEAF, "Top needles": "corn_leaf"},
@@ -80,21 +82,21 @@ PARTS = {
     "GD_DrinkingBird_01": {"Stand": TEAL, "Head and liquid": RED, "Hat": BLACK},
     "GD_ModelRocket_01": {"Stand": WALNUT, "Nose and fins": RED, "Body": WHITE, "Nozzle": STEEL},
     "GD_SnowGlobe_01": {"Foot": WALNUT, "Snow": WHITE, "Foot bands": "gold", "Cabin": RED, "Trees": DEEP},
-    "GD_DinoFigure_01": {"Body": GREEN, "Belly": "lettuce_heart", "Back spots": "grass"},
+    "GD_DinoFigure_01": {"Body": GREEN, BELLY: "lettuce_heart", SPOTS: "grass"},
     "GD_PaperCrane_01": {"Folded paper": "fabric_pink"},
-    "GD_Pinwheel_01": {"First sails": RED, "Second sails": SKY, "Base": WALNUT, "Stick": "wood_light"},
+    "GD_Pinwheel_01": {SAILS_A: RED, SAILS_B: SKY, "Base": WALNUT, "Stick": "wood_light"},
 }
 _POTS = (("White", PORCELAIN), ("Terracotta", TERRACOTTA), ("Navy", NAVY), ("Teal", TEAL), ("Yellow", YELLOW), ("Black", BLACK))
 
 
 def _paint(aid, base, part, choices):
     """Colour variants of one part of a model: a preset per (name, swatch), next to the colour it is built in."""
-    return {"base": base, "parts": PARTS[aid], "presets": {name: {"set": {part: swatch}} for name, swatch in choices}}
+    return {"base": base, "parts": PARTS[aid], "presets": {name: {"set": {part: swatch}} for name, swatch in choices}, "chip": "changed"}
 
 
 def _pot(aid, base, part="Pot"):
     """The same plant in the other pots."""
-    return _paint(aid, f"{base} pot", part, [(f"{name} pot", swatch) for name, swatch in _POTS if name != base and swatch not in PARTS[aid].values()])
+    return _paint(aid, f"{base} {part.lower()}", part, [(f"{name} {part.lower()}", swatch) for name, swatch in _POTS if name != base and swatch not in PARTS[aid].values()])
 
 
 PAINTS_DESK = {aid: _pot(aid, base, *part) for aid, base, *part in (
@@ -102,16 +104,16 @@ PAINTS_DESK = {aid: _pot(aid, base, *part) for aid, base, *part in (
     ("GD_Bonsai_01", "Navy", "Dish"), ("GD_Orchid_01", "Gray"), ("GD_SpiderPlant_01", "Teal"), ("GD_Pothos_01", "White"),
     ("GD_Monstera_01", "White"), ("GD_FiddleLeafFig_01", "Gray", "Planter"))}
 PAINTS_DESK.update({aid: _paint(aid, base, part, choices) for aid, base, part, choices in (
-    ("GD_TinRobot_01", "Teal", "Body", (("Red", "cap_red"), ("Yellow", YELLOW), ("Silver", "concrete"), ("Green", GREEN))),
+    ("GD_TinRobot_01", "Teal", "Body", (("Red", "cap_red"), ("Blue", BLUE), ("Silver", "concrete"), ("Green", GREEN))),
     ("GD_WaxLamp_01", "Red wax", "Wax", (("Green wax", "#7DFF6A"), ("Blue wax", "#5AB4FF"), ("Orange wax", "#FFA63A"))),
     ("GD_DrinkingBird_01", "Red", "Head and liquid", (("Blue", BLUE), ("Green", GREEN), ("Orange", ORANGE))),
     ("GD_PaperCrane_01", "Pink", "Folded paper", (("White", WHITE), ("Red", RED), ("Blue", SKY), ("Yellow", YELLOW))),
     ("GD_ModelRocket_01", "Red", "Nose and fins", (("Blue", BLUE), ("Green", GREEN), ("Orange", ORANGE))),
-    ("GD_SnowGlobe_01", "Red cabin", "Cabin", (("Blue cabin", BLUE), ("Green cabin", GREEN), ("Yellow cabin", YELLOW))))})
+    ("GD_SnowGlobe_01", "Red cabin", "Cabin", (("Blue cabin", BLUE), ("Green cabin", GREEN), ("Purple cabin", VIOLET))))})
 PAINTS_DESK["GD_DinoFigure_01"] = {"base": "Green", "parts": PARTS["GD_DinoFigure_01"], "presets": {
-    "Blue": {"set": {"Body": "wing_blue", "Back spots": BLUE}},
-    "Orange": {"set": {"Body": ORANGE, "Back spots": "rust"}},
-    "Purple": {"set": {"Body": "alien_violet", "Back spots": "grape_purple"}}}}
+    "Blue": {"set": {"Body": "wing_blue", SPOTS: BLUE, BELLY: CREAM}},
+    "Orange": {"set": {"Body": ORANGE, SPOTS: "rust", BELLY: CREAM}},
+    "Purple": {"set": {"Body": VIOLET, SPOTS: "grape_purple", BELLY: CREAM}}}}
 PAINTS_DESK["GD_Pinwheel_01"] = {"base": "Red and blue", "parts": PARTS["GD_Pinwheel_01"], "presets": {
-    "Yellow and teal": {"set": {"First sails": YELLOW, "Second sails": TEAL}},
-    "Green and white": {"set": {"First sails": GREEN, "Second sails": WHITE}}}}
+    "Yellow and teal": {"set": {SAILS_A: YELLOW, SAILS_B: TEAL}},
+    "Green and white": {"set": {SAILS_A: GREEN, SAILS_B: WHITE}}}}

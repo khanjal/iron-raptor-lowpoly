@@ -36,7 +36,7 @@ Sizes are width x depth x height in metres. "Moves" names the part, its kind and
 
 | Id | What | Size | Parts and what they attach to | Moves |
 |---|---|---|---|---|
-| GD_Succulent_01 | echeveria | 0.125 x 0.128 x 0.122 | pot with a lip, soil, three rings of thick pointed leaves from one point, pink tips | |
+| GD_Succulent_01 | echeveria | 0.125 x 0.128 x 0.122 | pot with a lip, soil, four rings of thick pointed leaves from one point, pink tips | |
 | GD_SucculentTray_01 | planted trough | 0.30 x 0.09 x 0.106 | clay trough, gravel, a red and a pale rosette, a striped spiky one, a small cactus | |
 | GD_BarrelCactus_01 | round cactus | 0.133 x 0.133 x 0.167 | pot, soil, ribbed ball with spines on the ribs, woolly crown | |
 | GD_Aloe_01 | aloe | 0.26 x 0.225 x 0.355 | clay pot, soil, short stem, twelve thick swords with pale teeth on both edges | |

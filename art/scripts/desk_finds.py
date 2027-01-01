@@ -164,8 +164,8 @@ def _ship(p, water):
     lib.skin(p, DARK, [[(x, -w, water + top), (x, -w * 0.85, water + (top + low) / 2), (x, 0.0, water + low), (x, w * 0.85, water + (top + low) / 2), (x, w, water + top)]
                                for x, w, top, low in sections])
     for view in (-1, 1):
-        stripe = [(view * -x, water + z) for x, z in ((-0.072, 0.0105), (0.012, 0.0105), (0.012, 0.0128), (-0.072, 0.0128))]
-        shapes.paint(p, DARK, [(YELLOW, [(-u, v) for u, v in stripe])], view=(0, view, 0))
+        stripe = [(view * -x, water + z) for x, z in ((-0.074, 0.0068), (0.012, 0.0068), (0.012, 0.0095), (-0.074, 0.0095))]
+        shapes.paint(p, DARK, [(YELLOW, stripe)], view=(0, view, 0))
     sweep(p, OAK, [(-0.076, 0.0, water + 0.0145), (-0.101, 0.0, water + 0.0225)], 0.0011, n=4)
     for x, height in ((-0.052, 0.05), (-0.018, 0.054)):
         sweep(p, OAK, [(x, 0.0, water + 0.008), (x, 0.0, water + height)], 0.0012, n=4)
@@ -174,7 +174,7 @@ def _ship(p, water):
             rows = [[(x - 0.0015 - 0.005 * sin(pi * v) * (1 - 0.35 * abs(u)), u * half * (1.08 - 0.13 * v), water + low + (high - low) * v) for u in (-1, 0, 1)]
                     for v in (0.0, 0.5, 1.0)]
             p.quads(CANVAS, rows, thick=0.0007, facing=(-1, 0, 0))
-        flag = [(x + 0.0005, water + height - 0.0035), (x + 0.012, water + height - 0.0022), (x + 0.0005, water + height)]
+        flag = [(x - 0.0005, water + height - 0.0035), (x - 0.012, water + height - 0.0022), (x - 0.0005, water + height)]
         prism(p, RED, flag, -0.0004, 0.0004, plane="y")
     jib = [(-0.098, water + 0.022), (-0.0535, water + 0.0165), (-0.0535, water + 0.044)]
     prism(p, CANVAS, jib, -0.0004, 0.0004, plane="y")

@@ -217,7 +217,7 @@ def _bloom(p, centre, size, tilt):
 
 @piece("Orchid")
 def orchid():
-    """A moth orchid: broad strap leaves low over a white pot and one arching spray of white flowers on a stake, buds at its end."""
+    """A moth orchid: broad strap leaves low over a gray pot and one arching spray of white flowers on a stake, buds at its end."""
     p = Prop("GD_Orchid_01")
     top = pot(p, GREY, 0.044, 0.056, 0.105, n=10, soil=BARK)
     for bearing, length, rise in ((200, 0.14, 24.0), (340, 0.15, 26.0), (262, 0.11, 32.0), (80, 0.11, 30.0)):
@@ -340,7 +340,7 @@ def terrarium():
     lathe(p, "grass", [(ground - 0.002, 0.05), (ground + 0.006, 0.044), (ground + 0.012, 0.022)], centre=(-0.022, 0.012), n=8)
     for k in range(7):
         bearing = 51.4 * k
-        leaf(p, (GREEN, None, None), arch((-0.024, 0.014, ground + 0.008), bearing, 0.066, 70.0, 75.0, 3), [0.003, 0.0095, 0.007, 0.0008], 0.0014, fold=0.2)
+        leaf(p, (GREEN, None, None), arch((-0.024, 0.014, ground + 0.008), bearing, 0.06, 70.0, 75.0, 3), [0.003, 0.0095, 0.007, 0.0008], 0.0014, fold=0.2)
     rosette(p, (JADE, None, None), (0.034, -0.022, ground + 0.001), ((6, 0.026, 0.0085, 18.0, 0.0), (4, 0.019, 0.007, 52.0, 0.004)), 0.003)
     pebble(p, (0.03, 0.034, ground - 0.003), (0.034, 0.026, 0.026), 6)
     pebble(p, (-0.012, -0.046, ground - 0.003), (0.022, 0.018, 0.014), 9, colour=WHITE)

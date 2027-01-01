@@ -22,6 +22,8 @@ RED, TEAL, YELLOW, WHITE, BLACK, VIOLET, ORANGE = "label_red", "trailer_teal", "
 STEEL, DARK, BRASS, OAK, WALNUT, CHERRY = "metal_galv", "metal_dark", "gold", "wood_light", "wood_dark", "rust"
 GLASS, WATER, SAND, SKIN, NAVY, PAPER, GLOW = "clear_glass", "clear_water", "horn_cream", "skin", "navy", "paper", "glow_amber"
 
+EYE = "porcelain"                                              # a white of its own for eyes and pips, so a new shirt or die leaves them alone
+
 PIECES, piece = lib.registry()
 
 
@@ -169,7 +171,6 @@ def bobblehead():
     return p
 
 
-EYE = "porcelain"                                              # the eyes have a white of their own, so a new shirt leaves them alone
 _HEAD = ((-0.034, 0.016, 0.015), (-0.027, 0.0265, 0.024), (-0.006, 0.0325, 0.029), (0.014, 0.0325, 0.029), (0.028, 0.0255, 0.024), (0.034, 0.013, 0.012))
 
 
@@ -348,8 +349,8 @@ def zen_garden():
 
 
 def _rake(p, rim):
-    """A wooden rake lying across the front right corner of the tray, its handle on the rim and its teeth down in the sand."""
-    head, grip = Vector((0.085, 0.045, 0.0255)), Vector((0.03, -0.101, rim + 0.0025))
+    """A wooden rake lying across the front of the tray between the two groups of stones, its handle on the rim and its teeth down in the sand."""
+    head, grip = Vector((0.035, 0.045, 0.0255)), Vector((-0.01, -0.101, rim + 0.0025))
     sweep(p, OAK, [grip, head], 0.0026, n=5)
     along = (head - grip).normalized()
     side = Vector((along.y, -along.x, 0.0)).normalized()
@@ -482,8 +483,8 @@ def dice():
     lathe(p, "dark_brown", [(0.0055, 0.0305), (0.0085, 0.0293)], centre=cup, n=9)
     lathe(p, "golden", [(0.072, 0.0378), (0.0722, 0.0385), (0.0748, 0.0386), (0.075, 0.0379)], centre=cup, n=9, wrap=True)
     _die(p, WHITE, BLACK, (0.032, 0.012), 24.0, (2, 3, 1))
-    _die(p, RED, WHITE, (0.018, -0.03), -17.0, (4, 1, 5))
-    _die(p, "book_blue", WHITE, (0.052, -0.022), 51.0, (3, 6, 5))
+    _die(p, RED, EYE, (0.018, -0.03), -17.0, (4, 1, 5))
+    _die(p, "book_blue", EYE, (0.052, -0.022), 51.0, (3, 6, 5))
     return desk.centred(p)
 
 

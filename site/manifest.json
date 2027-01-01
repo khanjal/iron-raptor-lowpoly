@@ -55828,7 +55828,8 @@
      "hex": "#4A90E2",
      "swap": {
       "116": "#4A90E2",
-      "8": "#2F5F8F"
+      "8": "#2F5F8F",
+      "112": "#E8DDBE"
      }
     },
     {
@@ -55836,7 +55837,8 @@
      "hex": "#E8922A",
      "swap": {
       "116": "#E8922A",
-      "8": "#9A5A3A"
+      "8": "#9A5A3A",
+      "112": "#E8DDBE"
      }
     },
     {
@@ -55844,7 +55846,8 @@
      "hex": "#6E4FA0",
      "swap": {
       "116": "#6E4FA0",
-      "8": "#5A2E6B"
+      "8": "#5A2E6B",
+      "112": "#E8DDBE"
      }
     }
    ]
@@ -55968,21 +55971,21 @@
     },
     {
      "name": "Blue",
-     "hex": "#6B4A2E",
+     "hex": "#2F5F8F",
      "swap": {
       "102": "#2F5F8F"
      }
     },
     {
      "name": "Green",
-     "hex": "#6B4A2E",
+     "hex": "#8FBF3A",
      "swap": {
       "102": "#8FBF3A"
      }
     },
     {
      "name": "Orange",
-     "hex": "#6B4A2E",
+     "hex": "#E8922A",
      "swap": {
       "102": "#E8922A"
      }
@@ -56064,7 +56067,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 748,
+   "triangles": 790,
    "size": [
     0.275,
     0.097,
@@ -56117,12 +56120,12 @@
     "green-cabin",
     "keepsake",
     "new",
+    "purple-cabin",
     "red-cabin",
     "shelf",
     "snow",
     "souvenir",
-    "winter",
-    "yellow-cabin"
+    "winter"
    ],
    "rigged": false,
    "interactive": false,
@@ -56172,23 +56175,23 @@
     },
     {
      "name": "Blue cabin",
-     "hex": "#6B4A2E",
+     "hex": "#2F5F8F",
      "swap": {
       "102": "#2F5F8F"
      }
     },
     {
      "name": "Green cabin",
-     "hex": "#6B4A2E",
+     "hex": "#8FBF3A",
      "swap": {
       "102": "#8FBF3A"
      }
     },
     {
-     "name": "Yellow cabin",
-     "hex": "#6B4A2E",
+     "name": "Purple cabin",
+     "hex": "#6E4FA0",
      "swap": {
-      "102": "#E0B83A"
+      "102": "#6E4FA0"
      }
     }
    ]
@@ -60912,35 +60915,35 @@
     },
     {
      "name": "White pot",
-     "hex": "#5E7F5A",
+     "hex": "#EDEDE8",
      "swap": {
       "79": "#EDEDE8"
      }
     },
     {
      "name": "Navy pot",
-     "hex": "#5E7F5A",
+     "hex": "#2E4A7A",
      "swap": {
       "79": "#2E4A7A"
      }
     },
     {
      "name": "Teal pot",
-     "hex": "#5E7F5A",
+     "hex": "#5FA5A0",
      "swap": {
       "79": "#5FA5A0"
      }
     },
     {
      "name": "Yellow pot",
-     "hex": "#5E7F5A",
+     "hex": "#E0B83A",
      "swap": {
       "79": "#E0B83A"
      }
     },
     {
      "name": "Black pot",
-     "hex": "#5E7F5A",
+     "hex": "#1B1B1E",
      "swap": {
       "79": "#1B1B1E"
      }
@@ -61043,22 +61046,22 @@
    "name": "Bonsai tree",
    "type": "decor/plants/bonsai",
    "tags": [
-    "black-pot",
+    "black-dish",
     "bonsai",
     "desk",
     "houseplant",
     "indoor",
     "japanese",
     "miniature",
-    "navy-pot",
+    "navy-dish",
     "new",
     "office",
     "plant",
-    "teal-pot",
-    "terracotta-pot",
+    "teal-dish",
+    "terracotta-dish",
     "tree",
-    "white-pot",
-    "yellow-pot"
+    "white-dish",
+    "yellow-dish"
    ],
    "rigged": false,
    "interactive": false,
@@ -61102,40 +61105,40 @@
    ],
    "paints": [
     {
-     "name": "Navy pot",
+     "name": "Navy dish",
      "hex": "#2E4A7A",
      "swap": {}
     },
     {
-     "name": "White pot",
+     "name": "White dish",
      "hex": "#EDEDE8",
      "swap": {
       "75": "#EDEDE8"
      }
     },
     {
-     "name": "Terracotta pot",
+     "name": "Terracotta dish",
      "hex": "#C0643A",
      "swap": {
       "75": "#C0643A"
      }
     },
     {
-     "name": "Teal pot",
+     "name": "Teal dish",
      "hex": "#5FA5A0",
      "swap": {
       "75": "#5FA5A0"
      }
     },
     {
-     "name": "Yellow pot",
+     "name": "Yellow dish",
      "hex": "#E0B83A",
      "swap": {
       "75": "#E0B83A"
      }
     },
     {
-     "name": "Black pot",
+     "name": "Black dish",
      "hex": "#1B1B1E",
      "swap": {
       "75": "#1B1B1E"
@@ -61194,25 +61197,25 @@
    "name": "Fiddle-leaf fig",
    "type": "decor/plants/fiddle-leaf-fig",
    "tags": [
-    "black-pot",
+    "black-planter",
     "ficus",
     "floor",
-    "gray-pot",
-    "grey-pot",
+    "gray-planter",
+    "grey-planter",
     "houseplant",
     "indoor",
     "large",
     "leaves",
-    "navy-pot",
+    "navy-planter",
     "new",
     "office",
     "plant",
     "tall",
-    "teal-pot",
-    "terracotta-pot",
+    "teal-planter",
+    "terracotta-planter",
     "tree",
-    "white-pot",
-    "yellow-pot"
+    "white-planter",
+    "yellow-planter"
    ],
    "rigged": false,
    "interactive": false,
@@ -61256,48 +61259,48 @@
    ],
    "paints": [
     {
-     "name": "Gray pot",
+     "name": "Gray planter",
      "hex": "#3F7A3A",
      "swap": {}
     },
     {
-     "name": "White pot",
-     "hex": "#3F7A3A",
+     "name": "White planter",
+     "hex": "#EDEDE8",
      "swap": {
       "129": "#EDEDE8"
      }
     },
     {
-     "name": "Terracotta pot",
-     "hex": "#3F7A3A",
+     "name": "Terracotta planter",
+     "hex": "#C0643A",
      "swap": {
       "129": "#C0643A"
      }
     },
     {
-     "name": "Navy pot",
-     "hex": "#3F7A3A",
+     "name": "Navy planter",
+     "hex": "#2E4A7A",
      "swap": {
       "129": "#2E4A7A"
      }
     },
     {
-     "name": "Teal pot",
-     "hex": "#3F7A3A",
+     "name": "Teal planter",
+     "hex": "#5FA5A0",
      "swap": {
       "129": "#5FA5A0"
      }
     },
     {
-     "name": "Yellow pot",
-     "hex": "#3F7A3A",
+     "name": "Yellow planter",
+     "hex": "#E0B83A",
      "swap": {
       "129": "#E0B83A"
      }
     },
     {
-     "name": "Black pot",
-     "hex": "#3F7A3A",
+     "name": "Black planter",
+     "hex": "#1B1B1E",
      "swap": {
       "129": "#1B1B1E"
      }
@@ -61468,35 +61471,35 @@
     },
     {
      "name": "Terracotta pot",
-     "hex": "#3F7A3A",
+     "hex": "#C0643A",
      "swap": {
       "59": "#C0643A"
      }
     },
     {
      "name": "Navy pot",
-     "hex": "#3F7A3A",
+     "hex": "#2E4A7A",
      "swap": {
       "59": "#2E4A7A"
      }
     },
     {
      "name": "Teal pot",
-     "hex": "#3F7A3A",
+     "hex": "#5FA5A0",
      "swap": {
       "59": "#5FA5A0"
      }
     },
     {
      "name": "Yellow pot",
-     "hex": "#3F7A3A",
+     "hex": "#E0B83A",
      "swap": {
       "59": "#E0B83A"
      }
     },
     {
      "name": "Black pot",
-     "hex": "#3F7A3A",
+     "hex": "#1B1B1E",
      "swap": {
       "59": "#1B1B1E"
      }
@@ -61674,35 +61677,35 @@
     },
     {
      "name": "Terracotta pot",
-     "hex": "#3F7A3A",
+     "hex": "#C0643A",
      "swap": {
       "59": "#C0643A"
      }
     },
     {
      "name": "Navy pot",
-     "hex": "#3F7A3A",
+     "hex": "#2E4A7A",
      "swap": {
       "59": "#2E4A7A"
      }
     },
     {
      "name": "Teal pot",
-     "hex": "#3F7A3A",
+     "hex": "#5FA5A0",
      "swap": {
       "59": "#5FA5A0"
      }
     },
     {
      "name": "Yellow pot",
-     "hex": "#3F7A3A",
+     "hex": "#E0B83A",
      "swap": {
       "59": "#E0B83A"
      }
     },
     {
      "name": "Black pot",
-     "hex": "#3F7A3A",
+     "hex": "#1B1B1E",
      "swap": {
       "59": "#1B1B1E"
      }
@@ -61923,35 +61926,35 @@
     },
     {
      "name": "Terracotta pot",
-     "hex": "#7FA98A",
+     "hex": "#C0643A",
      "swap": {
       "59": "#C0643A"
      }
     },
     {
      "name": "Navy pot",
-     "hex": "#7FA98A",
+     "hex": "#2E4A7A",
      "swap": {
       "59": "#2E4A7A"
      }
     },
     {
      "name": "Teal pot",
-     "hex": "#7FA98A",
+     "hex": "#5FA5A0",
      "swap": {
       "59": "#5FA5A0"
      }
     },
     {
      "name": "Yellow pot",
-     "hex": "#7FA98A",
+     "hex": "#E0B83A",
      "swap": {
       "59": "#E0B83A"
      }
     },
     {
      "name": "Black pot",
-     "hex": "#7FA98A",
+     "hex": "#1B1B1E",
      "swap": {
       "59": "#1B1B1E"
      }
@@ -61963,22 +61966,22 @@
    "name": "Tray of succulents",
    "type": "decor/plants/succulent-tray",
    "tags": [
-    "black-pot",
+    "black-trough",
     "cactus",
     "desk",
     "echeveria",
     "houseplant",
     "indoor",
-    "navy-pot",
+    "navy-trough",
     "new",
     "office",
     "plant",
     "planter",
     "rosette",
-    "teal-pot",
-    "terracotta-pot",
-    "white-pot",
-    "yellow-pot"
+    "teal-trough",
+    "terracotta-trough",
+    "white-trough",
+    "yellow-trough"
    ],
    "rigged": false,
    "interactive": false,
@@ -62017,40 +62020,40 @@
    ],
    "paints": [
     {
-     "name": "Terracotta pot",
+     "name": "Terracotta trough",
      "hex": "#C0643A",
      "swap": {}
     },
     {
-     "name": "White pot",
+     "name": "White trough",
      "hex": "#EDEDE8",
      "swap": {
       "79": "#EDEDE8"
      }
     },
     {
-     "name": "Navy pot",
+     "name": "Navy trough",
      "hex": "#2E4A7A",
      "swap": {
       "79": "#2E4A7A"
      }
     },
     {
-     "name": "Teal pot",
+     "name": "Teal trough",
      "hex": "#5FA5A0",
      "swap": {
       "79": "#5FA5A0"
      }
     },
     {
-     "name": "Yellow pot",
+     "name": "Yellow trough",
      "hex": "#E0B83A",
      "swap": {
       "79": "#E0B83A"
      }
     },
     {
-     "name": "Black pot",
+     "name": "Black trough",
      "hex": "#1B1B1E",
      "swap": {
       "79": "#1B1B1E"
@@ -62094,7 +62097,7 @@
      "hex": "#7A5C3E"
     },
     {
-     "part": "Drainage stones",
+     "part": "Stones",
      "swatch": 53,
      "hex": "#8A8A85"
     },
@@ -62654,14 +62657,14 @@
      "hex": "#4A3322"
     },
     {
-     "part": "First die",
-     "swatch": 68,
-     "hex": "#F2F2EE"
-    },
-    {
      "part": "Second die",
      "swatch": 102,
      "hex": "#C0392B"
+    },
+    {
+     "part": "First die",
+     "swatch": 68,
+     "hex": "#F2F2EE"
     },
     {
      "part": "Third die",
@@ -62797,21 +62800,21 @@
     },
     {
      "name": "Blue",
-     "hex": "#5FA5A0",
+     "hex": "#2F5F8F",
      "swap": {
       "102": "#2F5F8F"
      }
     },
     {
      "name": "Green",
-     "hex": "#5FA5A0",
+     "hex": "#8FBF3A",
      "swap": {
       "102": "#8FBF3A"
      }
     },
     {
      "name": "Orange",
-     "hex": "#5FA5A0",
+     "hex": "#E8922A",
      "swap": {
       "102": "#E8922A"
      }
@@ -63224,6 +63227,7 @@
    "name": "Tin robot",
    "type": "decor/toys/tin-robot",
    "tags": [
+    "blue",
     "desk",
     "figure",
     "green",
@@ -63235,8 +63239,7 @@
     "silver",
     "teal",
     "toy",
-    "wind-up",
-    "yellow"
+    "wind-up"
    ],
    "rigged": false,
    "interactive": false,
@@ -63282,10 +63285,10 @@
      }
     },
     {
-     "name": "Yellow",
-     "hex": "#E0B83A",
+     "name": "Blue",
+     "hex": "#2F5F8F",
      "swap": {
-      "89": "#E0B83A"
+      "89": "#2F5F8F"
      }
     },
     {
@@ -63461,21 +63464,21 @@
     },
     {
      "name": "Green wax",
-     "hex": "#A9B4BC",
+     "hex": "#7DFF6A",
      "swap": {
       "106": "#7DFF6A"
      }
     },
     {
      "name": "Blue wax",
-     "hex": "#A9B4BC",
+     "hex": "#5AB4FF",
      "swap": {
       "106": "#5AB4FF"
      }
     },
     {
      "name": "Orange wax",
-     "hex": "#A9B4BC",
+     "hex": "#FFA63A",
      "swap": {
       "106": "#FFA63A"
      }

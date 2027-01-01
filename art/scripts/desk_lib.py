@@ -147,7 +147,7 @@ def centred(p):
     spots = [v.co for parts in bodies for bm in parts.values() for v in bm.verts]
     shift = Vector([-(min(q[i] for q in spots) + max(q[i] for q in spots)) / 2 for i in (0, 1)] + [0.0])
     for q in spots:
-        q += shift
+        q[:] = q + shift
     for g in p.groups.values():
         g["pivot"] += shift
     return p

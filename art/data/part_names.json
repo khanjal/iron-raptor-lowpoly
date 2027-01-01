@@ -2742,7 +2742,7 @@
  },
  "GD_Terrarium_01": {
   "$main": "Soil",
-  "rock": "Drainage stones",
+  "rock": "Stones",
   "gold": "Frame",
   "black": "Charcoal layer",
   "grass": "Moss"
