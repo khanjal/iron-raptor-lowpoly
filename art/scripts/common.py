@@ -20,6 +20,7 @@ from pathlib import Path
 
 import bpy
 import bmesh
+import compact_glb
 import slots_last
 
 PALETTE_PNG = "GlobalPalette.png"
@@ -916,7 +917,9 @@ def _measure(meshes):
 
 def option_groups(meshes):
     """The option groups among the meshes (the parts quadruped_builder's Context.make kept apart, such as the buck's antler sets), in the order they were
-    made: [{"name", "default", "none" (the label of showing no choice, or None), "choices": [{"name", "node"}]}]."""
+    made: [{"name", "default", "none" (the label of showing no choice, or None), "choices": [{"name", "node"}]}].
+    A choice that `covers` (a jacket: the mesh's property "covers") has every choice with a `tucked` node shown by that one in place of its own (a mesh
+    whose property "tucked" names the whole one: what a jacket leaves to be seen of a shirt)."""
     groups = {}
     for o in sorted((o for o in meshes if "option_group" in o), key=lambda o: o["option_order"]):
         g = groups.setdefault(o["option_group"], {"name": o["option_group"], "default": None, "none": None, "choices": []})
@@ -925,12 +928,17 @@ def option_groups(meshes):
             same.setdefault("with", []).append(plain(o.name))          # several meshes shown together (the Earth's storms)
         else:
             g["choices"].append({"name": o["option"], "node": plain(o.name)})
+            if o.get("covers"):
+                g["choices"][-1]["covers"] = True
         if o["option_default"]:
             g["default"] = o["option"]
         if "option_none" in o:
             g["none"] = o["option_none"]
+    small = {plain(o["tucked"]): plain(o.name) for o in meshes if "tucked" in o}
+    for choice in (c for g in groups.values() for c in g["choices"] if c["node"] in small):
+        choice["tucked"] = small[choice["node"]]
     for g in groups.values():
-        if g["default"] is None:
+        if g["default"] is None and g["none"] is None:
             raise ValueError(f"option group {g['name']} has no default choice")
     return list(groups.values())
 
@@ -948,6 +956,15 @@ def _eyelids(rigs):
     return None
 
 
+def shown_first(meshes):
+    """The meshes of a model as it is shown first: of each option group the default choice, and under a default that covers what is tucked."""
+    first = [o for o in meshes if o.get("option_default", "option_group" not in o) and "tucked" not in o]
+    if any(o.get("covers") for o in first):
+        small = {o["tucked"]: o for o in meshes if "tucked" in o}
+        first = [small.get(o.name, o) for o in first]
+    return first
+
+
 def describe(coll):
     """Facts about a built collection, in Blender's axes (x right, y back, z up, front is -y), metres: triangles, the bounding box of the meshes in their exported pose,
     the moving-part objects (child meshes of the body: their name and origin, which is the pivot), the clips on a rig, the option groups (option_groups)
@@ -958,7 +975,7 @@ def describe(coll):
     muted = _mute_clips(rigs) + _mute_shape_clips(meshes)
     bpy.context.view_layer.update()
     options = option_groups(meshes)
-    tris, lo, hi = _measure([o for o in meshes if "option_group" not in o or o["option_default"]])
+    tris, lo, hi = _measure(shown_first(meshes))
     for t in muted:
         t.mute = False
     clips = []
@@ -1082,7 +1099,7 @@ def export_glb(coll, name, rigged=None, meta=True, empties=False):
     sc.render.fps, sc.render.fps_base = GLB_FPS, 1.0
     try:
         shapes = max((len(o.data.shape_keys.key_blocks) for o in objs if o.type == "MESH" and o.data.shape_keys), default=0)
-        bpy.ops.export_scene.gltf(**_gltf_options(out, rigged, info, shapes > 0, shapes > MANY_SHAPES))
+        bpy.ops.export_scene.gltf(**_gltf_options(out, rigged, info, shapes > 0, shapes > MANY_SHAPES or any(o.get("sparse_shapes") for o in objs)))
     finally:
         sc.render.fps = saved_fps
         for o, loc in saved_loc:
@@ -1095,6 +1112,8 @@ def export_glb(coll, name, rigged=None, meta=True, empties=False):
     _no_weights(out, d)
     if rigged:
         slots_last.reorder(out)
+    if any(o.get("compact") for o in objs):
+        compact_glb.compact(out)
     if meta:
         md = out_dir() / "meta"
         md.mkdir(parents=True, exist_ok=True)

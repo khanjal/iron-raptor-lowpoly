@@ -39,6 +39,27 @@ const group = (name, y, ...children) => { const g = new THREE.Group(); g.name = 
   assert.deepEqual(v.parts.Car.meshes.map((m) => m.name), ['Shell'], 'a car without its doors');
 }
 
+// a shirt under a jacket: a choice that covers has the shirt shown by its tucked node, whichever of the two is chosen last
+{
+  const v = viewer();
+  v._applyLights = () => {};
+  const root = group('root', 0, ...['Shirt', 'ShirtTucked', 'Tee', 'TeeTucked', 'Coat', 'Vest'].map((name) => mesh(name)));
+  const seen = () => root.children.filter((o) => o.visible).map((o) => o.name);
+  v.options = {};
+  v._options(root, { options: [
+    { name: 'Top', default: 'Shirt', choices: [{ name: 'Shirt', node: 'Shirt', tucked: 'ShirtTucked' }, { name: 'Tee', node: 'Tee', tucked: 'TeeTucked' }] },
+    { name: 'Jacket', default: null, none: 'None', choices: [{ name: 'Coat', node: 'Coat', covers: true }, { name: 'Vest', node: 'Vest' }] }] });
+  assert.deepEqual(seen(), ['Shirt']);
+  v.setOption('Jacket', 'Coat');
+  assert.deepEqual(seen(), ['ShirtTucked', 'Coat']);
+  v.setOption('Top', 'Tee');
+  assert.deepEqual(seen(), ['TeeTucked', 'Coat']);
+  v.setOption('Jacket', 'Vest');
+  assert.deepEqual(seen(), ['Tee', 'Vest'], 'a vest covers no sleeves');
+  v.setOption('Jacket', null);
+  assert.deepEqual(seen(), ['Tee']);
+}
+
 // a part under another: opening it opens the other first, closing the other closes it first (a hinge past upright, a slide all the way)
 {
   for (const [kind, limit, clear] of [['slide', -2.75, 1], ['hinge', 160, 100 / 160]]) {

@@ -35,7 +35,23 @@ export function optionNodes(root, asset) {
     for (const [name, shown] of nodes) for (const node of shown) node.visible = name === g.default;
     groups.set(g.name, nodes);
   }
+  for (const c of choicesOf(asset)) if (c.tucked) root.getObjectByName(c.tucked).visible = false;
+  tuck(root, asset);
   return groups;
+}
+
+const choicesOf = (asset) => (asset.options || []).flatMap((g) => g.choices);
+
+// A shirt under a jacket: while a choice that `covers` is shown, one with a `tucked` node is shown by that (the little of it that is seen) and not by its own.
+function tuck(root, asset) {
+  const at = (name) => root.getObjectByName(name);
+  const covered = choicesOf(asset).some((c) => c.covers && at(c.node)?.visible);
+  for (const c of choicesOf(asset)) {
+    if (!c.tucked) continue;
+    const own = at(c.node), part = at(c.tucked), worn = own.visible || part.visible;
+    own.visible = worn && !covered;
+    part.visible = worn && covered;
+  }
 }
 
 // What the glass mirrors: soft slanting bright windows and dark gaps all the way round and from top to bottom, so some pane catches one from any side and a
@@ -470,7 +486,9 @@ export class Viewer {
   // ---- options ---------------------------------------------------------------------------------------------------------------------------
   // Groups of separate meshes of which one is shown at a time (the buck's antler sets: manifest `options`); the default choice first.
   _options(root, asset) {
-    for (const g of asset.options || []) this.options[g.name] = { nodes: optionNodes(root, { options: [g] }).get(g.name) };
+    for (const [name, nodes] of optionNodes(root, asset)) this.options[name] = { nodes };
+    this.tuck = () => tuck(root, asset);
+    this.tucked = Object.fromEntries((asset.options || []).map((g) => [g.name, g.choices.filter((c) => c.tucked).map((c) => root.getObjectByName(c.tucked))]));
   }
 
   // Show one choice of a group and hide the others; a name that is not a choice (null: the group's `none`, such as shed antlers) hides them all.
@@ -478,6 +496,8 @@ export class Viewer {
     const st = this.options[group];
     if (!st) return;
     for (const [name, shown] of st.nodes) for (const node of shown) node.visible = name === choice;
+    for (const node of this.tucked[group]) node.visible = false;
+    this.tuck();
     this._applyLights();
   }
 

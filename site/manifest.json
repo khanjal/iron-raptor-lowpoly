@@ -50634,6 +50634,3074 @@
    ]
   },
   {
+   "id": "GP_Wardrobe_ManBroad_01",
+   "name": "Wardrobe, broad man",
+   "type": "clothing/wardrobe/body",
+   "tags": [
+    "adult",
+    "as-drawn",
+    "blond-hair",
+    "blue-clothes",
+    "bright-clothes",
+    "broad",
+    "brown-hair",
+    "brown-skin",
+    "clothes",
+    "customize",
+    "dark-clothes",
+    "deep-skin",
+    "dress-up",
+    "earth-clothes",
+    "gray-hair",
+    "grey-hair",
+    "hair",
+    "human",
+    "jacket",
+    "man",
+    "new",
+    "office",
+    "outfit",
+    "pale-skin",
+    "pants",
+    "plus-size",
+    "red-hair",
+    "shirt",
+    "shoes",
+    "skirt",
+    "suit",
+    "tan-skin",
+    "wardrobe"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 3303,
+   "size": [
+    0.784,
+    1.855,
+    0.401
+   ],
+   "glb": "models/GP_Wardrobe_ManBroad_01.glb",
+   "thumb": "thumbs/GP_Wardrobe_ManBroad_01.png",
+   "parts": {},
+   "clips": [
+    "Idle",
+    "Walk",
+    "Sit"
+   ],
+   "gaits": {
+    "Walk": {
+     "speed": 1.72,
+     "seconds": 0.9
+    }
+   },
+   "variants": [
+    "GP_Wardrobe_Man_01",
+    "GP_Wardrobe_Woman_01",
+    "GP_Wardrobe_WomanBroad_01"
+   ],
+   "options": [
+    {
+     "name": "Hair",
+     "default": "Curls",
+     "none": "Bald",
+     "choices": [
+      {
+       "name": "Short",
+       "node": "Hair_Short"
+      },
+      {
+       "name": "Side part",
+       "node": "Hair_SidePart"
+      },
+      {
+       "name": "Swept back",
+       "node": "Hair_SweptBack"
+      },
+      {
+       "name": "Buzz cut",
+       "node": "Hair_BuzzCut"
+      },
+      {
+       "name": "Curls",
+       "node": "Hair_Curls"
+      },
+      {
+       "name": "Shag",
+       "node": "Hair_Shag"
+      },
+      {
+       "name": "Thinning",
+       "node": "Hair_Thinning"
+      },
+      {
+       "name": "Bob",
+       "node": "Hair_Bob"
+      },
+      {
+       "name": "Long",
+       "node": "Hair_Long"
+      },
+      {
+       "name": "Ponytail",
+       "node": "Hair_Ponytail"
+      },
+      {
+       "name": "Braid",
+       "node": "Hair_Braid"
+      }
+     ]
+    },
+    {
+     "name": "Top",
+     "default": "Flower shirt",
+     "none": null,
+     "choices": [
+      {
+       "name": "Dress shirt",
+       "node": "Top_DressShirt",
+       "tucked": "Top_DressShirt_Under"
+      },
+      {
+       "name": "Rolled sleeves",
+       "node": "Top_RolledSleeves",
+       "tucked": "Top_RolledSleeves_Under"
+      },
+      {
+       "name": "Flannel shirt",
+       "node": "Top_FlannelShirt",
+       "tucked": "Top_FlannelShirt_Under"
+      },
+      {
+       "name": "Polo",
+       "node": "Top_Polo",
+       "tucked": "Top_Polo_Under"
+      },
+      {
+       "name": "T-shirt",
+       "node": "Top_TShirt",
+       "tucked": "Top_TShirt_Under"
+      },
+      {
+       "name": "Striped jersey",
+       "node": "Top_StripedJersey",
+       "tucked": "Top_StripedJersey_Under"
+      },
+      {
+       "name": "Flower shirt",
+       "node": "Top_FlowerShirt",
+       "tucked": "Top_FlowerShirt_Under"
+      },
+      {
+       "name": "Turtleneck",
+       "node": "Top_Turtleneck",
+       "tucked": "Top_Turtleneck_Under"
+      },
+      {
+       "name": "V-neck sweater",
+       "node": "Top_VNeckSweater",
+       "tucked": "Top_VNeckSweater_Under"
+      },
+      {
+       "name": "Argyle vest",
+       "node": "Top_ArgyleVest",
+       "tucked": "Top_ArgyleVest_Under"
+      },
+      {
+       "name": "Festive sweater",
+       "node": "Top_FestiveSweater",
+       "tucked": "Top_FestiveSweater_Under"
+      },
+      {
+       "name": "Quarter zip",
+       "node": "Top_QuarterZip",
+       "tucked": "Top_QuarterZip_Under"
+      },
+      {
+       "name": "Hoodie",
+       "node": "Top_Hoodie"
+      },
+      {
+       "name": "Bow blouse",
+       "node": "Top_BowBlouse",
+       "tucked": "Top_BowBlouse_Under"
+      },
+      {
+       "name": "Day dress top",
+       "node": "Top_DayDressTop",
+       "tucked": "Top_DayDressTop_Under"
+      },
+      {
+       "name": "Wrap top",
+       "node": "Top_WrapTop",
+       "tucked": "Top_WrapTop_Under"
+      },
+      {
+       "name": "Pajama top",
+       "node": "Top_PajamaTop",
+       "tucked": "Top_PajamaTop_Under"
+      },
+      {
+       "name": "Coverall top",
+       "node": "Top_CoverallTop",
+       "tucked": "Top_CoverallTop_Under"
+      },
+      {
+       "name": "Creature suit top",
+       "node": "Top_CreatureSuitTop"
+      }
+     ]
+    },
+    {
+     "name": "Jacket",
+     "default": null,
+     "none": "None",
+     "choices": [
+      {
+       "name": "Suit jacket",
+       "node": "Outer_SuitJacket",
+       "covers": true
+      },
+      {
+       "name": "Blazer",
+       "node": "Outer_Blazer",
+       "covers": true
+      },
+      {
+       "name": "Long cardigan",
+       "node": "Outer_LongCardigan",
+       "covers": true
+      },
+      {
+       "name": "Fleece vest",
+       "node": "Outer_FleeceVest"
+      },
+      {
+       "name": "Puffer vest",
+       "node": "Outer_PufferVest"
+      },
+      {
+       "name": "Zip hoodie",
+       "node": "Outer_ZipHoodie",
+       "covers": true
+      },
+      {
+       "name": "Denim jacket",
+       "node": "Outer_DenimJacket",
+       "covers": true
+      },
+      {
+       "name": "Windbreaker",
+       "node": "Outer_Windbreaker",
+       "covers": true
+      }
+     ]
+    },
+    {
+     "name": "Bottoms",
+     "default": "Shorts",
+     "none": null,
+     "choices": [
+      {
+       "name": "Chinos",
+       "node": "Bottom_Chinos"
+      },
+      {
+       "name": "Jeans",
+       "node": "Bottom_Jeans"
+      },
+      {
+       "name": "Suit pants",
+       "node": "Bottom_SuitPants"
+      },
+      {
+       "name": "Cargo pants",
+       "node": "Bottom_CargoPants"
+      },
+      {
+       "name": "Wide-leg pants",
+       "node": "Bottom_WideLegPants"
+      },
+      {
+       "name": "Joggers",
+       "node": "Bottom_Joggers"
+      },
+      {
+       "name": "Shorts",
+       "node": "Bottom_Shorts"
+      },
+      {
+       "name": "Leggings",
+       "node": "Bottom_Leggings"
+      },
+      {
+       "name": "Pencil skirt",
+       "node": "Bottom_PencilSkirt"
+      },
+      {
+       "name": "Plaid skirt",
+       "node": "Bottom_PlaidSkirt"
+      },
+      {
+       "name": "Day dress skirt",
+       "node": "Bottom_DayDressSkirt"
+      },
+      {
+       "name": "Pajama bottoms",
+       "node": "Bottom_PajamaBottoms"
+      },
+      {
+       "name": "Coverall legs",
+       "node": "Bottom_CoverallLegs"
+      },
+      {
+       "name": "Creature suit legs",
+       "node": "Bottom_CreatureSuitLegs"
+      }
+     ]
+    },
+    {
+     "name": "Shoes",
+     "default": "Socks and sandals",
+     "none": null,
+     "choices": [
+      {
+       "name": "Dress shoes",
+       "node": "Shoes_DressShoes"
+      },
+      {
+       "name": "Loafers",
+       "node": "Shoes_Loafers"
+      },
+      {
+       "name": "Sneakers",
+       "node": "Shoes_Sneakers"
+      },
+      {
+       "name": "High tops",
+       "node": "Shoes_HighTops"
+      },
+      {
+       "name": "Chelsea boots",
+       "node": "Shoes_ChelseaBoots"
+      },
+      {
+       "name": "Ballet flats",
+       "node": "Shoes_BalletFlats"
+      },
+      {
+       "name": "Rain boots",
+       "node": "Shoes_RainBoots"
+      },
+      {
+       "name": "Socks",
+       "node": "Shoes_Socks"
+      },
+      {
+       "name": "Socks and sandals",
+       "node": "Shoes_SocksAndSandals"
+      },
+      {
+       "name": "Bunny slippers",
+       "node": "Shoes_BunnySlippers"
+      }
+     ]
+    },
+    {
+     "name": "Tie",
+     "default": null,
+     "none": "None",
+     "choices": [
+      {
+       "name": "Tie",
+       "node": "Tie_Tie"
+      }
+     ]
+    }
+   ],
+   "eyelids": {
+    "turn": 160.0,
+    "shift": 0.0
+   },
+   "paintable": [
+    {
+     "part": "Top",
+     "swatch": 68,
+     "hex": "#F2F2EE",
+     "with": [
+      86,
+      64,
+      50,
+      4,
+      62,
+      89,
+      90,
+      81,
+      57,
+      102,
+      76,
+      132,
+      66,
+      138,
+      7,
+      72,
+      146,
+      6
+     ]
+    },
+    {
+     "part": "Jacket",
+     "swatch": 15,
+     "hex": "#2E2E32",
+     "with": [
+      20,
+      96,
+      3,
+      124,
+      19,
+      40,
+      78
+     ]
+    },
+    {
+     "part": "Pants",
+     "swatch": 21,
+     "hex": "#B79A6A",
+     "with": [
+      12,
+      150,
+      56,
+      58,
+      65,
+      63,
+      157,
+      144,
+      91,
+      28,
+      87,
+      147,
+      149
+     ]
+    },
+    {
+     "part": "Shoes",
+     "swatch": 140,
+     "hex": "#1B1B1E",
+     "with": [
+      139,
+      108,
+      75,
+      51,
+      123,
+      39,
+      127,
+      18,
+      16
+     ]
+    },
+    {
+     "part": "Skin",
+     "swatch": 11,
+     "hex": "#D9A98B"
+    },
+    {
+     "part": "Hair",
+     "swatch": 29,
+     "hex": "#1F1A17"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As drawn",
+     "hex": "#F2F2EE",
+     "swap": {}
+    },
+    {
+     "name": "Pale skin",
+     "hex": "#F0C9B0",
+     "swap": {
+      "11": "#F0C9B0"
+     }
+    },
+    {
+     "name": "Tan skin",
+     "hex": "#C58C65",
+     "swap": {
+      "11": "#C58C65"
+     }
+    },
+    {
+     "name": "Brown skin",
+     "hex": "#8D5A3B",
+     "swap": {
+      "11": "#8D5A3B"
+     }
+    },
+    {
+     "name": "Deep skin",
+     "hex": "#5C3A28",
+     "swap": {
+      "11": "#5C3A28"
+     }
+    },
+    {
+     "name": "Brown hair",
+     "hex": "#4A3322",
+     "swap": {
+      "29": "#4A3322"
+     }
+    },
+    {
+     "name": "Blond hair",
+     "hex": "#C9A25A",
+     "swap": {
+      "29": "#C9A25A"
+     }
+    },
+    {
+     "name": "Red hair",
+     "hex": "#9A5A3A",
+     "swap": {
+      "29": "#9A5A3A"
+     }
+    },
+    {
+     "name": "Gray hair",
+     "hex": "#B9B6B0",
+     "swap": {
+      "29": "#B9B6B0"
+     }
+    },
+    {
+     "name": "Earth clothes",
+     "hex": "#7A6A42",
+     "swap": {
+      "68": "#7A6A42",
+      "86": "#7A6A42",
+      "64": "#7A6A42",
+      "50": "#7A6A42",
+      "4": "#7A6A42",
+      "62": "#7A6A42",
+      "89": "#7A6A42",
+      "90": "#7A6A42",
+      "81": "#7A6A42",
+      "57": "#7A6A42",
+      "102": "#7A6A42",
+      "76": "#7A6A42",
+      "132": "#7A6A42",
+      "66": "#7A6A42",
+      "138": "#7A6A42",
+      "7": "#7A6A42",
+      "72": "#7A6A42",
+      "146": "#7A6A42",
+      "6": "#7A6A42",
+      "15": "#C9A25A",
+      "20": "#C9A25A",
+      "96": "#C9A25A",
+      "3": "#C9A25A",
+      "124": "#C9A25A",
+      "19": "#C9A25A",
+      "40": "#C9A25A",
+      "78": "#C9A25A",
+      "21": "#4A3322",
+      "12": "#4A3322",
+      "150": "#4A3322",
+      "56": "#4A3322",
+      "58": "#4A3322",
+      "65": "#4A3322",
+      "63": "#4A3322",
+      "157": "#4A3322",
+      "144": "#4A3322",
+      "91": "#4A3322",
+      "28": "#4A3322",
+      "87": "#4A3322",
+      "147": "#4A3322",
+      "149": "#4A3322",
+      "140": "#2E2420",
+      "139": "#2E2420",
+      "108": "#2E2420",
+      "75": "#2E2420",
+      "51": "#2E2420",
+      "123": "#2E2420",
+      "39": "#2E2420",
+      "127": "#2E2420",
+      "18": "#2E2420",
+      "16": "#2E2420"
+     }
+    },
+    {
+     "name": "Blue clothes",
+     "hex": "#3F5F8C",
+     "swap": {
+      "68": "#3F5F8C",
+      "86": "#3F5F8C",
+      "64": "#3F5F8C",
+      "50": "#3F5F8C",
+      "4": "#3F5F8C",
+      "62": "#3F5F8C",
+      "89": "#3F5F8C",
+      "90": "#3F5F8C",
+      "81": "#3F5F8C",
+      "57": "#3F5F8C",
+      "102": "#3F5F8C",
+      "76": "#3F5F8C",
+      "132": "#3F5F8C",
+      "66": "#3F5F8C",
+      "138": "#3F5F8C",
+      "7": "#3F5F8C",
+      "72": "#3F5F8C",
+      "146": "#3F5F8C",
+      "6": "#3F5F8C",
+      "15": "#A9B5C4",
+      "20": "#A9B5C4",
+      "96": "#A9B5C4",
+      "3": "#A9B5C4",
+      "124": "#A9B5C4",
+      "19": "#A9B5C4",
+      "40": "#A9B5C4",
+      "78": "#A9B5C4",
+      "21": "#2B3A55",
+      "12": "#2B3A55",
+      "150": "#2B3A55",
+      "56": "#2B3A55",
+      "58": "#2B3A55",
+      "65": "#2B3A55",
+      "63": "#2B3A55",
+      "157": "#2B3A55",
+      "144": "#2B3A55",
+      "91": "#2B3A55",
+      "28": "#2B3A55",
+      "87": "#2B3A55",
+      "147": "#2B3A55",
+      "149": "#2B3A55",
+      "140": "#1B1B1E",
+      "139": "#1B1B1E",
+      "108": "#1B1B1E",
+      "75": "#1B1B1E",
+      "51": "#1B1B1E",
+      "123": "#1B1B1E",
+      "39": "#1B1B1E",
+      "127": "#1B1B1E",
+      "18": "#1B1B1E",
+      "16": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Dark clothes",
+     "hex": "#2E2E32",
+     "swap": {
+      "68": "#2E2E32",
+      "86": "#2E2E32",
+      "64": "#2E2E32",
+      "50": "#2E2E32",
+      "4": "#2E2E32",
+      "62": "#2E2E32",
+      "89": "#2E2E32",
+      "90": "#2E2E32",
+      "81": "#2E2E32",
+      "57": "#2E2E32",
+      "102": "#2E2E32",
+      "76": "#2E2E32",
+      "132": "#2E2E32",
+      "66": "#2E2E32",
+      "138": "#2E2E32",
+      "7": "#2E2E32",
+      "72": "#2E2E32",
+      "146": "#2E2E32",
+      "6": "#2E2E32",
+      "15": "#5A5F66",
+      "20": "#5A5F66",
+      "96": "#5A5F66",
+      "3": "#5A5F66",
+      "124": "#5A5F66",
+      "19": "#5A5F66",
+      "40": "#5A5F66",
+      "78": "#5A5F66",
+      "21": "#1B1B1E",
+      "12": "#1B1B1E",
+      "150": "#1B1B1E",
+      "56": "#1B1B1E",
+      "58": "#1B1B1E",
+      "65": "#1B1B1E",
+      "63": "#1B1B1E",
+      "157": "#1B1B1E",
+      "144": "#1B1B1E",
+      "91": "#1B1B1E",
+      "28": "#1B1B1E",
+      "87": "#1B1B1E",
+      "147": "#1B1B1E",
+      "149": "#1B1B1E",
+      "140": "#1B1B1E",
+      "139": "#1B1B1E",
+      "108": "#1B1B1E",
+      "75": "#1B1B1E",
+      "51": "#1B1B1E",
+      "123": "#1B1B1E",
+      "39": "#1B1B1E",
+      "127": "#1B1B1E",
+      "18": "#1B1B1E",
+      "16": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Bright clothes",
+     "hex": "#B8443B",
+     "swap": {
+      "68": "#B8443B",
+      "86": "#B8443B",
+      "64": "#B8443B",
+      "50": "#B8443B",
+      "4": "#B8443B",
+      "62": "#B8443B",
+      "89": "#B8443B",
+      "90": "#B8443B",
+      "81": "#B8443B",
+      "57": "#B8443B",
+      "102": "#B8443B",
+      "76": "#B8443B",
+      "132": "#B8443B",
+      "66": "#B8443B",
+      "138": "#B8443B",
+      "7": "#B8443B",
+      "72": "#B8443B",
+      "146": "#B8443B",
+      "6": "#B8443B",
+      "15": "#E0B83A",
+      "20": "#E0B83A",
+      "96": "#E0B83A",
+      "3": "#E0B83A",
+      "124": "#E0B83A",
+      "19": "#E0B83A",
+      "40": "#E0B83A",
+      "78": "#E0B83A",
+      "21": "#E9DCC0",
+      "12": "#E9DCC0",
+      "150": "#E9DCC0",
+      "56": "#E9DCC0",
+      "58": "#E9DCC0",
+      "65": "#E9DCC0",
+      "63": "#E9DCC0",
+      "157": "#E9DCC0",
+      "144": "#E9DCC0",
+      "91": "#E9DCC0",
+      "28": "#E9DCC0",
+      "87": "#E9DCC0",
+      "147": "#E9DCC0",
+      "149": "#E9DCC0",
+      "140": "#4A3322",
+      "139": "#4A3322",
+      "108": "#4A3322",
+      "75": "#4A3322",
+      "51": "#4A3322",
+      "123": "#4A3322",
+      "39": "#4A3322",
+      "127": "#4A3322",
+      "18": "#4A3322",
+      "16": "#4A3322"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GP_Wardrobe_Man_01",
+   "name": "Wardrobe, man",
+   "type": "clothing/wardrobe/body",
+   "tags": [
+    "adult",
+    "as-drawn",
+    "blond-hair",
+    "blue-clothes",
+    "bright-clothes",
+    "brown-hair",
+    "brown-skin",
+    "clothes",
+    "customize",
+    "dark-clothes",
+    "deep-skin",
+    "dress-up",
+    "earth-clothes",
+    "gray-hair",
+    "grey-hair",
+    "hair",
+    "human",
+    "jacket",
+    "man",
+    "new",
+    "office",
+    "outfit",
+    "pale-skin",
+    "pants",
+    "red-hair",
+    "shirt",
+    "shoes",
+    "skirt",
+    "suit",
+    "tan-skin",
+    "wardrobe"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 3122,
+   "size": [
+    0.765,
+    1.813,
+    0.293
+   ],
+   "glb": "models/GP_Wardrobe_Man_01.glb",
+   "thumb": "thumbs/GP_Wardrobe_Man_01.png",
+   "parts": {},
+   "clips": [
+    "Idle",
+    "Walk",
+    "Sit"
+   ],
+   "gaits": {
+    "Walk": {
+     "speed": 1.68,
+     "seconds": 0.9
+    }
+   },
+   "variants": [
+    "GP_Wardrobe_Woman_01",
+    "GP_Wardrobe_ManBroad_01",
+    "GP_Wardrobe_WomanBroad_01"
+   ],
+   "options": [
+    {
+     "name": "Hair",
+     "default": "Side part",
+     "none": "Bald",
+     "choices": [
+      {
+       "name": "Short",
+       "node": "Hair_Short"
+      },
+      {
+       "name": "Side part",
+       "node": "Hair_SidePart"
+      },
+      {
+       "name": "Swept back",
+       "node": "Hair_SweptBack"
+      },
+      {
+       "name": "Buzz cut",
+       "node": "Hair_BuzzCut"
+      },
+      {
+       "name": "Curls",
+       "node": "Hair_Curls"
+      },
+      {
+       "name": "Shag",
+       "node": "Hair_Shag"
+      },
+      {
+       "name": "Thinning",
+       "node": "Hair_Thinning"
+      },
+      {
+       "name": "Bob",
+       "node": "Hair_Bob"
+      },
+      {
+       "name": "Long",
+       "node": "Hair_Long"
+      },
+      {
+       "name": "Ponytail",
+       "node": "Hair_Ponytail"
+      },
+      {
+       "name": "Braid",
+       "node": "Hair_Braid"
+      }
+     ]
+    },
+    {
+     "name": "Top",
+     "default": "Dress shirt",
+     "none": null,
+     "choices": [
+      {
+       "name": "Dress shirt",
+       "node": "Top_DressShirt",
+       "tucked": "Top_DressShirt_Under"
+      },
+      {
+       "name": "Rolled sleeves",
+       "node": "Top_RolledSleeves",
+       "tucked": "Top_RolledSleeves_Under"
+      },
+      {
+       "name": "Flannel shirt",
+       "node": "Top_FlannelShirt",
+       "tucked": "Top_FlannelShirt_Under"
+      },
+      {
+       "name": "Polo",
+       "node": "Top_Polo",
+       "tucked": "Top_Polo_Under"
+      },
+      {
+       "name": "T-shirt",
+       "node": "Top_TShirt",
+       "tucked": "Top_TShirt_Under"
+      },
+      {
+       "name": "Striped jersey",
+       "node": "Top_StripedJersey",
+       "tucked": "Top_StripedJersey_Under"
+      },
+      {
+       "name": "Flower shirt",
+       "node": "Top_FlowerShirt",
+       "tucked": "Top_FlowerShirt_Under"
+      },
+      {
+       "name": "Turtleneck",
+       "node": "Top_Turtleneck",
+       "tucked": "Top_Turtleneck_Under"
+      },
+      {
+       "name": "V-neck sweater",
+       "node": "Top_VNeckSweater",
+       "tucked": "Top_VNeckSweater_Under"
+      },
+      {
+       "name": "Argyle vest",
+       "node": "Top_ArgyleVest",
+       "tucked": "Top_ArgyleVest_Under"
+      },
+      {
+       "name": "Festive sweater",
+       "node": "Top_FestiveSweater",
+       "tucked": "Top_FestiveSweater_Under"
+      },
+      {
+       "name": "Quarter zip",
+       "node": "Top_QuarterZip",
+       "tucked": "Top_QuarterZip_Under"
+      },
+      {
+       "name": "Hoodie",
+       "node": "Top_Hoodie"
+      },
+      {
+       "name": "Bow blouse",
+       "node": "Top_BowBlouse",
+       "tucked": "Top_BowBlouse_Under"
+      },
+      {
+       "name": "Day dress top",
+       "node": "Top_DayDressTop",
+       "tucked": "Top_DayDressTop_Under"
+      },
+      {
+       "name": "Wrap top",
+       "node": "Top_WrapTop",
+       "tucked": "Top_WrapTop_Under"
+      },
+      {
+       "name": "Pajama top",
+       "node": "Top_PajamaTop",
+       "tucked": "Top_PajamaTop_Under"
+      },
+      {
+       "name": "Coverall top",
+       "node": "Top_CoverallTop",
+       "tucked": "Top_CoverallTop_Under"
+      },
+      {
+       "name": "Creature suit top",
+       "node": "Top_CreatureSuitTop"
+      }
+     ]
+    },
+    {
+     "name": "Jacket",
+     "default": null,
+     "none": "None",
+     "choices": [
+      {
+       "name": "Suit jacket",
+       "node": "Outer_SuitJacket",
+       "covers": true
+      },
+      {
+       "name": "Blazer",
+       "node": "Outer_Blazer",
+       "covers": true
+      },
+      {
+       "name": "Long cardigan",
+       "node": "Outer_LongCardigan",
+       "covers": true
+      },
+      {
+       "name": "Fleece vest",
+       "node": "Outer_FleeceVest"
+      },
+      {
+       "name": "Puffer vest",
+       "node": "Outer_PufferVest"
+      },
+      {
+       "name": "Zip hoodie",
+       "node": "Outer_ZipHoodie",
+       "covers": true
+      },
+      {
+       "name": "Denim jacket",
+       "node": "Outer_DenimJacket",
+       "covers": true
+      },
+      {
+       "name": "Windbreaker",
+       "node": "Outer_Windbreaker",
+       "covers": true
+      }
+     ]
+    },
+    {
+     "name": "Bottoms",
+     "default": "Chinos",
+     "none": null,
+     "choices": [
+      {
+       "name": "Chinos",
+       "node": "Bottom_Chinos"
+      },
+      {
+       "name": "Jeans",
+       "node": "Bottom_Jeans"
+      },
+      {
+       "name": "Suit pants",
+       "node": "Bottom_SuitPants"
+      },
+      {
+       "name": "Cargo pants",
+       "node": "Bottom_CargoPants"
+      },
+      {
+       "name": "Wide-leg pants",
+       "node": "Bottom_WideLegPants"
+      },
+      {
+       "name": "Joggers",
+       "node": "Bottom_Joggers"
+      },
+      {
+       "name": "Shorts",
+       "node": "Bottom_Shorts"
+      },
+      {
+       "name": "Leggings",
+       "node": "Bottom_Leggings"
+      },
+      {
+       "name": "Pencil skirt",
+       "node": "Bottom_PencilSkirt"
+      },
+      {
+       "name": "Plaid skirt",
+       "node": "Bottom_PlaidSkirt"
+      },
+      {
+       "name": "Day dress skirt",
+       "node": "Bottom_DayDressSkirt"
+      },
+      {
+       "name": "Pajama bottoms",
+       "node": "Bottom_PajamaBottoms"
+      },
+      {
+       "name": "Coverall legs",
+       "node": "Bottom_CoverallLegs"
+      },
+      {
+       "name": "Creature suit legs",
+       "node": "Bottom_CreatureSuitLegs"
+      }
+     ]
+    },
+    {
+     "name": "Shoes",
+     "default": "Loafers",
+     "none": null,
+     "choices": [
+      {
+       "name": "Dress shoes",
+       "node": "Shoes_DressShoes"
+      },
+      {
+       "name": "Loafers",
+       "node": "Shoes_Loafers"
+      },
+      {
+       "name": "Sneakers",
+       "node": "Shoes_Sneakers"
+      },
+      {
+       "name": "High tops",
+       "node": "Shoes_HighTops"
+      },
+      {
+       "name": "Chelsea boots",
+       "node": "Shoes_ChelseaBoots"
+      },
+      {
+       "name": "Ballet flats",
+       "node": "Shoes_BalletFlats"
+      },
+      {
+       "name": "Rain boots",
+       "node": "Shoes_RainBoots"
+      },
+      {
+       "name": "Socks",
+       "node": "Shoes_Socks"
+      },
+      {
+       "name": "Socks and sandals",
+       "node": "Shoes_SocksAndSandals"
+      },
+      {
+       "name": "Bunny slippers",
+       "node": "Shoes_BunnySlippers"
+      }
+     ]
+    },
+    {
+     "name": "Tie",
+     "default": "Tie",
+     "none": "None",
+     "choices": [
+      {
+       "name": "Tie",
+       "node": "Tie_Tie"
+      }
+     ]
+    }
+   ],
+   "eyelids": {
+    "turn": 160.0,
+    "shift": 0.0
+   },
+   "paintable": [
+    {
+     "part": "Top",
+     "swatch": 68,
+     "hex": "#F2F2EE",
+     "with": [
+      86,
+      64,
+      50,
+      4,
+      62,
+      89,
+      90,
+      81,
+      57,
+      102,
+      76,
+      132,
+      66,
+      138,
+      7,
+      72,
+      146,
+      6
+     ]
+    },
+    {
+     "part": "Jacket",
+     "swatch": 15,
+     "hex": "#2E2E32",
+     "with": [
+      20,
+      96,
+      3,
+      124,
+      19,
+      40,
+      78
+     ]
+    },
+    {
+     "part": "Pants",
+     "swatch": 21,
+     "hex": "#B79A6A",
+     "with": [
+      12,
+      150,
+      56,
+      58,
+      65,
+      63,
+      157,
+      144,
+      91,
+      28,
+      87,
+      147,
+      149
+     ]
+    },
+    {
+     "part": "Shoes",
+     "swatch": 140,
+     "hex": "#1B1B1E",
+     "with": [
+      139,
+      108,
+      75,
+      51,
+      123,
+      39,
+      127,
+      18,
+      16
+     ]
+    },
+    {
+     "part": "Skin",
+     "swatch": 11,
+     "hex": "#D9A98B"
+    },
+    {
+     "part": "Hair",
+     "swatch": 29,
+     "hex": "#1F1A17"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As drawn",
+     "hex": "#F2F2EE",
+     "swap": {}
+    },
+    {
+     "name": "Pale skin",
+     "hex": "#F0C9B0",
+     "swap": {
+      "11": "#F0C9B0"
+     }
+    },
+    {
+     "name": "Tan skin",
+     "hex": "#C58C65",
+     "swap": {
+      "11": "#C58C65"
+     }
+    },
+    {
+     "name": "Brown skin",
+     "hex": "#8D5A3B",
+     "swap": {
+      "11": "#8D5A3B"
+     }
+    },
+    {
+     "name": "Deep skin",
+     "hex": "#5C3A28",
+     "swap": {
+      "11": "#5C3A28"
+     }
+    },
+    {
+     "name": "Brown hair",
+     "hex": "#4A3322",
+     "swap": {
+      "29": "#4A3322"
+     }
+    },
+    {
+     "name": "Blond hair",
+     "hex": "#C9A25A",
+     "swap": {
+      "29": "#C9A25A"
+     }
+    },
+    {
+     "name": "Red hair",
+     "hex": "#9A5A3A",
+     "swap": {
+      "29": "#9A5A3A"
+     }
+    },
+    {
+     "name": "Gray hair",
+     "hex": "#B9B6B0",
+     "swap": {
+      "29": "#B9B6B0"
+     }
+    },
+    {
+     "name": "Earth clothes",
+     "hex": "#7A6A42",
+     "swap": {
+      "68": "#7A6A42",
+      "86": "#7A6A42",
+      "64": "#7A6A42",
+      "50": "#7A6A42",
+      "4": "#7A6A42",
+      "62": "#7A6A42",
+      "89": "#7A6A42",
+      "90": "#7A6A42",
+      "81": "#7A6A42",
+      "57": "#7A6A42",
+      "102": "#7A6A42",
+      "76": "#7A6A42",
+      "132": "#7A6A42",
+      "66": "#7A6A42",
+      "138": "#7A6A42",
+      "7": "#7A6A42",
+      "72": "#7A6A42",
+      "146": "#7A6A42",
+      "6": "#7A6A42",
+      "15": "#C9A25A",
+      "20": "#C9A25A",
+      "96": "#C9A25A",
+      "3": "#C9A25A",
+      "124": "#C9A25A",
+      "19": "#C9A25A",
+      "40": "#C9A25A",
+      "78": "#C9A25A",
+      "21": "#4A3322",
+      "12": "#4A3322",
+      "150": "#4A3322",
+      "56": "#4A3322",
+      "58": "#4A3322",
+      "65": "#4A3322",
+      "63": "#4A3322",
+      "157": "#4A3322",
+      "144": "#4A3322",
+      "91": "#4A3322",
+      "28": "#4A3322",
+      "87": "#4A3322",
+      "147": "#4A3322",
+      "149": "#4A3322",
+      "140": "#2E2420",
+      "139": "#2E2420",
+      "108": "#2E2420",
+      "75": "#2E2420",
+      "51": "#2E2420",
+      "123": "#2E2420",
+      "39": "#2E2420",
+      "127": "#2E2420",
+      "18": "#2E2420",
+      "16": "#2E2420"
+     }
+    },
+    {
+     "name": "Blue clothes",
+     "hex": "#3F5F8C",
+     "swap": {
+      "68": "#3F5F8C",
+      "86": "#3F5F8C",
+      "64": "#3F5F8C",
+      "50": "#3F5F8C",
+      "4": "#3F5F8C",
+      "62": "#3F5F8C",
+      "89": "#3F5F8C",
+      "90": "#3F5F8C",
+      "81": "#3F5F8C",
+      "57": "#3F5F8C",
+      "102": "#3F5F8C",
+      "76": "#3F5F8C",
+      "132": "#3F5F8C",
+      "66": "#3F5F8C",
+      "138": "#3F5F8C",
+      "7": "#3F5F8C",
+      "72": "#3F5F8C",
+      "146": "#3F5F8C",
+      "6": "#3F5F8C",
+      "15": "#A9B5C4",
+      "20": "#A9B5C4",
+      "96": "#A9B5C4",
+      "3": "#A9B5C4",
+      "124": "#A9B5C4",
+      "19": "#A9B5C4",
+      "40": "#A9B5C4",
+      "78": "#A9B5C4",
+      "21": "#2B3A55",
+      "12": "#2B3A55",
+      "150": "#2B3A55",
+      "56": "#2B3A55",
+      "58": "#2B3A55",
+      "65": "#2B3A55",
+      "63": "#2B3A55",
+      "157": "#2B3A55",
+      "144": "#2B3A55",
+      "91": "#2B3A55",
+      "28": "#2B3A55",
+      "87": "#2B3A55",
+      "147": "#2B3A55",
+      "149": "#2B3A55",
+      "140": "#1B1B1E",
+      "139": "#1B1B1E",
+      "108": "#1B1B1E",
+      "75": "#1B1B1E",
+      "51": "#1B1B1E",
+      "123": "#1B1B1E",
+      "39": "#1B1B1E",
+      "127": "#1B1B1E",
+      "18": "#1B1B1E",
+      "16": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Dark clothes",
+     "hex": "#2E2E32",
+     "swap": {
+      "68": "#2E2E32",
+      "86": "#2E2E32",
+      "64": "#2E2E32",
+      "50": "#2E2E32",
+      "4": "#2E2E32",
+      "62": "#2E2E32",
+      "89": "#2E2E32",
+      "90": "#2E2E32",
+      "81": "#2E2E32",
+      "57": "#2E2E32",
+      "102": "#2E2E32",
+      "76": "#2E2E32",
+      "132": "#2E2E32",
+      "66": "#2E2E32",
+      "138": "#2E2E32",
+      "7": "#2E2E32",
+      "72": "#2E2E32",
+      "146": "#2E2E32",
+      "6": "#2E2E32",
+      "15": "#5A5F66",
+      "20": "#5A5F66",
+      "96": "#5A5F66",
+      "3": "#5A5F66",
+      "124": "#5A5F66",
+      "19": "#5A5F66",
+      "40": "#5A5F66",
+      "78": "#5A5F66",
+      "21": "#1B1B1E",
+      "12": "#1B1B1E",
+      "150": "#1B1B1E",
+      "56": "#1B1B1E",
+      "58": "#1B1B1E",
+      "65": "#1B1B1E",
+      "63": "#1B1B1E",
+      "157": "#1B1B1E",
+      "144": "#1B1B1E",
+      "91": "#1B1B1E",
+      "28": "#1B1B1E",
+      "87": "#1B1B1E",
+      "147": "#1B1B1E",
+      "149": "#1B1B1E",
+      "140": "#1B1B1E",
+      "139": "#1B1B1E",
+      "108": "#1B1B1E",
+      "75": "#1B1B1E",
+      "51": "#1B1B1E",
+      "123": "#1B1B1E",
+      "39": "#1B1B1E",
+      "127": "#1B1B1E",
+      "18": "#1B1B1E",
+      "16": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Bright clothes",
+     "hex": "#B8443B",
+     "swap": {
+      "68": "#B8443B",
+      "86": "#B8443B",
+      "64": "#B8443B",
+      "50": "#B8443B",
+      "4": "#B8443B",
+      "62": "#B8443B",
+      "89": "#B8443B",
+      "90": "#B8443B",
+      "81": "#B8443B",
+      "57": "#B8443B",
+      "102": "#B8443B",
+      "76": "#B8443B",
+      "132": "#B8443B",
+      "66": "#B8443B",
+      "138": "#B8443B",
+      "7": "#B8443B",
+      "72": "#B8443B",
+      "146": "#B8443B",
+      "6": "#B8443B",
+      "15": "#E0B83A",
+      "20": "#E0B83A",
+      "96": "#E0B83A",
+      "3": "#E0B83A",
+      "124": "#E0B83A",
+      "19": "#E0B83A",
+      "40": "#E0B83A",
+      "78": "#E0B83A",
+      "21": "#E9DCC0",
+      "12": "#E9DCC0",
+      "150": "#E9DCC0",
+      "56": "#E9DCC0",
+      "58": "#E9DCC0",
+      "65": "#E9DCC0",
+      "63": "#E9DCC0",
+      "157": "#E9DCC0",
+      "144": "#E9DCC0",
+      "91": "#E9DCC0",
+      "28": "#E9DCC0",
+      "87": "#E9DCC0",
+      "147": "#E9DCC0",
+      "149": "#E9DCC0",
+      "140": "#4A3322",
+      "139": "#4A3322",
+      "108": "#4A3322",
+      "75": "#4A3322",
+      "51": "#4A3322",
+      "123": "#4A3322",
+      "39": "#4A3322",
+      "127": "#4A3322",
+      "18": "#4A3322",
+      "16": "#4A3322"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GP_Wardrobe_WomanBroad_01",
+   "name": "Wardrobe, broad woman",
+   "type": "clothing/wardrobe/body",
+   "tags": [
+    "adult",
+    "as-drawn",
+    "blond-hair",
+    "blue-clothes",
+    "bright-clothes",
+    "broad",
+    "brown-hair",
+    "brown-skin",
+    "clothes",
+    "customize",
+    "dark-clothes",
+    "deep-skin",
+    "dress-up",
+    "earth-clothes",
+    "gray-hair",
+    "grey-hair",
+    "hair",
+    "human",
+    "jacket",
+    "new",
+    "office",
+    "outfit",
+    "pale-skin",
+    "pants",
+    "plus-size",
+    "red-hair",
+    "shirt",
+    "shoes",
+    "skirt",
+    "suit",
+    "tan-skin",
+    "wardrobe",
+    "woman"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 3420,
+   "size": [
+    0.716,
+    1.68,
+    0.394
+   ],
+   "glb": "models/GP_Wardrobe_WomanBroad_01.glb",
+   "thumb": "thumbs/GP_Wardrobe_WomanBroad_01.png",
+   "parts": {},
+   "clips": [
+    "Idle",
+    "Walk",
+    "Sit"
+   ],
+   "gaits": {
+    "Walk": {
+     "speed": 1.57,
+     "seconds": 0.9
+    }
+   },
+   "variants": [
+    "GP_Wardrobe_Man_01",
+    "GP_Wardrobe_Woman_01",
+    "GP_Wardrobe_ManBroad_01"
+   ],
+   "options": [
+    {
+     "name": "Hair",
+     "default": "Braid",
+     "none": "Bald",
+     "choices": [
+      {
+       "name": "Short",
+       "node": "Hair_Short"
+      },
+      {
+       "name": "Side part",
+       "node": "Hair_SidePart"
+      },
+      {
+       "name": "Swept back",
+       "node": "Hair_SweptBack"
+      },
+      {
+       "name": "Buzz cut",
+       "node": "Hair_BuzzCut"
+      },
+      {
+       "name": "Curls",
+       "node": "Hair_Curls"
+      },
+      {
+       "name": "Shag",
+       "node": "Hair_Shag"
+      },
+      {
+       "name": "Thinning",
+       "node": "Hair_Thinning"
+      },
+      {
+       "name": "Bob",
+       "node": "Hair_Bob"
+      },
+      {
+       "name": "Long",
+       "node": "Hair_Long"
+      },
+      {
+       "name": "Ponytail",
+       "node": "Hair_Ponytail"
+      },
+      {
+       "name": "Braid",
+       "node": "Hair_Braid"
+      }
+     ]
+    },
+    {
+     "name": "Top",
+     "default": "Day dress top",
+     "none": null,
+     "choices": [
+      {
+       "name": "Dress shirt",
+       "node": "Top_DressShirt",
+       "tucked": "Top_DressShirt_Under"
+      },
+      {
+       "name": "Rolled sleeves",
+       "node": "Top_RolledSleeves",
+       "tucked": "Top_RolledSleeves_Under"
+      },
+      {
+       "name": "Flannel shirt",
+       "node": "Top_FlannelShirt",
+       "tucked": "Top_FlannelShirt_Under"
+      },
+      {
+       "name": "Polo",
+       "node": "Top_Polo",
+       "tucked": "Top_Polo_Under"
+      },
+      {
+       "name": "T-shirt",
+       "node": "Top_TShirt",
+       "tucked": "Top_TShirt_Under"
+      },
+      {
+       "name": "Striped jersey",
+       "node": "Top_StripedJersey",
+       "tucked": "Top_StripedJersey_Under"
+      },
+      {
+       "name": "Flower shirt",
+       "node": "Top_FlowerShirt",
+       "tucked": "Top_FlowerShirt_Under"
+      },
+      {
+       "name": "Turtleneck",
+       "node": "Top_Turtleneck",
+       "tucked": "Top_Turtleneck_Under"
+      },
+      {
+       "name": "V-neck sweater",
+       "node": "Top_VNeckSweater",
+       "tucked": "Top_VNeckSweater_Under"
+      },
+      {
+       "name": "Argyle vest",
+       "node": "Top_ArgyleVest",
+       "tucked": "Top_ArgyleVest_Under"
+      },
+      {
+       "name": "Festive sweater",
+       "node": "Top_FestiveSweater",
+       "tucked": "Top_FestiveSweater_Under"
+      },
+      {
+       "name": "Quarter zip",
+       "node": "Top_QuarterZip",
+       "tucked": "Top_QuarterZip_Under"
+      },
+      {
+       "name": "Hoodie",
+       "node": "Top_Hoodie"
+      },
+      {
+       "name": "Bow blouse",
+       "node": "Top_BowBlouse",
+       "tucked": "Top_BowBlouse_Under"
+      },
+      {
+       "name": "Day dress top",
+       "node": "Top_DayDressTop",
+       "tucked": "Top_DayDressTop_Under"
+      },
+      {
+       "name": "Wrap top",
+       "node": "Top_WrapTop",
+       "tucked": "Top_WrapTop_Under"
+      },
+      {
+       "name": "Pajama top",
+       "node": "Top_PajamaTop",
+       "tucked": "Top_PajamaTop_Under"
+      },
+      {
+       "name": "Coverall top",
+       "node": "Top_CoverallTop",
+       "tucked": "Top_CoverallTop_Under"
+      },
+      {
+       "name": "Creature suit top",
+       "node": "Top_CreatureSuitTop"
+      }
+     ]
+    },
+    {
+     "name": "Jacket",
+     "default": null,
+     "none": "None",
+     "choices": [
+      {
+       "name": "Suit jacket",
+       "node": "Outer_SuitJacket",
+       "covers": true
+      },
+      {
+       "name": "Blazer",
+       "node": "Outer_Blazer",
+       "covers": true
+      },
+      {
+       "name": "Long cardigan",
+       "node": "Outer_LongCardigan",
+       "covers": true
+      },
+      {
+       "name": "Fleece vest",
+       "node": "Outer_FleeceVest"
+      },
+      {
+       "name": "Puffer vest",
+       "node": "Outer_PufferVest"
+      },
+      {
+       "name": "Zip hoodie",
+       "node": "Outer_ZipHoodie",
+       "covers": true
+      },
+      {
+       "name": "Denim jacket",
+       "node": "Outer_DenimJacket",
+       "covers": true
+      },
+      {
+       "name": "Windbreaker",
+       "node": "Outer_Windbreaker",
+       "covers": true
+      }
+     ]
+    },
+    {
+     "name": "Bottoms",
+     "default": "Day dress skirt",
+     "none": null,
+     "choices": [
+      {
+       "name": "Chinos",
+       "node": "Bottom_Chinos"
+      },
+      {
+       "name": "Jeans",
+       "node": "Bottom_Jeans"
+      },
+      {
+       "name": "Suit pants",
+       "node": "Bottom_SuitPants"
+      },
+      {
+       "name": "Cargo pants",
+       "node": "Bottom_CargoPants"
+      },
+      {
+       "name": "Wide-leg pants",
+       "node": "Bottom_WideLegPants"
+      },
+      {
+       "name": "Joggers",
+       "node": "Bottom_Joggers"
+      },
+      {
+       "name": "Shorts",
+       "node": "Bottom_Shorts"
+      },
+      {
+       "name": "Leggings",
+       "node": "Bottom_Leggings"
+      },
+      {
+       "name": "Pencil skirt",
+       "node": "Bottom_PencilSkirt"
+      },
+      {
+       "name": "Plaid skirt",
+       "node": "Bottom_PlaidSkirt"
+      },
+      {
+       "name": "Day dress skirt",
+       "node": "Bottom_DayDressSkirt"
+      },
+      {
+       "name": "Pajama bottoms",
+       "node": "Bottom_PajamaBottoms"
+      },
+      {
+       "name": "Coverall legs",
+       "node": "Bottom_CoverallLegs"
+      },
+      {
+       "name": "Creature suit legs",
+       "node": "Bottom_CreatureSuitLegs"
+      }
+     ]
+    },
+    {
+     "name": "Shoes",
+     "default": "Ballet flats",
+     "none": null,
+     "choices": [
+      {
+       "name": "Dress shoes",
+       "node": "Shoes_DressShoes"
+      },
+      {
+       "name": "Loafers",
+       "node": "Shoes_Loafers"
+      },
+      {
+       "name": "Sneakers",
+       "node": "Shoes_Sneakers"
+      },
+      {
+       "name": "High tops",
+       "node": "Shoes_HighTops"
+      },
+      {
+       "name": "Chelsea boots",
+       "node": "Shoes_ChelseaBoots"
+      },
+      {
+       "name": "Ballet flats",
+       "node": "Shoes_BalletFlats"
+      },
+      {
+       "name": "Rain boots",
+       "node": "Shoes_RainBoots"
+      },
+      {
+       "name": "Socks",
+       "node": "Shoes_Socks"
+      },
+      {
+       "name": "Socks and sandals",
+       "node": "Shoes_SocksAndSandals"
+      },
+      {
+       "name": "Bunny slippers",
+       "node": "Shoes_BunnySlippers"
+      }
+     ]
+    },
+    {
+     "name": "Tie",
+     "default": null,
+     "none": "None",
+     "choices": [
+      {
+       "name": "Tie",
+       "node": "Tie_Tie"
+      }
+     ]
+    }
+   ],
+   "eyelids": {
+    "turn": 160.0,
+    "shift": 0.0
+   },
+   "paintable": [
+    {
+     "part": "Top",
+     "swatch": 68,
+     "hex": "#F2F2EE",
+     "with": [
+      86,
+      64,
+      50,
+      4,
+      62,
+      89,
+      90,
+      81,
+      57,
+      102,
+      76,
+      132,
+      66,
+      138,
+      7,
+      72,
+      146,
+      6
+     ]
+    },
+    {
+     "part": "Jacket",
+     "swatch": 15,
+     "hex": "#2E2E32",
+     "with": [
+      20,
+      96,
+      3,
+      124,
+      19,
+      40,
+      78
+     ]
+    },
+    {
+     "part": "Pants",
+     "swatch": 21,
+     "hex": "#B79A6A",
+     "with": [
+      12,
+      150,
+      56,
+      58,
+      65,
+      63,
+      157,
+      144,
+      91,
+      28,
+      87,
+      147,
+      149
+     ]
+    },
+    {
+     "part": "Shoes",
+     "swatch": 140,
+     "hex": "#1B1B1E",
+     "with": [
+      139,
+      108,
+      75,
+      51,
+      123,
+      39,
+      127,
+      18,
+      16
+     ]
+    },
+    {
+     "part": "Skin",
+     "swatch": 11,
+     "hex": "#D9A98B"
+    },
+    {
+     "part": "Hair",
+     "swatch": 29,
+     "hex": "#1F1A17"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As drawn",
+     "hex": "#F2F2EE",
+     "swap": {}
+    },
+    {
+     "name": "Pale skin",
+     "hex": "#F0C9B0",
+     "swap": {
+      "11": "#F0C9B0"
+     }
+    },
+    {
+     "name": "Tan skin",
+     "hex": "#C58C65",
+     "swap": {
+      "11": "#C58C65"
+     }
+    },
+    {
+     "name": "Brown skin",
+     "hex": "#8D5A3B",
+     "swap": {
+      "11": "#8D5A3B"
+     }
+    },
+    {
+     "name": "Deep skin",
+     "hex": "#5C3A28",
+     "swap": {
+      "11": "#5C3A28"
+     }
+    },
+    {
+     "name": "Brown hair",
+     "hex": "#4A3322",
+     "swap": {
+      "29": "#4A3322"
+     }
+    },
+    {
+     "name": "Blond hair",
+     "hex": "#C9A25A",
+     "swap": {
+      "29": "#C9A25A"
+     }
+    },
+    {
+     "name": "Red hair",
+     "hex": "#9A5A3A",
+     "swap": {
+      "29": "#9A5A3A"
+     }
+    },
+    {
+     "name": "Gray hair",
+     "hex": "#B9B6B0",
+     "swap": {
+      "29": "#B9B6B0"
+     }
+    },
+    {
+     "name": "Earth clothes",
+     "hex": "#7A6A42",
+     "swap": {
+      "68": "#7A6A42",
+      "86": "#7A6A42",
+      "64": "#7A6A42",
+      "50": "#7A6A42",
+      "4": "#7A6A42",
+      "62": "#7A6A42",
+      "89": "#7A6A42",
+      "90": "#7A6A42",
+      "81": "#7A6A42",
+      "57": "#7A6A42",
+      "102": "#7A6A42",
+      "76": "#7A6A42",
+      "132": "#7A6A42",
+      "66": "#7A6A42",
+      "138": "#7A6A42",
+      "7": "#7A6A42",
+      "72": "#7A6A42",
+      "146": "#7A6A42",
+      "6": "#7A6A42",
+      "15": "#C9A25A",
+      "20": "#C9A25A",
+      "96": "#C9A25A",
+      "3": "#C9A25A",
+      "124": "#C9A25A",
+      "19": "#C9A25A",
+      "40": "#C9A25A",
+      "78": "#C9A25A",
+      "21": "#4A3322",
+      "12": "#4A3322",
+      "150": "#4A3322",
+      "56": "#4A3322",
+      "58": "#4A3322",
+      "65": "#4A3322",
+      "63": "#4A3322",
+      "157": "#4A3322",
+      "144": "#4A3322",
+      "91": "#4A3322",
+      "28": "#4A3322",
+      "87": "#4A3322",
+      "147": "#4A3322",
+      "149": "#4A3322",
+      "140": "#2E2420",
+      "139": "#2E2420",
+      "108": "#2E2420",
+      "75": "#2E2420",
+      "51": "#2E2420",
+      "123": "#2E2420",
+      "39": "#2E2420",
+      "127": "#2E2420",
+      "18": "#2E2420",
+      "16": "#2E2420"
+     }
+    },
+    {
+     "name": "Blue clothes",
+     "hex": "#3F5F8C",
+     "swap": {
+      "68": "#3F5F8C",
+      "86": "#3F5F8C",
+      "64": "#3F5F8C",
+      "50": "#3F5F8C",
+      "4": "#3F5F8C",
+      "62": "#3F5F8C",
+      "89": "#3F5F8C",
+      "90": "#3F5F8C",
+      "81": "#3F5F8C",
+      "57": "#3F5F8C",
+      "102": "#3F5F8C",
+      "76": "#3F5F8C",
+      "132": "#3F5F8C",
+      "66": "#3F5F8C",
+      "138": "#3F5F8C",
+      "7": "#3F5F8C",
+      "72": "#3F5F8C",
+      "146": "#3F5F8C",
+      "6": "#3F5F8C",
+      "15": "#A9B5C4",
+      "20": "#A9B5C4",
+      "96": "#A9B5C4",
+      "3": "#A9B5C4",
+      "124": "#A9B5C4",
+      "19": "#A9B5C4",
+      "40": "#A9B5C4",
+      "78": "#A9B5C4",
+      "21": "#2B3A55",
+      "12": "#2B3A55",
+      "150": "#2B3A55",
+      "56": "#2B3A55",
+      "58": "#2B3A55",
+      "65": "#2B3A55",
+      "63": "#2B3A55",
+      "157": "#2B3A55",
+      "144": "#2B3A55",
+      "91": "#2B3A55",
+      "28": "#2B3A55",
+      "87": "#2B3A55",
+      "147": "#2B3A55",
+      "149": "#2B3A55",
+      "140": "#1B1B1E",
+      "139": "#1B1B1E",
+      "108": "#1B1B1E",
+      "75": "#1B1B1E",
+      "51": "#1B1B1E",
+      "123": "#1B1B1E",
+      "39": "#1B1B1E",
+      "127": "#1B1B1E",
+      "18": "#1B1B1E",
+      "16": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Dark clothes",
+     "hex": "#2E2E32",
+     "swap": {
+      "68": "#2E2E32",
+      "86": "#2E2E32",
+      "64": "#2E2E32",
+      "50": "#2E2E32",
+      "4": "#2E2E32",
+      "62": "#2E2E32",
+      "89": "#2E2E32",
+      "90": "#2E2E32",
+      "81": "#2E2E32",
+      "57": "#2E2E32",
+      "102": "#2E2E32",
+      "76": "#2E2E32",
+      "132": "#2E2E32",
+      "66": "#2E2E32",
+      "138": "#2E2E32",
+      "7": "#2E2E32",
+      "72": "#2E2E32",
+      "146": "#2E2E32",
+      "6": "#2E2E32",
+      "15": "#5A5F66",
+      "20": "#5A5F66",
+      "96": "#5A5F66",
+      "3": "#5A5F66",
+      "124": "#5A5F66",
+      "19": "#5A5F66",
+      "40": "#5A5F66",
+      "78": "#5A5F66",
+      "21": "#1B1B1E",
+      "12": "#1B1B1E",
+      "150": "#1B1B1E",
+      "56": "#1B1B1E",
+      "58": "#1B1B1E",
+      "65": "#1B1B1E",
+      "63": "#1B1B1E",
+      "157": "#1B1B1E",
+      "144": "#1B1B1E",
+      "91": "#1B1B1E",
+      "28": "#1B1B1E",
+      "87": "#1B1B1E",
+      "147": "#1B1B1E",
+      "149": "#1B1B1E",
+      "140": "#1B1B1E",
+      "139": "#1B1B1E",
+      "108": "#1B1B1E",
+      "75": "#1B1B1E",
+      "51": "#1B1B1E",
+      "123": "#1B1B1E",
+      "39": "#1B1B1E",
+      "127": "#1B1B1E",
+      "18": "#1B1B1E",
+      "16": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Bright clothes",
+     "hex": "#B8443B",
+     "swap": {
+      "68": "#B8443B",
+      "86": "#B8443B",
+      "64": "#B8443B",
+      "50": "#B8443B",
+      "4": "#B8443B",
+      "62": "#B8443B",
+      "89": "#B8443B",
+      "90": "#B8443B",
+      "81": "#B8443B",
+      "57": "#B8443B",
+      "102": "#B8443B",
+      "76": "#B8443B",
+      "132": "#B8443B",
+      "66": "#B8443B",
+      "138": "#B8443B",
+      "7": "#B8443B",
+      "72": "#B8443B",
+      "146": "#B8443B",
+      "6": "#B8443B",
+      "15": "#E0B83A",
+      "20": "#E0B83A",
+      "96": "#E0B83A",
+      "3": "#E0B83A",
+      "124": "#E0B83A",
+      "19": "#E0B83A",
+      "40": "#E0B83A",
+      "78": "#E0B83A",
+      "21": "#E9DCC0",
+      "12": "#E9DCC0",
+      "150": "#E9DCC0",
+      "56": "#E9DCC0",
+      "58": "#E9DCC0",
+      "65": "#E9DCC0",
+      "63": "#E9DCC0",
+      "157": "#E9DCC0",
+      "144": "#E9DCC0",
+      "91": "#E9DCC0",
+      "28": "#E9DCC0",
+      "87": "#E9DCC0",
+      "147": "#E9DCC0",
+      "149": "#E9DCC0",
+      "140": "#4A3322",
+      "139": "#4A3322",
+      "108": "#4A3322",
+      "75": "#4A3322",
+      "51": "#4A3322",
+      "123": "#4A3322",
+      "39": "#4A3322",
+      "127": "#4A3322",
+      "18": "#4A3322",
+      "16": "#4A3322"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GP_Wardrobe_Woman_01",
+   "name": "Wardrobe, woman",
+   "type": "clothing/wardrobe/body",
+   "tags": [
+    "adult",
+    "as-drawn",
+    "blond-hair",
+    "blue-clothes",
+    "bright-clothes",
+    "brown-hair",
+    "brown-skin",
+    "clothes",
+    "customize",
+    "dark-clothes",
+    "deep-skin",
+    "dress-up",
+    "earth-clothes",
+    "gray-hair",
+    "grey-hair",
+    "hair",
+    "human",
+    "jacket",
+    "new",
+    "office",
+    "outfit",
+    "pale-skin",
+    "pants",
+    "red-hair",
+    "shirt",
+    "shoes",
+    "skirt",
+    "suit",
+    "tan-skin",
+    "wardrobe",
+    "woman"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 3821,
+   "size": [
+    0.722,
+    1.707,
+    0.322
+   ],
+   "glb": "models/GP_Wardrobe_Woman_01.glb",
+   "thumb": "thumbs/GP_Wardrobe_Woman_01.png",
+   "parts": {},
+   "clips": [
+    "Idle",
+    "Walk",
+    "Sit"
+   ],
+   "gaits": {
+    "Walk": {
+     "speed": 1.59,
+     "seconds": 0.9
+    }
+   },
+   "variants": [
+    "GP_Wardrobe_Man_01",
+    "GP_Wardrobe_ManBroad_01",
+    "GP_Wardrobe_WomanBroad_01"
+   ],
+   "options": [
+    {
+     "name": "Hair",
+     "default": "Bob",
+     "none": "Bald",
+     "choices": [
+      {
+       "name": "Short",
+       "node": "Hair_Short"
+      },
+      {
+       "name": "Side part",
+       "node": "Hair_SidePart"
+      },
+      {
+       "name": "Swept back",
+       "node": "Hair_SweptBack"
+      },
+      {
+       "name": "Buzz cut",
+       "node": "Hair_BuzzCut"
+      },
+      {
+       "name": "Curls",
+       "node": "Hair_Curls"
+      },
+      {
+       "name": "Shag",
+       "node": "Hair_Shag"
+      },
+      {
+       "name": "Thinning",
+       "node": "Hair_Thinning"
+      },
+      {
+       "name": "Bob",
+       "node": "Hair_Bob"
+      },
+      {
+       "name": "Long",
+       "node": "Hair_Long"
+      },
+      {
+       "name": "Ponytail",
+       "node": "Hair_Ponytail"
+      },
+      {
+       "name": "Braid",
+       "node": "Hair_Braid"
+      }
+     ]
+    },
+    {
+     "name": "Top",
+     "default": "Striped jersey",
+     "none": null,
+     "choices": [
+      {
+       "name": "Dress shirt",
+       "node": "Top_DressShirt",
+       "tucked": "Top_DressShirt_Under"
+      },
+      {
+       "name": "Rolled sleeves",
+       "node": "Top_RolledSleeves",
+       "tucked": "Top_RolledSleeves_Under"
+      },
+      {
+       "name": "Flannel shirt",
+       "node": "Top_FlannelShirt",
+       "tucked": "Top_FlannelShirt_Under"
+      },
+      {
+       "name": "Polo",
+       "node": "Top_Polo",
+       "tucked": "Top_Polo_Under"
+      },
+      {
+       "name": "T-shirt",
+       "node": "Top_TShirt",
+       "tucked": "Top_TShirt_Under"
+      },
+      {
+       "name": "Striped jersey",
+       "node": "Top_StripedJersey",
+       "tucked": "Top_StripedJersey_Under"
+      },
+      {
+       "name": "Flower shirt",
+       "node": "Top_FlowerShirt",
+       "tucked": "Top_FlowerShirt_Under"
+      },
+      {
+       "name": "Turtleneck",
+       "node": "Top_Turtleneck",
+       "tucked": "Top_Turtleneck_Under"
+      },
+      {
+       "name": "V-neck sweater",
+       "node": "Top_VNeckSweater",
+       "tucked": "Top_VNeckSweater_Under"
+      },
+      {
+       "name": "Argyle vest",
+       "node": "Top_ArgyleVest",
+       "tucked": "Top_ArgyleVest_Under"
+      },
+      {
+       "name": "Festive sweater",
+       "node": "Top_FestiveSweater",
+       "tucked": "Top_FestiveSweater_Under"
+      },
+      {
+       "name": "Quarter zip",
+       "node": "Top_QuarterZip",
+       "tucked": "Top_QuarterZip_Under"
+      },
+      {
+       "name": "Hoodie",
+       "node": "Top_Hoodie"
+      },
+      {
+       "name": "Bow blouse",
+       "node": "Top_BowBlouse",
+       "tucked": "Top_BowBlouse_Under"
+      },
+      {
+       "name": "Day dress top",
+       "node": "Top_DayDressTop",
+       "tucked": "Top_DayDressTop_Under"
+      },
+      {
+       "name": "Wrap top",
+       "node": "Top_WrapTop",
+       "tucked": "Top_WrapTop_Under"
+      },
+      {
+       "name": "Pajama top",
+       "node": "Top_PajamaTop",
+       "tucked": "Top_PajamaTop_Under"
+      },
+      {
+       "name": "Coverall top",
+       "node": "Top_CoverallTop",
+       "tucked": "Top_CoverallTop_Under"
+      },
+      {
+       "name": "Creature suit top",
+       "node": "Top_CreatureSuitTop"
+      }
+     ]
+    },
+    {
+     "name": "Jacket",
+     "default": "Blazer",
+     "none": "None",
+     "choices": [
+      {
+       "name": "Suit jacket",
+       "node": "Outer_SuitJacket",
+       "covers": true
+      },
+      {
+       "name": "Blazer",
+       "node": "Outer_Blazer",
+       "covers": true
+      },
+      {
+       "name": "Long cardigan",
+       "node": "Outer_LongCardigan",
+       "covers": true
+      },
+      {
+       "name": "Fleece vest",
+       "node": "Outer_FleeceVest"
+      },
+      {
+       "name": "Puffer vest",
+       "node": "Outer_PufferVest"
+      },
+      {
+       "name": "Zip hoodie",
+       "node": "Outer_ZipHoodie",
+       "covers": true
+      },
+      {
+       "name": "Denim jacket",
+       "node": "Outer_DenimJacket",
+       "covers": true
+      },
+      {
+       "name": "Windbreaker",
+       "node": "Outer_Windbreaker",
+       "covers": true
+      }
+     ]
+    },
+    {
+     "name": "Bottoms",
+     "default": "Jeans",
+     "none": null,
+     "choices": [
+      {
+       "name": "Chinos",
+       "node": "Bottom_Chinos"
+      },
+      {
+       "name": "Jeans",
+       "node": "Bottom_Jeans"
+      },
+      {
+       "name": "Suit pants",
+       "node": "Bottom_SuitPants"
+      },
+      {
+       "name": "Cargo pants",
+       "node": "Bottom_CargoPants"
+      },
+      {
+       "name": "Wide-leg pants",
+       "node": "Bottom_WideLegPants"
+      },
+      {
+       "name": "Joggers",
+       "node": "Bottom_Joggers"
+      },
+      {
+       "name": "Shorts",
+       "node": "Bottom_Shorts"
+      },
+      {
+       "name": "Leggings",
+       "node": "Bottom_Leggings"
+      },
+      {
+       "name": "Pencil skirt",
+       "node": "Bottom_PencilSkirt"
+      },
+      {
+       "name": "Plaid skirt",
+       "node": "Bottom_PlaidSkirt"
+      },
+      {
+       "name": "Day dress skirt",
+       "node": "Bottom_DayDressSkirt"
+      },
+      {
+       "name": "Pajama bottoms",
+       "node": "Bottom_PajamaBottoms"
+      },
+      {
+       "name": "Coverall legs",
+       "node": "Bottom_CoverallLegs"
+      },
+      {
+       "name": "Creature suit legs",
+       "node": "Bottom_CreatureSuitLegs"
+      }
+     ]
+    },
+    {
+     "name": "Shoes",
+     "default": "Ballet flats",
+     "none": null,
+     "choices": [
+      {
+       "name": "Dress shoes",
+       "node": "Shoes_DressShoes"
+      },
+      {
+       "name": "Loafers",
+       "node": "Shoes_Loafers"
+      },
+      {
+       "name": "Sneakers",
+       "node": "Shoes_Sneakers"
+      },
+      {
+       "name": "High tops",
+       "node": "Shoes_HighTops"
+      },
+      {
+       "name": "Chelsea boots",
+       "node": "Shoes_ChelseaBoots"
+      },
+      {
+       "name": "Ballet flats",
+       "node": "Shoes_BalletFlats"
+      },
+      {
+       "name": "Rain boots",
+       "node": "Shoes_RainBoots"
+      },
+      {
+       "name": "Socks",
+       "node": "Shoes_Socks"
+      },
+      {
+       "name": "Socks and sandals",
+       "node": "Shoes_SocksAndSandals"
+      },
+      {
+       "name": "Bunny slippers",
+       "node": "Shoes_BunnySlippers"
+      }
+     ]
+    },
+    {
+     "name": "Tie",
+     "default": null,
+     "none": "None",
+     "choices": [
+      {
+       "name": "Tie",
+       "node": "Tie_Tie"
+      }
+     ]
+    }
+   ],
+   "eyelids": {
+    "turn": 160.0,
+    "shift": 0.0
+   },
+   "paintable": [
+    {
+     "part": "Top",
+     "swatch": 68,
+     "hex": "#F2F2EE",
+     "with": [
+      86,
+      64,
+      50,
+      4,
+      62,
+      89,
+      90,
+      81,
+      57,
+      102,
+      76,
+      132,
+      66,
+      138,
+      7,
+      72,
+      146,
+      6
+     ]
+    },
+    {
+     "part": "Jacket",
+     "swatch": 15,
+     "hex": "#2E2E32",
+     "with": [
+      20,
+      96,
+      3,
+      124,
+      19,
+      40,
+      78
+     ]
+    },
+    {
+     "part": "Pants",
+     "swatch": 21,
+     "hex": "#B79A6A",
+     "with": [
+      12,
+      150,
+      56,
+      58,
+      65,
+      63,
+      157,
+      144,
+      91,
+      28,
+      87,
+      147,
+      149
+     ]
+    },
+    {
+     "part": "Shoes",
+     "swatch": 140,
+     "hex": "#1B1B1E",
+     "with": [
+      139,
+      108,
+      75,
+      51,
+      123,
+      39,
+      127,
+      18,
+      16
+     ]
+    },
+    {
+     "part": "Skin",
+     "swatch": 11,
+     "hex": "#D9A98B"
+    },
+    {
+     "part": "Hair",
+     "swatch": 29,
+     "hex": "#1F1A17"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As drawn",
+     "hex": "#F2F2EE",
+     "swap": {}
+    },
+    {
+     "name": "Pale skin",
+     "hex": "#F0C9B0",
+     "swap": {
+      "11": "#F0C9B0"
+     }
+    },
+    {
+     "name": "Tan skin",
+     "hex": "#C58C65",
+     "swap": {
+      "11": "#C58C65"
+     }
+    },
+    {
+     "name": "Brown skin",
+     "hex": "#8D5A3B",
+     "swap": {
+      "11": "#8D5A3B"
+     }
+    },
+    {
+     "name": "Deep skin",
+     "hex": "#5C3A28",
+     "swap": {
+      "11": "#5C3A28"
+     }
+    },
+    {
+     "name": "Brown hair",
+     "hex": "#4A3322",
+     "swap": {
+      "29": "#4A3322"
+     }
+    },
+    {
+     "name": "Blond hair",
+     "hex": "#C9A25A",
+     "swap": {
+      "29": "#C9A25A"
+     }
+    },
+    {
+     "name": "Red hair",
+     "hex": "#9A5A3A",
+     "swap": {
+      "29": "#9A5A3A"
+     }
+    },
+    {
+     "name": "Gray hair",
+     "hex": "#B9B6B0",
+     "swap": {
+      "29": "#B9B6B0"
+     }
+    },
+    {
+     "name": "Earth clothes",
+     "hex": "#7A6A42",
+     "swap": {
+      "68": "#7A6A42",
+      "86": "#7A6A42",
+      "64": "#7A6A42",
+      "50": "#7A6A42",
+      "4": "#7A6A42",
+      "62": "#7A6A42",
+      "89": "#7A6A42",
+      "90": "#7A6A42",
+      "81": "#7A6A42",
+      "57": "#7A6A42",
+      "102": "#7A6A42",
+      "76": "#7A6A42",
+      "132": "#7A6A42",
+      "66": "#7A6A42",
+      "138": "#7A6A42",
+      "7": "#7A6A42",
+      "72": "#7A6A42",
+      "146": "#7A6A42",
+      "6": "#7A6A42",
+      "15": "#C9A25A",
+      "20": "#C9A25A",
+      "96": "#C9A25A",
+      "3": "#C9A25A",
+      "124": "#C9A25A",
+      "19": "#C9A25A",
+      "40": "#C9A25A",
+      "78": "#C9A25A",
+      "21": "#4A3322",
+      "12": "#4A3322",
+      "150": "#4A3322",
+      "56": "#4A3322",
+      "58": "#4A3322",
+      "65": "#4A3322",
+      "63": "#4A3322",
+      "157": "#4A3322",
+      "144": "#4A3322",
+      "91": "#4A3322",
+      "28": "#4A3322",
+      "87": "#4A3322",
+      "147": "#4A3322",
+      "149": "#4A3322",
+      "140": "#2E2420",
+      "139": "#2E2420",
+      "108": "#2E2420",
+      "75": "#2E2420",
+      "51": "#2E2420",
+      "123": "#2E2420",
+      "39": "#2E2420",
+      "127": "#2E2420",
+      "18": "#2E2420",
+      "16": "#2E2420"
+     }
+    },
+    {
+     "name": "Blue clothes",
+     "hex": "#3F5F8C",
+     "swap": {
+      "68": "#3F5F8C",
+      "86": "#3F5F8C",
+      "64": "#3F5F8C",
+      "50": "#3F5F8C",
+      "4": "#3F5F8C",
+      "62": "#3F5F8C",
+      "89": "#3F5F8C",
+      "90": "#3F5F8C",
+      "81": "#3F5F8C",
+      "57": "#3F5F8C",
+      "102": "#3F5F8C",
+      "76": "#3F5F8C",
+      "132": "#3F5F8C",
+      "66": "#3F5F8C",
+      "138": "#3F5F8C",
+      "7": "#3F5F8C",
+      "72": "#3F5F8C",
+      "146": "#3F5F8C",
+      "6": "#3F5F8C",
+      "15": "#A9B5C4",
+      "20": "#A9B5C4",
+      "96": "#A9B5C4",
+      "3": "#A9B5C4",
+      "124": "#A9B5C4",
+      "19": "#A9B5C4",
+      "40": "#A9B5C4",
+      "78": "#A9B5C4",
+      "21": "#2B3A55",
+      "12": "#2B3A55",
+      "150": "#2B3A55",
+      "56": "#2B3A55",
+      "58": "#2B3A55",
+      "65": "#2B3A55",
+      "63": "#2B3A55",
+      "157": "#2B3A55",
+      "144": "#2B3A55",
+      "91": "#2B3A55",
+      "28": "#2B3A55",
+      "87": "#2B3A55",
+      "147": "#2B3A55",
+      "149": "#2B3A55",
+      "140": "#1B1B1E",
+      "139": "#1B1B1E",
+      "108": "#1B1B1E",
+      "75": "#1B1B1E",
+      "51": "#1B1B1E",
+      "123": "#1B1B1E",
+      "39": "#1B1B1E",
+      "127": "#1B1B1E",
+      "18": "#1B1B1E",
+      "16": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Dark clothes",
+     "hex": "#2E2E32",
+     "swap": {
+      "68": "#2E2E32",
+      "86": "#2E2E32",
+      "64": "#2E2E32",
+      "50": "#2E2E32",
+      "4": "#2E2E32",
+      "62": "#2E2E32",
+      "89": "#2E2E32",
+      "90": "#2E2E32",
+      "81": "#2E2E32",
+      "57": "#2E2E32",
+      "102": "#2E2E32",
+      "76": "#2E2E32",
+      "132": "#2E2E32",
+      "66": "#2E2E32",
+      "138": "#2E2E32",
+      "7": "#2E2E32",
+      "72": "#2E2E32",
+      "146": "#2E2E32",
+      "6": "#2E2E32",
+      "15": "#5A5F66",
+      "20": "#5A5F66",
+      "96": "#5A5F66",
+      "3": "#5A5F66",
+      "124": "#5A5F66",
+      "19": "#5A5F66",
+      "40": "#5A5F66",
+      "78": "#5A5F66",
+      "21": "#1B1B1E",
+      "12": "#1B1B1E",
+      "150": "#1B1B1E",
+      "56": "#1B1B1E",
+      "58": "#1B1B1E",
+      "65": "#1B1B1E",
+      "63": "#1B1B1E",
+      "157": "#1B1B1E",
+      "144": "#1B1B1E",
+      "91": "#1B1B1E",
+      "28": "#1B1B1E",
+      "87": "#1B1B1E",
+      "147": "#1B1B1E",
+      "149": "#1B1B1E",
+      "140": "#1B1B1E",
+      "139": "#1B1B1E",
+      "108": "#1B1B1E",
+      "75": "#1B1B1E",
+      "51": "#1B1B1E",
+      "123": "#1B1B1E",
+      "39": "#1B1B1E",
+      "127": "#1B1B1E",
+      "18": "#1B1B1E",
+      "16": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Bright clothes",
+     "hex": "#B8443B",
+     "swap": {
+      "68": "#B8443B",
+      "86": "#B8443B",
+      "64": "#B8443B",
+      "50": "#B8443B",
+      "4": "#B8443B",
+      "62": "#B8443B",
+      "89": "#B8443B",
+      "90": "#B8443B",
+      "81": "#B8443B",
+      "57": "#B8443B",
+      "102": "#B8443B",
+      "76": "#B8443B",
+      "132": "#B8443B",
+      "66": "#B8443B",
+      "138": "#B8443B",
+      "7": "#B8443B",
+      "72": "#B8443B",
+      "146": "#B8443B",
+      "6": "#B8443B",
+      "15": "#E0B83A",
+      "20": "#E0B83A",
+      "96": "#E0B83A",
+      "3": "#E0B83A",
+      "124": "#E0B83A",
+      "19": "#E0B83A",
+      "40": "#E0B83A",
+      "78": "#E0B83A",
+      "21": "#E9DCC0",
+      "12": "#E9DCC0",
+      "150": "#E9DCC0",
+      "56": "#E9DCC0",
+      "58": "#E9DCC0",
+      "65": "#E9DCC0",
+      "63": "#E9DCC0",
+      "157": "#E9DCC0",
+      "144": "#E9DCC0",
+      "91": "#E9DCC0",
+      "28": "#E9DCC0",
+      "87": "#E9DCC0",
+      "147": "#E9DCC0",
+      "149": "#E9DCC0",
+      "140": "#4A3322",
+      "139": "#4A3322",
+      "108": "#4A3322",
+      "75": "#4A3322",
+      "51": "#4A3322",
+      "123": "#4A3322",
+      "39": "#4A3322",
+      "127": "#4A3322",
+      "18": "#4A3322",
+      "16": "#4A3322"
+     }
+    }
+   ]
+  },
+  {
    "id": "GC_CharcoalBag_01",
    "name": "Bag of charcoal",
    "type": "containers/bags/charcoal",

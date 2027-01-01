@@ -83,8 +83,31 @@ A person is a recipe: a base body (man, woman, elder, kid), a build (the mass fa
 - **Sockets** (`Figure.socket`): `face`, `ear_l/r`, `neck`, `wrist_l/r`, `hand_l/r`, `belt_front/back/side`, `back`, each a point and the bone to weight to.
 - **Hands:** thumb and four fingers on the skeleton's finger joints (`kit_hands.py`), with poses `open`, `point`, `fist`, `thumbs_up`, `vulcan`, `grip`. A glove is the same hand with ease.
 - **Check:** `python art/scripts/kit_check.py piece <name> ...` wears each piece on every base and build over a plain outfit through Idle, Walk, Run and Sit, and prints the worst clipping in mm (about 10 s a piece).
-- **Swapping clothes in the site (not built):** export each outfit as its own skinned mesh, visible skin included, as choices of one option group beside a shared head; the viewer's option switch already works on rigged models. Hidden faces then stay per outfit and no body regions need splitting. Cost, measured: about 195 KB for each extra outfit (608 KB with one, 803 KB with two, four clips included).
+- **Swapping single garments** is built for the wardrobe bodies only ("The closet", below). **Swapping whole outfits on the cast (built for the Farmer and the Kid):** export each outfit as its own skinned mesh, visible skin included, as choices of one option group beside a shared head; the viewer's option switch already works on rigged models. Hidden faces then stay per outfit and no body regions need splitting. Cost, measured: about 195 KB for each extra outfit (608 KB with one, 803 KB with two, four clips included).
 - **Clips still to add:** Wave (raise the upper arm, swing the forearm, `open`), Point (arm forward, `point`), Thumbs-up (forearm up, `thumbs_up`), Salute (forearm up, `vulcan`). Each is a pose function in `gp_clips.py` that sets the arm bones and calls `kit_hands.pose`; the clips are already keyed on every bone.
 
 ### Exports and outfits
 `python art/scripts/kit_export.py` writes every piece as a rigged GLB of its own (no body, no clips) to `out/wardrobe/<base>/`, cut for man, woman, elder and, where sensible, the kid. On the site the Farmer and the Kid offer a second whole outfit as an option group; each outfit wears every swatch the person's paint parts name.
+
+## The closet: clothes for a game that dresses people (`GP_Wardrobe_*`, `art/scripts/kit_closet.py`)
+
+For a first-person office game whose players pick what they wear. Four bodies (man 1.80 m, woman 1.70 m, and a broad man of 1.84 m and woman of 1.68 m at builds 1.28 and 1.35), each with every garment.
+
+| Slot | Garments |
+| --- | --- |
+| Hair | Short, side part, swept back, buzz cut, curls, shag, thinning, bob, long, ponytail, braid; or bald |
+| Top | Dress shirt, rolled sleeves, flannel shirt, polo, T-shirt, striped jersey, flower shirt, turtleneck, V-neck sweater, argyle vest, festive sweater, quarter zip, hoodie, bow blouse, day dress top, wrap top, pajama top, coverall top, creature suit top |
+| Jacket | Suit jacket, blazer, long cardigan, fleece vest, puffer vest, zip hoodie, denim jacket, windbreaker; or none |
+| Bottoms | Chinos, jeans, suit pants, cargo pants, wide-leg pants, joggers, shorts, leggings, pencil skirt, plaid skirt, day dress skirt, pajama bottoms, coverall legs, creature suit legs |
+| Shoes | Dress shoes, loafers, sneakers, high tops, Chelsea boots, ballet flats, rain boots, socks, socks and sandals, bunny slippers |
+| Tie | Tie; or none |
+
+**How any top goes with any bottom and any jacket**
+
+- Each garment is cut without knowing what else is worn. Tucked tops lie inside the belt; a top that hangs over the waistband, and every jacket, stands 10 mm further off from the waist down, so the belt is always under it.
+- A top brings the bare arms and neck beside it, a bottom the legs, shoes the feet. Long trousers end on the shoe (0.125 m), wide enough for the ankle boots.
+- A dress or a one-piece suit is a top and a skirt or legs in the same color, each of which also works alone.
+- A shirt's armpit folds come through a sleeved jacket when the arms hang. A roomier jacket did not cure it and looked bulky, so each top has a second mesh of what a jacket leaves to be seen: the front, the collar and the cuffs.
+- Hooded tops leave no room for a jacket (`without` in the list).
+
+**Sitting:** a skirt's back is pressed flat as on the cast, and its front is laid on the thighs, its lining just under it, so that the hands lie on the lap. The clips are measured on a plainly dressed person on the same rig, who is then taken away. The broad man's belly gives way 35 mm to his forearms (`soft_belly`): without that they are pushed aside and his hands miss his thighs.
