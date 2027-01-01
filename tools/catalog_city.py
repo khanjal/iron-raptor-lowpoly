@@ -5,6 +5,7 @@ Plain data like catalog.py, which merges BUILD_CITY, ASSETS_CITY and PAINTS_CITY
 
 BLUE, BODY, WHITE, RED, BLACK, GREEN = "truck_blue", "Body", "enamel_white", "cloth_red", "black", "tractor_green"
 STRIPE, CAB, CARGO, HULL = "Stripe", "Cab", "Cargo box", "Hull"
+CLOUD, LOWER, TAIL = "nature/sky/cloud", "Lower body", "Tail and engines"
 
 
 def _far(name, kind, words, group=None):
@@ -32,9 +33,9 @@ FAR = {
     "GV_AirlinerFar_01": _far("Airliner, distant", "air/airliner", "plane aircraft jet flying sky"),
 }
 SKY = {
-    "NT_Cloud_01": _sky("Small cloud", "nature/sky/cloud", "cloud weather white"),
-    "NT_Cloud_02": _sky("Long cloud", "nature/sky/cloud", "cloud weather white"),
-    "NT_Cloud_03": _sky("Towering cloud", "nature/sky/cloud", "cloud weather white tall"),
+    "NT_Cloud_01": _sky("Small cloud", CLOUD, "cloud weather white"),
+    "NT_Cloud_02": _sky("Long cloud", CLOUD, "cloud weather white"),
+    "NT_Cloud_03": _sky("Towering cloud", CLOUD, "cloud weather white tall"),
     "GN_GullFlying_01": _sky("Gull, flying", "animals/bird/gull", "bird seagull flying wings animal"),
     "GN_PigeonFlying_01": _sky("Pigeon, flying", "animals/bird/pigeon", "bird dove flying wings animal"),
     "GN_HawkFlying_01": _sky("Red-tailed hawk, soaring", "animals/bird/hawk", "bird raptor flying soaring wings animal"),
@@ -61,11 +62,11 @@ PAINTS_CITY = {
     "GV_SedanFar_01": _paint("Blue", {BODY: BLUE}, {**_CARS, "Tan": {BODY: "tan"}}),
     "GV_PickupFar_01": _paint("Blue", {BODY: BLUE}, _CARS),
     "GV_VanFar_01": _paint("Brown", {BODY: "fabric_brown"}, {"White": {BODY: "paint_white"}, "Blue": {BODY: BLUE}, "Yellow": {BODY: "paint_yellow"}}),
-    "GV_CityBusFar_01": _paint("Teal", {"Lower body": "trailer_teal", "Upper body": WHITE},
-                               {"Red": {"Lower body": RED}, "Blue": {"Lower body": BLUE}, "Green": {"Lower body": GREEN}}),
+    "GV_CityBusFar_01": _paint("Teal", {LOWER: "trailer_teal", "Upper body": WHITE},
+                               {"Red": {LOWER: RED}, "Blue": {LOWER: BLUE}, "Green": {LOWER: GREEN}}),
     "GV_BoxTruckFar_01": _paint("Red", {CAB: RED, CARGO: WHITE, STRIPE: BLUE},
                                 {"White": {CAB: "paint_white"}, "Green": {CAB: GREEN, STRIPE: "roof_green"}, "Yellow": {CAB: "paint_yellow", STRIPE: "food_orange"}}),
-    "GV_AirlinerFar_01": _paint("Blue tail", {"Fuselage": WHITE, "Tail and engines": BLUE},
-                                {"Red tail": {"Tail and engines": RED}, "Green tail": {"Tail and engines": GREEN}}),
+    "GV_AirlinerFar_01": _paint("Blue tail", {"Fuselage": WHITE, TAIL: BLUE},
+                                {"Red tail": {TAIL: RED}, "Green tail": {TAIL: GREEN}}),
     "GV_SailboatFar_01": _paint("White sails", {"Sails": "paper", HULL: WHITE}, {"Red sails": {"Sails": "fabric_red"}, "Blue sails": {"Sails": "fabric_blue"}}),
 }

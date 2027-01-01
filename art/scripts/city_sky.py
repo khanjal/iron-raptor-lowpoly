@@ -142,10 +142,10 @@ def pigeon_flying():
     """A street pigeon on the wing: 0.66 m across, blue-grey with two dark bars on each wing and a dark tail end."""
     p = Prop("GN_PigeonFlying_01")
     grey, pale, dark = "fabric_blue", "fabric_grey", "office_dark"
-    neck = {2: "fabric_blue", 3: "roof_green"}
+    bands = {0: "horn_cream", 1: grey, 2: "fabric_blue", 3: "roof_green"}
     bird_body(p, ((-0.165, 0.003, 0.004, 0.052), (-0.145, 0.009, 0.009, 0.056), (-0.125, 0.020, 0.021, 0.060), (-0.095, 0.022, 0.024, 0.058), (-0.055, 0.042, 0.044, 0.050),
                   (0.00, 0.048, 0.048, 0.049), (0.07, 0.032, 0.032, 0.054), (0.12, 0.016, 0.014, 0.058)),
-              lambda band, k: "horn_cream" if band == 0 else neck.get(band, pale if band > 3 else grey), ("horn_cream", pale))
+              lambda band, k: bands.get(band, pale), ("horn_cream", pale))
     eyes(p, -0.117, 0.019, 0.066, 0.006)
     tail(p, (pale, dark), 0.10, 0.20, (0.016, 0.052), 0.058, 0.005)
     wings(p, (0.030, -0.01, 0.070), ((0.022, -0.070, 0.060, 0.068), (0.13, -0.100, 0.050, 0.088), (0.22, -0.065, 0.045, 0.086), (0.33, 0.020, 0.050, 0.074)),
@@ -160,7 +160,7 @@ def hawk():
     brown, pale, tip = "dark_brown", "cream", "black"
     bird_body(p, ((-0.235, 0.004, 0.006, 0.080), (-0.215, 0.015, 0.018, 0.090), (-0.18, 0.034, 0.036, 0.097), (-0.13, 0.042, 0.044, 0.094), (-0.05, 0.068, 0.066, 0.086),
                   (0.05, 0.062, 0.058, 0.088), (0.15, 0.030, 0.026, 0.096)),
-              lambda band, k: "paint_yellow" if band == 0 else pale if k in UNDER else brown, ("paint_yellow", brown))
+              lambda band, k: ("paint_yellow", pale if k in UNDER else brown)[min(band, 1)], ("paint_yellow", brown))
     eyes(p, -0.185, 0.032, 0.108)
     tail(p, ("rust", "rust"), 0.12, 0.33, (0.028, 0.125), 0.096, 0.007)
     wings(p, (0.045, 0.00, 0.112), ((0.035, -0.115, 0.125, 0.110), (0.25, -0.150, 0.115, 0.142), (0.44, -0.115, 0.095, 0.160)), ((brown, brown), (pale, pale)), beat=30.0)

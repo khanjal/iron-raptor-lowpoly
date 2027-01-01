@@ -295,6 +295,9 @@ TURKEY_HEN = dict(
 )
 
 
+_PIGEON_NECK = ((0.405, "fabric_blue"), (0.355, "tile_green"), (0.31, "grape_purple"))      # from this height up, on the model's own scale
+
+
 def _pigeon_extras(ctx):
     from mathutils import Vector
     c = ctx.common
@@ -338,6 +341,6 @@ PIGEON = {
     "tail": [(0.240, 0.17), (0.217, 0.26), (0.191, 0.385)], "tail_boxes": False,
     "coat": lambda c, n: "fabric_grey",
     "wing_coat": lambda c, n: "office_dark" if 0.060 < c.y < 0.085 or 0.120 < c.y < 0.145 or c.y > 0.230 else "hair_grey",
-    "neck_coat": lambda c, n: "fabric_blue" if c.z > 0.405 else "tile_green" if c.z > 0.355 else "grape_purple" if c.z > 0.31 else "fabric_grey",
+    "neck_coat": lambda c, n: next((name for z, name in _PIGEON_NECK if c.z > z), "fabric_grey"),
     "extras": _pigeon_extras,
 }
