@@ -68,34 +68,38 @@ def tin_robot():
 # ===== Puzzle cube ==================================================================================================
 @piece("PuzzleCube")
 def puzzle_cube():
-    """A two by two by two twist puzzle with a white body and its own six colours, the top layer caught part way through a turn."""
+    """A two by two by two twist puzzle with a white body and its own six colours, a few turns in, its top layer part way through another."""
     p = Prop("GD_PuzzleCube_01")
     half = 0.0285
-    sides = {(0, -1): TEAL, (1, 0): ORANGE, (0, 1): VIOLET, (-1, 0): "hi_vis"}
-    mixed = [ORANGE, TEAL, VIOLET, TEAL, "hi_vis", ORANGE, TEAL, VIOLET]
-    for layer, (z, turn) in enumerate(((0.0, 0.0), (half, 28.0))):
-        a = radians(turn)
-        ca, sa = cos(a), sin(a)
-        for ix in (0, 1):
-            for iy in (0, 1):
-                lo = (ix * half - half, iy * half - half)
-                _cubelet(p, lo, z, half, lambda q, c=ca, s=sa: (q[0] * c - q[1] * s, q[0] * s + q[1] * c, q[2]),
-                         [(way, mixed[(k * 3 + ix + 2 * iy) % 8] if layer else colour) for k, (way, colour) in enumerate(sides.items())
-                          if way[0] == 2 * ix - 1 or way[1] == 2 * iy - 1],
-                         (None, "fabric_pink")[layer])
+    tiles = _scrambled((0, 1, 2, 0))
+    for spot in product((-1, 1), repeat=3):
+        a = radians(28.0 if spot[2] > 0 else 0.0)
+        low = [half * (q - 1) / 2 for q in spot]
+        _cubelet(p, (low[0], low[1], low[2] + half), half, lambda q, c=cos(a), s=sin(a): (q[0] * c - q[1] * s, q[0] * s + q[1] * c, q[2]),
+                 {way: colour for (where, way), colour in tiles.items() if where == spot})
     return p
 
 
-def _cubelet(p, lo, z, size, turn, stickers, lid):
-    """One corner piece of the twist puzzle from its low corner, bevelled, with a coloured tile cut into each outer face."""
+def _scrambled(turns):
+    """The tiles of the solved puzzle after a quarter turn of the + layer about each axis in `turns`: {(corner, face it shows on): colour}."""
+    solved = {(0, -1, 0): TEAL, (1, 0, 0): ORANGE, (0, 1, 0): VIOLET, (-1, 0, 0): "hi_vis", (0, 0, 1): "fabric_pink", (0, 0, -1): "book_blue"}
+    tiles = {(spot, way): colour for spot in product((-1, 1), repeat=3) for way, colour in solved.items()
+             if sum(a * b for a, b in zip(spot, way)) > 0}
+    for axis in turns:
+        j, k = (axis + 1) % 3, (axis + 2) % 3
+
+        def quarter(v, axis=axis, j=j, k=k):
+            return tuple({axis: v[axis], j: -v[k], k: v[j]}[i] for i in range(3))
+        tiles = {(quarter(spot), quarter(way)) if spot[axis] > 0 else (spot, way): colour for (spot, way), colour in tiles.items()}
+    return tiles
+
+
+def _cubelet(p, lo, size, turn, shown):
+    """One corner piece of the twist puzzle from its low corner, bevelled, with a coloured tile cut into each outer face. shown = {face: colour}"""
     gap, cut, tile = 0.0003, 0.0022, 0.0045
-    a, b = Vector((lo[0] + gap, lo[1] + gap, z)), Vector((lo[0] + size - gap, lo[1] + size - gap, z + size - gap))
+    a, b = Vector((lo[0] + gap, lo[1] + gap, lo[2])), Vector((lo[0] + size - gap, lo[1] + size - gap, lo[2] + size - gap))
     mid = (a + b) / 2
     half = (b - a) / 2
-    faces = [(Vector((*way, 0.0)), colour) for way, colour in stickers]
-    shown = {tuple(way): colour for way, colour in faces}
-    if lid:
-        shown[(0.0, 0.0, 1.0)] = lid
     axes = [Vector(v) for v in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1))]
     corner = {}
     for n in axes:
@@ -142,11 +146,11 @@ def bobblehead():
     lathe(p, WALNUT, [(0.0, 0.036), (0.004, 0.037), (0.012, 0.032)], n=12)
     floor = 0.012
     for side in (-1, 1):
-        prism(p, BLACK, chamfered(side * 0.0105, -0.005, 0.0075, 0.0125, 0.003), floor - 0.001, floor + 0.007, bevel=0.0015)
+        prism(p, "dark_brown", chamfered(side * 0.0105, -0.005, 0.0075, 0.0125, 0.003), floor - 0.001, floor + 0.007, bevel=0.0015)
         sweep(p, NAVY, [(side * 0.0105, 0.0, floor + 0.005), (side * 0.009, 0.0, floor + 0.033)], [0.0075, 0.009], n=6)
     rings = ((floor + 0.031, 0.0176, 0.0115), (floor + 0.056, 0.021, 0.0135), (floor + 0.064, 0.012, 0.009))
     lib.tube(p, WHITE, "z", [(z, hx, hy, 0.0, 0.0) for z, hx, hy in rings], n=10)
-    lib.tube(p, BLACK, "z", [(floor + 0.027, 0.0184, 0.0122, 0.0, 0.0), (floor + 0.0315, 0.0184, 0.0122, 0.0, 0.0)], n=10)
+    lib.tube(p, "dark_brown", "z", [(floor + 0.027, 0.0184, 0.0122, 0.0, 0.0), (floor + 0.0315, 0.0184, 0.0122, 0.0, 0.0)], n=10)
     tie = [(-0.003, floor + 0.061), (0.003, floor + 0.061), (0.0045, floor + 0.042), (0.0, floor + 0.0365), (-0.0045, floor + 0.042)]
     shapes.paint(p, WHITE, [(RED, tie)])
     shoulder = floor + 0.056
@@ -155,6 +159,8 @@ def bobblehead():
     sweep(p, WHITE, [(-0.017, 0.0, shoulder), (-0.027, -0.003, shoulder - 0.019), (-0.0245, -0.018, shoulder - 0.011)], [0.0062, 0.0055, 0.0045], n=5)
     ball(p, SKIN, (-0.0235, -0.021, shoulder - 0.009), 0.0052, n=6, rings=1)
     lathe(p, ORANGE, [(shoulder - 0.014, 0.0052), (shoulder - 0.002, 0.0056), (shoulder - 0.002, 0.0046), (shoulder - 0.004, 0.0044)], centre=(-0.0235, -0.028), n=6)
+    handle = [(-0.0285, -0.0275, shoulder - 0.0045), (-0.034, -0.0275, shoulder - 0.008), (-0.028, -0.0275, shoulder - 0.0115)]
+    sweep(p, ORANGE, handle, 0.0009, n=3)
     neck = floor + 0.062
     coil = [polar(120.0 * k, 0.0045, neck + 0.0016 * k) for k in range(8)]
     sweep(p, STEEL, coil, 0.0011, n=3)
@@ -163,6 +169,7 @@ def bobblehead():
     return p
 
 
+EYE = "porcelain"                                              # the eyes have a white of their own, so a new shirt leaves them alone
 _HEAD = ((-0.034, 0.016, 0.015), (-0.027, 0.0265, 0.024), (-0.006, 0.0325, 0.029), (0.014, 0.0325, 0.029), (0.028, 0.0255, 0.024), (0.034, 0.013, 0.012))
 
 
@@ -172,12 +179,12 @@ def _big_head(p, z):
     eyes, pupils, lines = [], [], []
     for side in (-1, 1):
         x = side * 0.0125
-        eyes.append((WHITE, inlay.regular(8, 0.0068, x, z + 0.002)))
+        eyes.append((EYE, inlay.regular(8, 0.0068, x, z + 0.002)))
         pupils.append((BLACK, inlay.regular(6, 0.0036, x - side * 0.001, z + 0.0015)))
         lines.append((WALNUT, [(x - 0.0065, z + 0.011), (x + 0.0065, z + 0.011), (x + 0.005, z + 0.0137), (x - 0.005, z + 0.0137)]))
     smile = [("barn_red", [(-0.011, z - 0.0145), (-0.006, z - 0.0195), (0.006, z - 0.0195), (0.011, z - 0.0145)])]
     shapes.paint(p, SKIN, eyes + lines + smile)
-    shapes.paint(p, WHITE, pupils, where=lambda c: c.y < -0.015)
+    shapes.paint(p, EYE, pupils, where=lambda c: c.y < -0.015)
     shapes.blob(p, SKIN, (0.0, -0.0295, z - 0.0065), (0.0038, 0.0042, 0.0042), n=6, rings=1)
     for side in (-1, 1):
         lathe(p, SKIN, [(side * 0.0305, 0.007), (side * 0.0375, 0.0045)], centre=(0.002, z - 0.002), axis="x", n=6)
@@ -249,7 +256,7 @@ def drinking_bird():
         lathe(p, YELLOW, [(-0.011, 0.0055), (-0.033, 0.001)], centre=(0.0, 0.169), axis="y", n=5)
         for side in (-1, 1):
             lathe(p, WHITE, [(side * 0.0105, 0.0046), (side * 0.0148, 0.003)], centre=(-0.0065, 0.1735), axis="x", n=6)
-            lathe(p, BLACK, [(side * 0.0146, 0.0022), (side * 0.0156, 0.0015)], centre=(-0.0068, 0.1735), axis="x", n=5)
+            lathe(p, DARK, [(side * 0.0146, 0.0022), (side * 0.0156, 0.0015)], centre=(-0.0068, 0.1735), axis="x", n=5)
         lathe(p, BLACK, [(0.1795, 0.0165), (0.1825, 0.0165), (0.1825, 0.0105), (0.204, 0.0115)], n=10)
         lathe(p, WHITE, [(0.1824, 0.0112), (0.187, 0.0114)], n=10)
         desk.leaf(p, (ORANGE, None, None), [(0.0, 0.015, 0.03), (0.0, 0.034, 0.042), (0.0, 0.044, 0.068)], [0.003, 0.0095, 0.0012], 0.0012, side=(1, 0, 0))
@@ -459,7 +466,7 @@ def _die(p, colour, pips, centre, turn, numbers, size=0.019):
         v = n.cross(u)
         place = _turned_plane(n * half, u, v, spin)
         flat = half - cut
-        marks = [] if way[2] < 0 else [(pips, inlay.regular(5, size * 0.09, s * step, t * step, turn=15.0)) for s, t in _PIPS[number]]
+        marks = [(pips, inlay.regular(5, size * 0.09, s * step, t * step, turn=15.0)) for s, t in _PIPS[number]]
         inlay.inlay(p, colour, inlay.rect(-flat, -flat, flat, flat), place, marks)
         for su, sv in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
             corner[(way, tuple(round(c) for c in u * su + v * sv))] = place(su * flat, sv * flat)
@@ -471,12 +478,12 @@ def dice():
     """Three dice thrown out of a leather dice cup that stands beside them."""
     p = Prop("GD_Dice_01")
     cup = (-0.028, 0.02)
-    lathe(p, "leather_brown", [(0.0, 0.033), (0.004, 0.035), (0.082, 0.038), (0.086, 0.0395), (0.09, 0.038), (0.088, 0.0345), (0.006, 0.0305)], centre=cup, n=12)
-    lathe(p, "dark_brown", [(0.0055, 0.031), (0.0085, 0.0295)], centre=cup, n=12)
-    lathe(p, "golden", [(0.072, 0.0378), (0.0722, 0.0385), (0.0748, 0.0386), (0.075, 0.0379)], centre=cup, n=12, wrap=True)
+    lathe(p, "leather_brown", [(0.0, 0.033), (0.004, 0.035), (0.082, 0.038), (0.086, 0.0395), (0.09, 0.038), (0.088, 0.0345), (0.006, 0.0305)], centre=cup, n=9)
+    lathe(p, "dark_brown", [(0.0055, 0.0305), (0.0085, 0.0293)], centre=cup, n=9)
+    lathe(p, "golden", [(0.072, 0.0378), (0.0722, 0.0385), (0.0748, 0.0386), (0.075, 0.0379)], centre=cup, n=9, wrap=True)
     _die(p, WHITE, BLACK, (0.032, 0.012), 24.0, (2, 3, 1))
     _die(p, RED, WHITE, (0.018, -0.03), -17.0, (4, 1, 5))
-    _die(p, WHITE, BLACK, (0.052, -0.022), 51.0, (3, 6, 5))
+    _die(p, "book_blue", WHITE, (0.052, -0.022), 51.0, (3, 6, 5))
     return desk.centred(p)
 
 

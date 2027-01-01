@@ -4,8 +4,11 @@ them, painted from the palette alone, with no flickering faces, and their print 
 import json
 import struct
 import unittest
+from collections import Counter
+from math import cos, radians, sin
 from pathlib import Path
 
+from tests import touching
 from tests.glbflicker import flicker
 from tests.test_flush_marks import LIMIT, triangles, worst_mark
 from tools import catalog_desk, paints
@@ -33,6 +36,15 @@ SIZES = {
 # model -> the colours painted or printed on it
 MARKS = {"GD_Bobblehead_01": ("barn_red", "label_red"), "GD_TinRobot_01": ("paint_yellow", "paper"), "GD_NestingDolls_01": ("hair_blond", "skin_pale"),
          "GD_SnowGlobe_01": ("glow_warm",), "GD_DinoFigure_01": ("dark_brown", "grass")}
+
+ADRIFT = {"GD_SnowGlobe_01": 16, "GD_WaxLamp_01": 3}                # pieces that hang in a liquid: the flakes, the wax
+TILES = ("trailer_teal", "food_orange", "fabric_pink", "hi_vis", "alien_violet", "book_blue")
+
+
+def area(tri):
+    (ax, ay, az), (bx, by, bz), (cx, cy, cz) = tri
+    ux, uy, uz, vx, vy, vz = bx - ax, by - ay, bz - az, cx - ax, cy - ay, cz - az
+    return ((uy * vz - uz * vy) ** 2 + (uz * vx - ux * vz) ** 2 + (ux * vy - uy * vx) ** 2) ** 0.5 / 2
 
 
 def document(aid):
@@ -97,6 +109,32 @@ class DeskDecor(unittest.TestCase):
                     off = worst_mark(self.tris[aid], names.index(colour))
                     self.assertIsNotNone(off, "no such mark on the model")
                     self.assertLessEqual(off, LIMIT)
+
+    def test_nothing_floats_but_what_hangs_in_a_liquid(self):
+        for aid, _ in self.each():
+            pieces = touching.split("", [tuple((x, -z, y) for x, y, z in tri) for _, tri in self.tris[aid]])
+            self.assertLessEqual(len(touching.loose(pieces, touching.FLOOR)), ADRIFT.get(aid, 0))
+
+    def test_the_twist_puzzle_has_four_tiles_of_each_colour(self):
+        names = [name for name, _ in paints.palette_entries()]
+        sums = Counter()
+        for swatch, tri in self.tris["GD_PuzzleCube_01"]:
+            sums[names[swatch]] += area(tri)
+        for colour in TILES:
+            self.assertAlmostEqual(sums[colour], sums[TILES[0]], delta=3e-5)          # a tile is 3.4e-4
+
+    def test_the_bird_drinks(self):
+        """Tipped all the way, the beak's point is below the water and within the glass."""
+        aid, names = "GD_DrinkingBird_01", [name for name, _ in paints.palette_entries()]
+        part = self.assets[aid]["parts"]["Bird"]
+        self.assertEqual(part["axis"], [1, 0, 0])
+        _, py, pz = part["pivot"]
+        turn = radians(part["limit"])
+        beak = [p for swatch, tri in self.tris[aid] if names[swatch] == "paint_yellow" for p in tri]
+        y, z = min((py + (q[1] - py) * cos(turn) - (q[2] - pz) * sin(turn), pz + (q[1] - py) * sin(turn) + (q[2] - pz) * cos(turn)) for q in beak)
+        water = [p for swatch, tri in self.tris[aid] if names[swatch] == "clear_water" for p in tri]
+        self.assertLess(y, max(p[1] for p in water))
+        self.assertTrue(min(p[2] for p in water) < z < max(p[2] for p in water))
 
 
 if __name__ == "__main__":

@@ -2716,10 +2716,10 @@
   "gold": "Bow"
  },
  "GD_Geode_01": {
-  "$main": "Crystal bed",
+  "$main": "Deep crystals",
   "rock": "Rind",
-  "alien_violet": "Crystals",
-  "concrete": "Inner band",
+  "alien_violet": "Light crystals",
+  "concrete": "Rind patches",
   "horn_cream": "Cut edge"
  },
  "GD_NestingDolls_01": {
@@ -2751,20 +2751,20 @@
   "$main": "Stand and hair",
   "skin": "Skin",
   "enamel_white": "Shirt",
-  "black": "Shoes and belt",
+  "dark_brown": "Shoes and belt",
   "navy": "Pants"
  },
  "GD_BurrPuzzle_01": {
-  "$main": "Upright sticks",
-  "rust": "Crosswise sticks",
-  "wood_dark": "Lengthwise sticks"
+  "$main": "Crosswise sticks",
+  "rust": "Lengthwise sticks",
+  "wood_dark": "Upright sticks"
  },
  "GD_Dice_01": {
   "$main": "Cup",
   "dark_brown": "Cup lining",
   "enamel_white": "First die",
   "label_red": "Second die",
-  "golden": "Cup band"
+  "book_blue": "Third die"
  },
  "GD_Hourglass_01": {
   "$main": "Frame",
@@ -2772,10 +2772,10 @@
  },
  "GD_PuzzleCube_01": {
   "$main": "Body",
-  "trailer_teal": "First face",
-  "food_orange": "Second face",
-  "fabric_pink": "Third face",
-  "hi_vis": "Fourth face"
+  "trailer_teal": "First tiles",
+  "alien_violet": "Second tiles",
+  "fabric_pink": "Third tiles",
+  "book_blue": "Fourth tiles"
  },
  "GD_ZenGarden_01": {
   "$main": "Tray",

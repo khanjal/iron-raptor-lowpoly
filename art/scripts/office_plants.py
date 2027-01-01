@@ -52,7 +52,7 @@ def succulent_tray():
     prism(p, CLAY, chamfered(0.0, 0.0, 0.1485, 0.0435, 0.0115), 0.0, 0.016)
     prism(p, SAND, chamfered(0.0, 0.0, 0.143, 0.038, 0.0085), 0.012, 0.052)
     top = 0.052
-    rosette(p, (BLUSH, None, "berry_red"), (-0.103, -0.002, top + 0.002), ((6, 0.036, 0.0125, 16.0, 0.0), (4, 0.026, 0.0105, 50.0, 0.006)), 0.0035,
+    rosette(p, (BLUSH, None, "berry_red"), (-0.103, -0.002, top - 0.0015), ((6, 0.036, 0.0125, 16.0, 0.0), (4, 0.026, 0.0105, 50.0, 0.006)), 0.0035,
             fine=False)
     for k in range(7):
         ring = 1 if k < 5 else 0
@@ -118,7 +118,7 @@ def _teeth(p, spine, widths, bearing):
         way = (spine[k + 1] - spine[k]).normalized()
         up = way.cross(across)
         for side in (-1, 1):
-            root = spine[k] + across * side * (widths[k] - 0.0015) + up * 0.33 * widths[k]
+            root = spine[k] + across * side * widths[k] * 0.84 + up * 0.3 * widths[k]
             thorn(p, CREAM, root, across * side + way * 0.7, 0.006, 0.0016)
 
 
@@ -231,6 +231,9 @@ def orchid():
         lathe(p, STEEL, [(top + z, 0.0058), (top + z + 0.006, 0.0058)], centre=(x, y), n=6)
     for (x, y, z), size, tilt in (((-0.02, -0.006, top + 0.285), 0.04, 5.0), ((0.018, -0.02, top + 0.325), 0.039, 8.0), ((0.053, -0.03, top + 0.3), 0.037, 12.0)):
         _bloom(p, (x, y, z), size, tilt)
+    for start, end in (((-0.0205, 0.0075, top + 0.283), (-0.02, -0.007, top + 0.285)), ((0.016, -0.0055, top + 0.338), (0.018, -0.021, top + 0.325)),
+                       ((0.053, -0.0135, top + 0.328), (0.053, -0.031, top + 0.3))):
+        sweep(p, LIME, [start, end], 0.0013, n=3)
     for x, y, z, r in ((0.083, -0.021, top + 0.288, 0.009), (0.1, -0.024, top + 0.258, 0.007)):
         lathe(p, LIME, [(z - r * 1.3, r * 0.3), (z, r), (z + r * 1.2, r * 0.3)], centre=(x, y), n=5)
     return p
@@ -387,7 +390,9 @@ def fiddle_leaf_fig():
         height = top + 0.42 + 0.58 * share
         length = 0.34 - 0.13 * share
         bearing = 137.5 * k + 20.0
-        stem = polar(bearing, 0.004, height)
+        low, high = next((a, b) for a, b in zip(trunk[1:], trunk[2:]) if height <= b[2] + 0.001)
+        along = (height - low[2]) / (high[2] - low[2])
+        stem = polar(bearing, 0.003, height, [u + (v - u) * along for u, v in zip(low[:2], high[:2])])
         rise = 18.0 + 52.0 * share
         spine = arch(stem, bearing, length, rise, 62.0 - 20.0 * share, 4)
         widths = [0.006, length * 0.19, length * 0.22, length * 0.33, length * 0.04]

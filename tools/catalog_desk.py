@@ -41,7 +41,7 @@ TOYS = {
     "GD_WaxLamp_01": _toy("wax-lamp", "Wax motion lamp", "lamp light glow retro wax blobs"),
     "GD_DrinkingBird_01": _toy("drinking-bird", "Drinking bird", "bird glass science dipping"),
     "GD_Hourglass_01": _toy("hourglass", "Hourglass", "sand timer clock wood"),
-    "GD_SpringToy_01": _toy("spring-toy", "Walking spring", "spring coil metal stairs"),
+    "GD_SpringToy_01": _toy("spring-toy", "Walking spring", "spring coil rainbow plastic stairs"),
     "GD_ZenGarden_01": _toy("sand-garden", "Desk sand garden", "zen sand rake stones calm"),
     "GD_BurrPuzzle_01": _toy("burr-puzzle", "Wooden burr puzzle", "puzzle wood interlocking brain teaser"),
     "GD_Pinwheel_01": _toy("pinwheel", "Pinwheel", "pinwheel wind spinner paper"),
@@ -69,18 +69,18 @@ PARTS = {
     "GD_SucculentTray_01": {"Trough": TERRACOTTA, "Gravel": "horn_cream", "Rosette": "corn_leaf", "Cactus": LEAF},
     "GD_BarrelCactus_01": {"Pot": NAVY, "Stem": LEAF, "Soil": SOIL, "Spines": YELLOW},
     "GD_Aloe_01": {"Leaves": "fabric_green", "Pot": TERRACOTTA, "Soil": SOIL},
-    "GD_Bonsai_01": {"Dish": NAVY, "Moss": "grass", "Lower foliage": DEEP, "Middle foliage": LEAF, "Top foliage": "corn_leaf"},
+    "GD_Bonsai_01": {"Dish": NAVY, "Moss": "grass", "Inner foliage": DEEP, "Needles": LEAF, "Top needles": "corn_leaf"},
     "GD_Orchid_01": {"Pot": "office_grey", "Leaves": LEAF, "Petals": PORCELAIN, "Potting bark": "bark"},
     "GD_SpiderPlant_01": {"Pot": TEAL, "Leaves": LEAF, "Soil": SOIL, "Leaf stripes": "cream"},
-    "GD_Pothos_01": {"Leaves": LEAF, "Pot": PORCELAIN, "Saucer": "wood_light", "Soil": SOIL, "Pale leaves": "corn_leaf"},
+    "GD_Pothos_01": {"Leaves": LEAF, "Pot": PORCELAIN, "Stand": "wood_light", "Soil": SOIL, "Pale leaves": "corn_leaf"},
     "GD_Monstera_01": {"Leaves": LEAF, "Dark leaves": DEEP, "Pot": PORCELAIN, "Stems": GREEN, "Soil": SOIL},
     "GD_FiddleLeafFig_01": {"Leaves": LEAF, "Dark leaves": DEEP, "Planter": "office_grey", "Stand": "wood_light", "Trunk": "bark"},
     "GD_TinRobot_01": {"Body": TEAL, "Feet and hands": RED, "Arms and legs": STEEL},
     "GD_WaxLamp_01": {"Base and cap": STEEL, "Wax": "glow_red"},
-    "GD_DrinkingBird_01": {"Stand": TEAL, "Head": RED, "Hat": BLACK},
+    "GD_DrinkingBird_01": {"Stand": TEAL, "Head and liquid": RED, "Hat": BLACK},
     "GD_ModelRocket_01": {"Stand": WALNUT, "Nose and fins": RED, "Body": WHITE, "Nozzle": STEEL},
     "GD_SnowGlobe_01": {"Foot": WALNUT, "Snow": WHITE, "Foot bands": "gold", "Cabin": RED, "Trees": DEEP},
-    "GD_DinoFigure_01": {"Body": GREEN, "Belly": "lettuce_heart"},
+    "GD_DinoFigure_01": {"Body": GREEN, "Belly": "lettuce_heart", "Back spots": "grass"},
     "GD_PaperCrane_01": {"Folded paper": "fabric_pink"},
     "GD_Pinwheel_01": {"First sails": RED, "Second sails": SKY, "Base": WALNUT, "Stick": "wood_light"},
 }
@@ -104,11 +104,14 @@ PAINTS_DESK = {aid: _pot(aid, base, *part) for aid, base, *part in (
 PAINTS_DESK.update({aid: _paint(aid, base, part, choices) for aid, base, part, choices in (
     ("GD_TinRobot_01", "Teal", "Body", (("Red", "cap_red"), ("Yellow", YELLOW), ("Silver", "concrete"), ("Green", GREEN))),
     ("GD_WaxLamp_01", "Red wax", "Wax", (("Green wax", "#7DFF6A"), ("Blue wax", "#5AB4FF"), ("Orange wax", "#FFA63A"))),
-    ("GD_DrinkingBird_01", "Red", "Head", (("Blue", BLUE), ("Green", GREEN), ("Orange", ORANGE))),
+    ("GD_DrinkingBird_01", "Red", "Head and liquid", (("Blue", BLUE), ("Green", GREEN), ("Orange", ORANGE))),
     ("GD_PaperCrane_01", "Pink", "Folded paper", (("White", WHITE), ("Red", RED), ("Blue", SKY), ("Yellow", YELLOW))),
     ("GD_ModelRocket_01", "Red", "Nose and fins", (("Blue", BLUE), ("Green", GREEN), ("Orange", ORANGE))),
-    ("GD_SnowGlobe_01", "Red cabin", "Cabin", (("Blue cabin", BLUE), ("Green cabin", GREEN), ("Yellow cabin", YELLOW))),
-    ("GD_DinoFigure_01", "Green", "Body", (("Blue", "wing_blue"), ("Orange", ORANGE), ("Purple", "alien_violet"))))})
+    ("GD_SnowGlobe_01", "Red cabin", "Cabin", (("Blue cabin", BLUE), ("Green cabin", GREEN), ("Yellow cabin", YELLOW))))})
+PAINTS_DESK["GD_DinoFigure_01"] = {"base": "Green", "parts": PARTS["GD_DinoFigure_01"], "presets": {
+    "Blue": {"set": {"Body": "wing_blue", "Back spots": BLUE}},
+    "Orange": {"set": {"Body": ORANGE, "Back spots": "rust"}},
+    "Purple": {"set": {"Body": "alien_violet", "Back spots": "grape_purple"}}}}
 PAINTS_DESK["GD_Pinwheel_01"] = {"base": "Red and blue", "parts": PARTS["GD_Pinwheel_01"], "presets": {
     "Yellow and teal": {"set": {"First sails": YELLOW, "Second sails": TEAL}},
     "Green and white": {"set": {"First sails": GREEN, "Second sails": WHITE}}}}

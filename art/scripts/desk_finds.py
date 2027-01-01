@@ -93,7 +93,7 @@ def _doll(p, x, y, h, scarf, apron):
     hair = [[(x + s * u * h, v * h) for u, v in ((0.0, 0.89), (0.0, 0.85), (0.1, 0.8), (0.1, 0.83))] for s in (-1, 1)]
     marks = [("hair_blond", half) for half in hair]
     marks += [(BLACK, inlay.regular(4, 0.0155 * h, x + s * 0.038 * h, 0.782 * h)) for s in (-1, 1)]
-    marks += [(RED, inlay.rect(x - 0.022 * h, 0.717 * h, x + 0.022 * h, 0.732 * h))]
+    marks += [("barn_red", inlay.rect(x - 0.022 * h, 0.717 * h, x + 0.022 * h, 0.732 * h))]
     shapes.paint(p, SKIN, marks, where=near)
     shapes.paint(p, apron, [(WHITE, [(x + u * h, v * h) for u, v in inlay.regular(6, 0.13, 0.0, 0.25, turn=30.0)])], where=near)
     petals = [(scarf, inlay.regular(4, 0.036 * h, x + 0.052 * h * cos(radians(a)), (0.25 + 0.052 * sin(radians(a))) * h)) for a in (90, 210, 330)]
@@ -183,7 +183,7 @@ def _ship(p, water):
 # ===== Geode ========================================================================================================
 @piece("Geode")
 def geode():
-    """Half an amethyst geode set upright: rough grey rind, a pale band inside it, and a hollow lined with violet crystals."""
+    """Half an amethyst geode set upright: rough grey rind, a pale band inside it, and a hollow lined with violet crystals of two shades."""
     p = Prop("GD_Geode_01")
     # the scatter of a fixed seed, nothing secret
     rng = random.Random(14)  # NOSONAR
@@ -208,7 +208,7 @@ def geode():
             root = Vector((hx * share * cos(a), y, mid + hz * share * sin(a)))
             # the scatter of a fixed seed, nothing secret
             way = Vector((-cos(a) * share * 1.25 + rng.uniform(-0.18, 0.18), -1.0, -sin(a) * share * 1.25 + rng.uniform(-0.18, 0.18)))  # NOSONAR
-            _crystal(p, (LILAC, VIOLET, "alien_violet", "wallpaper")[(k + tier) % 3], root, way, size * rng.uniform(0.8, 1.15))  # NOSONAR
+            _crystal(p, (LILAC, VIOLET, LILAC)[(k + tier) % 3], root, way, size * rng.uniform(0.8, 1.15))  # NOSONAR
     return desk.centred(p)
 
 

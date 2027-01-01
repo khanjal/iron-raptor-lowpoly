@@ -55810,6 +55810,11 @@
      "part": "Belly",
      "swatch": 112,
      "hex": "#E2EDA0"
+    },
+    {
+     "part": "Back spots",
+     "swatch": 8,
+     "hex": "#5E8C4A"
     }
    ],
    "paints": [
@@ -55822,21 +55827,24 @@
      "name": "Blue",
      "hex": "#4A90E2",
      "swap": {
-      "116": "#4A90E2"
+      "116": "#4A90E2",
+      "8": "#2F5F8F"
      }
     },
     {
      "name": "Orange",
      "hex": "#E8922A",
      "swap": {
-      "116": "#E8922A"
+      "116": "#E8922A",
+      "8": "#9A5A3A"
      }
     },
     {
      "name": "Purple",
      "hex": "#6E4FA0",
      "swap": {
-      "116": "#6E4FA0"
+      "116": "#6E4FA0",
+      "8": "#5A2E6B"
      }
     }
    ]
@@ -55872,7 +55880,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Crystal bed",
+     "part": "Deep crystals",
      "swatch": 121,
      "hex": "#5A2E6B"
     },
@@ -55882,12 +55890,12 @@
      "hex": "#8A8A85"
     },
     {
-     "part": "Crystals",
+     "part": "Light crystals",
      "swatch": 81,
      "hex": "#6E4FA0"
     },
     {
-     "part": "Inner band",
+     "part": "Rind patches",
      "swatch": 46,
      "hex": "#9A9A94"
     },
@@ -61077,17 +61085,17 @@
      "hex": "#5E8C4A"
     },
     {
-     "part": "Lower foliage",
+     "part": "Inner foliage",
      "swatch": 52,
      "hex": "#2F5A3A"
     },
     {
-     "part": "Middle foliage",
+     "part": "Needles",
      "swatch": 78,
      "hex": "#3F7A3A"
     },
     {
-     "part": "Top foliage",
+     "part": "Top needles",
      "swatch": 49,
      "hex": "#8DB752"
     }
@@ -61212,7 +61220,7 @@
    "size": [
     0.608,
     1.478,
-    0.593
+    0.591
    ],
    "glb": "models/GD_FiddleLeafFig_01.glb",
    "thumb": "thumbs/GD_FiddleLeafFig_01.png",
@@ -61520,7 +61528,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 900,
+   "triangles": 924,
    "size": [
     0.272,
     0.46,
@@ -61643,7 +61651,7 @@
      "hex": "#EDEDE8"
     },
     {
-     "part": "Saucer",
+     "part": "Stand",
      "swatch": 0,
      "hex": "#C9A06A"
     },
@@ -62501,7 +62509,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 982,
+   "triangles": 996,
    "size": [
     0.076,
     0.153,
@@ -62550,8 +62558,8 @@
     },
     {
      "part": "Shoes and belt",
-     "swatch": 7,
-     "hex": "#1B1B1E"
+     "swatch": 36,
+     "hex": "#4A3322"
     },
     {
      "part": "Pants",
@@ -62590,17 +62598,17 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Upright sticks",
+     "part": "Crosswise sticks",
      "swatch": 0,
      "hex": "#C9A06A"
     },
     {
-     "part": "Crosswise sticks",
+     "part": "Lengthwise sticks",
      "swatch": 4,
      "hex": "#9A5A3A"
     },
     {
-     "part": "Lengthwise sticks",
+     "part": "Upright sticks",
      "swatch": 1,
      "hex": "#6B4A2E"
     }
@@ -62623,11 +62631,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 966,
+   "triangles": 988,
    "size": [
-    0.132,
+    0.129,
     0.09,
-    0.101
+    0.1
    ],
    "glb": "models/GD_Dice_01.glb",
    "thumb": "thumbs/GD_Dice_01.png",
@@ -62656,9 +62664,9 @@
      "hex": "#C0392B"
     },
     {
-     "part": "Cup band",
-     "swatch": 34,
-     "hex": "#D9A441"
+     "part": "Third die",
+     "swatch": 75,
+     "hex": "#2E4A7A"
     }
    ]
   },
@@ -62771,7 +62779,7 @@
      "hex": "#5FA5A0"
     },
     {
-     "part": "Head",
+     "part": "Head and liquid",
      "swatch": 102,
      "hex": "#C0392B"
     },
@@ -63038,7 +63046,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 672,
+   "triangles": 736,
    "size": [
     0.074,
     0.057,
@@ -63056,24 +63064,24 @@
      "hex": "#F2F2EE"
     },
     {
-     "part": "First face",
+     "part": "First tiles",
      "swatch": 89,
      "hex": "#5FA5A0"
     },
     {
-     "part": "Second face",
-     "swatch": 100,
-     "hex": "#E8922A"
+     "part": "Second tiles",
+     "swatch": 81,
+     "hex": "#6E4FA0"
     },
     {
-     "part": "Third face",
+     "part": "Third tiles",
      "swatch": 66,
      "hex": "#D9A0A8"
     },
     {
-     "part": "Fourth face",
-     "swatch": 22,
-     "hex": "#D6E04A"
+     "part": "Fourth tiles",
+     "swatch": 75,
+     "hex": "#2E4A7A"
     }
    ]
   },
@@ -63125,9 +63133,10 @@
    "tags": [
     "coil",
     "desk",
-    "metal",
     "new",
     "office",
+    "plastic",
+    "rainbow",
     "spring",
     "stairs",
     "toy"
