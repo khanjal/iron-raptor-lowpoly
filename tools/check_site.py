@@ -92,7 +92,10 @@ def choice_nodes(c):
 
 def hidden_choice_triangles(a, doc):
     """The triangles of the option choices not shown first (every choice of a group but its default): the manifest counts the model as it is shown."""
-    hidden = {n for g, c in option_choices(a) if c.get("name") != g.get("default") for n in choice_nodes(c)}
+    first = [c for g, c in option_choices(a) if c.get("name") == g.get("default")]
+    hidden = {n for g, c in option_choices(a) if c not in first for n in (*choice_nodes(c), c.get("tucked"))}
+    unseen = "node" if any(c.get("covers") for c in first) else "tucked"          # under a jacket a shirt is shown by what is tucked
+    hidden |= {c[unseen] for c in first if "tucked" in c}
     return sum(mesh_triangles(doc, doc["meshes"][n["mesh"]]) for n in doc.get("nodes", []) if n.get("name") in hidden and "mesh" in n)
 
 
@@ -236,16 +239,23 @@ def _check_option_choices(g, nodes, err):
     choices = [c.get("name") for c in g["choices"] if isinstance(c, dict)]
     if len(choices) != len(g["choices"]) or not all(isinstance(c, str) for c in choices) or len(set(choices)) != len(choices):
         err(f"options {g['name']}: choices need distinct names")
-    if g.get("default") not in choices:
+    if g.get("default") not in choices and not (g.get("default") is None and g.get("none")):          # a group may start on its "none"
         err(f"options {g['name']}: default {g.get('default')!r} is not one of its choices")
     for c in g["choices"]:
-        more = c.get("with", []) if isinstance(c, dict) else []
-        if not isinstance(more, list) or not all(isinstance(n, str) for n in more):
-            err(f"options {g['name']}: with should be a list of node names, not {more!r}")
-        own = choice_nodes(c) if isinstance(c, dict) and isinstance(c.get("node"), str) else []
-        if not own or len(set(own)) != len(own) or nodes & set(own):
-            err(f"options {g['name']}: choice {c!r} needs a node name of its own")
-        nodes.update(own)
+        _check_choice(g, c, nodes, err)
+
+
+def _check_choice(g, c, nodes, err):
+    """One choice of a group: the nodes it names are its own."""
+    more = c.get("with", []) if isinstance(c, dict) else []
+    if not isinstance(more, list) or not all(isinstance(n, str) for n in more):
+        err(f"options {g['name']}: with should be a list of node names, not {more!r}")
+    own = choice_nodes(c) if isinstance(c, dict) and isinstance(c.get("node"), str) else []
+    if own and "tucked" in c:
+        own.append(str(c["tucked"]))
+    if not own or len(set(own)) != len(own) or nodes & set(own):
+        err(f"options {g['name']}: choice {c!r} needs a node name of its own")
+    nodes.update(own)
 
 
 def _check_option_group(g, names, nodes, err):
@@ -261,6 +271,14 @@ def _check_option_group(g, names, nodes, err):
     _check_option_choices(g, nodes, err)
 
 
+def _check_option_without(groups, names, err):
+    """What a choice leaves empty: other groups of the model."""
+    for g, c in option_choices({"options": groups}):
+        empty = c.get("without", [])
+        if not isinstance(empty, list) or not all(isinstance(n, str) and n in names and n != g.get("name") for n in empty):
+            err(f"options {g.get('name')}: without should be a list of other groups, not {empty!r}")
+
+
 def check_options(a, err):
     """options: [{name, default, none (a label or null), choices: [{name, node}]}], names unique, the default one of the choices, every node named once."""
     groups = a.get("options")
@@ -270,13 +288,14 @@ def check_options(a, err):
     names, nodes = set(), set()
     for g in groups:
         _check_option_group(g, names, nodes, err)
+    _check_option_without(groups, names, err)
 
 
 def check_option_nodes(a, doc, err):
     """Every option choice names a mesh node of the GLB."""
     meshes = {n.get("name") for n in doc.get("nodes", []) if "mesh" in n}
     for g, c in option_choices(a):
-        for node in choice_nodes(c):
+        for node in (*choice_nodes(c), *([c["tucked"]] if "tucked" in c else [])):
             if node not in meshes:
                 err(f"options {g.get('name')}: choice {c.get('name')!r} has no mesh node {node!r} in the GLB")
 

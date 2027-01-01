@@ -242,9 +242,21 @@ export class Panel {
     this.syncStartOver();
   }
 
+  choiceOf(g) {
+    return this.picked.has(g.name) ? this.picked.get(g.name) : g.default;
+  }
+
+  // The choice that leaves this group empty for as long as it is worn (a hoodie: no jacket over it), which the viewer then does not show.
+  emptiedBy(g) {
+    return this.options.map((o) => o.choices.find((c) => c.name === this.choiceOf(o))).find((c) => c?.without?.includes(g.name));
+  }
+
+  shownChoice(g) {
+    return this.emptiedBy(g) ? null : this.choiceOf(g);
+  }
+
   choiceName(g) {
-    const picked = this.picked.has(g.name) ? this.picked.get(g.name) : g.default;
-    return picked ?? g.none;
+    return this.shownChoice(g) ?? g.none;
   }
 
   buildOptions() {
@@ -259,7 +271,12 @@ export class Panel {
     const pills = [...g.choices.map((c) => c.name), ...(g.none ? [null] : [])].map((name) => {
       const b = el('button', { class: 'pill', type: 'button' }, name ?? g.none);
       b.onclick = () => this.setOption(g.name, name);
-      this.optionSync.push(() => b.setAttribute('aria-pressed', (this.picked.has(g.name) ? this.picked.get(g.name) : g.default) === name));
+      this.optionSync.push(() => {
+        const other = this.emptiedBy(g);
+        b.setAttribute('aria-pressed', this.shownChoice(g) === name);
+        b.disabled = Boolean(other) && name !== null;
+        b.title = b.disabled ? `Not with: ${other.name}` : '';
+      });
       return b;
     });
     this.optionSync.push(() => { current.textContent = this.choiceName(g); });

@@ -17,7 +17,7 @@ LIMIT = 0.00105
 
 # the decor redrawn from scratch: every one is looked at below
 DECOR = ("GD_TeddyBear_01 GD_ToyTruck_01 GD_Chandelier_01 GD_TableLamp_Retro_01 GD_Candle_01 GD_TV_CRT_01 GD_Radio_Retro_01 GD_Clock_Wall_Retro_01 "
-         "GD_VaseFlowers_01 GD_Frame_Landscape_01 GH_Cushion_01 GD_Suitcase_01 GD_TV_Flat_Modern_01 GD_Monitor_01 GD_Laptop_01 GH_Kettle_01 GH_Mug_01 "
+         "GD_VaseFlowers_01 GD_FishBowl_01 GD_Frame_Landscape_01 GH_Cushion_01 GD_Suitcase_01 GD_TV_Flat_Modern_01 GD_Monitor_01 GD_Laptop_01 GH_Kettle_01 GH_Mug_01 "
          "GH_Plates_01 GH_Pot_01 GH_Blanket_01 GH_Curtains_Closed_01 GH_Curtains_Open_01 GH_Pillow_01 GH_Rug_01 GH_Rug_02 GH_Rug_03 GH_Rug_04 "
          "GD_FloorLamp_01 GD_DeskLamp_01 GD_CeilingShade_01 GD_Fluorescent_01 GD_KeroseneLamp_01 GD_NeonSign_01 GD_Radio_CB_01 GD_Radio_Handheld_01 "
          "GD_MobilePhone_01 GD_RotaryPhone_01 GD_SecurityCamera_01 GD_LightSwitch_01 GD_Keyboard_01 GD_ComputerTower_01 GD_Intercom_01 "
@@ -79,7 +79,7 @@ for _model in ("GD_Chandelier_01 GD_TableLamp_Retro_01 GD_Candle_01 GD_FloorLamp
 for _model in ("GD_TV_Flat_Modern_01 GD_Monitor_01 GD_Laptop_01 GD_Radio_CB_01 GD_Radio_Handheld_01 GD_MobilePhone_01 GD_RotaryPhone_01 GD_SecurityCamera_01 "
                "GD_LightSwitch_01 GD_Keyboard_01 GD_ComputerTower_01 GD_Intercom_01 GE_LandlinePhone_01 GO_Phone_01").split():
     UNMARKED[_model] = "screens, keys, dials and indicator lamps are parts of the case; no print at this scale"
-for _model in ("GD_TeddyBear_01 GD_ToyTruck_01 GD_VaseFlowers_01 GH_Cushion_01 GH_Pillow_01 GH_Curtains_Closed_01 GH_Curtains_Open_01 GD_PottedPlant_01 "
+for _model in ("GD_TeddyBear_01 GD_ToyTruck_01 GD_VaseFlowers_01 GD_FishBowl_01 GH_Cushion_01 GH_Pillow_01 GH_Curtains_Closed_01 GH_Curtains_Open_01 GD_PottedPlant_01 "
                "GD_Cactus_01 GD_HangingPlant_01 GD_DeerTrophy_01").split():
     UNMARKED[_model] = "soft things, toys and plants: the colours are volumes"
 for _model in ("GH_Kettle_01 GH_Pot_01 GD_Backpack_01 GD_BootsPair_01 GD_Broom_01 GD_CoatHooks_01 GD_Flashlight_01 GD_LaundryBasket_01 GD_MopBucket_01 "
@@ -255,7 +255,7 @@ def thinnest(patch):
 
 class FlushMarks(unittest.TestCase):
     def test_every_decor_model_is_accounted_for(self):
-        self.assertEqual(len(DECOR), 85)
+        self.assertEqual(len(DECOR), 86)
         self.assertEqual(sorted(set(MARKS) | set(UNMARKED)), sorted(DECOR))
         self.assertFalse(set(MARKS) & set(UNMARKED))
 

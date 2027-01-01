@@ -62,10 +62,10 @@ def legwear(low, draw):
 
 
 @piece
-def trousers(colour="denim", belt="wood_dark", buckle="straw", turnup=None):
-    """Legs shaped to the thigh and calf, and a belt. Jeans (denim) have a turned-up cuff; turnup overrides that."""
+def trousers(colour="denim", belt="wood_dark", buckle="straw", turnup=None, low=.19):
+    """Legs shaped to the thigh and calf, and a belt. Jeans (denim) have a turned-up cuff; turnup overrides that. low: where the legs end."""
     def draw(f, _head):
-        hem = hem_height(f, .19)
+        hem = hem_height(f, low)
         rolled = (colour == "denim") if turnup is None else turnup
         breeches(f, colour, belt, buckle, hem, (.013, colour if rolled and not f.rise else None))
 
@@ -82,18 +82,18 @@ def shorts(colour="tan_uniform", belt="leather_brown"):
 
 
 @piece
-def cargo_trousers(colour="leaf_dark", belt="dark_brown"):
-    """Loose work trousers with a flapped pocket on each thigh."""
+def cargo_trousers(colour="leaf_dark", belt="dark_brown", low=.19):
+    """Loose work trousers with a flapped pocket on each thigh. low: where the legs end."""
     def draw(f, _head):
-        hem = hem_height(f, .19)
+        hem = hem_height(f, low)
         start = len(f.s.faces)
         breeches(f, colour, belt, "metal_dark", hem, (.019, None))
         seam = "navy" if colour != "navy" else "rubber"
         for _side, sgn in SIDES:                  # a pocket on the side of each thigh: its seam and its flap, cut into the cloth
             cy = f.leg_at(.68)[0]
             outer_side = functools.partial(on_the_side, sgn * f.leg_x())
-            for low, high, deep, paint in ((.615, .735, .052, seam), (.625, .725, .043, colour), (.722, .762, .055, belt if belt != colour else seam)):
-                f.s.inlay(start, square(cy - deep, cy + deep, low, high), paint, outer_side, axes=(1, 2))
+            for bottom, high, deep, paint in ((.615, .735, .052, seam), (.625, .725, .043, colour), (.722, .762, .055, belt if belt != colour else seam)):
+                f.s.inlay(start, square(cy - deep, cy + deep, bottom, high), paint, outer_side, axes=(1, 2))
 
     return legwear(.19, draw)
 
