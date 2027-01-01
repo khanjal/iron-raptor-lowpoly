@@ -12,7 +12,7 @@ What it checks:
   interactions  an entry's `interactions` file exists, is the model's own and agrees with `parts` and `lights`
   materials  only GlobalPaletteGlass and GlobalPaletteSmoke are blended (see-through), and anything blended is called one of them
   variants   name existing ids, and are symmetric
-  pages      index.html and stress.html: every script, stylesheet and import-map target exists; every id the page's own script (app.js, stress.js) looks up
+  pages      index.html, stress.html and watch.html: every script, stylesheet and import-map target exists; every id the page's own script (app.js, stress.js, watch.js) looks up
              exists in the page; the scripts import files that exist
 """
 
@@ -432,7 +432,7 @@ def check_against_glb(a, doc, err):
 
 
 # page -> (its own script, whose element lookups must all be in the page; every script of the page, whose imports must exist)
-PAGES = {"index.html": ("app.js", ("app.js", "viewer.js")), "stress.html": ("stress.js", ("stress.js",))}
+PAGES = {"index.html": ("app.js", ("app.js", "viewer.js")), "stress.html": ("stress.js", ("stress.js",)), "watch.html": ("watch.js", ("watch.js",))}
 
 
 def page_refs(html):
