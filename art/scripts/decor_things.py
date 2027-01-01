@@ -129,8 +129,9 @@ def _inside_bowl(z, gap=0.003):
 @piece("petcare", "FishBowl")
 def fish_bowl():
     """Parts (m): glass 0.26 across and 0.20 high, standing on the floor; lip, a ring round the glass's top edge; gravel, 0.030 deep on the
-    glass's foot, heaped at the back; water, a surface at 0.160; five stones and a plant of five leaves, rooted in the gravel behind the
-    middle. A fish swims within 0.07 of the middle, between 0.06 and 0.15 high: nothing stands there."""
+    glass's foot, heaped at the back; water, a surface at 0.160 with a line 0.005 deep round it; five stones and a plant of five leaves, rooted in the gravel along
+    the back. Within 0.082 of the middle, between 0.05 and 0.155 high, nothing stands: the goldfish at 0.62 of its size, its lowest point at 0.078, swims
+    round there on a circle of 0.040."""
     p = Prop("GD_FishBowl_01")
 
     def ring(z, r):
@@ -139,16 +140,19 @@ def fish_bowl():
     p.poly("clear_glass", ring(0.0, BOWL[0][1]), facing=(0, 0, -1))
     top, rim = BOWL[-1]
     edge = [Vector(v) for v in ring(top, rim)]
-    tube(p, "glass", edge + edge[:1], 0.003, n=4)
+    tube(p, "glass", edge + edge[:1], 0.003, n=4, cap=False)
     bed = 0.030
-    p.loft_rings("trailer_teal", [ring(0.003, _inside_bowl(0.003)), ring(0.016, _inside_bowl(0.016)), ring(bed, _inside_bowl(bed)),
+    p.loft_rings("trailer_teal", [ring(z, _inside_bowl(z, 0.001)) for z in (0.001, 0.022, bed)] + [
                             common.ring_z(bed + 0.008, 0, 0.030, 0.060, 0.045, n=BOWL_SIDES)])
-    p.poly("clear_water", ring(0.160, _inside_bowl(0.160, 0.002)), facing=(0, 0, 1))
+    level = 0.160
+    p.quads("clear_water", [ring(z, _inside_bowl(z, 0.002)) for z in (level - 0.005, level)], wrap=True, away_from=(0, 0, level))    # the water line: a full side would gray the fish
+    p.poly("clear_water", ring(level, _inside_bowl(level, 0.002)), facing=(0, 0, 1))
     for x, y, r, colour in ((-0.075, -0.040, 0.013, "rock"), (-0.055, -0.066, 0.009, "paint_white"), (0.070, -0.050, 0.011, "concrete"),
                             (0.088, -0.018, 0.009, "paint_white"), (-0.088, 0.010, 0.010, "concrete")):
         blob(p, colour, (x, y, bed + r * 0.35), (r, r * 0.9, r * 0.75), n=6, rings=2)
-    for k, (x, lean, tall) in enumerate(((-0.046, -0.022, 0.082), (-0.026, -0.008, 0.108), (-0.002, 0.004, 0.118), (0.022, 0.014, 0.096), (0.044, 0.024, 0.072))):
-        y = 0.083 - abs(x) * 0.25
-        sway = 0.005 if k % 2 else -0.005
-        tube(p, LEAF, [(x, y, bed), (x + lean * 0.4 + sway, y + 0.004, bed + tall * 0.5), (x + lean, y - 0.002, bed + tall)], [0.004, 0.006, 0.0008], n=4)
+    out = 0.094                                                                     # the leaves stand along the back, out of the fish's way
+    for k, (turn, tall) in enumerate(((58, 0.082), (74, 0.108), (91, 0.118), (107, 0.096), (123, 0.072))):
+        a0, a1 = radians(turn), radians(turn + (4 if k % 2 else -5))
+        tube(p, LEAF, [(out * cos(a0), out * sin(a0), bed - 0.002), (out * cos(a1), out * sin(a1), bed + tall * 0.5),
+                       ((out + 0.003) * cos(a0), (out + 0.003) * sin(a0), bed + tall)], [0.004, 0.006, 0.0008], n=4)
     return p

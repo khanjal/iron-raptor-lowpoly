@@ -74,7 +74,7 @@ Sizes are width x height x depth in centimetres, from `site/manifest.json`; the 
 | GD_HangingPlant_01 | 33.9 x 85.7 x 33.6 | hook, three cords, pot, leaves and trailing vines | `decor_clutter.py` |
 | GD_PottedPlant_01 | 35.2 x 65.2 x 33.5 | A snake plant: stiff upright blades of different heights, yellow at the edges, in a terracotta pot. | `decor_clutter.py` |
 | GD_VaseFlowers_01 | 13.8 x 46 x 15.9 | see-through glass vase, stems, daisies and tulips | `decor_things.py` |
-| GD_FishBowl_01 | 26 x 20 x 26 | A round goldfish bowl: a wide belly, a narrow open neck with a rolled lip, teal gravel, stones, a water plant and the water line; the middle is left free for `GN_Goldfish_01` at 0.62 of its size. A 7 to 8 litre bowl, the common 10 inch size. | `decor_things.py` |
+| GD_FishBowl_01 | 26 x 20.2 x 25.3 | A round goldfish bowl: a wide belly, a narrow open neck with a rolled lip, teal gravel, stones, a water plant and the water line; the middle is left free for `GN_Goldfish_01` at 0.62 of its size. A 7 to 8 litre bowl, the common 10 inch size. | `decor_things.py` |
 | GH_Blanket_01 | 70 x 9 x 50 | A blanket folded in three, the round folds at the front, two red stripes over the top. | `household.py` |
 | GH_Curtains_Closed_01 | 169.7 x 202 x 9.7 | Two curtains drawn shut in deep even pleats. | `household.py` |
 | GH_Curtains_Open_01 | 169.7 x 202 x 9.3 | Two curtains drawn back to the sides, each gathered by a mustard tie. | `household.py` |
