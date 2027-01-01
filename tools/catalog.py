@@ -2207,6 +2207,7 @@ BUILD.update(catalog_desk.BUILD_DESK)
 PAINTS.update(catalog_desk.PAINTS_DESK)
 for _id, _r in catalog_desk.ASSETS_DESK.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
 # ===== Worn accessories (tools/catalog_worn.py) =========================================================================
 import catalog_worn  # noqa: E402
 
@@ -2224,7 +2225,7 @@ PAINTS.update(catalog_cube.PAINTS_CUBE)
 for _id, _r in catalog_cube.ASSETS_CUBE.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
 
-# ===== Desk plants, toys and keepsakes (tools/catalog_desk_decor.py) =========================================================
+# ===== Desk plants, toys and keepsakes (tools/catalog_desk_decor.py) ===================================================
 import catalog_desk_decor  # noqa: E402
 
 BUILD.update(catalog_desk_decor.BUILD_DECOR)
