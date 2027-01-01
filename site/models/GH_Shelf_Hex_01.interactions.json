@@ -1,0 +1,47 @@
+{
+ "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
+ "id": "GH_Shelf_Hex_01",
+ "space": "blender",
+ "parts": {},
+ "slots": {
+  "Left": {
+   "position": [
+    -0.1424,
+    -0.0575,
+    -0.1568
+   ],
+   "size": [
+    0.14,
+    0.09,
+    0.17
+   ],
+   "part": null
+  },
+  "Right": {
+   "position": [
+    0.1424,
+    -0.0575,
+    -0.1568
+   ],
+   "size": [
+    0.14,
+    0.09,
+    0.17
+   ],
+   "part": null
+  },
+  "Top": {
+   "position": [
+    0.0,
+    -0.0575,
+    0.0897
+   ],
+   "size": [
+    0.14,
+    0.09,
+    0.17
+   ],
+   "part": null
+  }
+ }
+}

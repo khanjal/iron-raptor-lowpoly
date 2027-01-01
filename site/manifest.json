@@ -11563,6 +11563,105 @@
    ]
   },
   {
+   "id": "GH_SpaceHeater_01",
+   "name": "Oil-filled heater",
+   "type": "appliances/heating/space-heater",
+   "tags": [
+    "black",
+    "blue",
+    "casters",
+    "cream",
+    "cubicle",
+    "fins",
+    "heater",
+    "indoor",
+    "new",
+    "office",
+    "radiator",
+    "warm",
+    "white",
+    "winter",
+    "workspace"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1008,
+   "size": [
+    0.411,
+    0.621,
+    0.336
+   ],
+   "glb": "models/GH_SpaceHeater_01.glb",
+   "thumb": "thumbs/GH_SpaceHeater_01.png",
+   "parts": {
+    "Lamp": {
+     "kind": "lamp",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.174,
+      0.42,
+      0.072
+     ],
+     "limit": 0,
+     "rest": 0.0,
+     "label": "Lamp",
+     "short": "Lamp",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GH_SpaceHeater_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Fins",
+     "swatch": 69,
+     "hex": "#EBDDB5"
+    },
+    {
+     "part": "Control box",
+     "swatch": 3,
+     "hex": "#4A525A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Cream",
+     "hex": "#EBDDB5",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "69": "#F2F2EE",
+      "3": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#5C6066",
+     "swap": {
+      "69": "#5C6066",
+      "3": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#8FAEC4",
+     "swap": {
+      "69": "#8FAEC4",
+      "3": "#4A525A"
+     }
+    }
+   ]
+  },
+  {
    "id": "GI_BreadBox_01",
    "name": "Bread box",
    "type": "appliances/kitchen/bread-box",
@@ -12068,6 +12167,122 @@
      "part": "Trim and dispenser recess",
      "swatch": 7,
      "hex": "#1B1B1E"
+    }
+   ]
+  },
+  {
+   "id": "GI_Fridge_Mini_01",
+   "name": "Mini fridge",
+   "type": "appliances/kitchen/fridge",
+   "tags": [
+    "black",
+    "cans",
+    "compact",
+    "cream",
+    "cubicle",
+    "drinks",
+    "fridge",
+    "indoor",
+    "new",
+    "office",
+    "pink",
+    "red",
+    "retro",
+    "snacks",
+    "teal",
+    "workspace"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1468,
+   "size": [
+    0.48,
+    0.83,
+    0.534
+   ],
+   "glb": "models/GI_Fridge_Mini_01.glb",
+   "thumb": "thumbs/GI_Fridge_Mini_01.png",
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.24,
+      0.43,
+      0.188
+     ],
+     "limit": -110.0,
+     "rest": 0.0,
+     "label": "Door",
+     "short": "Door",
+     "group": "Doors"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GI_Fridge_Mini_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Cabinet and door",
+     "swatch": 89,
+     "hex": "#5FA5A0"
+    },
+    {
+     "part": "Lining",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "Handle and shelves",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#C0392B",
+     "swap": {
+      "89": "#C0392B",
+      "68": "#F2F2EE",
+      "2": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Cream",
+     "hex": "#EBDDB5",
+     "swap": {
+      "89": "#EBDDB5",
+      "68": "#F2F2EE",
+      "2": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "89": "#1B1B1E",
+      "68": "#B9B6B0",
+      "2": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#D9A0A8",
+     "swap": {
+      "89": "#D9A0A8",
+      "68": "#F2F2EE",
+      "2": "#A9B4BC"
+     }
     }
    ]
   },
@@ -56724,6 +56939,189 @@
    ]
   },
   {
+   "id": "GD_Balloons_01",
+   "name": "Bunch of balloons",
+   "type": "decor/holiday/balloons",
+   "tags": [
+    "balloons",
+    "birthday",
+    "black-and-gold",
+    "blue",
+    "cubicle",
+    "decoration",
+    "festive",
+    "floor",
+    "holiday",
+    "indoor",
+    "new",
+    "party",
+    "pink-and-white",
+    "ribbons",
+    "weight",
+    "workspace"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 910,
+   "size": [
+    0.561,
+    1.624,
+    0.449
+   ],
+   "glb": "models/GD_Balloons_01.glb",
+   "thumb": "thumbs/GD_Balloons_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "First balloon",
+     "swatch": 102,
+     "hex": "#C0392B"
+    },
+    {
+     "part": "Second balloon",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    },
+    {
+     "part": "Third balloon",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Fourth balloon",
+     "swatch": 89,
+     "hex": "#5FA5A0"
+    },
+    {
+     "part": "Fifth balloon",
+     "swatch": 66,
+     "hex": "#D9A0A8"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Party",
+     "hex": "#C0392B",
+     "swap": {}
+    },
+    {
+     "name": "Pink and white",
+     "hex": "#D9A0A8",
+     "swap": {
+      "102": "#D9A0A8",
+      "40": "#E6E2D6",
+      "42": "#D9A0A8",
+      "89": "#E6E2D6",
+      "66": "#C8243A"
+     }
+    },
+    {
+     "name": "Black and gold",
+     "hex": "#1B1B1E",
+     "swap": {
+      "102": "#1B1B1E",
+      "40": "#D4AF37",
+      "42": "#1B1B1E",
+      "89": "#D4AF37",
+      "66": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2B3A55",
+     "swap": {
+      "102": "#2B3A55",
+      "40": "#2F5F8F",
+      "42": "#8FAEC4",
+      "89": "#5FA5A0",
+      "66": "#E6E2D6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_BirthdayBanner_01",
+   "name": "Happy birthday banner",
+   "type": "decor/holiday/banner",
+   "tags": [
+    "banner",
+    "birthday",
+    "black-letters",
+    "cubicle",
+    "decoration",
+    "festive",
+    "hanging",
+    "holiday",
+    "indoor",
+    "letters",
+    "new",
+    "party",
+    "rainbow",
+    "wall",
+    "workspace"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 978,
+   "size": [
+    1.398,
+    0.441,
+    0.033
+   ],
+   "glb": "models/GD_BirthdayBanner_01.glb",
+   "thumb": "thumbs/GD_BirthdayBanner_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Letters",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "First cards",
+     "swatch": 102,
+     "hex": "#C0392B"
+    },
+    {
+     "part": "Second cards",
+     "swatch": 100,
+     "hex": "#E8922A"
+    },
+    {
+     "part": "Third cards",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Fourth cards",
+     "swatch": 89,
+     "hex": "#5FA5A0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Rainbow",
+     "hex": "#E6E2D6",
+     "swap": {}
+    },
+    {
+     "name": "Black letters",
+     "hex": "#1B1B1E",
+     "swap": {
+      "6": "#1B1B1E",
+      "102": "#C0392B",
+      "100": "#E8922A",
+      "42": "#E0B83A",
+      "89": "#5FA5A0"
+     }
+    }
+   ]
+  },
+  {
    "id": "GD_Bunting_01",
    "name": "Bunting",
    "type": "decor/holiday/bunting",
@@ -57431,6 +57829,265 @@
    ]
   },
   {
+   "id": "GD_FlowerGarland_01",
+   "name": "Daisy garland",
+   "type": "decor/holiday/garland",
+   "tags": [
+    "cubicle",
+    "daisies",
+    "decoration",
+    "felt",
+    "festive",
+    "flowers",
+    "hanging",
+    "holiday",
+    "indoor",
+    "new",
+    "spring",
+    "wall",
+    "workspace"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 990,
+   "size": [
+    1.398,
+    0.191,
+    0.034
+   ],
+   "glb": "models/GD_FlowerGarland_01.glb",
+   "thumb": "thumbs/GD_FlowerGarland_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GD_LeafGarland_01",
+    "GD_ShamrockGarland_01"
+   ],
+   "paintable": [
+    {
+     "part": "Second flowers",
+     "swatch": 66,
+     "hex": "#D9A0A8"
+    },
+    {
+     "part": "First flowers",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Third flowers",
+     "swatch": 73,
+     "hex": "#E8D9A0"
+    },
+    {
+     "part": "Twine",
+     "swatch": 62,
+     "hex": "#E6DFCF"
+    },
+    {
+     "part": "Flower centers",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    }
+   ]
+  },
+  {
+   "id": "GD_LeafGarland_01",
+   "name": "Autumn leaf garland",
+   "type": "decor/holiday/garland",
+   "tags": [
+    "autumn",
+    "cubicle",
+    "decoration",
+    "fall",
+    "festive",
+    "hanging",
+    "holiday",
+    "indoor",
+    "leaves",
+    "new",
+    "thanksgiving",
+    "wall",
+    "workspace"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 906,
+   "size": [
+    1.399,
+    0.209,
+    0.04
+   ],
+   "glb": "models/GD_LeafGarland_01.glb",
+   "thumb": "thumbs/GD_LeafGarland_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GD_ShamrockGarland_01",
+    "GD_FlowerGarland_01"
+   ],
+   "paintable": [
+    {
+     "part": "First leaves",
+     "swatch": 124,
+     "hex": "#D9702A"
+    },
+    {
+     "part": "Second leaves",
+     "swatch": 126,
+     "hex": "#9A5530"
+    },
+    {
+     "part": "Third leaves",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Fourth leaves",
+     "swatch": 57,
+     "hex": "#C9A43A"
+    },
+    {
+     "part": "Fifth leaves",
+     "swatch": 102,
+     "hex": "#C0392B"
+    }
+   ]
+  },
+  {
+   "id": "GD_ShamrockGarland_01",
+   "name": "Shamrock garland",
+   "type": "decor/holiday/garland",
+   "tags": [
+    "clover",
+    "cubicle",
+    "decoration",
+    "festive",
+    "green",
+    "hanging",
+    "holiday",
+    "indoor",
+    "new",
+    "shamrock",
+    "spring",
+    "st-patricks",
+    "wall",
+    "workspace"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 990,
+   "size": [
+    1.398,
+    0.208,
+    0.033
+   ],
+   "glb": "models/GD_ShamrockGarland_01.glb",
+   "thumb": "thumbs/GD_ShamrockGarland_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GD_LeafGarland_01",
+    "GD_FlowerGarland_01"
+   ],
+   "paintable": [
+    {
+     "part": "Large shamrocks",
+     "swatch": 78,
+     "hex": "#3F7A3A"
+    },
+    {
+     "part": "Small shamrocks",
+     "swatch": 39,
+     "hex": "#3F7D3A"
+    },
+    {
+     "part": "Twine",
+     "swatch": 62,
+     "hex": "#E6DFCF"
+    }
+   ]
+  },
+  {
+   "id": "GD_TinselGarland_01",
+   "name": "Tinsel garland",
+   "type": "decor/holiday/garland",
+   "tags": [
+    "blue",
+    "christmas",
+    "cubicle",
+    "decoration",
+    "festive",
+    "gold",
+    "green",
+    "hanging",
+    "holiday",
+    "indoor",
+    "new",
+    "red",
+    "silver",
+    "tinsel",
+    "wall",
+    "winter",
+    "workspace"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 860,
+   "size": [
+    1.4,
+    0.188,
+    0.06
+   ],
+   "glb": "models/GD_TinselGarland_01.glb",
+   "thumb": "thumbs/GD_TinselGarland_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Tinsel",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gold",
+     "hex": "#D4AF37",
+     "swap": {}
+    },
+    {
+     "name": "Silver",
+     "hex": "#A9B4BC",
+     "swap": {
+      "27": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "27": "#B8443B"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "27": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "27": "#2F5F8F"
+     }
+    }
+   ]
+  },
+  {
    "id": "GD_PaperHeart_01",
    "name": "Paper heart",
    "type": "decor/holiday/heart",
@@ -57616,6 +58273,185 @@
      "hex": "#E6E2D6",
      "swap": {
       "13": "#E6E2D6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_PaperLantern_01",
+   "name": "Red lantern with tassel",
+   "type": "decor/holiday/lantern",
+   "tags": [
+    "cubicle",
+    "decoration",
+    "festive",
+    "gold",
+    "gold-and-red",
+    "hanging",
+    "holiday",
+    "indoor",
+    "lantern",
+    "lunar",
+    "new",
+    "new-year",
+    "pink",
+    "red",
+    "red-and-gold",
+    "spring-festival",
+    "tassel",
+    "workspace"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 644,
+   "size": [
+    0.26,
+    0.477,
+    0.26
+   ],
+   "glb": "models/GD_PaperLantern_01.glb",
+   "thumb": "thumbs/GD_PaperLantern_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 102,
+     "hex": "#C0392B"
+    },
+    {
+     "part": "Caps and knot",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Tassel",
+     "swatch": 13,
+     "hex": "#B8443B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red and gold",
+     "hex": "#C0392B",
+     "swap": {}
+    },
+    {
+     "name": "Gold and red",
+     "hex": "#D4AF37",
+     "swap": {
+      "102": "#D4AF37",
+      "27": "#B8443B",
+      "13": "#B8443B"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#D9A0A8",
+     "swap": {
+      "102": "#D9A0A8",
+      "27": "#D4AF37",
+      "13": "#C8243A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_Menorah_01",
+   "name": "Menorah",
+   "type": "decor/holiday/menorah",
+   "tags": [
+    "black-white-candles",
+    "candles",
+    "candlestick",
+    "cubicle",
+    "decoration",
+    "desk",
+    "festive",
+    "flames",
+    "gold",
+    "hanukkah",
+    "holiday",
+    "indoor",
+    "new",
+    "silver",
+    "winter",
+    "workspace"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 986,
+   "size": [
+    0.272,
+    0.299,
+    0.11
+   ],
+   "glb": "models/GD_Menorah_01.glb",
+   "thumb": "thumbs/GD_Menorah_01.png",
+   "parts": {
+    "Flames": {
+     "kind": "lamp",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "limit": 0,
+     "rest": 0.0,
+     "label": "Flames",
+     "short": "Flames",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GD_Menorah_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Candlestick",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "First candles",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Second candles",
+     "swatch": 103,
+     "hex": "#2F6F9F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gold",
+     "hex": "#D4AF37",
+     "swap": {}
+    },
+    {
+     "name": "Silver",
+     "hex": "#A9B4BC",
+     "swap": {
+      "27": "#A9B4BC",
+      "6": "#E6E2D6",
+      "103": "#2F6F9F"
+     }
+    },
+    {
+     "name": "Black, white candles",
+     "hex": "#1B1B1E",
+     "swap": {
+      "27": "#1B1B1E",
+      "6": "#E6E2D6",
+      "103": "#E9DCC0"
      }
     }
    ]
@@ -58896,6 +59732,78 @@
    ]
   },
   {
+   "id": "GD_Snowflakes_01",
+   "name": "Paper snowflakes",
+   "type": "decor/holiday/snowflakes",
+   "tags": [
+    "blue",
+    "christmas",
+    "cubicle",
+    "decoration",
+    "festive",
+    "gold",
+    "hanging",
+    "holiday",
+    "indoor",
+    "new",
+    "paper",
+    "silver",
+    "snow",
+    "wall",
+    "white",
+    "winter",
+    "workspace"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 962,
+   "size": [
+    1.398,
+    0.524,
+    0.033
+   ],
+   "glb": "models/GD_Snowflakes_01.glb",
+   "thumb": "thumbs/GD_Snowflakes_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Snowflakes and thread",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {}
+    },
+    {
+     "name": "Silver",
+     "hex": "#A9B4BC",
+     "swap": {
+      "6": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#8FAEC4",
+     "swap": {
+      "6": "#8FAEC4"
+     }
+    },
+    {
+     "name": "Gold",
+     "hex": "#D4AF37",
+     "swap": {
+      "6": "#D4AF37"
+     }
+    }
+   ]
+  },
+  {
    "id": "GD_Snowman_01",
    "name": "Snowman",
    "type": "decor/holiday/snowman",
@@ -59010,6 +59918,94 @@
      "part": "Arms",
      "swatch": 51,
      "hex": "#5A4630"
+    }
+   ]
+  },
+  {
+   "id": "GD_Stocking_01",
+   "name": "Christmas stocking",
+   "type": "decor/holiday/stocking",
+   "tags": [
+    "blue",
+    "christmas",
+    "cubicle",
+    "decoration",
+    "festive",
+    "green",
+    "hanging",
+    "holiday",
+    "indoor",
+    "new",
+    "red",
+    "sock",
+    "stocking",
+    "wall",
+    "white",
+    "winter",
+    "workspace"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 352,
+   "size": [
+    0.239,
+    0.391,
+    0.056
+   ],
+   "glb": "models/GD_Stocking_01.glb",
+   "thumb": "thumbs/GD_Stocking_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Sock",
+     "swatch": 13,
+     "hex": "#B8443B"
+    },
+    {
+     "part": "Cuff and toe",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    },
+    {
+     "part": "Stripes",
+     "swatch": 52,
+     "hex": "#2F5A3A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#2F5A3A",
+     "swap": {
+      "13": "#2F5A3A",
+      "33": "#E9DCC0",
+      "52": "#B8443B"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2B3A55",
+     "swap": {
+      "13": "#2B3A55",
+      "33": "#E6E2D6",
+      "52": "#8FAEC4"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "13": "#E6E2D6",
+      "33": "#B8443B",
+      "52": "#B8443B"
+     }
     }
    ]
   },
@@ -59505,6 +60501,100 @@
      "part": "Trunk and branches",
      "swatch": 51,
      "hex": "#5A4630"
+    }
+   ]
+  },
+  {
+   "id": "GD_ChristmasTree_03",
+   "name": "Christmas tree, tabletop",
+   "type": "decor/holiday/tree",
+   "tags": [
+    "baubles",
+    "blue-and-silver",
+    "christmas",
+    "cubicle",
+    "decoration",
+    "desk",
+    "festive",
+    "fir",
+    "green",
+    "holiday",
+    "indoor",
+    "new",
+    "small",
+    "snow-white",
+    "star",
+    "tree",
+    "winter",
+    "workspace"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 968,
+   "size": [
+    0.263,
+    0.445,
+    0.263
+   ],
+   "glb": "models/GD_ChristmasTree_03.glb",
+   "thumb": "thumbs/GD_ChristmasTree_03.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Light branches",
+     "swatch": 78,
+     "hex": "#3F7A3A"
+    },
+    {
+     "part": "Dark branches",
+     "swatch": 52,
+     "hex": "#2F5A3A"
+    },
+    {
+     "part": "Star and baubles",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Band and other baubles",
+     "swatch": 13,
+     "hex": "#B8443B"
+    },
+    {
+     "part": "Pot",
+     "swatch": 57,
+     "hex": "#C9A43A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#3F7A3A",
+     "swap": {}
+    },
+    {
+     "name": "Snow white",
+     "hex": "#E6E2D6",
+     "swap": {
+      "78": "#E6E2D6",
+      "52": "#B9B6B0",
+      "27": "#D4AF37",
+      "13": "#B8443B",
+      "57": "#C9A43A"
+     }
+    },
+    {
+     "name": "Blue and silver",
+     "hex": "#2F5A3A",
+     "swap": {
+      "78": "#2F5A3A",
+      "52": "#4F7A32",
+      "27": "#A9B4BC",
+      "13": "#2F5F8F",
+      "57": "#E6E2D6"
+     }
     }
    ]
   },
@@ -60204,6 +61294,65 @@
    ]
   },
   {
+   "id": "GD_HexLights_01",
+   "name": "Hexagon light panels",
+   "type": "decor/lighting/light-panels",
+   "tags": [
+    "cubicle",
+    "gaming",
+    "glow",
+    "hexagon",
+    "indoor",
+    "light",
+    "new",
+    "office",
+    "panels",
+    "wall",
+    "workspace"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 768,
+   "size": [
+    0.705,
+    0.514,
+    0.025
+   ],
+   "glb": "models/GD_HexLights_01.glb",
+   "thumb": "thumbs/GD_HexLights_01.png",
+   "parts": {
+    "Panels": {
+     "kind": "lamp",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "limit": 0,
+     "rest": 0.0,
+     "label": "Panels",
+     "short": "Panels",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GD_HexLights_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Housings",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    }
+   ]
+  },
+  {
    "id": "GD_NeonSign_01",
    "name": "Neon sign",
    "type": "decor/lighting/neon-sign",
@@ -60241,6 +61390,524 @@
      "part": "Board",
      "swatch": 7,
      "hex": "#1B1B1E"
+    }
+   ]
+  },
+  {
+   "id": "GD_NeonSign_02",
+   "name": "Neon bolt",
+   "type": "decor/lighting/neon-sign",
+   "tags": [
+    "bolt",
+    "cubicle",
+    "glow",
+    "indoor",
+    "light",
+    "lightning",
+    "neon",
+    "new",
+    "office",
+    "wall",
+    "workspace"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 678,
+   "size": [
+    0.27,
+    0.64,
+    0.053
+   ],
+   "glb": "models/GD_NeonSign_02.glb",
+   "thumb": "thumbs/GD_NeonSign_02.png",
+   "parts": {
+    "Tubes": {
+     "kind": "lamp",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "limit": 0,
+     "rest": 0.0,
+     "label": "Tubes",
+     "short": "Tubes",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GD_NeonSign_03"
+   ],
+   "interactions": "models/GD_NeonSign_02.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Cord and clips",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ]
+  },
+  {
+   "id": "GD_NeonSign_03",
+   "name": "Neon heart",
+   "type": "decor/lighting/neon-sign",
+   "tags": [
+    "cubicle",
+    "glow",
+    "heart",
+    "indoor",
+    "light",
+    "neon",
+    "new",
+    "office",
+    "wall",
+    "workspace"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 980,
+   "size": [
+    0.45,
+    0.59,
+    0.052
+   ],
+   "glb": "models/GD_NeonSign_03.glb",
+   "thumb": "thumbs/GD_NeonSign_03.png",
+   "parts": {
+    "Tubes": {
+     "kind": "lamp",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "limit": 0,
+     "rest": 0.0,
+     "label": "Tubes",
+     "short": "Tubes",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GD_NeonSign_02"
+   ],
+   "interactions": "models/GD_NeonSign_03.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Cord and clips",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ]
+  },
+  {
+   "id": "GD_StringLights_04",
+   "name": "String lights, globe bulbs",
+   "type": "decor/lighting/string-lights",
+   "tags": [
+    "black-cord",
+    "bulbs",
+    "cafe",
+    "cord",
+    "cubicle",
+    "globe",
+    "glow",
+    "green-cord",
+    "hanging",
+    "indoor",
+    "lights",
+    "new",
+    "string",
+    "wall",
+    "white-cord",
+    "workspace"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 922,
+   "size": [
+    1.398,
+    0.201,
+    0.05
+   ],
+   "glb": "models/GD_StringLights_04.glb",
+   "thumb": "thumbs/GD_StringLights_04.png",
+   "parts": {
+    "Bulbs": {
+     "kind": "lamp",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "limit": 0,
+     "rest": 0.0,
+     "label": "Bulbs",
+     "short": "Bulbs",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GD_StringLights_05",
+    "GD_StringLights_06",
+    "GD_StringLights_07"
+   ],
+   "interactions": "models/GD_StringLights_04.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Cord and sockets",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Black cord",
+     "hex": "#1B1B1E",
+     "swap": {}
+    },
+    {
+     "name": "White cord",
+     "hex": "#E6E2D6",
+     "swap": {
+      "7": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Green cord",
+     "hex": "#2F5A3A",
+     "swap": {
+      "7": "#2F5A3A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_StringLights_05",
+   "name": "String lights, stars",
+   "type": "decor/lighting/string-lights",
+   "tags": [
+    "black-cord",
+    "bulbs",
+    "cord",
+    "cubicle",
+    "glow",
+    "gold-cord",
+    "hanging",
+    "indoor",
+    "lights",
+    "new",
+    "stars",
+    "string",
+    "wall",
+    "white-cord",
+    "workspace"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 622,
+   "size": [
+    1.398,
+    0.198,
+    0.043
+   ],
+   "glb": "models/GD_StringLights_05.glb",
+   "thumb": "thumbs/GD_StringLights_05.png",
+   "parts": {
+    "Bulbs": {
+     "kind": "lamp",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "limit": 0,
+     "rest": 0.0,
+     "label": "Bulbs",
+     "short": "Bulbs",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GD_StringLights_04",
+    "GD_StringLights_06",
+    "GD_StringLights_07"
+   ],
+   "interactions": "models/GD_StringLights_05.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Cord",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White cord",
+     "hex": "#E6E2D6",
+     "swap": {}
+    },
+    {
+     "name": "Black cord",
+     "hex": "#1B1B1E",
+     "swap": {
+      "6": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Gold cord",
+     "hex": "#D4AF37",
+     "swap": {
+      "6": "#D4AF37"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_StringLights_06",
+   "name": "Curtain lights",
+   "type": "decor/lighting/string-lights",
+   "tags": [
+    "bulbs",
+    "copper",
+    "cord",
+    "cubicle",
+    "curtain",
+    "fairy",
+    "glow",
+    "green",
+    "hanging",
+    "indoor",
+    "lights",
+    "new",
+    "silver",
+    "strands",
+    "string",
+    "wall",
+    "workspace"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 886,
+   "size": [
+    1.398,
+    0.678,
+    0.041
+   ],
+   "glb": "models/GD_StringLights_06.glb",
+   "thumb": "thumbs/GD_StringLights_06.png",
+   "parts": {
+    "Bulbs": {
+     "kind": "lamp",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "limit": 0,
+     "rest": 0.0,
+     "label": "Bulbs",
+     "short": "Bulbs",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GD_StringLights_04",
+    "GD_StringLights_05",
+    "GD_StringLights_07"
+   ],
+   "interactions": "models/GD_StringLights_06.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Wire",
+     "swatch": 70,
+     "hex": "#B06A3B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Copper",
+     "hex": "#B06A3B",
+     "swap": {}
+    },
+    {
+     "name": "Silver",
+     "hex": "#A9B4BC",
+     "swap": {
+      "70": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#2F5A3A",
+     "swap": {
+      "70": "#2F5A3A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_StringLights_07",
+   "name": "String lights, paper lanterns",
+   "type": "decor/lighting/string-lights",
+   "tags": [
+    "all-white",
+    "bulbs",
+    "colorful",
+    "cord",
+    "cubicle",
+    "glow",
+    "halloween",
+    "hanging",
+    "indoor",
+    "lanterns",
+    "lights",
+    "new",
+    "paper",
+    "party",
+    "red-and-gold",
+    "string",
+    "wall",
+    "workspace"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 998,
+   "size": [
+    1.398,
+    0.248,
+    0.151
+   ],
+   "glb": "models/GD_StringLights_07.glb",
+   "thumb": "thumbs/GD_StringLights_07.png",
+   "parts": {
+    "Bulbs": {
+     "kind": "lamp",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "limit": 0,
+     "rest": 0.0,
+     "label": "Bulbs",
+     "short": "Bulbs",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GD_StringLights_04",
+    "GD_StringLights_05",
+    "GD_StringLights_06"
+   ],
+   "interactions": "models/GD_StringLights_07.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "First lantern",
+     "swatch": 13,
+     "hex": "#B8443B"
+    },
+    {
+     "part": "Second lantern",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Third lantern",
+     "swatch": 89,
+     "hex": "#5FA5A0"
+    },
+    {
+     "part": "Fourth lantern",
+     "swatch": 100,
+     "hex": "#E8922A"
+    },
+    {
+     "part": "Fifth lantern",
+     "swatch": 66,
+     "hex": "#D9A0A8"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Party",
+     "hex": "#B8443B",
+     "swap": {}
+    },
+    {
+     "name": "All white",
+     "hex": "#EDEDE8",
+     "swap": {
+      "13": "#EDEDE8",
+      "42": "#EDEDE8",
+      "89": "#EDEDE8",
+      "100": "#EDEDE8",
+      "66": "#EDEDE8"
+     }
+    },
+    {
+     "name": "Red and gold",
+     "hex": "#B8443B",
+     "swap": {
+      "13": "#B8443B",
+      "42": "#D4AF37",
+      "89": "#B8443B",
+      "100": "#D4AF37",
+      "66": "#B8443B"
+     }
+    },
+    {
+     "name": "Halloween",
+     "hex": "#E8922A",
+     "swap": {
+      "13": "#E8922A",
+      "42": "#5A2E6B",
+      "89": "#E8922A",
+      "100": "#5A2E6B",
+      "66": "#E8922A"
+     }
     }
    ]
   },
@@ -60618,6 +62285,84 @@
    ]
   },
   {
+   "id": "GD_WallPlanter_01",
+   "name": "Wall planter",
+   "type": "decor/plants/wall-planter",
+   "tags": [
+    "black-pot",
+    "cubicle",
+    "green",
+    "indoor",
+    "leaves",
+    "new",
+    "office",
+    "plant",
+    "pot",
+    "teal-pot",
+    "terracotta-pot",
+    "trailing",
+    "wall",
+    "white-pot",
+    "workspace"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 996,
+   "size": [
+    0.247,
+    0.472,
+    0.16
+   ],
+   "glb": "models/GD_WallPlanter_01.glb",
+   "thumb": "thumbs/GD_WallPlanter_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Pot",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Board",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White pot",
+     "hex": "#E6E2D6",
+     "swap": {}
+    },
+    {
+     "name": "Terracotta pot",
+     "hex": "#C0643A",
+     "swap": {
+      "6": "#C0643A",
+      "0": "#C9A06A"
+     }
+    },
+    {
+     "name": "Black pot",
+     "hex": "#1B1B1E",
+     "swap": {
+      "6": "#1B1B1E",
+      "0": "#6B4A2E"
+     }
+    },
+    {
+     "name": "Teal pot",
+     "hex": "#5FA5A0",
+     "swap": {
+      "6": "#5FA5A0",
+      "0": "#C9A06A"
+     }
+    }
+   ]
+  },
+  {
    "id": "GH_Blanket_01",
    "name": "Blanket",
    "type": "decor/soft/blanket",
@@ -60828,6 +62573,440 @@
      "part": "Fringe",
      "swatch": 17,
      "hex": "#E8DDBE"
+    }
+   ]
+  },
+  {
+   "id": "GH_Rug_05",
+   "name": "Checkered rug",
+   "type": "decor/soft/rug",
+   "tags": [
+    "black-and-white",
+    "blue",
+    "checker",
+    "cream-and-green",
+    "cubicle",
+    "floor",
+    "fringe",
+    "indoor",
+    "mustard",
+    "new",
+    "office",
+    "pink-and-red",
+    "retro",
+    "rug",
+    "workspace"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 108,
+   "size": [
+    1.3,
+    0.016,
+    0.94
+   ],
+   "glb": "models/GH_Rug_05.glb",
+   "thumb": "thumbs/GH_Rug_05.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GH_Rug_06",
+    "GH_Rug_07",
+    "GH_Rug_08",
+    "GH_Rug_09"
+   ],
+   "paintable": [
+    {
+     "part": "Light squares",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    },
+    {
+     "part": "Dark squares",
+     "swatch": 56,
+     "hex": "#5E7F5A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Cream and green",
+     "hex": "#E9DCC0",
+     "swap": {}
+    },
+    {
+     "name": "Black and white",
+     "hex": "#E6E2D6",
+     "swap": {
+      "33": "#E6E2D6",
+      "56": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Pink and red",
+     "hex": "#D9A0A8",
+     "swap": {
+      "33": "#D9A0A8",
+      "56": "#B8443B"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#8FAEC4",
+     "swap": {
+      "33": "#8FAEC4",
+      "56": "#2B3A55"
+     }
+    },
+    {
+     "name": "Mustard",
+     "hex": "#E9DCC0",
+     "swap": {
+      "33": "#E9DCC0",
+      "56": "#C9A43A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GH_Rug_06",
+   "name": "Sheepskin rug",
+   "type": "decor/soft/rug",
+   "tags": [
+    "black",
+    "brown",
+    "cubicle",
+    "floor",
+    "fluffy",
+    "gray",
+    "grey",
+    "indoor",
+    "new",
+    "office",
+    "pink",
+    "rug",
+    "sheepskin",
+    "white",
+    "wool",
+    "workspace"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 242,
+   "size": [
+    0.688,
+    0.068,
+    0.922
+   ],
+   "glb": "models/GH_Rug_06.glb",
+   "thumb": "thumbs/GH_Rug_06.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GH_Rug_05",
+    "GH_Rug_07",
+    "GH_Rug_08",
+    "GH_Rug_09"
+   ],
+   "paintable": [
+    {
+     "part": "Wool",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {}
+    },
+    {
+     "name": "Gray",
+     "hex": "#B9B6B0",
+     "swap": {
+      "6": "#B9B6B0"
+     }
+    },
+    {
+     "name": "Brown",
+     "hex": "#7A5A44",
+     "swap": {
+      "6": "#7A5A44"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#D9A0A8",
+     "swap": {
+      "6": "#D9A0A8"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "6": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GH_Rug_07",
+   "name": "Sunrise rug, half round",
+   "type": "decor/soft/rug",
+   "tags": [
+    "arches",
+    "cubicle",
+    "floor",
+    "forest",
+    "half-round",
+    "indoor",
+    "mat",
+    "new",
+    "ocean",
+    "office",
+    "rug",
+    "sunrise",
+    "sunset",
+    "workspace"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 284,
+   "size": [
+    1.3,
+    0.016,
+    0.65
+   ],
+   "glb": "models/GH_Rug_07.glb",
+   "thumb": "thumbs/GH_Rug_07.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GH_Rug_05",
+    "GH_Rug_06",
+    "GH_Rug_08",
+    "GH_Rug_09"
+   ],
+   "paintable": [
+    {
+     "part": "Outer arch",
+     "swatch": 79,
+     "hex": "#C0643A"
+    },
+    {
+     "part": "Second arch",
+     "swatch": 57,
+     "hex": "#C9A43A"
+    },
+    {
+     "part": "Third arch",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    },
+    {
+     "part": "Fourth arch",
+     "swatch": 66,
+     "hex": "#D9A0A8"
+    },
+    {
+     "part": "Sun",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Sunset",
+     "hex": "#C0643A",
+     "swap": {}
+    },
+    {
+     "name": "Ocean",
+     "hex": "#2B3A55",
+     "swap": {
+      "79": "#2B3A55",
+      "57": "#56708F",
+      "33": "#E9DCC0",
+      "66": "#5FA5A0",
+      "42": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Forest",
+     "hex": "#5E7F5A",
+     "swap": {
+      "79": "#5E7F5A",
+      "57": "#7FA98A",
+      "33": "#E9DCC0",
+      "66": "#C9A43A",
+      "42": "#C0643A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GH_Rug_08",
+   "name": "Fried egg rug",
+   "type": "decor/soft/rug",
+   "tags": [
+    "cubicle",
+    "egg",
+    "floor",
+    "food",
+    "fried-egg",
+    "funny",
+    "green-egg",
+    "indoor",
+    "midnight",
+    "new",
+    "novelty",
+    "office",
+    "rug",
+    "workspace"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 360,
+   "size": [
+    1.229,
+    0.05,
+    1.015
+   ],
+   "glb": "models/GH_Rug_08.glb",
+   "thumb": "thumbs/GH_Rug_08.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GH_Rug_05",
+    "GH_Rug_06",
+    "GH_Rug_07",
+    "GH_Rug_09"
+   ],
+   "paintable": [
+    {
+     "part": "Cooked edge",
+     "swatch": 59,
+     "hex": "#EDEDE8"
+    },
+    {
+     "part": "Yolk",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Fried egg",
+     "hex": "#EDEDE8",
+     "swap": {}
+    },
+    {
+     "name": "Green egg",
+     "hex": "#B5C24A",
+     "swap": {
+      "59": "#B5C24A",
+      "42": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Midnight",
+     "hex": "#2B3A55",
+     "swap": {
+      "59": "#2B3A55",
+      "42": "#E8D9A0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GH_Rug_09",
+   "name": "Honeycomb rug",
+   "type": "decor/soft/rug",
+   "tags": [
+    "blue",
+    "cubicle",
+    "floor",
+    "gray",
+    "grey",
+    "hexagon",
+    "honey",
+    "honeycomb",
+    "indoor",
+    "new",
+    "office",
+    "rug",
+    "sage-and-mustard",
+    "tiles",
+    "workspace"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 224,
+   "size": [
+    1.273,
+    0.018,
+    1.225
+   ],
+   "glb": "models/GH_Rug_09.glb",
+   "thumb": "thumbs/GH_Rug_09.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GH_Rug_05",
+    "GH_Rug_06",
+    "GH_Rug_07",
+    "GH_Rug_08"
+   ],
+   "paintable": [
+    {
+     "part": "Main tiles",
+     "swatch": 72,
+     "hex": "#7FA98A"
+    },
+    {
+     "part": "Second tiles",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    },
+    {
+     "part": "Third tiles",
+     "swatch": 57,
+     "hex": "#C9A43A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Sage and mustard",
+     "hex": "#7FA98A",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#56708F",
+     "swap": {
+      "72": "#56708F",
+      "33": "#8FAEC4",
+      "57": "#2B3A55"
+     }
+    },
+    {
+     "name": "Honey",
+     "hex": "#C9A43A",
+     "swap": {
+      "72": "#C9A43A",
+      "33": "#E8D9A0",
+      "57": "#C0643A"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B9B6B0",
+     "swap": {
+      "72": "#B9B6B0",
+      "33": "#E6E2D6",
+      "57": "#5C6066"
+     }
     }
    ]
   },
@@ -61284,6 +63463,82 @@
    ]
   },
   {
+   "id": "GD_Dartboard_01",
+   "name": "Dartboard",
+   "type": "decor/wall/dartboard",
+   "tags": [
+    "blue",
+    "bullseye",
+    "classic",
+    "cubicle",
+    "darts",
+    "game",
+    "gray",
+    "grey",
+    "indoor",
+    "new",
+    "office",
+    "sport",
+    "wall",
+    "workspace"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 800,
+   "size": [
+    0.453,
+    0.453,
+    0.164
+   ],
+   "glb": "models/GD_Dartboard_01.glb",
+   "thumb": "thumbs/GD_Dartboard_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Surround",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Light fields",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    },
+    {
+     "part": "Darts and rings",
+     "swatch": 13,
+     "hex": "#B8443B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Classic",
+     "hex": "#1B1B1E",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#2B3A55",
+     "swap": {
+      "7": "#2B3A55",
+      "33": "#E6E2D6",
+      "13": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#5C6066",
+     "swap": {
+      "7": "#5C6066",
+      "33": "#B9B6B0",
+      "13": "#B8443B"
+     }
+    }
+   ]
+  },
+  {
    "id": "GD_DeerTrophy_01",
    "name": "Deer trophy",
    "type": "decor/wall/deer-trophy",
@@ -61322,6 +63577,134 @@
      "part": "Antlers",
      "swatch": 17,
      "hex": "#E8DDBE"
+    }
+   ]
+  },
+  {
+   "id": "GD_WallFlag_01",
+   "name": "Rainbow flag",
+   "type": "decor/wall/flag",
+   "tags": [
+    "cubicle",
+    "flag",
+    "indoor",
+    "new",
+    "office",
+    "pride",
+    "rainbow",
+    "stripes",
+    "wall",
+    "workspace"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 448,
+   "size": [
+    0.9,
+    0.554,
+    0.021
+   ],
+   "glb": "models/GD_WallFlag_01.glb",
+   "thumb": "thumbs/GD_WallFlag_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Top stripe",
+     "swatch": 102,
+     "hex": "#C0392B"
+    },
+    {
+     "part": "Bottom stripe",
+     "swatch": 121,
+     "hex": "#5A2E6B"
+    },
+    {
+     "part": "Second stripe",
+     "swatch": 100,
+     "hex": "#E8922A"
+    },
+    {
+     "part": "Fifth stripe",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    },
+    {
+     "part": "Third stripe",
+     "swatch": 111,
+     "hex": "#F0CE3C"
+    }
+   ]
+  },
+  {
+   "id": "GD_Frame_Certificate_01",
+   "name": "Framed award",
+   "type": "decor/wall/frame-landscape",
+   "tags": [
+    "art",
+    "award",
+    "black",
+    "certificate",
+    "cubicle",
+    "diploma",
+    "frame",
+    "gold",
+    "indoor",
+    "new",
+    "office",
+    "seal",
+    "wall",
+    "walnut",
+    "white",
+    "workspace"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 542,
+   "size": [
+    0.335,
+    0.272,
+    0.02
+   ],
+   "glb": "models/GD_Frame_Certificate_01.glb",
+   "thumb": "thumbs/GD_Frame_Certificate_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Frame",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {}
+    },
+    {
+     "name": "Walnut",
+     "hex": "#6B4A2E",
+     "swap": {
+      "7": "#6B4A2E"
+     }
+    },
+    {
+     "name": "Gold",
+     "hex": "#D4AF37",
+     "swap": {
+      "7": "#D4AF37"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "7": "#E6E2D6"
+     }
     }
    ]
   },
@@ -61475,6 +63858,251 @@
      "part": "Sea",
      "swatch": 71,
      "hex": "#7FB3C8"
+    }
+   ]
+  },
+  {
+   "id": "GD_Frame_Abstract_01",
+   "name": "Framed print, arches",
+   "type": "decor/wall/frame-portrait",
+   "tags": [
+    "abstract",
+    "arch",
+    "art",
+    "black",
+    "cubicle",
+    "frame",
+    "gold",
+    "indoor",
+    "light-oak",
+    "new",
+    "office",
+    "print",
+    "wall",
+    "walnut",
+    "white",
+    "workspace"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 262,
+   "size": [
+    0.345,
+    0.447,
+    0.022
+   ],
+   "glb": "models/GD_Frame_Abstract_01.glb",
+   "thumb": "thumbs/GD_Frame_Abstract_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GD_Frame_Abstract_02",
+    "GD_Frame_Abstract_03"
+   ],
+   "paintable": [
+    {
+     "part": "Frame",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Light oak",
+     "hex": "#C9A06A",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "0": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Walnut",
+     "hex": "#6B4A2E",
+     "swap": {
+      "0": "#6B4A2E"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "0": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Gold",
+     "hex": "#D4AF37",
+     "swap": {
+      "0": "#D4AF37"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_Frame_Abstract_02",
+   "name": "Framed print, stones",
+   "type": "decor/wall/frame-portrait",
+   "tags": [
+    "abstract",
+    "art",
+    "balanced",
+    "black",
+    "cubicle",
+    "frame",
+    "gold",
+    "indoor",
+    "light-oak",
+    "new",
+    "office",
+    "print",
+    "stones",
+    "wall",
+    "walnut",
+    "white",
+    "workspace"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 228,
+   "size": [
+    0.345,
+    0.447,
+    0.022
+   ],
+   "glb": "models/GD_Frame_Abstract_02.glb",
+   "thumb": "thumbs/GD_Frame_Abstract_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GD_Frame_Abstract_01",
+    "GD_Frame_Abstract_03"
+   ],
+   "paintable": [
+    {
+     "part": "Frame",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Light oak",
+     "hex": "#C9A06A",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "0": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Walnut",
+     "hex": "#6B4A2E",
+     "swap": {
+      "0": "#6B4A2E"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "0": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Gold",
+     "hex": "#D4AF37",
+     "swap": {
+      "0": "#D4AF37"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_Frame_Abstract_03",
+   "name": "Framed print, hills",
+   "type": "decor/wall/frame-portrait",
+   "tags": [
+    "abstract",
+    "art",
+    "black",
+    "cubicle",
+    "frame",
+    "gold",
+    "hills",
+    "indoor",
+    "light-oak",
+    "new",
+    "office",
+    "print",
+    "sun",
+    "wall",
+    "walnut",
+    "white",
+    "workspace"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 202,
+   "size": [
+    0.345,
+    0.447,
+    0.022
+   ],
+   "glb": "models/GD_Frame_Abstract_03.glb",
+   "thumb": "thumbs/GD_Frame_Abstract_03.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GD_Frame_Abstract_01",
+    "GD_Frame_Abstract_02"
+   ],
+   "paintable": [
+    {
+     "part": "Frame",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Light oak",
+     "hex": "#C9A06A",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "0": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Walnut",
+     "hex": "#6B4A2E",
+     "swap": {
+      "0": "#6B4A2E"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "0": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Gold",
+     "hex": "#D4AF37",
+     "swap": {
+      "0": "#D4AF37"
+     }
     }
    ]
   },
@@ -61677,6 +64305,84 @@
    ]
   },
   {
+   "id": "GD_LetterBoard_01",
+   "name": "Letter board",
+   "type": "decor/wall/letter-board",
+   "tags": [
+    "black-and-oak",
+    "cubicle",
+    "felt",
+    "gray-and-black",
+    "green-and-walnut",
+    "grey-and-black",
+    "indoor",
+    "letters",
+    "message",
+    "new",
+    "office",
+    "pink-and-white",
+    "sign",
+    "wall",
+    "workspace"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 716,
+   "size": [
+    0.406,
+    0.305,
+    0.022
+   ],
+   "glb": "models/GD_LetterBoard_01.glb",
+   "thumb": "thumbs/GD_LetterBoard_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Felt",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Frame",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Black and oak",
+     "hex": "#1B1B1E",
+     "swap": {}
+    },
+    {
+     "name": "Pink and white",
+     "hex": "#D9A0A8",
+     "swap": {
+      "7": "#D9A0A8",
+      "0": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Green and walnut",
+     "hex": "#5E7F5A",
+     "swap": {
+      "7": "#5E7F5A",
+      "0": "#6B4A2E"
+     }
+    },
+    {
+     "name": "Gray and black",
+     "hex": "#5C6066",
+     "swap": {
+      "7": "#5C6066",
+      "0": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
    "id": "GD_Mirror_Wall_01",
    "name": "Mirror, wall",
    "type": "decor/wall/mirror-wall",
@@ -61804,6 +64510,64 @@
    ]
   },
   {
+   "id": "GD_PhotoString_01",
+   "name": "String of photos",
+   "type": "decor/wall/photo-string",
+   "tags": [
+    "cord",
+    "cubicle",
+    "hanging",
+    "indoor",
+    "new",
+    "office",
+    "pegs",
+    "photos",
+    "pictures",
+    "wall",
+    "workspace"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 904,
+   "size": [
+    1.398,
+    0.201,
+    0.031
+   ],
+   "glb": "models/GD_PhotoString_01.glb",
+   "thumb": "thumbs/GD_PhotoString_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Photo borders",
+     "swatch": 104,
+     "hex": "#F0EFE8"
+    },
+    {
+     "part": "Cord",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    },
+    {
+     "part": "Lawn",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "First pegs",
+     "swatch": 13,
+     "hex": "#B8443B"
+    },
+    {
+     "part": "Second pegs",
+     "swatch": 89,
+     "hex": "#5FA5A0"
+    }
+   ]
+  },
+  {
    "id": "GD_Poster_01",
    "name": "Poster",
    "type": "decor/wall/poster",
@@ -61841,6 +64605,601 @@
      "part": "Beam",
      "swatch": 73,
      "hex": "#E8D9A0"
+    }
+   ]
+  },
+  {
+   "id": "GD_Poster_02",
+   "name": "Poster, mountain lake",
+   "type": "decor/wall/poster",
+   "tags": [
+    "art",
+    "cubicle",
+    "indoor",
+    "lake",
+    "landscape",
+    "mountains",
+    "nature",
+    "new",
+    "office",
+    "poster",
+    "wall",
+    "workspace"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 268,
+   "size": [
+    0.457,
+    0.61,
+    0.008
+   ],
+   "glb": "models/GD_Poster_02.glb",
+   "thumb": "thumbs/GD_Poster_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GD_Poster_03",
+    "GD_Poster_04",
+    "GD_Poster_05",
+    "GD_Poster_06",
+    "GD_Poster_07",
+    "GD_Poster_08",
+    "GD_Poster_09"
+   ],
+   "paintable": [
+    {
+     "part": "Border",
+     "swatch": 77,
+     "hex": "#F0EBDD"
+    },
+    {
+     "part": "Sky",
+     "swatch": 86,
+     "hex": "#8FAEC4"
+    },
+    {
+     "part": "Trees and shore",
+     "swatch": 52,
+     "hex": "#2F5A3A"
+    },
+    {
+     "part": "Lake",
+     "swatch": 89,
+     "hex": "#5FA5A0"
+    },
+    {
+     "part": "Near mountain",
+     "swatch": 63,
+     "hex": "#56708F"
+    }
+   ]
+  },
+  {
+   "id": "GD_Poster_03",
+   "name": "Poster, ringed planet",
+   "type": "decor/wall/poster",
+   "tags": [
+    "art",
+    "cubicle",
+    "indoor",
+    "new",
+    "office",
+    "planet",
+    "poster",
+    "rocket",
+    "space",
+    "stars",
+    "wall",
+    "workspace"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 476,
+   "size": [
+    0.457,
+    0.61,
+    0.008
+   ],
+   "glb": "models/GD_Poster_03.glb",
+   "thumb": "thumbs/GD_Poster_03.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GD_Poster_02",
+    "GD_Poster_04",
+    "GD_Poster_05",
+    "GD_Poster_06",
+    "GD_Poster_07",
+    "GD_Poster_08",
+    "GD_Poster_09"
+   ],
+   "paintable": [
+    {
+     "part": "Space",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    },
+    {
+     "part": "Border",
+     "swatch": 77,
+     "hex": "#F0EBDD"
+    },
+    {
+     "part": "Planet",
+     "swatch": 79,
+     "hex": "#C0643A"
+    }
+   ]
+  },
+  {
+   "id": "GD_Poster_04",
+   "name": "Poster, hanging cat",
+   "type": "decor/wall/poster",
+   "tags": [
+    "art",
+    "branch",
+    "cat",
+    "cubicle",
+    "funny",
+    "indoor",
+    "motivational",
+    "new",
+    "office",
+    "poster",
+    "wall",
+    "workspace"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 558,
+   "size": [
+    0.457,
+    0.61,
+    0.008
+   ],
+   "glb": "models/GD_Poster_04.glb",
+   "thumb": "thumbs/GD_Poster_04.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GD_Poster_02",
+    "GD_Poster_03",
+    "GD_Poster_05",
+    "GD_Poster_06",
+    "GD_Poster_07",
+    "GD_Poster_08",
+    "GD_Poster_09"
+   ],
+   "paintable": [
+    {
+     "part": "Border",
+     "swatch": 77,
+     "hex": "#F0EBDD"
+    },
+    {
+     "part": "Sky",
+     "swatch": 71,
+     "hex": "#7FB3C8"
+    },
+    {
+     "part": "Sun",
+     "swatch": 85,
+     "hex": "#E3CF8A"
+    },
+    {
+     "part": "Cat",
+     "swatch": 32,
+     "hex": "#E08A3C"
+    }
+   ]
+  },
+  {
+   "id": "GD_Poster_05",
+   "name": "Poster, leaf",
+   "type": "decor/wall/poster",
+   "tags": [
+    "art",
+    "botanical",
+    "cubicle",
+    "indoor",
+    "leaf",
+    "monstera",
+    "new",
+    "office",
+    "plant",
+    "poster",
+    "wall",
+    "workspace"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 250,
+   "size": [
+    0.457,
+    0.61,
+    0.008
+   ],
+   "glb": "models/GD_Poster_05.glb",
+   "thumb": "thumbs/GD_Poster_05.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GD_Poster_02",
+    "GD_Poster_03",
+    "GD_Poster_04",
+    "GD_Poster_06",
+    "GD_Poster_07",
+    "GD_Poster_08",
+    "GD_Poster_09"
+   ],
+   "paintable": [
+    {
+     "part": "Border",
+     "swatch": 77,
+     "hex": "#F0EBDD"
+    },
+    {
+     "part": "Background",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    },
+    {
+     "part": "Lit half of leaf",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Shaded half of leaf",
+     "swatch": 52,
+     "hex": "#2F5A3A"
+    }
+   ]
+  },
+  {
+   "id": "GD_Poster_06",
+   "name": "Poster, coffee",
+   "type": "decor/wall/poster",
+   "tags": [
+    "art",
+    "coffee",
+    "cubicle",
+    "cup",
+    "indoor",
+    "new",
+    "office",
+    "poster",
+    "retro",
+    "wall",
+    "word",
+    "workspace"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 556,
+   "size": [
+    0.457,
+    0.61,
+    0.008
+   ],
+   "glb": "models/GD_Poster_06.glb",
+   "thumb": "thumbs/GD_Poster_06.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GD_Poster_02",
+    "GD_Poster_03",
+    "GD_Poster_04",
+    "GD_Poster_05",
+    "GD_Poster_07",
+    "GD_Poster_08",
+    "GD_Poster_09"
+   ],
+   "paintable": [
+    {
+     "part": "Border",
+     "swatch": 77,
+     "hex": "#F0EBDD"
+    },
+    {
+     "part": "Background",
+     "swatch": 57,
+     "hex": "#C9A43A"
+    },
+    {
+     "part": "Disk",
+     "swatch": 79,
+     "hex": "#C0643A"
+    },
+    {
+     "part": "Cup and saucer",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    }
+   ]
+  },
+  {
+   "id": "GD_Poster_07",
+   "name": "Poster, retro sunset",
+   "type": "decor/wall/poster",
+   "tags": [
+    "art",
+    "cubicle",
+    "eighties",
+    "grid",
+    "indoor",
+    "new",
+    "office",
+    "palms",
+    "poster",
+    "sunset",
+    "synthwave",
+    "wall",
+    "workspace"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 740,
+   "size": [
+    0.457,
+    0.61,
+    0.008
+   ],
+   "glb": "models/GD_Poster_07.glb",
+   "thumb": "thumbs/GD_Poster_07.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GD_Poster_02",
+    "GD_Poster_03",
+    "GD_Poster_04",
+    "GD_Poster_05",
+    "GD_Poster_06",
+    "GD_Poster_08",
+    "GD_Poster_09"
+   ],
+   "paintable": [
+    {
+     "part": "Border",
+     "swatch": 77,
+     "hex": "#F0EBDD"
+    },
+    {
+     "part": "Ground",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    },
+    {
+     "part": "Upper sky",
+     "swatch": 121,
+     "hex": "#5A2E6B"
+    },
+    {
+     "part": "Lower sky",
+     "swatch": 123,
+     "hex": "#C8243A"
+    },
+    {
+     "part": "Sun",
+     "swatch": 100,
+     "hex": "#E8922A"
+    }
+   ]
+  },
+  {
+   "id": "GD_Poster_08",
+   "name": "Poster, shapes",
+   "type": "decor/wall/poster",
+   "tags": [
+    "abstract",
+    "art",
+    "cubicle",
+    "geometric",
+    "indoor",
+    "midcentury",
+    "new",
+    "office",
+    "poster",
+    "shapes",
+    "wall",
+    "workspace"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 544,
+   "size": [
+    0.457,
+    0.61,
+    0.008
+   ],
+   "glb": "models/GD_Poster_08.glb",
+   "thumb": "thumbs/GD_Poster_08.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GD_Poster_02",
+    "GD_Poster_03",
+    "GD_Poster_04",
+    "GD_Poster_05",
+    "GD_Poster_06",
+    "GD_Poster_07",
+    "GD_Poster_09"
+   ],
+   "paintable": [
+    {
+     "part": "Border",
+     "swatch": 77,
+     "hex": "#F0EBDD"
+    },
+    {
+     "part": "Background",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    },
+    {
+     "part": "First shapes",
+     "swatch": 57,
+     "hex": "#C9A43A"
+    },
+    {
+     "part": "Second shapes",
+     "swatch": 79,
+     "hex": "#C0643A"
+    },
+    {
+     "part": "Third shapes",
+     "swatch": 66,
+     "hex": "#D9A0A8"
+    }
+   ]
+  },
+  {
+   "id": "GD_Poster_09",
+   "name": "Poster, focus",
+   "type": "decor/wall/poster",
+   "tags": [
+    "art",
+    "boat",
+    "cubicle",
+    "indoor",
+    "motivational",
+    "new",
+    "office",
+    "poster",
+    "rowing",
+    "wall",
+    "word",
+    "workspace"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 362,
+   "size": [
+    0.61,
+    0.457,
+    0.008
+   ],
+   "glb": "models/GD_Poster_09.glb",
+   "thumb": "thumbs/GD_Poster_09.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GD_Poster_02",
+    "GD_Poster_03",
+    "GD_Poster_04",
+    "GD_Poster_05",
+    "GD_Poster_06",
+    "GD_Poster_07",
+    "GD_Poster_08"
+   ],
+   "paintable": [
+    {
+     "part": "Border",
+     "swatch": 77,
+     "hex": "#F0EBDD"
+    },
+    {
+     "part": "Mat",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Water",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    },
+    {
+     "part": "Sky",
+     "swatch": 85,
+     "hex": "#E3CF8A"
+    },
+    {
+     "part": "Mountains",
+     "swatch": 63,
+     "hex": "#56708F"
+    }
+   ]
+  },
+  {
+   "id": "GD_WallHanging_01",
+   "name": "Woven wall hanging",
+   "type": "decor/wall/wall-hanging",
+   "tags": [
+    "boho",
+    "cubicle",
+    "desert",
+    "forest",
+    "fringe",
+    "indoor",
+    "new",
+    "night",
+    "office",
+    "tapestry",
+    "wall",
+    "weaving",
+    "wool",
+    "workspace"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 732,
+   "size": [
+    0.49,
+    0.621,
+    0.026
+   ],
+   "glb": "models/GD_WallHanging_01.glb",
+   "thumb": "thumbs/GD_WallHanging_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Cloth",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    },
+    {
+     "part": "Bands",
+     "swatch": 79,
+     "hex": "#C0643A"
+    },
+    {
+     "part": "Diamonds",
+     "swatch": 63,
+     "hex": "#56708F"
+    },
+    {
+     "part": "Middle of diamonds",
+     "swatch": 57,
+     "hex": "#C9A43A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Desert",
+     "hex": "#E9DCC0",
+     "swap": {}
+    },
+    {
+     "name": "Forest",
+     "hex": "#E9DCC0",
+     "swap": {
+      "33": "#E9DCC0",
+      "79": "#5E7F5A",
+      "63": "#C9A43A",
+      "57": "#C0643A"
+     }
+    },
+    {
+     "name": "Night",
+     "hex": "#2B3A55",
+     "swap": {
+      "33": "#2B3A55",
+      "79": "#C9A43A",
+      "63": "#D9A0A8",
+      "57": "#E9DCC0"
+     }
     }
    ]
   },
@@ -72653,6 +76012,474 @@
    ]
   },
   {
+   "id": "GO_Chair_Ball_01",
+   "name": "Ball chair",
+   "type": "furniture/office/chair",
+   "tags": [
+    "balance",
+    "ball",
+    "blue",
+    "casters",
+    "chair",
+    "cubicle",
+    "desk",
+    "exercise",
+    "green",
+    "new",
+    "office",
+    "pink",
+    "purple",
+    "seat",
+    "workspace",
+    "yoga"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 908,
+   "size": [
+    0.623,
+    0.795,
+    0.664
+   ],
+   "glb": "models/GO_Chair_Ball_01.glb",
+   "thumb": "thumbs/GO_Chair_Ball_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GO_Chair_Gaming_01",
+    "GO_Chair_Mesh_01",
+    "GO_Chair_Executive_01",
+    "GO_Chair_Banker_01"
+   ],
+   "paintable": [
+    {
+     "part": "Ball",
+     "swatch": 63,
+     "hex": "#56708F"
+    },
+    {
+     "part": "Base and backrest",
+     "swatch": 130,
+     "hex": "#5C6066"
+    },
+    {
+     "part": "Wheels",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#56708F",
+     "swap": {}
+    },
+    {
+     "name": "Pink",
+     "hex": "#D9A0A8",
+     "swap": {
+      "63": "#D9A0A8",
+      "130": "#E6E2D6",
+      "7": "#B9B6B0"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#7FA98A",
+     "swap": {
+      "63": "#7FA98A",
+      "130": "#5C6066",
+      "7": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Purple",
+     "hex": "#5A2E6B",
+     "swap": {
+      "63": "#5A2E6B",
+      "130": "#B8BBBE",
+      "7": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GO_Chair_Banker_01",
+   "name": "Banker's chair",
+   "type": "furniture/office/chair",
+   "tags": [
+    "black",
+    "casters",
+    "chair",
+    "cubicle",
+    "desk",
+    "light-oak",
+    "new",
+    "oak",
+    "office",
+    "painted-green",
+    "seat",
+    "slats",
+    "swivel",
+    "vintage",
+    "walnut",
+    "wooden",
+    "workspace"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 896,
+   "size": [
+    0.672,
+    0.835,
+    0.553
+   ],
+   "glb": "models/GO_Chair_Banker_01.glb",
+   "thumb": "thumbs/GO_Chair_Banker_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GO_Chair_Gaming_01",
+    "GO_Chair_Mesh_01",
+    "GO_Chair_Executive_01",
+    "GO_Chair_Ball_01"
+   ],
+   "paintable": [
+    {
+     "part": "Seat and back",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Mechanism",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Wheels",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Light oak",
+     "hex": "#C9A06A",
+     "swap": {}
+    },
+    {
+     "name": "Walnut",
+     "hex": "#6B4A2E",
+     "swap": {
+      "0": "#6B4A2E",
+      "3": "#4A525A",
+      "7": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "0": "#1B1B1E",
+      "3": "#A9B4BC",
+      "7": "#5C6066"
+     }
+    },
+    {
+     "name": "Painted green",
+     "hex": "#5E7F5A",
+     "swap": {
+      "0": "#5E7F5A",
+      "3": "#4A525A",
+      "7": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GO_Chair_Executive_01",
+   "name": "Executive chair",
+   "type": "furniture/office/chair",
+   "tags": [
+    "black",
+    "brown",
+    "casters",
+    "chair",
+    "cream",
+    "cubicle",
+    "desk",
+    "leather",
+    "manager",
+    "new",
+    "office",
+    "oxblood",
+    "padded",
+    "seat",
+    "swivel",
+    "workspace"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1272,
+   "size": [
+    0.67,
+    1.15,
+    0.686
+   ],
+   "glb": "models/GO_Chair_Executive_01.glb",
+   "thumb": "thumbs/GO_Chair_Executive_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GO_Chair_Gaming_01",
+    "GO_Chair_Mesh_01",
+    "GO_Chair_Banker_01",
+    "GO_Chair_Ball_01"
+   ],
+   "paintable": [
+    {
+     "part": "Upholstery",
+     "swatch": 126,
+     "hex": "#9A5530"
+    },
+    {
+     "part": "Arms and base",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown",
+     "hex": "#9A5530",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "126": "#1B1B1E",
+      "1": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Cream",
+     "hex": "#E9DCC0",
+     "swap": {
+      "126": "#E9DCC0",
+      "1": "#C9A06A"
+     }
+    },
+    {
+     "name": "Oxblood",
+     "hex": "#8A3A2E",
+     "swap": {
+      "126": "#8A3A2E",
+      "1": "#6B4A2E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GO_Chair_Gaming_01",
+   "name": "Gaming chair",
+   "type": "furniture/office/chair",
+   "tags": [
+    "black",
+    "black-and-blue",
+    "black-and-green",
+    "black-and-red",
+    "bolsters",
+    "casters",
+    "chair",
+    "cubicle",
+    "desk",
+    "gaming",
+    "gray-and-purple",
+    "grey-and-purple",
+    "headrest",
+    "new",
+    "office",
+    "racing",
+    "red",
+    "seat",
+    "swivel",
+    "white-and-pink",
+    "workspace"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1362,
+   "size": [
+    0.685,
+    1.325,
+    0.717
+   ],
+   "glb": "models/GO_Chair_Gaming_01.glb",
+   "thumb": "thumbs/GO_Chair_Gaming_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GO_Chair_Mesh_01",
+    "GO_Chair_Executive_01",
+    "GO_Chair_Banker_01",
+    "GO_Chair_Ball_01"
+   ],
+   "paintable": [
+    {
+     "part": "Padding",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Side panels",
+     "swatch": 13,
+     "hex": "#B8443B"
+    },
+    {
+     "part": "Armrests and wheels",
+     "swatch": 130,
+     "hex": "#5C6066"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Black and red",
+     "hex": "#1B1B1E",
+     "swap": {}
+    },
+    {
+     "name": "Black and blue",
+     "hex": "#1B1B1E",
+     "swap": {
+      "7": "#1B1B1E",
+      "13": "#2F5F8F",
+      "130": "#5C6066"
+     }
+    },
+    {
+     "name": "Black and green",
+     "hex": "#1B1B1E",
+     "swap": {
+      "7": "#1B1B1E",
+      "13": "#3F7D3A",
+      "130": "#5C6066"
+     }
+    },
+    {
+     "name": "White and pink",
+     "hex": "#E6E2D6",
+     "swap": {
+      "7": "#E6E2D6",
+      "13": "#D9A0A8",
+      "130": "#B9B6B0"
+     }
+    },
+    {
+     "name": "Gray and purple",
+     "hex": "#5C6066",
+     "swap": {
+      "7": "#5C6066",
+      "13": "#5A2E6B",
+      "130": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GO_Chair_Mesh_01",
+   "name": "Mesh office chair",
+   "type": "furniture/office/chair",
+   "tags": [
+    "all-black",
+    "blue",
+    "casters",
+    "chair",
+    "cubicle",
+    "desk",
+    "ergonomic",
+    "gray",
+    "grey",
+    "headrest",
+    "mesh",
+    "new",
+    "office",
+    "seat",
+    "swivel",
+    "white-and-teal",
+    "workspace"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1492,
+   "size": [
+    0.685,
+    1.285,
+    0.694
+   ],
+   "glb": "models/GO_Chair_Mesh_01.glb",
+   "thumb": "thumbs/GO_Chair_Mesh_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GO_Chair_Gaming_01",
+    "GO_Chair_Executive_01",
+    "GO_Chair_Banker_01",
+    "GO_Chair_Ball_01"
+   ],
+   "paintable": [
+    {
+     "part": "Seat and mesh",
+     "swatch": 130,
+     "hex": "#5C6066"
+    },
+    {
+     "part": "Frame",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    },
+    {
+     "part": "Armrest pads",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gray",
+     "hex": "#5C6066",
+     "swap": {}
+    },
+    {
+     "name": "All black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "130": "#1B1B1E",
+      "129": "#4A525A",
+      "7": "#5C6066"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#56708F",
+     "swap": {
+      "130": "#56708F",
+      "129": "#B8BBBE",
+      "7": "#1B1B1E"
+     }
+    },
+    {
+     "name": "White and teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "130": "#5FA5A0",
+      "129": "#E6E2D6",
+      "7": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
    "id": "GO_Chair_Office_01",
    "name": "Office chair",
    "type": "furniture/office/chair",
@@ -72693,6 +76520,38 @@
      "hex": "#8A8D91"
     }
    ]
+  },
+  {
+   "id": "GO_ChairMat_01",
+   "name": "Chair mat",
+   "type": "furniture/office/chair-mat",
+   "tags": [
+    "carpet",
+    "chair",
+    "clear",
+    "cubicle",
+    "floor",
+    "indoor",
+    "mat",
+    "new",
+    "office",
+    "plastic",
+    "protector",
+    "workspace"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 76,
+   "size": [
+    1.2,
+    0.006,
+    1.0
+   ],
+   "glb": "models/GO_ChairMat_01.glb",
+   "thumb": "thumbs/GO_ChairMat_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": []
   },
   {
    "id": "GO_ConferenceTable_01",
@@ -73303,6 +77162,93 @@
    ]
   },
   {
+   "id": "GH_BeanBag_01",
+   "name": "Bean bag",
+   "type": "furniture/seating/bean-bag",
+   "tags": [
+    "bag",
+    "bean",
+    "blue",
+    "cubicle",
+    "floor",
+    "gray",
+    "green",
+    "grey",
+    "indoor",
+    "lounge",
+    "mustard",
+    "new",
+    "office",
+    "purple",
+    "red",
+    "seat",
+    "soft",
+    "workspace"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 284,
+   "size": [
+    0.774,
+    0.791,
+    0.764
+   ],
+   "glb": "models/GH_BeanBag_01.glb",
+   "thumb": "thumbs/GH_BeanBag_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Cover",
+     "swatch": 63,
+     "hex": "#56708F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#56708F",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "63": "#B8443B"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#5E7F5A",
+     "swap": {
+      "63": "#5E7F5A"
+     }
+    },
+    {
+     "name": "Mustard",
+     "hex": "#C9A43A",
+     "swap": {
+      "63": "#C9A43A"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#8A8D91",
+     "swap": {
+      "63": "#8A8D91"
+     }
+    },
+    {
+     "name": "Purple",
+     "hex": "#5A2E6B",
+     "swap": {
+      "63": "#5A2E6B"
+     }
+    }
+   ]
+  },
+  {
    "id": "GH_Bench_01",
    "name": "Bench",
    "type": "furniture/seating/bench",
@@ -73399,6 +77345,85 @@
      "part": "Chair",
      "swatch": 0,
      "hex": "#C9A06A"
+    }
+   ]
+  },
+  {
+   "id": "GH_Pouf_01",
+   "name": "Leather pouf",
+   "type": "furniture/seating/pouf",
+   "tags": [
+    "black",
+    "brown",
+    "cream",
+    "cubicle",
+    "floor",
+    "footstool",
+    "green",
+    "indoor",
+    "leather",
+    "moroccan",
+    "new",
+    "office",
+    "ottoman",
+    "seat",
+    "stitched",
+    "workspace"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 388,
+   "size": [
+    0.544,
+    0.335,
+    0.544
+   ],
+   "glb": "models/GH_Pouf_01.glb",
+   "thumb": "thumbs/GH_Pouf_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Leather panels",
+     "swatch": 126,
+     "hex": "#9A5530"
+    },
+    {
+     "part": "Star",
+     "swatch": 79,
+     "hex": "#C0643A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown",
+     "hex": "#9A5530",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "126": "#1B1B1E",
+      "79": "#5C6066"
+     }
+    },
+    {
+     "name": "Cream",
+     "hex": "#E9DCC0",
+     "swap": {
+      "126": "#E9DCC0",
+      "79": "#C49A5E"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#5E7F5A",
+     "swap": {
+      "126": "#5E7F5A",
+      "79": "#7FA98A"
+     }
     }
    ]
   },
@@ -73957,6 +77982,93 @@
    ]
   },
   {
+   "id": "GO_Cart_01",
+   "name": "Rolling cart, three tiers",
+   "type": "furniture/storage/cart",
+   "tags": [
+    "black",
+    "blue",
+    "cart",
+    "casters",
+    "cubicle",
+    "indoor",
+    "new",
+    "office",
+    "pink",
+    "sage",
+    "supplies",
+    "tiers",
+    "trolley",
+    "white",
+    "workspace"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 876,
+   "size": [
+    0.48,
+    0.773,
+    0.33
+   ],
+   "glb": "models/GO_Cart_01.glb",
+   "thumb": "thumbs/GO_Cart_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GO_Cart_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Trays and frame",
+     "swatch": 72,
+     "hex": "#7FA98A"
+    },
+    {
+     "part": "Wheels",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Sage",
+     "hex": "#7FA98A",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "72": "#E6E2D6",
+      "15": "#2E2E32"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#5C6066",
+     "swap": {
+      "72": "#5C6066",
+      "15": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#D9A0A8",
+     "swap": {
+      "72": "#D9A0A8",
+      "15": "#2E2E32"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#8FAEC4",
+     "swap": {
+      "72": "#8FAEC4",
+      "15": "#2E2E32"
+     }
+    }
+   ]
+  },
+  {
    "id": "GI_Chest_01",
    "name": "Chest",
    "type": "furniture/storage/chest",
@@ -74057,6 +78169,123 @@
      "part": "Hat",
      "swatch": 58,
      "hex": "#7A5A44"
+    }
+   ]
+  },
+  {
+   "id": "GH_Shelf_Cube_01",
+   "name": "Cube shelf with bins",
+   "type": "furniture/storage/cube-shelf",
+   "tags": [
+    "bins",
+    "black-and-red",
+    "books",
+    "cube",
+    "cubicle",
+    "indoor",
+    "low",
+    "new",
+    "oak-and-green",
+    "office",
+    "shelf",
+    "storage",
+    "walnut-and-mustard",
+    "white-and-gray",
+    "white-and-grey",
+    "workspace"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 404,
+   "size": [
+    0.77,
+    0.77,
+    0.407
+   ],
+   "glb": "models/GH_Shelf_Cube_01.glb",
+   "thumb": "thumbs/GH_Shelf_Cube_01.png",
+   "parts": {
+    "BinLeft": {
+     "kind": "slide",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      -0.1775,
+      0.039,
+      0.187
+     ],
+     "limit": -0.27,
+     "rest": 0.0,
+     "label": "Left bin",
+     "short": "Left bin",
+     "group": "Other"
+    },
+    "BinRight": {
+     "kind": "slide",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.1775,
+      0.039,
+      0.187
+     ],
+     "limit": -0.27,
+     "rest": 0.0,
+     "label": "Right bin",
+     "short": "Right bin",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GH_Shelf_Cube_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Shelf",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "Bins",
+     "swatch": 65,
+     "hex": "#8A8D91"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White and gray",
+     "hex": "#F2F2EE",
+     "swap": {}
+    },
+    {
+     "name": "Oak and green",
+     "hex": "#C9A06A",
+     "swap": {
+      "68": "#C9A06A",
+      "65": "#5E7F5A"
+     }
+    },
+    {
+     "name": "Walnut and mustard",
+     "hex": "#6B4A2E",
+     "swap": {
+      "68": "#6B4A2E",
+      "65": "#C9A43A"
+     }
+    },
+    {
+     "name": "Black and red",
+     "hex": "#1B1B1E",
+     "swap": {
+      "68": "#1B1B1E",
+      "65": "#B8443B"
+     }
     }
    ]
   },
@@ -74202,6 +78431,75 @@
      "part": "Jar lids",
      "swatch": 2,
      "hex": "#A9B4BC"
+    }
+   ]
+  },
+  {
+   "id": "GH_Shelf_Ladder_01",
+   "name": "Ladder shelf",
+   "type": "furniture/storage/ladder-shelf",
+   "tags": [
+    "cubicle",
+    "display",
+    "indoor",
+    "ladder",
+    "leaning",
+    "light-oak",
+    "new",
+    "office",
+    "open",
+    "shelf",
+    "walnut",
+    "white",
+    "workspace"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 224,
+   "size": [
+    0.6,
+    1.6,
+    0.4
+   ],
+   "glb": "models/GH_Shelf_Ladder_01.glb",
+   "thumb": "thumbs/GH_Shelf_Ladder_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GH_Shelf_Ladder_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Shelf boards",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Rails",
+     "swatch": 3,
+     "hex": "#4A525A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Light oak",
+     "hex": "#C9A06A",
+     "swap": {}
+    },
+    {
+     "name": "Walnut",
+     "hex": "#6B4A2E",
+     "swap": {
+      "0": "#6B4A2E",
+      "3": "#1B1B1E"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "0": "#E6E2D6",
+      "3": "#E6E2D6"
+     }
     }
    ]
   },
@@ -74456,6 +78754,84 @@
      "part": "Door panel",
      "swatch": 65,
      "hex": "#8A8D91"
+    }
+   ]
+  },
+  {
+   "id": "GH_Shelf_Hex_01",
+   "name": "Honeycomb wall shelves",
+   "type": "furniture/storage/shelf-wall",
+   "tags": [
+    "black",
+    "cubicle",
+    "display",
+    "hexagon",
+    "honeycomb",
+    "indoor",
+    "light-oak",
+    "new",
+    "office",
+    "shelf",
+    "wall",
+    "walnut",
+    "white",
+    "workspace"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 204,
+   "size": [
+    0.571,
+    0.577,
+    0.115
+   ],
+   "glb": "models/GH_Shelf_Hex_01.glb",
+   "thumb": "thumbs/GH_Shelf_Hex_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GH_Shelf_Hex_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Frames",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Backs",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Light oak",
+     "hex": "#C9A06A",
+     "swap": {}
+    },
+    {
+     "name": "Walnut",
+     "hex": "#6B4A2E",
+     "swap": {
+      "0": "#6B4A2E",
+      "1": "#5A4630"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "0": "#E6E2D6",
+      "1": "#B9B6B0"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "0": "#1B1B1E",
+      "1": "#5C6066"
+     }
     }
    ]
   },
@@ -75027,6 +79403,105 @@
      "part": "Trestle and end boards",
      "swatch": 1,
      "hex": "#6B4A2E"
+    }
+   ]
+  },
+  {
+   "id": "GH_Table_Record_01",
+   "name": "Side cabinet with record player",
+   "type": "furniture/tables/table-side",
+   "tags": [
+    "black-red-record",
+    "cabinet",
+    "cubicle",
+    "indoor",
+    "light-oak",
+    "music",
+    "new",
+    "office",
+    "player",
+    "record",
+    "table",
+    "turntable",
+    "vinyl",
+    "walnut",
+    "white",
+    "workspace"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1124,
+   "size": [
+    0.56,
+    0.674,
+    0.4
+   ],
+   "glb": "models/GH_Table_Record_01.glb",
+   "thumb": "thumbs/GH_Table_Record_01.png",
+   "parts": {
+    "Platter": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.045,
+      0.622,
+      0.005
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Platter",
+     "short": "Platter",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GH_Table_Record_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Cabinet",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    },
+    {
+     "part": "Record",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Walnut",
+     "hex": "#6B4A2E",
+     "swap": {}
+    },
+    {
+     "name": "Light oak",
+     "hex": "#C9A06A",
+     "swap": {
+      "1": "#C9A06A",
+      "7": "#1B1B1E"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "1": "#E6E2D6",
+      "7": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Black, red record",
+     "hex": "#5C6066",
+     "swap": {
+      "1": "#5C6066",
+      "7": "#C0392B"
+     }
     }
    ]
   },

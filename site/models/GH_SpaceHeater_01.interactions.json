@@ -1,0 +1,41 @@
+{
+ "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
+ "id": "GH_SpaceHeater_01",
+ "space": "blender",
+ "parts": {
+  "Lamp": {
+   "kind": "lamp",
+   "axis": "z",
+   "pivot": [
+    0.174,
+    -0.072,
+    0.42
+   ],
+   "limit": 0,
+   "rest": 0.0
+  }
+ },
+ "slots": {},
+ "emitters": {
+  "Light_Lamp": {
+   "kind": "light",
+   "position": [
+    0.174,
+    -0.08,
+    0.42
+   ],
+   "colour": "red",
+   "range": 0.3,
+   "intensity": 0.02,
+   "flicker": false,
+   "when": "on",
+   "shape": "point",
+   "part": "Lamp",
+   "shine": 1.0
+  }
+ },
+ "traits": [
+  "blackout",
+  "power"
+ ]
+}

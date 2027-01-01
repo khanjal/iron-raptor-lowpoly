@@ -2198,3 +2198,11 @@ BUILD.update(catalog_rescue.BUILD_RESCUE)
 PAINTS.update(catalog_rescue.PAINTS_RESCUE)
 for _id, _r in catalog_rescue.ASSETS_RESCUE.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
+# ===== Workspace decor (tools/catalog_cube.py) =========================================================================
+import catalog_cube  # noqa: E402
+
+BUILD.update(catalog_cube.BUILD_CUBE)
+PAINTS.update(catalog_cube.PAINTS_CUBE)
+for _id, _r in catalog_cube.ASSETS_CUBE.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
