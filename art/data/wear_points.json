@@ -45,5 +45,48 @@
     "chest": {"bone": "spine_03", "position": [0.068, 1.1908, 0.1447], "scale": 1.0, "turn": [0.0334, 0.1083, -0.0036, 0.9936]},
     "back": {"bone": "spine_03", "position": [0.0, 1.3808, -0.1108], "scale": 0.7, "turn": [0.0, 0.0, 0.0, 1.0]},
     "wrist": {"bone": "lowerarm_l", "position": [0.6435, 1.2982, -0.0603], "scale": 0.6, "turn": [0.0, 0.0, 0.0, 1.0]}
+  },
+  "GP_Deputy_01": {
+    "hat": {"bone": "Head", "position": [0.0, 1.7283, -0.006], "scale": 1.061, "turn": [0.0, 0.0, 0.0, 1.0]},
+    "ears": {"bone": "Head", "position": [0.0, 1.6329, -0.0174], "scale": 1.125, "turn": [0.0, 0.0, 0.0, 1.0]},
+    "face": {"bone": "Head", "position": [0.0, 1.6418, 0.1275], "scale": 0.991, "turn": [0.0, 0.0, 0.0, 1.0]},
+    "neck": {"bone": "spine_03", "position": [0.0, 1.4502, 0.0092], "scale": 0.921, "turn": [0.0, 0.0, 0.0, 1.0]},
+    "hang": {"bone": "spine_03", "position": [0.0, 1.4502, -0.0119], "scale": 0.96, "turn": [0.0698, 0.0, 0.0, 0.9976]},
+    "chest": {"bone": "spine_03", "position": [0.068, 1.2602, 0.1277], "scale": 1.0, "turn": [-0.0567, 0.0189, 0.0011, 0.9982]},
+    "back": {"bone": "spine_03", "position": [0.0, 1.4502, -0.134], "scale": 0.76, "turn": [0.0, 0.0, 0.0, 1.0]},
+    "wrist": {"bone": "lowerarm_l", "position": [0.6779, 1.3654, -0.0635], "scale": 0.928, "turn": [0.0, 0.0, 0.0, 1.0]}
+  },
+  "GP_FarmerSpouse_01": {
+    "hat": {"bone": "Head", "position": [0.0, 1.6006, -0.009], "scale": 0.887, "turn": [0.0, 0.0, 0.0, 1.0]},
+    "ears": {"bone": "Head", "position": [0.0, 1.5129, -0.0159], "scale": 0.955, "turn": [0.0, 0.0, 0.0, 1.0]},
+    "face": {"bone": "Head", "position": [0.0, 1.521, 0.116], "scale": 0.882, "turn": [0.0, 0.0, 0.0, 1.0]},
+    "neck": {"bone": "spine_03", "position": [0.0, 1.3476, 0.0062], "scale": 0.739, "turn": [0.0, 0.0, 0.0, 1.0]},
+    "hang": {"bone": "spine_03", "position": [0.0, 1.3476, -0.0352], "scale": 0.869, "turn": [-0.0175, -0.0, -0.0, 0.9998]},
+    "chest": {"bone": "spine_03", "position": [0.068, 1.1576, 0.1236], "scale": 1.0, "turn": [0.1342, 0.2155, -0.0299, 0.9668]},
+    "back": {"bone": "spine_03", "position": [0.0, 1.3476, -0.1015], "scale": 0.7, "turn": [0.0, 0.0, 0.0, 1.0]},
+    "wrist": {"bone": "lowerarm_l", "position": [0.627, 1.266, -0.0588], "scale": 0.55, "turn": [0.0, 0.0, 0.0, 1.0]}
+  },
+  "GP_Sheriff_01": {
+    "face": {"bone": "Head", "position": [0.0, 1.795, 0.1405], "scale": 1.216, "turn": [0.0, 0.0, 0.0, 1.0]},
+    "neck": {"bone": "spine_03", "position": [0.0, 1.5817, 0.0162], "scale": 1.301, "turn": [0.0, 0.0, 0.0, 1.0]},
+    "hang": {"bone": "spine_03", "position": [0.0, 1.5817, -0.0329], "scale": 1.151, "turn": [-0.0523, -0.0, -0.0, 0.9986]},
+    "chest": {"bone": "spine_03", "position": [0.0789, 1.3917, 0.1744], "scale": 1.0, "turn": [-0.2738, 0.0161, 0.0046, 0.9616]},
+    "back": {"bone": "spine_03", "position": [0.0, 1.5817, -0.1789], "scale": 1.01, "turn": [0.0, 0.0, 0.0, 1.0]},
+    "wrist": {"bone": "lowerarm_l", "position": [0.7433, 1.4931, -0.0694], "scale": 1.134, "turn": [0.0, 0.0, 0.0, 1.0]}
+  },
+  "GP_Farmer_01": {
+    "face": {"bone": "Head", "position": [0.0, 1.6993, 0.1325], "scale": 1.065, "turn": [0.0, 0.0, 0.0, 1.0]},
+    "neck": {"bone": "spine_03", "position": [0.0, 1.4995, 0.0175], "scale": 1.335, "turn": [0.0, 0.0, 0.0, 1.0]},
+    "hang": {"bone": "spine_03", "position": [0.0, 1.4995, -0.0203], "scale": 1.167, "turn": [-0.0175, -0.0, -0.0, 0.9998]},
+    "chest": {"bone": "spine_03", "position": [0.0803, 1.3095, 0.1835], "scale": 1.0, "turn": [-0.203, 0.0152, 0.0032, 0.9791]},
+    "back": {"bone": "spine_03", "position": [0.0, 1.4995, -0.1829], "scale": 1.03, "turn": [0.0, 0.0, 0.0, 1.0]},
+    "wrist": {"bone": "lowerarm_l", "position": [0.7025, 1.4136, -0.0657], "scale": 1.107, "turn": [0.0, 0.0, 0.0, 1.0]}
+  },
+  "GP_Grandparent_01": {
+    "neck": {"bone": "spine_03", "position": [0.0, 1.4326, 0.0477], "scale": 1.35, "turn": [0.0, 0.0, 0.0, 1.0]},
+    "hang": {"bone": "spine_03", "position": [0.0, 1.4326, 0.0362], "scale": 1.175, "turn": [0.1392, 0.0, 0.0, 0.9903]},
+    "chest": {"bone": "spine_03", "position": [0.068, 1.2426, 0.1485], "scale": 1.0, "turn": [-0.0129, 0.0196, 0.0003, 0.9997]},
+    "back": {"bone": "spine_03", "position": [0.0, 1.4326, -0.154], "scale": 0.94, "turn": [0.0, 0.0, 0.0, 1.0]},
+    "wrist": {"bone": "lowerarm_l", "position": [0.6692, 1.3484, -0.063], "scale": 0.759, "turn": [0.0, 0.0, 0.0, 1.0]}
   }
 }

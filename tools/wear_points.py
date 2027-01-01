@@ -21,10 +21,12 @@ from tests import glbrig
 
 TABLE = ROOT / "art" / "data" / "wear_points.json"
 # the bodies, and the points each one has no room for
-BODIES = {"GP_FbiAgentF_01": (), "GP_FbiAgent_01": (), "GP_Mib_01": ("face",), "GP_Worker_01": ("hat", "ears"), "GP_Waitress_01": ()}
+BODIES = {"GP_FbiAgentF_01": (), "GP_FbiAgent_01": (), "GP_Mib_01": ("face",), "GP_Worker_01": ("hat", "ears"), "GP_Waitress_01": (), "GP_Deputy_01": (), "GP_FarmerSpouse_01": (),
+          "GP_Sheriff_01": ("hat", "ears"), "GP_Farmer_01": ("hat", "ears"), "GP_Grandparent_01": ("hat", "ears", "face")}
 HAT, EAR, EYE = .226, .140, .148              # heights over the chin in the people kit's head (kit_body.py), which every body's head is a scaling of
 HEAD_BONE = .0076                             # and its head bone's height over the chin
 TORSO = ("pelvis", "spine_01", "spine_02", "spine_03", "neck_01", "clavicle_l", "clavicle_r")
+STOUT = 1.35                                   # the largest collar
 STRAIGHT = (0.0, 0.0, 0.0, 1.0)
 
 
@@ -145,8 +147,12 @@ class Trunk:
     def rear(self, x, down):
         return -ray(self.skin, np.array((x, self.base + down, 0.0)), (0, 0, -1))
 
+    def round(self):
+        """The collar's size against the reference's; a neck that stoops forward is no thicker for it."""
+        return min((self.collar - self.middle) / reference("collar"), STOUT)
+
     def neck(self):
-        scale = (self.collar - self.middle) / reference("collar")
+        scale = self.round()
         return spot("spine_03", (0, self.base, self.collar - forms.NECK_Y * scale), scale)
 
     def sunk(self, points, ways):
@@ -158,7 +164,7 @@ class Trunk:
 
     def hang(self):
         """A lanyard: turned and moved forward until it lies on the chest and no deeper."""
-        scale = (self.collar - self.middle) / reference("collar")
+        scale = self.round()
         scale = (1 + scale) / 2                                        # a small neck still has a whole chest under it
         strand = np.array([glb(p) for p in forms.STRAND])
         ways = np.array([glb(w) for w in forms.away(forms.STRAND, (0.0, -.02, -.12))])

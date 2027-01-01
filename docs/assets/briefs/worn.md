@@ -1,0 +1,35 @@
+# Worn accessories (`GW_`)
+
+53 things a person wears over their clothes: hats, headphones, glasses, neckwear, pins, things for the back and the wrist. Each is one static model that a game hangs on a bone of any of the people; no rig and no clips. Scripts: `art/scripts/worn_hats.py`, `worn_head.py`, `worn_body.py`, with shared shapes in `worn_lib.py` and the fitted ones in `worn_forms.py`. Own designs, no brands. Sizes are typical ones of the real things, scaled to the people's heads, which are larger than life (the room in a hat is 0.28 x 0.32 m, against about 0.16 x 0.20 m for a real head).
+
+## Where they go
+
+An item's origin is its **wear point**, and it is made for `GP_FbiAgent_01`. `art/data/wear_points.json` holds, for each body and point, the bone, the position, the scale and the turn. To put one on: load the body, leave it in its rest pose, place the item, attach it to the bone keeping its place in the world, and then play the clips. A point that is missing is one the body cannot wear (a hard hat, a brimmed hat or glasses are part of some bodies). `python tools/wear_points.py` measures the bodies and writes the table (`--check` compares).
+
+| Point | Origin | Bone | Fits |
+| --- | --- | --- | --- |
+| `hat` | middle of the head at the hat's line | Head | the hair fits in the hat; a pony tail may come out under the back |
+| `ears` | middle of the head between the ears | Head | the band passes over the hair |
+| `face` | on the skin between the eyes | Head | the distance between the eyes |
+| `neck` | middle of the neck where the collar lies | spine_03 | the collar |
+| `hang` | the same, turned to lie on the chest | spine_03 | the strands lie on the chest |
+| `chest` | the left breast | spine_03 | always full size, flat on the cloth |
+| `back` | the back at the height of the collar | spine_03 | the straps clear shoulders and chest |
+| `wrist` | middle of the left forearm at the cuff | lowerarm_l | the cuff |
+
+Limits: about 800 triangles; the materials `GlobalPalette` and `GlobalPaletteGlass` only; the first paint part is the main color, a swatch nothing else on the item uses; what stands behind a back is at most 0.45 wide, 0.55 tall and 0.18 deep, so that it can be hidden or cleared on a chair.
+
+## Members, and what each is recognised by
+
+| Point | Items |
+| --- | --- |
+| hat | BaseballCap (six-panel crown, white front, curved peak, button), PompomBeanie (folded cuff), Fedora (pinched crown, band, brim turned down in front), CowboyHat (creased crown, brim rolled up at the sides), BucketHat (sloping brim), Beret (flat, pulled to one side, stem), FlatCap (low, stitched to a short peak), TopHat (flared tall crown), SunHat (wide straw brim), Visor (no crown), ChefHat (pleated band, puffed top), WizardHat (bent cone, stars), Crown (points with balls, stones), PropellerCap (panels of four colors), GraduationCap (square board, tassel), SantaHat (falls to one side, fur), FlowerCrown |
+| ears | Headphones, Headset (one boom microphone on the left), CatHeadphones, Earmuffs, CatEars, BunnyEars (one folded) |
+| face | GlassesRound, GlassesSquare, GlassesCatEye, GlassesHeart, GlassesStar, Aviators (drop lenses, double bridge), Sunglasses, Monocle (on a chain), EyePatch, Moustache (handlebar), ClownNose |
+| neck | BowTie |
+| hang | Lanyard (ID card), Medal, BeadNecklace, FlowerLei, Scarf (wound twice, one fringed end), Bandana (three-cornered, knot at the nape) |
+| chest | NameTag, SmileyBadge, Rosette (pleated, two tails), StarPin |
+| back | Backpack, Cape, ButterflyWings, AngelWings, Jetpack |
+| wrist | Smartwatch, DressWatch (ten past ten), BeadBracelet |
+
+Left out: a messenger bag (its strap crosses the chest, which differs too much between bodies for one static model), and a party hat, a paper crown and a pumpkin head, which the `GD_` holiday set has.

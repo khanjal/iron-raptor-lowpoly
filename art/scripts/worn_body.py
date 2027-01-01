@@ -58,6 +58,96 @@ def lanyard():
     return p
 
 
+@piece("Medal")
+def medal():
+    """A winner's medal on a broad striped ribbon."""
+    p = Prop("GW_Medal_01")
+    x, y, z = strands(p, "truck_blue", width=.026, thick=.0025)
+    lib.sweep(p, "metal_galv", [(x + .011 * sin(pi * k / 3), y - .004, z - .004 + .011 * cos(pi * k / 3)) for k in range(6)], .0022, n=4, closed=True)
+    at = z - .052
+    lib.lathe(p, "gold", [(y + .001, .034), (y - .001, .037), (y - .008, .037), (y - .010, .034), (y - .0085, .029)], centre=(x, at), axis="y", n=16)
+    worn.flat(p, "golden", worn.star(5, .021, .009, at=(x, at)), y - .0070, .0035)
+    return p
+
+
+@piece("BeadNecklace")
+def bead_necklace():
+    """Big round beads, larger towards the middle."""
+    p = Prop("GW_BeadNecklace_01")
+    side = [Vector(q) for q in (*forms.STRAND[:8], (.030, -.173, -.188), (0.0, -.178, -.202))]
+    loop = side + [Vector((-q.x, q.y, q.z)) for q in side[-2:0:-1]]
+    lib.sweep(p, "paint_white", loop, .0022, n=3, closed=True)
+    long = [(b - a).length for a, b in zip(loop, loop[1:] + loop[:1])]
+    half, count = sum(long) / 2, 26
+    for k in range(count):
+        along = 2 * half * (k + .5) / count
+        size = .0085 + .0060 * (1 - abs(along - half) / half)
+        pos = point_on(loop, long, along)
+        out = Vector((pos.x * .6, pos.y + .02, .02)).normalized()
+        worn.pearl(p, "trailer_teal" if k % 2 else "food_orange", pos + out * size * .6, size)
+    return p
+
+
+def point_on(loop, long, along):
+    for k, run in enumerate(long):
+        if along <= run:
+            return loop[k].lerp(loop[(k + 1) % len(loop)], along / run)
+        along -= run
+    return loop[0]
+
+
+@piece("FlowerLei")
+def flower_lei():
+    p = Prop("GW_FlowerLei_01")
+    side = [Vector(q) for q in (*forms.STRAND[1:8], (.022, -.176, -.196))]
+    loop = side + [Vector((-q.x, q.y, q.z)) for q in reversed(side)]
+    lib.sweep(p, "leaf_dark", loop, .006, n=4, closed=True)
+    colours = ("fabric_pink", "lemon", "berry_red")
+    for k, q in enumerate(loop):
+        out = Vector((q.x * .5, q.y + .01, .05 if q.z > -.02 else .01)).normalized()
+        worn.blossom(p, q + out * .007, out, .026, colours[min(k, len(loop) - 1 - k) % 3], "gold")
+    return p
+
+
+@piece("Scarf")
+def scarf():
+    """Wound twice round the neck, one fringed end down the chest."""
+    p = Prop("GW_Scarf_01")
+    turns = []
+    for k in range(25):
+        a = 2 * pi * k / 12 - pi / 2 + .5
+        up = .004 + .022 * k / 24
+        turns.append((.083 * cos(a), .008 + (.082 if sin(a) < 0 else .076) * sin(a), up + .010 * sin(a)))
+    lib.sweep(p, "flannel", turns, [.018] + [.025] * 23 + [.018], n=6)
+    front = ((-.092, -.002), (-.128, -.060), (-.158, -.110), (-.178, -.160), (-.194, -.215), (-.198, -.268))
+    path = [(.036 + .006 * k / 5, y, z) for k, (y, z) in enumerate(front)]
+    rings = [[(x - .034, y, z), (x + .034, y, z), (x + .030, y - .013, z), (x - .030, y - .013, z)] for x, y, z in path]
+    for k, (low, high) in enumerate(zip(rings, rings[1:])):
+        lib.skin(p, "cream" if k in (2, 4) else "flannel", [low, high])
+    x, y, z = path[-1]
+    for k in range(5):
+        lib.sweep(p, "flannel", [(x - .026 + .013 * k, y - .006, z + .002), (x - .027 + .0135 * k, y - .006, z - .030)], .0038, n=4)
+    return p
+
+
+@piece("Bandana")
+def bandana():
+    """A square folded to a triangle, its point on the chest and its knot at the nape."""
+    p = Prop("GW_Bandana_01")
+    roll = [(.084 * sin(2 * pi * k / 14), .006 - .082 * cos(2 * pi * k / 14), .004 + .012 * -cos(2 * pi * k / 14)) for k in range(14)]
+    lib.sweep(p, "cloth_red", roll, .015, n=5, closed=True)
+    rows = []
+    for z, y, w in ((-.008, -.088, .074), (-.050, -.124, .066), (-.100, -.152, .040), (-.140, -.170, .010)):
+        rows.append([Vector((w * u, y + .22 * (w * u) ** 2 / .07, z)) for u in (-1, -.5, 0, .5, 1)])
+    worn.plate(p, rows[::-1], "cloth_red", "fabric_red", (0, -.004, 0))
+    drop = [(-z, y) for z, y in ((-.008, -.092), (-.050, -.128), (-.100, -.156), (-.140, -.174))]
+    for x, z in ((-.034, -.036), (0, -.040), (.034, -.036), (-.017, -.072), (.017, -.072), (0, -.104)):    # spots in the cloth, following its bend
+        spot = [Vector((u, forms.table(drop, -v) + .22 * u * u / .07 - .0015, v)) for u, v in lib.circle(6, .0062, x, z)]
+        hol.fan(p, "paint_white", spot, Vector((x, forms.table(drop, -z) + .22 * x * x / .07 - .0015, z)), flip=True)
+    lib.sweep(p, "cloth_red", [(-.030, .100, -.020), (0, .092, .012), (.030, .100, -.020)], [.004, .014, .004], n=5)
+    return p
+
+
 # ---- chest ---------------------------------------------------------------------------------------------------------------------------
 
 @piece("NameTag")
@@ -67,6 +157,43 @@ def name_tag():
     worn.flat(p, "label_white", [(-.032, -.018), (.032, -.018), (.032, .007), (-.032, .007)], -.0045, .0015)
     lib.sweep(p, "metal_dark", [(-.026, -.0065, -.008), (-.017, -.0065, .000), (-.008, -.0065, -.010), (.002, -.0065, -.001), (.012, -.0065, -.009), (.026, -.0065, -.004)],
               .0016, n=4)
+    return p
+
+
+@piece("SmileyBadge")
+def smiley_badge():
+    """A round tin badge with a smile."""
+    p = Prop("GW_SmileyBadge_01")
+    lib.lathe(p, "paint_yellow", [(.003, .026), (-.003, .028), (-.008, .025), (-.0095, .016)], axis="y", n=16)
+    for side in (1, -1):
+        worn.flat(p, "black", [(side * .0085 + x, .0065 + z) for x, z in lib.oval(6, .0030, .0050)], -.0075, .0030)
+    lib.sweep(p, "black", [(.0150 * sin(t), -.0092, -.0010 - .0125 * cos(t)) for t in [(-1.15 + .46 * k) for k in range(6)]], .0017, n=4)
+    return p
+
+
+@piece("Rosette")
+def rosette():
+    """An award ribbon: a pleated round, a gold middle with a star and two tails."""
+    p = Prop("GW_Rosette_01")
+    for side in (1, -1):
+        worn.flat(p, "book_blue", [(side * .002, -.010), (side * .022, -.014), (side * .032, -.078), (side * .022, -.070), (side * .012, -.080)], .002 - .001 * side, .003)
+    for radius, y, colour in ((.036, -.001, "label_blue"), (.027, -.006, "paint_white")):
+        rings = [[(r * cos(2 * pi * k / 24), y - depth - (.003 if k % 2 else 0), r * sin(2 * pi * k / 24)) for k in range(24)] for r, depth in ((radius, 0), (radius, .0012), (.010, .004))]
+        lib.skin(p, colour, rings)
+    lib.lathe(p, "gold", [(-.008, .018), (-.013, .017), (-.0145, .012)], axis="y", n=12)
+    worn.flat(p, "book_blue", worn.star(5, .0095, .0042), -.0135, .0025)
+    return p
+
+
+@piece("StarPin")
+def star_pin():
+    p = Prop("GW_StarPin_01")
+    outline = worn.star(5, .030, .0135)
+    rim = [(x, .002, z) for x, z in outline]
+    for k in range(10):                                    # a faceted star, its points running up to the middle
+        a, b = rim[k], rim[(k + 1) % 10]
+        hol.facet(p, "gold" if k % 2 else "golden", (b, a, (0, -.012, 0)))
+    hol.facet(p, "gold", rim)
     return p
 
 
@@ -99,6 +226,114 @@ def backpack():
     return p
 
 
+@piece("Cape")
+def cape():
+    """A hero's cape: a stand-up collar, over the shoulders and down the back in folds, held by a chain across the front."""
+    p = Prop("GW_Cape_01")
+    columns = 13
+    rows = []
+    lining = []
+    for z, wide, deep, middle, fold in ((.036, .088, .088, -.160, 0), (.016, .086, .084, -.160, 0), (.002, .162, .160, -.158, 0), (-.046, .221, .208, -.166, 0),
+                                        (-.180, .216, .210, -.166, .007), (-.350, .222, .226, -.160, .011), (-.505, .228, .242, -.150, .014)):
+        row = []
+        for k in range(columns):
+            a = (k / (columns - 1) * 2 - 1) * (1.95 if z > -.02 else 1.40 if z > -.10 else 1.05)          # (behind the arms below the shoulders)
+            out = 1 + fold * (6 if k % 2 else -2)
+            row.append(Vector((-wide * sin(a) * out, middle + deep * max(cos(a), -.45) * out, z)))
+        rows.append(row)
+        lining.append([Vector((q.x * .96, middle + (q.y - middle) * .96, z)) for q in row])
+    worn.plate(p, rows, "berry_red", "book_red", lining)
+    for side in (1, -1):
+        worn.pearl(p, "gold", (side * .082, -.196, .012), .013, n=7)
+    lib.sweep(p, "gold", [(-.082, -.202, .010), (-.050, -.248, -.018), (0, -.272, -.034), (.050, -.248, -.018), (.082, -.202, .010)], .0045, n=5)
+    return p
+
+
+def wing_place(side, lean=.32, start=.016):
+    """Puts a wing's (x, z, depth) on the back, swept away from the body towards its tip."""
+    return lambda x, z, y: Vector((side * x, start + lean * x + y, z))
+
+
+def thin_straps(p, colour):
+    """The straps of something light, joined low down between the shoulder blades."""
+    path = (*forms.STRAP[:-2], (.120, .004, -.330), (.006, .012, -.270))
+    ways = forms.away(path, forms.STRAP_MIDDLE)
+    worn.ribbon(p, colour, path, ways, .018, .005)
+    worn.ribbon(p, colour, worn.mirror(path), worn.mirror(ways), .018, .005)
+
+
+@piece("ButterflyWings")
+def butterfly_wings():
+    p = Prop("GW_ButterflyWings_01")
+    thin_straps(p, "black")
+    upper = [(.012, -.120), (.060, -.040), (.125, .035), (.190, .060), (.220, .030), (.216, -.050), (.186, -.120), (.120, -.160), (.050, -.158)]
+    lower = [(.012, -.150), (.060, -.166), (.125, -.172), (.174, -.200), (.182, -.262), (.154, -.322), (.110, -.345), (.070, -.300), (.035, -.220)]
+    for side in (1, -1):
+        for outline, colour in ((upper, "wing_blue"), (lower, "glow_cyan")):
+            place = wing_place(side)
+            points = [(x, z) for x, z in outline]
+            sided(p, points, worn.shrunk(points, .72), "black", colour, place, side)
+        for x, z, r in ((.203, -.004, .007), (.197, -.056, .006), (.161, -.286, .007)):
+            cut_out(p, "paint_white", [(x + a, z + b) for a, b in lib.oval(5, r, r)], side, .0075)
+    lib.tube(p, "black", "z", [(-.300, .006, .006, 0, .014), (-.240, .013, .013, 0, .014), (-.120, .014, .014, 0, .014), (-.070, .008, .008, 0, .014)], n=6)
+    return p
+
+
+def sided(p, outline, inner, edge, fill, place, side, thick=.006):
+    """A bordered sheet on either side of the back: the left one's outline is turned round, so both look outwards."""
+    if side > 0:
+        return worn.bordered(p, outline, inner, edge, fill, place, thick)
+    flip = [(-x, z) for x, z in outline], [(-x, z) for x, z in inner]
+    return worn.bordered(p, *flip, edge, fill, lambda x, z, y: place(-x, z, y), thick)
+
+
+def cut_out(p, colour, outline, side, thick, back=0.0):
+    """One colour's flat shape on the left wing (side 1) or its mirror on the right one."""
+    place = wing_place(side)
+    worn.sheet(p, colour, [(side * x, z) for x, z in outline], lambda x, z, y: place(side * x, z, y + back), thick)
+
+
+@piece("AngelWings")
+def angel_wings():
+    """Two wings held half open: three rows of broad feathers hanging from a bent arm, each row shorter and lying over the one before."""
+    p = Prop("GW_AngelWings_01")
+    thin_straps(p, "gold")
+    arm = ((0.0, .012, -.150), (.30, .070, -.040), (.62, .140, .022), (.85, .188, .016), (1.0, .208, -.030))
+    across, up = ([(row[0], row[i]) for row in arm] for i in (1, 2))
+    drop = ((0.0, .11), (.30, .25), (.62, .40), (.85, .41), (1.0, .30))
+    for side in (1, -1):
+        for layer, (share, colour, count) in enumerate(((1.0, "enamel_white", 6), (.66, "linen", 5), (.36, "enamel_white", 4))):
+            outline = [(x, z) for _at, x, z in arm]
+            for k in reversed(range(count)):
+                left, mid, right = k / count, (k + .5) / count, (k + 1) / count
+                for at, long in ((right, .84), (mid + .32 / count, .96), (mid, 1.0), (mid - .32 / count, .94)):
+                    outline.append((forms.table(across, at) + .012 * at * share, forms.table(up, at) - forms.table(drop, at) * share * long))
+                if k == 0:
+                    outline.append((forms.table(across, left), forms.table(up, left) - forms.table(drop, left) * share * .84))
+            cut_out(p, colour, outline, side, .007, .006 * layer)
+        lib.sweep(p, "enamel_white", [(side * x, .016 + .32 * x + .006, z) for _at, x, z in arm], [.013, .017, .018, .015, .010], n=6)
+    return p
+
+
+@piece("Jetpack")
+def jetpack():
+    """A toy rocket pack: two tanks with fins and nozzles, lit at the bottom."""
+    p = Prop("GW_Jetpack_01")
+    straps(p, "metal_dark", width=.034)
+    lib.block(p, "metal_dark", (-.060, .004, -.330), (.060, .050, -.060), cut=.010)
+    lib.block(p, "metal_dark", (-.150, .006, -.375), (.150, .022, -.320))
+    for side in (1, -1):
+        centre = (side * .078, .082)
+        lib.lathe(p, "metal_galv", [(-.340, .046), (-.325, .058), (-.120, .058), (-.095, .052)], centre=centre, n=8)
+        lib.lathe(p, "cloth_red", [(-.100, .054), (-.060, .046), (-.022, .026), (-.004, .006)], centre=centre, n=8)
+        lib.lathe(p, "cloth_red", [(-.215, .060), (-.185, .060)], centre=centre, n=8)
+        lib.lathe(p, "metal_dark", [(-.338, .026), (-.352, .030), (-.382, .044)], centre=centre, n=8)
+        lib.lathe(p, "glow_amber", [(-.380, .036), (-.410, .030), (-.455, .004)], centre=centre, n=6)
+        worn.sheet(p, "cloth_red", [(side * x, z) for x, z in ((.126, -.215), (.180, -.315), (.180, -.360), (.126, -.318))], lambda x, z, y: Vector((x, .082 + y, z)), .008)
+    worn.flat(p, "paint_yellow", lib.circle(10, .018, 0, -.170), .058, .010)
+    return p
+
+
 # ---- wrist ---------------------------------------------------------------------------------------------------------------------------
 
 def wristband(p, colour, width=.022, thick=.005):
@@ -116,6 +351,31 @@ def smartwatch():
     lib.prism(p, "screen", lib.chamfered(0, 0, .0165, .0195, .004), top + .009, top + .0118)
     for k, colour in enumerate(("glow_red", "glow_green", "glow_cyan")):
         lib.prism(p, colour, [(-.011, -.012 + k * .009), (.011 - k * .005, -.012 + k * .009), (.011 - k * .005, -.007 + k * .009), (-.011, -.007 + k * .009)], top + .0110, top + .0126)
+    return p
+
+
+@piece("DressWatch")
+def dress_watch():
+    """A round dial on a leather strap, at ten past ten."""
+    p = Prop("GW_DressWatch_01")
+    wristband(p, "leather_brown", width=.018, thick=.004)
+    top = forms.WRIST + .002
+    lib.lathe(p, "gold", [(top, .020), (top + .003, .0225), (top + .009, .0225), (top + .0115, .0195), (top + .0100, .0180)], n=14)
+    lib.lathe(p, "paper", [(top + .006, .0185), (top + .0102, .0185)], n=14)
+    for turn, long in ((2.1, .010), (4.2, .014)):           # the hands, seen from the wearer's side
+        lib.sweep(p, "black", [(0, 0, top + .0108), (long * cos(turn), long * sin(turn), top + .0108)], .0011, n=4)
+    lib.lathe(p, "gold", [(.0215, .003), (.0265, .0035)], centre=(0, top + .006), axis="x", n=6)
+    return p
+
+
+@piece("BeadBracelet")
+def bead_bracelet():
+    p = Prop("GW_BeadBracelet_01")
+    r = forms.WRIST + .004
+    lib.sweep(p, "black", [(0, r * cos(2 * pi * k / 16), r * sin(2 * pi * k / 16)) for k in range(16)], .002, n=3, closed=True)
+    for k in range(18):
+        a = 2 * pi * k / 18 + pi / 2
+        worn.pearl(p, "gold" if k == 0 else ("alien_violet" if k % 2 else "tile_blue"), (0, (r + .001) * cos(a), (r + .001) * sin(a)), .0076)
     return p
 
 

@@ -50491,6 +50491,559 @@
    ]
   },
   {
+   "id": "GW_Cape_01",
+   "name": "Hero cape",
+   "type": "clothing/back/cape",
+   "tags": [
+    "accessory",
+    "back",
+    "black",
+    "blue",
+    "cape",
+    "cloak",
+    "costume",
+    "hero",
+    "new",
+    "red",
+    "straps",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 482,
+   "size": [
+    0.436,
+    0.541,
+    0.384
+   ],
+   "glb": "models/GW_Cape_01.glb",
+   "thumb": "thumbs/GW_Cape_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Cloth",
+     "swatch": 123,
+     "hex": "#C8243A"
+    },
+    {
+     "part": "Lining",
+     "swatch": 74,
+     "hex": "#8A2E2E"
+    },
+    {
+     "part": "Clasps and chain",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#C8243A",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "123": "#2F5F8F",
+      "74": "#2B3A55",
+      "27": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "123": "#1B1B1E",
+      "74": "#9A3A38",
+      "27": "#D4AF37"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GW_Jetpack_01",
+   "name": "Toy jetpack",
+   "type": "clothing/back/jetpack",
+   "tags": [
+    "accessory",
+    "back",
+    "blue-and-white",
+    "green-and-gold",
+    "jetpack",
+    "new",
+    "red",
+    "red-and-silver",
+    "retro",
+    "rocket",
+    "silver",
+    "space",
+    "straps",
+    "toy",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 828,
+   "size": [
+    0.487,
+    0.482,
+    0.503
+   ],
+   "glb": "models/GW_Jetpack_01.glb",
+   "thumb": "thumbs/GW_Jetpack_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Nose cones and fins",
+     "swatch": 13,
+     "hex": "#B8443B"
+    },
+    {
+     "part": "Tanks",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Straps and frame",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Dial",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red and silver",
+     "hex": "#B8443B",
+     "swap": {}
+    },
+    {
+     "name": "Blue and white",
+     "hex": "#2F6F9F",
+     "swap": {
+      "13": "#2F6F9F",
+      "2": "#F2F2EE",
+      "3": "#2B3A55",
+      "42": "#E8922A"
+     }
+    },
+    {
+     "name": "Green and gold",
+     "hex": "#3F7D3A",
+     "swap": {
+      "13": "#3F7D3A",
+      "2": "#D4AF37",
+      "3": "#4A3322",
+      "42": "#E6E2D6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GW_AngelWings_01",
+   "name": "Angel wings",
+   "type": "clothing/back/wings",
+   "tags": [
+    "accessory",
+    "angel",
+    "back",
+    "black",
+    "costume",
+    "feathers",
+    "gold",
+    "new",
+    "pink",
+    "straps",
+    "wearable",
+    "white",
+    "wings"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 960,
+   "size": [
+    0.471,
+    0.426,
+    0.456
+   ],
+   "glb": "models/GW_AngelWings_01.glb",
+   "thumb": "thumbs/GW_AngelWings_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Feathers",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "Middle feathers",
+     "swatch": 62,
+     "hex": "#E6DFCF"
+    },
+    {
+     "part": "Straps",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "68": "#1B1B1E",
+      "62": "#4A525A",
+      "27": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#D9A0A8",
+     "swap": {
+      "68": "#D9A0A8",
+      "62": "#EFB3AC",
+      "27": "#D4AF37"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GW_ButterflyWings_01",
+   "name": "Butterfly wings",
+   "type": "clothing/back/wings",
+   "tags": [
+    "accessory",
+    "back",
+    "black",
+    "blue",
+    "butterfly",
+    "costume",
+    "fairy",
+    "new",
+    "orange",
+    "pink",
+    "straps",
+    "wearable",
+    "wings"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 660,
+   "size": [
+    0.471,
+    0.406,
+    0.446
+   ],
+   "glb": "models/GW_ButterflyWings_01.glb",
+   "thumb": "thumbs/GW_ButterflyWings_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Upper wings",
+     "swatch": 127,
+     "hex": "#4A90E2"
+    },
+    {
+     "part": "Lower wings",
+     "swatch": 14,
+     "hex": "#6FE8E0"
+    },
+    {
+     "part": "Edges and straps",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#4A90E2",
+     "swap": {}
+    },
+    {
+     "name": "Orange",
+     "hex": "#E8922A",
+     "swap": {
+      "127": "#E8922A",
+      "14": "#FFB938",
+      "7": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#D9A0A8",
+     "swap": {
+      "127": "#D9A0A8",
+      "14": "#B98CFF",
+      "7": "#5A2E6B"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GW_ClownNose_01",
+   "name": "Clown nose",
+   "type": "clothing/eyewear/clown-nose",
+   "tags": [
+    "accessory",
+    "blue",
+    "circus",
+    "clown",
+    "costume",
+    "face",
+    "funny",
+    "new",
+    "nose",
+    "red",
+    "wearable",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 86,
+   "size": [
+    0.052,
+    0.053,
+    0.054
+   ],
+   "glb": "models/GW_ClownNose_01.glb",
+   "thumb": "thumbs/GW_ClownNose_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Nose",
+     "swatch": 123,
+     "hex": "#C8243A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#C8243A",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F6F9F",
+     "swap": {
+      "123": "#2F6F9F"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "123": "#E0B83A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GW_EyePatch_01",
+   "name": "Eye patch",
+   "type": "clothing/eyewear/eye-patch",
+   "tags": [
+    "accessory",
+    "black",
+    "costume",
+    "eye",
+    "face",
+    "new",
+    "patch",
+    "pink",
+    "pirate",
+    "red",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 116,
+   "size": [
+    0.242,
+    0.128,
+    0.128
+   ],
+   "glb": "models/GW_EyePatch_01.glb",
+   "thumb": "thumbs/GW_EyePatch_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Patch",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Strap",
+     "swatch": 126,
+     "hex": "#9A5530"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "7": "#B8443B",
+      "126": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#D9A0A8",
+     "swap": {
+      "7": "#D9A0A8",
+      "126": "#E6E2D6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GW_GlassesCatEye_01",
+   "name": "Cat-eye glasses",
+   "type": "clothing/eyewear/glasses",
+   "tags": [
+    "accessory",
+    "cat-eye",
+    "face",
+    "glasses",
+    "new",
+    "purple",
+    "red",
+    "retro",
+    "spectacles",
+    "teal",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 284,
+   "size": [
+    0.268,
+    0.061,
+    0.194
+   ],
+   "glb": "models/GW_GlassesCatEye_01.glb",
+   "thumb": "thumbs/GW_GlassesCatEye_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Frame",
+     "swatch": 121,
+     "hex": "#5A2E6B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Purple",
+     "hex": "#5A2E6B",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#C8243A",
+     "swap": {
+      "121": "#C8243A"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "121": "#5FA5A0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GW_GlassesHeart_01",
+   "name": "Heart glasses",
+   "type": "clothing/eyewear/glasses",
+   "tags": [
+    "accessory",
+    "face",
+    "fun",
+    "glasses",
+    "heart",
+    "love",
+    "new",
+    "party",
+    "pink",
+    "red",
+    "wearable",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 476,
+   "size": [
+    0.268,
+    0.074,
+    0.194
+   ],
+   "glb": "models/GW_GlassesHeart_01.glb",
+   "thumb": "thumbs/GW_GlassesHeart_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Frame",
+     "swatch": 123,
+     "hex": "#C8243A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#C8243A",
+     "swap": {}
+    },
+    {
+     "name": "Pink",
+     "hex": "#D9A0A8",
+     "swap": {
+      "123": "#D9A0A8"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "123": "#E6E2D6"
+     }
+    }
+   ]
+  },
+  {
    "id": "GW_GlassesRound_01",
    "name": "Round glasses",
    "type": "clothing/eyewear/glasses",
@@ -50545,6 +51098,384 @@
      "hex": "#A9B4BC",
      "swap": {
       "27": "#A9B4BC"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GW_GlassesSquare_01",
+   "name": "Square glasses",
+   "type": "clothing/eyewear/glasses",
+   "tags": [
+    "accessory",
+    "black",
+    "blue",
+    "face",
+    "glasses",
+    "nerd",
+    "new",
+    "spectacles",
+    "square",
+    "thick",
+    "tortoise",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 284,
+   "size": [
+    0.269,
+    0.06,
+    0.195
+   ],
+   "glb": "models/GW_GlassesSquare_01.glb",
+   "thumb": "thumbs/GW_GlassesSquare_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Frame",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {}
+    },
+    {
+     "name": "Tortoise",
+     "hex": "#7A4A2E",
+     "swap": {
+      "7": "#7A4A2E"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F6F9F",
+     "swap": {
+      "7": "#2F6F9F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GW_GlassesStar_01",
+   "name": "Star glasses",
+   "type": "clothing/eyewear/glasses",
+   "tags": [
+    "accessory",
+    "blue",
+    "face",
+    "fun",
+    "glasses",
+    "new",
+    "party",
+    "pink",
+    "star",
+    "wearable",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 332,
+   "size": [
+    0.268,
+    0.087,
+    0.194
+   ],
+   "glb": "models/GW_GlassesStar_01.glb",
+   "thumb": "thumbs/GW_GlassesStar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Frame",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {}
+    },
+    {
+     "name": "Pink",
+     "hex": "#D9A0A8",
+     "swap": {
+      "42": "#D9A0A8"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F6F9F",
+     "swap": {
+      "42": "#2F6F9F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GW_Monocle_01",
+   "name": "Monocle",
+   "type": "clothing/eyewear/monocle",
+   "tags": [
+    "accessory",
+    "black",
+    "chain",
+    "face",
+    "fancy",
+    "gentleman",
+    "gold",
+    "monocle",
+    "new",
+    "silver",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 218,
+   "size": [
+    0.09,
+    0.187,
+    0.057
+   ],
+   "glb": "models/GW_Monocle_01.glb",
+   "thumb": "thumbs/GW_Monocle_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Rim and chain",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gold",
+     "hex": "#D4AF37",
+     "swap": {}
+    },
+    {
+     "name": "Silver",
+     "hex": "#A9B4BC",
+     "swap": {
+      "27": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "27": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GW_Moustache_01",
+   "name": "Handlebar moustache",
+   "type": "clothing/eyewear/moustache",
+   "tags": [
+    "accessory",
+    "black",
+    "brown",
+    "costume",
+    "disguise",
+    "face",
+    "ginger",
+    "grey",
+    "handlebar",
+    "moustache",
+    "mustache",
+    "new",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 136,
+   "size": [
+    0.143,
+    0.034,
+    0.036
+   ],
+   "glb": "models/GW_Moustache_01.glb",
+   "thumb": "thumbs/GW_Moustache_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Hair",
+     "swatch": 36,
+     "hex": "#4A3322"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown",
+     "hex": "#4A3322",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1F1A17",
+     "swap": {
+      "36": "#1F1A17"
+     }
+    },
+    {
+     "name": "Ginger",
+     "hex": "#E08A3C",
+     "swap": {
+      "36": "#E08A3C"
+     }
+    },
+    {
+     "name": "Grey",
+     "hex": "#B9B6B0",
+     "swap": {
+      "36": "#B9B6B0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GW_Aviators_01",
+   "name": "Aviator sunglasses",
+   "type": "clothing/eyewear/sunglasses",
+   "tags": [
+    "accessory",
+    "aviator",
+    "black",
+    "face",
+    "gold",
+    "new",
+    "pilot",
+    "silver",
+    "sunglasses",
+    "wearable",
+    "wire"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 336,
+   "size": [
+    0.266,
+    0.06,
+    0.193
+   ],
+   "glb": "models/GW_Aviators_01.glb",
+   "thumb": "thumbs/GW_Aviators_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Frame",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Lenses",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gold",
+     "hex": "#D4AF37",
+     "swap": {}
+    },
+    {
+     "name": "Silver",
+     "hex": "#A9B4BC",
+     "swap": {
+      "27": "#A9B4BC",
+      "84": "#2F6F9F"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "27": "#1B1B1E",
+      "84": "#2E2E32"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GW_Sunglasses_01",
+   "name": "Sunglasses",
+   "type": "clothing/eyewear/sunglasses",
+   "tags": [
+    "accessory",
+    "beach",
+    "black",
+    "cool",
+    "face",
+    "new",
+    "red",
+    "shades",
+    "sunglasses",
+    "wearable",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 284,
+   "size": [
+    0.27,
+    0.059,
+    0.196
+   ],
+   "glb": "models/GW_Sunglasses_01.glb",
+   "thumb": "thumbs/GW_Sunglasses_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Frame",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    },
+    {
+     "part": "Lenses",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Black",
+     "hex": "#2E2E32",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "15": "#B8443B",
+      "7": "#1B1B1E"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "15": "#E6E2D6",
+      "7": "#2B3A55"
      }
     }
    ]
@@ -50726,6 +51657,288 @@
    ]
   },
   {
+   "id": "GW_PompomBeanie_01",
+   "name": "Pompom beanie",
+   "type": "clothing/headwear/beanie",
+   "tags": [
+    "accessory",
+    "beanie",
+    "blue",
+    "clothing",
+    "grey",
+    "hat",
+    "head",
+    "headwear",
+    "knit",
+    "new",
+    "pompom",
+    "red",
+    "red-and-white",
+    "wearable",
+    "white",
+    "winter",
+    "wool"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 596,
+   "size": [
+    0.314,
+    0.265,
+    0.354
+   ],
+   "glb": "models/GW_PompomBeanie_01.glb",
+   "thumb": "thumbs/GW_PompomBeanie_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Knit",
+     "swatch": 123,
+     "hex": "#C8243A"
+    },
+    {
+     "part": "Cuff and pompom",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red and white",
+     "hex": "#C8243A",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F6F9F",
+     "swap": {
+      "123": "#2F6F9F",
+      "6": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Grey",
+     "hex": "#8A8D91",
+     "swap": {
+      "123": "#8A8D91",
+      "6": "#E9DCC0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GW_Beret_01",
+   "name": "Beret",
+   "type": "clothing/headwear/beret",
+   "tags": [
+    "accessory",
+    "artist",
+    "beret",
+    "clothing",
+    "french",
+    "green",
+    "hat",
+    "head",
+    "headwear",
+    "navy",
+    "new",
+    "red",
+    "wearable",
+    "wool"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 282,
+   "size": [
+    0.375,
+    0.183,
+    0.423
+   ],
+   "glb": "models/GW_Beret_01.glb",
+   "thumb": "thumbs/GW_Beret_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Wool",
+     "swatch": 64,
+     "hex": "#9A3A38"
+    },
+    {
+     "part": "Band",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#9A3A38",
+     "swap": {}
+    },
+    {
+     "name": "Navy",
+     "hex": "#2B3A55",
+     "swap": {
+      "64": "#2B3A55",
+      "7": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#2E6A4A",
+     "swap": {
+      "64": "#2E6A4A",
+      "7": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GW_BucketHat_01",
+   "name": "Bucket hat",
+   "type": "clothing/headwear/bucket-hat",
+   "tags": [
+    "accessory",
+    "black",
+    "blue",
+    "bucket",
+    "casual",
+    "clothing",
+    "festival",
+    "fishing",
+    "hat",
+    "head",
+    "headwear",
+    "mustard",
+    "new",
+    "wearable",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 352,
+   "size": [
+    0.382,
+    0.173,
+    0.431
+   ],
+   "glb": "models/GW_BucketHat_01.glb",
+   "thumb": "thumbs/GW_BucketHat_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Cloth",
+     "swatch": 57,
+     "hex": "#C9A43A"
+    },
+    {
+     "part": "Band and underside",
+     "swatch": 34,
+     "hex": "#D9A441"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Mustard",
+     "hex": "#C9A43A",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#3F5F8C",
+     "swap": {
+      "57": "#3F5F8C",
+      "34": "#2B3A55"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "57": "#1B1B1E",
+      "34": "#2E2E32"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GW_BunnyEars_01",
+   "name": "Bunny ear headband",
+   "type": "clothing/headwear/bunny-ears",
+   "tags": [
+    "accessory",
+    "black",
+    "brown",
+    "bunny",
+    "costume",
+    "cute",
+    "ears",
+    "easter",
+    "head",
+    "headband",
+    "headwear",
+    "new",
+    "pink",
+    "rabbit",
+    "wearable",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 288,
+   "size": [
+    0.263,
+    0.306,
+    0.073
+   ],
+   "glb": "models/GW_BunnyEars_01.glb",
+   "thumb": "thumbs/GW_BunnyEars_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Band and ears",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Insides",
+     "swatch": 16,
+     "hex": "#EFB3AC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {}
+    },
+    {
+     "name": "Brown",
+     "hex": "#A9784A",
+     "swap": {
+      "6": "#A9784A",
+      "16": "#E9DCC0"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "6": "#1B1B1E",
+      "16": "#D9A0A8"
+     }
+    }
+   ]
+  },
+  {
    "id": "GW_BaseballCap_01",
    "name": "Baseball cap",
    "type": "clothing/headwear/cap",
@@ -50750,7 +51963,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 568,
+   "triangles": 472,
    "size": [
     0.295,
     0.209,
@@ -50800,6 +52013,757 @@
       "103": "#1B1B1E",
       "6": "#2E2E32",
       "20": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GW_CatEars_01",
+   "name": "Cat ear headband",
+   "type": "clothing/headwear/cat-ears",
+   "tags": [
+    "accessory",
+    "black",
+    "cat",
+    "costume",
+    "cute",
+    "ears",
+    "head",
+    "headband",
+    "headwear",
+    "new",
+    "orange",
+    "pink",
+    "wearable",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 140,
+   "size": [
+    0.263,
+    0.156,
+    0.036
+   ],
+   "glb": "models/GW_CatEars_01.glb",
+   "thumb": "thumbs/GW_CatEars_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Band and ears",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Insides",
+     "swatch": 16,
+     "hex": "#EFB3AC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "7": "#E6E2D6",
+      "16": "#EFB3AC"
+     }
+    },
+    {
+     "name": "Orange",
+     "hex": "#E08A3C",
+     "swap": {
+      "7": "#E08A3C",
+      "16": "#E9DCC0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GW_ChefHat_01",
+   "name": "Chef's hat",
+   "type": "clothing/headwear/chef-hat",
+   "tags": [
+    "accessory",
+    "black",
+    "chef",
+    "clothing",
+    "cook",
+    "hat",
+    "head",
+    "headwear",
+    "kitchen",
+    "new",
+    "pink",
+    "toque",
+    "wearable",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 256,
+   "size": [
+    0.381,
+    0.25,
+    0.43
+   ],
+   "glb": "models/GW_ChefHat_01.glb",
+   "thumb": "thumbs/GW_ChefHat_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Top",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "Band",
+     "swatch": 62,
+     "hex": "#E6DFCF"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "68": "#1B1B1E",
+      "62": "#2E2E32"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#D9A0A8",
+     "swap": {
+      "68": "#D9A0A8",
+      "62": "#E6E2D6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GW_CowboyHat_01",
+   "name": "Cowboy hat",
+   "type": "clothing/headwear/cowboy-hat",
+   "tags": [
+    "accessory",
+    "brim",
+    "clothing",
+    "cowboy",
+    "hat",
+    "head",
+    "headwear",
+    "new",
+    "pink",
+    "ranch",
+    "tan",
+    "wearable",
+    "western",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 476,
+   "size": [
+    0.488,
+    0.177,
+    0.538
+   ],
+   "glb": "models/GW_CowboyHat_01.glb",
+   "thumb": "thumbs/GW_CowboyHat_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Felt",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    },
+    {
+     "part": "Band",
+     "swatch": 126,
+     "hex": "#9A5530"
+    },
+    {
+     "part": "Badge",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Tan",
+     "hex": "#C49A5E",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "35": "#E6E2D6",
+      "126": "#1B1B1E",
+      "27": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#D9A0A8",
+     "swap": {
+      "35": "#D9A0A8",
+      "126": "#E6E2D6",
+      "27": "#D4AF37"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GW_Crown_01",
+   "name": "Gold crown",
+   "type": "clothing/headwear/crown",
+   "tags": [
+    "accessory",
+    "clothing",
+    "copper",
+    "costume",
+    "crown",
+    "gold",
+    "hat",
+    "head",
+    "headwear",
+    "jewels",
+    "king",
+    "new",
+    "queen",
+    "red",
+    "royal",
+    "silver",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 720,
+   "size": [
+    0.335,
+    0.14,
+    0.376
+   ],
+   "glb": "models/GW_Crown_01.glb",
+   "thumb": "thumbs/GW_Crown_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Band and points",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Velvet",
+     "swatch": 64,
+     "hex": "#9A3A38"
+    },
+    {
+     "part": "Front jewels",
+     "swatch": 123,
+     "hex": "#C8243A"
+    },
+    {
+     "part": "Side jewels",
+     "swatch": 103,
+     "hex": "#2F6F9F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gold",
+     "hex": "#D4AF37",
+     "swap": {}
+    },
+    {
+     "name": "Silver",
+     "hex": "#A9B4BC",
+     "swap": {
+      "27": "#A9B4BC",
+      "64": "#2E4A7A",
+      "123": "#6E4FA0",
+      "103": "#6FE8E0"
+     }
+    },
+    {
+     "name": "Copper",
+     "hex": "#B06A3B",
+     "swap": {
+      "27": "#B06A3B",
+      "64": "#2E6A4A",
+      "123": "#7FD36B",
+      "103": "#F2DC3C"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GW_Earmuffs_01",
+   "name": "Earmuffs",
+   "type": "clothing/headwear/earmuffs",
+   "tags": [
+    "accessory",
+    "blue",
+    "brown",
+    "cold",
+    "earmuffs",
+    "ears",
+    "fleece",
+    "head",
+    "headwear",
+    "new",
+    "pink",
+    "warm",
+    "wearable",
+    "winter"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 288,
+   "size": [
+    0.348,
+    0.272,
+    0.118
+   ],
+   "glb": "models/GW_Earmuffs_01.glb",
+   "thumb": "thumbs/GW_Earmuffs_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Fleece",
+     "swatch": 71,
+     "hex": "#7FB3C8"
+    },
+    {
+     "part": "Band",
+     "swatch": 3,
+     "hex": "#4A525A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#7FB3C8",
+     "swap": {}
+    },
+    {
+     "name": "Pink",
+     "hex": "#D9A0A8",
+     "swap": {
+      "71": "#D9A0A8",
+      "3": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Brown",
+     "hex": "#A9784A",
+     "swap": {
+      "71": "#A9784A",
+      "3": "#4A3322"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GW_Fedora_01",
+   "name": "Fedora",
+   "type": "clothing/headwear/fedora",
+   "tags": [
+    "accessory",
+    "black",
+    "brown",
+    "clothing",
+    "detective",
+    "fedora",
+    "felt",
+    "formal",
+    "grey",
+    "hat",
+    "head",
+    "headwear",
+    "new",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 384,
+   "size": [
+    0.417,
+    0.154,
+    0.451
+   ],
+   "glb": "models/GW_Fedora_01.glb",
+   "thumb": "thumbs/GW_Fedora_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Felt",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    },
+    {
+     "part": "Band",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown",
+     "hex": "#7A5A44",
+     "swap": {}
+    },
+    {
+     "name": "Grey",
+     "hex": "#8A8D91",
+     "swap": {
+      "58": "#8A8D91",
+      "7": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "58": "#1B1B1E",
+      "7": "#9A3A38"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GW_FlatCap_01",
+   "name": "Flat cap",
+   "type": "clothing/headwear/flat-cap",
+   "tags": [
+    "accessory",
+    "cap",
+    "clothing",
+    "flat",
+    "green",
+    "grey",
+    "grey-tweed",
+    "hat",
+    "head",
+    "headwear",
+    "navy",
+    "new",
+    "newsboy",
+    "tweed",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 408,
+   "size": [
+    0.314,
+    0.182,
+    0.392
+   ],
+   "glb": "models/GW_FlatCap_01.glb",
+   "thumb": "thumbs/GW_FlatCap_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Cloth",
+     "swatch": 38,
+     "hex": "#8B8578"
+    },
+    {
+     "part": "Second stripe",
+     "swatch": 55,
+     "hex": "#7A7064"
+    },
+    {
+     "part": "Peak",
+     "swatch": 36,
+     "hex": "#4A3322"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Grey tweed",
+     "hex": "#8B8578",
+     "swap": {}
+    },
+    {
+     "name": "Navy",
+     "hex": "#2B3A55",
+     "swap": {
+      "38": "#2B3A55",
+      "55": "#3F5F8C",
+      "36": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#5E7F5A",
+     "swap": {
+      "38": "#5E7F5A",
+      "55": "#2E6A4A",
+      "36": "#4A3322"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GW_FlowerCrown_01",
+   "name": "Flower crown",
+   "type": "clothing/headwear/flower-crown",
+   "tags": [
+    "accessory",
+    "clothing",
+    "crown",
+    "festival",
+    "flower",
+    "garden",
+    "hat",
+    "head",
+    "headwear",
+    "new",
+    "pink",
+    "pink-white-and-yellow",
+    "purple",
+    "spring",
+    "sunny",
+    "wearable",
+    "white",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 592,
+   "size": [
+    0.327,
+    0.065,
+    0.368
+   ],
+   "glb": "models/GW_FlowerCrown_01.glb",
+   "thumb": "thumbs/GW_FlowerCrown_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "First flowers",
+     "swatch": 66,
+     "hex": "#D9A0A8"
+    },
+    {
+     "part": "Second flowers",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Third flowers",
+     "swatch": 119,
+     "hex": "#F2DC3C"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 78,
+     "hex": "#3F7A3A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Pink, white and yellow",
+     "hex": "#D9A0A8",
+     "swap": {}
+    },
+    {
+     "name": "Purple",
+     "hex": "#6E4FA0",
+     "swap": {
+      "66": "#6E4FA0",
+      "6": "#E6E2D6",
+      "119": "#D9A0A8",
+      "78": "#3F7A3A"
+     }
+    },
+    {
+     "name": "Sunny",
+     "hex": "#E8922A",
+     "swap": {
+      "66": "#E8922A",
+      "6": "#F2DC3C",
+      "119": "#C8243A",
+      "78": "#3F7A3A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GW_GraduationCap_01",
+   "name": "Graduation cap",
+   "type": "clothing/headwear/graduation-cap",
+   "tags": [
+    "accessory",
+    "black",
+    "clothing",
+    "college",
+    "gold",
+    "graduation",
+    "hat",
+    "head",
+    "headwear",
+    "mortarboard",
+    "navy",
+    "navy-and-gold",
+    "new",
+    "red",
+    "school",
+    "tassel",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 386,
+   "size": [
+    0.447,
+    0.154,
+    0.447
+   ],
+   "glb": "models/GW_GraduationCap_01.glb",
+   "thumb": "thumbs/GW_GraduationCap_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Cap",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    },
+    {
+     "part": "Tassel",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Navy and gold",
+     "hex": "#2B3A55",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "20": "#1B1B1E",
+      "27": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#8A2E2E",
+     "swap": {
+      "20": "#8A2E2E",
+      "27": "#D4AF37"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GW_CatHeadphones_01",
+   "name": "Cat ear headphones",
+   "type": "clothing/headwear/headphones",
+   "tags": [
+    "accessory",
+    "black",
+    "cat",
+    "ears",
+    "gaming",
+    "glow",
+    "head",
+    "headphones",
+    "headwear",
+    "music",
+    "new",
+    "pink",
+    "purple",
+    "streamer",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 696,
+   "size": [
+    0.333,
+    0.335,
+    0.086
+   ],
+   "glb": "models/GW_CatHeadphones_01.glb",
+   "thumb": "thumbs/GW_CatHeadphones_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Band and shells",
+     "swatch": 81,
+     "hex": "#6E4FA0"
+    },
+    {
+     "part": "Glow",
+     "swatch": 152,
+     "hex": "#B98CFF"
+    },
+    {
+     "part": "Pads",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Purple",
+     "hex": "#6E4FA0",
+     "swap": {}
+    },
+    {
+     "name": "Pink",
+     "hex": "#D9A0A8",
+     "swap": {
+      "81": "#D9A0A8",
+      "152": "#E6FFFB",
+      "15": "#E6DFCF"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "81": "#1B1B1E",
+      "152": "#6FE8E0",
+      "15": "#2E2E32"
      }
     }
    ]
@@ -50880,6 +52844,561 @@
    ]
   },
   {
+   "id": "GW_Headset_01",
+   "name": "Call headset",
+   "type": "clothing/headwear/headset",
+   "tags": [
+    "accessory",
+    "black",
+    "call",
+    "ears",
+    "grey",
+    "head",
+    "headset",
+    "headwear",
+    "meeting",
+    "microphone",
+    "new",
+    "office",
+    "support",
+    "wearable",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 770,
+   "size": [
+    0.333,
+    0.316,
+    0.214
+   ],
+   "glb": "models/GW_Headset_01.glb",
+   "thumb": "thumbs/GW_Headset_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Band and shells",
+     "swatch": 130,
+     "hex": "#5C6066"
+    },
+    {
+     "part": "Pads and foam",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    },
+    {
+     "part": "Discs",
+     "swatch": 103,
+     "hex": "#2F6F9F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Grey",
+     "hex": "#5C6066",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "130": "#F2F2EE",
+      "15": "#8A8D91",
+      "103": "#C8243A"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "130": "#1B1B1E",
+      "15": "#2E2E32",
+      "103": "#5DF28A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GW_PropellerCap_01",
+   "name": "Propeller cap",
+   "type": "clothing/headwear/propeller-cap",
+   "tags": [
+    "accessory",
+    "beanie",
+    "black-and-white",
+    "blue",
+    "clothing",
+    "fun",
+    "green",
+    "hat",
+    "head",
+    "headwear",
+    "many-colors",
+    "multicolor",
+    "new",
+    "pastel",
+    "propeller",
+    "red",
+    "silly",
+    "toy",
+    "wearable",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 560,
+   "size": [
+    0.294,
+    0.24,
+    0.394
+   ],
+   "glb": "models/GW_PropellerCap_01.glb",
+   "thumb": "thumbs/GW_PropellerCap_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "First panels and peak",
+     "swatch": 123,
+     "hex": "#C8243A"
+    },
+    {
+     "part": "Second panels",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Third panels",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    },
+    {
+     "part": "Fourth panels",
+     "swatch": 39,
+     "hex": "#3F7D3A"
+    },
+    {
+     "part": "Propeller",
+     "swatch": 100,
+     "hex": "#E8922A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Many colors",
+     "hex": "#C8243A",
+     "swap": {}
+    },
+    {
+     "name": "Pastel",
+     "hex": "#D9A0A8",
+     "swap": {
+      "123": "#D9A0A8",
+      "42": "#F2DC3C",
+      "40": "#7FB3C8",
+      "39": "#7FA98A",
+      "100": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Black and white",
+     "hex": "#1B1B1E",
+     "swap": {
+      "123": "#1B1B1E",
+      "42": "#E6E2D6",
+      "40": "#2E2E32",
+      "39": "#E6DFCF",
+      "100": "#C8243A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GW_SantaHat_01",
+   "name": "Santa hat",
+   "type": "clothing/headwear/santa-hat",
+   "tags": [
+    "accessory",
+    "blue",
+    "christmas",
+    "clothing",
+    "costume",
+    "fur",
+    "green",
+    "hat",
+    "head",
+    "headwear",
+    "holiday",
+    "new",
+    "red",
+    "santa",
+    "wearable",
+    "white",
+    "winter"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 476,
+   "size": [
+    0.356,
+    0.255,
+    0.37
+   ],
+   "glb": "models/GW_SantaHat_01.glb",
+   "thumb": "thumbs/GW_SantaHat_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Cloth",
+     "swatch": 13,
+     "hex": "#B8443B"
+    },
+    {
+     "part": "Fur",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "13": "#3F7D3A",
+      "6": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F6F9F",
+     "swap": {
+      "13": "#2F6F9F",
+      "6": "#E6E2D6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GW_SunHat_01",
+   "name": "Straw sun hat",
+   "type": "clothing/headwear/sun-hat",
+   "tags": [
+    "accessory",
+    "beach",
+    "blue-ribbon",
+    "clothing",
+    "garden",
+    "hat",
+    "head",
+    "headwear",
+    "new",
+    "pink",
+    "ribbon",
+    "straw",
+    "summer",
+    "sun",
+    "wearable",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 512,
+   "size": [
+    0.523,
+    0.19,
+    0.591
+   ],
+   "glb": "models/GW_SunHat_01.glb",
+   "thumb": "thumbs/GW_SunHat_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Ribbon",
+     "swatch": 66,
+     "hex": "#D9A0A8"
+    },
+    {
+     "part": "Straw",
+     "swatch": 10,
+     "hex": "#D9B957"
+    },
+    {
+     "part": "Second straw",
+     "swatch": 45,
+     "hex": "#D8BE6A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Straw",
+     "hex": "#D9A0A8",
+     "swap": {}
+    },
+    {
+     "name": "Blue ribbon",
+     "hex": "#2F6F9F",
+     "swap": {
+      "66": "#2F6F9F",
+      "10": "#D9B957",
+      "45": "#D8BE6A"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#1B1B1E",
+     "swap": {
+      "66": "#1B1B1E",
+      "10": "#E6E2D6",
+      "45": "#E6DFCF"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GW_TopHat_01",
+   "name": "Top hat",
+   "type": "clothing/headwear/top-hat",
+   "tags": [
+    "accessory",
+    "black",
+    "black-and-red",
+    "clothing",
+    "fancy",
+    "formal",
+    "hat",
+    "head",
+    "headwear",
+    "magician",
+    "new",
+    "purple",
+    "red",
+    "top",
+    "wearable",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 352,
+   "size": [
+    0.406,
+    0.238,
+    0.431
+   ],
+   "glb": "models/GW_TopHat_01.glb",
+   "thumb": "thumbs/GW_TopHat_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Silk",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Band",
+     "swatch": 123,
+     "hex": "#C8243A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Black and red",
+     "hex": "#1B1B1E",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "7": "#E6E2D6",
+      "123": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Purple",
+     "hex": "#5A2E6B",
+     "swap": {
+      "7": "#5A2E6B",
+      "123": "#D4AF37"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GW_Visor_01",
+   "name": "Sun visor",
+   "type": "clothing/headwear/visor",
+   "tags": [
+    "accessory",
+    "clothing",
+    "golf",
+    "hat",
+    "head",
+    "headwear",
+    "new",
+    "pink",
+    "sport",
+    "tennis",
+    "visor",
+    "wearable",
+    "white",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 268,
+   "size": [
+    0.295,
+    0.073,
+    0.433
+   ],
+   "glb": "models/GW_Visor_01.glb",
+   "thumb": "thumbs/GW_Visor_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Visor",
+     "swatch": 125,
+     "hex": "#C8E040"
+    },
+    {
+     "part": "Underside",
+     "swatch": 56,
+     "hex": "#5E7F5A"
+    },
+    {
+     "part": "Padding",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Yellow",
+     "hex": "#C8E040",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "125": "#F2F2EE",
+      "56": "#8A8D91",
+      "6": "#E6DFCF"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#D9A0A8",
+     "swap": {
+      "125": "#D9A0A8",
+      "56": "#5A2E6B",
+      "6": "#E6E2D6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GW_WizardHat_01",
+   "name": "Wizard hat",
+   "type": "clothing/headwear/wizard-hat",
+   "tags": [
+    "accessory",
+    "black",
+    "blue",
+    "clothing",
+    "costume",
+    "fantasy",
+    "hat",
+    "head",
+    "headwear",
+    "magic",
+    "new",
+    "purple",
+    "stars",
+    "wearable",
+    "witch",
+    "wizard"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 632,
+   "size": [
+    0.476,
+    0.377,
+    0.524
+   ],
+   "glb": "models/GW_WizardHat_01.glb",
+   "thumb": "thumbs/GW_WizardHat_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Cloth",
+     "swatch": 121,
+     "hex": "#5A2E6B"
+    },
+    {
+     "part": "Band",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Stars",
+     "swatch": 107,
+     "hex": "#FFB938"
+    },
+    {
+     "part": "Lining",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Purple",
+     "hex": "#5A2E6B",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#2E4A7A",
+     "swap": {
+      "121": "#2E4A7A",
+      "27": "#A9B4BC",
+      "107": "#E6FFFB",
+      "20": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "121": "#1B1B1E",
+      "27": "#E8922A",
+      "107": "#FFB938",
+      "20": "#5A2E6B"
+     }
+    }
+   ]
+  },
+  {
    "id": "FD_Towel_Folded_01",
    "name": "Stack of folded towels",
    "type": "clothing/linen/towel",
@@ -50918,6 +53437,82 @@
      "part": "Top towel",
      "swatch": 6,
      "hex": "#E6E2D6"
+    }
+   ]
+  },
+  {
+   "id": "GW_Bandana_01",
+   "name": "Bandana",
+   "type": "clothing/neckwear/bandana",
+   "tags": [
+    "accessory",
+    "bandana",
+    "black",
+    "blue",
+    "chest",
+    "cowboy",
+    "dots",
+    "hanging",
+    "neck",
+    "neckerchief",
+    "new",
+    "red",
+    "wearable",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 278,
+   "size": [
+    0.192,
+    0.169,
+    0.276
+   ],
+   "glb": "models/GW_Bandana_01.glb",
+   "thumb": "thumbs/GW_Bandana_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Cloth",
+     "swatch": 13,
+     "hex": "#B8443B"
+    },
+    {
+     "part": "Inside",
+     "swatch": 64,
+     "hex": "#9A3A38"
+    },
+    {
+     "part": "Dots",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#3F5F8C",
+     "swap": {
+      "13": "#3F5F8C",
+      "64": "#2B3A55",
+      "6": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "13": "#1B1B1E",
+      "64": "#2E2E32",
+      "6": "#E6E2D6"
+     }
     }
    ]
   },
@@ -51066,6 +53661,386 @@
    ]
   },
   {
+   "id": "GW_FlowerLei_01",
+   "name": "Flower lei",
+   "type": "clothing/neckwear/lei",
+   "tags": [
+    "accessory",
+    "beach",
+    "chest",
+    "flower",
+    "garland",
+    "hanging",
+    "lei",
+    "neck",
+    "new",
+    "party",
+    "pink",
+    "pink-yellow-and-red",
+    "purple",
+    "red",
+    "summer",
+    "wearable",
+    "white",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 864,
+   "size": [
+    0.208,
+    0.277,
+    0.272
+   ],
+   "glb": "models/GW_FlowerLei_01.glb",
+   "thumb": "thumbs/GW_FlowerLei_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "First flowers",
+     "swatch": 66,
+     "hex": "#D9A0A8"
+    },
+    {
+     "part": "Second flowers",
+     "swatch": 119,
+     "hex": "#F2DC3C"
+    },
+    {
+     "part": "Third flowers",
+     "swatch": 123,
+     "hex": "#C8243A"
+    },
+    {
+     "part": "Vine",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Pink, yellow and red",
+     "hex": "#D9A0A8",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "66": "#E6E2D6",
+      "119": "#E9DCC0",
+      "123": "#F2DC3C",
+      "50": "#4F7A32"
+     }
+    },
+    {
+     "name": "Purple",
+     "hex": "#6E4FA0",
+     "swap": {
+      "66": "#6E4FA0",
+      "119": "#D9A0A8",
+      "123": "#7FB3C8",
+      "50": "#4F7A32"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GW_Medal_01",
+   "name": "Winner's medal",
+   "type": "clothing/neckwear/medal",
+   "tags": [
+    "accessory",
+    "award",
+    "blue",
+    "blue-and-gold",
+    "bronze",
+    "chest",
+    "gold",
+    "hanging",
+    "medal",
+    "neck",
+    "new",
+    "ribbon",
+    "silver",
+    "sport",
+    "wearable",
+    "winner"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 408,
+   "size": [
+    0.181,
+    0.391,
+    0.27
+   ],
+   "glb": "models/GW_Medal_01.glb",
+   "thumb": "thumbs/GW_Medal_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Ribbon",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    },
+    {
+     "part": "Medal",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Star",
+     "swatch": 34,
+     "hex": "#D9A441"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue and gold",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "Silver",
+     "hex": "#B8443B",
+     "swap": {
+      "40": "#B8443B",
+      "27": "#A9B4BC",
+      "34": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Bronze",
+     "hex": "#3F7D3A",
+     "swap": {
+      "40": "#3F7D3A",
+      "27": "#B06A3B",
+      "34": "#B97C4B"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GW_BeadNecklace_01",
+   "name": "Bead necklace",
+   "type": "clothing/neckwear/necklace",
+   "tags": [
+    "accessory",
+    "beads",
+    "black-and-gold",
+    "chest",
+    "hanging",
+    "jewelry",
+    "neck",
+    "necklace",
+    "new",
+    "orange",
+    "pearls",
+    "teal",
+    "teal-and-orange",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 784,
+   "size": [
+    0.186,
+    0.238,
+    0.275
+   ],
+   "glb": "models/GW_BeadNecklace_01.glb",
+   "thumb": "thumbs/GW_BeadNecklace_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "First beads",
+     "swatch": 89,
+     "hex": "#5FA5A0"
+    },
+    {
+     "part": "Second beads",
+     "swatch": 100,
+     "hex": "#E8922A"
+    },
+    {
+     "part": "Thread",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Teal and orange",
+     "hex": "#5FA5A0",
+     "swap": {}
+    },
+    {
+     "name": "Pearls",
+     "hex": "#EDEDE8",
+     "swap": {
+      "89": "#EDEDE8",
+      "100": "#E6DFCF",
+      "6": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Black and gold",
+     "hex": "#1B1B1E",
+     "swap": {
+      "89": "#1B1B1E",
+      "100": "#D4AF37",
+      "6": "#2E2E32"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GW_Scarf_01",
+   "name": "Striped scarf",
+   "type": "clothing/neckwear/scarf",
+   "tags": [
+    "accessory",
+    "blue-and-grey",
+    "chest",
+    "cream",
+    "green-and-gold",
+    "hanging",
+    "knit",
+    "neck",
+    "new",
+    "red",
+    "red-and-cream",
+    "scarf",
+    "stripes",
+    "wearable",
+    "winter",
+    "wool"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 414,
+   "size": [
+    0.214,
+    0.352,
+    0.32
+   ],
+   "glb": "models/GW_Scarf_01.glb",
+   "thumb": "thumbs/GW_Scarf_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Wool",
+     "swatch": 28,
+     "hex": "#A8453A"
+    },
+    {
+     "part": "Stripes",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red and cream",
+     "hex": "#A8453A",
+     "swap": {}
+    },
+    {
+     "name": "Blue and grey",
+     "hex": "#2F6F9F",
+     "swap": {
+      "28": "#2F6F9F",
+      "33": "#8A8D91"
+     }
+    },
+    {
+     "name": "Green and gold",
+     "hex": "#2E6A4A",
+     "swap": {
+      "28": "#2E6A4A",
+      "33": "#D4AF37"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GW_SmileyBadge_01",
+   "name": "Smiley badge",
+   "type": "clothing/pins/badge",
+   "tags": [
+    "accessory",
+    "badge",
+    "button",
+    "chest",
+    "face",
+    "green",
+    "happy",
+    "new",
+    "pin",
+    "pink",
+    "smiley",
+    "wearable",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 208,
+   "size": [
+    0.056,
+    0.056,
+    0.014
+   ],
+   "glb": "models/GW_SmileyBadge_01.glb",
+   "thumb": "thumbs/GW_SmileyBadge_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Tin",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Face",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {}
+    },
+    {
+     "name": "Pink",
+     "hex": "#D9A0A8",
+     "swap": {
+      "42": "#D9A0A8",
+      "7": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#7FD36B",
+     "swap": {
+      "42": "#7FD36B",
+      "7": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
    "id": "GW_NameTag_01",
    "name": "Name tag",
    "type": "clothing/pins/name-tag",
@@ -51131,6 +54106,306 @@
      "swap": {
       "13": "#3F7D3A",
       "104": "#F0EFE8"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GW_StarPin_01",
+   "name": "Gold star pin",
+   "type": "clothing/pins/pin",
+   "tags": [
+    "accessory",
+    "award",
+    "chest",
+    "gold",
+    "metal",
+    "new",
+    "pin",
+    "red",
+    "silver",
+    "star",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 18,
+   "size": [
+    0.057,
+    0.054,
+    0.014
+   ],
+   "glb": "models/GW_StarPin_01.glb",
+   "thumb": "thumbs/GW_StarPin_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Lit facets",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Shaded facets",
+     "swatch": 34,
+     "hex": "#D9A441"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gold",
+     "hex": "#D4AF37",
+     "swap": {}
+    },
+    {
+     "name": "Silver",
+     "hex": "#A9B4BC",
+     "swap": {
+      "27": "#A9B4BC",
+      "34": "#8A8D91"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "27": "#B8443B",
+      "34": "#8A2E2E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GW_Rosette_01",
+   "name": "Award rosette",
+   "type": "clothing/pins/rosette",
+   "tags": [
+    "accessory",
+    "award",
+    "blue",
+    "chest",
+    "employee",
+    "gold",
+    "green",
+    "new",
+    "pin",
+    "prize",
+    "red",
+    "ribbon",
+    "rosette",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 416,
+   "size": [
+    0.072,
+    0.116,
+    0.019
+   ],
+   "glb": "models/GW_Rosette_01.glb",
+   "thumb": "thumbs/GW_Rosette_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Outer ribbon",
+     "swatch": 103,
+     "hex": "#2F6F9F"
+    },
+    {
+     "part": "Tails and star",
+     "swatch": 75,
+     "hex": "#2E4A7A"
+    },
+    {
+     "part": "Inner ribbon",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Middle",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F6F9F",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#C8243A",
+     "swap": {
+      "103": "#C8243A",
+      "75": "#8A2E2E",
+      "6": "#E6E2D6",
+      "27": "#D4AF37"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "103": "#3F7D3A",
+      "75": "#2F5A3A",
+      "6": "#E9DCC0",
+      "27": "#D4AF37"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GW_BeadBracelet_01",
+   "name": "Bead bracelet",
+   "type": "clothing/wrist/bracelet",
+   "tags": [
+    "accessory",
+    "beads",
+    "blue",
+    "bracelet",
+    "friendship",
+    "jewelry",
+    "new",
+    "purple",
+    "purple-and-blue",
+    "rainbow-pop",
+    "wearable",
+    "wood",
+    "wrist"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 564,
+   "size": [
+    0.014,
+    0.103,
+    0.101
+   ],
+   "glb": "models/GW_BeadBracelet_01.glb",
+   "thumb": "thumbs/GW_BeadBracelet_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "First beads",
+     "swatch": 81,
+     "hex": "#6E4FA0"
+    },
+    {
+     "part": "Second beads",
+     "swatch": 71,
+     "hex": "#7FB3C8"
+    },
+    {
+     "part": "Charm",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Purple and blue",
+     "hex": "#6E4FA0",
+     "swap": {}
+    },
+    {
+     "name": "Wood",
+     "hex": "#A9784A",
+     "swap": {
+      "81": "#A9784A",
+      "71": "#4A3322",
+      "27": "#D4AF37"
+     }
+    },
+    {
+     "name": "Rainbow pop",
+     "hex": "#C8243A",
+     "swap": {
+      "81": "#C8243A",
+      "71": "#F2DC3C",
+      "27": "#2F6F9F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GW_DressWatch_01",
+   "name": "Leather strap watch",
+   "type": "clothing/wrist/watch",
+   "tags": [
+    "accessory",
+    "black-and-silver",
+    "blue",
+    "brown",
+    "brown-and-gold",
+    "classic",
+    "dial",
+    "formal",
+    "gold",
+    "leather",
+    "new",
+    "watch",
+    "wearable",
+    "wrist"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 344,
+   "size": [
+    0.049,
+    0.096,
+    0.084
+   ],
+   "glb": "models/GW_DressWatch_01.glb",
+   "thumb": "thumbs/GW_DressWatch_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Strap",
+     "swatch": 126,
+     "hex": "#9A5530"
+    },
+    {
+     "part": "Case",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Dial",
+     "swatch": 77,
+     "hex": "#F0EBDD"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown and gold",
+     "hex": "#9A5530",
+     "swap": {}
+    },
+    {
+     "name": "Black and silver",
+     "hex": "#2E2E32",
+     "swap": {
+      "126": "#2E2E32",
+      "27": "#A9B4BC",
+      "77": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2B3A55",
+     "swap": {
+      "126": "#2B3A55",
+      "27": "#A9B4BC",
+      "77": "#7FB3C8"
      }
     }
    ]
