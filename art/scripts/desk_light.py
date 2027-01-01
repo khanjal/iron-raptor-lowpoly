@@ -8,6 +8,7 @@ from desk_kit import UP, Prop, arc, disc, move, piece, placed, turn
 from fresh_lib import block, chamfered, lathe, prism, skin, sweep
 
 BLACK, DARK, STEEL, BRASS, WHITE, WARM, COLD = "black", "metal_dark", "metal_galv", "gold", "paint_white", "glow_warm", "glow_white"
+GLASS = "glass_green"
 
 
 def lit(p, name, pos, colour="warm", reach=3.0, shape="point", aim=None):
@@ -29,20 +30,20 @@ def lamp_architect():
     """An architect's lamp: two pairs of arms with springs on a round foot, a cone shade that looks down in front."""
     p = Prop("GO_Lamp_Architect_01")
     paint_colour = "cloth_red"
-    lathe(p, paint_colour, [(0.0, 0.072), (0.003, 0.076), (0.014, 0.076), (0.022, 0.060)], centre=(0, 0.060), n=18)
+    lathe(p, paint_colour, [(0.0, 0.072), (0.003, 0.076), (0.014, 0.076), (0.022, 0.060)], centre=(0, 0.060), n=16)
     lathe(p, STEEL, [(0.021, 0.012), (0.045, 0.010)], centre=(0, 0.060), n=10)
     low, elbow, tip = (0, 0.060, 0.050), (0, 0.128, 0.265), (0, -0.045, 0.430)
     for a, b in ((low, elbow), (elbow, tip)):
         for x in (-0.009, 0.009):
             sweep(p, paint_colour, [(x, a[1], a[2]), (x, b[1], b[2])], 0.0042, n=4)
-        ends = [tuple(u + (v - u) * t for u, v in zip(a, b)) for t in (0.10, 0.14, 0.44, 0.48)]
-        sweep(p, STEEL, ends, [0.0016, 0.0048, 0.0048, 0.0016], n=6)
-        mid = tuple(u + (v - u) * 0.48 for u, v in zip(a, b))
-        lathe(p, STEEL, [(-0.011, 0.0028), (0.011, 0.0028)], centre=mid[1:], axis="x", n=6)
+        ends = [tuple(u + (v - u) * t for u, v in zip(a, b)) for t in (0.10, *(0.14 + 0.05 * k for k in range(7)), 0.48)]
+        sweep(p, STEEL, ends, [0.0016, *(0.0052 - 0.0020 * (k % 2) for k in range(7)), 0.0016], n=4)      # the coils show
+        for pin in (ends[0], ends[-1]):                                                             # what the spring hooks on to
+            lathe(p, STEEL, [(-0.011, 0.0028), (0.011, 0.0028)], centre=pin[1:], axis="x", n=6)
     for at in (low, elbow, tip):
         _joint(p, STEEL, at)
     with placed(p, move(0, tip[1], tip[2]), turn(-24, "X")):
-        lathe(p, paint_colour, [(0.022, 0.012), (0.018, 0.018), (-0.030, 0.022), (-0.040, 0.030), (-0.100, 0.066), (-0.100, 0.063), (-0.042, 0.0275), (-0.034, 0.019)], n=16)
+        lathe(p, paint_colour, [(0.022, 0.012), (0.018, 0.018), (-0.030, 0.022), (-0.040, 0.030), (-0.100, 0.066), (-0.100, 0.063), (-0.042, 0.0275), (-0.034, 0.019)], n=14)
         recolour(p, paint_colour, WHITE, lambda c, normal: c.z < -0.0405 and normal.x * c.x + normal.y * c.y < 0)
         lathe(p, WARM, [(-0.034, 0.012), (-0.050, 0.013), (-0.064, 0.021), (-0.078, 0.019), (-0.085, 0.008)], n=10)
     lit(p, "Bulb", (0, tip[1] - 0.030, tip[2] - 0.070), shape="spot", aim=(0, -0.41, -0.91))
@@ -58,11 +59,11 @@ def lamp_banker():
     zc, half = 0.272, 0.133
     outer, inner = arc(0.064, 0, 180, 8, 0, zc), arc(0.060, 180, 0, 8, 0, zc)
     section = [(y, z + (z - zc) * 0.22) for y, z in outer + inner]
-    prism(p, "glass_green", section, -half, half, plane="x")
-    recolour(p, "glass_green", WHITE, lambda c, normal: abs(normal.x) < 0.5 and normal.y * c.y + normal.z * (c.z - zc) < 0)
+    prism(p, GLASS, section, -half, half, plane="x")
+    recolour(p, GLASS, WHITE, lambda c, normal: abs(normal.x) < 0.5 and normal.y * c.y + normal.z * (c.z - zc) < 0)
     for s in (-1, 1):
         end = [(y, z + (z - zc) * 0.22) for y, z in arc(0.0632, 0, 180, 8, 0, zc)]
-        prism(p, "glass_green", end, *sorted((s * half, s * (half - 0.004))), plane="x")
+        prism(p, GLASS, end, *sorted((s * half, s * (half - 0.004))), plane="x")
     lathe(p, BRASS, [(-0.137, 0.010), (-0.132, 0.010)], centre=(0, zc + 0.030), axis="x", n=10)
     lathe(p, BRASS, [(0.132, 0.010), (0.137, 0.010)], centre=(0, zc + 0.030), axis="x", n=10)
     lathe(p, BRASS, [(0.255, 0.014), (0.300, 0.014), (0.330, 0.008), (0.346, 0.008), (0.349, 0.014), (0.356, 0.006)], n=10)

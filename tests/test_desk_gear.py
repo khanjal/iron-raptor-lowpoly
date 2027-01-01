@@ -20,6 +20,7 @@ LIT = """
     GO_Keyboard_Mechanical_01 GO_Mouse_Gaming_01 GO_Soundbar_01 GO_HeadphoneStand_02 GO_Lamp_Architect_01 GO_Lamp_Banker_01 GO_Lamp_Bar_01
     GO_Lamp_Mushroom_01 GO_RingLight_01 GO_LightPanel_01 GO_MacroPad_01 GO_PhoneStand_01 GO_DeskClock_01 GO_MugWarmer_01
 """.split()
+HANDLES = ["GO_Mug_Cat_01", "GO_Mug_Tall_01", "GO_Tumbler_01", "GO_MugWarmer_01"]
 
 
 def extent(points):
@@ -61,6 +62,16 @@ class DeskGear(unittest.TestCase):
                 self.assertEqual(len(found), STANDS_IN.get(name, 1), found)
                 for piece in found:
                     self.assertLessEqual(piece[1][0], FLOOR, "a piece that hangs in the air")
+
+    def test_both_ends_of_a_handle_meet_the_cup(self):
+        for name in HANDLES:
+            with self.subTest(name):
+                parts = sorted(shells(name), key=lambda part: max(p[0] for t in part for p in t))
+                handle, cup = parts.pop(), [t for part in parts for t in part]
+                low, high = extent([p for t in handle for p in t])[1]
+                for upper in (False, True):
+                    end = [t for t in handle if (sum(p[1] for p in t) / 3 > (low + high) / 2) == upper]
+                    self.assertTrue(touches(end, cup), "the upper end" if upper else "the lower end")
 
     def test_nothing_flickers(self):
         for name in ASSETS_DESK:

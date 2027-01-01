@@ -26,10 +26,10 @@ def webcam():
     prism(p, BLACK, rrect(0, zc, 0.094, 0.038, 0.017, 3), -0.020, 0.018, bevel=0.005, plane="y")
     lathe(p, STEEL, [(-0.018, 0.0165), (-0.0245, 0.0165), (-0.0255, 0.0145)], centre=(0, zc), axis="y", n=14)
     lathe(p, "screen", [(-0.0250, 0.0125), (-0.0275, 0.0105), (-0.0285, 0.005)], centre=(0, zc), axis="y", n=12)
-    paint(p, BLACK, [(GREEN, disc(0.0024, 8, 0.030, zc))], where=lambda c: c.y < -0.0195)
-    for x in (-0.030, 0.037):
-        paint(p, BLACK, [(GREY, [(x - 0.004 + 0.003 * k, zc - 0.004), (x - 0.003 + 0.003 * k, zc - 0.004), (x - 0.003 + 0.003 * k, zc + 0.004), (x - 0.004 + 0.003 * k, zc + 0.004)])
-                         for k in range(3)], where=lambda c: c.y < -0.0195)
+    paint(p, BLACK, [(GREEN, disc(0.0024, 8, 0.023, zc))], where=lambda c: c.y < -0.0195)
+    slits = [side * (0.034 + 0.003 * k) for side in (-1, 1) for k in (-1, 0, 1)]
+    paint(p, BLACK, [(GREY, [(x - 0.0005, zc - 0.004), (x + 0.0005, zc - 0.004), (x + 0.0005, zc + 0.004), (x - 0.0005, zc + 0.004)]) for x in slits],
+          where=lambda c: c.y < -0.0195)
     return p
 
 

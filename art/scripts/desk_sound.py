@@ -9,6 +9,7 @@ from fresh_lib import block, chamfered, lathe, prism, skin, sweep
 
 BLACK, DARK, RUBBER, STEEL, GALV = "black", "metal_dark", "rubber", "metal_galv", "office_grey"
 WOOD, BRASS, CYAN, VIOLET, GREEN, RED = "wood_light", "gold", "glow_cyan", "glow_violet", "glow_green", "glow_red"
+WHITE = "paint_white"
 
 
 def _cone_floor(p, x, z, radius, front, cone, n=10):
@@ -73,8 +74,8 @@ def speaker_portable():
         lathe(p, GALV, [(s * 0.085, r - 0.0125), (s * 0.0885, r - 0.015)], centre=(0, z), axis="x", n=12)
     block(p, RUBBER, (-0.045, -0.016, 0.0), (0.045, 0.016, 0.0095), cut=0.002)
     block(p, RUBBER, (-0.036, -0.0075, z + r - 0.004), (0.036, 0.0075, z + r + 0.003), cut=0.002)
-    marks = [("paint_white", [(x - 0.004, -0.001), (x + 0.004, -0.001), (x + 0.004, 0.001), (x - 0.004, 0.001)]) for x in (-0.022, 0.022)]
-    marks += [("paint_white", [(0.021, -0.004), (0.023, -0.004), (0.023, 0.004), (0.021, 0.004)]), (GREEN, disc(0.0028, 8))]
+    marks = [(WHITE, [(x - 0.004, -0.001), (x + 0.004, -0.001), (x + 0.004, 0.001), (x - 0.004, 0.001)]) for x in (-0.022, 0.022)]
+    marks += [(WHITE, [(0.021, -0.004), (0.023, -0.004), (0.023, 0.004), (0.021, 0.004)]), (GREEN, disc(0.0028, 8))]
     paint(p, RUBBER, marks, view=UP, where=lambda c: c.z > z + r + 0.002)
     sweep(p, "cloth_red", [(0.082, 0.026, z + 0.014), (0.103, 0.030, z + 0.010), (0.112, 0.020, z - 0.012), (0.103, 0.014, z - 0.026), (0.084, 0.014, z - 0.022)], 0.003, n=5)
     return p
@@ -130,7 +131,7 @@ def headset_stand():
     with placed(p, move(0, 0.002, 0)):
         saddle = [*arc(0.050, 145, 35, 6, 0, 0.2136), *arc(0.036, 35, 145, 6, 0, 0.2136)]
         prism(p, DARK, saddle, -0.022, 0.024, bevel=0.0015, plane="y")
-        zc = _headphones(p, 0.2615, 0.080, "paint_white", BLACK, VIOLET)
+        zc = _headphones(p, 0.2615, 0.080, WHITE, BLACK, VIOLET)
         # the wearer's left is the model's left, +X
         sweep(p, BLACK, [(0.090, -0.020, zc - 0.072), (0.090, -0.050, zc - 0.088), (0.080, -0.078, zc - 0.098), (0.064, -0.092, zc - 0.101)], 0.0026, n=6)
         lathe(p, BLACK, [(0.048, 0.005), (0.052, 0.0075), (0.064, 0.0075), (0.068, 0.005)], centre=(-0.092, zc - 0.101), axis="x", n=8)

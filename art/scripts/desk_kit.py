@@ -106,11 +106,11 @@ def cup(p, colour, profile, wall=0.004, floor=0.006, n=16):
     lib.lathe(p, colour, [*profile, (top_z, top_r - wall), *inside[::-1], (floor, low)], n=n)
 
 
-def handle(p, colour, radius, z0, z1, reach, thick=0.005, n=6):
-    """A cup's handle on the right (+X), out of the wall at z1 and back into it at z0."""
+def handle(p, colour, radius, z0, z1, reach, thick=0.005, n=6, low=None):
+    """A cup's handle on the right (+X), out of the wall at z1 and back into it at z0, where a flared cup's wall has the radius `low`."""
     x, mid = radius - 0.002, (z0 + z1) / 2
     path = [(x, 0, z1), (x + reach * 0.62, 0, z1 + 0.001), (x + reach, 0, z1 - (z1 - mid) * 0.5), (x + reach, 0, mid - (mid - z0) * 0.35),
-            (x + reach * 0.6, 0, z0 + 0.002), (x, 0, z0)]
+            (x + reach * 0.6, 0, z0 + 0.002), ((low or radius) - 0.002, 0, z0)]
     lib.sweep(p, colour, path, thick, n=n)
 
 

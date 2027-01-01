@@ -7,6 +7,7 @@ from fresh_lib import block, chamfered, frame, lathe, prism, sweep
 
 BLACK, DARK, RUBBER, STEEL, WHITE, PAPER = "black", "metal_dark", "rubber", "metal_galv", "paint_white", "paper"
 COFFEE, BRASS, RED, WOOD = "dark_brown", "gold", "cloth_red", "wood_dark"
+BLUE, PINK, PALE_BLUE = "truck_blue", "fabric_pink", "tile_blue"
 
 
 @piece("TravelMug")
@@ -14,9 +15,9 @@ def travel_mug():
     """A steel travel mug: a tapered body with a rubber grip, a dark lid with a slider and a drinking hole."""
     p = Prop("GO_TravelMug_01")
     lathe(p, RUBBER, [(0.0, 0.0300), (0.002, 0.0320), (0.006, 0.0320)], n=18)
-    lathe(p, "truck_blue", [(0.005, 0.0315), (0.008, 0.0330), (0.060, 0.0360)], n=18)
+    lathe(p, BLUE, [(0.005, 0.0315), (0.008, 0.0330), (0.060, 0.0360)], n=18)
     lathe(p, RUBBER, [(0.058, 0.0352), (0.060, 0.0378), (0.104, 0.0402), (0.106, 0.0380)], n=18)
-    lathe(p, "truck_blue", [(0.104, 0.0384), (0.164, 0.0418)], n=18)
+    lathe(p, BLUE, [(0.104, 0.0384), (0.164, 0.0418)], n=18)
     lathe(p, STEEL, [(0.1635, 0.0424), (0.170, 0.0424)], n=18)
     lathe(p, DARK, [(0.1695, 0.0432), (0.176, 0.0440), (0.187, 0.0430), (0.190, 0.0400)], n=18)
     paint(p, DARK, [(BLACK, chamfered(0, 0.004, 0.011, 0.020, 0.004))], view=UP, where=lambda c: c.z > 0.1895)
@@ -36,7 +37,7 @@ def _ears(p, colour, inner, radius, z):
 
 @piece("MugCat")
 def mug_cat():
-    """A cat mug: ears on the rim, a sleepy face on the front, a tail for a handle, coffee inside."""
+    """A cat mug: ears on the rim, a sleepy face on the front, a handle on the right, coffee inside."""
     p = Prop("GO_Mug_Cat_01")
     colour, r = "orange_cat", 0.043
     cup(p, colour, [(0.0, 0.034), (0.003, 0.038), (0.014, 0.0425), (0.050, r), (0.088, r)], n=20)
@@ -69,7 +70,7 @@ def mug_tall():
     lathe(p, COFFEE, [(0.098, 0.0374), (0.106, 0.0382)], n=18)
     heart = [(0.0, -0.022), (0.0, 0.008), (0.009, 0.016), (0.018, 0.008), (0.017, -0.002)]
     paint(p, COFFEE, [("linen", [(s * x, y) for x, y in heart]) for s in (-1, 1)], view=UP)
-    handle(p, low, 0.0372, 0.030, 0.092, 0.030, 0.0052)
+    handle(p, low, 0.0372, 0.030, 0.092, 0.030, 0.0052, low=0.0324)
     return p
 
 
@@ -77,7 +78,7 @@ def mug_tall():
 def tumbler():
     """A big insulated cup: a wide body on a narrow foot, a looped handle, a lid and a straw."""
     p = Prop("GO_Tumbler_01")
-    colour = "fabric_pink"
+    colour = PINK
     lathe(p, colour, [(0.0, 0.0350), (0.003, 0.0375), (0.098, 0.0395), (0.116, 0.0490), (0.232, 0.0500)], n=18)
     lathe(p, STEEL, [(0.2315, 0.0506), (0.240, 0.0506)], n=18)
     lathe(p, WHITE, [(0.2395, 0.0500), (0.248, 0.0500), (0.252, 0.0460)], n=18)
@@ -122,7 +123,7 @@ def nameplate():
 def sticky_notes():
     """Three pads of sticky notes, one on another, the top sheet curling and a few lines written on it."""
     p = Prop("GO_StickyNotes_01")
-    for k, (colour, angle, x, tall) in enumerate((("tile_blue", 4, 0.0, 0.012), ("fabric_pink", -9, 0.003, 0.010), ("lemon", 7, -0.002, 0.009))):
+    for k, (colour, angle, x, tall) in enumerate(((PALE_BLUE, 4, 0.0, 0.012), (PINK, -9, 0.003, 0.010), ("lemon", 7, -0.002, 0.009))):
         z = (0.0, 0.0118, 0.0216)[k]
         with placed(p, move(x, 0.002 * k, z), turn(angle, "Z")):
             p.box(colour, (0, 0, tall / 2), (0.076, 0.076, tall))
@@ -156,10 +157,10 @@ def desk_organizer():
     block(p, colour, (-w + t - wall, 0.004, t - wall), (w - t + wall, 0.007, 0.078))                       # the wall between front and back
     block(p, colour, (-0.032, 0.007 - wall, t - wall), (-0.029, d - t + wall, 0.078))
     block(p, colour, (0.012, -d + t - wall, t - wall), (0.015, 0.004 + wall, 0.040))
-    pens = ((RED, -0.090, 0.020, 5, -4, 0.140), ("truck_blue", -0.074, 0.036, -6, 3, 0.146), ("fabric_mustard", -0.056, 0.022, 4, 5, 0.136), (BLACK, -0.044, 0.038, -4, -4, 0.143))
+    pens = ((RED, -0.090, 0.020, 5, -4, 0.140), (BLUE, -0.074, 0.036, -6, 3, 0.146), ("fabric_mustard", -0.056, 0.022, 4, 5, 0.136), (BLACK, -0.044, 0.038, -4, -4, 0.143))
     for pen, x, y, lean_x, lean_y, tall in pens:
         _pen(p, pen, (x, y, t - 0.0005), (lean_x, lean_y), tall, STEEL)
-    for k, (paper, tall) in enumerate(((PAPER, 0.092), ("tile_blue", 0.100), ("fabric_pink", 0.088), (PAPER, 0.097))):
+    for k, (paper, tall) in enumerate(((PAPER, 0.092), (PALE_BLUE, 0.100), (PINK, 0.088), (PAPER, 0.097))):
         y = 0.014 + 0.0092 * k
         block(p, paper, (-0.022, y, t - 0.0005), (0.094, y + 0.004, tall + 0.014))
     block(p, "lemon", (-0.094, -0.049, t - 0.0005), (0.004, -0.002, 0.034))
@@ -177,11 +178,11 @@ def card_holder():
     """A business card holder: a stack of blank cards leaning in a small metal cradle."""
     p = Prop("GO_CardHolder_01")
     prism(p, STEEL, [(-0.028, 0.0), (0.026, 0.0), (0.026, 0.004), (-0.022, 0.004), (-0.022, 0.016), (-0.028, 0.016)], -0.050, 0.050, bevel=0.001, plane="x")
-    with placed(p, move(0, 0.0165, 0.003), turn(-16, "X")):
+    with placed(p, move(0, 0.0149, 0.003), turn(-16, "X")):
         prism(p, STEEL, chamfered(0, 0.021, 0.050, 0.022, 0.006), 0.0, 0.003, plane="y")
     with placed(p, move(0, 0.0050, 0.0068), turn(-16, "X")):
         p.box(PAPER, (0, 0.002, 0.0254), (0.089, 0.018, 0.051))
-        marks = [("truck_blue", [(-0.036, 0.008), (-0.022, 0.008), (-0.022, 0.022), (-0.036, 0.022)])]
+        marks = [(BLUE, [(-0.036, 0.008), (-0.022, 0.008), (-0.022, 0.022), (-0.036, 0.022)])]
         marks += [("fur_grey", [(-0.014, z), (-0.014 + wide, z), (-0.014 + wide, z + 0.0028), (-0.014, z + 0.0028)]) for z, wide in ((0.036, 0.046), (0.028, 0.030))]
         paint(p, PAPER, [(c, [(u, v + 0.004) for u, v in outline]) for c, outline in marks], where=lambda c: c.y < -0.006)
     return p
@@ -198,7 +199,7 @@ def file_sorter():
         outer = [(-0.105, 0.005), (0.105, 0.005), (0.105, high - 0.015), (0.090, high), (-0.090, high), (-0.105, high - 0.015)]
         inner = [(-0.098, 0.012), (0.098, 0.012), (0.098, high - 0.018), (0.087, high - 0.007), (-0.087, high - 0.007), (-0.098, high - 0.018)]
         frame(p, DARK, outer, inner, y - 0.002, y + 0.002, plane="y")
-    folders = (("fabric_mustard", 0.000, 0.168, -0.070), ("tile_blue", 0.012, 0.176, 0.000), ("cloth_red", -0.010, 0.190, 0.060), ("fabric_green", 0.006, 0.206, -0.020))
+    folders = (("fabric_mustard", 0.000, 0.168, -0.070), (PALE_BLUE, 0.012, 0.176, 0.000), ("cloth_red", -0.010, 0.190, 0.060), ("fabric_green", 0.006, 0.206, -0.020))
     for k, (colour, x, high, tab) in enumerate(folders):
         y = -0.0585 + 0.039 * k
         block(p, PAPER, (x - 0.098, y - 0.004, 0.0055), (x + 0.098, y + 0.004, high - 0.006))

@@ -9,6 +9,7 @@ PITCH = 0.0190                                                  # m from key to 
 CAP = 0.0172
 CASE, KEYS, ACCENT, GLOW = "metal_dark", "rubber", "cloth_red", "glow_cyan"
 BLACK, GREY, WHITE, STEEL = "black", "office_grey", "paint_white", "metal_galv"
+CREAM, BLUE = "horn_cream", "fabric_blue"
 
 
 def _keys(p, rows, left, back, top, colour_of, **shape):
@@ -44,7 +45,7 @@ def keyboard_compact():
     def colour(r, k, units):
         if (r, k) in ((0, 0), (2, last[2])):
             return "fabric_mustard"
-        return "fabric_blue" if r and (k in (0, last[r]) or (r == 4 and units < 6)) else "horn_cream"
+        return BLUE if r and (k in (0, last[r]) or (r == 4 and units < 6)) else CREAM
 
     _keys(p, rows, -7.5 * PITCH, 2.5 * PITCH, top, colour, height=0.008)
     return p
@@ -80,7 +81,7 @@ def keyboard_split():
 
 @piece("KeyboardTypewriter")
 def keyboard_typewriter():
-    """A retro board: round keys with pale rims on stepped rows, a wooden case and a bar across the back."""
+    """A retro board: round keys on stepped rows, a wooden case and a bar across the back."""
     p = Prop("GO_Keyboard_Typewriter_01")
     wood = "wood_dark"
     block(p, wood, (-0.150, -0.072, 0.0), (0.150, 0.066, 0.016), cut=0.008)
@@ -90,8 +91,8 @@ def keyboard_typewriter():
         prism(p, CASE, chamfered(0, y + 0.006, 0.143, 0.0185, 0.003), 0.015, z + 0.0003 * r)
         for c in range(10 if r % 2 else 11):
             x = (c - (4.5 if r % 2 else 5)) * 0.0255
-            round_key(p, "horn_cream", (x, y + 0.004), 0.0100, z - 0.001, z + 0.0075)
-    lathe(p, "horn_cream", [(-0.062, 0.006), (0.062, 0.006)], centre=(-0.063, 0.0165), axis="x", n=6)
+            round_key(p, CREAM, (x, y + 0.004), 0.0100, z - 0.001, z + 0.0075)
+    lathe(p, CREAM, [(-0.062, 0.006), (0.062, 0.006)], centre=(-0.063, 0.0165), axis="x", n=6)
     lathe(p, STEEL, [(-0.140, 0.006), (0.140, 0.006)], centre=(0.060, 0.041), axis="x", n=8)
     for x in (-0.143, 0.143):
         lathe(p, BLACK, [(x - 0.007, 0.0095), (x + 0.007, 0.0095)], centre=(0.060, 0.041), axis="x", n=8)
@@ -161,8 +162,8 @@ def mouse_vertical():
     marks = [(BLACK, [(0.004, 0.012), (0.0054, 0.012), (0.0054, 0.070), (0.004, 0.070)]),
              (BLACK, [(0.004, 0.0385), (0.062, 0.0305), (0.062, 0.0319), (0.004, 0.0399)])]
     paint(p, GREY, marks, view=right, where=lambda c: c.x > -0.002)
-    with placed(p, move(0.0125, 0.033, 0.0355), turn(40, "Y")):
-        lathe(p, GLOW, [(-0.003, 0.008), (0.003, 0.008)], axis="x", n=10)
+    with placed(p, move(0.0169, 0.033, 0.0363), turn(46, "Y")):
+        lathe(p, BLACK, [(-0.003, 0.009), (0.003, 0.009)], axis="x", n=12)
     for y in (-0.008, 0.014):
         with placed(p, move(-0.0205, y, 0.041), turn(8, "Y")):
             prism(p, CASE, chamfered(0, 0, 0.0028, 0.009, 0.001), -0.0035, 0.0035)
@@ -182,8 +183,7 @@ def mouse_trackball():
     skin(p, CASE, [[(x, y, 0.0) for x, y in lib.inset(outline, 0.002)], [(x, y, 0.003) for x, y in outline], [(x, y, top(y) - 0.005) for x, y in outline],
                    [(x, y, top(y)) for x, y in small]])
     flat = [(BLACK, [(-0.057, -0.0287), (0.057, -0.0287), (0.057, -0.0273), (-0.057, -0.0273)])]
-    flat += [(BLACK, [(s * 0.0007 - 0.0007, y0), (s * 0.0007 + 0.0007, y0), (s * 0.0007 + 0.0007, y1), (s * 0.0007 - 0.0007, y1)]) for s, y0, y1 in
-             ((0, -0.028, 0.0), (0, 0.030, 0.060))]
+    flat += [(BLACK, [(-0.0007, y0), (0.0007, y0), (0.0007, y1), (-0.0007, y1)]) for y0, y1 in ((-0.028, 0.0), (0.030, 0.060))]
     paint(p, CASE, flat, view=UP, where=lambda c: c.z > 0.012)
     y = 0.016
     lathe(p, STEEL, [(top(y) - 0.010, 0.0315), (top(y) + 0.0045, 0.0315), (top(y) + 0.0075, 0.0285)], centre=(0, y), n=14)
@@ -206,7 +206,7 @@ def desk_mat():
     p = Prop("GO_DeskMat_01")
     _mat(p, "navy", BLACK, (0.600, 0.300), 0.014)
     low = -0.145
-    hills = [("fabric_blue", [(-0.295, low), (-0.060, low), (-0.175, 0.060)]), ("fabric_blue", [(-0.150, low), (0.190, low), (0.030, 0.095)]),
+    hills = [(BLUE, [(-0.295, low), (-0.060, low), (-0.175, 0.060)]), (BLUE, [(-0.150, low), (0.190, low), (0.030, 0.095)]),
              ("siding_blue", [(-0.235, low), (0.050, low), (-0.090, -0.010)]), ("siding_blue", [(0.040, low), (0.290, low), (0.180, 0.010)])]
     paint(p, "navy", [("fabric_mustard", disc(0.030, 12, -0.195, 0.085))], view=UP)
     for k, (colour, outline) in enumerate(hills):
@@ -226,5 +226,5 @@ def mouse_pad():
     for x, half in rest:
         tall = 0.0185 if abs(x) < 0.07 else 0.009
         rings.append([(x, -0.092 + half * u, 0.003 + tall * v) for u, v in ((-0.85, 0.0), (-1.0, 0.35), (-0.6, 0.85), (0.0, 1.0), (0.6, 0.85), (1.0, 0.35), (0.85, 0.0))])
-    skin(p, "fabric_blue", rings)
+    skin(p, BLUE, rings)
     return p

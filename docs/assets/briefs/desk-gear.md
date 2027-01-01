@@ -26,7 +26,7 @@ Every other size is a typical value, not looked up one by one. No other artist's
 | Thing | Details |
 |---|---|
 | Keyboards | Separate keys in staggered rows, a wide space bar, a second color for the side keys; the split board's two halves turn apart; the typewriter board has round keys on steps and a bar |
-| Mice | Two buttons parted by a seam, a wheel between them at the far end from the user; the vertical one leans to the right-hand grip with the thumb rest on the left; the trackball's ball stands in a ring |
+| Mice | Two buttons parted by a seam, a wheel on the seam at the far end from the user; the vertical one leans for a right hand, its buttons and wheel on the right face and the thumb rest on the left; the trackball has no wheel, its ball stands in a ring |
 | Speakers | Small cone over a large one, set in from the front; the right one has the knob and lamp |
 | Headphones | Hang by the band on the saddle, cushions facing in; the headset's microphone is on the wearer's left |
 | Microphones | Desk: a grille with bands in a yoke. Boom: two arms of paired rods, the capsule hanging down, a pop filter in front of the grille |
@@ -44,7 +44,7 @@ Width x depth x height in mm.
 | Model | Name | Size | Triangles |
 |---|---|---|---|
 | `GO_DeskFan_01` | Desk fan | 173 x 144 x 277 | 988 |
-| `GO_CardHolder_01` | Business card holder | 100 x 59 x 58 | 106 |
+| `GO_CardHolder_01` | Business card holder | 100 x 58 x 58 | 106 |
 | `GO_DeskClock_01` | Digital desk clock | 160 x 60 x 72 | 270 |
 | `GO_MacroPad_01` | Stream control pad | 120 x 95 x 73 | 436 |
 | `GO_FileSorter_01` | File sorter with folders | 230 x 170 x 217 | 492 |
@@ -69,7 +69,7 @@ Width x depth x height in mm.
 | `GO_Mouse_Gaming_01` | Gaming mouse | 78 x 120 x 40 | 427 |
 | `GO_Mouse_Office_01` | Computer mouse | 62 x 102 x 36 | 238 |
 | `GO_Mouse_Trackball_01` | Trackball | 132 x 136 x 59 | 298 |
-| `GO_Mouse_Vertical_01` | Vertical mouse | 76 x 120 x 79 | 250 |
+| `GO_Mouse_Vertical_01` | Vertical mouse | 76 x 120 x 79 | 258 |
 | `GO_Soundbar_01` | Desktop sound bar | 344 x 83 x 68 | 256 |
 | `GO_Speaker_Portable_01` | Portable speaker | 205 x 75 x 76 | 676 |
 | `GO_Speakers_Pair_01` | Pair of desk speakers | 336 x 139 x 205 | 956 |
@@ -80,7 +80,7 @@ Width x depth x height in mm.
 | `GO_Tumbler_01` | Tumbler with a straw | 149 x 100 x 331 | 504 |
 | `GO_LightPanel_01` | Light panel on a stand | 292 x 148 x 406 | 632 |
 | `GO_RingLight_01` | Ring light on a stand | 254 x 152 x 479 | 992 |
-| `GO_Lamp_Architect_01` | Architect's lamp | 152 x 285 x 455 | 928 |
+| `GO_Lamp_Architect_01` | Architect's lamp | 152 x 283 x 455 | 968 |
 | `GO_Lamp_Banker_01` | Banker's lamp | 274 x 150 x 356 | 808 |
 | `GO_Lamp_Bar_01` | Slim LED desk lamp | 150 x 267 x 397 | 290 |
 | `GO_Lamp_Mushroom_01` | Mushroom lamp | 220 x 217 x 256 | 664 |

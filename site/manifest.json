@@ -55879,7 +55879,7 @@
    "size": [
     0.1,
     0.058,
-    0.059
+    0.058
    ],
    "glb": "models/GO_CardHolder_01.glb",
    "thumb": "thumbs/GO_CardHolder_01.png",
@@ -57405,11 +57405,11 @@
     },
     {
      "name": "Pink",
-     "hex": "#E6E2D6",
+     "hex": "#D9A0A8",
      "swap": {
-      "6": "#E6E2D6",
+      "6": "#D9A0A8",
       "17": "#E6E2D6",
-      "63": "#D9A0A8",
+      "63": "#E8DDBE",
       "57": "#6E4FA0"
      }
     }
@@ -57677,7 +57677,7 @@
      "hex": "#D9A0A8",
      "swap": {
       "1": "#D9A0A8",
-      "3": "#E6E2D6",
+      "3": "#4A525A",
       "17": "#E6E2D6"
      }
     }
@@ -58336,7 +58336,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 250,
+   "triangles": 258,
    "size": [
     0.076,
     0.079,
@@ -58833,7 +58833,7 @@
      "hex": "#D9A0A8",
      "swap": {
       "63": "#D9A0A8",
-      "15": "#E6E2D6",
+      "15": "#4A525A",
       "13": "#6E4FA0"
      }
     }
@@ -63212,11 +63212,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 928,
+   "triangles": 968,
    "size": [
     0.152,
     0.455,
-    0.285
+    0.283
    ],
    "glb": "models/GO_Lamp_Architect_01.glb",
    "thumb": "thumbs/GO_Lamp_Architect_01.png",
