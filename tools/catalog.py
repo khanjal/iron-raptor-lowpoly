@@ -709,6 +709,7 @@ CLOTHES = {                                   # name -> (top, bottoms, shoes, th
     "Bright clothes": ("#B8443B", "#E9DCC0", "#4A3322", "#E0B83A"),
 }
 BOTTOMS, FOOTWEAR = ("Pants", "Bodice"), ("Shoes", "Boots")
+AS_DRAWN = "As drawn"                       # the first of a person's presets: their own paint
 
 
 def _person_presets(parts):
@@ -729,7 +730,7 @@ def _people_paints():
         if not pid.startswith("GP_") or "Skin" not in names.values() or "Hair" not in names.values():
             continue                                                    # the aliens keep the common colours
         parts = {names["$main"] if at == 0 else names[swatch]: swatch for at, swatch in enumerate(names["$parts"])}
-        out[pid] = {"base": "As drawn", "parts": parts, "presets": _person_presets(parts), "chip": "changed"}
+        out[pid] = {"base": AS_DRAWN, "parts": parts, "presets": _person_presets(parts), "chip": "changed"}
     return out
 
 
@@ -894,7 +895,7 @@ def _nordic_paints(parts, clothes=NORDIC_SUITS, brow="hair_blond", lips="skin_ta
     presets.update({name: {"set": {"Hair": hair}, **({"also": {brow: brows}} if brow else {})}
                     for name, (hair, brows) in NORDIC_HAIR.items() if name not in without})
     presets.update({name: {"set": {"Skin": skin}, "also": {lips: mouth}} for name, (skin, mouth) in NORDIC_SKIN.items() if skin != parts["Skin"]})
-    return {"base": "As drawn", "parts": parts, "presets": presets, "chip": "changed"}
+    return {"base": AS_DRAWN, "parts": parts, "presets": presets, "chip": "changed"}
 
 
 def _by_parts(zones, colours):
@@ -2229,4 +2230,15 @@ import catalog_desk_decor  # noqa: E402
 BUILD.update(catalog_desk_decor.BUILD_DECOR)
 PAINTS.update(catalog_desk_decor.PAINTS_DECOR)
 for _id, _r in catalog_desk_decor.ASSETS_DECOR.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
+# ===== The wardrobe bodies (tools/catalog_wardrobe.py) =================================================================
+import catalog_wardrobe  # noqa: E402
+import paints as _paints  # noqa: E402
+
+BUILD.update(catalog_wardrobe.BUILD_WARDROBE)
+for _id in catalog_wardrobe.ASSETS_WARDROBE:
+    _worn = catalog_wardrobe.parts([_name for _name, _hex in _paints.palette_entries()], _id)
+    PAINTS[_id] = {"base": AS_DRAWN, "parts": _worn, "presets": _person_presets(_worn), "chip": "changed"}
+for _id, _r in catalog_wardrobe.ASSETS_WARDROBE.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])

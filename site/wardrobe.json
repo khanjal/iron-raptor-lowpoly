@@ -1,0 +1,1472 @@
+{
+ "_about": {
+  "what": "The garments in the GP_Wardrobe_* models, for a game that dresses people: show the mesh Body and one mesh of each slot, hide the others.",
+  "skin": "Each top brings the bare neck and arms beside it, each bottom the bare legs, each pair of shoes the feet: no skin has to be hidden.",
+  "slots": "none: what wearing nothing in the slot is called; null where one garment must always be shown.",
+  "garments": "mesh: its node in every body's GLB. colors: its parts with their place in the palette (row x 16 + column), the main one first. No swatch is used in two slots. without: slots to leave empty with it. A jacket with sleeves has sleeves: true; with it show a top's mesh named in under, in place of its own.",
+  "seated": "Every mesh has the shape key Seated, which the Sit clip drives."
+ },
+ "bodies": [
+  {
+   "id": "GP_Wardrobe_Man_01",
+   "label": "Man",
+   "height": 1.8,
+   "starts": "Office classic"
+  },
+  {
+   "id": "GP_Wardrobe_Woman_01",
+   "label": "Woman",
+   "height": 1.7,
+   "starts": "Smart casual"
+  },
+  {
+   "id": "GP_Wardrobe_ManBroad_01",
+   "label": "Broad man",
+   "height": 1.84,
+   "starts": "Friday"
+  },
+  {
+   "id": "GP_Wardrobe_WomanBroad_01",
+   "label": "Broad woman",
+   "height": 1.68,
+   "starts": "Day dress"
+  }
+ ],
+ "body": {
+  "mesh": "Body",
+  "colors": [
+   {
+    "part": "Skin",
+    "swatch": 11,
+    "hex": "#D9A98B"
+   },
+   {
+    "part": "Hair",
+    "swatch": 29,
+    "hex": "#1F1A17"
+   }
+  ]
+ },
+ "slots": [
+  {
+   "slot": "Hair",
+   "label": "Hair",
+   "none": "Bald"
+  },
+  {
+   "slot": "Top",
+   "label": "Top",
+   "none": null
+  },
+  {
+   "slot": "Outer",
+   "label": "Jacket",
+   "none": "None"
+  },
+  {
+   "slot": "Bottom",
+   "label": "Bottoms",
+   "none": null
+  },
+  {
+   "slot": "Shoes",
+   "label": "Shoes",
+   "none": null
+  },
+  {
+   "slot": "Tie",
+   "label": "Tie",
+   "none": "None"
+  }
+ ],
+ "garments": [
+  {
+   "slot": "Hair",
+   "label": "Short",
+   "mesh": "Hair_Short",
+   "colors": [
+    {
+     "part": "Hair",
+     "swatch": 29,
+     "hex": "#1F1A17"
+    }
+   ]
+  },
+  {
+   "slot": "Hair",
+   "label": "Side part",
+   "mesh": "Hair_SidePart",
+   "colors": [
+    {
+     "part": "Hair",
+     "swatch": 29,
+     "hex": "#1F1A17"
+    }
+   ]
+  },
+  {
+   "slot": "Hair",
+   "label": "Swept back",
+   "mesh": "Hair_SweptBack",
+   "colors": [
+    {
+     "part": "Hair",
+     "swatch": 29,
+     "hex": "#1F1A17"
+    }
+   ]
+  },
+  {
+   "slot": "Hair",
+   "label": "Buzz cut",
+   "mesh": "Hair_BuzzCut",
+   "colors": [
+    {
+     "part": "Hair",
+     "swatch": 29,
+     "hex": "#1F1A17"
+    }
+   ]
+  },
+  {
+   "slot": "Hair",
+   "label": "Curls",
+   "mesh": "Hair_Curls",
+   "colors": [
+    {
+     "part": "Hair",
+     "swatch": 29,
+     "hex": "#1F1A17"
+    }
+   ]
+  },
+  {
+   "slot": "Hair",
+   "label": "Shag",
+   "mesh": "Hair_Shag",
+   "colors": [
+    {
+     "part": "Hair",
+     "swatch": 29,
+     "hex": "#1F1A17"
+    }
+   ]
+  },
+  {
+   "slot": "Hair",
+   "label": "Thinning",
+   "mesh": "Hair_Thinning",
+   "colors": [
+    {
+     "part": "Hair",
+     "swatch": 29,
+     "hex": "#1F1A17"
+    }
+   ]
+  },
+  {
+   "slot": "Hair",
+   "label": "Bob",
+   "mesh": "Hair_Bob",
+   "colors": [
+    {
+     "part": "Hair",
+     "swatch": 29,
+     "hex": "#1F1A17"
+    }
+   ]
+  },
+  {
+   "slot": "Hair",
+   "label": "Long",
+   "mesh": "Hair_Long",
+   "colors": [
+    {
+     "part": "Hair",
+     "swatch": 29,
+     "hex": "#1F1A17"
+    }
+   ]
+  },
+  {
+   "slot": "Hair",
+   "label": "Ponytail",
+   "mesh": "Hair_Ponytail",
+   "colors": [
+    {
+     "part": "Hair",
+     "swatch": 29,
+     "hex": "#1F1A17"
+    },
+    {
+     "part": "Hair tie",
+     "swatch": 110,
+     "hex": "#B5D3CE"
+    }
+   ]
+  },
+  {
+   "slot": "Hair",
+   "label": "Braid",
+   "mesh": "Hair_Braid",
+   "colors": [
+    {
+     "part": "Hair",
+     "swatch": 29,
+     "hex": "#1F1A17"
+    },
+    {
+     "part": "Hair tie",
+     "swatch": 110,
+     "hex": "#B5D3CE"
+    }
+   ]
+  },
+  {
+   "slot": "Top",
+   "label": "Dress shirt",
+   "mesh": "Top_DressShirt",
+   "colors": [
+    {
+     "part": "Shirt",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "Collar and cuffs",
+     "swatch": 62,
+     "hex": "#E6DFCF"
+    }
+   ],
+   "under": "Top_DressShirt_Under"
+  },
+  {
+   "slot": "Top",
+   "label": "Rolled sleeves",
+   "mesh": "Top_RolledSleeves",
+   "colors": [
+    {
+     "part": "Shirt",
+     "swatch": 86,
+     "hex": "#8FAEC4"
+    },
+    {
+     "part": "Rolled cuffs",
+     "swatch": 59,
+     "hex": "#EDEDE8"
+    }
+   ],
+   "under": "Top_RolledSleeves_Under"
+  },
+  {
+   "slot": "Top",
+   "label": "Flannel shirt",
+   "mesh": "Top_FlannelShirt",
+   "colors": [
+    {
+     "part": "Shirt",
+     "swatch": 64,
+     "hex": "#9A3A38"
+    },
+    {
+     "part": "Collar and cuffs",
+     "swatch": 5,
+     "hex": "#8E2F2A"
+    },
+    {
+     "part": "Buttons",
+     "swatch": 10,
+     "hex": "#D9B957"
+    }
+   ],
+   "under": "Top_FlannelShirt_Under"
+  },
+  {
+   "slot": "Top",
+   "label": "Polo",
+   "mesh": "Top_Polo",
+   "colors": [
+    {
+     "part": "Shirt",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Collar",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    }
+   ],
+   "under": "Top_Polo_Under",
+   "without": [
+    "Tie"
+   ]
+  },
+  {
+   "slot": "Top",
+   "label": "T-shirt",
+   "mesh": "Top_TShirt",
+   "colors": [
+    {
+     "part": "Shirt",
+     "swatch": 4,
+     "hex": "#9A5A3A"
+    },
+    {
+     "part": "Neck and sleeve ends",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    }
+   ],
+   "under": "Top_TShirt_Under",
+   "without": [
+    "Tie"
+   ]
+  },
+  {
+   "slot": "Top",
+   "label": "Striped jersey",
+   "mesh": "Top_StripedJersey",
+   "colors": [
+    {
+     "part": "Shirt",
+     "swatch": 62,
+     "hex": "#E6DFCF"
+    },
+    {
+     "part": "Stripes",
+     "swatch": 103,
+     "hex": "#2F6F9F"
+    }
+   ],
+   "under": "Top_StripedJersey_Under",
+   "without": [
+    "Tie"
+   ]
+  },
+  {
+   "slot": "Top",
+   "label": "Flower shirt",
+   "mesh": "Top_FlowerShirt",
+   "colors": [
+    {
+     "part": "Shirt",
+     "swatch": 89,
+     "hex": "#5FA5A0"
+    },
+    {
+     "part": "Flowers",
+     "swatch": 59,
+     "hex": "#EDEDE8"
+    },
+    {
+     "part": "Flower middles",
+     "swatch": 100,
+     "hex": "#E8922A"
+    }
+   ],
+   "under": "Top_FlowerShirt_Under",
+   "without": [
+    "Tie"
+   ]
+  },
+  {
+   "slot": "Top",
+   "label": "Turtleneck",
+   "mesh": "Top_Turtleneck",
+   "colors": [
+    {
+     "part": "Sweater",
+     "swatch": 90,
+     "hex": "#8A3A2E"
+    }
+   ],
+   "under": "Top_Turtleneck_Under",
+   "without": [
+    "Tie"
+   ]
+  },
+  {
+   "slot": "Top",
+   "label": "V-neck sweater",
+   "mesh": "Top_VNeckSweater",
+   "colors": [
+    {
+     "part": "Sweater",
+     "swatch": 81,
+     "hex": "#6E4FA0"
+    },
+    {
+     "part": "Hem and cuffs",
+     "swatch": 121,
+     "hex": "#5A2E6B"
+    },
+    {
+     "part": "Shirt",
+     "swatch": 77,
+     "hex": "#F0EBDD"
+    }
+   ],
+   "under": "Top_VNeckSweater_Under",
+   "without": [
+    "Tie"
+   ]
+  },
+  {
+   "slot": "Top",
+   "label": "Argyle vest",
+   "mesh": "Top_ArgyleVest",
+   "colors": [
+    {
+     "part": "Vest",
+     "swatch": 57,
+     "hex": "#C9A43A"
+    },
+    {
+     "part": "Diamonds",
+     "swatch": 67,
+     "hex": "#A8553F"
+    },
+    {
+     "part": "Shirt",
+     "swatch": 77,
+     "hex": "#F0EBDD"
+    }
+   ],
+   "under": "Top_ArgyleVest_Under",
+   "without": [
+    "Tie"
+   ]
+  },
+  {
+   "slot": "Top",
+   "label": "Festive sweater",
+   "mesh": "Top_FestiveSweater",
+   "colors": [
+    {
+     "part": "Sweater",
+     "swatch": 102,
+     "hex": "#C0392B"
+    },
+    {
+     "part": "Trees and trim",
+     "swatch": 52,
+     "hex": "#2F5A3A"
+    },
+    {
+     "part": "Snow",
+     "swatch": 59,
+     "hex": "#EDEDE8"
+    }
+   ],
+   "under": "Top_FestiveSweater_Under",
+   "without": [
+    "Tie"
+   ]
+  },
+  {
+   "slot": "Top",
+   "label": "Quarter zip",
+   "mesh": "Top_QuarterZip",
+   "colors": [
+    {
+     "part": "Fleece",
+     "swatch": 76,
+     "hex": "#2E6A4A"
+    },
+    {
+     "part": "Collar and cuffs",
+     "swatch": 128,
+     "hex": "#2F8F5A"
+    },
+    {
+     "part": "Zip",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ],
+   "under": "Top_QuarterZip_Under",
+   "without": [
+    "Tie"
+   ]
+  },
+  {
+   "slot": "Top",
+   "label": "Hoodie",
+   "mesh": "Top_Hoodie",
+   "colors": [
+    {
+     "part": "Hoodie",
+     "swatch": 132,
+     "hex": "#8CC8E8"
+    },
+    {
+     "part": "Pouch and cuffs",
+     "swatch": 71,
+     "hex": "#7FB3C8"
+    }
+   ],
+   "without": [
+    "Outer",
+    "Tie"
+   ]
+  },
+  {
+   "slot": "Top",
+   "label": "Bow blouse",
+   "mesh": "Top_BowBlouse",
+   "colors": [
+    {
+     "part": "Blouse",
+     "swatch": 66,
+     "hex": "#D9A0A8"
+    },
+    {
+     "part": "Bow",
+     "swatch": 13,
+     "hex": "#B8443B"
+    }
+   ],
+   "under": "Top_BowBlouse_Under",
+   "without": [
+    "Tie"
+   ]
+  },
+  {
+   "slot": "Top",
+   "label": "Day dress top",
+   "mesh": "Top_DayDressTop",
+   "colors": [
+    {
+     "part": "Dress",
+     "swatch": 138,
+     "hex": "#A8453A"
+    },
+    {
+     "part": "Neck and sleeve ends",
+     "swatch": 74,
+     "hex": "#8A2E2E"
+    }
+   ],
+   "under": "Top_DayDressTop_Under",
+   "without": [
+    "Tie"
+   ]
+  },
+  {
+   "slot": "Top",
+   "label": "Wrap top",
+   "mesh": "Top_WrapTop",
+   "colors": [
+    {
+     "part": "Wrap",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Edges",
+     "swatch": 26,
+     "hex": "#5A5F66"
+    }
+   ],
+   "under": "Top_WrapTop_Under",
+   "without": [
+    "Tie"
+   ]
+  },
+  {
+   "slot": "Top",
+   "label": "Pajama top",
+   "mesh": "Top_PajamaTop",
+   "colors": [
+    {
+     "part": "Pajamas",
+     "swatch": 72,
+     "hex": "#7FA98A"
+    },
+    {
+     "part": "Piping",
+     "swatch": 69,
+     "hex": "#EBDDB5"
+    }
+   ],
+   "under": "Top_PajamaTop_Under",
+   "without": [
+    "Tie"
+   ]
+  },
+  {
+   "slot": "Top",
+   "label": "Coverall top",
+   "mesh": "Top_CoverallTop",
+   "colors": [
+    {
+     "part": "Coverall",
+     "swatch": 146,
+     "hex": "#C49A5E"
+    },
+    {
+     "part": "Patches and cuffs",
+     "swatch": 55,
+     "hex": "#7A7064"
+    },
+    {
+     "part": "Zip",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ],
+   "under": "Top_CoverallTop_Under",
+   "without": [
+    "Tie"
+   ]
+  },
+  {
+   "slot": "Top",
+   "label": "Creature suit top",
+   "mesh": "Top_CreatureSuitTop",
+   "colors": [
+    {
+     "part": "Fleece",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Belly and ears",
+     "swatch": 80,
+     "hex": "#A9784A"
+    }
+   ],
+   "without": [
+    "Outer",
+    "Tie"
+   ]
+  },
+  {
+   "slot": "Outer",
+   "label": "Suit jacket",
+   "mesh": "Outer_SuitJacket",
+   "colors": [
+    {
+     "part": "Jacket",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    },
+    {
+     "part": "Lapels",
+     "swatch": 145,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Buttons",
+     "swatch": 145,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "sleeves": true
+  },
+  {
+   "slot": "Outer",
+   "label": "Blazer",
+   "mesh": "Outer_Blazer",
+   "colors": [
+    {
+     "part": "Jacket",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    },
+    {
+     "part": "Lapels",
+     "swatch": 61,
+     "hex": "#1E2A33"
+    },
+    {
+     "part": "Buttons",
+     "swatch": 83,
+     "hex": "#C9A94A"
+    }
+   ],
+   "sleeves": true
+  },
+  {
+   "slot": "Outer",
+   "label": "Cardigan",
+   "mesh": "Outer_Cardigan",
+   "colors": [
+    {
+     "part": "Cardigan",
+     "swatch": 96,
+     "hex": "#E8C98A"
+    },
+    {
+     "part": "Edges",
+     "swatch": 95,
+     "hex": "#C98A4B"
+    }
+   ],
+   "sleeves": true
+  },
+  {
+   "slot": "Outer",
+   "label": "Fleece vest",
+   "mesh": "Outer_FleeceVest",
+   "colors": [
+    {
+     "part": "Vest",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Pocket and hem",
+     "swatch": 92,
+     "hex": "#5B5F66"
+    },
+    {
+     "part": "Zip",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    }
+   ]
+  },
+  {
+   "slot": "Outer",
+   "label": "Puffer vest",
+   "mesh": "Outer_PufferVest",
+   "colors": [
+    {
+     "part": "Vest",
+     "swatch": 124,
+     "hex": "#D9702A"
+    },
+    {
+     "part": "Seams",
+     "swatch": 70,
+     "hex": "#B06A3B"
+    },
+    {
+     "part": "Edges",
+     "swatch": 70,
+     "hex": "#B06A3B"
+    }
+   ]
+  },
+  {
+   "slot": "Outer",
+   "label": "Zip hoodie",
+   "mesh": "Outer_ZipHoodie",
+   "colors": [
+    {
+     "part": "Hoodie",
+     "swatch": 19,
+     "hex": "#8C8C88"
+    },
+    {
+     "part": "Cords and pockets",
+     "swatch": 93,
+     "hex": "#D9CDB5"
+    }
+   ],
+   "sleeves": true
+  },
+  {
+   "slot": "Outer",
+   "label": "Denim jacket",
+   "mesh": "Outer_DenimJacket",
+   "colors": [
+    {
+     "part": "Jacket",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    },
+    {
+     "part": "Stitching",
+     "swatch": 85,
+     "hex": "#E3CF8A"
+    }
+   ],
+   "sleeves": true
+  },
+  {
+   "slot": "Outer",
+   "label": "Windbreaker",
+   "mesh": "Outer_Windbreaker",
+   "colors": [
+    {
+     "part": "Jacket",
+     "swatch": 78,
+     "hex": "#3F7A3A"
+    },
+    {
+     "part": "Edges and cuffs",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    }
+   ],
+   "sleeves": true
+  },
+  {
+   "slot": "Bottom",
+   "label": "Chinos",
+   "mesh": "Bottom_Chinos",
+   "colors": [
+    {
+     "part": "Pants",
+     "swatch": 21,
+     "hex": "#B79A6A"
+    },
+    {
+     "part": "Belt",
+     "swatch": 126,
+     "hex": "#9A5530"
+    },
+    {
+     "part": "Buckle",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Seams",
+     "swatch": 143,
+     "hex": "#9F8459"
+    }
+   ]
+  },
+  {
+   "slot": "Bottom",
+   "label": "Jeans",
+   "mesh": "Bottom_Jeans",
+   "colors": [
+    {
+     "part": "Jeans",
+     "swatch": 12,
+     "hex": "#3F5F8C"
+    },
+    {
+     "part": "Belt",
+     "swatch": 126,
+     "hex": "#9A5530"
+    },
+    {
+     "part": "Buckle",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ]
+  },
+  {
+   "slot": "Bottom",
+   "label": "Suit pants",
+   "mesh": "Bottom_SuitPants",
+   "colors": [
+    {
+     "part": "Pants",
+     "swatch": 150,
+     "hex": "#2E2E32"
+    },
+    {
+     "part": "Belt",
+     "swatch": 144,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Buckle",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Creases",
+     "swatch": 144,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Socks",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    }
+   ]
+  },
+  {
+   "slot": "Bottom",
+   "label": "Cargo pants",
+   "mesh": "Bottom_CargoPants",
+   "colors": [
+    {
+     "part": "Pants",
+     "swatch": 56,
+     "hex": "#5E7F5A"
+    },
+    {
+     "part": "Belt",
+     "swatch": 36,
+     "hex": "#4A3322"
+    },
+    {
+     "part": "Pocket seams",
+     "swatch": 101,
+     "hex": "#6F7F4A"
+    },
+    {
+     "part": "Buckle",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ]
+  },
+  {
+   "slot": "Bottom",
+   "label": "Wide-leg pants",
+   "mesh": "Bottom_WideLegPants",
+   "colors": [
+    {
+     "part": "Pants",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    },
+    {
+     "part": "Waistband",
+     "swatch": 36,
+     "hex": "#4A3322"
+    }
+   ]
+  },
+  {
+   "slot": "Bottom",
+   "label": "Joggers",
+   "mesh": "Bottom_Joggers",
+   "colors": [
+    {
+     "part": "Joggers",
+     "swatch": 65,
+     "hex": "#8A8D91"
+    },
+    {
+     "part": "Stripes",
+     "swatch": 32,
+     "hex": "#E08A3C"
+    }
+   ]
+  },
+  {
+   "slot": "Bottom",
+   "label": "Shorts",
+   "mesh": "Bottom_Shorts",
+   "colors": [
+    {
+     "part": "Shorts",
+     "swatch": 63,
+     "hex": "#56708F"
+    },
+    {
+     "part": "Belt",
+     "swatch": 126,
+     "hex": "#9A5530"
+    },
+    {
+     "part": "Buckle",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Seams",
+     "swatch": 94,
+     "hex": "#7B5A3C"
+    }
+   ]
+  },
+  {
+   "slot": "Bottom",
+   "label": "Leggings",
+   "mesh": "Bottom_Leggings",
+   "colors": [
+    {
+     "part": "Leggings",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ]
+  },
+  {
+   "slot": "Bottom",
+   "label": "Pencil skirt",
+   "mesh": "Bottom_PencilSkirt",
+   "colors": [
+    {
+     "part": "Skirt",
+     "swatch": 144,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Waistband",
+     "swatch": 130,
+     "hex": "#5C6066"
+    }
+   ]
+  },
+  {
+   "slot": "Bottom",
+   "label": "Plaid skirt",
+   "mesh": "Bottom_PlaidSkirt",
+   "colors": [
+    {
+     "part": "Skirt",
+     "swatch": 91,
+     "hex": "#3F5F46"
+    },
+    {
+     "part": "Check",
+     "swatch": 54,
+     "hex": "#E3C255"
+    },
+    {
+     "part": "Waistband",
+     "swatch": 36,
+     "hex": "#4A3322"
+    }
+   ]
+  },
+  {
+   "slot": "Bottom",
+   "label": "Day dress skirt",
+   "mesh": "Bottom_DayDressSkirt",
+   "colors": [
+    {
+     "part": "Dress",
+     "swatch": 28,
+     "hex": "#A8453A"
+    },
+    {
+     "part": "Waistband",
+     "swatch": 47,
+     "hex": "#6B3A28"
+    }
+   ]
+  },
+  {
+   "slot": "Bottom",
+   "label": "Pajama bottoms",
+   "mesh": "Bottom_PajamaBottoms",
+   "colors": [
+    {
+     "part": "Pajamas",
+     "swatch": 87,
+     "hex": "#A8BDA0"
+    },
+    {
+     "part": "Check",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    }
+   ]
+  },
+  {
+   "slot": "Bottom",
+   "label": "Coverall legs",
+   "mesh": "Bottom_CoverallLegs",
+   "colors": [
+    {
+     "part": "Coverall",
+     "swatch": 147,
+     "hex": "#C49A5E"
+    },
+    {
+     "part": "Patches",
+     "swatch": 38,
+     "hex": "#8B8578"
+    }
+   ]
+  },
+  {
+   "slot": "Bottom",
+   "label": "Creature suit legs",
+   "mesh": "Bottom_CreatureSuitLegs",
+   "colors": [
+    {
+     "part": "Fleece",
+     "swatch": 149,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Cuffs",
+     "swatch": 148,
+     "hex": "#C49A5E"
+    }
+   ]
+  },
+  {
+   "slot": "Shoes",
+   "label": "Dress shoes",
+   "mesh": "Shoes_DressShoes",
+   "colors": [
+    {
+     "part": "Shoes",
+     "swatch": 140,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Soles",
+     "swatch": 98,
+     "hex": "#5A3A1E"
+    }
+   ]
+  },
+  {
+   "slot": "Shoes",
+   "label": "Loafers",
+   "mesh": "Shoes_Loafers",
+   "colors": [
+    {
+     "part": "Shoes",
+     "swatch": 139,
+     "hex": "#6B4A2E"
+    },
+    {
+     "part": "Soles",
+     "swatch": 98,
+     "hex": "#5A3A1E"
+    },
+    {
+     "part": "Strap",
+     "swatch": 18,
+     "hex": "#7A4A2E"
+    }
+   ]
+  },
+  {
+   "slot": "Shoes",
+   "label": "Sneakers",
+   "mesh": "Shoes_Sneakers",
+   "colors": [
+    {
+     "part": "Shoes",
+     "swatch": 108,
+     "hex": "#F2EBDD"
+    },
+    {
+     "part": "Soles",
+     "swatch": 17,
+     "hex": "#E8DDBE"
+    },
+    {
+     "part": "Laces",
+     "swatch": 116,
+     "hex": "#8FBF3A"
+    }
+   ]
+  },
+  {
+   "slot": "Shoes",
+   "label": "High tops",
+   "mesh": "Shoes_HighTops",
+   "colors": [
+    {
+     "part": "Shoes",
+     "swatch": 75,
+     "hex": "#2E4A7A"
+    },
+    {
+     "part": "Soles",
+     "swatch": 17,
+     "hex": "#E8DDBE"
+    },
+    {
+     "part": "Laces",
+     "swatch": 116,
+     "hex": "#8FBF3A"
+    }
+   ]
+  },
+  {
+   "slot": "Shoes",
+   "label": "Chelsea boots",
+   "mesh": "Shoes_ChelseaBoots",
+   "colors": [
+    {
+     "part": "Boots",
+     "swatch": 51,
+     "hex": "#5A4630"
+    },
+    {
+     "part": "Soles",
+     "swatch": 98,
+     "hex": "#5A3A1E"
+    },
+    {
+     "part": "Side panels",
+     "swatch": 9,
+     "hex": "#7A5C3E"
+    }
+   ]
+  },
+  {
+   "slot": "Shoes",
+   "label": "Ballet flats",
+   "mesh": "Shoes_BalletFlats",
+   "colors": [
+    {
+     "part": "Shoes",
+     "swatch": 123,
+     "hex": "#C8243A"
+    },
+    {
+     "part": "Soles",
+     "swatch": 98,
+     "hex": "#5A3A1E"
+    },
+    {
+     "part": "Bow",
+     "swatch": 79,
+     "hex": "#C0643A"
+    }
+   ]
+  },
+  {
+   "slot": "Shoes",
+   "label": "Rain boots",
+   "mesh": "Shoes_RainBoots",
+   "colors": [
+    {
+     "part": "Boots",
+     "swatch": 39,
+     "hex": "#3F7D3A"
+    },
+    {
+     "part": "Soles",
+     "swatch": 98,
+     "hex": "#5A3A1E"
+    },
+    {
+     "part": "Bands",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    }
+   ]
+  },
+  {
+   "slot": "Shoes",
+   "label": "Socks",
+   "mesh": "Shoes_Socks",
+   "colors": [
+    {
+     "part": "Socks",
+     "swatch": 127,
+     "hex": "#4A90E2"
+    },
+    {
+     "part": "Toes",
+     "swatch": 119,
+     "hex": "#F2DC3C"
+    }
+   ]
+  },
+  {
+   "slot": "Shoes",
+   "label": "Socks and sandals",
+   "mesh": "Shoes_SocksAndSandals",
+   "colors": [
+    {
+     "part": "Straps",
+     "swatch": 18,
+     "hex": "#7A4A2E"
+    },
+    {
+     "part": "Soles",
+     "swatch": 98,
+     "hex": "#5A3A1E"
+    },
+    {
+     "part": "Socks",
+     "swatch": 119,
+     "hex": "#F2DC3C"
+    }
+   ]
+  },
+  {
+   "slot": "Shoes",
+   "label": "Bunny slippers",
+   "mesh": "Shoes_BunnySlippers",
+   "colors": [
+    {
+     "part": "Slippers",
+     "swatch": 16,
+     "hex": "#EFB3AC"
+    },
+    {
+     "part": "Ears and soles",
+     "swatch": 60,
+     "hex": "#D9C9A8"
+    },
+    {
+     "part": "Eyes and nose",
+     "swatch": 51,
+     "hex": "#5A4630"
+    }
+   ]
+  },
+  {
+   "slot": "Tie",
+   "label": "Tie",
+   "mesh": "Tie_Tie",
+   "colors": [
+    {
+     "part": "Tie",
+     "swatch": 45,
+     "hex": "#D8BE6A"
+    }
+   ]
+  }
+ ],
+ "outfits": [
+  {
+   "label": "Office classic",
+   "wears": {
+    "Hair": "Hair_SidePart",
+    "Top": "Top_DressShirt",
+    "Tie": "Tie_Tie",
+    "Bottom": "Bottom_Chinos",
+    "Shoes": "Shoes_Loafers"
+   }
+  },
+  {
+   "label": "Smart casual",
+   "wears": {
+    "Hair": "Hair_Bob",
+    "Top": "Top_StripedJersey",
+    "Outer": "Outer_Blazer",
+    "Bottom": "Bottom_Jeans",
+    "Shoes": "Shoes_BalletFlats"
+   }
+  },
+  {
+   "label": "Full suit",
+   "wears": {
+    "Hair": "Hair_SweptBack",
+    "Top": "Top_DressShirt",
+    "Tie": "Tie_Tie",
+    "Outer": "Outer_SuitJacket",
+    "Bottom": "Bottom_SuitPants",
+    "Shoes": "Shoes_DressShoes"
+   }
+  },
+  {
+   "label": "Skirt suit",
+   "wears": {
+    "Hair": "Hair_Long",
+    "Top": "Top_BowBlouse",
+    "Outer": "Outer_SuitJacket",
+    "Bottom": "Bottom_PencilSkirt",
+    "Shoes": "Shoes_BalletFlats"
+   }
+  },
+  {
+   "label": "Friday",
+   "wears": {
+    "Hair": "Hair_Curls",
+    "Top": "Top_FlowerShirt",
+    "Bottom": "Bottom_Shorts",
+    "Shoes": "Shoes_SocksAndSandals"
+   }
+  },
+  {
+   "label": "Day dress",
+   "wears": {
+    "Hair": "Hair_Braid",
+    "Top": "Top_DayDressTop",
+    "Bottom": "Bottom_DayDressSkirt",
+    "Shoes": "Shoes_BalletFlats"
+   }
+  },
+  {
+   "label": "Wrap dress",
+   "wears": {
+    "Hair": "Hair_Long",
+    "Top": "Top_WrapTop",
+    "Bottom": "Bottom_PencilSkirt",
+    "Shoes": "Shoes_DressShoes"
+   }
+  },
+  {
+   "label": "Programmer",
+   "wears": {
+    "Hair": "Hair_Shag",
+    "Top": "Top_TShirt",
+    "Outer": "Outer_ZipHoodie",
+    "Bottom": "Bottom_Jeans",
+    "Shoes": "Shoes_Sneakers"
+   }
+  },
+  {
+   "label": "Finance floor",
+   "wears": {
+    "Hair": "Hair_Short",
+    "Top": "Top_RolledSleeves",
+    "Outer": "Outer_FleeceVest",
+    "Bottom": "Bottom_Chinos",
+    "Shoes": "Shoes_Loafers"
+   }
+  },
+  {
+   "label": "Professor",
+   "wears": {
+    "Hair": "Hair_Thinning",
+    "Top": "Top_ArgyleVest",
+    "Outer": "Outer_Cardigan",
+    "Bottom": "Bottom_CargoPants",
+    "Shoes": "Shoes_ChelseaBoots"
+   }
+  },
+  {
+   "label": "Gallery",
+   "wears": {
+    "Hair": "Hair_BuzzCut",
+    "Top": "Top_Turtleneck",
+    "Bottom": "Bottom_WideLegPants",
+    "Shoes": "Shoes_ChelseaBoots"
+   }
+  },
+  {
+   "label": "Winter party",
+   "wears": {
+    "Hair": "Hair_Ponytail",
+    "Top": "Top_FestiveSweater",
+    "Bottom": "Bottom_PlaidSkirt",
+    "Shoes": "Shoes_Loafers"
+   }
+  },
+  {
+   "label": "Weekend",
+   "wears": {
+    "Hair": "Hair_Ponytail",
+    "Top": "Top_QuarterZip",
+    "Bottom": "Bottom_Leggings",
+    "Shoes": "Shoes_Sneakers"
+   }
+  },
+  {
+   "label": "Working from home",
+   "wears": {
+    "Hair": "Hair_Shag",
+    "Top": "Top_PajamaTop",
+    "Bottom": "Bottom_PajamaBottoms",
+    "Shoes": "Shoes_BunnySlippers"
+   }
+  },
+  {
+   "label": "Coveralls",
+   "wears": {
+    "Hair": "Hair_Short",
+    "Top": "Top_CoverallTop",
+    "Bottom": "Bottom_CoverallLegs",
+    "Shoes": "Shoes_RainBoots"
+   }
+  },
+  {
+   "label": "Creature suit",
+   "wears": {
+    "Hair": "Hair_Curls",
+    "Top": "Top_CreatureSuitTop",
+    "Bottom": "Bottom_CreatureSuitLegs",
+    "Shoes": "Shoes_Socks"
+   }
+  }
+ ]
+}

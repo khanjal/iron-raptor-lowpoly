@@ -12,7 +12,7 @@ import glbrig  # noqa: E402
 sys.path.insert(0, str(ROOT / "tools"))
 import paints  # noqa: E402
 
-PEOPLE = [a for a in json.loads((ROOT / "site" / "manifest.json").read_text(encoding="utf-8"))["assets"] if a["id"].startswith("GP_")]
+PEOPLE = [a for a in json.loads((ROOT / "site" / "manifest.json").read_text(encoding="utf-8"))["assets"] if a["id"].startswith("GP_") and a["type"].startswith("people/")]
 SHADOWS_ROBED = ("GP_Shadow_02", "GP_Shadow_03", "GP_Shadow_04")
 EYELESS = ("GP_Shadow_05", "GP_Shadow_06")          # no eyes are drawn: their eye bones hold nothing
 SKIRTED = ("GP_Waitress_01", "GP_FarmerSpouse_01", "GP_Grey_04", *SHADOWS_ROBED)          # their default outfit has no trousers to join

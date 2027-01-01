@@ -1135,3 +1135,14 @@ Left out on purpose: cables (as on the older monitor and keyboard), moving parts
 ## Desk plants, desk toys and keepsakes (2027-01-01)
 
 Thirty models for decorating a desk or an office corner (`art/scripts/office_plants.py`, `desk_toys.py`, `desk_finds.py`, helpers in `desk_lib.py`, catalog in `tools/catalog_desk_decor.py`, brief `docs/assets/briefs/desk-decor.md`); the site goes to 1,945. Twelve plants (two of them for the floor), twelve desk toys and six keepsakes, 90 to 1,000 triangles each and up to 1,386 for the floor plants, because a room holds many. The pots and a few toys have color presets. The bobblehead's head, the drinking bird and the pinwheel move. Tests: `tests/test_desk_decor.py`. **Looked at:** each from four sides in Blender and as its thumbnail from the site's viewer; the moving parts were swept through their range for clipping. **Not done:** not tried in a game engine; the plants do not sway; the spring, the puzzle and the lamp do not move.
+
+## A wardrobe for a game that dresses people (2027-01-01)
+
+Four bodies, `GP_Wardrobe_Man_01`, `_Woman_01`, `_ManBroad_01` and `_WomanBroad_01` (`clothing/wardrobe/body`, group `wardrobe`), each with 63 garments as separate skinned meshes, 17 second meshes for tops under a jacket, and Idle, Walk and Sit; the site goes to 1,919. What is in them and how the pieces fit together is in the people's brief ("The closet"); how an engine uses them is in the README ("Dressing a person"). `site/wardrobe.json` is the list for a game, written by the build.
+
+- **Not `people/`:** the cast's tests ask for the cast's clips and one set of clothes, so these have a type and a test of their own (`tests/test_wardrobe.py`), and `tests/peoplerig.py` and `test_people_thumbs.py` go by type as well as the `GP_` prefix.
+- **Size:** a game wanted a body under 4 MB. Blender's export was 5.3 MB, a quarter of it weights as 32 bit floats, so `compact_glb.py` stores weights as normalized bytes and texture coordinates as normalized shorts (plain glTF, no extension). `tools/paints.py` and `tests/glbrig.py` read those now. Other models keep Blender's floats.
+- **Weight:** one dressed person in a ready-made outfit is under 4,000 triangles (the test holds them to it); the heaviest garments put together by hand can reach about 5,600.
+- **Sitting:** `soft_belly` on a rig lets a forearm press that far into the belly (`gp_seat.Arms`); only the broad man uses it. Nothing changes for rigs without it.
+- **Viewer:** a choice may have a `tucked` node, shown in its place while a choice that `covers` is shown, and an option group may start on its `none`.
+- **Looked at:** every garment on the man and all 16 outfits on all four bodies, standing, walking and sitting. **Not checked:** every pairing of garments (19 x 8 x 14 x 10), other clips of the people on these bodies, FBX.

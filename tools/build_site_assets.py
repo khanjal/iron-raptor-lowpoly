@@ -160,6 +160,33 @@ def build_people(g):
     return done
 
 
+def build_closets(g):
+    """The bodies that carry a whole closet (kit_closet.py), and the list of their garments beside the manifest."""
+    import fresh_people
+    import gp_clips
+    import kit_closet
+    import kit_closet_list
+    import kit_pieces
+    first = [f"kit_wardrobe_{name}" for name in ("bottoms", "tops", "outerwear", "footwear", "shirts")]          # the others take functions from these
+    pieces = [*first, *sorted(name for name in sys.modules if name.startswith("kit_wardrobe_") and name not in first)]
+    for module in (gp_clips, fresh_people, kit_pieces, *(sys.modules[name] for name in pieces), kit_closet_list, kit_closet):
+        importlib.reload(module)
+    done = []
+    for key, pid in g["closet"].items():
+        if ONLY and key not in ONLY:
+            continue
+        common.configure(reset=True, out=str(ROOT / "out"), glb=str(MODELS), formats="glb", only={pid})
+        with SceneGuard():
+            coll = common.fresh_collection(pid)
+            stand(kit_closet.build_into(key, coll, g["clips"]))
+            common.export_glb(coll, pid)
+            purge_collection(coll)
+        common.configure(reset=True)
+        done.append(pid)
+    kit_closet.write_listing()
+    return done
+
+
 def run_animal(g, key):
     """Build one animal or bird with its art script; returns (the script's namespace, the clips to add)."""
     import species_pets
@@ -384,6 +411,6 @@ if __name__ == "__main__":
         g = catalog.BUILD[name]
         kind = g.get("kind", "static")
         with rename_glb.keeping(catalog.KEPT_OLD):
-            ids = {"static": build_static, "people": build_people, "animals": build_animals, "critters": build_critters, "sea": build_sea, "aliens": build_aliens, "hands": build_hands}[kind](g)
+            ids = {"static": build_static, "people": build_people, "closet": build_closets, "animals": build_animals, "critters": build_critters, "sea": build_sea, "aliens": build_aliens, "hands": build_hands}[kind](g)
             ids = rename_glb.rename_group(ids, catalog.SITE_IDS, kept_ids=catalog.KEPT_OLD)  # the generator's name -> the browser's id
         print("built", name, len(ids), "models")

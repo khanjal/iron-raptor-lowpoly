@@ -194,10 +194,10 @@ PLAIN_COMPONENTS = {5126: "f", 5123: "H", 5125: "I", 5121: "B"}
 
 
 def read_column(doc, blob, path, i):
-    """Accessor i of a GLB as a flat array (plain accessors only: not sparse, normalized or empty)."""
+    """Accessor i of a GLB as a flat array (plain accessors only: not sparse or empty); normalized whole numbers come back as 0 to 1."""
     a = doc["accessors"][i]
-    if "sparse" in a or a.get("normalized") or "bufferView" not in a:
-        raise ValueError(f"{path.name}: accessor {i} is sparse, normalized or empty; only plain accessors are read")
+    if "sparse" in a or "bufferView" not in a:
+        raise ValueError(f"{path.name}: accessor {i} is sparse or empty; only plain accessors are read")
     bv = doc["bufferViews"][a["bufferView"]]
     vals = array(PLAIN_COMPONENTS[a["componentType"]])
     n = {"SCALAR": 1, "VEC2": 2, "VEC3": 3}[a["type"]]
@@ -212,6 +212,9 @@ def read_column(doc, blob, path, i):
     else:
         for k in range(count):
             vals.frombytes(blob[start + k * stride:start + k * stride + size])
+    if a.get("normalized"):
+        most = float(2 ** (8 * vals.itemsize) - 1)
+        return array("f", (value / most for value in vals))
     return vals
 
 
@@ -304,12 +307,8 @@ def read_vertices(path, places=3):
     blob = raw[20 + jlen + 8:]
 
     def column(i, n):
-        a = doc["accessors"][i]
-        bv = doc["bufferViews"][a["bufferView"]]
-        vals = array("f")
-        start = bv.get("byteOffset", 0) + a.get("byteOffset", 0)
-        vals.frombytes(blob[start:start + a["count"] * n * 4])
-        return [tuple(vals[k * n:(k + 1) * n]) for k in range(a["count"])]
+        vals = read_column(doc, blob, path, i)
+        return [tuple(vals[k:k + n]) for k in range(0, len(vals), n)]
 
     out = []
     for node in doc.get("nodes", []):

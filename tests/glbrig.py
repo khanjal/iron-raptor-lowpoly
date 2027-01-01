@@ -41,8 +41,13 @@ def stored(doc, binary, acc):
     stride = view.get("byteStride") or size * width
     layout = "<%d%s" % (width, code)
     if stride == size * width:                        # packed: read the run of them in one go
-        return list(struct.iter_unpack(layout, binary[start:start + stride * acc["count"]]))
-    return [struct.unpack_from(layout, binary, start + i * stride) for i in range(acc["count"])]
+        rows = list(struct.iter_unpack(layout, binary[start:start + stride * acc["count"]]))
+    else:
+        rows = [struct.unpack_from(layout, binary, start + i * stride) for i in range(acc["count"])]
+    if acc.get("normalized"):                         # whole numbers that stand for 0 to 1 (art/scripts/compact_glb.py)
+        most = float(2 ** (8 * size) - 1)
+        return [tuple(value / most for value in row) for row in rows]
+    return rows
 
 
 def between(output, key):
