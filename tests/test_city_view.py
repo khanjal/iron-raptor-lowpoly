@@ -1,14 +1,19 @@
 """The view from a high window (tools/catalog_city.py): the sizes of the brief, light enough for a whole city, painted from the palette alone, right side
 out, nothing floating, and the far vehicles passing for their near ones."""
 
+import itertools
 import json
 import unittest
 from pathlib import Path
 
 from tests import farlod, touching
+from tests.fastskin import Skinning
 from tests.glbflicker import flicker
 from tests.glbrig import accessor, read
+from tests.peoplerig import Skinned
+from tests.test_farm_clips import HEN_STRAY, lowest_of_all, toe_states
 from tests.test_flush_marks import triangles
+from tests.test_wild_clips import SINK, placed, stays
 from tools import catalog_city
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -73,6 +78,22 @@ def volume(tris):
     return total
 
 
+def head_at(model, skin, key, head):
+    points = placed(model, skin, "Peck", key)
+    return [points[i] for i in head]
+
+
+def adrift(pieces):
+    """The pieces that nothing joins to the longest one, the body of what flies."""
+    joined, seen = [max(range(len(pieces)), key=lambda i: pieces[i].box[1][1] - pieces[i].box[0][1])], {}
+    rest = set(range(len(pieces))) - set(joined)
+    for here in joined:                                                     # grows as it is walked
+        found = [other for other in sorted(rest) if touching.joins(pieces, here, other, frozenset(), seen)]
+        rest.difference_update(found)
+        joined.extend(found)
+    return sorted(rest)
+
+
 class CityView(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -106,11 +127,11 @@ class CityView(unittest.TestCase):
                 self.assertFalse(flicker(self.tris[aid]))
 
     def test_nothing_floats(self):
+        """Every piece leads to the ground, or to the body of what flies."""
         for aid in self.tris:
             with self.subTest(aid):
                 pieces = touching.split("", [tuple((x, -z, y) for x, y, z in tri) for _, tri in self.tris[aid]])
-                loose = touching.loose(pieces, touching.FLOOR)
-                self.assertLessEqual(len(loose), len(pieces) if aid in AFLOAT else 0)
+                self.assertFalse(adrift(pieces) if aid in AFLOAT else touching.loose(pieces, touching.FLOOR))
 
     def test_moving_parts_and_clips(self):
         for aid, asset in self.assets.items():
@@ -133,6 +154,35 @@ class CityView(unittest.TestCase):
                 self.assertLess(got["colour"], 0.05, got)
                 self.assertLess(got["area"], 0.05, got)
                 self.assertGreater(got["overlap"], 0.85, got)
+
+    def test_the_pigeon_keeps_its_feet_on_the_ground(self):
+        model = Skinned(ROOT / "site" / self.assets[RIGGED]["glb"])
+        for clip in self.assets[RIGGED]["clips"]:
+            self.assertGreaterEqual(lowest_of_all(model, clip, step=3), -SINK, clip)
+        for clip in ("Idle", "Peck"):
+            states = toe_states(model, clip)
+            for foot in states[0]:
+                run, = stays(states, foot)
+                self.assertEqual(len(run), len(states) - 1, f"{clip}: {foot} leaves the floor")
+                for way in (0, 1):
+                    self.assertLessEqual(max(abs(gone) for gone in itertools.accumulate(step[way] for step in run)), HEN_STRAY)
+
+    def test_the_pigeon_walks_at_its_speed_and_pecks_the_ground(self):
+        """A planted toe goes back as fast as gaits.json says, and the beak comes down to the ground."""
+        model = Skinned(ROOT / "site" / self.assets[RIGGED]["glb"])
+        gait = self.assets[RIGGED]["gaits"]["Walk"]
+        states = toe_states(model, "Walk")
+        step = gait["speed"] * gait["seconds"] / len(states)
+        for foot in ("Foot_L", "Foot_R"):
+            low = [k for k in range(len(states)) if all(min(p[1] for p in states[i % len(states)][foot]) < 0.002 for i in (k, k + 1))]
+            self.assertGreaterEqual(len(low), len(states) // 3)
+            for k in low:
+                here, there = states[k][foot], states[(k + 1) % len(states)][foot]
+                self.assertAlmostEqual(here[0][2] - there[0][2], step, delta=0.002)
+        head = [i for i, bone in enumerate(model.lead) if bone == "Head"]
+        skin = Skinning(model.points, model.held, head)
+        low = min(p[1] for key in range(model.model.keys("Peck")) for p in head_at(model, skin, key, head))
+        self.assertTrue(-0.001 <= low <= 0.006, low)
 
 
 if __name__ == "__main__":

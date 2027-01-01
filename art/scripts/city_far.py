@@ -273,15 +273,15 @@ def airliner():
     """A narrow-body airliner with its wheels up, 38 m long and 35 m across; no firm's colours."""
     p = Prop("GV_AirlinerFar_01")
     body, paint = WHITE, "truck_blue"
-    stations = ((-19.0, 0.15, 3.5), (-18.0, 1.0, 3.6), (-16.2, 1.7, 3.85), (-13.8, 1.95, 4.0), (9.0, 1.95, 4.0), (14.0, 1.35, 4.45), (19.0, 0.30, 5.0))
+    stations = ((-19.0, 0.15, 3.5), (-18.0, 1.0, 3.6), (-17.5, 1.25, 3.68), (-16.8, 1.53, 3.77), (-16.2, 1.7, 3.85), (-13.8, 1.95, 4.0), (9.0, 1.95, 4.0), (14.0, 1.35, 4.45), (19.0, 0.30, 5.0))
     rings = [[(r * cos(2 * pi * k / 8 + pi / 8), y, z + r * sin(2 * pi * k / 8 + pi / 8)) for k in range(8)] for y, r, z in stations]
-    inlay.shell(p, [row[::-1] for row in rings], lambda band, k: body, (body, body))
-    p.box(GLASS, (0, -17.0, 4.75), (1.5, 0.9, 0.42), rot=(24, 0, 0))
+    inlay.shell(p, [row[::-1] for row in rings], lambda band, k: GLASS if band == 2 and k in (4, 5, 6) else body, (body, body))
     for side in (-1, 1):
-        lib.skin(p, TRIM, _foil(side, ((1.2, -5.0, 2.0, 7.2, 0.9), (6.0, -1.5, 2.45, 4.0, 0.5), (17.4, 5.0, 3.5, 1.5, 0.2))))
+        lib.skin(p, TRIM, _foil(side, ((0.9, -5.0, 2.65, 7.2, 0.9), (6.0, -1.5, 2.85, 4.0, 0.5), (17.4, 5.0, 3.5, 1.5, 0.2))))
         lib.skin(p, TRIM, _foil(side, ((0.5, 13.4, 4.9, 3.8, 0.4), (6.2, 16.9, 5.5, 1.5, 0.15))))
         p.box(paint, (side * 17.35, 5.9, 4.15), (0.14, 1.3, 1.5), taper=0.6)
         p.cyl(paint, (side * 5.6, -3.6, 1.45), 1.0, 3.6, n=8, axis="y", top_radius=0.75)
+        p.box(TRIM, (side * 5.6, -1.9, 2.55), (0.24, 2.8, 0.62))           # pylon from the engine to the wing
         p.cyl("black", (side * 5.6, -5.42, 1.45), 0.84, 0.06, n=8, axis="y")
     fin = [(12.2, 5.4), (17.6, 5.2), (18.9, 11.6), (16.9, 11.6)]
     lib.prism(p, paint, fin, -0.16, 0.16, plane="x")

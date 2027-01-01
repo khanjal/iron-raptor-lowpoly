@@ -17,6 +17,7 @@ from fresh_lib import Prop
 from mathutils import Vector
 
 PIECES, piece = lib.registry()
+UP = Vector((0.0, 0.0, 1.0))
 WHITE, SHADE, STEEL, DARK = "enamel_white", "siding_grey", "metal_galv", "metal_dark"
 
 
@@ -69,23 +70,35 @@ def oval_ring(y, half, tall, z, n=6):
     return [(half * cos(2 * pi * k / n), y, z + tall * sin(2 * pi * k / n)) for k in range(n)][::-1]
 
 
+UNDER = (0, 1, 5)                     # the belly and the two lower sides of an oval_ring body
+
+
 def bird_body(p, stations, paint, caps):
     """The body from beak to rump through (y, half-width, half-height, z) stations."""
     inlay.shell(p, [oval_ring(*s) for s in stations], paint, caps)
 
 
-def wing_sheet(p, side, stations, colours, thick):
+def wing_sheet(p, side, stations, colours, thick, bars=()):
     """One wing as a thin closed solid through (out, leading edge y, trailing edge y, z) stations, with a colour for each stretch of the top, and
-    of the underside."""
+    of the underside. `bars` = shares of the way from front to back where dark bars start and end on the top of the inner stretches."""
     above, below = colours
+    shares = (0.0, 0.4, *bars)
     rings = []
     for k, (out, lead, trail, z) in enumerate(stations):
         t = thick * (1 - 0.8 * k / (len(stations) - 1))
-        x = side * out
-        rings.append([(x, lead, z), (x, lead * 0.6 + trail * 0.4, z + t), (x, trail, z), (x, lead * 0.6 + trail * 0.4, z - t)])
+        across = trail - lead
+        top = [(side * out, lead + across * q, z + t * (q / 0.4 if q <= 0.4 else (1 - q) / 0.6)) for q in shares]
+        rings.append([*top, (side * out, trail, z), (side * out, lead + across * 0.4, z - t)])
+    tops = len(shares)                                                      # the faces 0 to tops - 1 lie on top, the last two below
     flip = -1 if side > 0 else 1
-    order = {1: (0, 1, 2, 3), -1: (2, 1, 0, 3)}[flip]
-    inlay.shell(p, [row[::flip] for row in rings], lambda band, k: above[band] if order[k] < 2 else below[band], (above[0], above[-1]))
+    count = tops + 2
+
+    def paint(band, k):
+        k = k if flip > 0 else (count - 2 - k) % count
+        if k >= tops:
+            return below[band]
+        return "office_dark" if bars and band < len(above) - 1 and k >= 2 and k % 2 == 0 and k < tops - 1 else above[band]
+    inlay.shell(p, [row[::flip] for row in rings], paint, (above[0], above[-1]))
 
 
 def tail(p, colours, root, tip, half, z, thick):
@@ -97,11 +110,11 @@ def tail(p, colours, root, tip, half, z, thick):
     inlay.shell(p, [row[::-1] for row in rings], lambda band, k: end if band else main, (main, end))
 
 
-def wings(p, shoulder, stations, colours, thick=0.012, beat=40.0):
+def wings(p, shoulder, stations, colours, thick=0.012, beat=40.0, bars=()):
     """Both wings, each a part that turns about the line along the body through its shoulder."""
     for side, role in ((1, "Wing_L"), (-1, "Wing_R")):
         with p.part(role, pivot=(side * shoulder[0], shoulder[1], shoulder[2]), kind="hinge", axis="y", limit=-side * beat):
-            wing_sheet(p, side, stations, colours, thick)
+            wing_sheet(p, side, stations, colours, thick, bars)
 
 
 def eyes(p, y, half, z, size=0.008):
@@ -136,7 +149,7 @@ def pigeon_flying():
     eyes(p, -0.117, 0.019, 0.066, 0.006)
     tail(p, (pale, dark), 0.10, 0.20, (0.016, 0.052), 0.058, 0.005)
     wings(p, (0.030, -0.01, 0.070), ((0.022, -0.070, 0.060, 0.068), (0.13, -0.100, 0.050, 0.088), (0.22, -0.065, 0.045, 0.086), (0.33, 0.020, 0.050, 0.074)),
-          ((pale, pale, dark), ("paint_white", "paint_white", pale)), thick=0.008)
+          ((pale, pale, dark), ("paint_white", "paint_white", pale)), thick=0.008, bars=(0.58, 0.68, 0.80, 0.90))
     return p
 
 
@@ -147,7 +160,7 @@ def hawk():
     brown, pale, tip = "dark_brown", "cream", "black"
     bird_body(p, ((-0.235, 0.004, 0.006, 0.080), (-0.215, 0.015, 0.018, 0.090), (-0.18, 0.034, 0.036, 0.097), (-0.13, 0.042, 0.044, 0.094), (-0.05, 0.068, 0.066, 0.086),
                   (0.05, 0.062, 0.058, 0.088), (0.15, 0.030, 0.026, 0.096)),
-              lambda band, k: "paint_yellow" if band == 0 else pale if k in (0, 1, 2) else brown, ("paint_yellow", brown))
+              lambda band, k: "paint_yellow" if band == 0 else pale if k in UNDER else brown, ("paint_yellow", brown))
     eyes(p, -0.185, 0.032, 0.108)
     tail(p, ("rust", "rust"), 0.12, 0.33, (0.028, 0.125), 0.096, 0.007)
     wings(p, (0.045, 0.00, 0.112), ((0.035, -0.115, 0.125, 0.110), (0.25, -0.150, 0.115, 0.142), (0.44, -0.115, 0.095, 0.160)), ((brown, brown), (pale, pale)), beat=30.0)
@@ -157,7 +170,9 @@ def hawk():
                 root = Vector((side * 0.42, -0.095 + 0.042 * k, 0.1575))
                 a = radians(-22 + 17 * k)
                 end = root + Vector((side * cos(a), sin(a), 0.16)) * (0.20 - 0.012 * abs(k - 1))
-                lib.sweep(p, tip, [root, root.lerp(end, 0.6), end], [0.016, 0.014, 0.004], n=4)
+                across = Vector((-side * sin(a), cos(a), 0.0))
+                lib.skin(p, tip, [[here + across * wide, here + UP * 0.003, here - across * wide, here - UP * 0.003]
+                                  for here, wide in ((root, 0.017), (root.lerp(end, 0.65), 0.016), (end, 0.003))])
     return p
 
 
@@ -183,12 +198,12 @@ def water_tower():
     lib.lathe(p, roof, [(6.62, 1.95), (6.74, 1.95), (8.1, 0.12), (8.2, 0.05)], n=14)
     lib.rod(p, DARK, (0, 0, 0.0), (0, 0, 2.9), 0.16, n=6)
     for x in (-0.22, 0.22):
-        lib.rod(p, STEEL, (x, -1.95, 0.0), (x, -1.80, 6.9), 0.03, n=4)
+        lib.rod(p, STEEL, (x, -1.95, 0.0), (x, -1.81, 6.5), 0.03, n=4)
         for z, back in ((2.88, -1.6), (4.3, -1.6), (6.2, -1.5)):              # brackets to the deck and the tank
-            lib.rod(p, STEEL, (x, -1.95 + 0.15 * z / 6.9, z), (x, back, z), 0.025, n=4)
-    for k in range(13):
+            lib.rod(p, STEEL, (x, -1.95 + 0.14 * z / 6.5, z), (x, back, z), 0.025, n=4)
+    for k in range(12):
         z = 0.4 + 0.5 * k
-        p.box(STEEL, (0, -1.95 + 0.15 * z / 6.9, z), (0.44, 0.04, 0.04))
+        p.box(STEEL, (0, -1.95 + 0.14 * z / 6.5, z), (0.44, 0.04, 0.04))
     return p
 
 
