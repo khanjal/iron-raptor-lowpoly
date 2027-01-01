@@ -17,6 +17,7 @@ def _group(name, common, rows):
 CHAIR, RUG, POSTER, FRAME = "furniture/office/chair", "decor/soft/", "decor/wall/poster", "decor/wall/frame-portrait"
 LIGHTS, HOLIDAY = "decor/lighting/string-lights", "decor/holiday/"
 GARLAND = HOLIDAY + "garland"
+LIGHT_OAK = "Light oak"                     # a colour set
 
 _group("cube_chairs", "office desk chair seat workspace cubicle", (
     ("GO_Chair_Gaming_01", "Gaming chair", CHAIR, "gaming racing bolsters headrest swivel casters black red", "go-chair-desk"),
@@ -110,7 +111,7 @@ _paint("GO_Chair_Mesh_01", "Gray", {"Seat and mesh": "office_dark", "Frame": "of
        ("White and teal", ("trailer_teal", "paint_white", "office_grey")))
 _paint("GO_Chair_Executive_01", "Brown", {"Upholstery": "leather_brown", "Arms and base": "wood_dark"},
        ("Black", ("black", "metal_galv")), ("Cream", ("cream", "wood_light")), ("Oxblood", ("roof_red", "wood_dark")))
-_paint("GO_Chair_Banker_01", "Light oak", {"Seat and base": "wood_light", "Mechanism": "metal_dark", "Wheels": "black"},
+_paint("GO_Chair_Banker_01", LIGHT_OAK, {"Seat and base": "wood_light", "Mechanism": "metal_dark", "Wheels": "black"},
        ("Walnut", ("wood_dark", "metal_dark", "black")), ("Black", ("black", "metal_galv", "office_dark")),
        ("Painted green", ("fabric_green", "metal_dark", "black")))
 _paint("GO_Chair_Ball_01", "Blue", {"Ball": "fabric_blue", "Base and backrest": "office_dark", "Wheels": "black"},
@@ -139,20 +140,20 @@ _paint("GI_Fridge_Mini_01", "Teal", {"Cabinet and door": "trailer_teal", "Lining
        ("Black", ("black", "hair_grey", "metal_galv")), ("Pink", ("fabric_pink", "enamel_white", "metal_galv")))
 _paint("GH_Shelf_Cube_01", "White and gray", {"Shelf": "enamel_white", "Bins": "fabric_grey"}, ("Oak and green", ("wood_light", "fabric_green")),
        ("Walnut and mustard", ("wood_dark", "fabric_mustard")), ("Black and red", ("black", "cloth_red")))
-_paint("GH_Table_Record_01", "Walnut", {"Cabinet": "wood_dark", "Record": "black", "Record label": "label_red"}, ("Light oak", ("wood_light", "black", "label_red")),
+_paint("GH_Table_Record_01", "Walnut", {"Cabinet": "wood_dark", "Record": "black", "Record label": "label_red"}, (LIGHT_OAK, ("wood_light", "black", "label_red")),
        ("White", ("paint_white", "black", "truck_blue")), ("Gray, red record", ("office_dark", "label_red", "paint_yellow")))
 _paint("GO_Cart_01", "Sage", {"Trays and frame": "tile_green", "Wheels": "rubber"}, ("White", ("paint_white", "rubber")), ("Black", ("office_dark", "black")),
        ("Pink", ("fabric_pink", "rubber")), ("Blue", ("siding_blue", "rubber")))
-_paint("GH_Shelf_Ladder_01", "Light oak", {"Shelf boards": "wood_light", "Rails": "metal_dark"}, ("Walnut", ("wood_dark", "black")),
+_paint("GH_Shelf_Ladder_01", LIGHT_OAK, {"Shelf boards": "wood_light", "Rails": "metal_dark"}, ("Walnut", ("wood_dark", "black")),
        ("White", ("paint_white", "paint_white")))
-_paint("GH_Shelf_Hex_01", "Light oak", {"Frames": "wood_light", "Backs": "wood_dark"}, ("Walnut", ("wood_dark", "bark")), ("White", ("paint_white", "hair_grey")),
+_paint("GH_Shelf_Hex_01", LIGHT_OAK, {"Frames": "wood_light", "Backs": "wood_dark"}, ("Walnut", ("wood_dark", "bark")), ("White", ("paint_white", "hair_grey")),
        ("Black", ("black", "office_dark")))
 _paint("GH_SpaceHeater_01", "Cream", {"Fins": "enamel_cream", "Control box and fittings": "metal_dark"}, ("White", ("enamel_white", "office_grey")),
        ("Black", ("office_dark", "black")), ("Blue", ("siding_blue", "metal_dark")))
 
 # ---- on the wall ----
 for _id in ("GD_Frame_Abstract_01", "GD_Frame_Abstract_02", "GD_Frame_Abstract_03"):
-    _paint(_id, "Light oak", {"Frame": "wood_light"}, ("Black", ("black",)), ("Walnut", ("wood_dark",)), ("White", ("paint_white",)), ("Gold", ("gold",)))
+    _paint(_id, LIGHT_OAK, {"Frame": "wood_light"}, ("Black", ("black",)), ("Walnut", ("wood_dark",)), ("White", ("paint_white",)), ("Gold", ("gold",)))
 _paint("GD_Frame_Certificate_01", "Black", {"Frame": "black"}, ("Walnut", ("wood_dark",)), ("Gold", ("gold",)), ("White", ("paint_white",)))
 _paint("GD_WallPlanter_01", "White pot", {"Pot": "paint_white", "Board": "wood_light"}, ("Terracotta pot", ("terracotta", "wood_light")),
        ("Black pot", ("black", "wood_dark")), ("Teal pot", ("trailer_teal", "wood_light")))
@@ -160,8 +161,8 @@ _paint("GD_WallHanging_01", "Desert", {"Cloth": "cream", "Bands": "terracotta", 
        ("Forest", ("cream", "fabric_green", "fabric_mustard", "terracotta", "tile_green")), ("Night", ("navy", "fabric_mustard", "fabric_pink", "cream", "siding_blue")))
 _paint("GD_LetterBoard_01", "Black and oak", {"Felt": "black", "Frame": "wood_light"}, ("Pink and white", ("fabric_pink", "paint_white")),
        ("Green and walnut", ("fabric_green", "wood_dark")), ("Gray and black", ("office_dark", "black")))
-_paint("GD_Dartboard_01", "Classic", {"Surround": "black", "Light fields": "cream", "Darts and rings": "cloth_red"},
-       ("Blue", ("navy", "paint_white", "truck_blue")), ("Gray", ("office_dark", "hair_grey", "cloth_red")))
+_paint("GD_Dartboard_01", "Classic", {"Surround": "black", "Dark fields": "black_b", "Light fields": "cream", "Darts and rings": "cloth_red"},
+       ("Blue", ("black", "navy", "paint_white", "truck_blue")), ("Gray", ("office_dark", "metal_dark", "hair_grey", "cloth_red")))
 _paint("GD_StringLights_04", "Black cord", {"Cord and sockets": "black"}, ("White cord", ("paint_white",)), ("Green cord", ("pine",)))
 _paint("GD_StringLights_05", "White cord", {"Cord": "paint_white"}, ("Black cord", ("black",)), ("Gold cord", ("gold",)))
 _paint("GD_StringLights_06", "Copper", {"Wire": "copper"}, ("Silver", ("metal_galv",)), ("Green", ("pine",)))
@@ -184,9 +185,9 @@ _paint("GD_Menorah_01", "Gold", {"Candlestick": "gold", "First candles": "paint_
        ("Silver", ("metal_galv", "paint_white", "label_blue")), ("Black, white candles", ("black", "paint_white", "cream")))
 _paint("GD_PaperLantern_01", "Red and gold", {"Body": "label_red", "Caps and knot": "gold", "Tassel": "cloth_red"},
        ("Gold and red", ("gold", "cloth_red", "cloth_red")), ("Pink", ("fabric_pink", "gold", "berry_red")))
-_paint("GD_BirthdayBanner_01", "Rainbow", {"Letters": "paint_white", "First cards": "label_red", "Second cards": "food_orange", "Third cards": "paint_yellow",
-                                           "Fourth cards": "trailer_teal"},
-       ("Black letters", ("black", "label_red", "food_orange", "paint_yellow", "trailer_teal")))
+_paint("GD_BirthdayBanner_01", "Rainbow", {"Letters": "paint_white", "First cards": ("label_red", "berry_red"), "Second cards": ("food_orange", "tractor_green"),
+                                           "Third cards": ("paint_yellow", "grape_purple"), "Fourth cards": ("trailer_teal", "truck_blue")},
+       ("Black letters", ("black",)))
 _BALLOONS = ("First balloon", "Second balloon", "Third balloon", "Fourth balloon", "Fifth balloon")
 _paint("GD_Balloons_01", "Party", dict(zip(_BALLOONS, ("label_red", "truck_blue", "paint_yellow", "trailer_teal", "fabric_pink"))),
        ("Pink and white", ("fabric_pink", "paint_white", "fabric_pink", "paint_white", "berry_red")),

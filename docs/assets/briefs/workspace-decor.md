@@ -31,10 +31,10 @@ Seat top 0.53 m, arm pads' top 0.697 m at 0.30 m to each side: the places of `GO
 
 | model | size (w x d x h) | what makes it read | moving parts |
 |---|---|---|---|
-| `GH_Rug_05` to `_09` | 1.3 x 0.94; 0.69 x 0.92; 1.3 x 0.65; 1.23 x 1.02; 1.27 x 1.23 m | checkers with a fringe; an uneven fleece; half-round arches; a fried egg with a raised yolk; seven honeycomb tiles | |
+| `GH_Rug_05` to `_09` | 1.3 x 0.90; 0.69 x 0.92; 1.3 x 0.65; 1.23 x 1.02; 1.27 x 1.23 m | checkers with a fringe; an uneven fleece; half-round arches; a fried egg with a raised yolk; seven honeycomb tiles | |
 | `GO_ChairMat_01` | 1.2 x 1.0 m, 6 mm | clear, with the tongue that goes under a desk (towards the front) | |
 | `GH_BeanBag_01`, `GH_Pouf_01` | 0.77 m wide and 0.79 high; 0.54 and 0.335 | a slumped teardrop with a loop; stitched leather panels, a star on top | |
-| `GI_Fridge_Mini_01` | 0.48 x 0.44 x 0.83 m | rounded retro case, bar handle, lined inside, wire shelves, cans, door racks, lead | `Door` opens 110 degrees to the left |
+| `GI_Fridge_Mini_01` | 0.48 x 0.49 x 0.83 m, and 8 cm more for handle and lead | rounded retro case, bar handle, lined inside, wire shelves, cans, door racks, lead | `Door` opens 110 degrees to the left |
 | `GH_Shelf_Cube_01` | 0.77 x 0.39 x 0.77 m | two by two cubes, two fabric bins, books | `BinLeft`, `BinRight` slide out 27 cm |
 | `GH_Table_Record_01` | 0.56 x 0.40 x 0.67 m | splayed legs, records on edge, a player with platter, arm, counterweight and lead | `Platter` spins |
 | `GO_Cart_01` | 0.48 x 0.33 x 0.77 m; a real one is 45 x 36 x 77 cm (Sterilite's three-tier cart) | three deep trays, bent handles, casters | |

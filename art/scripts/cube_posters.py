@@ -77,7 +77,7 @@ def poster_planet():
 
     art.draw("siding_yellow", band(0, 180, 9))
     art.disc("terracotta", 0.01, 0.06, 0.105, 20)
-    art.draw(ORANGE, [q for q in _arc(0.01, 0.06, 0.105, 20, 160, 8)])
+    art.draw(ORANGE, _arc(0.01, 0.06, 0.105, 20, 160, 8))
     art.draw(CREAM, turned(0.01, 0.07, 0.18, 0.014, -18))
     art.draw("siding_yellow", band(180, 360, 9))
     art.disc("hair_grey", -0.12, -0.19, 0.045, 12)
@@ -171,7 +171,7 @@ def poster_sunset():
     art.fill("grape_purple")
     art.draw("berry_red", turned(0, 0.02, 0.5, 0.18))
     art.disc(ORANGE, 0, 0.055, 0.135, 22)
-    art.draw(YELLOW, [q for q in _arc(0, 0.055, 0.135, 22, 158, 9)])
+    art.draw(YELLOW, _arc(0, 0.055, 0.135, 22, 158, 9))
     art.draw("berry_red", *(turned(0, z, 0.28, t) for z, t in ((0.07, 0.007), (0.035, 0.011), (0.0, 0.015), (-0.038, 0.018))))
     art.draw(NAVY, turned(0, (low - 0.31) / 2, 0.5, 0.31 + low))
     glow = TEAL

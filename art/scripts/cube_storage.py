@@ -29,10 +29,10 @@ def _box(p, colour, x, y, z):
 
 
 def _lead(p, points):
-    """A black lead through `points`, a plug with two pins at its last one, lying along -X."""
-    lib.sweep(p, BLACK, points, 0.005, n=3)
+    """A dark lead through `points`, a plug with two pins at its last one, lying along -X."""
+    lib.sweep(p, RUBBER, points, 0.005, n=3)
     x, y, _ = points[-1]
-    _box(p, BLACK, (x - 0.035, x + 0.004), (y - 0.012, y + 0.012), (0.0, 0.02))
+    _box(p, RUBBER, (x - 0.035, x + 0.004), (y - 0.012, y + 0.012), (0.0, 0.02))
     for v in (-0.006, 0.006):
         _box(p, STEEL, (x - 0.052, x - 0.032), (y + v - 0.002, y + v + 0.002), (0.008, 0.012))
 
@@ -78,8 +78,8 @@ def fridge_mini():
     _lead(p, [(0.14, back - 0.008, 0.10), (0.14, back + 0.018, 0.085), (0.15, back + 0.02, 0.02), (0.11, back + 0.012, 0.006), (0.02, back + 0.02, 0.006)])
 
     deep, line = 0.055, front - 0.003                                                   # the door's thickness and its back
-    for z in (foot + 0.02, foot + h - 0.02):                                             # a hinge plate under and over the door's corner
-        _box(p, STEEL, (-w / 2 + 0.058, -w / 2 + 0.10), (front - 0.002, front + 0.02), (z - 0.012, z + 0.012))
+    for z in (foot + 0.13, foot + h - 0.13):                                             # two hinge pins on the axis the door turns about
+        lib.pin(p, STEEL, (-w / 2, line), 0.009, z - 0.035, z + 0.035, n=6)
     with p.part("Door", pivot=(-w / 2, line, middle), kind="hinge", axis="z", limit=-110.0):
         lib.prism(p, shell, rim(0, 0.06), line - deep, line, bevel=0.014, plane="y")
         lib.prism(p, lining, rim(wall + 0.014, 0.025), line - 0.002, line + 0.012, plane="y")

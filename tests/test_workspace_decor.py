@@ -66,6 +66,13 @@ def covers(tri, p):
     return abs(side(*tri)) > 1e-9 and (min(turns) >= 0 or max(turns) <= 0)
 
 
+def along_edges(tri, steps=12):
+    """Points along the three edges of a triangle."""
+    for i in range(3):
+        for k in range(steps):
+            yield tuple(a + (b - a) * k / steps for a, b in zip(tri[i - 1], tri[i]))
+
+
 def ground(tris, at):
     """The height of the highest face under (or up to 6 mm over) a point: 1 km down if there is none."""
     found = [-1000.0]
@@ -146,8 +153,8 @@ class Workspace(unittest.TestCase):
                 tris = self.models[aid][""]
                 self.assertAlmostEqual(top_at(tris, 0.0, -0.1, 0.12), SEAT, delta=0.03)
                 if aid != "GO_Chair_Ball_01":                        # a ball has no arms
-                    for side in (-1, 1):
-                        self.assertAlmostEqual(top_at(tris, side * 0.30, 0.0), ARM, delta=0.02)
+                    for hand in (-1, 1):
+                        self.assertAlmostEqual(top_at(tris, hand * 0.30, 0.0), ARM, delta=0.02)
 
     def test_each_lamp_has_a_light_in_it(self):
         for aid, role in LAMPS.items():
@@ -155,9 +162,10 @@ class Workspace(unittest.TestCase):
                 found = json.loads((MODELS / f"{aid}.interactions.json").read_text(encoding="utf-8"))["emitters"]
                 lights = [e["position"] for e in found.values() if e["kind"] == "light"]
                 self.assertTrue(lights)
-                corners = [p for tri in self.models[aid][role] for p in tri]
+                low, high = touching.box_of([p for tri in self.models[aid][role] for p in tri])
                 for at in lights:
-                    self.assertLess(min(sum(v * v for v in sub(p, at)) for p in corners) ** 0.5, 0.12)
+                    self.assertTrue(all(low[k] - 0.03 <= at[k] <= high[k] + 0.03 for k in range(3)), (at, low, high))
+                    self.assertLess(abs(at[0] - (low[0] + high[0]) / 2), 0.1, "the light is to one side of what glows")
 
     def test_what_stands_in_a_slot_stands_on_something_and_in_nothing(self):
         for aid in EVERY:
@@ -167,10 +175,13 @@ class Workspace(unittest.TestCase):
             for name, slot in slots.items():
                 with self.subTest(aid, slot=name):
                     at, size = slot["position"], slot["size"]
-                    self.assertLess(at[2] - ground(tris, at), 0.008)
+                    wires = aid == "GI_Fridge_Mini_01" and name != "ShelfLow"                # one looks between them, off the middle one
+                    for u, v in ((0, 0),) if wires else ((0, 0), (-0.3, -0.3), (0.3, -0.3), (0.3, 0.3), (-0.3, 0.3)):
+                        spot = (at[0] + u * size[0], at[1] + v * size[1], at[2])
+                        self.assertLess(at[2] - ground(tris, spot), 0.008)
                     low = [at[0] - size[0] / 2 + 0.004, at[1] - size[1] / 2 + 0.004, at[2] + 0.004]
                     high = [at[0] + size[0] / 2 - 0.004, at[1] + size[1] / 2 - 0.004, at[2] + size[2] - 0.004]
-                    inside = [p for tri in tris for p in tri if all(low[k] < p[k] < high[k] for k in range(3))]
+                    inside = [p for tri in tris for p in along_edges(tri) if all(low[k] < p[k] < high[k] for k in range(3))]
                     self.assertEqual(inside, [])
 
     def test_the_balloons_are_apart(self):

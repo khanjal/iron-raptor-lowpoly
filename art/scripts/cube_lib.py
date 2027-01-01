@@ -98,7 +98,7 @@ def _borders(cells):
 
 def _straighten(corners, joined, kept):
     """Take out every corner that only lies along a straight border, except those in `kept` (a neighbouring face has a corner there)."""
-    for k in list(joined):
+    for k in sorted(joined):
         if len(joined[k]) != 2 or tuple(round(v, 5) for v in corners[k]) in kept:
             continue
         a, b = joined[k]

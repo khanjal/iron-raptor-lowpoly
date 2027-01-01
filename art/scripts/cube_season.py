@@ -72,12 +72,13 @@ def tinsel():
         way = (after - before).normalized()
         side = way.cross(Vector((0, 1, 0))).normalized()
         other = way.cross(side)
-        end = i in (0, len(path) - 1)
+        reach = (0.008, 0.008) if i % 2 else (0.030, 0.017)                                      # a frill of points, then the core, and so on
+        if i in (0, len(path) - 1):
+            reach = (0.006, 0.006)
         ring = []
         for k in range(n):
             a = 2 * pi * k / n + 0.35 * i
-            r = 0.006 if end else (0.008 if i % 2 else (0.030, 0.017)[k % 2])        # a frill of points, then the core, and so on
-            ring.append(here + (side * cos(a) + other * sin(a)) * r)
+            ring.append(here + (side * cos(a) + other * sin(a)) * reach[k % 2])
         rings.append(ring)
     lib.skin(p, GOLD, rings)
     for x in (-HALF, 0.0, HALF):

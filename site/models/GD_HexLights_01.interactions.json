@@ -20,11 +20,11 @@
   "Light_Panels": {
    "kind": "light",
    "position": [
-    0.0886,
+    0.0,
     -0.024,
-    -0.0767
+    0.0
    ],
-   "colour": "white",
+   "colour": "cool",
    "range": 2.0,
    "intensity": 0.05,
    "flicker": false,

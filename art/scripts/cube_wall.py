@@ -22,11 +22,19 @@ from mathutils import Vector
 PIECES, piece = lib.registry()
 
 BLACK, STEEL, IRON, OAK, WALNUT, PAPER, CREAM = "black", "metal_galv", "metal_dark", "wood_light", "wood_dark", "paper", "cream"
+DARK = "black_b"                # black as well, so that the dark beds can be painted apart from the surround
 
 
 def _glow(p, part, at, colour, reach):
     p.emit("light", part, pos=at, colour=colour, range=reach, intensity=0.05, flicker=False, when="on", shape="point", part=part, shine=hol.SHINE)
     p.trait("power", "blackout")
+
+
+def _plug(p, colour, x, top):
+    """A plug hanging at the end of a lead, its two pins down."""
+    p.box(colour, (x, -0.010, top - 0.014), (0.024, 0.018, 0.032))
+    for s in (-1, 1):
+        p.box(STEEL, (x + s * 0.006, -0.010, top - 0.037), (0.003, 0.003, 0.016))
 
 
 # ---- neon ---------------------------------------------------------------------------------------------------------------------------
@@ -50,8 +58,9 @@ def _neon(aid, tubes, board, light, reach):
         for x, z in path[1::3]:
             lib.lathe(p, BLACK, [(tube + 0.002, 0.005), (face + 0.002, 0.005)], centre=(x, z), axis="y", n=5)
     lib.block(p, BLACK, (-0.035, face - 0.010, low + 0.006), (0.035, face + 0.002, low + 0.026), cut=0.003)
-    lib.sweep(p, BLACK, [(0.03, face - 0.004, low + 0.012), (0.04, -0.012, low - 0.01), (0.036, -0.005, low - 0.10), (0.042, -0.005, low - 0.17)], 0.003, n=4)
-    _glow(p, "Tubes", light, "warm", reach)
+    lib.sweep(p, BLACK, [(0.03, face - 0.004, low + 0.012), (0.04, -0.012, low - 0.01), (0.036, -0.005, low - 0.09), (0.042, -0.006, low - 0.125)], 0.003, n=4)
+    _plug(p, BLACK, 0.042, low - 0.125)
+    _glow(p, "Tubes", (0, tube, 0), light, reach)
     return p
 
 
@@ -59,18 +68,18 @@ def _neon(aid, tubes, board, light, reach):
 def neon_bolt():
     bolt = [(0.045, 0.195), (-0.085, 0.0), (-0.012, 0.0), (-0.05, -0.185), (0.095, 0.045), (0.018, 0.045), (0.085, 0.195)]
     dense = [tuple(Vector(a).lerp(Vector(b), t)) for a, b in zip(bolt, bolt[1:] + bolt[:1]) for t in (0.04, 0.5, 0.96)]
-    return _neon("GD_NeonSign_02", (("glow_amber", dense),), rrect(0, 0, 0.27, 0.47, 0.03, 2), (-0.085, -0.046, 0.0), 1.6)
+    return _neon("GD_NeonSign_02", (("glow_amber", dense),), rrect(0, 0, 0.27, 0.47, 0.03, 2), "amber", 1.6)
 
 
 @piece("NeonHeart")
 def neon_heart():
-    def heart(k, n=20):
+    def heart(k, n=18):
         out = []
         for i in range(n):
             a = 2 * pi * i / n + pi / n
             out.append((k * 0.0112 * 16 * sin(a) ** 3, k * 0.0112 * (13 * cos(a) - 5 * cos(2 * a) - 2 * cos(3 * a) - cos(4 * a)) + 0.02 * k))
         return out
-    return _neon("GD_NeonSign_03", (("glow_red", heart(1.0)), ("glow_violet", heart(0.66))), rrect(0, 0, 0.45, 0.42, 0.03, 2), (0.179, -0.046, 0.06), 1.6)
+    return _neon("GD_NeonSign_03", (("glow_red", heart(1.0)), ("glow_violet", heart(0.66))), rrect(0, 0, 0.45, 0.42, 0.03, 2), "pink", 1.6)
 
 
 @piece("HexLights")
@@ -95,8 +104,9 @@ def hex_lights():
             if (Vector(a) - Vector(b)).length < step * 1.05:
                 lib.prism(p, IRON, cube.bar(tuple(Vector(a).lerp(Vector(b), 0.47)), tuple(Vector(a).lerp(Vector(b), 0.53)), 0.03, 0.1), -0.014, -0.004, plane="y")
     x, z = centres[3]
-    lib.sweep(p, "paint_white", [(x, -0.008, z - side * 0.8), (x + 0.004, -0.005, z - side - 0.08), (x - 0.004, -0.005, z - side - 0.16)], 0.0035, n=4)
-    _glow(p, "Panels", (centres[3][0], -0.024, centres[3][1]), "white", 2.0)
+    lib.sweep(p, "paint_white", [(x, -0.008, z - side * 0.8), (x + 0.004, -0.005, z - side - 0.08), (x - 0.004, -0.006, z - side - 0.13)], 0.0035, n=4)
+    _plug(p, "paint_white", x - 0.004, z - side - 0.13)
+    _glow(p, "Panels", (0, -0.024, 0), "cool", 2.0)
     return p
 
 
@@ -104,8 +114,8 @@ def hex_lights():
 
 @piece("Dartboard")
 def dartboard():
-    """A bristle board: 20 beds in black and cream, double and treble rings in red and green, a bull; the numbers on the black surround as ticks,
-    a surround ring, and three darts in it."""
+    """A bristle board: 20 beds in black and cream, double and treble rings in red and green, a bull, a wire
+    round the black surround, and three darts in it. No numbers: they would be too small to read."""
     p = Prop("GD_Dartboard_01")
     n = 20
     radius, deep = 0.2255, 0.038
@@ -119,11 +129,10 @@ def dartboard():
         a, b = shift + 2 * pi * k / n, shift + 2 * pi * (k + 1) / n
         return [(near * cos(a), near * sin(a)), (far * cos(a), far * sin(a)), (far * cos(b), far * sin(b)), (near * cos(b), near * sin(b))]
 
-    for near, far, tones in ((0.016, 0.099, (CREAM, BLACK)), (0.099, 0.110, ("book_green", "cloth_red")), (0.110, 0.159, (CREAM, BLACK)),
+    for near, far, tones in ((0.016, 0.099, (CREAM, DARK)), (0.099, 0.110, ("book_green", "cloth_red")), (0.110, 0.159, (CREAM, DARK)),
                              (0.159, 0.170, ("book_green", "cloth_red"))):
         for which, tone in enumerate(tones):
-            if tone != BLACK:
-                art.draw(tone, *(bed(k, near, far) for k in range(n) if k % 2 == which))
+            art.draw(tone, *(bed(k, near, far) for k in range(n) if k % 2 == which))
     art.disc("book_green", 0, 0, 0.018, 10)
     art.disc("cloth_red", 0, 0, 0.008, 8)
     for x, z, tilt in ((0.028, 0.104, 0.10), (-0.06, 0.03, -0.05), (0.008, -0.006, 0.16)):
@@ -132,7 +141,7 @@ def dartboard():
         back = -way
         lib.sweep(p, STEEL, [tip, tip + back * 0.034], 0.0016, n=4)
         lib.sweep(p, IRON, [tip + back * 0.032, tip + back * 0.045, tip + back * 0.078], [0.002, 0.0045, 0.004], n=6)
-        lib.sweep(p, BLACK, [tip + back * 0.076, tip + back * 0.125], 0.0024, n=4)
+        lib.sweep(p, IRON, [tip + back * 0.076, tip + back * 0.125], 0.0024, n=4)
         across = back.cross(Vector((0, 0, 1))).normalized()
         upward = across.cross(back)
         for fin in (across, upward):
@@ -337,20 +346,24 @@ def rainbow_flag():
         pinned = 1 - max(0.0, 1 - min(t, 1 - t) * 9) * (1 - d)
         return Vector(((t - 0.5) * w * (1 - 0.012 * d), -0.0025 - fold * pinned + (thin if behind else 0.0), h / 2 - h * d - sag))
 
+    def faces(colour, corners):
+        """A bent four-cornered piece as two triangles."""
+        hol.facet(p, colour, corners[:3])
+        hol.facet(p, colour, [corners[0], corners[2], corners[3]])
+
     for j, colour in enumerate(stripes):
         for i in range(columns):
             front = [at(i, j + 1, False), at(i + 1, j + 1, False), at(i + 1, j, False), at(i, j, False)]
             rear = [at(i, j, True), at(i + 1, j, True), at(i + 1, j + 1, True), at(i, j + 1, True)]
-            for quad in (front, rear):
-                hol.facet(p, colour, quad[:3])
-                hol.facet(p, colour, [quad[0], quad[2], quad[3]])
-            if j == 0:
-                hol.facet(p, colour, [at(i, 0, False), at(i + 1, 0, False), at(i + 1, 0, True), at(i, 0, True)])
-            if j == len(stripes) - 1:
-                hol.facet(p, colour, [at(i + 1, j + 1, False), at(i, j + 1, False), at(i, j + 1, True), at(i + 1, j + 1, True)])
+            faces(colour, front)
+            faces(colour, rear)
         for i, turn in ((0, 1), (columns, -1)):
             side = [at(i, j, False), at(i, j, True), at(i, j + 1, True), at(i, j + 1, False)]
             hol.facet(p, colour, side[::turn])
+    last = len(stripes)
+    for i in range(columns):                                                                   # the top and bottom edges
+        hol.facet(p, stripes[0], [at(i, 0, False), at(i + 1, 0, False), at(i + 1, 0, True), at(i, 0, True)])
+        hol.facet(p, stripes[-1], [at(i + 1, last, False), at(i, last, False), at(i, last, True), at(i + 1, last, True)])
     for s in (-1, 1):
         lib.lathe(p, STEEL, [(-0.011, 0.006), (-0.006, 0.008), (0.0, 0.003)], centre=(s * (w / 2 - 0.012), h / 2 - 0.014), axis="y", n=8)
     return p
