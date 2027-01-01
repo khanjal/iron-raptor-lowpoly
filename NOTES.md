@@ -1111,3 +1111,7 @@ The horse, goat, pig and sheep's rolled lids left a lump with a dark sliver on t
 15 models that give an office another time (`art/scripts/office_eras.py`, `tools/catalog_eras.py`, brief `docs/assets/briefs/office-eras.md`): the fifties and a neon future. They stand in for the plain office models, so the screen's picture, the seat, the arm pads, the desk top and the panels are where those have them; `tests/test_office_eras.py` measures it. The future's cubicle panels are the plain ones' own functions with other colors (`props_lib.THEME`) and a line of light. The two ceiling lights are pictured from below (`FROM_BELOW` in `tools/thumbs.js`).
 
 **Not checked:** on a phone, or in a game engine other than three.js. Where the plain models do not fix a size it is by eye, not from a measured original.
+
+## A page for Twitch's player (2027-01-01)
+
+`site/watch.html` (script `site/watch.js`) is an exception to "no third-party content on the site", at the owner's request: a desktop game opens it to show a live stream. Twitch's player works only on a page with a secure web address, and its name must match that address (`parent`). Twitch checks every page around its player, so the game must open this page as a view or window of its own, not in a frame. The page is not linked from the asset browser, loads no script of Twitch's (the player is a frame, and the page's policy allows no other), and keeps no data. **Not checked:** the real player, which cannot be reached from the cloud session that wrote it.
