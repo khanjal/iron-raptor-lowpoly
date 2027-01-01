@@ -16,9 +16,11 @@ class JsSyntax(unittest.TestCase):
                 r = subprocess.run(["node", "--input-type=module", "--check"], input=path.read_bytes(), capture_output=True)
                 self.assertEqual(r.returncode, 0, r.stderr.decode("utf-8", "replace"))
 
-    def test_watch_page_allows_only_twitch(self):
+
+class WatchPage(unittest.TestCase):
+    def test_allows_only_twitch(self):
         html = (SITE / "watch.html").read_text(encoding="utf-8")
-        self.assertIn("default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; frame-src https://player.twitch.tv;", html)
+        self.assertIn("content=\"default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; frame-src https://player.twitch.tv; base-uri 'none'; form-action 'none'\"", html)
         self.assertIn(r"/^\w{3,25}$/", (SITE / "watch.js").read_text(encoding="utf-8"))
 
 
