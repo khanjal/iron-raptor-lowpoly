@@ -1,7 +1,7 @@
 """Things that stand on a desk (docs/assets/briefs/desk-gear.md): keyboards, mice, mats, speakers, headphones, microphones, lamps, camera lights,
 a fan, gaming gear, cups and stationery. The models are drawn in desk_input.py, desk_sound.py, desk_light.py, desk_stream.py and desk_paper.py.
 
-Run through tools/build_site_assets.py, group "desk_gear". Origin on the desk at the middle of the base; the user sits at -Y.
+Run through tools/build_site_assets.py, group "desk_gear". Origin on the desk at the middle of the footprint (a cup's axis for cups); the user sits at -Y.
 """
 
 import importlib

@@ -11,13 +11,13 @@ BLACK, DARK, STEEL, BRASS, WHITE, WARM, COLD = "black", "metal_dark", "metal_gal
 GLASS = "glass_green"
 
 
-def lit(p, name, pos, colour="warm", reach=3.0, shape="point", aim=None):
+def lit(p, name, pos, colour="warm", reach=3.0, shape="point", aim=None, traits=("power", "blackout")):
     """The light marker of a lamp and what the game may do with it."""
     info = {"colour": colour, "range": reach, "intensity": 1.0, "flicker": False, "when": "on", "shape": shape}
     if aim:
         info["aim"] = list(aim)
     p.emit("light", name, pos=pos, **info)
-    p.trait("power", "blackout")
+    p.trait(*traits)
 
 
 def _joint(p, colour, at, radius=0.011, half=0.014):
@@ -68,8 +68,9 @@ def lamp_banker():
     lathe(p, BRASS, [(0.132, 0.010), (0.137, 0.010)], centre=(0, zc + 0.030), axis="x", n=10)
     lathe(p, BRASS, [(0.255, 0.014), (0.300, 0.014), (0.330, 0.008), (0.346, 0.008), (0.349, 0.014), (0.356, 0.006)], n=10)
     lathe(p, WARM, [(-0.085, 0.006), (-0.078, 0.013), (0.078, 0.013), (0.085, 0.006)], centre=(0, 0.288), axis="x", n=8)
-    sweep(p, BRASS, [(0.060, -0.008, 0.281), (0.060, -0.020, 0.205)], 0.0012, n=4)
-    lathe(p, BRASS, [(0.207, 0.002), (0.203, 0.005), (0.193, 0.005), (0.190, 0.002)], centre=(0.060, -0.020), n=8)
+    sweep(p, BRASS, [(0.0, 0.0, 0.270), (0.062, 0.0, 0.270)], 0.0020, n=4)                          # the switch arm under the tube
+    sweep(p, BRASS, [(0.060, 0.0, 0.270), (0.060, 0.0, 0.205)], 0.0012, n=4)
+    lathe(p, BRASS, [(0.207, 0.002), (0.203, 0.005), (0.193, 0.005), (0.190, 0.002)], centre=(0.060, 0.0), n=8)
     lit(p, "Bulb", (0, 0, 0.270))
     return p
 

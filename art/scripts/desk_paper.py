@@ -131,7 +131,7 @@ def sticky_notes():
                 rows = [[(u, v, tall + h) for u in (-0.0375, 0.0375)] for v, h in ((0.0375, 0.0006), (0.0, 0.0012), (-0.022, 0.0042), (-0.0370, 0.0120))]
                 p.quads(colour, rows, thick=0.0004, facing=UP)
                 lines = [(BLACK, [(-0.026, v), (-0.026 + w, v), (-0.026 + w, v + 0.0026), (-0.026, v + 0.0026)]) for v, w in ((0.018, 0.050), (0.007, 0.042), (-0.004, 0.047))]
-                paint(p, colour, lines, view=UP, where=lambda c: c.z > tall + 0.0003)
+                paint(p, colour, lines, view=UP, where=lambda c, top=tall: c.z > top + 0.0003)
     return p
 
 
@@ -177,14 +177,15 @@ def desk_organizer():
 def card_holder():
     """A business card holder: a stack of blank cards leaning in a small metal cradle."""
     p = Prop("GO_CardHolder_01")
-    prism(p, STEEL, [(-0.028, 0.0), (0.026, 0.0), (0.026, 0.004), (-0.022, 0.004), (-0.022, 0.016), (-0.028, 0.016)], -0.050, 0.050, bevel=0.001, plane="x")
-    with placed(p, move(0, 0.0149, 0.003), turn(-16, "X")):
+    prism(p, STEEL, [(-0.023, 0.0), (0.023, 0.0), (0.023, 0.004), (-0.017, 0.004), (-0.017, 0.016), (-0.023, 0.016)], -0.050, 0.050, bevel=0.001, plane="x")
+    with placed(p, move(0, 0.0015, 0.003), turn(-16, "X")):
         prism(p, STEEL, chamfered(0, 0.021, 0.050, 0.022, 0.006), 0.0, 0.003, plane="y")
-    with placed(p, move(0, 0.0050, 0.0068), turn(-16, "X")):
-        p.box(PAPER, (0, 0.002, 0.0254), (0.089, 0.018, 0.051))
-        marks = [(BLUE, [(-0.036, 0.008), (-0.022, 0.008), (-0.022, 0.022), (-0.036, 0.022)])]
-        marks += [("fur_grey", [(-0.014, z), (-0.014 + wide, z), (-0.014 + wide, z + 0.0028), (-0.014, z + 0.0028)]) for z, wide in ((0.036, 0.046), (0.028, 0.030))]
-        paint(p, PAPER, [(c, [(u, v + 0.004) for u, v in outline]) for c, outline in marks], where=lambda c: c.y < -0.006)
+    front, thick, foot, top = -0.0172, 0.0191, 0.0035, 0.0530                                       # the cards' feet stand behind the lip
+    lean = 0.2867 * (top - foot)                                                                     # 16 degrees back, each card upright on its edge
+    prism(p, PAPER, [(front, foot), (front + thick, foot), (front + thick + lean, top), (front + lean, top)], -0.0445, 0.0445, plane="x")
+    marks = [(BLUE, [(-0.036, 0.008), (-0.022, 0.008), (-0.022, 0.022), (-0.036, 0.022)])]
+    marks += [("fur_grey", [(-0.014, z), (-0.014 + wide, z), (-0.014 + wide, z + 0.0028), (-0.014, z + 0.0028)]) for z, wide in ((0.036, 0.046), (0.028, 0.030))]
+    paint(p, PAPER, [(c, [(u, v + 0.0095) for u, v in outline]) for c, outline in marks])
     return p
 
 
@@ -226,15 +227,15 @@ def pen_stand():
 
 @piece("HolePunch")
 def hole_punch():
-    """A two-hole punch: a steel lever over two punches, on a base that catches the paper dots."""
+    """A two-hole punch. Paper goes in at the back, under the axle; the lever comes forward over the base that catches the dots."""
     p = Prop("GO_HolePunch_01")
     block(p, RUBBER, (-0.060, -0.052, 0.0), (0.060, 0.045, 0.014), cut=0.005)
     block(p, STEEL, (-0.052, -0.046, 0.0135), (0.052, 0.040, 0.0165))
     for s in (-1, 1):
-        prism(p, STEEL, [(-0.004, 0.015), (0.034, 0.015), (0.034, 0.030), (0.022, 0.044), (0.010, 0.044), (-0.004, 0.030)], *sorted((s * 0.0455, s * 0.0485)), plane="x")
-        lathe(p, DARK, [(0.0155, 0.0045), (0.040, 0.0045)], centre=(s * 0.0330, -0.012), n=8)
-        block(p, DARK, (s * 0.0330 - 0.0075, -0.0195, 0.0210), (s * 0.0330 + 0.0075, 0.000, 0.0300), cut=0.002)
-    lathe(p, DARK, [(-0.051, 0.004), (0.051, 0.004)], centre=(0.018, 0.036), axis="x", n=8)
-    lever = [(0.030, 0.034), (0.030, 0.046), (0.006, 0.054), (-0.040, 0.070), (-0.060, 0.072), (-0.064, 0.067), (-0.040, 0.060), (-0.020, 0.038), (0.004, 0.036)]
+        prism(p, STEEL, [(-0.014, 0.015), (0.010, 0.015), (0.010, 0.0215), (0.038, 0.0215), (0.038, 0.034), (0.030, 0.044), (0.016, 0.044), (-0.014, 0.024)], *sorted((s * 0.0455, s * 0.0485)), plane="x")
+        lathe(p, DARK, [(0.0290, 0.0045), (0.040, 0.0045)], centre=(s * 0.0350, 0.022), n=8)
+    block(p, DARK, (-0.0460, 0.0140, 0.0220), (0.0460, 0.0300, 0.0300), cut=0.002)                   # the guide the punches slide in; the paper's slot is under it
+    lathe(p, DARK, [(-0.051, 0.004), (0.051, 0.004)], centre=(0.029, 0.038), axis="x", n=8)
+    lever = [(0.036, 0.034), (0.036, 0.046), (0.006, 0.054), (-0.040, 0.070), (-0.060, 0.072), (-0.064, 0.067), (-0.040, 0.060), (-0.020, 0.038), (0.004, 0.036)]
     prism(p, RED, lever, -0.044, 0.044, bevel=0.002, plane="x")
     return p

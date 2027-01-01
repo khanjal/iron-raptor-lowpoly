@@ -44893,8 +44893,9 @@
     }
    },
    "traits": [
-    "blackout",
-    "power"
+    "jam",
+    "noisy",
+    "possess"
    ]
   },
   "GO_Printer_Desktop_01": {

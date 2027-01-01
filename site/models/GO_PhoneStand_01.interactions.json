@@ -21,7 +21,8 @@
   }
  },
  "traits": [
-  "blackout",
-  "power"
+  "jam",
+  "noisy",
+  "possess"
  ]
 }

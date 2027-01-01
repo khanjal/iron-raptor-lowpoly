@@ -78,8 +78,8 @@ def game_controller():
     x, y = -0.026, -0.004
     for w, d in ((0.0115, 0.0038), (0.0038, 0.0115)):
         block(p, BLACK, (x - w, y - d, top - 0.004), (x + w, y + d, top + (0.0042 if w > d else 0.0036)))
-    for dx, dy, colour in ((0.0, -0.0115, GREEN), (0.0115, 0.0, RED), (-0.0115, 0.0, CYAN), (0.0, 0.0115, AMBER)):
-        lathe(p, colour, [(top - 0.004, 0.0052), (top + 0.0032, 0.0052), (top + 0.0042, 0.0038)], centre=(0.050 + dx, 0.022 + dy), n=8)
+    for dx, dy in ((0.0, -0.0115), (0.0115, 0.0), (-0.0115, 0.0), (0.0, 0.0115)):                     # one color: four would be a maker's own set
+        lathe(p, GREY, [(top - 0.004, 0.0052), (top + 0.0032, 0.0052), (top + 0.0042, 0.0038)], centre=(0.050 + dx, 0.022 + dy), n=8)
     lathe(p, COLD, [(top - 0.003, 0.0062), (top + 0.0016, 0.0056)], centre=(0.0, 0.030), n=10)
     for s in (-1, 1):
         lathe(p, BLACK, [(top - 0.003, 0.0028), (top + 0.0014, 0.0028)], centre=(s * 0.014, 0.018), n=6)
@@ -99,8 +99,8 @@ def phone_stand():
         prism(p, BLACK, rrect(0, 0.0795, 0.072, 0.147, 0.010), -0.0045, 0.0045, bevel=0.0012, plane="y")
         paint(p, BLACK, [("navy", rrect(0, 0.0795, 0.065, 0.140, 0.008))], where=lambda c: c.y < -0.004)
         paint(p, "navy", _clock(0.0, 0.118, 0.0092, 0.019, WHITE) + [(GREEN, [(-0.020, 0.058), (0.012, 0.058), (0.012, 0.064), (-0.020, 0.064)]),
-                                                                    (GREY, [(0.012, 0.058), (0.020, 0.058), (0.020, 0.064), (0.012, 0.064)])])
-    lit(p, "Screen", (0, -0.03, 0.09), colour="cool", reach=0.5)
+                                                                    ("fur_grey", [(0.012, 0.058), (0.020, 0.058), (0.020, 0.064), (0.012, 0.064)])])
+    lit(p, "Screen", (0, -0.03, 0.09), colour="cool", reach=0.5, traits=("possess", "jam", "noisy"))
     return p
 
 

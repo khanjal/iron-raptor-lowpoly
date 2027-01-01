@@ -55878,8 +55878,8 @@
    "triangles": 106,
    "size": [
     0.1,
-    0.058,
-    0.058
+    0.053,
+    0.046
    ],
    "glb": "models/GO_CardHolder_01.glb",
    "thumb": "thumbs/GO_CardHolder_01.png",
@@ -56206,6 +56206,11 @@
      "part": "Sticks",
      "swatch": 3,
      "hex": "#4A525A"
+    },
+    {
+     "part": "Buttons",
+     "swatch": 129,
+     "hex": "#B8BBBE"
     }
    ],
    "paints": [
@@ -56263,7 +56268,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 384,
+   "triangles": 340,
    "size": [
     0.12,
     0.072,
@@ -57047,7 +57052,8 @@
      "hex": "#2E2E32",
      "swap": {
       "65": "#2E2E32",
-      "63": "#4A525A"
+      "63": "#4A525A",
+      "7": "#B8BBBE"
      }
     },
     {
@@ -57948,9 +57954,14 @@
      "hex": "#1B1B1E"
     },
     {
-     "part": "Dial and bands",
+     "part": "Dial and rings",
      "swatch": 2,
      "hex": "#A9B4BC"
+    },
+    {
+     "part": "Head bands",
+     "swatch": 15,
+     "hex": "#2E2E32"
     }
    ],
    "paints": [
@@ -63304,7 +63315,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 808,
+   "triangles": 820,
    "size": [
     0.274,
     0.356,

@@ -6,7 +6,7 @@ Already in the library and not repeated: the office keyboard, the plain mugs, th
 
 ## Limits
 
-At most 1,000 triangles; at most 350 x 300 x 500 mm (the desk mat may be wider); origin at the centre of the base, front to -Y, nothing below the floor; palette materials only; no maker's marks or text, apart from the time on the clock and the phone.
+At most 1,000 triangles; at most 350 x 300 x 500 mm (the desk mat may be wider); origin at the centre of the footprint, front to -Y, nothing below the floor; palette materials only; no maker's marks or text, apart from the time on the clock and the phone.
 
 ## Sizes looked up
 
@@ -17,7 +17,7 @@ At most 1,000 triangles; at most 350 x 300 x 500 mm (the desk mat may be wider);
 | Key pitch | 19.05 mm | hlplanet.com |
 | Banker's lamp | 356 mm high, 152 mm foot, 267 mm shade | lampsplus.com |
 | Vertical mouse | 120 x 79 x 78.5 mm | logitech.com |
-| Ring light | 254 mm ring on a 305 mm table stand | cadaudio.com; made smaller here to stay under 500 mm |
+| Ring light | 254 mm ring on a 305 mm table stand | cadaudio.com; the ring is full size, the stand shorter to stay under 500 mm |
 
 Every other size is a typical value, not looked up one by one. No other artist's low-poly models were looked at.
 
@@ -33,7 +33,7 @@ Every other size is a typical value, not looked up one by one. No other artist's
 | Lamps | Architect: sprung paired arms and a cone. Banker: a half-round green glass trough, white inside, brass and a pull chain. Bar: a thin head. Mushroom: a dome lit from below |
 | Fan | Blades pitched the same way inside a wire guard, the motor behind, buttons on the foot |
 | Cups | Hollow, with a drink in them or a lid; the handle on the right |
-| Stationery | The pads' top sheet curls; the folders' tabs step across; the hole punch has two posts under the lever |
+| Stationery | The pads' top sheet curls; the folders' tabs are staggered; the hole punch takes the paper at the back under its axle, the lever comes forward (from memory, no reference found) |
 
 Colors come from the palette by name; nothing was added to it. Color options per part are in `tools/catalog_desk.py`.
 
@@ -44,12 +44,12 @@ Width x depth x height in mm.
 | Model | Name | Size | Triangles |
 |---|---|---|---|
 | `GO_DeskFan_01` | Desk fan | 173 x 144 x 277 | 988 |
-| `GO_CardHolder_01` | Business card holder | 100 x 58 x 58 | 106 |
+| `GO_CardHolder_01` | Business card holder | 100 x 46 x 53 | 106 |
 | `GO_DeskClock_01` | Digital desk clock | 160 x 60 x 72 | 270 |
 | `GO_MacroPad_01` | Stream control pad | 120 x 95 x 73 | 436 |
 | `GO_FileSorter_01` | File sorter with folders | 230 x 170 x 217 | 492 |
 | `GO_GameController_01` | Game controller | 166 x 110 x 50 | 952 |
-| `GO_HolePunch_01` | Hole punch | 120 x 109 x 72 | 384 |
+| `GO_HolePunch_01` | Hole punch | 120 x 109 x 72 | 340 |
 | `GO_Nameplate_01` | Desk nameplate, blank | 256 x 60 x 58 | 128 |
 | `GO_DeskOrganizer_01` | Desk organizer | 210 x 110 x 148 | 602 |
 | `GO_PenStand_01` | Pen on a desk base | 130 x 111 x 163 | 316 |
@@ -81,7 +81,7 @@ Width x depth x height in mm.
 | `GO_LightPanel_01` | Light panel on a stand | 292 x 148 x 406 | 632 |
 | `GO_RingLight_01` | Ring light on a stand | 254 x 152 x 479 | 992 |
 | `GO_Lamp_Architect_01` | Architect's lamp | 152 x 283 x 455 | 968 |
-| `GO_Lamp_Banker_01` | Banker's lamp | 274 x 150 x 356 | 808 |
+| `GO_Lamp_Banker_01` | Banker's lamp | 274 x 150 x 356 | 820 |
 | `GO_Lamp_Bar_01` | Slim LED desk lamp | 150 x 267 x 397 | 290 |
 | `GO_Lamp_Mushroom_01` | Mushroom lamp | 220 x 217 x 256 | 664 |
 
@@ -89,5 +89,6 @@ Width x depth x height in mm.
 
 - No cables, as on the library's other desk electronics.
 - No moving parts. A turning fan and folding lamps would be the first to add.
+- The footprint includes what reaches out, so the foot itself stands off the origin on the architect's lamp (60 mm back), the bar lamp (65 mm back), the boom microphone (62 mm right, 36 mm back) and the ring light.
 - Cups keep their origin on the axis of the cup, so the handle makes them stand off centre.
 - Checked by `tests/test_desk_gear.py` and by eye in the site's viewer. Not opened in a game engine.

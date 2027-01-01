@@ -9,6 +9,7 @@ LAMP, CAMERA_LIGHT, MUG, DESK = "decor/lighting/desk-lamp", "decor/lighting/came
 BLACK, DARK, RUBBER, WHITE, GREY, RED, NAVY = "black", "metal_dark", "rubber", "paint_white", "office_grey", "cloth_red", "navy"
 BLUE, GREEN, TEAL, PINK, MUSTARD, CREAM, WOOD, WALNUT = ("fabric_blue", "fabric_green", "trailer_teal", "fabric_pink", "fabric_mustard", "horn_cream",
                                                         "wood_light", "wood_dark")
+ACCENT_KEYS = "Accent keys"
 GALV, VIOLET, ORANGE, BRASS = "metal_galv", "alien_violet", "basket_orange", "gold"
 
 
@@ -71,11 +72,11 @@ def _paint(base, parts, **presets):
 _LAMP = {"Black": (BLACK,), "White": (WHITE,), "Teal": (TEAL,), "Yellow": ("paint_yellow",)}
 
 PAINTS_DESK = {
-    "GO_Keyboard_Mechanical_01": _paint("Charcoal", {"Case": DARK, "Keys": RUBBER, "Accent keys": RED, "Knob": GALV},
+    "GO_Keyboard_Mechanical_01": _paint("Charcoal", {"Case": DARK, "Keys": RUBBER, ACCENT_KEYS: RED, "Knob": GALV},
                                         White=(WHITE, GREY, TEAL), Navy=(NAVY, BLUE, MUSTARD), Pink=(PINK, WHITE, VIOLET)),
-    "GO_Keyboard_Compact_01": _paint("Cream and blue", {"Case": WHITE, "Letter keys": CREAM, "Side keys": BLUE, "Accent keys": MUSTARD},
+    "GO_Keyboard_Compact_01": _paint("Cream and blue", {"Case": WHITE, "Letter keys": CREAM, "Side keys": BLUE, ACCENT_KEYS: MUSTARD},
                                      Charcoal=(DARK, GREY, RUBBER, ORANGE), Green=(WHITE, CREAM, GREEN, ORANGE), Pink=(PINK, WHITE, CREAM, VIOLET)),
-    "GO_Keyboard_Split_01": _paint("Charcoal", {"Case": DARK, "Keys": RUBBER, "Accent keys": RED, "Lead": BLACK},
+    "GO_Keyboard_Split_01": _paint("Charcoal", {"Case": DARK, "Keys": RUBBER, ACCENT_KEYS: RED, "Lead": BLACK},
                                    White=(WHITE, GREY, BLUE), Walnut=(WALNUT, CREAM, GREEN)),
     "GO_Keyboard_Typewriter_01": _paint("Dark wood", {"Wooden case": WALNUT, "Key bed": DARK, "Keys": CREAM, "Roller": GALV, "Roller knobs": BLACK},
                                         Light_wood=(WOOD, WHITE, BLACK), Green=("book_green", BLACK, CREAM), Pink=(PINK, DARK, WHITE)),
@@ -88,7 +89,7 @@ PAINTS_DESK = {
     "GO_DeskMat_01": _paint("Night blue", {"Sky": NAVY, "Far mountains": BLUE, "Near mountains": "siding_blue", "Sun": MUSTARD, "Mouse": WHITE},
                             Sunset=("terracotta", "fabric_red", "book_red", "lemon", DARK), Forest=("siding_green", GREEN, "roof_green", CREAM),
                             Gray=(DARK, "fabric_grey", GREY, WHITE)),
-    "GO_MousePad_01": _paint("Gray", {"Mat": "fabric_grey", "Wrist rest": BLUE, "Edge": BLACK}, Black=(RUBBER, DARK), Pink=(PINK, WHITE), Green=(GREEN, WHITE)),
+    "GO_MousePad_01": _paint("Gray", {"Mat": "fabric_grey", "Wrist rest": BLUE, "Edge": BLACK}, Black=(RUBBER, DARK, GREY), Pink=(PINK, WHITE), Green=(GREEN, WHITE)),
     "GO_Speakers_Pair_01": _paint("Light wood", {"Cabinets": WOOD, "Fronts": BLACK, "Cones": DARK, "Dust caps": "copper", "Rings and feet": RUBBER},
                                   Walnut=(WALNUT,), White=(WHITE, GREY), Black=(DARK,), Teal=(TEAL, CREAM)),
     "GO_Soundbar_01": _paint("Gray", {"Case": DARK, "Speaker cloth": "fabric_grey", "End caps": BLACK, "Touch keys": GREY, "Feet": RUBBER},
@@ -99,7 +100,7 @@ PAINTS_DESK = {
                                    White=(WOOD, WHITE, GREY), Teal=(WOOD, TEAL, CREAM), Red=(None, RED, RUBBER)),
     "GO_HeadphoneStand_02": _paint("White", {"Stand": DARK, "Headset shells": WHITE, "Cushions and microphone": BLACK, "Sliders": GALV},
                                    Black=(DARK, RUBBER), Pink=(WHITE, PINK, GREY), Blue=(None, "truck_blue")),
-    "GO_Microphone_Desk_01": _paint("Charcoal", {"Body": DARK, "Mesh head": GREY, "Foot and fork": BLACK, "Dial and bands": GALV},
+    "GO_Microphone_Desk_01": _paint("Charcoal", {"Body": DARK, "Mesh head": GREY, "Foot and fork": BLACK, "Dial and rings": GALV, "Head bands": RUBBER},
                                     White=(WHITE, GREY, WHITE), Blue=("truck_blue",), Teal=(TEAL, CREAM, DARK)),
     "GO_Microphone_Boom_01": _paint("Charcoal", {"Arm and microphone": DARK, "Mesh head": GREY, "Foot and screen ring": BLACK, "Band": BRASS,
                                                  "Pop screen": RUBBER},
@@ -116,7 +117,7 @@ PAINTS_DESK = {
     "GO_Webcam_01": _paint("Black", {"Camera": BLACK, "Tripod": DARK, "Lens ring and neck": GALV, "Lens": "screen", "Tripod feet": RUBBER},
                            White=(WHITE, GREY), Blue=("truck_blue",)),
     "GO_MacroPad_01": _paint("Black", {"Case": BLACK, "Keys": RUBBER, "Stand": DARK}, White=(WHITE, DARK, GREY)),
-    "GO_GameController_01": _paint("White", {"Body": WHITE, "Cross pad and triggers": BLACK, "Sticks": DARK}, Black=(RUBBER, DARK), Red=(RED,), Blue=("truck_blue",),
+    "GO_GameController_01": _paint("White", {"Body": WHITE, "Cross pad and triggers": BLACK, "Sticks": DARK, "Buttons": GREY}, Black=(RUBBER, DARK), Red=(RED,), Blue=("truck_blue",),
                                    Purple=(VIOLET,)),
     "GO_PhoneStand_01": _paint("Gray", {"Stand": GREY, "Phone": BLACK, "Screen": NAVY, "Clock figures": WHITE}, Black=(DARK,), Pink=(PINK, WHITE, VIOLET)),
     "GO_DeskClock_01": _paint("Dark wood", {"Wooden case": WALNUT, "Display": BLACK, "Buttons": GALV}, Light_wood=(WOOD,), White=(WHITE,), Black=(DARK,)),

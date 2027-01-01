@@ -53,7 +53,7 @@ def keyboard_compact():
 
 def _half_board(p, side):
     """One half of a split board about its own middle; side -1 is the left half, its thumb keys at its inner front corner."""
-    outline = [(-0.062, -0.030), (0.020, -0.030), (0.030, -0.058), (0.066, -0.046), (0.062, 0.044), (0.020, 0.052), (-0.022, 0.050), (-0.062, 0.040)]
+    outline = [(-0.062, -0.040), (0.020, -0.040), (0.030, -0.058), (0.066, -0.046), (0.062, 0.044), (0.020, 0.052), (-0.022, 0.050), (-0.062, 0.040)]
     outline = [(-side * x, y) for x, y in outline]
     prism(p, CASE, outline, 0.0, 0.014, bevel=0.002)
     lifts = (0.0, 0.0, 0.004, 0.009, 0.006, 0.002)
