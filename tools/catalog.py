@@ -2198,3 +2198,12 @@ BUILD.update(catalog_rescue.BUILD_RESCUE)
 PAINTS.update(catalog_rescue.PAINTS_RESCUE)
 for _id, _r in catalog_rescue.ASSETS_RESCUE.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
+
+# ===== Buildings of a city street (tools/catalog_buildings.py) ========================================================
+import catalog_buildings  # noqa: E402
+
+BUILD.update(catalog_buildings.BUILD_BUILDINGS)
+PAINTS.update(catalog_buildings.PAINTS_BUILDINGS)
+for _id, _r in catalog_buildings.ASSETS_BUILDINGS.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])

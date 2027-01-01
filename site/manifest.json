@@ -15740,6 +15740,738 @@
    ]
   },
   {
+   "id": "GB_GlassFlats_01",
+   "name": "Glass apartment tower",
+   "type": "building/city/apartments",
+   "tags": [
+    "as-built",
+    "balconies",
+    "building",
+    "city",
+    "condo",
+    "dark",
+    "exterior",
+    "flats",
+    "gray",
+    "grey",
+    "home",
+    "modern",
+    "new",
+    "shell",
+    "skyscraper",
+    "usa"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2950,
+   "size": [
+    21.7,
+    91.2,
+    23.35
+   ],
+   "glb": "models/GB_GlassFlats_01.glb",
+   "thumb": "thumbs/GB_GlassFlats_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#E6E2D6",
+     "swap": {}
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "6": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Dark",
+     "hex": "#5C6066",
+     "swap": {
+      "6": "#5C6066"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_PrewarApartments_01",
+   "name": "Prewar apartment house",
+   "type": "building/city/apartments",
+   "tags": [
+    "1920s",
+    "as-built",
+    "brick",
+    "building",
+    "city",
+    "exterior",
+    "flats",
+    "gray",
+    "grey",
+    "home",
+    "new",
+    "red",
+    "shell",
+    "tan",
+    "usa",
+    "water-tower"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 3338,
+   "size": [
+    22.2,
+    53.8,
+    24.5
+   ],
+   "glb": "models/GB_PrewarApartments_01.glb",
+   "thumb": "thumbs/GB_PrewarApartments_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#7A5A44",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#A8553F",
+     "swap": {
+      "58": "#A8553F"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "58": "#B79A6A"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "58": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_Tenement_01",
+   "name": "Tenement with fire escape",
+   "type": "building/city/apartments",
+   "tags": [
+    "as-built",
+    "brick",
+    "brown",
+    "building",
+    "city",
+    "cream",
+    "exterior",
+    "flats",
+    "home",
+    "new",
+    "shell",
+    "shops",
+    "tan",
+    "usa",
+    "walk-up"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1586,
+   "size": [
+    8.1,
+    20.1,
+    20.63
+   ],
+   "glb": "models/GB_Tenement_01.glb",
+   "thumb": "thumbs/GB_Tenement_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 67,
+     "hex": "#A8553F"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#A8553F",
+     "swap": {}
+    },
+    {
+     "name": "Brown",
+     "hex": "#7A5A44",
+     "swap": {
+      "67": "#7A5A44"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "67": "#B79A6A"
+     }
+    },
+    {
+     "name": "Cream",
+     "hex": "#E9DCC0",
+     "swap": {
+      "67": "#E9DCC0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_WhiteBrickFlats_01",
+   "name": "White-brick apartment house",
+   "type": "building/city/apartments",
+   "tags": [
+    "1960s",
+    "as-built",
+    "balconies",
+    "building",
+    "city",
+    "exterior",
+    "flats",
+    "gray",
+    "grey",
+    "home",
+    "new",
+    "red",
+    "shell",
+    "tan",
+    "usa"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2348,
+   "size": [
+    25.1,
+    58.8,
+    19.85
+   ],
+   "glb": "models/GB_WhiteBrickFlats_01.glb",
+   "thumb": "thumbs/GB_WhiteBrickFlats_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 59,
+     "hex": "#EDEDE8"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#EDEDE8",
+     "swap": {}
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "59": "#B79A6A"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#A8553F",
+     "swap": {
+      "59": "#A8553F"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "59": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_CornerBank_01",
+   "name": "Stone corner bank",
+   "type": "building/city/bank",
+   "tags": [
+    "as-built",
+    "building",
+    "city",
+    "classical",
+    "columns",
+    "exterior",
+    "gray",
+    "grey",
+    "money",
+    "new",
+    "shell",
+    "usa",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1814,
+   "size": [
+    20.25,
+    16.2,
+    21.3
+   ],
+   "glb": "models/GB_CornerBank_01.glb",
+   "thumb": "thumbs/GB_CornerBank_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 93,
+     "hex": "#D9CDB5"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#D9CDB5",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "93": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "93": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_CastIronLoft_01",
+   "name": "Cast-iron loft",
+   "type": "building/city/loft",
+   "tags": [
+    "as-built",
+    "building",
+    "city",
+    "columns",
+    "exterior",
+    "gray",
+    "grey",
+    "new",
+    "shell",
+    "tan",
+    "usa",
+    "warehouse",
+    "water-tower",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1826,
+   "size": [
+    15.1,
+    29.7,
+    25.05
+   ],
+   "glb": "models/GB_CastIronLoft_01.glb",
+   "thumb": "thumbs/GB_CastIronLoft_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#E9DCC0",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "33": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "33": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "33": "#B79A6A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_ParkingGarage_01",
+   "name": "Parking garage",
+   "type": "building/city/parking-garage",
+   "tags": [
+    "as-built",
+    "building",
+    "cars",
+    "city",
+    "concrete",
+    "deck",
+    "exterior",
+    "gray",
+    "grey",
+    "new",
+    "ramp",
+    "shell",
+    "usa",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 892,
+   "size": [
+    30.47,
+    15.6,
+    21.52
+   ],
+   "glb": "models/GB_ParkingGarage_01.glb",
+   "thumb": "thumbs/GB_ParkingGarage_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 17,
+     "hex": "#E8DDBE"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#E8DDBE",
+     "swap": {}
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "17": "#B8BBBE"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "17": "#F2F2EE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_Brownstone_01",
+   "name": "Brownstone rowhouse",
+   "type": "building/city/rowhouse",
+   "tags": [
+    "as-built",
+    "brown",
+    "building",
+    "city",
+    "cream",
+    "exterior",
+    "gray",
+    "grey",
+    "home",
+    "house",
+    "new",
+    "red",
+    "shell",
+    "stone",
+    "stoop",
+    "townhouse",
+    "usa"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 826,
+   "size": [
+    6.1,
+    14.7,
+    14.25
+   ],
+   "glb": "models/GB_Brownstone_01.glb",
+   "thumb": "thumbs/GB_Brownstone_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#7A5A44",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#A8553F",
+     "swap": {
+      "58": "#A8553F"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "58": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Cream",
+     "hex": "#E9DCC0",
+     "swap": {
+      "58": "#E9DCC0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_GlassSlab_01",
+   "name": "Glass office slab",
+   "type": "building/city/tower",
+   "tags": [
+    "1950s",
+    "as-built",
+    "bronze",
+    "building",
+    "city",
+    "curtain-wall",
+    "exterior",
+    "gray",
+    "grey",
+    "modern",
+    "new",
+    "office",
+    "shell",
+    "skyscraper",
+    "usa",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 3092,
+   "size": [
+    30.5,
+    121.0,
+    25.5
+   ],
+   "glb": "models/GB_GlassSlab_01.glb",
+   "thumb": "thumbs/GB_GlassSlab_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 130,
+     "hex": "#5C6066"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#5C6066",
+     "swap": {}
+    },
+    {
+     "name": "Bronze",
+     "hex": "#4A3322",
+     "swap": {
+      "130": "#4A3322"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "130": "#B8BBBE"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "130": "#F2F2EE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_SteppedTower_01",
+   "name": "Stepped tower",
+   "type": "building/city/tower",
+   "tags": [
+    "1920s",
+    "art-deco",
+    "as-built",
+    "brown",
+    "building",
+    "city",
+    "exterior",
+    "gray",
+    "grey",
+    "new",
+    "office",
+    "setback",
+    "shell",
+    "skyscraper",
+    "spire",
+    "tan",
+    "usa"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 3374,
+   "size": [
+    30.7,
+    110.05,
+    30.7
+   ],
+   "glb": "models/GB_SteppedTower_01.glb",
+   "thumb": "thumbs/GB_SteppedTower_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 60,
+     "hex": "#D9C9A8"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#D9C9A8",
+     "swap": {}
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "60": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "60": "#B79A6A"
+     }
+    },
+    {
+     "name": "Brown",
+     "hex": "#7A5A44",
+     "swap": {
+      "60": "#7A5A44"
+     }
+    }
+   ]
+  },
+  {
    "id": "GB_Hospital_01",
    "name": "Community hospital",
    "type": "building/civic/hospital",
@@ -38007,6 +38739,2943 @@
    ]
   },
   {
+   "id": "GB_CasinoCrescent_01",
+   "name": "Curved casino resort",
+   "type": "building/las-vegas/casino",
+   "tags": [
+    "as-built",
+    "building",
+    "city",
+    "desert",
+    "exterior",
+    "gambling",
+    "gray",
+    "grey",
+    "hotel",
+    "las-vegas",
+    "new",
+    "pink",
+    "resort",
+    "shell",
+    "skyscraper",
+    "strip",
+    "tan",
+    "usa"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 4498,
+   "size": [
+    74.5,
+    123.4,
+    52.35
+   ],
+   "glb": "models/GB_CasinoCrescent_01.glb",
+   "thumb": "thumbs/GB_CasinoCrescent_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 104,
+     "hex": "#F0EFE8"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#F0EFE8",
+     "swap": {}
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "104": "#B79A6A"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "104": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#EFB3AC",
+     "swap": {
+      "104": "#EFB3AC"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_CasinoTriTower_01",
+   "name": "Three-winged casino hotel",
+   "type": "building/las-vegas/casino",
+   "tags": [
+    "1990s",
+    "as-built",
+    "building",
+    "city",
+    "desert",
+    "exterior",
+    "gambling",
+    "hotel",
+    "las-vegas",
+    "new",
+    "pink",
+    "resort",
+    "shell",
+    "skyscraper",
+    "strip",
+    "tan",
+    "usa",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 4617,
+   "size": [
+    63.861,
+    102.1,
+    58.361
+   ],
+   "glb": "models/GB_CasinoTriTower_01.glb",
+   "thumb": "thumbs/GB_CasinoTriTower_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 60,
+     "hex": "#D9C9A8"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#D9C9A8",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "60": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#EFB3AC",
+     "swap": {
+      "60": "#EFB3AC"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "60": "#B79A6A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_NeonCasino_01",
+   "name": "Downtown neon casino",
+   "type": "building/las-vegas/casino",
+   "tags": [
+    "as-built",
+    "building",
+    "city",
+    "dark",
+    "desert",
+    "exterior",
+    "gambling",
+    "las-vegas",
+    "lights",
+    "neon",
+    "new",
+    "old",
+    "shell",
+    "sign",
+    "tan",
+    "usa"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1946,
+   "size": [
+    22.4,
+    27.3,
+    29.35
+   ],
+   "glb": "models/GB_NeonCasino_01.glb",
+   "thumb": "thumbs/GB_NeonCasino_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 28,
+     "hex": "#A8453A"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#A8453A",
+     "swap": {}
+    },
+    {
+     "name": "Dark",
+     "hex": "#5C6066",
+     "swap": {
+      "28": "#5C6066"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "28": "#B79A6A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_WeddingChapel_01",
+   "name": "Roadside wedding chapel",
+   "type": "building/las-vegas/chapel",
+   "tags": [
+    "as-built",
+    "belfry",
+    "blue",
+    "building",
+    "church",
+    "city",
+    "desert",
+    "exterior",
+    "heart",
+    "las-vegas",
+    "neon",
+    "new",
+    "pink",
+    "shell",
+    "usa"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 956,
+   "size": [
+    9.1,
+    11.8,
+    13.375
+   ],
+   "glb": "models/GB_WeddingChapel_01.glb",
+   "thumb": "thumbs/GB_WeddingChapel_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 104,
+     "hex": "#F0EFE8"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#F0EFE8",
+     "swap": {}
+    },
+    {
+     "name": "Pink",
+     "hex": "#EFB3AC",
+     "swap": {
+      "104": "#EFB3AC"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#8FAEC4",
+     "swap": {
+      "104": "#8FAEC4"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_DesertMotel_01",
+   "name": "Desert motel with sign",
+   "type": "building/las-vegas/motel",
+   "tags": [
+    "1950s",
+    "as-built",
+    "building",
+    "city",
+    "desert",
+    "exterior",
+    "googie",
+    "hotel",
+    "las-vegas",
+    "neon",
+    "new",
+    "pink",
+    "roadside",
+    "shell",
+    "usa",
+    "white",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1364,
+   "size": [
+    33.8,
+    12.646,
+    17.5
+   ],
+   "glb": "models/GB_DesertMotel_01.glb",
+   "thumb": "thumbs/GB_DesertMotel_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 71,
+     "hex": "#7FB3C8"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#7FB3C8",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "71": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#EFB3AC",
+     "swap": {
+      "71": "#EFB3AC"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E3CF8A",
+     "swap": {
+      "71": "#E3CF8A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_StripSign_01",
+   "name": "Casino pylon sign",
+   "type": "building/las-vegas/sign",
+   "tags": [
+    "as-built",
+    "billboard",
+    "building",
+    "city",
+    "dark",
+    "desert",
+    "exterior",
+    "las-vegas",
+    "neon",
+    "new",
+    "screen",
+    "shell",
+    "strip",
+    "usa",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 852,
+   "size": [
+    10.2,
+    33.2,
+    4.2
+   ],
+   "glb": "models/GB_StripSign_01.glb",
+   "thumb": "thumbs/GB_StripSign_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#D4AF37",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "27": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Dark",
+     "hex": "#5C6066",
+     "swap": {
+      "27": "#5C6066"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_LondonMansionBlock_01",
+   "name": "Red-brick mansion block",
+   "type": "building/london/apartments",
+   "tags": [
+    "1900s",
+    "as-built",
+    "brown",
+    "building",
+    "city",
+    "england",
+    "europe",
+    "exterior",
+    "flats",
+    "gables",
+    "home",
+    "london",
+    "new",
+    "shell",
+    "tan"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2542,
+   "size": [
+    20.4,
+    23.85,
+    15.45
+   ],
+   "glb": "models/GB_LondonMansionBlock_01.glb",
+   "thumb": "thumbs/GB_LondonMansionBlock_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 28,
+     "hex": "#A8453A"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#A8453A",
+     "swap": {}
+    },
+    {
+     "name": "Brown",
+     "hex": "#7A5A44",
+     "swap": {
+      "28": "#7A5A44"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "28": "#B79A6A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_CornerPub_01",
+   "name": "Corner pub",
+   "type": "building/london/pub",
+   "tags": [
+    "as-built",
+    "bar",
+    "brown",
+    "building",
+    "city",
+    "england",
+    "europe",
+    "exterior",
+    "flowers",
+    "london",
+    "new",
+    "shell",
+    "sign",
+    "tan",
+    "tavern",
+    "victorian",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2261,
+   "size": [
+    11.67,
+    16.1,
+    12.55
+   ],
+   "glb": "models/GB_CornerPub_01.glb",
+   "thumb": "thumbs/GB_CornerPub_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 64,
+     "hex": "#9A3A38"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#9A3A38",
+     "swap": {}
+    },
+    {
+     "name": "Brown",
+     "hex": "#7A5A44",
+     "swap": {
+      "64": "#7A5A44"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "64": "#B79A6A"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "64": "#F2F2EE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_GeorgianTerrace_01",
+   "name": "Georgian terrace house",
+   "type": "building/london/terrace",
+   "tags": [
+    "1790s",
+    "as-built",
+    "brick",
+    "brown",
+    "building",
+    "city",
+    "england",
+    "europe",
+    "exterior",
+    "gray",
+    "grey",
+    "home",
+    "london",
+    "new",
+    "railings",
+    "red",
+    "shell",
+    "townhouse"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 886,
+   "size": [
+    6.5,
+    16.75,
+    12.7
+   ],
+   "glb": "models/GB_GeorgianTerrace_01.glb",
+   "thumb": "thumbs/GB_GeorgianTerrace_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 21,
+     "hex": "#B79A6A"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#B79A6A",
+     "swap": {}
+    },
+    {
+     "name": "Brown",
+     "hex": "#7A5A44",
+     "swap": {
+      "21": "#7A5A44"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#A8553F",
+     "swap": {
+      "21": "#A8553F"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "21": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_StuccoTerrace_01",
+   "name": "White stucco terrace house",
+   "type": "building/london/terrace",
+   "tags": [
+    "1850s",
+    "as-built",
+    "blue",
+    "building",
+    "city",
+    "columns",
+    "cream",
+    "england",
+    "europe",
+    "exterior",
+    "home",
+    "london",
+    "new",
+    "pink",
+    "porch",
+    "railings",
+    "shell",
+    "townhouse"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1436,
+   "size": [
+    7.5,
+    20.15,
+    15.85
+   ],
+   "glb": "models/GB_StuccoTerrace_01.glb",
+   "thumb": "thumbs/GB_StuccoTerrace_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 104,
+     "hex": "#F0EFE8"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#F0EFE8",
+     "swap": {}
+    },
+    {
+     "name": "Cream",
+     "hex": "#E9DCC0",
+     "swap": {
+      "104": "#E9DCC0"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#EFB3AC",
+     "swap": {
+      "104": "#EFB3AC"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#8FAEC4",
+     "swap": {
+      "104": "#8FAEC4"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_VictorianTerrace_01",
+   "name": "Victorian terrace house",
+   "type": "building/london/terrace",
+   "tags": [
+    "1880s",
+    "as-built",
+    "bay-window",
+    "brick",
+    "brown",
+    "building",
+    "city",
+    "england",
+    "europe",
+    "exterior",
+    "home",
+    "london",
+    "new",
+    "shell",
+    "tan"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 502,
+   "size": [
+    5.9,
+    11.15,
+    11.6
+   ],
+   "glb": "models/GB_VictorianTerrace_01.glb",
+   "thumb": "thumbs/GB_VictorianTerrace_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 67,
+     "hex": "#A8553F"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#A8553F",
+     "swap": {}
+    },
+    {
+     "name": "Brown",
+     "hex": "#7A5A44",
+     "swap": {
+      "67": "#7A5A44"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "67": "#B79A6A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_LondonGlassTower_01",
+   "name": "Leaning glass office tower",
+   "type": "building/london/tower",
+   "tags": [
+    "as-built",
+    "bracing",
+    "building",
+    "city",
+    "dark",
+    "england",
+    "europe",
+    "exterior",
+    "gray",
+    "grey",
+    "london",
+    "modern",
+    "new",
+    "office",
+    "shell",
+    "skyscraper"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2250,
+   "size": [
+    30.724,
+    142.0,
+    26.453
+   ],
+   "glb": "models/GB_LondonGlassTower_01.glb",
+   "thumb": "thumbs/GB_LondonGlassTower_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#E6E2D6",
+     "swap": {}
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "6": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Dark",
+     "hex": "#5C6066",
+     "swap": {
+      "6": "#5C6066"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_Bakery_01",
+   "name": "Bakery",
+   "type": "building/main-street/bakery",
+   "tags": [
+    "as-built",
+    "awning",
+    "bread",
+    "building",
+    "exterior",
+    "loaf",
+    "main-street",
+    "new",
+    "red",
+    "shell",
+    "shop",
+    "town",
+    "usa",
+    "white",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1346,
+   "size": [
+    7.1,
+    10.75,
+    14.41
+   ],
+   "glb": "models/GB_Bakery_01.glb",
+   "thumb": "thumbs/GB_Bakery_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#E9DCC0",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "33": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#A8553F",
+     "swap": {
+      "33": "#A8553F"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E3CF8A",
+     "swap": {
+      "33": "#E3CF8A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_TownBank_01",
+   "name": "Brick town bank",
+   "type": "building/main-street/bank",
+   "tags": [
+    "as-built",
+    "brown",
+    "building",
+    "clock",
+    "columns",
+    "exterior",
+    "gray",
+    "grey",
+    "main-street",
+    "money",
+    "new",
+    "shell",
+    "tan",
+    "town",
+    "usa"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1060,
+   "size": [
+    10.0,
+    9.2,
+    15.1
+   ],
+   "glb": "models/GB_TownBank_01.glb",
+   "thumb": "thumbs/GB_TownBank_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 4,
+     "hex": "#9A5A3A"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#9A5A3A",
+     "swap": {}
+    },
+    {
+     "name": "Brown",
+     "hex": "#7A5A44",
+     "swap": {
+      "4": "#7A5A44"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "4": "#B79A6A"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "4": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_Bookshop_01",
+   "name": "Bookshop",
+   "type": "building/main-street/bookshop",
+   "tags": [
+    "as-built",
+    "bay-window",
+    "books",
+    "brown",
+    "building",
+    "exterior",
+    "gray",
+    "grey",
+    "main-street",
+    "narrow",
+    "new",
+    "shell",
+    "shop",
+    "tan",
+    "town",
+    "usa"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 842,
+   "size": [
+    6.1,
+    12.2,
+    13.81
+   ],
+   "glb": "models/GB_Bookshop_01.glb",
+   "thumb": "thumbs/GB_Bookshop_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 28,
+     "hex": "#A8453A"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#A8453A",
+     "swap": {}
+    },
+    {
+     "name": "Brown",
+     "hex": "#7A5A44",
+     "swap": {
+      "28": "#7A5A44"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "28": "#B79A6A"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "28": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_WhiteChurch_01",
+   "name": "White church with steeple",
+   "type": "building/main-street/church",
+   "tags": [
+    "as-built",
+    "belfry",
+    "building",
+    "chapel",
+    "exterior",
+    "gray",
+    "grey",
+    "main-street",
+    "new",
+    "new-england",
+    "shell",
+    "spire",
+    "town",
+    "usa",
+    "wood",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1410,
+   "size": [
+    11.5,
+    26.2,
+    20.7
+   ],
+   "glb": "models/GB_WhiteChurch_01.glb",
+   "thumb": "thumbs/GB_WhiteChurch_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#F2F2EE",
+     "swap": {}
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "68": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E3CF8A",
+     "swap": {
+      "68": "#E3CF8A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_Cinema_01",
+   "name": "Small-town cinema",
+   "type": "building/main-street/cinema",
+   "tags": [
+    "1930s",
+    "art-deco",
+    "as-built",
+    "building",
+    "exterior",
+    "green",
+    "main-street",
+    "marquee",
+    "movie",
+    "neon",
+    "new",
+    "pink",
+    "shell",
+    "theater",
+    "town",
+    "usa",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1462,
+   "size": [
+    10.12,
+    12.6,
+    20.01
+   ],
+   "glb": "models/GB_Cinema_01.glb",
+   "thumb": "thumbs/GB_Cinema_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 85,
+     "hex": "#E3CF8A"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#E3CF8A",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "85": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#A8BDA0",
+     "swap": {
+      "85": "#A8BDA0"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#EFB3AC",
+     "swap": {
+      "85": "#EFB3AC"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_HardwareStore_01",
+   "name": "Hardware store",
+   "type": "building/main-street/hardware-store",
+   "tags": [
+    "as-built",
+    "brick",
+    "brown",
+    "building",
+    "exterior",
+    "gray",
+    "grey",
+    "hammer",
+    "main-street",
+    "new",
+    "shell",
+    "shop",
+    "tan",
+    "tools",
+    "town",
+    "usa"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 822,
+   "size": [
+    9.14,
+    9.6,
+    15.31
+   ],
+   "glb": "models/GB_HardwareStore_01.glb",
+   "thumb": "thumbs/GB_HardwareStore_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 67,
+     "hex": "#A8553F"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#A8553F",
+     "swap": {}
+    },
+    {
+     "name": "Brown",
+     "hex": "#7A5A44",
+     "swap": {
+      "67": "#7A5A44"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "67": "#B79A6A"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "67": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_CornerPharmacy_01",
+   "name": "Corner pharmacy",
+   "type": "building/main-street/pharmacy",
+   "tags": [
+    "as-built",
+    "awning",
+    "building",
+    "drugstore",
+    "exterior",
+    "green-cross",
+    "main-street",
+    "new",
+    "red",
+    "shell",
+    "shop",
+    "town",
+    "usa",
+    "white",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1447,
+   "size": [
+    11.15,
+    9.3,
+    14.15
+   ],
+   "glb": "models/GB_CornerPharmacy_01.glb",
+   "thumb": "thumbs/GB_CornerPharmacy_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 17,
+     "hex": "#E8DDBE"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#E8DDBE",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "17": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#A8553F",
+     "swap": {
+      "17": "#A8553F"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E3CF8A",
+     "swap": {
+      "17": "#E3CF8A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_PostOffice_01",
+   "name": "Post office",
+   "type": "building/main-street/post-office",
+   "tags": [
+    "as-built",
+    "building",
+    "civic",
+    "cupola",
+    "exterior",
+    "flag",
+    "mail",
+    "main-street",
+    "new",
+    "shell",
+    "tan",
+    "town",
+    "usa",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1126,
+   "size": [
+    11.0,
+    11.6,
+    13.865
+   ],
+   "glb": "models/GB_PostOffice_01.glb",
+   "thumb": "thumbs/GB_PostOffice_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 67,
+     "hex": "#A8553F"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#A8553F",
+     "swap": {}
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "67": "#B79A6A"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "67": "#F2F2EE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_MidtownHotel_01",
+   "name": "Brick hotel with roof sign",
+   "type": "building/new-york/hotel",
+   "tags": [
+    "1920s",
+    "as-built",
+    "building",
+    "canopy",
+    "city",
+    "exterior",
+    "gray",
+    "grey",
+    "neon",
+    "new",
+    "new-york",
+    "red",
+    "shell",
+    "tan",
+    "usa",
+    "water-tower"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2770,
+   "size": [
+    27.8,
+    57.4,
+    24.16
+   ],
+   "glb": "models/GB_MidtownHotel_01.glb",
+   "thumb": "thumbs/GB_MidtownHotel_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 94,
+     "hex": "#7B5A3C"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#7B5A3C",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#A8553F",
+     "swap": {
+      "94": "#A8553F"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "94": "#B79A6A"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "94": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_WedgeBlock_01",
+   "name": "Wedge-shaped office block",
+   "type": "building/new-york/office",
+   "tags": [
+    "1900s",
+    "as-built",
+    "brick",
+    "building",
+    "city",
+    "corner",
+    "cream",
+    "exterior",
+    "gray",
+    "grey",
+    "new",
+    "new-york",
+    "shell",
+    "tan",
+    "triangle",
+    "usa",
+    "water-tower"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2314,
+   "size": [
+    24.715,
+    47.6,
+    32.8
+   ],
+   "glb": "models/GB_WedgeBlock_01.glb",
+   "thumb": "thumbs/GB_WedgeBlock_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 67,
+     "hex": "#A8553F"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#A8553F",
+     "swap": {}
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "67": "#B79A6A"
+     }
+    },
+    {
+     "name": "Cream",
+     "hex": "#E9DCC0",
+     "swap": {
+      "67": "#E9DCC0"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "67": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_NeedleTower_01",
+   "name": "Needle apartment tower",
+   "type": "building/new-york/tower",
+   "tags": [
+    "as-built",
+    "building",
+    "city",
+    "condo",
+    "dark",
+    "exterior",
+    "home",
+    "modern",
+    "new",
+    "new-york",
+    "shell",
+    "skyscraper",
+    "tan",
+    "thin",
+    "usa",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 3336,
+   "size": [
+    22.1,
+    215.45,
+    20.1
+   ],
+   "glb": "models/GB_NeedleTower_01.glb",
+   "thumb": "thumbs/GB_NeedleTower_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 88,
+     "hex": "#9EA3A6"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#9EA3A6",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "88": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Dark",
+     "hex": "#5C6066",
+     "swap": {
+      "88": "#5C6066"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "88": "#B79A6A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_HaussmannBlock_01",
+   "name": "Stone apartment house with zinc roof",
+   "type": "building/paris/apartments",
+   "tags": [
+    "1860s",
+    "as-built",
+    "balcony",
+    "building",
+    "city",
+    "cream",
+    "europe",
+    "exterior",
+    "flats",
+    "france",
+    "gray",
+    "grey",
+    "haussmann",
+    "home",
+    "mansard",
+    "new",
+    "paris",
+    "shell",
+    "shops",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2756,
+   "size": [
+    16.04,
+    25.65,
+    14.8
+   ],
+   "glb": "models/GB_HaussmannBlock_01.glb",
+   "thumb": "thumbs/GB_HaussmannBlock_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 93,
+     "hex": "#D9CDB5"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#D9CDB5",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "93": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Cream",
+     "hex": "#E9DCC0",
+     "swap": {
+      "93": "#E9DCC0"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "93": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_HaussmannCorner_01",
+   "name": "Corner apartment house with dome and caf\u00e9",
+   "type": "building/paris/apartments",
+   "tags": [
+    "1860s",
+    "as-built",
+    "balcony",
+    "building",
+    "cafe",
+    "city",
+    "cream",
+    "europe",
+    "exterior",
+    "flats",
+    "france",
+    "gray",
+    "grey",
+    "haussmann",
+    "home",
+    "mansard",
+    "new",
+    "paris",
+    "shell",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 4883,
+   "size": [
+    19.52,
+    29.7,
+    19.52
+   ],
+   "glb": "models/GB_HaussmannCorner_01.glb",
+   "thumb": "thumbs/GB_HaussmannCorner_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 93,
+     "hex": "#D9CDB5"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#D9CDB5",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "93": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Cream",
+     "hex": "#E9DCC0",
+     "swap": {
+      "93": "#E9DCC0"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "93": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_ParisModernFlats_01",
+   "name": "Round-cornered white flats",
+   "type": "building/paris/apartments",
+   "tags": [
+    "1930s",
+    "art-deco",
+    "as-built",
+    "balcony",
+    "building",
+    "city",
+    "cream",
+    "europe",
+    "exterior",
+    "france",
+    "gray",
+    "grey",
+    "home",
+    "new",
+    "paris",
+    "shell",
+    "streamline",
+    "tan"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2736,
+   "size": [
+    16.5,
+    24.8,
+    13.75
+   ],
+   "glb": "models/GB_ParisModernFlats_01.glb",
+   "thumb": "thumbs/GB_ParisModernFlats_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 59,
+     "hex": "#EDEDE8"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#EDEDE8",
+     "swap": {}
+    },
+    {
+     "name": "Cream",
+     "hex": "#E9DCC0",
+     "swap": {
+      "59": "#E9DCC0"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "59": "#B79A6A"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "59": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_OldParisHouse_01",
+   "name": "Old plaster house with shutters",
+   "type": "building/paris/house",
+   "tags": [
+    "1700s",
+    "as-built",
+    "building",
+    "chimneys",
+    "city",
+    "cream",
+    "europe",
+    "exterior",
+    "france",
+    "home",
+    "narrow",
+    "new",
+    "paris",
+    "pink",
+    "shell",
+    "shop",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 822,
+   "size": [
+    6.7,
+    21.65,
+    11.23
+   ],
+   "glb": "models/GB_OldParisHouse_01.glb",
+   "thumb": "thumbs/GB_OldParisHouse_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 108,
+     "hex": "#F2EBDD"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#F2EBDD",
+     "swap": {}
+    },
+    {
+     "name": "Cream",
+     "hex": "#E9DCC0",
+     "swap": {
+      "108": "#E9DCC0"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#EFB3AC",
+     "swap": {
+      "108": "#EFB3AC"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E3CF8A",
+     "swap": {
+      "108": "#E3CF8A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_BayFlats_01",
+   "name": "Corner flats with bay windows",
+   "type": "building/san-francisco/apartments",
+   "tags": [
+    "as-built",
+    "blue",
+    "building",
+    "city",
+    "edwardian",
+    "exterior",
+    "flats",
+    "home",
+    "new",
+    "san-francisco",
+    "shell",
+    "store",
+    "usa",
+    "white",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2623,
+   "size": [
+    15.2,
+    15.7,
+    17.2
+   ],
+   "glb": "models/GB_BayFlats_01.glb",
+   "thumb": "thumbs/GB_BayFlats_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 93,
+     "hex": "#D9CDB5"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#D9CDB5",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "93": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#8FAEC4",
+     "swap": {
+      "93": "#8FAEC4"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E3CF8A",
+     "swap": {
+      "93": "#E3CF8A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_PaintedItalianate_01",
+   "name": "Painted house with slanted bay",
+   "type": "building/san-francisco/house",
+   "tags": [
+    "as-built",
+    "building",
+    "city",
+    "exterior",
+    "green",
+    "home",
+    "italianate",
+    "new",
+    "painted-lady",
+    "pink",
+    "san-francisco",
+    "shell",
+    "steps",
+    "usa",
+    "victorian",
+    "white",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1038,
+   "size": [
+    7.817,
+    12.4,
+    15.34
+   ],
+   "glb": "models/GB_PaintedItalianate_01.glb",
+   "thumb": "thumbs/GB_PaintedItalianate_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 86,
+     "hex": "#8FAEC4"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#8FAEC4",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "86": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#A8BDA0",
+     "swap": {
+      "86": "#A8BDA0"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E3CF8A",
+     "swap": {
+      "86": "#E3CF8A"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#EFB3AC",
+     "swap": {
+      "86": "#EFB3AC"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_PaintedQueenAnne_01",
+   "name": "Painted house with gable",
+   "type": "building/san-francisco/house",
+   "tags": [
+    "as-built",
+    "blue",
+    "building",
+    "city",
+    "exterior",
+    "green",
+    "home",
+    "new",
+    "painted-lady",
+    "pink",
+    "queen-anne",
+    "san-francisco",
+    "shell",
+    "steps",
+    "usa",
+    "victorian",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 889,
+   "size": [
+    8.1,
+    13.2,
+    15.49
+   ],
+   "glb": "models/GB_PaintedQueenAnne_01.glb",
+   "thumb": "thumbs/GB_PaintedQueenAnne_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 85,
+     "hex": "#E3CF8A"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#E3CF8A",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "85": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#8FAEC4",
+     "swap": {
+      "85": "#8FAEC4"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#A8BDA0",
+     "swap": {
+      "85": "#A8BDA0"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#EFB3AC",
+     "swap": {
+      "85": "#EFB3AC"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_StickHouse_01",
+   "name": "Painted house with square bay",
+   "type": "building/san-francisco/house",
+   "tags": [
+    "as-built",
+    "blue",
+    "building",
+    "city",
+    "exterior",
+    "garage",
+    "home",
+    "new",
+    "painted-lady",
+    "pink",
+    "san-francisco",
+    "shell",
+    "stick",
+    "usa",
+    "victorian",
+    "white",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 960,
+   "size": [
+    7.75,
+    12.15,
+    16.15
+   ],
+   "glb": "models/GB_StickHouse_01.glb",
+   "thumb": "thumbs/GB_StickHouse_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 87,
+     "hex": "#A8BDA0"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#A8BDA0",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "87": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#8FAEC4",
+     "swap": {
+      "87": "#8FAEC4"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E3CF8A",
+     "swap": {
+      "87": "#E3CF8A"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#EFB3AC",
+     "swap": {
+      "87": "#EFB3AC"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_StuccoRowHouse_01",
+   "name": "Stucco row house over a garage",
+   "type": "building/san-francisco/house",
+   "tags": [
+    "1930s",
+    "as-built",
+    "balcony",
+    "blue",
+    "building",
+    "city",
+    "exterior",
+    "green",
+    "home",
+    "new",
+    "san-francisco",
+    "shell",
+    "tile",
+    "usa",
+    "white",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 796,
+   "size": [
+    7.9,
+    8.6,
+    13.368
+   ],
+   "glb": "models/GB_StuccoRowHouse_01.glb",
+   "thumb": "thumbs/GB_StuccoRowHouse_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 16,
+     "hex": "#EFB3AC"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#EFB3AC",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "16": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#8FAEC4",
+     "swap": {
+      "16": "#8FAEC4"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#A8BDA0",
+     "swap": {
+      "16": "#A8BDA0"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E3CF8A",
+     "swap": {
+      "16": "#E3CF8A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_FoldedTower_01",
+   "name": "Folded-front office tower",
+   "type": "building/san-francisco/tower",
+   "tags": [
+    "1960s",
+    "as-built",
+    "bay-window",
+    "building",
+    "city",
+    "exterior",
+    "gray",
+    "grey",
+    "new",
+    "office",
+    "san-francisco",
+    "shell",
+    "skyscraper",
+    "tan",
+    "usa",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 3412,
+   "size": [
+    27.0,
+    139.15,
+    27.0
+   ],
+   "glb": "models/GB_FoldedTower_01.glb",
+   "thumb": "thumbs/GB_FoldedTower_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 131,
+     "hex": "#D6C6A5"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#D6C6A5",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "131": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "131": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "131": "#B79A6A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_MansionFlats_01",
+   "name": "Tiled apartment block with long balconies",
+   "type": "building/tokyo/apartments",
+   "tags": [
+    "as-built",
+    "asia",
+    "balcony",
+    "building",
+    "city",
+    "exterior",
+    "flats",
+    "gray",
+    "grey",
+    "home",
+    "japan",
+    "mansion",
+    "new",
+    "shell",
+    "tan",
+    "tokyo",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1256,
+   "size": [
+    19.1,
+    35.35,
+    14.8
+   ],
+   "glb": "models/GB_MansionFlats_01.glb",
+   "thumb": "thumbs/GB_MansionFlats_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 109,
+     "hex": "#B97C4B"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#B97C4B",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "109": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "109": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "109": "#B79A6A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_TokyoArcade_01",
+   "name": "Station-front building of shops and restaurants",
+   "type": "building/tokyo/arcade",
+   "tags": [
+    "as-built",
+    "asia",
+    "building",
+    "city",
+    "dark",
+    "exterior",
+    "gray",
+    "grey",
+    "japan",
+    "neon",
+    "new",
+    "restaurants",
+    "screen",
+    "shell",
+    "shops",
+    "signs",
+    "tokyo"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1598,
+   "size": [
+    14.1,
+    35.3,
+    17.8
+   ],
+   "glb": "models/GB_TokyoArcade_01.glb",
+   "thumb": "thumbs/GB_TokyoArcade_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 59,
+     "hex": "#EDEDE8"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#EDEDE8",
+     "swap": {}
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "59": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Dark",
+     "hex": "#5C6066",
+     "swap": {
+      "59": "#5C6066"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_CornerKonbini_01",
+   "name": "Convenience store with flats above",
+   "type": "building/tokyo/convenience-store",
+   "tags": [
+    "apartments",
+    "as-built",
+    "asia",
+    "brown",
+    "building",
+    "city",
+    "exterior",
+    "home",
+    "japan",
+    "konbini",
+    "new",
+    "shell",
+    "shop",
+    "tan",
+    "tokyo",
+    "vending-machine",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 838,
+   "size": [
+    11.55,
+    13.2,
+    12.63
+   ],
+   "glb": "models/GB_CornerKonbini_01.glb",
+   "thumb": "thumbs/GB_CornerKonbini_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 88,
+     "hex": "#9EA3A6"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#9EA3A6",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "88": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "88": "#B79A6A"
+     }
+    },
+    {
+     "name": "Brown",
+     "hex": "#7A5A44",
+     "swap": {
+      "88": "#7A5A44"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_PencilBuilding_01",
+   "name": "Pencil building with blade signs",
+   "type": "building/tokyo/office",
+   "tags": [
+    "as-built",
+    "asia",
+    "bars",
+    "building",
+    "city",
+    "dark",
+    "exterior",
+    "japan",
+    "narrow",
+    "neon",
+    "new",
+    "shell",
+    "signs",
+    "tan",
+    "tokyo",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1262,
+   "size": [
+    5.7,
+    33.1,
+    14.17
+   ],
+   "glb": "models/GB_PencilBuilding_01.glb",
+   "thumb": "thumbs/GB_PencilBuilding_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#B8BBBE",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "129": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "129": "#B79A6A"
+     }
+    },
+    {
+     "name": "Dark",
+     "hex": "#5C6066",
+     "swap": {
+      "129": "#5C6066"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_WoodenShophouse_01",
+   "name": "Wooden shophouse with tiled roof",
+   "type": "building/tokyo/shophouse",
+   "tags": [
+    "as-built",
+    "asia",
+    "building",
+    "city",
+    "dark",
+    "exterior",
+    "japan",
+    "lantern",
+    "lattice",
+    "machiya",
+    "new",
+    "noren",
+    "shell",
+    "shop",
+    "tan",
+    "tokyo",
+    "traditional"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 902,
+   "size": [
+    8.9,
+    8.8,
+    11.6
+   ],
+   "glb": "models/GB_WoodenShophouse_01.glb",
+   "thumb": "thumbs/GB_WoodenShophouse_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#7A5A44",
+     "swap": {}
+    },
+    {
+     "name": "Dark",
+     "hex": "#5C6066",
+     "swap": {
+      "58": "#5C6066"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "58": "#B79A6A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_TokyoOffice_01",
+   "name": "Office tower with helipad",
+   "type": "building/tokyo/tower",
+   "tags": [
+    "as-built",
+    "asia",
+    "building",
+    "city",
+    "dark",
+    "exterior",
+    "gray",
+    "grey",
+    "japan",
+    "modern",
+    "new",
+    "office",
+    "shell",
+    "skyscraper",
+    "tan",
+    "tokyo"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2254,
+   "size": [
+    28.1,
+    99.2,
+    22.61
+   ],
+   "glb": "models/GB_TokyoOffice_01.glb",
+   "thumb": "thumbs/GB_TokyoOffice_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 62,
+     "hex": "#E6DFCF"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#E6DFCF",
+     "swap": {}
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "62": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Dark",
+     "hex": "#5C6066",
+     "swap": {
+      "62": "#5C6066"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "62": "#B79A6A"
+     }
+    }
+   ]
+  },
+  {
    "id": "GB_Diner_01",
    "name": "Diner",
    "type": "building/town/diner",
@@ -38366,6 +42035,328 @@
    ],
    "aliases": [
     "GB_Garage_White_Damaged_01"
+   ]
+  },
+  {
+   "id": "GB_HouseBungalowFar_01",
+   "name": "Bungalow, distant",
+   "type": "building/town/house",
+   "tags": [
+    "as-built",
+    "background",
+    "building",
+    "bungalow",
+    "craftsman",
+    "exterior",
+    "green",
+    "home",
+    "lod",
+    "new",
+    "porch",
+    "shell",
+    "suburban",
+    "town",
+    "usa",
+    "white",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 824,
+   "size": [
+    9.8,
+    6.0,
+    15.9
+   ],
+   "glb": "models/GB_HouseBungalowFar_01.glb",
+   "thumb": "thumbs/GB_HouseBungalowFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 86,
+     "hex": "#8FAEC4"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#8FAEC4",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "86": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#A8BDA0",
+     "swap": {
+      "86": "#A8BDA0"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E3CF8A",
+     "swap": {
+      "86": "#E3CF8A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_HouseCapeFar_01",
+   "name": "Cape Cod house, distant",
+   "type": "building/town/house",
+   "tags": [
+    "as-built",
+    "background",
+    "blue",
+    "building",
+    "cape-cod",
+    "dormer",
+    "exterior",
+    "green",
+    "home",
+    "lod",
+    "new",
+    "pink",
+    "shell",
+    "suburban",
+    "town",
+    "usa",
+    "white",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 892,
+   "size": [
+    11.8,
+    9.0,
+    9.6
+   ],
+   "glb": "models/GB_HouseCapeFar_01.glb",
+   "thumb": "thumbs/GB_HouseCapeFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 88,
+     "hex": "#9EA3A6"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#9EA3A6",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "88": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#8FAEC4",
+     "swap": {
+      "88": "#8FAEC4"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#A8BDA0",
+     "swap": {
+      "88": "#A8BDA0"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E3CF8A",
+     "swap": {
+      "88": "#E3CF8A"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#EFB3AC",
+     "swap": {
+      "88": "#EFB3AC"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_HouseColonialFar_01",
+   "name": "Colonial house, distant",
+   "type": "building/town/house",
+   "tags": [
+    "as-built",
+    "background",
+    "blue",
+    "building",
+    "colonial",
+    "exterior",
+    "green",
+    "home",
+    "lod",
+    "new",
+    "shell",
+    "suburban",
+    "town",
+    "two-story",
+    "usa",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1304,
+   "size": [
+    12.4,
+    10.3,
+    10.1
+   ],
+   "glb": "models/GB_HouseColonialFar_01.glb",
+   "thumb": "thumbs/GB_HouseColonialFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 85,
+     "hex": "#E3CF8A"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#E3CF8A",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "85": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#8FAEC4",
+     "swap": {
+      "85": "#8FAEC4"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#A8BDA0",
+     "swap": {
+      "85": "#A8BDA0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_HouseFoursquareFar_01",
+   "name": "Foursquare house, distant",
+   "type": "building/town/house",
+   "tags": [
+    "as-built",
+    "background",
+    "blue",
+    "building",
+    "exterior",
+    "foursquare",
+    "home",
+    "lod",
+    "new",
+    "porch",
+    "shell",
+    "suburban",
+    "town",
+    "two-story",
+    "usa",
+    "white",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1314,
+   "size": [
+    10.4,
+    9.9,
+    13.0
+   ],
+   "glb": "models/GB_HouseFoursquareFar_01.glb",
+   "thumb": "thumbs/GB_HouseFoursquareFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 87,
+     "hex": "#A8BDA0"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#A8BDA0",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "87": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#8FAEC4",
+     "swap": {
+      "87": "#8FAEC4"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E3CF8A",
+     "swap": {
+      "87": "#E3CF8A"
+     }
+    }
    ]
   },
   {
