@@ -6,11 +6,12 @@ back at the collar's height; the middle of the left wrist, whose arm runs along 
 """
 
 import sys
-from math import cos, pi, sin
+from math import cos, pi, radians, sin
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import common
+import fresh_inlay as inlay
 import fresh_lib as lib
 import holiday_lib as hol
 import worn_forms as forms
@@ -45,16 +46,19 @@ def strands(p, colour, width=.014, thick=.0025):
     return Vector(forms.STRAND[-1])
 
 
+def box(x0, z0, x1, z1):
+    return [(x0, z0), (x1, z0), (x1, z1), (x0, z1)]
+
+
 @piece("Lanyard")
 def lanyard():
     p = Prop("GW_Lanyard_01")
     x, y, z = strands(p, "truck_blue")
     lib.block(p, "metal_galv", (x - .008, y - .006, z - .024), (x + .008, y + .001, z + .008), cut=.003)
     top, front = z - .020, y - .004
-    worn.flat(p, "label_white", lib.chamfered(x, top - .050, .037, .050, .006), front + .002, .004)
-    for colour, low, high, half in (("teddy", -.072, -.030, .020), ("metal_dark", -.082, -.077, .026), ("fabric_grey", -.090, -.086, .020)):
-        worn.flat(p, colour, [(x - half, top + low), (x + half, top + low), (x + half, top + high), (x - half, top + high)], front - .0015, .0012)
-    worn.flat(p, "berry_red", lib.chamfered(x, top - .014, .034, .008, .002), front - .0015, .0012)
+    print_ = [(colour, box(x - half, top + low, x + half, top + high)) for colour, low, high, half in (
+        ("teddy", -.072, -.030, .020), ("metal_dark", -.082, -.077, .026), ("fabric_grey", -.090, -.086, .020), ("berry_red", -.022, -.006, .033))]
+    inlay.slab(p, "label_white", lib.chamfered(x, top - .050, .037, .050, .006), worn.front(front - .002), .004, print_)
     return p
 
 
@@ -130,6 +134,16 @@ def scarf():
     return p
 
 
+def lying(rows, x, z):
+    """The point of paint over (x, z) on a cloth's front, whose rows run from the top down and from right to left across."""
+    high, low = next((a, b) for a, b in zip(rows, rows[1:]) if b[0].z <= z)
+    share = (high[0].z - z) / (high[0].z - low[0].z)
+    row = [a.lerp(b, share) for a, b in zip(high, low)]
+    k = next(k for k in range(len(row) - 1) if x <= row[k + 1].x)
+    here = row[k].lerp(row[k + 1], (x - row[k].x) / (row[k + 1].x - row[k].x))
+    return here - Vector((0, worn.LIFT, 0))
+
+
 @piece("Bandana")
 def bandana():
     """A square folded to a triangle, its point on the chest and its knot at the nape."""
@@ -140,10 +154,9 @@ def bandana():
     for z, y, w in ((-.008, -.088, .074), (-.050, -.124, .066), (-.100, -.152, .040), (-.140, -.170, .010)):
         rows.append([Vector((w * u, y + .22 * (w * u) ** 2 / .07, z)) for u in (-1, -.5, 0, .5, 1)])
     worn.plate(p, rows[::-1], "cloth_red", "fabric_red", (0, -.004, 0))
-    drop = [(-z, y) for z, y in ((-.008, -.092), (-.050, -.128), (-.100, -.156), (-.140, -.174))]
     for x, z in ((-.034, -.036), (0, -.040), (.034, -.036), (-.017, -.072), (.017, -.072), (0, -.104)):    # spots in the cloth, following its bend
-        spot = [Vector((u, forms.table(drop, -v) + .22 * u * u / .07 - .0015, v)) for u, v in lib.circle(6, .0062, x, z)]
-        hol.fan(p, "paint_white", spot, Vector((x, forms.table(drop, -z) + .22 * x * x / .07 - .0015, z)), flip=True)
+        spot = [lying(rows, u, v) for u, v in lib.circle(6, .0062, x, z)]
+        hol.fan(p, "paint_white", spot, lying(rows, x, z), flip=True)
     lib.sweep(p, "cloth_red", [(-.030, .100, -.020), (0, .092, .012), (.030, .100, -.020)], [.004, .014, .004], n=5)
     return p
 
@@ -153,10 +166,9 @@ def bandana():
 @piece("NameTag")
 def name_tag():
     p = Prop("GW_NameTag_01")
-    worn.flat(p, "cloth_red", lib.chamfered(0, 0, .037, .024, .006), .003, .008)
-    worn.flat(p, "label_white", [(-.032, -.018), (.032, -.018), (.032, .007), (-.032, .007)], -.0045, .0015)
-    lib.sweep(p, "metal_dark", [(-.026, -.0065, -.008), (-.017, -.0065, .000), (-.008, -.0065, -.010), (.002, -.0065, -.001), (.012, -.0065, -.009), (.026, -.0065, -.004)],
-              .0016, n=4)
+    name = worn.stroke([(-.026, -.008), (-.017, .000), (-.008, -.010), (.002, -.001), (.012, -.009), (.026, -.004)], .0034)
+    inlay.slab(p, "cloth_red", lib.chamfered(0, 0, .037, .024, .006), worn.front(-.005), .008,
+               [("label_white", box(-.032, -.018, .032, .007)), *[("metal_dark", piece_) for piece_ in name]])
     return p
 
 
@@ -166,8 +178,9 @@ def smiley_badge():
     p = Prop("GW_SmileyBadge_01")
     lib.lathe(p, "paint_yellow", [(.003, .026), (-.003, .028), (-.008, .025), (-.0095, .016)], axis="y", n=16)
     for side in (1, -1):
-        worn.flat(p, "black", [(side * .0085 + x, .0065 + z) for x, z in lib.oval(6, .0030, .0050)], -.0075, .0030)
-    lib.sweep(p, "black", [(.0150 * sin(t), -.0092, -.0010 - .0125 * cos(t)) for t in [(-1.15 + .46 * k) for k in range(6)]], .0017, n=4)
+        worn.mark(p, "black", [(side * .0070 + x, .0060 + z) for x, z in lib.oval(6, .0030, .0050)], worn.front(-.0095))
+    for stretch in worn.stroke([(.0125 * sin(t), -.0010 - .0115 * cos(t)) for t in [(-1.15 + .46 * k) for k in range(6)]], .0036):
+        worn.mark(p, "black", stretch, worn.front(-.0095))
     return p
 
 
@@ -181,7 +194,7 @@ def rosette():
         rings = [[(r * cos(2 * pi * k / 24), y - depth - (.003 if k % 2 else 0), r * sin(2 * pi * k / 24)) for k in range(24)] for r, depth in ((radius, 0), (radius, .0012), (.010, .004))]
         lib.skin(p, colour, rings)
     lib.lathe(p, "gold", [(-.008, .018), (-.013, .017), (-.0145, .012)], axis="y", n=12)
-    worn.flat(p, "book_blue", worn.star(5, .0095, .0042), -.0135, .0025)
+    worn.mark(p, "book_blue", worn.star(5, .0095, .0042), worn.front(-.0145))
     return p
 
 
@@ -362,8 +375,8 @@ def dress_watch():
     top = forms.WRIST + .002
     lib.lathe(p, "gold", [(top, .020), (top + .003, .0225), (top + .009, .0225), (top + .0115, .0195), (top + .0100, .0180)], n=14)
     lib.lathe(p, "paper", [(top + .006, .0185), (top + .0102, .0185)], n=14)
-    for turn, long in ((2.1, .010), (4.2, .014)):           # the hands, seen from the wearer's side
-        lib.sweep(p, "black", [(0, 0, top + .0108), (long * cos(turn), long * sin(turn), top + .0108)], .0011, n=4)
+    for turn, long in ((145, .010), (30, .014)):         # the hands: twelve is away from the wearer, three towards the hand
+        lib.sweep(p, "black", [(0, 0, top + .0108), (long * cos(radians(turn)), long * sin(radians(turn)), top + .0108)], .0011, n=4)
     lib.lathe(p, "gold", [(.0215, .003), (.0265, .0035)], centre=(0, top + .006), axis="x", n=6)
     return p
 

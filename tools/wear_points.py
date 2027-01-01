@@ -20,12 +20,14 @@ import worn_forms as forms
 from tests import glbrig
 
 TABLE = ROOT / "art" / "data" / "wear_points.json"
+NO_HAT = ("hat", "ears", "top")               # of a body whose own hat is part of it
 # the bodies, and the points each one has no room for
-BODIES = {"GP_FbiAgentF_01": (), "GP_FbiAgent_01": (), "GP_Mib_01": ("face",), "GP_Worker_01": ("hat", "ears"), "GP_Waitress_01": (), "GP_Deputy_01": (), "GP_FarmerSpouse_01": (),
-          "GP_Sheriff_01": ("hat", "ears"), "GP_Farmer_01": ("hat", "ears"), "GP_Grandparent_01": ("hat", "ears", "face")}
+BODIES = {"GP_FbiAgentF_01": (), "GP_FbiAgent_01": (), "GP_Mib_01": ("face",), "GP_Worker_01": NO_HAT, "GP_Waitress_01": (), "GP_Deputy_01": (), "GP_FarmerSpouse_01": (),
+          "GP_Sheriff_01": NO_HAT, "GP_Farmer_01": NO_HAT, "GP_Grandparent_01": (*NO_HAT, "face")}
 HAT, EAR, EYE = .226, .140, .148              # heights over the chin in the people kit's head (kit_body.py), which every body's head is a scaling of
 HEAD_BONE = .0076                             # and its head bone's height over the chin
 TORSO = ("pelvis", "spine_01", "spine_02", "spine_03", "neck_01", "clavicle_l", "clavicle_r")
+FREE = .05                                     # a hair band's ends are this far over its point
 STOUT = 1.35                                   # the largest collar
 STRAIGHT = (0.0, 0.0, 0.0, 1.0)
 
@@ -125,6 +127,23 @@ class Head:
         over = over[np.abs(over[:, 2] - depth) < .03]
         return spot("Head", (0, height, depth), forms.band_need([(x, y - height) for x, y, _z in over]))
 
+    def top(self):
+        """For a hair band: as the ears, but so far up that the band lies on the top of the hair."""
+        ears = self.ears()["position"]
+        over = [(x, ray(self.skin, np.array((x, 0.0, ears[2] + z)), (0, 1, 0))) for x in np.arange(-.2, .201, .008) for z in (-.01, .01)]
+        over = [(x, y) for x, y in over if y is not None and y > ears[1]]
+        crown, half = max(y for _x, y in over), max(abs(x) for x, _y in over)
+        best = None
+        for scale in np.arange(.80, 1.40, .01):
+            for height in np.arange(ears[1] - .05, ears[1] + .05, .002):           # the lowest that the hair allows
+                hair = [(x, y - height) for x, y in over if y > height + FREE * scale]
+                if hair and forms.band_need(hair) <= scale * 1.03:       # (the band is that much larger than its room)
+                    gap = height + forms.BAND_Z * scale - crown + forms.BAND_X * scale - half
+                    best = min(best or (gap, height, scale), (gap, height, scale))
+                    break
+        _gap, height, scale = best
+        return spot("Head", (0, height, ears[2]), scale)
+
     def face(self):
         """On the skin between the eyes."""
         height = self.eye[1]
@@ -175,7 +194,7 @@ class Trunk:
             for out in np.arange(-.03, .0501, .004):
                 at = np.array((0, self.base, self.middle + out))
                 deep, gap = self.sunk(points[2:] + at, faces[2:])
-                score = gap + 3 * max(0, deep - .002)
+                score = gap + 8 * max(0, deep - .002)
                 if best is None or score < best[0]:
                     best = (score, at, turn)
         return spot("spine_03", best[1], scale, best[2])
@@ -211,7 +230,7 @@ class Trunk:
     def wrist(self):
         """The middle of the left forearm just short of the hand, along the arm."""
         arm, hand = self.body.of(["lowerarm_l"]), self.body.rest["hand_l"]
-        x = hand[0] - .022
+        x = hand[0] - .004
         sides = [np.array(w, float) for w in ((0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1))]
         up, down, front, rear = (ray(arm, np.array((x, hand[1], hand[2])), way) for way in sides)
         middle = (hand[1] + (up - down) / 2, hand[2] + (front - rear) / 2)
@@ -240,7 +259,7 @@ def reference(name):
 def points_of(name, without=()):
     body = BodyMesh(name)
     head, trunk = Head(body), Trunk(body)
-    makers = {"hat": head.hat, "ears": head.ears, "face": head.face, "neck": trunk.neck, "hang": trunk.hang, "chest": trunk.chest, "back": trunk.back,
+    makers = {"hat": head.hat, "ears": head.ears, "top": head.top, "face": head.face, "neck": trunk.neck, "hang": trunk.hang, "chest": trunk.chest, "back": trunk.back,
               "wrist": trunk.wrist}
     return {point: make() for point, make in makers.items() if point not in without}
 

@@ -6,12 +6,14 @@ from math import cos, pi, sin
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import fresh_inlay as inlay
 import fresh_lib as lib
 import holiday_lib as hol
 import worn_forms as forms
 from mathutils import Vector
 
 FOLDER = "Clothing"
+LIFT = .0008                                 # how far paint lies over the surface it is on
 
 
 def vectors(points):
@@ -102,6 +104,29 @@ def disc(p, colour, centre, radius, depth, n=12, squash=1.0, phase=0.0):
 def flat(p, colour, outline, back, depth, bevel=0.0):
     """An outline of (x, z) standing square to the front, from y = back forwards by depth."""
     lib.prism(p, colour, outline, back - depth, back, bevel=bevel, plane="y")
+
+
+def front(y):
+    """Places (x, z) on a flat face that looks forwards at depth y: for inlay.slab and mark."""
+    return lambda x, z: Vector((x, y, z))
+
+
+def mark(p, colour, outline, place):
+    """Paint on a surface: one thin face with no sides. place(x, z) says where the surface is; the paint lies LIFT over it."""
+    points = [place(x, z) for x, z in (outline if lib.area(outline) > 0 else outline[::-1])]
+    out = (points[1] - points[0]).cross(points[2] - points[1]).normalized() * LIFT
+    inlay.face(p, colour, [q + out for q in points])
+
+
+def stroke(points, width):
+    """A pen line along points (x, z), as a four-sided piece for each stretch."""
+    edges = []
+    for k, here in enumerate(points):
+        (x0, z0), (x1, z1) = points[max(k - 1, 0)], points[min(k + 1, len(points) - 1)]
+        long = ((x1 - x0) ** 2 + (z1 - z0) ** 2) ** .5
+        dx, dz = -(z1 - z0) / long * width / 2, (x1 - x0) / long * width / 2
+        edges.append(((here[0] - dx, here[1] - dz), (here[0] + dx, here[1] + dz)))
+    return [[a, c, d, b] for (a, b), (c, d) in zip(edges, edges[1:])]
 
 
 def heart(width, steps=12, at=(0.0, 0.0), sink=5.0):

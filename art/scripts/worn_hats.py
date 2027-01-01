@@ -132,7 +132,7 @@ def flat_cap():
         return [Vector((q.x, q.y - ahead, z + slope * (q.y + .158))) for q in worn.ring(scale, 0)]
 
     rows = [sloped(s, z, k, a) for s, z, k, a in ((1.045, -.010, 0, 0), (1.10, .020, .06, .012), (1.12, .060, .10, .016), (1.00, .100, .09, .010), (.62, .136, .05, 0))]
-    worn.shell(p, rows, lambda i, j: "wood_grey" if j % 4 < 2 else "dead_wood", "dark_brown", top=(0, .01, .150), lined=2)
+    worn.shell(p, rows, lambda _i, j: "wood_grey" if min(j, 15 - j) % 4 < 2 else "dead_wood", "dark_brown", top=(0, .01, .150), lined=2)
     peak(p, "dark_brown", "dark_brown", .058, half=5, drop=.022, start=(1.07, .004))
     hol.ball(p, "dark_brown", (0, .01, .150), .009, n=6)
     return p
@@ -154,7 +154,7 @@ def sun_hat():
     """Woven straw: rings of two shades in a wide brim, and a ribbon."""
     p = Prop("GW_SunHat_01")
     rim = worn.ring(1.05, .002)
-    rings = [[Vector((q.x * k, q.y * k, z + .012 * cos(4 * pi * j / 16 + .6) * (k - 1))) for j, q in enumerate(rim)] for k, z in ((1.28, -.004), (1.52, -.012), (1.78, -.024))]
+    rings = [[Vector((q.x * k, q.y * k, z + .012 * cos(4 * pi * j / 16) * (k - 1))) for j, q in enumerate(rim)] for k, z in ((1.28, -.004), (1.52, -.012), (1.78, -.024))]
     worn.brim(p, rim, rings, "straw", "hay")
     rows = [worn.ring(s, z) for s, z in ((1.05, -.004), (1.04, .034), (1.00, .080), (.84, .122), (.48, .146))]
     worn.shell(p, rows, lambda i, _j: "fabric_pink" if i == 0 else ("straw" if i % 2 else "hay"), "hay", top=(0, 0, .152))
@@ -194,13 +194,13 @@ def wizard_hat():
     for scale, z, x, y in ((1.05, -.004, 0, 0), (1.03, .036, 0, 0), (.92, .110, 0, 0), (.66, .190, .004, .006), (.42, .262, .014, .020), (.22, .318, .040, .046)):
         rows.append([q + Vector((x, y, 0)) for q in worn.ring(scale, z)])
     worn.shell(p, rows, bands("grape_purple", "gold"), "navy", top=(.082, .088, .350))
-    for turn, z, size in ((0, .086, .024), (1.15, .118, .018), (-1.15, .070, .018), (2.4, .096, .022), (-2.5, .130, .018), (.35, .176, .014)):
-        patch(p, rows, turn, z, worn.star(5, size, size * .45), "glow_amber")
+    for side, z, size in ((.5, .078, .021), (2.5, .138, .017), (-2.5, .070, .018), (5.5, .074, .021), (-5.5, .142, .017), (-.5, .146, .014)):
+        patch(p, rows, side * pi / 8, z, worn.star(5, size, size * .45), "glow_amber", painted=True)       # (each within one side of the cone)
     return p
 
 
-def patch(p, rows, turn, z, outline, colour, proud=.0025):
-    """A flat cut-out sewn on a crown: laid on the surface at `turn` radians from the front and height z, in the plane it has there."""
+def patch(p, rows, turn, z, outline, colour, painted=False):
+    """A flat cut-out on a crown, set in or only painted: laid on the surface at `turn` radians from the front and height z, in the plane it has there."""
     def at(angle, height):
         for low, high in zip(rows, rows[1:]):
             if low[0].z <= height <= high[0].z:
@@ -215,10 +215,13 @@ def patch(p, rows, turn, z, outline, colour, proud=.0025):
     up = at(turn, z + .012) - at(turn, z - .012)
     up = (up - along * up.dot(along)).normalized()
     out = along.cross(up)
-    front = [middle + along * u + up * v + out * proud for u, v in outline]
+    if painted:
+        worn.mark(p, colour, outline, lambda u, v: middle + along * u + up * v)
+        return
+    front = [middle + along * u + up * v + out * .0025 for u, v in outline]
     if lib.area(outline) < 0:
         front.reverse()
-    lib.skin(p, colour, [[q - out * (proud + .006) for q in front], front])
+    lib.skin(p, colour, [[q - out * .0085 for q in front], front])
 
 
 @piece("Crown")

@@ -10,12 +10,15 @@ An item's origin is its **wear point**, and it is made for `GP_FbiAgent_01`. `ar
 | --- | --- | --- | --- |
 | `hat` | middle of the head at the hat's line | Head | the hair fits in the hat; a pony tail may come out under the back |
 | `ears` | middle of the head between the ears | Head | the band passes over the hair |
+| `top` | as `ears`, moved so that a hair band lies on the hair | Head | the hair's top and sides |
 | `face` | on the skin between the eyes | Head | the distance between the eyes |
 | `neck` | middle of the neck where the collar lies | spine_03 | the collar |
 | `hang` | the same, turned to lie on the chest | spine_03 | the strands lie on the chest |
 | `chest` | the left breast | spine_03 | always full size, flat on the cloth |
 | `back` | the back at the height of the collar | spine_03 | the straps clear shoulders and chest |
-| `wrist` | middle of the left forearm at the cuff | lowerarm_l | the cuff |
+| `wrist` | middle of the left forearm just past the cuff | lowerarm_l | the cuff |
+
+Print and paint (writing, faces, stars, spots) is flat: in the surface, or within 1 mm of it (`tests/test_worn.py`).
 
 Limits: about 800 triangles; the materials `GlobalPalette` and `GlobalPaletteGlass` only; the first paint part is the main color, a swatch nothing else on the item uses; what stands behind a back is at most 0.45 wide, 0.55 tall and 0.18 deep, so that it can be hidden or cleared on a chair.
 
@@ -24,8 +27,9 @@ Limits: about 800 triangles; the materials `GlobalPalette` and `GlobalPaletteGla
 | Point | Items |
 | --- | --- |
 | hat | BaseballCap (six-panel crown, white front, curved peak, button), PompomBeanie (folded cuff), Fedora (pinched crown, band, brim turned down in front), CowboyHat (creased crown, brim rolled up at the sides), BucketHat (sloping brim), Beret (flat, pulled to one side, stem), FlatCap (low, stitched to a short peak), TopHat (flared tall crown), SunHat (wide straw brim), Visor (no crown), ChefHat (pleated band, puffed top), WizardHat (bent cone, stars), Crown (points with balls, stones), PropellerCap (panels of four colors), GraduationCap (square board, tassel), SantaHat (falls to one side, fur), FlowerCrown |
-| ears | Headphones, Headset (one boom microphone on the left), CatHeadphones, Earmuffs, CatEars, BunnyEars (one folded) |
-| face | GlassesRound, GlassesSquare, GlassesCatEye, GlassesHeart, GlassesStar, Aviators (drop lenses, double bridge), Sunglasses, Monocle (on a chain), EyePatch, Moustache (handlebar), ClownNose |
+| ears | Headphones, Headset (one boom microphone on the left), CatHeadphones, Earmuffs |
+| top | CatEars, BunnyEars (one folded) |
+| face | GlassesRound, GlassesSquare, GlassesCatEye, GlassesHeart, GlassesStar, Aviators (drop lenses, double bridge), Sunglasses, Monocle (its chain hooks over the ear), EyePatch, Moustache (handlebar), ClownNose |
 | neck | BowTie |
 | hang | Lanyard (ID card), Medal, BeadNecklace, FlowerLei, Scarf (wound twice, one fringed end), Bandana (three-cornered, knot at the nape) |
 | chest | NameTag, SmileyBadge, Rosette (pleated, two tails), StarPin |

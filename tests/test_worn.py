@@ -14,6 +14,8 @@ import catalog_worn
 import worn_forms as forms
 
 from tests import glbrig
+from tests import test_flush_marks as flush
+from tools import paints
 
 TABLE = json.loads((ROOT / "art" / "data" / "wear_points.json").read_text(encoding="utf-8"))
 MATERIALS = {"GlobalPalette", "GlobalPaletteGlass"}
@@ -32,6 +34,19 @@ def model(aid):
     points = [point for prim in prims for point in glbrig.accessor(doc, blob, prim["attributes"]["POSITION"])]
     count = sum(doc["accessors"][prim["indices"]]["count"] for prim in prims) // 3
     return points, count, {material["name"] for material in doc["materials"]}
+
+
+NUMBERS = {name: number for number, (name, _) in enumerate(paints.palette_entries())}
+# what is printed or painted on an item (the rosette's star has the color of its tails, which are parts, so it is not here)
+MARKS = {"GW_NameTag_01": "label_white metal_dark", "GW_Lanyard_01": "teddy metal_dark berry_red", "GW_SmileyBadge_01": "black",
+         "GW_WizardHat_01": "glow_amber", "GW_Bandana_01": "paint_white", "GW_BunnyEars_01": "pink", "GW_ButterflyWings_01": "paint_white"}
+MIRRORED = ("GW_FlatCap_01", "GW_SunHat_01", "GW_BaseballCap_01", "GW_Fedora_01", "GW_BucketHat_01", "GW_TopHat_01")
+
+
+def twice_area(corners):
+    """Twice the area of a triangle."""
+    (ax, ay, az), (bx, by, bz) = ([q - p for p, q in zip(corners[0], corner)] for corner in corners[1:])
+    return ((ay * bz - az * by) ** 2 + (az * bx - ax * bz) ** 2 + (ax * by - ay * bx) ** 2) ** .5
 
 
 class Worn(unittest.TestCase):
@@ -76,6 +91,24 @@ class Worn(unittest.TestCase):
             self.assertEqual(inside, [], aid)
             if aid not in OPEN:
                 self.assertGreaterEqual(max(p[1] for p in points), forms.HEAD_ROOM[-1][0] - .01, aid)
+
+    def test_print_and_paint_lie_in_the_surface(self):
+        for aid, swatches in MARKS.items():
+            tris = flush.triangles(ROOT / "site" / "models" / f"{aid}.glb")
+            for swatch in swatches.split():
+                self.assertLessEqual(flush.worst_mark(tris, NUMBERS[swatch]), flush.LIMIT, f"{aid} {swatch}")
+
+    def test_the_two_sides_of_a_plain_hat_are_painted_alike(self):
+        for aid in MIRRORED:
+            sides = ({}, {})
+            for swatch, corners in flush.triangles(ROOT / "site" / "models" / f"{aid}.glb"):
+                side = sum(p[0] for p in corners)
+                if abs(side) > .003:
+                    area = sides[side > 0]
+                    area[swatch] = area.get(swatch, 0) + twice_area(corners)
+            self.assertEqual(set(sides[0]), set(sides[1]), aid)
+            for swatch, much in sides[0].items():
+                self.assertAlmostEqual(much, sides[1][swatch], delta=much * .02, msg=f"{aid} {swatch}")
 
     def test_what_hangs_on_a_back_clears_a_chair(self):
         for aid in (a for a, point in catalog_worn.WEAR.items() if point == "back"):

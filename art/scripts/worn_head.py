@@ -131,14 +131,16 @@ def bunny_ears():
 
 
 def long_ear(p, side, path):
-    """A flat ear along (x, z, half width, y), its inside a second colour let into the front."""
+    """A flat ear along (x, z, half width, y), its inside painted on the front."""
     rings = []
     for x, z, w, y in path:
         rings.append([Vector((side * x - w, y, z)), Vector((side * x, y - .010, z)), Vector((side * x + w, y, z)), Vector((side * x, y + .010, z))])
     lib.skin(p, "paint_white", rings)
     for (x, z, w, y), (x2, z2, w2, y2) in zip(path[:-2], path[1:-1]):
-        inner = [(side * x - w * .5, y - .0066, z), (side * x + w * .5, y - .0066, z), (side * x2 + w2 * .5, y2 - .0066, z2), (side * x2 - w2 * .5, y2 - .0066, z2)]
-        lib.skin(p, "pink", [[(a, b + .004, c) for a, b, c in inner], [(a, b - .006, c) for a, b, c in inner]])
+        low, high = ([Vector((side * a + wide * k, b - .0109 + .005 * abs(k) * 2, c)) for k in (-.5, 0, .5)] for a, c, wide, b in ((x, z, w, y), (x2, z2, w2, y2)))
+        for k in (0, 1):
+            corners = (low[k], low[k + 1], high[k + 1], high[k])
+            hol.facet(p, "pink", corners if z2 > z else corners[::-1])
 
 
 # ---- glasses -------------------------------------------------------------------------------------------------------------------------
@@ -213,13 +215,13 @@ def sunglasses():
 
 @piece("Monocle")
 def monocle():
-    """One lens over the left eye, with a fine chain that hangs to the jaw."""
+    """One lens over the left eye, on a fine chain that hooks over the ear."""
     p = Prop("GW_Monocle_01")
     loop = [(EYE_X + x, LENS_Y, z) for x, z in lib.oval(14, .034, .034)]
     lib.sweep(p, "gold", loop, .0042, n=4, closed=True)
     worn.flat(p, "clear_glass", [(x, z) for x, _y, z in loop], LENS_Y + .001, .002)
     worn.pearl(p, "gold", (EYE_X + .038, LENS_Y, -.006), .006)
-    lib.sweep(p, "gold", [(EYE_X + .038, LENS_Y, -.008), (EYE_X + .046, LENS_Y + .004, -.050), (EYE_X + .052, LENS_Y + .024, -.100), (EYE_X + .046, LENS_Y + .050, -.150)], .0018, n=4)
+    lib.sweep(p, "gold", [(EYE_X + .038, LENS_Y, -.008), (.096, .004, -.040), (.117, .048, -.046), (.128, .096, -.022), (.131, .136, .004), (.129, .162, -.024)], .0018, n=4)
     return p
 
 

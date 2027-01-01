@@ -10,6 +10,7 @@ ASSETS_WORN, PAINTS_WORN, WEAR = {}, {}, {}
 POINTS = {
     "hat": ("worn_hats", "clothing/headwear/", "wearable clothing accessory hat headwear head new"),
     "ears": ("worn_head", "clothing/headwear/", "wearable accessory headwear head ears new"),
+    "top": ("worn_head", "clothing/headwear/", "wearable accessory headwear head ears new"),
     "face": ("worn_head", "clothing/eyewear/", "wearable accessory face new"),
     "neck": ("worn_body", "clothing/neckwear/", "wearable clothing accessory neck new"),
     "hang": ("worn_body", "clothing/neckwear/", "wearable accessory neck chest hanging new"),
@@ -76,10 +77,10 @@ _worn("hat", "GW_GraduationCap_01", "Graduation cap", "graduation-cap", "graduat
 _worn("hat", "GW_SantaHat_01", "Santa hat", "santa-hat", "santa christmas holiday winter fur costume red white", "Red",
       {"Cloth": "cloth_red", "Fur": "paint_white"},
       (("Green", ("tractor_green", "paint_white")), ("Blue", ("label_blue", "paint_white"))))
-_worn("ears", "GW_CatEars_01", "Cat ear headband", "cat-ears", "cat ears headband costume cute black pink", "Black",
+_worn("top", "GW_CatEars_01", "Cat ear headband", "cat-ears", "cat ears headband costume cute black pink", "Black",
       {"Band and ears": "black", "Insides": "pink"},
       (("White", ("paint_white", "pink")), ("Orange", ("orange_cat", "cream"))))
-_worn("ears", "GW_BunnyEars_01", "Bunny ear headband", "bunny-ears", "bunny rabbit ears headband costume easter cute white pink", "White",
+_worn("top", "GW_BunnyEars_01", "Bunny ear headband", "bunny-ears", "bunny rabbit ears headband costume easter cute white pink", "White",
       {"Band and ears": "paint_white", "Insides": "pink"},
       (("Brown", ("teddy", "cream")), ("Black", ("black", "fabric_pink"))))
 _worn("hat", "GW_FlowerCrown_01", "Flower crown", "flower-crown", "flower crown spring garden festival pink white yellow", "Pink, white and yellow",
