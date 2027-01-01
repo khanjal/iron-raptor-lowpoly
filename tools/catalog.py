@@ -2242,3 +2242,11 @@ for _id in catalog_wardrobe.ASSETS_WARDROBE:
     PAINTS[_id] = {"base": AS_DRAWN, "parts": _worn, "presets": _person_presets(_worn), "chip": "changed"}
 for _id, _r in catalog_wardrobe.ASSETS_WARDROBE.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
+# ===== Things to carry (tools/catalog_carried.py) =======================================================================
+import catalog_carried  # noqa: E402
+
+BUILD.update(catalog_carried.BUILD_CARRIED)
+PAINTS.update(catalog_carried.PAINTS_CARRIED)
+for _id, _r in catalog_carried.ASSETS_CARRIED.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])

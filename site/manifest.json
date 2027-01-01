@@ -226267,6 +226267,543 @@
      }
     }
    ]
+  },
+  {
+   "id": "GC_DeskBox_01",
+   "name": "Box of desk things",
+   "type": "containers/boxes/desk-box",
+   "tags": [
+    "blue-pot",
+    "books",
+    "box",
+    "cardboard",
+    "carry",
+    "hand",
+    "moving",
+    "new",
+    "office",
+    "picture",
+    "plant",
+    "white-pot"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 682,
+   "size": [
+    0.4,
+    0.419,
+    0.338
+   ],
+   "glb": "models/GC_DeskBox_01.glb",
+   "thumb": "thumbs/GC_DeskBox_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Box",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    },
+    {
+     "part": "Plant pot",
+     "swatch": 79,
+     "hex": "#C0643A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Cardboard",
+     "hex": "#C49A5E",
+     "swap": {}
+    },
+    {
+     "name": "Blue pot",
+     "hex": "#C49A5E",
+     "swap": {
+      "79": "#2F6F9F"
+     }
+    },
+    {
+     "name": "White pot",
+     "hex": "#C49A5E",
+     "swap": {
+      "79": "#E6E2D6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_Briefcase_01",
+   "name": "Leather briefcase",
+   "type": "decor/clutter/briefcase",
+   "tags": [
+    "bag",
+    "black-leather",
+    "briefcase",
+    "brown-leather",
+    "carry",
+    "hand",
+    "leather",
+    "new",
+    "office",
+    "tan-leather",
+    "work"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 552,
+   "size": [
+    0.41,
+    0.347,
+    0.114
+   ],
+   "glb": "models/GD_Briefcase_01.glb",
+   "thumb": "thumbs/GD_Briefcase_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Case and flap",
+     "swatch": 126,
+     "hex": "#9A5530"
+    },
+    {
+     "part": "Straps and handle",
+     "swatch": 36,
+     "hex": "#4A3322"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown leather",
+     "hex": "#9A5530",
+     "swap": {}
+    },
+    {
+     "name": "Black leather",
+     "hex": "#1B1B1E",
+     "swap": {
+      "126": "#1B1B1E",
+      "36": "#2E2E32"
+     }
+    },
+    {
+     "name": "Tan leather",
+     "hex": "#B79A6A",
+     "swap": {
+      "126": "#B79A6A",
+      "36": "#9A5530"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_ToteBag_01",
+   "name": "Canvas tote bag",
+   "type": "decor/clutter/tote-bag",
+   "tags": [
+    "bag",
+    "black-bag",
+    "canvas",
+    "carry",
+    "cloth",
+    "hand",
+    "natural-canvas",
+    "navy-handles",
+    "new",
+    "red-handles",
+    "shopping",
+    "tote"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 338,
+   "size": [
+    0.376,
+    0.631,
+    0.12
+   ],
+   "glb": "models/GD_ToteBag_01.glb",
+   "thumb": "thumbs/GD_ToteBag_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Canvas",
+     "swatch": 62,
+     "hex": "#E6DFCF"
+    },
+    {
+     "part": "Handles and print",
+     "swatch": 56,
+     "hex": "#5E7F5A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Natural canvas",
+     "hex": "#E6DFCF",
+     "swap": {}
+    },
+    {
+     "name": "Navy handles",
+     "hex": "#E6DFCF",
+     "swap": {
+      "56": "#2B3A55"
+     }
+    },
+    {
+     "name": "Red handles",
+     "hex": "#E6DFCF",
+     "swap": {
+      "56": "#B8443B"
+     }
+    },
+    {
+     "name": "Black bag",
+     "hex": "#1B1B1E",
+     "swap": {
+      "62": "#1B1B1E",
+      "56": "#E6DFCF"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_Umbrella_01",
+   "name": "Umbrella, open",
+   "type": "decor/clutter/umbrella",
+   "tags": [
+    "black",
+    "carry",
+    "green",
+    "hand",
+    "hook",
+    "mustard",
+    "navy",
+    "new",
+    "rain",
+    "red",
+    "teal",
+    "umbrella",
+    "weather"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 964,
+   "size": [
+    1.066,
+    0.917,
+    1.066
+   ],
+   "glb": "models/GD_Umbrella_01.glb",
+   "thumb": "thumbs/GD_Umbrella_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GD_Umbrella_02"
+   ],
+   "paintable": [
+    {
+     "part": "Cloth",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Navy",
+     "hex": "#2B3A55",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "20": "#B8443B"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "20": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#5E7F5A",
+     "swap": {
+      "20": "#5E7F5A"
+     }
+    },
+    {
+     "name": "Mustard",
+     "hex": "#C9A43A",
+     "swap": {
+      "20": "#C9A43A"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "20": "#5FA5A0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_Umbrella_02",
+   "name": "Umbrella, furled",
+   "type": "decor/clutter/umbrella",
+   "tags": [
+    "black",
+    "carry",
+    "green",
+    "hand",
+    "hook",
+    "mustard",
+    "navy",
+    "new",
+    "rain",
+    "red",
+    "rolled",
+    "teal",
+    "umbrella",
+    "weather"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 500,
+   "size": [
+    0.119,
+    0.899,
+    0.075
+   ],
+   "glb": "models/GD_Umbrella_02.glb",
+   "thumb": "thumbs/GD_Umbrella_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GD_Umbrella_01"
+   ],
+   "paintable": [
+    {
+     "part": "Cloth",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Navy",
+     "hex": "#2B3A55",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "20": "#B8443B"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "20": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#5E7F5A",
+     "swap": {
+      "20": "#5E7F5A"
+     }
+    },
+    {
+     "name": "Mustard",
+     "hex": "#C9A43A",
+     "swap": {
+      "20": "#C9A43A"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "20": "#5FA5A0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_FlowerBunch_01",
+   "name": "Bunch of flowers",
+   "type": "decor/plants/bouquet",
+   "tags": [
+    "blue",
+    "bouquet",
+    "carry",
+    "flowers",
+    "gift",
+    "hand",
+    "new",
+    "paper",
+    "pink-white-and-violet",
+    "ribbon",
+    "warm"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1368,
+   "size": [
+    0.238,
+    0.403,
+    0.234
+   ],
+   "glb": "models/GD_FlowerBunch_01.glb",
+   "thumb": "thumbs/GD_FlowerBunch_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Middle flowers",
+     "swatch": 66,
+     "hex": "#D9A0A8"
+    },
+    {
+     "part": "Side flowers",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Accent flowers",
+     "swatch": 81,
+     "hex": "#6E4FA0"
+    },
+    {
+     "part": "Ribbon",
+     "swatch": 13,
+     "hex": "#B8443B"
+    },
+    {
+     "part": "Paper",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Pink, white and violet",
+     "hex": "#D9A0A8",
+     "swap": {}
+    },
+    {
+     "name": "Warm",
+     "hex": "#D9702A",
+     "swap": {
+      "66": "#D9702A",
+      "6": "#F0CE3C",
+      "81": "#B8443B",
+      "13": "#2B3A55"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#56708F",
+     "swap": {
+      "66": "#56708F",
+      "81": "#2F6F9F",
+      "13": "#2F6F9F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "FD_TakeawayCup_01",
+   "name": "Takeaway coffee",
+   "type": "food/drinks/coffee",
+   "tags": [
+    "carry",
+    "coffee",
+    "cup",
+    "drink",
+    "green-cup",
+    "hand",
+    "lid",
+    "new",
+    "office",
+    "paper",
+    "red-cup",
+    "sleeve",
+    "teal-sleeve",
+    "white-cup"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 508,
+   "size": [
+    0.092,
+    0.12,
+    0.091
+   ],
+   "glb": "models/FD_TakeawayCup_01.glb",
+   "thumb": "thumbs/FD_TakeawayCup_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Cup",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Sleeve",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    },
+    {
+     "part": "Lid",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White cup",
+     "hex": "#E6E2D6",
+     "swap": {}
+    },
+    {
+     "name": "Red cup",
+     "hex": "#B8443B",
+     "swap": {
+      "6": "#B8443B"
+     }
+    },
+    {
+     "name": "Green cup",
+     "hex": "#5E7F5A",
+     "swap": {
+      "6": "#5E7F5A",
+      "15": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Teal sleeve",
+     "hex": "#E6E2D6",
+     "swap": {
+      "35": "#5FA5A0"
+     }
+    }
+   ]
   }
  ],
  "themes": {}
