@@ -131,16 +131,18 @@ def bunny_ears():
 
 
 def long_ear(p, side, path):
-    """A flat ear along (x, z, half width, y), its inside painted on the front."""
-    rings = []
-    for x, z, w, y in path:
-        rings.append([Vector((side * x - w, y, z)), Vector((side * x, y - .010, z)), Vector((side * x + w, y, z)), Vector((side * x, y + .010, z))])
+    """A flat ear along (x, z, half width, y), its inside painted on the front: past a fold that side looks back."""
+    rings, insides = [], []
+    for k, (x, z, w, y) in enumerate(path):
+        (_, z0, _, y0), (_, z1, _, y1) = path[max(k - 1, 0)], path[min(k + 1, len(path) - 1)]
+        front = Vector((0, z0 - z1, y1 - y0)).normalized()
+        middle, half = Vector((side * x, y, z)), Vector((w, 0, 0))
+        rings.append([middle - half, middle + front * .010, middle + half, middle - front * .010])
+        insides.append([middle + half * across + front * (.010 - .005 * abs(across) * 2 + worn.LIFT) for across in (-.5, 0, .5)])
     lib.skin(p, "paint_white", rings)
-    for (x, z, w, y), (x2, z2, w2, y2) in zip(path[:-2], path[1:-1]):
-        low, high = ([Vector((side * a + wide * k, b - .0109 + .005 * abs(k) * 2, c)) for k in (-.5, 0, .5)] for a, c, wide, b in ((x, z, w, y), (x2, z2, w2, y2)))
+    for low, high in zip(insides[:-2], insides[1:-1]):
         for k in (0, 1):
-            corners = (low[k], low[k + 1], high[k + 1], high[k])
-            hol.facet(p, "pink", corners if z2 > z else corners[::-1])
+            hol.facet(p, "pink", (low[k], low[k + 1], high[k + 1], high[k]))
 
 
 # ---- glasses -------------------------------------------------------------------------------------------------------------------------

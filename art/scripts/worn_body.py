@@ -156,7 +156,7 @@ def bandana():
     worn.plate(p, rows[::-1], "cloth_red", "fabric_red", (0, -.004, 0))
     for x, z in ((-.034, -.036), (0, -.040), (.034, -.036), (-.017, -.072), (.017, -.072), (0, -.104)):    # spots in the cloth, following its bend
         spot = [lying(rows, u, v) for u, v in lib.circle(6, .0062, x, z)]
-        hol.fan(p, "paint_white", spot, lying(rows, x, z), flip=True)
+        hol.fan(p, "paint_white", spot, lying(rows, x, z))
     lib.sweep(p, "cloth_red", [(-.030, .100, -.020), (0, .092, .012), (.030, .100, -.020)], [.004, .014, .004], n=5)
     return p
 
@@ -252,7 +252,7 @@ def cape():
         for k in range(columns):
             a = (k / (columns - 1) * 2 - 1) * (1.95 if z > -.02 else 1.40 if z > -.10 else 1.05)          # (behind the arms below the shoulders)
             out = 1 + fold * (6 if k % 2 else -2)
-            row.append(Vector((-wide * sin(a) * out, middle + deep * max(cos(a), -.45) * out, z)))
+            row.append(Vector((wide * sin(a) * out, middle + deep * max(cos(a), -.45) * out, z)))
         rows.append(row)
         lining.append([Vector((q.x * .96, middle + (q.y - middle) * .96, z)) for q in row])
     worn.plate(p, rows, "berry_red", "book_red", lining)

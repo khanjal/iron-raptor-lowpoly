@@ -49,6 +49,22 @@ def twice_area(corners):
     return ((ay * bz - az * by) ** 2 + (az * bx - ax * bz) ** 2 + (ax * by - ay * bx) ** 2) ** .5
 
 
+def closed(part):
+    """Whether every side of every triangle has a neighbour that runs along it the other way."""
+    sides = {(tuple(round(v, 5) for v in tri[i - 1]), tuple(round(v, 5) for v in tri[i])) for tri in part for i in range(3)}
+    return all((b, a) in sides for a, b in sides)
+
+
+def volume(part):
+    """Six times the room inside a closed part, negative when its faces look inwards."""
+    x, y, z = part[0][0]
+    total = 0.0
+    for tri in part:
+        (ax, ay, az), (bx, by, bz), (cx, cy, cz) = ((p[0] - x, p[1] - y, p[2] - z) for p in tri)
+        total += ax * (by * cz - bz * cy) + ay * (bz * cx - bx * cz) + az * (bx * cy - by * cx)
+    return total
+
+
 class Worn(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -97,6 +113,20 @@ class Worn(unittest.TestCase):
             tris = flush.triangles(ROOT / "site" / "models" / f"{aid}.glb")
             for swatch in swatches.split():
                 self.assertLessEqual(flush.worst_mark(tris, NUMBERS[swatch]), flush.LIMIT, f"{aid} {swatch}")
+
+    def test_no_closed_part_is_inside_out(self):
+        for aid in catalog_worn.WEAR:
+            for part in flush.patches([corners for _swatch, corners in flush.triangles(ROOT / "site" / "models" / f"{aid}.glb")]):
+                if closed(part):
+                    self.assertGreater(volume(part), 0, f"{aid}: a part near {part[0][0]}")
+
+    def test_print_on_the_chest_looks_forwards(self):
+        """A viewer leaves out faces seen from behind: print that is turned round would not show."""
+        for aid in ("GW_NameTag_01", "GW_Lanyard_01", "GW_SmileyBadge_01", "GW_Bandana_01"):
+            numbers = {NUMBERS[swatch] for swatch in MARKS[aid].split()}
+            for swatch, (a, b, c) in flush.triangles(ROOT / "site" / "models" / f"{aid}.glb"):
+                if swatch in numbers:
+                    self.assertGreater((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]), 0, aid)
 
     def test_the_two_sides_of_a_plain_hat_are_painted_alike(self):
         for aid in MIRRORED:
