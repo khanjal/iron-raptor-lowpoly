@@ -6,19 +6,20 @@ import math
 
 from fresh_people import HEAD
 from kit_pieces import LAYERS, NO_HAT, Piece, head_cover, piece
-from kit_wardrobe_hair import along, moustache_and_mouth, skull
+from kit_wardrobe_hair import along, drape, front_triangles, moustache_and_mouth, skull
 
 LIPS = "meat_red"
 UNDERSIDE = .030
-# high on the lip, down below the cheekbone, and up in front of the ear to meet the hair
+# high on the lip, down below the cheekbone, and up in front of the ear, where whiskers() go on to the hair
 FULL_LINE = ((0, .100), (20, .098), (38, .074), (60, .088), (76, .160), (92, .100), (119, .040))
 GOATEE = 33                              # degrees: just past the corners of a broad smile
+HAIR = .206                              # inside the lower edge of every haircut in front of the ear
 JAW_LINE = ((0, .034), (22, .036), (44, .044), (60, .064), (76, .160), (92, .100), (119, .040))
 
 
 def grown(f, head, line, colour, thick, spread=None):
-    """The head's faces below a cheek line, pushed out as hair and cut off at the line; returns the numbers of the first vertex and
-    face. spread(degrees): where round the head each corner goes, for a beard narrower than the head's faces."""
+    """The head's faces below a cheek line, pushed out as hair and cut off at the line; returns the number of its first face and
+    the vertices of the edge that closes it against the skin. spread(degrees): where round the head each corner goes, for a beard narrower than the head's faces."""
     first, start = len(f.s.verts), len(f.s.faces)
     chin, axis, surface = head["chin"], head["y"] + .006, skull(f, head)
 
@@ -32,7 +33,7 @@ def grown(f, head, line, colour, thick, spread=None):
     was, head["hat"] = head["hat"], NO_HAT                  # a hat does not thin a beard
     head_cover(f, head, chosen, colour, thick)
     head["hat"] = was
-    own_edge(f, first, start)
+    edge = own_edge(f, first, start)
     for v in f.s.verts[first:]:
         turn, height = round_to(v), v.z - chin
         to = spread(turn) if spread else turn
@@ -43,11 +44,11 @@ def grown(f, head, line, colour, thick, spread=None):
             else:
                 reseat(v, surface, chin, [math.copysign(t, v.x) for t in (turn, to)], (height, min(height, top)))
     drop_slivers(f, start)
-    return first, start
+    return start, edge
 
 
 def own_edge(f, first, start):
-    """Give the edge of a beard vertices of its own where it uses the head's, so that they can be moved with it."""
+    """Give the edge of a beard vertices of its own where it uses the head's, so that they can be moved with it; returns them."""
     made = {}
     for face in f.s.faces[start:]:
         for k, at in enumerate(face):
@@ -55,6 +56,26 @@ def own_edge(f, first, start):
                 if at not in made:
                     made[at] = f.s.vert(f.s.verts[at].copy(), HEAD)
                 face[k] = made[at]
+    return set(made.values())
+
+
+def whiskers(f, head, colour, foot, thick):
+    """A strip down each cheek in front of the ear, from the hair to a beard: a low ridge that slopes down to the skin on both sides
+    and narrows towards the beard.
+    foot: how high above the chin it starts."""
+    surface = skull(f, head)
+    for sgn in (1, -1):
+        rows, first = [], len(f.s.faces)
+        for height, turns in ((foot, (74, 77, 80)), (HAIR, (66, 74, 81))):
+            row = []
+            for turn, lift in zip(turns, (.002, thick, .002)):
+                point, way = surface(sgn * turn, height)
+                row.append(f.s.vert(point + way * lift, HEAD))
+            rows.append(row)
+        low, high = rows
+        for k in (0, 1):
+            f.s.face([low[k], low[k + 1], high[k + 1], high[k]], colour)
+        f.s.aim(first, (sgn, 0, 0))
 
 
 def drop_slivers(f, start):
@@ -80,14 +101,18 @@ def reseat(v, surface, chin, turns, heights):
 def bearded(line, colour, lips, thick, longer=0.0, narrower=0.0):
     """A beard with a moustache and a small mouth on it. longer, narrower: how far it hangs below the chin, and the share of its width it loses there."""
     def draw(f, head):
-        first, start = grown(f, head, line, colour, thick)
-        for v in f.s.verts[first:]:
+        first = len(f.s.verts)
+        start, edge = grown(f, head, line, colour, thick)
+        for i, v in enumerate(f.s.verts[first:], first):
+            if i in edge:                                   # stays on the jaw, so the hanging part is closed underneath
+                continue
             share = max(0.0, min(1.0, (.050 - (v.z - head["chin"])) / .050))
             if v.y < head["y"] and share:
                 v.z -= longer * share
                 v.x *= 1.0 - narrower * share
-                v.y -= longer * .14 * share
+                v.y -= longer * .42 * share
         moustache_and_mouth(f, head, start, colour, lips)
+        whiskers(f, head, colour, .120, .008)
 
     return Piece(draw, (), ("beard",), LAYERS["worn"])
 
@@ -107,7 +132,7 @@ def bushy_beard(colour="hair_black", lips=LIPS):
 @piece
 def long_beard(colour="hair_black", lips=LIPS):
     """Down to the collar, narrowing to a blunt end."""
-    return bearded(FULL_LINE, colour, lips, .014, longer=.085, narrower=.30)
+    return bearded(FULL_LINE, colour, lips, .014, longer=.070, narrower=.30)
 
 
 @piece
@@ -115,7 +140,7 @@ def goatee(colour="hair_black", lips=LIPS):
     """On the chin and round the mouth only."""
     def draw(f, head):
         line = ((0, .100), (20, .098), (34, .088), (44, .088))
-        _first, start = grown(f, head, line, colour, .008, lambda turn: min(turn, GOATEE))
+        start, _edge = grown(f, head, line, colour, .008, lambda turn: min(turn, GOATEE))
         moustache_and_mouth(f, head, start, colour, lips)
 
     return Piece(draw, (), ("beard",), LAYERS["worn"])
@@ -126,6 +151,7 @@ def chin_curtain(colour="hair_black"):
     """Along the edge of the jaw from ear to ear, the lip and cheeks shaved."""
     def draw(f, head):
         grown(f, head, JAW_LINE, colour, .009)
+        whiskers(f, head, colour, .120, .008)
 
     return Piece(draw, (), ("beard",), LAYERS["worn"])
 
@@ -140,3 +166,21 @@ def sideburns(colour="hair_black"):
         head["hat"] = was
 
     return Piece(draw, (), ("beard",), LAYERS["worn"])
+
+
+@piece
+def lip_moustache(colour="hair_black"):
+    """Under the nose, thick in the middle and drooping past the mouth, lying on the face."""
+    def draw(f, head):
+        chin, w = head["chin"], head["size"][0]
+        skin = front_triangles(f, head, head["first"], head["skull"])
+        edge = .0015
+        points = [(0.0, chin + .094, edge), (0.0, chin + .070, edge), (0.0, chin + .082, .010)]
+        shapes = []
+        for sgn in (1, -1):
+            top, tip, foot, ridge = range(len(points), len(points) + 4)
+            points += [(sgn * x * w, chin + z, lift) for x, z, lift in ((.034, .087, edge), (.052, .056, edge), (.032, .064, edge), (.032, .075, .009))]
+            shapes += [(0, top, ridge), (0, ridge, 2), (top, tip, ridge), (ridge, tip, foot), (2, ridge, foot), (2, foot, 1)]
+        drape(f, skin, [[points[i] for i in shape] for shape in shapes], colour)
+
+    return Piece(draw, (), ("moustache",), LAYERS["worn"])

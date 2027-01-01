@@ -77,6 +77,17 @@ class Wardrobe(unittest.TestCase):
                 rows = glbrig.accessor(doc, binary, mesh["primitives"][0]["attributes"]["WEIGHTS_0"])
                 self.assertTrue(all(abs(sum(row) - 1.0) < 1e-6 for row in rows), f"{body}: {name}")
 
+    def test_a_beard_moves_with_the_head_only(self):
+        beards = [g["mesh"] for g in GARMENTS if g["slot"] == "Beard"]
+        self.assertTrue(beards)
+        for body, (doc, binary, _size) in self.glbs.items():
+            head = next(k for k, node in enumerate(doc["skins"][0]["joints"]) if doc["nodes"][node]["name"] == "Head")
+            for name in beards:
+                attributes = self.meshes(body)[name]["primitives"][0]["attributes"]
+                joints, weights = (glbrig.accessor(doc, binary, attributes[key]) for key in ("JOINTS_0", "WEIGHTS_0"))
+                held = {j for row, share in zip(joints, weights) for j, w in zip(row, share) if w > 0}
+                self.assertEqual(held, {head}, f"{body}: {name}")
+
     def test_no_two_slots_share_a_swatch(self):
         owner = {row["swatch"]: "Body" for row in LIST["body"]["colors"]}
         for garment in GARMENTS:

@@ -77,6 +77,11 @@
    "slot": "Tie",
    "label": "Tie",
    "none": "None"
+  },
+  {
+   "slot": "Beard",
+   "label": "Beard",
+   "none": "None"
   }
  ],
  "garments": [
@@ -1311,6 +1316,110 @@
      "part": "Tie",
      "swatch": 45,
      "hex": "#D8BE6A"
+    }
+   ]
+  },
+  {
+   "slot": "Beard",
+   "label": "Short beard",
+   "mesh": "Beard_ShortBeard",
+   "colors": [
+    {
+     "part": "Hair",
+     "swatch": 29,
+     "hex": "#1F1A17"
+    },
+    {
+     "part": "Mouth",
+     "swatch": 97,
+     "hex": "#B04848"
+    }
+   ]
+  },
+  {
+   "slot": "Beard",
+   "label": "Full beard",
+   "mesh": "Beard_FullBeard",
+   "colors": [
+    {
+     "part": "Hair",
+     "swatch": 29,
+     "hex": "#1F1A17"
+    },
+    {
+     "part": "Mouth",
+     "swatch": 97,
+     "hex": "#B04848"
+    }
+   ]
+  },
+  {
+   "slot": "Beard",
+   "label": "Long beard",
+   "mesh": "Beard_LongBeard",
+   "colors": [
+    {
+     "part": "Hair",
+     "swatch": 29,
+     "hex": "#1F1A17"
+    },
+    {
+     "part": "Mouth",
+     "swatch": 97,
+     "hex": "#B04848"
+    }
+   ]
+  },
+  {
+   "slot": "Beard",
+   "label": "Goatee",
+   "mesh": "Beard_Goatee",
+   "colors": [
+    {
+     "part": "Hair",
+     "swatch": 29,
+     "hex": "#1F1A17"
+    },
+    {
+     "part": "Mouth",
+     "swatch": 97,
+     "hex": "#B04848"
+    }
+   ]
+  },
+  {
+   "slot": "Beard",
+   "label": "Chin curtain",
+   "mesh": "Beard_ChinCurtain",
+   "colors": [
+    {
+     "part": "Hair",
+     "swatch": 29,
+     "hex": "#1F1A17"
+    }
+   ]
+  },
+  {
+   "slot": "Beard",
+   "label": "Sideburns",
+   "mesh": "Beard_Sideburns",
+   "colors": [
+    {
+     "part": "Hair",
+     "swatch": 29,
+     "hex": "#1F1A17"
+    }
+   ]
+  },
+  {
+   "slot": "Beard",
+   "label": "Moustache",
+   "mesh": "Beard_Moustache",
+   "colors": [
+    {
+     "part": "Hair",
+     "swatch": 29,
+     "hex": "#1F1A17"
     }
    ]
   }

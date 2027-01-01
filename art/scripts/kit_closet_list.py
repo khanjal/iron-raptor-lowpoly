@@ -164,7 +164,7 @@ CLOSET = {
     ],
     "Beard": [
         beard("Short beard", "short_beard"), beard("Full beard", "bushy_beard"), beard("Long beard", "long_beard"), beard("Goatee", "goatee"),
-        hair("Chin curtain", "chin_curtain"), hair("Sideburns", "sideburns"), hair("Moustache", "moustache"),
+        hair("Chin curtain", "chin_curtain"), hair("Sideburns", "sideburns"), hair("Moustache", "lip_moustache"),
     ],
 }
 

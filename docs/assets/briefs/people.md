@@ -117,12 +117,12 @@ For a first-person office game whose players pick what they wear. Four bodies (m
 | --- | --- | --- | --- |
 | Short beard | jaw, chin and lip, up in front of the ear to the hair | 7 mm | no |
 | Full beard | the same | 16 mm | 24 mm |
-| Long beard | the same, 30% narrower at its end | 14 mm | 85 mm, to the collar |
+| Long beard | the same, 30% narrower at its end | 14 mm | 70 mm, in front of the collar |
 | Goatee | chin and round the mouth, 33 degrees to either side | 8 mm | no |
 | Chin curtain | the edge of the jaw from ear to ear, lip and cheeks bare | 9 mm | no |
 | Sideburns | the cheek in front of the ear, chin bare | 7 mm | no |
-| Moustache | under the nose, past the corners of the mouth | the cast's | no |
+| Moustache | under the nose, drooping past the corners of the mouth | 10 mm at its ridge, sloping to the lip | no |
 
-Each is the head's own faces pushed out and cut to a cheek line, which dips below the cheekbone: cut straight across, as on the cast's full beard, it read as a mask. All take the hair's swatch. Those that close round the mouth have a small mouth of their own on them.
+Each is the head's own faces pushed out and cut to a cheek line, which dips below the cheekbone: cut straight across, as on the cast's full beard, it read as a mask. A strip in front of the ear joins the three beards and the chin curtain to the haircut. What hangs below the chin is closed back to the jaw, and leans forward, clear of a collar or a lapel. All take the hair's swatch. Those that close round the mouth have a small mouth of their own on them.
 
 **Sitting:** a skirt's back is pressed flat as on the cast, and its front is laid on the thighs, its lining just under it, so that the hands lie on the lap. The clips are measured on a plainly dressed person on the same rig, who is then taken away. The broad man's belly gives way 35 mm to his forearms (`soft_belly`): without that they are pushed aside and his hands miss his thighs.
