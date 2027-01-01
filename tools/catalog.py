@@ -2198,3 +2198,11 @@ BUILD.update(catalog_rescue.BUILD_RESCUE)
 PAINTS.update(catalog_rescue.PAINTS_RESCUE)
 for _id, _r in catalog_rescue.ASSETS_RESCUE.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
+# ===== Desk plants, toys and keepsakes (tools/catalog_desk.py) =========================================================
+import catalog_desk  # noqa: E402
+
+BUILD.update(catalog_desk.BUILD_DESK)
+PAINTS.update(catalog_desk.PAINTS_DESK)
+for _id, _r in catalog_desk.ASSETS_DESK.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])

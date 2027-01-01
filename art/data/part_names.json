@@ -2714,5 +2714,78 @@
   "dead_wood": "Pale twigs",
   "bark": "Middle twigs",
   "gold": "Bow"
+ },
+ "GD_Geode_01": {
+  "$main": "Crystal bed",
+  "rock": "Rind",
+  "alien_violet": "Crystals",
+  "concrete": "Inner band",
+  "horn_cream": "Cut edge"
+ },
+ "GD_NestingDolls_01": {
+  "$main": "Large apron",
+  "label_red": "Large scarf",
+  "trailer_teal": "Middle scarf",
+  "fabric_pink": "Middle apron",
+  "food_orange": "Small apron"
+ },
+ "GD_ShipInBottle_01": {
+  "$main": "Sea",
+  "wood_dark": "Cradle",
+  "linen": "Sails",
+  "dark_brown": "Hull",
+  "golden": "Stopper"
+ },
+ "GD_LuckyBamboo_01": {
+  "$main": "Canes",
+  "plant_green": "Leaves"
+ },
+ "GD_Terrarium_01": {
+  "$main": "Soil",
+  "rock": "Drainage stones",
+  "gold": "Frame",
+  "black": "Charcoal layer",
+  "grass": "Moss"
+ },
+ "GD_Bobblehead_01": {
+  "$main": "Stand and hair",
+  "skin": "Skin",
+  "enamel_white": "Shirt",
+  "black": "Shoes and belt",
+  "navy": "Pants"
+ },
+ "GD_BurrPuzzle_01": {
+  "$main": "Upright sticks",
+  "rust": "Crosswise sticks",
+  "wood_dark": "Lengthwise sticks"
+ },
+ "GD_Dice_01": {
+  "$main": "Cup",
+  "dark_brown": "Cup lining",
+  "enamel_white": "First die",
+  "label_red": "Second die",
+  "golden": "Cup band"
+ },
+ "GD_Hourglass_01": {
+  "$main": "Frame",
+  "horn_cream": "Sand"
+ },
+ "GD_PuzzleCube_01": {
+  "$main": "Body",
+  "trailer_teal": "First face",
+  "food_orange": "Second face",
+  "fabric_pink": "Third face",
+  "hi_vis": "Fourth face"
+ },
+ "GD_ZenGarden_01": {
+  "$main": "Tray",
+  "horn_cream": "Sand"
+ },
+ "GD_SpringToy_01": {
+  "$main": "Fourth coils",
+  "label_red": "First coils",
+  "food_orange": "Second coils",
+  "paint_yellow": "Third coils",
+  "wing_blue": "Fifth coils"
  }
 }

@@ -28728,6 +28728,22 @@
     }
    }
   },
+  "GD_Bobblehead_01": {
+   "parts": {
+    "Head": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.0,
+      0.083
+     ],
+     "limit": 14.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
   "GD_Candle_01": {
    "parts": {},
    "slots": {},
@@ -29394,6 +29410,22 @@
     "blackout",
     "power"
    ]
+  },
+  "GD_DrinkingBird_01": {
+   "parts": {
+    "Bird": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.0194,
+      0.108
+     ],
+     "limit": 82.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
   },
   "GD_FirstAidKit_01": {
    "parts": {
@@ -30940,6 +30972,22 @@
      "part": null
     }
    }
+  },
+  "GD_Pinwheel_01": {
+   "parts": {
+    "Wheel": {
+     "kind": "spin",
+     "axis": "y",
+     "pivot": [
+      0.0,
+      -0.0115,
+      0.19
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
   },
   "GD_Pumpkin_01": {
    "parts": {

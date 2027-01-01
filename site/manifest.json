@@ -55767,6 +55767,425 @@
    ]
   },
   {
+   "id": "GD_DinoFigure_01",
+   "name": "Toy dinosaur",
+   "type": "decor/collectibles/dinosaur-figure",
+   "tags": [
+    "blue",
+    "collectible",
+    "desk",
+    "dinosaur",
+    "figure",
+    "green",
+    "keepsake",
+    "long",
+    "neck",
+    "new",
+    "orange",
+    "purple",
+    "sauropod",
+    "shelf",
+    "toy"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 781,
+   "size": [
+    0.057,
+    0.134,
+    0.217
+   ],
+   "glb": "models/GD_DinoFigure_01.glb",
+   "thumb": "thumbs/GD_DinoFigure_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 116,
+     "hex": "#8FBF3A"
+    },
+    {
+     "part": "Belly",
+     "swatch": 112,
+     "hex": "#E2EDA0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#8FBF3A",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#4A90E2",
+     "swap": {
+      "116": "#4A90E2"
+     }
+    },
+    {
+     "name": "Orange",
+     "hex": "#E8922A",
+     "swap": {
+      "116": "#E8922A"
+     }
+    },
+    {
+     "name": "Purple",
+     "hex": "#6E4FA0",
+     "swap": {
+      "116": "#6E4FA0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_Geode_01",
+   "name": "Amethyst geode",
+   "type": "decor/collectibles/geode",
+   "tags": [
+    "collectible",
+    "crystal",
+    "desk",
+    "keepsake",
+    "mineral",
+    "new",
+    "purple",
+    "rock",
+    "shelf",
+    "stone"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 844,
+   "size": [
+    0.113,
+    0.132,
+    0.076
+   ],
+   "glb": "models/GD_Geode_01.glb",
+   "thumb": "thumbs/GD_Geode_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Crystal bed",
+     "swatch": 121,
+     "hex": "#5A2E6B"
+    },
+    {
+     "part": "Rind",
+     "swatch": 53,
+     "hex": "#8A8A85"
+    },
+    {
+     "part": "Crystals",
+     "swatch": 81,
+     "hex": "#6E4FA0"
+    },
+    {
+     "part": "Inner band",
+     "swatch": 46,
+     "hex": "#9A9A94"
+    },
+    {
+     "part": "Cut edge",
+     "swatch": 17,
+     "hex": "#E8DDBE"
+    }
+   ]
+  },
+  {
+   "id": "GD_ModelRocket_01",
+   "name": "Model rocket",
+   "type": "decor/collectibles/model-rocket",
+   "tags": [
+    "blue",
+    "collectible",
+    "desk",
+    "green",
+    "keepsake",
+    "model",
+    "new",
+    "orange",
+    "red",
+    "retro",
+    "rocket",
+    "shelf",
+    "space"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 528,
+   "size": [
+    0.11,
+    0.242,
+    0.11
+   ],
+   "glb": "models/GD_ModelRocket_01.glb",
+   "thumb": "thumbs/GD_ModelRocket_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Stand",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    },
+    {
+     "part": "Nose and fins",
+     "swatch": 102,
+     "hex": "#C0392B"
+    },
+    {
+     "part": "Body",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "Nozzle",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#6B4A2E",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#6B4A2E",
+     "swap": {
+      "102": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#6B4A2E",
+     "swap": {
+      "102": "#8FBF3A"
+     }
+    },
+    {
+     "name": "Orange",
+     "hex": "#6B4A2E",
+     "swap": {
+      "102": "#E8922A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_NestingDolls_01",
+   "name": "Nesting dolls",
+   "type": "decor/collectibles/nesting-dolls",
+   "tags": [
+    "collectible",
+    "desk",
+    "dolls",
+    "folk",
+    "keepsake",
+    "new",
+    "painted",
+    "shelf",
+    "stacking",
+    "wood"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 880,
+   "size": [
+    0.167,
+    0.11,
+    0.066
+   ],
+   "glb": "models/GD_NestingDolls_01.glb",
+   "thumb": "thumbs/GD_NestingDolls_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Large apron",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Large scarf",
+     "swatch": 102,
+     "hex": "#C0392B"
+    },
+    {
+     "part": "Middle apron",
+     "swatch": 66,
+     "hex": "#D9A0A8"
+    },
+    {
+     "part": "Middle scarf",
+     "swatch": 89,
+     "hex": "#5FA5A0"
+    },
+    {
+     "part": "Small apron",
+     "swatch": 100,
+     "hex": "#E8922A"
+    }
+   ]
+  },
+  {
+   "id": "GD_ShipInBottle_01",
+   "name": "Ship in a bottle",
+   "type": "decor/collectibles/ship-in-a-bottle",
+   "tags": [
+    "bottle",
+    "collectible",
+    "desk",
+    "glass",
+    "keepsake",
+    "model",
+    "new",
+    "sailing",
+    "shelf",
+    "ship"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 748,
+   "size": [
+    0.275,
+    0.097,
+    0.092
+   ],
+   "glb": "models/GD_ShipInBottle_01.glb",
+   "thumb": "thumbs/GD_ShipInBottle_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Sea",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    },
+    {
+     "part": "Cradle",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    },
+    {
+     "part": "Sails",
+     "swatch": 62,
+     "hex": "#E6DFCF"
+    },
+    {
+     "part": "Hull",
+     "swatch": 36,
+     "hex": "#4A3322"
+    },
+    {
+     "part": "Stopper",
+     "swatch": 34,
+     "hex": "#D9A441"
+    }
+   ]
+  },
+  {
+   "id": "GD_SnowGlobe_01",
+   "name": "Snow globe",
+   "type": "decor/collectibles/snow-globe",
+   "tags": [
+    "blue-cabin",
+    "cabin",
+    "collectible",
+    "desk",
+    "glass",
+    "globe",
+    "green-cabin",
+    "keepsake",
+    "new",
+    "red-cabin",
+    "shelf",
+    "snow",
+    "souvenir",
+    "winter",
+    "yellow-cabin"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 860,
+   "size": [
+    0.09,
+    0.113,
+    0.09
+   ],
+   "glb": "models/GD_SnowGlobe_01.glb",
+   "thumb": "thumbs/GD_SnowGlobe_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Foot",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    },
+    {
+     "part": "Snow",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "Foot bands",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Cabin",
+     "swatch": 102,
+     "hex": "#C0392B"
+    },
+    {
+     "part": "Trees",
+     "swatch": 52,
+     "hex": "#2F5A3A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red cabin",
+     "hex": "#6B4A2E",
+     "swap": {}
+    },
+    {
+     "name": "Blue cabin",
+     "hex": "#6B4A2E",
+     "swap": {
+      "102": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Green cabin",
+     "hex": "#6B4A2E",
+     "swap": {
+      "102": "#8FBF3A"
+     }
+    },
+    {
+     "name": "Yellow cabin",
+     "hex": "#6B4A2E",
+     "swap": {
+      "102": "#E0B83A"
+     }
+    }
+   ]
+  },
+  {
    "id": "GO_Workstation_01",
    "name": "Monitor and keyboard",
    "type": "decor/electronics/computer",
@@ -60427,6 +60846,296 @@
    ]
   },
   {
+   "id": "GD_Aloe_01",
+   "name": "Aloe",
+   "type": "decor/plants/aloe",
+   "tags": [
+    "aloe",
+    "black-pot",
+    "desk",
+    "houseplant",
+    "indoor",
+    "navy-pot",
+    "new",
+    "office",
+    "plant",
+    "succulent",
+    "teal-pot",
+    "terracotta-pot",
+    "vera",
+    "white-pot",
+    "yellow-pot"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 996,
+   "size": [
+    0.26,
+    0.355,
+    0.225
+   ],
+   "glb": "models/GD_Aloe_01.glb",
+   "thumb": "thumbs/GD_Aloe_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Leaves",
+     "swatch": 56,
+     "hex": "#5E7F5A"
+    },
+    {
+     "part": "Pot",
+     "swatch": 79,
+     "hex": "#C0643A"
+    },
+    {
+     "part": "Soil",
+     "swatch": 9,
+     "hex": "#7A5C3E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Terracotta pot",
+     "hex": "#5E7F5A",
+     "swap": {}
+    },
+    {
+     "name": "White pot",
+     "hex": "#5E7F5A",
+     "swap": {
+      "79": "#EDEDE8"
+     }
+    },
+    {
+     "name": "Navy pot",
+     "hex": "#5E7F5A",
+     "swap": {
+      "79": "#2E4A7A"
+     }
+    },
+    {
+     "name": "Teal pot",
+     "hex": "#5E7F5A",
+     "swap": {
+      "79": "#5FA5A0"
+     }
+    },
+    {
+     "name": "Yellow pot",
+     "hex": "#5E7F5A",
+     "swap": {
+      "79": "#E0B83A"
+     }
+    },
+    {
+     "name": "Black pot",
+     "hex": "#5E7F5A",
+     "swap": {
+      "79": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_BarrelCactus_01",
+   "name": "Round cactus",
+   "type": "decor/plants/barrel-cactus",
+   "tags": [
+    "black-pot",
+    "cactus",
+    "desk",
+    "houseplant",
+    "indoor",
+    "navy-pot",
+    "new",
+    "office",
+    "plant",
+    "small",
+    "spines",
+    "teal-pot",
+    "terracotta-pot",
+    "white-pot"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 712,
+   "size": [
+    0.133,
+    0.167,
+    0.133
+   ],
+   "glb": "models/GD_BarrelCactus_01.glb",
+   "thumb": "thumbs/GD_BarrelCactus_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Pot",
+     "swatch": 75,
+     "hex": "#2E4A7A"
+    },
+    {
+     "part": "Stem",
+     "swatch": 78,
+     "hex": "#3F7A3A"
+    },
+    {
+     "part": "Soil",
+     "swatch": 9,
+     "hex": "#7A5C3E"
+    },
+    {
+     "part": "Spines",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Navy pot",
+     "hex": "#2E4A7A",
+     "swap": {}
+    },
+    {
+     "name": "White pot",
+     "hex": "#EDEDE8",
+     "swap": {
+      "75": "#EDEDE8"
+     }
+    },
+    {
+     "name": "Terracotta pot",
+     "hex": "#C0643A",
+     "swap": {
+      "75": "#C0643A"
+     }
+    },
+    {
+     "name": "Teal pot",
+     "hex": "#5FA5A0",
+     "swap": {
+      "75": "#5FA5A0"
+     }
+    },
+    {
+     "name": "Black pot",
+     "hex": "#1B1B1E",
+     "swap": {
+      "75": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_Bonsai_01",
+   "name": "Bonsai tree",
+   "type": "decor/plants/bonsai",
+   "tags": [
+    "black-pot",
+    "bonsai",
+    "desk",
+    "houseplant",
+    "indoor",
+    "japanese",
+    "miniature",
+    "navy-pot",
+    "new",
+    "office",
+    "plant",
+    "teal-pot",
+    "terracotta-pot",
+    "tree",
+    "white-pot",
+    "yellow-pot"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 952,
+   "size": [
+    0.246,
+    0.262,
+    0.13
+   ],
+   "glb": "models/GD_Bonsai_01.glb",
+   "thumb": "thumbs/GD_Bonsai_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Dish",
+     "swatch": 75,
+     "hex": "#2E4A7A"
+    },
+    {
+     "part": "Moss",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Lower foliage",
+     "swatch": 52,
+     "hex": "#2F5A3A"
+    },
+    {
+     "part": "Middle foliage",
+     "swatch": 78,
+     "hex": "#3F7A3A"
+    },
+    {
+     "part": "Top foliage",
+     "swatch": 49,
+     "hex": "#8DB752"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Navy pot",
+     "hex": "#2E4A7A",
+     "swap": {}
+    },
+    {
+     "name": "White pot",
+     "hex": "#EDEDE8",
+     "swap": {
+      "75": "#EDEDE8"
+     }
+    },
+    {
+     "name": "Terracotta pot",
+     "hex": "#C0643A",
+     "swap": {
+      "75": "#C0643A"
+     }
+    },
+    {
+     "name": "Teal pot",
+     "hex": "#5FA5A0",
+     "swap": {
+      "75": "#5FA5A0"
+     }
+    },
+    {
+     "name": "Yellow pot",
+     "hex": "#E0B83A",
+     "swap": {
+      "75": "#E0B83A"
+     }
+    },
+    {
+     "name": "Black pot",
+     "hex": "#1B1B1E",
+     "swap": {
+      "75": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
    "id": "GD_Cactus_01",
    "name": "Cactus",
    "type": "decor/plants/cactus",
@@ -60469,6 +61178,121 @@
      "part": "Soil",
      "swatch": 9,
      "hex": "#7A5C3E"
+    }
+   ]
+  },
+  {
+   "id": "GD_FiddleLeafFig_01",
+   "name": "Fiddle-leaf fig",
+   "type": "decor/plants/fiddle-leaf-fig",
+   "tags": [
+    "black-pot",
+    "ficus",
+    "floor",
+    "gray-pot",
+    "grey-pot",
+    "houseplant",
+    "indoor",
+    "large",
+    "leaves",
+    "navy-pot",
+    "new",
+    "office",
+    "plant",
+    "tall",
+    "teal-pot",
+    "terracotta-pot",
+    "tree",
+    "white-pot",
+    "yellow-pot"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1386,
+   "size": [
+    0.608,
+    1.478,
+    0.593
+   ],
+   "glb": "models/GD_FiddleLeafFig_01.glb",
+   "thumb": "thumbs/GD_FiddleLeafFig_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Leaves",
+     "swatch": 78,
+     "hex": "#3F7A3A"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 52,
+     "hex": "#2F5A3A"
+    },
+    {
+     "part": "Planter",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    },
+    {
+     "part": "Stand",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Trunk",
+     "swatch": 51,
+     "hex": "#5A4630"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gray pot",
+     "hex": "#3F7A3A",
+     "swap": {}
+    },
+    {
+     "name": "White pot",
+     "hex": "#3F7A3A",
+     "swap": {
+      "129": "#EDEDE8"
+     }
+    },
+    {
+     "name": "Terracotta pot",
+     "hex": "#3F7A3A",
+     "swap": {
+      "129": "#C0643A"
+     }
+    },
+    {
+     "name": "Navy pot",
+     "hex": "#3F7A3A",
+     "swap": {
+      "129": "#2E4A7A"
+     }
+    },
+    {
+     "name": "Teal pot",
+     "hex": "#3F7A3A",
+     "swap": {
+      "129": "#5FA5A0"
+     }
+    },
+    {
+     "name": "Yellow pot",
+     "hex": "#3F7A3A",
+     "swap": {
+      "129": "#E0B83A"
+     }
+    },
+    {
+     "name": "Black pot",
+     "hex": "#3F7A3A",
+     "swap": {
+      "129": "#1B1B1E"
+     }
     }
    ]
   },
@@ -60525,6 +61349,359 @@
    ]
   },
   {
+   "id": "GD_LuckyBamboo_01",
+   "name": "Lucky bamboo in a vase",
+   "type": "decor/plants/lucky-bamboo",
+   "tags": [
+    "bamboo",
+    "desk",
+    "houseplant",
+    "indoor",
+    "new",
+    "office",
+    "pebbles",
+    "plant",
+    "vase"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 964,
+   "size": [
+    0.188,
+    0.364,
+    0.141
+   ],
+   "glb": "models/GD_LuckyBamboo_01.glb",
+   "thumb": "thumbs/GD_LuckyBamboo_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Canes",
+     "swatch": 116,
+     "hex": "#8FBF3A"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 78,
+     "hex": "#3F7A3A"
+    }
+   ]
+  },
+  {
+   "id": "GD_Monstera_01",
+   "name": "Monstera",
+   "type": "decor/plants/monstera",
+   "tags": [
+    "black-pot",
+    "cheese",
+    "floor",
+    "houseplant",
+    "indoor",
+    "large",
+    "leaves",
+    "navy-pot",
+    "new",
+    "office",
+    "plant",
+    "swiss",
+    "teal-pot",
+    "terracotta-pot",
+    "tropical",
+    "white-pot",
+    "yellow-pot"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1216,
+   "size": [
+    0.736,
+    1.013,
+    0.707
+   ],
+   "glb": "models/GD_Monstera_01.glb",
+   "thumb": "thumbs/GD_Monstera_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Leaves",
+     "swatch": 78,
+     "hex": "#3F7A3A"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 52,
+     "hex": "#2F5A3A"
+    },
+    {
+     "part": "Pot",
+     "swatch": 59,
+     "hex": "#EDEDE8"
+    },
+    {
+     "part": "Stems",
+     "swatch": 116,
+     "hex": "#8FBF3A"
+    },
+    {
+     "part": "Soil",
+     "swatch": 9,
+     "hex": "#7A5C3E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White pot",
+     "hex": "#3F7A3A",
+     "swap": {}
+    },
+    {
+     "name": "Terracotta pot",
+     "hex": "#3F7A3A",
+     "swap": {
+      "59": "#C0643A"
+     }
+    },
+    {
+     "name": "Navy pot",
+     "hex": "#3F7A3A",
+     "swap": {
+      "59": "#2E4A7A"
+     }
+    },
+    {
+     "name": "Teal pot",
+     "hex": "#3F7A3A",
+     "swap": {
+      "59": "#5FA5A0"
+     }
+    },
+    {
+     "name": "Yellow pot",
+     "hex": "#3F7A3A",
+     "swap": {
+      "59": "#E0B83A"
+     }
+    },
+    {
+     "name": "Black pot",
+     "hex": "#3F7A3A",
+     "swap": {
+      "59": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_Orchid_01",
+   "name": "Orchid",
+   "type": "decor/plants/orchid",
+   "tags": [
+    "black-pot",
+    "desk",
+    "flower",
+    "gray-pot",
+    "grey-pot",
+    "houseplant",
+    "indoor",
+    "moth",
+    "navy-pot",
+    "new",
+    "office",
+    "orchid",
+    "phalaenopsis",
+    "plant",
+    "teal-pot",
+    "terracotta-pot",
+    "yellow-pot"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 900,
+   "size": [
+    0.272,
+    0.46,
+    0.219
+   ],
+   "glb": "models/GD_Orchid_01.glb",
+   "thumb": "thumbs/GD_Orchid_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Pot",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 78,
+     "hex": "#3F7A3A"
+    },
+    {
+     "part": "Petals",
+     "swatch": 59,
+     "hex": "#EDEDE8"
+    },
+    {
+     "part": "Potting bark",
+     "swatch": 51,
+     "hex": "#5A4630"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gray pot",
+     "hex": "#B8BBBE",
+     "swap": {}
+    },
+    {
+     "name": "Terracotta pot",
+     "hex": "#C0643A",
+     "swap": {
+      "129": "#C0643A"
+     }
+    },
+    {
+     "name": "Navy pot",
+     "hex": "#2E4A7A",
+     "swap": {
+      "129": "#2E4A7A"
+     }
+    },
+    {
+     "name": "Teal pot",
+     "hex": "#5FA5A0",
+     "swap": {
+      "129": "#5FA5A0"
+     }
+    },
+    {
+     "name": "Yellow pot",
+     "hex": "#E0B83A",
+     "swap": {
+      "129": "#E0B83A"
+     }
+    },
+    {
+     "name": "Black pot",
+     "hex": "#1B1B1E",
+     "swap": {
+      "129": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_Pothos_01",
+   "name": "Trailing pothos",
+   "type": "decor/plants/pothos",
+   "tags": [
+    "black-pot",
+    "desk",
+    "houseplant",
+    "indoor",
+    "ivy",
+    "navy-pot",
+    "new",
+    "office",
+    "plant",
+    "shelf",
+    "teal-pot",
+    "terracotta-pot",
+    "trailing",
+    "vine",
+    "white-pot",
+    "yellow-pot"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 900,
+   "size": [
+    0.237,
+    0.249,
+    0.204
+   ],
+   "glb": "models/GD_Pothos_01.glb",
+   "thumb": "thumbs/GD_Pothos_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Leaves",
+     "swatch": 78,
+     "hex": "#3F7A3A"
+    },
+    {
+     "part": "Pot",
+     "swatch": 59,
+     "hex": "#EDEDE8"
+    },
+    {
+     "part": "Saucer",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Soil",
+     "swatch": 9,
+     "hex": "#7A5C3E"
+    },
+    {
+     "part": "Pale leaves",
+     "swatch": 49,
+     "hex": "#8DB752"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White pot",
+     "hex": "#3F7A3A",
+     "swap": {}
+    },
+    {
+     "name": "Terracotta pot",
+     "hex": "#3F7A3A",
+     "swap": {
+      "59": "#C0643A"
+     }
+    },
+    {
+     "name": "Navy pot",
+     "hex": "#3F7A3A",
+     "swap": {
+      "59": "#2E4A7A"
+     }
+    },
+    {
+     "name": "Teal pot",
+     "hex": "#3F7A3A",
+     "swap": {
+      "59": "#5FA5A0"
+     }
+    },
+    {
+     "name": "Yellow pot",
+     "hex": "#3F7A3A",
+     "swap": {
+      "59": "#E0B83A"
+     }
+    },
+    {
+     "name": "Black pot",
+     "hex": "#3F7A3A",
+     "swap": {
+      "59": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
    "id": "GD_PottedPlant_01",
    "name": "Potted plant",
    "type": "decor/plants/potted-plant",
@@ -60572,6 +61749,361 @@
      "part": "Leaf edges",
      "swatch": 42,
      "hex": "#E0B83A"
+    }
+   ]
+  },
+  {
+   "id": "GD_SpiderPlant_01",
+   "name": "Spider plant",
+   "type": "decor/plants/spider-plant",
+   "tags": [
+    "black-pot",
+    "desk",
+    "houseplant",
+    "indoor",
+    "leaves",
+    "navy-pot",
+    "new",
+    "office",
+    "plant",
+    "shelf",
+    "striped",
+    "teal-pot",
+    "terracotta-pot",
+    "white-pot",
+    "yellow-pot"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 976,
+   "size": [
+    0.332,
+    0.189,
+    0.293
+   ],
+   "glb": "models/GD_SpiderPlant_01.glb",
+   "thumb": "thumbs/GD_SpiderPlant_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Pot",
+     "swatch": 89,
+     "hex": "#5FA5A0"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 78,
+     "hex": "#3F7A3A"
+    },
+    {
+     "part": "Soil",
+     "swatch": 9,
+     "hex": "#7A5C3E"
+    },
+    {
+     "part": "Leaf stripes",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Teal pot",
+     "hex": "#5FA5A0",
+     "swap": {}
+    },
+    {
+     "name": "White pot",
+     "hex": "#EDEDE8",
+     "swap": {
+      "89": "#EDEDE8"
+     }
+    },
+    {
+     "name": "Terracotta pot",
+     "hex": "#C0643A",
+     "swap": {
+      "89": "#C0643A"
+     }
+    },
+    {
+     "name": "Navy pot",
+     "hex": "#2E4A7A",
+     "swap": {
+      "89": "#2E4A7A"
+     }
+    },
+    {
+     "name": "Yellow pot",
+     "hex": "#E0B83A",
+     "swap": {
+      "89": "#E0B83A"
+     }
+    },
+    {
+     "name": "Black pot",
+     "hex": "#1B1B1E",
+     "swap": {
+      "89": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_Succulent_01",
+   "name": "Succulent in a pot",
+   "type": "decor/plants/succulent",
+   "tags": [
+    "black-pot",
+    "desk",
+    "echeveria",
+    "houseplant",
+    "indoor",
+    "navy-pot",
+    "new",
+    "office",
+    "plant",
+    "rosette",
+    "small",
+    "teal-pot",
+    "terracotta-pot",
+    "white-pot",
+    "yellow-pot"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 932,
+   "size": [
+    0.125,
+    0.122,
+    0.128
+   ],
+   "glb": "models/GD_Succulent_01.glb",
+   "thumb": "thumbs/GD_Succulent_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Leaves",
+     "swatch": 72,
+     "hex": "#7FA98A"
+    },
+    {
+     "part": "Pot",
+     "swatch": 59,
+     "hex": "#EDEDE8"
+    },
+    {
+     "part": "Soil",
+     "swatch": 9,
+     "hex": "#7A5C3E"
+    },
+    {
+     "part": "Leaf tips",
+     "swatch": 66,
+     "hex": "#D9A0A8"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White pot",
+     "hex": "#7FA98A",
+     "swap": {}
+    },
+    {
+     "name": "Terracotta pot",
+     "hex": "#7FA98A",
+     "swap": {
+      "59": "#C0643A"
+     }
+    },
+    {
+     "name": "Navy pot",
+     "hex": "#7FA98A",
+     "swap": {
+      "59": "#2E4A7A"
+     }
+    },
+    {
+     "name": "Teal pot",
+     "hex": "#7FA98A",
+     "swap": {
+      "59": "#5FA5A0"
+     }
+    },
+    {
+     "name": "Yellow pot",
+     "hex": "#7FA98A",
+     "swap": {
+      "59": "#E0B83A"
+     }
+    },
+    {
+     "name": "Black pot",
+     "hex": "#7FA98A",
+     "swap": {
+      "59": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_SucculentTray_01",
+   "name": "Tray of succulents",
+   "type": "decor/plants/succulent-tray",
+   "tags": [
+    "black-pot",
+    "cactus",
+    "desk",
+    "echeveria",
+    "houseplant",
+    "indoor",
+    "navy-pot",
+    "new",
+    "office",
+    "plant",
+    "planter",
+    "rosette",
+    "teal-pot",
+    "terracotta-pot",
+    "white-pot",
+    "yellow-pot"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 990,
+   "size": [
+    0.3,
+    0.106,
+    0.09
+   ],
+   "glb": "models/GD_SucculentTray_01.glb",
+   "thumb": "thumbs/GD_SucculentTray_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Trough",
+     "swatch": 79,
+     "hex": "#C0643A"
+    },
+    {
+     "part": "Gravel",
+     "swatch": 17,
+     "hex": "#E8DDBE"
+    },
+    {
+     "part": "Rosette",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Cactus",
+     "swatch": 78,
+     "hex": "#3F7A3A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Terracotta pot",
+     "hex": "#C0643A",
+     "swap": {}
+    },
+    {
+     "name": "White pot",
+     "hex": "#EDEDE8",
+     "swap": {
+      "79": "#EDEDE8"
+     }
+    },
+    {
+     "name": "Navy pot",
+     "hex": "#2E4A7A",
+     "swap": {
+      "79": "#2E4A7A"
+     }
+    },
+    {
+     "name": "Teal pot",
+     "hex": "#5FA5A0",
+     "swap": {
+      "79": "#5FA5A0"
+     }
+    },
+    {
+     "name": "Yellow pot",
+     "hex": "#E0B83A",
+     "swap": {
+      "79": "#E0B83A"
+     }
+    },
+    {
+     "name": "Black pot",
+     "hex": "#1B1B1E",
+     "swap": {
+      "79": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_Terrarium_01",
+   "name": "Glass terrarium",
+   "type": "decor/plants/terrarium",
+   "tags": [
+    "desk",
+    "fern",
+    "glass",
+    "houseplant",
+    "indoor",
+    "miniature",
+    "moss",
+    "new",
+    "office",
+    "plant"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 970,
+   "size": [
+    0.152,
+    0.247,
+    0.175
+   ],
+   "glb": "models/GD_Terrarium_01.glb",
+   "thumb": "thumbs/GD_Terrarium_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Soil",
+     "swatch": 9,
+     "hex": "#7A5C3E"
+    },
+    {
+     "part": "Drainage stones",
+     "swatch": 53,
+     "hex": "#8A8A85"
+    },
+    {
+     "part": "Frame",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Charcoal layer",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Moss",
+     "swatch": 8,
+     "hex": "#5E8C4A"
     }
    ]
   },
@@ -60953,6 +62485,184 @@
    ]
   },
   {
+   "id": "GD_Bobblehead_01",
+   "name": "Office worker bobblehead",
+   "type": "decor/toys/bobblehead",
+   "tags": [
+    "bobblehead",
+    "coffee",
+    "desk",
+    "figure",
+    "head",
+    "new",
+    "nodding",
+    "office",
+    "toy"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 982,
+   "size": [
+    0.076,
+    0.153,
+    0.074
+   ],
+   "glb": "models/GD_Bobblehead_01.glb",
+   "thumb": "thumbs/GD_Bobblehead_01.png",
+   "parts": {
+    "Head": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.083,
+      -0.0
+     ],
+     "limit": 14.0,
+     "rest": 0.0,
+     "label": "Head",
+     "short": "Head",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GD_Bobblehead_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Stand and hair",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    },
+    {
+     "part": "Skin",
+     "swatch": 11,
+     "hex": "#D9A98B"
+    },
+    {
+     "part": "Shirt",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "Shoes and belt",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Pants",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    }
+   ]
+  },
+  {
+   "id": "GD_BurrPuzzle_01",
+   "name": "Wooden burr puzzle",
+   "type": "decor/toys/burr-puzzle",
+   "tags": [
+    "brain",
+    "desk",
+    "interlocking",
+    "new",
+    "office",
+    "puzzle",
+    "teaser",
+    "toy",
+    "wood"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 360,
+   "size": [
+    0.076,
+    0.076,
+    0.076
+   ],
+   "glb": "models/GD_BurrPuzzle_01.glb",
+   "thumb": "thumbs/GD_BurrPuzzle_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Upright sticks",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Crosswise sticks",
+     "swatch": 4,
+     "hex": "#9A5A3A"
+    },
+    {
+     "part": "Lengthwise sticks",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    }
+   ]
+  },
+  {
+   "id": "GD_Dice_01",
+   "name": "Dice cup and dice",
+   "type": "decor/toys/dice",
+   "tags": [
+    "board",
+    "cup",
+    "desk",
+    "dice",
+    "game",
+    "leather",
+    "new",
+    "office",
+    "toy"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 966,
+   "size": [
+    0.132,
+    0.09,
+    0.101
+   ],
+   "glb": "models/GD_Dice_01.glb",
+   "thumb": "thumbs/GD_Dice_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Cup",
+     "swatch": 126,
+     "hex": "#9A5530"
+    },
+    {
+     "part": "Cup lining",
+     "swatch": 36,
+     "hex": "#4A3322"
+    },
+    {
+     "part": "First die",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "Second die",
+     "swatch": 102,
+     "hex": "#C0392B"
+    },
+    {
+     "part": "Cup band",
+     "swatch": 34,
+     "hex": "#D9A441"
+    }
+   ]
+  },
+  {
    "id": "GD_Doll_01",
    "name": "Doll",
    "type": "decor/toys/doll",
@@ -61004,6 +62714,466 @@
    ]
   },
   {
+   "id": "GD_DrinkingBird_01",
+   "name": "Drinking bird",
+   "type": "decor/toys/drinking-bird",
+   "tags": [
+    "bird",
+    "blue",
+    "desk",
+    "dipping",
+    "glass",
+    "green",
+    "new",
+    "office",
+    "orange",
+    "red",
+    "science",
+    "toy"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 688,
+   "size": [
+    0.066,
+    0.204,
+    0.127
+   ],
+   "glb": "models/GD_DrinkingBird_01.glb",
+   "thumb": "thumbs/GD_DrinkingBird_01.png",
+   "parts": {
+    "Bird": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.108,
+      -0.0194
+     ],
+     "limit": 82.0,
+     "rest": 0.0,
+     "label": "Bird",
+     "short": "Bird",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GD_DrinkingBird_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Stand",
+     "swatch": 89,
+     "hex": "#5FA5A0"
+    },
+    {
+     "part": "Head",
+     "swatch": 102,
+     "hex": "#C0392B"
+    },
+    {
+     "part": "Hat",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#5FA5A0",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#5FA5A0",
+     "swap": {
+      "102": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#5FA5A0",
+     "swap": {
+      "102": "#8FBF3A"
+     }
+    },
+    {
+     "name": "Orange",
+     "hex": "#5FA5A0",
+     "swap": {
+      "102": "#E8922A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_Hourglass_01",
+   "name": "Hourglass",
+   "type": "decor/toys/hourglass",
+   "tags": [
+    "clock",
+    "desk",
+    "new",
+    "office",
+    "sand",
+    "timer",
+    "toy",
+    "wood"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 864,
+   "size": [
+    0.09,
+    0.16,
+    0.09
+   ],
+   "glb": "models/GD_Hourglass_01.glb",
+   "thumb": "thumbs/GD_Hourglass_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Frame",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    },
+    {
+     "part": "Sand",
+     "swatch": 17,
+     "hex": "#E8DDBE"
+    }
+   ]
+  },
+  {
+   "id": "GD_PaperCrane_01",
+   "name": "Paper crane",
+   "type": "decor/toys/paper-crane",
+   "tags": [
+    "bird",
+    "blue",
+    "crane",
+    "desk",
+    "folded",
+    "new",
+    "office",
+    "origami",
+    "paper",
+    "pink",
+    "red",
+    "toy",
+    "white",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 90,
+   "size": [
+    0.166,
+    0.078,
+    0.157
+   ],
+   "glb": "models/GD_PaperCrane_01.glb",
+   "thumb": "thumbs/GD_PaperCrane_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Folded paper",
+     "swatch": 66,
+     "hex": "#D9A0A8"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Pink",
+     "hex": "#D9A0A8",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "66": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#C0392B",
+     "swap": {
+      "66": "#C0392B"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#7FB3C8",
+     "swap": {
+      "66": "#7FB3C8"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "66": "#E0B83A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_Pinwheel_01",
+   "name": "Pinwheel",
+   "type": "decor/toys/pinwheel",
+   "tags": [
+    "desk",
+    "green-and-white",
+    "new",
+    "office",
+    "paper",
+    "pinwheel",
+    "red-and-blue",
+    "spinner",
+    "toy",
+    "wind",
+    "yellow-and-teal"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 428,
+   "size": [
+    0.126,
+    0.253,
+    0.08
+   ],
+   "glb": "models/GD_Pinwheel_01.glb",
+   "thumb": "thumbs/GD_Pinwheel_01.png",
+   "parts": {
+    "Wheel": {
+     "kind": "spin",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.0,
+      0.19,
+      0.0115
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Wheel",
+     "short": "Wheel",
+     "group": "Wheels"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GD_Pinwheel_01.interactions.json",
+   "paintable": [
+    {
+     "part": "First sails",
+     "swatch": 102,
+     "hex": "#C0392B"
+    },
+    {
+     "part": "Second sails",
+     "swatch": 71,
+     "hex": "#7FB3C8"
+    },
+    {
+     "part": "Base",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    },
+    {
+     "part": "Stick",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red and blue",
+     "hex": "#C0392B",
+     "swap": {}
+    },
+    {
+     "name": "Yellow and teal",
+     "hex": "#E0B83A",
+     "swap": {
+      "102": "#E0B83A",
+      "71": "#5FA5A0"
+     }
+    },
+    {
+     "name": "Green and white",
+     "hex": "#8FBF3A",
+     "swap": {
+      "102": "#8FBF3A",
+      "71": "#F2F2EE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_PuzzleCube_01",
+   "name": "Twist puzzle cube",
+   "type": "decor/toys/puzzle-cube",
+   "tags": [
+    "colors",
+    "cube",
+    "desk",
+    "new",
+    "office",
+    "puzzle",
+    "toy",
+    "twist"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 672,
+   "size": [
+    0.074,
+    0.057,
+    0.074
+   ],
+   "glb": "models/GD_PuzzleCube_01.glb",
+   "thumb": "thumbs/GD_PuzzleCube_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "First face",
+     "swatch": 89,
+     "hex": "#5FA5A0"
+    },
+    {
+     "part": "Second face",
+     "swatch": 100,
+     "hex": "#E8922A"
+    },
+    {
+     "part": "Third face",
+     "swatch": 66,
+     "hex": "#D9A0A8"
+    },
+    {
+     "part": "Fourth face",
+     "swatch": 22,
+     "hex": "#D6E04A"
+    }
+   ]
+  },
+  {
+   "id": "GD_ZenGarden_01",
+   "name": "Desk sand garden",
+   "type": "decor/toys/sand-garden",
+   "tags": [
+    "calm",
+    "desk",
+    "new",
+    "office",
+    "rake",
+    "sand",
+    "stones",
+    "toy",
+    "zen"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 754,
+   "size": [
+    0.29,
+    0.048,
+    0.197
+   ],
+   "glb": "models/GD_ZenGarden_01.glb",
+   "thumb": "thumbs/GD_ZenGarden_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Tray",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    },
+    {
+     "part": "Sand",
+     "swatch": 17,
+     "hex": "#E8DDBE"
+    }
+   ]
+  },
+  {
+   "id": "GD_SpringToy_01",
+   "name": "Walking spring",
+   "type": "decor/toys/spring-toy",
+   "tags": [
+    "coil",
+    "desk",
+    "metal",
+    "new",
+    "office",
+    "spring",
+    "stairs",
+    "toy"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 968,
+   "size": [
+    0.172,
+    0.094,
+    0.069
+   ],
+   "glb": "models/GD_SpringToy_01.glb",
+   "thumb": "thumbs/GD_SpringToy_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Fourth coils",
+     "swatch": 116,
+     "hex": "#8FBF3A"
+    },
+    {
+     "part": "Third coils",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Second coils",
+     "swatch": 100,
+     "hex": "#E8922A"
+    },
+    {
+     "part": "Fifth coils",
+     "swatch": 127,
+     "hex": "#4A90E2"
+    },
+    {
+     "part": "First coils",
+     "swatch": 102,
+     "hex": "#C0392B"
+    }
+   ]
+  },
+  {
    "id": "GD_TeddyBear_01",
    "name": "Teddy bear",
    "type": "decor/toys/teddy-bear",
@@ -61037,6 +63207,91 @@
      "part": "Patches",
      "swatch": 17,
      "hex": "#E8DDBE"
+    }
+   ]
+  },
+  {
+   "id": "GD_TinRobot_01",
+   "name": "Tin robot",
+   "type": "decor/toys/tin-robot",
+   "tags": [
+    "desk",
+    "figure",
+    "green",
+    "new",
+    "office",
+    "red",
+    "retro",
+    "robot",
+    "silver",
+    "teal",
+    "toy",
+    "wind-up",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 768,
+   "size": [
+    0.15,
+    0.193,
+    0.101
+   ],
+   "glb": "models/GD_TinRobot_01.glb",
+   "thumb": "thumbs/GD_TinRobot_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 89,
+     "hex": "#5FA5A0"
+    },
+    {
+     "part": "Feet and hands",
+     "swatch": 102,
+     "hex": "#C0392B"
+    },
+    {
+     "part": "Arms and legs",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#A8453A",
+     "swap": {
+      "89": "#A8453A"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "89": "#E0B83A"
+     }
+    },
+    {
+     "name": "Silver",
+     "hex": "#9A9A94",
+     "swap": {
+      "89": "#9A9A94"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#8FBF3A",
+     "swap": {
+      "89": "#8FBF3A"
+     }
     }
    ]
   },
@@ -61141,6 +63396,80 @@
      "part": "Windows",
      "swatch": 41,
      "hex": "#9FC8D8"
+    }
+   ]
+  },
+  {
+   "id": "GD_WaxLamp_01",
+   "name": "Wax motion lamp",
+   "type": "decor/toys/wax-lamp",
+   "tags": [
+    "blobs",
+    "blue-wax",
+    "desk",
+    "glow",
+    "green-wax",
+    "lamp",
+    "light",
+    "new",
+    "office",
+    "orange-wax",
+    "red-wax",
+    "retro",
+    "toy",
+    "wax"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 564,
+   "size": [
+    0.116,
+    0.374,
+    0.116
+   ],
+   "glb": "models/GD_WaxLamp_01.glb",
+   "thumb": "thumbs/GD_WaxLamp_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Base and cap",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Wax",
+     "swatch": 106,
+     "hex": "#FF4B3E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red wax",
+     "hex": "#A9B4BC",
+     "swap": {}
+    },
+    {
+     "name": "Green wax",
+     "hex": "#A9B4BC",
+     "swap": {
+      "106": "#7DFF6A"
+     }
+    },
+    {
+     "name": "Blue wax",
+     "hex": "#A9B4BC",
+     "swap": {
+      "106": "#5AB4FF"
+     }
+    },
+    {
+     "name": "Orange wax",
+     "hex": "#A9B4BC",
+     "swap": {
+      "106": "#FFA63A"
+     }
     }
    ]
   },
