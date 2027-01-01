@@ -39,7 +39,7 @@ Point it at what matters most in this project:
 - **Palette**: `common.PALETTE` is append-only; a reordered or removed swatch silently recolours every model. Colours by name, not RGB
 - **Axes and pivots**: front faces -Y in Blender (+Z in glTF); origin on the floor; moving parts have their origin on the pivot, and `manifest.json` part data is in **glTF axes**; the sign rule in `blender-assets`
 - **Manifest and catalog**: ids unique and unchanged for existing models; `tools/catalog.py` type is three levels; variants point at models that exist; thumbnails and GLBs present; counts in README/NOTES match the manifest
-- **Site code** (`site/`): no new network calls or third-party scripts (three.js is vendored on purpose); works at phone width and from the URL hash; no `innerHTML` with manifest text; any change to the vendored three.js needs a CREDITS entry
+- **Site code** (`site/`): no new network calls or third-party scripts (three.js is vendored on purpose; the one exception is the Twitch frame in `watch.html`, see NOTES.md); works at phone width and from the URL hash; no `innerHTML` with manifest text; any change to the vendored three.js needs a CREDITS entry
 - **Workflows**: pinned action SHAs kept, `permissions:` as narrow as possible, no secrets exposed to pull-request code from forks, nothing that publishes on a PR
 - **Generator scripts**: they must be runnable under `run_name="__main__"` through the Blender MCP; no absolute paths from one machine; a shared-helper or palette change needs every site group rebuilt with `tools/build_site_assets.py` (not only `build_all.py`)
 
