@@ -18,6 +18,7 @@ SLOTS = [row["slot"] for row in LIST["slots"]]
 ENTRIES = {a["id"]: a for a in json.loads((ROOT / "site" / "manifest.json").read_text(encoding="utf-8"))["assets"] if a["type"] == catalog_wardrobe.TYPE}
 FILE_LIMIT, WORN_LIMIT = 4_000_000, 4000           # bytes of a body with its closet, triangles of one dressed person
 GRID = 16
+HEM, SIDEWAYS = .45, .004                          # below every skirt, and how far the seat may move a bare leg sideways there, metres
 
 
 def read(body):
@@ -92,17 +93,28 @@ class Wardrobe(unittest.TestCase):
                 drawn = {int(u * GRID) + GRID * int(v * GRID) for u, v in coordinates}
                 self.assertEqual(drawn - {skin}, {row["swatch"] for row in garment["colors"]} - {skin}, f"{body}: {garment['mesh']}")
 
+    def test_sitting_down_leaves_the_bare_legs_their_width(self):
+        for body, (doc, binary, _size) in self.glbs.items():
+            meshes = self.meshes(body)
+            for garment in (g for g in GARMENTS if g["slot"] == "Bottom"):
+                primitive = meshes[garment["mesh"]]["primitives"][0]
+                at = glbrig.accessor(doc, binary, primitive["attributes"]["POSITION"])
+                moved = glbrig.accessor(doc, binary, primitive["targets"][0]["POSITION"])
+                most = max((abs(step[0]) for point, step in zip(at, moved) if point[1] < HEM), default=0.0)
+                self.assertLess(most, SIDEWAYS, f"{body}: {garment['mesh']}")
+
     def test_outfits_dress_the_whole_person(self):
         slot_of = {g["mesh"]: g["slot"] for g in GARMENTS}
         empty = {g["mesh"]: g["without"] for g in GARMENTS if "without" in g}
         needed = {row["slot"] for row in LIST["slots"] if row["none"] is None}
         for outfit in LIST["outfits"]:
             wears = outfit["wears"]
-            self.assertTrue(needed <= set(wears) <= set(SLOTS), outfit["label"])
+            self.assertLessEqual(needed, set(wears), outfit["label"])
+            self.assertLessEqual(set(wears), set(SLOTS), outfit["label"])
             self.assertTrue(all(slot_of[mesh] == slot for slot, mesh in wears.items()), outfit["label"])
             self.assertFalse({slot for mesh in wears.values() for slot in empty.get(mesh, ())} & set(wears), outfit["label"])
         labels = [outfit["label"] for outfit in LIST["outfits"]]
-        self.assertTrue({body["starts"] for body in LIST["bodies"]} <= set(labels))
+        self.assertLessEqual({body["starts"] for body in LIST["bodies"]}, set(labels))
 
     def test_the_site_shows_the_same_choices(self):
         for body in LIST["bodies"]:

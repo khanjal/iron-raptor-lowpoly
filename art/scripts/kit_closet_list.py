@@ -38,8 +38,9 @@ class Garment:
     parts: dict
     options: dict = field(default_factory=dict)
     without: tuple = ()
-    socks: str = None                                    # the swatch of the socks that show under long trousers; None: bare ankles
+    socks: str | None = None                                    # the swatch of the socks that show under long trousers; None: bare ankles
     repaint: dict = field(default_factory=dict)          # swatches the piece has of its own: swatch -> (the part's name, the swatch it gets here)
+    hooded: bool = False                                 # a hood lies on its back
 
     def colours(self):
         """(name, swatch) of every part, the main one first."""
@@ -53,7 +54,7 @@ class Garment:
 class Slot:
     """What the slot is called, and the name of wearing nothing in it (None: something is always worn)."""
     label: str
-    none: str = None
+    none: str | None = None
 
 
 BODIES = {
@@ -73,9 +74,9 @@ def hair(label, name, **more):
     return Garment(label, name, {"colour": ("Hair", HAIR), **more})
 
 
-def wear(label, name, options=None, without=(), repaint=None, socks=None, **parts):
+def wear(label, name, options=None, without=(), repaint=None, socks=None, hooded=False, **parts):
     """A garment; parts: argument of its piece = (the part's name, its swatch), the main one first."""
-    return Garment(label, name, parts, options or {}, without, socks, repaint or {})
+    return Garment(label, name, parts, options or {}, without, socks, repaint or {}, hooded)
 
 
 HOODED = ("Outer", "Tie")    # a hood on the back leaves no room for a jacket
@@ -104,22 +105,22 @@ CLOSET = {
              snow=("Snow", "porcelain")),
         wear("Quarter zip", "quarter_zip", without=TIELESS, colour=("Fleece", "book_green"), trim=(SLEEVE_ENDS, "beetle_green"),
              zip_colour=("Zip", "metal_galv")),
-        wear("Hoodie", "hoodie", without=HOODED, colour=("Hoodie", "water_blue"), trim=("Pouch and cuffs", "tile_blue")),
+        wear("Hoodie", "hoodie", without=HOODED, hooded=True, colour=("Hoodie", "water_blue"), trim=("Pouch and cuffs", "tile_blue")),
         wear("Bow blouse", "bow_blouse", without=TIELESS, colour=("Blouse", "fabric_pink"), bow=("Bow", "cloth_red")),
         wear("Day dress top", "dress_bodice", without=TIELESS, colour=("Dress", "cap_red"), trim=("Neck and sleeve ends", "book_red")),
         wear("Wrap top", "wrap_bodice", without=TIELESS, colour=("Wrap", "black"), edge=("Edges", "grey_suit")),
         wear("Pajama top", "pajama_top", without=TIELESS, colour=("Pajamas", "tile_green"), piping=("Piping", "enamel_cream")),
         wear("Coverall top", "coverall_top", without=TIELESS, colour=("Coverall", "tan_b"), trim=("Patches and cuffs", "dead_wood"),
              zip_colour=("Zip", "metal_galv")),
-        wear("Creature suit top", "creature_top", without=HOODED, colour=("Fleece", "paint_white"), belly=("Belly and ears", "teddy")),
+        wear("Creature suit top", "creature_top", without=HOODED, hooded=True, colour=("Fleece", "paint_white"), belly=("Belly and ears", "teddy")),
     ],
     "Outer": [
         wear(SUIT_JACKET, "blazer", colour=("Jacket", "rubber"), lapel=("Lapels", "black_c"), button=("Buttons", "black_c")),
         wear("Blazer", "blazer", colour=("Jacket", "navy"), lapel=("Lapels", "screen"), button=("Buttons", "alien_gold")),
-        wear("Long cardigan", "long_cardigan", colour=("Cardigan", "dough"), trim=("Edges", "crust")),
+        wear("Cardigan", "long_cardigan", colour=("Cardigan", "dough"), trim=("Edges", "crust")),
         wear("Fleece vest", "fleece_vest", colour=("Vest", "metal_dark"), trim=("Pocket and hem", "shingle"), zip_colour=("Zip", "office_grey")),
         wear("Puffer vest", "puffer_vest", colour=("Vest", "basket_orange"), seam=("Seams", "copper"), edge=("Edges", "copper")),
-        wear("Zip hoodie", "zip_hoodie", colour=("Hoodie", "fur_grey"), trim=("Cords and pockets", "stucco")),
+        wear("Zip hoodie", "zip_hoodie", hooded=True, colour=("Hoodie", "fur_grey"), trim=("Cords and pockets", "stucco")),
         wear("Denim jacket", "denim_jacket", colour=("Jacket", "truck_blue"), stitch=("Stitching", "siding_yellow")),
         wear("Windbreaker", "windbreaker", colour=("Jacket", "plant_green"), trim=("Edges and cuffs", "paint_yellow")),
     ],
@@ -168,7 +169,7 @@ OUTFITS = {
     "Wrap dress": {"Hair": "Long", "Top": "Wrap top", "Bottom": PENCIL_SKIRT, "Shoes": DRESS_SHOES},
     "Programmer": {"Hair": "Shag", "Top": "T-shirt", "Outer": "Zip hoodie", "Bottom": "Jeans", "Shoes": "Sneakers"},
     "Finance floor": {"Hair": "Short", "Top": "Rolled sleeves", "Outer": "Fleece vest", "Bottom": "Chinos", "Shoes": "Loafers"},
-    "Professor": {"Hair": "Thinning", "Top": "Argyle vest", "Outer": "Long cardigan", "Bottom": "Cargo pants", "Shoes": CHELSEA_BOOTS},
+    "Professor": {"Hair": "Thinning", "Top": "Argyle vest", "Outer": "Cardigan", "Bottom": "Cargo pants", "Shoes": CHELSEA_BOOTS},
     "Gallery": {"Hair": "Buzz cut", "Top": "Turtleneck", "Bottom": "Wide-leg pants", "Shoes": CHELSEA_BOOTS},
     "Winter party": {"Hair": "Ponytail", "Top": "Festive sweater", "Bottom": "Plaid skirt", "Shoes": "Loafers"},
     "Weekend": {"Hair": "Ponytail", "Top": "Quarter zip", "Bottom": "Leggings", "Shoes": "Sneakers"},

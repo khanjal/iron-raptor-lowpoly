@@ -167,8 +167,9 @@ def build_closets(g):
     import kit_closet
     import kit_closet_list
     import kit_pieces
-    pieces = [module for name, module in sorted(sys.modules.items()) if name.startswith("kit_wardrobe_")]
-    for module in (gp_clips, fresh_people, kit_pieces, *pieces, kit_closet_list, kit_closet):
+    first = [f"kit_wardrobe_{name}" for name in ("bottoms", "tops", "outerwear", "footwear", "shirts")]          # the others take functions from these
+    pieces = [*first, *sorted(name for name in sys.modules if name.startswith("kit_wardrobe_") and name not in first)]
+    for module in (gp_clips, fresh_people, kit_pieces, *(sys.modules[name] for name in pieces), kit_closet_list, kit_closet):
         importlib.reload(module)
     done = []
     for key, pid in g["closet"].items():

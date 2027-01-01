@@ -915,6 +915,23 @@ def _measure(meshes):
     return tris, lo, hi
 
 
+def _option_choice(o):
+    """The choice that a mesh is, with how it acts on the other groups."""
+    choice = {"name": o["option"], "node": plain(o.name)}
+    if o.get("covers"):
+        choice["covers"] = True
+    if o.get("without"):
+        choice["without"] = list(o["without"])
+    return choice
+
+
+def _name_tucked(groups, meshes):
+    """Give each choice that has a second mesh for under a jacket the name of that."""
+    small = {plain(o["tucked"]): plain(o.name) for o in meshes if "tucked" in o}
+    for choice in (c for g in groups.values() for c in g["choices"] if c["node"] in small):
+        choice["tucked"] = small[choice["node"]]
+
+
 def option_groups(meshes):
     """The option groups among the meshes (the parts quadruped_builder's Context.make kept apart, such as the buck's antler sets), in the order they were
     made: [{"name", "default", "none" (the label of showing no choice, or None), "choices": [{"name", "node"}]}].
@@ -927,18 +944,12 @@ def option_groups(meshes):
         if same:
             same.setdefault("with", []).append(plain(o.name))          # several meshes shown together (the Earth's storms)
         else:
-            g["choices"].append({"name": o["option"], "node": plain(o.name)})
-            if o.get("covers"):
-                g["choices"][-1]["covers"] = True
-            if o.get("without"):
-                g["choices"][-1]["without"] = list(o["without"])
+            g["choices"].append(_option_choice(o))
         if o["option_default"]:
             g["default"] = o["option"]
         if "option_none" in o:
             g["none"] = o["option_none"]
-    small = {plain(o["tucked"]): plain(o.name) for o in meshes if "tucked" in o}
-    for choice in (c for g in groups.values() for c in g["choices"] if c["node"] in small):
-        choice["tucked"] = small[choice["node"]]
+    _name_tucked(groups, meshes)
     for g in groups.values():
         if g["default"] is None and g["none"] is None:
             raise ValueError(f"option group {g['name']} has no default choice")
@@ -1069,6 +1080,17 @@ def _gltf_options(out, rigged, info, shaped=False, sparse=False):
     return {k: v for k, v in want.items() if k in props}
 
 
+def _sparse(objs, shapes):
+    """Whether the shapes are stored sparsely: a model with many of them, or one that asks for it."""
+    return shapes > MANY_SHAPES or any(o.get("sparse_shapes") for o in objs)
+
+
+def _compact(path, objs):
+    """Store the weights and coordinates of a model that asks for it in fewer bytes."""
+    if any(o.get("compact") for o in objs):
+        compact_glb.compact(path)
+
+
 def export_glb(coll, name, rigged=None, meta=True, empties=False):
     """Export one collection as a binary glTF (GLB) for the web viewer: out_dir()/glb/<name>.glb (or glb_dir() when it was set).
 
@@ -1101,7 +1123,7 @@ def export_glb(coll, name, rigged=None, meta=True, empties=False):
     sc.render.fps, sc.render.fps_base = GLB_FPS, 1.0
     try:
         shapes = max((len(o.data.shape_keys.key_blocks) for o in objs if o.type == "MESH" and o.data.shape_keys), default=0)
-        bpy.ops.export_scene.gltf(**_gltf_options(out, rigged, info, shapes > 0, shapes > MANY_SHAPES or any(o.get("sparse_shapes") for o in objs)))
+        bpy.ops.export_scene.gltf(**_gltf_options(out, rigged, info, shapes > 0, _sparse(objs, shapes)))
     finally:
         sc.render.fps = saved_fps
         for o, loc in saved_loc:
@@ -1114,8 +1136,7 @@ def export_glb(coll, name, rigged=None, meta=True, empties=False):
     _no_weights(out, d)
     if rigged:
         slots_last.reorder(out)
-    if any(o.get("compact") for o in objs):
-        compact_glb.compact(out)
+    _compact(out, objs)
     if meta:
         md = out_dir() / "meta"
         md.mkdir(parents=True, exist_ok=True)

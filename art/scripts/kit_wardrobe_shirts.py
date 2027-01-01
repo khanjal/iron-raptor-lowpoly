@@ -141,7 +141,13 @@ def v_neck_sweater(colour="alien_violet", trim="grape_purple", shirt="paper"):
     def draw(f, _head):
         start = len(f.s.faces)
         body = torso_tube(f, steps(RINGS, 1.02, 1.53), TOP_EASE, lambda z: trim if z < 1.07 else colour)
-        f.sleeves(body, .725, .011, lambda x: shirt if x > .69 else trim if x > .64 else colour)
+
+        def sleeve(x):
+            if x > .69:
+                return shirt
+            return trim if x > .64 else colour
+
+        f.sleeves(body, .725, .011, sleeve)
         shirt_in_a_v(f, start, trim, shirt, 1.36)
 
     return pull_on(1.02, .725, draw)
@@ -155,8 +161,8 @@ def argyle_vest(colour="fabric_mustard", trim="brick", shirt="egg_white"):
         body = torso_tube(f, steps(RINGS, 1.02, 1.53), TOP_EASE, lambda z: trim if z < 1.07 else colour)
         knitted = range(start, len(f.s.faces))
         f.sleeves(body, .725, .010, shirt)
-        for x in (-.075, 0.0, .075):
-            for z in (1.13, 1.23) if x == 0.0 else (1.13, 1.23, 1.33):
+        for x, heights in ((-.075, (1.13, 1.23, 1.33)), (0.0, (1.13, 1.23)), (.075, (1.13, 1.23, 1.33))):
+            for z in heights:
                 f.s.inlays.append((knitted, list(diamond(x, z, .034, .046)), trim, front_of(f), (0, 2), 0.0))
         shirt_in_a_v(f, start, trim, shirt, 1.37)
 

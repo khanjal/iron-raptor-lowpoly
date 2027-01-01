@@ -44,6 +44,7 @@ def _repack(doc, views, accessor, name):
     """Put one attribute's numbers in a smaller view and say so in its accessor."""
     kind, pack = STORED[name]
     views[accessor["bufferView"]] = b"".join(pack(row) for row in _rows(doc, views, accessor, WIDTH[name]))
+    doc["bufferViews"][accessor["bufferView"]].pop("byteStride", None)          # (that of the floats; packed rows need none)
     accessor.update(componentType=kind, normalized=True, byteOffset=0)
     for bound in ("min", "max"):
         accessor.pop(bound, None)

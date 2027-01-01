@@ -50917,8 +50917,8 @@
        "covers": true
       },
       {
-       "name": "Long cardigan",
-       "node": "Outer_LongCardigan",
+       "name": "Cardigan",
+       "node": "Outer_Cardigan",
        "covers": true
       },
       {
@@ -51733,8 +51733,8 @@
        "covers": true
       },
       {
-       "name": "Long cardigan",
-       "node": "Outer_LongCardigan",
+       "name": "Cardigan",
+       "node": "Outer_Cardigan",
        "covers": true
       },
       {
@@ -52312,7 +52312,7 @@
    "size": [
     0.716,
     1.68,
-    0.429
+    0.413
    ],
    "glb": "models/GP_Wardrobe_WomanBroad_01.glb",
    "thumb": "thumbs/GP_Wardrobe_WomanBroad_01.png",
@@ -52551,8 +52551,8 @@
        "covers": true
       },
       {
-       "name": "Long cardigan",
-       "node": "Outer_LongCardigan",
+       "name": "Cardigan",
+       "node": "Outer_Cardigan",
        "covers": true
       },
       {
@@ -53128,7 +53128,7 @@
    "size": [
     0.722,
     1.707,
-    0.326
+    0.322
    ],
    "glb": "models/GP_Wardrobe_Woman_01.glb",
    "thumb": "thumbs/GP_Wardrobe_Woman_01.png",
@@ -53367,8 +53367,8 @@
        "covers": true
       },
       {
-       "name": "Long cardigan",
-       "node": "Outer_LongCardigan",
+       "name": "Cardigan",
+       "node": "Outer_Cardigan",
        "covers": true
       },
       {
