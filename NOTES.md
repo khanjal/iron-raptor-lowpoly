@@ -1116,3 +1116,7 @@ Four bodies, `GP_Wardrobe_Man_01`, `_Woman_01`, `_ManBroad_01` and `_WomanBroad_
 - **Sitting:** `soft_belly` on a rig lets a forearm press that far into the belly (`gp_seat.Arms`); only the broad man uses it. Nothing changes for rigs without it.
 - **Viewer:** a choice may have a `tucked` node, shown in its place while a choice that `covers` is shown, and an option group may start on its `none`.
 - **Looked at:** every garment on the man and all 16 outfits on all four bodies, standing, walking and sitting. **Not checked:** every pairing of garments (19 x 8 x 14 x 10), other clips of the people on these bodies, FBX.
+
+## A page for Twitch's player (2027-01-01)
+
+`site/watch.html` (script `site/watch.js`) is an exception to "no third-party content on the site", at the owner's request: a desktop game opens it to show a live stream. Twitch's player works only on a page with a secure web address, and its name must match that address (`parent`). Twitch checks every page around its player, so the game must open this page as a view or window of its own, not in a frame. The page is not linked from the asset browser, loads no script of Twitch's (the player is a frame, and the page's policy allows no other), and keeps no data. **Not checked:** the real player, which cannot be reached from the cloud session that wrote it.
