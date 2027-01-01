@@ -208562,6 +208562,3525 @@
      "hex": "#9A5530"
     }
    ]
+  },
+  {
+   "id": "GO_DeskFan_01",
+   "name": "Desk fan",
+   "type": "appliances/home/fan",
+   "tags": [
+    "black",
+    "cooling",
+    "cream",
+    "desk",
+    "fan",
+    "new",
+    "office",
+    "pink",
+    "red",
+    "retro",
+    "teal"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 988,
+   "size": [
+    0.173,
+    0.277,
+    0.144
+   ],
+   "glb": "models/GO_DeskFan_01.glb",
+   "thumb": "thumbs/GO_DeskFan_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GO_DeskFan_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 89,
+     "hex": "#5FA5A0"
+    },
+    {
+     "part": "Blades and keys",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Wire cage",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Hub",
+     "swatch": 3,
+     "hex": "#4A525A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {}
+    },
+    {
+     "name": "Cream",
+     "hex": "#E8DDBE",
+     "swap": {
+      "89": "#E8DDBE",
+      "6": "#5FA5A0"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "89": "#B8443B"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "89": "#1B1B1E",
+      "6": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#D9A0A8",
+     "swap": {
+      "89": "#D9A0A8"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GO_CardHolder_01",
+   "name": "Business card holder",
+   "type": "decor/desk/card-holder",
+   "tags": [
+    "black",
+    "cards",
+    "desk",
+    "gold",
+    "new",
+    "office",
+    "paper",
+    "stationery",
+    "steel",
+    "wood"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 106,
+   "size": [
+    0.1,
+    0.053,
+    0.046
+   ],
+   "glb": "models/GO_CardHolder_01.glb",
+   "thumb": "thumbs/GO_CardHolder_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Holder",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Cards",
+     "swatch": 77,
+     "hex": "#F0EBDD"
+    },
+    {
+     "part": "Printed mark",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    },
+    {
+     "part": "Printed lines",
+     "swatch": 19,
+     "hex": "#8C8C88"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Steel",
+     "hex": "#A9B4BC",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "2": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Gold",
+     "hex": "#D4AF37",
+     "swap": {
+      "2": "#D4AF37"
+     }
+    },
+    {
+     "name": "Wood",
+     "hex": "#6B4A2E",
+     "swap": {
+      "2": "#6B4A2E",
+      "40": "#5E7F5A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GO_DeskClock_01",
+   "name": "Digital desk clock",
+   "type": "decor/desk/clock",
+   "tags": [
+    "black",
+    "clock",
+    "dark-wood",
+    "desk",
+    "digital",
+    "glow",
+    "light-wood",
+    "new",
+    "office",
+    "time",
+    "white",
+    "wood"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 270,
+   "size": [
+    0.16,
+    0.072,
+    0.06
+   ],
+   "glb": "models/GO_DeskClock_01.glb",
+   "thumb": "thumbs/GO_DeskClock_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Wooden case",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    },
+    {
+     "part": "Display",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Buttons",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Dark wood",
+     "hex": "#6B4A2E",
+     "swap": {}
+    },
+    {
+     "name": "Light wood",
+     "hex": "#C9A06A",
+     "swap": {
+      "1": "#C9A06A"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "1": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#4A525A",
+     "swap": {
+      "1": "#4A525A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GO_MacroPad_01",
+   "name": "Stream control pad",
+   "type": "decor/desk/control-pad",
+   "tags": [
+    "black",
+    "computer",
+    "desk",
+    "gaming",
+    "glow",
+    "keys",
+    "new",
+    "office",
+    "streaming",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 436,
+   "size": [
+    0.12,
+    0.073,
+    0.095
+   ],
+   "glb": "models/GO_MacroPad_01.glb",
+   "thumb": "thumbs/GO_MacroPad_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Case",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Keys",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    },
+    {
+     "part": "Stand",
+     "swatch": 3,
+     "hex": "#4A525A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "7": "#E6E2D6",
+      "15": "#4A525A",
+      "3": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GO_FileSorter_01",
+   "name": "File sorter with folders",
+   "type": "decor/desk/file-sorter",
+   "tags": [
+    "charcoal",
+    "desk",
+    "files",
+    "folders",
+    "manila",
+    "new",
+    "office",
+    "paper",
+    "stationery",
+    "storage",
+    "white-rack"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 492,
+   "size": [
+    0.23,
+    0.217,
+    0.17
+   ],
+   "glb": "models/GO_FileSorter_01.glb",
+   "thumb": "thumbs/GO_FileSorter_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Rack",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "First folder",
+     "swatch": 57,
+     "hex": "#C9A43A"
+    },
+    {
+     "part": "Second folder",
+     "swatch": 71,
+     "hex": "#7FB3C8"
+    },
+    {
+     "part": "Third folder",
+     "swatch": 13,
+     "hex": "#B8443B"
+    },
+    {
+     "part": "Fourth folder",
+     "swatch": 56,
+     "hex": "#5E7F5A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Charcoal",
+     "hex": "#4A525A",
+     "swap": {}
+    },
+    {
+     "name": "Manila",
+     "hex": "#4A525A",
+     "swap": {
+      "3": "#4A525A",
+      "57": "#C49A5E",
+      "71": "#B79A6A",
+      "13": "#D9B957",
+      "56": "#C49A5E"
+     }
+    },
+    {
+     "name": "White rack",
+     "hex": "#E6E2D6",
+     "swap": {
+      "3": "#E6E2D6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GO_GameController_01",
+   "name": "Game controller",
+   "type": "decor/desk/game-controller",
+   "tags": [
+    "black",
+    "blue",
+    "console",
+    "desk",
+    "gamepad",
+    "gaming",
+    "new",
+    "office",
+    "purple",
+    "red",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 952,
+   "size": [
+    0.166,
+    0.05,
+    0.11
+   ],
+   "glb": "models/GO_GameController_01.glb",
+   "thumb": "thumbs/GO_GameController_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Cross pad and triggers",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Sticks",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Buttons",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#2E2E32",
+     "swap": {
+      "6": "#2E2E32",
+      "7": "#4A525A"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "6": "#B8443B"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "6": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Purple",
+     "hex": "#6E4FA0",
+     "swap": {
+      "6": "#6E4FA0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GO_HolePunch_01",
+   "name": "Hole punch",
+   "type": "decor/desk/hole-punch",
+   "tags": [
+    "black",
+    "blue",
+    "desk",
+    "new",
+    "office",
+    "paper",
+    "punch",
+    "red",
+    "stationery",
+    "teal"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 340,
+   "size": [
+    0.12,
+    0.072,
+    0.109
+   ],
+   "glb": "models/GO_HolePunch_01.glb",
+   "thumb": "thumbs/GO_HolePunch_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Lever",
+     "swatch": 13,
+     "hex": "#B8443B"
+    },
+    {
+     "part": "Base",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    },
+    {
+     "part": "Steel plate",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Punches",
+     "swatch": 3,
+     "hex": "#4A525A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "13": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#4A525A",
+     "swap": {
+      "13": "#4A525A",
+      "3": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "13": "#5FA5A0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GO_Nameplate_01",
+   "name": "Desk nameplate, blank",
+   "type": "decor/desk/nameplate",
+   "tags": [
+    "black-on-light-wood",
+    "blank",
+    "brass",
+    "brass-on-dark-wood",
+    "desk",
+    "name",
+    "new",
+    "office",
+    "plate",
+    "steel-on-black",
+    "white-on-light-wood",
+    "wood"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 128,
+   "size": [
+    0.256,
+    0.058,
+    0.06
+   ],
+   "glb": "models/GO_Nameplate_01.glb",
+   "thumb": "thumbs/GO_Nameplate_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Wooden wedge",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    },
+    {
+     "part": "Name plate",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Screws",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brass on dark wood",
+     "hex": "#6B4A2E",
+     "swap": {}
+    },
+    {
+     "name": "Steel on black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "1": "#1B1B1E",
+      "27": "#A9B4BC",
+      "2": "#4A525A"
+     }
+    },
+    {
+     "name": "White on light wood",
+     "hex": "#C9A06A",
+     "swap": {
+      "1": "#C9A06A",
+      "27": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Black on light wood",
+     "hex": "#C9A06A",
+     "swap": {
+      "1": "#C9A06A",
+      "27": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GO_DeskOrganizer_01",
+   "name": "Desk organizer",
+   "type": "decor/desk/organizer",
+   "tags": [
+    "clips",
+    "dark-gray",
+    "dark-grey",
+    "desk",
+    "new",
+    "office",
+    "pens",
+    "pink",
+    "stationery",
+    "storage",
+    "teal",
+    "white",
+    "wood"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 602,
+   "size": [
+    0.21,
+    0.148,
+    0.11
+   ],
+   "glb": "models/GO_DeskOrganizer_01.glb",
+   "thumb": "thumbs/GO_DeskOrganizer_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Organizer",
+     "swatch": 130,
+     "hex": "#5C6066"
+    },
+    {
+     "part": "Note pad",
+     "swatch": 119,
+     "hex": "#F2DC3C"
+    },
+    {
+     "part": "Clips and pen tips",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Dark gray",
+     "hex": "#5C6066",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "130": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Wood",
+     "hex": "#C9A06A",
+     "swap": {
+      "130": "#C9A06A"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "130": "#5FA5A0"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#D9A0A8",
+     "swap": {
+      "130": "#D9A0A8"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GO_PenStand_01",
+   "name": "Pen on a desk base",
+   "type": "decor/desk/pen-stand",
+   "tags": [
+    "blue-pen",
+    "classic",
+    "desk",
+    "green-pen",
+    "marble",
+    "new",
+    "office",
+    "pen",
+    "red-pen",
+    "stationery"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 316,
+   "size": [
+    0.13,
+    0.163,
+    0.111
+   ],
+   "glb": "models/GO_PenStand_01.glb",
+   "thumb": "thumbs/GO_PenStand_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Pen",
+     "swatch": 74,
+     "hex": "#8A2E2E"
+    },
+    {
+     "part": "Stone base",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Brass parts",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red pen",
+     "hex": "#8A2E2E",
+     "swap": {}
+    },
+    {
+     "name": "Blue pen",
+     "hex": "#2E4A7A",
+     "swap": {
+      "74": "#2E4A7A"
+     }
+    },
+    {
+     "name": "Green pen",
+     "hex": "#2E6A4A",
+     "swap": {
+      "74": "#2E6A4A"
+     }
+    },
+    {
+     "name": "Marble",
+     "hex": "#2B3A55",
+     "swap": {
+      "74": "#2B3A55",
+      "7": "#E6E2D6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GO_PhoneStand_01",
+   "name": "Phone on a charging stand",
+   "type": "decor/desk/phone-stand",
+   "tags": [
+    "black",
+    "charger",
+    "desk",
+    "gray",
+    "grey",
+    "new",
+    "office",
+    "phone",
+    "pink",
+    "wireless"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 570,
+   "size": [
+    0.098,
+    0.157,
+    0.097
+   ],
+   "glb": "models/GO_PhoneStand_01.glb",
+   "thumb": "thumbs/GO_PhoneStand_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GO_PhoneStand_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Stand",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    },
+    {
+     "part": "Phone",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Screen",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    },
+    {
+     "part": "Clock figures",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#4A525A",
+     "swap": {
+      "129": "#4A525A"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#D9A0A8",
+     "swap": {
+      "129": "#D9A0A8",
+      "7": "#E6E2D6",
+      "20": "#6E4FA0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GO_StickyNotes_01",
+   "name": "Sticky note pads",
+   "type": "decor/desk/sticky-notes",
+   "tags": [
+    "desk",
+    "green-on-top",
+    "new",
+    "notes",
+    "office",
+    "orange-on-top",
+    "paper",
+    "stationery",
+    "yellow-on-top"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 86,
+   "size": [
+    0.091,
+    0.043,
+    0.088
+   ],
+   "glb": "models/GO_StickyNotes_01.glb",
+   "thumb": "thumbs/GO_StickyNotes_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Top pad",
+     "swatch": 119,
+     "hex": "#F2DC3C"
+    },
+    {
+     "part": "Middle pad",
+     "swatch": 66,
+     "hex": "#D9A0A8"
+    },
+    {
+     "part": "Bottom pad",
+     "swatch": 71,
+     "hex": "#7FB3C8"
+    },
+    {
+     "part": "Handwriting",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Yellow on top",
+     "hex": "#F2DC3C",
+     "swap": {}
+    },
+    {
+     "name": "Green on top",
+     "hex": "#8FBF3A",
+     "swap": {
+      "119": "#8FBF3A",
+      "66": "#F2DC3C",
+      "71": "#D9A0A8"
+     }
+    },
+    {
+     "name": "Orange on top",
+     "hex": "#E8922A",
+     "swap": {
+      "119": "#E8922A",
+      "66": "#F2DC3C",
+      "71": "#8FBF3A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GO_Webcam_01",
+   "name": "Webcam on a tripod",
+   "type": "decor/desk/webcam",
+   "tags": [
+    "black",
+    "blue",
+    "camera",
+    "computer",
+    "desk",
+    "new",
+    "office",
+    "streaming",
+    "video",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 616,
+   "size": [
+    0.098,
+    0.128,
+    0.087
+   ],
+   "glb": "models/GO_Webcam_01.glb",
+   "thumb": "thumbs/GO_Webcam_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Camera",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Tripod",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Lens ring and neck",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Lens",
+     "swatch": 61,
+     "hex": "#1E2A33"
+    },
+    {
+     "part": "Tripod feet",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "7": "#E6E2D6",
+      "3": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "7": "#2F5F8F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GO_DeskMat_01",
+   "name": "Desk mat with a mouse",
+   "type": "decor/electronics/desk-mat",
+   "tags": [
+    "desk",
+    "forest",
+    "gray",
+    "grey",
+    "mat",
+    "mountains",
+    "mouse",
+    "new",
+    "night-blue",
+    "office",
+    "sunset"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 421,
+   "size": [
+    0.6,
+    0.039,
+    0.3
+   ],
+   "glb": "models/GO_DeskMat_01.glb",
+   "thumb": "thumbs/GO_DeskMat_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GO_MousePad_01"
+   ],
+   "paintable": [
+    {
+     "part": "Sky",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    },
+    {
+     "part": "Far mountains",
+     "swatch": 63,
+     "hex": "#56708F"
+    },
+    {
+     "part": "Near mountains",
+     "swatch": 86,
+     "hex": "#8FAEC4"
+    },
+    {
+     "part": "Sun",
+     "swatch": 57,
+     "hex": "#C9A43A"
+    },
+    {
+     "part": "Mouse",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Night blue",
+     "hex": "#2B3A55",
+     "swap": {}
+    },
+    {
+     "name": "Sunset",
+     "hex": "#C0643A",
+     "swap": {
+      "20": "#C0643A",
+      "63": "#9A3A38",
+      "86": "#8A2E2E",
+      "57": "#F2DC3C",
+      "6": "#4A525A"
+     }
+    },
+    {
+     "name": "Forest",
+     "hex": "#A8BDA0",
+     "swap": {
+      "20": "#A8BDA0",
+      "63": "#5E7F5A",
+      "86": "#3F5F46",
+      "57": "#E8DDBE"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#4A525A",
+     "swap": {
+      "20": "#4A525A",
+      "63": "#8A8D91",
+      "86": "#B8BBBE",
+      "57": "#E6E2D6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GO_MousePad_01",
+   "name": "Mouse pad with wrist rest",
+   "type": "decor/electronics/desk-mat",
+   "tags": [
+    "black",
+    "desk",
+    "gray",
+    "green",
+    "grey",
+    "mat",
+    "mouse",
+    "new",
+    "office",
+    "pad",
+    "pink",
+    "wrist"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 182,
+   "size": [
+    0.22,
+    0.021,
+    0.25
+   ],
+   "glb": "models/GO_MousePad_01.glb",
+   "thumb": "thumbs/GO_MousePad_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GO_DeskMat_01"
+   ],
+   "paintable": [
+    {
+     "part": "Mat",
+     "swatch": 65,
+     "hex": "#8A8D91"
+    },
+    {
+     "part": "Wrist rest",
+     "swatch": 63,
+     "hex": "#56708F"
+    },
+    {
+     "part": "Edge",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gray",
+     "hex": "#8A8D91",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#2E2E32",
+     "swap": {
+      "65": "#2E2E32",
+      "63": "#4A525A",
+      "7": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#D9A0A8",
+     "swap": {
+      "65": "#D9A0A8",
+      "63": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#5E7F5A",
+     "swap": {
+      "65": "#5E7F5A",
+      "63": "#E6E2D6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GO_HeadphoneStand_01",
+   "name": "Headphones on a wooden stand",
+   "type": "decor/electronics/headphones",
+   "tags": [
+    "audio",
+    "black-and-brown",
+    "desk",
+    "headphones",
+    "music",
+    "new",
+    "office",
+    "red",
+    "stand",
+    "teal",
+    "white",
+    "wood"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 896,
+   "size": [
+    0.195,
+    0.274,
+    0.134
+   ],
+   "glb": "models/GO_HeadphoneStand_01.glb",
+   "thumb": "thumbs/GO_HeadphoneStand_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GO_HeadphoneStand_02"
+   ],
+   "paintable": [
+    {
+     "part": "Wooden stand",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    },
+    {
+     "part": "Headphones",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Ear cushions",
+     "swatch": 126,
+     "hex": "#9A5530"
+    },
+    {
+     "part": "Metal parts",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Black and brown",
+     "hex": "#6B4A2E",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#C9A06A",
+     "swap": {
+      "1": "#C9A06A",
+      "7": "#E6E2D6",
+      "126": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#C9A06A",
+     "swap": {
+      "1": "#C9A06A",
+      "7": "#5FA5A0",
+      "126": "#E8DDBE"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#6B4A2E",
+     "swap": {
+      "7": "#B8443B",
+      "126": "#2E2E32"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GO_HeadphoneStand_02",
+   "name": "Gaming headset on a lit stand",
+   "type": "decor/electronics/headphones",
+   "tags": [
+    "black",
+    "blue",
+    "desk",
+    "gaming",
+    "glow",
+    "headphones",
+    "headset",
+    "new",
+    "office",
+    "pink",
+    "stand",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 970,
+   "size": [
+    0.199,
+    0.272,
+    0.172
+   ],
+   "glb": "models/GO_HeadphoneStand_02.glb",
+   "thumb": "thumbs/GO_HeadphoneStand_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GO_HeadphoneStand_01"
+   ],
+   "paintable": [
+    {
+     "part": "Stand",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Headset shells",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Cushions and microphone",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Sliders",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White",
+     "hex": "#4A525A",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#4A525A",
+     "swap": {
+      "3": "#4A525A",
+      "6": "#2E2E32"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#E6E2D6",
+     "swap": {
+      "3": "#E6E2D6",
+      "6": "#D9A0A8",
+      "7": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#4A525A",
+     "swap": {
+      "6": "#2F5F8F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GO_Keyboard_Compact_01",
+   "name": "Compact keyboard",
+   "type": "decor/electronics/keyboard",
+   "tags": [
+    "charcoal",
+    "cream-and-blue",
+    "desk",
+    "green",
+    "keyboard",
+    "mechanical",
+    "new",
+    "office",
+    "pink",
+    "small"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 670,
+   "size": [
+    0.296,
+    0.031,
+    0.106
+   ],
+   "glb": "models/GO_Keyboard_Compact_01.glb",
+   "thumb": "thumbs/GO_Keyboard_Compact_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GO_Keyboard_Mechanical_01",
+    "GO_Keyboard_Split_01",
+    "GO_Keyboard_Typewriter_01"
+   ],
+   "paintable": [
+    {
+     "part": "Case",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Letter keys",
+     "swatch": 17,
+     "hex": "#E8DDBE"
+    },
+    {
+     "part": "Side keys",
+     "swatch": 63,
+     "hex": "#56708F"
+    },
+    {
+     "part": "Accent keys",
+     "swatch": 57,
+     "hex": "#C9A43A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Cream and blue",
+     "hex": "#E6E2D6",
+     "swap": {}
+    },
+    {
+     "name": "Charcoal",
+     "hex": "#4A525A",
+     "swap": {
+      "6": "#4A525A",
+      "17": "#B8BBBE",
+      "63": "#2E2E32",
+      "57": "#D9702A"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#E6E2D6",
+     "swap": {
+      "6": "#E6E2D6",
+      "17": "#E8DDBE",
+      "63": "#5E7F5A",
+      "57": "#D9702A"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#D9A0A8",
+     "swap": {
+      "6": "#D9A0A8",
+      "17": "#E6E2D6",
+      "63": "#E8DDBE",
+      "57": "#6E4FA0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GO_Keyboard_Mechanical_01",
+   "name": "Mechanical keyboard, lit",
+   "type": "decor/electronics/keyboard",
+   "tags": [
+    "charcoal",
+    "desk",
+    "gaming",
+    "glow",
+    "keyboard",
+    "mechanical",
+    "navy",
+    "new",
+    "office",
+    "pink",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 944,
+   "size": [
+    0.316,
+    0.037,
+    0.128
+   ],
+   "glb": "models/GO_Keyboard_Mechanical_01.glb",
+   "thumb": "thumbs/GO_Keyboard_Mechanical_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GO_Keyboard_Compact_01",
+    "GO_Keyboard_Split_01",
+    "GO_Keyboard_Typewriter_01"
+   ],
+   "paintable": [
+    {
+     "part": "Case",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Keys",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    },
+    {
+     "part": "Accent keys",
+     "swatch": 13,
+     "hex": "#B8443B"
+    },
+    {
+     "part": "Knob",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Charcoal",
+     "hex": "#4A525A",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "3": "#E6E2D6",
+      "15": "#B8BBBE",
+      "13": "#5FA5A0"
+     }
+    },
+    {
+     "name": "Navy",
+     "hex": "#2B3A55",
+     "swap": {
+      "3": "#2B3A55",
+      "15": "#56708F",
+      "13": "#C9A43A"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#D9A0A8",
+     "swap": {
+      "3": "#D9A0A8",
+      "15": "#E6E2D6",
+      "13": "#6E4FA0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GO_Keyboard_Split_01",
+   "name": "Split keyboard",
+   "type": "decor/electronics/keyboard",
+   "tags": [
+    "charcoal",
+    "desk",
+    "ergonomic",
+    "keyboard",
+    "new",
+    "office",
+    "split",
+    "walnut",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 720,
+   "size": [
+    0.313,
+    0.036,
+    0.118
+   ],
+   "glb": "models/GO_Keyboard_Split_01.glb",
+   "thumb": "thumbs/GO_Keyboard_Split_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GO_Keyboard_Mechanical_01",
+    "GO_Keyboard_Compact_01",
+    "GO_Keyboard_Typewriter_01"
+   ],
+   "paintable": [
+    {
+     "part": "Case",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Keys",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    },
+    {
+     "part": "Accent keys",
+     "swatch": 13,
+     "hex": "#B8443B"
+    },
+    {
+     "part": "Lead",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Charcoal",
+     "hex": "#4A525A",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "3": "#E6E2D6",
+      "15": "#B8BBBE",
+      "13": "#56708F"
+     }
+    },
+    {
+     "name": "Walnut",
+     "hex": "#6B4A2E",
+     "swap": {
+      "3": "#6B4A2E",
+      "15": "#E8DDBE",
+      "13": "#5E7F5A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GO_Keyboard_Typewriter_01",
+   "name": "Typewriter-style keyboard",
+   "type": "decor/electronics/keyboard",
+   "tags": [
+    "dark-wood",
+    "desk",
+    "green",
+    "keyboard",
+    "keys",
+    "light-wood",
+    "new",
+    "office",
+    "pink",
+    "retro",
+    "round",
+    "wood"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 972,
+   "size": [
+    0.3,
+    0.051,
+    0.142
+   ],
+   "glb": "models/GO_Keyboard_Typewriter_01.glb",
+   "thumb": "thumbs/GO_Keyboard_Typewriter_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GO_Keyboard_Mechanical_01",
+    "GO_Keyboard_Compact_01",
+    "GO_Keyboard_Split_01"
+   ],
+   "paintable": [
+    {
+     "part": "Wooden case",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    },
+    {
+     "part": "Key bed",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Keys",
+     "swatch": 17,
+     "hex": "#E8DDBE"
+    },
+    {
+     "part": "Roller",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Roller knobs",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Dark wood",
+     "hex": "#6B4A2E",
+     "swap": {}
+    },
+    {
+     "name": "Light wood",
+     "hex": "#C9A06A",
+     "swap": {
+      "1": "#C9A06A",
+      "3": "#E6E2D6",
+      "17": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#2E6A4A",
+     "swap": {
+      "1": "#2E6A4A",
+      "3": "#1B1B1E",
+      "17": "#E8DDBE"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#D9A0A8",
+     "swap": {
+      "1": "#D9A0A8",
+      "3": "#4A525A",
+      "17": "#E6E2D6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GO_Microphone_Boom_01",
+   "name": "Microphone on a boom arm",
+   "type": "decor/electronics/microphone",
+   "tags": [
+    "arm",
+    "audio",
+    "blue",
+    "charcoal",
+    "desk",
+    "microphone",
+    "new",
+    "office",
+    "podcast",
+    "red",
+    "streaming",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 988,
+   "size": [
+    0.28,
+    0.422,
+    0.229
+   ],
+   "glb": "models/GO_Microphone_Boom_01.glb",
+   "thumb": "thumbs/GO_Microphone_Boom_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GO_Microphone_Desk_01"
+   ],
+   "paintable": [
+    {
+     "part": "Arm and microphone",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Mesh head",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    },
+    {
+     "part": "Foot and screen ring",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Band",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Pop screen",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Charcoal",
+     "hex": "#4A525A",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "3": "#E6E2D6",
+      "129": "#B8BBBE",
+      "7": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "3": "#B8443B"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2B3A55",
+     "swap": {
+      "3": "#2B3A55"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GO_Microphone_Desk_01",
+   "name": "Table microphone",
+   "type": "decor/electronics/microphone",
+   "tags": [
+    "audio",
+    "blue",
+    "charcoal",
+    "desk",
+    "microphone",
+    "new",
+    "office",
+    "podcast",
+    "streaming",
+    "teal",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 964,
+   "size": [
+    0.122,
+    0.208,
+    0.122
+   ],
+   "glb": "models/GO_Microphone_Desk_01.glb",
+   "thumb": "thumbs/GO_Microphone_Desk_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GO_Microphone_Boom_01"
+   ],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Mesh head",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    },
+    {
+     "part": "Foot and fork",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Dial and rings",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Head bands",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Charcoal",
+     "hex": "#4A525A",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "3": "#E6E2D6",
+      "129": "#B8BBBE",
+      "7": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "3": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "3": "#5FA5A0",
+      "129": "#E8DDBE",
+      "7": "#4A525A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GO_Mouse_Gaming_01",
+   "name": "Gaming mouse",
+   "type": "decor/electronics/mouse",
+   "tags": [
+    "charcoal",
+    "computer",
+    "desk",
+    "gaming",
+    "glow",
+    "green",
+    "mouse",
+    "new",
+    "office",
+    "red",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 427,
+   "size": [
+    0.078,
+    0.04,
+    0.12
+   ],
+   "glb": "models/GO_Mouse_Gaming_01.glb",
+   "thumb": "thumbs/GO_Mouse_Gaming_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GO_Mouse_Office_01",
+    "GO_Mouse_Vertical_01",
+    "GO_Mouse_Trackball_01"
+   ],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Thumb buttons",
+     "swatch": 13,
+     "hex": "#B8443B"
+    },
+    {
+     "part": "Wings and wheel",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Charcoal",
+     "hex": "#4A525A",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "3": "#E6E2D6",
+      "13": "#1B1B1E",
+      "7": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "3": "#B8443B",
+      "13": "#4A525A"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "3": "#3F7D3A",
+      "13": "#4A525A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GO_Mouse_Office_01",
+   "name": "Computer mouse",
+   "type": "decor/electronics/mouse",
+   "tags": [
+    "black",
+    "blue",
+    "computer",
+    "desk",
+    "gray",
+    "grey",
+    "mouse",
+    "new",
+    "office",
+    "pink",
+    "white",
+    "wireless"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 238,
+   "size": [
+    0.062,
+    0.036,
+    0.102
+   ],
+   "glb": "models/GO_Mouse_Office_01.glb",
+   "thumb": "thumbs/GO_Mouse_Office_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GO_Mouse_Gaming_01",
+    "GO_Mouse_Vertical_01",
+    "GO_Mouse_Trackball_01"
+   ],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    },
+    {
+     "part": "Wheel and seams",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "129": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#4A525A",
+     "swap": {
+      "129": "#4A525A"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#56708F",
+     "swap": {
+      "129": "#56708F"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#D9A0A8",
+     "swap": {
+      "129": "#D9A0A8"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GO_Mouse_Trackball_01",
+   "name": "Trackball",
+   "type": "decor/electronics/mouse",
+   "tags": [
+    "ball",
+    "blue-ball",
+    "computer",
+    "desk",
+    "ergonomic",
+    "gray",
+    "grey",
+    "mouse",
+    "new",
+    "office",
+    "red-ball",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 298,
+   "size": [
+    0.132,
+    0.059,
+    0.136
+   ],
+   "glb": "models/GO_Mouse_Trackball_01.glb",
+   "thumb": "thumbs/GO_Mouse_Trackball_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GO_Mouse_Office_01",
+    "GO_Mouse_Gaming_01",
+    "GO_Mouse_Vertical_01"
+   ],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Ball",
+     "swatch": 13,
+     "hex": "#B8443B"
+    },
+    {
+     "part": "Ring around the ball",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Seams",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red ball",
+     "hex": "#4A525A",
+     "swap": {}
+    },
+    {
+     "name": "Blue ball",
+     "hex": "#4A525A",
+     "swap": {
+      "13": "#2F5F8F"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "3": "#E6E2D6",
+      "13": "#6E4FA0"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "3": "#B8BBBE",
+      "13": "#2B3A55"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GO_Mouse_Vertical_01",
+   "name": "Vertical mouse",
+   "type": "decor/electronics/mouse",
+   "tags": [
+    "black",
+    "blue",
+    "computer",
+    "desk",
+    "ergonomic",
+    "gray",
+    "grey",
+    "mouse",
+    "new",
+    "office",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 258,
+   "size": [
+    0.076,
+    0.079,
+    0.12
+   ],
+   "glb": "models/GO_Mouse_Vertical_01.glb",
+   "thumb": "thumbs/GO_Mouse_Vertical_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GO_Mouse_Office_01",
+    "GO_Mouse_Gaming_01",
+    "GO_Mouse_Trackball_01"
+   ],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    },
+    {
+     "part": "Thumb buttons",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Seams",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#4A525A",
+     "swap": {
+      "129": "#4A525A",
+      "3": "#B8BBBE"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "129": "#E6E2D6",
+      "3": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#56708F",
+     "swap": {
+      "129": "#56708F",
+      "3": "#2B3A55"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GO_Soundbar_01",
+   "name": "Desktop sound bar",
+   "type": "decor/electronics/speaker",
+   "tags": [
+    "audio",
+    "blue",
+    "desk",
+    "gray",
+    "grey",
+    "music",
+    "new",
+    "office",
+    "speaker",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 256,
+   "size": [
+    0.344,
+    0.068,
+    0.083
+   ],
+   "glb": "models/GO_Soundbar_01.glb",
+   "thumb": "thumbs/GO_Soundbar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GO_Speakers_Pair_01",
+    "GO_Speaker_Portable_01"
+   ],
+   "paintable": [
+    {
+     "part": "Case",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Speaker cloth",
+     "swatch": 65,
+     "hex": "#8A8D91"
+    },
+    {
+     "part": "End caps",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Touch keys",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    },
+    {
+     "part": "Feet",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gray",
+     "hex": "#4A525A",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "3": "#E6E2D6",
+      "65": "#B8BBBE",
+      "7": "#E6E2D6",
+      "129": "#4A525A"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2B3A55",
+     "swap": {
+      "3": "#2B3A55",
+      "65": "#56708F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GO_Speaker_Portable_01",
+   "name": "Portable speaker",
+   "type": "decor/electronics/speaker",
+   "tags": [
+    "audio",
+    "black",
+    "blue",
+    "desk",
+    "green",
+    "music",
+    "new",
+    "office",
+    "pink",
+    "red",
+    "speaker",
+    "wireless"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 676,
+   "size": [
+    0.205,
+    0.076,
+    0.075
+   ],
+   "glb": "models/GO_Speaker_Portable_01.glb",
+   "thumb": "thumbs/GO_Speaker_Portable_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GO_Speakers_Pair_01",
+    "GO_Soundbar_01"
+   ],
+   "paintable": [
+    {
+     "part": "Speaker cloth",
+     "swatch": 63,
+     "hex": "#56708F"
+    },
+    {
+     "part": "Rubber ends",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    },
+    {
+     "part": "Carrying loop",
+     "swatch": 13,
+     "hex": "#B8443B"
+    },
+    {
+     "part": "End plates",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#56708F",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#9A3A38",
+     "swap": {
+      "63": "#9A3A38",
+      "13": "#4A525A"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#5E7F5A",
+     "swap": {
+      "63": "#5E7F5A",
+      "13": "#D9702A"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#4A525A",
+     "swap": {
+      "63": "#4A525A",
+      "13": "#5FA5A0"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#D9A0A8",
+     "swap": {
+      "63": "#D9A0A8",
+      "15": "#4A525A",
+      "13": "#6E4FA0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GO_Speakers_Pair_01",
+   "name": "Pair of desk speakers",
+   "type": "decor/electronics/speaker",
+   "tags": [
+    "audio",
+    "black",
+    "desk",
+    "light-wood",
+    "music",
+    "new",
+    "office",
+    "pair",
+    "speaker",
+    "teal",
+    "walnut",
+    "white",
+    "wood"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 956,
+   "size": [
+    0.336,
+    0.205,
+    0.139
+   ],
+   "glb": "models/GO_Speakers_Pair_01.glb",
+   "thumb": "thumbs/GO_Speakers_Pair_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GO_Soundbar_01",
+    "GO_Speaker_Portable_01"
+   ],
+   "paintable": [
+    {
+     "part": "Cabinets",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Fronts",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Cones",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Dust caps",
+     "swatch": 70,
+     "hex": "#B06A3B"
+    },
+    {
+     "part": "Rings and feet",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Light wood",
+     "hex": "#C9A06A",
+     "swap": {}
+    },
+    {
+     "name": "Walnut",
+     "hex": "#6B4A2E",
+     "swap": {
+      "0": "#6B4A2E"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "0": "#E6E2D6",
+      "7": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#4A525A",
+     "swap": {
+      "0": "#4A525A"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "0": "#5FA5A0",
+      "7": "#E8DDBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GO_MugWarmer_01",
+   "name": "Mug on a warmer",
+   "type": "decor/kitchenware/mug",
+   "tags": [
+    "blue-mug",
+    "coffee",
+    "desk",
+    "glow",
+    "green-mug",
+    "mug",
+    "new",
+    "office",
+    "red-mug",
+    "warmer",
+    "white-mug"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 756,
+   "size": [
+    0.127,
+    0.11,
+    0.135
+   ],
+   "glb": "models/GO_MugWarmer_01.glb",
+   "thumb": "thumbs/GO_MugWarmer_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GO_TravelMug_01",
+    "GO_Mug_Cat_01",
+    "GO_Mug_Tall_01",
+    "GO_Tumbler_01"
+   ],
+   "paintable": [
+    {
+     "part": "Mug",
+     "swatch": 76,
+     "hex": "#2E6A4A"
+    },
+    {
+     "part": "Warmer",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    },
+    {
+     "part": "Coffee",
+     "swatch": 36,
+     "hex": "#4A3322"
+    },
+    {
+     "part": "Switch",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green mug",
+     "hex": "#2E6A4A",
+     "swap": {}
+    },
+    {
+     "name": "Blue mug",
+     "hex": "#2F5F8F",
+     "swap": {
+      "76": "#2F5F8F"
+     }
+    },
+    {
+     "name": "White mug",
+     "hex": "#EDEDE8",
+     "swap": {
+      "76": "#EDEDE8",
+      "15": "#6B4A2E"
+     }
+    },
+    {
+     "name": "Red mug",
+     "hex": "#B8443B",
+     "swap": {
+      "76": "#B8443B"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GO_Mug_Cat_01",
+   "name": "Cat mug",
+   "type": "decor/kitchenware/mug",
+   "tags": [
+    "brown",
+    "cat",
+    "coffee",
+    "cream",
+    "desk",
+    "ginger",
+    "gray",
+    "grey",
+    "mug",
+    "new",
+    "novelty",
+    "office"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 780,
+   "size": [
+    0.121,
+    0.11,
+    0.086
+   ],
+   "glb": "models/GO_Mug_Cat_01.glb",
+   "thumb": "thumbs/GO_Mug_Cat_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GO_TravelMug_01",
+    "GO_Mug_Tall_01",
+    "GO_Tumbler_01",
+    "GO_MugWarmer_01"
+   ],
+   "paintable": [
+    {
+     "part": "Mug",
+     "swatch": 32,
+     "hex": "#E08A3C"
+    },
+    {
+     "part": "Forehead stripes",
+     "swatch": 4,
+     "hex": "#9A5A3A"
+    },
+    {
+     "part": "Muzzle",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Ears and nose",
+     "swatch": 16,
+     "hex": "#EFB3AC"
+    },
+    {
+     "part": "Coffee",
+     "swatch": 36,
+     "hex": "#4A3322"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Ginger",
+     "hex": "#E08A3C",
+     "swap": {}
+    },
+    {
+     "name": "Gray",
+     "hex": "#7C8088",
+     "swap": {
+      "32": "#7C8088",
+      "4": "#4A525A"
+     }
+    },
+    {
+     "name": "Cream",
+     "hex": "#E9DCC0",
+     "swap": {
+      "32": "#E9DCC0",
+      "4": "#C49A5E"
+     }
+    },
+    {
+     "name": "Brown",
+     "hex": "#A9784A",
+     "swap": {
+      "32": "#A9784A",
+      "4": "#6B4A2E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GO_Mug_Tall_01",
+   "name": "Tall latte mug",
+   "type": "decor/kitchenware/mug",
+   "tags": [
+    "black",
+    "blue",
+    "coffee",
+    "desk",
+    "green-and-cream",
+    "latte",
+    "mug",
+    "new",
+    "office",
+    "terracotta"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 397,
+   "size": [
+    0.114,
+    0.12,
+    0.087
+   ],
+   "glb": "models/GO_Mug_Tall_01.glb",
+   "thumb": "thumbs/GO_Mug_Tall_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GO_TravelMug_01",
+    "GO_Mug_Cat_01",
+    "GO_Tumbler_01",
+    "GO_MugWarmer_01"
+   ],
+   "paintable": [
+    {
+     "part": "Lower glaze and handle",
+     "swatch": 72,
+     "hex": "#7FA98A"
+    },
+    {
+     "part": "Upper glaze",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    },
+    {
+     "part": "Foam heart",
+     "swatch": 62,
+     "hex": "#E6DFCF"
+    },
+    {
+     "part": "Coffee",
+     "swatch": 36,
+     "hex": "#4A3322"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green and cream",
+     "hex": "#7FA98A",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#7FB3C8",
+     "swap": {
+      "72": "#7FB3C8",
+      "33": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Terracotta",
+     "hex": "#C0643A",
+     "swap": {
+      "72": "#C0643A"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#4A525A",
+     "swap": {
+      "72": "#4A525A",
+      "33": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GO_TravelMug_01",
+   "name": "Travel mug",
+   "type": "decor/kitchenware/mug",
+   "tags": [
+    "blue",
+    "coffee",
+    "desk",
+    "green",
+    "mug",
+    "new",
+    "office",
+    "pink",
+    "steel",
+    "travel",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 722,
+   "size": [
+    0.088,
+    0.195,
+    0.087
+   ],
+   "glb": "models/GO_TravelMug_01.glb",
+   "thumb": "thumbs/GO_TravelMug_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GO_Mug_Cat_01",
+    "GO_Mug_Tall_01",
+    "GO_Tumbler_01",
+    "GO_MugWarmer_01"
+   ],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    },
+    {
+     "part": "Grip and foot",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    },
+    {
+     "part": "Lid",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Slider",
+     "swatch": 13,
+     "hex": "#B8443B"
+    },
+    {
+     "part": "Steel rim",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#2E6A4A",
+     "swap": {
+      "40": "#2E6A4A"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "40": "#E6E2D6",
+      "15": "#B8BBBE",
+      "3": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Steel",
+     "hex": "#A9B4BC",
+     "swap": {
+      "40": "#A9B4BC",
+      "15": "#4A525A"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#D9A0A8",
+     "swap": {
+      "40": "#D9A0A8",
+      "15": "#E6E2D6",
+      "3": "#E6E2D6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GO_Tumbler_01",
+   "name": "Tumbler with a straw",
+   "type": "decor/kitchenware/mug",
+   "tags": [
+    "black",
+    "blue",
+    "cream",
+    "cup",
+    "desk",
+    "green",
+    "mug",
+    "new",
+    "office",
+    "pink",
+    "straw",
+    "water"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 504,
+   "size": [
+    0.149,
+    0.331,
+    0.1
+   ],
+   "glb": "models/GO_Tumbler_01.glb",
+   "thumb": "thumbs/GO_Tumbler_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GO_TravelMug_01",
+    "GO_Mug_Cat_01",
+    "GO_Mug_Tall_01",
+    "GO_MugWarmer_01"
+   ],
+   "paintable": [
+    {
+     "part": "Cup",
+     "swatch": 66,
+     "hex": "#D9A0A8"
+    },
+    {
+     "part": "Lid",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Steel rim",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Pink",
+     "hex": "#D9A0A8",
+     "swap": {}
+    },
+    {
+     "name": "Cream",
+     "hex": "#E8DDBE",
+     "swap": {
+      "66": "#E8DDBE"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#7FB3C8",
+     "swap": {
+      "66": "#7FB3C8"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#5E7F5A",
+     "swap": {
+      "66": "#5E7F5A",
+      "6": "#E8DDBE"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#4A525A",
+     "swap": {
+      "66": "#4A525A",
+      "6": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GO_LightPanel_01",
+   "name": "Light panel on a stand",
+   "type": "decor/lighting/camera-light",
+   "tags": [
+    "black",
+    "desk",
+    "glow",
+    "light",
+    "new",
+    "office",
+    "panel",
+    "streaming",
+    "video",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 632,
+   "size": [
+    0.292,
+    0.406,
+    0.148
+   ],
+   "glb": "models/GO_LightPanel_01.glb",
+   "thumb": "thumbs/GO_LightPanel_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GO_RingLight_01"
+   ],
+   "interactions": "models/GO_LightPanel_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Case and foot",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Lower pole and controls",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Fork",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "7": "#E6E2D6",
+      "3": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GO_RingLight_01",
+   "name": "Ring light on a stand",
+   "type": "decor/lighting/camera-light",
+   "tags": [
+    "black",
+    "desk",
+    "glow",
+    "light",
+    "new",
+    "office",
+    "pink",
+    "ring",
+    "streaming",
+    "video",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 992,
+   "size": [
+    0.254,
+    0.479,
+    0.152
+   ],
+   "glb": "models/GO_RingLight_01.glb",
+   "thumb": "thumbs/GO_RingLight_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GO_LightPanel_01"
+   ],
+   "interactions": "models/GO_RingLight_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Ring and foot",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Lower pole",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Upper pole and clip",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "7": "#E6E2D6",
+      "3": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#D9A0A8",
+     "swap": {
+      "7": "#D9A0A8",
+      "3": "#E6E2D6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GO_Lamp_Architect_01",
+   "name": "Architect's lamp",
+   "type": "decor/lighting/desk-lamp",
+   "tags": [
+    "arm",
+    "black",
+    "desk",
+    "glow",
+    "lamp",
+    "light",
+    "new",
+    "office",
+    "red",
+    "teal",
+    "white",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 968,
+   "size": [
+    0.152,
+    0.455,
+    0.283
+   ],
+   "glb": "models/GO_Lamp_Architect_01.glb",
+   "thumb": "thumbs/GO_Lamp_Architect_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GO_Lamp_Banker_01",
+    "GO_Lamp_Bar_01",
+    "GO_Lamp_Mushroom_01"
+   ],
+   "interactions": "models/GO_Lamp_Architect_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Shade and arms",
+     "swatch": 13,
+     "hex": "#B8443B"
+    },
+    {
+     "part": "Joints and springs",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Inside of the shade",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "13": "#1B1B1E"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "13": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "13": "#5FA5A0"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "13": "#E0B83A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GO_Lamp_Banker_01",
+   "name": "Banker's lamp",
+   "type": "decor/lighting/desk-lamp",
+   "tags": [
+    "amber",
+    "blue",
+    "brass",
+    "classic",
+    "desk",
+    "glass",
+    "glow",
+    "green",
+    "lamp",
+    "light",
+    "new",
+    "office",
+    "red",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 820,
+   "size": [
+    0.274,
+    0.356,
+    0.15
+   ],
+   "glb": "models/GO_Lamp_Banker_01.glb",
+   "thumb": "thumbs/GO_Lamp_Banker_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GO_Lamp_Architect_01",
+    "GO_Lamp_Bar_01",
+    "GO_Lamp_Mushroom_01"
+   ],
+   "interactions": "models/GO_Lamp_Banker_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Glass shade",
+     "swatch": 99,
+     "hex": "#2F6B3E"
+    },
+    {
+     "part": "Brass stand",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Inside of the shade",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#2F6B3E",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#2E4A7A",
+     "swap": {
+      "99": "#2E4A7A"
+     }
+    },
+    {
+     "name": "Amber",
+     "hex": "#9A5A3A",
+     "swap": {
+      "99": "#9A5A3A"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#EDEDE8",
+     "swap": {
+      "99": "#EDEDE8"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#8A2E2E",
+     "swap": {
+      "99": "#8A2E2E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GO_Lamp_Bar_01",
+   "name": "Slim LED desk lamp",
+   "type": "decor/lighting/desk-lamp",
+   "tags": [
+    "charcoal",
+    "desk",
+    "glow",
+    "gold",
+    "lamp",
+    "led",
+    "light",
+    "modern",
+    "new",
+    "office",
+    "pink",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 290,
+   "size": [
+    0.15,
+    0.397,
+    0.267
+   ],
+   "glb": "models/GO_Lamp_Bar_01.glb",
+   "thumb": "thumbs/GO_Lamp_Bar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GO_Lamp_Architect_01",
+    "GO_Lamp_Banker_01",
+    "GO_Lamp_Mushroom_01"
+   ],
+   "interactions": "models/GO_Lamp_Bar_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Stand and arm",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Hinge and touch keys",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Charcoal",
+     "hex": "#4A525A",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "3": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Gold",
+     "hex": "#D4AF37",
+     "swap": {
+      "3": "#D4AF37",
+      "2": "#E8DDBE"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#D9A0A8",
+     "swap": {
+      "3": "#D9A0A8",
+      "2": "#E6E2D6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GO_Lamp_Mushroom_01",
+   "name": "Mushroom lamp",
+   "type": "decor/lighting/desk-lamp",
+   "tags": [
+    "black",
+    "desk",
+    "glow",
+    "lamp",
+    "light",
+    "new",
+    "office",
+    "orange",
+    "red",
+    "retro",
+    "teal",
+    "white",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 664,
+   "size": [
+    0.22,
+    0.256,
+    0.217
+   ],
+   "glb": "models/GO_Lamp_Mushroom_01.glb",
+   "thumb": "thumbs/GO_Lamp_Mushroom_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GO_Lamp_Architect_01",
+    "GO_Lamp_Banker_01",
+    "GO_Lamp_Bar_01"
+   ],
+   "interactions": "models/GO_Lamp_Mushroom_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Shade and stem",
+     "swatch": 100,
+     "hex": "#E8922A"
+    },
+    {
+     "part": "Switch",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Orange",
+     "hex": "#E8922A",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "100": "#1B1B1E"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "100": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "100": "#5FA5A0"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "100": "#E0B83A"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "100": "#B8443B"
+     }
+    }
+   ]
   }
  ],
  "themes": {}

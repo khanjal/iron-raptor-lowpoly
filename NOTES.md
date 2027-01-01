@@ -1113,3 +1113,9 @@ The horse, goat, pig and sheep's rolled lids left a lump with a dark sliver on t
 ## A fish bowl (2027-01-01)
 
 `GD_FishBowl_01` (`fish_bowl` in `decor_things.py`, group `room_dec_petcare`), asked for by the game Next Cube Over so that `GN_Goldfish_01` can be a desk pet: the library had a classroom aquarium and no bowl. The middle is free within 0.082 m, 0.05 to 0.155 m high, which holds the goldfish at 0.62 of its size, its lowest point at 0.078 m, on a circle of 0.040 m. The glass is one outward layer, like the vase's. The water shows only as a line round its edge: a full surface or side is see-through blue and turned the orange fish gray. `tests/test_fish_bowl.py` holds the free space. **Built** with `bpy` 5.2.3 and looked at from six sides with the goldfish swimming in it, and its thumbnail. The prop audit reports the lip as floating: it does not record parts built with `quads`, so it cannot see the glass the lip sits on. **Not done:** color presets for the gravel, a bowl with a fish already in it.
+
+## Desk gear (2027-01-01)
+
+41 new `GO_` models that sit on a desk (`art/scripts/desk_*.py`, group `desk_gear`, `tools/catalog_desk.py`, brief `docs/assets/briefs/desk-gear.md`); the site goes to 1,956. Made for an office game's desk decorations, so each is at most 1,000 triangles and 0.35 x 0.30 x 0.50 m (the desk mat is wider), stands on its origin and faces -Y. Lit parts use the palette's glow swatches; the lamps, the ring light, the light panel and the phone also have a light marker. `tests/test_desk_gear.py` holds the sizes, that every part touches the rest, that nothing flickers and the materials.
+
+Left out on purpose: cables (as on the older monitor and keyboard), moving parts (the fan does not turn, the lamps do not fold) and maker's marks. Not checked: not opened in a game engine. Noticed and not changed: the mouse of `GO_Workstation_01` has its wheel towards the user.
