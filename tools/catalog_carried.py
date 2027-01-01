@@ -36,9 +36,9 @@ PAINTS_CARRIED = {
     "GD_Umbrella_01": _UMBRELLA,
     "GD_Umbrella_02": _UMBRELLA,
     "FD_TakeawayCup_01": _paint("White cup", {"Cup": WHITE, "Sleeve": KRAFT, "Lid": "rubber"}, Red_cup=(RED,), Green_cup=(GREEN, None, WHITE), Teal_sleeve=(None, TEAL)),
-    "GD_Briefcase_01": _paint("Brown leather", {"Leather": LEATHER, "Straps and handle": STRAP}, Black_leather=(BLACK, "rubber"), Tan_leather=("tan_uniform", LEATHER)),
+    "GD_Briefcase_01": _paint("Brown leather", {"Case and flap": LEATHER, "Straps and handle": STRAP}, Black_leather=(BLACK, "rubber"), Tan_leather=("tan_uniform", LEATHER)),
     "GD_ToteBag_01": _paint("Natural canvas", {"Canvas": CANVAS, "Handles and print": GREEN}, Navy_handles=(None, NAVY), Red_handles=(None, RED), Black_bag=(BLACK, CANVAS)),
-    "GD_FlowerBunch_01": _paint("Pink, white and violet", {"Pink flowers": PINK, "White flowers": WHITE, "Violet flowers": VIOLET, "Ribbon": RED, "Paper": KRAFT},
+    "GD_FlowerBunch_01": _paint("Pink, white and violet", {"Middle flowers": PINK, "Side flowers": WHITE, "Accent flowers": VIOLET, "Ribbon": RED, "Paper": KRAFT},
                                Warm=("basket_orange", "banana_yellow", RED, NAVY), Blue=("fabric_blue", None, BLUE, BLUE)),
     "GC_DeskBox_01": _paint("Cardboard", {"Box": KRAFT, "Plant pot": "terracotta"}, Blue_pot=(None, BLUE), White_pot=(None, WHITE)),
 }

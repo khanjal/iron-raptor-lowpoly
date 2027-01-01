@@ -55018,7 +55018,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Leather",
+     "part": "Case and flap",
      "swatch": 126,
      "hex": "#9A5530"
     },
@@ -60831,17 +60831,17 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Pink flowers",
+     "part": "Middle flowers",
      "swatch": 66,
      "hex": "#D9A0A8"
     },
     {
-     "part": "White flowers",
+     "part": "Side flowers",
      "swatch": 6,
      "hex": "#E6E2D6"
     },
     {
-     "part": "Violet flowers",
+     "part": "Accent flowers",
      "swatch": 81,
      "hex": "#6E4FA0"
     },
