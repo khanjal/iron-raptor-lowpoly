@@ -8,7 +8,7 @@ const v = new Viewer(document.getElementById('c'), { glow: doc.palette.glow });
 v.renderer.setPixelRatio(1);
 v.resize();
 // ceiling pieces whose face is underneath: looked at from below
-const FROM_BELOW = new Set(['SL_Vent_03']);
+const FROM_BELOW = new Set(['SL_Vent_03', 'GD_CeilingLamp_Bars_01', 'GD_CeilingLamp_Saucer_01']);
 // First-person hands rest with the arms straight out, a game placing each on its controller. For their picture each arm (from the elbow)
 // is turned forward, as two controllers held before the body would put it, and both are seen from above and a little to one side.
 // {origin: {apart: m from the middle to a hand, toeIn: radians each hand turns inward, way: from the hands to the camera}}

@@ -2198,3 +2198,11 @@ BUILD.update(catalog_rescue.BUILD_RESCUE)
 PAINTS.update(catalog_rescue.PAINTS_RESCUE)
 for _id, _r in catalog_rescue.ASSETS_RESCUE.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
+# ===== Office eras (tools/catalog_eras.py) ==============================================================================
+import catalog_eras  # noqa: E402
+
+BUILD.update(catalog_eras.BUILD_ERAS)
+PAINTS.update(catalog_eras.PAINTS_ERAS)
+for _id, _r in catalog_eras.ASSETS_ERAS.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
