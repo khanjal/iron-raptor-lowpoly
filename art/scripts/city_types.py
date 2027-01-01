@@ -34,7 +34,7 @@ def wedge_block():
         cols = bays(0.35, side.wide - 0.35, n, 2.1)
         side.grid(trim, (0.0, 5.2), cols, [(0.5, 4.3)], 0.35, bars=(GREEN, "post"))
         side.grid(wall, (5.2, top), cols, storeys(5.2, 9, floor, 1.0, 2.3), 0.3, bars=(GREEN, "post"))
-        brackets(side, trim, max(3, 2 * n), top - 0.75, 0.7, 0.9, 0.3)
+        brackets(side, trim, max(3, 2 * n), top - 0.75, 0.7, 0.9, 0.3, edges="lrtb")
     for z in (4.75, 5.2 + floor * 2 - 0.1, 5.2 + floor * 8 - 0.1):
         body.ledge(trim, z, 0.4, 0.3)
     body.cornice(trim, top - 0.1, 1.1, 1.4)
@@ -52,9 +52,11 @@ def finned(side, colours, z, storey, count):
     for k in range(count):
         side.quad(wall, (0.0, side.wide), (z + storey * k, z + storey * k + 0.8))
         for i in range(n):
-            side.pane((share * i, share * (i + 1)), (z + storey * k + 0.8, z + storey * (k + 1)))
-    for i in range(n):
-        side.slab(fin, (share * i, share * i + 0.28), (z, z + storey * count + 2.0), 0.45, 0.0, "lrt")
+            side.pane((share * i + 0.1, share * (i + 1) + (0.05 if i + 1 < n else 0.0)), (z + storey * k + 0.8, z + storey * (k + 1)))
+    low, top = z + storey * count - 0.1, z + storey * count + 2.0
+    for u in (share * i for i in range(n)):
+        side.slab(fin, (u, u + 0.28), (z, top), 0.45, 0.0, "lrt")
+        side.face(fin, [(u + 0.28, low, 0.0), (u, low, 0.0), (u, top, 0.0), (u + 0.28, top, 0.0)])
 
 
 @piece("NeedleTower")
@@ -112,7 +114,7 @@ def midtown_hotel():
     for y in (1.5, 3.5):
         p.box(DARK, (0.0, y, roof + 2.4), (13.2, 0.2, 0.2))
     sign = Block(p, rect(13.0, 2.0, 0.0, 2.5)).sides[0]
-    kit.word(sign, "glow_red", "HOTEL", 1.0, roof + 2.5, 3.2, 0.15, -0.15)
+    kit.word(sign, "glow_red", "HOTEL", 1.0, roof + 2.5, 3.2, 0.15, -0.15, free=True)
     for u in (1.3, 3.7, 6.2, 8.6, 11.0):
         sign.beam(DARK, (u, roof + 4.6, -0.2), (u, roof + 2.5, -2.0), 0.07)
     kit.tank(p, (-8.5, 6.0), roof, (1.7, 3.2), 2.0)
@@ -206,7 +208,7 @@ def painted_italianate():
 @piece("PaintedQueenAnne")
 def painted_queen_anne():
     """A painted house of the 1890s: a steep front gable with shingles and a sunburst, a bay under it, a porch arch and five colours of paint."""
-    p, body = painted_house("GB_PaintedQueenAnne_01", "siding_yellow", 8.4)
+    p, body = painted_house("GB_PaintedQueenAnne_01", "siding_yellow", 8.47)
     wall, trim, floor = "siding_yellow", WHITE, 1.9
     front = body.sides[0]
     y = front.a.y
@@ -231,7 +233,7 @@ def painted_queen_anne():
         back = front.at(0.0, 0.0, 0.2) - front.at(0.0, 0.0)
         lib.skin(p, trim, [[q, q + up, q + up - back, q - back] for q in ends])
     roof_run(p, front, (gable_z, rise), 12.9)
-    body.sides[2].face(wall, [(0.0, 8.4, 0.0), (7.6, 8.4, 0.0), (3.8, 12.0, 0.0)])
+    body.sides[2].face(wall, [(0.0, 8.47, 0.0), (7.6, 8.47, 0.0), (3.8, 12.3, 0.0)])
     tall_steps(front, (5.1, 7.1), floor)
     for u in (5.15, 7.05):
         front.box(trim, (u - 0.1, u + 0.1), (0.0, 5.0), 1.1, 0.9)
@@ -335,7 +337,7 @@ def stucco_row_house():
     front.box(wall, (0.7, 5.1), (3.25, 3.4), 0.7)
     front.railing(BLACK, (0.75, 5.05), 3.4, 0.65, 0.75, posts=10, bars=2)
     brackets(front, trim, 4, 2.9, 0.35, 0.5, 0.18, (0.7, 5.1))
-    low, high = (-0.15, 6.55), (0.0, 7.25)                                   # the tile strip: a pent roof with a round roll for every tile
+    low, high = (-0.15, 6.55), (0.0, 7.19)                                   # the tile strip: a pent roof with a round roll for every tile
     front.face("terracotta", [(low[0], low[1], 0.75), (7.75, low[1], 0.75), (7.75, high[1], 0.0), (low[0], high[1], 0.0)])
     front.face("terracotta", [(7.75, low[1] - 0.06, 0.75), (low[0], low[1] - 0.06, 0.75), (low[0], high[1] - 0.2, 0.0), (7.75, high[1] - 0.2, 0.0)])
     front.quad("terracotta", (low[0], 7.75), (low[1] - 0.06, low[1]), 0.75)
@@ -404,7 +406,7 @@ def glass_strip(colours, up, storey, sides):
         for k in range(count):
             z = low + storey * k
             side.quad(band, (0.0, side.wide), (z, z + 0.9))
-            side.pane((0.0, side.wide), (z + 0.9, z + storey))
+            side.pane((0.05, side.wide), (z + 0.9, z + storey))
         side.slab(fin, (0.0, 0.16), up, 0.25, 0.0, "lr")
 
 
@@ -425,7 +427,8 @@ def casino_crescent():
         side.wall(wall, top, top + 6.0)
     body.ledge(GOLD, top + 0.2, 0.6, 0.5)
     body.ledge(GOLD, top + 5.4, 0.6, 0.7)
-    body.lid(TAR, top + 5.0)
+    body.ring(wall, [(0.0, top + 6.0), (-0.4, top + 6.0), (-0.4, top + 5.0)])
+    body.lid(TAR, top + 5.0, -0.4)
     casino = Block(p, [(-36.0, -10.0), (36.0, -10.0), (36.0, 26.0), (-36.0, 26.0)])
     front, right, back, left = casino.sides
     front.grid(wall, (0.0, 12.0), bays(1.0, 71.0, 14, 3.2), [(0.4, 6.4)], 0.8, bars=(GOLD, "post"))
@@ -452,7 +455,7 @@ def canopy(front, across):
     front.face(WARM, [(u0 + 1.0, 6.77, 1.5), (u1 - 1.0, 6.77, 1.5), (u1 - 1.0, 6.77, 14.0), (u0 + 1.0, 6.77, 14.0)])
     for u in (u0 + 1.2, u0 + 8.4, u1 - 8.4, u1 - 1.2):
         front.column(LINEN, u, (0.0, 6.8), 0.75, 13.6, 10)
-    kit.word(front, GOLD, "CASINO", (u0 + u1) / 2 - 8.5, 9.0, 3.6, 14.6, 14.2)
+    kit.word(front, GOLD, "CASINO", (u0 + u1) / 2 - 8.5, 9.0, 3.6, 14.6, 14.2, free=True)
     front.box(DARK, (u0 + 2.0, u1 - 2.0), (8.8, 9.0), 14.7, 14.1)
 
 
@@ -464,7 +467,7 @@ def casino_tri_tower():
     reach, half, mid = 31.0, 7.5, 9.0
     points = []
     for k in range(3):
-        points += kit.turn([(-half, -reach), (half, -reach), (half, -mid)], (0.0, 0.0), k * 2 * pi / 3)
+        points += [(x, y + 6.0) for x, y in kit.turn([(-half, -reach), (half, -reach), (half, -mid)], (0.0, 0.0), k * 2 * pi / 3)]   # the podium is what stands on the lot
     body = Block(p, points)
     low, storey, count = 9.0, 3.05, 28
     top = low + storey * count
@@ -485,7 +488,7 @@ def casino_tri_tower():
     body.lid(TAR, top + 4.7)
     front = body.sides[0]
     kit.word(front, WARM, "HOTEL", 1.6, top + 1.1, 2.6, 0.5, 0.0)
-    podium = Block(p, [(-30.0, -34.0), (30.0, -34.0), (30.0, 22.0), (-30.0, 22.0)])
+    podium = Block(p, rect(60.0, 56.0))
     for side in podium.sides:
         n = round(side.wide / 7.5)
         side.grid(wall, (0.0, low + 0.8), bays(0.5, side.wide - 0.5, n, 4.6), [(0.3, 5.4)], 0.9)
@@ -493,9 +496,9 @@ def casino_tri_tower():
     podium.parapet(wall, 8.9, 0.9, ROOF, over=0.1)
     for a, b in bays(0.5, 59.5, 8, 4.6):
         podium.sides[0].slab(GREEN, (a - 0.2, b + 0.2), (5.5, 6.5), 1.0)
-    for x, y in ((-22.0, 14.0), (22.0, 14.0), (0.0, 18.0), (-22.0, -26.0), (22.0, -26.0)):
+    for x, y in ((-22.0, 20.0), (22.0, 20.0), (0.0, 24.0), (-22.0, -20.0), (22.0, -20.0)):
         kit.cooler(p, (x, y), 8.9, (4.0, 7.0, 2.4))
-    p.box(TAR, (0, 0, top + 6.2), (9.0, 9.0, 3.0))
+    p.box(TAR, (0, 6.0, top + 6.2), (9.0, 9.0, 3.0))
     return p
 
 
@@ -618,7 +621,10 @@ def wedding_chapel():
     lib.skin(p, "glow_red", [[front.at(3.5 + a * 1.15, 4.75 + b * 1.15, out) for a, b in heart] for out in (0.0, 0.2)])
     bell = Block(p, rect(1.5, 1.5, 0.0, -2.6))
     for side in bell.sides:
-        side.grid(wall, (6.0, 9.2), [(0.3, 1.2)], [(7.6, 8.9)], 0.2, fill=lambda i, j: "")
+        side.grid(wall, (6.0, 9.2), [(0.3, 1.2)], [(7.6, 8.9)], 0.2, fill=kit.only("", (0, 0)))
+        for across, up in (((0.0, 0.3), (7.55, 9.2)), ((1.2, 1.5), (7.55, 9.2)), ((0.3, 1.2), (8.9, 9.2))):      # the inside of the belfry
+            (a, b), (low, high) = across, up
+            side.face(wall, [(b, low, -0.2), (a, low, -0.2), (a, high, -0.2), (b, high, -0.2)])
     bell.ledge(trim, 9.1, 0.2, 0.15)
     bell.lid(trim, 7.55)
     bell.ring("trailer_teal", [(0.15, 9.3), (-0.7, 11.8)])

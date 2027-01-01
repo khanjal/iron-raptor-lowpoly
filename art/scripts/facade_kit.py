@@ -65,15 +65,18 @@ class Side:
         self.face(colour, [(u0, v0, out), (u1, v0, out), (u1, v1, out), (u0, v1, out)])
 
     def slab(self, colour, across, up, out, back=0.0, edges="lrtb"):
-        """A plate standing off the wall from `back` to `out`: its front and the edges asked for (left, right, top, bottom).
+        """A plate standing off the wall from `back` to `out`: its front and the edges asked for (left, right, top, bottom, k for its back).
 
-        A cornice that reaches back over the top of the wall is made a hair wider than it, so that its ends do not lie in the side walls."""
+        A cornice that reaches back over the top of the wall has a back, and is made a hair wider than the wall, so that its ends do not lie in the side walls."""
         (u0, u1), (v0, v1) = across, up
+        if back < 0.0 < out and "t" in edges and "b" in edges:
+            edges, back = edges + "k", back - 0.02                          # clear of the inside of a parapet
         if back < 0.0 < out and u0 <= 0.0 and u1 >= self.wide - 0.001:
             u0, u1 = u0 - 0.02, u1 + 0.02
         self.quad(colour, (u0, u1), up, out)
         rims = {"t": [(u0, v1, out), (u1, v1, out), (u1, v1, back), (u0, v1, back)], "b": [(u0, v0, back), (u1, v0, back), (u1, v0, out), (u0, v0, out)],
-                "r": [(u1, v0, out), (u1, v0, back), (u1, v1, back), (u1, v1, out)], "l": [(u0, v0, back), (u0, v0, out), (u0, v1, out), (u0, v1, back)]}
+                "r": [(u1, v0, out), (u1, v0, back), (u1, v1, back), (u1, v1, out)], "l": [(u0, v0, back), (u0, v0, out), (u0, v1, out), (u0, v1, back)],
+                "k": [(u1, v0, back), (u0, v0, back), (u0, v1, back), (u1, v1, back)]}
         for edge in edges:
             self.face(colour, rims[edge])
 
@@ -93,7 +96,7 @@ class Side:
         """A wall from up[0] to up[1] with an opening at every meeting of `cols` and `rows`, each closed by a pane `depth` behind the face.
 
         band, band_out   another colour and a deeper plane for the level parts (the spandrels between a tower's piers)
-        fill             (column, row) -> a colour for a door or a blind panel instead of a pane, "" for nothing at all, None for a pane
+        fill             (column, row) -> a colour for a door instead of a pane, (colour,) for a blind panel, "" for nothing at all, None for a pane
         bars             (colour, kind) for the bars in front of each pane: rail (a sash's meeting rail), post, cross"""
         span = span or (0.0, self.wide)
         back = out - depth
@@ -114,6 +117,8 @@ class Side:
     def opening(self, across, up, out, colour=None, bars=None):
         if colour is None:
             self.pane(across, up, out, bars)
+        elif isinstance(colour, tuple):
+            self.quad(colour[0], across, up, out)
         elif colour:
             self.door(colour, across, up, out)
 
@@ -265,11 +270,11 @@ def building(name, points):
     return p, Block(p, points)
 
 
-def brackets(side, colour, n, z, tall, out, wide=0.16, span=None):
-    """Small blocks under a cornice."""
+def brackets(side, colour, n, z, tall, out, wide=0.16, span=None, edges="lrb"):
+    """Small blocks under a cornice, open at the top where it covers them."""
     u0, u1 = span or (0.0, side.wide)
     for a, b in bays(u0, u1, n, wide):
-        side.slab(colour, (a, b), (z, z + tall), out, 0.0, "lrb")
+        side.slab(colour, (a, b), (z, z + tall), out, 0.0, edges)
 
 
 def gable_roof(p, colour, size, z, rise, over=0.4, along="y", thick=0.16, wall=None, centre=(0.0, 0.0)):
@@ -374,10 +379,10 @@ LETTERS = {                                                                  # s
 }
 
 
-def word(side, colour, text, u, v, tall, out, back, upright=False):
-    """A plain word in block letters standing off a wall, from its left end, or stacked from the top down."""
+def word(side, colour, text, u, v, tall, out, back, upright=False, free=False):
+    """A plain word in block letters standing off a wall, from its left end, or stacked from the top down; `free` letters have backs."""
     unit = tall / 5
     for k, letter in enumerate(text):
         left, low = (u, v - k * tall * 1.2) if upright else (u + k * unit * 3.8, v)
         for x0, y0, x1, y1 in LETTERS[letter]:
-            side.slab(colour, (left + x0 * unit, left + x1 * unit), (low + y0 * unit, low + y1 * unit), out, back)
+            side.slab(colour, (left + x0 * unit, left + x1 * unit), (low + y0 * unit, low + y1 * unit), out, back, "lrtbk" if free else "lrtb")

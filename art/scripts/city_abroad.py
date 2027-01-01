@@ -91,14 +91,14 @@ def outside_stair(side, across, storey, base, count):
         if k:
             side.box(STEEL, across, (z - 0.12, z), 1.3)
             side.slab(DARK, (u0 + 1.0, u0 + 1.9), (z, z + 2.05), 0.04)       # the door out on to it
-            side.slab(STEEL, across, (z, z + 1.05), 1.3, 1.25, "")
+            side.slab(STEEL, across, (z, z + 1.05), 1.3, 1.25, "lrt")
             side.face(STEEL, [(u1, z, 1.25), (u0, z, 1.25), (u0, z + 1.05, 1.25), (u1, z + 1.05, 1.25)])
         high = base + storey * k
         if k < count:
             a, b = (u0 + 0.3, u1 - 0.3) if k % 2 else (u1 - 0.3, u0 + 0.3)
             side.beam(DARK, (a, z + 0.2, 0.65), (b, high, 0.65), 0.28, 4)
     for u in (u0 + 0.05, u1 - 0.05):
-        side.beam(DARK, (u, 0.0, 1.2), (u, base + storey * (count - 1) + 1.05, 1.2), 0.08, 4)
+        side.beam(DARK, (u, 0.0, 1.2), (u, base + storey * (count - 1) + 1.0, 1.2), 0.08, 4)
 
 
 @piece("TokyoArcade")
@@ -113,7 +113,7 @@ def tokyo_arcade():
     for k, ink in enumerate((WHITE, "paint_yellow", WHITE, "paint_yellow", WHITE)):
         front.quad(ink, (0.5 + 2.7 * k, 2.4 + 2.7 * k), (3.55, 4.05), 0.93)
     rows = storeys(4.4, count, storey, 0.9, 2.4)
-    front.grid(wall, (4.4, top), [(1.5, 3.7), (4.1, 6.3)], rows, 0.2, span=(0.0, 7.0))
+    front.grid(wall, (4.4, top), [(1.5, 3.7), (4.1, 6.3)], rows, 0.2, span=(0.0, 7.0), fill=kit.only("", *[(i, j) for i in (0, 1) for j in (4, 5)]))
     front.grid(SLATE, (4.4, top), [(7.4, 8.9), (9.1, 10.6)], [(4.6 + storey * k, 4.1 + storey * (k + 1)) for k in range(count)], 0.25, span=(7.0, 11.0))
     front.wall(wall, 4.4, top, (11.0, 14.0))
     for k, (paint, ink) in enumerate((("label_blue", WHITE), ("paint_yellow", RED), (RED, WHITE), (GREEN, WHITE), ("pink", NAVY), ("food_orange", WHITE), (NAVY, AMBER))):
@@ -121,10 +121,10 @@ def tokyo_arcade():
         front.box(paint, (11.3, 13.7), (z, z + 3.5), 0.22)
         sign_marks(front, (11.3, 13.7), (z, z + 3.5), 0.25, ink, 1)
     blade_signs(front, 0.5, [(low - 0.6, high + 0.6) for low, high in rows], ((WARM, RED), (RED, WHITE), (WHITE, "label_blue")) * 3, (0.15, 1.5))
-    front.box(DARK, (1.3, 6.5), (20.2, 26.6), 0.45)                          # the big screen, hung over two floors
-    front.quad("glow_cyan", (1.55, 6.25), (20.45, 26.35), 0.48)
-    front.quad("glow_violet", (1.55, 6.25), (20.45, 22.6), 0.51)
-    front.quad(WARM, (2.9, 4.9), (23.2, 25.6), 0.51)
+    front.box(DARK, (1.3, 6.5), (20.4, 27.5), 0.45)                          # the big screen, over two floors without windows
+    front.quad("glow_cyan", (1.55, 6.25), (20.65, 27.25), 0.48)
+    front.quad("glow_violet", (1.55, 6.25), (20.65, 22.8), 0.51)
+    front.quad(WARM, (2.9, 4.9), (23.8, 26.2), 0.51)
     for side in (right, left):
         side.grid(wall, (0.0, top), bays(8.0, 14.0, 2, 1.4) if side is right else bays(1.0, 7.0, 2, 1.4), rows, 0.15)
     back.grid(wall, (0.0, top), bays(0.5, 9.5, 3, 1.6), rows, 0.15, span=(0.0, 14.0))
@@ -157,13 +157,13 @@ def mansion_flats():
         side.grid(wall, (0.0, top), [(5.0, 6.0)], rows, 0.12)
     back.grid(wall, (0.0, top), bays(0.5, 14.0, 4, 1.2), storeys(0.3, count, storey, 1.0, 1.1), 0.12)
     for k in range(1, count):                                                # the gallery to the front doors, along the back
-        back.slab(LINEN, (0.0, 14.5), (0.3 + storey * k - 0.15, 0.3 + storey * k + 1.1), 1.4, 0.0, "lrb")
-        back.face(CONCRETE, [(0.0, 0.3 + storey * k, 1.4), (14.5, 0.3 + storey * k, 1.4), (14.5, 0.3 + storey * k, 0.0), (0.0, 0.3 + storey * k, 0.0)])
+        back.balcony(LINEN, (0.0, 14.5), 0.3 + storey * k, 1.4, 1.1)
     back.box(wall, (14.7, 18.0), (0.0, top + 2.6), 2.2)
-    body.parapet(wall, top, 0.5, TAR)
+    roof = top - 0.5
+    body.parapet(wall, roof, 0.5, TAR)
     for k in range(3):
-        lib.lathe(p, CREAM, [(top + 0.6, 0.8), (top + 2.2, 0.8), (top + 2.4, 0.4)], centre=(-6.0 + 2.2 * k, 2.0), n=8)
-    p.box(CONCRETE, (-3.8, 2.0, top + 0.3), (6.6, 1.8, 0.6))
+        lib.lathe(p, CREAM, [(roof + 0.6, 0.8), (roof + 2.2, 0.8), (roof + 2.4, 0.4)], centre=(-6.0 + 2.2 * k, 2.0), n=8)
+    p.box(CONCRETE, (-3.8, 2.0, roof + 0.3), (6.6, 1.8, 0.6))
     return p
 
 
@@ -175,7 +175,8 @@ def corner_konbini():
     front, right, back, left = body.sides
     top = 3.9 + storey * count + 0.6
     for side, n in ((front, 4), (right, 3)):
-        side.grid(WHITE, (0.0, 3.9), bays(0.15, side.wide - 0.15, n, side.wide / n - 0.25), [(0.15, 2.75)], 0.2)
+        side.grid(WHITE, (0.0, 3.9), bays(0.15, side.wide - 0.15, n, side.wide / n - 0.25), [(0.15, 2.75)], 0.2,
+                  fill=kit.only((WHITE,), (0, 0)) if side is front else None)      # blind behind the drinks machines
         side.box(WHITE, (0.0, side.wide), (2.9, 3.75), 0.35)
         for k, paint in enumerate(("trailer_teal", "food_orange", "label_blue")):
             side.quad(paint, (0.0, side.wide), (3.0 + 0.24 * k, 3.16 + 0.24 * k), 0.38)
@@ -250,11 +251,12 @@ def tokyo_office():
     wall, storey, count = LINEN, 4.0, 21
     low = 9.0
     for side, n in zip(body.sides, (7, 5, 7, 5)):
-        side.grid(SLATE, (0.0, low), bays(0.3, side.wide - 0.3, n, side.wide / n - 0.7), [(0.2, 7.6)], 0.9)
+        side.grid(SLATE, (0.0, low), bays(1.0, side.wide - 1.0, n, side.wide / n - 1.0), [(0.2, 7.6)], 0.9)
         top = low + storey * count
-        side.grid(wall, (low, top + 1.0), bays(0.6, side.wide - 0.6, n, side.wide / n - 0.3), storeys(low, count, storey, 1.1, 2.2), 0.3)
+        side.grid(wall, (low, top + 1.0), bays(0.6, side.wide - 0.6, n, side.wide / n - 0.3), storeys(low, count, storey, 1.1, 2.2), 0.3,
+                  fill=kit.only("", *[(3, j) for j in range(count)]) if side is body.sides[0] else None)
     front, right, _, _ = body.sides
-    front.slab(DARK, (11.6, 16.4), (low, top + 4.0), 0.5, 0.0, "lrt")        # the lift shaft shows as a dark strip with lit landings
+    front.slab(DARK, (11.6, 16.4), (low, top + 4.0), 0.5, 0.0, "lrtk")        # the lift shaft shows as a dark strip with lit landings
     for k in range(count):
         front.quad(PANE, (12.3, 15.7), (low + storey * k + 1.1, low + storey * k + 3.3), 0.56)
     body.parapet(wall, top, 1.0, TAR)
@@ -307,7 +309,7 @@ def georgian_ground(i, j):
     """The ground floor of the Georgian house: a black door under a fanlight, and blind panels over the two windows."""
     if i == 2:
         return None if j else BLACK
-    return "enamel_white" if j else None
+    return ("enamel_white",) if j else None
 
 
 @piece("GeorgianTerrace")
@@ -400,8 +402,9 @@ def victorian_terrace():
         side.grid(wall, (0.0, 3.1), [(0.18, side.wide - 0.18)], [(0.85, 2.65)], 0.12, bars=SASH)
         side.slab(trim, (0.0, side.wide), (0.68, 0.85), 0.1)
         side.slab(trim, (0.0, side.wide), (2.65, 2.95), 0.08)
-    bay.ring(TAR, [(0.15, 3.05), (0.15, 3.15), (-0.65, 3.75)])
-    bay.lid(TAR, 3.7, -0.6)
+    roof = Block(p, [(-2.52, y + 0.9), (-2.52, y), (-1.9, y - 0.8), (-0.2, y - 0.8), (0.45, y), (0.45, y + 0.9)])      # runs back into the house
+    roof.ring(TAR, [(0.0, 2.95), (0.15, 3.05), (0.15, 3.15), (-0.65, 3.75)])
+    roof.lid(TAR, 3.75, -0.65)
     upper = [(0.55, 1.45), (1.65, 2.55), (4.0, 4.85)]
     for a, b in upper:
         front.slab(trim, (a - 0.13, b + 0.13), (3.9, 5.75), 0.05)
@@ -519,7 +522,7 @@ def london_mansion_block():
     top, storey = 18.3, 3.3
     rows = [(1.0, 3.0)] + storeys(3.9, 4, storey, 0.8, 1.9)
     flat = [(0.5, 1.5), (8.35, 9.15), (10.85, 11.65), (18.5, 19.5)]
-    front.grid(wall, (0.0, top), flat, rows, 0.18, bars=SASH)
+    front.grid(wall, (0.0, top), flat, rows, 0.18, bars=SASH, fill=kit.only("", (1, 0), (2, 0)))
     for c in (-5.0, 5.0):
         gabled_bay(p, (wall, trim), c, front.a.y, rows)
     for low, high in rows:
@@ -563,13 +566,15 @@ def london_glass_tower():
         a, b, c = (-lean * (q - low) / (top - low) for q in (z, z + 0.8, z1))
         front.face(band, [(0.0, z, a), (wide, z, a), (wide, z + 0.8, b), (0.0, z + 0.8, b)])
         rear.quad(band, (0.0, wide), (z, z + 0.8))
+        rear.quad(band, (0.0, wide), (z + 0.8, z1), -0.04)                  # shows as a thin line between the panes
         for i in range(6):
             u, v = wide * i / 6, wide * (i + 1) / 6
-            front.face(PANE, [(u, z + 0.8, b), (v, z + 0.8, b), (v, z1, c), (u, z1, c)])
-            rear.pane((u, v), (z + 0.8, z1))
+            front.face(PANE, [(u + 0.03, z + 0.8, b), (v - 0.03, z + 0.8, b), (v - 0.03, z1, c), (u + 0.03, z1, c)])
+            rear.pane((u + 0.03, v - 0.03), (z + 0.8, z1))
         for side, sign in ((right, 1), (left, -1)):
             slant(side, band, sign, (z, z + 0.8), (-a, -b), 1)
-            slant(side, PANE, sign, (z + 0.8, z1), (-b, -c), 4)
+            slant(side, band, sign, (z + 0.8, z1), (-b, -c), 1, -0.04)
+            slant(side, PANE, sign, (z + 0.8, z1), (-b, -c), 4, gap=0.03)
     for i in range(7):
         u = min(max(wide * i / 6, 0.2), wide - 0.2)
         front.beam(steel, (u, low, 0.1), (u, top + 1.0, -lean + 0.1), 0.2, 4)
@@ -585,16 +590,16 @@ def london_glass_tower():
     return p
 
 
-def slant(side, colour, sign, up, cuts, n):
-    """A level strip of a side wall whose front edge leans back by cuts[0] at its foot and cuts[1] at its head, in n pieces."""
+def slant(side, colour, sign, up, cuts, n, out=0.0, gap=0.0):
+    """A level strip of a side wall whose front edge leans back by cuts[0] at its foot and cuts[1] at its head, in n pieces `gap` in from their edges."""
     deep = side.wide
     for i in range(n):
         ends = []
         for v, cut in zip(up, cuts):
-            span = [cut + (deep - cut) * q / n for q in (i, i + 1)]
+            span = [cut + (deep - cut) * q / n + d for q, d in ((i, gap), (i + 1, -gap))]
             ends.append([(u if sign > 0 else deep - u, v) for u in span][::sign])
         (a, b), (c, d) = ends
-        side.face(colour, [(*a, 0.0), (*b, 0.0), (*d, 0.0), (*c, 0.0)])
+        side.face(colour, [(*a, out), (*b, out), (*d, out), (*c, out)])
 
 
 def braces(side, colour, sign, up, lean):
@@ -670,7 +675,7 @@ def haussmann_block():
     mansard(body, top, (TILE, ZINC))
     for side in (front, back):
         for u in bays(0.4, 15.6, 6, 0.0):
-            kit.dormer(side, WHITE, u[0], top + 0.1, (1.4, 2.1), 0.35, 1.3, ZINC, bars=CROSS)
+            kit.dormer(side, WHITE, u[0], top + 0.1, (1.4, 2.1), 0.1, 1.5, ZINC, bars=CROSS)
     for x in (-7.87, 7.87):                                                  # the party walls stand up past the roof, so neighbours can join on
         lib.skin(p, wall, [[(x + dx, 0.4 + a, top + z) for a, z in ((-6.45, -0.2), (-5.0, 3.5), (-2.4, 4.7), (2.4, 4.7), (5.0, 3.5), (6.45, -0.2))] for dx in (-0.12, 0.12)])
     for x in (-7.6, 7.6):
@@ -696,12 +701,16 @@ def haussmann_corner():
         side.awning("fabric_red", (0.2, side.wide - 0.2), 3.55, 0.7, 1.5)
     left.wall(wall, 0.0, top)
     back.grid(wall, (0.0, top), bays(0.5, 17.5, 5, 1.2), [(1.2, 3.0), *PARIS_ROWS], 0.18, bars=CROSS)
+    body.ring(trim, [(0.0, top), (-0.3, top)])
     mansard(body, top, (TILE, ZINC))
     for side, n in ((front, 5), (right, 5)):
         for u in bays(0.4, side.wide - 1.2, n, 0.0) if side is front else bays(1.2, side.wide - 0.4, n, 0.0):
-            kit.dormer(side, WHITE, u[0], top + 0.1, (1.3, 2.1), 0.35, 1.3, ZINC, bars=CROSS)
+            kit.dormer(side, WHITE, u[0], top + 0.1, (1.3, 2.1), 0.1, 1.5, ZINC, bars=CROSS)
     dome = Block(p, lib.circle(12, 2.9, 5.4, -5.4, pi / 12))
     for side in dome.sides:
+        if side.n.x - side.n.y < 0.5:                                        # turned towards the roof: no window
+            side.wall(trim, top - 0.1, top + 3.0)
+            continue
         side.grid(trim, (top - 0.1, top + 3.0), [(0.3, side.wide - 0.3)], [(top + 0.5, top + 2.5)], 0.12, bars=(WHITE, "rail"))
     dome.ring(trim, [(0.0, top + 2.8), (0.3, top + 2.95), (0.3, top + 3.2), (0.0, top + 3.2)])
     dome.ring(TILE, [(0.1, top + 3.2), (0.0, top + 4.4), (-0.7, top + 5.8), (-1.7, top + 6.8), (-2.3, top + 7.1)])
@@ -777,7 +786,10 @@ def ribbon_side(side, wall, storey, count):
         side.quad(wall, whole, (z - 0.5 if k else 0.0, z + 0.85))
         side.quad(wall, whole, (z + 2.25, z + storey - 0.5))
         for i in range(n):
-            side.pane((wide * i / n + 0.04, wide * (i + 1) / n - 0.04), (z + 0.85, z + 2.25), -0.02)
+            side.pane((wide * i / n + 0.04, wide * (i + 1) / n - 0.04), (z + 0.81, z + 2.29), -0.01)           # behind the edges of the wall, or light shows over the sill
+        for i in range(n + 1):                                               # a post over every joint, so that no light shows between the panes
+            u = wide * i / n
+            side.quad(wall, (max(0.0, u - 0.08), min(wide, u + 0.08)), (z + 0.85, z + 2.25))
     side.wall(wall, 0.3 + storey * count - 0.5, storey * count + 1.2)
 
 

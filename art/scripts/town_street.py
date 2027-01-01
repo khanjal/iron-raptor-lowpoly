@@ -133,7 +133,7 @@ def bakery():
         for k in range(4):
             front.box("berry_red" if k % 2 else "pink", (a + 0.1 + 0.24 * k, a + 0.22 + 0.24 * k), (4.62, 4.76), 0.3, 0.14)
     cornice(front, paint, 6.95, 8)
-    front.slab(wall, (2.3, 4.7), (7.7, 8.25), 0.0, -0.3)                     # a raised middle on the parapet
+    front.slab(wall, (2.3, 4.7), (7.6, 8.25), 0.0, -0.3, "lrtk")                     # a raised middle on the parapet
     front.slab(paint, (2.2, 4.8), (8.25, 8.38), 0.1, -0.4)
     plain_back(body, wall, 7.6, [(4.3, 5.8)])
     body.parapet(wall, 7.1, 0.5, cap=paint)
@@ -610,7 +610,7 @@ def house_foursquare():
     """A foursquare: a tall cube under a low hipped roof, a dormer in the middle and a porch across the whole front."""
     p, body = house("GB_HouseFoursquareFar_01", "siding_green", (9.0, 9.4), 6.1, 0, [(1.0, 2.6), (6.4, 8.0)], rows=((1.05, 2.5), (3.95, 5.4)), door=(4.5, WOOD), cy=1.2)
     kit.hip_roof(body, TAR, 6.1, 2.7, 0.7, 3.9)
-    kit.dormer(body.sides[0], "siding_green", 4.5, 6.75, (2.2, 1.1), 0.9, 2.2, TAR, WHITE, (WHITE, "post"), 0.5)
+    kit.dormer(body.sides[0], "siding_green", 4.5, 7.05, (2.2, 1.1), 0.9, 2.2, TAR, WHITE, (WHITE, "post"), 0.5)
     porch(p, body, (0.2, 8.8), 2.3, 2.85)
     lib.block(p, BRICK, (3.0, 2.2, 7.0), (3.7, 3.0, 9.9))
     return p
@@ -632,7 +632,7 @@ def house_bungalow():
     front.box(WHITE, (0.3, 8.5), (2.7, 2.95), deep, 0.0)
     lib.skin(p, TAR, [[front.at(u, 2.93, deep + 0.35), front.at(u, 3.07, deep + 0.35), front.at(u, 3.75, 0.0), front.at(u, 3.6, 0.0)] for u in (0.0, 8.8)])
     kit.steps(front, GREY, (3.6, 5.2), 2, 0.15, 0.3, deep, 0.3)
-    lib.block(p, BRICK, (4.3, 1.0, 0.0), (5.0, 2.2, 6.0))
+    lib.block(p, BRICK, (4.3, 2.6, 0.0), (5.0, 3.8, 6.0))
     return p
 
 

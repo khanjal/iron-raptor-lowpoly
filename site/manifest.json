@@ -15907,7 +15907,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 1586,
+   "triangles": 1588,
    "size": [
     8.1,
     20.1,
@@ -16122,7 +16122,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 1826,
+   "triangles": 1830,
    "size": [
     15.1,
     29.7,
@@ -16419,7 +16419,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 3374,
+   "triangles": 3494,
    "size": [
     30.7,
     110.05,
@@ -38764,7 +38764,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 4498,
+   "triangles": 4628,
    "size": [
     74.5,
     123.4,
@@ -38986,7 +38986,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 956,
+   "triangles": 980,
    "size": [
     9.1,
     11.8,
@@ -39194,7 +39194,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 2542,
+   "triangles": 2534,
    "size": [
     20.4,
     23.85,
@@ -39342,7 +39342,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 886,
+   "triangles": 882,
    "size": [
     6.5,
     16.75,
@@ -39420,7 +39420,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 1436,
+   "triangles": 1438,
    "size": [
     7.5,
     20.15,
@@ -39495,7 +39495,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 502,
+   "triangles": 524,
    "size": [
     5.9,
     11.15,
@@ -39564,7 +39564,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 2250,
+   "triangles": 2442,
    "size": [
     30.724,
     142.0,
@@ -39632,7 +39632,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 1346,
+   "triangles": 1350,
    "size": [
     7.1,
     10.75,
@@ -39783,7 +39783,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 842,
+   "triangles": 844,
    "size": [
     6.1,
     12.2,
@@ -39929,7 +39929,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 1462,
+   "triangles": 1466,
    "size": [
     10.12,
     12.6,
@@ -40005,7 +40005,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 822,
+   "triangles": 828,
    "size": [
     9.14,
     9.6,
@@ -40080,7 +40080,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 1447,
+   "triangles": 1453,
    "size": [
     11.15,
     9.3,
@@ -40223,7 +40223,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 2770,
+   "triangles": 2800,
    "size": [
     27.8,
     57.4,
@@ -40300,7 +40300,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 2314,
+   "triangles": 2416,
    "size": [
     24.715,
     47.6,
@@ -40376,7 +40376,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 3336,
+   "triangles": 3432,
    "size": [
     22.1,
     215.45,
@@ -40456,7 +40456,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 2756,
+   "triangles": 2760,
    "size": [
     16.04,
     25.65,
@@ -40536,7 +40536,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 4883,
+   "triangles": 4755,
    "size": [
     19.52,
     29.7,
@@ -40614,7 +40614,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 2736,
+   "triangles": 3400,
    "size": [
     16.5,
     24.8,
@@ -40766,7 +40766,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 2623,
+   "triangles": 2629,
    "size": [
     15.2,
     15.7,
@@ -40843,7 +40843,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 1038,
+   "triangles": 1040,
    "size": [
     7.817,
     12.4,
@@ -41011,7 +41011,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 960,
+   "triangles": 962,
    "size": [
     7.75,
     12.15,
@@ -41098,7 +41098,7 @@
    "size": [
     7.9,
     8.6,
-    13.368
+    13.365
    ],
    "glb": "models/GB_StuccoRowHouse_01.glb",
    "thumb": "thumbs/GB_StuccoRowHouse_01.png",
@@ -41254,7 +41254,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 1256,
+   "triangles": 1376,
    "size": [
     19.1,
     35.35,
@@ -41331,7 +41331,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 1598,
+   "triangles": 1632,
    "size": [
     14.1,
     35.3,
@@ -41401,7 +41401,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 838,
+   "triangles": 856,
    "size": [
     11.55,
     13.2,
@@ -41477,7 +41477,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 1262,
+   "triangles": 1310,
    "size": [
     5.7,
     33.1,
@@ -41623,7 +41623,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 2254,
+   "triangles": 2214,
    "size": [
     28.1,
     99.2,

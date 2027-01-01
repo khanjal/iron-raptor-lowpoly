@@ -114,7 +114,7 @@ def cast_iron_loft():
     cols, mullioned = bays(0.3, 14.7, 5, 2.2), (WHITE, "post")
     top = 23.2
     front.grid(wall, (0.0, 4.6), cols, [(0.5, 3.9)], 0.45, fill=lambda i, j: SLATE if i == 2 else None, bars=(WHITE, "post"))
-    rows = [(5.35 + 3.65 * k, 7.95 + 3.65 * k) for k in range(5)]
+    rows = [(5.35 + 3.65 * k, 7.75 + 3.65 * k) for k in range(5)]
     front.grid(wall, (4.6, top), cols, rows, 0.45, bars=mullioned)
     posts = [0.3 + 14.4 * k / 5 for k in range(6)]
     for k in range(6):
@@ -129,7 +129,7 @@ def cast_iron_loft():
     back.grid(wall, (0.0, top), bays(0.5, 14.5, 5, 1.7), storeys(0.5, 1, 4.0, 0.9, 2.2) + rows, bars=mullioned)
     for side in (right, left):
         side.grid(wall, (0.0, top), bays(13.0, 22.0, 3, 1.2) if side is right else bays(2.0, 11.0, 3, 1.2), rows[2:])
-    front.wall(wall, top, top + 0.3)
+    front.slab(wall, (0.0, 15.0), (top, top + 0.25), 0.0, -0.28, "k")
     body.parapet(wall, 22.5, 0.7)
     kit.hut(p, BRICK, (-5.0, 3.0, 22.5), (-1.0, 8.0, 26.0), DARK)
     kit.tank(p, (3.8, 5.0), 22.5)
@@ -182,6 +182,7 @@ def piered(block, colours, up, per_side, rows, wide=1.7, rise=0.9):
         side.grid(wall, up, cols, rows, 0.55, band=spandrel, band_out=-0.35)
         for a, b in zip(cols, cols[1:]):                                     # every pier a step prouder, its head above the parapet
             side.slab(wall, (a[1] + 0.2, b[0] - 0.2), (up[0] + 0.6, up[1] + rise), 0.3, 0.0, "lrt")
+            side.face(wall, [(b[0] - 0.2, up[1] - 0.1, 0.0), (a[1] + 0.2, up[1] - 0.1, 0.0), (a[1] + 0.2, up[1] + rise, 0.0), (b[0] - 0.2, up[1] + rise, 0.0)])
 
 
 @piece("SteppedTower")
@@ -198,7 +199,7 @@ def stepped_tower():
         block = Block(p, rect(wide, wide))
         top = z + floor * count + 0.9
         piered(block, (wall, dark), (z, top), (n,) * 4, storeys(z, count, floor, 0.9, 2.3))
-        block.parapet(wall, top - 0.9, 0.9, TAR, over=0.0)
+        block.parapet(wall, top - 0.9, 0.9, TAR, thick=0.4, over=0.0)
         z = top - 0.9
     for wide, tall, out in ((12.5, 4.6, 0.3), (9.0, 3.8, 0.25), (5.5, 3.2, 0.2)):        # the crown: three short steps with upright fins
         block = Block(p, rect(wide, wide))

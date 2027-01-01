@@ -10,6 +10,7 @@ from pathlib import Path
 
 from tests import touching
 from tests.glbflicker import flicker
+from tests.shellview import hidden, holes
 from tests.test_flush_marks import triangles
 from tools import catalog_buildings as catalog
 from tools import paints
@@ -25,6 +26,8 @@ MOST_FAR, MOST_NEAR = 3500, 5000
 NEAR = {"GB_HaussmannCorner_01"}                                                # has café tables in front of it
 LEANS = {"GB_LondonGlassTower_01": 0.12}                                        # the tower whose front leans back: up to 7 degrees
 NO_WINDOWS = {"GB_StripSign_01"}
+VIEWS = [(0.3 + 0.785 * k, 0.12 if k % 2 else 0.6) for k in range(8)]                # radians round from the front, and up
+BACKS = 0.0015                                                                  # share of a picture that may be the back of a face: single samples on an edge
 HANGS = 0.07                                                                    # m a flat mark may stand off what it is on
 
 
@@ -106,6 +109,29 @@ class CityBuildings(unittest.TestCase):
     def test_no_window_lies_over_another(self):
         def check(_, tris):
             self.assertFalse(flicker([(k, tri) for k, pane in enumerate(panes_of(tris)) for tri in pane]))
+        self.each(check)
+
+    def test_no_window_is_behind_something(self):
+        """A pane sunk in a roof, or behind a door surround, a screen or a chimney, would be lit where nobody sees it."""
+        def check(_, tris):
+            self.assertFalse(hidden(panes_of(tris), [tri for swatch, tri in tris if swatch != GLASS]))
+        self.each(check)
+
+    def test_no_pane_touches_the_next(self):
+        """An engine that gathers what is joined finds one window at a time: no two panes that face one way have a corner in common."""
+        def check(_, tris):
+            seen = [(corner, tuple(round(c, 2) for c in normal(pane[0]))) for pane in panes_of(tris) for corner in corners(*pane)]
+            self.assertEqual(len(seen), len(set(seen)))
+        self.each(check)
+
+    def test_no_backs_of_faces_show(self):
+        """From eight sides, level and from above, every surface seen is the front of a face: no holes, and nothing with its back left off."""
+        def check(aid, tris):
+            solid = [tri for _, tri in tris]
+            step = max(self.assets[aid]["size"]) / 110
+            for turn, tilt in VIEWS:
+                share, where = holes(solid, turn, tilt, step)
+                self.assertLessEqual(share, BACKS, f"{turn:.1f} round, {tilt} up: {where}")
         self.each(check)
 
     def test_the_main_wall_is_one_swatch(self):
