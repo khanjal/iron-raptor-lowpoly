@@ -60429,7 +60429,7 @@
   {
    "id": "GD_FishBowl_01",
    "name": "Fish bowl",
-   "type": "decor/pets/fish-bowl",
+   "type": "decor/pet/fish-bowl",
    "tags": [
     "aquarium",
     "bowl",
@@ -60443,7 +60443,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 788,
+   "triangles": 804,
    "size": [
     0.26,
     0.202,

@@ -748,6 +748,15 @@
 ],
 "zmin": 0.0
 },
+"GD_FishBowl_01": {
+"size": [
+0.26,
+0.253,
+0.202
+],
+"surfaces": [],
+"zmin": 0.0
+},
 "GD_VaseFlowers_01": {
 "size": [
 0.14,

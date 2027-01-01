@@ -129,7 +129,7 @@ def _inside_bowl(z, gap=0.003):
 @piece("petcare", "FishBowl")
 def fish_bowl():
     """Parts (m): glass 0.26 across and 0.20 high, standing on the floor; lip, a ring round the glass's top edge; gravel, 0.030 deep on the
-    glass's foot, heaped at the back; water, a surface at 0.160 with a line 0.005 deep round it; five stones and a plant of five leaves, rooted in the gravel along
+    glass's foot, heaped at the back; water, a line round its edge at 0.160, 0.005 deep and 0.012 wide; five stones and a plant of five leaves, rooted in the gravel along
     the back. Within 0.082 of the middle, between 0.05 and 0.155 high, nothing stands: the goldfish at 0.62 of its size, its lowest point at 0.078, swims
     round there on a circle of 0.040."""
     p = Prop("GD_FishBowl_01")
@@ -145,8 +145,9 @@ def fish_bowl():
     p.loft_rings("trailer_teal", [ring(z, _inside_bowl(z, 0.001)) for z in (0.001, 0.022, bed)] + [
                             common.ring_z(bed + 0.008, 0, 0.030, 0.060, 0.045, n=BOWL_SIDES)])
     level = 0.160
-    p.quads("clear_water", [ring(z, _inside_bowl(z, 0.002)) for z in (level - 0.005, level)], wrap=True, away_from=(0, 0, level))    # the water line: a full side would gray the fish
-    p.poly("clear_water", ring(level, _inside_bowl(level, 0.002)), facing=(0, 0, 1))
+    edge_r = _inside_bowl(level, 0.002)                                              # the water shows at its edge only: a full side or surface would gray the fish
+    p.quads("clear_water", [ring(level - 0.005, _inside_bowl(level - 0.005, 0.002)), ring(level, edge_r)], wrap=True, away_from=(0, 0, level))
+    p.quads("clear_water", [ring(level, edge_r), ring(level, edge_r - 0.012)], wrap=True, facing=(0, 0, 1))
     for x, y, r, colour in ((-0.075, -0.040, 0.013, "rock"), (-0.055, -0.066, 0.009, "paint_white"), (0.070, -0.050, 0.011, "concrete"),
                             (0.088, -0.018, 0.009, "paint_white"), (-0.088, 0.010, 0.010, "concrete")):
         blob(p, colour, (x, y, bed + r * 0.35), (r, r * 0.9, r * 0.75), n=6, rings=2)

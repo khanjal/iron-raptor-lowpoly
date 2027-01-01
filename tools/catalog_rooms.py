@@ -179,7 +179,7 @@ ASSETS_ROOMS = {
     "GD_Cactus_01": {"name": 'Cactus', "type": "decor/plants/cactus", "tags": "indoor new cactus home", "group": None},
     "GD_VaseFlowers_01": {"name": 'Vase flowers', "type": "decor/plants/vase-flowers", "tags": "indoor new vase flowers home", "group": None},
     "GD_HangingPlant_01": {"name": 'Hanging plant', "type": "decor/plants/hanging-plant", "tags": "indoor new hanging plant home", "group": None},
-    "GD_FishBowl_01": {"name": 'Fish bowl', "type": "decor/pets/fish-bowl", "tags": "indoor new fish bowl goldfish aquarium pet glass home", "group": None},
+    "GD_FishBowl_01": {"name": 'Fish bowl', "type": "decor/pet/fish-bowl", "tags": "indoor new fish bowl goldfish aquarium pet glass home", "group": None},
     "GD_TeddyBear_01": {"name": 'Teddy bear', "type": "decor/toys/teddy-bear", "tags": "indoor new teddy bear home", "group": None},
     "GD_Doll_01": {"name": 'Doll', "type": "decor/toys/doll", "tags": "indoor new doll home", "group": None},
     "GD_ToyTruck_01": {"name": 'Toy truck', "type": "decor/toys/toy-truck", "tags": "indoor new toy truck home", "group": None},
