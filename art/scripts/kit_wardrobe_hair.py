@@ -318,10 +318,10 @@ def left_of(polygon, a, b, turn):
     return kept
 
 
-def front_triangles(f, head, start):
+def front_triangles(f, head, start, end=None):
     """The beard's triangles that look to the front, each with the way it looks: its faces fanned from the first corner, as the export cuts them."""
     found = []
-    for face in f.s.faces[start:]:
+    for face in f.s.faces[start:end]:
         for k in range(1, len(face) - 1):
             a, b, c = (f.s.verts[i] for i in (face[0], face[k], face[k + 1]))
             way = (b - a).cross(c - a)

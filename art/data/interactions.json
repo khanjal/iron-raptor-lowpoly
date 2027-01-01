@@ -28728,6 +28728,22 @@
     }
    }
   },
+  "GD_Bobblehead_01": {
+   "parts": {
+    "Head": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.0,
+      0.083
+     ],
+     "limit": 14.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
   "GD_Candle_01": {
    "parts": {},
    "slots": {},
@@ -29395,6 +29411,22 @@
     "power"
    ]
   },
+  "GD_DrinkingBird_01": {
+   "parts": {
+    "Bird": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.0194,
+      0.108
+     ],
+     "limit": 82.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
   "GD_FirstAidKit_01": {
    "parts": {
     "Lid": {
@@ -29824,6 +29856,44 @@
    "traits": [
     "blackout",
     "noisy",
+    "power"
+   ]
+  },
+  "GD_HexLights_01": {
+   "parts": {
+    "Panels": {
+     "kind": "lamp",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "limit": 0,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Panels": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.024,
+      0.0
+     ],
+     "colour": "cool",
+     "range": 2.0,
+     "intensity": 0.05,
+     "flicker": false,
+     "when": "on",
+     "shape": "point",
+     "part": "Panels",
+     "shine": 1.0
+    }
+   },
+   "traits": [
+    "blackout",
     "power"
    ]
   },
@@ -30388,6 +30458,40 @@
     }
    }
   },
+  "GD_Menorah_01": {
+   "parts": {
+    "Flames": {
+     "kind": "lamp",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "limit": 0,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Flames": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.283
+     ],
+     "colour": "warm",
+     "range": 1.2,
+     "intensity": 0.05,
+     "flicker": true,
+     "when": "on",
+     "shape": "point",
+     "part": "Flames",
+     "shine": 1.0
+    }
+   }
+  },
   "GD_MobilePhone_01": {
    "parts": {},
    "slots": {},
@@ -30661,6 +30765,82 @@
    "traits": [
     "blackout",
     "noisy",
+    "power"
+   ]
+  },
+  "GD_NeonSign_02": {
+   "parts": {
+    "Tubes": {
+     "kind": "lamp",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "limit": 0,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Tubes": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.046,
+      0.0
+     ],
+     "colour": "amber",
+     "range": 1.6,
+     "intensity": 0.05,
+     "flicker": false,
+     "when": "on",
+     "shape": "point",
+     "part": "Tubes",
+     "shine": 1.0
+    }
+   },
+   "traits": [
+    "blackout",
+    "power"
+   ]
+  },
+  "GD_NeonSign_03": {
+   "parts": {
+    "Tubes": {
+     "kind": "lamp",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "limit": 0,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Tubes": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.046,
+      0.0
+     ],
+     "colour": "pink",
+     "range": 1.6,
+     "intensity": 0.05,
+     "flicker": false,
+     "when": "on",
+     "shape": "point",
+     "part": "Tubes",
+     "shine": 1.0
+    }
+   },
+   "traits": [
+    "blackout",
     "power"
    ]
   },
@@ -30940,6 +31120,22 @@
      "part": null
     }
    }
+  },
+  "GD_Pinwheel_01": {
+   "parts": {
+    "Wheel": {
+     "kind": "spin",
+     "axis": "y",
+     "pivot": [
+      0.0,
+      -0.0115,
+      0.19
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
   },
   "GD_Pumpkin_01": {
    "parts": {
@@ -31863,6 +32059,158 @@
      "colour": "warm",
      "range": 2.0,
      "intensity": 0.03,
+     "flicker": false,
+     "when": "on",
+     "shape": "point",
+     "part": "Bulbs",
+     "shine": 1.0
+    }
+   },
+   "traits": [
+    "blackout",
+    "power"
+   ]
+  },
+  "GD_StringLights_04": {
+   "parts": {
+    "Bulbs": {
+     "kind": "lamp",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "limit": 0,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Bulbs": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.03,
+      -0.166
+     ],
+     "colour": "warm",
+     "range": 2.0,
+     "intensity": 0.05,
+     "flicker": false,
+     "when": "on",
+     "shape": "point",
+     "part": "Bulbs",
+     "shine": 1.0
+    }
+   },
+   "traits": [
+    "blackout",
+    "power"
+   ]
+  },
+  "GD_StringLights_05": {
+   "parts": {
+    "Bulbs": {
+     "kind": "lamp",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "limit": 0,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Bulbs": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.03,
+      -0.152
+     ],
+     "colour": "warm",
+     "range": 1.6,
+     "intensity": 0.05,
+     "flicker": false,
+     "when": "on",
+     "shape": "point",
+     "part": "Bulbs",
+     "shine": 1.0
+    }
+   },
+   "traits": [
+    "blackout",
+    "power"
+   ]
+  },
+  "GD_StringLights_06": {
+   "parts": {
+    "Bulbs": {
+     "kind": "lamp",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "limit": 0,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Bulbs": {
+     "kind": "light",
+     "position": [
+      0.0688,
+      -0.03,
+      -0.3733
+     ],
+     "colour": "warm",
+     "range": 2.0,
+     "intensity": 0.05,
+     "flicker": false,
+     "when": "on",
+     "shape": "point",
+     "part": "Bulbs",
+     "shine": 1.0
+    }
+   },
+   "traits": [
+    "blackout",
+    "power"
+   ]
+  },
+  "GD_StringLights_07": {
+   "parts": {
+    "Bulbs": {
+     "kind": "lamp",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "limit": 0,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Bulbs": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.08,
+      -0.2328
+     ],
+     "colour": "warm",
+     "range": 1.8,
+     "intensity": 0.05,
      "flicker": false,
      "when": "on",
      "shape": "point",
@@ -35435,6 +35783,200 @@
     "power"
    ]
   },
+  "GH_Shelf_Cube_01": {
+   "parts": {
+    "BinLeft": {
+     "kind": "slide",
+     "axis": "y",
+     "pivot": [
+      -0.1775,
+      -0.187,
+      0.039
+     ],
+     "limit": -0.27,
+     "rest": 0.0
+    },
+    "BinRight": {
+     "kind": "slide",
+     "axis": "y",
+     "pivot": [
+      0.1775,
+      -0.187,
+      0.039
+     ],
+     "limit": -0.27,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "BinLeft": {
+     "position": [
+      -0.1775,
+      -0.006,
+      0.045
+     ],
+     "size": [
+      0.293,
+      0.34,
+      0.28
+     ],
+     "part": "BinLeft"
+    },
+    "BinRight": {
+     "position": [
+      0.1775,
+      -0.006,
+      0.045
+     ],
+     "size": [
+      0.293,
+      0.34,
+      0.28
+     ],
+     "part": "BinRight"
+    },
+    "CubeLeft": {
+     "position": [
+      -0.0696,
+      0,
+      0.393
+     ],
+     "size": [
+      0.1032,
+      0.36,
+      0.319
+     ],
+     "part": null
+    },
+    "CubeRight": {
+     "position": [
+      0.1775,
+      0,
+      0.393
+     ],
+     "size": [
+      0.319,
+      0.36,
+      0.319
+     ],
+     "part": null
+    },
+    "Top": {
+     "position": [
+      0,
+      0,
+      0.77
+     ],
+     "size": [
+      0.73,
+      0.35,
+      0.4
+     ],
+     "part": null
+    }
+   }
+  },
+  "GH_Shelf_Hex_01": {
+   "parts": {},
+   "slots": {
+    "Left": {
+     "position": [
+      -0.2166,
+      -0.0595,
+      -0.1741
+     ],
+     "size": [
+      0.12,
+      0.1,
+      0.2031
+     ],
+     "part": null
+    },
+    "Middle": {
+     "position": [
+      0.0,
+      -0.0595,
+      -0.049
+     ],
+     "size": [
+      0.12,
+      0.1,
+      0.2031
+     ],
+     "part": null
+    },
+    "Right": {
+     "position": [
+      0.2166,
+      -0.0595,
+      -0.1741
+     ],
+     "size": [
+      0.12,
+      0.1,
+      0.2031
+     ],
+     "part": null
+    }
+   }
+  },
+  "GH_Shelf_Ladder_01": {
+   "parts": {},
+   "slots": {
+    "ShelfLowest": {
+     "position": [
+      0,
+      0.0193,
+      0.242
+     ],
+     "size": [
+      0.52,
+      0.3154,
+      0.3
+     ],
+     "part": null
+    },
+    "ShelfLow": {
+     "position": [
+      0,
+      0.063,
+      0.622
+     ],
+     "size": [
+      0.52,
+      0.228,
+      0.3
+     ],
+     "part": null
+    },
+    "ShelfMiddle": {
+     "position": [
+      0,
+      0.1056,
+      0.992
+     ],
+     "size": [
+      0.52,
+      0.1429,
+      0.3
+     ],
+     "part": null
+    },
+    "ShelfHigh": {
+     "position": [
+      0,
+      0.1458,
+      1.342
+     ],
+     "size": [
+      0.52,
+      0.0624,
+      0.3
+     ],
+     "part": null
+    }
+   }
+  },
   "GH_Shower_01": {
    "parts": {
     "Door": {
@@ -36110,6 +36652,44 @@
     "power"
    ]
   },
+  "GH_SpaceHeater_01": {
+   "parts": {
+    "Lamp": {
+     "kind": "lamp",
+     "axis": "z",
+     "pivot": [
+      0.174,
+      -0.072,
+      0.42
+     ],
+     "limit": 0,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Lamp": {
+     "kind": "light",
+     "position": [
+      0.174,
+      -0.08,
+      0.42
+     ],
+     "colour": "red",
+     "range": 0.3,
+     "intensity": 0.02,
+     "flicker": false,
+     "when": "on",
+     "shape": "point",
+     "part": "Lamp",
+     "shine": 1.0
+    }
+   },
+   "traits": [
+    "blackout",
+    "power"
+   ]
+  },
   "GH_Stove_01": {
    "parts": {},
    "slots": {},
@@ -36316,6 +36896,36 @@
    "traits": [
     "power"
    ]
+  },
+  "GH_Table_Record_01": {
+   "parts": {
+    "Platter": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      -0.045,
+      -0.005,
+      0.622
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Shelf": {
+     "position": [
+      0.197,
+      0,
+      0.19
+     ],
+     "size": [
+      0.115,
+      0.34,
+      0.32
+     ],
+     "part": null
+    }
+   }
   },
   "GH_Toaster_01": {
    "parts": {},
@@ -40107,6 +40717,62 @@
       0.12,
       0.1,
       0.16
+     ],
+     "part": null
+    }
+   }
+  },
+  "GI_Fridge_Mini_01": {
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.24,
+      -0.188,
+      0.43
+     ],
+     "limit": -110.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "ShelfLow": {
+     "position": [
+      0,
+      0.008,
+      0.071
+     ],
+     "size": [
+      0.382,
+      0.21,
+      0.199
+     ],
+     "part": null
+    },
+    "ShelfMiddle": {
+     "position": [
+      0,
+      0.008,
+      0.304
+     ],
+     "size": [
+      0.382,
+      0.21,
+      0.211
+     ],
+     "part": null
+    },
+    "ShelfHigh": {
+     "position": [
+      0,
+      0.008,
+      0.549
+     ],
+     "size": [
+      0.382,
+      0.21,
+      0.216
      ],
      "part": null
     }
@@ -44345,6 +45011,50 @@
     }
    }
   },
+  "GO_Cart_01": {
+   "parts": {},
+   "slots": {
+    "TrayLow": {
+     "position": [
+      0,
+      0,
+      0.136
+     ],
+     "size": [
+      0.38,
+      0.29,
+      0.17
+     ],
+     "part": null
+    },
+    "TrayMiddle": {
+     "position": [
+      0,
+      0,
+      0.396
+     ],
+     "size": [
+      0.38,
+      0.29,
+      0.17
+     ],
+     "part": null
+    },
+    "TrayTop": {
+     "position": [
+      0,
+      0,
+      0.656
+     ],
+     "size": [
+      0.38,
+      0.29,
+      0.3
+     ],
+     "part": null
+    }
+   }
+  },
   "GO_Copier_01": {
    "parts": {
     "Tray1": {
@@ -44476,6 +45186,14 @@
      "part": null
     }
    }
+  },
+  "GO_DeskFan_01": {
+   "parts": {},
+   "slots": {},
+   "traits": [
+    "noisy",
+    "power"
+   ]
   },
   "GO_Desk_Steel_01": {
    "parts": {
@@ -44735,6 +45453,161 @@
     }
    }
   },
+  "GO_Lamp_Architect_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Bulb": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.075,
+      0.36
+     ],
+     "colour": "warm",
+     "range": 3.0,
+     "intensity": 1.0,
+     "flicker": false,
+     "when": "on",
+     "shape": "spot",
+     "aim": [
+      0,
+      -0.41,
+      -0.91
+     ]
+    }
+   },
+   "traits": [
+    "blackout",
+    "power"
+   ]
+  },
+  "GO_Lamp_Banker_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Bulb": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.27
+     ],
+     "colour": "warm",
+     "range": 3.0,
+     "intensity": 1.0,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   },
+   "traits": [
+    "blackout",
+    "power"
+   ]
+  },
+  "GO_Lamp_Bar_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Strip": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.03,
+      0.37
+     ],
+     "colour": "cool",
+     "range": 3.0,
+     "intensity": 1.0,
+     "flicker": false,
+     "when": "on",
+     "shape": "spot"
+    }
+   },
+   "traits": [
+    "blackout",
+    "power"
+   ]
+  },
+  "GO_Lamp_Mushroom_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Bulb": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.165
+     ],
+     "colour": "warm",
+     "range": 3.0,
+     "intensity": 1.0,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   },
+   "traits": [
+    "blackout",
+    "power"
+   ]
+  },
+  "GO_LightPanel_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Panel": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.02,
+      0.315
+     ],
+     "colour": "cool",
+     "range": 3.0,
+     "intensity": 1.0,
+     "flicker": false,
+     "when": "on",
+     "shape": "spot",
+     "aim": [
+      0,
+      -0.99,
+      -0.14
+     ]
+    }
+   },
+   "traits": [
+    "blackout",
+    "power"
+   ]
+  },
+  "GO_PhoneStand_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Screen": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.03,
+      0.09
+     ],
+     "colour": "cool",
+     "range": 0.5,
+     "intensity": 1.0,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   },
+   "traits": [
+    "jam",
+    "noisy",
+    "possess"
+   ]
+  },
   "GO_Printer_Desktop_01": {
    "parts": {
     "Tray": {
@@ -44775,6 +45648,35 @@
      "part": "Tray"
     }
    }
+  },
+  "GO_RingLight_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Ring": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.04,
+      0.352
+     ],
+     "colour": "cool",
+     "range": 3.0,
+     "intensity": 1.0,
+     "flicker": false,
+     "when": "on",
+     "shape": "spot",
+     "aim": [
+      0,
+      -1,
+      0
+     ]
+    }
+   },
+   "traits": [
+    "blackout",
+    "power"
+   ]
   },
   "GO_Shredder_01": {
    "parts": {
@@ -84689,6 +85591,103 @@
       4.6
      ],
      "limit": 30.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GB_TowerCrane_01": {
+   "parts": {
+    "Jib": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      42.5
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GN_GullFlying_01": {
+   "parts": {
+    "Wing_L": {
+     "kind": "hinge",
+     "axis": "y",
+     "pivot": [
+      0.045,
+      -0.02,
+      0.115
+     ],
+     "limit": -40.0,
+     "rest": 0.0
+    },
+    "Wing_R": {
+     "kind": "hinge",
+     "axis": "y",
+     "pivot": [
+      -0.045,
+      -0.02,
+      0.115
+     ],
+     "limit": 40.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GN_HawkFlying_01": {
+   "parts": {
+    "Wing_L": {
+     "kind": "hinge",
+     "axis": "y",
+     "pivot": [
+      0.045,
+      0.0,
+      0.112
+     ],
+     "limit": -30.0,
+     "rest": 0.0
+    },
+    "Wing_R": {
+     "kind": "hinge",
+     "axis": "y",
+     "pivot": [
+      -0.045,
+      0.0,
+      0.112
+     ],
+     "limit": 30.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GN_PigeonFlying_01": {
+   "parts": {
+    "Wing_L": {
+     "kind": "hinge",
+     "axis": "y",
+     "pivot": [
+      0.03,
+      -0.01,
+      0.07
+     ],
+     "limit": -40.0,
+     "rest": 0.0
+    },
+    "Wing_R": {
+     "kind": "hinge",
+     "axis": "y",
+     "pivot": [
+      -0.03,
+      -0.01,
+      0.07
+     ],
+     "limit": 40.0,
      "rest": 0.0
     }
    },

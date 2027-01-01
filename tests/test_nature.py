@@ -85,7 +85,9 @@ def terrain_tables():
 
 
 def models():
-    return [a for a in assets("nature/") if not a["type"].startswith(PLANTED) and a["id"].startswith("NT_")]
+    """Every nature model that is not a plant, except what tests/test_city_view.py measures: clouds have nothing under them."""
+    from tests import test_city_view
+    return [a for a in assets("nature/") if not a["type"].startswith(PLANTED) and a["id"].startswith("NT_") and a["id"] not in test_city_view.SIZES]
 
 
 @lru_cache(maxsize=None)

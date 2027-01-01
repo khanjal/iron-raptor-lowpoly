@@ -21,7 +21,7 @@ class ModelSizes(unittest.TestCase):
         for entry in entries():
             mesh = glb_size.size(SITE / entry["glb"], glb_size.hidden_nodes(entry))
             axes = range(3)
-            if entry["type"].startswith("people/"):
+            if entry["id"].startswith("GP_"):
                 axes = (1,)           # a person's size is taken with the arms down, the GLB rests with them out: the height is the same in both
             if glb_size.differs(entry["size"], mesh, axes):
                 wrong.append((entry["id"], entry["size"], mesh))

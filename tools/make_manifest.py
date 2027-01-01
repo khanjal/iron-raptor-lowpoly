@@ -161,10 +161,13 @@ def build_entry(aid, a, meta, inter, groups):
 
 
 def apply_origin(entry):
-    """entry["origin"] on a model that does not stand on the floor (catalog.ORIGINS)."""
+    """entry["origin"] on a model that does not stand on the floor (catalog.ORIGINS), entry["wear"] on one that is worn (catalog.WEAR)."""
     entry.pop("origin", None)
     if entry["id"] in catalog.ORIGINS:
         entry["origin"] = catalog.ORIGINS[entry["id"]]
+    entry.pop("wear", None)
+    if entry["id"] in catalog.WEAR:
+        entry["wear"] = catalog.WEAR[entry["id"]]
 
 
 def variant_groups(assets):
@@ -322,7 +325,7 @@ def refreshed_from_catalog(doc):
 
 
 BUILD_ORDER = ("id", "name", "type", "tags", "rigged", "interactive", "triangles", "size", "glb", "thumb", "parts", "clips", "once", "gaits", "variants", "options", "eyelids", "storeys", "interactions",
-               "lights", "paintable", "paints", "themes", "aliases", "origin",
+               "lights", "paintable", "paints", "themes", "aliases", "origin", "wear",
                "hands", "body")
 
 

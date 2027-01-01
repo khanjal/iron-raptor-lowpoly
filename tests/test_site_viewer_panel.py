@@ -64,6 +64,27 @@ class Taps(unittest.TestCase):
                          self.after("viewer.togglePart('Door'); panel.showRow(row); viewer.setLights(false);"))
 
 
+@unittest.skipUnless(NODE, "node is not installed")
+class EmptiedGroups(unittest.TestCase):
+    """A choice that leaves another group empty (the wardrobe's hoodie: no jacket) shows in that group's buttons too."""
+    OPTIONS = [{"name": "Top", "none": None, "default": "Shirt", "choices": [{"name": "Shirt"}, {"name": "Hoodie", "without": ["Jacket"]}]},
+               {"name": "Jacket", "none": "None", "default": "Blazer", "choices": [{"name": "Blazer"}]}]
+
+    def jacket(self, top):
+        script = (f"const {{ Panel }} = (() => {{ {without_imports('panel.js')}\nreturn {{ Panel }}; }})();\n"
+                  f"const panel = Object.create(Panel.prototype);\nObject.assign(panel, {{ options: {json.dumps(self.OPTIONS)}, picked: new Map([['Top', '{top}']]) }});\n"
+                  "process.stdout.write(JSON.stringify([panel.choiceName(panel.options[1]), panel.optionWords()])); process.exit();")
+        run = subprocess.run([NODE, "--input-type=module"], input=script, capture_output=True, encoding="utf-8", check=False)
+        self.assertEqual(0, run.returncode, run.stderr[-800:])
+        return json.loads(run.stdout)
+
+    def test_a_group_left_empty_says_so(self):
+        self.assertEqual(["None", ["Top: Hoodie"]], self.jacket("Hoodie"))
+
+    def test_it_comes_back_with_another_choice(self):
+        self.assertEqual(["Blazer", []], self.jacket("Shirt"))
+
+
 class ModelInView(unittest.TestCase):
     CSS = re.sub(r"/\*.*?\*/", "", (SITE / "style.css").read_text(encoding="utf-8"), flags=re.S).split("@media (max-width: 62rem)")[0]
 

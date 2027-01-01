@@ -293,3 +293,54 @@ TURKEY_HEN = dict(
     coat=lambda c, n: "brown_coat",
     neck_coat=lambda c, n: "fur_grey" if c.z > 0.74 else "brown_coat",               # a dull grey-brown head
 )
+
+
+_PIGEON_NECK = ((0.405, "fabric_blue"), (0.355, "tile_green"), (0.31, "grape_purple"))      # from this height up, on the model's own scale
+
+
+def _pigeon_extras(ctx):
+    from mathutils import Vector
+    c = ctx.common
+    z, y, rx, ry = ctx.sp["neck"][3]
+
+    def beak(bm):
+        c.add_box(bm, (0, y - 0.058, z - 0.008), (0.016, 0.046, 0.018), rot_deg=(8, 0, 0), taper=0.5)
+    ctx.make("beak", beak, lambda c_, n: "rubber", ["Head"], sub=0, smooth=False)
+    ctx.make("cere", lambda bm: c.add_box(bm, (0, y - 0.044, z + 0.006), (0.018, 0.022, 0.012)), lambda c_, n: "paint_white", ["Head"], sub=0, smooth=False)
+    import quadruped_builder as qb
+    r = 0.011
+    spot = Vector((rx - 0.55 * r, y - 0.2 * ry, z + 0.006))
+    ctx.make("eyes", lambda bm: [qb._ball(bm, (s * spot.x, spot.y, spot.z), r) for s in (-1, 1)], lambda c_, n: "food_orange", ["Head"], sub=0, smooth=False)
+    ctx.make("pupils", lambda bm: [qb._ball(bm, (s * (spot.x + 0.5 * r), spot.y - 0.2 * r, spot.z), 0.6 * r) for s in (-1, 1)], lambda c_, n: "black",
+             ["Head"], sub=0, smooth=False)
+
+    def tail(bm):
+        """A flat, straight tail: grey, its last quarter dark (the faces past `dark` take the second colour)."""
+        rings = []
+        for yy, zz, half, thick in ((0.15, 0.240, 0.038, 0.016), (0.26, 0.217, 0.042, 0.012), (0.335, 0.201, 0.046, 0.010), (0.385, 0.191, 0.047, 0.006)):
+            rings.append([(half, yy, zz), (0, yy, zz + thick), (-half, yy, zz), (0, yy, zz - thick)])
+        c.loft(bm, [[Vector(q) for q in ring] for ring in rings])
+    ctx.make("tail_feathers", tail, lambda c_, n: "office_dark" if c_.y > 0.335 else "fabric_grey", ["Tail1", "Tail2"], sub=0, smooth=False)
+
+
+PIGEON = {
+    "name": "Pigeon",
+    # a street pigeon (rock dove, 300 g): 0.33 m from beak to tail, a full breast carried high, a small round head on a neck that narrows upward, folded wings
+    # with two dark bars that reach most of the way down the tail, short pink legs. Drawn twice life size (gn_birds.SIZE halves it)
+    "body": [(-0.175, 0.270, 0.055, 0.07), (-0.11, 0.247, 0.098, 0.112), (-0.01, 0.233, 0.108, 0.115), (0.09, 0.233, 0.085, 0.085),
+          (0.19, 0.240, 0.042, 0.038)],
+    "neck": [(0.295, -0.125, 0.070, 0.072), (0.365, -0.160, 0.050, 0.052), (0.410, -0.172, 0.041, 0.044), (0.442, -0.178, 0.044, 0.050),
+          (0.473, -0.178, 0.031, 0.036)],
+    "beak": 0.05,
+    "wing": [(-0.105, 0.092, 0.273, 0.016, 0.045), (-0.02, 0.108, 0.257, 0.022, 0.072), (0.060, 0.100, 0.251, 0.021, 0.068), (0.085, 0.096, 0.250, 0.020, 0.063),
+          (0.120, 0.089, 0.248, 0.018, 0.056), (0.145, 0.078, 0.249, 0.017, 0.048), (0.230, 0.036, 0.250, 0.014, 0.024), (0.315, 0.014, 0.234, 0.008, 0.009)],
+    "wing_x": 0.10, "wing_y": (-0.05, 0.05, 0.25), "wing_z": 0.265,
+    "leg": {"x": 0.045, "joints": (1, 2), "toe": 0.065,
+             "profile": [(0.17, 0.015, 0.031, 0.036), (0.088, 0.003, 0.0135, 0.015), (0.045, 0.022, 0.010, 0.010), (0.0, 0.022, 0.010, 0.010)]},
+    "leg_colour": "cloth_red",
+    "tail": [(0.240, 0.17), (0.217, 0.26), (0.191, 0.385)], "tail_boxes": False,
+    "coat": lambda c, n: "fabric_grey",
+    "wing_coat": lambda c, n: "office_dark" if 0.060 < c.y < 0.085 or 0.120 < c.y < 0.145 or c.y > 0.230 else "hair_grey",
+    "neck_coat": lambda c, n: next((name for z, name in _PIGEON_NECK if c.z > z), "fabric_grey"),
+    "extras": _pigeon_extras,
+}
