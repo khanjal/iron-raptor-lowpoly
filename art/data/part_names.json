@@ -2812,5 +2812,78 @@
   "lamp_shade": "Third flowers",
   "linen": "Twine",
   "paint_yellow": "Flower centers"
+ },
+ "GD_Geode_01": {
+  "$main": "Deep crystals",
+  "rock": "Rind",
+  "alien_violet": "Light crystals",
+  "concrete": "Rind patches",
+  "horn_cream": "Cut edge"
+ },
+ "GD_NestingDolls_01": {
+  "$main": "Large apron",
+  "label_red": "Large scarf",
+  "trailer_teal": "Middle scarf",
+  "fabric_pink": "Middle apron",
+  "food_orange": "Small apron"
+ },
+ "GD_ShipInBottle_01": {
+  "$main": "Sea",
+  "wood_dark": "Cradle",
+  "linen": "Sails",
+  "dark_brown": "Hull",
+  "golden": "Stopper"
+ },
+ "GD_LuckyBamboo_01": {
+  "$main": "Canes",
+  "plant_green": "Leaves"
+ },
+ "GD_Terrarium_01": {
+  "$main": "Soil",
+  "rock": "Stones",
+  "gold": "Frame",
+  "black": "Charcoal layer",
+  "grass": "Moss"
+ },
+ "GD_Bobblehead_01": {
+  "$main": "Stand and hair",
+  "skin": "Skin",
+  "enamel_white": "Shirt",
+  "dark_brown": "Shoes and belt",
+  "navy": "Pants"
+ },
+ "GD_BurrPuzzle_01": {
+  "$main": "Crosswise sticks",
+  "rust": "Lengthwise sticks",
+  "wood_dark": "Upright sticks"
+ },
+ "GD_Dice_01": {
+  "$main": "Cup",
+  "dark_brown": "Cup lining",
+  "enamel_white": "First die",
+  "label_red": "Second die",
+  "book_blue": "Third die"
+ },
+ "GD_Hourglass_01": {
+  "$main": "Frame",
+  "horn_cream": "Sand"
+ },
+ "GD_PuzzleCube_01": {
+  "$main": "Body",
+  "trailer_teal": "First tiles",
+  "alien_violet": "Second tiles",
+  "fabric_pink": "Third tiles",
+  "book_blue": "Fourth tiles"
+ },
+ "GD_ZenGarden_01": {
+  "$main": "Tray",
+  "horn_cream": "Sand"
+ },
+ "GD_SpringToy_01": {
+  "$main": "Fourth coils",
+  "label_red": "First coils",
+  "food_orange": "Second coils",
+  "paint_yellow": "Third coils",
+  "wing_blue": "Fifth coils"
  }
 }
