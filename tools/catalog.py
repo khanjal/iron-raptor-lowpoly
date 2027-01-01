@@ -2206,3 +2206,11 @@ BUILD.update(catalog_desk.BUILD_DESK)
 PAINTS.update(catalog_desk.PAINTS_DESK)
 for _id, _r in catalog_desk.ASSETS_DESK.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+# ===== Worn accessories (tools/catalog_worn.py) =========================================================================
+import catalog_worn  # noqa: E402
+
+BUILD.update(catalog_worn.BUILD_WORN)
+PAINTS.update(catalog_worn.PAINTS_WORN)
+for _id, _r in catalog_worn.ASSETS_WORN.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+WEAR = catalog_worn.WEAR                  # {id: the wear point it is made for} (art/data/wear_points.json)
