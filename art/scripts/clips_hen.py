@@ -248,6 +248,10 @@ HEN_PECK = {"pitch": 39.0, "sink": -0.006, "drop": 0.022, "split": 0.85, "gaze":
             "again": [(0.0, 0.0), (0.24, 0.0), (0.27, 0.0), (0.33, 1.0), (0.39, 0.0, "in"), (0.45, 1.0, "out"), (0.51, 0.0, "in"), (0.58, 0.8, "out"),
                       (0.68, 0.3), (0.88, 0.0), (1.0, 0.0)]}
 
+# a pigeon is drawn at twice its size: it steps quickly, its head held and thrust further for its length, and bows low to peck
+PIGEON_WALK = {**HEN_WALK, "speed": 0.50, "seconds": 20 / 60, "duty": 0.58, "lift": 0.016, "sway": 0.010, "bob": 0.030, "clear": 0.008, "tuck": 0.006}
+PIGEON_PECK = {**HEN_PECK, "pitch": 34.0, "drop": 0.014, "tail": 6.0}
+
 
 def _bird(idle_p, walk_p, peck_p):
     """The clips of one species: {clip: (pose, seconds, keys a second)}."""
@@ -258,7 +262,7 @@ def _bird(idle_p, walk_p, peck_p):
     }
 
 
-CLIPS = {"chicken_hen": _bird(HEN_IDLE, HEN_WALK, HEN_PECK)}
+CLIPS = {"chicken_hen": _bird(HEN_IDLE, HEN_WALK, HEN_PECK), "pigeon": _bird(HEN_IDLE, PIGEON_WALK, PIGEON_PECK)}
 
 
 def key(species, rig, clip):
