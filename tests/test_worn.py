@@ -17,7 +17,9 @@ from tests import glbrig
 from tests import test_flush_marks as flush
 from tools import paints
 
-TABLE = json.loads((ROOT / "art" / "data" / "wear_points.json").read_text(encoding="utf-8"))
+TABLE, WARDROBE = (json.loads((ROOT / "art" / "data" / name).read_text(encoding="utf-8")) for name in ("wear_points.json", "wear_points_wardrobe.json"))
+CLOSET = json.loads((ROOT / "site" / "wardrobe.json").read_text(encoding="utf-8"))
+ON_HAIR, ON_CLOTHES = {"hat", "brow", "ears", "top"}, {"neck", "hang", "chest", "back", "wrist"}
 MATERIALS = {"GlobalPalette", "GlobalPaletteGlass"}
 TRIANGLES = 1000
 BACK = (.45, .56, .19)                       # the most that stands out behind a back: width, height, depth
@@ -80,14 +82,27 @@ class Worn(unittest.TestCase):
         for body, points in TABLE.items():
             self.assertIn(body, catalog.ASSETS)
             self.assertLessEqual(set(points), set(catalog_worn.POINTS), body)
-            for point, row in points.items():
-                self.assertAlmostEqual(sum(v * v for v in row["turn"]), 1, places=3, msg=f"{body} {point}")
-                self.assertTrue(.5 < row["scale"] < 1.5, f"{body} {point}: {row['scale']}")
+            self.check_rows(points, body)
+
+    def check_rows(self, points, where):
+        for point, row in points.items():
+            self.assertAlmostEqual(sum(v * v for v in row["turn"]), 1, places=3, msg=f"{where} {point}")
+            self.assertTrue(.5 < row["scale"] < 1.5, f"{where} {point}: {row['scale']}")
+
+    def test_every_hair_style_top_and_jacket_of_the_wardrobe_has_its_points(self):
+        slots = {"Hair": ON_HAIR, "Top": ON_CLOTHES, "Outer": ON_CLOTHES}
+        wanted = {CLOSET["body"]["mesh"]: ON_HAIR | {"face"}, **{g["mesh"]: slots[g["slot"]] for g in CLOSET["garments"] if g["slot"] in slots}}
+        self.assertEqual(set(WARDROBE), {body["id"] for body in CLOSET["bodies"]})
+        for body, meshes in WARDROBE.items():
+            self.assertEqual({mesh: set(points) for mesh, points in meshes.items()}, wanted, body)
+            for mesh, points in meshes.items():
+                self.check_rows(points, f"{body} {mesh}")
 
     @unittest.skipUnless(importlib.util.find_spec("numpy"), "needs numpy")
-    def test_the_table_is_what_the_bodies_give(self):
+    def test_the_tables_are_what_the_bodies_give(self):
         import wear_points
-        self.assertEqual(wear_points.TABLE.read_text(encoding="utf-8"), wear_points.written(wear_points.whole_table()))
+        for path, text in wear_points.texts().items():
+            self.assertEqual(path.read_text(encoding="utf-8"), text, path.name)
 
     def test_the_main_color_is_used_by_nothing_else_on_the_item(self):
         for aid, paint in catalog_worn.PAINTS_WORN.items():

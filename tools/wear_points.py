@@ -1,14 +1,19 @@
-"""Work out where worn things go on each body, and write art/data/wear_points.json.
+"""Work out where worn things go on each body, and write art/data/wear_points.json and wear_points_wardrobe.json.
 
-    python tools/wear_points.py            (writes the table)
-    python tools/wear_points.py --check    (fails when the table is not what the bodies give)
+    python tools/wear_points.py            (writes both tables)
+    python tools/wear_points.py --check    (fails when a table is not what the bodies give)
 
 For each body: wear point -> {"bone", "position" [x, y, z], "scale", "turn" [x, y, z, w]}, in the GLB's axes (Y up, front +Z), metres, in the body's rest
 pose with its feet at 0. Load the body, leave it in its rest pose, put the item there, hang it on the bone, and then play the clips. A point that is missing is
-one that body cannot wear (a hard hat or dark glasses are part of some bodies). The shapes that are fitted are in art/scripts/worn_forms.py. Needs numpy."""
+one that body cannot wear (a hard hat or dark glasses are part of some bodies). The shapes that are fitted are in art/scripts/worn_forms.py.
+On the wardrobe bodies (site/wardrobe.json) the place depends on what is worn, so their table has a level more: body -> mesh -> wear point. HAIR's points are under
+the hair style that shows, or under the bare body's mesh without one; the face is always under the body's mesh; CLOTHES' points are under the jacket, or under the
+top without one (by the top's own mesh, not its second one for under a jacket). Needs numpy."""
 
+import functools
 import json
 import sys
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import numpy as np
@@ -20,6 +25,9 @@ import worn_forms as forms
 from tests import glbrig
 
 TABLE = ROOT / "art" / "data" / "wear_points.json"
+WARDROBE, CLOSET = ROOT / "art" / "data" / "wear_points_wardrobe.json", ROOT / "site" / "wardrobe.json"
+HAIR, CLOTHES = ("hat", "brow", "ears", "top"), ("neck", "hang", "chest", "back", "wrist")
+UNDER = "Top_DressShirt"                       # what a jacket is measured over
 NO_HAT = ("hat", "brow", "ears", "top")               # of a body whose own hat is part of it
 # the bodies, and the points each one has no room for
 BODIES = {"GP_FbiAgentF_01": (), "GP_FbiAgent_01": (), "GP_Mib_01": ("face",), "GP_Worker_01": NO_HAT, "GP_Waitress_01": (), "GP_Deputy_01": (), "GP_FarmerSpouse_01": (),
@@ -31,23 +39,35 @@ FREE = .05                                     # a hair band's ends are this far
 STRAIGHT = (0.0, 0.0, 0.0, 1.0)
 
 
-class BodyMesh:
-    """A person's mesh in its rest pose, with the bone each corner mostly follows."""
+@functools.lru_cache(maxsize=1)
+def parts_of(name):
+    """A GLB's meshes in the rest pose, {mesh: (corners, the bone each mostly follows, triangles)}, and where each bone starts."""
+    doc, blob = glbrig.read(ROOT / "site" / "models" / f"{name}.glb")
+    joints = [doc["nodes"][j]["name"] for j in doc["skins"][0]["joints"]]
+    parts = {node["name"]: joined([primitive(doc, blob, prim, joints) for prim in doc["meshes"][node["mesh"]]["primitives"]]) for node in doc["nodes"] if "mesh" in node}
+    binds = np.array(glbrig.accessor(doc, blob, doc["skins"][0]["inverseBindMatrices"])).reshape(-1, 4, 4).transpose(0, 2, 1)
+    return parts, {joint: np.linalg.inv(bind)[:3, 3] for joint, bind in zip(joints, binds)}
 
-    def __init__(self, name):
+
+def primitive(doc, blob, prim, joints):
+    at, joint, weight = (np.array(glbrig.accessor(doc, blob, prim["attributes"][key])) for key in ("POSITION", "JOINTS_0", "WEIGHTS_0"))
+    return at, np.array([joints[j[np.argmax(w)]] for j, w in zip(joint, weight)]), np.array(glbrig.accessor(doc, blob, prim["indices"])).reshape(-1, 3)
+
+
+def joined(parts):
+    """Several (corners, bones, triangles) as one."""
+    points, bones, faces = zip(*parts)
+    starts = np.cumsum([0, *(len(at) for at in points[:-1])])
+    return np.concatenate(points), np.concatenate(bones), np.concatenate([face + start for face, start in zip(faces, starts)])
+
+
+class BodyMesh:
+    """A person's mesh in its rest pose, or of a wardrobe body the named meshes, with the bone each corner mostly follows."""
+
+    def __init__(self, name, meshes=None):
         self.name = name
-        doc, blob = glbrig.read(ROOT / "site" / "models" / f"{name}.glb")
-        points, bones, faces, count = [], [], [], 0
-        joints = [doc["nodes"][j]["name"] for j in doc["skins"][0]["joints"]]
-        for prim in (p for mesh in doc["meshes"] for p in mesh["primitives"]):
-            at, joint, weight = (np.array(glbrig.accessor(doc, blob, prim["attributes"][key])) for key in ("POSITION", "JOINTS_0", "WEIGHTS_0"))
-            points.append(at)
-            bones += [joints[j[np.argmax(w)]] for j, w in zip(joint, weight)]
-            faces.append(np.array(glbrig.accessor(doc, blob, prim["indices"])).reshape(-1, 3) + count)
-            count += len(at)
-        self.points, self.bones, self.faces = np.concatenate(points), np.array(bones), np.concatenate(faces)
-        binds = np.array(glbrig.accessor(doc, blob, doc["skins"][0]["inverseBindMatrices"])).reshape(-1, 4, 4).transpose(0, 2, 1)
-        self.rest = {name: np.linalg.inv(bind)[:3, 3] for name, bind in zip(joints, binds)}
+        parts, self.rest = parts_of(name)
+        self.points, self.bones, self.faces = joined([parts[mesh] for mesh in meshes or parts])
 
     def of(self, bones):
         """The triangles (n, 3, 3) whose corners all follow these bones."""
@@ -268,32 +288,59 @@ def reference(name):
     return _REFERENCE[name]
 
 
-def points_of(name, without=()):
-    body = BodyMesh(name)
-    head, trunk = Head(body), Trunk(body)
-    makers = {"hat": head.hat, "brow": head.brow, "ears": head.ears, "top": head.top, "face": head.face, "neck": trunk.neck, "hang": trunk.hang, "chest": trunk.chest, "back": trunk.back,
-              "wrist": trunk.wrist}
-    return {point: make() for point, make in makers.items() if point not in without}
+def points_of(body, wanted):
+    """The rows of a BodyMesh for the wanted points, in the order they are asked for."""
+    head, trunk = Head(body), Trunk(body) if set(wanted) & set(CLOTHES) else None
+    return {point: getattr(trunk if point in CLOTHES else head, point)() for point in wanted}
 
 
 def whole_table():
-    return {name: points_of(name, without) for name, without in BODIES.items()}
+    return {name: points_of(BodyMesh(name), [p for p in (*HAIR, "face", *CLOTHES) if p not in without]) for name, without in BODIES.items()}
 
 
-def written(table):
+def closet_of(name):
+    """A wardrobe body's rows for each hair style, top and jacket, and for the bare body."""
+    closet = json.loads(CLOSET.read_text(encoding="utf-8"))
+    bare = closet["body"]["mesh"]
+    under = {g["mesh"]: g.get("under", g["mesh"]) for g in closet["garments"]}
+    rows = {bare: points_of(BodyMesh(name, [bare]), (*HAIR, "face"))}
+    for garment in closet["garments"]:
+        slot, mesh = garment["slot"], garment["mesh"]
+        if slot == "Hair":
+            rows[mesh] = points_of(BodyMesh(name, [bare, mesh]), HAIR)
+        elif slot == "Top":
+            rows[mesh] = points_of(BodyMesh(name, [bare, mesh]), CLOTHES)
+        elif slot == "Outer":
+            rows[mesh] = points_of(BodyMesh(name, [bare, under[UNDER] if garment.get("sleeves") else UNDER, mesh]), CLOTHES)
+    return rows
+
+
+def wardrobe_table():
+    names = [body["id"] for body in json.loads(CLOSET.read_text(encoding="utf-8"))["bodies"]]
+    with ProcessPoolExecutor() as pool:                                # a body takes about 20 s
+        return dict(zip(names, pool.map(closet_of, names)))
+
+
+def written(table, pad="  "):
     """The table as text, a line for each point."""
-    bodies = []
-    for name, points in table.items():
-        rows = ",\n".join(f'    "{point}": {json.dumps(row)}' for point, row in points.items())
-        bodies.append(f'  "{name}": {{\n{rows}\n  }}')
-    return "{\n" + ",\n".join(bodies) + "\n}\n"
+    rows = []
+    for name, row in table.items():
+        text = json.dumps(row) if "bone" in row else written(row, pad + "  ")
+        rows.append(f'{pad}"{name}": {text}')
+    return "{\n" + ",\n".join(rows) + f"\n{pad[2:]}}}"
+
+
+def texts():
+    """{file: what it should hold}"""
+    return {TABLE: written(whole_table()) + "\n", WARDROBE: written(wardrobe_table()) + "\n"}
 
 
 if __name__ == "__main__":
-    text = written(whole_table())
-    if "--check" in sys.argv:
-        same = TABLE.read_text(encoding="utf-8") == text
-        print("wear_points:", "up to date" if same else "out of date: run python tools/wear_points.py")
-        sys.exit(0 if same else 1)
-    TABLE.write_text(text, encoding="utf-8", newline="\n")
-    print(text)
+    wrong = [path for path, text in texts().items() if not path.exists() or path.read_text(encoding="utf-8") != text] if "--check" in sys.argv else []
+    for path in wrong:
+        print(f"{path.name}: out of date, run python tools/wear_points.py")
+    if "--check" not in sys.argv:
+        for path, text in texts().items():
+            path.write_text(text, encoding="utf-8", newline="\n")
+    print("wear_points:", "out of date" if wrong else "up to date")
+    sys.exit(1 if wrong else 0)

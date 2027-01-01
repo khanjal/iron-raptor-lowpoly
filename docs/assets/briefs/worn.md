@@ -4,7 +4,17 @@
 
 ## Where they go
 
-An item's origin is its **wear point** (`wear` in `site/manifest.json`), and it is made for `GP_FbiAgent_01`. `art/data/wear_points.json` holds, for each body and point, the bone, the position, the scale and the turn. To put one on: load the body, leave it in its rest pose, place the item, attach it to the bone keeping its place in the world, and then play the clips. A point that is missing is one the body cannot wear (a hard hat, a brimmed hat or glasses are part of some bodies). `python tools/wear_points.py` measures the bodies and writes the table (`--check` compares).
+An item's origin is its **wear point** (`wear` in `site/manifest.json`), and it is made for `GP_FbiAgent_01`. `art/data/wear_points.json` holds, for each body and point, the bone, the position, the scale and the turn. To put one on: load the body, leave it in its rest pose, place the item, attach it to the bone keeping its place in the world, and then play the clips. A point that is missing is one the body cannot wear (a hard hat, a brimmed hat or glasses are part of some bodies). `python tools/wear_points.py` measures the bodies and writes this table and the next (`--check` compares).
+
+On the wardrobe bodies (`GP_Wardrobe_*`, `site/wardrobe.json`) the place depends on what is worn. `art/data/wear_points_wardrobe.json` has a level more: body, mesh, point.
+
+| Points | Look under |
+| --- | --- |
+| `hat`, `brow`, `ears`, `top` | the hair style that shows (`Hair_*`), or `Body` without one |
+| `face` | `Body` |
+| `neck`, `hang`, `chest`, `back`, `wrist` | the jacket (`Outer_*`), or the top (`Top_*`) without one; never a top's `_Under` mesh |
+
+When the hair, the top or the jacket changes, place the items again. No hair needs hiding under a hat: every style has its own hat size. A bow tie, a scarf and a bandana take the place of the tie; a mustache, that of the beard.
 
 | Point | Origin | Bone | Fits |
 | --- | --- | --- | --- |
