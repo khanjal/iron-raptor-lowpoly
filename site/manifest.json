@@ -60427,6 +60427,52 @@
    ]
   },
   {
+   "id": "GD_FishBowl_01",
+   "name": "Fish bowl",
+   "type": "decor/pet/fish-bowl",
+   "tags": [
+    "aquarium",
+    "bowl",
+    "fish",
+    "glass",
+    "goldfish",
+    "home",
+    "indoor",
+    "new",
+    "pet"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 804,
+   "size": [
+    0.26,
+    0.202,
+    0.253
+   ],
+   "glb": "models/GD_FishBowl_01.glb",
+   "thumb": "thumbs/GD_FishBowl_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Gravel",
+     "swatch": 89,
+     "hex": "#5FA5A0"
+    },
+    {
+     "part": "Water plant",
+     "swatch": 78,
+     "hex": "#3F7A3A"
+    },
+    {
+     "part": "Rim",
+     "swatch": 41,
+     "hex": "#9FC8D8"
+    }
+   ]
+  },
+  {
    "id": "GD_Cactus_01",
    "name": "Cactus",
    "type": "decor/plants/cactus",

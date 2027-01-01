@@ -2,6 +2,7 @@
   teddy bear     a jointed bear: round head and ears, cream muzzle, belly and paws, a red bow
   toy truck      a red cab with light windows and grille bars, an open yellow tray, four fat wheels
   vase flowers   a waisted glass vase with daisies, tulips and a pompom flower
+  fish bowl      a round glass bowl with an open neck, gravel, water and a water plant; the middle is free for a fish (GN_Goldfish_01)
 """
 
 from math import cos, pi, radians, sin
@@ -112,3 +113,47 @@ def vase_flowers():
     return p
 
 
+# The fish bowl's glass from the foot to the rim: (height, radius). Everything in it takes its width from here.
+BOWL = [(0.0, 0.070), (0.022, 0.101), (0.058, 0.125), (0.096, 0.130), (0.132, 0.120), (0.166, 0.098), (0.186, 0.088), (0.200, 0.094)]
+BOWL_SIDES = 14
+
+
+def _inside_bowl(z, gap=0.003):
+    """The radius of the bowl at height z, less a gap."""
+    for (z0, r0), (z1, r1) in zip(BOWL, BOWL[1:]):
+        if z0 <= z <= z1:
+            return r0 + (r1 - r0) * (z - z0) / (z1 - z0) - gap
+    raise ValueError(f"the bowl has no height {z}")
+
+
+@piece("petcare", "FishBowl")
+def fish_bowl():
+    """Parts (m): glass 0.26 across and 0.20 high, standing on the floor; lip, a ring round the glass's top edge; gravel, 0.030 deep on the
+    glass's foot, heaped at the back; water, a line round its edge at 0.160, 0.005 deep and 0.012 wide; five stones and a plant of five leaves, rooted in the gravel along
+    the back. Within 0.082 of the middle, between 0.05 and 0.155 high, nothing stands: the goldfish at 0.62 of its size, its lowest point at 0.078, swims
+    round there on a circle of 0.040."""
+    p = Prop("GD_FishBowl_01")
+
+    def ring(z, r):
+        return common.ring_z(z, 0, 0, r, r, n=BOWL_SIDES)
+    p.quads("clear_glass", [ring(z, r) for z, r in BOWL], wrap=True, away_from=(0, 0, 0.100))                # one outward layer: see-through
+    p.poly("clear_glass", ring(0.0, BOWL[0][1]), facing=(0, 0, -1))
+    top, rim = BOWL[-1]
+    edge = [Vector(v) for v in ring(top, rim)]
+    tube(p, "glass", edge + edge[:1], 0.003, n=4, cap=False)
+    bed = 0.030
+    p.loft_rings("trailer_teal", [ring(z, _inside_bowl(z, 0.001)) for z in (0.001, 0.022, bed)] + [
+                            common.ring_z(bed + 0.008, 0, 0.030, 0.060, 0.045, n=BOWL_SIDES)])
+    level = 0.160
+    edge_r = _inside_bowl(level, 0.002)                                              # the water shows at its edge only: a full side or surface would gray the fish
+    p.quads("clear_water", [ring(level - 0.005, _inside_bowl(level - 0.005, 0.002)), ring(level, edge_r)], wrap=True, away_from=(0, 0, level))
+    p.quads("clear_water", [ring(level, edge_r), ring(level, edge_r - 0.012)], wrap=True, facing=(0, 0, 1))
+    for x, y, r, colour in ((-0.075, -0.040, 0.013, "rock"), (-0.055, -0.066, 0.009, "paint_white"), (0.070, -0.050, 0.011, "concrete"),
+                            (0.088, -0.018, 0.009, "paint_white"), (-0.088, 0.010, 0.010, "concrete")):
+        blob(p, colour, (x, y, bed + r * 0.35), (r, r * 0.9, r * 0.75), n=6, rings=2)
+    out = 0.094                                                                     # the leaves stand along the back, out of the fish's way
+    for k, (turn, tall) in enumerate(((58, 0.082), (74, 0.108), (91, 0.118), (107, 0.096), (123, 0.072))):
+        a0, a1 = radians(turn), radians(turn + (4 if k % 2 else -5))
+        tube(p, LEAF, [(out * cos(a0), out * sin(a0), bed - 0.002), (out * cos(a1), out * sin(a1), bed + tall * 0.5),
+                       ((out + 0.003) * cos(a0), (out + 0.003) * sin(a0), bed + tall)], [0.004, 0.006, 0.0008], n=4)
+    return p
