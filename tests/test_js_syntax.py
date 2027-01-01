@@ -20,7 +20,7 @@ class JsSyntax(unittest.TestCase):
 class WatchPage(unittest.TestCase):
     def test_allows_only_twitch(self):
         html = (SITE / "watch.html").read_text(encoding="utf-8")
-        self.assertIn("content=\"default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; frame-src https://player.twitch.tv; base-uri 'none'; form-action 'none'\"", html)
+        self.assertIn("content=\"default-src 'none'; script-src 'self'; style-src 'self'; frame-src https://player.twitch.tv; base-uri 'none'; form-action 'none'\"", html)
         self.assertIn(r"/^\w{3,25}$/", (SITE / "watch.js").read_text(encoding="utf-8"))
 
 
