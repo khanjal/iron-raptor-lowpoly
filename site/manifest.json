@@ -222863,6 +222863,7 @@
    "tags": [
     "adult",
     "as-drawn",
+    "beard",
     "blond-hair",
     "blue-clothes",
     "bright-clothes",
@@ -223289,6 +223290,41 @@
        "node": "Tie_Tie"
       }
      ]
+    },
+    {
+     "name": "Beard",
+     "default": null,
+     "none": "None",
+     "choices": [
+      {
+       "name": "Short beard",
+       "node": "Beard_ShortBeard"
+      },
+      {
+       "name": "Full beard",
+       "node": "Beard_FullBeard"
+      },
+      {
+       "name": "Long beard",
+       "node": "Beard_LongBeard"
+      },
+      {
+       "name": "Goatee",
+       "node": "Beard_Goatee"
+      },
+      {
+       "name": "Chin curtain",
+       "node": "Beard_ChinCurtain"
+      },
+      {
+       "name": "Sideburns",
+       "node": "Beard_Sideburns"
+      },
+      {
+       "name": "Moustache",
+       "node": "Beard_Moustache"
+      }
+     ]
     }
    ],
    "eyelids": {
@@ -223681,6 +223717,7 @@
    "tags": [
     "adult",
     "as-drawn",
+    "beard",
     "blond-hair",
     "blue-clothes",
     "bright-clothes",
@@ -224105,6 +224142,41 @@
        "node": "Tie_Tie"
       }
      ]
+    },
+    {
+     "name": "Beard",
+     "default": null,
+     "none": "None",
+     "choices": [
+      {
+       "name": "Short beard",
+       "node": "Beard_ShortBeard"
+      },
+      {
+       "name": "Full beard",
+       "node": "Beard_FullBeard"
+      },
+      {
+       "name": "Long beard",
+       "node": "Beard_LongBeard"
+      },
+      {
+       "name": "Goatee",
+       "node": "Beard_Goatee"
+      },
+      {
+       "name": "Chin curtain",
+       "node": "Beard_ChinCurtain"
+      },
+      {
+       "name": "Sideburns",
+       "node": "Beard_Sideburns"
+      },
+      {
+       "name": "Moustache",
+       "node": "Beard_Moustache"
+      }
+     ]
     }
    ],
    "eyelids": {
@@ -224497,6 +224569,7 @@
    "tags": [
     "adult",
     "as-drawn",
+    "beard",
     "blond-hair",
     "blue-clothes",
     "bright-clothes",
@@ -224923,6 +224996,41 @@
        "node": "Tie_Tie"
       }
      ]
+    },
+    {
+     "name": "Beard",
+     "default": null,
+     "none": "None",
+     "choices": [
+      {
+       "name": "Short beard",
+       "node": "Beard_ShortBeard"
+      },
+      {
+       "name": "Full beard",
+       "node": "Beard_FullBeard"
+      },
+      {
+       "name": "Long beard",
+       "node": "Beard_LongBeard"
+      },
+      {
+       "name": "Goatee",
+       "node": "Beard_Goatee"
+      },
+      {
+       "name": "Chin curtain",
+       "node": "Beard_ChinCurtain"
+      },
+      {
+       "name": "Sideburns",
+       "node": "Beard_Sideburns"
+      },
+      {
+       "name": "Moustache",
+       "node": "Beard_Moustache"
+      }
+     ]
     }
    ],
    "eyelids": {
@@ -225315,6 +225423,7 @@
    "tags": [
     "adult",
     "as-drawn",
+    "beard",
     "blond-hair",
     "blue-clothes",
     "bright-clothes",
@@ -225737,6 +225846,41 @@
       {
        "name": "Tie",
        "node": "Tie_Tie"
+      }
+     ]
+    },
+    {
+     "name": "Beard",
+     "default": null,
+     "none": "None",
+     "choices": [
+      {
+       "name": "Short beard",
+       "node": "Beard_ShortBeard"
+      },
+      {
+       "name": "Full beard",
+       "node": "Beard_FullBeard"
+      },
+      {
+       "name": "Long beard",
+       "node": "Beard_LongBeard"
+      },
+      {
+       "name": "Goatee",
+       "node": "Beard_Goatee"
+      },
+      {
+       "name": "Chin curtain",
+       "node": "Beard_ChinCurtain"
+      },
+      {
+       "name": "Sideburns",
+       "node": "Beard_Sideburns"
+      },
+      {
+       "name": "Moustache",
+       "node": "Beard_Moustache"
       }
      ]
     }

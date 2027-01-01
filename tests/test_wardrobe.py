@@ -16,7 +16,7 @@ LIST = json.loads((ROOT / "site" / "wardrobe.json").read_text(encoding="utf-8"))
 GARMENTS = LIST["garments"]
 SLOTS = [row["slot"] for row in LIST["slots"]]
 ENTRIES = {a["id"]: a for a in json.loads((ROOT / "site" / "manifest.json").read_text(encoding="utf-8"))["assets"] if a["type"] == catalog_wardrobe.TYPE}
-FILE_LIMIT, WORN_LIMIT = 4_000_000, 4000           # bytes of a body with its closet, triangles of one dressed person
+FILE_LIMIT, WORN_LIMIT = 4_500_000, 4000           # bytes of a body with its closet, triangles of one dressed person
 GRID = 16
 HEM, SIDEWAYS = .45, .004                          # below every skirt, and how far the seat may move a bare leg sideways there, metres
 
@@ -77,11 +77,22 @@ class Wardrobe(unittest.TestCase):
                 rows = glbrig.accessor(doc, binary, mesh["primitives"][0]["attributes"]["WEIGHTS_0"])
                 self.assertTrue(all(abs(sum(row) - 1.0) < 1e-6 for row in rows), f"{body}: {name}")
 
+    def test_a_beard_moves_with_the_head_only(self):
+        beards = [g["mesh"] for g in GARMENTS if g["slot"] == "Beard"]
+        self.assertTrue(beards)
+        for body, (doc, binary, _size) in self.glbs.items():
+            head = next(k for k, node in enumerate(doc["skins"][0]["joints"]) if doc["nodes"][node]["name"] == "Head")
+            for name in beards:
+                attributes = self.meshes(body)[name]["primitives"][0]["attributes"]
+                joints, weights = (glbrig.accessor(doc, binary, attributes[key]) for key in ("JOINTS_0", "WEIGHTS_0"))
+                held = {j for row, share in zip(joints, weights) for j, w in zip(row, share) if w > 0}
+                self.assertEqual(held, {head}, f"{body}: {name}")
+
     def test_no_two_slots_share_a_swatch(self):
         owner = {row["swatch"]: "Body" for row in LIST["body"]["colors"]}
         for garment in GARMENTS:
             for row in garment["colors"]:
-                slot = "Body" if garment["slot"] == "Hair" and row["part"] == "Hair" else garment["slot"]
+                slot = "Body" if garment["slot"] in ("Hair", "Beard") and row["part"] == "Hair" else garment["slot"]          # (one swatch paints them all)
                 self.assertEqual(owner.setdefault(row["swatch"], slot), slot, f"{garment['label']}: {row['part']}")
 
     def test_a_garment_is_drawn_in_its_listed_colors(self):

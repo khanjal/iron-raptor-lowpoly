@@ -8,7 +8,7 @@ from pathlib import Path
 
 GROUP, TYPE = "wardrobe-body", "clothing/wardrobe/body"
 BODIES = {"man": "GP_Wardrobe_Man_01", "woman": "GP_Wardrobe_Woman_01", "man_broad": "GP_Wardrobe_ManBroad_01", "woman_broad": "GP_Wardrobe_WomanBroad_01"}
-TAGS = "adult human office clothes outfit dress-up customize wardrobe hair shirt jacket pants skirt shoes suit new "
+TAGS = "adult human office clothes outfit dress-up customize wardrobe hair beard shirt jacket pants skirt shoes suit new "
 LIST = Path(__file__).resolve().parents[1] / "site" / "wardrobe.json"
 
 BUILD_WARDROBE = {"wardrobe": {"kind": "closet", "clips": ["Idle", "Walk", "Sit"], "closet": BODIES, "ids": list(BODIES.values())}}
