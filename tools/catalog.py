@@ -261,8 +261,9 @@ BUILD = {
                      "animals": {"raccoon": "GN_Raccoon_faceted_01", "opossum": "GN_Opossum_faceted_01", "skunk": "GN_Skunk_faceted_01", "fox": "GN_Fox_faceted_01",
                               "deer_doe": "GN_DeerDoe_faceted_01", "deer_buck": "GN_DeerBuck_faceted_01", "deer_fawn": "GN_DeerFawn_faceted_01", "bear": "GN_Bear_faceted_01"}},
     "small_pets": {"kind": "animals", "clips": ["Idle", "Walk"], "animals": {"hamster": "GN_Hamster_01"}},
-    "birds": {"kind": "animals", "birds": True, "clips": [], "bird_clips": {"chicken_hen": ["Idle", "Walk", "Peck"], "turkey_tom": ["Display"]},
-                  "animals": {"chicken_hen": "GN_ChickenHen_faceted_01", "turkey_tom": "GN_TurkeyTom_faceted_01", "turkey_hen": "GN_TurkeyHen_faceted_01"}},
+    "birds": {"kind": "animals", "birds": True, "clips": [], "bird_clips": {"chicken_hen": ["Idle", "Walk", "Peck"], "turkey_tom": ["Display"], "pigeon": ["Idle", "Walk", "Peck"]},
+                  "animals": {"chicken_hen": "GN_ChickenHen_faceted_01", "turkey_tom": "GN_TurkeyTom_faceted_01", "turkey_hen": "GN_TurkeyHen_faceted_01",
+                              "pigeon": "GN_Pigeon_01"}},
     "nature_rocks": {"script": "nature_rocks.py", "ids": [
         "NT_Boulder_01", "NT_Boulder_02", "NT_Boulder_03", "NT_RockCluster_01", "NT_RockCluster_02", "NT_FlatStone_01",
         "NT_FlatStone_02", "NT_Pebbles_01", "NT_Pebbles_02", "NT_Stalagmite_01", "NT_Stalagmite_02", "NT_Stalactite_01",
@@ -709,6 +710,7 @@ CLOTHES = {                                   # name -> (top, bottoms, shoes, th
     "Bright clothes": ("#B8443B", "#E9DCC0", "#4A3322", "#E0B83A"),
 }
 BOTTOMS, FOOTWEAR = ("Pants", "Bodice"), ("Shoes", "Boots")
+AS_DRAWN = "As drawn"                       # the first of a person's presets: their own paint
 
 
 def _person_presets(parts):
@@ -729,7 +731,7 @@ def _people_paints():
         if not pid.startswith("GP_") or "Skin" not in names.values() or "Hair" not in names.values():
             continue                                                    # the aliens keep the common colours
         parts = {names["$main"] if at == 0 else names[swatch]: swatch for at, swatch in enumerate(names["$parts"])}
-        out[pid] = {"base": "As drawn", "parts": parts, "presets": _person_presets(parts), "chip": "changed"}
+        out[pid] = {"base": AS_DRAWN, "parts": parts, "presets": _person_presets(parts), "chip": "changed"}
     return out
 
 
@@ -894,7 +896,7 @@ def _nordic_paints(parts, clothes=NORDIC_SUITS, brow="hair_blond", lips="skin_ta
     presets.update({name: {"set": {"Hair": hair}, **({"also": {brow: brows}} if brow else {})}
                     for name, (hair, brows) in NORDIC_HAIR.items() if name not in without})
     presets.update({name: {"set": {"Skin": skin}, "also": {lips: mouth}} for name, (skin, mouth) in NORDIC_SKIN.items() if skin != parts["Skin"]})
-    return {"base": "As drawn", "parts": parts, "presets": presets, "chip": "changed"}
+    return {"base": AS_DRAWN, "parts": parts, "presets": presets, "chip": "changed"}
 
 
 def _by_parts(zones, colours):
@@ -1413,13 +1415,13 @@ THEMED = {}
 
 _a("GV_Sedan_01", "Sedan", "vehicles/road/sedan", "modern urban suburban car blue red new civilian", "sedan")
 _a("GV_Sedan_Damaged_01", "Sedan, wrecked", "vehicles/road/sedan", "modern urban suburban car damaged wreck crashed red abandoned", "sedan")
-_a("GV_Taxi_Yellow_01", "Taxi", "vehicles/road/taxi", "modern urban car yellow new cab service")
-_a("GV_Van_01", "Delivery van", "vehicles/road/van", "modern urban brown new delivery service")
+_a("GV_Taxi_Yellow_01", "Taxi", "vehicles/road/taxi", "modern urban car yellow new cab service", "taxi")
+_a("GV_Van_01", "Delivery van", "vehicles/road/van", "modern urban brown new delivery service", "delivery-van")
 _a("GV_Police_Sheriff_01", "Sheriff's cruiser", "vehicles/road/police", "rural law enforcement car black white new emergency sheriff")
 _a("GV_Ambulance_White_01", "Ambulance", "vehicles/road/ambulance", "modern urban white new emergency medical van")
 _a("GV_Motorcycle_01", "Motorcycle", "vehicles/road/motorcycle", "modern red new bike two-wheeler")
 _a("GV_Tractor_01", "Tractor", "vehicles/farm/tractor", "rural farm green red new machine")
-_a("GV_Pickup_01", "Farm pickup", "vehicles/farm/pickup", "rural farm truck blue new")
+_a("GV_Pickup_01", "Farm pickup", "vehicles/farm/pickup", "rural farm truck blue new", "pickup")
 _a("SH_Scout_01", "Scout ship", "vehicles/ship/scout", "sci-fi alien ship flying saucer ufo violet glow new")
 _a("SH_Lander_01", "Lander", "vehicles/ship/lander", "sci-fi alien ship lander four legs walk-in new")
 _a("SH_Dart_01", "Dart ship", "vehicles/ship/dart", "sci-fi alien ship flyer fast glow new")
@@ -2197,6 +2199,66 @@ import catalog_rescue  # noqa: E402
 BUILD.update(catalog_rescue.BUILD_RESCUE)
 PAINTS.update(catalog_rescue.PAINTS_RESCUE)
 for _id, _r in catalog_rescue.ASSETS_RESCUE.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
+# ===== Desk gear (tools/catalog_desk.py) ================================================================================
+import catalog_desk  # noqa: E402
+
+BUILD.update(catalog_desk.BUILD_DESK)
+PAINTS.update(catalog_desk.PAINTS_DESK)
+for _id, _r in catalog_desk.ASSETS_DESK.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
+# ===== Worn accessories (tools/catalog_worn.py) =========================================================================
+import catalog_worn  # noqa: E402
+
+BUILD.update(catalog_worn.BUILD_WORN)
+PAINTS.update(catalog_worn.PAINTS_WORN)
+for _id, _r in catalog_worn.ASSETS_WORN.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+WEAR = catalog_worn.WEAR                  # {id: the wear point it is made for} (art/data/wear_points.json)
+
+# ===== Workspace decor (tools/catalog_cube.py) =========================================================================
+import catalog_cube  # noqa: E402
+
+BUILD.update(catalog_cube.BUILD_CUBE)
+PAINTS.update(catalog_cube.PAINTS_CUBE)
+for _id, _r in catalog_cube.ASSETS_CUBE.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
+# ===== Desk plants, toys and keepsakes (tools/catalog_desk_decor.py) ===================================================
+import catalog_desk_decor  # noqa: E402
+
+BUILD.update(catalog_desk_decor.BUILD_DECOR)
+PAINTS.update(catalog_desk_decor.PAINTS_DECOR)
+for _id, _r in catalog_desk_decor.ASSETS_DECOR.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
+# ===== The wardrobe bodies (tools/catalog_wardrobe.py) =================================================================
+import catalog_wardrobe  # noqa: E402
+import paints as _paints  # noqa: E402
+
+BUILD.update(catalog_wardrobe.BUILD_WARDROBE)
+for _id in catalog_wardrobe.ASSETS_WARDROBE:
+    _worn = catalog_wardrobe.parts([_name for _name, _hex in _paints.palette_entries()], _id)
+    PAINTS[_id] = {"base": AS_DRAWN, "parts": _worn, "presets": _person_presets(_worn), "chip": "changed"}
+for _id, _r in catalog_wardrobe.ASSETS_WARDROBE.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
+# ===== Things to carry (tools/catalog_carried.py) =======================================================================
+import catalog_carried  # noqa: E402
+
+BUILD.update(catalog_carried.BUILD_CARRIED)
+PAINTS.update(catalog_carried.PAINTS_CARRIED)
+for _id, _r in catalog_carried.ASSETS_CARRIED.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
+# ===== The view from a high window (tools/catalog_city.py) ==============================================================
+import catalog_city  # noqa: E402
+
+BUILD.update(catalog_city.BUILD_CITY)
+PAINTS.update(catalog_city.PAINTS_CITY)
+for _id, _r in catalog_city.ASSETS_CITY.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
 
 # ===== Office eras (tools/catalog_eras.py) ==============================================================================

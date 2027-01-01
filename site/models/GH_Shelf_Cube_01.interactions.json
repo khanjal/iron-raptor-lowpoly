@@ -1,0 +1,96 @@
+{
+ "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
+ "id": "GH_Shelf_Cube_01",
+ "space": "blender",
+ "parts": {
+  "BinLeft": {
+   "kind": "slide",
+   "axis": "y",
+   "pivot": [
+    -0.1775,
+    -0.187,
+    0.039
+   ],
+   "limit": -0.27,
+   "rest": 0.0
+  },
+  "BinRight": {
+   "kind": "slide",
+   "axis": "y",
+   "pivot": [
+    0.1775,
+    -0.187,
+    0.039
+   ],
+   "limit": -0.27,
+   "rest": 0.0
+  }
+ },
+ "slots": {
+  "BinLeft": {
+   "position": [
+    -0.1775,
+    -0.006,
+    0.045
+   ],
+   "size": [
+    0.293,
+    0.34,
+    0.28
+   ],
+   "part": "BinLeft"
+  },
+  "BinRight": {
+   "position": [
+    0.1775,
+    -0.006,
+    0.045
+   ],
+   "size": [
+    0.293,
+    0.34,
+    0.28
+   ],
+   "part": "BinRight"
+  },
+  "CubeLeft": {
+   "position": [
+    -0.0696,
+    0,
+    0.393
+   ],
+   "size": [
+    0.1032,
+    0.36,
+    0.319
+   ],
+   "part": null
+  },
+  "CubeRight": {
+   "position": [
+    0.1775,
+    0,
+    0.393
+   ],
+   "size": [
+    0.319,
+    0.36,
+    0.319
+   ],
+   "part": null
+  },
+  "Top": {
+   "position": [
+    0,
+    0,
+    0.77
+   ],
+   "size": [
+    0.73,
+    0.35,
+    0.4
+   ],
+   "part": null
+  }
+ }
+}

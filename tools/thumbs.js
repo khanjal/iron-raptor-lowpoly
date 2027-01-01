@@ -9,6 +9,8 @@ v.renderer.setPixelRatio(1);
 v.resize();
 // ceiling pieces whose face is underneath: looked at from below
 const FROM_BELOW = new Set(['SL_Vent_03', 'GD_CeilingLamp_Bars_01', 'GD_CeilingLamp_Saucer_01']);
+// worn on the back: pictured from behind, where the straps do not hide them
+const FROM_BEHIND = 'clothing/back/';
 // First-person hands rest with the arms straight out, a game placing each on its controller. For their picture each arm (from the elbow)
 // is turned forward, as two controllers held before the body would put it, and both are seen from above and a little to one side.
 // {origin: {apart: m from the middle to a hand, toeIn: radians each hand turns inward, way: from the hands to the camera}}
@@ -47,6 +49,7 @@ for (const a of doc.assets) {
     v.camera.position.y = 2 * v.controls.target.y - v.camera.position.y; // snapshot() turns it to the model
     if (v.shadow) v.shadow.visible = false; // the floor's shadow would lie over the face
   }
+  if (a.type.startsWith(FROM_BEHIND)) v.camera.position.z = 2 * v.controls.target.z - v.camera.position.z;
   await sleep(50); // NOSONAR: lets the drawn frame settle before the snapshot
   const png = v.snapshot();
   const r = await fetch('/save/' + a.id, { method: 'POST', body: png }); // NOSONAR: saved one at a time, stopping at the first failure

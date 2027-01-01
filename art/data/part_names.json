@@ -1232,6 +1232,11 @@
   "plant_green": "Stems and leaves",
   "paint_white": "Daisies"
  },
+ "GD_FishBowl_01": {
+  "$main": "Gravel",
+  "plant_green": "Water plant",
+  "glass": "Rim"
+ },
  "GD_Frame_Landscape_01": {
   "$main": "Frame",
   "tile_blue": "Sky",
@@ -2715,6 +2720,260 @@
   "bark": "Middle twigs",
   "gold": "Bow"
  },
+ "GD_Poster_02": {
+  "$main": "Border",
+  "siding_blue": "Sky",
+  "pine": "Trees and shore",
+  "trailer_teal": "Lake",
+  "fabric_blue": "Near mountain"
+ },
+ "GD_Poster_03": {
+  "$main": "Space",
+  "paper": "Border",
+  "terracotta": "Lower half of planet"
+ },
+ "GD_Poster_04": {
+  "$main": "Border",
+  "tile_blue": "Sky",
+  "siding_yellow": "Sun",
+  "orange_cat": "Cat"
+ },
+ "GD_Poster_05": {
+  "$main": "Border",
+  "cream": "Background",
+  "leaf_dark": "Lit half of leaf",
+  "pine": "Shaded half of leaf"
+ },
+ "GD_Poster_06": {
+  "$main": "Border",
+  "fabric_mustard": "Background",
+  "terracotta": "Disk",
+  "paint_white": "Cup and saucer"
+ },
+ "GD_Poster_07": {
+  "$main": "Border",
+  "navy": "Ground",
+  "grape_purple": "Upper sky",
+  "berry_red": "Lower sky",
+  "food_orange": "Lower half of sun"
+ },
+ "GD_Poster_08": {
+  "$main": "Border",
+  "cream": "Background",
+  "fabric_mustard": "First shapes",
+  "terracotta": "Second shapes",
+  "fabric_pink": "Third shapes"
+ },
+ "GD_Poster_09": {
+  "$main": "Border",
+  "black": "Mat and rower",
+  "navy": "Water",
+  "siding_yellow": "Sky",
+  "fabric_blue": "Mountains"
+ },
+ "GD_NeonSign_02": {
+  "$main": "Cord and clips"
+ },
+ "GD_NeonSign_03": {
+  "$main": "Cord and clips"
+ },
+ "GD_HexLights_01": {
+  "$main": "Housings"
+ },
+ "GD_PhotoString_01": {
+  "$main": "Photo borders",
+  "cream": "Cord",
+  "grass": "Lawn",
+  "cloth_red": "First pegs",
+  "trailer_teal": "Second pegs"
+ },
+ "GD_WallFlag_01": {
+  "$main": "Top stripe",
+  "grape_purple": "Bottom stripe",
+  "food_orange": "Second stripe",
+  "truck_blue": "Fifth stripe",
+  "banana_yellow": "Third stripe"
+ },
+ "GD_LeafGarland_01": {
+  "$main": "First leaves",
+  "leather_brown": "Second leaves",
+  "paint_yellow": "Third leaves",
+  "fabric_mustard": "Fourth leaves",
+  "label_red": "Fifth leaves"
+ },
+ "GD_ShamrockGarland_01": {
+  "$main": "Large shamrocks",
+  "tractor_green": "Small shamrocks",
+  "linen": "Twine"
+ },
+ "GD_FlowerGarland_01": {
+  "$main": "Second flowers",
+  "paint_white": "First flowers",
+  "lamp_shade": "Third flowers",
+  "linen": "Twine",
+  "paint_yellow": "Flower centers"
+ },
+ "GD_Geode_01": {
+  "$main": "Deep crystals",
+  "rock": "Rind",
+  "alien_violet": "Light crystals",
+  "concrete": "Rind patches",
+  "horn_cream": "Cut edge"
+ },
+ "GD_NestingDolls_01": {
+  "$main": "Large apron",
+  "label_red": "Large scarf",
+  "trailer_teal": "Middle scarf",
+  "fabric_pink": "Middle apron",
+  "food_orange": "Small apron"
+ },
+ "GD_ShipInBottle_01": {
+  "$main": "Sea",
+  "wood_dark": "Cradle",
+  "linen": "Sails",
+  "dark_brown": "Hull",
+  "golden": "Stopper"
+ },
+ "GD_LuckyBamboo_01": {
+  "$main": "Canes",
+  "plant_green": "Leaves"
+ },
+ "GD_Terrarium_01": {
+  "$main": "Soil",
+  "rock": "Stones",
+  "gold": "Frame",
+  "black": "Charcoal layer",
+  "grass": "Moss"
+ },
+ "GD_Bobblehead_01": {
+  "$main": "Stand and hair",
+  "skin": "Skin",
+  "enamel_white": "Shirt",
+  "dark_brown": "Shoes and belt",
+  "navy": "Pants"
+ },
+ "GD_BurrPuzzle_01": {
+  "$main": "Crosswise sticks",
+  "rust": "Lengthwise sticks",
+  "wood_dark": "Upright sticks"
+ },
+ "GD_Dice_01": {
+  "$main": "Cup",
+  "dark_brown": "Cup lining",
+  "enamel_white": "First die",
+  "label_red": "Second die",
+  "book_blue": "Third die"
+ },
+ "GD_Hourglass_01": {
+  "$main": "Frame",
+  "horn_cream": "Sand"
+ },
+ "GD_PuzzleCube_01": {
+  "$main": "Body",
+  "trailer_teal": "First tiles",
+  "alien_violet": "Second tiles",
+  "fabric_pink": "Third tiles",
+  "book_blue": "Fourth tiles"
+ },
+ "GD_ZenGarden_01": {
+  "$main": "Tray",
+  "horn_cream": "Sand"
+ },
+ "GD_SpringToy_01": {
+  "$main": "Fourth coils",
+  "label_red": "First coils",
+  "food_orange": "Second coils",
+  "paint_yellow": "Third coils",
+  "wing_blue": "Fifth coils"
+ },
+ "GN_GullFlying_01": {
+  "$main": "Body and underwings",
+  "hair_grey": "Upper wings",
+  "black": "Wing tips"
+ },
+ "GN_HawkFlying_01": {
+  "$main": "Back and wings",
+  "cream": "Underside",
+  "black": "Wing fingers",
+  "rust": "Tail"
+ },
+ "GN_PigeonFlying_01": {
+  "$main": "Body and wings",
+  "paint_white": "Underwings",
+  "office_dark": "Wing and tail tips",
+  "roof_green": "Neck"
+ },
+ "GN_Pigeon_01": {
+  "$main": "Body",
+  "hair_grey": "Wings",
+  "cloth_red": "Legs",
+  "office_dark": "Wing bars and tail",
+  "grape_purple": "Breast sheen"
+ },
+ "GB_RoofUnit_01": {
+  "$main": "Casing",
+  "office_dark": "Louvres and fan rims",
+  "concrete": "Curb",
+  "metal_galv": "Duct and fans",
+  "black": "Fan wells"
+ },
+ "GB_RoofMast_01": {
+  "$main": "Mast",
+  "concrete": "Footing",
+  "enamel_white": "Dishes and panels",
+  "metal_dark": "Braces"
+ },
+ "GB_RoofWaterTower_01": {
+  "$main": "Stand and hoops",
+  "wood_grey": "Tank",
+  "shingle": "Cap",
+  "wood_dark": "Deck"
+ },
+ "GB_TowerCrane_01": {
+  "$main": "Steelwork",
+  "concrete": "Footing and weights",
+  "metal_dark": "Slewing ring and ropes",
+  "enamel_white": "Cab"
+ },
+ "NT_Cloud_01": {
+  "$main": "Shaded side",
+  "enamel_white": "Sunlit puffs"
+ },
+ "NT_Cloud_02": {
+  "$main": "Shaded side",
+  "enamel_white": "Sunlit puffs"
+ },
+ "NT_Cloud_03": {
+  "$main": "Shaded side",
+  "enamel_white": "Sunlit puffs"
+ },
+ "NT_StreetTreeFar_01": {
+  "$main": "Leaves",
+  "plant_green": "Lower leaves",
+  "grass": "Top leaves",
+  "bark": "Trunk"
+ },
+ "GV_TaxiFar_01": {
+  "$main": "Body",
+  "office_dark": "Underside",
+  "rubber": "Tires",
+  "glass": "Windows",
+  "black": "Checks and trim"
+ },
+ "GV_FerryFar_01": {
+  "$main": "Windows",
+  "enamel_white": "Deck houses",
+  "concrete": "Deck",
+  "barn_red": "Waterline",
+  "roof_green": "Hull"
+ },
+ "GV_TugFar_01": {
+  "$main": "Windows",
+  "enamel_white": "Deck houses",
+  "black": "Waterline",
+  "wood_grey": "Deck",
+  "barn_red": "Hull"
+ },
  "GO_Workstation_Fifties_01": {
   "$main": "Plinth and keyboard",
   "enamel_cream": "Monitor housing",
@@ -2745,10 +3004,6 @@
   "$main": "Legs and back",
   "alien_dark": "Top and side panels"
  },
- "GD_CeilingLamp_Bars_01": {
-  "$main": "Troughs",
-  "metal_dark": "Ceiling plate"
- },
  "GO_Cubicle_Panel_High_Future_01": {
   "$main": "Panel",
   "black": "Frame and feet"
@@ -2760,6 +3015,10 @@
  "GO_Cubicle_Panel_Glass_Future_01": {
   "$main": "Panel",
   "black": "Frame and feet"
+ },
+ "GD_CeilingLamp_Bars_01": {
+  "$main": "Troughs",
+  "metal_dark": "Ceiling plate"
  },
  "GD_NeonSign_Noodles_01": {
   "$main": "Board",

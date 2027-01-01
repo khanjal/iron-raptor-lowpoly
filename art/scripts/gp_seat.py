@@ -229,6 +229,7 @@ class Arms:
 
     def __init__(self, rig, pressed):
         self.body = Body(rig, cuts=3)
+        self.soft = rig.get("soft_belly", 0.0)               # metres a belly gives way to a forearm
         self.body.press(pressed)
         meshes = range(int(self.body.mesh.max()) + 1)
         self.trunks = [(self.body.mesh_faces == m) & self.body.face_of("pelvis", "spine") for m in meshes]
@@ -247,7 +248,7 @@ class Arms:
             under = _over_seat(points, chair) & (points[:, 2] < SEAT_TOP) & (points[:, 2] > SEAT_TOP - 0.1)
             if under.any():
                 leg = max(leg, float((SEAT_TOP - points[under, 2]).max()))
-        return trunk, leg
+        return trunk - self.soft, leg
 
 
 def _clearing(lay):
