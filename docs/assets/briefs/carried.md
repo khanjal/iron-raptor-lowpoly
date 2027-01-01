@@ -25,10 +25,10 @@ No other artist's low-poly models were looked at.
 | `GD_Umbrella_01` | Umbrella, open | 1,066 x 1,066 x 917 | 964 | hooked handle and collar on the shaft; canopy round the top of the shaft, cloth drawn in between the ribs; a rib under each corner, a stretcher from each rib to the slider on the shaft; a tip on each rib; ferrule on top |
 | `GD_Umbrella_02` | Umbrella, furled | 119 x 75 x 899 | 500 | the same handle and shaft; the cloth rolled round the shaft in folds; strap and button round the cloth; it stands on its tip |
 | `FD_TakeawayCup_01` | Takeaway coffee | 92 x 91 x 120 | 508 | cup; cardboard sleeve round it; lid over the rim, drinking hole in the surface at the front |
-| `GD_Briefcase_01` | Leather briefcase | 410 x 113 x 347 | 536 | body on four studs; flap over the top and down the front; two straps over the flap, each through a buckle; handle on two rings |
-| `GD_ToteBag_01` | Canvas tote bag | 376 x 120 x 630 | 332 | hollow bag; a handle sewn to the front and one to the back, drawn together at the top as in a hand; a leaf printed in the surface |
+| `GD_Briefcase_01` | Leather briefcase | 410 x 113 x 347 | 552 | body on four studs; flap over the top and down the front; two straps over the flap, each through a buckle; handle on two rings |
+| `GD_ToteBag_01` | Canvas tote bag | 376 x 120 x 632 | 338 | hollow bag; a handle sewn to the front and one to the back, drawn together at the top as in a hand; a leaf printed in the surface |
 | `GD_FlowerBunch_01` | Bunch of flowers | 238 x 234 x 403 | 1,368 | paper cone; ribbon and bow round its waist; seven flowers on stems and six leaves from inside the cone |
-| `GC_DeskBox_01` | Box of desk things | 400 x 338 x 410 | 602 | open box, hand holes as color in the end walls; on its floor a plant in a pot, three books against the right wall, a picture against the front wall and a rolled poster leaning on the back wall |
+| `GC_DeskBox_01` | Box of desk things | 400 x 338 x 419 | 682 | open box, hand holes as color in the end walls; on its floor a plant in a pot, three books against the right wall, a picture against the front wall and a rolled poster leaning on the back wall |
 
 ## Where a hand goes
 

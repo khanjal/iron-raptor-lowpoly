@@ -5,6 +5,7 @@ Plain data like catalog.py, which merges BUILD_CARRIED, ASSETS_CARRIED and PAINT
 
 NAVY, RED, BLACK, GREEN, MUSTARD, TEAL = "navy", "cloth_red", "black", "fabric_green", "fabric_mustard", "trailer_teal"
 WHITE, KRAFT, LEATHER, STRAP, CANVAS, PINK, VIOLET = "paint_white", "tan", "leather_brown", "dark_brown", "linen", "fabric_pink", "alien_violet"
+BLUE = "label_blue"
 
 
 def _row(name, type_, tags, group=None):
@@ -38,6 +39,6 @@ PAINTS_CARRIED = {
     "GD_Briefcase_01": _paint("Brown leather", {"Leather": LEATHER, "Straps and handle": STRAP}, Black_leather=(BLACK, "rubber"), Tan_leather=("tan_uniform", LEATHER)),
     "GD_ToteBag_01": _paint("Natural canvas", {"Canvas": CANVAS, "Handles and print": GREEN}, Navy_handles=(None, NAVY), Red_handles=(None, RED), Black_bag=(BLACK, CANVAS)),
     "GD_FlowerBunch_01": _paint("Pink, white and violet", {"Pink flowers": PINK, "White flowers": WHITE, "Violet flowers": VIOLET, "Ribbon": RED, "Paper": KRAFT},
-                               Warm=("basket_orange", "banana_yellow", RED, NAVY), Blue=("fabric_blue", None, "label_blue", "label_blue")),
-    "GC_DeskBox_01": _paint("Cardboard", {"Box": KRAFT, "Plant pot": "terracotta"}, Blue_pot=(None, "label_blue"), White_pot=(None, WHITE)),
+                               Warm=("basket_orange", "banana_yellow", RED, NAVY), Blue=("fabric_blue", None, BLUE, BLUE)),
+    "GC_DeskBox_01": _paint("Cardboard", {"Box": KRAFT, "Plant pot": "terracotta"}, Blue_pot=(None, BLUE), White_pot=(None, WHITE)),
 }

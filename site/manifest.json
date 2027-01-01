@@ -52415,10 +52415,10 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 602,
+   "triangles": 682,
    "size": [
     0.4,
-    0.41,
+    0.419,
     0.338
    ],
    "glb": "models/GC_DeskBox_01.glb",
@@ -55005,7 +55005,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 536,
+   "triangles": 552,
    "size": [
     0.41,
     0.347,
@@ -55834,10 +55834,10 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 332,
+   "triangles": 338,
    "size": [
     0.376,
-    0.63,
+    0.631,
     0.12
    ],
    "glb": "models/GD_ToteBag_01.glb",
