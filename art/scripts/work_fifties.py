@@ -5,6 +5,7 @@ Run through tools/build_site_assets.py, group "work_fifties". Own designs, no ma
 """
 
 import sys
+from math import hypot
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -13,7 +14,7 @@ from curb_kit import parasol
 from work_kit import BLACK, CHROME, LAMP, REAR, SIDES, STEEL, WHITE, block, field_wheel, helm, lib, mudguard, picture, picture_front, rod, seat, strip, sweep, wheel
 
 PIECES, piece = lib.registry()
-CREAM, TEAL, RED, ORANGE, YELLOW, WOOD, PLANK = "enamel_cream", "trailer_teal", "barn_red", "basket_orange", "paint_yellow", "wood_light", "wood_grey"
+CREAM, TEAL, RED, ORANGE, YELLOW, WOOD, PLANK, TIN = "enamel_cream", "trailer_teal", "barn_red", "basket_orange", "paint_yellow", "wood_light", "wood_grey", "metal_galv"
 
 
 # ===== Tractor ======================================================================================================
@@ -25,11 +26,12 @@ def _hood(p):
     for k in range(5):
         p.box(BLACK, (0, -1.658, 0.92 + 0.088 * k), (0.21, 0.05, 0.035))
     picture(p, TEAL, CREAM, strip(-1.20, -0.02, 1.22, 1.28))
-    block(p, STEEL, (-0.17, -1.34, 0.56), (0.17, 0.08, 1.02))                    # the motor
+    block(p, STEEL, (-0.17, -0.89, 0.56), (0.17, 0.08, 1.02))
+    block(p, STEEL, (-0.15, -1.36, 0.76), (0.15, -0.87, 0.98))                    # the motor
     for s in SIDES:
         for k in range(4):
             rod(p, STEEL, (s * 0.14, -1.10 + 0.28 * k, 0.86), (s * 0.235, -1.10 + 0.28 * k, 0.80), 0.045, n=5)
-    block(p, STEEL, (-0.11, -1.42, 0.60), (0.11, -1.16, 0.86))
+    block(p, STEEL, (-0.11, -1.42, 0.745), (0.11, -1.16, 0.90))
     rod(p, BLACK, (0.0, -0.82, 1.50), (0.0, -0.82, 2.02), 0.032, n=6)
     lib.lathe(p, BLACK, [(1.56, 0.03), (1.60, 0.060), (1.80, 0.060), (1.84, 0.03)], centre=(0.0, -0.82), n=8)
     rod(p, STEEL, (0.0, -0.45, 1.50), (0.0, -0.45, 1.72), 0.026, n=6)
@@ -62,16 +64,16 @@ def tractor():
     helm(p, (0.0, 0.58, 1.54), (0.0, 0.05, 1.36))
     rod(p, STEEL, (0.10, 0.42, 0.95), (0.12, 0.50, 1.22), 0.014, n=4)
     lib.lathe(p, BLACK, [(1.20, 0.022), (1.25, 0.026)], centre=(0.12, 0.50), n=6)
-    block(p, STEEL, (0.60, 1.26, 1.36), (0.72, 1.36, 1.52))
-    p.box(REAR, (0.66, 1.37, 1.46), (0.09, 0.05, 0.09))
+    block(p, STEEL, (0.56, 1.26, 1.38), (0.685, 1.36, 1.54))
+    p.box(REAR, (0.625, 1.37, 1.47), (0.09, 0.05, 0.09))
     return p
 
 
 # ===== Hay wagon ====================================================================================================
 def _bales(p):
-    """Square bales in five layers, each turned against the one below, tied with two strings."""
-    for layer, (rows, cols) in enumerate(((5, 2), (4, 2), (5, 2), (4, 2), (3, 1))):
-        z, long, deep = 1.05 + 0.42 * layer, 1.05, 4.9 / rows - 0.03
+    """Square bales in five layers: two across, then three turned the other way over the joint, and so on."""
+    for layer, (rows, cols) in enumerate(((5, 2), (4, 3), (5, 2), (4, 3), (3, 1))):
+        z, long, deep = 1.05 + 0.42 * layer, 0.70 if cols == 3 else 1.05, 4.9 / rows - 0.03
         if rows == 3:
             deep = 1.1
         for i in range(rows):
@@ -109,19 +111,23 @@ def hay_wagon():
 
 
 # ===== Harvester ====================================================================================================
+BELTS = ((0.50, 1.10, 0.24), (1.95, 1.62, 0.34), (3.00, 1.40, 0.17))                         # the belt wheels on the left side: y, z, radius
+
+
 def _thresher(p):
     """The tin body: a tall box that slopes away behind, with doors, belts and a hood where the straw comes out."""
-    tin = "metal_galv"
-    lib.prism(p, tin, [(-1.15, 1.00), (-1.15, 2.30), (2.55, 2.30), (3.75, 1.98), (4.15, 1.55), (4.05, 1.20), (3.30, 1.06), (0.60, 0.86), (-0.50, 0.86)], -0.72, 0.72, bevel=0.03, plane="x")
-    picture(p, tin, ORANGE, strip(-1.05, 2.60, 1.98, 2.18))
+    lib.prism(p, TIN, [(-1.15, 1.00), (-1.15, 2.30), (2.55, 2.30), (3.75, 1.98), (4.15, 1.55), (4.05, 1.20), (3.30, 1.06), (0.60, 0.86), (-0.50, 0.86)], -0.72, 0.72, bevel=0.03, plane="x")
+    picture(p, TIN, ORANGE, strip(-1.05, 2.60, 1.98, 2.18))
     for y0, y1 in ((-0.85, 0.10), (0.24, 1.35), (1.50, 2.60)):
-        picture(p, tin, STEEL, strip(y0, y1, 1.22, 1.80))
-        picture(p, STEEL, tin, strip(y0 + 0.03, y1 - 0.03, 1.25, 1.77))
-    for y, z, r in ((0.50, 1.10, 0.24), (1.95, 1.62, 0.34), (3.00, 1.40, 0.17)):                 # belt wheels on the left side
+        picture(p, TIN, STEEL, strip(y0, y1, 1.22, 1.80))
+        picture(p, STEEL, TIN, strip(y0 + 0.03, y1 - 0.03, 1.25, 1.77))
+    for y, z, r in BELTS:
         lib.lathe(p, ORANGE, [(0.70, r), (0.83, r), (0.83, r * 0.7), (0.80, r * 0.6), (0.80, 0.02)], centre=(y, z), axis="x", n=12)
-    for (ya, za), (yb, zb) in (((0.50, 1.10), (1.95, 1.62)), ((1.95, 1.62), (3.00, 1.40))):
-        for up in (0.20, -0.17):
-            rod(p, BLACK, (0.765, ya, za + up), (0.765, yb, zb + up), 0.018, n=3)
+    for (ya, za, ra), (yb, zb, rb) in zip(BELTS, BELTS[1:]):
+        for side in SIDES:
+            lean = side / hypot(yb - ya, zb - za)
+            (ny, nz) = (-(zb - za) * lean, (yb - ya) * lean)
+            rod(p, BLACK, (0.765, ya + ny * ra, za + nz * ra), (0.765, yb + ny * rb, zb + nz * rb), 0.018, n=3)
 
 
 def _platform(p):
@@ -137,7 +143,7 @@ def _platform(p):
         rod(p, STEEL, (x, -1.72, 1.71), (x - 0.02, -1.62, 2.20), 0.014, n=4)
     rod(p, STEEL, (0.30, -1.13, 1.70), (0.30, -1.20, 3.45), 0.022, n=5)
     parasol(p, False, (0.30, -1.20), 0.86, 3.08, 3.44, (ORANGE, CREAM))
-    kit.steps(p, 0.76, 1.12, -1.44, (0.44, 1.74), 4)
+    kit.steps(p, 0.76, 1.12, -1.512, (0.44, 1.74), 4)
     block(p, STEEL, (0.70, -1.50, 1.66), (1.16, -1.16, 1.70))
 
 
@@ -157,27 +163,27 @@ def combine():
     block(p, STEEL, (-0.55, -0.80, 0.62), (0.55, -0.50, 0.95))
     kit.axle(p, 2.85, 0.38, 0.62, 0.05)
     block(p, STEEL, (-0.10, 2.74, 0.36), (0.10, 2.96, 1.06))
-    kit.tank(p, "metal_galv", 0.62, (-0.60, 1.00), (2.28, 2.96), 0.18)
+    kit.tank(p, TIN, 0.62, (-0.60, 1.00), (2.28, 2.96), 0.18)
     block(p, ORANGE, (-0.50, 1.45, 2.28), (0.50, 2.40, 2.86), cut=0.05)            # the motor's cover, on top
     picture(p, ORANGE, BLACK, strip(1.62, 2.22, 2.42, 2.70))
     rod(p, BLACK, (-0.30, 2.10, 2.84), (-0.30, 2.10, 3.30), 0.035, n=6)
-    sweep(p, "metal_galv", [(-0.70, 0.90, 2.42), (-0.96, 0.92, 2.90), (-1.02, 1.60, 3.04), (-1.02, 2.90, 3.00)], 0.11, n=7)              # unloading pipe
+    sweep(p, TIN, [(-0.70, 0.90, 2.42), (-0.96, 0.92, 2.90), (-1.02, 1.60, 3.04), (-1.02, 2.90, 3.00)], 0.11, n=7)              # unloading pipe
     block(p, STEEL, (-0.92, 1.35, 1.92), (-0.60, 1.45, 2.06))
     rod(p, STEEL, (-0.90, 1.40, 2.00), (-1.00, 1.60, 2.98), 0.030, n=4)
-    lib.skin(p, "metal_galv", [[(-0.48, y, lo), (0.48, y, lo), (0.48, y, hi), (-0.48, y, hi)] for y, lo, hi in ((-1.05, 0.98, 1.56), (-2.44, 0.34, 0.86))])
+    lib.skin(p, TIN, [[(-0.48, y, lo), (0.48, y, lo), (0.48, y, hi), (-0.48, y, hi)] for y, lo, hi in ((-1.05, 0.98, 1.56), (-2.44, 0.34, 0.86))])
     kit.header(p, ORANGE, 1.78, -2.40, tall=0.98)
-    kit.reel(p, 1.70, (-3.28, 0.98), 0.52, ORANGE, WOOD, (-2.46, 0.92))
+    kit.reel(p, 1.70, (-3.56, 1.12), 0.52, ORANGE, WOOD, (-2.46, 0.92))
     return p
 
 
 # ===== Forklift =====================================================================================================
-def _mast(p, half, y, tall, chain=CHROME):
+def _mast(p, half, y, tall):
     """Two rails with cross bars, the ram between them, and the carriage with its two forks."""
     for s in SIDES:
         block(p, STEEL, (s * half - 0.045, y - 0.07, 0.08), (s * half + 0.045, y + 0.07, tall))
         block(p, STEEL, (s * 0.20 - 0.05, y - 1.14, 0.205), (s * 0.20 + 0.05, y - 0.14, 0.25))
         block(p, STEEL, (s * 0.20 - 0.05, y - 0.17, 0.13), (s * 0.20 + 0.05, y - 0.125, 0.62))
-        rod(p, chain, (s * 0.10, y - 0.05, 0.50), (s * 0.10, y - 0.05, tall - 0.10), 0.014, n=3)
+        rod(p, CHROME, (s * 0.10, y - 0.05, 0.50), (s * 0.10, y - 0.05, tall - 0.10), 0.014, n=3)
     for z in (0.14, tall - 0.14):
         block(p, STEEL, (-half, y - 0.03, z - 0.05), (half, y + 0.05, z + 0.05))
     for z in (0.28, 0.54):
@@ -189,9 +195,12 @@ def _mast(p, half, y, tall, chain=CHROME):
 def forklift():
     """A small forklift with round shoulders and no roof, carrying crates on a pallet."""
     p = lib.Prop("GV_Forklift_Fifties_01")
-    rows = [(-0.62, 0.34, 0.20, 0.66), (-0.52, 0.44, 0.20, 0.72), (-0.06, 0.46, 0.20, 0.72)]
+    block(p, YELLOW, (-0.31, -0.58, 0.22), (0.31, 1.05, 0.62))                    # narrow between the wheels, wide over them
+    block(p, YELLOW, (-0.45, -0.19, 0.22), (0.45, 0.43, 0.60), cut=0.04)
+    block(p, STEEL, (-0.42, 0.93, 0.26), (0.42, 1.07, 0.50), cut=0.03)
+    rows = [(-0.62, 0.34, 0.54, 0.69), (-0.52, 0.44, 0.54, 0.74), (-0.06, 0.46, 0.54, 0.74)]
     lib.skin(p, YELLOW, [[(-w, y, lo), (w, y, lo), (w, y, hi - 0.07), (w - 0.07, y, hi), (-w + 0.07, y, hi), (-w, y, hi - 0.07)] for y, w, lo, hi in rows])
-    rows = [(-0.10, 0.45, 0.24, 0.98), (0.55, 0.47, 0.24, 0.98), (0.92, 0.44, 0.24, 0.92), (1.10, 0.34, 0.30, 0.80)]
+    rows = [(-0.10, 0.45, 0.46, 0.98), (0.55, 0.47, 0.46, 0.98), (0.92, 0.44, 0.46, 0.92), (1.10, 0.34, 0.50, 0.80)]
     lib.skin(p, YELLOW, [[(-w, y, lo), (w, y, lo), (w, y, hi - 0.10), (w - 0.10, y, hi), (-w + 0.10, y, hi), (-w, y, hi - 0.10)] for y, w, lo, hi in rows])
     picture(p, YELLOW, BLACK, strip(0.12, 0.52, 0.62, 0.84))
     for s in SIDES:
@@ -225,7 +234,7 @@ def forklift():
 def boat_trailer():
     """A runabout with fins and a small outboard motor on a trailer with one axle."""
     p = lib.Prop("GV_BoatTrailer_Fifties_01")
-    kit.trailer(p, RED, (-3.10, -1.55, 2.30), (0.95,), (0.98, 0.33, 0.16), RED, 0.98, 0.655)
+    kit.trailer(p, RED, (-3.10, -1.55, 2.30), (0.95,), (0.98, 0.33, 0.16), RED, 0.98, 0.655, (-2.17, 1.00))
     rows = [(-2.26, 0.04, 1.27, 1.21, 1.15), (-2.02, 0.20, 1.265, 1.06, 0.92), (-1.60, 0.46, 1.25, 0.94, 0.74), (-0.90, 0.78, 1.21, 0.82, 0.66), (0.40, 0.90, 1.16, 0.76, 0.66), (1.90, 0.86, 1.14, 0.74, 0.66), (2.20, 0.84, 1.14, 0.74, 0.66)]
     kit.boat(p, (WHITE, TEAL, WHITE), rows, 0.80)
     kit.foredeck(p, WHITE, [(-2.16, 0.10, 1.27), *(r[:3] for r in rows[1:4]), (-0.55, 0.81, 1.195)])

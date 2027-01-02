@@ -89,7 +89,7 @@ def harvester():
     picture(p, WHITE, TEAL, [(-1.60, 1.60), (-1.30, 1.90), (3.00, 1.90), (2.70, 1.60)])
     _line(p, CYAN, 1.30, [(-1.00, 2.12), (2.40, 2.12)], 0.060)
     block(p, CYAN, (-0.62, -2.33, 1.78), (0.62, -2.27, 1.83))
-    for x, y, long, tall, width in ((1.34, -0.75, 1.02, 1.28, 0.62), (1.22, 2.55, 0.78, 1.10, 0.50)):
+    for x, y, long, tall, width in ((1.34, -0.75, 1.02, 1.17, 0.62), (1.22, 2.55, 0.78, 1.10, 0.50)):
         for s in SIDES:
             _pod(p, s * x, y, long, tall, width)
         rod(p, STEEL, (-x, y, tall - 0.30), (x, y, tall - 0.30), 0.12, n=8)
@@ -102,7 +102,7 @@ def harvester():
     rod(p, STEEL, (1.10, -0.80, 2.44), (1.38, -0.80, 2.94), 0.045, n=5)
     kit.header(p, DARK, 4.30, -3.36, deep=1.15, tall=1.02)
     block(p, CYAN, (-4.20, -3.40, 1.00), (4.20, -3.33, 1.06))
-    kit.reel(p, 4.18, (-4.36, 1.02), 0.50, STEEL, TEAL, (-3.44, 0.94), bats=5)
+    kit.reel(p, 4.18, (-4.52, 1.12), 0.50, STEEL, TEAL, (-3.44, 0.94), bats=5)
     for s in SIDES:
         p.box(LAMP, (s * 0.60, -2.29, 1.60), (0.22, 0.08, 0.10))
         p.box(REAR, (s * 0.62, 3.89, 1.84), (0.26, 0.06, 0.10))
@@ -114,10 +114,13 @@ def harvester():
 def container_carrier():
     """A flat carrier that drives containers about a port by itself, the same at both ends, with a long container on it."""
     p = lib.Prop("GV_ContainerCarrier_Neon_01")
-    lib.prism(p, DARK, [(-7.40, 0.62), (-7.20, 0.98), (-6.55, 1.24), (6.55, 1.24), (7.20, 0.98), (7.40, 0.62), (7.30, 0.42), (-7.30, 0.42)], -1.40, 1.40, bevel=0.05, plane="x")
+    lib.prism(p, DARK, [(-7.40, 0.62), (-7.20, 0.98), (-6.55, 1.24), (6.55, 1.24), (7.20, 0.98), (7.40, 0.62), (7.30, 0.42), (-7.30, 0.42)], -1.02, 1.02, bevel=0.05, plane="x")
+    block(p, DARK, (-1.40, -6.60, 1.03), (1.40, 6.60, 1.235))                      # the deck over the wheels, and a nose at each end
+    for end in SIDES:
+        lib.prism(p, DARK, [(end * 6.46, 0.43), (end * 7.28, 0.43), (end * 7.385, 0.62), (end * 7.19, 0.97), (end * 6.55, 1.23), (end * 6.46, 1.23)], -1.40, 1.40, bevel=0.04, plane="x")
     for s in SIDES:
-        block(p, DARK, (s * 1.43 - 0.07, -3.35, 0.44), (s * 1.43 + 0.07, 3.35, 1.20), cut=0.03)                       # covers between the wheels
-        sweep(p, CYAN, [(s * 1.51, -3.20, 0.86), (s * 1.51, 3.20, 0.86)], 0.030, n=4)
+        block(p, DARK, (s * 1.25 - 0.25, -3.70, 0.44), (s * 1.25 + 0.25, 3.70, 1.20), cut=0.03)                       # boxes between the wheels
+        sweep(p, CYAN, [(s * 1.51, -3.45, 0.86), (s * 1.51, 3.45, 0.86)], 0.030, n=4)
         for y in (-5.90, -4.30, 4.30, 5.90):
             wheel(p, (s * 1.28, y, 0.50), 0.50, 0.44, STEEL, n=16)
             rod(p, CYAN, (s * 1.45, y, 0.50), (s * 1.515, y, 0.50), 0.085, n=8)
@@ -134,10 +137,8 @@ def container_carrier():
 
 
 # ===== Boat on a hovering trailer ===================================================================================
-@piece("NeonBoatTrailer")
-def boat_trailer():
-    """A narrow fast boat on a trailer with four lift pads in place of wheels."""
-    p = lib.Prop("GV_BoatTrailer_Neon_01")
+def _pads(p):
+    """The trailer: a frame like one with wheels, and a lift pad on a short arm where each wheel would be."""
     for s in SIDES:
         sweep(p, DARK, [(s * 0.05, -3.10, 0.52), (s * 0.62, -1.70, 0.52), (s * 0.62, 2.45, 0.52)], 0.070, n=4)
         rod(p, "fabric_grey", (s * 0.40, -1.30, 0.70), (s * 0.40, 2.30, 0.70), 0.060, n=4)
@@ -155,6 +156,13 @@ def boat_trailer():
     rod(p, DARK, (-0.26, -2.58, 0.52), (0.26, -2.58, 0.52), 0.045, n=4)
     rod(p, DARK, (0.0, -3.00, 0.52), (0.0, -3.00, 0.04), 0.030, n=5)
     block(p, DARK, (-0.11, -3.11, 0.0), (0.11, -2.89, 0.05))
+
+
+@piece("NeonBoatTrailer")
+def boat_trailer():
+    """A narrow fast boat on a trailer with four lift pads in place of wheels."""
+    p = lib.Prop("GV_BoatTrailer_Neon_01")
+    _pads(p)
     rows = [(-2.45, 0.05, 1.18, 1.06, 0.98), (-1.70, 0.46, 1.26, 0.96, 0.78), (-0.70, 0.78, 1.30, 0.86, 0.69), (0.60, 0.88, 1.30, 0.82, 0.68), (2.00, 0.84, 1.28, 0.80, 0.68), (2.40, 0.80, 1.26, 0.80, 0.68)]
     kit.boat(p, (DARK, NAVY, DARK), rows, 0.84)
     kit.foredeck(p, NAVY, [(-2.36, 0.10, 1.18), *(r[:3] for r in rows[1:3]), (-0.20, 0.82, 1.30)])

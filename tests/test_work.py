@@ -4,7 +4,7 @@ and turn free, lamps at the right ends, and loads that rest on what carries them
 import json
 import re
 import unittest
-from math import pi
+from math import hypot, pi
 from pathlib import Path
 
 from tests import touching
@@ -55,13 +55,13 @@ class Work(unittest.TestCase):
             self.assertAlmostEqual(min(y for _, y, _ in pts), 0.0, delta=0.012, msg=aid)
 
     def wheels(self, aid):
-        """Round pieces that stand on the ground, as (low corner, high corner) in the model's own axes (front -Y, up Z)."""
+        """Round pieces that stand on the ground, in the model's own axes (front -Y, up Z)."""
         out = []
         for piece in self.pieces[aid]:
-            low, high = zip(*piece.box) if len(piece.box) == 3 else piece.box
+            low, high = piece.box
             wide, deep, tall = (b - a for a, b in zip(low, high))
             if abs(low[2]) < 0.02 and 0.5 < tall and abs(deep - tall) < 0.06 and wide < tall:
-                out.append((low, high))
+                out.append(piece)
         return out
 
     def test_wheels_come_in_pairs(self):
@@ -72,8 +72,34 @@ class Work(unittest.TestCase):
             with self.subTest(aid):
                 wheels = self.wheels(aid)
                 self.assertGreaterEqual(len(wheels), 2)
-                places = sorted((round((low[0] + high[0]) / 2, 2), round((low[1] + high[1]) / 2, 2)) for low, high in wheels)
+                places = sorted((round((low[0] + high[0]) / 2, 2), round((low[1] + high[1]) / 2, 2)) for low, high in (w.box for w in wheels))
                 self.assertEqual(places, sorted((round(-x, 2) + 0.0, y) for x, y in places))
+
+    def test_no_wheel_runs_in_something(self):
+        """Nothing reaches the tread or the outer side wall of a wheel, which would stop it from turning."""
+        for aid in self.assets:
+            for wheel in self.wheels(aid):
+                low, high = wheel.box
+                y, z, radius = (low[1] + high[1]) / 2, (low[2] + high[2]) / 2, (high[2] - low[2]) / 2
+                rim = [f for f in wheel.faces if all(hypot(p[1] - y, p[2] - z) > 0.78 * radius for p in f.tri)]
+                self.assertTrue(rim)
+                for other in self.pieces[aid]:
+                    if other is not wheel and touching.meet(other.box, wheel.box):
+                        hits = [f.box for f in other.faces if any(touching.meet(f.box, r.box) and touching.faces_touch(f, r) for r in rim)]
+                        self.assertEqual(hits, [], (aid, wheel.box))
+
+    def test_reels_turn_clear_of_the_auger(self):
+        for aid in (a for a, row in catalog.ASSETS_WORK.items() if row["type"] == catalog.HARVESTER):
+            with self.subTest(aid):
+                size = [(p, [b - a for a, b in zip(*p.box)]) for p in self.pieces[aid]]
+                bats = [p for p, (x, y, z) in size if x > 3.0 and abs(y - 0.03) < 0.002 and abs(z - 0.13) < 0.002]
+                turns = [p for p, (x, y, z) in size if x < 0.05 and abs(y - z) < 0.01 and 0.4 < z < 0.55]
+                self.assertTrue(len(bats) > 4 and turns)
+                corners = [(b.box[i][1], b.box[j][2]) for b in bats for i in (0, 1) for j in (0, 1)]
+                cy, cz = (sum(c) / len(corners) for c in zip(*corners))
+                reach = max(hypot(y - cy, z - cz) for y, z in corners)
+                for low, high in (t.box for t in turns):
+                    self.assertGreater(hypot((low[1] + high[1]) / 2 - cy, (low[2] + high[2]) / 2 - cz), reach + (high[2] - low[2]) / 2)
 
     def test_lamps_are_at_the_right_ends(self):
         """Warm light in the front half (+Z) and red at the back; what is pulled has none in front."""
@@ -95,7 +121,7 @@ class Work(unittest.TestCase):
     def test_old_front_wheels_stand_close_together(self):
         """A row-crop tractor runs them between two rows, and its tall ones outside."""
         half = {}
-        for low, high in self.wheels("GV_Tractor_Fifties_01"):
+        for low, high in (w.box for w in self.wheels("GV_Tractor_Fifties_01")):
             half.setdefault(round(high[2], 1), []).append(max(abs(low[0]), abs(high[0])))
         small, tall = min(half), max(half)
         self.assertLess(max(half[small]), 0.3)

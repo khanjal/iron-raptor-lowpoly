@@ -49,8 +49,8 @@ def field_wheel(p, at, radius, width, hub, lugs=12):
     inlay.shell(p, [r[::-1] for r in rings][::-1], lambda band, k: hues[band], (hub, hub))
 
 
-def axle(p, y, z, half, radius=0.06, colour=STEEL):
-    rod(p, colour, (-half, y, z), (half, y, z), radius, n=6)
+def axle(p, y, z, half, radius=0.06):
+    rod(p, STEEL, (-half, y, z), (half, y, z), radius, n=6)
 
 
 def mudguard(p, colour, xs, at, radius, turn, thick=0.03, n=7):
@@ -67,23 +67,23 @@ def helm(p, at, foot, radius=0.20, lean=0.5):
     rod(p, STEEL, at, foot, 0.022, n=5)
 
 
-def seat(p, at, colour=BLACK, wide=0.24):
+def seat(p, at, colour=BLACK):
     """A pan seat with a low back, its underside at z."""
-    x, y, z = at
+    (x, y, z), wide = at, 0.24
     block(p, colour, (x - wide, y - 0.20, z), (x + wide, y + 0.22, z + 0.08), cut=0.03)
     block(p, colour, (x - wide, y + 0.17, z + 0.06), (x + wide, y + 0.25, z + 0.36), cut=0.02)
 
 
-def rail(p, points, tall, colour, posts=True):
+def rail(p, points, tall, colour):
     """A handrail along points on a platform, with a bar halfway and a post at each."""
     for share in (1.0, 0.52):
         sweep(p, colour, [(x, y, z + tall * share) for x, y, z in points], 0.018, n=4)
-    for x, y, z in points if posts else ():
+    for x, y, z in points:
         rod(p, colour, (x, y, z - 0.03), (x, y, z + tall), 0.020, n=4)
 
 
 def steps(p, x0, x1, y, zs, count, colour=STEEL):
-    """A ladder of flat steps between two rails; x0, x1 = its rails at the bottom and the top of `zs` are straight above each other."""
+    """An upright ladder: flat steps between rails at x0 and x1, from zs[0] up to zs[1]."""
     for x in (x0, x1):
         rod(p, colour, (x, y, zs[0]), (x, y, zs[1]), 0.022, n=4)
     for k in range(count):
@@ -212,9 +212,10 @@ def outboard(p, at, colour, size=1.0, tilt=0.45):
         sweep(p, CHROME, [(a[0], (a[1] + b[1]) / 2, (a[2] + b[2]) / 2), (x + 0.17 * size * sin(s), q[1], q[2])], [0.030 * size, 0.045 * size], n=3)
 
 
-def trailer(p, colour, long, axles, wheels, guards, tail, beds):
+def trailer(p, colour, long, axles, wheels, guards, tail, beds, bow):
     """A boat trailer: two rails that meet at the coupler, cross bars, padded beds under the hull, a winch post at the bow, wheels under guards, lamps.
-    long = (y of the coupler, where the rails are apart, rear end); wheels = (x, radius, width); guards = their color; tail = half the width of the lamp board; beds = the height of the pads' middle."""
+    long = (y of the coupler, where the rails are apart, rear end); wheels = (x, radius, width); guards = their color; tail = half the width of the lamp board; beds = the height of the pads' middle;
+    bow = (y, z) of the roller that the bow leans on."""
     (front, split, back), (x, radius, width) = long, wheels
     for s in SIDES:
         sweep(p, colour, [(s * 0.05, front + 0.12, 0.46), (s * 0.58, split, 0.46), (s * 0.58, back, 0.46)], 0.050, n=4)
@@ -223,10 +224,9 @@ def trailer(p, colour, long, axles, wheels, guards, tail, beds):
             rod(p, colour, (s * 0.40, y, 0.47), (s * 0.40, y, beds), 0.030, n=4)
         for y in axles:
             wheel(p, (s * x, y, radius), radius, width, CHROME, n=12)
-        y0, y1 = axles[0], axles[-1]
-        for a, b in {(y0, y0), (y1, y1)}:
-            mudguard(p, guards, sorted((s * (x - width * 0.62), s * (x + width * 0.62))), (a, radius), radius + 0.07, (0.04, 0.96), n=6)
-            rod(p, colour, (s * 0.55, b, 0.46), (s * x, b, radius * 2 + 0.085), 0.025, n=4)
+        for y in axles:
+            mudguard(p, guards, sorted((s * (x - width * 0.62), s * (x + width * 0.62))), (y, radius), radius + 0.07, (0.04, 0.96), n=6)
+            rod(p, colour, (s * 0.55, y, 0.46), (s * x, y, radius * 2 + 0.085), 0.025, n=4)
         p.box(REAR, (s * (tail - 0.12), back + 0.055, 0.50), (0.22, 0.05, 0.11))
     for y in (split, back - 0.35, split + 0.5):
         rod(p, colour, (-0.58, y, 0.46), (0.58, y, 0.46), 0.040, n=4)
@@ -236,9 +236,9 @@ def trailer(p, colour, long, axles, wheels, guards, tail, beds):
             block(p, STEEL, (s * 0.58 - 0.03, y - 0.07, radius - 0.03), (s * 0.58 + 0.03, y + 0.07, 0.45))
     block(p, colour, (-tail, back - 0.02, 0.43), (tail, back + 0.04, 0.57))
     block(p, CHROME, (-0.06, front, 0.42), (0.06, front + 0.26, 0.54), cut=0.02)
-    rod(p, colour, (0.0, front + 0.70, 0.46), (0.0, front + 0.82, 1.02), 0.040, n=4)
+    rod(p, colour, (0.0, front + 0.70, 0.46), (0.0, *bow), 0.040, n=4)
     rod(p, colour, (-0.28, front + 0.70, 0.46), (0.28, front + 0.70, 0.46), 0.035, n=4)
-    rod(p, STEEL, (-0.10, front + 0.80, 0.94), (0.10, front + 0.80, 0.94), 0.050, n=6)
+    rod(p, STEEL, (-0.10, *bow), (0.10, *bow), 0.050, n=6)
     rod(p, STEEL, (0.12, front + 0.42, 0.44), (0.12, front + 0.42, 0.10), 0.030, n=5)                # the jockey wheel's leg
     rod(p, STEEL, (0.0, front + 0.42, 0.46), (0.14, front + 0.42, 0.42), 0.030, n=4)
     wheel(p, (0.12, front + 0.42, 0.10), 0.10, 0.07, STEEL, n=8)
