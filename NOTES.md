@@ -1157,3 +1157,9 @@ Four bodies, `GP_Wardrobe_Man_01`, `_Woman_01`, `_ManBroad_01` and `_WomanBroad_
 ## Things to carry (2027-01-01)
 
 7 new models that go in a person's hand (`art/scripts/carried.py`, group `carried`, `tools/catalog_carried.py`, brief `docs/assets/briefs/carried.md`); the site goes to 2,107. Made for an office game where people walk in with something. The open and the furled umbrella are two models a game swaps, not one that folds. `tests/test_carried.py` holds the floor, that every part touches the rest, that nothing flickers, the materials and that there is something to hold at the height the brief gives. Not checked: not opened in a game engine other than three.js.
+
+## Office eras (2027-01-01)
+
+15 models that give an office another time (`art/scripts/office_eras.py`, `tools/catalog_eras.py`, brief `docs/assets/briefs/office-eras.md`): the fifties and a neon future. They stand in for the plain office models, so the screen's picture, the seat, the arm pads, the desk top and the panels are where those have them; `tests/test_office_eras.py` measures it. The future's cubicle panels are the plain ones' own functions with other colors (`props_lib.THEME`) and a line of light. The two ceiling lights are pictured from below (`FROM_BELOW` in `tools/thumbs.js`).
+
+**Not checked:** on a phone, or in a game engine other than three.js. Where the plain models do not fix a size it is by eye, not from a measured original.
