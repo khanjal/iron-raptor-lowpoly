@@ -129677,7 +129677,19 @@
     "GO_Chair_Gaming_01",
     "GO_Chair_Mesh_01",
     "GO_Chair_Executive_01",
-    "GO_Chair_Banker_01"
+    "GO_Chair_Banker_01",
+    "GO_Chair_Shell_01",
+    "GO_Chair_Steno_01",
+    "GO_Chair_Windsor_01",
+    "GO_Chair_Wingback_01",
+    "GO_Chair_Peacock_01",
+    "GO_Chair_Saddle_01",
+    "GO_Chair_Egg_01",
+    "GO_Chair_Cloud_01",
+    "GO_Chair_Throne_01",
+    "GO_Chair_Cat_01",
+    "GO_Chair_Hover_01",
+    "GO_Chair_Pilot_01"
    ],
    "paintable": [
     {
@@ -129770,7 +129782,19 @@
     "GO_Chair_Gaming_01",
     "GO_Chair_Mesh_01",
     "GO_Chair_Executive_01",
-    "GO_Chair_Ball_01"
+    "GO_Chair_Ball_01",
+    "GO_Chair_Shell_01",
+    "GO_Chair_Steno_01",
+    "GO_Chair_Windsor_01",
+    "GO_Chair_Wingback_01",
+    "GO_Chair_Peacock_01",
+    "GO_Chair_Saddle_01",
+    "GO_Chair_Egg_01",
+    "GO_Chair_Cloud_01",
+    "GO_Chair_Throne_01",
+    "GO_Chair_Cat_01",
+    "GO_Chair_Hover_01",
+    "GO_Chair_Pilot_01"
    ],
    "paintable": [
     {
@@ -129825,6 +129849,331 @@
    ]
   },
   {
+   "id": "GO_Chair_Cat_01",
+   "name": "Cat chair",
+   "type": "furniture/office/chair",
+   "tags": [
+    "brown",
+    "casters",
+    "cat",
+    "chair",
+    "cubicle",
+    "cute",
+    "desk",
+    "ears",
+    "gray",
+    "grey",
+    "new",
+    "office",
+    "orange",
+    "paws",
+    "pink",
+    "seat",
+    "swivel",
+    "white",
+    "workspace"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1366,
+   "size": [
+    0.724,
+    1.17,
+    0.676
+   ],
+   "glb": "models/GO_Chair_Cat_01.glb",
+   "thumb": "thumbs/GO_Chair_Cat_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GO_Chair_Gaming_01",
+    "GO_Chair_Mesh_01",
+    "GO_Chair_Executive_01",
+    "GO_Chair_Banker_01",
+    "GO_Chair_Ball_01",
+    "GO_Chair_Shell_01",
+    "GO_Chair_Steno_01",
+    "GO_Chair_Windsor_01",
+    "GO_Chair_Wingback_01",
+    "GO_Chair_Peacock_01",
+    "GO_Chair_Saddle_01",
+    "GO_Chair_Egg_01",
+    "GO_Chair_Cloud_01",
+    "GO_Chair_Throne_01",
+    "GO_Chair_Hover_01",
+    "GO_Chair_Pilot_01"
+   ],
+   "paintable": [
+    {
+     "part": "Fur",
+     "swatch": 19,
+     "hex": "#8C8C88"
+    },
+    {
+     "part": "Ears and toes",
+     "swatch": 66,
+     "hex": "#D9A0A8"
+    },
+    {
+     "part": "Base and back bar",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gray",
+     "hex": "#8C8C88",
+     "swap": {}
+    },
+    {
+     "name": "Orange",
+     "hex": "#E08A3C",
+     "swap": {
+      "19": "#E08A3C",
+      "66": "#E9DCC0",
+      "129": "#B8BBBE"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "19": "#F2F2EE",
+      "66": "#D9A0A8",
+      "129": "#EFB3AC"
+     }
+    },
+    {
+     "name": "Brown",
+     "hex": "#A9784A",
+     "swap": {
+      "19": "#A9784A",
+      "66": "#E9DCC0",
+      "129": "#5C6066"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GO_Chair_Cloud_01",
+   "name": "Cloud chair",
+   "type": "furniture/office/chair",
+   "tags": [
+    "blue",
+    "casters",
+    "chair",
+    "cubicle",
+    "desk",
+    "fun",
+    "new",
+    "office",
+    "puffy",
+    "seat",
+    "sky",
+    "storm",
+    "sunset",
+    "swivel",
+    "white",
+    "workspace"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1488,
+   "size": [
+    0.663,
+    1.101,
+    0.69
+   ],
+   "glb": "models/GO_Chair_Cloud_01.glb",
+   "thumb": "thumbs/GO_Chair_Cloud_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GO_Chair_Gaming_01",
+    "GO_Chair_Mesh_01",
+    "GO_Chair_Executive_01",
+    "GO_Chair_Banker_01",
+    "GO_Chair_Ball_01",
+    "GO_Chair_Shell_01",
+    "GO_Chair_Steno_01",
+    "GO_Chair_Windsor_01",
+    "GO_Chair_Wingback_01",
+    "GO_Chair_Peacock_01",
+    "GO_Chair_Saddle_01",
+    "GO_Chair_Egg_01",
+    "GO_Chair_Throne_01",
+    "GO_Chair_Cat_01",
+    "GO_Chair_Hover_01",
+    "GO_Chair_Pilot_01"
+   ],
+   "paintable": [
+    {
+     "part": "Seat and small cloud",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "Large cloud",
+     "swatch": 104,
+     "hex": "#F0EFE8"
+    },
+    {
+     "part": "Base and back bar",
+     "swatch": 71,
+     "hex": "#7FB3C8"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {}
+    },
+    {
+     "name": "Storm",
+     "hex": "#8A8D91",
+     "swap": {
+      "68": "#8A8D91",
+      "104": "#5C6066",
+      "71": "#E0B83A"
+     }
+    },
+    {
+     "name": "Sunset",
+     "hex": "#D9A0A8",
+     "swap": {
+      "68": "#D9A0A8",
+      "104": "#E8922A",
+      "71": "#6E4FA0"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#8FAEC4",
+     "swap": {
+      "68": "#8FAEC4",
+      "104": "#4A90E2",
+      "71": "#F2F2EE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GO_Chair_Egg_01",
+   "name": "Hatched egg chair",
+   "type": "furniture/office/chair",
+   "tags": [
+    "blue-egg",
+    "broken",
+    "brown-egg",
+    "casters",
+    "chair",
+    "cubicle",
+    "desk",
+    "dragon-egg",
+    "fun",
+    "new",
+    "office",
+    "pod",
+    "seat",
+    "shell",
+    "swivel",
+    "workspace",
+    "yellow",
+    "yellow-inside"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1244,
+   "size": [
+    0.835,
+    1.299,
+    0.76
+   ],
+   "glb": "models/GO_Chair_Egg_01.glb",
+   "thumb": "thumbs/GO_Chair_Egg_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GO_Chair_Gaming_01",
+    "GO_Chair_Mesh_01",
+    "GO_Chair_Executive_01",
+    "GO_Chair_Banker_01",
+    "GO_Chair_Ball_01",
+    "GO_Chair_Shell_01",
+    "GO_Chair_Steno_01",
+    "GO_Chair_Windsor_01",
+    "GO_Chair_Wingback_01",
+    "GO_Chair_Peacock_01",
+    "GO_Chair_Saddle_01",
+    "GO_Chair_Cloud_01",
+    "GO_Chair_Throne_01",
+    "GO_Chair_Cat_01",
+    "GO_Chair_Hover_01",
+    "GO_Chair_Pilot_01"
+   ],
+   "paintable": [
+    {
+     "part": "Shell",
+     "swatch": 108,
+     "hex": "#F2EBDD"
+    },
+    {
+     "part": "Inside",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Cushions",
+     "swatch": 34,
+     "hex": "#D9A441"
+    },
+    {
+     "part": "Base",
+     "swatch": 94,
+     "hex": "#7B5A3C"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Yellow inside",
+     "hex": "#F2EBDD",
+     "swap": {}
+    },
+    {
+     "name": "Brown egg",
+     "hex": "#B97C4B",
+     "swap": {
+      "108": "#B97C4B",
+      "42": "#E9DCC0",
+      "34": "#E8922A",
+      "94": "#6B4A2E"
+     }
+    },
+    {
+     "name": "Blue egg",
+     "hex": "#B5D3CE",
+     "swap": {
+      "108": "#B5D3CE",
+      "42": "#E9DCC0",
+      "34": "#8FAEC4",
+      "94": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Dragon egg",
+     "hex": "#2E6A4A",
+     "swap": {
+      "108": "#2E6A4A",
+      "42": "#7FD36B",
+      "34": "#2F5A3A",
+      "94": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
    "id": "GO_Chair_Executive_01",
    "name": "Executive chair",
    "type": "furniture/office/chair",
@@ -129862,7 +130211,19 @@
     "GO_Chair_Gaming_01",
     "GO_Chair_Mesh_01",
     "GO_Chair_Banker_01",
-    "GO_Chair_Ball_01"
+    "GO_Chair_Ball_01",
+    "GO_Chair_Shell_01",
+    "GO_Chair_Steno_01",
+    "GO_Chair_Windsor_01",
+    "GO_Chair_Wingback_01",
+    "GO_Chair_Peacock_01",
+    "GO_Chair_Saddle_01",
+    "GO_Chair_Egg_01",
+    "GO_Chair_Cloud_01",
+    "GO_Chair_Throne_01",
+    "GO_Chair_Cat_01",
+    "GO_Chair_Hover_01",
+    "GO_Chair_Pilot_01"
    ],
    "paintable": [
     {
@@ -130056,7 +130417,19 @@
     "GO_Chair_Mesh_01",
     "GO_Chair_Executive_01",
     "GO_Chair_Banker_01",
-    "GO_Chair_Ball_01"
+    "GO_Chair_Ball_01",
+    "GO_Chair_Shell_01",
+    "GO_Chair_Steno_01",
+    "GO_Chair_Windsor_01",
+    "GO_Chair_Wingback_01",
+    "GO_Chair_Peacock_01",
+    "GO_Chair_Saddle_01",
+    "GO_Chair_Egg_01",
+    "GO_Chair_Cloud_01",
+    "GO_Chair_Throne_01",
+    "GO_Chair_Cat_01",
+    "GO_Chair_Hover_01",
+    "GO_Chair_Pilot_01"
    ],
    "paintable": [
     {
@@ -130129,6 +130502,102 @@
    ]
   },
   {
+   "id": "GO_Chair_Hover_01",
+   "name": "Hover chair",
+   "type": "furniture/office/chair",
+   "tags": [
+    "black",
+    "chair",
+    "cubicle",
+    "desk",
+    "floating",
+    "future",
+    "glow",
+    "neon",
+    "new",
+    "office",
+    "red",
+    "science-fiction",
+    "seat",
+    "violet",
+    "white",
+    "workspace"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1116,
+   "size": [
+    0.687,
+    1.203,
+    0.663
+   ],
+   "glb": "models/GO_Chair_Hover_01.glb",
+   "thumb": "thumbs/GO_Chair_Hover_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GO_Chair_Gaming_01",
+    "GO_Chair_Mesh_01",
+    "GO_Chair_Executive_01",
+    "GO_Chair_Banker_01",
+    "GO_Chair_Ball_01",
+    "GO_Chair_Shell_01",
+    "GO_Chair_Steno_01",
+    "GO_Chair_Windsor_01",
+    "GO_Chair_Wingback_01",
+    "GO_Chair_Peacock_01",
+    "GO_Chair_Saddle_01",
+    "GO_Chair_Egg_01",
+    "GO_Chair_Cloud_01",
+    "GO_Chair_Throne_01",
+    "GO_Chair_Cat_01",
+    "GO_Chair_Pilot_01"
+   ],
+   "paintable": [
+    {
+     "part": "Shell",
+     "swatch": 104,
+     "hex": "#F0EFE8"
+    },
+    {
+     "part": "Cushions and plates",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White",
+     "hex": "#F0EFE8",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "104": "#1B1B1E",
+      "84": "#5C6066"
+     }
+    },
+    {
+     "name": "Violet",
+     "hex": "#6E4FA0",
+     "swap": {
+      "104": "#6E4FA0",
+      "84": "#15131A"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#C0392B",
+     "swap": {
+      "104": "#C0392B",
+      "84": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
    "id": "GO_Chair_Mesh_01",
    "name": "Mesh office chair",
    "type": "furniture/office/chair",
@@ -130167,7 +130636,19 @@
     "GO_Chair_Gaming_01",
     "GO_Chair_Executive_01",
     "GO_Chair_Banker_01",
-    "GO_Chair_Ball_01"
+    "GO_Chair_Ball_01",
+    "GO_Chair_Shell_01",
+    "GO_Chair_Steno_01",
+    "GO_Chair_Windsor_01",
+    "GO_Chair_Wingback_01",
+    "GO_Chair_Peacock_01",
+    "GO_Chair_Saddle_01",
+    "GO_Chair_Egg_01",
+    "GO_Chair_Cloud_01",
+    "GO_Chair_Throne_01",
+    "GO_Chair_Cat_01",
+    "GO_Chair_Hover_01",
+    "GO_Chair_Pilot_01"
    ],
    "paintable": [
     {
@@ -130260,6 +130741,825 @@
      "part": "Armrests and casters",
      "swatch": 65,
      "hex": "#8A8D91"
+    }
+   ]
+  },
+  {
+   "id": "GO_Chair_Peacock_01",
+   "name": "Rattan peacock chair",
+   "type": "furniture/office/chair",
+   "tags": [
+    "black",
+    "boho",
+    "cane",
+    "chair",
+    "cubicle",
+    "desk",
+    "fan",
+    "green-cushion",
+    "new",
+    "office",
+    "red-cushion",
+    "seat",
+    "seventies",
+    "white",
+    "wicker",
+    "workspace"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1358,
+   "size": [
+    0.912,
+    1.437,
+    0.63
+   ],
+   "glb": "models/GO_Chair_Peacock_01.glb",
+   "thumb": "thumbs/GO_Chair_Peacock_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GO_Chair_Gaming_01",
+    "GO_Chair_Mesh_01",
+    "GO_Chair_Executive_01",
+    "GO_Chair_Banker_01",
+    "GO_Chair_Ball_01",
+    "GO_Chair_Shell_01",
+    "GO_Chair_Steno_01",
+    "GO_Chair_Windsor_01",
+    "GO_Chair_Wingback_01",
+    "GO_Chair_Saddle_01",
+    "GO_Chair_Egg_01",
+    "GO_Chair_Cloud_01",
+    "GO_Chair_Throne_01",
+    "GO_Chair_Cat_01",
+    "GO_Chair_Hover_01",
+    "GO_Chair_Pilot_01"
+   ],
+   "paintable": [
+    {
+     "part": "Cane and drum",
+     "swatch": 45,
+     "hex": "#D8BE6A"
+    },
+    {
+     "part": "Rim and arms",
+     "swatch": 94,
+     "hex": "#7B5A3C"
+    },
+    {
+     "part": "Cushion",
+     "swatch": 64,
+     "hex": "#9A3A38"
+    },
+    {
+     "part": "Woven middle",
+     "swatch": 10,
+     "hex": "#D9B957"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red cushion",
+     "hex": "#D8BE6A",
+     "swap": {}
+    },
+    {
+     "name": "Green cushion",
+     "hex": "#D8BE6A",
+     "swap": {
+      "45": "#D8BE6A",
+      "94": "#7B5A3C",
+      "64": "#2E6A4A",
+      "10": "#D9B957"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "45": "#F2F2EE",
+      "94": "#F2F2EE",
+      "64": "#D9A0A8",
+      "10": "#E9DCC0"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "45": "#1B1B1E",
+      "94": "#4A525A",
+      "64": "#C9A43A",
+      "10": "#5C6066"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GO_Chair_Pilot_01",
+   "name": "Pilot's seat",
+   "type": "furniture/office/chair",
+   "tags": [
+    "black",
+    "chair",
+    "cockpit",
+    "controls",
+    "cubicle",
+    "desk",
+    "future",
+    "gray",
+    "grey",
+    "harness",
+    "new",
+    "office",
+    "olive",
+    "science-fiction",
+    "seat",
+    "spaceship",
+    "white",
+    "workspace"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1092,
+   "size": [
+    0.696,
+    1.345,
+    0.67
+   ],
+   "glb": "models/GO_Chair_Pilot_01.glb",
+   "thumb": "thumbs/GO_Chair_Pilot_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GO_Chair_Gaming_01",
+    "GO_Chair_Mesh_01",
+    "GO_Chair_Executive_01",
+    "GO_Chair_Banker_01",
+    "GO_Chair_Ball_01",
+    "GO_Chair_Shell_01",
+    "GO_Chair_Steno_01",
+    "GO_Chair_Windsor_01",
+    "GO_Chair_Wingback_01",
+    "GO_Chair_Peacock_01",
+    "GO_Chair_Saddle_01",
+    "GO_Chair_Egg_01",
+    "GO_Chair_Cloud_01",
+    "GO_Chair_Throne_01",
+    "GO_Chair_Cat_01",
+    "GO_Chair_Hover_01"
+   ],
+   "paintable": [
+    {
+     "part": "Shell",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    },
+    {
+     "part": "Cushions",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    },
+    {
+     "part": "Harness",
+     "swatch": 100,
+     "hex": "#E8922A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "129": "#F2F2EE",
+      "84": "#2B3A55",
+      "100": "#C0392B"
+     }
+    },
+    {
+     "name": "Olive",
+     "hex": "#5E7F5A",
+     "swap": {
+      "129": "#5E7F5A",
+      "84": "#9A5530",
+      "100": "#E9DCC0"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "129": "#1B1B1E",
+      "84": "#9A3A38",
+      "100": "#E0B83A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GO_Chair_Saddle_01",
+   "name": "Saddle stool",
+   "type": "furniture/office/chair",
+   "tags": [
+    "black",
+    "blue",
+    "brown",
+    "casters",
+    "chair",
+    "cream",
+    "cubicle",
+    "desk",
+    "ergonomic",
+    "leather",
+    "new",
+    "office",
+    "posture",
+    "seat",
+    "stool",
+    "swivel",
+    "workspace"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 734,
+   "size": [
+    0.597,
+    0.574,
+    0.568
+   ],
+   "glb": "models/GO_Chair_Saddle_01.glb",
+   "thumb": "thumbs/GO_Chair_Saddle_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GO_Chair_Gaming_01",
+    "GO_Chair_Mesh_01",
+    "GO_Chair_Executive_01",
+    "GO_Chair_Banker_01",
+    "GO_Chair_Ball_01",
+    "GO_Chair_Shell_01",
+    "GO_Chair_Steno_01",
+    "GO_Chair_Windsor_01",
+    "GO_Chair_Wingback_01",
+    "GO_Chair_Peacock_01",
+    "GO_Chair_Egg_01",
+    "GO_Chair_Cloud_01",
+    "GO_Chair_Throne_01",
+    "GO_Chair_Cat_01",
+    "GO_Chair_Hover_01",
+    "GO_Chair_Pilot_01"
+   ],
+   "paintable": [
+    {
+     "part": "Seat",
+     "swatch": 126,
+     "hex": "#9A5530"
+    },
+    {
+     "part": "Base",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown",
+     "hex": "#9A5530",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "126": "#1B1B1E",
+      "2": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Cream",
+     "hex": "#E9DCC0",
+     "swap": {
+      "126": "#E9DCC0",
+      "2": "#6B4A2E"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#56708F",
+     "swap": {
+      "126": "#56708F",
+      "2": "#5C6066"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GO_Chair_Shell_01",
+   "name": "Molded shell chair",
+   "type": "furniture/office/chair",
+   "tags": [
+    "black",
+    "casters",
+    "chair",
+    "cubicle",
+    "desk",
+    "fifties",
+    "new",
+    "office",
+    "plastic",
+    "red",
+    "retro",
+    "seat",
+    "swivel",
+    "teal",
+    "white",
+    "workspace",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 784,
+   "size": [
+    0.536,
+    0.917,
+    0.623
+   ],
+   "glb": "models/GO_Chair_Shell_01.glb",
+   "thumb": "thumbs/GO_Chair_Shell_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GO_Chair_Gaming_01",
+    "GO_Chair_Mesh_01",
+    "GO_Chair_Executive_01",
+    "GO_Chair_Banker_01",
+    "GO_Chair_Ball_01",
+    "GO_Chair_Steno_01",
+    "GO_Chair_Windsor_01",
+    "GO_Chair_Wingback_01",
+    "GO_Chair_Peacock_01",
+    "GO_Chair_Saddle_01",
+    "GO_Chair_Egg_01",
+    "GO_Chair_Cloud_01",
+    "GO_Chair_Throne_01",
+    "GO_Chair_Cat_01",
+    "GO_Chair_Hover_01",
+    "GO_Chair_Pilot_01"
+   ],
+   "paintable": [
+    {
+     "part": "Shell",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Pad",
+     "swatch": 62,
+     "hex": "#E6DFCF"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#C0392B",
+     "swap": {
+      "42": "#C0392B",
+      "62": "#E9DCC0"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "42": "#5FA5A0",
+      "62": "#E9DCC0"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "42": "#F2F2EE",
+      "62": "#E8922A"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "42": "#1B1B1E",
+      "62": "#8A8D91"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GO_Chair_Steno_01",
+   "name": "Secretary's chair",
+   "type": "furniture/office/chair",
+   "tags": [
+    "blue",
+    "brown",
+    "casters",
+    "chair",
+    "cubicle",
+    "desk",
+    "fifties",
+    "green",
+    "new",
+    "office",
+    "red",
+    "retro",
+    "seat",
+    "steno",
+    "swivel",
+    "typist",
+    "workspace"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 800,
+   "size": [
+    0.45,
+    0.875,
+    0.585
+   ],
+   "glb": "models/GO_Chair_Steno_01.glb",
+   "thumb": "thumbs/GO_Chair_Steno_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GO_Chair_Gaming_01",
+    "GO_Chair_Mesh_01",
+    "GO_Chair_Executive_01",
+    "GO_Chair_Banker_01",
+    "GO_Chair_Ball_01",
+    "GO_Chair_Shell_01",
+    "GO_Chair_Windsor_01",
+    "GO_Chair_Wingback_01",
+    "GO_Chair_Peacock_01",
+    "GO_Chair_Saddle_01",
+    "GO_Chair_Egg_01",
+    "GO_Chair_Cloud_01",
+    "GO_Chair_Throne_01",
+    "GO_Chair_Cat_01",
+    "GO_Chair_Hover_01",
+    "GO_Chair_Pilot_01"
+   ],
+   "paintable": [
+    {
+     "part": "Seat and back",
+     "swatch": 87,
+     "hex": "#A8BDA0"
+    },
+    {
+     "part": "Foot",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#A8BDA0",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#9A3A38",
+     "swap": {
+      "87": "#9A3A38",
+      "129": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Brown",
+     "hex": "#9A5530",
+     "swap": {
+      "87": "#9A5530",
+      "129": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#8FAEC4",
+     "swap": {
+      "87": "#8FAEC4",
+      "129": "#E9DCC0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GO_Chair_Throne_01",
+   "name": "Throne",
+   "type": "furniture/office/chair",
+   "tags": [
+    "chair",
+    "crown",
+    "cubicle",
+    "desk",
+    "fantasy",
+    "gold",
+    "gold-and-blue",
+    "gold-and-red",
+    "iron-and-black",
+    "king",
+    "new",
+    "office",
+    "queen",
+    "royal",
+    "seat",
+    "silver-and-violet",
+    "velvet",
+    "workspace"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1412,
+   "size": [
+    0.692,
+    1.442,
+    0.598
+   ],
+   "glb": "models/GO_Chair_Throne_01.glb",
+   "thumb": "thumbs/GO_Chair_Throne_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GO_Chair_Gaming_01",
+    "GO_Chair_Mesh_01",
+    "GO_Chair_Executive_01",
+    "GO_Chair_Banker_01",
+    "GO_Chair_Ball_01",
+    "GO_Chair_Shell_01",
+    "GO_Chair_Steno_01",
+    "GO_Chair_Windsor_01",
+    "GO_Chair_Wingback_01",
+    "GO_Chair_Peacock_01",
+    "GO_Chair_Saddle_01",
+    "GO_Chair_Egg_01",
+    "GO_Chair_Cloud_01",
+    "GO_Chair_Cat_01",
+    "GO_Chair_Hover_01",
+    "GO_Chair_Pilot_01"
+   ],
+   "paintable": [
+    {
+     "part": "Gilding",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Velvet and jewels",
+     "swatch": 13,
+     "hex": "#B8443B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gold and red",
+     "hex": "#D4AF37",
+     "swap": {}
+    },
+    {
+     "name": "Gold and blue",
+     "hex": "#D4AF37",
+     "swap": {
+      "27": "#D4AF37",
+      "13": "#2E4A7A"
+     }
+    },
+    {
+     "name": "Silver and violet",
+     "hex": "#A9B4BC",
+     "swap": {
+      "27": "#A9B4BC",
+      "13": "#6E4FA0"
+     }
+    },
+    {
+     "name": "Iron and black",
+     "hex": "#4A525A",
+     "swap": {
+      "27": "#4A525A",
+      "13": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GO_Chair_Windsor_01",
+   "name": "Windsor chair",
+   "type": "furniture/office/chair",
+   "tags": [
+    "arms",
+    "black",
+    "chair",
+    "cubicle",
+    "desk",
+    "green",
+    "hoop",
+    "new",
+    "oak",
+    "office",
+    "seat",
+    "spindles",
+    "traditional",
+    "white",
+    "wooden",
+    "workspace"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 982,
+   "size": [
+    0.678,
+    1.051,
+    0.602
+   ],
+   "glb": "models/GO_Chair_Windsor_01.glb",
+   "thumb": "thumbs/GO_Chair_Windsor_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GO_Chair_Gaming_01",
+    "GO_Chair_Mesh_01",
+    "GO_Chair_Executive_01",
+    "GO_Chair_Banker_01",
+    "GO_Chair_Ball_01",
+    "GO_Chair_Shell_01",
+    "GO_Chair_Steno_01",
+    "GO_Chair_Wingback_01",
+    "GO_Chair_Peacock_01",
+    "GO_Chair_Saddle_01",
+    "GO_Chair_Egg_01",
+    "GO_Chair_Cloud_01",
+    "GO_Chair_Throne_01",
+    "GO_Chair_Cat_01",
+    "GO_Chair_Hover_01",
+    "GO_Chair_Pilot_01"
+   ],
+   "paintable": [
+    {
+     "part": "Chair",
+     "swatch": 94,
+     "hex": "#7B5A3C"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Oak",
+     "hex": "#7B5A3C",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "94": "#1B1B1E"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "94": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#2E6A4A",
+     "swap": {
+      "94": "#2E6A4A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GO_Chair_Wingback_01",
+   "name": "Wingback chair",
+   "type": "furniture/office/chair",
+   "tags": [
+    "armchair",
+    "buttons",
+    "casters",
+    "chair",
+    "classic",
+    "cubicle",
+    "desk",
+    "gray",
+    "green",
+    "grey",
+    "mustard",
+    "navy",
+    "new",
+    "office",
+    "red",
+    "seat",
+    "swivel",
+    "upholstered",
+    "workspace"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1456,
+   "size": [
+    0.69,
+    1.195,
+    0.723
+   ],
+   "glb": "models/GO_Chair_Wingback_01.glb",
+   "thumb": "thumbs/GO_Chair_Wingback_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GO_Chair_Gaming_01",
+    "GO_Chair_Mesh_01",
+    "GO_Chair_Executive_01",
+    "GO_Chair_Banker_01",
+    "GO_Chair_Ball_01",
+    "GO_Chair_Shell_01",
+    "GO_Chair_Steno_01",
+    "GO_Chair_Windsor_01",
+    "GO_Chair_Peacock_01",
+    "GO_Chair_Saddle_01",
+    "GO_Chair_Egg_01",
+    "GO_Chair_Cloud_01",
+    "GO_Chair_Throne_01",
+    "GO_Chair_Cat_01",
+    "GO_Chair_Hover_01",
+    "GO_Chair_Pilot_01"
+   ],
+   "paintable": [
+    {
+     "part": "Cover",
+     "swatch": 56,
+     "hex": "#5E7F5A"
+    },
+    {
+     "part": "Foot",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    },
+    {
+     "part": "Buttons and column",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#5E7F5A",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#9A3A38",
+     "swap": {
+      "56": "#9A3A38",
+      "1": "#1B1B1E",
+      "27": "#D4AF37"
+     }
+    },
+    {
+     "name": "Navy",
+     "hex": "#2B3A55",
+     "swap": {
+      "56": "#2B3A55",
+      "1": "#6B4A2E",
+      "27": "#D4AF37"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#8A8D91",
+     "swap": {
+      "56": "#8A8D91",
+      "1": "#1B1B1E",
+      "27": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Mustard",
+     "hex": "#C9A43A",
+     "swap": {
+      "56": "#C9A43A",
+      "1": "#6B4A2E",
+      "27": "#B06A3B"
+     }
     }
    ]
   },

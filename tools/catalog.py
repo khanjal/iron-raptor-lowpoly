@@ -2461,3 +2461,11 @@ BUILD.update(catalog_curb.BUILD_CURB)
 PAINTS.update(catalog_curb.PAINTS_CURB)
 for _id, _r in catalog_curb.ASSETS_CURB.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
+# ===== More desk chairs (tools/catalog_chairs.py) =====================================================================
+import catalog_chairs  # noqa: E402
+
+BUILD.update(catalog_chairs.BUILD_CHAIRS)
+PAINTS.update(catalog_chairs.PAINTS_CHAIRS)
+for _id, _r in catalog_chairs.ASSETS_CHAIRS.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])

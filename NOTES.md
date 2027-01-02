@@ -1351,6 +1351,10 @@ The fifth set in `catalog_things.py`: `desk_explorer.py` (brief `docs/assets/bri
 
 The sixth set in `catalog_things.py`: `desk_world.py` (brief `docs/assets/briefs/world-food.md`), and `worn_jewelry.py` (brief `worn.md`, "Jewelry and watches"). The site goes to 2,915. Pendants and brooches are made a quarter larger than life, or nobody sees them. **Not checked:** FBX, another engine; nobody from the countries the dishes come from has looked at them.
 
+## Twelve more desk chairs (2027-01-02)
+
+`art/scripts/desk_chairs.py`, `tools/catalog_chairs.py`, brief `docs/assets/briefs/desk-chairs.md`, `tests/test_desk_chairs.py`. The site goes to 2,927. Tried with three sitting people (slim, wide, robot) in Next Cube Over's page. **Not checked:** FBX, another engine; the swivel is not a moving part, a game turns the whole chair.
+
 ## Things for a cat or a dog (2027-01-02)
 
 Seven models (`art/scripts/pet_things.py`, `tools/catalog_pet_things.py`, brief `docs/assets/briefs/pet-things.md`, `tests/test_pet_things.py`), asked for by the game Next Cube Over, whose pets lie down by their owner's chair; the site goes to 2,704. New types `decor/pet/bed` and `decor/pet/supplies`. The test holds how high a pet lies in each bed, because the game puts it there.
