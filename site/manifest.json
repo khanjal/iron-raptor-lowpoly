@@ -270402,6 +270402,198 @@
    ]
   },
   {
+   "id": "GV_Glider_Neon_01",
+   "name": "Gliding train, first car, neon future",
+   "type": "vehicles/rail/train",
+   "tags": [
+    "bullet",
+    "cyberpunk",
+    "fast",
+    "future",
+    "futuristic",
+    "gray",
+    "grey",
+    "hover",
+    "maglev",
+    "neon",
+    "new",
+    "nose",
+    "orange",
+    "rail",
+    "railway",
+    "sci-fi",
+    "train",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 692,
+   "size": [
+    3.384,
+    3.45,
+    24.165
+   ],
+   "glb": "models/GV_Glider_Neon_01.glb",
+   "thumb": "thumbs/GV_Glider_Neon_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_Glider_Neon_02"
+   ],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {}
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "6": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {
+      "6": "#D9702A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_Streamliner_Fifties_01",
+   "name": "Diesel engine with round nose, 1950s",
+   "type": "vehicles/rail/train",
+   "tags": [
+    "1950s",
+    "classic",
+    "fifties",
+    "green",
+    "locomotive",
+    "maroon",
+    "navy",
+    "new",
+    "portholes",
+    "rail",
+    "railroad",
+    "railway",
+    "retro",
+    "streamliner",
+    "train"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2444,
+   "size": [
+    3.21,
+    4.455,
+    15.72
+   ],
+   "glb": "models/GV_Streamliner_Fifties_01.glb",
+   "thumb": "thumbs/GV_Streamliner_Fifties_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 74,
+     "hex": "#8A2E2E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Maroon",
+     "hex": "#8A2E2E",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {
+      "74": "#3F5F46"
+     }
+    },
+    {
+     "name": "Navy",
+     "hex": "#2B3A55",
+     "swap": {
+      "74": "#2B3A55"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_TrainEngine_01",
+   "name": "Passenger engine",
+   "type": "vehicles/rail/train",
+   "tags": [
+    "blue",
+    "diesel",
+    "electric",
+    "locomotive",
+    "modern",
+    "new",
+    "rail",
+    "railroad",
+    "railway",
+    "red",
+    "teal",
+    "today",
+    "train"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2024,
+   "size": [
+    3.124,
+    4.3,
+    22.2
+   ],
+   "glb": "models/GV_TrainEngine_01.glb",
+   "thumb": "thumbs/GV_TrainEngine_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Lower sides",
+     "swatch": 89,
+     "hex": "#5FA5A0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "89": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "89": "#B8443B"
+     }
+    }
+   ]
+  },
+  {
    "id": "GV_ElevatedCar_01",
    "name": "Elevated train car with cab",
    "type": "vehicles/rail/train-car",
@@ -270539,6 +270731,530 @@
      "hex": "#2F6F9F",
      "swap": {
       "2": "#2F6F9F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_ElevatedCar_Fifties_01",
+   "name": "Elevated train car, 1950s",
+   "type": "vehicles/rail/train-car",
+   "tags": [
+    "1950s",
+    "blue",
+    "city",
+    "classic",
+    "cream",
+    "el",
+    "fifties",
+    "green",
+    "metro",
+    "new",
+    "rail",
+    "railway",
+    "red",
+    "retro",
+    "subway",
+    "train",
+    "transit"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1956,
+   "size": [
+    2.924,
+    3.68,
+    15.0
+   ],
+   "glb": "models/GV_ElevatedCar_Fifties_01.glb",
+   "thumb": "thumbs/GV_ElevatedCar_Fifties_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Lower sides",
+     "swatch": 56,
+     "hex": "#5E7F5A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#5E7F5A",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#8E2F2A",
+     "swap": {
+      "56": "#8E2F2A"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "56": "#2F5F8F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_ElevatedCar_Neon_01",
+   "name": "Elevated train car, neon future",
+   "type": "vehicles/rail/train-car",
+   "tags": [
+    "city",
+    "cyberpunk",
+    "dark-gray",
+    "dark-grey",
+    "el",
+    "future",
+    "futuristic",
+    "metro",
+    "navy",
+    "neon",
+    "new",
+    "rail",
+    "railway",
+    "sci-fi",
+    "subway",
+    "teal",
+    "train",
+    "transit"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1628,
+   "size": [
+    2.924,
+    3.72,
+    15.0
+   ],
+   "glb": "models/GV_ElevatedCar_Neon_01.glb",
+   "thumb": "thumbs/GV_ElevatedCar_Neon_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 130,
+     "hex": "#5C6066"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Dark gray",
+     "hex": "#5C6066",
+     "swap": {}
+    },
+    {
+     "name": "Navy",
+     "hex": "#2B3A55",
+     "swap": {
+      "130": "#2B3A55"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "130": "#5FA5A0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_Glider_Neon_02",
+   "name": "Gliding train, middle car, neon future",
+   "type": "vehicles/rail/train-car",
+   "tags": [
+    "bullet",
+    "coach",
+    "cyberpunk",
+    "fast",
+    "future",
+    "futuristic",
+    "gray",
+    "grey",
+    "hover",
+    "maglev",
+    "neon",
+    "new",
+    "orange",
+    "rail",
+    "railway",
+    "sci-fi",
+    "train",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 724,
+   "size": [
+    3.384,
+    3.45,
+    24.28
+   ],
+   "glb": "models/GV_Glider_Neon_02.glb",
+   "thumb": "thumbs/GV_Glider_Neon_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_Glider_Neon_01"
+   ],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {}
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "6": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {
+      "6": "#D9702A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_StreamlinerCoach_Fifties_01",
+   "name": "Steel coach, 1950s",
+   "type": "vehicles/rail/train-car",
+   "tags": [
+    "1950s",
+    "classic",
+    "fifties",
+    "green",
+    "maroon",
+    "navy",
+    "new",
+    "passenger",
+    "rail",
+    "railroad",
+    "railway",
+    "retro",
+    "ribbed",
+    "stainless",
+    "streamliner",
+    "train"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1536,
+   "size": [
+    3.084,
+    3.98,
+    25.9
+   ],
+   "glb": "models/GV_StreamlinerCoach_Fifties_01.glb",
+   "thumb": "thumbs/GV_StreamlinerCoach_Fifties_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Band over the windows",
+     "swatch": 74,
+     "hex": "#8A2E2E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Maroon",
+     "hex": "#8A2E2E",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {
+      "74": "#3F5F46"
+     }
+    },
+    {
+     "name": "Navy",
+     "hex": "#2B3A55",
+     "swap": {
+      "74": "#2B3A55"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_TrainCoach_01",
+   "name": "Train coach",
+   "type": "vehicles/rail/train-car",
+   "tags": [
+    "blue",
+    "carriage",
+    "modern",
+    "new",
+    "passenger",
+    "rail",
+    "railroad",
+    "railway",
+    "red",
+    "smooth",
+    "teal",
+    "today",
+    "train"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1744,
+   "size": [
+    3.084,
+    4.08,
+    25.9
+   ],
+   "glb": "models/GV_TrainCoach_01.glb",
+   "thumb": "thumbs/GV_TrainCoach_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Lower sides and doors",
+     "swatch": 89,
+     "hex": "#5FA5A0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "89": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "89": "#B8443B"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_Streetcar_Fifties_01",
+   "name": "Streetcar, 1950s",
+   "type": "vehicles/rail/tram",
+   "tags": [
+    "1950s",
+    "blue",
+    "city",
+    "classic",
+    "fifties",
+    "green",
+    "new",
+    "pole",
+    "rail",
+    "railway",
+    "red",
+    "retro",
+    "streamlined",
+    "train",
+    "tram",
+    "trolley",
+    "wire"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1524,
+   "size": [
+    2.606,
+    5.5,
+    14.34
+   ],
+   "glb": "models/GV_Streetcar_Fifties_01.glb",
+   "thumb": "thumbs/GV_Streetcar_Fifties_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Lower sides",
+     "swatch": 5,
+     "hex": "#8E2F2A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#8E2F2A",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {
+      "5": "#3F5F46"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "5": "#2F5F8F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_Tram_01",
+   "name": "Low-floor tram",
+   "type": "vehicles/rail/tram",
+   "tags": [
+    "city",
+    "gray",
+    "green",
+    "grey",
+    "light",
+    "modern",
+    "new",
+    "pantograph",
+    "rail",
+    "railway",
+    "red",
+    "streetcar",
+    "today",
+    "train",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1728,
+   "size": [
+    2.544,
+    5.5,
+    20.16
+   ],
+   "glb": "models/GV_Tram_01.glb",
+   "thumb": "thumbs/GV_Tram_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {
+      "42": "#3F5F46"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "42": "#B8443B"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "42": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_Tram_Neon_01",
+   "name": "Street tram, neon future",
+   "type": "vehicles/rail/tram",
+   "tags": [
+    "city",
+    "cyberpunk",
+    "dark-gray",
+    "dark-grey",
+    "future",
+    "futuristic",
+    "glass",
+    "light",
+    "navy",
+    "neon",
+    "new",
+    "rail",
+    "railway",
+    "sci-fi",
+    "streetcar",
+    "teal",
+    "train"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1548,
+   "size": [
+    2.584,
+    3.14,
+    13.01
+   ],
+   "glb": "models/GV_Tram_Neon_01.glb",
+   "thumb": "thumbs/GV_Tram_Neon_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 130,
+     "hex": "#5C6066"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Dark gray",
+     "hex": "#5C6066",
+     "swap": {}
+    },
+    {
+     "name": "Navy",
+     "hex": "#2B3A55",
+     "swap": {
+      "130": "#2B3A55"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "130": "#5FA5A0"
      }
     }
    ]
