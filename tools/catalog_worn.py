@@ -291,7 +291,7 @@ _playful("top", "GW_Halo_01", "Halo", "headband", "halo angel ring light headban
 _playful("top", "GW_StarBoppers_01", "Star boppers", "headband", "stars springs antenna headband yellow", "Yellow", {"Stars": YELLOW, "Star edges": "golden", "Headband": PURPLE, "Springs": STEEL},
          (("Pink", ("fabric_pink", PINK, BLACK, STEEL)), ("Green", (GREEN, "plant_green", BLACK, STEEL))))
 _playful("top", "GW_BigBow_01", "Big hair bow", "hair-bow", "bow ribbon hair satin red", "Red", {"Bow": BERRY, "Knot and tails": MAROON}, (("Pink", ("fabric_pink", "pink")), ("Black", (BLACK, "grey_suit")), ("Blue", ("tile_blue", "label_blue"))))
-_playful("face", "GW_Glasses3D_01", "Paper 3D glasses", "glasses", "glasses 3d cinema movie paper red blue", "White", {"Card": PALE, "Left lens": "tile_blue", "Right lens": RED}, (("Black", (BLACK, "tile_blue", RED)), ("Yellow", (YELLOW, "tile_blue", RED))))
+_playful("face", "GW_Glasses3D_01", "Paper 3D glasses", "glasses", "glasses 3d cinema movie paper red blue", "White", {"Card": PALE, "Left lens": RED, "Right lens": "tile_blue"}, (("Black", (BLACK, RED, "tile_blue")), ("Yellow", (YELLOW, RED, "tile_blue"))))
 _playful("face", "GW_Disguise_01", "Nose and glasses disguise", "disguise", "disguise nose moustache glasses joke", "Dark hair", {"Brows and moustache": "dark_brown", "Nose": PINK, "Frame": BLACK},
          (("Grey hair", ("fur_grey", PINK, BLACK)), ("Ginger hair", ("orange_cat", PINK, MAROON))))
 _playful("face", "GW_BlockShades_01", "Block shades", "sunglasses", "sunglasses pixel blocks retro computer black", "Black", {"Shades": BLACK, "Glint": PALE}, (("Pink", (BERRY, PINK)), ("Blue", (NAVY, CYAN))))

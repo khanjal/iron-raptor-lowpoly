@@ -106,11 +106,11 @@ Nineteen pieces for a costume day or a joke (`worn_playful.py`), at the same wea
 | Glasses3D | face | white card, one red and one blue lens |
 | Disguise | face | round glasses, a big nose, brows and a moustache |
 | BlockShades | face | dark glasses in square steps with a glint on each lens |
-| DiveMask | face | one wide window, a strap, a snorkel on the left |
+| DiveMask | face | one wide window, a pocket for the nose, a strap, a snorkel on the left that bends round to the mouth |
 | BeeWings | back | two pairs of clear wings, a small striped body |
 | TurtleShell | back | a dome of plates with a pale rim |
 | DragonWings | back | three fingers with skin between them and a claw on each side |
-| Parrot | back | sits on the left shoulder, clear of every head |
+| Parrot | back | sits on the left shoulder, clear of every head; fitted to the two agents, up to 15 mm over the shoulder of the others and 35 mm over a robot's |
 
 ## Moustaches (2027-01-02)
 

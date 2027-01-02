@@ -64,7 +64,7 @@ def rubber_chicken_hung():
 
 @piece("FoamFinger")
 def foam_finger():
-    """A big foam hand with one finger up and a 1 on it. It stands on its open wrist."""
+    """A big foam hand with one finger up and a 1 on it. It stands on its wrist."""
     p = Prop("GD_FoamFinger_01")
     hand = [(-.062, 0), (.062, 0), (.068, .080), (.118, .122), (.122, .146), (.102, .156), (.076, .142), (.076, .222), (.074, .402), (.060, .424), (.032, .424), (.018, .402), (.016, .226),
             (-.076, .218), (-.090, .200), (-.090, .100), (-.068, .070)]
@@ -94,9 +94,8 @@ def boombox():
     for side in (1, -1):
         lathe(p, WHITE, [(-.060, .0100), (-.0650, .0090)], centre=(side * .019, .074), axis="y", n=8)
     block(p, CREAM, (-.190, -.0570, .170), (.100, -.050, .196))
-    block(p, RED, (-.062, -.0595, .172), (-.057, -.050, .194))
-    for x in (-.17, -.135, -.10, -.03, .005, .04, .075):
-        block(p, BLACK, (x, -.0585, .178), (x + .002, -.050, .188))
+    ticks = [(BLACK, [(x, .178), (x + .003, .178), (x + .003, .189), (x, .189)]) for x in (-.170, -.135, -.100, -.030, .005, .040, .075)]
+    paint(p, CREAM, [(RED, [(-.063, .172), (-.057, .172), (-.057, .194), (-.063, .194)]), *ticks], where=lambda c: c.y < -.056)
     for x in (.126, .168):
         lathe(p, STEEL, [(-.050, .0155), (-.066, .0135)], centre=(x, .183), axis="y", n=10)
     for k in range(5):
@@ -126,8 +125,8 @@ def bubble_tea():
     """Milk tea with black pearls in a clear cup, a domed lid and a wide straw."""
     p = Prop("FD_BubbleTea_01")
     lathe(p, GLASS, [(0, .0300), (.004, .0320), (.130, .0440), (.134, .0460), (.140, .0460)], n=14)
-    lathe(p, TAN, [(.005, .0290), (.110, .0395)], n=14)
-    for ring, (z, count, r) in enumerate(((.012, 8, .0270), (.025, 7, .0285), (.038, 5, .0300))):
+    lathe(p, TAN, [(.005, .0250), (.110, .0375)], n=14)
+    for ring, (z, count, r) in enumerate(((.012, 8, .0238), (.025, 7, .0252), (.038, 5, .0266))):
         for k in range(count):
             turn = 2 * pi * (k + .35 * ring) / count
             hol.ball(p, BLACK, around(turn, r, z), .0066, n=5)
@@ -143,7 +142,7 @@ def ukulele(p, low):
     outline = [(x, low + z) for x, z in half] + [(-x, low + z) for x, z in half[::-1]]
     prism(p, "teddy", outline, -.050, 0, plane="y")
     prism(p, OAK, outline, -.056, -.050, plane="y")
-    for base, colour, radius in ((OAK, RED, .0320), (RED, BLACK, .0270)):
+    for base, colour, radius in ((OAK, "linen", .0320), ("linen", BLACK, .0270)):
         paint(p, base, [(colour, lib.circle(14, radius, 0, low + .140))], where=lambda c: c.y < -.055)
     block(p, WALNUT, (-.034, -.064, low + .060), (.034, -.055, low + .070))
     block(p, WALNUT, (-.017, -.064, low + .172), (.017, -.040, low + .420))
@@ -164,10 +163,10 @@ def ukulele_stand():
     p = Prop("GD_Ukulele_01")
     ukulele(p, .040)
     for side in (1, -1):
-        sweep(p, BLACK, [(side * .026, -.082, .060), (side * .026, -.080, .036), (side * .026, .010, .036), (side * .030, .012, .190)], .0055, n=6)
+        sweep(p, BLACK, [(side * .026, -.082, .060), (side * .026, -.080, .036), (side * .026, .0052, .036), (side * .030, .0052, .190)], .0055, n=6)
         sweep(p, BLACK, [(side * .026, -.066, .036), (side * .078, -.100, .0055)], .0055, n=6)
         sweep(p, BLACK, [(side * .026, .006, .036), (side * .078, .090, .0055)], .0055, n=6)
-    rod(p, BLACK, (-.036, .012, .186), (.036, .012, .186), .0055, n=6)
+    rod(p, BLACK, (-.036, .0052, .186), (.036, .0052, .186), .0055, n=6)
     return p
 
 
@@ -197,7 +196,7 @@ def star_wand():
     p = Prop("GD_StarWand_01")
     rod(p, WHITE, (0, 0, 0), (0, 0, .362), .0065, n=8)
     for k in range(6):
-        lathe(p, PINK, [(.030 + .050 * k, .0074), (.050 + .050 * k, .0074)], n=8)
+        lathe(p, "fabric_pink", [(.030 + .050 * k, .0074), (.050 + .050 * k, .0074)], n=8)
     star = [Vector((x, 0, .378 + z)) for x, z in worn.star(5, .070, .031)]
     for k, a in enumerate(star):
         b = star[(k + 1) % 10]
@@ -236,11 +235,12 @@ def magic_hat():
     for side in (1, -1):
         sweep(p, WHITE, [(side * .016, .016, .192), (side * .026, .020, .236), (side * .028, .022, .286), (side * .024, .022, .306)], [.0110, .0165, .0120, .0020], n=6)
         sweep(p, PINK, [(side * .018, .0055, .206), (side * .0265, .0065, .240), (side * .0275, .0125, .284)], [.0035, .0070, .0025], n=5)
-        hol.ball(p, BLACK, (side * .021, -.022, .170), .0060, n=6)
+        hol.ball(p, "dark_brown", (side * .021, -.022, .170), .0060, n=6)
         blob(p, WHITE, (side * .050, -.068, .140), (.016, .020, .012), n=8, rings=2)
-    sweep(p, BLACK, [(.214, -.050, .0065), (.118, -.032, .168)], .0062, n=8)
-    for a, b in (((.216, -.0505, .003), (.206, -.0485, .020)), ((.122, -.0328, .161), (.110, -.0305, .181))):
-        sweep(p, WHITE, [a, b], .0070, n=8)
+    low, high = Vector((.226, -.050, .0070)), Vector((.139, -.036, .170))
+    sweep(p, DARK, [low, high], .0062, n=8)
+    for share in (0, .91):
+        sweep(p, CREAM, [low.lerp(high, share - .012), low.lerp(high, share + .10)], .0070, n=8)
     return p
 
 
@@ -280,7 +280,7 @@ def man(p, colour, x, y, kind):
 
 @piece("ChessSet")
 def chess_set():
-    """A game of chess half played: a wooden board and the men that are left, with two taken ones beside it."""
+    """A game of chess half played: a wooden board and the men that are left."""
     p = Prop("GD_ChessSet_01")
     block(p, WALNUT, (-.170, -.170, 0), (.170, .170, .020), cut=.006)
     edge, step = -.148, .037
@@ -323,10 +323,10 @@ def answer_ball():
     p = Prop("GD_AnswerBall_01")
     lathe(p, GOLD, [(0, .034), (0, .042), (.014, .040), (.014, .032)], n=16, wrap=True)
     mid, r = .060, .056
-    lathe(p, BLACK, [(mid + r * sin(radians(a)), max(.002, r * cos(radians(a)))) for a in range(-90, 91, 20)], n=16)
-    lathe(p, WHITE, [(-.043, .0310), (-.0560, .0280), (-.0590, .0225), (-.0560, .0210)], centre=(0, mid), axis="y", n=14)
-    lathe(p, "navy", [(-.050, .0215), (-.0570, .0215)], centre=(0, mid), axis="y", n=14)
-    prism(p, CYAN, [(-.0150, mid - .0090), (.0150, mid - .0090), (0, mid + .0165)], -.0580, -.0560, plane="y")
+    lathe(p, BLACK, [(r * sin(radians(a)), max(.002, r * cos(radians(a)))) for a in (-58, -40, -20, 0, 20, 40, 60, 76, 90)], centre=(0, mid), axis="y", n=16)
+    lathe(p, WHITE, [(-.046, .0300), (-.0490, .0285), (-.0495, .0220), (-.0470, .0215)], centre=(0, mid), axis="y", n=14)
+    lathe(p, "navy", [(-.046, .0225), (-.0482, .0225)], centre=(0, mid), axis="y", n=14)
+    prism(p, CYAN, [(-.0150, mid - .0090), (.0150, mid - .0090), (0, mid + .0165)], -.0488, -.0475, plane="y")
     return p
 
 
@@ -375,7 +375,7 @@ def desk_hoop():
     rows = [(.226, .0445), (.204, .0360), (.184, .0300), (.168, .0290)]
     for k in range(8):
         for way in (1, -1):
-            sweep(p, WHITE, [Vector((0, -.020, 0)) + around(2 * pi * (k + way * .5 * i) / 8, r, z) for i, (z, r) in enumerate(rows)], .0009, n=3)
+            sweep(p, CREAM, [Vector((0, -.020, 0)) + around(2 * pi * (k + way * .5 * i) / 8, r, z) for i, (z, r) in enumerate(rows)], .0009, n=3)
     at = Vector((.128, -.040, .0290))
     blob(p, ORANGE, at, (.029, .029, .029), n=12, rings=4)
     for turn in (0, pi / 2):
@@ -394,14 +394,13 @@ def domino_line():
         x, y = -.190 + .380 * s, .055 * sin(2 * pi * s)
         way = Vector((.380, .055 * 2 * pi * cos(2 * pi * s), 0)).normalized()
         side = Vector((-way.y, way.x, 0))
-
-        def box(colour, fore, aft, half, low, high, at=Vector((x, y, 0)), way=way, side=side):
-            skin(p, colour, [[at + way * u + side * v + Vector((0, 0, z)) for u, v in ((fore, -half), (aft, -half), (aft, half), (fore, half))] for z in (low, high)])
-        box(tones[k % 5], .0040, -.0040, .0120, 0, .048)
-        dot = BLACK if tones[k % 5] in (WHITE, YELLOW) else WHITE
-        box(dot, .0044, -.0044, .0100, .0235, .0250)
-        for z in (.012, .036):
-            box(dot, .0044, -.0044, .0022, z - .0022, z + .0022)
+        skin(p, tones[k % 5], [[Vector((x, y, z)) + way * u + side * v for u, v in ((.004, -.012), (-.004, -.012), (-.004, .012), (.004, .012))] for z in (0, .048)])
+        dot = BLACK if tones[k % 5] in (WHITE, YELLOW) else CREAM
+        for turn in (1, -1):
+            def face(u, z, at=Vector((x, y, 0)) - way * .0040 * turn, side=side * -turn):
+                return at + side * u + Vector((0, 0, z))
+            for outline in (lib.chamfered(0, .0240, .0100, .0008, .0002), lib.circle(6, .0024, 0, .012), lib.circle(6, .0024, 0, .036)):
+                worn.mark(p, dot, outline, face)
     return p
 
 
@@ -431,17 +430,16 @@ def ant_farm():
     lib.frame(p, GREEN, outer, inner, -.014, .014, plane="y")
     sand = [(-.129, .0215), (.129, .0215), (.129, .158), (.080, .164), (.030, .176), (-.030, .168), (-.080, .160), (-.129, .162)]
     prism(p, "straw", sand, -.0070, .0070, plane="y")
-    marks = []
-    for path in ([(-.060, .164), (-.066, .130), (-.040, .100), (-.060, .066)], [(-.040, .100), (.020, .092), (.060, .112)], [(.020, .092), (.030, .056), (.076, .046)]):
-        marks += [("teddy", stretch) for stretch in worn.stroke(path, .0100)]
-    for (x, z), (w, h) in (((-.062, .056), (.026, .013)), ((.080, .116), (.026, .014)), ((.086, .044), (.024, .012)), ((-.096, .110), (.018, .010))):
-        prism(p, "teddy", [(x + u, z + v) for u, v in lib.oval(10, w, h)], -.0080, .0080, plane="y")
-    for _colour, stretch in marks:
-        prism(p, "teddy", stretch, -.0078, .0078, plane="y")
+    tunnels = []
+    for path in ([(-.060, .160), (-.066, .130), (-.040, .100), (-.060, .066)], [(-.066, .130), (-.096, .110)], [(-.040, .100), (.020, .092), (.060, .112)], [(.020, .092), (.030, .056), (.076, .046)]):
+        tunnels += worn.stroke(path, .0100)
+    tunnels += [[(x + u, z + v) for u, v in lib.oval(10, w, h)] for x, z, w, h in ((-.062, .056, .026, .013), (.080, .116, .026, .014), (.086, .044, .024, .012), (-.096, .110, .018, .010))]
+    for view in ((0, -1, 0), (0, 1, 0)):
+        paint(p, "straw", [("teddy", [(x * -view[1], z) for x, z in outline]) for outline in tunnels], view=view)
     for x, z, turn in ((-.050, .112, 2.2), (.000, .0945, .1), (.026, .070, 1.3), (.084, .114, .3), (-.066, .056, 3.0), (.020, .1785, .1), (.094, .042, 2.9)):
         way = Vector((cos(turn), 0, sin(turn)))
-        for off, size in ((-.0085, .0058), (0, .0040), (.0074, .0046)):
-            hol.ball(p, BLACK, Vector((x, -.0085, z)) + way * off, size, n=5)
+        for off, size in ((-.0078, .0050), (0, .0036), (.0068, .0042)):
+            hol.ball(p, BLACK, Vector((x, -.0062, z)) + way * off, size, n=5)
     blob(p, "plant_green", (.096, 0, .164), (.026, .0068, .012), n=8, rings=2)
     sweep(p, "plant_green", [(-.100, 0, .158), (-.098, 0, .180), (-.106, 0, .196)], [.0025, .0020, .0008], n=4)
     block(p, GLASS, (-.129, -.0125, .021), (.129, -.0110, .211))
@@ -465,8 +463,9 @@ def marble_run():
         skin(p, colour, [[(x, v, z + w) for v, w in (profile if side < 0 else profile[::-1])] for x, z in ends])
         x, z = ends[0]
         block(p, colour, tuple(min(a, b) for a, b in zip((x, -.018, z - .004), (x + side * .005, .018, z + .020))), tuple(max(a, b) for a, b in zip((x, -.018, z - .004), (x + side * .005, .018, z + .020))))
-    for x, z, colour in ((-.100, .2695 - .0060, GREEN), (.040, .2010 - .0166, PINK), (-.020, .1215 - .0200, CYAN)):
-        hol.ball(p, colour, (x, 0, z), .0095, n=8)
+    for x, high, side, colour in ((-.100, .262, -1, GREEN), (.040, .186, 1, PINK), (-.020, .110, -1, CYAN)):
+        fall = .044 / .262
+        hol.ball(p, colour, (x, 0, high - fall * (.140 - side * x) + .004 + .0095 * (1 + fall ** 2) ** .5), .0095, n=8)
     for x, y, colour in ((.130, -.014, YELLOW), (.112, .002, RED), (-.060, -.020, GREEN)):
         hol.ball(p, colour, (x, y, .0235), .0095, n=8)
     return p
@@ -487,7 +486,7 @@ def desk_catapult():
     for y, z in ((-.082, .015), (.082, .015), (-.011, .110)):
         rod(p, WALNUT, (-.040, y, z), (.040, y, z), .0050, n=6)
     rod(p, CREAM, (-.036, .010, .020), (.036, .010, .020), .0085, n=8)
-    with p.part("Arm", pivot=(0, .010, .020), kind="hinge", axis="x", limit=70):
+    with p.part("Arm", pivot=(0, .010, .020), kind="hinge", axis="x", limit=54):
         sweep(p, WALNUT, [(0, .006, .018), (0, .084, .086)], .0055, n=4)
         lathe(p, WALNUT, [(.082, .0060), (.088, .0190), (.100, .0240), (.100, .0200), (.092, .0160)], centre=(0, .096), n=10)
         blob(p, WHITE, (0, .096, .109), (.0180, .0175, .0170), n=7, rings=2)

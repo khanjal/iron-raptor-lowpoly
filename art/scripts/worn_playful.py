@@ -76,6 +76,14 @@ def horned_helmet():
     return p
 
 
+def spot(p, colour, corners, size):
+    """A round raised spot of cloth on a four-sided place, its foot sunk in."""
+    a, b, c, d = corners
+    middle, side, along = (a + b + c + d) / 4, (b - a).normalized(), ((c + d) - (a + b)).normalized()
+    out = side.cross(along).normalized()
+    lib.skin(p, colour, [[middle + (side * cos(pi * k / 4) + along * sin(pi * k / 4)) * size * share + out * lift for k in range(8)] for share, lift in ((1.0, -.006), (1.0, .0025), (.6, .0060))])
+
+
 @piece("FrogHat")
 def frog_hat():
     """A soft frog: a round green cap with two big eyes on top, a wide smile and pink cheeks."""
@@ -85,17 +93,11 @@ def frog_hat():
         blob(p, GREEN, (side * .070, -.060, .140), (.042, .038, .042), n=10, rings=3)
         lib.lathe(p, WHITE, [(-.092, .030), (-.1005, .027)], centre=(side * .070, .146), axis="y", n=12)
         lib.lathe(p, BLACK, [(-.100, .0155), (-.1030, .0135)], centre=(side * .068, .146), axis="y", n=10)
-        lib.lathe(p, PINK, [(-.140, .016), (-.1600, .014)], centre=(side * .078, .036), axis="y", n=10)
+        low, high = ([Vector(q) for q in worn.ring(1.07, z)] for z in (.010, .050))
+        k = min(range(16), key=lambda j: abs(low[j].x + low[(j + 1) % 16].x - side * .156) + (low[j].y > 0))
+        spot(p, PINK, (low[k], low[(k + 1) % 16], high[(k + 1) % 16], high[k]), .015)
     lib.sweep(p, LEAF, [(.058 * u, -.1700 + .010 * abs(u) ** 2.5, .046 - .020 * cos(pi * u / 2)) for u in (-1, -.66, -.33, 0, .33, .66, 1)], .0042, n=5)
     return p
-
-
-def spot(p, colour, corners, size):
-    """A round raised spot of cloth on a four-sided place, its foot sunk in."""
-    a, b, c, d = corners
-    middle, side, along = (a + b + c + d) / 4, (b - a).normalized(), ((c + d) - (a + b)).normalized()
-    out = side.cross(along).normalized()
-    lib.skin(p, colour, [[middle + (side * cos(pi * k / 4) + along * sin(pi * k / 4)) * size * share + out * lift for k in range(8)] for share, lift in ((1.0, -.006), (1.0, .0025), (.6, .0060))])
 
 
 @piece("Toadstool")
@@ -167,7 +169,7 @@ def unicorn_horn():
     for k in range(10):
         lib.skin(p, GOLD if k % 2 else CREAM, rings[k:k + 2])
     for s in (1, -1):
-        head.ear(p, s, CREAM, PINK, ((.112, .168), (.072, .198)), (.108, .250), .014)
+        head.ear(p, s, CREAM, PINK, ((.112, .164), (.072, .194)), (.108, .250), .014)
     for x, tone in ((-.050, VIOLET), (.050, VIOLET), (-.028, "lemon"), (.028, "lemon")):
         worn.blossom(p, Vector((x, -.008, .214 - .35 * abs(x) ** 1.2)), Vector((0, -1, .45)).normalized(), .017, tone, WHITE)
     return p
@@ -235,7 +237,7 @@ def glasses_3d():
     """Cinema glasses of white card with one red and one blue lens."""
     p = Prop("GW_Glasses3D_01")
     y = head.LENS_Y
-    for side, lens in ((1, "tile_blue"), (-1, RED)):
+    for side, lens in ((1, RED), (-1, "tile_blue")):
         middle = side * (head.EYE_X - .003)
         lib.frame(p, WHITE, lib.chamfered(middle, 0, .0495, .032, .006), lib.chamfered(middle, -.001, .034, .020, .004), y - .003, y, plane="y")
         worn.flat(p, lens, lib.chamfered(middle, -.001, .035, .021, .004), y - .0008, .0014)
@@ -290,7 +292,7 @@ def block_shades():
 
 @piece("DiveMask")
 def dive_mask():
-    """A diving mask with one wide window, a soft skirt, a strap and a snorkel on the left."""
+    """A diving mask with one wide window, a soft skirt, a pocket for the nose, a strap and a snorkel on the left that bends round to the mouth."""
     p = Prop("GW_DiveMask_01")
     y = head.LENS_Y
     half = [(.018, -.014), (.030, -.026), (.070, -.026), (.088, -.004), (.086, .030), (.060, .042)]
@@ -302,8 +304,10 @@ def dive_mask():
         lib.sweep(p, RUBBER, [(side * .086, y + .004, .008), (side * .118, .040, .008), (side * .133, .130, .008), (side * .100, .245, .012), (0, .272, .014)], .0060, n=4)
     lib.sweep(p, YELLOW, [(.134, .030, -.055), (.146, .034, .000), (.152, .048, .090), (.152, .062, .200), (.146, .070, .250)], .0110, n=8)
     lib.sweep(p, BERRY, [(.1522, .0625, .204), (.1460, .0702, .252)], .0125, n=8)
-    lib.sweep(p, RUBBER, [(.134, .030, -.053), (.116, -.014, -.084), (.066, -.040, -.090)], [.0110, .0095, .0080], n=7)
-    lib.rod(p, RUBBER, (.126, .040, .008), (.147, .040, .012), .0070, n=6)
+    lib.sweep(p, RUBBER, [(.134, .030, -.053), (.114, -.018, -.086), (.066, -.050, -.096), (.006, -.056, -.092)], [.0110, .0095, .0090, .0110], n=7)
+    lib.rod(p, RUBBER, (.112, .040, .008), (.147, .040, .012), .0070, n=6)
+    lib.skin(p, RUBBER, [[(x * w, y - out * (1 if abs(x) < .6 else .35), z) for x in (-1, -.45, .45, 1)] + [(w * .6, y + .010, z), (-w * .6, y + .010, z)]
+                         for z, w, out in ((-.062, .014, .022), (-.054, .025, .044), (-.034, .028, .050), (-.014, .022, .034), (-.004, .018, .024))])
     return p
 
 
@@ -339,7 +343,7 @@ def turtle_shell():
     for a, (low, high) in enumerate(zip(rings, rings[1:])):
         for k in range(n):
             after = (k + 1) % n
-            plate = MOSS if (k // 2 + a) % 2 else LEAF
+            plate = MOSS if (min((k - 2) % n, (2 - k) % n) + a) % 2 else LEAF
             hol.facet(p, plate if a > 2 else CREAM, (low[k], high[k], high[after], low[after]))
     hol.facet(p, MOSS, rings[-1][::-1])
     hol.facet(p, CREAM, rings[0])
@@ -369,7 +373,7 @@ def dragon_wings():
 def parrot():
     """A parrot sitting on the left shoulder: red, with blue and yellow wings, a white cheek and a hooked beak."""
     p = Prop("GW_Parrot_01")
-    x, y, low = .242, -.085, .020
+    x, y, low = .242, -.085, .012
     trunk = ((.010, .016, .016, .024), (.030, .030, .032, .016), (.070, .034, .036, .006), (.108, .026, .028, -.004), (.122, .024, .025, -.010), (.146, .027, .030, -.014), (.168, .020, .022, -.012),
              (.176, .008, .009, -.010))
     lib.skin(p, RED, [[(x + w * cos(2 * pi * k / 8), y + off + d * sin(2 * pi * k / 8), low + z) for k in range(8)] for z, w, d, off in trunk])
@@ -380,7 +384,7 @@ def parrot():
             lib.prism(p, tone, wing, a, b, plane="x")
         lib.lathe(p, WHITE, [(x + side * .018, .0125), (x + side * .0275, .0100)], centre=(y - .024, low + .148), axis="x", n=8)
         lib.lathe(p, BLACK, [(x + side * .026, .0042), (x + side * .0292, .0034)], centre=(y - .025, low + .150), axis="x", n=6)
-        lib.sweep(p, GOLDEN, [(x + side * .013, y + .010, low + .018), (x + side * .014, y + .002, low - .006), (x + side * .014, y - .022, low - .010)], .0042, n=5)
+        lib.sweep(p, GOLDEN, [(x + side * .013, y + .010, low + .018), (x + side * .014, y + .002, low - .020), (x + side * .014, y - .022, low - .024)], .0042, n=5)
     lib.sweep(p, BONE, [(x, y - .034, low + .152), (x, y - .058, low + .144), (x, y - .060, low + .124)], [.0140, .0095, .0010], n=6)
     for dx, tone, long in ((-.010, BLUE, .120), (.010, BLUE, .120), (0, RED, .150)):
         rings = []

@@ -27,14 +27,14 @@ As in `future-things.md`: at most 1,600 triangles, origin on the floor under the
 | `GD_DiscoBall_01` | 199 x 164 x 256 | mirror squares | foot, bent arm; `Ball` (spins about Z): ball in squares of silver and colored light, cap, wire |
 | `GD_ChessSet_01` | 340 x 340 x 107 | a game half played | board with 64 squares, ten men on each side |
 | `GD_CrystalBall_01` | 154 x 162 x 190 | a glass ball on claws | gold foot, three claws, ball, three wisps of mist, a star |
-| `GD_AnswerBall_01` | 110 x 114 x 116 | a triangle in a round window | ring, black ball, window with a white rim, blue triangle |
+| `GD_AnswerBall_01` | 110 x 114 x 116 | a triangle in a round window | ring, black ball, flat window with a white rim, blue triangle |
 | `GD_MusicBox_01` | 167 x 119 x 168 | a dancer before a mirror | box on four feet, lid with a mirror, stage, key at the side; `Dancer` (spins about Z): one leg up, arms over her head |
 | `GD_DeskHoop_01` | 248 x 129 x 321 | board, ring and net | foot, pole, board with its lines, ring on a bracket, net of crossed cords, ball with seams beside it |
 | `GD_DominoLine_01` | 402 x 134 x 48 | a row set up in a bend | fourteen dominoes in five colors, a line and two dots on each side |
 | `GD_FidgetSpinner_01` | 76 x 70 x 15 | three round arms | two caps; `Arms` (spin about Z): hub, three rings with bearings |
-| `GD_AntFarm_01` | 280 x 90 x 222 | tunnels behind glass | frame on two feet, sand, five rooms and the tunnels between them, seven ants, bush and grass, two panes |
+| `GD_AntFarm_01` | 280 x 90 x 222 | tunnels behind glass | frame on two feet, sand, four rooms and the tunnels to them, seven ants, bush and grass, two panes |
 | `GD_MarbleRun_01` | 320 x 100 x 300 | three tracks that zigzag | tray with a rim, two posts, three sloping tracks with a stop at the high end, three marbles on them and three in the tray |
-| `GD_DeskCatapult_01` | 179 x 209 x 126 | an arm with a spoon | frame on four wheels, two uprights with braces, roller; `Arm` (hinge about X, 70 degrees): arm, spoon, ball of paper; two more balls beside it |
+| `GD_DeskCatapult_01` | 179 x 209 x 126 | an arm with a spoon | frame on four wheels, two uprights with braces, roller; `Arm` (hinge about X, 54 degrees, to the bar between the uprights): arm, spoon, ball of paper; two more balls beside it |
 
 ## Where a hand goes
 

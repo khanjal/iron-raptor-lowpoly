@@ -15,6 +15,7 @@ import worn_forms as forms
 
 from tests import touching
 from tests import glbrig
+from tests.glbflicker import flicker
 from tests import test_flush_marks as flush
 from tools import paints
 
@@ -47,6 +48,7 @@ MARKS = {"GW_NameTag_01": "label_white metal_dark", "GW_Lanyard_01": "teddy meta
 MIRRORED = ("GW_FlatCap_01", "GW_SunHat_01", "GW_BaseballCap_01", "GW_Fedora_01", "GW_BucketHat_01", "GW_TopHat_01",
             "GW_PillboxHat_01", "GW_Boater_01", "GW_BowlerHat_01")
 
+SETS = [aid for group in ("worn_fifties", "worn_future", "worn_playful") for aid in catalog_worn.BUILD_WORN[group]["ids"]]
 SHOULDER = ("GW_ShoulderDrone_01", "GW_Parrot_01")                  # beside the head, over any chair
 SEPARATE = {"GW_GlowBangles_01"}                                    # worn as several rings
 
@@ -164,9 +166,13 @@ class Worn(unittest.TestCase):
                 self.assertAlmostEqual(much, sides[1][swatch], delta=much * .02, msg=f"{aid} {swatch}")
 
     def test_the_sets_hold_together(self):
-        for aid in (a for group in ("worn_fifties", "worn_future") for a in catalog_worn.BUILD_WORN[group]["ids"] if a not in SEPARATE):
+        for aid in (a for a in SETS if a not in SEPARATE):
             parts = touching.split("", [corners for _swatch, corners in flush.triangles(ROOT / "site" / "models" / f"{aid}.glb")])
             self.assertEqual(len(touching.groups(parts)), 1, aid)
+
+    def test_nothing_in_the_sets_flickers(self):
+        for aid in SETS:
+            self.assertEqual(flicker(flush.triangles(ROOT / "site" / "models" / f"{aid}.glb")), [], aid)
 
     def test_what_sits_on_a_shoulder_keeps_clear_of_every_head(self):
         near = min(p[0] for aid in SHOULDER for p in self.models[aid][0])

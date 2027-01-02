@@ -59697,13 +59697,13 @@
     },
     {
      "part": "Left lens",
-     "swatch": 71,
-     "hex": "#7FB3C8"
+     "swatch": 13,
+     "hex": "#B8443B"
     },
     {
      "part": "Right lens",
-     "swatch": 13,
-     "hex": "#B8443B"
+     "swatch": 71,
+     "hex": "#7FB3C8"
     }
    ],
    "paints": [
@@ -59717,8 +59717,8 @@
      "hex": "#1B1B1E",
      "swap": {
       "6": "#1B1B1E",
-      "71": "#7FB3C8",
-      "13": "#B8443B"
+      "13": "#B8443B",
+      "71": "#7FB3C8"
      }
     },
     {
@@ -59726,8 +59726,8 @@
      "hex": "#E0B83A",
      "swap": {
       "6": "#E0B83A",
-      "71": "#7FB3C8",
-      "13": "#B8443B"
+      "13": "#B8443B",
+      "71": "#7FB3C8"
      }
     }
    ],
@@ -60268,11 +60268,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 470,
+   "triangles": 540,
    "size": [
     0.301,
-    0.352,
-    0.323
+    0.359,
+    0.344
    ],
    "glb": "models/GW_DiveMask_01.glb",
    "thumb": "thumbs/GW_DiveMask_01.png",
@@ -61555,7 +61555,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 778,
+   "triangles": 794,
    "size": [
     0.3,
     0.204,
@@ -76799,7 +76799,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 1292,
+   "triangles": 1532,
    "size": [
     0.28,
     0.222,
@@ -77433,6 +77433,11 @@
      "hex": "#B98CFF"
     },
     {
+     "part": "Globe",
+     "swatch": 155,
+     "hex": "#8660C8"
+    },
+    {
      "part": "Star",
      "swatch": 151,
      "hex": "#E6FFFB"
@@ -77454,6 +77459,7 @@
      "hex": "#6FE8E0",
      "swap": {
       "152": "#6FE8E0",
+      "155": "#4FD6D0",
       "27": "#A9B4BC"
      }
     },
@@ -77462,6 +77468,7 @@
      "hex": "#FFB938",
      "swap": {
       "152": "#FFB938",
+      "155": "#BFE0EC",
       "27": "#6B4A2E"
      }
     },
@@ -77470,6 +77477,7 @@
      "hex": "#5DF28A",
      "swap": {
       "152": "#5DF28A",
+      "155": "#3E8F55",
       "27": "#1B1B1E"
      }
     }
@@ -78496,11 +78504,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 612,
+   "triangles": 580,
    "size": [
-    0.11,
+    0.112,
     0.116,
-    0.114
+    0.106
    ],
    "glb": "models/GD_AnswerBall_01.glb",
    "thumb": "thumbs/GD_AnswerBall_01.png",
@@ -78593,7 +78601,7 @@
       0.02,
       -0.01
      ],
-     "limit": 70,
+     "limit": 54,
      "rest": 0.0,
      "label": "Arm",
      "short": "Arm",
@@ -78720,7 +78728,9 @@
    "name": "Line of dominoes",
    "type": "decor/desk/toy",
    "tags": [
+    "black-and-white",
     "colorful",
+    "dark",
     "desk",
     "dominoes",
     "five-colors",
@@ -78728,15 +78738,13 @@
     "game",
     "joke",
     "new",
-    "pastel",
     "playful",
     "row",
-    "toy",
-    "white"
+    "toy"
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 672,
+   "triangles": 560,
    "size": [
     0.402,
     0.048,
@@ -78781,25 +78789,25 @@
      "swap": {}
     },
     {
-     "name": "White",
-     "hex": "#E6E2D6",
+     "name": "Black and white",
+     "hex": "#1B1B1E",
      "swap": {
-      "123": "#E6E2D6",
+      "123": "#1B1B1E",
       "6": "#E6E2D6",
-      "103": "#E6E2D6",
+      "103": "#1B1B1E",
       "42": "#E6E2D6",
-      "116": "#E6E2D6"
+      "116": "#1B1B1E"
      }
     },
     {
-     "name": "Pastel",
-     "hex": "#D9A0A8",
+     "name": "Dark",
+     "hex": "#8A2E2E",
      "swap": {
-      "123": "#D9A0A8",
-      "6": "#EBDDB5",
-      "103": "#7FB3C8",
-      "42": "#F2DC3C",
-      "116": "#7FA98A"
+      "123": "#8A2E2E",
+      "6": "#E6E2D6",
+      "103": "#2B3A55",
+      "42": "#D9A441",
+      "116": "#2F5A3A"
      }
     }
    ]
@@ -79004,8 +79012,8 @@
    "interactive": false,
    "triangles": 1164,
    "size": [
-    0.374,
-    0.307,
+    0.385,
+    0.306,
     0.299
    ],
    "glb": "models/GD_MagicHat_01.glb",
@@ -79020,7 +79028,7 @@
      "hex": "#1B1B1E"
     },
     {
-     "part": "Lining",
+     "part": "Lining and band",
      "swatch": 123,
      "hex": "#C8243A"
     },
@@ -81968,7 +81976,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 1046,
+   "triangles": 1004,
    "size": [
     0.42,
     0.336,
