@@ -221,7 +221,7 @@ _fifties("face", "GW_GlassesReading_01", "Half-moon reading glasses", "glasses",
 _fifties("hang", "GW_SilkScarf_01", "Silk neck scarf", "scarf", "scarf silk neckerchief knot flight blue white", "Blue, white tips", {"Silk": "label_blue", "Tips": "paint_white"},
          (("Red", ("berry_red", "paint_white")), ("Gold", ("fabric_mustard", "navy"))))
 _fifties("hang", "GW_BoloTie_01", "Bolo tie", "bolo-tie", "bolo tie cord western silver turquoise", "Black and turquoise",
-         {"Cord": "black", "Stone": "trailer_teal", "Clasp and tips": "metal_galv"},
+         {"Cord": "black", "Clasp stone": "trailer_teal", "Clasp and tips": "metal_galv"},
          (("Brown and red", ("leather_brown", "berry_red", "gold")), ("White", ("linen", "navy", "metal_galv"))))
 _fifties("chest", "GW_Carnation_01", "Buttonhole carnation", "buttonhole-flower", "flower carnation buttonhole boutonniere wedding party red", "Red",
          {"Petals": "cloth_red", "Inner petals": "berry_red"}, (("White", ("paint_white", "cream")), ("Pink", ("fabric_pink", "pink"))))
