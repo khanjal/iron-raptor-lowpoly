@@ -34,10 +34,12 @@ MICE = {
     "GO_Mouse_Vertical_01": (7, ANYWHERE),
 }
 ON_THE_MAT = 0.0045                                            # metres: what is lower is the desk mat under the mouse
-SEAT = re.compile(r"/seating|/(chair|bench|couch|sofa)$")
-# Seats without a back, or with one all the way round. A new one that is taller than LOW goes in here.
-NO_BACK = {"GH_BarStool_01", "RS_DinerStool_01", "RS_Booth_02", "RS_Booth_04"}
-LOW = 0.55                                                     # metres: most seats lower than this are stools, benches without a back and poufs
+SEAT = re.compile(r"/seating|(chair|bench|stool|couch|sofa|toilet)$")
+# Seats without a back, with one all the way round or on both sides, and a workbench. A new one goes in here.
+NO_BACK = set("""
+    CP_CampStool_01 CP_LogBench_01 CP_LogBench_02 GH_BarStool_01 GH_Bench_01 GH_Pouf_01 GR_Bench_Backless_01 GT_Stool_01 RS_BoothSet_01 RS_Booth_02
+    RS_Booth_04 RS_DinerStool_01 RS_WaitBench_01 SL_HallBench_02 SL_LabBench_01 SL_LabStool_01 SL_LockerBench_01 SL_PianoStool_01
+""".split())
 
 
 def read_glb(path):
@@ -91,17 +93,16 @@ class OpensTowardUser(unittest.TestCase):
                          if left < p[0] < right and back < p[2] < front and p[1] > ON_THE_MAT]
                 body = [z for _swatch, z in found]
                 wheels = [z for swatch, z in found if swatch == wheel]
+                self.assertTrue(wheels, "no wheel where the mouse should be")
                 self.assertLess(max(body) - min(body), 0.13, "more than the mouse is measured")
                 self.assertLess(sum(wheels) / len(wheels), (min(body) + max(body)) / 2, "the wheel is under the palm")
 
     def test_a_seat_has_its_back_behind_whoever_sits_on_it(self):
         assets = json.loads((ROOT / "site/manifest.json").read_text(encoding="utf-8"))["assets"]
-        for aid in (a["id"] for a in assets if SEAT.search(a["type"]) and not a["rigged"]):
+        for aid in (a["id"] for a in assets if SEAT.search(a["type"]) and not a["rigged"] and a["id"] not in NO_BACK):
             with self.subTest(model=aid):
                 points = [p for _swatch, tri in triangles(ROOT / "site/models" / f"{aid}.glb") for p in tri]
                 top = max(y for _x, y, _z in points)
-                if top < LOW or aid in NO_BACK:
-                    continue
                 deep = [z for _x, _y, z in points]
                 back = [z for _x, y, z in points if y > top * 0.8]
                 self.assertLess(sum(back) / len(back), (min(deep) + max(deep)) / 2, "the back is in front")
