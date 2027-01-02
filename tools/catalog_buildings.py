@@ -97,6 +97,21 @@ CHICAGO = (
     ("GB_CourtyardFlats_01", "Courtyard apartment building", "apartments", "1920s flats garden court brick home", "log", ("Red", "Tan", "Brown")),
     ("GB_GrandTheater_01", "Movie palace with tall sign", "theater", "1920s cinema movie marquee neon sign lights", "cream", ("White", "Tan", "Pink")),
 )
+CHICAGO_RIVER = (                                                      # for real corners: docs/assets/briefs/chicago-corners.md
+    ("GB_WhiteOfficeWing_01", "White office building with footbridges", "office", "1920s terracotta river skyscraper bridge", "enamel_white", ("Cream", "Gray")),
+    ("GB_ButtressTower_01", "Stone tower with buttressed crown", "tower", "1920s gothic buttress crown skyscraper limestone", "linen", ("White", "Gray", "Tan")),
+    ("GB_TurretTower_01", "Cream tower with turrets and dome", "tower", "1920s terracotta turret dome river skyscraper", "cream", ("White", "Tan", "Gray")),
+    ("GB_GreenGoldTower_01", "Dark green tower with gold top", "tower", "1920s art-deco gold green skyscraper", "roof_green", ("Dark", "Gray", "Brown")),
+)
+CHICAGO_LOOP = (
+    ("GB_BoardTower_01", "Stone exchange with copper roof", "tower", "1930s art-deco exchange clock skyscraper limestone", "stucco", ("White", "Gray", "Tan")),
+    ("GB_RedCourtBlock_01", "Red office block round a court", "office", "1880s brick arches turret court", "rust", ("Red", "Brown", "Tan", "Gray")),
+    ("GB_ColumnBank_01", "Gray bank with six columns", "bank", "1920s columns classical money", "concrete", ("White", "Cream", "Tan")),
+    ("GB_GrandStore_01", "Department store with corner clock", "department-store", "1900s shop granite clock columns", "siding_grey", ("White", "Tan", "Brown")),
+    ("GB_SlantTower_01", "White banded tower with slanting roof", "tower", "1980s office skyscraper diamond slant park", "paint_white", ("Gray", "Dark")),
+    ("GB_ChevronTower_01", "Gray tower with gables and spire", "tower", "1990s office skyscraper chevron spire park", "siding_grey", ("White", "Dark", "Tan")),
+    ("GB_WhiteShaft_01", "Plain white tower", "tower", "1970s office skyscraper tall stripes park", "enamel_white", ("Gray", "Cream")),
+)
 TOKYO = (
     ("GB_PencilBuilding_01", "Pencil building with blade signs", "office", "narrow signs bars neon", "office_grey", ("White", "Tan", "Dark")),
     ("GB_TokyoArcade_01", "Station-front building of shops and restaurants", "arcade", "signs screen neon shops restaurants", "porcelain", ("Gray", "Dark")),
@@ -121,7 +136,7 @@ PARIS = (
 )
 PLACES = (("city", "city usa", CITY), ("main-street", "town main-street usa", STREET), ("town", "town lod background usa", HOUSES),
           ("new-york", "city new-york usa", NEW_YORK), ("new-york", "city new-york usa landmark", NEW_YORK_SQUARES + NEW_YORK_PARK), ("san-francisco", "city san-francisco usa", SAN_FRANCISCO),
-          ("las-vegas", "city las-vegas usa desert", LAS_VEGAS), ("chicago", "city chicago usa", CHICAGO), ("tokyo", "city tokyo japan asia", TOKYO), ("london", "city london england europe", LONDON),
+          ("las-vegas", "city las-vegas usa desert", LAS_VEGAS), ("chicago", "city chicago usa", CHICAGO), ("chicago", "city chicago usa landmark", CHICAGO_RIVER + CHICAGO_LOOP), ("tokyo", "city tokyo japan asia", TOKYO), ("london", "city london england europe", LONDON),
           ("paris", "city paris france europe", PARIS))
 
 ASSETS_BUILDINGS = {aid: {"name": name, "type": f"building/{place}/{kind}", "tags": f"new building exterior shell {where} {words}", "group": None}
@@ -132,5 +147,5 @@ PAINTS_BUILDINGS = {aid: {"base": "As built", "parts": {"Walls": wall, **({"Wind
                     for _, _, rows in PLACES for aid, _, _, _, wall, tints in rows}
 BUILD_BUILDINGS = {script: {"script": f"{script}.py", "ids": [row[0] for rows in groups for row in rows]}
                    for script, groups in (("city_blocks", (CITY,)), ("town_street", (STREET, HOUSES)),
-                                          ("city_types", (NEW_YORK, SAN_FRANCISCO, LAS_VEGAS)), ("city_chicago", (CHICAGO,)), ("city_abroad", (TOKYO, LONDON, PARIS)),
+                                          ("city_types", (NEW_YORK, SAN_FRANCISCO, LAS_VEGAS)), ("city_chicago", (CHICAGO,)), ("chicago_river", (CHICAGO_RIVER,)), ("chicago_loop", (CHICAGO_LOOP,)), ("city_abroad", (TOKYO, LONDON, PARIS)),
                                           ("ny_squares", (NEW_YORK_SQUARES,)), ("ny_park_midtown", (NEW_YORK_PARK,)))}
