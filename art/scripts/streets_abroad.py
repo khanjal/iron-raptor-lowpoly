@@ -174,7 +174,7 @@ def kei_van():
          ((-1.67, 0.94, 0.66), (-1.5, 1.0, 0.72), (1.6, 1.0, 0.73), (1.67, 0.98, 0.71)), 0.6)
     cabin(p, WHITE, ((-1.56, 1.02, 0.69, 0.67, "glass"), (-1.12, 1.82, 0.7, 0.62, "window"), (-0.52, 1.89, 0.71, 0.63, "post"), (-0.42, 1.89, 0.71, 0.63, "window"),
                      (0.5, 1.89, 0.71, 0.63, "post"), (0.6, 1.89, 0.71, 0.63, "window"), (1.5, 1.87, 0.71, 0.63, "post"), (1.64, 1.84, 0.7, 0.62, "post")), 1.0)
-    p.box("glass", (0, 1.66, 1.42), (1.1, 0.06, 0.56))
+    p.box("glass", (0, 1.64, 1.42), (1.1, 0.04, 0.56))
     for y in (-1.67, 1.67):
         p.box(DARK, (0, y, 0.4), (1.36, 0.06, 0.18))
     lamps(p, LAMP, -1.68, 0.72, 0.5, (0.26, 0.2))
@@ -275,11 +275,11 @@ def pillar_box():
     p = lib.Prop("GR_PillarBoxFar_01")
     lib.lathe(p, BLACK, [(0.0, 0.25), (0.24, 0.25), (0.28, 0.23)], n=12, phase=pi / 12)
     lib.lathe(p, RED, [(0.26, 0.225), (1.36, 0.225), (1.38, 0.27), (1.46, 0.28), (1.52, 0.22), (1.58, 0.08), (1.6, 0.0)], n=12, phase=pi / 12)
-    lib.block(p, RED, (-0.16, -0.26, 1.12), (0.16, -0.18, 1.3))
+    lib.block(p, RED, (-0.16, -0.26, 1.12), (0.16, -0.14, 1.3))
     lib.block(p, BLACK, (-0.13, -0.268, 1.17), (0.13, -0.24, 1.22))
-    lib.block(p, "label_white", (-0.075, -0.235, 0.84), (0.075, -0.2, 1.04))
+    lib.block(p, "label_white", (-0.06, -0.226, 0.82), (0.06, -0.2, 1.02))
     for z in (0.34, 1.08):                                                   # the edges of its door
-        lib.block(p, BLACK, (-0.14, -0.226, z), (0.14, -0.15, z + 0.012))
+        lib.sweep(p, BLACK, [(0.226 * cos(a), 0.226 * sin(a), z) for a in (pi * k / 12 for k in (-9, -7, -5, -3))], 0.008, n=3)
     return p
 
 
@@ -287,7 +287,7 @@ def pillar_box():
 def vending_machines():
     """Two drink machines side by side, one red and one white: a lit window of bottles over the buttons, and the slot they drop into."""
     p = lib.Prop("GR_VendingMachinesFar_01")
-    drinks = (("label_red", "tractor_green", "food_orange", "truck_blue", "paint_yellow"), ("tractor_green", "glass_brown", "label_blue", "label_red", "leaf_dark"))
+    drinks = (("cloth_red", "tractor_green", "food_orange", "truck_blue", "paint_yellow"), ("tractor_green", "glass_brown", "label_blue", "cloth_red", "leaf_dark"))
     for k, paint in enumerate((RED, WHITE)):
         x = (k - 0.5) * 1.04
         block = Block(p, rect(1.0, 0.73, x))

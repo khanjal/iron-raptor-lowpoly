@@ -33,7 +33,7 @@ Front +Z (glTF), origin on the ground in the middle, one mesh, nothing moves. Th
 | GR_NewsKioskFar_01 | 3.90 x 4.07 x 2.60 | 384 | eight-sided body, open counter with magazines, lit poster on each end, eave, long dome, finial |
 | GR_PosterColumnFar_01 | 1.90 x 6.20 x 1.90 | 442 | foot, drum with two rows of six posters, strips between them, eave, dome, spike |
 | GR_StreetLamp_ParisFar_01 | 0.72 x 5.00 x 0.57 | 310 | stepped foot, post with collars, ladder bar, four-sided lantern, crown |
-| GR_PillarBoxFar_01 | 0.54 x 1.60 x 0.54 | 270 | foot, drum, mouth under a hood, plate with times, door lines, cap |
+| GR_PillarBoxFar_01 | 0.54 x 1.60 x 0.54 | 286 | foot, drum, mouth under a hood, plate with times, door lines, cap |
 | RS_PhoneBoxRedFar_01 | 0.93 x 2.50 x 0.93 | 484 | plinth, three glazed sides of eight rows, plain back, lit sign on each side, dome |
 | GR_VendingMachinesFar_01 | 2.04 x 1.83 x 0.73 | 240 | a red and a white machine; three rows of five bottles, button strip, slot |
 | GR_UtilityPoleFar_01 | 1.90 x 12.00 x 1.70 | 472 | tapering pole, striped guard, bolts, lamp on an arm, box, transformer on brackets, two arms with insulators |
@@ -46,7 +46,7 @@ Front +Z (glTF), origin on the ground in the middle, one mesh, nothing moves. Th
 - **Lights**: head lamps, roof signs, the lantern, the kiosk's posters and the clock tower's top lantern are `glow_warm` or `glow_amber`; rear lamps and the mast's tip `glow_red`; the dials, the phone box's sign, the drink machines' windows and the pole's lamp `glow_white`.
 - **Flat walls**: a bus, a phone box or a machine is panelled in one plane, each color ending where the next begins, which costs 2 triangles a pane.
 - **Lattice**: three-sided bars without ends, which are inside the bars they meet. On the two inner faces of each leg there is one slanting bar a storey in place of a cross.
-- **Dropped**: routes, number plates, names, crests and ciphers, brands on the bottles and posters, wires, the inside of everything, lifts and stairs of the towers, the hole in the middle of the iron tower's floors.
+- **Dropped**: the London bus's third door at the back, routes, number plates, names, crests and ciphers, brands on the bottles and posters, wires, the inside of everything, lifts and stairs of the towers, the hole in the middle of the iron tower's floors.
 
 Low-poly references: none was looked at.
 

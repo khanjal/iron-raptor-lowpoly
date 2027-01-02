@@ -83,11 +83,15 @@ class StreetsAbroad(unittest.TestCase):
                 self.assertEqual(doors(aid, -side), 0)
 
     def test_people_can_use_them(self):
-        """Nothing stands in the way in front of the kiosk's counter, the machines or the phone box, and the counter is at a hand's height."""
-        for aid, near in ((KIOSK, 1.3), (MACHINES, 0.4), (BOX, 0.5)):
-            self.assertFalse(inside(self.tris[aid], (-0.5, 0.25, near), (0.5, 2.0, near + 0.8)), aid)
-        counter = inside(self.tris[KIOSK], (-1.0, 0.85, 1.0), (1.0, 1.02, 1.3))
-        self.assertAlmostEqual(max(y for _, y, _ in counter), 1.0, delta=0.03)
+        """The kiosk's counter is at a hand's height and open above, the phone box has its glass in front and its back closed, and the machines'
+        lit window and slot are in front."""
+        kiosk = self.tris[KIOSK]
+        self.assertAlmostEqual(max(y for _, y, _ in inside(kiosk, (-1.0, 0.85, 1.2), (1.0, 1.02, 1.3))), 1.0, delta=0.03)
+        self.assertFalse(inside(kiosk, (-1.0, 1.1, 0.55), (1.0, 2.15, 1.25)))
+        for aid, swatch, wall in ((BOX, "screen", 0.44), (MACHINES, "glow_white", 0.365), (MACHINES, "black", 0.365)):
+            sheets = {round(tri[0][2], 3) for paint, tri in self.tris[aid] if paint == SWATCHES.index(swatch) and len({round(z, 3) for *_, z in tri}) == 1}
+            self.assertIn(wall, sheets, f"{aid}: {swatch}")
+            self.assertNotIn(-wall, sheets, f"{aid}: {swatch}")
 
     def test_a_dial_on_every_side_of_the_clock_tower(self):
         dials = [tri for swatch, tri in self.tris[CLOCK] if swatch == BRIGHT]
