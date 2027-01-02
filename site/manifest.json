@@ -241345,6 +241345,735 @@
    ]
   },
   {
+   "id": "GV_PropLiner_FiftiesFar_01",
+   "name": "Propeller airliner, 1950s, distant",
+   "type": "vehicles/air/airliner",
+   "tags": [
+    "1950s",
+    "aircraft",
+    "background",
+    "blue",
+    "classic",
+    "distant",
+    "fifties",
+    "flying",
+    "four-engined",
+    "green",
+    "lod",
+    "navy",
+    "new",
+    "passengers",
+    "plane",
+    "red",
+    "retro",
+    "sky"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1157,
+   "size": [
+    36.66,
+    9.696,
+    33.2
+   ],
+   "glb": "models/GV_PropLiner_FiftiesFar_01.glb",
+   "thumb": "thumbs/GV_PropLiner_FiftiesFar_01.png",
+   "parts": {
+    "Prop_InL": {
+     "kind": "spin",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      5.1,
+      1.06,
+      7.52
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Left prop in",
+     "short": "Left prop in",
+     "group": "Other"
+    },
+    "Prop_InR": {
+     "kind": "spin",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      -5.1,
+      1.06,
+      7.52
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Right prop in",
+     "short": "Right prop in",
+     "group": "Other"
+    },
+    "Prop_OutL": {
+     "kind": "spin",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      10.0,
+      1.4,
+      6.72
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Left prop out",
+     "short": "Left prop out",
+     "group": "Other"
+    },
+    "Prop_OutR": {
+     "kind": "spin",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      -10.0,
+      1.4,
+      6.72
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Right prop out",
+     "short": "Right prop out",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GV_PropLiner_Fifties_01"
+   ],
+   "interactions": "models/GV_PropLiner_FiftiesFar_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Line and tail",
+     "swatch": 102,
+     "hex": "#C0392B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#C0392B",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "102": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {
+      "102": "#3F5F46"
+     }
+    },
+    {
+     "name": "Navy",
+     "hex": "#2B3A55",
+     "swap": {
+      "102": "#2B3A55"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_PropLiner_Fifties_01",
+   "name": "Propeller airliner, 1950s",
+   "type": "vehicles/air/airliner",
+   "tags": [
+    "1950s",
+    "aircraft",
+    "blue",
+    "classic",
+    "fifties",
+    "flying",
+    "four-engined",
+    "green",
+    "navy",
+    "new",
+    "passengers",
+    "plane",
+    "red",
+    "retro",
+    "sky"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 3127,
+   "size": [
+    36.66,
+    9.696,
+    33.2
+   ],
+   "glb": "models/GV_PropLiner_Fifties_01.glb",
+   "thumb": "thumbs/GV_PropLiner_Fifties_01.png",
+   "parts": {
+    "Prop_InL": {
+     "kind": "spin",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      5.1,
+      1.06,
+      7.52
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Left prop in",
+     "short": "Left prop in",
+     "group": "Other"
+    },
+    "Prop_InR": {
+     "kind": "spin",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      -5.1,
+      1.06,
+      7.52
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Right prop in",
+     "short": "Right prop in",
+     "group": "Other"
+    },
+    "Prop_OutL": {
+     "kind": "spin",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      10.0,
+      1.4,
+      6.72
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Left prop out",
+     "short": "Left prop out",
+     "group": "Other"
+    },
+    "Prop_OutR": {
+     "kind": "spin",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      -10.0,
+      1.4,
+      6.72
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Right prop out",
+     "short": "Right prop out",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GV_PropLiner_FiftiesFar_01"
+   ],
+   "interactions": "models/GV_PropLiner_Fifties_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Line and tail",
+     "swatch": 102,
+     "hex": "#C0392B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#C0392B",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "102": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {
+      "102": "#3F5F46"
+     }
+    },
+    {
+     "name": "Navy",
+     "hex": "#2B3A55",
+     "swap": {
+      "102": "#2B3A55"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_Airship_NeonFar_01",
+   "name": "Airship with lit panels, neon future, distant",
+   "type": "vehicles/air/airship",
+   "tags": [
+    "aircraft",
+    "background",
+    "cruise",
+    "cyberpunk",
+    "dark",
+    "deck",
+    "distant",
+    "fans",
+    "flying",
+    "future",
+    "futuristic",
+    "glowing",
+    "gray",
+    "grey",
+    "lod",
+    "navy",
+    "neon",
+    "new",
+    "sci-fi",
+    "sky"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 836,
+   "size": [
+    24.816,
+    18.3,
+    62.12
+   ],
+   "glb": "models/GV_Airship_NeonFar_01.glb",
+   "thumb": "thumbs/GV_Airship_NeonFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_Airship_Neon_01"
+   ],
+   "paintable": [
+    {
+     "part": "Hull and fins",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Dark",
+     "hex": "#3A3F4A",
+     "swap": {}
+    },
+    {
+     "name": "Navy",
+     "hex": "#2B3A55",
+     "swap": {
+      "84": "#2B3A55"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "84": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_Airship_Neon_01",
+   "name": "Airship with lit panels, neon future",
+   "type": "vehicles/air/airship",
+   "tags": [
+    "aircraft",
+    "cruise",
+    "cyberpunk",
+    "dark",
+    "deck",
+    "fans",
+    "flying",
+    "future",
+    "futuristic",
+    "glowing",
+    "gray",
+    "grey",
+    "navy",
+    "neon",
+    "new",
+    "sci-fi",
+    "sky"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 2434,
+   "size": [
+    24.843,
+    18.3,
+    62.12
+   ],
+   "glb": "models/GV_Airship_Neon_01.glb",
+   "thumb": "thumbs/GV_Airship_Neon_01.png",
+   "parts": {
+    "Pod_FL": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      10.2,
+      7.2,
+      13.5
+     ],
+     "limit": 70.0,
+     "rest": 0.0,
+     "label": "Front left pod",
+     "short": "Front left pod",
+     "group": "Other"
+    },
+    "Pod_FR": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -10.2,
+      7.2,
+      13.5
+     ],
+     "limit": 70.0,
+     "rest": 0.0,
+     "label": "Front right pod",
+     "short": "Front right pod",
+     "group": "Other"
+    },
+    "Pod_RL": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      10.2,
+      7.2,
+      -12.5
+     ],
+     "limit": 70.0,
+     "rest": 0.0,
+     "label": "Rear left pod",
+     "short": "Rear left pod",
+     "group": "Other"
+    },
+    "Pod_RR": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -10.2,
+      7.2,
+      -12.5
+     ],
+     "limit": 70.0,
+     "rest": 0.0,
+     "label": "Rear right pod",
+     "short": "Rear right pod",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GV_Airship_NeonFar_01"
+   ],
+   "interactions": "models/GV_Airship_Neon_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Hull and fins",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Dark",
+     "hex": "#3A3F4A",
+     "swap": {}
+    },
+    {
+     "name": "Navy",
+     "hex": "#2B3A55",
+     "swap": {
+      "84": "#2B3A55"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "84": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_Blimp_FiftiesFar_01",
+   "name": "Blimp, 1950s, distant",
+   "type": "vehicles/air/airship",
+   "tags": [
+    "1950s",
+    "aircraft",
+    "background",
+    "balloon",
+    "blue",
+    "classic",
+    "distant",
+    "fifties",
+    "flying",
+    "gondola",
+    "green",
+    "helium",
+    "lod",
+    "navy",
+    "new",
+    "red",
+    "retro",
+    "sky"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1218,
+   "size": [
+    11.8,
+    14.954,
+    46.0
+   ],
+   "glb": "models/GV_Blimp_FiftiesFar_01.glb",
+   "thumb": "thumbs/GV_Blimp_FiftiesFar_01.png",
+   "parts": {
+    "Prop_L": {
+     "kind": "spin",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      2.25,
+      2.05,
+      2.5
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Left prop",
+     "short": "Left prop",
+     "group": "Other"
+    },
+    "Prop_R": {
+     "kind": "spin",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      -2.25,
+      2.05,
+      2.5
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Right prop",
+     "short": "Right prop",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GV_Blimp_Fifties_01"
+   ],
+   "interactions": "models/GV_Blimp_FiftiesFar_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Belt and fins",
+     "swatch": 102,
+     "hex": "#C0392B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#C0392B",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "102": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {
+      "102": "#3F5F46"
+     }
+    },
+    {
+     "name": "Navy",
+     "hex": "#2B3A55",
+     "swap": {
+      "102": "#2B3A55"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_Blimp_Fifties_01",
+   "name": "Blimp, 1950s",
+   "type": "vehicles/air/airship",
+   "tags": [
+    "1950s",
+    "aircraft",
+    "balloon",
+    "blue",
+    "classic",
+    "fifties",
+    "flying",
+    "gondola",
+    "green",
+    "helium",
+    "navy",
+    "new",
+    "red",
+    "retro",
+    "sky"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1534,
+   "size": [
+    11.8,
+    14.983,
+    46.35
+   ],
+   "glb": "models/GV_Blimp_Fifties_01.glb",
+   "thumb": "thumbs/GV_Blimp_Fifties_01.png",
+   "parts": {
+    "Prop_L": {
+     "kind": "spin",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      2.25,
+      2.05,
+      2.5
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Left prop",
+     "short": "Left prop",
+     "group": "Other"
+    },
+    "Prop_R": {
+     "kind": "spin",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      -2.25,
+      2.05,
+      2.5
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Right prop",
+     "short": "Right prop",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GV_Blimp_FiftiesFar_01"
+   ],
+   "interactions": "models/GV_Blimp_Fifties_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Belt and fins",
+     "swatch": 102,
+     "hex": "#C0392B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#C0392B",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "102": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {
+      "102": "#3F5F46"
+     }
+    },
+    {
+     "name": "Navy",
+     "hex": "#2B3A55",
+     "swap": {
+      "102": "#2B3A55"
+     }
+    }
+   ]
+  },
+  {
    "id": "GV_DeliveryDroneFar_01",
    "name": "Delivery drone, distant",
    "type": "vehicles/air/drone",
@@ -243736,6 +244465,1345 @@
      "hex": "#8E2F2A",
      "swap": {
       "124": "#8E2F2A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_HelicopterFar_01",
+   "name": "Light helicopter, distant",
+   "type": "vehicles/air/helicopter",
+   "tags": [
+    "aircraft",
+    "background",
+    "black",
+    "blue",
+    "chopper",
+    "distant",
+    "flying",
+    "green",
+    "lod",
+    "modern",
+    "new",
+    "red",
+    "rotor",
+    "skids",
+    "sky",
+    "today"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 678,
+   "size": [
+    4.971,
+    3.202,
+    10.645
+   ],
+   "glb": "models/GV_HelicopterFar_01.glb",
+   "thumb": "thumbs/GV_HelicopterFar_01.png",
+   "parts": {
+    "Rotor": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      3.02,
+      -0.0
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rotor",
+     "short": "Rotor",
+     "group": "Other"
+    },
+    "RotorTail": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.3,
+      1.86,
+      -5.52
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rotor tail",
+     "short": "Rotor tail",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GV_Helicopter_01"
+   ],
+   "interactions": "models/GV_HelicopterFar_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 5,
+     "hex": "#8E2F2A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#8E2F2A",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "5": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {
+      "5": "#3F5F46"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "5": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_Helicopter_01",
+   "name": "Light helicopter",
+   "type": "vehicles/air/helicopter",
+   "tags": [
+    "aircraft",
+    "black",
+    "blue",
+    "chopper",
+    "flying",
+    "green",
+    "modern",
+    "new",
+    "red",
+    "rotor",
+    "skids",
+    "sky",
+    "today"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1625,
+   "size": [
+    4.971,
+    3.176,
+    10.645
+   ],
+   "glb": "models/GV_Helicopter_01.glb",
+   "thumb": "thumbs/GV_Helicopter_01.png",
+   "parts": {
+    "Rotor": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      3.02,
+      -0.0
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rotor",
+     "short": "Rotor",
+     "group": "Other"
+    },
+    "RotorTail": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.3,
+      1.86,
+      -5.52
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rotor tail",
+     "short": "Rotor tail",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GV_HelicopterFar_01"
+   ],
+   "interactions": "models/GV_Helicopter_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 5,
+     "hex": "#8E2F2A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#8E2F2A",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "5": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {
+      "5": "#3F5F46"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "5": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_Tiltrotor_NeonFar_01",
+   "name": "Tiltrotor, neon future, distant",
+   "type": "vehicles/air/helicopter",
+   "tags": [
+    "aircraft",
+    "background",
+    "cyberpunk",
+    "distant",
+    "flying",
+    "future",
+    "futuristic",
+    "lod",
+    "neon",
+    "new",
+    "orange",
+    "passengers",
+    "pods",
+    "red",
+    "rotor",
+    "sci-fi",
+    "sky",
+    "teal",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 666,
+   "size": [
+    15.896,
+    5.24,
+    14.06
+   ],
+   "glb": "models/GV_Tiltrotor_NeonFar_01.glb",
+   "thumb": "thumbs/GV_Tiltrotor_NeonFar_01.png",
+   "parts": {
+    "Rotor_L": {
+     "kind": "spin",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      5.0,
+      2.75,
+      2.62
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Left rotor",
+     "short": "Left rotor",
+     "group": "Other"
+    },
+    "Rotor_R": {
+     "kind": "spin",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      -5.0,
+      2.75,
+      2.62
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Right rotor",
+     "short": "Right rotor",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GV_Tiltrotor_Neon_01"
+   ],
+   "interactions": "models/GV_Tiltrotor_NeonFar_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Wing and fin",
+     "swatch": 124,
+     "hex": "#D9702A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {}
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "124": "#E0B83A"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "124": "#5FA5A0"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#8E2F2A",
+     "swap": {
+      "124": "#8E2F2A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_Tiltrotor_Neon_01",
+   "name": "Tiltrotor, neon future",
+   "type": "vehicles/air/helicopter",
+   "tags": [
+    "aircraft",
+    "cyberpunk",
+    "flying",
+    "future",
+    "futuristic",
+    "neon",
+    "new",
+    "orange",
+    "passengers",
+    "pods",
+    "red",
+    "rotor",
+    "sci-fi",
+    "sky",
+    "teal",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1520,
+   "size": [
+    15.896,
+    5.24,
+    14.06
+   ],
+   "glb": "models/GV_Tiltrotor_Neon_01.glb",
+   "thumb": "thumbs/GV_Tiltrotor_Neon_01.png",
+   "parts": {
+    "Pod_L": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      5.0,
+      2.75,
+      -0.0
+     ],
+     "limit": -90.0,
+     "rest": 0.0,
+     "label": "Left pod",
+     "short": "Left pod",
+     "group": "Other"
+    },
+    "Rotor_L": {
+     "kind": "spin",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      5.0,
+      2.75,
+      2.62
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Left rotor",
+     "short": "Left rotor",
+     "group": "Other"
+    },
+    "Pod_R": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -5.0,
+      2.75,
+      -0.0
+     ],
+     "limit": -90.0,
+     "rest": 0.0,
+     "label": "Right pod",
+     "short": "Right pod",
+     "group": "Other"
+    },
+    "Rotor_R": {
+     "kind": "spin",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      -5.0,
+      2.75,
+      2.62
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Right rotor",
+     "short": "Right rotor",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GV_Tiltrotor_NeonFar_01"
+   ],
+   "interactions": "models/GV_Tiltrotor_Neon_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Wing and fin",
+     "swatch": 124,
+     "hex": "#D9702A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {}
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "124": "#E0B83A"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "124": "#5FA5A0"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#8E2F2A",
+     "swap": {
+      "124": "#8E2F2A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_BusinessJetFar_01",
+   "name": "Business jet, distant",
+   "type": "vehicles/air/jet",
+   "tags": [
+    "aircraft",
+    "background",
+    "black",
+    "blue",
+    "distant",
+    "flying",
+    "green",
+    "lod",
+    "modern",
+    "new",
+    "plane",
+    "private",
+    "red",
+    "sky",
+    "t-tail",
+    "today",
+    "winglets"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 926,
+   "size": [
+    14.7,
+    3.978,
+    17.2
+   ],
+   "glb": "models/GV_BusinessJetFar_01.glb",
+   "thumb": "thumbs/GV_BusinessJetFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_BusinessJet_01"
+   ],
+   "paintable": [
+    {
+     "part": "Belly and fin",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#8E2F2A",
+     "swap": {
+      "40": "#8E2F2A"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "40": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {
+      "40": "#3F5F46"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_BusinessJet_01",
+   "name": "Business jet",
+   "type": "vehicles/air/jet",
+   "tags": [
+    "aircraft",
+    "black",
+    "blue",
+    "flying",
+    "green",
+    "modern",
+    "new",
+    "plane",
+    "private",
+    "red",
+    "sky",
+    "t-tail",
+    "today",
+    "winglets"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1819,
+   "size": [
+    14.7,
+    4.018,
+    17.2
+   ],
+   "glb": "models/GV_BusinessJet_01.glb",
+   "thumb": "thumbs/GV_BusinessJet_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_BusinessJetFar_01"
+   ],
+   "paintable": [
+    {
+     "part": "Belly and fin",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#8E2F2A",
+     "swap": {
+      "40": "#8E2F2A"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "40": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {
+      "40": "#3F5F46"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_Shuttle_NeonFar_01",
+   "name": "Orbital shuttle, neon future, distant",
+   "type": "vehicles/air/shuttle",
+   "tags": [
+    "aircraft",
+    "background",
+    "cyberpunk",
+    "distant",
+    "engines",
+    "flying",
+    "future",
+    "futuristic",
+    "lod",
+    "neon",
+    "new",
+    "orange",
+    "orbit",
+    "plane",
+    "red",
+    "sci-fi",
+    "sky",
+    "space",
+    "teal",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 660,
+   "size": [
+    17.095,
+    4.22,
+    22.86
+   ],
+   "glb": "models/GV_Shuttle_NeonFar_01.glb",
+   "thumb": "thumbs/GV_Shuttle_NeonFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_Shuttle_Neon_01"
+   ],
+   "paintable": [
+    {
+     "part": "Fins",
+     "swatch": 124,
+     "hex": "#D9702A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {}
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "124": "#E0B83A"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "124": "#5FA5A0"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#8E2F2A",
+     "swap": {
+      "124": "#8E2F2A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_Shuttle_Neon_01",
+   "name": "Orbital shuttle, neon future",
+   "type": "vehicles/air/shuttle",
+   "tags": [
+    "aircraft",
+    "cyberpunk",
+    "engines",
+    "flying",
+    "future",
+    "futuristic",
+    "neon",
+    "new",
+    "orange",
+    "orbit",
+    "plane",
+    "red",
+    "sci-fi",
+    "sky",
+    "space",
+    "teal",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1286,
+   "size": [
+    17.095,
+    4.22,
+    22.86
+   ],
+   "glb": "models/GV_Shuttle_Neon_01.glb",
+   "thumb": "thumbs/GV_Shuttle_Neon_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_Shuttle_NeonFar_01"
+   ],
+   "paintable": [
+    {
+     "part": "Fins",
+     "swatch": 124,
+     "hex": "#D9702A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {}
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "124": "#E0B83A"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "124": "#5FA5A0"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#8E2F2A",
+     "swap": {
+      "124": "#8E2F2A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_BannerPlane_FiftiesFar_01",
+   "name": "Biplane towing a banner, 1950s, distant",
+   "type": "vehicles/air/small-plane",
+   "tags": [
+    "1950s",
+    "advertising",
+    "aerial",
+    "aircraft",
+    "background",
+    "classic",
+    "cloth",
+    "distant",
+    "fifties",
+    "flying",
+    "green",
+    "lod",
+    "navy",
+    "new",
+    "orange",
+    "plain",
+    "red",
+    "retro",
+    "sky"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 764,
+   "size": [
+    9.93,
+    2.865,
+    23.36
+   ],
+   "glb": "models/GV_BannerPlane_FiftiesFar_01.glb",
+   "thumb": "thumbs/GV_BannerPlane_FiftiesFar_01.png",
+   "parts": {
+    "Prop": {
+     "kind": "spin",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.0,
+      1.55,
+      2.98
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Prop",
+     "short": "Prop",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GV_BannerPlane_Fifties_01"
+   ],
+   "interactions": "models/GV_BannerPlane_FiftiesFar_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Banner's edges",
+     "swatch": 102,
+     "hex": "#C0392B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#C0392B",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {
+      "102": "#3F5F46"
+     }
+    },
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {
+      "102": "#D9702A"
+     }
+    },
+    {
+     "name": "Navy",
+     "hex": "#2B3A55",
+     "swap": {
+      "102": "#2B3A55"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_BannerPlane_Fifties_01",
+   "name": "Biplane towing a banner, 1950s",
+   "type": "vehicles/air/small-plane",
+   "tags": [
+    "1950s",
+    "advertising",
+    "aerial",
+    "aircraft",
+    "classic",
+    "cloth",
+    "fifties",
+    "flying",
+    "green",
+    "navy",
+    "new",
+    "orange",
+    "plain",
+    "red",
+    "retro",
+    "sky"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1672,
+   "size": [
+    9.93,
+    2.865,
+    23.312
+   ],
+   "glb": "models/GV_BannerPlane_Fifties_01.glb",
+   "thumb": "thumbs/GV_BannerPlane_Fifties_01.png",
+   "parts": {
+    "Prop": {
+     "kind": "spin",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.0,
+      1.55,
+      2.98
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Prop",
+     "short": "Prop",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GV_BannerPlane_FiftiesFar_01"
+   ],
+   "interactions": "models/GV_BannerPlane_Fifties_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Banner's edges",
+     "swatch": 102,
+     "hex": "#C0392B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#C0392B",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {
+      "102": "#3F5F46"
+     }
+    },
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {
+      "102": "#D9702A"
+     }
+    },
+    {
+     "name": "Navy",
+     "hex": "#2B3A55",
+     "swap": {
+      "102": "#2B3A55"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_Biplane_FiftiesFar_01",
+   "name": "Biplane, 1950s, distant",
+   "type": "vehicles/air/small-plane",
+   "tags": [
+    "1950s",
+    "aircraft",
+    "background",
+    "blue",
+    "classic",
+    "cockpit",
+    "distant",
+    "fabric",
+    "fifties",
+    "flying",
+    "green",
+    "lod",
+    "new",
+    "open",
+    "orange",
+    "red",
+    "retro",
+    "sky",
+    "trainer",
+    "wood"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 604,
+   "size": [
+    9.93,
+    2.819,
+    8.01
+   ],
+   "glb": "models/GV_Biplane_FiftiesFar_01.glb",
+   "thumb": "thumbs/GV_Biplane_FiftiesFar_01.png",
+   "parts": {
+    "Prop": {
+     "kind": "spin",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.0,
+      1.55,
+      2.98
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Prop",
+     "short": "Prop",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GV_Biplane_Fifties_01"
+   ],
+   "interactions": "models/GV_Biplane_FiftiesFar_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {
+      "40": "#3F5F46"
+     }
+    },
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {
+      "40": "#D9702A"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#8E2F2A",
+     "swap": {
+      "40": "#8E2F2A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_Biplane_Fifties_01",
+   "name": "Biplane, 1950s",
+   "type": "vehicles/air/small-plane",
+   "tags": [
+    "1950s",
+    "aircraft",
+    "blue",
+    "classic",
+    "cockpit",
+    "fabric",
+    "fifties",
+    "flying",
+    "green",
+    "new",
+    "open",
+    "orange",
+    "red",
+    "retro",
+    "sky",
+    "trainer",
+    "wood"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1432,
+   "size": [
+    9.93,
+    2.848,
+    7.962
+   ],
+   "glb": "models/GV_Biplane_Fifties_01.glb",
+   "thumb": "thumbs/GV_Biplane_Fifties_01.png",
+   "parts": {
+    "Prop": {
+     "kind": "spin",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.0,
+      1.55,
+      2.98
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Prop",
+     "short": "Prop",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GV_Biplane_FiftiesFar_01"
+   ],
+   "interactions": "models/GV_Biplane_Fifties_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {
+      "40": "#3F5F46"
+     }
+    },
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {
+      "40": "#D9702A"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#8E2F2A",
+     "swap": {
+      "40": "#8E2F2A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_SmallPlaneFar_01",
+   "name": "Small high-wing plane, distant",
+   "type": "vehicles/air/small-plane",
+   "tags": [
+    "aircraft",
+    "background",
+    "blue",
+    "distant",
+    "flying",
+    "green",
+    "lod",
+    "modern",
+    "new",
+    "orange",
+    "propeller",
+    "red",
+    "sky",
+    "today",
+    "tourer",
+    "trainer"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 670,
+   "size": [
+    11.02,
+    2.675,
+    8.255
+   ],
+   "glb": "models/GV_SmallPlaneFar_01.glb",
+   "thumb": "thumbs/GV_SmallPlaneFar_01.png",
+   "parts": {
+    "Prop": {
+     "kind": "spin",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.0,
+      1.2,
+      3.5
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Prop",
+     "short": "Prop",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GV_SmallPlane_01"
+   ],
+   "interactions": "models/GV_SmallPlaneFar_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Stripe and fin",
+     "swatch": 124,
+     "hex": "#D9702A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "124": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#8E2F2A",
+     "swap": {
+      "124": "#8E2F2A"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {
+      "124": "#3F5F46"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_SmallPlane_01",
+   "name": "Small high-wing plane",
+   "type": "vehicles/air/small-plane",
+   "tags": [
+    "aircraft",
+    "blue",
+    "flying",
+    "green",
+    "modern",
+    "new",
+    "orange",
+    "propeller",
+    "red",
+    "sky",
+    "today",
+    "tourer",
+    "trainer"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1420,
+   "size": [
+    11.02,
+    2.766,
+    8.187
+   ],
+   "glb": "models/GV_SmallPlane_01.glb",
+   "thumb": "thumbs/GV_SmallPlane_01.png",
+   "parts": {
+    "Prop": {
+     "kind": "spin",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.0,
+      1.2,
+      3.5
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Prop",
+     "short": "Prop",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GV_SmallPlaneFar_01"
+   ],
+   "interactions": "models/GV_SmallPlane_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Stripe and fin",
+     "swatch": 124,
+     "hex": "#D9702A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "124": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#8E2F2A",
+     "swap": {
+      "124": "#8E2F2A"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {
+      "124": "#3F5F46"
      }
     }
    ]

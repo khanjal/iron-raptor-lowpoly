@@ -24,7 +24,7 @@ SECONDS = {
     "test_roadside": 214, "test_people_hair": 77, "test_vehicle_seams": 15, "test_people_hair_rest": 65, "test_reptilian": 156,
     "test_dog_eyelids": 31, "test_planted_feet_rest": 37, "test_planted_feet": 32, "test_planted_feet_last": 38, "test_people_neck": 124,
     "test_people_cloth_coats": 117, "test_cat_rest": 60, "test_cat_run": 60, "test_cat_rest_rest": 60, "test_fox_rest": 60, "test_people_transitions": 90, "test_dog_rest": 113,
-    "test_farm_clips": 111, "test_city_buildings": 75, "test_city_buildings_second": 75, "test_city_buildings_third": 75, "test_city_buildings_fourth": 75,
+    "test_farm_clips": 111,
     "test_people_lie": 49, "test_people_lie_rest": 52, "test_people_lie_third": 44, "test_people_lie_fourth": 25, "test_people_lie_last": 23,
     "test_people_lie_hands": 53, "test_people_lie_sheet": 50, "test_people_lie_lining": 50, "test_people_lie_skin": 24, "test_people_lie_skin_rest": 27,
     "test_people_lie_shapes": 37, "test_people_hair_beds": 54, "test_people_hair_beds_rest": 27, "test_people_hair_beds_third": 45,
@@ -47,6 +47,9 @@ SECONDS = {
     "test_mirrored_writing": 11, "test_release_zips": 11, "test_arcade_paths": 10, "test_big_tower_stairs": 10, "test_bushes": 10,
     "test_camp_lookout": 10, "test_collie_coats": 10, "test_camp_cabin": 9, "test_color_names": 9, "test_farm_extras": 9, "test_outdoor_doors": 9,
     "test_people_hands": 9, "test_undefined_names": 9, "test_camping": 8, "test_planets": 8, "test_school_moving": 8,
+    # added 2027-01-02
+    "test_city_buildings": 75, "test_city_buildings_second": 75, "test_city_buildings_third": 110, "test_city_buildings_fourth": 90, "test_boats": 87, "test_people_seat_paint": 48, "test_lid_lumps": 22,
+    "test_traffic": 21, "test_people_lie_cloth": 13,
 }
 DEFAULT_SECONDS = 4
 
