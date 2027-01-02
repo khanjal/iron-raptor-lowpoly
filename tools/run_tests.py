@@ -49,7 +49,7 @@ SECONDS = {
     "test_people_hands": 9, "test_undefined_names": 9, "test_camping": 8, "test_planets": 8, "test_school_moving": 8,
     # added 2027-01-02
     "test_city_buildings": 75, "test_city_buildings_second": 75, "test_city_buildings_third": 110, "test_city_buildings_fourth": 90, "test_boats": 87, "test_people_seat_paint": 48, "test_lid_lumps": 22,
-    "test_traffic": 21, "test_people_lie_cloth": 13,
+    "test_traffic": 21, "test_people_lie_cloth": 13, "test_park": 60, "test_squares": 20,
 }
 DEFAULT_SECONDS = 4
 
