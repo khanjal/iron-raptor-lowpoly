@@ -8,7 +8,7 @@ const v = new Viewer(document.getElementById('c'), { glow: doc.palette.glow });
 v.renderer.setPixelRatio(1);
 v.resize();
 // ceiling pieces whose face is underneath: looked at from below
-const FROM_BELOW = new Set(['SL_Vent_03']);
+const FROM_BELOW = new Set(['SL_Vent_03', 'GD_CeilingLamp_Bars_01', 'GD_CeilingLamp_Saucer_01']);
 // worn on the back: pictured from behind, where the straps do not hide them
 const FROM_BEHIND = 'clothing/back/';
 // First-person hands rest with the arms straight out, a game placing each on its controller. For their picture each arm (from the elbow)
