@@ -1347,6 +1347,10 @@ The fourth set in `catalog_things.py`: `desk_everyday.py` (brief `docs/assets/br
 
 The fifth set in `catalog_things.py`: `desk_explorer.py` (brief `docs/assets/briefs/explorer-things.md`) and `worn_explorer.py` (brief `worn.md`, "Explorer"); the anchor and the snowshoe both use are in `explorer_shapes.py`. The site goes to 2,796. **Not checked:** FBX, another engine, the trunk's lid in an engine.
 
+## World food and jewelry: 23 things and 21 to wear (2027-01-02)
+
+The sixth set in `catalog_things.py`: `desk_world.py` (brief `docs/assets/briefs/world-food.md`), and `worn_jewelry.py` (brief `worn.md`, "Jewelry and watches"). The site goes to 2,866. Pendants and brooches are made a quarter larger than life, or nobody sees them. **Not checked:** FBX, another engine; nobody from the countries the dishes come from has looked at them.
+
 ## Things for a cat or a dog (2027-01-02)
 
 Seven models (`art/scripts/pet_things.py`, `tools/catalog_pet_things.py`, brief `docs/assets/briefs/pet-things.md`, `tests/test_pet_things.py`), asked for by the game Next Cube Over, whose pets lie down by their owner's chair; the site goes to 2,704. New types `decor/pet/bed` and `decor/pet/supplies`. The test holds how high a pet lies in each bed, because the game puts it there.

@@ -1,6 +1,6 @@
 # Worn accessories (`GW_`)
 
-121 things a person wears over their clothes: hats, headphones, glasses, neckwear, pins, things for the back and the wrist. Each is one static model that a game hangs on a bone of any of the people; no rig and no clips. Scripts: `art/scripts/worn_hats.py`, `worn_head.py`, `worn_body.py`, `worn_fifties.py`, `worn_future.py`, `worn_playful.py` and `worn_everyday.py`, with shared shapes in `worn_lib.py` and the fitted ones in `worn_forms.py`. Own designs, no brands. Sizes are typical ones of the real things, scaled to the people's heads, which are larger than life (the room in a hat is 0.28 x 0.32 m, against about 0.16 x 0.20 m for a real head).
+162 things a person wears over their clothes: hats, headphones, glasses, neckwear, pins, things for the back and the wrist. Each is one static model that a game hangs on a bone of any of the people; no rig and no clips. Scripts: `art/scripts/worn_hats.py`, `worn_head.py`, `worn_body.py`, `worn_fifties.py`, `worn_future.py`, `worn_playful.py`, `worn_everyday.py`, `worn_explorer.py` and `worn_jewelry.py`, with shared shapes in `worn_lib.py` and the fitted ones in `worn_forms.py`. Own designs, no brands. Sizes are typical ones of the real things, scaled to the people's heads, which are larger than life (the room in a hat is 0.28 x 0.32 m, against about 0.16 x 0.20 m for a real head).
 
 ## Where they go
 
@@ -175,3 +175,32 @@ Seven named styles beside the handlebar, for a game where a moustache goes with 
 | Pencil | 54 mm | 7 mm | 4.5 mm | a thin line, parted under the nose |
 | Imperial | 92 mm | 26 mm | 16 mm | brushed over the cheeks, tips turned up |
 | Long | 62 mm | 15 mm | 10 mm | two thin ends hanging 50 mm below the chin, free of the face |
+
+## Jewelry and watches (2027-01-02)
+
+Twenty-one small pieces (`worn_jewelry.py`), at the same wear points and with the same limits. Small things are made a quarter larger than life, so that they read from two metres.
+
+| Item | Point | What makes it that one |
+| --- | --- | --- |
+| PearlNecklace | hang | even pearls that touch, on a thread, a gold clasp at the nape |
+| Locket | hang | a heart in two halves with a groove between them, an enamelled flower in its front |
+| GemPendant | hang | a drop with eight facets, light and dark in turn, in a setting; a small clear stone over it |
+| MoonPendant | hang | a crescent with a star between its points |
+| KeyNecklace | hang | a key with three rings for a bow and two teeth, on a cord |
+| Cameo | chest | a profile in the surface of a dark oval, balls round the frame |
+| ButterflyBrooch, BeeBrooch | chest | wings with a field of color in a metal rim, standing off a little at the tips |
+| LeafBrooch | chest | six folded leaves on a bent stem, three pearls |
+| Tiara | top | a band over the hair with nine points, a stone in each, highest in the middle |
+| VelvetBand | top | a padded band, thickest on top, pearls in two rows |
+| DiverWatch | wrist | a toothed ring round a dark dial, lit marks |
+| ChronoWatch | wrist | links on an inner band all the way round, three small dials in a pale one, two buttons beside the crown |
+| DigitalWatch | wrist | 10:42 in seven-bar figures, four buttons |
+| CalculatorWatch | wrist | sixteen keys under a small screen |
+| NurseWatch | chest | hangs from a bar; its dial is upside down, for the one who wears it; a thin red second hand to count a pulse |
+| PocketWatch | chest | an open watch on a chain that loops up to a bar |
+| GoldCuff | wrist | broad, open underneath, a wave along it |
+| Bangles | wrist | seven rings, the broad one in the middle with stones |
+| PearlBracelet | wrist | a gold bead at every fourth place, a small heart |
+| FriendshipBracelet | wrist | a woven band whose colors run to a point, its ends tied in a knot |
+
+The dials: twelve is away from the wearer, three towards the hand.

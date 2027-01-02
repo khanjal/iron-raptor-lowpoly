@@ -159,17 +159,53 @@ EXPLORER = {
     NET: _explorer("Butterfly net", "decor/clutter/butterfly-net", "carry hand net insects jungle"),
     STAFF: _explorer("Hiking staff", "decor/clutter/hiking-staff", "carry hand walking stick mountain badges"),
 }
-ASSETS_THINGS = {**FIFTIES, **FUTURE, **PLAYFUL, **EVERYDAY, **EXPLORER}
+
+BRICK, BREAD, CHINA, SAUCE, LEMON, MINT = "brick", "stucco", "porcelain", "rust_dark", "lemon", "tile_green"
+BOARD, PLATE, BERRIES = "Board", "Plate", "Strawberry"
+
+
+def _world(name, type_, tags):
+    return _row(name, type_, f"food lunch world {tags}")
+
+
+CONE, MATE, COCOA, BURRITO = "FD_IceCreamCone_01", "FD_MateGourd_01", "FD_HotCocoa_01", "FD_Burrito_01"
+WORLD = {
+    "FD_Sushi_01": _world("Sushi", "food/meals/sushi", "desk japan rice fish rolls salmon chopsticks"),
+    "FD_Tacos_01": _world("Three tacos", "food/meals/tacos", "desk mexico tortilla beef salsa lime"),
+    "FD_DumplingSteamer_01": _world("Steamed dumplings", "food/meals/dumplings", "desk china bamboo steamer dim-sum sauce"),
+    "FD_Thali_01": _world("Thali", "food/meals/thali", "desk india curry lentils rice flatbread steel tray vegetarian"),
+    "FD_Mezze_01": _world("Mezze plate", "food/meals/mezze", "desk hummus falafel flatbread olives vegetarian"),
+    "FD_Paella_01": _world("Paella", "food/meals/paella", "desk spain rice prawns mussels pan lemon"),
+    "FD_Injera_01": _world("Injera with stews", "food/meals/injera", "desk ethiopia eritrea flatbread stew tray"),
+    "FD_Bibimbap_01": _world("Bibimbap", "food/meals/bibimbap", "desk korea rice egg vegetables stone bowl"),
+    "FD_Onigiri_01": _world("Rice balls", "food/meals/rice-balls", "desk japan onigiri rice seaweed"),
+    "FD_Samosas_01": _world("Samosas", "food/meals/samosas", "desk india pastry chutney fried"),
+    "FD_Pretzel_01": _world("Soft pretzel", "food/bakery/pretzel", "desk germany salt mustard bread"),
+    "FD_JollofRice_01": _world("Jollof rice", "food/meals/jollof", "desk nigeria ghana senegal rice plantain chicken"),
+    "FD_Salad_01": _world("Salad bowl", "food/meals/salad", "desk greens tomato egg cucumber healthy vegetarian"),
+    "FD_CheeseBoard_01": _world("Cheese board", "food/meals/cheese-board", "desk cheese crackers grapes figs knife party"),
+    "FD_Pancakes_01": _world("Pancakes", "food/bakery/pancakes", "desk breakfast syrup butter berries"),
+    "FD_Macarons_01": _world("Box of macarons", "food/bakery/macarons", "desk france almond sweet gift box"),
+    "FD_Baklava_01": _world("Baklava", "food/bakery/baklava", "desk turkey greece pastry nuts honey sweet"),
+    "FD_Sundae_01": _world("Ice cream sundae", "food/bakery/sundae", "desk ice-cream sweet cherry glass"),
+    "FD_Matcha_01": _world("Matcha with a whisk", "food/drinks/matcha", "desk japan green tea bowl whisk"),
+    CONE: _world("Ice cream cone", "food/bakery/ice-cream-cone", "carry hand ice-cream sweet waffle summer"),
+    MATE: _world("Mate in a gourd", "food/drinks/mate", "carry hand desk argentina uruguay tea gourd straw"),
+    COCOA: _world("Hot cocoa", "food/drinks/cocoa", "carry hand desk chocolate marshmallow winter mug"),
+    BURRITO: _world("Burrito", "food/meals/burrito", "carry hand mexico wrap foil"),
+}
+ASSETS_THINGS = {**FIFTIES, **FUTURE, **PLAYFUL, **EVERYDAY, **EXPLORER, **WORLD}
 BUILD_THINGS = {"desk_fifties": {"script": "desk_fifties.py", "ids": list(FIFTIES)}, "desk_future": {"script": "desk_future.py", "ids": list(FUTURE)},
                 "desk_playful": {"script": "desk_playful.py", "ids": list(PLAYFUL)},
                 "desk_everyday": {"script": "desk_everyday.py", "ids": list(EVERYDAY)},
-                "desk_explorer": {"script": "desk_explorer.py", "ids": list(EXPLORER)}}
+                "desk_explorer": {"script": "desk_explorer.py", "ids": list(EXPLORER)},
+                "desk_world": {"script": "desk_world.py", "ids": list(WORLD)}}
 CARRIED = {"GD_PressCamera_01": .08, "GD_Handbag_01": .268, "GD_HatBox_01": .315, "GD_Record_01": None, "FD_Milkshake_01": .09,
            "FD_NoodleBowl_01": None, "FD_GlowDrink_01": .06, "GD_Umbrella_Clear_01": .06, "GD_Umbrella_Clear_02": .85,
            "GD_RubberChicken_02": .35, "GD_FoamFinger_01": .03, "GO_Boombox_01": .265, "GO_Megaphone_01": .232, "FD_BubbleTea_01": .075, "GD_Ukulele_02": .36,
            "GD_GiantPencil_01": .20, "GD_StarWand_01": .06, "GD_FeatherDuster_01": .08,
            YOGA: .31, FOLDERS: None, COFFEES: None, GUITAR: None, GROCERIES: None, CARRIER: .312,
-           NET: .08, STAFF: .83}
+           NET: .08, STAFF: .83, CONE: .06, MATE: .045, COCOA: .045, BURRITO: .035}
 
 
 def _paint(base, parts, **presets):
@@ -189,9 +225,9 @@ PAINTS_THINGS = {
     "GH_CoffeePot_01": _paint("Steel", {"Pot": STEEL, "Stripe": RED, "Handle": BLACK}, Blue_enamel=("fabric_blue", WHITE), Copper=("copper", "dark_brown")),
     "GD_PressCamera_01": _paint("Black", {"Body": BLACK, "Bellows": "fabric_red"}, Brown=(LEATHER, BLACK), Green=("pine", "dark_brown")),
     "GD_Handbag_01": _paint("Red", {"Bag": RED, "Frame and clasp": BRASS}, Black=(BLACK, BRASS), Navy=(NAVY, STEEL), Cream=(CREAM, BRASS)),
-    "GD_HatBox_01": _paint("Pink and white", {"Stripes": PINK, "Box": WHITE, "Cord and lid": BLACK}, Blue=(SKY, WHITE, NAVY), Yellow=("lemon", WHITE, "dark_brown")),
+    "GD_HatBox_01": _paint("Pink and white", {"Stripes": PINK, "Box": WHITE, "Cord and lid": BLACK}, Blue=(SKY, WHITE, NAVY), Yellow=(LEMON, WHITE, "dark_brown")),
     "GD_Record_01": _paint("Teal sleeve", {"Sleeve": TEAL, "Sun": MUSTARD, "Sun ring": RED}, Red_sleeve=(MAROON, "paint_yellow", ORANGE), Blue_sleeve=(BLUE, PINK, PURPLE)),
-    "FD_Milkshake_01": _paint("Strawberry", {"Shake": PINK, "Straw": RED}, Chocolate=("teddy", RED), Vanilla=("cream", BLUE), Mint=("tile_green", RED)),
+    "FD_Milkshake_01": _paint(BERRIES, {"Shake": PINK, "Straw": RED}, Chocolate=("teddy", RED), Vanilla=("cream", BLUE), Mint=(MINT, RED)),
     "GD_SunburstClock_01": _paint("Walnut and brass", {"Rays": WALNUT, "Rim and balls": BRASS, "Face": CREAM}, Teal=(TEAL, BRASS, WHITE), Black=(BLACK, BRASS, WHITE)),
     "GO_HoloGlobe_01": _paint("Cyan and green", {"Lines": CYAN, "Land": LIME, "Foot": SLATE}, Amber=(AMBER, WARM), Violet=(VIOLET, CYAN)),
     "GD_HoloKoi_01": _paint("Amber koi", {"Koi": AMBER, "Ripples": CYAN, "Dish": SLATE}, Violet_koi=(VIOLET,), White_dish=(None, None, WHITE)),
@@ -226,7 +262,7 @@ PAINTS_THINGS = {
     "GD_CrystalBall_01": _paint("Violet mist", {"Mist": VIOLET, "Globe": "clear_violet", "Star": "glow_white", "Foot": BRASS}, Cyan_mist=(CYAN, "clear_cyan", None, STEEL), Amber_mist=(AMBER, "clear_glass", None, WALNUT), Green_mist=(LIME, "clear_green", None, BLACK)),
     "GD_AnswerBall_01": _paint("Black", {"Ball": BLACK, "Triangle": CYAN, "Foot": BRASS}, Red=(MAROON, AMBER, STEEL), Violet=(PURPLE, "glow_white", STEEL)),
     "GD_MusicBox_01": _paint("Pink", {"Box": "fabric_pink", "Edges": BRASS, "Dress": "pink"}, Blue=("fabric_blue", STEEL, PALE), Cream=(CREAM, BRASS, BERRY), Walnut=(WALNUT, BRASS, PURPLE)),
-    "GD_DeskHoop_01": _paint("White and red", {"Board": PALE, "Lines": BERRY, "Foot": BLACK}, Blue=(BLUE, PALE, DARK), Black_and_gold=(BLACK, BRASS, WALNUT)),
+    "GD_DeskHoop_01": _paint("White and red", {BOARD: PALE, "Lines": BERRY, "Foot": BLACK}, Blue=(BLUE, PALE, DARK), Black_and_gold=(BLACK, BRASS, WALNUT)),
     "GD_DominoLine_01": _paint("Five colors", {"First": BERRY, "Second": PALE, "Third": BLUE, "Fourth": YELLOW, "Fifth": APPLE}, Black_and_white=(BLACK, PALE, BLACK, PALE, BLACK), Dark=(MAROON, PALE, NAVY, "golden", "pine")),
     "GD_FidgetSpinner_01": _paint("Blue", {"Arms": BLUE, "Bearings": STEEL}, Red=(BERRY, BLACK), Black=(BLACK, BRASS), Glowing=(CYAN, DARK)),
     "GD_MarbleRun_01": _paint("Bright", {"Top track": BERRY, "Middle track": YELLOW, "Bottom track": BLUE, "Posts": OAK}, Plain=("dough", "dough", "dough", WALNUT), Dark=(PURPLE, BLUE, SKY, BLACK)),
@@ -255,7 +291,7 @@ PAINTS_THINGS = {
     GROCERIES: _paint("Green sign", {"Sign": APPLE}, Red_sign=(BERRY,), Navy_sign=(NAVY,)),
     "GO_SketchTablet_01": _paint("Dark", {"Frame": DARK}, White=("fabric_grey",), Blue=(NAVY,)),
     "GH_Carafe_01": _paint("Light stopper", {"Stopper": OAK}, Dark_stopper=(WALNUT,), Black_stopper=(BLACK,)),
-    "GD_Jigsaw_01": _paint("Cream board", {"Board": IVORY}, Dark_board=(WALNUT,), Black_board=(BLACK,)),
+    "GD_Jigsaw_01": _paint("Cream board", {BOARD: IVORY}, Dark_board=(WALNUT,), Black_board=(BLACK,)),
     CARRIER: _paint("Teal, ginger cat", {"Lid": TEAL, "Base": IVORY, "Cat": ORANGE}, Pink_and_grey_cat=(PINK, SOFT, "fur_grey"), Red_and_brown_cat=(BERRY, TAN, "teddy"), Navy_and_sand_cat=(NAVY, SOFT, "golden")),
     "GD_Sextant_01": _paint("Brass", {"Frame": BRASS, "Block": WALNUT, "Arm": STEEL, "Scale marks": "dark_brown"}, Silver=(STEEL, BLACK, BRASS, BLACK), Dark=(DARK, OAK, BRASS, IVORY)),
     "GD_FieldJournal_01": _paint("Brown cover", {"Cover": LEATHER, "Fern": "pine"}, Navy_cover=(NAVY, "plant_green"), Black_cover=(BLACK, "teddy")),
@@ -263,15 +299,15 @@ PAINTS_THINGS = {
     "GD_Ammonite_01": _paint("Sand stone", {"Shell": TAN, "Foot": WALNUT, "Claws": BRASS}, Grey_stone=("rock", BLACK, STEEL), Red_stone=(CLAY, OAK, BRASS)),
     "GD_IceCore_01": _paint("Steel cradle", {"Cradle": STEEL, "Label": YELLOW}, Black=(BLACK, ORANGE), White=(PALE, SKY)),
     "GO_RadioSet_01": _paint("Green case", {CASE: "pine", "Front": TRAY, "Scale": IVORY}, Blue=(NAVY, STEEL, SKY), Sand=("khaki_dark", "linen", YELLOW), Red=(MAROON, "linen", PALE)),
-    "GD_MoonRock_01": _paint("Black foot", {"Foot": BLACK, "Plate": BRASS}, Walnut_foot=(WALNUT, BRASS), White_foot=(PALE, STEEL)),
+    "GD_MoonRock_01": _paint("Black foot", {"Foot": BLACK, PLATE: BRASS}, Walnut_foot=(WALNUT, BRASS), White_foot=(PALE, STEEL)),
     "GD_PenguinPlush_01": _paint("Navy, yellow scarf", {"Body": NAVY, "Scarf": YELLOW}, Grey_and_red_scarf=(DARK, BERRY), Sky_and_orange_scarf=(SKY, "basket_orange"), Pink_and_teal_scarf=(PINK, TEAL)),
     "GD_SummitFlag_01": _paint("Orange", {"Flag": ORANGE}, Red=(BERRY,), Blue=(BLUE,), Green=(APPLE,), Yellow=(YELLOW,)),
     "GD_Spyglass_01": _paint("Brown leather", {"Grip": LEATHER, "Tubes": BRASS, "Foot": WALNUT}, Black_leather=(SUIT, STEEL, BLACK), Green_leather=("pine", BRASS, OAK)),
     "GD_MapRolls_01": _paint("Tan", {"Tub": TAN, "Hoops": LEATHER}, White=(PALE, NAVY), Dark=(WALNUT, BRASS)),
     "GD_SandBottle_01": _paint("Desert", {"Third layer": ORANGE, "Thin layer": PURPLE, "Bottom layer": BERRY, "Top layer": CLAY}, Sea=(SKY, NAVY, TEAL, BLUE), Forest=(APPLE, "pine", "plant_green", GREEN)),
-    "FD_SpaceFood_01": _paint("Grey tray", {"Tray": TRAY, "Tube": SKY}, Blue_tray=(BLUE, ORANGE), White_tray=("porcelain", BERRY)),
+    "FD_SpaceFood_01": _paint("Grey tray", {"Tray": TRAY, "Tube": SKY}, Blue_tray=(BLUE, ORANGE), White_tray=(CHINA, BERRY)),
     "FD_Smores_01": _paint("Oak slab", {"Slab": OAK}, Dark_slab=(WALNUT,), Pale_slab=("dough",)),
-    "FD_CoconutDrink_01": _paint("Pink", {"Drink": "pink", "Umbrella": BERRY, "Umbrella and straw": YELLOW}, Green=(APPLE, TEAL, PALE), Blue=(SKY, NAVY, PALE), Yellow=("lemon", GRAPE, PINK)),
+    "FD_CoconutDrink_01": _paint("Pink", {"Drink": "pink", "Umbrella": BERRY, "Umbrella and straw": YELLOW}, Green=(APPLE, TEAL, PALE), Blue=(SKY, NAVY, PALE), Yellow=(LEMON, GRAPE, PINK)),
     "GD_Barometer_01": _paint("Dark wood and brass", {"Face board": WALNUT, "Rim": BRASS}, Oak_and_steel=(OAK, STEEL), Black_and_brass=(BLACK, BRASS), White_and_copper=(PALE, "copper")),
     "GD_ShipWheel_01": _paint("Walnut with brass", {"Wheel": WALNUT, "Hub and band": BRASS}, Oak=(OAK, STEEL), White_and_navy=(PALE, NAVY), Teal=(TEAL, BRASS)),
     "GD_LifeRing_01": _paint("Red and white", {"Bands": BERRY, "Ring": PALE, "Rope": TAN}, Orange=("white_b", ORANGE, DARK), Blue_and_white=(BLUE, PALE, TAN), Black_and_white=(DARK, PALE, BRASS)),
@@ -281,4 +317,27 @@ PAINTS_THINGS = {
     "GD_Sled_01": _paint("Red and cream", {"Wide stripes": BERRY, "Slats between": IVORY, "Frame": OAK}, Green_and_cream=(GREEN, IVORY, WALNUT), All_wood=("dough", "dough", OAK), Blue_and_white=(BLUE, PALE, OAK)),
     NET: _paint("Red grip", {"Grip": BERRY, "Pole": OAK}, Green_grip=("pine", WALNUT), Yellow_grip=(YELLOW, DARK)),
     STAFF: _paint("Brown", {"Stick": "log", "Grip": LEATHER}, Dark=(WALNUT, BLACK), Pale=("dough", "pine")),
+    "FD_Sushi_01": _paint("Light board", {BOARD: OAK, "Chopsticks": WALNUT}, Dark_board=(WALNUT, BLACK), Slate_board=(DARK, "teddy")),
+    "FD_Tacos_01": _paint("Steel rack", {"Rack": STEEL, "Meat": "dark_brown"}, Red_rack=(BERRY, "teddy"), Black_rack=(BLACK, "rust")),
+    "FD_DumplingSteamer_01": _paint("Bamboo", {"Steamer": OAK, "Bands": "tan", "Sauce dish": NAVY}, Dark_bamboo=(WALNUT, LEATHER, MAROON), Green_dish=(OAK, "tan", MINT)),
+    "FD_Thali_01": _paint("Steel", {"Tray and bowls": STEEL, "First stew": "rust"}, Brass=(BRASS, "rust"), Copper=("copper", BRICK)),
+    "FD_Mezze_01": _paint("Teal plate", {PLATE: TEAL, "Hummus": IVORY}, White_plate=(WHITE, CREAM), Beet_hummus=(NAVY, "fabric_pink")),
+    "FD_Paella_01": _paint("Black pan", {"Pan": DARK, "Handles": "fabric_red", "Rice": YELLOW}, Steel_pan=(STEEL, STEEL, YELLOW), Squid_ink=(STEEL, BERRY, BLACK)),
+    "FD_Injera_01": _paint("Straw tray", {"Tray": "tan", "Pattern": BRICK, "Bread": BREAD}, Green_pattern=("straw", "pine", BREAD), Dark_bread=("tan", NAVY, "fabric_brown")),
+    "FD_Bibimbap_01": _paint("Stone bowl", {"Bowl": DARK, "Rice": WHITE}, Brass_bowl=(BRASS, WHITE), White_bowl=(WHITE, BREAD)),
+    "FD_Onigiri_01": _paint("White plate", {PLATE: CHINA, "Rice": WHITE}, Blue_plate=(NAVY, WHITE), Brown_rice=(MINT, BREAD)),
+    "FD_Samosas_01": _paint("Clay plate", {PLATE: BRICK, "Chutney": "pine"}, Blue_plate=("fabric_blue", "rust"), White_plate=(CHINA, "pine")),
+    "FD_Pretzel_01": _paint("Blue napkin", {"Stripes": SKY, "Pretzel": "rust", "Mustard": YELLOW}, Red_napkin=(BERRY, "rust", YELLOW), Light_pretzel=("pine", CLAY, "golden")),
+    "FD_JollofRice_01": _paint("White plate", {PLATE: CHINA, "Rice": CLAY}, Green_plate=(MINT, CLAY), Yellow_plate=("paint_yellow", "cloth_red")),
+    "FD_Salad_01": _paint("Wooden bowl", {"Bowl": OAK, "Dark leaves": "pine"}, White_bowl=(CHINA, "pine"), Red_leaves=(WALNUT, MAROON)),
+    "FD_CheeseBoard_01": _paint("Dark board", {BOARD: WALNUT, "Grapes and figs": PURPLE}, Light_board=(OAK, PURPLE), Slate=(DARK, MAROON)),
+    "FD_Pancakes_01": _paint("Blue plate", {PLATE: SKY, "Syrup": SAUCE}, Chocolate=(WHITE, "dark_brown"), Berry_sauce=(CREAM, MAROON)),
+    "FD_Macarons_01": _paint("Blue box", {"Box": SKY, "Ends": "pink"}, Black_box=(BLACK, CREAM), Mint_box=(MINT, "fabric_pink")),
+    "FD_Baklava_01": _paint("Navy plate", {PLATE: NAVY, "Pastry": "crust"}, White_plate=(CHINA, "crust"), Red_plate=(MAROON, "golden")),
+    "FD_Sundae_01": _paint(BERRIES, {"First scoop": "pink", "Sauce": SAUCE, "Third scoop": "dark_brown"}, Mint=(MINT, SAUCE, CREAM), Mango=(ORANGE, BERRY, LEMON)),
+    "FD_Matcha_01": _paint("Clay bowl", {"Bowl": CLAY, "Sweet": "pink", PLATE: NAVY}, Black_bowl=(BLACK, WHITE, MAROON), White_bowl=(CHINA, MINT, "fabric_blue")),
+    CONE: _paint(BERRIES, {"Bottom scoop": "pink", "Top scoop": WHITE}, Mint=(MINT, "dark_brown"), Mango=(ORANGE, LEMON), Blueberry=(PURPLE, "pink")),
+    MATE: _paint("Brown gourd", {"Gourd": SAUCE, "Band": IVORY}, Black_leather=(BLACK, STEEL), Painted=(TEAL, YELLOW)),
+    COCOA: _paint("Teal mug", {"Mug": TEAL, "Candy": BERRY}, Red_mug=(BERRY, "pine"), Navy_mug=(NAVY, BERRY)),
+    BURRITO: _paint("Foil", {"Wrap": STEEL, "Filling": "dark_brown"}, Paper=("teddy", "dark_brown"), Beans=(STEEL, SAUCE)),
 }
