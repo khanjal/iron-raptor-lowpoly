@@ -1199,3 +1199,7 @@ Nine models for an office break room that changes from day to day (`art/scripts/
 ## The farmer's cap has no patch (2027-01-02)
 
 The straw-colored patch on `GP_Farmer_01`'s feed cap was cut at the top and bottom by the cap's front edge, and from a distance the two notches made it a yellow "M" on red. The patch is gone (`cap()` in `art/scripts/kit_wardrobe_headwear.py`; only the farmer wears it). The rebuilt model has 12 triangles fewer, the same other triangles and the same clips. The badges and belt buckles made the same way (`kit_pieces.laid`) were looked at on the sheriff, deputy, worker and agent: none is cut.
+
+## Vehicles to hide in a city (2027-01-02)
+
+2 new models, easter eggs for the city outside an office game's windows (`art/scripts/eggs.py`, group `eggs`, `tools/catalog_eggs.py`, `tests/test_eggs.py`, brief `docs/assets/briefs/eggs.md`); the site goes to 2,271. The owner asked for a flying time-travel car and a ghost-hunting ambulance in the manner of two films. Both film cars are protected designs, so these are our own: the brief lists what is different on purpose. They use the bodies, cabins and wheels of `era_shapes.py`. **Looked at:** both from four sides, and in the game from the office window and from close by. **Not done:** no far versions (there is one of each in view at most), and no lawyer has looked at them.

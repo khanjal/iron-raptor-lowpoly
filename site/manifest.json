@@ -223818,6 +223818,73 @@
    ]
   },
   {
+   "id": "GV_TimeCoupe_01",
+   "name": "Flying coupe with a clock ring",
+   "type": "vehicles/air/flying-car",
+   "tags": [
+    "bare",
+    "blue",
+    "brass",
+    "car",
+    "clock",
+    "copper",
+    "easter",
+    "egg",
+    "flying",
+    "future",
+    "futuristic",
+    "hover",
+    "metal",
+    "new",
+    "ring",
+    "sci-fi",
+    "secret",
+    "time",
+    "travel"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1662,
+   "size": [
+    2.52,
+    2.6,
+    4.83
+   ],
+   "glb": "models/GV_TimeCoupe_01.glb",
+   "thumb": "thumbs/GV_TimeCoupe_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Windings",
+     "swatch": 70,
+     "hex": "#B06A3B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Copper",
+     "hex": "#B06A3B",
+     "swap": {}
+    },
+    {
+     "name": "Brass",
+     "hex": "#D4AF37",
+     "swap": {
+      "70": "#D4AF37"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F6F9F",
+     "swap": {
+      "70": "#2F6F9F"
+     }
+    }
+   ]
+  },
+  {
    "id": "GV_CityBikeFar_01",
    "name": "City bike, distant",
    "type": "vehicles/cycle/bicycle",
@@ -228344,6 +228411,148 @@
      "part": "Bumpers",
      "swatch": 2,
      "hex": "#A9B4BC"
+    }
+   ]
+  },
+  {
+   "id": "GV_OddAmbulance_01",
+   "name": "Old ambulance with odd instruments",
+   "type": "vehicles/road/ambulance",
+   "tags": [
+    "1950s",
+    "ambulance",
+    "blue",
+    "car",
+    "city",
+    "classic",
+    "converted",
+    "easter",
+    "egg",
+    "gear",
+    "green",
+    "horn",
+    "ladder",
+    "navy",
+    "new",
+    "rack",
+    "retro",
+    "roof",
+    "secret",
+    "telescope"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 3482,
+   "size": [
+    2.09,
+    2.93,
+    6.212
+   ],
+   "glb": "models/GV_OddAmbulance_01.glb",
+   "thumb": "thumbs/GV_OddAmbulance_01.png",
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.845,
+      0.37,
+      1.96
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front left wheel",
+     "short": "Front left",
+     "group": "Wheels"
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.845,
+      0.37,
+      1.96
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front right wheel",
+     "short": "Front right",
+     "group": "Wheels"
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.845,
+      0.37,
+      -1.72
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear left wheel",
+     "short": "Rear left",
+     "group": "Wheels"
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.845,
+      0.37,
+      -1.72
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear right wheel",
+     "short": "Rear right",
+     "group": "Wheels"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GV_OddAmbulance_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Band",
+     "swatch": 91,
+     "hex": "#3F5F46"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F6F9F",
+     "swap": {
+      "91": "#2F6F9F"
+     }
+    },
+    {
+     "name": "Navy",
+     "hex": "#2B3A55",
+     "swap": {
+      "91": "#2B3A55"
+     }
     }
    ]
   },
