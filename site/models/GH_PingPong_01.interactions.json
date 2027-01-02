@@ -1,0 +1,68 @@
+{
+ "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
+ "id": "GH_PingPong_01",
+ "space": "blender",
+ "parts": {
+  "PaddleL": {
+   "kind": "slide",
+   "axis": "x",
+   "pivot": [
+    -1.02,
+    -0.38,
+    0.7712
+   ],
+   "limit": 0.1,
+   "rest": 0.0
+  },
+  "PaddleR": {
+   "kind": "slide",
+   "axis": "x",
+   "pivot": [
+    1.02,
+    0.38,
+    0.7712
+   ],
+   "limit": 0.1,
+   "rest": 0.0
+  },
+  "Ball": {
+   "kind": "slide",
+   "axis": "x",
+   "pivot": [
+    -0.62,
+    -0.1,
+    0.78
+   ],
+   "limit": 0.1,
+   "rest": 0.0
+  }
+ },
+ "slots": {
+  "Player_1": {
+   "position": [
+    -1.75,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.5,
+    0.6,
+    1.8
+   ],
+   "part": null
+  },
+  "Player_2": {
+   "position": [
+    1.75,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.5,
+    0.6,
+    1.8
+   ],
+   "part": null
+  }
+ }
+}

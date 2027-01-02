@@ -1,0 +1,195 @@
+{
+ "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
+ "id": "GH_PoolTable_01",
+ "space": "blender",
+ "parts": {
+  "Ball0": {
+   "kind": "slide",
+   "axis": "x",
+   "pivot": [
+    -0.56,
+    0.0,
+    0.7936
+   ],
+   "limit": 0.1,
+   "rest": 0.0
+  },
+  "Ball1": {
+   "kind": "slide",
+   "axis": "z",
+   "pivot": [
+    0.56,
+    0.0,
+    0.7936
+   ],
+   "limit": 0.1,
+   "rest": 0.0
+  },
+  "Ball2": {
+   "kind": "slide",
+   "axis": "z",
+   "pivot": [
+    0.6101,
+    0.0289,
+    0.7936
+   ],
+   "limit": 0.1,
+   "rest": 0.0
+  },
+  "Ball3": {
+   "kind": "slide",
+   "axis": "z",
+   "pivot": [
+    0.6601,
+    0.0578,
+    0.7936
+   ],
+   "limit": 0.1,
+   "rest": 0.0
+  },
+  "Ball4": {
+   "kind": "slide",
+   "axis": "z",
+   "pivot": [
+    0.7102,
+    0.0867,
+    0.7936
+   ],
+   "limit": 0.1,
+   "rest": 0.0
+  },
+  "Ball5": {
+   "kind": "slide",
+   "axis": "z",
+   "pivot": [
+    0.7602,
+    -0.1156,
+    0.7936
+   ],
+   "limit": 0.1,
+   "rest": 0.0
+  },
+  "Ball6": {
+   "kind": "slide",
+   "axis": "z",
+   "pivot": [
+    0.7602,
+    0.0578,
+    0.7936
+   ],
+   "limit": 0.1,
+   "rest": 0.0
+  },
+  "Ball7": {
+   "kind": "slide",
+   "axis": "z",
+   "pivot": [
+    0.7102,
+    -0.0289,
+    0.7936
+   ],
+   "limit": 0.1,
+   "rest": 0.0
+  },
+  "Ball8": {
+   "kind": "slide",
+   "axis": "z",
+   "pivot": [
+    0.6601,
+    0.0,
+    0.7936
+   ],
+   "limit": 0.1,
+   "rest": 0.0
+  },
+  "Ball9": {
+   "kind": "slide",
+   "axis": "z",
+   "pivot": [
+    0.6101,
+    -0.0289,
+    0.7936
+   ],
+   "limit": 0.1,
+   "rest": 0.0
+  },
+  "Ball10": {
+   "kind": "slide",
+   "axis": "z",
+   "pivot": [
+    0.6601,
+    -0.0578,
+    0.7936
+   ],
+   "limit": 0.1,
+   "rest": 0.0
+  },
+  "Ball11": {
+   "kind": "slide",
+   "axis": "z",
+   "pivot": [
+    0.7102,
+    -0.0867,
+    0.7936
+   ],
+   "limit": 0.1,
+   "rest": 0.0
+  },
+  "Ball12": {
+   "kind": "slide",
+   "axis": "z",
+   "pivot": [
+    0.7602,
+    0.1156,
+    0.7936
+   ],
+   "limit": 0.1,
+   "rest": 0.0
+  },
+  "Ball13": {
+   "kind": "slide",
+   "axis": "z",
+   "pivot": [
+    0.7602,
+    -0.0578,
+    0.7936
+   ],
+   "limit": 0.1,
+   "rest": 0.0
+  },
+  "Ball14": {
+   "kind": "slide",
+   "axis": "z",
+   "pivot": [
+    0.7102,
+    0.0289,
+    0.7936
+   ],
+   "limit": 0.1,
+   "rest": 0.0
+  },
+  "Ball15": {
+   "kind": "slide",
+   "axis": "z",
+   "pivot": [
+    0.7602,
+    0.0,
+    0.7936
+   ],
+   "limit": 0.1,
+   "rest": 0.0
+  },
+  "Cue": {
+   "kind": "slide",
+   "axis": "x",
+   "pivot": [
+    -0.72,
+    -0.678,
+    0.8205
+   ],
+   "limit": 0.2,
+   "rest": 0.0
+  }
+ },
+ "slots": {}
+}
