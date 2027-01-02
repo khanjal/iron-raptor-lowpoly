@@ -1293,7 +1293,7 @@ Checked with `tests/test_city_buildings.py` and looked at from the street, back,
 
 ## Ordinary neighbours and things on the pavement (2027-01-02)
 
-Eighteen plain buildings to stand between the known ones (`art/scripts/neighbours_abroad.py`, `neighbours_usa.py`, `NEIGHBOURS_...` in `tools/catalog_buildings.py`, brief `docs/assets/briefs/neighbours.md`): Las Vegas 3, Tokyo 4, London 4, Paris 3, San Francisco 2, New York 2. And nine street pieces of at most 500 triangles (`art/scripts/street_corners.py`, `CORNERS` in `tools/catalog_abroad.py`, brief `streets-abroad.md`). The site goes to 2,611. None stands for one real building, and every sign is blank.
+Eighteen plain buildings to stand between the known ones (`art/scripts/neighbours_abroad.py`, `neighbours_usa.py`, `NEIGHBOURS_...` in `tools/catalog_buildings.py`, brief `docs/assets/briefs/neighbours.md`): Las Vegas 3, Tokyo 4, London 4, Paris 3, San Francisco 2, New York 2. And nine street pieces of at most 500 triangles (`art/scripts/street_corners.py`, `CORNERS` in `tools/catalog_abroad.py`, brief `streets-abroad.md`). The site goes to 2,631. None stands for one real building, and every sign is blank.
 
 New in `landmark_kit.py`: `shop_floor` (shop windows with street doors between them) and `back_door`. The treads of the two station stairs lie flat on the pavement and get darker, because nothing can go below the ground a model stands on. Checked with `tests/test_city_buildings.py` and `tests/test_streets_abroad.py` and looked at from the street, back, close and above in three.js. **Not checked:** in the game, at night, FBX.
 
@@ -1317,12 +1317,12 @@ A third set of ten the same day (`art/scripts/desk_tanks_small.py`, same brief, 
 
 ## A neon future: 15 things and 10 to wear (2027-01-02)
 
-The second set in `catalog_things.py`, for the office game's floors in the style of a neon future: `desk_future.py` (brief `docs/assets/briefs/future-things.md`) and `worn_future.py` (brief `worn.md`, "The neon future"). The site goes to 2,609. A globe, two koi and a bonsai hang in the air on purpose (`LIGHT` and `FLOATS` in `tests/test_things.py`), as does the drone by the shoulder. **Not checked:** FBX, another engine, the spinning parts and the robot's head moving in an engine.
+The second set in `catalog_things.py`, for the office game's floors in the style of a neon future: `desk_future.py` (brief `docs/assets/briefs/future-things.md`) and `worn_future.py` (brief `worn.md`, "The neon future"). The site goes to 2,656. A globe, two koi and a bonsai hang in the air on purpose (`LIGHT` and `FLOATS` in `tests/test_things.py`), as does the drone by the shoulder. **Not checked:** FBX, another engine, the spinning parts and the robot's head moving in an engine.
 
 ## Playful: 22 things and 19 to wear (2027-01-02)
 
-The third set in `catalog_things.py`: `desk_playful.py` (brief `docs/assets/briefs/playful-things.md`) and `worn_playful.py` (brief `worn.md`, "Costumes and jokes"). The site goes to 2,650. The chicken and the ukulele are two models each, one for the desk and one for a hand. **Not checked:** FBX, another engine, the moving parts in an engine.
+The third set in `catalog_things.py`: `desk_playful.py` (brief `docs/assets/briefs/playful-things.md`) and `worn_playful.py` (brief `worn.md`, "Costumes and jokes"). The site goes to 2,697. The chicken and the ukulele are two models each, one for the desk and one for a hand. **Not checked:** FBX, another engine, the moving parts in an engine.
 
 ## Things for a cat or a dog (2027-01-02)
 
-Seven models (`art/scripts/pet_things.py`, `tools/catalog_pet_things.py`, brief `docs/assets/briefs/pet-things.md`, `tests/test_pet_things.py`), asked for by the game Next Cube Over, whose pets lie down by their owner's chair; the site goes to 2,591. New types `decor/pet/bed` and `decor/pet/supplies`. The test holds how high a pet lies in each bed, because the game puts it there.
+Seven models (`art/scripts/pet_things.py`, `tools/catalog_pet_things.py`, brief `docs/assets/briefs/pet-things.md`, `tests/test_pet_things.py`), asked for by the game Next Cube Over, whose pets lie down by their owner's chair; the site goes to 2,704. New types `decor/pet/bed` and `decor/pet/supplies`. The test holds how high a pet lies in each bed, because the game puts it there.
