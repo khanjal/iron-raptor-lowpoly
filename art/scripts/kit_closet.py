@@ -38,7 +38,7 @@ LAP_TOP, LAP_CLOTH, LINING = .92, .006, .004       # a sitter's lap: below this 
 HAIR_OUT, HAIR_FROM = .022, 1.60                   # how much further back long hair hangs, in full from .08 below this height
 HOOD_FROM, HOOD_WIDE, HOOD_DEEP = 1.33, .12, .070  # a hood on the back: its lowest height, its half width, and the depth it can only come near
 EAR = .010                                         # how much further out the ears on a hood lie
-WRIST, ANKLE = .745, .101                        # where the hand and the foot begin
+WRIST, ANKLE = .71, .101                        # where the hand and the foot begin
 
 
 def roomy(figure):
