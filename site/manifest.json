@@ -82907,6 +82907,471 @@
    ]
   },
   {
+   "id": "GD_Aquarium_01",
+   "name": "Aquarium with tropical fish",
+   "type": "decor/pet/aquarium",
+   "tags": [
+    "animal",
+    "aquarium",
+    "black",
+    "desk",
+    "fish",
+    "glass",
+    "home",
+    "indoor",
+    "neon",
+    "new",
+    "office",
+    "pet",
+    "platy",
+    "tank",
+    "tetra",
+    "tropical",
+    "water",
+    "white",
+    "wood"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1928,
+   "size": [
+    0.406,
+    0.262,
+    0.206
+   ],
+   "glb": "models/GD_Aquarium_01.glb",
+   "thumb": "thumbs/GD_Aquarium_01.png",
+   "parts": {
+    "Fish1": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.07,
+      0.165,
+      0.03
+     ],
+     "limit": 20,
+     "rest": 0.0,
+     "label": "Fish 1",
+     "short": "Fish 1",
+     "group": "Other"
+    },
+    "Fish2": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.01,
+      0.185,
+      0.012
+     ],
+     "limit": 20,
+     "rest": 0.0,
+     "label": "Fish 2",
+     "short": "Fish 2",
+     "group": "Other"
+    },
+    "Fish3": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.02,
+      0.148,
+      0.04
+     ],
+     "limit": 20,
+     "rest": 0.0,
+     "label": "Fish 3",
+     "short": "Fish 3",
+     "group": "Other"
+    },
+    "Fish4": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.085,
+      0.118,
+      -0.0
+     ],
+     "limit": 20,
+     "rest": 0.0,
+     "label": "Fish 4",
+     "short": "Fish 4",
+     "group": "Other"
+    },
+    "Fish5": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.115,
+      0.105,
+      -0.004
+     ],
+     "limit": 20,
+     "rest": 0.0,
+     "label": "Fish 5",
+     "short": "Fish 5",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GD_Aquarium_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Frame",
+     "swatch": 144,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Sand or soil",
+     "swatch": 69,
+     "hex": "#EBDDB5"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "144": "#F2F2EE",
+      "69": "#8C8C88"
+     }
+    },
+    {
+     "name": "Wood",
+     "hex": "#6B4A2E",
+     "swap": {
+      "144": "#6B4A2E",
+      "69": "#56708F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_BettaTank_01",
+   "name": "Betta tank",
+   "type": "decor/pet/aquarium",
+   "tags": [
+    "animal",
+    "aquarium",
+    "betta",
+    "blue-and-red",
+    "cube",
+    "desk",
+    "fighting-fish",
+    "fish",
+    "glass",
+    "home",
+    "indoor",
+    "new",
+    "office",
+    "pet",
+    "tank",
+    "teal",
+    "water",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 950,
+   "size": [
+    0.216,
+    0.222,
+    0.206
+   ],
+   "glb": "models/GD_BettaTank_01.glb",
+   "thumb": "thumbs/GD_BettaTank_01.png",
+   "parts": {
+    "Body": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.12,
+      0.018
+     ],
+     "limit": 20,
+     "rest": 0.0,
+     "label": "Body",
+     "short": "Body",
+     "group": "Other"
+    },
+    "Tail": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.022,
+      0.12,
+      0.018
+     ],
+     "limit": 35,
+     "rest": 0.0,
+     "label": "Tail",
+     "short": "Tail",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GD_BettaTank_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 127,
+     "hex": "#4A90E2"
+    },
+    {
+     "part": "Back",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    },
+    {
+     "part": "Fins",
+     "swatch": 13,
+     "hex": "#B8443B"
+    },
+    {
+     "part": "Gravel",
+     "swatch": 75,
+     "hex": "#2E4A7A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue and red",
+     "hex": "#4A90E2",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "127": "#F2F2EE",
+      "40": "#E6E2D6",
+      "13": "#EFB3AC",
+      "75": "#8C8C88"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "127": "#5FA5A0",
+      "40": "#2E6A4A",
+      "13": "#6E4FA0",
+      "75": "#EBDDB5"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_TurtleTank_01",
+   "name": "Water turtle tank",
+   "type": "decor/pet/aquarium",
+   "tags": [
+    "animal",
+    "aquarium",
+    "desk",
+    "glass",
+    "green",
+    "home",
+    "indoor",
+    "new",
+    "office",
+    "olive",
+    "pet",
+    "red-eared",
+    "reptile",
+    "slider",
+    "tank",
+    "turtle",
+    "water"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1590,
+   "size": [
+    0.406,
+    0.306,
+    0.206
+   ],
+   "glb": "models/GD_TurtleTank_01.glb",
+   "thumb": "thumbs/GD_TurtleTank_01.png",
+   "parts": {
+    "Body": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.05,
+      0.104,
+      0.022
+     ],
+     "limit": 20,
+     "rest": 0.0,
+     "label": "Body",
+     "short": "Body",
+     "group": "Other"
+    },
+    "Head": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.02,
+      0.103,
+      0.022
+     ],
+     "limit": 35,
+     "rest": 0.0,
+     "label": "Head",
+     "short": "Head",
+     "group": "Other"
+    },
+    "LegFront_L": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      -0.026,
+      0.1,
+      -0.002
+     ],
+     "limit": 35,
+     "rest": 0.0,
+     "label": "Left leg front",
+     "short": "Left leg front",
+     "group": "Other"
+    },
+    "LegHind_L": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      -0.076,
+      0.1,
+      -0.002
+     ],
+     "limit": 35,
+     "rest": 0.0,
+     "label": "Left leg hind",
+     "short": "Left leg hind",
+     "group": "Other"
+    },
+    "LegFront_R": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      -0.026,
+      0.1,
+      0.046
+     ],
+     "limit": 35,
+     "rest": 0.0,
+     "label": "Right leg front",
+     "short": "Right leg front",
+     "group": "Other"
+    },
+    "LegHind_R": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      -0.076,
+      0.1,
+      0.046
+     ],
+     "limit": 35,
+     "rest": 0.0,
+     "label": "Right leg hind",
+     "short": "Right leg hind",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GD_TurtleTank_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Shell",
+     "swatch": 39,
+     "hex": "#3F7D3A"
+    },
+    {
+     "part": "Darker plates",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {}
+    },
+    {
+     "name": "Olive",
+     "hex": "#6F7F4A",
+     "swap": {
+      "39": "#6F7F4A",
+      "50": "#5A4630"
+     }
+    }
+   ]
+  },
+  {
    "id": "GD_DogLeashFar_01",
    "name": "Dog leash, held, distant",
    "type": "decor/pet/dog-leash",
@@ -83111,6 +83576,579 @@
      "part": "Rim",
      "swatch": 41,
      "hex": "#9FC8D8"
+    }
+   ]
+  },
+  {
+   "id": "GD_BoxTurtleTank_01",
+   "name": "Box turtle terrarium",
+   "type": "decor/pet/terrarium",
+   "tags": [
+    "animal",
+    "box-turtle",
+    "brown-and-gold",
+    "dark-and-orange",
+    "desk",
+    "glass",
+    "home",
+    "indoor",
+    "new",
+    "office",
+    "olive-and-yellow",
+    "pet",
+    "reptile",
+    "tank",
+    "terrarium",
+    "tortoise",
+    "turtle"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1854,
+   "size": [
+    0.406,
+    0.306,
+    0.206
+   ],
+   "glb": "models/GD_BoxTurtleTank_01.glb",
+   "thumb": "thumbs/GD_BoxTurtleTank_01.png",
+   "parts": {
+    "Body": {
+     "kind": "slide",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.04,
+      0.044,
+      0.022
+     ],
+     "limit": 0.02,
+     "rest": 0.0,
+     "label": "Body",
+     "short": "Body",
+     "group": "Other"
+    },
+    "Head": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.066,
+      0.022
+     ],
+     "limit": 30,
+     "rest": 0.0,
+     "label": "Head",
+     "short": "Head",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GD_BoxTurtleTank_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Shell",
+     "swatch": 51,
+     "hex": "#5A4630"
+    },
+    {
+     "part": "Rays",
+     "swatch": 34,
+     "hex": "#D9A441"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown and gold",
+     "hex": "#5A4630",
+     "swap": {}
+    },
+    {
+     "name": "Olive and yellow",
+     "hex": "#6F7F4A",
+     "swap": {
+      "51": "#6F7F4A",
+      "34": "#F2DC3C"
+     }
+    },
+    {
+     "name": "Dark and orange",
+     "hex": "#1F1A17",
+     "swap": {
+      "51": "#1F1A17",
+      "34": "#E8922A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_DragonTank_01",
+   "name": "Bearded dragon terrarium",
+   "type": "decor/pet/terrarium",
+   "tags": [
+    "animal",
+    "bearded-dragon",
+    "dark",
+    "desert",
+    "desk",
+    "glass",
+    "home",
+    "indoor",
+    "lizard",
+    "new",
+    "office",
+    "pet",
+    "red",
+    "reptile",
+    "sand",
+    "tank",
+    "terrarium"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1810,
+   "size": [
+    0.406,
+    0.306,
+    0.206
+   ],
+   "glb": "models/GD_DragonTank_01.glb",
+   "thumb": "thumbs/GD_DragonTank_01.png",
+   "parts": {
+    "Body": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.0023,
+      0.099,
+      -0.0056
+     ],
+     "limit": 0.004,
+     "rest": 0.0,
+     "label": "Body",
+     "short": "Body",
+     "group": "Other"
+    },
+    "Tail": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.0398,
+      0.098,
+      -0.0108
+     ],
+     "limit": 8,
+     "rest": 0.0,
+     "label": "Tail",
+     "short": "Tail",
+     "group": "Other"
+    },
+    "Head": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.0524,
+      0.1245,
+      0.002
+     ],
+     "limit": -18,
+     "rest": 0.0,
+     "label": "Head",
+     "short": "Head",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GD_DragonTank_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Bands and beard",
+     "swatch": 4,
+     "hex": "#9A5A3A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Sand",
+     "hex": "#9A5A3A",
+     "swap": {}
+    },
+    {
+     "name": "Dark",
+     "hex": "#4A3322",
+     "swap": {
+      "4": "#4A3322"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#C0392B",
+     "swap": {
+      "4": "#C0392B"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_GeckoTank_01",
+   "name": "Leopard gecko terrarium",
+   "type": "decor/pet/terrarium",
+   "tags": [
+    "animal",
+    "desert",
+    "desk",
+    "gecko",
+    "glass",
+    "home",
+    "indoor",
+    "leopard",
+    "lizard",
+    "new",
+    "office",
+    "orange",
+    "pet",
+    "reptile",
+    "spotted",
+    "tank",
+    "terrarium",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1914,
+   "size": [
+    0.406,
+    0.262,
+    0.206
+   ],
+   "glb": "models/GD_GeckoTank_01.glb",
+   "thumb": "thumbs/GD_GeckoTank_01.png",
+   "parts": {
+    "Body": {
+     "kind": "slide",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.052,
+      0.014
+     ],
+     "limit": 0.01,
+     "rest": 0.0,
+     "label": "Body",
+     "short": "Body",
+     "group": "Other"
+    },
+    "Tail": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.056,
+      0.0625,
+      -0.001
+     ],
+     "limit": 15,
+     "rest": 0.0,
+     "label": "Tail",
+     "short": "Tail",
+     "group": "Other"
+    },
+    "Head": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.032,
+      0.0665,
+      0.0085
+     ],
+     "limit": 35,
+     "rest": 0.0,
+     "label": "Head",
+     "short": "Head",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GD_GeckoTank_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Coat",
+     "swatch": 111,
+     "hex": "#F0CE3C"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Spotted",
+     "hex": "#F0CE3C",
+     "swap": {}
+    },
+    {
+     "name": "Orange",
+     "hex": "#E8922A",
+     "swap": {
+      "111": "#E8922A"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#EBDDB5",
+     "swap": {
+      "111": "#EBDDB5"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_SnakeTank_01",
+   "name": "Corn snake terrarium",
+   "type": "decor/pet/terrarium",
+   "tags": [
+    "animal",
+    "corn-snake",
+    "desk",
+    "glass",
+    "gray",
+    "grey",
+    "home",
+    "indoor",
+    "new",
+    "office",
+    "orange-and-red",
+    "pet",
+    "reptile",
+    "snake",
+    "snow",
+    "tank",
+    "terrarium"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 2134,
+   "size": [
+    0.406,
+    0.262,
+    0.206
+   ],
+   "glb": "models/GD_SnakeTank_01.glb",
+   "thumb": "thumbs/GD_SnakeTank_01.png",
+   "parts": {
+    "Head": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.084,
+      0.1137,
+      -0.004
+     ],
+     "limit": 30,
+     "rest": 0.0,
+     "label": "Head",
+     "short": "Head",
+     "group": "Other"
+    },
+    "Tongue": {
+     "kind": "slide",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.054,
+      0.113,
+      -0.004
+     ],
+     "limit": -0.01,
+     "rest": 0.0,
+     "label": "Tongue",
+     "short": "Tongue",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GD_SnakeTank_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Coat",
+     "swatch": 32,
+     "hex": "#E08A3C"
+    },
+    {
+     "part": "Saddles",
+     "swatch": 102,
+     "hex": "#C0392B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Orange and red",
+     "hex": "#E08A3C",
+     "swap": {}
+    },
+    {
+     "name": "Gray",
+     "hex": "#8C8C88",
+     "swap": {
+      "32": "#8C8C88",
+      "102": "#4A3322"
+     }
+    },
+    {
+     "name": "Snow",
+     "hex": "#E6DFCF",
+     "swap": {
+      "32": "#E6DFCF",
+      "102": "#EFB3AC"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_TarantulaTank_01",
+   "name": "Tarantula terrarium",
+   "type": "decor/pet/terrarium",
+   "tags": [
+    "animal",
+    "arachnid",
+    "blue",
+    "brown",
+    "desk",
+    "glass",
+    "home",
+    "indoor",
+    "new",
+    "office",
+    "pet",
+    "red-knee",
+    "red-knees",
+    "spider",
+    "tank",
+    "tarantula",
+    "terrarium"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1958,
+   "size": [
+    0.406,
+    0.262,
+    0.206
+   ],
+   "glb": "models/GD_TarantulaTank_01.glb",
+   "thumb": "thumbs/GD_TarantulaTank_01.png",
+   "parts": {
+    "Body": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.03,
+      0.046,
+      0.014
+     ],
+     "limit": 0.003,
+     "rest": 0.0,
+     "label": "Body",
+     "short": "Body",
+     "group": "Other"
+    },
+    "FrontLegs": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.042,
+      0.066,
+      0.014
+     ],
+     "limit": -30,
+     "rest": 0.0,
+     "label": "Front legs",
+     "short": "Front legs",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GD_TarantulaTank_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Legs and body",
+     "swatch": 29,
+     "hex": "#1F1A17"
+    },
+    {
+     "part": "Knees",
+     "swatch": 124,
+     "hex": "#D9702A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red knees",
+     "hex": "#1F1A17",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#2B3A55",
+     "swap": {
+      "29": "#2B3A55",
+      "124": "#6E4FA0"
+     }
+    },
+    {
+     "name": "Brown",
+     "hex": "#5A4630",
+     "swap": {
+      "29": "#5A4630",
+      "124": "#C49A5E"
+     }
     }
    ]
   },
