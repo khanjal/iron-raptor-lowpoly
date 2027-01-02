@@ -5,7 +5,7 @@ from dataclasses import replace
 from mathutils import Vector
 
 from fresh_people import HEAD
-from kit_pieces import LAYERS, Piece, lip, piece, laid
+from kit_pieces import LAYERS, Piece, lip, piece
 
 
 def lining(f, ring, colour):
