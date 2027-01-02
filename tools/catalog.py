@@ -2289,18 +2289,17 @@ PAINTS.update(catalog_buildings.PAINTS_BUILDINGS)
 for _id, _r in catalog_buildings.ASSETS_BUILDINGS.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
 
-<<<<<<< ours
-# ===== The break room (tools/catalog_break_room.py) ===================================================================
-import catalog_break_room  # noqa: E402
-
-BUILD.update(catalog_break_room.BUILD_BREAK_ROOM)
-for _id, _r in catalog_break_room.ASSETS_BREAK_ROOM.items():
-=======
 # ===== Things to hold and read (tools/catalog_reading.py) =============================================================
 import catalog_reading  # noqa: E402
 
 BUILD.update(catalog_reading.BUILD_READING)
 PAINTS.update(catalog_reading.PAINTS_READING)
 for _id, _r in catalog_reading.ASSETS_READING.items():
->>>>>>> theirs
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
+# ===== The break room (tools/catalog_break_room.py) ===================================================================
+import catalog_break_room  # noqa: E402
+
+BUILD.update(catalog_break_room.BUILD_BREAK_ROOM)
+for _id, _r in catalog_break_room.ASSETS_BREAK_ROOM.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
