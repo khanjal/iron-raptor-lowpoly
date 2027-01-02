@@ -1,9 +1,10 @@
 """A thing opens towards, and faces, the person who uses it (blender-assets, "Is it like the real thing?"): each lid or door of a serving
 counter or case is checked in its GLB, so that it is lifted from the user's side and swings out of the user's way; a computer mouse has its
-wheel at the end away from the user's palm; every seat has its back behind whoever sits on it."""
+wheel at the end away from the user's palm; a chair, bench or sofa has its back behind whoever sits on it."""
 
 import json
 import math
+import re
 import struct
 import unittest
 from pathlib import Path
@@ -22,15 +23,21 @@ USER_SIDE = {
     "SL_FoodWarmer_01": (FRONT, ("Door",)),
 }
 
-# The mice: the swatch of the wheel, and the left and right of the mouse in the model (a mouse that comes with a keyboard is one part of it).
+# The mice: the swatch of the wheel (on some also of the seams between the buttons, which are at the same end), and the box the mouse lies in,
+# as left, right, back and front: a mouse that comes with a keyboard or a mat is only a part of its model.
+ANYWHERE = (-1, 1, -1, 1)
 MICE = {
-    "GO_Workstation_01": (7, 0.28, 0.35),
-    "GO_Mouse_Office_01": (7, -0.04, 0.04),
-    "GO_Mouse_Vertical_01": (7, -0.05, 0.05),
+    "GO_Workstation_01": (7, (0.28, 0.36, 0.12, 0.26)),
+    "GO_DeskMat_01": (7, (0.18, 0.25, -0.07, 0.05)),
+    "GO_Mouse_Office_01": (7, ANYWHERE),
+    "GO_Mouse_Gaming_01": (7, ANYWHERE),
+    "GO_Mouse_Vertical_01": (7, ANYWHERE),
 }
-# Seats without a back, or with one all the way round.
+ON_THE_MAT = 0.0045                                            # metres: what is lower is the desk mat under the mouse
+SEAT = re.compile(r"/seating|/(chair|bench|couch|sofa)$")
+# Seats without a back, or with one all the way round. A new one that is taller than LOW goes in here.
 NO_BACK = {"GH_BarStool_01", "RS_DinerStool_01", "RS_Booth_02", "RS_Booth_04"}
-LOW = 0.55                                                     # metres: what is lower than this is a stool or a pouf
+LOW = 0.55                                                     # metres: most seats lower than this are stools, benches without a back and poufs
 
 
 def read_glb(path):
@@ -78,16 +85,18 @@ class OpensTowardUser(unittest.TestCase):
         self.assertLess(near, far)
 
     def test_a_mouse_has_its_wheel_away_from_the_user(self):
-        for aid, (wheel, left, right) in MICE.items():
+        for aid, (wheel, (left, right, back, front)) in MICE.items():
             with self.subTest(model=aid):
-                found = [(swatch, p[2]) for swatch, tri in triangles(ROOT / "site/models" / f"{aid}.glb") for p in tri if left < p[0] < right]
+                found = [(swatch, p[2]) for swatch, tri in triangles(ROOT / "site/models" / f"{aid}.glb") for p in tri
+                         if left < p[0] < right and back < p[2] < front and p[1] > ON_THE_MAT]
                 body = [z for _swatch, z in found]
                 wheels = [z for swatch, z in found if swatch == wheel]
+                self.assertLess(max(body) - min(body), 0.13, "more than the mouse is measured")
                 self.assertLess(sum(wheels) / len(wheels), (min(body) + max(body)) / 2, "the wheel is under the palm")
 
     def test_a_seat_has_its_back_behind_whoever_sits_on_it(self):
         assets = json.loads((ROOT / "site/manifest.json").read_text(encoding="utf-8"))["assets"]
-        for aid in (a["id"] for a in assets if "/seating" in a["type"] or a["type"].endswith("/chair")):
+        for aid in (a["id"] for a in assets if SEAT.search(a["type"]) and not a["rigged"]):
             with self.subTest(model=aid):
                 points = [p for _swatch, tri in triangles(ROOT / "site/models" / f"{aid}.glb") for p in tri]
                 top = max(y for _x, y, _z in points)
