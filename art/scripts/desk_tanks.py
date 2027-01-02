@@ -296,6 +296,13 @@ def aquarium():
     return p
 
 
+def betta_coat(band, side):
+    """A dark head and a blue body, lighter along the back."""
+    if band == 0:
+        return "navy"
+    return "truck_blue" if side in (0, 5) else "wing_blue"
+
+
 @piece("BettaTank")
 def betta_tank():
     """One betta with its long fins, in a cube of its own: broad leaves to rest on, three stones and blue gravel."""
@@ -311,9 +318,8 @@ def betta_tank():
     x, y, z = 0.0, -0.018, 0.120
     long = 0.050
     with p.part(BODY, pivot=(x, y, z), kind="hinge", axis="z", limit=20):
-        coat = lambda band, side: "navy" if band == 0 else ("truck_blue" if side in (0, 5) else "wing_blue")  # noqa: E731
         stations = [(0.52, 0.02, 0.03), (0.42, 0.5, 0.5), (0.20, 0.95, 0.95), (-0.05, 1.0, 1.0), (-0.30, 0.65, 0.75), (-0.48, 0.3, 0.5)]
-        hide(p, [(x + long * s, y, z) for s, _w, _h in stations], [long * 0.12 * w for _s, w, _h in stations], [long * 0.17 * h for _s, _w, h in stations], coat, n=6)
+        hide(p, [(x + long * s, y, z) for s, _w, _h in stations], [long * 0.12 * w for _s, w, _h in stations], [long * 0.17 * h for _s, _w, h in stations], betta_coat, n=6)
         eyes(p, (x + 0.019, y, z + 0.002), 0.0019, spread=0.0036)
         fin(p, "cloth_red", [(x + 0.004, y, z + 0.007), (x - 0.006, y, z + 0.026), (x - 0.024, y, z + 0.022), (x - 0.020, y, z + 0.005)])                 # back fin
         fin(p, "cloth_red", [(x + 0.008, y, z - 0.007), (x - 0.018, y, z - 0.004), (x - 0.030, y, z - 0.026), (x - 0.008, y, z - 0.022)])                # belly fin
@@ -369,6 +375,26 @@ def turtle_head(p, neck, nose, r, paint, eye, n=8):
     eyes(p, (spot.x, spot.y, spot.z + r * 0.30), r * 0.17, eye, spread=r * 0.80)
 
 
+SLIDER_SKIN, SLIDER_LINE = "book_green", "paint_yellow"
+
+
+def slider_face(band, side):
+    """Green with a yellow chin, and the red ear a red-eared slider is named after."""
+    if side in (1, 6) and band in (1, 2):
+        return "label_red"
+    return SLIDER_LINE if side in (3, 4) else SLIDER_SKIN
+
+
+def slider_legs(p, x, y, z):
+    """Four paddles about (x, y, z), each a part that swings about where it leaves the shell."""
+    for side, left in ((1, "L"), (-1, "R")):
+        for name, sx, back in (("Front", 0.024, -0.010), ("Hind", -0.026, -0.014)):
+            root = (x + sx, y + side * 0.024, z - 0.004)
+            with p.part(f"Leg{name}_{left}", pivot=root, kind="hinge", axis="z", limit=side * 30, on=BODY):
+                hide(p, [root, (x + sx + 0.004, y + side * 0.036, z - 0.007), (x + sx + back, y + side * 0.050, z - 0.010)], [0.005, 0.0062, 0.0055], [0.0045, 0.0035, 0.0012],
+                     lambda band, k: SLIDER_LINE if k in (0, 7) and band else SLIDER_SKIN)
+
+
 @piece("TurtleTank")
 def turtle_tank():
     """A young red-eared slider swimming under its basking dock, with a heat lamp over the dock."""
@@ -388,7 +414,7 @@ def turtle_tank():
     weed(p, -0.120, 0.074, bed, 0.09, 5, "corn_green")
     stones(p, ((-0.155, -0.058, 0.015, ROCK), (0.070, -0.060, 0.018, "fabric_grey"), (0.098, -0.066, 0.011, ROCK), (-0.040, 0.060, 0.012, "concrete")), bed)
     x, y, z = -0.050, -0.022, 0.104
-    skin, line = "book_green", "paint_yellow"
+    skin, line = SLIDER_SKIN, SLIDER_LINE
     with p.part(BODY, pivot=(x, y, z), kind="hinge", axis="z", limit=20):
         plate = lambda k: "tractor_green" if k % 2 else "leaf_dark"  # noqa: E731
         rim = dome(p, (x, y, z), (0.042, 0.035), 0.021, ((0.0, 1.0, lambda k: line if k % 2 else "tractor_green"), (0.30, 0.90, plate), (0.34, 0.88, lambda k: line),
@@ -396,14 +422,8 @@ def turtle_tank():
         belly(p, rim, z - 0.009, line, "tractor_green")
         lib.sweep(p, skin, [(x - 0.036, y, z - 0.003), (x - 0.056, y, z - 0.005)], [0.004, 0.0008], n=5)
     with p.part(HEAD, pivot=(x + 0.030, y, z - 0.001), kind="hinge", axis="z", limit=35, on=BODY):
-        face = lambda band, side: ("label_red" if band in (1, 2) else skin) if side in (1, 6) else (line if side in (3, 4) else skin)  # noqa: E731
-        turtle_head(p, (x + 0.030, y, z - 0.001), (x + 0.067, y, z + 0.006), 0.0098, face, BLACK)
-    for side, left in ((1, "L"), (-1, "R")):
-        for name, sx, back in (("Front", 0.024, -0.010), ("Hind", -0.026, -0.014)):
-            root = (x + sx, y + side * 0.024, z - 0.004)
-            with p.part(f"Leg{name}_{left}", pivot=root, kind="hinge", axis="z", limit=side * 30, on=BODY):
-                hide(p, [root, (x + sx + 0.004, y + side * 0.036, z - 0.007), (x + sx + back, y + side * 0.050, z - 0.010)], [0.005, 0.0062, 0.0055], [0.0045, 0.0035, 0.0012],
-                     lambda band, k: line if k in (0, 7) and band else skin)
+        turtle_head(p, (x + 0.030, y, z - 0.001), (x + 0.067, y, z + 0.006), 0.0098, slider_face, BLACK)
+    slider_legs(p, x, y, z)
     return p
 
 
@@ -484,10 +504,11 @@ def gecko_tank():
     with p.part(BODY, pivot=(0.0, -0.014, top), kind="slide", axis="x", limit=0.01):
         hide(p, spine, along([0.0075, 0.0115, 0.0145, 0.0140, 0.0110, 0.0080], len(spine)), along([0.0070, 0.0095, 0.0112, 0.0108, 0.0090, 0.0072], len(spine)), skin, flat=0.95)
         lizard_legs(p, coat, ((0.026, -0.003, z - 0.002, 1, 1), (0.024, -0.016, z - 0.002, -1, 1), (-0.046, 0.002, z - 0.003, 1, -1), (-0.050, -0.010, z - 0.003, -1, -1)), top)
+    ring = lambda band: spot if band % 3 == 1 else "paint_white"  # noqa: E731
     tail = smooth([(-0.054, 0.0, z - 0.001), (-0.080, 0.016, z - 0.003), (-0.100, 0.020, z - 0.005), (-0.122, 0.006, z - 0.0078)], 3)
     with p.part(TAIL, pivot=(-0.056, 0.001, z - 0.001), kind="hinge", axis="z", limit=15, on=BODY):
         hide(p, tail, along([0.006, 0.0105, 0.0115, 0.0085, 0.0045, 0.0012], len(tail)), along([0.006, 0.0095, 0.0100, 0.0075, 0.004, 0.0012], len(tail)),
-             lambda band, side: pale if side in (3, 4) else (spot if band % 3 == 1 else "paint_white"))
+             lambda band, side: pale if side in (3, 4) else ring(band))
     with p.part(HEAD, pivot=(0.032, -0.0085, z + 0.003), kind="hinge", axis="z", limit=35, on=BODY):
         path = [(0.030, -0.009, z + 0.002), (0.042, -0.005, z + 0.0045), (0.054, -0.001, z + 0.006), (0.064, 0.003, z + 0.005), (0.072, 0.006, z + 0.003)]
         hide(p, path, [0.0072, 0.0098, 0.0125, 0.0095, 0.0040], [0.0064, 0.0078, 0.0088, 0.0070, 0.0032], skin)
@@ -495,6 +516,29 @@ def gecko_tank():
             shapes.blob(p, pale, (0.058 - side * 0.0032, 0.001 + side * 0.0088, z + 0.0095), (0.0034, 0.0030, 0.0034), n=6, rings=1)
             shapes.blob(p, spot, (0.0585 - side * 0.0042, 0.001 + side * 0.0108, z + 0.0097), (0.0019, 0.0016, 0.0027), n=6, rings=1)
     return p
+
+
+DRAGON_COAT, DRAGON_PALE = "orange_cat", "cream"
+
+
+def dragon_spines(p, spine, sizes, across, way):
+    """The spines along its sides, pointing a little back."""
+    for i in range(1, 5):                                                                            # the spines along its sides
+        for side in (-1, 1):
+            root = spine[i] + across * side * sizes[i] * 0.86
+            lib.sweep(p, DRAGON_PALE, [root, root + across * side * 0.0065 - way * 0.003], [0.0022, 0.0004], n=3)
+
+
+def dragon_legs(p, top, across, way):
+    """Two pairs of legs that hold on to the branch, with three toes each. top(t, lift): a place on the branch."""
+    for t, forward in ((0.76, 1), (0.50, -1)):
+        for side in (-1, 1):
+            hip = top(t, 0.006) + across * side * 0.008
+            knee = hip + across * side * 0.015 + way * forward * 0.006 + Vector((0, 0, 0.001))
+            foot = top(t, -0.008) + across * side * 0.0175 + way * forward * 0.020
+            lib.sweep(p, DRAGON_COAT, [hip, knee, foot], [0.0055, 0.0042, 0.0028], n=5)
+            for turn in (-0.5, 0.0, 0.5):
+                lib.sweep(p, DRAGON_COAT, [foot, foot + (way * forward + across * side * turn).normalized() * 0.008 - Vector((0, 0, 0.002))], [0.0020, 0.0007], n=3)
 
 
 @piece("DragonTank")
@@ -514,7 +558,7 @@ def dragon_tank():
         shapes.blob(p, c, (x, y, bed + 0.010), (0.011, 0.009, 0.006), n=6, rings=1)
     weed(p, -0.150, 0.072, bed, 0.090, 6, "tile_green", 0.030)
     stones(p, ((-0.160, -0.060, 0.016, "crust"), (-0.130, -0.070, 0.010, "stucco")), bed)
-    coat, dark, pale = "orange_cat", "rust", "cream"
+    coat, dark, pale = DRAGON_COAT, "rust", DRAGON_PALE
     a, b = Vector((-0.178, 0.030, bed + 0.014)), Vector((0.110, -0.010, 0.100))
     way = (b - a).normalized()
     top = lambda t, lift: a.lerp(b, t) + Vector((0, 0, 0.0185 + lift))  # noqa: E731  on the branch
@@ -528,18 +572,8 @@ def dragon_tank():
     across = Vector((0, 0, 1)).cross(way).normalized()
     with p.part(BODY, pivot=tuple(top(0.61, 0)), kind="slide", axis="z", limit=0.004):
         hide(p, spine, sizes, [0.0075, 0.0095, 0.0105, 0.0105, 0.0095, 0.0085], skin)
-        for i in range(1, 5):                                                                            # the spines along its sides
-            for side in (-1, 1):
-                root = spine[i] + across * side * sizes[i] * 0.86
-                lib.sweep(p, pale, [root, root + across * side * 0.0065 - way * 0.003], [0.0022, 0.0004], n=3)
-        for t, forward in ((0.76, 1), (0.50, -1)):
-            for side in (-1, 1):
-                hip = top(t, 0.006) + across * side * 0.008
-                knee = hip + across * side * 0.015 + way * forward * 0.006 + Vector((0, 0, 0.001))
-                foot = top(t, -0.008) + across * side * 0.0175 + way * forward * 0.020
-                lib.sweep(p, coat, [hip, knee, foot], [0.0055, 0.0042, 0.0028], n=5)
-                for turn in (-0.5, 0.0, 0.5):
-                    lib.sweep(p, coat, [foot, foot + (way * forward + across * side * turn).normalized() * 0.008 - Vector((0, 0, 0.002))], [0.0020, 0.0007], n=3)
+        dragon_spines(p, spine, sizes, across, way)
+        dragon_legs(p, top, across, way)
     tail = smooth([top(0.48, 0.0055), top(0.34, 0.003), top(0.20, 0.0005), top(0.07, -0.002)], 3)
     with p.part(TAIL, pivot=tuple(top(0.48, 0.0055)), kind="hinge", axis="z", limit=8, on=BODY):
         hide(p, tail, along([0.0080, 0.0065, 0.0045, 0.0028, 0.0010], len(tail)), along([0.0070, 0.0058, 0.0042, 0.0028, 0.0010], len(tail)),
@@ -561,6 +595,23 @@ def dragon_tank():
 
 
 # ===== a snake ======================================================================================================
+def saddles(band, side):
+    """Orange, with red saddles over the back that have a black edge, and a pale belly."""
+    step = band % 6
+    if side in (3, 4):
+        return "cream"
+    if side in (0, 7) and step in (1, 2, 3) or side in (1, 6) and step == 2:
+        return "label_red"
+    return BLACK if side in (1, 6) and step in (1, 3) else "orange_cat"
+
+
+def snake_face(band, side):
+    """The same orange with one red patch on top of the head."""
+    if side in (3, 4):
+        return "cream"
+    return "label_red" if band == 2 and side in (0, 7) else "orange_cat"
+
+
 @piece("SnakeTank")
 def snake_tank():
     """A corn snake, orange with red saddles edged in black, in a loop on the bark under a branch, its head lifted."""
@@ -584,21 +635,13 @@ def snake_tank():
                (0.084, 0.004, low + 0.066)]
     spine = smooth(points, 3)
     count = len(spine)
-
-    def skin(band, side):
-        if side in (3, 4):
-            return "cream"
-        step = band % 6
-        if side in (0, 7):
-            return "label_red" if step in (1, 2, 3) else "orange_cat"
-        return BLACK if step in (1, 3) and side in (1, 6) else ("label_red" if step == 2 and side in (1, 6) else "orange_cat")
     girth = [0.0012, 0.0045, 0.0070, r, r, r, r, r, r * 0.9, r * 0.72, r * 0.62]
-    hide(p, spine, along(girth, count), along(girth, count), skin, n=8)
+    hide(p, spine, along(girth, count), along(girth, count), saddles, n=8)
     neck = Vector(spine[-1])
     with p.part(HEAD, pivot=tuple(neck), kind="hinge", axis="z", limit=30):
         path = [neck + Vector(q) for q in ((0.0040, 0, -0.0034), (-0.003, 0, 0.0012), (-0.013, 0, 0.0030), (-0.023, 0, 0.0020), (-0.032, 0, 0.0002))]
         hide(p, path, [0.0052, 0.0062, 0.0088, 0.0066, 0.0030], [0.0052, 0.0056, 0.0062, 0.0050, 0.0026],
-             lambda band, side: "cream" if side in (3, 4) else ("label_red" if band == 2 and side in (0, 7) else "orange_cat"))
+             snake_face)
         for side in (-1, 1):
             shapes.blob(p, BLACK, tuple(neck + Vector((-0.019, side * 0.0066, 0.0045))), (0.0018, 0.0018, 0.0018), n=6, rings=1)
         tip = neck + Vector((-0.030, 0, -0.0006))
