@@ -12,7 +12,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import fresh_lib as lib
 import facade_kit as kit
-from facade_kit import (BLACK, BRICK, CONCRETE, CREAM, DARK, GOLD, GREEN, GREY, PANE, RED, ROOF, SLATE, TAR, WARM, WHITE, WOOD, Block,
+from facade_kit import (AMBER, BLACK, BRICK, CONCRETE, CREAM, DARK, GOLD, GREEN, GREY, PANE, RED, ROOF, SLATE, TAR, WARM, WHITE, WOOD, Block,
                         bays, brackets, building, rect, storeys)
 from mathutils import Vector
 
@@ -30,6 +30,15 @@ def chicago_windows(u0, u1, n, wide, narrow=0.75, gap=0.16):
     return cols
 
 
+def portal(side, u, wide, high, leaves, colour=DARK):
+    """A street entrance standing in front of a blind bay: a frame, glass doors, and a pane over them."""
+    a, b = u - wide / 2, u + wide / 2
+    side.box(colour, (a, b), (0.0, high), 0.1, -0.45)
+    for u0, u1 in bays(a + 0.12, b - 0.12, leaves, (wide - 0.24) / leaves - 0.1):
+        side.pane((u0, u1), (0.12, 2.5), 0.13)
+    side.pane((a + 0.17, b - 0.17), (2.7, high - 0.15), 0.13)
+
+
 @piece("ChicagoOffice")
 def chicago_office():
     """An office block of the 1890s: a two-storey base of shop windows, a plain brick shaft of wide three-part windows, and a deep flat cornice."""
@@ -39,20 +48,21 @@ def chicago_office():
     top = base + storey * count + 4.2
     for side, n in zip(body.sides, (5, 4, 5, 4)):
         ends = (0.6, side.wide - 0.6)
-        side.grid(trim, (0.0, base), bays(*ends, n, side.wide / n - 1.5), [(0.5, 4.2), (5.0, 7.7)], 0.4, bars=(DARK, "post"))
+        side.grid(trim, (0.0, base), bays(*ends, n, side.wide / n - 1.5), [(0.5, 4.2), (5.0, 7.7)], 0.4, fill=kit.only((DARK,), (2, 0)) if side is body.sides[0] else None, bars=(DARK, "post"))
         side.grid(wall, (base, top), chicago_windows(*ends, n, side.wide / n - 1.3), storeys(base, count, storey, 0.9, 2.3), 0.3)
         low = base + storey * count
         cols = bays(*ends, 2 * n, 1.5)
         for a, b in cols:                                                    # the attic's small square windows, in frames
             side.slab(trim, (a - 0.2, b + 0.2), (low + 0.9, low + 2.9), 0.08)
             side.pane((a, b), (low + 1.1, low + 2.7), 0.12, POST)
-        brackets(side, trim, 3 * n, top - 0.75, 0.65, 1.1, 0.3)
+        brackets(side, trim, (2 if side is body.sides[2] else 3) * n, top - 0.75, 0.65, 1.1, 0.3)
     body.ledge(trim, base - 0.2, 0.5, 0.3)
     body.ledge(trim, base + storey * count - 0.1, 0.45, 0.35)
     body.cornice(trim, top - 0.15, 1.0, 1.7)
     body.parapet(wall, top - 0.1, 0.9, over=0.0)
     front = body.sides[0]
     front.box(DARK, (13.0, 17.0), (4.3, 4.6), 1.6, -0.05)
+    portal(front, 15.0, 4.5, 4.3, 3)
     kit.hut(p, wall, (-4.0, 0.0, top - 0.1), (4.0, 6.0, top + 3.6), DARK)
     kit.tank(p, (9.0, 6.0), top - 0.1, (1.7, 3.2), 2.4)
     return p
@@ -79,7 +89,7 @@ def terracotta_office():
     rows = storeys(low, count, storey, 0.8, 2.6)
     front, right, back, left = body.sides
     for side, mids in ((front, (4.5, 12.5)), (right, (4.5, 13.0, 21.5))):
-        side.grid(DARK, (0.0, 4.4), bays(0.2, side.wide - 0.2, len(mids) * 2, side.wide / len(mids) / 2 - 0.4), [(0.4, 3.8)], 0.4)
+        side.grid(DARK, (0.0, 4.4), bays(0.2, side.wide - 0.2, len(mids) * 2, side.wide / len(mids) / 2 - 0.4), [(0.4, 3.8)], 0.4, fill=kit.only((DARK,), (1, 0)) if side is front else None)
         side.grid(wall, (4.4, low), bays(0.3, side.wide - 0.3, len(mids) * 2, 3.2), [(5.1, 7.5)], 0.25, bars=(WHITE, "post"))
         edges = [0.0, *[u + d for u in mids for d in (-2.5, 2.5)], side.wide]
         for a, b in zip(edges[::2], edges[1::2]):                            # flat windows between the bays
@@ -88,7 +98,8 @@ def terracotta_office():
         for u in mids:
             side.wall(wall, rows[-1][1], top, (u - 2.5, u + 2.5))
             bay_stack(p, wall, side, u, 2.5, 0.85, (low - 0.5, rows, rows[-1][1] + 0.35))
-    for side, n in ((back, 4), (left, 6)):
+    portal(front, 0.2 + (front.wide - 0.4) * 0.375, 3.4, 3.9, 2, BLACK)
+    for side, n in ((back, 3), (left, 6)):
         side.grid("tan_uniform", (0.0, top), bays(0.6, side.wide - 0.6, n, 1.3), storeys(0.6, 2, 3.9, 1.0, 1.9) + rows, 0.15)
     body.ledge(wall, 4.3, 0.35, 0.2)
     body.ledge(wall, top - 0.5, 0.35, 1.15)
@@ -112,6 +123,10 @@ def round_tower():
             if z1 < low - 2.2:                                               # the last turn runs out under the roof
                 side.face(BLACK, [(0.0, z, NEAR), (side.wide, z1, NEAR), (side.wide, min(z1 + 1.75, low - 1.75), NEAR), (0.0, min(z + 1.75, low - 1.75), NEAR)])
         side.wall(CONCRETE, 0.0, low - 1.6)
+    ramp, lobby = park.sides[17], park.sides[18]                             # the two in front: the way in for cars, and the one for people
+    ramp.face(BLACK, [(0.5, 0.0, NEAR), (ramp.wide - 0.5, 0.0, NEAR), (ramp.wide - 0.5, 2.4, NEAR), (0.5, 2.4, NEAR)])
+    ramp.box(AMBER, (0.5, ramp.wide - 0.5), (2.4, 2.65), 0.12, -0.05)
+    portal(lobby, lobby.wide / 2, 3.4, 2.9, 2)
     neck = Block(p, [(12.0 * cos(2 * pi * k / 16), 12.0 * sin(2 * pi * k / 16)) for k in range(16)])
     park.lid(ROOF, low - 1.6)
     for side in neck.sides:
@@ -260,9 +275,10 @@ def clock_tower_office():
     base, count = 9.0, 13
     top = base + storey * count + 1.2
     for side, n in zip(block.sides, (9, 7, 9, 7)):
-        side.grid(wall, (0.0, base), bays(0.4, side.wide - 0.4, n, 2.4), [(0.5, 4.6), (5.6, 8.0)], 0.35, bars=(DARK, "post"))
+        side.grid(wall, (0.0, base), bays(0.4, side.wide - 0.4, n, 2.4), [(0.5, 4.6), (5.6, 8.0)], 0.35, fill=kit.only((DARK,), (4, 0)) if side is block.sides[0] else None, bars=(DARK, "post"))
         side.grid(wall, (base, top), bays(0.4, side.wide - 0.4, n, 2.0), storeys(base, count, storey, 0.9, 2.1), 0.28, bars=(GREEN, "post"))
         brackets(side, wall, n, top - 0.6, 0.5, 0.7, 0.3)
+    portal(block.sides[0], 17.0, 2.9, 4.8, 2, GOLD)
     block.ledge(wall, base - 0.2, 0.5, 0.35)
     block.cornice(wall, top - 0.1, 0.9, 1.1)
     block.parapet(wall, top, 1.0, over=0.0)
@@ -298,11 +314,11 @@ def porch_stair(side, along, up, deep):
     low, z = up
     for out in (deep - 0.5, deep - 1.35):                                # the strings of the stair, and its treads
         lib.skin(side.p, PORCH, [[side.at(u, v, out + d) for u, v in ((a, low), (a + 0.3, low), (b, z), (b - 0.3, z))] for d in (-0.04, 0.04)])
-    n = 7
+    n = round((z - low) / 0.19)
     for i in range(n):
         t = (i + 0.5) / n
         u, v = a + 0.15 + (b - a - 0.3) * t, low + (z - low) * t
-        side.slab(PORCH, (u - 0.16, u + 0.16), (v - 0.02, v + 0.04), deep - 0.54, deep - 1.31, "lrtbk")
+        side.slab(PORCH, (u - 0.13, u + 0.13), (v - 0.02, v + 0.03), deep - 0.54, deep - 1.31, "lrtbk")
 
 
 def back_porches(side, across, floors, deep=2.4):
@@ -314,8 +330,8 @@ def back_porches(side, across, floors, deep=2.4):
     side.box(PORCH, across, (top + 2.6, top + 2.8), deep + 0.15, 0.0)
     for k, z in enumerate(floors):
         low = floors[k - 1] if k else 0.0
-        a, b = (u0 + 0.5, u0 + 0.5 + (z - low) * 1.05)
-        hole = max(u0 + 0.2, b - 2.1)                                        # the deck is open over the stair's upper half
+        a, b = (u0 + 0.5, u0 + 0.5 + (z - low) * 1.25)
+        hole = max(u0 + 0.2, b - 2.5)                                        # the deck is open over the stair's upper half
         for (c, d), out, back in ((across, deep - 1.4, 0.0), (across, deep, deep - 0.45), ((u0, hole), deep - 0.45, deep - 1.4), ((b, u1), deep - 0.45, deep - 1.4)):
             side.box(PORCH, (c, d), (z - 0.2, z), out, back)
         for v in (0.45, 0.95):
@@ -378,6 +394,7 @@ def turret_flats():
     cut.grid(paint, (0.0, ground), [(0.45, cut.wide - 0.45)], [(0.1, 2.7), (2.9, 3.6)], 0.25, fill=kit.only(WOOD, (0, 0)))
     right.grid(paint, (0.0, ground), [(0.3, 3.0)], [(0.7, 2.9), (3.05, 3.6)], 0.25, span=(0.0, 3.3))
     right.grid(wall, (0.0, ground), [(7.0, 8.0), (11.0, 12.0), (14.5, 15.6)], [(0.2, 2.5)], 0.2, span=(3.3, right.wide), fill=kit.only(WOOD, (0, 0)), bars=SASH)
+    right.box(trim, (6.9, 8.1), (0.0, 0.2), 0.4, -0.05)                      # a step at the side door
     front.grid(wall, (ground, top), [(0.7, 1.75), (2.3, 3.35)], rows, span=(0.0, 7.0), bars=SASH)
     right.grid(wall, (ground, top), bays(2.6, right.wide - 0.4, 6, 1.0), rows, span=(0.0, right.wide), bars=SASH)
     cut.wall(wall, ground, top)
@@ -492,7 +509,7 @@ def court_door(side, trim, u, base):
 
 @piece("GrandTheater")
 def grand_theater():
-    """A movie palace of the 1920s: a cream tiled front with a great arched window, a lit marquee, and a tall sign with the city's name."""
+    """A movie palace of the 1920s: a cream tiled front with a great arched window, a lit marquee, and a tall sign reading STAGE."""
     p, body = building("GB_GrandTheater_01", rect(20.0, 34.0, 0.0, 1.0))
     wall, trim, top = CREAM, "gold", 23.0
     front, right, back, left = body.sides

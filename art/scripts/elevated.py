@@ -33,21 +33,34 @@ class Line:
 
     def __init__(self, p, long, radius=None):
         self.p, self.long, self.radius = p, long, radius
-        self.cuts = 1 if radius is None else 8
+        self.cuts = 1 if radius is None else 12
 
     def at(self, s, off, z):
         if self.radius is None:
             return Vector((off, s - self.long / 2, z))
+        step = self.long / self.cuts                                         # on the straight piece the curve is drawn with, so that all parts of it meet
+        k = min(int(s / step + 1e-6), self.cuts - 1)
+        return self.arc(k * step, off, z).lerp(self.arc((k + 1) * step, off, z), s / step - k)
+
+    def arc(self, s, off, z):
         angle = pi - s / self.radius
         reach = self.radius - off
         return Vector((self.radius + reach * cos(angle), -self.radius + reach * sin(angle), z))
 
+    def square(self, s, d, off, z):
+        """A point d further on than s in a straight line, so that what stands across a curve is as thick at its outer end as at its inner one."""
+        on = self.at(s + 0.01, 0.0, z) - self.at(s - 0.01, 0.0, z)
+        return self.at(s, off, z) + on.normalized() * d
+
     def bar(self, colour, across, up, along=None):
         """A bar of square section that follows the line, `along` from one end to the other."""
-        s0, s1 = along or (0.0, self.long)
-        n = self.cuts if along is None else 1
         (a, b), (low, high) = across, up
-        rings = [[self.at(s0 + (s1 - s0) * k / n, off, z) for off, z in ((a, low), (b, low), (b, high), (a, high))] for k in range(n + 1)]
+        section = ((a, low), (b, low), (b, high), (a, high))
+        if along:
+            mid = sum(along) / 2
+            rings = [[self.square(mid, s - mid, off, z) for off, z in section] for s in along]
+        else:
+            rings = [[self.at(self.long * k / self.cuts, off, z) for off, z in section] for k in range(self.cuts + 1)]
         lib.skin(self.p, colour, rings)
 
     def rod(self, colour, a, b, radius=0.05, n=4):
@@ -62,7 +75,7 @@ def column(line, s, x, arm=0.0):
         line.bar(FRAME, (x + d * 0.15 - 0.07, x + d * 0.15 + 0.07), (0.3, CLEAR), (s - 0.225, s + 0.225))
     if arm:
         foot = ((x + arm * 0.2, 3.2), (x + arm * 0.2, 3.5), (x + arm * 1.2, CLEAR + 0.05), (x + arm * 1.5, CLEAR + 0.05))
-        lib.skin(line.p, FRAME, [[line.at(s + d, off, z) for off, z in foot] for d in (-0.1, 0.1)])
+        lib.skin(line.p, FRAME, [[line.square(s, d, off, z) for off, z in foot] for d in (-0.1, 0.1)])
 
 
 def girder(line, s, across, n):
@@ -233,10 +246,11 @@ def beam(p, colour, at, a, b, radius, n=4):
     lib.rod(p, colour, (*at(a[0], a[1]), a[2]), (*at(b[0], b[1]), b[2]), radius, n=n)
 
 
-def canopy(p, at, y0, y1):
-    """A gull-winged roof of corrugated metal on a row of posts, over one length of a platform."""
+def canopy(p, at, y0, y1, outer=1.75):
+    """A gull-winged roof of corrugated metal on a row of posts, over one length of a platform; `outer` is how far it reaches towards the back."""
     mid, half, top = 5.7, 1.75, 10.75
-    section = [(mid - half, top + 0.35), (mid, top), (mid + half, top + 0.35), (mid + half, top + 0.45), (mid, top + 0.12), (mid - half, top + 0.45)]
+    lift = top + 0.35 * outer / half
+    section = [(mid - half, top + 0.35), (mid, top), (mid + outer, lift), (mid + outer, lift + 0.1), (mid, top + 0.12), (mid - half, top + 0.45)]
     lib.skin(p, GREEN, [[(*at(x, y), z) for x, z in section] for y in (y0, y1)])
     n = max(2, round((y1 - y0) / 4.5))
     for k in range(n):
@@ -249,7 +263,7 @@ def canopy(p, at, y0, y1):
 
 
 def platform(p, at):
-    """One platform: boards on beams, a pale edge strip, a back rail, two lengths of canopy, and what stands on it."""
+    """One platform: boards on beams, a pale edge strip, a back rail, three lengths of canopy, and what stands on it."""
     x0, x1 = PLATFORM
     box(p, BOARDS, at, (x0 + 0.5, -18.0, FLOOR - 0.14), (x1, 18.0, FLOOR))
     box(p, AMBER_EDGE, at, (x0, -18.0, FLOOR - 0.14), (x0 + 0.5, 18.0, FLOOR))
@@ -262,6 +276,7 @@ def platform(p, at):
     railings(p, at)
     canopy(p, at, -16.0, -HOUSE - 0.6)
     canopy(p, at, HOUSE + 0.6, 16.0)
+    canopy(p, at, -HOUSE - 0.6, HOUSE + 0.6, 1.15)                           # before the house, short of its eave
     furniture(p, at, x1)
 
 
@@ -405,21 +420,39 @@ def truck(p, y):
         x = sorted((side * 0.92, side * 1.08))
         lib.block(p, DARK, (x[0], y - 1.45, 0.32), (x[1], y + 1.45, 0.6))
         for d in (-0.99, 0.99):
-            lib.lathe(p, STEEL, [(side * 0.72 - 0.07, 0.355), (side * 0.72 + 0.07, 0.355)], centre=(y + d, 0.345), axis="x", n=10, phase=pi / 10)
+            lib.lathe(p, "metal_dark", [(side * 0.72 - 0.07, 0.355), (side * 0.72 + 0.07, 0.355)], centre=(y + d, 0.345), axis="x", n=10, phase=pi / 10)
             lib.rod(p, DARK, (-0.95, y + d, 0.355), (0.95, y + d, 0.355), 0.07, n=4)
+
+
+def collared(side, across, up, out, back):
+    """A pane standing off what is behind it, closed round its edge in the dark frame's color."""
+    (u0, u1), (v0, v1) = across, up
+    for a, b in (((u1, v0), (u0, v0)), ((u1, v1), (u1, v0)), ((u0, v1), (u1, v1)), ((u0, v0), (u0, v1))):
+        side.face(BLACK, [(*a, out), (*b, out), (*b, back), (*a, back)])
+    side.pane(across, up, out)
+
+
+def leaf(side, colour, across, high, out, back):
+    """A plate on the car's side from the floor up to `high`, bent where the side leans in below the windows, with its edges."""
+    low, belt = PROFILE[1][1], BELT[0]
+    lean, (a, b) = PROFILE[1][0] - WIDE, across
+    front = [(low, lean + out), (belt, out), (high, out)]
+    rear = [(low, lean + back), (belt, back), (high, back)]
+    for k in (0, 1):
+        (v0, o0), (v1, o1), (_, i0), (_, i1) = front[k], front[k + 1], rear[k], rear[k + 1]
+        side.face(colour, [(a, v0, o0), (b, v0, o0), (b, v1, o1), (a, v1, o1)])
+        side.face(colour, [(a, v1, o1), (a, v1, i1), (a, v0, i0), (a, v0, o0)])
+        side.face(colour, [(b, v0, o0), (b, v0, i0), (b, v1, i1), (b, v1, o1)])
+    for (v, o), (_, i), turn in ((front[0], rear[0], -1), (front[2], rear[2], 1)):
+        side.face(colour, [(a, v, o), (b, v, o), (b, v, i), (a, v, i)][::turn])
 
 
 def doorway(side, u):
     """A pair of sliding doors with a pane in each, following the car's side where it leans in below the windows."""
-    low, belt = PROFILE[1], BELT[0]
-    lean = low[0] - WIDE
-    a, b = u - 0.74, u + 0.74                                                # a dark frame, and the two leaves on it
-    side.face(BLACK, [(a, low[1], lean + 0.01), (b, low[1], lean + 0.01), (b, belt, 0.01), (a, belt, 0.01)])
-    side.quad(BLACK, (a, b), (belt, BELT[1] + 0.08), 0.01)
+    leaf(side, BLACK, (u - 0.74, u + 0.74), BELT[1] + 0.08, 0.01, 0.0)       # a dark frame, and the two leaves on it
     for a, b in ((u - 0.68, u - 0.02), (u + 0.02, u + 0.68)):
-        side.face("office_grey", [(a, low[1], lean + 0.02), (b, low[1], lean + 0.02), (b, belt, 0.02), (a, belt, 0.02)])
-        side.quad("office_grey", (a, b), (belt, BELT[1] + 0.05), 0.02)
-        side.pane((a + 0.14, b - 0.14), (belt + 0.02, BELT[1] - 0.05), 0.035)
+        leaf(side, END, (a, b), BELT[1] + 0.05, 0.02, 0.01)
+        collared(side, (a + 0.14, b - 0.14), (BELT[0] + 0.02, BELT[1] - 0.05), 0.035, 0.02)
     side.box(WARM, (u - 0.1, u + 0.1), (BELT[1] + 0.1, BELT[1] + 0.16), 0.03, -0.1)
 
 
@@ -429,10 +462,10 @@ def long_side(side, doors):
         doorway(side, LONG + y)
     spans = ((0.95, LONG + doors[0] - 0.85), (LONG + doors[0] + 0.85, LONG + doors[1] - 0.85), (LONG + doors[1] + 0.85, 2 * LONG - 0.95))
     for (a, b), n in zip(spans, (2, 3, 2)):
-        side.quad(BLACK, (a, b), (BELT[0] + 0.03, BELT[1] - 0.05), 0.012)
+        side.slab(BLACK, (a, b), (BELT[0] + 0.03, BELT[1] - 0.05), 0.012)
         for u0, u1 in bays(a, b, n, (b - a) / n - 0.1):
-            side.pane((u0, u1), (BELT[0] + 0.1, BELT[1] - 0.12), 0.024)
-    side.quad(AMBER, (LONG - 0.75, LONG + 0.75), (BELT[1] - 0.04, BELT[1]), 0.02)
+            collared(side, (u0, u1), (BELT[0] + 0.1, BELT[1] - 0.12), 0.024, 0.012)
+    side.slab(AMBER, (LONG - 0.75, LONG + 0.75), (BELT[1] - 0.04, BELT[1]), 0.02)
 
 
 def body(p, cab):
@@ -454,7 +487,7 @@ def body(p, cab):
         truck(p, y)
     lib.block(p, DARK, (-1.0, -3.2, 0.45), (1.0, 3.2, 0.98))                 # the gear under the floor
     for y in (-3.6, 3.6):
-        lib.block(p, STEEL, (-0.75, y - 1.1, 3.55), (0.75, y + 1.1, 3.8), 0.08)
+        lib.block(p, ROOFING, (-0.75, y - 1.1, 3.55), (0.75, y + 1.1, 3.8), 0.08)
     for end in SIDES:
         y = sorted((end * LONG, end * (LONG + 0.2)))
         lib.block(p, BLACK, (-0.16, y[0], 0.55), (0.16, y[1], 0.85))
@@ -472,13 +505,13 @@ def nose(side, cab):
     if cab:
         side.slab(BLACK, (mid - 1.08, mid + 1.08), (1.8, 3.2), 0.03)
         for a, b in ((mid - 1.0, mid - 0.42), (mid + 0.42, mid + 1.0)):
-            side.pane((a, b), (1.92, 2.8), 0.045)
-        side.quad(AMBER, (mid - 0.75, mid + 0.75), (2.92, 3.12), 0.045)
+            collared(side, (a, b), (1.92, 2.8), 0.045, 0.03)
+        side.slab(AMBER, (mid - 0.75, mid + 0.75), (2.92, 3.12), 0.045, 0.03)
         for a in (mid - 1.0, mid + 0.68):
             side.box(WARM, (a, a + 0.32), (1.42, 1.58), 0.05, -0.05)
             side.box("glow_red", (a + 0.06, a + 0.26), (1.22, 1.32), 0.05, -0.05)
     side.slab(SKIN, (mid - 0.36, mid + 0.36), (1.0, 2.82), 0.06)
-    side.pane((mid - 0.24, mid + 0.24), (1.95, 2.68), 0.075)
+    collared(side, (mid - 0.24, mid + 0.24), (1.95, 2.68), 0.075, 0.06)
     if not cab:
         for a in (mid - 0.5, mid + 0.44):                                    # hand rails beside the door between cars
             side.slab(BLACK, (a, a + 0.06), (1.1, 2.4), 0.08)

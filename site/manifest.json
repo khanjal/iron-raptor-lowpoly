@@ -16469,7 +16469,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 2054,
+   "triangles": 2330,
    "size": [
     7.218,
     13.4,
@@ -16540,7 +16540,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 4864,
+   "triangles": 4896,
    "size": [
     38.688,
     179.3,
@@ -16610,7 +16610,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 2197,
+   "triangles": 2521,
    "size": [
     9.42,
     17.8,
@@ -16763,7 +16763,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 3498,
+   "triangles": 3476,
    "size": [
     33.4,
     66.3,
@@ -16839,7 +16839,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 4788,
+   "triangles": 4804,
    "size": [
     36.2,
     128.7,
@@ -16908,7 +16908,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 3488,
+   "triangles": 3470,
    "size": [
     19.3,
     63.45,
@@ -217091,11 +217091,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 4576,
+   "triangles": 5408,
    "size": [
-    33.671,
+    33.395,
     7.28,
-    33.671
+    33.395
    ],
    "glb": "models/GR_ElevatedCorner_01.glb",
    "thumb": "thumbs/GR_ElevatedCorner_01.png",
@@ -217504,7 +217504,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 7492,
+   "triangles": 7772,
    "size": [
     24.1,
     12.35,
@@ -223521,7 +223521,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 964,
+   "triangles": 1388,
    "size": [
     2.91,
     3.81,
@@ -223592,7 +223592,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 920,
+   "triangles": 1320,
    "size": [
     2.91,
     3.81,

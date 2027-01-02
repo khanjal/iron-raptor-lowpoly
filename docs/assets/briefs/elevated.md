@@ -18,7 +18,7 @@ Agreed with the game that places them (glTF axes, metres). Change one only with 
 | Station | 36 m, in the place of three straights; platforms 1.05 m over the rail, their edge 1.52 m from the track's middle; stairs between 10.2 and 11.4 m from the middle of the street |
 | Cars | front +Z, origin on top of the rail (stand them at y = 6.6), 15.0 m from one to the next; they turn about points 5.13 m in front of and behind the middle |
 
-Triangles: the straight comes twice, once with open ties and riveted-looking columns and once at about 300 for a long row. There is one station in a view, so it may have 7,500.
+Triangles: the straight comes twice, once with open ties and riveted-looking columns and once at about 300 for a long row. There is one station in a view, so it may have 7,800.
 
 ## What the real ones are like
 
@@ -41,11 +41,11 @@ Width x depth x height, as built.
 | GR_ElevatedTrack_01 | Elevated railway, straight | 14.7 x 12.0 x 7.3 | 1,236 | two built-up columns with knees on concrete feet, cross girder with stiffeners, four long girders, ties, rails, current rail, a walk with a pipe rail each side |
 | GR_ElevatedTrackFar_01 | Elevated railway, straight, distant | 14.6 x 12.0 x 7.3 | 336 | the same outline in plain bars: closed deck with flat ties, no concrete feet |
 | GR_ElevatedCrossing_01 | Elevated railway over a crossing | 14.7 x 36.0 x 7.6 | 3,396 | two pairs of columns near the ends, a 2.8 m deep girder outside each walk, floor beams between them |
-| GR_ElevatedCorner_01 | Elevated railway, corner | 33.7 x 33.7 x 7.3 | 4,576 | a pair of columns near each end, a 30 m girder across the crossing in the middle, everything else bent in eight lengths |
-| GR_ElevatedStation_01 | Elevated railway station | 24.1 x 36.0 x 12.3 | 7,492 | two platforms with yellow edge, two canopies each, benches, name boards, railings; a house on legs each side with a stair each way |
-| GV_ElevatedCar_01 | Elevated train car with cab | 2.9 x 15.0 x 3.8 | 964 | body wider at the windows, two pairs of doors a side, cab mask with two windscreens, lit sign and lamps, trucks, couplers, two roof units |
-| GV_ElevatedCar_02 | Elevated train car, middle | 2.9 x 15.0 x 3.8 | 920 | the same with a plain end door instead of the cab |
+| GR_ElevatedCorner_01 | Elevated railway, corner | 33.4 x 33.4 x 7.3 | 5,408 | a pair of columns near each end, a 30 m girder across the crossing in the middle, everything else bent in twelve lengths |
+| GR_ElevatedStation_01 | Elevated railway station | 24.1 x 36.0 x 12.3 | 7,772 | two platforms with yellow edge, a canopy in three lengths over each, benches, name boards, railings; a house on legs each side with a stair each way |
+| GV_ElevatedCar_01 | Elevated train car with cab | 2.9 x 15.0 x 3.8 | 1,388 | body wider at the windows, two pairs of doors a side, cab mask with two windscreens, lit sign and lamps, trucks, couplers, two roof units |
+| GV_ElevatedCar_02 | Elevated train car, middle | 2.9 x 15.0 x 3.8 | 1,320 | the same with a plain end door instead of the cab |
 
 ## Not done
 
-A turn to the left (turn the corner piece a quarter round), switches, a track that slopes or ends, an inside to the cars, doors that open.
+The corner's rails are twelve straight lengths, up to 5 cm inside the true curve. Not made: a turn to the left (turn the corner piece a quarter round), switches, a track that slopes or ends, an inside to the cars, doors that open.

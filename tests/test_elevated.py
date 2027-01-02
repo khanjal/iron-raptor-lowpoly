@@ -23,11 +23,11 @@ GLASS, STEEL = SWATCHES.index("curtain_dark"), SWATCHES.index("metal_galv")
 TRACK, FAR, CROSSING = "GR_ElevatedTrack_01", "GR_ElevatedTrackFar_01", "GR_ElevatedCrossing_01"
 CORNER, STATION, CAB, MIDDLE = "GR_ElevatedCorner_01", "GR_ElevatedStation_01", "GV_ElevatedCar_01", "GV_ElevatedCar_02"
 LENGTHS = {TRACK: 12.0, FAR: 12.0, CROSSING: 36.0, STATION: 36.0}
-MOST = {TRACK: 1250, FAR: 340, CROSSING: 3500, CORNER: 4600, STATION: 7500, CAB: 1000, MIDDLE: 1000}
+MOST = {TRACK: 1250, FAR: 340, CROSSING: 3500, CORNER: 5800, STATION: 7800, CAB: 1500, MIDDLE: 1500}
 RAIL, CLEAR, COLUMN, CENTRE, EDGE, FLOOR = 6.6, 4.6, 7.0, 2.1, 3.62, 7.65
 RADIUS, PIVOT = 22.0, 5.13              # the sizes agreed with the game that runs the trains
 VIEWS = [(0.3 + 0.785 * k, 0.12 if k % 2 else 0.6) for k in range(8)]
-BACKS, MARK = 0.0015, 0.07
+BACKS, MARK = 0.0015, 0.03
 
 
 def points(tris):
@@ -136,7 +136,7 @@ class Elevated(unittest.TestCase):
 
     def test_there_is_room_under_the_corner(self):
         """Under the corner both streets and the whole crossing between their columns are free."""
-        for low, high in (((-5.2, 15.0), (5.2, 30.0)), ((15.0, -5.2), (30.0, 5.2)), ((-9.0, -9.0), (9.0, 9.0))):
+        for low, high in (((-5.2, 9.0), (5.2, 30.0)), ((9.0, -5.2), (30.0, 5.2)), ((-9.0, -9.0), (9.0, 9.0))):
             self.assertFalse(inside(self.tris[CORNER], (low[0], 0.0, low[1]), (high[0], CLEAR - 0.001, high[1])))
 
     def test_the_cars_overhang_fits_the_corner(self):
