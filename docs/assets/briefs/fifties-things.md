@@ -13,14 +13,14 @@ At most 1,600 triangles; origin on the floor under the middle (the wall clock: t
 | Model | Size, w x d x h in mm | Recognised by | Parts |
 |---|---|---|---|
 | `GO_Typewriter_01` | 340 x 295 x 300 | round keys in three staggered rows and a bar, the dark type basket, the page | body on four feet; keys on stems in its slope; `Carriage` (slides 9 cm along X on a rail): roller between two ends, knobs, return lever on the typist's left, page with typing in its surface, paper bail |
-| `GO_CardWheel_01` | 180 x 110 x 135 | cards standing out all round, a gap at the top, two knobs | two bent legs joined by two bars; knobs on the axle's ends; `Cards` (spins about X): axle and 26 cards, four of them colored |
+| `GO_CardWheel_01` | 180 x 110 x 135 | cards standing out all round, a gap at the top, two knobs | two bent legs joined by two bars; `Cards` (spins about X): axle, a knob on each end, 26 cards, four of them colored |
 | `GO_AddingMachine_01` | 250 x 285 x 230 | columns of keys on a slope, number windows, crank, paper strip | body on feet; 25 keys sunk in the slope; windows in the surface; paper roll between two brackets at the back; `Crank` on the right (hinge about X, 70 degrees towards the user) |
 | `GD_TapeRecorder_01` | 310 x 325 x 115 | two reels, one fuller | case, top, speaker grille in the front face, handle; `Reel_L` and `Reel_R` (spin about Z); tape from each reel round a post into the head block; five keys, the red one to record; lead and plug at the back |
 | `GO_InkSet_01` | 220 x 100 x 69 | nib, gold bands, ink bottle | tray with a dark groove; the pen lies in it, its cap behind it; square-shouldered bottle, ink in its lower half |
 | `GO_Blotter_01` | 606 x 416 x 10 | green pad, leather side strips | pad on a board, strips over both ends, a letter with lines in its surface |
 | `GD_AlarmClock_01` | 100 x 68 x 159 | two bells, a hammer, splayed legs | drum; face with marks and hands (ten past ten) in its surface; bells on posts; hammer between them; handle from bell to bell; two keys at the back |
 | `GH_CoffeePot_01` | 216 x 125 x 200 | spout, glass knob with coffee in it | pot, lid, knob, spout on the left and handle on the right; for a stove, so no lead |
-| `GD_PressCamera_01` | 221 x 132 x 244 | bellows, flash dish | box; bed let down in front; eight-fold bellows to the lens board on the bed; wire sight; flash battery tube clamped to the camera's side, dish and bulb on it |
+| `GD_PressCamera_01` | 221 x 132 x 284 | bellows, flash dish | box; bed let down in front; eight-fold bellows to the lens board on the bed; wire sight; flash battery tube clamped to the camera's side, dish and bulb on it |
 | `GD_Handbag_01` | 252 x 112 x 275 | brass frame with a ball snap | body, two frame bars, two balls, one handle on two rings |
 | `GD_HatBox_01` | 332 x 310 x 319 | stripes, cord | box, lid over its rim, cord through a grommet on each side |
 | `GD_Record_01` | 382 x 314 x 5 | the disc half out of a square sleeve | sleeve with a picture in its surface; the disc inside it, sticking out on the right |

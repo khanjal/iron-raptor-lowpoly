@@ -193,14 +193,15 @@ def carnation():
 def pocket_pens():
     """A clerk's pocket guard with a flap, two pens and a pencil in it."""
     p = Prop("GW_PocketPens_01")
-    worn.flat(p, "enamel_white", lib.chamfered(0, -.022, .030, .030, .004), .002, .008, bevel=.001)
+    worn.flat(p, "enamel_white", lib.chamfered(0, -.020, .030, .032, .004), .002, .008, bevel=.001)
+    worn.flat(p, "enamel_white", lib.chamfered(0, -.026, .0285, .025, .004), -.005, .0125, bevel=.001)         # the pocket, its mouth under the flap
     for x, tall, colour, tip in ((-.016, .040, RED, GOLD), (.000, .046, "navy", "metal_galv"), (.016, .050, "paint_yellow", "pink")):
-        lib.lathe(p, colour, [(-.030, .0042), (tall - .008, .0042)], centre=(x, -.010), n=6)
+        lib.lathe(p, colour, [(-.008, .0042), (tall - .008, .0042)], centre=(x, -.010), n=6)
         lib.lathe(p, tip, [(tall - .009, .0044), (tall, .0034)], centre=(x, -.010), n=6)
     for x in (-.016, .000):
         lib.block(p, GOLD if x < 0 else "metal_galv", (x - .0014, -.0175, .004), (x + .0014, -.0135, .034))
-    lib.skin(p, "enamel_white", [[(-.030, y - d, z), (.030, y - d, z), (.030, y + d, z), (-.030, y + d, z)] for y, z, d in ((-.002, .012, .002), (-.0165, .012, .002))]
-             + [[(-.029, y - .002, z), (.029, y - .002, z), (.029, y + .002, z), (-.029, y + .002, z)] for y, z in ((-.0175, .004), (-.0170, -.014))])
+    lib.skin(p, "enamel_white", [[(-.030, y - d, z), (.030, y - d, z), (.030, y + d, z), (-.030, y + d, z)] for y, z, d in ((-.002, .012, .002), (-.0175, .012, .002))]
+             + [[(-.029, y - .002, z), (.029, y - .002, z), (.029, y + .002, z), (-.029, y + .002, z)] for y, z in ((-.0185, .004), (-.0185, -.014))])
     return p
 
 

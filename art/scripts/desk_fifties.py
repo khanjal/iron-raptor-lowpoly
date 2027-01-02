@@ -10,7 +10,6 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import desk_kit as kit
 import fresh_lib as lib
 import holiday_lib as hol
 from decor_shapes import paint
@@ -95,11 +94,12 @@ def card_wheel():
     for side in (1, -1):
         x = side * .062
         sweep(p, STEEL, [(x, -.055, .004), (x, -.030, .004), (x, 0, axle), (x, .030, .004), (x, .055, .004)], .0042, n=6)
-        lathe(p, BLACK, [(side * .066, .015), (side * .086, .017), (side * .090, .014)], centre=(0, axle), axis="x", n=10)
     for y in (-.045, .045):
         rod(p, STEEL, (-.062, y, .0042), (.062, y, .0042), .0040, n=6)
     with p.part("Cards", pivot=(0, 0, axle), kind="spin", axis="x", limit=360):
-        rod(p, STEEL, (-.066, 0, axle), (.066, 0, axle), .006, n=8)
+        rod(p, STEEL, (-.068, 0, axle), (.068, 0, axle), .006, n=8)
+        for side in (1, -1):
+            lathe(p, BLACK, [(side * .0665, .015), (side * .086, .017), (side * .090, .014)], centre=(0, axle), axis="x", n=10)
         count = 26
         for k in range(count):
             turn = radians(90 + 13 + (360 - 26) * k / (count - 1))
@@ -130,7 +130,7 @@ def adding_machine():
     for side in (1, -1):
         skin(p, DARK, [[(side * x, y, z) for y, z in ((.108, .125), (.136, .108), (.136, .158), (.120, .158))] for x in (.030, .034)])
     ribbon(p, PAPER, [(.112, .160), (.106, .176), (.104, .205), (.112, .232)][::-1], .028, .0010)
-    with p.part("Crank", pivot=(.095, .040, .085), kind="hinge", axis="x", limit=-70):
+    with p.part("Crank", pivot=(.095, .040, .085), kind="hinge", axis="x", limit=70):
         lathe(p, STEEL, [(.093, .013), (.104, .011)], centre=(.040, .085), axis="x", n=8)
         sweep(p, STEEL, [(.100, .040, .085), (.106, .026, .125), (.106, .008, .165)], .0048, n=6)
         lathe(p, BLACK, [(.100, .008), (.116, .0105), (.140, .0105), (.146, .007)], centre=(.008, .165), axis="x", n=8)
@@ -291,7 +291,7 @@ def press_camera():
     lathe(p, STEEL, [(.006, .0135), (.008, .0150), (.150, .0150), (.154, .0120)], centre=(-.085, .016), n=10)
     for z in (.036, .104):
         block(p, STEEL, (-.086, .008, z), (-.062, .024, z + .010))
-    z = .176
+    z = .216                                              # the dish clears the box and the wire sight
     rod(p, STEEL, (-.085, .016, .150), (-.085, .010, z), .008, n=6)
     lathe(p, STEEL, [(.012, .012), (.006, .034), (-.010, .060), (-.020, .068), (-.020, .064), (-.008, .054), (.004, .018)], centre=(-.085, z), axis="y", n=16)
     lathe(p, "glow_white", [(.006, .007), (-.006, .015), (-.018, .014), (-.026, .006)], centre=(-.085, z), axis="y", n=8)

@@ -62912,11 +62912,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 232,
+   "triangles": 292,
    "size": [
     0.06,
     0.102,
-    0.021
+    0.022
    ],
    "glb": "models/GW_PocketPens_01.glb",
    "thumb": "thumbs/GW_PocketPens_01.png",
@@ -73129,7 +73129,7 @@
       0.085,
       -0.04
      ],
-     "limit": -70,
+     "limit": 70,
      "rest": 0.0,
      "label": "Crank",
      "short": "Crank",
@@ -74502,7 +74502,7 @@
    "triangles": 848,
    "size": [
     0.221,
-    0.244,
+    0.284,
     0.132
    ],
    "glb": "models/GD_PressCamera_01.glb",

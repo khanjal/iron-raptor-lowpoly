@@ -1,5 +1,4 @@
-"""Things in the style of one time or mood (tools/catalog_things.py): each stands on the floor or hangs from its back, holds together at rest and while its
-parts move, is light, uses the palette's materials alone, does not flicker, and what is printed on it lies in the surface (standard library only)."""
+"""Things in the style of one time or mood (tools/catalog_things.py): each stands on the floor or hangs from its back, holds together, is light, uses the palette's materials alone, does not flicker, and what is printed on it lies in the surface (standard library only)."""
 import json
 import unittest
 from pathlib import Path
@@ -66,6 +65,12 @@ class Things(unittest.TestCase):
             for swatch in swatches:
                 with self.subTest(aid, swatch=swatch):
                     self.assertLessEqual(worst_mark(self.tris[aid], NUMBERS[swatch]), LIMIT)
+
+    def test_the_crank_comes_towards_the_user(self):
+        """A turn about +X by a positive angle brings what stands over the pivot forwards (-Y)."""
+        parts = json.loads((ROOT / "art" / "data" / "interactions.json").read_text(encoding="utf-8"))["props"]["GO_AddingMachine_01"]["parts"]
+        self.assertEqual(parts["Crank"]["axis"], "x")
+        self.assertGreater(parts["Crank"]["limit"], 0)
 
     def test_there_is_something_to_hold_where_the_hand_goes(self):
         for aid, height in catalog_things.CARRIED.items():
