@@ -13,11 +13,13 @@ WALL = {"GD_SunburstClock_01", "GD_SpacePorthole_01"}                           
 TRIANGLES = 1600
 ROOM = (.62, .62, .62)                                               # the most width, height and depth of a thing
 TALL = {"GD_Umbrella_Clear_01", "GD_Umbrella_Clear_02"}            # may be larger: an umbrella is
-HOVER = {"GO_HoloGlobe_01": .07, "GD_HoloKoi_01": .05, "GD_HoverBonsai_01": .06}      # light, or held up by a magnet: what touches nothing is over this height
+LIGHT = {"GO_HoloGlobe_01": .07, "GD_HoloKoi_01": .05}               # pictures of light, in pieces over this height
+FLOATS = {"GD_HoverBonsai_01"}                                       # one more body, held up by a magnet
 GRIP = .062                                                          # metres from the axis: what a hand can close round, or the near side of a cup or a camera
 MATERIALS = {"GlobalPalette", "GlobalPaletteGlass"}
 MARKS = {"GO_Typewriter_01": ("black",), "GO_AddingMachine_01": ("enamel_white",), "GD_AlarmClock_01": ("black",), "GO_Blotter_01": ("navy",),
-         "GD_Record_01": ("fabric_mustard", "cloth_red", "navy"), "GD_TapeRecorder_01": ("office_grey",), "GD_SunburstClock_01": ("black",), "GH_CoffeePot_01": ("cloth_red",)}
+         "GD_Record_01": ("fabric_mustard", "cloth_red", "navy"), "GD_TapeRecorder_01": ("office_grey",), "GD_SunburstClock_01": ("black",), "GH_CoffeePot_01": ("cloth_red",),
+         "GD_SpacePorthole_01": ("terracotta", "cream", "fabric_grey"), "FD_NoodleBowl_01": ("pink",), "FD_GlowDrink_01": ("cream",)}
 NUMBERS = {name: number for number, (name, _) in enumerate(paints.palette_entries())}
 
 
@@ -56,8 +58,10 @@ class Things(unittest.TestCase):
     def test_nothing_floats(self):
         for aid, _ in self.each():
             pieces = touching.split("", [tuple((x, -z, y) for x, y, z in tri) for _swatch, tri in self.tris[aid]])
-            loose = [pieces[k].box[0][2] for k in touching.loose(pieces, touching.WALL if aid in WALL else touching.FLOOR)]
-            self.assertEqual([low for low in loose if low < HOVER.get(aid, 9)], [])
+            loose = [pieces[k] for k in touching.loose(pieces, touching.WALL if aid in WALL else touching.FLOOR)]
+            if aid in LIGHT:
+                loose = [piece for piece in loose if piece.box[0][2] < LIGHT[aid]]
+            self.assertEqual(len(touching.groups(loose)), 1 if aid in FLOATS else 0)
 
     def test_nothing_flickers(self):
         for aid, _ in self.each():

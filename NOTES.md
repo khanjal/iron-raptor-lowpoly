@@ -1268,4 +1268,4 @@ The clocks' hands are paint and do not run. **Not checked:** FBX, another engine
 
 ## A neon future: 15 things and 10 to wear (2027-01-02)
 
-The second set in `catalog_things.py`, for the office game's floors in the style of a neon future: `desk_future.py` (brief `docs/assets/briefs/future-things.md`) and `worn_future.py` (brief `worn.md`, "The neon future"). The site goes to 2,449. A globe, two koi and a bonsai hang in the air on purpose (`HOVER` in `tests/test_things.py`), as does the drone by the shoulder. **Not checked:** FBX, another engine, the spinning parts and the robot's head moving in an engine.
+The second set in `catalog_things.py`, for the office game's floors in the style of a neon future: `desk_future.py` (brief `docs/assets/briefs/future-things.md`) and `worn_future.py` (brief `worn.md`, "The neon future"). The site goes to 2,449. A globe, two koi and a bonsai hang in the air on purpose (`LIGHT` and `FLOATS` in `tests/test_things.py`), as does the drone by the shoulder. **Not checked:** FBX, another engine, the spinning parts and the robot's head moving in an engine.

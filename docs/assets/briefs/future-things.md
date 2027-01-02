@@ -2,7 +2,7 @@
 
 For an office floor in the style of a neon future: dark cases, thin lines of light, see-through panes. First use: an office game, seen from half a metre to five metres. What people wear with them is in `worn.md` ("The neon future").
 
-Already in the library and not repeated: `GO_Workstation_Neon_01`, the neon signs, `GD_Tablet_Holo_01`, hexagon light panels, the neon robot, the noodle stand, the street and its traffic.
+Already in the library and not repeated: `GO_Workstation_Future_01`, the neon signs, `GD_Tablet_Holo_01`, hexagon light panels, the neon robot, the noodle stand, the street and its traffic.
 
 ## Limits
 
@@ -26,9 +26,9 @@ At most 1,600 triangles; origin on the floor under the middle (the porthole: the
 | `FD_NoodleBowl_01` | 281 x 179 x 108 | noodles, egg, swirl, seaweed, chopsticks | hollow bowl, broth, seven loops of noodle, half an egg, fish cake with a swirl in its surface, two sheets of seaweed, greens, two chopsticks on the rim |
 | `FD_GlowDrink_01` | 94 x 74 x 177 | three bands of light, a lemon slice | eight-sided glass, drink, ice, lemon on the rim, straw |
 | `GD_Umbrella_Clear_01` | 890 x 890 x 920 | a clear dome, a shaft of light | grip with a lit ring, shaft, eight ribs and stretchers, dome with a lit edge |
-| `GD_Umbrella_Clear_02` | 80 x 80 x 910 | the same one closed | stands on its tip, grip up |
+| `GD_Umbrella_Clear_02` | 85 x 84 x 910 | the same one closed | stands on its tip, grip up |
 
-Parts that hang in the air on purpose: the globe, the koi and the bonsai's bowl (`HOVER` in `tests/test_things.py`).
+Parts that hang in the air on purpose: the globe, the koi and the bonsai's bowl (`LIGHT` and `FLOATS` in `tests/test_things.py`).
 
 ## Where a hand goes
 

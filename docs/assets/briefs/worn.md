@@ -84,7 +84,7 @@ Ten things for a floor in the style of a neon future (`worn_future.py`), at the 
 | WristScreen | wrist | a broad cuff with a screen along the arm |
 | GlowBangles | wrist | three thin rings of light |
 | LightWings | back | four see-through panes to each side, edged in light, from a narrow pack |
-| ShoulderDrone | back | a ball with one eye and two ringed rotors that hovers to the left of the head; it touches nothing |
+| ShoulderDrone | back | a ball with one eye and two ringed rotors that hovers beside the left shoulder, clear of head and arm |
 
 ## Moustaches (2027-01-02)
 

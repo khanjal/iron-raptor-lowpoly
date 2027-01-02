@@ -43,7 +43,7 @@ NUMBERS = {name: number for number, (name, _) in enumerate(paints.palette_entrie
 # what is printed or painted on an item (the rosette's star has the color of its tails, which are parts, so it is not here)
 MARKS = {"GW_NameTag_01": "label_white metal_dark", "GW_Lanyard_01": "teddy metal_dark berry_red", "GW_SmileyBadge_01": "black",
          "GW_WizardHat_01": "glow_amber", "GW_Bandana_01": "paint_white", "GW_BunnyEars_01": "pink", "GW_ButterflyWings_01": "paint_white",
-         "GW_HairScarf_01": "paint_white"}
+         "GW_HairScarf_01": "paint_white", "GW_WristScreen_01": "glow_white glow_violet"}
 MIRRORED = ("GW_FlatCap_01", "GW_SunHat_01", "GW_BaseballCap_01", "GW_Fedora_01", "GW_BucketHat_01", "GW_TopHat_01",
             "GW_PillboxHat_01", "GW_Boater_01", "GW_BowlerHat_01")
 
@@ -166,12 +166,12 @@ class Worn(unittest.TestCase):
     def test_the_sets_hold_together(self):
         for aid in (a for group in ("worn_fifties", "worn_future") for a in catalog_worn.BUILD_WORN[group]["ids"] if a not in SEPARATE):
             parts = touching.split("", [corners for _swatch, corners in flush.triangles(ROOT / "site" / "models" / f"{aid}.glb")])
-            joined, rest = [0], set(range(1, len(parts)))
-            for here in joined:                                     # grows as it is walked
-                found = {other for other in rest if touching.meet(parts[here].box, parts[other].box) and touching.touching(parts[here], parts[other])}
-                joined += found
-                rest -= found
-            self.assertFalse(rest, f"{aid}: {len(rest)} parts touch nothing, near {[parts[k].box[0] for k in rest][:3]}")
+            self.assertEqual(len(touching.groups(parts)), 1, aid)
+
+    def test_the_drone_keeps_clear_of_every_head(self):
+        near = min(p[0] for p in self.models[DRONE][0])
+        for who, points in TABLE.items():
+            self.assertGreater(points["back"]["position"][0] + near * points["back"]["scale"], forms.HEAD_X * points.get("hat", points["face"])["scale"], who)
 
     def test_what_hangs_on_a_back_clears_a_chair(self):
         for aid in (a for a, point in catalog_worn.WEAR.items() if point == "back" and a != DRONE):

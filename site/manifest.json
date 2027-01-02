@@ -63208,7 +63208,7 @@
      "hex": "#1B1B1E"
     },
     {
-     "part": "Stone",
+     "part": "Clasp stone",
      "swatch": 89,
      "hex": "#5FA5A0"
     },
@@ -68365,7 +68365,7 @@
    "interactive": false,
    "triangles": 480,
    "size": [
-    0.038,
+    0.034,
     0.09,
     0.09
    ],
@@ -68443,10 +68443,10 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 316,
+   "triangles": 244,
    "size": [
     0.072,
-    0.103,
+    0.102,
     0.088
    ],
    "glb": "models/GW_WristScreen_01.glb",
@@ -73422,12 +73422,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Leather",
+     "part": "Bag",
      "swatch": 13,
      "hex": "#B8443B"
     },
     {
-     "part": "Metal",
+     "part": "Frame and clasp",
      "swatch": 27,
      "hex": "#D4AF37"
     }
@@ -75335,7 +75335,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Wood",
+     "part": "Base",
      "swatch": 1,
      "hex": "#6B4A2E"
     },
@@ -75979,7 +75979,7 @@
      "hex": "#6B4A2E"
     },
     {
-     "part": "Metal",
+     "part": "Nib and bands",
      "swatch": 27,
      "hex": "#D4AF37"
     }
@@ -76451,7 +76451,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Leather",
+     "part": "Body",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
@@ -76808,7 +76808,7 @@
      "hex": "#5E7F5A"
     },
     {
-     "part": "Leather",
+     "part": "Side strips",
      "swatch": 126,
      "hex": "#9A5530"
     },
@@ -91026,7 +91026,7 @@
      "hex": "#6B4A2E"
     },
     {
-     "part": "Metal",
+     "part": "Rim and balls",
      "swatch": 27,
      "hex": "#D4AF37"
     },

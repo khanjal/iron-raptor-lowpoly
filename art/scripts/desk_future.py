@@ -21,7 +21,7 @@ CYAN, VIOLET, AMBER, GREEN, RED, LIT, WARM = "glow_cyan", "glow_violet", "glow_a
 GLASS, CLEAR, HAZE = "clear_glass", "clear_cyan", "clear_violet"
 CASE, DARK, STEEL, SHELL, SCREEN, BLACK, WALNUT, GOLD = "alien_dark", "metal_dark", "metal_galv", "enamel_white", "screen", "black", "wood_dark", "gold"
 NAVY, LEAF, MOSS, BARK, PINK, CREAM, LACQUER = "navy", "leaf_dark", "plant_green", "bark", "pink", "cream", "berry_red"
-UP = (0, 0, 1)
+UP, SPIN = (0, 0, 1), "spin"
 
 PIECES, piece = lib.registry()
 
@@ -64,7 +64,7 @@ def holo_globe():
     puck(p, .078, .030)
     mid, r = .168, .090
     lathe(p, CLEAR, [(.031, .034), (.092, .052)], n=12)
-    with p.part("Globe", pivot=(0, 0, mid), kind="spin", axis="z", limit=360):
+    with p.part("Globe", pivot=(0, 0, mid), kind=SPIN, axis="z", limit=360):
         lathe(p, CLEAR, [(mid + r * sin(t), max(.002, r * cos(t))) for t in (radians(a) for a in range(-90, 91, 30))], n=14)
         for k in range(3):
             turn = pi * k / 3
@@ -104,7 +104,7 @@ def holo_koi():
     lathe(p, CLEAR, [(.0165, .104), (.0215, .1065)], n=20)
     for radius in (.030, .062, .094):
         hoop(p, CYAN, radius, .0222, .0009)
-    with p.part("Koi", pivot=(0, 0, .03), kind="spin", axis="z", limit=360):
+    with p.part("Koi", pivot=(0, 0, .03), kind=SPIN, axis="z", limit=360):
         fish(p, 0, .062, .070, (LIT, AMBER, LIT, AMBER, RED))
         fish(p, pi, .062, .088, (AMBER, LIT, RED, LIT, LIT))
     return p
@@ -136,7 +136,7 @@ def clear_screen():
     block(p, CLEAR, (-.220, -.004, .018), (.220, .004, .300))
     for lo, hi in (((-.223, -.005, .018), (-.217, .005, .303)), ((.217, -.005, .018), (.223, .005, .303)), ((-.217, -.005, .297), (.217, .005, .303))):
         block(p, CASE, lo, hi)
-    front = -.0052
+    front = -.0049
 
     def lit(colour, outline):
         prism(p, colour, outline, front, -.0036, plane="y")
@@ -253,7 +253,7 @@ def hover_bonsai():
     p = Prop("GD_HoverBonsai_01")
     lathe(p, WALNUT, [(0, .076), (.006, .080), (.026, .080), (.032, .074)], n=20)
     hoop(p, WARM, .056, .0322, .0022)
-    with p.part("Bowl", pivot=(0, 0, .09), kind="spin", axis="z", limit=360):
+    with p.part("Bowl", pivot=(0, 0, .09), kind=SPIN, axis="z", limit=360):
         lathe(p, CASE, [(.062, .014), (.070, .036), (.088, .054), (.108, .060), (.110, .055), (.102, .051)], n=14)
         lathe(p, MOSS, [(.100, .0535), (.112, .040), (.117, .012)], n=10)
         trunk = [(0, 0, .110), (.014, .002, .135), (.006, .004, .160), (-.018, 0, .182), (-.012, -.004, .208)]
@@ -363,7 +363,7 @@ def noodle_bowl():
 
 @piece("GlowDrink")
 def glow_drink():
-    """A square-cut glass of something lit, from violet up to cyan, with ice, a slice of lemon on the rim and a dark straw."""
+    """An eight-sided glass of something lit, from violet up to cyan, with ice, a slice of lemon on the rim and a dark straw."""
     p = Prop("FD_GlowDrink_01")
     turn = pi / 8
     lathe(p, GLASS, [(0, .0330), (.008, .0345), (.118, .0400), (.118, .0375), (.014, .0315), (.013, .004)], n=8, phase=turn)

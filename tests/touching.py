@@ -145,6 +145,19 @@ def loose(all_pieces, mount, moved=frozenset(), seen=None):
     return sorted(rest)
 
 
+def groups(all_pieces):
+    """The pieces sorted into groups that hold together: lists of indices."""
+    rest, out = set(range(len(all_pieces))), []
+    while rest:
+        group = [rest.pop()]
+        for here in group:                                                  # grows as it is walked
+            found = [other for other in rest if joins(all_pieces, here, other, (), {})]
+            group += found
+            rest.difference_update(found)
+        out.append(group)
+    return out
+
+
 def states(entry):
     """(label, fraction of the travel) for the places a part is looked at besides the one it was exported in."""
     if entry["kind"] == "spin":

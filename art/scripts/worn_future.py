@@ -150,12 +150,16 @@ def wrist_screen():
     lib.prism(p, CASE, lib.chamfered(0, 0, .036, .027, .006), top, top + .012, bevel=.003)
     lib.prism(p, CYAN, lib.chamfered(0, 0, .0325, .0235, .004), top + .0100, top + .0124)
     lib.prism(p, SCREEN, lib.chamfered(0, 0, .0300, .0210, .003), top + .0110, top + .0132)
-    over = top + .0128
+    over = top + .0132 + worn.LIFT
+
+    def lit(colour, outline):
+        """A lit shape on the glass: one thin face."""
+        hol.facet(p, colour, [(x, y, over) for x, y in (outline if lib.area(outline) > 0 else outline[::-1])])
     for stretch in worn.stroke([(-.026, -.010), (-.014, .004), (-.004, -.002), (.008, .012)], .0032):
-        lib.prism(p, LIT, stretch, over, over + .0012)
-    lib.prism(p, AMBER, lib.circle(6, .0034, .008, .012), over, over + .0018)
+        lit(LIT, stretch)
+    lit(AMBER, lib.circle(6, .0034, .0105, .0145))
     for y, colour in ((.010, VIOLET), (-.002, CYAN), (-.014, RED)):
-        lib.prism(p, colour, [(.016, y - .004), (.026, y - .004), (.026, y + .004), (.016, y + .004)], over, over + .0014)
+        lit(colour, [(.018, y - .004), (.027, y - .004), (.027, y + .004), (.018, y + .004)])
     return p
 
 
@@ -164,7 +168,7 @@ def glow_bangles():
     """Three thin rings of light round the wrist."""
     p = Prop("GW_GlowBangles_01")
     r = forms.WRIST
-    for x, colour, lean in ((-.014, CYAN, .05), (0, VIOLET, -.03), (.014, AMBER, .04)):
+    for x, colour, lean in ((-.004, CYAN, .05), (.008, VIOLET, -.03), (.020, AMBER, .04)):
         lib.sweep(p, colour, [(x + lean * (r + .003) * cos(2 * pi * k / 16), (r + .0032) * cos(2 * pi * k / 16), (r + .0032) * sin(2 * pi * k / 16)) for k in range(16)], .0032, n=5, closed=True)
     return p
 
@@ -189,9 +193,9 @@ def light_wings():
 
 @piece("ShoulderDrone")
 def shoulder_drone():
-    """A palm-sized drone that hovers by the left shoulder: a white ball with one eye, two rotors in rings and a lamp below."""
+    """A palm-sized drone that hovers beside the left shoulder: a white ball with one eye, two rotors in rings and a lamp below."""
     p = Prop("GW_ShoulderDrone_01")
-    x, y, z = .265, -.080, .215
+    x, y, z = .370, -.060, .110
     lib.lathe(p, SHELL, [(z - .034, .014), (z - .022, .034), (z, .042), (z + .022, .034), (z + .034, .014)], centre=(x, y), n=12)
     lib.lathe(p, SCREEN, [(y - .036, .024), (y - .045, .019)], centre=(x, z), axis="y", n=12)
     lib.lathe(p, CYAN, [(y - .0445, .0095), (y - .0475, .0075)], centre=(x, z), axis="y", n=8)
