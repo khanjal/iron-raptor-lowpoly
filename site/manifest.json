@@ -42803,6 +42803,244 @@
    ]
   },
   {
+   "id": "GB_ContainerCraneFar_01",
+   "name": "Container crane, distant",
+   "type": "building/harbor/crane",
+   "tags": [
+    "background",
+    "blue",
+    "distant",
+    "freight",
+    "gantry",
+    "lod",
+    "new",
+    "port",
+    "quay",
+    "red",
+    "ship",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 860,
+   "size": [
+    24.5,
+    61.698,
+    86.6
+   ],
+   "glb": "models/GB_ContainerCraneFar_01.glb",
+   "thumb": "thumbs/GB_ContainerCraneFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Legs and beams",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "40": "#B8443B"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "40": "#F2F2EE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_FishHallFar_01",
+   "name": "Fish hall, distant",
+   "type": "building/harbor/hall",
+   "tags": [
+    "background",
+    "blue-gates",
+    "distant",
+    "fish",
+    "gates",
+    "green-gates",
+    "lod",
+    "market",
+    "new",
+    "port",
+    "quay",
+    "red-gates"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 612,
+   "size": [
+    39.2,
+    9.0,
+    18.6
+   ],
+   "glb": "models/GB_FishHallFar_01.glb",
+   "thumb": "thumbs/GB_FishHallFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Gates",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue gates",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "Green gates",
+     "hex": "#3F7D3A",
+     "swap": {
+      "40": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Red gates",
+     "hex": "#B8443B",
+     "swap": {
+      "40": "#B8443B"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_HarborLightFar_01",
+   "name": "Light of a harbor, distant",
+   "type": "building/harbor/light",
+   "tags": [
+    "background",
+    "breakwater",
+    "distant",
+    "green",
+    "lamp",
+    "lod",
+    "new",
+    "port",
+    "red",
+    "tower",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 532,
+   "size": [
+    4.8,
+    8.53,
+    4.565
+   ],
+   "glb": "models/GB_HarborLightFar_01.glb",
+   "thumb": "thumbs/GB_HarborLightFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Tower",
+     "swatch": 13,
+     "hex": "#B8443B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "13": "#3F7D3A"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "13": "#F2F2EE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_LighthouseFar_01",
+   "name": "Lighthouse, distant",
+   "type": "building/harbor/lighthouse",
+   "tags": [
+    "background",
+    "black-bands",
+    "coast",
+    "dark-blue-bands",
+    "distant",
+    "lamp",
+    "lod",
+    "new",
+    "red-bands",
+    "sea",
+    "tower"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 704,
+   "size": [
+    12.4,
+    26.14,
+    14.2
+   ],
+   "glb": "models/GB_LighthouseFar_01.glb",
+   "thumb": "thumbs/GB_LighthouseFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Bands and roof",
+     "swatch": 13,
+     "hex": "#B8443B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red bands",
+     "hex": "#B8443B",
+     "swap": {}
+    },
+    {
+     "name": "Dark blue bands",
+     "hex": "#2B3A55",
+     "swap": {
+      "13": "#2B3A55"
+     }
+    },
+    {
+     "name": "Black bands",
+     "hex": "#1B1B1E",
+     "swap": {
+      "13": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
    "id": "GK_Door_Exterior_01",
    "name": "Exterior door",
    "type": "building/kit/door",
@@ -258390,6 +258628,207 @@
    ]
   },
   {
+   "id": "GR_BreakwaterFar_01",
+   "name": "Breakwater, 30 m, distant",
+   "type": "street/harbor/breakwater",
+   "tags": [
+    "background",
+    "brown-stones",
+    "distant",
+    "gray-stones",
+    "grey-stones",
+    "lod",
+    "mole",
+    "new",
+    "pale-stones",
+    "port",
+    "sea",
+    "stones",
+    "wall"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1128,
+   "size": [
+    30.198,
+    3.6,
+    15.045
+   ],
+   "glb": "models/GR_BreakwaterFar_01.glb",
+   "thumb": "thumbs/GR_BreakwaterFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Plain stones",
+     "swatch": 53,
+     "hex": "#8A8A85"
+    },
+    {
+     "part": "Light stones",
+     "swatch": 88,
+     "hex": "#9EA3A6"
+    },
+    {
+     "part": "Warm stones",
+     "swatch": 38,
+     "hex": "#8B8578"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gray stones",
+     "hex": "#8A8A85",
+     "swap": {}
+    },
+    {
+     "name": "Brown stones",
+     "hex": "#7A5A44",
+     "swap": {
+      "53": "#7A5A44",
+      "88": "#B79A6A",
+      "38": "#5A4630"
+     }
+    },
+    {
+     "name": "Pale stones",
+     "hex": "#D9CDB5",
+     "swap": {
+      "53": "#D9CDB5",
+      "88": "#E6DFCF",
+      "38": "#E9DCC0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_BuoyFar_01",
+   "name": "Buoy, distant",
+   "type": "street/harbor/buoy",
+   "tags": [
+    "background",
+    "distant",
+    "green",
+    "lamp",
+    "lod",
+    "mark",
+    "new",
+    "port",
+    "red",
+    "sea",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 256,
+   "size": [
+    2.6,
+    4.1,
+    2.473
+   ],
+   "glb": "models/GR_BuoyFar_01.glb",
+   "thumb": "thumbs/GR_BuoyFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Float and tower",
+     "swatch": 13,
+     "hex": "#B8443B"
+    },
+    {
+     "part": "Lamp",
+     "swatch": 106,
+     "hex": "#FF4B3E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "13": "#3F7D3A",
+      "106": "#5DF28A"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "13": "#E0B83A",
+      "106": "#FFD58A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_ContainerYardFar_01",
+   "name": "Stacked containers, distant",
+   "type": "street/harbor/containers",
+   "tags": [
+    "background",
+    "blue-ones",
+    "distant",
+    "freight",
+    "lod",
+    "mixed",
+    "new",
+    "port",
+    "quay",
+    "red-ones",
+    "stack",
+    "yard"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 348,
+   "size": [
+    25.06,
+    10.34,
+    15.44
+   ],
+   "glb": "models/GR_ContainerYardFar_01.glb",
+   "thumb": "thumbs/GR_ContainerYardFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Rusty ones",
+     "swatch": 4,
+     "hex": "#9A5A3A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Mixed",
+     "hex": "#9A5A3A",
+     "swap": {}
+    },
+    {
+     "name": "Red ones",
+     "hex": "#B8443B",
+     "swap": {
+      "4": "#B8443B"
+     }
+    },
+    {
+     "name": "Blue ones",
+     "hex": "#2F5F8F",
+     "swap": {
+      "4": "#2F5F8F"
+     }
+    }
+   ]
+  },
+  {
    "id": "GR_CrossingBeaconFar_01",
    "name": "Crossing beacon, distant",
    "type": "street/lights/crossing-beacon",
@@ -261375,6 +261814,121 @@
    ]
   },
   {
+   "id": "GR_MarinaFar_01",
+   "name": "Marina float with six boats, distant",
+   "type": "street/river/marina",
+   "tags": [
+    "background",
+    "brown-float",
+    "distant",
+    "gray-float",
+    "grey-float",
+    "harbor",
+    "lod",
+    "moored",
+    "motorboats",
+    "new",
+    "pontoon",
+    "river"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1100,
+   "size": [
+    15.2,
+    2.75,
+    26.0
+   ],
+   "glb": "models/GR_MarinaFar_01.glb",
+   "thumb": "thumbs/GR_MarinaFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Float",
+     "swatch": 95,
+     "hex": "#C98A4B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown float",
+     "hex": "#C98A4B",
+     "swap": {}
+    },
+    {
+     "name": "Gray float",
+     "hex": "#8B8578",
+     "swap": {
+      "95": "#8B8578"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_FerryPierFar_01",
+   "name": "Pier for fast ferries, quay 7 m, distant",
+   "type": "street/river/pier",
+   "tags": [
+    "background",
+    "bank",
+    "blue-sign",
+    "bridge",
+    "distant",
+    "green-sign",
+    "lod",
+    "london",
+    "new",
+    "pontoon",
+    "red-sign",
+    "river",
+    "rooms",
+    "waiting"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1484,
+   "size": [
+    60.1,
+    9.72,
+    35.2
+   ],
+   "glb": "models/GR_FerryPierFar_01.glb",
+   "thumb": "thumbs/GR_FerryPierFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Sign",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue sign",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "Red sign",
+     "hex": "#B8443B",
+     "swap": {
+      "40": "#B8443B"
+     }
+    },
+    {
+     "name": "Green sign",
+     "hex": "#3F7D3A",
+     "swap": {
+      "40": "#3F7D3A"
+     }
+    }
+   ]
+  },
+  {
    "id": "GR_WaterBusPierFar_01",
    "name": "Water bus pier, quay 6 m, distant",
    "type": "street/river/pier",
@@ -261586,6 +262140,67 @@
      "hex": "#B8BBBE",
      "swap": {
       "40": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_RiverStairsFar_01",
+   "name": "Stairs down a river wall, distant",
+   "type": "street/river/stairs",
+   "tags": [
+    "background",
+    "bank",
+    "brown-stone",
+    "distant",
+    "gray-stone",
+    "grey-stone",
+    "lod",
+    "london",
+    "new",
+    "pale-stone",
+    "river",
+    "stone",
+    "tide"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 572,
+   "size": [
+    12.64,
+    8.03,
+    2.235
+   ],
+   "glb": "models/GR_RiverStairsFar_01.glb",
+   "thumb": "thumbs/GR_RiverStairsFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Upper steps",
+     "swatch": 53,
+     "hex": "#8A8A85"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gray stone",
+     "hex": "#8A8A85",
+     "swap": {}
+    },
+    {
+     "name": "Pale stone",
+     "hex": "#D9CDB5",
+     "swap": {
+      "53": "#D9CDB5"
+     }
+    },
+    {
+     "name": "Brown stone",
+     "hex": "#7A5A44",
+     "swap": {
+      "53": "#7A5A44"
      }
     }
    ]
@@ -305221,6 +305836,289 @@
    ]
   },
   {
+   "id": "GV_ContainerShipFar_01",
+   "name": "Container ship, distant",
+   "type": "vehicles/water/container-ship",
+   "tags": [
+    "background",
+    "black",
+    "cargo",
+    "containers",
+    "dark-blue",
+    "distant",
+    "freight",
+    "green",
+    "harbor",
+    "lod",
+    "new",
+    "port"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1844,
+   "size": [
+    28.4,
+    33.0,
+    170.0
+   ],
+   "glb": "models/GV_ContainerShipFar_01.glb",
+   "thumb": "thumbs/GV_ContainerShipFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Hull and funnel",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Dark blue",
+     "hex": "#2B3A55",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#2F5A3A",
+     "swap": {
+      "20": "#2F5A3A"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "20": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_CruiseShipFar_01",
+   "name": "Cruise ship, distant",
+   "type": "vehicles/water/cruise-ship",
+   "tags": [
+    "background",
+    "balconies",
+    "blue-funnel",
+    "distant",
+    "harbor",
+    "holiday",
+    "lod",
+    "new",
+    "passengers",
+    "port",
+    "red-funnel",
+    "yellow-funnel"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2272,
+   "size": [
+    32.4,
+    45.7,
+    200.0
+   ],
+   "glb": "models/GV_CruiseShipFar_01.glb",
+   "thumb": "thumbs/GV_CruiseShipFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Funnel",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue funnel",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "Red funnel",
+     "hex": "#B8443B",
+     "swap": {
+      "40": "#B8443B"
+     }
+    },
+    {
+     "name": "Yellow funnel",
+     "hex": "#E0B83A",
+     "swap": {
+      "40": "#E0B83A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_LanternBoatFar_01",
+   "name": "Dinner boat with lanterns, distant",
+   "type": "vehicles/water/dinner-boat",
+   "tags": [
+    "background",
+    "distant",
+    "lanterns",
+    "lod",
+    "new",
+    "red-lanterns",
+    "river",
+    "tokyo",
+    "white-lanterns",
+    "wooden"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 692,
+   "size": [
+    3.51,
+    3.2,
+    17.2
+   ],
+   "glb": "models/GV_LanternBoatFar_01.glb",
+   "thumb": "thumbs/GV_LanternBoatFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Lanterns",
+     "swatch": 102,
+     "hex": "#C0392B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red lanterns",
+     "hex": "#C0392B",
+     "swap": {}
+    },
+    {
+     "name": "White lanterns",
+     "hex": "#F0EBDD",
+     "swap": {
+      "102": "#F0EBDD"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_LanternBoatsFar_01",
+   "name": "Four dinner boats at a float, distant",
+   "type": "vehicles/water/dinner-boat",
+   "tags": [
+    "background",
+    "distant",
+    "lanterns",
+    "lod",
+    "moored",
+    "new",
+    "red-lanterns",
+    "river",
+    "row",
+    "tokyo",
+    "white-lanterns",
+    "wooden"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 956,
+   "size": [
+    16.6,
+    2.5,
+    19.4
+   ],
+   "glb": "models/GV_LanternBoatsFar_01.glb",
+   "thumb": "thumbs/GV_LanternBoatsFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Lanterns",
+     "swatch": 102,
+     "hex": "#C0392B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red lanterns",
+     "hex": "#C0392B",
+     "swap": {}
+    },
+    {
+     "name": "White lanterns",
+     "hex": "#F0EBDD",
+     "swap": {
+      "102": "#F0EBDD"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_FastFerryFar_01",
+   "name": "Fast river ferry, distant",
+   "type": "vehicles/water/ferry",
+   "tags": [
+    "background",
+    "blue",
+    "catamaran",
+    "commuter",
+    "distant",
+    "lod",
+    "london",
+    "new",
+    "red",
+    "river",
+    "teal"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 808,
+   "size": [
+    8.9,
+    7.408,
+    38.0
+   ],
+   "glb": "models/GV_FastFerryFar_01.glb",
+   "thumb": "thumbs/GV_FastFerryFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Stripe and seats",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "40": "#B8443B"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "40": "#5FA5A0"
+     }
+    }
+   ]
+  },
+  {
    "id": "GV_FerryFar_01",
    "name": "Harbor ferry, distant",
    "type": "vehicles/water/ferry",
@@ -305581,6 +306479,65 @@
      "hex": "#1B1B1E",
      "swap": {
       "91": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_FishingBoatFar_01",
+   "name": "Fishing boat with a net drum, distant",
+   "type": "vehicles/water/fishing-boat",
+   "tags": [
+    "background",
+    "blue",
+    "distant",
+    "fish",
+    "green",
+    "harbor",
+    "lod",
+    "net",
+    "new",
+    "red",
+    "trawler"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 608,
+   "size": [
+    6.2,
+    10.3,
+    20.0
+   ],
+   "glb": "models/GV_FishingBoatFar_01.glb",
+   "thumb": "thumbs/GV_FishingBoatFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Hull",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "40": "#B8443B"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "40": "#3F7D3A"
      }
     }
    ]
@@ -306377,6 +307334,188 @@
      "hex": "#56708F",
      "swap": {
       "77": "#56708F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_GlassBoatFar_01",
+   "name": "Long glass tour boat, distant",
+   "type": "vehicles/water/tour-boat",
+   "tags": [
+    "background",
+    "dark-blue",
+    "distant",
+    "glass",
+    "green",
+    "lod",
+    "new",
+    "paris",
+    "red",
+    "river",
+    "roof",
+    "sightseeing"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 916,
+   "size": [
+    7.2,
+    3.32,
+    46.0
+   ],
+   "glb": "models/GV_GlassBoatFar_01.glb",
+   "thumb": "thumbs/GV_GlassBoatFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Seats and keel",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Dark blue",
+     "hex": "#2B3A55",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "20": "#B8443B"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#2F5A3A",
+     "swap": {
+      "20": "#2F5A3A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_GlassRiverBusFar_01",
+   "name": "Flat glass river bus, distant",
+   "type": "vehicles/water/tour-boat",
+   "tags": [
+    "background",
+    "blue",
+    "bus",
+    "distant",
+    "glass",
+    "lod",
+    "new",
+    "red",
+    "river",
+    "roof",
+    "teal",
+    "tokyo",
+    "water"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 588,
+   "size": [
+    8.06,
+    3.9,
+    30.0
+   ],
+   "glb": "models/GV_GlassRiverBusFar_01.glb",
+   "thumb": "thumbs/GV_GlassRiverBusFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Stripe",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "40": "#B8443B"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "40": "#5FA5A0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_SightseeingBoatFar_01",
+   "name": "Sightseeing boat with an open deck, distant",
+   "type": "vehicles/water/tour-boat",
+   "tags": [
+    "background",
+    "benches",
+    "dark-blue",
+    "deck",
+    "distant",
+    "green",
+    "lod",
+    "london",
+    "new",
+    "open",
+    "red",
+    "river",
+    "sightseeing"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1124,
+   "size": [
+    6.16,
+    5.0,
+    31.0
+   ],
+   "glb": "models/GV_SightseeingBoatFar_01.glb",
+   "thumb": "thumbs/GV_SightseeingBoatFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Hull",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Dark blue",
+     "hex": "#2B3A55",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#8E2F2A",
+     "swap": {
+      "20": "#8E2F2A"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#2F5A3A",
+     "swap": {
+      "20": "#2F5A3A"
      }
     }
    ]
