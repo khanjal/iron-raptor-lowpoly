@@ -30,7 +30,7 @@ def suit(colour, shoes, neck=()):
 
 RECIPES = {
     "farmer": person(("GP_Farmer_01", 1.931), {"mouth": None}, ("Farmer", "man"), ("skin_tan", "hair_grey", {"brow": 1.3, "nose": 1.1}),
-                     WEAR["cap"]("cap_red", "straw"), WEAR["shag"]("hair_grey"), WEAR["full_beard"]("hair_grey", "dark_brown"),
+                     WEAR["cap"]("cap_red"), WEAR["shag"]("hair_grey"), WEAR["full_beard"]("hair_grey", "dark_brown"),
                      WEAR["work_shirt"]("flannel", "flannel"), WEAR["trousers"]("denim", "leather_brown"), WEAR["boots"]("wood_dark", "rubber")),
     "farmer_spouse": person(("GP_FarmerSpouse_01", 1.690), {}, ("Spouse", "woman"), ("skin_pale", "hair_blond", {"smile": 1.3}),
                             WEAR["braid_hair"]("hair_blond", "leather_brown"), WEAR["dress_top"]("cream", "wood_dark"),

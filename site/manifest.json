@@ -58786,6 +58786,75 @@
    "wear": "hang"
   },
   {
+   "id": "GW_GoldChain_01",
+   "name": "Gold chain",
+   "type": "clothing/neckwear/necklace",
+   "tags": [
+    "accessory",
+    "chain",
+    "chest",
+    "copper",
+    "gold",
+    "hanging",
+    "jewelry",
+    "neck",
+    "necklace",
+    "new",
+    "pendant",
+    "silver",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 584,
+   "size": [
+    0.17,
+    0.268,
+    0.259
+   ],
+   "glb": "models/GW_GoldChain_01.glb",
+   "thumb": "thumbs/GW_GoldChain_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Chain",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Pendant",
+     "swatch": 34,
+     "hex": "#D9A441"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gold",
+     "hex": "#D4AF37",
+     "swap": {}
+    },
+    {
+     "name": "Silver",
+     "hex": "#A9B4BC",
+     "swap": {
+      "27": "#A9B4BC",
+      "34": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Copper",
+     "hex": "#B06A3B",
+     "swap": {
+      "27": "#B06A3B",
+      "34": "#B97C4B"
+     }
+    }
+   ],
+   "wear": "hang"
+  },
+  {
    "id": "GW_Scarf_01",
    "name": "Striped scarf",
    "type": "clothing/neckwear/scarf",
@@ -139530,7 +139599,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 3140,
+   "triangles": 3128,
    "size": [
     0.785,
     1.931,

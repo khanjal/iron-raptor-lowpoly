@@ -78,8 +78,7 @@ def medal():
 def bead_necklace():
     """Big round beads, larger towards the middle."""
     p = Prop("GW_BeadNecklace_01")
-    side = [Vector(q) for q in (*forms.STRAND[:8], (.030, -.173, -.188), (0.0, -.178, -.202))]
-    loop = side + [Vector((-q.x, q.y, q.z)) for q in side[-2:0:-1]]
+    loop = necklace_loop()
     lib.sweep(p, "paint_white", loop, .0022, n=3, closed=True)
     long = [(b - a).length for a, b in zip(loop, loop[1:] + loop[:1])]
     half, count = sum(long) / 2, 26
@@ -90,6 +89,44 @@ def bead_necklace():
         out = Vector((pos.x * .6, pos.y + .02, .02)).normalized()
         worn.pearl(p, "trailer_teal" if k % 2 else "food_orange", pos + out * size * .6, size)
     return p
+
+
+def necklace_loop():
+    """The line of a necklace that ends over the breastbone: a lanyard's strands, closed in a curve."""
+    side = [Vector(q) for q in (*forms.STRAND[:8], (.030, -.173, -.188), (0.0, -.178, -.202))]
+    return side + [Vector((-q.x, q.y, q.z)) for q in side[-2:0:-1]]
+
+
+@piece("GoldChain")
+def gold_chain():
+    """A chain of flat links, every second one turned on its edge, and a small round pendant on a loop."""
+    p = Prop("GW_GoldChain_01")
+    loop, count = necklace_loop(), 60
+    long = [(b - a).length for a, b in zip(loop, loop[1:] + loop[:1])]
+    stops = [point_on(loop, long, sum(long) * ((k - .5) % count) / count) for k in range(count)]            # a flat link in the middle, so that both sides are alike
+    for k, here in enumerate(stops):
+        link(p, "gold", here, stops[(k + 1) % count], on_edge=k % 2)
+    x, y, z = loop[len(loop) // 2]
+    lib.sweep(p, "gold", [(x, y - .003 + .005 * sin(pi * k / 3), z - .006 + .008 * cos(pi * k / 3)) for k in range(6)], .0016, n=3, closed=True)
+    at = z - .027
+    lib.lathe(p, "golden", [(y + .0005, .014), (y - .004, .0155), (y - .006, .0125)], centre=(x, at), axis="y", n=12)
+    return p
+
+
+def link(p, colour, start, end, on_edge, wide=.0042, thin=.0016, lap=.12):
+    """A long flat bead from one stop to the next and a little past both. It lies on the body (out is the way off it), or stands on its edge."""
+    run = (end - start) * lap
+    start, end = start - run, end + run
+    middle = (start + end) / 2
+    out = Vector((middle.x * .6, middle.y + .02, .02))
+    out = (out - run * (out.dot(run) / run.dot(run))).normalized()
+    side = run.normalized().cross(out)
+    across, up = (thin, wide) if on_edge else (wide, thin)
+    lift = out * wide
+    waist = [middle + lift + way for way in (side * across, out * up, side * -across, out * -up)]
+    for here, after in zip(waist, waist[1:] + waist[:1]):
+        hol.facet(p, colour, (after, here, end + lift))
+        hol.facet(p, colour, (here, after, start + lift))
 
 
 def point_on(loop, long, along):
