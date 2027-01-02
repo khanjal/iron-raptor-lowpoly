@@ -2365,6 +2365,14 @@ PAINTS.update(catalog_standing.PAINTS_STANDING)
 for _id, _r in catalog_standing.ASSETS_STANDING.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
 
+# ===== More street traffic (tools/catalog_traffic.py) ==================================================================
+import catalog_traffic  # noqa: E402
+
+BUILD.update(catalog_traffic.BUILD_TRAFFIC)
+PAINTS.update(catalog_traffic.PAINTS_TRAFFIC)
+for _id, _r in catalog_traffic.ASSETS_TRAFFIC.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
 # ===== Things in the style of one time or mood (tools/catalog_things.py) ================================================
 import catalog_things  # noqa: E402
 
