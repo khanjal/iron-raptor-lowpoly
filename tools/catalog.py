@@ -2469,3 +2469,11 @@ BUILD.update(catalog_rails.BUILD_RAILS)
 PAINTS.update(catalog_rails.PAINTS_RAILS)
 for _id, _r in catalog_rails.ASSETS_RAILS.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
+# ===== Farm, dock and boat-ramp vehicles by era (tools/catalog_work.py) ================================================
+import catalog_work  # noqa: E402
+
+BUILD.update(catalog_work.BUILD_WORK)
+PAINTS.update(catalog_work.PAINTS_WORK)
+for _id, _r in catalog_work.ASSETS_WORK.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
