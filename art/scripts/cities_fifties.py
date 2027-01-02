@@ -14,12 +14,12 @@ import fresh_lib as lib
 import traffic_kit as kit
 from cities_kit import LEFT, RIGHT, arc, back_window, posts, sign, storey, wing, wings
 from traffic_kit import (BLACK, CHROME, DARK, END, GLASS, LAMP, PILLAR, PLAIN, REAR, SCREEN, SIDES, STEEL, TYRE, WHITE, WINDOW, Plan, block, half_at, pair, picture,
-                         picture_back, picture_front, rod, strip, sweep, vehicle)
+                         picture_back, picture_front, picture_top, rod, strip, sweep, vehicle)
 
 PIECES, _piece = lib.registry()
 CREAM, RED, TEAL, BLUE, GREEN, MAROON, MINT, GREY = "enamel_cream", "cloth_red", "trailer_teal", "truck_blue", "roof_green", "barn_red", "tile_green", "siding_grey"
 WOOD, CANVAS, NAVY = "wood_light", "office_dark", "navy"
-FIFTIES = {"wheel": PLAIN, "far_hub": (WHITE, CHROME), "round_lamps": True}
+FIFTIES = {"wheel": PLAIN, "far_hub": (TYRE, WHITE), "round_lamps": True}
 DULL = {**FIFTIES, "wheel": tuple((deep, share, CREAM if hue == WHITE else hue) for deep, share, hue in PLAIN), "far_hub": (TYRE, CREAM)}
 BUS_WHEEL = ((1.0, 0.80, TYRE), (1.0, 1.0, TYRE), (0.06, 1.0, TYRE), (0.0, 0.90, TYRE), (0.04, 0.62, CREAM), (0.30, 0.50, CREAM), (0.05, 0.22, STEEL))
 
@@ -88,7 +88,7 @@ def black_cab(p, far):
     return p
 
 
-DECKER = Plan(2.29, 0.42, 1.06, [(-2.72, 0.99, 1.24, 0), (2.90, 0.99, 1.24, 0), (2.92, 0.99, 1.24, 0)], [], 1.22, (-3.02, 1.96), 0.50, RED, tyre=0.28, wheel=BUS_WHEEL, far_hub=(TYRE, CREAM))
+DECKER = Plan(2.29, 0.42, 1.06, [(-2.72, 0.99, 1.24, 0.60), (-2.50, 0.99, 1.24, 0.60), (-2.43, 0.99, 1.24, 0), (2.90, 0.99, 1.24, 0), (2.92, 0.99, 1.24, 0)], [], 1.22, (-3.02, 1.96), 0.50, RED, tyre=0.28, wheel=BUS_WHEEL, far_hub=(TYRE, CREAM))
 
 
 def _half_cab(p, far):
@@ -152,7 +152,7 @@ def double_decker(p, far):
             p.box(LAMP, (x, y, z), (0.20, 0.12, 0.20))
         else:
             era.round_lamp(p, LAMP, (x, y, z), r, 0.12)
-    block(p, STEEL, (0.76, -3.60, 0.82), (0.98, -3.42, 0.90))
+    block(p, STEEL, (0.74, -3.48, 0.82), (0.98, -3.38, 0.90))
     for x in (-1.0, 0.16):
         p.box(REAR, (x, 3.905, 0.80), (0.11, 0.05, 0.14))
     kit._wheels(p, far, DECKER)
@@ -199,7 +199,7 @@ def paris_taxi(p, far):
     free_lamps(p, far, ((0.48, 0.76),), -1.78)
     for s in SIDES:
         block(p, CHROME, (s * 0.44 - 0.10, -1.77, 0.73), (s * 0.44 + 0.04, -1.71, 0.79))
-        p.box(REAR, (s * 0.50, 2.055, 0.60), (0.10, 0.10, 0.10))
+        p.box(REAR, (s * 0.44, 2.13, 0.62), (0.11, 0.08, 0.10))
     wings(p, far, BLACK, plan, (0.36, 0.60), 0.33)
     for y, way in ((-2.16, -1), (2.20, 1)):
         block(p, CHROME, (-0.84, y - 0.035, 0.40), (0.84, y + 0.035, 0.50))
@@ -235,9 +235,8 @@ def cloth_top(p, far):
     kit._wheels(p, far, plan)
     if not far:
         kit._plates(p, replace(plan, plates=(0.34, 0.48)), -1.87, 1.83)
-        for y in (-0.12, 0.66):                                                               # seams across the cloth
-            z = 1.53
-            rod(p, BLACK, (-0.40, y, z), (0.40, y, z), 0.014, n=3)
+        for y in (-0.12, 0.66):                                                               # seams across the cloth, painted into it
+            picture_top(p, CANVAS, BLACK, [(-0.40, y - 0.012), (0.40, y - 0.012), (0.40, y + 0.012), (-0.40, y + 0.012)])
     return p
 
 
@@ -319,9 +318,9 @@ def platform_bus(p, far):
     block(p, CREAM, (-1.17, -3.26, 2.62), (1.17, 4.68, 2.72))
     block(p, WHITE, (-1.00, -3.10, 2.70), (1.00, 4.52, 2.86), cut=0.0 if far else 0.14)
     slatted(p, far, -4.54, 0.74, 0.56, 1.24, count=6)
-    free_lamps(p, far, ((0.66, 0.98),), -4.24, 0.11)
+    free_lamps(p, far, ((0.80, 0.98),), -4.24, 0.11)
     for s in SIDES:
-        block(p, BLACK, (s * 0.58 - 0.10, -4.22, 0.94), (s * 0.58 + 0.08, -4.14, 1.02))
+        block(p, BLACK, (s * 0.64 - 0.18, -4.20, 0.94), (s * 0.64 + 0.18, -4.12, 1.02))
     path = [*arc(PLATFORM.axles[0], 0.47, 0.53, 0, 90, 3 if far else 5), (-3.22, 1.0)]
     wing(p, BLACK, 0.56, 1.17, path)
     block(p, GREEN, (-0.96, -4.70, 0.48), (0.96, -4.60, 0.62))
@@ -363,8 +362,8 @@ def _three_wheels(p, far):
     front, back = TRIKE.axles
     r, half = TRIKE.radius, TRIKE.tyre / 2
     if far:
-        era.plain_wheel(p, 1, (half, front, r), r, TRIKE.tyre, TYRE, CREAM)
         for s in SIDES:
+            era.plain_wheel(p, s, (s * half, front, r), r, half * 1.2, TYRE, CREAM)
             era.plain_wheel(p, s, (s * 0.84, back, r), r, TRIKE.tyre, TYRE, CREAM)
         p.box(STEEL, (0, back, 0.60), (1.40, 0.20, 0.66))
         return
@@ -386,10 +385,12 @@ def _three_wheels(p, far):
 @pair(PIECES, "ThreeWheel50s", "GV_ThreeWheelTruck_Fifties")
 def three_wheel_truck(p, far):
     """A light truck on three wheels: a nose like a boat's bow over the one in front, a wooden bed with baskets and crates."""
-    kit._body(p, far, replace(TRIKE, axles=()))
+    hull = TRIKE
+    if far:                                                                       # a far body has no arches: its nose stands higher instead
+        nose = [(-2.08, 0.34, 0.92, 0.24), (-1.94, 0.50, 1.10, 0.20), (-1.30, 0.80, 1.18, 0.24), (-1.10, 0.88, 1.18, 0.20), (-1.02, 0.91, 1.18, 0)]
+        hull = replace(TRIKE, rows=[*nose, *TRIKE.rows[4:]])
+    kit._body(p, far, replace(hull, axles=TRIKE.axles[:1]))
     kit._cabin(p, far, TRIKE)
-    for s in SIDES:
-        p.box("office_dark", (s * 0.34, -1.42, 0.50), (0.08, 0.62, 0.26))                       # the sides of the wheel's well
     kit.frame_rails(p, -0.30, 2.10, 0.84, half=0.36)
     block(p, WOOD, (-0.82, 0.02, 0.82), (0.82, 2.16, 0.90))
     for s in SIDES:
@@ -435,9 +436,9 @@ def bonnet_bus(p, far):
     for a, b in ((0.09, 0.41), (0.47, 0.79)):
         picture(p, STEEL, GLASS, strip(a, b, 1.47, 2.12), LEFT)
     slatted(p, far, -3.87, 0.72, 0.56, 1.20, count=5)
-    free_lamps(p, far, ((0.74, 0.96),), -3.58, 0.11)
+    free_lamps(p, far, ((0.90, 0.96),), -3.58, 0.11)
     for s in SIDES:
-        block(p, BLUE, (s * 0.66 - 0.10, -3.57, 0.88), (s * 0.66 + 0.10, -3.36, 1.02))
+        block(p, BLUE, (s * 0.76 - 0.18, -3.52, 0.90), (s * 0.76 + 0.18, -3.40, 1.02))
         p.box(REAR, (s * 0.92, 3.835, 1.00), (0.13, 0.07, 0.13))
     wing(p, BLUE, 0.56, 1.22, [*arc(BONNET.axles[0], 0.45, 0.51, 0, 90, 3 if far else 5), (-2.50, 0.96)])
     for y, way in ((-4.00, -1), (3.96, 1)):

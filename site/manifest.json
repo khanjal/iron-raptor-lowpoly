@@ -276306,17 +276306,28 @@
    "tags": [
     "1950s",
     "background",
+    "black",
+    "blue",
     "bus",
     "city",
     "classic",
     "country",
     "distant",
     "fifties",
+    "gray",
+    "green",
+    "grey",
     "hood",
     "lod",
+    "maroon",
+    "mint",
     "new",
+    "pink",
+    "red",
     "retro",
+    "sky-blue",
     "street",
+    "teal",
     "tokyo",
     "traffic"
    ],
@@ -276334,6 +276345,83 @@
    "clips": [],
    "variants": [
     "GV_BonnetBus_Fifties_01"
+   ],
+   "paintable": [
+    {
+     "part": "Lower body",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "Pink",
+     "hex": "#EFB3AC",
+     "swap": {
+      "40": "#EFB3AC"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "40": "#B8443B"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {
+      "40": "#3F5F46"
+     }
+    },
+    {
+     "name": "Sky blue",
+     "hex": "#8FAEC4",
+     "swap": {
+      "40": "#8FAEC4"
+     }
+    },
+    {
+     "name": "Maroon",
+     "hex": "#8E2F2A",
+     "swap": {
+      "40": "#8E2F2A"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "40": "#5FA5A0"
+     }
+    },
+    {
+     "name": "Mint",
+     "hex": "#7FA98A",
+     "swap": {
+      "40": "#7FA98A"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "40": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#9EA3A6",
+     "swap": {
+      "40": "#9EA3A6"
+     }
+    }
    ]
   },
   {
@@ -276342,15 +276430,26 @@
    "type": "vehicles/road/city-bus",
    "tags": [
     "1950s",
+    "black",
+    "blue",
     "bus",
     "city",
     "classic",
     "country",
     "fifties",
+    "gray",
+    "green",
+    "grey",
     "hood",
+    "maroon",
+    "mint",
     "new",
+    "pink",
+    "red",
     "retro",
+    "sky-blue",
     "street",
+    "teal",
     "tokyo",
     "traffic"
    ],
@@ -276378,7 +276477,10 @@
       2.96
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Front left wheel",
+     "short": "Front left",
+     "group": "Wheels"
     },
     "Wheel_FR": {
      "kind": "spin",
@@ -276393,7 +276495,10 @@
       2.96
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Front right wheel",
+     "short": "Front right",
+     "group": "Wheels"
     },
     "Wheel_RL": {
      "kind": "spin",
@@ -276408,7 +276513,10 @@
       -1.34
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Rear left wheel",
+     "short": "Rear left",
+     "group": "Wheels"
     },
     "Wheel_RR": {
      "kind": "spin",
@@ -276423,14 +276531,94 @@
       -1.34
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Rear right wheel",
+     "short": "Rear right",
+     "group": "Wheels"
     }
    },
    "clips": [],
    "variants": [
     "GV_BonnetBus_FiftiesFar_01"
    ],
-   "interactions": "models/GV_BonnetBus_Fifties_01.interactions.json"
+   "interactions": "models/GV_BonnetBus_Fifties_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Lower body",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "Pink",
+     "hex": "#EFB3AC",
+     "swap": {
+      "40": "#EFB3AC"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "40": "#B8443B"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {
+      "40": "#3F5F46"
+     }
+    },
+    {
+     "name": "Sky blue",
+     "hex": "#8FAEC4",
+     "swap": {
+      "40": "#8FAEC4"
+     }
+    },
+    {
+     "name": "Maroon",
+     "hex": "#8E2F2A",
+     "swap": {
+      "40": "#8E2F2A"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "40": "#5FA5A0"
+     }
+    },
+    {
+     "name": "Mint",
+     "hex": "#7FA98A",
+     "swap": {
+      "40": "#7FA98A"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "40": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#9EA3A6",
+     "swap": {
+      "40": "#9EA3A6"
+     }
+    }
+   ]
   },
   {
    "id": "GV_Bus_NeonFar_01",
@@ -277053,27 +277241,38 @@
    "tags": [
     "1950s",
     "background",
+    "black",
+    "blue",
     "bus",
     "cab",
     "city",
     "classic",
     "distant",
     "fifties",
+    "gray",
+    "green",
+    "grey",
     "half",
     "lod",
     "london",
+    "maroon",
+    "mint",
     "new",
     "open",
+    "pink",
     "platform",
     "pole",
+    "red",
     "retro",
+    "sky-blue",
     "stairs",
     "street",
+    "teal",
     "traffic"
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 862,
+   "triangles": 894,
    "size": [
     2.32,
     4.38,
@@ -277085,6 +277284,83 @@
    "clips": [],
    "variants": [
     "GV_DoubleDecker_Fifties_01"
+   ],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 13,
+     "hex": "#B8443B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {}
+    },
+    {
+     "name": "Pink",
+     "hex": "#EFB3AC",
+     "swap": {
+      "13": "#EFB3AC"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {
+      "13": "#3F5F46"
+     }
+    },
+    {
+     "name": "Sky blue",
+     "hex": "#8FAEC4",
+     "swap": {
+      "13": "#8FAEC4"
+     }
+    },
+    {
+     "name": "Maroon",
+     "hex": "#8E2F2A",
+     "swap": {
+      "13": "#8E2F2A"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "13": "#5FA5A0"
+     }
+    },
+    {
+     "name": "Mint",
+     "hex": "#7FA98A",
+     "swap": {
+      "13": "#7FA98A"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "13": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#9EA3A6",
+     "swap": {
+      "13": "#9EA3A6"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "13": "#2F5F8F"
+     }
+    }
    ]
   },
   {
@@ -277093,25 +277369,36 @@
    "type": "vehicles/road/city-bus",
    "tags": [
     "1950s",
+    "black",
+    "blue",
     "bus",
     "cab",
     "city",
     "classic",
     "fifties",
+    "gray",
+    "green",
+    "grey",
     "half",
     "london",
+    "maroon",
+    "mint",
     "new",
     "open",
+    "pink",
     "platform",
     "pole",
+    "red",
     "retro",
+    "sky-blue",
     "stairs",
     "street",
+    "teal",
     "traffic"
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 2151,
+   "triangles": 2187,
    "size": [
     2.29,
     4.38,
@@ -277133,7 +277420,10 @@
       3.02
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Front left wheel",
+     "short": "Front left",
+     "group": "Wheels"
     },
     "Wheel_FR": {
      "kind": "spin",
@@ -277148,7 +277438,10 @@
       3.02
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Front right wheel",
+     "short": "Front right",
+     "group": "Wheels"
     },
     "Wheel_RL": {
      "kind": "spin",
@@ -277163,7 +277456,10 @@
       -1.96
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Rear left wheel",
+     "short": "Rear left",
+     "group": "Wheels"
     },
     "Wheel_RR": {
      "kind": "spin",
@@ -277178,14 +277474,94 @@
       -1.96
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Rear right wheel",
+     "short": "Rear right",
+     "group": "Wheels"
     }
    },
    "clips": [],
    "variants": [
     "GV_DoubleDecker_FiftiesFar_01"
    ],
-   "interactions": "models/GV_DoubleDecker_Fifties_01.interactions.json"
+   "interactions": "models/GV_DoubleDecker_Fifties_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 13,
+     "hex": "#B8443B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {}
+    },
+    {
+     "name": "Pink",
+     "hex": "#EFB3AC",
+     "swap": {
+      "13": "#EFB3AC"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {
+      "13": "#3F5F46"
+     }
+    },
+    {
+     "name": "Sky blue",
+     "hex": "#8FAEC4",
+     "swap": {
+      "13": "#8FAEC4"
+     }
+    },
+    {
+     "name": "Maroon",
+     "hex": "#8E2F2A",
+     "swap": {
+      "13": "#8E2F2A"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "13": "#5FA5A0"
+     }
+    },
+    {
+     "name": "Mint",
+     "hex": "#7FA98A",
+     "swap": {
+      "13": "#7FA98A"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "13": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#9EA3A6",
+     "swap": {
+      "13": "#9EA3A6"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "13": "#2F5F8F"
+     }
+    }
+   ]
   },
   {
    "id": "GV_DoubleDecker_NeonFar_01",
@@ -277193,6 +277569,8 @@
    "type": "vehicles/road/city-bus",
    "tags": [
     "background",
+    "black",
+    "blue",
     "bus",
     "city",
     "cyberpunk",
@@ -277200,15 +277578,26 @@
     "future",
     "futuristic",
     "glass",
+    "gray",
+    "grey",
+    "lime",
     "lod",
     "london",
+    "mint",
+    "navy",
     "neon",
     "new",
+    "orange",
     "panels",
+    "red",
+    "sand",
     "sci-fi",
     "solar",
     "street",
-    "traffic"
+    "traffic",
+    "violet",
+    "white",
+    "yellow"
    ],
    "rigged": false,
    "interactive": false,
@@ -277224,6 +277613,97 @@
    "clips": [],
    "variants": [
     "GV_DoubleDecker_Neon_01"
+   ],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 102,
+     "hex": "#C0392B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#C0392B",
+     "swap": {}
+    },
+    {
+     "name": "Lime",
+     "hex": "#7FD36B",
+     "swap": {
+      "102": "#7FD36B"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "102": "#E0B83A"
+     }
+    },
+    {
+     "name": "Sand",
+     "hex": "#D9CDB5",
+     "swap": {
+      "102": "#D9CDB5"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F6F9F",
+     "swap": {
+      "102": "#2F6F9F"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "102": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Violet",
+     "hex": "#6E4FA0",
+     "swap": {
+      "102": "#6E4FA0"
+     }
+    },
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {
+      "102": "#D9702A"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "102": "#1B1B1E"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "102": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Mint",
+     "hex": "#7FA98A",
+     "swap": {
+      "102": "#7FA98A"
+     }
+    },
+    {
+     "name": "Navy",
+     "hex": "#2B3A55",
+     "swap": {
+      "102": "#2B3A55"
+     }
+    }
    ]
   },
   {
@@ -277231,20 +277711,33 @@
    "name": "Double-decker bus, neon future",
    "type": "vehicles/road/city-bus",
    "tags": [
+    "black",
+    "blue",
     "bus",
     "city",
     "cyberpunk",
     "future",
     "futuristic",
     "glass",
+    "gray",
+    "grey",
+    "lime",
     "london",
+    "mint",
+    "navy",
     "neon",
     "new",
+    "orange",
     "panels",
+    "red",
+    "sand",
     "sci-fi",
     "solar",
     "street",
-    "traffic"
+    "traffic",
+    "violet",
+    "white",
+    "yellow"
    ],
    "rigged": false,
    "interactive": true,
@@ -277270,7 +277763,10 @@
       3.2
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Front left wheel",
+     "short": "Front left",
+     "group": "Wheels"
     },
     "Wheel_FR": {
      "kind": "spin",
@@ -277285,7 +277781,10 @@
       3.2
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Front right wheel",
+     "short": "Front right",
+     "group": "Wheels"
     },
     "Wheel_RL": {
      "kind": "spin",
@@ -277300,7 +277799,10 @@
       -2.9
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Rear left wheel",
+     "short": "Rear left",
+     "group": "Wheels"
     },
     "Wheel_RR": {
      "kind": "spin",
@@ -277315,14 +277817,108 @@
       -2.9
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Rear right wheel",
+     "short": "Rear right",
+     "group": "Wheels"
     }
    },
    "clips": [],
    "variants": [
     "GV_DoubleDecker_NeonFar_01"
    ],
-   "interactions": "models/GV_DoubleDecker_Neon_01.interactions.json"
+   "interactions": "models/GV_DoubleDecker_Neon_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 102,
+     "hex": "#C0392B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#C0392B",
+     "swap": {}
+    },
+    {
+     "name": "Lime",
+     "hex": "#7FD36B",
+     "swap": {
+      "102": "#7FD36B"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "102": "#E0B83A"
+     }
+    },
+    {
+     "name": "Sand",
+     "hex": "#D9CDB5",
+     "swap": {
+      "102": "#D9CDB5"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F6F9F",
+     "swap": {
+      "102": "#2F6F9F"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "102": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Violet",
+     "hex": "#6E4FA0",
+     "swap": {
+      "102": "#6E4FA0"
+     }
+    },
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {
+      "102": "#D9702A"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "102": "#1B1B1E"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "102": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Mint",
+     "hex": "#7FA98A",
+     "swap": {
+      "102": "#7FA98A"
+     }
+    },
+    {
+     "name": "Navy",
+     "hex": "#2B3A55",
+     "swap": {
+      "102": "#2B3A55"
+     }
+    }
+   ]
   },
   {
    "id": "GV_GardenBus_NeonFar_01",
@@ -277330,6 +277926,8 @@
    "type": "vehicles/road/city-bus",
    "tags": [
     "background",
+    "black",
+    "blue",
     "bus",
     "city",
     "cyberpunk",
@@ -277337,16 +277935,27 @@
     "future",
     "futuristic",
     "glass",
+    "gray",
     "green",
+    "grey",
     "lod",
+    "mint",
+    "navy",
     "neon",
     "new",
+    "orange",
     "paris",
     "plants",
+    "red",
     "roof",
+    "sand",
     "sci-fi",
     "street",
-    "traffic"
+    "teal",
+    "traffic",
+    "violet",
+    "white",
+    "yellow"
    ],
    "rigged": false,
    "interactive": false,
@@ -277362,6 +277971,97 @@
    "clips": [],
    "variants": [
     "GV_GardenBus_Neon_01"
+   ],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 72,
+     "hex": "#7FA98A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Mint",
+     "hex": "#7FA98A",
+     "swap": {}
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "72": "#E0B83A"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#C0392B",
+     "swap": {
+      "72": "#C0392B"
+     }
+    },
+    {
+     "name": "Sand",
+     "hex": "#D9CDB5",
+     "swap": {
+      "72": "#D9CDB5"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "72": "#5FA5A0"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F6F9F",
+     "swap": {
+      "72": "#2F6F9F"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "72": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Violet",
+     "hex": "#6E4FA0",
+     "swap": {
+      "72": "#6E4FA0"
+     }
+    },
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {
+      "72": "#D9702A"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "72": "#1B1B1E"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "72": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Navy",
+     "hex": "#2B3A55",
+     "swap": {
+      "72": "#2B3A55"
+     }
+    }
    ]
   },
   {
@@ -277369,21 +278069,34 @@
    "name": "Garden bus, neon future",
    "type": "vehicles/road/city-bus",
    "tags": [
+    "black",
+    "blue",
     "bus",
     "city",
     "cyberpunk",
     "future",
     "futuristic",
     "glass",
+    "gray",
     "green",
+    "grey",
+    "mint",
+    "navy",
     "neon",
     "new",
+    "orange",
     "paris",
     "plants",
+    "red",
     "roof",
+    "sand",
     "sci-fi",
     "street",
-    "traffic"
+    "teal",
+    "traffic",
+    "violet",
+    "white",
+    "yellow"
    ],
    "rigged": false,
    "interactive": true,
@@ -277409,7 +278122,10 @@
       3.0
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Front left wheel",
+     "short": "Front left",
+     "group": "Wheels"
     },
     "Wheel_FR": {
      "kind": "spin",
@@ -277424,7 +278140,10 @@
       3.0
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Front right wheel",
+     "short": "Front right",
+     "group": "Wheels"
     },
     "Wheel_RL": {
      "kind": "spin",
@@ -277439,7 +278158,10 @@
       -3.0
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Rear left wheel",
+     "short": "Rear left",
+     "group": "Wheels"
     },
     "Wheel_RR": {
      "kind": "spin",
@@ -277454,14 +278176,108 @@
       -3.0
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Rear right wheel",
+     "short": "Rear right",
+     "group": "Wheels"
     }
    },
    "clips": [],
    "variants": [
     "GV_GardenBus_NeonFar_01"
    ],
-   "interactions": "models/GV_GardenBus_Neon_01.interactions.json"
+   "interactions": "models/GV_GardenBus_Neon_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 72,
+     "hex": "#7FA98A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Mint",
+     "hex": "#7FA98A",
+     "swap": {}
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "72": "#E0B83A"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#C0392B",
+     "swap": {
+      "72": "#C0392B"
+     }
+    },
+    {
+     "name": "Sand",
+     "hex": "#D9CDB5",
+     "swap": {
+      "72": "#D9CDB5"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "72": "#5FA5A0"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F6F9F",
+     "swap": {
+      "72": "#2F6F9F"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "72": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Violet",
+     "hex": "#6E4FA0",
+     "swap": {
+      "72": "#6E4FA0"
+     }
+    },
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {
+      "72": "#D9702A"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "72": "#1B1B1E"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "72": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Navy",
+     "hex": "#2B3A55",
+     "swap": {
+      "72": "#2B3A55"
+     }
+    }
+   ]
   },
   {
    "id": "GV_ParisBusFar_01",
@@ -277537,19 +278353,30 @@
    "tags": [
     "1950s",
     "background",
+    "black",
+    "blue",
     "bus",
     "chain",
     "city",
     "classic",
     "distant",
     "fifties",
+    "gray",
+    "green",
+    "grey",
     "hood",
     "lod",
+    "maroon",
+    "mint",
     "new",
     "paris",
+    "pink",
     "platform",
+    "red",
     "retro",
+    "sky-blue",
     "street",
+    "teal",
     "traffic"
    ],
    "rigged": false,
@@ -277566,6 +278393,83 @@
    "clips": [],
    "variants": [
     "GV_PlatformBus_Fifties_01"
+   ],
+   "paintable": [
+    {
+     "part": "Lower body",
+     "swatch": 91,
+     "hex": "#3F5F46"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {}
+    },
+    {
+     "name": "Pink",
+     "hex": "#EFB3AC",
+     "swap": {
+      "91": "#EFB3AC"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "91": "#B8443B"
+     }
+    },
+    {
+     "name": "Sky blue",
+     "hex": "#8FAEC4",
+     "swap": {
+      "91": "#8FAEC4"
+     }
+    },
+    {
+     "name": "Maroon",
+     "hex": "#8E2F2A",
+     "swap": {
+      "91": "#8E2F2A"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "91": "#5FA5A0"
+     }
+    },
+    {
+     "name": "Mint",
+     "hex": "#7FA98A",
+     "swap": {
+      "91": "#7FA98A"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "91": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#9EA3A6",
+     "swap": {
+      "91": "#9EA3A6"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "91": "#2F5F8F"
+     }
+    }
    ]
   },
   {
@@ -277574,17 +278478,28 @@
    "type": "vehicles/road/city-bus",
    "tags": [
     "1950s",
+    "black",
+    "blue",
     "bus",
     "chain",
     "city",
     "classic",
     "fifties",
+    "gray",
+    "green",
+    "grey",
     "hood",
+    "maroon",
+    "mint",
     "new",
     "paris",
+    "pink",
     "platform",
+    "red",
     "retro",
+    "sky-blue",
     "street",
+    "teal",
     "traffic"
    ],
    "rigged": false,
@@ -277611,7 +278526,10 @@
       3.62
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Front left wheel",
+     "short": "Front left",
+     "group": "Wheels"
     },
     "Wheel_FR": {
      "kind": "spin",
@@ -277626,7 +278544,10 @@
       3.62
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Front right wheel",
+     "short": "Front right",
+     "group": "Wheels"
     },
     "Wheel_RL": {
      "kind": "spin",
@@ -277641,7 +278562,10 @@
       -1.76
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Rear left wheel",
+     "short": "Rear left",
+     "group": "Wheels"
     },
     "Wheel_RR": {
      "kind": "spin",
@@ -277656,14 +278580,94 @@
       -1.76
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Rear right wheel",
+     "short": "Rear right",
+     "group": "Wheels"
     }
    },
    "clips": [],
    "variants": [
     "GV_PlatformBus_FiftiesFar_01"
    ],
-   "interactions": "models/GV_PlatformBus_Fifties_01.interactions.json"
+   "interactions": "models/GV_PlatformBus_Fifties_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Lower body",
+     "swatch": 91,
+     "hex": "#3F5F46"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {}
+    },
+    {
+     "name": "Pink",
+     "hex": "#EFB3AC",
+     "swap": {
+      "91": "#EFB3AC"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "91": "#B8443B"
+     }
+    },
+    {
+     "name": "Sky blue",
+     "hex": "#8FAEC4",
+     "swap": {
+      "91": "#8FAEC4"
+     }
+    },
+    {
+     "name": "Maroon",
+     "hex": "#8E2F2A",
+     "swap": {
+      "91": "#8E2F2A"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "91": "#5FA5A0"
+     }
+    },
+    {
+     "name": "Mint",
+     "hex": "#7FA98A",
+     "swap": {
+      "91": "#7FA98A"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "91": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#9EA3A6",
+     "swap": {
+      "91": "#9EA3A6"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "91": "#2F5F8F"
+     }
+    }
+   ]
   },
   {
    "id": "GV_Bubble_NeonFar_01",
@@ -278314,6 +279318,8 @@
    "tags": [
     "1950s",
     "background",
+    "black",
+    "blue",
     "canvas",
     "car",
     "cheap",
@@ -278321,12 +279327,21 @@
     "classic",
     "distant",
     "fifties",
+    "gray",
+    "green",
+    "grey",
     "lod",
+    "maroon",
+    "mint",
     "new",
     "paris",
+    "pink",
+    "red",
     "retro",
     "roof",
+    "sky-blue",
     "street",
+    "teal",
     "traffic",
     "wings"
    ],
@@ -278344,6 +279359,83 @@
    "clips": [],
    "variants": [
     "GV_ClothTop_Fifties_01"
+   ],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 88,
+     "hex": "#9EA3A6"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gray",
+     "hex": "#9EA3A6",
+     "swap": {}
+    },
+    {
+     "name": "Pink",
+     "hex": "#EFB3AC",
+     "swap": {
+      "88": "#EFB3AC"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "88": "#B8443B"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {
+      "88": "#3F5F46"
+     }
+    },
+    {
+     "name": "Sky blue",
+     "hex": "#8FAEC4",
+     "swap": {
+      "88": "#8FAEC4"
+     }
+    },
+    {
+     "name": "Maroon",
+     "hex": "#8E2F2A",
+     "swap": {
+      "88": "#8E2F2A"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "88": "#5FA5A0"
+     }
+    },
+    {
+     "name": "Mint",
+     "hex": "#7FA98A",
+     "swap": {
+      "88": "#7FA98A"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "88": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "88": "#2F5F8F"
+     }
+    }
    ]
   },
   {
@@ -278352,23 +279444,34 @@
    "type": "vehicles/road/city-car",
    "tags": [
     "1950s",
+    "black",
+    "blue",
     "canvas",
     "car",
     "cheap",
     "city",
     "classic",
     "fifties",
+    "gray",
+    "green",
+    "grey",
+    "maroon",
+    "mint",
     "new",
     "paris",
+    "pink",
+    "red",
     "retro",
     "roof",
+    "sky-blue",
     "street",
+    "teal",
     "traffic",
     "wings"
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 2030,
+   "triangles": 2065,
    "size": [
     1.48,
     1.58,
@@ -278390,7 +279493,10 @@
       1.22
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Front left wheel",
+     "short": "Front left",
+     "group": "Wheels"
     },
     "Wheel_FR": {
      "kind": "spin",
@@ -278405,7 +279511,10 @@
       1.22
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Front right wheel",
+     "short": "Front right",
+     "group": "Wheels"
     },
     "Wheel_RL": {
      "kind": "spin",
@@ -278420,7 +279529,10 @@
       -1.18
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Rear left wheel",
+     "short": "Rear left",
+     "group": "Wheels"
     },
     "Wheel_RR": {
      "kind": "spin",
@@ -278435,14 +279547,94 @@
       -1.18
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Rear right wheel",
+     "short": "Rear right",
+     "group": "Wheels"
     }
    },
    "clips": [],
    "variants": [
     "GV_ClothTop_FiftiesFar_01"
    ],
-   "interactions": "models/GV_ClothTop_Fifties_01.interactions.json"
+   "interactions": "models/GV_ClothTop_Fifties_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 88,
+     "hex": "#9EA3A6"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gray",
+     "hex": "#9EA3A6",
+     "swap": {}
+    },
+    {
+     "name": "Pink",
+     "hex": "#EFB3AC",
+     "swap": {
+      "88": "#EFB3AC"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "88": "#B8443B"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {
+      "88": "#3F5F46"
+     }
+    },
+    {
+     "name": "Sky blue",
+     "hex": "#8FAEC4",
+     "swap": {
+      "88": "#8FAEC4"
+     }
+    },
+    {
+     "name": "Maroon",
+     "hex": "#8E2F2A",
+     "swap": {
+      "88": "#8E2F2A"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "88": "#5FA5A0"
+     }
+    },
+    {
+     "name": "Mint",
+     "hex": "#7FA98A",
+     "swap": {
+      "88": "#7FA98A"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "88": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "88": "#2F5F8F"
+     }
+    }
+   ]
   },
   {
    "id": "GV_SmallCar_FiftiesFar_01",
@@ -286687,19 +287879,30 @@
    "type": "vehicles/road/limousine",
    "tags": [
     "background",
+    "black",
+    "blue",
     "car",
     "city",
     "distant",
+    "gray",
+    "green",
+    "grey",
     "las",
     "lod",
     "long",
     "modern",
     "new",
     "party",
+    "red",
+    "sand",
+    "silver",
+    "slate-blue",
     "street",
     "today",
     "traffic",
-    "vegas"
+    "vegas",
+    "white",
+    "yellow"
    ],
    "rigged": false,
    "interactive": false,
@@ -286707,7 +287910,7 @@
    "size": [
     2.01,
     1.49,
-    8.48
+    8.57
    ],
    "glb": "models/GV_LimousineFar_01.glb",
    "thumb": "thumbs/GV_LimousineFar_01.png",
@@ -286715,6 +287918,83 @@
    "clips": [],
    "variants": [
     "GV_Limousine_01"
+   ],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#C0392B",
+     "swap": {
+      "68": "#C0392B"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#F0CE3C",
+     "swap": {
+      "68": "#F0CE3C"
+     }
+    },
+    {
+     "name": "Slate blue",
+     "hex": "#56708F",
+     "swap": {
+      "68": "#56708F"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "68": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "68": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Sand",
+     "hex": "#D9CDB5",
+     "swap": {
+      "68": "#D9CDB5"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "68": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "68": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Silver",
+     "hex": "#9EA3A6",
+     "swap": {
+      "68": "#9EA3A6"
+     }
+    }
    ]
   },
   {
@@ -286722,25 +288002,36 @@
    "name": "Stretch limousine",
    "type": "vehicles/road/limousine",
    "tags": [
+    "black",
+    "blue",
     "car",
     "city",
+    "gray",
+    "green",
+    "grey",
     "las",
     "long",
     "modern",
     "new",
     "party",
+    "red",
+    "sand",
+    "silver",
+    "slate-blue",
     "street",
     "today",
     "traffic",
-    "vegas"
+    "vegas",
+    "white",
+    "yellow"
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 1682,
+   "triangles": 1810,
    "size": [
     2.27,
     1.49,
-    8.51
+    8.745
    ],
    "glb": "models/GV_Limousine_01.glb",
    "thumb": "thumbs/GV_Limousine_01.png",
@@ -286758,7 +288049,10 @@
       3.26
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Front left wheel",
+     "short": "Front left",
+     "group": "Wheels"
     },
     "Wheel_FR": {
      "kind": "spin",
@@ -286773,7 +288067,10 @@
       3.26
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Front right wheel",
+     "short": "Front right",
+     "group": "Wheels"
     },
     "Wheel_RL": {
      "kind": "spin",
@@ -286788,7 +288085,10 @@
       -2.96
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Rear left wheel",
+     "short": "Rear left",
+     "group": "Wheels"
     },
     "Wheel_RR": {
      "kind": "spin",
@@ -286803,14 +288103,94 @@
       -2.96
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Rear right wheel",
+     "short": "Rear right",
+     "group": "Wheels"
     }
    },
    "clips": [],
    "variants": [
     "GV_LimousineFar_01"
    ],
-   "interactions": "models/GV_Limousine_01.interactions.json"
+   "interactions": "models/GV_Limousine_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#C0392B",
+     "swap": {
+      "68": "#C0392B"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#F0CE3C",
+     "swap": {
+      "68": "#F0CE3C"
+     }
+    },
+    {
+     "name": "Slate blue",
+     "hex": "#56708F",
+     "swap": {
+      "68": "#56708F"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "68": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "68": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Sand",
+     "hex": "#D9CDB5",
+     "swap": {
+      "68": "#D9CDB5"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "68": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "68": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Silver",
+     "hex": "#9EA3A6",
+     "swap": {
+      "68": "#9EA3A6"
+     }
+    }
+   ]
   },
   {
    "id": "GV_Limousine_FiftiesFar_01",
@@ -286819,6 +288199,8 @@
    "tags": [
     "1950s",
     "background",
+    "black",
+    "blue",
     "car",
     "chauffeur",
     "chrome",
@@ -286827,11 +288209,20 @@
     "distant",
     "fifties",
     "fins",
+    "gray",
+    "green",
+    "grey",
     "lod",
     "long",
+    "maroon",
+    "mint",
     "new",
+    "pink",
+    "red",
     "retro",
+    "sky-blue",
     "street",
+    "teal",
     "traffic"
    ],
    "rigged": false,
@@ -286848,6 +288239,83 @@
    "clips": [],
    "variants": [
     "GV_Limousine_Fifties_01"
+   ],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {}
+    },
+    {
+     "name": "Pink",
+     "hex": "#EFB3AC",
+     "swap": {
+      "7": "#EFB3AC"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "7": "#B8443B"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {
+      "7": "#3F5F46"
+     }
+    },
+    {
+     "name": "Sky blue",
+     "hex": "#8FAEC4",
+     "swap": {
+      "7": "#8FAEC4"
+     }
+    },
+    {
+     "name": "Maroon",
+     "hex": "#8E2F2A",
+     "swap": {
+      "7": "#8E2F2A"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "7": "#5FA5A0"
+     }
+    },
+    {
+     "name": "Mint",
+     "hex": "#7FA98A",
+     "swap": {
+      "7": "#7FA98A"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#9EA3A6",
+     "swap": {
+      "7": "#9EA3A6"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "7": "#2F5F8F"
+     }
+    }
    ]
   },
   {
@@ -286856,6 +288324,8 @@
    "type": "vehicles/road/limousine",
    "tags": [
     "1950s",
+    "black",
+    "blue",
     "car",
     "chauffeur",
     "chrome",
@@ -286863,10 +288333,19 @@
     "classic",
     "fifties",
     "fins",
+    "gray",
+    "green",
+    "grey",
     "long",
+    "maroon",
+    "mint",
     "new",
+    "pink",
+    "red",
     "retro",
+    "sky-blue",
     "street",
+    "teal",
     "traffic"
    ],
    "rigged": false,
@@ -286893,7 +288372,10 @@
       2.02
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Front left wheel",
+     "short": "Front left",
+     "group": "Wheels"
     },
     "Wheel_FR": {
      "kind": "spin",
@@ -286908,7 +288390,10 @@
       2.02
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Front right wheel",
+     "short": "Front right",
+     "group": "Wheels"
     },
     "Wheel_RL": {
      "kind": "spin",
@@ -286923,7 +288408,10 @@
       -1.78
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Rear left wheel",
+     "short": "Rear left",
+     "group": "Wheels"
     },
     "Wheel_RR": {
      "kind": "spin",
@@ -286938,14 +288426,94 @@
       -1.78
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Rear right wheel",
+     "short": "Rear right",
+     "group": "Wheels"
     }
    },
    "clips": [],
    "variants": [
     "GV_Limousine_FiftiesFar_01"
    ],
-   "interactions": "models/GV_Limousine_Fifties_01.interactions.json"
+   "interactions": "models/GV_Limousine_Fifties_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {}
+    },
+    {
+     "name": "Pink",
+     "hex": "#EFB3AC",
+     "swap": {
+      "7": "#EFB3AC"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "7": "#B8443B"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {
+      "7": "#3F5F46"
+     }
+    },
+    {
+     "name": "Sky blue",
+     "hex": "#8FAEC4",
+     "swap": {
+      "7": "#8FAEC4"
+     }
+    },
+    {
+     "name": "Maroon",
+     "hex": "#8E2F2A",
+     "swap": {
+      "7": "#8E2F2A"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "7": "#5FA5A0"
+     }
+    },
+    {
+     "name": "Mint",
+     "hex": "#7FA98A",
+     "swap": {
+      "7": "#7FA98A"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#9EA3A6",
+     "swap": {
+      "7": "#9EA3A6"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "7": "#2F5F8F"
+     }
+    }
+   ]
   },
   {
    "id": "GV_MinivanFar_01",
@@ -294480,6 +296048,8 @@
    "tags": [
     "1950s",
     "background",
+    "black",
+    "blue",
     "car",
     "city",
     "classic",
@@ -294487,11 +296057,19 @@
     "estate",
     "fifties",
     "frame",
+    "gray",
+    "green",
+    "grey",
     "lod",
     "london",
+    "maroon",
     "new",
+    "pink",
+    "red",
     "retro",
+    "sky-blue",
     "street",
+    "teal",
     "timber",
     "traffic",
     "woodie"
@@ -294510,6 +296088,76 @@
    "clips": [],
    "variants": [
     "GV_WoodWagon_Fifties_01"
+   ],
+   "paintable": [
+    {
+     "part": "Front and roof",
+     "swatch": 91,
+     "hex": "#3F5F46"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {}
+    },
+    {
+     "name": "Pink",
+     "hex": "#EFB3AC",
+     "swap": {
+      "91": "#EFB3AC"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "91": "#B8443B"
+     }
+    },
+    {
+     "name": "Sky blue",
+     "hex": "#8FAEC4",
+     "swap": {
+      "91": "#8FAEC4"
+     }
+    },
+    {
+     "name": "Maroon",
+     "hex": "#8E2F2A",
+     "swap": {
+      "91": "#8E2F2A"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "91": "#5FA5A0"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "91": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#9EA3A6",
+     "swap": {
+      "91": "#9EA3A6"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "91": "#2F5F8F"
+     }
+    }
    ]
   },
   {
@@ -294518,16 +296166,26 @@
    "type": "vehicles/road/station-wagon",
    "tags": [
     "1950s",
+    "black",
+    "blue",
     "car",
     "city",
     "classic",
     "estate",
     "fifties",
     "frame",
+    "gray",
+    "green",
+    "grey",
     "london",
+    "maroon",
     "new",
+    "pink",
+    "red",
     "retro",
+    "sky-blue",
     "street",
+    "teal",
     "timber",
     "traffic",
     "woodie"
@@ -294556,7 +296214,10 @@
       1.16
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Front left wheel",
+     "short": "Front left",
+     "group": "Wheels"
     },
     "Wheel_FR": {
      "kind": "spin",
@@ -294571,7 +296232,10 @@
       1.16
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Front right wheel",
+     "short": "Front right",
+     "group": "Wheels"
     },
     "Wheel_RL": {
      "kind": "spin",
@@ -294586,7 +296250,10 @@
       -1.03
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Rear left wheel",
+     "short": "Rear left",
+     "group": "Wheels"
     },
     "Wheel_RR": {
      "kind": "spin",
@@ -294601,14 +296268,87 @@
       -1.03
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Rear right wheel",
+     "short": "Rear right",
+     "group": "Wheels"
     }
    },
    "clips": [],
    "variants": [
     "GV_WoodWagon_FiftiesFar_01"
    ],
-   "interactions": "models/GV_WoodWagon_Fifties_01.interactions.json"
+   "interactions": "models/GV_WoodWagon_Fifties_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Front and roof",
+     "swatch": 91,
+     "hex": "#3F5F46"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {}
+    },
+    {
+     "name": "Pink",
+     "hex": "#EFB3AC",
+     "swap": {
+      "91": "#EFB3AC"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "91": "#B8443B"
+     }
+    },
+    {
+     "name": "Sky blue",
+     "hex": "#8FAEC4",
+     "swap": {
+      "91": "#8FAEC4"
+     }
+    },
+    {
+     "name": "Maroon",
+     "hex": "#8E2F2A",
+     "swap": {
+      "91": "#8E2F2A"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "91": "#5FA5A0"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "91": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#9EA3A6",
+     "swap": {
+      "91": "#9EA3A6"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "91": "#2F5F8F"
+     }
+    }
+   ]
   },
   {
    "id": "GV_Crawler_NeonFar_01",
@@ -295333,19 +297073,30 @@
    "tags": [
     "1950s",
     "background",
+    "black",
+    "blue",
     "car",
     "city",
     "classic",
     "distant",
     "fifties",
+    "gray",
+    "green",
+    "grey",
     "lod",
     "london",
     "luggage",
+    "maroon",
+    "mint",
     "new",
+    "pink",
     "platform",
+    "red",
     "retro",
+    "sky-blue",
     "street",
     "taxi",
+    "teal",
     "traffic"
    ],
    "rigged": false,
@@ -295362,6 +297113,83 @@
    "clips": [],
    "variants": [
     "GV_BlackCab_Fifties_01"
+   ],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {}
+    },
+    {
+     "name": "Pink",
+     "hex": "#EFB3AC",
+     "swap": {
+      "7": "#EFB3AC"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "7": "#B8443B"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {
+      "7": "#3F5F46"
+     }
+    },
+    {
+     "name": "Sky blue",
+     "hex": "#8FAEC4",
+     "swap": {
+      "7": "#8FAEC4"
+     }
+    },
+    {
+     "name": "Maroon",
+     "hex": "#8E2F2A",
+     "swap": {
+      "7": "#8E2F2A"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "7": "#5FA5A0"
+     }
+    },
+    {
+     "name": "Mint",
+     "hex": "#7FA98A",
+     "swap": {
+      "7": "#7FA98A"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#9EA3A6",
+     "swap": {
+      "7": "#9EA3A6"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "7": "#2F5F8F"
+     }
+    }
    ]
   },
   {
@@ -295370,17 +297198,28 @@
    "type": "vehicles/road/taxi",
    "tags": [
     "1950s",
+    "black",
+    "blue",
     "car",
     "city",
     "classic",
     "fifties",
+    "gray",
+    "green",
+    "grey",
     "london",
     "luggage",
+    "maroon",
+    "mint",
     "new",
+    "pink",
     "platform",
+    "red",
     "retro",
+    "sky-blue",
     "street",
     "taxi",
+    "teal",
     "traffic"
    ],
    "rigged": false,
@@ -295407,7 +297246,10 @@
       1.52
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Front left wheel",
+     "short": "Front left",
+     "group": "Wheels"
     },
     "Wheel_FR": {
      "kind": "spin",
@@ -295422,7 +297264,10 @@
       1.52
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Front right wheel",
+     "short": "Front right",
+     "group": "Wheels"
     },
     "Wheel_RL": {
      "kind": "spin",
@@ -295437,7 +297282,10 @@
       -1.29
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Rear left wheel",
+     "short": "Rear left",
+     "group": "Wheels"
     },
     "Wheel_RR": {
      "kind": "spin",
@@ -295452,14 +297300,94 @@
       -1.29
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Rear right wheel",
+     "short": "Rear right",
+     "group": "Wheels"
     }
    },
    "clips": [],
    "variants": [
     "GV_BlackCab_FiftiesFar_01"
    ],
-   "interactions": "models/GV_BlackCab_Fifties_01.interactions.json"
+   "interactions": "models/GV_BlackCab_Fifties_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {}
+    },
+    {
+     "name": "Pink",
+     "hex": "#EFB3AC",
+     "swap": {
+      "7": "#EFB3AC"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "7": "#B8443B"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {
+      "7": "#3F5F46"
+     }
+    },
+    {
+     "name": "Sky blue",
+     "hex": "#8FAEC4",
+     "swap": {
+      "7": "#8FAEC4"
+     }
+    },
+    {
+     "name": "Maroon",
+     "hex": "#8E2F2A",
+     "swap": {
+      "7": "#8E2F2A"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "7": "#5FA5A0"
+     }
+    },
+    {
+     "name": "Mint",
+     "hex": "#7FA98A",
+     "swap": {
+      "7": "#7FA98A"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#9EA3A6",
+     "swap": {
+      "7": "#9EA3A6"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "7": "#2F5F8F"
+     }
+    }
+   ]
   },
   {
    "id": "GV_BlackCab_NeonFar_01",
@@ -295467,22 +297395,34 @@
    "type": "vehicles/road/taxi",
    "tags": [
     "background",
+    "black",
+    "blue",
     "car",
     "city",
     "cyberpunk",
     "distant",
     "future",
     "futuristic",
+    "gray",
+    "grey",
     "lamps",
+    "lime",
     "lod",
     "london",
+    "mint",
+    "navy",
     "neon",
     "new",
+    "red",
     "round",
+    "sand",
     "sci-fi",
     "street",
     "taxi",
-    "traffic"
+    "teal",
+    "traffic",
+    "violet",
+    "white"
    ],
    "rigged": false,
    "interactive": false,
@@ -295498,6 +297438,90 @@
    "clips": [],
    "variants": [
     "GV_BlackCab_Neon_01"
+   ],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {}
+    },
+    {
+     "name": "Lime",
+     "hex": "#7FD36B",
+     "swap": {
+      "7": "#7FD36B"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#C0392B",
+     "swap": {
+      "7": "#C0392B"
+     }
+    },
+    {
+     "name": "Sand",
+     "hex": "#D9CDB5",
+     "swap": {
+      "7": "#D9CDB5"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "7": "#5FA5A0"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F6F9F",
+     "swap": {
+      "7": "#2F6F9F"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "7": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Violet",
+     "hex": "#6E4FA0",
+     "swap": {
+      "7": "#6E4FA0"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "7": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Mint",
+     "hex": "#7FA98A",
+     "swap": {
+      "7": "#7FA98A"
+     }
+    },
+    {
+     "name": "Navy",
+     "hex": "#2B3A55",
+     "swap": {
+      "7": "#2B3A55"
+     }
+    }
    ]
   },
   {
@@ -295505,20 +297529,32 @@
    "name": "Black cab, neon future",
    "type": "vehicles/road/taxi",
    "tags": [
+    "black",
+    "blue",
     "car",
     "city",
     "cyberpunk",
     "future",
     "futuristic",
+    "gray",
+    "grey",
     "lamps",
+    "lime",
     "london",
+    "mint",
+    "navy",
     "neon",
     "new",
+    "red",
     "round",
+    "sand",
     "sci-fi",
     "street",
     "taxi",
-    "traffic"
+    "teal",
+    "traffic",
+    "violet",
+    "white"
    ],
    "rigged": false,
    "interactive": true,
@@ -295544,7 +297580,10 @@
       1.48
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Front left wheel",
+     "short": "Front left",
+     "group": "Wheels"
     },
     "Wheel_FR": {
      "kind": "spin",
@@ -295559,7 +297598,10 @@
       1.48
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Front right wheel",
+     "short": "Front right",
+     "group": "Wheels"
     },
     "Wheel_RL": {
      "kind": "spin",
@@ -295574,7 +297616,10 @@
       -1.44
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Rear left wheel",
+     "short": "Rear left",
+     "group": "Wheels"
     },
     "Wheel_RR": {
      "kind": "spin",
@@ -295589,14 +297634,101 @@
       -1.44
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Rear right wheel",
+     "short": "Rear right",
+     "group": "Wheels"
     }
    },
    "clips": [],
    "variants": [
     "GV_BlackCab_NeonFar_01"
    ],
-   "interactions": "models/GV_BlackCab_Neon_01.interactions.json"
+   "interactions": "models/GV_BlackCab_Neon_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {}
+    },
+    {
+     "name": "Lime",
+     "hex": "#7FD36B",
+     "swap": {
+      "7": "#7FD36B"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#C0392B",
+     "swap": {
+      "7": "#C0392B"
+     }
+    },
+    {
+     "name": "Sand",
+     "hex": "#D9CDB5",
+     "swap": {
+      "7": "#D9CDB5"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "7": "#5FA5A0"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F6F9F",
+     "swap": {
+      "7": "#2F6F9F"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "7": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Violet",
+     "hex": "#6E4FA0",
+     "swap": {
+      "7": "#6E4FA0"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "7": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Mint",
+     "hex": "#7FA98A",
+     "swap": {
+      "7": "#7FA98A"
+     }
+    },
+    {
+     "name": "Navy",
+     "hex": "#2B3A55",
+     "swap": {
+      "7": "#2B3A55"
+     }
+    }
+   ]
   },
   {
    "id": "GV_TaxiFar_01",
@@ -295664,20 +297796,31 @@
    "tags": [
     "1950s",
     "background",
+    "black",
+    "blue",
     "board",
     "car",
     "city",
     "classic",
     "distant",
     "fifties",
+    "gray",
+    "green",
+    "grey",
     "hood",
     "lod",
     "long",
+    "maroon",
+    "mint",
     "new",
+    "pink",
+    "red",
     "retro",
     "running",
     "sedan",
+    "sky-blue",
     "street",
+    "teal",
     "traffic",
     "wings"
    ],
@@ -295695,6 +297838,83 @@
    "clips": [],
    "variants": [
     "GV_TaxiParis_Fifties_01"
+   ],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 5,
+     "hex": "#8E2F2A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Maroon",
+     "hex": "#8E2F2A",
+     "swap": {}
+    },
+    {
+     "name": "Pink",
+     "hex": "#EFB3AC",
+     "swap": {
+      "5": "#EFB3AC"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "5": "#B8443B"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {
+      "5": "#3F5F46"
+     }
+    },
+    {
+     "name": "Sky blue",
+     "hex": "#8FAEC4",
+     "swap": {
+      "5": "#8FAEC4"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "5": "#5FA5A0"
+     }
+    },
+    {
+     "name": "Mint",
+     "hex": "#7FA98A",
+     "swap": {
+      "5": "#7FA98A"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "5": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#9EA3A6",
+     "swap": {
+      "5": "#9EA3A6"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "5": "#2F5F8F"
+     }
+    }
    ]
   },
   {
@@ -295703,18 +297923,29 @@
    "type": "vehicles/road/taxi",
    "tags": [
     "1950s",
+    "black",
+    "blue",
     "board",
     "car",
     "city",
     "classic",
     "fifties",
+    "gray",
+    "green",
+    "grey",
     "hood",
     "long",
+    "maroon",
+    "mint",
     "new",
+    "pink",
+    "red",
     "retro",
     "running",
     "sedan",
+    "sky-blue",
     "street",
+    "teal",
     "traffic",
     "wings"
    ],
@@ -295742,7 +297973,10 @@
       1.55
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Front left wheel",
+     "short": "Front left",
+     "group": "Wheels"
     },
     "Wheel_FR": {
      "kind": "spin",
@@ -295757,7 +297991,10 @@
       1.55
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Front right wheel",
+     "short": "Front right",
+     "group": "Wheels"
     },
     "Wheel_RL": {
      "kind": "spin",
@@ -295772,7 +298009,10 @@
       -1.36
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Rear left wheel",
+     "short": "Rear left",
+     "group": "Wheels"
     },
     "Wheel_RR": {
      "kind": "spin",
@@ -295787,14 +298027,94 @@
       -1.36
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Rear right wheel",
+     "short": "Rear right",
+     "group": "Wheels"
     }
    },
    "clips": [],
    "variants": [
     "GV_TaxiParis_FiftiesFar_01"
    ],
-   "interactions": "models/GV_TaxiParis_Fifties_01.interactions.json"
+   "interactions": "models/GV_TaxiParis_Fifties_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 5,
+     "hex": "#8E2F2A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Maroon",
+     "hex": "#8E2F2A",
+     "swap": {}
+    },
+    {
+     "name": "Pink",
+     "hex": "#EFB3AC",
+     "swap": {
+      "5": "#EFB3AC"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "5": "#B8443B"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {
+      "5": "#3F5F46"
+     }
+    },
+    {
+     "name": "Sky blue",
+     "hex": "#8FAEC4",
+     "swap": {
+      "5": "#8FAEC4"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "5": "#5FA5A0"
+     }
+    },
+    {
+     "name": "Mint",
+     "hex": "#7FA98A",
+     "swap": {
+      "5": "#7FA98A"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "5": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#9EA3A6",
+     "swap": {
+      "5": "#9EA3A6"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "5": "#2F5F8F"
+     }
+    }
+   ]
   },
   {
    "id": "GV_TaxiTokyoFar_01",
@@ -295874,19 +298194,30 @@
    "tags": [
     "1950s",
     "background",
+    "black",
+    "blue",
     "car",
     "city",
     "classic",
     "distant",
     "fender",
     "fifties",
+    "gray",
+    "green",
+    "grey",
     "lod",
+    "maroon",
+    "mint",
     "mirrors",
     "new",
+    "pink",
+    "red",
     "retro",
     "sedan",
+    "sky-blue",
     "small",
     "street",
+    "teal",
     "traffic"
    ],
    "rigged": false,
@@ -295903,6 +298234,83 @@
    "clips": [],
    "variants": [
     "GV_TaxiTokyo_Fifties_01"
+   ],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 86,
+     "hex": "#8FAEC4"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Sky blue",
+     "hex": "#8FAEC4",
+     "swap": {}
+    },
+    {
+     "name": "Pink",
+     "hex": "#EFB3AC",
+     "swap": {
+      "86": "#EFB3AC"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "86": "#B8443B"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {
+      "86": "#3F5F46"
+     }
+    },
+    {
+     "name": "Maroon",
+     "hex": "#8E2F2A",
+     "swap": {
+      "86": "#8E2F2A"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "86": "#5FA5A0"
+     }
+    },
+    {
+     "name": "Mint",
+     "hex": "#7FA98A",
+     "swap": {
+      "86": "#7FA98A"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "86": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#9EA3A6",
+     "swap": {
+      "86": "#9EA3A6"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "86": "#2F5F8F"
+     }
+    }
    ]
   },
   {
@@ -295911,17 +298319,28 @@
    "type": "vehicles/road/taxi",
    "tags": [
     "1950s",
+    "black",
+    "blue",
     "car",
     "city",
     "classic",
     "fender",
     "fifties",
+    "gray",
+    "green",
+    "grey",
+    "maroon",
+    "mint",
     "mirrors",
     "new",
+    "pink",
+    "red",
     "retro",
     "sedan",
+    "sky-blue",
     "small",
     "street",
+    "teal",
     "traffic"
    ],
    "rigged": false,
@@ -295948,7 +298367,10 @@
       1.14
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Front left wheel",
+     "short": "Front left",
+     "group": "Wheels"
     },
     "Wheel_FR": {
      "kind": "spin",
@@ -295963,7 +298385,10 @@
       1.14
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Front right wheel",
+     "short": "Front right",
+     "group": "Wheels"
     },
     "Wheel_RL": {
      "kind": "spin",
@@ -295978,7 +298403,10 @@
       -1.08
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Rear left wheel",
+     "short": "Rear left",
+     "group": "Wheels"
     },
     "Wheel_RR": {
      "kind": "spin",
@@ -295993,14 +298421,94 @@
       -1.08
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Rear right wheel",
+     "short": "Rear right",
+     "group": "Wheels"
     }
    },
    "clips": [],
    "variants": [
     "GV_TaxiTokyo_FiftiesFar_01"
    ],
-   "interactions": "models/GV_TaxiTokyo_Fifties_01.interactions.json"
+   "interactions": "models/GV_TaxiTokyo_Fifties_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 86,
+     "hex": "#8FAEC4"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Sky blue",
+     "hex": "#8FAEC4",
+     "swap": {}
+    },
+    {
+     "name": "Pink",
+     "hex": "#EFB3AC",
+     "swap": {
+      "86": "#EFB3AC"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "86": "#B8443B"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {
+      "86": "#3F5F46"
+     }
+    },
+    {
+     "name": "Maroon",
+     "hex": "#8E2F2A",
+     "swap": {
+      "86": "#8E2F2A"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "86": "#5FA5A0"
+     }
+    },
+    {
+     "name": "Mint",
+     "hex": "#7FA98A",
+     "swap": {
+      "86": "#7FA98A"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "86": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#9EA3A6",
+     "swap": {
+      "86": "#9EA3A6"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "86": "#2F5F8F"
+     }
+    }
+   ]
   },
   {
    "id": "GV_TaxiTokyo_NeonFar_01",
@@ -296008,6 +298516,8 @@
    "type": "vehicles/road/taxi",
    "tags": [
     "background",
+    "black",
+    "blue",
     "car",
     "city",
     "cyberpunk",
@@ -296015,14 +298525,25 @@
     "future",
     "futuristic",
     "glass",
+    "gray",
+    "grey",
     "lantern",
+    "lime",
     "lod",
+    "mint",
+    "navy",
     "neon",
     "new",
+    "orange",
+    "red",
+    "sand",
     "sci-fi",
     "street",
+    "teal",
     "tiny",
-    "traffic"
+    "traffic",
+    "white",
+    "yellow"
    ],
    "rigged": false,
    "interactive": false,
@@ -296038,6 +298559,97 @@
    "clips": [],
    "variants": [
     "GV_TaxiTokyo_Neon_01"
+   ],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Navy",
+     "hex": "#2B3A55",
+     "swap": {}
+    },
+    {
+     "name": "Lime",
+     "hex": "#7FD36B",
+     "swap": {
+      "20": "#7FD36B"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "20": "#E0B83A"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#C0392B",
+     "swap": {
+      "20": "#C0392B"
+     }
+    },
+    {
+     "name": "Sand",
+     "hex": "#D9CDB5",
+     "swap": {
+      "20": "#D9CDB5"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "20": "#5FA5A0"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F6F9F",
+     "swap": {
+      "20": "#2F6F9F"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "20": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {
+      "20": "#D9702A"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "20": "#1B1B1E"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "20": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Mint",
+     "hex": "#7FA98A",
+     "swap": {
+      "20": "#7FA98A"
+     }
+    }
    ]
   },
   {
@@ -296045,19 +298657,32 @@
    "name": "Tokyo taxi, neon future",
    "type": "vehicles/road/taxi",
    "tags": [
+    "black",
+    "blue",
     "car",
     "city",
     "cyberpunk",
     "future",
     "futuristic",
     "glass",
+    "gray",
+    "grey",
     "lantern",
+    "lime",
+    "mint",
+    "navy",
     "neon",
     "new",
+    "orange",
+    "red",
+    "sand",
     "sci-fi",
     "street",
+    "teal",
     "tiny",
-    "traffic"
+    "traffic",
+    "white",
+    "yellow"
    ],
    "rigged": false,
    "interactive": true,
@@ -296083,7 +298708,10 @@
       1.2
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Front left wheel",
+     "short": "Front left",
+     "group": "Wheels"
     },
     "Wheel_FR": {
      "kind": "spin",
@@ -296098,7 +298726,10 @@
       1.2
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Front right wheel",
+     "short": "Front right",
+     "group": "Wheels"
     },
     "Wheel_RL": {
      "kind": "spin",
@@ -296113,7 +298744,10 @@
       -1.18
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Rear left wheel",
+     "short": "Rear left",
+     "group": "Wheels"
     },
     "Wheel_RR": {
      "kind": "spin",
@@ -296128,14 +298762,108 @@
       -1.18
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Rear right wheel",
+     "short": "Rear right",
+     "group": "Wheels"
     }
    },
    "clips": [],
    "variants": [
     "GV_TaxiTokyo_NeonFar_01"
    ],
-   "interactions": "models/GV_TaxiTokyo_Neon_01.interactions.json"
+   "interactions": "models/GV_TaxiTokyo_Neon_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Navy",
+     "hex": "#2B3A55",
+     "swap": {}
+    },
+    {
+     "name": "Lime",
+     "hex": "#7FD36B",
+     "swap": {
+      "20": "#7FD36B"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "20": "#E0B83A"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#C0392B",
+     "swap": {
+      "20": "#C0392B"
+     }
+    },
+    {
+     "name": "Sand",
+     "hex": "#D9CDB5",
+     "swap": {
+      "20": "#D9CDB5"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "20": "#5FA5A0"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F6F9F",
+     "swap": {
+      "20": "#2F6F9F"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "20": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {
+      "20": "#D9702A"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "20": "#1B1B1E"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "20": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Mint",
+     "hex": "#7FA98A",
+     "swap": {
+      "20": "#7FA98A"
+     }
+    }
+   ]
   },
   {
    "id": "GV_Taxi_FiftiesFar_01",
@@ -298996,23 +301724,34 @@
     "1950s",
     "background",
     "bed",
+    "black",
+    "blue",
     "cargo",
     "city",
     "classic",
     "crates",
     "distant",
     "fifties",
+    "gray",
+    "green",
+    "grey",
     "lod",
+    "maroon",
+    "mint",
     "new",
+    "pink",
+    "red",
     "retro",
+    "sky-blue",
     "street",
+    "teal",
     "tokyo",
     "traffic",
     "trike"
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 598,
+   "triangles": 628,
    "size": [
     1.704,
     1.88,
@@ -299024,6 +301763,83 @@
    "clips": [],
    "variants": [
     "GV_ThreeWheelTruck_Fifties_01"
+   ],
+   "paintable": [
+    {
+     "part": "Cab and rails",
+     "swatch": 89,
+     "hex": "#5FA5A0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {}
+    },
+    {
+     "name": "Pink",
+     "hex": "#EFB3AC",
+     "swap": {
+      "89": "#EFB3AC"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "89": "#B8443B"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {
+      "89": "#3F5F46"
+     }
+    },
+    {
+     "name": "Sky blue",
+     "hex": "#8FAEC4",
+     "swap": {
+      "89": "#8FAEC4"
+     }
+    },
+    {
+     "name": "Maroon",
+     "hex": "#8E2F2A",
+     "swap": {
+      "89": "#8E2F2A"
+     }
+    },
+    {
+     "name": "Mint",
+     "hex": "#7FA98A",
+     "swap": {
+      "89": "#7FA98A"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "89": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#9EA3A6",
+     "swap": {
+      "89": "#9EA3A6"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "89": "#2F5F8F"
+     }
+    }
    ]
   },
   {
@@ -299033,21 +301849,32 @@
    "tags": [
     "1950s",
     "bed",
+    "black",
+    "blue",
     "cargo",
     "city",
     "classic",
     "crates",
     "fifties",
+    "gray",
+    "green",
+    "grey",
+    "maroon",
+    "mint",
     "new",
+    "pink",
+    "red",
     "retro",
+    "sky-blue",
     "street",
+    "teal",
     "tokyo",
     "traffic",
     "trike"
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 1576,
+   "triangles": 1642,
    "size": [
     1.95,
     1.88,
@@ -299069,7 +301896,10 @@
       1.5
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Front wheel",
+     "short": "Front",
+     "group": "Wheels"
     },
     "Wheel_RL": {
      "kind": "spin",
@@ -299084,7 +301914,10 @@
       -1.36
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Rear left wheel",
+     "short": "Rear left",
+     "group": "Wheels"
     },
     "Wheel_RR": {
      "kind": "spin",
@@ -299099,14 +301932,94 @@
       -1.36
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Rear right wheel",
+     "short": "Rear right",
+     "group": "Wheels"
     }
    },
    "clips": [],
    "variants": [
     "GV_ThreeWheelTruck_FiftiesFar_01"
    ],
-   "interactions": "models/GV_ThreeWheelTruck_Fifties_01.interactions.json"
+   "interactions": "models/GV_ThreeWheelTruck_Fifties_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Cab and rails",
+     "swatch": 89,
+     "hex": "#5FA5A0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {}
+    },
+    {
+     "name": "Pink",
+     "hex": "#EFB3AC",
+     "swap": {
+      "89": "#EFB3AC"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "89": "#B8443B"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {
+      "89": "#3F5F46"
+     }
+    },
+    {
+     "name": "Sky blue",
+     "hex": "#8FAEC4",
+     "swap": {
+      "89": "#8FAEC4"
+     }
+    },
+    {
+     "name": "Maroon",
+     "hex": "#8E2F2A",
+     "swap": {
+      "89": "#8E2F2A"
+     }
+    },
+    {
+     "name": "Mint",
+     "hex": "#7FA98A",
+     "swap": {
+      "89": "#7FA98A"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "89": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#9EA3A6",
+     "swap": {
+      "89": "#9EA3A6"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "89": "#2F5F8F"
+     }
+    }
+   ]
   },
   {
    "id": "GV_TowFlatbedFar_01",
@@ -300354,22 +303267,35 @@
    "type": "vehicles/road/van",
    "tags": [
     "background",
+    "black",
+    "blue",
     "city",
     "cyberpunk",
     "delivery",
     "distant",
     "future",
     "futuristic",
+    "gray",
+    "grey",
     "kei",
+    "lime",
     "lod",
     "microvan",
+    "mint",
+    "navy",
     "neon",
     "new",
+    "orange",
     "parcels",
+    "red",
+    "sand",
     "sci-fi",
     "street",
+    "teal",
     "tokyo",
-    "traffic"
+    "traffic",
+    "white",
+    "yellow"
    ],
    "rigged": false,
    "interactive": false,
@@ -300385,6 +303311,97 @@
    "clips": [],
    "variants": [
     "GV_KeiVan_Neon_01"
+   ],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {}
+    },
+    {
+     "name": "Lime",
+     "hex": "#7FD36B",
+     "swap": {
+      "68": "#7FD36B"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "68": "#E0B83A"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#C0392B",
+     "swap": {
+      "68": "#C0392B"
+     }
+    },
+    {
+     "name": "Sand",
+     "hex": "#D9CDB5",
+     "swap": {
+      "68": "#D9CDB5"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "68": "#5FA5A0"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F6F9F",
+     "swap": {
+      "68": "#2F6F9F"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "68": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {
+      "68": "#D9702A"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "68": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Mint",
+     "hex": "#7FA98A",
+     "swap": {
+      "68": "#7FA98A"
+     }
+    },
+    {
+     "name": "Navy",
+     "hex": "#2B3A55",
+     "swap": {
+      "68": "#2B3A55"
+     }
+    }
    ]
   },
   {
@@ -300392,20 +303409,33 @@
    "name": "Tiny van, neon future",
    "type": "vehicles/road/van",
    "tags": [
+    "black",
+    "blue",
     "city",
     "cyberpunk",
     "delivery",
     "future",
     "futuristic",
+    "gray",
+    "grey",
     "kei",
+    "lime",
     "microvan",
+    "mint",
+    "navy",
     "neon",
     "new",
+    "orange",
     "parcels",
+    "red",
+    "sand",
     "sci-fi",
     "street",
+    "teal",
     "tokyo",
-    "traffic"
+    "traffic",
+    "white",
+    "yellow"
    ],
    "rigged": false,
    "interactive": true,
@@ -300431,7 +303461,10 @@
       1.08
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Front left wheel",
+     "short": "Front left",
+     "group": "Wheels"
     },
     "Wheel_FR": {
      "kind": "spin",
@@ -300446,7 +303479,10 @@
       1.08
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Front right wheel",
+     "short": "Front right",
+     "group": "Wheels"
     },
     "Wheel_RL": {
      "kind": "spin",
@@ -300461,7 +303497,10 @@
       -1.06
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Rear left wheel",
+     "short": "Rear left",
+     "group": "Wheels"
     },
     "Wheel_RR": {
      "kind": "spin",
@@ -300476,14 +303515,108 @@
       -1.06
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Rear right wheel",
+     "short": "Rear right",
+     "group": "Wheels"
     }
    },
    "clips": [],
    "variants": [
     "GV_KeiVan_NeonFar_01"
    ],
-   "interactions": "models/GV_KeiVan_Neon_01.interactions.json"
+   "interactions": "models/GV_KeiVan_Neon_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {}
+    },
+    {
+     "name": "Lime",
+     "hex": "#7FD36B",
+     "swap": {
+      "68": "#7FD36B"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "68": "#E0B83A"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#C0392B",
+     "swap": {
+      "68": "#C0392B"
+     }
+    },
+    {
+     "name": "Sand",
+     "hex": "#D9CDB5",
+     "swap": {
+      "68": "#D9CDB5"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "68": "#5FA5A0"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F6F9F",
+     "swap": {
+      "68": "#2F6F9F"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "68": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {
+      "68": "#D9702A"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "68": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Mint",
+     "hex": "#7FA98A",
+     "swap": {
+      "68": "#7FA98A"
+     }
+    },
+    {
+     "name": "Navy",
+     "hex": "#2B3A55",
+     "swap": {
+      "68": "#2B3A55"
+     }
+    }
+   ]
   },
   {
    "id": "GV_MilkTruck_FiftiesFar_01",
@@ -301385,19 +304518,30 @@
    "tags": [
     "1950s",
     "background",
+    "black",
+    "blue",
     "city",
     "classic",
     "delivery",
     "distant",
     "fifties",
+    "gray",
+    "green",
+    "grey",
     "lod",
+    "maroon",
     "metal",
+    "mint",
     "new",
     "paris",
+    "pink",
+    "red",
     "retro",
     "ribbed",
     "sheet",
+    "sky-blue",
     "street",
+    "teal",
     "traffic"
    ],
    "rigged": false,
@@ -301414,6 +304558,83 @@
    "clips": [],
    "variants": [
     "GV_RibbedVan_Fifties_01"
+   ],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 88,
+     "hex": "#9EA3A6"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gray",
+     "hex": "#9EA3A6",
+     "swap": {}
+    },
+    {
+     "name": "Pink",
+     "hex": "#EFB3AC",
+     "swap": {
+      "88": "#EFB3AC"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "88": "#B8443B"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {
+      "88": "#3F5F46"
+     }
+    },
+    {
+     "name": "Sky blue",
+     "hex": "#8FAEC4",
+     "swap": {
+      "88": "#8FAEC4"
+     }
+    },
+    {
+     "name": "Maroon",
+     "hex": "#8E2F2A",
+     "swap": {
+      "88": "#8E2F2A"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "88": "#5FA5A0"
+     }
+    },
+    {
+     "name": "Mint",
+     "hex": "#7FA98A",
+     "swap": {
+      "88": "#7FA98A"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "88": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "88": "#2F5F8F"
+     }
+    }
    ]
   },
   {
@@ -301422,17 +304643,28 @@
    "type": "vehicles/road/van",
    "tags": [
     "1950s",
+    "black",
+    "blue",
     "city",
     "classic",
     "delivery",
     "fifties",
+    "gray",
+    "green",
+    "grey",
+    "maroon",
     "metal",
+    "mint",
     "new",
     "paris",
+    "pink",
+    "red",
     "retro",
     "ribbed",
     "sheet",
+    "sky-blue",
     "street",
+    "teal",
     "traffic"
    ],
    "rigged": false,
@@ -301459,7 +304691,10 @@
       1.42
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Front left wheel",
+     "short": "Front left",
+     "group": "Wheels"
     },
     "Wheel_FR": {
      "kind": "spin",
@@ -301474,7 +304709,10 @@
       1.42
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Front right wheel",
+     "short": "Front right",
+     "group": "Wheels"
     },
     "Wheel_RL": {
      "kind": "spin",
@@ -301489,7 +304727,10 @@
       -1.08
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Rear left wheel",
+     "short": "Rear left",
+     "group": "Wheels"
     },
     "Wheel_RR": {
      "kind": "spin",
@@ -301504,14 +304745,94 @@
       -1.08
      ],
      "limit": 360.0,
-     "rest": 0.0
+     "rest": 0.0,
+     "label": "Rear right wheel",
+     "short": "Rear right",
+     "group": "Wheels"
     }
    },
    "clips": [],
    "variants": [
     "GV_RibbedVan_FiftiesFar_01"
    ],
-   "interactions": "models/GV_RibbedVan_Fifties_01.interactions.json"
+   "interactions": "models/GV_RibbedVan_Fifties_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 88,
+     "hex": "#9EA3A6"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gray",
+     "hex": "#9EA3A6",
+     "swap": {}
+    },
+    {
+     "name": "Pink",
+     "hex": "#EFB3AC",
+     "swap": {
+      "88": "#EFB3AC"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "88": "#B8443B"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {
+      "88": "#3F5F46"
+     }
+    },
+    {
+     "name": "Sky blue",
+     "hex": "#8FAEC4",
+     "swap": {
+      "88": "#8FAEC4"
+     }
+    },
+    {
+     "name": "Maroon",
+     "hex": "#8E2F2A",
+     "swap": {
+      "88": "#8E2F2A"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "88": "#5FA5A0"
+     }
+    },
+    {
+     "name": "Mint",
+     "hex": "#7FA98A",
+     "swap": {
+      "88": "#7FA98A"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "88": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "88": "#2F5F8F"
+     }
+    }
+   ]
   },
   {
    "id": "GV_VanFar_01",

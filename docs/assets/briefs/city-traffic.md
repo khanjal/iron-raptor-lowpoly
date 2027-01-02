@@ -22,7 +22,7 @@ The Paris taxi (about 4.4 m, low, front-wheel drive proportions), the 1950s limo
 
 ## Rules of their own
 
-- The rules of `street-traffic.md` hold: front -Y, one swatch for windows (`glass`, in the future `screen`), `glow_warm` in front, `glow_red` behind, wheels as parts, one paintable color.
+- The rules of `street-traffic.md` hold: front -Y, one swatch for windows with people behind them (`glass`, in the future `screen`; the small rear windows of the two vans are `black`, there is cargo behind them), `glow_warm` in front, `glow_red` behind, wheels as parts, one paintable color.
 - **Doors are on the side the city gets on from**: the left (+X) in London and Tokyo, the right in Paris. The double-decker's platform is open on the left and at the left half of the back; the Paris bus is entered at the middle of its back. The drivers in London sit on the right.
 - Own designs: no maker, no operator's or city's emblem, no writing. Route boards, signs and plates are blank.
 - At most 2,700 triangles near and 900 far.
@@ -34,17 +34,17 @@ Width x height x length in meters.
 | Id | What | Size | Triangles near / far |
 |---|---|---|---|
 | `GV_BlackCab_Fifties_01` | Black cab, 1950s | 1.71 x 1.88 x 4.36 | 2,115 / 821 |
-| `GV_DoubleDecker_Fifties_01` | Double-decker bus, 1950s | 2.29 x 4.38 x 7.88 | 2,151 / 862 |
+| `GV_DoubleDecker_Fifties_01` | Double-decker bus, 1950s | 2.29 x 4.38 x 7.88 | 2,187 / 894 |
 | `GV_WoodWagon_Fifties_01` | Wooden wagon, 1950s | 1.88 x 1.48 x 4.00 | 2,148 / 634 |
 | `GV_TaxiParis_Fifties_01` | Paris taxi, 1950s | 1.70 x 1.62 x 4.47 | 2,076 / 704 |
-| `GV_ClothTop_Fifties_01` | Cloth-roofed small car, 1950s | 1.48 x 1.58 x 3.87 | 2,030 / 712 |
+| `GV_ClothTop_Fifties_01` | Cloth-roofed small car, 1950s | 1.48 x 1.58 x 3.87 | 2,065 / 712 |
 | `GV_RibbedVan_Fifties_01` | Corrugated van, 1950s | 2.35 x 2.32 x 4.33 | 2,152 / 784 |
 | `GV_PlatformBus_Fifties_01` | Open-platform bus, 1950s | 2.35 x 2.86 x 9.60 | 2,061 / 692 |
 | `GV_TaxiTokyo_Fifties_01` | Tokyo taxi, 1950s | 1.50 x 1.61 x 4.08 | 2,096 / 484 |
-| `GV_ThreeWheelTruck_Fifties_01` | Three-wheeled truck, 1950s | 1.95 x 1.88 x 4.29 | 1,576 / 598 |
+| `GV_ThreeWheelTruck_Fifties_01` | Three-wheeled truck, 1950s | 1.95 x 1.88 x 4.29 | 1,642 / 628 |
 | `GV_BonnetBus_Fifties_01` | Bonnet bus, 1950s | 2.48 x 2.82 x 8.04 | 1,936 / 683 |
 | `GV_Limousine_Fifties_01` | Limousine, 1950s | 2.29 x 1.59 x 6.18 | 2,054 / 456 |
-| `GV_Limousine_01` | Stretch limousine | 2.27 x 1.49 x 8.51 | 1,682 / 444 |
+| `GV_Limousine_01` | Stretch limousine | 2.27 x 1.49 x 8.74 | 1,810 / 444 |
 | `GV_BlackCab_Neon_01` | Black cab, neon future | 1.92 x 1.97 x 4.72 | 1,484 / 404 |
 | `GV_DoubleDecker_Neon_01` | Double-decker bus, neon future | 2.48 x 4.18 x 10.28 | 1,614 / 746 |
 | `GV_GardenBus_Neon_01` | Garden bus, neon future | 2.50 x 3.39 x 9.97 | 1,968 / 856 |
@@ -59,7 +59,7 @@ Width x height x length in meters.
 - **Wooden wagon**: a frame of planks with cream panels painted into the sides; two wooden doors with windows at the back.
 - **Corrugated van**: nine ribs a side, front mudguards, a flap over two doors.
 - **Open-platform bus**: platform with a low wall, slim posts that carry the roof, a chain across the way in and a step.
-- **Three-wheeled truck**: wheel in the nose on a fork between two dark walls, wooden bed with boards, baskets and crates.
+- **Three-wheeled truck**: wheel on a fork under an arch in the nose, wooden bed with boards, baskets and crates.
 - **Bonnet bus**: hood, folding door in the middle of the left side.
 - **Limousines**: three windows a side in the 1950s, six today.
 - **Neon**: the cab keeps its round lamps and high roof, the double-decker carries solar panels, the garden bus shrubs in a bed on its roof, the Tokyo taxi a lantern, the tiny van parcels on a rack.

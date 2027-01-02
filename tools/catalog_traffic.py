@@ -103,7 +103,8 @@ SETS = {"traffic_fifties": (FIFTIES, OLD_WORDS, OLD), "traffic_today": (TODAY, N
 # colors that hide a marking of the model
 CLASH = {"GV_Taxi_Neon": ("Black",), "GV_SchoolBus_Fifties": ("Black",), "GV_FireEngine_Fifties": ("Yellow",), "GV_IceCreamVan": ("White",),
          "GV_StreetSweeper": ("Black",), "GV_CementMixer": ("White",), "GV_FireTruck_Neon": ("White",), "GV_Police_Neon": ("White", "Violet", "Lime"), "GV_Ambulance_Neon": ("Orange", "Lime"),
-         "GV_NoodleTruck_Neon": ("Red", "Gray")}
+         "GV_NoodleTruck_Neon": ("Red", "Gray"), "GV_GardenBus_Neon": ("Lime",), "GV_BlackCab_Neon": ("Yellow", "Orange"), "GV_TaxiTokyo_Neon": ("Violet",), "GV_KeiVan_Neon": ("Violet",),
+         "GV_DoubleDecker_Neon": ("Teal",), "GV_WoodWagon_Fifties": ("Mint",)}
 NEAR = [f"{stem}_01" for models, *_ in SETS.values() for stem in models]
 SERVICE = [f"{stem}_01" for models in (SERVICE_OLD, SERVICE_NOW, SERVICE_NEON) for stem in models]           # one at a time on a street
 CITIES = [f"{stem}_01" for models in (CITY_OLD, CITY_NOW, CITY_NEON) for stem in models]                     # what tells the streets of one city apart
