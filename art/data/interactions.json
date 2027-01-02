@@ -29503,6 +29503,37 @@
     "power"
    ]
   },
+  "GD_DogLeash_01": {
+   "parts": {},
+   "slots": {
+    "Hand": {
+     "position": [
+      0.0,
+      0.6,
+      0.8
+     ],
+     "size": [
+      0.1,
+      0.1,
+      0.1
+     ],
+     "part": null
+    },
+    "Collar": {
+     "position": [
+      0.0,
+      -0.6,
+      0.52
+     ],
+     "size": [
+      0.05,
+      0.05,
+      0.05
+     ],
+     "part": null
+    }
+   }
+  },
   "GD_DrinkingBird_01": {
    "parts": {
     "Bird": {
@@ -49989,6 +50020,159 @@
    },
    "slots": {}
   },
+  "GV_CityBike_01": {
+   "parts": {
+    "Steering": {
+     "kind": "hinge",
+     "axis": [
+      0.0,
+      0.34202014,
+      0.93969262
+     ],
+     "pivot": [
+      0.0,
+      -0.281,
+      0.915
+     ],
+     "limit": 40.0,
+     "rest": 0.0
+    },
+    "Wheel_Front": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      -0.545,
+      0.35
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_Rear": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.545,
+      0.35
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Crank": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.079,
+      0.29
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Pedal_L": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.145,
+      -0.086,
+      0.29
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Pedal_R": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -0.145,
+      0.244,
+      0.29
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Kickstand": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.066,
+      0.49,
+      0.338
+     ],
+     "limit": -98.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Foot_L": {
+     "position": [
+      0.145,
+      -0.086,
+      0.302
+     ],
+     "size": [
+      0.11,
+      0.28,
+      0.1
+     ],
+     "part": "Pedal_L"
+    },
+    "Hand_L": {
+     "position": [
+      0.262,
+      -0.092,
+      1.061
+     ],
+     "size": [
+      0.1,
+      0.1,
+      0.1
+     ],
+     "part": "Steering"
+    },
+    "Foot_R": {
+     "position": [
+      -0.145,
+      0.244,
+      0.302
+     ],
+     "size": [
+      0.11,
+      0.28,
+      0.1
+     ],
+     "part": "Pedal_R"
+    },
+    "Hand_R": {
+     "position": [
+      -0.262,
+      -0.092,
+      1.061
+     ],
+     "size": [
+      0.1,
+      0.1,
+      0.1
+     ],
+     "part": "Steering"
+    },
+    "Seat_1": {
+     "position": [
+      0.0,
+      0.315,
+      1.002
+     ],
+     "size": [
+      0.4,
+      0.4,
+      0.9
+     ],
+     "part": null,
+     "facing": 0
+    }
+   }
+  },
   "GV_CrashedShip_01": {
    "parts": {
     "LockerDoor": {
@@ -50129,6 +50313,112 @@
       1.0,
       1.0,
       1.9
+     ],
+     "part": null
+    }
+   }
+  },
+  "GV_EScooter_01": {
+   "parts": {
+    "Steering": {
+     "kind": "hinge",
+     "axis": [
+      0.0,
+      0.22495105,
+      0.97437006
+     ],
+     "pivot": [
+      0.0,
+      -0.433,
+      0.33
+     ],
+     "limit": 45.0,
+     "rest": 0.0
+    },
+    "Wheel_Front": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      -0.473,
+      0.127
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_Rear": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.473,
+      0.127
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Kickstand": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.07,
+      -0.17,
+      0.106
+     ],
+     "limit": -80.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Hand_L": {
+     "position": [
+      0.22,
+      -0.2137,
+      1.16
+     ],
+     "size": [
+      0.1,
+      0.1,
+      0.1
+     ],
+     "part": "Steering"
+    },
+    "Hand_R": {
+     "position": [
+      -0.22,
+      -0.2137,
+      1.16
+     ],
+     "size": [
+      0.1,
+      0.1,
+      0.1
+     ],
+     "part": "Steering"
+    },
+    "Foot_L": {
+     "position": [
+      0.02,
+      -0.14,
+      0.173
+     ],
+     "size": [
+      0.11,
+      0.28,
+      0.1
+     ],
+     "part": null
+    },
+    "Foot_R": {
+     "position": [
+      -0.02,
+      0.142,
+      0.173
+     ],
+     "size": [
+      0.11,
+      0.28,
+      0.1
      ],
      "part": null
     }
@@ -55309,6 +55599,126 @@
    },
    "slots": {}
   },
+  "GV_MobilityScooter_01": {
+   "parts": {
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.222,
+      0.345,
+      0.127
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -0.222,
+      0.345,
+      0.127
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Steering": {
+     "kind": "hinge",
+     "axis": [
+      0.0,
+      0.2419219,
+      0.97029573
+     ],
+     "pivot": [
+      0.0,
+      -0.4,
+      0.335
+     ],
+     "limit": 35.0,
+     "rest": 0.0
+    },
+    "Wheel_Front": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      -0.44,
+      0.127
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Hand_L": {
+     "position": [
+      0.248,
+      -0.1904,
+      0.965
+     ],
+     "size": [
+      0.1,
+      0.1,
+      0.1
+     ],
+     "part": "Steering"
+    },
+    "Hand_R": {
+     "position": [
+      -0.248,
+      -0.1904,
+      0.965
+     ],
+     "size": [
+      0.1,
+      0.1,
+      0.1
+     ],
+     "part": "Steering"
+    },
+    "Seat_1": {
+     "position": [
+      0.0,
+      0.24,
+      0.7
+     ],
+     "size": [
+      0.5,
+      0.5,
+      0.9
+     ],
+     "part": null,
+     "facing": 0
+    },
+    "Foot_L": {
+     "position": [
+      0.1,
+      -0.11,
+      0.14
+     ],
+     "size": [
+      0.11,
+      0.28,
+      0.1
+     ],
+     "part": null
+    },
+    "Foot_R": {
+     "position": [
+      -0.1,
+      -0.11,
+      0.14
+     ],
+     "size": [
+      0.11,
+      0.28,
+      0.1
+     ],
+     "part": null
+    }
+   }
+  },
   "GV_Motorcycle_Black_01": {
    "parts": {
     "Wheel_F": {
@@ -60021,6 +60431,118 @@
     }
    },
    "slots": {}
+  },
+  "GV_Rollator_01": {
+   "parts": {
+    "Caster_L": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.25,
+      -0.24,
+      0.222
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.25,
+      -0.21,
+      0.095
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.25,
+      0.222,
+      0.095
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Caster_R": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      -0.25,
+      -0.24,
+      0.222
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -0.25,
+      -0.21,
+      0.095
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -0.25,
+      0.222,
+      0.095
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Hand_L": {
+     "position": [
+      0.25,
+      0.245,
+      0.868
+     ],
+     "size": [
+      0.1,
+      0.1,
+      0.1
+     ],
+     "part": null
+    },
+    "Hand_R": {
+     "position": [
+      -0.25,
+      0.245,
+      0.868
+     ],
+     "size": [
+      0.1,
+      0.1,
+      0.1
+     ],
+     "part": null
+    },
+    "Seat_1": {
+     "position": [
+      0.0,
+      -0.01,
+      0.62
+     ],
+     "size": [
+      0.45,
+      0.4,
+      0.9
+     ],
+     "part": null,
+     "facing": 180
+    }
+   }
   },
   "GV_SUV_Black_01": {
    "parts": {
@@ -66264,6 +66786,118 @@
     }
    }
   },
+  "GV_Stroller_01": {
+   "parts": {
+    "Caster_L": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.215,
+      -0.395,
+      0.204
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.215,
+      -0.355,
+      0.09
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.266,
+      0.335,
+      0.127
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Caster_R": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      -0.215,
+      -0.395,
+      0.204
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -0.215,
+      -0.355,
+      0.09
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -0.266,
+      0.335,
+      0.127
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Hand_L": {
+     "position": [
+      0.15,
+      0.515,
+      1.005
+     ],
+     "size": [
+      0.1,
+      0.1,
+      0.1
+     ],
+     "part": null
+    },
+    "Hand_R": {
+     "position": [
+      -0.15,
+      0.515,
+      1.005
+     ],
+     "size": [
+      0.1,
+      0.1,
+      0.1
+     ],
+     "part": null
+    },
+    "Seat_1": {
+     "position": [
+      0.0,
+      -0.03,
+      0.507
+     ],
+     "size": [
+      0.3,
+      0.3,
+      0.55
+     ],
+     "part": null,
+     "facing": 0
+    }
+   }
+  },
   "GV_Taxi_Checker_01": {
    "parts": {
     "Hood": {
@@ -70094,6 +70728,144 @@
     }
    },
    "slots": {}
+  },
+  "GV_Wheelchair_01": {
+   "parts": {
+    "Caster_L": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.226,
+      -0.262,
+      0.228
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.226,
+      -0.228,
+      0.098
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.277,
+      0.215,
+      0.305
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Caster_R": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      -0.226,
+      -0.262,
+      0.228
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -0.226,
+      -0.228,
+      0.098
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -0.277,
+      0.215,
+      0.305
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Hand_L": {
+     "position": [
+      0.226,
+      0.322,
+      0.907
+     ],
+     "size": [
+      0.1,
+      0.1,
+      0.1
+     ],
+     "part": null
+    },
+    "Foot_L": {
+     "position": [
+      0.12,
+      -0.44,
+      0.119
+     ],
+     "size": [
+      0.11,
+      0.28,
+      0.1
+     ],
+     "part": null
+    },
+    "Hand_R": {
+     "position": [
+      -0.226,
+      0.322,
+      0.907
+     ],
+     "size": [
+      0.1,
+      0.1,
+      0.1
+     ],
+     "part": null
+    },
+    "Foot_R": {
+     "position": [
+      -0.12,
+      -0.44,
+      0.119
+     ],
+     "size": [
+      0.11,
+      0.28,
+      0.1
+     ],
+     "part": null
+    },
+    "Seat_1": {
+     "position": [
+      0.0,
+      0.08,
+      0.57
+     ],
+     "size": [
+      0.45,
+      0.5,
+      0.9
+     ],
+     "part": null,
+     "facing": 0
+    }
+   }
   },
   "RS_AirPump_01": {
    "parts": {

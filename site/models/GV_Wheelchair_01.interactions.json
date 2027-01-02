@@ -1,0 +1,141 @@
+{
+ "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
+ "id": "GV_Wheelchair_01",
+ "space": "blender",
+ "parts": {
+  "Caster_L": {
+   "kind": "spin",
+   "axis": "z",
+   "pivot": [
+    0.226,
+    -0.262,
+    0.228
+   ],
+   "limit": 360.0,
+   "rest": 0.0
+  },
+  "Wheel_FL": {
+   "kind": "spin",
+   "axis": "x",
+   "pivot": [
+    0.226,
+    -0.228,
+    0.098
+   ],
+   "limit": 360.0,
+   "rest": 0.0
+  },
+  "Wheel_RL": {
+   "kind": "spin",
+   "axis": "x",
+   "pivot": [
+    0.277,
+    0.215,
+    0.305
+   ],
+   "limit": 360.0,
+   "rest": 0.0
+  },
+  "Caster_R": {
+   "kind": "spin",
+   "axis": "z",
+   "pivot": [
+    -0.226,
+    -0.262,
+    0.228
+   ],
+   "limit": 360.0,
+   "rest": 0.0
+  },
+  "Wheel_FR": {
+   "kind": "spin",
+   "axis": "x",
+   "pivot": [
+    -0.226,
+    -0.228,
+    0.098
+   ],
+   "limit": 360.0,
+   "rest": 0.0
+  },
+  "Wheel_RR": {
+   "kind": "spin",
+   "axis": "x",
+   "pivot": [
+    -0.277,
+    0.215,
+    0.305
+   ],
+   "limit": 360.0,
+   "rest": 0.0
+  }
+ },
+ "slots": {
+  "Hand_L": {
+   "position": [
+    0.226,
+    0.322,
+    0.907
+   ],
+   "size": [
+    0.1,
+    0.1,
+    0.1
+   ],
+   "part": null
+  },
+  "Foot_L": {
+   "position": [
+    0.12,
+    -0.44,
+    0.119
+   ],
+   "size": [
+    0.11,
+    0.28,
+    0.1
+   ],
+   "part": null
+  },
+  "Hand_R": {
+   "position": [
+    -0.226,
+    0.322,
+    0.907
+   ],
+   "size": [
+    0.1,
+    0.1,
+    0.1
+   ],
+   "part": null
+  },
+  "Foot_R": {
+   "position": [
+    -0.12,
+    -0.44,
+    0.119
+   ],
+   "size": [
+    0.11,
+    0.28,
+    0.1
+   ],
+   "part": null
+  },
+  "Seat_1": {
+   "position": [
+    0.0,
+    0.08,
+    0.57
+   ],
+   "size": [
+    0.45,
+    0.5,
+    0.9
+   ],
+   "part": null,
+   "facing": 0
+  }
+ }
+}
