@@ -18,6 +18,17 @@ MARKS = (
     ("GV_MilkTruck_Fifties_01", "trailer_teal", ((0.6, 1.0), (0.80, 1.10), (1.33, 1.81))),
     ("GV_BoxTruck_Fifties_01", "roof_green", ((1.0, 1.2), (-0.71, 3.61), (1.61, 1.87))),
     ("GV_FlyingVan_01", "enamel_white", ((0.6, 1.0), (-0.41, 1.91), (1.51, 1.81))),
+    ("GV_FireEngine_Fifties_01", "gold", ((0.9, 1.2), (0.33, 3.51), (1.19, 1.27))),
+    ("GV_SchoolBus_Fifties_01", "black", ((0.9, 1.3), (-1.77, 4.13), (0.73, 1.04))),
+    ("GV_IceCreamTruck_Fifties_01", "pink", ((0.6, 1.0), (0.13, 2.23), (0.91, 1.74))),
+    ("GV_TowTruck_Fifties_01", "enamel_white", ((0.9, 1.1), (-0.31, 2.65), (1.29, 1.41))),
+    ("GV_Police_Fifties_01", "gold", ((0.6, 1.0), (-0.6, -0.2), (0.50, 0.82))),
+    ("GV_IceCreamVan_01", "crust", ((0.6, 1.1), (0.2, 2.2), (1.6, 2.3))),
+    ("GV_FoodTruck_01", "enamel_cream", ((0.6, 1.1), (-0.11, 2.11), (1.45, 2.43))),
+    ("GV_FireTruck_Neon_01", "enamel_white", ((0.8, 1.2), (-1.81, 3.51), (1.57, 1.75))),
+    ("GV_Ambulance_Neon_01", "glow_green", ((0.8, 1.1), (0.5, 1.3), (1.35, 2.09))),
+    ("GV_Police_Neon_01", "glow_violet", ((0.6, 1.0), (-0.5, -0.2), (0.38, 0.62))),
+    ("GV_NoodleTruck_Neon_01", "glow_cyan", ((0.8, 1.1), (0.29, 1.31), (1.53, 1.79))),
     ("GV_Tractor_01", "paint_white", ((0.49, 0.53), (-1.75, -0.55), (1.37, 1.44))),
 )
 HIP = (0.06, 0.095)                                 # m of a hip marker above the cushion under it

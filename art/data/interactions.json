@@ -89550,6 +89550,741 @@
     }
    },
    "slots": {}
+  },
+  "GV_Ambulance_Neon_01": {
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.895,
+      -1.84,
+      0.37
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -0.895,
+      -1.84,
+      0.37
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.895,
+      1.78,
+      0.37
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -0.895,
+      1.78,
+      0.37
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GV_CementMixer_01": {
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.955,
+      -3.3,
+      0.5
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -0.955,
+      -3.3,
+      0.5
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.955,
+      1.86,
+      0.5
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -0.955,
+      1.86,
+      0.5
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GV_FireEngine_Fifties_01": {
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.875,
+      -2.98,
+      0.46
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -0.875,
+      -2.98,
+      0.46
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.875,
+      2.06,
+      0.46
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -0.875,
+      2.06,
+      0.46
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GV_FireTruck_Neon_01": {
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      1.015,
+      -2.66,
+      0.5
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -1.015,
+      -2.66,
+      0.5
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      1.015,
+      2.3,
+      0.5
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -1.015,
+      2.3,
+      0.5
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GV_FoodTruck_01": {
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.935,
+      -2.23,
+      0.38
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -0.935,
+      -2.23,
+      0.38
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.935,
+      2.01,
+      0.38
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -0.935,
+      2.01,
+      0.38
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GV_IceCreamTruck_Fifties_01": {
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.785,
+      -1.46,
+      0.35
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -0.785,
+      -1.46,
+      0.35
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.785,
+      1.34,
+      0.35
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -0.785,
+      1.34,
+      0.35
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GV_IceCreamVan_01": {
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.935,
+      -1.78,
+      0.38
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -0.935,
+      -1.78,
+      0.38
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.935,
+      1.56,
+      0.38
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -0.935,
+      1.56,
+      0.38
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GV_NoodleTruck_Neon_01": {
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.915,
+      -1.98,
+      0.38
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -0.915,
+      -1.98,
+      0.38
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.915,
+      1.8,
+      0.38
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -0.915,
+      1.8,
+      0.38
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GV_Police_Fifties_01": {
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.855,
+      -1.66,
+      0.355
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -0.855,
+      -1.66,
+      0.355
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.855,
+      1.34,
+      0.355
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -0.855,
+      1.34,
+      0.355
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GV_Police_Neon_01": {
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.845,
+      -1.52,
+      0.35
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -0.845,
+      -1.52,
+      0.35
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.845,
+      1.5,
+      0.35
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -0.845,
+      1.5,
+      0.35
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GV_SchoolBus_Fifties_01": {
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      1.015,
+      -3.44,
+      0.46
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -1.015,
+      -3.44,
+      0.46
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      1.015,
+      2.1,
+      0.46
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -1.015,
+      2.1,
+      0.46
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GV_StreetSweeper_01": {
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      1.025,
+      -2.1,
+      0.42
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -1.025,
+      -2.1,
+      0.42
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      1.025,
+      1.66,
+      0.42
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -1.025,
+      1.66,
+      0.42
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GV_Sweeper_Neon_01": {
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.675,
+      -0.78,
+      0.3
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -0.675,
+      -0.78,
+      0.3
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.675,
+      1.02,
+      0.3
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -0.675,
+      1.02,
+      0.3
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GV_TowFlatbed_01": {
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      1.005,
+      -2.95,
+      0.45
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -1.005,
+      -2.95,
+      0.45
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      1.005,
+      1.9,
+      0.45
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -1.005,
+      1.9,
+      0.45
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GV_TowTruck_Fifties_01": {
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.875,
+      -2.51,
+      0.46
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -0.875,
+      -2.51,
+      0.46
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.875,
+      1.62,
+      0.46
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -0.875,
+      1.62,
+      0.46
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
   }
  }
 }

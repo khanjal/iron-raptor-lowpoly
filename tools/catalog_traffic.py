@@ -1,5 +1,6 @@
 """More street traffic (art/scripts/traffic_fifties.py, traffic_today.py, traffic_neon.py; docs/assets/briefs/street-traffic.md): kinds of cars, vans,
-trucks and a bus for the 1950s, today and a neon future, each with a version for far off.
+trucks and a bus for the 1950s, today and a neon future, and service vehicles (art/scripts/service_fifties.py, service_today.py, service_neon.py;
+service-vehicles.md), each with a version for far off.
 
 Plain data like catalog.py, which merges BUILD_TRAFFIC, ASSETS_TRAFFIC and PAINTS_TRAFFIC at its end.
 """
@@ -51,9 +52,34 @@ FUTURE = {
     "GV_FlyingVan": ("Flying van", f"{AIR}/flying-car", "van flying hover delivery cargo", "Orange", BODY),
     "GV_FlyingCar_Solo": ("Flying car, single seat", f"{AIR}/flying-car", "car flying hover single-seater fin", "Violet", BODY),
 }
-SETS = {"traffic_fifties": (FIFTIES, OLD_WORDS, OLD), "traffic_today": (TODAY, NOW_WORDS, NOW), "traffic_neon": (FUTURE, NEON_WORDS, NEON)}
-CLASH = {"GV_Taxi_Neon": ("Black",)}                 # its checks are black
+SERVICE_OLD = {
+    "GV_FireEngine_Fifties": ("Fire engine, 1950s", f"{ROAD}/fire", "pumper hose ladder firefighter emergency", "Red", BODY),
+    "GV_SchoolBus_Fifties": ("School bus, 1950s", f"{ROAD}/school-bus", "bus children stop sign", "Yellow", BODY),
+    "GV_IceCreamTruck_Fifties": ("Ice cream truck, 1950s", f"{ROAD}/food", "ice pop cone freezer bells vendor", "Pink", "Stripe and scoop"),
+    "GV_TowTruck_Fifties": ("Tow truck, 1950s", f"{ROAD}/truck", "wrecker boom hook breakdown recovery", "Red", BODY),
+    "GV_Police_Fifties": ("Police car, 1950s", f"{ROAD}/police", "patrol cruiser badge emergency", "Black", BODY),
+}
+SERVICE_NOW = {
+    "GV_IceCreamVan": ("Ice cream van", f"{ROAD}/food", "cone awning hatch vendor", "Yellow", "Lower body and awning"),
+    "GV_FoodTruck": ("Food truck", f"{ROAD}/food", "kitchen hatch counter menu lunch vendor", "Red", BODY),
+    "GV_StreetSweeper": ("Street sweeper", f"{ROAD}/truck", "brush broom cleaning works", "Yellow", "Hopper"),
+    "GV_CementMixer": ("Cement mixer", f"{ROAD}/truck", "concrete drum chute construction", "Blue", "Bands on the drum"),
+    "GV_TowFlatbed": ("Flatbed tow truck", f"{ROAD}/truck", "car carrier recovery breakdown winch", "Blue", "Cab and rails"),
+}
+SERVICE_NEON = {
+    "GV_FireTruck_Neon": ("Fire truck, neon future", f"{ROAD}/fire", "water cannon ladder emergency", "Red", BODY),
+    "GV_Ambulance_Neon": ("Ambulance, neon future", f"{ROAD}/ambulance", "medic rescue emergency", "White", BODY),
+    "GV_Police_Neon": ("Police car, neon future", f"{ROAD}/police", "patrol cruiser badge emergency", "Black", BODY),
+    "GV_NoodleTruck_Neon": ("Noodle truck, neon future", f"{ROAD}/food", "food bowl chopsticks lanterns hatch vendor", "Orange", BODY),
+    "GV_Sweeper_Neon": ("Street sweeper, neon future", f"{ROAD}/truck", "brush broom cleaning tank", "Lime", BODY),
+}
+SETS = {"traffic_fifties": (FIFTIES, OLD_WORDS, OLD), "traffic_today": (TODAY, NOW_WORDS, NOW), "traffic_neon": (FUTURE, NEON_WORDS, NEON),
+        "service_fifties": (SERVICE_OLD, OLD_WORDS, {**OLD, "Yellow": YELLOW}), "service_today": (SERVICE_NOW, NOW_WORDS, NOW),
+        "service_neon": (SERVICE_NEON, NEON_WORDS, {**NEON, "White": "enamel_white"})}
+# colors that hide a marking of the model
+CLASH = {"GV_Taxi_Neon": ("Black",), "GV_SchoolBus_Fifties": ("Black",), "GV_Police_Neon": ("Violet",), "GV_Ambulance_Neon": ("Orange",), "GV_NoodleTruck_Neon": ("Red",)}
 NEAR = [f"{stem}_01" for models, *_ in SETS.values() for stem in models]
+SERVICE = [f"{stem}_01" for models in (SERVICE_OLD, SERVICE_NOW, SERVICE_NEON) for stem in models]           # one at a time on a street
 
 
 def far_id(aid):

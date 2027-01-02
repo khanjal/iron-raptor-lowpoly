@@ -1,4 +1,4 @@
-"""More street traffic (tools/catalog_traffic.py, docs/assets/briefs/street-traffic.md): budgets, one piece each, right side out, no flicker, wheels on
+"""More street traffic (tools/catalog_traffic.py, docs/assets/briefs/street-traffic.md, service-vehicles.md): budgets, one piece each, right side out, no flicker, wheels on
 the road that turn clear of the rest, one window swatch that nothing else has, and far versions that pass for the near ones. Read from the GLBs."""
 
 import json
@@ -12,13 +12,15 @@ from tests.test_city_view import adrift, volume, welded_pieces
 from tests.test_flush_marks import triangles
 from tests.test_rides import nodes, pieces, turned
 from tools import paints
-from tools.catalog_traffic import ASSETS_TRAFFIC, NEAR, far_id
+from tools.catalog_traffic import ASSETS_TRAFFIC, NEAR, SERVICE, far_id
 
 ROOT = Path(__file__).resolve().parents[1]
 MODELS = ROOT / "site" / "models"
-MOST, MOST_FAR = 2200, 640
+MOST, MOST_FAR, MOST_SERVICE, MOST_SERVICE_FAR = 2200, 640, 2700, 720
 FLYING = ("GV_FlyingVan_01", "GV_FlyingCar_Solo_01")
 SCOOTER, OPEN = "GV_MotorScooter_Fifties_01", "GV_Convertible_Fifties_01"
+HATCHED = ("GV_IceCreamVan", "GV_FoodTruck", "GV_NoodleTruck_Neon")            # an awning or a lid and a counter stand out on the right
+OVERHANG = {"GV_TowTruck_Fifties": 0.34, "GV_Sweeper_Neon": 0.42}                # a boom behind, brushes ahead
 WHEELED = [aid for aid in NEAR if aid not in (*FLYING, SCOOTER)]
 NAMES = [name for name, _ in paints.palette_entries()]
 WINDOWS, LAMPS, REARS = ("glass", "screen"), "glow_warm", "glow_red"
@@ -41,8 +43,8 @@ class Traffic(unittest.TestCase):
     def test_budgets_and_lengths(self):
         for aid in NEAR:
             with self.subTest(aid):
-                self.assertLessEqual(manifest()[aid]["triangles"], MOST)
-                self.assertLessEqual(manifest()[far_id(aid)]["triangles"], MOST_FAR)
+                self.assertLessEqual(manifest()[aid]["triangles"], MOST_SERVICE if aid in SERVICE else MOST)
+                self.assertLessEqual(manifest()[far_id(aid)]["triangles"], MOST_SERVICE_FAR if aid in SERVICE else MOST_FAR)
                 for near, far in zip(manifest()[aid]["size"], manifest()[far_id(aid)]["size"]):
                     self.assertAlmostEqual(near, far, delta=0.36)
         for aid, long in LENGTHS.items():
@@ -53,8 +55,10 @@ class Traffic(unittest.TestCase):
             with self.subTest(aid):
                 points = [p for _, tri in faces(aid) for p in tri]
                 self.assertAlmostEqual(min(p[1] for p in points), 0.0, delta=0.002)
-                self.assertAlmostEqual(min(p[0] for p in points) + max(p[0] for p in points), 0.0, delta=0.03)
-                self.assertAlmostEqual(min(p[2] for p in points) + max(p[2] for p in points), 0.0, delta=0.22)
+                name = aid.replace("Far_01", "").replace("_01", "")
+                across = [p[0] for p in points if name not in HATCHED or p[1] < 1.0]
+                self.assertAlmostEqual(min(across) + max(across), 0.0, delta=0.03)
+                self.assertAlmostEqual(min(p[2] for p in points) + max(p[2] for p in points), 0.0, delta=OVERHANG.get(name, 0.22))
 
     def test_each_is_one_piece(self):
         for aid in ASSETS_TRAFFIC:
