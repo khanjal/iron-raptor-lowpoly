@@ -1313,6 +1313,10 @@ Eighteen plain buildings to stand between the known ones (`art/scripts/neighbour
 
 New in `landmark_kit.py`: `shop_floor` (shop windows with street doors between them) and `back_door`. The treads of the two station stairs lie flat on the pavement and get darker, because nothing can go below the ground a model stands on. Checked with `tests/test_city_buildings.py` and `tests/test_streets_abroad.py` and looked at from the street, back, close and above in three.js. **Not checked:** in the game, at night, FBX.
 
+## More neighbours, Brooklyn's river and San Francisco's north shore (2027-01-02)
+
+Twelve buildings as shells (`art/scripts/neighbours_more.py`, `brooklyn_river.py`, `marina_green.py`; rows `MORE_...`, `BROOKLYN` and `MARINA` in `tools/catalog_buildings.py`; brief `docs/assets/briefs/neighbours-more.md`), asked for by the game Next Cube Over: eight ordinary ones for New York, San Francisco and Las Vegas, a coffee warehouse for a row and a loft with a clock tower for Brooklyn, and an open domed hall and an arched food store for San Francisco's north shore. With them the park's carousel in a glass hall (`park_sights.py`, `GR_CarouselHallFar_01`), which shares `merry_go_round` with the one in the open; the site goes to 3,095. Checked with `tests/test_city_buildings.py` and `tests/test_park.py`. **Not checked:** in the game, at night, FBX.
+
 ## Rivers and harbors (2027-01-02)
 
 Nine far pieces for the rivers of Paris, London, Tokyo, New York and Chicago (`art/scripts/river_things.py`; brief `docs/assets/briefs/river-things.md`), asked for by the game Next Cube Over, and ten for a harbor (`art/scripts/harbor_things.py`; brief `harbor-things.md`), rows in `tools/catalog_river.py`, tests in `tests/test_river_harbor.py`; the site goes to 3,025. Hulls come from `boat_kit.hull`; `harbor_things.rake` pulls the bow back at the waterline. `tests/far_set.py` takes `grow`: a coarser look for holes on ships of 200 m, which took minutes. No boat is a certain one. **Not checked:** in the game, at night, FBX.

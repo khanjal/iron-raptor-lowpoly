@@ -42,6 +42,7 @@ Width x height x length in meters.
 | GR_DogRunFar_01 | 18.20 x 1.58 x 12.20 | 1,220 | fence, lock with two open gates, ramp of two boards, tunnel, two jumps, bench, bin, tap and bowl |
 | GR_ChessTablesFar_01 | 5.20 x 0.77 x 2.80 | 948 | paving, two tables with a board in the top, four stools |
 | GR_CarouselFar_01 | 11.12 x 7.90 x 11.12 | 1,620 | step (stands still); part Platform: floor, middle drum with mirrors, 12 horses on poles, two chariots, roof with its edge, 16 bulbs, flag |
+| GR_CarouselHallFar_01 | 23.20 x 8.10 x 23.20 | 3,028 | floor, 30 posts, 24 panes and eight folded leaves of clear glass, roof frame with four beams and nine panes, four rows of lights, four benches; the carousel without its flag, part Platform |
 | GR_BandstandFar_01 | 8.31 x 7.80 x 9.41 | 1,056 | base, five steps, eight columns, railing on seven sides, roof with lantern and tip, lamp |
 | GR_ParkFountainFar_01 | 8.00 x 4.05 x 8.00 | 964 | basin, water, stem with two bowls, eight jets, falling water from both bowls, plume |
 | GR_BoatPondFar_01 | 22.96 x 1.76 x 13.28 | 692 | edge, water, three model boats with two sails each, four benches |

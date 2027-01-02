@@ -1,8 +1,8 @@
-"""Things people stop at in a city park, far pieces: a carousel that turns, a bandstand, a fountain, a pond for toy boats, a rowing boat and its landing, a gate.
+"""Things people stop at in a city park, far pieces: a carousel that turns, in the open and in a hall of glass, a bandstand, a fountain, a pond for toy boats, a rowing boat and its landing, a gate.
 
 Run:  blender --python art/scripts/park_sights.py
 Sizes and parts are in docs/assets/briefs/park.md. Front -Y, origin in the middle on the ground (rowing boat and landing: on the water). Only the
-carousel moves: its part Platform turns about the middle. Nobody is on them, and there is no writing.
+carousels move: their part Platform turns about the middle. Nobody is on them, and there is no writing.
 """
 
 import sys
@@ -15,7 +15,7 @@ import fresh_lib as lib
 from park_kit import BLUE, GREY, IRON, RED, SIDES, STONE, TEAL, WATER, WHITE, WOOD, YELLOW, bench, box, fence, pair
 
 PIECES, piece = lib.registry()
-CREAM, GOLD, BULB, DARK, POST, SEAT = "cream", "gold", "glow_warm", "metal_dark", "dark_brown", "label_red"
+CREAM, GOLD, BULB, DARK, POST, SEAT, CLEAR = "cream", "gold", "glow_warm", "metal_dark", "dark_brown", "label_red", "clear_glass"
 
 # ===== A carousel =================================================================================================
 
@@ -43,10 +43,8 @@ def chariot(p, at):
         lib.skin(p, CREAM, [[at(b, d, z) for b, z in ((b0, z0), (b1, z0), (b1, z1), (b0, z1))] for d in (-0.43, 0.43)])
 
 
-@piece("Carousel")
-def carousel():
-    """A carousel 11 m across under a striped pointed roof with a ring of bulbs: eight horses outside, four inside, two chariots. All but the step turns."""
-    p = lib.Prop("GR_CarouselFar_01")
+def merry_go_round(p, flag):
+    """A carousel on its step: all but the step is the part Platform, which turns."""
     n = 16
     lib.lathe(p, STONE, [(0.0, 5.3), (0.16, 5.3)], n=n)
     with p.part("Platform", pivot=(0.0, 0.0, 0.0), kind="spin", axis="z", limit=360.0):
@@ -56,8 +54,9 @@ def carousel():
         rings = [inlay.ring(n, r, z) for r, z in ((5.15, 3.98), (5.5, 3.72), (5.5, 4.35), (3.2, 5.6), (0.5, 6.7))]
         inlay.shell(p, rings, lambda band, k: GOLD if band == 0 else ((RED, CREAM)[(k + (band == 1)) % 2]), (CREAM, RED))
         lib.lathe(p, GOLD, [(6.68, 0.14), (7.0, 0.22), (7.2, 0.04)], n=6)
-        lib.rod(p, GOLD, (0.0, 0.0, 7.15), (0.0, 0.0, 7.9), 0.03, n=3)
-        lib.skin(p, RED, [[(0.0, d, 7.85), (0.0, d, 7.45), (0.8, d, 7.65)] for d in (-0.01, 0.01)])
+        if flag:
+            lib.rod(p, GOLD, (0.0, 0.0, 7.15), (0.0, 0.0, 7.9), 0.03, n=3)
+            lib.skin(p, RED, [[(0.0, d, 7.85), (0.0, d, 7.45), (0.8, d, 7.65)] for d in (-0.01, 0.01)])
         for k in range(n):
             a = 2 * pi * k / n
             x, y = 5.49 * cos(a), 5.49 * sin(a)
@@ -71,6 +70,74 @@ def carousel():
                 horse(p, coats[(k + 1) % 4], (SEAT, YELLOW)[k % 2], at, 0.3 - 0.2 * (k % 2))
             else:
                 chariot(p, at)
+
+
+@piece("Carousel")
+def carousel():
+    """A carousel 11 m across under a striped pointed roof with a ring of bulbs: eight horses outside, four inside, two chariots. All but the step turns."""
+    p = lib.Prop("GR_CarouselFar_01")
+    merry_go_round(p, True)
+    return p
+
+
+def folded_leaves(p, at, s):
+    """Two leaves of glass folded back, square to the wall."""
+    half, low, high = 11.0, 0.1, 7.6
+    for k in range(2):
+        u = s * (half - 0.15 - 21.7 / 4 - 0.12 - 0.16 * k)
+        box(p, CLEAR, *at((u - 0.02, u + 0.02), (half - 2.68, half - 0.1)), (low, high))
+        for edge in (half - 2.7, half - 0.1):
+            box(p, DARK, *at((u - 0.04, u + 0.04), (edge - 0.03, edge + 0.05)), (low - 0.02, high + 0.02))
+
+
+def glass_wall(p, at, doors):
+    """One side of the glass hall, 22 m long, in eight panes between thin posts; with `doors` the middle four are folded back, two and two."""
+    half, low, high = 11.0, 0.1, 7.6
+    for k in range(9):
+        u, wide = -half + 0.15 + 21.7 * k / 8, 0.15 if k in (0, 8) else 0.06
+        if not (doors and k in (3, 4, 5)):
+            box(p, DARK, *at((u - wide, u + wide), (half - 0.3, half)), (low - 0.02, high + 0.02))
+    for k in range(8):
+        a, b = -half + 0.15 + 21.7 * k / 8, -half + 0.15 + 21.7 * (k + 1) / 8
+        if not (doors and 2 <= k <= 5):
+            box(p, CLEAR, *at((a + 0.06, b - 0.06), (half - 0.17, half - 0.13)), (low, high))
+    if doors:
+        for s in SIDES:
+            folded_leaves(p, at, s)
+
+
+def glass_roof(p, half):
+    """A white frame with two beams each way, glass between them, and lamps below that burn all night."""
+    inner, out = 9.5, half + 0.4
+    lib.frame(p, WHITE, [(-out, -out), (out, -out), (out, out), (-out, out)], [(-inner, -inner), (inner, -inner), (inner, inner), (-inner, inner)], 7.6, 8.1)
+    for s in SIDES:
+        box(p, WHITE, pair(s, 2.95, 3.25), (-inner - 0.02, inner + 0.02), (7.65, 8.05))
+        box(p, WHITE, (-inner - 0.02, inner + 0.02), pair(s, 2.95, 3.25), (7.67, 8.03))
+        box(p, BULB, pair(s, 3.0, 3.2), (-9.3, 9.3), (7.56, 7.68))
+        box(p, BULB, pair(s, 9.9, 10.1), (-9.6, 9.6), (7.5, 7.62))
+    spans = ((-inner - 0.02, -3.2), (-3.0, 3.0), (3.2, inner + 0.02))
+    for x0, x1 in spans:
+        for y0, y1 in spans:
+            box(p, CLEAR, (x0, x1), (y0, y1), (7.82, 7.87))
+
+
+@piece("CarouselHall")
+def carousel_hall():
+    """A hall of clear glass 22 m square by the water with an old carousel in it: thin dark posts, a roof of glass in a white frame with rows of lights under it, and two sides whose middle folds open. The carousel turns."""
+    p = lib.Prop("GR_CarouselHallFar_01")
+    half = 11.0
+    box(p, GREY, (-half - 0.6, half + 0.6), (-half - 0.6, half + 0.6), (0.0, 0.1))
+    for doors, turned in ((True, False), (False, True)):
+        for s in SIDES:
+            def at(along, deep, s=s, turned=turned):
+                away = pair(s, *deep)
+                return (away, along) if turned else (along, away)
+            glass_wall(p, at, doors)
+    glass_roof(p, half)
+    for x in (-8.3, 8.3):
+        bench(p, (x, 5.0), along=False, way=1 if x > 0 else -1, foot=0.1)
+        bench(p, (x, -5.0), along=False, way=1 if x > 0 else -1, foot=0.1)
+    merry_go_round(p, False)
     return p
 
 
