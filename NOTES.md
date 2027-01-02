@@ -1190,9 +1190,13 @@ Known: the leaf opened alone stops 24 degrees short of the left half, so that "O
 
 **Not checked:** on a phone, or in a game engine other than three.js. The newspaper and its leaf are flat boards: they do not bend.
 
+## The break room (2027-01-02)
+
+Nine models for an office break room that changes from day to day (`art/scripts/break_room.py`, `tools/catalog_break_room.py`, brief `docs/assets/briefs/break-room.md`): a foosball table, three cupcakes, a cookie, a muffin, a bagel, an open bakery box and a serving tray; the site goes to 2,268. The foosball rods spin but do not slide, since a part has one movement; `tests/test_break_room.py` measures that a game may slide them 5 cm itself. **Not checked:** on a phone, or in a game engine other than three.js.
+
 ## Robots a player can be (2027-01-02)
 
-Three characters for the office eras (`art/scripts/office_robots.py`, `tools/catalog_robots.py`, brief `docs/assets/briefs/office-robots.md`): pressed tin of the 1950s, pale shells with a screen for a face, and dark plates with lit seams; the site goes to 2,262. They are own designs on the people's 65 bones plus eyes and hand slots, so clips, held things and worn accessories fit without changes. Every part follows one bone; only waist, neck and the toe's joint bend. They have the three clips of the wardrobe bodies, not those of the cast.
+Three characters for the office eras (`art/scripts/office_robots.py`, `tools/catalog_robots.py`, brief `docs/assets/briefs/office-robots.md`): pressed tin of the 1950s, pale shells with a screen for a face, and dark plates with lit seams; the site goes to 2,271. They are own designs on the people's 65 bones plus eyes and hand slots, so clips, held things and worn accessories fit without changes. Every part follows one bone; only waist, neck and the toe's joint bend. They have the three clips of the wardrobe bodies, not those of the cast.
 
 `tools/wear_points.py` measures them too, without what stands on their heads (that is a mesh to hide under a hat). Two numbers differ from people: the hat line is lower, because without hair a hat at a person's line came out far too small, and the face point goes as far forward as the lamps, so that glasses clear them. The ten people's rows did not change.
 

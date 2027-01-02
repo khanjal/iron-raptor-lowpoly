@@ -2320,3 +2320,10 @@ BUILD.update(catalog_elevated.BUILD_ELEVATED)
 PAINTS.update(catalog_elevated.PAINTS_ELEVATED)
 for _id, _r in catalog_elevated.ASSETS_ELEVATED.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
+# ===== The break room (tools/catalog_break_room.py) ===================================================================
+import catalog_break_room  # noqa: E402
+
+BUILD.update(catalog_break_room.BUILD_BREAK_ROOM)
+for _id, _r in catalog_break_room.ASSETS_BREAK_ROOM.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])

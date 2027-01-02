@@ -14730,6 +14730,222 @@
    ]
   },
   {
+   "id": "GH_Foosball_01",
+   "name": "Foosball table",
+   "type": "appliances/service/foosball",
+   "tags": [
+    "arcade",
+    "break-room",
+    "foosball",
+    "football",
+    "game",
+    "indoor",
+    "new",
+    "office",
+    "soccer",
+    "table"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 6232,
+   "size": [
+    1.456,
+    0.915,
+    1.132
+   ],
+   "glb": "models/GH_Foosball_01.glb",
+   "thumb": "thumbs/GH_Foosball_01.png",
+   "parts": {
+    "Rod1": {
+     "kind": "spin",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      -0.525,
+      0.79,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Rod 1",
+     "short": "Rod 1",
+     "group": "Other"
+    },
+    "Rod2": {
+     "kind": "spin",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      -0.375,
+      0.79,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Rod 2",
+     "short": "Rod 2",
+     "group": "Other"
+    },
+    "Rod4": {
+     "kind": "spin",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      -0.075,
+      0.79,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Rod 4",
+     "short": "Rod 4",
+     "group": "Other"
+    },
+    "Rod6": {
+     "kind": "spin",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.225,
+      0.79,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Rod 6",
+     "short": "Rod 6",
+     "group": "Other"
+    },
+    "Rod8": {
+     "kind": "spin",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.525,
+      0.79,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Rod 8",
+     "short": "Rod 8",
+     "group": "Other"
+    },
+    "Rod7": {
+     "kind": "spin",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.375,
+      0.79,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Rod 7",
+     "short": "Rod 7",
+     "group": "Other"
+    },
+    "Rod5": {
+     "kind": "spin",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.075,
+      0.79,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Rod 5",
+     "short": "Rod 5",
+     "group": "Other"
+    },
+    "Rod3": {
+     "kind": "spin",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      -0.225,
+      0.79,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Rod 3",
+     "short": "Rod 3",
+     "group": "Other"
+    },
+    "Ball": {
+     "kind": "spin",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.03,
+      0.7225,
+      -0.045
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Ball",
+     "short": "Ball",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GH_Foosball_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Cabinet and legs",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    },
+    {
+     "part": "Field",
+     "swatch": 56,
+     "hex": "#5E7F5A"
+    },
+    {
+     "part": "Grips and trim",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Rods",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ]
+  },
+  {
    "id": "GH_Jukebox_01",
    "name": "Jukebox",
    "type": "appliances/service/jukebox",
@@ -77791,6 +78007,42 @@
    ]
   },
   {
+   "id": "GH_ServingTray_01",
+   "name": "Serving tray",
+   "type": "decor/kitchenware/tray",
+   "tags": [
+    "break-room",
+    "new",
+    "office",
+    "party",
+    "plate",
+    "serving",
+    "tray",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 372,
+   "size": [
+    0.492,
+    0.023,
+    0.29
+   ],
+   "glb": "models/GH_ServingTray_01.glb",
+   "thumb": "thumbs/GH_ServingTray_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GH_ServingTray_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Whole tray",
+     "swatch": 59,
+     "hex": "#EDEDE8"
+    }
+   ]
+  },
+  {
    "id": "GO_LightPanel_01",
    "name": "Light panel on a stand",
    "type": "decor/lighting/camera-light",
@@ -89447,6 +89699,46 @@
    ]
   },
   {
+   "id": "FD_Bagel_01",
+   "name": "Bagel",
+   "type": "food/bakery/bagel",
+   "tags": [
+    "bagel",
+    "baked",
+    "bread",
+    "break-room",
+    "breakfast",
+    "new",
+    "office",
+    "seeds"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 636,
+   "size": [
+    0.108,
+    0.035,
+    0.106
+   ],
+   "glb": "models/FD_Bagel_01.glb",
+   "thumb": "thumbs/FD_Bagel_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Crust",
+     "swatch": 95,
+     "hex": "#C98A4B"
+    },
+    {
+     "part": "Seeds",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    }
+   ]
+  },
+  {
    "id": "FD_Baguette_01",
    "name": "Baguette",
    "type": "food/bakery/baguette",
@@ -89506,6 +89798,67 @@
    ],
    "aliases": [
     "FD_Baguette_Rotten_01"
+   ]
+  },
+  {
+   "id": "FD_BakeryBox_01",
+   "name": "Bakery box, open",
+   "type": "food/bakery/box",
+   "tags": [
+    "bakery",
+    "box",
+    "break-room",
+    "card",
+    "donuts",
+    "empty",
+    "new",
+    "office",
+    "pink"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 124,
+   "size": [
+    0.449,
+    0.357,
+    0.367
+   ],
+   "glb": "models/FD_BakeryBox_01.glb",
+   "thumb": "thumbs/FD_BakeryBox_01.png",
+   "parts": {
+    "Lid": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.064,
+      -0.144
+     ],
+     "limit": -115,
+     "rest": -105,
+     "label": "Lid",
+     "short": "Lid",
+     "group": "Lids"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/FD_BakeryBox_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Box and lid",
+     "swatch": 66,
+     "hex": "#D9A0A8"
+    },
+    {
+     "part": "Liner",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    }
    ]
   },
   {
@@ -89729,6 +90082,46 @@
    ]
   },
   {
+   "id": "FD_Cookie_01",
+   "name": "Chocolate chip cookie",
+   "type": "food/bakery/cookie",
+   "tags": [
+    "baked",
+    "biscuit",
+    "break-room",
+    "chocolate",
+    "cookie",
+    "dessert",
+    "new",
+    "office"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 412,
+   "size": [
+    0.081,
+    0.014,
+    0.081
+   ],
+   "glb": "models/FD_Cookie_01.glb",
+   "thumb": "thumbs/FD_Cookie_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Cookie",
+     "swatch": 95,
+     "hex": "#C98A4B"
+    },
+    {
+     "part": "Chocolate chips",
+     "swatch": 36,
+     "hex": "#4A3322"
+    }
+   ]
+  },
+  {
    "id": "FD_CookieJar_01",
    "name": "Cookie jar",
    "type": "food/bakery/cookie-jar",
@@ -89924,6 +90317,158 @@
      "swap": {
       "95": "#8A5A2E"
      }
+    }
+   ]
+  },
+  {
+   "id": "FD_Cupcake_01",
+   "name": "Cupcake with a cherry",
+   "type": "food/bakery/cupcake",
+   "tags": [
+    "baked",
+    "break-room",
+    "cupcake",
+    "dessert",
+    "icing",
+    "new",
+    "office",
+    "party",
+    "pink"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 522,
+   "size": [
+    0.078,
+    0.112,
+    0.076
+   ],
+   "glb": "models/FD_Cupcake_01.glb",
+   "thumb": "thumbs/FD_Cupcake_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "FD_Cupcake_02",
+    "FD_Cupcake_03"
+   ],
+   "paintable": [
+    {
+     "part": "Icing",
+     "swatch": 66,
+     "hex": "#D9A0A8"
+    },
+    {
+     "part": "Paper cup",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Cake",
+     "swatch": 96,
+     "hex": "#E8C98A"
+    },
+    {
+     "part": "Cherry",
+     "swatch": 123,
+     "hex": "#C8243A"
+    }
+   ]
+  },
+  {
+   "id": "FD_Cupcake_02",
+   "name": "Chocolate cupcake",
+   "type": "food/bakery/cupcake",
+   "tags": [
+    "baked",
+    "break-room",
+    "chocolate",
+    "cupcake",
+    "dessert",
+    "new",
+    "office",
+    "party",
+    "sprinkles"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 592,
+   "size": [
+    0.078,
+    0.088,
+    0.076
+   ],
+   "glb": "models/FD_Cupcake_02.glb",
+   "thumb": "thumbs/FD_Cupcake_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "FD_Cupcake_01",
+    "FD_Cupcake_03"
+   ],
+   "paintable": [
+    {
+     "part": "Icing",
+     "swatch": 36,
+     "hex": "#4A3322"
+    },
+    {
+     "part": "Paper cup",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Cake",
+     "swatch": 96,
+     "hex": "#E8C98A"
+    }
+   ]
+  },
+  {
+   "id": "FD_Cupcake_03",
+   "name": "Vanilla cupcake",
+   "type": "food/bakery/cupcake",
+   "tags": [
+    "baked",
+    "break-room",
+    "cupcake",
+    "dessert",
+    "new",
+    "office",
+    "party",
+    "sprinkles",
+    "vanilla"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 592,
+   "size": [
+    0.078,
+    0.088,
+    0.076
+   ],
+   "glb": "models/FD_Cupcake_03.glb",
+   "thumb": "thumbs/FD_Cupcake_03.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "FD_Cupcake_01",
+    "FD_Cupcake_02"
+   ],
+   "paintable": [
+    {
+     "part": "Paper cup",
+     "swatch": 103,
+     "hex": "#2F6F9F"
+    },
+    {
+     "part": "Icing",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    },
+    {
+     "part": "Cake",
+     "swatch": 96,
+     "hex": "#E8C98A"
     }
    ]
   },
@@ -90506,6 +91051,50 @@
      "swap": {
       "104": "#8A4A24"
      }
+    }
+   ]
+  },
+  {
+   "id": "FD_Muffin_01",
+   "name": "Blueberry muffin",
+   "type": "food/bakery/muffin",
+   "tags": [
+    "baked",
+    "blueberry",
+    "break-room",
+    "breakfast",
+    "muffin",
+    "new",
+    "office"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 704,
+   "size": [
+    0.086,
+    0.07,
+    0.086
+   ],
+   "glb": "models/FD_Muffin_01.glb",
+   "thumb": "thumbs/FD_Muffin_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Muffin top",
+     "swatch": 95,
+     "hex": "#C98A4B"
+    },
+    {
+     "part": "Paper cup",
+     "swatch": 36,
+     "hex": "#4A3322"
+    },
+    {
+     "part": "Berries",
+     "swatch": 20,
+     "hex": "#2B3A55"
     }
    ]
   },
