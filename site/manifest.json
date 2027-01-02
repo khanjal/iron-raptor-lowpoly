@@ -71070,6 +71070,87 @@
    "wear": "hat"
   },
   {
+   "id": "GW_VelvetBand_01",
+   "name": "Velvet hair band",
+   "type": "clothing/headwear/hair-band",
+   "tags": [
+    "accessory",
+    "band",
+    "ears",
+    "elegant",
+    "green",
+    "hair",
+    "head",
+    "headwear",
+    "jewelry",
+    "navy",
+    "new",
+    "padded",
+    "pearls",
+    "pink",
+    "red",
+    "velvet",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 618,
+   "size": [
+    0.281,
+    0.159,
+    0.038
+   ],
+   "glb": "models/GW_VelvetBand_01.glb",
+   "thumb": "thumbs/GW_VelvetBand_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Band",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    },
+    {
+     "part": "Pearls",
+     "swatch": 59,
+     "hex": "#EDEDE8"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Navy",
+     "hex": "#2B3A55",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#8A2E2E",
+     "swap": {
+      "20": "#8A2E2E",
+      "59": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#2F5A3A",
+     "swap": {
+      "20": "#2F5A3A",
+      "59": "#D4AF37"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#D9A0A8",
+     "swap": {
+      "20": "#D9A0A8",
+      "59": "#E6E2D6"
+     }
+    }
+   ],
+   "wear": "top"
+  },
+  {
    "id": "GW_BigBow_01",
    "name": "Big hair bow",
    "type": "clothing/headwear/hair-bow",
@@ -73390,6 +73471,86 @@
    "wear": "brow"
   },
   {
+   "id": "GW_Tiara_01",
+   "name": "Tiara",
+   "type": "clothing/headwear/tiara",
+   "tags": [
+    "accessory",
+    "black",
+    "crown",
+    "ears",
+    "elegant",
+    "gold",
+    "head",
+    "headwear",
+    "jewelry",
+    "new",
+    "party",
+    "pearls",
+    "princess",
+    "silver",
+    "stones",
+    "tiara",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 818,
+   "size": [
+    0.266,
+    0.159,
+    0.022
+   ],
+   "glb": "models/GW_Tiara_01.glb",
+   "thumb": "thumbs/GW_Tiara_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Band and points",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Large stones",
+     "swatch": 71,
+     "hex": "#7FB3C8"
+    },
+    {
+     "part": "Small stones",
+     "swatch": 16,
+     "hex": "#EFB3AC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Silver",
+     "hex": "#A9B4BC",
+     "swap": {}
+    },
+    {
+     "name": "Gold",
+     "hex": "#D4AF37",
+     "swap": {
+      "2": "#D4AF37",
+      "71": "#9A3A38",
+      "16": "#8FBF3A"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "2": "#1B1B1E",
+      "71": "#6E4FA0",
+      "16": "#C8243A"
+     }
+    }
+   ],
+   "wear": "top"
+  },
+  {
    "id": "GW_TopHat_01",
    "name": "Top hat",
    "type": "clothing/headwear/top-hat",
@@ -74654,6 +74815,77 @@
    "wear": "hang"
   },
   {
+   "id": "GW_Locket_01",
+   "name": "Heart locket",
+   "type": "clothing/neckwear/locket",
+   "tags": [
+    "accessory",
+    "chain",
+    "chest",
+    "copper",
+    "elegant",
+    "gold",
+    "hanging",
+    "heart",
+    "jewelry",
+    "locket",
+    "love",
+    "neck",
+    "new",
+    "silver",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 896,
+   "size": [
+    0.166,
+    0.263,
+    0.257
+   ],
+   "glb": "models/GW_Locket_01.glb",
+   "thumb": "thumbs/GW_Locket_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Chain and heart",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Flower",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gold",
+     "hex": "#D4AF37",
+     "swap": {}
+    },
+    {
+     "name": "Silver",
+     "hex": "#A9B4BC",
+     "swap": {
+      "27": "#A9B4BC",
+      "6": "#7FB3C8"
+     }
+    },
+    {
+     "name": "Copper",
+     "hex": "#B06A3B",
+     "swap": {
+      "27": "#B06A3B",
+      "6": "#EFB3AC"
+     }
+    }
+   ],
+   "wear": "hang"
+  },
+  {
    "id": "GW_Medal_01",
    "name": "Winner's medal",
    "type": "clothing/neckwear/medal",
@@ -74950,6 +75182,315 @@
      "swap": {
       "27": "#B06A3B",
       "34": "#B97C4B"
+     }
+    }
+   ],
+   "wear": "hang"
+  },
+  {
+   "id": "GW_PearlNecklace_01",
+   "name": "Pearl necklace",
+   "type": "clothing/neckwear/necklace",
+   "tags": [
+    "accessory",
+    "black-pearls",
+    "chest",
+    "classic",
+    "elegant",
+    "formal",
+    "hanging",
+    "jewelry",
+    "neck",
+    "necklace",
+    "new",
+    "pearls",
+    "pink-pearls",
+    "wearable",
+    "white",
+    "white-pearls"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 988,
+   "size": [
+    0.184,
+    0.242,
+    0.267
+   ],
+   "glb": "models/GW_PearlNecklace_01.glb",
+   "thumb": "thumbs/GW_PearlNecklace_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Pearls",
+     "swatch": 59,
+     "hex": "#EDEDE8"
+    },
+    {
+     "part": "Clasp",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White pearls",
+     "hex": "#EDEDE8",
+     "swap": {}
+    },
+    {
+     "name": "Pink pearls",
+     "hex": "#EFB3AC",
+     "swap": {
+      "59": "#EFB3AC",
+      "27": "#D4AF37"
+     }
+    },
+    {
+     "name": "Black pearls",
+     "hex": "#5A5F66",
+     "swap": {
+      "59": "#5A5F66",
+      "27": "#A9B4BC"
+     }
+    }
+   ],
+   "wear": "hang"
+  },
+  {
+   "id": "GW_GemPendant_01",
+   "name": "Gem on a chain",
+   "type": "clothing/neckwear/pendant",
+   "tags": [
+    "accessory",
+    "blue",
+    "blue-and-silver",
+    "chain",
+    "chest",
+    "drop",
+    "elegant",
+    "gem",
+    "green-and-gold",
+    "hanging",
+    "jewelry",
+    "neck",
+    "necklace",
+    "new",
+    "red-and-gold",
+    "silver",
+    "stone",
+    "violet-and-silver",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 530,
+   "size": [
+    0.166,
+    0.289,
+    0.258
+   ],
+   "glb": "models/GW_GemPendant_01.glb",
+   "thumb": "thumbs/GW_GemPendant_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Chain and setting",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Lit facets",
+     "swatch": 71,
+     "hex": "#7FB3C8"
+    },
+    {
+     "part": "Shaded facets",
+     "swatch": 103,
+     "hex": "#2F6F9F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue and silver",
+     "hex": "#A9B4BC",
+     "swap": {}
+    },
+    {
+     "name": "Green and gold",
+     "hex": "#D4AF37",
+     "swap": {
+      "2": "#D4AF37",
+      "71": "#8FBF3A",
+      "103": "#2F5A3A"
+     }
+    },
+    {
+     "name": "Red and gold",
+     "hex": "#D4AF37",
+     "swap": {
+      "2": "#D4AF37",
+      "71": "#9A3A38",
+      "103": "#8A2E2E"
+     }
+    },
+    {
+     "name": "Violet and silver",
+     "hex": "#A9B4BC",
+     "swap": {
+      "2": "#A9B4BC",
+      "71": "#6E4FA0",
+      "103": "#2B3A55"
+     }
+    }
+   ],
+   "wear": "hang"
+  },
+  {
+   "id": "GW_KeyNecklace_01",
+   "name": "Old key on a cord",
+   "type": "clothing/neckwear/pendant",
+   "tags": [
+    "accessory",
+    "antique",
+    "brass",
+    "chest",
+    "copper",
+    "cord",
+    "elegant",
+    "hanging",
+    "iron",
+    "jewelry",
+    "key",
+    "neck",
+    "necklace",
+    "new",
+    "secret",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 508,
+   "size": [
+    0.163,
+    0.388,
+    0.26
+   ],
+   "glb": "models/GW_KeyNecklace_01.glb",
+   "thumb": "thumbs/GW_KeyNecklace_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Key",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Cord",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brass",
+     "hex": "#D4AF37",
+     "swap": {}
+    },
+    {
+     "name": "Iron",
+     "hex": "#4A525A",
+     "swap": {
+      "27": "#4A525A",
+      "7": "#9A5530"
+     }
+    },
+    {
+     "name": "Copper",
+     "hex": "#B06A3B",
+     "swap": {
+      "27": "#B06A3B",
+      "7": "#2B3A55"
+     }
+    }
+   ],
+   "wear": "hang"
+  },
+  {
+   "id": "GW_MoonPendant_01",
+   "name": "Moon and star",
+   "type": "clothing/neckwear/pendant",
+   "tags": [
+    "accessory",
+    "black",
+    "chain",
+    "chest",
+    "crescent",
+    "elegant",
+    "gold",
+    "hanging",
+    "jewelry",
+    "moon",
+    "neck",
+    "necklace",
+    "new",
+    "night",
+    "silver",
+    "silver-and-gold",
+    "star",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 594,
+   "size": [
+    0.166,
+    0.274,
+    0.257
+   ],
+   "glb": "models/GW_MoonPendant_01.glb",
+   "thumb": "thumbs/GW_MoonPendant_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Moon and chain",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Star",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Silver and gold",
+     "hex": "#A9B4BC",
+     "swap": {}
+    },
+    {
+     "name": "Gold",
+     "hex": "#D4AF37",
+     "swap": {
+      "2": "#D4AF37",
+      "27": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "2": "#1B1B1E",
+      "27": "#A9B4BC"
      }
     }
    ],
@@ -75563,6 +76104,345 @@
      "swap": {
       "42": "#7FD36B",
       "7": "#1B1B1E"
+     }
+    }
+   ],
+   "wear": "chest"
+  },
+  {
+   "id": "GW_BeeBrooch_01",
+   "name": "Bee brooch",
+   "type": "clothing/pins/brooch",
+   "tags": [
+    "accessory",
+    "bee",
+    "black",
+    "brooch",
+    "chest",
+    "elegant",
+    "insect",
+    "jewelry",
+    "new",
+    "pin",
+    "pink",
+    "silver",
+    "stripes",
+    "wearable",
+    "yellow",
+    "yellow-and-black"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 484,
+   "size": [
+    0.06,
+    0.046,
+    0.013
+   ],
+   "glb": "models/GW_BeeBrooch_01.glb",
+   "thumb": "thumbs/GW_BeeBrooch_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Light stripes",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Dark stripes",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Wings",
+     "swatch": 41,
+     "hex": "#9FC8D8"
+    },
+    {
+     "part": "Rims",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Yellow and black",
+     "hex": "#E0B83A",
+     "swap": {}
+    },
+    {
+     "name": "Silver",
+     "hex": "#E6E2D6",
+     "swap": {
+      "42": "#E6E2D6",
+      "7": "#4A525A",
+      "41": "#9FC8D8",
+      "27": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#EFB3AC",
+     "swap": {
+      "42": "#EFB3AC",
+      "7": "#8A2E2E",
+      "41": "#E6E2D6",
+      "27": "#D4AF37"
+     }
+    }
+   ],
+   "wear": "chest"
+  },
+  {
+   "id": "GW_ButterflyBrooch_01",
+   "name": "Butterfly brooch",
+   "type": "clothing/pins/brooch",
+   "tags": [
+    "accessory",
+    "blue",
+    "brooch",
+    "butterfly",
+    "chest",
+    "elegant",
+    "enamel",
+    "green",
+    "jewelry",
+    "new",
+    "orange",
+    "pin",
+    "pink",
+    "violet",
+    "violet-and-pink",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 244,
+   "size": [
+    0.064,
+    0.05,
+    0.011
+   ],
+   "glb": "models/GW_ButterflyBrooch_01.glb",
+   "thumb": "thumbs/GW_ButterflyBrooch_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Upper wings",
+     "swatch": 81,
+     "hex": "#6E4FA0"
+    },
+    {
+     "part": "Lower wings",
+     "swatch": 16,
+     "hex": "#EFB3AC"
+    },
+    {
+     "part": "Rims",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Violet and pink",
+     "hex": "#6E4FA0",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F6F9F",
+     "swap": {
+      "81": "#2F6F9F",
+      "16": "#7FB3C8",
+      "27": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Orange",
+     "hex": "#E8922A",
+     "swap": {
+      "81": "#E8922A",
+      "16": "#E0B83A",
+      "27": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#2F5A3A",
+     "swap": {
+      "81": "#2F5A3A",
+      "16": "#8FBF3A",
+      "27": "#D4AF37"
+     }
+    }
+   ],
+   "wear": "chest"
+  },
+  {
+   "id": "GW_Cameo_01",
+   "name": "Cameo brooch",
+   "type": "clothing/pins/brooch",
+   "tags": [
+    "accessory",
+    "antique",
+    "black",
+    "brooch",
+    "brown",
+    "cameo",
+    "chest",
+    "elegant",
+    "jewelry",
+    "new",
+    "pin",
+    "portrait",
+    "profile",
+    "rose",
+    "teal",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 505,
+   "size": [
+    0.052,
+    0.064,
+    0.007
+   ],
+   "glb": "models/GW_Cameo_01.glb",
+   "thumb": "thumbs/GW_Cameo_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Ground",
+     "swatch": 89,
+     "hex": "#5FA5A0"
+    },
+    {
+     "part": "Portrait",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    },
+    {
+     "part": "Frame",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {}
+    },
+    {
+     "name": "Brown",
+     "hex": "#9A5530",
+     "swap": {
+      "89": "#9A5530",
+      "33": "#E9DCC0",
+      "27": "#D4AF37"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "89": "#1B1B1E",
+      "33": "#E6E2D6",
+      "27": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Rose",
+     "hex": "#D9A0A8",
+     "swap": {
+      "89": "#D9A0A8",
+      "33": "#E6E2D6",
+      "27": "#D4AF37"
+     }
+    }
+   ],
+   "wear": "chest"
+  },
+  {
+   "id": "GW_LeafBrooch_01",
+   "name": "Leaf brooch",
+   "type": "clothing/pins/brooch",
+   "tags": [
+    "accessory",
+    "autumn",
+    "brooch",
+    "chest",
+    "elegant",
+    "gold",
+    "jewelry",
+    "leaf",
+    "new",
+    "pearls",
+    "pin",
+    "silver",
+    "sprig",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 190,
+   "size": [
+    0.057,
+    0.089,
+    0.012
+   ],
+   "glb": "models/GW_LeafBrooch_01.glb",
+   "thumb": "thumbs/GW_LeafBrooch_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Lit halves",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Shaded halves",
+     "swatch": 34,
+     "hex": "#D9A441"
+    },
+    {
+     "part": "Pearls",
+     "swatch": 59,
+     "hex": "#EDEDE8"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gold",
+     "hex": "#D4AF37",
+     "swap": {}
+    },
+    {
+     "name": "Silver",
+     "hex": "#A9B4BC",
+     "swap": {
+      "27": "#A9B4BC",
+      "34": "#8A8D91",
+      "59": "#7FB3C8"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#E8922A",
+     "swap": {
+      "27": "#E8922A",
+      "34": "#9A5A3A",
+      "59": "#D4AF37"
      }
     }
    ],
@@ -76511,6 +77391,155 @@
       "75": "#2F5A3A",
       "6": "#E9DCC0",
       "27": "#D4AF37"
+     }
+    }
+   ],
+   "wear": "chest"
+  },
+  {
+   "id": "GW_NurseWatch_01",
+   "name": "Nurse's watch",
+   "type": "clothing/pins/watch",
+   "tags": [
+    "accessory",
+    "blue",
+    "chest",
+    "elegant",
+    "fob",
+    "gold",
+    "green",
+    "hanging",
+    "jewelry",
+    "new",
+    "nurse",
+    "pin",
+    "pink",
+    "watch",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 426,
+   "size": [
+    0.041,
+    0.069,
+    0.01
+   ],
+   "glb": "models/GW_NurseWatch_01.glb",
+   "thumb": "thumbs/GW_NurseWatch_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Case and pin",
+     "swatch": 71,
+     "hex": "#7FB3C8"
+    },
+    {
+     "part": "Second hand",
+     "swatch": 123,
+     "hex": "#C8243A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#7FB3C8",
+     "swap": {}
+    },
+    {
+     "name": "Pink",
+     "hex": "#D9A0A8",
+     "swap": {
+      "71": "#D9A0A8",
+      "123": "#8A2E2E"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#7FA98A",
+     "swap": {
+      "71": "#7FA98A",
+      "123": "#C8243A"
+     }
+    },
+    {
+     "name": "Gold",
+     "hex": "#D4AF37",
+     "swap": {
+      "71": "#D4AF37",
+      "123": "#C8243A"
+     }
+    }
+   ],
+   "wear": "chest"
+  },
+  {
+   "id": "GW_PocketWatch_01",
+   "name": "Pocket watch",
+   "type": "clothing/pins/watch",
+   "tags": [
+    "accessory",
+    "antique",
+    "chain",
+    "chest",
+    "copper",
+    "elegant",
+    "gold",
+    "jewelry",
+    "new",
+    "pin",
+    "pocket",
+    "silver",
+    "watch",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 560,
+   "size": [
+    0.076,
+    0.083,
+    0.011
+   ],
+   "glb": "models/GW_PocketWatch_01.glb",
+   "thumb": "thumbs/GW_PocketWatch_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Case and chain",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Dial",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gold",
+     "hex": "#D4AF37",
+     "swap": {}
+    },
+    {
+     "name": "Silver",
+     "hex": "#A9B4BC",
+     "swap": {
+      "27": "#A9B4BC",
+      "33": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Copper",
+     "hex": "#B06A3B",
+     "swap": {
+      "27": "#B06A3B",
+      "33": "#E9DCC0"
      }
     }
    ],
@@ -80149,6 +81178,84 @@
    ]
   },
   {
+   "id": "GW_Bangles_01",
+   "name": "Bangles",
+   "type": "clothing/wrist/bracelet",
+   "tags": [
+    "accessory",
+    "bangles",
+    "blue-and-white",
+    "bracelet",
+    "elegant",
+    "gold",
+    "green",
+    "jewelry",
+    "new",
+    "party",
+    "red",
+    "red-green-and-gold",
+    "violet-and-pink",
+    "wearable",
+    "wrist"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 966,
+   "size": [
+    0.036,
+    0.101,
+    0.1
+   ],
+   "glb": "models/GW_Bangles_01.glb",
+   "thumb": "thumbs/GW_Bangles_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "First bangles",
+     "swatch": 123,
+     "hex": "#C8243A"
+    },
+    {
+     "part": "Second bangles",
+     "swatch": 52,
+     "hex": "#2F5A3A"
+    },
+    {
+     "part": "Metal bangles",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red, green and gold",
+     "hex": "#C8243A",
+     "swap": {}
+    },
+    {
+     "name": "Blue and white",
+     "hex": "#2F6F9F",
+     "swap": {
+      "123": "#2F6F9F",
+      "52": "#E6E2D6",
+      "27": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Violet and pink",
+     "hex": "#6E4FA0",
+     "swap": {
+      "123": "#6E4FA0",
+      "52": "#EFB3AC",
+      "27": "#D4AF37"
+     }
+    }
+   ],
+   "wear": "wrist"
+  },
+  {
    "id": "GW_BeadBracelet_01",
    "name": "Bead bracelet",
    "type": "clothing/wrist/bracelet",
@@ -80311,6 +81418,101 @@
    "wear": "wrist"
   },
   {
+   "id": "GW_FriendshipBracelet_01",
+   "name": "Friendship bracelet",
+   "type": "clothing/wrist/bracelet",
+   "tags": [
+    "accessory",
+    "bracelet",
+    "camp",
+    "colorful",
+    "elegant",
+    "forest",
+    "friendship",
+    "jewelry",
+    "new",
+    "sea",
+    "sunset",
+    "teal-yellow-red-and-white",
+    "wearable",
+    "woven",
+    "wrist"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 558,
+   "size": [
+    0.021,
+    0.115,
+    0.092
+   ],
+   "glb": "models/GW_FriendshipBracelet_01.glb",
+   "thumb": "thumbs/GW_FriendshipBracelet_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "First thread",
+     "swatch": 89,
+     "hex": "#5FA5A0"
+    },
+    {
+     "part": "Second thread",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Third thread",
+     "swatch": 123,
+     "hex": "#C8243A"
+    },
+    {
+     "part": "Fourth thread",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Teal, yellow, red and white",
+     "hex": "#5FA5A0",
+     "swap": {}
+    },
+    {
+     "name": "Sunset",
+     "hex": "#E8922A",
+     "swap": {
+      "89": "#E8922A",
+      "42": "#EFB3AC",
+      "123": "#6E4FA0",
+      "6": "#E0B83A"
+     }
+    },
+    {
+     "name": "Sea",
+     "hex": "#2B3A55",
+     "swap": {
+      "89": "#2B3A55",
+      "42": "#7FB3C8",
+      "123": "#2F6F9F",
+      "6": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Forest",
+     "hex": "#2F5A3A",
+     "swap": {
+      "89": "#2F5A3A",
+      "42": "#8FBF3A",
+      "123": "#4A3322",
+      "6": "#E9DCC0"
+     }
+    }
+   ],
+   "wear": "wrist"
+  },
+  {
    "id": "GW_GlowBangles_01",
    "name": "Glow bangles",
    "type": "clothing/wrist/bracelet",
@@ -80385,6 +81587,144 @@
       "14": "#5DF28A",
       "152": "#E6FFFB",
       "107": "#FFD58A"
+     }
+    }
+   ],
+   "wear": "wrist"
+  },
+  {
+   "id": "GW_GoldCuff_01",
+   "name": "Gold cuff",
+   "type": "clothing/wrist/bracelet",
+   "tags": [
+    "accessory",
+    "bracelet",
+    "broad",
+    "copper-and-teal",
+    "cuff",
+    "elegant",
+    "gold",
+    "jewelry",
+    "new",
+    "silver",
+    "wearable",
+    "wrist"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 412,
+   "size": [
+    0.038,
+    0.088,
+    0.094
+   ],
+   "glb": "models/GW_GoldCuff_01.glb",
+   "thumb": "thumbs/GW_GoldCuff_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Cuff",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Wave",
+     "swatch": 34,
+     "hex": "#D9A441"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gold",
+     "hex": "#D4AF37",
+     "swap": {}
+    },
+    {
+     "name": "Silver",
+     "hex": "#A9B4BC",
+     "swap": {
+      "27": "#A9B4BC",
+      "34": "#8A8D91"
+     }
+    },
+    {
+     "name": "Copper and teal",
+     "hex": "#B06A3B",
+     "swap": {
+      "27": "#B06A3B",
+      "34": "#5FA5A0"
+     }
+    }
+   ],
+   "wear": "wrist"
+  },
+  {
+   "id": "GW_PearlBracelet_01",
+   "name": "Pearl bracelet",
+   "type": "clothing/wrist/bracelet",
+   "tags": [
+    "accessory",
+    "black-pearls",
+    "bracelet",
+    "elegant",
+    "gold",
+    "heart",
+    "jewelry",
+    "new",
+    "pearls",
+    "pink-pearls",
+    "wearable",
+    "white",
+    "white-pearls",
+    "wrist"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 600,
+   "size": [
+    0.013,
+    0.104,
+    0.105
+   ],
+   "glb": "models/GW_PearlBracelet_01.glb",
+   "thumb": "thumbs/GW_PearlBracelet_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Pearls",
+     "swatch": 59,
+     "hex": "#EDEDE8"
+    },
+    {
+     "part": "Beads and heart",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White pearls",
+     "hex": "#EDEDE8",
+     "swap": {}
+    },
+    {
+     "name": "Pink pearls",
+     "hex": "#EFB3AC",
+     "swap": {
+      "59": "#EFB3AC",
+      "27": "#D4AF37"
+     }
+    },
+    {
+     "name": "Black pearls",
+     "hex": "#5A5F66",
+     "swap": {
+      "59": "#5A5F66",
+      "27": "#A9B4BC"
      }
     }
    ],
@@ -80553,6 +81893,341 @@
       "84": "#E0B83A",
       "14": "#FFB938",
       "61": "#1E2A33"
+     }
+    }
+   ],
+   "wear": "wrist"
+  },
+  {
+   "id": "GW_CalculatorWatch_01",
+   "name": "Calculator watch",
+   "type": "clothing/wrist/watch",
+   "tags": [
+    "accessory",
+    "black",
+    "calculator",
+    "elegant",
+    "gold",
+    "jewelry",
+    "keys",
+    "nerd",
+    "new",
+    "retro",
+    "watch",
+    "wearable",
+    "white",
+    "wrist"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 430,
+   "size": [
+    0.041,
+    0.095,
+    0.085
+   ],
+   "glb": "models/GW_CalculatorWatch_01.glb",
+   "thumb": "thumbs/GW_CalculatorWatch_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Case and strap",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Keys",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Side keys",
+     "swatch": 100,
+     "hex": "#E8922A"
+    },
+    {
+     "part": "Plate",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {}
+    },
+    {
+     "name": "Gold",
+     "hex": "#9A5530",
+     "swap": {
+      "7": "#9A5530",
+      "3": "#4A3322",
+      "100": "#C8243A",
+      "2": "#D4AF37"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "7": "#E6E2D6",
+      "3": "#5A5F66",
+      "100": "#2F6F9F",
+      "2": "#B8BBBE"
+     }
+    }
+   ],
+   "wear": "wrist"
+  },
+  {
+   "id": "GW_ChronoWatch_01",
+   "name": "Chronograph",
+   "type": "clothing/wrist/watch",
+   "tags": [
+    "accessory",
+    "black",
+    "chronograph",
+    "elegant",
+    "gold",
+    "jewelry",
+    "links",
+    "new",
+    "pilot",
+    "racing",
+    "steel",
+    "watch",
+    "wearable",
+    "wrist"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 982,
+   "size": [
+    0.05,
+    0.1,
+    0.089
+   ],
+   "glb": "models/GW_ChronoWatch_01.glb",
+   "thumb": "thumbs/GW_ChronoWatch_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Links and case",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Middle links",
+     "swatch": 65,
+     "hex": "#8A8D91"
+    },
+    {
+     "part": "Dial",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Small dials",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Steel",
+     "hex": "#A9B4BC",
+     "swap": {}
+    },
+    {
+     "name": "Gold",
+     "hex": "#D4AF37",
+     "swap": {
+      "2": "#D4AF37",
+      "65": "#D9A441",
+      "6": "#E9DCC0",
+      "20": "#4A3322"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#4A525A",
+     "swap": {
+      "2": "#4A525A",
+      "65": "#1B1B1E",
+      "6": "#5A5F66",
+      "20": "#1B1B1E"
+     }
+    }
+   ],
+   "wear": "wrist"
+  },
+  {
+   "id": "GW_DigitalWatch_01",
+   "name": "Digital watch",
+   "type": "clothing/wrist/watch",
+   "tags": [
+    "accessory",
+    "blue",
+    "dark",
+    "dark-and-yellow",
+    "digital",
+    "elegant",
+    "figures",
+    "jewelry",
+    "new",
+    "pink",
+    "plastic",
+    "retro",
+    "watch",
+    "wearable",
+    "white",
+    "wrist",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 314,
+   "size": [
+    0.041,
+    0.096,
+    0.085
+   ],
+   "glb": "models/GW_DigitalWatch_01.glb",
+   "thumb": "thumbs/GW_DigitalWatch_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Case and strap",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Face",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Dark and yellow",
+     "hex": "#4A525A",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#2B3A55",
+     "swap": {
+      "3": "#2B3A55",
+      "42": "#7FB3C8"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#D9A0A8",
+     "swap": {
+      "3": "#D9A0A8",
+      "42": "#E6E2D6"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "3": "#E6E2D6",
+      "42": "#C8243A"
+     }
+    }
+   ],
+   "wear": "wrist"
+  },
+  {
+   "id": "GW_DiverWatch_01",
+   "name": "Diver's watch",
+   "type": "clothing/wrist/watch",
+   "tags": [
+    "accessory",
+    "black",
+    "black-and-blue",
+    "blue",
+    "diver",
+    "elegant",
+    "green",
+    "jewelry",
+    "new",
+    "orange",
+    "rubber",
+    "sea",
+    "sport",
+    "watch",
+    "wearable",
+    "wrist"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 532,
+   "size": [
+    0.051,
+    0.099,
+    0.085
+   ],
+   "glb": "models/GW_DiverWatch_01.glb",
+   "thumb": "thumbs/GW_DiverWatch_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Strap",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    },
+    {
+     "part": "Ring",
+     "swatch": 103,
+     "hex": "#2F6F9F"
+    },
+    {
+     "part": "Case",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Dial",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Black and blue",
+     "hex": "#2E2E32",
+     "swap": {}
+    },
+    {
+     "name": "Orange",
+     "hex": "#2E2E32",
+     "swap": {
+      "15": "#2E2E32",
+      "103": "#E8922A",
+      "2": "#A9B4BC",
+      "20": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#2F5A3A",
+     "swap": {
+      "15": "#2F5A3A",
+      "103": "#3F7A3A",
+      "2": "#D4AF37",
+      "20": "#1B1B1E"
      }
     }
    ],
@@ -118043,6 +119718,75 @@
    ]
   },
   {
+   "id": "FD_Baklava_01",
+   "name": "Baklava",
+   "type": "food/bakery/baklava",
+   "tags": [
+    "desk",
+    "food",
+    "greece",
+    "honey",
+    "lunch",
+    "navy-plate",
+    "new",
+    "nuts",
+    "pastry",
+    "red-plate",
+    "sweet",
+    "turkey",
+    "white-plate",
+    "world"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 904,
+   "size": [
+    0.22,
+    0.053,
+    0.217
+   ],
+   "glb": "models/FD_Baklava_01.glb",
+   "thumb": "thumbs/FD_Baklava_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Plate",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    },
+    {
+     "part": "Pastry",
+     "swatch": 95,
+     "hex": "#C98A4B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Navy plate",
+     "hex": "#2B3A55",
+     "swap": {}
+    },
+    {
+     "name": "White plate",
+     "hex": "#EDEDE8",
+     "swap": {
+      "20": "#EDEDE8",
+      "95": "#C98A4B"
+     }
+    },
+    {
+     "name": "Red plate",
+     "hex": "#8A2E2E",
+     "swap": {
+      "20": "#8A2E2E",
+      "95": "#D9A441"
+     }
+    }
+   ]
+  },
+  {
    "id": "FD_BakeryBox_01",
    "name": "Bakery box, open",
    "type": "food/bakery/box",
@@ -119335,6 +121079,151 @@
    ]
   },
   {
+   "id": "FD_IceCreamCone_01",
+   "name": "Ice cream cone",
+   "type": "food/bakery/ice-cream-cone",
+   "tags": [
+    "blueberry",
+    "carry",
+    "food",
+    "hand",
+    "ice-cream",
+    "lunch",
+    "mango",
+    "mint",
+    "new",
+    "strawberry",
+    "summer",
+    "sweet",
+    "waffle",
+    "world"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 816,
+   "size": [
+    0.066,
+    0.193,
+    0.066
+   ],
+   "glb": "models/FD_IceCreamCone_01.glb",
+   "thumb": "thumbs/FD_IceCreamCone_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Bottom scoop",
+     "swatch": 16,
+     "hex": "#EFB3AC"
+    },
+    {
+     "part": "Top scoop",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Strawberry",
+     "hex": "#EFB3AC",
+     "swap": {}
+    },
+    {
+     "name": "Mint",
+     "hex": "#7FA98A",
+     "swap": {
+      "16": "#7FA98A",
+      "68": "#4A3322"
+     }
+    },
+    {
+     "name": "Mango",
+     "hex": "#E8922A",
+     "swap": {
+      "16": "#E8922A",
+      "68": "#F2DC3C"
+     }
+    },
+    {
+     "name": "Blueberry",
+     "hex": "#6E4FA0",
+     "swap": {
+      "16": "#6E4FA0",
+      "68": "#EFB3AC"
+     }
+    }
+   ]
+  },
+  {
+   "id": "FD_Macarons_01",
+   "name": "Box of macarons",
+   "type": "food/bakery/macarons",
+   "tags": [
+    "almond",
+    "black-box",
+    "blue-box",
+    "box",
+    "desk",
+    "food",
+    "france",
+    "gift",
+    "lunch",
+    "mint-box",
+    "new",
+    "sweet",
+    "world"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1512,
+   "size": [
+    0.2,
+    0.046,
+    0.06
+   ],
+   "glb": "models/FD_Macarons_01.glb",
+   "thumb": "thumbs/FD_Macarons_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Box",
+     "swatch": 71,
+     "hex": "#7FB3C8"
+    },
+    {
+     "part": "Ends",
+     "swatch": 16,
+     "hex": "#EFB3AC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue box",
+     "hex": "#7FB3C8",
+     "swap": {}
+    },
+    {
+     "name": "Black box",
+     "hex": "#1B1B1E",
+     "swap": {
+      "71": "#1B1B1E",
+      "16": "#EBDDB5"
+     }
+    },
+    {
+     "name": "Mint box",
+     "hex": "#7FA98A",
+     "swap": {
+      "71": "#7FA98A",
+      "16": "#D9A0A8"
+     }
+    }
+   ]
+  },
+  {
    "id": "FD_Mooncake_01",
    "name": "Mooncake",
    "type": "food/bakery/mooncake",
@@ -119421,6 +121310,73 @@
    ]
   },
   {
+   "id": "FD_Pancakes_01",
+   "name": "Pancakes",
+   "type": "food/bakery/pancakes",
+   "tags": [
+    "berries",
+    "berry-sauce",
+    "blue-plate",
+    "breakfast",
+    "butter",
+    "chocolate",
+    "desk",
+    "food",
+    "lunch",
+    "new",
+    "syrup",
+    "world"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1564,
+   "size": [
+    0.236,
+    0.074,
+    0.21
+   ],
+   "glb": "models/FD_Pancakes_01.glb",
+   "thumb": "thumbs/FD_Pancakes_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Plate",
+     "swatch": 71,
+     "hex": "#7FB3C8"
+    },
+    {
+     "part": "Syrup",
+     "swatch": 47,
+     "hex": "#6B3A28"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue plate",
+     "hex": "#7FB3C8",
+     "swap": {}
+    },
+    {
+     "name": "Chocolate",
+     "hex": "#F2F2EE",
+     "swap": {
+      "71": "#F2F2EE",
+      "47": "#4A3322"
+     }
+    },
+    {
+     "name": "Berry sauce",
+     "hex": "#EBDDB5",
+     "swap": {
+      "71": "#EBDDB5",
+      "47": "#8A2E2E"
+     }
+    }
+   ]
+  },
+  {
    "id": "FD_Pie_01",
    "name": "Pie",
    "type": "food/bakery/pie",
@@ -119499,6 +121455,80 @@
    ]
   },
   {
+   "id": "FD_Pretzel_01",
+   "name": "Soft pretzel",
+   "type": "food/bakery/pretzel",
+   "tags": [
+    "blue-napkin",
+    "bread",
+    "desk",
+    "food",
+    "germany",
+    "light-pretzel",
+    "lunch",
+    "mustard",
+    "new",
+    "red-napkin",
+    "salt",
+    "world"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1388,
+   "size": [
+    0.243,
+    0.029,
+    0.175
+   ],
+   "glb": "models/FD_Pretzel_01.glb",
+   "thumb": "thumbs/FD_Pretzel_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Stripes",
+     "swatch": 71,
+     "hex": "#7FB3C8"
+    },
+    {
+     "part": "Pretzel",
+     "swatch": 4,
+     "hex": "#9A5A3A"
+    },
+    {
+     "part": "Mustard",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue napkin",
+     "hex": "#7FB3C8",
+     "swap": {}
+    },
+    {
+     "name": "Red napkin",
+     "hex": "#C8243A",
+     "swap": {
+      "71": "#C8243A",
+      "4": "#9A5A3A",
+      "42": "#E0B83A"
+     }
+    },
+    {
+     "name": "Light pretzel",
+     "hex": "#2F5A3A",
+     "swap": {
+      "71": "#2F5A3A",
+      "4": "#C0643A",
+      "42": "#D9A441"
+     }
+    }
+   ]
+  },
+  {
    "id": "FD_Smores_01",
    "name": "S'mores",
    "type": "food/bakery/smores",
@@ -119555,6 +121585,80 @@
      "hex": "#E8C98A",
      "swap": {
       "0": "#E8C98A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "FD_Sundae_01",
+   "name": "Ice cream sundae",
+   "type": "food/bakery/sundae",
+   "tags": [
+    "cherry",
+    "desk",
+    "food",
+    "glass",
+    "ice-cream",
+    "lunch",
+    "mango",
+    "mint",
+    "new",
+    "strawberry",
+    "sweet",
+    "world"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 768,
+   "size": [
+    0.122,
+    0.159,
+    0.09
+   ],
+   "glb": "models/FD_Sundae_01.glb",
+   "thumb": "thumbs/FD_Sundae_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "First scoop",
+     "swatch": 16,
+     "hex": "#EFB3AC"
+    },
+    {
+     "part": "Sauce",
+     "swatch": 47,
+     "hex": "#6B3A28"
+    },
+    {
+     "part": "Third scoop",
+     "swatch": 36,
+     "hex": "#4A3322"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Strawberry",
+     "hex": "#EFB3AC",
+     "swap": {}
+    },
+    {
+     "name": "Mint",
+     "hex": "#7FA98A",
+     "swap": {
+      "16": "#7FA98A",
+      "47": "#6B3A28",
+      "36": "#EBDDB5"
+     }
+    },
+    {
+     "name": "Mango",
+     "hex": "#E8922A",
+     "swap": {
+      "16": "#E8922A",
+      "47": "#C8243A",
+      "36": "#F2DC3C"
      }
     }
    ]
@@ -121379,6 +123483,75 @@
    ]
   },
   {
+   "id": "FD_HotCocoa_01",
+   "name": "Hot cocoa",
+   "type": "food/drinks/cocoa",
+   "tags": [
+    "carry",
+    "chocolate",
+    "desk",
+    "food",
+    "hand",
+    "lunch",
+    "marshmallow",
+    "mug",
+    "navy-mug",
+    "new",
+    "red-mug",
+    "teal-mug",
+    "winter",
+    "world"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 838,
+   "size": [
+    0.117,
+    0.121,
+    0.083
+   ],
+   "glb": "models/FD_HotCocoa_01.glb",
+   "thumb": "thumbs/FD_HotCocoa_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Mug",
+     "swatch": 89,
+     "hex": "#5FA5A0"
+    },
+    {
+     "part": "Candy",
+     "swatch": 123,
+     "hex": "#C8243A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Teal mug",
+     "hex": "#5FA5A0",
+     "swap": {}
+    },
+    {
+     "name": "Red mug",
+     "hex": "#C8243A",
+     "swap": {
+      "89": "#C8243A",
+      "123": "#2F5A3A"
+     }
+    },
+    {
+     "name": "Navy mug",
+     "hex": "#2B3A55",
+     "swap": {
+      "89": "#2B3A55",
+      "123": "#C8243A"
+     }
+    }
+   ]
+  },
+  {
    "id": "FD_CoconutDrink_01",
    "name": "Coconut drink",
    "type": "food/drinks/coconut",
@@ -121749,6 +123922,151 @@
      "swap": {
       "100": "#5A2E6B",
       "42": "#A8384C"
+     }
+    }
+   ]
+  },
+  {
+   "id": "FD_Matcha_01",
+   "name": "Matcha with a whisk",
+   "type": "food/drinks/matcha",
+   "tags": [
+    "black-bowl",
+    "bowl",
+    "clay-bowl",
+    "desk",
+    "food",
+    "green",
+    "japan",
+    "lunch",
+    "new",
+    "tea",
+    "whisk",
+    "white-bowl",
+    "world"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 996,
+   "size": [
+    0.199,
+    0.093,
+    0.135
+   ],
+   "glb": "models/FD_Matcha_01.glb",
+   "thumb": "thumbs/FD_Matcha_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Bowl",
+     "swatch": 79,
+     "hex": "#C0643A"
+    },
+    {
+     "part": "Sweet",
+     "swatch": 16,
+     "hex": "#EFB3AC"
+    },
+    {
+     "part": "Plate",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Clay bowl",
+     "hex": "#C0643A",
+     "swap": {}
+    },
+    {
+     "name": "Black bowl",
+     "hex": "#1B1B1E",
+     "swap": {
+      "79": "#1B1B1E",
+      "16": "#F2F2EE",
+      "20": "#8A2E2E"
+     }
+    },
+    {
+     "name": "White bowl",
+     "hex": "#EDEDE8",
+     "swap": {
+      "79": "#EDEDE8",
+      "16": "#7FA98A",
+      "20": "#56708F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "FD_MateGourd_01",
+   "name": "Mate in a gourd",
+   "type": "food/drinks/mate",
+   "tags": [
+    "argentina",
+    "black-leather",
+    "brown-gourd",
+    "carry",
+    "desk",
+    "food",
+    "gourd",
+    "hand",
+    "lunch",
+    "new",
+    "painted",
+    "straw",
+    "tea",
+    "uruguay",
+    "world"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 512,
+   "size": [
+    0.086,
+    0.172,
+    0.084
+   ],
+   "glb": "models/FD_MateGourd_01.glb",
+   "thumb": "thumbs/FD_MateGourd_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Gourd",
+     "swatch": 47,
+     "hex": "#6B3A28"
+    },
+    {
+     "part": "Band",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown gourd",
+     "hex": "#6B3A28",
+     "swap": {}
+    },
+    {
+     "name": "Black leather",
+     "hex": "#1B1B1E",
+     "swap": {
+      "47": "#1B1B1E",
+      "33": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Painted",
+     "hex": "#5FA5A0",
+     "swap": {
+      "47": "#5FA5A0",
+      "33": "#E0B83A"
      }
     }
    ]
@@ -122320,6 +124638,496 @@
    ]
   },
   {
+   "id": "FD_Bibimbap_01",
+   "name": "Bibimbap",
+   "type": "food/meals/bibimbap",
+   "tags": [
+    "bowl",
+    "brass-bowl",
+    "desk",
+    "egg",
+    "food",
+    "korea",
+    "lunch",
+    "new",
+    "rice",
+    "stone",
+    "stone-bowl",
+    "vegetables",
+    "white-bowl",
+    "world"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1156,
+   "size": [
+    0.214,
+    0.069,
+    0.177
+   ],
+   "glb": "models/FD_Bibimbap_01.glb",
+   "thumb": "thumbs/FD_Bibimbap_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Bowl",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Rice",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Stone bowl",
+     "hex": "#4A525A",
+     "swap": {}
+    },
+    {
+     "name": "Brass bowl",
+     "hex": "#D4AF37",
+     "swap": {
+      "3": "#D4AF37",
+      "68": "#F2F2EE"
+     }
+    },
+    {
+     "name": "White bowl",
+     "hex": "#F2F2EE",
+     "swap": {
+      "3": "#F2F2EE",
+      "68": "#D9CDB5"
+     }
+    }
+   ]
+  },
+  {
+   "id": "FD_Burrito_01",
+   "name": "Burrito",
+   "type": "food/meals/burrito",
+   "tags": [
+    "beans",
+    "carry",
+    "foil",
+    "food",
+    "hand",
+    "lunch",
+    "mexico",
+    "new",
+    "paper",
+    "world",
+    "wrap"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 812,
+   "size": [
+    0.058,
+    0.115,
+    0.058
+   ],
+   "glb": "models/FD_Burrito_01.glb",
+   "thumb": "thumbs/FD_Burrito_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Wrap",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Filling",
+     "swatch": 36,
+     "hex": "#4A3322"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Foil",
+     "hex": "#A9B4BC",
+     "swap": {}
+    },
+    {
+     "name": "Paper",
+     "hex": "#A9784A",
+     "swap": {
+      "2": "#A9784A",
+      "36": "#4A3322"
+     }
+    },
+    {
+     "name": "Beans",
+     "hex": "#A9B4BC",
+     "swap": {
+      "2": "#A9B4BC",
+      "36": "#6B3A28"
+     }
+    }
+   ]
+  },
+  {
+   "id": "FD_CheeseBoard_01",
+   "name": "Cheese board",
+   "type": "food/meals/cheese-board",
+   "tags": [
+    "cheese",
+    "crackers",
+    "dark-board",
+    "desk",
+    "figs",
+    "food",
+    "grapes",
+    "knife",
+    "light-board",
+    "lunch",
+    "new",
+    "party",
+    "slate",
+    "world"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1462,
+   "size": [
+    0.3,
+    0.057,
+    0.19
+   ],
+   "glb": "models/FD_CheeseBoard_01.glb",
+   "thumb": "thumbs/FD_CheeseBoard_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Board",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    },
+    {
+     "part": "Grapes and figs",
+     "swatch": 81,
+     "hex": "#6E4FA0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Dark board",
+     "hex": "#6B4A2E",
+     "swap": {}
+    },
+    {
+     "name": "Light board",
+     "hex": "#C9A06A",
+     "swap": {
+      "1": "#C9A06A",
+      "81": "#6E4FA0"
+     }
+    },
+    {
+     "name": "Slate",
+     "hex": "#4A525A",
+     "swap": {
+      "1": "#4A525A",
+      "81": "#8A2E2E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "FD_DumplingSteamer_01",
+   "name": "Steamed dumplings",
+   "type": "food/meals/dumplings",
+   "tags": [
+    "bamboo",
+    "china",
+    "dark-bamboo",
+    "desk",
+    "dim-sum",
+    "food",
+    "green-dish",
+    "lunch",
+    "new",
+    "sauce",
+    "steamer",
+    "world"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1544,
+   "size": [
+    0.247,
+    0.052,
+    0.184
+   ],
+   "glb": "models/FD_DumplingSteamer_01.glb",
+   "thumb": "thumbs/FD_DumplingSteamer_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Steamer",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Bands",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    },
+    {
+     "part": "Sauce dish",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Bamboo",
+     "hex": "#C9A06A",
+     "swap": {}
+    },
+    {
+     "name": "Dark bamboo",
+     "hex": "#6B4A2E",
+     "swap": {
+      "0": "#6B4A2E",
+      "35": "#9A5530",
+      "20": "#8A2E2E"
+     }
+    },
+    {
+     "name": "Green dish",
+     "hex": "#C9A06A",
+     "swap": {
+      "0": "#C9A06A",
+      "35": "#C49A5E",
+      "20": "#7FA98A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "FD_Injera_01",
+   "name": "Injera with stews",
+   "type": "food/meals/injera",
+   "tags": [
+    "dark-bread",
+    "desk",
+    "eritrea",
+    "ethiopia",
+    "flatbread",
+    "food",
+    "green-pattern",
+    "lunch",
+    "new",
+    "stew",
+    "straw-tray",
+    "tray",
+    "world"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1568,
+   "size": [
+    0.33,
+    0.049,
+    0.33
+   ],
+   "glb": "models/FD_Injera_01.glb",
+   "thumb": "thumbs/FD_Injera_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Tray",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    },
+    {
+     "part": "Pattern",
+     "swatch": 67,
+     "hex": "#A8553F"
+    },
+    {
+     "part": "Bread",
+     "swatch": 93,
+     "hex": "#D9CDB5"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Straw tray",
+     "hex": "#C49A5E",
+     "swap": {}
+    },
+    {
+     "name": "Green pattern",
+     "hex": "#D9B957",
+     "swap": {
+      "35": "#D9B957",
+      "67": "#2F5A3A",
+      "93": "#D9CDB5"
+     }
+    },
+    {
+     "name": "Dark bread",
+     "hex": "#C49A5E",
+     "swap": {
+      "35": "#C49A5E",
+      "67": "#2B3A55",
+      "93": "#7A5A44"
+     }
+    }
+   ]
+  },
+  {
+   "id": "FD_JollofRice_01",
+   "name": "Jollof rice",
+   "type": "food/meals/jollof",
+   "tags": [
+    "chicken",
+    "desk",
+    "food",
+    "ghana",
+    "green-plate",
+    "lunch",
+    "new",
+    "nigeria",
+    "plantain",
+    "rice",
+    "senegal",
+    "white-plate",
+    "world",
+    "yellow-plate"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1380,
+   "size": [
+    0.282,
+    0.043,
+    0.256
+   ],
+   "glb": "models/FD_JollofRice_01.glb",
+   "thumb": "thumbs/FD_JollofRice_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Plate",
+     "swatch": 59,
+     "hex": "#EDEDE8"
+    },
+    {
+     "part": "Rice",
+     "swatch": 79,
+     "hex": "#C0643A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White plate",
+     "hex": "#EDEDE8",
+     "swap": {}
+    },
+    {
+     "name": "Green plate",
+     "hex": "#7FA98A",
+     "swap": {
+      "59": "#7FA98A",
+      "79": "#C0643A"
+     }
+    },
+    {
+     "name": "Yellow plate",
+     "hex": "#E0B83A",
+     "swap": {
+      "59": "#E0B83A",
+      "79": "#B8443B"
+     }
+    }
+   ]
+  },
+  {
+   "id": "FD_Mezze_01",
+   "name": "Mezze plate",
+   "type": "food/meals/mezze",
+   "tags": [
+    "beet-hummus",
+    "desk",
+    "falafel",
+    "flatbread",
+    "food",
+    "hummus",
+    "lunch",
+    "new",
+    "olives",
+    "teal-plate",
+    "vegetarian",
+    "white-plate",
+    "world"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1276,
+   "size": [
+    0.29,
+    0.037,
+    0.287
+   ],
+   "glb": "models/FD_Mezze_01.glb",
+   "thumb": "thumbs/FD_Mezze_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Plate",
+     "swatch": 89,
+     "hex": "#5FA5A0"
+    },
+    {
+     "part": "Hummus",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Teal plate",
+     "hex": "#5FA5A0",
+     "swap": {}
+    },
+    {
+     "name": "White plate",
+     "hex": "#F2F2EE",
+     "swap": {
+      "89": "#F2F2EE",
+      "33": "#EBDDB5"
+     }
+    },
+    {
+     "name": "Beet hummus",
+     "hex": "#2B3A55",
+     "swap": {
+      "89": "#2B3A55",
+      "33": "#D9A0A8"
+     }
+    }
+   ]
+  },
+  {
    "id": "FD_NoodleBowl_01",
    "name": "Bowl of noodles",
    "type": "food/meals/noodles",
@@ -122397,6 +125205,285 @@
    ]
   },
   {
+   "id": "FD_Paella_01",
+   "name": "Paella",
+   "type": "food/meals/paella",
+   "tags": [
+    "black-pan",
+    "desk",
+    "food",
+    "lemon",
+    "lunch",
+    "mussels",
+    "new",
+    "pan",
+    "prawns",
+    "rice",
+    "spain",
+    "squid-ink",
+    "steel-pan",
+    "world"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1578,
+   "size": [
+    0.373,
+    0.043,
+    0.295
+   ],
+   "glb": "models/FD_Paella_01.glb",
+   "thumb": "thumbs/FD_Paella_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Pan",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Handles",
+     "swatch": 64,
+     "hex": "#9A3A38"
+    },
+    {
+     "part": "Rice",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Black pan",
+     "hex": "#4A525A",
+     "swap": {}
+    },
+    {
+     "name": "Steel pan",
+     "hex": "#A9B4BC",
+     "swap": {
+      "3": "#A9B4BC",
+      "64": "#A9B4BC",
+      "42": "#E0B83A"
+     }
+    },
+    {
+     "name": "Squid ink",
+     "hex": "#A9B4BC",
+     "swap": {
+      "3": "#A9B4BC",
+      "64": "#C8243A",
+      "42": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "FD_Onigiri_01",
+   "name": "Rice balls",
+   "type": "food/meals/rice-balls",
+   "tags": [
+    "blue-plate",
+    "brown-rice",
+    "desk",
+    "food",
+    "japan",
+    "lunch",
+    "new",
+    "onigiri",
+    "rice",
+    "seaweed",
+    "white-plate",
+    "world"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 420,
+   "size": [
+    0.248,
+    0.058,
+    0.104
+   ],
+   "glb": "models/FD_Onigiri_01.glb",
+   "thumb": "thumbs/FD_Onigiri_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Plate",
+     "swatch": 59,
+     "hex": "#EDEDE8"
+    },
+    {
+     "part": "Rice",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White plate",
+     "hex": "#EDEDE8",
+     "swap": {}
+    },
+    {
+     "name": "Blue plate",
+     "hex": "#2B3A55",
+     "swap": {
+      "59": "#2B3A55",
+      "68": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Brown rice",
+     "hex": "#7FA98A",
+     "swap": {
+      "59": "#7FA98A",
+      "68": "#D9CDB5"
+     }
+    }
+   ]
+  },
+  {
+   "id": "FD_Salad_01",
+   "name": "Salad bowl",
+   "type": "food/meals/salad",
+   "tags": [
+    "cucumber",
+    "desk",
+    "egg",
+    "food",
+    "greens",
+    "healthy",
+    "lunch",
+    "new",
+    "red-leaves",
+    "tomato",
+    "vegetarian",
+    "white-bowl",
+    "wooden-bowl",
+    "world"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1308,
+   "size": [
+    0.231,
+    0.081,
+    0.203
+   ],
+   "glb": "models/FD_Salad_01.glb",
+   "thumb": "thumbs/FD_Salad_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Bowl",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Dark leaves",
+     "swatch": 52,
+     "hex": "#2F5A3A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Wooden bowl",
+     "hex": "#C9A06A",
+     "swap": {}
+    },
+    {
+     "name": "White bowl",
+     "hex": "#EDEDE8",
+     "swap": {
+      "0": "#EDEDE8",
+      "52": "#2F5A3A"
+     }
+    },
+    {
+     "name": "Red leaves",
+     "hex": "#6B4A2E",
+     "swap": {
+      "0": "#6B4A2E",
+      "52": "#8A2E2E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "FD_Samosas_01",
+   "name": "Samosas",
+   "type": "food/meals/samosas",
+   "tags": [
+    "blue-plate",
+    "chutney",
+    "clay-plate",
+    "desk",
+    "food",
+    "fried",
+    "india",
+    "lunch",
+    "new",
+    "pastry",
+    "white-plate",
+    "world"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 588,
+   "size": [
+    0.22,
+    0.054,
+    0.217
+   ],
+   "glb": "models/FD_Samosas_01.glb",
+   "thumb": "thumbs/FD_Samosas_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Plate",
+     "swatch": 67,
+     "hex": "#A8553F"
+    },
+    {
+     "part": "Chutney",
+     "swatch": 52,
+     "hex": "#2F5A3A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Clay plate",
+     "hex": "#A8553F",
+     "swap": {}
+    },
+    {
+     "name": "Blue plate",
+     "hex": "#56708F",
+     "swap": {
+      "67": "#56708F",
+      "52": "#9A5A3A"
+     }
+    },
+    {
+     "name": "White plate",
+     "hex": "#EDEDE8",
+     "swap": {
+      "67": "#EDEDE8",
+      "52": "#2F5A3A"
+     }
+    }
+   ]
+  },
+  {
    "id": "FD_SpaceFood_01",
    "name": "Space meal",
    "type": "food/meals/space-meal",
@@ -122461,6 +125548,213 @@
      "swap": {
       "129": "#EDEDE8",
       "71": "#C8243A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "FD_Sushi_01",
+   "name": "Sushi",
+   "type": "food/meals/sushi",
+   "tags": [
+    "chopsticks",
+    "dark-board",
+    "desk",
+    "fish",
+    "food",
+    "japan",
+    "light-board",
+    "lunch",
+    "new",
+    "rice",
+    "rolls",
+    "salmon",
+    "slate-board",
+    "world"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1056,
+   "size": [
+    0.25,
+    0.044,
+    0.169
+   ],
+   "glb": "models/FD_Sushi_01.glb",
+   "thumb": "thumbs/FD_Sushi_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Board",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Chopsticks",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Light board",
+     "hex": "#C9A06A",
+     "swap": {}
+    },
+    {
+     "name": "Dark board",
+     "hex": "#6B4A2E",
+     "swap": {
+      "0": "#6B4A2E",
+      "1": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Slate board",
+     "hex": "#4A525A",
+     "swap": {
+      "0": "#4A525A",
+      "1": "#A9784A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "FD_Tacos_01",
+   "name": "Three tacos",
+   "type": "food/meals/tacos",
+   "tags": [
+    "beef",
+    "black-rack",
+    "desk",
+    "food",
+    "lime",
+    "lunch",
+    "mexico",
+    "new",
+    "red-rack",
+    "salsa",
+    "steel-rack",
+    "tortilla",
+    "world"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1326,
+   "size": [
+    0.227,
+    0.062,
+    0.128
+   ],
+   "glb": "models/FD_Tacos_01.glb",
+   "thumb": "thumbs/FD_Tacos_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Rack",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Meat",
+     "swatch": 36,
+     "hex": "#4A3322"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Steel rack",
+     "hex": "#A9B4BC",
+     "swap": {}
+    },
+    {
+     "name": "Red rack",
+     "hex": "#C8243A",
+     "swap": {
+      "2": "#C8243A",
+      "36": "#A9784A"
+     }
+    },
+    {
+     "name": "Black rack",
+     "hex": "#1B1B1E",
+     "swap": {
+      "2": "#1B1B1E",
+      "36": "#9A5A3A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "FD_Thali_01",
+   "name": "Thali",
+   "type": "food/meals/thali",
+   "tags": [
+    "brass",
+    "copper",
+    "curry",
+    "desk",
+    "flatbread",
+    "food",
+    "india",
+    "lentils",
+    "lunch",
+    "new",
+    "rice",
+    "steel",
+    "tray",
+    "vegetarian",
+    "world"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1592,
+   "size": [
+    0.3,
+    0.036,
+    0.3
+   ],
+   "glb": "models/FD_Thali_01.glb",
+   "thumb": "thumbs/FD_Thali_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Tray and bowls",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "First stew",
+     "swatch": 4,
+     "hex": "#9A5A3A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Steel",
+     "hex": "#A9B4BC",
+     "swap": {}
+    },
+    {
+     "name": "Brass",
+     "hex": "#D4AF37",
+     "swap": {
+      "2": "#D4AF37",
+      "4": "#9A5A3A"
+     }
+    },
+    {
+     "name": "Copper",
+     "hex": "#B06A3B",
+     "swap": {
+      "2": "#B06A3B",
+      "4": "#A8553F"
      }
     }
    ]
