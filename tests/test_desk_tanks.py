@@ -1,4 +1,4 @@
-"""The tanks with small animals (art/scripts/desk_tanks.py, docs/assets/briefs/desk-tanks.md): each fits on a desk, its animal is inside the glass, what
+"""The tanks with small animals (art/scripts/desk_tanks*.py, docs/assets/briefs/desk-tanks.md): each fits on a desk, its animal is inside the glass, what
 moves is named and hangs where it turns, and the front is free to look through (standard library only)."""
 import unittest
 
@@ -18,6 +18,24 @@ MOVES = {
     "GD_DragonTank_01": {"Body", "Head", "Tail"},
     "GD_SnakeTank_01": {"Head", "Tongue"},
     "GD_TarantulaTank_01": {"Body", "FrontLegs"},
+    "GD_AxolotlTank_01": {"Body", "Head", "Tail"},
+    "GD_SeahorseTank_01": {"Seahorse1", "Seahorse2"},
+    "GD_FrogTank_01": {"Body"},
+    "GD_ChameleonTank_01": {"Body", "Head", "Tail", "Eye_L", "Eye_R"},
+    "GD_IguanaTank_01": {"Body", "Head", "Tail"},
+    "GD_PythonTank_01": {"Head", "Tongue"},
+    "GD_TortoiseTank_01": {"Body", "Head"},
+    "GD_HermitCrabTank_01": {"Body", "Claws"},
+    "GD_ShrimpTank_01": {f"Shrimp{k}" for k in range(1, 5)},
+    "GD_NewtTank_01": {"Body", "Head", "Tail"},
+    "GD_DartFrogTank_01": {"Frog1", "Frog2"},
+    "GD_JumpingSpiderTank_01": {"Body", "FrontLegs"},
+    "GD_SnailTank_01": {"Body", "Feelers"},
+    "GD_StickInsectTank_01": {"Body"},
+    "GD_AntFarm_01": {f"Ant{k}" for k in range(1, 7)},
+    "GD_GerbilTank_01": {"Body", "Head", "Tail"},
+    "GD_MouseTank_01": {"Body", "Head", "Tail", "Wheel"},
+    "GD_BudgieCage_01": {"Body", "Head", "Swing"},
 }
 
 
@@ -90,8 +108,33 @@ class DeskTanks(unittest.TestCase):
             with self.subTest(name):
                 self.assertEqual(flicker(triangles(MODELS / f"{name}.glb")), [])
 
+    def test_a_shell_has_the_same_pattern_on_both_sides(self):
+        for name in ("GD_TurtleTank_01", "GD_BoxTurtleTank_01", "GD_TortoiseTank_01"):
+            with self.subTest(name):
+                origin, points = nodes(name)["Body"]
+                own = {tuple(round(c, 5) for c in p) for p in points}
+                sides = ({}, {})
+                for swatch, tri in triangles(MODELS / f"{name}.glb"):
+                    if all(tuple(round(c, 5) for c in p) in own for p in tri):
+                        half = sides[sum(p[2] for p in tri) / 3 > origin[2]]
+                        key = swatch, _faces_ahead(tri)
+                        half[key] = half.get(key, 0.0) + _area(tri)
+                self.assertEqual(set(sides[0]), set(sides[1]))
+                for swatch, area in sides[0].items():
+                    self.assertAlmostEqual(area, sides[1][swatch], delta=0.00004, msg=f"swatch {swatch}")
+
     def test_every_one_has_color_options(self):
         self.assertEqual(set(PAINTS_TANKS), set(ASSETS_TANKS))
+
+
+def _faces_ahead(tri):
+    u, v = ([b - a for a, b in zip(tri[0], tri[k])] for k in (1, 2))
+    return u[1] * v[2] - u[2] * v[1] > 0
+
+
+def _area(tri):
+    u, v = ([b - a for a, b in zip(tri[0], tri[k])] for k in (1, 2))
+    return sum((u[i] * v[j] - u[j] * v[i]) ** 2 for i, j in ((0, 1), (1, 2), (2, 0))) ** 0.5 / 2
 
 
 def _covers(tri, point):

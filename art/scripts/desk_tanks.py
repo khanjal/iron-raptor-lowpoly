@@ -55,6 +55,11 @@ def hide(p, path, wide, high, paint, n=8, flat=1.0):
             _outward(p, first(paint(i, k)), (here, ring[k], ring[(k + 1) % n]), toward)
 
 
+def mirrored(paint, side, n=8):
+    """The same paint for a limb on the other side: `hide` counts its sides the other way round there."""
+    return paint if side > 0 else lambda band, k: paint(band, n - 1 - k)
+
+
 def _patch(p, colour, corners, middle):
     """Four corners in one colour, or in (coat, spot): an eight-sided spot in the surface, clear of the edges, so that it does not follow the mesh."""
     if isinstance(colour, str):
@@ -335,7 +340,8 @@ def betta_tank():
 
 # ===== turtles ======================================================================================================
 def dome(p, at, half, up, rings, n=12):
-    """A turtle's upper shell, head to +X: rings of (height share, size share, paint(side)) from the rim up."""
+    """A turtle's upper shell, head to +X: rings of (height share, size share, paint(side)) from the rim up. Sides count from the
+    head back on both halves, so the pattern mirrors."""
     x, y, z = at
     loops = []
     for share, grow, _paint in rings:
@@ -344,12 +350,12 @@ def dome(p, at, half, up, rings, n=12):
     for i, (a, b) in enumerate(zip(loops, loops[1:])):
         for k in range(n):
             m = (k + 1) % n
-            colour = rings[i][2](k)
+            colour = rings[i][2](min(k, n - 1 - k))
             _outward(p, colour, (a[k], a[m], b[m]), middle)
             _outward(p, colour, (a[k], b[m], b[k]), middle)
     top, peak = loops[-1], Vector((x, y, z + up))
     for k in range(n):
-        _outward(p, rings[-1][2](k), (top[k], top[(k + 1) % n], peak), middle)
+        _outward(p, rings[-1][2](min(k, n - 1 - k)), (top[k], top[(k + 1) % n], peak), middle)
     return loops[0]
 
 
@@ -460,7 +466,7 @@ def box_turtle_tank():
         for side in (1, -1):
             for sx, forward in ((0.032, 1), (-0.034, -1)):
                 hide(p, [(x + sx, y + side * 0.026, z - 0.002), (x + sx + forward * 0.008, y + side * 0.039, z - 0.008), (x + sx + forward * 0.013, y + side * 0.042, bed + 0.0005)],
-                     [0.0085, 0.0085, 0.0075], [0.008, 0.0075, 0.007], lambda band, k: mark if k in (0, 3, 6) and band == 1 else skin)
+                     [0.0085, 0.0085, 0.0075], [0.008, 0.0075, 0.007], mirrored(lambda band, k: mark if k in (0, 3, 6) and band == 1 else skin, side))
         lib.sweep(p, skin, [(x - 0.050, y, z - 0.003), (x - 0.066, y, z - 0.010)], [0.004, 0.0008], n=5)
     with p.part(HEAD, pivot=(x + 0.040, y, z + 0.004), kind="hinge", axis="z", limit=30, on=BODY):
         face = lambda band, side: mark if (side in (2, 5) and band >= 1) or side in (3, 4) else skin  # noqa: E731
