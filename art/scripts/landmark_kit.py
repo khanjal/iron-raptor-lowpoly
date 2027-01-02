@@ -5,7 +5,7 @@ a hand's breadth in front. A pane may stand for two or three floors on a tower s
 behind it, or the two flicker in the distance: NEAR as a rule, FAR on the walls of towers that are seen across a city.
 """
 
-from math import cos, pi, sin
+from math import acos, cos, pi, sin
 
 import facade_kit as kit
 import fresh_inlay as inlay
@@ -172,3 +172,60 @@ def turret(p, wall, cap_colour, at, up, r, tall, n=8):
     low, high = up
     lib.lathe(p, wall, [(low, r), (high, r)], centre=at, n=n, phase=pi / n)
     lib.lathe(p, cap_colour, [(high - 0.05, r * 1.18), (high + 0.35, r * 1.18), (high + tall, 0.0)], centre=at, n=n, phase=pi / n)
+
+
+def drum(p, colour, at, r, up, n, pane, share=0.5, gap=NEAR, post=0.3):
+    """The round wall under a dome: n flat sides with a pane of the height range `pane` in each, and a post on every corner."""
+    block = Block(p, circle(r, n, *at))
+    for side in block.sides:
+        side.wall(colour, *up)
+        side.pane((side.wide * (1 - share) / 2, side.wide * (1 + share) / 2), pane, gap)
+    if post:
+        ribs(p, colour, (block.points, block.points), up, post * 1.2, post)
+    return block
+
+
+def dome(p, colour, at, z, r, tall, n, full=0.6, steps=6, tip=0.12):
+    """A dome of n flat sides over radius r; `full` below 1 makes it bulge like an egg, and it ends in a flat of `tip` times r for a lantern."""
+    last = acos(tip ** (1 / full))
+    rings = [(z + tall * sin(last * k / steps) / sin(last), r * cos(last * k / steps) ** full) for k in range(steps + 1)]
+    lib.lathe(p, colour, rings, centre=at, n=n, phase=pi / n)
+    return rings
+
+
+def dome_ribs(p, colour, at, rings, n, wide=0.5, out=0.3):
+    """n bands that run up over a dome made by `dome`, on its corners."""
+    x, y = at
+    for k in range(n):
+        a = 2 * pi * (k + 0.5) / n
+        ux, uy = cos(a), sin(a)
+        strips = []
+        for z, r in rings:
+            strips.append([(x + ux * (r + e) - uy * s * wide, y + uy * (r + e) + ux * s * wide, z) for s, e in ((-1, -0.2), (-1, out), (1, out), (1, -0.2))])
+        lib.skin(p, colour, strips)
+
+
+def mansard(block, colour, z, rise, run, top=None):
+    """A steep roof over a Block with a flat top."""
+    block.ring(colour, [(0.0, z), (-run, z + rise)])
+    block.lid(top or colour, z + rise, -run)
+
+
+def arc_lid(block, colour, z, n, out=0.0):
+    """The flat roof of a Block whose first n sides are an arc: cut across into n strips, because one face with a hollow edge does not fill well.
+    The back is either one straight line or an arc of n strips too; any other back would be cut straight across."""
+    loop = [Vector(q) for q in block.loop(out, z)]
+    front, rest = loop[:n + 1], loop[n + 1:][::-1]
+    if len(rest) != n + 1:                                                   # a straight back: points spread along it
+        a, b = rest[0], rest[-1]
+        rest = [a + (b - a) * k / n for k in range(n + 1)]
+    for k in range(n):
+        inlay.face(block.p, colour, [front[k], front[k + 1], rest[k + 1], rest[k]])
+
+
+def arch_wall(p, colour, half, up, arch, depth, plane="y"):
+    """A solid slab from -half to half with a half-round arch cut out of its foot: `arch` = (half width), its spring at up[0]. Pulled through `depth`
+    along the axis `plane`."""
+    low, high = up
+    cut = [(arch * cos(pi * k / 10), low + arch * sin(pi * k / 10)) for k in range(11)]
+    lib.prism(p, colour, [(half, low), (half, high), (-half, high), (-half, low), *cut[::-1]], *depth, plane=plane)

@@ -1,0 +1,41 @@
+{
+ "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
+ "id": "GD_IguanaTank_01",
+ "space": "blender",
+ "parts": {
+  "Body": {
+   "kind": "slide",
+   "axis": "z",
+   "pivot": [
+    0.0466,
+    -0.0081,
+    0.1173
+   ],
+   "limit": 0.003,
+   "rest": 0.0
+  },
+  "Tail": {
+   "kind": "hinge",
+   "axis": "z",
+   "pivot": [
+    -0.0021,
+    -0.0072,
+    0.1178
+   ],
+   "limit": 2,
+   "rest": 0.0
+  },
+  "Head": {
+   "kind": "hinge",
+   "axis": "z",
+   "pivot": [
+    0.0936,
+    -0.0089,
+    0.1415
+   ],
+   "limit": 20,
+   "rest": 0.0
+  }
+ },
+ "slots": {}
+}

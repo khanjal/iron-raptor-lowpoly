@@ -44113,6 +44113,890 @@
    ]
   },
   {
+   "id": "GB_RiverWheel_01",
+   "name": "White river wheel",
+   "type": "building/london/attraction",
+   "tags": [
+    "as-built",
+    "building",
+    "cabins",
+    "city",
+    "dark",
+    "england",
+    "europe",
+    "exterior",
+    "ferris",
+    "gray",
+    "grey",
+    "landmark",
+    "lights",
+    "london",
+    "new",
+    "observation",
+    "ride",
+    "river",
+    "shell",
+    "wheel"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 3918,
+   "size": [
+    118.792,
+    134.396,
+    37.2
+   ],
+   "glb": "models/GB_RiverWheel_01.glb",
+   "thumb": "thumbs/GB_RiverWheel_01.png",
+   "parts": {
+    "Wheel_Front": {
+     "kind": "spin",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.0,
+      75.0,
+      -0.0
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front wheel",
+     "short": "Front",
+     "group": "Wheels"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GB_RiverWheel_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#F2F2EE",
+     "swap": {}
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "68": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Dark",
+     "hex": "#5C6066",
+     "swap": {
+      "68": "#5C6066"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_BlindWallBank_01",
+   "name": "Bank behind a blind wall",
+   "type": "building/london/bank",
+   "tags": [
+    "1930s",
+    "as-built",
+    "building",
+    "city",
+    "columns",
+    "england",
+    "europe",
+    "exterior",
+    "gray",
+    "grey",
+    "landmark",
+    "london",
+    "new",
+    "shell",
+    "stone",
+    "white",
+    "windowless"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 3251,
+   "size": [
+    110.8,
+    27.0,
+    103.5
+   ],
+   "glb": "models/GB_BlindWallBank_01.glb",
+   "thumb": "thumbs/GB_BlindWallBank_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 62,
+     "hex": "#E6DFCF"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#E6DFCF",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "62": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "62": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_EightColumnHall_01",
+   "name": "Stone hall with eight columns",
+   "type": "building/london/bank",
+   "tags": [
+    "1840s",
+    "as-built",
+    "building",
+    "city",
+    "clock",
+    "england",
+    "europe",
+    "exchange",
+    "exterior",
+    "gray",
+    "grey",
+    "landmark",
+    "london",
+    "new",
+    "portico",
+    "shell",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1831,
+   "size": [
+    54.893,
+    46.0,
+    95.7
+   ],
+   "glb": "models/GB_EightColumnHall_01.glb",
+   "thumb": "thumbs/GB_EightColumnHall_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 62,
+     "hex": "#E6DFCF"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#E6DFCF",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "62": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "62": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_CastleWallTower_01",
+   "name": "Round castle wall tower",
+   "type": "building/london/castle",
+   "tags": [
+    "as-built",
+    "battlements",
+    "building",
+    "city",
+    "england",
+    "europe",
+    "exterior",
+    "fortress",
+    "gray",
+    "grey",
+    "landmark",
+    "london",
+    "medieval",
+    "new",
+    "shell",
+    "tan"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 632,
+   "size": [
+    12.226,
+    14.71,
+    12.179
+   ],
+   "glb": "models/GB_CastleWallTower_01.glb",
+   "thumb": "thumbs/GB_CastleWallTower_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#E6E2D6",
+     "swap": {}
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "6": "#B79A6A"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "6": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_CastleWall_01",
+   "name": "Castle wall, straight",
+   "type": "building/london/castle",
+   "tags": [
+    "as-built",
+    "battlements",
+    "building",
+    "city",
+    "england",
+    "europe",
+    "exterior",
+    "fortress",
+    "gray",
+    "grey",
+    "landmark",
+    "london",
+    "medieval",
+    "new",
+    "repeats",
+    "shell",
+    "tan"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 466,
+   "size": [
+    40.0,
+    9.1,
+    4.0
+   ],
+   "glb": "models/GB_CastleWall_01.glb",
+   "thumb": "thumbs/GB_CastleWall_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#E6E2D6",
+     "swap": {}
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "6": "#B79A6A"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "6": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_WhiteKeep_01",
+   "name": "Castle keep with four turrets",
+   "type": "building/london/castle",
+   "tags": [
+    "as-built",
+    "building",
+    "city",
+    "england",
+    "europe",
+    "exterior",
+    "fortress",
+    "gray",
+    "grey",
+    "landmark",
+    "london",
+    "medieval",
+    "new",
+    "norman",
+    "river",
+    "shell",
+    "tan",
+    "tower"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2861,
+   "size": [
+    38.684,
+    38.6,
+    35.997
+   ],
+   "glb": "models/GB_WhiteKeep_01.glb",
+   "thumb": "thumbs/GB_WhiteKeep_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#E6E2D6",
+     "swap": {}
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "6": "#B79A6A"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "6": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_ColumnDomeCathedral_01",
+   "name": "Cathedral with dome on columns",
+   "type": "building/london/church",
+   "tags": [
+    "1700s",
+    "as-built",
+    "baroque",
+    "building",
+    "city",
+    "dome",
+    "england",
+    "europe",
+    "exterior",
+    "gray",
+    "grey",
+    "landmark",
+    "london",
+    "new",
+    "shell",
+    "towers",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 4976,
+   "size": [
+    93.2,
+    111.0,
+    164.289
+   ],
+   "glb": "models/GB_ColumnDomeCathedral_01.glb",
+   "thumb": "thumbs/GB_ColumnDomeCathedral_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 62,
+     "hex": "#E6DFCF"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#E6DFCF",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "62": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "62": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_RiverOffices_01",
+   "name": "Riverside offices with curved middle",
+   "type": "building/london/government",
+   "tags": [
+    "1920s",
+    "as-built",
+    "building",
+    "city",
+    "columns",
+    "england",
+    "europe",
+    "exterior",
+    "gray",
+    "grey",
+    "landmark",
+    "london",
+    "new",
+    "offices",
+    "river",
+    "shell",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 3242,
+   "size": [
+    213.0,
+    54.0,
+    41.0
+   ],
+   "glb": "models/GB_RiverOffices_01.glb",
+   "thumb": "thumbs/GB_RiverOffices_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 62,
+     "hex": "#E6DFCF"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#E6DFCF",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "62": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "62": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_QuadrantCorner_01",
+   "name": "Curved shops with columns",
+   "type": "building/london/offices",
+   "tags": [
+    "1920s",
+    "arches",
+    "as-built",
+    "building",
+    "city",
+    "cream",
+    "crossing",
+    "england",
+    "europe",
+    "exterior",
+    "gray",
+    "grey",
+    "landmark",
+    "london",
+    "new",
+    "shell",
+    "shops",
+    "slate",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1637,
+   "size": [
+    46.383,
+    28.2,
+    18.532
+   ],
+   "glb": "models/GB_QuadrantCorner_01.glb",
+   "thumb": "thumbs/GB_QuadrantCorner_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 62,
+     "hex": "#E6DFCF"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#E6DFCF",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "62": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Cream",
+     "hex": "#E9DCC0",
+     "swap": {
+      "62": "#E9DCC0"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "62": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_SignCorner_01",
+   "name": "Round corner with blank signs",
+   "type": "building/london/offices",
+   "tags": [
+    "advertising",
+    "as-built",
+    "building",
+    "city",
+    "crossing",
+    "england",
+    "europe",
+    "exterior",
+    "gray",
+    "grey",
+    "landmark",
+    "london",
+    "new",
+    "panels",
+    "screens",
+    "shell",
+    "shops",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 870,
+   "size": [
+    45.482,
+    27.2,
+    34.382
+   ],
+   "glb": "models/GB_SignCorner_01.glb",
+   "thumb": "thumbs/GB_SignCorner_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 62,
+     "hex": "#E6DFCF"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#E6DFCF",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "62": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "62": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_GothicRiverWing_01",
+   "name": "Gothic palace wing, repeats",
+   "type": "building/london/palace",
+   "tags": [
+    "as-built",
+    "building",
+    "city",
+    "england",
+    "europe",
+    "exterior",
+    "gothic",
+    "gray",
+    "grey",
+    "landmark",
+    "london",
+    "new",
+    "parliament",
+    "pinnacles",
+    "river",
+    "shell",
+    "tan",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1728,
+   "size": [
+    60.96,
+    37.0,
+    36.4
+   ],
+   "glb": "models/GB_GothicRiverWing_01.glb",
+   "thumb": "thumbs/GB_GothicRiverWing_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 60,
+     "hex": "#D9C9A8"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#D9C9A8",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "60": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "60": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "60": "#B79A6A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_GothicSquareTower_01",
+   "name": "Tall square Gothic tower",
+   "type": "building/london/palace",
+   "tags": [
+    "as-built",
+    "building",
+    "city",
+    "england",
+    "europe",
+    "exterior",
+    "gothic",
+    "gray",
+    "grey",
+    "landmark",
+    "london",
+    "new",
+    "parliament",
+    "river",
+    "shell",
+    "tan",
+    "turrets",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2040,
+   "size": [
+    24.8,
+    98.0,
+    24.8
+   ],
+   "glb": "models/GB_GothicSquareTower_01.glb",
+   "thumb": "thumbs/GB_GothicSquareTower_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 60,
+     "hex": "#D9C9A8"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#D9C9A8",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "60": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "60": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "60": "#B79A6A"
+     }
+    }
+   ]
+  },
+  {
    "id": "GB_CornerPub_01",
    "name": "Corner pub",
    "type": "building/london/pub",
@@ -44414,6 +45298,85 @@
    ]
   },
   {
+   "id": "GB_ColumnTheater_01",
+   "name": "Corner theater with columns",
+   "type": "building/london/theater",
+   "tags": [
+    "1880s",
+    "arch",
+    "as-built",
+    "building",
+    "city",
+    "cream",
+    "crossing",
+    "england",
+    "europe",
+    "exterior",
+    "gray",
+    "grey",
+    "landmark",
+    "london",
+    "new",
+    "playhouse",
+    "shell",
+    "urns",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2069,
+   "size": [
+    41.4,
+    22.2,
+    31.9
+   ],
+   "glb": "models/GB_ColumnTheater_01.glb",
+   "thumb": "thumbs/GB_ColumnTheater_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 62,
+     "hex": "#E6DFCF"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#E6DFCF",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "62": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Cream",
+     "hex": "#E9DCC0",
+     "swap": {
+      "62": "#E9DCC0"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "62": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
    "id": "GB_LondonGlassTower_01",
    "name": "Leaning glass office tower",
    "type": "building/london/tower",
@@ -44478,6 +45441,84 @@
      "hex": "#5C6066",
      "swap": {
       "6": "#5C6066"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_TwelveSideTower_01",
+   "name": "Rounded twelve-sided tower",
+   "type": "building/london/tower",
+   "tags": [
+    "as-built",
+    "building",
+    "city",
+    "dark",
+    "england",
+    "europe",
+    "exterior",
+    "gray",
+    "green",
+    "grey",
+    "landmark",
+    "london",
+    "modern",
+    "new",
+    "office",
+    "shell",
+    "skyscraper",
+    "twelve-sided"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2974,
+   "size": [
+    54.16,
+    180.0,
+    54.16
+   ],
+   "glb": "models/GB_TwelveSideTower_01.glb",
+   "thumb": "thumbs/GB_TwelveSideTower_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 63,
+     "hex": "#56708F"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#56708F",
+     "swap": {}
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "63": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Dark",
+     "hex": "#5C6066",
+     "swap": {
+      "63": "#5C6066"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#A8BDA0",
+     "swap": {
+      "63": "#A8BDA0"
      }
     }
    ]
@@ -46910,6 +47951,289 @@
    ]
   },
   {
+   "id": "GB_GoldRibChurch_01",
+   "name": "Church with gold-ribbed dome",
+   "type": "building/paris/church",
+   "tags": [
+    "1700s",
+    "as-built",
+    "baroque",
+    "building",
+    "city",
+    "columns",
+    "cream",
+    "dome",
+    "europe",
+    "exterior",
+    "france",
+    "gold",
+    "landmark",
+    "new",
+    "paris",
+    "shell",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2084,
+   "size": [
+    54.6,
+    107.0,
+    58.1
+   ],
+   "glb": "models/GB_GoldRibChurch_01.glb",
+   "thumb": "thumbs/GB_GoldRibChurch_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 62,
+     "hex": "#E6DFCF"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#E6DFCF",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "62": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Cream",
+     "hex": "#E9DCC0",
+     "swap": {
+      "62": "#E9DCC0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_HillBasilica_01",
+   "name": "White church with pointed domes",
+   "type": "building/paris/church",
+   "tags": [
+    "1900s",
+    "as-built",
+    "basilica",
+    "bell-tower",
+    "building",
+    "city",
+    "cream",
+    "domes",
+    "europe",
+    "exterior",
+    "france",
+    "gray",
+    "grey",
+    "hill",
+    "landmark",
+    "new",
+    "paris",
+    "shell"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2567,
+   "size": [
+    37.8,
+    84.0,
+    87.35
+   ],
+   "glb": "models/GB_HillBasilica_01.glb",
+   "thumb": "thumbs/GB_HillBasilica_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#F2F2EE",
+     "swap": {}
+    },
+    {
+     "name": "Cream",
+     "hex": "#E9DCC0",
+     "swap": {
+      "68": "#E9DCC0"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "68": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_SpireChapel_01",
+   "name": "Slim Gothic chapel",
+   "type": "building/paris/church",
+   "tags": [
+    "as-built",
+    "building",
+    "chapel",
+    "city",
+    "europe",
+    "exterior",
+    "france",
+    "gothic",
+    "gray",
+    "grey",
+    "landmark",
+    "medieval",
+    "new",
+    "paris",
+    "shell",
+    "spire",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 787,
+   "size": [
+    16.8,
+    75.0,
+    33.962
+   ],
+   "glb": "models/GB_SpireChapel_01.glb",
+   "thumb": "thumbs/GB_SpireChapel_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 62,
+     "hex": "#E6DFCF"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#E6DFCF",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "62": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "62": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_TwinTowerCathedral_01",
+   "name": "Cathedral with two towers",
+   "type": "building/paris/church",
+   "tags": [
+    "as-built",
+    "building",
+    "cathedral",
+    "city",
+    "europe",
+    "exterior",
+    "france",
+    "gothic",
+    "gray",
+    "grey",
+    "island",
+    "landmark",
+    "medieval",
+    "new",
+    "paris",
+    "rose-window",
+    "shell",
+    "spire",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2501,
+   "size": [
+    50.2,
+    96.0,
+    128.486
+   ],
+   "glb": "models/GB_TwinTowerCathedral_01.glb",
+   "thumb": "thumbs/GB_TwinTowerCathedral_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 62,
+     "hex": "#E6DFCF"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#E6DFCF",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "62": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "62": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
    "id": "GB_OldParisHouse_01",
    "name": "Old plaster house with shutters",
    "type": "building/paris/house",
@@ -46982,6 +48306,432 @@
      "hex": "#E3CF8A",
      "swap": {
       "108": "#E3CF8A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_TriumphArch_01",
+   "name": "Large stone triumphal arch",
+   "type": "building/paris/monument",
+   "tags": [
+    "1830s",
+    "arch",
+    "as-built",
+    "avenue",
+    "building",
+    "city",
+    "europe",
+    "exterior",
+    "france",
+    "gray",
+    "grey",
+    "landmark",
+    "new",
+    "paris",
+    "shell",
+    "square",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 796,
+   "size": [
+    48.4,
+    49.5,
+    25.8
+   ],
+   "glb": "models/GB_TriumphArch_01.glb",
+   "thumb": "thumbs/GB_TriumphArch_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 62,
+     "hex": "#E6DFCF"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#E6DFCF",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "62": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "62": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_CurvedWing_01",
+   "name": "Curved museum wing",
+   "type": "building/paris/museum",
+   "tags": [
+    "1930s",
+    "as-built",
+    "building",
+    "city",
+    "europe",
+    "exterior",
+    "france",
+    "garden",
+    "gray",
+    "grey",
+    "landmark",
+    "museum",
+    "new",
+    "paris",
+    "shell",
+    "terrace",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1462,
+   "size": [
+    95.7,
+    25.9,
+    30.257
+   ],
+   "glb": "models/GB_CurvedWing_01.glb",
+   "thumb": "thumbs/GB_CurvedWing_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 62,
+     "hex": "#E6DFCF"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#E6DFCF",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "62": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "62": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_IslandPalace_01",
+   "name": "Riverside palace with round towers",
+   "type": "building/paris/palace",
+   "tags": [
+    "as-built",
+    "building",
+    "city",
+    "clock",
+    "europe",
+    "exterior",
+    "france",
+    "gray",
+    "grey",
+    "island",
+    "landmark",
+    "medieval",
+    "new",
+    "paris",
+    "river",
+    "shell",
+    "slate",
+    "towers",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1477,
+   "size": [
+    118.53,
+    43.0,
+    39.756
+   ],
+   "glb": "models/GB_IslandPalace_01.glb",
+   "thumb": "thumbs/GB_IslandPalace_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 62,
+     "hex": "#E6DFCF"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#E6DFCF",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "62": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "62": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_PalaceWing_01",
+   "name": "Long palace wing",
+   "type": "building/paris/palace",
+   "tags": [
+    "1600s",
+    "as-built",
+    "building",
+    "city",
+    "europe",
+    "exterior",
+    "france",
+    "landmark",
+    "museum",
+    "new",
+    "palace",
+    "paris",
+    "river",
+    "shell",
+    "slate",
+    "tan",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2210,
+   "size": [
+    182.2,
+    32.0,
+    21.2
+   ],
+   "glb": "models/GB_PalaceWing_01.glb",
+   "thumb": "thumbs/GB_PalaceWing_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#E6E2D6",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "6": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "6": "#B79A6A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_GlassStore_01",
+   "name": "Department store with glass domes",
+   "type": "building/paris/store",
+   "tags": [
+    "1900s",
+    "art-nouveau",
+    "as-built",
+    "building",
+    "city",
+    "dark",
+    "department-store",
+    "europe",
+    "exterior",
+    "france",
+    "glass",
+    "iron",
+    "landmark",
+    "new",
+    "paris",
+    "shell",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 3380,
+   "size": [
+    64.487,
+    34.8,
+    54.487
+   ],
+   "glb": "models/GB_GlassStore_01.glb",
+   "thumb": "thumbs/GB_GlassStore_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 76,
+     "hex": "#2E6A4A"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#2E6A4A",
+     "swap": {}
+    },
+    {
+     "name": "Dark",
+     "hex": "#5C6066",
+     "swap": {
+      "76": "#5C6066"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "76": "#F2F2EE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_OperaPalace_01",
+   "name": "Opera house with copper domes",
+   "type": "building/paris/theater",
+   "tags": [
+    "1870s",
+    "as-built",
+    "building",
+    "city",
+    "columns",
+    "cream",
+    "europe",
+    "exterior",
+    "france",
+    "gold",
+    "gray",
+    "grey",
+    "landmark",
+    "new",
+    "opera",
+    "palace",
+    "paris",
+    "shell",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 3398,
+   "size": [
+    72.4,
+    55.9,
+    156.1
+   ],
+   "glb": "models/GB_OperaPalace_01.glb",
+   "thumb": "thumbs/GB_OperaPalace_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 62,
+     "hex": "#E6DFCF"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#E6DFCF",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "62": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Cream",
+     "hex": "#E9DCC0",
+     "swap": {
+      "62": "#E9DCC0"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "62": "#B8BBBE"
      }
     }
    ]
@@ -48562,6 +50312,76 @@
    ]
   },
   {
+   "id": "GB_PaleLatticeTower_01",
+   "name": "Very tall white lattice tower",
+   "type": "building/tokyo/attraction-tower",
+   "tags": [
+    "as-built",
+    "asia",
+    "blue",
+    "broadcast",
+    "building",
+    "city",
+    "decks",
+    "exterior",
+    "gray",
+    "grey",
+    "japan",
+    "landmark",
+    "new",
+    "shell",
+    "skyline",
+    "steel",
+    "tokyo"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 4288,
+   "size": [
+    65.69,
+    634.0,
+    73.889
+   ],
+   "glb": "models/GB_PaleLatticeTower_01.glb",
+   "thumb": "thumbs/GB_PaleLatticeTower_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 104,
+     "hex": "#F0EFE8"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#F0EFE8",
+     "swap": {}
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "104": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#8FAEC4",
+     "swap": {
+      "104": "#8FAEC4"
+     }
+    }
+   ]
+  },
+  {
    "id": "GB_CornerKonbini_01",
    "name": "Convenience store with flats above",
    "type": "building/tokyo/convenience-store",
@@ -48780,6 +50600,920 @@
      "hex": "#B79A6A",
      "swap": {
       "58": "#B79A6A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_BrickStationDome_01",
+   "name": "Brick station, domed end",
+   "type": "building/tokyo/station",
+   "tags": [
+    "1910s",
+    "as-built",
+    "asia",
+    "brick",
+    "brown",
+    "building",
+    "city",
+    "dome",
+    "exterior",
+    "japan",
+    "landmark",
+    "new",
+    "railway",
+    "red",
+    "shell",
+    "slate",
+    "tan",
+    "tokyo"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1270,
+   "size": [
+    40.7,
+    37.0,
+    24.712
+   ],
+   "glb": "models/GB_BrickStationDome_01.glb",
+   "thumb": "thumbs/GB_BrickStationDome_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 67,
+     "hex": "#A8553F"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#A8553F",
+     "swap": {}
+    },
+    {
+     "name": "Brown",
+     "hex": "#7A5A44",
+     "swap": {
+      "67": "#7A5A44"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "67": "#B79A6A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_BrickStationMiddle_01",
+   "name": "Brick station, middle",
+   "type": "building/tokyo/station",
+   "tags": [
+    "1910s",
+    "as-built",
+    "asia",
+    "brick",
+    "brown",
+    "building",
+    "city",
+    "exterior",
+    "japan",
+    "landmark",
+    "new",
+    "railway",
+    "red",
+    "shell",
+    "slate",
+    "tan",
+    "tokyo"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1072,
+   "size": [
+    55.0,
+    28.4,
+    24.92
+   ],
+   "glb": "models/GB_BrickStationMiddle_01.glb",
+   "thumb": "thumbs/GB_BrickStationMiddle_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 67,
+     "hex": "#A8553F"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#A8553F",
+     "swap": {}
+    },
+    {
+     "name": "Brown",
+     "hex": "#7A5A44",
+     "swap": {
+      "67": "#7A5A44"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "67": "#B79A6A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_BrickStationWing_01",
+   "name": "Brick station, wing, repeats",
+   "type": "building/tokyo/station",
+   "tags": [
+    "1910s",
+    "as-built",
+    "asia",
+    "brick",
+    "brown",
+    "building",
+    "city",
+    "exterior",
+    "japan",
+    "landmark",
+    "new",
+    "railway",
+    "red",
+    "shell",
+    "slate",
+    "tan",
+    "tokyo"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 846,
+   "size": [
+    50.0,
+    21.6,
+    19.7
+   ],
+   "glb": "models/GB_BrickStationWing_01.glb",
+   "thumb": "thumbs/GB_BrickStationWing_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 67,
+     "hex": "#A8553F"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#A8553F",
+     "swap": {}
+    },
+    {
+     "name": "Brown",
+     "hex": "#7A5A44",
+     "swap": {
+      "67": "#7A5A44"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "67": "#B79A6A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_StationStore_01",
+   "name": "Station with department store",
+   "type": "building/tokyo/station",
+   "tags": [
+    "as-built",
+    "asia",
+    "building",
+    "city",
+    "crossing",
+    "exterior",
+    "gray",
+    "grey",
+    "japan",
+    "landmark",
+    "new",
+    "railway",
+    "shell",
+    "shopping",
+    "tan",
+    "tokyo"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1410,
+   "size": [
+    81.2,
+    45.0,
+    44.8
+   ],
+   "glb": "models/GB_StationStore_01.glb",
+   "thumb": "thumbs/GB_StationStore_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#E6E2D6",
+     "swap": {}
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "6": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "6": "#B79A6A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_ClockTurretStore_01",
+   "name": "Stone store with clock turret",
+   "type": "building/tokyo/store",
+   "tags": [
+    "1930s",
+    "as-built",
+    "asia",
+    "building",
+    "city",
+    "clock",
+    "corner",
+    "department-store",
+    "exterior",
+    "gray",
+    "grey",
+    "japan",
+    "landmark",
+    "new",
+    "shell",
+    "tokyo",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1908,
+   "size": [
+    32.0,
+    40.0,
+    32.0
+   ],
+   "glb": "models/GB_ClockTurretStore_01.glb",
+   "thumb": "thumbs/GB_ClockTurretStore_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 62,
+     "hex": "#E6DFCF"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#E6DFCF",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "62": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "62": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_LitFloorBlock_01",
+   "name": "Glass block with lit floors",
+   "type": "building/tokyo/store",
+   "tags": [
+    "as-built",
+    "asia",
+    "building",
+    "city",
+    "dark",
+    "exterior",
+    "japan",
+    "landmark",
+    "lights",
+    "modern",
+    "new",
+    "shell",
+    "shopping",
+    "stair",
+    "tokyo",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 944,
+   "size": [
+    25.577,
+    56.0,
+    25.577
+   ],
+   "glb": "models/GB_LitFloorBlock_01.glb",
+   "thumb": "thumbs/GB_LitFloorBlock_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#B8BBBE",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "129": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Dark",
+     "hex": "#5C6066",
+     "swap": {
+      "129": "#5C6066"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_PierStore_01",
+   "name": "Department store with white piers",
+   "type": "building/tokyo/store",
+   "tags": [
+    "as-built",
+    "asia",
+    "building",
+    "city",
+    "corner",
+    "department-store",
+    "exterior",
+    "glass",
+    "gray",
+    "grey",
+    "japan",
+    "landmark",
+    "new",
+    "round",
+    "shell",
+    "tan",
+    "tokyo"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2056,
+   "size": [
+    48.0,
+    50.0,
+    43.0
+   ],
+   "glb": "models/GB_PierStore_01.glb",
+   "thumb": "thumbs/GB_PierStore_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#E6E2D6",
+     "swap": {}
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "6": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "6": "#B79A6A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_RoundFashionTower_01",
+   "name": "Fashion store with round tower",
+   "type": "building/tokyo/store",
+   "tags": [
+    "as-built",
+    "asia",
+    "building",
+    "city",
+    "crossing",
+    "dark",
+    "exterior",
+    "fork",
+    "gray",
+    "grey",
+    "japan",
+    "landmark",
+    "new",
+    "panels",
+    "pink",
+    "shell",
+    "shopping",
+    "signs",
+    "tokyo"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1100,
+   "size": [
+    36.896,
+    45.0,
+    31.595
+   ],
+   "glb": "models/GB_RoundFashionTower_01.glb",
+   "thumb": "thumbs/GB_RoundFashionTower_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 59,
+     "hex": "#EDEDE8"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#EDEDE8",
+     "swap": {}
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "59": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Dark",
+     "hex": "#5C6066",
+     "swap": {
+      "59": "#5C6066"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#EFB3AC",
+     "swap": {
+      "59": "#EFB3AC"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_ScreenBlock_01",
+   "name": "Glass block with blank screen",
+   "type": "building/tokyo/store",
+   "tags": [
+    "as-built",
+    "asia",
+    "building",
+    "city",
+    "crossing",
+    "dark",
+    "exterior",
+    "gray",
+    "grey",
+    "japan",
+    "landmark",
+    "new",
+    "panel",
+    "shell",
+    "shopping",
+    "sign",
+    "tokyo",
+    "video"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 702,
+   "size": [
+    32.405,
+    42.0,
+    26.505
+   ],
+   "glb": "models/GB_ScreenBlock_01.glb",
+   "thumb": "thumbs/GB_ScreenBlock_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 59,
+     "hex": "#EDEDE8"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#EDEDE8",
+     "swap": {}
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "59": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Dark",
+     "hex": "#5C6066",
+     "swap": {
+      "59": "#5C6066"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_FiveStoryPagoda_01",
+   "name": "Five-story pagoda",
+   "type": "building/tokyo/temple",
+   "tags": [
+    "as-built",
+    "asia",
+    "building",
+    "city",
+    "cream",
+    "exterior",
+    "gray",
+    "grey",
+    "japan",
+    "landmark",
+    "new",
+    "pagoda",
+    "shell",
+    "shrine",
+    "spire",
+    "tiles",
+    "tokyo"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 3218,
+   "size": [
+    10.0,
+    48.0,
+    12.4
+   ],
+   "glb": "models/GB_FiveStoryPagoda_01.glb",
+   "thumb": "thumbs/GB_FiveStoryPagoda_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#F2F2EE",
+     "swap": {}
+    },
+    {
+     "name": "Cream",
+     "hex": "#E9DCC0",
+     "swap": {
+      "68": "#E9DCC0"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "68": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_LanternGate_01",
+   "name": "Red temple gate with lantern",
+   "type": "building/tokyo/temple",
+   "tags": [
+    "as-built",
+    "asia",
+    "brown",
+    "building",
+    "city",
+    "dark",
+    "exterior",
+    "japan",
+    "landmark",
+    "new",
+    "paper-lantern",
+    "posts",
+    "shell",
+    "shrine",
+    "tiles",
+    "tokyo"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1728,
+   "size": [
+    12.2,
+    12.4,
+    7.2
+   ],
+   "glb": "models/GB_LanternGate_01.glb",
+   "thumb": "thumbs/GB_LanternGate_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 102,
+     "hex": "#C0392B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#C0392B",
+     "swap": {}
+    },
+    {
+     "name": "Brown",
+     "hex": "#7A5A44",
+     "swap": {
+      "102": "#7A5A44"
+     }
+    },
+    {
+     "name": "Dark",
+     "hex": "#5C6066",
+     "swap": {
+      "102": "#5C6066"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_TempleHall_01",
+   "name": "Large temple hall",
+   "type": "building/tokyo/temple",
+   "tags": [
+    "as-built",
+    "asia",
+    "brown",
+    "building",
+    "city",
+    "dark",
+    "exterior",
+    "japan",
+    "landmark",
+    "new",
+    "posts",
+    "shell",
+    "shrine",
+    "steps",
+    "tiles",
+    "tokyo"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1222,
+   "size": [
+    34.4,
+    28.8,
+    33.34
+   ],
+   "glb": "models/GB_TempleHall_01.glb",
+   "thumb": "thumbs/GB_TempleHall_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 102,
+     "hex": "#C0392B"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#C0392B",
+     "swap": {}
+    },
+    {
+     "name": "Brown",
+     "hex": "#7A5A44",
+     "swap": {
+      "102": "#7A5A44"
+     }
+    },
+    {
+     "name": "Dark",
+     "hex": "#5C6066",
+     "swap": {
+      "102": "#5C6066"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_StationOffices_01",
+   "name": "Office tower on stone base",
+   "type": "building/tokyo/tower",
+   "tags": [
+    "as-built",
+    "asia",
+    "building",
+    "city",
+    "dark",
+    "exterior",
+    "gray",
+    "grey",
+    "japan",
+    "landmark",
+    "modern",
+    "new",
+    "office",
+    "shell",
+    "skyscraper",
+    "tan",
+    "tokyo"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2554,
+   "size": [
+    52.4,
+    180.0,
+    52.4
+   ],
+   "glb": "models/GB_StationOffices_01.glb",
+   "thumb": "thumbs/GB_StationOffices_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#E6E2D6",
+     "swap": {}
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "6": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Dark",
+     "hex": "#5C6066",
+     "swap": {
+      "6": "#5C6066"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "6": "#B79A6A"
      }
     }
    ]
@@ -88674,6 +91408,159 @@
    ]
   },
   {
+   "id": "GD_AxolotlTank_01",
+   "name": "Axolotl tank",
+   "type": "decor/pet/aquarium",
+   "tags": [
+    "amphibian",
+    "animal",
+    "aquarium",
+    "axolotl",
+    "black",
+    "desk",
+    "glass",
+    "gold",
+    "home",
+    "indoor",
+    "new",
+    "office",
+    "pet",
+    "pink",
+    "salamander",
+    "tank",
+    "water",
+    "wild"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 2260,
+   "size": [
+    0.406,
+    0.262,
+    0.206
+   ],
+   "glb": "models/GD_AxolotlTank_01.glb",
+   "thumb": "thumbs/GD_AxolotlTank_01.png",
+   "parts": {
+    "Body": {
+     "kind": "slide",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.036,
+      0.018
+     ],
+     "limit": 0.02,
+     "rest": 0.0,
+     "label": "Body",
+     "short": "Body",
+     "group": "Other"
+    },
+    "Tail": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.038,
+      0.055,
+      0.018
+     ],
+     "limit": 25,
+     "rest": 0.0,
+     "label": "Tail",
+     "short": "Tail",
+     "group": "Other"
+    },
+    "Head": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.04,
+      0.055,
+      0.018
+     ],
+     "limit": 20,
+     "rest": 0.0,
+     "label": "Head",
+     "short": "Head",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GD_AxolotlTank_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Coat",
+     "swatch": 16,
+     "hex": "#EFB3AC"
+    },
+    {
+     "part": "Belly and toes",
+     "swatch": 25,
+     "hex": "#F0C9B0"
+    },
+    {
+     "part": "Gills",
+     "swatch": 102,
+     "hex": "#C0392B"
+    },
+    {
+     "part": "Tail fin",
+     "swatch": 66,
+     "hex": "#D9A0A8"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Pink",
+     "hex": "#EFB3AC",
+     "swap": {}
+    },
+    {
+     "name": "Wild",
+     "hex": "#6F7F4A",
+     "swap": {
+      "16": "#6F7F4A",
+      "25": "#C49A5E",
+      "102": "#5A2E6B",
+      "66": "#4A3322"
+     }
+    },
+    {
+     "name": "Gold",
+     "hex": "#F5D26A",
+     "swap": {
+      "16": "#F5D26A",
+      "25": "#E9DCC0",
+      "102": "#D9702A",
+      "66": "#D9B957"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#2E2E32",
+     "swap": {
+      "16": "#2E2E32",
+      "25": "#5A5F66",
+      "102": "#5A2E6B",
+      "66": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
    "id": "GD_BettaTank_01",
    "name": "Betta tank",
    "type": "decor/pet/aquarium",
@@ -88801,6 +91688,405 @@
       "13": "#6E4FA0",
       "74": "#5A2E6B",
       "75": "#EBDDB5"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_NewtTank_01",
+   "name": "Fire-bellied newt tank",
+   "type": "decor/pet/aquarium",
+   "tags": [
+    "amphibian",
+    "animal",
+    "aquarium",
+    "black-and-orange",
+    "black-and-red",
+    "brown-and-yellow",
+    "desk",
+    "glass",
+    "home",
+    "indoor",
+    "land",
+    "new",
+    "newt",
+    "office",
+    "pet",
+    "salamander",
+    "tank",
+    "water"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 2678,
+   "size": [
+    0.406,
+    0.262,
+    0.206
+   ],
+   "glb": "models/GD_NewtTank_01.glb",
+   "thumb": "thumbs/GD_NewtTank_01.png",
+   "parts": {
+    "Body": {
+     "kind": "slide",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.06,
+      0.084,
+      0.034
+     ],
+     "limit": 0.01,
+     "rest": 0.0,
+     "label": "Body",
+     "short": "Body",
+     "group": "Other"
+    },
+    "Tail": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.024,
+      0.0945,
+      0.034
+     ],
+     "limit": 12,
+     "rest": 0.0,
+     "label": "Tail",
+     "short": "Tail",
+     "group": "Other"
+    },
+    "Head": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.09,
+      0.0985,
+      0.032
+     ],
+     "limit": 25,
+     "rest": 0.0,
+     "label": "Head",
+     "short": "Head",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GD_NewtTank_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Coat",
+     "swatch": 29,
+     "hex": "#1F1A17"
+    },
+    {
+     "part": "Belly",
+     "swatch": 124,
+     "hex": "#D9702A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Black and orange",
+     "hex": "#1F1A17",
+     "swap": {}
+    },
+    {
+     "name": "Black and red",
+     "hex": "#5A5F66",
+     "swap": {
+      "29": "#5A5F66",
+      "124": "#C0392B"
+     }
+    },
+    {
+     "name": "Brown and yellow",
+     "hex": "#7A4A2E",
+     "swap": {
+      "29": "#7A4A2E",
+      "124": "#F0CE3C"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_SeahorseTank_01",
+   "name": "Seahorse tank",
+   "type": "decor/pet/aquarium",
+   "tags": [
+    "animal",
+    "aquarium",
+    "coral",
+    "desk",
+    "fish",
+    "glass",
+    "home",
+    "indoor",
+    "new",
+    "office",
+    "pet",
+    "red-and-cream",
+    "reef",
+    "salt",
+    "seahorse",
+    "tank",
+    "water",
+    "yellow-and-orange"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 2690,
+   "size": [
+    0.406,
+    0.262,
+    0.206
+   ],
+   "glb": "models/GD_SeahorseTank_01.glb",
+   "thumb": "thumbs/GD_SeahorseTank_01.png",
+   "parts": {
+    "Seahorse1": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.1186,
+      0.099,
+      0.014
+     ],
+     "limit": 20,
+     "rest": 0.0,
+     "label": "Seahorse 1",
+     "short": "Seahorse 1",
+     "group": "Other"
+    },
+    "Seahorse2": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0198,
+      0.079,
+      0.014
+     ],
+     "limit": 20,
+     "rest": 0.0,
+     "label": "Seahorse 2",
+     "short": "Seahorse 2",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GD_SeahorseTank_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Left one",
+     "swatch": 111,
+     "hex": "#F0CE3C"
+    },
+    {
+     "part": "Its rings",
+     "swatch": 34,
+     "hex": "#D9A441"
+    },
+    {
+     "part": "Right one",
+     "swatch": 32,
+     "hex": "#E08A3C"
+    },
+    {
+     "part": "Its rings too",
+     "swatch": 124,
+     "hex": "#D9702A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Yellow and orange",
+     "hex": "#F0CE3C",
+     "swap": {}
+    },
+    {
+     "name": "Red and cream",
+     "hex": "#B8443B",
+     "swap": {
+      "111": "#B8443B",
+      "34": "#8A2E2E",
+      "32": "#E6E2D6",
+      "124": "#C49A5E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_ShrimpTank_01",
+   "name": "Cherry shrimp tank",
+   "type": "decor/pet/aquarium",
+   "tags": [
+    "animal",
+    "aquarium",
+    "blue",
+    "cherry-shrimp",
+    "cube",
+    "desk",
+    "glass",
+    "home",
+    "indoor",
+    "new",
+    "office",
+    "orange",
+    "pet",
+    "red",
+    "shrimp",
+    "tank",
+    "water",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 2038,
+   "size": [
+    0.216,
+    0.222,
+    0.206
+   ],
+   "glb": "models/GD_ShrimpTank_01.glb",
+   "thumb": "thumbs/GD_ShrimpTank_01.png",
+   "parts": {
+    "Shrimp1": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.03,
+      0.0422,
+      0.044
+     ],
+     "limit": 30,
+     "rest": 0.0,
+     "label": "Shrimp 1",
+     "short": "Shrimp 1",
+     "group": "Other"
+    },
+    "Shrimp2": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.018,
+      0.0422,
+      0.006
+     ],
+     "limit": 30,
+     "rest": 0.0,
+     "label": "Shrimp 2",
+     "short": "Shrimp 2",
+     "group": "Other"
+    },
+    "Shrimp3": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.036,
+      0.1121,
+      0.02
+     ],
+     "limit": 30,
+     "rest": 0.0,
+     "label": "Shrimp 3",
+     "short": "Shrimp 3",
+     "group": "Other"
+    },
+    "Shrimp4": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.044,
+      0.146,
+      0.014
+     ],
+     "limit": 30,
+     "rest": 0.0,
+     "label": "Shrimp 4",
+     "short": "Shrimp 4",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GD_ShrimpTank_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Shrimp",
+     "swatch": 102,
+     "hex": "#C0392B"
+    },
+    {
+     "part": "Bands",
+     "swatch": 13,
+     "hex": "#B8443B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#C0392B",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#4A90E2",
+     "swap": {
+      "102": "#4A90E2",
+      "13": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#F0CE3C",
+     "swap": {
+      "102": "#F0CE3C",
+      "13": "#D9A441"
+     }
+    },
+    {
+     "name": "Orange",
+     "hex": "#E8922A",
+     "swap": {
+      "102": "#E8922A",
+      "13": "#D9702A"
      }
     }
    ]
@@ -88975,6 +92261,456 @@
      "swap": {
       "39": "#6F7F4A",
       "50": "#5A4630"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_BudgieCage_01",
+   "name": "Budgie cage",
+   "type": "decor/pet/cage",
+   "tags": [
+    "animal",
+    "bird",
+    "blue-and-white",
+    "budgie",
+    "cage",
+    "desk",
+    "glass",
+    "green-and-yellow",
+    "home",
+    "indoor",
+    "new",
+    "office",
+    "parakeet",
+    "pet",
+    "swing",
+    "tank",
+    "violet",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 2550,
+   "size": [
+    0.25,
+    0.312,
+    0.19
+   ],
+   "glb": "models/GD_BudgieCage_01.glb",
+   "thumb": "thumbs/GD_BudgieCage_01.png",
+   "parts": {
+    "Swing": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0531,
+      0.285,
+      -0.024
+     ],
+     "limit": 15,
+     "rest": 0.0,
+     "label": "Swing",
+     "short": "Swing",
+     "group": "Other"
+    },
+    "Body": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.034,
+      0.145,
+      -0.0
+     ],
+     "limit": 12,
+     "rest": 0.0,
+     "label": "Body",
+     "short": "Body",
+     "group": "Other"
+    },
+    "Head": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.0295,
+      0.201,
+      0.0084
+     ],
+     "limit": 40,
+     "rest": 0.0,
+     "label": "Head",
+     "short": "Head",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GD_BudgieCage_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 82,
+     "hex": "#7FD36B"
+    },
+    {
+     "part": "Face and wings",
+     "swatch": 119,
+     "hex": "#F2DC3C"
+    },
+    {
+     "part": "Tail",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    },
+    {
+     "part": "Tray",
+     "swatch": 103,
+     "hex": "#2F6F9F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green and yellow",
+     "hex": "#7FD36B",
+     "swap": {}
+    },
+    {
+     "name": "Blue and white",
+     "hex": "#4A90E2",
+     "swap": {
+      "82": "#4A90E2",
+      "119": "#E6E2D6",
+      "40": "#2B3A55",
+      "103": "#C0392B"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#F0CE3C",
+     "swap": {
+      "82": "#F0CE3C",
+      "119": "#F5D26A",
+      "40": "#E6DFCF",
+      "103": "#7FA98A"
+     }
+    },
+    {
+     "name": "Violet",
+     "hex": "#6E4FA0",
+     "swap": {
+      "82": "#6E4FA0",
+      "119": "#E6E2D6",
+      "40": "#2B3A55",
+      "103": "#F2F2EE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_GerbilTank_01",
+   "name": "Gerbil tank",
+   "type": "decor/pet/cage",
+   "tags": [
+    "animal",
+    "bedding",
+    "burrow",
+    "dark",
+    "desk",
+    "gerbil",
+    "glass",
+    "gray",
+    "grey",
+    "home",
+    "indoor",
+    "new",
+    "office",
+    "pet",
+    "rodent",
+    "sandy",
+    "tank"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1690,
+   "size": [
+    0.406,
+    0.262,
+    0.206
+   ],
+   "glb": "models/GD_GerbilTank_01.glb",
+   "thumb": "thumbs/GD_GerbilTank_01.png",
+   "parts": {
+    "Body": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.008,
+      0.08,
+      0.03
+     ],
+     "limit": 0.002,
+     "rest": 0.0,
+     "label": "Body",
+     "short": "Body",
+     "group": "Other"
+    },
+    "Head": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.032,
+      0.1012,
+      0.036
+     ],
+     "limit": 25,
+     "rest": 0.0,
+     "label": "Head",
+     "short": "Head",
+     "group": "Other"
+    },
+    "Tail": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.0298,
+      0.0936,
+      0.0206
+     ],
+     "limit": 15,
+     "rest": 0.0,
+     "label": "Tail",
+     "short": "Tail",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GD_GerbilTank_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Coat",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    },
+    {
+     "part": "Belly",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    },
+    {
+     "part": "Ears",
+     "swatch": 80,
+     "hex": "#A9784A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Sandy",
+     "hex": "#C49A5E",
+     "swap": {}
+    },
+    {
+     "name": "Gray",
+     "hex": "#8C8C88",
+     "swap": {
+      "35": "#8C8C88",
+      "33": "#E6E2D6",
+      "80": "#5A5F66"
+     }
+    },
+    {
+     "name": "Dark",
+     "hex": "#7A4A2E",
+     "swap": {
+      "35": "#7A4A2E",
+      "33": "#C98A4B",
+      "80": "#4A3322"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_MouseTank_01",
+   "name": "Mouse with a wheel",
+   "type": "decor/pet/cage",
+   "tags": [
+    "animal",
+    "black",
+    "brown",
+    "desk",
+    "glass",
+    "gray",
+    "grey",
+    "home",
+    "indoor",
+    "mouse",
+    "new",
+    "office",
+    "pet",
+    "rodent",
+    "tank",
+    "wheel",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 2092,
+   "size": [
+    0.406,
+    0.262,
+    0.206
+   ],
+   "glb": "models/GD_MouseTank_01.glb",
+   "thumb": "thumbs/GD_MouseTank_01.png",
+   "parts": {
+    "Wheel": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.06,
+      0.124,
+      -0.03
+     ],
+     "limit": 90,
+     "rest": 0.0,
+     "label": "Wheel",
+     "short": "Wheel",
+     "group": "Wheels"
+    },
+    "Body": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.062,
+      0.0518,
+      0.008
+     ],
+     "limit": 0.002,
+     "rest": 0.0,
+     "label": "Body",
+     "short": "Body",
+     "group": "Other"
+    },
+    "Head": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0788,
+      0.0662,
+      0.008
+     ],
+     "limit": 25,
+     "rest": 0.0,
+     "label": "Head",
+     "short": "Head",
+     "group": "Other"
+    },
+    "Tail": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0356,
+      0.061,
+      0.008
+     ],
+     "limit": 10,
+     "rest": 0.0,
+     "label": "Tail",
+     "short": "Tail",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GD_MouseTank_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Coat",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "Belly",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Wheel",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {}
+    },
+    {
+     "name": "Brown",
+     "hex": "#A9784A",
+     "swap": {
+      "68": "#A9784A",
+      "6": "#E9DCC0",
+      "42": "#7FA98A"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#8C8C88",
+     "swap": {
+      "68": "#8C8C88",
+      "6": "#F2F2EE",
+      "42": "#C0392B"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1F1A17",
+     "swap": {
+      "68": "#1F1A17",
+      "6": "#5A5F66",
+      "42": "#F2F2EE"
      }
     }
    ]
@@ -89188,6 +92924,198 @@
    ]
   },
   {
+   "id": "GD_AntFarm_01",
+   "name": "Ant farm",
+   "type": "decor/pet/terrarium",
+   "tags": [
+    "animal",
+    "ant-farm",
+    "ants",
+    "desk",
+    "formicarium",
+    "glass",
+    "green",
+    "home",
+    "indoor",
+    "insect",
+    "new",
+    "office",
+    "pet",
+    "red",
+    "sand",
+    "tank",
+    "tunnels",
+    "white",
+    "wood"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1967,
+   "size": [
+    0.3,
+    0.216,
+    0.104
+   ],
+   "glb": "models/GD_AntFarm_01.glb",
+   "thumb": "thumbs/GD_AntFarm_01.png",
+   "parts": {
+    "Ant1": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      -0.05,
+      0.0886,
+      0.0138
+     ],
+     "limit": 40,
+     "rest": 0.0,
+     "label": "Ant 1",
+     "short": "Ant 1",
+     "group": "Other"
+    },
+    "Ant2": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.002,
+      0.094,
+      0.0138
+     ],
+     "limit": 40,
+     "rest": 0.0,
+     "label": "Ant 2",
+     "short": "Ant 2",
+     "group": "Other"
+    },
+    "Ant3": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.066,
+      0.086,
+      0.0138
+     ],
+     "limit": 40,
+     "rest": 0.0,
+     "label": "Ant 3",
+     "short": "Ant 3",
+     "group": "Other"
+    },
+    "Ant4": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      -0.108,
+      0.05,
+      0.0138
+     ],
+     "limit": 40,
+     "rest": 0.0,
+     "label": "Ant 4",
+     "short": "Ant 4",
+     "group": "Other"
+    },
+    "Ant5": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      -0.02,
+      0.046,
+      0.0138
+     ],
+     "limit": 40,
+     "rest": 0.0,
+     "label": "Ant 5",
+     "short": "Ant 5",
+     "group": "Other"
+    },
+    "Ant6": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.098,
+      0.048,
+      0.0138
+     ],
+     "limit": 40,
+     "rest": 0.0,
+     "label": "Ant 6",
+     "short": "Ant 6",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GD_AntFarm_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Frame",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Ants",
+     "swatch": 29,
+     "hex": "#1F1A17"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Wood",
+     "hex": "#C9A06A",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#7FA98A",
+     "swap": {
+      "0": "#7FA98A",
+      "29": "#6B3A28"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#C0392B",
+     "swap": {
+      "0": "#C0392B",
+      "29": "#1F1A17"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "0": "#F2F2EE",
+      "29": "#6B3A28"
+     }
+    }
+   ]
+  },
+  {
    "id": "GD_BoxTurtleTank_01",
    "name": "Box turtle terrarium",
    "type": "decor/pet/terrarium",
@@ -89293,6 +93221,297 @@
      "swap": {
       "51": "#1F1A17",
       "34": "#E8922A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_ChameleonTank_01",
+   "name": "Chameleon cage",
+   "type": "decor/pet/terrarium",
+   "tags": [
+    "animal",
+    "blue",
+    "chameleon",
+    "desk",
+    "glass",
+    "green-and-yellow",
+    "home",
+    "indoor",
+    "lizard",
+    "new",
+    "office",
+    "orange",
+    "pet",
+    "reptile",
+    "tall",
+    "tank",
+    "terrarium",
+    "veiled"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 2378,
+   "size": [
+    0.26,
+    0.312,
+    0.206
+   ],
+   "glb": "models/GD_ChameleonTank_01.glb",
+   "thumb": "thumbs/GD_ChameleonTank_01.png",
+   "parts": {
+    "Body": {
+     "kind": "slide",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.175,
+      -0.001
+     ],
+     "limit": 0.005,
+     "rest": 0.0,
+     "label": "Body",
+     "short": "Body",
+     "group": "Other"
+    },
+    "Tail": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      -0.044,
+      0.167,
+      -0.001
+     ],
+     "limit": 8,
+     "rest": 0.0,
+     "label": "Tail",
+     "short": "Tail",
+     "group": "Other"
+    },
+    "Head": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.04,
+      0.179,
+      -0.001
+     ],
+     "limit": 15,
+     "rest": 0.0,
+     "label": "Head",
+     "short": "Head",
+     "group": "Other"
+    },
+    "Eye_R": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0615,
+      0.184,
+      0.0075
+     ],
+     "limit": 30,
+     "rest": 0.0,
+     "label": "Right eye",
+     "short": "Right eye",
+     "group": "Other"
+    },
+    "Eye_L": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0615,
+      0.184,
+      -0.0095
+     ],
+     "limit": 30,
+     "rest": 0.0,
+     "label": "Left eye",
+     "short": "Left eye",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GD_ChameleonTank_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Coat",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Bars",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Back and eyes",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green and yellow",
+     "hex": "#8DB752",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#5FA5A0",
+     "swap": {
+      "49": "#5FA5A0",
+      "42": "#F0EFE8",
+      "48": "#2F6F9F"
+     }
+    },
+    {
+     "name": "Orange",
+     "hex": "#E8922A",
+     "swap": {
+      "49": "#E8922A",
+      "42": "#F2DC3C",
+      "48": "#C0643A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_DartFrogTank_01",
+   "name": "Dart frog terrarium",
+   "type": "decor/pet/terrarium",
+   "tags": [
+    "amphibian",
+    "animal",
+    "blue",
+    "dart-frog",
+    "desk",
+    "frog",
+    "glass",
+    "green",
+    "home",
+    "indoor",
+    "new",
+    "office",
+    "pet",
+    "rainforest",
+    "red-with-blue-legs",
+    "tank",
+    "terrarium",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 2678,
+   "size": [
+    0.406,
+    0.262,
+    0.206
+   ],
+   "glb": "models/GD_DartFrogTank_01.glb",
+   "thumb": "thumbs/GD_DartFrogTank_01.png",
+   "parts": {
+    "Frog1": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.004,
+      0.045,
+      0.036
+     ],
+     "limit": 15,
+     "rest": 0.0,
+     "label": "Frog 1",
+     "short": "Frog 1",
+     "group": "Other"
+    },
+    "Frog2": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.082,
+      0.045,
+      0.024
+     ],
+     "limit": 15,
+     "rest": 0.0,
+     "label": "Frog 2",
+     "short": "Frog 2",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GD_DartFrogTank_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Coat",
+     "swatch": 127,
+     "hex": "#4A90E2"
+    },
+    {
+     "part": "Legs and belly",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#4A90E2",
+     "swap": {}
+    },
+    {
+     "name": "Yellow",
+     "hex": "#F0CE3C",
+     "swap": {
+      "127": "#F0CE3C",
+      "40": "#D9A441"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#7FD36B",
+     "swap": {
+      "127": "#7FD36B",
+      "40": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Red with blue legs",
+     "hex": "#B8443B",
+     "swap": {
+      "127": "#B8443B",
+      "40": "#2B3A55"
      }
     }
    ]
@@ -89436,6 +93655,120 @@
    ]
   },
   {
+   "id": "GD_FrogTank_01",
+   "name": "Tree frog terrarium",
+   "type": "decor/pet/terrarium",
+   "tags": [
+    "amphibian",
+    "animal",
+    "brown",
+    "desk",
+    "frog",
+    "glass",
+    "green-with-orange-feet",
+    "home",
+    "indoor",
+    "new",
+    "office",
+    "pet",
+    "rainforest",
+    "red-eyed",
+    "tank",
+    "terrarium",
+    "tree-frog",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 2570,
+   "size": [
+    0.406,
+    0.262,
+    0.206
+   ],
+   "glb": "models/GD_FrogTank_01.glb",
+   "thumb": "thumbs/GD_FrogTank_01.png",
+   "parts": {
+    "Body": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.018,
+      0.1008,
+      0.014
+     ],
+     "limit": 10,
+     "rest": 0.0,
+     "label": "Body",
+     "short": "Body",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GD_FrogTank_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Coat",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Feet",
+     "swatch": 100,
+     "hex": "#E8922A"
+    },
+    {
+     "part": "Eyes",
+     "swatch": 102,
+     "hex": "#C0392B"
+    },
+    {
+     "part": "Sides",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    },
+    {
+     "part": "Bars on the sides",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green with orange feet",
+     "hex": "#8DB752",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#7FA98A",
+     "swap": {
+      "49": "#7FA98A",
+      "100": "#EBDDB5",
+      "102": "#D9A441",
+      "40": "#B5D3CE",
+      "42": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Brown",
+     "hex": "#C98A4B",
+     "swap": {
+      "49": "#C98A4B",
+      "100": "#E9DCC0",
+      "102": "#4A3322",
+      "40": "#7A4A2E",
+      "42": "#E8C98A"
+     }
+    }
+   ]
+  },
+  {
    "id": "GD_GeckoTank_01",
    "name": "Leopard gecko terrarium",
    "type": "decor/pet/terrarium",
@@ -89558,6 +93891,608 @@
    ]
   },
   {
+   "id": "GD_HermitCrabTank_01",
+   "name": "Hermit crab terrarium",
+   "type": "decor/pet/terrarium",
+   "tags": [
+    "animal",
+    "beach",
+    "brown",
+    "crab",
+    "desk",
+    "glass",
+    "hermit-crab",
+    "home",
+    "indoor",
+    "new",
+    "office",
+    "orange-with-a-purple-claw",
+    "pet",
+    "red",
+    "shell",
+    "tank",
+    "terrarium"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 2690,
+   "size": [
+    0.406,
+    0.262,
+    0.206
+   ],
+   "glb": "models/GD_HermitCrabTank_01.glb",
+   "thumb": "thumbs/GD_HermitCrabTank_01.png",
+   "parts": {
+    "Body": {
+     "kind": "slide",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.014,
+      0.048,
+      0.02
+     ],
+     "limit": 0.03,
+     "rest": 0.0,
+     "label": "Body",
+     "short": "Body",
+     "group": "Other"
+    },
+    "Claws": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.04,
+      0.058,
+      0.02
+     ],
+     "limit": -20,
+     "rest": 0.0,
+     "label": "Claws",
+     "short": "Claws",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GD_HermitCrabTank_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Crab",
+     "swatch": 124,
+     "hex": "#D9702A"
+    },
+    {
+     "part": "Big claw",
+     "swatch": 81,
+     "hex": "#6E4FA0"
+    },
+    {
+     "part": "Shell bands",
+     "swatch": 4,
+     "hex": "#9A5A3A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Orange with a purple claw",
+     "hex": "#D9702A",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#C0392B",
+     "swap": {
+      "124": "#C0392B",
+      "81": "#8A2E2E",
+      "4": "#2E4A7A"
+     }
+    },
+    {
+     "name": "Brown",
+     "hex": "#A9784A",
+     "swap": {
+      "124": "#A9784A",
+      "81": "#B8443B",
+      "4": "#7FA98A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_IguanaTank_01",
+   "name": "Young iguana terrarium",
+   "type": "decor/pet/terrarium",
+   "tags": [
+    "animal",
+    "blue",
+    "desk",
+    "glass",
+    "green",
+    "home",
+    "iguana",
+    "indoor",
+    "lizard",
+    "new",
+    "office",
+    "pet",
+    "red",
+    "reptile",
+    "tank",
+    "terrarium"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 2674,
+   "size": [
+    0.406,
+    0.311,
+    0.209
+   ],
+   "glb": "models/GD_IguanaTank_01.glb",
+   "thumb": "thumbs/GD_IguanaTank_01.png",
+   "parts": {
+    "Body": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0466,
+      0.1173,
+      0.0081
+     ],
+     "limit": 0.003,
+     "rest": 0.0,
+     "label": "Body",
+     "short": "Body",
+     "group": "Other"
+    },
+    "Tail": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.0021,
+      0.1178,
+      0.0072
+     ],
+     "limit": 2,
+     "rest": 0.0,
+     "label": "Tail",
+     "short": "Tail",
+     "group": "Other"
+    },
+    "Head": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0936,
+      0.1415,
+      0.0089
+     ],
+     "limit": 20,
+     "rest": 0.0,
+     "label": "Head",
+     "short": "Head",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GD_IguanaTank_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Coat",
+     "swatch": 116,
+     "hex": "#8FBF3A"
+    },
+    {
+     "part": "Stripes",
+     "swatch": 39,
+     "hex": "#3F7D3A"
+    },
+    {
+     "part": "Spines and chin",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Belly",
+     "swatch": 112,
+     "hex": "#E2EDA0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#8FBF3A",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#5FA5A0",
+     "swap": {
+      "116": "#5FA5A0",
+      "39": "#2F6F9F",
+      "49": "#7FB3C8",
+      "112": "#B5D3CE"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#C0643A",
+     "swap": {
+      "116": "#C0643A",
+      "39": "#6B3A28",
+      "49": "#E8922A",
+      "112": "#E8C98A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_JumpingSpiderTank_01",
+   "name": "Jumping spider terrarium",
+   "type": "decor/pet/terrarium",
+   "tags": [
+    "animal",
+    "arachnid",
+    "cream",
+    "cube",
+    "desk",
+    "glass",
+    "gray",
+    "grey",
+    "home",
+    "indoor",
+    "jumping-spider",
+    "new",
+    "office",
+    "orange",
+    "pet",
+    "spider",
+    "tank",
+    "terrarium"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 2274,
+   "size": [
+    0.216,
+    0.222,
+    0.206
+   ],
+   "glb": "models/GD_JumpingSpiderTank_01.glb",
+   "thumb": "thumbs/GD_JumpingSpiderTank_01.png",
+   "parts": {
+    "Body": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.012,
+      0.0768,
+      0.02
+     ],
+     "limit": 15,
+     "rest": 0.0,
+     "label": "Body",
+     "short": "Body",
+     "group": "Other"
+    },
+    "FrontLegs": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.012,
+      0.0895,
+      0.0315
+     ],
+     "limit": 20,
+     "rest": 0.0,
+     "label": "Front legs",
+     "short": "Front legs",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GD_JumpingSpiderTank_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Coat",
+     "swatch": 19,
+     "hex": "#8C8C88"
+    },
+    {
+     "part": "Jaws",
+     "swatch": 128,
+     "hex": "#2F8F5A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gray",
+     "hex": "#8C8C88",
+     "swap": {}
+    },
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {
+      "19": "#D9702A",
+      "128": "#6E4FA0"
+     }
+    },
+    {
+     "name": "Cream",
+     "hex": "#E8C98A",
+     "swap": {
+      "19": "#E8C98A",
+      "128": "#2F8F5A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_PythonTank_01",
+   "name": "Ball python terrarium",
+   "type": "decor/pet/terrarium",
+   "tags": [
+    "animal",
+    "ball-python",
+    "brown-and-tan",
+    "desk",
+    "glass",
+    "home",
+    "indoor",
+    "new",
+    "office",
+    "pastel",
+    "pet",
+    "reptile",
+    "royal-python",
+    "snake",
+    "tank",
+    "terrarium",
+    "white-and-gold"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 2112,
+   "size": [
+    0.406,
+    0.262,
+    0.206
+   ],
+   "glb": "models/GD_PythonTank_01.glb",
+   "thumb": "thumbs/GD_PythonTank_01.png",
+   "parts": {
+    "Head": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.04,
+      0.0715,
+      0.022
+     ],
+     "limit": 15,
+     "rest": 0.0,
+     "label": "Head",
+     "short": "Head",
+     "group": "Other"
+    },
+    "Tongue": {
+     "kind": "slide",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.008,
+      0.0699,
+      0.022
+     ],
+     "limit": 0.01,
+     "rest": 0.0,
+     "label": "Tongue",
+     "short": "Tongue",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GD_PythonTank_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Coat",
+     "swatch": 36,
+     "hex": "#4A3322"
+    },
+    {
+     "part": "Patches",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown and tan",
+     "hex": "#4A3322",
+     "swap": {}
+    },
+    {
+     "name": "Pastel",
+     "hex": "#A9784A",
+     "swap": {
+      "36": "#A9784A",
+      "35": "#F5D26A"
+     }
+    },
+    {
+     "name": "White and gold",
+     "hex": "#F2F2EE",
+     "swap": {
+      "36": "#F2F2EE",
+      "35": "#F0CE3C"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_SnailTank_01",
+   "name": "Giant snail terrarium",
+   "type": "decor/pet/terrarium",
+   "tags": [
+    "animal",
+    "brown-stripes",
+    "desk",
+    "glass",
+    "gold",
+    "home",
+    "indoor",
+    "mollusc",
+    "new",
+    "office",
+    "pet",
+    "pink",
+    "shell",
+    "snail",
+    "tank",
+    "terrarium"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 2140,
+   "size": [
+    0.406,
+    0.262,
+    0.206
+   ],
+   "glb": "models/GD_SnailTank_01.glb",
+   "thumb": "thumbs/GD_SnailTank_01.png",
+   "parts": {
+    "Body": {
+     "kind": "slide",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.046,
+      0.022
+     ],
+     "limit": 0.03,
+     "rest": 0.0,
+     "label": "Body",
+     "short": "Body",
+     "group": "Other"
+    },
+    "Feelers": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.064,
+      0.066,
+      0.022
+     ],
+     "limit": 15,
+     "rest": 0.0,
+     "label": "Feelers",
+     "short": "Feelers",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GD_SnailTank_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Stripes",
+     "swatch": 18,
+     "hex": "#7A4A2E"
+    },
+    {
+     "part": "Shell",
+     "swatch": 96,
+     "hex": "#E8C98A"
+    },
+    {
+     "part": "Skin",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    },
+    {
+     "part": "Foot",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown stripes",
+     "hex": "#7A4A2E",
+     "swap": {}
+    },
+    {
+     "name": "Gold",
+     "hex": "#C98A4B",
+     "swap": {
+      "18": "#C98A4B",
+      "96": "#F5D26A",
+      "58": "#EBDDB5",
+      "35": "#E6DFCF"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#D9A0A8",
+     "swap": {
+      "18": "#D9A0A8",
+      "96": "#EFB3AC",
+      "58": "#E6DFCF",
+      "35": "#F0C9B0"
+     }
+    }
+   ]
+  },
+  {
    "id": "GD_SnakeTank_01",
    "name": "Corn snake terrarium",
    "type": "decor/pet/terrarium",
@@ -89668,6 +94603,99 @@
    ]
   },
   {
+   "id": "GD_StickInsectTank_01",
+   "name": "Stick insect cage",
+   "type": "decor/pet/terrarium",
+   "tags": [
+    "animal",
+    "bramble",
+    "brown",
+    "desk",
+    "glass",
+    "gray",
+    "green",
+    "grey",
+    "home",
+    "indoor",
+    "insect",
+    "new",
+    "office",
+    "pet",
+    "stick-insect",
+    "tall",
+    "tank",
+    "terrarium"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1868,
+   "size": [
+    0.26,
+    0.312,
+    0.206
+   ],
+   "glb": "models/GD_StickInsectTank_01.glb",
+   "thumb": "thumbs/GD_StickInsectTank_01.png",
+   "parts": {
+    "Body": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.0024,
+      0.1774,
+      -0.011
+     ],
+     "limit": 4,
+     "rest": 0.0,
+     "label": "Body",
+     "short": "Body",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GD_StickInsectTank_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Coat",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    },
+    {
+     "part": "Joints",
+     "swatch": 36,
+     "hex": "#4A3322"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown",
+     "hex": "#C49A5E",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#8DB752",
+     "swap": {
+      "35": "#8DB752",
+      "36": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#8C8C88",
+     "swap": {
+      "35": "#8C8C88",
+      "36": "#5A5F66"
+     }
+    }
+   ]
+  },
+  {
    "id": "GD_TarantulaTank_01",
    "name": "Tarantula terrarium",
    "type": "decor/pet/terrarium",
@@ -89773,6 +94801,115 @@
      "swap": {
       "29": "#5A4630",
       "124": "#C49A5E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_TortoiseTank_01",
+   "name": "Tortoise table",
+   "type": "decor/pet/terrarium",
+   "tags": [
+    "animal",
+    "brown",
+    "desk",
+    "glass",
+    "hermann",
+    "home",
+    "indoor",
+    "new",
+    "office",
+    "pale",
+    "pet",
+    "reptile",
+    "tank",
+    "terrarium",
+    "tortoise",
+    "yellow-and-black"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 2046,
+   "size": [
+    0.406,
+    0.311,
+    0.209
+   ],
+   "glb": "models/GD_TortoiseTank_01.glb",
+   "thumb": "thumbs/GD_TortoiseTank_01.png",
+   "parts": {
+    "Body": {
+     "kind": "slide",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.016,
+      0.04,
+      0.026
+     ],
+     "limit": 0.02,
+     "rest": 0.0,
+     "label": "Body",
+     "short": "Body",
+     "group": "Other"
+    },
+    "Head": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.06,
+      0.062,
+      0.026
+     ],
+     "limit": 25,
+     "rest": 0.0,
+     "label": "Head",
+     "short": "Head",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GD_TortoiseTank_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Shell",
+     "swatch": 29,
+     "hex": "#1F1A17"
+    },
+    {
+     "part": "Plates",
+     "swatch": 114,
+     "hex": "#C8841F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Yellow and black",
+     "hex": "#1F1A17",
+     "swap": {}
+    },
+    {
+     "name": "Brown",
+     "hex": "#4A3322",
+     "swap": {
+      "29": "#4A3322",
+      "114": "#C49A5E"
+     }
+    },
+    {
+     "name": "Pale",
+     "hex": "#5A4630",
+     "swap": {
+      "29": "#5A4630",
+      "114": "#D9B957"
      }
     }
    ]
