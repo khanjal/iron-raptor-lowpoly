@@ -1,11 +1,12 @@
 """What people on a street ride or push (art/scripts/rides.py, rides_far.py; docs/assets/briefs/rides.md): a bike, two scooters, a wheelchair,
-a rolling walker, a stroller and a dog's leash, each with a version for far off.
+a rolling walker, a stroller and a dog's leash, each with a version for far off; and a bike of the 1950s and a scooter of a neon future
+(era_rides.py) that take the place of the first two in those times.
 
 Plain data like catalog.py, which merges BUILD_RIDES, ASSETS_RIDES and PAINTS_RIDES at its end.
 """
 
 TEAL, ORANGE, RED, BLUE, GREEN, NAVY = "trailer_teal", "basket_orange", "cloth_red", "truck_blue", "tractor_green", "navy"
-WHITE, BLACK, YELLOW, PINK = "paint_white", "black", "paint_yellow", "fabric_pink"
+WHITE, BLACK, YELLOW, PINK, VIOLET = "paint_white", "black", "paint_yellow", "fabric_pink", "alien_violet"
 
 
 def _row(name, kind, words):
@@ -22,16 +23,24 @@ NEAR = {
     "GD_DogLeash_01": _row("Dog leash, held", "decor/pet/dog-leash", "dog leash lead walk pet webbing"),
 }
 
+ERA = {
+    "GV_CruiserBike_01": _row("Cruiser bike, 1950s", "vehicles/cycle/bicycle", "1950s fifties retro classic bicycle bike cycle balloon tires tank chrome cruiser two-wheeler")
+    | {"group": None},
+    "GV_HoverScooter_01": _row("Hover scooter, neon future", "vehicles/cycle/e-scooter", "future futuristic neon cyberpunk sci-fi hover scooter stand-up board")
+    | {"group": None},
+}
+
 
 def far_id(aid):
     return aid.replace("_01", "Far_01")
 
 
 FAR = {far_id(aid): {**row, "name": f"{row['name']}, distant", "tags": f"{row['tags']} distant lod background"} for aid, row in NEAR.items()}
-ASSETS_RIDES = {**NEAR, **FAR}
+ASSETS_RIDES = {**NEAR, **ERA, **FAR}
 BUILD_RIDES = {
     "rides": {"script": "rides.py", "ids": list(NEAR)},
     "rides_far": {"script": "rides_far.py", "ids": list(FAR)},
+    "era_rides": {"script": "era_rides.py", "ids": list(ERA)},
 }
 
 
@@ -49,4 +58,8 @@ _NEAR_PAINTS = {
     "GV_Stroller_01": _paint("Canopy and sides", "Navy", NAVY, Red=RED, Teal=TEAL, Pink=PINK, Black=BLACK, Yellow=YELLOW),
     "GD_DogLeash_01": _paint("Webbing", "Red", RED, Blue=BLUE, Black=BLACK, Green=GREEN, Teal=TEAL),
 }
-PAINTS_RIDES = {**_NEAR_PAINTS, **{far_id(aid): paint for aid, paint in _NEAR_PAINTS.items()}}
+_ERA_PAINTS = {
+    "GV_CruiserBike_01": _paint("Frame and chain guard", "Red", RED, Green=GREEN, Blue=BLUE, Black=BLACK, Teal=TEAL),
+    "GV_HoverScooter_01": _paint("Board and stem", "Violet", VIOLET, Orange=ORANGE, Teal=TEAL, White=WHITE, Black=BLACK),
+}
+PAINTS_RIDES = {**_NEAR_PAINTS, **_ERA_PAINTS, **{far_id(aid): paint for aid, paint in _NEAR_PAINTS.items()}}

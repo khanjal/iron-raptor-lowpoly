@@ -228843,6 +228843,218 @@
    ]
   },
   {
+   "id": "GV_CruiserBike_01",
+   "name": "Cruiser bike, 1950s",
+   "type": "vehicles/cycle/bicycle",
+   "tags": [
+    "1950s",
+    "balloon",
+    "bicycle",
+    "bike",
+    "black",
+    "blue",
+    "chrome",
+    "city",
+    "classic",
+    "cruiser",
+    "cycle",
+    "fifties",
+    "green",
+    "new",
+    "people",
+    "red",
+    "retro",
+    "street",
+    "tank",
+    "teal",
+    "tires",
+    "two-wheeler"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1680,
+   "size": [
+    0.66,
+    1.082,
+    1.811
+   ],
+   "glb": "models/GV_CruiserBike_01.glb",
+   "thumb": "thumbs/GV_CruiserBike_01.png",
+   "parts": {
+    "Steering": {
+     "kind": "hinge",
+     "axis": [
+      0.0,
+      0.92718385,
+      -0.37460659
+     ],
+     "pivot": [
+      0.0,
+      0.84,
+      0.3
+     ],
+     "limit": 40.0,
+     "rest": 0.0,
+     "label": "Steering",
+     "short": "Steering",
+     "group": "Other"
+    },
+    "Wheel_Front": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.33,
+      0.56
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front wheel",
+     "short": "Front",
+     "group": "Wheels"
+    },
+    "Wheel_Rear": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.33,
+      -0.55
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear wheel",
+     "short": "Rear",
+     "group": "Wheels"
+    },
+    "Crank": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.29,
+      -0.079
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Crank",
+     "short": "Crank",
+     "group": "Other"
+    },
+    "Pedal_L": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.145,
+      0.29,
+      0.086
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Left pedal",
+     "short": "Left pedal",
+     "group": "Other"
+    },
+    "Pedal_R": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.145,
+      0.29,
+      -0.244
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Right pedal",
+     "short": "Right pedal",
+     "group": "Other"
+    },
+    "Kickstand": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.05,
+      0.29,
+      -0.15
+     ],
+     "limit": -96.0,
+     "rest": 0.0,
+     "label": "Kickstand",
+     "short": "Kickstand",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GV_CruiserBike_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Frame and chain guard",
+     "swatch": 13,
+     "hex": "#B8443B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "13": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "13": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "13": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "13": "#5FA5A0"
+     }
+    }
+   ]
+  },
+  {
    "id": "GV_EScooterFar_01",
    "name": "Electric kick scooter, distant",
    "type": "vehicles/cycle/e-scooter",
@@ -229091,6 +229303,106 @@
      "hex": "#E0B83A",
      "swap": {
       "124": "#E0B83A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_HoverScooter_01",
+   "name": "Hover scooter, neon future",
+   "type": "vehicles/cycle/e-scooter",
+   "tags": [
+    "black",
+    "board",
+    "city",
+    "cyberpunk",
+    "future",
+    "futuristic",
+    "hover",
+    "neon",
+    "new",
+    "orange",
+    "people",
+    "sci-fi",
+    "scooter",
+    "stand-up",
+    "street",
+    "teal",
+    "violet",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 696,
+   "size": [
+    0.57,
+    1.09,
+    1.24
+   ],
+   "glb": "models/GV_HoverScooter_01.glb",
+   "thumb": "thumbs/GV_HoverScooter_01.png",
+   "parts": {
+    "Steering": {
+     "kind": "hinge",
+     "axis": [
+      0.0,
+      0.97437006,
+      -0.22495105
+     ],
+     "pivot": [
+      0.0,
+      0.33,
+      0.433
+     ],
+     "limit": 45.0,
+     "rest": 0.0,
+     "label": "Steering",
+     "short": "Steering",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GV_HoverScooter_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Board and stem",
+     "swatch": 81,
+     "hex": "#6E4FA0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Violet",
+     "hex": "#6E4FA0",
+     "swap": {}
+    },
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {
+      "81": "#D9702A"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "81": "#5FA5A0"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "81": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "81": "#1B1B1E"
      }
     }
    ]
