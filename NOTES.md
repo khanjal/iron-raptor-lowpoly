@@ -1207,3 +1207,11 @@ The straw-colored patch on `GP_Farmer_01`'s feed cap was cut at the top and bott
 ## Vehicles to hide in a city (2027-01-02)
 
 2 new models, easter eggs for the city outside an office game's windows (`art/scripts/eggs.py`, group `eggs`, `tools/catalog_eggs.py`, `tests/test_eggs.py`, brief `docs/assets/briefs/eggs.md`); the site goes to 2,271. The owner asked for a flying time-travel car and a ghost-hunting ambulance in the manner of two films. Both film cars are protected designs, so these are our own: the brief lists what is different on purpose. They use the bodies, cabins and wheels of `era_shapes.py`. **Looked at:** both from four sides, and in the game from the office window and from close by. **Not done:** no far versions (there is one of each in view at most), and no lawyer has looked at them.
+
+## Robots a player can be (2027-01-02)
+
+Three characters for the office eras (`art/scripts/office_robots.py`, `tools/catalog_robots.py`, brief `docs/assets/briefs/office-robots.md`): pressed tin of the 1950s, pale shells with a screen for a face, and dark plates with lit seams; the site goes to 2,277. They are own designs on the people's 65 bones plus eyes and hand slots, so clips, held things and worn accessories fit without changes. Every part follows one bone; only waist, neck and the toe's joint bend. They have the three clips of the wardrobe bodies, not those of the cast.
+
+`tools/wear_points.py` measures them too, without what stands on their heads (that is a mesh to hide under a hat). Two numbers differ from people: the hat line is lower, because without hair a hat at a person's line came out far too small, and the face point goes as far forward as the lamps, so that glasses clear them. The ten people's rows did not change.
+
+Looked at: front, side and back, face, hips and knees close up, standing, walking and sitting, every wear point, and in the game with its body sliders at both ends. **Not checked:** the smooth style, FBX, or an engine other than three.js. Pack straps stand a little off their shoulders and cross the thin upper arms, a wide headphone band stands off the flat heads, and sitting, the fingertips sink 2 to 4 cm into the knee balls. They sit without the people's `soft_seat` shape, which is made for flesh and crushed their hips.

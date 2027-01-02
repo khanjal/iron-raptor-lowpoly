@@ -2249,6 +2249,14 @@ for _id in catalog_wardrobe.ASSETS_WARDROBE:
 for _id, _r in catalog_wardrobe.ASSETS_WARDROBE.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
 
+# ===== The office robots (tools/catalog_robots.py) =====================================================================
+import catalog_robots  # noqa: E402
+
+BUILD.update(catalog_robots.BUILD_ROBOTS)
+PAINTS.update(catalog_robots.PAINTS_ROBOTS)
+for _id, _r in catalog_robots.ASSETS_ROBOTS.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
 # ===== Things to carry (tools/catalog_carried.py) =======================================================================
 import catalog_carried  # noqa: E402
 
