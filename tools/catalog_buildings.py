@@ -76,6 +76,34 @@ SAN_FRANCISCO = (
     ("GB_StuccoRowHouse_01", "Stucco row house over a garage", "house", "1930s tile home balcony", "pink", ("White", "Blue", "Green", "Yellow")),
     ("GB_FoldedTower_01", "Folded-front office tower", "tower", "1960s office skyscraper bay-window", "laminate", STONES),
 )
+SF_CORNERS = (                                                         # for real corners: docs/assets/briefs/san-francisco-corners.md
+    ("GB_FerryHall_01", "Ferry hall with clock tower", "station", "1890s ferry terminal clock arches waterfront", "linen", ("White", "Gray", "Tan")),
+    ("GB_CopperWedge_01", "Narrow corner office with copper bays", "office", "1900s triangle turret copper bay-window", "enamel_white", ("Cream", "Gray")),
+    ("GB_TaperTower_01", "White tower in four stages", "tower", "1970s office skyscraper setback", "enamel_white", ("Gray", "Cream")),
+    ("GB_GraniteBays_01", "Dark red tower with pointed bays", "tower", "1960s office skyscraper granite bay-window", "rust_dark", ("Brown", "Dark", "Gray")),
+    ("GB_HillTower_01", "White fluted lookout tower", "tower", "1930s lookout hill concrete observation", "enamel_white", ("Gray", "Cream")),
+    ("GB_TwinSpireChurch_01", "White church with two spires", "church", "1920s twin spires gothic", "enamel_white", ("Gray", "Cream")),
+    ("GB_DomeHall_01", "City hall with copper dome", "city-hall", "1910s civic dome columns gold lantern", "siding_grey", ("White", "Cream", "Tan")),
+    ("GB_SlabCluster_01", "Concrete tower of five slabs", "tower", "1970s office skyscraper waterfront", "linen", ("White", "Gray")),
+    ("GB_RoundTaper_01", "Round glass tower with dark top", "tower", "2010s office skyscraper tallest", "siding_grey", ("White", "Dark")),
+    ("GB_IslandPrison_01", "Rock island with old prison", "prison", "1910s island bay lighthouse water-tower rock", "cream", ("White", "Gray")),
+)
+VEGAS_STRIP = (                                                        # for real corners: docs/assets/briefs/las-vegas-corners.md
+    ("GB_LakeHotel_01", "Resort hotel bent round a lake", "casino", "1990s hotel resort copper dome arches", "cream", ("White", "Tan")),
+    ("GB_RomanHotel_01", "White hotel with temple fronts", "casino", "hotel resort roman columns pediment", "enamel_white", ("Cream", "Gray")),
+    ("GB_CastleHotel_01", "Castle hotel with coloured roofs", "casino", "1990s hotel resort castle turrets gate", "enamel_white", ("Cream", "Pink", "Blue")),
+    ("GB_SkylineHotel_01", "Hotel of small skyscrapers", "casino", "1990s hotel resort skyline towers", "stucco", ("Brown", "Red", "Gray")),
+    ("GB_EmeraldHotel_01", "Green glass hotel", "casino", "1990s hotel resort glass cross-plan", "beetle_green", ("White", "Blue")),
+    ("GB_BlackPyramid_01", "Black stepped pyramid hotel", "casino", "1990s hotel resort pyramid glass", "screen", ("Gray", "Bronze")),
+    ("GB_PodTower_01", "Lookout tower on three legs", "tower", "1990s observation needle legs", "enamel_white", ("Cream", "Gray")),
+    ("GB_DesertWheel_01", "Large observation wheel", "attraction", "ferris wheel cabins turning lights", "enamel_white", ("Red", "Blue")),
+)
+VEGAS_DOWNTOWN = (
+    ("GB_GoldRushCasino_01", "Gold casino front with bulbs", "casino", "gambling lights old bulbs canopy", "rust_dark", ("Cream", "Pink")),
+    ("GB_RedTubeCasino_01", "Red casino front with light tubes", "casino", "gambling lights old neon sign", "fabric_red", ("Dark", "Tan")),
+    ("GB_SunburstCasino_01", "Teal casino front with lit sun", "casino", "gambling lights old bulbs sun", "trailer_teal", ("Cream", "Pink")),
+    ("GB_DowntownHotel_01", "Downtown hotel with gold piers", "casino", "1970s hotel gambling bulbs", "stucco", ("Cream", "Pink")),
+)
 LAS_VEGAS = (
     ("GB_CasinoCrescent_01", "Curved casino resort", "casino", "hotel resort strip gambling skyscraper", "label_white", ("Tan", "Gray", "Pink")),
     ("GB_CasinoTriTower_01", "Three-winged casino hotel", "casino", "1990s hotel resort strip gambling skyscraper", "wallpaper", ("White", "Pink", "Tan")),
@@ -135,9 +163,11 @@ PARIS = (
     ("GB_ParisModernFlats_01", "Round-cornered white flats", "apartments", "1930s art-deco streamline balcony home", "porcelain", ("Cream", "Tan", "Gray")),
 )
 PLACES = (("city", "city usa", CITY), ("main-street", "town main-street usa", STREET), ("town", "town lod background usa", HOUSES),
-          ("new-york", "city new-york usa", NEW_YORK), ("new-york", "city new-york usa landmark", NEW_YORK_SQUARES + NEW_YORK_PARK), ("san-francisco", "city san-francisco usa", SAN_FRANCISCO),
-          ("las-vegas", "city las-vegas usa desert", LAS_VEGAS), ("chicago", "city chicago usa", CHICAGO), ("chicago", "city chicago usa landmark", CHICAGO_RIVER + CHICAGO_LOOP), ("tokyo", "city tokyo japan asia", TOKYO), ("london", "city london england europe", LONDON),
-          ("paris", "city paris france europe", PARIS))
+          ("new-york", "city new-york usa", NEW_YORK), ("new-york", "city new-york usa landmark", NEW_YORK_SQUARES + NEW_YORK_PARK),
+          ("san-francisco", "city san-francisco usa", SAN_FRANCISCO), ("san-francisco", "city san-francisco usa landmark", SF_CORNERS),
+          ("las-vegas", "city las-vegas usa desert", LAS_VEGAS), ("las-vegas", "city las-vegas usa desert landmark", VEGAS_STRIP + VEGAS_DOWNTOWN),
+          ("chicago", "city chicago usa", CHICAGO), ("chicago", "city chicago usa landmark", CHICAGO_RIVER + CHICAGO_LOOP),
+          ("tokyo", "city tokyo japan asia", TOKYO), ("london", "city london england europe", LONDON), ("paris", "city paris france europe", PARIS))
 
 ASSETS_BUILDINGS = {aid: {"name": name, "type": f"building/{place}/{kind}", "tags": f"new building exterior shell {where} {words}", "group": None}
                     for place, where, rows in PLACES for aid, name, kind, words, _, _ in rows}
@@ -145,7 +175,9 @@ WALLS = {aid: wall for _, _, rows in PLACES for aid, _, _, _, wall, _ in rows}
 PAINTS_BUILDINGS = {aid: {"base": "As built", "parts": {"Walls": wall, **({"Windows": GLASS} if aid != "GB_StripSign_01" else {})},
                           "presets": {tint: {"set": {"Walls": TINTS[tint]}} for tint in tints if TINTS[tint] != wall}}
                     for _, _, rows in PLACES for aid, _, _, _, wall, tints in rows}
-BUILD_BUILDINGS = {script: {"script": f"{script}.py", "ids": [row[0] for rows in groups for row in rows]}
-                   for script, groups in (("city_blocks", (CITY,)), ("town_street", (STREET, HOUSES)),
-                                          ("city_types", (NEW_YORK, SAN_FRANCISCO, LAS_VEGAS)), ("city_chicago", (CHICAGO,)), ("chicago_river", (CHICAGO_RIVER,)), ("chicago_loop", (CHICAGO_LOOP,)), ("city_abroad", (TOKYO, LONDON, PARIS)),
-                                          ("ny_squares", (NEW_YORK_SQUARES,)), ("ny_park_midtown", (NEW_YORK_PARK,)))}
+WHEELS = tuple(row for row in VEGAS_STRIP if row[2] == "attraction")
+SCRIPTS = (("city_blocks", (CITY,)), ("town_street", (STREET, HOUSES)), ("city_types", (NEW_YORK, SAN_FRANCISCO, LAS_VEGAS)),
+           ("city_chicago", (CHICAGO,)), ("city_abroad", (TOKYO, LONDON, PARIS)), ("ny_squares", (NEW_YORK_SQUARES,)), ("ny_park_midtown", (NEW_YORK_PARK,)),
+           ("chicago_river", (CHICAGO_RIVER,)), ("chicago_loop", (CHICAGO_LOOP,)), ("sf_corners", (SF_CORNERS,)),
+           ("vegas_strip", (tuple(row for row in VEGAS_STRIP if row not in WHEELS),)), ("vegas_downtown", (VEGAS_DOWNTOWN,)), ("big_wheels", (WHEELS,)))
+BUILD_BUILDINGS = {script: {"script": f"{script}.py", "ids": [row[0] for rows in groups for row in rows]} for script, groups in SCRIPTS}
