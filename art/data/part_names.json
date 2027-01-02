@@ -3048,5 +3048,14 @@
  },
  "GD_Tablet_Holo_01": {
   "$main": "Grips"
- }
+ },
+ "GH_Foosball_01": {"$main": "Cabinet and legs", "fabric_green": "Field", "black": "Grips and trim", "metal_galv": "Rods"},
+ "FD_Cupcake_01": {"$main": "Icing", "paint_white": "Paper cup", "dough": "Cake", "berry_red": "Cherry"},
+ "FD_Cupcake_02": {"$main": "Icing", "paint_yellow": "Paper cup", "dough": "Cake"},
+ "FD_Cupcake_03": {"$main": "Paper cup", "cream": "Icing", "dough": "Cake"},
+ "FD_Cookie_01": {"$main": "Cookie", "dark_brown": "Chocolate chips"},
+ "FD_Muffin_01": {"$main": "Muffin top", "dark_brown": "Paper cup", "navy": "Berries"},
+ "FD_Bagel_01": {"$main": "Crust", "cream": "Seeds"},
+ "FD_BakeryBox_01": {"$main": "Box and lid", "paint_white": "Liner"},
+ "GH_ServingTray_01": {"$main": "Whole tray"}
 }

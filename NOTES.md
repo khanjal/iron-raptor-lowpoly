@@ -1184,7 +1184,7 @@ Eleven more buildings (`art/scripts/city_chicago.py`) and a railway on a steel f
 
 ## A cable car and palms (2027-01-02)
 
-For the views of San Francisco and Las Vegas: a street cable car (`art/scripts/cable_car.py`, brief `docs/assets/briefs/cable-car.md`, in `tools/catalog_elevated.py`) and two palms far off (`city_sky.py`, brief `docs/assets/briefs/city-view.md`); the site goes to 2,262. The cable car is the single-ended kind in size and layout, in our own colors, with no number or name; its cabin has no inside. Checked with `tests/test_cable_car.py` and `tests/test_city_view.py` and looked at in three.js. Not done: the double-ended car, the slot in the street, a turntable, near palms.
+For the views of San Francisco and Las Vegas: a street cable car (`art/scripts/cable_car.py`, brief `docs/assets/briefs/cable-car.md`, in `tools/catalog_elevated.py`) and two palms far off (`city_sky.py`, brief `docs/assets/briefs/city-view.md`); the site goes to 2,271. The cable car is the single-ended kind in size and layout, in our own colors, with no number or name; its cabin has no inside. Checked with `tests/test_cable_car.py` and `tests/test_city_view.py` and looked at in three.js. Not done: the double-ended car, the slot in the street, a turntable, near palms.
 
 ## Things to hold and read (2027-01-02)
 
@@ -1193,3 +1193,7 @@ For the views of San Francisco and Las Vegas: a street cable car (`art/scripts/c
 Known: the leaf opened alone stops 24 degrees short of the left half, so that "Open all" does not push it through the lifted half; a game can turn it the whole way.
 
 **Not checked:** on a phone, or in a game engine other than three.js. The newspaper and its leaf are flat boards: they do not bend.
+
+## The break room (2027-01-02)
+
+Nine models for an office break room that changes from day to day (`art/scripts/break_room.py`, `tools/catalog_break_room.py`, brief `docs/assets/briefs/break-room.md`): a foosball table, three cupcakes, a cookie, a muffin, a bagel, an open bakery box and a serving tray; the site goes to 2,268. The foosball rods spin but do not slide, since a part has one movement; `tests/test_break_room.py` measures that a game may slide them 5 cm itself. **Not checked:** on a phone, or in a game engine other than three.js.
