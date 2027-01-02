@@ -27,7 +27,7 @@ TRIANGLES = 1000
 BACK = (.45, .56, .19)                       # the most that stands out behind a back: width, height, depth
 LINED = .050                                 # the height up to which a hat is lined
 MIDDLE = .02                                 # the lining's ceiling is hidden in the hair: its middle point does not count
-OPEN = {"GW_Visor_01", "GW_Crown_01", "GW_FlowerCrown_01"}    # no crown over the hair, or a low one
+OPEN = {"GW_Visor_01", "GW_Crown_01", "GW_FlowerCrown_01", "GW_Sweatband_01"}    # no crown over the hair, or a low one
 STRAPS = -.03                                # what lies further back than this is not a strap
 
 
@@ -44,13 +44,16 @@ NUMBERS = {name: number for number, (name, _) in enumerate(paints.palette_entrie
 # what is printed or painted on an item (the rosette's star has the color of its tails, which are parts, so it is not here)
 MARKS = {"GW_NameTag_01": "label_white metal_dark", "GW_Lanyard_01": "teddy metal_dark berry_red", "GW_SmileyBadge_01": "black",
          "GW_WizardHat_01": "glow_amber", "GW_Bandana_01": "paint_white", "GW_BunnyEars_01": "pink", "GW_ButterflyWings_01": "paint_white",
-         "GW_HairScarf_01": "paint_white", "GW_WristScreen_01": "glow_white glow_violet"}
+         "GW_HairScarf_01": "paint_white", "GW_WristScreen_01": "glow_white glow_violet", "GW_RainbowPin_01": "food_orange paint_yellow", "GW_RainbowPin_02": "pink", "GW_RainbowPin_03": "alien_violet",
+         "GW_Patch_01": "paint_yellow navy pine paint_white", "GW_Patch_02": "cream fur_grey berry_red food_orange", "GW_Patch_03": "paint_white berry_red leather_brown label_blue"}
 MIRRORED = ("GW_FlatCap_01", "GW_SunHat_01", "GW_BaseballCap_01", "GW_Fedora_01", "GW_BucketHat_01", "GW_TopHat_01",
-            "GW_PillboxHat_01", "GW_Boater_01", "GW_BowlerHat_01")
+            "GW_PillboxHat_01", "GW_Boater_01", "GW_BowlerHat_01",
+            "GW_TrapperHat_01", "GW_CaptainCap_01", "GW_SailorCap_01", "GW_RainHat_01", "GW_NetHat_01")
 
-SETS = [aid for group in ("worn_fifties", "worn_future", "worn_playful") for aid in catalog_worn.BUILD_WORN[group]["ids"]]
+SETS = [aid for group in ("worn_fifties", "worn_future", "worn_playful", "worn_everyday", "worn_explorer") for aid in catalog_worn.BUILD_WORN[group]["ids"]]
 SHOULDER = ("GW_ShoulderDrone_01", "GW_Parrot_01")                  # beside the head, over any chair
-SEPARATE = {"GW_GlowBangles_01"}                                    # worn as several rings
+SEPARATE = {"GW_GlowBangles_01", "GW_HearingAids_01", "GW_Earbuds_01"}   # worn as several rings, or one in each ear
+ON_SKIN = {"GW_HeadScarf_01"}                                       # worn with the hair left out, so its front lies on the forehead
 
 
 def twice_area(corners):
@@ -126,7 +129,7 @@ class Worn(unittest.TestCase):
 
     def test_a_hat_leaves_room_for_the_head(self):
         """Round the head nothing stands further in than the lining, and a closed crown ends above the hair."""
-        for aid in (a for a, point in catalog_worn.WEAR.items() if point in ("hat", "brow")):
+        for aid in (a for a, point in catalog_worn.WEAR.items() if point in ("hat", "brow") and a not in ON_SKIN):
             points = self.models[aid][0]
             inside = [p for p in points if .004 < p[1] < LINED and max(abs(p[0]), abs(p[2])) > MIDDLE and forms.head_need([(p[0], -p[2], p[1])]) < .93]
             self.assertEqual(inside, [], aid)

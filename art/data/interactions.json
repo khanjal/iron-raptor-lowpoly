@@ -92850,6 +92850,548 @@
     }
    },
    "slots": {}
+  },
+  "GO_Printer3D_01": {
+   "parts": {
+    "Bed": {
+     "kind": "slide",
+     "axis": "y",
+     "pivot": [
+      0.0,
+      0.0,
+      0.05
+     ],
+     "limit": 0.04,
+     "rest": 0.0
+    },
+    "Print head": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      -0.01,
+      0.0,
+      0.18
+     ],
+     "limit": 0.03,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GH_EspressoMaker_01": {
+   "parts": {
+    "Lid": {
+     "kind": "hinge",
+     "axis": "y",
+     "pivot": [
+      0.048,
+      0.0,
+      0.153
+     ],
+     "limit": 100,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GH_TeaSet_01": {
+   "parts": {
+    "Lid": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      -0.06,
+      0.02,
+      0.092
+     ],
+     "limit": 0.04,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GD_CatCarrier_01": {
+   "parts": {
+    "Door": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.098,
+      -0.243,
+      0.134
+     ],
+     "limit": -110,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GD_TravelTrunk_01": {
+   "parts": {
+    "Lid": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.198,
+      0.255
+     ],
+     "limit": -95,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GV_BucketTruck_01": {
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.89,
+      -2.56,
+      0.42
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -0.89,
+      -2.56,
+      0.42
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.89,
+      1.16,
+      0.42
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -0.89,
+      1.16,
+      0.42
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GV_CargoBike_01": {
+   "parts": {
+    "Wheel_Front": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      -1.06,
+      0.254
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_Rear": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.81,
+      0.33
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GV_Courier_Neon_01": {
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.52,
+      -0.94,
+      0.25
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -0.52,
+      -0.94,
+      0.25
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.52,
+      0.94,
+      0.25
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -0.52,
+      0.94,
+      0.25
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GV_DeliveryRobot_Neon_01": {
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.235,
+      -0.25,
+      0.1
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -0.235,
+      -0.25,
+      0.1
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_ML": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.235,
+      0.0,
+      0.1
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_MR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -0.235,
+      0.0,
+      0.1
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.235,
+      0.25,
+      0.1
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -0.235,
+      0.25,
+      0.1
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GV_DeliveryTrike_Fifties_01": {
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.395,
+      -0.62,
+      0.33
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -0.395,
+      -0.62,
+      0.33
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_Rear": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.78,
+      0.33
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GV_HotDogCart_Fifties_01": {
+   "parts": {
+    "Wheel_L": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.395,
+      0.26,
+      0.27
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_R": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -0.395,
+      0.26,
+      0.27
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_F": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      -0.46,
+      0.1
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GV_LineTruck_Fifties_01": {
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.875,
+      -2.71,
+      0.46
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -0.875,
+      -2.71,
+      0.46
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.875,
+      1.72,
+      0.46
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -0.875,
+      1.72,
+      0.46
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GV_Moped_01": {
+   "parts": {
+    "Wheel_Front": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      -0.64,
+      0.215
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_Rear": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.58,
+      0.215
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GV_RepairRig_Neon_01": {
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.915,
+      -2.24,
+      0.44
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -0.915,
+      -2.24,
+      0.44
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.915,
+      1.66,
+      0.44
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -0.915,
+      1.66,
+      0.44
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GV_RoadRoller_FiftiesFar_01": {
+   "parts": {
+    "Roll_Front": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      -1.66,
+      0.51
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Roll_Rear": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      1.49,
+      0.635
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GV_RoadRoller_Fifties_01": {
+   "parts": {
+    "Roll_Front": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      -1.66,
+      0.51
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Roll_Rear": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      1.49,
+      0.635
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
   }
  }
 }
