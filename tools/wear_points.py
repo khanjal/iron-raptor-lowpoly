@@ -217,7 +217,7 @@ class Trunk:
         skin = self.around if skin is None else skin
         far = [ray(skin, p, w) for p, w in zip(points, ways)]
         deep = [d if d is not None and 0 < d < .09 else 0.0 for d in far]
-        gaps = [min(-d, .1) for d in far if d is not None and d < 0]
+        gaps = [.1 if d is None else min(-d, .1) for d in far if d is None or d < 0]
         return max(deep), float(np.mean(gaps)) if gaps else .1
 
     def hang(self):
@@ -226,6 +226,7 @@ class Trunk:
         scale = (1 + scale) / 2                                        # a small neck still has a whole chest under it
         strand = halved(halved(np.array([glb(p) for p in forms.STRAND])))      # (the middle of a stretch can lie deeper than its ends)
         ways = halved(halved(np.array([glb(w) for w in forms.away(forms.STRAND, (0.0, -.02, -.12))])))
+        card = np.array([glb(p) for p in forms.CARD])
         near = self.around[(self.around[:, :, 0].max(1) > 0) & (self.around[:, :, 2].max(1) > -.05)]      # the strand is the left one: the rest only takes time
         best = None
         for angle in np.radians(np.arange(-16, 16.1, 2)):
@@ -234,7 +235,9 @@ class Trunk:
             for out in np.arange(-.05, .0301, .004):
                 at = np.array((0, self.base, self.collar - forms.NECK_Y * scale + out))
                 deep, gap = self.sunk(points[8:] + at, faces[8:], near)
-                score = gap + 20 * deep
+                score = gap + 20 * max(0, deep - .0015)
+                if best is None or score < best[0]:                    # (the card may hang free, but not in the cloth)
+                    score += 20 * self.sunk(turned(card * scale, turn) + at, [(0, 0, 1)] * len(card), near)[0]
                 if best is None or score < best[0]:
                     best = (score, at, turn)
         return spot("spine_03", best[1], scale, best[2])
@@ -311,6 +314,7 @@ def closet_of(name):
     closet = json.loads(CLOSET.read_text(encoding="utf-8"))
     bare = closet["body"]["mesh"]
     tops = [g for g in closet["garments"] if g["slot"] == "Top" and "Outer" not in g.get("without", ())]
+    ties = [g["mesh"] for g in closet["garments"] if g["slot"] == "Tie"]
     rows = {bare: points_of(BodyMesh(name, [bare]), (*HAIR, "face"))}
     for garment in closet["garments"]:
         slot, mesh = garment["slot"], garment["mesh"]
@@ -318,8 +322,10 @@ def closet_of(name):
             rows[mesh] = points_of(BodyMesh(name, [bare, mesh]), HAIR)
         elif slot == "Top":
             rows[mesh] = points_of(BodyMesh(name, [bare, mesh]), (*NECK, *OVER))
+            if "Tie" not in garment.get("without", ()):
+                rows[mesh] |= points_of(BodyMesh(name, [bare, mesh, *ties]), ("hang",))               # what hangs there goes over the tie
         elif slot == "Outer":
-            under = [top["under" if garment.get("sleeves") else "mesh"] for top in tops]       # over all of them at once, so that what hangs there goes into none
+            under = [top.get("under", top["mesh"]) if garment.get("sleeves") else top["mesh"] for top in tops]       # over all of them at once, so that what hangs there goes into none
             rows[mesh] = points_of(BodyMesh(name, [bare, *under, mesh]), OVER)
     return rows
 
