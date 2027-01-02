@@ -82,14 +82,14 @@ def dial(side, u, v, r, gap=NEAR, face=WARM, rim=DARK, marks=12, out=0.0):
     stroke(2 * pi * 10 / 60, -r * 0.1, r * 0.8, r * 0.045, 4)
 
 
-def doorway(side, u, wide, high, colour=DARK, leaves=2, out=0.25):
-    """A street entrance that stands a little in front of the wall, with a pane in each leaf and one over them."""
+def doorway(side, u, wide, high, colour=DARK, leaves=2, out=0.25, foot=0.0):
+    """A street entrance that stands a little in front of the wall, from `foot` up to `high`, with a pane in each leaf and one over them."""
     a, b = u - wide / 2, u + wide / 2
-    side.slab(colour, (a, b), (0.0, high), out, 0.0, "lrt")
+    side.slab(colour, (a, b), (foot, high), out, 0.0, "lrt")
     for across in bays(a + 0.15, b - 0.15, leaves, (wide - 0.3) / leaves - 0.15):
-        side.pane(across, (0.15, 2.4), out + NEAR)
-    if high > 3.6:
-        side.pane((a + 0.25, b - 0.25), (2.7, high - 0.3), out + NEAR)
+        side.pane(across, (foot + 0.15, foot + 2.4), out + NEAR)
+    if high - foot > 3.6:
+        side.pane((a + 0.25, b - 0.25), (foot + 2.7, high - 0.3), out + NEAR)
 
 
 def arched(side, colour, u, half, up, out, n=6, pane=True):
