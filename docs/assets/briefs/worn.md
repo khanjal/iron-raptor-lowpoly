@@ -208,7 +208,7 @@ The dials: twelve is away from the wearer, three towards the hand.
 
 ## Earrings (2027-01-02)
 
-Twelve pairs (`worn_earrings.py`) at a wear point of their own, `lobes`: headphones move out with the hair, an earring may not. The people share one ear, scaled with the head, so the point is measured at one place on it, .009 over its lowest point, for all sixteen bodies that have room for earrings (not GP_Grandparent_01). Where hair covers the ear, the pair lies on the hair: hidden under it, someone who picks a pair would see nothing. A robot wears them under its ear discs. The outer face of a lobe is at x = `LOBE_X` in `worn_forms.py`; the model's post goes 10 mm into it. Made about half larger than life, like the ears.
+Twelve pairs (`worn_earrings.py`) at a wear point of their own, `lobes`: headphones move out with the hair, an earring may not. The people share one ear, scaled with the head, so the point is measured at one place on it, .009 over its lowest point, for all sixteen bodies that have room for earrings (not GP_Grandparent_01). Where hair covers the ear, the pair lies on the hair: hidden under it, someone who picks a pair would see nothing. The pair is then up to a fifth larger, as the scale is what moves it outwards. A robot wears them under its ear discs. The outer face of a lobe is at x = `LOBE_X` in `worn_forms.py`; the model's post goes 10 mm into it. Made about half larger than life, like the ears.
 
 | Item | Size, without the post | What makes it that one |
 | --- | --- | --- |
@@ -222,7 +222,7 @@ Twelve pairs (`worn_earrings.py`) at a wear point of their own, `lobes`: headpho
 | LightEarrings | 66 mm long | three panes of light in a dark frame with a point, a lit stud |
 | CherryEarrings | 54 mm long | two cherries on stalks of two lengths, a leaf |
 | SunMoonEarrings | 54 mm long | a sun on the left ear; on the right a crescent with a star in it |
-| DiceEarrings | cube 20 mm | dots in the surface, hung by a chain |
+| DiceEarrings | cube 20 mm | dots in the surface, two opposite sides make seven, the chain in the middle of the one |
 | DaisyEarrings | 37 mm | ten petals in two layers, a domed middle |
 
 ## For a party (2027-01-02)
@@ -235,12 +235,12 @@ Eleven pieces (`worn_party.py`) at the same wear points and with the same limits
 | HairFlower | top | a hibiscus over the left ear: five cupped petals, a long pistil with five dots |
 | ButterflyClips | top | four clips of the nineties, each on its own, on the sides where hair of every kind is as wide as a hair band |
 | DuckBill | face | the upper half broad and flat with two nostrils, the lower one shorter |
-| CarrotNose | face | a snowman's: a little crooked, with short lines across |
+| CarrotNose | face | a snowman's: a little crooked, with short lines across in the surface |
 | PigSnout | face | flared towards a flat front, nostrils in the surface |
 | Ruff | neck | 26 deep folds, a band round the neck |
-| Corsage | wrist | a rose of two rings of petals and a bud, two more buds, a ribbon tied underneath |
+| Corsage | wrist | a rose of two rings of petals and a bud, two more buds, two tails of ribbon hanging from the band |
 | WindUpKey | back | a key with two rings on a shaft with a collar, a round plate on the back, no straps |
-| FoamSwords | back | two toy swords crossed, points down, in loops on a belt plate |
+| FoamSwords | back | two toy swords crossed, points down, each in a loop on a belt plate |
 | SlothPack | back | a bag in the shape of a sloth whose arms are the straps; the dark patches round its eyes slope down |
 
 Left out: a sweatband for the wrist. Anything wider than a watch strap disappears in the sleeve at one end and in the hand at the other.

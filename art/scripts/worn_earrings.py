@@ -50,9 +50,9 @@ class Ear:
         """Paint on a face that looks outwards at depth w."""
         worn.mark(p, colour, outline, lambda u, v: self(u, v, w))
 
-    def turned(self, p, colour, profile, n=8, at=(0.0, 0.0)):
+    def turned(self, p, colour, profile, n=8):
         """A round piece hanging upright: (height, radius) pairs."""
-        lib.skin(p, colour, [[self(at[0] + r * cos(2 * pi * k / n), v, at[1] + r * sin(2 * pi * k / n)) for k in range(n)] for v, r in profile])
+        lib.skin(p, colour, [[self(r * cos(2 * pi * k / n), v, r * sin(2 * pi * k / n)) for k in range(n)] for v, r in profile])
 
 
 def stud(p, colour, side, radius=.0050):
@@ -102,21 +102,21 @@ def drop_earrings():
         for k, (v, r, below, s) in enumerate(((-.0225, .0040, -.0340, .0088), (-.0340, .0088, -.0425, .0102), (-.0425, .0102, -.0520, .0022))):
             for i in range(6):
                 a, b = 2 * pi * i / 6, 2 * pi * (i + 1) / 6
-                hol.facet(p, SKY if (i + k) % 2 else BLUE, [ear(q * cos(t), h, q * sin(t)) for q, h, t in ((r, v, b), (r, v, a), (s, below, a), (s, below, b))])
+                hol.facet(p, SKY if (i + k) % 2 else BLUE, [ear(q * cos(t), h, q * sin(t)) for q, h, t in ((r, v, a), (r, v, b), (s, below, b), (s, below, a))])
         for v, r, flip in ((-.0225, .0040, False), (-.0520, .0022, True)):
             ring = [ear(r * cos(2 * pi * i / 6), v, r * sin(2 * pi * i / 6)) for i in range(6)]
             hol.facet(p, BLUE, ring[::-1] if not flip else ring)
     return p
 
 
-def chain(p, colour, ear, start, end, links=3, u=0.0):
-    """A few links on a line down."""
-    long = (start - end) / links
-    for k in range(links):
+def chain(p, colour, ear, start, end):
+    """Three links on a line down."""
+    long = (start - end) / 3
+    for k in range(3):
         top = start - k * long
         across = .0026 if k % 2 else .0008
         deep = .0008 if k % 2 else .0026
-        lib.sweep(p, colour, [ear(u + across * sin(2 * pi * i / 6), top - long / 2 + (long / 2 + .0012) * cos(2 * pi * i / 6), deep * sin(2 * pi * i / 6)) for i in range(6)], .0010, n=3, closed=True)
+        lib.sweep(p, colour, [ear(across * sin(2 * pi * i / 6), top - long / 2 + (long / 2 + .0012) * cos(2 * pi * i / 6), deep * sin(2 * pi * i / 6)) for i in range(6)], .0010, n=3, closed=True)
 
 
 @piece("StarEarrings")
@@ -217,8 +217,6 @@ def cherry_earrings():
             lib.sweep(p, GREEN, [ear(0, -.0010, .0006), ear(u * .35, v * .40), ear(u, v + .0090, lean)], .0013, n=4)
             at = ear(u, v, lean)
             lib.lathe(p, RED, [(at.z + h * .0096, r * .0102) for h, r in ((-1, .30), (-.62, .80), (0, 1), (.62, .84), (.92, .40), (.78, .12))], centre=(at.x, at.y), n=9)
-            glint = ear(u - .0044, v + .0036, lean + .0082)
-            worn.pearl(p, WHITE, glint, .0016)
         leaf = [(0, -.0030), (side * .0090, -.0010), (side * .0175, -.0055), (side * .0240, -.0140), (side * .0130, -.0130), (side * .0050, -.0090)]
         ear.slab(p, GREEN, leaf, .0006, .0020)
     return p
@@ -235,7 +233,7 @@ def sun_moon_earrings():
         mid = -.0365
         if side == 1:
             rays = worn.star(10, .0175, .0110, at=(0, mid))
-            ear.slab(p, GOLD, rays, -.0014, .0014)
+            ear.slab(p, YELLOW, rays, -.0014, .0014)
             ear.slab(p, YELLOW, lib.circle(12, .0098, 0, mid), -.0030, .0030, bevel=.0012)
         else:
             arc = [(.0165 * cos(t), mid + .0165 * sin(t)) for t in (radians(a) for a in range(50, 311, 20))]
@@ -248,7 +246,7 @@ def sun_moon_earrings():
 
 @piece("DiceEarrings")
 def dice_earrings():
-    """A die on each ear, hung by a corner of its top."""
+    """A die on each ear, its chain in the middle of the one."""
     p = Prop("GW_DiceEarrings_01")
     half = .0098
     for side in SIDES:
@@ -262,6 +260,9 @@ def dice_earrings():
         for name, spots in pips.items():
             for u, v in spots:
                 worn.mark(p, WHITE, lib.circle(6, .0018, u * .0098, v * .0098), faces[name])
+        for u, v in [(a, b) for a in (-.5, .5) for b in (-.5, 0, .5)]:
+            worn.mark(p, WHITE, lib.circle(6, .0018, u * .0098, v * .0098), lambda a, b, ear=ear: ear(a, mid - half, b))
+        worn.mark(p, WHITE, lib.circle(8, .0034), lambda a, b, ear=ear: ear(a, mid + half, -b))
         for u, v in pips["back"][:2]:
             worn.mark(p, WHITE, lib.circle(6, .0018, u * .0098, v * .0098), lambda a, b, ear=ear: ear(-half, mid + b, a))
     return p

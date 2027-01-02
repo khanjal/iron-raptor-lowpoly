@@ -532,7 +532,7 @@ def stitch(p, colour, corners, r, side):
     hol.facet(p, colour, low)
     if side:
         a, b = side
-        hol.facet(p, colour, [low[a], low[b], high[b], high[a]])
+        hol.facet(p, colour, [low[b], low[a], high[a], high[b]])
 
 
 @piece("FriendshipBracelet")

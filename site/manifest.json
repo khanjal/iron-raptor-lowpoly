@@ -67619,7 +67619,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 652,
+   "triangles": 632,
    "size": [
     0.471,
     0.479,
@@ -68044,7 +68044,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 988,
+   "triangles": 992,
    "size": [
     0.493,
     0.432,
@@ -68067,7 +68067,7 @@
      "hex": "#E9DCC0"
     },
     {
-     "part": "Eye patches",
+     "part": "Eye patches and pocket",
      "swatch": 36,
      "hex": "#4A3322"
     },
@@ -68684,7 +68684,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 772,
+   "triangles": 668,
    "size": [
     0.28,
     0.058,
@@ -68705,11 +68705,6 @@
      "part": "Stalks and leaves",
      "swatch": 78,
      "hex": "#3F7A3A"
-    },
-    {
-     "part": "Glints",
-     "swatch": 6,
-     "hex": "#E6E2D6"
     }
    ],
    "paints": [
@@ -68723,8 +68718,7 @@
      "hex": "#E0B83A",
      "swap": {
       "123": "#E0B83A",
-      "78": "#2F5A3A",
-      "6": "#E6E2D6"
+      "78": "#2F5A3A"
      }
     },
     {
@@ -68732,8 +68726,7 @@
      "hex": "#8A2E2E",
      "swap": {
       "123": "#8A2E2E",
-      "78": "#8FBF3A",
-      "6": "#EFB3AC"
+      "78": "#8FBF3A"
      }
     }
    ],
@@ -68932,10 +68925,10 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 580,
+   "triangles": 640,
    "size": [
     0.273,
-    0.047,
+    0.048,
     0.026
    ],
    "glb": "models/GW_DiceEarrings_01.glb",
@@ -69148,7 +69141,7 @@
      "hex": "#C8243A"
     },
     {
-     "part": "Quills",
+     "part": "Studs and quills",
      "swatch": 2,
      "hex": "#A9B4BC"
     }
@@ -78938,7 +78931,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 172,
+   "triangles": 108,
    "size": [
     0.047,
     0.047,
@@ -79008,7 +79001,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 224,
+   "triangles": 200,
    "size": [
     0.082,
     0.072,

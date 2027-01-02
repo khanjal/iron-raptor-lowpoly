@@ -20,9 +20,9 @@ from fresh_lib import Prop
 from mathutils import Vector
 
 PIECES, piece = lib.registry()
-GOLD, STEEL, WHITE, DARK, RED, YELLOW, BLACK, CREAM = "gold", "metal_galv", "paint_white", "metal_dark", "berry_red", "paint_yellow", "black", "cream"
-BLUE, SKY, GREEN, PINK, ORANGE, VIOLET, TAN, BROWN = "label_blue", "tile_blue", "plant_green", "pink", "food_orange", "alien_violet", "tan", "dark_brown"
-ROSE, WINE, TEAL, MINT, BARK, LEAF = "fabric_pink", "fabric_red", "trailer_teal", "tile_green", "teddy", "pine"
+GOLD, STEEL, WHITE, YELLOW, BLACK, CREAM = "gold", "metal_galv", "paint_white", "paint_yellow", "black", "cream"
+SKY, GREEN, PINK, ORANGE, VIOLET, BROWN = "tile_blue", "plant_green", "pink", "food_orange", "alien_violet", "dark_brown"
+ROSE, WINE, FUR = "fabric_pink", "fabric_red", "teddy"
 SIDES = (1, -1)
 
 
@@ -145,14 +145,21 @@ def across(y, z, half, tall, n=10):
     return [(half * cos(2 * pi * k / n), y, z + tall * sin(2 * pi * k / n)) for k in range(n)]
 
 
+def on_face(near, far, k):
+    """Places on one side of a piece drawn through rings: u across the side (0 to 1), t from the near ring to the far one."""
+    a, b, c, d = (Vector(q) for q in (near[k], near[(k + 1) % len(near)], far[k], far[(k + 1) % len(far)]))
+    return lambda u, t: a.lerp(b, u).lerp(c.lerp(d, u), t)
+
+
 @piece("DuckBill")
 def duck_bill():
     """A duck's bill that sits on the nose: a broad upper half over a shorter lower one."""
     p = Prop("GW_DuckBill_01")
-    lib.skin(p, ORANGE, [across(y, z, half, tall) for y, z, half, tall in ((.006, -.036, .027, .034), (-.020, -.040, .033, .030), (-.046, -.050, .034, .017), (-.072, -.055, .041, .010), (-.092, -.054, .041, .007), (-.104, -.052, .026, .004))])
+    upper = [across(y, z, half, tall) for y, z, half, tall in ((.006, -.036, .027, .034), (-.020, -.040, .033, .030), (-.046, -.050, .034, .017), (-.072, -.055, .041, .010), (-.092, -.054, .041, .007), (-.104, -.052, .026, .004))]
+    lib.skin(p, ORANGE, upper)
     lib.skin(p, "golden", [across(y, z, half, tall) for y, z, half, tall in ((.004, -.066, .022, .008), (-.040, -.069, .029, .0062), (-.070, -.0705, .034, .0052), (-.084, -.069, .020, .0032))])
-    for s in SIDES:
-        lib.sweep(p, BROWN, [(s * .0125, -.0455, -.0345), (s * .0140, -.0550, -.0400)], .0026, n=5)
+    for k in (1, 3):
+        worn.mark(p, BROWN, [(.5 + .22 * cos(2 * pi * i / 6), .78 + .17 * sin(2 * pi * i / 6)) for i in range(6)], on_face(upper[1], upper[2], k))
     return p
 
 
@@ -161,11 +168,10 @@ def carrot_nose():
     """A snowman's nose: a carrot, a little crooked."""
     p = Prop("GW_CarrotNose_01")
     path = ((.004, -.044, 0, .0235), (-.020, -.045, 0, .0220), (-.042, -.047, .001, .0178), (-.064, -.0495, .003, .0135), (-.086, -.0505, .003, .0090), (-.104, -.0500, .001, .0040))
-    lib.skin(p, ORANGE, [[(x + r * cos(2 * pi * k / 8), y, z + r * sin(2 * pi * k / 8)) for k in range(8)] for y, z, x, r in path])
-    for k, a in ((1, 1.2), (2, 2.5), (2, .2), (3, 1.6)):
-        y, z, x, r = path[k]
-        ends = [(x + (r + .0002) * cos(a + d), y, z + (r + .0002) * sin(a + d)) for d in (-.55, 0, .55)]
-        lib.sweep(p, "rust", ends, [.0006, .0016, .0006], n=4)
+    rings = [[(x + r * cos(2 * pi * k / 8), y, z + r * sin(2 * pi * k / 8)) for k in range(8)] for y, z, x, r in path]
+    lib.skin(p, ORANGE, rings)
+    for row, side, t in ((0, 1, .8), (1, 2, .6), (1, 0, .3), (1, 3, .9), (2, 1, .5), (2, 3, .4), (3, 2, .5), (3, 0, .3)):
+        worn.mark(p, "rust", [(.10, t), (.50, t - .11), (.90, t), (.50, t + .11)], on_face(rings[row], rings[row + 1], side))
     return p
 
 
@@ -259,8 +265,9 @@ def foam_swords():
         lib.skin(p, YELLOW, [[at(a, b, c) for b, c in ((-.050, -.011), (.050, -.011), (.050, .011), (-.050, .011))] for a in (.108, .130)])
         lib.sweep(p, BLACK, [at(.128, 0, 0), at(.205, 0, 0)], .0105, n=7)
         worn.pearl(p, YELLOW, at(.214, 0, 0), .0165, n=8)
-    for s in SIDES:
-        lib.block(p, BROWN, (s * .034 - .014, .020, -.262), (s * .034 + .014, .076, -.246), cut=.002)
+        loop = ((-.024, 0), (-.010, -.0125), (.010, -.0125), (.024, 0), (.010, .0125), (-.010, .0125))
+        lib.skin(p, BROWN, [[at(a, b, c) for b, c in loop] for a in (-.064, -.036)])
+    lib.block(p, BROWN, (.020, .020, -.264), (.044, .056, -.242), cut=.002)                      # holds the outer loop off the plate
     return p
 
 
@@ -270,14 +277,14 @@ def sloth_pack():
     p = Prop("GW_SlothPack_01")
     ways = forms.away(forms.STRAP, forms.STRAP_MIDDLE)
     for path, face in ((forms.STRAP, ways), (worn.mirror(forms.STRAP), worn.mirror(ways))):
-        worn.ribbon(p, BARK, path, face, .032, .013)
+        worn.ribbon(p, FUR, path, face, .032, .013)
     for s in SIDES:
-        lib.sweep(p, BARK, [(s * .086, .012, -.066), (s * .078, .032, -.090), (s * .050, .050, -.150)], [.017, .024, .030], n=6)                 # the shoulders
-        lib.sweep(p, BARK, [(s * .142, .016, -.362), (s * .100, .046, -.345), (s * .070, .060, -.330)], [.014, .018, .020], n=5)
-    lib.skin(p, BARK, [[(a * cos(2 * pi * k / 10), y + b * sin(2 * pi * k / 10), z) for k in range(10)]
+        lib.sweep(p, FUR, [(s * .086, .012, -.066), (s * .078, .032, -.090), (s * .050, .050, -.150)], [.017, .024, .030], n=6)                 # the shoulders
+        lib.sweep(p, FUR, [(s * .142, .016, -.362), (s * .100, .046, -.345), (s * .070, .060, -.330)], [.014, .018, .020], n=5)
+    lib.skin(p, FUR, [[(a * cos(2 * pi * k / 10), y + b * sin(2 * pi * k / 10), z) for k in range(10)]
                        for z, a, b, y in ((-.400, .050, .034, .050), (-.380, .100, .056, .062), (-.310, .128, .070, .074), (-.230, .118, .066, .070), (-.160, .088, .052, .056), (-.125, .056, .036, .044))])
     head = (.078, -.078)
-    lib.skin(p, BARK, [[(a * cos(2 * pi * k / 10), head[0] + b * sin(2 * pi * k / 10), head[1] + h) for k in range(10)]
+    lib.skin(p, FUR, [[(a * cos(2 * pi * k / 10), head[0] + b * sin(2 * pi * k / 10), head[1] + h) for k in range(10)]
                        for h, a, b in ((-.072, .030, .028), (-.054, .070, .060), (-.008, .090, .072), (.036, .074, .060), (.058, .034, .030))])
     face = Spot((0, head[0] + .050, head[1] - .006), (0, 1, 0), up=(0, 0, 1))
     face.rings(p, CREAM, ((0, .070, .050), (.018, .066, .046), (.030, .046, .032)), n=10)
@@ -286,13 +293,13 @@ def sloth_pack():
         patch.rings(p, BROWN, ((-.008, .029, .0165), (.0050, .025, .0135)), n=8)
         patch.rings(p, BLACK, ((.0045, .0075, .0075), (.0098, .0044, .0044)), n=6)
         foot = Vector((s * .098, .112, -.372))
-        lib.sweep(p, BARK, [(s * .086, .080, -.340), foot, foot + Vector((s * .012, .030, .004))], [.032, .030, .024], n=6)
+        lib.sweep(p, FUR, [(s * .086, .080, -.340), foot, foot + Vector((s * .012, .030, .004))], [.032, .030, .024], n=6)
         for k in (-1, 0, 1):
             tip = foot + Vector((s * .012 + k * .012, .026, .004))
             lib.sweep(p, CREAM, [tip, tip + Vector((0, .010, .010)), tip + Vector((0, .008, .024))], [.0050, .0044, .0014], n=4)
     face.rings(p, BLACK, ((.026, .0130, .0090), (.0370, .0080, .0056)), n=6)
-    lib.sweep(p, BROWN, [face(u, v, w) for u, v, w in ((-.024, -.015, .0265), (-.012, -.0215, .0300), (.012, -.0215, .0300), (.024, -.015, .0265))], .0018, n=4)
-    lib.sweep(p, CREAM, [(.060, .120, -.190), (.050, .132, -.240), (-.050, .132, -.240), (-.060, .120, -.190)], .0026, n=4)
+    lib.sweep(p, BLACK, [face(u, v, w) for u, v, w in ((-.024, -.015, .0265), (-.012, -.0215, .0300), (.012, -.0215, .0300), (.024, -.015, .0265))], .0018, n=4)
+    lib.sweep(p, BROWN, [(.060, .1085, -.190), (.050, .1290, -.240), (.037, .1342, -.240), (-.037, .1342, -.240), (-.050, .1290, -.240), (-.060, .1085, -.190)], .0026, n=3)
     return p
 
 

@@ -446,14 +446,14 @@ _earrings("GW_PearlEarrings_01", "Pearl earrings", "studs", "pearls studs classi
 _earrings("GW_DropEarrings_01", "Gem drop earrings", "drops", "gems drops stones formal blue silver", "Blue and silver", {LIT_FACETS: SKY, SHADED_FACETS: "label_blue", "Settings": STEEL, "Top stones": PALE},
           ((GREEN_GOLD, (APPLE_GREEN, "pine", GOLD, PALE)), (RED_AND_GOLD, ("fabric_red", MAROON, GOLD, PALE)), ("Violet and silver", ("alien_violet", "navy", STEEL, PALE))))
 _earrings("GW_StarEarrings_01", "Star earrings", "stars", "stars chain night yellow silver", "Yellow and silver", {"Large stars": YELLOW, CHAINS: STEEL}, (("Silver", (PALE, STEEL)), ("Pink and gold", (LILAC, GOLD)), (BLUE_AND_GOLD, ("label_blue", GOLD))))
-_earrings("GW_FeatherEarrings_01", "Feather earrings", "feathers", "feathers bead boho festival teal", "Teal", {"Long feathers": "trailer_teal", "Short feathers": PALE, "Long tips": NAVY, "Beads": BERRY, "Quills": STEEL},
+_earrings("GW_FeatherEarrings_01", "Feather earrings", "feathers", "feathers bead boho festival teal", "Teal", {"Long feathers": "trailer_teal", "Short feathers": PALE, "Long tips": NAVY, "Beads": BERRY, "Studs and quills": STEEL},
           (("Brown", ("leather_brown", CREAM, BARK, "trailer_teal", GOLD)), ("Sunset", ("food_orange", YELLOW, MAROON, PURPLE, GOLD))))
 _earrings("GW_ClipEarrings_01", "Round clip-on earrings", "clip-ons", "clip-ons round enamel 1950s retro red gold", RED_AND_GOLD, {"Enamel": BERRY, "Rims": GOLD},
           (("White", (PALE, GOLD)), ("Turquoise", ("trailer_teal", GOLD)), ("Black", (BLACK, STEEL))))
 _earrings("GW_TasselEarrings_01", "Tassel earrings", "tassels", "tassels silk party pink gold", "Pink", {"Tassels": LILAC, "Caps": GOLD}, (("Green", ("pine", GOLD)), ("Blue", ("label_blue", STEEL)), ("Yellow", (YELLOW, GOLD))))
 _earrings("GW_LightEarrings_01", "Light bar earrings", "light-bars", "glow neon light future cyberpunk cyan", "Cyan", {"Bars": CYAN, "Frames": DARK, "Stud lights": "glow_violet"},
           (("Green", (GLOW_GREEN, BLACK, "glow_white")), ("Red", ("glow_red", DARK, "glow_amber")), ("Purple", ("glow_violet", PALE, CYAN))))
-_earrings("GW_CherryEarrings_01", "Cherry earrings", "cherries", "cherries fruit cute fun summer red", "Red", {"Cherries": BERRY, "Stalks and leaves": "plant_green", "Glints": PALE}, (("Yellow", (YELLOW, "pine", PALE)), ("Dark", (MAROON, GREEN, "pink"))))
+_earrings("GW_CherryEarrings_01", "Cherry earrings", "cherries", "cherries fruit cute fun summer red", "Red", {"Cherries": BERRY, "Stalks and leaves": "plant_green"}, (("Yellow", (YELLOW, "pine")), ("Dark", (MAROON, APPLE_GREEN))))
 _earrings("GW_SunMoonEarrings_01", "Sun and moon earrings", "sun-moon", "sun moon star celestial odd gold silver", "Gold and silver", {"Sun and star": YELLOW, CHAINS: GOLD, "Moon": STEEL}, (("Copper", ("food_orange", "copper", PALE)), ("Blue", (SKY, STEEL, "label_blue"))))
 _earrings("GW_DiceEarrings_01", "Dice earrings", "dice", "dice game lucky fun red", "Red", {"Dice": BERRY, "Dots": PALE, CHAINS: STEEL}, (("White", (PALE, BLACK, STEEL)), ("Blue", ("label_blue", PALE, STEEL)), ("Black", (BLACK, PALE, GOLD))))
 _earrings("GW_DaisyEarrings_01", "Daisy earrings", "daisies", "daisies flowers enamel summer white yellow", "White", {PETALS: PALE, "Middles": YELLOW, STUDS: GOLD}, (("Pink", (LILAC, YELLOW, GOLD)), ("Blue", ("label_blue", PALE, STEEL)), ("Orange", ("food_orange", BARK, GOLD))))
@@ -482,5 +482,5 @@ _party("wrist", "GW_Corsage_01", "Wrist corsage", "corsage", "corsage rose flowe
 _party("back", "GW_WindUpKey_01", "Wind-up key", "wind-up-key", "wind-up key clockwork toy robot funny gold", "Gold", {"Key": GOLD, "Plate": STEEL}, (("Silver", (STEEL, NIGHT)), ("Red", (BERRY, PALE)), ("Copper", ("copper", BARK))))
 _party("back", "GW_FoamSwords_01", "Foam swords", "foam-swords", "foam swords toy knight pirate play blue orange", "Blue and orange", {"First blade": SKY, "Second blade": "food_orange", "Guards and ends": YELLOW, STRAPS: BARK, "Grips": BLACK},
        (("Green and violet", (APPLE_GREEN, PURPLE, PALE, BLACK, NIGHT)), ("Silver", (STEEL, "fabric_grey", GOLD, "leather_brown", BARK))))
-_party("back", "GW_SlothPack_01", "Sloth backpack", "sloth-pack", "sloth plush backpack animal cute hug brown", "Brown", {"Fur": TEDDY, "Face and claws": CREAM, "Eye patches": BARK, "Eyes and nose": BLACK},
+_party("back", "GW_SlothPack_01", "Sloth backpack", "sloth-pack", "sloth plush backpack animal cute hug brown", "Brown", {"Fur": TEDDY, "Face and claws": CREAM, "Eye patches and pocket": BARK, "Eyes and nose": BLACK},
        (("Grey", (GREY_CAT, PALE, NIGHT, BLACK)), ("Pink", (LILAC, PALE, PURPLE, BLACK))))
