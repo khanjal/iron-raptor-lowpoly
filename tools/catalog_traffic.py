@@ -1,6 +1,7 @@
 """More street traffic (art/scripts/traffic_fifties.py, traffic_today.py, traffic_neon.py; docs/assets/briefs/street-traffic.md): kinds of cars, vans,
 trucks and a bus for the 1950s, today and a neon future, and service vehicles (art/scripts/service_fifties.py, service_today.py, service_neon.py;
-service-vehicles.md), each with a version for far off.
+service-vehicles.md), and what tells the streets of London, Paris, Tokyo and Las Vegas apart (art/scripts/cities_fifties.py, cities_today.py, cities_neon.py;
+city-traffic.md), each with a version for far off.
 
 Plain data like catalog.py, which merges BUILD_TRAFFIC, ASSETS_TRAFFIC and PAINTS_TRAFFIC at its end.
 """
@@ -9,10 +10,11 @@ RED, BLUE, GREEN, TEAL, YELLOW, WHITE, BLACK, GREY, CREAM = ("cloth_red", "truck
                                                              "enamel_cream")
 PINK, SKY, MINT, MAROON, ORANGE, VIOLET, SAND, SLATE, SILVER = ("pink", "siding_blue", "tile_green", "barn_red", "basket_orange", "alien_violet", "stucco", "fabric_blue",
                                                                 "siding_grey")
+SKY_BLUE = "Sky blue"                 # the name of a color in the lists below
 OLD_WORDS, NOW_WORDS, NEON_WORDS = "1950s fifties retro classic", "modern today", "future futuristic neon cyberpunk sci-fi"
 ROAD, AIR = "vehicles/road", "vehicles/air"
 # the colors an era's cars come in, by name; a model's own color is left out of its presets
-OLD = {"Pink": PINK, "Red": RED, "Green": GREEN, "Sky blue": SKY, "Maroon": MAROON, "Teal": TEAL, "Mint": MINT, "Black": BLACK}
+OLD = {"Pink": PINK, "Red": RED, "Green": GREEN, SKY_BLUE: SKY, "Maroon": MAROON, "Teal": TEAL, "Mint": MINT, "Black": BLACK}
 NOW = {"Red": "label_red", "Yellow": "banana_yellow", "Slate blue": SLATE, "Black": BLACK, "Gray": GREY, "Sand": SAND, "Blue": BLUE, "White": WHITE, "Green": "tractor_green", "Silver": SILVER}
 NEON = {"Lime": "alien_green", "Yellow": YELLOW, "Red": "label_red", "Sand": SAND, "Teal": TEAL, "Blue": "label_blue", "Gray": GREY, "Violet": VIOLET, "Orange": ORANGE, "Black": BLACK}
 
@@ -22,7 +24,7 @@ FIFTIES = {
     "GV_Hardtop_Fifties": ("Hardtop, 1950s", f"{ROAD}/coupe", "car two-door chrome two-tone", "Pink", BODY),
     "GV_Convertible_Fifties": ("Convertible, 1950s", f"{ROAD}/convertible", "car two-door open top chrome", "Red", BODY),
     "GV_RoundSedan_Fifties": ("Round-backed sedan, 1940s", f"{ROAD}/sedan", "car four-door fastback", "Green", BODY),
-    "GV_SmallCar_Fifties": ("Small car, 1950s", f"{ROAD}/city-car", "car compact import tiny", "Sky blue", BODY),
+    "GV_SmallCar_Fifties": ("Small car, 1950s", f"{ROAD}/city-car", "car compact import tiny", SKY_BLUE, BODY),
     "GV_PanelVan_Fifties": ("Panel van, 1950s", f"{ROAD}/van", "delivery van shop", "Maroon", BODY),
     "GV_MilkTruck_Fifties": ("Milk truck, 1950s", f"{ROAD}/van", "delivery dairy milkman crates bottle", "Teal", BODY),
     "GV_BoxTruck_Fifties": ("Moving truck, 1950s", f"{ROAD}/box-truck", "box truck cargo removal", "Green", "Cab and stripe"),
@@ -73,15 +75,40 @@ SERVICE_NEON = {
     "GV_NoodleTruck_Neon": ("Noodle truck, neon future", f"{ROAD}/food", "food bowl chopsticks lanterns hatch vendor", "Orange", BODY),
     "GV_Sweeper_Neon": ("Street sweeper, neon future", f"{ROAD}/truck", "brush broom cleaning tank", "Lime", BODY),
 }
+CITY_OLD = {
+    "GV_BlackCab_Fifties": ("Black cab, 1950s", f"{ROAD}/taxi", "car taxi london luggage platform", "Black", BODY),
+    "GV_DoubleDecker_Fifties": ("Double-decker bus, 1950s", f"{ROAD}/double-decker", "bus london half cab open platform pole stairs", "Red", BODY),
+    "GV_WoodWagon_Fifties": ("Wooden wagon, 1950s", f"{ROAD}/station-wagon", "car estate woodie timber frame london", "Green", "Front and roof"),
+    "GV_TaxiParis_Fifties": ("Paris taxi, 1950s", f"{ROAD}/taxi", "car sedan long hood wings running board", "Maroon", BODY),
+    "GV_ClothTop_Fifties": ("Cloth-roofed small car, 1950s", f"{ROAD}/city-car", "car canvas roof paris wings cheap", "Gray", BODY),
+    "GV_RibbedVan_Fifties": ("Corrugated van, 1950s", f"{ROAD}/van", "delivery ribbed sheet metal paris", "Gray", BODY),
+    "GV_PlatformBus_Fifties": ("Open-platform bus, 1950s", f"{ROAD}/city-bus", "bus paris hood platform chain", "Green", "Lower body"),
+    "GV_TaxiTokyo_Fifties": ("Tokyo taxi, 1950s", f"{ROAD}/taxi", "car small sedan fender mirrors", SKY_BLUE, BODY),
+    "GV_ThreeWheelTruck_Fifties": ("Three-wheeled truck, 1950s", f"{ROAD}/truck", "trike cargo crates tokyo bed", "Teal", "Cab and rails"),
+    "GV_BonnetBus_Fifties": ("Bonnet bus, 1950s", f"{ROAD}/city-bus", "bus tokyo hood country", "Blue", "Lower body"),
+    "GV_Limousine_Fifties": ("Limousine, 1950s", f"{ROAD}/limousine", "car long chauffeur fins chrome", "Black", BODY),
+}
+CITY_NOW = {"GV_Limousine": ("Stretch limousine", f"{ROAD}/limousine", "car long party las vegas", "White", BODY)}
+CITY_NEON = {
+    "GV_BlackCab_Neon": ("Black cab, neon future", f"{ROAD}/taxi", "car taxi london round lamps", "Black", BODY),
+    "GV_DoubleDecker_Neon": ("Double-decker bus, neon future", f"{ROAD}/double-decker", "bus london glass solar panels", "Red", BODY),
+    "GV_GardenBus_Neon": ("Garden bus, neon future", f"{ROAD}/city-bus", "bus paris glass plants green roof", "Mint", BODY),
+    "GV_TaxiTokyo_Neon": ("Tokyo taxi, neon future", f"{ROAD}/taxi", "car tiny glass lantern", "Navy", BODY),
+    "GV_KeiVan_Neon": ("Tiny van, neon future", f"{ROAD}/van", "delivery kei microvan parcels tokyo", "White", BODY),
+}
 SETS = {"traffic_fifties": (FIFTIES, OLD_WORDS, OLD), "traffic_today": (TODAY, NOW_WORDS, NOW), "traffic_neon": (FUTURE, NEON_WORDS, NEON),
         "service_fifties": (SERVICE_OLD, OLD_WORDS, {**OLD, "Yellow": YELLOW}), "service_today": (SERVICE_NOW, NOW_WORDS, NOW),
-        "service_neon": (SERVICE_NEON, NEON_WORDS, {**NEON, "White": "enamel_white"})}
+        "service_neon": (SERVICE_NEON, NEON_WORDS, {**NEON, "White": "enamel_white"}),
+        "cities_fifties": (CITY_OLD, OLD_WORDS, {**OLD, "Gray": SILVER, "Blue": BLUE}), "cities_today": (CITY_NOW, NOW_WORDS, NOW),
+        "cities_neon": (CITY_NEON, NEON_WORDS, {**NEON, "White": "enamel_white", "Mint": MINT, "Navy": "navy"})}
 # colors that hide a marking of the model
 CLASH = {"GV_Taxi_Neon": ("Black",), "GV_SchoolBus_Fifties": ("Black",), "GV_FireEngine_Fifties": ("Yellow",), "GV_IceCreamVan": ("White",),
          "GV_StreetSweeper": ("Black",), "GV_CementMixer": ("White",), "GV_FireTruck_Neon": ("White",), "GV_Police_Neon": ("White", "Violet", "Lime"), "GV_Ambulance_Neon": ("Orange", "Lime"),
-         "GV_NoodleTruck_Neon": ("Red", "Gray")}
+         "GV_NoodleTruck_Neon": ("Red", "Gray"), "GV_GardenBus_Neon": ("Lime",), "GV_BlackCab_Neon": ("Yellow", "Orange"), "GV_TaxiTokyo_Neon": ("Violet", "White"), "GV_KeiVan_Neon": ("Violet", "Orange"),
+         "GV_DoubleDecker_Neon": ("Teal", "Navy"), "GV_RibbedVan_Fifties": ("Black",), "GV_ClothTop_Fifties": ("Black",), "GV_WoodWagon_Fifties": ("Mint",)}
 NEAR = [f"{stem}_01" for models, *_ in SETS.values() for stem in models]
 SERVICE = [f"{stem}_01" for models in (SERVICE_OLD, SERVICE_NOW, SERVICE_NEON) for stem in models]           # one at a time on a street
+CITIES = [f"{stem}_01" for models in (CITY_OLD, CITY_NOW, CITY_NEON) for stem in models]                     # what tells the streets of one city apart
 
 
 def far_id(aid):
