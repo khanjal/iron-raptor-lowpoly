@@ -72805,6 +72805,156 @@
    ]
   },
   {
+   "id": "GD_Tablet_01",
+   "name": "Tablet",
+   "type": "decor/electronics/tablet",
+   "tags": [
+    "apps",
+    "blue",
+    "computer",
+    "graphite",
+    "handheld",
+    "home",
+    "indoor",
+    "modern",
+    "new",
+    "office",
+    "pink",
+    "screen",
+    "silver",
+    "tablet",
+    "touchscreen"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 690,
+   "size": [
+    0.27,
+    0.007,
+    0.176
+   ],
+   "glb": "models/GD_Tablet_01.glb",
+   "thumb": "thumbs/GD_Tablet_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 3,
+     "hex": "#4A525A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Graphite",
+     "hex": "#4A525A",
+     "swap": {}
+    },
+    {
+     "name": "Silver",
+     "hex": "#E6E2D6",
+     "swap": {
+      "3": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#8FAEC4",
+     "swap": {
+      "3": "#8FAEC4"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#D9A0A8",
+     "swap": {
+      "3": "#D9A0A8"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_Tablet_Holo_01",
+   "name": "See-through tablet",
+   "type": "decor/electronics/tablet",
+   "tags": [
+    "computer",
+    "cyberpunk",
+    "future",
+    "glow",
+    "handheld",
+    "hologram",
+    "indoor",
+    "neon",
+    "new",
+    "office",
+    "sci-fi",
+    "screen",
+    "tablet",
+    "transparent"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 868,
+   "size": [
+    0.34,
+    0.017,
+    0.204
+   ],
+   "glb": "models/GD_Tablet_Holo_01.glb",
+   "thumb": "thumbs/GD_Tablet_Holo_01.png",
+   "parts": {
+    "Light": {
+     "kind": "lamp",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "limit": 0,
+     "rest": 0.0,
+     "label": "Light",
+     "short": "Light",
+     "group": "Other"
+    },
+    "Picture": {
+     "kind": "lamp",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "limit": 0,
+     "rest": 0.0,
+     "label": "Picture",
+     "short": "Picture",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GD_Tablet_Holo_01.interactions.json",
+   "lights": 2,
+   "paintable": [
+    {
+     "part": "Grips",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    }
+   ]
+  },
+  {
    "id": "GD_TV_Flat_Modern_01",
    "name": "Flat-screen TV",
    "type": "decor/electronics/tv",
@@ -79472,6 +79622,101 @@
    ]
   },
   {
+   "id": "GD_Magazine_Open_01",
+   "name": "Magazine, open",
+   "type": "decor/paper/magazine",
+   "tags": [
+    "1950s",
+    "cover",
+    "handheld",
+    "home",
+    "indoor",
+    "magazine",
+    "midcentury",
+    "new",
+    "office",
+    "open",
+    "pages",
+    "paper",
+    "reading",
+    "retro",
+    "white",
+    "yellowed"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 2086,
+   "size": [
+    0.42,
+    0.005,
+    0.275
+   ],
+   "glb": "models/GD_Magazine_Open_01.glb",
+   "thumb": "thumbs/GD_Magazine_Open_01.png",
+   "parts": {
+    "LeftHalf": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.0,
+      0.0045,
+      -0.0
+     ],
+     "limit": 20,
+     "rest": 0.0,
+     "label": "Left half",
+     "short": "Left half",
+     "group": "Other"
+    },
+    "Page": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.0,
+      0.0045,
+      -0.0
+     ],
+     "limit": -156,
+     "rest": 0.0,
+     "label": "Page",
+     "short": "Page",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GD_Magazine_Open_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Pages",
+     "swatch": 77,
+     "hex": "#F0EBDD"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White",
+     "hex": "#F0EBDD",
+     "swap": {}
+    },
+    {
+     "name": "Yellowed",
+     "hex": "#D9C9A8",
+     "swap": {
+      "77": "#D9C9A8"
+     }
+    }
+   ]
+  },
+  {
    "id": "GD_MailPile_01",
    "name": "Mail pile",
    "type": "decor/paper/mail-pile",
@@ -79561,6 +79806,109 @@
      "part": "Masthead",
      "swatch": 7,
      "hex": "#1B1B1E"
+    }
+   ]
+  },
+  {
+   "id": "GD_Newspaper_Open_01",
+   "name": "Newspaper, open",
+   "type": "decor/paper/newspaper",
+   "tags": [
+    "1950s",
+    "handheld",
+    "headline",
+    "home",
+    "indoor",
+    "new",
+    "news",
+    "newspaper",
+    "office",
+    "open",
+    "pages",
+    "paper",
+    "pink",
+    "reading",
+    "retro",
+    "white",
+    "yellowed"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 3878,
+   "size": [
+    0.56,
+    0.004,
+    0.38
+   ],
+   "glb": "models/GD_Newspaper_Open_01.glb",
+   "thumb": "thumbs/GD_Newspaper_Open_01.png",
+   "parts": {
+    "LeftHalf": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.0,
+      0.0037,
+      -0.0
+     ],
+     "limit": 20,
+     "rest": 0.0,
+     "label": "Left half",
+     "short": "Left half",
+     "group": "Other"
+    },
+    "Page": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.0,
+      0.0037,
+      -0.0
+     ],
+     "limit": -156,
+     "rest": 0.0,
+     "label": "Page",
+     "short": "Page",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GD_Newspaper_Open_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Paper",
+     "swatch": 77,
+     "hex": "#F0EBDD"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White",
+     "hex": "#F0EBDD",
+     "swap": {}
+    },
+    {
+     "name": "Yellowed",
+     "hex": "#D9C9A8",
+     "swap": {
+      "77": "#D9C9A8"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#F0C9B0",
+     "swap": {
+      "77": "#F0C9B0"
+     }
     }
    ]
   },
