@@ -32,19 +32,14 @@ def engine_sides(p, body):
     """Cab window, doors with steps and rails, and the louvers."""
     for flank in kit.flanks(p, body, 10.9):
         flank.window(-9.1, -8.45, (2.62, 3.3))
-        flank.door(WHITE, -7.8, 0.66, (0.8, 3.35), (2.6, 3.2), leaves=1)
+        flank.door(WHITE, -6.22, 0.66, (0.8, 3.35), (2.6, 3.2), leaves=1)
         flank.door(WHITE, 9.6, 0.66, (0.8, 3.35), (2.6, 3.2), leaves=1)
-        for a, b in ((-5.9, -3.9), (-3.5, -1.5), (3.1, 5.1), (5.5, 7.5)):
+        for a, b in ((-5.3, -3.6), (-3.2, -1.5), (3.1, 5.1), (5.5, 7.5)):
             flank.panel(DARK, a, b, (2.1, 3.3), 0.02)
             for z in (2.35, 2.65, 2.95):
                 flank.box(STEEL, a + 0.1, b - 0.1, (z, z + 0.07), 0.04, 0.0)
-        for y in (-7.8, 9.6):
-            for z in (0.3, 0.5):
-                x = sorted((flank.way * 1.15, flank.way * 1.48))
-                lib.block(p, STEEL, (x[0], y - 0.28, z), (x[1], y + 0.28, z + 0.05))
-            for d in (-0.3, 0.26):
-                x = sorted((flank.way * 1.3, flank.way * 1.35))
-                lib.block(p, DARK, (x[0], y + d, 0.3), (x[1], y + d + 0.04, 0.7))
+        for y in (-6.22, 9.6):                                               # the front one between two wheels
+            kit.door_steps(p, flank.way, y, (0.3, 0.5), (1.3, 0.3, 0.7))
 
 
 @piece("TrainEngine")
@@ -68,7 +63,7 @@ def engine():
         kit.coupler(p, way * 10.9, way, 0.75)
         kit.bogie(p, way * 6.22, 3.0, 0.58, 0.66)
     flat_lamps(p, 10.9, 1.15, 3.1, (0.16, 0.16), 1, GLOW_RED)
-    kit.gangway(p, 10.9, 1, 0.5, 1.1, 3.2)
+    kit.gangway(p, 10.9, 1, 0.5, 0.95, 3.2)
     lib.block(p, DARK, (-1.25, -3.9, 0.3), (1.25, 3.9, 0.62), 0.08)
     for y in (4.2, 5.5, 6.8):
         kit.fan(p, y, 4.12, 0.55)
@@ -83,13 +78,14 @@ def coach():
     p = lib.Prop("GV_TrainCoach_01")
     half = ((1.42, 0.85), (1.5, 1.0), (1.5, 1.4), (1.5, 1.9), (1.5, 2.95), (1.48, 3.2), (1.15, 3.75), (0.35, 3.95))
     body = Body(half, (TEAL, TEAL, WHITE, BLACK, WHITE, WHITE, ROOF, ROOF), (Row(-12.8, 0.97), Row(-12.7), Row(12.7), Row(12.8, 0.97)), ends=(WHITE, WHITE))
-    kit.hull(p, body)
+    kit.hull(p, body, lambda band, face: WHITE if band != 1 and face == 3 else None)
     for flank in kit.flanks(p, body, 12.8):
         flank.windows(-9.9, 9.9, 9, 0.3, (2.02, 2.83))
         for y in (-11.2, 11.2):
             flank.door(TEAL, y, 1.2, (0.96, 3.02), (1.95, 2.85))
-            flank.panel(WHITE, y - 1.45, y - 0.67, (1.9, 2.95))
-            flank.panel(WHITE, y + 0.67, y + 1.45, (1.9, 2.95))
+            flank.panel(WHITE, y - 0.65 - (0.85 if y < 0 else 0.65), y - 0.65, (1.9, 2.95))
+            flank.panel(WHITE, y + 0.65, y + 0.65 + (0.85 if y > 0 else 0.65), (1.9, 2.95))
+            kit.door_steps(p, flank.way, y, (0.36, 0.62), (1.27, 0.36, 0.9), DARK, 0.32)
         flank.leaf(AMBER, -10.4, -10.0, (3.0, 3.12), 0.014, -0.01)
     for way in SIDES:
         kit.gangway(p, way * 12.8, way, 0.66, 0.95, 3.4, 0.15)
@@ -125,7 +121,7 @@ def tram_sides(p, body):
             flank.door(YELLOW, y, 1.3, (0.35, 2.48), (1.0, 2.35))
         flank.window(-0.72, 0.72, (1.2, 2.38))
         for way in SIDES:
-            ahead = way * flank.way < 0                                      # each cab has its own door on the right
+            ahead = way * flank.way > 0                                      # each cab has its own door on the right
             if ahead:
                 flank.door(YELLOW, way * 8.35, 0.75, (0.35, 2.48), (1.0, 2.35), leaves=1)
             flank.windows(*sorted((way * 3.65, way * (7.85 if ahead else 9.0))), 3 if ahead else 4, 0.1, (1.2, 2.38))

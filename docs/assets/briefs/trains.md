@@ -21,9 +21,9 @@ Coaches are 85 ft long, which is general knowledge; where doors, trucks and boxe
 
 - Front -Y (glTF +Z). The origin is on top of the rail, a tram's is on the street. Nothing of a model moves.
 - The two city cars keep the sizes agreed in `elevated.md`: 15.0 m from one to the next, turning points 5.13 m from the middle, clear of the platform's edge and of the other track on the corner. Each has a cab only in front, so a train of two has them back to back.
-- Cars of a train, from the middle of one to the middle of the next: 1950s engine to coach 20.8 m, coach to coach 25.9 m; today 23.9 m and 25.9 m; gliding cars 24.2 m.
+- Cars of a train, from the middle of one to the middle of the next: 1950s engine to coach 20.9 m, coach to coach 25.9 m; today 24.1 m and 25.9 m; gliding cars 24.3 m.
 - A wire over a tram's street hangs at 5.5 m. The neon tram needs none.
-- Windows are flat rectangles in `curtain_dark`, as on buildings, so that a game can light them. Windshields in a sloping nose are black.
+- Windows are flat rectangles in `curtain_dark`, as on buildings, so that a game can light them. Windshields in a sloping nose, air openings and the portholes of the engine room are black.
 - Front lamps `glow_warm`, rear lamps `glow_red`. Today's engine has both in front, because it also pushes trains. Nothing flashes.
 - No railroad, no maker, no number and no writing: lit signs are a plain bar.
 - The gliding train hangs 5 cm over the rail.
@@ -39,7 +39,7 @@ Width x height x length in meters.
 | `GV_Streamliner_Fifties_01` | Diesel engine with round nose, 1950s | 3.21 x 4.46 x 15.72 | 2,444 |
 | `GV_StreamlinerCoach_Fifties_01` | Steel coach, 1950s | 3.08 x 3.98 x 25.90 | 1,536 |
 | `GV_TrainEngine_01` | Passenger engine | 3.12 x 4.30 x 22.20 | 2,024 |
-| `GV_TrainCoach_01` | Train coach | 3.08 x 4.08 x 25.90 | 1,552 |
+| `GV_TrainCoach_01` | Train coach | 3.08 x 4.08 x 25.90 | 1,744 |
 | `GV_Tram_01` | Low-floor tram | 2.54 x 5.50 x 20.16 | 1,728 |
 | `GV_ElevatedCar_Neon_01` | Elevated train car, neon future | 2.92 x 3.72 x 15.00 | 1,420 |
 | `GV_Glider_Neon_01` | Gliding train, first car, neon future | 3.38 x 3.45 x 24.16 | 704 |
@@ -52,8 +52,8 @@ Width x height x length in meters.
 - **Streetcar**: round ends, divided windshield, one large lamp and two small ones, two doors on the right only, 13 windows on the left with small ones over them, bumpers, two trucks under the skirts, a pole on a swivel.
 - **Diesel engine**: round nose with a lamp, windshield in four panes, cab windows and doors with steps and rails, three portholes and four louvers a side, a bright grille along the top, rear door and steps, fuel tank, two exhausts, four fans, two horns, a plate in front that clears the track.
 - **Steel coach**: five ribs along the lower sides, 11 wide windows a side, a door with steps at one end, boxes under the floor, folds around the way to the next car.
-- **Passenger engine**: one sloping windshield, lamps white and red, cab door and window, four louvered panels a side, rear door, three fans, boxes on the roof.
-- **Train coach**: windows in one dark band, a wide door near each end, two cooling units.
+- **Passenger engine**: one sloping windshield, lamps white and red, cab window, a door with steps between the two front wheels, four louvered panels a side, rear door, three fans, boxes on the roof.
+- **Train coach**: windows in one dark band, a wide door with steps near each end, two cooling units.
 - **Low-floor tram**: three bodies with dark folds between them, a cab at each end with its own door on the right, two wide doors a side in the middle part, boxes on the roof, an arm with one elbow to the wire.
 - **Elevated car, neon**: a visor in front, two pairs of doors a side with a line of light around each, two cooling units, trucks half hidden.
 - **Gliding train**: a long nose with the windshield in it, small windows in a dark band, magnets in two rails under the floor; the middle car has a door near each end.

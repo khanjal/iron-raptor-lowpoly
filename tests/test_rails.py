@@ -1,5 +1,5 @@
 """Trains and trams for three times (docs/assets/briefs/trains.md): on the rail, as wide as the tracks they share allow, closed, in one piece, with
-lamps at the right ends and doors a person fits through."""
+lamps at the right ends, and doors on the right side and clear of the wheels."""
 
 import json
 import re
@@ -18,12 +18,14 @@ ROOT = Path(__file__).resolve().parents[1]
 MODELS = ROOT / "site" / "models"
 BRIEF = ROOT / "docs/assets/briefs/trains.md"
 ROW = re.compile(r"^\| `(GV_\w+)` \| [^|]+ \| ([\d.]+) x ([\d.]+) x ([\d.]+) \| ([\d,]+) \|", re.M)
-WARM, RED, GLASS = (SWATCHES.index(name) for name in ("glow_warm", "glow_red", "curtain_dark"))
+WARM, RED, GLASS, BLACK = (SWATCHES.index(name) for name in ("glow_warm", "glow_red", "curtain_dark", "black"))
+STEEL = SWATCHES.index("metal_dark")
 MOST = 2600
 CITY = ("GV_ElevatedCar_Fifties_01", "GV_ElevatedCar_Neon_01")
 WIRED = ("GV_Streetcar_Fifties_01", "GV_Tram_01")
 GLIDERS = ("GV_Glider_Neon_01", "GV_Glider_Neon_02")
 BOTH_WAYS = 0.25                                            # how far from an end a lamp may be, as a share of the length
+SPACING = {"GV_Streamliner_Fifties_01": 20.9, "GV_TrainEngine_01": 24.1, GLIDERS[0]: 24.3}           # from an engine's middle to the next car's
 PAIRS = {"GV_Streamliner_Fifties_01": "GV_StreamlinerCoach_Fifties_01", "GV_TrainEngine_01": "GV_TrainCoach_01", GLIDERS[0]: GLIDERS[1]}
 
 
@@ -77,10 +79,37 @@ class Rails(unittest.TestCase):
             warm, red = ([sum(z for _, _, z in tri) / 3 for s, tri in tris if s == swatch] for swatch in (WARM, RED))
             self.assertTrue(red)
             self.assertLess(min(red), -long * (1 - BOTH_WAYS))
-            if "Coach" not in aid and aid != GLIDERS[1]:
+            if "Coach" not in aid:
                 self.assertTrue(any(z > long * (1 - BOTH_WAYS) for z in warm))
             self.assertFalse([z for z in warm if z < -long * (1 - BOTH_WAYS)])
         self.each(lambda aid, tris: check(aid, tris) if aid != GLIDERS[1] else None)
+
+    def frames(self, aid):
+        """Where the dark door frames start low on each side: {side: places along Z}. A model looks along +Z, so its right side is -X."""
+        out = {-1: set(), 1: set()}
+        for s, tri in self.tris[aid]:
+            low = min(y for _, y, _ in tri)
+            if s == BLACK and low < 0.5 and all(abs(x) > 1.0 for x, _, _ in tri):
+                out[1 if tri[0][0] > 0 else -1].add(round(sum(z for _, _, z in tri) / 3, 1))
+        return out
+
+    def test_doors_are_on_the_right(self):
+        """Where traffic keeps to the right, people get on a streetcar from the sidewalk; the low-floor tram's cabs have their own doors there."""
+        doors = self.frames("GV_Streetcar_Fifties_01")
+        self.assertTrue(doors[-1])
+        self.assertFalse(doors[1])
+        doors = self.frames("GV_Tram_01")
+        self.assertTrue([z for z in doors[-1] if z > 7.0] and [z for z in doors[1] if z < -7.0])
+        self.assertFalse([z for z in doors[-1] if z < -7.0] or [z for z in doors[1] if z > 7.0])
+
+    def test_steps_are_clear_of_the_wheels(self):
+        """Under an engine's or a coach's door nothing of a wheel stands behind the steps."""
+        for aid, doors in {"GV_Streamliner_Fifties_01": (4.1, -6.75), "GV_StreamlinerCoach_Fifties_01": (-11.6,), "GV_TrainEngine_01": (6.22, -9.6), "GV_TrainCoach_01": (11.2, -11.2)}.items():
+            wheel = [z for s, tri in self.tris[aid] for x, y, z in tri if s == STEEL and 0.6 < abs(x) < 0.8 and y < 0.2]
+            self.assertTrue(wheel)
+            for door in doors:
+                self.assertTrue(any(abs(z - door) < 0.35 and y < 0.5 and abs(x) > 1.35 for x, y, z in self.points[aid]), (aid, door))
+                self.assertGreater(min(abs(z - door) for z in wheel), 0.33, (aid, door))
 
     def test_windows_are_upright_rectangles(self):
         def check(_, tris):
@@ -92,11 +121,17 @@ class Rails(unittest.TestCase):
         self.each(check)
 
     def test_an_engine_and_its_cars_match(self):
-        """The same width to a hand's width, and a way through at the same height."""
+        """The same width to a hand's width, a way through that starts at the same height, and no overlap when they are coupled."""
         for first, second in PAIRS.items():
             one, two = self.assets[first]["size"], self.assets[second]["size"]
             self.assertAlmostEqual(one[0], two[0], delta=0.15)
             self.assertAlmostEqual(one[1], two[1], delta=0.5)
+            folds = [[y for s, tri in self.tris[aid] if s == BLACK for x, y, z in tri if z < min(p[2] for p in self.points[aid]) + 0.3 and y > 0.95 - 0.5 * (aid in GLIDERS)]
+                     for aid in (first, second)]
+            self.assertAlmostEqual(min(folds[0]), min(folds[1]), delta=0.01)
+            back, ahead = -min(z for _, _, z in self.points[first]), max(z for _, _, z in self.points[second])
+            self.assertLessEqual(back + ahead, SPACING[first])
+            self.assertGreater(back + ahead, SPACING[first] - 0.1)
 
     def test_trams_reach_the_same_wire(self):
         for aid in WIRED:

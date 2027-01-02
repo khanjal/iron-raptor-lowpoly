@@ -9,7 +9,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import rail_kit as kit
-from rail_kit import AMBER, BLACK, CREAM, DARK, GLOW_RED, SIDES, STEEL, WARM, WIRE, Body, Row, lib
+from rail_kit import AMBER, BLACK, CREAM, DARK, GLOW_RED, PANE, SIDES, STEEL, WARM, WIRE, Body, Row, lib
 
 PIECES, piece = lib.registry()
 GREEN, ORANGE, ROOF = "fabric_green", "basket_orange", "fabric_grey"
@@ -94,10 +94,10 @@ def streetcar():
 
     def glazed(band, face):
         if face == 3 and band in (0, 1, last - 1, last):
-            return BLACK
+            return PANE
         return None
     kit.hull(p, body, glazed)
-    right, left = kit.flanks(p, body, 7.07)[::-1]
+    right, left = kit.flanks(p, body, 7.07)
     for y in (-5.2, 0.55):
         right.door(RED, y, 1.1, (0.42, 2.27), (1.0, 2.1))
     for flank, runs in ((right, ((-4.5, -0.15, 5), (1.25, 5.85, 5))), (left, ((-5.8, 5.8, 13),))):
@@ -120,8 +120,8 @@ SHIELD = 4                                                                   # t
 def engine_sides(p, body):
     """Cab windows and door, portholes, air openings and the bright grille along the top."""
     for flank in kit.flanks(p, body, 7.62):
-        flank.window(-5.1, -4.45, (2.72, 3.3))
-        flank.door(MAROON, -3.95, 0.62, (1.0, 3.3), (2.6, 3.15), leaves=1)
+        flank.window(-5.15, -4.52, (2.72, 3.3))
+        flank.door(MAROON, -4.1, 0.62, (1.0, 3.3), (2.6, 3.15), leaves=1)
         flank.panel(STEEL, -3.3, 6.3, (3.04, 3.33), 0.02)
         for k in range(4):
             flank.panel(BLACK, -1.95 + k * 1.05, -1.1 + k * 1.05, (2.3, 2.86))
@@ -131,13 +131,8 @@ def engine_sides(p, body):
             x = sorted((flank.way * 1.55, flank.way * 1.605))
             lib.lathe(p, BLACK, [(x[0], 0.24), (x[1], 0.24)], centre=(y, 2.58), axis="x", n=12)
         flank.door(MAROON, 6.75, 0.6, (1.0, 3.3), (2.6, 3.15), leaves=1)
-        for y in (-3.95, 6.75):                                              # steps under the doors, and the rails beside them
-            for z in (0.42, 0.68):
-                x = sorted((flank.way * 1.2, flank.way * 1.54))
-                lib.block(p, STEEL, (x[0], y - 0.26, z), (x[1], y + 0.26, z + 0.05))
-            for d in (-0.3, 0.26):
-                x = sorted((flank.way * 1.3, flank.way * 1.35))
-                lib.block(p, DARK, (x[0], y + d, 0.42), (x[1], y + d + 0.04, 0.85))
+        for y in (-4.1, 6.75):
+            kit.door_steps(p, flank.way, y, (0.42, 0.68), (1.35, 0.42, 0.85))
 
 
 def windshield_posts(p, body):
@@ -181,7 +176,7 @@ def engine():
     for way in SIDES:
         kit.coupler(p, way * 7.66, way, 0.75)
         kit.bogie(p, way * 4.57, 2.74, 0.51, 0.82)
-    kit.gangway(p, 7.62, 1, 0.5, 1.0, 3.2)
+    kit.gangway(p, 7.62, 1, 0.5, 1.05, 3.2)
     for side in SIDES:
         x = sorted((side * 1.08, side * 1.22))
         lib.block(p, GLOW_RED, (x[0], 7.6, 2.9), (x[1], 7.67, 3.04))
@@ -203,12 +198,7 @@ def coach():
     for flank in kit.flanks(p, body, 12.8):
         flank.windows(-10.9, 9.9, 11, 0.42, (2.05, 2.78))
         flank.door(STEEL, 11.6, 0.8, (1.06, 3.06), (2.1, 2.9), leaves=1)
-        for z in (0.45, 0.72):
-            x = sorted((flank.way * 1.1, flank.way * 1.46))
-            lib.block(p, DARK, (x[0], 11.25, z), (x[1], 11.95, z + 0.05))
-        for y in (11.25, 11.89):
-            x = sorted((flank.way * 1.15, flank.way * 1.2))
-            lib.block(p, DARK, (x[0], y, 0.45), (x[1], y + 0.06, 1.05))
+        kit.door_steps(p, flank.way, 11.6, (0.45, 0.72), (1.27, 0.45, 1.05), DARK, 0.3)
     for way in SIDES:
         kit.gangway(p, way * 12.8, way, 0.62, 1.05, 3.4, 0.15)
         kit.coupler(p, way * 12.75, way, 0.75, floor=1.0)

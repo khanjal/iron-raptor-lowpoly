@@ -76,7 +76,7 @@ def glider():
     body = Body(GLIDE, GLIDE_PAINT, rows, under=SKIRT, ends=(WHITE, WHITE))
 
     def nose(band, face):
-        if band == 3 and face > 4:
+        if band == 3 and face > 3:
             return BLACK
         return WHITE if band < 4 and face == 4 else None
     kit.hull(p, body, nose)

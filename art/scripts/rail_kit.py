@@ -13,9 +13,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import fresh_inlay as inlay
 import fresh_lib as lib
 from elevated import collared
-from facade_kit import AMBER, BLACK, CREAM, DARK, GLOW_RED, STEEL, WARM, WHITE, Side, bays
+from facade_kit import AMBER, BLACK, CREAM, DARK, GLOW_RED, PANE, STEEL, WARM, WHITE, Side, bays
 
-SIDES = (-1, 1)
+SIDES = (-1, 1)                                                              # right and left: a vehicle looks along -Y
 GAUGE = 0.72                                                                 # half the distance between a pair of wheels
 WIRE = 5.5                                                                   # the height of the wire over a tram's street
 
@@ -128,6 +128,7 @@ def _at(half, z):
 
 
 def flanks(p, body, long):
+    """The right side, then the left one, as somebody sees them who looks ahead."""
     return [Flank(p, body, way, long) for way in SIDES]
 
 
@@ -173,10 +174,21 @@ def gangway(p, y, way, half, low, high, deep=0.16):
     lib.block(p, BLACK, (-half, min(y - way * 0.05, y + way * deep), low), (half, max(y - way * 0.05, y + way * deep), high))
 
 
+def door_steps(p, way, y, heights, rails, colour=STEEL, half=0.26):
+    """Steps under a door on the side `way`, between two rails that hang from the floor. rails = (x, lowest, highest)."""
+    x, low, high = rails
+    for z in heights:
+        a = sorted((way * (x - 0.15), way * (x + 0.19)))
+        lib.block(p, colour, (a[0], y - half, z), (a[1], y + half, z + 0.05))
+    for d in (-half - 0.04, half):
+        a = sorted((way * x, way * (x + 0.05)))
+        lib.block(p, DARK, (a[0], y + d, low), (a[1], y + d + 0.04, high))
+
+
 def fan(p, y, z, radius, x=0.0):
     """A round fan under a guard, let into the roof."""
     lib.lathe(p, DARK, [(z - 0.25, radius), (z + 0.06, radius), (z + 0.06, radius * 0.45), (z + 0.1, radius * 0.4)], centre=(x, y), n=10)
 
 
-__all__ = ["AMBER", "BLACK", "CREAM", "DARK", "GLOW_RED", "SIDES", "STEEL", "WARM", "WHITE", "WIRE", "Body", "Flank", "Row", "back", "bays", "bogie", "collared", "coupler", "fan", "flanks",
+__all__ = ["AMBER", "BLACK", "CREAM", "DARK", "GLOW_RED", "PANE", "SIDES", "STEEL", "WARM", "WHITE", "WIRE", "Body", "Flank", "Row", "back", "bays", "bogie", "collared", "coupler", "door_steps", "fan", "flanks",
            "front", "gangway", "hull", "lib", "mirrored", "round_lamp"]
