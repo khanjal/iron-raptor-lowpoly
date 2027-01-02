@@ -1,6 +1,6 @@
 # The buildings of a city street
 
-Ninety-three buildings as shells, to stand in rows outside a window: ordinary city blocks, a small town's main street, and what makes a place read as New York, San Francisco, Las Vegas, Chicago, Tokyo, London or Paris. Scripts: `art/scripts/city_blocks.py`, `town_street.py`, `city_types.py`, `city_chicago.py`, `city_abroad.py`, `ny_squares.py`, `ny_park_midtown.py`, `chicago_river.py`, `chicago_loop.py`, with the walls made by `facade_kit.py` and `landmark_kit.py`. Chicago's elevated railway is in `elevated.md`. Catalog: `tools/catalog_buildings.py`. Checks: `tests/test_city_buildings.py`.
+A hundred and fifteen buildings as shells, to stand in rows outside a window: ordinary city blocks, a small town's main street, and what makes a place read as New York, San Francisco, Las Vegas, Chicago, Tokyo, London or Paris. Scripts: `art/scripts/city_blocks.py`, `town_street.py`, `city_types.py`, `city_chicago.py`, `city_abroad.py`, `ny_squares.py`, `ny_park_midtown.py`, `chicago_river.py`, `chicago_loop.py`, `sf_corners.py`, `vegas_strip.py`, `vegas_downtown.py`, `big_wheels.py`, with the walls made by `facade_kit.py` and `landmark_kit.py`. Chicago's elevated railway is in `elevated.md`. Catalog: `tools/catalog_buildings.py`. Checks: `tests/test_city_buildings.py`.
 
 The library already has buildings to walk through (houses, a diner, a school, a hospital, a glass tower of 186,000 triangles). They are too heavy to stand by the dozen, so none of these has an inside. The four `Far` houses are new, lighter houses of the same kinds as the Cape Cod, colonial, foursquare and bungalow, not copies held to their outlines.
 
@@ -144,6 +144,23 @@ Sizes and triangles are those of the built model, with stoops, balconies and sig
 | GB_CourtyardFlats_01 | Courtyard apartment building | 32.2 x 34.2 x 12.5 | 2,590 | log | three wings round a court, stone doorways in it, stepped gables, lamps at the mouth |
 | GB_GrandTheater_01 | Movie palace with tall sign | 20.1 x 37.5 x 29.2 | 1,904 | cream | great arched window, marquee with reader boards, tall sign, stage house |
 
+### Las Vegas, at real corners
+
+| Id | What | Width x depth x height (m) | Triangles | Main wall | Parts |
+|---|---|---|---|---|---|
+| GB_LakeHotel_01 | Resort hotel bent round a lake | 246.8 x 64.6 x 150.0 | 4,566 | cream | five-sided bend of rooms between piers, two ledges, tile roof, three pavilions with domes, arcade with tile roof |
+| GB_RomanHotel_01 | White hotel with temple fronts | 61.0 x 47.9 x 90.4 | 2,756 | enamel_white | hall with doors, porch with three steps, tower between piers, top colonnade, pediment |
+| GB_CastleHotel_01 | Castle hotel with coloured roofs | 113.0 x 79.2 x 80.0 | 4,742 | enamel_white | two side blocks, a back block, toothed wall, gate, sixteen round towers with pointed roofs |
+| GB_SkylineHotel_01 | Hotel of small skyscrapers | 110.5 x 58.8 x 158.0 | 4,926 | stucco | row of street fronts, nine towers with six kinds of top, doors under a gold frame |
+| GB_EmeraldHotel_01 | Green glass hotel | 148.5 x 91.3 x 92.3 | 2,400 | beetle_green | casino with a canopy, cross-shaped tower with rows of windows, top band, coolers |
+| GB_BlackPyramid_01 | Black stepped pyramid hotel | 181.0 x 188.1 x 94.4 | 342 | screen | three leaning steps, seams, lit edges, flat top, entrance hall |
+| GB_PodTower_01 | Lookout tower on three legs | 44.9 x 42.9 x 350.0 | 924 | enamel_white | three bent legs, shaft, four rings, lower saucer, glass drum with ribs, upper saucer and cone, needle, round lobby with its door between two legs |
+| GB_DesertWheel_01 | Large observation wheel | 158.5 x 39.8 x 166.2 | 4,366 | enamel_white | turning wheel (two rims, 28 struts, 28 cables, hub, 28 cabins), axle, four legs on feet, boarding house with its platform on the roof and two stair heads |
+| GB_GoldRushCasino_01 | Gold casino front with bulbs | 30.1 x 25.0 x 15.6 | 1,262 | rust_dark | hall, glass doors, bowed canopy with bulbs and lit ceiling, gold ribs, word CASINO |
+| GB_RedTubeCasino_01 | Red casino front with light tubes | 30.1 x 25.0 x 20.0 | 918 | fabric_red | hall, glass doors, bowed canopy, nine tubes, upright sign with the word SLOTS |
+| GB_SunburstCasino_01 | Teal casino front with lit sun | 30.1 x 25.0 x 17.6 | 850 | trailer_teal | hall, glass doors, bowed canopy, half sun of fifteen rays, upright tubes, two rows of bulbs |
+| GB_DowntownHotel_01 | Downtown hotel with gold piers | 41.0 x 21.7 x 83.0 | 2,230 | stucco | casino front with canopy, slab of eighteen rows between gold piers, lit band with the word HOTEL, roof hut |
+
 ### Chicago, at real corners
 
 | Id | What | Width x depth x height (m) | Triangles | Main wall | Parts |
@@ -159,6 +176,21 @@ Sizes and triangles are those of the built model, with stoops, balconies and sig
 | GB_SlantTower_01 | White banded tower with slanting roof | 42.8 x 42.9 x 176.8 | 1,383 | paint_white | glass lobby with two doors, white and glass bands, prow, slanting roof with bands |
 | GB_ChevronTower_01 | Gray tower with gables and spire | 42.4 x 42.8 x 303.0 | 926 | siding_grey | square shaft, two narrower steps, a gable on the front and back of each, eight-sided spire, mast |
 | GB_WhiteShaft_01 | Plain white tower | 59.5 x 59.8 x 338.5 | 1,078 | enamel_white | tall lobby windows, upright windows in nine lengths, cut corners, dark band, roof house |
+
+### San Francisco, at real corners
+
+| Id | What | Width x depth x height (m) | Triangles | Main wall | Parts |
+|---|---|---|---|---|---|
+| GB_FerryHall_01 | Ferry hall with clock tower | 201.8 x 28.9 x 75.0 | 1,792 | linen | two wings with arches, windows and a low hipped roof, taller middle with three doors, clock tower, belfry, temple, copper cap |
+| GB_CopperWedge_01 | Narrow corner office with copper bays | 20.3 x 31.6 x 33.8 | 798 | enamel_white | shop floor, two long sides with four bays, plain back, copper cornice, round turret over the door, roof hut |
+| GB_TaperTower_01 | White tower in four stages | 53.5 x 53.8 x 260.0 | 1,526 | enamel_white | lobby, four stages, four joints, steel mast |
+| GB_GraniteBays_01 | Dark red tower with pointed bays | 73.7 x 43.7 x 240.0 | 3,076 | rust_dark | dark lobby, folded body with ribs, two narrower folded steps, roof house |
+| GB_HillTower_01 | White fluted lookout tower | 24.5 x 22.7 x 64.0 | 552 | enamel_white | base with doors and slit windows, fluted shaft, ring of openings, cap |
+| GB_TwinSpireChurch_01 | White church with two spires | 29.3 x 55.3 x 58.0 | 825 | enamel_white | nave, two aisles, flat front with three doors and a round window, two towers, two spires, round choir |
+| GB_DomeHall_01 | City hall with copper dome | 122.0 x 94.7 x 94.0 | 2,056 | siding_grey | stone block of three floors, two temple fronts with doors, drum with a ring of columns, copper dome, gold lantern |
+| GB_SlabCluster_01 | Concrete tower of five slabs | 45.5 x 25.7 x 150.9 | 1,340 | linen | low shop base, five slabs with windows to the front, the back and the two outer flanks, glass joints between them |
+| GB_RoundTaper_01 | Round glass tower with dark top | 50.8 x 49.6 x 326.0 | 2,098 | siding_grey | lobby, shaft with ribs, three leaning steps, dark top, steel rim |
+| GB_IslandPrison_01 | Rock island with old prison | 300.0 x 121.0 x 50.5 | 706 | cream | rocks in three bands, flat top, cell house with a roof light, lighthouse, water tower on four legs, barracks, landing |
 
 ### Tokyo
 
