@@ -72017,10 +72017,10 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 892,
+   "triangles": 868,
    "size": [
     0.34,
-    0.018,
+    0.017,
     0.204
    ],
    "glb": "models/GD_Tablet_Holo_01.glb",
@@ -78787,7 +78787,7 @@
       0.0045,
       -0.0
      ],
-     "limit": 180,
+     "limit": 20,
      "rest": 0.0,
      "label": "Left half",
      "short": "Left half",
@@ -78805,7 +78805,7 @@
       0.0045,
       -0.0
      ],
-     "limit": -180,
+     "limit": -156,
      "rest": 0.0,
      "label": "Page",
      "short": "Page",
@@ -78955,7 +78955,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 3762,
+   "triangles": 3978,
    "size": [
     0.56,
     0.004,
@@ -78976,7 +78976,7 @@
       0.0037,
       -0.0
      ],
-     "limit": 180,
+     "limit": 20,
      "rest": 0.0,
      "label": "Left half",
      "short": "Left half",
@@ -78994,7 +78994,7 @@
       0.0037,
       -0.0
      ],
-     "limit": -180,
+     "limit": -156,
      "rest": 0.0,
      "label": "Page",
      "short": "Page",

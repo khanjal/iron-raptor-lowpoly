@@ -21,6 +21,7 @@ PAPER, INK, GREY, PALE = "paper", "black", "fabric_grey", "metal_galv"
 TEAL, MUSTARD, TERRACOTTA, CREAM, NAVY = "trailer_teal", "fabric_mustard", "terracotta", "enamel_cream", "navy"
 CYAN, SHELL, VIOLET, WHITE, GREEN = "glow_cyan", "alien_dark", "glow_violet", "glow_white", "glow_green"
 AMBER, RED, WOOD = "glow_amber", "glow_red", "wood_dark"
+HELD, TURNED = 20, 156                                        # how far the left half lifts, and the leaf turns: short of meeting when both do
 LIGHT, PICTURE, LAMP = "Light", "Picture", "lamp"
 ABOVE, BELOW = (0, 0, 1), (0, 0, -1)
 STEP = 0.0172                                                # from one printed line to the next
@@ -78,7 +79,7 @@ def _news_front(art, w, h):
     art.word(INK, "CITY NEWS", 0, top - 0.032, 0.032, 0.8)
     for z in (0.058, 0.064):
         art.draw(INK, turned(0, top - z, w - 0.028, 0.002))
-    art.word(INK, "SUN IS OUT", 0, top - 0.087, 0.022)
+    art.word(INK, "NEW PARK OPEN", 0, top - 0.087, 0.022)
     _skyline(art, 0, top - 0.172, w - 0.036, 0.120, NEWS)
     for k in range(3):
         _lines(art, GREY, -0.082 + 0.082 * k, top - 0.245, 0.070, 7)
@@ -168,12 +169,12 @@ def _spread(name, w, h, leaves, pages, cover):
     half_of(1)
     printed(top, 1, ABOVE, right)
     printed(0.0, 1, BELOW, back)
-    with p.part("LeftHalf", pivot=(0, 0, fold), kind="hinge", axis="y", limit=180):
+    with p.part("LeftHalf", pivot=(0, 0, fold), kind="hinge", axis="y", limit=HELD):
         half_of(-1)
         printed(top, -1, ABOVE, left)
         printed(0.0, -1, BELOW, front)
     less = leaves[-1][1] + 0.001
-    with p.part("Page", pivot=(0, 0, fold), kind="hinge", axis="y", limit=-180):
+    with p.part("Page", pivot=(0, 0, fold), kind="hinge", axis="y", limit=-TURNED):
         low = top + AIR
         flat(p, PAPER, [(0.0006, -h / 2 + less), (half - less, -h / 2 + less), (half - less, h / 2 - less), (0.0006, h / 2 - less)], low, low + LEAF)
         printed(low + LEAF, 1, ABOVE, right)
@@ -234,8 +235,8 @@ def tablet_holo():
     for s in (-1, 1):
         x = s * (w - grip) / 2
         block(p, SHELL, (x, 0), (grip, h * 0.64), 0.007, 0.0, deep, 0.003, steps=2)
-        for k in range(3):                                                             # finger grooves on the back of the grip
-            p.box("rubber", (x, -0.030 + 0.030 * k, 0.0006), (grip * 0.6, 0.010, 0.0022))
+        back = Picture(p, grip - 0.007, h * 0.60, 0.0, (x, 0), BELOW)                  # rubber bands across the back of the grip
+        back.draw("rubber", *(turned(0, -0.030 + 0.030 * k, 0.014, 0.010) for k in range(3)))
         block(p, "metal_dark", (x, h * 0.20), (grip * 0.5, 0.016), 0.003, deep - 0.001, deep + 0.0012, 0.0005, steps=2)
     with p.part(LIGHT, pivot=(0, 0, 0), kind=LAMP, limit=0):
         for s in (-1, 1):

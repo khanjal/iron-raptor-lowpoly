@@ -1,6 +1,6 @@
 """What people hold and read (art/scripts/reading_things.py, docs/assets/briefs/reading-things.md): real sizes, papers that close and turn about the
 fold without one leaf going into another, the title on the front page, and nothing that floats, flickers or is inside out."""
-from math import cos, pi, sin
+from math import atan2, cos, hypot, pi, sin
 import json
 import sys
 import unittest
@@ -56,26 +56,41 @@ class ReadingThings(unittest.TestCase):
                 for got, want in zip(self.assets[aid]["size"], SIZES[aid]):
                     self.assertAlmostEqual(got, want, delta=0.0011)
                 self.assertLessEqual(self.assets[aid]["triangles"], MOST[aid])
-                self.assertAlmostEqual(touching.box_of([p for tris in self.models[aid].values() for tri in tris for p in tri])[0][2], 0.0, delta=0.0006)
+                self.assertAlmostEqual(touching.box_of([p for tris in self.models[aid].values() for tri in tris for p in tri])[0][2], 0.0, delta=0.0001)
+
+    def swing(self, aid, role, degrees):
+        """A part turned about its own pivot and axis, as the manifest has them, `degrees` in the direction it opens."""
+        part = self.assets[aid]["parts"][role]
+        self.assertEqual([abs(v) for v in part["axis"]], [0, 0, 1])
+        way = -part["axis"][2] * (1 if part["limit"] > 0 else -1)
+        return swung(self.models[aid][role], part["pivot"][1], way * degrees * pi / 180)
 
     def test_a_paper_shuts_and_its_leaf_turns_without_going_into_another(self):
         for aid in PAPERS:
             with self.subTest(aid):
-                parts, tris = self.assets[aid]["parts"], self.models[aid]
-                fold = parts[HALF]["pivot"][1]
-                self.assertEqual(parts[PAGE]["pivot"][1], fold)
+                tris = self.models[aid]
                 under, over = heights(tris[""])[1], heights(tris[PAGE])
                 self.assertGreater(over[0], under)
-                shut = swung(tris[HALF], fold, pi)
+                shut = self.swing(aid, HALF, 180)
                 self.assertGreater(heights(shut)[0], over[1])
                 self.assertGreater(min(x for tri in shut for x, _, _ in tri), -1e-5)
-                leaf = swung(tris[PAGE], fold, -pi)
+                leaf = self.swing(aid, PAGE, 180)
                 self.assertGreater(heights(leaf)[0], heights(tris[HALF])[1])
-                for k in range(1, 12):                                        # half way over, the leaf stays on its own side of both halves
-                    self.assertGreater(heights(swung(tris[PAGE], fold, -pi * k / 12))[0], under - 0.0001)
+                self.assertLess(max(x for tri in leaf for x, _, _ in tri), 1e-5)
+
+    def test_opened_together_the_leaf_stays_over_the_left_half(self):
+        for aid in PAPERS:
+            parts = self.assets[aid]["parts"]
+            for k in range(11):
+                half, leaf = (self.swing(aid, role, abs(parts[role]["limit"]) * k / 10) for role in (HALF, PAGE))
+                # angles about the fold, from the right over the top to the left, of what is well away from it
+                fold = parts[HALF]["pivot"][1]
+                lean = [[atan2(z - fold, x) % (2 * pi) for tri in tris for x, _, z in tri if hypot(x, z - fold) > 0.1] for tris in (half, leaf)]
+                turned_by = [v if v < 1.9 * pi else v - 2 * pi for v in lean[1]]
+                self.assertLess(max(turned_by), min(lean[0]), (aid, k))
 
     def test_the_title_is_behind_the_left_half(self):
-        """The biggest letters under the newspaper are left of the fold, and read from below: the C of CITY is the outermost."""
+        """The biggest letters under the newspaper are left of the fold, and read from below: the C of CITY is nearest the fold."""
         ink = {name: k for k, (name, _) in enumerate(paints.palette_entries())}["black"]
         letters = [turned(tri) for swatch, tri in painted(MODELS / f"{PAPERS[0]}.glb") if swatch == ink]
         title = [tri for tri in letters if all(abs(z) < 0.0002 and y > 0.136 for _, y, z in tri)]
