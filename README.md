@@ -180,6 +180,7 @@ A model with `options` in the manifest carries every choice as a mesh of its own
 - Show `Body` and one mesh of each slot and hide the rest. Tops bring the bare arms, bottoms the bare legs and shoes the feet, so no skin has to be hidden.
 - With a jacket that has `sleeves`, show a top's `under` mesh in place of its own: the full one would come through the jacket at the armpits.
 - `without` names the slots to leave empty with a garment: no jacket over a hood, no tie over a sweater.
+- The body's `Nails` are a swatch of their own, lighter than the skin: repaint them along with it (or in any color).
 - No swatch is used in two slots, so a part is recolored by repainting its swatch for that person.
 - Every mesh has the shape key `Seated`, which the Sit clip drives.
 - New garments go at the end of their slot in `art/scripts/kit_closet_list.py`, so that a saved look that counts by place stays what it was.
