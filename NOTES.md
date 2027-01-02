@@ -1163,6 +1163,10 @@ Four bodies, `GP_Wardrobe_Man_01`, `_Woman_01`, `_ManBroad_01` and `_WomanBroad_
 
 7 new models that go in a person's hand (`art/scripts/carried.py`, group `carried`, `tools/catalog_carried.py`, brief `docs/assets/briefs/carried.md`); the site goes to 2,107. Made for an office game where people walk in with something. The open and the furled umbrella are two models a game swaps, not one that folds. `tests/test_carried.py` holds the floor, that every part touches the rest, that nothing flickers, the materials and that there is something to hold at the height the brief gives. Not checked: not opened in a game engine other than three.js.
 
+## Farm, dock and boat-ramp vehicles by era (2027-01-02)
+
+13 working vehicles (tractor, hay wagon, harvester, forklift and a boat on a trailer of the 1950s; wagon of round bales, harvester, container handler and boat on a trailer of today; field robot, harvester on tracks, container carrier and boat on a hovering trailer of a neon future), without versions for far off (`art/scripts/work_fifties.py`, `work_today.py`, `work_neon.py` on `work_kit.py`, listed in `tools/catalog_work.py`, brief `docs/assets/briefs/work-vehicles.md`); the site goes to 2,980. For the fields, quays and lakes outside an office game's windows. Held by `tests/test_work.py`: one piece, no flicker, wheels in pairs, lamps at the right ends, window glass only where there is a cab. **Not done:** reels, forks and booms do not move, no people, no separate bales or containers. **Not checked:** in a game engine other than three.js, on a phone.
+
 ## Trains and trams by era (2027-01-02)
 
 11 rail vehicles (elevated car, streetcar, diesel engine and steel coach of the 1950s; passenger engine, coach and low-floor tram of today; elevated car, gliding train in two cars and street tram of a neon future), one version each for near and far (`art/scripts/rails_fifties.py`, `rails_today.py`, `rails_neon.py` on `rail_kit.py`, listed in `tools/catalog_rails.py`, brief `docs/assets/briefs/trains.md`); the site goes to 2,926. For the trains outside an office game's windows, which were today's in every era. The elevated cars keep the sizes agreed for the elevated railway. Held by `tests/test_rails.py`: one piece, no flicker, wheels on the rail, clear of the platform and of the other track, lamps at the right ends, trams that reach the same wire. **Not done:** no insides, doors do not open, the tram does not bend, no middle car for the two elevated trains. **Not checked:** how door frames and louvers, which stand 1 to 3 cm off the body, look from several hundred meters; in a game engine other than three.js, on a phone.
@@ -1305,9 +1309,13 @@ Eighteen plain buildings to stand between the known ones (`art/scripts/neighbour
 
 New in `landmark_kit.py`: `shop_floor` (shop windows with street doors between them) and `back_door`. The treads of the two station stairs lie flat on the pavement and get darker, because nothing can go below the ground a model stands on. Checked with `tests/test_city_buildings.py` and `tests/test_streets_abroad.py` and looked at from the street, back, close and above in three.js. **Not checked:** in the game, at night, FBX.
 
+## Roofs, a building site and road works (2027-01-02)
+
+Seventeen far pieces for a city's flat roofs (`art/scripts/roof_small.py`, `roof_things.py`; brief `docs/assets/briefs/roofs.md`) and ten for a building site and a dug-up street (`art/scripts/building_site.py`; brief `building-site.md`), rows in `tools/catalog_roofs.py`, tests in `tests/test_roofs_sites.py`; with two more heights of the water bus pier the site goes to 2,955. Eight of the roof things have at most 170 triangles, because a game sets hundreds of them in one view. The billboard is blank and the pit in the street is paint in its surface. Nothing moves: a fan or a boom that turns needs its own part first. **Not checked:** in the game, at night, FBX.
+
 ## Street music, squares and river banks (2027-01-02)
 
-Seventeen far pieces asked for by the game Next Cube Over (`art/scripts/street_music.py`, `city_squares.py`, `tools/catalog_squares.py`, briefs `docs/assets/briefs/street-music.md` and `city-squares.md`, `tests/test_squares.py`); the site goes to 2,870. The musicians are the game's own people, who stand, so beside the small drum kit there is a set of drums to stand at. The book stall's origin is on top of the wall it sits on; the pier's back edge is the quay wall, 6 m above the water. What every far set keeps to (sizes as in its brief, light, on the ground, closed, no flicker, nothing loose) is now in `tests/far_set.py`, to mix into a set's own tests. **Not checked:** in the game, at night, FBX.
+Seventeen far pieces asked for by the game Next Cube Over (`art/scripts/street_music.py`, `city_squares.py`, `tools/catalog_squares.py`, briefs `docs/assets/briefs/street-music.md` and `city-squares.md`, `tests/test_squares.py`); the site goes to 2,870. The musicians are the game's own people, who stand, so beside the small drum kit there is a set of drums to stand at. The book stall's origin is on top of the wall it sits on; the pier's back edge is the quay wall, 6 m above the water (`_02` is for 7 m, `_03` for 4.5 m). What every far set keeps to (sizes as in its brief, light, on the ground, closed, no flicker, nothing loose) is now in `tests/far_set.py`, to mix into a set's own tests. **Not checked:** in the game, at night, FBX.
 
 ## A city park and its trees (2027-01-02)
 
@@ -1354,6 +1362,10 @@ The fifth set in `catalog_things.py`: `desk_explorer.py` (brief `docs/assets/bri
 ## World food and jewelry: 23 things and 21 to wear (2027-01-02)
 
 The sixth set in `catalog_things.py`: `desk_world.py` (brief `docs/assets/briefs/world-food.md`), and `worn_jewelry.py` (brief `worn.md`, "Jewelry and watches"). The site goes to 2,915. Pendants and brooches are made a quarter larger than life, or nobody sees them. **Not checked:** FBX, another engine; nobody from the countries the dishes come from has looked at them.
+
+## Twelve more desk chairs (2027-01-02)
+
+`art/scripts/desk_chairs.py`, `tools/catalog_chairs.py`, brief `docs/assets/briefs/desk-chairs.md`, `tests/test_desk_chairs.py`. The site goes to 2,967. Tried with three sitting people (slim, wide, robot) in Next Cube Over's page. **Not checked:** FBX, another engine; the swivel is not a moving part, a game turns the whole chair.
 
 ## Things for a cat or a dog (2027-01-02)
 

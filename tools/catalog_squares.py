@@ -30,7 +30,8 @@ SET = {
     "GR_BowlFountainFar_01": ("Bowl fountain", "street/square/fountain", "city square fountain basin bowl water", PALE, {"Basin and bowl": STONE}, STONES),
     "GR_RiderStatueFar_01": ("Statue of a rider", "street/square/statue", "city square monument horse rider bronze pedestal", "Brown bronze", {"Bronze": "fabric_brown", "Pedestal": STONE},
                              {"Green bronze": "tile_green", "Dark bronze, gray stone": {"Bronze": "metal_dark", "Pedestal": GREY}}),
-    "GR_WaterBusPierFar_01": ("Water bus pier", "street/river/pier", "river bank ferry pontoon ticket hut shelter walkway", "Blue", {"Roofs and sign": BLUE}, {ON_GREEN: GREEN, "Red": RED, "Gray": GREY}),
+    **{f"GR_WaterBusPierFar_0{k}": (f"Water bus pier, quay {high} m", "street/river/pier", "river bank ferry pontoon ticket hut shelter walkway", "Blue", {"Roofs and sign": BLUE}, {ON_GREEN: GREEN, "Red": RED, "Gray": GREY})
+       for k, high in ((1, "6"), (2, "7"), (3, "4.5"))},
     "GR_BookStallFar_01": ("Book stall on the river wall", "street/river/stall", "river bank books prints second-hand box", "Dark green", {"Box": PINE}, {"Brown": "dark_brown", "Blue": "navy"}),
     "GV_HouseboatFar_01": ("Houseboat", "vehicles/water/houseboat", "river canal barge home boat", NIGHT, {"Hull and frames": "navy"}, {ON_GREEN: PINE, "Red": RED, "Black": BLACK}),
 }

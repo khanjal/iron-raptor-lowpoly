@@ -20,6 +20,7 @@ CLOCK = "GR_SquareClockFar_01"
 JETS = "GR_JetFountainFar_01"
 RIDER = "GR_RiderStatueFar_01"
 PIER = "GR_WaterBusPierFar_01"
+PIERS = {PIER: 6.0, "GR_WaterBusPierFar_02": 7.0, "GR_WaterBusPierFar_03": 4.5}       # how high their quay is
 STALL = "GR_BookStallFar_01"
 BOAT = "GV_HouseboatFar_01"
 WHITE, BLACK = "enamel_white", "black"
@@ -81,8 +82,8 @@ class StreetMusic(FarSet, unittest.TestCase):
 class Squares(FarSet, unittest.TestCase):
     brief = "city-squares.md"
     ids = tuple(catalog.SET)
-    most = {JETS: 1700, CLOCK: 1600, "GR_FlowerRoundFar_01": 1550, "GR_BowlFountainFar_01": 1100, PIER: 1950, BOAT: 1200}
-    off = {TAXI: (0.1, 0.3), PIER: (0.05, 0.1), STALL: (0.05, 0.3)}
+    most = {JETS: 1700, CLOCK: 1600, "GR_FlowerRoundFar_01": 1550, "GR_BowlFountainFar_01": 1100, **dict.fromkeys(PIERS, 1950), BOAT: 1200}
+    off = {TAXI: (0.1, 0.3), **dict.fromkeys(PIERS, (0.05, 0.1)), STALL: (0.05, 0.3)}
     low = {STALL: -0.256}
 
     def test_people_get_through(self):
@@ -96,11 +97,12 @@ class Squares(FarSet, unittest.TestCase):
             with self.subTest(low):
                 self.assertFalse(inside(self.tris[PIER], low, high))
 
-    def test_the_pier_ends_at_the_quay(self):
-        """The landing is 6 m over the water and reaches the back edge, where the quay wall is; nothing stands behind it."""
-        self.assertAlmostEqual(span(self.tris[PIER], 2)[0], -4.0, delta=0.001)
-        edge = [q for _, tri in self.tris[PIER] for q in tri if q[2] < -3.99]
-        self.assertAlmostEqual(max(q[1] for q in edge), 6.0, delta=0.001)
+    def test_the_piers_end_at_their_quay(self):
+        """The landing is as high over the water as the quay and reaches the back edge, where the quay wall is; nothing stands behind it."""
+        for aid, quay in PIERS.items():
+            with self.subTest(aid):
+                self.assertAlmostEqual(span(self.tris[aid], 2)[0], -4.0, delta=0.001)
+                self.assertAlmostEqual(max(q[1] for _, tri in self.tris[aid] for q in tri if q[2] < -3.99), quay, delta=0.001)
 
     def test_the_book_stall_keeps_to_the_rules_for_such_boxes(self):
         """At most 2 m long, 0.75 m deep, 0.35 m high on the side of the street and 0.6 m on the side of the river; and the open lid is as long as the box, so that it can close."""

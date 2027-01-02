@@ -1,12 +1,12 @@
 # City squares and river banks
 
-Ten far pieces for open squares and for the banks of a city's river (`art/scripts/city_squares.py`, `tools/catalog_squares.py`, `tests/test_squares.py`).
+Twelve far pieces for open squares and for the banks of a city's river (`art/scripts/city_squares.py`, `tools/catalog_squares.py`, `tests/test_squares.py`).
 
 - The front faces -Y. The origin is in the middle on the ground; for the pier and the houseboat at the waterline, where they are cut off; for the book stall **on top of the wall** it sits on.
 - One mesh each, nothing moves, nobody is part of them, no names or writing. The plate on the statue and the signs are blank.
 - The rider is nobody in particular: bare head, a cloak, no weapon, no uniform, no crown. The pose, one front leg lifted, is that of hundreds of such statues.
-- The pier's river side is the front. Its back edge, 4 m behind the origin, is the quay wall, and the landing at the back right is 6 m above the water: put the top of the wall there.
-- The pier's walkway climbs 1 in 4, steeper than a real one would, so that it fits in 30 m.
+- The pier's river side is the front. Its back edge, 4 m behind the origin, is the quay wall, and the landing at the back right is as high as the top of that wall: 6 m above the water for `_01` (Paris), 7 m for `_02` (London), 4.5 m for `_03` (Tokyo).
+- The pier's walkway climbs about 1 in 4 (`_03`: 1 in 6), steeper than a real one would, so that it fits in 30 m.
 - The book stall hangs over the sidewalk: the wall's street face is 0.2 m in front of the origin, where its two brackets rest, and the wall is at least 0.45 m thick.
 - The taxi stand's curb is 2.2 m in front of the middle, just before the pole of its sign.
 - The clock stands still at ten past ten.
@@ -33,5 +33,7 @@ Ten far pieces for open squares and for the banks of a city's river (`art/script
 | GR_BowlFountainFar_01 | 8.00 x 2.95 x 8.00 | 872 | basin, water, stem with bowl, 18 sheets of falling water, plume, four jets |
 | GR_RiderStatueFar_01 | 4.00 x 6.70 x 6.20 | 832 | two steps, block with foot and top slab, plate; horse with one front leg lifted, rider with cloak, arms and reins |
 | GR_WaterBusPierFar_01 | 30.00 x 7.08 x 8.12 | 1,860 | float with seven buffers, four piles, railings all round but where the boats stop, shelter with three benches, ticket hut, machine, sign; walkway with railings, landing on two piles |
+| GR_WaterBusPierFar_02 | 30.00 x 8.08 x 8.12 | 1,860 | float with seven buffers, four piles, railings all round but where the boats stop, shelter with three benches, ticket hut, machine, sign; walkway with railings, landing on two piles |
+| GR_WaterBusPierFar_03 | 30.00 x 5.58 x 8.12 | 1,860 | float with seven buffers, four piles, railings all round but where the boats stop, shelter with three benches, ticket hut, machine, sign; walkway with railings, landing on two piles |
 | GR_BookStallFar_01 | 2.04 x 1.53 x 0.79 | 788 | box with slanting sides, lid on two struts, three rows of books, four prints, two brackets |
 | GV_HouseboatFar_01 | 5.42 x 3.71 x 30.00 | 1,184 | hull with rim, deck, cabin with 14 windows and a door, wheelhouse with two doors, stovepipe, two solar panels, four plant boxes, table, two chairs, sunshade, four fenders |

@@ -2430,6 +2430,14 @@ PAINTS.update(catalog_squares.PAINTS_SQUARES)
 for _id, _r in catalog_squares.ASSETS_SQUARES.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
 
+# ===== On the roofs of a city (tools/catalog_roofs.py) ==================================================================
+import catalog_roofs  # noqa: E402
+
+BUILD.update(catalog_roofs.BUILD_ROOFS)
+PAINTS.update(catalog_roofs.PAINTS_ROOFS)
+for _id, _r in catalog_roofs.ASSETS_ROOFS.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
 # ===== Aircraft by era (tools/catalog_aircraft.py) =====================================================================
 import catalog_aircraft  # noqa: E402
 
@@ -2468,4 +2476,20 @@ import catalog_rails  # noqa: E402
 BUILD.update(catalog_rails.BUILD_RAILS)
 PAINTS.update(catalog_rails.PAINTS_RAILS)
 for _id, _r in catalog_rails.ASSETS_RAILS.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
+# ===== More desk chairs (tools/catalog_chairs.py) =====================================================================
+import catalog_chairs  # noqa: E402
+
+BUILD.update(catalog_chairs.BUILD_CHAIRS)
+PAINTS.update(catalog_chairs.PAINTS_CHAIRS)
+for _id, _r in catalog_chairs.ASSETS_CHAIRS.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
+# ===== Farm, dock and boat-ramp vehicles by era (tools/catalog_work.py) ================================================
+import catalog_work  # noqa: E402
+
+BUILD.update(catalog_work.BUILD_WORK)
+PAINTS.update(catalog_work.PAINTS_WORK)
+for _id, _r in catalog_work.ASSETS_WORK.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])

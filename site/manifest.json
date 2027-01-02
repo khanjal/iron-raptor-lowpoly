@@ -50061,6 +50061,634 @@
    ]
   },
   {
+   "id": "GB_RoofUnitsFar_01",
+   "name": "Two air conditioners, distant",
+   "type": "building/roof/air-conditioning",
+   "tags": [
+    "air",
+    "background",
+    "beige",
+    "city",
+    "conditioner",
+    "distant",
+    "duct",
+    "fan",
+    "gray",
+    "grey",
+    "lod",
+    "new",
+    "roof",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 156,
+   "size": [
+    5.1,
+    1.82,
+    3.0
+   ],
+   "glb": "models/GB_RoofUnitsFar_01.glb",
+   "thumb": "thumbs/GB_RoofUnitsFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Cases",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "129": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Beige",
+     "hex": "#C49A5E",
+     "swap": {
+      "129": "#C49A5E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_RoofBillboardFar_01",
+   "name": "Billboard on a roof, distant",
+   "type": "building/roof/billboard",
+   "tags": [
+    "advertising",
+    "background",
+    "billboard",
+    "black",
+    "blank",
+    "blue",
+    "city",
+    "distant",
+    "lamps",
+    "lod",
+    "new",
+    "red",
+    "roof",
+    "sign",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 508,
+   "size": [
+    14.84,
+    6.59,
+    4.95
+   ],
+   "glb": "models/GB_RoofBillboardFar_01.glb",
+   "thumb": "thumbs/GB_RoofBillboardFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Board",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F0EFE8",
+     "swap": {
+      "7": "#F0EFE8"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "7": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "7": "#B8443B"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_RoofChimneysFar_01",
+   "name": "Chimney with four pots, distant",
+   "type": "building/roof/chimney",
+   "tags": [
+    "background",
+    "brick",
+    "chimney",
+    "city",
+    "clay",
+    "distant",
+    "gray",
+    "grey",
+    "lod",
+    "london",
+    "new",
+    "paris",
+    "plaster",
+    "pots",
+    "roof"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 136,
+   "size": [
+    2.6,
+    2.64,
+    0.9
+   ],
+   "glb": "models/GB_RoofChimneysFar_01.glb",
+   "thumb": "thumbs/GB_RoofChimneysFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Stack",
+     "swatch": 67,
+     "hex": "#A8553F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brick",
+     "hex": "#A8553F",
+     "swap": {}
+    },
+    {
+     "name": "Plaster",
+     "hex": "#D9CDB5",
+     "swap": {
+      "67": "#D9CDB5"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "67": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_RoofHelipadFar_01",
+   "name": "Helicopter deck, distant",
+   "type": "building/roof/helipad",
+   "tags": [
+    "background",
+    "blue",
+    "city",
+    "dark-gray",
+    "dark-grey",
+    "distant",
+    "green",
+    "helicopter",
+    "hospital",
+    "landing",
+    "lod",
+    "new",
+    "pad",
+    "roof",
+    "tower"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 772,
+   "size": [
+    19.809,
+    4.66,
+    21.715
+   ],
+   "glb": "models/GB_RoofHelipadFar_01.glb",
+   "thumb": "thumbs/GB_RoofHelipadFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Deck",
+     "swatch": 130,
+     "hex": "#5C6066"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Dark gray",
+     "hex": "#5C6066",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "130": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "130": "#2F5F8F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_RoofHutFar_01",
+   "name": "Stair hut, distant",
+   "type": "building/roof/hut",
+   "tags": [
+    "background",
+    "brick",
+    "city",
+    "distant",
+    "door",
+    "gray",
+    "grey",
+    "hut",
+    "lod",
+    "new",
+    "plaster",
+    "roof",
+    "stairs",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 92,
+   "size": [
+    3.5,
+    3.35,
+    5.45
+   ],
+   "glb": "models/GB_RoofHutFar_01.glb",
+   "thumb": "thumbs/GB_RoofHutFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 93,
+     "hex": "#D9CDB5"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Plaster",
+     "hex": "#D9CDB5",
+     "swap": {}
+    },
+    {
+     "name": "Brick",
+     "hex": "#A8553F",
+     "swap": {
+      "93": "#A8553F"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "93": "#B8BBBE"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "93": "#F2F2EE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_CoolingTowersFar_01",
+   "name": "Two cooling towers, distant",
+   "type": "building/roof/machine",
+   "tags": [
+    "background",
+    "beige",
+    "city",
+    "cooling",
+    "distant",
+    "fan",
+    "gray",
+    "grey",
+    "ladder",
+    "lod",
+    "new",
+    "pipes",
+    "roof",
+    "tower",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1016,
+   "size": [
+    7.1,
+    4.9,
+    4.223
+   ],
+   "glb": "models/GB_CoolingTowersFar_01.glb",
+   "thumb": "thumbs/GB_CoolingTowersFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Cases",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "129": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Beige",
+     "hex": "#C49A5E",
+     "swap": {
+      "129": "#C49A5E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_RoofDishesFar_01",
+   "name": "Four satellite dishes, distant",
+   "type": "building/roof/machine",
+   "tags": [
+    "antenna",
+    "background",
+    "city",
+    "dark-gray",
+    "dark-grey",
+    "dish",
+    "distant",
+    "gray",
+    "grey",
+    "lod",
+    "new",
+    "roof",
+    "satellite",
+    "television",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 644,
+   "size": [
+    7.791,
+    3.417,
+    4.272
+   ],
+   "glb": "models/GB_RoofDishesFar_01.glb",
+   "thumb": "thumbs/GB_RoofDishesFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Dishes",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {}
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "68": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Dark gray",
+     "hex": "#5C6066",
+     "swap": {
+      "68": "#5C6066"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_RoofSolarFar_01",
+   "name": "Solar panels, distant",
+   "type": "building/roof/machine",
+   "tags": [
+    "background",
+    "black",
+    "city",
+    "dark-blue",
+    "distant",
+    "lod",
+    "new",
+    "panel",
+    "power",
+    "roof",
+    "solar"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 168,
+   "size": [
+    9.0,
+    0.55,
+    8.7
+   ],
+   "glb": "models/GB_RoofSolarFar_01.glb",
+   "thumb": "thumbs/GB_RoofSolarFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Panels",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Dark blue",
+     "hex": "#2B3A55",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "20": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_RoofVentsFar_01",
+   "name": "Vents and pipes, distant",
+   "type": "building/roof/machine",
+   "tags": [
+    "background",
+    "city",
+    "distant",
+    "hatch",
+    "hood",
+    "lod",
+    "new",
+    "pipe",
+    "roof",
+    "rusty",
+    "steel",
+    "vent",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 128,
+   "size": [
+    3.883,
+    1.5,
+    2.411
+   ],
+   "glb": "models/GB_RoofVentsFar_01.glb",
+   "thumb": "thumbs/GB_RoofVentsFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Hooded vents",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Steel",
+     "hex": "#A9B4BC",
+     "swap": {}
+    },
+    {
+     "name": "Rusty",
+     "hex": "#9A5A3A",
+     "swap": {
+      "2": "#9A5A3A"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "2": "#F2F2EE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_RoofAerialsFar_01",
+   "name": "Telephone antennas, distant",
+   "type": "building/roof/mast",
+   "tags": [
+    "antenna",
+    "background",
+    "beige",
+    "city",
+    "distant",
+    "gray",
+    "grey",
+    "lamp",
+    "lod",
+    "mast",
+    "new",
+    "roof",
+    "telephone",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 144,
+   "size": [
+    1.6,
+    6.2,
+    2.3
+   ],
+   "glb": "models/GB_RoofAerialsFar_01.glb",
+   "thumb": "thumbs/GB_RoofAerialsFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Antennas",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {}
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "68": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Beige",
+     "hex": "#C49A5E",
+     "swap": {
+      "68": "#C49A5E"
+     }
+    }
+   ]
+  },
+  {
    "id": "GB_RoofMast_01",
    "name": "Rooftop antenna mast",
    "type": "building/roof/mast",
@@ -50107,6 +50735,446 @@
      "part": "Braces",
      "swatch": 3,
      "hex": "#4A525A"
+    }
+   ]
+  },
+  {
+   "id": "GB_PigeonLoftFar_01",
+   "name": "Pigeon loft, distant",
+   "type": "building/roof/place",
+   "tags": [
+    "background",
+    "birds",
+    "blue",
+    "city",
+    "coop",
+    "distant",
+    "green",
+    "lod",
+    "loft",
+    "new",
+    "pigeon",
+    "red",
+    "roof",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 276,
+   "size": [
+    4.65,
+    2.89,
+    3.05
+   ],
+   "glb": "models/GB_PigeonLoftFar_01.glb",
+   "thumb": "thumbs/GB_PigeonLoftFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "40": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "40": "#B8443B"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "40": "#F2F2EE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_RoofGardenFar_01",
+   "name": "Roof garden, distant",
+   "type": "building/roof/place",
+   "tags": [
+    "background",
+    "brown-wood",
+    "city",
+    "dark-wood",
+    "distant",
+    "garden",
+    "lod",
+    "new",
+    "pale-wood",
+    "pergola",
+    "plants",
+    "roof",
+    "table",
+    "terrace"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1060,
+   "size": [
+    9.2,
+    2.9,
+    7.2
+   ],
+   "glb": "models/GB_RoofGardenFar_01.glb",
+   "thumb": "thumbs/GB_RoofGardenFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Floor",
+     "swatch": 95,
+     "hex": "#C98A4B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown wood",
+     "hex": "#C98A4B",
+     "swap": {}
+    },
+    {
+     "name": "Pale wood",
+     "hex": "#C49A5E",
+     "swap": {
+      "95": "#C49A5E"
+     }
+    },
+    {
+     "name": "Dark wood",
+     "hex": "#4A3322",
+     "swap": {
+      "95": "#4A3322"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_RoofGreenhouseFar_01",
+   "name": "Roof greenhouse, distant",
+   "type": "building/roof/place",
+   "tags": [
+    "background",
+    "city",
+    "dark-gray",
+    "dark-grey",
+    "distant",
+    "farm",
+    "glass",
+    "green",
+    "greenhouse",
+    "lod",
+    "new",
+    "roof",
+    "vegetables",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 766,
+   "size": [
+    9.196,
+    4.163,
+    12.21
+   ],
+   "glb": "models/GB_RoofGreenhouseFar_01.glb",
+   "thumb": "thumbs/GB_RoofGreenhouseFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Frame",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {}
+    },
+    {
+     "name": "Dark gray",
+     "hex": "#5C6066",
+     "swap": {
+      "68": "#5C6066"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#2F5A3A",
+     "swap": {
+      "68": "#2F5A3A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_RoofLaundryFar_01",
+   "name": "Laundry on a roof, distant",
+   "type": "building/roof/place",
+   "tags": [
+    "background",
+    "city",
+    "distant",
+    "gray",
+    "green",
+    "grey",
+    "laundry",
+    "line",
+    "lod",
+    "new",
+    "roof",
+    "rusty",
+    "sheets",
+    "washing"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 308,
+   "size": [
+    6.8,
+    2.12,
+    2.832
+   ],
+   "glb": "models/GB_RoofLaundryFar_01.glb",
+   "thumb": "thumbs/GB_RoofLaundryFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Frames",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "129": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Rusty",
+     "hex": "#9A5A3A",
+     "swap": {
+      "129": "#9A5A3A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_RoofPoolFar_01",
+   "name": "Roof pool, distant",
+   "type": "building/roof/place",
+   "tags": [
+    "background",
+    "bar",
+    "brown-wood",
+    "city",
+    "dark-wood",
+    "distant",
+    "hotel",
+    "lod",
+    "new",
+    "pale-wood",
+    "pool",
+    "roof",
+    "sunshade",
+    "terrace"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 604,
+   "size": [
+    16.08,
+    3.62,
+    11.24
+   ],
+   "glb": "models/GB_RoofPoolFar_01.glb",
+   "thumb": "thumbs/GB_RoofPoolFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Deck",
+     "swatch": 95,
+     "hex": "#C98A4B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown wood",
+     "hex": "#C98A4B",
+     "swap": {}
+    },
+    {
+     "name": "Pale wood",
+     "hex": "#C49A5E",
+     "swap": {
+      "95": "#C49A5E"
+     }
+    },
+    {
+     "name": "Dark wood",
+     "hex": "#4A3322",
+     "swap": {
+      "95": "#4A3322"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_RoofSkylightsFar_01",
+   "name": "Three skylights, distant",
+   "type": "building/roof/skylight",
+   "tags": [
+    "background",
+    "city",
+    "dark-gray",
+    "dark-grey",
+    "distant",
+    "glass",
+    "green",
+    "lod",
+    "new",
+    "pyramid",
+    "roof",
+    "skylight",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 168,
+   "size": [
+    6.8,
+    1.101,
+    2.0
+   ],
+   "glb": "models/GB_RoofSkylightsFar_01.glb",
+   "thumb": "thumbs/GB_RoofSkylightsFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Frames",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {}
+    },
+    {
+     "name": "Dark gray",
+     "hex": "#5C6066",
+     "swap": {
+      "68": "#5C6066"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#2F5A3A",
+     "swap": {
+      "68": "#2F5A3A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_RoofTankFar_01",
+   "name": "Wooden water tank, distant",
+   "type": "building/roof/water-tower",
+   "tags": [
+    "background",
+    "brown-wood",
+    "city",
+    "dark-wood",
+    "distant",
+    "gray-wood",
+    "grey-wood",
+    "legs",
+    "lod",
+    "new",
+    "roof",
+    "tank",
+    "water",
+    "wood"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 112,
+   "size": [
+    3.36,
+    6.5,
+    3.36
+   ],
+   "glb": "models/GB_RoofTankFar_01.glb",
+   "thumb": "thumbs/GB_RoofTankFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Tank",
+     "swatch": 38,
+     "hex": "#8B8578"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gray wood",
+     "hex": "#8B8578",
+     "swap": {}
+    },
+    {
+     "name": "Brown wood",
+     "hex": "#C98A4B",
+     "swap": {
+      "38": "#C98A4B"
+     }
+    },
+    {
+     "name": "Dark wood",
+     "hex": "#4A3322",
+     "swap": {
+      "38": "#4A3322"
+     }
     }
    ]
   },
@@ -51524,6 +52592,142 @@
      "hex": "#E9DCC0",
      "swap": {
       "68": "#E9DCC0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_SiteFrameFar_01",
+   "name": "Building going up, distant",
+   "type": "building/site/frame",
+   "tags": [
+    "background",
+    "building",
+    "city",
+    "columns",
+    "concrete",
+    "construction",
+    "distant",
+    "floors",
+    "gray",
+    "grey",
+    "hoist",
+    "light-concrete",
+    "lod",
+    "new",
+    "site",
+    "works"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1638,
+   "size": [
+    22.32,
+    22.2,
+    15.0
+   ],
+   "glb": "models/GB_SiteFrameFar_01.glb",
+   "thumb": "thumbs/GB_SiteFrameFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Floors and columns",
+     "swatch": 46,
+     "hex": "#9A9A94"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Concrete",
+     "hex": "#9A9A94",
+     "swap": {}
+    },
+    {
+     "name": "Light concrete",
+     "hex": "#D9CDB5",
+     "swap": {
+      "46": "#D9CDB5"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "46": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_ScaffoldFar_01",
+   "name": "Scaffolding with netting, distant",
+   "type": "building/site/scaffold",
+   "tags": [
+    "background",
+    "blue-net",
+    "building",
+    "city",
+    "construction",
+    "distant",
+    "green-net",
+    "ladders",
+    "lod",
+    "net",
+    "new",
+    "orange-net",
+    "planks",
+    "scaffold",
+    "site",
+    "white-net",
+    "works"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1156,
+   "size": [
+    14.7,
+    11.1,
+    1.5
+   ],
+   "glb": "models/GB_ScaffoldFar_01.glb",
+   "thumb": "thumbs/GB_ScaffoldFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Netting",
+     "swatch": 39,
+     "hex": "#3F7D3A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green net",
+     "hex": "#3F7D3A",
+     "swap": {}
+    },
+    {
+     "name": "Blue net",
+     "hex": "#2F5F8F",
+     "swap": {
+      "39": "#2F5F8F"
+     }
+    },
+    {
+     "name": "White net",
+     "hex": "#F2F2EE",
+     "swap": {
+      "39": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Orange net",
+     "hex": "#E8922A",
+     "swap": {
+      "39": "#E8922A"
      }
     }
    ]
@@ -129677,7 +130881,19 @@
     "GO_Chair_Gaming_01",
     "GO_Chair_Mesh_01",
     "GO_Chair_Executive_01",
-    "GO_Chair_Banker_01"
+    "GO_Chair_Banker_01",
+    "GO_Chair_Shell_01",
+    "GO_Chair_Steno_01",
+    "GO_Chair_Windsor_01",
+    "GO_Chair_Wingback_01",
+    "GO_Chair_Peacock_01",
+    "GO_Chair_Saddle_01",
+    "GO_Chair_Egg_01",
+    "GO_Chair_Cloud_01",
+    "GO_Chair_Throne_01",
+    "GO_Chair_Cat_01",
+    "GO_Chair_Hover_01",
+    "GO_Chair_Pilot_01"
    ],
    "paintable": [
     {
@@ -129770,7 +130986,19 @@
     "GO_Chair_Gaming_01",
     "GO_Chair_Mesh_01",
     "GO_Chair_Executive_01",
-    "GO_Chair_Ball_01"
+    "GO_Chair_Ball_01",
+    "GO_Chair_Shell_01",
+    "GO_Chair_Steno_01",
+    "GO_Chair_Windsor_01",
+    "GO_Chair_Wingback_01",
+    "GO_Chair_Peacock_01",
+    "GO_Chair_Saddle_01",
+    "GO_Chair_Egg_01",
+    "GO_Chair_Cloud_01",
+    "GO_Chair_Throne_01",
+    "GO_Chair_Cat_01",
+    "GO_Chair_Hover_01",
+    "GO_Chair_Pilot_01"
    ],
    "paintable": [
     {
@@ -129825,6 +131053,331 @@
    ]
   },
   {
+   "id": "GO_Chair_Cat_01",
+   "name": "Cat chair",
+   "type": "furniture/office/chair",
+   "tags": [
+    "brown",
+    "casters",
+    "cat",
+    "chair",
+    "cubicle",
+    "cute",
+    "desk",
+    "ears",
+    "gray",
+    "grey",
+    "new",
+    "office",
+    "orange",
+    "paws",
+    "pink",
+    "seat",
+    "swivel",
+    "white",
+    "workspace"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1366,
+   "size": [
+    0.724,
+    1.17,
+    0.676
+   ],
+   "glb": "models/GO_Chair_Cat_01.glb",
+   "thumb": "thumbs/GO_Chair_Cat_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GO_Chair_Gaming_01",
+    "GO_Chair_Mesh_01",
+    "GO_Chair_Executive_01",
+    "GO_Chair_Banker_01",
+    "GO_Chair_Ball_01",
+    "GO_Chair_Shell_01",
+    "GO_Chair_Steno_01",
+    "GO_Chair_Windsor_01",
+    "GO_Chair_Wingback_01",
+    "GO_Chair_Peacock_01",
+    "GO_Chair_Saddle_01",
+    "GO_Chair_Egg_01",
+    "GO_Chair_Cloud_01",
+    "GO_Chair_Throne_01",
+    "GO_Chair_Hover_01",
+    "GO_Chair_Pilot_01"
+   ],
+   "paintable": [
+    {
+     "part": "Fur",
+     "swatch": 19,
+     "hex": "#8C8C88"
+    },
+    {
+     "part": "Ears and toes",
+     "swatch": 66,
+     "hex": "#D9A0A8"
+    },
+    {
+     "part": "Base and back bar",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gray",
+     "hex": "#8C8C88",
+     "swap": {}
+    },
+    {
+     "name": "Orange",
+     "hex": "#E08A3C",
+     "swap": {
+      "19": "#E08A3C",
+      "66": "#E9DCC0",
+      "129": "#B8BBBE"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "19": "#F2F2EE",
+      "66": "#D9A0A8",
+      "129": "#EFB3AC"
+     }
+    },
+    {
+     "name": "Brown",
+     "hex": "#A9784A",
+     "swap": {
+      "19": "#A9784A",
+      "66": "#E9DCC0",
+      "129": "#5C6066"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GO_Chair_Cloud_01",
+   "name": "Cloud chair",
+   "type": "furniture/office/chair",
+   "tags": [
+    "blue",
+    "casters",
+    "chair",
+    "cubicle",
+    "desk",
+    "fun",
+    "new",
+    "office",
+    "puffy",
+    "seat",
+    "sky",
+    "storm",
+    "sunset",
+    "swivel",
+    "white",
+    "workspace"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1488,
+   "size": [
+    0.663,
+    1.101,
+    0.69
+   ],
+   "glb": "models/GO_Chair_Cloud_01.glb",
+   "thumb": "thumbs/GO_Chair_Cloud_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GO_Chair_Gaming_01",
+    "GO_Chair_Mesh_01",
+    "GO_Chair_Executive_01",
+    "GO_Chair_Banker_01",
+    "GO_Chair_Ball_01",
+    "GO_Chair_Shell_01",
+    "GO_Chair_Steno_01",
+    "GO_Chair_Windsor_01",
+    "GO_Chair_Wingback_01",
+    "GO_Chair_Peacock_01",
+    "GO_Chair_Saddle_01",
+    "GO_Chair_Egg_01",
+    "GO_Chair_Throne_01",
+    "GO_Chair_Cat_01",
+    "GO_Chair_Hover_01",
+    "GO_Chair_Pilot_01"
+   ],
+   "paintable": [
+    {
+     "part": "Seat and small cloud",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "Large cloud",
+     "swatch": 104,
+     "hex": "#F0EFE8"
+    },
+    {
+     "part": "Base and back bar",
+     "swatch": 71,
+     "hex": "#7FB3C8"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {}
+    },
+    {
+     "name": "Storm",
+     "hex": "#8A8D91",
+     "swap": {
+      "68": "#8A8D91",
+      "104": "#5C6066",
+      "71": "#E0B83A"
+     }
+    },
+    {
+     "name": "Sunset",
+     "hex": "#D9A0A8",
+     "swap": {
+      "68": "#D9A0A8",
+      "104": "#E8922A",
+      "71": "#6E4FA0"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#8FAEC4",
+     "swap": {
+      "68": "#8FAEC4",
+      "104": "#4A90E2",
+      "71": "#F2F2EE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GO_Chair_Egg_01",
+   "name": "Hatched egg chair",
+   "type": "furniture/office/chair",
+   "tags": [
+    "blue-egg",
+    "broken",
+    "brown-egg",
+    "casters",
+    "chair",
+    "cubicle",
+    "desk",
+    "dragon-egg",
+    "fun",
+    "new",
+    "office",
+    "pod",
+    "seat",
+    "shell",
+    "swivel",
+    "workspace",
+    "yellow",
+    "yellow-inside"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1244,
+   "size": [
+    0.835,
+    1.299,
+    0.76
+   ],
+   "glb": "models/GO_Chair_Egg_01.glb",
+   "thumb": "thumbs/GO_Chair_Egg_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GO_Chair_Gaming_01",
+    "GO_Chair_Mesh_01",
+    "GO_Chair_Executive_01",
+    "GO_Chair_Banker_01",
+    "GO_Chair_Ball_01",
+    "GO_Chair_Shell_01",
+    "GO_Chair_Steno_01",
+    "GO_Chair_Windsor_01",
+    "GO_Chair_Wingback_01",
+    "GO_Chair_Peacock_01",
+    "GO_Chair_Saddle_01",
+    "GO_Chair_Cloud_01",
+    "GO_Chair_Throne_01",
+    "GO_Chair_Cat_01",
+    "GO_Chair_Hover_01",
+    "GO_Chair_Pilot_01"
+   ],
+   "paintable": [
+    {
+     "part": "Shell",
+     "swatch": 108,
+     "hex": "#F2EBDD"
+    },
+    {
+     "part": "Inside",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Cushions",
+     "swatch": 34,
+     "hex": "#D9A441"
+    },
+    {
+     "part": "Base",
+     "swatch": 94,
+     "hex": "#7B5A3C"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Yellow inside",
+     "hex": "#F2EBDD",
+     "swap": {}
+    },
+    {
+     "name": "Brown egg",
+     "hex": "#B97C4B",
+     "swap": {
+      "108": "#B97C4B",
+      "42": "#E9DCC0",
+      "34": "#E8922A",
+      "94": "#6B4A2E"
+     }
+    },
+    {
+     "name": "Blue egg",
+     "hex": "#B5D3CE",
+     "swap": {
+      "108": "#B5D3CE",
+      "42": "#E9DCC0",
+      "34": "#8FAEC4",
+      "94": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Dragon egg",
+     "hex": "#2E6A4A",
+     "swap": {
+      "108": "#2E6A4A",
+      "42": "#7FD36B",
+      "34": "#2F5A3A",
+      "94": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
    "id": "GO_Chair_Executive_01",
    "name": "Executive chair",
    "type": "furniture/office/chair",
@@ -129862,7 +131415,19 @@
     "GO_Chair_Gaming_01",
     "GO_Chair_Mesh_01",
     "GO_Chair_Banker_01",
-    "GO_Chair_Ball_01"
+    "GO_Chair_Ball_01",
+    "GO_Chair_Shell_01",
+    "GO_Chair_Steno_01",
+    "GO_Chair_Windsor_01",
+    "GO_Chair_Wingback_01",
+    "GO_Chair_Peacock_01",
+    "GO_Chair_Saddle_01",
+    "GO_Chair_Egg_01",
+    "GO_Chair_Cloud_01",
+    "GO_Chair_Throne_01",
+    "GO_Chair_Cat_01",
+    "GO_Chair_Hover_01",
+    "GO_Chair_Pilot_01"
    ],
    "paintable": [
     {
@@ -130056,7 +131621,19 @@
     "GO_Chair_Mesh_01",
     "GO_Chair_Executive_01",
     "GO_Chair_Banker_01",
-    "GO_Chair_Ball_01"
+    "GO_Chair_Ball_01",
+    "GO_Chair_Shell_01",
+    "GO_Chair_Steno_01",
+    "GO_Chair_Windsor_01",
+    "GO_Chair_Wingback_01",
+    "GO_Chair_Peacock_01",
+    "GO_Chair_Saddle_01",
+    "GO_Chair_Egg_01",
+    "GO_Chair_Cloud_01",
+    "GO_Chair_Throne_01",
+    "GO_Chair_Cat_01",
+    "GO_Chair_Hover_01",
+    "GO_Chair_Pilot_01"
    ],
    "paintable": [
     {
@@ -130129,6 +131706,102 @@
    ]
   },
   {
+   "id": "GO_Chair_Hover_01",
+   "name": "Hover chair",
+   "type": "furniture/office/chair",
+   "tags": [
+    "black",
+    "chair",
+    "cubicle",
+    "desk",
+    "floating",
+    "future",
+    "glow",
+    "neon",
+    "new",
+    "office",
+    "red",
+    "science-fiction",
+    "seat",
+    "violet",
+    "white",
+    "workspace"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1116,
+   "size": [
+    0.687,
+    1.203,
+    0.663
+   ],
+   "glb": "models/GO_Chair_Hover_01.glb",
+   "thumb": "thumbs/GO_Chair_Hover_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GO_Chair_Gaming_01",
+    "GO_Chair_Mesh_01",
+    "GO_Chair_Executive_01",
+    "GO_Chair_Banker_01",
+    "GO_Chair_Ball_01",
+    "GO_Chair_Shell_01",
+    "GO_Chair_Steno_01",
+    "GO_Chair_Windsor_01",
+    "GO_Chair_Wingback_01",
+    "GO_Chair_Peacock_01",
+    "GO_Chair_Saddle_01",
+    "GO_Chair_Egg_01",
+    "GO_Chair_Cloud_01",
+    "GO_Chair_Throne_01",
+    "GO_Chair_Cat_01",
+    "GO_Chair_Pilot_01"
+   ],
+   "paintable": [
+    {
+     "part": "Shell",
+     "swatch": 104,
+     "hex": "#F0EFE8"
+    },
+    {
+     "part": "Cushions and plates",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White",
+     "hex": "#F0EFE8",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "104": "#1B1B1E",
+      "84": "#5C6066"
+     }
+    },
+    {
+     "name": "Violet",
+     "hex": "#6E4FA0",
+     "swap": {
+      "104": "#6E4FA0",
+      "84": "#15131A"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#C0392B",
+     "swap": {
+      "104": "#C0392B",
+      "84": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
    "id": "GO_Chair_Mesh_01",
    "name": "Mesh office chair",
    "type": "furniture/office/chair",
@@ -130167,7 +131840,19 @@
     "GO_Chair_Gaming_01",
     "GO_Chair_Executive_01",
     "GO_Chair_Banker_01",
-    "GO_Chair_Ball_01"
+    "GO_Chair_Ball_01",
+    "GO_Chair_Shell_01",
+    "GO_Chair_Steno_01",
+    "GO_Chair_Windsor_01",
+    "GO_Chair_Wingback_01",
+    "GO_Chair_Peacock_01",
+    "GO_Chair_Saddle_01",
+    "GO_Chair_Egg_01",
+    "GO_Chair_Cloud_01",
+    "GO_Chair_Throne_01",
+    "GO_Chair_Cat_01",
+    "GO_Chair_Hover_01",
+    "GO_Chair_Pilot_01"
    ],
    "paintable": [
     {
@@ -130260,6 +131945,825 @@
      "part": "Armrests and casters",
      "swatch": 65,
      "hex": "#8A8D91"
+    }
+   ]
+  },
+  {
+   "id": "GO_Chair_Peacock_01",
+   "name": "Rattan peacock chair",
+   "type": "furniture/office/chair",
+   "tags": [
+    "black",
+    "boho",
+    "cane",
+    "chair",
+    "cubicle",
+    "desk",
+    "fan",
+    "green-cushion",
+    "new",
+    "office",
+    "red-cushion",
+    "seat",
+    "seventies",
+    "white",
+    "wicker",
+    "workspace"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1358,
+   "size": [
+    0.912,
+    1.437,
+    0.63
+   ],
+   "glb": "models/GO_Chair_Peacock_01.glb",
+   "thumb": "thumbs/GO_Chair_Peacock_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GO_Chair_Gaming_01",
+    "GO_Chair_Mesh_01",
+    "GO_Chair_Executive_01",
+    "GO_Chair_Banker_01",
+    "GO_Chair_Ball_01",
+    "GO_Chair_Shell_01",
+    "GO_Chair_Steno_01",
+    "GO_Chair_Windsor_01",
+    "GO_Chair_Wingback_01",
+    "GO_Chair_Saddle_01",
+    "GO_Chair_Egg_01",
+    "GO_Chair_Cloud_01",
+    "GO_Chair_Throne_01",
+    "GO_Chair_Cat_01",
+    "GO_Chair_Hover_01",
+    "GO_Chair_Pilot_01"
+   ],
+   "paintable": [
+    {
+     "part": "Cane and drum",
+     "swatch": 45,
+     "hex": "#D8BE6A"
+    },
+    {
+     "part": "Rim and arms",
+     "swatch": 94,
+     "hex": "#7B5A3C"
+    },
+    {
+     "part": "Cushion",
+     "swatch": 64,
+     "hex": "#9A3A38"
+    },
+    {
+     "part": "Woven middle",
+     "swatch": 10,
+     "hex": "#D9B957"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red cushion",
+     "hex": "#D8BE6A",
+     "swap": {}
+    },
+    {
+     "name": "Green cushion",
+     "hex": "#D8BE6A",
+     "swap": {
+      "45": "#D8BE6A",
+      "94": "#7B5A3C",
+      "64": "#2E6A4A",
+      "10": "#D9B957"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "45": "#F2F2EE",
+      "94": "#F2F2EE",
+      "64": "#D9A0A8",
+      "10": "#E9DCC0"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "45": "#1B1B1E",
+      "94": "#4A525A",
+      "64": "#C9A43A",
+      "10": "#5C6066"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GO_Chair_Pilot_01",
+   "name": "Pilot's seat",
+   "type": "furniture/office/chair",
+   "tags": [
+    "black",
+    "chair",
+    "cockpit",
+    "controls",
+    "cubicle",
+    "desk",
+    "future",
+    "gray",
+    "grey",
+    "harness",
+    "new",
+    "office",
+    "olive",
+    "science-fiction",
+    "seat",
+    "spaceship",
+    "white",
+    "workspace"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1092,
+   "size": [
+    0.696,
+    1.345,
+    0.67
+   ],
+   "glb": "models/GO_Chair_Pilot_01.glb",
+   "thumb": "thumbs/GO_Chair_Pilot_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GO_Chair_Gaming_01",
+    "GO_Chair_Mesh_01",
+    "GO_Chair_Executive_01",
+    "GO_Chair_Banker_01",
+    "GO_Chair_Ball_01",
+    "GO_Chair_Shell_01",
+    "GO_Chair_Steno_01",
+    "GO_Chair_Windsor_01",
+    "GO_Chair_Wingback_01",
+    "GO_Chair_Peacock_01",
+    "GO_Chair_Saddle_01",
+    "GO_Chair_Egg_01",
+    "GO_Chair_Cloud_01",
+    "GO_Chair_Throne_01",
+    "GO_Chair_Cat_01",
+    "GO_Chair_Hover_01"
+   ],
+   "paintable": [
+    {
+     "part": "Shell",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    },
+    {
+     "part": "Cushions",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    },
+    {
+     "part": "Harness",
+     "swatch": 100,
+     "hex": "#E8922A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "129": "#F2F2EE",
+      "84": "#2B3A55",
+      "100": "#C0392B"
+     }
+    },
+    {
+     "name": "Olive",
+     "hex": "#5E7F5A",
+     "swap": {
+      "129": "#5E7F5A",
+      "84": "#9A5530",
+      "100": "#E9DCC0"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "129": "#1B1B1E",
+      "84": "#9A3A38",
+      "100": "#E0B83A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GO_Chair_Saddle_01",
+   "name": "Saddle stool",
+   "type": "furniture/office/chair",
+   "tags": [
+    "black",
+    "blue",
+    "brown",
+    "casters",
+    "chair",
+    "cream",
+    "cubicle",
+    "desk",
+    "ergonomic",
+    "leather",
+    "new",
+    "office",
+    "posture",
+    "seat",
+    "stool",
+    "swivel",
+    "workspace"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 734,
+   "size": [
+    0.597,
+    0.574,
+    0.568
+   ],
+   "glb": "models/GO_Chair_Saddle_01.glb",
+   "thumb": "thumbs/GO_Chair_Saddle_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GO_Chair_Gaming_01",
+    "GO_Chair_Mesh_01",
+    "GO_Chair_Executive_01",
+    "GO_Chair_Banker_01",
+    "GO_Chair_Ball_01",
+    "GO_Chair_Shell_01",
+    "GO_Chair_Steno_01",
+    "GO_Chair_Windsor_01",
+    "GO_Chair_Wingback_01",
+    "GO_Chair_Peacock_01",
+    "GO_Chair_Egg_01",
+    "GO_Chair_Cloud_01",
+    "GO_Chair_Throne_01",
+    "GO_Chair_Cat_01",
+    "GO_Chair_Hover_01",
+    "GO_Chair_Pilot_01"
+   ],
+   "paintable": [
+    {
+     "part": "Seat",
+     "swatch": 126,
+     "hex": "#9A5530"
+    },
+    {
+     "part": "Base",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown",
+     "hex": "#9A5530",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "126": "#1B1B1E",
+      "2": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Cream",
+     "hex": "#E9DCC0",
+     "swap": {
+      "126": "#E9DCC0",
+      "2": "#6B4A2E"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#56708F",
+     "swap": {
+      "126": "#56708F",
+      "2": "#5C6066"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GO_Chair_Shell_01",
+   "name": "Molded shell chair",
+   "type": "furniture/office/chair",
+   "tags": [
+    "black",
+    "casters",
+    "chair",
+    "cubicle",
+    "desk",
+    "fifties",
+    "new",
+    "office",
+    "plastic",
+    "red",
+    "retro",
+    "seat",
+    "swivel",
+    "teal",
+    "white",
+    "workspace",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 784,
+   "size": [
+    0.536,
+    0.917,
+    0.623
+   ],
+   "glb": "models/GO_Chair_Shell_01.glb",
+   "thumb": "thumbs/GO_Chair_Shell_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GO_Chair_Gaming_01",
+    "GO_Chair_Mesh_01",
+    "GO_Chair_Executive_01",
+    "GO_Chair_Banker_01",
+    "GO_Chair_Ball_01",
+    "GO_Chair_Steno_01",
+    "GO_Chair_Windsor_01",
+    "GO_Chair_Wingback_01",
+    "GO_Chair_Peacock_01",
+    "GO_Chair_Saddle_01",
+    "GO_Chair_Egg_01",
+    "GO_Chair_Cloud_01",
+    "GO_Chair_Throne_01",
+    "GO_Chair_Cat_01",
+    "GO_Chair_Hover_01",
+    "GO_Chair_Pilot_01"
+   ],
+   "paintable": [
+    {
+     "part": "Shell",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Pad",
+     "swatch": 62,
+     "hex": "#E6DFCF"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#C0392B",
+     "swap": {
+      "42": "#C0392B",
+      "62": "#E9DCC0"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "42": "#5FA5A0",
+      "62": "#E9DCC0"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "42": "#F2F2EE",
+      "62": "#E8922A"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "42": "#1B1B1E",
+      "62": "#8A8D91"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GO_Chair_Steno_01",
+   "name": "Secretary's chair",
+   "type": "furniture/office/chair",
+   "tags": [
+    "blue",
+    "brown",
+    "casters",
+    "chair",
+    "cubicle",
+    "desk",
+    "fifties",
+    "green",
+    "new",
+    "office",
+    "red",
+    "retro",
+    "seat",
+    "steno",
+    "swivel",
+    "typist",
+    "workspace"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 800,
+   "size": [
+    0.45,
+    0.875,
+    0.585
+   ],
+   "glb": "models/GO_Chair_Steno_01.glb",
+   "thumb": "thumbs/GO_Chair_Steno_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GO_Chair_Gaming_01",
+    "GO_Chair_Mesh_01",
+    "GO_Chair_Executive_01",
+    "GO_Chair_Banker_01",
+    "GO_Chair_Ball_01",
+    "GO_Chair_Shell_01",
+    "GO_Chair_Windsor_01",
+    "GO_Chair_Wingback_01",
+    "GO_Chair_Peacock_01",
+    "GO_Chair_Saddle_01",
+    "GO_Chair_Egg_01",
+    "GO_Chair_Cloud_01",
+    "GO_Chair_Throne_01",
+    "GO_Chair_Cat_01",
+    "GO_Chair_Hover_01",
+    "GO_Chair_Pilot_01"
+   ],
+   "paintable": [
+    {
+     "part": "Seat and back",
+     "swatch": 87,
+     "hex": "#A8BDA0"
+    },
+    {
+     "part": "Foot",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#A8BDA0",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#9A3A38",
+     "swap": {
+      "87": "#9A3A38",
+      "129": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Brown",
+     "hex": "#9A5530",
+     "swap": {
+      "87": "#9A5530",
+      "129": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#8FAEC4",
+     "swap": {
+      "87": "#8FAEC4",
+      "129": "#E9DCC0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GO_Chair_Throne_01",
+   "name": "Throne",
+   "type": "furniture/office/chair",
+   "tags": [
+    "chair",
+    "crown",
+    "cubicle",
+    "desk",
+    "fantasy",
+    "gold",
+    "gold-and-blue",
+    "gold-and-red",
+    "iron-and-black",
+    "king",
+    "new",
+    "office",
+    "queen",
+    "royal",
+    "seat",
+    "silver-and-violet",
+    "velvet",
+    "workspace"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1412,
+   "size": [
+    0.692,
+    1.442,
+    0.598
+   ],
+   "glb": "models/GO_Chair_Throne_01.glb",
+   "thumb": "thumbs/GO_Chair_Throne_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GO_Chair_Gaming_01",
+    "GO_Chair_Mesh_01",
+    "GO_Chair_Executive_01",
+    "GO_Chair_Banker_01",
+    "GO_Chair_Ball_01",
+    "GO_Chair_Shell_01",
+    "GO_Chair_Steno_01",
+    "GO_Chair_Windsor_01",
+    "GO_Chair_Wingback_01",
+    "GO_Chair_Peacock_01",
+    "GO_Chair_Saddle_01",
+    "GO_Chair_Egg_01",
+    "GO_Chair_Cloud_01",
+    "GO_Chair_Cat_01",
+    "GO_Chair_Hover_01",
+    "GO_Chair_Pilot_01"
+   ],
+   "paintable": [
+    {
+     "part": "Gilding",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Velvet and jewels",
+     "swatch": 13,
+     "hex": "#B8443B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gold and red",
+     "hex": "#D4AF37",
+     "swap": {}
+    },
+    {
+     "name": "Gold and blue",
+     "hex": "#D4AF37",
+     "swap": {
+      "27": "#D4AF37",
+      "13": "#2E4A7A"
+     }
+    },
+    {
+     "name": "Silver and violet",
+     "hex": "#A9B4BC",
+     "swap": {
+      "27": "#A9B4BC",
+      "13": "#6E4FA0"
+     }
+    },
+    {
+     "name": "Iron and black",
+     "hex": "#4A525A",
+     "swap": {
+      "27": "#4A525A",
+      "13": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GO_Chair_Windsor_01",
+   "name": "Windsor chair",
+   "type": "furniture/office/chair",
+   "tags": [
+    "arms",
+    "black",
+    "chair",
+    "cubicle",
+    "desk",
+    "green",
+    "hoop",
+    "new",
+    "oak",
+    "office",
+    "seat",
+    "spindles",
+    "traditional",
+    "white",
+    "wooden",
+    "workspace"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 982,
+   "size": [
+    0.678,
+    1.051,
+    0.602
+   ],
+   "glb": "models/GO_Chair_Windsor_01.glb",
+   "thumb": "thumbs/GO_Chair_Windsor_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GO_Chair_Gaming_01",
+    "GO_Chair_Mesh_01",
+    "GO_Chair_Executive_01",
+    "GO_Chair_Banker_01",
+    "GO_Chair_Ball_01",
+    "GO_Chair_Shell_01",
+    "GO_Chair_Steno_01",
+    "GO_Chair_Wingback_01",
+    "GO_Chair_Peacock_01",
+    "GO_Chair_Saddle_01",
+    "GO_Chair_Egg_01",
+    "GO_Chair_Cloud_01",
+    "GO_Chair_Throne_01",
+    "GO_Chair_Cat_01",
+    "GO_Chair_Hover_01",
+    "GO_Chair_Pilot_01"
+   ],
+   "paintable": [
+    {
+     "part": "Chair",
+     "swatch": 94,
+     "hex": "#7B5A3C"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Oak",
+     "hex": "#7B5A3C",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "94": "#1B1B1E"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "94": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#2E6A4A",
+     "swap": {
+      "94": "#2E6A4A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GO_Chair_Wingback_01",
+   "name": "Wingback chair",
+   "type": "furniture/office/chair",
+   "tags": [
+    "armchair",
+    "buttons",
+    "casters",
+    "chair",
+    "classic",
+    "cubicle",
+    "desk",
+    "gray",
+    "green",
+    "grey",
+    "mustard",
+    "navy",
+    "new",
+    "office",
+    "red",
+    "seat",
+    "swivel",
+    "upholstered",
+    "workspace"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1456,
+   "size": [
+    0.69,
+    1.195,
+    0.723
+   ],
+   "glb": "models/GO_Chair_Wingback_01.glb",
+   "thumb": "thumbs/GO_Chair_Wingback_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GO_Chair_Gaming_01",
+    "GO_Chair_Mesh_01",
+    "GO_Chair_Executive_01",
+    "GO_Chair_Banker_01",
+    "GO_Chair_Ball_01",
+    "GO_Chair_Shell_01",
+    "GO_Chair_Steno_01",
+    "GO_Chair_Windsor_01",
+    "GO_Chair_Peacock_01",
+    "GO_Chair_Saddle_01",
+    "GO_Chair_Egg_01",
+    "GO_Chair_Cloud_01",
+    "GO_Chair_Throne_01",
+    "GO_Chair_Cat_01",
+    "GO_Chair_Hover_01",
+    "GO_Chair_Pilot_01"
+   ],
+   "paintable": [
+    {
+     "part": "Cover",
+     "swatch": 56,
+     "hex": "#5E7F5A"
+    },
+    {
+     "part": "Foot",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    },
+    {
+     "part": "Buttons and column",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#5E7F5A",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#9A3A38",
+     "swap": {
+      "56": "#9A3A38",
+      "1": "#1B1B1E",
+      "27": "#D4AF37"
+     }
+    },
+    {
+     "name": "Navy",
+     "hex": "#2B3A55",
+     "swap": {
+      "56": "#2B3A55",
+      "1": "#6B4A2E",
+      "27": "#D4AF37"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#8A8D91",
+     "swap": {
+      "56": "#8A8D91",
+      "1": "#1B1B1E",
+      "27": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Mustard",
+     "hex": "#C9A43A",
+     "swap": {
+      "56": "#C9A43A",
+      "1": "#6B4A2E",
+      "27": "#B06A3B"
+     }
     }
    ]
   },
@@ -256751,7 +259255,7 @@
   },
   {
    "id": "GR_WaterBusPierFar_01",
-   "name": "Water bus pier, distant",
+   "name": "Water bus pier, quay 6 m, distant",
    "type": "street/river/pier",
    "tags": [
     "background",
@@ -256782,6 +259286,150 @@
    ],
    "glb": "models/GR_WaterBusPierFar_01.glb",
    "thumb": "thumbs/GR_WaterBusPierFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Roofs and sign",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "40": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "40": "#B8443B"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "40": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_WaterBusPierFar_02",
+   "name": "Water bus pier, quay 7 m, distant",
+   "type": "street/river/pier",
+   "tags": [
+    "background",
+    "bank",
+    "blue",
+    "distant",
+    "ferry",
+    "gray",
+    "green",
+    "grey",
+    "hut",
+    "lod",
+    "new",
+    "pontoon",
+    "red",
+    "river",
+    "shelter",
+    "ticket",
+    "walkway"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1860,
+   "size": [
+    30.0,
+    8.076,
+    8.12
+   ],
+   "glb": "models/GR_WaterBusPierFar_02.glb",
+   "thumb": "thumbs/GR_WaterBusPierFar_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Roofs and sign",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "40": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "40": "#B8443B"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "40": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_WaterBusPierFar_03",
+   "name": "Water bus pier, quay 4.5 m, distant",
+   "type": "street/river/pier",
+   "tags": [
+    "background",
+    "bank",
+    "blue",
+    "distant",
+    "ferry",
+    "gray",
+    "green",
+    "grey",
+    "hut",
+    "lod",
+    "new",
+    "pontoon",
+    "red",
+    "river",
+    "shelter",
+    "ticket",
+    "walkway"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1860,
+   "size": [
+    30.0,
+    5.576,
+    8.12
+   ],
+   "glb": "models/GR_WaterBusPierFar_03.glb",
+   "thumb": "thumbs/GR_WaterBusPierFar_03.png",
    "parts": {},
    "clips": [],
    "variants": [],
@@ -258621,6 +261269,414 @@
      "hex": "#3F7D3A",
      "swap": {
       "129": "#3F7D3A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_SiteFenceFar_01",
+   "name": "Site fence with a gate, distant",
+   "type": "street/site/fence",
+   "tags": [
+    "background",
+    "blue",
+    "board",
+    "building",
+    "city",
+    "construction",
+    "distant",
+    "fence",
+    "gate",
+    "green",
+    "hoarding",
+    "lod",
+    "new",
+    "orange",
+    "site",
+    "white",
+    "works"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 520,
+   "size": [
+    12.4,
+    2.64,
+    2.655
+   ],
+   "glb": "models/GR_SiteFenceFar_01.glb",
+   "thumb": "thumbs/GR_SiteFenceFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Boards",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "40": "#3F7D3A"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#F0EFE8",
+     "swap": {
+      "40": "#F0EFE8"
+     }
+    },
+    {
+     "name": "Orange",
+     "hex": "#E8922A",
+     "swap": {
+      "40": "#E8922A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_MaterialsFar_01",
+   "name": "Building materials, distant",
+   "type": "street/site/materials",
+   "tags": [
+    "background",
+    "boards",
+    "brick",
+    "bricks",
+    "building",
+    "cement",
+    "city",
+    "construction",
+    "distant",
+    "gray-bricks",
+    "grey-bricks",
+    "light-bricks",
+    "lod",
+    "new",
+    "pipes",
+    "sand",
+    "site",
+    "works"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 702,
+   "size": [
+    7.4,
+    1.537,
+    3.497
+   ],
+   "glb": "models/GR_MaterialsFar_01.glb",
+   "thumb": "thumbs/GR_MaterialsFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Bricks",
+     "swatch": 67,
+     "hex": "#A8553F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brick",
+     "hex": "#A8553F",
+     "swap": {}
+    },
+    {
+     "name": "Light bricks",
+     "hex": "#C49A5E",
+     "swap": {
+      "67": "#C49A5E"
+     }
+    },
+    {
+     "name": "Gray bricks",
+     "hex": "#8A8D91",
+     "swap": {
+      "67": "#8A8D91"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_SiteOfficesFar_01",
+   "name": "Two site offices, distant",
+   "type": "street/site/office",
+   "tags": [
+    "background",
+    "building",
+    "cabin",
+    "city",
+    "construction",
+    "container",
+    "distant",
+    "gray-and-orange",
+    "grey-and-orange",
+    "lod",
+    "new",
+    "office",
+    "site",
+    "stairs",
+    "white-and-blue",
+    "white-and-green",
+    "works"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 504,
+   "size": [
+    6.24,
+    5.33,
+    3.65
+   ],
+   "glb": "models/GR_SiteOfficesFar_01.glb",
+   "thumb": "thumbs/GR_SiteOfficesFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Lower office",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "Upper office",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White and blue",
+     "hex": "#F2F2EE",
+     "swap": {}
+    },
+    {
+     "name": "White and green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "40": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Gray and orange",
+     "hex": "#B8BBBE",
+     "swap": {
+      "68": "#B8BBBE",
+      "40": "#E8922A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_RoadDigFar_01",
+   "name": "Dug-up street, distant",
+   "type": "street/site/road-works",
+   "tags": [
+    "background",
+    "barrier",
+    "blue-pipe",
+    "building",
+    "city",
+    "compressor",
+    "construction",
+    "distant",
+    "green-pipe",
+    "lod",
+    "new",
+    "pipe",
+    "pit",
+    "road",
+    "site",
+    "works",
+    "yellow-pipe"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 734,
+   "size": [
+    8.8,
+    1.25,
+    4.06
+   ],
+   "glb": "models/GR_RoadDigFar_01.glb",
+   "thumb": "thumbs/GR_RoadDigFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Pipe",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue pipe",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "Yellow pipe",
+     "hex": "#E0B83A",
+     "swap": {
+      "40": "#E0B83A"
+     }
+    },
+    {
+     "name": "Green pipe",
+     "hex": "#3F7D3A",
+     "swap": {
+      "40": "#3F7D3A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_SkipFar_01",
+   "name": "Skip with rubble, distant",
+   "type": "street/site/skip",
+   "tags": [
+    "background",
+    "blue",
+    "building",
+    "city",
+    "construction",
+    "distant",
+    "dumpster",
+    "green",
+    "lod",
+    "new",
+    "red",
+    "rubble",
+    "site",
+    "skip",
+    "works",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 244,
+   "size": [
+    3.6,
+    1.897,
+    1.98
+   ],
+   "glb": "models/GR_SkipFar_01.glb",
+   "thumb": "thumbs/GR_SkipFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Skip",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "42": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "42": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "42": "#B8443B"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_SiteToiletsFar_01",
+   "name": "Two toilet cabins, distant",
+   "type": "street/site/toilet",
+   "tags": [
+    "background",
+    "blue",
+    "building",
+    "city",
+    "construction",
+    "distant",
+    "festival",
+    "green",
+    "lod",
+    "new",
+    "portable",
+    "red",
+    "site",
+    "toilet",
+    "works"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 160,
+   "size": [
+    2.46,
+    2.6,
+    1.24
+   ],
+   "glb": "models/GR_SiteToiletsFar_01.glb",
+   "thumb": "thumbs/GR_SiteToiletsFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "40": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "40": "#B8443B"
      }
     }
    ]
@@ -266974,6 +270030,196 @@
    ]
   },
   {
+   "id": "GV_Combine_01",
+   "name": "Harvester",
+   "type": "vehicles/farm/harvester",
+   "tags": [
+    "blue",
+    "cab",
+    "combine",
+    "farm",
+    "grain",
+    "green",
+    "harvest",
+    "modern",
+    "new",
+    "red",
+    "reel",
+    "tank",
+    "today",
+    "wheat"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 4668,
+   "size": [
+    7.8,
+    3.92,
+    11.164
+   ],
+   "glb": "models/GV_Combine_01.glb",
+   "thumb": "thumbs/GV_Combine_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 39,
+     "hex": "#3F7D3A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#8E2F2A",
+     "swap": {
+      "39": "#8E2F2A"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "39": "#2F5F8F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_Combine_Fifties_01",
+   "name": "Harvester, 1950s",
+   "type": "vehicles/farm/harvester",
+   "tags": [
+    "1950s",
+    "classic",
+    "combine",
+    "farm",
+    "fifties",
+    "grain",
+    "green",
+    "harvest",
+    "new",
+    "open",
+    "orange",
+    "platform",
+    "red",
+    "reel",
+    "retro",
+    "umbrella",
+    "wheat"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 4096,
+   "size": [
+    3.76,
+    3.51,
+    8.227
+   ],
+   "glb": "models/GV_Combine_Fifties_01.glb",
+   "thumb": "thumbs/GV_Combine_Fifties_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Machine parts",
+     "swatch": 124,
+     "hex": "#D9702A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#8E2F2A",
+     "swap": {
+      "124": "#8E2F2A"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "124": "#3F7D3A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_Harvester_Neon_01",
+   "name": "Harvester, neon future",
+   "type": "vehicles/farm/harvester",
+   "tags": [
+    "combine",
+    "farm",
+    "future",
+    "futuristic",
+    "grain",
+    "green",
+    "harvest",
+    "neon",
+    "new",
+    "orange",
+    "reel",
+    "sci-fi",
+    "teal",
+    "tracks",
+    "wheat"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 3624,
+   "size": [
+    8.8,
+    3.22,
+    9.05
+   ],
+   "glb": "models/GV_Harvester_Neon_01.glb",
+   "thumb": "thumbs/GV_Harvester_Neon_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Side panels",
+     "swatch": 89,
+     "hex": "#5FA5A0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {}
+    },
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {
+      "89": "#D9702A"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "89": "#3F7D3A"
+     }
+    }
+   ]
+  },
+  {
    "id": "GV_PickupFar_01",
    "name": "Pickup, distant",
    "type": "vehicles/farm/pickup",
@@ -267307,6 +270553,67 @@
    ]
   },
   {
+   "id": "GV_FieldRobot_Neon_01",
+   "name": "Field robot, neon future",
+   "type": "vehicles/farm/tractor",
+   "tags": [
+    "driverless",
+    "farm",
+    "future",
+    "futuristic",
+    "green",
+    "neon",
+    "new",
+    "orange",
+    "robot",
+    "sci-fi",
+    "seeder",
+    "sowing",
+    "teal"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 3140,
+   "size": [
+    3.8,
+    1.98,
+    4.84
+   ],
+   "glb": "models/GV_FieldRobot_Neon_01.glb",
+   "thumb": "thumbs/GV_FieldRobot_Neon_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 124,
+     "hex": "#D9702A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "124": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "124": "#5FA5A0"
+     }
+    }
+   ]
+  },
+  {
    "id": "GV_Tractor_01",
    "name": "Tractor",
    "type": "vehicles/farm/tractor",
@@ -267507,6 +270814,196 @@
    ],
    "aliases": [
     "GV_Tractor_Green_01"
+   ]
+  },
+  {
+   "id": "GV_Tractor_Fifties_01",
+   "name": "Tractor, 1950s",
+   "type": "vehicles/farm/tractor",
+   "tags": [
+    "1950s",
+    "classic",
+    "crop",
+    "farm",
+    "fifties",
+    "green",
+    "new",
+    "open",
+    "orange",
+    "red",
+    "retro",
+    "row",
+    "seat",
+    "teal"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2986,
+   "size": [
+    2.04,
+    2.02,
+    3.383
+   ],
+   "glb": "models/GV_Tractor_Fifties_01.glb",
+   "thumb": "thumbs/GV_Tractor_Fifties_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 89,
+     "hex": "#5FA5A0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#8E2F2A",
+     "swap": {
+      "89": "#8E2F2A"
+     }
+    },
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {
+      "89": "#D9702A"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "89": "#3F7D3A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_BaleWagon_01",
+   "name": "Wagon of round bales",
+   "type": "vehicles/farm/wagon",
+   "tags": [
+    "bales",
+    "blue",
+    "farm",
+    "green",
+    "harvest",
+    "hay",
+    "modern",
+    "new",
+    "red",
+    "straw",
+    "today"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 4324,
+   "size": [
+    2.48,
+    3.13,
+    7.812
+   ],
+   "glb": "models/GV_BaleWagon_01.glb",
+   "thumb": "thumbs/GV_BaleWagon_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Wagon",
+     "swatch": 39,
+     "hex": "#3F7D3A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#8E2F2A",
+     "swap": {
+      "39": "#8E2F2A"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "39": "#2F5F8F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_HayWagon_Fifties_01",
+   "name": "Hay wagon, 1950s",
+   "type": "vehicles/farm/wagon",
+   "tags": [
+    "1950s",
+    "bales",
+    "classic",
+    "farm",
+    "fifties",
+    "green",
+    "harvest",
+    "hay",
+    "new",
+    "red",
+    "retro",
+    "straw",
+    "wooden",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2160,
+   "size": [
+    2.55,
+    3.15,
+    6.772
+   ],
+   "glb": "models/GV_HayWagon_Fifties_01.glb",
+   "thumb": "thumbs/GV_HayWagon_Fifties_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Wheels",
+     "swatch": 5,
+     "hex": "#8E2F2A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#8E2F2A",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "5": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "5": "#E0B83A"
+     }
+    }
    ]
   },
   {
@@ -272173,6 +275670,194 @@
    ]
   },
   {
+   "id": "GV_BoatTrailer_01",
+   "name": "Boat on a trailer",
+   "type": "vehicles/road/boat-trailer",
+   "tags": [
+    "blue",
+    "boat",
+    "fishing",
+    "green",
+    "lake",
+    "modern",
+    "motorboat",
+    "new",
+    "ramp",
+    "red",
+    "roof",
+    "today",
+    "trailer"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2506,
+   "size": [
+    2.288,
+    2.68,
+    6.623
+   ],
+   "glb": "models/GV_BoatTrailer_01.glb",
+   "thumb": "thumbs/GV_BoatTrailer_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Boat",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "40": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#8E2F2A",
+     "swap": {
+      "40": "#8E2F2A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_BoatTrailer_Fifties_01",
+   "name": "Boat on a trailer, 1950s",
+   "type": "vehicles/road/boat-trailer",
+   "tags": [
+    "1950s",
+    "blue",
+    "boat",
+    "classic",
+    "fifties",
+    "fins",
+    "green",
+    "lake",
+    "motorboat",
+    "new",
+    "ramp",
+    "retro",
+    "runabout",
+    "teal",
+    "trailer"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1952,
+   "size": [
+    2.158,
+    1.709,
+    5.927
+   ],
+   "glb": "models/GV_BoatTrailer_Fifties_01.glb",
+   "thumb": "thumbs/GV_BoatTrailer_Fifties_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Boat",
+     "swatch": 89,
+     "hex": "#5FA5A0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "89": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "89": "#3F7D3A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_BoatTrailer_Neon_01",
+   "name": "Boat on a hovering trailer, neon future",
+   "type": "vehicles/road/boat-trailer",
+   "tags": [
+    "boat",
+    "future",
+    "futuristic",
+    "gray",
+    "grey",
+    "hover",
+    "lake",
+    "lift",
+    "motorboat",
+    "navy",
+    "neon",
+    "new",
+    "ramp",
+    "red",
+    "sci-fi",
+    "trailer"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1974,
+   "size": [
+    3.04,
+    1.64,
+    5.98
+   ],
+   "glb": "models/GV_BoatTrailer_Neon_01.glb",
+   "thumb": "thumbs/GV_BoatTrailer_Neon_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Boat",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Navy",
+     "hex": "#2B3A55",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#8E2F2A",
+     "swap": {
+      "20": "#8E2F2A"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "20": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
    "id": "GV_BoxTruckFar_01",
    "name": "Box truck, distant",
    "type": "vehicles/road/box-truck",
@@ -274225,6 +277910,69 @@
    ]
   },
   {
+   "id": "GV_ExcavatorFar_01",
+   "name": "Excavator, distant",
+   "type": "vehicles/road/construction",
+   "tags": [
+    "background",
+    "blue",
+    "bucket",
+    "building",
+    "city",
+    "construction",
+    "digger",
+    "distant",
+    "lod",
+    "new",
+    "orange",
+    "site",
+    "tracks",
+    "works",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 624,
+   "size": [
+    3.06,
+    4.5,
+    8.95
+   ],
+   "glb": "models/GV_ExcavatorFar_01.glb",
+   "thumb": "thumbs/GV_ExcavatorFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body and arm",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {}
+    },
+    {
+     "name": "Orange",
+     "hex": "#E8922A",
+     "swap": {
+      "42": "#E8922A"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "42": "#2F5F8F"
+     }
+    }
+   ]
+  },
+  {
    "id": "GV_MiniExcavatorFar_01",
    "name": "Small excavator, distant",
    "type": "vehicles/road/construction",
@@ -274815,6 +278563,137 @@
      "hex": "#B8BBBE",
      "swap": {
       "42": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_ContainerCarrier_Neon_01",
+   "name": "Container carrier, neon future",
+   "type": "vehicles/road/container-handler",
+   "tags": [
+    "blue",
+    "dock",
+    "driverless",
+    "flat",
+    "future",
+    "futuristic",
+    "harbor",
+    "neon",
+    "new",
+    "port",
+    "red",
+    "robot",
+    "sci-fi",
+    "teal",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 4464,
+   "size": [
+    3.062,
+    3.85,
+    14.98
+   ],
+   "glb": "models/GV_ContainerCarrier_Neon_01.glb",
+   "thumb": "thumbs/GV_ContainerCarrier_Neon_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Container",
+     "swatch": 89,
+     "hex": "#5FA5A0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#8E2F2A",
+     "swap": {
+      "89": "#8E2F2A"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "89": "#2F5F8F"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "89": "#E6E2D6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_ReachStacker_01",
+   "name": "Container handler",
+   "type": "vehicles/road/container-handler",
+   "tags": [
+    "boom",
+    "dock",
+    "harbor",
+    "lift",
+    "modern",
+    "new",
+    "orange",
+    "port",
+    "reach",
+    "red",
+    "stacker",
+    "today",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 3748,
+   "size": [
+    6.075,
+    4.92,
+    10.88
+   ],
+   "glb": "models/GV_ReachStacker_01.glb",
+   "thumb": "thumbs/GV_ReachStacker_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Machine",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {}
+    },
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {
+      "42": "#D9702A"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#8E2F2A",
+     "swap": {
+      "42": "#8E2F2A"
      }
     }
    ]
@@ -281601,6 +285480,66 @@
      "hex": "#F2F2EE",
      "swap": {
       "124": "#F2F2EE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_Forklift_Fifties_01",
+   "name": "Forklift, 1950s",
+   "type": "vehicles/road/forklift",
+   "tags": [
+    "1950s",
+    "classic",
+    "crates",
+    "dock",
+    "fifties",
+    "green",
+    "new",
+    "orange",
+    "pallet",
+    "retro",
+    "warehouse",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2092,
+   "size": [
+    1.06,
+    2.1,
+    3.12
+   ],
+   "glb": "models/GV_Forklift_Fifties_01.glb",
+   "thumb": "thumbs/GV_Forklift_Fifties_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {}
+    },
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {
+      "42": "#D9702A"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "42": "#3F7D3A"
      }
     }
    ]
@@ -291590,6 +295529,76 @@
      "hex": "#9EA3A6",
      "swap": {
       "40": "#9EA3A6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_DumpTruckFar_01",
+   "name": "Dump truck, distant",
+   "type": "vehicles/road/truck",
+   "tags": [
+    "background",
+    "building",
+    "city",
+    "construction",
+    "distant",
+    "earth",
+    "lod",
+    "lorry",
+    "new",
+    "red-cab",
+    "site",
+    "tipper",
+    "white-cab",
+    "works",
+    "yellow-cab"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 740,
+   "size": [
+    2.9,
+    2.92,
+    8.23
+   ],
+   "glb": "models/GV_DumpTruckFar_01.glb",
+   "thumb": "thumbs/GV_DumpTruckFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Cab",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "Bed",
+     "swatch": 100,
+     "hex": "#E8922A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White cab",
+     "hex": "#F2F2EE",
+     "swap": {}
+    },
+    {
+     "name": "Red cab",
+     "hex": "#B8443B",
+     "swap": {
+      "68": "#B8443B",
+      "100": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Yellow cab",
+     "hex": "#E0B83A",
+     "swap": {
+      "68": "#E0B83A",
+      "100": "#5C6066"
      }
     }
    ]
