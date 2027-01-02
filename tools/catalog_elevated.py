@@ -1,4 +1,5 @@
-"""The elevated railway over a city street and its train (art/scripts/elevated.py; docs/assets/briefs/elevated.md).
+"""The elevated railway over a city street and its train (art/scripts/elevated.py; docs/assets/briefs/elevated.md), and the
+street cable car (art/scripts/cable_car.py; docs/assets/briefs/cable-car.md).
 
 Plain data like catalog.py, which merges BUILD_ELEVATED, ASSETS_ELEVATED and PAINTS_ELEVATED at its end.
 """
@@ -27,3 +28,8 @@ PAINTS_ELEVATED = {aid: {"base": "Brown steel", "parts": {"Steel frame": "rust_d
 PAINTS_ELEVATED.update({aid: {"base": "Stainless steel", "parts": {"Body": "metal_galv"}, "presets": {
     "Green": {"set": {"Body": "fabric_green"}}, "Cream": {"set": {"Body": "enamel_cream"}}, "Blue": {"set": {"Body": "label_blue"}}}}
                         for aid in ASSETS_ELEVATED if aid.startswith("GV_")})
+CABLE_CAR = "GV_CableCar_01"
+ASSETS_CABLE = {CABLE_CAR: {"name": "Cable car", "type": "vehicles/rail/cable-car", "tags": "new city san francisco hill street tram transit maroon usa", "group": None}}
+BUILD_ELEVATED["cable_car"] = {"script": "cable_car.py", "ids": [CABLE_CAR]}
+PAINTS_ELEVATED[CABLE_CAR] = {"base": "Red", "parts": {"Body": "barn_red", "Trim": "cream"}, "presets": {
+    "Green": {"set": {"Body": "tractor_green"}}, "Blue": {"set": {"Body": "truck_blue"}}}}

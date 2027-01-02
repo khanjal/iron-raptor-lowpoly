@@ -22,7 +22,7 @@ WINGS = {("Wing_L", "hinge"), ("Wing_R", "hinge")}
 MOVING = {"GN_GullFlying_01": WINGS, "GN_PigeonFlying_01": WINGS, "GN_HawkFlying_01": WINGS, "GB_TowerCrane_01": {("Jib", "spin")}}
 RIGGED = "GN_Pigeon_01"
 AFLOAT = {"GN_GullFlying_01", "GN_PigeonFlying_01", "GN_HawkFlying_01", "GV_AirlinerFar_01"}           # nothing under them
-BUDGET = {"NT_Cloud": 400, "GB_Roof": 1000, "GB_TowerCrane": 1500, RIGGED: 800}
+BUDGET = {"NT_Cloud": 400, "NT_Palm": 150, "GB_Roof": 1000, "GB_TowerCrane": 1500, RIGGED: 800}
 OTHERS = 650
 # id: (width, height, length) in metres, glTF axes
 SIZES = {
@@ -32,6 +32,7 @@ SIZES = {
     "NT_Cloud_03": (48.1, 17.34, 22.7), "GN_GullFlying_01": (1.35, 0.128, 0.635), "GN_PigeonFlying_01": (0.66, 0.086, 0.365),
     "GN_HawkFlying_01": (1.24, 0.164, 0.565), RIGGED: (0.13, 0.236, 0.321), "GB_RoofWaterTower_01": (3.9, 8.2, 3.87), "GB_RoofUnit_01": (2.3, 2.14, 5.1),
     "GB_RoofMast_01": (1.8, 11.96, 1.8), "GB_TowerCrane_01": (5.0, 49.5, 55.6), "NT_StreetTreeFar_01": (6.25, 8.95, 6.27),
+    "NT_PalmFar_01": (3.59, 12.0, 3.52), "NT_PalmFar_02": (5.65, 7.0, 5.68),
 }
 PAIRS = (("GV_Sedan_01", "GV_SedanFar_01"), ("GV_Taxi_Yellow_01", "GV_TaxiFar_01"), ("GV_Van_01", "GV_VanFar_01"), ("GV_Pickup_01", "GV_PickupFar_01"))
 

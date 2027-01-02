@@ -2310,7 +2310,7 @@ import catalog_elevated  # noqa: E402
 
 BUILD.update(catalog_elevated.BUILD_ELEVATED)
 PAINTS.update(catalog_elevated.PAINTS_ELEVATED)
-for _id, _r in catalog_elevated.ASSETS_ELEVATED.items():
+for _id, _r in {**catalog_elevated.ASSETS_ELEVATED, **catalog_elevated.ASSETS_CABLE}.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
 
 # ===== The break room (tools/catalog_break_room.py) ===================================================================
@@ -2318,4 +2318,12 @@ import catalog_break_room  # noqa: E402
 
 BUILD.update(catalog_break_room.BUILD_BREAK_ROOM)
 for _id, _r in catalog_break_room.ASSETS_BREAK_ROOM.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
+# ===== Two vehicles to hide in a city (tools/catalog_eggs.py) ===========================================================
+import catalog_eggs  # noqa: E402
+
+BUILD.update(catalog_eggs.BUILD_EGGS)
+PAINTS.update(catalog_eggs.PAINTS_EGGS)
+for _id, _r in catalog_eggs.ASSETS_EGGS.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])

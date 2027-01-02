@@ -121,6 +121,7 @@ Then go through the themes below.
 ### Real thing and real size
 
 - **A game or machine that moves something is built from the real layout**, and the thing is rolled along its paths through the built GLB (`tests/test_arcade_paths.py`, see "Parts, fit and clipping"): fix a fault by laying it out again, not by patching.
+- **Walk a person through it**: in at a door, up to every platform, onto every seat. A stair has steps of about 18 cm and a hole in the floor it comes up through, a building has a street door, a seat leaves room for the feet, and a platform has a step beside it and a rail where nobody gets off (the station, the back porches and the cable car were first built without; `tests/test_cable_car.py`).
 - **Things that turn or wind have a real direction** (storms, screws, clocks, snail shells): look it up and test it; both Earths' cyclones were built mirrored (`tests/test_planets.py`).
 - **A thing opens towards its user**: a lid lifts from the user's side and hinges on the far one, a door swings out of the way. Decide first where the user stands (behind a serving counter, not the front). Add each new serving counter or case to `tests/test_opens_toward_user.py`.
 - **A thing faces its user**: look at each part of a set on its own, from where the user sits. The monitor and keyboard of `GO_Workstation_01` were right while its mouse lay back to front, the wheel under the palm. A mouse's wheel, a keyboard's raised edge and a seat's back are on the far side from the user (add a new mouse to `MICE` in `tests/test_opens_toward_user.py`; seats are found by their type, and one without a back goes in `NO_BACK`).
@@ -185,7 +186,7 @@ Then go through the themes below.
 
 - **A detail on a garment**, by kind (`tests/test_people_joints.py` fails on small things standing off the chest):
   - flat and sewn (strap, pocket, button, placket, lapel, print): **part of the surface**, cut in and painted (`fresh_mesh.Skin.inlay`); laid over, it sinks in or stands off as the body bends;
-  - small, stiff, with its own thickness (badge, buckle, cap patch): **laid to follow what carries it**, tilted with the slope, edge sunk (`kit_pieces.laid`), never an upright plate;
+  - small, stiff, with its own thickness (badge, buckle): **laid to follow what carries it**, tilted with the slope, edge sunk (`kit_pieces.laid`), never an upright plate;
   - a separate layer (collar, apron): **lies on the cloth** corner by corner with the same bone weights (on a skirt, the same columns and diagonals), or it stands off like a board.
 - **An edge turned in reaches what is under it.** A vest's armhole and front, a skirt's waist and an apron string end inside the layer beneath, never a few mm above it (the slot shows inside and background); a lining's floor faces up, its roof down (aim each strip across the opening).
 - **Loose clothes are looked at in a crouch, from behind.** A wide sleeve's lining that runs up to the elbow comes through the sleeve when the arm bends: it ends in the cuff (`test_grey_family` finds where it comes out). A cape's points lie close to the upper arm and go with it, and its underside is the cape's color one step darker, as a black one reads as a plate. A skirt's top moves with the bodice it is tucked under, or a stripe across the two breaks at the waist.

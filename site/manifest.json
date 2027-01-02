@@ -59805,6 +59805,75 @@
    "wear": "hang"
   },
   {
+   "id": "GW_GoldChain_01",
+   "name": "Gold chain",
+   "type": "clothing/neckwear/necklace",
+   "tags": [
+    "accessory",
+    "chain",
+    "chest",
+    "copper",
+    "gold",
+    "hanging",
+    "jewelry",
+    "neck",
+    "necklace",
+    "new",
+    "pendant",
+    "silver",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 584,
+   "size": [
+    0.17,
+    0.268,
+    0.259
+   ],
+   "glb": "models/GW_GoldChain_01.glb",
+   "thumb": "thumbs/GW_GoldChain_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Chain",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Pendant",
+     "swatch": 34,
+     "hex": "#D9A441"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gold",
+     "hex": "#D4AF37",
+     "swap": {}
+    },
+    {
+     "name": "Silver",
+     "hex": "#A9B4BC",
+     "swap": {
+      "27": "#A9B4BC",
+      "34": "#8A8D91"
+     }
+    },
+    {
+     "name": "Copper",
+     "hex": "#B06A3B",
+     "swap": {
+      "27": "#B06A3B",
+      "34": "#B97C4B"
+     }
+    }
+   ],
+   "wear": "hang"
+  },
+  {
    "id": "GW_Scarf_01",
    "name": "Striped scarf",
    "type": "clothing/neckwear/scarf",
@@ -127703,6 +127772,122 @@
    ]
   },
   {
+   "id": "NT_PalmFar_01",
+   "name": "Fan palm, distant",
+   "type": "nature/trees/palm",
+   "tags": [
+    "city",
+    "desert",
+    "distant",
+    "green",
+    "lod",
+    "new",
+    "street",
+    "tree",
+    "tropical"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 142,
+   "size": [
+    3.588,
+    12.014,
+    3.516
+   ],
+   "glb": "models/NT_PalmFar_01.glb",
+   "thumb": "thumbs/NT_PalmFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_PalmFar_02"
+   ],
+   "paintable": [
+    {
+     "part": "Outer leaves",
+     "swatch": 78,
+     "hex": "#3F7A3A"
+    },
+    {
+     "part": "Trunk",
+     "swatch": 38,
+     "hex": "#8B8578"
+    },
+    {
+     "part": "Top leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Lower leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Dead leaves",
+     "swatch": 21,
+     "hex": "#B79A6A"
+    }
+   ]
+  },
+  {
+   "id": "NT_PalmFar_02",
+   "name": "Date palm, distant",
+   "type": "nature/trees/palm",
+   "tags": [
+    "city",
+    "desert",
+    "distant",
+    "green",
+    "lod",
+    "new",
+    "street",
+    "tree",
+    "tropical"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 150,
+   "size": [
+    5.653,
+    7.0,
+    5.678
+   ],
+   "glb": "models/NT_PalmFar_02.glb",
+   "thumb": "thumbs/NT_PalmFar_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_PalmFar_01"
+   ],
+   "paintable": [
+    {
+     "part": "Outer leaves",
+     "swatch": 78,
+     "hex": "#3F7A3A"
+    },
+    {
+     "part": "Lower leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Top leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Trunk",
+     "swatch": 38,
+     "hex": "#8B8578"
+    },
+    {
+     "part": "Leaf bases",
+     "swatch": 21,
+     "hex": "#B79A6A"
+    }
+   ]
+  },
+  {
    "id": "FM_TreePine_01",
    "name": "Pine tree",
    "type": "nature/trees/pine",
@@ -140922,7 +141107,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 3140,
+   "triangles": 3128,
    "size": [
     0.785,
     1.931,
@@ -223749,6 +223934,73 @@
    ]
   },
   {
+   "id": "GV_TimeCoupe_01",
+   "name": "Flying coupe with a clock ring",
+   "type": "vehicles/air/flying-car",
+   "tags": [
+    "bare",
+    "blue",
+    "brass",
+    "car",
+    "clock",
+    "copper",
+    "easter",
+    "egg",
+    "flying",
+    "future",
+    "futuristic",
+    "hover",
+    "metal",
+    "new",
+    "ring",
+    "sci-fi",
+    "secret",
+    "time",
+    "travel"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1662,
+   "size": [
+    2.52,
+    2.6,
+    4.83
+   ],
+   "glb": "models/GV_TimeCoupe_01.glb",
+   "thumb": "thumbs/GV_TimeCoupe_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Windings",
+     "swatch": 70,
+     "hex": "#B06A3B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Copper",
+     "hex": "#B06A3B",
+     "swap": {}
+    },
+    {
+     "name": "Brass",
+     "hex": "#D4AF37",
+     "swap": {
+      "70": "#D4AF37"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F6F9F",
+     "swap": {
+      "70": "#2F6F9F"
+     }
+    }
+   ]
+  },
+  {
    "id": "GV_CityBikeFar_01",
    "name": "City bike, distant",
    "type": "vehicles/cycle/bicycle",
@@ -225910,6 +226162,72 @@
      "hex": "#E6E2D6",
      "swap": {
       "40": "#E6E2D6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_CableCar_01",
+   "name": "Cable car",
+   "type": "vehicles/rail/cable-car",
+   "tags": [
+    "blue",
+    "city",
+    "francisco",
+    "green",
+    "hill",
+    "maroon",
+    "new",
+    "red",
+    "san",
+    "street",
+    "tram",
+    "transit",
+    "usa"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1286,
+   "size": [
+    2.44,
+    3.15,
+    8.38
+   ],
+   "glb": "models/GV_CableCar_01.glb",
+   "thumb": "thumbs/GV_CableCar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 5,
+     "hex": "#8E2F2A"
+    },
+    {
+     "part": "Trim",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#8E2F2A",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "5": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "5": "#2F5F8F"
      }
     }
    ]
@@ -228275,6 +228593,148 @@
      "part": "Bumpers",
      "swatch": 2,
      "hex": "#A9B4BC"
+    }
+   ]
+  },
+  {
+   "id": "GV_OddAmbulance_01",
+   "name": "Old ambulance with odd instruments",
+   "type": "vehicles/road/ambulance",
+   "tags": [
+    "1950s",
+    "ambulance",
+    "blue",
+    "car",
+    "city",
+    "classic",
+    "converted",
+    "easter",
+    "egg",
+    "gear",
+    "green",
+    "horn",
+    "ladder",
+    "navy",
+    "new",
+    "rack",
+    "retro",
+    "roof",
+    "secret",
+    "telescope"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 3482,
+   "size": [
+    2.09,
+    2.93,
+    6.212
+   ],
+   "glb": "models/GV_OddAmbulance_01.glb",
+   "thumb": "thumbs/GV_OddAmbulance_01.png",
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.845,
+      0.37,
+      1.96
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front left wheel",
+     "short": "Front left",
+     "group": "Wheels"
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.845,
+      0.37,
+      1.96
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front right wheel",
+     "short": "Front right",
+     "group": "Wheels"
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.845,
+      0.37,
+      -1.72
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear left wheel",
+     "short": "Rear left",
+     "group": "Wheels"
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.845,
+      0.37,
+      -1.72
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear right wheel",
+     "short": "Rear right",
+     "group": "Wheels"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GV_OddAmbulance_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Band",
+     "swatch": 91,
+     "hex": "#3F5F46"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F6F9F",
+     "swap": {
+      "91": "#2F6F9F"
+     }
+    },
+    {
+     "name": "Navy",
+     "hex": "#2B3A55",
+     "swap": {
+      "91": "#2B3A55"
+     }
     }
    ]
   },
