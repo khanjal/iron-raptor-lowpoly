@@ -31,6 +31,7 @@ class River(FarSet, unittest.TestCase):
     ids = tuple(catalog.RIVER)
     most = {GLASS_BOAT: 950, SIGHT: 1150, ROW: 1000, PIER: 1500, MARINA: 1120}
     limit = 850
+    grow = 1 / 20
     off = {ROW: (0.05, 1.15), PIER: (0.05, 0.15), STAIRS: (0.05, 0.1)}
 
     def test_boats_fit_under_low_bridges(self):

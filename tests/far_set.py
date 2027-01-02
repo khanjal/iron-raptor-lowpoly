@@ -29,7 +29,7 @@ class FarSet:
     off = {}                      # m the middle may be off the origin along x and z, where more than 5 cm are allowed
     low = {}                      # where its lowest point is, when that is not the ground
     mark = MARK
-    grow = 0.0                    # by how much the grid of the look for holes gets coarser per meter of the model's longest side: 1 / 15 for ships
+    grow = 0.0                    # by how much the grid of the look for holes gets coarser per meter of the model's longest side: 1 / 15 for ships, 1 / 20 for boats and a pier of 60 m
 
     @classmethod
     def setUpClass(cls):
