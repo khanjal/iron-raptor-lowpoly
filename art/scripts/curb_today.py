@@ -49,7 +49,7 @@ def cargo_bike(p, far):
     block(p, GREY, (-0.06, -0.94, 0.585), (0.06, -0.80, 0.635))
     for y, z in ((front[1], front[2]), (rear[1], rear[2])):
         rod(p, STEEL, (-0.062, y, z), (0.062, y, z), 0.022, n=3 if far else 5)
-    block(p, PLASTIC, (-0.050, 0.34, 0.22), (0.050, 0.50, 0.37), cut=0.0 if far else 0.015)                                # the motor
+    block(p, PLASTIC, (-0.050, 0.31, 0.22), (0.050, 0.455, 0.37), cut=0.0 if far else 0.015)                                # the motor
     crank(p, far, low)
     rod(p, CHROME, seat, (0.0, 0.625, 0.90), 0.014, n=3 if far else 5)
     saddle(p, far, (0.0, 0.62, 0.895), BLACK)
@@ -57,13 +57,18 @@ def cargo_bike(p, far):
     rod(p, PLASTIC, (0.0, 0.135, 0.95), (0.0, 0.16, 1.045), 0.020, n=3 if far else 5)
     grips(p, far, [((s * 0.325, 0.311, 1.062), (s * 0.20, 0.219, 1.049)) for s in SIDES])
     for x in (-0.055, 0.055):         # the carrier with the battery under it
-        rod(p, STEEL, (x, 0.58, 0.74), (x, 1.14, 0.74), 0.009, n=3)
-        rod(p, STEEL, (x, 1.08, 0.74), (x * 1.0, rear[1] + 0.005, rear[2]), 0.008, n=3)
-    block(p, PLASTIC, (-0.055, 0.66, 0.68), (0.055, 1.12, 0.735))
-    p.box(REAR, (0.0, 1.139, 0.705), (0.07, 0.05, 0.045))
+        rod(p, STEEL, (x, 0.58, 0.79), (x, 1.14, 0.79), 0.009, n=3)
+        rod(p, STEEL, (x, 1.08, 0.79), (x, rear[1] + 0.005, rear[2]), 0.008, n=3)
+    block(p, PLASTIC, (-0.055, 0.66, 0.73), (0.055, 1.12, 0.785))
+    p.box(REAR, (0.0, 1.139, 0.755), (0.07, 0.05, 0.045))
     p.box(LAMP, (0.0, -0.965, 0.625), (0.06, 0.05, 0.06))
     if far:
         return p
+    rod(p, PLASTIC, (0.0, 0.085, 0.84), (0.0, 0.130, 0.96), 0.036, n=6)            # the steering: a post in the frame, an arm, a rod under the box to the fork
+    rod(p, STEEL, (0.0, -0.05, 0.285), (-0.085, -0.035, 0.270), 0.012, n=4)
+    rod(p, STEEL, (-0.075, -0.035, 0.270), (-0.075, -1.035, 0.305), 0.009, n=4)
+    rod(p, STEEL, (-0.040, -1.035, 0.310), (-0.085, -1.035, 0.305), 0.012, n=4)
+    lib.lathe(p, STEEL, [(-0.053, 0.046), (-0.041, 0.046)], centre=rear[1:], axis="x", n=8)
     for z in (0.375, 0.205):          # the chain
         rod(p, STEEL, (-0.047, 0.42, z), (-0.047, rear[1], 0.33 + (z - 0.29) * 0.45), 0.006, n=3)
     for (_, y, z), r, a0, a1 in ((rear, 0.365, 0.02, 0.80), (front, 0.290, 0.10, 0.85)):                                  # mudguards
@@ -75,29 +80,29 @@ def cargo_bike(p, far):
 # ===== Delivery moped ===============================================================================================
 def _moped_shell(p, far):
     """Front shield, floor, the body under the seat and the mudguard."""
-    front = [(0.17, -0.34, 0.26), (0.22, -0.44, 0.44), (0.20, -0.47, 0.70), (0.11, -0.42, 0.90)]
+    front = [(0.17, -0.29, 0.26), (0.22, -0.40, 0.44), (0.20, -0.47, 0.70), (0.11, -0.42, 0.90)]
     lib.skin(p, RED, [[(-w, y, z), (0.0, y - 0.07, z), (w, y, z), (w, y + 0.05, z), (-w, y + 0.05, z)] for w, y, z in front])
     block(p, PLASTIC, (-0.16, -0.36, 0.22), (0.16, 0.24, 0.285))
-    rows = [(0.14, 0.10, 0.25, 0.66), (0.22, 0.14, 0.30, 0.70), (0.66, 0.15, 0.44, 0.72), (0.86, 0.09, 0.52, 0.66)]
+    rows = [(0.14, 0.10, 0.25, 0.66), (0.22, 0.14, 0.30, 0.70), (0.37, 0.145, 0.45, 0.707), (0.66, 0.15, 0.47, 0.72), (0.86, 0.09, 0.52, 0.66)]
     lib.skin(p, RED, [[(-w, y, lo), (w, y, lo), (w * 0.82, y, hi), (-w * 0.82, y, hi)] for y, w, lo, hi in rows])
     lib.skin(p, BLACK, [[(-w, y, z), (w, y, z), (w * 0.85, y, z + h), (-w * 0.85, y, z + h)] for y, w, z, h in ((0.15, 0.09, 0.67, 0.06), (0.30, 0.13, 0.69, 0.09), (0.66, 0.13, 0.71, 0.09))])
     turns = [pi * (0.05 + k * 0.72 / (3 if far else 6)) for k in range(4 if far else 7)]
-    lib.skin(p, RED, [[(x, -0.62 - q * cos(a), 0.215 + q * sin(a)) for x, q in ((-0.06, 0.238), (0.06, 0.238), (0.05, 0.262), (-0.05, 0.262))] for a in turns])
+    lib.skin(p, RED, [[(x, -0.64 - q * cos(a), 0.215 + q * sin(a)) for x, q in ((-0.06, 0.238), (0.06, 0.238), (0.05, 0.262), (-0.05, 0.262))] for a in turns])
 
 
 @pair(PIECES, "Moped", "GV_Moped")
 def moped(p, far):
     """A small motor scooter as couriers ride it, with a square box on its carrier, standing on its center stand."""
     n = 3 if far else 6
-    small_wheel(p, far, "Wheel_Front", (0.0, -0.62, 0.215), 0.215, 0.085)
+    small_wheel(p, far, "Wheel_Front", (0.0, -0.64, 0.215), 0.215, 0.085)
     small_wheel(p, far, "Wheel_Rear", (0.0, 0.58, 0.215), 0.215, 0.095)
     _moped_shell(p, far)
     for s in SIDES:
-        rod(p, STEEL, (s * 0.065, -0.62, 0.215), (s * 0.050, -0.45, 0.60), 0.018, n=n)
+        rod(p, STEEL, (s * 0.065, -0.64, 0.215), (s * 0.050, -0.45, 0.60), 0.018, n=n)
         rod(p, STEEL, (s * 0.10, 0.62, 0.215), (s * 0.11, 0.70, 0.52), 0.020, n=n)
         rod(p, STEEL, (s * 0.08, 0.20, 0.24), (s * 0.15, 0.26, 0.012), 0.014, n=n)
         rod(p, BLACK, (s * 0.20, -0.335, 1.005), (s * 0.345, -0.285, 1.015), 0.020, n=3 if far else 6)
-    rod(p, STEEL, (-0.08, -0.62, 0.215), (0.08, -0.62, 0.215), 0.014, n=n)
+    rod(p, STEEL, (-0.08, -0.64, 0.215), (0.08, -0.64, 0.215), 0.014, n=n)
     rod(p, STEEL, (-0.115, 0.58, 0.215), (0.115, 0.58, 0.215), 0.018, n=n)
     block(p, STEEL, (0.055, 0.20, 0.17), (0.145, 0.64, 0.33))                    # the motor beside the wheel
     rod(p, STEEL, (-0.115, 0.36, 0.24), (-0.125, 0.86, 0.33), 0.042, n=4 if far else 7)                                  # the exhaust on the other side
@@ -197,7 +202,7 @@ def bucket_truck(p, far):
         rod(p, STEEL, (s * 0.80, 0.50, 0.66), (s * 0.80, 0.50, 0.30), 0.05, n=6)
         block(p, STEEL, (s * 0.80 - 0.12, 0.38, 0.26), (s * 0.80 + 0.12, 0.62, 0.31))
     for k in range(2):                # two cones on the front bumper
-        lib.lathe(p, ORANGE, [(0.74, 0.13), (0.77, 0.13), (0.77, 0.09), (1.16, 0.02)], centre=(0.30 * (1 if k else -1), -3.50), n=8)
+        lib.lathe(p, "food_orange", [(0.74, 0.13), (0.77, 0.13), (0.77, 0.09), (1.16, 0.02)], centre=(0.30 * (1 if k else -1), -3.50), n=8)
     block(p, STEEL, (-0.46, -3.66, 0.70), (0.46, -3.38, 0.745))
     return p
 
@@ -235,13 +240,29 @@ def _digger_arm(p, far):
     ram(p, far, (0.0, -1.04, 0.62), (0.0, -1.58, 1.74), 0.045)
     ram(p, far, (0.0, -1.66, 2.16), (0.0, -2.60, 2.30), 0.040)
     ram(p, far, (0.0, -2.96, 1.90), (0.0, -3.24, 0.96), 0.035)
-    rod(p, STEEL, (0.0, -3.24, 0.98), (0.0, -3.26, 0.66), 0.030, n=3 if far else 5)
-    outline = [(-3.02, 0.76), (-3.34, 0.68), (-3.40, 0.40), (-3.26, 0.10), (-2.92, 0.02), (-2.74, 0.12), (-2.70, 0.24)]     # the bucket, curled in, its mouth toward the machine
-    lib.prism(p, STEEL, outline, -0.24, 0.24, plane="x")
-    picture_back(p, STEEL, BLACK, strip(-0.20, 0.20, 0.29, 0.72))                # its mouth
+    _digger_bucket(p, far)
+
+
+def _digger_bucket(p, far):
+    """The bucket on its pin at the end of the stick, its mouth toward the machine, and the links that the ram turns it with."""
+    knee, side = (-3.24, 0.97), 0.022
+    for s in SIDES:                   # from the ram's end back to the stick and down to the bucket
+        rod(p, STEEL, (s * 0.09, *knee), (s * 0.09, -3.04, 0.90), side, n=3 if far else 5)
+        rod(p, STEEL, (s * 0.09, *knee), (s * 0.09, -3.25, 0.69), side, n=3 if far else 5)
+    for y, z in (knee, (-3.04, 0.90)):
+        rod(p, STEEL, (-0.115, y, z), (0.115, y, z), 0.028, n=3 if far else 6)
+    outline = [(-3.00, 0.77), (-3.34, 0.69), (-3.40, 0.40), (-3.26, 0.10), (-2.92, 0.02), (-2.64, 0.20)]
+    if far:
+        lib.prism(p, STEEL, outline, -0.24, 0.24, plane="x")
+        picture_back(p, STEEL, BLACK, strip(-0.20, 0.20, 0.26, 0.72))
+    else:
+        inner = [(-3.01, 0.735), (-3.305, 0.66), (-3.36, 0.40), (-3.235, 0.135), (-2.93, 0.058), (-2.665, 0.228)]
+        lib.skin(p, STEEL, [[(-0.215, *a), (0.215, *a), (0.215, *b), (-0.215, *b)] for a, b in zip(outline, inner)])
+        for s in SIDES:
+            lib.prism(p, STEEL, outline, *sorted((s * 0.205, s * 0.24)), plane="x")
     for k in range(3 if far else 5):
-        x = -0.21 + 0.42 * k / (2 if far else 4)
-        rod(p, "metal_galv", (x, -2.742, 0.15), (x, -2.66, 0.35), 0.026, n=4)     # teeth on the lip, in line with its floor
+        x = -0.20 + 0.40 * k / (2 if far else 4)
+        rod(p, "metal_galv", (x, -2.72, 0.163), (x, -2.555, 0.270), 0.024, n=4)   # teeth on the lip, in line with its floor
 
 
 @pair(PIECES, "MiniExcavator", "GV_MiniExcavator")

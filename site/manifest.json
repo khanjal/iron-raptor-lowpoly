@@ -244795,7 +244795,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 1328,
+   "triangles": 1412,
    "size": [
     0.671,
     1.097,
@@ -244986,7 +244986,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 1392,
+   "triangles": 1420,
    "size": [
     0.86,
     1.025,
@@ -251931,7 +251931,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 564,
+   "triangles": 592,
    "size": [
     1.7,
     2.43,
@@ -252003,7 +252003,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 1742,
+   "triangles": 1804,
    "size": [
     1.73,
     2.43,
@@ -252413,7 +252413,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 1814,
+   "triangles": 1886,
    "size": [
     1.8,
     2.4,
@@ -258205,7 +258205,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 542,
+   "triangles": 572,
    "size": [
     1.811,
     2.59,
@@ -258271,7 +258271,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 1438,
+   "triangles": 1664,
    "size": [
     1.811,
     2.59,
@@ -259948,11 +259948,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 436,
+   "triangles": 444,
    "size": [
     0.701,
     1.22,
-    1.809
+    1.829
    ],
    "glb": "models/GV_MopedFar_01.glb",
    "thumb": "thumbs/GV_MopedFar_01.png",
@@ -260020,11 +260020,11 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 1228,
+   "triangles": 1236,
    "size": [
     0.703,
     1.256,
-    1.814
+    1.834
    ],
    "glb": "models/GV_Moped_01.glb",
    "thumb": "thumbs/GV_Moped_01.png",
@@ -260039,7 +260039,7 @@
      "pivot": [
       0.0,
       0.215,
-      0.62
+      0.64
      ],
      "limit": 360.0,
      "rest": 0.0,
@@ -269632,7 +269632,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 3271,
+   "triangles": 3291,
    "size": [
     2.29,
     2.68,

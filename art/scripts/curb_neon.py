@@ -95,7 +95,7 @@ def repair_rig(p, far):
     block(p, YELLOW, (-1.06, -1.20, 0.96), (1.06, 2.90, 1.16))
     for s in SIDES:
         block(p, YELLOW, (*sorted((s * 1.06, s * 0.72))[:1], -1.20, 1.14), (sorted((s * 1.06, s * 0.72))[1], 2.90, 1.46))
-    for k in range(5):                # hazard stripes, leaning forward on both sides
+    for k in range(5):                # hazard stripes, leaning back on both sides
         y = -1.02 + 0.78 * k
         picture(p, YELLOW, BLACK, [(y, 1.18), (y + 0.34, 1.18), (y + 0.60, 1.42), (y + 0.26, 1.42)])
     block(p, SHELL, (-0.92, 2.74, 0.62), (0.92, 2.88, 1.00))
@@ -121,13 +121,13 @@ def delivery_robot(p, far):
             small_wheel(p, far, f"Wheel_{role}{'L' if s > 0 else 'R'}", (s * 0.235, y, 0.10), 0.10, 0.075, hub=SHELL, n=10)
             rod(p, STEEL, (s * 0.12, y, 0.10), (s * 0.20, y, 0.10), 0.018, n=3 if far else 5)
     block(p, SHELL, (-0.17, -0.31, 0.085), (0.17, 0.31, 0.22))
-    rows = [(0.20, 0.25, 0.32), (0.26, 0.285, 0.345), (0.44, 0.285, 0.345), (0.55, 0.22, 0.28)] if not far else [(0.20, 0.27, 0.335), (0.44, 0.285, 0.345), (0.55, 0.22, 0.28)]
+    rows = [(0.215, 0.25, 0.32), (0.26, 0.285, 0.345), (0.44, 0.285, 0.345), (0.55, 0.22, 0.28)] if not far else [(0.215, 0.27, 0.335), (0.44, 0.285, 0.345), (0.55, 0.22, 0.28)]
     lib.skin(p, LIME, [corners(hx, hy, z) for z, hx, hy in rows])
     p.box("screen", (0.0, -0.345, 0.36), (0.42, 0.03, 0.12))
     for s in SIDES:
         p.box(CYAN, (s * 0.11, -0.358, 0.37), (0.07, 0.03, 0.045))
     p.box(REAR, (0.0, 0.345, 0.34), (0.36, 0.03, 0.03))
-    picture(p, LIME, WHITE, strip(-0.30, 0.30, 0.30, 0.35))
+    picture(p, LIME, VIOLET, strip(-0.30, 0.30, 0.30, 0.35))
     rod(p, STEEL, (0.20, 0.25, 0.46), (0.20, 0.25, 1.18), 0.008, n=3 if far else 5)
     lib.lathe(p, AMBER, [(1.17, 0.022), (1.24, 0.022), (1.26, 0.010)], centre=(0.20, 0.25), n=5 if far else 8)
     if not far:

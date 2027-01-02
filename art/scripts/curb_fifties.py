@@ -31,7 +31,7 @@ def _cart_top(p, far):
         rod(p, BLACK, (0.06, y, 1.05), (0.06, y, 1.09), 0.022, n=6)
     for y in (-0.44, 0.42):           # brackets under the shelf
         rod(p, STEEL, (-0.32, y, 0.66), (-0.52, y, 0.865), 0.012, n=4)
-    for y, colour in ((-0.44, RED), (-0.35, YELLOW)):
+    for y, colour in ((-0.44, "label_red"), (-0.35, YELLOW)):
         lib.lathe(p, colour, [(0.885, 0.034), (1.00, 0.034), (1.05, 0.010)], centre=(-0.46, y), n=7)
     block(p, WHITE, (-0.50, 0.20, 0.885), (-0.38, 0.36, 0.98))
     block(p, WOOD, (-0.26, 0.20, 0.975), (0.26, 0.38, 1.10))                    # a box of buns
@@ -43,8 +43,13 @@ def hot_dog_cart(p, far):
     block(p, GALV, (-0.33, -0.60, 0.40), (0.33, 0.60, 0.99), cut=0.0 if far else 0.03)
     for side in SIDES:                # a painted panel with a sausage in its bun
         picture(p, GALV, RED, strip(-0.52, 0.52, 0.48, 0.80), (side,))
-        picture(p, RED, "straw", [(-0.30, 0.64), (-0.24, 0.57), (0.24, 0.57), (0.30, 0.64), (0.24, 0.70), (-0.24, 0.70)], (side,))
-        picture(p, "straw", "rust", [(-0.27, 0.64), (-0.24, 0.615), (0.24, 0.615), (0.27, 0.64), (0.24, 0.665), (-0.24, 0.665)], (side,))
+        bun = ((-0.30, 0.03), (0.30, 0.03), (0.24, 0.12), (-0.24, 0.12)) if far else ((-0.30, 0.03), (0.30, 0.03), (0.29, 0.085), (0.22, 0.125), (-0.22, 0.125), (-0.29, 0.085))
+        for up in SIDES:              # half of the bun above, half below
+            picture(p, RED, "straw", [(y, 0.64 + up * h) for y, h in bun][::up], (side,))
+        picture(p, RED, "rust", strip(-0.38, 0.38, 0.608, 0.672) if far else [(-0.40, 0.64), (-0.37, 0.608), (0.37, 0.608), (0.40, 0.64), (0.37, 0.672), (-0.37, 0.672)], (side,))
+        for k in range(0 if far else 6):                                        # mustard
+            y = -0.25 + 0.085 * k
+            picture(p, "rust", YELLOW, [(y, 0.620), (y + 0.022, 0.620), (y + 0.072, 0.660), (y + 0.050, 0.660)], (side,))
     _cart_top(p, far)
     r, axle = 0.27, 0.26
     for s, role in zip(SIDES, ("Wheel_L", "Wheel_R")):
@@ -81,11 +86,12 @@ def _trike_frame(p, far):
     saddle(p, far, (0.0, 0.42, 0.895))
     bike_wheel(p, far, "Wheel_Rear", rear, 0.33)
     if not far:                       # chain and mudguard
+        lib.lathe(p, STEEL, [(-0.053, 0.046), (-0.041, 0.046)], centre=rear[1:], axis="x", n=8)
         for z in (0.385, 0.215):
             rod(p, STEEL, (-0.047, 0.26, z), (-0.047, rear[1], 0.33 + (z - 0.30) * 0.45), 0.006, n=3)
         sweep(p, GREEN, [(0.0, rear[1] + 0.365 * cos(a), rear[2] + 0.365 * sin(a)) for a in [pi * (0.05 + 0.11 * k) for k in range(8)]], 0.022, n=4)
         for s in SIDES:
-            rod(p, STEEL, (s * 0.042, rear[1], rear[2]), (s * 0.014, rear[1] + 0.241, rear[2] + 0.274), 0.006, n=3)
+            rod(p, STEEL, (s * 0.042, rear[1], rear[2]), (s * 0.021, rear[1] + 0.241, rear[2] + 0.274), 0.006, n=3)
 
 
 @pair(PIECES, "DeliveryTrike50s", "GV_DeliveryTrike_Fifties")
@@ -130,7 +136,10 @@ def _roller_seat(p, far):
     for x in (-0.34, -0.26, 0.32):
         rod(p, STEEL, (x, 0.80, 1.41), (x, 0.90, 1.80), 0.010, n=4)
         lib.lathe(p, BLACK, [(1.79, 0.022), (1.83, 0.022)], centre=(x, 0.90), n=6)
-    for s in SIDES:                   # a step on each side
+    for s in SIDES:                   # two steps on each side
+        block(p, STEEL, (*sorted((s * 0.74, s * 0.90))[:1], 0.58, 0.44), (sorted((s * 0.74, s * 0.90))[1], 0.82, 0.47))
+        for y in (0.64, 0.78):
+            rod(p, STEEL, (s * 0.85, y, 0.45), (s * 0.85, y, 0.88), 0.012, n=4)
         block(p, STEEL, (*sorted((s * 0.74, s * 0.90))[:1], 0.62, 0.86), (sorted((s * 0.74, s * 0.90))[1], 0.92, 0.89))
 
 
@@ -211,8 +220,8 @@ def line_truck(p, far):
     for s in SIDES:
         rod(p, STEEL, (s * 0.50, 3.05, 0.70), (s * 0.50, 3.10, 0.54), 0.02, n=4)
     picture_back(p, GREEN, WHITE, strip(0.70, 0.94, 1.30, 1.42))
-    for k in range(3):                # coils of wire on hooks, on the left locker
-        lib.lathe(p, "copper" if k % 2 else BLACK, [(1.855, 0.17 - 0.02 * k), (1.91, 0.17 - 0.02 * k)], centre=(0.82, 0.10 + 0.42 * k), n=10)
+    for k in range(2):                # coils of wire lying on the left locker
+        lib.lathe(p, "copper" if k % 2 else BLACK, [(1.855, 0.18), (1.92, 0.18), (1.92, 0.11), (1.855, 0.11)], centre=(0.82, 0.10 + 0.44 * k), n=8, wrap=True)
     return p
 
 
