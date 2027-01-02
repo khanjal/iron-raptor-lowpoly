@@ -132,6 +132,9 @@ Then go through the themes below.
 - **A tray or shelf reaches both ledges**, bearing on each runner by at least 5 mm (`tests/test_school.py`, `Fits`).
 - **A box is given from its low corner to its high corner.** With one pair swapped its faces look inwards, which no viewer that draws both sides shows (`test_nothing_is_inside_out`, for boxes that share no corner with another, `tests/test_commons_room.py`).
 - **A curtain closes what it hangs in front of.** One panel that slides only moves the gap: use several behind each other, and add up their travel (`test_the_curtains_close_the_doorway`, same file).
+- **A door's sign is tried, not reasoned**: turn the part to its limit through the built GLB (`moved` in `tests/test_things.py`). A cat carrier's door swung in through the cat; what opens also shows a hollow inside, not a cap.
+- **A strap lies on its broad side.** `holiday_lib.band` is for a path in the XZ plane; along any other path the strap stands on edge, a thin line from the front. Use `worn_lib.ribbon`, which takes the way it faces (`GO_VRHeadset_01`).
+- **A thing worn on a face is measured against the faces**: cast rays at every body from the wear point, nose and beard included, before choosing its depth. A face mask hung 5 cm in front.
 - **A handle meets its cup at both ends**: on a flared cup the lower end starts from a smaller radius (`tests/test_desk_gear.py`).
 - **A spring or coil shows** its loops, clear of what it hangs beside, and tapers into both ends.
 - **A size is measured from vertices, and an FBX is read back.** A turned mesh's own box reaches past the mesh (17 sizes were up to 11 cm too big), and Blender's FBX exporter displaces a part hung on another part (`tests/test_model_sizes.py`; `tests/test_fbx_export.py`, needs `bpy`).

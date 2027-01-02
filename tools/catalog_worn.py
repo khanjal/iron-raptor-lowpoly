@@ -1,10 +1,10 @@
-"""The worn accessories (art/scripts/worn_hats.py, worn_head.py, worn_body.py, worn_fifties.py, worn_future.py, worn_playful.py; docs/assets/briefs/worn.md): how the models are built, described and painted.
+"""The worn accessories (art/scripts/worn_hats.py, worn_head.py, worn_body.py, worn_fifties.py, worn_future.py, worn_playful.py, worn_everyday.py; docs/assets/briefs/worn.md): how the models are built, described and painted.
 
 Plain data like catalog_holiday.py; catalog.py merges BUILD_WORN, ASSETS_WORN and PAINTS_WORN at its end. The first paint part of every item is its main
 colour: a swatch that nothing else on the item uses, which a game can recolour. WEAR says at which point of art/data/wear_points.json each is worn.
 """
 
-BUILD_WORN = {name: {"script": f"{name}.py", "ids": []} for name in ("worn_hats", "worn_head", "worn_body", "worn_fifties", "worn_future", "worn_playful")}
+BUILD_WORN = {name: {"script": f"{name}.py", "ids": []} for name in ("worn_hats", "worn_head", "worn_body", "worn_fifties", "worn_future", "worn_playful", "worn_everyday")}
 ASSETS_WORN, PAINTS_WORN, WEAR = {}, {}, {}
 HEADWEAR, NECKWEAR, BAND = "clothing/headwear/", "clothing/neckwear/", "Band and shells"
 # wear point -> (build group, type path, tags)
@@ -304,3 +304,43 @@ _playful("back", "GW_TurtleShell_01", "Turtle shell", "shell", "turtle tortoise 
 _playful("back", "GW_DragonWings_01", "Dragon wings", "wings", "dragon wings bat fantasy red", "Red", {"Skin": BERRY, "Bones and straps": MAROON, "Claws": "horn_cream"},
          (("Black", ("grey_suit", BLACK, STEEL)), ("Green", (GREEN, "pine", CREAM)), ("Violet", (PURPLE, "grape_purple", GOLD))))
 _playful("back", "GW_Parrot_01", "Parrot on the shoulder", "parrot", "parrot bird pirate pet shoulder red blue", "Red", {"Feathers": RED, "Wings and tail": "label_blue", "Wing tips": YELLOW}, (("Green", (GREEN, "pine", RED)), ("Blue and gold", ("label_blue", YELLOW, NAVY))))
+
+# ---- an ordinary day (art/scripts/worn_everyday.py) ------------------------------------------------------------------------------------
+
+
+def _everyday(point, aid, label, kind, extra, base, parts, presets):
+    _worn(point, aid, label, kind, f"everyday {extra}", base, parts, presets, build="worn_everyday")
+
+
+SKY, TEAL, LINEN = "tile_blue", "trailer_teal", "linen"
+_everyday("hat", "GW_HeadScarf_01", "Head scarf", "head-scarf", "head scarf hijab headscarf cloth faith cover", "Teal", {"Scarf": TEAL, "Pin": GOLD},
+          (("Navy", (NAVY, STEEL)), ("Cream", (LINEN, GOLD)), ("Rose", ("fabric_pink", GOLD)), ("Black", (BLACK, STEEL)), ("Plum", ("grape_purple", GOLD))))
+_everyday("hat", "GW_Turban_01", "Turban", "turban", "turban dastar pagri cloth faith folds", "Orange", {"Turban": "food_orange", "Under cloth": NAVY},
+          (("Navy", (NAVY, "food_orange")), ("White", (LINEN, NAVY)), ("Red", (RED, PALE)), ("Black", (BLACK, MAROON)), ("Green", ("pine", "golden"))))
+_everyday("hat", "GW_HeadWrap_01", "Head wrap", "head-wrap", "head wrap gele headwrap knot pattern cloth", "Red, gold and navy", {"Cloth": BERRY, "Second pattern": "golden", "Third pattern": NAVY},
+          (("Blue, white and sky", ("label_blue", PALE, SKY)), ("Green, gold and maroon", ("pine", "golden", MAROON)), ("Violet and pink", (PURPLE, PINK, "golden"))))
+_everyday("top", "GW_Kippah_01", "Kippah", "kippah", "kippah yarmulke skullcap faith cap", "Navy", {"Cap": NAVY, "Edge": PALE},
+          (("Black", (BLACK, "grey_suit")), ("White", (LINEN, GOLD)), ("Red", (MAROON, GOLD))))
+_everyday("hat", "GW_BikeHelmet_01", "Bike helmet", "bike-helmet", "bike bicycle helmet cycling safety commute blue", "Blue", {"Ribs": SKY, "Lower rim": PALE, "Outside": DARK},
+          (("Red", (RED, PALE, BLACK)), ("Yellow", (YELLOW, BLACK, DARK)), ("White", (PALE, STEEL, BLACK))))
+_everyday("hat", "GW_HardHat_01", "Hard hat", "hard-hat", "hard hat safety helmet construction site yellow", "Yellow", {"Helmet": YELLOW, "Front label": PALE},
+          (("White", (PALE, "label_blue")), ("Orange", ("food_orange", PALE)), ("Blue", ("label_blue", PALE))))
+_everyday("brow", "GW_Sweatband_01", "Sweatband", "sweatband", "sweatband sport gym tennis running", "White", {"Band": PALE, "Lower stripe": BERRY, "Upper stripe": "label_blue"},
+          (("Black", (BLACK, YELLOW, YELLOW)), ("Red", (RED, PALE, PALE)), ("Pink", ("fabric_pink", PURPLE, SKY))))
+_everyday("ears", "GW_HearingAids_01", "Hearing aids", "hearing-aid", "hearing aid deaf hard of hearing ears medical", "Cream", {"Cases": CREAM, "Tubes": PALE},
+          (("Black", (BLACK, STEEL)), ("Brown", ("teddy", CREAM)), ("Red", (RED, PALE)), ("Blue", ("label_blue", SKY))))
+_everyday("ears", "GW_Earbuds_01", "Earbuds", "earbuds", "earbuds earphones music wireless calls white", "White", {"Buds": PALE, "Stem ends": STEEL}, (("Black", (BLACK, DARK)), ("Green", ("pine", GOLD)), ("Pink", ("fabric_pink", PALE))))
+_everyday("ears", "GW_EarPencil_01", "Pencil behind the ear", "pencil", "pencil ear writer carpenter yellow", "Yellow", {"Barrel": YELLOW}, (("Red", (RED,)), ("Green", ("pine",)), ("Blue", ("label_blue",))))
+_everyday("face", "GW_FaceMask_01", "Face mask", "face-mask", "face mask medical health cold blue", "Light blue", {"Front": SKY, "Edges and loops": PALE}, (("White", (PALE, LINEN)), ("Black", (BLACK, DARK)), ("Pink", ("fabric_pink", PALE))))
+_everyday("neck", "GW_TravelPillow_01", "Travel pillow", "pillow", "travel pillow neck nap flight sleep blue", "Blue", {"Pillow": "label_blue", "Bands": PALE, "Cord": DARK},
+          (("Grey", ("fur_grey", DARK, BLACK)), ("Pink", ("fabric_pink", PALE, MAROON)), ("Green", ("pine", YELLOW, BLACK))))
+_everyday("neck", "GW_NeckHeadphones_01", "Headphones round the neck", "neck-headphones", "headphones neck music dj red", "Red", {"Cups": BERRY, "Headband": DARK},
+          (("White", (PALE, STEEL)), ("Black", (BLACK, "grey_suit")), ("Blue", (SKY, NAVY))))
+_everyday("hang", "GW_Stethoscope_01", "Stethoscope", "stethoscope", "stethoscope doctor nurse medical vet teal", "Teal", {"Tube": TEAL, "Ends": STEEL}, (("Black", (BLACK, STEEL)), ("Red", (MAROON, GOLD)), ("Plum", ("grape_purple", STEEL))))
+_everyday("hang", "GW_NeckCamera_01", "Camera on a strap", "camera", "camera strap photo tourist reporter red black", "Red strap", {"Strap": BERRY, "Upper case": STEEL, "Body": BLACK},
+          (("Brown", ("leather_brown", STEEL, "dark_brown")), ("Black", (DARK, "grey_suit", BLACK)), ("Yellow", (YELLOW, STEEL, BLACK))))
+_everyday("hang", "GW_TapeMeasure_01", "Tape measure", "tape-measure", "tape measure tailor sewing yellow", "Yellow", {"Tape": YELLOW, "Ends": STEEL}, (("White", (PALE, GOLD)), ("Pink", ("fabric_pink", STEEL))))
+for _aid, _label, _extra in (("GW_RainbowPin_01", "Rainbow pin", "rainbow"), ("GW_RainbowPin_02", "Trans pride pin", "transgender trans"), ("GW_RainbowPin_03", "Bi pride pin", "bisexual bi")):
+    _everyday("chest", _aid, _label, "pin", f"{_extra} pride flag pin badge stripes", "Gold rim", {"Rim": GOLD}, (("Silver rim", (STEEL,)), ("Black rim", (BLACK,))))
+_everyday("chest", "GW_RibbonPin_01", "Ribbon pin", "pin", "awareness ribbon pin cause support red", "Red", {"Ribbon": BERRY, "Pin": GOLD},
+          (("Pink", ("fabric_pink", GOLD)), ("Yellow", (YELLOW, STEEL)), ("Blue", ("label_blue", STEEL)), ("Lilac", (PURPLE, STEEL)), ("White", (PALE, GOLD))))

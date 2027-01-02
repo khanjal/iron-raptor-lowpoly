@@ -1,6 +1,6 @@
 # Worn accessories (`GW_`)
 
-101 things a person wears over their clothes: hats, headphones, glasses, neckwear, pins, things for the back and the wrist. Each is one static model that a game hangs on a bone of any of the people; no rig and no clips. Scripts: `art/scripts/worn_hats.py`, `worn_head.py`, `worn_body.py`, `worn_fifties.py`, `worn_future.py` and `worn_playful.py`, with shared shapes in `worn_lib.py` and the fitted ones in `worn_forms.py`. Own designs, no brands. Sizes are typical ones of the real things, scaled to the people's heads, which are larger than life (the room in a hat is 0.28 x 0.32 m, against about 0.16 x 0.20 m for a real head).
+121 things a person wears over their clothes: hats, headphones, glasses, neckwear, pins, things for the back and the wrist. Each is one static model that a game hangs on a bone of any of the people; no rig and no clips. Scripts: `art/scripts/worn_hats.py`, `worn_head.py`, `worn_body.py`, `worn_fifties.py`, `worn_future.py`, `worn_playful.py` and `worn_everyday.py`, with shared shapes in `worn_lib.py` and the fitted ones in `worn_forms.py`. Own designs, no brands. Sizes are typical ones of the real things, scaled to the people's heads, which are larger than life (the room in a hat is 0.28 x 0.32 m, against about 0.16 x 0.20 m for a real head).
 
 ## Where they go
 
@@ -111,6 +111,31 @@ Nineteen pieces for a costume day or a joke (`worn_playful.py`), at the same wea
 | TurtleShell | back | a dome of plates with a pale rim |
 | DragonWings | back | three fingers with skin between them and a claw on each side |
 | Parrot | back | sits on the left shoulder, clear of every head; fitted to the two agents, up to 15 mm over the shoulder of the others and 35 mm over a robot's |
+
+## Everyday (2027-01-02)
+
+Twenty pieces of an ordinary day (`worn_everyday.py`), at the same wear points and with the same limits. What people wear for their faith, their health or who they are is made as plainly and carefully as the rest: no jokes, no symbols, sober first colours.
+
+| Item | Point | What makes it that one |
+| --- | --- | --- |
+| HeadScarf | hat | frames the face, covers hair, ears and neck and lies on the shoulders; pinned at the side. For a head whose hair a game leaves out |
+| Turban | hat | five folds on each side that cross over the forehead, a small cloth of another colour under the crossing |
+| HeadWrap | hat | tall patterned cloth with a big knot and two loops in front |
+| Kippah | top | a small round cap towards the back of the crown, deep enough for its edge to reach low hair and sink into high hair, with an edge in a second colour |
+| BikeHelmet | hat | five ribs, a rim, straps from both sides that meet under the chin |
+| HardHat | hat | three ridges, a peak in front, a blank label |
+| Sweatband | brow | a band of towel with two stripes; no crown |
+| HearingAids | ears | one behind each ear: a curved case, a thin tube over the ear, a tip in it |
+| Earbuds | ears | a round bud and a short stem in each ear |
+| EarPencil | ears | a pencil behind the right ear, point forwards |
+| FaceMask | face | pleats over nose and mouth, a loop round each ear |
+| TravelPillow | neck | a thick U open in front, closed with a cord |
+| NeckHeadphones | neck | headphones taken off, the cups on the collarbones |
+| Stethoscope | hang | round the neck, chest piece on the left, ear tubes on the right |
+| NeckCamera | hang | a camera on a broad strap |
+| TapeMeasure | hang | a tailor's tape over the neck, marked every few centimetres, with metal ends |
+| RainbowPin (3) | chest | a round pin with the stripes of the rainbow, the transgender or the bisexual flag; the rim is the part to recolour; the palette has no deep pink, so the last one has its red |
+| RibbonPin | chest | a folded ribbon; the colour says for which cause |
 
 ## Moustaches (2027-01-02)
 
