@@ -440,12 +440,12 @@ def _earrings(aid, label, kind, extra, base, parts, presets):
     _worn("lobes", aid, label, kind, extra, base, parts, presets)
 
 
-STUDS, CHAINS = "Studs", "Chains"
+STUDS = "Studs"
 _earrings("GW_HoopEarrings_01", "Hoop earrings", "hoops", "hoops round classic gold", "Gold", {"Hoops": GOLD, STUDS: FAIR}, (("Silver", (STEEL, "fabric_grey")), ("Black", (BLACK, STEEL)), ("Copper", ("copper", GOLD))))
 _earrings("GW_PearlEarrings_01", "Pearl earrings", "studs", "pearls studs classic formal white gold", WHITE_PEARLS, {PEARLS: PEARL, "Cups": GOLD}, ((PINK_PEARLS, ("pink", GOLD)), (BLACK_PEARLS, ("grey_suit", STEEL))))
 _earrings("GW_DropEarrings_01", "Gem drop earrings", "drops", "gems drops stones formal blue silver", "Blue and silver", {LIT_FACETS: SKY, SHADED_FACETS: "label_blue", "Settings": STEEL, "Top stones": PALE},
           ((GREEN_GOLD, (APPLE_GREEN, "pine", GOLD, PALE)), (RED_AND_GOLD, ("fabric_red", MAROON, GOLD, PALE)), ("Violet and silver", ("alien_violet", "navy", STEEL, PALE))))
-_earrings("GW_StarEarrings_01", "Star earrings", "stars", "stars chain night yellow silver", "Yellow and silver", {"Large stars": YELLOW, CHAINS: STEEL}, (("Silver", (PALE, STEEL)), ("Pink and gold", (LILAC, GOLD)), (BLUE_AND_GOLD, ("label_blue", GOLD))))
+_earrings("GW_StarEarrings_01", "Star earrings", "stars", "stars chain night yellow silver", "Yellow and silver", {"Large stars": YELLOW, "Chains and small stars": STEEL}, (("Silver", (PALE, STEEL)), ("Pink and gold", (LILAC, GOLD)), (BLUE_AND_GOLD, ("label_blue", GOLD))))
 _earrings("GW_FeatherEarrings_01", "Feather earrings", "feathers", "feathers bead boho festival teal", "Teal", {"Long feathers": "trailer_teal", "Short feathers": PALE, "Long tips": NAVY, "Beads": BERRY, "Studs and quills": STEEL},
           (("Brown", ("leather_brown", CREAM, BARK, "trailer_teal", GOLD)), ("Sunset", ("food_orange", YELLOW, MAROON, PURPLE, GOLD))))
 _earrings("GW_ClipEarrings_01", "Round clip-on earrings", "clip-ons", "clip-ons round enamel 1950s retro red gold", RED_AND_GOLD, {"Enamel": BERRY, "Rims": GOLD},
@@ -454,8 +454,8 @@ _earrings("GW_TasselEarrings_01", "Tassel earrings", "tassels", "tassels silk pa
 _earrings("GW_LightEarrings_01", "Light bar earrings", "light-bars", "glow neon light future cyberpunk cyan", "Cyan", {"Bars": CYAN, "Frames": DARK, "Stud lights": "glow_violet"},
           (("Green", (GLOW_GREEN, BLACK, "glow_white")), ("Red", ("glow_red", DARK, "glow_amber")), ("Purple", ("glow_violet", PALE, CYAN))))
 _earrings("GW_CherryEarrings_01", "Cherry earrings", "cherries", "cherries fruit cute fun summer red", "Red", {"Cherries": BERRY, "Stalks and leaves": "plant_green"}, (("Yellow", (YELLOW, "pine")), ("Dark", (MAROON, APPLE_GREEN))))
-_earrings("GW_SunMoonEarrings_01", "Sun and moon earrings", "sun-moon", "sun moon star celestial odd gold silver", "Gold and silver", {"Sun and star": YELLOW, CHAINS: GOLD, "Moon": STEEL}, (("Copper", ("food_orange", "copper", PALE)), ("Blue", (SKY, STEEL, "label_blue"))))
-_earrings("GW_DiceEarrings_01", "Dice earrings", "dice", "dice game lucky fun red", "Red", {"Dice": BERRY, "Dots": PALE, CHAINS: STEEL}, (("White", (PALE, BLACK, STEEL)), ("Blue", ("label_blue", PALE, STEEL)), ("Black", (BLACK, PALE, GOLD))))
+_earrings("GW_SunMoonEarrings_01", "Sun and moon earrings", "sun-moon", "sun moon star celestial odd gold silver", "Gold and silver", {"Sun and star": YELLOW, "Chains and studs": GOLD, "Moon": STEEL}, (("Copper", ("food_orange", "copper", PALE)), ("Blue", (SKY, STEEL, "label_blue"))))
+_earrings("GW_DiceEarrings_01", "Dice earrings", "dice", "dice game lucky fun red", "Red", {"Dice": BERRY, "Dots": PALE, "Chains": STEEL}, (("White", (PALE, BLACK, STEEL)), ("Blue", ("label_blue", PALE, STEEL)), ("Black", (BLACK, PALE, GOLD))))
 _earrings("GW_DaisyEarrings_01", "Daisy earrings", "daisies", "daisies flowers enamel summer white yellow", "White", {PETALS: PALE, "Middles": YELLOW, STUDS: GOLD}, (("Pink", (LILAC, YELLOW, GOLD)), ("Blue", ("label_blue", PALE, STEEL)), ("Orange", ("food_orange", BARK, GOLD))))
 
 

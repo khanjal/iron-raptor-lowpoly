@@ -2,7 +2,7 @@
 (docs/assets/briefs/worn.md, "Earrings").
 
 Run:  python art/scripts/worn_earrings.py
-The origin is the wear point `lobes`, midway between the earlobes: the outer face of a lobe is at x = worn_forms.LOBE_X, its lowest point .010 down.
+The origin is the wear point `lobes`, midway between the earlobes: the outer face of a lobe is at x = worn_forms.LOBE_X, its lowest point .009 down for a head of the usual size.
 """
 
 import sys
@@ -166,7 +166,8 @@ def clip_earrings():
         for k in range(6):
             a = 2 * pi * k / 6
             worn.pearl(p, GOLD, (side * (x + .0098), .0088 * cos(a), -.001 + .0088 * sin(a)), .0017)
-        lib.sweep(p, GOLD, [(side * (x + .0015), .001, -.0140), (side * (x - .006), .003, -.0165), (side * (x - .016), .004, -.0120)], .0020, n=4)       # the clip, round the lobe
+        lib.sweep(p, GOLD, [(side * (x + .0015), .001, -.0140), (side * (x - .006), .003, -.0165), (side * (x - .016), .004, -.0120), (side * (x - .018), .002, -.0020)], .0020, n=4)       # the clip, round the lobe
+        lib.lathe(p, GOLD, [(side * (x - .0200), .0062), (side * (x - .0172), .0062)], centre=(.002, -.001), axis="x", n=8)
     return p
 
 

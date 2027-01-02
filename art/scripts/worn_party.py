@@ -158,8 +158,8 @@ def duck_bill():
     upper = [across(y, z, half, tall) for y, z, half, tall in ((.006, -.036, .027, .034), (-.020, -.040, .033, .030), (-.046, -.050, .034, .017), (-.072, -.055, .041, .010), (-.092, -.054, .041, .007), (-.104, -.052, .026, .004))]
     lib.skin(p, ORANGE, upper)
     lib.skin(p, "golden", [across(y, z, half, tall) for y, z, half, tall in ((.004, -.066, .022, .008), (-.040, -.069, .029, .0062), (-.070, -.0705, .034, .0052), (-.084, -.069, .020, .0032))])
-    for k in (1, 3):
-        worn.mark(p, BROWN, [(.5 + .22 * cos(2 * pi * i / 6), .78 + .17 * sin(2 * pi * i / 6)) for i in range(6)], on_face(upper[1], upper[2], k))
+    for u in (.22, .78):   # on top, the one side that is flat
+        worn.mark(p, BROWN, [(u + .11 * cos(2 * pi * i / 6), .74 + .15 * sin(2 * pi * i / 6)) for i in range(6)], on_face(upper[1], upper[2], 2))
     return p
 
 

@@ -48,7 +48,7 @@ MARKS = {"GW_NameTag_01": "label_white metal_dark", "GW_Lanyard_01": "teddy meta
          "GW_WizardHat_01": "glow_amber", "GW_Bandana_01": "paint_white", "GW_BunnyEars_01": "pink", "GW_ButterflyWings_01": "paint_white",
          "GW_HairScarf_01": "paint_white", "GW_WristScreen_01": "glow_white glow_violet", "GW_RainbowPin_01": "food_orange paint_yellow", "GW_RainbowPin_02": "pink", "GW_RainbowPin_03": "alien_violet",
          "GW_Cameo_01": "cream", "GW_DiverWatch_01": "glow_green", "GW_DigitalWatch_01": "black", "GW_CalculatorWatch_01": "black", "GW_PocketWatch_01": "navy", "GW_NurseWatch_01": "navy",
-         "GW_DiceEarrings_01": "paint_white", "GW_PigSnout_01": "fabric_red",
+         "GW_DiceEarrings_01": "paint_white", "GW_DuckBill_01": "dark_brown", "GW_CarrotNose_01": "rust", "GW_PigSnout_01": "fabric_red",
          "GW_Patch_01": "paint_yellow navy pine paint_white", "GW_Patch_02": "cream fur_grey berry_red food_orange", "GW_Patch_03": "paint_white berry_red leather_brown label_blue"}
 MIRRORED = ("GW_FlatCap_01", "GW_SunHat_01", "GW_BaseballCap_01", "GW_Fedora_01", "GW_BucketHat_01", "GW_TopHat_01",
             "GW_PillboxHat_01", "GW_Boater_01", "GW_BowlerHat_01",
@@ -57,7 +57,7 @@ MIRRORED = ("GW_FlatCap_01", "GW_SunHat_01", "GW_BaseballCap_01", "GW_Fedora_01"
 
 SETS = [aid for group in ("worn_fifties", "worn_future", "worn_playful", "worn_everyday", "worn_explorer", "worn_jewelry", "worn_earrings", "worn_party") for aid in catalog_worn.BUILD_WORN[group]["ids"]]
 SHOULDER = ("GW_ShoulderDrone_01", "GW_Parrot_01")                  # beside the head, over any chair
-SEPARATE = {"GW_GlowBangles_01", "GW_HearingAids_01", "GW_Earbuds_01", "GW_ButterflyClips_01"}   # worn as several rings or clips, or one in each ear
+SEPARATE = {"GW_GlowBangles_01", "GW_HearingAids_01", "GW_Earbuds_01"}   # worn as several rings, or one in each ear
 ON_SKIN = {"GW_HeadScarf_01"}                                       # worn with the hair left out, so its front lies on the forehead
 
 
@@ -179,7 +179,7 @@ class Worn(unittest.TestCase):
     def test_the_sets_hold_together(self):
         for aid in (a for a in SETS if a not in SEPARATE and catalog_worn.WEAR[a] != LOBES):
             parts = touching.split("", [corners for _swatch, corners in flush.triangles(ROOT / "site" / "models" / f"{aid}.glb")])
-            self.assertEqual(len(touching.groups(parts)), 1, aid)
+            self.assertEqual(len(touching.groups(parts)), 4 if aid == "GW_ButterflyClips_01" else 1, aid)
 
     def test_an_earring_is_on_both_ears_and_holds_together(self):
         """Each ear's half is one thing, and it reaches from inside the lobe to outside it."""

@@ -68758,7 +68758,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 848,
+   "triangles": 920,
    "size": [
     0.263,
     0.033,
@@ -69384,7 +69384,7 @@
      "hex": "#E0B83A"
     },
     {
-     "part": "Chains",
+     "part": "Chains and small stars",
      "swatch": 2,
      "hex": "#A9B4BC"
     }
@@ -69537,7 +69537,7 @@
      "hex": "#E0B83A"
     },
     {
-     "part": "Chains",
+     "part": "Chains and studs",
      "swatch": 27,
      "hex": "#D4AF37"
     },

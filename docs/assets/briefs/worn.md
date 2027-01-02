@@ -212,10 +212,10 @@ Twelve pairs (`worn_earrings.py`) at a wear point of their own, `lobes`: headpho
 
 | Item | Size, without the post | What makes it that one |
 | --- | --- | --- |
-| HoopEarrings | ring 58 mm | the plane of the hoop runs front to back, its front a little outwards, so it is clear of the jaw and of long hair |
+| HoopEarrings | ring 60 mm | the plane of the hoop runs front to back, its front a little outwards, so it is clear of the jaw and of long hair |
 | PearlEarrings | 20 mm | a pearl in a flared cup |
 | DropEarrings | 52 mm long | a clear stone over a drop with facets, light and dark in turn |
-| StarEarrings | 55 mm long | a small star on the lobe, a large one on three links |
+| StarEarrings | 58 mm long | a small star on the lobe, a large one on three links |
 | FeatherEarrings | 92 mm long | a long and a short feather with dark tips under a red bead |
 | ClipEarrings | 33 mm | the 1950s: domed enamel in a fluted rim with six dots, a clip round the lobe and no post |
 | TasselEarrings | 64 mm long | a fluted tassel, tied under a cap |
