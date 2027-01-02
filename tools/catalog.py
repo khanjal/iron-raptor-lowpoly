@@ -2296,3 +2296,11 @@ BUILD.update(catalog_era_street.BUILD_ERA_STREET)
 PAINTS.update(catalog_era_street.PAINTS_ERA_STREET)
 for _id, _r in catalog_era_street.ASSETS_ERA_STREET.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
+# ===== Two vehicles to hide in a city (tools/catalog_eggs.py) ===========================================================
+import catalog_eggs  # noqa: E402
+
+BUILD.update(catalog_eggs.BUILD_EGGS)
+PAINTS.update(catalog_eggs.PAINTS_EGGS)
+for _id, _r in catalog_eggs.ASSETS_EGGS.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
