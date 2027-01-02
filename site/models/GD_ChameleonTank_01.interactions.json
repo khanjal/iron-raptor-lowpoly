@@ -1,0 +1,63 @@
+{
+ "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
+ "id": "GD_ChameleonTank_01",
+ "space": "blender",
+ "parts": {
+  "Body": {
+   "kind": "slide",
+   "axis": "x",
+   "pivot": [
+    0.0,
+    0.001,
+    0.175
+   ],
+   "limit": 0.005,
+   "rest": 0.0
+  },
+  "Tail": {
+   "kind": "hinge",
+   "axis": "y",
+   "pivot": [
+    -0.044,
+    0.001,
+    0.167
+   ],
+   "limit": 8,
+   "rest": 0.0
+  },
+  "Head": {
+   "kind": "hinge",
+   "axis": "z",
+   "pivot": [
+    0.04,
+    0.001,
+    0.179
+   ],
+   "limit": 15,
+   "rest": 0.0
+  },
+  "Eye_R": {
+   "kind": "hinge",
+   "axis": "z",
+   "pivot": [
+    0.0615,
+    -0.0075,
+    0.184
+   ],
+   "limit": 30,
+   "rest": 0.0
+  },
+  "Eye_L": {
+   "kind": "hinge",
+   "axis": "z",
+   "pivot": [
+    0.0615,
+    0.0095,
+    0.184
+   ],
+   "limit": 30,
+   "rest": 0.0
+  }
+ },
+ "slots": {}
+}

@@ -91021,6 +91021,646 @@
     }
    },
    "slots": {}
+  },
+  "GD_AxolotlTank_01": {
+   "parts": {
+    "Body": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      -0.018,
+      0.036
+     ],
+     "limit": 0.02,
+     "rest": 0.0
+    },
+    "Tail": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.038,
+      -0.018,
+      0.055
+     ],
+     "limit": 25,
+     "rest": 0.0
+    },
+    "Head": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.04,
+      -0.018,
+      0.055
+     ],
+     "limit": 20,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GD_SeahorseTank_01": {
+   "parts": {
+    "Seahorse1": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.1186,
+      -0.014,
+      0.099
+     ],
+     "limit": 20,
+     "rest": 0.0
+    },
+    "Seahorse2": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.0198,
+      -0.014,
+      0.079
+     ],
+     "limit": 20,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GD_FrogTank_01": {
+   "parts": {
+    "Body": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.018,
+      -0.014,
+      0.1008
+     ],
+     "limit": 10,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GD_ChameleonTank_01": {
+   "parts": {
+    "Body": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.001,
+      0.175
+     ],
+     "limit": 0.005,
+     "rest": 0.0
+    },
+    "Tail": {
+     "kind": "hinge",
+     "axis": "y",
+     "pivot": [
+      -0.044,
+      0.001,
+      0.167
+     ],
+     "limit": 8,
+     "rest": 0.0
+    },
+    "Head": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.04,
+      0.001,
+      0.179
+     ],
+     "limit": 15,
+     "rest": 0.0
+    },
+    "Eye_R": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.0615,
+      -0.0075,
+      0.184
+     ],
+     "limit": 30,
+     "rest": 0.0
+    },
+    "Eye_L": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.0615,
+      0.0095,
+      0.184
+     ],
+     "limit": 30,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GD_IguanaTank_01": {
+   "parts": {
+    "Body": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.0466,
+      -0.0081,
+      0.1173
+     ],
+     "limit": 0.003,
+     "rest": 0.0
+    },
+    "Tail": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.0021,
+      -0.0072,
+      0.1178
+     ],
+     "limit": 2,
+     "rest": 0.0
+    },
+    "Head": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.0936,
+      -0.0089,
+      0.1415
+     ],
+     "limit": 20,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GD_PythonTank_01": {
+   "parts": {
+    "Head": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.04,
+      -0.022,
+      0.0715
+     ],
+     "limit": 15,
+     "rest": 0.0
+    },
+    "Tongue": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      0.008,
+      -0.022,
+      0.0699
+     ],
+     "limit": 0.01,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GD_TortoiseTank_01": {
+   "parts": {
+    "Body": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      0.016,
+      -0.026,
+      0.04
+     ],
+     "limit": 0.02,
+     "rest": 0.0
+    },
+    "Head": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.06,
+      -0.026,
+      0.062
+     ],
+     "limit": 25,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GD_HermitCrabTank_01": {
+   "parts": {
+    "Body": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      0.014,
+      -0.02,
+      0.048
+     ],
+     "limit": 0.03,
+     "rest": 0.0
+    },
+    "Claws": {
+     "kind": "hinge",
+     "axis": "y",
+     "pivot": [
+      0.04,
+      -0.02,
+      0.058
+     ],
+     "limit": -20,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GD_ShrimpTank_01": {
+   "parts": {
+    "Shrimp1": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.03,
+      -0.044,
+      0.0422
+     ],
+     "limit": 30,
+     "rest": 0.0
+    },
+    "Shrimp2": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.018,
+      -0.006,
+      0.0422
+     ],
+     "limit": 30,
+     "rest": 0.0
+    },
+    "Shrimp3": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.036,
+      -0.02,
+      0.1121
+     ],
+     "limit": 30,
+     "rest": 0.0
+    },
+    "Shrimp4": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.044,
+      -0.014,
+      0.146
+     ],
+     "limit": 30,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GD_NewtTank_01": {
+   "parts": {
+    "Body": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      0.06,
+      -0.034,
+      0.084
+     ],
+     "limit": 0.01,
+     "rest": 0.0
+    },
+    "Tail": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.024,
+      -0.034,
+      0.0945
+     ],
+     "limit": 12,
+     "rest": 0.0
+    },
+    "Head": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.09,
+      -0.032,
+      0.0985
+     ],
+     "limit": 25,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GD_DartFrogTank_01": {
+   "parts": {
+    "Frog1": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.004,
+      -0.036,
+      0.045
+     ],
+     "limit": 15,
+     "rest": 0.0
+    },
+    "Frog2": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.082,
+      -0.024,
+      0.045
+     ],
+     "limit": 15,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GD_JumpingSpiderTank_01": {
+   "parts": {
+    "Body": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.012,
+      -0.02,
+      0.0768
+     ],
+     "limit": 15,
+     "rest": 0.0
+    },
+    "FrontLegs": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      -0.012,
+      -0.0315,
+      0.0895
+     ],
+     "limit": 20,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GD_SnailTank_01": {
+   "parts": {
+    "Body": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      -0.022,
+      0.046
+     ],
+     "limit": 0.03,
+     "rest": 0.0
+    },
+    "Feelers": {
+     "kind": "hinge",
+     "axis": "y",
+     "pivot": [
+      0.064,
+      -0.022,
+      0.066
+     ],
+     "limit": 15,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GD_StickInsectTank_01": {
+   "parts": {
+    "Body": {
+     "kind": "hinge",
+     "axis": "y",
+     "pivot": [
+      0.0024,
+      0.011,
+      0.1774
+     ],
+     "limit": 4,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GD_AntFarm_01": {
+   "parts": {
+    "Ant1": {
+     "kind": "hinge",
+     "axis": "y",
+     "pivot": [
+      -0.05,
+      -0.0138,
+      0.0886
+     ],
+     "limit": 40,
+     "rest": 0.0
+    },
+    "Ant2": {
+     "kind": "hinge",
+     "axis": "y",
+     "pivot": [
+      0.002,
+      -0.0138,
+      0.094
+     ],
+     "limit": 40,
+     "rest": 0.0
+    },
+    "Ant3": {
+     "kind": "hinge",
+     "axis": "y",
+     "pivot": [
+      0.066,
+      -0.0138,
+      0.086
+     ],
+     "limit": 40,
+     "rest": 0.0
+    },
+    "Ant4": {
+     "kind": "hinge",
+     "axis": "y",
+     "pivot": [
+      -0.108,
+      -0.0138,
+      0.05
+     ],
+     "limit": 40,
+     "rest": 0.0
+    },
+    "Ant5": {
+     "kind": "hinge",
+     "axis": "y",
+     "pivot": [
+      -0.02,
+      -0.0138,
+      0.046
+     ],
+     "limit": 40,
+     "rest": 0.0
+    },
+    "Ant6": {
+     "kind": "hinge",
+     "axis": "y",
+     "pivot": [
+      0.098,
+      -0.0138,
+      0.048
+     ],
+     "limit": 40,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GD_GerbilTank_01": {
+   "parts": {
+    "Body": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.008,
+      -0.03,
+      0.08
+     ],
+     "limit": 0.002,
+     "rest": 0.0
+    },
+    "Head": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.032,
+      -0.036,
+      0.1012
+     ],
+     "limit": 25,
+     "rest": 0.0
+    },
+    "Tail": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.0298,
+      -0.0206,
+      0.0936
+     ],
+     "limit": 15,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GD_MouseTank_01": {
+   "parts": {
+    "Wheel": {
+     "kind": "hinge",
+     "axis": "y",
+     "pivot": [
+      0.06,
+      0.03,
+      0.124
+     ],
+     "limit": 90,
+     "rest": 0.0
+    },
+    "Body": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.062,
+      -0.008,
+      0.0518
+     ],
+     "limit": 0.002,
+     "rest": 0.0
+    },
+    "Head": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.0788,
+      -0.008,
+      0.0662
+     ],
+     "limit": 25,
+     "rest": 0.0
+    },
+    "Tail": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.0356,
+      -0.008,
+      0.061
+     ],
+     "limit": 10,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GD_BudgieCage_01": {
+   "parts": {
+    "Swing": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0531,
+      0.024,
+      0.285
+     ],
+     "limit": 15,
+     "rest": 0.0
+    },
+    "Body": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.034,
+      0.0,
+      0.145
+     ],
+     "limit": 12,
+     "rest": 0.0
+    },
+    "Head": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.0295,
+      -0.0084,
+      0.201
+     ],
+     "limit": 40,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
   }
  }
 }
