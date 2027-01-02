@@ -1181,3 +1181,11 @@ Fifty-three buildings as shells for the view out of a window (`art/scripts/city_
 Known: the leaf opened alone stops 24 degrees short of the left half, so that "Open all" does not push it through the lifted half; a game can turn it the whole way.
 
 **Not checked:** on a phone, or in a game engine other than three.js. The newspaper and its leaf are flat boards: they do not bend.
+
+## Robots a player can be (2027-01-02)
+
+Three characters for the office eras (`art/scripts/office_robots.py`, `tools/catalog_robots.py`, brief `docs/assets/briefs/office-robots.md`): pressed tin of the 1950s, pale shells with a screen for a face, and dark plates with lit seams; the site goes to 2,218. They are own designs on the people's 65 bones plus eyes and hand slots, so clips, held things and worn accessories fit without changes. Every part follows one bone; only waist, neck and the toe's joint bend. They have the three clips of the wardrobe bodies, not those of the cast.
+
+`tools/wear_points.py` measures them too, without what stands on their heads (that is a mesh to hide under a hat). Two numbers differ from people: the hat line is lower, because without hair a hat at a person's line came out far too small, and the face point goes as far forward as the lamps, so that glasses clear them. The ten people's rows did not change.
+
+Looked at: front, side and back, face, hips and knees close up, standing, walking and sitting, every wear point, and in the game with its body sliders at both ends. **Not checked:** the smooth style, FBX, or an engine other than three.js. Pack straps stand a little off their shoulders, as they do on some people, and a wide headphone band stands off the flat heads.

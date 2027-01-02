@@ -205913,6 +205913,428 @@
    ]
   },
   {
+   "id": "GP_Robot_Modern_01",
+   "name": "Modern robot",
+   "type": "sci-fi/robots/office-robot",
+   "tags": [
+    "adult",
+    "android",
+    "assistant",
+    "black-and-green",
+    "blue",
+    "character",
+    "face",
+    "machine",
+    "modern",
+    "new",
+    "office",
+    "orange",
+    "pink",
+    "rigged",
+    "robot",
+    "sci-fi",
+    "screen",
+    "white",
+    "white-and-orange"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 4732,
+   "size": [
+    0.769,
+    1.776,
+    0.352
+   ],
+   "glb": "models/GP_Robot_Modern_01.glb",
+   "thumb": "thumbs/GP_Robot_Modern_01.png",
+   "parts": {},
+   "clips": [
+    "Idle",
+    "Walk",
+    "Sit"
+   ],
+   "gaits": {
+    "Walk": {
+     "speed": 1.67,
+     "seconds": 0.9
+    }
+   },
+   "variants": [
+    "GP_Robot_Tin_01",
+    "GP_Robot_Neon_01"
+   ],
+   "options": [
+    {
+     "name": "Crest",
+     "default": "Shown",
+     "none": "None",
+     "choices": [
+      {
+       "name": "Shown",
+       "node": "GP_Robot_Modern_01_Crest"
+      }
+     ]
+    }
+   ],
+   "paintable": [
+    {
+     "part": "Shell",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "Accent",
+     "swatch": 100,
+     "hex": "#E8922A"
+    },
+    {
+     "part": "Joints",
+     "swatch": 130,
+     "hex": "#5C6066"
+    },
+    {
+     "part": "Face",
+     "swatch": 61,
+     "hex": "#1E2A33"
+    },
+    {
+     "part": "Fingertips",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    },
+    {
+     "part": "Eyes",
+     "swatch": 14,
+     "hex": "#6FE8E0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White and orange",
+     "hex": "#F2F2EE",
+     "swap": {}
+    },
+    {
+     "name": "Black and green",
+     "hex": "#2E2E32",
+     "swap": {
+      "68": "#2E2E32",
+      "100": "#8FBF3A",
+      "130": "#5C6066",
+      "61": "#1E2A33",
+      "129": "#B8BBBE",
+      "14": "#5DF28A"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#8FAEC4",
+     "swap": {
+      "68": "#8FAEC4",
+      "100": "#F2F2EE",
+      "130": "#2B3A55",
+      "61": "#1E2A33",
+      "129": "#B8BBBE",
+      "14": "#E6FFFB"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#D9A0A8",
+     "swap": {
+      "68": "#D9A0A8",
+      "100": "#F2F2EE",
+      "130": "#8A8D91",
+      "61": "#1E2A33",
+      "129": "#B8BBBE",
+      "14": "#FFD58A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GP_Robot_Neon_01",
+   "name": "Neon robot",
+   "type": "sci-fi/robots/office-robot",
+   "tags": [
+    "adult",
+    "android",
+    "armor",
+    "character",
+    "cyberpunk",
+    "dark",
+    "future",
+    "green",
+    "machine",
+    "neon",
+    "new",
+    "office",
+    "red",
+    "rigged",
+    "robot",
+    "sci-fi",
+    "violet",
+    "visor",
+    "white"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 3568,
+   "size": [
+    0.797,
+    1.87,
+    0.425
+   ],
+   "glb": "models/GP_Robot_Neon_01.glb",
+   "thumb": "thumbs/GP_Robot_Neon_01.png",
+   "parts": {},
+   "clips": [
+    "Idle",
+    "Walk",
+    "Sit"
+   ],
+   "gaits": {
+    "Walk": {
+     "speed": 1.74,
+     "seconds": 0.9
+    }
+   },
+   "variants": [
+    "GP_Robot_Tin_01",
+    "GP_Robot_Modern_01"
+   ],
+   "options": [
+    {
+     "name": "Crest",
+     "default": "Shown",
+     "none": "None",
+     "choices": [
+      {
+       "name": "Shown",
+       "node": "GP_Robot_Neon_01_Crest"
+      }
+     ]
+    }
+   ],
+   "paintable": [
+    {
+     "part": "Plates",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    },
+    {
+     "part": "Edges",
+     "swatch": 81,
+     "hex": "#6E4FA0"
+    },
+    {
+     "part": "Seams",
+     "swatch": 152,
+     "hex": "#B98CFF"
+    },
+    {
+     "part": "Joints",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Under the plates",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Visor",
+     "swatch": 14,
+     "hex": "#6FE8E0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Violet",
+     "hex": "#3A3F4A",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#2E2E32",
+     "swap": {
+      "84": "#2E2E32",
+      "81": "#8A2E2E",
+      "152": "#FF4B3E",
+      "3": "#4A525A",
+      "7": "#1B1B1E",
+      "14": "#FFB938"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#2B3A55",
+     "swap": {
+      "84": "#2B3A55",
+      "81": "#2E6A4A",
+      "152": "#5DF28A",
+      "3": "#4A525A",
+      "7": "#1B1B1E",
+      "14": "#E6FFFB"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "84": "#E6E2D6",
+      "81": "#8A8D91",
+      "152": "#6FE8E0",
+      "3": "#4A525A",
+      "7": "#1B1B1E",
+      "14": "#B98CFF"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GP_Robot_Tin_01",
+   "name": "Tin robot",
+   "type": "sci-fi/robots/office-robot",
+   "tags": [
+    "1950s",
+    "adult",
+    "android",
+    "bellows",
+    "character",
+    "dials",
+    "fifties",
+    "machine",
+    "new",
+    "office",
+    "red",
+    "red-and-cream",
+    "retro",
+    "rigged",
+    "robot",
+    "sci-fi",
+    "silver",
+    "teal",
+    "teal-and-red",
+    "tin",
+    "yellow"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 5142,
+   "size": [
+    0.804,
+    1.907,
+    0.378
+   ],
+   "glb": "models/GP_Robot_Tin_01.glb",
+   "thumb": "thumbs/GP_Robot_Tin_01.png",
+   "parts": {},
+   "clips": [
+    "Idle",
+    "Walk",
+    "Sit"
+   ],
+   "gaits": {
+    "Walk": {
+     "speed": 1.73,
+     "seconds": 0.9
+    }
+   },
+   "variants": [
+    "GP_Robot_Modern_01",
+    "GP_Robot_Neon_01"
+   ],
+   "options": [
+    {
+     "name": "Crest",
+     "default": "Shown",
+     "none": "None",
+     "choices": [
+      {
+       "name": "Shown",
+       "node": "GP_Robot_Tin_01_Crest"
+      }
+     ]
+    }
+   ],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 89,
+     "hex": "#5FA5A0"
+    },
+    {
+     "part": "Trim",
+     "swatch": 69,
+     "hex": "#EBDDB5"
+    },
+    {
+     "part": "Hands and feet",
+     "swatch": 102,
+     "hex": "#C0392B"
+    },
+    {
+     "part": "Metal",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Bellows",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    },
+    {
+     "part": "Eyes",
+     "swatch": 107,
+     "hex": "#FFB938"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Teal and red",
+     "hex": "#5FA5A0",
+     "swap": {}
+    },
+    {
+     "name": "Red and cream",
+     "hex": "#8E2F2A",
+     "swap": {
+      "89": "#8E2F2A",
+      "69": "#EBDDB5",
+      "102": "#4A525A",
+      "2": "#A9B4BC",
+      "15": "#2E2E32",
+      "107": "#FFB938"
+     }
+    },
+    {
+     "name": "Silver",
+     "hex": "#B8BBBE",
+     "swap": {
+      "89": "#B8BBBE",
+      "69": "#4A525A",
+      "102": "#2F6F9F",
+      "2": "#A9B4BC",
+      "15": "#2E2E32",
+      "107": "#FF4B3E"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "89": "#E0B83A",
+      "69": "#F2F2EE",
+      "102": "#1B1B1E",
+      "2": "#A9B4BC",
+      "15": "#2E2E32",
+      "107": "#6FE8E0"
+     }
+    }
+   ]
+  },
+  {
    "id": "AD_ShadowCoffin_01",
    "name": "Shadow rest coffin",
    "type": "sci-fi/shadow-tech/coffin",
