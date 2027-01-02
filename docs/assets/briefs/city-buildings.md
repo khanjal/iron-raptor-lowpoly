@@ -1,0 +1,144 @@
+# The buildings of a city street
+
+Fifty-three buildings as shells, to stand in rows outside a window: ordinary city blocks, a small town's main street, and what makes a place read as New York, San Francisco, Las Vegas, Tokyo, London or Paris. Scripts: `art/scripts/city_blocks.py`, `town_street.py`, `city_types.py`, `city_abroad.py`, with the walls made by `facade_kit.py`. Catalog: `tools/catalog_buildings.py`. Checks: `tests/test_city_buildings.py`.
+
+The library already has buildings to walk through (houses, a diner, a school, a hospital, a glass tower of 186,000 triangles). They are too heavy to stand by the dozen, so none of these has an inside. The four `Far` houses are new, lighter houses of the same kinds as the Cape Cod, colonial, foursquare and bungalow, not copies held to their outlines.
+
+`asset-brief` keeps the library to American models. The owner asked for cities of other countries here; Tokyo, London and Paris were picked as three that look nothing like each other.
+
+## Rules for the set
+
+- One mesh, origin on the ground in the middle of the footprint, front -Y, real metres. No inside, ground or trees.
+- **Every window pane is its own flat rectangle of two triangles, joined to nothing, in `curtain_dark`, which these models use for nothing else.** An engine finds the panes by that swatch and lights them after dark. Shop windows and the glass of doors are panes too. No curtains or lights are painted on.
+- **No windows on roofs**, and no pane lies over another. On `GB_LondonGlassTower_01` the front leans back by about 6 degrees, so its panes do too, and those at its slanting edges are not quite rectangles.
+- The main wall is one swatch (the table's "Main wall"; `WALLS` in the catalog), so copies in a row can be given other colors. The browser's paints do the same.
+- All sides are finished. A house that stands in a row has blank side walls where its neighbours join.
+- Triangles: up to 3,500 for a building seen from a distance; up to 5,000 for those a player stands across the street from (the main streets, the town, Las Vegas and the Paris corner with the café). Nothing round is under 10 cm apart from rails and wires.
+- Each is a *kind* of building, designed here. No landmark, real hotel, shop, company or sign. The only words are HOTEL, CASINO, SLOTS, MOTEL, CINEMA, a parking P and the H of a landing pad; the Tokyo signs are bars and squares.
+- Lamps, tubes and lit signs are the glowing swatches.
+
+## What the real ones are like
+
+Read for this set, in words only; no picture, plan or model was saved or traced. Where nothing is named the size is general knowledge, and so are all lot widths in San Francisco and London.
+
+- **New York rowhouses**: the city's Landmarks Preservation Commission describes Italianate brownstones of two to four storeys on a basement, a high stoop, a door hood on brackets, projecting lintels and sills, and a heavy bracketed cornice. **Tenements**: lots of 25 by 100 feet, six storeys, fire escapes. **Cast-iron lofts**: a front divided by columns into repeated bays. **Stepped towers**: the 1916 zoning law let a tower of any height stand on a quarter of the lot, with the rest stepping back.
+- **Main streets**: bulkhead, display window, transom, recessed door, sign board, upper windows, cornice. **White churches**: a square tower, belfry, eight-sided lantern and spire; one in Vermont is 59 feet wide and 135 feet high, ours is smaller.
+- **San Francisco**: the city's planning department tells its wooden houses apart by their bays and tops. Italianate has slanted bays and a heavy bracketed cornice, Stick has square bays and flat boards, Queen Anne has a front gable, shingles and an uneven front.
+- **Las Vegas**: resort towers mostly of 45 to 55 floors and 155 to 224 m. Ours are 28 and 34 floors, so that they fit a skyline beside the others.
+- **Tokyo**: a pencil building is 4 to 12 m wide and over five floors, often about ten, on less than 200 square metres.
+- **London**: the Building Act of 1774 sorted houses into four rates by ground area, set window frames back behind the brick and carried party walls up past the roof. Stock brick gave way to white stucco in the 1830s to 1850s.
+- **Paris**: the apartment houses of Haussmann's time are 12 to 20 m high, of five or six floors in cream stone, with shops on the ground, long balconies on the second and fifth floors and a 45 degree zinc roof with small rooms in it.
+
+Kept: outline, rhythm of the windows, what stands on the roof, the one or two parts each kind is known by. Faked with color: glazing bars, brick courses (only the stone bands show), signs. Dropped: pipes, wires, carving, door furniture, everything behind the glass.
+
+Low-poly references: none was looked at. The style follows the library's own buildings.
+
+## The buildings
+
+Sizes and triangles are those of the built model, with stoops, balconies and signs.
+
+### Any American city
+
+| Id | What | Width x depth x height (m) | Triangles | Main wall | Parts |
+|---|---|---|---|---|---|
+| GB_Brownstone_01 | Brownstone rowhouse | 6.1 x 14.2 x 14.7 | 828 | fabric_brown | high stoop to the parlor floor, hooded windows, bracketed cornice, iron rails, blank party walls, roof hut and chimney |
+| GB_Tenement_01 | Tenement with fire escape | 8.1 x 20.6 x 20.1 | 1,588 | brick | two shops under five floors, stone lintels, iron fire escape down the front, pressed-metal cornice |
+| GB_CastIronLoft_01 | Cast-iron loft | 15.1 x 25.1 x 29.7 | 1,830 | cream | five bays between iron columns on every floor, ledges, bracketed cornice, roof tank |
+| GB_PrewarApartments_01 | Prewar apartment house | 22.2 x 24.5 x 53.8 | 3,338 | fabric_brown | stone base, brick shaft, stone top, roof tank on its hut, entrance canopy |
+| GB_SteppedTower_01 | Stepped tower | 30.7 x 30.7 x 110.0 | 3,494 | wallpaper | upright piers, four setbacks, stone crown and spire |
+| GB_WhiteBrickFlats_01 | White-brick apartment house | 25.1 x 19.9 x 58.8 | 2,348 | porcelain | glazed white brick, rows of balconies with panel fronts, ground-floor lobby and canopy |
+| GB_GlassSlab_01 | Glass office slab | 30.5 x 25.5 x 121.0 | 3,092 | office_dark | open ground floor on columns round a glass lobby, mullions to the top, louvred plant floor |
+| GB_GlassFlats_01 | Glass apartment tower | 21.7 x 23.4 x 91.2 | 2,958 | paint_white | slab edge at every floor, balconies at the front corners, open frame round the roof |
+| GB_CornerBank_01 | Stone corner bank | 20.2 x 21.3 x 16.2 | 1,814 | stucco | giant columns on two streets, entablature, parapet, steps to bronze doors |
+| GB_ParkingGarage_01 | Parking garage | 30.5 x 21.5 x 15.6 | 892 | horn_cream | four open decks behind concrete rails, brick stair tower, height bar, bays painted on the roof |
+
+### Main street of a small town
+
+| Id | What | Width x depth x height (m) | Triangles | Main wall | Parts |
+|---|---|---|---|---|---|
+| GB_Bakery_01 | Bakery | 7.1 x 14.4 x 10.8 | 1,350 | cream | shopfront with recessed door, striped awning, loaves on the board and the hanging sign, flower boxes |
+| GB_HardwareStore_01 | Hardware store | 9.1 x 15.3 x 9.6 | 828 | brick | two shop windows and awnings, stepped parapet, hammer and wrench |
+| GB_Bookshop_01 | Bookshop | 6.1 x 13.8 x 12.2 | 844 | flannel | blue wooden shopfront, two-storey bay, open book on an arm |
+| GB_CornerPharmacy_01 | Corner pharmacy | 11.2 x 14.2 x 9.3 | 1,453 | horn_cream | door in the cut corner under a lit green cross, shopfronts on two streets |
+| GB_Cinema_01 | Small-town cinema | 10.1 x 20.0 x 12.6 | 1,466 | siding_yellow | stepped front with fins, blade sign, marquee with lamps, ticket booth, poster cases |
+| GB_TownBank_01 | Brick town bank | 10.0 x 15.1 x 9.2 | 1,060 | rust | one tall storey, stone corners, doorway with columns and pediment, clock on an arm |
+| GB_PostOffice_01 | Post office | 11.0 x 13.9 x 11.6 | 1,126 | brick | hipped roof with cupola, white doorway, flagpole, letter box |
+| GB_WhiteChurch_01 | White church with steeple | 11.5 x 20.7 x 26.2 | 1,410 | enamel_white | gabled body, tower in steps with louvred belfry, lantern and spire |
+
+### Houses for the streets behind, light versions
+
+| Id | What | Width x depth x height (m) | Triangles | Main wall | Parts |
+|---|---|---|---|---|---|
+| GB_HouseCapeFar_01 | Cape Cod house, distant | 11.8 x 9.6 x 9.0 | 892 | siding_grey | one storey, steep roof, two dormers, middle chimney |
+| GB_HouseColonialFar_01 | Colonial house, distant | 12.4 x 10.1 x 10.3 | 1,306 | siding_yellow | two storeys, five windows across, pedimented door, two chimneys |
+| GB_HouseFoursquareFar_01 | Foursquare house, distant | 10.4 x 13.0 x 9.9 | 1,314 | siding_green | hipped cube, dormer, porch across the front |
+| GB_HouseBungalowFar_01 | Bungalow, distant | 9.8 x 15.9 x 6.0 | 824 | siding_blue | low front gable, deep porch on brick piers, outside chimney |
+
+### New York
+
+| Id | What | Width x depth x height (m) | Triangles | Main wall | Parts |
+|---|---|---|---|---|---|
+| GB_WedgeBlock_01 | Wedge-shaped office block | 24.7 x 32.8 x 47.6 | 2,416 | brick | three-cornered plan with a blunt nose, paired windows, deep cornice, roof tank |
+| GB_NeedleTower_01 | Needle apartment tower | 22.1 x 20.1 x 215.4 | 3,432 | siding_grey | cut-cornered shaft that steps in twice, copper fins, open lantern, aerial |
+| GB_MidtownHotel_01 | Brick hotel with roof sign | 27.8 x 24.2 x 57.4 | 2,800 | log | two wings round a light court, stone base, lit canopy, word HOTEL on a roof frame |
+
+### San Francisco
+
+| Id | What | Width x depth x height (m) | Triangles | Main wall | Parts |
+|---|---|---|---|---|---|
+| GB_PaintedItalianate_01 | Painted house with slanted bay | 7.8 x 15.3 x 12.4 | 1,040 | siding_blue | slanted bay of two storeys, columned porch, big bracketed cornice |
+| GB_PaintedQueenAnne_01 | Painted house with gable | 8.1 x 15.5 x 13.2 | 889 | siding_yellow | front gable with shingles and sunburst over a bay, porch arch |
+| GB_StickHouse_01 | Painted house with square bay | 7.8 x 16.1 x 12.2 | 962 | siding_green | square bay with flat boards and false gable, garage cut in below |
+| GB_BayFlats_01 | Corner flats with bay windows | 15.2 x 17.2 x 15.7 | 2,629 | stucco | corner store, three storeys of bays on two streets and the corner |
+| GB_StuccoRowHouse_01 | Stucco row house over a garage | 7.9 x 13.4 x 8.6 | 796 | pink | garage and tunnel entrance, wide window with balcony, strip of tile |
+| GB_FoldedTower_01 | Folded-front office tower | 27.0 x 27.0 x 139.2 | 3,412 | laminate | walls folded into square-fronted bays, one step in, dark ground floor |
+
+### Las Vegas
+
+| Id | What | Width x depth x height (m) | Triangles | Main wall | Parts |
+|---|---|---|---|---|---|
+| GB_CasinoCrescent_01 | Curved casino resort | 74.5 x 52.4 x 123.4 | 4,628 | label_white | curved tower in bands over a low casino, drive-up canopy with lamps |
+| GB_CasinoTriTower_01 | Three-winged casino hotel | 63.9 x 58.4 x 102.1 | 4,629 | wallpaper | three wings round a core, colonnade, gold crown with HOTEL |
+| GB_NeonCasino_01 | Downtown neon casino | 22.4 x 29.4 x 27.3 | 1,946 | flannel | neon tubes and rows of bulbs, bulb canopy, upright sign with a star |
+| GB_DesertMotel_01 | Desert motel with sign | 33.8 x 17.5 x 12.6 | 1,364 | tile_blue | open galleries of doors, slanting office roof, roadside sign with an arrow |
+| GB_WeddingChapel_01 | Roadside wedding chapel | 9.1 x 13.4 x 11.8 | 980 | label_white | steep roof, belfry with bell, heart and neon edge, picket fence |
+| GB_StripSign_01 | Casino pylon sign | 10.2 x 4.2 x 33.2 | 852 | gold | frame round a screen, reader board, wings and star on top |
+
+### Tokyo
+
+| Id | What | Width x depth x height (m) | Triangles | Main wall | Parts |
+|---|---|---|---|---|---|
+| GB_PencilBuilding_01 | Pencil building with blade signs | 5.7 x 14.2 x 33.1 | 1,310 | office_grey | one room a floor, a lit sign a floor edge-on to the street, billboard, outside stair |
+| GB_TokyoArcade_01 | Station-front building of shops and restaurants | 14.1 x 17.8 x 35.3 | 1,632 | porcelain | panel signs, screen, glass stair hall, blade signs, outside stair, round tank |
+| GB_MansionFlats_01 | Tiled apartment block with long balconies | 19.1 x 14.8 x 35.4 | 1,376 | egg_brown | balcony at every floor with dividing walls, gallery and stair tower at the back |
+| GB_CornerKonbini_01 | Convenience store with flats above | 11.6 x 12.6 x 13.2 | 850 | siding_grey | lit striped fascia, balconies over it, pole sign, two vending machines |
+| GB_WoodenShophouse_01 | Wooden shophouse with tiled roof | 8.9 x 11.6 x 8.8 | 902 | fabric_brown | lattice fronts, cloth over the door, two tiled roofs, paper lantern |
+| GB_TokyoOffice_01 | Office tower with helipad | 28.1 x 22.6 x 99.2 | 2,214 | linen | bands of glass, dark lift strip, louvred plant floor, helipad with lamps |
+
+### London
+
+| Id | What | Width x depth x height (m) | Triangles | Main wall | Parts |
+|---|---|---|---|---|---|
+| GB_GeorgianTerrace_01 | Georgian terrace house | 6.5 x 12.7 x 16.8 | 882 | tan_uniform | white ground floor, tall first-floor windows with a balcony, parapet, party-wall chimney |
+| GB_StuccoTerrace_01 | White stucco terrace house | 7.5 x 15.8 x 20.1 | 1,438 | label_white | porch on two columns, balcony, framed windows, deep cornice, attic |
+| GB_VictorianTerrace_01 | Victorian terrace house | 5.4 x 11.6 x 11.2 | 524 | brick | stone-trimmed bay, slate roof between party walls, garden wall |
+| GB_CornerPub_01 | Corner pub | 11.7 x 12.6 x 16.1 | 2,261 | fabric_red | glazed green ground floor with pillars, hanging sign, flower baskets, corner turret |
+| GB_LondonMansionBlock_01 | Red-brick mansion block | 20.4 x 15.4 x 23.9 | 2,534 | flannel | two bays with gables, stone bands, balconies over the doorway, tiled roof |
+| GB_LondonGlassTower_01 | Leaning glass office tower | 30.7 x 26.5 x 142.0 | 2,442 | paint_white | front that leans back, steel crosses on the sides, plant top |
+
+### Paris
+
+| Id | What | Width x depth x height (m) | Triangles | Main wall | Parts |
+|---|---|---|---|---|---|
+| GB_HaussmannBlock_01 | Stone apartment house with zinc roof | 16.0 x 14.8 x 25.6 | 2,760 | stucco | shops and entresol, balconies on the second and fifth floors, slate and zinc roof with dormers, party walls with pots |
+| GB_HaussmannCorner_01 | Corner apartment house with dome and café | 19.5 x 19.5 x 29.7 | 4,755 | stucco | the same on two streets round a cut corner with a dome, café awning and tables |
+| GB_OldParisHouse_01 | Old plaster house with shutters | 6.2 x 11.2 x 21.6 | 822 | egg_white | wooden café front, shutters, tiled roof with one dormer, lamp on a bracket |
+| GB_ParisModernFlats_01 | Round-cornered white flats | 16.5 x 13.8 x 24.8 | 3,400 | porcelain | rounded corners, ribbon windows, long balconies, set-back top floor |
+
+## How a wall is made
+
+`Side.grid` in `facade_kit.py`. A wall with openings is upright strips between the windows and level bands over and under them, overlapping in one plane and one color, with the panes set back behind. A strip costs six triangles and a pane two, whatever the height; a wall cut round each window would cost about three times that.
+
+## Not done
+
+Other countries, damaged versions, and near versions to walk into. The far houses are not checked against the walk-in ones.

@@ -1,0 +1,99 @@
+"""The buildings of a city street and a main street, as shells (art/scripts/city_blocks.py, town_street.py, city_types.py, city_abroad.py;
+docs/assets/briefs/city-buildings.md).
+
+Plain data like catalog.py, which merges BUILD_BUILDINGS, ASSETS_BUILDINGS and PAINTS_BUILDINGS at its end. A row is: id, name, the last step of its
+type, search words, its main wall's swatch (WALLS: the one to change when copies of a building stand in a row) and the other paints it comes in.
+"""
+
+GLASS = "curtain_dark"                                                 # every window pane, and nothing else, on all of them
+BRICKS = ("Brown", "Tan", "Gray")
+BOARDS = ("White", "Blue", "Green", "Yellow", "Pink")
+STONES = ("White", "Gray", "Tan")
+TINTS = {"Red": "brick", "Brown": "fabric_brown", "Tan": "tan_uniform", "Gray": "office_grey", "White": "enamel_white", "Blue": "siding_blue",
+         "Green": "siding_green", "Yellow": "siding_yellow", "Pink": "pink", "Cream": "cream", "Dark": "office_dark", "Bronze": "dark_brown"}
+
+CITY = (
+    ("GB_Brownstone_01", "Brownstone rowhouse", "rowhouse", "brown stone stoop townhouse house home", "fabric_brown", ("Red", "Gray", "Cream")),
+    ("GB_Tenement_01", "Tenement with fire escape", "apartments", "walk-up flats brick shops home", "brick", ("Brown", "Tan", "Cream")),
+    ("GB_CastIronLoft_01", "Cast-iron loft", "loft", "warehouse columns water-tower", "cream", STONES),
+    ("GB_PrewarApartments_01", "Prewar apartment house", "apartments", "1920s flats brick water-tower home", "fabric_brown", ("Red", "Tan", "Gray")),
+    ("GB_SteppedTower_01", "Stepped tower", "tower", "1920s art-deco setback office skyscraper spire", "wallpaper", ("Gray", "Tan", "Brown")),
+    ("GB_WhiteBrickFlats_01", "White-brick apartment house", "apartments", "1960s flats balconies home", "porcelain", ("Tan", "Red", "Gray")),
+    ("GB_GlassSlab_01", "Glass office slab", "tower", "1950s modern office skyscraper curtain-wall", "office_dark", ("Bronze", "Gray", "White")),
+    ("GB_GlassFlats_01", "Glass apartment tower", "apartments", "modern condo flats balconies skyscraper home", "paint_white", ("Gray", "Dark")),
+    ("GB_CornerBank_01", "Stone corner bank", "bank", "columns classical money", "stucco", ("White", "Gray")),
+    ("GB_ParkingGarage_01", "Parking garage", "parking-garage", "cars deck ramp concrete", "horn_cream", ("Gray", "White")),
+)
+STREET = (
+    ("GB_Bakery_01", "Bakery", "bakery", "shop bread loaf awning", "cream", ("White", "Red", "Yellow")),
+    ("GB_HardwareStore_01", "Hardware store", "hardware-store", "shop tools hammer brick", "brick", BRICKS),
+    ("GB_Bookshop_01", "Bookshop", "bookshop", "shop books bay-window narrow", "flannel", BRICKS),
+    ("GB_CornerPharmacy_01", "Corner pharmacy", "pharmacy", "shop drugstore green-cross awning", "horn_cream", ("White", "Red", "Yellow")),
+    ("GB_Cinema_01", "Small-town cinema", "cinema", "movie theater marquee neon 1930s art-deco", "siding_yellow", ("White", "Green", "Pink")),
+    ("GB_TownBank_01", "Brick town bank", "bank", "columns clock money", "rust", BRICKS),
+    ("GB_PostOffice_01", "Post office", "post-office", "mail flag cupola civic", "brick", ("Tan", "White")),
+    ("GB_WhiteChurch_01", "White church with steeple", "church", "chapel spire belfry wood new-england", "enamel_white", ("Gray", "Yellow")),
+)
+HOUSES = (
+    ("GB_HouseCapeFar_01", "Cape Cod house, distant", "house", "cape-cod suburban home dormer", "siding_grey", BOARDS),
+    ("GB_HouseColonialFar_01", "Colonial house, distant", "house", "colonial suburban home two-story", "siding_yellow", ("White", "Blue", "Green")),
+    ("GB_HouseFoursquareFar_01", "Foursquare house, distant", "house", "foursquare suburban home porch two-story", "siding_green", ("White", "Blue", "Yellow")),
+    ("GB_HouseBungalowFar_01", "Bungalow, distant", "house", "bungalow craftsman suburban home porch", "siding_blue", ("White", "Green", "Yellow")),
+)
+NEW_YORK = (
+    ("GB_WedgeBlock_01", "Wedge-shaped office block", "office", "triangle corner brick water-tower 1900s", "brick", ("Tan", "Cream", "Gray")),
+    ("GB_NeedleTower_01", "Needle apartment tower", "tower", "modern thin skyscraper condo home", "siding_grey", ("White", "Dark", "Tan")),
+    ("GB_MidtownHotel_01", "Brick hotel with roof sign", "hotel", "1920s neon canopy water-tower", "log", ("Red", "Tan", "Gray")),
+)
+SAN_FRANCISCO = (
+    ("GB_PaintedItalianate_01", "Painted house with slanted bay", "house", "victorian italianate painted-lady home steps", "siding_blue", ("White", "Green", "Yellow", "Pink")),
+    ("GB_PaintedQueenAnne_01", "Painted house with gable", "house", "victorian queen-anne painted-lady home steps", "siding_yellow", ("White", "Blue", "Green", "Pink")),
+    ("GB_StickHouse_01", "Painted house with square bay", "house", "victorian stick painted-lady home garage", "siding_green", ("White", "Blue", "Yellow", "Pink")),
+    ("GB_BayFlats_01", "Corner flats with bay windows", "apartments", "flats store edwardian home", "stucco", ("White", "Blue", "Yellow")),
+    ("GB_StuccoRowHouse_01", "Stucco row house over a garage", "house", "1930s tile home balcony", "pink", ("White", "Blue", "Green", "Yellow")),
+    ("GB_FoldedTower_01", "Folded-front office tower", "tower", "1960s office skyscraper bay-window", "laminate", STONES),
+)
+LAS_VEGAS = (
+    ("GB_CasinoCrescent_01", "Curved casino resort", "casino", "hotel resort strip gambling skyscraper", "label_white", ("Tan", "Gray", "Pink")),
+    ("GB_CasinoTriTower_01", "Three-winged casino hotel", "casino", "1990s hotel resort strip gambling skyscraper", "wallpaper", ("White", "Pink", "Tan")),
+    ("GB_NeonCasino_01", "Downtown neon casino", "casino", "gambling lights old neon sign", "flannel", ("Dark", "Tan")),
+    ("GB_DesertMotel_01", "Desert motel with sign", "motel", "1950s roadside googie neon hotel", "tile_blue", ("White", "Pink", "Yellow")),
+    ("GB_WeddingChapel_01", "Roadside wedding chapel", "chapel", "church heart neon belfry", "label_white", ("Pink", "Blue")),
+    ("GB_StripSign_01", "Casino pylon sign", "sign", "strip neon screen billboard", "gold", ("White", "Dark")),
+)
+TOKYO = (
+    ("GB_PencilBuilding_01", "Pencil building with blade signs", "office", "narrow signs bars neon", "office_grey", ("White", "Tan", "Dark")),
+    ("GB_TokyoArcade_01", "Station-front building of shops and restaurants", "arcade", "signs screen neon shops restaurants", "porcelain", ("Gray", "Dark")),
+    ("GB_MansionFlats_01", "Tiled apartment block with long balconies", "apartments", "flats mansion home balcony", "egg_brown", ("White", "Gray", "Tan")),
+    ("GB_CornerKonbini_01", "Convenience store with flats above", "convenience-store", "konbini shop vending-machine apartments home", "siding_grey", ("White", "Tan", "Brown")),
+    ("GB_WoodenShophouse_01", "Wooden shophouse with tiled roof", "shophouse", "traditional machiya lattice noren lantern shop", "fabric_brown", ("Dark", "Tan")),
+    ("GB_TokyoOffice_01", "Office tower with helipad", "tower", "modern office skyscraper", "linen", ("Gray", "Dark", "Tan")),
+)
+LONDON = (
+    ("GB_GeorgianTerrace_01", "Georgian terrace house", "terrace", "townhouse 1790s brick home railings", "tan_uniform", ("Brown", "Red", "Gray")),
+    ("GB_StuccoTerrace_01", "White stucco terrace house", "terrace", "townhouse 1850s porch columns home railings", "label_white", ("Cream", "Pink", "Blue")),
+    ("GB_VictorianTerrace_01", "Victorian terrace house", "terrace", "1880s bay-window brick home", "brick", ("Brown", "Tan")),
+    ("GB_CornerPub_01", "Corner pub", "pub", "bar tavern victorian flowers sign", "fabric_red", ("Brown", "Tan", "White")),
+    ("GB_LondonMansionBlock_01", "Red-brick mansion block", "apartments", "1900s flats gables home", "flannel", ("Brown", "Tan")),
+    ("GB_LondonGlassTower_01", "Leaning glass office tower", "tower", "modern office skyscraper bracing", "paint_white", ("Gray", "Dark")),
+)
+PARIS = (
+    ("GB_HaussmannBlock_01", "Stone apartment house with zinc roof", "apartments", "haussmann 1860s flats shops balcony mansard home", "stucco", ("White", "Cream", "Gray")),
+    ("GB_HaussmannCorner_01", "Corner apartment house with dome and café", "apartments", "haussmann 1860s cafe flats balcony mansard home", "stucco", ("White", "Cream", "Gray")),
+    ("GB_OldParisHouse_01", "Old plaster house with shutters", "house", "1700s narrow shop home chimneys", "egg_white", ("Cream", "Pink", "Yellow")),
+    ("GB_ParisModernFlats_01", "Round-cornered white flats", "apartments", "1930s art-deco streamline balcony home", "porcelain", ("Cream", "Tan", "Gray")),
+)
+PLACES = (("city", "city usa", CITY), ("main-street", "town main-street usa", STREET), ("town", "town lod background usa", HOUSES),
+          ("new-york", "city new-york usa", NEW_YORK), ("san-francisco", "city san-francisco usa", SAN_FRANCISCO),
+          ("las-vegas", "city las-vegas usa desert", LAS_VEGAS), ("tokyo", "city tokyo japan asia", TOKYO), ("london", "city london england europe", LONDON),
+          ("paris", "city paris france europe", PARIS))
+
+ASSETS_BUILDINGS = {aid: {"name": name, "type": f"building/{place}/{kind}", "tags": f"new building exterior shell {where} {words}", "group": None}
+                    for place, where, rows in PLACES for aid, name, kind, words, _, _ in rows}
+WALLS = {aid: wall for _, _, rows in PLACES for aid, _, _, _, wall, _ in rows}
+PAINTS_BUILDINGS = {aid: {"base": "As built", "parts": {"Walls": wall, **({"Windows": GLASS} if aid != "GB_StripSign_01" else {})},
+                          "presets": {tint: {"set": {"Walls": TINTS[tint]}} for tint in tints if TINTS[tint] != wall}}
+                    for _, _, rows in PLACES for aid, _, _, _, wall, tints in rows}
+BUILD_BUILDINGS = {script: {"script": f"{script}.py", "ids": [row[0] for rows in groups for row in rows]}
+                   for script, groups in (("city_blocks", (CITY,)), ("town_street", (STREET, HOUSES)),
+                                          ("city_types", (NEW_YORK, SAN_FRANCISCO, LAS_VEGAS)), ("city_abroad", (TOKYO, LONDON, PARIS)))}
