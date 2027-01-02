@@ -172,16 +172,16 @@ def picture_back(p, ground, colour, outline):
     _paint(p, ground, colour, [Vector((x, 0, z)) for x, z in outline], Vector((0, 1, 0)))
 
 
-def picture_front(p, ground, colour, outline):
-    """The same on walls that face forward; outline = corners (x, z)."""
-    _paint(p, ground, colour, [Vector((x, 0, z)) for x, z in outline], Vector((0, -1, 0)))
+def picture_front(p, ground, colour, outline, least=0.5):
+    """The same on walls that face forward; outline = corners (x, z). least = how squarely they must face it: low for a sloping nose."""
+    _paint(p, ground, colour, [Vector((x, 0, z)) for x, z in outline], Vector((0, -1, 0)), least=least)
 
 
-def _paint(p, ground, colour, corners, facing, outer=False):
+def _paint(p, ground, colour, corners, facing, outer=False, least=0.5):
     middle = sum(corners, Vector()) / len(corners)
     base, mark = p._bm(ground), p._bm(colour)
     base.normal_update()
-    faces = [f for f in base.faces if f.normal.dot(facing) > 0.5 and not (outer and f.calc_center_median().dot(facing) < 0)]
+    faces = [f for f in base.faces if f.normal.dot(facing) > least and not (outer and f.calc_center_median().dot(facing) < 0)]
     for at, to in zip(corners, [*corners[1:], corners[0]]):
         way = (to - at).cross(facing)
         faces = _clip(base, faces, at, way if (middle - at).dot(way) > 0 else -way)
