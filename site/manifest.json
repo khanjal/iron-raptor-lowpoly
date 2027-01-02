@@ -228222,11 +228222,11 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 1500,
+   "triangles": 1632,
    "size": [
     0.66,
     1.082,
-    1.814
+    1.811
    ],
    "glb": "models/GV_CruiserBike_01.glb",
    "thumb": "thumbs/GV_CruiserBike_01.png",
@@ -228363,7 +228363,7 @@
    "interactions": "models/GV_CruiserBike_01.interactions.json",
    "paintable": [
     {
-     "part": "Frame, tank and chain guard",
+     "part": "Frame and chain guard",
      "swatch": 13,
      "hex": "#B8443B"
     }
@@ -228686,7 +228686,7 @@
    "triangles": 696,
    "size": [
     0.57,
-    1.097,
+    1.09,
     1.24
    ],
    "glb": "models/GV_HoverScooter_01.glb",

@@ -15,10 +15,12 @@ import fresh_lib as lib
 import rides
 from era_shapes import CHROME
 from fresh_lib import Prop, block, chamfered, lathe, prism, rod, skin, sweep
-from rides import BLACK, DARK, FOOT, GRIP, HIP, LAMP, RED, REAR, SIDES, STEEL, TYRE, along, leaning, letter, mirrored, mudguard, spin
+from rides import BLACK, DARK, FOOT, GRIP, HIP, LAMP, RED, REAR, SIDES, STEEL, TYRE, along, leaning, letter, mirrored, spin
 
 WALL, CREAM, REFLECTOR = "paint_white", "enamel_cream", "book_red"
+LAMP_AT = 0.717                          # m, the height of the headlight
 SHELL, CYAN, VIOLET = "alien_dark", "glow_cyan", "alien_violet"
+FENDER_LIP, TANK = 0.342, 0.028          # m: how far from the axle a fender ends; half the width of the tank
 
 PIECES, piece = lib.registry()
 
@@ -27,15 +29,33 @@ PIECES, piece = lib.registry()
 def balloon_wheel(p, at, radius, n=16, spokes=8):
     """A fat tire with a white wall on a bright rim: 26 x 2.125 inches."""
     x, y, z = at
-    section = ((0.0, 0.0), (0.027, 0.018), (0.019, 0.054), (-0.019, 0.054), (-0.027, 0.018))
-    colours = (TYRE, WALL, CHROME, WALL, TYRE)
+    section = ((0.0, 0.0), (0.027, 0.018), (0.021, 0.050), (0.0, 0.072), (-0.021, 0.050), (-0.027, 0.018))
+    colours = (TYRE, WALL, CHROME, CHROME, WALL, TYRE)
     rings = [rides.circle_at(x + dx, (y, z), radius - drop, n) for dx, drop in section]
     inlay.shell(p, rings + rings[:1], lambda band, k: colours[band])
     for k in range(spokes):
         a = 2 * pi * (k + 0.5) / spokes
         side = 0.024 * (1 if k % 2 else -1)
-        rod(p, STEEL, (x + side, y + 0.014 * cos(a), z + 0.014 * sin(a)), (x, y + (radius - 0.050) * cos(a), z + (radius - 0.050) * sin(a)), 0.0028, n=3)
+        rod(p, STEEL, (x + side, y + 0.014 * cos(a), z + 0.014 * sin(a)), (x, y + (radius - 0.068) * cos(a), z + (radius - 0.068) * sin(a)), 0.0028, n=3)
     lathe(p, CHROME, [(x - 0.032, 0.022), (x + 0.032, 0.022)], centre=(y, z), axis="x", n=4)
+
+
+def _fender(p, centre, start, end, steps=6):
+    """A deep fender with sides down to the tire, from one angle to another (degrees, 0 behind the axle and 90 above it)."""
+    y, z = centre
+    profile = ((-0.042, FENDER_LIP), (-0.041, 0.364), (-0.022, 0.379), (0.022, 0.379), (0.041, 0.364), (0.042, FENDER_LIP))
+    angles = [radians(start + (end - start) * k / steps) for k in range(steps + 1)]
+    skin(p, CHROME, [[(x, y + r * cos(a), z + r * sin(a)) for x, r in profile] for a in angles])
+
+
+def _tank(p):
+    """The tank between the two long tubes, a pale dart in the paint of each side."""
+    outline = lib.counter_clockwise([(-0.292, 0.846), (-0.130, 0.843), (0.040, 0.800), (0.130, 0.752), (0.110, 0.634), (0.010, 0.686), (-0.170, 0.748), (-0.322, 0.770)])
+    dart = lib.counter_clockwise([(-0.258, 0.822), (-0.130, 0.816), (0.062, 0.745), (-0.130, 0.776), (-0.262, 0.796)])
+    inlay.shell(p, [[(x, *q) for q in outline] for x in (-TANK, TANK)], lambda band, k: RED)
+    for s in SIDES:
+        face, mark = ([(s * y, z) for y, z in line][::s] for line in (outline, dart))
+        inlay.inlay(p, RED, face, inlay.plane((s * TANK, 0.0, 0.0), (0.0, s, 0.0), (0.0, 0.0, 1.0)), [(CREAM, mark)])
 
 
 def _cruiser_frame(p, bottom, seat_top, rear):
@@ -49,13 +69,10 @@ def _cruiser_frame(p, bottom, seat_top, rear):
     rod(p, RED, bottom, seat_top, 0.0165, n=5)
     lathe(p, RED, [(-0.062, 0.027), (0.055, 0.027)], centre=bottom[1:], axis="x", n=6)
     for s in SIDES:
-        sweep(p, RED, [(s * 0.006, 0.172, 0.592), (s * 0.050, 0.300, 0.510), (s * 0.052, *rear)], 0.0095, n=3)
-        rod(p, RED, (s * 0.030, bottom[1], bottom[2]), (s * 0.052, *rear), 0.0095, n=3)
+        sweep(p, RED, [(s * 0.010, 0.172, 0.592), (s * 0.057, 0.245, 0.545), (s * 0.056, *rear)], 0.0095, n=3)
+        rod(p, RED, (s * 0.030, bottom[1], bottom[2]), (s * 0.055, *rear), 0.0095, n=3)
     lathe(p, DARK, [(-0.066, 0.010), (0.066, 0.010)], centre=rear, axis="x", n=4)
-    tank = [(-0.292, 0.846), (-0.130, 0.843), (0.040, 0.800), (0.130, 0.752), (0.110, 0.634), (0.010, 0.686), (-0.170, 0.748), (-0.322, 0.770)]
-    prism(p, RED, tank, -0.028, 0.028, plane="x")
-    for s in SIDES:                                                          # a pale dart along the tank
-        prism(p, CREAM, [(-0.258, 0.822), (-0.130, 0.816), (0.062, 0.745), (-0.130, 0.776), (-0.262, 0.796)], s * 0.027 - 0.003, s * 0.027 + 0.003, plane="x")
+    _tank(p)
 
 
 def _cruiser_drive(p, bottom, rear):
@@ -81,16 +98,16 @@ def _cruiser_front(p, pivot, axis, axle):
     """What turns with the handlebar: fork with its truss rods, fender with the lamp on it, stem and the wide bar."""
     crown, top = along(pivot, axis, -0.118), along(pivot, axis, 0.150)
     rod(p, CHROME, crown, top, 0.0140, n=5)
-    block(p, RED, (-0.060, crown[1] - 0.017, crown[2] - 0.016), (0.060, crown[1] + 0.017, crown[2] + 0.012))
+    block(p, RED, (-0.071, crown[1] - 0.017, crown[2] - 0.016), (0.071, crown[1] + 0.017, crown[2] + 0.012))
     for s in SIDES:
-        sweep(p, RED, [(s * 0.050, crown[1], crown[2]), (s * 0.051, -0.478, 0.450), (s * 0.052, *axle)], [0.0135, 0.0120, 0.0095], n=4)
-        sweep(p, CHROME, [(s * 0.046, crown[1] - 0.008, crown[2] + 0.008), (s * 0.052, crown[1] - 0.070, crown[2] - 0.045), (s * 0.057, *axle)], 0.0045, n=3)
-        rod(p, CHROME, (s * 0.052, *axle), (s * 0.034, axle[0] + 0.368 * cos(0.30), axle[1] - 0.368 * sin(0.30)), 0.0045, n=3)
-    lathe(p, DARK, [(-0.064, 0.010), (0.064, 0.010)], centre=axle, axis="x", n=4)
-    mudguard(p, CHROME, axle, 0.368, 0.040, -22, 142, 6)
+        sweep(p, RED, [(s * 0.060, crown[1], crown[2]), (s * 0.060, -0.478, 0.450), (s * 0.060, *axle)], [0.0135, 0.0120, 0.0095], n=4)
+        sweep(p, CHROME, [(s * 0.056, crown[1] - 0.008, crown[2] + 0.008), (s * 0.061, crown[1] - 0.070, crown[2] - 0.045), (s * 0.066, *axle)], 0.0045, n=3)
+        rod(p, CHROME, (s * 0.060, *axle), (s * 0.043, axle[0] + 0.348 * cos(0.30), axle[1] - 0.348 * sin(0.30)), 0.0045, n=3)
+    lathe(p, DARK, [(-0.072, 0.010), (0.072, 0.010)], centre=axle, axis="x", n=4)
+    _fender(p, axle, -22, 142)
     rod(p, RED, crown, (0.0, axle[0] + 0.370 * cos(1.17), axle[1] + 0.370 * sin(1.17)), 0.010, n=3)
-    lathe(p, CHROME, [(-0.690, 0.041), (-0.655, 0.044), (-0.500, 0.010)], centre=(0.0, 0.734), axis="y", n=7)
-    lathe(p, LAMP, [(-0.698, 0.028), (-0.688, 0.036)], centre=(0.0, 0.734), axis="y", n=7)
+    lathe(p, CHROME, [(-0.690, 0.041), (-0.655, 0.044), (-0.500, 0.010)], centre=(0.0, LAMP_AT), axis="y", n=7)
+    lathe(p, LAMP, [(-0.698, 0.028), (-0.688, 0.036)], centre=(0.0, LAMP_AT), axis="y", n=7)
     bar = [(0.312, -0.054, 1.056), (0.214, -0.126, 1.066), (0.130, -0.238, 1.056), (0.040, -0.262, 0.996), (0.0, top[1], top[2] - 0.004)]
     sweep(p, CHROME, mirrored(bar), 0.0125, n=4)
     for s in SIDES:
@@ -108,12 +125,12 @@ def cruiser_bike():
     rod(p, RED, along(pivot, axis, -0.100), along(pivot, axis, 0.045), 0.0225, n=5)
     _cruiser_drive(p, bottom, rear)
     _cruiser_saddle(p, seat_top)
-    mudguard(p, CHROME, rear, 0.368, 0.040, -12, 168, 6)
+    _fender(p, rear, -12, 168)
     rod(p, RED, (0.0, 0.176, 0.604), (0.0, 0.250, 0.566), 0.010, n=3)
     for s in SIDES:
-        rod(p, CHROME, (s * 0.056, *rear), (s * 0.038, rear[0] + 0.366 * cos(0.1), rear[1] + 0.366 * sin(0.1)), 0.0045, n=3)
-    lathe(p, CHROME, [(0.885, 0.030), (0.915, 0.031)], centre=(0.0, 0.475), axis="y", n=5)
-    lathe(p, REFLECTOR, [(0.912, 0.024), (0.921, 0.021)], centre=(0.0, 0.475), axis="y", n=5)
+        rod(p, CHROME, (s * 0.060, *rear), (s * 0.043, rear[0] + 0.348 * cos(0.1), rear[1] + 0.348 * sin(0.1)), 0.0045, n=3)
+    lathe(p, CHROME, [(0.880, 0.045), (0.915, 0.047)], centre=(0.0, 0.475), axis="y", n=8)
+    lathe(p, REFLECTOR, [(0.912, 0.041), (0.921, 0.036)], centre=(0.0, 0.475), axis="y", n=8)
     with rides.steering(p, pivot, axis, 40.0):
         _cruiser_front(p, pivot, axis, front)
     for role, at, on in (("Wheel_Front", front, "Steering"), ("Wheel_Rear", rear, None)):
@@ -136,8 +153,8 @@ BOARD = 0.200                         # m, the top of the board
 
 def hover_pad(p, y):
     """A flat lift pad under the board, lit below."""
-    lathe(p, DARK, [(0.108, 0.066), (0.118, 0.078), (0.146, 0.078)], centre=(0.0, y), n=12)
-    lathe(p, CYAN, [(0.103, 0.050), (0.112, 0.056)], centre=(0.0, y), n=12)
+    lathe(p, DARK, [(0.117, 0.072), (0.126, 0.078), (0.146, 0.078)], centre=(0.0, y), n=12)
+    lathe(p, CYAN, [(0.110, 0.056), (0.120, 0.062)], centre=(0.0, y), n=12)
 
 
 @piece("HoverScooter")

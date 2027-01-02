@@ -1245,4 +1245,4 @@ Checked with `tests/test_city_buildings.py` (sizes, holes, hidden and doubled pa
 
 `GV_CruiserBike_01` and `GV_HoverScooter_01` (`art/scripts/era_rides.py`, group `era_rides`, `tools/catalog_rides.py`, brief `docs/assets/briefs/rides.md`, "Other times"); the site goes to 2,332. Asked for by the game whose street has a 1950s and a neon version: they stand in for the city bike and the electric scooter, so a rider's hands, hips and feet are in the same places (`tests/test_rides.py`, `test_a_rider_fits_what_stands_in`). The bike's pedals and crank arms are now functions of `rides.py` that both bikes use; the city bike's GLB did not change by a byte.
 
-The hover scooter's origin is on the ground although nothing touches it there: its lowest part is 10 cm up. No far versions: the game makes its own. **Not checked:** with a rider on them, in the game, FBX, or another engine.
+The hover scooter's origin is on the ground although nothing touches it there: its lowest part is 11 cm up. No far versions: the game makes its own. **Not checked:** with a rider on them, in the game, FBX, or another engine.

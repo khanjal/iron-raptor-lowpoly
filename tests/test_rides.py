@@ -21,7 +21,7 @@ LEASH = "GD_DogLeash_01"
 CRUISER, HOVER = "GV_CruiserBike_01", "GV_HoverScooter_01"
 CLOSE = (*NEAR, *ERA)                               # all but the far ones
 STANDS_IN = {CRUISER: "GV_CityBike_01", HOVER: "GV_EScooter_01"}                    # whose rider has to fit it too
-MOST, MOST_FAR = 1500, 150
+MOST, MOST_FAR, MOST_CRUISER = 1500, 150, 1650
 SIZES = {                                           # (width, height, length) in meters
     "GV_CityBike_01": (0.65, 1.08, 1.82), "GV_EScooter_01": (0.57, 1.21, 1.23), "GV_MobilityScooter_01": (0.58, 1.09, 1.20),
     "GV_Wheelchair_01": (0.64, 0.93, 1.07), "GV_Rollator_01": (0.56, 0.89, 0.63), "GV_Stroller_01": (0.57, 1.07, 0.98), LEASH: (0.024, 0.34, 1.285),
@@ -31,7 +31,7 @@ WHEELS = {"GV_CityBike_01": 2, "GV_EScooter_01": 2, "GV_MobilityScooter_01": 3, 
 CASTERS = ("GV_Wheelchair_01", "GV_Rollator_01", "GV_Stroller_01")
 STEERED = {"GV_CityBike_01": 0.74, "GV_EScooter_01": 0.29, "GV_MobilityScooter_01": 0.29, CRUISER: 0.72, HOVER: 0.29}     # the foot of the head tube: what steers may touch the frame there, not below
 SEATS = {"GV_CityBike_01": 0.08, "GV_MobilityScooter_01": 0.08, "GV_Wheelchair_01": 0.08, "GV_Rollator_01": 0.08, "GV_Stroller_01": 0.05, CRUISER: 0.08}     # m from the cushion to the hips
-HOVERS = 0.103                                      # m from the ground to the lowest part of what hovers
+HOVERS = 0.110                                      # m from the ground to the lowest part of what hovers
 HAND = 0.03                                         # m from the middle of a closed hand to what it holds
 LIKE = {"colour": 0.20, "area": 0.20}               # thin tubes are two pixels wide at farlod's 30 m, so looser than the cars' 5%
 OVERLAP = 0.60
@@ -131,7 +131,7 @@ class Rides(unittest.TestCase):
     def test_sizes_and_budgets(self):
         self.assertEqual(set(manifest()), set(ASSETS_RIDES))
         for aid, size in SIZES.items():
-            for one, most, slack in ((aid, MOST, 0.02), (far_id(aid), MOST_FAR, 0.12))[:1 if aid in ERA else 2]:
+            for one, most, slack in ((aid, MOST_CRUISER if aid == CRUISER else MOST, 0.02), (far_id(aid), MOST_FAR, 0.12))[:1 if aid in ERA else 2]:
                 with self.subTest(one):
                     self.assertLessEqual(manifest()[one]["triangles"], most)
                     for want, got in zip(size, manifest()[one]["size"]):

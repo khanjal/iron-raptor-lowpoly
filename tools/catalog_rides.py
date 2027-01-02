@@ -25,9 +25,9 @@ NEAR = {
 
 ERA = {
     "GV_CruiserBike_01": _row("Cruiser bike, 1950s", "vehicles/cycle/bicycle", "1950s fifties retro classic bicycle bike cycle balloon tires tank chrome cruiser two-wheeler")
-    | {"group": "bicycle-1950s"},
+    | {"group": None},
     "GV_HoverScooter_01": _row("Hover scooter, neon future", "vehicles/cycle/e-scooter", "future futuristic neon cyberpunk sci-fi hover scooter stand-up board")
-    | {"group": "e-scooter-future"},
+    | {"group": None},
 }
 
 
@@ -59,7 +59,7 @@ _NEAR_PAINTS = {
     "GD_DogLeash_01": _paint("Webbing", "Red", RED, Blue=BLUE, Black=BLACK, Green=GREEN, Teal=TEAL),
 }
 _ERA_PAINTS = {
-    "GV_CruiserBike_01": _paint("Frame, tank and chain guard", "Red", RED, Green=GREEN, Blue=BLUE, Black=BLACK, Teal=TEAL),
+    "GV_CruiserBike_01": _paint("Frame and chain guard", "Red", RED, Green=GREEN, Blue=BLUE, Black=BLACK, Teal=TEAL),
     "GV_HoverScooter_01": _paint("Board and stem", "Violet", VIOLET, Orange=ORANGE, Teal=TEAL, White=WHITE, Black=BLACK),
 }
 PAINTS_RIDES = {**_NEAR_PAINTS, **_ERA_PAINTS, **{far_id(aid): paint for aid, paint in _NEAR_PAINTS.items()}}
