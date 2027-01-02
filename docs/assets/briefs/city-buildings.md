@@ -1,6 +1,6 @@
 # The buildings of a city street
 
-Sixty-four buildings as shells, to stand in rows outside a window: ordinary city blocks, a small town's main street, and what makes a place read as New York, San Francisco, Las Vegas, Chicago, Tokyo, London or Paris. Scripts: `art/scripts/city_blocks.py`, `town_street.py`, `city_types.py`, `city_chicago.py`, `city_abroad.py`, with the walls made by `facade_kit.py`. Chicago's elevated railway is in `elevated.md`. Catalog: `tools/catalog_buildings.py`. Checks: `tests/test_city_buildings.py`.
+Eighty-two buildings as shells, to stand in rows outside a window: ordinary city blocks, a small town's main street, and what makes a place read as New York, San Francisco, Las Vegas, Chicago, Tokyo, London or Paris. Scripts: `art/scripts/city_blocks.py`, `town_street.py`, `city_types.py`, `city_chicago.py`, `city_abroad.py`, `ny_squares.py`, `ny_park_midtown.py`, with the walls made by `facade_kit.py` and `landmark_kit.py`. Chicago's elevated railway is in `elevated.md`. Catalog: `tools/catalog_buildings.py`. Checks: `tests/test_city_buildings.py`.
 
 The library already has buildings to walk through (houses, a diner, a school, a hospital, a glass tower of 186,000 triangles). They are too heavy to stand by the dozen, so none of these has an inside. The four `Far` houses are new, lighter houses of the same kinds as the Cape Cod, colonial, foursquare and bungalow, not copies held to their outlines.
 
@@ -14,7 +14,7 @@ The library already has buildings to walk through (houses, a diner, a school, a 
 - The main wall is one swatch (the table's "Main wall"; `WALLS` in the catalog), so copies in a row can be given other colors. The browser's paints do the same.
 - All sides are finished. A house that stands in a row has blank side walls where its neighbours join.
 - Triangles: up to 3,500 for a building seen from a distance; up to 5,000 for those a player stands across the street from (the main streets, the town, Las Vegas and the Paris corner with the café), and for three of Chicago's towers (round, bundled, clock), of which a skyline has one each. On the bundled and the braced tower a pane stands for two floors or more. Nothing round is under 10 cm apart from rails and wires.
-- Each is a *kind* of building, designed here, with no real hotel, shop, company or sign. In Chicago the owner also wanted ones that can be recognised: `GB_RoundTower_01`, `GB_BundledTower_01` and `GB_BracedTower_01` follow Marina City, the Willis Tower and the former John Hancock Center in outline and size, `GB_TerracottaOffice_01`, `GB_ClockTowerOffice_01` and `GB_GrandTheater_01` freely follow the Reliance and Wrigley buildings and the Chicago Theatre. None carries a real name. The only words are STAGE, HOTEL, CASINO, SLOTS, MOTEL, CINEMA, a parking P and the H of a landing pad; the Tokyo signs are bars and squares.
+- Each is a *kind* of building, designed here, with no real hotel, shop, company or sign. In Chicago the owner also wanted ones that can be recognised: `GB_RoundTower_01`, `GB_BundledTower_01` and `GB_BracedTower_01` follow Marina City, the Willis Tower and the former John Hancock Center in outline and size, `GB_TerracottaOffice_01`, `GB_ClockTowerOffice_01` and `GB_GrandTheater_01` freely follow the Reliance and Wrigley buildings and the Chicago Theatre. The eighteen New York buildings at real corners follow one real building each in outline and size (`new-york-corners.md`). None carries a real name. The only words are STAGE, HOTEL, CASINO, SLOTS, MOTEL, CINEMA, a parking P and the H of a landing pad; the Tokyo signs are bars and squares.
 - Lamps, tubes and lit signs are the glowing swatches.
 
 ## What the real ones are like
@@ -82,6 +82,29 @@ Sizes and triangles are those of the built model, with stoops, balconies and sig
 | GB_WedgeBlock_01 | Wedge-shaped office block | 24.7 x 32.8 x 47.6 | 2,416 | brick | three-cornered plan with a blunt nose, paired windows, deep cornice, roof tank |
 | GB_NeedleTower_01 | Needle apartment tower | 22.1 x 20.1 x 215.4 | 3,432 | siding_grey | cut-cornered shaft that steps in twice, copper fins, open lantern, aerial |
 | GB_MidtownHotel_01 | Brick hotel with roof sign | 27.8 x 24.2 x 57.4 | 2,800 | log | two wings round a light court, stone base, lit canopy, word HOTEL on a roof frame |
+
+### New York, at real corners
+
+| Id | What | Width x depth x height (m) | Triangles | Main wall | Parts |
+|---|---|---|---|---|---|
+| GB_SignTower_01 | Thin tower of lit screens | 18.6 x 44.5 x 127.0 | 1,058 | office_dark | thin slab on a narrow lot, screens one over the other on its narrow front, glass long sides, higher part at the back, pole with a ball |
+| GB_GlobeTower_01 | Stepped tower with clock and globe | 62.0 x 67.0 x 139.0 | 2,529 | laminate | five steps on each side, a clock on all four faces, glass globe on top, theater wing behind, marquee |
+| GB_AtriumHotel_01 | Concrete hotel with bridge-like top | 63.9 x 133.8 x 174.9 | 2,484 | concrete | two thin wings tied by deep beams, glass court between them, round room on the roof, one broad screen, low block behind |
+| GB_ProwTower_01 | Blue glass tower with spire | 55.5 x 57.8 x 223.0 | 2,051 | fabric_blue | pointed glass prow, green glass wing, screens on the base, spire on three legs |
+| GB_FlatironOffice_01 | Three-cornered office building | 31.3 x 60.7 x 89.0 | 2,564 | stucco | wedge with a rounded prow, stone base, three shallow canted bays on each long side, paired windows, deep cornice, one-storey shop at the point |
+| GB_MarbleClockTower_01 | Marble clock tower | 25.5 x 28.5 x 213.0 | 2,420 | porcelain | slim marble shaft, windows in threes, clock on each face, arcade, steep pyramid with small dormers, gold lantern |
+| GB_SteppedBlock_01 | Massive stepped stone block | 60.6 x 130.6 x 141.0 | 2,022 | linen | broad block with cut corners and four steps, high vaulted doorway in each corner |
+| GB_WideAvenueBlock_01 | Wide avenue office block | 63.6 x 63.6 x 69.7 | 2,670 | laminate | stone base with two-storey windows, plain shaft, arched top floor, deep cornice, light court open to the back |
+| GB_TwinTowerFlats_01 | Twin-towered apartment house | 63.0 x 48.8 x 122.0 | 3,438 | wallpaper | stone foot, court open to the back, three terraces, two towers with round temples and copper lanterns, roof tank |
+| GB_GabledFlats_01 | Gabled apartment house round a court | 62.6 x 62.6 x 53.0 | 2,234 | tan_uniform | closed court, archway for carriages, stone bands, twelve gables, sixteen dormers, steep slate roof, chimneys |
+| GB_CurvedBalconyFlats_01 | White flats with curved balconies | 45.8 x 53.8 x 109.0 | 2,843 | porcelain | corner as one wide curve with a balcony at every floor, plain tower set back on top |
+| GB_LimestoneNeedle_01 | Slim limestone apartment tower | 23.5 x 62.7 x 291.5 | 2,828 | linen | slim shaft that narrows twice, two-stage crown, lower stepped house in front on the park |
+| GB_TwinGlassTowers_01 | Twin glass towers on one base | 144.5 x 92.5 x 229.0 | 3,387 | office_dark | base with a hollow curved front, two towers with slanted plans in two stages, lit glass lanterns |
+| GB_WhiteSteppedTower_01 | White stepped office tower | 41.8 x 52.8 x 125.4 | 3,030 | porcelain | stone foot with a red band, white shaft, seven even steps on three sides, back almost straight |
+| GB_CountingHouses_01 | Row of brick counting houses | 41.6 x 15.8 x 20.6 | 1,524 | brick | six houses in a row, iron shopfronts with a door each, three floors of sash windows, one steep roof with chimneys and dormers |
+| GB_ArtDecoGiant_01 | Giant stone tower with silver mast | 130.0 x 57.8 x 443.2 | 3,462 | linen | five-storey base, four shoulders, shaft of unbroken piers, stepped top, winged mast, aerial |
+| GB_ArtDecoSpire_01 | Steel-crowned tower with needle | 61.8 x 57.2 x 319.0 | 3,486 | enamel_white | dark stone foot, three steps, striped corners, eagles, seven arches with triangular windows on each face, needle |
+| GB_FacetedTower_01 | Faceted glass tower with spire | 74.5 x 60.9 x 365.8 | 2,152 | siding_blue | glass base, two joined towers whose corners are sliced by long slanting planes, roof at two heights, spire |
 
 ### San Francisco
 

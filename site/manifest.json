@@ -42044,6 +42044,389 @@
    ]
   },
   {
+   "id": "GB_CurvedBalconyFlats_01",
+   "name": "White flats with curved balconies",
+   "type": "building/new-york/apartments",
+   "tags": [
+    "1960s",
+    "as-built",
+    "building",
+    "central-park",
+    "city",
+    "corner",
+    "cream",
+    "exterior",
+    "gray",
+    "grey",
+    "home",
+    "landmark",
+    "modern",
+    "new",
+    "new-york",
+    "shell",
+    "tan",
+    "usa"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2843,
+   "size": [
+    45.75,
+    109.0,
+    53.75
+   ],
+   "glb": "models/GB_CurvedBalconyFlats_01.glb",
+   "thumb": "thumbs/GB_CurvedBalconyFlats_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 59,
+     "hex": "#EDEDE8"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#EDEDE8",
+     "swap": {}
+    },
+    {
+     "name": "Cream",
+     "hex": "#E9DCC0",
+     "swap": {
+      "59": "#E9DCC0"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "59": "#B79A6A"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "59": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_GabledFlats_01",
+   "name": "Gabled apartment house round a court",
+   "type": "building/new-york/apartments",
+   "tags": [
+    "1880s",
+    "as-built",
+    "building",
+    "central-park",
+    "chateau",
+    "city",
+    "cream",
+    "dormers",
+    "exterior",
+    "gray",
+    "grey",
+    "home",
+    "landmark",
+    "new",
+    "new-york",
+    "red",
+    "shell",
+    "slate",
+    "usa"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2234,
+   "size": [
+    62.6,
+    53.0,
+    62.6
+   ],
+   "glb": "models/GB_GabledFlats_01.glb",
+   "thumb": "thumbs/GB_GabledFlats_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 21,
+     "hex": "#B79A6A"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#B79A6A",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#A8553F",
+     "swap": {
+      "21": "#A8553F"
+     }
+    },
+    {
+     "name": "Cream",
+     "hex": "#E9DCC0",
+     "swap": {
+      "21": "#E9DCC0"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "21": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_LimestoneNeedle_01",
+   "name": "Slim limestone apartment tower",
+   "type": "building/new-york/apartments",
+   "tags": [
+    "2010s",
+    "as-built",
+    "building",
+    "central-park",
+    "city",
+    "condo",
+    "exterior",
+    "gray",
+    "grey",
+    "home",
+    "landmark",
+    "new",
+    "new-york",
+    "shell",
+    "skyscraper",
+    "tan",
+    "thin",
+    "usa",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2828,
+   "size": [
+    23.5,
+    291.5,
+    62.7
+   ],
+   "glb": "models/GB_LimestoneNeedle_01.glb",
+   "thumb": "thumbs/GB_LimestoneNeedle_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 62,
+     "hex": "#E6DFCF"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#E6DFCF",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "62": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "62": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "62": "#B79A6A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_TwinTowerFlats_01",
+   "name": "Twin-towered apartment house",
+   "type": "building/new-york/apartments",
+   "tags": [
+    "1930s",
+    "as-built",
+    "building",
+    "central-park",
+    "city",
+    "exterior",
+    "gray",
+    "grey",
+    "home",
+    "landmark",
+    "new",
+    "new-york",
+    "shell",
+    "skyscraper",
+    "tan",
+    "temples",
+    "usa",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 3438,
+   "size": [
+    63.0,
+    122.0,
+    48.8
+   ],
+   "glb": "models/GB_TwinTowerFlats_01.glb",
+   "thumb": "thumbs/GB_TwinTowerFlats_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 60,
+     "hex": "#D9C9A8"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#D9C9A8",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "60": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "60": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "60": "#B79A6A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_AtriumHotel_01",
+   "name": "Concrete hotel with bridge-like top",
+   "type": "building/new-york/hotel",
+   "tags": [
+    "1980s",
+    "as-built",
+    "atrium",
+    "building",
+    "city",
+    "exterior",
+    "landmark",
+    "new",
+    "new-york",
+    "screen",
+    "shell",
+    "skyscraper",
+    "tan",
+    "times-square",
+    "usa",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2484,
+   "size": [
+    63.9,
+    174.9,
+    133.85
+   ],
+   "glb": "models/GB_AtriumHotel_01.glb",
+   "thumb": "thumbs/GB_AtriumHotel_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 46,
+     "hex": "#9A9A94"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#9A9A94",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "46": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "46": "#B79A6A"
+     }
+    }
+   ]
+  },
+  {
    "id": "GB_MidtownHotel_01",
    "name": "Brick hotel with roof sign",
    "type": "building/new-york/hotel",
@@ -42115,6 +42498,391 @@
      "hex": "#B8BBBE",
      "swap": {
       "94": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_CountingHouses_01",
+   "name": "Row of brick counting houses",
+   "type": "building/new-york/office",
+   "tags": [
+    "1810s",
+    "as-built",
+    "brown",
+    "building",
+    "city",
+    "exterior",
+    "gray",
+    "grey",
+    "landmark",
+    "merchants",
+    "new",
+    "new-york",
+    "row",
+    "seaport",
+    "shell",
+    "shops",
+    "tan",
+    "usa"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1524,
+   "size": [
+    41.6,
+    20.6,
+    15.8
+   ],
+   "glb": "models/GB_CountingHouses_01.glb",
+   "thumb": "thumbs/GB_CountingHouses_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 67,
+     "hex": "#A8553F"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#A8553F",
+     "swap": {}
+    },
+    {
+     "name": "Brown",
+     "hex": "#7A5A44",
+     "swap": {
+      "67": "#7A5A44"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "67": "#B79A6A"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "67": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_FlatironOffice_01",
+   "name": "Three-cornered office building",
+   "type": "building/new-york/office",
+   "tags": [
+    "1900s",
+    "as-built",
+    "building",
+    "city",
+    "exterior",
+    "flatiron",
+    "gray",
+    "grey",
+    "landmark",
+    "madison-square",
+    "new",
+    "new-york",
+    "shell",
+    "tan",
+    "triangle",
+    "usa",
+    "wedge",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2564,
+   "size": [
+    31.267,
+    89.0,
+    60.7
+   ],
+   "glb": "models/GB_FlatironOffice_01.glb",
+   "thumb": "thumbs/GB_FlatironOffice_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 93,
+     "hex": "#D9CDB5"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#D9CDB5",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "93": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "93": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "93": "#B79A6A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_GlobeTower_01",
+   "name": "Stepped tower with clock and globe",
+   "type": "building/new-york/office",
+   "tags": [
+    "1920s",
+    "as-built",
+    "brown",
+    "building",
+    "city",
+    "clock",
+    "cream",
+    "exterior",
+    "globe",
+    "gray",
+    "grey",
+    "landmark",
+    "new",
+    "new-york",
+    "setback",
+    "shell",
+    "skyscraper",
+    "theater",
+    "times-square",
+    "usa"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2529,
+   "size": [
+    62.0,
+    139.0,
+    67.0
+   ],
+   "glb": "models/GB_GlobeTower_01.glb",
+   "thumb": "thumbs/GB_GlobeTower_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 131,
+     "hex": "#D6C6A5"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#D6C6A5",
+     "swap": {}
+    },
+    {
+     "name": "Brown",
+     "hex": "#7A5A44",
+     "swap": {
+      "131": "#7A5A44"
+     }
+    },
+    {
+     "name": "Cream",
+     "hex": "#E9DCC0",
+     "swap": {
+      "131": "#E9DCC0"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "131": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_MarbleClockTower_01",
+   "name": "Marble clock tower",
+   "type": "building/new-york/office",
+   "tags": [
+    "1900s",
+    "as-built",
+    "building",
+    "campanile",
+    "city",
+    "clock",
+    "cream",
+    "exterior",
+    "gray",
+    "grey",
+    "landmark",
+    "lantern",
+    "madison-square",
+    "new",
+    "new-york",
+    "shell",
+    "skyscraper",
+    "usa"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2420,
+   "size": [
+    25.5,
+    213.0,
+    28.5
+   ],
+   "glb": "models/GB_MarbleClockTower_01.glb",
+   "thumb": "thumbs/GB_MarbleClockTower_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 59,
+     "hex": "#EDEDE8"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#EDEDE8",
+     "swap": {}
+    },
+    {
+     "name": "Cream",
+     "hex": "#E9DCC0",
+     "swap": {
+      "59": "#E9DCC0"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "59": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_SteppedBlock_01",
+   "name": "Massive stepped stone block",
+   "type": "building/new-york/office",
+   "tags": [
+    "1930s",
+    "art-deco",
+    "as-built",
+    "building",
+    "city",
+    "exterior",
+    "gray",
+    "grey",
+    "landmark",
+    "limestone",
+    "madison-square",
+    "new",
+    "new-york",
+    "setback",
+    "shell",
+    "tan",
+    "usa",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2022,
+   "size": [
+    60.566,
+    141.0,
+    130.566
+   ],
+   "glb": "models/GB_SteppedBlock_01.glb",
+   "thumb": "thumbs/GB_SteppedBlock_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 62,
+     "hex": "#E6DFCF"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#E6DFCF",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "62": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "62": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "62": "#B79A6A"
      }
     }
    ]
@@ -42197,6 +42965,400 @@
    ]
   },
   {
+   "id": "GB_WhiteSteppedTower_01",
+   "name": "White stepped office tower",
+   "type": "building/new-york/office",
+   "tags": [
+    "1930s",
+    "as-built",
+    "building",
+    "city",
+    "cream",
+    "east-river",
+    "exterior",
+    "gray",
+    "grey",
+    "landmark",
+    "new",
+    "new-york",
+    "setback",
+    "shell",
+    "skyscraper",
+    "tan",
+    "usa",
+    "wall-street",
+    "wedding-cake"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 3030,
+   "size": [
+    41.8,
+    125.4,
+    52.8
+   ],
+   "glb": "models/GB_WhiteSteppedTower_01.glb",
+   "thumb": "thumbs/GB_WhiteSteppedTower_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 59,
+     "hex": "#EDEDE8"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#EDEDE8",
+     "swap": {}
+    },
+    {
+     "name": "Cream",
+     "hex": "#E9DCC0",
+     "swap": {
+      "59": "#E9DCC0"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "59": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "59": "#B79A6A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_WideAvenueBlock_01",
+   "name": "Wide avenue office block",
+   "type": "building/new-york/office",
+   "tags": [
+    "1900s",
+    "arches",
+    "as-built",
+    "building",
+    "city",
+    "cornice",
+    "exterior",
+    "gray",
+    "grey",
+    "landmark",
+    "madison-square",
+    "new",
+    "new-york",
+    "shell",
+    "tan",
+    "usa",
+    "water-tower",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2670,
+   "size": [
+    63.6,
+    69.7,
+    63.6
+   ],
+   "glb": "models/GB_WideAvenueBlock_01.glb",
+   "thumb": "thumbs/GB_WideAvenueBlock_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 131,
+     "hex": "#D6C6A5"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#D6C6A5",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "131": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "131": "#B79A6A"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "131": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_ArtDecoGiant_01",
+   "name": "Giant stone tower with silver mast",
+   "type": "building/new-york/tower",
+   "tags": [
+    "1930s",
+    "art-deco",
+    "as-built",
+    "building",
+    "city",
+    "exterior",
+    "gray",
+    "grey",
+    "landmark",
+    "midtown",
+    "new",
+    "new-york",
+    "observation",
+    "shell",
+    "skyscraper",
+    "tallest",
+    "tan",
+    "usa",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 3462,
+   "size": [
+    130.0,
+    443.2,
+    57.8
+   ],
+   "glb": "models/GB_ArtDecoGiant_01.glb",
+   "thumb": "thumbs/GB_ArtDecoGiant_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 62,
+     "hex": "#E6DFCF"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#E6DFCF",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "62": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "62": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "62": "#B79A6A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_ArtDecoSpire_01",
+   "name": "Steel-crowned tower with needle",
+   "type": "building/new-york/tower",
+   "tags": [
+    "1930s",
+    "arches",
+    "art-deco",
+    "as-built",
+    "building",
+    "chrome",
+    "city",
+    "cream",
+    "eagles",
+    "exterior",
+    "gray",
+    "grey",
+    "landmark",
+    "midtown",
+    "new",
+    "new-york",
+    "shell",
+    "skyscraper",
+    "tan",
+    "usa"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 3486,
+   "size": [
+    61.8,
+    319.0,
+    57.25
+   ],
+   "glb": "models/GB_ArtDecoSpire_01.glb",
+   "thumb": "thumbs/GB_ArtDecoSpire_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#F2F2EE",
+     "swap": {}
+    },
+    {
+     "name": "Cream",
+     "hex": "#E9DCC0",
+     "swap": {
+      "68": "#E9DCC0"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "68": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "68": "#B79A6A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_FacetedTower_01",
+   "name": "Faceted glass tower with spire",
+   "type": "building/new-york/tower",
+   "tags": [
+    "2000s",
+    "as-built",
+    "building",
+    "city",
+    "crystal",
+    "dark",
+    "exterior",
+    "gray",
+    "grey",
+    "landmark",
+    "midtown",
+    "new",
+    "new-york",
+    "office",
+    "shell",
+    "skyscraper",
+    "usa",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2152,
+   "size": [
+    74.5,
+    365.8,
+    60.9
+   ],
+   "glb": "models/GB_FacetedTower_01.glb",
+   "thumb": "thumbs/GB_FacetedTower_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 86,
+     "hex": "#8FAEC4"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#8FAEC4",
+     "swap": {}
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "86": "#B8BBBE"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "86": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Dark",
+     "hex": "#5C6066",
+     "swap": {
+      "86": "#5C6066"
+     }
+    }
+   ]
+  },
+  {
    "id": "GB_NeedleTower_01",
    "name": "Needle apartment tower",
    "type": "building/new-york/tower",
@@ -42268,6 +43430,217 @@
      "hex": "#B79A6A",
      "swap": {
       "88": "#B79A6A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_ProwTower_01",
+   "name": "Blue glass tower with spire",
+   "type": "building/new-york/tower",
+   "tags": [
+    "1990s",
+    "as-built",
+    "bow",
+    "building",
+    "city",
+    "dark",
+    "exterior",
+    "gray",
+    "grey",
+    "landmark",
+    "new",
+    "new-york",
+    "office",
+    "shell",
+    "skyscraper",
+    "times-square",
+    "usa"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2051,
+   "size": [
+    55.5,
+    223.0,
+    57.75
+   ],
+   "glb": "models/GB_ProwTower_01.glb",
+   "thumb": "thumbs/GB_ProwTower_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 63,
+     "hex": "#56708F"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#56708F",
+     "swap": {}
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "63": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Dark",
+     "hex": "#5C6066",
+     "swap": {
+      "63": "#5C6066"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_SignTower_01",
+   "name": "Thin tower of lit screens",
+   "type": "building/new-york/tower",
+   "tags": [
+    "as-built",
+    "ball",
+    "billboard",
+    "building",
+    "city",
+    "exterior",
+    "gray",
+    "grey",
+    "landmark",
+    "new",
+    "new-year",
+    "new-york",
+    "screens",
+    "shell",
+    "skyscraper",
+    "times-square",
+    "usa",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1058,
+   "size": [
+    18.575,
+    127.0,
+    44.55
+   ],
+   "glb": "models/GB_SignTower_01.glb",
+   "thumb": "thumbs/GB_SignTower_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 130,
+     "hex": "#5C6066"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#5C6066",
+     "swap": {}
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "130": "#B8BBBE"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "130": "#F2F2EE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_TwinGlassTowers_01",
+   "name": "Twin glass towers on one base",
+   "type": "building/new-york/tower",
+   "tags": [
+    "2000s",
+    "as-built",
+    "building",
+    "city",
+    "columbus-circle",
+    "curved",
+    "exterior",
+    "gray",
+    "grey",
+    "landmark",
+    "new",
+    "new-york",
+    "office",
+    "shell",
+    "skyscraper",
+    "usa",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 3387,
+   "size": [
+    144.5,
+    229.0,
+    92.5
+   ],
+   "glb": "models/GB_TwinGlassTowers_01.glb",
+   "thumb": "thumbs/GB_TwinGlassTowers_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 130,
+     "hex": "#5C6066"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#5C6066",
+     "swap": {}
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "130": "#B8BBBE"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "130": "#F2F2EE"
      }
     }
    ]
