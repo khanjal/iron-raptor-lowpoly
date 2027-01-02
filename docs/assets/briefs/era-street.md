@@ -5,7 +5,7 @@ For an office game whose view outside follows the time its office is from: cars,
 ## Rules
 
 - Own designs: no real make or model, no badges, and nothing taken from a film or a game. Neon signs are pictures, so there is no writing.
-- Near ones at most 2,700 triangles, far ones (`...Far_01`) at most 500, one mesh, nothing moves.
+- Near ones at most 2,700 triangles, whose wheels, pods and lights are parts of their own; far ones (`...Far_01`) at most 500, one mesh, in which nothing moves.
 - Front -Y, origin on the ground in the middle; a lamp's or a traffic light's origin is the foot of its post.
 - Windows are solid panes: nothing is behind them, so these are for the street, not for getting in.
 - One paintable color each, with presets.
@@ -18,7 +18,7 @@ For an office game whose view outside follows the time its office is from: cars,
 | Half-ton pickup, 1955-56 | wheelbase 114 in, length 185.7 in, width 76 in | itstillruns.com, tpautorepair.net |
 | 35 ft city bus of the 1940s and 50s | 96 in wide, about 113 in high | en.wikipedia.org (GM "old-look" transit bus) |
 
-The rest is by eye, checked against the library's own cars: heights of the cars and the truck, overhangs, the bus's wheelbase, both lamps. Everything of the neon future is invented; the ground car is as large as the library's sedan, a lane (3.3 m or more) takes the flying cars with their pods, and the flying bus with its six pods is 6 m wide.
+The models keep these wheelbases, widths and heights; they are 0.2 to 0.3 m longer, as the later 1950s cars with bigger bumpers and fins were. The rest is by eye, checked against the library's own cars: heights of the cars and the truck, overhangs, the bus's wheelbase, both lamps. Everything of the neon future is invented; the ground car is as large as the library's sedan, a lane (3.3 m or more) takes the flying cars with their pods, and the flying bus with its six pods is 6 m wide.
 
 ## Models
 
@@ -34,7 +34,7 @@ Width x height x length in meters over bumpers, mirrors and pods; triangles near
 | `GR_StreetLamp_Fifties_01` | Steel post, bent arm, a drop of glass | 0.50 x 7.63 x 2.20 | 468 / 140 | `Light` (lamp) |
 | `GV_FlyingCar_Coupe_01` | Low two-seater: canopy, two fins, four lift pods | 3.22 x 1.38 x 4.73 | 1,224 / 384 | Pod_FL/FR/RL/RR |
 | `GV_FlyingCar_Cab_01` | Tall flying taxi: tanks along the sides, lit roof sign | 3.36 x 2.10 x 4.46 | 1,392 / 488 | Pod_FL/FR/RL/RR |
-| `GV_FlyingBus_01` | Flying bus: lit windows, route board, door on the right, six pods | 6.00 x 2.88 x 10.46 | 2,158 / 492 | Pod_FL/FR/ML/MR/RL/RR |
+| `GV_FlyingBus_01` | Flying bus: lit windows, route board, door on the right, six pods | 6.00 x 2.88 x 10.46 | 2,194 / 492 | Pod_FL/FR/ML/MR/RL/RR |
 | `GV_GroundCar_Neon_01` | Low wedge, rings of light in the wheels | 1.99 x 1.29 x 4.46 | 1,234 / 324 | Wheel_FL/FR/RL/RR |
 | `GR_StreetLamp_Neon_01` | A bent blade with one strip of light | 0.52 x 6.94 x 2.57 | 144 / 84 | `Light` (lamp) |
 | `GR_NoodleStand_01` | Lit kitchen, counter, four stools, awning, neon bowl, lanterns | 2.72 x 3.22 x 2.47 | 1,628 / 408 | none |

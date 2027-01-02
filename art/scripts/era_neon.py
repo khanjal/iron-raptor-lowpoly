@@ -243,6 +243,9 @@ def flying_bus(p, far):
     y = sum(LINER_DOOR) / 2                                                 # the edge where the door's two leaves meet, and the step under it
     sweep(p, CHROME, [(-0.99, y, 0.73), (-1.205, y, 1.42), (-1.135, y, 2.28)], 0.014, n=3)
     block(p, TRIM, (-1.30, LINER_DOOR[0] + 0.05, 0.66), (-0.90, LINER_DOOR[1] - 0.05, 0.73))
+    block(p, TRIM, (-1.58, LINER_DOOR[0] + 0.05, 0.33), (-1.28, LINER_DOOR[1] - 0.05, 0.39))             # a lower step on two hangers
+    for y in (LINER_DOOR[0] + 0.10, LINER_DOOR[1] - 0.10):
+        rod(p, TRIM, (-1.24, y, 0.68), (-1.40, y, 0.36), 0.022, n=4)
     return p
 
 
@@ -256,7 +259,10 @@ WEDGE_TOP = [(-1.10, 0.855, 0.68, 0.865, 0.64, 0.72, SCREEN), (-0.20, 1.17, 0.62
 @pair("NeonCar", "GV_GroundCar_Neon")
 def ground_car(p, far):
     """A ground car of the same time: a low wedge, closed wheels with a ring of light, a bar of light across front and back."""
-    hull(p, far, WEDGE, RED, CYAN) if far else _arched(p)
+    if far:
+        hull(p, far, WEDGE, RED, CYAN)
+    else:
+        _arched(p)
     era.cabin(p, WEDGE_TOP, 0.80, (RED, SHELL, PANE))
     if far:
         era.far_wheels(p, (-1.38, 1.36), 0.33, 0.985, 0.20, (era.TYRE, SHELL))
@@ -371,15 +377,15 @@ def _stall_front(p, far):
 def _stall_kitchen(p):
     """What only shows from near: the stove with its pots, bowls, the door at the back, the vent."""
     d = STALL[1]
-    block(p, CHROME, (-1.10, 0.22, 0.12), (1.10, 0.72, 0.92))                 # the stove, with two pots and a ladle
+    block(p, CHROME, (-1.10, 0.22, 0.12), (0.20, 0.72, 0.92))                 # the stove, with two pots and a ladle
     for x, r, h in ((-0.62, 0.20, 0.34), (-0.10, 0.20, 0.34)):
         lathe(p, TRIM, [(0.91, r), (0.91 + h, r), (0.91 + h, r - 0.02), (0.91 + h - 0.05, r - 0.02)], centre=(x, 0.46), n=10)
         for s in SIDES:
             p.box(BLACK, (x + s * (r + 0.02), 0.46, 0.91 + h - 0.06), (0.06, 0.08, 0.02))
     rod(p, CHROME, (-0.02, 0.44, 1.10), (0.10, 0.36, 1.52), 0.010, n=4)
-    block(p, "wood_light", (0.34, 0.28, 0.91), (0.94, 0.64, 0.95))
-    for x in (0.46, 0.64, 0.82):
-        _bowl(p, x, 0.46, 0.95)
+    block(p, "wood_light", (0.28, -0.68, 1.05), (0.92, -0.46, 1.085))         # bowls ready to go out
+    for x in (0.40, 0.60, 0.80):
+        _bowl(p, x, -0.57, 1.083)
     for x in (-0.60, 0.60):
         _bowl(p, x, -0.86, 1.06)
         for k in SIDES:
@@ -387,8 +393,8 @@ def _stall_kitchen(p):
     lathe(p, "food_orange", [(1.05, 0.030), (1.16, 0.030), (1.20, 0.012)], centre=(0.0, -0.78), n=6)
     block(p, TRIM, (0.30, d - 0.01, 0.12), (1.05, d + 0.02, 2.08))             # the cook's door at the back
     p.box(CHROME, (0.40, d + 0.035, 1.05), (0.04, 0.05, 0.16))
-    block(p, TRIM, (-0.30, 0.30, 2.56), (0.30, 0.72, 2.80))
-    lathe(p, CHROME, [(2.56, 0.10), (3.05, 0.10), (3.06, 0.15), (3.12, 0.15)], centre=(0.85, 0.50), n=8)
+    block(p, TRIM, (0.30, 0.10, 2.56), (0.90, 0.60, 2.80))
+    lathe(p, CHROME, [(2.56, 0.10), (3.05, 0.10), (3.06, 0.15), (3.12, 0.15)], centre=(-0.36, 0.52), n=8)
 
 
 @pair("NoodleStand", "GR_NoodleStand")

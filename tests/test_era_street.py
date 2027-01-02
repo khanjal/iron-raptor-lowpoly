@@ -111,8 +111,7 @@ class EraStreet(unittest.TestCase):
             for role, entry in parts.items():
                 with self.subTest(aid, pod=role):
                     _, tris = nodes(aid)[role]
-                    lit = touching.Piece("", tris)
-                    ahead = turned(touching.Piece("", [face.tri for face in lit.faces]), entry, 45)
+                    ahead = turned(touching.Piece("", tris), entry, 45)
                     front = min((p for face in ahead.faces for p in face.tri), key=lambda p: p[1])
                     self.assertLess(front[2], entry["pivot"][1], "the front edge goes down, so that the fan pushes forward")
 

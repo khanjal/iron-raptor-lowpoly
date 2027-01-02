@@ -17,6 +17,7 @@ from era_shapes import (AMBER, BLACK, BOTTOM, CHROME, DARK, DECK, END, GLASS, LA
 from fresh_lib import Prop, block, lathe, rod, sweep
 
 TEAL, RED, YELLOW, GREEN, BLUE, CREAM = "trailer_teal", "cloth_red", "paint_yellow", "tractor_green", "siding_blue", "enamel_cream"
+GREEN_BUS = "roof_green"              # also the lamp post
 WOOD, WOOD_DARK, STEEL = "wood_light", "wood_dark", "metal_dark"
 SEAM = 0.012
 
@@ -270,9 +271,6 @@ def _bus_end(p, s, marks, front):
     inlay.inlay(p, GREEN_BUS, lib.counter_clockwise(outline), place, marks)
 
 
-GREEN_BUS = "roof_green"
-
-
 def _bus_paint(panes):
     """The color of a face: glass in the window row and in the two doors on the right."""
     def paint(y, k):
@@ -294,7 +292,7 @@ def city_bus(p, far):
     panes = FAR_PANES if far else PANES
     stations = BUS if far else era.with_arches(BUS, BUS_AXLES, BUS_WHEEL, 1.02)
     edges = [y for pane in panes for y in pane]
-    stations = era.with_cuts(stations, edges if far else [*edges, *REAR_DOOR])
+    stations = era.with_cuts(stations, edges)
     inlay.shell(p, [_bus_ring(s) for s in stations], lambda band, k: _bus_paint(panes)((stations[band][0] + stations[band + 1][0]) / 2, k))
     screens = [(GLASS, [(s * 0.05, 1.34), (s * 0.82, 1.38), (s * 0.80, 1.98), (s * 0.05, 2.03)]) for s in SIDES]
     sign = [("black", [(-0.56, 2.11), (0.56, 2.11), (0.50, 2.36), (-0.50, 2.36)]), (LAMP, [(-0.50, 2.15), (0.50, 2.15), (0.46, 2.32), (-0.46, 2.32)])]
@@ -337,14 +335,14 @@ def city_bus(p, far):
 def street_lamp(p, far):
     """A tall steel post with a bent arm over the road and a drop of glass hanging from it. The post's foot is at the origin."""
     n = 5 if far else 8
-    post = "roof_green"
+    post = GREEN_BUS
     if far:
         lathe(p, post, [(0.0, 0.15), (0.75, 0.11), (7.10, 0.055)], n=n)
     else:
         block(p, "concrete", (-0.24, -0.24, 0.0), (0.24, 0.24, 0.08), cut=0.02)
         lathe(p, post, [(0.06, 0.19), (0.14, 0.19), (0.20, 0.15), (0.80, 0.13), (0.88, 0.15), (0.94, 0.10), (7.10, 0.055), (7.18, 0.075), (7.26, 0.02)], n=n)
         block(p, DARK, (-0.055, -0.150, 0.30), (0.055, -0.125, 0.62))
-    arc = [(0.0, -0.95 * (1 - cos(a)) * 1.0, 6.55 + 1.05 * sin(a)) for a in (pi * k / (2 * (3 if far else 6)) for k in range(4 if far else 7))]
+    arc = [(0.0, -0.95 * (1 - cos(a)), 6.55 + 1.05 * sin(a)) for a in (pi * k / (2 * (3 if far else 6)) for k in range(4 if far else 7))]
     sweep(p, post, [*arc, (0.0, -1.80, 7.60)], 0.034, n=3 if far else 6)
     y = -1.72
     if not far:
@@ -383,7 +381,7 @@ def traffic_light():
     p = Prop("GR_TrafficLightFar_01")
     lathe(p, STEEL, [(0.0, 0.18), (0.36, 0.11), (0.37, 0.06), (4.05, 0.06)], n=6)
     p.box(YELLOW, (0, -0.16, 3.505), (0.34, 0.24, 1.03))
-    for z, colour in ((3.85, "glow_red"), (3.50, AMBER), (3.16, "glow_green")):
+    for z, colour in ((3.85, "label_red"), (3.50, "copper"), (3.16, "book_green")):
         p.box(colour, (0, -0.29, z - 0.02), (0.20, 0.04, 0.17))
         p.box(BLACK, (0, -0.385, z + 0.085), (0.26, 0.23, 0.03))
     return p

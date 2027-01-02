@@ -6,7 +6,7 @@ Plain data like catalog.py, which merges BUILD_ERA_STREET, ASSETS_ERA_STREET and
 
 TEAL, RED, YELLOW, GREEN, BLUE, CREAM = "trailer_teal", "cloth_red", "paint_yellow", "tractor_green", "siding_blue", "enamel_cream"
 DEEP_BLUE, ORANGE, GREY, BLACK, WHITE, PINK, VIOLET = "label_blue", "basket_orange", "office_grey", "black", "paint_white", "pink", "alien_violet"
-IRON, SHELL, POST = "metal_dark", "alien_dark", "roof_green"
+SHELL, POST = "alien_dark", "roof_green"
 BODY = "Body"
 GREEN_NAME = "Green"
 
@@ -43,7 +43,7 @@ NEON = {
 NEAR = {**FIFTIES, **NEON}
 # far versions of models that were there: the near one, its name, its type, its tags, its group
 OLD = {"RS_PhoneBooth_01": ("Phone booth, aluminum", "roadside/phones/booth", "phone booth telephone", "rs-phone-booth"),
-       "GR_TrafficLight_01": ("Traffic light", "street/lights/traffic-light", "traffic light signal junction", "")}
+       "GR_TrafficLight_01": ("Traffic light", "street/lights/traffic-light", "traffic light signal junction", "traffic-light")}
 
 
 def far_id(aid):

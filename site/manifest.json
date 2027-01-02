@@ -216506,7 +216506,9 @@
    "thumb": "thumbs/GR_TrafficLightFar_01.png",
    "parts": {},
    "clips": [],
-   "variants": [],
+   "variants": [
+    "GR_TrafficLight_01"
+   ],
    "paintable": [
     {
      "part": "Body",
@@ -216565,7 +216567,9 @@
    "thumb": "thumbs/GR_TrafficLight_01.png",
    "parts": {},
    "clips": [],
-   "variants": [],
+   "variants": [
+    "GR_TrafficLightFar_01"
+   ],
    "paintable": [
     {
      "part": "Body",
@@ -220847,7 +220851,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 2158,
+   "triangles": 2194,
    "size": [
     5.998,
     2.88,
