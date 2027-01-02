@@ -24,7 +24,7 @@ FIFTIES = {
     "GV_SmallCar_Fifties": ("Small car, 1950s", f"{ROAD}/city-car", "car compact import tiny", "Sky blue", BODY),
     "GV_PanelVan_Fifties": ("Panel van, 1950s", f"{ROAD}/van", "delivery van shop", "Maroon", BODY),
     "GV_MilkTruck_Fifties": ("Milk truck, 1950s", f"{ROAD}/van", "delivery dairy milkman crates bottle", "Teal", BODY),
-    "GV_BoxTruck_Fifties": ("Moving truck, 1950s", f"{ROAD}/truck", "box truck cargo removal", "Green", "Cab and stripe"),
+    "GV_BoxTruck_Fifties": ("Moving truck, 1950s", f"{ROAD}/box-truck", "box truck cargo removal", "Green", "Cab and stripe"),
     "GV_StakeTruck_Fifties": ("Stake-bed truck, 1950s", f"{ROAD}/truck", "flatbed stakes crates farm cargo", "Red", "Cab"),
     "GV_MotorScooter_Fifties": ("Motor scooter, 1950s", f"{ROAD}/motor-scooter", "scooter two-wheeler moped saddle", "Mint", BODY),
 }

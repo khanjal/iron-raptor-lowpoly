@@ -228179,7 +228179,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 340,
+   "triangles": 348,
    "size": [
     3.805,
     2.16,
@@ -228303,7 +228303,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 1084,
+   "triangles": 1092,
    "size": [
     3.81,
     2.16,
@@ -233667,6 +233667,293 @@
    ]
   },
   {
+   "id": "GV_BoxTruck_FiftiesFar_01",
+   "name": "Moving truck, 1950s, distant",
+   "type": "vehicles/road/box-truck",
+   "tags": [
+    "1950s",
+    "background",
+    "black",
+    "box",
+    "cargo",
+    "city",
+    "classic",
+    "distant",
+    "fifties",
+    "green",
+    "lod",
+    "maroon",
+    "mint",
+    "new",
+    "pink",
+    "red",
+    "removal",
+    "retro",
+    "sky-blue",
+    "street",
+    "teal",
+    "traffic",
+    "truck"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 424,
+   "size": [
+    2.2,
+    3.02,
+    7.415
+   ],
+   "glb": "models/GV_BoxTruck_FiftiesFar_01.glb",
+   "thumb": "thumbs/GV_BoxTruck_FiftiesFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_BoxTruck_Fifties_01"
+   ],
+   "paintable": [
+    {
+     "part": "Cab and stripe",
+     "swatch": 91,
+     "hex": "#3F5F46"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {}
+    },
+    {
+     "name": "Pink",
+     "hex": "#EFB3AC",
+     "swap": {
+      "91": "#EFB3AC"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "91": "#B8443B"
+     }
+    },
+    {
+     "name": "Sky blue",
+     "hex": "#8FAEC4",
+     "swap": {
+      "91": "#8FAEC4"
+     }
+    },
+    {
+     "name": "Maroon",
+     "hex": "#8E2F2A",
+     "swap": {
+      "91": "#8E2F2A"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "91": "#5FA5A0"
+     }
+    },
+    {
+     "name": "Mint",
+     "hex": "#7FA98A",
+     "swap": {
+      "91": "#7FA98A"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "91": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_BoxTruck_Fifties_01",
+   "name": "Moving truck, 1950s",
+   "type": "vehicles/road/box-truck",
+   "tags": [
+    "1950s",
+    "black",
+    "box",
+    "cargo",
+    "city",
+    "classic",
+    "fifties",
+    "green",
+    "maroon",
+    "mint",
+    "new",
+    "pink",
+    "red",
+    "removal",
+    "retro",
+    "sky-blue",
+    "street",
+    "teal",
+    "traffic",
+    "truck"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1706,
+   "size": [
+    2.29,
+    3.02,
+    7.54
+   ],
+   "glb": "models/GV_BoxTruck_Fifties_01.glb",
+   "thumb": "thumbs/GV_BoxTruck_Fifties_01.png",
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.875,
+      0.46,
+      2.91
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front left wheel",
+     "short": "Front left",
+     "group": "Wheels"
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.875,
+      0.46,
+      2.91
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front right wheel",
+     "short": "Front right",
+     "group": "Wheels"
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.875,
+      0.46,
+      -2.1
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear left wheel",
+     "short": "Rear left",
+     "group": "Wheels"
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.875,
+      0.46,
+      -2.1
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear right wheel",
+     "short": "Rear right",
+     "group": "Wheels"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GV_BoxTruck_FiftiesFar_01"
+   ],
+   "interactions": "models/GV_BoxTruck_Fifties_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Cab and stripe",
+     "swatch": 91,
+     "hex": "#3F5F46"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {}
+    },
+    {
+     "name": "Pink",
+     "hex": "#EFB3AC",
+     "swap": {
+      "91": "#EFB3AC"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "91": "#B8443B"
+     }
+    },
+    {
+     "name": "Sky blue",
+     "hex": "#8FAEC4",
+     "swap": {
+      "91": "#8FAEC4"
+     }
+    },
+    {
+     "name": "Maroon",
+     "hex": "#8E2F2A",
+     "swap": {
+      "91": "#8E2F2A"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "91": "#5FA5A0"
+     }
+    },
+    {
+     "name": "Mint",
+     "hex": "#7FA98A",
+     "swap": {
+      "91": "#7FA98A"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "91": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
    "id": "GV_Bus_NeonFar_01",
    "name": "Ground bus, neon future, distant",
    "type": "vehicles/road/city-bus",
@@ -233700,7 +233987,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 500,
+   "triangles": 479,
    "size": [
     2.53,
     3.08,
@@ -233822,9 +234109,9 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 1486,
+   "triangles": 1505,
    "size": [
-    2.512,
+    2.5,
     3.08,
     11.69
    ],
@@ -240793,7 +241080,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 1220,
+   "triangles": 1244,
    "size": [
     0.715,
     1.018,
@@ -247569,7 +247856,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 456,
+   "triangles": 502,
    "size": [
     1.93,
     1.86,
@@ -247685,7 +247972,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 1448,
+   "triangles": 1570,
    "size": [
     1.9,
     1.86,
@@ -248096,293 +248383,6 @@
      "part": "Seats",
      "swatch": 65,
      "hex": "#8A8D91"
-    }
-   ]
-  },
-  {
-   "id": "GV_BoxTruck_FiftiesFar_01",
-   "name": "Moving truck, 1950s, distant",
-   "type": "vehicles/road/truck",
-   "tags": [
-    "1950s",
-    "background",
-    "black",
-    "box",
-    "cargo",
-    "city",
-    "classic",
-    "distant",
-    "fifties",
-    "green",
-    "lod",
-    "maroon",
-    "mint",
-    "new",
-    "pink",
-    "red",
-    "removal",
-    "retro",
-    "sky-blue",
-    "street",
-    "teal",
-    "traffic",
-    "truck"
-   ],
-   "rigged": false,
-   "interactive": false,
-   "triangles": 404,
-   "size": [
-    2.21,
-    3.02,
-    7.415
-   ],
-   "glb": "models/GV_BoxTruck_FiftiesFar_01.glb",
-   "thumb": "thumbs/GV_BoxTruck_FiftiesFar_01.png",
-   "parts": {},
-   "clips": [],
-   "variants": [
-    "GV_BoxTruck_Fifties_01"
-   ],
-   "paintable": [
-    {
-     "part": "Cab and stripe",
-     "swatch": 91,
-     "hex": "#3F5F46"
-    }
-   ],
-   "paints": [
-    {
-     "name": "Green",
-     "hex": "#3F5F46",
-     "swap": {}
-    },
-    {
-     "name": "Pink",
-     "hex": "#EFB3AC",
-     "swap": {
-      "91": "#EFB3AC"
-     }
-    },
-    {
-     "name": "Red",
-     "hex": "#B8443B",
-     "swap": {
-      "91": "#B8443B"
-     }
-    },
-    {
-     "name": "Sky blue",
-     "hex": "#8FAEC4",
-     "swap": {
-      "91": "#8FAEC4"
-     }
-    },
-    {
-     "name": "Maroon",
-     "hex": "#8E2F2A",
-     "swap": {
-      "91": "#8E2F2A"
-     }
-    },
-    {
-     "name": "Teal",
-     "hex": "#5FA5A0",
-     "swap": {
-      "91": "#5FA5A0"
-     }
-    },
-    {
-     "name": "Mint",
-     "hex": "#7FA98A",
-     "swap": {
-      "91": "#7FA98A"
-     }
-    },
-    {
-     "name": "Black",
-     "hex": "#1B1B1E",
-     "swap": {
-      "91": "#1B1B1E"
-     }
-    }
-   ]
-  },
-  {
-   "id": "GV_BoxTruck_Fifties_01",
-   "name": "Moving truck, 1950s",
-   "type": "vehicles/road/truck",
-   "tags": [
-    "1950s",
-    "black",
-    "box",
-    "cargo",
-    "city",
-    "classic",
-    "fifties",
-    "green",
-    "maroon",
-    "mint",
-    "new",
-    "pink",
-    "red",
-    "removal",
-    "retro",
-    "sky-blue",
-    "street",
-    "teal",
-    "traffic",
-    "truck"
-   ],
-   "rigged": false,
-   "interactive": true,
-   "triangles": 1670,
-   "size": [
-    2.29,
-    3.02,
-    7.54
-   ],
-   "glb": "models/GV_BoxTruck_Fifties_01.glb",
-   "thumb": "thumbs/GV_BoxTruck_Fifties_01.png",
-   "parts": {
-    "Wheel_FL": {
-     "kind": "spin",
-     "axis": [
-      1,
-      0,
-      0
-     ],
-     "pivot": [
-      0.875,
-      0.46,
-      2.91
-     ],
-     "limit": 360.0,
-     "rest": 0.0,
-     "label": "Front left wheel",
-     "short": "Front left",
-     "group": "Wheels"
-    },
-    "Wheel_FR": {
-     "kind": "spin",
-     "axis": [
-      1,
-      0,
-      0
-     ],
-     "pivot": [
-      -0.875,
-      0.46,
-      2.91
-     ],
-     "limit": 360.0,
-     "rest": 0.0,
-     "label": "Front right wheel",
-     "short": "Front right",
-     "group": "Wheels"
-    },
-    "Wheel_RL": {
-     "kind": "spin",
-     "axis": [
-      1,
-      0,
-      0
-     ],
-     "pivot": [
-      0.875,
-      0.46,
-      -2.1
-     ],
-     "limit": 360.0,
-     "rest": 0.0,
-     "label": "Rear left wheel",
-     "short": "Rear left",
-     "group": "Wheels"
-    },
-    "Wheel_RR": {
-     "kind": "spin",
-     "axis": [
-      1,
-      0,
-      0
-     ],
-     "pivot": [
-      -0.875,
-      0.46,
-      -2.1
-     ],
-     "limit": 360.0,
-     "rest": 0.0,
-     "label": "Rear right wheel",
-     "short": "Rear right",
-     "group": "Wheels"
-    }
-   },
-   "clips": [],
-   "variants": [
-    "GV_BoxTruck_FiftiesFar_01"
-   ],
-   "interactions": "models/GV_BoxTruck_Fifties_01.interactions.json",
-   "paintable": [
-    {
-     "part": "Cab and stripe",
-     "swatch": 91,
-     "hex": "#3F5F46"
-    }
-   ],
-   "paints": [
-    {
-     "name": "Green",
-     "hex": "#3F5F46",
-     "swap": {}
-    },
-    {
-     "name": "Pink",
-     "hex": "#EFB3AC",
-     "swap": {
-      "91": "#EFB3AC"
-     }
-    },
-    {
-     "name": "Red",
-     "hex": "#B8443B",
-     "swap": {
-      "91": "#B8443B"
-     }
-    },
-    {
-     "name": "Sky blue",
-     "hex": "#8FAEC4",
-     "swap": {
-      "91": "#8FAEC4"
-     }
-    },
-    {
-     "name": "Maroon",
-     "hex": "#8E2F2A",
-     "swap": {
-      "91": "#8E2F2A"
-     }
-    },
-    {
-     "name": "Teal",
-     "hex": "#5FA5A0",
-     "swap": {
-      "91": "#5FA5A0"
-     }
-    },
-    {
-     "name": "Mint",
-     "hex": "#7FA98A",
-     "swap": {
-      "91": "#7FA98A"
-     }
-    },
-    {
-     "name": "Black",
-     "hex": "#1B1B1E",
-     "swap": {
-      "91": "#1B1B1E"
-     }
     }
    ]
   },
@@ -249417,7 +249417,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 512,
+   "triangles": 556,
    "size": [
     1.93,
     2.47,
@@ -249523,7 +249523,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 1916,
+   "triangles": 2024,
    "size": [
     2.21,
     2.47,
@@ -249704,7 +249704,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 404,
+   "triangles": 424,
    "size": [
     1.93,
     1.96,
@@ -249808,7 +249808,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 1836,
+   "triangles": 1888,
    "size": [
     2.21,
     1.96,
@@ -249992,7 +249992,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 404,
+   "triangles": 412,
    "size": [
     2.29,
     2.88,
@@ -250113,7 +250113,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 1444,
+   "triangles": 1484,
    "size": [
     2.63,
     2.91,

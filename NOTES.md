@@ -1165,7 +1165,7 @@ Four bodies, `GP_Wardrobe_Man_01`, `_Woman_01`, `_ManBroad_01` and `_WomanBroad_
 
 ## More street traffic (2027-01-02)
 
-28 new vehicles and a far version of each (`art/scripts/traffic_fifties.py`, `traffic_today.py`, `traffic_neon.py` on `traffic_kit.py`, `tools/catalog_traffic.py`, brief `docs/assets/briefs/street-traffic.md`); the site goes to 2,386. Asked for by the owner for an office game's street, where the traffic looked copied. Panes are in a swatch of their own, so the game can draw people behind them. `tests/test_traffic.py` holds budgets, one piece each, wheels and pods that turn clear, the panes, and the far ones against the near ones. **Not checked:** in a game engine other than three.js, on a phone.
+28 new vehicles and a far version of each (`art/scripts/traffic_fifties.py`, `traffic_today.py`, `traffic_neon.py` on `traffic_kit.py`, `tools/catalog_traffic.py`, brief `docs/assets/briefs/street-traffic.md`); the site goes to 2,388. Asked for by the owner for an office game's street, where the traffic looked copied. Panes are in a swatch of their own, so the game can draw people behind them. `tests/test_traffic.py` holds budgets, one piece each, wheels and pods that turn clear, the panes, and the far ones against the near ones. **Not checked:** in a game engine other than three.js, on a phone.
 
 ## The street of other times (2027-01-02)
 

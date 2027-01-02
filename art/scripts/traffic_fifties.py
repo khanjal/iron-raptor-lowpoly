@@ -11,7 +11,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import era_shapes as era
 import fresh_lib as lib
-from traffic_kit import (BLACK, CHROME, DARK, END, LAMP, PILLAR, PLAIN, REAR, SCREEN, SIDES, STEEL, TYRE, WHITE, WINDOW, Plan, block, cabin_wall, frame_rails,
+from traffic_kit import (BLACK, CHROME, DARK, END, LAMP, PILLAR, PLAIN, REAR, SCREEN, SIDES, STEEL, TYRE, WHITE, WINDOW, Plan, block, frame_rails,
                          half_at, pair, picture, rod, strip, sweep, vehicle)
 
 PIECES, _piece = lib.registry()
@@ -113,7 +113,7 @@ def panel_van(p, far):
                 doors=(-0.82, 0.04), handles=((-0.10, 1.05),), front=((0.66, 0.86, 0.20, 0.19),), rear=((0.80, 0.92, 0.10, 0.10),), grille=(0.72, 0.82, 0.30, CHROME),
                 bumper=(0.50, 0.50, 0.14, CHROME), mirror=(-0.72, 1.20), plates=(0.50, 0.74), lean=0.14, cab_in=0.09, **FIFTIES)
     vehicle(p, far, plan)
-    picture(p, CREAM, cabin_wall(plan), strip(0.84, 2.16, 1.36, 1.66))                                                          # a blank sign on both sides
+    picture(p, MAROON, CREAM, strip(0.84, 2.16, 1.36, 1.66))                                                          # a blank sign on both sides
     if not far:
         for s in SIDES:
             p.box(BLACK, (s * 0.30, 2.462, 1.52), (0.34, 0.05, 0.24))
@@ -126,11 +126,12 @@ def milk_truck(p, far):
     """A snub-nosed dairy truck, tall enough to stand in: white over teal, a bottle on each side, crates on its roof rack."""
     plan = Plan(1.90, 0.36, 0.86, [(-2.36, 0.76, 0.92, 0.12), (-2.20, 0.90, 1.06, 0.03), (-1.78, 1.0, 1.16, 0), (2.24, 1.0, 1.18, 0), (2.36, 0.95, 1.14, 0.08)],
                 [(-1.66, 1.20, SCREEN), (-1.38, 1.96, WINDOW), (-0.66, 2.14, PILLAR), (0.60, 2.20, PILLAR), (2.10, 2.18, PILLAR), (2.28, 2.10, END)], 1.13, (-1.36, 1.28), 0.36, TEAL, WHITE,
-                doors=(-1.20, -0.66), handles=((-0.56, 1.06),), front=((0.58, 0.80, 0.19, 0.18),), rear=((0.78, 0.96, 0.10, 0.10),), grille=(0.64, 0.62, 0.20, CHROME),
+                doors=(-1.34, -0.52), handles=((-0.66, 1.06),), front=((0.58, 0.80, 0.19, 0.18),), rear=((0.78, 0.96, 0.10, 0.10),), grille=(0.64, 0.62, 0.20, CHROME),
                 bumper=(0.48, 0.48, 0.13, CHROME), mirror=(-1.46, 1.34), plates=(0.48, 0.76), lean=0.08, cab_in=0.09, **FIFTIES)
     vehicle(p, far, plan)
     bottle = [(1.34, 0.11), (1.58, 0.11), (1.68, 0.05), (1.80, 0.05)]                                                    # a milk bottle on each side, as a flat picture
-    picture(p, TEAL, cabin_wall(plan), [(0.95 - r, z) for z, r in bottle] + [(0.95 + r, z) for z, r in reversed(bottle)])
+    for (z0, r0), (z1, r1) in zip(bottle, bottle[1:]):
+        picture(p, WHITE, TEAL, [(0.95 - r0, z0), (0.95 + r0, z0), (0.95 + r1, z1), (0.95 - r1, z1)])
     for x in (-0.58, 0.58):
         rod(p, STEEL, (x, 0.56, 2.25), (x, 1.72, 2.25), 0.02, n=3 if far else 4)
     for y in (0.82, 1.45):
@@ -156,12 +157,26 @@ def box_truck(p, far):
     vehicle(p, far, plan)
     frame_rails(p, -1.10, 3.60, 1.04)
     block(p, CREAM, (-1.10, -0.80, 1.02), (1.10, 3.70, 3.02), cut=0.0 if far else 0.08)
-    block(p, GREEN, (-1.105, -0.70, 1.62), (1.105, 3.60, 1.86))
+    picture(p, CREAM, GREEN, strip(-0.70, 3.60, 1.62, 1.86))
     block(p, STEEL, (-1.02, 3.52, 0.68), (1.02, 3.66, 1.04))
     if not far:
         for s in SIDES:
             p.box(CHROME, (s * 0.10, 3.71, 1.95), (0.04, 0.05, 1.50))
     return p
+
+
+def _stakes(p, far):
+    """The fence round the bed: posts, and boards along the sides and across the ends."""
+    posts = (-0.42, 1.39, 3.20) if far else (-0.42, 0.49, 1.39, 2.30, 3.20)
+    boards = (1.36, 1.86) if far else (1.32, 1.58, 1.84)
+    for s in SIDES:
+        for y in posts:
+            p.box("wood_dark", (s * 1.02, y, 1.52), (0.06, 0.08, 0.86))
+        for z in boards:
+            p.box(WOOD, (s * 1.055, 1.39, z), (0.035, 3.78, 0.14))
+    for y in (-0.465, 3.245):
+        for z in boards:
+            p.box(WOOD, (0, y, z + 0.004), (2.06, 0.035, 0.132))
 
 
 @pair(PIECES, "StakeTruck50s", "GV_StakeTruck_Fifties")
@@ -172,15 +187,7 @@ def stake_truck(p, far):
     frame_rails(p, -0.80, 3.20, 1.04)
     block(p, WOOD, (-1.08, -0.50, 1.02), (1.08, 3.28, 1.14))
     block(p, STEEL, (-1.00, 3.10, 0.70), (1.00, 3.22, 1.04))
-    posts = (-0.42, 1.39, 3.20) if far else (-0.42, 0.49, 1.39, 2.30, 3.20)
-    for s in SIDES:
-        for y in posts:
-            p.box("wood_dark", (s * 1.02, y, 1.52), (0.06, 0.08, 0.86))
-        for z in (1.36, 1.86) if far else (1.32, 1.58, 1.84):
-            p.box(WOOD, (s * 1.055, 1.39, z), (0.035, 3.78, 0.14))
-    for y in (-0.465, 3.245):
-        for z in (1.36, 1.86) if far else (1.32, 1.58, 1.84):
-            p.box(WOOD, (0, y, z + 0.004), (2.06, 0.035, 0.132))
+    _stakes(p, far)
     for x, y, h in ((-0.48, 0.30, 0.62), (0.46, 0.34, 0.90), (-0.44, 1.50, 0.86), (0.48, 1.56, 0.60), (0.0, 2.60, 0.72)):
         block(p, "tan" if h > 0.7 else MINT, (x - 0.42, y - 0.48, 1.13), (x + 0.42, y + 0.48, 1.13 + h))
     return p
@@ -201,12 +208,8 @@ def _scooter_wheel(p, far, role, y):
         era.turned_wheel(p, 1, (0.05, y, r), profile, 14)
 
 
-@pair(PIECES, "Scooter50s", "GV_MotorScooter_Fifties")
-def motor_scooter(p, far):
-    """A motor scooter: a shield before the legs, a flat floor, two round side covers over the motor, a saddle and a spare wheel."""
-    colour, n = MINT, 5 if far else 10
-    for role, y in zip(("Wheel_Front", "Wheel_Rear"), SCOOTER_AXLES):
-        _scooter_wheel(p, far, role, y)
+def _scooter_shell(p, far, colour):
+    """Shield, floor, the cover of the motor with a round one on each side, and the front mudguard."""
     shield = [(0.20, -0.36, 0.24), (0.25, -0.43, 0.42), (0.24, -0.47, 0.70), (0.15, -0.46, 0.86)]
     lib.skin(p, colour, [[(-w, y, z), (w, y, z), (w, y + 0.03, z), (-w, y + 0.03, z)] for w, y, z in shield])
     block(p, colour, (-0.18, -0.40, 0.21), (0.18, 0.28, 0.26))
@@ -215,7 +218,12 @@ def motor_scooter(p, far):
         x = sorted((s * 0.085, s * 0.21))
         pts = [(0.53 + 0.29 * cos(2 * pi * k / (6 if far else 10)), 0.47 + 0.155 * sin(2 * pi * k / (6 if far else 10))) for k in range(6 if far else 10)]
         lib.prism(p, colour, pts, x[0], x[1], bevel=0.0 if far else 0.03, plane="x")
-    lib.skin(p, colour, [[(-0.09, y, z), (0.09, y, z), (0.07, y + 0.01, z + 0.035), (-0.07, y + 0.01, z + 0.035)] for y, z in ((-0.86, 0.31), (-0.76, 0.445), (-0.58, 0.475), (-0.42, 0.44))])
+    r, turns = SCOOTER_WHEEL, [pi * (-0.06 + k * 0.78 / (3 if far else 6)) for k in range(4 if far else 7)]                  # a mudguard round the top of the wheel
+    lib.skin(p, colour, [[(x, SCOOTER_AXLES[0] - q * cos(a), r + q * sin(a)) for x, q in ((-0.07, r + 0.025), (0.07, r + 0.025), (0.06, r + 0.05), (-0.06, r + 0.05))] for a in turns])
+
+
+def _scooter_bars(p, far, colour, n):
+    """Forks, column, handlebar and the lamp before it."""
     rod(p, CHROME, (0.075, -0.60, 0.215), (0.045, -0.46, 0.60), 0.022, n=n)
     rod(p, CHROME, (-0.075, -0.60, 0.215), (-0.045, -0.46, 0.60), 0.022, n=n)
     rod(p, CHROME, (-0.085, -0.60, 0.215), (0.085, -0.60, 0.215), 0.018, n=n)
@@ -231,6 +239,16 @@ def motor_scooter(p, far):
         p.box(LAMP, (0, -0.50, 0.955), (0.11, 0.05, 0.10))
     else:
         era.round_lamp(p, LAMP, (0, -0.515, 0.955), 0.052, 0.05)
+
+
+@pair(PIECES, "Scooter50s", "GV_MotorScooter_Fifties")
+def motor_scooter(p, far):
+    """A motor scooter: a shield before the legs, a flat floor, two round side covers over the motor, and a saddle."""
+    colour, n = MINT, 5 if far else 10
+    for role, y in zip(("Wheel_Front", "Wheel_Rear"), SCOOTER_AXLES):
+        _scooter_wheel(p, far, role, y)
+    _scooter_shell(p, far, colour)
+    _scooter_bars(p, far, colour, n)
     p.box(REAR, (0, 0.862, 0.50), (0.07, 0.05, 0.05))
     block(p, "leather_brown", (-0.13, 0.20, 0.735), (0.13, 0.76, 0.81), cut=0.0 if far else 0.03)
     block(p, WHITE, (-0.09, 0.855, 0.35), (0.09, 0.875, 0.455))

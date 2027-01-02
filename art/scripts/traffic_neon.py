@@ -12,8 +12,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import era_neon as neon
 import era_shapes as era
 import fresh_lib as lib
-from traffic_kit import (AMBER, BLACK, CHROME, END, LAMP, PILLAR, REAR, SCREEN, SIDES, STEEL, TYRE, WHITE, WINDOW, Plan, block, body_wall, cabin_wall, frame_rails,
-                         leaning, pair, panes, picture, rod, strip, vehicle)
+from traffic_kit import (AMBER, BLACK, CHROME, END, LAMP, PILLAR, REAR, SCREEN, SIDES, STEEL, TYRE, WHITE, WINDOW, Plan, block, frame_rails,
+                         pair, panes, picture, rod, strip, vehicle)
 
 PIECES, _piece = lib.registry()
 SHELL, PANE, CYAN, VIOLET, GREEN_LIGHT = "alien_dark", "screen", "glow_cyan", "glow_violet", "glow_green"
@@ -48,7 +48,7 @@ def bubble(p, far):
 
 @pair(PIECES, "NeonTaxi", "GV_Taxi_Neon")
 def taxi(p, far):
-    """A tall ground taxi: one arc from nose to tail, a lit sign, checks of light under its doors."""
+    """A tall ground taxi: one arc from nose to tail, a lit sign, black checks under its doors."""
     plan = _plan(1.90, 0.20, 0.74, [(-2.20, 0.82, 0.78, 0.10), (-2.00, 0.95, 0.90, 0.02), (-1.10, 1.0, 0.99, 0), (1.60, 1.0, 1.01, 0), (2.04, 0.96, 1.00, 0.02), (2.20, 0.86, 0.94, 0.10)],
                  [(-1.62, 1.00, SCREEN), (-0.66, 1.60, WINDOW), (0.02, 1.70, PILLAR), (0.14, 1.70, WINDOW), (1.06, 1.66, PILLAR), (1.24, 1.62, SCREEN), (2.02, 1.05, END)], 0.93,
                  (-1.36, 1.34), 0.335, YELLOW, doors=(-1.00, 0.08, 1.04), light=AMBER, lean=0.18)
@@ -59,7 +59,7 @@ def taxi(p, far):
         wide = 0.40 if far else 0.20
         y = -0.82 + k * wide
         low = 0.55 if k % 2 else 0.45
-        picture(p, BLACK, body_wall(plan), strip(y, y + wide, low, low + 0.10))
+        picture(p, YELLOW, BLACK, strip(y, y + wide, low, low + 0.10))
     return p
 
 
@@ -124,15 +124,18 @@ def van(p, far):
     return p
 
 
-def _bus_door(p, far, plan, y0, y1):
+def _bus_door(p, far, y0, y1):
     """Two leaves: dark panels below the windows, and a frame round the whole and down the middle."""
-    low, high, right = body_wall(plan), cabin_wall(plan), (-1,)
-    picture(p, SHELL, low, strip(y0, y1, 0.36, 1.13), right)
-    picture(p, SHELL, lambda y, z: plan.width / 2 - 0.03 * (z > 1.30), strip(y0, y1, 1.12, 1.31), right, 0.012)
-    posts = (y0, y1 - 0.06) if far else (y0, (y0 + y1) / 2 - 0.02, y1 - 0.06)
-    for k, y in enumerate(posts):
-        picture(p, CYAN if k == 1 and not far else SHELL, high, strip(y, y + (0.04 if k == 1 and not far else 0.06), 1.28, 2.74), right, 0.012)
-    picture(p, SHELL, high, strip(y0, y1, 2.70, 2.78), right, 0.018)
+    right = (-1,)
+    for ground in (GREY, CYAN):
+        picture(p, ground, SHELL, strip(y0, y1, 0.36, 1.37), right)
+    picture(p, GREY, PANE, strip(y0, y1, 1.37, 2.78), right)                     # no post of the wall behind the glass of a door
+    picture(p, PANE, SHELL, strip(y0, y1, 2.70, 2.78), right)
+    for y in (y0, y1 - 0.06):
+        picture(p, PANE, SHELL, strip(y, y + 0.06, 1.28, 2.70), right)
+    if not far:
+        middle = (y0 + y1) / 2
+        picture(p, PANE, CYAN, strip(middle - 0.02, middle + 0.02, 1.28, 2.70), right)
 
 
 @pair(PIECES, "NeonBus", "GV_Bus_Neon")
@@ -145,7 +148,7 @@ def bus(p, far):
     _bars(p, (-5.81, 0.98, 1.90), (5.81, 1.20, 1.90))
     block(p, AMBER, (-0.70, -5.34, 2.66), (0.70, -5.08, 2.90))                  # the route board, lit
     for y0, y1 in ((-4.98, -4.14), (-0.54, 0.68)):                              # doors from the floor to over the windows, on the right
-        _bus_door(p, far, plan, y0, y1)
+        _bus_door(p, far, y0, y1)
     for y in (-2.60, 3.60):
         block(p, SHELL, (-0.70, y - 0.90, 2.88), (0.70, y + 0.90, 3.08), cut=0.0 if far else 0.06)
     return p
@@ -199,7 +202,7 @@ def flying_van(p, far):
     era.cabin(p, FREIGHT_TOP, 1.27, (ORANGE, ORANGE, PANE))
     _lift(p, far, (("F", 1.48, -1.60, 0.84), ("R", 1.48, 1.64, 0.84)), (0.44, 0.24, 70.0))
     _bars(p, (-2.61, 1.10, 1.30), (2.63, 1.14, 1.30))
-    picture(p, WHITE, lambda y, z: leaning(FREIGHT_TOP, 1.27, y, z), strip(-0.40, 1.90, 1.52, 1.80))
+    picture(p, ORANGE, WHITE, strip(-0.40, 1.90, 1.52, 1.80))
     neon.skids(p, far, 0.74, -1.50, 1.50, 0.54)
     if far:
         return p

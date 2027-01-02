@@ -35,11 +35,11 @@ Width x height x length in meters over bumpers, mirrors and pods.
 | `GV_Convertible_Fifties_01` | Convertible, 1950s | 2.00 x 1.42 x 5.47 | 2,048 / 480 | Body: `cloth_red` |
 | `GV_RoundSedan_Fifties_01` | Round-backed sedan, 1940s | 2.11 x 1.64 x 5.17 | 1,914 / 440 | Body: `roof_green` |
 | `GV_SmallCar_Fifties_01` | Small car, 1950s | 1.73 x 1.36 x 3.46 | 1,756 / 384 | Body: `siding_blue` |
-| `GV_PanelVan_Fifties_01` | Panel van, 1950s | 2.21 x 1.96 x 5.24 | 1,836 / 404 | Body: `barn_red` |
-| `GV_MilkTruck_Fifties_01` | Milk truck, 1950s | 2.21 x 2.47 x 5.05 | 1,916 / 512 | Body: `trailer_teal` |
-| `GV_BoxTruck_Fifties_01` | Moving truck, 1950s | 2.29 x 3.02 x 7.54 | 1,670 / 404 | Cab and stripe: `roof_green` |
+| `GV_PanelVan_Fifties_01` | Panel van, 1950s | 2.21 x 1.96 x 5.24 | 1,888 / 424 | Body: `barn_red` |
+| `GV_MilkTruck_Fifties_01` | Milk truck, 1950s | 2.21 x 2.47 x 5.05 | 2,024 / 556 | Body: `trailer_teal` |
+| `GV_BoxTruck_Fifties_01` | Moving truck, 1950s | 2.29 x 3.02 x 7.54 | 1,706 / 424 | Cab and stripe: `roof_green` |
 | `GV_StakeTruck_Fifties_01` | Stake-bed truck, 1950s | 2.29 x 2.15 x 6.80 | 1,910 / 620 | Cab: `cloth_red` |
-| `GV_MotorScooter_Fifties_01` | Motor scooter, 1950s | 0.71 x 1.02 x 1.75 | 1,220 / 432 | Body: `tile_green` |
+| `GV_MotorScooter_Fifties_01` | Motor scooter, 1950s | 0.71 x 1.02 x 1.75 | 1,244 / 432 | Body: `tile_green` |
 
 ### Today
 
@@ -52,7 +52,7 @@ Width x height x length in meters over bumpers, mirrors and pods.
 | `GV_SUV_01` | SUV | 2.25 x 1.80 x 5.11 | 1,588 / 432 | Body: `office_grey` |
 | `GV_Minivan_01` | Minivan | 2.25 x 1.74 x 5.25 | 1,520 / 416 | Body: `stucco` |
 | `GV_CrewPickup_01` | Crew cab pickup | 2.33 x 1.92 x 6.23 | 1,702 / 440 | Body: `truck_blue` |
-| `GV_ParcelVan_01` | Parcel van | 2.63 x 2.91 x 7.31 | 1,444 / 404 | Lower body and stripe: `truck_blue` |
+| `GV_ParcelVan_01` | Parcel van | 2.63 x 2.91 x 7.31 | 1,484 / 412 | Lower body and stripe: `truck_blue` |
 | `GV_GarbageTruck_01` | Garbage truck | 2.81 x 3.30 x 8.71 | 1,660 / 436 | Body behind the cab: `tractor_green` |
 
 ### Neon future
@@ -60,14 +60,14 @@ Width x height x length in meters over bumpers, mirrors and pods.
 | Id | What | Size | Triangles near / far | Paint |
 |---|---|---|---|---|
 | `GV_Bubble_Neon_01` | Bubble car, neon future | 1.62 x 1.62 x 2.83 | 1,112 / 336 | Body: `alien_green` |
-| `GV_Taxi_Neon_01` | Ground taxi, neon future | 1.90 x 1.86 x 4.49 | 1,448 / 456 | Body: `paint_yellow` |
+| `GV_Taxi_Neon_01` | Ground taxi, neon future | 1.90 x 1.86 x 4.49 | 1,570 / 502 | Body: `paint_yellow` |
 | `GV_Racer_Neon_01` | Racer, neon future | 2.00 x 1.20 x 4.66 | 1,208 / 376 | Body: `label_red` |
 | `GV_Crawler_Neon_01` | Off-roader, neon future | 2.10 x 2.10 x 5.00 | 1,316 / 404 | Body: `stucco` |
 | `GV_Pickup_Neon_01` | Pickup, neon future | 2.00 x 1.78 x 5.33 | 1,294 / 412 | Body: `trailer_teal` |
 | `GV_Van_Neon_01` | Delivery van, neon future | 2.00 x 2.30 x 5.35 | 1,192 / 344 | Body: `label_blue` |
-| `GV_Bus_Neon_01` | Ground bus, neon future | 2.51 x 3.08 x 11.69 | 1,486 / 500 | Body: `office_grey` |
+| `GV_Bus_Neon_01` | Ground bus, neon future | 2.50 x 3.08 x 11.69 | 1,505 / 479 | Body: `office_grey` |
 | `GV_Truck_Neon_01` | Hauler, neon future | 2.37 x 3.00 x 7.64 | 1,276 / 388 | Cab: `alien_violet` |
-| `GV_FlyingVan_01` | Flying van | 3.81 x 2.16 x 5.31 | 1,084 / 340 | Body: `basket_orange` |
+| `GV_FlyingVan_01` | Flying van | 3.81 x 2.16 x 5.31 | 1,092 / 348 | Body: `basket_orange` |
 | `GV_FlyingCar_Solo_01` | Flying car, single seat | 3.09 x 1.56 x 3.98 | 1,116 / 328 | Body: `alien_violet` |
 
 ## How they are made
@@ -82,3 +82,5 @@ Width x height x length in meters over bumpers, mirrors and pods.
 ## Not done
 
 No doors, hoods or tailgates open. Nobody gets in, apart from the open car's seats. Not opened in a game engine.
+
+The convertible's screen is a thin slab of glass in the open air with real benches behind it: a game that draws a room behind each pane has to treat it as plain clear glass and seat people on the benches.

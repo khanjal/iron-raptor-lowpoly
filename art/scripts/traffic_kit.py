@@ -10,6 +10,10 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import bpy  # noqa: F401  before bmesh: the venv build only has it once bpy is in
+import bmesh
+from mathutils import Vector
+
 import era_shapes as era
 import fresh_lib as lib
 from era_shapes import AMBER, BLACK, BOTTOM, CHROME, DARK, DECK, END, GLASS, LAMP, LOWER, MIDDLE, PILLAR, REAR, SCREEN, SIDES, TYRE, WHITE, WINDOW
@@ -89,19 +93,21 @@ def _under_body(plan):
     return [y for y in plan.axles if y + plan.radius < plan.rows[-1][0]]
 
 
-def _body(p, far, plan):
-    stations, wells = sections(plan), [(a[0], b[0]) for a, b in zip(plan.rows, plan.rows[1:]) if len(a) > 4 and len(b) > 4]
+def _body_paint(plan):
+    """paint(y, k): the color of face k of a ring at y."""
+    wells = [(a[0], b[0]) for a, b in zip(plan.rows, plan.rows[1:]) if len(a) > 4 and len(b) > 4]
+    fixed = [(MIDDLE, plan.line), (LOWER, plan.lower), ((BOTTOM,), plan.under)]
+    lookup = {k: colour for faces, colour in fixed if colour for k in faces}
 
     def paint(y, k):
-        if k == BOTTOM:
-            return plan.under
-        if k in MIDDLE and plan.line:
-            return plan.line
-        if k in LOWER and plan.lower:
-            return plan.lower
         if k in DECK and any(a < y < b for a, b in wells):
             return DARK
-        return plan.colour
+        return lookup.get(k, plan.colour)
+    return paint
+
+
+def _body(p, far, plan):
+    stations, paint = sections(plan), _body_paint(plan)
     if far:
         era.far_body(p, stations, paint, (plan.colour, plan.colour))
         return
@@ -147,35 +153,27 @@ def _cabin(p, far, plan):
 
 
 # ===== Markings =====================================================================================================
-def leaning(rows, belt, y, z):
-    """Where the side wall of a cabin is at (y, z): half its width there."""
-    for a, b in zip(rows, rows[1:]):
-        if a[0] <= y <= b[0]:
-            t = (y - a[0]) / (b[0] - a[0])
-            top, side, foot = (a[k] + (b[k] - a[k]) * t for k in (1, 2, 5))
-            return foot + (side - foot) * (z - belt) / (top - belt)
-    raise ValueError(f"no wall at {y}")
+def _clip(bm, faces, at, way):
+    """Cut faces along the plane through `at`; those on the side `way` points to."""
+    geom = list({x for f in faces for x in (f, *f.edges, *f.verts)})
+    cut = bmesh.ops.bisect_plane(bm, geom=geom, plane_co=at, plane_no=way, dist=1e-5)["geom"]
+    return [f for f in cut if isinstance(f, bmesh.types.BMFace) and (f.calc_center_median() - at).dot(way) > 1e-6]
 
 
-def cabin_wall(plan):
-    """wall(y, z) of a plan's cabin, for `picture`."""
-    rows = _cabin_rows(plan)
-    return lambda y, z: leaning(rows, plan.belt, y, z)
-
-
-def body_wall(plan):
-    """wall(y, z) of a plan's body below the waist."""
-    def wall(y, z):
-        _, low, w_low, w_mid, mid, *_ = era.between(sections(plan), y)
-        return w_low + (w_mid - w_low) * (z - low) / (mid - low)
-    return wall
-
-
-def picture(p, colour, wall, outline, sides=SIDES, proud=0.006):
-    """A flat marking on both side walls: an outline (y, z) laid on the wall, which may lean."""
+def picture(p, ground, colour, outline, sides=SIDES):
+    """Paint an outline on the side walls: what of the color `ground` lies in it becomes `colour`, in the surface itself. outline = the corners
+    (y, z) of a convex shape, in order."""
+    middle = Vector((0, sum(y for y, _ in outline) / len(outline), sum(z for _, z in outline) / len(outline)))
+    base, mark = p._bm(ground), p._bm(colour)
     for s in sides:
-        rows = [[(s * (wall(y, z) + out), y, z) for y, z in outline] for out in (-0.03, proud)]
-        lib.skin(p, colour, rows)
+        base.normal_update()
+        faces = [f for f in base.faces if f.normal.x * s > 0.5]
+        for (y0, z0), (y1, z1) in zip(outline, [*outline[1:], outline[0]]):
+            at, way = Vector((0, y0, z0)), Vector((0, z0 - z1, y1 - y0))
+            faces = _clip(base, faces, at, way if (middle - at).dot(way) > 0 else -way)
+        for f in faces:
+            mark.faces.new([mark.verts.new(v.co) for v in f.verts]).normal_update()
+        bmesh.ops.delete(base, geom=faces, context="FACES")
 
 
 def strip(y0, y1, z0, z1):
@@ -211,14 +209,32 @@ def _bumpers(p, far, plan, front, back):
             p.box(colour, (0, y - way * 0.01, z), (2 * half - 0.01, 0.10, tall))
 
 
+def _grille(p, far, plan, front):
+    z, w, h, colour = plan.grille
+    p.box(colour, (0, front - 0.002, z), (w, 0.05, h))
+    if not far and colour == CHROME:
+        for k in range(3):
+            p.box(BLACK, (0, front - 0.004, z + h * (k - 1) * 0.30), (w * 0.94, 0.06, h * 0.13))
+
+
+def _plates(p, plan, front, back):
+    reach = 0.15 if plan.bumper and plan.bumper[3] == CHROME else 0.045
+    p.box(WHITE, (0, front - reach, plan.plates[0]), (0.30, 0.05, 0.13))
+    p.box(WHITE, (0, back + 0.012, plan.plates[1]), (0.30, 0.05, 0.13))
+
+
+def _mirrors(p, plan):
+    y, z = plan.mirror
+    for s in SIDES:
+        x = plan.width / 2 - plan.cab_in
+        rod(p, BLACK, (s * (x - 0.05), y, z), (s * (x + 0.13), y, z + 0.06), 0.018, n=4)
+        p.box(plan.roof or plan.colour, (s * (x + 0.17), y, z + 0.08), (0.15, 0.07, 0.12))
+
+
 def _trim(p, far, plan):
     front, back = plan.rows[0][0], plan.tail or plan.rows[-1][0]
     if plan.grille:
-        z, w, h, colour = plan.grille
-        p.box(colour, (0, front - 0.002, z), (w, 0.05, h))
-        if not far and colour == CHROME:
-            for k in range(3):
-                p.box(BLACK, (0, front - 0.004, z + h * (k - 1) * 0.30), (w * 0.94, 0.06, h * 0.13))
+        _grille(p, far, plan, front)
     _lamps(p, far, plan, front, LAMP, plan.front, -1)
     _lamps(p, far, plan, back, REAR, plan.rear, 1)
     if plan.bumper:
@@ -226,18 +242,12 @@ def _trim(p, far, plan):
     if far:
         return
     if plan.plates:
-        reach = 0.15 if plan.bumper and plan.bumper[3] == CHROME else 0.045
-        p.box(WHITE, (0, front - reach, plan.plates[0]), (0.30, 0.05, 0.13))
-        p.box(WHITE, (0, back + 0.012, plan.plates[1]), (0.30, 0.05, 0.13))
+        _plates(p, plan, front, back)
     for y, z in plan.handles:
         for s in SIDES:
             p.box(CHROME, (s * (half_at(plan, y) - 0.012), y, z), (0.05, 0.15, 0.025))
     if plan.mirror:
-        y, z = plan.mirror
-        for s in SIDES:
-            x = plan.width / 2 - plan.cab_in
-            rod(p, BLACK, (s * (x - 0.05), y, z), (s * (x + 0.13), y, z + 0.06), 0.018, n=4)
-            p.box(plan.roof or plan.colour, (s * (x + 0.17), y, z + 0.08), (0.15, 0.07, 0.12))
+        _mirrors(p, plan)
 
 
 def _wheels(p, far, plan):
@@ -277,4 +287,4 @@ def frame_rails(p, y0, y1, z, colour=STEEL, half=0.42):
 
 
 __all__ = ["AMBER", "BLACK", "CHROME", "DARK", "END", "GLASS", "LAMP", "PILLAR", "PLAIN", "REAR", "SCREEN", "SIDES", "STEEL", "TYRE", "WHITE", "WINDOW", "Plan",
-           "block", "body_wall", "cabin_wall", "frame_rails", "half_at", "leaning", "lib", "pair", "panes", "picture", "rod", "strip", "sweep", "vehicle"]
+           "block", "frame_rails", "half_at", "lib", "pair", "panes", "picture", "rod", "strip", "sweep", "vehicle"]

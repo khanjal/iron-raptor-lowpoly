@@ -9,7 +9,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import fresh_lib as lib
-from traffic_kit import (AMBER, BLACK, CHROME, END, PILLAR, SCREEN, SIDES, STEEL, WHITE, WINDOW, Plan, block, cabin_wall, frame_rails, pair, picture, rod, strip, vehicle)
+from traffic_kit import (AMBER, BLACK, CHROME, END, PILLAR, SCREEN, SIDES, STEEL, WHITE, WINDOW, Plan, block, frame_rails, pair, picture, rod, strip, vehicle)
 
 PIECES, _piece = lib.registry()
 SLATE, YELLOW, GREEN, RED, BLUE, TAN, SILVER = "fabric_blue", "banana_yellow", "tractor_green", "label_red", "truck_blue", "stucco", "siding_grey"
@@ -115,7 +115,7 @@ def parcel_van(p, far):
                 doors=(-1.82,), handles=((-1.98, 1.14),), front=((0.78, 0.98, 0.24, 0.18),), rear=((0.96, 1.02, 0.14, 0.28),), grille=(0.92, 0.94, 0.28, BLACK),
                 bumper=(0.58, 0.58, 0.18, PLASTIC), mirror=(-2.66, 1.60), plates=(0.58, 0.84), tyre=0.26, lean=0.05, cab_in=0.06)
     vehicle(p, far, plan)
-    picture(p, BLUE, cabin_wall(plan), strip(-1.60, 3.20, 1.92, 2.10))
+    picture(p, WHITE, BLUE, strip(-1.60, 3.20, 1.92, 2.10))
     p.box(SILVER, (0, 3.53, 1.95), (1.56, 0.06, 1.50))                          # the roll-up door
     if far:
         return p
@@ -150,7 +150,7 @@ def garbage_truck(p, far):
     for s in SIDES:
         rod(p, CHROME, (s * 1.20, 3.50, 2.30), (s * 1.20, 2.40, 3.00), 0.05, n=6)
         block(p, STEEL, (s * 0.90 - 0.28, 4.00, 0.46), (s * 0.90 + 0.28, 4.34, 0.51))                       # a step to ride on, and a rail to hold
-        for x in (0.68, 1.12):
+        for x in (0.68, 1.00):
             block(p, STEEL, (s * x - 0.025, 4.06, 0.48), (s * x + 0.025, 4.14, 0.92))
         rod(p, CHROME, (s * 1.20, 4.10, 1.20), (s * 1.20, 4.10, 2.10), 0.022, n=5)
         for z in (1.26, 2.04):
