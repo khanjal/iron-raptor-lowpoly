@@ -1,5 +1,6 @@
 """The wardrobe bodies: every garment in every body, one body's list as good as another's, swatches no two slots share, and sizes a game can carry."""
 
+import collections
 import json
 import struct
 import sys
@@ -11,13 +12,15 @@ sys.path[:0] = [str(ROOT / "tests"), str(ROOT / "tools")]
 import catalog_wardrobe  # noqa: E402
 import check_site  # noqa: E402
 import glbrig  # noqa: E402
+from test_people_thumbs import joined  # noqa: E402
 
 LIST = json.loads((ROOT / "site" / "wardrobe.json").read_text(encoding="utf-8"))
 GARMENTS = LIST["garments"]
 SLOTS = [row["slot"] for row in LIST["slots"]]
 ENTRIES = {a["id"]: a for a in json.loads((ROOT / "site" / "manifest.json").read_text(encoding="utf-8"))["assets"] if a["type"] == catalog_wardrobe.TYPE}
-FILE_LIMIT, WORN_LIMIT = 4_500_000, 4000           # bytes of a body with its closet, triangles of one dressed person
+FILE_LIMIT, WORN_LIMIT = 4_500_000, 4700           # bytes of a body with its closet, triangles of one dressed person
 GRID = 16
+HAND = {"hand", "thumb", "index", "middle", "ring", "pinky"}
 HEM, SIDEWAYS = .45, .004                          # below every skirt, and how far the seat may move a bare leg sideways there, metres
 
 
@@ -76,6 +79,36 @@ class Wardrobe(unittest.TestCase):
             for name, mesh in self.meshes(body).items():
                 rows = glbrig.accessor(doc, binary, mesh["primitives"][0]["attributes"]["WEIGHTS_0"])
                 self.assertTrue(all(abs(sum(row) - 1.0) < 1e-6 for row in rows), f"{body}: {name}")
+
+    def body_mesh(self, body):
+        """The body's own mesh: (points, the bone each follows most, the swatch of each, the triangles)."""
+        doc, binary, _size = self.glbs[body]
+        names = [doc["nodes"][node]["name"] for node in doc["skins"][0]["joints"]]
+        primitive = self.meshes(body)[LIST["body"]["mesh"]]["primitives"][0]
+        at, joints, weights, uvs = (glbrig.accessor(doc, binary, primitive["attributes"][name]) for name in ("POSITION", "JOINTS_0", "WEIGHTS_0", "TEXCOORD_0"))
+        leads = [names[max(zip(ws, js))[1]] for js, ws in zip(joints, weights)]
+        index = [i[0] for i in glbrig.accessor(doc, binary, primitive["indices"])]
+        return at, leads, [int(v * GRID) * GRID + int(u * GRID) for u, v in uvs], [index[k:k + 3] for k in range(0, len(index), 3)]
+
+    def test_every_finger_has_a_nail(self):
+        nail = next(row["swatch"] for row in LIST["body"]["colors"] if row["part"] == "Nails")
+        ends = {f"{digit}_03_{side}" for digit in ("thumb", "index", "middle", "ring", "pinky") for side in "lr"}
+        for body in self.glbs:
+            _at, leads, swatches, faces = self.body_mesh(body)
+            nails = [{leads[i] for i in face} for face in faces if swatches[face[0]] == nail]
+            self.assertEqual(sorted(bone for bones in nails for bone in bones), sorted([*ends, *ends]), body)          # two triangles each
+
+    def test_a_hand_is_one_closed_skin(self):
+        for body in self.glbs:
+            self.assertEqual(joined(ROOT / "site" / "models" / f"{body}.glb"), {"l", "r"}, body)
+            at, leads, _swatches, faces = self.body_mesh(body)
+            spot = [tuple(round(c, 5) for c in point) for point in at]
+            edges = collections.Counter()
+            for face in faces:
+                if all(leads[i].split("_")[0] in HAND for i in face):
+                    edges.update(frozenset((spot[a], spot[b])) for a, b in zip(face, face[1:] + face[:1]))
+            self.assertTrue(edges, body)
+            self.assertEqual({count for count in edges.values()}, {2}, body)
 
     def test_a_beard_moves_with_the_head_only(self):
         beards = [g["mesh"] for g in GARMENTS if g["slot"] == "Beard"]

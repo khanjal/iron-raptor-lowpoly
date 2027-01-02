@@ -715,7 +715,7 @@ AS_DRAWN = "As drawn"                       # the first of a person's presets: t
 
 def _person_presets(parts):
     """{preset name: {"set": {part: colour}}} for a person with these {part name: swatch}."""
-    out = {name: {"set": {"Skin": swatch}} for name, swatch in SKIN_TONES.items() if parts["Skin"] != swatch}
+    out = {name: {"set": {"Skin": swatch}} for name, swatch in SKIN_TONES.items() if swatch not in (parts["Skin"], parts["Skin"][0])}
     out.update({name: {"set": {"Hair": swatch}} for name, swatch in HAIR_COLOURS.items() if "Hair" in parts and parts["Hair"] != swatch})
     clothes = [part for part in parts if part not in ("Skin", "Hair")]
     for name, (top, bottoms, shoes, more) in CLOTHES.items():
