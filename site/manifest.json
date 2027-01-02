@@ -14730,6 +14730,62 @@
    ]
   },
   {
+   "id": "GH_CueRack_01",
+   "name": "Rack of cues",
+   "type": "appliances/service/cue-rack",
+   "tags": [
+    "billiards",
+    "break-room",
+    "cue",
+    "dark-wood",
+    "game",
+    "game-room",
+    "indoor",
+    "light-wood",
+    "new",
+    "office",
+    "pool",
+    "rack",
+    "table",
+    "triangle",
+    "wall"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1112,
+   "size": [
+    0.68,
+    1.543,
+    0.1
+   ],
+   "glb": "models/GH_CueRack_01.glb",
+   "thumb": "thumbs/GH_CueRack_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Wood",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Dark wood",
+     "hex": "#6B4A2E",
+     "swap": {}
+    },
+    {
+     "name": "Light wood",
+     "hex": "#C9A06A",
+     "swap": {
+      "1": "#C9A06A"
+     }
+    }
+   ]
+  },
+  {
    "id": "GH_Foosball_01",
    "name": "Foosball table",
    "type": "appliances/service/foosball",
@@ -15443,6 +15499,383 @@
    ]
   },
   {
+   "id": "GH_PoolTable_01",
+   "name": "Pool table",
+   "type": "appliances/service/pool-table",
+   "tags": [
+    "balls",
+    "billiards",
+    "blue-cloth",
+    "break-room",
+    "cloth",
+    "cue",
+    "game",
+    "game-room",
+    "green-cloth",
+    "indoor",
+    "new",
+    "office",
+    "pockets",
+    "pool",
+    "red-cloth",
+    "table"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 5360,
+   "size": [
+    2.506,
+    0.835,
+    1.388
+   ],
+   "glb": "models/GH_PoolTable_01.glb",
+   "thumb": "thumbs/GH_PoolTable_01.png",
+   "parts": {
+    "Ball0": {
+     "kind": "slide",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.56,
+      0.7936,
+      -0.0
+     ],
+     "limit": 0.1,
+     "rest": 0.0,
+     "label": "Ball 0",
+     "short": "Ball 0",
+     "group": "Other"
+    },
+    "Ball1": {
+     "kind": "slide",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.56,
+      0.7936,
+      -0.0
+     ],
+     "limit": 0.1,
+     "rest": 0.0,
+     "label": "Ball 1",
+     "short": "Ball 1",
+     "group": "Other"
+    },
+    "Ball2": {
+     "kind": "slide",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.6101,
+      0.7936,
+      -0.0289
+     ],
+     "limit": 0.1,
+     "rest": 0.0,
+     "label": "Ball 2",
+     "short": "Ball 2",
+     "group": "Other"
+    },
+    "Ball3": {
+     "kind": "slide",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.6601,
+      0.7936,
+      -0.0578
+     ],
+     "limit": 0.1,
+     "rest": 0.0,
+     "label": "Ball 3",
+     "short": "Ball 3",
+     "group": "Other"
+    },
+    "Ball4": {
+     "kind": "slide",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.7102,
+      0.7936,
+      -0.0867
+     ],
+     "limit": 0.1,
+     "rest": 0.0,
+     "label": "Ball 4",
+     "short": "Ball 4",
+     "group": "Other"
+    },
+    "Ball5": {
+     "kind": "slide",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.7602,
+      0.7936,
+      0.1156
+     ],
+     "limit": 0.1,
+     "rest": 0.0,
+     "label": "Ball 5",
+     "short": "Ball 5",
+     "group": "Other"
+    },
+    "Ball6": {
+     "kind": "slide",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.7602,
+      0.7936,
+      -0.0578
+     ],
+     "limit": 0.1,
+     "rest": 0.0,
+     "label": "Ball 6",
+     "short": "Ball 6",
+     "group": "Other"
+    },
+    "Ball7": {
+     "kind": "slide",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.7102,
+      0.7936,
+      0.0289
+     ],
+     "limit": 0.1,
+     "rest": 0.0,
+     "label": "Ball 7",
+     "short": "Ball 7",
+     "group": "Other"
+    },
+    "Ball8": {
+     "kind": "slide",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.6601,
+      0.7936,
+      -0.0
+     ],
+     "limit": 0.1,
+     "rest": 0.0,
+     "label": "Ball 8",
+     "short": "Ball 8",
+     "group": "Other"
+    },
+    "Ball9": {
+     "kind": "slide",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.6101,
+      0.7936,
+      0.0289
+     ],
+     "limit": 0.1,
+     "rest": 0.0,
+     "label": "Ball 9",
+     "short": "Ball 9",
+     "group": "Other"
+    },
+    "Ball10": {
+     "kind": "slide",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.6601,
+      0.7936,
+      0.0578
+     ],
+     "limit": 0.1,
+     "rest": 0.0,
+     "label": "Ball 10",
+     "short": "Ball 10",
+     "group": "Other"
+    },
+    "Ball11": {
+     "kind": "slide",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.7102,
+      0.7936,
+      0.0867
+     ],
+     "limit": 0.1,
+     "rest": 0.0,
+     "label": "Ball 11",
+     "short": "Ball 11",
+     "group": "Other"
+    },
+    "Ball12": {
+     "kind": "slide",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.7602,
+      0.7936,
+      -0.1156
+     ],
+     "limit": 0.1,
+     "rest": 0.0,
+     "label": "Ball 12",
+     "short": "Ball 12",
+     "group": "Other"
+    },
+    "Ball13": {
+     "kind": "slide",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.7602,
+      0.7936,
+      0.0578
+     ],
+     "limit": 0.1,
+     "rest": 0.0,
+     "label": "Ball 13",
+     "short": "Ball 13",
+     "group": "Other"
+    },
+    "Ball14": {
+     "kind": "slide",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.7102,
+      0.7936,
+      -0.0289
+     ],
+     "limit": 0.1,
+     "rest": 0.0,
+     "label": "Ball 14",
+     "short": "Ball 14",
+     "group": "Other"
+    },
+    "Ball15": {
+     "kind": "slide",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.7602,
+      0.7936,
+      -0.0
+     ],
+     "limit": 0.1,
+     "rest": 0.0,
+     "label": "Ball 15",
+     "short": "Ball 15",
+     "group": "Other"
+    },
+    "Cue": {
+     "kind": "slide",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.72,
+      0.8205,
+      0.681
+     ],
+     "limit": 0.2,
+     "rest": 0.0,
+     "label": "Cue",
+     "short": "Cue",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GH_PoolTable_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Cloth",
+     "swatch": 39,
+     "hex": "#3F7D3A"
+    },
+    {
+     "part": "Wood",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green cloth",
+     "hex": "#3F7D3A",
+     "swap": {}
+    },
+    {
+     "name": "Blue cloth",
+     "hex": "#2F5F8F",
+     "swap": {
+      "39": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Red cloth",
+     "hex": "#8E2F2A",
+     "swap": {
+      "39": "#8E2F2A"
+     }
+    }
+   ]
+  },
+  {
    "id": "GH_SkeeBall_01",
    "name": "Skee-ball lane",
    "type": "appliances/service/skee-ball",
@@ -15587,6 +16020,123 @@
      "part": "Front panel",
      "swatch": 42,
      "hex": "#E0B83A"
+    }
+   ]
+  },
+  {
+   "id": "GH_PingPong_01",
+   "name": "Table tennis table",
+   "type": "appliances/service/table-tennis",
+   "tags": [
+    "ball",
+    "bat",
+    "blue",
+    "break-room",
+    "game",
+    "game-room",
+    "green",
+    "indoor",
+    "net",
+    "new",
+    "office",
+    "paddle",
+    "ping-pong",
+    "table",
+    "table-tennis"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 3364,
+   "size": [
+    2.74,
+    0.918,
+    1.831
+   ],
+   "glb": "models/GH_PingPong_01.glb",
+   "thumb": "thumbs/GH_PingPong_01.png",
+   "parts": {
+    "PaddleL": {
+     "kind": "slide",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -1.02,
+      0.7712,
+      0.38
+     ],
+     "limit": 0.1,
+     "rest": 0.0,
+     "label": "Left paddle",
+     "short": "Left paddle",
+     "group": "Other"
+    },
+    "PaddleR": {
+     "kind": "slide",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      1.02,
+      0.7712,
+      -0.38
+     ],
+     "limit": 0.1,
+     "rest": 0.0,
+     "label": "Right paddle",
+     "short": "Right paddle",
+     "group": "Other"
+    },
+    "Ball": {
+     "kind": "slide",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.62,
+      0.78,
+      0.1
+     ],
+     "limit": 0.1,
+     "rest": 0.0,
+     "label": "Ball",
+     "short": "Ball",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GH_PingPong_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Top",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    },
+    {
+     "part": "Frame",
+     "swatch": 3,
+     "hex": "#4A525A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#2F5A3A",
+     "swap": {
+      "40": "#2F5A3A"
+     }
     }
    ]
   },
@@ -218209,6 +218759,220 @@
    ]
   },
   {
+   "id": "GS_DumbbellRack_01",
+   "name": "Rack of dumbbells",
+   "type": "sports/equipment/dumbbell-rack",
+   "tags": [
+    "blue",
+    "dumbbell",
+    "exercise",
+    "fitness",
+    "green",
+    "gym",
+    "indoor",
+    "new",
+    "office",
+    "rack",
+    "red",
+    "shelf",
+    "weights"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2592,
+   "size": [
+    1.38,
+    0.84,
+    0.54
+   ],
+   "glb": "models/GS_DumbbellRack_01.glb",
+   "thumb": "thumbs/GS_DumbbellRack_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Color",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    },
+    {
+     "part": "Frame",
+     "swatch": 3,
+     "hex": "#4A525A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "40": "#B8443B"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "40": "#3F7D3A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GS_DeskBike_01",
+   "name": "Desk bike",
+   "type": "sports/equipment/exercise-bike",
+   "tags": [
+    "bicycle",
+    "bike",
+    "blue",
+    "cardio",
+    "cycling",
+    "desk",
+    "exercise",
+    "fitness",
+    "green",
+    "gym",
+    "indoor",
+    "new",
+    "office",
+    "pedals",
+    "red",
+    "stationary"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1704,
+   "size": [
+    0.66,
+    1.29,
+    1.152
+   ],
+   "glb": "models/GS_DeskBike_01.glb",
+   "thumb": "thumbs/GS_DeskBike_01.png",
+   "parts": {
+    "Flywheel": {
+     "kind": "spin",
+     "axis": [
+      -1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.33,
+      -0.3
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Flywheel",
+     "short": "Flywheel",
+     "group": "Other"
+    },
+    "Crank": {
+     "kind": "spin",
+     "axis": [
+      -1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.33,
+      0.02
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Crank",
+     "short": "Crank",
+     "group": "Other"
+    },
+    "PedalR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.092,
+      0.33,
+      -0.145
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Right pedal",
+     "short": "Right pedal",
+     "group": "Other"
+    },
+    "PedalL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.092,
+      0.33,
+      0.185
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Left pedal",
+     "short": "Left pedal",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GS_DeskBike_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Color",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    },
+    {
+     "part": "Frame",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Board",
+     "swatch": 131,
+     "hex": "#D6C6A5"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "40": "#B8443B"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "40": "#3F7D3A"
+     }
+    }
+   ]
+  },
+  {
    "id": "GS_Frisbee_01",
    "name": "Frisbee",
    "type": "sports/equipment/frisbee",
@@ -218428,6 +219192,63 @@
    ]
   },
   {
+   "id": "GS_Kettlebells_01",
+   "name": "Three kettlebells",
+   "type": "sports/equipment/kettlebell",
+   "tags": [
+    "black",
+    "exercise",
+    "fitness",
+    "gray",
+    "grey",
+    "gym",
+    "indoor",
+    "kettlebell",
+    "new",
+    "office",
+    "weights"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 744,
+   "size": [
+    0.736,
+    0.33,
+    0.228
+   ],
+   "glb": "models/GS_Kettlebells_01.glb",
+   "thumb": "thumbs/GS_Kettlebells_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Bodies",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Handles",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {}
+    },
+    {
+     "name": "Gray",
+     "hex": "#4A525A",
+     "swap": {
+      "7": "#4A525A"
+     }
+    }
+   ]
+  },
+  {
    "id": "GS_Skateboard_01",
    "name": "Skateboard",
    "type": "sports/equipment/skateboard",
@@ -218551,6 +219372,166 @@
      "part": "Grip and bumper",
      "swatch": 7,
      "hex": "#1B1B1E"
+    }
+   ]
+  },
+  {
+   "id": "GS_DeskTreadmill_01",
+   "name": "Desk treadmill",
+   "type": "sports/equipment/treadmill",
+   "tags": [
+    "belt",
+    "blue",
+    "cardio",
+    "desk",
+    "exercise",
+    "fitness",
+    "green",
+    "gym",
+    "indoor",
+    "new",
+    "office",
+    "red",
+    "running",
+    "treadmill",
+    "walking"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1248,
+   "size": [
+    0.75,
+    1.305,
+    1.73
+   ],
+   "glb": "models/GS_DeskTreadmill_01.glb",
+   "thumb": "thumbs/GS_DeskTreadmill_01.png",
+   "parts": {
+    "Belt": {
+     "kind": "slide",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.0,
+      0.15,
+      -0.0
+     ],
+     "limit": -0.2,
+     "rest": 0.0,
+     "label": "Belt",
+     "short": "Belt",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GS_DeskTreadmill_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Color",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    },
+    {
+     "part": "Frame",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Board",
+     "swatch": 131,
+     "hex": "#D6C6A5"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "40": "#B8443B"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "40": "#3F7D3A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GS_WeightBench_01",
+   "name": "Bench with a barbell",
+   "type": "sports/equipment/weight-bench",
+   "tags": [
+    "barbell",
+    "bench",
+    "blue",
+    "exercise",
+    "fitness",
+    "green",
+    "gym",
+    "indoor",
+    "new",
+    "office",
+    "plates",
+    "press",
+    "red",
+    "weights"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1996,
+   "size": [
+    1.92,
+    1.157,
+    1.27
+   ],
+   "glb": "models/GS_WeightBench_01.glb",
+   "thumb": "thumbs/GS_WeightBench_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Color",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    },
+    {
+     "part": "Frame",
+     "swatch": 3,
+     "hex": "#4A525A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "40": "#B8443B"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "40": "#3F7D3A"
+     }
     }
    ]
   },

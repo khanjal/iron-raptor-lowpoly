@@ -2364,3 +2364,11 @@ BUILD.update(catalog_standing.BUILD_STANDING)
 PAINTS.update(catalog_standing.PAINTS_STANDING)
 for _id, _r in catalog_standing.ASSETS_STANDING.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
+# ===== The gym and the game room of an office (tools/catalog_commons.py) ==============================================
+import catalog_commons  # noqa: E402
+
+BUILD.update(catalog_commons.BUILD_COMMONS)
+PAINTS.update(catalog_commons.PAINTS_COMMONS)
+for _id, _r in catalog_commons.ASSETS_COMMONS.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])

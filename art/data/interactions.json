@@ -88081,6 +88081,336 @@
      "part": null
     }
    }
+  },
+  "GH_PingPong_01": {
+   "parts": {
+    "PaddleL": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      -1.02,
+      -0.38,
+      0.7712
+     ],
+     "limit": 0.1,
+     "rest": 0.0
+    },
+    "PaddleR": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      1.02,
+      0.38,
+      0.7712
+     ],
+     "limit": 0.1,
+     "rest": 0.0
+    },
+    "Ball": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      -0.62,
+      -0.1,
+      0.78
+     ],
+     "limit": 0.1,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Player_1": {
+     "position": [
+      -1.75,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.5,
+      0.6,
+      1.8
+     ],
+     "part": null
+    },
+    "Player_2": {
+     "position": [
+      1.75,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.5,
+      0.6,
+      1.8
+     ],
+     "part": null
+    }
+   }
+  },
+  "GH_PoolTable_01": {
+   "parts": {
+    "Ball0": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      -0.56,
+      0.0,
+      0.7936
+     ],
+     "limit": 0.1,
+     "rest": 0.0
+    },
+    "Ball1": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      0.56,
+      0.0,
+      0.7936
+     ],
+     "limit": 0.1,
+     "rest": 0.0
+    },
+    "Ball2": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      0.6101,
+      0.0289,
+      0.7936
+     ],
+     "limit": 0.1,
+     "rest": 0.0
+    },
+    "Ball3": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      0.6601,
+      0.0578,
+      0.7936
+     ],
+     "limit": 0.1,
+     "rest": 0.0
+    },
+    "Ball4": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      0.7102,
+      0.0867,
+      0.7936
+     ],
+     "limit": 0.1,
+     "rest": 0.0
+    },
+    "Ball5": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      0.7602,
+      -0.1156,
+      0.7936
+     ],
+     "limit": 0.1,
+     "rest": 0.0
+    },
+    "Ball6": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      0.7602,
+      0.0578,
+      0.7936
+     ],
+     "limit": 0.1,
+     "rest": 0.0
+    },
+    "Ball7": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      0.7102,
+      -0.0289,
+      0.7936
+     ],
+     "limit": 0.1,
+     "rest": 0.0
+    },
+    "Ball8": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      0.6601,
+      0.0,
+      0.7936
+     ],
+     "limit": 0.1,
+     "rest": 0.0
+    },
+    "Ball9": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      0.6101,
+      -0.0289,
+      0.7936
+     ],
+     "limit": 0.1,
+     "rest": 0.0
+    },
+    "Ball10": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      0.6601,
+      -0.0578,
+      0.7936
+     ],
+     "limit": 0.1,
+     "rest": 0.0
+    },
+    "Ball11": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      0.7102,
+      -0.0867,
+      0.7936
+     ],
+     "limit": 0.1,
+     "rest": 0.0
+    },
+    "Ball12": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      0.7602,
+      0.1156,
+      0.7936
+     ],
+     "limit": 0.1,
+     "rest": 0.0
+    },
+    "Ball13": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      0.7602,
+      -0.0578,
+      0.7936
+     ],
+     "limit": 0.1,
+     "rest": 0.0
+    },
+    "Ball14": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      0.7102,
+      0.0289,
+      0.7936
+     ],
+     "limit": 0.1,
+     "rest": 0.0
+    },
+    "Ball15": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      0.7602,
+      0.0,
+      0.7936
+     ],
+     "limit": 0.1,
+     "rest": 0.0
+    },
+    "Cue": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      -0.72,
+      -0.681,
+      0.8205
+     ],
+     "limit": 0.2,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GS_DeskBike_01": {
+   "parts": {
+    "Flywheel": {
+     "kind": "spin",
+     "axis": [
+      -1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.3,
+      0.33
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Crank": {
+     "kind": "spin",
+     "axis": [
+      -1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      -0.02,
+      0.33
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "PedalR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.092,
+      0.145,
+      0.33
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "PedalL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -0.092,
+      -0.185,
+      0.33
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GS_DeskTreadmill_01": {
+   "parts": {
+    "Belt": {
+     "kind": "slide",
+     "axis": "y",
+     "pivot": [
+      0.0,
+      0.0,
+      0.15
+     ],
+     "limit": -0.2,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
   }
  }
 }
