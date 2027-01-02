@@ -150,6 +150,9 @@ _worn("hang", "GW_Medal_01", "Winner's medal", "medal", "medal award winner spor
 _worn("hang", "GW_BeadNecklace_01", "Bead necklace", "necklace", "necklace beads jewelry teal orange", "Teal and orange",
       {"First beads": "trailer_teal", "Second beads": "food_orange", "Thread": "paint_white"},
       (("Pearls", ("porcelain", "linen", "paint_white")), ("Black and gold", ("black", "gold", "rubber"))))
+_worn("hang", "GW_GoldChain_01", "Gold chain", "necklace", "necklace chain pendant jewelry gold", "Gold",
+      {"Chain": "gold", "Pendant": "golden"},
+      (("Silver", ("metal_galv", "fabric_grey")), ("Copper", ("copper", "egg_brown"))))
 _worn("hang", "GW_FlowerLei_01", "Flower lei", "lei", "lei flower garland party beach summer pink yellow red", "Pink, yellow and red",
       {"First flowers": "fabric_pink", "Second flowers": "lemon", "Third flowers": "berry_red", "Vine": "leaf_dark"},
       (("White", ("paint_white", "cream", "lemon", "leaf_dark")), ("Purple", ("alien_violet", "fabric_pink", "tile_blue", "leaf_dark"))))
