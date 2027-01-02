@@ -98661,6 +98661,176 @@
    ]
   },
   {
+   "id": "GO_Desk_Lift_Corner_01",
+   "name": "Standing desk, cubicle corner",
+   "type": "furniture/office/corner-desk",
+   "tags": [
+    "adjustable",
+    "corner",
+    "cubicle",
+    "dark-wood",
+    "electric",
+    "height",
+    "indoor",
+    "laminate",
+    "lift",
+    "light-wood",
+    "modern",
+    "new",
+    "office",
+    "raise",
+    "sit-stand",
+    "standing",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 556,
+   "size": [
+    1.5,
+    0.751,
+    1.562
+   ],
+   "glb": "models/GO_Desk_Lift_Corner_01.glb",
+   "thumb": "thumbs/GO_Desk_Lift_Corner_01.png",
+   "parts": {
+    "Lift": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "limit": 0.45,
+     "rest": 0.0,
+     "label": "Lift",
+     "short": "Lift",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GO_Desk_Lift_Corner_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Top",
+     "swatch": 131,
+     "hex": "#D6C6A5"
+    },
+    {
+     "part": "Legs",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Columns",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Edge",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Light wood",
+     "hex": "#D6C6A5",
+     "swap": {}
+    },
+    {
+     "name": "Dark wood",
+     "hex": "#6B4A2E",
+     "swap": {
+      "131": "#6B4A2E"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "131": "#E6E2D6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GO_Desk_Lift_L_01",
+   "name": "Standing desk, white corner",
+   "type": "furniture/office/corner-desk",
+   "tags": [
+    "adjustable",
+    "corner",
+    "electric",
+    "height",
+    "indoor",
+    "lift",
+    "modern",
+    "new",
+    "office",
+    "raise",
+    "sit-stand",
+    "standing",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 560,
+   "size": [
+    1.6,
+    0.738,
+    1.3
+   ],
+   "glb": "models/GO_Desk_Lift_L_01.glb",
+   "thumb": "thumbs/GO_Desk_Lift_L_01.png",
+   "parts": {
+    "Lift": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "limit": 0.45,
+     "rest": 0.0,
+     "label": "Lift",
+     "short": "Lift",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GO_Desk_Lift_L_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Top and board",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Legs",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Columns",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ]
+  },
+  {
    "id": "GO_Desk_Future_01",
    "name": "Desk, neon future",
    "type": "furniture/office/desk",
@@ -98721,6 +98891,100 @@
      "part": "Top and side panels",
      "swatch": 84,
      "hex": "#3A3F4A"
+    }
+   ]
+  },
+  {
+   "id": "GO_Desk_Lift_01",
+   "name": "Standing desk",
+   "type": "furniture/office/desk",
+   "tags": [
+    "adjustable",
+    "dark-wood",
+    "electric",
+    "height",
+    "indoor",
+    "laminate",
+    "lift",
+    "light-wood",
+    "modern",
+    "new",
+    "office",
+    "raise",
+    "sit-stand",
+    "standing",
+    "straight",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 372,
+   "size": [
+    1.6,
+    0.741,
+    0.759
+   ],
+   "glb": "models/GO_Desk_Lift_01.glb",
+   "thumb": "thumbs/GO_Desk_Lift_01.png",
+   "parts": {
+    "Lift": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "limit": 0.45,
+     "rest": 0.0,
+     "label": "Lift",
+     "short": "Lift",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GO_Desk_Lift_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Top",
+     "swatch": 131,
+     "hex": "#D6C6A5"
+    },
+    {
+     "part": "Legs",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Columns",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Light wood",
+     "hex": "#D6C6A5",
+     "swap": {}
+    },
+    {
+     "name": "Dark wood",
+     "hex": "#6B4A2E",
+     "swap": {
+      "131": "#6B4A2E"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "131": "#E6E2D6"
+     }
     }
    ]
   },

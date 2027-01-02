@@ -616,6 +616,11 @@
   "$main": "Top and back panel",
   "metal_dark": "Legs and rails"
  },
+ "GO_Desk_Lift_L_01": {
+  "$main": "Top and board",
+  "metal_dark": "Legs",
+  "metal_galv": "Columns"
+ },
  "GO_Desk_Steel_01": {
   "$main": "Body and legs",
   "office_grey": "Top rim and handles",
