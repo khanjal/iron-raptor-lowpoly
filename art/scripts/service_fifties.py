@@ -20,6 +20,31 @@ RED, GOLD, CREAM, WOOD, YELLOW, PINK, GALV = "cloth_red", "gold", "enamel_cream"
 LAMP_RED = "label_red"                # a red lamp that is not a rear lamp
 
 
+def _hose_bed(p, far):
+    """The open bed with its rims, and a ladder on each side."""
+    for s in SIDES:                                                             # rims of the hose bed
+        x = sorted((s * 1.13, s * 1.03))
+        block(p, RED, (x[0], 0.30, 1.72), (x[1], 3.62, 2.02))
+    block(p, RED, (-1.05, 0.30, 1.72), (1.05, 0.40, 2.02))
+    block(p, CREAM, (-0.98, 0.52, 1.72), (0.98, 3.56, 1.92))
+    for s in SIDES:
+        ladder(p, far, WOOD, s * (1.155 if far else 1.19), (0.42, 3.50), (1.44, 1.84), 9)
+        for y in () if far else (0.90, 3.00):
+            block(p, STEEL, (*sorted((s * 1.11, s * 1.225))[:1], y - 0.03, 1.60), (sorted((s * 1.11, s * 1.225))[1], y + 0.03, 1.66))
+            rod(p, STEEL, (s * 1.215, y, 1.42), (s * 1.215, y, 1.86), 0.014, n=3)
+
+
+def _pump_and_rails(p):
+    """Gauges and ports of the pump, grab rails at the back, folds of the hose."""
+    for s in SIDES:
+        for y, z in ((-0.56, 1.50), (-0.29, 1.50), (-0.02, 1.50), (-0.42, 1.24), (-0.12, 1.24)):
+            rod(p, BLACK if z > 1.4 else STEEL, (s * 1.12, y, z), (s * (1.145 if z > 1.4 else 1.22), y, z), 0.075 if z > 1.4 else 0.06, n=8)
+        rod(p, CHROME, (s * 0.95, 3.66, 0.60), (s * 0.95, 3.66, 1.90), 0.022, n=5)
+        rod(p, CHROME, (s * 0.95, 3.66, 1.88), (s * 0.95, 3.58, 1.88), 0.018, n=4)
+    for k in range(4):                                                          # folds of the hose
+        block(p, WHITE, (-0.94 + k * 0.49, 0.54, 1.90), (-0.60 + k * 0.49, 3.54, 1.96))
+
+
 @pair(PIECES, "FireEngine50s", "GV_FireEngine_Fifties")
 def fire_engine(p, far):
     """A pumper: the pump's gauges behind the cab, hose folded in an open bed, a wooden ladder on each side, a step across the back."""
@@ -33,41 +58,15 @@ def fire_engine(p, far):
             block(p, RED, (x[0], y0, 0.60), (x[1], y1, 1.02))
     picture(p, RED, CHROME, strip(-0.74, 0.16, 1.06, 1.66))                     # the pump's panel
     picture(p, RED, GOLD, strip(0.34, 3.50, 1.20, 1.26))
-    for s in SIDES:                                                             # rims of the hose bed
-        x = sorted((s * 1.13, s * 1.03))
-        block(p, RED, (x[0], 0.30, 1.72), (x[1], 3.62, 2.02))
-    block(p, RED, (-1.05, 0.30, 1.72), (1.05, 0.40, 2.02))
-    block(p, CREAM, (-0.98, 0.52, 1.72), (0.98, 3.56, 1.92))
-    for s in SIDES:
-        ladder(p, far, WOOD, s * (1.155 if far else 1.19), (0.42, 3.50), (1.44, 1.84), 9)
-        for y in () if far else (0.90, 3.00):
-            block(p, STEEL, (*sorted((s * 1.11, s * 1.225))[:1], y - 0.03, 1.60), (sorted((s * 1.11, s * 1.225))[1], y + 0.03, 1.66))
-            rod(p, STEEL, (s * 1.215, y, 1.42), (s * 1.215, y, 1.86), 0.014, n=3)
+    _hose_bed(p, far)
     block(p, STEEL, (-1.10, 3.56, 0.56), (1.10, 3.98, 0.63))
     beacon(p, far, LAMP_RED, 0.0, -1.24, 2.11, 0.12)
-    if far:
-        return p
-    for s in SIDES:
-        for y, z in ((-0.56, 1.50), (-0.29, 1.50), (-0.02, 1.50), (-0.42, 1.24), (-0.12, 1.24)):
-            rod(p, BLACK if z > 1.4 else STEEL, (s * 1.12, y, z), (s * (1.145 if z > 1.4 else 1.22), y, z), 0.075 if z > 1.4 else 0.06, n=8)
-        rod(p, CHROME, (s * 0.95, 3.66, 0.60), (s * 0.95, 3.66, 1.90), 0.022, n=5)
-        rod(p, CHROME, (s * 0.95, 3.66, 1.88), (s * 0.95, 3.58, 1.88), 0.018, n=4)
-    for k in range(4):                                                          # folds of the hose
-        block(p, WHITE, (-0.94 + k * 0.49, 0.54, 1.90), (-0.60 + k * 0.49, 3.54, 1.96))
+    if not far:
+        _pump_and_rails(p)
     return p
 
 
-@pair(PIECES, "SchoolBus50s", "GV_SchoolBus_Fifties")
-def school_bus(p, far):
-    """A yellow school bus with a round hood, black lines along its sides, its door on the right behind the front wheel."""
-    side = panes(-1.78, 3.86, 2 if far else 7, 2.56, post=0.14)
-    plan = Plan(2.34, 0.50, 1.08, [(-4.30, 0.66, 1.16, 0.14), (-4.10, 0.78, 1.30, 0.03), (-3.02, 0.84, 1.40, 0), (-2.90, 1.0, 1.44, 0), (4.16, 1.0, 1.44, 0), (4.28, 0.97, 1.40, 0.06)],
-                [(-2.94, 1.46, SCREEN), (-2.72, 2.44, WINDOW), (-1.92, 2.54, PILLAR), *side, (4.00, 2.54, PILLAR), (4.24, 2.46, END)], 1.40, (-3.44, 2.10), 0.46, YELLOW, lean=0.05, cab_in=0.06,
-                doors=(), front=((0.58, 1.02, 0.21, 0.20),), rear=((0.90, 1.16, 0.15, 0.15),), grille=(0.92, 0.74, 0.40, CHROME), bumper=(0.60, 0.60, 0.18, BLACK), mirror=(-2.80, 1.50),
-                plates=(0.60, 0.84), tyre=0.26, **FIFTIES)
-    vehicle(p, far, plan)
-    for z in (0.74, 0.98):
-        picture(p, YELLOW, BLACK, strip(-1.76, 4.12, z, z + 0.05))
+def _bus_door(p, far):
     picture(p, YELLOW, BLACK, strip(-2.66, -1.84, 0.58, 1.06), RIGHT)           # the folding door: a dark frame round two leaves with glass above
     for y0, y1 in ((-2.28, -2.22),) if far else ((-2.66, -2.61), (-2.28, -2.22), (-1.89, -1.84)):
         picture(p, YELLOW, BLACK, strip(y0, y1, 1.04, 1.46), RIGHT)
@@ -76,12 +75,10 @@ def school_bus(p, far):
         picture(p, "glass", BLACK, strip(-2.66, -1.84, 2.30, 2.36), RIGHT)
     for y0, y1 in ((-2.61, -2.28), (-2.22, -1.89)):
         picture(p, BLACK, YELLOW, strip(y0, y1, 0.63, 1.02), RIGHT)
-    for s in SIDES:                                                             # lamps over the roof's front and back edge
-        for y in (-2.50, 4.02):
-            p.box(LAMP_RED, (s * 0.72, y, 2.52), (0.20, 0.12, 0.13))
-    lib.lathe(p, LAMP_RED, [(1.14, 0.20), (1.20, 0.20)], centre=(-2.20, 1.26), axis="x", n=8, phase=pi / 8)                # the stop sign, folded in
-    for y in () if far else (-1.00, 1.10, 3.10):
-        block(p, YELLOW, (-0.84, y - 0.035, 2.50), (0.84, y + 0.035, 2.585))
+
+
+def _bus_rear(p, far):
+    """Rear windows and the emergency door, all in the surface."""
     if far:
         picture_back(p, YELLOW, "glass", strip(-0.86, 0.86, 1.80, 2.16))
     else:
@@ -95,6 +92,27 @@ def school_bus(p, far):
         for s in SIDES:
             picture_back(p, YELLOW, BLACK, strip(*sorted((s * 0.46, s * 0.90)), 1.74, 2.20))                     # rear windows in black rubber
             picture_back(p, BLACK, "glass", strip(*sorted((s * 0.50, s * 0.86)), 1.78, 2.16))
+
+
+@pair(PIECES, "SchoolBus50s", "GV_SchoolBus_Fifties")
+def school_bus(p, far):
+    """A yellow school bus with a round hood, black lines along its sides, its door on the right behind the front wheel."""
+    side = panes(-1.78, 3.86, 2 if far else 7, 2.56, post=0.14)
+    plan = Plan(2.34, 0.50, 1.08, [(-4.30, 0.66, 1.16, 0.14), (-4.10, 0.78, 1.30, 0.03), (-3.02, 0.84, 1.40, 0), (-2.90, 1.0, 1.44, 0), (4.16, 1.0, 1.44, 0), (4.28, 0.97, 1.40, 0.06)],
+                [(-2.94, 1.46, SCREEN), (-2.72, 2.44, WINDOW), (-1.92, 2.54, PILLAR), *side, (4.00, 2.54, PILLAR), (4.24, 2.46, END)], 1.40, (-3.44, 2.10), 0.46, YELLOW, lean=0.05, cab_in=0.06,
+                doors=(), front=((0.58, 1.02, 0.21, 0.20),), rear=((0.90, 1.16, 0.15, 0.15),), grille=(0.92, 0.74, 0.40, CHROME), bumper=(0.60, 0.60, 0.18, BLACK), mirror=(-2.80, 1.50),
+                plates=(0.60, 0.84), tyre=0.26, **FIFTIES)
+    vehicle(p, far, plan)
+    for z in (0.74, 0.98):
+        picture(p, YELLOW, BLACK, strip(-1.76, 4.12, z, z + 0.05))
+    _bus_door(p, far)
+    for s in SIDES:                                                             # lamps over the roof's front and back edge
+        for y in (-2.50, 4.02):
+            p.box(LAMP_RED, (s * 0.72, y, 2.52), (0.20, 0.12, 0.13))
+    lib.lathe(p, LAMP_RED, [(1.14, 0.20), (1.20, 0.20)], centre=(-2.20, 1.26), axis="x", n=8, phase=pi / 8)                # the stop sign, folded in
+    for y in () if far else (-1.00, 1.10, 3.10):
+        block(p, YELLOW, (-0.84, y - 0.035, 2.50), (0.84, y + 0.035, 2.585))
+    _bus_rear(p, far)
     return p
 
 
