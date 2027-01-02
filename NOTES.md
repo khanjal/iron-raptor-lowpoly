@@ -1363,6 +1363,10 @@ The fifth set in `catalog_things.py`: `desk_explorer.py` (brief `docs/assets/bri
 
 The sixth set in `catalog_things.py`: `desk_world.py` (brief `docs/assets/briefs/world-food.md`), and `worn_jewelry.py` (brief `worn.md`, "Jewelry and watches"). The site goes to 2,915. Pendants and brooches are made a quarter larger than life, or nobody sees them. **Not checked:** FBX, another engine; nobody from the countries the dishes come from has looked at them.
 
+## Desk lamps and hobbies (2027-01-02)
+
+The seventh set in `catalog_things.py`: `desk_lamps.py` (11, brief `docs/assets/briefs/desk-lamps.md`) and `desk_hobbies.py` (15, brief `desk-hobbies.md`), four of them to carry. The site goes to 3,006. The lamps have `Light` markers like the older ones. **Not checked:** FBX, another engine; the record and the train do not move.
+
 ## Twelve more desk chairs (2027-01-02)
 
 `art/scripts/desk_chairs.py`, `tools/catalog_chairs.py`, brief `docs/assets/briefs/desk-chairs.md`, `tests/test_desk_chairs.py`. The site goes to 2,967. Tried with three sitting people (slim, wide, robot) in Next Cube Over's page. **Not checked:** FBX, another engine; the swivel is not a moving part, a game turns the whole chair.

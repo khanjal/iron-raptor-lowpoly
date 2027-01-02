@@ -6,6 +6,7 @@ from pathlib import Path
 
 from tests import glbrig, touching
 from tests.glbflicker import flicker
+from tests.glbrig import cross, dot, sub
 from tests.test_flush_marks import LIMIT, MODELS, triangles, worst_mark
 from tools import catalog_things, paints
 
@@ -14,7 +15,8 @@ WALL = {"GD_SunburstClock_01", "GD_SpacePorthole_01", "GD_Barometer_01", "GD_Shi
 TRIANGLES = 1600
 ROOM = (.62, .62, .62)                                               # the most width, height and depth of a thing
 TRUNK = "GD_TravelTrunk_01"
-TALL = {"GD_Umbrella_Clear_01", "GD_Umbrella_Clear_02", "GD_GiantPencil_01", "GD_GuitarCase_01", "GD_ButterflyNet_01", "GD_HikingStaff_01", "GD_Sled_01", "GD_Snowshoes_01", TRUNK}   # may be larger: an umbrella is, and a joke can be
+TALL = {"GD_Umbrella_Clear_01", "GD_Umbrella_Clear_02", "GD_GiantPencil_01", "GD_GuitarCase_01", "GD_ButterflyNet_01", "GD_HikingStaff_01", "GD_Sled_01", "GD_Snowshoes_01", TRUNK, "GD_Kite_01", "GD_Bodyboard_01"}   # may be larger: an umbrella is, and a joke can be
+LONG = {"GD_FishingRod_01"}                                            # may be longer still
 LIGHT = {"GO_HoloGlobe_01": .07, "GD_HoloKoi_01": .05}               # pictures of light, in pieces over this height
 FLOATS = {"GD_HoverBonsai_01"}                                       # one more body, held up by a magnet
 GRIP = .062                                                          # metres from the axis: what a hand can close round, or the near side of a cup or a camera
@@ -25,7 +27,8 @@ MARKS = {"GO_Typewriter_01": ("black",), "GO_AddingMachine_01": ("enamel_white",
          "GD_FoamFinger_01": ("paint_white",), "GD_Ukulele_01": ("linen",), "GD_Ukulele_02": ("linen",), "GD_DominoLine_01": ("cream", "black"), "GD_DeskHoop_01": ("berry_red",), "GD_ChessSet_01": ("leather_brown",),
          "GO_TissueBox_01": ("navy",), "GD_YogaMat_01": ("navy",), "GO_FolderStack_01": ("grey_suit",), "GO_EReader_01": ("cream",), "GO_TabletStand_01": ("trailer_teal", "berry_red"), "GD_GroceryBag_01": ("apple_green",),
          "GD_FieldJournal_01": ("pine", "tile_blue"), "GO_RadioSet_01": ("cream",), "GD_Sextant_01": ("dark_brown",), "GD_MoonRock_01": ("metal_dark",), "GD_HikingStaff_01": ("pine",), "FD_Pretzel_01": ("tile_blue",), "FD_Pancakes_01": ("crust",),
-         "GD_Barometer_01": ("paint_yellow", "navy"), "GD_TravelTrunk_01": ("berry_red", "apple_green", "food_orange")}
+         "GD_Barometer_01": ("paint_yellow", "navy"), "GD_TravelTrunk_01": ("berry_red", "apple_green", "food_orange"), "GD_Bodyboard_01": ("navy", "paint_yellow"), "GD_Watercolors_01": ("apple_green", "grape_purple"),
+         "GD_Synthesizer_01": ("glow_cyan",), "GO_SolderingBench_01": ("glow_red",), "GD_SewingMachine_01": ("paint_white",)}
 PROPS = json.loads((ROOT / "art" / "data" / "interactions.json").read_text(encoding="utf-8"))["props"]
 NUMBERS = {name: number for number, (name, _) in enumerate(paints.palette_entries())}
 
@@ -67,7 +70,7 @@ class Things(unittest.TestCase):
     def test_size_and_weight(self):
         for aid, asset in self.each():
             self.assertLessEqual(asset["triangles"], TRIANGLES)
-            for got, most in zip(asset["size"], (1.1, 1.1, 1.1) if aid in TALL else ROOM):
+            for got, most in zip(asset["size"], (1.6,) * 3 if aid in LONG else (1.1,) * 3 if aid in TALL else ROOM):
                 self.assertLessEqual(got, most)
 
     def test_they_stand_on_the_floor_or_hang_from_their_back(self):
@@ -88,6 +91,16 @@ class Things(unittest.TestCase):
             if aid in LIGHT:
                 loose = [piece for piece in loose if piece.box[0][2] < LIGHT[aid]]
             self.assertEqual(len(touching.groups(loose)), 1 if aid in FLOATS else 0)
+
+    def test_closed_solids_face_outward(self):
+        """A bevel deeper than half a plate's height turns the plate inside out: engines that cull back faces then show a hole.
+        Solids with paint in them are cut open by it and are not covered here."""
+        for aid, _ in self.each():
+            for piece in touching.split("", [tuple((x, -z, y) for x, y, z in tri) for _swatch, tri in self.tris[aid]]):
+                if piece.closed:
+                    start = piece.box[0]
+                    volume = sum(dot(sub(a, start), cross(sub(b, start), sub(c, start))) for a, b, c in (f.tri for f in piece.faces))
+                    self.assertGreater(volume, 0.0, start)
 
     def test_nothing_flickers(self):
         for aid, _ in self.each():
