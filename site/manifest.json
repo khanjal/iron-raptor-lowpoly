@@ -42971,6 +42971,83 @@
    ]
   },
   {
+   "id": "GB_CasinoHall_01",
+   "name": "Flat casino hall",
+   "type": "building/las-vegas/casino",
+   "tags": [
+    "as-built",
+    "building",
+    "canopy",
+    "city",
+    "desert",
+    "exterior",
+    "gambling",
+    "las-vegas",
+    "new",
+    "pink",
+    "roof",
+    "shell",
+    "sign",
+    "strip",
+    "tan",
+    "usa",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2082,
+   "size": [
+    60.36,
+    14.3,
+    40.18
+   ],
+   "glb": "models/GB_CasinoHall_01.glb",
+   "thumb": "thumbs/GB_CasinoHall_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 93,
+     "hex": "#D9CDB5"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#D9CDB5",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "93": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "93": "#B79A6A"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#EFB3AC",
+     "swap": {
+      "93": "#EFB3AC"
+     }
+    }
+   ]
+  },
+  {
    "id": "GB_CasinoTriTower_01",
    "name": "Three-winged casino hotel",
    "type": "building/las-vegas/casino",
@@ -43835,6 +43912,83 @@
    ]
   },
   {
+   "id": "GB_StripSlabHotel_01",
+   "name": "Plain hotel slab",
+   "type": "building/las-vegas/hotel",
+   "tags": [
+    "1970s",
+    "as-built",
+    "building",
+    "canopy",
+    "city",
+    "cream",
+    "desert",
+    "exterior",
+    "las-vegas",
+    "new",
+    "pink",
+    "rooms",
+    "shell",
+    "sign",
+    "strip",
+    "tan",
+    "usa"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2162,
+   "size": [
+    50.36,
+    47.6,
+    22.45
+   ],
+   "glb": "models/GB_StripSlabHotel_01.glb",
+   "thumb": "thumbs/GB_StripSlabHotel_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 104,
+     "hex": "#F0EFE8"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#F0EFE8",
+     "swap": {}
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "104": "#B79A6A"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#EFB3AC",
+     "swap": {
+      "104": "#EFB3AC"
+     }
+    },
+    {
+     "name": "Cream",
+     "hex": "#E9DCC0",
+     "swap": {
+      "104": "#E9DCC0"
+     }
+    }
+   ]
+  },
+  {
    "id": "GB_DesertMotel_01",
    "name": "Desert motel with sign",
    "type": "building/las-vegas/motel",
@@ -43970,6 +44124,84 @@
      "hex": "#5C6066",
      "swap": {
       "27": "#5C6066"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_ShopArcade_01",
+   "name": "Two-story shopping arcade",
+   "type": "building/las-vegas/store",
+   "tags": [
+    "arcade",
+    "as-built",
+    "building",
+    "city",
+    "cream",
+    "desert",
+    "exterior",
+    "las-vegas",
+    "new",
+    "pink",
+    "shell",
+    "shops",
+    "strip",
+    "terrace",
+    "tiled-roof",
+    "towers",
+    "usa",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 850,
+   "size": [
+    31.5,
+    12.6,
+    20.63
+   ],
+   "glb": "models/GB_ShopArcade_01.glb",
+   "thumb": "thumbs/GB_ShopArcade_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 60,
+     "hex": "#D9C9A8"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#D9C9A8",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "60": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#EFB3AC",
+     "swap": {
+      "60": "#EFB3AC"
+     }
+    },
+    {
+     "name": "Cream",
+     "hex": "#E9DCC0",
+     "swap": {
+      "60": "#E9DCC0"
      }
     }
    ]
@@ -44679,6 +44911,211 @@
      "hex": "#F2F2EE",
      "swap": {
       "62": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "62": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_BrickOffices_01",
+   "name": "Victorian brick offices with gables",
+   "type": "building/london/office",
+   "tags": [
+    "1880s",
+    "as-built",
+    "brown",
+    "building",
+    "chimneys",
+    "city",
+    "england",
+    "europe",
+    "exterior",
+    "london",
+    "new",
+    "shell",
+    "shops",
+    "tan",
+    "victorian"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1384,
+   "size": [
+    20.04,
+    26.15,
+    15.78
+   ],
+   "glb": "models/GB_BrickOffices_01.glb",
+   "thumb": "thumbs/GB_BrickOffices_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 67,
+     "hex": "#A8553F"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#A8553F",
+     "swap": {}
+    },
+    {
+     "name": "Brown",
+     "hex": "#7A5A44",
+     "swap": {
+      "67": "#7A5A44"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "67": "#B79A6A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_SixtiesOffices_01",
+   "name": "Plain concrete office block",
+   "type": "building/london/office",
+   "tags": [
+    "1960s",
+    "as-built",
+    "building",
+    "city",
+    "england",
+    "europe",
+    "exterior",
+    "london",
+    "modernist",
+    "new",
+    "shell",
+    "shops",
+    "tan",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1342,
+   "size": [
+    24.1,
+    31.4,
+    17.18
+   ],
+   "glb": "models/GB_SixtiesOffices_01.glb",
+   "thumb": "thumbs/GB_SixtiesOffices_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 46,
+     "hex": "#9A9A94"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#9A9A94",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "46": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "46": "#B79A6A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_StoneCornerOffices_01",
+   "name": "Pale stone offices on a corner",
+   "type": "building/london/office",
+   "tags": [
+    "1900s",
+    "as-built",
+    "building",
+    "city",
+    "corner",
+    "dome",
+    "edwardian",
+    "england",
+    "europe",
+    "exterior",
+    "gray",
+    "grey",
+    "london",
+    "new",
+    "shell",
+    "shops",
+    "tan"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1557,
+   "size": [
+    20.7,
+    28.5,
+    16.88
+   ],
+   "glb": "models/GB_StoneCornerOffices_01.glb",
+   "thumb": "thumbs/GB_StoneCornerOffices_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 62,
+     "hex": "#E6DFCF"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#E6DFCF",
+     "swap": {}
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "62": "#B79A6A"
      }
     },
     {
@@ -45519,6 +45956,76 @@
      "hex": "#A8BDA0",
      "swap": {
       "63": "#A8BDA0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_BrickWharf_01",
+   "name": "Old river warehouse",
+   "type": "building/london/warehouse",
+   "tags": [
+    "1870s",
+    "as-built",
+    "brick",
+    "brown",
+    "building",
+    "city",
+    "england",
+    "europe",
+    "exterior",
+    "gables",
+    "gray",
+    "grey",
+    "hoist",
+    "london",
+    "new",
+    "shell",
+    "wharf"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1910,
+   "size": [
+    22.0,
+    22.0,
+    18.4
+   ],
+   "glb": "models/GB_BrickWharf_01.glb",
+   "thumb": "thumbs/GB_BrickWharf_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 21,
+     "hex": "#B79A6A"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#B79A6A",
+     "swap": {}
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "21": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Brown",
+     "hex": "#7A5A44",
+     "swap": {
+      "21": "#7A5A44"
      }
     }
    ]
@@ -46879,6 +47386,83 @@
    ]
   },
   {
+   "id": "GB_SetbackLoft_01",
+   "name": "Loft building with setbacks",
+   "type": "building/new-york/office",
+   "tags": [
+    "1920s",
+    "as-built",
+    "brown",
+    "building",
+    "city",
+    "exterior",
+    "garment",
+    "gray",
+    "grey",
+    "new",
+    "new-york",
+    "red",
+    "setback",
+    "shell",
+    "usa",
+    "water-tower",
+    "workshops"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1692,
+   "size": [
+    24.1,
+    68.8,
+    16.48
+   ],
+   "glb": "models/GB_SetbackLoft_01.glb",
+   "thumb": "thumbs/GB_SetbackLoft_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 21,
+     "hex": "#B79A6A"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#B79A6A",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#A8553F",
+     "swap": {
+      "21": "#A8553F"
+     }
+    },
+    {
+     "name": "Brown",
+     "hex": "#7A5A44",
+     "swap": {
+      "21": "#7A5A44"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "21": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
    "id": "GB_SteppedBlock_01",
    "name": "Massive stepped stone block",
    "type": "building/new-york/office",
@@ -47186,6 +47770,82 @@
      "hex": "#B8BBBE",
      "swap": {
       "131": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_TwoStoryShops_01",
+   "name": "Low row of shops",
+   "type": "building/new-york/store",
+   "tags": [
+    "as-built",
+    "building",
+    "city",
+    "exterior",
+    "gray",
+    "grey",
+    "new",
+    "new-york",
+    "red",
+    "row",
+    "shell",
+    "shops",
+    "tan",
+    "taxpayer",
+    "two-story",
+    "usa"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 664,
+   "size": [
+    24.1,
+    10.15,
+    15.38
+   ],
+   "glb": "models/GB_TwoStoryShops_01.glb",
+   "thumb": "thumbs/GB_TwoStoryShops_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#7A5A44",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#A8553F",
+     "swap": {
+      "58": "#A8553F"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "58": "#B79A6A"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "58": "#B8BBBE"
      }
     }
    ]
@@ -47713,6 +48373,76 @@
    ]
   },
   {
+   "id": "GB_BowStoneHouse_01",
+   "name": "Stone house with bow windows and shops",
+   "type": "building/paris/apartments",
+   "tags": [
+    "1900s",
+    "as-built",
+    "awning",
+    "balcony",
+    "building",
+    "city",
+    "cream",
+    "europe",
+    "exterior",
+    "flats",
+    "france",
+    "home",
+    "new",
+    "paris",
+    "shell",
+    "shops",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2840,
+   "size": [
+    15.04,
+    26.45,
+    14.9
+   ],
+   "glb": "models/GB_BowStoneHouse_01.glb",
+   "thumb": "thumbs/GB_BowStoneHouse_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 93,
+     "hex": "#D9CDB5"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#D9CDB5",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "93": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Cream",
+     "hex": "#E9DCC0",
+     "swap": {
+      "93": "#E9DCC0"
+     }
+    }
+   ]
+  },
+  {
    "id": "GB_HaussmannBlock_01",
    "name": "Stone apartment house with zinc roof",
    "type": "building/paris/apartments",
@@ -47873,6 +48603,75 @@
    ]
   },
   {
+   "id": "GB_OchreBrickFlats_01",
+   "name": "Ocher brick flats with bays",
+   "type": "building/paris/apartments",
+   "tags": [
+    "1930s",
+    "as-built",
+    "building",
+    "city",
+    "europe",
+    "exterior",
+    "flats",
+    "france",
+    "home",
+    "new",
+    "paris",
+    "red",
+    "shell",
+    "shops",
+    "social-housing",
+    "tan"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 3496,
+   "size": [
+    21.1,
+    30.75,
+    14.18
+   ],
+   "glb": "models/GB_OchreBrickFlats_01.glb",
+   "thumb": "thumbs/GB_OchreBrickFlats_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 109,
+     "hex": "#B97C4B"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#B97C4B",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#A8553F",
+     "swap": {
+      "109": "#A8553F"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "109": "#B79A6A"
+     }
+    }
+   ]
+  },
+  {
    "id": "GB_ParisModernFlats_01",
    "name": "Round-cornered white flats",
    "type": "building/paris/apartments",
@@ -47946,6 +48745,84 @@
      "hex": "#B8BBBE",
      "swap": {
       "59": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_ShutterHouse_01",
+   "name": "Plaster house with gray shutters",
+   "type": "building/paris/apartments",
+   "tags": [
+    "1830s",
+    "as-built",
+    "awning",
+    "building",
+    "city",
+    "cream",
+    "europe",
+    "exterior",
+    "flats",
+    "france",
+    "home",
+    "new",
+    "paris",
+    "pink",
+    "shell",
+    "shops",
+    "shutters",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2480,
+   "size": [
+    12.04,
+    23.05,
+    13.55
+   ],
+   "glb": "models/GB_ShutterHouse_01.glb",
+   "thumb": "thumbs/GB_ShutterHouse_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 108,
+     "hex": "#F2EBDD"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#F2EBDD",
+     "swap": {}
+    },
+    {
+     "name": "Cream",
+     "hex": "#E9DCC0",
+     "swap": {
+      "108": "#E9DCC0"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E3CF8A",
+     "swap": {
+      "108": "#E3CF8A"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#EFB3AC",
+     "swap": {
+      "108": "#EFB3AC"
      }
     }
    ]
@@ -48959,6 +49836,169 @@
      "hex": "#E3CF8A",
      "swap": {
       "93": "#E3CF8A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_BrickHotelFlats_01",
+   "name": "Brick apartment hotel",
+   "type": "building/san-francisco/apartments",
+   "tags": [
+    "1910s",
+    "as-built",
+    "bay-window",
+    "brown",
+    "building",
+    "city",
+    "exterior",
+    "fire-escape",
+    "gray",
+    "grey",
+    "home",
+    "hotel",
+    "new",
+    "san-francisco",
+    "shell",
+    "sign",
+    "tan",
+    "usa"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 3132,
+   "size": [
+    15.1,
+    27.6,
+    17.68
+   ],
+   "glb": "models/GB_BrickHotelFlats_01.glb",
+   "thumb": "thumbs/GB_BrickHotelFlats_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 67,
+     "hex": "#A8553F"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#A8553F",
+     "swap": {}
+    },
+    {
+     "name": "Brown",
+     "hex": "#7A5A44",
+     "swap": {
+      "67": "#7A5A44"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "67": "#B79A6A"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "67": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_CornerStoreFlats_01",
+   "name": "Corner store with flats above",
+   "type": "building/san-francisco/apartments",
+   "tags": [
+    "as-built",
+    "bay-window",
+    "blue",
+    "building",
+    "city",
+    "exterior",
+    "grocery",
+    "home",
+    "new",
+    "painted",
+    "pink",
+    "san-francisco",
+    "shell",
+    "shop",
+    "usa",
+    "white",
+    "wood",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1668,
+   "size": [
+    9.52,
+    12.8,
+    15.23
+   ],
+   "glb": "models/GB_CornerStoreFlats_01.glb",
+   "thumb": "thumbs/GB_CornerStoreFlats_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 87,
+     "hex": "#A8BDA0"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#A8BDA0",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "87": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#8FAEC4",
+     "swap": {
+      "87": "#8FAEC4"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E3CF8A",
+     "swap": {
+      "87": "#E3CF8A"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#EFB3AC",
+     "swap": {
+      "87": "#EFB3AC"
      }
     }
    ]
@@ -50242,6 +51282,83 @@
    ]
   },
   {
+   "id": "GB_SetbackFlats_01",
+   "name": "Narrow tiled flats that step back",
+   "type": "building/tokyo/apartments",
+   "tags": [
+    "as-built",
+    "asia",
+    "balcony",
+    "brown",
+    "building",
+    "city",
+    "exterior",
+    "flats",
+    "gray",
+    "grey",
+    "home",
+    "japan",
+    "new",
+    "parking",
+    "shell",
+    "tokyo",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 878,
+   "size": [
+    7.1,
+    23.2,
+    15.45
+   ],
+   "glb": "models/GB_SetbackFlats_01.glb",
+   "thumb": "thumbs/GB_SetbackFlats_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 60,
+     "hex": "#D9C9A8"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#D9C9A8",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "60": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "60": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Brown",
+     "hex": "#7A5A44",
+     "swap": {
+      "60": "#7A5A44"
+     }
+    }
+   ]
+  },
+  {
    "id": "GB_TokyoArcade_01",
    "name": "Station-front building of shops and restaurants",
    "type": "building/tokyo/arcade",
@@ -50459,6 +51576,81 @@
    ]
   },
   {
+   "id": "GB_GlassSliver_01",
+   "name": "Narrow glass office building",
+   "type": "building/tokyo/office",
+   "tags": [
+    "as-built",
+    "asia",
+    "building",
+    "city",
+    "dark",
+    "exterior",
+    "gray",
+    "grey",
+    "japan",
+    "modern",
+    "new",
+    "shell",
+    "tan",
+    "terrace",
+    "tokyo"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 940,
+   "size": [
+    11.1,
+    40.85,
+    14.63
+   ],
+   "glb": "models/GB_GlassSliver_01.glb",
+   "thumb": "thumbs/GB_GlassSliver_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 59,
+     "hex": "#EDEDE8"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#EDEDE8",
+     "swap": {}
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "59": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Dark",
+     "hex": "#5C6066",
+     "swap": {
+      "59": "#5C6066"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "59": "#B79A6A"
+     }
+    }
+   ]
+  },
+  {
    "id": "GB_PencilBuilding_01",
    "name": "Pencil building with blade signs",
    "type": "building/tokyo/office",
@@ -50530,6 +51722,152 @@
      "hex": "#5C6066",
      "swap": {
       "129": "#5C6066"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_SignEdgeBuilding_01",
+   "name": "Narrow building with sign boxes",
+   "type": "building/tokyo/office",
+   "tags": [
+    "as-built",
+    "asia",
+    "building",
+    "city",
+    "dark",
+    "exterior",
+    "gray",
+    "grey",
+    "japan",
+    "mixed-use",
+    "new",
+    "restaurants",
+    "shell",
+    "signs",
+    "tan",
+    "tokyo"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1150,
+   "size": [
+    8.1,
+    31.7,
+    16.55
+   ],
+   "glb": "models/GB_SignEdgeBuilding_01.glb",
+   "thumb": "thumbs/GB_SignEdgeBuilding_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#E6E2D6",
+     "swap": {}
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "6": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "6": "#B79A6A"
+     }
+    },
+    {
+     "name": "Dark",
+     "hex": "#5C6066",
+     "swap": {
+      "6": "#5C6066"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_WoodenShopRow_01",
+   "name": "Row of three old wooden shops",
+   "type": "building/tokyo/shophouse",
+   "tags": [
+    "as-built",
+    "asia",
+    "building",
+    "city",
+    "dark",
+    "exterior",
+    "japan",
+    "lantern",
+    "lattice",
+    "new",
+    "row",
+    "shell",
+    "shop",
+    "tan",
+    "tiled-roof",
+    "tokyo",
+    "traditional"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1212,
+   "size": [
+    19.6,
+    8.1,
+    10.95
+   ],
+   "glb": "models/GB_WoodenShopRow_01.glb",
+   "thumb": "thumbs/GB_WoodenShopRow_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#7A5A44",
+     "swap": {}
+    },
+    {
+     "name": "Dark",
+     "hex": "#5C6066",
+     "swap": {
+      "58": "#5C6066"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "58": "#B79A6A"
      }
     }
    ]
@@ -64477,6 +65815,94 @@
    "wear": "back"
   },
   {
+   "id": "GW_ShoulderDrone_01",
+   "name": "Shoulder drone",
+   "type": "clothing/back/drone",
+   "tags": [
+    "accessory",
+    "back",
+    "black",
+    "companion",
+    "cyberpunk",
+    "drone",
+    "flying",
+    "future",
+    "futuristic",
+    "glow",
+    "hover",
+    "neon",
+    "new",
+    "robot",
+    "straps",
+    "wearable",
+    "white",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 556,
+   "size": [
+    0.241,
+    0.103,
+    0.089
+   ],
+   "glb": "models/GW_ShoulderDrone_01.glb",
+   "thumb": "thumbs/GW_ShoulderDrone_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Shell",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "Eye",
+     "swatch": 14,
+     "hex": "#6FE8E0"
+    },
+    {
+     "part": "Lamp",
+     "swatch": 107,
+     "hex": "#FFB938"
+    },
+    {
+     "part": "Rotors",
+     "swatch": 3,
+     "hex": "#4A525A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "68": "#1B1B1E",
+      "14": "#FF4B3E",
+      "107": "#FF4B3E",
+      "3": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "68": "#E0B83A",
+      "14": "#6FE8E0",
+      "107": "#B98CFF",
+      "3": "#2E2E32"
+     }
+    }
+   ],
+   "wear": "back"
+  },
+  {
    "id": "GW_Jetpack_01",
    "name": "Toy jetpack",
    "type": "clothing/back/jetpack",
@@ -64562,6 +65988,173 @@
    "wear": "back"
   },
   {
+   "id": "GW_Parrot_01",
+   "name": "Parrot on the shoulder",
+   "type": "clothing/back/parrot",
+   "tags": [
+    "accessory",
+    "back",
+    "bird",
+    "blue",
+    "blue-and-gold",
+    "costume",
+    "fun",
+    "green",
+    "new",
+    "parrot",
+    "party",
+    "pet",
+    "pirate",
+    "playful",
+    "red",
+    "shoulder",
+    "straps",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 412,
+   "size": [
+    0.08,
+    0.304,
+    0.152
+   ],
+   "glb": "models/GW_Parrot_01.glb",
+   "thumb": "thumbs/GW_Parrot_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Feathers",
+     "swatch": 13,
+     "hex": "#B8443B"
+    },
+    {
+     "part": "Wings and tail",
+     "swatch": 103,
+     "hex": "#2F6F9F"
+    },
+    {
+     "part": "Wing tips",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#8FBF3A",
+     "swap": {
+      "13": "#8FBF3A",
+      "103": "#2F5A3A",
+      "42": "#B8443B"
+     }
+    },
+    {
+     "name": "Blue and gold",
+     "hex": "#2F6F9F",
+     "swap": {
+      "13": "#2F6F9F",
+      "103": "#E0B83A",
+      "42": "#2B3A55"
+     }
+    }
+   ],
+   "wear": "back"
+  },
+  {
+   "id": "GW_TurtleShell_01",
+   "name": "Turtle shell",
+   "type": "clothing/back/shell",
+   "tags": [
+    "accessory",
+    "animal",
+    "back",
+    "blue",
+    "brown",
+    "costume",
+    "fun",
+    "green",
+    "new",
+    "party",
+    "playful",
+    "shell",
+    "straps",
+    "tortoise",
+    "turtle",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 388,
+   "size": [
+    0.488,
+    0.455,
+    0.474
+   ],
+   "glb": "models/GW_TurtleShell_01.glb",
+   "thumb": "thumbs/GW_TurtleShell_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Dark plates",
+     "swatch": 52,
+     "hex": "#2F5A3A"
+    },
+    {
+     "part": "Pale plates",
+     "swatch": 78,
+     "hex": "#3F7A3A"
+    },
+    {
+     "part": "Rim",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    },
+    {
+     "part": "Straps",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#2F5A3A",
+     "swap": {}
+    },
+    {
+     "name": "Brown",
+     "hex": "#4A3322",
+     "swap": {
+      "52": "#4A3322",
+      "78": "#A9784A",
+      "33": "#C49A5E",
+      "50": "#9A5530"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2B3A55",
+     "swap": {
+      "52": "#2B3A55",
+      "78": "#2F6F9F",
+      "33": "#E6E2D6",
+      "50": "#3A3F4A"
+     }
+    }
+   ],
+   "wear": "back"
+  },
+  {
    "id": "GW_AngelWings_01",
    "name": "Angel wings",
    "type": "clothing/back/wings",
@@ -64632,6 +66225,80 @@
       "68": "#D9A0A8",
       "62": "#EFB3AC",
       "27": "#D4AF37"
+     }
+    }
+   ],
+   "wear": "back"
+  },
+  {
+   "id": "GW_BeeWings_01",
+   "name": "Bee wings",
+   "type": "clothing/back/wings",
+   "tags": [
+    "accessory",
+    "back",
+    "bee",
+    "black",
+    "black-and-yellow",
+    "brown-and-cream",
+    "costume",
+    "fun",
+    "green-fly",
+    "insect",
+    "new",
+    "party",
+    "playful",
+    "straps",
+    "stripes",
+    "wearable",
+    "wings",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 688,
+   "size": [
+    0.471,
+    0.38,
+    0.445
+   ],
+   "glb": "models/GW_BeeWings_01.glb",
+   "thumb": "thumbs/GW_BeeWings_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Dark stripes",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Pale stripes",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Black and yellow",
+     "hex": "#1B1B1E",
+     "swap": {}
+    },
+    {
+     "name": "Brown and cream",
+     "hex": "#4A3322",
+     "swap": {
+      "7": "#4A3322",
+      "42": "#E9DCC0"
+     }
+    },
+    {
+     "name": "Green fly",
+     "hex": "#2F5A3A",
+     "swap": {
+      "7": "#2F5A3A",
+      "42": "#8FBF3A"
      }
     }
    ],
@@ -64712,6 +66379,338 @@
     }
    ],
    "wear": "back"
+  },
+  {
+   "id": "GW_DragonWings_01",
+   "name": "Dragon wings",
+   "type": "clothing/back/wings",
+   "tags": [
+    "accessory",
+    "back",
+    "bat",
+    "black",
+    "costume",
+    "dragon",
+    "fantasy",
+    "fun",
+    "green",
+    "new",
+    "party",
+    "playful",
+    "red",
+    "straps",
+    "violet",
+    "wearable",
+    "wings"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 648,
+   "size": [
+    0.471,
+    0.45,
+    0.446
+   ],
+   "glb": "models/GW_DragonWings_01.glb",
+   "thumb": "thumbs/GW_DragonWings_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Skin",
+     "swatch": 123,
+     "hex": "#C8243A"
+    },
+    {
+     "part": "Bones and straps",
+     "swatch": 74,
+     "hex": "#8A2E2E"
+    },
+    {
+     "part": "Claws",
+     "swatch": 17,
+     "hex": "#E8DDBE"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#C8243A",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#5A5F66",
+     "swap": {
+      "123": "#5A5F66",
+      "74": "#1B1B1E",
+      "17": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#8FBF3A",
+     "swap": {
+      "123": "#8FBF3A",
+      "74": "#2F5A3A",
+      "17": "#E9DCC0"
+     }
+    },
+    {
+     "name": "Violet",
+     "hex": "#6E4FA0",
+     "swap": {
+      "123": "#6E4FA0",
+      "74": "#5A2E6B",
+      "17": "#D4AF37"
+     }
+    }
+   ],
+   "wear": "back"
+  },
+  {
+   "id": "GW_LightWings_01",
+   "name": "Wings of light",
+   "type": "clothing/back/wings",
+   "tags": [
+    "accessory",
+    "amber-and-red",
+    "back",
+    "cyan",
+    "cyan-and-violet",
+    "cyberpunk",
+    "fairy",
+    "future",
+    "futuristic",
+    "glow",
+    "light",
+    "neon",
+    "new",
+    "panes",
+    "robot",
+    "straps",
+    "violet",
+    "wearable",
+    "white",
+    "wings"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 544,
+   "size": [
+    0.471,
+    0.466,
+    0.466
+   ],
+   "glb": "models/GW_LightWings_01.glb",
+   "thumb": "thumbs/GW_LightWings_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "First light",
+     "swatch": 14,
+     "hex": "#6FE8E0"
+    },
+    {
+     "part": "Second light",
+     "swatch": 152,
+     "hex": "#B98CFF"
+    },
+    {
+     "part": "Pack",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Cyan and violet",
+     "hex": "#6FE8E0",
+     "swap": {}
+    },
+    {
+     "name": "Amber and red",
+     "hex": "#FFB938",
+     "swap": {
+      "14": "#FFB938",
+      "152": "#FF4B3E",
+      "84": "#1B1B1E"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E6FFFB",
+     "swap": {
+      "14": "#E6FFFB",
+      "152": "#FFD58A",
+      "84": "#F2F2EE"
+     }
+    }
+   ],
+   "wear": "back"
+  },
+  {
+   "id": "GW_Disguise_01",
+   "name": "Nose and glasses disguise",
+   "type": "clothing/eyewear/disguise",
+   "tags": [
+    "accessory",
+    "costume",
+    "dark-hair",
+    "disguise",
+    "face",
+    "fun",
+    "ginger-hair",
+    "glasses",
+    "grey-hair",
+    "joke",
+    "moustache",
+    "new",
+    "nose",
+    "party",
+    "playful",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 588,
+   "size": [
+    0.27,
+    0.13,
+    0.231
+   ],
+   "glb": "models/GW_Disguise_01.glb",
+   "thumb": "thumbs/GW_Disguise_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Brows and moustache",
+     "swatch": 36,
+     "hex": "#4A3322"
+    },
+    {
+     "part": "Nose",
+     "swatch": 16,
+     "hex": "#EFB3AC"
+    },
+    {
+     "part": "Frame",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Dark hair",
+     "hex": "#4A3322",
+     "swap": {}
+    },
+    {
+     "name": "Grey hair",
+     "hex": "#8C8C88",
+     "swap": {
+      "36": "#8C8C88",
+      "16": "#EFB3AC",
+      "7": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Ginger hair",
+     "hex": "#E08A3C",
+     "swap": {
+      "36": "#E08A3C",
+      "16": "#EFB3AC",
+      "7": "#8A2E2E"
+     }
+    }
+   ],
+   "wear": "face"
+  },
+  {
+   "id": "GW_Glasses3D_01",
+   "name": "Paper 3D glasses",
+   "type": "clothing/eyewear/glasses",
+   "tags": [
+    "3d",
+    "accessory",
+    "black",
+    "blue",
+    "cinema",
+    "costume",
+    "face",
+    "fun",
+    "glasses",
+    "movie",
+    "new",
+    "paper",
+    "party",
+    "playful",
+    "red",
+    "wearable",
+    "white",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 224,
+   "size": [
+    0.266,
+    0.064,
+    0.171
+   ],
+   "glb": "models/GW_Glasses3D_01.glb",
+   "thumb": "thumbs/GW_Glasses3D_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Card",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Left lens",
+     "swatch": 13,
+     "hex": "#B8443B"
+    },
+    {
+     "part": "Right lens",
+     "swatch": 71,
+     "hex": "#7FB3C8"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "6": "#1B1B1E",
+      "13": "#B8443B",
+      "71": "#7FB3C8"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "6": "#E0B83A",
+      "13": "#B8443B",
+      "71": "#7FB3C8"
+     }
+    }
+   ],
+   "wear": "face"
   },
   {
    "id": "GW_GlassesBrowline_01",
@@ -64901,6 +66900,79 @@
      "hex": "#E6E2D6",
      "swap": {
       "123": "#E6E2D6"
+     }
+    }
+   ],
+   "wear": "face"
+  },
+  {
+   "id": "GW_GlassesLightRim_01",
+   "name": "Light-rim glasses",
+   "type": "clothing/eyewear/glasses",
+   "tags": [
+    "accessory",
+    "amber-light",
+    "cyan-light",
+    "cyberpunk",
+    "face",
+    "future",
+    "futuristic",
+    "glasses",
+    "glow",
+    "light",
+    "neon",
+    "new",
+    "rims",
+    "spectacles",
+    "violet",
+    "violet-light",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 284,
+   "size": [
+    0.268,
+    0.06,
+    0.193
+   ],
+   "glb": "models/GW_GlassesLightRim_01.glb",
+   "thumb": "thumbs/GW_GlassesLightRim_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Rims",
+     "swatch": 152,
+     "hex": "#B98CFF"
+    },
+    {
+     "part": "Arms",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Violet light",
+     "hex": "#B98CFF",
+     "swap": {}
+    },
+    {
+     "name": "Cyan light",
+     "hex": "#6FE8E0",
+     "swap": {
+      "152": "#6FE8E0",
+      "84": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Amber light",
+     "hex": "#FFB938",
+     "swap": {
+      "152": "#FFB938",
+      "84": "#1B1B1E"
      }
     }
    ],
@@ -65152,6 +67224,85 @@
    "wear": "face"
   },
   {
+   "id": "GW_DiveMask_01",
+   "name": "Diving mask and snorkel",
+   "type": "clothing/eyewear/goggles",
+   "tags": [
+    "accessory",
+    "blue",
+    "costume",
+    "diving",
+    "face",
+    "fun",
+    "mask",
+    "new",
+    "party",
+    "pink",
+    "playful",
+    "sea",
+    "snorkel",
+    "swim",
+    "wearable",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 540,
+   "size": [
+    0.301,
+    0.359,
+    0.344
+   ],
+   "glb": "models/GW_DiveMask_01.glb",
+   "thumb": "thumbs/GW_DiveMask_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Frame and tube",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Skirt and strap",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    },
+    {
+     "part": "Tube end",
+     "swatch": 123,
+     "hex": "#C8243A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F6F9F",
+     "swap": {
+      "42": "#2F6F9F",
+      "15": "#1B1B1E",
+      "123": "#E0B83A"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#D9A0A8",
+     "swap": {
+      "42": "#D9A0A8",
+      "15": "#E6DFCF",
+      "123": "#6E4FA0"
+     }
+    }
+   ],
+   "wear": "face"
+  },
+  {
    "id": "GW_Monocle_01",
    "name": "Monocle",
    "type": "clothing/eyewear/monocle",
@@ -65279,6 +67430,78 @@
    "wear": "face"
   },
   {
+   "id": "GW_BlockShades_01",
+   "name": "Block shades",
+   "type": "clothing/eyewear/sunglasses",
+   "tags": [
+    "accessory",
+    "black",
+    "blocks",
+    "blue",
+    "computer",
+    "costume",
+    "face",
+    "fun",
+    "new",
+    "party",
+    "pink",
+    "pixel",
+    "playful",
+    "retro",
+    "sunglasses",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 128,
+   "size": [
+    0.271,
+    0.033,
+    0.178
+   ],
+   "glb": "models/GW_BlockShades_01.glb",
+   "thumb": "thumbs/GW_BlockShades_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Shades",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Glint",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {}
+    },
+    {
+     "name": "Pink",
+     "hex": "#C8243A",
+     "swap": {
+      "7": "#C8243A",
+      "6": "#EFB3AC"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2B3A55",
+     "swap": {
+      "7": "#2B3A55",
+      "6": "#6FE8E0"
+     }
+    }
+   ],
+   "wear": "face"
+  },
+  {
    "id": "GW_Sunglasses_01",
    "name": "Sunglasses",
    "type": "clothing/eyewear/sunglasses",
@@ -65340,6 +67563,79 @@
      "swap": {
       "15": "#E6E2D6",
       "7": "#2B3A55"
+     }
+    }
+   ],
+   "wear": "face"
+  },
+  {
+   "id": "GW_GlowVisor_01",
+   "name": "Light visor",
+   "type": "clothing/eyewear/visor",
+   "tags": [
+    "accessory",
+    "cyan",
+    "cyan-light",
+    "cyberpunk",
+    "face",
+    "future",
+    "futuristic",
+    "glasses",
+    "glow",
+    "neon",
+    "new",
+    "red-light",
+    "robot",
+    "violet-light",
+    "visor",
+    "wearable",
+    "wraparound"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 208,
+   "size": [
+    0.268,
+    0.052,
+    0.222
+   ],
+   "glb": "models/GW_GlowVisor_01.glb",
+   "thumb": "thumbs/GW_GlowVisor_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Light",
+     "swatch": 14,
+     "hex": "#6FE8E0"
+    },
+    {
+     "part": "Visor",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Cyan light",
+     "hex": "#6FE8E0",
+     "swap": {}
+    },
+    {
+     "name": "Red light",
+     "hex": "#FF4B3E",
+     "swap": {
+      "14": "#FF4B3E",
+      "84": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Violet light",
+     "hex": "#B98CFF",
+     "swap": {
+      "14": "#B98CFF",
+      "84": "#F2F2EE"
      }
     }
    ],
@@ -66213,6 +68509,94 @@
    ]
   },
   {
+   "id": "GW_FrogHat_01",
+   "name": "Frog hat",
+   "type": "clothing/headwear/animal-hat",
+   "tags": [
+    "accessory",
+    "animal",
+    "blue",
+    "clothing",
+    "costume",
+    "cute",
+    "eyes",
+    "frog",
+    "fun",
+    "green",
+    "hat",
+    "head",
+    "headwear",
+    "new",
+    "party",
+    "pink",
+    "playful",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 794,
+   "size": [
+    0.3,
+    0.204,
+    0.343
+   ],
+   "glb": "models/GW_FrogHat_01.glb",
+   "thumb": "thumbs/GW_FrogHat_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Skin",
+     "swatch": 116,
+     "hex": "#8FBF3A"
+    },
+    {
+     "part": "Rim",
+     "swatch": 122,
+     "hex": "#A8C86A"
+    },
+    {
+     "part": "Mouth",
+     "swatch": 78,
+     "hex": "#3F7A3A"
+    },
+    {
+     "part": "Cheeks",
+     "swatch": 16,
+     "hex": "#EFB3AC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#8FBF3A",
+     "swap": {}
+    },
+    {
+     "name": "Pink",
+     "hex": "#D9A0A8",
+     "swap": {
+      "116": "#D9A0A8",
+      "122": "#E9DCC0",
+      "78": "#C8243A",
+      "16": "#B8443B"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#7FB3C8",
+     "swap": {
+      "116": "#7FB3C8",
+      "122": "#9FC8D8",
+      "78": "#2B3A55",
+      "16": "#EFB3AC"
+     }
+    }
+   ],
+   "wear": "hat"
+  },
+  {
    "id": "GW_PompomBeanie_01",
    "name": "Pompom beanie",
    "type": "clothing/headwear/beanie",
@@ -66661,6 +69045,88 @@
    "wear": "top"
   },
   {
+   "id": "GW_CakeHat_01",
+   "name": "Birthday cake hat",
+   "type": "clothing/headwear/cake-hat",
+   "tags": [
+    "accessory",
+    "birthday",
+    "cake",
+    "candles",
+    "chocolate",
+    "clothing",
+    "costume",
+    "fun",
+    "hat",
+    "head",
+    "headwear",
+    "icing",
+    "lemon-icing",
+    "new",
+    "party",
+    "pink",
+    "pink-icing",
+    "playful",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 968,
+   "size": [
+    0.314,
+    0.212,
+    0.354
+   ],
+   "glb": "models/GW_CakeHat_01.glb",
+   "thumb": "thumbs/GW_CakeHat_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Icing",
+     "swatch": 16,
+     "hex": "#EFB3AC"
+    },
+    {
+     "part": "Cake",
+     "swatch": 96,
+     "hex": "#E8C98A"
+    },
+    {
+     "part": "Filling",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Pink icing",
+     "hex": "#EFB3AC",
+     "swap": {}
+    },
+    {
+     "name": "Chocolate",
+     "hex": "#4A3322",
+     "swap": {
+      "16": "#4A3322",
+      "96": "#A9784A",
+      "6": "#E9DCC0"
+     }
+    },
+    {
+     "name": "Lemon icing",
+     "hex": "#F2DC3C",
+     "swap": {
+      "16": "#F2DC3C",
+      "96": "#E8C98A",
+      "6": "#C8243A"
+     }
+    }
+   ],
+   "wear": "hat"
+  },
+  {
    "id": "GW_BaseballCap_01",
    "name": "Baseball cap",
    "type": "clothing/headwear/cap",
@@ -67045,6 +69511,90 @@
    "wear": "hat"
   },
   {
+   "id": "GW_AntennaFins_01",
+   "name": "Antenna ear fins",
+   "type": "clothing/headwear/ear-fins",
+   "tags": [
+    "accessory",
+    "android",
+    "antenna",
+    "black-and-violet",
+    "cyan",
+    "cyberpunk",
+    "ears",
+    "fins",
+    "future",
+    "futuristic",
+    "glow",
+    "head",
+    "headband",
+    "headwear",
+    "neon",
+    "new",
+    "red-and-amber",
+    "robot",
+    "wearable",
+    "white",
+    "white-and-cyan"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 572,
+   "size": [
+    0.308,
+    0.255,
+    0.114
+   ],
+   "glb": "models/GW_AntennaFins_01.glb",
+   "thumb": "thumbs/GW_AntennaFins_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Shell",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "Light",
+     "swatch": 14,
+     "hex": "#6FE8E0"
+    },
+    {
+     "part": "Headband",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White and cyan",
+     "hex": "#F2F2EE",
+     "swap": {}
+    },
+    {
+     "name": "Black and violet",
+     "hex": "#2E2E32",
+     "swap": {
+      "68": "#2E2E32",
+      "14": "#B98CFF",
+      "84": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Red and amber",
+     "hex": "#B8443B",
+     "swap": {
+      "68": "#B8443B",
+      "14": "#FFB938",
+      "84": "#4A525A"
+     }
+    }
+   ],
+   "wear": "ears"
+  },
+  {
    "id": "GW_Earmuffs_01",
    "name": "Earmuffs",
    "type": "clothing/headwear/earmuffs",
@@ -67423,6 +69973,88 @@
    "wear": "hat"
   },
   {
+   "id": "GW_BigBow_01",
+   "name": "Big hair bow",
+   "type": "clothing/headwear/hair-bow",
+   "tags": [
+    "accessory",
+    "black",
+    "blue",
+    "bow",
+    "costume",
+    "ears",
+    "fun",
+    "hair",
+    "head",
+    "headwear",
+    "new",
+    "party",
+    "pink",
+    "playful",
+    "red",
+    "ribbon",
+    "satin",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 272,
+   "size": [
+    0.263,
+    0.184,
+    0.079
+   ],
+   "glb": "models/GW_BigBow_01.glb",
+   "thumb": "thumbs/GW_BigBow_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Bow",
+     "swatch": 123,
+     "hex": "#C8243A"
+    },
+    {
+     "part": "Knot and tails",
+     "swatch": 74,
+     "hex": "#8A2E2E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#C8243A",
+     "swap": {}
+    },
+    {
+     "name": "Pink",
+     "hex": "#D9A0A8",
+     "swap": {
+      "123": "#D9A0A8",
+      "74": "#EFB3AC"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "123": "#1B1B1E",
+      "74": "#5A5F66"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#7FB3C8",
+     "swap": {
+      "123": "#7FB3C8",
+      "74": "#2F6F9F"
+     }
+    }
+   ],
+   "wear": "top"
+  },
+  {
    "id": "GW_HairScarf_01",
    "name": "Dotted hair scarf",
    "type": "clothing/headwear/hair-scarf",
@@ -67492,6 +70124,342 @@
      "swap": {
       "13": "#E0B83A",
       "6": "#1B1B1E"
+     }
+    }
+   ],
+   "wear": "top"
+  },
+  {
+   "id": "GW_DevilHorns_01",
+   "name": "Devil horns",
+   "type": "clothing/headwear/headband",
+   "tags": [
+    "accessory",
+    "black",
+    "costume",
+    "devil",
+    "ears",
+    "fun",
+    "glowing",
+    "head",
+    "headband",
+    "headwear",
+    "horns",
+    "new",
+    "party",
+    "playful",
+    "red",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 268,
+   "size": [
+    0.263,
+    0.165,
+    0.043
+   ],
+   "glb": "models/GW_DevilHorns_01.glb",
+   "thumb": "thumbs/GW_DevilHorns_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Horns",
+     "swatch": 123,
+     "hex": "#C8243A"
+    },
+    {
+     "part": "Headband",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#C8243A",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "123": "#1B1B1E",
+      "7": "#8A2E2E"
+     }
+    },
+    {
+     "name": "Glowing",
+     "hex": "#FF4B3E",
+     "swap": {
+      "123": "#FF4B3E",
+      "7": "#1B1B1E"
+     }
+    }
+   ],
+   "wear": "top"
+  },
+  {
+   "id": "GW_Halo_01",
+   "name": "Halo",
+   "type": "clothing/headwear/headband",
+   "tags": [
+    "accessory",
+    "angel",
+    "costume",
+    "cyan-light",
+    "ears",
+    "fun",
+    "halo",
+    "head",
+    "headband",
+    "headwear",
+    "light",
+    "new",
+    "party",
+    "playful",
+    "ring",
+    "warm-light",
+    "wearable",
+    "white-light"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 382,
+   "size": [
+    0.263,
+    0.173,
+    0.191
+   ],
+   "glb": "models/GW_Halo_01.glb",
+   "thumb": "thumbs/GW_Halo_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Ring",
+     "swatch": 159,
+     "hex": "#FFD58A"
+    },
+    {
+     "part": "Headband",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Wire",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Warm light",
+     "hex": "#FFD58A",
+     "swap": {}
+    },
+    {
+     "name": "White light",
+     "hex": "#E6FFFB",
+     "swap": {
+      "159": "#E6FFFB",
+      "6": "#E6E2D6",
+      "2": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Cyan light",
+     "hex": "#6FE8E0",
+     "swap": {
+      "159": "#6FE8E0",
+      "6": "#3A3F4A",
+      "2": "#4A525A"
+     }
+    }
+   ],
+   "wear": "top"
+  },
+  {
+   "id": "GW_StarBoppers_01",
+   "name": "Star boppers",
+   "type": "clothing/headwear/headband",
+   "tags": [
+    "accessory",
+    "antenna",
+    "costume",
+    "ears",
+    "fun",
+    "green",
+    "head",
+    "headband",
+    "headwear",
+    "new",
+    "party",
+    "pink",
+    "playful",
+    "springs",
+    "stars",
+    "wearable",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 448,
+   "size": [
+    0.272,
+    0.222,
+    0.028
+   ],
+   "glb": "models/GW_StarBoppers_01.glb",
+   "thumb": "thumbs/GW_StarBoppers_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Stars",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Star edges",
+     "swatch": 34,
+     "hex": "#D9A441"
+    },
+    {
+     "part": "Headband",
+     "swatch": 81,
+     "hex": "#6E4FA0"
+    },
+    {
+     "part": "Springs",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {}
+    },
+    {
+     "name": "Pink",
+     "hex": "#D9A0A8",
+     "swap": {
+      "42": "#D9A0A8",
+      "34": "#EFB3AC",
+      "81": "#1B1B1E",
+      "2": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#8FBF3A",
+     "swap": {
+      "42": "#8FBF3A",
+      "34": "#3F7A3A",
+      "81": "#1B1B1E",
+      "2": "#A9B4BC"
+     }
+    }
+   ],
+   "wear": "top"
+  },
+  {
+   "id": "GW_UnicornHorn_01",
+   "name": "Unicorn headband",
+   "type": "clothing/headwear/headband",
+   "tags": [
+    "accessory",
+    "costume",
+    "cream",
+    "cream-and-gold",
+    "ears",
+    "flowers",
+    "fun",
+    "gold",
+    "head",
+    "headband",
+    "headwear",
+    "horn",
+    "new",
+    "night",
+    "party",
+    "playful",
+    "silver",
+    "unicorn",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 604,
+   "size": [
+    0.263,
+    0.225,
+    0.079
+   ],
+   "glb": "models/GW_UnicornHorn_01.glb",
+   "thumb": "thumbs/GW_UnicornHorn_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Horn",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    },
+    {
+     "part": "Spiral",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Headband",
+     "swatch": 66,
+     "hex": "#D9A0A8"
+    },
+    {
+     "part": "Outer flowers",
+     "swatch": 81,
+     "hex": "#6E4FA0"
+    },
+    {
+     "part": "Inner flowers",
+     "swatch": 119,
+     "hex": "#F2DC3C"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Cream and gold",
+     "hex": "#E9DCC0",
+     "swap": {}
+    },
+    {
+     "name": "Silver",
+     "hex": "#E6E2D6",
+     "swap": {
+      "33": "#E6E2D6",
+      "27": "#A9B4BC",
+      "66": "#7FB3C8",
+      "81": "#2F6F9F",
+      "119": "#EFB3AC"
+     }
+    },
+    {
+     "name": "Night",
+     "hex": "#1B1B1E",
+     "swap": {
+      "33": "#1B1B1E",
+      "27": "#6FE8E0",
+      "66": "#6E4FA0",
+      "81": "#B98CFF",
+      "119": "#EFB3AC"
      }
     }
    ],
@@ -67730,6 +70698,261 @@
    "wear": "ears"
   },
   {
+   "id": "GW_HornedHelmet_01",
+   "name": "Horned helmet",
+   "type": "clothing/headwear/helmet",
+   "tags": [
+    "accessory",
+    "clothing",
+    "costume",
+    "fun",
+    "gold",
+    "hat",
+    "head",
+    "headwear",
+    "helmet",
+    "horns",
+    "iron-and-bronze",
+    "new",
+    "opera",
+    "party",
+    "playful",
+    "steel",
+    "steel-and-gold",
+    "viking",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 736,
+   "size": [
+    0.5,
+    0.244,
+    0.35
+   ],
+   "glb": "models/GW_HornedHelmet_01.glb",
+   "thumb": "thumbs/GW_HornedHelmet_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Cap",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Bands",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Horns",
+     "swatch": 17,
+     "hex": "#E8DDBE"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Steel and gold",
+     "hex": "#A9B4BC",
+     "swap": {}
+    },
+    {
+     "name": "Iron and bronze",
+     "hex": "#4A525A",
+     "swap": {
+      "2": "#4A525A",
+      "27": "#B06A3B",
+      "17": "#E6DFCF"
+     }
+    },
+    {
+     "name": "Gold",
+     "hex": "#D9A441",
+     "swap": {
+      "2": "#D9A441",
+      "27": "#A9B4BC",
+      "17": "#4A3322"
+     }
+    }
+   ],
+   "wear": "hat"
+  },
+  {
+   "id": "GW_JesterCap_01",
+   "name": "Jester's cap",
+   "type": "clothing/headwear/jester-cap",
+   "tags": [
+    "accessory",
+    "bells",
+    "blue-and-yellow",
+    "clothing",
+    "costume",
+    "fool",
+    "fun",
+    "green",
+    "hat",
+    "head",
+    "headwear",
+    "jester",
+    "joker",
+    "new",
+    "party",
+    "playful",
+    "red-and-black",
+    "violet",
+    "violet-and-green",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 700,
+   "size": [
+    0.506,
+    0.257,
+    0.348
+   ],
+   "glb": "models/GW_JesterCap_01.glb",
+   "thumb": "thumbs/GW_JesterCap_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Left half",
+     "swatch": 81,
+     "hex": "#6E4FA0"
+    },
+    {
+     "part": "Right half",
+     "swatch": 116,
+     "hex": "#8FBF3A"
+    },
+    {
+     "part": "Back horn",
+     "swatch": 123,
+     "hex": "#C8243A"
+    },
+    {
+     "part": "Bells and rim",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Violet and green",
+     "hex": "#6E4FA0",
+     "swap": {}
+    },
+    {
+     "name": "Red and black",
+     "hex": "#B8443B",
+     "swap": {
+      "81": "#B8443B",
+      "116": "#1B1B1E",
+      "123": "#8A2E2E",
+      "27": "#D4AF37"
+     }
+    },
+    {
+     "name": "Blue and yellow",
+     "hex": "#2F6F9F",
+     "swap": {
+      "81": "#2F6F9F",
+      "116": "#E0B83A",
+      "123": "#E6E2D6",
+      "27": "#A9B4BC"
+     }
+    }
+   ],
+   "wear": "hat"
+  },
+  {
+   "id": "GW_Toadstool_01",
+   "name": "Toadstool hat",
+   "type": "clothing/headwear/mushroom-hat",
+   "tags": [
+    "accessory",
+    "brown",
+    "clothing",
+    "costume",
+    "forest",
+    "fun",
+    "hat",
+    "head",
+    "headwear",
+    "mushroom",
+    "new",
+    "party",
+    "playful",
+    "red",
+    "red-and-white",
+    "spots",
+    "toadstool",
+    "violet",
+    "wearable",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 728,
+   "size": [
+    0.448,
+    0.183,
+    0.48
+   ],
+   "glb": "models/GW_Toadstool_01.glb",
+   "thumb": "thumbs/GW_Toadstool_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Cap",
+     "swatch": 13,
+     "hex": "#B8443B"
+    },
+    {
+     "part": "Spots",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Underside",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red and white",
+     "hex": "#B8443B",
+     "swap": {}
+    },
+    {
+     "name": "Brown",
+     "hex": "#A9784A",
+     "swap": {
+      "13": "#A9784A",
+      "6": "#E9DCC0",
+      "33": "#E6DFCF"
+     }
+    },
+    {
+     "name": "Violet",
+     "hex": "#6E4FA0",
+     "swap": {
+      "13": "#6E4FA0",
+      "6": "#D9A0A8",
+      "33": "#E9DCC0"
+     }
+    }
+   ],
+   "wear": "hat"
+  },
+  {
    "id": "GW_PillboxHat_01",
    "name": "Pillbox hat",
    "type": "clothing/headwear/pillbox-hat",
@@ -67797,6 +71020,89 @@
      "swap": {
       "89": "#2B3A55",
       "6": "#8A8D91"
+     }
+    }
+   ],
+   "wear": "hat"
+  },
+  {
+   "id": "GW_PirateHat_01",
+   "name": "Pirate hat",
+   "type": "clothing/headwear/pirate-hat",
+   "tags": [
+    "accessory",
+    "black",
+    "black-and-gold",
+    "bones",
+    "captain",
+    "clothing",
+    "costume",
+    "fun",
+    "gold",
+    "hat",
+    "head",
+    "headwear",
+    "navy-and-white",
+    "new",
+    "party",
+    "pirate",
+    "playful",
+    "red-and-gold",
+    "skull",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 881,
+   "size": [
+    0.444,
+    0.156,
+    0.405
+   ],
+   "glb": "models/GW_PirateHat_01.glb",
+   "thumb": "thumbs/GW_PirateHat_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Hat",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Edge",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Skull",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Black and gold",
+     "hex": "#1B1B1E",
+     "swap": {}
+    },
+    {
+     "name": "Red and gold",
+     "hex": "#8A2E2E",
+     "swap": {
+      "7": "#8A2E2E",
+      "27": "#D4AF37",
+      "6": "#E9DCC0"
+     }
+    },
+    {
+     "name": "Navy and white",
+     "hex": "#2B3A55",
+     "swap": {
+      "7": "#2B3A55",
+      "27": "#E6E2D6",
+      "6": "#E9DCC0"
      }
     }
    ],
@@ -68554,6 +71860,87 @@
    "wear": "neck"
   },
   {
+   "id": "GW_NeonCollar_01",
+   "name": "Neon collar",
+   "type": "clothing/neckwear/collar",
+   "tags": [
+    "accessory",
+    "amber",
+    "clothing",
+    "collar",
+    "cyan",
+    "cyan-and-violet",
+    "cyberpunk",
+    "future",
+    "futuristic",
+    "glow",
+    "high",
+    "neck",
+    "neon",
+    "new",
+    "stiff",
+    "violet",
+    "wearable",
+    "white-collar"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 496,
+   "size": [
+    0.196,
+    0.069,
+    0.2
+   ],
+   "glb": "models/GW_NeonCollar_01.glb",
+   "thumb": "thumbs/GW_NeonCollar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Collar",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    },
+    {
+     "part": "Lower light",
+     "swatch": 14,
+     "hex": "#6FE8E0"
+    },
+    {
+     "part": "Upper light",
+     "swatch": 152,
+     "hex": "#B98CFF"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Cyan and violet",
+     "hex": "#3A3F4A",
+     "swap": {}
+    },
+    {
+     "name": "White collar",
+     "hex": "#F2F2EE",
+     "swap": {
+      "84": "#F2F2EE",
+      "14": "#6FE8E0",
+      "152": "#6FE8E0"
+     }
+    },
+    {
+     "name": "Amber",
+     "hex": "#1B1B1E",
+     "swap": {
+      "84": "#1B1B1E",
+      "14": "#FFB938",
+      "152": "#FF4B3E"
+     }
+    }
+   ],
+   "wear": "neck"
+  },
+  {
    "id": "GW_Lanyard_01",
    "name": "ID lanyard",
    "type": "clothing/neckwear/lanyard",
@@ -69090,6 +72477,166 @@
     }
    ],
    "wear": "hang"
+  },
+  {
+   "id": "GW_LightTie_01",
+   "name": "Tie with a strip of light",
+   "type": "clothing/neckwear/tie",
+   "tags": [
+    "accessory",
+    "chest",
+    "cyan",
+    "cyan-and-violet",
+    "cyberpunk",
+    "formal",
+    "future",
+    "futuristic",
+    "glow",
+    "hanging",
+    "neck",
+    "necktie",
+    "neon",
+    "new",
+    "red",
+    "strip",
+    "tie",
+    "violet",
+    "wearable",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 272,
+   "size": [
+    0.171,
+    0.401,
+    0.292
+   ],
+   "glb": "models/GW_LightTie_01.glb",
+   "thumb": "thumbs/GW_LightTie_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Tie",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    },
+    {
+     "part": "Light",
+     "swatch": 14,
+     "hex": "#6FE8E0"
+    },
+    {
+     "part": "Middle light",
+     "swatch": 152,
+     "hex": "#B98CFF"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Cyan and violet",
+     "hex": "#3A3F4A",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#8A2E2E",
+     "swap": {
+      "84": "#8A2E2E",
+      "14": "#FFB938",
+      "152": "#FFD58A"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "84": "#F2F2EE",
+      "14": "#B98CFF",
+      "152": "#6FE8E0"
+     }
+    }
+   ],
+   "wear": "hang"
+  },
+  {
+   "id": "GW_HoloBadge_01",
+   "name": "Holographic badge",
+   "type": "clothing/pins/badge",
+   "tags": [
+    "accessory",
+    "amber",
+    "badge",
+    "card",
+    "chest",
+    "cyan",
+    "cyberpunk",
+    "future",
+    "futuristic",
+    "glow",
+    "hologram",
+    "id",
+    "neon",
+    "new",
+    "pin",
+    "projector",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 184,
+   "size": [
+    0.072,
+    0.096,
+    0.014
+   ],
+   "glb": "models/GW_HoloBadge_01.glb",
+   "thumb": "thumbs/GW_HoloBadge_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Picture",
+     "swatch": 14,
+     "hex": "#6FE8E0"
+    },
+    {
+     "part": "Clip",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    },
+    {
+     "part": "Bar",
+     "swatch": 152,
+     "hex": "#B98CFF"
+    },
+    {
+     "part": "Writing",
+     "swatch": 151,
+     "hex": "#E6FFFB"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Cyan",
+     "hex": "#6FE8E0",
+     "swap": {}
+    },
+    {
+     "name": "Amber",
+     "hex": "#FFB938",
+     "swap": {
+      "14": "#FFB938",
+      "84": "#F2F2EE",
+      "152": "#FF4B3E",
+      "151": "#FFD58A"
+     }
+    }
+   ],
+   "wear": "chest"
   },
   {
    "id": "GW_SmileyBadge_01",
@@ -73332,6 +76879,166 @@
       "123": "#2E6A4A",
       "34": "#B97C4B",
       "2": "#A9B4BC"
+     }
+    }
+   ],
+   "wear": "wrist"
+  },
+  {
+   "id": "GW_GlowBangles_01",
+   "name": "Glow bangles",
+   "type": "clothing/wrist/bracelet",
+   "tags": [
+    "accessory",
+    "bangles",
+    "bracelet",
+    "cyan-violet-and-amber",
+    "cyberpunk",
+    "future",
+    "futuristic",
+    "glow",
+    "green-and-white",
+    "light",
+    "neon",
+    "new",
+    "party",
+    "rings",
+    "violet-and-white",
+    "wearable",
+    "wrist"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 480,
+   "size": [
+    0.034,
+    0.09,
+    0.09
+   ],
+   "glb": "models/GW_GlowBangles_01.glb",
+   "thumb": "thumbs/GW_GlowBangles_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "First ring",
+     "swatch": 14,
+     "hex": "#6FE8E0"
+    },
+    {
+     "part": "Second ring",
+     "swatch": 152,
+     "hex": "#B98CFF"
+    },
+    {
+     "part": "Third ring",
+     "swatch": 107,
+     "hex": "#FFB938"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Cyan, violet and amber",
+     "hex": "#6FE8E0",
+     "swap": {}
+    },
+    {
+     "name": "Violet and white",
+     "hex": "#B98CFF",
+     "swap": {
+      "14": "#B98CFF",
+      "152": "#E6FFFB",
+      "107": "#E6FFFB"
+     }
+    },
+    {
+     "name": "Green and white",
+     "hex": "#5DF28A",
+     "swap": {
+      "14": "#5DF28A",
+      "152": "#E6FFFB",
+      "107": "#FFD58A"
+     }
+    }
+   ],
+   "wear": "wrist"
+  },
+  {
+   "id": "GW_WristScreen_01",
+   "name": "Wrist screen",
+   "type": "clothing/wrist/smartwatch",
+   "tags": [
+    "accessory",
+    "computer",
+    "cuff",
+    "cyberpunk",
+    "dark",
+    "future",
+    "futuristic",
+    "gadget",
+    "glow",
+    "map",
+    "neon",
+    "new",
+    "screen",
+    "wearable",
+    "white",
+    "wrist",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 244,
+   "size": [
+    0.072,
+    0.103,
+    0.088
+   ],
+   "glb": "models/GW_WristScreen_01.glb",
+   "thumb": "thumbs/GW_WristScreen_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Cuff",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    },
+    {
+     "part": "Light",
+     "swatch": 14,
+     "hex": "#6FE8E0"
+    },
+    {
+     "part": "Screen",
+     "swatch": 61,
+     "hex": "#1E2A33"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Dark",
+     "hex": "#3A3F4A",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "84": "#F2F2EE",
+      "14": "#B98CFF",
+      "61": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "84": "#E0B83A",
+      "14": "#FFB938",
+      "61": "#1E2A33"
      }
     }
    ],
@@ -78035,6 +81742,81 @@
    ]
   },
   {
+   "id": "GD_FeatherDuster_01",
+   "name": "Feather duster",
+   "type": "decor/clutter/duster",
+   "tags": [
+    "carry",
+    "cleaning",
+    "feathers",
+    "fun",
+    "grey",
+    "hand",
+    "joke",
+    "new",
+    "pink",
+    "pink-and-violet",
+    "playful",
+    "rainbow",
+    "toy"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 840,
+   "size": [
+    0.17,
+    0.407,
+    0.174
+   ],
+   "glb": "models/GD_FeatherDuster_01.glb",
+   "thumb": "thumbs/GD_FeatherDuster_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Outer feathers",
+     "swatch": 16,
+     "hex": "#EFB3AC"
+    },
+    {
+     "part": "Middle feathers",
+     "swatch": 81,
+     "hex": "#6E4FA0"
+    },
+    {
+     "part": "Handle",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Pink and violet",
+     "hex": "#EFB3AC",
+     "swap": {}
+    },
+    {
+     "name": "Rainbow",
+     "hex": "#7FB3C8",
+     "swap": {
+      "16": "#7FB3C8",
+      "81": "#E0B83A",
+      "1": "#C8243A"
+     }
+    },
+    {
+     "name": "Grey",
+     "hex": "#8C8C88",
+     "swap": {
+      "16": "#8C8C88",
+      "81": "#E6E2D6",
+      "1": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
    "id": "GD_FireExtinguisher_01",
    "name": "Fire extinguisher",
    "type": "decor/clutter/fire-extinguisher",
@@ -78182,6 +81964,83 @@
      "part": "Head rim",
      "swatch": 2,
      "hex": "#A9B4BC"
+    }
+   ]
+  },
+  {
+   "id": "GD_GiantPencil_01",
+   "name": "Giant pencil",
+   "type": "decor/clutter/giant-pencil",
+   "tags": [
+    "big",
+    "blue",
+    "carry",
+    "eraser",
+    "fun",
+    "green",
+    "hand",
+    "huge",
+    "joke",
+    "new",
+    "playful",
+    "red",
+    "toy",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 364,
+   "size": [
+    0.073,
+    0.918,
+    0.073
+   ],
+   "glb": "models/GD_GiantPencil_01.glb",
+   "thumb": "thumbs/GD_GiantPencil_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Barrel",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Lead",
+     "swatch": 3,
+     "hex": "#4A525A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#C8243A",
+     "swap": {
+      "42": "#C8243A",
+      "3": "#C8243A"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F6F9F",
+     "swap": {
+      "42": "#2F6F9F",
+      "3": "#2F6F9F"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7A3A",
+     "swap": {
+      "42": "#3F7A3A",
+      "3": "#3F7A3A"
+     }
     }
    ]
   },
@@ -79095,6 +82954,146 @@
    ]
   },
   {
+   "id": "GD_Umbrella_Clear_01",
+   "name": "Clear umbrella, lit, open",
+   "type": "decor/clutter/umbrella",
+   "tags": [
+    "amber-light",
+    "carry",
+    "clear",
+    "cyan-light",
+    "cyberpunk",
+    "dome",
+    "future",
+    "futuristic",
+    "glow",
+    "hand",
+    "light",
+    "neon",
+    "new",
+    "rain",
+    "umbrella",
+    "violet-light"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 904,
+   "size": [
+    0.89,
+    0.92,
+    0.89
+   ],
+   "glb": "models/GD_Umbrella_Clear_01.glb",
+   "thumb": "thumbs/GD_Umbrella_Clear_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Light",
+     "swatch": 14,
+     "hex": "#6FE8E0"
+    },
+    {
+     "part": "Grip",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Cyan light",
+     "hex": "#6FE8E0",
+     "swap": {}
+    },
+    {
+     "name": "Violet light",
+     "hex": "#B98CFF",
+     "swap": {
+      "14": "#B98CFF"
+     }
+    },
+    {
+     "name": "Amber light",
+     "hex": "#FFB938",
+     "swap": {
+      "14": "#FFB938",
+      "84": "#6B4A2E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_Umbrella_Clear_02",
+   "name": "Clear umbrella, lit, furled",
+   "type": "decor/clutter/umbrella",
+   "tags": [
+    "amber-light",
+    "carry",
+    "clear",
+    "closed",
+    "cyan-light",
+    "cyberpunk",
+    "future",
+    "futuristic",
+    "glow",
+    "hand",
+    "light",
+    "neon",
+    "new",
+    "rain",
+    "umbrella",
+    "violet-light"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 628,
+   "size": [
+    0.085,
+    0.91,
+    0.084
+   ],
+   "glb": "models/GD_Umbrella_Clear_02.glb",
+   "thumb": "thumbs/GD_Umbrella_Clear_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Light",
+     "swatch": 14,
+     "hex": "#6FE8E0"
+    },
+    {
+     "part": "Grip",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Cyan light",
+     "hex": "#6FE8E0",
+     "swap": {}
+    },
+    {
+     "name": "Violet light",
+     "hex": "#B98CFF",
+     "swap": {
+      "14": "#B98CFF"
+     }
+    },
+    {
+     "name": "Amber light",
+     "hex": "#FFB938",
+     "swap": {
+      "14": "#FFB938",
+      "84": "#6B4A2E"
+     }
+    }
+   ]
+  },
+  {
    "id": "GD_UmbrellaStand_01",
    "name": "Umbrella stand",
    "type": "decor/clutter/umbrella-stand",
@@ -79138,6 +83137,89 @@
      "part": "Bands",
      "swatch": 70,
      "hex": "#B06A3B"
+    }
+   ]
+  },
+  {
+   "id": "GD_StarWand_01",
+   "name": "Star wand",
+   "type": "decor/clutter/wand",
+   "tags": [
+    "carry",
+    "fairy",
+    "fun",
+    "glowing-star",
+    "gold-star",
+    "hand",
+    "joke",
+    "magic",
+    "new",
+    "pink-star",
+    "playful",
+    "ribbon",
+    "star",
+    "toy"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 272,
+   "size": [
+    0.133,
+    0.448,
+    0.034
+   ],
+   "glb": "models/GD_StarWand_01.glb",
+   "thumb": "thumbs/GD_StarWand_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Star",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Star edges",
+     "swatch": 34,
+     "hex": "#D9A441"
+    },
+    {
+     "part": "First ribbon",
+     "swatch": 16,
+     "hex": "#EFB3AC"
+    },
+    {
+     "part": "Second ribbon",
+     "swatch": 81,
+     "hex": "#6E4FA0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gold star",
+     "hex": "#D4AF37",
+     "swap": {}
+    },
+    {
+     "name": "Pink star",
+     "hex": "#EFB3AC",
+     "swap": {
+      "27": "#EFB3AC",
+      "34": "#D9A0A8",
+      "16": "#E6E2D6",
+      "81": "#2F6F9F"
+     }
+    },
+    {
+     "name": "Glowing star",
+     "hex": "#6FE8E0",
+     "swap": {
+      "27": "#6FE8E0",
+      "34": "#E6FFFB",
+      "16": "#6FE8E0",
+      "81": "#B98CFF"
+     }
     }
    ]
   },
@@ -79675,6 +83757,81 @@
    ]
   },
   {
+   "id": "GD_ChessSet_01",
+   "name": "Chess game",
+   "type": "decor/desk/board-game",
+   "tags": [
+    "board",
+    "brown-and-cream",
+    "chess",
+    "desk",
+    "fun",
+    "game",
+    "green",
+    "joke",
+    "new",
+    "pieces",
+    "playful",
+    "red-men",
+    "toy"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1404,
+   "size": [
+    0.34,
+    0.107,
+    0.34
+   ],
+   "glb": "models/GD_ChessSet_01.glb",
+   "thumb": "thumbs/GD_ChessSet_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Board edge",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    },
+    {
+     "part": "Dark squares",
+     "swatch": 126,
+     "hex": "#9A5530"
+    },
+    {
+     "part": "Dark men",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown and cream",
+     "hex": "#6B4A2E",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#2F5A3A",
+     "swap": {
+      "1": "#2F5A3A",
+      "126": "#5E7F5A",
+      "7": "#4A3322"
+     }
+    },
+    {
+     "name": "Red men",
+     "hex": "#6B4A2E",
+     "swap": {
+      "1": "#6B4A2E",
+      "126": "#A9784A",
+      "7": "#8A2E2E"
+     }
+    }
+   ]
+  },
+  {
    "id": "GO_CardWheel_01",
    "name": "Rotary card file",
    "type": "decor/desk/card-file",
@@ -79999,6 +84156,83 @@
    ]
   },
   {
+   "id": "GO_TubeClock_01",
+   "name": "Glow tube clock",
+   "type": "decor/desk/clock",
+   "tags": [
+    "black-and-cyan",
+    "clock",
+    "cyberpunk",
+    "desk",
+    "digits",
+    "future",
+    "futuristic",
+    "glow",
+    "neon",
+    "new",
+    "oak",
+    "retro",
+    "time",
+    "tubes",
+    "walnut"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1392,
+   "size": [
+    0.3,
+    0.144,
+    0.084
+   ],
+   "glb": "models/GO_TubeClock_01.glb",
+   "thumb": "thumbs/GO_TubeClock_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Base",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    },
+    {
+     "part": "Digits",
+     "swatch": 107,
+     "hex": "#FFB938"
+    },
+    {
+     "part": "Rings",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Walnut",
+     "hex": "#6B4A2E",
+     "swap": {}
+    },
+    {
+     "name": "Black and cyan",
+     "hex": "#1B1B1E",
+     "swap": {
+      "1": "#1B1B1E",
+      "107": "#6FE8E0",
+      "27": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Oak",
+     "hex": "#C9A06A",
+     "swap": {
+      "1": "#C9A06A",
+      "107": "#FFB938",
+      "27": "#B06A3B"
+     }
+    }
+   ]
+  },
+  {
    "id": "GO_MacroPad_01",
    "name": "Stream control pad",
    "type": "decor/desk/control-pad",
@@ -80057,6 +84291,269 @@
       "7": "#E6E2D6",
       "15": "#4A525A",
       "3": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_CrystalBall_01",
+   "name": "Crystal ball",
+   "type": "decor/desk/crystal-ball",
+   "tags": [
+    "amber-mist",
+    "cyan-mist",
+    "desk",
+    "fortune",
+    "fun",
+    "future",
+    "glass",
+    "green-mist",
+    "joke",
+    "magic",
+    "new",
+    "playful",
+    "teller",
+    "toy",
+    "violet-mist"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 840,
+   "size": [
+    0.154,
+    0.19,
+    0.162
+   ],
+   "glb": "models/GD_CrystalBall_01.glb",
+   "thumb": "thumbs/GD_CrystalBall_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Mist",
+     "swatch": 152,
+     "hex": "#B98CFF"
+    },
+    {
+     "part": "Globe",
+     "swatch": 155,
+     "hex": "#8660C8"
+    },
+    {
+     "part": "Star",
+     "swatch": 151,
+     "hex": "#E6FFFB"
+    },
+    {
+     "part": "Foot",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Violet mist",
+     "hex": "#B98CFF",
+     "swap": {}
+    },
+    {
+     "name": "Cyan mist",
+     "hex": "#6FE8E0",
+     "swap": {
+      "152": "#6FE8E0",
+      "155": "#4FD6D0",
+      "27": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Amber mist",
+     "hex": "#FFB938",
+     "swap": {
+      "152": "#FFB938",
+      "155": "#BFE0EC",
+      "27": "#6B4A2E"
+     }
+    },
+    {
+     "name": "Green mist",
+     "hex": "#5DF28A",
+     "swap": {
+      "152": "#5DF28A",
+      "155": "#3E8F55",
+      "27": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_TinyCity_01",
+   "name": "Neon city in a box",
+   "type": "decor/desk/diorama",
+   "tags": [
+    "box",
+    "city",
+    "cyberpunk",
+    "dark-base",
+    "desk",
+    "diorama",
+    "future",
+    "futuristic",
+    "glass",
+    "glow",
+    "neon",
+    "new",
+    "night",
+    "skyline",
+    "towers",
+    "walnut-base",
+    "warm-lights"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1112,
+   "size": [
+    0.16,
+    0.162,
+    0.16
+   ],
+   "glb": "models/GD_TinyCity_01.glb",
+   "thumb": "thumbs/GD_TinyCity_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Base",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    },
+    {
+     "part": "First lights",
+     "swatch": 14,
+     "hex": "#6FE8E0"
+    },
+    {
+     "part": "Second lights",
+     "swatch": 152,
+     "hex": "#B98CFF"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Dark base",
+     "hex": "#3A3F4A",
+     "swap": {}
+    },
+    {
+     "name": "Walnut base",
+     "hex": "#6B4A2E",
+     "swap": {
+      "84": "#6B4A2E"
+     }
+    },
+    {
+     "name": "Warm lights",
+     "hex": "#3A3F4A",
+     "swap": {
+      "14": "#FFB938",
+      "152": "#FFD58A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_DiscoBall_01",
+   "name": "Disco ball on a stand",
+   "type": "decor/desk/disco-ball",
+   "tags": [
+    "ball",
+    "cyan-and-violet",
+    "dance",
+    "desk",
+    "fun",
+    "gold",
+    "joke",
+    "lights",
+    "mirror",
+    "new",
+    "party",
+    "playful",
+    "red-and-green",
+    "toy"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 604,
+   "size": [
+    0.199,
+    0.256,
+    0.164
+   ],
+   "glb": "models/GD_DiscoBall_01.glb",
+   "thumb": "thumbs/GD_DiscoBall_01.png",
+   "parts": {
+    "Ball": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.132,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Ball",
+     "short": "Ball",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GD_DiscoBall_01.interactions.json",
+   "paintable": [
+    {
+     "part": "First lights",
+     "swatch": 14,
+     "hex": "#6FE8E0"
+    },
+    {
+     "part": "Second lights",
+     "swatch": 152,
+     "hex": "#B98CFF"
+    },
+    {
+     "part": "Foot",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Cyan and violet",
+     "hex": "#6FE8E0",
+     "swap": {}
+    },
+    {
+     "name": "Gold",
+     "hex": "#FFB938",
+     "swap": {
+      "14": "#FFB938",
+      "152": "#D4AF37",
+      "7": "#6B4A2E"
+     }
+    },
+    {
+     "name": "Red and green",
+     "hex": "#FF4B3E",
+     "swap": {
+      "14": "#FF4B3E",
+      "152": "#5DF28A",
+      "7": "#4A525A"
      }
     }
    ]
@@ -80310,6 +84807,111 @@
      "hex": "#5FA5A0",
      "swap": {
       "13": "#5FA5A0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_MusicBox_01",
+   "name": "Music box with a dancer",
+   "type": "decor/desk/music-box",
+   "tags": [
+    "ballerina",
+    "blue",
+    "cream",
+    "dancer",
+    "desk",
+    "fun",
+    "joke",
+    "mirror",
+    "music",
+    "new",
+    "pink",
+    "playful",
+    "toy",
+    "walnut"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 610,
+   "size": [
+    0.178,
+    0.168,
+    0.119
+   ],
+   "glb": "models/GD_MusicBox_01.glb",
+   "thumb": "thumbs/GD_MusicBox_01.png",
+   "parts": {
+    "Dancer": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.077,
+      0.006
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Dancer",
+     "short": "Dancer",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GD_MusicBox_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Box",
+     "swatch": 66,
+     "hex": "#D9A0A8"
+    },
+    {
+     "part": "Edges",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Dress",
+     "swatch": 16,
+     "hex": "#EFB3AC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Pink",
+     "hex": "#D9A0A8",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#56708F",
+     "swap": {
+      "66": "#56708F",
+      "27": "#A9B4BC",
+      "16": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Cream",
+     "hex": "#EBDDB5",
+     "swap": {
+      "66": "#EBDDB5",
+      "27": "#D4AF37",
+      "16": "#C8243A"
+     }
+    },
+    {
+     "name": "Walnut",
+     "hex": "#6B4A2E",
+     "swap": {
+      "66": "#6B4A2E",
+      "27": "#D4AF37",
+      "16": "#6E4FA0"
      }
     }
    ]
@@ -80785,6 +85387,817 @@
    ]
   },
   {
+   "id": "GD_AnswerBall_01",
+   "name": "Answer ball",
+   "type": "decor/desk/toy",
+   "tags": [
+    "answer",
+    "ball",
+    "black",
+    "desk",
+    "fortune",
+    "fun",
+    "joke",
+    "new",
+    "playful",
+    "question",
+    "red",
+    "toy",
+    "violet"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 580,
+   "size": [
+    0.112,
+    0.116,
+    0.106
+   ],
+   "glb": "models/GD_AnswerBall_01.glb",
+   "thumb": "thumbs/GD_AnswerBall_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Ball",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Triangle",
+     "swatch": 14,
+     "hex": "#6FE8E0"
+    },
+    {
+     "part": "Foot",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#8A2E2E",
+     "swap": {
+      "7": "#8A2E2E",
+      "14": "#FFB938",
+      "27": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Violet",
+     "hex": "#6E4FA0",
+     "swap": {
+      "7": "#6E4FA0",
+      "14": "#E6FFFB",
+      "27": "#A9B4BC"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_DeskCatapult_01",
+   "name": "Desk catapult",
+   "type": "decor/desk/toy",
+   "tags": [
+    "ball",
+    "catapult",
+    "desk",
+    "fun",
+    "joke",
+    "new",
+    "oak",
+    "paper",
+    "playful",
+    "red",
+    "throw",
+    "toy",
+    "walnut",
+    "wooden"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 680,
+   "size": [
+    0.179,
+    0.126,
+    0.209
+   ],
+   "glb": "models/GD_DeskCatapult_01.glb",
+   "thumb": "thumbs/GD_DeskCatapult_01.png",
+   "parts": {
+    "Arm": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.02,
+      -0.01
+     ],
+     "limit": 54,
+     "rest": 0.0,
+     "label": "Arm",
+     "short": "Arm",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GD_DeskCatapult_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Frame",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Arm and wheels",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Oak",
+     "hex": "#C9A06A",
+     "swap": {}
+    },
+    {
+     "name": "Walnut",
+     "hex": "#6B4A2E",
+     "swap": {
+      "0": "#6B4A2E",
+      "1": "#C9A06A"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#C8243A",
+     "swap": {
+      "0": "#C8243A",
+      "1": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_DeskHoop_01",
+   "name": "Desk basketball hoop",
+   "type": "decor/desk/toy",
+   "tags": [
+    "ball",
+    "basketball",
+    "black-and-gold",
+    "blue",
+    "desk",
+    "fun",
+    "hoop",
+    "joke",
+    "net",
+    "new",
+    "playful",
+    "sport",
+    "toy",
+    "white-and-red"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1164,
+   "size": [
+    0.248,
+    0.321,
+    0.129
+   ],
+   "glb": "models/GD_DeskHoop_01.glb",
+   "thumb": "thumbs/GD_DeskHoop_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Board",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Lines",
+     "swatch": 123,
+     "hex": "#C8243A"
+    },
+    {
+     "part": "Foot",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White and red",
+     "hex": "#E6E2D6",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F6F9F",
+     "swap": {
+      "6": "#2F6F9F",
+      "123": "#E6E2D6",
+      "7": "#4A525A"
+     }
+    },
+    {
+     "name": "Black and gold",
+     "hex": "#1B1B1E",
+     "swap": {
+      "6": "#1B1B1E",
+      "123": "#D4AF37",
+      "7": "#6B4A2E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_DominoLine_01",
+   "name": "Line of dominoes",
+   "type": "decor/desk/toy",
+   "tags": [
+    "black-and-white",
+    "colorful",
+    "dark",
+    "desk",
+    "dominoes",
+    "five-colors",
+    "fun",
+    "game",
+    "joke",
+    "new",
+    "playful",
+    "row",
+    "toy"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 560,
+   "size": [
+    0.402,
+    0.048,
+    0.134
+   ],
+   "glb": "models/GD_DominoLine_01.glb",
+   "thumb": "thumbs/GD_DominoLine_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "First",
+     "swatch": 123,
+     "hex": "#C8243A"
+    },
+    {
+     "part": "Second",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Third",
+     "swatch": 103,
+     "hex": "#2F6F9F"
+    },
+    {
+     "part": "Fourth",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Fifth",
+     "swatch": 116,
+     "hex": "#8FBF3A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Five colors",
+     "hex": "#C8243A",
+     "swap": {}
+    },
+    {
+     "name": "Black and white",
+     "hex": "#1B1B1E",
+     "swap": {
+      "123": "#1B1B1E",
+      "6": "#E6E2D6",
+      "103": "#1B1B1E",
+      "42": "#E6E2D6",
+      "116": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Dark",
+     "hex": "#8A2E2E",
+     "swap": {
+      "123": "#8A2E2E",
+      "6": "#E6E2D6",
+      "103": "#2B3A55",
+      "42": "#D9A441",
+      "116": "#2F5A3A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_FidgetSpinner_01",
+   "name": "Fidget spinner",
+   "type": "decor/desk/toy",
+   "tags": [
+    "black",
+    "blue",
+    "desk",
+    "fidget",
+    "fun",
+    "glowing",
+    "joke",
+    "new",
+    "playful",
+    "red",
+    "spin",
+    "spinner",
+    "toy"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 724,
+   "size": [
+    0.076,
+    0.015,
+    0.07
+   ],
+   "glb": "models/GD_FidgetSpinner_01.glb",
+   "thumb": "thumbs/GD_FidgetSpinner_01.png",
+   "parts": {
+    "Arms": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.0075,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Arms",
+     "short": "Arms",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GD_FidgetSpinner_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Arms",
+     "swatch": 103,
+     "hex": "#2F6F9F"
+    },
+    {
+     "part": "Bearings",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F6F9F",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#C8243A",
+     "swap": {
+      "103": "#C8243A",
+      "2": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "103": "#1B1B1E",
+      "2": "#D4AF37"
+     }
+    },
+    {
+     "name": "Glowing",
+     "hex": "#6FE8E0",
+     "swap": {
+      "103": "#6FE8E0",
+      "2": "#4A525A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_FoamFinger_01",
+   "name": "Foam finger",
+   "type": "decor/desk/toy",
+   "tags": [
+    "black",
+    "blue",
+    "carry",
+    "cheer",
+    "fan",
+    "fun",
+    "green",
+    "hand",
+    "joke",
+    "new",
+    "number",
+    "one",
+    "playful",
+    "red",
+    "sport",
+    "toy"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 180,
+   "size": [
+    0.212,
+    0.424,
+    0.06
+   ],
+   "glb": "models/GD_FoamFinger_01.glb",
+   "thumb": "thumbs/GD_FoamFinger_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Hand",
+     "swatch": 103,
+     "hex": "#2F6F9F"
+    },
+    {
+     "part": "Number",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F6F9F",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#C8243A",
+     "swap": {
+      "103": "#C8243A",
+      "6": "#E0B83A"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#2F5A3A",
+     "swap": {
+      "103": "#2F5A3A",
+      "6": "#D4AF37"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "103": "#1B1B1E",
+      "6": "#E8922A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_MagicHat_01",
+   "name": "Rabbit in a top hat",
+   "type": "decor/desk/toy",
+   "tags": [
+    "black-hat",
+    "brown-rabbit",
+    "desk",
+    "fun",
+    "hat",
+    "joke",
+    "magic",
+    "magician",
+    "new",
+    "playful",
+    "rabbit",
+    "show",
+    "toy",
+    "violet-hat",
+    "wand"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1164,
+   "size": [
+    0.385,
+    0.306,
+    0.299
+   ],
+   "glb": "models/GD_MagicHat_01.glb",
+   "thumb": "thumbs/GD_MagicHat_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Hat",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Lining and band",
+     "swatch": 123,
+     "hex": "#C8243A"
+    },
+    {
+     "part": "Rabbit",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Black hat",
+     "hex": "#1B1B1E",
+     "swap": {}
+    },
+    {
+     "name": "Violet hat",
+     "hex": "#6E4FA0",
+     "swap": {
+      "7": "#6E4FA0",
+      "123": "#D4AF37",
+      "6": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Brown rabbit",
+     "hex": "#1B1B1E",
+     "swap": {
+      "123": "#2B3A55",
+      "6": "#A9784A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_MarbleRun_01",
+   "name": "Marble run",
+   "type": "decor/desk/toy",
+   "tags": [
+    "balls",
+    "bright",
+    "dark",
+    "desk",
+    "fun",
+    "joke",
+    "marbles",
+    "new",
+    "plain",
+    "playful",
+    "toy",
+    "track",
+    "wooden"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 708,
+   "size": [
+    0.32,
+    0.3,
+    0.1
+   ],
+   "glb": "models/GD_MarbleRun_01.glb",
+   "thumb": "thumbs/GD_MarbleRun_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Top track",
+     "swatch": 123,
+     "hex": "#C8243A"
+    },
+    {
+     "part": "Middle track",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Bottom track",
+     "swatch": 103,
+     "hex": "#2F6F9F"
+    },
+    {
+     "part": "Posts",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Bright",
+     "hex": "#C8243A",
+     "swap": {}
+    },
+    {
+     "name": "Plain",
+     "hex": "#E8C98A",
+     "swap": {
+      "123": "#E8C98A",
+      "42": "#E8C98A",
+      "103": "#E8C98A",
+      "0": "#6B4A2E"
+     }
+    },
+    {
+     "name": "Dark",
+     "hex": "#6E4FA0",
+     "swap": {
+      "123": "#6E4FA0",
+      "42": "#2F6F9F",
+      "103": "#7FB3C8",
+      "0": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_RubberChicken_01",
+   "name": "Rubber chicken",
+   "type": "decor/desk/toy",
+   "tags": [
+    "brown",
+    "chicken",
+    "desk",
+    "fun",
+    "gag",
+    "joke",
+    "new",
+    "playful",
+    "prank",
+    "toy",
+    "white",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 730,
+   "size": [
+    0.452,
+    0.098,
+    0.133
+   ],
+   "glb": "models/GD_RubberChicken_01.glb",
+   "thumb": "thumbs/GD_RubberChicken_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Skin",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Legs and beak",
+     "swatch": 100,
+     "hex": "#E8922A"
+    },
+    {
+     "part": "Comb",
+     "swatch": 123,
+     "hex": "#C8243A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "42": "#F2F2EE",
+      "100": "#E8922A",
+      "123": "#C8243A"
+     }
+    },
+    {
+     "name": "Brown",
+     "hex": "#A9784A",
+     "swap": {
+      "42": "#A9784A",
+      "100": "#E0B83A",
+      "123": "#C8243A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_RubberChicken_02",
+   "name": "Rubber chicken, held up",
+   "type": "decor/desk/toy",
+   "tags": [
+    "brown",
+    "carry",
+    "chicken",
+    "fun",
+    "gag",
+    "hand",
+    "joke",
+    "new",
+    "playful",
+    "prank",
+    "toy",
+    "white",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 730,
+   "size": [
+    0.135,
+    0.453,
+    0.098
+   ],
+   "glb": "models/GD_RubberChicken_02.glb",
+   "thumb": "thumbs/GD_RubberChicken_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Skin",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Legs and beak",
+     "swatch": 100,
+     "hex": "#E8922A"
+    },
+    {
+     "part": "Comb",
+     "swatch": 123,
+     "hex": "#C8243A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "42": "#F2F2EE",
+      "100": "#E8922A",
+      "123": "#C8243A"
+     }
+    },
+    {
+     "name": "Brown",
+     "hex": "#A9784A",
+     "swap": {
+      "42": "#A9784A",
+      "100": "#E0B83A",
+      "123": "#C8243A"
+     }
+    }
+   ]
+  },
+  {
    "id": "GO_Typewriter_01",
    "name": "Typewriter",
    "type": "decor/desk/typewriter",
@@ -81236,6 +86649,85 @@
    ]
   },
   {
+   "id": "GO_DataCrystals_01",
+   "name": "Data crystals in a rack",
+   "type": "decor/electronics/data-crystals",
+   "tags": [
+    "crystals",
+    "cyberpunk",
+    "dark-rack",
+    "data",
+    "desk",
+    "future",
+    "futuristic",
+    "glow",
+    "green-cores",
+    "memory",
+    "neon",
+    "new",
+    "storage",
+    "white-rack"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 432,
+   "size": [
+    0.18,
+    0.148,
+    0.072
+   ],
+   "glb": "models/GO_DataCrystals_01.glb",
+   "thumb": "thumbs/GO_DataCrystals_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Rack",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    },
+    {
+     "part": "Left core",
+     "swatch": 14,
+     "hex": "#6FE8E0"
+    },
+    {
+     "part": "Middle core",
+     "swatch": 152,
+     "hex": "#B98CFF"
+    },
+    {
+     "part": "Right core",
+     "swatch": 107,
+     "hex": "#FFB938"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Dark rack",
+     "hex": "#3A3F4A",
+     "swap": {}
+    },
+    {
+     "name": "White rack",
+     "hex": "#F2F2EE",
+     "swap": {
+      "84": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Green cores",
+     "hex": "#3A3F4A",
+     "swap": {
+      "14": "#5DF28A",
+      "152": "#5DF28A",
+      "107": "#5DF28A"
+     }
+    }
+   ]
+  },
+  {
    "id": "GO_Blotter_01",
    "name": "Desk blotter with a letter",
    "type": "decor/electronics/desk-mat",
@@ -81667,6 +87159,196 @@
    ]
   },
   {
+   "id": "GD_HoloKoi_01",
+   "name": "Holographic koi",
+   "type": "decor/electronics/hologram",
+   "tags": [
+    "amber-koi",
+    "calm",
+    "cyberpunk",
+    "desk",
+    "fish",
+    "future",
+    "futuristic",
+    "glow",
+    "hologram",
+    "koi",
+    "neon",
+    "new",
+    "pond",
+    "projector",
+    "violet-koi",
+    "white-dish"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1028,
+   "size": [
+    0.236,
+    0.115,
+    0.236
+   ],
+   "glb": "models/GD_HoloKoi_01.glb",
+   "thumb": "thumbs/GD_HoloKoi_01.png",
+   "parts": {
+    "Koi": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.03,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Koi",
+     "short": "Koi",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GD_HoloKoi_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Koi",
+     "swatch": 107,
+     "hex": "#FFB938"
+    },
+    {
+     "part": "Ripples",
+     "swatch": 14,
+     "hex": "#6FE8E0"
+    },
+    {
+     "part": "Dish",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Amber koi",
+     "hex": "#FFB938",
+     "swap": {}
+    },
+    {
+     "name": "Violet koi",
+     "hex": "#B98CFF",
+     "swap": {
+      "107": "#B98CFF"
+     }
+    },
+    {
+     "name": "White dish",
+     "hex": "#FFB938",
+     "swap": {
+      "84": "#F2F2EE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GO_HoloGlobe_01",
+   "name": "Holographic globe",
+   "type": "decor/electronics/hologram",
+   "tags": [
+    "amber",
+    "cyan-and-green",
+    "cyberpunk",
+    "desk",
+    "earth",
+    "future",
+    "futuristic",
+    "globe",
+    "glow",
+    "hologram",
+    "map",
+    "neon",
+    "new",
+    "projector",
+    "violet",
+    "world"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1526,
+   "size": [
+    0.183,
+    0.259,
+    0.183
+   ],
+   "glb": "models/GO_HoloGlobe_01.glb",
+   "thumb": "thumbs/GO_HoloGlobe_01.png",
+   "parts": {
+    "Globe": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.168,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Globe",
+     "short": "Globe",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GO_HoloGlobe_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Lines",
+     "swatch": 14,
+     "hex": "#6FE8E0"
+    },
+    {
+     "part": "Land",
+     "swatch": 105,
+     "hex": "#5DF28A"
+    },
+    {
+     "part": "Foot",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Cyan and green",
+     "hex": "#6FE8E0",
+     "swap": {}
+    },
+    {
+     "name": "Amber",
+     "hex": "#FFB938",
+     "swap": {
+      "14": "#FFB938",
+      "105": "#FFD58A"
+     }
+    },
+    {
+     "name": "Violet",
+     "hex": "#B98CFF",
+     "swap": {
+      "14": "#B98CFF",
+      "105": "#6FE8E0"
+     }
+    }
+   ]
+  },
+  {
    "id": "GD_Intercom_01",
    "name": "Intercom",
    "type": "decor/electronics/intercom",
@@ -81741,6 +87423,81 @@
      "part": "Keys",
      "swatch": 7,
      "hex": "#1B1B1E"
+    }
+   ]
+  },
+  {
+   "id": "GO_HoloKeys_01",
+   "name": "Projected keyboard",
+   "type": "decor/electronics/keyboard",
+   "tags": [
+    "amber",
+    "cyan",
+    "cyberpunk",
+    "desk",
+    "future",
+    "futuristic",
+    "glow",
+    "green",
+    "hologram",
+    "keyboard",
+    "keys",
+    "neon",
+    "new",
+    "projector",
+    "typing"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 496,
+   "size": [
+    0.335,
+    0.03,
+    0.186
+   ],
+   "glb": "models/GO_HoloKeys_01.glb",
+   "thumb": "thumbs/GO_HoloKeys_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Keys",
+     "swatch": 14,
+     "hex": "#6FE8E0"
+    },
+    {
+     "part": "Side keys",
+     "swatch": 152,
+     "hex": "#B98CFF"
+    },
+    {
+     "part": "Projector",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Cyan",
+     "hex": "#6FE8E0",
+     "swap": {}
+    },
+    {
+     "name": "Amber",
+     "hex": "#FFB938",
+     "swap": {
+      "14": "#FFB938",
+      "152": "#FF4B3E"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#5DF28A",
+     "swap": {
+      "14": "#5DF28A",
+      "152": "#FFD58A"
+     }
     }
    ]
   },
@@ -82231,6 +87988,81 @@
    ]
   },
   {
+   "id": "GO_Megaphone_01",
+   "name": "Megaphone",
+   "type": "decor/electronics/megaphone",
+   "tags": [
+    "blue-and-white",
+    "carry",
+    "coach",
+    "desk",
+    "fun",
+    "joke",
+    "loud",
+    "new",
+    "playful",
+    "speaker",
+    "toy",
+    "white-and-red",
+    "yellow-and-black"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 822,
+   "size": [
+    0.254,
+    0.292,
+    0.225
+   ],
+   "glb": "models/GO_Megaphone_01.glb",
+   "thumb": "thumbs/GO_Megaphone_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Horn",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Ends",
+     "swatch": 123,
+     "hex": "#C8243A"
+    },
+    {
+     "part": "Grip",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White and red",
+     "hex": "#E6E2D6",
+     "swap": {}
+    },
+    {
+     "name": "Yellow and black",
+     "hex": "#E0B83A",
+     "swap": {
+      "6": "#E0B83A",
+      "123": "#1B1B1E",
+      "7": "#4A525A"
+     }
+    },
+    {
+     "name": "Blue and white",
+     "hex": "#2F6F9F",
+     "swap": {
+      "6": "#2F6F9F",
+      "123": "#E6E2D6",
+      "7": "#2B3A55"
+     }
+    }
+   ]
+  },
+  {
    "id": "GO_Microphone_Boom_01",
    "name": "Microphone on a boom arm",
    "type": "decor/electronics/microphone",
@@ -82486,6 +88318,86 @@
      "part": "Screen",
      "swatch": 61,
      "hex": "#1E2A33"
+    }
+   ]
+  },
+  {
+   "id": "GO_ClearScreen_01",
+   "name": "See-through side screen",
+   "type": "decor/electronics/monitor",
+   "tags": [
+    "amber",
+    "charts",
+    "cyan",
+    "cyberpunk",
+    "data",
+    "desk",
+    "display",
+    "future",
+    "futuristic",
+    "glass",
+    "glow",
+    "neon",
+    "new",
+    "screen",
+    "white-frame"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 466,
+   "size": [
+    0.446,
+    0.303,
+    0.1
+   ],
+   "glb": "models/GO_ClearScreen_01.glb",
+   "thumb": "thumbs/GO_ClearScreen_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Charts",
+     "swatch": 14,
+     "hex": "#6FE8E0"
+    },
+    {
+     "part": "Accents",
+     "swatch": 152,
+     "hex": "#B98CFF"
+    },
+    {
+     "part": "Line",
+     "swatch": 105,
+     "hex": "#5DF28A"
+    },
+    {
+     "part": "Frame",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Cyan",
+     "hex": "#6FE8E0",
+     "swap": {}
+    },
+    {
+     "name": "Amber",
+     "hex": "#FFB938",
+     "swap": {
+      "14": "#FFB938",
+      "152": "#FF4B3E",
+      "105": "#FFD58A"
+     }
+    },
+    {
+     "name": "White frame",
+     "hex": "#6FE8E0",
+     "swap": {
+      "84": "#F2F2EE"
+     }
     }
    ]
   },
@@ -82875,6 +88787,162 @@
    ]
   },
   {
+   "id": "GD_PlasmaGlobe_01",
+   "name": "Plasma globe",
+   "type": "decor/electronics/plasma-globe",
+   "tags": [
+    "ball",
+    "cyan",
+    "cyberpunk",
+    "desk",
+    "future",
+    "futuristic",
+    "glass",
+    "glow",
+    "lightning",
+    "neon",
+    "new",
+    "red",
+    "science",
+    "toy",
+    "violet"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 898,
+   "size": [
+    0.173,
+    0.226,
+    0.173
+   ],
+   "glb": "models/GD_PlasmaGlobe_01.glb",
+   "thumb": "thumbs/GD_PlasmaGlobe_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Lightning",
+     "swatch": 152,
+     "hex": "#B98CFF"
+    },
+    {
+     "part": "Base",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Violet",
+     "hex": "#B98CFF",
+     "swap": {}
+    },
+    {
+     "name": "Cyan",
+     "hex": "#6FE8E0",
+     "swap": {
+      "152": "#6FE8E0"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#FF4B3E",
+     "swap": {
+      "152": "#FF4B3E",
+      "84": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GO_Boombox_01",
+   "name": "Boombox",
+   "type": "decor/electronics/radio",
+   "tags": [
+    "1980s",
+    "blue",
+    "carry",
+    "cassette",
+    "dark",
+    "desk",
+    "fun",
+    "joke",
+    "music",
+    "new",
+    "pink",
+    "playful",
+    "radio",
+    "red",
+    "stereo",
+    "toy"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1004,
+   "size": [
+    0.42,
+    0.336,
+    0.125
+   ],
+   "glb": "models/GO_Boombox_01.glb",
+   "thumb": "thumbs/GO_Boombox_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Case",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Dial",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    },
+    {
+     "part": "Speakers",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Dark",
+     "hex": "#4A525A",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#8A2E2E",
+     "swap": {
+      "3": "#8A2E2E",
+      "33": "#E6E2D6",
+      "7": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#D9A0A8",
+     "swap": {
+      "3": "#D9A0A8",
+      "33": "#E9DCC0",
+      "7": "#6E4FA0"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F6F9F",
+     "swap": {
+      "3": "#2F6F9F",
+      "33": "#E6E2D6",
+      "7": "#2B3A55"
+     }
+    }
+   ]
+  },
+  {
    "id": "GD_Radio_CB_01",
    "name": "CB radio",
    "type": "decor/electronics/radio-cb",
@@ -83079,6 +89147,113 @@
       "89": "#2F6F9F",
       "57": "#D9A0A8",
       "13": "#6E4FA0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_HelperBot_01",
+   "name": "Desk helper robot",
+   "type": "decor/electronics/robot",
+   "tags": [
+    "assistant",
+    "black",
+    "cyberpunk",
+    "desk",
+    "face",
+    "future",
+    "futuristic",
+    "glow",
+    "helper",
+    "neon",
+    "new",
+    "pencil",
+    "pink",
+    "robot",
+    "toy",
+    "white-and-blue",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 910,
+   "size": [
+    0.159,
+    0.242,
+    0.117
+   ],
+   "glb": "models/GD_HelperBot_01.glb",
+   "thumb": "thumbs/GD_HelperBot_01.png",
+   "parts": {
+    "Head": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.13,
+      -0.0
+     ],
+     "limit": 35,
+     "rest": 0.0,
+     "label": "Head",
+     "short": "Head",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GD_HelperBot_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Shell",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "Trim",
+     "swatch": 103,
+     "hex": "#2F6F9F"
+    },
+    {
+     "part": "Face",
+     "swatch": 14,
+     "hex": "#6FE8E0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White and blue",
+     "hex": "#F2F2EE",
+     "swap": {}
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "68": "#E0B83A",
+      "103": "#4A525A"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#D9A0A8",
+     "swap": {
+      "68": "#D9A0A8",
+      "103": "#6E4FA0",
+      "14": "#E6FFFB"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "68": "#1B1B1E",
+      "103": "#8A2E2E",
+      "14": "#FFB938"
      }
     }
    ]
@@ -90862,6 +97037,169 @@
    ]
   },
   {
+   "id": "GD_Ukulele_01",
+   "name": "Ukulele on a stand",
+   "type": "decor/music/ukulele",
+   "tags": [
+    "blue",
+    "desk",
+    "fun",
+    "green",
+    "instrument",
+    "joke",
+    "light-top",
+    "music",
+    "new",
+    "playful",
+    "red",
+    "strings",
+    "toy"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 704,
+   "size": [
+    0.172,
+    0.546,
+    0.198
+   ],
+   "glb": "models/GD_Ukulele_01.glb",
+   "thumb": "thumbs/GD_Ukulele_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Top",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Back and sides",
+     "swatch": 80,
+     "hex": "#A9784A"
+    },
+    {
+     "part": "Neck",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Light top",
+     "hex": "#C9A06A",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#7FB3C8",
+     "swap": {
+      "0": "#7FB3C8",
+      "80": "#2F6F9F"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#C8243A",
+     "swap": {
+      "0": "#C8243A",
+      "80": "#8A2E2E"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#8FBF3A",
+     "swap": {
+      "0": "#8FBF3A",
+      "80": "#3F7A3A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_Ukulele_02",
+   "name": "Ukulele",
+   "type": "decor/music/ukulele",
+   "tags": [
+    "blue",
+    "carry",
+    "fun",
+    "green",
+    "hand",
+    "instrument",
+    "joke",
+    "light-top",
+    "music",
+    "new",
+    "playful",
+    "red",
+    "strings",
+    "toy"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 516,
+   "size": [
+    0.172,
+    0.506,
+    0.068
+   ],
+   "glb": "models/GD_Ukulele_02.glb",
+   "thumb": "thumbs/GD_Ukulele_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Top",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Back and sides",
+     "swatch": 80,
+     "hex": "#A9784A"
+    },
+    {
+     "part": "Neck",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Light top",
+     "hex": "#C9A06A",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#7FB3C8",
+     "swap": {
+      "0": "#7FB3C8",
+      "80": "#2F6F9F"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#C8243A",
+     "swap": {
+      "0": "#C8243A",
+      "80": "#8A2E2E"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#8FBF3A",
+     "swap": {
+      "0": "#8FBF3A",
+      "80": "#3F7A3A"
+     }
+    }
+   ]
+  },
+  {
    "id": "GD_BookStack_01",
    "name": "Book stack",
    "type": "decor/paper/book-stack",
@@ -92266,6 +98604,316 @@
    ]
   },
   {
+   "id": "GD_PetBasket_01",
+   "name": "Pet basket",
+   "type": "decor/pet/bed",
+   "tags": [
+    "basket",
+    "bed",
+    "blue-cushion",
+    "cat",
+    "cream-cushion",
+    "cushion",
+    "dog",
+    "floor",
+    "green-cushion",
+    "home",
+    "indoor",
+    "new",
+    "office",
+    "pet",
+    "red-cushion",
+    "wicker"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 832,
+   "size": [
+    0.631,
+    0.2,
+    0.501
+   ],
+   "glb": "models/GD_PetBasket_01.glb",
+   "thumb": "thumbs/GD_PetBasket_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Cushion",
+     "swatch": 102,
+     "hex": "#C0392B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red cushion",
+     "hex": "#C0392B",
+     "swap": {}
+    },
+    {
+     "name": "Blue cushion",
+     "hex": "#56708F",
+     "swap": {
+      "102": "#56708F"
+     }
+    },
+    {
+     "name": "Cream cushion",
+     "hex": "#E9DCC0",
+     "swap": {
+      "102": "#E9DCC0"
+     }
+    },
+    {
+     "name": "Green cushion",
+     "hex": "#5E7F5A",
+     "swap": {
+      "102": "#5E7F5A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_PetBedLarge_01",
+   "name": "Large dog bed",
+   "type": "decor/pet/bed",
+   "tags": [
+    "bed",
+    "blue",
+    "bolster",
+    "cat",
+    "dog",
+    "floor",
+    "gray",
+    "green",
+    "grey",
+    "home",
+    "indoor",
+    "large",
+    "mattress",
+    "new",
+    "office",
+    "pet",
+    "red"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 240,
+   "size": [
+    1.134,
+    0.213,
+    0.804
+   ],
+   "glb": "models/GD_PetBedLarge_01.glb",
+   "thumb": "thumbs/GD_PetBedLarge_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Bolsters",
+     "swatch": 63,
+     "hex": "#56708F"
+    },
+    {
+     "part": "Mattress",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#56708F",
+     "swap": {}
+    },
+    {
+     "name": "Gray",
+     "hex": "#5A5F66",
+     "swap": {
+      "63": "#5A5F66",
+      "35": "#E6DFCF"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#5E7F5A",
+     "swap": {
+      "63": "#5E7F5A",
+      "35": "#E9DCC0"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "63": "#B8443B",
+      "35": "#C49A5E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_PetBedRound_01",
+   "name": "Round pet bed",
+   "type": "decor/pet/bed",
+   "tags": [
+    "bed",
+    "brown",
+    "cat",
+    "dog",
+    "donut",
+    "floor",
+    "gray",
+    "grey",
+    "home",
+    "indoor",
+    "navy",
+    "new",
+    "office",
+    "pet",
+    "pink",
+    "plush",
+    "round"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 428,
+   "size": [
+    0.618,
+    0.144,
+    0.608
+   ],
+   "glb": "models/GD_PetBedRound_01.glb",
+   "thumb": "thumbs/GD_PetBedRound_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Ring",
+     "swatch": 19,
+     "hex": "#8C8C88"
+    },
+    {
+     "part": "Cushion",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gray",
+     "hex": "#8C8C88",
+     "swap": {}
+    },
+    {
+     "name": "Pink",
+     "hex": "#D9A0A8",
+     "swap": {
+      "19": "#D9A0A8",
+      "33": "#E6DFCF"
+     }
+    },
+    {
+     "name": "Brown",
+     "hex": "#A9784A",
+     "swap": {
+      "19": "#A9784A",
+      "33": "#E9DCC0"
+     }
+    },
+    {
+     "name": "Navy",
+     "hex": "#2B3A55",
+     "swap": {
+      "19": "#2B3A55",
+      "33": "#8C8C88"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_PetCushion_01",
+   "name": "Pet cushion",
+   "type": "decor/pet/bed",
+   "tags": [
+    "bed",
+    "blue",
+    "cat",
+    "cushion",
+    "dog",
+    "floor",
+    "gray",
+    "green",
+    "grey",
+    "home",
+    "indoor",
+    "new",
+    "office",
+    "paw",
+    "pet",
+    "red"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 220,
+   "size": [
+    0.916,
+    0.088,
+    0.716
+   ],
+   "glb": "models/GD_PetCushion_01.glb",
+   "thumb": "thumbs/GD_PetCushion_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Cushion",
+     "swatch": 56,
+     "hex": "#5E7F5A"
+    },
+    {
+     "part": "Paw and piping",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#5E7F5A",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#56708F",
+     "swap": {
+      "56": "#56708F",
+      "33": "#E9DCC0"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "56": "#B8443B",
+      "33": "#E9DCC0"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#8C8C88",
+     "swap": {
+      "56": "#8C8C88",
+      "33": "#F0EFE8"
+     }
+    }
+   ]
+  },
+  {
    "id": "GD_BudgieCage_01",
    "name": "Budgie cage",
    "type": "decor/pet/cage",
@@ -92920,6 +99568,239 @@
      "part": "Rim",
      "swatch": 41,
      "hex": "#9FC8D8"
+    }
+   ]
+  },
+  {
+   "id": "GD_PetBowls_01",
+   "name": "Pet bowls",
+   "type": "decor/pet/supplies",
+   "tags": [
+    "blue",
+    "bowl",
+    "cat",
+    "dog",
+    "floor",
+    "food",
+    "home",
+    "indoor",
+    "kibble",
+    "mat",
+    "new",
+    "office",
+    "pet",
+    "red",
+    "water",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 972,
+   "size": [
+    0.49,
+    0.056,
+    0.28
+   ],
+   "glb": "models/GD_PetBowls_01.glb",
+   "thumb": "thumbs/GD_PetBowls_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Bowls",
+     "swatch": 71,
+     "hex": "#7FB3C8"
+    },
+    {
+     "part": "Mat",
+     "swatch": 26,
+     "hex": "#5A5F66"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#7FB3C8",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#C0392B",
+     "swap": {
+      "71": "#C0392B",
+      "26": "#E6DFCF"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "71": "#F2F2EE",
+      "26": "#56708F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_PetToys_01",
+   "name": "Pet toys",
+   "type": "decor/pet/supplies",
+   "tags": [
+    "ball",
+    "blue-bone",
+    "bone",
+    "cat",
+    "dog",
+    "floor",
+    "green-bone",
+    "home",
+    "indoor",
+    "mouse",
+    "new",
+    "office",
+    "pet",
+    "red-bone",
+    "rope",
+    "toy"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1316,
+   "size": [
+    0.348,
+    0.068,
+    0.232
+   ],
+   "glb": "models/GD_PetToys_01.glb",
+   "thumb": "thumbs/GD_PetToys_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Bone and tail",
+     "swatch": 102,
+     "hex": "#C0392B"
+    },
+    {
+     "part": "Knots",
+     "swatch": 75,
+     "hex": "#2E4A7A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red bone",
+     "hex": "#C0392B",
+     "swap": {}
+    },
+    {
+     "name": "Blue bone",
+     "hex": "#2F5F8F",
+     "swap": {
+      "102": "#2F5F8F",
+      "75": "#C0392B"
+     }
+    },
+    {
+     "name": "Green bone",
+     "hex": "#8FBF3A",
+     "swap": {
+      "102": "#8FBF3A",
+      "75": "#E8922A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_ScratchingPost_01",
+   "name": "Scratching post",
+   "type": "decor/pet/supplies",
+   "tags": [
+    "ball",
+    "brown",
+    "cat",
+    "cream",
+    "dog",
+    "floor",
+    "gray",
+    "grey",
+    "home",
+    "indoor",
+    "new",
+    "office",
+    "pet",
+    "rope",
+    "scratching-post",
+    "sisal"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1076,
+   "size": [
+    0.38,
+    0.644,
+    0.38
+   ],
+   "glb": "models/GD_ScratchingPost_01.glb",
+   "thumb": "thumbs/GD_ScratchingPost_01.png",
+   "parts": {
+    "Ball": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.072,
+      0.588,
+      0.016
+     ],
+     "limit": 30,
+     "rest": 0.0,
+     "label": "Ball",
+     "short": "Ball",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GD_ScratchingPost_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Foot and top",
+     "swatch": 80,
+     "hex": "#A9784A"
+    },
+    {
+     "part": "Ball",
+     "swatch": 102,
+     "hex": "#C0392B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown",
+     "hex": "#A9784A",
+     "swap": {}
+    },
+    {
+     "name": "Gray",
+     "hex": "#8C8C88",
+     "swap": {
+      "80": "#8C8C88",
+      "102": "#7FB3C8"
+     }
+    },
+    {
+     "name": "Cream",
+     "hex": "#E6DFCF",
+     "swap": {
+      "80": "#E6DFCF",
+      "102": "#C0392B"
+     }
     }
    ]
   },
@@ -95200,6 +102081,109 @@
      "hex": "#1B1B1E",
      "swap": {
       "75": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_HoverBonsai_01",
+   "name": "Hovering bonsai",
+   "type": "decor/plants/bonsai",
+   "tags": [
+    "autumn",
+    "bonsai",
+    "cherry-blossom",
+    "cyberpunk",
+    "dark-bowl",
+    "desk",
+    "floating",
+    "future",
+    "futuristic",
+    "glow",
+    "levitating",
+    "magnet",
+    "neon",
+    "new",
+    "plant",
+    "tree",
+    "white-bowl"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 868,
+   "size": [
+    0.174,
+    0.24,
+    0.16
+   ],
+   "glb": "models/GD_HoverBonsai_01.glb",
+   "thumb": "thumbs/GD_HoverBonsai_01.png",
+   "parts": {
+    "Bowl": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.09,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Bowl",
+     "short": "Bowl",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GD_HoverBonsai_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Bowl",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Foot",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Dark bowl",
+     "hex": "#3A3F4A",
+     "swap": {}
+    },
+    {
+     "name": "Cherry blossom",
+     "hex": "#3A3F4A",
+     "swap": {
+      "50": "#EFB3AC"
+     }
+    },
+    {
+     "name": "White bowl",
+     "hex": "#F2F2EE",
+     "swap": {
+      "84": "#F2F2EE",
+      "1": "#C9A06A"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#3A3F4A",
+     "swap": {
+      "50": "#E8922A"
      }
     }
    ]
@@ -100162,6 +107146,91 @@
      "part": "Mountains",
      "swatch": 63,
      "hex": "#56708F"
+    }
+   ]
+  },
+  {
+   "id": "GD_SpacePorthole_01",
+   "name": "Porthole to space",
+   "type": "decor/wall/screen",
+   "tags": [
+    "blue-planet",
+    "cyberpunk",
+    "future",
+    "futuristic",
+    "glow",
+    "neon",
+    "new",
+    "orange-planet",
+    "planet",
+    "ring",
+    "screen",
+    "ship",
+    "stars",
+    "violet-planet",
+    "wall",
+    "window"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 992,
+   "size": [
+    0.45,
+    0.45,
+    0.049
+   ],
+   "glb": "models/GD_SpacePorthole_01.glb",
+   "thumb": "thumbs/GD_SpacePorthole_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Rim",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Planet",
+     "swatch": 79,
+     "hex": "#C0643A"
+    },
+    {
+     "part": "Clouds",
+     "swatch": 100,
+     "hex": "#E8922A"
+    },
+    {
+     "part": "Ring",
+     "swatch": 159,
+     "hex": "#FFD58A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Orange planet",
+     "hex": "#A9B4BC",
+     "swap": {}
+    },
+    {
+     "name": "Blue planet",
+     "hex": "#4A525A",
+     "swap": {
+      "2": "#4A525A",
+      "79": "#56708F",
+      "100": "#7FB3C8",
+      "159": "#6FE8E0"
+     }
+    },
+    {
+     "name": "Violet planet",
+     "hex": "#D4AF37",
+     "swap": {
+      "2": "#D4AF37",
+      "79": "#6E4FA0",
+      "100": "#5A2E6B",
+      "159": "#B98CFF"
+     }
     }
    ]
   },
@@ -107579,6 +114648,84 @@
    ]
   },
   {
+   "id": "FD_GlowDrink_01",
+   "name": "Glowing drink",
+   "type": "food/drinks/cocktail",
+   "tags": [
+    "carry",
+    "cyberpunk",
+    "drink",
+    "future",
+    "futuristic",
+    "glass",
+    "glow",
+    "green",
+    "ice",
+    "lemon",
+    "neon",
+    "new",
+    "party",
+    "straw",
+    "sunset",
+    "violet-and-cyan"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 408,
+   "size": [
+    0.094,
+    0.177,
+    0.074
+   ],
+   "glb": "models/FD_GlowDrink_01.glb",
+   "thumb": "thumbs/FD_GlowDrink_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Bottom",
+     "swatch": 152,
+     "hex": "#B98CFF"
+    },
+    {
+     "part": "Middle",
+     "swatch": 81,
+     "hex": "#6E4FA0"
+    },
+    {
+     "part": "Top",
+     "swatch": 14,
+     "hex": "#6FE8E0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Violet and cyan",
+     "hex": "#B98CFF",
+     "swap": {}
+    },
+    {
+     "name": "Sunset",
+     "hex": "#FF4B3E",
+     "swap": {
+      "152": "#FF4B3E",
+      "81": "#E8922A",
+      "14": "#FFD58A"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#5DF28A",
+     "swap": {
+      "152": "#5DF28A",
+      "81": "#3F7A3A",
+      "14": "#E6FFFB"
+     }
+    }
+   ]
+  },
+  {
    "id": "FD_TakeawayCup_01",
    "name": "Takeaway coffee",
    "type": "food/drinks/coffee",
@@ -107962,6 +115109,85 @@
    ]
   },
   {
+   "id": "FD_BubbleTea_01",
+   "name": "Bubble tea",
+   "type": "food/drinks/tea",
+   "tags": [
+    "carry",
+    "cup",
+    "drink",
+    "fun",
+    "green-tea",
+    "joke",
+    "milk",
+    "milk-tea",
+    "new",
+    "pearls",
+    "playful",
+    "straw",
+    "strawberry",
+    "taro",
+    "tea",
+    "toy"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1156,
+   "size": [
+    0.092,
+    0.232,
+    0.09
+   ],
+   "glb": "models/FD_BubbleTea_01.glb",
+   "thumb": "thumbs/FD_BubbleTea_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Tea",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    },
+    {
+     "part": "Straw and band",
+     "swatch": 16,
+     "hex": "#EFB3AC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Milk tea",
+     "hex": "#C49A5E",
+     "swap": {}
+    },
+    {
+     "name": "Strawberry",
+     "hex": "#D9A0A8",
+     "swap": {
+      "35": "#D9A0A8",
+      "16": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Green tea",
+     "hex": "#A8C86A",
+     "swap": {
+      "35": "#A8C86A",
+      "16": "#3F7A3A"
+     }
+    },
+    {
+     "name": "Taro",
+     "hex": "#5A2E6B",
+     "swap": {
+      "35": "#5A2E6B",
+      "16": "#E0B83A"
+     }
+    }
+   ]
+  },
+  {
    "id": "FD_WaterBottle_01",
    "name": "Water bottle",
    "type": "food/drinks/water-bottle",
@@ -108138,6 +115364,83 @@
      "swap": {
       "123": "#D98A8A",
       "13": "#EFB3AC"
+     }
+    }
+   ]
+  },
+  {
+   "id": "FD_NoodleBowl_01",
+   "name": "Bowl of noodles",
+   "type": "food/meals/noodles",
+   "tags": [
+    "blue-bowl",
+    "carry",
+    "chopsticks",
+    "cyberpunk",
+    "egg",
+    "food",
+    "future",
+    "futuristic",
+    "glow",
+    "neon",
+    "new",
+    "noodles",
+    "ramen",
+    "red-bowl",
+    "soup",
+    "spicy",
+    "street"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1416,
+   "size": [
+    0.281,
+    0.108,
+    0.179
+   ],
+   "glb": "models/FD_NoodleBowl_01.glb",
+   "thumb": "thumbs/FD_NoodleBowl_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Bowl",
+     "swatch": 123,
+     "hex": "#C8243A"
+    },
+    {
+     "part": "Broth",
+     "swatch": 34,
+     "hex": "#D9A441"
+    },
+    {
+     "part": "Chopsticks",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red bowl",
+     "hex": "#C8243A",
+     "swap": {}
+    },
+    {
+     "name": "Blue bowl",
+     "hex": "#2E4A7A",
+     "swap": {
+      "123": "#2E4A7A"
+     }
+    },
+    {
+     "name": "Spicy",
+     "hex": "#1B1B1E",
+     "swap": {
+      "123": "#1B1B1E",
+      "34": "#9A5A3A",
+      "1": "#C9A06A"
      }
     }
    ]
@@ -232996,6 +240299,78 @@
    ]
   },
   {
+   "id": "GR_CafeTerraceFar_01",
+   "name": "Caf\u00e9 terrace, distant",
+   "type": "street/furniture/cafe-terrace",
+   "tags": [
+    "background",
+    "blue",
+    "cafe",
+    "chairs",
+    "city",
+    "cream",
+    "distant",
+    "europe",
+    "france",
+    "green",
+    "lod",
+    "new",
+    "parasol",
+    "paris",
+    "plants",
+    "red",
+    "tables"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 468,
+   "size": [
+    6.6,
+    2.5,
+    1.732
+   ],
+   "glb": "models/GR_CafeTerraceFar_01.glb",
+   "thumb": "thumbs/GR_CafeTerraceFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Parasols",
+     "swatch": 102,
+     "hex": "#C0392B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#C0392B",
+     "swap": {}
+    },
+    {
+     "name": "Cream",
+     "hex": "#EBDDB5",
+     "swap": {
+      "102": "#EBDDB5"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "102": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "102": "#2F5F8F"
+     }
+    }
+   ]
+  },
+  {
    "id": "GR_FlagPole_01",
    "name": "Flag pole with US flag",
    "type": "street/furniture/flag-pole",
@@ -233070,6 +240445,74 @@
      "hex": "#A9B4BC",
      "swap": {
       "34": "#A9B4BC"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_FoodCartFar_01",
+   "name": "Food cart with umbrella, distant",
+   "type": "street/furniture/food-cart",
+   "tags": [
+    "background",
+    "blue",
+    "city",
+    "distant",
+    "food",
+    "green-and-white",
+    "hot-dog",
+    "lod",
+    "new",
+    "new-york",
+    "pretzel",
+    "red",
+    "street",
+    "usa",
+    "vendor"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 452,
+   "size": [
+    2.631,
+    2.6,
+    2.14
+   ],
+   "glb": "models/GR_FoodCartFar_01.glb",
+   "thumb": "thumbs/GR_FoodCartFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Umbrella A",
+     "swatch": 39,
+     "hex": "#3F7D3A"
+    },
+    {
+     "part": "Umbrella B",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green and white",
+     "hex": "#3F7D3A",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#C0392B",
+     "swap": {
+      "39": "#C0392B"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "39": "#2F5F8F"
      }
     }
    ]
@@ -233549,6 +240992,71 @@
    ]
   },
   {
+   "id": "GR_MarketStallFar_01",
+   "name": "Market stall, distant",
+   "type": "street/furniture/market-stall",
+   "tags": [
+    "background",
+    "blue",
+    "britain",
+    "canvas",
+    "city",
+    "distant",
+    "england",
+    "europe",
+    "fruit",
+    "green-and-white",
+    "lod",
+    "london",
+    "market",
+    "new",
+    "red",
+    "striped",
+    "uk"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 424,
+   "size": [
+    3.1,
+    2.47,
+    2.23
+   ],
+   "glb": "models/GR_MarketStallFar_01.glb",
+   "thumb": "thumbs/GR_MarketStallFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Stripes",
+     "swatch": 91,
+     "hex": "#3F5F46"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green and white",
+     "hex": "#3F5F46",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#C0392B",
+     "swap": {
+      "91": "#C0392B"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "91": "#2F5F8F"
+     }
+    }
+   ]
+  },
+  {
    "id": "GC_NewsBox_01",
    "name": "Newspaper box",
    "type": "street/furniture/news-box",
@@ -233637,6 +241145,74 @@
      "hex": "#1B1B1E",
      "swap": {
       "103": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_NewsBoxesFar_01",
+   "name": "Newspaper boxes, distant",
+   "type": "street/furniture/news-box",
+   "tags": [
+    "background",
+    "chicago",
+    "city",
+    "coin",
+    "distant",
+    "four-colors",
+    "lod",
+    "new",
+    "new-york",
+    "newspaper",
+    "orange",
+    "row",
+    "san-francisco",
+    "usa",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 336,
+   "size": [
+    2.16,
+    1.27,
+    0.425
+   ],
+   "glb": "models/GR_NewsBoxesFar_01.glb",
+   "thumb": "thumbs/GR_NewsBoxesFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "First box",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    },
+    {
+     "part": "Second box",
+     "swatch": 102,
+     "hex": "#C0392B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Four colors",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "40": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Orange",
+     "hex": "#E8922A",
+     "swap": {
+      "40": "#E8922A"
      }
     }
    ]
@@ -233838,6 +241414,202 @@
      "hex": "#4A525A",
      "swap": {
       "52": "#4A525A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_ShopFlagsFar_01",
+   "name": "Shop flags, distant",
+   "type": "street/furniture/shop-flag",
+   "tags": [
+    "asia",
+    "background",
+    "banner",
+    "blank",
+    "city",
+    "distant",
+    "green",
+    "japan",
+    "lod",
+    "new",
+    "red-white-and-blue",
+    "row",
+    "shop",
+    "tokyo",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 396,
+   "size": [
+    2.82,
+    2.52,
+    0.4
+   ],
+   "glb": "models/GR_ShopFlagsFar_01.glb",
+   "thumb": "thumbs/GR_ShopFlagsFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "First flag",
+     "swatch": 102,
+     "hex": "#C0392B"
+    },
+    {
+     "part": "Third flag",
+     "swatch": 103,
+     "hex": "#2F6F9F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red, white and blue",
+     "hex": "#C0392B",
+     "swap": {}
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "102": "#E0B83A"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "102": "#3F7D3A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_MetroStairsFar_01",
+   "name": "Metro stairs, distant",
+   "type": "street/furniture/station-stairs",
+   "tags": [
+    "background",
+    "black",
+    "city",
+    "distant",
+    "entrance",
+    "europe",
+    "france",
+    "gray",
+    "green",
+    "grey",
+    "lamps",
+    "lod",
+    "new",
+    "paris",
+    "railing",
+    "sign",
+    "subway"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 476,
+   "size": [
+    3.2,
+    3.82,
+    6.429
+   ],
+   "glb": "models/GR_MetroStairsFar_01.glb",
+   "thumb": "thumbs/GR_MetroStairsFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Railing and stems",
+     "swatch": 52,
+     "hex": "#2F5A3A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#2F5A3A",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "52": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#4A525A",
+     "swap": {
+      "52": "#4A525A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_SubwayStairsFar_01",
+   "name": "Subway stairs, distant",
+   "type": "street/furniture/station-stairs",
+   "tags": [
+    "background",
+    "black",
+    "blue",
+    "city",
+    "distant",
+    "entrance",
+    "globe",
+    "green",
+    "lamps",
+    "lod",
+    "metro",
+    "new",
+    "new-york",
+    "railing",
+    "usa"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 468,
+   "size": [
+    2.76,
+    2.6,
+    5.654
+   ],
+   "glb": "models/GR_SubwayStairsFar_01.glb",
+   "thumb": "thumbs/GR_SubwayStairsFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Railing",
+     "swatch": 52,
+     "hex": "#2F5A3A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#2F5A3A",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#4A525A",
+     "swap": {
+      "52": "#4A525A"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "52": "#2F5F8F"
      }
     }
    ]
@@ -234235,6 +242007,65 @@
      "hex": "#2F5F8F",
      "swap": {
       "46": "#2F5F8F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_CrossingBeaconFar_01",
+   "name": "Crossing beacon, distant",
+   "type": "street/lights/crossing-beacon",
+   "tags": [
+    "amber",
+    "background",
+    "black-and-white",
+    "britain",
+    "city",
+    "crossing",
+    "distant",
+    "england",
+    "europe",
+    "globe",
+    "gray",
+    "grey",
+    "lod",
+    "london",
+    "new",
+    "pole",
+    "uk",
+    "zebra"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 330,
+   "size": [
+    0.36,
+    2.97,
+    0.342
+   ],
+   "glb": "models/GR_CrossingBeaconFar_01.glb",
+   "thumb": "thumbs/GR_CrossingBeaconFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Dark rings",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Black and white",
+     "hex": "#1B1B1E",
+     "swap": {}
+    },
+    {
+     "name": "Gray",
+     "hex": "#4A525A",
+     "swap": {
+      "7": "#4A525A"
      }
     }
    ]
@@ -234831,6 +242662,70 @@
      "hex": "#2F5A3A",
      "swap": {
       "7": "#2F5A3A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_StoneLanternFar_01",
+   "name": "Stone lantern, distant",
+   "type": "street/lights/stone-lantern",
+   "tags": [
+    "asia",
+    "background",
+    "city",
+    "distant",
+    "garden",
+    "gray-stone",
+    "grey-stone",
+    "japan",
+    "light",
+    "lod",
+    "mossy",
+    "new",
+    "pale",
+    "shrine",
+    "temple",
+    "tokyo"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 290,
+   "size": [
+    1.005,
+    2.52,
+    1.16
+   ],
+   "glb": "models/GR_StoneLanternFar_01.glb",
+   "thumb": "thumbs/GR_StoneLanternFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Whole lantern",
+     "swatch": 53,
+     "hex": "#8A8A85"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gray stone",
+     "hex": "#8A8A85",
+     "swap": {}
+    },
+    {
+     "name": "Mossy",
+     "hex": "#5E7F5A",
+     "swap": {
+      "53": "#5E7F5A"
+     }
+    },
+    {
+     "name": "Pale",
+     "hex": "#9A9A94",
+     "swap": {
+      "53": "#9A9A94"
      }
     }
    ]

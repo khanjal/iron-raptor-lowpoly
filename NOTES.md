@@ -1165,7 +1165,7 @@ Four bodies, `GP_Wardrobe_Man_01`, `_Woman_01`, `_ManBroad_01` and `_WomanBroad_
 
 ## Parked and working vehicles by era (2027-01-02)
 
-13 things that stand at the curb (hot dog cart, grocer's tricycle, road roller, telephone line truck; cargo bike, delivery moped, bucket truck, small excavator, dock for shared bikes; courier pod, hover bike, repair rig, delivery robot), each with a far version (`art/scripts/curb_fifties.py`, `curb_today.py`, `curb_neon.py` on `curb_kit.py`, listed in `tools/catalog_curb.py`, brief `docs/assets/briefs/curb-vehicles.md`); the site goes to 2,630. For an office game's streets, where only cars stood parked. Held by `tests/test_curb.py`: sizes against the real ones, one piece, on the ground, no flicker, wheels that turn clear, far versions that pass for the near ones. The ends of the chrome bumpers of five older 1950s models (box, stake and tow truck, fire engine, small car) ran into their front tires and are shorter now (`traffic_kit._bumpers`). **Found, not fixed:** tires that reach a few centimeters into the body or the arch on `GV_MotorScooter_Fifties_01` and on older sedans, police cars, vans, ambulances, fire engines and `GV_SchoolBus_03` (see the same test's `inside`). **Not done:** the digger's, the bucket truck's and the rig's arms do not move; the delivery robot's lid does not open; nobody sits on or stands in them; the dock holds no bikes. **Not checked:** in a game engine other than three.js, on a phone.
+13 things that stand at the curb (hot dog cart, grocer's tricycle, road roller, telephone line truck; cargo bike, delivery moped, bucket truck, small excavator, dock for shared bikes; courier pod, hover bike, repair rig, delivery robot), each with a far version (`art/scripts/curb_fifties.py`, `curb_today.py`, `curb_neon.py` on `curb_kit.py`, listed in `tools/catalog_curb.py`, brief `docs/assets/briefs/curb-vehicles.md`); the site goes to 2,730. For an office game's streets, where only cars stood parked. Held by `tests/test_curb.py`: sizes against the real ones, one piece, on the ground, no flicker, wheels that turn clear, far versions that pass for the near ones. The ends of the chrome bumpers of five older 1950s models (box, stake and tow truck, fire engine, small car) ran into their front tires and are shorter now (`traffic_kit._bumpers`). **Found, not fixed:** tires that reach a few centimeters into the body or the arch on `GV_MotorScooter_Fifties_01` and on older sedans, police cars, vans, ambulances, fire engines and `GV_SchoolBus_03` (see the same test's `inside`). **Not done:** the digger's, the bucket truck's and the rig's arms do not move; the delivery robot's lid does not open; nobody sits on or stands in them; the dock holds no bikes. **Not checked:** in a game engine other than three.js, on a phone.
 
 ## Aircraft by era (2027-01-02)
 
@@ -1295,6 +1295,12 @@ Fourteen models for Tokyo (`art/scripts/tokyo_crossings.py`, `tokyo_landmarks.py
 
 Checked with `tests/test_city_buildings.py` and looked at from the street, back, side, close and front in three.js. **Not checked:** in the game, at night, FBX, or by someone who lives there. Sizes the brief calls judged come from the city's list.
 
+## Ordinary neighbours and things on the pavement (2027-01-02)
+
+Eighteen plain buildings to stand between the known ones (`art/scripts/neighbours_abroad.py`, `neighbours_usa.py`, `NEIGHBOURS_...` in `tools/catalog_buildings.py`, brief `docs/assets/briefs/neighbours.md`): Las Vegas 3, Tokyo 4, London 4, Paris 3, San Francisco 2, New York 2. And nine street pieces of at most 500 triangles (`art/scripts/street_corners.py`, `CORNERS` in `tools/catalog_abroad.py`, brief `streets-abroad.md`). The site goes to 2,631. None stands for one real building, and every sign is blank.
+
+New in `landmark_kit.py`: `shop_floor` (shop windows with street doors between them) and `back_door`. The treads of the two station stairs lie flat on the pavement and get darker, because nothing can go below the ground a model stands on. Checked with `tests/test_city_buildings.py` and `tests/test_streets_abroad.py` and looked at from the street, back, close and above in three.js. **Not checked:** in the game, at night, FBX.
+
 ## A 1950s office: 14 things and 11 to wear (2027-01-02)
 
 Asked for by the office game, whose floors can be in the style of the 1950s. `desk_fifties.py` (group `desk_fifties`, `tools/catalog_things.py`, brief `docs/assets/briefs/fifties-things.md`): typewriter, rotary card file, adding machine, tape recorder, pen and ink, blotter, alarm clock, coffee pot, press camera, handbag, hatbox, record, milkshake and a sunburst wall clock. `worn_fifties.py` (group `worn_fifties`, `tools/catalog_worn.py`, brief `worn.md`, "The 1950s"): three hats, a hair scarf, two pairs of glasses, a silk scarf, a bolo tie, a carnation, pens in a pocket and a charm bracelet. The site goes to 2,424. `catalog_things.py` is meant to take more sets like this one.
@@ -1312,3 +1318,15 @@ Eight tanks that stand on a desk (`art/scripts/desk_tanks.py`, `tools/catalog_ta
 A second set of eight the same day (`art/scripts/desk_tanks_more.py`, same brief, catalog rows and tests): an axolotl, two seahorses, a tree frog, a chameleon in a tall cage, a young iguana, a ball python, a tortoise and a hermit crab; the site goes to 2,502. It takes the tank and the ways to make a skin, a shell or a branch from `desk_tanks.py`.
 
 A third set of ten the same day (`art/scripts/desk_tanks_small.py`, same brief, catalog rows and tests): cherry shrimp, a fire-bellied newt, dart frogs, a jumping spider, a giant snail, a stick insect, an ant farm, a gerbil, a mouse in its wheel and a budgie in a cage (new type `decor/pet/cage`); the site goes to 2,512. Nothing here is animated in the GLB: the parts are named for a game to move.
+
+## A neon future: 15 things and 10 to wear (2027-01-02)
+
+The second set in `catalog_things.py`, for the office game's floors in the style of a neon future: `desk_future.py` (brief `docs/assets/briefs/future-things.md`) and `worn_future.py` (brief `worn.md`, "The neon future"). The site goes to 2,656. A globe, two koi and a bonsai hang in the air on purpose (`LIGHT` and `FLOATS` in `tests/test_things.py`), as does the drone by the shoulder. **Not checked:** FBX, another engine, the spinning parts and the robot's head moving in an engine.
+
+## Playful: 22 things and 19 to wear (2027-01-02)
+
+The third set in `catalog_things.py`: `desk_playful.py` (brief `docs/assets/briefs/playful-things.md`) and `worn_playful.py` (brief `worn.md`, "Costumes and jokes"). The site goes to 2,697. The chicken and the ukulele are two models each, one for the desk and one for a hand. **Not checked:** FBX, another engine, the moving parts in an engine.
+
+## Things for a cat or a dog (2027-01-02)
+
+Seven models (`art/scripts/pet_things.py`, `tools/catalog_pet_things.py`, brief `docs/assets/briefs/pet-things.md`, `tests/test_pet_things.py`), asked for by the game Next Cube Over, whose pets lie down by their owner's chair; the site goes to 2,704. New types `decor/pet/bed` and `decor/pet/supplies`. The test holds how high a pet lies in each bed, because the game puts it there.

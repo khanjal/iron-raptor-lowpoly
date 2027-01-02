@@ -1,6 +1,6 @@
 # Worn accessories (`GW_`)
 
-72 things a person wears over their clothes: hats, headphones, glasses, neckwear, pins, things for the back and the wrist. Each is one static model that a game hangs on a bone of any of the people; no rig and no clips. Scripts: `art/scripts/worn_hats.py`, `worn_head.py`, `worn_body.py` and `worn_fifties.py`, with shared shapes in `worn_lib.py` and the fitted ones in `worn_forms.py`. Own designs, no brands. Sizes are typical ones of the real things, scaled to the people's heads, which are larger than life (the room in a hat is 0.28 x 0.32 m, against about 0.16 x 0.20 m for a real head).
+101 things a person wears over their clothes: hats, headphones, glasses, neckwear, pins, things for the back and the wrist. Each is one static model that a game hangs on a bone of any of the people; no rig and no clips. Scripts: `art/scripts/worn_hats.py`, `worn_head.py`, `worn_body.py`, `worn_fifties.py`, `worn_future.py` and `worn_playful.py`, with shared shapes in `worn_lib.py` and the fitted ones in `worn_forms.py`. Own designs, no brands. Sizes are typical ones of the real things, scaled to the people's heads, which are larger than life (the room in a hat is 0.28 x 0.32 m, against about 0.16 x 0.20 m for a real head).
 
 ## Where they go
 
@@ -68,6 +68,49 @@ Eleven things for a floor in the style of the 1950s (`worn_fifties.py`), at the 
 | Carnation | chest | three rings of ruffled petals, green cup, stem, one leaf |
 | PocketPens | chest | a white pocket guard with a flap, two pens and a pencil |
 | CharmBracelet | wrist | a link chain with a heart, a star, a coin and a bell |
+
+## The neon future (2027-01-02)
+
+Ten things for a floor in the style of a neon future (`worn_future.py`), at the same wear points and with the same limits. Dark, white and lines of light (`glow_` swatches).
+
+| Item | Point | What makes it that one |
+| --- | --- | --- |
+| GlowVisor | face | a dark band bent round both eyes, a line of light across it |
+| GlassesLightRim | face | plain glasses whose rims are light |
+| AntennaFins | ears | a pod with a swept-back fin over each ear, a thin band over the hair |
+| NeonCollar | neck | a stiff collar, higher at the nape, open at the throat with a clasp, two lines of light |
+| LightTie | hang | a slim tie with a broken line of light down the middle |
+| HoloBadge | chest | a clip that holds up a see-through card with a face, writing and a bar |
+| WristScreen | wrist | a broad cuff with a screen along the arm |
+| GlowBangles | wrist | three thin rings of light |
+| LightWings | back | four see-through panes to each side, edged in light, from a narrow pack |
+| ShoulderDrone | back | a ball with one eye and two ringed rotors that hovers beside the left shoulder, clear of head and arm |
+
+## Costumes and jokes (2027-01-02)
+
+Nineteen pieces for a costume day or a joke (`worn_playful.py`), at the same wear points and with the same limits.
+
+| Item | Point | What makes it that one |
+| --- | --- | --- |
+| PirateHat | hat | the brim turned up at the front and the back, edged in gold, a skull and bones sewn on as a padded badge |
+| HornedHelmet | hat | a riveted steel cap with a gold band and two curved horns; an opera's viking, not a real one |
+| FrogHat | hat | two big eyes on top, a smile and pink cheeks |
+| Toadstool | hat | a wide red cap with white spots |
+| CakeHat | hat | icing running down a cake, sprinkles, three lit candles |
+| JesterCap | hat | two colors, three horns that bend over, a bell on each |
+| UnicornHorn | top | a spiral horn between two ears, flowers at its foot |
+| DevilHorns | top | two small horns |
+| Halo | top | a ring of light on a thin wire |
+| StarBoppers | top | two stars on springs |
+| BigBow | top | a bow nearly as wide as the head |
+| Glasses3D | face | white card, one red and one blue lens |
+| Disguise | face | round glasses, a big nose, brows and a moustache |
+| BlockShades | face | dark glasses in square steps with a glint on each lens |
+| DiveMask | face | one wide window, a pocket for the nose, a strap, a snorkel on the left that bends round to the mouth |
+| BeeWings | back | two pairs of clear wings, a small striped body |
+| TurtleShell | back | a dome of plates with a pale rim |
+| DragonWings | back | three fingers with skin between them and a claw on each side |
+| Parrot | back | sits on the left shoulder, clear of every head; fitted to the two agents, up to 15 mm over the shoulder of the others and 35 mm over a robot's |
 
 ## Moustaches (2027-01-02)
 
