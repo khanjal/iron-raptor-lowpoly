@@ -32,7 +32,7 @@ Our own designs: no brand, no logo. Whoever uses a machine or the bench comes fr
 | | `Flywheel` (spin) | three dark notches show that it turns |
 | treadmill | `Belt` (slide, 0.20 m) | seven marks 0.20 m apart. They slide towards the back by one distance and start again: the belt runs on forever. The next one comes out from under the cover |
 | table tennis | `PaddleL`, `PaddleR`, `Ball` (slide) | free things on the table, for a game to move |
-| pool | `Ball0` to `Ball15`, `Cue` (slide) | `Ball0` is the white one, 9 to 15 are the striped ones, 8 is black. The pockets are real holes, 10 cm deep |
+| pool | `Ball0` to `Ball15`, `Cue` (slide) | `Ball0` is the white one, 9 to 15 are the striped ones, 8 is black. The white one rolls, the others lift out of the triangle. The pockets are real holes, 10 cm deep |
 
 - **The boards of both machines** are 1.18 m high: elbow height on the saddle (0.91 m) and on the belt.
 - **Not made:** a rowing machine, folding halves of the table tennis table, numbers on the balls.

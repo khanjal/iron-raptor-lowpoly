@@ -34,7 +34,7 @@ PAINTS_COMMONS = {
     "GS_WeightBench_01": _machine(),
     "GS_Kettlebells_01": {"base": "Black", "parts": {"Bodies": "black", "Handles": "metal_galv"}, "presets": {"Gray": {"set": {"Bodies": "metal_dark"}}}},
     "GH_PoolTable_01": {"base": "Green cloth", "parts": {"Cloth": "tractor_green", "Wood": "wood_dark"},
-                        "presets": {"Blue cloth": {"set": {"Cloth": "truck_blue"}}, "Red cloth": {"set": {"Cloth": "barn_red"}}}},
+                        "presets": {"Teal cloth": {"set": {"Cloth": "trailer_teal"}}, "Gray cloth": {"set": {"Cloth": "metal_dark"}}}},
     "GH_CueRack_01": {"base": "Dark wood", "parts": {"Wood": "wood_dark"}, "presets": {"Light wood": {"set": {"Wood": "wood_light"}}}},
     "GH_PingPong_01": {"base": "Blue", "parts": {"Top": "truck_blue", "Frame": "metal_dark"}, "presets": {"Green": {"set": {"Top": "pine"}}}},
 }

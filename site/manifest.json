@@ -15505,24 +15505,25 @@
    "tags": [
     "balls",
     "billiards",
-    "blue-cloth",
     "break-room",
     "cloth",
     "cue",
     "game",
     "game-room",
+    "gray-cloth",
     "green-cloth",
+    "grey-cloth",
     "indoor",
     "new",
     "office",
     "pockets",
     "pool",
-    "red-cloth",
-    "table"
+    "table",
+    "teal-cloth"
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 5360,
+   "triangles": 5604,
    "size": [
     2.506,
     0.835,
@@ -15552,8 +15553,8 @@
     "Ball1": {
      "kind": "slide",
      "axis": [
-      1,
       0,
+      1,
       0
      ],
      "pivot": [
@@ -15570,8 +15571,8 @@
     "Ball2": {
      "kind": "slide",
      "axis": [
-      1,
       0,
+      1,
       0
      ],
      "pivot": [
@@ -15588,8 +15589,8 @@
     "Ball3": {
      "kind": "slide",
      "axis": [
-      1,
       0,
+      1,
       0
      ],
      "pivot": [
@@ -15606,8 +15607,8 @@
     "Ball4": {
      "kind": "slide",
      "axis": [
-      1,
       0,
+      1,
       0
      ],
      "pivot": [
@@ -15624,8 +15625,8 @@
     "Ball5": {
      "kind": "slide",
      "axis": [
-      1,
       0,
+      1,
       0
      ],
      "pivot": [
@@ -15642,8 +15643,8 @@
     "Ball6": {
      "kind": "slide",
      "axis": [
-      1,
       0,
+      1,
       0
      ],
      "pivot": [
@@ -15660,8 +15661,8 @@
     "Ball7": {
      "kind": "slide",
      "axis": [
-      1,
       0,
+      1,
       0
      ],
      "pivot": [
@@ -15678,8 +15679,8 @@
     "Ball8": {
      "kind": "slide",
      "axis": [
-      1,
       0,
+      1,
       0
      ],
      "pivot": [
@@ -15696,8 +15697,8 @@
     "Ball9": {
      "kind": "slide",
      "axis": [
-      1,
       0,
+      1,
       0
      ],
      "pivot": [
@@ -15714,8 +15715,8 @@
     "Ball10": {
      "kind": "slide",
      "axis": [
-      1,
       0,
+      1,
       0
      ],
      "pivot": [
@@ -15732,8 +15733,8 @@
     "Ball11": {
      "kind": "slide",
      "axis": [
-      1,
       0,
+      1,
       0
      ],
      "pivot": [
@@ -15750,8 +15751,8 @@
     "Ball12": {
      "kind": "slide",
      "axis": [
-      1,
       0,
+      1,
       0
      ],
      "pivot": [
@@ -15768,8 +15769,8 @@
     "Ball13": {
      "kind": "slide",
      "axis": [
-      1,
       0,
+      1,
       0
      ],
      "pivot": [
@@ -15786,8 +15787,8 @@
     "Ball14": {
      "kind": "slide",
      "axis": [
-      1,
       0,
+      1,
       0
      ],
      "pivot": [
@@ -15804,8 +15805,8 @@
     "Ball15": {
      "kind": "slide",
      "axis": [
-      1,
       0,
+      1,
       0
      ],
      "pivot": [
@@ -15829,7 +15830,7 @@
      "pivot": [
       -0.72,
       0.8205,
-      0.681
+      0.678
      ],
      "limit": 0.2,
      "rest": 0.0,
@@ -15860,17 +15861,17 @@
      "swap": {}
     },
     {
-     "name": "Blue cloth",
-     "hex": "#2F5F8F",
+     "name": "Teal cloth",
+     "hex": "#5FA5A0",
      "swap": {
-      "39": "#2F5F8F"
+      "39": "#5FA5A0"
      }
     },
     {
-     "name": "Red cloth",
-     "hex": "#8E2F2A",
+     "name": "Gray cloth",
+     "hex": "#4A525A",
      "swap": {
-      "39": "#8E2F2A"
+      "39": "#4A525A"
      }
     }
    ]

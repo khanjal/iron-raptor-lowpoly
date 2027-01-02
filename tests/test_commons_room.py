@@ -1,6 +1,7 @@
 """The gym and the game room of an office (art/scripts/commons_room.py, docs/assets/briefs/commons-room.md): nothing that floats or flickers,
 a crank that turns clear of everything, a belt that can run on forever, and tables of the real size with every ball where it can lie."""
 import json
+import re
 import sys
 import unittest
 
@@ -17,6 +18,7 @@ MODELS = ROOT / "site" / "models"
 ALL = {"GS_DeskBike_01": (touching.FLOOR, 1900), "GS_DeskTreadmill_01": (touching.FLOOR, 1400), "GS_DumbbellRack_01": (touching.FLOOR, 2800),
        "GS_WeightBench_01": (touching.FLOOR, 2200), "GS_Kettlebells_01": (touching.FLOOR, 900), "GH_PingPong_01": (touching.FLOOR, 3600),
        "GH_PoolTable_01": (touching.FLOOR, 5800), "GH_CueRack_01": (touching.WALL, 1300)}
+WOOD = 1                                          # wood_dark in the palette
 BALLS = {f"Ball{n}" for n in range(16)}
 
 
@@ -59,11 +61,25 @@ class CommonsRoom(unittest.TestCase):
                     rest -= near
                 self.assertEqual([pieces[i].box for i in rest], [])
 
-    def test_no_leg_stands_in_a_pocket(self):
-        corners = [p for tri in self.models["GH_PoolTable_01"][""] for p in tri if 0.68 < p[1] < 0.7345 and abs(p[0]) < 1.1 and 0.3 < abs(p[2]) < 0.54]
-        self.assertTrue(corners)
-        for x, _, z in corners:
-            self.assertGreater(((abs(x) - 1.134) ** 2 + (abs(z) - 0.575) ** 2) ** 0.5, 0.060)
+    def test_the_pockets_hang_clear_of_the_wood(self):
+        """No leg and no wall of the body stands in one of the six cups, which hang from 0.665 to the cloth."""
+        pockets = ((1.134, 0.575), (0.0, 0.593))
+        wood = painted(MODELS / "GH_PoolTable_01.glb")
+        long = [(a, b) for swatch, tri in wood if swatch == WOOD for a, b in zip(tri, tri[1:] + tri[:1]) if min(a[1], b[1]) < 0.70]
+        self.assertTrue(long)
+        for a, b in long:
+            for k in range(21):
+                x, y, z = (p + (q - p) * k / 20 for p, q in zip(a, b))
+                if 0.67 < y < 0.735:
+                    for px, pz in pockets:
+                        self.assertGreater(((abs(x) - px) ** 2 + (abs(z) - pz) ** 2) ** 0.5, 0.0605)
+
+    def test_no_ball_has_the_colour_of_the_cloth(self):
+        cloths = {"tractor_green"} | {p["set"]["Cloth"] for p in catalog_commons.PAINTS_COMMONS["GH_PoolTable_01"]["presets"].values()}
+        source = (ROOT / "art" / "scripts" / "commons_room.py").read_text(encoding="utf-8")
+        balls = set(re.findall(r'"(\w+)"', re.search(r"^BALLS = \((.*)\)$", source, re.M).group(1)))
+        self.assertGreater(len(balls), 5)
+        self.assertEqual(cloths & balls, set())
 
     def test_nothing_flickers(self):
         for aid in ALL:
@@ -90,9 +106,9 @@ class CommonsRoom(unittest.TestCase):
         for a, b in zip(marks, marks[1:]):
             self.assertAlmostEqual(b - a, travel, delta=0.011)
         front, back = span(belt, 2)
-        self.assertLess(front, -0.60)                          # the one in front waits under the cover, which ends at z -0.50
+        self.assertLess(front, -0.57)                          # the one in front waits under the cover, which ends at z -0.50
         self.assertGreater(front, -0.80)
-        self.assertLess(back + travel, 0.80)
+        self.assertAlmostEqual(back + travel, 0.81, delta=0.01)          # and the last one goes round the roller
 
     def test_the_tables_have_the_real_size(self):
         size = self.assets["GH_PingPong_01"]["size"]

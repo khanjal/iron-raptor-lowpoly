@@ -117,7 +117,7 @@ def desk_treadmill():
     extrude(p, ACCENT, strip, "x", -0.28, 0.28)
     with p.part("Belt", pivot=(0, 0, BELT), kind="slide", axis="y", limit=-TREAD):
         for k in range(7):
-            p.box(DARK, (0, -0.565 + k * TREAD, BELT), (0.500, 0.012, 0.003))
+            p.box(DARK, (0, -0.610 + k * TREAD, BELT), (0.500, 0.012, 0.003))
     for s in (-1, 1):
         lib.block(p, DARK, (min(s * 0.325, s * 0.375), 0.56, 0.17), (max(s * 0.325, s * 0.375), 0.65, DESK + 0.125), cut=0.008)
         tube(p, BLACK, [(s * 0.350, 0.60, 1.00), (s * 0.350, 0.14, 1.00), (s * 0.350, 0.06, 0.96), (s * 0.350, 0.06, 0.90)], 0.019, n=6)
@@ -284,7 +284,7 @@ BED, FIELD = 0.765, (1.118, 0.559)                # the height of the cloth, and
 RAIL, NOSE, LEVEL = 0.135, 0.045, 0.806           # how wide the rails are with their cushions, the cushion's part of that, and the top of the wood
 POCKET = 0.062
 BALL = 0.0286
-BALLS = ("paint_yellow", "truck_blue", "cloth_red", "grape_purple", "orange_cat", "plant_green", "barn_red", BLACK)
+BALLS = ("paint_yellow", "truck_blue", "cloth_red", "grape_purple", "orange_cat", "pine", "barn_red", BLACK)
 
 
 def _spots():
@@ -369,7 +369,8 @@ def pool_table():
     """An eight-foot pool table: green cloth, walnut rails with diamonds, six pockets, sixteen balls set up for a game and a cue on the rail."""
     p = Prop("GH_PoolTable_01")
     a, b = FIELD[0] + NOSE, FIELD[1] + NOSE
-    painted(p, "tractor_green", _rect(-a, -b, a, b), [_cut(x, y) for x, y, _ in _holes()], lambda u, v: (u, v, BED), (0, 0, 1), depth=(0, 0, -0.030))
+    for colour, top, deep in (("tractor_green", BED, 0.004), (WALNUT, BED - 0.004, 0.026)):      # the cloth, and the board it is stretched over
+        painted(p, colour, _rect(-a, -b, a, b), [_cut(x, y) for x, y, _ in _holes()], lambda u, v, z=top: (u, v, z), (0, 0, 1), depth=(0, 0, -deep))
     _cushions(p)
     _rails(p)
     _pockets(p)
@@ -381,19 +382,19 @@ def pool_table():
             lib.block(p, WALNUT, (x - 0.085, y - 0.085, 0.09), (x + 0.085, y + 0.085, BED - 0.029), cut=0.016)
             lib.block(p, BLACK, (x - 0.095, y - 0.095, 0), (x + 0.095, y + 0.095, 0.092), cut=0.016)
     for n, (x, y) in sorted(_spots().items()):
-        with p.part(f"Ball{n}", pivot=(x, y, BED + BALL), kind="slide", axis="x", limit=0.1):
+        with p.part(f"Ball{n}", pivot=(x, y, BED + BALL), kind="slide", axis="x" if n == 0 else "z", limit=0.1):      # the white one rolls, the others lift out of their triangle
             colour = WHITE if n in (0,) or n > 8 else BALLS[n - 1]
             _ball(p, colour, (x, y, BED + BALL), BALL, stripe=BALLS[n - 9] if n > 8 else None)
-    y, z = -(FIELD[1] + 0.122), LEVEL + 0.0145
+    y, z = -(FIELD[1] + 0.119), LEVEL + 0.0145
     with p.part("Cue", pivot=(-0.72, y, z), kind="slide", axis="x", limit=0.2):
         _cue(p, (-0.72, y, z), (1, 0, -0.009 / 1.45))       # it tapers, so its thin end lies lower
     return p
 
 
 def _skirt(p, far, side):
-    """The body under the rails: four boards that lean in towards the floor, closed in one ring."""
+    """The body under the rails: four boards in one ring, upright and thin where the pockets hang behind them, then leaning in."""
     rings = [[(s * (far - d), t * (side - d), z) for s, t in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
-             for d, z in ((0.0, 0.715), (0.055, 0.500), (0.095, 0.500), (0.040, 0.715))]
+             for d, z in ((0.0, 0.715), (0.0, 0.665), (0.055, 0.500), (0.085, 0.500), (0.008, 0.660), (0.008, 0.715))]
     lib.skin(p, WALNUT, rings, wrap=True)
 
 
@@ -418,8 +419,8 @@ def cue_rack():
         _cue(p, (x, -0.055, -0.707), (0, 0, 1))
         for s in (-1, 1):                                  # two fingers of a clip, one on each side of the cue
             lib.block(p, BLACK, (x + s * 0.0125 - 0.004, -0.068, 0.330), (x + s * 0.0125 + 0.004, -0.038, 0.350), cut=0.001)
-    _bar(p, STEEL, (0.15, 0, 0.195), (0.15, -0.065, 0.195), 0.008, n=6)
-    corners = [(0.15, 0.200), (-0.030, -0.112), (0.330, -0.112)]      # five balls fit along each side
+    _bar(p, STEEL, (0.143, 0, 0.169), (0.143, -0.065, 0.169), 0.008, n=6)
+    corners = [(0.143, 0.200), (-0.041, -0.1187), (0.327, -0.1187)]      # five balls fit along each side
     tube(p, BLACK, [(x, -0.040, z) for x, z in corners], 0.012, n=4)
     _bar(p, BLACK, (corners[2][0], -0.040, corners[2][1]), (corners[0][0], -0.040, corners[0][1]), 0.012, n=4)
     return p

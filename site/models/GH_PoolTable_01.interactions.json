@@ -16,7 +16,7 @@
   },
   "Ball1": {
    "kind": "slide",
-   "axis": "x",
+   "axis": "z",
    "pivot": [
     0.56,
     0.0,
@@ -27,7 +27,7 @@
   },
   "Ball2": {
    "kind": "slide",
-   "axis": "x",
+   "axis": "z",
    "pivot": [
     0.6101,
     0.0289,
@@ -38,7 +38,7 @@
   },
   "Ball3": {
    "kind": "slide",
-   "axis": "x",
+   "axis": "z",
    "pivot": [
     0.6601,
     0.0578,
@@ -49,7 +49,7 @@
   },
   "Ball4": {
    "kind": "slide",
-   "axis": "x",
+   "axis": "z",
    "pivot": [
     0.7102,
     0.0867,
@@ -60,7 +60,7 @@
   },
   "Ball5": {
    "kind": "slide",
-   "axis": "x",
+   "axis": "z",
    "pivot": [
     0.7602,
     -0.1156,
@@ -71,7 +71,7 @@
   },
   "Ball6": {
    "kind": "slide",
-   "axis": "x",
+   "axis": "z",
    "pivot": [
     0.7602,
     0.0578,
@@ -82,7 +82,7 @@
   },
   "Ball7": {
    "kind": "slide",
-   "axis": "x",
+   "axis": "z",
    "pivot": [
     0.7102,
     -0.0289,
@@ -93,7 +93,7 @@
   },
   "Ball8": {
    "kind": "slide",
-   "axis": "x",
+   "axis": "z",
    "pivot": [
     0.6601,
     0.0,
@@ -104,7 +104,7 @@
   },
   "Ball9": {
    "kind": "slide",
-   "axis": "x",
+   "axis": "z",
    "pivot": [
     0.6101,
     -0.0289,
@@ -115,7 +115,7 @@
   },
   "Ball10": {
    "kind": "slide",
-   "axis": "x",
+   "axis": "z",
    "pivot": [
     0.6601,
     -0.0578,
@@ -126,7 +126,7 @@
   },
   "Ball11": {
    "kind": "slide",
-   "axis": "x",
+   "axis": "z",
    "pivot": [
     0.7102,
     -0.0867,
@@ -137,7 +137,7 @@
   },
   "Ball12": {
    "kind": "slide",
-   "axis": "x",
+   "axis": "z",
    "pivot": [
     0.7602,
     0.1156,
@@ -148,7 +148,7 @@
   },
   "Ball13": {
    "kind": "slide",
-   "axis": "x",
+   "axis": "z",
    "pivot": [
     0.7602,
     -0.0578,
@@ -159,7 +159,7 @@
   },
   "Ball14": {
    "kind": "slide",
-   "axis": "x",
+   "axis": "z",
    "pivot": [
     0.7102,
     0.0289,
@@ -170,7 +170,7 @@
   },
   "Ball15": {
    "kind": "slide",
-   "axis": "x",
+   "axis": "z",
    "pivot": [
     0.7602,
     0.0,
@@ -184,7 +184,7 @@
    "axis": "x",
    "pivot": [
     -0.72,
-    -0.681,
+    -0.678,
     0.8205
    ],
    "limit": 0.2,
