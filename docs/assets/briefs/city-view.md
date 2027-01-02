@@ -1,6 +1,6 @@
 # The view from a high window
 
-What a city needs to look alive from the twelfth floor: traffic, boats, an airliner, clouds, birds, and what stands on the roofs. 21 models (`art/scripts/city_far.py`, `city_sky.py`) and a rigged pigeon (`biped_bird.py`, clips in `clips_hen.py`) for the window ledge.
+What a city needs to look alive from the twelfth floor: traffic, boats, an airliner, clouds, birds, and what stands on the roofs. 23 models (`art/scripts/city_far.py`, `city_sky.py`) and a rigged pigeon (`biped_bird.py`, clips in `clips_hen.py`) for the window ledge.
 
 Already in the library and not repeated: the full-size sedan, taxi, van and pickup (5,000 to 6,000 triangles, with cabins and engines), the skyscraper (186,000, a building to walk through), the oak and the spruces.
 
@@ -39,3 +39,7 @@ Common sizes of the real thing, written from general knowledge; no source was lo
 | GB_RoofMast_01 | antenna mast | 1.8 x 12.0 x 1.8 | footing, stepped mast, three stays, three dishes, four panels, red lamp | |
 | GB_TowerCrane_01 | hammerhead tower crane | 5.0 x 49.5 x 55.6 | footing, braced mast, slewing ring; cab, apex, jib, trolley and hook, counter-jib and weights | Jib, spins |
 | NT_StreetTreeFar_01 | plane tree far off | 6.2 x 9.0 x 6.3 | trunk, two limbs, five lumps of leaves | |
+| NT_PalmFar_01 | tall fan palm far off | 3.6 x 12.0 x 3.5 | trunk, skirt of dead leaves, sixteen fans in three rounds | |
+| NT_PalmFar_02 | date palm far off | 5.7 x 7.0 x 5.7 | stout trunk, leaf bases, eighteen arching leaves in three rounds | |
+
+The palms line avenues of desert cities such as Las Vegas. The Mexican fan palm is 15 to 24 m tall when old, with a crown of 2.4 to 3 m and a trunk of 25 to 36 cm; the date palm 15 to 25 m, with a crown of 5 to 7.6 m, leaves of 3 to 5 m and a trunk of 40 to 60 cm (dimensions.com). Ours are young ones, as planted along a street, and the fan palm's crown is a little wide so that it reads from far away. At most 150 triangles each. A leaf is a closed sliver, so it shows from below too.

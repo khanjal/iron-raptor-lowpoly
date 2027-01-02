@@ -127114,6 +127114,122 @@
    ]
   },
   {
+   "id": "NT_PalmFar_01",
+   "name": "Fan palm, distant",
+   "type": "nature/trees/palm",
+   "tags": [
+    "city",
+    "desert",
+    "distant",
+    "green",
+    "lod",
+    "new",
+    "street",
+    "tree",
+    "tropical"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 142,
+   "size": [
+    3.588,
+    12.014,
+    3.516
+   ],
+   "glb": "models/NT_PalmFar_01.glb",
+   "thumb": "thumbs/NT_PalmFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_PalmFar_02"
+   ],
+   "paintable": [
+    {
+     "part": "Outer leaves",
+     "swatch": 78,
+     "hex": "#3F7A3A"
+    },
+    {
+     "part": "Trunk",
+     "swatch": 38,
+     "hex": "#8B8578"
+    },
+    {
+     "part": "Top leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Lower leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Dead leaves",
+     "swatch": 21,
+     "hex": "#B79A6A"
+    }
+   ]
+  },
+  {
+   "id": "NT_PalmFar_02",
+   "name": "Date palm, distant",
+   "type": "nature/trees/palm",
+   "tags": [
+    "city",
+    "desert",
+    "distant",
+    "green",
+    "lod",
+    "new",
+    "street",
+    "tree",
+    "tropical"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 150,
+   "size": [
+    5.653,
+    7.0,
+    5.678
+   ],
+   "glb": "models/NT_PalmFar_02.glb",
+   "thumb": "thumbs/NT_PalmFar_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "NT_PalmFar_01"
+   ],
+   "paintable": [
+    {
+     "part": "Outer leaves",
+     "swatch": 78,
+     "hex": "#3F7A3A"
+    },
+    {
+     "part": "Lower leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Top leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Trunk",
+     "swatch": 38,
+     "hex": "#8B8578"
+    },
+    {
+     "part": "Dead leaves",
+     "swatch": 21,
+     "hex": "#B79A6A"
+    }
+   ]
+  },
+  {
    "id": "FM_TreePine_01",
    "name": "Pine tree",
    "type": "nature/trees/pine",
@@ -225321,6 +225437,72 @@
      "hex": "#E6E2D6",
      "swap": {
       "40": "#E6E2D6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_CableCar_01",
+   "name": "Cable car",
+   "type": "vehicles/rail/cable-car",
+   "tags": [
+    "blue",
+    "city",
+    "francisco",
+    "green",
+    "hill",
+    "maroon",
+    "new",
+    "red",
+    "san",
+    "street",
+    "tram",
+    "transit",
+    "usa"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1298,
+   "size": [
+    2.44,
+    3.15,
+    8.24
+   ],
+   "glb": "models/GV_CableCar_01.glb",
+   "thumb": "thumbs/GV_CableCar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 5,
+     "hex": "#8E2F2A"
+    },
+    {
+     "part": "Trim",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#8E2F2A",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "5": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "5": "#2F5F8F"
      }
     }
    ]

@@ -2947,6 +2947,20 @@
   "$main": "Shaded side",
   "enamel_white": "Sunlit puffs"
  },
+ "NT_PalmFar_01": {
+  "$main": "Outer leaves",
+  "grass": "Top leaves",
+  "leaf_dark": "Lower leaves",
+  "tan_uniform": "Dead leaves",
+  "wood_grey": "Trunk"
+ },
+ "NT_PalmFar_02": {
+  "$main": "Outer leaves",
+  "grass": "Top leaves",
+  "leaf_dark": "Lower leaves",
+  "tan_uniform": "Dead leaves",
+  "wood_grey": "Trunk"
+ },
  "NT_StreetTreeFar_01": {
   "$main": "Leaves",
   "plant_green": "Lower leaves",

@@ -1,4 +1,4 @@
-"""What moves in the sky outside a high window, and what stands on the roofs: clouds, birds on the wing, rooftop pieces, a tower crane, a street tree.
+"""What moves in the sky outside a high window, and what stands on the roofs: clouds, birds on the wing, rooftop pieces, a tower crane, a street tree and two palms.
 
 Run:  blender --python art/scripts/city_sky.py
 Sizes and parts are in docs/assets/briefs/city-view.md. A cloud is a flat-bottomed heap of faceted puffs, whiter above than below. A flying bird
@@ -324,6 +324,49 @@ def street_tree():
 # (x, y, z of the middle, half-width, half-height, colour) of the lumps of its crown
 CROWN = ((-1.5, 0.6, 5.3, 1.9, 1.5, "leaf_dark"), (1.5, 0.7, 5.5, 1.8, 1.6, "leaf_dark"), (0.1, -1.4, 5.2, 1.9, 1.5, "plant_green"), (0.1, 0.2, 7.2, 2.0, 1.75, "grass"),
          (0.3, 1.5, 6.0, 1.5, 1.3, "plant_green"))
+
+
+# ===== Palms ======================================================================================================
+
+def frond(p, colour, start, turn, line, wide):
+    """A leaf as a closed sliver of six faces: from `start` out along `turn`, through line[0] to line[1], each (how far out, how much up)."""
+    out, across = Vector((cos(turn), sin(turn), 0.0)), Vector((-sin(turn), cos(turn), 0.0))
+    mid, tip = (start + out * far + UP * up for far, up in line)
+    ring = [mid - across * wide, mid + UP * wide * 0.45, mid + across * wide]
+    middle = (start + mid + tip) / 3
+    for end in (start, tip):
+        for a, b in zip(ring, ring[1:] + ring[:1]):
+            p.poly(colour, [end, a, b], away_from=middle)
+
+
+@piece("PalmFar_01")
+def fan_palm():
+    """A tall Mexican fan palm far off: a thin trunk, a skirt of dead leaves, and a small round head of stiff fans, 12 m tall."""
+    p = Prop("NT_PalmFar_01")
+    lib.sweep(p, PALM_TRUNK, [(0, 0, 0), (0, 0, 5.7), (0, 0, 10.9)], [0.3, 0.17, 0.14], n=5)
+    lib.lathe(p, "tan_uniform", [(9.4, 0.3), (10.8, 0.52)], n=6)
+    top = Vector((0.0, 0.0, 10.75))
+    for k, (rise, n) in enumerate(((1.1, 5), (0.35, 6), (-0.45, 5))):        # three rounds of fans: up, out, and hanging
+        for i in range(n):
+            reach = (0.75, 1.15, 1.0)[k]
+            frond(p, PALM_LEAVES[k], top, 2 * pi * (i + k * 0.5) / n + k * 0.3, ((reach, rise * 0.75 + 0.25), (reach * 1.6, rise * 1.1)), 0.42)
+    return p
+
+
+@piece("PalmFar_02")
+def date_palm():
+    """A date palm far off: a stout trunk and a wide crown of long arching leaves, 7 m tall."""
+    p = Prop("NT_PalmFar_02")
+    lib.sweep(p, PALM_TRUNK, [(0, 0, 0), (0, 0, 2.4), (0, 0, 4.9)], [0.34, 0.26, 0.25], n=5)
+    lib.lathe(p, "tan_uniform", [(4.3, 0.27), (4.95, 0.44)], n=5)
+    top = Vector((0.0, 0.0, 4.85))
+    for k, (rise, drop, reach, n) in enumerate(((1.95, 2.15, 0.9, 5), (1.15, 0.75, 1.45, 7), (0.25, -0.95, 1.4, 6))):
+        for i in range(n):
+            frond(p, PALM_LEAVES[k], top, 2 * pi * (i + k * 0.5) / n + k * 0.2, ((reach, rise), (reach * 2.0, drop)), 0.3)
+    return p
+
+
+PALM_TRUNK, PALM_LEAVES = "wood_grey", ("grass", "plant_green", "leaf_dark")
 
 
 if __name__ == "__main__":

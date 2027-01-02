@@ -1,0 +1,59 @@
+"""The street cable car (docs/assets/briefs/cable-car.md): real size, light, open in front and closed behind, no holes, flicker or loose parts, no
+name on it."""
+
+import json
+import unittest
+from math import pi
+
+from tests import touching
+from tests.glbflicker import flicker
+from tests.shellview import holes
+from tests.test_elevated import GLASS, MODELS, ROOT, VIEWS, inside
+from tests.test_flush_marks import triangles
+
+CAR = "GV_CableCar_01"
+SIZE, MOST = (2.44, 3.15, 8.24), 1500
+
+
+class CableCar(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        doc = json.loads((ROOT / "site/manifest.json").read_text(encoding="utf-8"))
+        cls.asset = next(a for a in doc["assets"] if a["id"] == CAR)
+        cls.tris = triangles(MODELS / f"{CAR}.glb")
+
+    def test_size_and_weight(self):
+        for want, got in zip(SIZE, self.asset["size"]):
+            self.assertAlmostEqual(got, want, delta=0.03)
+        self.assertLessEqual(self.asset["triangles"], MOST)
+        self.assertAlmostEqual(min(y for _, tri in self.tris for _, y, _ in tri), 0.0, delta=0.03)
+
+    def test_the_front_is_open_and_the_back_is_closed(self):
+        """Over the benches' backs only the levers and the poles stand between the two sides; behind, windows fill the same height."""
+        self.assertFalse(inside(self.tris, (0.3, 1.9, 0.5), (1.0, 2.5, 3.2)))
+        for side in (-1, 1):
+            panes = [tri for swatch, tri in self.tris if swatch == GLASS and all(side * x > 0.9 and -3.4 < z < 0.4 and y < 2.6 for x, y, z in tri)]
+            self.assertEqual(len(panes), 10)
+
+    def test_panes_are_rectangles(self):
+        glass = [tri for swatch, tri in self.tris if swatch == GLASS]
+        for one, two in zip(glass[::2], glass[1::2]):
+            corners = {tuple(round(c, 3) for c in p) for tri in (one, two) for p in tri}
+            self.assertEqual((len(corners), len({y for _, y, _ in corners}), len({(x, z) for x, _, z in corners})), (4, 2, 2))
+
+    def test_no_backs_of_faces_show(self):
+        solid = [tri for _, tri in self.tris]
+        for turn, tilt in VIEWS:
+            share, where = holes(solid, turn % (2 * pi), tilt, 0.03)
+            self.assertLessEqual(share, 0.0015, f"{turn:.1f} round, {tilt} up: {where}")
+
+    def test_no_two_colours_lie_in_one_plane(self):
+        self.assertFalse(flicker(self.tris))
+
+    def test_nothing_floats(self):
+        pieces = touching.split("", [tuple((x, -z, y) for x, y, z in tri) for _, tri in self.tris])
+        self.assertFalse([pieces[i].box for i in touching.loose(pieces, touching.FLOOR)])
+
+
+if __name__ == "__main__":
+    unittest.main()
