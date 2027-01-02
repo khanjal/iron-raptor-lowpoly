@@ -93,13 +93,13 @@ def gabled_front(side, paint, half, heights, arch):
         for row in rows[2:] if arch and abs(sum(across) / 2 - half) < 3.0 else rows:      # the archway takes two floors
             side.pane(across, row, NEAR)
     for z in (1.4, 9.4, 17.4, 25.4):
-        side.slab(trim, (0.0, side.wide), (z - 0.25, z + 0.25), 0.3, 0.0, "tb")
+        side.slab(trim, (0.0, side.wide), (z - 0.25, z + 0.25), 0.25, 0.0, "tb")
     for u, wide, rise in ((half - 23.5, 4.6, 8.5), (half, 3.8, 7.0), (half + 23.5, 4.6, 8.5)):
         peaked(side, wall, trim, u, wide, eave, rise, 9.0)
     for u in (half - 15.5, half - 9.5, half + 9.5, half + 15.5):
         slope_dormer(side, trim, u, eave)
     for u in (half - 18.5, half + 18.5):
-        side.box(BRICK, (u - 1.1, u + 1.1), (eave + 6.0, ridge + 5.5), -8.5, -10.5)
+        side.box(BRICK, (u - 1.1, u + 1.1), (eave + 6.0, ridge + 7.5), -8.5, -10.5)
 
 
 @piece("GabledFlats")
@@ -107,15 +107,15 @@ def gabled_flats():
     """An apartment house of 1884 round a court: seven floors of pale brick with brown stone bands, and a steep slate roof crowded with gables, dormers
     and chimneys; an archway for carriages in the front."""
     p = lib.Prop("GB_GabledFlats_01")
-    wall, trim, half, well, eave, ridge = "tan_uniform", "fabric_brown", 30.7, 11.0, 30.0, 44.0
+    wall, trim, half, well, eave, ridge = "tan_uniform", "fabric_brown", 30.7, 11.0, 30.0, 48.0
     body = Block(p, rect(half * 2, half * 2))
     for side in body.sides:
         gabled_front(side, (wall, trim), half, (eave, ridge), side is body.sides[0])
     body.ring(trim, [(0.0, eave - 0.9), (0.55, eave - 0.3), (0.55, eave), (0.0, eave)])
     body.ring(TAR, [(0.0, eave), (-12.0, ridge)])
     front = body.sides[0]
-    arched(front, trim, half, 3.3, (0.0, 4.6), 0.3, 6, False)
-    arched(front, DARK, half, 2.5, (0.0, 4.6), 0.5, 6, False)
+    arched(front, trim, half, 3.3, (0.0, 4.6), NEAR, 6, False)
+    arched(front, DARK, half, 2.5, (0.0, 4.6), NEAR * 2, 6, False)
     court = Block(p, rect(well * 2, well * 2))                               # the court: four walls that look inward, and the flat of the roof round it
     for k in range(4):
         a, b = court.points[(k + 1) % 4], court.points[k]
@@ -164,11 +164,11 @@ def curved_balcony_flats():
             a, b = reach[k_end], rim[k_end]
             inlay.face(p, wall, [(*a, z - 0.2), (*b, z - 0.2), (*b, z + 0.9), (*a, z + 0.3)][::turn])
     cap(body, wall, top + 0.9)
-    tower = Block(p, rounded(26.0, 34.0, 8.0, 3))
+    tower = Block(p, rounded(26.0, 34.0, 8.0, 4))
     z = top
     for side in tower.sides:
         n = max(1, round(side.wide / 6.0))
-        dotted(side, wall, (z, 104.0), columns(side, n, 0.6, 0.4), storeys(z, 14, storey, 0.9, 1.5), 0.07)
+        dotted(side, wall, (z, 104.0), columns(side, n, 0.6, 0.4), storeys(z, 14, storey, 0.9, 1.5))
     cap(tower, wall, 104.9)
     lib.block(p, wall, (-4.0, -2.0, 103.9), (6.0, 9.0, 109.0))
     doorway(body.sides[5], 9.0, 4.4, 3.8, STEEL)
@@ -185,7 +185,7 @@ def needle_house(p, wall):
     cap(house, wall, 26.9)
     doorway(front, 11.5, 3.4, 4.6, "gold")
     for w, d, z, top in ((20.0, 17.0, 26.0, 58.0), (16.0, 14.0, 58.0, 76.0), (11.0, 11.0, 76.0, 84.0)):
-        block = Block(p, rect(w, d, 0.0, -10.0 - d / 2 - 0.3))
+        block = Block(p, rect(w, d, 0.0, -10.05 - d / 2))
         front, right, back, left = block.sides
         back.wall(wall, z, top)
         for side, n in ((front, 4), (right, 3), (left, 3)):
@@ -222,9 +222,10 @@ def limestone_needle():
 
 
 def leaning(s, w, d):
-    """The plan of one of the twin towers, s = -1 for the left one: a parallelogram, slanted like the avenue beside it."""
+    """The plan of one of the twin towers, s = -1 for the left one: a parallelogram, whose front and back slant like the avenue that
+    runs past the circle."""
     cx, cy, lean = s * 36.0, 6.0, 4.5
-    return [(cx - w / 2 - lean, cy - d / 2), (cx + w / 2 - lean, cy - d / 2), (cx + w / 2 + lean, cy + d / 2), (cx - w / 2 + lean, cy + d / 2)]
+    return [(cx - w / 2, cy - d / 2 - lean), (cx + w / 2, cy - d / 2 + lean), (cx + w / 2, cy + d / 2 + lean), (cx - w / 2, cy + d / 2 - lean)]
 
 
 def twin_tower(p, wall, s):
@@ -252,13 +253,16 @@ def twin_glass_towers():
     n = 6
     bend = [(-52.0 + 104.0 * k / n, -46.0 + 15.0 * sin(pi * k / n)) for k in range(n + 1)]       # hollow in front, as the circle is round
     foot = Block(p, [(-72.0, -46.0), *bend, (72.0, -46.0), (72.0, 46.0), (-72.0, 46.0)])
+    middle = foot.sides[3].wide                                              # two entrances side by side where the bend is deepest
+    entrances = {3: [(middle - 3.6, 6.4, 7.0)], 4: [(3.6, 6.4, 7.0)]}
     for k, side in enumerate(foot.sides):
         if 1 <= k <= n:
-            dotted(side, wall, (0.0, 42.0), columns(side, 3, 0.86, 0.4), [(0.6, 7.0), *even(8.0, 41.0, 4, 0.86)], FAR)
+            dotted(side, wall, (0.0, 42.0), columns(side, 3, 0.86, 0.4), [(0.6, 7.0), *even(8.0, 41.0, 4, 0.86)], FAR, doors=entrances.get(k, ()))
         else:
             striped(side, (stone, DARK), (0.0, 42.0), max(3, round(side.wide / 10.0)), [(0.9, 6.0), *even(7.5, 40.5, 4, 0.74)], share=0.6, depth=0.6)
     cap(foot, stone, 42.9)
-    doorway(foot.sides[3], foot.sides[3].wide - 2.6, 4.6, 5.0, STEEL)
+    for k, ((u, wide, high),) in entrances.items():
+        doorway(foot.sides[k], u, wide, high, STEEL, 3)
     for s in SIDES:
         twin_tower(p, wall, s)
     return p
@@ -281,7 +285,7 @@ def white_stepped_tower():
     shaft.ledge(LIME, low - 0.4, 0.8, 0.4)
     cap(shaft, wall, 62.9)
     z = 62.0
-    for k in range(7):                                                       # the cake: every step two floors or three, the back straight up
+    for k in range(7):                                                       # the cake: every step two floors or three, the back almost straight up
         inset, top = 2.6 * (k + 1), z + (10.5 if k in (1, 5) else 7.7)
         block = Block(p, [(inset - w / 2, inset - d / 2), (w / 2 - inset, inset - d / 2), (w / 2 - inset, d / 2 - 1.0 - k), (inset - w / 2, d / 2 - 1.0 - k)])
         for side in block.sides:
@@ -313,8 +317,14 @@ def counting_houses():
         side.wall(wall, 0.0, eave)
     for k in range(n):
         u = wide * k
-        front.grid(("roof_green", DARK, "fabric_brown")[k % 3], (0.0, 3.5), [(u + 0.5, u + 2.3), (u + 2.75, u + 4.15), (u + 4.6, u + 6.4)], [(0.5, 2.9)], 0.3,
-                   span=(u, u + wide), fill=lambda i, j: DARK if i == 1 else None)
+        paint = ("roof_green", DARK, "fabric_brown")[k % 3]
+        for span, opening, sill in (((u, u + 2.7), (u + 0.5, u + 2.3), 0.5), ((u + 4.2, u + wide), (u + 4.6, u + 6.4), 0.5)):
+            front.grid(paint, (0.0, 3.5), [opening], [(sill, 2.9)], 0.3, span=span)
+        front.grid(paint, (0.0, 3.5), [(u + 2.9, u + 4.0)], [(0.05, 2.9)], 0.3, span=(u + 2.7, u + 4.2), fill=lambda i, j: "dark_brown")
+        back.slab(DARK, (u + 2.8, u + 4.1), (0.0, 2.6), 0.06)                # a back door
+        back.pane((u + 3.05, u + 3.85), (1.2, 2.35), 0.12)
+        for a in (u + 1.0, u + 4.6):
+            back.pane((a, a + 1.3), (1.2, 2.9), 0.06)
         sash_windows(front, u)
         sash_windows(back, u)
         lib.block(p, wall, (u - n * wide / 2 + 0.05, -1.6, eave), (u - n * wide / 2 + 0.75, 1.6, eave + 7.6))
@@ -347,9 +357,9 @@ def art_deco_giant():
         tier(p, rect(wide, deep), (z, top), (n, m, n, m), (wall, metal), even(z + 1.5, top - 2.5, rows, 0.66), share=0.44, depth=0.6, gap=FAR, edge=1.5,
              ends=(0.8, 1.8))
         cap(Block(p, rect(wide, deep)), wall, top + 1.0, 1.0)
-    for side in Block(p, rect(57.0, 41.0)).sides[::2]:                       # the middle of each broad face stands a little back: two bold piers beside it
-        for u in (15.2, side.wide - 15.2):
-            side.slab(wall, (u - 0.9, u + 0.9), (117.0, 300.0), 1.2, 0.0, "lrt")
+    for side in Block(p, rect(57.0, 41.0)).sides[::2]:                       # two bold piers up each broad face, between its strips of window
+        for u in (19.5, side.wide - 19.5):
+            side.slab(wall, (u - 0.9, u + 0.9), (117.0, 284.5), 1.2, 0.0, "lrt")
     spire(p, wall, (0.0, 0.0), [(319.5, 11.0), (328.0, 11.0), (328.0, 8.0), (333.0, 8.0)])
     mast = Block(p, rect(9.6, 9.6))
     mast.ring(STEEL, [(0.0, 332.9), (-0.8, 366.5)])
@@ -382,6 +392,21 @@ def crown_arches(p, colour, half, z, glow):
                     side.face(glow, [(foot[0] + w * s, foot[1] - w * c, FAR), (tip[0], tip[1], FAR), (foot[0] - w * s, foot[1] + w * c, FAR)])
 
 
+def dark_foot(side, n, gate=()):
+    """The dark stone floors of the steel-crowned tower; the strips named in `gate` are blind, because the entrance stands before them."""
+    side.grid(DARK, (0.0, 16.0), columns(side, n, 0.64, 1.4), [(0.6, 6.0), (7.5, 14.5)], 0.5, fill=lambda i, j: (DARK,) if i in gate else None)
+
+
+def steel_gate(side, metal):
+    """A tall steel-edged entrance in the middle of a wall, with glass over the doors."""
+    u = side.wide / 2
+    side.slab(metal, (u - 5.25, u + 5.25), (0.0, 13.5), 0.5, -0.5, "lrt")
+    side.slab(DARK, (u - 4.25, u + 4.25), (0.0, 12.5), 0.7, 0.5, "lrt")
+    doorway(side, u, 6.0, 3.9, metal, 2, 0.85)
+    for across in bays(u - 3.65, u + 3.65, 3, 2.1):
+        side.pane(across, (4.6, 11.8), 0.7 + NEAR)
+
+
 @piece("ArtDecoSpire")
 def art_deco_spire():
     """The steel-crowned tower of 1930: white and grey brick, eagles at the corners, seven sunburst arches with triangular windows, and a needle, 319 m."""
@@ -389,19 +414,19 @@ def art_deco_spire():
     wall, dark, metal = "enamel_white", "fabric_grey", STEEL
     foot = Block(p, rect(61.3, 56.0))
     for side, n in zip(foot.sides, (8, 7, 8, 7)):
-        side.grid(DARK, (0.0, 16.0), columns(side, n, 0.64, 1.4), [(0.6, 6.0), (7.5, 14.5)], 0.5)
+        dark_foot(side, n, (3, 4) if side is foot.sides[0] else ())
         striped(side, (wall, dark), (16.0, 62.0), n, even(17.0, 60.5, 5, 0.64), share=0.5, depth=0.5, gap=FAR, edge=1.4)
+    steel_gate(foot.sides[0], metal)
     cap(foot, wall, 62.9)
-    arched(foot.sides[0], DARK, 30.65, 4.5, (0.0, 11.0), 0.5, 6, False)
     for w, d, z, top, n, rows in ((50.0, 46.0, 62.0, 84.0, 6, 3), (41.0, 39.0, 84.0, 113.0, 5, 4)):
         tier(p, rect(w, d), (z, top), (n,) * 4, (wall, dark), even(z + 1.0, top - 1.5, rows, 0.64), share=0.5, depth=0.5, gap=FAR, edge=1.4)
         cap(Block(p, rect(w, d)), dark, top + 0.9)
     shaft = Block(p, rect(33.0, 33.0))
     low, high = 113.0, 236.0
-    for side in shaft.sides:                                                 # corners of white brick in wide stripes, three columns of windows in the middle
+    for side in shaft.sides:                                                 # corners of white brick in wide stripes, five strips of window in the middle
         striped(side, (wall, dark), (low, high), 5, even(low + 1.5, high - 2.0, 9, 0.64), share=0.46, depth=0.5, gap=FAR, edge=4.2)
         for u in (1.6, side.wide - 1.6):
-            for z in even(low + 2.0, high - 6.0, 8, 0.5):
+            for z in even(low + 2.0, high - 6.0, 6, 0.5):
                 side.slab(dark, (u - 1.5, u + 1.5), z, FAR, 0.0, "")
     shaft.ledge(metal, 118.5, 1.2, 0.5)
     cap(shaft, metal, high + 0.9, 1.0, out=0.5)

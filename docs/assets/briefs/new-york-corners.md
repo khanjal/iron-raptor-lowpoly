@@ -8,23 +8,23 @@ Front is +Z in the GLB; "left" is the viewer's left when looking at the front.
 
 | Id | After | The front looks on | Width x depth x height (m) | Triangles |
 |---|---|---|---|---|
-| GB_SignTower_01 | One Times Square | 43rd Street (north), up the square | 18.6 x 44.5 x 127.0 | 1,052 |
-| GB_GlobeTower_01 | 1501 Broadway (Paramount Building) | Broadway (east) | 62.0 x 67.0 x 139.0 | 2,439 |
+| GB_SignTower_01 | One Times Square | 43rd Street (north), up the square | 18.6 x 44.5 x 127.0 | 1,058 |
+| GB_GlobeTower_01 | 1501 Broadway (Paramount Building) | Broadway (east) | 62.0 x 67.0 x 139.0 | 2,529 |
 | GB_AtriumHotel_01 | New York Marriott Marquis | Broadway (east) | 63.9 x 133.8 x 174.9 | 2,484 |
-| GB_ProwTower_01 | 1540 Broadway | Broadway (west); the green part is on the left | 55.5 x 57.8 x 223.0 | 2,061 |
+| GB_ProwTower_01 | 1540 Broadway | Broadway (west); the green part is on the left | 55.5 x 57.8 x 223.0 | 2,051 |
 | GB_FlatironOffice_01 | Flatiron Building | 23rd Street (north), the point; Fifth Avenue is the right-hand side, Broadway the left | 31.3 x 60.7 x 89.0 | 2,564 |
 | GB_MarbleClockTower_01 | Metropolitan Life tower, 1 Madison Avenue | Madison Avenue (west) | 25.5 x 28.5 x 213.0 | 2,420 |
-| GB_SteppedBlock_01 | Metropolitan Life North Building, 11 Madison Avenue | Madison Avenue (west) | 60.6 x 130.6 x 141.0 | 1,998 |
+| GB_SteppedBlock_01 | Metropolitan Life North Building, 11 Madison Avenue | Madison Avenue (west) | 60.6 x 130.6 x 141.0 | 2,022 |
 | GB_WideAvenueBlock_01 | 200 Fifth Avenue | Fifth Avenue (east) | 63.6 x 63.6 x 69.7 | 2,670 |
 | GB_TwinTowerFlats_01 | San Remo | Central Park West (east) | 63.0 x 48.8 x 122.0 | 3,438 |
-| GB_GabledFlats_01 | The Dakota | 72nd Street (south) | 62.6 x 62.6 x 49.5 | 2,234 |
-| GB_CurvedBalconyFlats_01 | 200 Central Park South | Central Park South (north); the curve, at Seventh Avenue, is on the left | 45.8 x 53.8 x 109.0 | 2,804 |
+| GB_GabledFlats_01 | The Dakota | 72nd Street (south) | 62.6 x 62.6 x 55.5 | 2,234 |
+| GB_CurvedBalconyFlats_01 | 200 Central Park South | Central Park South (north); the curve, at Seventh Avenue, is on the left | 45.8 x 53.8 x 109.0 | 2,843 |
 | GB_LimestoneNeedle_01 | 220 Central Park South | Central Park South (north) | 23.5 x 62.7 x 291.5 | 2,828 |
-| GB_TwinGlassTowers_01 | Deutsche Bank Center, Columbus Circle | the circle (east) | 144.5 x 92.5 x 229.0 | 3,425 |
+| GB_TwinGlassTowers_01 | Deutsche Bank Center, Columbus Circle | the circle (east) | 144.5 x 92.5 x 229.0 | 3,387 |
 | GB_WhiteSteppedTower_01 | 120 Wall Street | South Street and the river (east) | 41.8 x 52.8 x 125.4 | 3,030 |
-| GB_CountingHouses_01 | Schermerhorn Row | Fulton Street (north) | 41.6 x 15.8 x 20.6 | 1,296 |
+| GB_CountingHouses_01 | Schermerhorn Row | Fulton Street (north) | 41.6 x 15.8 x 20.6 | 1,512 |
 | GB_ArtDecoGiant_01 | Empire State Building | 34th Street (north), the long side; Fifth Avenue is the left-hand end | 130.0 x 57.8 x 443.2 | 3,462 |
-| GB_ArtDecoSpire_01 | Chrysler Building | Lexington Avenue (west) | 61.8 x 56.8 x 319.0 | 3,489 |
+| GB_ArtDecoSpire_01 | Chrysler Building | Lexington Avenue (west) | 61.8 x 57.2 x 319.0 | 3,486 |
 | GB_FacetedTower_01 | Bank of America Tower | 42nd Street (south) | 74.5 x 60.9 x 365.8 | 2,152 |
 
 The box is the built model with ledges, doors and signs, so up to a metre or two more than the plan.

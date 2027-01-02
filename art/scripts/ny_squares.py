@@ -30,7 +30,8 @@ def sign_tower():
     front, right, back, left = low.sides
     front.wall(DARK, 0.0, step)
     for side, n in ((right, 9), (left, 9), (back, 4)):
-        dotted(side, GLASS_WALL, (0.0, step), columns(side, n, 0.86, 0.5), [(0.6, 5.2), *even(6.5, step - 1.5, 15, 0.8)])
+        dotted(side, GLASS_WALL, (0.0, step), columns(side, n, 0.86, 0.5), [(0.6, 5.2), *even(6.5, step - 1.5, 15, 0.8)],
+               doors=[(back.wide / 2, 4.0, 4.6)] if side is back else ())
     doorway(back, back.wide / 2, 4.0, 4.6, STEEL)
     cap(low, STEEL, step + 0.9)
     high = Block(p, [(-6.55, 4.0), (6.55, 4.0), (8.9, 21.2), (-8.9, 21.2)])   # the part by 42nd Street stands higher
@@ -45,9 +46,11 @@ def sign_tower():
     for tall, colour in ((4.0, AMBER), (15.0, CYAN), (9.0, GLOW_RED), (17.0, BRIGHT), (12.0, VIOLET), (15.0, WARM), (20.0, CYAN)):
         frame.sides[0].slab(colour, (0.3, 7.3), (z, z + tall - 0.5), 0.15)
         z += tall
-    lib.block(p, BLACK, (-1.6, -21.5, 0.0), (1.6, -19.0, 7.1))
-    lib.lathe(p, STEEL, [(top - 1.0, 0.45), (127.0, 0.2)], centre=(0.0, 12.0), n=6)
-    lib.lathe(p, BRIGHT, [(119.2, 0.3), (120.2, 1.5), (121.1, 1.85), (122.0, 1.5), (123.0, 0.3)], centre=(0.0, 12.0), n=8)
+    porch = Block(p, rect(4.4, 2.5, 0.0, -20.6))                              # the way in under the screens
+    porch.ring(BLACK, [(0.0, 0.0), (0.0, 7.1)])
+    doorway(porch.sides[0], 2.2, 3.6, 4.4, STEEL, out=0.15)
+    lib.lathe(p, STEEL, [(top - 1.0, 0.45), (127.0, 0.2)], centre=(0.0, 6.5), n=6)
+    lib.lathe(p, BRIGHT, [(119.2, 0.3), (120.2, 1.5), (121.1, 1.85), (122.0, 1.5), (123.0, 0.3)], centre=(0.0, 6.5), n=8)
     return p
 
 
@@ -66,6 +69,9 @@ def globe_tower():
             continue
         side.grid(trim, (0.0, base), columns(side, n, 0.66, 1.4), [(0.5, 5.0), (7.0, 17.6)], 0.6)
     shaft = tier(p, plan, (base, z), (13, 6, 0, 6), (wall, trim), storeys(base, 12, 4.0, 1.1, 2.2), share=0.46)
+    for across in columns(shaft.sides[2], 9, 0.4):                           # the back has windows where it clears the theater
+        for row in storeys(base, 12, 4.0, 1.1, 2.2)[7:]:
+            shaft.sides[2].pane(across, row, NEAR)
     shaft.ledge(trim, base - 0.4, 0.8, 0.5)
     cap(shaft, trim, z + 0.9)
     steps = ((53.0, 24.0, 76.0), (46.0, 22.0, 84.0), (39.0, 20.0, 92.0), (32.0, 18.0, 99.0), (25.0, 16.0, 106.0))
@@ -90,7 +96,7 @@ def globe_tower():
         dotted(side, wall, (0.0, 44.0), columns(side, n, 0.3) if n else (), [(6.0, 9.0), (36.0, 40.0)])
     cap(hall, trim, 44.9)
     sign = foot.sides[0]                                                     # the arched entrance and its marquee
-    arched(sign, DARK, wide / 2, 5.6, (0.0, 11.5), 0.35)
+    arched(sign, DARK, wide / 2, 5.6, (0.0, 11.5), FAR)
     sign.slab(trim, (wide / 2 - 6.6, wide / 2 - 5.6), (0.0, 12.0), 0.6)
     sign.slab(trim, (wide / 2 + 5.6, wide / 2 + 6.6), (0.0, 12.0), 0.6)
     sign.box(DARK, (wide / 2 - 6.0, wide / 2 + 6.0), (5.0, 7.0), 3.6)
@@ -154,9 +160,10 @@ def prow_tower():
     blue, green, top = "fabric_blue", "tile_green", 176.0
     foot = Block(p, rect(55.0, 57.0))
     for side, n in zip(foot.sides, (7, 7, 7, 7)):
-        striped(side, (GREY, DARK), (0.0, 18.0), n, [(0.9, 5.0), (7.0, 16.0)], share=0.78, depth=0.6, edge=1.0)
-    for a, b, colour in ((3.0, 24.0, CYAN), (31.0, 52.0, WARM)):             # lit screens over the shop windows
-        foot.sides[0].slab(colour, (a, b), (6.6, 16.6), 0.5)
+        rows = [(0.9, 5.0)] if side is foot.sides[0] else [(0.9, 5.0), (7.0, 16.0)]     # lit screens cover the front's upper windows
+        striped(side, (GREY, DARK), (0.0, 18.0), n, rows, share=0.78, depth=0.6, edge=1.0)
+    for a, b, colour in ((3.0, 24.0, CYAN), (31.0, 52.0, WARM)):
+        foot.sides[0].box(colour, (a, b), (6.6, 16.6), 0.5, -0.7)
     doorway(foot.sides[0], 27.5, 5.0, 5.0, STEEL)
     cap(foot, GREY, 18.9)
     body = Block(p, [(-12.0, -18.5), (-5.0, -18.5), (3.0, -27.0), (11.0, -18.5), (25.0, -18.5), (25.0, 24.0), (-12.0, 24.0)])
@@ -187,6 +194,16 @@ def prow_tower():
 
 # ===== The Flatiron corner ========================================================================================
 
+def canted(side, wall, across, up, out=0.7, flare=0.85, rim=0.25):
+    """A shallow bay on a wall: a flat face a little wider than its windows `across`, two slanting cheeks, and its floor and roof."""
+    (a, b), (low, high) = across, up
+    foot = [(a - flare, 0.0), (a - rim, out), (b + rim, out), (b + flare, 0.0)]
+    for (u, w), (u2, w2) in zip(foot, foot[1:]):
+        side.face(wall, [(u, low, w), (u2, low, w2), (u2, high, w2), (u, high, w)])
+    side.face(wall, [(u, high, w) for u, w in foot])
+    side.face(wall, [(u, low, w) for u, w in foot[::-1]])
+
+
 def flatiron_shaft(side, colours, up, cols):
     """Thirteen floors of paired piers and windows; on the two long sides three shallow bays stand out from the 7th floor to the 14th."""
     wall, spandrel = colours
@@ -199,7 +216,7 @@ def flatiron_shaft(side, colours, up, cols):
             side.pane(across, row, 0.85 if k in bay and first <= j < last else NEAR - 0.35)
     foot, head = rows[first][0] - 0.9, rows[last - 1][1] + 0.9
     for k in sorted(bay)[::2]:
-        side.slab(wall, (cols[k][0] - 0.7, cols[k + 1][1] + 0.7), (foot, head), 0.7)
+        canted(side, wall, (cols[k][0], cols[k + 1][1]), (foot, head))
 
 
 @piece("FlatironOffice")
@@ -287,7 +304,7 @@ def marble_clock_tower():
 def block_foot(side, wall, n, corner):
     """The street floors of the stepped block: a vaulted entrance between two piers in a cut corner, two rows of tall windows in a long side."""
     if corner:
-        arched(side, DARK, side.wide / 2, side.wide * 0.36, (0.0, 10.5), 0.3)
+        arched(side, DARK, side.wide / 2, side.wide * 0.36, (0.0, 10.5), FAR)
         side.slab(wall, (0.1, side.wide * 0.1), (0.0, 14.5), 0.5)
         side.slab(wall, (side.wide * 0.9, side.wide - 0.1), (0.0, 14.5), 0.5)
         return
@@ -311,7 +328,7 @@ def stepped_block():
         block = Block(p, plan(w, d, cut))
         for side in block.sides:
             cut_off = abs(side.n.x * side.n.y) > 0.1
-            n = corner if cut_off else 2 * {True: short, False: far}[side.wide < 60]
+            n = corner if cut_off else 2 * {True: far, False: short}[abs(side.n.x) > 0.5]
             first = z + (17.0 if not z else 1.2)
             dotted(side, wall, (max(0.0, z - 0.9), top - 0.9), columns(side, n, 0.5, 0.8), even(first, top - 2.0, round((top - first) / 7.4), 0.66))
             if not z:

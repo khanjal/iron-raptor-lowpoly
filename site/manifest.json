@@ -42069,7 +42069,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 2804,
+   "triangles": 2843,
    "size": [
     45.75,
     109.0,
@@ -42151,7 +42151,7 @@
    "triangles": 2234,
    "size": [
     62.6,
-    49.5,
+    55.5,
     62.6
    ],
    "glb": "models/GB_GabledFlats_01.glb",
@@ -42528,7 +42528,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 1296,
+   "triangles": 1512,
    "size": [
     41.6,
     20.6,
@@ -42686,7 +42686,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 2439,
+   "triangles": 2529,
    "size": [
     62.0,
     139.0,
@@ -42835,7 +42835,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 1998,
+   "triangles": 2022,
    "size": [
     60.566,
     141.0,
@@ -43228,11 +43228,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 3489,
+   "triangles": 3486,
    "size": [
     61.8,
     319.0,
-    56.75
+    57.25
    ],
    "glb": "models/GB_ArtDecoSpire_01.glb",
    "thumb": "thumbs/GB_ArtDecoSpire_01.png",
@@ -43459,7 +43459,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 2061,
+   "triangles": 2051,
    "size": [
     55.5,
     223.0,
@@ -43530,7 +43530,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 1052,
+   "triangles": 1058,
    "size": [
     18.575,
     127.0,
@@ -43600,7 +43600,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 3425,
+   "triangles": 3387,
    "size": [
     144.5,
     229.0,
