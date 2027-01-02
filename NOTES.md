@@ -1311,7 +1311,7 @@ Twenty far pieces for a park outside an office window (`art/scripts/park_play.py
 
 ## A parade, a film crew, a festival, a race, fireworks (2027-01-02)
 
-Eleven far pieces for rare events outside an office window (`art/scripts/street_events.py`, `tools/catalog_events.py`, brief `docs/assets/briefs/street-events.md`), at most 700 triangles each; the site goes to 2,715. Nobody is on or beside them: a game puts its own people at the whale's lines, the drums and the chairs. Nothing moves and nothing is launched; fireworks in the sky are for the game to draw. Checked with `tests/test_street_events.py` and looked at from the front, back and above in three.js. **Not checked:** in the game, at night, FBX.
+Eleven far pieces for rare events outside an office window (`art/scripts/street_events.py`, `tools/catalog_events.py`, brief `docs/assets/briefs/street-events.md`), at most 700 triangles each; the site goes to 2,833. Nobody is on or beside them: a game puts its own people at the whale's lines, the drums and the chairs. Nothing moves and nothing is launched; fireworks in the sky are for the game to draw. Checked with `tests/test_street_events.py` and looked at from the front, back and above in three.js. **Not checked:** in the game, at night, FBX.
 
 ## A 1950s office: 14 things and 11 to wear (2027-01-02)
 
@@ -1349,7 +1349,7 @@ The fifth set in `catalog_things.py`: `desk_explorer.py` (brief `docs/assets/bri
 
 ## World food and jewelry: 23 things and 21 to wear (2027-01-02)
 
-The sixth set in `catalog_things.py`: `desk_world.py` (brief `docs/assets/briefs/world-food.md`), and `worn_jewelry.py` (brief `worn.md`, "Jewelry and watches"). The site goes to 2,866. Pendants and brooches are made a quarter larger than life, or nobody sees them. **Not checked:** FBX, another engine; nobody from the countries the dishes come from has looked at them.
+The sixth set in `catalog_things.py`: `desk_world.py` (brief `docs/assets/briefs/world-food.md`), and `worn_jewelry.py` (brief `worn.md`, "Jewelry and watches"). The site goes to 2,915. Pendants and brooches are made a quarter larger than life, or nobody sees them. **Not checked:** FBX, another engine; nobody from the countries the dishes come from has looked at them.
 
 ## Things for a cat or a dog (2027-01-02)
 
@@ -1359,4 +1359,4 @@ Seven models (`art/scripts/pet_things.py`, `tools/catalog_pet_things.py`, brief 
 
 Two rigged pets (`art/scripts/companion_pets.py`, `tools/catalog_companions.py`, brief `docs/assets/briefs/companion-pets.md`, `tests/test_companion_pets.py`), asked for by Next Cube Over as pets that follow their owner; the site goes to 2,706. They use the aliens' rig (`alien_rig.py`, which can now key a clip that does not loop), not the quadrupeds' or the birds': the clips are worked out by maths and come with the ground speeds in `art/data/gaits.json`. `Fly` lifts the macaw 0.95 m by itself, so a game only has to play it. Not done: a perch, a folded-wing hop between the floor and the air.
 
-A tortoise joined them the same day (2,823 with what came in meanwhile). A real one walks at 0.15 m/s, which no owner waits for, so it lies on a skateboard: `Walk` paddles with its feet on the floor, `Roll` goes at 2.2 m/s with the feet up. Its wheels turn with the ground in `Walk`; in `Roll` they turn slower than the ground goes, 27 degrees a key, because a faster wheel seems to go backwards. The head goes in under the front of the shell, whose rim is arched there.
+A tortoise joined them the same day (2,871 with what came in meanwhile). A real one walks at 0.15 m/s, which no owner waits for, so it lies on a skateboard: `Walk` paddles with its feet on the floor, `Roll` goes at 2.2 m/s with the feet up. Its wheels turn with the ground in `Walk`; in `Roll` they turn slower than the ground goes, 27 degrees a key, because a faster wheel seems to go backwards. The head goes in under the front of the shell, whose rim is arched there.
