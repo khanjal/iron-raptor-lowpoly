@@ -1215,3 +1215,11 @@ Three characters for the office eras (`art/scripts/office_robots.py`, `tools/cat
 `tools/wear_points.py` measures them too, without what stands on their heads (that is a mesh to hide under a hat). Two numbers differ from people: the hat line is lower, because without hair a hat at a person's line came out far too small, and the face point goes as far forward as the lamps, so that glasses clear them. The ten people's rows did not change.
 
 Looked at: front, side and back, face, hips and knees close up, standing, walking and sitting, every wear point, and in the game with its body sliders at both ends. **Not checked:** the smooth style, FBX, or an engine other than three.js. Pack straps stand a little off their shoulders and cross the thin upper arms, a wide headphone band stands off the flat heads, and sitting, the fingertips sink 2 to 4 cm into the knee balls. They sit without the people's `soft_seat` shape, which is made for flesh and crushed their hips.
+
+## Streets and towers of Paris, London and Tokyo (2027-01-02)
+
+Twelve street pieces for 30 m and more, at most 500 triangles each (`art/scripts/streets_abroad.py`), and three towers for 300 m and more, at most 2,500 (`art/scripts/landmark_towers.py`; catalog `tools/catalog_abroad.py`, brief `docs/assets/briefs/streets-abroad.md`); the site goes to 2,292. They were asked for by the game whose windows look out on these cities. The towers follow the Eiffel Tower, the Elizabeth Tower and Tokyo Tower in size and outline, as the owner said real buildings are fine; no name, crest or brand is on any of the fifteen.
+
+Two ways to save triangles: a bus or a phone box is panelled in one plane, each color ending where the next begins, with one plate behind it against hairlines (`panelled`); the lattices are three-sided bars without ends (`bar`), whose ends are inside what they meet.
+
+Checked with `tests/test_streets_abroad.py` (sizes, which way they face, doors on the side of the city, holes, flicker, loose parts) and the vehicle, street and color tests, and looked at from all sides and in a street of each city in three.js. **Not checked:** in the game, at night, FBX, or another engine. The hour marks and hands of the clock lie 6 to 18 cm off the dial, so that they do not flicker from far off; from close beside the tower that shows.
