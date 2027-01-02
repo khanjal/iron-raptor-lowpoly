@@ -79526,6 +79526,168 @@
    ]
   },
   {
+   "id": "GD_DogLeashFar_01",
+   "name": "Dog leash, held, distant",
+   "type": "decor/pet/dog-leash",
+   "tags": [
+    "background",
+    "black",
+    "blue",
+    "city",
+    "distant",
+    "dog",
+    "green",
+    "lead",
+    "leash",
+    "lod",
+    "new",
+    "people",
+    "pet",
+    "red",
+    "street",
+    "teal",
+    "walk",
+    "webbing"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 62,
+   "size": [
+    0.015,
+    0.339,
+    1.29
+   ],
+   "glb": "models/GD_DogLeashFar_01.glb",
+   "thumb": "thumbs/GD_DogLeashFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GD_DogLeash_01"
+   ],
+   "paintable": [
+    {
+     "part": "Webbing",
+     "swatch": 13,
+     "hex": "#B8443B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "13": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "13": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "13": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "13": "#5FA5A0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_DogLeash_01",
+   "name": "Dog leash, held",
+   "type": "decor/pet/dog-leash",
+   "tags": [
+    "black",
+    "blue",
+    "city",
+    "dog",
+    "green",
+    "lead",
+    "leash",
+    "new",
+    "people",
+    "pet",
+    "red",
+    "street",
+    "teal",
+    "walk",
+    "webbing"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 240,
+   "size": [
+    0.024,
+    0.34,
+    1.285
+   ],
+   "glb": "models/GD_DogLeash_01.glb",
+   "thumb": "thumbs/GD_DogLeash_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GD_DogLeashFar_01"
+   ],
+   "interactions": "models/GD_DogLeash_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Webbing",
+     "swatch": 13,
+     "hex": "#B8443B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "13": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "13": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "13": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "13": "#5FA5A0"
+     }
+    }
+   ]
+  },
+  {
    "id": "GD_FishBowl_01",
    "name": "Fish bowl",
    "type": "decor/pet/fish-bowl",
@@ -221170,6 +221332,566 @@
    ]
   },
   {
+   "id": "GV_CityBikeFar_01",
+   "name": "City bike, distant",
+   "type": "vehicles/cycle/bicycle",
+   "tags": [
+    "background",
+    "basket",
+    "bicycle",
+    "bike",
+    "black",
+    "blue",
+    "city",
+    "commuter",
+    "cycle",
+    "distant",
+    "lod",
+    "new",
+    "pedal",
+    "people",
+    "red",
+    "street",
+    "teal",
+    "two-wheeler",
+    "white",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 147,
+   "size": [
+    0.644,
+    1.068,
+    1.826
+   ],
+   "glb": "models/GV_CityBikeFar_01.glb",
+   "thumb": "thumbs/GV_CityBikeFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_CityBike_01"
+   ],
+   "paintable": [
+    {
+     "part": "Frame",
+     "swatch": 89,
+     "hex": "#5FA5A0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "89": "#B8443B"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "89": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "89": "#1B1B1E"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "89": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "89": "#E0B83A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_CityBike_01",
+   "name": "City bike",
+   "type": "vehicles/cycle/bicycle",
+   "tags": [
+    "basket",
+    "bicycle",
+    "bike",
+    "black",
+    "blue",
+    "city",
+    "commuter",
+    "cycle",
+    "new",
+    "pedal",
+    "people",
+    "red",
+    "street",
+    "teal",
+    "two-wheeler",
+    "white",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1496,
+   "size": [
+    0.65,
+    1.084,
+    1.826
+   ],
+   "glb": "models/GV_CityBike_01.glb",
+   "thumb": "thumbs/GV_CityBike_01.png",
+   "parts": {
+    "Steering": {
+     "kind": "hinge",
+     "axis": [
+      0.0,
+      0.93969262,
+      -0.34202014
+     ],
+     "pivot": [
+      0.0,
+      0.915,
+      0.281
+     ],
+     "limit": 40.0,
+     "rest": 0.0,
+     "label": "Steering",
+     "short": "Steering",
+     "group": "Other"
+    },
+    "Wheel_Front": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.35,
+      0.545
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front wheel",
+     "short": "Front",
+     "group": "Wheels"
+    },
+    "Wheel_Rear": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.35,
+      -0.545
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear wheel",
+     "short": "Rear",
+     "group": "Wheels"
+    },
+    "Crank": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.29,
+      -0.079
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Crank",
+     "short": "Crank",
+     "group": "Other"
+    },
+    "Pedal_L": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.145,
+      0.29,
+      0.086
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Left pedal",
+     "short": "Left pedal",
+     "group": "Other"
+    },
+    "Pedal_R": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.145,
+      0.29,
+      -0.244
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Right pedal",
+     "short": "Right pedal",
+     "group": "Other"
+    },
+    "Kickstand": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.066,
+      0.338,
+      -0.49
+     ],
+     "limit": -98.0,
+     "rest": 0.0,
+     "label": "Kickstand",
+     "short": "Kickstand",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GV_CityBikeFar_01"
+   ],
+   "interactions": "models/GV_CityBike_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Frame",
+     "swatch": 89,
+     "hex": "#5FA5A0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "89": "#B8443B"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "89": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "89": "#1B1B1E"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "89": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "89": "#E0B83A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_EScooterFar_01",
+   "name": "Electric kick scooter, distant",
+   "type": "vehicles/cycle/e-scooter",
+   "tags": [
+    "background",
+    "battery",
+    "black",
+    "city",
+    "commuter",
+    "distant",
+    "electric",
+    "green",
+    "kick",
+    "lod",
+    "new",
+    "orange",
+    "people",
+    "scooter",
+    "stand-up",
+    "street",
+    "teal",
+    "two-wheeler",
+    "white",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 110,
+   "size": [
+    0.56,
+    1.197,
+    1.2
+   ],
+   "glb": "models/GV_EScooterFar_01.glb",
+   "thumb": "thumbs/GV_EScooterFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_EScooter_01"
+   ],
+   "paintable": [
+    {
+     "part": "Deck and stem",
+     "swatch": 124,
+     "hex": "#D9702A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "124": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "124": "#5FA5A0"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "124": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "124": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "124": "#E0B83A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_EScooter_01",
+   "name": "Electric kick scooter",
+   "type": "vehicles/cycle/e-scooter",
+   "tags": [
+    "battery",
+    "black",
+    "city",
+    "commuter",
+    "electric",
+    "green",
+    "kick",
+    "new",
+    "orange",
+    "people",
+    "scooter",
+    "stand-up",
+    "street",
+    "teal",
+    "two-wheeler",
+    "white",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 916,
+   "size": [
+    0.569,
+    1.206,
+    1.237
+   ],
+   "glb": "models/GV_EScooter_01.glb",
+   "thumb": "thumbs/GV_EScooter_01.png",
+   "parts": {
+    "Steering": {
+     "kind": "hinge",
+     "axis": [
+      0.0,
+      0.97437006,
+      -0.22495105
+     ],
+     "pivot": [
+      0.0,
+      0.33,
+      0.433
+     ],
+     "limit": 45.0,
+     "rest": 0.0,
+     "label": "Steering",
+     "short": "Steering",
+     "group": "Other"
+    },
+    "Wheel_Front": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.127,
+      0.473
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front wheel",
+     "short": "Front",
+     "group": "Wheels"
+    },
+    "Wheel_Rear": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.127,
+      -0.473
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear wheel",
+     "short": "Rear",
+     "group": "Wheels"
+    },
+    "Kickstand": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.07,
+      0.106,
+      0.17
+     ],
+     "limit": -80.0,
+     "rest": 0.0,
+     "label": "Kickstand",
+     "short": "Kickstand",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GV_EScooterFar_01"
+   ],
+   "interactions": "models/GV_EScooter_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Deck and stem",
+     "swatch": 124,
+     "hex": "#D9702A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "124": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "124": "#5FA5A0"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "124": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "124": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "124": "#E0B83A"
+     }
+    }
+   ]
+  },
+  {
    "id": "GV_PickupFar_01",
    "name": "Pickup, distant",
    "type": "vehicles/farm/pickup",
@@ -221703,6 +222425,1076 @@
    ],
    "aliases": [
     "GV_Tractor_Green_01"
+   ]
+  },
+  {
+   "id": "GV_MobilityScooterFar_01",
+   "name": "Mobility scooter, distant",
+   "type": "vehicles/mobility/mobility-scooter",
+   "tags": [
+    "accessibility",
+    "background",
+    "black",
+    "blue",
+    "city",
+    "distant",
+    "elderly",
+    "electric",
+    "green",
+    "lod",
+    "new",
+    "people",
+    "red",
+    "scooter",
+    "seat",
+    "senior",
+    "street",
+    "three-wheeler",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 150,
+   "size": [
+    0.522,
+    1.07,
+    1.175
+   ],
+   "glb": "models/GV_MobilityScooterFar_01.glb",
+   "thumb": "thumbs/GV_MobilityScooterFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_MobilityScooter_01"
+   ],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 13,
+     "hex": "#B8443B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "13": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "13": "#3F7D3A"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "13": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "13": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_MobilityScooter_01",
+   "name": "Mobility scooter",
+   "type": "vehicles/mobility/mobility-scooter",
+   "tags": [
+    "accessibility",
+    "black",
+    "blue",
+    "city",
+    "elderly",
+    "electric",
+    "green",
+    "new",
+    "people",
+    "red",
+    "scooter",
+    "seat",
+    "senior",
+    "street",
+    "three-wheeler",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1372,
+   "size": [
+    0.578,
+    1.09,
+    1.196
+   ],
+   "glb": "models/GV_MobilityScooter_01.glb",
+   "thumb": "thumbs/GV_MobilityScooter_01.png",
+   "parts": {
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.222,
+      0.127,
+      -0.345
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear left wheel",
+     "short": "Rear left",
+     "group": "Wheels"
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.222,
+      0.127,
+      -0.345
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear right wheel",
+     "short": "Rear right",
+     "group": "Wheels"
+    },
+    "Steering": {
+     "kind": "hinge",
+     "axis": [
+      0.0,
+      0.97029573,
+      -0.2419219
+     ],
+     "pivot": [
+      0.0,
+      0.335,
+      0.4
+     ],
+     "limit": 35.0,
+     "rest": 0.0,
+     "label": "Steering",
+     "short": "Steering",
+     "group": "Other"
+    },
+    "Wheel_Front": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.127,
+      0.44
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front wheel",
+     "short": "Front",
+     "group": "Wheels"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GV_MobilityScooterFar_01"
+   ],
+   "interactions": "models/GV_MobilityScooter_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 13,
+     "hex": "#B8443B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "13": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "13": "#3F7D3A"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "13": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "13": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_RollatorFar_01",
+   "name": "Rolling walker, distant",
+   "type": "vehicles/mobility/rollator",
+   "tags": [
+    "accessibility",
+    "background",
+    "black",
+    "blue",
+    "brakes",
+    "city",
+    "distant",
+    "elderly",
+    "green",
+    "lod",
+    "medical",
+    "new",
+    "people",
+    "red",
+    "rollator",
+    "seat",
+    "senior",
+    "street",
+    "walker",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 150,
+   "size": [
+    0.55,
+    0.887,
+    0.622
+   ],
+   "glb": "models/GV_RollatorFar_01.glb",
+   "thumb": "thumbs/GV_RollatorFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_Rollator_01"
+   ],
+   "paintable": [
+    {
+     "part": "Frame",
+     "swatch": 39,
+     "hex": "#3F7D3A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "39": "#B8443B"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "39": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "39": "#1B1B1E"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "39": "#E6E2D6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_Rollator_01",
+   "name": "Rolling walker",
+   "type": "vehicles/mobility/rollator",
+   "tags": [
+    "accessibility",
+    "black",
+    "blue",
+    "brakes",
+    "city",
+    "elderly",
+    "green",
+    "medical",
+    "new",
+    "people",
+    "red",
+    "rollator",
+    "seat",
+    "senior",
+    "street",
+    "walker",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1136,
+   "size": [
+    0.564,
+    0.886,
+    0.627
+   ],
+   "glb": "models/GV_Rollator_01.glb",
+   "thumb": "thumbs/GV_Rollator_01.png",
+   "parts": {
+    "Caster_L": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.25,
+      0.222,
+      0.24
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Left caster",
+     "short": "Left caster",
+     "group": "Other"
+    },
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.25,
+      0.095,
+      0.21
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front left wheel",
+     "short": "Front left",
+     "group": "Wheels"
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.25,
+      0.095,
+      -0.222
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear left wheel",
+     "short": "Rear left",
+     "group": "Wheels"
+    },
+    "Caster_R": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.25,
+      0.222,
+      0.24
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Right caster",
+     "short": "Right caster",
+     "group": "Other"
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.25,
+      0.095,
+      0.21
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front right wheel",
+     "short": "Front right",
+     "group": "Wheels"
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.25,
+      0.095,
+      -0.222
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear right wheel",
+     "short": "Rear right",
+     "group": "Wheels"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GV_RollatorFar_01"
+   ],
+   "interactions": "models/GV_Rollator_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Frame",
+     "swatch": 39,
+     "hex": "#3F7D3A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "39": "#B8443B"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "39": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "39": "#1B1B1E"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "39": "#E6E2D6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_StrollerFar_01",
+   "name": "Baby stroller, distant",
+   "type": "vehicles/mobility/stroller",
+   "tags": [
+    "baby",
+    "background",
+    "black",
+    "buggy",
+    "child",
+    "city",
+    "distant",
+    "family",
+    "lod",
+    "navy",
+    "new",
+    "parent",
+    "people",
+    "pink",
+    "pushchair",
+    "red",
+    "street",
+    "stroller",
+    "teal",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 148,
+   "size": [
+    0.58,
+    1.064,
+    0.969
+   ],
+   "glb": "models/GV_StrollerFar_01.glb",
+   "thumb": "thumbs/GV_StrollerFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_Stroller_01"
+   ],
+   "paintable": [
+    {
+     "part": "Canopy and sides",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Navy",
+     "hex": "#2B3A55",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "20": "#B8443B"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "20": "#5FA5A0"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#D9A0A8",
+     "swap": {
+      "20": "#D9A0A8"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "20": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "20": "#E0B83A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_Stroller_01",
+   "name": "Baby stroller",
+   "type": "vehicles/mobility/stroller",
+   "tags": [
+    "baby",
+    "black",
+    "buggy",
+    "child",
+    "city",
+    "family",
+    "navy",
+    "new",
+    "parent",
+    "people",
+    "pink",
+    "pushchair",
+    "red",
+    "street",
+    "stroller",
+    "teal",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1110,
+   "size": [
+    0.572,
+    1.074,
+    0.982
+   ],
+   "glb": "models/GV_Stroller_01.glb",
+   "thumb": "thumbs/GV_Stroller_01.png",
+   "parts": {
+    "Caster_L": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.215,
+      0.204,
+      0.395
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Left caster",
+     "short": "Left caster",
+     "group": "Other"
+    },
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.215,
+      0.09,
+      0.355
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front left wheel",
+     "short": "Front left",
+     "group": "Wheels"
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.266,
+      0.127,
+      -0.335
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear left wheel",
+     "short": "Rear left",
+     "group": "Wheels"
+    },
+    "Caster_R": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.215,
+      0.204,
+      0.395
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Right caster",
+     "short": "Right caster",
+     "group": "Other"
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.215,
+      0.09,
+      0.355
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front right wheel",
+     "short": "Front right",
+     "group": "Wheels"
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.266,
+      0.127,
+      -0.335
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear right wheel",
+     "short": "Rear right",
+     "group": "Wheels"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GV_StrollerFar_01"
+   ],
+   "interactions": "models/GV_Stroller_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Canopy and sides",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Navy",
+     "hex": "#2B3A55",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "20": "#B8443B"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "20": "#5FA5A0"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#D9A0A8",
+     "swap": {
+      "20": "#D9A0A8"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "20": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "20": "#E0B83A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_WheelchairFar_01",
+   "name": "Wheelchair, distant",
+   "type": "vehicles/mobility/wheelchair",
+   "tags": [
+    "accessibility",
+    "background",
+    "black",
+    "blue",
+    "chair",
+    "city",
+    "distant",
+    "folding",
+    "green",
+    "lod",
+    "medical",
+    "new",
+    "people",
+    "red",
+    "street",
+    "wheels",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 148,
+   "size": [
+    0.608,
+    0.905,
+    1.032
+   ],
+   "glb": "models/GV_WheelchairFar_01.glb",
+   "thumb": "thumbs/GV_WheelchairFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_Wheelchair_01"
+   ],
+   "paintable": [
+    {
+     "part": "Frame",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "40": "#B8443B"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "40": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "40": "#3F7D3A"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "40": "#E6E2D6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_Wheelchair_01",
+   "name": "Wheelchair",
+   "type": "vehicles/mobility/wheelchair",
+   "tags": [
+    "accessibility",
+    "black",
+    "blue",
+    "chair",
+    "city",
+    "folding",
+    "green",
+    "medical",
+    "new",
+    "people",
+    "red",
+    "street",
+    "wheels",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1500,
+   "size": [
+    0.639,
+    0.931,
+    1.065
+   ],
+   "glb": "models/GV_Wheelchair_01.glb",
+   "thumb": "thumbs/GV_Wheelchair_01.png",
+   "parts": {
+    "Caster_L": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.226,
+      0.228,
+      0.262
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Left caster",
+     "short": "Left caster",
+     "group": "Other"
+    },
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.226,
+      0.098,
+      0.228
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front left wheel",
+     "short": "Front left",
+     "group": "Wheels"
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.277,
+      0.305,
+      -0.215
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear left wheel",
+     "short": "Rear left",
+     "group": "Wheels"
+    },
+    "Caster_R": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.226,
+      0.228,
+      0.262
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Right caster",
+     "short": "Right caster",
+     "group": "Other"
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.226,
+      0.098,
+      0.228
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front right wheel",
+     "short": "Front right",
+     "group": "Wheels"
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.277,
+      0.305,
+      -0.215
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear right wheel",
+     "short": "Rear right",
+     "group": "Wheels"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GV_WheelchairFar_01"
+   ],
+   "interactions": "models/GV_Wheelchair_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Frame",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "40": "#B8443B"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "40": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "40": "#3F7D3A"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "40": "#E6E2D6"
+     }
+    }
    ]
   },
   {

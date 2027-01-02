@@ -1,0 +1,156 @@
+{
+ "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
+ "id": "GV_CityBike_01",
+ "space": "blender",
+ "parts": {
+  "Steering": {
+   "kind": "hinge",
+   "axis": [
+    0.0,
+    0.34202014,
+    0.93969262
+   ],
+   "pivot": [
+    0.0,
+    -0.281,
+    0.915
+   ],
+   "limit": 40.0,
+   "rest": 0.0
+  },
+  "Wheel_Front": {
+   "kind": "spin",
+   "axis": "x",
+   "pivot": [
+    0.0,
+    -0.545,
+    0.35
+   ],
+   "limit": 360.0,
+   "rest": 0.0
+  },
+  "Wheel_Rear": {
+   "kind": "spin",
+   "axis": "x",
+   "pivot": [
+    0.0,
+    0.545,
+    0.35
+   ],
+   "limit": 360.0,
+   "rest": 0.0
+  },
+  "Crank": {
+   "kind": "spin",
+   "axis": "x",
+   "pivot": [
+    0.0,
+    0.079,
+    0.29
+   ],
+   "limit": 360.0,
+   "rest": 0.0
+  },
+  "Pedal_L": {
+   "kind": "spin",
+   "axis": "x",
+   "pivot": [
+    0.145,
+    -0.086,
+    0.29
+   ],
+   "limit": 360.0,
+   "rest": 0.0
+  },
+  "Pedal_R": {
+   "kind": "spin",
+   "axis": "x",
+   "pivot": [
+    -0.145,
+    0.244,
+    0.29
+   ],
+   "limit": 360.0,
+   "rest": 0.0
+  },
+  "Kickstand": {
+   "kind": "hinge",
+   "axis": "x",
+   "pivot": [
+    0.066,
+    0.49,
+    0.338
+   ],
+   "limit": -98.0,
+   "rest": 0.0
+  }
+ },
+ "slots": {
+  "Foot_L": {
+   "position": [
+    0.145,
+    -0.086,
+    0.302
+   ],
+   "size": [
+    0.11,
+    0.28,
+    0.1
+   ],
+   "part": "Pedal_L"
+  },
+  "Hand_L": {
+   "position": [
+    0.262,
+    -0.092,
+    1.061
+   ],
+   "size": [
+    0.1,
+    0.1,
+    0.1
+   ],
+   "part": "Steering"
+  },
+  "Foot_R": {
+   "position": [
+    -0.145,
+    0.244,
+    0.302
+   ],
+   "size": [
+    0.11,
+    0.28,
+    0.1
+   ],
+   "part": "Pedal_R"
+  },
+  "Hand_R": {
+   "position": [
+    -0.262,
+    -0.092,
+    1.061
+   ],
+   "size": [
+    0.1,
+    0.1,
+    0.1
+   ],
+   "part": "Steering"
+  },
+  "Seat_1": {
+   "position": [
+    0.0,
+    0.315,
+    1.002
+   ],
+   "size": [
+    0.4,
+    0.4,
+    0.9
+   ],
+   "part": null,
+   "facing": 0
+  }
+ }
+}
