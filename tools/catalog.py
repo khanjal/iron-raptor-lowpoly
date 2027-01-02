@@ -2268,3 +2268,11 @@ BUILD.update(catalog_eras.BUILD_ERAS)
 PAINTS.update(catalog_eras.PAINTS_ERAS)
 for _id, _r in catalog_eras.ASSETS_ERAS.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
+# ===== Buildings of a city street (tools/catalog_buildings.py) ========================================================
+import catalog_buildings  # noqa: E402
+
+BUILD.update(catalog_buildings.BUILD_BUILDINGS)
+PAINTS.update(catalog_buildings.PAINTS_BUILDINGS)
+for _id, _r in catalog_buildings.ASSETS_BUILDINGS.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
