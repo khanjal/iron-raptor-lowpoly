@@ -1265,3 +1265,7 @@ Eleven buildings that stand for real ones at five corners of Chicago (`art/scrip
 Asked for by the office game, whose floors can be in the style of the 1950s. `desk_fifties.py` (group `desk_fifties`, `tools/catalog_things.py`, brief `docs/assets/briefs/fifties-things.md`): typewriter, rotary card file, adding machine, tape recorder, pen and ink, blotter, alarm clock, coffee pot, press camera, handbag, hatbox, record, milkshake and a sunburst wall clock. `worn_fifties.py` (group `worn_fifties`, `tools/catalog_worn.py`, brief `worn.md`, "The 1950s"): three hats, a hair scarf, two pairs of glasses, a silk scarf, a bolo tie, a carnation, pens in a pocket and a charm bracelet. The site goes to 2,424. `catalog_things.py` is meant to take more sets like this one.
 
 The clocks' hands are paint and do not run. **Not checked:** FBX, another engine, the typewriter's carriage, the reels, the crank and the card wheel moving in an engine.
+
+## The gym and the game room of an office (2027-01-02)
+
+Eight models for the shared rooms of an office (`art/scripts/commons_room.py`, `tools/catalog_commons.py`, brief `docs/assets/briefs/commons-room.md`); the site goes to 2,407. A game moves the parts: the bike's crank with its pedals and flywheel, the marks on the treadmill's belt, which slide by their own distance and start again, and the bats and balls of the two tables. **Not checked:** on a phone, or in a game engine other than three.js.
