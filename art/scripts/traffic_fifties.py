@@ -23,14 +23,14 @@ TAIL = [(1.75, 1.0, 1.02, 0), (2.42, 0.97, 1.02, 0.04), (2.58, 0.90, 0.96, 0.12)
 AXLES = (-1.66, 1.34)
 
 
-def _bright_line(p, plan):
+def bright_line(p, plan):
     """A bright strip along each side, at the waist."""
     ys = [plan.rows[1][0], *(row[0] for row in plan.rows[2:-2]), plan.rows[-2][0]]
     for s in SIDES:
         sweep(p, CHROME, [(s * (half_at(plan, y) + 0.004), y, plan.waist) for y in ys], 0.017, n=4)
 
 
-def _big_car(colour, roof, cab, **more):
+def big_car(colour, roof, cab, **more):
     return Plan(1.96, 0.24, 0.80, [*LONG, *more.pop("middle", []), *TAIL], cab, 0.99, AXLES, 0.355, colour, roof, front=((0.72, 0.78, 0.22, 0.20),), rear=((0.78, 0.80, 0.16, 0.16),),
                 grille=(0.70, 1.02, 0.20, CHROME), bumper=(0.47, 0.50, 0.15, CHROME), mirror=(-0.72, 1.02), plates=(0.47, 0.68), lean=0.22, **FIFTIES, **more)
 
@@ -38,11 +38,11 @@ def _big_car(colour, roof, cab, **more):
 @pair(PIECES, "Hardtop50s", "GV_Hardtop_Fifties")
 def hardtop(p, far):
     """A two-door without a post between its side windows: pink under a cream roof, wrapped screens."""
-    plan = _big_car(PINK, CREAM, [(-1.02, 1.05, SCREEN), (-0.66, 1.42, WINDOW), (-0.10, 1.50, WINDOW), (0.72, 1.50, PILLAR), (0.98, 1.46, SCREEN), (1.42, 1.05, END)],
+    plan = big_car(PINK, CREAM, [(-1.02, 1.05, SCREEN), (-0.66, 1.42, WINDOW), (-0.10, 1.50, WINDOW), (0.72, 1.50, PILLAR), (0.98, 1.46, SCREEN), (1.42, 1.05, END)],
                     doors=(-0.86, 0.66), handles=((0.50, 0.93),))
     vehicle(p, far, plan)
     if not far:
-        _bright_line(p, plan)
+        bright_line(p, plan)
         sweep(p, CHROME, [(0, -2.46, 0.97), (0, -2.24, 1.03), (0, -1.10, 1.055)], [0.014, 0.024, 0.012], n=4)
     return p
 
@@ -54,7 +54,7 @@ SEATS = ((-0.16, 0.50), (0.78, 0.50))           # (y of the back rest's foot, he
 def convertible(p, far):
     """A two-door with its top down: two benches in an open cabin, a wrapped screen, the folded top behind."""
     well = [(-0.94, 1.0, 1.03, 0, 0.40), (1.12, 1.0, 1.02, 0, 0.40), (1.13, 1.0, 1.02, 0)]
-    plan = _big_car(RED, WHITE, [], middle=well, doors=(-0.86, 0.66), handles=((0.50, 0.93),))
+    plan = big_car(RED, WHITE, [], middle=well, doors=(-0.86, 0.66), handles=((0.50, 0.93),))
     plan.mirror = ()
     vehicle(p, far, plan)
     for y, z in SEATS:
@@ -73,7 +73,7 @@ def convertible(p, far):
     sweep(p, BLACK, [(0.38 + 0.19 * cos(2 * pi * k / 10), -0.60 + 0.07 * sin(2 * pi * k / 10), 0.90 + 0.18 * sin(2 * pi * k / 10)) for k in range(10)], 0.014, n=4, closed=True)
     rod(p, BLACK, (0.38, -0.84, 0.86), (0.38, -0.60, 0.90), 0.022, n=5)
     rod(p, BLACK, (0.20, -0.60, 0.90), (0.56, -0.60, 0.90), 0.012, n=4)
-    _bright_line(p, plan)
+    bright_line(p, plan)
     for k, (x, (y, z)) in enumerate([(x, seat) for seat in SEATS for x in (0.38, -0.38)], 1):                            # the driver sits on the left
         p.slot(f"Seat_{k}", (x, y - 0.16, z + 0.08), (0.45, 0.45, 0.9))
     return p
@@ -141,7 +141,7 @@ def milk_truck(p, far):
     return p
 
 
-def _truck(colour, y, length_back, **more):
+def truck(colour, y, length_back, **more):
     """The cab of a medium truck with its hood, ending at `y`; the rear axle at `length_back`."""
     rows = [(y - 2.68, 0.80, 1.16, 0.12), (y - 2.48, 0.92, 1.30, 0.03), (y - 1.55, 1.0, 1.38, 0), (y - 0.10, 1.0, 1.38, 0), (y, 0.97, 1.36, 0.02)]
     cab = [(y - 1.36, 1.42, SCREEN), (y - 1.06, 1.98, WINDOW), (y - 0.40, 2.15, PILLAR), (y - 0.08, 2.10, END)]
@@ -153,7 +153,7 @@ def _truck(colour, y, length_back, **more):
 @pair(PIECES, "BoxTruck50s", "GV_BoxTruck_Fifties")
 def box_truck(p, far):
     """A moving truck: a round cab before a tall box with rounded corners and a stripe."""
-    plan = _truck(GREEN, -0.95, 2.10, tail=3.66)
+    plan = truck(GREEN, -0.95, 2.10, tail=3.66)
     vehicle(p, far, plan)
     frame_rails(p, -1.10, 3.60, 1.04)
     block(p, CREAM, (-1.10, -0.80, 1.02), (1.10, 3.70, 3.02), cut=0.0 if far else 0.08)
@@ -182,7 +182,7 @@ def _stakes(p, far):
 @pair(PIECES, "StakeTruck50s", "GV_StakeTruck_Fifties")
 def stake_truck(p, far):
     """A flatbed with a fence of wooden stakes round its load of crates."""
-    plan = _truck(RED, -0.65, 1.90, tail=3.22)
+    plan = truck(RED, -0.65, 1.90, tail=3.22)
     vehicle(p, far, plan)
     frame_rails(p, -0.80, 3.20, 1.04)
     block(p, WOOD, (-1.08, -0.50, 1.02), (1.08, 3.28, 1.14))

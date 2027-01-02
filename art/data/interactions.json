@@ -89550,6 +89550,1461 @@
     }
    },
    "slots": {}
+  },
+  "GO_Typewriter_01": {
+   "parts": {
+    "Carriage": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.072,
+      0.12
+     ],
+     "limit": 0.09,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GO_CardWheel_01": {
+   "parts": {
+    "Cards": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.0,
+      0.072
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GO_AddingMachine_01": {
+   "parts": {
+    "Crank": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.095,
+      0.04,
+      0.085
+     ],
+     "limit": 70,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GD_TapeRecorder_01": {
+   "parts": {
+    "Reel_L": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      -0.072,
+      0.036,
+      0.094
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Reel_R": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.072,
+      0.036,
+      0.094
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GH_PingPong_01": {
+   "parts": {
+    "PaddleL": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      -1.02,
+      -0.38,
+      0.7712
+     ],
+     "limit": 0.1,
+     "rest": 0.0
+    },
+    "PaddleR": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      1.02,
+      0.38,
+      0.7712
+     ],
+     "limit": 0.1,
+     "rest": 0.0
+    },
+    "Ball": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      -0.62,
+      -0.1,
+      0.78
+     ],
+     "limit": 0.1,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Player_1": {
+     "position": [
+      -1.75,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.5,
+      0.6,
+      1.8
+     ],
+     "part": null
+    },
+    "Player_2": {
+     "position": [
+      1.75,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.5,
+      0.6,
+      1.8
+     ],
+     "part": null
+    }
+   }
+  },
+  "GH_PoolTable_01": {
+   "parts": {
+    "Ball0": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      -0.56,
+      0.0,
+      0.7936
+     ],
+     "limit": 0.1,
+     "rest": 0.0
+    },
+    "Ball1": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.56,
+      0.0,
+      0.7936
+     ],
+     "limit": 0.1,
+     "rest": 0.0
+    },
+    "Ball2": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.6101,
+      0.0289,
+      0.7936
+     ],
+     "limit": 0.1,
+     "rest": 0.0
+    },
+    "Ball3": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.6601,
+      0.0578,
+      0.7936
+     ],
+     "limit": 0.1,
+     "rest": 0.0
+    },
+    "Ball4": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.7102,
+      0.0867,
+      0.7936
+     ],
+     "limit": 0.1,
+     "rest": 0.0
+    },
+    "Ball5": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.7602,
+      -0.1156,
+      0.7936
+     ],
+     "limit": 0.1,
+     "rest": 0.0
+    },
+    "Ball6": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.7602,
+      0.0578,
+      0.7936
+     ],
+     "limit": 0.1,
+     "rest": 0.0
+    },
+    "Ball7": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.7102,
+      -0.0289,
+      0.7936
+     ],
+     "limit": 0.1,
+     "rest": 0.0
+    },
+    "Ball8": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.6601,
+      0.0,
+      0.7936
+     ],
+     "limit": 0.1,
+     "rest": 0.0
+    },
+    "Ball9": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.6101,
+      -0.0289,
+      0.7936
+     ],
+     "limit": 0.1,
+     "rest": 0.0
+    },
+    "Ball10": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.6601,
+      -0.0578,
+      0.7936
+     ],
+     "limit": 0.1,
+     "rest": 0.0
+    },
+    "Ball11": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.7102,
+      -0.0867,
+      0.7936
+     ],
+     "limit": 0.1,
+     "rest": 0.0
+    },
+    "Ball12": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.7602,
+      0.1156,
+      0.7936
+     ],
+     "limit": 0.1,
+     "rest": 0.0
+    },
+    "Ball13": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.7602,
+      -0.0578,
+      0.7936
+     ],
+     "limit": 0.1,
+     "rest": 0.0
+    },
+    "Ball14": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.7102,
+      0.0289,
+      0.7936
+     ],
+     "limit": 0.1,
+     "rest": 0.0
+    },
+    "Ball15": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.7602,
+      0.0,
+      0.7936
+     ],
+     "limit": 0.1,
+     "rest": 0.0
+    },
+    "Cue": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      -0.72,
+      -0.678,
+      0.8205
+     ],
+     "limit": 0.2,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GS_DeskBike_01": {
+   "parts": {
+    "Flywheel": {
+     "kind": "spin",
+     "axis": [
+      -1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.3,
+      0.33
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Crank": {
+     "kind": "spin",
+     "axis": [
+      -1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      -0.02,
+      0.33
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "PedalR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.092,
+      0.145,
+      0.33
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "PedalL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -0.092,
+      -0.185,
+      0.33
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GS_DeskTreadmill_01": {
+   "parts": {
+    "Belt": {
+     "kind": "slide",
+     "axis": "y",
+     "pivot": [
+      0.0,
+      0.0,
+      0.15
+     ],
+     "limit": -0.2,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GD_Aquarium_01": {
+   "parts": {
+    "Fish1": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.07,
+      -0.03,
+      0.165
+     ],
+     "limit": 20,
+     "rest": 0.0
+    },
+    "Fish2": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.01,
+      -0.012,
+      0.185
+     ],
+     "limit": 20,
+     "rest": 0.0
+    },
+    "Fish3": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.02,
+      -0.04,
+      0.148
+     ],
+     "limit": 20,
+     "rest": 0.0
+    },
+    "Fish4": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.085,
+      0.0,
+      0.118
+     ],
+     "limit": 20,
+     "rest": 0.0
+    },
+    "Fish5": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.115,
+      0.004,
+      0.105
+     ],
+     "limit": 20,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GD_BettaTank_01": {
+   "parts": {
+    "Body": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      -0.018,
+      0.12
+     ],
+     "limit": 20,
+     "rest": 0.0
+    },
+    "Tail": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.022,
+      -0.018,
+      0.12
+     ],
+     "limit": 35,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GD_BoxTurtleTank_01": {
+   "parts": {
+    "Body": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      -0.04,
+      -0.022,
+      0.044
+     ],
+     "limit": 0.02,
+     "rest": 0.0
+    },
+    "Head": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      -0.022,
+      0.066
+     ],
+     "limit": 30,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GD_DragonTank_01": {
+   "parts": {
+    "Body": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      -0.0023,
+      0.0056,
+      0.099
+     ],
+     "limit": 0.004,
+     "rest": 0.0
+    },
+    "Tail": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.0398,
+      0.0108,
+      0.098
+     ],
+     "limit": 8,
+     "rest": 0.0
+    },
+    "Head": {
+     "kind": "hinge",
+     "axis": "y",
+     "pivot": [
+      0.0524,
+      -0.002,
+      0.1245
+     ],
+     "limit": -18,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GD_GeckoTank_01": {
+   "parts": {
+    "Body": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      -0.014,
+      0.052
+     ],
+     "limit": 0.01,
+     "rest": 0.0
+    },
+    "Tail": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.056,
+      0.001,
+      0.0625
+     ],
+     "limit": 15,
+     "rest": 0.0
+    },
+    "Head": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.032,
+      -0.0085,
+      0.0665
+     ],
+     "limit": 35,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GD_SnakeTank_01": {
+   "parts": {
+    "Head": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.084,
+      0.004,
+      0.1137
+     ],
+     "limit": 30,
+     "rest": 0.0
+    },
+    "Tongue": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      0.054,
+      0.004,
+      0.113
+     ],
+     "limit": 0.014,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GD_TarantulaTank_01": {
+   "parts": {
+    "Body": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.03,
+      -0.014,
+      0.046
+     ],
+     "limit": 0.003,
+     "rest": 0.0
+    },
+    "FrontLegs": {
+     "kind": "hinge",
+     "axis": "y",
+     "pivot": [
+      0.042,
+      -0.014,
+      0.066
+     ],
+     "limit": -30,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GD_TurtleTank_01": {
+   "parts": {
+    "Body": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.05,
+      -0.022,
+      0.104
+     ],
+     "limit": 20,
+     "rest": 0.0
+    },
+    "Head": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.02,
+      -0.022,
+      0.103
+     ],
+     "limit": 35,
+     "rest": 0.0
+    },
+    "LegFront_L": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.026,
+      0.002,
+      0.1
+     ],
+     "limit": 30,
+     "rest": 0.0
+    },
+    "LegHind_L": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.076,
+      0.002,
+      0.1
+     ],
+     "limit": 30,
+     "rest": 0.0
+    },
+    "LegFront_R": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.026,
+      -0.046,
+      0.1
+     ],
+     "limit": -30,
+     "rest": 0.0
+    },
+    "LegHind_R": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      -0.076,
+      -0.046,
+      0.1
+     ],
+     "limit": -30,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GV_Ambulance_Neon_01": {
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.895,
+      -1.84,
+      0.37
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -0.895,
+      -1.84,
+      0.37
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.895,
+      1.78,
+      0.37
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -0.895,
+      1.78,
+      0.37
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GV_CementMixer_01": {
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.965,
+      -2.7,
+      0.48
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -0.965,
+      -2.7,
+      0.48
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.965,
+      1.52,
+      0.48
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -0.965,
+      1.52,
+      0.48
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GV_FireEngine_Fifties_01": {
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.875,
+      -2.98,
+      0.46
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -0.875,
+      -2.98,
+      0.46
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.875,
+      2.06,
+      0.46
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -0.875,
+      2.06,
+      0.46
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GV_FireTruck_Neon_01": {
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      1.015,
+      -2.66,
+      0.5
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -1.015,
+      -2.66,
+      0.5
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      1.015,
+      2.3,
+      0.5
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -1.015,
+      2.3,
+      0.5
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GV_FoodTruck_01": {
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.935,
+      -2.23,
+      0.38
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -0.935,
+      -2.23,
+      0.38
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.935,
+      2.01,
+      0.38
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -0.935,
+      2.01,
+      0.38
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GV_IceCreamTruck_Fifties_01": {
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.785,
+      -1.46,
+      0.35
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -0.785,
+      -1.46,
+      0.35
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.785,
+      1.34,
+      0.35
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -0.785,
+      1.34,
+      0.35
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GV_IceCreamVan_01": {
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.935,
+      -1.78,
+      0.38
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -0.935,
+      -1.78,
+      0.38
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.935,
+      1.56,
+      0.38
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -0.935,
+      1.56,
+      0.38
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GV_NoodleTruck_Neon_01": {
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.915,
+      -1.98,
+      0.38
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -0.915,
+      -1.98,
+      0.38
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.915,
+      1.8,
+      0.38
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -0.915,
+      1.8,
+      0.38
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GV_Police_Fifties_01": {
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.855,
+      -1.66,
+      0.355
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -0.855,
+      -1.66,
+      0.355
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.855,
+      1.34,
+      0.355
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -0.855,
+      1.34,
+      0.355
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GV_Police_Neon_01": {
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.845,
+      -1.52,
+      0.35
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -0.845,
+      -1.52,
+      0.35
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.845,
+      1.5,
+      0.35
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -0.845,
+      1.5,
+      0.35
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GV_SchoolBus_Fifties_01": {
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      1.015,
+      -3.44,
+      0.46
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -1.015,
+      -3.44,
+      0.46
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      1.015,
+      2.1,
+      0.46
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -1.015,
+      2.1,
+      0.46
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GV_StreetSweeper_01": {
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      1.025,
+      -2.1,
+      0.42
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -1.025,
+      -2.1,
+      0.42
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      1.025,
+      1.66,
+      0.42
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -1.025,
+      1.66,
+      0.42
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GV_Sweeper_Neon_01": {
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.675,
+      -0.78,
+      0.3
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -0.675,
+      -0.78,
+      0.3
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.675,
+      1.02,
+      0.3
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -0.675,
+      1.02,
+      0.3
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GV_TowFlatbed_01": {
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      1.005,
+      -2.95,
+      0.45
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -1.005,
+      -2.95,
+      0.45
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      1.005,
+      1.9,
+      0.45
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -1.005,
+      1.9,
+      0.45
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GV_TowTruck_Fifties_01": {
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.875,
+      -2.51,
+      0.46
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -0.875,
+      -2.51,
+      0.46
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.875,
+      1.62,
+      0.46
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      -0.875,
+      1.62,
+      0.46
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
   }
  }
 }
