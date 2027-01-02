@@ -20,7 +20,7 @@ SLOTS = [row["slot"] for row in LIST["slots"]]
 ENTRIES = {a["id"]: a for a in json.loads((ROOT / "site" / "manifest.json").read_text(encoding="utf-8"))["assets"] if a["type"] == catalog_wardrobe.TYPE}
 FILE_LIMIT, WORN_LIMIT = 4_500_000, 4700           # bytes of a body with its closet, triangles of one dressed person
 GRID = 16
-HAND = {"hand", "thumb", "index", "middle", "ring", "pinky"}
+HAND = {"lowerarm", "hand", "thumb", "index", "middle", "ring", "pinky"}
 HEM, SIDEWAYS = .45, .004                          # below every skirt, and how far the seat may move a bare leg sideways there, metres
 
 
@@ -103,10 +103,13 @@ class Wardrobe(unittest.TestCase):
             self.assertEqual(joined(ROOT / "site" / "models" / f"{body}.glb"), {"l", "r"}, body)
             at, leads, _swatches, faces = self.body_mesh(body)
             spot = [tuple(round(c, 5) for c in point) for point in at]
-            edges = collections.Counter()
-            for face in faces:
-                if all(leads[i].split("_")[0] in HAND for i in face):
-                    edges.update(frozenset((spot[a], spot[b])) for a, b in zip(face, face[1:] + face[:1]))
+            faces = [[spot[i] for i in face] for face in faces if all(leads[i].split("_")[0] in HAND for i in face)]
+            skin = {spot[i] for i, lead in enumerate(leads) if lead.startswith("middle_03")}
+            grown = 0
+            while len(skin) > grown:                        # all that hangs together with a fingertip, and not the arm it is stuck in
+                grown = len(skin)
+                skin.update(point for face in faces if skin.intersection(face) for point in face)
+            edges = collections.Counter(frozenset(edge) for face in faces if skin.issuperset(face) for edge in zip(face, face[1:] + face[:1]))
             self.assertTrue(edges, body)
             self.assertEqual({count for count in edges.values()}, {2}, body)
 

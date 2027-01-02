@@ -709,14 +709,17 @@ CLOTHES = {                                   # name -> (top, bottoms, shoes, th
     "Dark clothes": ("#2E2E32", "#1B1B1E", "#1B1B1E", "#5A5F66"),
     "Bright clothes": ("#B8443B", "#E9DCC0", "#4A3322", "#E0B83A"),
 }
+# the nails of a body that has them in a swatch of their own, by its skin: a lighter, pinker tone of it
+NAIL_TONES = {"Pale skin": "#F6D2BE", "Fair skin": "#E7BFA7", "Tan skin": "#DBAD90", "Brown skin": "#B88E76", "Deep skin": "#9A7A6A"}
 BOTTOMS, FOOTWEAR = ("Pants", "Bodice"), ("Shoes", "Boots")
 AS_DRAWN = "As drawn"                       # the first of a person's presets: their own paint
 
 
 def _person_presets(parts):
     """{preset name: {"set": {part: colour}}} for a person with these {part name: swatch}."""
-    skin = parts["Skin"] if isinstance(parts["Skin"], str) else parts["Skin"][0]
-    out = {name: {"set": {"Skin": swatch}} for name, swatch in SKIN_TONES.items() if swatch != skin}
+    skin, *nails = (parts["Skin"],) if isinstance(parts["Skin"], str) else parts["Skin"]
+    out = {name: {"set": {"Skin": swatch}, **({"also": dict.fromkeys(nails, NAIL_TONES[name])} if nails else {})}
+           for name, swatch in SKIN_TONES.items() if swatch != skin}
     out.update({name: {"set": {"Hair": swatch}} for name, swatch in HAIR_COLOURS.items() if "Hair" in parts and parts["Hair"] != swatch})
     clothes = [part for part in parts if part not in ("Skin", "Hair")]
     for name, (top, bottoms, shoes, more) in CLOTHES.items():

@@ -15,7 +15,7 @@ from kit_hands import CURL, FINGER_SHORT, FINGERS, SPREAD, joints
 
 NAIL = "skin_pale"
 # A finger's rings past the webs: (joint it lies after, share of the way to the next, half width, half thickness at the back, at the pad), in mm
-FINGER = ((2, .00, 11.6, 10.6, 10.6), (2, .48, 10.3, 9.4, 10.6), (3, .00, 10.5, 9.0, 9.2), (3, .22, 10.0, 8.2, 9.6), (3, .84, 9.0, 6.0, 8.4), (3, 1.0, 5.6, 2.6, 5.0))
+FINGER = ((2, .00, 12.4, 10.8, 10.8), (2, .48, 11.2, 9.6, 10.8), (3, .00, 11.3, 9.2, 9.4), (3, .22, 10.8, 8.4, 9.8), (3, .84, 9.6, 6.2, 8.6), (3, 1.0, 6.0, 2.8, 5.2))
 SIZE = {"index": 1.0, "middle": 1.04, "ring": .98, "pinky": .86}
 NAIL_BAND = 3                               # the nail lies between this ring and the next
 # The thumb's: (joint, share, half width, nail side, pad side)
@@ -30,7 +30,9 @@ PALM = (
     (.812, ((-44, -3), (-32, 11), (-10, 16), (13, 15), (33, 10), (45, -4), (36, -19), (14, -14), (-9, -12), (-30, -15))),
     (.848, ((-46, -2), (-32, 13), (-5, 16), (18, 14.5), (41, 10), (51, -4), (40, -17), (18, -15), (-5, -15), (-31, -15))))
 MIDDLE = Vector((0, .066, 1.440))
-WRIST = ((-.012, .99), (.0005, 1.035))     # the hand's first two rings, (x from the end of the arm's skin, size beside it): in the arm, then just outside its end
+# The hand's first two rings: (x from the end of the arm's skin, size beside it, the bone that moves it). The first goes with the arm, so that the skin between
+# them closes the wrist however the hand is bent or turned over.
+WRIST = ((-.004, .995, "lowerarm"), (.0005, 1.035, "hand"))
 THUMB_BAND, THUMB_SIDES = 0, (8, 9)         # the gap the thumb grows from: between these two rings, on these sides
 THUMB_HOLD = (.10, .30)                     # how much of the thumb's first joint moves the near and the far side of that gap
 PEAK = .5                                   # a knuckle moves half with its finger
@@ -82,9 +84,9 @@ class _Hand:
         end = [front, (front + over) / 2, over, top, behind, rear, back, (back + under) / 2, under, low]
         middle = sum(end, Vector()) / len(end)
         rings = []
-        for x, size in WRIST:                    # all the hand's: shared with the arm, a wrist turned over would be wrung like a cloth
+        for x, size, bone in WRIST:
             size += self.ease / (front - middle).length
-            rings.append(self.ring([Vector((p.x + x, *(middle + (p - middle) * size).yz)) for p in end], {"hand": 1.0}))
+            rings.append(self.ring([Vector((p.x + x, *(middle + (p - middle) * size).yz)) for p in end], {bone: 1.0}))
         for n, (x, row) in enumerate(PALM):
             points = [MIDDLE + Vector((x, self.across(a), self.across(b, self.deep))) for a, b in row]
             held = THUMB_HOLD[n] if n < len(THUMB_HOLD) else 0
@@ -162,7 +164,7 @@ class _Hand:
         face((last[0], webs[0], roots["index"][4], below[0]), colour)
         face((last[5], below[3], roots["pinky"][3], webs[4]), colour)
 
-    def spot(self, line, digit, joint, share, tip=1.0):
+    def spot(self, line, digit, joint, share):
         """(point, direction, weights) on a digit: on a joint both sides of it move the ring."""
         a, b = line[joint - 1], line[joint]
         name = f"{digit}_0{joint}"
@@ -170,7 +172,7 @@ class _Hand:
         way = (b - a).normalized()
         if share == 0:
             way = (way + (a - line[joint - 2]).normalized()).normalized()
-        return a.lerp(b, share * tip), way, weights
+        return a.lerp(b, share), way, weights
 
     def digit(self, line, digit, ring, rows, up_of, nail_band):
         """The rings of a digit from the one it starts in to its closed tip."""
@@ -194,7 +196,7 @@ class _Hand:
         gap = [near[0], far[0], far[9], far[8], near[8], near[9]]
         line = self.line("thumb")
         rows = list(THUMB)
-        joint, share, half, back, pad = rows.pop(0)
+        _joint, share, half, back, pad = rows.pop(0)
         at, way = line[0].lerp(line[1], share), (line[1] - line[0]).normalized()
         up = self.away(way)
         ball = self.ring(_hex(at, way.cross(up) * -1, up, *(self.grown(v) for v in (half, back, pad))), {"hand": .35, "thumb_01": .65})
