@@ -355,9 +355,9 @@ def noodle_bowl():
         skin(p, "pine", [[(x + u, .058 + lean + d + .012 * up, .056 + .052 * up) for u, d in ((-.018, -.0010), (.018, -.0010), (.018, .0010), (-.018, .0010))] for up in (0, 1)])
     for k in range(6):
         turn = 1.0 + k * 1.02
-        lathe(p, "apple_green", [(.0655, .0052), (.0700, .0052)], centre=(.012 + .016 * cos(turn), .004 + .014 * sin(turn)), n=6, phase=turn)
+        lathe(p, "apple_green", [(.0600, .0052), (.0700, .0052)], centre=(.012 + .016 * cos(turn), .004 + .014 * sin(turn)), n=6, phase=turn)
     for y in (.018, .034):
-        sweep(p, WALNUT, [(.020, y * .7 - .010, .0800), (.190, y + .012, .0790)], [.0024, .0040], n=5)
+        sweep(p, WALNUT, [(.020, y * .7 - .010, .0780), (.190, y + .012, .0772)], [.0024, .0040], n=5)
     return p
 
 
