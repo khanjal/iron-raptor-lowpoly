@@ -6441,6 +6441,140 @@
    ]
   },
   {
+   "id": "GN_Tortoise_01",
+   "name": "Tortoise on a skateboard",
+   "type": "animals/pet/tortoise",
+   "tags": [
+    "animal",
+    "brown",
+    "green",
+    "new",
+    "pale",
+    "pet",
+    "reptile",
+    "shell",
+    "skateboard",
+    "star",
+    "tortoise",
+    "turtle",
+    "wheels",
+    "yellow-and-black"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 2536,
+   "size": [
+    0.208,
+    0.17,
+    0.345
+   ],
+   "glb": "models/GN_Tortoise_01.glb",
+   "thumb": "thumbs/GN_Tortoise_01.png",
+   "parts": {},
+   "clips": [
+    "Idle",
+    "Walk",
+    "Roll",
+    "Sit",
+    "LieDown",
+    "Sleep",
+    "GetUp"
+   ],
+   "once": [
+    "LieDown",
+    "GetUp"
+   ],
+   "gaits": {
+    "Walk": {
+     "speed": 0.149,
+     "seconds": 0.7167
+    },
+    "Roll": {
+     "speed": 2.208,
+     "seconds": 1.9833
+    }
+   },
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Plates",
+     "swatch": 114,
+     "hex": "#C8841F"
+    },
+    {
+     "part": "Dark plates and grooves",
+     "swatch": 29,
+     "hex": "#1F1A17"
+    },
+    {
+     "part": "Skin",
+     "swatch": 101,
+     "hex": "#6F7F4A"
+    },
+    {
+     "part": "Board",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Wheels",
+     "swatch": 116,
+     "hex": "#8FBF3A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Yellow and black",
+     "hex": "#C8841F",
+     "swap": {}
+    },
+    {
+     "name": "Brown",
+     "hex": "#C49A5E",
+     "swap": {
+      "114": "#C49A5E",
+      "29": "#4A3322",
+      "101": "#5A4630",
+      "0": "#8E2F2A",
+      "116": "#E9DCC0"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7A3A",
+     "swap": {
+      "114": "#3F7A3A",
+      "29": "#D9B957",
+      "101": "#6F7F4A",
+      "0": "#C9A06A",
+      "116": "#E0B83A"
+     }
+    },
+    {
+     "name": "Star",
+     "hex": "#4A3322",
+     "swap": {
+      "114": "#4A3322",
+      "29": "#D9B957",
+      "101": "#C49A5E",
+      "0": "#2B3A55",
+      "116": "#C0392B"
+     }
+    },
+    {
+     "name": "Pale",
+     "hex": "#D9B957",
+     "swap": {
+      "114": "#D9B957",
+      "29": "#5A4630",
+      "101": "#C49A5E",
+      "0": "#7FB3C8",
+      "116": "#D9702A"
+     }
+    }
+   ]
+  },
+  {
    "id": "GN_Anemone_01",
    "name": "Sea anemone",
    "type": "animals/sea/anemone",
