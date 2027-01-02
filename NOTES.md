@@ -1269,3 +1269,7 @@ The clocks' hands are paint and do not run. **Not checked:** FBX, another engine
 ## The gym and the game room of an office (2027-01-02)
 
 Eight models for the shared rooms of an office (`art/scripts/commons_room.py`, `tools/catalog_commons.py`, brief `docs/assets/briefs/commons-room.md`); the site goes to 2,407. A game moves the parts: the bike's crank with its pedals and flywheel, the marks on the treadmill's belt, which slide by their own distance and start again, and the bats and balls of the two tables. **Not checked:** on a phone, or in a game engine other than three.js.
+
+## Small animals in tanks (2027-01-02)
+
+Eight tanks that stand on a desk (`art/scripts/desk_tanks.py`, `tools/catalog_tanks.py`, brief `docs/assets/briefs/desk-tanks.md`); the site goes to 2,407. Asked for by the game Next Cube Over, whose players want an animal at their desk. The animals are not rigged: a fish, a head or a pair of legs is a part with its origin where it turns, and the game moves it, so a desk costs a few small meshes. The hinges and slides in the manifest are for trying them in the browser. The glass is drawn at its edges only: whole panes, 40% opaque, turned every animal gray. The animals are the size of young ones, because real adults of several of these outgrow the tank; the brief says which. **Not checked:** the animals' sizes beyond general knowledge, and the tanks in another engine.

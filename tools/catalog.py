@@ -2388,3 +2388,11 @@ BUILD.update(catalog_commons.BUILD_COMMONS)
 PAINTS.update(catalog_commons.PAINTS_COMMONS)
 for _id, _r in catalog_commons.ASSETS_COMMONS.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
+# ===== Small animals in a tank on a desk (tools/catalog_tanks.py) ======================================================
+import catalog_tanks  # noqa: E402
+
+BUILD.update(catalog_tanks.BUILD_TANKS)
+PAINTS.update(catalog_tanks.PAINTS_TANKS)
+for _id, _r in catalog_tanks.ASSETS_TANKS.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
