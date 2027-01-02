@@ -111,7 +111,7 @@ class Wardrobe(unittest.TestCase):
                 skin.update(point for face in faces if skin.intersection(face) for point in face)
             edges = collections.Counter(frozenset(edge) for face in faces if skin.issuperset(face) for edge in zip(face, face[1:] + face[:1]))
             self.assertTrue(edges, body)
-            self.assertEqual({count for count in edges.values()}, {2}, body)
+            self.assertEqual(set(edges.values()), {2}, body)
 
     def test_a_beard_moves_with_the_head_only(self):
         beards = [g["mesh"] for g in GARMENTS if g["slot"] == "Beard"]

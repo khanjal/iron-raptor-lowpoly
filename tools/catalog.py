@@ -710,7 +710,7 @@ CLOTHES = {                                   # name -> (top, bottoms, shoes, th
     "Bright clothes": ("#B8443B", "#E9DCC0", "#4A3322", "#E0B83A"),
 }
 # the nails of a body that has them in a swatch of their own, by its skin: a lighter, pinker tone of it
-NAIL_TONES = {"Pale skin": "#F6D2BE", "Fair skin": "#E7BFA7", "Tan skin": "#DBAD90", "Brown skin": "#B88E76", "Deep skin": "#9A7A6A"}
+NAIL_TONES = dict(zip(SKIN_TONES, ("#F6D2BE", "#E7BFA7", "#DBAD90", "#B88E76", "#9A7A6A")))
 BOTTOMS, FOOTWEAR = ("Pants", "Bodice"), ("Shoes", "Boots")
 AS_DRAWN = "As drawn"                       # the first of a person's presets: their own paint
 

@@ -269,11 +269,10 @@ class Figure(Body):
                 if x > under and (not shown or shown(was, x)):
                     self.band(last, ids, sgn, pick((was + x) / 2))
                 last, was = ids, x
+            self.arm_ends[side] = [self.s.verts[i].copy() for i in last]
             if edge:
                 ids = self._arm_verts(body, side, sgn, end - .02, -.006)       # right in to the wrist, so there is no looking up the sleeve
                 self.band(last, ids, sgn, pick(end - .01))
-            else:
-                self.arm_ends[side] = [self.s.verts[i].copy() for i in last]
 
     def _arm_verts(self, body, side, sgn, x, ease):
         """New vertices for the ring of the arm at x."""
