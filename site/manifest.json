@@ -43363,6 +43363,82 @@
    ]
   },
   {
+   "id": "GB_StairFlats_01",
+   "name": "Two floors of flats with outside stairs",
+   "type": "building/las-vegas/apartments",
+   "tags": [
+    "1980s",
+    "as-built",
+    "building",
+    "city",
+    "cream",
+    "desert",
+    "exterior",
+    "home",
+    "las-vegas",
+    "new",
+    "pink",
+    "shell",
+    "stucco",
+    "tiled-roof",
+    "usa",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1680,
+   "size": [
+    35.0,
+    8.0,
+    18.52
+   ],
+   "glb": "models/GB_StairFlats_01.glb",
+   "thumb": "thumbs/GB_StairFlats_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 21,
+     "hex": "#B79A6A"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#B79A6A",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "21": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#EFB3AC",
+     "swap": {
+      "21": "#EFB3AC"
+     }
+    },
+    {
+     "name": "Cream",
+     "hex": "#E9DCC0",
+     "swap": {
+      "21": "#E9DCC0"
+     }
+    }
+   ]
+  },
+  {
    "id": "GB_DesertWheel_01",
    "name": "Large observation wheel",
    "type": "building/las-vegas/attraction",
@@ -44697,6 +44773,82 @@
    ]
   },
   {
+   "id": "GB_HotelGarage_01",
+   "name": "Parking deck of a hotel",
+   "type": "building/las-vegas/parking-garage",
+   "tags": [
+    "as-built",
+    "building",
+    "cars",
+    "city",
+    "concrete",
+    "desert",
+    "exterior",
+    "las-vegas",
+    "new",
+    "pink",
+    "ramp",
+    "shell",
+    "strip",
+    "tan",
+    "usa",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2120,
+   "size": [
+    66.0,
+    23.5,
+    39.08
+   ],
+   "glb": "models/GB_HotelGarage_01.glb",
+   "thumb": "thumbs/GB_HotelGarage_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 93,
+     "hex": "#D9CDB5"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#D9CDB5",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "93": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "93": "#B79A6A"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#EFB3AC",
+     "swap": {
+      "93": "#EFB3AC"
+     }
+    }
+   ]
+  },
+  {
    "id": "GB_StripSign_01",
    "name": "Casino pylon sign",
    "type": "building/las-vegas/sign",
@@ -44755,6 +44907,82 @@
      "hex": "#5C6066",
      "swap": {
       "27": "#5C6066"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_RoadsideShops_01",
+   "name": "Low row of roadside shops",
+   "type": "building/las-vegas/store",
+   "tags": [
+    "as-built",
+    "building",
+    "city",
+    "cream",
+    "desert",
+    "exterior",
+    "las-vegas",
+    "new",
+    "pink",
+    "shell",
+    "shops",
+    "signs",
+    "strip-mall",
+    "usa",
+    "walk",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1046,
+   "size": [
+    48.1,
+    8.85,
+    18.18
+   ],
+   "glb": "models/GB_RoadsideShops_01.glb",
+   "thumb": "thumbs/GB_RoadsideShops_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 60,
+     "hex": "#D9C9A8"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#D9C9A8",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "60": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#EFB3AC",
+     "swap": {
+      "60": "#EFB3AC"
+     }
+    },
+    {
+     "name": "Cream",
+     "hex": "#E9DCC0",
+     "swap": {
+      "60": "#E9DCC0"
      }
     }
    ]
@@ -47711,6 +47939,160 @@
    ]
   },
   {
+   "id": "GB_NarrowHotel_01",
+   "name": "Narrow new hotel",
+   "type": "building/new-york/hotel",
+   "tags": [
+    "as-built",
+    "building",
+    "city",
+    "dark",
+    "exterior",
+    "midtown",
+    "modern",
+    "new",
+    "new-york",
+    "panels",
+    "rooms",
+    "shell",
+    "tan",
+    "usa",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1412,
+   "size": [
+    12.1,
+    81.8,
+    23.35
+   ],
+   "glb": "models/GB_NarrowHotel_01.glb",
+   "thumb": "thumbs/GB_NarrowHotel_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 65,
+     "hex": "#8A8D91"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#8A8D91",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "65": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "65": "#B79A6A"
+     }
+    },
+    {
+     "name": "Dark",
+     "hex": "#5C6066",
+     "swap": {
+      "65": "#5C6066"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_ClockLoft_01",
+   "name": "Concrete loft with clock tower",
+   "type": "building/new-york/loft",
+   "tags": [
+    "1910s",
+    "as-built",
+    "brooklyn",
+    "building",
+    "city",
+    "clock",
+    "copper",
+    "exterior",
+    "factory",
+    "gray",
+    "grey",
+    "home",
+    "new",
+    "new-york",
+    "river",
+    "shell",
+    "tan",
+    "usa",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 4132,
+   "size": [
+    59.6,
+    75.1,
+    61.6
+   ],
+   "glb": "models/GB_ClockLoft_01.glb",
+   "thumb": "thumbs/GB_ClockLoft_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 62,
+     "hex": "#E6DFCF"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#E6DFCF",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "62": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "62": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "62": "#B79A6A"
+     }
+    }
+   ]
+  },
+  {
    "id": "GB_CountingHouses_01",
    "name": "Row of brick counting houses",
    "type": "building/new-york/office",
@@ -48012,6 +48394,82 @@
      "hex": "#B8BBBE",
      "swap": {
       "59": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_RibbonOffice_01",
+   "name": "Office building with bands of windows",
+   "type": "building/new-york/office",
+   "tags": [
+    "1950s",
+    "as-built",
+    "brick",
+    "building",
+    "city",
+    "cream",
+    "exterior",
+    "gray",
+    "grey",
+    "midtown",
+    "new",
+    "new-york",
+    "setback",
+    "shell",
+    "tan",
+    "usa"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1930,
+   "size": [
+    32.1,
+    58.0,
+    21.98
+   ],
+   "glb": "models/GB_RibbonOffice_01.glb",
+   "thumb": "thumbs/GB_RibbonOffice_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 59,
+     "hex": "#EDEDE8"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#EDEDE8",
+     "swap": {}
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "59": "#B79A6A"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "59": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Cream",
+     "hex": "#E9DCC0",
+     "swap": {
+      "59": "#E9DCC0"
      }
     }
    ]
@@ -48999,6 +49457,84 @@
      "hex": "#F2F2EE",
      "swap": {
       "130": "#F2F2EE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_CoffeeWarehouse_01",
+   "name": "Brick coffee warehouse, for a row",
+   "type": "building/new-york/warehouse",
+   "tags": [
+    "1880s",
+    "arches",
+    "as-built",
+    "brick",
+    "brooklyn",
+    "brown",
+    "building",
+    "city",
+    "exterior",
+    "new",
+    "new-york",
+    "red",
+    "river",
+    "roof-garden",
+    "shell",
+    "shutters",
+    "tan",
+    "usa"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 3364,
+   "size": [
+    20.1,
+    24.0,
+    32.35
+   ],
+   "glb": "models/GB_CoffeeWarehouse_01.glb",
+   "thumb": "thumbs/GB_CoffeeWarehouse_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 4,
+     "hex": "#9A5A3A"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#9A5A3A",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#A8553F",
+     "swap": {
+      "4": "#A8553F"
+     }
+    },
+    {
+     "name": "Brown",
+     "hex": "#7A5A44",
+     "swap": {
+      "4": "#7A5A44"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "4": "#B79A6A"
      }
     }
    ]
@@ -51703,6 +52239,89 @@
    ]
   },
   {
+   "id": "GB_GarageFlats_01",
+   "name": "Stucco flats over garages",
+   "type": "building/san-francisco/apartments",
+   "tags": [
+    "1960s",
+    "as-built",
+    "balcony",
+    "building",
+    "city",
+    "cream",
+    "exterior",
+    "hill",
+    "home",
+    "new",
+    "pink",
+    "san-francisco",
+    "shell",
+    "usa",
+    "white",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1586,
+   "size": [
+    16.16,
+    14.5,
+    21.25
+   ],
+   "glb": "models/GB_GarageFlats_01.glb",
+   "thumb": "thumbs/GB_GarageFlats_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 86,
+     "hex": "#8FAEC4"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#8FAEC4",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "86": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E3CF8A",
+     "swap": {
+      "86": "#E3CF8A"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#EFB3AC",
+     "swap": {
+      "86": "#EFB3AC"
+     }
+    },
+    {
+     "name": "Cream",
+     "hex": "#E9DCC0",
+     "swap": {
+      "86": "#E9DCC0"
+     }
+    }
+   ]
+  },
+  {
    "id": "GB_TwinSpireChurch_01",
    "name": "White church with two spires",
    "type": "building/san-francisco/church",
@@ -52185,6 +52804,154 @@
    ]
   },
   {
+   "id": "GB_BrickWorkshop_01",
+   "name": "Brick workshop with skylights",
+   "type": "building/san-francisco/loft",
+   "tags": [
+    "1910s",
+    "as-built",
+    "brown",
+    "building",
+    "city",
+    "exterior",
+    "new",
+    "offices",
+    "piers",
+    "san-francisco",
+    "shell",
+    "tan",
+    "usa",
+    "warehouse",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2098,
+   "size": [
+    27.52,
+    16.42,
+    24.72
+   ],
+   "glb": "models/GB_BrickWorkshop_01.glb",
+   "thumb": "thumbs/GB_BrickWorkshop_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 67,
+     "hex": "#A8553F"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#A8553F",
+     "swap": {}
+    },
+    {
+     "name": "Brown",
+     "hex": "#7A5A44",
+     "swap": {
+      "67": "#7A5A44"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "67": "#B79A6A"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "67": "#F2F2EE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_LagoonHall_01",
+   "name": "Open domed hall with curved colonnades",
+   "type": "building/san-francisco/monument",
+   "tags": [
+    "1910s",
+    "as-built",
+    "building",
+    "city",
+    "columns",
+    "cream",
+    "dome",
+    "exhibition",
+    "exterior",
+    "lagoon",
+    "landmark",
+    "new",
+    "pink",
+    "rotunda",
+    "san-francisco",
+    "shell",
+    "tan",
+    "usa"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 3492,
+   "size": [
+    165.519,
+    49.0,
+    67.085
+   ],
+   "glb": "models/GB_LagoonHall_01.glb",
+   "thumb": "thumbs/GB_LagoonHall_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 60,
+     "hex": "#D9C9A8"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#D9C9A8",
+     "swap": {}
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "60": "#B79A6A"
+     }
+    },
+    {
+     "name": "Cream",
+     "hex": "#E9DCC0",
+     "swap": {
+      "60": "#E9DCC0"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#EFB3AC",
+     "swap": {
+      "60": "#EFB3AC"
+     }
+    }
+   ]
+  },
+  {
    "id": "GB_CopperWedge_01",
    "name": "Narrow corner office with copper bays",
    "type": "building/san-francisco/office",
@@ -52250,6 +53017,82 @@
      "hex": "#B8BBBE",
      "swap": {
       "68": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_CorniceOffice_01",
+   "name": "Tiled office building with deep cornice",
+   "type": "building/san-francisco/office",
+   "tags": [
+    "1910s",
+    "as-built",
+    "building",
+    "city",
+    "downtown",
+    "exterior",
+    "gray",
+    "grey",
+    "new",
+    "san-francisco",
+    "shell",
+    "shops",
+    "tan",
+    "usa",
+    "water-tank",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1554,
+   "size": [
+    20.1,
+    41.0,
+    25.68
+   ],
+   "glb": "models/GB_CorniceOffice_01.glb",
+   "thumb": "thumbs/GB_CorniceOffice_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#E9DCC0",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "33": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "33": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "33": "#B79A6A"
      }
     }
    ]
@@ -52400,6 +53243,84 @@
      "hex": "#B79A6A",
      "swap": {
       "62": "#B79A6A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_ArchedStore_01",
+   "name": "Food store under an arched roof",
+   "type": "building/san-francisco/store",
+   "tags": [
+    "1950s",
+    "as-built",
+    "building",
+    "city",
+    "exterior",
+    "glass",
+    "gray",
+    "grey",
+    "grocery",
+    "new",
+    "pylon",
+    "san-francisco",
+    "shell",
+    "sign",
+    "supermarket",
+    "tan",
+    "usa",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 580,
+   "size": [
+    56.0,
+    11.0,
+    43.15
+   ],
+   "glb": "models/GB_ArchedStore_01.glb",
+   "thumb": "thumbs/GB_ArchedStore_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#E9DCC0",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "33": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "33": "#B79A6A"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "33": "#B8BBBE"
      }
     }
    ]
@@ -260530,6 +261451,99 @@
    "paintable": [
     {
      "part": "Roof and trim",
+     "swatch": 13,
+     "hex": "#B8443B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "13": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "13": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "13": "#5FA5A0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_CarouselHallFar_01",
+   "name": "Carousel in a glass hall, distant",
+   "type": "street/park/carousel",
+   "tags": [
+    "background",
+    "blue",
+    "carousel",
+    "city",
+    "distant",
+    "glass",
+    "green",
+    "horses",
+    "lod",
+    "merry-go-round",
+    "new",
+    "park",
+    "pavilion",
+    "red",
+    "ride",
+    "river",
+    "teal",
+    "turning"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 3028,
+   "size": [
+    23.2,
+    8.1,
+    23.2
+   ],
+   "glb": "models/GR_CarouselHallFar_01.glb",
+   "thumb": "thumbs/GR_CarouselHallFar_01.png",
+   "parts": {
+    "Platform": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Platform",
+     "short": "Platform",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GR_CarouselHallFar_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Carousel roof and trim",
      "swatch": 13,
      "hex": "#B8443B"
     }

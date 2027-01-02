@@ -93682,6 +93682,22 @@
     "blackout",
     "power"
    ]
+  },
+  "GR_CarouselHallFar_01": {
+   "parts": {
+    "Platform": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
   }
  }
 }

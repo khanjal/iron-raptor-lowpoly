@@ -22,6 +22,7 @@ PLAYS = {
 }
 SIGHTS = {
     "GR_CarouselFar_01": ("Carousel", "street/park/carousel", "carousel merry-go-round horses fair turning ride", "Red", {"Roof and trim": RED}, {"Blue": BLUE, "Green": GREEN, "Teal": TEAL}),
+    "GR_CarouselHallFar_01": ("Carousel in a glass hall", "street/park/carousel", "carousel merry-go-round horses pavilion glass river turning ride", "Red", {"Carousel roof and trim": RED}, {"Blue": BLUE, "Green": GREEN, "Teal": TEAL}),
     "GR_BandstandFar_01": ("Bandstand", "street/park/bandstand", "bandstand gazebo pavilion music", "Green roof", {"Roof": "roof_green"}, {"Red roof": ROOF_RED, "Blue roof": BLUE, "Gray roof": "shingle"}),
     "GR_ParkFountainFar_01": ("Park fountain", "street/park/fountain", "fountain water jets stone plaza", PALE, {"Basin and bowls": "stucco"}, {"Gray": GREY, "Dark": DARK}),
     "GR_BoatPondFar_01": ("Pond with model boats", "street/park/pond", "pond water model toy sailboat", PALE, {"Edge": "stucco"}, {"Gray": GREY, "Brick": "brick"}),
