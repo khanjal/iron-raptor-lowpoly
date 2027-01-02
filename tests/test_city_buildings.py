@@ -23,11 +23,11 @@ SWATCHES = [name for name, _ in paints.palette_entries()]
 GLASS = SWATCHES.index(catalog.GLASS)
 FAR = ("city", "new-york", "san-francisco", "chicago", "tokyo", "london", "paris")        # seen from across a street or further
 MOST_FAR, MOST_NEAR = 3500, 5000
-NEAR = {"GB_HaussmannCorner_01",                                                # has café tables in front of it
+NEAR = {"GB_HaussmannCorner_01", "GB_RedCourtBlock_01",                        # has café tables in front of it; stands across a narrow street
         "GB_RoundTower_01", "GB_BundledTower_01", "GB_ClockTowerOffice_01"}     # one of each in a skyline, and very tall
 LEANS = {"GB_LondonGlassTower_01": 0.12, "GB_BracedTower_01": 0.06}             # leans back about 6 degrees in front; narrows by under 3 on all sides
 FRONTS = {"GB_GreystoneFlats_01", "GB_TerracottaOffice_01", "GB_GrandTheater_01"}    # stone or tile towards the street only, plain brick behind
-CORNERS = {row[0] for row in catalog.NEW_YORK_SQUARES + catalog.NEW_YORK_PARK}         # their panes stand further off, against flicker
+CORNERS = {row[0] for row in catalog.NEW_YORK_SQUARES + catalog.NEW_YORK_PARK + catalog.CHICAGO_RIVER + catalog.CHICAGO_LOOP}         # their panes stand further off, against flicker
 NO_WINDOWS = {"GB_StripSign_01"}
 VIEWS = [(0.3 + 0.785 * k, 0.12 if k % 2 else 0.6) for k in range(8)]                # radians round from the front, and up
 BACKS = 0.0015                                                                  # share of a picture that may be the back of a face: single samples on an edge

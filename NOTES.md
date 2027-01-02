@@ -1254,3 +1254,9 @@ The hover scooter's origin is on the ground although nothing touches it there: i
 ## Towers of our own where the real one is protected (2027-01-02)
 
 `GB_ArtDecoGiant_01`, `GB_ArtDecoSpire_01`, `GB_FlatironOffice_01`, `GB_RoundTower_01`, `GB_BundledTower_01` and `GB_BracedTower_01` were redrawn under their old ids. The game's owner set the rule that a building may resemble a real one but not copy a protected one: recognizable by place, kind and size, with another top and outline. What was found about each, and what differs: `docs/assets/briefs/new-york-corners.md`, "What the owners protect". Footprints are the same within 11 m; all six are lower, by 2 to 96 m, so a skyline that used them changes a little. This replaces what "New York at its real corners" and the Chicago entry say about these six and about asking before the giant is used. The first redraw kept crosses, arches and round bays in another number, and a reviewer still named the real ones at once: what has to change is the one thing a building is known by. **Open:** a lawyer's look at the list before a game with them is sold.
+
+## Chicago at its real corners (2027-01-02)
+
+Eleven buildings that stand for real ones at five corners of Chicago (`art/scripts/chicago_river.py`, `chicago_loop.py`, rows in `tools/catalog_buildings.py`, brief `docs/assets/briefs/chicago-corners.md`); the site goes to 2,399. They keep the place, kind and size of the real ones and change the details those are known by, which the game's owner asked for. Each row of the brief says what the real one is like and what differs here.
+
+`GB_WhiteOfficeWing_01` has two footbridges 18 m long that reach the back of `GB_ClockTowerOffice_01` when that stands 18 m in front of it. Checked with `tests/test_city_buildings.py` and looked at from the street, close and above in three.js. **Not checked:** in the game, at night, FBX, or by someone who lives there. Plans that no page gives are judged.
