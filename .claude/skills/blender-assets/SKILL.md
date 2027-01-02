@@ -396,6 +396,7 @@ What moves is its own part, swept over its whole travel: "Parts, fit and clippin
 - **A rebuild leaves the site complete**: a file published under an older name is kept when a build writes over it (`catalog.KEPT_OLD`, `tests/test_rename_keeps.py`).
 - **A test reads every mesh.** A GLB with outfits has one mesh each; `meshes[0]` leaves the others unchecked.
 - **A test counts front faces only.** A double-sided material hides an inside-out face; an engine that culls backs does not.
+- **A bevel stays under half a plate's height.** `block(..., cut=c)` bevels top and bottom by `c / 2`: with `c` larger than the height they cross and the plate is inside out (`tests/test_things.py`, `test_closed_solids_face_outward`, which cannot see it on a plate with paint in it).
 - **Mirrored parts are checked on each side separately**: one can be right and its twin wrong.
 - **A new test has tight limits and takes every frame, not some.** No older test gets an exemption or a skip to let a new model through; a known fault on a live model is listed by name with its reason.
 
