@@ -148,9 +148,9 @@ def wrist_screen():
     body.wristband(p, CASE, width=.050, thick=.006)
     top = forms.WRIST + .004
     lib.prism(p, CASE, lib.chamfered(0, 0, .036, .027, .006), top, top + .012, bevel=.003)
-    lib.prism(p, CYAN, lib.chamfered(0, 0, .0325, .0235, .004), top + .0100, top + .0124)
-    lib.prism(p, SCREEN, lib.chamfered(0, 0, .0300, .0210, .003), top + .0110, top + .0132)
-    over = top + .0132 + worn.LIFT
+    lib.prism(p, CYAN, lib.chamfered(0, 0, .0325, .0235, .004), top + .0100, top + .0134)
+    lib.prism(p, SCREEN, lib.chamfered(0, 0, .0300, .0210, .003), top + .0110, top + .0145)
+    over = top + .0145 + worn.LIFT
 
     def lit(colour, outline):
         """A lit shape on the glass: one thin face."""
