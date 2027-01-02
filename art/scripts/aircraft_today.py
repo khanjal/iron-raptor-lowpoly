@@ -8,7 +8,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import fresh_lib as lib
 from aircraft_kit import GLASS, bars, body, door, fin, lamps, line, pod, spun, wheel, windows, wing
-from traffic_kit import SIDES, block, pair, picture, picture_front, rod, strip, sweep
+from traffic_kit import SIDES, block, pair, picture, picture_front, rod, sweep
 
 PIECES, _piece = lib.registry()
 WHITE, METAL, DARK, BLACK, BLUE, RED, ORANGE = "enamel_white", "metal_galv", "metal_dark", "black", "truck_blue", "barn_red", "basket_orange"
@@ -71,7 +71,8 @@ def helicopter(p, far):
         return p
     for s in SIDES:                                                             # the frame between the front panes, and the doors' edges
         sweep(p, RED, [(0.03 * s, y, z) for y, z in ((-2.96, 1.24), (-2.70, 1.545), (-2.15, 1.885), (-1.35, 2.125))], 0.03, n=3)
-    door(p, (RED, WHITE), DARK, (-0.45, 0.84), (0.42, 1.97), 0.02)
+    door(p, (RED, WHITE), DARK, (-1.32, 0.84), (-0.46, 1.97), 0.02)
+    door(p, (RED, WHITE), DARK, (-0.44, 0.84), (0.42, 1.97), 0.02)
     p.box("glow_red", (0, 1.15, 2.09), (0.08, 0.10, 0.10))
     rod(p, METAL, (0, 2.9, 1.60), (0, 2.9, 1.25), 0.012, n=3)
     return p

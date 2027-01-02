@@ -234288,10 +234288,9 @@
     "blue",
     "classic",
     "distant",
-    "engines",
     "fifties",
     "flying",
-    "four",
+    "four-engined",
     "green",
     "lod",
     "navy",
@@ -234436,10 +234435,9 @@
     "aircraft",
     "blue",
     "classic",
-    "engines",
     "fifties",
     "flying",
-    "four",
+    "four-engined",
     "green",
     "navy",
     "new",
@@ -234617,7 +234615,7 @@
    ],
    "paintable": [
     {
-     "part": "Hull and fins",
+     "part": "Hull, fins and fan tops",
      "swatch": 84,
      "hex": "#3A3F4A"
     }
@@ -234669,7 +234667,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 2280,
+   "triangles": 2434,
    "size": [
     24.843,
     18.3,
@@ -234758,7 +234756,7 @@
    "interactions": "models/GV_Airship_Neon_01.interactions.json",
    "paintable": [
     {
-     "part": "Hull and fins",
+     "part": "Hull, fins and fan tops",
      "swatch": 84,
      "hex": "#3A3F4A"
     }
@@ -234791,7 +234789,6 @@
    "type": "vehicles/air/airship",
    "tags": [
     "1950s",
-    "air",
     "aircraft",
     "background",
     "balloon",
@@ -234802,14 +234799,13 @@
     "flying",
     "gondola",
     "green",
-    "lighter",
+    "helium",
     "lod",
     "navy",
     "new",
     "red",
     "retro",
-    "sky",
-    "than"
+    "sky"
    ],
    "rigged": false,
    "interactive": true,
@@ -234906,7 +234902,6 @@
    "type": "vehicles/air/airship",
    "tags": [
     "1950s",
-    "air",
     "aircraft",
     "balloon",
     "blue",
@@ -234915,17 +234910,16 @@
     "flying",
     "gondola",
     "green",
-    "lighter",
+    "helium",
     "navy",
     "new",
     "red",
     "retro",
-    "sky",
-    "than"
+    "sky"
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 1582,
+   "triangles": 1534,
    "size": [
     11.8,
     14.983,
@@ -237540,7 +237534,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 1409,
+   "triangles": 1625,
    "size": [
     4.971,
     3.176,
@@ -238211,11 +238205,11 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 740,
+   "triangles": 764,
    "size": [
     9.93,
     2.865,
-    22.16
+    23.36
    ],
    "glb": "models/GV_BannerPlane_FiftiesFar_01.glb",
    "thumb": "thumbs/GV_BannerPlane_FiftiesFar_01.png",
@@ -238574,7 +238568,6 @@
     "blue",
     "distant",
     "flying",
-    "four",
     "green",
     "lod",
     "modern",
@@ -238582,9 +238575,9 @@
     "orange",
     "propeller",
     "red",
-    "seats",
     "sky",
     "today",
+    "tourer",
     "trainer"
    ],
    "rigged": false,
@@ -238666,16 +238659,15 @@
     "aircraft",
     "blue",
     "flying",
-    "four",
     "green",
     "modern",
     "new",
     "orange",
     "propeller",
     "red",
-    "seats",
     "sky",
     "today",
+    "tourer",
     "trainer"
    ],
    "rigged": false,

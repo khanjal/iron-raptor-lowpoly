@@ -46,7 +46,7 @@ def fin(p, far, colour, stations, x=0.0, lean=0.0):
     lib.skin(p, colour, [[(x + b + lean * (z - low), lead + a, z) for a, b in _foil(chord, thick, not far)] for z, lead, chord, thick in stations])
 
 
-def spun(p, far, role, at, axis, blades, on=None):
+def spun(p, far, role, at, axis, blades, on=None, hand=1):
     """A propeller or rotor that spins about `axis` through `at`. blades = (count, radius, chord, color, color of the tips or None, turn of the
     first one in degrees, color and radius of the hub). Far off it has plain blades on a small block."""
     count, radius, chord, colour, tip, turn, hub, core = blades
@@ -59,19 +59,19 @@ def spun(p, far, role, at, axis, blades, on=None):
             lathe(p, hub, [(at[t] - core * 1.1, core * 0.35), (at[t] - core * 0.4, core), (at[t] + core * 1.3, core)], centre=tuple(v for i, v in enumerate(at) if i != t), axis=axis, n=6)
         for k in range(count):
             a = radians(turn) + 2 * pi * k / count
-            _blade(p, colour, at, t, a, (core * 0.6, radius * (0.86 if tip else 1.0)), chord)
+            _blade(p, colour, at, t, a, (core * 0.6, radius * (0.86 if tip else 1.0)), chord, hand)
             if tip:
-                _blade(p, tip, at, t, a, (radius * 0.86, radius), chord)
+                _blade(p, tip, at, t, a, (radius * 0.86, radius), chord, hand)
 
 
-def _blade(p, colour, at, t, angle, reach, chord):
-    """One flat blade, a little pitched. t = index of the axis it turns about."""
+def _blade(p, colour, at, t, angle, reach, chord, hand):
+    """One flat blade, a little pitched. t = index of the axis it turns about; hand = 1 or -1, the way it is pitched."""
     u, v = [i for i in range(3) if i != t]
     rings = []
     for r in reach:
         ring = []
         for along, across in ((-0.5, -0.5), (0.5, -0.5), (0.5, 0.5), (-0.5, 0.5)):
-            w, d = along * chord, across * chord * 0.16 + along * chord * 0.30
+            w, d = along * chord, across * chord * 0.16 + along * chord * 0.30 * hand
             point = list(at)
             point[u] += r * cos(angle) - w * sin(angle)
             point[v] += r * sin(angle) + w * cos(angle)

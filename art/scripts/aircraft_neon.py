@@ -50,7 +50,7 @@ def airship(p, far):
         picture_front(p, PANE, TRIM, strip(x - 0.05, x + 0.05, 2.6, 4.0))
     for s in SIDES:
         rod(p, WHITE, (s * 3.12, -11.8, 2.80), (s * 3.12, 9.0, 2.80), 0.06, n=4)
-    picture(p, TRIM, SHELL, strip(-13.9, -12.8, 1.35, 3.55))                      # the door, before the first window
+    door(p, (TRIM,), "office_grey", (-13.9, 1.35), (-12.8, 3.55), 0.07)            # before the first window
     for y in (-10.0, 8.0):
         rod(p, TRIM, (0, y, z + 5.6), (0, y, z + 7.2), 0.09, n=4)
     return p
@@ -76,20 +76,19 @@ def tiltrotor(p, far):
         if far:
             pod(p, far, SHELL, x, h, [(-2.4, 0.26), (-1.7, 0.50), (0.9, 0.50), (1.6, 0.30)])
             lamp(p, s, x / s + 0.5, 0.0, h, 0.14)
-            spun(p, far, f"Rotor_{side}", hub, "y", (3, 3.3, 0.36, TRIM, CYAN, 30, WHITE, 0.24))
+            spun(p, far, f"Rotor_{side}", hub, "y", (3, 3.3, 0.36, TRIM, CYAN, 30, WHITE, 0.24), hand=s)
         else:
             with p.part(f"Pod_{side}", pivot=(x, 0.0, h), kind="hinge", axis="x", limit=-90.0):
                 pod(p, far, SHELL, x, h, [(-2.4, 0.26), (-1.7, 0.50), (0.9, 0.50), (1.6, 0.30)])
                 pod(p, far, CYAN, x, h, [(1.55, 0.24), (1.66, 0.22)], 8)
                 lamp(p, s, x / s + 0.5, 0.0, h, 0.14)
-            spun(p, far, f"Rotor_{side}", hub, "y", (3, 3.3, 0.36, TRIM, CYAN, 30, WHITE, 0.24), on=f"Pod_{side}")
+            spun(p, far, f"Rotor_{side}", hub, "y", (3, 3.3, 0.36, TRIM, CYAN, 30, WHITE, 0.24), on=f"Pod_{side}", hand=s)
     block(p, WARM, (-0.16, -6.66, z - 0.33), (0.16, -6.5, z - 0.20))
     if far:
         return p
     door(p, (WHITE, CYAN), TRIM, (-3.58, z - 0.62), (-2.96, z + 0.90), 0.03)
     picture_front(p, PANE, WHITE, strip(-0.04, 0.04, z, z + 0.95), 0.15)
-    for s in SIDES:                                                             # the covers over the folded wheels
-        picture(p, SHELL, TRIM, strip(-0.5, 1.4, 0.0, z - 0.95))
+    picture(p, SHELL, TRIM, strip(-0.5, 1.4, 0.0, z - 0.95))                      # the covers over the folded wheels
     return p
 
 

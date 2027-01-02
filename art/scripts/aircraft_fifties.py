@@ -12,7 +12,7 @@ from aircraft_kit import GLASS, bars, body, door, fin, lamps, line, pod, spun, w
 from traffic_kit import SIDES, pair, picture, picture_front, rod, strip
 
 PIECES, _piece = lib.registry()
-RED, WHITE, METAL, DARK, BLACK, CREAM, BLUE, RUBBER = "label_red", "enamel_white", "metal_galv", "metal_dark", "black", "enamel_cream", "truck_blue", "rubber"
+RED, WHITE, METAL, DARK, BLACK, CREAM, BLUE = "label_red", "enamel_white", "metal_galv", "metal_dark", "black", "enamel_cream", "truck_blue"
 
 
 @pair(PIECES, "PropLiner", "GV_PropLiner_Fifties")
@@ -55,7 +55,7 @@ CLOTH = [(0.0, 0.0), (0.25, 0.05), (1.6, 0.16), (3.2, -0.14), (4.8, 0.18), (6.4,
 def _banner(p, far, hook):
     """A plain banner on its line: a pole with a weight at its lower end, the cloth in two colors, and the line to the hook."""
     y0, low, tall = 11.0, 0.10, 2.0
-    spots = CLOTH[:1] + CLOTH[2::2] if far else CLOTH
+    spots = [CLOTH[k] for k in (0, 2, 3, 5, 7)] if far else CLOTH
     for colour, a, b in ((RED, 0.0, 0.22), (CREAM, 0.22, 0.78), (RED, 0.78, 1.0)):
         lib.skin(p, colour, [[(x - 0.02, y0 + y, low + tall * a), (x + 0.02, y0 + y, low + tall * a), (x + 0.02, y0 + y, low + tall * b), (x - 0.02, y0 + y, low + tall * b)] for y, x in spots])
     rod(p, "wood_light", (0, y0, low - 0.06), (0, y0, low + tall + 0.06), 0.045, n=3 if far else 5)
@@ -137,14 +137,14 @@ def blimp(p, far):
             fin(p, far, RED, [(z - h, lead, chord, thick) for h, lead, chord, thick in rows])
     cabin = [(-9.6, 0.55, 2.0, 3.0), (-9.0, 0.95, 1.35, 3.3), (-8.0, 1.10, 1.02, 3.6), (-3.6, 1.10, 1.02, 3.8), (-2.6, 0.80, 1.50, 3.9)]
     lib.skin(p, WHITE, [[(-w * 0.8, y, low), (w * 0.8, y, low), (w, y, low + 0.7), (w, y, top), (-w, y, top), (-w, y, low + 0.7)] for y, w, low, top in cabin])
-    windows(p, far, WHITE, (-8.7, -3.9), (2.02, 2.85), 5, 0.80)
+    windows(p, far, WHITE, (-6.95, -3.9), (2.02, 2.85), 4, 0.66)
     picture_front(p, WHITE, GLASS, strip(-0.50, -0.03, 2.20, 2.95))
     picture_front(p, WHITE, GLASS, strip(0.03, 0.50, 2.20, 2.95))
     for s in SIDES:
         rod(p, METAL, (s * 0.9, -3.6, 2.25), (s * 2.1, -3.5, 2.05), 0.09, n=4)
         rod(p, METAL, (s * 0.9, -3.3, 1.75), (s * 2.1, -3.3, 1.95), 0.06, n=4)
         pod(p, far, METAL, s * 2.25, 2.05, [(-4.4, 0.20), (-4.1, 0.40), (-3.1, 0.40), (-2.6, 0.18)], 8)
-        spun(p, far, f"Prop_{'L' if s > 0 else 'R'}", (s * 2.25, -2.50, 2.05), "y", (2, 1.0, 0.17, DARK, None, 20, METAL, 0.12))
+        spun(p, far, f"Prop_{'L' if s > 0 else 'R'}", (s * 2.25, -2.50, 2.05), "y", (2, 1.0, 0.17, DARK, None, 90 - 70 * s, METAL, 0.12), hand=s)
     rod(p, DARK, (0, -6.2, 1.2), (0, -6.2, 0.34), 0.09, n=5)
     wheel(p, far, 0.0, -6.2, 0.34, 0.20)
     lamps(p, 1.13, -6.0, 1.95, 0.12)
@@ -158,7 +158,7 @@ def blimp(p, far):
         rod(p, DARK, (s * 1.0, -8.0, 1.10), (s * 1.0, -4.0, 1.10), 0.035, n=3)     # the rail to hold it by, on two posts
         for y in (-8.0, -4.0):
             rod(p, DARK, (s * 1.0, y, 1.10), (s * 0.86, y, 1.35), 0.03, n=3)
-    door(p, (WHITE,), DARK, (-3.78, 1.75), (-3.02, 3.30))                         # behind the windows
+    door(p, (WHITE,), DARK, (-7.95, 1.75), (-7.18, 3.40))                         # ahead of the windows
     return p
 
 

@@ -79,7 +79,15 @@ class Aircraft(unittest.TestCase):
                 self.assertEqual(len(parts), count, aid)
                 for name, entry in parts.items():
                     with self.subTest(aid, part=name):
-                        self.assertEqual(cuts(aid, name, entry), [])
+                        for turn in (70, 105, 150):                             # with the 15 and 40 of `cuts`, round half a turn
+                            self.assertEqual(cuts(aid, name, {**entry, "kind": "hinge", "limit": turn}), [])
+
+    def test_the_airships_fans_tip_clear(self):
+        parts = manifest()["GV_Airship_Neon_01"]["parts"]
+        self.assertEqual(len(parts), 4)
+        for name, entry in parts.items():
+            with self.subTest(name):
+                self.assertEqual(cuts("GV_Airship_Neon_01", name, entry), [])
 
     def test_the_far_ones_pass_for_the_near_ones(self):
         for aid in NEAR:

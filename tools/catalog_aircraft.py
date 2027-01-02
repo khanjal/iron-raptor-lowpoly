@@ -6,23 +6,23 @@ Plain data like catalog.py, which merges BUILD_AIRCRAFT, ASSETS_AIRCRAFT and PAI
 
 AIR = "vehicles/air"
 OLD_WORDS, NOW_WORDS, NEON_WORDS = "1950s fifties retro classic", "modern today", "future futuristic neon cyberpunk sci-fi"
-RED, BLUE, GREEN, TEAL, NAVY, BLACK, WHITE, GREY, ORANGE, YELLOW = ("barn_red", "truck_blue", "roof_green", "trailer_teal", "navy", "black", "enamel_white", "office_grey",
+RED, BLUE, GREEN, TEAL, NAVY, BLACK, GREY, ORANGE, YELLOW = ("barn_red", "truck_blue", "roof_green", "trailer_teal", "navy", "black", "office_grey",
                                                                    "basket_orange", "paint_yellow")
 CLOTH = {"Green": GREEN, "Orange": ORANGE, "Navy": NAVY}
 # id without "_01": (name, type, tags, what is painted, its own color by name, its swatch, other colors)
 FIFTIES = {
-    "GV_PropLiner_Fifties": ("Propeller airliner, 1950s", f"{AIR}/airliner", "plane four engines passengers", "Line and tail", "Red", "label_red", {"Blue": BLUE, "Green": GREEN, "Navy": NAVY}),
+    "GV_PropLiner_Fifties": ("Propeller airliner, 1950s", f"{AIR}/airliner", "plane four-engined passengers", "Line and tail", "Red", "label_red", {"Blue": BLUE, "Green": GREEN, "Navy": NAVY}),
     "GV_Biplane_Fifties": ("Biplane, 1950s", f"{AIR}/small-plane", "open cockpit trainer wood fabric", "Body", "Blue", BLUE, {"Green": GREEN, "Orange": ORANGE, "Red": RED}),
     "GV_BannerPlane_Fifties": ("Biplane towing a banner, 1950s", f"{AIR}/small-plane", "aerial advertising plain cloth", "Banner's edges", "Red", "label_red", CLOTH),
-    "GV_Blimp_Fifties": ("Blimp, 1950s", f"{AIR}/airship", "lighter than air gondola balloon", "Belt and fins", "Red", "label_red", {"Blue": BLUE, "Green": GREEN, "Navy": NAVY}),
+    "GV_Blimp_Fifties": ("Blimp, 1950s", f"{AIR}/airship", "helium gondola balloon", "Belt and fins", "Red", "label_red", {"Blue": BLUE, "Green": GREEN, "Navy": NAVY}),
 }
 TODAY = {
     "GV_BusinessJet": ("Business jet", f"{AIR}/jet", "private plane winglets t-tail", "Belly, line and fin", "Blue", BLUE, {"Red": RED, "Black": BLACK, "Green": GREEN}),
     "GV_Helicopter": ("Light helicopter", f"{AIR}/helicopter", "rotor chopper skids", "Body", "Red", RED, {"Blue": BLUE, "Green": GREEN, "Black": BLACK}),
-    "GV_SmallPlane": ("Small high-wing plane", f"{AIR}/small-plane", "propeller trainer four seats", "Stripe and fin", "Orange", ORANGE, {"Blue": BLUE, "Red": RED, "Green": GREEN}),
+    "GV_SmallPlane": ("Small high-wing plane", f"{AIR}/small-plane", "propeller trainer tourer", "Stripe and fin", "Orange", ORANGE, {"Blue": BLUE, "Red": RED, "Green": GREEN}),
 }
 FUTURE = {
-    "GV_Airship_Neon": ("Airship with lit panels, neon future", f"{AIR}/airship", "cruise deck fans glowing", "Hull and fins", "Dark", "alien_dark", {"Navy": NAVY, "Gray": GREY}),
+    "GV_Airship_Neon": ("Airship with lit panels, neon future", f"{AIR}/airship", "cruise deck fans glowing", "Hull, fins and fan tops", "Dark", "alien_dark", {"Navy": NAVY, "Gray": GREY}),
     "GV_Tiltrotor_Neon": ("Tiltrotor, neon future", f"{AIR}/helicopter", "rotor pods passengers", "Wing and fin", "Orange", ORANGE, {"Yellow": YELLOW, "Teal": TEAL, "Red": RED}),
     "GV_Shuttle_Neon": ("Orbital shuttle, neon future", f"{AIR}/shuttle", "space plane engines orbit", "Fins", "Orange", ORANGE, {"Yellow": YELLOW, "Teal": TEAL, "Red": RED}),
 }
