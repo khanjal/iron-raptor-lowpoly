@@ -1,4 +1,4 @@
-"""What people on a street ride or push (tools/catalog_rides.py, docs/assets/briefs/rides.md): the brief's sizes and budgets, one piece each,
+"""What people on a street ride or push, today and in the street of other times (tools/catalog_rides.py, docs/assets/briefs/rides.md): the brief's sizes and budgets, one piece each,
 right side out, no flicker, wheels that roll on the ground, and nothing that turns cuts into what stays. Read from the exported GLBs."""
 
 import json
@@ -12,20 +12,26 @@ from tests.glbflicker import flicker
 from tests.glbrig import accessor, cross, dot, read
 from tests.test_city_view import adrift, volume, welded_pieces
 from tests.test_flush_marks import triangles
-from tools.catalog_rides import ASSETS_RIDES, NEAR, far_id
+from tools.catalog_rides import ASSETS_RIDES, ERA, NEAR, far_id
+from tools.paints import palette_entries
 
 ROOT = Path(__file__).resolve().parents[1]
 MODELS = ROOT / "site" / "models"
 LEASH = "GD_DogLeash_01"
+CRUISER, HOVER = "GV_CruiserBike_01", "GV_HoverScooter_01"
+CLOSE = (*NEAR, *ERA)                               # all but the far ones
+STANDS_IN = {CRUISER: "GV_CityBike_01", HOVER: "GV_EScooter_01"}                    # whose rider has to fit it too
 MOST, MOST_FAR = 1500, 150
 SIZES = {                                           # (width, height, length) in meters
     "GV_CityBike_01": (0.65, 1.08, 1.82), "GV_EScooter_01": (0.57, 1.21, 1.23), "GV_MobilityScooter_01": (0.58, 1.09, 1.20),
     "GV_Wheelchair_01": (0.64, 0.93, 1.07), "GV_Rollator_01": (0.56, 0.89, 0.63), "GV_Stroller_01": (0.57, 1.07, 0.98), LEASH: (0.024, 0.34, 1.285),
+    CRUISER: (0.66, 1.08, 1.82), HOVER: (0.57, 1.10, 1.24),
 }
-WHEELS = {"GV_CityBike_01": 2, "GV_EScooter_01": 2, "GV_MobilityScooter_01": 3, "GV_Wheelchair_01": 4, "GV_Rollator_01": 4, "GV_Stroller_01": 4, LEASH: 0}
+WHEELS = {"GV_CityBike_01": 2, "GV_EScooter_01": 2, "GV_MobilityScooter_01": 3, "GV_Wheelchair_01": 4, "GV_Rollator_01": 4, "GV_Stroller_01": 4, LEASH: 0, CRUISER: 2, HOVER: 0}
 CASTERS = ("GV_Wheelchair_01", "GV_Rollator_01", "GV_Stroller_01")
-STEERED = {"GV_CityBike_01": 0.74, "GV_EScooter_01": 0.29, "GV_MobilityScooter_01": 0.29}     # the foot of the head tube: what steers may touch the frame there, not below
-SEATS = {"GV_CityBike_01": 0.08, "GV_MobilityScooter_01": 0.08, "GV_Wheelchair_01": 0.08, "GV_Rollator_01": 0.08, "GV_Stroller_01": 0.05}     # m from the cushion to the hips
+STEERED = {"GV_CityBike_01": 0.74, "GV_EScooter_01": 0.29, "GV_MobilityScooter_01": 0.29, CRUISER: 0.72, HOVER: 0.29}     # the foot of the head tube: what steers may touch the frame there, not below
+SEATS = {"GV_CityBike_01": 0.08, "GV_MobilityScooter_01": 0.08, "GV_Wheelchair_01": 0.08, "GV_Rollator_01": 0.08, "GV_Stroller_01": 0.05, CRUISER: 0.08}     # m from the cushion to the hips
+HOVERS = 0.103                                      # m from the ground to the lowest part of what hovers
 HAND = 0.03                                         # m from the middle of a closed hand to what it holds
 LIKE = {"colour": 0.20, "area": 0.20}               # thin tubes are two pixels wide at farlod's 30 m, so looser than the cars' 5%
 OVERLAP = 0.60
@@ -125,7 +131,7 @@ class Rides(unittest.TestCase):
     def test_sizes_and_budgets(self):
         self.assertEqual(set(manifest()), set(ASSETS_RIDES))
         for aid, size in SIZES.items():
-            for one, most, slack in ((aid, MOST, 0.02), (far_id(aid), MOST_FAR, 0.12)):
+            for one, most, slack in ((aid, MOST, 0.02), (far_id(aid), MOST_FAR, 0.12))[:1 if aid in ERA else 2]:
                 with self.subTest(one):
                     self.assertLessEqual(manifest()[one]["triangles"], most)
                     for want, got in zip(size, manifest()[one]["size"]):
@@ -136,7 +142,7 @@ class Rides(unittest.TestCase):
             with self.subTest(aid):
                 points = [p for _, tri in triangles(MODELS / f"{aid}.glb") for p in tri]
                 if "Leash" not in aid:
-                    self.assertAlmostEqual(min(p[1] for p in points), 0.0, delta=0.001)
+                    self.assertAlmostEqual(min(p[1] for p in points), HOVERS if aid == HOVER else 0.0, delta=0.001)
                 for k, most in ((0, 0.004), (2, 0.05)):
                     self.assertAlmostEqual(min(p[k] for p in points) + max(p[k] for p in points), 0.0, delta=2 * most)
                 self.assertEqual(asset["type"], ASSETS_RIDES[aid]["type"])
@@ -170,25 +176,25 @@ class Rides(unittest.TestCase):
                     self.assertAlmostEqual((min(p[2] for p in points) + max(p[2] for p in points)) / 2, parts[name]["pivot"][1], delta=0.006)
 
     def test_what_steers_takes_its_wheel_along(self):
-        for aid in STEERED:
+        for aid in set(STEERED) - {HOVER}:
             self.assertIn("Steering", nodes(aid)["Wheel_Front"][0], aid)
         for aid in CASTERS:
             for side in "LR":
                 self.assertIn(f"Caster_{side}", nodes(aid)[f"Wheel_F{side}"][0], aid)
 
     def test_nothing_that_turns_cuts_into_what_stays(self):
-        for aid in NEAR:
+        for aid in CLOSE:
             for role in manifest()[aid]["parts"]:
                 with self.subTest(aid, part=role):
                     self.assertEqual(cuts(aid, role), [])
 
     def test_a_stand_folded_down_reaches_the_ground(self):
-        for aid in ("GV_CityBike_01", "GV_EScooter_01"):
+        for aid in ("GV_CityBike_01", "GV_EScooter_01", CRUISER):
             entry, (_, tris) = manifest()[aid]["parts"]["Kickstand"], nodes(aid)["Kickstand"]
             self.assertAlmostEqual(turned(touching.Piece("", tris), entry, entry["limit"]).box[0][2], 0.005, delta=0.006, msg=aid)
 
     def test_hips_and_hands_are_where_they_belong(self):
-        for aid in NEAR:
+        for aid in CLOSE:
             tris = [tri for _, part in nodes(aid).values() for tri in part]
             for name, slot in slots(aid).items():
                 with self.subTest(aid, slot=name):
@@ -201,11 +207,29 @@ class Rides(unittest.TestCase):
                         self.assertEqual(slot.get("facing", 0), 180 if "Rollator" in aid else 0)
 
     def test_two_feet_do_not_stand_in_each_other(self):
-        for aid in NEAR:
+        for aid in CLOSE:
             feet = [slot for name, slot in slots(aid).items() if name.startswith("Foot")]
             if feet:
                 (one, two), size = [foot["position"] for foot in feet], feet[0]["size"]
                 self.assertTrue(any(abs(one[k] - two[k]) >= size[k] - 0.001 for k in (0, 1)), aid)
+
+    def test_a_rider_fits_what_stands_in(self):
+        """The cruiser and the hovering scooter take the places of today's bike and scooter: same hands, hips and feet, a board 3 cm higher."""
+        for aid, old in STANDS_IN.items():
+            self.assertEqual(set(slots(aid)), set(slots(old)))
+            for name, slot in slots(aid).items():
+                with self.subTest(aid, slot=name):
+                    lift = 0.03 if aid == HOVER and name.startswith("Foot") else 0.0
+                    for here, there in zip(slot["position"], (*slots(old)[name]["position"][:2], slots(old)[name]["position"][2] + lift)):
+                        self.assertAlmostEqual(here, there, delta=0.001)
+                    self.assertEqual(slot["part"], slots(old)[name]["part"])
+
+    def test_the_cruiser_has_no_lit_lamp_behind(self):
+        """A bike of the 1950s had a reflector, which shines only when something shines on it."""
+        lit = {k for k, (name, _) in enumerate(palette_entries()) if name.startswith("glow")}
+        lamps = [tri for colour, tri in triangles(MODELS / f"{CRUISER}.glb") if colour in lit]
+        self.assertTrue(lamps)
+        self.assertGreater(min(p[2] for tri in lamps for p in tri), 0.5)
 
     def test_the_far_ones_pass_for_the_near_ones(self):
         for aid in NEAR:
