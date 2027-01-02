@@ -11,6 +11,7 @@ from math import dist
 from tests import glbflicker
 from tests.glbrig import accessor, cross, dot, hit, read, sub
 from tests.test_furniture_hinges import ROOT, add, rotate
+from tools.catalog_park import TREES       # the far park trees: tests/test_park.py measures them
 
 sys.path.insert(0, str(ROOT / "tools"))
 import paints  # noqa: E402
@@ -85,9 +86,10 @@ def terrain_tables():
 
 
 def models():
-    """Every nature model that is not a plant, except what tests/test_city_view.py measures: clouds have nothing under them."""
+    """Every nature model that is not a plant, except what tests/test_city_view.py measures (clouds have nothing under them) and the trees of tests/test_park.py."""
     from tests import test_city_view
-    return [a for a in assets("nature/") if not a["type"].startswith(PLANTED) and a["id"].startswith("NT_") and a["id"] not in test_city_view.SIZES]
+    elsewhere = {*test_city_view.SIZES, *TREES}
+    return [a for a in assets("nature/") if not a["type"].startswith(PLANTED) and a["id"].startswith("NT_") and a["id"] not in elsewhere]
 
 
 @lru_cache(maxsize=None)
@@ -902,7 +904,7 @@ class Centres(unittest.TestCase):
             if a["id"].startswith("NT_"):
                 with self.subTest(a["id"]):
                     tris = coloured(ROOT / "site" / a["glb"])[0]
-                    self.assertEqual(centre_faults(a["id"], tris, a["type"].startswith(PLANTED)), [])
+                    self.assertEqual(centre_faults(a["id"], tris, a["type"].startswith(PLANTED) or a["id"] in TREES), [])      # a tree by its foot
 
     def test_a_model_off_centre_fails(self):
         rock, moved = box((-0.5, 0, -0.5), (0.5, 1, 0.5)), box((-0.4, 0, -0.5), (0.6, 1, 0.5))
