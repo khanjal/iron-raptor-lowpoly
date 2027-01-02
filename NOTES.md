@@ -1207,3 +1207,7 @@ The straw-colored patch on `GP_Farmer_01`'s feed cap was cut at the top and bott
 ## Vehicles to hide in a city (2027-01-02)
 
 2 new models, easter eggs for the city outside an office game's windows (`art/scripts/eggs.py`, group `eggs`, `tools/catalog_eggs.py`, `tests/test_eggs.py`, brief `docs/assets/briefs/eggs.md`); the site goes to 2,271. The owner asked for a flying time-travel car and a ghost-hunting ambulance in the manner of two films. Both film cars are protected designs, so these are our own: the brief lists what is different on purpose. They use the bodies, cabins and wheels of `era_shapes.py`. **Looked at:** both from four sides, and in the game from the office window and from close by. **Not done:** no far versions (there is one of each in view at most), and no lawyer has looked at them.
+
+## Holidays around the world (2027-01-02)
+
+Ten models for holidays the set had nothing for (`art/scripts/holiday_world.py`, `tools/catalog_holiday_world.py`, brief `docs/assets/briefs/holiday.md`, "Around the world"): a kinara, a diya, a Ramadan lantern, a dreidel, a sugar skull, a tangerine tree, sprouted wheat for Nowruz, a mooncake, a gingerbread person and a candy cane; the site goes to 2,284. Most sizes are typical ones from memory; the brief says which were looked up. **Not checked:** on a phone, in a game engine other than three.js, or by someone who keeps these holidays.

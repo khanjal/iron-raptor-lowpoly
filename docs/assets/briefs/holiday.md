@@ -32,3 +32,26 @@ Same rules; kinds under `decor/holiday/`. Scripts: `holiday_halloween.py`, `holi
 | Party hats (stripes, dots, zigzag), paper crown | cone 12 cm across and 17 cm high; crown 18 cm | pompom, elastic; five points, painted jewels | middle of the rim |
 
 The pumpkin head goes on `FM_Scarecrow_01` at (0, 0, 1.57) in its own space (the scarecrow's `PumpkinHead` slot). `FM_Scarecrow_02` is that, ready made. Colours are existing palette names; nothing was added to the palette. No paper ghost.
+
+## Around the world
+
+Ten models so that the set is not only Christmas, Halloween and Easter (`art/scripts/holiday_world.py`, `tools/catalog_holiday_world.py`). Type `decor/holiday/<kind>`, the sweets `food/bakery/<kind>` and `food/boxed/candy-cane`.
+
+| model | real size | what makes it read | origin |
+|---|---|---|---|
+| `GD_Kinara_01` Kinara (Kwanzaa) | 34 cm wide, 19 cm high without flames; candles 2 cm | three red candles on the viewer's left, a black one in the middle, three green on the right; the middle one highest, on a stepped wooden stand | floor, middle |
+| `GD_Diya_01` Diya (Diwali) | 8 cm across, 10 cm with the spout, 3 cm high | a clay bowl drawn out to a spout, oil, a wick with its flame at the spout, a painted band | floor, middle of the bowl |
+| `GD_Fanous_01` Ramadan lantern | 35 cm high, 17 cm across | six sides that widen upward, panes of four colors, a dome, a crescent | floor, middle |
+| `GD_Dreidel_01` Dreidel (Hanukkah) | body 4.5 cm, 10 cm long | a cube with a point and a handle, lying on a side as it does when it has stopped; nun, gimel, hei and shin with their heads to the handle | floor, under the body |
+| `GD_SugarSkull_01` Sugar skull (Day of the Dead) | 10 cm | round white skull, petals round the eyes, a flower on the brow, a stitched row of teeth | floor, middle |
+| `GD_TangerineTree_01` Tangerine tree (Lunar New Year) | 71 cm high, 35 cm across | a round crown full of fruit, red envelopes, a red pot with gold bands | floor, middle |
+| `GD_Sabzeh_01` Sprouted wheat (Nowruz) | 20 cm across, 17 cm high | dense thin blades in a bowl, a red ribbon with a bow | floor, middle |
+| `FD_Mooncake_01` Mooncake (Mid-Autumn) | 7 cm across, 3 cm high | twelve round lobes, a raised rim, a pressed flower | floor, middle |
+| `FD_Gingerbread_01` Gingerbread person | 11 x 8.5 cm, 9 mm thick | the cut-out outline, icing at wrists and ankles, a smile, buttons | floor; lies flat, its head to +Y |
+| `FD_CandyCane_01` Candy cane | 13 cm, 11 mm thick | a hook, a broad and a thin stripe that wind round | floor; lies flat, its hook to +Y |
+
+**Where the facts come from.** Wikipedia, "Kinara": the colors, their places and the order of lighting (the black one first, then from left to right). Wikipedia, "Mooncake": about 10 cm across and 3 to 4 cm thick with a stamped top; this one is the smaller size, and carries a flower instead of writing. All other sizes are typical ones from memory, not looked up. Other low-poly models of these things were not looked at.
+
+**Budget and parts.** Under 1,600 triangles each; the tree 3,500 and the sprouts 2,800, which are all leaves. The flames of the kinara and the diya are their own `Flames` part (`lamp`), from left to right, so that a game can light some of them; the lantern's panes are `Glass` (`lamp`). Each of the three has a warm, flickering `light`. Everything else has no moving part.
+
+**Left out on purpose:** writing on the envelopes, the mooncake and the lantern; brands; figures of gods or people.

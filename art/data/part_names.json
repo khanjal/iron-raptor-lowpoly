@@ -3057,5 +3057,15 @@
  "FD_Muffin_01": {"$main": "Muffin top", "dark_brown": "Paper cup", "navy": "Berries"},
  "FD_Bagel_01": {"$main": "Crust", "cream": "Seeds"},
  "FD_BakeryBox_01": {"$main": "Box and lid", "paint_white": "Liner"},
- "GH_ServingTray_01": {"$main": "Whole tray"}
+ "GH_ServingTray_01": {"$main": "Whole tray"},
+ "GD_Kinara_01": {"$main": "Stand", "wood_dark": "Foot", "cloth_red": "Left candles", "tractor_green": "Right candles", "gold": "Candle cups"},
+ "GD_Diya_01": {"$main": "Bowl", "golden": "Oil", "cream": "Wick", "cloth_red": "Painted squares", "gold": "Squares between"},
+ "GD_Fanous_01": {"$main": "Frame and dome", "label_red": "First panes", "label_blue": "Second panes", "tractor_green": "Third panes"},
+ "GD_Dreidel_01": {"$main": "Body", "paint_white": "Letters", "gold": "Handle"},
+ "GD_SugarSkull_01": {"$main": "Skull"},
+ "GD_TangerineTree_01": {"$main": "Leaves", "label_red": "Pot and envelopes", "gold": "Bands and strings", "pine": "Shaded leaves", "basket_orange": "Fruit"},
+ "GD_Sabzeh_01": {"$main": "Sprouts", "corn_green": "Young sprouts", "lettuce_heart": "Pale sprouts", "tile_blue": "Bowl", "dirt": "Soil"},
+ "FD_Mooncake_01": {"$main": "Cake", "leather_brown": "Rim and pattern"},
+ "FD_Gingerbread_01": {"$main": "Cookie"},
+ "FD_CandyCane_01": {"$main": "Stripes", "paint_white": "Candy"}
 }

@@ -73903,6 +73903,52 @@
    ]
   },
   {
+   "id": "GD_Dreidel_01",
+   "name": "Dreidel",
+   "type": "decor/holiday/dreidel",
+   "tags": [
+    "festive",
+    "hanukkah",
+    "holiday",
+    "letters",
+    "new",
+    "spinning-top",
+    "toy",
+    "winter",
+    "wood"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 244,
+   "size": [
+    0.1,
+    0.045,
+    0.045
+   ],
+   "glb": "models/GD_Dreidel_01.glb",
+   "thumb": "thumbs/GD_Dreidel_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 103,
+     "hex": "#2F6F9F"
+    },
+    {
+     "part": "Letters",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Handle",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ]
+  },
+  {
    "id": "GD_EggBasket_01",
    "name": "Basket of painted eggs",
    "type": "decor/holiday/egg",
@@ -74920,6 +74966,236 @@
    ]
   },
   {
+   "id": "GD_Kinara_01",
+   "name": "Kinara",
+   "type": "decor/holiday/kinara",
+   "tags": [
+    "candles",
+    "candlestick",
+    "festive",
+    "flames",
+    "holiday",
+    "kwanzaa",
+    "new",
+    "winter",
+    "wood"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1002,
+   "size": [
+    0.344,
+    0.216,
+    0.072
+   ],
+   "glb": "models/GD_Kinara_01.glb",
+   "thumb": "thumbs/GD_Kinara_01.png",
+   "parts": {
+    "Flames": {
+     "kind": "lamp",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "limit": 0,
+     "rest": 0.0,
+     "label": "Flames",
+     "short": "Flames",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GD_Kinara_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Stand",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Foot",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    },
+    {
+     "part": "Right candles",
+     "swatch": 39,
+     "hex": "#3F7D3A"
+    },
+    {
+     "part": "Left candles",
+     "swatch": 13,
+     "hex": "#B8443B"
+    },
+    {
+     "part": "Candle cups",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ]
+  },
+  {
+   "id": "GD_Diya_01",
+   "name": "Diya, a clay oil lamp",
+   "type": "decor/holiday/lamp",
+   "tags": [
+    "clay",
+    "diwali",
+    "diya",
+    "festive",
+    "flame",
+    "holiday",
+    "india",
+    "lamp",
+    "light",
+    "new",
+    "oil"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 428,
+   "size": [
+    0.082,
+    0.059,
+    0.1
+   ],
+   "glb": "models/GD_Diya_01.glb",
+   "thumb": "thumbs/GD_Diya_01.png",
+   "parts": {
+    "Flames": {
+     "kind": "lamp",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.03,
+      0.053
+     ],
+     "limit": 0,
+     "rest": 0.0,
+     "label": "Flames",
+     "short": "Flames",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GD_Diya_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Bowl",
+     "swatch": 79,
+     "hex": "#C0643A"
+    },
+    {
+     "part": "Oil",
+     "swatch": 34,
+     "hex": "#D9A441"
+    },
+    {
+     "part": "Wick",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    },
+    {
+     "part": "Painted squares",
+     "swatch": 13,
+     "hex": "#B8443B"
+    },
+    {
+     "part": "Squares between",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ]
+  },
+  {
+   "id": "GD_Fanous_01",
+   "name": "Ramadan lantern",
+   "type": "decor/holiday/lantern",
+   "tags": [
+    "brass",
+    "crescent",
+    "eid",
+    "fanous",
+    "festive",
+    "glass",
+    "holiday",
+    "lantern",
+    "light",
+    "new",
+    "ramadan"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 502,
+   "size": [
+    0.176,
+    0.349,
+    0.152
+   ],
+   "glb": "models/GD_Fanous_01.glb",
+   "thumb": "thumbs/GD_Fanous_01.png",
+   "parts": {
+    "Glass": {
+     "kind": "lamp",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "limit": 0,
+     "rest": 0.0,
+     "label": "Glass",
+     "short": "Glass",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GD_Fanous_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Frame and dome",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "First panes",
+     "swatch": 102,
+     "hex": "#C0392B"
+    },
+    {
+     "part": "Second panes",
+     "swatch": 103,
+     "hex": "#2F6F9F"
+    },
+    {
+     "part": "Third panes",
+     "swatch": 39,
+     "hex": "#3F7D3A"
+    }
+   ]
+  },
+  {
    "id": "GD_PaperLantern_01",
    "name": "Red lantern with tassel",
    "type": "decor/holiday/lantern",
@@ -75598,6 +75874,65 @@
       "72": "#E8922A",
       "57": "#D4AF37"
      }
+    }
+   ]
+  },
+  {
+   "id": "GD_Sabzeh_01",
+   "name": "Sprouted wheat in a bowl",
+   "type": "decor/holiday/plant",
+   "tags": [
+    "bowl",
+    "festive",
+    "grass",
+    "haft-sin",
+    "holiday",
+    "new",
+    "nowruz",
+    "ribbon",
+    "sabzeh",
+    "spring",
+    "sprouts",
+    "wheat"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2644,
+   "size": [
+    0.196,
+    0.166,
+    0.196
+   ],
+   "glb": "models/GD_Sabzeh_01.glb",
+   "thumb": "thumbs/GD_Sabzeh_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Sprouts",
+     "swatch": 78,
+     "hex": "#3F7A3A"
+    },
+    {
+     "part": "Young sprouts",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    },
+    {
+     "part": "Pale sprouts",
+     "swatch": 112,
+     "hex": "#E2EDA0"
+    },
+    {
+     "part": "Bowl",
+     "swatch": 71,
+     "hex": "#7FB3C8"
+    },
+    {
+     "part": "Soil",
+     "swatch": 9,
+     "hex": "#7A5C3E"
     }
    ]
   },
@@ -76309,6 +76644,43 @@
       "100": "#E6E2D6",
       "45": "#D9B957"
      }
+    }
+   ]
+  },
+  {
+   "id": "GD_SugarSkull_01",
+   "name": "Sugar skull",
+   "type": "decor/holiday/skull",
+   "tags": [
+    "autumn",
+    "day-of-the-dead",
+    "festive",
+    "flowers",
+    "holiday",
+    "mexico",
+    "new",
+    "painted",
+    "skull",
+    "sugar"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1508,
+   "size": [
+    0.099,
+    0.105,
+    0.111
+   ],
+   "glb": "models/GD_SugarSkull_01.glb",
+   "thumb": "thumbs/GD_SugarSkull_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Skull",
+     "swatch": 6,
+     "hex": "#E6E2D6"
     }
    ]
   },
@@ -77237,6 +77609,67 @@
       "13": "#2F5F8F",
       "57": "#E6E2D6"
      }
+    }
+   ]
+  },
+  {
+   "id": "GD_TangerineTree_01",
+   "name": "Tangerine tree in a pot",
+   "type": "decor/holiday/tree",
+   "tags": [
+    "citrus",
+    "festive",
+    "fruit",
+    "gold",
+    "holiday",
+    "kumquat",
+    "lunar",
+    "new",
+    "new-year",
+    "plant",
+    "pot",
+    "red",
+    "spring-festival",
+    "tangerine"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 3382,
+   "size": [
+    0.355,
+    0.714,
+    0.351
+   ],
+   "glb": "models/GD_TangerineTree_01.glb",
+   "thumb": "thumbs/GD_TangerineTree_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Pot and envelopes",
+     "swatch": 102,
+     "hex": "#C0392B"
+    },
+    {
+     "part": "Bands and strings",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Shaded leaves",
+     "swatch": 52,
+     "hex": "#2F5A3A"
+    },
+    {
+     "part": "Fruit",
+     "swatch": 124,
+     "hex": "#D9702A"
     }
    ]
   },
@@ -90191,6 +90624,44 @@
    ]
   },
   {
+   "id": "FD_Gingerbread_01",
+   "name": "Gingerbread person",
+   "type": "food/bakery/cookie",
+   "tags": [
+    "baked",
+    "biscuit",
+    "christmas",
+    "cookie",
+    "dessert",
+    "festive",
+    "ginger",
+    "holiday",
+    "icing",
+    "new",
+    "winter"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 598,
+   "size": [
+    0.085,
+    0.009,
+    0.107
+   ],
+   "glb": "models/FD_Gingerbread_01.glb",
+   "thumb": "thumbs/FD_Gingerbread_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Cookie",
+     "swatch": 126,
+     "hex": "#9A5530"
+    }
+   ]
+  },
+  {
    "id": "FD_CookieJar_01",
    "name": "Cookie jar",
    "type": "food/bakery/cookie-jar",
@@ -91124,6 +91595,48 @@
    ]
   },
   {
+   "id": "FD_Mooncake_01",
+   "name": "Mooncake",
+   "type": "food/bakery/mooncake",
+   "tags": [
+    "baked",
+    "cake",
+    "china",
+    "dessert",
+    "festival",
+    "festive",
+    "holiday",
+    "mid-autumn",
+    "moon",
+    "new"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 968,
+   "size": [
+    0.072,
+    0.03,
+    0.072
+   ],
+   "glb": "models/FD_Mooncake_01.glb",
+   "thumb": "thumbs/FD_Mooncake_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Cake",
+     "swatch": 34,
+     "hex": "#D9A441"
+    },
+    {
+     "part": "Rim and pattern",
+     "swatch": 126,
+     "hex": "#9A5530"
+    }
+   ]
+  },
+  {
    "id": "FD_Muffin_01",
    "name": "Blueberry muffin",
    "type": "food/bakery/muffin",
@@ -91322,6 +91835,49 @@
      "swap": {
       "13": "#5A2E6B"
      }
+    }
+   ]
+  },
+  {
+   "id": "FD_CandyCane_01",
+   "name": "Candy cane",
+   "type": "food/boxed/candy-cane",
+   "tags": [
+    "candy",
+    "christmas",
+    "festive",
+    "holiday",
+    "new",
+    "peppermint",
+    "red",
+    "stripes",
+    "sweet",
+    "white",
+    "winter"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1220,
+   "size": [
+    0.048,
+    0.011,
+    0.126
+   ],
+   "glb": "models/FD_CandyCane_01.glb",
+   "thumb": "thumbs/FD_CandyCane_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Stripes",
+     "swatch": 102,
+     "hex": "#C0392B"
+    },
+    {
+     "part": "Candy",
+     "swatch": 6,
+     "hex": "#E6E2D6"
     }
    ]
   },
