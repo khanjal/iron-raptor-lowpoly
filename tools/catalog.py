@@ -2276,3 +2276,11 @@ BUILD.update(catalog_buildings.BUILD_BUILDINGS)
 PAINTS.update(catalog_buildings.PAINTS_BUILDINGS)
 for _id, _r in catalog_buildings.ASSETS_BUILDINGS.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
+# ===== The elevated railway (tools/catalog_elevated.py) ===============================================================
+import catalog_elevated  # noqa: E402
+
+BUILD.update(catalog_elevated.BUILD_ELEVATED)
+PAINTS.update(catalog_elevated.PAINTS_ELEVATED)
+for _id, _r in catalog_elevated.ASSETS_ELEVATED.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])

@@ -1,6 +1,6 @@
 # The buildings of a city street
 
-Fifty-three buildings as shells, to stand in rows outside a window: ordinary city blocks, a small town's main street, and what makes a place read as New York, San Francisco, Las Vegas, Tokyo, London or Paris. Scripts: `art/scripts/city_blocks.py`, `town_street.py`, `city_types.py`, `city_abroad.py`, with the walls made by `facade_kit.py`. Catalog: `tools/catalog_buildings.py`. Checks: `tests/test_city_buildings.py`.
+Sixty-four buildings as shells, to stand in rows outside a window: ordinary city blocks, a small town's main street, and what makes a place read as New York, San Francisco, Las Vegas, Chicago, Tokyo, London or Paris. Scripts: `art/scripts/city_blocks.py`, `town_street.py`, `city_types.py`, `city_chicago.py`, `city_abroad.py`, with the walls made by `facade_kit.py`. Chicago's elevated railway is in `elevated.md`. Catalog: `tools/catalog_buildings.py`. Checks: `tests/test_city_buildings.py`.
 
 The library already has buildings to walk through (houses, a diner, a school, a hospital, a glass tower of 186,000 triangles). They are too heavy to stand by the dozen, so none of these has an inside. The four `Far` houses are new, lighter houses of the same kinds as the Cape Cod, colonial, foursquare and bungalow, not copies held to their outlines.
 
@@ -10,11 +10,11 @@ The library already has buildings to walk through (houses, a diner, a school, a 
 
 - One mesh, origin on the ground in the middle of the footprint, front -Y, real metres. No inside, ground or trees.
 - **Every window pane is its own flat rectangle of two triangles, joined to nothing, in `curtain_dark`, which these models use for nothing else.** An engine finds the panes by that swatch and lights them after dark. Shop windows and the glass of doors are panes too. No curtains or lights are painted on.
-- **No windows on roofs**, and no pane lies over another. On `GB_LondonGlassTower_01` the front leans back by about 6 degrees, so its panes do too, and those at its slanting edges are not quite rectangles.
+- **No windows on roofs**, and no pane lies over another. On `GB_LondonGlassTower_01` the front leans back by about 6 degrees, so its panes do too, and those at its slanting edges are not quite rectangles. `GB_BracedTower_01` narrows on all sides by under 3 degrees.
 - The main wall is one swatch (the table's "Main wall"; `WALLS` in the catalog), so copies in a row can be given other colors. The browser's paints do the same.
 - All sides are finished. A house that stands in a row has blank side walls where its neighbours join.
-- Triangles: up to 3,500 for a building seen from a distance; up to 5,000 for those a player stands across the street from (the main streets, the town, Las Vegas and the Paris corner with the café). Nothing round is under 10 cm apart from rails and wires.
-- Each is a *kind* of building, designed here. No landmark, real hotel, shop, company or sign. The only words are HOTEL, CASINO, SLOTS, MOTEL, CINEMA, a parking P and the H of a landing pad; the Tokyo signs are bars and squares.
+- Triangles: up to 3,500 for a building seen from a distance; up to 5,000 for those a player stands across the street from (the main streets, the town, Las Vegas and the Paris corner with the café), and for three of Chicago's very tall ones, of which a skyline has one each. On those a pane stands for two floors. Nothing round is under 10 cm apart from rails and wires.
+- Each is a *kind* of building, designed here, with no real hotel, shop, company or sign. In Chicago the owner also wanted ones that can be recognised: `GB_RoundTower_01`, `GB_BundledTower_01` and `GB_BracedTower_01` follow Marina City, the Willis Tower and the former John Hancock Center in outline and size, `GB_TerracottaOffice_01`, `GB_ClockTowerOffice_01` and `GB_GrandTheater_01` freely follow the Reliance and Wrigley buildings and the Chicago Theatre. None carries a real name. The only words are CHICAGO, HOTEL, CASINO, SLOTS, MOTEL, CINEMA, a parking P and the H of a landing pad; the Tokyo signs are bars and squares.
 - Lamps, tubes and lit signs are the glowing swatches.
 
 ## What the real ones are like
@@ -25,6 +25,7 @@ Read for this set, in words only; no picture, plan or model was saved or traced.
 - **Main streets**: bulkhead, display window, transom, recessed door, sign board, upper windows, cornice. **White churches**: a square tower, belfry, eight-sided lantern and spire; one in Vermont is 59 feet wide and 135 feet high, ours is smaller.
 - **San Francisco**: the city's planning department tells its wooden houses apart by their bays and tops. Italianate has slanted bays and a heavy bracketed cornice, Stick has square bays and flat boards, Queen Anne has a front gable, shingles and an uneven front.
 - **Las Vegas**: resort towers mostly of 45 to 55 floors and 155 to 224 m. Ours are 28 and 34 floors, so that they fit a skyline beside the others.
+- **Chicago**: Marina City's towers are 179 m from the river to the top of the drum, with 19 floors at the foot of which 17 are a parking ramp (marinacity.org); the 16 rounded bays are general knowledge, and ours has 36 floors of flats. The sizes of the other towers are general knowledge: nine tubes of 22.9 m that stop at floors 50, 66, 90 and 108, 442 m high; 80.8 x 50.3 m at the foot and 48.8 x 30.5 m at 344 m. Greystones stand on lots of 25 by 125 feet, with limestone in front and brick at the sides, a bow of windows beside wide steps, a first floor half a level up, and a stair at the back (moss-design.com).
 - **Tokyo**: a pencil building is 4 to 12 m wide and over five floors, often about ten, on less than 200 square metres.
 - **London**: the Building Act of 1774 sorted houses into four rates by ground area, set window frames back behind the brick and carried party walls up past the roof. Stock brick gave way to white stucco in the 1830s to 1850s.
 - **Paris**: the apartment houses of Haussmann's time are 12 to 20 m high, of five or six floors in cream stone, with shops on the ground, long balconies on the second and fifth floors and a 45 degree zinc roof with small rooms in it.
@@ -103,6 +104,22 @@ Sizes and triangles are those of the built model, with stoops, balconies and sig
 | GB_DesertMotel_01 | Desert motel with sign | 33.8 x 17.5 x 12.6 | 1,364 | tile_blue | open galleries of doors, slanting office roof, roadside sign with an arrow |
 | GB_WeddingChapel_01 | Roadside wedding chapel | 9.1 x 13.4 x 11.8 | 980 | label_white | steep roof, belfry with bell, heart and neon edge, picket fence |
 | GB_StripSign_01 | Casino pylon sign | 10.2 x 4.2 x 33.2 | 852 | gold | frame round a screen, reader board, wings and star on top |
+
+### Chicago
+
+| Id | What | Width x depth x height (m) | Triangles | Main wall | Parts |
+|---|---|---|---|---|---|
+| GB_ChicagoOffice_01 | Early office block with wide windows | 33.4 x 27.4 x 66.3 | 3,498 | fabric_brown | two-storey stone base, wide three-part windows, attic of small windows, deep cornice, roof tank |
+| GB_TerracottaOffice_01 | White-tiled office tower with bays | 19.3 x 28.3 x 63.5 | 3,488 | enamel_white | slanted bays from the third floor up on two streets, plain sides, thin flat cornice |
+| GB_RoundTower_01 | Round river tower over parking | 38.7 x 38.7 x 179.3 | 4,874 | concrete | ramp of open parking decks, flats with sixteen rounded bays a floor, drum on top |
+| GB_BundledTower_01 | Black tower of nine tubes | 69.2 x 69.2 x 524.6 | 3,944 | office_dark | nine tubes that stop at four heights, black plant floors, two white aerials |
+| GB_BracedTower_01 | Black tower with crossed bracing | 82.1 x 51.6 x 456.7 | 2,478 | metal_dark | narrows to the top, five and a half crosses a side, roof house, two aerials |
+| GB_ClockTowerOffice_01 | White office building with clock tower | 36.2 x 28.2 x 128.7 | 4,788 | enamel_white | broad block, tower with a clock on each side, two small stages and a lantern |
+| GB_GreystoneFlats_01 | Greystone of three flats | 7.2 x 21.6 x 13.4 | 1,946 | stucco | stone bow of windows, stoop, porch with balcony, wooden back porches with stairs |
+| GB_TurretFlats_01 | Corner flats with turret and shop | 9.4 x 22.6 x 17.8 | 2,125 | brick | shop with awning and cut corner, round turret with pointed roof, wooden back porches |
+| GB_BrickBungalow_01 | Brick bungalow | 8.3 x 20.7 x 7.9 | 732 | rust | bow of windows, stone bands, side steps with urns, hipped roof with dormer |
+| GB_CourtyardFlats_01 | Courtyard apartment building | 32.2 x 34.2 x 12.5 | 2,590 | log | three wings round a court, stone doorways in it, stepped gables, lamps at the mouth |
+| GB_GrandTheater_01 | Movie palace with tall sign | 20.1 x 37.5 x 29.2 | 1,976 | cream | great arched window, marquee with reader boards, tall sign, stage house |
 
 ### Tokyo
 
