@@ -20,6 +20,8 @@ from mathutils import Vector
 
 PIECES, piece = lib.registry()
 GOLD, RED, WHITE, CREAM, CLAY, FLAME = "gold", "cloth_red", "paint_white", "cream", "terracotta", "glow_amber"
+BRIGHT_RED, BLUE, GREEN, BROWN, BARK, GOLDEN, ORANGE, BLACK = "label_red", "label_blue", "tractor_green", "leather_brown", "bark", "golden", "basket_orange", "black"
+FLAMES = "Flames"                                                          # the part that burns
 
 
 def _flame(p, x, y, z, size=1.0):
@@ -28,7 +30,7 @@ def _flame(p, x, y, z, size=1.0):
 
 
 def _lit(p, at, intensity=0.05):
-    p.emit("light", "Flames", pos=at, colour="warm", range=1.2, intensity=intensity, flicker=True, when="on", shape="point", part="Flames", shine=hol.SHINE)
+    p.emit("light", FLAMES, pos=at, colour="warm", range=1.2, intensity=intensity, flicker=True, when="on", shape="point", part=FLAMES, shine=hol.SHINE)
 
 
 # ===== Candles and lamps ============================================================================================
@@ -48,10 +50,10 @@ def kinara():
     for k in range(-3, 4):
         x, z = pitch * k, base + step * (3 - abs(k))
         lathe(p, GOLD, [(z - 0.002, 0.0150), (z + 0.005, 0.0150), (z + 0.008, 0.0125)], centre=(x, 0), n=10)
-        colour = RED if k < 0 else "tractor_green" if k else "black"
+        colour = RED if k < 0 else GREEN if k else BLACK
         lathe(p, colour, [(z + 0.004, 0.0098), (z + tall - 0.006, 0.0088), (z + tall, 0.0050)], centre=(x, 0), n=8)
         tops.append((x, z + tall - 0.003))
-    with p.part("Flames", pivot=(0, 0, 0), kind="lamp", limit=0):
+    with p.part(FLAMES, pivot=(0, 0, 0), kind="lamp", limit=0):
         for x, z in tops:
             _flame(p, x, 0, z)
     _lit(p, (0, 0, tops[3][1] + 0.01))
@@ -76,16 +78,16 @@ def diya():
     rows = [[Vector(q) for q in ring(z, r, out)] for z, r, out in shape]
     hol.surface(p, rows, lambda i, j: (RED, GOLD)[j % 2] if i == 3 else CLAY)      # a painted band of squares
     hol.fan(p, CLAY, rows[0], Vector((0, 0, 0)), flip=True)
-    skin(p, "golden", [ring(0.017, 0.0325, 0.006), ring(0.0205, 0.0345, 0.0095)])
+    skin(p, GOLDEN, [ring(0.017, 0.0325, 0.006), ring(0.0205, 0.0345, 0.0095)])
     spout = -0.041 - 0.016
     sweep(p, CREAM, [(0, -0.012, 0.0205), (0, -0.034, 0.0235), (0, spout + 0.004, 0.0300)], 0.0028, n=5)
-    with p.part("Flames", pivot=(0, spout + 0.004, 0.030), kind="lamp", limit=0):
+    with p.part(FLAMES, pivot=(0, spout + 0.004, 0.030), kind="lamp", limit=0):
         _flame(p, 0, spout + 0.004, 0.0290, 1.15)
     _lit(p, (0, spout + 0.004, 0.045))
     return p
 
 
-PANES = ("label_red", "glow_amber", "label_blue", "label_red", "glow_amber", "tractor_green")
+PANES = (BRIGHT_RED, "glow_amber", BLUE, BRIGHT_RED, "glow_amber", GREEN)
 
 
 @piece("Fanous")
@@ -99,13 +101,12 @@ def fanous():
     skin(p, GOLD, [ring(0.066, 0.0), ring(0.066, 0.010), ring(0.050, 0.016), ring(0.046, 0.030), ring(0.058, 0.034), ring(0.058, foot)])
     with p.part("Glass", pivot=(0, 0, 0), kind="lamp", limit=0):
         rows = [ring(low, foot - 0.003), ring(low + (high - low) * 0.5, (foot + head) / 2), ring(high, head + 0.003)]
-        hol.surface(p, rows, lambda i, k: PANES[(k + 2 * i) % 6] if i else PANES[k])
+        hol.surface(p, rows, lambda i, k: PANES[(k + 2 * i) % 6])
         for cap, flip in ((rows[0], True), (rows[-1], False)):
             hol.fan(p, GOLD, cap, Vector((0, 0, cap[0].z)), flip)
     for a, b in zip(ring(low + 0.001, foot - 0.002), ring(high + 0.001, head + 0.002)):
         sweep(p, GOLD, [a, b], 0.0042, n=4)
-    for r, z in ((low + (high - low) * 0.5 + 0.0005, (foot + head) / 2),):
-        sweep(p, GOLD, ring(r, z), 0.0034, n=4, closed=True)
+    sweep(p, GOLD, ring((low + high) / 2 + 0.0005, (foot + head) / 2), 0.0034, n=4, closed=True)
     skin(p, GOLD, [ring(0.084, head), ring(0.088, head + 0.006), ring(0.084, head + 0.014), ring(0.060, head + 0.020), ring(0.060, head + 0.026)])
     dome = [ring(0.058, head + 0.024), ring(0.062, head + 0.044), ring(0.050, head + 0.068), ring(0.026, head + 0.088), ring(0.010, head + 0.098)]
     skin(p, GOLD, dome)
@@ -118,7 +119,7 @@ def fanous():
 
 
 # ===== Small things =================================================================================================
-# The four letters, as strokes on a field from -1 to 1 each way: (from, to) pairs. Each is read from right to left round the top.
+# The four letters, as strokes on a field from -1 to 1 each way: (from, to) pairs.
 LETTERS = {"nun": (((-0.15, 0.7), (0.3, 0.7)), ((0.3, 0.7), (0.3, -0.7)), ((-0.45, -0.7), (0.42, -0.7))),
            "gimel": (((-0.1, 0.7), (0.25, 0.7)), ((0.25, 0.7), (0.38, -0.75)), ((0.3, -0.15), (-0.4, -0.75))),
            "hei": (((-0.55, 0.65), (0.55, 0.65)), ((0.45, 0.65), (0.45, -0.75)), ((-0.42, 0.18), (-0.42, -0.75))),
@@ -130,8 +131,8 @@ def dreidel():
     """A painted wooden dreidel lying on one side: a cube with a letter painted on each face, a point at one end and a handle at the other."""
     p = Prop("GD_Dreidel_01")
     half, size = 0.0225, 0.0155
-    faces = ((( 0, -1, 0), (0, 0, 1)), ((0, 0, 1), (0, 1, 0)), ((0, 1, 0), (0, 0, -1)), ((0, 0, -1), (0, -1, 0)))
-    for (facing, up), name in zip(faces, LETTERS):
+    faces = ((0, -1, 0), (0, 0, -1), (0, 1, 0), (0, 0, 1))                  # the next letter is on the left of the one before, as Hebrew is read
+    for facing, name in zip(faces, LETTERS):
         # its stem is up when it spins: here that is -X, so the letters stand with their heads to the stem
         n, across = Vector(facing), Vector((-1, 0, 0)).cross(Vector(facing))
         marks = []
@@ -143,11 +144,11 @@ def dreidel():
             marks.append((WHITE, [tuple(a - side), tuple(b - side), tuple(b + side), tuple(a + side)]))
         def place(u, v, n=n, across=across):
             return Vector((-v, 0, half)) + n * half + across * u
-        painted(p, "label_blue", [(-half, -half), (half, -half), (half, half), (-half, half)], marks, place, facing)
+        painted(p, BLUE, [(-half, -half), (half, -half), (half, half), (-half, half)], marks, place, facing)
     def square(x, h):
         return [Vector((x, h * a, half + h * b)) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
-    skin(p, "label_blue", [square(half, half), square(half + 0.0225, 0.0015)])
-    skin(p, "label_blue", [square(-half, half), square(-half - 0.004, half - 0.005)])
+    skin(p, BLUE, [square(half, half), square(half + 0.0225, 0.0015)])
+    skin(p, BLUE, [square(-half, half), square(-half - 0.004, half - 0.005)])
     lathe(p, GOLD, [(-half - 0.032, 0.0042), (-half - 0.030, 0.0056), (-half - 0.024, 0.0056), (-half - 0.021, 0.0036), (-half - 0.002, 0.0036)], centre=(0, half), axis="x", n=8)
     return p
 
@@ -166,19 +167,19 @@ def sugar_skull():
     for s in (-1, 1):
         for k in range(8):                                                 # petals round each eye
             a = 2 * pi * k / 8
-            spot("fabric_pink" if s < 0 else "basket_orange", s * 0.0195 + 0.0118 * cos(a), 0.0585 + 0.0118 * sin(a), 0.0046, 6)
-        spot("black", s * 0.0195, 0.0585, 0.0100, 10, level=2)
+            spot("fabric_pink" if s < 0 else ORANGE, s * 0.0195 + 0.0118 * cos(a), 0.0585 + 0.0118 * sin(a), 0.0046, 6)
+        spot(BLACK, s * 0.0195, 0.0585, 0.0100, 10, level=2)
         spot("tile_blue", s * 0.0285, 0.0335, 0.0032, 6)
         paint(p, None, [("tile_green", [(s * x, z) for x, z in ((0.012, 0.079), (0.020, 0.086), (0.030, 0.084), (0.021, 0.0805))])], **front)
-        paint(p, None, [("black", [(s * x, z) for x, z in ((0.0004, 0.0385), (0.0052, 0.0410), (0.0048, 0.0455), (0.0004, 0.0490))])], level=2, **front)
+        paint(p, None, [(BLACK, [(s * x, z) for x, z in ((0.0004, 0.0385), (0.0052, 0.0410), (0.0048, 0.0455), (0.0004, 0.0490))])], level=2, **front)
     for k in range(6):                                                    # a flower on the brow
         a = 2 * pi * k / 6
-        spot("label_red", 0.0062 * cos(a), 0.0860 + 0.0062 * sin(a), 0.0040, 6)
+        spot(BRIGHT_RED, 0.0062 * cos(a), 0.0860 + 0.0062 * sin(a), 0.0040, 6)
     spot("paint_yellow", 0, 0.0860, 0.0040, 6, level=2)
-    paint(p, None, [("black", [(-0.021, 0.0205), (0.021, 0.0205), (0.021, 0.0222), (-0.021, 0.0222)])], level=2, **front)
+    paint(p, None, [(BLACK, [(-0.021, 0.0205), (0.021, 0.0205), (0.021, 0.0222), (-0.021, 0.0222)])], level=2, **front)
     for k in range(-3, 4):
         x = 0.0062 * k
-        paint(p, None, [("black", [(x - 0.0007, 0.0150), (x + 0.0007, 0.0150), (x + 0.0007, 0.0280), (x - 0.0007, 0.0280)])], level=2, **front)
+        paint(p, None, [(BLACK, [(x - 0.0007, 0.0150), (x + 0.0007, 0.0150), (x + 0.0007, 0.0280), (x - 0.0007, 0.0280)])], level=2, **front)
     return p
 
 
@@ -186,36 +187,40 @@ def sugar_skull():
 def tangerine_tree():
     """A potted tangerine tree for Lunar New Year, knee high: a red glazed pot with gold bands, a round crown full of small fruit, red envelopes hung in it."""
     p = Prop("GD_TangerineTree_01")
-    lathe(p, "label_red", [(0.0, 0.085), (0.010, 0.092), (0.080, 0.118), (0.140, 0.128), (0.152, 0.136), (0.168, 0.136), (0.168, 0.122), (0.140, 0.116)], n=16)
+    lathe(p, BRIGHT_RED, [(0.0, 0.085), (0.010, 0.092), (0.080, 0.118), (0.140, 0.128), (0.152, 0.136), (0.168, 0.136), (0.168, 0.122), (0.140, 0.116)], n=16)
     for z, r in ((0.024, 0.0985), (0.128, 0.1275)):
         lathe(p, GOLD, [(z - 0.006, r - 0.0035), (z - 0.005, r), (z + 0.005, r + 0.002), (z + 0.006, r - 0.002)], n=16)
     lathe(p, "dirt", [(0.120, 0.100), (0.150, 0.118), (0.156, 0.020)], n=16)
-    sweep(p, "bark", [(0, 0, 0.145), (0.008, 0.004, 0.23), (-0.004, 0, 0.31), (0, 0, 0.42)], [0.016, 0.012, 0.011, 0.008], n=6)
+    sweep(p, BARK, [(0, 0, 0.145), (0.008, 0.004, 0.23), (-0.004, 0, 0.31), (0, 0, 0.42)], [0.016, 0.012, 0.011, 0.008], n=6)
     for k in range(5):
         a = 2 * pi * k / 5 + 0.3
-        sweep(p, "bark", [(0, 0, 0.27 + 0.012 * k), (0.11 * cos(a), 0.11 * sin(a), 0.37 + 0.02 * k)], [0.007, 0.004], n=4)
+        sweep(p, BARK, [(0, 0, 0.27 + 0.012 * k), (0.11 * cos(a), 0.11 * sin(a), 0.37 + 0.02 * k)], [0.007, 0.004], n=4)
     lobes = ((0, 0, 0.47, 0.175, 0.175, 0.150), (0.02, -0.01, 0.60, 0.125, 0.125, 0.105))
     rng = random.Random(8)  # NOSONAR: the scatter of a fixed seed, nothing secret
     leaf_lib.heap(p, lobes, rng, leaf_lib.Foliage(count=62, length=0.090, width=0.046, tones=("leaf_dark", "pine", "leaf_dark", "plant_green"), floor=-10.0, base=0.30,
                                                  stems=None, core_sides=9))
-    for k in range(28):                                                   # the fruit, evenly round the crown, half out of the leaves
-        h = 1 - 1.75 * (k + 0.5) / 28
-        a, flat = 2.39996 * k, (1 - h * h) ** 0.5
-        x, y, z, rx, ry, rz = lobes[1] if h > 0.28 else lobes[0]
-        centre = (x + rx * 0.90 * flat * cos(a), y + ry * 0.90 * flat * sin(a), z + rz * 0.93 * h)
-        r = 0.0215 + 0.003 * (k % 3)
-        hol.ball(p, "basket_orange" if k % 4 else "food_orange", centre, r, n=8, squash=0.9)
-        sweep(p, "bark", [centre, tuple(Vector((x, y, z)).lerp(Vector(centre), 0.45))], 0.0025, n=3)
-    for k, (a, z) in enumerate(((-1.9, 0.44), (-0.9, 0.52), (-1.35, 0.62), (0.6, 0.46), (2.0, 0.50))):
+    hung = []
+    for a, z in ((-1.9, 0.44), (-0.9, 0.52), (-1.35, 0.62), (0.6, 0.46), (2.0, 0.50)):
         out = Vector((cos(a), sin(a), 0))
         across = Vector((-sin(a), cos(a), 0))
         r = 0.176 if z < 0.56 else 0.130
         c = out * r + Vector((0, 0, z))
+        hung += [c, c + Vector((0, 0, 0.045)) - out * 0.03]
         def place(u, v, c=c, across=across):
             return c + across * u + Vector((0, 0, v))
         w, h = 0.019, 0.034
-        painted(p, "label_red", [(-w, -h), (w, -h), (w, h), (-w, h)], [(GOLD, [(0.008 * cos(q), 0.008 * sin(q)) for q in (pi * 2 * j / 8 for j in range(8))])], place, tuple(out), depth=tuple(out * -0.004))
-        sweep(p, GOLD, [tuple(c + Vector((0, 0, h - 0.004)) - out * 0.002), tuple(c + Vector((0, 0, h + 0.022)) - out * 0.080)], 0.0016, n=3)
+        painted(p, BRIGHT_RED, [(-w, -h), (w, -h), (w, h), (-w, h)], [(GOLD, [(0.008 * cos(q), 0.008 * sin(q)) for q in (pi * 2 * j / 8 for j in range(8))])], place, tuple(out), depth=tuple(out * -0.004))
+        sweep(p, GOLD, [tuple(c + Vector((0, 0, h - 0.004)) - out * 0.002), tuple(c + Vector((0, 0, h + 0.022)) - out * 0.110)], 0.0016, n=3)
+    for k in range(34):                                                   # the fruit, evenly round the crown, half out of the leaves
+        h = 1 - 1.75 * (k + 0.5) / 34
+        a, flat = 2.39996 * k, (1 - h * h) ** 0.5
+        x, y, z, rx, ry, rz = lobes[1] if h > 0.28 else lobes[0]
+        centre = (x + rx * 0.90 * flat * cos(a), y + ry * 0.90 * flat * sin(a), z + rz * 0.93 * h)
+        if any((Vector(centre) - c).length < 0.060 for c in hung):          # an envelope hangs here
+            continue
+        r = 0.0215 + 0.003 * (k % 3)
+        hol.ball(p, ORANGE, centre, r, n=8, squash=0.9)
+        sweep(p, BARK, [centre, tuple(Vector((x, y, z)).lerp(Vector(centre), 0.45))], 0.0025, n=3)
     return p
 
 
@@ -237,8 +242,8 @@ def sabzeh():
         corners = [(cos(a + q), sin(a + q)) for q in (0, 2 * pi / 3, 4 * pi / 3)]
         skin(p, ("plant_green", "corn_green", "lettuce_heart", "plant_green")[k % 4],
              [[(r * cos(a) * grow + half * u, r * sin(a) * grow + half * v, z) for u, v in corners] for z, grow, half in ((0.046, 1.0, w), (high, lean, 0.0006))])
-    lathe(p, "label_red", [(0.078, 0.082), (0.078, 0.0915), (0.094, 0.0935), (0.094, 0.082)], n=18, wrap=True)
-    hol.bow(p, "label_red", (0, -0.0900, 0.086), 0.066, thick=0.0042)
+    lathe(p, BRIGHT_RED, [(0.078, 0.082), (0.078, 0.0915), (0.094, 0.0935), (0.094, 0.082)], n=18, wrap=True)
+    hol.bow(p, BRIGHT_RED, (0, -0.0900, 0.086), 0.066, thick=0.0042)
     return p
 
 
@@ -257,20 +262,20 @@ def mooncake():
             out.append(Vector((reach * cos(a), reach * sin(a), z)))
         return out
     rows = [ring(0.0, 0.0335, 0.0036), ring(0.0025, 0.0362, 0.0042), ring(0.0270, 0.0368, 0.0042), ring(0.0300, 0.0346, 0.0040)]
-    hol.surface(p, rows, lambda i, j: "golden" if i < 2 else "leather_brown")
-    hol.fan(p, "golden", rows[0], Vector((0, 0, 0)), flip=True)
+    hol.surface(p, rows, lambda i, j: GOLDEN if i < 2 else BROWN)
+    hol.fan(p, GOLDEN, rows[0], Vector((0, 0, 0)), flip=True)
     inner = [lib.circle(n, r) for r in (0.0288, 0.0268)]
     top = [[Vector((u, v, z)) for u, v in c] for c, z in ((inner[0], 0.0300), (inner[0], 0.0283))]
-    hol.surface(p, [rows[-1], top[0]], lambda i, j: "leather_brown")
-    hol.surface(p, top, lambda i, j: "golden")
-    hol.fan(p, "golden", top[1], Vector((0, 0, 0.0283)))
+    hol.surface(p, [rows[-1], top[0]], lambda i, j: BROWN)
+    hol.surface(p, top, lambda i, j: GOLDEN)
+    hol.fan(p, GOLDEN, top[1], Vector((0, 0, 0.0283)))
     for k in range(6):                                                    # petals that stand in the sunk field
         a = 2 * pi * k / 6
         c, s = cos(a), sin(a)
         outline = [(0.0065, 0), (0.0120, -0.0052), (0.0195, -0.0058), (0.0238, 0), (0.0195, 0.0058), (0.0120, 0.0052)]
         rings = [[(u * c - v * s, u * s + v * c, z) for u, v in lib.inset(outline, by)] for z, by in ((0.0278, 0.0), (0.0296, 0.0004), (0.0300, 0.0012))]
-        skin(p, "leather_brown", rings)
-    lathe(p, "leather_brown", [(0.0278, 0.0052), (0.0298, 0.0048), (0.0303, 0.0036)], n=10)
+        skin(p, BROWN, rings)
+    lathe(p, BROWN, [(0.0278, 0.0052), (0.0298, 0.0048), (0.0303, 0.0036)], n=10)
     return p
 
 
@@ -286,11 +291,11 @@ def gingerbread():
     edge, rim = lib.inset(outline, soft), lib.inset(outline, 0.0)
     rings = [[(x, y, z) for x, y in o] for z, o in ((low, edge), (0.0022, rim), (high - 0.0022, rim), (high, edge))]
     skin_rings = [[Vector(q) for q in r] for r in rings]
-    hol.surface(p, skin_rings, lambda i, j: "leather_brown")
+    hol.surface(p, skin_rings, lambda i, j: BROWN)
     def dot(x, y, r, n=8):
         return [(x + r * cos(2 * pi * k / n), y + r * sin(2 * pi * k / n)) for k in range(n)]
-    marks = [(WHITE, dot(-0.0062, 0.0430, 0.0020)), (WHITE, dot(0.0062, 0.0430, 0.0020)), ("label_red", dot(0, 0.0165, 0.0030)), ("tractor_green", dot(0, 0.0045, 0.0030)),
-             ("label_red", dot(0, -0.0075, 0.0030))]
+    marks = [(WHITE, dot(-0.0062, 0.0430, 0.0020)), (WHITE, dot(0.0062, 0.0430, 0.0020)), (BRIGHT_RED, dot(0, 0.0165, 0.0030)), (GREEN, dot(0, 0.0045, 0.0030)),
+             (BRIGHT_RED, dot(0, -0.0075, 0.0030))]
     smile = [(0.0078 * cos(a), 0.0405 + 0.0075 * sin(a)) for a in (pi * (1.15 + 0.70 * k / 6) for k in range(7))]
     for a, b in zip(smile, smile[1:]):
         marks.append((WHITE, [(a[0], a[1] - 0.0009), (b[0], b[1] - 0.0009), (b[0], b[1] + 0.0009), (a[0], a[1] + 0.0009)]))
@@ -305,8 +310,8 @@ def gingerbread():
     for s in (-1, 1):
         zigzag((s * 0.0335, 0.0120), (s * 0.0335, 0.0248), 0.0014)
         zigzag((s * 0.0115, -0.0395), (s * 0.0235, -0.0365), 0.0014)
-    painted(p, "leather_brown", edge, marks, lambda u, v: (u, v, high), (0, 0, 1))
-    painted(p, "leather_brown", edge, [], lambda u, v: (u, v, low), (0, 0, -1))
+    painted(p, BROWN, edge, marks, lambda u, v: (u, v, high), (0, 0, 1))
+    painted(p, BROWN, edge, [], lambda u, v: (u, v, low), (0, 0, -1))
     return p
 
 
@@ -323,18 +328,23 @@ def candy_cane():
             a = (s - leg) / bend
             return Vector((bend * cos(a), 0.030 + bend * sin(a), r))
         return Vector((-bend, 0.030 - (s - leg - hook), r))
-    whole, steps = leg + hook + tip, 60
+    whole = leg + hook + tip
+    steps = round(whole * turn * n / (2 * pi))                             # each row stands one corner further round than the last
     rows = []
-    for i in range(steps + 1):                                            # the rows turn with the stripe, so that its edge is one clean line
+    for i in range(steps + 1):
         s = whole * i / steps
         way = (at(min(s + 0.001, whole)) - at(max(s - 0.001, 0))).normalized()
         side = way.cross(Vector((0, 0, 1)))
-        angles = [-2 * pi * k / n - turn * s for k in range(n)]
+        angles = [-2 * pi * (k + i) / n for k in range(n)]
         rows.append([at(s) + (side * cos(a) + Vector((0, 0, 1)) * sin(a)) * r for a in angles])
-    hol.surface(p, rows, lambda i, j: "label_red" if j in (0, 1, 2, 5) else WHITE)
-    for row, flip, back in ((rows[0], True, -1), (rows[-1], False, -1)):
-        middle = sum(row, Vector()) / n
-        hol.fan(p, WHITE, row, middle + Vector((0, back * 0.0022, 0)), flip)
+    for low, high in zip(rows, rows[1:]):                                 # cut along the stick, or the slanted faces fold into a saw
+        for j in range(n):
+            k = (j + 1) % n
+            colour = BRIGHT_RED if j in (0, 1, 2, 5) else WHITE
+            hol.facet(p, colour, [low[j], low[k], high[j]])
+            hol.facet(p, colour, [low[k], high[k], high[j]])
+    for row, flip in ((rows[0], True), (rows[-1], False)):
+        hol.fan(p, WHITE, row, sum(row, Vector()) / n + Vector((0, -0.0022, 0)), flip)
     return p
 
 

@@ -77634,11 +77634,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 3382,
+   "triangles": 3246,
    "size": [
-    0.355,
-    0.714,
-    0.351
+    0.356,
+    0.715,
+    0.354
    ],
    "glb": "models/GD_TangerineTree_01.glb",
    "thumb": "thumbs/GD_TangerineTree_01.png",
@@ -91857,10 +91857,10 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 1220,
+   "triangles": 1040,
    "size": [
     0.048,
-    0.011,
+    0.01,
     0.126
    ],
    "glb": "models/FD_CandyCane_01.glb",

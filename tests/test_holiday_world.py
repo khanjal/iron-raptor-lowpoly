@@ -85,6 +85,10 @@ class Lights(unittest.TestCase):
         self.assertEqual(len(flames), 7)
         for flame, candle in zip(flames, candles):
             self.assertAlmostEqual(flame, candle, delta=0.001)
+            top = max(p[1] for s, tri in tris if s in (RED, BLACK, GREEN) for p in tri if abs(p[0] - candle) < 0.015)
+            burning = [p[1] for s, tri in tris if s == FLAME for p in tri if abs(p[0] - candle) < 0.015]
+            self.assertLess(min(burning), top)                            # its foot is in the candle
+            self.assertGreater(max(burning), top + 0.015)
 
     def test_what_burns_gives_light(self):
         for name, part in (("GD_Kinara_01", "Flames"), ("GD_Diya_01", "Flames"), ("GD_Fanous_01", "Glass")):
@@ -94,15 +98,36 @@ class Lights(unittest.TestCase):
                 self.assertEqual([e["part"] for e in doc["emitters"].values() if e["kind"] == "light"], [part])
 
 
+# Where each letter has ink and where it has none, on a field from -1 to 1 each way with its head up, as (across, up).
+INK = {"nun": (((0.3, 0.0), (-0.3, -0.7)), ((-0.4, 0.0), (-0.4, 0.65))),
+       "gimel": (((0.31, 0.0), (-0.2, -0.58)), ((-0.4, 0.3), (0.0, -0.75))),
+       "hei": (((0.45, 0.0), (-0.42, -0.3), (-0.4, 0.65)), ((-0.42, 0.42), (0.0, -0.3))),
+       "shin": (((0.0, -0.65), (-0.55, 0.0), (-0.05, 0.0), (0.52, 0.0)), ((-0.3, 0.3), (0.25, 0.3)))}
+
+
+def _inside(p, tri):
+    turns = [(b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0]) for a, b in zip(tri, tri[1:] + tri[:1])]
+    return all(t >= 0 for t in turns) or all(t <= 0 for t in turns)
+
+
 class Dreidel(unittest.TestCase):
-    def test_a_letter_lies_in_each_of_the_four_sides(self):
-        half = 0.0225
+    """Its handle points to -x. Held with the handle up, a side's right hand is the handle crossed with the way it faces."""
+    HALF, FIELD = 0.0225, 0.0155
+    SIDES = {"nun": (0, 0, 1), "gimel": (0, -1, 0), "hei": (0, 0, -1), "shin": (0, 1, 0)}   # each next letter on the left of the last, as Hebrew is read
+
+    def test_each_side_has_its_letter_the_right_way_round(self):
         letters = [tri for s, tri in triangles(MODELS / "GD_Dreidel_01.glb") if s == WHITE]
-        sides = {"front": lambda p: p[2] - half, "back": lambda p: p[2] + half, "top": lambda p: p[1] - 2 * half, "under": lambda p: p[1]}
-        for name, off in sides.items():
-            with self.subTest(name):
-                self.assertTrue([tri for tri in letters if all(abs(off(p)) < 1e-4 for p in tri)])
-        self.assertTrue(all(any(all(abs(off(p)) < 1e-4 for p in tri) for off in sides.values()) for tri in letters))
+        for name, (_x, y, z) in self.SIDES.items():
+            right = (0, z, -y)                                            # (-1, 0, 0) x (0, y, z)
+            flat = []
+            for tri in letters:
+                if all(abs((p[1] - self.HALF) * y + p[2] * z - self.HALF) < 1e-4 for p in tri):
+                    flat.append([(((p[1] - self.HALF) * right[1] + p[2] * right[2]) / self.FIELD, -p[0] / self.FIELD) for p in tri])
+            ink, none = INK[name]
+            for spots, wanted in ((ink, True), (none, False)):
+                for spot in spots:
+                    with self.subTest(name, spot=spot):
+                        self.assertEqual(any(_inside(spot, tri) for tri in flat), wanted)
 
 
 if __name__ == "__main__":

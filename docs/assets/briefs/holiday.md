@@ -52,6 +52,6 @@ Ten models so that the set is not only Christmas, Halloween and Easter (`art/scr
 
 **Where the facts come from.** Wikipedia, "Kinara": the colors, their places and the order of lighting (the black one first, then from left to right). Wikipedia, "Mooncake": about 10 cm across and 3 to 4 cm thick with a stamped top; this one is the smaller size, and carries a flower instead of writing. All other sizes are typical ones from memory, not looked up. Other low-poly models of these things were not looked at.
 
-**Budget and parts.** Under 1,600 triangles each; the tree 3,500 and the sprouts 2,800, which are all leaves. The flames of the kinara and the diya are their own `Flames` part (`lamp`), from left to right, so that a game can light some of them; the lantern's panes are `Glass` (`lamp`). Each of the three has a warm, flickering `light`. Everything else has no moving part.
+**Budget and parts.** Under 1,600 triangles each; the tree 3,500 and the sprouts 2,800, which are all leaves. The flames of the kinara and the diya are their own `Flames` part (`lamp`), one mesh with one light; the seven of the kinara stand evenly in x, so a game that wants fewer can show a part of the mesh; the lantern's panes are `Glass` (`lamp`). Each of the three has a warm, flickering `light`. Everything else has no moving part.
 
 **Left out on purpose:** writing on the envelopes, the mooncake and the lantern; brands; figures of gods or people.
