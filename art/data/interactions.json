@@ -89625,6 +89625,70 @@
     }
    },
    "slots": {}
+  },
+  "GO_HoloGlobe_01": {
+   "parts": {
+    "Globe": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.168
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GD_HoloKoi_01": {
+   "parts": {
+    "Koi": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.03
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GD_HelperBot_01": {
+   "parts": {
+    "Head": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.13
+     ],
+     "limit": 35,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GD_HoverBonsai_01": {
+   "parts": {
+    "Bowl": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.09
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
   }
  }
 }

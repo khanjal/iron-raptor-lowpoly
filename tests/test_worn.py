@@ -163,7 +163,7 @@ class Worn(unittest.TestCase):
         for aid in (a for a, point in catalog_worn.WEAR.items() if point == "back"):
             behind = [p for p in self.models[aid][0] if p[2] < STRAPS]
             for axis, most in enumerate(BACK):
-                size = max(p[axis] for p in behind) - min(p[axis] for p in behind)
+                size = max((p[axis] for p in behind), default=0) - min((p[axis] for p in behind), default=0)
                 self.assertLessEqual(size, most, f"{aid}, axis {axis}")
 
 

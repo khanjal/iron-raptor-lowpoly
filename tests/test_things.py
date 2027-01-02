@@ -9,9 +9,11 @@ from tests.test_flush_marks import LIMIT, MODELS, triangles, worst_mark
 from tools import catalog_things, paints
 
 ROOT = Path(__file__).resolve().parents[1]
-WALL = {"GD_SunburstClock_01"}                                       # hang: the origin is the middle of the back
+WALL = {"GD_SunburstClock_01", "GD_SpacePorthole_01"}                                     # hang: the origin is the middle of the back
 TRIANGLES = 1600
 ROOM = (.62, .62, .62)                                               # the most width, height and depth of a thing
+TALL = {"GD_Umbrella_Clear_01", "GD_Umbrella_Clear_02"}            # may be larger: an umbrella is
+HOVER = {"GO_HoloGlobe_01", "GD_HoloKoi_01", "GD_HoverBonsai_01"}    # have a part of light, or held up by a magnet, in the air
 GRIP = .062                                                          # metres from the axis: what a hand can close round, or the near side of a cup or a camera
 MATERIALS = {"GlobalPalette", "GlobalPaletteGlass"}
 MARKS = {"GO_Typewriter_01": ("black",), "GO_AddingMachine_01": ("enamel_white",), "GD_AlarmClock_01": ("black",), "GO_Blotter_01": ("navy",),
@@ -37,7 +39,7 @@ class Things(unittest.TestCase):
     def test_size_and_weight(self):
         for aid, asset in self.each():
             self.assertLessEqual(asset["triangles"], TRIANGLES)
-            for got, most in zip(asset["size"], ROOM):
+            for got, most in zip(asset["size"], (1.1, 1.1, 1.1) if aid in TALL else ROOM):
                 self.assertLessEqual(got, most)
 
     def test_they_stand_on_the_floor_or_hang_from_their_back(self):
@@ -52,9 +54,9 @@ class Things(unittest.TestCase):
             self.assertLessEqual({m["name"] for m in doc["materials"]}, MATERIALS)
 
     def test_nothing_floats(self):
-        for aid, _ in self.each():
+        for aid in self.assets.keys() - HOVER:
             pieces = touching.split("", [tuple((x, -z, y) for x, y, z in tri) for _swatch, tri in self.tris[aid]])
-            self.assertEqual(len(touching.loose(pieces, touching.WALL if aid in WALL else touching.FLOOR)), 0)
+            self.assertEqual(len(touching.loose(pieces, touching.WALL if aid in WALL else touching.FLOOR)), 0, aid)
 
     def test_nothing_flickers(self):
         for aid, _ in self.each():

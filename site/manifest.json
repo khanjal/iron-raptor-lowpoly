@@ -57992,6 +57992,94 @@
    "wear": "back"
   },
   {
+   "id": "GW_ShoulderDrone_01",
+   "name": "Shoulder drone",
+   "type": "clothing/back/drone",
+   "tags": [
+    "accessory",
+    "back",
+    "black",
+    "companion",
+    "cyberpunk",
+    "drone",
+    "flying",
+    "future",
+    "futuristic",
+    "glow",
+    "hover",
+    "neon",
+    "new",
+    "robot",
+    "straps",
+    "wearable",
+    "white",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 556,
+   "size": [
+    0.241,
+    0.103,
+    0.089
+   ],
+   "glb": "models/GW_ShoulderDrone_01.glb",
+   "thumb": "thumbs/GW_ShoulderDrone_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Shell",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "Eye",
+     "swatch": 14,
+     "hex": "#6FE8E0"
+    },
+    {
+     "part": "Lamp",
+     "swatch": 107,
+     "hex": "#FFB938"
+    },
+    {
+     "part": "Rotors",
+     "swatch": 3,
+     "hex": "#4A525A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "68": "#1B1B1E",
+      "14": "#FF4B3E",
+      "107": "#FF4B3E",
+      "3": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "68": "#E0B83A",
+      "14": "#6FE8E0",
+      "107": "#B98CFF",
+      "3": "#2E2E32"
+     }
+    }
+   ],
+   "wear": "back"
+  },
+  {
    "id": "GW_Jetpack_01",
    "name": "Toy jetpack",
    "type": "clothing/back/jetpack",
@@ -58229,6 +58317,89 @@
    "wear": "back"
   },
   {
+   "id": "GW_LightWings_01",
+   "name": "Wings of light",
+   "type": "clothing/back/wings",
+   "tags": [
+    "accessory",
+    "amber-and-red",
+    "back",
+    "cyan",
+    "cyan-and-violet",
+    "cyberpunk",
+    "fairy",
+    "future",
+    "futuristic",
+    "glow",
+    "light",
+    "neon",
+    "new",
+    "panes",
+    "robot",
+    "straps",
+    "violet",
+    "wearable",
+    "white",
+    "wings"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 544,
+   "size": [
+    0.471,
+    0.466,
+    0.474
+   ],
+   "glb": "models/GW_LightWings_01.glb",
+   "thumb": "thumbs/GW_LightWings_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "First light",
+     "swatch": 14,
+     "hex": "#6FE8E0"
+    },
+    {
+     "part": "Second light",
+     "swatch": 152,
+     "hex": "#B98CFF"
+    },
+    {
+     "part": "Pack",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Cyan and violet",
+     "hex": "#6FE8E0",
+     "swap": {}
+    },
+    {
+     "name": "Amber and red",
+     "hex": "#FFB938",
+     "swap": {
+      "14": "#FFB938",
+      "152": "#FF4B3E",
+      "84": "#1B1B1E"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E6FFFB",
+     "swap": {
+      "14": "#E6FFFB",
+      "152": "#FFD58A",
+      "84": "#F2F2EE"
+     }
+    }
+   ],
+   "wear": "back"
+  },
+  {
    "id": "GW_GlassesBrowline_01",
    "name": "Browline glasses",
    "type": "clothing/eyewear/glasses",
@@ -58416,6 +58587,79 @@
      "hex": "#E6E2D6",
      "swap": {
       "123": "#E6E2D6"
+     }
+    }
+   ],
+   "wear": "face"
+  },
+  {
+   "id": "GW_GlassesLightRim_01",
+   "name": "Light-rim glasses",
+   "type": "clothing/eyewear/glasses",
+   "tags": [
+    "accessory",
+    "amber-light",
+    "cyan-light",
+    "cyberpunk",
+    "face",
+    "future",
+    "futuristic",
+    "glasses",
+    "glow",
+    "light",
+    "neon",
+    "new",
+    "rims",
+    "spectacles",
+    "violet",
+    "violet-light",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 284,
+   "size": [
+    0.268,
+    0.06,
+    0.193
+   ],
+   "glb": "models/GW_GlassesLightRim_01.glb",
+   "thumb": "thumbs/GW_GlassesLightRim_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Rims",
+     "swatch": 152,
+     "hex": "#B98CFF"
+    },
+    {
+     "part": "Arms",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Violet light",
+     "hex": "#B98CFF",
+     "swap": {}
+    },
+    {
+     "name": "Cyan light",
+     "hex": "#6FE8E0",
+     "swap": {
+      "152": "#6FE8E0",
+      "84": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Amber light",
+     "hex": "#FFB938",
+     "swap": {
+      "152": "#FFB938",
+      "84": "#1B1B1E"
      }
     }
    ],
@@ -58855,6 +59099,79 @@
      "swap": {
       "15": "#E6E2D6",
       "7": "#2B3A55"
+     }
+    }
+   ],
+   "wear": "face"
+  },
+  {
+   "id": "GW_GlowVisor_01",
+   "name": "Light visor",
+   "type": "clothing/eyewear/visor",
+   "tags": [
+    "accessory",
+    "cyan",
+    "cyan-light",
+    "cyberpunk",
+    "face",
+    "future",
+    "futuristic",
+    "glasses",
+    "glow",
+    "neon",
+    "new",
+    "red-light",
+    "robot",
+    "violet-light",
+    "visor",
+    "wearable",
+    "wraparound"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 208,
+   "size": [
+    0.268,
+    0.052,
+    0.222
+   ],
+   "glb": "models/GW_GlowVisor_01.glb",
+   "thumb": "thumbs/GW_GlowVisor_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Light",
+     "swatch": 14,
+     "hex": "#6FE8E0"
+    },
+    {
+     "part": "Visor",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Cyan light",
+     "hex": "#6FE8E0",
+     "swap": {}
+    },
+    {
+     "name": "Red light",
+     "hex": "#FF4B3E",
+     "swap": {
+      "14": "#FF4B3E",
+      "84": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Violet light",
+     "hex": "#B98CFF",
+     "swap": {
+      "14": "#B98CFF",
+      "84": "#F2F2EE"
      }
     }
    ],
@@ -60560,6 +60877,90 @@
    "wear": "hat"
   },
   {
+   "id": "GW_AntennaFins_01",
+   "name": "Antenna ear fins",
+   "type": "clothing/headwear/ear-fins",
+   "tags": [
+    "accessory",
+    "android",
+    "antenna",
+    "black-and-violet",
+    "cyan",
+    "cyberpunk",
+    "ears",
+    "fins",
+    "future",
+    "futuristic",
+    "glow",
+    "head",
+    "headband",
+    "headwear",
+    "neon",
+    "new",
+    "red-and-amber",
+    "robot",
+    "wearable",
+    "white",
+    "white-and-cyan"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 572,
+   "size": [
+    0.308,
+    0.255,
+    0.114
+   ],
+   "glb": "models/GW_AntennaFins_01.glb",
+   "thumb": "thumbs/GW_AntennaFins_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Shell",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "Light",
+     "swatch": 14,
+     "hex": "#6FE8E0"
+    },
+    {
+     "part": "Headband",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White and cyan",
+     "hex": "#F2F2EE",
+     "swap": {}
+    },
+    {
+     "name": "Black and violet",
+     "hex": "#2E2E32",
+     "swap": {
+      "68": "#2E2E32",
+      "14": "#B98CFF",
+      "84": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Red and amber",
+     "hex": "#B8443B",
+     "swap": {
+      "68": "#B8443B",
+      "14": "#FFB938",
+      "84": "#4A525A"
+     }
+    }
+   ],
+   "wear": "ears"
+  },
+  {
    "id": "GW_Earmuffs_01",
    "name": "Earmuffs",
    "type": "clothing/headwear/earmuffs",
@@ -62069,6 +62470,87 @@
    "wear": "neck"
   },
   {
+   "id": "GW_NeonCollar_01",
+   "name": "Neon collar",
+   "type": "clothing/neckwear/collar",
+   "tags": [
+    "accessory",
+    "amber",
+    "clothing",
+    "collar",
+    "cyan",
+    "cyan-and-violet",
+    "cyberpunk",
+    "future",
+    "futuristic",
+    "glow",
+    "high",
+    "neck",
+    "neon",
+    "new",
+    "stiff",
+    "violet",
+    "wearable",
+    "white-collar"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 496,
+   "size": [
+    0.196,
+    0.069,
+    0.2
+   ],
+   "glb": "models/GW_NeonCollar_01.glb",
+   "thumb": "thumbs/GW_NeonCollar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Collar",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    },
+    {
+     "part": "Lower light",
+     "swatch": 14,
+     "hex": "#6FE8E0"
+    },
+    {
+     "part": "Upper light",
+     "swatch": 152,
+     "hex": "#B98CFF"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Cyan and violet",
+     "hex": "#3A3F4A",
+     "swap": {}
+    },
+    {
+     "name": "White collar",
+     "hex": "#F2F2EE",
+     "swap": {
+      "84": "#F2F2EE",
+      "14": "#6FE8E0",
+      "152": "#6FE8E0"
+     }
+    },
+    {
+     "name": "Amber",
+     "hex": "#1B1B1E",
+     "swap": {
+      "84": "#1B1B1E",
+      "14": "#FFB938",
+      "152": "#FF4B3E"
+     }
+    }
+   ],
+   "wear": "neck"
+  },
+  {
    "id": "GW_Lanyard_01",
    "name": "ID lanyard",
    "type": "clothing/neckwear/lanyard",
@@ -62605,6 +63087,166 @@
     }
    ],
    "wear": "hang"
+  },
+  {
+   "id": "GW_LightTie_01",
+   "name": "Tie with a strip of light",
+   "type": "clothing/neckwear/tie",
+   "tags": [
+    "accessory",
+    "chest",
+    "cyan",
+    "cyan-and-violet",
+    "cyberpunk",
+    "formal",
+    "future",
+    "futuristic",
+    "glow",
+    "hanging",
+    "neck",
+    "necktie",
+    "neon",
+    "new",
+    "red",
+    "strip",
+    "tie",
+    "violet",
+    "wearable",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 272,
+   "size": [
+    0.171,
+    0.401,
+    0.292
+   ],
+   "glb": "models/GW_LightTie_01.glb",
+   "thumb": "thumbs/GW_LightTie_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Tie",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    },
+    {
+     "part": "Light",
+     "swatch": 14,
+     "hex": "#6FE8E0"
+    },
+    {
+     "part": "Middle light",
+     "swatch": 152,
+     "hex": "#B98CFF"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Cyan and violet",
+     "hex": "#3A3F4A",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#8A2E2E",
+     "swap": {
+      "84": "#8A2E2E",
+      "14": "#FFB938",
+      "152": "#FFD58A"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "84": "#F2F2EE",
+      "14": "#B98CFF",
+      "152": "#6FE8E0"
+     }
+    }
+   ],
+   "wear": "hang"
+  },
+  {
+   "id": "GW_HoloBadge_01",
+   "name": "Holographic badge",
+   "type": "clothing/pins/badge",
+   "tags": [
+    "accessory",
+    "amber",
+    "badge",
+    "card",
+    "chest",
+    "cyan",
+    "cyberpunk",
+    "future",
+    "futuristic",
+    "glow",
+    "hologram",
+    "id",
+    "neon",
+    "new",
+    "pin",
+    "projector",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 184,
+   "size": [
+    0.072,
+    0.096,
+    0.014
+   ],
+   "glb": "models/GW_HoloBadge_01.glb",
+   "thumb": "thumbs/GW_HoloBadge_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Picture",
+     "swatch": 14,
+     "hex": "#6FE8E0"
+    },
+    {
+     "part": "Clip",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    },
+    {
+     "part": "Bar",
+     "swatch": 152,
+     "hex": "#B98CFF"
+    },
+    {
+     "part": "Writing",
+     "swatch": 151,
+     "hex": "#E6FFFB"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Cyan",
+     "hex": "#6FE8E0",
+     "swap": {}
+    },
+    {
+     "name": "Amber",
+     "hex": "#FFB938",
+     "swap": {
+      "14": "#FFB938",
+      "84": "#F2F2EE",
+      "152": "#FF4B3E",
+      "151": "#FFD58A"
+     }
+    }
+   ],
+   "wear": "chest"
   },
   {
    "id": "GW_SmileyBadge_01",
@@ -66847,6 +67489,166 @@
       "123": "#2E6A4A",
       "34": "#B97C4B",
       "2": "#A9B4BC"
+     }
+    }
+   ],
+   "wear": "wrist"
+  },
+  {
+   "id": "GW_GlowBangles_01",
+   "name": "Glow bangles",
+   "type": "clothing/wrist/bracelet",
+   "tags": [
+    "accessory",
+    "bangles",
+    "bracelet",
+    "cyan-violet-and-amber",
+    "cyberpunk",
+    "future",
+    "futuristic",
+    "glow",
+    "green-and-white",
+    "light",
+    "neon",
+    "new",
+    "party",
+    "rings",
+    "violet-and-white",
+    "wearable",
+    "wrist"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 480,
+   "size": [
+    0.038,
+    0.09,
+    0.09
+   ],
+   "glb": "models/GW_GlowBangles_01.glb",
+   "thumb": "thumbs/GW_GlowBangles_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "First ring",
+     "swatch": 14,
+     "hex": "#6FE8E0"
+    },
+    {
+     "part": "Second ring",
+     "swatch": 152,
+     "hex": "#B98CFF"
+    },
+    {
+     "part": "Third ring",
+     "swatch": 107,
+     "hex": "#FFB938"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Cyan, violet and amber",
+     "hex": "#6FE8E0",
+     "swap": {}
+    },
+    {
+     "name": "Violet and white",
+     "hex": "#B98CFF",
+     "swap": {
+      "14": "#B98CFF",
+      "152": "#E6FFFB",
+      "107": "#E6FFFB"
+     }
+    },
+    {
+     "name": "Green and white",
+     "hex": "#5DF28A",
+     "swap": {
+      "14": "#5DF28A",
+      "152": "#E6FFFB",
+      "107": "#FFD58A"
+     }
+    }
+   ],
+   "wear": "wrist"
+  },
+  {
+   "id": "GW_WristScreen_01",
+   "name": "Wrist screen",
+   "type": "clothing/wrist/smartwatch",
+   "tags": [
+    "accessory",
+    "computer",
+    "cuff",
+    "cyberpunk",
+    "dark",
+    "future",
+    "futuristic",
+    "gadget",
+    "glow",
+    "map",
+    "neon",
+    "new",
+    "screen",
+    "wearable",
+    "white",
+    "wrist",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 316,
+   "size": [
+    0.072,
+    0.103,
+    0.088
+   ],
+   "glb": "models/GW_WristScreen_01.glb",
+   "thumb": "thumbs/GW_WristScreen_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Cuff",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    },
+    {
+     "part": "Light",
+     "swatch": 14,
+     "hex": "#6FE8E0"
+    },
+    {
+     "part": "Screen",
+     "swatch": 61,
+     "hex": "#1E2A33"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Dark",
+     "hex": "#3A3F4A",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "84": "#F2F2EE",
+      "14": "#B98CFF",
+      "61": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "84": "#E0B83A",
+      "14": "#FFB938",
+      "61": "#1E2A33"
      }
     }
    ],
@@ -72610,6 +73412,146 @@
    ]
   },
   {
+   "id": "GD_Umbrella_Clear_01",
+   "name": "Clear umbrella, lit, open",
+   "type": "decor/clutter/umbrella",
+   "tags": [
+    "amber-light",
+    "carry",
+    "clear",
+    "cyan-light",
+    "cyberpunk",
+    "dome",
+    "future",
+    "futuristic",
+    "glow",
+    "hand",
+    "light",
+    "neon",
+    "new",
+    "rain",
+    "umbrella",
+    "violet-light"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 904,
+   "size": [
+    0.89,
+    0.92,
+    0.89
+   ],
+   "glb": "models/GD_Umbrella_Clear_01.glb",
+   "thumb": "thumbs/GD_Umbrella_Clear_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Light",
+     "swatch": 14,
+     "hex": "#6FE8E0"
+    },
+    {
+     "part": "Grip",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Cyan light",
+     "hex": "#6FE8E0",
+     "swap": {}
+    },
+    {
+     "name": "Violet light",
+     "hex": "#B98CFF",
+     "swap": {
+      "14": "#B98CFF"
+     }
+    },
+    {
+     "name": "Amber light",
+     "hex": "#FFB938",
+     "swap": {
+      "14": "#FFB938",
+      "84": "#6B4A2E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_Umbrella_Clear_02",
+   "name": "Clear umbrella, lit, furled",
+   "type": "decor/clutter/umbrella",
+   "tags": [
+    "amber-light",
+    "carry",
+    "clear",
+    "closed",
+    "cyan-light",
+    "cyberpunk",
+    "future",
+    "futuristic",
+    "glow",
+    "hand",
+    "light",
+    "neon",
+    "new",
+    "rain",
+    "umbrella",
+    "violet-light"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 360,
+   "size": [
+    0.08,
+    0.91,
+    0.08
+   ],
+   "glb": "models/GD_Umbrella_Clear_02.glb",
+   "thumb": "thumbs/GD_Umbrella_Clear_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Light",
+     "swatch": 14,
+     "hex": "#6FE8E0"
+    },
+    {
+     "part": "Grip",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Cyan light",
+     "hex": "#6FE8E0",
+     "swap": {}
+    },
+    {
+     "name": "Violet light",
+     "hex": "#B98CFF",
+     "swap": {
+      "14": "#B98CFF"
+     }
+    },
+    {
+     "name": "Amber light",
+     "hex": "#FFB938",
+     "swap": {
+      "14": "#FFB938",
+      "84": "#6B4A2E"
+     }
+    }
+   ]
+  },
+  {
    "id": "GD_UmbrellaStand_01",
    "name": "Umbrella stand",
    "type": "decor/clutter/umbrella-stand",
@@ -73514,6 +74456,83 @@
    ]
   },
   {
+   "id": "GO_TubeClock_01",
+   "name": "Glow tube clock",
+   "type": "decor/desk/clock",
+   "tags": [
+    "black-and-cyan",
+    "clock",
+    "cyberpunk",
+    "desk",
+    "digits",
+    "future",
+    "futuristic",
+    "glow",
+    "neon",
+    "new",
+    "oak",
+    "retro",
+    "time",
+    "tubes",
+    "walnut"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1392,
+   "size": [
+    0.3,
+    0.144,
+    0.084
+   ],
+   "glb": "models/GO_TubeClock_01.glb",
+   "thumb": "thumbs/GO_TubeClock_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Wood",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    },
+    {
+     "part": "Digits",
+     "swatch": 107,
+     "hex": "#FFB938"
+    },
+    {
+     "part": "Rings",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Walnut",
+     "hex": "#6B4A2E",
+     "swap": {}
+    },
+    {
+     "name": "Black and cyan",
+     "hex": "#1B1B1E",
+     "swap": {
+      "1": "#1B1B1E",
+      "107": "#6FE8E0",
+      "27": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Oak",
+     "hex": "#C9A06A",
+     "swap": {
+      "1": "#C9A06A",
+      "107": "#FFB938",
+      "27": "#B06A3B"
+     }
+    }
+   ]
+  },
+  {
    "id": "GO_MacroPad_01",
    "name": "Stream control pad",
    "type": "decor/desk/control-pad",
@@ -73572,6 +74591,82 @@
       "7": "#E6E2D6",
       "15": "#4A525A",
       "3": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_TinyCity_01",
+   "name": "Neon city in a box",
+   "type": "decor/desk/diorama",
+   "tags": [
+    "box",
+    "city",
+    "cyberpunk",
+    "dark-base",
+    "desk",
+    "diorama",
+    "future",
+    "futuristic",
+    "glass",
+    "glow",
+    "neon",
+    "new",
+    "night",
+    "skyline",
+    "towers",
+    "walnut-base",
+    "warm-lights"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1112,
+   "size": [
+    0.16,
+    0.162,
+    0.16
+   ],
+   "glb": "models/GD_TinyCity_01.glb",
+   "thumb": "thumbs/GD_TinyCity_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Base",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    },
+    {
+     "part": "First lights",
+     "swatch": 14,
+     "hex": "#6FE8E0"
+    },
+    {
+     "part": "Second lights",
+     "swatch": 152,
+     "hex": "#B98CFF"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Dark base",
+     "hex": "#3A3F4A",
+     "swap": {}
+    },
+    {
+     "name": "Walnut base",
+     "hex": "#6B4A2E",
+     "swap": {
+      "84": "#6B4A2E"
+     }
+    },
+    {
+     "name": "Warm lights",
+     "hex": "#3A3F4A",
+     "swap": {
+      "14": "#FFB938",
+      "152": "#FFD58A"
      }
     }
    ]
@@ -74751,6 +75846,85 @@
    ]
   },
   {
+   "id": "GO_DataCrystals_01",
+   "name": "Data crystals in a rack",
+   "type": "decor/electronics/data-crystals",
+   "tags": [
+    "crystals",
+    "cyberpunk",
+    "dark-rack",
+    "data",
+    "desk",
+    "future",
+    "futuristic",
+    "glow",
+    "green-cores",
+    "memory",
+    "neon",
+    "new",
+    "storage",
+    "white-rack"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 432,
+   "size": [
+    0.18,
+    0.148,
+    0.072
+   ],
+   "glb": "models/GO_DataCrystals_01.glb",
+   "thumb": "thumbs/GO_DataCrystals_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Rack",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    },
+    {
+     "part": "Left core",
+     "swatch": 14,
+     "hex": "#6FE8E0"
+    },
+    {
+     "part": "Middle core",
+     "swatch": 152,
+     "hex": "#B98CFF"
+    },
+    {
+     "part": "Right core",
+     "swatch": 107,
+     "hex": "#FFB938"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Dark rack",
+     "hex": "#3A3F4A",
+     "swap": {}
+    },
+    {
+     "name": "White rack",
+     "hex": "#F2F2EE",
+     "swap": {
+      "84": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Green cores",
+     "hex": "#3A3F4A",
+     "swap": {
+      "14": "#5DF28A",
+      "152": "#5DF28A",
+      "107": "#5DF28A"
+     }
+    }
+   ]
+  },
+  {
    "id": "GO_Blotter_01",
    "name": "Desk blotter with a letter",
    "type": "decor/electronics/desk-mat",
@@ -75182,6 +76356,196 @@
    ]
   },
   {
+   "id": "GD_HoloKoi_01",
+   "name": "Holographic koi",
+   "type": "decor/electronics/hologram",
+   "tags": [
+    "amber-koi",
+    "calm",
+    "cyberpunk",
+    "desk",
+    "fish",
+    "future",
+    "futuristic",
+    "glow",
+    "hologram",
+    "koi",
+    "neon",
+    "new",
+    "pond",
+    "projector",
+    "violet-koi",
+    "white-dish"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1028,
+   "size": [
+    0.236,
+    0.115,
+    0.236
+   ],
+   "glb": "models/GD_HoloKoi_01.glb",
+   "thumb": "thumbs/GD_HoloKoi_01.png",
+   "parts": {
+    "Koi": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.03,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Koi",
+     "short": "Koi",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GD_HoloKoi_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Koi",
+     "swatch": 107,
+     "hex": "#FFB938"
+    },
+    {
+     "part": "Ripples",
+     "swatch": 14,
+     "hex": "#6FE8E0"
+    },
+    {
+     "part": "Dish",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Amber koi",
+     "hex": "#FFB938",
+     "swap": {}
+    },
+    {
+     "name": "Violet koi",
+     "hex": "#B98CFF",
+     "swap": {
+      "107": "#B98CFF"
+     }
+    },
+    {
+     "name": "White dish",
+     "hex": "#FFB938",
+     "swap": {
+      "84": "#F2F2EE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GO_HoloGlobe_01",
+   "name": "Holographic globe",
+   "type": "decor/electronics/hologram",
+   "tags": [
+    "amber",
+    "cyan-and-green",
+    "cyberpunk",
+    "desk",
+    "earth",
+    "future",
+    "futuristic",
+    "globe",
+    "glow",
+    "hologram",
+    "map",
+    "neon",
+    "new",
+    "projector",
+    "violet",
+    "world"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1526,
+   "size": [
+    0.183,
+    0.259,
+    0.183
+   ],
+   "glb": "models/GO_HoloGlobe_01.glb",
+   "thumb": "thumbs/GO_HoloGlobe_01.png",
+   "parts": {
+    "Globe": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.168,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Globe",
+     "short": "Globe",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GO_HoloGlobe_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Lines",
+     "swatch": 14,
+     "hex": "#6FE8E0"
+    },
+    {
+     "part": "Land",
+     "swatch": 105,
+     "hex": "#5DF28A"
+    },
+    {
+     "part": "Foot",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Cyan and green",
+     "hex": "#6FE8E0",
+     "swap": {}
+    },
+    {
+     "name": "Amber",
+     "hex": "#FFB938",
+     "swap": {
+      "14": "#FFB938",
+      "105": "#FFD58A"
+     }
+    },
+    {
+     "name": "Violet",
+     "hex": "#B98CFF",
+     "swap": {
+      "14": "#B98CFF",
+      "105": "#6FE8E0"
+     }
+    }
+   ]
+  },
+  {
    "id": "GD_Intercom_01",
    "name": "Intercom",
    "type": "decor/electronics/intercom",
@@ -75256,6 +76620,81 @@
      "part": "Keys",
      "swatch": 7,
      "hex": "#1B1B1E"
+    }
+   ]
+  },
+  {
+   "id": "GO_HoloKeys_01",
+   "name": "Projected keyboard",
+   "type": "decor/electronics/keyboard",
+   "tags": [
+    "amber",
+    "cyan",
+    "cyberpunk",
+    "desk",
+    "future",
+    "futuristic",
+    "glow",
+    "green",
+    "hologram",
+    "keyboard",
+    "keys",
+    "neon",
+    "new",
+    "projector",
+    "typing"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 496,
+   "size": [
+    0.335,
+    0.03,
+    0.186
+   ],
+   "glb": "models/GO_HoloKeys_01.glb",
+   "thumb": "thumbs/GO_HoloKeys_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Keys",
+     "swatch": 14,
+     "hex": "#6FE8E0"
+    },
+    {
+     "part": "Side keys",
+     "swatch": 152,
+     "hex": "#B98CFF"
+    },
+    {
+     "part": "Projector",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Cyan",
+     "hex": "#6FE8E0",
+     "swap": {}
+    },
+    {
+     "name": "Amber",
+     "hex": "#FFB938",
+     "swap": {
+      "14": "#FFB938",
+      "152": "#FF4B3E"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#5DF28A",
+     "swap": {
+      "14": "#5DF28A",
+      "152": "#FFD58A"
+     }
     }
    ]
   },
@@ -76005,6 +77444,86 @@
    ]
   },
   {
+   "id": "GO_ClearScreen_01",
+   "name": "See-through side screen",
+   "type": "decor/electronics/monitor",
+   "tags": [
+    "amber",
+    "charts",
+    "cyan",
+    "cyberpunk",
+    "data",
+    "desk",
+    "display",
+    "future",
+    "futuristic",
+    "glass",
+    "glow",
+    "neon",
+    "new",
+    "screen",
+    "white-frame"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 466,
+   "size": [
+    0.446,
+    0.303,
+    0.1
+   ],
+   "glb": "models/GO_ClearScreen_01.glb",
+   "thumb": "thumbs/GO_ClearScreen_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Charts",
+     "swatch": 14,
+     "hex": "#6FE8E0"
+    },
+    {
+     "part": "Accents",
+     "swatch": 152,
+     "hex": "#B98CFF"
+    },
+    {
+     "part": "Line",
+     "swatch": 105,
+     "hex": "#5DF28A"
+    },
+    {
+     "part": "Frame",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Cyan",
+     "hex": "#6FE8E0",
+     "swap": {}
+    },
+    {
+     "name": "Amber",
+     "hex": "#FFB938",
+     "swap": {
+      "14": "#FFB938",
+      "152": "#FF4B3E",
+      "105": "#FFD58A"
+     }
+    },
+    {
+     "name": "White frame",
+     "hex": "#6FE8E0",
+     "swap": {
+      "84": "#F2F2EE"
+     }
+    }
+   ]
+  },
+  {
    "id": "GO_Mouse_Gaming_01",
    "name": "Gaming mouse",
    "type": "decor/electronics/mouse",
@@ -76390,6 +77909,75 @@
    ]
   },
   {
+   "id": "GD_PlasmaGlobe_01",
+   "name": "Plasma globe",
+   "type": "decor/electronics/plasma-globe",
+   "tags": [
+    "ball",
+    "cyan",
+    "cyberpunk",
+    "desk",
+    "future",
+    "futuristic",
+    "glass",
+    "glow",
+    "lightning",
+    "neon",
+    "new",
+    "red",
+    "science",
+    "toy",
+    "violet"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 898,
+   "size": [
+    0.173,
+    0.226,
+    0.173
+   ],
+   "glb": "models/GD_PlasmaGlobe_01.glb",
+   "thumb": "thumbs/GD_PlasmaGlobe_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Lightning",
+     "swatch": 152,
+     "hex": "#B98CFF"
+    },
+    {
+     "part": "Base",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Violet",
+     "hex": "#B98CFF",
+     "swap": {}
+    },
+    {
+     "name": "Cyan",
+     "hex": "#6FE8E0",
+     "swap": {
+      "152": "#6FE8E0"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#FF4B3E",
+     "swap": {
+      "152": "#FF4B3E",
+      "84": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
    "id": "GD_Radio_CB_01",
    "name": "CB radio",
    "type": "decor/electronics/radio-cb",
@@ -76594,6 +78182,113 @@
       "89": "#2F6F9F",
       "57": "#D9A0A8",
       "13": "#6E4FA0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_HelperBot_01",
+   "name": "Desk helper robot",
+   "type": "decor/electronics/robot",
+   "tags": [
+    "assistant",
+    "black",
+    "cyberpunk",
+    "desk",
+    "face",
+    "future",
+    "futuristic",
+    "glow",
+    "helper",
+    "neon",
+    "new",
+    "pencil",
+    "pink",
+    "robot",
+    "toy",
+    "white-and-blue",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 910,
+   "size": [
+    0.159,
+    0.242,
+    0.117
+   ],
+   "glb": "models/GD_HelperBot_01.glb",
+   "thumb": "thumbs/GD_HelperBot_01.png",
+   "parts": {
+    "Head": {
+     "kind": "hinge",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.13,
+      -0.0
+     ],
+     "limit": 35,
+     "rest": 0.0,
+     "label": "Head",
+     "short": "Head",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GD_HelperBot_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Shell",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "Trim",
+     "swatch": 103,
+     "hex": "#2F6F9F"
+    },
+    {
+     "part": "Face",
+     "swatch": 14,
+     "hex": "#6FE8E0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White and blue",
+     "hex": "#F2F2EE",
+     "swap": {}
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "68": "#E0B83A",
+      "103": "#4A525A"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#D9A0A8",
+     "swap": {
+      "68": "#D9A0A8",
+      "103": "#6E4FA0",
+      "14": "#E6FFFB"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "68": "#1B1B1E",
+      "103": "#8A2E2E",
+      "14": "#FFB938"
      }
     }
    ]
@@ -85255,6 +86950,109 @@
    ]
   },
   {
+   "id": "GD_HoverBonsai_01",
+   "name": "Hovering bonsai",
+   "type": "decor/plants/bonsai",
+   "tags": [
+    "autumn",
+    "bonsai",
+    "cherry-blossom",
+    "cyberpunk",
+    "dark-bowl",
+    "desk",
+    "floating",
+    "future",
+    "futuristic",
+    "glow",
+    "levitating",
+    "magnet",
+    "neon",
+    "new",
+    "plant",
+    "tree",
+    "white-bowl"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 868,
+   "size": [
+    0.174,
+    0.24,
+    0.16
+   ],
+   "glb": "models/GD_HoverBonsai_01.glb",
+   "thumb": "thumbs/GD_HoverBonsai_01.png",
+   "parts": {
+    "Bowl": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.09,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Bowl",
+     "short": "Bowl",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GD_HoverBonsai_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Bowl",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Foot",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Dark bowl",
+     "hex": "#3A3F4A",
+     "swap": {}
+    },
+    {
+     "name": "Cherry blossom",
+     "hex": "#3A3F4A",
+     "swap": {
+      "50": "#EFB3AC"
+     }
+    },
+    {
+     "name": "White bowl",
+     "hex": "#F2F2EE",
+     "swap": {
+      "84": "#F2F2EE",
+      "1": "#C9A06A"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#3A3F4A",
+     "swap": {
+      "50": "#E8922A"
+     }
+    }
+   ]
+  },
+  {
    "id": "GD_FlowerBunch_01",
    "name": "Bunch of flowers",
    "type": "decor/plants/bouquet",
@@ -90212,6 +92010,91 @@
      "part": "Mountains",
      "swatch": 63,
      "hex": "#56708F"
+    }
+   ]
+  },
+  {
+   "id": "GD_SpacePorthole_01",
+   "name": "Porthole to space",
+   "type": "decor/wall/screen",
+   "tags": [
+    "blue-planet",
+    "cyberpunk",
+    "future",
+    "futuristic",
+    "glow",
+    "neon",
+    "new",
+    "orange-planet",
+    "planet",
+    "ring",
+    "screen",
+    "ship",
+    "stars",
+    "violet-planet",
+    "wall",
+    "window"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 992,
+   "size": [
+    0.45,
+    0.45,
+    0.049
+   ],
+   "glb": "models/GD_SpacePorthole_01.glb",
+   "thumb": "thumbs/GD_SpacePorthole_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Rim",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Planet",
+     "swatch": 79,
+     "hex": "#C0643A"
+    },
+    {
+     "part": "Clouds",
+     "swatch": 100,
+     "hex": "#E8922A"
+    },
+    {
+     "part": "Ring",
+     "swatch": 159,
+     "hex": "#FFD58A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Orange planet",
+     "hex": "#A9B4BC",
+     "swap": {}
+    },
+    {
+     "name": "Blue planet",
+     "hex": "#4A525A",
+     "swap": {
+      "2": "#4A525A",
+      "79": "#56708F",
+      "100": "#7FB3C8",
+      "159": "#6FE8E0"
+     }
+    },
+    {
+     "name": "Violet planet",
+     "hex": "#D4AF37",
+     "swap": {
+      "2": "#D4AF37",
+      "79": "#6E4FA0",
+      "100": "#5A2E6B",
+      "159": "#B98CFF"
+     }
     }
    ]
   },
@@ -97629,6 +99512,84 @@
    ]
   },
   {
+   "id": "FD_GlowDrink_01",
+   "name": "Glowing drink",
+   "type": "food/drinks/cocktail",
+   "tags": [
+    "carry",
+    "cyberpunk",
+    "drink",
+    "future",
+    "futuristic",
+    "glass",
+    "glow",
+    "green",
+    "ice",
+    "lemon",
+    "neon",
+    "new",
+    "party",
+    "straw",
+    "sunset",
+    "violet-and-cyan"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 408,
+   "size": [
+    0.094,
+    0.177,
+    0.074
+   ],
+   "glb": "models/FD_GlowDrink_01.glb",
+   "thumb": "thumbs/FD_GlowDrink_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Bottom",
+     "swatch": 152,
+     "hex": "#B98CFF"
+    },
+    {
+     "part": "Middle",
+     "swatch": 81,
+     "hex": "#6E4FA0"
+    },
+    {
+     "part": "Top",
+     "swatch": 14,
+     "hex": "#6FE8E0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Violet and cyan",
+     "hex": "#B98CFF",
+     "swap": {}
+    },
+    {
+     "name": "Sunset",
+     "hex": "#FF4B3E",
+     "swap": {
+      "152": "#FF4B3E",
+      "81": "#E8922A",
+      "14": "#FFD58A"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#5DF28A",
+     "swap": {
+      "152": "#5DF28A",
+      "81": "#3F7A3A",
+      "14": "#E6FFFB"
+     }
+    }
+   ]
+  },
+  {
    "id": "FD_TakeawayCup_01",
    "name": "Takeaway coffee",
    "type": "food/drinks/coffee",
@@ -98188,6 +100149,83 @@
      "swap": {
       "123": "#D98A8A",
       "13": "#EFB3AC"
+     }
+    }
+   ]
+  },
+  {
+   "id": "FD_NoodleBowl_01",
+   "name": "Bowl of noodles",
+   "type": "food/meals/noodles",
+   "tags": [
+    "blue-bowl",
+    "carry",
+    "chopsticks",
+    "cyberpunk",
+    "egg",
+    "food",
+    "future",
+    "futuristic",
+    "glow",
+    "neon",
+    "new",
+    "noodles",
+    "ramen",
+    "red-bowl",
+    "soup",
+    "spicy",
+    "street"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1416,
+   "size": [
+    0.281,
+    0.108,
+    0.179
+   ],
+   "glb": "models/FD_NoodleBowl_01.glb",
+   "thumb": "thumbs/FD_NoodleBowl_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Bowl",
+     "swatch": 123,
+     "hex": "#C8243A"
+    },
+    {
+     "part": "Broth",
+     "swatch": 34,
+     "hex": "#D9A441"
+    },
+    {
+     "part": "Chopsticks",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red bowl",
+     "hex": "#C8243A",
+     "swap": {}
+    },
+    {
+     "name": "Blue bowl",
+     "hex": "#2E4A7A",
+     "swap": {
+      "123": "#2E4A7A"
+     }
+    },
+    {
+     "name": "Spicy",
+     "hex": "#1B1B1E",
+     "swap": {
+      "123": "#1B1B1E",
+      "34": "#9A5A3A",
+      "1": "#C9A06A"
      }
     }
    ]

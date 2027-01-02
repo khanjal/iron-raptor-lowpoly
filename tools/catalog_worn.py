@@ -1,10 +1,10 @@
-"""The worn accessories (art/scripts/worn_hats.py, worn_head.py, worn_body.py; docs/assets/briefs/worn.md): how the models are built, described and painted.
+"""The worn accessories (art/scripts/worn_hats.py, worn_head.py, worn_body.py, worn_fifties.py, worn_future.py; docs/assets/briefs/worn.md): how the models are built, described and painted.
 
 Plain data like catalog_holiday.py; catalog.py merges BUILD_WORN, ASSETS_WORN and PAINTS_WORN at its end. The first paint part of every item is its main
 colour: a swatch that nothing else on the item uses, which a game can recolour. WEAR says at which point of art/data/wear_points.json each is worn.
 """
 
-BUILD_WORN = {name: {"script": f"{name}.py", "ids": []} for name in ("worn_hats", "worn_head", "worn_body", "worn_fifties")}
+BUILD_WORN = {name: {"script": f"{name}.py", "ids": []} for name in ("worn_hats", "worn_head", "worn_body", "worn_fifties", "worn_future")}
 ASSETS_WORN, PAINTS_WORN, WEAR = {}, {}, {}
 HEADWEAR, NECKWEAR, BAND = "clothing/headwear/", "clothing/neckwear/", "Band and shells"
 # wear point -> (build group, type path, tags)
@@ -231,3 +231,32 @@ _fifties("chest", "GW_PocketPens_01", "Pocket full of pens", "pocket-pens", "pen
 _fifties("wrist", "GW_CharmBracelet_01", "Charm bracelet", "bracelet", "bracelet charms chain jewelry heart star gold", "Gold",
          {"Chain": "gold", "Heart": "berry_red", "Star and bell": "golden", "Coin": "metal_galv"},
          (("Silver", ("metal_galv", "fabric_pink", "fabric_grey", "gold")), ("Copper", ("copper", "book_green", "egg_brown", "metal_galv"))))
+
+# ---- the neon future (art/scripts/worn_future.py) --------------------------------------------------------------------------------------
+
+
+def _future(point, aid, label, kind, extra, base, parts, presets):
+    _worn(point, aid, label, kind, f"future futuristic neon cyberpunk glow {extra}", base, parts, presets, build="worn_future")
+
+
+SLATE, CYAN, VIOLET, AMBER, WHITE = "alien_dark", "glow_cyan", "glow_violet", "glow_amber", "enamel_white"
+_future("face", "GW_GlowVisor_01", "Light visor", "visor", "visor glasses wraparound robot cyan", "Cyan light", {"Light": CYAN, "Visor": SLATE},
+        (("Red light", ("glow_red", "black")), ("Violet light", (VIOLET, WHITE))))
+_future("face", "GW_GlassesLightRim_01", "Light-rim glasses", "glasses", "glasses spectacles rims light violet", "Violet light", {"Rims": VIOLET, "Arms": SLATE},
+        (("Cyan light", (CYAN, WHITE)), ("Amber light", (AMBER, "black"))))
+_future("ears", "GW_AntennaFins_01", "Antenna ear fins", "ear-fins", "antenna fins android robot headband white cyan", "White and cyan", {"Shell": WHITE, "Light": CYAN, "Headband": SLATE},
+        (("Black and violet", ("rubber", VIOLET, "black")), ("Red and amber", ("cloth_red", AMBER, "metal_dark"))))
+_future("neck", "GW_NeonCollar_01", "Neon collar", "collar", "collar high stiff cyan violet", "Cyan and violet", {"Collar": SLATE, "Lower light": CYAN, "Upper light": VIOLET},
+        (("White collar", (WHITE, CYAN, CYAN)), ("Amber", ("black", AMBER, "glow_red"))))
+_future("hang", "GW_LightTie_01", "Tie with a strip of light", "tie", "tie necktie formal strip cyan violet", "Cyan and violet", {"Tie": SLATE, "Light": CYAN, "Middle light": VIOLET},
+        (("Red", ("book_red", AMBER, "glow_warm")), ("White", (WHITE, VIOLET, CYAN))))
+_future("chest", "GW_HoloBadge_01", "Holographic badge", "badge", "hologram badge id card projector cyan", "Cyan", {"Picture": CYAN, "Clip": SLATE, "Bar": VIOLET, "Writing": "glow_white"},
+        (("Amber", (AMBER, WHITE, "glow_red", "glow_warm")),))
+_future("wrist", "GW_WristScreen_01", "Wrist screen", "smartwatch", "wrist computer screen cuff map gadget", "Dark", {"Cuff": SLATE, "Light": CYAN, "Screen": "screen"},
+        (("White", (WHITE, VIOLET, "black")), ("Yellow", ("paint_yellow", AMBER, "screen"))))
+_future("wrist", "GW_GlowBangles_01", "Glow bangles", "bracelet", "bangles bracelet rings light party", "Cyan, violet and amber", {"First ring": CYAN, "Second ring": VIOLET, "Third ring": AMBER},
+        (("Violet and white", (VIOLET, "glow_white", "glow_white")), ("Green and white", ("glow_green", "glow_white", "glow_warm"))))
+_future("back", "GW_LightWings_01", "Wings of light", "wings", "wings light fairy robot panes cyan violet", "Cyan and violet", {"First light": CYAN, "Second light": VIOLET, "Pack": SLATE},
+        (("Amber and red", (AMBER, "glow_red", "black")), ("White", ("glow_white", "glow_warm", WHITE))))
+_future("back", "GW_ShoulderDrone_01", "Shoulder drone", "drone", "drone robot companion hover flying white", "White", {"Shell": WHITE, "Eye": CYAN, "Lamp": AMBER, "Rotors": "metal_dark"},
+        (("Black", ("black", "glow_red", "glow_red", "metal_galv")), ("Yellow", ("paint_yellow", CYAN, VIOLET, "rubber"))))

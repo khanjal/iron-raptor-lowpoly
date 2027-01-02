@@ -7,6 +7,7 @@ above its foot the hand closes round each, in metres (None: both hands hold it, 
 WHITE, CREAM, BLACK, RED, NAVY, TEAL, GREEN, PINK = "enamel_white", "enamel_cream", "black", "cloth_red", "navy", "trailer_teal", "fabric_green", "fabric_pink"
 STEEL, BRASS, WALNUT, LEATHER, MUSTARD, BLUE, GREY = "metal_galv", "gold", "wood_dark", "leather_brown", "fabric_mustard", "label_blue", "office_grey"
 DARK, PAPER, OAK, KEYS, CASE = "metal_dark", "paper", "wood_light", "Keys", "Case"
+CYAN, VIOLET, AMBER, SLATE = "glow_cyan", "glow_violet", "glow_amber", "alien_dark"
 
 
 def _row(name, type_, tags):
@@ -33,9 +34,33 @@ FIFTIES = {
     "FD_Milkshake_01": _fifties("Strawberry milkshake", "food/drinks/milkshake", "carry drink diner dessert ice cream cherry straw"),
     "GD_SunburstClock_01": _fifties("Sunburst wall clock", "decor/wall/clock", "wall clock time atomic rays brass"),
 }
-ASSETS_THINGS = {**FIFTIES}
-BUILD_THINGS = {"desk_fifties": {"script": "desk_fifties.py", "ids": list(FIFTIES)}}
-CARRIED = {"GD_PressCamera_01": .08, "GD_Handbag_01": .268, "GD_HatBox_01": .315, "GD_Record_01": None, "FD_Milkshake_01": .09}
+
+
+def _future(name, type_, tags):
+    return _row(name, type_, f"future futuristic neon cyberpunk glow {tags}")
+
+
+FUTURE = {
+    "GO_HoloGlobe_01": _future("Holographic globe", "decor/electronics/hologram", "desk hologram globe world map earth projector"),
+    "GD_HoloKoi_01": _future("Holographic koi", "decor/electronics/hologram", "desk hologram fish koi pond projector calm"),
+    "GO_HoloKeys_01": _future("Projected keyboard", "decor/electronics/keyboard", "desk hologram keyboard keys projector typing"),
+    "GO_ClearScreen_01": _future("See-through side screen", "decor/electronics/monitor", "desk screen glass display charts data"),
+    "GO_TubeClock_01": _future("Glow tube clock", "decor/desk/clock", "desk clock tubes digits time walnut retro"),
+    "GD_PlasmaGlobe_01": _future("Plasma globe", "decor/electronics/plasma-globe", "desk lightning ball glass violet toy science"),
+    "GO_DataCrystals_01": _future("Data crystals in a rack", "decor/electronics/data-crystals", "desk crystals memory storage data"),
+    "GD_HelperBot_01": _future("Desk helper robot", "decor/electronics/robot", "desk robot helper assistant toy pencil face"),
+    "GD_HoverBonsai_01": _future("Hovering bonsai", "decor/plants/bonsai", "desk plant tree bonsai floating magnet levitating"),
+    "GD_TinyCity_01": _future("Neon city in a box", "decor/desk/diorama", "desk city towers night skyline diorama glass box"),
+    "GD_SpacePorthole_01": _future("Porthole to space", "decor/wall/screen", "wall window screen planet ring stars ship"),
+    "FD_NoodleBowl_01": _future("Bowl of noodles", "food/meals/noodles", "carry food noodles ramen soup egg chopsticks street"),
+    "FD_GlowDrink_01": _future("Glowing drink", "food/drinks/cocktail", "carry drink glass ice lemon straw party"),
+    "GD_Umbrella_Clear_01": _future("Clear umbrella, lit, open", "decor/clutter/umbrella", "carry hand umbrella rain clear dome light"),
+    "GD_Umbrella_Clear_02": _future("Clear umbrella, lit, furled", "decor/clutter/umbrella", "carry hand umbrella rain clear closed light"),
+}
+ASSETS_THINGS = {**FIFTIES, **FUTURE}
+BUILD_THINGS = {"desk_fifties": {"script": "desk_fifties.py", "ids": list(FIFTIES)}, "desk_future": {"script": "desk_future.py", "ids": list(FUTURE)}}
+CARRIED = {"GD_PressCamera_01": .08, "GD_Handbag_01": .268, "GD_HatBox_01": .315, "GD_Record_01": None, "FD_Milkshake_01": .09,
+           "FD_NoodleBowl_01": None, "FD_GlowDrink_01": .06, "GD_Umbrella_Clear_01": .06, "GD_Umbrella_Clear_02": .85}
 
 
 def _paint(base, parts, **presets):
@@ -59,4 +84,20 @@ PAINTS_THINGS = {
     "GD_Record_01": _paint("Teal sleeve", {"Sleeve": TEAL, "Sun": MUSTARD, "Sun ring": RED}, Red_sleeve=("book_red", "paint_yellow", "food_orange"), Blue_sleeve=(BLUE, PINK, "alien_violet")),
     "FD_Milkshake_01": _paint("Strawberry", {"Shake": PINK, "Straw": RED}, Chocolate=("teddy", RED), Vanilla=("cream", BLUE), Mint=("tile_green", RED)),
     "GD_SunburstClock_01": _paint("Walnut and brass", {"Rays": WALNUT, "Metal": BRASS, "Face": CREAM}, Teal=(TEAL, BRASS, WHITE), Black=(BLACK, BRASS, WHITE)),
+    "GO_HoloGlobe_01": _paint("Cyan and green", {"Lines": CYAN, "Land": "glow_green", "Foot": SLATE}, Amber=(AMBER, "glow_warm"), Violet=(VIOLET, CYAN)),
+    "GD_HoloKoi_01": _paint("Amber koi", {"Koi": AMBER, "Ripples": CYAN, "Dish": SLATE}, Violet_koi=(VIOLET,), White_dish=(None, None, WHITE)),
+    "GO_HoloKeys_01": _paint("Cyan", {"Keys": CYAN, "Side keys": VIOLET, "Projector": SLATE}, Amber=(AMBER, "glow_red"), Green=("glow_green", "glow_warm")),
+    "GO_ClearScreen_01": _paint("Cyan", {"Charts": CYAN, "Accents": VIOLET, "Line": "glow_green", "Frame": SLATE}, Amber=(AMBER, "glow_red", "glow_warm"), White_frame=(None, None, None, WHITE)),
+    "GO_TubeClock_01": _paint("Walnut", {"Wood": WALNUT, "Digits": AMBER, "Rings": BRASS}, Black_and_cyan=(BLACK, CYAN, STEEL), Oak=(OAK, AMBER, "copper")),
+    "GD_PlasmaGlobe_01": _paint("Violet", {"Lightning": VIOLET, "Base": SLATE}, Cyan=(CYAN,), Red=("glow_red", BLACK)),
+    "GO_DataCrystals_01": _paint("Dark rack", {"Rack": SLATE, "Left core": CYAN, "Middle core": VIOLET, "Right core": AMBER}, White_rack=(WHITE,), Green_cores=(None, "glow_green", "glow_green", "glow_green")),
+    "GD_HelperBot_01": _paint("White and blue", {"Shell": WHITE, "Trim": BLUE, "Face": CYAN}, Yellow=("paint_yellow", DARK), Pink=(PINK, "alien_violet", "glow_white"), Black=(BLACK, "book_red", AMBER)),
+    "GD_HoverBonsai_01": _paint("Dark bowl", {"Bowl": SLATE, "Leaves": "leaf_dark", "Foot": WALNUT}, Cherry_blossom=(None, "pink"), White_bowl=(WHITE, None, OAK), Autumn=(None, "food_orange")),
+    "GD_TinyCity_01": _paint("Dark base", {"Base": SLATE, "First lights": CYAN, "Second lights": VIOLET}, Walnut_base=(WALNUT,), Warm_lights=(None, AMBER, "glow_warm")),
+    "GD_SpacePorthole_01": _paint("Orange planet", {"Rim": STEEL, "Planet": "terracotta", "Clouds": "food_orange", "Ring": "glow_warm"}, Blue_planet=(DARK, "fabric_blue", "tile_blue", CYAN),
+                                  Violet_planet=(BRASS, "alien_violet", "grape_purple", VIOLET)),
+    "FD_NoodleBowl_01": _paint("Red bowl", {"Bowl": "berry_red", "Broth": "golden", "Chopsticks": WALNUT}, Blue_bowl=("book_blue",), Spicy=(BLACK, "rust", OAK)),
+    "FD_GlowDrink_01": _paint("Violet and cyan", {"Bottom": VIOLET, "Middle": "alien_violet", "Top": CYAN}, Sunset=("glow_red", "food_orange", "glow_warm"), Green=("glow_green", "plant_green", "glow_white")),
+    "GD_Umbrella_Clear_01": _paint("Cyan light", {"Light": CYAN, "Grip": SLATE}, Violet_light=(VIOLET,), Amber_light=(AMBER, WALNUT)),
+    "GD_Umbrella_Clear_02": _paint("Cyan light", {"Light": CYAN, "Grip": SLATE}, Violet_light=(VIOLET,), Amber_light=(AMBER, WALNUT)),
 }
