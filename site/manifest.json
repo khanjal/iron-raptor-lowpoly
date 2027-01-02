@@ -42732,6 +42732,167 @@
    ]
   },
   {
+   "id": "GB_DesertWheel_01",
+   "name": "Large observation wheel",
+   "type": "building/las-vegas/attraction",
+   "tags": [
+    "as-built",
+    "blue",
+    "building",
+    "cabins",
+    "city",
+    "desert",
+    "exterior",
+    "ferris",
+    "landmark",
+    "las-vegas",
+    "lights",
+    "new",
+    "red",
+    "shell",
+    "turning",
+    "usa",
+    "wheel"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 4366,
+   "size": [
+    158.467,
+    166.234,
+    39.8
+   ],
+   "glb": "models/GB_DesertWheel_01.glb",
+   "thumb": "thumbs/GB_DesertWheel_01.png",
+   "parts": {
+    "Wheel_Front": {
+     "kind": "spin",
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "pivot": [
+      0.0,
+      87.0,
+      -0.0
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front wheel",
+     "short": "Front",
+     "group": "Wheels"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GB_DesertWheel_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#F2F2EE",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#A8553F",
+     "swap": {
+      "68": "#A8553F"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#8FAEC4",
+     "swap": {
+      "68": "#8FAEC4"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_BlackPyramid_01",
+   "name": "Black stepped pyramid hotel",
+   "type": "building/las-vegas/casino",
+   "tags": [
+    "1990s",
+    "as-built",
+    "bronze",
+    "building",
+    "city",
+    "desert",
+    "exterior",
+    "glass",
+    "gray",
+    "grey",
+    "hotel",
+    "landmark",
+    "las-vegas",
+    "new",
+    "pyramid",
+    "resort",
+    "shell",
+    "usa"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 342,
+   "size": [
+    180.99,
+    94.4,
+    188.145
+   ],
+   "glb": "models/GB_BlackPyramid_01.glb",
+   "thumb": "thumbs/GB_BlackPyramid_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 61,
+     "hex": "#1E2A33"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#1E2A33",
+     "swap": {}
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "61": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Bronze",
+     "hex": "#4A3322",
+     "swap": {
+      "61": "#4A3322"
+     }
+    }
+   ]
+  },
+  {
    "id": "GB_CasinoCrescent_01",
    "name": "Curved casino resort",
    "type": "building/las-vegas/casino",
@@ -42888,6 +43049,365 @@
    ]
   },
   {
+   "id": "GB_CastleHotel_01",
+   "name": "Castle hotel with coloured roofs",
+   "type": "building/las-vegas/casino",
+   "tags": [
+    "1990s",
+    "as-built",
+    "blue",
+    "building",
+    "castle",
+    "city",
+    "cream",
+    "desert",
+    "exterior",
+    "gate",
+    "hotel",
+    "landmark",
+    "las-vegas",
+    "new",
+    "pink",
+    "resort",
+    "shell",
+    "turrets",
+    "usa"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 4742,
+   "size": [
+    112.977,
+    80.0,
+    79.195
+   ],
+   "glb": "models/GB_CastleHotel_01.glb",
+   "thumb": "thumbs/GB_CastleHotel_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#F2F2EE",
+     "swap": {}
+    },
+    {
+     "name": "Cream",
+     "hex": "#E9DCC0",
+     "swap": {
+      "68": "#E9DCC0"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#EFB3AC",
+     "swap": {
+      "68": "#EFB3AC"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#8FAEC4",
+     "swap": {
+      "68": "#8FAEC4"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_DowntownHotel_01",
+   "name": "Downtown hotel with gold piers",
+   "type": "building/las-vegas/casino",
+   "tags": [
+    "1970s",
+    "as-built",
+    "building",
+    "bulbs",
+    "city",
+    "cream",
+    "desert",
+    "exterior",
+    "gambling",
+    "hotel",
+    "landmark",
+    "las-vegas",
+    "new",
+    "pink",
+    "shell",
+    "usa"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2230,
+   "size": [
+    41.0,
+    83.0,
+    21.729
+   ],
+   "glb": "models/GB_DowntownHotel_01.glb",
+   "thumb": "thumbs/GB_DowntownHotel_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 93,
+     "hex": "#D9CDB5"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#D9CDB5",
+     "swap": {}
+    },
+    {
+     "name": "Cream",
+     "hex": "#E9DCC0",
+     "swap": {
+      "93": "#E9DCC0"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#EFB3AC",
+     "swap": {
+      "93": "#EFB3AC"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_EmeraldHotel_01",
+   "name": "Green glass hotel",
+   "type": "building/las-vegas/casino",
+   "tags": [
+    "1990s",
+    "as-built",
+    "blue",
+    "building",
+    "city",
+    "cross-plan",
+    "desert",
+    "exterior",
+    "glass",
+    "hotel",
+    "landmark",
+    "las-vegas",
+    "new",
+    "resort",
+    "shell",
+    "usa",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2400,
+   "size": [
+    148.5,
+    92.35,
+    91.35
+   ],
+   "glb": "models/GB_EmeraldHotel_01.glb",
+   "thumb": "thumbs/GB_EmeraldHotel_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 128,
+     "hex": "#2F8F5A"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#2F8F5A",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "128": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#8FAEC4",
+     "swap": {
+      "128": "#8FAEC4"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_GoldRushCasino_01",
+   "name": "Gold casino front with bulbs",
+   "type": "building/las-vegas/casino",
+   "tags": [
+    "as-built",
+    "building",
+    "bulbs",
+    "canopy",
+    "city",
+    "cream",
+    "desert",
+    "exterior",
+    "gambling",
+    "landmark",
+    "las-vegas",
+    "lights",
+    "new",
+    "old",
+    "pink",
+    "shell",
+    "usa"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1262,
+   "size": [
+    30.1,
+    15.55,
+    24.976
+   ],
+   "glb": "models/GB_GoldRushCasino_01.glb",
+   "thumb": "thumbs/GB_GoldRushCasino_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 47,
+     "hex": "#6B3A28"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#6B3A28",
+     "swap": {}
+    },
+    {
+     "name": "Cream",
+     "hex": "#E9DCC0",
+     "swap": {
+      "47": "#E9DCC0"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#EFB3AC",
+     "swap": {
+      "47": "#EFB3AC"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_LakeHotel_01",
+   "name": "Resort hotel bent round a lake",
+   "type": "building/las-vegas/casino",
+   "tags": [
+    "1990s",
+    "arches",
+    "as-built",
+    "building",
+    "city",
+    "copper",
+    "desert",
+    "dome",
+    "exterior",
+    "hotel",
+    "landmark",
+    "las-vegas",
+    "new",
+    "resort",
+    "shell",
+    "tan",
+    "usa",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 4566,
+   "size": [
+    246.771,
+    150.0,
+    64.6
+   ],
+   "glb": "models/GB_LakeHotel_01.glb",
+   "thumb": "thumbs/GB_LakeHotel_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#E9DCC0",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "33": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "33": "#B79A6A"
+     }
+    }
+   ]
+  },
+  {
    "id": "GB_NeonCasino_01",
    "name": "Downtown neon casino",
    "type": "building/las-vegas/casino",
@@ -42952,6 +43472,296 @@
      "hex": "#B79A6A",
      "swap": {
       "28": "#B79A6A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_RedTubeCasino_01",
+   "name": "Red casino front with light tubes",
+   "type": "building/las-vegas/casino",
+   "tags": [
+    "as-built",
+    "building",
+    "city",
+    "dark",
+    "desert",
+    "exterior",
+    "gambling",
+    "landmark",
+    "las-vegas",
+    "lights",
+    "neon",
+    "new",
+    "old",
+    "shell",
+    "sign",
+    "tan",
+    "usa"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 918,
+   "size": [
+    30.1,
+    20.0,
+    24.979
+   ],
+   "glb": "models/GB_RedTubeCasino_01.glb",
+   "thumb": "thumbs/GB_RedTubeCasino_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 64,
+     "hex": "#9A3A38"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#9A3A38",
+     "swap": {}
+    },
+    {
+     "name": "Dark",
+     "hex": "#5C6066",
+     "swap": {
+      "64": "#5C6066"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "64": "#B79A6A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_RomanHotel_01",
+   "name": "White hotel with temple fronts",
+   "type": "building/las-vegas/casino",
+   "tags": [
+    "as-built",
+    "building",
+    "city",
+    "columns",
+    "cream",
+    "desert",
+    "exterior",
+    "gray",
+    "grey",
+    "hotel",
+    "landmark",
+    "las-vegas",
+    "new",
+    "pediment",
+    "resort",
+    "roman",
+    "shell",
+    "usa"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2756,
+   "size": [
+    61.0,
+    90.4,
+    47.9
+   ],
+   "glb": "models/GB_RomanHotel_01.glb",
+   "thumb": "thumbs/GB_RomanHotel_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#F2F2EE",
+     "swap": {}
+    },
+    {
+     "name": "Cream",
+     "hex": "#E9DCC0",
+     "swap": {
+      "68": "#E9DCC0"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "68": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_SkylineHotel_01",
+   "name": "Hotel of small skyscrapers",
+   "type": "building/las-vegas/casino",
+   "tags": [
+    "1990s",
+    "as-built",
+    "brown",
+    "building",
+    "city",
+    "desert",
+    "exterior",
+    "gray",
+    "grey",
+    "hotel",
+    "landmark",
+    "las-vegas",
+    "new",
+    "red",
+    "resort",
+    "shell",
+    "skyline",
+    "towers",
+    "usa"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 4926,
+   "size": [
+    110.5,
+    158.0,
+    58.81
+   ],
+   "glb": "models/GB_SkylineHotel_01.glb",
+   "thumb": "thumbs/GB_SkylineHotel_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 93,
+     "hex": "#D9CDB5"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#D9CDB5",
+     "swap": {}
+    },
+    {
+     "name": "Brown",
+     "hex": "#7A5A44",
+     "swap": {
+      "93": "#7A5A44"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#A8553F",
+     "swap": {
+      "93": "#A8553F"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "93": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_SunburstCasino_01",
+   "name": "Teal casino front with lit sun",
+   "type": "building/las-vegas/casino",
+   "tags": [
+    "as-built",
+    "building",
+    "bulbs",
+    "city",
+    "cream",
+    "desert",
+    "exterior",
+    "gambling",
+    "landmark",
+    "las-vegas",
+    "lights",
+    "new",
+    "old",
+    "pink",
+    "shell",
+    "sun",
+    "usa"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 850,
+   "size": [
+    30.1,
+    17.55,
+    24.983
+   ],
+   "glb": "models/GB_SunburstCasino_01.glb",
+   "thumb": "thumbs/GB_SunburstCasino_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 89,
+     "hex": "#5FA5A0"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#5FA5A0",
+     "swap": {}
+    },
+    {
+     "name": "Cream",
+     "hex": "#E9DCC0",
+     "swap": {
+      "89": "#E9DCC0"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#EFB3AC",
+     "swap": {
+      "89": "#EFB3AC"
      }
     }
    ]
@@ -43160,6 +43970,76 @@
      "hex": "#5C6066",
      "swap": {
       "27": "#5C6066"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_PodTower_01",
+   "name": "Lookout tower on three legs",
+   "type": "building/las-vegas/tower",
+   "tags": [
+    "1990s",
+    "as-built",
+    "building",
+    "city",
+    "cream",
+    "desert",
+    "exterior",
+    "gray",
+    "grey",
+    "landmark",
+    "las-vegas",
+    "legs",
+    "needle",
+    "new",
+    "observation",
+    "shell",
+    "usa"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 924,
+   "size": [
+    44.935,
+    350.0,
+    42.853
+   ],
+   "glb": "models/GB_PodTower_01.glb",
+   "thumb": "thumbs/GB_PodTower_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#F2F2EE",
+     "swap": {}
+    },
+    {
+     "name": "Cream",
+     "hex": "#E9DCC0",
+     "swap": {
+      "68": "#E9DCC0"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "68": "#B8BBBE"
      }
     }
    ]
@@ -46334,6 +47214,153 @@
    ]
   },
   {
+   "id": "GB_TwinSpireChurch_01",
+   "name": "White church with two spires",
+   "type": "building/san-francisco/church",
+   "tags": [
+    "1920s",
+    "as-built",
+    "building",
+    "city",
+    "cream",
+    "exterior",
+    "gothic",
+    "gray",
+    "grey",
+    "landmark",
+    "new",
+    "san-francisco",
+    "shell",
+    "spires",
+    "twin",
+    "usa"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 825,
+   "size": [
+    29.3,
+    58.0,
+    55.333
+   ],
+   "glb": "models/GB_TwinSpireChurch_01.glb",
+   "thumb": "thumbs/GB_TwinSpireChurch_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#F2F2EE",
+     "swap": {}
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "68": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Cream",
+     "hex": "#E9DCC0",
+     "swap": {
+      "68": "#E9DCC0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_DomeHall_01",
+   "name": "City hall with copper dome",
+   "type": "building/san-francisco/city-hall",
+   "tags": [
+    "1910s",
+    "as-built",
+    "building",
+    "city",
+    "civic",
+    "columns",
+    "cream",
+    "dome",
+    "exterior",
+    "gold",
+    "landmark",
+    "lantern",
+    "new",
+    "san-francisco",
+    "shell",
+    "tan",
+    "usa",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2056,
+   "size": [
+    122.0,
+    94.0,
+    94.7
+   ],
+   "glb": "models/GB_DomeHall_01.glb",
+   "thumb": "thumbs/GB_DomeHall_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 88,
+     "hex": "#9EA3A6"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#9EA3A6",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "88": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Cream",
+     "hex": "#E9DCC0",
+     "swap": {
+      "88": "#E9DCC0"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "88": "#B79A6A"
+     }
+    }
+   ]
+  },
+  {
    "id": "GB_PaintedItalianate_01",
    "name": "Painted house with slanted bay",
    "type": "building/san-francisco/house",
@@ -46669,6 +47696,226 @@
    ]
   },
   {
+   "id": "GB_CopperWedge_01",
+   "name": "Narrow corner office with copper bays",
+   "type": "building/san-francisco/office",
+   "tags": [
+    "1900s",
+    "as-built",
+    "bay-window",
+    "building",
+    "city",
+    "copper",
+    "cream",
+    "exterior",
+    "gray",
+    "grey",
+    "landmark",
+    "new",
+    "san-francisco",
+    "shell",
+    "triangle",
+    "turret",
+    "usa"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 798,
+   "size": [
+    20.273,
+    33.8,
+    31.648
+   ],
+   "glb": "models/GB_CopperWedge_01.glb",
+   "thumb": "thumbs/GB_CopperWedge_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#F2F2EE",
+     "swap": {}
+    },
+    {
+     "name": "Cream",
+     "hex": "#E9DCC0",
+     "swap": {
+      "68": "#E9DCC0"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "68": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_IslandPrison_01",
+   "name": "Rock island with old prison",
+   "type": "building/san-francisco/prison",
+   "tags": [
+    "1910s",
+    "as-built",
+    "bay",
+    "building",
+    "city",
+    "exterior",
+    "gray",
+    "grey",
+    "island",
+    "landmark",
+    "lighthouse",
+    "new",
+    "rock",
+    "san-francisco",
+    "shell",
+    "usa",
+    "water-tower",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 706,
+   "size": [
+    300.0,
+    50.5,
+    121.0
+   ],
+   "glb": "models/GB_IslandPrison_01.glb",
+   "thumb": "thumbs/GB_IslandPrison_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#E9DCC0",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "33": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "33": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_FerryHall_01",
+   "name": "Ferry hall with clock tower",
+   "type": "building/san-francisco/station",
+   "tags": [
+    "1890s",
+    "arches",
+    "as-built",
+    "building",
+    "city",
+    "clock",
+    "exterior",
+    "ferry",
+    "gray",
+    "grey",
+    "landmark",
+    "new",
+    "san-francisco",
+    "shell",
+    "tan",
+    "terminal",
+    "usa",
+    "waterfront",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1792,
+   "size": [
+    201.8,
+    75.0,
+    28.9
+   ],
+   "glb": "models/GB_FerryHall_01.glb",
+   "thumb": "thumbs/GB_FerryHall_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 62,
+     "hex": "#E6DFCF"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#E6DFCF",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "62": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "62": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "62": "#B79A6A"
+     }
+    }
+   ]
+  },
+  {
    "id": "GB_FoldedTower_01",
    "name": "Folded-front office tower",
    "type": "building/san-francisco/tower",
@@ -46740,6 +47987,360 @@
      "hex": "#B79A6A",
      "swap": {
       "131": "#B79A6A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_GraniteBays_01",
+   "name": "Dark red tower with pointed bays",
+   "type": "building/san-francisco/tower",
+   "tags": [
+    "1960s",
+    "as-built",
+    "bay-window",
+    "brown",
+    "building",
+    "city",
+    "dark",
+    "exterior",
+    "granite",
+    "gray",
+    "grey",
+    "landmark",
+    "new",
+    "office",
+    "san-francisco",
+    "shell",
+    "skyscraper",
+    "usa"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 3076,
+   "size": [
+    73.7,
+    240.0,
+    43.7
+   ],
+   "glb": "models/GB_GraniteBays_01.glb",
+   "thumb": "thumbs/GB_GraniteBays_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 47,
+     "hex": "#6B3A28"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#6B3A28",
+     "swap": {}
+    },
+    {
+     "name": "Brown",
+     "hex": "#7A5A44",
+     "swap": {
+      "47": "#7A5A44"
+     }
+    },
+    {
+     "name": "Dark",
+     "hex": "#5C6066",
+     "swap": {
+      "47": "#5C6066"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "47": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_HillTower_01",
+   "name": "White fluted lookout tower",
+   "type": "building/san-francisco/tower",
+   "tags": [
+    "1930s",
+    "as-built",
+    "building",
+    "city",
+    "concrete",
+    "cream",
+    "exterior",
+    "gray",
+    "grey",
+    "hill",
+    "landmark",
+    "lookout",
+    "new",
+    "observation",
+    "san-francisco",
+    "shell",
+    "usa"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 552,
+   "size": [
+    24.5,
+    64.0,
+    22.7
+   ],
+   "glb": "models/GB_HillTower_01.glb",
+   "thumb": "thumbs/GB_HillTower_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#F2F2EE",
+     "swap": {}
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "68": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Cream",
+     "hex": "#E9DCC0",
+     "swap": {
+      "68": "#E9DCC0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_RoundTaper_01",
+   "name": "Round glass tower with dark top",
+   "type": "building/san-francisco/tower",
+   "tags": [
+    "2010s",
+    "as-built",
+    "building",
+    "city",
+    "dark",
+    "exterior",
+    "landmark",
+    "new",
+    "office",
+    "san-francisco",
+    "shell",
+    "skyscraper",
+    "tallest",
+    "usa",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2098,
+   "size": [
+    50.8,
+    326.0,
+    49.636
+   ],
+   "glb": "models/GB_RoundTaper_01.glb",
+   "thumb": "thumbs/GB_RoundTaper_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 88,
+     "hex": "#9EA3A6"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#9EA3A6",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "88": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Dark",
+     "hex": "#5C6066",
+     "swap": {
+      "88": "#5C6066"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_SlabCluster_01",
+   "name": "Concrete tower of five slabs",
+   "type": "building/san-francisco/tower",
+   "tags": [
+    "1970s",
+    "as-built",
+    "building",
+    "city",
+    "exterior",
+    "gray",
+    "grey",
+    "landmark",
+    "new",
+    "office",
+    "san-francisco",
+    "shell",
+    "skyscraper",
+    "usa",
+    "waterfront",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1340,
+   "size": [
+    45.5,
+    150.9,
+    25.7
+   ],
+   "glb": "models/GB_SlabCluster_01.glb",
+   "thumb": "thumbs/GB_SlabCluster_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 62,
+     "hex": "#E6DFCF"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#E6DFCF",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "62": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "62": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_TaperTower_01",
+   "name": "White tower in four stages",
+   "type": "building/san-francisco/tower",
+   "tags": [
+    "1970s",
+    "as-built",
+    "building",
+    "city",
+    "cream",
+    "exterior",
+    "gray",
+    "grey",
+    "landmark",
+    "new",
+    "office",
+    "san-francisco",
+    "setback",
+    "shell",
+    "skyscraper",
+    "usa"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1526,
+   "size": [
+    53.5,
+    260.0,
+    53.75
+   ],
+   "glb": "models/GB_TaperTower_01.glb",
+   "thumb": "thumbs/GB_TaperTower_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#F2F2EE",
+     "swap": {}
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "68": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Cream",
+     "hex": "#E9DCC0",
+     "swap": {
+      "68": "#E9DCC0"
      }
     }
    ]

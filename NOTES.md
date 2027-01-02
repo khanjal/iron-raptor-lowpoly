@@ -1264,6 +1264,13 @@ The hover scooter's origin is on the ground although nothing touches it there: i
 Eleven buildings that stand for real ones at five corners of Chicago (`art/scripts/chicago_river.py`, `chicago_loop.py`, rows in `tools/catalog_buildings.py`, brief `docs/assets/briefs/chicago-corners.md`); the site goes to 2,399. They keep the place, kind and size of the real ones and change the details those are known by, which the game's owner asked for. Each row of the brief says what the real one is like and what differs here.
 
 `GB_WhiteOfficeWing_01` has two footbridges 18 m long that reach the back of `GB_ClockTowerOffice_01` when that stands 18 m in front of it. Checked with `tests/test_city_buildings.py` and looked at from the street, close and above in three.js. **Not checked:** in the game, at night, FBX, or by someone who lives there. Plans that no page gives are judged.
+
+## San Francisco and Las Vegas at their real corners (2027-01-02)
+
+Ten buildings for San Francisco (`art/scripts/sf_corners.py`) and twelve for Las Vegas (`vegas_strip.py`, `vegas_downtown.py`, `big_wheels.py`), rows in `tools/catalog_buildings.py`, briefs `docs/assets/briefs/san-francisco-corners.md` and `las-vegas-corners.md`; the site goes to 2,421. As with Chicago, each keeps the place, kind and size of a real one and changes what that one is known by; each brief has a table of both.
+
+New in `landmark_kit.py`: `tapered` (walls that lean, with upright panes in their plane), `ribs` (posts on the corners of a round or folded tower; without them the edge of a pane past the corner is seen from behind), `turret`. `GB_DesertWheel_01` is the first building with a part that moves: `Wheel_Front`, a spin about the front-to-back axis. Checked with `tests/test_city_buildings.py` and looked at from the street, back, close and above in three.js. **Not checked:** in the game, at night, FBX, or by someone who lives there. Plans and most heights of the hotels are judged.
+
 ## A 1950s office: 14 things and 11 to wear (2027-01-02)
 
 Asked for by the office game, whose floors can be in the style of the 1950s. `desk_fifties.py` (group `desk_fifties`, `tools/catalog_things.py`, brief `docs/assets/briefs/fifties-things.md`): typewriter, rotary card file, adding machine, tape recorder, pen and ink, blotter, alarm clock, coffee pot, press camera, handbag, hatbox, record, milkshake and a sunburst wall clock. `worn_fifties.py` (group `worn_fifties`, `tools/catalog_worn.py`, brief `worn.md`, "The 1950s"): three hats, a hair scarf, two pairs of glasses, a silk scarf, a bolo tie, a carnation, pens in a pocket and a charm bracelet. The site goes to 2,424. `catalog_things.py` is meant to take more sets like this one.
@@ -1272,7 +1279,7 @@ The clocks' hands are paint and do not run. **Not checked:** FBX, another engine
 
 ## The gym and the game room of an office (2027-01-02)
 
-Ten models for the shared rooms of an office (`art/scripts/commons_room.py`, `tools/catalog_commons.py`, brief `docs/assets/briefs/commons-room.md`); the site goes to 2,472. A game moves the parts: the bike's crank with its pedals and flywheel, the marks on the treadmill's belt, which slide by their own distance and start again, and the bats and balls of the two tables. Each of the 32 men of the chess table is a part of its own, with the name of who it is (`WhiteKing`, `BlackPawn3`). **Not checked:** on a phone, or in a game engine other than three.js.
+Ten models for the shared rooms of an office (`art/scripts/commons_room.py`, `tools/catalog_commons.py`, brief `docs/assets/briefs/commons-room.md`); the site goes to 2,494. A game moves the parts: the bike's crank with its pedals and flywheel, the marks on the treadmill's belt, which slide by their own distance and start again, and the bats and balls of the two tables. Each of the 32 men of the chess table is a part of its own, with the name of who it is (`WhiteKing`, `BlackPawn3`). **Not checked:** on a phone, or in a game engine other than three.js.
 
 ## Small animals in tanks (2027-01-02)
 
