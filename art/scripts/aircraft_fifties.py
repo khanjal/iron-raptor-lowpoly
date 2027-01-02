@@ -15,6 +15,17 @@ PIECES, _piece = lib.registry()
 RED, WHITE, METAL, DARK, BLACK, CREAM, BLUE = "label_red", "enamel_white", "metal_galv", "metal_dark", "black", "enamel_cream", "truck_blue"
 
 
+def _liner_details(p, z):
+    """What only the near airliner has: doors, exhausts, an aerial. z = the middle of its body."""
+    for y in (-12.15, 9.25):                                                    # the passenger doors
+        door(p, (WHITE, RED, METAL), DARK, (y, z - 0.50), (y + 0.85, z + 1.22), 0.05)
+    for s in SIDES:
+        for x, front, h in ((5.1, -7.3, 1.06), (10.0, -6.5, 1.40)):             # exhausts, along the pods
+            rod(p, DARK, (s * (x + 0.66), front + 1.3, h - 0.26), (s * (x + 0.45), front + 3.5, h - 0.17), 0.09, n=5)
+    rod(p, METAL, (0, -9.0, z + 1.6), (0, -8.8, z + 2.3), 0.03, n=3)
+    rod(p, METAL, (0, -8.8, z + 2.28), (0, 13.6, z + 4.0), 0.012, n=3)            # the aerial wire to the fin
+
+
 @pair(PIECES, "PropLiner", "GV_PropLiner_Fifties")
 def prop_liner(p, far):
     """A four-engined propeller airliner in flight: bare metal below, white on top, a colored line through its square windows."""
@@ -39,13 +50,7 @@ def prop_liner(p, far):
             spun(p, far, f"Prop_{name}{'L' if s > 0 else 'R'}", (s * x, front - 0.22, h), "y", (4, 2.05, 0.30, DARK, "paint_yellow", 45, METAL, 0.24))
     if far:
         return p
-    for y in (-12.15, 9.25):                                                    # the passenger doors
-        door(p, (WHITE, RED, METAL), DARK, (y, z - 0.50), (y + 0.85, z + 1.22), 0.05)
-    for s in SIDES:
-        for x, front, h in ((5.1, -7.3, 1.06), (10.0, -6.5, 1.40)):             # exhausts, along the pods
-            rod(p, DARK, (s * (x + 0.66), front + 1.3, h - 0.26), (s * (x + 0.45), front + 3.5, h - 0.17), 0.09, n=5)
-    rod(p, METAL, (0, -9.0, z + 1.6), (0, -8.8, z + 2.3), 0.03, n=3)
-    rod(p, METAL, (0, -8.8, z + 2.28), (0, 13.6, z + 4.0), 0.012, n=3)            # the aerial wire to the fin
+    _liner_details(p, z)
     return p
 
 

@@ -18,6 +18,16 @@ SHELL, TRIM, PANE, WHITE, ORANGE = "alien_dark", "metal_dark", "screen", "enamel
 CYAN, VIOLET, WARM = "glow_cyan", "glow_violet", "glow_warm"
 
 
+def _fan(p, far, role, at, s):
+    """One of the airship's fans, on its arm. s = the side it is on."""
+    x, y, z = at
+    if far:
+        neon.far_pod(p, at, 2.3, 1.3)
+    else:
+        neon.pod(p, role, at, 2.3, 1.3, 70.0)
+    rod(p, TRIM, (x - s * 4.2, y, z + 0.6), (x - s * 2.05, y, z), 0.34, n=4 if far else 6)
+
+
 @pair(PIECES, "Airship", "GV_Airship_Neon")
 def airship(p, far):
     """A wide airship with lit panels along its sides, a deck of lit windows under it, and four fans on arms."""
@@ -39,8 +49,7 @@ def airship(p, far):
     for name, y in (("F", -13.5), ("R", 12.5)):
         for s in SIDES:
             at = (s * 10.2, y, z - 3.2)
-            neon.far_pod(p, at, 2.3, 1.3) if far else neon.pod(p, f"Pod_{name}{letter(s)}", at, 2.3, 1.3, 70.0)
-            rod(p, TRIM, (s * 6.0, y, z - 2.6), (s * 8.15, y, z - 3.2), 0.34, n=4 if far else 6)
+            _fan(p, far, f"Pod_{name}{letter(s)}", at, s)
     lamps(p, 10.48, 27.6, z + 0.40, 0.35)
     block(p, "glow_white", (-0.5, half - 0.05, z - 0.25), (0.5, half + 0.12, z + 0.25))
     block(p, TRIM, (-1.0, -6.0, 0.0), (1.0, 4.0, 0.45))
