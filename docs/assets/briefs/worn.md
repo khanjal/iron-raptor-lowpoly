@@ -42,7 +42,7 @@ Limits: about 800 triangles; the materials `GlobalPalette` and `GlobalPaletteGla
 | brow | Visor (no crown), FlowerCrown |
 | ears | Headphones, Headset (one boom microphone on the left), CatHeadphones, Earmuffs |
 | top | CatEars, BunnyEars (one folded) |
-| face | GlassesRound, GlassesSquare, GlassesCatEye, GlassesHeart, GlassesStar, Aviators (drop lenses, double bridge), Sunglasses, Monocle (its chain hooks over the ear), EyePatch, Moustache (handlebar), ClownNose |
+| face | GlassesRound, GlassesSquare, GlassesCatEye, GlassesHeart, GlassesStar, Aviators (drop lenses, double bridge), Sunglasses, Monocle (its chain hooks over the ear), EyePatch, Moustache (handlebar), ClownNose, and seven more moustaches: MoustacheClassic, MoustacheChevron, MoustacheWalrus, MoustacheHorseshoe, MoustachePencil, MoustacheImperial, MoustacheLong |
 | neck | BowTie |
 | hang | Lanyard (ID card), Medal, BeadNecklace, GoldChain (flat links, every second one on its edge; round pendant), FlowerLei, Scarf (wound twice, one fringed end), Bandana (three-cornered, knot at the nape) |
 | chest | NameTag, SmileyBadge, Rosette (pleated, two tails), StarPin |
@@ -50,3 +50,17 @@ Limits: about 800 triangles; the materials `GlobalPalette` and `GlobalPaletteGla
 | wrist | Smartwatch, DressWatch (ten past ten), BeadBracelet |
 
 Left out: a messenger bag (its strap crosses the chest, which differs too much between bodies for one static model), and a party hat, a paper crown and a pumpkin head, which the `GD_` holiday set has.
+
+## Moustaches (2027-01-02)
+
+Seven named styles beside the handlebar, for a game where a moustache goes with any beard and any glasses. The lip of all ten people and the four wardrobe bodies lies within 1.5 mm of one curve when measured from the `face` point, so one model fits everyone: each is a ridge along a path on that curve (`whisker` in `worn_head.py`), its back 3.5 mm under the skin. Sizes are an estimate by eye.
+
+| Model | Half width | Height on the lip | Stands off | What makes it that one |
+| --- | --- | --- | --- | --- |
+| Classic | 57 mm | 23 mm | 11 mm | trimmed, pointed at the corners of the mouth |
+| Chevron | 56 mm | 31 mm | 14 mm | covers the upper lip, ends cut square |
+| Walrus | 64 mm | 44 mm | 20 mm | hides the mouth and droops past it |
+| Horseshoe | 58 mm | 21 mm | 11 mm | two bars down to the jaw |
+| Pencil | 54 mm | 7 mm | 4.5 mm | a thin line, parted under the nose |
+| Imperial | 92 mm | 26 mm | 16 mm | brushed over the cheeks, tips turned up |
+| Long | 56 mm | 15 mm | 10 mm | two thin ends hanging 50 mm below the chin, free of the face |

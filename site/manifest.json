@@ -57484,6 +57484,500 @@
    "wear": "face"
   },
   {
+   "id": "GW_MoustacheChevron_01",
+   "name": "Chevron moustache",
+   "type": "clothing/face/moustache",
+   "tags": [
+    "accessory",
+    "black",
+    "broad",
+    "brown",
+    "face",
+    "facial",
+    "ginger",
+    "grey",
+    "hair",
+    "moustache",
+    "mustache",
+    "new",
+    "seventies",
+    "thick",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 52,
+   "size": [
+    0.122,
+    0.039,
+    0.032
+   ],
+   "glb": "models/GW_MoustacheChevron_01.glb",
+   "thumb": "thumbs/GW_MoustacheChevron_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Hair",
+     "swatch": 36,
+     "hex": "#4A3322"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown",
+     "hex": "#4A3322",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1F1A17",
+     "swap": {
+      "36": "#1F1A17"
+     }
+    },
+    {
+     "name": "Ginger",
+     "hex": "#E08A3C",
+     "swap": {
+      "36": "#E08A3C"
+     }
+    },
+    {
+     "name": "Grey",
+     "hex": "#B9B6B0",
+     "swap": {
+      "36": "#B9B6B0"
+     }
+    }
+   ],
+   "wear": "face"
+  },
+  {
+   "id": "GW_MoustacheClassic_01",
+   "name": "Classic moustache",
+   "type": "clothing/face/moustache",
+   "tags": [
+    "accessory",
+    "black",
+    "brown",
+    "face",
+    "facial",
+    "ginger",
+    "grey",
+    "hair",
+    "moustache",
+    "mustache",
+    "new",
+    "office",
+    "trimmed",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 68,
+   "size": [
+    0.116,
+    0.032,
+    0.028
+   ],
+   "glb": "models/GW_MoustacheClassic_01.glb",
+   "thumb": "thumbs/GW_MoustacheClassic_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Hair",
+     "swatch": 36,
+     "hex": "#4A3322"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown",
+     "hex": "#4A3322",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1F1A17",
+     "swap": {
+      "36": "#1F1A17"
+     }
+    },
+    {
+     "name": "Ginger",
+     "hex": "#E08A3C",
+     "swap": {
+      "36": "#E08A3C"
+     }
+    },
+    {
+     "name": "Grey",
+     "hex": "#B9B6B0",
+     "swap": {
+      "36": "#B9B6B0"
+     }
+    }
+   ],
+   "wear": "face"
+  },
+  {
+   "id": "GW_MoustacheHorseshoe_01",
+   "name": "Horseshoe moustache",
+   "type": "clothing/face/moustache",
+   "tags": [
+    "accessory",
+    "biker",
+    "black",
+    "brown",
+    "cowboy",
+    "face",
+    "facial",
+    "ginger",
+    "grey",
+    "hair",
+    "moustache",
+    "mustache",
+    "new",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 84,
+   "size": [
+    0.134,
+    0.077,
+    0.057
+   ],
+   "glb": "models/GW_MoustacheHorseshoe_01.glb",
+   "thumb": "thumbs/GW_MoustacheHorseshoe_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Hair",
+     "swatch": 36,
+     "hex": "#4A3322"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown",
+     "hex": "#4A3322",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1F1A17",
+     "swap": {
+      "36": "#1F1A17"
+     }
+    },
+    {
+     "name": "Ginger",
+     "hex": "#E08A3C",
+     "swap": {
+      "36": "#E08A3C"
+     }
+    },
+    {
+     "name": "Grey",
+     "hex": "#B9B6B0",
+     "swap": {
+      "36": "#B9B6B0"
+     }
+    }
+   ],
+   "wear": "face"
+  },
+  {
+   "id": "GW_MoustacheImperial_01",
+   "name": "Imperial moustache",
+   "type": "clothing/face/moustache",
+   "tags": [
+    "accessory",
+    "black",
+    "brown",
+    "face",
+    "facial",
+    "fancy",
+    "ginger",
+    "grey",
+    "hair",
+    "large",
+    "moustache",
+    "mustache",
+    "new",
+    "wearable",
+    "whiskers"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 100,
+   "size": [
+    0.186,
+    0.056,
+    0.058
+   ],
+   "glb": "models/GW_MoustacheImperial_01.glb",
+   "thumb": "thumbs/GW_MoustacheImperial_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Hair",
+     "swatch": 36,
+     "hex": "#4A3322"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown",
+     "hex": "#4A3322",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1F1A17",
+     "swap": {
+      "36": "#1F1A17"
+     }
+    },
+    {
+     "name": "Ginger",
+     "hex": "#E08A3C",
+     "swap": {
+      "36": "#E08A3C"
+     }
+    },
+    {
+     "name": "Grey",
+     "hex": "#B9B6B0",
+     "swap": {
+      "36": "#B9B6B0"
+     }
+    }
+   ],
+   "wear": "face"
+  },
+  {
+   "id": "GW_MoustacheLong_01",
+   "name": "Long moustache",
+   "type": "clothing/face/moustache",
+   "tags": [
+    "accessory",
+    "black",
+    "brown",
+    "face",
+    "facial",
+    "ginger",
+    "grey",
+    "hair",
+    "hanging",
+    "moustache",
+    "mustache",
+    "new",
+    "thin",
+    "wearable",
+    "wizard"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 100,
+   "size": [
+    0.123,
+    0.14,
+    0.037
+   ],
+   "glb": "models/GW_MoustacheLong_01.glb",
+   "thumb": "thumbs/GW_MoustacheLong_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Hair",
+     "swatch": 36,
+     "hex": "#4A3322"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown",
+     "hex": "#4A3322",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1F1A17",
+     "swap": {
+      "36": "#1F1A17"
+     }
+    },
+    {
+     "name": "Ginger",
+     "hex": "#E08A3C",
+     "swap": {
+      "36": "#E08A3C"
+     }
+    },
+    {
+     "name": "Grey",
+     "hex": "#B9B6B0",
+     "swap": {
+      "36": "#B9B6B0"
+     }
+    }
+   ],
+   "wear": "face"
+  },
+  {
+   "id": "GW_MoustachePencil_01",
+   "name": "Pencil moustache",
+   "type": "clothing/face/moustache",
+   "tags": [
+    "accessory",
+    "black",
+    "brown",
+    "face",
+    "facial",
+    "film",
+    "ginger",
+    "grey",
+    "hair",
+    "moustache",
+    "mustache",
+    "new",
+    "star",
+    "thin",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 56,
+   "size": [
+    0.109,
+    0.017,
+    0.02
+   ],
+   "glb": "models/GW_MoustachePencil_01.glb",
+   "thumb": "thumbs/GW_MoustachePencil_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Hair",
+     "swatch": 36,
+     "hex": "#4A3322"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown",
+     "hex": "#4A3322",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1F1A17",
+     "swap": {
+      "36": "#1F1A17"
+     }
+    },
+    {
+     "name": "Ginger",
+     "hex": "#E08A3C",
+     "swap": {
+      "36": "#E08A3C"
+     }
+    },
+    {
+     "name": "Grey",
+     "hex": "#B9B6B0",
+     "swap": {
+      "36": "#B9B6B0"
+     }
+    }
+   ],
+   "wear": "face"
+  },
+  {
+   "id": "GW_MoustacheWalrus_01",
+   "name": "Walrus moustache",
+   "type": "clothing/face/moustache",
+   "tags": [
+    "accessory",
+    "big",
+    "black",
+    "brown",
+    "bushy",
+    "face",
+    "facial",
+    "ginger",
+    "grey",
+    "hair",
+    "moustache",
+    "mustache",
+    "new",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 68,
+   "size": [
+    0.137,
+    0.064,
+    0.06
+   ],
+   "glb": "models/GW_MoustacheWalrus_01.glb",
+   "thumb": "thumbs/GW_MoustacheWalrus_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Hair",
+     "swatch": 36,
+     "hex": "#4A3322"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown",
+     "hex": "#4A3322",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1F1A17",
+     "swap": {
+      "36": "#1F1A17"
+     }
+    },
+    {
+     "name": "Ginger",
+     "hex": "#E08A3C",
+     "swap": {
+      "36": "#E08A3C"
+     }
+    },
+    {
+     "name": "Grey",
+     "hex": "#B9B6B0",
+     "swap": {
+      "36": "#B9B6B0"
+     }
+    }
+   ],
+   "wear": "face"
+  },
+  {
    "id": "GW_Moustache_01",
    "name": "Handlebar moustache",
    "type": "clothing/face/moustache",
@@ -60899,6 +61393,34 @@
       {
        "name": "Moustache",
        "node": "Beard_Moustache"
+      },
+      {
+       "name": "Stubble",
+       "node": "Beard_Stubble"
+      },
+      {
+       "name": "Soul patch",
+       "node": "Beard_SoulPatch"
+      },
+      {
+       "name": "Chin point",
+       "node": "Beard_ChinPoint"
+      },
+      {
+       "name": "Ducktail",
+       "node": "Beard_Ducktail"
+      },
+      {
+       "name": "Braided beard",
+       "node": "Beard_BraidedBeard"
+      },
+      {
+       "name": "Mutton chops",
+       "node": "Beard_MuttonChops"
+      },
+      {
+       "name": "Short sideburns",
+       "node": "Beard_ShortSideburns"
       }
      ]
     }
@@ -61770,6 +62292,34 @@
       {
        "name": "Moustache",
        "node": "Beard_Moustache"
+      },
+      {
+       "name": "Stubble",
+       "node": "Beard_Stubble"
+      },
+      {
+       "name": "Soul patch",
+       "node": "Beard_SoulPatch"
+      },
+      {
+       "name": "Chin point",
+       "node": "Beard_ChinPoint"
+      },
+      {
+       "name": "Ducktail",
+       "node": "Beard_Ducktail"
+      },
+      {
+       "name": "Braided beard",
+       "node": "Beard_BraidedBeard"
+      },
+      {
+       "name": "Mutton chops",
+       "node": "Beard_MuttonChops"
+      },
+      {
+       "name": "Short sideburns",
+       "node": "Beard_ShortSideburns"
       }
      ]
     }
@@ -62643,6 +63193,34 @@
       {
        "name": "Moustache",
        "node": "Beard_Moustache"
+      },
+      {
+       "name": "Stubble",
+       "node": "Beard_Stubble"
+      },
+      {
+       "name": "Soul patch",
+       "node": "Beard_SoulPatch"
+      },
+      {
+       "name": "Chin point",
+       "node": "Beard_ChinPoint"
+      },
+      {
+       "name": "Ducktail",
+       "node": "Beard_Ducktail"
+      },
+      {
+       "name": "Braided beard",
+       "node": "Beard_BraidedBeard"
+      },
+      {
+       "name": "Mutton chops",
+       "node": "Beard_MuttonChops"
+      },
+      {
+       "name": "Short sideburns",
+       "node": "Beard_ShortSideburns"
       }
      ]
     }
@@ -63514,6 +64092,34 @@
       {
        "name": "Moustache",
        "node": "Beard_Moustache"
+      },
+      {
+       "name": "Stubble",
+       "node": "Beard_Stubble"
+      },
+      {
+       "name": "Soul patch",
+       "node": "Beard_SoulPatch"
+      },
+      {
+       "name": "Chin point",
+       "node": "Beard_ChinPoint"
+      },
+      {
+       "name": "Ducktail",
+       "node": "Beard_Ducktail"
+      },
+      {
+       "name": "Braided beard",
+       "node": "Beard_BraidedBeard"
+      },
+      {
+       "name": "Mutton chops",
+       "node": "Beard_MuttonChops"
+      },
+      {
+       "name": "Short sideburns",
+       "node": "Beard_ShortSideburns"
       }
      ]
     }

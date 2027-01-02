@@ -175,7 +175,7 @@ A model with `options` in the manifest carries every choice as a mesh of its own
 
 ### Dressing a person (the wardrobe bodies)
 
-`GP_Wardrobe_Man_01`, `_Woman_01`, `_ManBroad_01` and `_WomanBroad_01` each carry the same closet: 11 hair styles, 19 tops, 8 jackets, 14 bottoms, 10 pairs of shoes, a tie and 7 beards, every one a skinned mesh of its own on the one skeleton, with Idle, Walk and Sit. [`site/wardrobe.json`](site/wardrobe.json) lists them for a game: the slots, each garment's mesh and its colors by palette swatch, and 16 ready-made outfits.
+`GP_Wardrobe_Man_01`, `_Woman_01`, `_ManBroad_01` and `_WomanBroad_01` each carry the same closet: 11 hair styles, 19 tops, 8 jackets, 14 bottoms, 10 pairs of shoes, a tie and 14 kinds of beard, whiskers and moustache, every one a skinned mesh of its own on the one skeleton, with Idle, Walk and Sit. [`site/wardrobe.json`](site/wardrobe.json) lists them for a game: the slots, each garment's mesh and its colors by palette swatch, and 16 ready-made outfits.
 
 - Show `Body` and one mesh of each slot and hide the rest. Tops bring the bare arms, bottoms the bare legs and shoes the feet, so no skin has to be hidden.
 - With a jacket that has `sleeves`, show a top's `under` mesh in place of its own: the full one would come through the jacket at the armpits.
