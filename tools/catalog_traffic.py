@@ -10,10 +10,11 @@ RED, BLUE, GREEN, TEAL, YELLOW, WHITE, BLACK, GREY, CREAM = ("cloth_red", "truck
                                                              "enamel_cream")
 PINK, SKY, MINT, MAROON, ORANGE, VIOLET, SAND, SLATE, SILVER = ("pink", "siding_blue", "tile_green", "barn_red", "basket_orange", "alien_violet", "stucco", "fabric_blue",
                                                                 "siding_grey")
+SKY_BLUE = "Sky blue"                 # the name of a color in the lists below
 OLD_WORDS, NOW_WORDS, NEON_WORDS = "1950s fifties retro classic", "modern today", "future futuristic neon cyberpunk sci-fi"
 ROAD, AIR = "vehicles/road", "vehicles/air"
 # the colors an era's cars come in, by name; a model's own color is left out of its presets
-OLD = {"Pink": PINK, "Red": RED, "Green": GREEN, "Sky blue": SKY, "Maroon": MAROON, "Teal": TEAL, "Mint": MINT, "Black": BLACK}
+OLD = {"Pink": PINK, "Red": RED, "Green": GREEN, SKY_BLUE: SKY, "Maroon": MAROON, "Teal": TEAL, "Mint": MINT, "Black": BLACK}
 NOW = {"Red": "label_red", "Yellow": "banana_yellow", "Slate blue": SLATE, "Black": BLACK, "Gray": GREY, "Sand": SAND, "Blue": BLUE, "White": WHITE, "Green": "tractor_green", "Silver": SILVER}
 NEON = {"Lime": "alien_green", "Yellow": YELLOW, "Red": "label_red", "Sand": SAND, "Teal": TEAL, "Blue": "label_blue", "Gray": GREY, "Violet": VIOLET, "Orange": ORANGE, "Black": BLACK}
 
@@ -23,7 +24,7 @@ FIFTIES = {
     "GV_Hardtop_Fifties": ("Hardtop, 1950s", f"{ROAD}/coupe", "car two-door chrome two-tone", "Pink", BODY),
     "GV_Convertible_Fifties": ("Convertible, 1950s", f"{ROAD}/convertible", "car two-door open top chrome", "Red", BODY),
     "GV_RoundSedan_Fifties": ("Round-backed sedan, 1940s", f"{ROAD}/sedan", "car four-door fastback", "Green", BODY),
-    "GV_SmallCar_Fifties": ("Small car, 1950s", f"{ROAD}/city-car", "car compact import tiny", "Sky blue", BODY),
+    "GV_SmallCar_Fifties": ("Small car, 1950s", f"{ROAD}/city-car", "car compact import tiny", SKY_BLUE, BODY),
     "GV_PanelVan_Fifties": ("Panel van, 1950s", f"{ROAD}/van", "delivery van shop", "Maroon", BODY),
     "GV_MilkTruck_Fifties": ("Milk truck, 1950s", f"{ROAD}/van", "delivery dairy milkman crates bottle", "Teal", BODY),
     "GV_BoxTruck_Fifties": ("Moving truck, 1950s", f"{ROAD}/box-truck", "box truck cargo removal", "Green", "Cab and stripe"),
@@ -82,7 +83,7 @@ CITY_OLD = {
     "GV_ClothTop_Fifties": ("Cloth-roofed small car, 1950s", f"{ROAD}/city-car", "car canvas roof paris wings cheap", "Gray", BODY),
     "GV_RibbedVan_Fifties": ("Corrugated van, 1950s", f"{ROAD}/van", "delivery ribbed sheet metal paris", "Gray", BODY),
     "GV_PlatformBus_Fifties": ("Open-platform bus, 1950s", f"{ROAD}/city-bus", "bus paris hood platform chain", "Green", "Lower body"),
-    "GV_TaxiTokyo_Fifties": ("Tokyo taxi, 1950s", f"{ROAD}/taxi", "car small sedan fender mirrors", "Sky blue", BODY),
+    "GV_TaxiTokyo_Fifties": ("Tokyo taxi, 1950s", f"{ROAD}/taxi", "car small sedan fender mirrors", SKY_BLUE, BODY),
     "GV_ThreeWheelTruck_Fifties": ("Three-wheeled truck, 1950s", f"{ROAD}/truck", "trike cargo crates tokyo bed", "Teal", "Cab and rails"),
     "GV_BonnetBus_Fifties": ("Bonnet bus, 1950s", f"{ROAD}/city-bus", "bus tokyo hood country", "Blue", "Lower body"),
     "GV_Limousine_Fifties": ("Limousine, 1950s", f"{ROAD}/limousine", "car long chauffeur fins chrome", "Black", BODY),
