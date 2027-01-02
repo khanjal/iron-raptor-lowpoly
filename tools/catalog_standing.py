@@ -14,5 +14,12 @@ _ROWS = (
 
 BUILD_STANDING = {"standing_desks": {"script": "standing_desks.py", "ids": [row[0] for row in _ROWS]}}
 ASSETS_STANDING = {aid: {"name": name, "type": kind, "tags": f"{tags} new", "group": None} for aid, name, kind, tags in _ROWS}
-_WOOD = {"base": "Light wood", "parts": {"Top": "laminate"}, "presets": {"Dark wood": {"set": {"Top": "wood_dark"}}, "White": {"set": {"Top": "paint_white"}}}}
-PAINTS_STANDING = {"GO_Desk_Lift_01": _WOOD, "GO_Desk_Lift_Corner_01": _WOOD}
+_LEGS = {"Legs": "metal_dark", "Columns": "metal_galv"}
+_COLORS = {"Dark wood": {"set": {"Top": "wood_dark"}}, "White": {"set": {"Top": "paint_white"}}}
+
+
+def _wood(**more):
+    return {"base": "Light wood", "parts": {"Top": "laminate", **_LEGS, **more}, "presets": _COLORS}
+
+
+PAINTS_STANDING = {"GO_Desk_Lift_01": _wood(), "GO_Desk_Lift_Corner_01": _wood(Edge="wood_dark")}

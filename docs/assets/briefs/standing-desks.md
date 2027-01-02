@@ -10,13 +10,13 @@ Our own designs: no brand. A reader or worker sits at -Y in Blender (+Z in the G
 | `GO_Desk_Lift_Corner_01` | 1.50 x 1.56 x 0.751 m | `GO_Cubicle_Worksurface_01` | three columns, one in the corner; the dark edge band of the cubicle's top | 800 |
 | `GO_Desk_Lift_L_01` | 1.60 x 1.30 x 0.738 m | `GO_Desk_L_01` | white top and board, three columns | 800 |
 
-Real ones: Herman Miller's Renew tables go from 27 to 46 inches (0.69 to 1.17 m) with the standard electric base and from 22 to 48 (0.56 to 1.22 m) with the extended one, 36 to 84 inches wide and 24 to 36 deep, on C- or T-shaped legs (hermanmiller.com, Renew specifications). Ours start at 0.74 m and go up 0.45 m, to 1.19 m. Column and foot sizes are by eye.
+Real ones: Herman Miller's Renew tables go from 27 to 46 inches (0.69 to 1.17 m) with the standard electric base and from 22 to 48 (0.56 to 1.22 m) with the extended one, 36 to 84 inches wide and 24 to 36 deep, on C- or T-shaped legs (hermanmiller.com, Renew specifications). Ours start at 0.74 m and go up 0.45 m, to about 1.19 m. Column and foot sizes are by eye.
 
 ## Parts
 
 | part | size | where |
 |---|---|---|
-| foot | 0.075 wide, 28 mm thick, 0.66 long (0.54 on the corner desks) | on two pads 10 mm high |
+| foot | 0.104 wide, 28 mm thick, 0.66 long (0.54 on the corner desks) | on two pads 10 mm high |
 | thick column | 0.09 x 0.09, up to 0.60 m | on the middle of the foot, a black collar on top |
 | `Lift` (slide, 0.45 m up) | the top, the thin columns, the frame, the switch, on the white desk the board too | the thin column is 0.068 x 0.068 and starts at 0.10 m, so at full height 5 cm of it are still inside the thick one |
 

@@ -7,7 +7,6 @@ Sizes and sources: docs/assets/briefs/standing-desks.md.
 """
 
 import sys
-from math import hypot
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -20,12 +19,13 @@ PIECES, piece = lib.registry()
 LAMINATE, STEEL, PALE = "laminate", "metal_dark", "metal_galv"
 TRAVEL = 0.45                                                # how far the top goes up
 OUTER, INNER = 0.045, 0.034                                  # half the width of the thick and the thin column
+RAIL = 0.05                                                  # how wide a beam of the frame is
 SLEEVE = 0.60                                                # the top of the thick column
 
 
 def _foot(p, x, y, length, along):
     """A flat foot with a thick column on it. along: "x" or "y", the way the foot lies."""
-    size = (length, 0.075, 0.028) if along == "x" else (0.075, length, 0.028)
+    size = (length, 0.104, 0.028) if along == "x" else (0.104, length, 0.028)
     pad(p, STEEL, (x, y, 0.022), size, c=0.014, e=0.006)
     for s in (-1, 1):
         dx, dy = (s * (length / 2 - 0.045), 0) if along == "x" else (0, s * (length / 2 - 0.045))
@@ -41,17 +41,19 @@ def _rise(p, x, y, under):
 
 
 def _rail(p, a, b, under):
-    """A beam of the frame under the top, from one column to the next."""
-    long = hypot(b[0] - a[0], b[1] - a[1])
-    size = (long, 0.05, 0.034) if a[1] == b[1] else (0.05, long, 0.034)
-    p.box(STEEL, ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, under - 0.029), size)
+    """A beam of the frame under the top, from one column to the next. One that runs front to back ends at the side of the one across."""
+    across = a[1] == b[1]
+    back = a[1] if across else a[1] - RAIL / 2
+    size = (b[0] - a[0], RAIL, 0.034) if across else (RAIL, back - b[1], 0.034)
+    p.box(STEEL, ((a[0] + b[0]) / 2, (back + b[1]) / 2, under - 0.029), size)
 
 
-def _switch(p, x, y, under):
-    """The switch under the front edge: a small case with an up and a down button that look at the person. y: the front of the top."""
-    p.box(BLACK, (x, y + 0.020, under - 0.012), (0.110, 0.050, 0.026))
+def _switch(p, x, y, under, drop=0.0):
+    """The switch under the front edge: a small case with an up and a down button that look at the person. y: the front of the top; drop: how far
+    the buttons are lower than they need to be, to clear an edge band."""
+    p.box(BLACK, (x, y + 0.020, under - 0.012 - drop / 2), (0.110, 0.050, 0.026 + drop))
     for s, colour in ((-1, PALE), (1, WHITE)):
-        p.box(colour, (x + s * 0.026, y - 0.006, under - 0.012), (0.030, 0.006, 0.012))
+        p.box(colour, (x + s * 0.026, y - 0.006, under - 0.012 - drop), (0.030, 0.006, 0.012))
 
 
 def _base(p, legs):
@@ -95,13 +97,13 @@ def desk_lift_corner():
         for a, b in zip(top[:5], top[1:5]):
             tube(p, DARK, [(a[0], a[1], 0.714), (b[0], b[1], 0.714)], 0.012, n=4)
         _frame(p, legs, ((0, 1), (0, 2)), 0.724)
-        _switch(p, 0.56, 0.07, 0.706)
+        _switch(p, 0.56, 0.07, 0.722, drop=0.018)
     return p
 
 
 @piece("DeskLiftOffice")
 def desk_lift_office():
-    """A white corner desk on three black columns. The top is the office corner desk's (GO_Desk_L_01), with a board behind the knees."""
+    """A white corner desk on three dark gray columns. The top is the office corner desk's (GO_Desk_L_01), with a board behind the knees."""
     p = Prop("GO_Desk_Lift_L_01")
     top = [(-0.80, -0.95), (-0.20, -0.95), (-0.20, -0.36), (-0.09, -0.25), (0.80, -0.25), (0.80, 0.35), (-0.80, 0.35)]
     legs = ((-0.50, 0.05, 0.54, "y"), (0.70, 0.05, 0.54, "y"), (-0.50, -0.82, 0.54, "x"))

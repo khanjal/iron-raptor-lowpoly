@@ -98721,6 +98721,21 @@
      "part": "Top",
      "swatch": 131,
      "hex": "#D6C6A5"
+    },
+    {
+     "part": "Legs",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Columns",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Edge",
+     "swatch": 1,
+     "hex": "#6B4A2E"
     }
    ],
    "paints": [
@@ -98799,17 +98814,17 @@
    "interactions": "models/GO_Desk_Lift_L_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Top and board",
      "swatch": 6,
      "hex": "#E6E2D6"
     },
     {
-     "part": "Metal dark",
+     "part": "Legs",
      "swatch": 3,
      "hex": "#4A525A"
     },
     {
-     "part": "Metal galv",
+     "part": "Columns",
      "swatch": 2,
      "hex": "#A9B4BC"
     }
@@ -98939,6 +98954,16 @@
      "part": "Top",
      "swatch": 131,
      "hex": "#D6C6A5"
+    },
+    {
+     "part": "Legs",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Columns",
+     "swatch": 2,
+     "hex": "#A9B4BC"
     }
    ],
    "paints": [
