@@ -38,7 +38,7 @@ Our own designs: no brand, no logo. Whoever uses a machine or the bench comes fr
 | table tennis | `PaddleL`, `PaddleR`, `Ball` (slide) | free things on the table, for a game to move |
 | pool | `Ball0` to `Ball15`, `Cue` (slide) | `Ball0` is the white one, 9 to 15 are the striped ones, 8 is black. The white one rolls, the others lift out of the triangle. The pockets are real holes, 10 cm deep |
 | chess | `WhiteKing`, `WhiteQueen`, `WhiteRook1`, `WhiteRook2`, `WhitePawn1` to `WhitePawn8`, the knights and bishops the same way, and `Black...` (slide) | 32 men, each with its pivot at the middle of its foot. 1 is on the left of white |
-| photo booth | `Curtain1`, `Curtain2` (slide) | slide 0.40 and 0.80 m to the left; with the one that stays they close the doorway |
+| photo booth | `Curtain1`, `Curtain2` (slide) | slide 0.43 and 0.86 m to the left; with the one that stays they close the doorway |
 
 - **The boards of both machines** are 1.18 m high: elbow height on the saddle (0.91 m) and on the belt.
 - **Not made:** a rowing machine, folding halves of the table tennis table, numbers on the balls.

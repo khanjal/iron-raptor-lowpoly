@@ -62,7 +62,7 @@ class CommonsRoom(unittest.TestCase):
                 self.assertEqual([pieces[i].box for i in touching.loose(pieces, carrier)], [])
 
     def test_nothing_is_inside_out(self):
-        """An engine that hides the back of a face would show the inside of such a piece, or nothing."""
+        """An engine that hides the back of a face would show the inside of such a piece, or nothing. Sees only pieces that share no corner with another."""
         for aid in ALL:
             for role, tris in self.models[aid].items():
                 for piece in touching.split(role, tris):
@@ -170,12 +170,15 @@ class CommonsRoom(unittest.TestCase):
                 self.assertEqual({swatch == WOOD for swatch, tri in top if covers(tri, x, z)}, {(f + r) % 2 == 0}, (f, r))
 
     def test_the_curtains_close_the_doorway(self):
-        """Slid as far as they go, they reach from post to post, each over the edge of the next; at rest they leave most of it open."""
+        """Slid as far as they go, they reach from behind the front panel to the post, each over the edge of the next; at rest they leave most of it open."""
         model, parts = self.models["GH_PhotoBooth_01"], self.parts("GH_PhotoBooth_01")
         self.assertEqual(set(parts), {"Curtain1", "Curtain2"})
+        low, high = span(model["Curtain1"], 1)
+        fixed = [p.box for p in touching.split("", model[""]) if abs(p.box[0][1] - low) < 1e-3 and abs(p.box[1][1] - high) < 1e-3]
+        self.assertEqual(len(fixed), 1)                          # the third, which stays
+        stays = (fixed[0][0][0], fixed[0][1][0])
         slid = sorted(tuple(v + parts[c]["limit"] * parts[c]["axis"][0] for v in span(model[c], 0)) for c in parts)
-        stays = span(model["Curtain1"], 0)                       # the fixed one hangs in front of it, just as wide
-        self.assertLess(slid[0][0], -0.28)
+        self.assertLess(slid[0][0], -0.28 - 0.09)                # as far behind the panel as it hangs away from it, so that nobody looks past it
         self.assertGreater(stays[0], 0.45)
         self.assertGreater(stays[1], 0.93)
         for (_, end), (start, _) in zip(slid, slid[1:] + [stays]):

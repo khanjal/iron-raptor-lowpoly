@@ -15730,7 +15730,7 @@
    "size": [
     2.03,
     2.1,
-    1.199
+    1.196
    ],
    "glb": "models/GH_PhotoBooth_01.glb",
    "thumb": "thumbs/GH_PhotoBooth_01.png",
@@ -15747,7 +15747,7 @@
       1.842,
       0.491
      ],
-     "limit": -0.4,
+     "limit": -0.43,
      "rest": 0.0,
      "label": "Curtain 1",
      "short": "Curtain 1",
@@ -15765,7 +15765,7 @@
       1.842,
       0.463
      ],
-     "limit": -0.8,
+     "limit": -0.86,
      "rest": 0.0,
      "label": "Curtain 2",
      "short": "Curtain 2",
@@ -15777,7 +15777,7 @@
    "interactions": "models/GH_PhotoBooth_01.interactions.json",
    "paintable": [
     {
-     "part": "Walls",
+     "part": "Walls and bench",
      "swatch": 89,
      "hex": "#5FA5A0"
     },

@@ -523,7 +523,7 @@ def _booth_walls(p):
     painted(p, CUSHION, _rect(PANEL, 1.87, a, top - 0.06), sign, lambda u, v: (u, -b, v), (0, -1, 0), depth=(0, 0.04, 0))
     lib.block(p, TEAL, (DOORWAY, -b, 0.05), (a, -b + 0.04, 1.87))
     lib.block(p, SHADE, (-0.70, -b - 0.030, 0.50), (-0.56, -b, 0.74), cut=0.006)          # where the pictures come out
-    lib.block(p, WHITE, (-0.655, -b - 0.0335, 0.505), (-0.605, -b - 0.026, 0.66))
+    lib.block(p, WHITE, (-0.655, -b - 0.031, 0.505), (-0.605, -b - 0.026, 0.66))
 
 
 def _booth_inside(p):
@@ -536,7 +536,7 @@ def _booth_inside(p):
     lamps = [("glow_warm", _rect(s * 0.40 - 0.045, z - 0.30, s * 0.40 + 0.045, z + 0.33)) for s in (-1, 1)]
     painted(p, CREAM, _rect(-b, 0.05, b, 2.04), screen + lens + lamps, lambda u, v: (x, u, v), (1, 0, 0), depth=(-0.03, 0, 0))
     lib.block(p, SHADE, (x, -0.10, z - 0.30), (x + 0.035, 0.10, z - 0.22), cut=0.006)      # a shelf with the button
-    _disc(p, "glow_red", "z", z - 0.216, 0.022, 0.006, n=10, centre=(x + 0.018, 0.0))
+    _disc(p, "glow_red", "z", z - 0.216, 0.014, 0.006, n=10, centre=(x + 0.018, 0.0))
     lib.block(p, TEAL, (0.62, -b, 0.05), (0.96, b, 0.40))
     pad(p, CUSHION, (0.785, 0.0, 0.435), (0.35, 2 * b - 0.02, 0.07), c=0.03, e=0.02)
     lib.block(p, "siding_blue", (0.945, -b, 0.47), (0.96, b, 2.04))                           # what is behind you in the picture
@@ -546,9 +546,9 @@ def _booth_curtain(p):
     """Three curtains behind each other under one rail, drawn to the right so that the bench can be reached. Slid out to the left they close the doorway."""
     back, deep, n = -BOOTH[1] + 0.04, 0.028, 9
     lib.block(p, STEEL, (LENS[0], back, 1.842), (DOORWAY + 0.015, back + 0.095, 1.885))      # from the wall with the camera along the front panel and the sign
-    for k, travel in enumerate((0.0, -0.40, -0.80)):
+    for k, travel in enumerate((0.0, -0.43, -0.86)):
         y = back + 0.016 + k * deep
-        fold = [(0.505 + 0.43 * i / (n - 1), y + (0.010 if i % 2 else -0.010)) for i in range(n)]
+        fold = [(0.475 + 0.46 * i / (n - 1), y + (0.010 if i % 2 else -0.010)) for i in range(n)]
         outline = fold + [(u, v + 0.005) for u, v in reversed(fold)]
         if travel:
             with p.part(f"Curtain{k}", pivot=(DOORWAY, y, 1.842), kind="slide", axis="x", limit=travel):
