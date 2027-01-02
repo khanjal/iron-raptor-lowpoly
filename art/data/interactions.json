@@ -92834,6 +92834,22 @@
     }
    },
    "slots": {}
+  },
+  "GD_ScratchingPost_01": {
+   "parts": {
+    "Ball": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.072,
+      -0.016,
+      0.588
+     ],
+     "limit": 30,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
   }
  }
 }

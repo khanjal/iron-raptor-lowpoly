@@ -98604,6 +98604,316 @@
    ]
   },
   {
+   "id": "GD_PetBasket_01",
+   "name": "Pet basket",
+   "type": "decor/pet/bed",
+   "tags": [
+    "basket",
+    "bed",
+    "blue-cushion",
+    "cat",
+    "cream-cushion",
+    "cushion",
+    "dog",
+    "floor",
+    "green-cushion",
+    "home",
+    "indoor",
+    "new",
+    "office",
+    "pet",
+    "red-cushion",
+    "wicker"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 832,
+   "size": [
+    0.631,
+    0.2,
+    0.501
+   ],
+   "glb": "models/GD_PetBasket_01.glb",
+   "thumb": "thumbs/GD_PetBasket_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Cushion",
+     "swatch": 102,
+     "hex": "#C0392B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red cushion",
+     "hex": "#C0392B",
+     "swap": {}
+    },
+    {
+     "name": "Blue cushion",
+     "hex": "#56708F",
+     "swap": {
+      "102": "#56708F"
+     }
+    },
+    {
+     "name": "Cream cushion",
+     "hex": "#E9DCC0",
+     "swap": {
+      "102": "#E9DCC0"
+     }
+    },
+    {
+     "name": "Green cushion",
+     "hex": "#5E7F5A",
+     "swap": {
+      "102": "#5E7F5A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_PetBedLarge_01",
+   "name": "Large dog bed",
+   "type": "decor/pet/bed",
+   "tags": [
+    "bed",
+    "blue",
+    "bolster",
+    "cat",
+    "dog",
+    "floor",
+    "gray",
+    "green",
+    "grey",
+    "home",
+    "indoor",
+    "large",
+    "mattress",
+    "new",
+    "office",
+    "pet",
+    "red"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 240,
+   "size": [
+    1.134,
+    0.213,
+    0.804
+   ],
+   "glb": "models/GD_PetBedLarge_01.glb",
+   "thumb": "thumbs/GD_PetBedLarge_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Bolsters",
+     "swatch": 63,
+     "hex": "#56708F"
+    },
+    {
+     "part": "Mattress",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#56708F",
+     "swap": {}
+    },
+    {
+     "name": "Gray",
+     "hex": "#5A5F66",
+     "swap": {
+      "63": "#5A5F66",
+      "35": "#E6DFCF"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#5E7F5A",
+     "swap": {
+      "63": "#5E7F5A",
+      "35": "#E9DCC0"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "63": "#B8443B",
+      "35": "#C49A5E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_PetBedRound_01",
+   "name": "Round pet bed",
+   "type": "decor/pet/bed",
+   "tags": [
+    "bed",
+    "brown",
+    "cat",
+    "dog",
+    "donut",
+    "floor",
+    "gray",
+    "grey",
+    "home",
+    "indoor",
+    "navy",
+    "new",
+    "office",
+    "pet",
+    "pink",
+    "plush",
+    "round"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 428,
+   "size": [
+    0.618,
+    0.144,
+    0.608
+   ],
+   "glb": "models/GD_PetBedRound_01.glb",
+   "thumb": "thumbs/GD_PetBedRound_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Ring",
+     "swatch": 19,
+     "hex": "#8C8C88"
+    },
+    {
+     "part": "Cushion",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gray",
+     "hex": "#8C8C88",
+     "swap": {}
+    },
+    {
+     "name": "Pink",
+     "hex": "#D9A0A8",
+     "swap": {
+      "19": "#D9A0A8",
+      "33": "#E6DFCF"
+     }
+    },
+    {
+     "name": "Brown",
+     "hex": "#A9784A",
+     "swap": {
+      "19": "#A9784A",
+      "33": "#E9DCC0"
+     }
+    },
+    {
+     "name": "Navy",
+     "hex": "#2B3A55",
+     "swap": {
+      "19": "#2B3A55",
+      "33": "#8C8C88"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_PetCushion_01",
+   "name": "Pet cushion",
+   "type": "decor/pet/bed",
+   "tags": [
+    "bed",
+    "blue",
+    "cat",
+    "cushion",
+    "dog",
+    "floor",
+    "gray",
+    "green",
+    "grey",
+    "home",
+    "indoor",
+    "new",
+    "office",
+    "paw",
+    "pet",
+    "red"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 220,
+   "size": [
+    0.916,
+    0.088,
+    0.716
+   ],
+   "glb": "models/GD_PetCushion_01.glb",
+   "thumb": "thumbs/GD_PetCushion_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Cushion",
+     "swatch": 56,
+     "hex": "#5E7F5A"
+    },
+    {
+     "part": "Paw and piping",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#5E7F5A",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#56708F",
+     "swap": {
+      "56": "#56708F",
+      "33": "#E9DCC0"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "56": "#B8443B",
+      "33": "#E9DCC0"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#8C8C88",
+     "swap": {
+      "56": "#8C8C88",
+      "33": "#F0EFE8"
+     }
+    }
+   ]
+  },
+  {
    "id": "GD_BudgieCage_01",
    "name": "Budgie cage",
    "type": "decor/pet/cage",
@@ -99258,6 +99568,239 @@
      "part": "Rim",
      "swatch": 41,
      "hex": "#9FC8D8"
+    }
+   ]
+  },
+  {
+   "id": "GD_PetBowls_01",
+   "name": "Pet bowls",
+   "type": "decor/pet/supplies",
+   "tags": [
+    "blue",
+    "bowl",
+    "cat",
+    "dog",
+    "floor",
+    "food",
+    "home",
+    "indoor",
+    "kibble",
+    "mat",
+    "new",
+    "office",
+    "pet",
+    "red",
+    "water",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 972,
+   "size": [
+    0.49,
+    0.056,
+    0.28
+   ],
+   "glb": "models/GD_PetBowls_01.glb",
+   "thumb": "thumbs/GD_PetBowls_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Bowls",
+     "swatch": 71,
+     "hex": "#7FB3C8"
+    },
+    {
+     "part": "Mat",
+     "swatch": 26,
+     "hex": "#5A5F66"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#7FB3C8",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#C0392B",
+     "swap": {
+      "71": "#C0392B",
+      "26": "#E6DFCF"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "71": "#F2F2EE",
+      "26": "#56708F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_PetToys_01",
+   "name": "Pet toys",
+   "type": "decor/pet/supplies",
+   "tags": [
+    "ball",
+    "blue-bone",
+    "bone",
+    "cat",
+    "dog",
+    "floor",
+    "green-bone",
+    "home",
+    "indoor",
+    "mouse",
+    "new",
+    "office",
+    "pet",
+    "red-bone",
+    "rope",
+    "toy"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1316,
+   "size": [
+    0.348,
+    0.068,
+    0.232
+   ],
+   "glb": "models/GD_PetToys_01.glb",
+   "thumb": "thumbs/GD_PetToys_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Bone and tail",
+     "swatch": 102,
+     "hex": "#C0392B"
+    },
+    {
+     "part": "Knots",
+     "swatch": 75,
+     "hex": "#2E4A7A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red bone",
+     "hex": "#C0392B",
+     "swap": {}
+    },
+    {
+     "name": "Blue bone",
+     "hex": "#2F5F8F",
+     "swap": {
+      "102": "#2F5F8F",
+      "75": "#C0392B"
+     }
+    },
+    {
+     "name": "Green bone",
+     "hex": "#8FBF3A",
+     "swap": {
+      "102": "#8FBF3A",
+      "75": "#E8922A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_ScratchingPost_01",
+   "name": "Scratching post",
+   "type": "decor/pet/supplies",
+   "tags": [
+    "ball",
+    "brown",
+    "cat",
+    "cream",
+    "dog",
+    "floor",
+    "gray",
+    "grey",
+    "home",
+    "indoor",
+    "new",
+    "office",
+    "pet",
+    "rope",
+    "scratching-post",
+    "sisal"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1076,
+   "size": [
+    0.38,
+    0.644,
+    0.38
+   ],
+   "glb": "models/GD_ScratchingPost_01.glb",
+   "thumb": "thumbs/GD_ScratchingPost_01.png",
+   "parts": {
+    "Ball": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.072,
+      0.588,
+      0.016
+     ],
+     "limit": 30,
+     "rest": 0.0,
+     "label": "Ball",
+     "short": "Ball",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GD_ScratchingPost_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Foot and top",
+     "swatch": 80,
+     "hex": "#A9784A"
+    },
+    {
+     "part": "Ball",
+     "swatch": 102,
+     "hex": "#C0392B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown",
+     "hex": "#A9784A",
+     "swap": {}
+    },
+    {
+     "name": "Gray",
+     "hex": "#8C8C88",
+     "swap": {
+      "80": "#8C8C88",
+      "102": "#7FB3C8"
+     }
+    },
+    {
+     "name": "Cream",
+     "hex": "#E6DFCF",
+     "swap": {
+      "80": "#E6DFCF",
+      "102": "#C0392B"
+     }
     }
    ]
   },

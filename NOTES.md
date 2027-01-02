@@ -1322,3 +1322,7 @@ The second set in `catalog_things.py`, for the office game's floors in the style
 ## Playful: 22 things and 19 to wear (2027-01-02)
 
 The third set in `catalog_things.py`: `desk_playful.py` (brief `docs/assets/briefs/playful-things.md`) and `worn_playful.py` (brief `worn.md`, "Costumes and jokes"). The site goes to 2,650. The chicken and the ukulele are two models each, one for the desk and one for a hand. **Not checked:** FBX, another engine, the moving parts in an engine.
+
+## Things for a cat or a dog (2027-01-02)
+
+Seven models (`art/scripts/pet_things.py`, `tools/catalog_pet_things.py`, brief `docs/assets/briefs/pet-things.md`, `tests/test_pet_things.py`), asked for by the game Next Cube Over, whose pets lie down by their owner's chair; the site goes to 2,591. New types `decor/pet/bed` and `decor/pet/supplies`. The test holds how high a pet lies in each bed, because the game puts it there.

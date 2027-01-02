@@ -2412,3 +2412,11 @@ BUILD.update(catalog_aircraft.BUILD_AIRCRAFT)
 PAINTS.update(catalog_aircraft.PAINTS_AIRCRAFT)
 for _id, _r in catalog_aircraft.ASSETS_AIRCRAFT.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
+# ===== Things for a cat or a dog (tools/catalog_pet_things.py) ========================================================
+import catalog_pet_things  # noqa: E402
+
+BUILD.update(catalog_pet_things.BUILD_PET)
+PAINTS.update(catalog_pet_things.PAINTS_PET)
+for _id, _r in catalog_pet_things.ASSETS_PET.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
