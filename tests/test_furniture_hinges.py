@@ -127,6 +127,11 @@ def case_front(body, drawer):
                if min(v[0] for v in tri) < x1 and max(v[0] for v in tri) > x0 and min(v[1] for v in tri) < y1 and max(v[1] for v in tri) > y0)
 
 
+def is_drawer(part):
+    """Whether a part slides out of a case. A desk top that slides straight up is none: tests.test_standing_desks looks after those."""
+    return part["kind"] == "slide" and not part["axis"][1]
+
+
 def drawer_kept(body, drawer, travel):
     """The share of a drawer's run inside the case that is still inside when it is pulled out by `travel`."""
     front = case_front(body, drawer)
@@ -159,13 +164,13 @@ class Hinges(unittest.TestCase):
         for asset in furniture():
             mesh = triangles(ROOT / "site" / "models" / f"{asset['id']}.glb", asset["parts"])
             for role, part in asset["parts"].items():
-                if part["kind"] != "slide":
+                if not is_drawer(part):
                     continue
                 with self.subTest(model=asset["id"], part=role):
                     self.assertGreaterEqual(drawer_kept(mesh[""], mesh[role], part["limit"]), DRAWER_KEPT)
 
     def test_a_drawer_that_has_left_its_case_is_caught(self):
-        asset, role, part = next((a, r, p) for a in furniture() for r, p in a["parts"].items() if p["kind"] == "slide")
+        asset, role, part = next((a, r, p) for a in furniture() for r, p in a["parts"].items() if is_drawer(p))
         mesh = triangles(ROOT / "site" / "models" / f"{asset['id']}.glb", asset["parts"])
         out = [[(x, y, z + abs(part["limit"])) for x, y, z in tri] for tri in mesh[role]]
         self.assertLess(drawer_kept(mesh[""], out, part["limit"]), DRAWER_KEPT)
