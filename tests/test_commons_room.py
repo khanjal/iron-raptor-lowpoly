@@ -17,7 +17,8 @@ MODELS = ROOT / "site" / "models"
 # id: the side that carries it, how many triangles at most
 ALL = {"GS_DeskBike_01": (touching.FLOOR, 1900), "GS_DeskTreadmill_01": (touching.FLOOR, 1400), "GS_DumbbellRack_01": (touching.FLOOR, 2800),
        "GS_WeightBench_01": (touching.FLOOR, 2200), "GS_Kettlebells_01": (touching.FLOOR, 900), "GH_PingPong_01": (touching.FLOOR, 3600),
-       "GH_PoolTable_01": (touching.FLOOR, 5800), "GH_CueRack_01": (touching.WALL, 1300)}
+       "GH_PoolTable_01": (touching.FLOOR, 5800), "GH_CueRack_01": (touching.WALL, 1300),
+       "GH_ChessTable_01": (touching.FLOOR, 4600), "GH_PhotoBooth_01": (touching.FLOOR, 2400)}
 WOOD = 1                                          # wood_dark in the palette
 BALLS = {f"Ball{n}" for n in range(16)}
 
@@ -25,6 +26,17 @@ BALLS = {f"Ball{n}" for n in range(16)}
 def span(tris, axis):
     values = [p[axis] for tri in tris for p in tri]
     return min(values), max(values)
+
+
+def covers(tri, x, z):
+    """Whether the triangle, seen from above, lies over the point."""
+    sides = [(b[0] - a[0]) * (z - a[2]) - (b[2] - a[2]) * (x - a[0]) for a, b in zip(tri, tri[1:] + tri[:1])]
+    return min(sides) >= 0 or max(sides) <= 0
+
+
+def volume(tris):
+    """What a closed piece holds; less than nothing when its faces look inwards."""
+    return sum(a[0] * (b[1] * c[2] - b[2] * c[1]) + a[1] * (b[2] * c[0] - b[0] * c[2]) + a[2] * (b[0] * c[1] - b[1] * c[0]) for a, b, c in tris) / 6
 
 
 class CommonsRoom(unittest.TestCase):
@@ -48,6 +60,14 @@ class CommonsRoom(unittest.TestCase):
                 laid = [(role, [tuple((x, -z, y) for x, y, z in tri) for tri in tris]) for role, tris in self.models[aid].items()]
                 pieces = [piece for role, tris in laid for piece in touching.split(role, tris)]
                 self.assertEqual([pieces[i].box for i in touching.loose(pieces, carrier)], [])
+
+    def test_nothing_is_inside_out(self):
+        """An engine that hides the back of a face would show the inside of such a piece, or nothing."""
+        for aid in ALL:
+            for role, tris in self.models[aid].items():
+                for piece in touching.split(role, tris):
+                    with self.subTest(aid, role=role, box=piece.box):
+                        self.assertGreater(volume([[[v - o for v, o in zip(p, piece.faces[0].tri[0])] for p in f.tri] for f in piece.faces]), -1e-8)
 
     def test_a_model_is_one_thing(self):
         """Everything that is fixed holds together by itself, not only through the floor."""
@@ -121,6 +141,45 @@ class CommonsRoom(unittest.TestCase):
             self.assertTrue(abs(a[0]) < 1.118 and abs(a[2]) < 0.559)
             for b in spots[i + 1:]:
                 self.assertGreater(((a[0] - b[0]) ** 2 + (a[2] - b[2]) ** 2) ** 0.5, 0.0571)
+
+    def test_the_chess_men_stand_on_their_squares(self):
+        """White at the front, everybody in the right order, and nobody wider than a square."""
+        men = self.parts("GH_ChessTable_01")
+        self.assertEqual(len(men), 32)
+        cell = {role: (round(m["pivot"][0] / 0.055 + 3.5, 3), round(3.5 - m["pivot"][2] / 0.055, 3)) for role, m in men.items()}
+        self.assertEqual(len(set(cell.values())), 32)
+        order = ("Rook1", "Knight1", "Bishop1", "Queen", "King", "Bishop2", "Knight2", "Rook2")
+        for side, home, pawns in (("White", 0, 1), ("Black", 7, 6)):
+            self.assertEqual([cell[side + r] for r in order], [(f, home) for f in range(8)])
+            self.assertEqual([cell[f"{side}Pawn{n}"] for n in range(1, 9)], [(f, pawns) for f in range(8)])
+        for role in men:
+            for axis in (0, 2):
+                a, b = span(self.models["GH_ChessTable_01"][role], axis)
+                self.assertLess(b - a, 0.045, role)
+        tall = {role: span(self.models["GH_ChessTable_01"][role], 1)[1] for role in men}
+        self.assertEqual(sorted(("King", "Queen", "Bishop1", "Knight1", "Rook1", "Pawn1"), key=lambda r: -tall["White" + r]),
+                         ["King", "Queen", "Bishop1", "Knight1", "Rook1", "Pawn1"])
+
+    def test_a_light_square_is_at_everybodys_right_hand(self):
+        """So each queen, who stands on the fourth file from the left of White, is on her own colour."""
+        fixed = set(self.parts("GH_ChessTable_01"))
+        top = [(swatch, tri) for swatch, tri in painted(MODELS / "GH_ChessTable_01.glb", fixed) if all(abs(p[1] - 0.75) < 1e-3 for p in tri)]
+        for f in range(8):
+            for r in range(8):
+                x, z = (f - 3.5) * 0.055 + 0.003, (3.5 - r) * 0.055 + 0.002
+                self.assertEqual({swatch == WOOD for swatch, tri in top if covers(tri, x, z)}, {(f + r) % 2 == 0}, (f, r))
+
+    def test_the_curtains_close_the_doorway(self):
+        """Slid as far as they go, they reach from post to post, each over the edge of the next; at rest they leave most of it open."""
+        model, parts = self.models["GH_PhotoBooth_01"], self.parts("GH_PhotoBooth_01")
+        self.assertEqual(set(parts), {"Curtain1", "Curtain2"})
+        slid = sorted(tuple(v + parts[c]["limit"] * parts[c]["axis"][0] for v in span(model[c], 0)) for c in parts)
+        stays = span(model["Curtain1"], 0)                       # the fixed one hangs in front of it, just as wide
+        self.assertLess(slid[0][0], -0.28)
+        self.assertGreater(stays[0], 0.45)
+        self.assertGreater(stays[1], 0.93)
+        for (_, end), (start, _) in zip(slid, slid[1:] + [stays]):
+            self.assertGreater(end, start + 0.02)
 
 
 if __name__ == "__main__":

@@ -1272,7 +1272,7 @@ The clocks' hands are paint and do not run. **Not checked:** FBX, another engine
 
 ## The gym and the game room of an office (2027-01-02)
 
-Eight models for the shared rooms of an office (`art/scripts/commons_room.py`, `tools/catalog_commons.py`, brief `docs/assets/briefs/commons-room.md`); the site goes to 2,432. A game moves the parts: the bike's crank with its pedals and flywheel, the marks on the treadmill's belt, which slide by their own distance and start again, and the bats and balls of the two tables. **Not checked:** on a phone, or in a game engine other than three.js.
+Ten models for the shared rooms of an office (`art/scripts/commons_room.py`, `tools/catalog_commons.py`, brief `docs/assets/briefs/commons-room.md`); the site goes to 2,472. A game moves the parts: the bike's crank with its pedals and flywheel, the marks on the treadmill's belt, which slide by their own distance and start again, and the bats and balls of the two tables. Each of the 32 men of the chess table is a part of its own, with the name of who it is (`WhiteKing`, `BlackPawn3`). **Not checked:** on a phone, or in a game engine other than three.js.
 
 ## Small animals in tanks (2027-01-02)
 

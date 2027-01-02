@@ -1,5 +1,5 @@
 """The gym and the game room of an office: a desk bike, a desk treadmill, a rack of dumbbells, a bench with a barbell, kettlebells,
-a table tennis table, a pool table and a rack for cues.
+a table tennis table, a pool table, a rack for cues, a chess table and a photo booth.
 
 Run:  python art/scripts/commons_room.py
 Blender axes, metres. Whoever uses a machine or the bench comes from -Y and looks to +Y, as at the desks; the tables are played along X.
@@ -13,7 +13,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import fresh_lib as lib
 from appliance_kit import painted
-from cube_lib import Prop
+from cube_lib import Prop, word
 from furniture_shapes import extrude, pad, tube
 
 PIECES, piece = lib.registry()
@@ -437,6 +437,133 @@ def cue_rack():
     corners = [(0.143, 0.200), (-0.041, -0.1187), (0.327, -0.1187)]      # five balls fit along each side
     tube(p, BLACK, [(x, -0.040, z) for x, z in corners], 0.012, n=4)
     _bar(p, BLACK, (corners[2][0], -0.040, corners[2][1]), (corners[0][0], -0.040, corners[0][1]), 0.012, n=4)
+    return p
+
+
+CELL, PLAY = 0.055, 0.75                           # a square of the chess board, and the top of its table
+OFFICERS = ("Rook1", "Knight1", "Bishop1", "Queen", "King", "Bishop2", "Knight2", "Rook2")
+# What is turned on a lathe: (height, radius) up each piece, which stands on a foot that they all share
+TURNED = {
+    "Pawn": [(0.012, 0.0085), (0.026, 0.0055), (0.029, 0.0095), (0.040, 0.0100), (0.047, 0.0045)],
+    "Rook": [(0.012, 0.0115), (0.036, 0.0095), (0.040, 0.0135), (0.053, 0.0135), (0.053, 0.0090), (0.047, 0.0085)],
+    "Knight": [(0.012, 0.0130), (0.018, 0.0115)],
+    "Bishop": [(0.012, 0.0110), (0.040, 0.0060), (0.044, 0.0105), (0.056, 0.0110), (0.066, 0.0050), (0.071, 0.0042)],
+    "Queen": [(0.012, 0.0130), (0.056, 0.0070), (0.060, 0.0125), (0.066, 0.0085), (0.080, 0.0150), (0.081, 0.0080), (0.088, 0.0050)],
+    "King": [(0.012, 0.0135), (0.060, 0.0075), (0.064, 0.0135), (0.069, 0.0090), (0.082, 0.0140), (0.086, 0.0060)]}
+FOOT = {"Pawn": 0.0145, "Rook": 0.0165, "Knight": 0.0170, "Bishop": 0.0165, "Queen": 0.0185, "King": 0.0190}
+# The head of a horse that looks to +Y: (how far ahead, height)
+HORSE = [(-0.0105, 0.016), (0.0095, 0.016), (0.0060, 0.032), (0.0165, 0.037), (0.0180, 0.046), (0.0050, 0.058), (0.0010, 0.066), (-0.0035, 0.059), (-0.0115, 0.046)]
+
+
+def _chessman(p, colour, kind, x, y, ahead):
+    """One chessman. ahead: 1 or -1, which way along Y it goes."""
+    foot = FOOT[kind]
+    lib.lathe(p, colour, [(PLAY + z, r) for z, r in [(0.0, foot), (0.007, foot)] + TURNED[kind]], centre=(x, y), n=8)
+    if kind == "Knight":
+        outline = [(y + ahead * a, PLAY + z) for a, z in HORSE]
+        extrude(p, colour, outline if ahead > 0 else outline[::-1], "x", x - 0.0065, x + 0.0065, bevel=0.002)
+    if kind == "King":
+        for half, low, high in ((0.0022, 0.085, 0.100), (0.0065, 0.0905, 0.0950)):
+            lib.block(p, colour, (x - half, y - 0.0022, PLAY + low), (x + half, y + 0.0022, PLAY + high))
+
+
+@piece("ChessTable")
+def chess_table():
+    """A square table with a chess board in its top and the 32 men set up for a game, white at the front. Beside the board is room for what is taken."""
+    p = Prop("GH_ChessTable_01")
+    half, line = 0.38, CELL * 4 + 0.008
+    dark = [(WALNUT, _rect((f - 4) * CELL, (r - 4) * CELL, (f - 3) * CELL, (r - 3) * CELL)) for f in range(8) for r in range(8) if (f + r) % 2 == 0]
+    painted(p, WALNUT, _rect(-half, -half, half, half), [("wood_light", _rect(-line, -line, line, line))] + dark, lambda u, v: (u, v, PLAY), (0, 0, 1), depth=(0, 0, -0.028))
+    low = PLAY - 0.028
+    for s in (-1, 1):
+        lib.block(p, WALNUT, (-0.31, s * 0.335 - 0.012, low - 0.065), (0.31, s * 0.335 + 0.012, low))
+        lib.block(p, WALNUT, (s * 0.335 - 0.012, -0.31, low - 0.065), (s * 0.335 + 0.012, 0.31, low))
+        for t in (-1, 1):
+            x, y = s * 0.335, t * 0.335
+            lib.lathe(p, WALNUT, [(0.0, 0.016), (0.03, 0.020), (low - 0.09, 0.030), (low, 0.034)], centre=(x, y), n=8)
+    for name, colour, ahead in (("White", "horn_cream", 1), ("Black", BLACK, -1)):
+        for f, officer in enumerate(OFFICERS):
+            for role, kind, back in ((officer, officer.rstrip("12"), 3.5), (f"Pawn{f + 1}", "Pawn", 2.5)):
+                x, y = (f - 3.5) * CELL, -ahead * back * CELL
+                with p.part(name + role, pivot=(x, y, PLAY), kind="slide", axis="z", limit=0.1):
+                    _chessman(p, colour, kind, x, y, ahead)
+    return p
+
+
+BOOTH = (1.0, 0.575, 2.10)                       # half the width and depth of the photo booth, and its height
+PANEL, DOORWAY = -0.28, 0.93                     # where its front panel ends and its doorway with it
+TEAL, CREAM, SHADE, CUSHION = "trailer_teal", "enamel_cream", "metal_dark", "cloth_red"
+LENS = (-0.56, 1.30)                             # the wall with the camera (x), and how high the middle of its screen is
+
+
+def _strip(x, z, w=0.13):
+    """A strip of four small portraits, as outlines for painted(): paper, four backgrounds, a head and shoulders in each."""
+    tall = w * 0.86
+    marks = [(WHITE, _rect(x - w / 2, z - tall * 2.1, x + w / 2, z + tall * 2.1))]
+    for k, (ground, hair, coat) in enumerate((("siding_blue", WALNUT, "barn_red"), ("paint_yellow", BLACK, ACCENT)) * 2):
+        low = z + tall * (1.0 - k) + 0.006
+        high, side = low + tall - 0.012, w / 2 - 0.008
+        head = [(x + 0.019 * cos(a * pi / 4), low + 0.056 + 0.023 * sin(a * pi / 4)) for a in range(8)]
+        marks += [(ground, _rect(x - side, low, x + side, high)), (coat, [(x - 0.040, low), (x + 0.040, low), (x + 0.030, low + 0.028), (x - 0.030, low + 0.028)]),
+                  (hair, _rect(x - 0.022, low + 0.052, x + 0.022, low + 0.084)), ("skin_tan", head)]
+    return marks
+
+
+def _booth_walls(p):
+    """Floor, three walls, the roof, and the panel at the front with a band over the doorway."""
+    a, b, top = BOOTH
+    lib.block(p, SHADE, (-a, -b, 0.0), (a, b, 0.05))
+    lib.block(p, TEAL, (-a, b - 0.04, 0.05), (a, b, top - 0.06))
+    lib.block(p, TEAL, (-a, -b + 0.04, 0.05), (-a + 0.04, b - 0.04, top - 0.06))
+    lib.block(p, TEAL, (a - 0.04, -b + 0.04, 0.05), (a, b - 0.04, top - 0.06))
+    lib.block(p, CREAM, (-a - 0.015, -b - 0.015, top - 0.06), (a + 0.015, b + 0.015, top), cut=0.012)
+    marks = [(CREAM, _rect(-0.94, 0.86, PANEL - 0.06, 1.66))] + _strip(-0.79, 1.26) + _strip(-0.64, 1.26) + _strip(-0.49, 1.26)
+    painted(p, TEAL, _rect(-a, 0.05, PANEL, top - 0.06), marks, lambda u, v: (u, -b, v), (0, -1, 0), depth=(0, 0.04, 0))
+    sign = [(CREAM, outline) for outline in word("PHOTOS", (PANEL + a) / 2, 1.955, 0.11)]
+    painted(p, CUSHION, _rect(PANEL, 1.87, a, top - 0.06), sign, lambda u, v: (u, -b, v), (0, -1, 0), depth=(0, 0.04, 0))
+    lib.block(p, TEAL, (DOORWAY, -b, 0.05), (a, -b + 0.04, 1.87))
+    lib.block(p, SHADE, (-0.70, -b - 0.030, 0.50), (-0.56, -b, 0.74), cut=0.006)          # where the pictures come out
+    lib.block(p, WHITE, (-0.655, -b - 0.0335, 0.505), (-0.605, -b - 0.026, 0.66))
+
+
+def _booth_inside(p):
+    """The wall with the camera and its lamps, and the bench across the other end."""
+    b = BOOTH[1] - 0.04
+    x, z = LENS
+    screen = [(BLACK, _rect(-0.27, z - 0.165, 0.27, z + 0.165))]
+    lens = [(SHADE, [(0.045 * cos(k * pi / 6), z + 0.235 + 0.045 * sin(k * pi / 6)) for k in range(12)]),
+            (BLACK, [(0.026 * cos(k * pi / 4), z + 0.235 + 0.026 * sin(k * pi / 4)) for k in range(8)])]
+    lamps = [("glow_warm", _rect(s * 0.40 - 0.045, z - 0.30, s * 0.40 + 0.045, z + 0.33)) for s in (-1, 1)]
+    painted(p, CREAM, _rect(-b, 0.05, b, 2.04), screen + lens + lamps, lambda u, v: (x, u, v), (1, 0, 0), depth=(-0.03, 0, 0))
+    lib.block(p, SHADE, (x, -0.10, z - 0.30), (x + 0.035, 0.10, z - 0.22), cut=0.006)      # a shelf with the button
+    _disc(p, "glow_red", "z", z - 0.216, 0.022, 0.006, n=10, centre=(x + 0.018, 0.0))
+    lib.block(p, TEAL, (0.62, -b, 0.05), (0.96, b, 0.40))
+    pad(p, CUSHION, (0.785, 0.0, 0.435), (0.35, 2 * b - 0.02, 0.07), c=0.03, e=0.02)
+    lib.block(p, "siding_blue", (0.945, -b, 0.47), (0.96, b, 2.04))                           # what is behind you in the picture
+
+
+def _booth_curtain(p):
+    """Three curtains behind each other under one rail, drawn to the right so that the bench can be reached. Slid out to the left they close the doorway."""
+    back, deep, n = -BOOTH[1] + 0.04, 0.028, 9
+    lib.block(p, STEEL, (LENS[0], back, 1.842), (DOORWAY + 0.015, back + 0.095, 1.885))      # from the wall with the camera along the front panel and the sign
+    for k, travel in enumerate((0.0, -0.40, -0.80)):
+        y = back + 0.016 + k * deep
+        fold = [(0.505 + 0.43 * i / (n - 1), y + (0.010 if i % 2 else -0.010)) for i in range(n)]
+        outline = fold + [(u, v + 0.005) for u, v in reversed(fold)]
+        if travel:
+            with p.part(f"Curtain{k}", pivot=(DOORWAY, y, 1.842), kind="slide", axis="x", limit=travel):
+                extrude(p, CUSHION, outline, "z", 0.72, 1.842)
+        else:
+            extrude(p, CUSHION, outline, "z", 0.72, 1.842)
+
+
+@piece("PhotoBooth")
+def photo_booth():
+    """A photo booth for two: one sits on the bench at the right end and looks at the camera at the left, past a curtain in the doorway."""
+    p = Prop("GH_PhotoBooth_01")
+    _booth_walls(p)
+    _booth_inside(p)
+    _booth_curtain(p)
     return p
 
 
