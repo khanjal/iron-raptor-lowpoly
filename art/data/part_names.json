@@ -3032,6 +3032,9 @@
   "$main": "Board",
   "metal_dark": "Clips and standoffs"
  },
+ "GD_Tablet_Holo_01": {
+  "$main": "Grips"
+ },
  "GH_Foosball_01": {"$main": "Cabinet and legs", "fabric_green": "Field", "black": "Grips and trim", "metal_galv": "Rods"},
  "FD_Cupcake_01": {"$main": "Icing", "paint_white": "Paper cup", "dough": "Cake", "berry_red": "Cherry"},
  "FD_Cupcake_02": {"$main": "Icing", "paint_yellow": "Paper cup", "dough": "Cake"},
