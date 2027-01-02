@@ -2297,6 +2297,22 @@ PAINTS.update(catalog_reading.PAINTS_READING)
 for _id, _r in catalog_reading.ASSETS_READING.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
 
+# ===== The street of other times (tools/catalog_era_street.py) ==========================================================
+import catalog_era_street  # noqa: E402
+
+BUILD.update(catalog_era_street.BUILD_ERA_STREET)
+PAINTS.update(catalog_era_street.PAINTS_ERA_STREET)
+for _id, _r in catalog_era_street.ASSETS_ERA_STREET.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
+# ===== The elevated railway (tools/catalog_elevated.py) ===============================================================
+import catalog_elevated  # noqa: E402
+
+BUILD.update(catalog_elevated.BUILD_ELEVATED)
+PAINTS.update(catalog_elevated.PAINTS_ELEVATED)
+for _id, _r in catalog_elevated.ASSETS_ELEVATED.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
 # ===== The break room (tools/catalog_break_room.py) ===================================================================
 import catalog_break_room  # noqa: E402
 

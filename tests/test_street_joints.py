@@ -235,8 +235,8 @@ class StreetJoints(unittest.TestCase):
         for aid, meshes in self.meshes.items():
             spec = spec_of(found[aid])
             for role, entry in spec.items():
-                if entry["kind"] == "spin":
-                    continue                        # a rotor has no travel; its own test turns it all the way round
+                if entry["kind"] == "spin" or (entry["kind"] == "lamp" and entry["limit"] == 0):
+                    continue                        # a rotor has no travel (its own test turns it all the way round), nor has a lamp that only lights up
                 with self.subTest(model=aid, part=role):
                     riders = [r for r, carrier in RIDERS.get(aid, {}).items() if carrier == role]
                     mine, others = riding(meshes, spec, role, riders), surroundings(meshes, spec, role, riders)
