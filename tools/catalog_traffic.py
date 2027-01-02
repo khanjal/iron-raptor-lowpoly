@@ -52,6 +52,7 @@ FUTURE = {
     "GV_FlyingCar_Solo": ("Flying car, single seat", f"{AIR}/flying-car", "car flying hover single-seater fin", "Violet", BODY),
 }
 SETS = {"traffic_fifties": (FIFTIES, OLD_WORDS, OLD), "traffic_today": (TODAY, NOW_WORDS, NOW), "traffic_neon": (FUTURE, NEON_WORDS, NEON)}
+CLASH = {"GV_Taxi_Neon": ("Black",)}                 # its checks are black
 NEAR = [f"{stem}_01" for models, *_ in SETS.values() for stem in models]
 
 
@@ -73,7 +74,7 @@ def _paints():
     out = {}
     for models, _, colors in SETS.values():
         for stem, (*_, own, part) in models.items():
-            presets = {name: {"set": {part: color}} for name, color in colors.items() if name != own}
+            presets = {name: {"set": {part: color}} for name, color in colors.items() if name != own and name not in CLASH.get(stem, ())}
             for aid in (f"{stem}_01", f"{stem}Far_01"):
                 out[aid] = {"base": own, "parts": {part: colors[own]}, "presets": presets, "chip": "changed"}
     return out

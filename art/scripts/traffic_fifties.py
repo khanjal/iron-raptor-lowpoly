@@ -11,8 +11,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import era_shapes as era
 import fresh_lib as lib
-from traffic_kit import (BLACK, CHROME, DARK, END, LAMP, PILLAR, PLAIN, REAR, SCREEN, SIDES, STEEL, TYRE, WHITE, WINDOW, Plan, block, frame_rails, half_at,
-                         pair, rod, sweep, vehicle)
+from traffic_kit import (BLACK, CHROME, DARK, END, LAMP, PILLAR, PLAIN, REAR, SCREEN, SIDES, STEEL, TYRE, WHITE, WINDOW, Plan, block, cabin_wall, frame_rails,
+                         half_at, pair, picture, rod, strip, sweep, vehicle)
 
 PIECES, _piece = lib.registry()
 PINK, CREAM, RED, TEAL, BLUE, GREEN, MAROON, MINT = "pink", "enamel_cream", "cloth_red", "trailer_teal", "siding_blue", "roof_green", "barn_red", "tile_green"
@@ -113,7 +113,7 @@ def panel_van(p, far):
                 doors=(-0.82, 0.04), handles=((-0.10, 1.05),), front=((0.66, 0.86, 0.20, 0.19),), rear=((0.80, 0.92, 0.10, 0.10),), grille=(0.72, 0.82, 0.30, CHROME),
                 bumper=(0.50, 0.50, 0.14, CHROME), mirror=(-0.72, 1.20), plates=(0.50, 0.74), lean=0.14, cab_in=0.09, **FIFTIES)
     vehicle(p, far, plan)
-    block(p, CREAM, (-0.852, 0.22, 1.36), (0.852, 2.06, 1.66))                                                          # a blank sign on both sides
+    picture(p, CREAM, cabin_wall(plan), strip(0.84, 2.16, 1.36, 1.66))                                                          # a blank sign on both sides
     if not far:
         for s in SIDES:
             p.box(BLACK, (s * 0.30, 2.462, 1.52), (0.34, 0.05, 0.24))
@@ -130,10 +130,7 @@ def milk_truck(p, far):
                 bumper=(0.48, 0.48, 0.13, CHROME), mirror=(-1.46, 1.34), plates=(0.48, 0.76), lean=0.08, cab_in=0.09, **FIFTIES)
     vehicle(p, far, plan)
     bottle = [(1.34, 0.11), (1.58, 0.11), (1.68, 0.05), (1.80, 0.05)]                                                    # a milk bottle on each side, as a flat picture
-    for s in SIDES:
-        x = sorted((s * 0.79, s * 0.853))
-        outline = [(0.95 - r, z) for z, r in bottle] + [(0.95 + r, z) for z, r in reversed(bottle)]
-        lib.prism(p, TEAL, outline, x[0], x[1], plane="x")
+    picture(p, TEAL, cabin_wall(plan), [(0.95 - r, z) for z, r in bottle] + [(0.95 + r, z) for z, r in reversed(bottle)])
     for x in (-0.58, 0.58):
         rod(p, STEEL, (x, 0.56, 2.25), (x, 1.72, 2.25), 0.02, n=3 if far else 4)
     for y in (0.82, 1.45):
@@ -159,7 +156,7 @@ def box_truck(p, far):
     vehicle(p, far, plan)
     frame_rails(p, -1.10, 3.60, 1.04)
     block(p, CREAM, (-1.10, -0.80, 1.02), (1.10, 3.70, 3.02), cut=0.0 if far else 0.08)
-    block(p, GREEN, (-1.112, -0.70, 1.62), (1.112, 3.60, 1.86))
+    block(p, GREEN, (-1.105, -0.70, 1.62), (1.105, 3.60, 1.86))
     block(p, STEEL, (-1.02, 3.52, 0.68), (1.02, 3.66, 1.04))
     if not far:
         for s in SIDES:

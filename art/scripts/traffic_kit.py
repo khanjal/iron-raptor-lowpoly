@@ -146,6 +146,42 @@ def _cabin(p, far, plan):
         era.screen_frame(p, roof, (low[0], low[4], low[3] - 0.005), (high[0], high[4], high[3] - 0.012), 0.020)
 
 
+# ===== Markings =====================================================================================================
+def leaning(rows, belt, y, z):
+    """Where the side wall of a cabin is at (y, z): half its width there."""
+    for a, b in zip(rows, rows[1:]):
+        if a[0] <= y <= b[0]:
+            t = (y - a[0]) / (b[0] - a[0])
+            top, side, foot = (a[k] + (b[k] - a[k]) * t for k in (1, 2, 5))
+            return foot + (side - foot) * (z - belt) / (top - belt)
+    raise ValueError(f"no wall at {y}")
+
+
+def cabin_wall(plan):
+    """wall(y, z) of a plan's cabin, for `picture`."""
+    rows = _cabin_rows(plan)
+    return lambda y, z: leaning(rows, plan.belt, y, z)
+
+
+def body_wall(plan):
+    """wall(y, z) of a plan's body below the waist."""
+    def wall(y, z):
+        _, low, w_low, w_mid, mid, *_ = era.between(sections(plan), y)
+        return w_low + (w_mid - w_low) * (z - low) / (mid - low)
+    return wall
+
+
+def picture(p, colour, wall, outline, sides=SIDES, proud=0.006):
+    """A flat marking on both side walls: an outline (y, z) laid on the wall, which may lean."""
+    for s in sides:
+        rows = [[(s * (wall(y, z) + out), y, z) for y, z in outline] for out in (-0.03, proud)]
+        lib.skin(p, colour, rows)
+
+
+def strip(y0, y1, z0, z1):
+    return [(y0, z0), (y1, z0), (y1, z1), (y0, z1)]
+
+
 # ===== Trim =========================================================================================================
 def _lamps(p, far, plan, at, colour, spots, way):
     for x, z, w, h in spots:
@@ -241,4 +277,4 @@ def frame_rails(p, y0, y1, z, colour=STEEL, half=0.42):
 
 
 __all__ = ["AMBER", "BLACK", "CHROME", "DARK", "END", "GLASS", "LAMP", "PILLAR", "PLAIN", "REAR", "SCREEN", "SIDES", "STEEL", "TYRE", "WHITE", "WINDOW", "Plan",
-           "block", "frame_rails", "half_at", "lib", "pair", "panes", "rod", "sweep", "vehicle"]
+           "block", "body_wall", "cabin_wall", "frame_rails", "half_at", "leaning", "lib", "pair", "panes", "picture", "rod", "strip", "sweep", "vehicle"]
