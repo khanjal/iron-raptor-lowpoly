@@ -94,6 +94,19 @@ def doorway(side, u, wide, high, colour=DARK, leaves=2, out=0.25, foot=0.0, gap=
         side.pane((a + 0.25, b - 0.25), (foot + 2.7, high - 0.3), out + gap)
 
 
+def shop_floor(side, colour, high, shops, doors=(), sill=0.45, head=None, depth=0.3, bars=None):
+    """A ground floor of shop windows in `shops`, with a street door in the wall between them at each of `doors`."""
+    head = head or high - 0.9
+    side.grid(colour, (0.0, high), shops, [(sill, head)], depth, bars=bars)
+    for u in doors:
+        doorway(side, u, 1.5, min(head, 2.9), DARK, 2, 0.12, gap=kit.GAP)
+
+
+def back_door(side, u, wide=1.1):
+    """A plain steel door to the yard, in two leaves where it is wide."""
+    doorway(side, u, wide, 2.45, DARK, 2 if wide > 1.6 else 1, 0.12, gap=kit.GAP)
+
+
 def arched(side, colour, u, half, up, out, n=6, pane=True):
     """An arched opening painted on a wall in a dark colour, with an upright pane in its straight part."""
     low, spring = up

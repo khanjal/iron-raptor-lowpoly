@@ -42971,6 +42971,83 @@
    ]
   },
   {
+   "id": "GB_CasinoHall_01",
+   "name": "Flat casino hall",
+   "type": "building/las-vegas/casino",
+   "tags": [
+    "as-built",
+    "building",
+    "canopy",
+    "city",
+    "desert",
+    "exterior",
+    "gambling",
+    "las-vegas",
+    "new",
+    "pink",
+    "roof",
+    "shell",
+    "sign",
+    "strip",
+    "tan",
+    "usa",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2082,
+   "size": [
+    60.36,
+    14.3,
+    40.18
+   ],
+   "glb": "models/GB_CasinoHall_01.glb",
+   "thumb": "thumbs/GB_CasinoHall_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 93,
+     "hex": "#D9CDB5"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#D9CDB5",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "93": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "93": "#B79A6A"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#EFB3AC",
+     "swap": {
+      "93": "#EFB3AC"
+     }
+    }
+   ]
+  },
+  {
    "id": "GB_CasinoTriTower_01",
    "name": "Three-winged casino hotel",
    "type": "building/las-vegas/casino",
@@ -43835,6 +43912,83 @@
    ]
   },
   {
+   "id": "GB_StripSlabHotel_01",
+   "name": "Plain hotel slab",
+   "type": "building/las-vegas/hotel",
+   "tags": [
+    "1970s",
+    "as-built",
+    "building",
+    "canopy",
+    "city",
+    "cream",
+    "desert",
+    "exterior",
+    "las-vegas",
+    "new",
+    "pink",
+    "rooms",
+    "shell",
+    "sign",
+    "strip",
+    "tan",
+    "usa"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2162,
+   "size": [
+    50.36,
+    47.6,
+    22.45
+   ],
+   "glb": "models/GB_StripSlabHotel_01.glb",
+   "thumb": "thumbs/GB_StripSlabHotel_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 104,
+     "hex": "#F0EFE8"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#F0EFE8",
+     "swap": {}
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "104": "#B79A6A"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#EFB3AC",
+     "swap": {
+      "104": "#EFB3AC"
+     }
+    },
+    {
+     "name": "Cream",
+     "hex": "#E9DCC0",
+     "swap": {
+      "104": "#E9DCC0"
+     }
+    }
+   ]
+  },
+  {
    "id": "GB_DesertMotel_01",
    "name": "Desert motel with sign",
    "type": "building/las-vegas/motel",
@@ -43970,6 +44124,84 @@
      "hex": "#5C6066",
      "swap": {
       "27": "#5C6066"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_ShopArcade_01",
+   "name": "Two-story shopping arcade",
+   "type": "building/las-vegas/store",
+   "tags": [
+    "arcade",
+    "as-built",
+    "building",
+    "city",
+    "cream",
+    "desert",
+    "exterior",
+    "las-vegas",
+    "new",
+    "pink",
+    "shell",
+    "shops",
+    "strip",
+    "terrace",
+    "tiled-roof",
+    "towers",
+    "usa",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 850,
+   "size": [
+    31.5,
+    12.6,
+    20.63
+   ],
+   "glb": "models/GB_ShopArcade_01.glb",
+   "thumb": "thumbs/GB_ShopArcade_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 60,
+     "hex": "#D9C9A8"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#D9C9A8",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "60": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#EFB3AC",
+     "swap": {
+      "60": "#EFB3AC"
+     }
+    },
+    {
+     "name": "Cream",
+     "hex": "#E9DCC0",
+     "swap": {
+      "60": "#E9DCC0"
      }
     }
    ]
@@ -44679,6 +44911,211 @@
      "hex": "#F2F2EE",
      "swap": {
       "62": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "62": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_BrickOffices_01",
+   "name": "Victorian brick offices with gables",
+   "type": "building/london/office",
+   "tags": [
+    "1880s",
+    "as-built",
+    "brown",
+    "building",
+    "chimneys",
+    "city",
+    "england",
+    "europe",
+    "exterior",
+    "london",
+    "new",
+    "shell",
+    "shops",
+    "tan",
+    "victorian"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1384,
+   "size": [
+    20.04,
+    26.15,
+    15.78
+   ],
+   "glb": "models/GB_BrickOffices_01.glb",
+   "thumb": "thumbs/GB_BrickOffices_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 67,
+     "hex": "#A8553F"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#A8553F",
+     "swap": {}
+    },
+    {
+     "name": "Brown",
+     "hex": "#7A5A44",
+     "swap": {
+      "67": "#7A5A44"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "67": "#B79A6A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_SixtiesOffices_01",
+   "name": "Plain concrete office block",
+   "type": "building/london/office",
+   "tags": [
+    "1960s",
+    "as-built",
+    "building",
+    "city",
+    "england",
+    "europe",
+    "exterior",
+    "london",
+    "modernist",
+    "new",
+    "shell",
+    "shops",
+    "tan",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1342,
+   "size": [
+    24.1,
+    31.4,
+    17.18
+   ],
+   "glb": "models/GB_SixtiesOffices_01.glb",
+   "thumb": "thumbs/GB_SixtiesOffices_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 46,
+     "hex": "#9A9A94"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#9A9A94",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "46": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "46": "#B79A6A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_StoneCornerOffices_01",
+   "name": "Pale stone offices on a corner",
+   "type": "building/london/office",
+   "tags": [
+    "1900s",
+    "as-built",
+    "building",
+    "city",
+    "corner",
+    "dome",
+    "edwardian",
+    "england",
+    "europe",
+    "exterior",
+    "gray",
+    "grey",
+    "london",
+    "new",
+    "shell",
+    "shops",
+    "tan"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1557,
+   "size": [
+    20.7,
+    28.5,
+    16.88
+   ],
+   "glb": "models/GB_StoneCornerOffices_01.glb",
+   "thumb": "thumbs/GB_StoneCornerOffices_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 62,
+     "hex": "#E6DFCF"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#E6DFCF",
+     "swap": {}
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "62": "#B79A6A"
      }
     },
     {
@@ -45519,6 +45956,76 @@
      "hex": "#A8BDA0",
      "swap": {
       "63": "#A8BDA0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_BrickWharf_01",
+   "name": "Old river warehouse",
+   "type": "building/london/warehouse",
+   "tags": [
+    "1870s",
+    "as-built",
+    "brick",
+    "brown",
+    "building",
+    "city",
+    "england",
+    "europe",
+    "exterior",
+    "gables",
+    "gray",
+    "grey",
+    "hoist",
+    "london",
+    "new",
+    "shell",
+    "wharf"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1910,
+   "size": [
+    22.0,
+    22.0,
+    18.4
+   ],
+   "glb": "models/GB_BrickWharf_01.glb",
+   "thumb": "thumbs/GB_BrickWharf_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 21,
+     "hex": "#B79A6A"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#B79A6A",
+     "swap": {}
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "21": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Brown",
+     "hex": "#7A5A44",
+     "swap": {
+      "21": "#7A5A44"
      }
     }
    ]
@@ -46879,6 +47386,83 @@
    ]
   },
   {
+   "id": "GB_SetbackLoft_01",
+   "name": "Loft building with setbacks",
+   "type": "building/new-york/office",
+   "tags": [
+    "1920s",
+    "as-built",
+    "brown",
+    "building",
+    "city",
+    "exterior",
+    "garment",
+    "gray",
+    "grey",
+    "new",
+    "new-york",
+    "red",
+    "setback",
+    "shell",
+    "usa",
+    "water-tower",
+    "workshops"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1692,
+   "size": [
+    24.1,
+    68.8,
+    16.48
+   ],
+   "glb": "models/GB_SetbackLoft_01.glb",
+   "thumb": "thumbs/GB_SetbackLoft_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 21,
+     "hex": "#B79A6A"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#B79A6A",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#A8553F",
+     "swap": {
+      "21": "#A8553F"
+     }
+    },
+    {
+     "name": "Brown",
+     "hex": "#7A5A44",
+     "swap": {
+      "21": "#7A5A44"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "21": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
    "id": "GB_SteppedBlock_01",
    "name": "Massive stepped stone block",
    "type": "building/new-york/office",
@@ -47186,6 +47770,82 @@
      "hex": "#B8BBBE",
      "swap": {
       "131": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_TwoStoryShops_01",
+   "name": "Low row of shops",
+   "type": "building/new-york/store",
+   "tags": [
+    "as-built",
+    "building",
+    "city",
+    "exterior",
+    "gray",
+    "grey",
+    "new",
+    "new-york",
+    "red",
+    "row",
+    "shell",
+    "shops",
+    "tan",
+    "taxpayer",
+    "two-story",
+    "usa"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 664,
+   "size": [
+    24.1,
+    10.15,
+    15.38
+   ],
+   "glb": "models/GB_TwoStoryShops_01.glb",
+   "thumb": "thumbs/GB_TwoStoryShops_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#7A5A44",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#A8553F",
+     "swap": {
+      "58": "#A8553F"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "58": "#B79A6A"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "58": "#B8BBBE"
      }
     }
    ]
@@ -47713,6 +48373,76 @@
    ]
   },
   {
+   "id": "GB_BowStoneHouse_01",
+   "name": "Stone house with bow windows and shops",
+   "type": "building/paris/apartments",
+   "tags": [
+    "1900s",
+    "as-built",
+    "awning",
+    "balcony",
+    "building",
+    "city",
+    "cream",
+    "europe",
+    "exterior",
+    "flats",
+    "france",
+    "home",
+    "new",
+    "paris",
+    "shell",
+    "shops",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2840,
+   "size": [
+    15.04,
+    26.45,
+    14.9
+   ],
+   "glb": "models/GB_BowStoneHouse_01.glb",
+   "thumb": "thumbs/GB_BowStoneHouse_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 93,
+     "hex": "#D9CDB5"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#D9CDB5",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "93": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Cream",
+     "hex": "#E9DCC0",
+     "swap": {
+      "93": "#E9DCC0"
+     }
+    }
+   ]
+  },
+  {
    "id": "GB_HaussmannBlock_01",
    "name": "Stone apartment house with zinc roof",
    "type": "building/paris/apartments",
@@ -47873,6 +48603,75 @@
    ]
   },
   {
+   "id": "GB_OchreBrickFlats_01",
+   "name": "Ocher brick flats with bays",
+   "type": "building/paris/apartments",
+   "tags": [
+    "1930s",
+    "as-built",
+    "building",
+    "city",
+    "europe",
+    "exterior",
+    "flats",
+    "france",
+    "home",
+    "new",
+    "paris",
+    "red",
+    "shell",
+    "shops",
+    "social-housing",
+    "tan"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 3496,
+   "size": [
+    21.1,
+    30.75,
+    14.18
+   ],
+   "glb": "models/GB_OchreBrickFlats_01.glb",
+   "thumb": "thumbs/GB_OchreBrickFlats_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 109,
+     "hex": "#B97C4B"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#B97C4B",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#A8553F",
+     "swap": {
+      "109": "#A8553F"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "109": "#B79A6A"
+     }
+    }
+   ]
+  },
+  {
    "id": "GB_ParisModernFlats_01",
    "name": "Round-cornered white flats",
    "type": "building/paris/apartments",
@@ -47946,6 +48745,84 @@
      "hex": "#B8BBBE",
      "swap": {
       "59": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_ShutterHouse_01",
+   "name": "Plaster house with gray shutters",
+   "type": "building/paris/apartments",
+   "tags": [
+    "1830s",
+    "as-built",
+    "awning",
+    "building",
+    "city",
+    "cream",
+    "europe",
+    "exterior",
+    "flats",
+    "france",
+    "home",
+    "new",
+    "paris",
+    "pink",
+    "shell",
+    "shops",
+    "shutters",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2480,
+   "size": [
+    12.04,
+    23.05,
+    13.55
+   ],
+   "glb": "models/GB_ShutterHouse_01.glb",
+   "thumb": "thumbs/GB_ShutterHouse_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 108,
+     "hex": "#F2EBDD"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#F2EBDD",
+     "swap": {}
+    },
+    {
+     "name": "Cream",
+     "hex": "#E9DCC0",
+     "swap": {
+      "108": "#E9DCC0"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E3CF8A",
+     "swap": {
+      "108": "#E3CF8A"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#EFB3AC",
+     "swap": {
+      "108": "#EFB3AC"
      }
     }
    ]
@@ -48959,6 +49836,169 @@
      "hex": "#E3CF8A",
      "swap": {
       "93": "#E3CF8A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_BrickHotelFlats_01",
+   "name": "Brick apartment hotel",
+   "type": "building/san-francisco/apartments",
+   "tags": [
+    "1910s",
+    "as-built",
+    "bay-window",
+    "brown",
+    "building",
+    "city",
+    "exterior",
+    "fire-escape",
+    "gray",
+    "grey",
+    "home",
+    "hotel",
+    "new",
+    "san-francisco",
+    "shell",
+    "sign",
+    "tan",
+    "usa"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 3132,
+   "size": [
+    15.1,
+    27.6,
+    17.68
+   ],
+   "glb": "models/GB_BrickHotelFlats_01.glb",
+   "thumb": "thumbs/GB_BrickHotelFlats_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 67,
+     "hex": "#A8553F"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#A8553F",
+     "swap": {}
+    },
+    {
+     "name": "Brown",
+     "hex": "#7A5A44",
+     "swap": {
+      "67": "#7A5A44"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "67": "#B79A6A"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "67": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_CornerStoreFlats_01",
+   "name": "Corner store with flats above",
+   "type": "building/san-francisco/apartments",
+   "tags": [
+    "as-built",
+    "bay-window",
+    "blue",
+    "building",
+    "city",
+    "exterior",
+    "grocery",
+    "home",
+    "new",
+    "painted",
+    "pink",
+    "san-francisco",
+    "shell",
+    "shop",
+    "usa",
+    "white",
+    "wood",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1668,
+   "size": [
+    9.52,
+    12.8,
+    15.23
+   ],
+   "glb": "models/GB_CornerStoreFlats_01.glb",
+   "thumb": "thumbs/GB_CornerStoreFlats_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 87,
+     "hex": "#A8BDA0"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#A8BDA0",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "87": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#8FAEC4",
+     "swap": {
+      "87": "#8FAEC4"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E3CF8A",
+     "swap": {
+      "87": "#E3CF8A"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#EFB3AC",
+     "swap": {
+      "87": "#EFB3AC"
      }
     }
    ]
@@ -50242,6 +51282,83 @@
    ]
   },
   {
+   "id": "GB_SetbackFlats_01",
+   "name": "Narrow tiled flats that step back",
+   "type": "building/tokyo/apartments",
+   "tags": [
+    "as-built",
+    "asia",
+    "balcony",
+    "brown",
+    "building",
+    "city",
+    "exterior",
+    "flats",
+    "gray",
+    "grey",
+    "home",
+    "japan",
+    "new",
+    "parking",
+    "shell",
+    "tokyo",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 878,
+   "size": [
+    7.1,
+    23.2,
+    15.45
+   ],
+   "glb": "models/GB_SetbackFlats_01.glb",
+   "thumb": "thumbs/GB_SetbackFlats_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 60,
+     "hex": "#D9C9A8"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#D9C9A8",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "60": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "60": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Brown",
+     "hex": "#7A5A44",
+     "swap": {
+      "60": "#7A5A44"
+     }
+    }
+   ]
+  },
+  {
    "id": "GB_TokyoArcade_01",
    "name": "Station-front building of shops and restaurants",
    "type": "building/tokyo/arcade",
@@ -50459,6 +51576,81 @@
    ]
   },
   {
+   "id": "GB_GlassSliver_01",
+   "name": "Narrow glass office building",
+   "type": "building/tokyo/office",
+   "tags": [
+    "as-built",
+    "asia",
+    "building",
+    "city",
+    "dark",
+    "exterior",
+    "gray",
+    "grey",
+    "japan",
+    "modern",
+    "new",
+    "shell",
+    "tan",
+    "terrace",
+    "tokyo"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 940,
+   "size": [
+    11.1,
+    40.85,
+    14.63
+   ],
+   "glb": "models/GB_GlassSliver_01.glb",
+   "thumb": "thumbs/GB_GlassSliver_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 59,
+     "hex": "#EDEDE8"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#EDEDE8",
+     "swap": {}
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "59": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Dark",
+     "hex": "#5C6066",
+     "swap": {
+      "59": "#5C6066"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "59": "#B79A6A"
+     }
+    }
+   ]
+  },
+  {
    "id": "GB_PencilBuilding_01",
    "name": "Pencil building with blade signs",
    "type": "building/tokyo/office",
@@ -50530,6 +51722,152 @@
      "hex": "#5C6066",
      "swap": {
       "129": "#5C6066"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_SignEdgeBuilding_01",
+   "name": "Narrow building with sign boxes",
+   "type": "building/tokyo/office",
+   "tags": [
+    "as-built",
+    "asia",
+    "building",
+    "city",
+    "dark",
+    "exterior",
+    "gray",
+    "grey",
+    "japan",
+    "mixed-use",
+    "new",
+    "restaurants",
+    "shell",
+    "signs",
+    "tan",
+    "tokyo"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1150,
+   "size": [
+    8.1,
+    31.7,
+    16.55
+   ],
+   "glb": "models/GB_SignEdgeBuilding_01.glb",
+   "thumb": "thumbs/GB_SignEdgeBuilding_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#E6E2D6",
+     "swap": {}
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "6": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "6": "#B79A6A"
+     }
+    },
+    {
+     "name": "Dark",
+     "hex": "#5C6066",
+     "swap": {
+      "6": "#5C6066"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_WoodenShopRow_01",
+   "name": "Row of three old wooden shops",
+   "type": "building/tokyo/shophouse",
+   "tags": [
+    "as-built",
+    "asia",
+    "building",
+    "city",
+    "dark",
+    "exterior",
+    "japan",
+    "lantern",
+    "lattice",
+    "new",
+    "row",
+    "shell",
+    "shop",
+    "tan",
+    "tiled-roof",
+    "tokyo",
+    "traditional"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1212,
+   "size": [
+    19.6,
+    8.1,
+    10.95
+   ],
+   "glb": "models/GB_WoodenShopRow_01.glb",
+   "thumb": "thumbs/GB_WoodenShopRow_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#7A5A44",
+     "swap": {}
+    },
+    {
+     "name": "Dark",
+     "hex": "#5C6066",
+     "swap": {
+      "58": "#5C6066"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "58": "#B79A6A"
      }
     }
    ]
@@ -238269,6 +239607,78 @@
    ]
   },
   {
+   "id": "GR_CafeTerraceFar_01",
+   "name": "Caf\u00e9 terrace, distant",
+   "type": "street/furniture/cafe-terrace",
+   "tags": [
+    "background",
+    "blue",
+    "cafe",
+    "chairs",
+    "city",
+    "cream",
+    "distant",
+    "europe",
+    "france",
+    "green",
+    "lod",
+    "new",
+    "parasol",
+    "paris",
+    "plants",
+    "red",
+    "tables"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 468,
+   "size": [
+    6.6,
+    2.5,
+    1.732
+   ],
+   "glb": "models/GR_CafeTerraceFar_01.glb",
+   "thumb": "thumbs/GR_CafeTerraceFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Parasols",
+     "swatch": 102,
+     "hex": "#C0392B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#C0392B",
+     "swap": {}
+    },
+    {
+     "name": "Cream",
+     "hex": "#EBDDB5",
+     "swap": {
+      "102": "#EBDDB5"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "102": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "102": "#2F5F8F"
+     }
+    }
+   ]
+  },
+  {
    "id": "GR_FlagPole_01",
    "name": "Flag pole with US flag",
    "type": "street/furniture/flag-pole",
@@ -238343,6 +239753,74 @@
      "hex": "#A9B4BC",
      "swap": {
       "34": "#A9B4BC"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_FoodCartFar_01",
+   "name": "Food cart with umbrella, distant",
+   "type": "street/furniture/food-cart",
+   "tags": [
+    "background",
+    "blue",
+    "city",
+    "distant",
+    "food",
+    "green-and-white",
+    "hot-dog",
+    "lod",
+    "new",
+    "new-york",
+    "pretzel",
+    "red",
+    "street",
+    "usa",
+    "vendor"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 452,
+   "size": [
+    2.631,
+    2.6,
+    2.14
+   ],
+   "glb": "models/GR_FoodCartFar_01.glb",
+   "thumb": "thumbs/GR_FoodCartFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Umbrella A",
+     "swatch": 39,
+     "hex": "#3F7D3A"
+    },
+    {
+     "part": "Umbrella B",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green and white",
+     "hex": "#3F7D3A",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#C0392B",
+     "swap": {
+      "39": "#C0392B"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "39": "#2F5F8F"
      }
     }
    ]
@@ -238822,6 +240300,71 @@
    ]
   },
   {
+   "id": "GR_MarketStallFar_01",
+   "name": "Market stall, distant",
+   "type": "street/furniture/market-stall",
+   "tags": [
+    "background",
+    "blue",
+    "britain",
+    "canvas",
+    "city",
+    "distant",
+    "england",
+    "europe",
+    "fruit",
+    "green-and-white",
+    "lod",
+    "london",
+    "market",
+    "new",
+    "red",
+    "striped",
+    "uk"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 424,
+   "size": [
+    3.1,
+    2.47,
+    2.23
+   ],
+   "glb": "models/GR_MarketStallFar_01.glb",
+   "thumb": "thumbs/GR_MarketStallFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Stripes",
+     "swatch": 91,
+     "hex": "#3F5F46"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green and white",
+     "hex": "#3F5F46",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#C0392B",
+     "swap": {
+      "91": "#C0392B"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "91": "#2F5F8F"
+     }
+    }
+   ]
+  },
+  {
    "id": "GC_NewsBox_01",
    "name": "Newspaper box",
    "type": "street/furniture/news-box",
@@ -238910,6 +240453,74 @@
      "hex": "#1B1B1E",
      "swap": {
       "103": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_NewsBoxesFar_01",
+   "name": "Newspaper boxes, distant",
+   "type": "street/furniture/news-box",
+   "tags": [
+    "background",
+    "chicago",
+    "city",
+    "coin",
+    "distant",
+    "four-colors",
+    "lod",
+    "new",
+    "new-york",
+    "newspaper",
+    "orange",
+    "row",
+    "san-francisco",
+    "usa",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 336,
+   "size": [
+    2.16,
+    1.27,
+    0.425
+   ],
+   "glb": "models/GR_NewsBoxesFar_01.glb",
+   "thumb": "thumbs/GR_NewsBoxesFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "First box",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    },
+    {
+     "part": "Second box",
+     "swatch": 102,
+     "hex": "#C0392B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Four colors",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "40": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Orange",
+     "hex": "#E8922A",
+     "swap": {
+      "40": "#E8922A"
      }
     }
    ]
@@ -239111,6 +240722,202 @@
      "hex": "#4A525A",
      "swap": {
       "52": "#4A525A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_ShopFlagsFar_01",
+   "name": "Shop flags, distant",
+   "type": "street/furniture/shop-flag",
+   "tags": [
+    "asia",
+    "background",
+    "banner",
+    "blank",
+    "city",
+    "distant",
+    "green",
+    "japan",
+    "lod",
+    "new",
+    "red-white-and-blue",
+    "row",
+    "shop",
+    "tokyo",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 396,
+   "size": [
+    2.82,
+    2.52,
+    0.4
+   ],
+   "glb": "models/GR_ShopFlagsFar_01.glb",
+   "thumb": "thumbs/GR_ShopFlagsFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "First flag",
+     "swatch": 102,
+     "hex": "#C0392B"
+    },
+    {
+     "part": "Third flag",
+     "swatch": 103,
+     "hex": "#2F6F9F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red, white and blue",
+     "hex": "#C0392B",
+     "swap": {}
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "102": "#E0B83A"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "102": "#3F7D3A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_MetroStairsFar_01",
+   "name": "Metro stairs, distant",
+   "type": "street/furniture/station-stairs",
+   "tags": [
+    "background",
+    "black",
+    "city",
+    "distant",
+    "entrance",
+    "europe",
+    "france",
+    "gray",
+    "green",
+    "grey",
+    "lamps",
+    "lod",
+    "new",
+    "paris",
+    "railing",
+    "sign",
+    "subway"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 476,
+   "size": [
+    3.2,
+    3.82,
+    6.429
+   ],
+   "glb": "models/GR_MetroStairsFar_01.glb",
+   "thumb": "thumbs/GR_MetroStairsFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Railing and stems",
+     "swatch": 52,
+     "hex": "#2F5A3A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#2F5A3A",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "52": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#4A525A",
+     "swap": {
+      "52": "#4A525A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_SubwayStairsFar_01",
+   "name": "Subway stairs, distant",
+   "type": "street/furniture/station-stairs",
+   "tags": [
+    "background",
+    "black",
+    "blue",
+    "city",
+    "distant",
+    "entrance",
+    "globe",
+    "green",
+    "lamps",
+    "lod",
+    "metro",
+    "new",
+    "new-york",
+    "railing",
+    "usa"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 468,
+   "size": [
+    2.76,
+    2.6,
+    5.654
+   ],
+   "glb": "models/GR_SubwayStairsFar_01.glb",
+   "thumb": "thumbs/GR_SubwayStairsFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Railing",
+     "swatch": 52,
+     "hex": "#2F5A3A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#2F5A3A",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#4A525A",
+     "swap": {
+      "52": "#4A525A"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "52": "#2F5F8F"
      }
     }
    ]
@@ -239508,6 +241315,65 @@
      "hex": "#2F5F8F",
      "swap": {
       "46": "#2F5F8F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_CrossingBeaconFar_01",
+   "name": "Crossing beacon, distant",
+   "type": "street/lights/crossing-beacon",
+   "tags": [
+    "amber",
+    "background",
+    "black-and-white",
+    "britain",
+    "city",
+    "crossing",
+    "distant",
+    "england",
+    "europe",
+    "globe",
+    "gray",
+    "grey",
+    "lod",
+    "london",
+    "new",
+    "pole",
+    "uk",
+    "zebra"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 330,
+   "size": [
+    0.36,
+    2.97,
+    0.342
+   ],
+   "glb": "models/GR_CrossingBeaconFar_01.glb",
+   "thumb": "thumbs/GR_CrossingBeaconFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Dark rings",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Black and white",
+     "hex": "#1B1B1E",
+     "swap": {}
+    },
+    {
+     "name": "Gray",
+     "hex": "#4A525A",
+     "swap": {
+      "7": "#4A525A"
      }
     }
    ]
@@ -240104,6 +241970,70 @@
      "hex": "#2F5A3A",
      "swap": {
       "7": "#2F5A3A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_StoneLanternFar_01",
+   "name": "Stone lantern, distant",
+   "type": "street/lights/stone-lantern",
+   "tags": [
+    "asia",
+    "background",
+    "city",
+    "distant",
+    "garden",
+    "gray-stone",
+    "grey-stone",
+    "japan",
+    "light",
+    "lod",
+    "mossy",
+    "new",
+    "pale",
+    "shrine",
+    "temple",
+    "tokyo"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 290,
+   "size": [
+    1.005,
+    2.52,
+    1.16
+   ],
+   "glb": "models/GR_StoneLanternFar_01.glb",
+   "thumb": "thumbs/GR_StoneLanternFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Whole lantern",
+     "swatch": 53,
+     "hex": "#8A8A85"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gray stone",
+     "hex": "#8A8A85",
+     "swap": {}
+    },
+    {
+     "name": "Mossy",
+     "hex": "#5E7F5A",
+     "swap": {
+      "53": "#5E7F5A"
+     }
+    },
+    {
+     "name": "Pale",
+     "hex": "#9A9A94",
+     "swap": {
+      "53": "#9A9A94"
      }
     }
    ]
