@@ -270030,6 +270030,196 @@
    ]
   },
   {
+   "id": "GV_Combine_01",
+   "name": "Harvester",
+   "type": "vehicles/farm/harvester",
+   "tags": [
+    "blue",
+    "cab",
+    "combine",
+    "farm",
+    "grain",
+    "green",
+    "harvest",
+    "modern",
+    "new",
+    "red",
+    "reel",
+    "tank",
+    "today",
+    "wheat"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 4668,
+   "size": [
+    7.8,
+    3.92,
+    11.164
+   ],
+   "glb": "models/GV_Combine_01.glb",
+   "thumb": "thumbs/GV_Combine_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 39,
+     "hex": "#3F7D3A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#8E2F2A",
+     "swap": {
+      "39": "#8E2F2A"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "39": "#2F5F8F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_Combine_Fifties_01",
+   "name": "Harvester, 1950s",
+   "type": "vehicles/farm/harvester",
+   "tags": [
+    "1950s",
+    "classic",
+    "combine",
+    "farm",
+    "fifties",
+    "grain",
+    "green",
+    "harvest",
+    "new",
+    "open",
+    "orange",
+    "platform",
+    "red",
+    "reel",
+    "retro",
+    "umbrella",
+    "wheat"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 4096,
+   "size": [
+    3.76,
+    3.51,
+    8.227
+   ],
+   "glb": "models/GV_Combine_Fifties_01.glb",
+   "thumb": "thumbs/GV_Combine_Fifties_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Machine parts",
+     "swatch": 124,
+     "hex": "#D9702A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#8E2F2A",
+     "swap": {
+      "124": "#8E2F2A"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "124": "#3F7D3A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_Harvester_Neon_01",
+   "name": "Harvester, neon future",
+   "type": "vehicles/farm/harvester",
+   "tags": [
+    "combine",
+    "farm",
+    "future",
+    "futuristic",
+    "grain",
+    "green",
+    "harvest",
+    "neon",
+    "new",
+    "orange",
+    "reel",
+    "sci-fi",
+    "teal",
+    "tracks",
+    "wheat"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 3624,
+   "size": [
+    8.8,
+    3.22,
+    9.05
+   ],
+   "glb": "models/GV_Harvester_Neon_01.glb",
+   "thumb": "thumbs/GV_Harvester_Neon_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Side panels",
+     "swatch": 89,
+     "hex": "#5FA5A0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {}
+    },
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {
+      "89": "#D9702A"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "89": "#3F7D3A"
+     }
+    }
+   ]
+  },
+  {
    "id": "GV_PickupFar_01",
    "name": "Pickup, distant",
    "type": "vehicles/farm/pickup",
@@ -270363,6 +270553,67 @@
    ]
   },
   {
+   "id": "GV_FieldRobot_Neon_01",
+   "name": "Field robot, neon future",
+   "type": "vehicles/farm/tractor",
+   "tags": [
+    "driverless",
+    "farm",
+    "future",
+    "futuristic",
+    "green",
+    "neon",
+    "new",
+    "orange",
+    "robot",
+    "sci-fi",
+    "seeder",
+    "sowing",
+    "teal"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 3140,
+   "size": [
+    3.8,
+    1.98,
+    4.84
+   ],
+   "glb": "models/GV_FieldRobot_Neon_01.glb",
+   "thumb": "thumbs/GV_FieldRobot_Neon_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 124,
+     "hex": "#D9702A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "124": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "124": "#5FA5A0"
+     }
+    }
+   ]
+  },
+  {
    "id": "GV_Tractor_01",
    "name": "Tractor",
    "type": "vehicles/farm/tractor",
@@ -270563,6 +270814,196 @@
    ],
    "aliases": [
     "GV_Tractor_Green_01"
+   ]
+  },
+  {
+   "id": "GV_Tractor_Fifties_01",
+   "name": "Tractor, 1950s",
+   "type": "vehicles/farm/tractor",
+   "tags": [
+    "1950s",
+    "classic",
+    "crop",
+    "farm",
+    "fifties",
+    "green",
+    "new",
+    "open",
+    "orange",
+    "red",
+    "retro",
+    "row",
+    "seat",
+    "teal"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2986,
+   "size": [
+    2.04,
+    2.02,
+    3.383
+   ],
+   "glb": "models/GV_Tractor_Fifties_01.glb",
+   "thumb": "thumbs/GV_Tractor_Fifties_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 89,
+     "hex": "#5FA5A0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#8E2F2A",
+     "swap": {
+      "89": "#8E2F2A"
+     }
+    },
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {
+      "89": "#D9702A"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "89": "#3F7D3A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_BaleWagon_01",
+   "name": "Wagon of round bales",
+   "type": "vehicles/farm/wagon",
+   "tags": [
+    "bales",
+    "blue",
+    "farm",
+    "green",
+    "harvest",
+    "hay",
+    "modern",
+    "new",
+    "red",
+    "straw",
+    "today"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 4324,
+   "size": [
+    2.48,
+    3.13,
+    7.812
+   ],
+   "glb": "models/GV_BaleWagon_01.glb",
+   "thumb": "thumbs/GV_BaleWagon_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Wagon",
+     "swatch": 39,
+     "hex": "#3F7D3A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#8E2F2A",
+     "swap": {
+      "39": "#8E2F2A"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "39": "#2F5F8F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_HayWagon_Fifties_01",
+   "name": "Hay wagon, 1950s",
+   "type": "vehicles/farm/wagon",
+   "tags": [
+    "1950s",
+    "bales",
+    "classic",
+    "farm",
+    "fifties",
+    "green",
+    "harvest",
+    "hay",
+    "new",
+    "red",
+    "retro",
+    "straw",
+    "wooden",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2160,
+   "size": [
+    2.55,
+    3.15,
+    6.772
+   ],
+   "glb": "models/GV_HayWagon_Fifties_01.glb",
+   "thumb": "thumbs/GV_HayWagon_Fifties_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Wheels",
+     "swatch": 5,
+     "hex": "#8E2F2A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#8E2F2A",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "5": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "5": "#E0B83A"
+     }
+    }
    ]
   },
   {
@@ -275229,6 +275670,194 @@
    ]
   },
   {
+   "id": "GV_BoatTrailer_01",
+   "name": "Boat on a trailer",
+   "type": "vehicles/road/boat-trailer",
+   "tags": [
+    "blue",
+    "boat",
+    "fishing",
+    "green",
+    "lake",
+    "modern",
+    "motorboat",
+    "new",
+    "ramp",
+    "red",
+    "roof",
+    "today",
+    "trailer"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2506,
+   "size": [
+    2.288,
+    2.68,
+    6.623
+   ],
+   "glb": "models/GV_BoatTrailer_01.glb",
+   "thumb": "thumbs/GV_BoatTrailer_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Boat",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "40": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#8E2F2A",
+     "swap": {
+      "40": "#8E2F2A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_BoatTrailer_Fifties_01",
+   "name": "Boat on a trailer, 1950s",
+   "type": "vehicles/road/boat-trailer",
+   "tags": [
+    "1950s",
+    "blue",
+    "boat",
+    "classic",
+    "fifties",
+    "fins",
+    "green",
+    "lake",
+    "motorboat",
+    "new",
+    "ramp",
+    "retro",
+    "runabout",
+    "teal",
+    "trailer"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1952,
+   "size": [
+    2.158,
+    1.709,
+    5.927
+   ],
+   "glb": "models/GV_BoatTrailer_Fifties_01.glb",
+   "thumb": "thumbs/GV_BoatTrailer_Fifties_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Boat",
+     "swatch": 89,
+     "hex": "#5FA5A0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "89": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "89": "#3F7D3A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_BoatTrailer_Neon_01",
+   "name": "Boat on a hovering trailer, neon future",
+   "type": "vehicles/road/boat-trailer",
+   "tags": [
+    "boat",
+    "future",
+    "futuristic",
+    "gray",
+    "grey",
+    "hover",
+    "lake",
+    "lift",
+    "motorboat",
+    "navy",
+    "neon",
+    "new",
+    "ramp",
+    "red",
+    "sci-fi",
+    "trailer"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1974,
+   "size": [
+    3.04,
+    1.64,
+    5.98
+   ],
+   "glb": "models/GV_BoatTrailer_Neon_01.glb",
+   "thumb": "thumbs/GV_BoatTrailer_Neon_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Boat",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Navy",
+     "hex": "#2B3A55",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#8E2F2A",
+     "swap": {
+      "20": "#8E2F2A"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "20": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
    "id": "GV_BoxTruckFar_01",
    "name": "Box truck, distant",
    "type": "vehicles/road/box-truck",
@@ -277934,6 +278563,137 @@
      "hex": "#B8BBBE",
      "swap": {
       "42": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_ContainerCarrier_Neon_01",
+   "name": "Container carrier, neon future",
+   "type": "vehicles/road/container-handler",
+   "tags": [
+    "blue",
+    "dock",
+    "driverless",
+    "flat",
+    "future",
+    "futuristic",
+    "harbor",
+    "neon",
+    "new",
+    "port",
+    "red",
+    "robot",
+    "sci-fi",
+    "teal",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 4464,
+   "size": [
+    3.062,
+    3.85,
+    14.98
+   ],
+   "glb": "models/GV_ContainerCarrier_Neon_01.glb",
+   "thumb": "thumbs/GV_ContainerCarrier_Neon_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Container",
+     "swatch": 89,
+     "hex": "#5FA5A0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#8E2F2A",
+     "swap": {
+      "89": "#8E2F2A"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "89": "#2F5F8F"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "89": "#E6E2D6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_ReachStacker_01",
+   "name": "Container handler",
+   "type": "vehicles/road/container-handler",
+   "tags": [
+    "boom",
+    "dock",
+    "harbor",
+    "lift",
+    "modern",
+    "new",
+    "orange",
+    "port",
+    "reach",
+    "red",
+    "stacker",
+    "today",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 3748,
+   "size": [
+    6.075,
+    4.92,
+    10.88
+   ],
+   "glb": "models/GV_ReachStacker_01.glb",
+   "thumb": "thumbs/GV_ReachStacker_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Machine",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {}
+    },
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {
+      "42": "#D9702A"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#8E2F2A",
+     "swap": {
+      "42": "#8E2F2A"
      }
     }
    ]
@@ -284720,6 +285480,66 @@
      "hex": "#F2F2EE",
      "swap": {
       "124": "#F2F2EE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_Forklift_Fifties_01",
+   "name": "Forklift, 1950s",
+   "type": "vehicles/road/forklift",
+   "tags": [
+    "1950s",
+    "classic",
+    "crates",
+    "dock",
+    "fifties",
+    "green",
+    "new",
+    "orange",
+    "pallet",
+    "retro",
+    "warehouse",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2092,
+   "size": [
+    1.06,
+    2.1,
+    3.12
+   ],
+   "glb": "models/GV_Forklift_Fifties_01.glb",
+   "thumb": "thumbs/GV_Forklift_Fifties_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {}
+    },
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {
+      "42": "#D9702A"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "42": "#3F7D3A"
      }
     }
    ]
