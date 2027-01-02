@@ -236681,6 +236681,227 @@
    ]
   },
   {
+   "id": "GV_DeliveryDroneFar_01",
+   "name": "Delivery drone, distant",
+   "type": "vehicles/air/drone",
+   "tags": [
+    "background",
+    "city",
+    "cyberpunk",
+    "distant",
+    "future",
+    "futuristic",
+    "lod",
+    "neon",
+    "new",
+    "orange",
+    "package",
+    "parcel",
+    "quadcopter",
+    "sci-fi",
+    "sky",
+    "teal",
+    "white",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 256,
+   "size": [
+    2.906,
+    1.28,
+    2.598
+   ],
+   "glb": "models/GV_DeliveryDroneFar_01.glb",
+   "thumb": "thumbs/GV_DeliveryDroneFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_DeliveryDrone_01"
+   ],
+   "paintable": [
+    {
+     "part": "Shell",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {}
+    },
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {
+      "68": "#D9702A"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "68": "#E0B83A"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "68": "#5FA5A0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_DeliveryDrone_01",
+   "name": "Delivery drone",
+   "type": "vehicles/air/drone",
+   "tags": [
+    "city",
+    "cyberpunk",
+    "future",
+    "futuristic",
+    "neon",
+    "new",
+    "orange",
+    "package",
+    "parcel",
+    "quadcopter",
+    "sci-fi",
+    "sky",
+    "teal",
+    "white",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 884,
+   "size": [
+    2.911,
+    1.285,
+    2.711
+   ],
+   "glb": "models/GV_DeliveryDrone_01.glb",
+   "thumb": "thumbs/GV_DeliveryDrone_01.png",
+   "parts": {
+    "Pod_FL": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      1.05,
+      1.12,
+      0.95
+     ],
+     "limit": 60.0,
+     "rest": 0.0,
+     "label": "Front left pod",
+     "short": "Front left pod",
+     "group": "Other"
+    },
+    "Pod_FR": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -1.05,
+      1.12,
+      0.95
+     ],
+     "limit": 60.0,
+     "rest": 0.0,
+     "label": "Front right pod",
+     "short": "Front right pod",
+     "group": "Other"
+    },
+    "Pod_RL": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      1.05,
+      1.12,
+      -0.95
+     ],
+     "limit": 60.0,
+     "rest": 0.0,
+     "label": "Rear left pod",
+     "short": "Rear left pod",
+     "group": "Other"
+    },
+    "Pod_RR": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -1.05,
+      1.12,
+      -0.95
+     ],
+     "limit": 60.0,
+     "rest": 0.0,
+     "label": "Rear right pod",
+     "short": "Rear right pod",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GV_DeliveryDroneFar_01"
+   ],
+   "interactions": "models/GV_DeliveryDrone_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Shell",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {}
+    },
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {
+      "68": "#D9702A"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "68": "#E0B83A"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "68": "#5FA5A0"
+     }
+    }
+   ]
+  },
+  {
    "id": "GV_FlyingBusFar_01",
    "name": "Flying bus, distant",
    "type": "vehicles/air/flying-bus",
@@ -236955,6 +237176,211 @@
      "hex": "#E0B83A",
      "swap": {
       "129": "#E0B83A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_FlyingAmbulanceFar_01",
+   "name": "Flying ambulance, distant",
+   "type": "vehicles/air/flying-car",
+   "tags": [
+    "background",
+    "blue",
+    "city",
+    "cyberpunk",
+    "distant",
+    "emergency",
+    "future",
+    "futuristic",
+    "lod",
+    "medic",
+    "neon",
+    "new",
+    "orange",
+    "red",
+    "rescue",
+    "sci-fi",
+    "sky"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 460,
+   "size": [
+    4.082,
+    2.48,
+    5.91
+   ],
+   "glb": "models/GV_FlyingAmbulanceFar_01.glb",
+   "thumb": "thumbs/GV_FlyingAmbulanceFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_FlyingAmbulance_01"
+   ],
+   "paintable": [
+    {
+     "part": "Stripe",
+     "swatch": 124,
+     "hex": "#D9702A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#8E2F2A",
+     "swap": {
+      "124": "#8E2F2A"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "124": "#2F5F8F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_FlyingAmbulance_01",
+   "name": "Flying ambulance",
+   "type": "vehicles/air/flying-car",
+   "tags": [
+    "blue",
+    "city",
+    "cyberpunk",
+    "emergency",
+    "future",
+    "futuristic",
+    "medic",
+    "neon",
+    "new",
+    "orange",
+    "red",
+    "rescue",
+    "sci-fi",
+    "sky"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1204,
+   "size": [
+    4.087,
+    2.48,
+    5.91
+   ],
+   "glb": "models/GV_FlyingAmbulance_01.glb",
+   "thumb": "thumbs/GV_FlyingAmbulance_01.png",
+   "parts": {
+    "Pod_FL": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      1.58,
+      0.9,
+      1.8
+     ],
+     "limit": 70.0,
+     "rest": 0.0,
+     "label": "Front left pod",
+     "short": "Front left pod",
+     "group": "Other"
+    },
+    "Pod_FR": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -1.58,
+      0.9,
+      1.8
+     ],
+     "limit": 70.0,
+     "rest": 0.0,
+     "label": "Front right pod",
+     "short": "Front right pod",
+     "group": "Other"
+    },
+    "Pod_RL": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      1.58,
+      0.9,
+      -1.84
+     ],
+     "limit": 70.0,
+     "rest": 0.0,
+     "label": "Rear left pod",
+     "short": "Rear left pod",
+     "group": "Other"
+    },
+    "Pod_RR": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -1.58,
+      0.9,
+      -1.84
+     ],
+     "limit": 70.0,
+     "rest": 0.0,
+     "label": "Rear right pod",
+     "short": "Rear right pod",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GV_FlyingAmbulanceFar_01"
+   ],
+   "interactions": "models/GV_FlyingAmbulance_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Stripe",
+     "swatch": 124,
+     "hex": "#D9702A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#8E2F2A",
+     "swap": {
+      "124": "#8E2F2A"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "124": "#2F5F8F"
      }
     }
    ]
@@ -237793,6 +238219,213 @@
    ]
   },
   {
+   "id": "GV_FlyingPoliceFar_01",
+   "name": "Flying police car, distant",
+   "type": "vehicles/air/flying-car",
+   "tags": [
+    "background",
+    "badge",
+    "black",
+    "city",
+    "cruiser",
+    "cyberpunk",
+    "distant",
+    "emergency",
+    "future",
+    "futuristic",
+    "green",
+    "lod",
+    "navy",
+    "neon",
+    "new",
+    "patrol",
+    "sci-fi",
+    "sky"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 492,
+   "size": [
+    3.846,
+    1.71,
+    5.205
+   ],
+   "glb": "models/GV_FlyingPoliceFar_01.glb",
+   "thumb": "thumbs/GV_FlyingPoliceFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_FlyingPolice_01"
+   ],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {}
+    },
+    {
+     "name": "Navy",
+     "hex": "#2B3A55",
+     "swap": {
+      "7": "#2B3A55"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {
+      "7": "#3F5F46"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_FlyingPolice_01",
+   "name": "Flying police car",
+   "type": "vehicles/air/flying-car",
+   "tags": [
+    "badge",
+    "black",
+    "city",
+    "cruiser",
+    "cyberpunk",
+    "emergency",
+    "future",
+    "futuristic",
+    "green",
+    "navy",
+    "neon",
+    "new",
+    "patrol",
+    "sci-fi",
+    "sky"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1226,
+   "size": [
+    3.851,
+    1.71,
+    5.205
+   ],
+   "glb": "models/GV_FlyingPolice_01.glb",
+   "thumb": "thumbs/GV_FlyingPolice_01.png",
+   "parts": {
+    "Pod_FL": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      1.5,
+      0.72,
+      1.55
+     ],
+     "limit": 70.0,
+     "rest": 0.0,
+     "label": "Front left pod",
+     "short": "Front left pod",
+     "group": "Other"
+    },
+    "Pod_FR": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -1.5,
+      0.72,
+      1.55
+     ],
+     "limit": 70.0,
+     "rest": 0.0,
+     "label": "Front right pod",
+     "short": "Front right pod",
+     "group": "Other"
+    },
+    "Pod_RL": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      1.52,
+      0.76,
+      -1.62
+     ],
+     "limit": 70.0,
+     "rest": 0.0,
+     "label": "Rear left pod",
+     "short": "Rear left pod",
+     "group": "Other"
+    },
+    "Pod_RR": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -1.52,
+      0.76,
+      -1.62
+     ],
+     "limit": 70.0,
+     "rest": 0.0,
+     "label": "Rear right pod",
+     "short": "Rear right pod",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GV_FlyingPoliceFar_01"
+   ],
+   "interactions": "models/GV_FlyingPolice_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {}
+    },
+    {
+     "name": "Navy",
+     "hex": "#2B3A55",
+     "swap": {
+      "7": "#2B3A55"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {
+      "7": "#3F5F46"
+     }
+    }
+   ]
+  },
+  {
    "id": "GV_FlyingVanFar_01",
    "name": "Flying van, distant",
    "type": "vehicles/air/flying-car",
@@ -238180,6 +238813,265 @@
      "hex": "#2F6F9F",
      "swap": {
       "70": "#2F6F9F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_FlyingLifterFar_01",
+   "name": "Flying cargo lifter, distant",
+   "type": "vehicles/air/flying-truck",
+   "tags": [
+    "background",
+    "city",
+    "claws",
+    "container",
+    "crane",
+    "cyberpunk",
+    "distant",
+    "freight",
+    "future",
+    "futuristic",
+    "lod",
+    "neon",
+    "new",
+    "orange",
+    "red",
+    "sci-fi",
+    "sky",
+    "white",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 524,
+   "size": [
+    5.282,
+    3.27,
+    8.89
+   ],
+   "glb": "models/GV_FlyingLifterFar_01.glb",
+   "thumb": "thumbs/GV_FlyingLifterFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_FlyingLifter_01"
+   ],
+   "paintable": [
+    {
+     "part": "Cab",
+     "swatch": 124,
+     "hex": "#D9702A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {}
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "124": "#E0B83A"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "124": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#8E2F2A",
+     "swap": {
+      "124": "#8E2F2A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_FlyingLifter_01",
+   "name": "Flying cargo lifter",
+   "type": "vehicles/air/flying-truck",
+   "tags": [
+    "city",
+    "claws",
+    "container",
+    "crane",
+    "cyberpunk",
+    "freight",
+    "future",
+    "futuristic",
+    "neon",
+    "new",
+    "orange",
+    "red",
+    "sci-fi",
+    "sky",
+    "white",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1728,
+   "size": [
+    5.291,
+    3.27,
+    8.89
+   ],
+   "glb": "models/GV_FlyingLifter_01.glb",
+   "thumb": "thumbs/GV_FlyingLifter_01.png",
+   "parts": {
+    "Pod_FL": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      2.05,
+      2.0,
+      2.9
+     ],
+     "limit": 70.0,
+     "rest": 0.0,
+     "label": "Front left pod",
+     "short": "Front left pod",
+     "group": "Other"
+    },
+    "Pod_FR": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -2.05,
+      2.0,
+      2.9
+     ],
+     "limit": 70.0,
+     "rest": 0.0,
+     "label": "Front right pod",
+     "short": "Front right pod",
+     "group": "Other"
+    },
+    "Pod_ML": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      1.95,
+      2.95,
+      -0.2
+     ],
+     "limit": 70.0,
+     "rest": 0.0,
+     "label": "Middle left pod",
+     "short": "Middle left pod",
+     "group": "Other"
+    },
+    "Pod_MR": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -1.95,
+      2.95,
+      -0.2
+     ],
+     "limit": 70.0,
+     "rest": 0.0,
+     "label": "Middle right pod",
+     "short": "Middle right pod",
+     "group": "Other"
+    },
+    "Pod_RL": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      1.95,
+      2.95,
+      -3.9
+     ],
+     "limit": 70.0,
+     "rest": 0.0,
+     "label": "Rear left pod",
+     "short": "Rear left pod",
+     "group": "Other"
+    },
+    "Pod_RR": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -1.95,
+      2.95,
+      -3.9
+     ],
+     "limit": 70.0,
+     "rest": 0.0,
+     "label": "Rear right pod",
+     "short": "Rear right pod",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GV_FlyingLifterFar_01"
+   ],
+   "interactions": "models/GV_FlyingLifter_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Cab",
+     "swatch": 124,
+     "hex": "#D9702A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {}
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "124": "#E0B83A"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "124": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#8E2F2A",
+     "swap": {
+      "124": "#8E2F2A"
      }
     }
    ]
@@ -267879,6 +268771,469 @@
    ]
   },
   {
+   "id": "GV_Barge_NeonFar_01",
+   "name": "Crewless barge, neon future, distant",
+   "type": "vehicles/water/barge",
+   "tags": [
+    "autonomous",
+    "background",
+    "boat",
+    "cargo",
+    "city",
+    "containers",
+    "cyberpunk",
+    "distant",
+    "freight",
+    "future",
+    "futuristic",
+    "gray",
+    "grey",
+    "lod",
+    "navy",
+    "neon",
+    "new",
+    "orange",
+    "river",
+    "sci-fi",
+    "ship",
+    "water",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 608,
+   "size": [
+    10.13,
+    7.7,
+    44.048
+   ],
+   "glb": "models/GV_Barge_NeonFar_01.glb",
+   "thumb": "thumbs/GV_Barge_NeonFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_Barge_Neon_01"
+   ],
+   "paintable": [
+    {
+     "part": "Hull",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {}
+    },
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {
+      "129": "#D9702A"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "129": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Navy",
+     "hex": "#2B3A55",
+     "swap": {
+      "129": "#2B3A55"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_Barge_Neon_01",
+   "name": "Crewless barge, neon future",
+   "type": "vehicles/water/barge",
+   "tags": [
+    "autonomous",
+    "boat",
+    "cargo",
+    "city",
+    "containers",
+    "cyberpunk",
+    "freight",
+    "future",
+    "futuristic",
+    "gray",
+    "grey",
+    "navy",
+    "neon",
+    "new",
+    "orange",
+    "river",
+    "sci-fi",
+    "ship",
+    "water",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1296,
+   "size": [
+    10.159,
+    7.7,
+    44.064
+   ],
+   "glb": "models/GV_Barge_Neon_01.glb",
+   "thumb": "thumbs/GV_Barge_Neon_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_Barge_NeonFar_01"
+   ],
+   "paintable": [
+    {
+     "part": "Hull",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {}
+    },
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {
+      "129": "#D9702A"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "129": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Navy",
+     "hex": "#2B3A55",
+     "swap": {
+      "129": "#2B3A55"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_ContainerBargeFar_01",
+   "name": "Container barge, distant",
+   "type": "vehicles/water/barge",
+   "tags": [
+    "background",
+    "black",
+    "boat",
+    "cargo",
+    "city",
+    "containers",
+    "distant",
+    "freight",
+    "gray",
+    "green",
+    "grey",
+    "lod",
+    "modern",
+    "navy",
+    "new",
+    "river",
+    "ship",
+    "today",
+    "water"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 392,
+   "size": [
+    10.4,
+    6.88,
+    48.0
+   ],
+   "glb": "models/GV_ContainerBargeFar_01.glb",
+   "thumb": "thumbs/GV_ContainerBargeFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_ContainerBarge_01"
+   ],
+   "paintable": [
+    {
+     "part": "Hull",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Navy",
+     "hex": "#2B3A55",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "20": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {
+      "20": "#3F5F46"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "20": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_ContainerBarge_01",
+   "name": "Container barge",
+   "type": "vehicles/water/barge",
+   "tags": [
+    "black",
+    "boat",
+    "cargo",
+    "city",
+    "containers",
+    "freight",
+    "gray",
+    "green",
+    "grey",
+    "modern",
+    "navy",
+    "new",
+    "river",
+    "ship",
+    "today",
+    "water"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 576,
+   "size": [
+    10.4,
+    6.88,
+    48.0
+   ],
+   "glb": "models/GV_ContainerBarge_01.glb",
+   "thumb": "thumbs/GV_ContainerBarge_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_ContainerBargeFar_01"
+   ],
+   "paintable": [
+    {
+     "part": "Hull",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Navy",
+     "hex": "#2B3A55",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "20": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {
+      "20": "#3F5F46"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "20": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_SandBarge_FiftiesFar_01",
+   "name": "Sand barge, 1950s, distant",
+   "type": "vehicles/water/barge",
+   "tags": [
+    "1950s",
+    "background",
+    "boat",
+    "cargo",
+    "city",
+    "classic",
+    "distant",
+    "fifties",
+    "gravel",
+    "gray",
+    "green",
+    "grey",
+    "hopper",
+    "lod",
+    "navy",
+    "new",
+    "retro",
+    "river",
+    "rust",
+    "sand",
+    "scow",
+    "ship",
+    "water"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 352,
+   "size": [
+    10.0,
+    5.2,
+    36.0
+   ],
+   "glb": "models/GV_SandBarge_FiftiesFar_01.glb",
+   "thumb": "thumbs/GV_SandBarge_FiftiesFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_SandBarge_Fifties_01"
+   ],
+   "paintable": [
+    {
+     "part": "Hull",
+     "swatch": 47,
+     "hex": "#6B3A28"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Rust",
+     "hex": "#6B3A28",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {
+      "47": "#3F5F46"
+     }
+    },
+    {
+     "name": "Navy",
+     "hex": "#2B3A55",
+     "swap": {
+      "47": "#2B3A55"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "47": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_SandBarge_Fifties_01",
+   "name": "Sand barge, 1950s",
+   "type": "vehicles/water/barge",
+   "tags": [
+    "1950s",
+    "boat",
+    "cargo",
+    "city",
+    "classic",
+    "fifties",
+    "gravel",
+    "gray",
+    "green",
+    "grey",
+    "hopper",
+    "navy",
+    "new",
+    "retro",
+    "river",
+    "rust",
+    "sand",
+    "scow",
+    "ship",
+    "water"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 524,
+   "size": [
+    10.0,
+    5.2,
+    36.0
+   ],
+   "glb": "models/GV_SandBarge_Fifties_01.glb",
+   "thumb": "thumbs/GV_SandBarge_Fifties_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_SandBarge_FiftiesFar_01"
+   ],
+   "paintable": [
+    {
+     "part": "Hull",
+     "swatch": 47,
+     "hex": "#6B3A28"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Rust",
+     "hex": "#6B3A28",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {
+      "47": "#3F5F46"
+     }
+    },
+    {
+     "name": "Navy",
+     "hex": "#2B3A55",
+     "swap": {
+      "47": "#2B3A55"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "47": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
    "id": "GV_FerryFar_01",
    "name": "Harbor ferry, distant",
    "type": "vehicles/water/ferry",
@@ -267932,6 +269287,906 @@
      "part": "Hull",
      "swatch": 91,
      "hex": "#3F5F46"
+    }
+   ]
+  },
+  {
+   "id": "GV_FoilFerry_NeonFar_01",
+   "name": "Foil ferry, neon future, distant",
+   "type": "vehicles/water/ferry",
+   "tags": [
+    "background",
+    "boat",
+    "city",
+    "cyberpunk",
+    "distant",
+    "fast",
+    "future",
+    "futuristic",
+    "gray",
+    "grey",
+    "hydrofoil",
+    "lod",
+    "neon",
+    "new",
+    "orange",
+    "passengers",
+    "river",
+    "sci-fi",
+    "ship",
+    "teal",
+    "water",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 328,
+   "size": [
+    5.686,
+    4.86,
+    21.51
+   ],
+   "glb": "models/GV_FoilFerry_NeonFar_01.glb",
+   "thumb": "thumbs/GV_FoilFerry_NeonFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_FoilFerry_Neon_01"
+   ],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {}
+    },
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {
+      "68": "#D9702A"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "68": "#5FA5A0"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "68": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_FoilFerry_Neon_01",
+   "name": "Foil ferry, neon future",
+   "type": "vehicles/water/ferry",
+   "tags": [
+    "boat",
+    "city",
+    "cyberpunk",
+    "fast",
+    "future",
+    "futuristic",
+    "gray",
+    "grey",
+    "hydrofoil",
+    "neon",
+    "new",
+    "orange",
+    "passengers",
+    "river",
+    "sci-fi",
+    "ship",
+    "teal",
+    "water",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 572,
+   "size": [
+    5.704,
+    5.528,
+    21.51
+   ],
+   "glb": "models/GV_FoilFerry_Neon_01.glb",
+   "thumb": "thumbs/GV_FoilFerry_Neon_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_FoilFerry_NeonFar_01"
+   ],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {}
+    },
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {
+      "68": "#D9702A"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "68": "#5FA5A0"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "68": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_SteamFerry_FiftiesFar_01",
+   "name": "Steam ferry, 1950s, distant",
+   "type": "vehicles/water/ferry",
+   "tags": [
+    "1950s",
+    "background",
+    "black",
+    "boat",
+    "city",
+    "classic",
+    "distant",
+    "double-ended",
+    "fifties",
+    "funnel",
+    "green",
+    "harbor",
+    "lod",
+    "navy",
+    "new",
+    "passengers",
+    "red",
+    "retro",
+    "river",
+    "ship",
+    "water"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 644,
+   "size": [
+    11.6,
+    13.6,
+    38.0
+   ],
+   "glb": "models/GV_SteamFerry_FiftiesFar_01.glb",
+   "thumb": "thumbs/GV_SteamFerry_FiftiesFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_SteamFerry_Fifties_01"
+   ],
+   "paintable": [
+    {
+     "part": "Hull and roofs",
+     "swatch": 91,
+     "hex": "#3F5F46"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#8E2F2A",
+     "swap": {
+      "91": "#8E2F2A"
+     }
+    },
+    {
+     "name": "Navy",
+     "hex": "#2B3A55",
+     "swap": {
+      "91": "#2B3A55"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "91": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_SteamFerry_Fifties_01",
+   "name": "Steam ferry, 1950s",
+   "type": "vehicles/water/ferry",
+   "tags": [
+    "1950s",
+    "black",
+    "boat",
+    "city",
+    "classic",
+    "double-ended",
+    "fifties",
+    "funnel",
+    "green",
+    "harbor",
+    "navy",
+    "new",
+    "passengers",
+    "red",
+    "retro",
+    "river",
+    "ship",
+    "water"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1808,
+   "size": [
+    11.6,
+    13.6,
+    38.0
+   ],
+   "glb": "models/GV_SteamFerry_Fifties_01.glb",
+   "thumb": "thumbs/GV_SteamFerry_Fifties_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_SteamFerry_FiftiesFar_01"
+   ],
+   "paintable": [
+    {
+     "part": "Hull and roofs",
+     "swatch": 91,
+     "hex": "#3F5F46"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#8E2F2A",
+     "swap": {
+      "91": "#8E2F2A"
+     }
+    },
+    {
+     "name": "Navy",
+     "hex": "#2B3A55",
+     "swap": {
+      "91": "#2B3A55"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "91": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_CabinCruiserFar_01",
+   "name": "Cabin cruiser, distant",
+   "type": "vehicles/water/motorboat",
+   "tags": [
+    "background",
+    "black",
+    "boat",
+    "city",
+    "distant",
+    "flybridge",
+    "green",
+    "lod",
+    "modern",
+    "motor",
+    "navy",
+    "new",
+    "pleasure",
+    "red",
+    "river",
+    "ship",
+    "today",
+    "water",
+    "yacht"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 476,
+   "size": [
+    3.64,
+    4.492,
+    11.9
+   ],
+   "glb": "models/GV_CabinCruiserFar_01.glb",
+   "thumb": "thumbs/GV_CabinCruiserFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_CabinCruiser_01"
+   ],
+   "paintable": [
+    {
+     "part": "Stripe and keel",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Navy",
+     "hex": "#2B3A55",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#8E2F2A",
+     "swap": {
+      "20": "#8E2F2A"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {
+      "20": "#3F5F46"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "20": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_CabinCruiser_01",
+   "name": "Cabin cruiser",
+   "type": "vehicles/water/motorboat",
+   "tags": [
+    "black",
+    "boat",
+    "city",
+    "flybridge",
+    "green",
+    "modern",
+    "motor",
+    "navy",
+    "new",
+    "pleasure",
+    "red",
+    "river",
+    "ship",
+    "today",
+    "water",
+    "yacht"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 776,
+   "size": [
+    3.64,
+    4.492,
+    11.9
+   ],
+   "glb": "models/GV_CabinCruiser_01.glb",
+   "thumb": "thumbs/GV_CabinCruiser_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_CabinCruiserFar_01"
+   ],
+   "paintable": [
+    {
+     "part": "Stripe and keel",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Navy",
+     "hex": "#2B3A55",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#8E2F2A",
+     "swap": {
+      "20": "#8E2F2A"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {
+      "20": "#3F5F46"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "20": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_Runabout_FiftiesFar_01",
+   "name": "Wooden runabout, 1950s, distant",
+   "type": "vehicles/water/motorboat",
+   "tags": [
+    "1950s",
+    "background",
+    "bench",
+    "blue",
+    "boat",
+    "city",
+    "classic",
+    "distant",
+    "fifties",
+    "green",
+    "lod",
+    "mahogany",
+    "new",
+    "red",
+    "retro",
+    "river",
+    "ship",
+    "speedboat",
+    "varnish",
+    "water",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 364,
+   "size": [
+    2.166,
+    1.02,
+    6.377
+   ],
+   "glb": "models/GV_Runabout_FiftiesFar_01.glb",
+   "thumb": "thumbs/GV_Runabout_FiftiesFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_Runabout_Fifties_01"
+   ],
+   "paintable": [
+    {
+     "part": "Benches",
+     "swatch": 64,
+     "hex": "#9A3A38"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#9A3A38",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "64": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {
+      "64": "#3F5F46"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "64": "#F2F2EE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_Runabout_Fifties_01",
+   "name": "Wooden runabout, 1950s",
+   "type": "vehicles/water/motorboat",
+   "tags": [
+    "1950s",
+    "bench",
+    "blue",
+    "boat",
+    "city",
+    "classic",
+    "fifties",
+    "green",
+    "mahogany",
+    "new",
+    "red",
+    "retro",
+    "river",
+    "ship",
+    "speedboat",
+    "varnish",
+    "water",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 488,
+   "size": [
+    2.164,
+    1.12,
+    6.371
+   ],
+   "glb": "models/GV_Runabout_Fifties_01.glb",
+   "thumb": "thumbs/GV_Runabout_Fifties_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_Runabout_FiftiesFar_01"
+   ],
+   "paintable": [
+    {
+     "part": "Benches",
+     "swatch": 64,
+     "hex": "#9A3A38"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#9A3A38",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "64": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {
+      "64": "#3F5F46"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "64": "#F2F2EE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_PoliceBoatFar_01",
+   "name": "Police boat, distant",
+   "type": "vehicles/water/patrol-boat",
+   "tags": [
+    "background",
+    "blue",
+    "boat",
+    "city",
+    "distant",
+    "emergency",
+    "green",
+    "harbor",
+    "launch",
+    "lod",
+    "modern",
+    "new",
+    "outboard",
+    "patrol",
+    "red",
+    "river",
+    "ship",
+    "today",
+    "water"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 531,
+   "size": [
+    4.024,
+    4.264,
+    11.462
+   ],
+   "glb": "models/GV_PoliceBoatFar_01.glb",
+   "thumb": "thumbs/GV_PoliceBoatFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_PoliceBoat_01"
+   ],
+   "paintable": [
+    {
+     "part": "Stripe and roof",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {
+      "40": "#3F5F46"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#8E2F2A",
+     "swap": {
+      "40": "#8E2F2A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_PoliceBoat_01",
+   "name": "Police boat",
+   "type": "vehicles/water/patrol-boat",
+   "tags": [
+    "blue",
+    "boat",
+    "city",
+    "emergency",
+    "green",
+    "harbor",
+    "launch",
+    "modern",
+    "new",
+    "outboard",
+    "patrol",
+    "red",
+    "river",
+    "ship",
+    "today",
+    "water"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 950,
+   "size": [
+    4.076,
+    5.3,
+    11.482
+   ],
+   "glb": "models/GV_PoliceBoat_01.glb",
+   "thumb": "thumbs/GV_PoliceBoat_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_PoliceBoatFar_01"
+   ],
+   "paintable": [
+    {
+     "part": "Stripe and roof",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {
+      "40": "#3F5F46"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#8E2F2A",
+     "swap": {
+      "40": "#8E2F2A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_Junk_NeonFar_01",
+   "name": "Junk with lit sails, neon future, distant",
+   "type": "vehicles/water/sailboat",
+   "tags": [
+    "background",
+    "battened",
+    "boat",
+    "city",
+    "cyberpunk",
+    "distant",
+    "future",
+    "futuristic",
+    "lanterns",
+    "lod",
+    "neon",
+    "new",
+    "red",
+    "restaurant",
+    "river",
+    "sails",
+    "sci-fi",
+    "ship",
+    "teal",
+    "violet",
+    "water",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 600,
+   "size": [
+    6.122,
+    13.118,
+    21.056
+   ],
+   "glb": "models/GV_Junk_NeonFar_01.glb",
+   "thumb": "thumbs/GV_Junk_NeonFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_Junk_Neon_01"
+   ],
+   "paintable": [
+    {
+     "part": "Sails and roof",
+     "swatch": 13,
+     "hex": "#B8443B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {}
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "13": "#5FA5A0"
+     }
+    },
+    {
+     "name": "Violet",
+     "hex": "#6E4FA0",
+     "swap": {
+      "13": "#6E4FA0"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "13": "#E0B83A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_Junk_Neon_01",
+   "name": "Junk with lit sails, neon future",
+   "type": "vehicles/water/sailboat",
+   "tags": [
+    "battened",
+    "boat",
+    "city",
+    "cyberpunk",
+    "future",
+    "futuristic",
+    "lanterns",
+    "neon",
+    "new",
+    "red",
+    "restaurant",
+    "river",
+    "sails",
+    "sci-fi",
+    "ship",
+    "teal",
+    "violet",
+    "water",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1404,
+   "size": [
+    6.146,
+    13.118,
+    21.064
+   ],
+   "glb": "models/GV_Junk_Neon_01.glb",
+   "thumb": "thumbs/GV_Junk_Neon_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_Junk_NeonFar_01"
+   ],
+   "paintable": [
+    {
+     "part": "Sails and roof",
+     "swatch": 13,
+     "hex": "#B8443B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {}
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "13": "#5FA5A0"
+     }
+    },
+    {
+     "name": "Violet",
+     "hex": "#6E4FA0",
+     "swap": {
+      "13": "#6E4FA0"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "13": "#E0B83A"
+     }
     }
    ]
   },
@@ -268002,6 +270257,310 @@
    ]
   },
   {
+   "id": "GV_TourBoatFar_01",
+   "name": "River tour boat, distant",
+   "type": "vehicles/water/tour-boat",
+   "tags": [
+    "background",
+    "blue",
+    "boat",
+    "city",
+    "deck",
+    "distant",
+    "lod",
+    "modern",
+    "new",
+    "open",
+    "orange",
+    "passengers",
+    "red",
+    "river",
+    "ship",
+    "sightseeing",
+    "teal",
+    "today",
+    "water"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 570,
+   "size": [
+    7.2,
+    5.8,
+    30.0
+   ],
+   "glb": "models/GV_TourBoatFar_01.glb",
+   "thumb": "thumbs/GV_TourBoatFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_TourBoat_01"
+   ],
+   "paintable": [
+    {
+     "part": "Stripe and roof",
+     "swatch": 89,
+     "hex": "#5FA5A0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#8E2F2A",
+     "swap": {
+      "89": "#8E2F2A"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "89": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {
+      "89": "#D9702A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_TourBoat_01",
+   "name": "River tour boat",
+   "type": "vehicles/water/tour-boat",
+   "tags": [
+    "blue",
+    "boat",
+    "city",
+    "deck",
+    "modern",
+    "new",
+    "open",
+    "orange",
+    "passengers",
+    "red",
+    "river",
+    "ship",
+    "sightseeing",
+    "teal",
+    "today",
+    "water"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1674,
+   "size": [
+    7.2,
+    6.7,
+    30.0
+   ],
+   "glb": "models/GV_TourBoat_01.glb",
+   "thumb": "thumbs/GV_TourBoat_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_TourBoatFar_01"
+   ],
+   "paintable": [
+    {
+     "part": "Stripe and roof",
+     "swatch": 89,
+     "hex": "#5FA5A0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#8E2F2A",
+     "swap": {
+      "89": "#8E2F2A"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "89": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {
+      "89": "#D9702A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_SteamTug_FiftiesFar_01",
+   "name": "Steam tugboat, 1950s, distant",
+   "type": "vehicles/water/tugboat",
+   "tags": [
+    "1950s",
+    "background",
+    "boat",
+    "city",
+    "classic",
+    "distant",
+    "fifties",
+    "funnel",
+    "gray",
+    "green",
+    "grey",
+    "harbor",
+    "lod",
+    "navy",
+    "new",
+    "red",
+    "retro",
+    "river",
+    "ship",
+    "tires",
+    "water",
+    "work"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 566,
+   "size": [
+    7.14,
+    10.4,
+    24.338
+   ],
+   "glb": "models/GV_SteamTug_FiftiesFar_01.glb",
+   "thumb": "thumbs/GV_SteamTug_FiftiesFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_SteamTug_Fifties_01"
+   ],
+   "paintable": [
+    {
+     "part": "Deckhouse",
+     "swatch": 5,
+     "hex": "#8E2F2A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#8E2F2A",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {
+      "5": "#3F5F46"
+     }
+    },
+    {
+     "name": "Navy",
+     "hex": "#2B3A55",
+     "swap": {
+      "5": "#2B3A55"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "5": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_SteamTug_Fifties_01",
+   "name": "Steam tugboat, 1950s",
+   "type": "vehicles/water/tugboat",
+   "tags": [
+    "1950s",
+    "boat",
+    "city",
+    "classic",
+    "fifties",
+    "funnel",
+    "gray",
+    "green",
+    "grey",
+    "harbor",
+    "navy",
+    "new",
+    "red",
+    "retro",
+    "river",
+    "ship",
+    "tires",
+    "water",
+    "work"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2370,
+   "size": [
+    7.14,
+    10.4,
+    24.368
+   ],
+   "glb": "models/GV_SteamTug_Fifties_01.glb",
+   "thumb": "thumbs/GV_SteamTug_Fifties_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_SteamTug_FiftiesFar_01"
+   ],
+   "paintable": [
+    {
+     "part": "Deckhouse",
+     "swatch": 5,
+     "hex": "#8E2F2A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#8E2F2A",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {
+      "5": "#3F5F46"
+     }
+    },
+    {
+     "name": "Navy",
+     "hex": "#2B3A55",
+     "swap": {
+      "5": "#2B3A55"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "5": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
    "id": "GV_TugFar_01",
    "name": "Tugboat, distant",
    "type": "vehicles/water/tugboat",
@@ -268056,6 +270615,308 @@
      "part": "Hull",
      "swatch": 5,
      "hex": "#8E2F2A"
+    }
+   ]
+  },
+  {
+   "id": "GV_WaterTaxiFar_01",
+   "name": "Water taxi, distant",
+   "type": "vehicles/water/water-taxi",
+   "tags": [
+    "background",
+    "boat",
+    "cab",
+    "canopy",
+    "checks",
+    "city",
+    "distant",
+    "lod",
+    "modern",
+    "new",
+    "orange",
+    "passengers",
+    "river",
+    "ship",
+    "teal",
+    "today",
+    "water",
+    "white",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 464,
+   "size": [
+    3.7,
+    2.9,
+    12.4
+   ],
+   "glb": "models/GV_WaterTaxiFar_01.glb",
+   "thumb": "thumbs/GV_WaterTaxiFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_WaterTaxi_01"
+   ],
+   "paintable": [
+    {
+     "part": "Hull",
+     "swatch": 111,
+     "hex": "#F0CE3C"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Yellow",
+     "hex": "#F0CE3C",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "111": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {
+      "111": "#D9702A"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "111": "#5FA5A0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_WaterTaxi_01",
+   "name": "Water taxi",
+   "type": "vehicles/water/water-taxi",
+   "tags": [
+    "boat",
+    "cab",
+    "canopy",
+    "checks",
+    "city",
+    "modern",
+    "new",
+    "orange",
+    "passengers",
+    "river",
+    "ship",
+    "teal",
+    "today",
+    "water",
+    "white",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 940,
+   "size": [
+    4.18,
+    2.95,
+    12.4
+   ],
+   "glb": "models/GV_WaterTaxi_01.glb",
+   "thumb": "thumbs/GV_WaterTaxi_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_WaterTaxiFar_01"
+   ],
+   "paintable": [
+    {
+     "part": "Hull",
+     "swatch": 111,
+     "hex": "#F0CE3C"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Yellow",
+     "hex": "#F0CE3C",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "111": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {
+      "111": "#D9702A"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "111": "#5FA5A0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_WaterTaxi_NeonFar_01",
+   "name": "Water taxi, neon future, distant",
+   "type": "vehicles/water/water-taxi",
+   "tags": [
+    "background",
+    "boat",
+    "cab",
+    "canopy",
+    "city",
+    "cyberpunk",
+    "distant",
+    "floats",
+    "future",
+    "futuristic",
+    "lod",
+    "neon",
+    "new",
+    "orange",
+    "river",
+    "sci-fi",
+    "ship",
+    "teal",
+    "water",
+    "white",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 296,
+   "size": [
+    3.7,
+    2.32,
+    7.57
+   ],
+   "glb": "models/GV_WaterTaxi_NeonFar_01.glb",
+   "thumb": "thumbs/GV_WaterTaxi_NeonFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_WaterTaxi_Neon_01"
+   ],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "42": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {
+      "42": "#D9702A"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "42": "#5FA5A0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_WaterTaxi_Neon_01",
+   "name": "Water taxi, neon future",
+   "type": "vehicles/water/water-taxi",
+   "tags": [
+    "boat",
+    "cab",
+    "canopy",
+    "city",
+    "cyberpunk",
+    "floats",
+    "future",
+    "futuristic",
+    "neon",
+    "new",
+    "orange",
+    "river",
+    "sci-fi",
+    "ship",
+    "teal",
+    "water",
+    "white",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 432,
+   "size": [
+    3.7,
+    2.32,
+    7.65
+   ],
+   "glb": "models/GV_WaterTaxi_Neon_01.glb",
+   "thumb": "thumbs/GV_WaterTaxi_Neon_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_WaterTaxi_NeonFar_01"
+   ],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "42": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {
+      "42": "#D9702A"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "42": "#5FA5A0"
+     }
     }
    ]
   }

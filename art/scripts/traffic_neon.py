@@ -176,7 +176,7 @@ def truck(p, far):
 
 
 # ===== In the air ===================================================================================================
-def _lift(p, far, spots, size):
+def lift(p, far, spots, size):
     """A lift pod on a short arm at each (letter, x, y, z)."""
     for role, x, y, z in spots:
         for s in SIDES:
@@ -200,7 +200,7 @@ def flying_van(p, far):
     """A flying delivery van: closed sides, four large pods, doors at the back."""
     neon.hull(p, far, FREIGHT, ORANGE, CYAN)
     era.cabin(p, FREIGHT_TOP, 1.27, (ORANGE, ORANGE, PANE))
-    _lift(p, far, (("F", 1.48, -1.60, 0.84), ("R", 1.48, 1.64, 0.84)), (0.44, 0.24, 70.0))
+    lift(p, far, (("F", 1.48, -1.60, 0.84), ("R", 1.48, 1.64, 0.84)), (0.44, 0.24, 70.0))
     bars(p, (-2.61, 1.10, 1.30), (2.63, 1.14, 1.30))
     picture(p, ORANGE, WHITE, strip(-0.40, 1.90, 1.52, 1.80))
     neon.skids(p, far, 0.74, -1.50, 1.50, 0.54)
@@ -222,8 +222,8 @@ def flying_solo(p, far):
     """A flying single-seater: a needle between two big pods ahead and two small ones at the tail, one tall fin."""
     neon.hull(p, far, NEEDLE, PURPLE, VIOLET)
     era.cabin(p, NEEDLE_TOP, 0.84, (PURPLE, PURPLE, PANE))
-    _lift(p, far, (("F", 1.10, -0.50, 0.66),), (0.46, 0.20, 70.0))
-    _lift(p, far, (("R", 0.94, 1.36, 0.74),), (0.28, 0.18, 70.0))
+    lift(p, far, (("F", 1.10, -0.50, 0.66),), (0.46, 0.20, 70.0))
+    lift(p, far, (("R", 0.94, 1.36, 0.74),), (0.28, 0.18, 70.0))
     neon.skin_plate(p, PURPLE, 0.0, 0.06, [(1.00, 0.94), (1.66, 0.90), (1.98, 1.56), (1.68, 1.56)])
     bars(p, (-1.97, 0.63, 0.34), (1.71, 0.84, 0.60))
     neon.skids(p, far, 0.52, -0.95, 0.95, 0.40)

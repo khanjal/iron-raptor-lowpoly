@@ -2396,3 +2396,11 @@ BUILD.update(catalog_tanks.BUILD_TANKS)
 PAINTS.update(catalog_tanks.PAINTS_TANKS)
 for _id, _r in catalog_tanks.ASSETS_TANKS.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
+# ===== Boats by era, and more that flies (tools/catalog_boats.py) ======================================================
+import catalog_boats  # noqa: E402
+
+BUILD.update(catalog_boats.BUILD_BOATS)
+PAINTS.update(catalog_boats.PAINTS_BOATS)
+for _id, _r in catalog_boats.ASSETS_BOATS.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
