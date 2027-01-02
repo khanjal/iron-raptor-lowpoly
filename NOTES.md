@@ -1377,7 +1377,7 @@ The seventh set in `catalog_things.py`: `desk_lamps.py` (11, brief `docs/assets/
 
 ## Earrings and things for a party: 23 to wear (2027-01-02)
 
-`worn_earrings.py` (12 pairs) and `worn_party.py` (11), brief `worn.md`, "Earrings" and "For a party". The site goes to 3,048. Earrings have a wear point of their own, `lobes`, in both tables of `art/data`: a game that wants them reads that row, by hair style on the wardrobe bodies. Tried on five of the nine people who have the point, the four wardrobe bodies and the three robots in Next Cube Over's page. **Not checked:** FBX, another engine; they do not swing.
+`worn_earrings.py` (12 pairs) and `worn_party.py` (11), brief `worn.md`, "Earrings" and "For a party". The site goes to 3,082. Earrings have a wear point of their own, `lobes`, in both tables of `art/data`: a game that wants them reads that row, by hair style on the wardrobe bodies. Tried on five of the nine people who have the point, the four wardrobe bodies and the three robots in Next Cube Over's page. **Not checked:** FBX, another engine; they do not swing.
 
 ## Twelve more desk chairs (2027-01-02)
 
