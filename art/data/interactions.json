@@ -89550,6 +89550,22 @@
     }
    },
    "slots": {}
+  },
+  "GB_DesertWheel_01": {
+   "parts": {
+    "Wheel_Front": {
+     "kind": "spin",
+     "axis": "y",
+     "pivot": [
+      0.0,
+      0.0,
+      87.0
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
   }
  }
 }
