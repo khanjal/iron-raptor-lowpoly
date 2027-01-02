@@ -117,12 +117,15 @@ def opened(ring, gap, z):
 class Figure(Body):
     """A base body being dressed: its measurements (base and build), the ring functions pieces are cut from, and the face."""
 
+    draws_hand = staticmethod(hand)          # (kit_hands_fine.hand for a body seen close by)
+
     def __init__(self, base, mf, pieces):
         super().__init__()
         self.base = base
         self.factor = contrasted(builds.region(mf), base != "woman")
         self.pieces = pieces
         self.stoop = STOOP.get(base, 0.0)
+        self.arm_ends = {}                   # the last ring of each bare arm, for a hand that grows out of it
 
     # ------------------------------------------------------------ measurements
     def lean(self, z):
@@ -266,6 +269,7 @@ class Figure(Body):
                 if x > under and (not shown or shown(was, x)):
                     self.band(last, ids, sgn, pick((was + x) / 2))
                 last, was = ids, x
+            self.arm_ends[side] = [self.s.verts[i].copy() for i in last]
             if edge:
                 ids = self._arm_verts(body, side, sgn, end - .02, -.006)       # right in to the wrist, so there is no looking up the sleeve
                 self.band(last, ids, sgn, pick(end - .01))
@@ -418,7 +422,7 @@ class Figure(Body):
             for run in self.bare(LEG, [row[0] for row in LEGS[self.base]]):
                 self.s.loft([self.leg_skin(sgn, z) for z in run], self.leg_paint(skin, run), self.leg_weights(side))
             if not self.covered(HAND):
-                hand(self, side, sgn, skin)
+                self.draws_hand(self, side, sgn, skin)
             if not self.covered(FOOT):
                 self.bare_foot(side, sgn, skin)
 

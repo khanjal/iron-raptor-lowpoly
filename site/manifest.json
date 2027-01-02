@@ -59190,9 +59190,9 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 3303,
+   "triangles": 3995,
    "size": [
-    0.784,
+    0.79,
     1.855,
     0.401
    ],
@@ -59702,7 +59702,10 @@
     {
      "part": "Skin",
      "swatch": 11,
-     "hex": "#D9A98B"
+     "hex": "#D9A98B",
+     "with": [
+      25
+     ]
     },
     {
      "part": "Hair",
@@ -59720,29 +59723,45 @@
      "name": "Pale skin",
      "hex": "#F0C9B0",
      "swap": {
-      "11": "#F0C9B0"
-     }
+      "11": "#F0C9B0",
+      "25": "#F6D2BE"
+     },
+     "also": [
+      25
+     ]
     },
     {
      "name": "Tan skin",
      "hex": "#C58C65",
      "swap": {
-      "11": "#C58C65"
-     }
+      "11": "#C58C65",
+      "25": "#DBAD90"
+     },
+     "also": [
+      25
+     ]
     },
     {
      "name": "Brown skin",
      "hex": "#8D5A3B",
      "swap": {
-      "11": "#8D5A3B"
-     }
+      "11": "#8D5A3B",
+      "25": "#B88E76"
+     },
+     "also": [
+      25
+     ]
     },
     {
      "name": "Deep skin",
      "hex": "#5C3A28",
      "swap": {
-      "11": "#5C3A28"
-     }
+      "11": "#5C3A28",
+      "25": "#9A7A6A"
+     },
+     "also": [
+      25
+     ]
     },
     {
      "name": "Brown hair",
@@ -60042,11 +60061,11 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 3122,
+   "triangles": 3782,
    "size": [
-    0.765,
+    0.77,
     1.813,
-    0.293
+    0.3
    ],
    "glb": "models/GP_Wardrobe_Man_01.glb",
    "thumb": "thumbs/GP_Wardrobe_Man_01.png",
@@ -60554,7 +60573,10 @@
     {
      "part": "Skin",
      "swatch": 11,
-     "hex": "#D9A98B"
+     "hex": "#D9A98B",
+     "with": [
+      25
+     ]
     },
     {
      "part": "Hair",
@@ -60572,29 +60594,45 @@
      "name": "Pale skin",
      "hex": "#F0C9B0",
      "swap": {
-      "11": "#F0C9B0"
-     }
+      "11": "#F0C9B0",
+      "25": "#F6D2BE"
+     },
+     "also": [
+      25
+     ]
     },
     {
      "name": "Tan skin",
      "hex": "#C58C65",
      "swap": {
-      "11": "#C58C65"
-     }
+      "11": "#C58C65",
+      "25": "#DBAD90"
+     },
+     "also": [
+      25
+     ]
     },
     {
      "name": "Brown skin",
      "hex": "#8D5A3B",
      "swap": {
-      "11": "#8D5A3B"
-     }
+      "11": "#8D5A3B",
+      "25": "#B88E76"
+     },
+     "also": [
+      25
+     ]
     },
     {
      "name": "Deep skin",
      "hex": "#5C3A28",
      "swap": {
-      "11": "#5C3A28"
-     }
+      "11": "#5C3A28",
+      "25": "#9A7A6A"
+     },
+     "also": [
+      25
+     ]
     },
     {
      "name": "Brown hair",
@@ -60896,9 +60934,9 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 3420,
+   "triangles": 4112,
    "size": [
-    0.716,
+    0.72,
     1.68,
     0.413
    ],
@@ -61408,7 +61446,10 @@
     {
      "part": "Skin",
      "swatch": 11,
-     "hex": "#D9A98B"
+     "hex": "#D9A98B",
+     "with": [
+      25
+     ]
     },
     {
      "part": "Hair",
@@ -61426,29 +61467,45 @@
      "name": "Pale skin",
      "hex": "#F0C9B0",
      "swap": {
-      "11": "#F0C9B0"
-     }
+      "11": "#F0C9B0",
+      "25": "#F6D2BE"
+     },
+     "also": [
+      25
+     ]
     },
     {
      "name": "Tan skin",
      "hex": "#C58C65",
      "swap": {
-      "11": "#C58C65"
-     }
+      "11": "#C58C65",
+      "25": "#DBAD90"
+     },
+     "also": [
+      25
+     ]
     },
     {
      "name": "Brown skin",
      "hex": "#8D5A3B",
      "swap": {
-      "11": "#8D5A3B"
-     }
+      "11": "#8D5A3B",
+      "25": "#B88E76"
+     },
+     "also": [
+      25
+     ]
     },
     {
      "name": "Deep skin",
      "hex": "#5C3A28",
      "swap": {
-      "11": "#5C3A28"
-     }
+      "11": "#5C3A28",
+      "25": "#9A7A6A"
+     },
+     "also": [
+      25
+     ]
     },
     {
      "name": "Brown hair",
@@ -61748,9 +61805,9 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 3821,
+   "triangles": 4481,
    "size": [
-    0.722,
+    0.726,
     1.707,
     0.322
    ],
@@ -62260,7 +62317,10 @@
     {
      "part": "Skin",
      "swatch": 11,
-     "hex": "#D9A98B"
+     "hex": "#D9A98B",
+     "with": [
+      25
+     ]
     },
     {
      "part": "Hair",
@@ -62278,29 +62338,45 @@
      "name": "Pale skin",
      "hex": "#F0C9B0",
      "swap": {
-      "11": "#F0C9B0"
-     }
+      "11": "#F0C9B0",
+      "25": "#F6D2BE"
+     },
+     "also": [
+      25
+     ]
     },
     {
      "name": "Tan skin",
      "hex": "#C58C65",
      "swap": {
-      "11": "#C58C65"
-     }
+      "11": "#C58C65",
+      "25": "#DBAD90"
+     },
+     "also": [
+      25
+     ]
     },
     {
      "name": "Brown skin",
      "hex": "#8D5A3B",
      "swap": {
-      "11": "#8D5A3B"
-     }
+      "11": "#8D5A3B",
+      "25": "#B88E76"
+     },
+     "also": [
+      25
+     ]
     },
     {
      "name": "Deep skin",
      "hex": "#5C3A28",
      "swap": {
-      "11": "#5C3A28"
-     }
+      "11": "#5C3A28",
+      "25": "#9A7A6A"
+     },
+     "also": [
+      25
+     ]
     },
     {
      "name": "Brown hair",
