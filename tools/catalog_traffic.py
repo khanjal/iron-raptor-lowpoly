@@ -12,7 +12,7 @@ OLD_WORDS, NOW_WORDS, NEON_WORDS = "1950s fifties retro classic", "modern today"
 ROAD, AIR = "vehicles/road", "vehicles/air"
 # the colors an era's cars come in, by name; a model's own color is left out of its presets
 OLD = {"Pink": PINK, "Red": RED, "Green": GREEN, "Sky blue": SKY, "Maroon": MAROON, "Teal": TEAL, "Mint": MINT, "Black": BLACK}
-NOW = {"Red": "label_red", "Yellow": "banana_yellow", "Slate blue": SLATE, "Black": BLACK, "Gray": GREY, "Sand": SAND, "Blue": BLUE, "White": WHITE, "Green": "tractor_green"}
+NOW = {"Red": "label_red", "Yellow": "banana_yellow", "Slate blue": SLATE, "Black": BLACK, "Gray": GREY, "Sand": SAND, "Blue": BLUE, "White": WHITE, "Green": "tractor_green", "Silver": SILVER}
 NEON = {"Lime": "alien_green", "Yellow": YELLOW, "Red": "label_red", "Sand": SAND, "Teal": TEAL, "Blue": "label_blue", "Gray": GREY, "Violet": VIOLET, "Orange": ORANGE, "Black": BLACK}
 
 # id without "_01": (name, type, tags, name of its own color in the era's list, what is painted)
@@ -32,7 +32,7 @@ TODAY = {
     "GV_Hatchback": ("Hatchback", f"{ROAD}/hatchback", "car compact five-door", "Red", BODY),
     "GV_CityCar": ("City car", f"{ROAD}/city-car", "car tiny compact three-door", "Yellow", BODY),
     "GV_StationWagon": ("Station wagon", f"{ROAD}/station-wagon", "car estate family roof rails", "Slate blue", BODY),
-    "GV_Coupe": ("Coupe", f"{ROAD}/coupe", "car sports two-door fast", "Black", BODY),
+    "GV_Coupe": ("Coupe", f"{ROAD}/coupe", "car sports two-door fast", "Silver", BODY),
     "GV_SUV": ("SUV", f"{ROAD}/suv", "car family four-by-four roof rails", "Gray", BODY),
     "GV_Minivan": ("Minivan", f"{ROAD}/minivan", "car family people carrier sliding door", "Sand", BODY),
     "GV_CrewPickup": ("Crew cab pickup", f"{ROAD}/pickup", "truck work bed four-door", "Blue", BODY),

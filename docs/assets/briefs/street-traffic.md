@@ -48,7 +48,7 @@ Width x height x length in meters over bumpers, mirrors and pods.
 | `GV_Hatchback_01` | Hatchback | 2.11 x 1.48 x 4.51 | 1,484 / 420 | Body: `label_red` |
 | `GV_CityCar_01` | City car | 1.93 x 1.51 x 3.71 | 1,424 / 420 | Body: `banana_yellow` |
 | `GV_StationWagon_01` | Station wagon | 2.13 x 1.49 x 4.95 | 1,546 / 448 | Body: `fabric_blue` |
-| `GV_Coupe_01` | Coupe | 2.15 x 1.32 x 4.65 | 1,448 / 424 | Body: `black` |
+| `GV_Coupe_01` | Coupe | 2.15 x 1.32 x 4.65 | 1,448 / 424 | Body: `siding_grey` |
 | `GV_SUV_01` | SUV | 2.25 x 1.80 x 5.11 | 1,588 / 432 | Body: `office_grey` |
 | `GV_Minivan_01` | Minivan | 2.25 x 1.74 x 5.25 | 1,520 / 416 | Body: `stucco` |
 | `GV_CrewPickup_01` | Crew cab pickup | 2.33 x 1.92 x 6.23 | 1,702 / 440 | Body: `truck_blue` |

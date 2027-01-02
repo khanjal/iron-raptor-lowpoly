@@ -234380,6 +234380,7 @@
     "new",
     "red",
     "sand",
+    "silver",
     "slate-blue",
     "street",
     "three-door",
@@ -234472,6 +234473,13 @@
      "swap": {
       "111": "#3F7D3A"
      }
+    },
+    {
+     "name": "Silver",
+     "hex": "#9EA3A6",
+     "swap": {
+      "111": "#9EA3A6"
+     }
     }
    ]
   },
@@ -234492,6 +234500,7 @@
     "new",
     "red",
     "sand",
+    "silver",
     "slate-blue",
     "street",
     "three-door",
@@ -234657,6 +234666,13 @@
      "hex": "#3F7D3A",
      "swap": {
       "111": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Silver",
+     "hex": "#9EA3A6",
+     "swap": {
+      "111": "#9EA3A6"
      }
     }
    ]
@@ -235257,6 +235273,7 @@
     "new",
     "red",
     "sand",
+    "silver",
     "slate-blue",
     "sports",
     "street",
@@ -235284,70 +235301,77 @@
    "paintable": [
     {
      "part": "Body",
-     "swatch": 7,
-     "hex": "#1B1B1E"
+     "swatch": 88,
+     "hex": "#9EA3A6"
     }
    ],
    "paints": [
     {
-     "name": "Black",
-     "hex": "#1B1B1E",
+     "name": "Silver",
+     "hex": "#9EA3A6",
      "swap": {}
     },
     {
      "name": "Red",
      "hex": "#C0392B",
      "swap": {
-      "7": "#C0392B"
+      "88": "#C0392B"
      }
     },
     {
      "name": "Yellow",
      "hex": "#F0CE3C",
      "swap": {
-      "7": "#F0CE3C"
+      "88": "#F0CE3C"
      }
     },
     {
      "name": "Slate blue",
      "hex": "#56708F",
      "swap": {
-      "7": "#56708F"
+      "88": "#56708F"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "88": "#1B1B1E"
      }
     },
     {
      "name": "Gray",
      "hex": "#B8BBBE",
      "swap": {
-      "7": "#B8BBBE"
+      "88": "#B8BBBE"
      }
     },
     {
      "name": "Sand",
      "hex": "#D9CDB5",
      "swap": {
-      "7": "#D9CDB5"
+      "88": "#D9CDB5"
      }
     },
     {
      "name": "Blue",
      "hex": "#2F5F8F",
      "swap": {
-      "7": "#2F5F8F"
+      "88": "#2F5F8F"
      }
     },
     {
      "name": "White",
      "hex": "#E6E2D6",
      "swap": {
-      "7": "#E6E2D6"
+      "88": "#E6E2D6"
      }
     },
     {
      "name": "Green",
      "hex": "#3F7D3A",
      "swap": {
-      "7": "#3F7D3A"
+      "88": "#3F7D3A"
      }
     }
    ]
@@ -235369,6 +235393,7 @@
     "new",
     "red",
     "sand",
+    "silver",
     "slate-blue",
     "sports",
     "street",
@@ -235470,70 +235495,77 @@
    "paintable": [
     {
      "part": "Body",
-     "swatch": 7,
-     "hex": "#1B1B1E"
+     "swatch": 88,
+     "hex": "#9EA3A6"
     }
    ],
    "paints": [
     {
-     "name": "Black",
-     "hex": "#1B1B1E",
+     "name": "Silver",
+     "hex": "#9EA3A6",
      "swap": {}
     },
     {
      "name": "Red",
      "hex": "#C0392B",
      "swap": {
-      "7": "#C0392B"
+      "88": "#C0392B"
      }
     },
     {
      "name": "Yellow",
      "hex": "#F0CE3C",
      "swap": {
-      "7": "#F0CE3C"
+      "88": "#F0CE3C"
      }
     },
     {
      "name": "Slate blue",
      "hex": "#56708F",
      "swap": {
-      "7": "#56708F"
+      "88": "#56708F"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "88": "#1B1B1E"
      }
     },
     {
      "name": "Gray",
      "hex": "#B8BBBE",
      "swap": {
-      "7": "#B8BBBE"
+      "88": "#B8BBBE"
      }
     },
     {
      "name": "Sand",
      "hex": "#D9CDB5",
      "swap": {
-      "7": "#D9CDB5"
+      "88": "#D9CDB5"
      }
     },
     {
      "name": "Blue",
      "hex": "#2F5F8F",
      "swap": {
-      "7": "#2F5F8F"
+      "88": "#2F5F8F"
      }
     },
     {
      "name": "White",
      "hex": "#E6E2D6",
      "swap": {
-      "7": "#E6E2D6"
+      "88": "#E6E2D6"
      }
     },
     {
      "name": "Green",
      "hex": "#3F7D3A",
      "swap": {
-      "7": "#3F7D3A"
+      "88": "#3F7D3A"
      }
     }
    ]
@@ -239698,6 +239730,7 @@
     "new",
     "red",
     "sand",
+    "silver",
     "slate-blue",
     "street",
     "today",
@@ -239788,6 +239821,13 @@
      "swap": {
       "102": "#3F7D3A"
      }
+    },
+    {
+     "name": "Silver",
+     "hex": "#9EA3A6",
+     "swap": {
+      "102": "#9EA3A6"
+     }
     }
    ]
   },
@@ -239809,6 +239849,7 @@
     "new",
     "red",
     "sand",
+    "silver",
     "slate-blue",
     "street",
     "today",
@@ -239973,6 +240014,13 @@
      "swap": {
       "102": "#3F7D3A"
      }
+    },
+    {
+     "name": "Silver",
+     "hex": "#9EA3A6",
+     "swap": {
+      "102": "#9EA3A6"
+     }
     }
    ]
   },
@@ -239999,6 +240047,7 @@
     "people",
     "red",
     "sand",
+    "silver",
     "slate-blue",
     "sliding",
     "street",
@@ -240090,6 +240139,13 @@
      "swap": {
       "93": "#3F7D3A"
      }
+    },
+    {
+     "name": "Silver",
+     "hex": "#9EA3A6",
+     "swap": {
+      "93": "#9EA3A6"
+     }
     }
    ]
   },
@@ -240113,6 +240169,7 @@
     "people",
     "red",
     "sand",
+    "silver",
     "slate-blue",
     "sliding",
     "street",
@@ -240277,6 +240334,13 @@
      "hex": "#3F7D3A",
      "swap": {
       "93": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Silver",
+     "hex": "#9EA3A6",
+     "swap": {
+      "93": "#9EA3A6"
      }
     }
    ]
@@ -240656,6 +240720,7 @@
     "new",
     "red",
     "sand",
+    "silver",
     "slate-blue",
     "street",
     "today",
@@ -240748,6 +240813,13 @@
      "swap": {
       "40": "#3F7D3A"
      }
+    },
+    {
+     "name": "Silver",
+     "hex": "#9EA3A6",
+     "swap": {
+      "40": "#9EA3A6"
+     }
     }
    ]
   },
@@ -240768,6 +240840,7 @@
     "new",
     "red",
     "sand",
+    "silver",
     "slate-blue",
     "street",
     "today",
@@ -240933,6 +241006,13 @@
      "hex": "#3F7D3A",
      "swap": {
       "40": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Silver",
+     "hex": "#9EA3A6",
+     "swap": {
+      "40": "#9EA3A6"
      }
     }
    ]
@@ -245536,6 +245616,7 @@
     "red",
     "roof",
     "sand",
+    "silver",
     "slate-blue",
     "street",
     "today",
@@ -245626,6 +245707,13 @@
      "swap": {
       "63": "#3F7D3A"
      }
+    },
+    {
+     "name": "Silver",
+     "hex": "#9EA3A6",
+     "swap": {
+      "63": "#9EA3A6"
+     }
     }
    ]
   },
@@ -245649,6 +245737,7 @@
     "red",
     "roof",
     "sand",
+    "silver",
     "slate-blue",
     "street",
     "today",
@@ -245812,6 +245901,13 @@
      "hex": "#3F7D3A",
      "swap": {
       "63": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Silver",
+     "hex": "#9EA3A6",
+     "swap": {
+      "63": "#9EA3A6"
      }
     }
    ]
@@ -246403,6 +246499,7 @@
     "red",
     "roof",
     "sand",
+    "silver",
     "slate-blue",
     "street",
     "today",
@@ -246493,6 +246590,13 @@
      "swap": {
       "129": "#3F7D3A"
      }
+    },
+    {
+     "name": "Silver",
+     "hex": "#9EA3A6",
+     "swap": {
+      "129": "#9EA3A6"
+     }
     }
    ]
   },
@@ -246516,6 +246620,7 @@
     "red",
     "roof",
     "sand",
+    "silver",
     "slate-blue",
     "street",
     "today",
@@ -246679,6 +246784,13 @@
      "hex": "#3F7D3A",
      "swap": {
       "129": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Silver",
+     "hex": "#9EA3A6",
+     "swap": {
+      "129": "#9EA3A6"
      }
     }
    ]
@@ -248000,6 +248112,7 @@
     "refuse",
     "sand",
     "service",
+    "silver",
     "slate-blue",
     "street",
     "today",
@@ -248091,6 +248204,13 @@
      "swap": {
       "39": "#E6E2D6"
      }
+    },
+    {
+     "name": "Silver",
+     "hex": "#9EA3A6",
+     "swap": {
+      "39": "#9EA3A6"
+     }
     }
    ]
   },
@@ -248113,6 +248233,7 @@
     "refuse",
     "sand",
     "service",
+    "silver",
     "slate-blue",
     "street",
     "today",
@@ -248277,6 +248398,13 @@
      "hex": "#E6E2D6",
      "swap": {
       "39": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Silver",
+     "hex": "#9EA3A6",
+     "swap": {
+      "39": "#9EA3A6"
      }
     }
    ]
@@ -249555,6 +249683,7 @@
     "new",
     "red",
     "sand",
+    "silver",
     "slate-blue",
     "step",
     "street",
@@ -249648,6 +249777,13 @@
      "swap": {
       "40": "#3F7D3A"
      }
+    },
+    {
+     "name": "Silver",
+     "hex": "#9EA3A6",
+     "swap": {
+      "40": "#9EA3A6"
+     }
     }
    ]
   },
@@ -249668,6 +249804,7 @@
     "new",
     "red",
     "sand",
+    "silver",
     "slate-blue",
     "step",
     "street",
@@ -249834,6 +249971,13 @@
      "hex": "#3F7D3A",
      "swap": {
       "40": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Silver",
+     "hex": "#9EA3A6",
+     "swap": {
+      "40": "#9EA3A6"
      }
     }
    ]
