@@ -42,7 +42,7 @@ Width x height x length in meters.
 
 | Id | What | Size | Triangles near / far | Paint |
 |---|---|---|---|---|
-| `GV_BusinessJet_01` | Business jet | 14.70 x 4.02 x 17.20 | 1,819 / 926 | Belly, line and fin: blue |
+| `GV_BusinessJet_01` | Business jet | 14.70 x 4.02 x 17.20 | 1,819 / 926 | Belly and fin: blue |
 | `GV_Helicopter_01` | Light helicopter | 4.97 x 3.18 x 10.64 | 1,625 / 678 | Body: red |
 | `GV_SmallPlane_01` | Small high-wing plane | 11.02 x 2.77 x 8.19 | 1,420 / 670 | Stripe and fin: orange |
 
@@ -50,7 +50,7 @@ Width x height x length in meters.
 
 | Id | What | Size | Triangles near / far | Paint |
 |---|---|---|---|---|
-| `GV_Airship_Neon_01` | Airship with lit panels, neon future | 24.84 x 18.30 x 62.12 | 2,434 / 836 | Hull, fins and fan tops: dark |
+| `GV_Airship_Neon_01` | Airship with lit panels, neon future | 24.84 x 18.30 x 62.12 | 2,434 / 836 | Hull and fins: dark |
 | `GV_Tiltrotor_Neon_01` | Tiltrotor, neon future | 15.90 x 5.24 x 14.06 | 1,520 / 666 | Wing and fin: orange |
 | `GV_Shuttle_Neon_01` | Orbital shuttle, neon future | 17.09 x 4.22 x 22.86 | 1,286 / 660 | Fins: orange |
 

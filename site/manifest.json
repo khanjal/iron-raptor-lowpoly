@@ -239752,7 +239752,7 @@
    ],
    "paintable": [
     {
-     "part": "Hull, fins and fan tops",
+     "part": "Hull and fins",
      "swatch": 84,
      "hex": "#3A3F4A"
     }
@@ -239893,7 +239893,7 @@
    "interactions": "models/GV_Airship_Neon_01.interactions.json",
    "paintable": [
     {
-     "part": "Hull, fins and fan tops",
+     "part": "Hull and fins",
      "swatch": 84,
      "hex": "#3A3F4A"
     }
@@ -243059,7 +243059,7 @@
    ],
    "paintable": [
     {
-     "part": "Belly, line and fin",
+     "part": "Belly and fin",
      "swatch": 40,
      "hex": "#2F5F8F"
     }
@@ -243130,7 +243130,7 @@
    ],
    "paintable": [
     {
-     "part": "Belly, line and fin",
+     "part": "Belly and fin",
      "swatch": 40,
      "hex": "#2F5F8F"
     }

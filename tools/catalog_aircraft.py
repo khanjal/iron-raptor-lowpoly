@@ -17,12 +17,12 @@ FIFTIES = {
     "GV_Blimp_Fifties": ("Blimp, 1950s", f"{AIR}/airship", "helium gondola balloon", "Belt and fins", "Red", "label_red", {"Blue": BLUE, "Green": GREEN, "Navy": NAVY}),
 }
 TODAY = {
-    "GV_BusinessJet": ("Business jet", f"{AIR}/jet", "private plane winglets t-tail", "Belly, line and fin", "Blue", BLUE, {"Red": RED, "Black": BLACK, "Green": GREEN}),
+    "GV_BusinessJet": ("Business jet", f"{AIR}/jet", "private plane winglets t-tail", "Belly and fin", "Blue", BLUE, {"Red": RED, "Black": BLACK, "Green": GREEN}),
     "GV_Helicopter": ("Light helicopter", f"{AIR}/helicopter", "rotor chopper skids", "Body", "Red", RED, {"Blue": BLUE, "Green": GREEN, "Black": BLACK}),
     "GV_SmallPlane": ("Small high-wing plane", f"{AIR}/small-plane", "propeller trainer tourer", "Stripe and fin", "Orange", ORANGE, {"Blue": BLUE, "Red": RED, "Green": GREEN}),
 }
 FUTURE = {
-    "GV_Airship_Neon": ("Airship with lit panels, neon future", f"{AIR}/airship", "cruise deck fans glowing", "Hull, fins and fan tops", "Dark", "alien_dark", {"Navy": NAVY, "Gray": GREY}),
+    "GV_Airship_Neon": ("Airship with lit panels, neon future", f"{AIR}/airship", "cruise deck fans glowing", "Hull and fins", "Dark", "alien_dark", {"Navy": NAVY, "Gray": GREY}),
     "GV_Tiltrotor_Neon": ("Tiltrotor, neon future", f"{AIR}/helicopter", "rotor pods passengers", "Wing and fin", "Orange", ORANGE, {"Yellow": YELLOW, "Teal": TEAL, "Red": RED}),
     "GV_Shuttle_Neon": ("Orbital shuttle, neon future", f"{AIR}/shuttle", "space plane engines orbit", "Fins", "Orange", ORANGE, {"Yellow": YELLOW, "Teal": TEAL, "Red": RED}),
 }
