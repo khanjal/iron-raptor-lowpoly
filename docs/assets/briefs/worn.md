@@ -1,6 +1,6 @@
 # Worn accessories (`GW_`)
 
-53 things a person wears over their clothes: hats, headphones, glasses, neckwear, pins, things for the back and the wrist. Each is one static model that a game hangs on a bone of any of the people; no rig and no clips. Scripts: `art/scripts/worn_hats.py`, `worn_head.py`, `worn_body.py`, with shared shapes in `worn_lib.py` and the fitted ones in `worn_forms.py`. Own designs, no brands. Sizes are typical ones of the real things, scaled to the people's heads, which are larger than life (the room in a hat is 0.28 x 0.32 m, against about 0.16 x 0.20 m for a real head).
+54 things a person wears over their clothes: hats, headphones, glasses, neckwear, pins, things for the back and the wrist. Each is one static model that a game hangs on a bone of any of the people; no rig and no clips. Scripts: `art/scripts/worn_hats.py`, `worn_head.py`, `worn_body.py`, with shared shapes in `worn_lib.py` and the fitted ones in `worn_forms.py`. Own designs, no brands. Sizes are typical ones of the real things, scaled to the people's heads, which are larger than life (the room in a hat is 0.28 x 0.32 m, against about 0.16 x 0.20 m for a real head).
 
 ## Where they go
 
@@ -44,7 +44,7 @@ Limits: about 800 triangles; the materials `GlobalPalette` and `GlobalPaletteGla
 | top | CatEars, BunnyEars (one folded) |
 | face | GlassesRound, GlassesSquare, GlassesCatEye, GlassesHeart, GlassesStar, Aviators (drop lenses, double bridge), Sunglasses, Monocle (its chain hooks over the ear), EyePatch, Moustache (handlebar), ClownNose |
 | neck | BowTie |
-| hang | Lanyard (ID card), Medal, BeadNecklace, FlowerLei, Scarf (wound twice, one fringed end), Bandana (three-cornered, knot at the nape) |
+| hang | Lanyard (ID card), Medal, BeadNecklace, GoldChain (flat links, every second one on its edge; round pendant), FlowerLei, Scarf (wound twice, one fringed end), Bandana (three-cornered, knot at the nape) |
 | chest | NameTag, SmileyBadge, Rosette (pleated, two tails), StarPin |
 | back | Backpack, Cape, ButterflyWings, AngelWings, Jetpack |
 | wrist | Smartwatch, DressWatch (ten past ten), BeadBracelet |

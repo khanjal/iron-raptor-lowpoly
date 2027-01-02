@@ -185,7 +185,7 @@ Then go through the themes below.
 
 - **A detail on a garment**, by kind (`tests/test_people_joints.py` fails on small things standing off the chest):
   - flat and sewn (strap, pocket, button, placket, lapel, print): **part of the surface**, cut in and painted (`fresh_mesh.Skin.inlay`); laid over, it sinks in or stands off as the body bends;
-  - small, stiff, with its own thickness (badge, buckle, cap patch): **laid to follow what carries it**, tilted with the slope, edge sunk (`kit_pieces.laid`), never an upright plate;
+  - small, stiff, with its own thickness (badge, buckle): **laid to follow what carries it**, tilted with the slope, edge sunk (`kit_pieces.laid`), never an upright plate;
   - a separate layer (collar, apron): **lies on the cloth** corner by corner with the same bone weights (on a skirt, the same columns and diagonals), or it stands off like a board.
 - **An edge turned in reaches what is under it.** A vest's armhole and front, a skirt's waist and an apron string end inside the layer beneath, never a few mm above it (the slot shows inside and background); a lining's floor faces up, its roof down (aim each strip across the opening).
 - **Loose clothes are looked at in a crouch, from behind.** A wide sleeve's lining that runs up to the elbow comes through the sleeve when the arm bends: it ends in the cuff (`test_grey_family` finds where it comes out). A cape's points lie close to the upper arm and go with it, and its underside is the cape's color one step darker, as a black one reads as a plate. A skirt's top moves with the bodice it is tucked under, or a stripe across the two breaks at the waist.
