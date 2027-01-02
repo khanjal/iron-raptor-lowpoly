@@ -17,6 +17,7 @@ from fresh_lib import Prop
 from mathutils import Vector
 
 PIECES, piece = lib.registry()
+WHISKERS = "dark_brown"
 EYE_X, LENS_Y, HINGE_X = .052, -.018, .094
 
 
@@ -248,7 +249,7 @@ def moustache():
     p = Prop("GW_Moustache_01")
     for side in (1, -1):
         path = [(side * x, y, z) for x, y, z in ((-.002, -.010, -.071), (.016, -.014, -.073), (.036, -.008, -.082), (.054, .002, -.084), (.068, .008, -.072), (.070, .008, -.058))]
-        lib.sweep(p, "dark_brown", path, [.008, .0115, .0100, .0068, .0042, .0018], n=6)
+        lib.sweep(p, WHISKERS, path, [.008, .0115, .0100, .0068, .0042, .0018], n=6)
     return p
 
 
@@ -290,7 +291,7 @@ def whisker(p, colour, path, free=0.0):
 def moustache_classic():
     """Trimmed, from under the nose to the corners of the mouth."""
     p = Prop("GW_MoustacheClassic_01")
-    whisker(p, "dark_brown", ((0, -.080, .0085, .008), (.018, -.080, .0115, .011), (.036, -.084, .0100, .010), (.050, -.092, .0060, .006), (.057, -.099, .0015, .001)))
+    whisker(p, WHISKERS, ((0, -.080, .0085, .008), (.018, -.080, .0115, .011), (.036, -.084, .0100, .010), (.050, -.092, .0060, .006), (.057, -.099, .0015, .001)))
     return p
 
 
@@ -298,7 +299,7 @@ def moustache_classic():
 def moustache_chevron():
     """Thick and broad, covering the upper lip, its ends cut off square."""
     p = Prop("GW_MoustacheChevron_01")
-    whisker(p, "dark_brown", ((0, -.083, .0125, .012), (.020, -.084, .0155, .014), (.040, -.090, .0145, .012), (.056, -.099, .0100, .007)))
+    whisker(p, WHISKERS, ((0, -.083, .0125, .012), (.020, -.084, .0155, .014), (.040, -.090, .0145, .012), (.056, -.099, .0100, .007)))
     return p
 
 
@@ -306,7 +307,7 @@ def moustache_chevron():
 def moustache_walrus():
     """Bushy, hanging over the mouth and past its corners."""
     p = Prop("GW_MoustacheWalrus_01")
-    whisker(p, "dark_brown", ((0, -.0895, .0190, .016), (.020, -.090, .0220, .020), (.040, -.098, .0210, .018), (.056, -.113, .0150, .012), (.064, -.130, .0050, .004)))
+    whisker(p, WHISKERS, ((0, -.0895, .0190, .016), (.020, -.090, .0220, .020), (.040, -.098, .0210, .018), (.056, -.113, .0150, .012), (.064, -.130, .0050, .004)))
     return p
 
 
@@ -314,7 +315,7 @@ def moustache_walrus():
 def moustache_horseshoe():
     """Across the lip and straight down both sides of the mouth to the jaw."""
     p = Prop("GW_MoustacheHorseshoe_01")
-    whisker(p, "dark_brown", ((0, -.080, .0090, .009), (.022, -.080, .0105, .011), (.044, -.085, .0110, .011), (.057, -.099, .0095, .010), (.058, -.122, .0090, .009),
+    whisker(p, WHISKERS, ((0, -.080, .0090, .009), (.022, -.080, .0105, .011), (.044, -.085, .0110, .011), (.057, -.099, .0095, .010), (.058, -.122, .0090, .009),
                               (.055, -.146, .0080, .007)))
     return p
 
@@ -323,7 +324,7 @@ def moustache_horseshoe():
 def moustache_pencil():
     """A thin line above the lip, parted under the nose."""
     p = Prop("GW_MoustachePencil_01")
-    whisker(p, "dark_brown", ((.004, -.086, .0028, .0035), (.022, -.085, .0036, .0045), (.042, -.090, .0030, .0040), (.054, -.097, .0010, .0010)))
+    whisker(p, WHISKERS, ((.004, -.086, .0028, .0035), (.022, -.085, .0036, .0045), (.042, -.090, .0030, .0040), (.054, -.097, .0010, .0010)))
     return p
 
 
@@ -331,7 +332,7 @@ def moustache_pencil():
 def moustache_imperial():
     """Large whiskers brushed out over the cheeks and turned up at the ends."""
     p = Prop("GW_MoustacheImperial_01")
-    whisker(p, "dark_brown", ((0, -.078, .0080, .010), (.018, -.080, .0120, .014), (.040, -.088, .0130, .016), (.060, -.090, .0105, .016), (.075, -.081, .0080, .016),
+    whisker(p, WHISKERS, ((0, -.078, .0080, .010), (.018, -.080, .0120, .014), (.040, -.088, .0130, .016), (.060, -.090, .0105, .016), (.075, -.081, .0080, .016),
                               (.086, -.066, .0050, .015), (.092, -.045, .0012, .011)))
     return p
 
@@ -340,7 +341,7 @@ def moustache_imperial():
 def moustache_long():
     """Thin, its two ends hanging far below the chin."""
     p = Prop("GW_MoustacheLong_01")
-    whisker(p, "dark_brown", ((0, -.079, .0060, .007), (.022, -.080, .0075, .009), (.042, -.087, .0070, .009), (.053, -.103, .0060, .009), (.056, -.135, .0055, .010),
+    whisker(p, WHISKERS, ((0, -.079, .0060, .007), (.022, -.080, .0075, .009), (.042, -.087, .0070, .009), (.053, -.103, .0060, .009), (.056, -.135, .0055, .010),
                               (.055, -.175, .0045, .010), (.053, -.212, .0012, .008)), free=-.115)
     return p
 

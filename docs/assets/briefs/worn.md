@@ -53,14 +53,14 @@ Left out: a messenger bag (its strap crosses the chest, which differs too much b
 
 ## Moustaches (2027-01-02)
 
-Seven named styles beside the handlebar, for a game where a moustache goes with any beard and any glasses. The lip of all ten people and the four wardrobe bodies lies within 1.5 mm of one curve when measured from the `face` point, so one model fits everyone: each is a ridge along a path on that curve (`whisker` in `worn_head.py`), its back 3.5 mm under the skin. Sizes are an estimate by eye.
+Seven named styles beside the handlebar, for a game where a moustache goes with any beard and any glasses. The lip of all ten people and the four wardrobe bodies lies within about 2 mm of one curve near the middle when measured from the `face` point, so one model fits everyone: each is a ridge along a path on that curve (`whisker` in `worn_head.py`), its back 3.5 mm under the skin. Sizes are an estimate by eye.
 
 | Model | Half width | Height on the lip | Stands off | What makes it that one |
 | --- | --- | --- | --- | --- |
 | Classic | 57 mm | 23 mm | 11 mm | trimmed, pointed at the corners of the mouth |
-| Chevron | 56 mm | 31 mm | 14 mm | covers the upper lip, ends cut square |
-| Walrus | 64 mm | 44 mm | 20 mm | hides the mouth and droops past it |
-| Horseshoe | 58 mm | 21 mm | 11 mm | two bars down to the jaw |
+| Chevron | 61 mm | 31 mm | 14 mm | covers the upper lip, ends cut square |
+| Walrus | 69 mm | 44 mm | 20 mm | hides the mouth and droops past it |
+| Horseshoe | 67 mm | 21 mm | 11 mm | two bars down to the jaw |
 | Pencil | 54 mm | 7 mm | 4.5 mm | a thin line, parted under the nose |
 | Imperial | 92 mm | 26 mm | 16 mm | brushed over the cheeks, tips turned up |
-| Long | 56 mm | 15 mm | 10 mm | two thin ends hanging 50 mm below the chin, free of the face |
+| Long | 62 mm | 15 mm | 10 mm | two thin ends hanging 50 mm below the chin, free of the face |

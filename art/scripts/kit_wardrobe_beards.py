@@ -1,5 +1,5 @@
 """Beards for the wardrobe bodies, beside the full beard and the moustache of kit_wardrobe_hair.py. Each is grown from the head's own faces, so it follows
-the jaw, and takes the haircut's swatch. A beard is cut to a cheek line: the height it reaches above the chin, by degrees round the head from the middle of
+the jaw, and takes the haircut's swatch (stubble has one of its own, for a shade between hair and skin). A beard is cut to a cheek line: the height it reaches above the chin, by degrees round the head from the middle of
 the face (the mouth is at .060, the underside of the nose at .096, an ear from 83 to 119 degrees and from .108 to .188)."""
 
 import math
@@ -64,9 +64,10 @@ def own_edge(f, first, start):
     return set(made.values())
 
 
-def whiskers(f, head, colour, foot, thick):
+def whiskers(f, head, colour, foot, thick, closed=False):
     """A strip down each cheek in front of the ear, from the hair to a beard: a low ridge that slopes down to the skin on both sides and narrows
-    towards the beard. It runs out in a point under the hair, which is also how it ends on a bald head. foot: how high above the chin it starts."""
+    towards the beard. It runs out in a point under the hair, which is also how it ends on a bald head. foot: how high above the chin it starts. closed: its foot slopes down
+    to the skin too, for a strip that ends in no beard."""
     surface = skull(f, head)
     for sgn in (1, -1):
         def on_skin(turn, height, lift, sgn=sgn):
@@ -77,9 +78,12 @@ def whiskers(f, head, colour, foot, thick):
         low, high = ([on_skin(turn, height, lift) for turn, lift in zip(turns, (.002, thick, .002))]
                      for height, turns in ((foot, (74, 77, 80)), (WIDEST, (67, 74, 81))))
         tip = on_skin(76, HAIR, .002)
+        end = on_skin(77, foot - .006, -.001) if closed else None
         for k in (0, 1):
             f.s.face([low[k], low[k + 1], high[k + 1], high[k]], colour)
             f.s.face([high[k], high[k + 1], tip], colour)
+            if closed:
+                f.s.face([low[k], low[k + 1], end], colour)
         f.s.aim(first, (sgn, 0, 0))
 
 
@@ -205,7 +209,7 @@ def braided_beard(colour="hair_black", lips=LIPS, tie="golden"):
         chin, front = head["chin"], head["y"] - .078
         path = ((-.004, .024), (-.022, .034), (-.040, .021), (-.058, .030), (-.076, .018), (-.092, .025), (-.108, .014), (-.112, .018), (-.122, .018),
                 (-.126, .013), (-.146, .016), (-.164, .004))
-        rings = [ellipse((0, front - .020 - .10 * max(0.0, -z), chin + z), r, r * .8, 6, X, Y) for z, r in path]
+        rings = [ellipse((0, front - .020 - .34 * max(0.0, -z), chin + z), r, r * .8, 6, X, Y) for z, r in path]
         f.s.loft(rings, lambda band, _side: tie if band in (7, 8, 9) else colour, HEAD)
 
     return Piece(draw, (), ("beard",), LAYERS["worn"])
@@ -252,7 +256,7 @@ def mutton_chops(colour="hair_black"):
 def short_sideburns(colour="hair_black"):
     """A narrow strip in front of each ear, cut straight across at the middle of it."""
     def draw(f, head):
-        whiskers(f, head, colour, .112, .006)
+        whiskers(f, head, colour, .112, .006, closed=True)
 
     return Piece(draw, (), ("beard",), LAYERS["worn"])
 
