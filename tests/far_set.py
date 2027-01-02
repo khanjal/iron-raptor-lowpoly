@@ -29,6 +29,7 @@ class FarSet:
     off = {}                      # m the middle may be off the origin along x and z, where more than 5 cm are allowed
     low = {}                      # where its lowest point is, when that is not the ground
     mark = MARK
+    grow = 0.0                    # by how much the grid of the look for holes gets coarser per meter of the model's longest side: 1 / 15 for ships
 
     @classmethod
     def setUpClass(cls):
@@ -72,8 +73,9 @@ class FarSet:
         def check(_, tris):
             solid = [tri for _, tri in tris]
             high = max(y for tri in solid for _, y, _ in tri)
+            long = max(b - a for a, b in (span(tris, 0), span(tris, 2)))
             for turn, tilt in VIEWS:
-                share, where = holes(solid, turn % (2 * pi), tilt, self.mark * max(1.0, high / 12))
+                share, where = holes(solid, turn % (2 * pi), tilt, self.mark * max(1.0, high / 12, self.grow * long))
                 self.assertLessEqual(share, BACKS, f"{turn:.1f} round, {tilt} up: {where}")
         self.each(check)
 
