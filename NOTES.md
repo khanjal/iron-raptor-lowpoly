@@ -1301,9 +1301,13 @@ Eighteen plain buildings to stand between the known ones (`art/scripts/neighbour
 
 New in `landmark_kit.py`: `shop_floor` (shop windows with street doors between them) and `back_door`. The treads of the two station stairs lie flat on the pavement and get darker, because nothing can go below the ground a model stands on. Checked with `tests/test_city_buildings.py` and `tests/test_streets_abroad.py` and looked at from the street, back, close and above in three.js. **Not checked:** in the game, at night, FBX.
 
+## Roofs, a building site and road works (2027-01-02)
+
+Seventeen far pieces for a city's flat roofs (`art/scripts/roof_small.py`, `roof_things.py`; brief `docs/assets/briefs/roofs.md`) and ten for a building site and a dug-up street (`art/scripts/building_site.py`; brief `building-site.md`), rows in `tools/catalog_roofs.py`, tests in `tests/test_roofs_sites.py`; with two more heights of the water bus pier the site goes to 2,944. Eight of the roof things have at most 170 triangles, because a game sets hundreds of them in one view. The billboard is blank and the pit in the street is paint in its surface. Nothing moves: a fan or a boom that turns needs its own part first. **Not checked:** in the game, at night, FBX.
+
 ## Street music, squares and river banks (2027-01-02)
 
-Seventeen far pieces asked for by the game Next Cube Over (`art/scripts/street_music.py`, `city_squares.py`, `tools/catalog_squares.py`, briefs `docs/assets/briefs/street-music.md` and `city-squares.md`, `tests/test_squares.py`); the site goes to 2,870. The musicians are the game's own people, who stand, so beside the small drum kit there is a set of drums to stand at. The book stall's origin is on top of the wall it sits on; the pier's back edge is the quay wall, 6 m above the water. What every far set keeps to (sizes as in its brief, light, on the ground, closed, no flicker, nothing loose) is now in `tests/far_set.py`, to mix into a set's own tests. **Not checked:** in the game, at night, FBX.
+Seventeen far pieces asked for by the game Next Cube Over (`art/scripts/street_music.py`, `city_squares.py`, `tools/catalog_squares.py`, briefs `docs/assets/briefs/street-music.md` and `city-squares.md`, `tests/test_squares.py`); the site goes to 2,870. The musicians are the game's own people, who stand, so beside the small drum kit there is a set of drums to stand at. The book stall's origin is on top of the wall it sits on; the pier's back edge is the quay wall, 6 m above the water (`_02` is for 7 m, `_03` for 4.5 m). What every far set keeps to (sizes as in its brief, light, on the ground, closed, no flicker, nothing loose) is now in `tests/far_set.py`, to mix into a set's own tests. **Not checked:** in the game, at night, FBX.
 
 ## A city park and its trees (2027-01-02)
 

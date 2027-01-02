@@ -185,11 +185,10 @@ def rail(p, points, high=1.05):
         lib.rod(p, DARK, (x, y, z - 0.03), (x, y, z + high), 0.035, n=3)
 
 
-@piece("WaterBusPier")
-def water_bus_pier():
-    """A pier for water buses: a float 30 m long held by four piles, with a glass shelter, a ticket hut and a lit sign, and a walkway that climbs 6 m along the quay wall, which is at its back edge, to a landing."""
-    p = lib.Prop("GR_WaterBusPierFar_01")
-    half, front, deep, deck, quay = 15.0, -4.0, 1.4, 0.7, 6.0
+def pier(name, quay):
+    """A pier for water buses: a float 30 m long held by four piles, with a glass shelter, a ticket hut and a lit sign, and a walkway that climbs `quay` m above the water along the quay wall, which is at its back edge, to a landing."""
+    p = lib.Prop(name)
+    half, front, deep, deck = 15.0, -4.0, 1.4, 0.7
     a, b, y0, y1 = -12.5, 10.5, 2.1, 3.8                                       # the walkway, from the float's back up to the landing
     box(p, CASE, (-half, half), (front, deep), (0.0, deck - 0.1))
     box(p, WOOD, (-half, half), (front, deep), (deck - 0.1, deck))
@@ -241,6 +240,24 @@ def water_bus_pier():
         lib.rod(p, DARK, (x, 2.5, 0.0), (x, 2.5, quay - 0.2), 0.22, n=6)
     rail(p, [(b + 0.05, y0 + 0.05, quay), (b + 0.05, y0 - 0.35, quay), (12.7, y0 - 0.35, quay), (half - 0.05, y0 - 0.35, quay), (half - 0.05, 3.9, quay)])
     return p
+
+
+@piece("WaterBusPier")
+def water_bus_pier():
+    """For a quay 6 m above the water."""
+    return pier("GR_WaterBusPierFar_01", 6.0)
+
+
+@piece("WaterBusPierHigh")
+def water_bus_pier_high():
+    """For a quay 7 m above the water."""
+    return pier("GR_WaterBusPierFar_02", 7.0)
+
+
+@piece("WaterBusPierLow")
+def water_bus_pier_low():
+    """For a quay 4.5 m above the water."""
+    return pier("GR_WaterBusPierFar_03", 4.5)
 
 
 @piece("BookStall")
