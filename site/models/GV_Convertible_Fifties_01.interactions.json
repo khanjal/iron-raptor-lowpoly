@@ -1,0 +1,105 @@
+{
+ "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
+ "id": "GV_Convertible_Fifties_01",
+ "space": "blender",
+ "parts": {
+  "Wheel_FL": {
+   "kind": "spin",
+   "axis": "x",
+   "pivot": [
+    0.855,
+    -1.66,
+    0.355
+   ],
+   "limit": 360.0,
+   "rest": 0.0
+  },
+  "Wheel_FR": {
+   "kind": "spin",
+   "axis": "x",
+   "pivot": [
+    -0.855,
+    -1.66,
+    0.355
+   ],
+   "limit": 360.0,
+   "rest": 0.0
+  },
+  "Wheel_RL": {
+   "kind": "spin",
+   "axis": "x",
+   "pivot": [
+    0.855,
+    1.34,
+    0.355
+   ],
+   "limit": 360.0,
+   "rest": 0.0
+  },
+  "Wheel_RR": {
+   "kind": "spin",
+   "axis": "x",
+   "pivot": [
+    -0.855,
+    1.34,
+    0.355
+   ],
+   "limit": 360.0,
+   "rest": 0.0
+  }
+ },
+ "slots": {
+  "Seat_1": {
+   "position": [
+    0.38,
+    -0.32,
+    0.58
+   ],
+   "size": [
+    0.45,
+    0.45,
+    0.9
+   ],
+   "part": null
+  },
+  "Seat_2": {
+   "position": [
+    -0.38,
+    -0.32,
+    0.58
+   ],
+   "size": [
+    0.45,
+    0.45,
+    0.9
+   ],
+   "part": null
+  },
+  "Seat_3": {
+   "position": [
+    0.38,
+    0.62,
+    0.58
+   ],
+   "size": [
+    0.45,
+    0.45,
+    0.9
+   ],
+   "part": null
+  },
+  "Seat_4": {
+   "position": [
+    -0.38,
+    0.62,
+    0.58
+   ],
+   "size": [
+    0.45,
+    0.45,
+    0.9
+   ],
+   "part": null
+  }
+ }
+}

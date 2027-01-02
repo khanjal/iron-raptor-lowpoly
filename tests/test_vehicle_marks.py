@@ -12,6 +12,12 @@ from tools import paints
 MARKS = (
     ("GV_Ambulance_White_01", "cloth_red", ((0.9, 1.05), (-2.8, 2.69), (0.7, 1.65))),
     ("GV_Taxi_Yellow_01", "black", ((0.8, 1.0), (-0.9, 2.4), (0.645, 0.795))),
+    ("GV_Taxi_Neon_01", "black", ((0.8, 1.0), (-0.83, 0.79), (0.44, 0.66))),
+    ("GV_ParcelVan_01", "truck_blue", ((0.8, 1.15), (-1.61, 3.21), (1.91, 2.11))),
+    ("GV_PanelVan_Fifties_01", "enamel_cream", ((0.6, 1.0), (0.83, 2.17), (1.35, 1.67))),
+    ("GV_MilkTruck_Fifties_01", "trailer_teal", ((0.6, 1.0), (0.80, 1.10), (1.33, 1.81))),
+    ("GV_BoxTruck_Fifties_01", "roof_green", ((1.0, 1.2), (-0.71, 3.61), (1.61, 1.87))),
+    ("GV_FlyingVan_01", "enamel_white", ((0.6, 1.0), (-0.41, 1.91), (1.51, 1.81))),
     ("GV_Tractor_01", "paint_white", ((0.49, 0.53), (-1.75, -0.55), (1.37, 1.44))),
 )
 HIP = (0.06, 0.095)                                 # m of a hip marker above the cushion under it
