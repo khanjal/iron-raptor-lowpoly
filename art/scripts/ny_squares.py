@@ -1,4 +1,4 @@
-"""Buildings round Times Square and at the Flatiron corner of New York, after the real ones in outline and size, as shells for the view from a window.
+"""Buildings round Times Square and at the Flatiron corner of New York, most of them after real ones in outline and size, as shells for the view from a window.
 
 Run:  blender --python art/scripts/ny_squares.py
 Which street each front looks on, sizes, sources and parts are in docs/assets/briefs/new-york-corners.md. No real name, logo or sign text.
@@ -15,6 +15,7 @@ from facade_kit import (AMBER, BLACK, CONCRETE, CREAM, DARK, GLOW_RED, GREY, ROO
 from landmark_kit import FAR, NEAR, arched, cap, colonnade, columns, dial, doorway, dotted, even, spire, striped, tier
 
 PIECES, piece = lib.registry()
+COPPER = "siding_green"
 GLASS_WALL, LIME, MARBLE, BRIGHT, CYAN, VIOLET = "office_dark", "linen", "porcelain", "glow_white", "glow_cyan", "glow_violet"
 SIDES = (-1, 1)
 
@@ -194,47 +195,32 @@ def prow_tower():
 
 # ===== The Flatiron corner ========================================================================================
 
-def canted(side, wall, across, up, out=0.7, flare=0.85, rim=0.25):
-    """A shallow bay on a wall: a flat face a little wider than its windows `across`, two slanting cheeks, and its floor and roof."""
-    (a, b), (low, high) = across, up
-    foot = [(a - flare, 0.0), (a - rim, out), (b + rim, out), (b + flare, 0.0)]
-    for (u, w), (u2, w2) in zip(foot, foot[1:]):
-        side.face(wall, [(u, low, w), (u2, low, w2), (u2, high, w2), (u, high, w)])
-    side.face(wall, [(u, high, w) for u, w in foot])
-    side.face(wall, [(u, low, w) for u, w in foot[::-1]])
-
-
 def flatiron_shaft(side, colours, up, cols):
-    """Thirteen floors of paired piers and windows; on the two long sides three shallow bays stand out from the 7th floor to the 14th."""
+    """Eleven floors of paired piers and windows between two bands."""
     wall, spandrel = colours
-    rows, (low, high) = storeys(up[0], 13, 4.0, 1.2, 2.2), up
-    n, first, last = len(cols), 3, 11
-    bay = {k for start in (2, n // 2 - 1, n - 4) for k in (start, start + 1)} if n > 7 else set()
+    low, high = up
     side.grid(wall, up, cols, [(low + 0.6, high - 0.6)], 0.35, fill=lambda i, j: (spandrel,))
-    for k, across in enumerate(cols):
-        for j, row in enumerate(rows):
-            side.pane(across, row, 0.85 if k in bay and first <= j < last else NEAR - 0.35)
-    foot, head = rows[first][0] - 0.9, rows[last - 1][1] + 0.9
-    for k in sorted(bay)[::2]:
-        canted(side, wall, (cols[k][0], cols[k + 1][1]), (foot, head))
+    for across in cols:
+        for row in storeys(low, 11, 4.0, 1.2, 2.2):
+            side.pane(across, row, NEAR - 0.35)
 
 
 @piece("FlatironOffice")
 def flatiron_office():
-    """The three-cornered office building of 1902: a rounded edge 2 m wide to the crossing, a stone base, a pale shaft with shallow bays, a tall
-    capital of arches under a deep cornice."""
+    """A three-cornered office building of the 1900s, designed here for the sharpest corner of the avenue: a rounded edge to the crossing, a stone
+    base, a plain pale shaft, a tall top storey, and a little round temple with a copper cap on the point of the roof."""
     p = lib.Prop("GB_FlatironOffice_01")
     wall, base, x, y = STONE, LIME, 13.25, 26.5
     nose = [(x - 1.9, -y + 0.5), (x - 1.2, -y), (x - 0.4, -y + 0.1), (x, -y + 0.8)]
     plan = [*nose, (x, y), (-x, y)]
     body = Block(p, plan)
     counts = (1, 1, 1, 14, 7, 16)
-    low, high, top = 14.6, 67.0, 84.5
+    low, high, top = 14.6, 59.0, 76.5
     for side, n in zip(body.sides, counts):
         if n == 1:                                                           # the rounded edge: one window over the other
             side.wall(wall, 0.0, top)
             if side is body.sides[1]:
-                for row in storeys(low, 17, 3.95, 1.1, 2.0):
+                for row in storeys(low, 15, 3.95, 1.1, 2.0):
                     side.pane((0.1, side.wide - 0.1), row, NEAR)
             continue
         cols = columns(side, n, 0.5, 1.0)
@@ -243,16 +229,13 @@ def flatiron_office():
         side.grid(wall, (high, top), cols, [(high + 1.0, high + 3.2), (high + 5.0, high + 12.5), (high + 14.2, high + 16.2)], 0.5)
     for z, out in ((4.9, 0.3), (low - 0.5, 0.5), (high - 0.4, 0.4)):
         body.ledge(wall, z, 0.8, out)
-    body.ring(wall, [(0.0, top - 1.2), (0.7, top - 0.9), (1.7, top + 0.2), (1.9, top + 1.3), (-0.5, top + 1.6), (-0.5, top)])
+    body.ring(wall, [(0.0, top - 1.2), (0.9, top - 0.6), (0.9, top + 0.2), (0.1, top + 0.2), (0.1, top + 1.5), (-0.5, top + 1.5), (-0.5, top)])
     body.lid(ROOF, top, -0.5)
     hut = Block(p, [(4.0, -6.0), (9.0, -6.0), (9.0, 20.0), (-5.0, 20.0)])
-    hut.ring(wall, [(0.0, top), (0.0, 89.0)])
-    hut.lid(TAR, 89.0)
-    shop = Block(p, [(x - 2.2, -y - 5.5), (x + 0.1, -y - 5.5), (x + 0.1, -y + 2.5), (x - 4.2, -y + 2.5)])    # the one-storey shop at the point
-    for side in shop.sides[:2] + shop.sides[3:]:
-        dotted(side, DARK, (0.0, 3.9), columns(side, 1 if side.wide < 4 else 3, 0.86, 0.15), [(0.6, 3.2)])
-    shop.ring(DARK, [(0.0, 3.9), (0.3, 3.9), (0.3, 4.3)])
-    shop.lid(STEEL, 4.3, 0.3)
+    hut.ring(wall, [(0.0, top), (0.0, 81.0)])
+    hut.lid(TAR, 81.0)
+    colonnade(p, wall, (10.4, -18.4), top - 0.1, 1.35, 5.4, 8)
+    lib.lathe(p, COPPER, [(top + 5.2, 1.6), (top + 6.9, 1.2), (top + 7.9, 0.4), (top + 10.3, 0.0)], centre=(10.4, -18.4), n=8)
     for side, u in ((body.sides[3], 26.0), (body.sides[5], 28.0)):
         doorway(side, u, 3.4, 4.5, DARK)
     return p

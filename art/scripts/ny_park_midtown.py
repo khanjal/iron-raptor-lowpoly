@@ -1,4 +1,4 @@
-"""Buildings along Central Park, at the East River and in Midtown New York, after the real ones in outline and size, as shells for the view from a window.
+"""Buildings along Central Park, at the East River and in Midtown New York, most of them after real ones in outline and size, as shells for the view from a window.
 
 Run:  blender --python art/scripts/ny_park_midtown.py
 Which street each front looks on, sizes, sources and parts are in docs/assets/briefs/new-york-corners.md. No real name, logo or sign text.
@@ -342,8 +342,9 @@ def counting_houses():
 
 @piece("ArtDecoGiant")
 def art_deco_giant():
-    """The tower of 1931 that was the tallest for forty years: a five-storey base, broad shoulders, a shaft of unbroken stone piers with steel between
-    them, and a silver mast on a stepped top, 443 m to the tip."""
+    """A giant of the 1930s, designed here for the block where the tallest tower of its time stands: a five-storey base over the whole block, two broad
+    shoulders, a shaft of unbroken stone piers with steel between them, and a lit top storey under a steep
+    copper roof, 371 m to the tip."""
     p = lib.Prop("GB_ArtDecoGiant_01")
     wall, metal = LIME, GREY
     w, d = 129.2, 57.0
@@ -353,45 +354,41 @@ def art_deco_giant():
     cap(base, wall, 25.0, 1.1)
     doorway(base.sides[0], w / 2, 7.0, 11.0, DARK, 2, 0.4)
     doorway(base.sides[3], d / 2, 9.0, 11.0, DARK, 2, 0.4)                   # the avenue's entrance, on the left-hand end
-    steps = ((101.0, 41.0, 24.0, 84.0, (10, 4), 6), (89.0, 41.0, 84.0, 98.0, (9, 4), 2), (77.0, 41.0, 98.0, 117.0, (8, 4), 2),
-             (57.0, 41.0, 117.0, 284.0, (6, 4), 11), (51.0, 36.5, 284.0, 306.0, (5, 4), 2), (45.0, 32.0, 306.0, 320.0, (5, 3), 1))
+    steps = ((98.0, 47.0, 24.0, 62.0, (9, 4), 4), (76.0, 43.0, 62.0, 106.0, (7, 4), 4), (56.0, 39.0, 106.0, 246.0, (6, 4), 9),
+             (46.0, 34.0, 246.0, 282.0, (5, 4), 3), (36.0, 29.0, 282.0, 306.0, (4, 3), 2))
     for wide, deep, z, top, (n, m), rows in steps:
         tier(p, rect(wide, deep), (z, top), (n, m, n, m), (wall, metal), even(z + 1.5, top - 2.5, rows, 0.66), share=0.44, depth=0.6, gap=FAR, edge=1.5,
              ends=(0.8, 1.8))
         cap(Block(p, rect(wide, deep)), wall, top + 1.0, 1.0)
-    for side in Block(p, rect(57.0, 41.0)).sides[::2]:                       # two bold piers up each broad face, between its strips of window
-        for u in (19.5, side.wide - 19.5):
-            side.slab(wall, (u - 0.9, u + 0.9), (117.0, 284.5), 1.2, 0.0, "lrt")
-    spire(p, wall, (0.0, 0.0), [(319.5, 11.0), (328.0, 11.0), (328.0, 8.0), (333.0, 8.0)])
-    mast = Block(p, rect(9.6, 9.6))
-    mast.ring(STEEL, [(0.0, 332.9), (-0.8, 366.5)])
-    for side in mast.sides:                                                  # a tall lit window up each face, between the wings on the corners
-        side.face(WARM, [(3.6, 335.0, 0.15), (6.0, 335.0, 0.15), (6.0, 364.0, -0.55), (3.6, 364.0, -0.55)])
-    for s in SIDES:
-        for t in SIDES:
-            for z, reach in ((345.0, 6.4), (353.0, 5.4)):
-                lib.block(p, STEEL, (min(s * 3.4, s * reach), min(t * 3.4, t * reach), 332.9), (max(s * 3.4, s * reach), max(t * 3.4, t * reach), z))
-    spire(p, STEEL, (0.0, 0.0), [(366.0, 6.0), (369.0, 6.0), (375.0, 4.2), (381.0, 2.2)], 8)
-    lib.lathe(p, GREY, [(380.9, 1.7), (400.0, 1.4), (400.0, 0.9), (425.0, 0.7), (425.0, 0.4), (443.2, 0.1)], n=6)
+        if z >= 62.0:                                                        # a stone pinnacle on each corner of the upper steps
+            for s in SIDES:
+                for t in SIDES:
+                    spire(p, wall, (s * (wide / 2 - 1.7), t * (deep / 2 - 1.7)), [(top + 0.1, 1.4), (top + 5.0, 1.4), (top + 9.0, 0.0)])
+    house = Block(p, rect(28.0, 23.0))
+    for side in house.sides:
+        side.wall(wall, 306.0, 319.0)
+        for across in columns(side, 5, 0.5, 1.4):                            # upright strips of warm light under the eaves
+            side.quad(WARM, across, (308.5, 316.5), FAR)
+    eaves, ridge = [(x * 14.9, y * 12.4) for x, y in ((-1, -1), (1, -1), (1, 1), (-1, 1))], [(x * 6.0, y * 2.0) for x, y in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+    lib.skin(p, COPPER, [[(x, y, z) for x, y in ring] for ring, z in ((eaves, 318.5), (eaves, 319.6), (ridge, 350.0))])
+    for s in SIDES:                                                          # a chimney-like pier at each end of the ridge, and a mast between them
+        spire(p, wall, (s * 5.0, 0.0), [(345.0, 1.5), (354.0, 1.5), (357.0, 0.0)])
+    spire(p, STEEL, (0.0, 0.0), [(349.8, 0.9), (358.0, 0.7), (371.0, 0.0)], 6)
     return p
 
 
-def crown_arches(p, colour, half, z, glow):
-    """Seven sunburst arches one over the other on each of four faces, each narrower, higher and further in than the one below, with wedge windows."""
-    for k in range(7):
-        r, low, back = half * (1 - 0.118 * k), z + 5.6 * k, 0.62 * k * half / 7
-        rise = r * 1.05 + 1.5 * k * 0.5
-        for side in Block(p, rect(half * 2 - back * 2, half * 2 - back * 2)).sides:
-            u = side.wide / 2
-            points = [(u + r * 0.94 * cos(pi * j / 6), low + rise * sin(pi * j / 6)) for j in range(7)]
-            lib.skin(p, colour, [[side.at(a, b, 0.0) for a, b in points], [side.at(a, b, -(half - back)) for a, b in points]])
-            if k < 6:
-                for j in range(1, 6):                                        # bright triangles along its rim
-                    a = pi * j / 6
-                    c, s = cos(a), sin(a)
-                    tip, foot = (u + r * 0.9 * c, low + rise * 0.96 * s), (u + r * 0.6 * c, low + rise * 0.66 * s)
-                    w = r * 0.12
-                    side.face(glow, [(foot[0] + w * s, foot[1] - w * c, FAR), (tip[0], tip[1], FAR), (foot[0] - w * s, foot[1] + w * c, FAR)])
+def steel_steps(p, colour, z, glow):
+    """A crown of four square steps of steel, each with upright strips of light; returns how high it ends."""
+    for half, tall, n in ((11.2, 11.0, 5), (8.6, 9.0, 4), (6.0, 8.0, 3), (3.4, 7.0, 2)):
+        step = Block(p, rect(half * 2, half * 2))
+        for side in step.sides:
+            side.wall(colour, z, z + tall)
+            for across in columns(side, n, 0.36, 0.5):
+                side.quad(glow, across, (z + 1.2, z + tall - 1.6), FAR)
+        step.ledge(colour, z + tall - 0.9, 0.9, 0.35)
+        step.lid(colour, z + tall)
+        z += tall
+    return z
 
 
 def dark_foot(side, n, gate=()):
@@ -411,7 +408,8 @@ def steel_gate(side, metal):
 
 @piece("ArtDecoSpire")
 def art_deco_spire():
-    """The steel-crowned tower of 1930: white and grey brick, eagles at the corners, seven sunburst arches with triangular windows, and a needle, 319 m."""
+    """A steel-crowned tower of the 1930s, designed here for the corner where the best known one stands: white and grey brick, a crown of four
+    square steps of steel with upright strips of light, and a short needle, 302 m."""
     p = lib.Prop("GB_ArtDecoSpire_01")
     wall, dark, metal = "enamel_white", "fabric_grey", STEEL
     foot = Block(p, rect(61.3, 56.0))
@@ -425,22 +423,16 @@ def art_deco_spire():
         cap(Block(p, rect(w, d)), dark, top + 0.9)
     shaft = Block(p, rect(33.0, 33.0))
     low, high = 113.0, 236.0
-    for side in shaft.sides:                                                 # corners of white brick in wide stripes, five strips of window in the middle
+    for side in shaft.sides:                                                 # broad corners of white brick, five strips of window in the middle
         striped(side, (wall, dark), (low, high), 5, even(low + 1.5, high - 2.0, 9, 0.64), share=0.46, depth=0.5, gap=FAR, edge=4.2)
-        for u in (1.6, side.wide - 1.6):
-            for z in even(low + 2.0, high - 6.0, 6, 0.5):
-                side.slab(dark, (u - 1.5, u + 1.5), z, FAR, 0.0, "")
     shaft.ledge(metal, 118.5, 1.2, 0.5)
     cap(shaft, metal, high + 0.9, 1.0, out=0.5)
-    for s in SIDES:
-        for t in SIDES:                                                      # an eagle's head leans out over each corner
-            lib.rod(p, metal, (s * 15.5, t * 15.5, high - 1.2), (s * 17.9, t * 17.9, high + 0.2), 0.9, n=4)
     upper = Block(p, rect(25.0, 25.0))
     for side in upper.sides:
         striped(side, (wall, dark), (high, 246.0), 3, even(high + 1.5, 244.5, 1, 0.8), share=0.5, depth=0.5, gap=FAR, edge=3.0, ends=(0.5, 0.5))
     upper.lid(metal, 246.0)
-    crown_arches(p, metal, 11.9, 245.9, BRIGHT)
-    spire(p, metal, (0.0, 0.0), [(278.0, 4.6), (288.0, 2.0), (298.0, 0.9), (319.0, 0.0)])
+    high = steel_steps(p, metal, 246.0, BRIGHT)
+    spire(p, metal, (0.0, 0.0), [(high - 0.1, 1.3), (high + 9.0, 1.0), (high + 9.0, 0.5), (high + 21.0, 0.0)])
     return p
 
 

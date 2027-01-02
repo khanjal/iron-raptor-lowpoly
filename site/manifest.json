@@ -16737,11 +16737,10 @@
    "tags": [
     "1960s",
     "as-built",
-    "balconies",
+    "bays",
     "building",
     "chicago",
     "city",
-    "corncob",
     "exterior",
     "flats",
     "home",
@@ -16756,11 +16755,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 4896,
+   "triangles": 1246,
    "size": [
-    38.688,
-    179.3,
-    38.688
+    37.946,
+    153.8,
+    37.946
    ],
    "glb": "models/GB_RoundTower_01.glb",
    "thumb": "thumbs/GB_RoundTower_01.png",
@@ -17249,7 +17248,7 @@
   },
   {
    "id": "GB_BracedTower_01",
-   "name": "Black tower with crossed bracing",
+   "name": "Black tower with pointed bracing",
    "type": "building/chicago/tower",
    "tags": [
     "1960s",
@@ -17272,11 +17271,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 2478,
+   "triangles": 2314,
    "size": [
-    82.062,
-    456.7,
-    51.568
+    71.266,
+    360.7,
+    51.269
    ],
    "glb": "models/GB_BracedTower_01.glb",
    "thumb": "thumbs/GB_BracedTower_01.png",
@@ -17342,10 +17341,10 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 3944,
+   "triangles": 3414,
    "size": [
     69.2,
-    524.57,
+    484.21,
     69.2
    ],
    "glb": "models/GB_BundledTower_01.glb",
@@ -42590,7 +42589,6 @@
     "building",
     "city",
     "exterior",
-    "flatiron",
     "gray",
     "grey",
     "landmark",
@@ -42606,11 +42604,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 2564,
+   "triangles": 2520,
    "size": [
-    31.267,
-    89.0,
-    60.7
+    28.758,
+    86.8,
+    54.837
    ],
    "glb": "models/GB_FlatironOffice_01.glb",
    "thumb": "thumbs/GB_FlatironOffice_01.png",
@@ -43123,7 +43121,7 @@
   },
   {
    "id": "GB_ArtDecoGiant_01",
-   "name": "Giant stone tower with silver mast",
+   "name": "Giant stone tower with copper roof",
    "type": "building/new-york/tower",
    "tags": [
     "1930s",
@@ -43138,7 +43136,6 @@
     "midtown",
     "new",
     "new-york",
-    "observation",
     "shell",
     "skyscraper",
     "tallest",
@@ -43148,10 +43145,10 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 3462,
+   "triangles": 3002,
    "size": [
     130.0,
-    443.2,
+    371.0,
     57.8
    ],
    "glb": "models/GB_ArtDecoGiant_01.glb",
@@ -43206,14 +43203,12 @@
    "type": "building/new-york/tower",
    "tags": [
     "1930s",
-    "arches",
     "art-deco",
     "as-built",
     "building",
     "chrome",
     "city",
     "cream",
-    "eagles",
     "exterior",
     "gray",
     "grey",
@@ -43223,15 +43218,16 @@
     "new-york",
     "shell",
     "skyscraper",
+    "steps",
     "tan",
     "usa"
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 3486,
+   "triangles": 2868,
    "size": [
     61.8,
-    319.0,
+    302.0,
     57.25
    ],
    "glb": "models/GB_ArtDecoSpire_01.glb",

@@ -51,7 +51,7 @@ NEW_YORK_SQUARES = (                                                   # after r
     ("GB_GlobeTower_01", "Stepped tower with clock and globe", "office", "times-square 1920s setback clock globe theater skyscraper", "laminate", ("Brown", "Cream", "Gray")),
     ("GB_AtriumHotel_01", "Concrete hotel with bridge-like top", "hotel", "times-square 1980s atrium skyscraper screen", "concrete", ("White", "Tan")),
     ("GB_ProwTower_01", "Blue glass tower with spire", "tower", "times-square 1990s office skyscraper bow", "fabric_blue", ("Gray", "Dark")),
-    ("GB_FlatironOffice_01", "Three-cornered office building", "office", "flatiron triangle wedge 1900s madison-square", "stucco", ("White", "Gray", "Tan")),
+    ("GB_FlatironOffice_01", "Three-cornered office building", "office", "triangle wedge 1900s madison-square", "stucco", ("White", "Gray", "Tan")),
     ("GB_MarbleClockTower_01", "Marble clock tower", "office", "1900s campanile clock skyscraper madison-square lantern", "porcelain", ("Cream", "Gray")),
     ("GB_SteppedBlock_01", "Massive stepped stone block", "office", "1930s art-deco setback madison-square limestone", "linen", ("White", "Gray", "Tan")),
     ("GB_WideAvenueBlock_01", "Wide avenue office block", "office", "1900s madison-square cornice arches water-tower", "laminate", ("White", "Tan", "Gray")),
@@ -64,8 +64,8 @@ NEW_YORK_PARK = (                                                      # the sam
     ("GB_TwinGlassTowers_01", "Twin glass towers on one base", "tower", "columbus-circle 2000s office skyscraper curved", "office_dark", ("Gray", "White")),
     ("GB_WhiteSteppedTower_01", "White stepped office tower", "office", "east-river wall-street 1930s setback wedding-cake skyscraper", "porcelain", ("Cream", "Gray", "Tan")),
     ("GB_CountingHouses_01", "Row of brick counting houses", "office", "seaport 1810s merchants shops row", "brick", ("Brown", "Tan", "Gray")),
-    ("GB_ArtDecoGiant_01", "Giant stone tower with silver mast", "tower", "midtown 1930s art-deco skyscraper tallest observation", "linen", ("White", "Gray", "Tan")),
-    ("GB_ArtDecoSpire_01", "Steel-crowned tower with needle", "tower", "midtown 1930s art-deco skyscraper chrome arches eagles", "enamel_white", ("Cream", "Gray", "Tan")),
+    ("GB_ArtDecoGiant_01", "Giant stone tower with copper roof", "tower", "midtown 1930s art-deco skyscraper tallest", "linen", ("White", "Gray", "Tan")),
+    ("GB_ArtDecoSpire_01", "Steel-crowned tower with needle", "tower", "midtown 1930s art-deco skyscraper chrome steps", "enamel_white", ("Cream", "Gray", "Tan")),
     ("GB_FacetedTower_01", "Faceted glass tower with spire", "tower", "midtown 2000s office skyscraper crystal", "siding_blue", ("Gray", "White", "Dark")),
 )
 SAN_FRANCISCO = (
@@ -87,9 +87,9 @@ LAS_VEGAS = (
 CHICAGO = (
     ("GB_ChicagoOffice_01", "Early office block with wide windows", "office", "1890s chicago-school skyscraper cornice water-tower", "fabric_brown", ("Red", "Tan", "Gray")),
     ("GB_TerracottaOffice_01", "White-tiled office tower with bays", "office", "1890s chicago-school skyscraper terracotta bay-window", "enamel_white", ("Cream", "Gray")),
-    ("GB_RoundTower_01", "Round river tower over parking", "apartments", "1960s corncob round balconies parking flats skyscraper home", "concrete", ("White", "Tan")),
+    ("GB_RoundTower_01", "Round river tower over parking", "apartments", "1960s round bays parking flats skyscraper home", "concrete", ("White", "Tan")),
     ("GB_BundledTower_01", "Black tower of nine tubes", "tower", "1970s tallest office skyscraper antenna setback", "office_dark", ("Gray", "Bronze")),
-    ("GB_BracedTower_01", "Black tower with crossed bracing", "tower", "1960s tapered office skyscraper antenna bracing", "metal_dark", ("Gray", "Bronze")),
+    ("GB_BracedTower_01", "Black tower with pointed bracing", "tower", "1960s tapered office skyscraper antenna bracing", "metal_dark", ("Gray", "Bronze")),
     ("GB_ClockTowerOffice_01", "White office building with clock tower", "office", "1920s terracotta clock river skyscraper", "enamel_white", ("Cream", "Gray")),
     ("GB_GreystoneFlats_01", "Greystone of three flats", "apartments", "three-flat stoop bay-window back-porch home", "stucco", ("Gray", "Cream")),
     ("GB_TurretFlats_01", "Corner flats with turret and shop", "apartments", "store turret back-porch brick home", "brick", ("Brown", "Tan", "Gray")),
