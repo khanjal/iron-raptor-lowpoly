@@ -14765,7 +14765,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Wood",
+     "part": "Board",
      "swatch": 1,
      "hex": "#6B4A2E"
     }
@@ -15849,7 +15849,7 @@
      "hex": "#3F7D3A"
     },
     {
-     "part": "Wood",
+     "part": "Rails and legs",
      "swatch": 1,
      "hex": "#6B4A2E"
     }
