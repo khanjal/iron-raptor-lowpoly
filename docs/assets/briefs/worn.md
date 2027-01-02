@@ -1,6 +1,6 @@
 # Worn accessories (`GW_`)
 
-162 things a person wears over their clothes: hats, headphones, glasses, neckwear, pins, things for the back and the wrist. Each is one static model that a game hangs on a bone of any of the people; no rig and no clips. Scripts: `art/scripts/worn_hats.py`, `worn_head.py`, `worn_body.py`, `worn_fifties.py`, `worn_future.py`, `worn_playful.py`, `worn_everyday.py`, `worn_explorer.py` and `worn_jewelry.py`, with shared shapes in `worn_lib.py` and the fitted ones in `worn_forms.py`. Own designs, no brands. Sizes are typical ones of the real things, scaled to the people's heads, which are larger than life (the room in a hat is 0.28 x 0.32 m, against about 0.16 x 0.20 m for a real head).
+185 things a person wears over their clothes: hats, headphones, earrings, glasses, neckwear, pins, things for the back and the wrist. Each is one static model that a game hangs on a bone of any of the people; no rig and no clips. Scripts: `art/scripts/worn_hats.py`, `worn_head.py`, `worn_body.py`, `worn_fifties.py`, `worn_future.py`, `worn_playful.py`, `worn_everyday.py`, `worn_explorer.py`, `worn_jewelry.py`, `worn_earrings.py` and `worn_party.py`, with shared shapes in `worn_lib.py` and the fitted ones in `worn_forms.py`. Own designs, no brands. Sizes are typical ones of the real things, scaled to the people's heads, which are larger than life (the room in a hat is 0.28 x 0.32 m, against about 0.16 x 0.20 m for a real head).
 
 ## Where they go
 
@@ -10,7 +10,7 @@ On the wardrobe bodies (`GP_Wardrobe_*`, `site/wardrobe.json`) the place depends
 
 | Points | Look under |
 | --- | --- |
-| `hat`, `brow`, `ears`, `top` | the hair style that shows (`Hair_*`), or `Body` without one |
+| `hat`, `brow`, `ears`, `top`, `lobes` | the hair style that shows (`Hair_*`), or `Body` without one |
 | `face` | `Body` |
 | `neck` | the top (`Top_*`), with a jacket on too: its collar is the one that shows |
 | `hang`, `chest`, `back`, `wrist` | the jacket (`Outer_*`), or the top without one |
@@ -23,6 +23,7 @@ A top is always looked up by its own mesh, never by its `_Under` one. When the h
 | `brow` | as `hat`, for what is open at the top | Head | the head at the hat's line only; hair above it stays outside |
 | `ears` | middle of the head between the ears | Head | the band passes over the hair |
 | `top` | as `ears`, moved so that a hair band lies on the hair | Head | the hair's top and sides |
+| `lobes` | middle of the head between the earlobes | Head | the distance between the outer faces of the lobes, or of the hair that covers them |
 | `face` | on the skin between the eyes | Head | the distance between the eyes |
 | `neck` | middle of the neck where the collar lies | spine_03 | the collar |
 | `hang` | the same, turned to lie on the chest | spine_03 | the strands lie on the chest |
@@ -204,3 +205,42 @@ Twenty-one small pieces (`worn_jewelry.py`), at the same wear points and with th
 | FriendshipBracelet | wrist | a woven band whose colors run to a point, its ends tied in a knot |
 
 The dials: twelve is away from the wearer, three towards the hand.
+
+## Earrings (2027-01-02)
+
+Twelve pairs (`worn_earrings.py`) at a wear point of their own, `lobes`: headphones move out with the hair, an earring may not. The people share one ear, scaled with the head, so the point is measured at one place on it, .009 over its lowest point, for all sixteen bodies that have room for earrings (not GP_Grandparent_01). Where hair covers the ear, the pair lies on the hair: hidden under it, someone who picks a pair would see nothing. The pair is then up to a fifth larger, as the scale is what moves it outwards. A robot wears them under its ear discs. The outer face of a lobe is at x = `LOBE_X` in `worn_forms.py`; the model's post goes 10 mm into it. Made about half larger than life, like the ears.
+
+| Item | Size, without the post | What makes it that one |
+| --- | --- | --- |
+| HoopEarrings | ring 60 mm | the plane of the hoop runs front to back, its front a little outwards, so it is clear of the jaw and of long hair |
+| PearlEarrings | 20 mm | a pearl in a flared cup |
+| DropEarrings | 52 mm long | a clear stone over a drop with facets, light and dark in turn |
+| StarEarrings | 58 mm long | a small star on the lobe, a large one on three links |
+| FeatherEarrings | 92 mm long | a long and a short feather with dark tips under a red bead |
+| ClipEarrings | 33 mm | the 1950s: domed enamel in a fluted rim with six dots, a clip round the lobe and no post |
+| TasselEarrings | 64 mm long | a fluted tassel, tied under a cap |
+| LightEarrings | 66 mm long | three panes of light in a dark frame with a point, a lit stud |
+| CherryEarrings | 54 mm long | two cherries on stalks of two lengths, a leaf |
+| SunMoonEarrings | 54 mm long | a sun on the left ear; on the right a crescent with a star in it |
+| DiceEarrings | cube 20 mm | dots in the surface, two opposite sides make seven, the chain in the middle of the one |
+| DaisyEarrings | 37 mm | ten petals in two layers, a domed middle |
+
+## For a party (2027-01-02)
+
+Eleven pieces (`worn_party.py`) at the same wear points and with the same limits, sizes by eye.
+
+| Item | Point | What makes it that one |
+| --- | --- | --- |
+| Fascinator | top | a round hat of 16 cm worn to one side on a thin band, a ribbon and a curled feather, stiff net over the brow |
+| HairFlower | top | a hibiscus over the left ear: five cupped petals, a long pistil with five dots |
+| ButterflyClips | top | four clips of the nineties, each on its own, on the sides where hair of every kind is as wide as a hair band |
+| DuckBill | face | the upper half broad and flat with two nostrils, the lower one shorter |
+| CarrotNose | face | a snowman's: a little crooked, with short lines across in the surface |
+| PigSnout | face | flared towards a flat front, nostrils in the surface |
+| Ruff | neck | 26 deep folds, a band round the neck |
+| Corsage | wrist | a rose of two rings of petals and a bud, two more buds, two tails of ribbon hanging from the band |
+| WindUpKey | back | a key with two rings on a shaft with a collar, a round plate on the back, no straps |
+| FoamSwords | back | two toy swords crossed, points down, each in a loop on a belt plate |
+| SlothPack | back | a bag in the shape of a sloth whose arms are the straps; the dark patches round its eyes slope down |
+
+Left out: a sweatband for the wrist. Anything wider than a watch strap disappears in the sleeve at one end and in the hand at the other.

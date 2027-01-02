@@ -14,6 +14,7 @@ HEAD_ROOM = ((0.0, 1.0), (.050, 1.0), (.080, .955), (.105, .85), (.125, .66), (.
 
 EAR_X = .118                                 # the inner face of an ear pad, from the middle of the head
 BAND_X, BAND_Z, BAND_BOX = .136, .206, 3.0   # the room under a headband: half width at the ears, height over them
+LOBE_X = .1203                               # the outer face of an earlobe, from the middle of the head
 
 NECK_Y = .050                                # the front of a collar, from the middle of the neck
 # a lanyard's left strand, from the nape round the neck and down the chest; the two strands meet at the clip

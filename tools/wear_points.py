@@ -29,13 +29,15 @@ from tests import glbrig
 TABLE = ROOT / "art" / "data" / "wear_points.json"
 WARDROBE, CLOSET = ROOT / "art" / "data" / "wear_points_wardrobe.json", ROOT / "site" / "wardrobe.json"
 HAIR, NECK, OVER = ("hat", "brow", "ears", "top"), ("neck",), ("hang", "chest", "back", "wrist")
+SKIN = ("face", "lobes")                       # on the bare head
 NO_HAT = ("hat", "brow", "ears", "top")               # of a body whose own hat is part of it
 # the bodies, and the points each one has no room for
 BODIES = {"GP_FbiAgentF_01": (), "GP_FbiAgent_01": (), "GP_Mib_01": ("face",), "GP_Worker_01": NO_HAT, "GP_Waitress_01": (), "GP_Deputy_01": (), "GP_FarmerSpouse_01": (),
-          "GP_Sheriff_01": NO_HAT, "GP_Farmer_01": NO_HAT, "GP_Grandparent_01": (*NO_HAT, "face")}
+          "GP_Sheriff_01": NO_HAT, "GP_Farmer_01": NO_HAT, "GP_Grandparent_01": (*NO_HAT, "face", "lobes")}
 # the robots, and the mesh of each that counts: what stands up from the crown comes off under a hat
 ROBOTS = {name: name for name in catalog_robots.ROBOTS.values()}
 HAT, EAR, EYE = .226, .140, .148              # heights over the chin in the people kit's head (kit_body.py), which every body's head is a scaling of
+LOBE, LOBE_BACK = .117, .024                  # an earlobe's middle: over the chin, and behind the head bone
 HEAD_BONE = .0076                             # and its head bone's height over the chin
 TORSO = ("pelvis", "spine_01", "spine_02", "spine_03", "neck_01", "clavicle_l", "clavicle_r")
 FREE = .05                                     # a hair band's ends are this far over its point
@@ -194,6 +196,11 @@ class Head:
         _gap, height, scale = best
         return spot("Head", (0, height, ears[2]), scale)
 
+    def lobes(self):
+        """Between the earlobes. The size puts an earring on the lobe's outer face, or on the hair that covers it."""
+        height, depth = self.chin + LOBE * self.unit, self.body.rest["Head"][2] - LOBE_BACK * self.unit
+        return spot("Head", (0, height, depth), ray(self.skin, np.array((0.0, height, depth)), (1, 0, 0)) / forms.LOBE_X)
+
     def face(self):
         """On the skin between the eyes, or as far forward as a robot's lamps."""
         height = self.eye[1]
@@ -318,11 +325,11 @@ def reference(name):
 def points_of(body, wanted):
     """The rows of a BodyMesh for the wanted points, in the order they are asked for."""
     head, trunk = Head(body), Trunk(body) if set(wanted) & {*NECK, *OVER} else None
-    return {point: getattr(head if point in (*HAIR, "face") else trunk, point)() for point in wanted}
+    return {point: getattr(head if point in (*HAIR, *SKIN) else trunk, point)() for point in wanted}
 
 
 def whole_table():
-    every = (*HAIR, "face", *NECK, *OVER)
+    every = (*HAIR, *SKIN, *NECK, *OVER)
     people = {name: points_of(BodyMesh(name), [p for p in every if p not in without]) for name, without in BODIES.items()}
     return people | {name: points_of(BodyMesh(name, [mesh]), every) for name, mesh in ROBOTS.items()}
 
@@ -333,11 +340,11 @@ def closet_of(name):
     bare = closet["body"]["mesh"]
     tops = [g for g in closet["garments"] if g["slot"] == "Top" and "Outer" not in g.get("without", ())]
     ties = [g["mesh"] for g in closet["garments"] if g["slot"] == "Tie"]
-    rows = {bare: points_of(BodyMesh(name, [bare]), (*HAIR, "face"))}
+    rows = {bare: points_of(BodyMesh(name, [bare]), (*HAIR, *SKIN))}
     for garment in closet["garments"]:
         slot, mesh = garment["slot"], garment["mesh"]
         if slot == "Hair":
-            rows[mesh] = points_of(BodyMesh(name, [bare, mesh]), HAIR)
+            rows[mesh] = points_of(BodyMesh(name, [bare, mesh]), (*HAIR, "lobes"))
         elif slot == "Top":
             rows[mesh] = points_of(BodyMesh(name, [bare, mesh]), (*NECK, *OVER))
             if "Tie" not in garment.get("without", ()):
