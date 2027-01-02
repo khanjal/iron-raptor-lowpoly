@@ -87705,6 +87705,108 @@
     }
    },
    "slots": {}
+  },
+  "GD_Kinara_01": {
+   "parts": {
+    "Flames": {
+     "kind": "lamp",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "limit": 0,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Flames": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.2
+     ],
+     "colour": "warm",
+     "range": 1.2,
+     "intensity": 0.05,
+     "flicker": true,
+     "when": "on",
+     "shape": "point",
+     "part": "Flames",
+     "shine": 1.0
+    }
+   }
+  },
+  "GD_Diya_01": {
+   "parts": {
+    "Flames": {
+     "kind": "lamp",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      -0.053,
+      0.03
+     ],
+     "limit": 0,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Flames": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.053,
+      0.045
+     ],
+     "colour": "warm",
+     "range": 1.2,
+     "intensity": 0.05,
+     "flicker": true,
+     "when": "on",
+     "shape": "point",
+     "part": "Flames",
+     "shine": 1.0
+    }
+   }
+  },
+  "GD_Fanous_01": {
+   "parts": {
+    "Glass": {
+     "kind": "lamp",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "limit": 0,
+     "rest": 0.0
+    }
+   },
+   "slots": {},
+   "emitters": {
+    "Light_Glass": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.12
+     ],
+     "colour": "warm",
+     "range": 1.6,
+     "intensity": 0.08,
+     "flicker": true,
+     "when": "on",
+     "shape": "point",
+     "part": "Glass",
+     "shine": 1.0
+    }
+   }
   }
  }
 }

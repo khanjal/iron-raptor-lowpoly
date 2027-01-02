@@ -1223,3 +1223,7 @@ Twelve street pieces for 30 m and more, at most 500 triangles each (`art/scripts
 Two ways to save triangles: a bus or a phone box is panelled in one plane, each color ending where the next begins, with one plate behind it against hairlines (`panelled`); the lattices are three-sided bars without ends (`bar`), whose ends are inside what they meet.
 
 Checked with `tests/test_streets_abroad.py` (sizes, which way they face, doors on the side of the city, holes, flicker, loose parts) and the vehicle, street and color tests, and looked at from all sides and in a street of each city in three.js. **Not checked:** in the game, at night, FBX, or another engine. The hour marks and hands of the clock lie 6 to 18 cm off the dial, so that they do not flicker from far off; from close beside the tower that shows.
+
+## Holidays around the world (2027-01-02)
+
+Ten models for holidays the set had nothing for (`art/scripts/holiday_world.py`, `tools/catalog_holiday_world.py`, brief `docs/assets/briefs/holiday.md`, "Around the world"): a kinara, a diya, a Ramadan lantern, a dreidel, a sugar skull, a tangerine tree, sprouted wheat for Nowruz, a mooncake, a gingerbread person and a candy cane; the site goes to 2,302. Most sizes are typical ones from memory; the brief says which were looked up. **Not checked:** on a phone, in a game engine other than three.js, or by someone who keeps these holidays.
