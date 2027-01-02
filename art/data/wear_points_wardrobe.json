@@ -5,73 +5,85 @@
       "brow": {"bone": "Head", "position": [0.0, 1.7039, -0.0003], "scale": 0.834, "turn": [0.0, 0.0, 0.0, 1.0]},
       "ears": {"bone": "Head", "position": [0.0, 1.6099, -0.0171], "scale": 0.951, "turn": [0.0, 0.0, 0.0, 1.0]},
       "top": {"bone": "Head", "position": [0.0, 1.5899, -0.0171], "scale": 0.88, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "face": {"bone": "Head", "position": [0.0, 1.6186, 0.1257], "scale": 0.995, "turn": [0.0, 0.0, 0.0, 1.0]}
+      "face": {"bone": "Head", "position": [0.0, 1.6186, 0.1257], "scale": 0.995, "turn": [0.0, 0.0, 0.0, 1.0]},
+      "lobes": {"bone": "Head", "position": [0.0, 1.5847, -0.0215], "scale": 0.993, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Hair_Short": {
       "hat": {"bone": "Head", "position": [0.0, 1.7039, -0.003], "scale": 0.93, "turn": [0.0, 0.0, 0.0, 1.0]},
       "brow": {"bone": "Head", "position": [0.0, 1.7039, -0.0077], "scale": 0.94, "turn": [0.0, 0.0, 0.0, 1.0]},
       "ears": {"bone": "Head", "position": [0.0, 1.6099, -0.0171], "scale": 0.992, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "top": {"bone": "Head", "position": [0.0, 1.6039, -0.0171], "scale": 0.98, "turn": [0.0, 0.0, 0.0, 1.0]}
+      "top": {"bone": "Head", "position": [0.0, 1.6039, -0.0171], "scale": 0.98, "turn": [0.0, 0.0, 0.0, 1.0]},
+      "lobes": {"bone": "Head", "position": [0.0, 1.5847, -0.0215], "scale": 0.993, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Hair_SidePart": {
       "hat": {"bone": "Head", "position": [0.0, 1.7039, 0.021], "scale": 0.984, "turn": [0.0, 0.0, 0.0, 1.0]},
       "brow": {"bone": "Head", "position": [0.0, 1.7039, 0.0096], "scale": 1.023, "turn": [0.0, 0.0, 0.0, 1.0]},
       "ears": {"bone": "Head", "position": [0.0, 1.6099, -0.0171], "scale": 0.982, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "top": {"bone": "Head", "position": [0.0, 1.6139, -0.0171], "scale": 0.93, "turn": [0.0, 0.0, 0.0, 1.0]}
+      "top": {"bone": "Head", "position": [0.0, 1.6139, -0.0171], "scale": 0.93, "turn": [0.0, 0.0, 0.0, 1.0]},
+      "lobes": {"bone": "Head", "position": [0.0, 1.5847, -0.0215], "scale": 0.993, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Hair_SweptBack": {
       "hat": {"bone": "Head", "position": [0.0, 1.7039, 0.018], "scale": 0.964, "turn": [0.0, 0.0, 0.0, 1.0]},
       "brow": {"bone": "Head", "position": [0.0, 1.7039, -0.0072], "scale": 1.048, "turn": [0.0, 0.0, 0.0, 1.0]},
       "ears": {"bone": "Head", "position": [0.0, 1.6099, -0.0171], "scale": 0.976, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "top": {"bone": "Head", "position": [0.0, 1.5939, -0.0171], "scale": 0.97, "turn": [0.0, 0.0, 0.0, 1.0]}
+      "top": {"bone": "Head", "position": [0.0, 1.5939, -0.0171], "scale": 0.97, "turn": [0.0, 0.0, 0.0, 1.0]},
+      "lobes": {"bone": "Head", "position": [0.0, 1.5847, -0.0215], "scale": 0.993, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Hair_BuzzCut": {
       "hat": {"bone": "Head", "position": [0.0, 1.7039, -0.006], "scale": 0.833, "turn": [0.0, 0.0, 0.0, 1.0]},
       "brow": {"bone": "Head", "position": [0.0, 1.7039, -0.003], "scale": 0.838, "turn": [0.0, 0.0, 0.0, 1.0]},
       "ears": {"bone": "Head", "position": [0.0, 1.6099, -0.0171], "scale": 0.951, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "top": {"bone": "Head", "position": [0.0, 1.5999, -0.0171], "scale": 0.88, "turn": [0.0, 0.0, 0.0, 1.0]}
+      "top": {"bone": "Head", "position": [0.0, 1.5999, -0.0171], "scale": 0.88, "turn": [0.0, 0.0, 0.0, 1.0]},
+      "lobes": {"bone": "Head", "position": [0.0, 1.5847, -0.0215], "scale": 0.993, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Hair_Curls": {
       "hat": {"bone": "Head", "position": [0.0, 1.7039, -0.006], "scale": 1.078, "turn": [0.0, 0.0, 0.0, 1.0]},
       "brow": {"bone": "Head", "position": [0.0, 1.7039, -0.0109], "scale": 1.097, "turn": [0.0, 0.0, 0.0, 1.0]},
       "ears": {"bone": "Head", "position": [0.0, 1.6099, -0.0171], "scale": 1.126, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "top": {"bone": "Head", "position": [0.0, 1.6139, -0.0171], "scale": 1.06, "turn": [0.0, 0.0, 0.0, 1.0]}
+      "top": {"bone": "Head", "position": [0.0, 1.6139, -0.0171], "scale": 1.06, "turn": [0.0, 0.0, 0.0, 1.0]},
+      "lobes": {"bone": "Head", "position": [0.0, 1.5847, -0.0215], "scale": 0.993, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Hair_Shag": {
       "hat": {"bone": "Head", "position": [0.0, 1.7039, -0.006], "scale": 1.017, "turn": [0.0, 0.0, 0.0, 1.0]},
       "brow": {"bone": "Head", "position": [0.0, 1.7039, -0.0046], "scale": 1.019, "turn": [0.0, 0.0, 0.0, 1.0]},
       "ears": {"bone": "Head", "position": [0.0, 1.6099, -0.0171], "scale": 1.059, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "top": {"bone": "Head", "position": [0.0, 1.5939, -0.0171], "scale": 1.08, "turn": [0.0, 0.0, 0.0, 1.0]}
+      "top": {"bone": "Head", "position": [0.0, 1.5939, -0.0171], "scale": 1.08, "turn": [0.0, 0.0, 0.0, 1.0]},
+      "lobes": {"bone": "Head", "position": [0.0, 1.5847, -0.0215], "scale": 1.184, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Hair_Thinning": {
       "hat": {"bone": "Head", "position": [0.0, 1.7039, -0.0], "scale": 0.852, "turn": [0.0, 0.0, 0.0, 1.0]},
       "brow": {"bone": "Head", "position": [0.0, 1.7039, -0.0036], "scale": 0.855, "turn": [0.0, 0.0, 0.0, 1.0]},
       "ears": {"bone": "Head", "position": [0.0, 1.6099, -0.0171], "scale": 0.951, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "top": {"bone": "Head", "position": [0.0, 1.5819, -0.0171], "scale": 0.92, "turn": [0.0, 0.0, 0.0, 1.0]}
+      "top": {"bone": "Head", "position": [0.0, 1.5819, -0.0171], "scale": 0.92, "turn": [0.0, 0.0, 0.0, 1.0]},
+      "lobes": {"bone": "Head", "position": [0.0, 1.5847, -0.0215], "scale": 0.993, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Hair_Bob": {
       "hat": {"bone": "Head", "position": [0.0, 1.7039, -0.006], "scale": 1.033, "turn": [0.0, 0.0, 0.0, 1.0]},
       "brow": {"bone": "Head", "position": [0.0, 1.7039, -0.0005], "scale": 1.042, "turn": [0.0, 0.0, 0.0, 1.0]},
       "ears": {"bone": "Head", "position": [0.0, 1.6099, -0.0171], "scale": 1.075, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "top": {"bone": "Head", "position": [0.0, 1.5939, -0.0171], "scale": 1.09, "turn": [0.0, 0.0, 0.0, 1.0]}
+      "top": {"bone": "Head", "position": [0.0, 1.5939, -0.0171], "scale": 1.09, "turn": [0.0, 0.0, 0.0, 1.0]},
+      "lobes": {"bone": "Head", "position": [0.0, 1.5847, -0.0215], "scale": 1.192, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Hair_Long": {
       "hat": {"bone": "Head", "position": [0.0, 1.7039, -0.006], "scale": 1.017, "turn": [0.0, 0.0, 0.0, 1.0]},
       "brow": {"bone": "Head", "position": [0.0, 1.7039, -0.004], "scale": 1.02, "turn": [0.0, 0.0, 0.0, 1.0]},
       "ears": {"bone": "Head", "position": [0.0, 1.6099, -0.0171], "scale": 1.059, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "top": {"bone": "Head", "position": [0.0, 1.5939, -0.0171], "scale": 1.08, "turn": [0.0, 0.0, 0.0, 1.0]}
+      "top": {"bone": "Head", "position": [0.0, 1.5939, -0.0171], "scale": 1.08, "turn": [0.0, 0.0, 0.0, 1.0]},
+      "lobes": {"bone": "Head", "position": [0.0, 1.5847, -0.0215], "scale": 1.174, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Hair_Ponytail": {
       "hat": {"bone": "Head", "position": [0.0, 1.7039, -0.024], "scale": 0.972, "turn": [0.0, 0.0, 0.0, 1.0]},
       "brow": {"bone": "Head", "position": [0.0, 1.7039, -0.0254], "scale": 0.976, "turn": [0.0, 0.0, 0.0, 1.0]},
       "ears": {"bone": "Head", "position": [0.0, 1.6099, -0.0171], "scale": 0.976, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "top": {"bone": "Head", "position": [0.0, 1.5939, -0.0171], "scale": 0.97, "turn": [0.0, 0.0, 0.0, 1.0]}
+      "top": {"bone": "Head", "position": [0.0, 1.5939, -0.0171], "scale": 0.97, "turn": [0.0, 0.0, 0.0, 1.0]},
+      "lobes": {"bone": "Head", "position": [0.0, 1.5847, -0.0215], "scale": 0.993, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Hair_Braid": {
       "hat": {"bone": "Head", "position": [0.0, 1.7039, -0.009], "scale": 0.985, "turn": [0.0, 0.0, 0.0, 1.0]},
       "brow": {"bone": "Head", "position": [0.0, 1.7039, -0.0039], "scale": 0.99, "turn": [0.0, 0.0, 0.0, 1.0]},
       "ears": {"bone": "Head", "position": [0.0, 1.6099, -0.0171], "scale": 1.025, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "top": {"bone": "Head", "position": [0.0, 1.5939, -0.0171], "scale": 1.04, "turn": [0.0, 0.0, 0.0, 1.0]}
+      "top": {"bone": "Head", "position": [0.0, 1.5939, -0.0171], "scale": 1.04, "turn": [0.0, 0.0, 0.0, 1.0]},
+      "lobes": {"bone": "Head", "position": [0.0, 1.5847, -0.0215], "scale": 0.993, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Top_DressShirt": {
       "neck": {"bone": "spine_03", "position": [0.0, 1.4303, 0.0101], "scale": 0.958, "turn": [0.0, 0.0, 0.0, 1.0]},
@@ -261,73 +273,85 @@
       "brow": {"bone": "Head", "position": [0.0, 1.6099, -0.0003], "scale": 0.755, "turn": [0.0, 0.0, 0.0, 1.0]},
       "ears": {"bone": "Head", "position": [0.0, 1.5217, -0.016], "scale": 0.861, "turn": [0.0, 0.0, 0.0, 1.0]},
       "top": {"bone": "Head", "position": [0.0, 1.5037, -0.016], "scale": 0.82, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "face": {"bone": "Head", "position": [0.0, 1.5299, 0.1167], "scale": 0.897, "turn": [0.0, 0.0, 0.0, 1.0]}
+      "face": {"bone": "Head", "position": [0.0, 1.5299, 0.1167], "scale": 0.897, "turn": [0.0, 0.0, 0.0, 1.0]},
+      "lobes": {"bone": "Head", "position": [0.0, 1.4981, -0.0201], "scale": 0.897, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Hair_Short": {
       "hat": {"bone": "Head", "position": [0.0, 1.6099, -0.003], "scale": 0.852, "turn": [0.0, 0.0, 0.0, 1.0]},
       "brow": {"bone": "Head", "position": [0.0, 1.6099, -0.0068], "scale": 0.851, "turn": [0.0, 0.0, 0.0, 1.0]},
       "ears": {"bone": "Head", "position": [0.0, 1.5217, -0.016], "scale": 0.936, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "top": {"bone": "Head", "position": [0.0, 1.5157, -0.016], "scale": 0.91, "turn": [0.0, 0.0, 0.0, 1.0]}
+      "top": {"bone": "Head", "position": [0.0, 1.5157, -0.016], "scale": 0.91, "turn": [0.0, 0.0, 0.0, 1.0]},
+      "lobes": {"bone": "Head", "position": [0.0, 1.4981, -0.0201], "scale": 0.897, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Hair_SidePart": {
       "hat": {"bone": "Head", "position": [0.0, 1.6099, 0.018], "scale": 0.91, "turn": [0.0, 0.0, 0.0, 1.0]},
       "brow": {"bone": "Head", "position": [0.0, 1.6099, 0.0091], "scale": 0.936, "turn": [0.0, 0.0, 0.0, 1.0]},
       "ears": {"bone": "Head", "position": [0.0, 1.5217, -0.016], "scale": 0.921, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "top": {"bone": "Head", "position": [0.0, 1.5337, -0.016], "scale": 0.83, "turn": [0.0, 0.0, 0.0, 1.0]}
+      "top": {"bone": "Head", "position": [0.0, 1.5337, -0.016], "scale": 0.83, "turn": [0.0, 0.0, 0.0, 1.0]},
+      "lobes": {"bone": "Head", "position": [0.0, 1.4981, -0.0201], "scale": 0.897, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Hair_SweptBack": {
       "hat": {"bone": "Head", "position": [0.0, 1.6099, 0.015], "scale": 0.888, "turn": [0.0, 0.0, 0.0, 1.0]},
       "brow": {"bone": "Head", "position": [0.0, 1.6099, -0.0069], "scale": 0.959, "turn": [0.0, 0.0, 0.0, 1.0]},
       "ears": {"bone": "Head", "position": [0.0, 1.5217, -0.016], "scale": 0.891, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "top": {"bone": "Head", "position": [0.0, 1.5197, -0.016], "scale": 0.85, "turn": [0.0, 0.0, 0.0, 1.0]}
+      "top": {"bone": "Head", "position": [0.0, 1.5197, -0.016], "scale": 0.85, "turn": [0.0, 0.0, 0.0, 1.0]},
+      "lobes": {"bone": "Head", "position": [0.0, 1.4981, -0.0201], "scale": 0.897, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Hair_BuzzCut": {
       "hat": {"bone": "Head", "position": [0.0, 1.6099, -0.003], "scale": 0.765, "turn": [0.0, 0.0, 0.0, 1.0]},
       "brow": {"bone": "Head", "position": [0.0, 1.6099, -0.0028], "scale": 0.766, "turn": [0.0, 0.0, 0.0, 1.0]},
       "ears": {"bone": "Head", "position": [0.0, 1.5217, -0.016], "scale": 0.861, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "top": {"bone": "Head", "position": [0.0, 1.5157, -0.016], "scale": 0.81, "turn": [0.0, 0.0, 0.0, 1.0]}
+      "top": {"bone": "Head", "position": [0.0, 1.5157, -0.016], "scale": 0.81, "turn": [0.0, 0.0, 0.0, 1.0]},
+      "lobes": {"bone": "Head", "position": [0.0, 1.4981, -0.0201], "scale": 0.897, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Hair_Curls": {
       "hat": {"bone": "Head", "position": [0.0, 1.6099, -0.006], "scale": 0.989, "turn": [0.0, 0.0, 0.0, 1.0]},
       "brow": {"bone": "Head", "position": [0.0, 1.6099, -0.0099], "scale": 1.005, "turn": [0.0, 0.0, 0.0, 1.0]},
       "ears": {"bone": "Head", "position": [0.0, 1.5217, -0.016], "scale": 1.045, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "top": {"bone": "Head", "position": [0.0, 1.5357, -0.016], "scale": 0.94, "turn": [0.0, 0.0, 0.0, 1.0]}
+      "top": {"bone": "Head", "position": [0.0, 1.5357, -0.016], "scale": 0.94, "turn": [0.0, 0.0, 0.0, 1.0]},
+      "lobes": {"bone": "Head", "position": [0.0, 1.4981, -0.0201], "scale": 0.897, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Hair_Shag": {
       "hat": {"bone": "Head", "position": [0.0, 1.6099, -0.009], "scale": 0.926, "turn": [0.0, 0.0, 0.0, 1.0]},
       "brow": {"bone": "Head", "position": [0.0, 1.6099, -0.0044], "scale": 0.935, "turn": [0.0, 0.0, 0.0, 1.0]},
       "ears": {"bone": "Head", "position": [0.0, 1.5217, -0.016], "scale": 0.997, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "top": {"bone": "Head", "position": [0.0, 1.5217, -0.016], "scale": 0.95, "turn": [0.0, 0.0, 0.0, 1.0]}
+      "top": {"bone": "Head", "position": [0.0, 1.5217, -0.016], "scale": 0.95, "turn": [0.0, 0.0, 0.0, 1.0]},
+      "lobes": {"bone": "Head", "position": [0.0, 1.4981, -0.0201], "scale": 1.081, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Hair_Thinning": {
       "hat": {"bone": "Head", "position": [0.0, 1.6099, -0.003], "scale": 0.778, "turn": [0.0, 0.0, 0.0, 1.0]},
       "brow": {"bone": "Head", "position": [0.0, 1.6099, -0.0034], "scale": 0.78, "turn": [0.0, 0.0, 0.0, 1.0]},
       "ears": {"bone": "Head", "position": [0.0, 1.5217, -0.016], "scale": 0.861, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "top": {"bone": "Head", "position": [0.0, 1.4997, -0.016], "scale": 0.84, "turn": [0.0, 0.0, 0.0, 1.0]}
+      "top": {"bone": "Head", "position": [0.0, 1.4997, -0.016], "scale": 0.84, "turn": [0.0, 0.0, 0.0, 1.0]},
+      "lobes": {"bone": "Head", "position": [0.0, 1.4981, -0.0201], "scale": 0.897, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Hair_Bob": {
       "hat": {"bone": "Head", "position": [0.0, 1.6099, -0.009], "scale": 0.941, "turn": [0.0, 0.0, 0.0, 1.0]},
       "brow": {"bone": "Head", "position": [0.0, 1.6099, -0.0005], "scale": 0.957, "turn": [0.0, 0.0, 0.0, 1.0]},
       "ears": {"bone": "Head", "position": [0.0, 1.5217, -0.016], "scale": 1.013, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "top": {"bone": "Head", "position": [0.0, 1.5197, -0.016], "scale": 0.97, "turn": [0.0, 0.0, 0.0, 1.0]}
+      "top": {"bone": "Head", "position": [0.0, 1.5197, -0.016], "scale": 0.97, "turn": [0.0, 0.0, 0.0, 1.0]},
+      "lobes": {"bone": "Head", "position": [0.0, 1.4981, -0.0201], "scale": 1.087, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Hair_Long": {
       "hat": {"bone": "Head", "position": [0.0, 1.6099, -0.009], "scale": 0.926, "turn": [0.0, 0.0, 0.0, 1.0]},
       "brow": {"bone": "Head", "position": [0.0, 1.6099, -0.0042], "scale": 0.935, "turn": [0.0, 0.0, 0.0, 1.0]},
       "ears": {"bone": "Head", "position": [0.0, 1.5217, -0.016], "scale": 0.997, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "top": {"bone": "Head", "position": [0.0, 1.5217, -0.016], "scale": 0.95, "turn": [0.0, 0.0, 0.0, 1.0]}
+      "top": {"bone": "Head", "position": [0.0, 1.5217, -0.016], "scale": 0.95, "turn": [0.0, 0.0, 0.0, 1.0]},
+      "lobes": {"bone": "Head", "position": [0.0, 1.4981, -0.0201], "scale": 1.071, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Hair_Ponytail": {
       "hat": {"bone": "Head", "position": [0.0, 1.6099, -0.024], "scale": 0.906, "turn": [0.0, 0.0, 0.0, 1.0]},
       "brow": {"bone": "Head", "position": [0.0, 1.6099, -0.0243], "scale": 0.902, "turn": [0.0, 0.0, 0.0, 1.0]},
       "ears": {"bone": "Head", "position": [0.0, 1.5217, -0.016], "scale": 0.891, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "top": {"bone": "Head", "position": [0.0, 1.5197, -0.016], "scale": 0.85, "turn": [0.0, 0.0, 0.0, 1.0]}
+      "top": {"bone": "Head", "position": [0.0, 1.5197, -0.016], "scale": 0.85, "turn": [0.0, 0.0, 0.0, 1.0]},
+      "lobes": {"bone": "Head", "position": [0.0, 1.4981, -0.0201], "scale": 0.897, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Hair_Braid": {
       "hat": {"bone": "Head", "position": [0.0, 1.6099, -0.009], "scale": 0.897, "turn": [0.0, 0.0, 0.0, 1.0]},
       "brow": {"bone": "Head", "position": [0.0, 1.6099, -0.0041], "scale": 0.906, "turn": [0.0, 0.0, 0.0, 1.0]},
       "ears": {"bone": "Head", "position": [0.0, 1.5217, -0.016], "scale": 0.967, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "top": {"bone": "Head", "position": [0.0, 1.5117, -0.016], "scale": 0.95, "turn": [0.0, 0.0, 0.0, 1.0]}
+      "top": {"bone": "Head", "position": [0.0, 1.5117, -0.016], "scale": 0.95, "turn": [0.0, 0.0, 0.0, 1.0]},
+      "lobes": {"bone": "Head", "position": [0.0, 1.4981, -0.0201], "scale": 0.897, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Top_DressShirt": {
       "neck": {"bone": "spine_03", "position": [0.0, 1.3552, 0.0068], "scale": 0.77, "turn": [0.0, 0.0, 0.0, 1.0]},
@@ -517,73 +541,85 @@
       "brow": {"bone": "Head", "position": [0.0, 1.7418, -0.0003], "scale": 0.875, "turn": [0.0, 0.0, 0.0, 1.0]},
       "ears": {"bone": "Head", "position": [0.0, 1.6456, -0.0175], "scale": 0.997, "turn": [0.0, 0.0, 0.0, 1.0]},
       "top": {"bone": "Head", "position": [0.0, 1.6176, -0.0175], "scale": 0.94, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "face": {"bone": "Head", "position": [0.0, 1.6546, 0.1292], "scale": 1.047, "turn": [0.0, 0.0, 0.0, 1.0]}
+      "face": {"bone": "Head", "position": [0.0, 1.6546, 0.1292], "scale": 1.047, "turn": [0.0, 0.0, 0.0, 1.0]},
+      "lobes": {"bone": "Head", "position": [0.0, 1.6199, -0.022], "scale": 1.044, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Hair_Short": {
       "hat": {"bone": "Head", "position": [0.0, 1.7418, -0.003], "scale": 0.967, "turn": [0.0, 0.0, 0.0, 1.0]},
       "brow": {"bone": "Head", "position": [0.0, 1.7418, -0.0078], "scale": 0.976, "turn": [0.0, 0.0, 0.0, 1.0]},
       "ears": {"bone": "Head", "position": [0.0, 1.6456, -0.0175], "scale": 1.023, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "top": {"bone": "Head", "position": [0.0, 1.6256, -0.0175], "scale": 1.05, "turn": [0.0, 0.0, 0.0, 1.0]}
+      "top": {"bone": "Head", "position": [0.0, 1.6256, -0.0175], "scale": 1.05, "turn": [0.0, 0.0, 0.0, 1.0]},
+      "lobes": {"bone": "Head", "position": [0.0, 1.6199, -0.022], "scale": 1.044, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Hair_SidePart": {
       "hat": {"bone": "Head", "position": [0.0, 1.7418, 0.024], "scale": 1.019, "turn": [0.0, 0.0, 0.0, 1.0]},
       "brow": {"bone": "Head", "position": [0.0, 1.7418, 0.0099], "scale": 1.065, "turn": [0.0, 0.0, 0.0, 1.0]},
       "ears": {"bone": "Head", "position": [0.0, 1.6456, -0.0175], "scale": 1.004, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "top": {"bone": "Head", "position": [0.0, 1.6476, -0.0175], "scale": 0.96, "turn": [0.0, 0.0, 0.0, 1.0]}
+      "top": {"bone": "Head", "position": [0.0, 1.6476, -0.0175], "scale": 0.96, "turn": [0.0, 0.0, 0.0, 1.0]},
+      "lobes": {"bone": "Head", "position": [0.0, 1.6199, -0.022], "scale": 1.044, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Hair_SweptBack": {
       "hat": {"bone": "Head", "position": [0.0, 1.7418, 0.021], "scale": 0.995, "turn": [0.0, 0.0, 0.0, 1.0]},
       "brow": {"bone": "Head", "position": [0.0, 1.7418, -0.0066], "scale": 1.087, "turn": [0.0, 0.0, 0.0, 1.0]},
       "ears": {"bone": "Head", "position": [0.0, 1.6456, -0.0175], "scale": 0.997, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "top": {"bone": "Head", "position": [0.0, 1.6276, -0.0175], "scale": 1.0, "turn": [0.0, 0.0, 0.0, 1.0]}
+      "top": {"bone": "Head", "position": [0.0, 1.6276, -0.0175], "scale": 1.0, "turn": [0.0, 0.0, 0.0, 1.0]},
+      "lobes": {"bone": "Head", "position": [0.0, 1.6199, -0.022], "scale": 1.044, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Hair_BuzzCut": {
       "hat": {"bone": "Head", "position": [0.0, 1.7418, -0.006], "scale": 0.868, "turn": [0.0, 0.0, 0.0, 1.0]},
       "brow": {"bone": "Head", "position": [0.0, 1.7418, -0.0031], "scale": 0.874, "turn": [0.0, 0.0, 0.0, 1.0]},
       "ears": {"bone": "Head", "position": [0.0, 1.6456, -0.0175], "scale": 0.997, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "top": {"bone": "Head", "position": [0.0, 1.6256, -0.0175], "scale": 0.94, "turn": [0.0, 0.0, 0.0, 1.0]}
+      "top": {"bone": "Head", "position": [0.0, 1.6256, -0.0175], "scale": 0.94, "turn": [0.0, 0.0, 0.0, 1.0]},
+      "lobes": {"bone": "Head", "position": [0.0, 1.6199, -0.022], "scale": 1.044, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Hair_Curls": {
       "hat": {"bone": "Head", "position": [0.0, 1.7418, -0.006], "scale": 1.119, "turn": [0.0, 0.0, 0.0, 1.0]},
       "brow": {"bone": "Head", "position": [0.0, 1.7418, -0.0111], "scale": 1.137, "turn": [0.0, 0.0, 0.0, 1.0]},
       "ears": {"bone": "Head", "position": [0.0, 1.6456, -0.0175], "scale": 1.161, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "top": {"bone": "Head", "position": [0.0, 1.6476, -0.0175], "scale": 1.09, "turn": [0.0, 0.0, 0.0, 1.0]}
+      "top": {"bone": "Head", "position": [0.0, 1.6476, -0.0175], "scale": 1.09, "turn": [0.0, 0.0, 0.0, 1.0]},
+      "lobes": {"bone": "Head", "position": [0.0, 1.6199, -0.022], "scale": 1.044, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Hair_Shag": {
       "hat": {"bone": "Head", "position": [0.0, 1.7418, -0.003], "scale": 1.063, "turn": [0.0, 0.0, 0.0, 1.0]},
       "brow": {"bone": "Head", "position": [0.0, 1.7418, -0.0045], "scale": 1.063, "turn": [0.0, 0.0, 0.0, 1.0]},
       "ears": {"bone": "Head", "position": [0.0, 1.6456, -0.0175], "scale": 1.095, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "top": {"bone": "Head", "position": [0.0, 1.6276, -0.0175], "scale": 1.11, "turn": [0.0, 0.0, 0.0, 1.0]}
+      "top": {"bone": "Head", "position": [0.0, 1.6276, -0.0175], "scale": 1.11, "turn": [0.0, 0.0, 0.0, 1.0]},
+      "lobes": {"bone": "Head", "position": [0.0, 1.6199, -0.022], "scale": 1.235, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Hair_Thinning": {
       "hat": {"bone": "Head", "position": [0.0, 1.7418, -0.0], "scale": 0.888, "turn": [0.0, 0.0, 0.0, 1.0]},
       "brow": {"bone": "Head", "position": [0.0, 1.7418, -0.0037], "scale": 0.893, "turn": [0.0, 0.0, 0.0, 1.0]},
       "ears": {"bone": "Head", "position": [0.0, 1.6456, -0.0175], "scale": 0.997, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "top": {"bone": "Head", "position": [0.0, 1.6076, -0.0175], "scale": 0.98, "turn": [0.0, 0.0, 0.0, 1.0]}
+      "top": {"bone": "Head", "position": [0.0, 1.6076, -0.0175], "scale": 0.98, "turn": [0.0, 0.0, 0.0, 1.0]},
+      "lobes": {"bone": "Head", "position": [0.0, 1.6199, -0.022], "scale": 1.044, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Hair_Bob": {
       "hat": {"bone": "Head", "position": [0.0, 1.7418, -0.003], "scale": 1.079, "turn": [0.0, 0.0, 0.0, 1.0]},
       "brow": {"bone": "Head", "position": [0.0, 1.7418, -0.0005], "scale": 1.082, "turn": [0.0, 0.0, 0.0, 1.0]},
       "ears": {"bone": "Head", "position": [0.0, 1.6456, -0.0175], "scale": 1.109, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "top": {"bone": "Head", "position": [0.0, 1.6216, -0.0175], "scale": 1.15, "turn": [0.0, 0.0, 0.0, 1.0]}
+      "top": {"bone": "Head", "position": [0.0, 1.6216, -0.0175], "scale": 1.15, "turn": [0.0, 0.0, 0.0, 1.0]},
+      "lobes": {"bone": "Head", "position": [0.0, 1.6199, -0.022], "scale": 1.243, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Hair_Long": {
       "hat": {"bone": "Head", "position": [0.0, 1.7418, -0.003], "scale": 1.063, "turn": [0.0, 0.0, 0.0, 1.0]},
       "brow": {"bone": "Head", "position": [0.0, 1.7418, -0.0037], "scale": 1.063, "turn": [0.0, 0.0, 0.0, 1.0]},
       "ears": {"bone": "Head", "position": [0.0, 1.6456, -0.0175], "scale": 1.091, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "top": {"bone": "Head", "position": [0.0, 1.6276, -0.0175], "scale": 1.11, "turn": [0.0, 0.0, 0.0, 1.0]}
+      "top": {"bone": "Head", "position": [0.0, 1.6276, -0.0175], "scale": 1.11, "turn": [0.0, 0.0, 0.0, 1.0]},
+      "lobes": {"bone": "Head", "position": [0.0, 1.6199, -0.022], "scale": 1.225, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Hair_Ponytail": {
       "hat": {"bone": "Head", "position": [0.0, 1.7418, -0.024], "scale": 1.009, "turn": [0.0, 0.0, 0.0, 1.0]},
       "brow": {"bone": "Head", "position": [0.0, 1.7418, -0.0263], "scale": 1.018, "turn": [0.0, 0.0, 0.0, 1.0]},
       "ears": {"bone": "Head", "position": [0.0, 1.6456, -0.0175], "scale": 0.997, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "top": {"bone": "Head", "position": [0.0, 1.6276, -0.0175], "scale": 1.0, "turn": [0.0, 0.0, 0.0, 1.0]}
+      "top": {"bone": "Head", "position": [0.0, 1.6276, -0.0175], "scale": 1.0, "turn": [0.0, 0.0, 0.0, 1.0]},
+      "lobes": {"bone": "Head", "position": [0.0, 1.6199, -0.022], "scale": 1.044, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Hair_Braid": {
       "hat": {"bone": "Head", "position": [0.0, 1.7418, -0.006], "scale": 1.03, "turn": [0.0, 0.0, 0.0, 1.0]},
       "brow": {"bone": "Head", "position": [0.0, 1.7418, -0.0036], "scale": 1.029, "turn": [0.0, 0.0, 0.0, 1.0]},
       "ears": {"bone": "Head", "position": [0.0, 1.6456, -0.0175], "scale": 1.057, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "top": {"bone": "Head", "position": [0.0, 1.6256, -0.0175], "scale": 1.09, "turn": [0.0, 0.0, 0.0, 1.0]}
+      "top": {"bone": "Head", "position": [0.0, 1.6256, -0.0175], "scale": 1.09, "turn": [0.0, 0.0, 0.0, 1.0]},
+      "lobes": {"bone": "Head", "position": [0.0, 1.6199, -0.022], "scale": 1.044, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Top_DressShirt": {
       "neck": {"bone": "spine_03", "position": [0.0, 1.4612, 0.0146], "scale": 1.181, "turn": [0.0, 0.0, 0.0, 1.0]},
@@ -773,73 +809,85 @@
       "brow": {"bone": "Head", "position": [0.0, 1.5909, -0.0003], "scale": 0.771, "turn": [0.0, 0.0, 0.0, 1.0]},
       "ears": {"bone": "Head", "position": [0.0, 1.5038, -0.0158], "scale": 0.879, "turn": [0.0, 0.0, 0.0, 1.0]},
       "top": {"bone": "Head", "position": [0.0, 1.4838, -0.0158], "scale": 0.82, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "face": {"bone": "Head", "position": [0.0, 1.5119, 0.1153], "scale": 0.92, "turn": [0.0, 0.0, 0.0, 1.0]}
+      "face": {"bone": "Head", "position": [0.0, 1.5119, 0.1153], "scale": 0.92, "turn": [0.0, 0.0, 0.0, 1.0]},
+      "lobes": {"bone": "Head", "position": [0.0, 1.4805, -0.0199], "scale": 0.918, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Hair_Short": {
       "hat": {"bone": "Head", "position": [0.0, 1.5909, -0.003], "scale": 0.86, "turn": [0.0, 0.0, 0.0, 1.0]},
       "brow": {"bone": "Head", "position": [0.0, 1.5909, -0.0061], "scale": 0.856, "turn": [0.0, 0.0, 0.0, 1.0]},
       "ears": {"bone": "Head", "position": [0.0, 1.5038, -0.0158], "scale": 0.948, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "top": {"bone": "Head", "position": [0.0, 1.4978, -0.0158], "scale": 0.91, "turn": [0.0, 0.0, 0.0, 1.0]}
+      "top": {"bone": "Head", "position": [0.0, 1.4978, -0.0158], "scale": 0.91, "turn": [0.0, 0.0, 0.0, 1.0]},
+      "lobes": {"bone": "Head", "position": [0.0, 1.4805, -0.0199], "scale": 0.918, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Hair_SidePart": {
       "hat": {"bone": "Head", "position": [0.0, 1.5909, 0.018], "scale": 0.916, "turn": [0.0, 0.0, 0.0, 1.0]},
       "brow": {"bone": "Head", "position": [0.0, 1.5909, 0.009], "scale": 0.947, "turn": [0.0, 0.0, 0.0, 1.0]},
       "ears": {"bone": "Head", "position": [0.0, 1.5038, -0.0158], "scale": 0.911, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "top": {"bone": "Head", "position": [0.0, 1.5098, -0.0158], "scale": 0.85, "turn": [0.0, 0.0, 0.0, 1.0]}
+      "top": {"bone": "Head", "position": [0.0, 1.5098, -0.0158], "scale": 0.85, "turn": [0.0, 0.0, 0.0, 1.0]},
+      "lobes": {"bone": "Head", "position": [0.0, 1.4805, -0.0199], "scale": 0.918, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Hair_SweptBack": {
       "hat": {"bone": "Head", "position": [0.0, 1.5909, 0.018], "scale": 0.894, "turn": [0.0, 0.0, 0.0, 1.0]},
       "brow": {"bone": "Head", "position": [0.0, 1.5909, -0.0064], "scale": 0.966, "turn": [0.0, 0.0, 0.0, 1.0]},
       "ears": {"bone": "Head", "position": [0.0, 1.5038, -0.0158], "scale": 0.903, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "top": {"bone": "Head", "position": [0.0, 1.4878, -0.0158], "scale": 0.9, "turn": [0.0, 0.0, 0.0, 1.0]}
+      "top": {"bone": "Head", "position": [0.0, 1.4878, -0.0158], "scale": 0.9, "turn": [0.0, 0.0, 0.0, 1.0]},
+      "lobes": {"bone": "Head", "position": [0.0, 1.4805, -0.0199], "scale": 0.918, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Hair_BuzzCut": {
       "hat": {"bone": "Head", "position": [0.0, 1.5909, -0.006], "scale": 0.772, "turn": [0.0, 0.0, 0.0, 1.0]},
       "brow": {"bone": "Head", "position": [0.0, 1.5909, -0.0028], "scale": 0.776, "turn": [0.0, 0.0, 0.0, 1.0]},
       "ears": {"bone": "Head", "position": [0.0, 1.5038, -0.0158], "scale": 0.879, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "top": {"bone": "Head", "position": [0.0, 1.4958, -0.0158], "scale": 0.81, "turn": [0.0, 0.0, 0.0, 1.0]}
+      "top": {"bone": "Head", "position": [0.0, 1.4958, -0.0158], "scale": 0.81, "turn": [0.0, 0.0, 0.0, 1.0]},
+      "lobes": {"bone": "Head", "position": [0.0, 1.4805, -0.0199], "scale": 0.918, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Hair_Curls": {
       "hat": {"bone": "Head", "position": [0.0, 1.5909, -0.006], "scale": 0.998, "turn": [0.0, 0.0, 0.0, 1.0]},
       "brow": {"bone": "Head", "position": [0.0, 1.5909, -0.0093], "scale": 1.011, "turn": [0.0, 0.0, 0.0, 1.0]},
       "ears": {"bone": "Head", "position": [0.0, 1.5038, -0.0158], "scale": 1.043, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "top": {"bone": "Head", "position": [0.0, 1.5098, -0.0158], "scale": 0.96, "turn": [0.0, 0.0, 0.0, 1.0]}
+      "top": {"bone": "Head", "position": [0.0, 1.5098, -0.0158], "scale": 0.96, "turn": [0.0, 0.0, 0.0, 1.0]},
+      "lobes": {"bone": "Head", "position": [0.0, 1.4805, -0.0199], "scale": 0.918, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Hair_Shag": {
       "hat": {"bone": "Head", "position": [0.0, 1.5909, -0.006], "scale": 0.941, "turn": [0.0, 0.0, 0.0, 1.0]},
       "brow": {"bone": "Head", "position": [0.0, 1.5909, -0.0043], "scale": 0.943, "turn": [0.0, 0.0, 0.0, 1.0]},
       "ears": {"bone": "Head", "position": [0.0, 1.5038, -0.0158], "scale": 1.008, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "top": {"bone": "Head", "position": [0.0, 1.4938, -0.0158], "scale": 0.98, "turn": [0.0, 0.0, 0.0, 1.0]}
+      "top": {"bone": "Head", "position": [0.0, 1.4938, -0.0158], "scale": 0.98, "turn": [0.0, 0.0, 0.0, 1.0]},
+      "lobes": {"bone": "Head", "position": [0.0, 1.4805, -0.0199], "scale": 1.096, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Hair_Thinning": {
       "hat": {"bone": "Head", "position": [0.0, 1.5909, -0.0], "scale": 0.789, "turn": [0.0, 0.0, 0.0, 1.0]},
       "brow": {"bone": "Head", "position": [0.0, 1.5909, -0.0034], "scale": 0.791, "turn": [0.0, 0.0, 0.0, 1.0]},
       "ears": {"bone": "Head", "position": [0.0, 1.5038, -0.0158], "scale": 0.879, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "top": {"bone": "Head", "position": [0.0, 1.4758, -0.0158], "scale": 0.86, "turn": [0.0, 0.0, 0.0, 1.0]}
+      "top": {"bone": "Head", "position": [0.0, 1.4758, -0.0158], "scale": 0.86, "turn": [0.0, 0.0, 0.0, 1.0]},
+      "lobes": {"bone": "Head", "position": [0.0, 1.4805, -0.0199], "scale": 0.918, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Hair_Bob": {
       "hat": {"bone": "Head", "position": [0.0, 1.5909, -0.006], "scale": 0.956, "turn": [0.0, 0.0, 0.0, 1.0]},
       "brow": {"bone": "Head", "position": [0.0, 1.5909, -0.0005], "scale": 0.965, "turn": [0.0, 0.0, 0.0, 1.0]},
       "ears": {"bone": "Head", "position": [0.0, 1.5038, -0.0158], "scale": 1.023, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "top": {"bone": "Head", "position": [0.0, 1.4858, -0.0158], "scale": 1.02, "turn": [0.0, 0.0, 0.0, 1.0]}
+      "top": {"bone": "Head", "position": [0.0, 1.4858, -0.0158], "scale": 1.02, "turn": [0.0, 0.0, 0.0, 1.0]},
+      "lobes": {"bone": "Head", "position": [0.0, 1.4805, -0.0199], "scale": 1.102, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Hair_Long": {
       "hat": {"bone": "Head", "position": [0.0, 1.5909, -0.006], "scale": 0.941, "turn": [0.0, 0.0, 0.0, 1.0]},
       "brow": {"bone": "Head", "position": [0.0, 1.5909, -0.0038], "scale": 0.944, "turn": [0.0, 0.0, 0.0, 1.0]},
       "ears": {"bone": "Head", "position": [0.0, 1.5038, -0.0158], "scale": 1.008, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "top": {"bone": "Head", "position": [0.0, 1.4938, -0.0158], "scale": 0.98, "turn": [0.0, 0.0, 0.0, 1.0]}
+      "top": {"bone": "Head", "position": [0.0, 1.4938, -0.0158], "scale": 0.98, "turn": [0.0, 0.0, 0.0, 1.0]},
+      "lobes": {"bone": "Head", "position": [0.0, 1.4805, -0.0199], "scale": 1.086, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Hair_Ponytail": {
       "hat": {"bone": "Head", "position": [0.0, 1.5909, -0.021], "scale": 0.905, "turn": [0.0, 0.0, 0.0, 1.0]},
       "brow": {"bone": "Head", "position": [0.0, 1.5909, -0.0238], "scale": 0.905, "turn": [0.0, 0.0, 0.0, 1.0]},
       "ears": {"bone": "Head", "position": [0.0, 1.5038, -0.0158], "scale": 0.903, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "top": {"bone": "Head", "position": [0.0, 1.4878, -0.0158], "scale": 0.9, "turn": [0.0, 0.0, 0.0, 1.0]}
+      "top": {"bone": "Head", "position": [0.0, 1.4878, -0.0158], "scale": 0.9, "turn": [0.0, 0.0, 0.0, 1.0]},
+      "lobes": {"bone": "Head", "position": [0.0, 1.4805, -0.0199], "scale": 0.918, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Hair_Braid": {
       "hat": {"bone": "Head", "position": [0.0, 1.5909, -0.006], "scale": 0.911, "turn": [0.0, 0.0, 0.0, 1.0]},
       "brow": {"bone": "Head", "position": [0.0, 1.5909, -0.0037], "scale": 0.916, "turn": [0.0, 0.0, 0.0, 1.0]},
       "ears": {"bone": "Head", "position": [0.0, 1.5038, -0.0158], "scale": 0.978, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "top": {"bone": "Head", "position": [0.0, 1.4878, -0.0158], "scale": 0.97, "turn": [0.0, 0.0, 0.0, 1.0]}
+      "top": {"bone": "Head", "position": [0.0, 1.4878, -0.0158], "scale": 0.97, "turn": [0.0, 0.0, 0.0, 1.0]},
+      "lobes": {"bone": "Head", "position": [0.0, 1.4805, -0.0199], "scale": 0.918, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Top_DressShirt": {
       "neck": {"bone": "spine_03", "position": [0.0, 1.3398, 0.0105], "scale": 0.942, "turn": [0.0, 0.0, 0.0, 1.0]},

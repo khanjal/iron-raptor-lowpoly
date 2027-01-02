@@ -242,17 +242,39 @@ NEIGHBOURS_NEW_YORK = (
     ("GB_SetbackLoft_01", "Loft building with setbacks", "office", "1920s garment workshops setback water-tower", "tan_uniform", ("Red", "Brown", "Gray")),
     ("GB_TwoStoryShops_01", "Low row of shops", "store", "two-story shops taxpayer row", "fabric_brown", ("Red", "Tan", "Gray")),
 )
+BROOKLYN = (
+    ("GB_CoffeeWarehouse_01", "Brick coffee warehouse, for a row", "warehouse", "1880s brooklyn brick arches shutters roof-garden river", "rust", ("Red", "Brown", "Tan")),
+    ("GB_ClockLoft_01", "Concrete loft with clock tower", "loft", "1910s brooklyn factory clock copper river home", "linen", ("White", "Gray", "Tan")),
+)
+MORE_NEW_YORK = (
+    ("GB_RibbonOffice_01", "Office building with bands of windows", "office", "1950s midtown brick setback", "porcelain", ("Tan", "Gray", "Cream")),
+    ("GB_NarrowHotel_01", "Narrow new hotel", "hotel", "modern midtown panels rooms", "fabric_grey", ("White", "Tan", "Dark")),
+)
+MORE_SAN_FRANCISCO = (
+    ("GB_BrickWorkshop_01", "Brick workshop with skylights", "loft", "1910s warehouse offices piers", "brick", ("Brown", "Tan", "White")),
+    ("GB_CorniceOffice_01", "Tiled office building with deep cornice", "office", "1910s downtown shops water-tank", "cream", ("White", "Gray", "Tan")),
+    ("GB_GarageFlats_01", "Stucco flats over garages", "apartments", "1960s balcony home hill", "siding_blue", ("White", "Yellow", "Pink", "Cream")),
+)
+MARINA = (
+    ("GB_LagoonHall_01", "Open domed hall with curved colonnades", "monument", "1910s exhibition rotunda dome columns lagoon landmark", "wallpaper", ("Tan", "Cream", "Pink")),
+    ("GB_ArchedStore_01", "Food store under an arched roof", "store", "1950s supermarket grocery glass sign pylon", "cream", ("White", "Tan", "Gray")),
+)
+MORE_LAS_VEGAS = (
+    ("GB_RoadsideShops_01", "Low row of roadside shops", "store", "strip-mall shops signs walk", "wallpaper", ("White", "Pink", "Cream")),
+    ("GB_StairFlats_01", "Two floors of flats with outside stairs", "apartments", "1980s stucco tiled-roof home", "tan_uniform", ("White", "Pink", "Cream")),
+    ("GB_HotelGarage_01", "Parking deck of a hotel", "parking-garage", "strip cars ramp concrete", "stucco", ("White", "Tan", "Pink")),
+)
 PLACES = (("city", "city usa", CITY), ("main-street", "town main-street usa", STREET), ("town", "town lod background usa", HOUSES),
-          ("new-york", "city new-york usa", NEW_YORK + NEIGHBOURS_NEW_YORK), ("new-york", "city new-york usa landmark", NEW_YORK_SQUARES + NEW_YORK_PARK),
-          ("san-francisco", "city san-francisco usa", SAN_FRANCISCO + NEIGHBOURS_SAN_FRANCISCO), ("san-francisco", "city san-francisco usa landmark", SF_CORNERS),
-          ("las-vegas", "city las-vegas usa desert", LAS_VEGAS + NEIGHBOURS_LAS_VEGAS), ("las-vegas", "city las-vegas usa desert landmark", VEGAS_STRIP + VEGAS_DOWNTOWN),
+          ("new-york", "city new-york usa", NEW_YORK + NEIGHBOURS_NEW_YORK + MORE_NEW_YORK + BROOKLYN), ("new-york", "city new-york usa landmark", NEW_YORK_SQUARES + NEW_YORK_PARK),
+          ("san-francisco", "city san-francisco usa", SAN_FRANCISCO + NEIGHBOURS_SAN_FRANCISCO + MORE_SAN_FRANCISCO + MARINA), ("san-francisco", "city san-francisco usa landmark", SF_CORNERS),
+          ("las-vegas", "city las-vegas usa desert", LAS_VEGAS + NEIGHBOURS_LAS_VEGAS + MORE_LAS_VEGAS), ("las-vegas", "city las-vegas usa desert landmark", VEGAS_STRIP + VEGAS_DOWNTOWN),
           ("chicago", "city chicago usa", CHICAGO), ("chicago", "city chicago usa landmark", CHICAGO_RIVER + CHICAGO_LOOP),
           ("tokyo", "city tokyo japan asia", TOKYO + NEIGHBOURS_TOKYO), ("london", "city london england europe", LONDON + NEIGHBOURS_LONDON), ("paris", "city paris france europe", PARIS + NEIGHBOURS_PARIS),
           ("paris", "city paris france europe landmark", PARIS_GRAND + PARIS_RIVER),
           ("london", "city london england europe landmark", LONDON_RIVER + LONDON_CITY),
           ("tokyo", "city tokyo japan asia landmark", TOKYO_CROSSINGS + TOKYO_LANDMARKS))
 
-PANELESS = {"GB_StripSign_01", "GB_TriumphArch_01", "GB_CastleWall_01", "GB_LanternGate_01", "GB_FiveStoryPagoda_01"}
+PANELESS = {"GB_LagoonHall_01", "GB_StripSign_01", "GB_TriumphArch_01", "GB_CastleWall_01", "GB_LanternGate_01", "GB_FiveStoryPagoda_01"}
 ASSETS_BUILDINGS = {aid: {"name": name, "type": f"building/{place}/{kind}", "tags": f"new building exterior shell {where} {words}", "group": None}
                     for place, where, rows in PLACES for aid, name, kind, words, _, _ in rows}
 WALLS = {aid: wall for _, _, rows in PLACES for aid, _, _, _, wall, _ in rows}
@@ -268,5 +290,6 @@ SCRIPTS = (("city_blocks", (CITY,)), ("town_street", (STREET, HOUSES)), ("city_t
            ("london_river", (tuple(row for row in LONDON_RIVER if row not in WHEELS),)), ("london_city", (LONDON_CITY,)),
            ("tokyo_crossings", (TOKYO_CROSSINGS,)), ("tokyo_landmarks", (TOKYO_LANDMARKS,)),
            ("neighbours_abroad", (NEIGHBOURS_TOKYO, NEIGHBOURS_LONDON, NEIGHBOURS_PARIS)),
-           ("neighbours_usa", (NEIGHBOURS_LAS_VEGAS, NEIGHBOURS_SAN_FRANCISCO, NEIGHBOURS_NEW_YORK)))
+           ("neighbours_usa", (NEIGHBOURS_LAS_VEGAS, NEIGHBOURS_SAN_FRANCISCO, NEIGHBOURS_NEW_YORK)),
+           ("brooklyn_river", (BROOKLYN,)), ("marina_green", (MARINA,)), ("neighbours_more", (MORE_NEW_YORK, MORE_SAN_FRANCISCO, MORE_LAS_VEGAS)))
 BUILD_BUILDINGS = {script: {"script": f"{script}.py", "ids": [row[0] for rows in groups for row in rows]} for script, groups in SCRIPTS}

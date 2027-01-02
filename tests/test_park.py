@@ -23,9 +23,10 @@ WHITE = "enamel_white"
 SWINGS = "GR_SwingSetFar_01"
 BRIEF = ROOT / "docs/assets/briefs/park.md"
 CAROUSEL = "GR_CarouselFar_01"
+HALL = "GR_CarouselHallFar_01"
 COURT = "GR_BasketballCourtFar_01"
 ROW = re.compile(r"^\| (\w+_01) \| ([\d.]+) x ([\d.]+) x ([\d.]+) \| ([\d,]+) \|", re.M)
-MOST = {CAROUSEL: 1700, COURT: 1800, TENNIS: 1200, DOGS: 1250, BANDSTAND: 1100, CHESS: 950,
+MOST = {CAROUSEL: 1700, HALL: 3100, COURT: 1800, TENNIS: 1200, DOGS: 1250, BANDSTAND: 1100, CHESS: 950,
         "GR_ParkFountainFar_01": 1000}      # what has many thin parts
 BACKS, MARK = 0.0015, 0.03
 OFF = {LANDING: 0.06, GATE: 1.1, BANDSTAND: 0.8, "GR_BoatPondFar_01": 0.7, "NT_BareTreeFar_01": 0.6, "NT_MapleAutumnFar_01": 0.3, "NT_CherryBlossomFar_01": 0.3,
@@ -76,7 +77,7 @@ class Park(unittest.TestCase):
         """Nothing stands in the ways in: to the courts, through both gates of the dog run, between the piers, up to the bandstand and along the jetty."""
         ways = {COURT: ((8.0, 0.1, -0.9), (8.7, 2.1, 0.3)), TENNIS: ((8.5, 0.1, -0.9), (9.2, 2.1, 0.3)),
                 DOGS: ((-4.75, 0.1, 3.0), (-3.75, 2.0, 6.2)), GATE: ((-1.9, 0.0, -3.0), (1.9, 3.0, 1.0)),
-                BANDSTAND: ((-1.1, 0.95, 2.0), (1.1, 3.9, 5.5)), LANDING: ((-0.9, 0.6, -5.1), (0.9, 2.6, 5.1))}
+                BANDSTAND: ((-1.1, 0.95, 2.0), (1.1, 3.9, 5.5)), HALL: ((-4.9, 0.12, 5.6), (4.9, 7.4, 12.0)), LANDING: ((-0.9, 0.6, -5.1), (0.9, 2.6, 5.1))}
         for aid, (low, high) in ways.items():
             with self.subTest(aid):
                 self.assertFalse(inside(self.tris[aid], low, high))
@@ -120,6 +121,14 @@ class Park(unittest.TestCase):
         self.assertLess(max(y for _, y, _ in self.at(CAROUSEL, "stucco")), 0.18)
         for x, y, z in self.at(CAROUSEL, "brown_coat", "fur_grey", WHITE):
             self.assertTrue(0.47 < y < 3.6 and 1.6 < hypot(x, z) < 4.95, (x, y, z))
+
+    def test_the_carousel_turns_free_in_its_hall(self):
+        """The same part as the one in the open, under the roof and its lights and away from benches and glass."""
+        self.assertFalse(inside(self.tris[HALL], (-4.9, 0.12, -12.0), (4.9, 7.4, -5.6)))     # open at the back as at the front
+        self.assertEqual(self.assets[HALL]["parts"]["Platform"], self.assets[CAROUSEL]["parts"]["Platform"])
+        still = {SWATCHES.index(name) for name in ("clear_glass", "office_grey", "pine")}
+        self.assertFalse(inside([(k, tri) for k, tri in self.tris[HALL] if k in still], (-5.6, 0.5, -5.6), (5.6, 7.5, 5.6)))
+        self.assertLess(max(q[1] for q in self.at(HALL, "gold")), min(q[1] for q in self.at(HALL, "glow_warm") if q[1] > 5.0) - 0.2)
 
     def test_benches_stand_up_and_face_what_there_is_to_see(self):
         """The seat is 0.4 m over the landing's deck, and the boards behind the backs at the courts are on the side of the fence."""

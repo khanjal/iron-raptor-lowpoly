@@ -1163,6 +1163,10 @@ Four bodies, `GP_Wardrobe_Man_01`, `_Woman_01`, `_ManBroad_01` and `_WomanBroad_
 
 7 new models that go in a person's hand (`art/scripts/carried.py`, group `carried`, `tools/catalog_carried.py`, brief `docs/assets/briefs/carried.md`); the site goes to 2,107. Made for an office game where people walk in with something. The open and the furled umbrella are two models a game swaps, not one that folds. `tests/test_carried.py` holds the floor, that every part touches the rest, that nothing flickers, the materials and that there is something to hold at the height the brief gives. Not checked: not opened in a game engine other than three.js.
 
+## City traffic by era (2027-01-02)
+
+17 vehicles that tell the streets of London, Paris, Tokyo and Las Vegas apart (1950s: black cab, double-decker with an open platform, wagon with a wooden frame, Paris taxi, cloth-roofed small car, corrugated van, open-platform bus, Tokyo taxi, three-wheeled truck, bonnet bus, limousine; today: stretch limousine; neon future: black cab, double-decker, garden bus, Tokyo taxi, tiny van), each near and far (`art/scripts/cities_fifties.py`, `cities_today.py`, `cities_neon.py` with `cities_kit.py` on `traffic_kit.py`, listed in `tools/catalog_traffic.py`, brief `docs/assets/briefs/city-traffic.md`); the site goes to 3,059. In an office game these cities drove American vehicles in every time but today. Held by `tests/test_traffic.py`. **Not done:** doors do not open, no interiors, no drivers. **Not checked:** in a game engine other than three.js, on a phone.
+
 ## Farm, dock and boat-ramp vehicles by era (2027-01-02)
 
 13 working vehicles (tractor, hay wagon, harvester, forklift and a boat on a trailer of the 1950s; wagon of round bales, harvester, container handler and boat on a trailer of today; field robot, harvester on tracks, container carrier and boat on a hovering trailer of a neon future), without versions for far off (`art/scripts/work_fifties.py`, `work_today.py`, `work_neon.py` on `work_kit.py`, listed in `tools/catalog_work.py`, brief `docs/assets/briefs/work-vehicles.md`); the site goes to 2,980. For the fields, quays and lakes outside an office game's windows. Held by `tests/test_work.py`: one piece, no flicker, wheels in pairs, lamps at the right ends, window glass only where there is a cab. **Not done:** reels, forks and booms do not move, no people, no separate bales or containers. **Not checked:** in a game engine other than three.js, on a phone.
@@ -1309,6 +1313,10 @@ Eighteen plain buildings to stand between the known ones (`art/scripts/neighbour
 
 New in `landmark_kit.py`: `shop_floor` (shop windows with street doors between them) and `back_door`. The treads of the two station stairs lie flat on the pavement and get darker, because nothing can go below the ground a model stands on. Checked with `tests/test_city_buildings.py` and `tests/test_streets_abroad.py` and looked at from the street, back, close and above in three.js. **Not checked:** in the game, at night, FBX.
 
+## More neighbours, Brooklyn's river and San Francisco's north shore (2027-01-02)
+
+Twelve buildings as shells (`art/scripts/neighbours_more.py`, `brooklyn_river.py`, `marina_green.py`; rows `MORE_...`, `BROOKLYN` and `MARINA` in `tools/catalog_buildings.py`; brief `docs/assets/briefs/neighbours-more.md`), asked for by the game Next Cube Over: eight ordinary ones for New York, San Francisco and Las Vegas, a coffee warehouse for a row and a loft with a clock tower for Brooklyn, and an open domed hall and an arched food store for San Francisco's north shore. With them the park's carousel in a glass hall (`park_sights.py`, `GR_CarouselHallFar_01`), which shares `merry_go_round` with the one in the open; the site goes to 3,095. Checked with `tests/test_city_buildings.py` and `tests/test_park.py`. **Not checked:** in the game, at night, FBX.
+
 ## Rivers and harbors (2027-01-02)
 
 Nine far pieces for the rivers of Paris, London, Tokyo, New York and Chicago (`art/scripts/river_things.py`; brief `docs/assets/briefs/river-things.md`), asked for by the game Next Cube Over, and ten for a harbor (`art/scripts/harbor_things.py`; brief `harbor-things.md`), rows in `tools/catalog_river.py`, tests in `tests/test_river_harbor.py`; the site goes to 3,025. Hulls come from `boat_kit.hull`; `harbor_things.rake` pulls the bow back at the waterline. `tests/far_set.py` takes `grow`: a coarser look for holes on ships of 200 m, which took minutes. No boat is a certain one. **Not checked:** in the game, at night, FBX.
@@ -1370,6 +1378,10 @@ The sixth set in `catalog_things.py`: `desk_world.py` (brief `docs/assets/briefs
 ## Desk lamps and hobbies (2027-01-02)
 
 The seventh set in `catalog_things.py`: `desk_lamps.py` (11, brief `docs/assets/briefs/desk-lamps.md`) and `desk_hobbies.py` (15, brief `desk-hobbies.md`), four of them to carry. The site goes to 3,006. The lamps have `Light` markers like the older ones. **Not checked:** FBX, another engine; the record and the train do not move.
+
+## Earrings and things for a party: 23 to wear (2027-01-02)
+
+`worn_earrings.py` (12 pairs) and `worn_party.py` (11), brief `worn.md`, "Earrings" and "For a party". The site goes to 3,082. Earrings have a wear point of their own, `lobes`, in both tables of `art/data`: a game that wants them reads that row, by hair style on the wardrobe bodies. Tried on five of the nine people who have the point, the four wardrobe bodies and the three robots in Next Cube Over's page. **Not checked:** FBX, another engine; they do not swing.
 
 ## Twelve more desk chairs (2027-01-02)
 

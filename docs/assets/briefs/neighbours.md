@@ -31,4 +31,4 @@ Blank signs: the large panels of `GB_CasinoHall_01` and `GB_StripSlabHotel_01` a
 
 Read in words only in January 2027: the listing text of Wheat Wharf (historicengland.org.uk), the Uptown Tenderloin Historic District (en.wikipedia.org), the New York landmarks commission's note on five garment buildings (nyc.gov), and the city workshop's summary of the ring of cheap flats (apur.org). Storey heights, lot widths and everything no page gives are judged.
 
-Not done: Chicago, which got eleven ordinary ones with its first set; other colors than the paints in the catalog.
+Not done: Chicago, which got eleven ordinary ones with its first set; other colors than the paints in the catalog. Ten more are in `neighbours-more.md`.
