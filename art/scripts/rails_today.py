@@ -146,7 +146,9 @@ def tram():
     cab = (Row(-10.06, 0.74, 0.2), Row(-9.98, 0.82, 0.3), Row(-9.5, 0.96, 0.9), Row(-9.15, 1.0, 1.0))
 
     def nose(band, face):
-        return BLACK if band == 1 and face > 2 else YELLOW if band in (0, 1, 2) and face > 1 else None
+        if band == 1 and face > 2:
+            return BLACK
+        return YELLOW if band in (0, 1, 2) and face > 1 else None
     first = Body(half, colours, (*cab, Row(-3.45)), ends=(YELLOW, DARK))
     kit.hull(p, first, nose)
     last = Body(half, colours, tuple(Row(-r.y, r.wide, r.tall) for r in first.rows[::-1]), ends=(DARK, YELLOW))

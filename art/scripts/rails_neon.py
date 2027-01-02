@@ -22,8 +22,10 @@ def light_bar(p, y, half, z, way, colour=WARM):
 
 def car_visor(band, face):
     """The dark glass round the front of the elevated car."""
+    if band == 1 and face > 4:
+        return BLACK
     if band < 2:
-        return BLACK if band == 1 and face > 4 else SHELL if face > 2 else None
+        return SHELL if face > 2 else None
     return BLACK if band == 2 and face in (4, 5) else None
 
 

@@ -6,15 +6,16 @@ Plain data like catalog.py, which merges BUILD_RAILS, ASSETS_RAILS and PAINTS_RA
 OLD_WORDS, NOW_WORDS, NEON_WORDS = "1950s fifties retro classic", "modern today", "future futuristic neon cyberpunk sci-fi"
 CAR, LONG, TRAM = "vehicles/rail/train-car", "vehicles/rail/train", "vehicles/rail/tram"
 RED, BLUE, GREEN, TEAL, NAVY, YELLOW, ORANGE, GREY = ("barn_red", "truck_blue", "roof_green", "trailer_teal", "navy", "paint_yellow", "basket_orange", "office_grey")
+SIDES = "Lower sides"
 # id: (name, type, tags, what is painted, its own color by name, its swatch, other colors)
 FIFTIES = {
-    "GV_ElevatedCar_Fifties_01": ("Elevated train car, 1950s", CAR, "city el transit subway metro green cream", "Lower sides", "Green", "fabric_green", {"Red": RED, "Blue": BLUE}),
-    "GV_Streetcar_Fifties_01": ("Streetcar, 1950s", TRAM, "trolley tram streamlined pole wire city", "Lower sides", "Red", RED, {"Green": GREEN, "Blue": BLUE}),
+    "GV_ElevatedCar_Fifties_01": ("Elevated train car, 1950s", CAR, "city el transit subway metro green cream", SIDES, "Green", "fabric_green", {"Red": RED, "Blue": BLUE}),
+    "GV_Streetcar_Fifties_01": ("Streetcar, 1950s", TRAM, "trolley tram streamlined pole wire city", SIDES, "Red", RED, {"Green": GREEN, "Blue": BLUE}),
     "GV_Streamliner_Fifties_01": ("Diesel engine with round nose, 1950s", LONG, "locomotive streamliner portholes railroad", "Body", "Maroon", "book_red", {"Green": GREEN, "Navy": NAVY}),
     "GV_StreamlinerCoach_Fifties_01": ("Steel coach, 1950s", CAR, "streamliner stainless ribbed railroad passenger", "Band over the windows", "Maroon", "book_red", {"Green": GREEN, "Navy": NAVY}),
 }
 TODAY = {
-    "GV_TrainEngine_01": ("Passenger engine", LONG, "locomotive diesel electric railroad", "Lower sides", "Teal", TEAL, {"Blue": BLUE, "Red": "cloth_red"}),
+    "GV_TrainEngine_01": ("Passenger engine", LONG, "locomotive diesel electric railroad", SIDES, "Teal", TEAL, {"Blue": BLUE, "Red": "cloth_red"}),
     "GV_TrainCoach_01": ("Train coach", CAR, "passenger railroad carriage smooth", "Lower sides and doors", "Teal", TEAL, {"Blue": BLUE, "Red": "cloth_red"}),
     "GV_Tram_01": ("Low-floor tram", TRAM, "streetcar light rail city pantograph", "Body", "Yellow", YELLOW, {"Green": GREEN, "Red": "cloth_red", "Gray": GREY}),
 }
