@@ -1297,6 +1297,10 @@ Eighteen plain buildings to stand between the known ones (`art/scripts/neighbour
 
 New in `landmark_kit.py`: `shop_floor` (shop windows with street doors between them) and `back_door`. The treads of the two station stairs lie flat on the pavement and get darker, because nothing can go below the ground a model stands on. Checked with `tests/test_city_buildings.py` and `tests/test_streets_abroad.py` and looked at from the street, back, close and above in three.js. **Not checked:** in the game, at night, FBX.
 
+## Street music, squares and river banks (2027-01-02)
+
+Seventeen far pieces asked for by the game Next Cube Over (`art/scripts/street_music.py`, `city_squares.py`, `tools/catalog_squares.py`, briefs `docs/assets/briefs/street-music.md` and `city-squares.md`, `tests/test_squares.py`); the site goes to 2,754. The musicians are the game's own people, who stand, so beside the small drum kit there is a set of drums to stand at. The book stall's origin is on top of the wall it sits on; the pier's back edge is the quay wall, 6 m above the water. What every far set keeps to (sizes as in its brief, light, on the ground, closed, no flicker, nothing loose) is now in `tests/far_set.py`, to mix into a set's own tests. **Not checked:** in the game, at night, FBX.
+
 ## A city park and its trees (2027-01-02)
 
 Twenty far pieces for a park outside an office window (`art/scripts/park_play.py`, `park_sights.py`, `park_trees.py` with `park_kit.py`, `tools/catalog_park.py`, brief `docs/assets/briefs/park.md`); the site goes to 2,737. Most have at most 900 triangles; the ones with a fence or many thin parts have more. The carousel's part `Platform` turns; nothing else moves, and nobody is on them. Trees wear their season as a paint: `tests/test_paints.py` wants every color of an `NT_` model in its paints, so each tree lists its leaves, shade and trunk. `boat_kit.hull` with a rail and much flare lets the inner wall come through the outer one near the deck, so the rowing boat has a hull of its own. **Not checked:** in the game, at night, FBX.

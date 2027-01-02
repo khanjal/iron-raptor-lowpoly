@@ -2422,6 +2422,14 @@ PAINTS.update(catalog_park.PAINTS_PARK)
 for _id, _r in catalog_park.ASSETS_PARK.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
 
+# ===== Street music, squares and river banks (tools/catalog_squares.py) ================================================
+import catalog_squares  # noqa: E402
+
+BUILD.update(catalog_squares.BUILD_SQUARES)
+PAINTS.update(catalog_squares.PAINTS_SQUARES)
+for _id, _r in catalog_squares.ASSETS_SQUARES.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
 # ===== Aircraft by era (tools/catalog_aircraft.py) =====================================================================
 import catalog_aircraft  # noqa: E402
 

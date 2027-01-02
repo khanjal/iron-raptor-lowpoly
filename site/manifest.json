@@ -244178,6 +244178,449 @@
    ]
   },
   {
+   "id": "GR_BuskerGuitarCaseFar_01",
+   "name": "Open guitar case with coins, distant",
+   "type": "street/music/case",
+   "tags": [
+    "background",
+    "band",
+    "blue-lining",
+    "busker",
+    "case",
+    "coins",
+    "distant",
+    "green-lining",
+    "guitar",
+    "instrument",
+    "lod",
+    "money",
+    "music",
+    "new",
+    "red-lining",
+    "street",
+    "tips"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 436,
+   "size": [
+    1.05,
+    0.535,
+    0.607
+   ],
+   "glb": "models/GR_BuskerGuitarCaseFar_01.glb",
+   "thumb": "thumbs/GR_BuskerGuitarCaseFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Lining",
+     "swatch": 13,
+     "hex": "#B8443B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red lining",
+     "hex": "#B8443B",
+     "swap": {}
+    },
+    {
+     "name": "Blue lining",
+     "hex": "#2F5F8F",
+     "swap": {
+      "13": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Green lining",
+     "hex": "#3F7D3A",
+     "swap": {
+      "13": "#3F7D3A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_BuskerDrumKitFar_01",
+   "name": "Small drum kit, distant",
+   "type": "street/music/drums",
+   "tags": [
+    "background",
+    "band",
+    "blue",
+    "busker",
+    "cymbal",
+    "distant",
+    "drums",
+    "green",
+    "instrument",
+    "lod",
+    "music",
+    "new",
+    "red",
+    "stool",
+    "street",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1144,
+   "size": [
+    1.867,
+    1.22,
+    1.463
+   ],
+   "glb": "models/GR_BuskerDrumKitFar_01.glb",
+   "thumb": "thumbs/GR_BuskerDrumKitFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Drums",
+     "swatch": 13,
+     "hex": "#B8443B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "13": "#2F5F8F"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E9DCC0",
+     "swap": {
+      "13": "#E9DCC0"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "13": "#3F7D3A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_BuskerStandUpDrumsFar_01",
+   "name": "Stand-up drums, distant",
+   "type": "street/music/drums",
+   "tags": [
+    "background",
+    "band",
+    "blue",
+    "busker",
+    "cowbell",
+    "cymbal",
+    "distant",
+    "drums",
+    "instrument",
+    "lod",
+    "music",
+    "new",
+    "orange",
+    "red",
+    "standing",
+    "street"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 536,
+   "size": [
+    1.142,
+    1.282,
+    0.516
+   ],
+   "glb": "models/GR_BuskerStandUpDrumsFar_01.glb",
+   "thumb": "thumbs/GR_BuskerStandUpDrumsFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Drums",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "40": "#B8443B"
+     }
+    },
+    {
+     "name": "Orange",
+     "hex": "#E8922A",
+     "swap": {
+      "40": "#E8922A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_BuskerKeyboardFar_01",
+   "name": "Keyboard on a stand, distant",
+   "type": "street/music/keyboard",
+   "tags": [
+    "background",
+    "band",
+    "black",
+    "busker",
+    "dark-blue",
+    "distant",
+    "electric",
+    "instrument",
+    "keys",
+    "lod",
+    "music",
+    "new",
+    "piano",
+    "red",
+    "street"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 568,
+   "size": [
+    1.0,
+    1.185,
+    0.48
+   ],
+   "glb": "models/GR_BuskerKeyboardFar_01.glb",
+   "thumb": "thumbs/GR_BuskerKeyboardFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Case",
+     "swatch": 140,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "140": "#B8443B"
+     }
+    },
+    {
+     "name": "Dark blue",
+     "hex": "#2B3A55",
+     "swap": {
+      "140": "#2B3A55"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_BuskerAmplifierFar_01",
+   "name": "Small amplifier, distant",
+   "type": "street/music/sound",
+   "tags": [
+    "amplifier",
+    "background",
+    "band",
+    "blue-cloth",
+    "brown-cloth",
+    "busker",
+    "distant",
+    "gray-cloth",
+    "grey-cloth",
+    "guitar",
+    "instrument",
+    "lod",
+    "music",
+    "new",
+    "speaker",
+    "street"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 300,
+   "size": [
+    0.721,
+    0.569,
+    0.607
+   ],
+   "glb": "models/GR_BuskerAmplifierFar_01.glb",
+   "thumb": "thumbs/GR_BuskerAmplifierFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Cloth",
+     "swatch": 12,
+     "hex": "#3F5F8C"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue cloth",
+     "hex": "#3F5F8C",
+     "swap": {}
+    },
+    {
+     "name": "Brown cloth",
+     "hex": "#C49A5E",
+     "swap": {
+      "12": "#C49A5E"
+     }
+    },
+    {
+     "name": "Gray cloth",
+     "hex": "#8A8D91",
+     "swap": {
+      "12": "#8A8D91"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_BuskerMicrophoneFar_01",
+   "name": "Microphone on a stand, distant",
+   "type": "street/music/sound",
+   "tags": [
+    "background",
+    "band",
+    "busker",
+    "distant",
+    "gold",
+    "instrument",
+    "lod",
+    "microphone",
+    "music",
+    "new",
+    "singer",
+    "steel",
+    "street"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 202,
+   "size": [
+    0.556,
+    1.592,
+    0.368
+   ],
+   "glb": "models/GR_BuskerMicrophoneFar_01.glb",
+   "thumb": "thumbs/GR_BuskerMicrophoneFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Pole and grille",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Steel",
+     "hex": "#A9B4BC",
+     "swap": {}
+    },
+    {
+     "name": "Gold",
+     "hex": "#D4AF37",
+     "swap": {
+      "2": "#D4AF37"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_BuskerDoubleBassFar_01",
+   "name": "Double bass, distant",
+   "type": "street/music/strings",
+   "tags": [
+    "amber",
+    "background",
+    "band",
+    "bass",
+    "busker",
+    "dark-brown",
+    "distant",
+    "instrument",
+    "jazz",
+    "lod",
+    "music",
+    "new",
+    "street",
+    "strings",
+    "upright"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 380,
+   "size": [
+    0.742,
+    1.935,
+    0.42
+   ],
+   "glb": "models/GR_BuskerDoubleBassFar_01.glb",
+   "thumb": "thumbs/GR_BuskerDoubleBassFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Front",
+     "swatch": 100,
+     "hex": "#E8922A"
+    },
+    {
+     "part": "Body and neck",
+     "swatch": 126,
+     "hex": "#9A5530"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Amber",
+     "hex": "#E8922A",
+     "swap": {}
+    },
+    {
+     "name": "Dark brown",
+     "hex": "#7A5A44",
+     "swap": {
+      "100": "#7A5A44",
+      "126": "#4A3322"
+     }
+    }
+   ]
+  },
+  {
    "id": "GR_BandstandFar_01",
    "name": "Bandstand, distant",
    "type": "street/park/bandstand",
@@ -245648,6 +246091,139 @@
      "part": "Pale stones",
      "swatch": 53,
      "hex": "#8A8A85"
+    }
+   ]
+  },
+  {
+   "id": "GR_WaterBusPierFar_01",
+   "name": "Water bus pier, distant",
+   "type": "street/river/pier",
+   "tags": [
+    "background",
+    "bank",
+    "blue",
+    "distant",
+    "ferry",
+    "gray",
+    "green",
+    "grey",
+    "hut",
+    "lod",
+    "new",
+    "pontoon",
+    "red",
+    "river",
+    "shelter",
+    "ticket",
+    "walkway"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1860,
+   "size": [
+    30.0,
+    7.076,
+    8.12
+   ],
+   "glb": "models/GR_WaterBusPierFar_01.glb",
+   "thumb": "thumbs/GR_WaterBusPierFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Roofs and sign",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "40": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "40": "#B8443B"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "40": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_BookStallFar_01",
+   "name": "Book stall on the river wall, distant",
+   "type": "street/river/stall",
+   "tags": [
+    "background",
+    "bank",
+    "blue",
+    "books",
+    "box",
+    "brown",
+    "dark-green",
+    "distant",
+    "lod",
+    "new",
+    "prints",
+    "river",
+    "second-hand"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 788,
+   "size": [
+    2.04,
+    1.528,
+    0.791
+   ],
+   "glb": "models/GR_BookStallFar_01.glb",
+   "thumb": "thumbs/GR_BookStallFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Box",
+     "swatch": 52,
+     "hex": "#2F5A3A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Dark green",
+     "hex": "#2F5A3A",
+     "swap": {}
+    },
+    {
+     "name": "Brown",
+     "hex": "#4A3322",
+     "swap": {
+      "52": "#4A3322"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2B3A55",
+     "swap": {
+      "52": "#2B3A55"
+     }
     }
    ]
   },
@@ -247390,6 +247966,444 @@
      "hex": "#3F7D3A",
      "swap": {
       "129": "#3F7D3A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_StoneBenchFar_01",
+   "name": "Long stone bench with plants, distant",
+   "type": "street/square/bench",
+   "tags": [
+    "background",
+    "city",
+    "dark-stone",
+    "distant",
+    "gray-stone",
+    "grey-stone",
+    "light-stone",
+    "lod",
+    "new",
+    "planter",
+    "plaza",
+    "seat",
+    "square"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 356,
+   "size": [
+    6.0,
+    0.82,
+    1.5
+   ],
+   "glb": "models/GR_StoneBenchFar_01.glb",
+   "thumb": "thumbs/GR_StoneBenchFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Block",
+     "swatch": 93,
+     "hex": "#D9CDB5"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Light stone",
+     "hex": "#D9CDB5",
+     "swap": {}
+    },
+    {
+     "name": "Gray stone",
+     "hex": "#B8BBBE",
+     "swap": {
+      "93": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Dark stone",
+     "hex": "#5C6066",
+     "swap": {
+      "93": "#5C6066"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_SquareClockFar_01",
+   "name": "Clock on a post, distant",
+   "type": "street/square/clock",
+   "tags": [
+    "background",
+    "black",
+    "city",
+    "clock",
+    "dark-blue",
+    "distant",
+    "faces",
+    "four",
+    "green",
+    "iron",
+    "lod",
+    "new",
+    "square"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1520,
+   "size": [
+    0.924,
+    4.4,
+    0.924
+   ],
+   "glb": "models/GR_SquareClockFar_01.glb",
+   "thumb": "thumbs/GR_SquareClockFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Ironwork",
+     "swatch": 52,
+     "hex": "#2F5A3A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#2F5A3A",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "52": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Dark blue",
+     "hex": "#2B3A55",
+     "swap": {
+      "52": "#2B3A55"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_FlowerRoundFar_01",
+   "name": "Round flower bed, distant",
+   "type": "street/square/flower-bed",
+   "tags": [
+    "background",
+    "city",
+    "dark-stone",
+    "distant",
+    "flowers",
+    "garden",
+    "gray-stone",
+    "grey-stone",
+    "light-stone",
+    "lod",
+    "new",
+    "roundabout",
+    "square"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1512,
+   "size": [
+    8.0,
+    2.5,
+    8.0
+   ],
+   "glb": "models/GR_FlowerRoundFar_01.glb",
+   "thumb": "thumbs/GR_FlowerRoundFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Edge",
+     "swatch": 93,
+     "hex": "#D9CDB5"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Light stone",
+     "hex": "#D9CDB5",
+     "swap": {}
+    },
+    {
+     "name": "Gray stone",
+     "hex": "#B8BBBE",
+     "swap": {
+      "93": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Dark stone",
+     "hex": "#5C6066",
+     "swap": {
+      "93": "#5C6066"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_BowlFountainFar_01",
+   "name": "Bowl fountain, distant",
+   "type": "street/square/fountain",
+   "tags": [
+    "background",
+    "basin",
+    "bowl",
+    "city",
+    "dark-stone",
+    "distant",
+    "fountain",
+    "gray-stone",
+    "grey-stone",
+    "light-stone",
+    "lod",
+    "new",
+    "square",
+    "water"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 872,
+   "size": [
+    8.0,
+    2.95,
+    8.0
+   ],
+   "glb": "models/GR_BowlFountainFar_01.glb",
+   "thumb": "thumbs/GR_BowlFountainFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Basin and bowl",
+     "swatch": 93,
+     "hex": "#D9CDB5"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Light stone",
+     "hex": "#D9CDB5",
+     "swap": {}
+    },
+    {
+     "name": "Gray stone",
+     "hex": "#B8BBBE",
+     "swap": {
+      "93": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Dark stone",
+     "hex": "#5C6066",
+     "swap": {
+      "93": "#5C6066"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_JetFountainFar_01",
+   "name": "Fountain in the pavement, distant",
+   "type": "street/square/fountain",
+   "tags": [
+    "background",
+    "city",
+    "distant",
+    "fountain",
+    "gray-stone",
+    "grey-stone",
+    "jets",
+    "light-stone",
+    "lod",
+    "new",
+    "play",
+    "red-stone",
+    "square",
+    "water"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1678,
+   "size": [
+    8.0,
+    2.6,
+    8.0
+   ],
+   "glb": "models/GR_JetFountainFar_01.glb",
+   "thumb": "thumbs/GR_JetFountainFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Edge",
+     "swatch": 93,
+     "hex": "#D9CDB5"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Light stone",
+     "hex": "#D9CDB5",
+     "swap": {}
+    },
+    {
+     "name": "Gray stone",
+     "hex": "#B8BBBE",
+     "swap": {
+      "93": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Red stone",
+     "hex": "#C0643A",
+     "swap": {
+      "93": "#C0643A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_RiderStatueFar_01",
+   "name": "Statue of a rider, distant",
+   "type": "street/square/statue",
+   "tags": [
+    "background",
+    "bronze",
+    "brown-bronze",
+    "city",
+    "dark-bronze-gray-stone",
+    "dark-bronze-grey-stone",
+    "distant",
+    "green-bronze",
+    "horse",
+    "lod",
+    "monument",
+    "new",
+    "pedestal",
+    "rider",
+    "square"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 832,
+   "size": [
+    4.0,
+    6.7,
+    6.2
+   ],
+   "glb": "models/GR_RiderStatueFar_01.glb",
+   "thumb": "thumbs/GR_RiderStatueFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Bronze",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    },
+    {
+     "part": "Pedestal",
+     "swatch": 93,
+     "hex": "#D9CDB5"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown bronze",
+     "hex": "#7A5A44",
+     "swap": {}
+    },
+    {
+     "name": "Green bronze",
+     "hex": "#7FA98A",
+     "swap": {
+      "58": "#7FA98A"
+     }
+    },
+    {
+     "name": "Dark bronze, gray stone",
+     "hex": "#4A525A",
+     "swap": {
+      "58": "#4A525A",
+      "93": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_TaxiStandFar_01",
+   "name": "Taxi stand, distant",
+   "type": "street/square/taxi-stand",
+   "tags": [
+    "background",
+    "city",
+    "dark-roof",
+    "distant",
+    "lod",
+    "new",
+    "rank",
+    "roof",
+    "shelter",
+    "square",
+    "station",
+    "taxi",
+    "teal-roof",
+    "white-roof"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 404,
+   "size": [
+    12.12,
+    4.15,
+    3.52
+   ],
+   "glb": "models/GR_TaxiStandFar_01.glb",
+   "thumb": "thumbs/GR_TaxiStandFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Roof",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White roof",
+     "hex": "#F2F2EE",
+     "swap": {}
+    },
+    {
+     "name": "Dark roof",
+     "hex": "#5C6066",
+     "swap": {
+      "68": "#5C6066"
+     }
+    },
+    {
+     "name": "Teal roof",
+     "hex": "#5FA5A0",
+     "swap": {
+      "68": "#5FA5A0"
      }
     }
    ]
@@ -284620,6 +285634,74 @@
      "hex": "#1B1B1E",
      "swap": {
       "91": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_HouseboatFar_01",
+   "name": "Houseboat, distant",
+   "type": "vehicles/water/houseboat",
+   "tags": [
+    "background",
+    "barge",
+    "black",
+    "boat",
+    "canal",
+    "dark-blue",
+    "distant",
+    "green",
+    "home",
+    "lod",
+    "new",
+    "red",
+    "river"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1184,
+   "size": [
+    5.42,
+    3.71,
+    30.0
+   ],
+   "glb": "models/GV_HouseboatFar_01.glb",
+   "thumb": "thumbs/GV_HouseboatFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Hull and frames",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Dark blue",
+     "hex": "#2B3A55",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#2F5A3A",
+     "swap": {
+      "20": "#2F5A3A"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "20": "#B8443B"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "20": "#1B1B1E"
      }
     }
    ]
