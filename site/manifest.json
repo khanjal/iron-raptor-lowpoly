@@ -636,6 +636,138 @@
    ]
   },
   {
+   "id": "GN_Macaw_01",
+   "name": "Scarlet macaw",
+   "type": "animals/bird/macaw",
+   "tags": [
+    "animal",
+    "bird",
+    "blue-and-gold",
+    "fly",
+    "green",
+    "hyacinth",
+    "macaw",
+    "new",
+    "parrot",
+    "pet",
+    "scarlet",
+    "tropical",
+    "wings"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 1732,
+   "size": [
+    0.113,
+    0.379,
+    0.457
+   ],
+   "glb": "models/GN_Macaw_01.glb",
+   "thumb": "thumbs/GN_Macaw_01.png",
+   "parts": {},
+   "clips": [
+    "Idle",
+    "Walk",
+    "Fly",
+    "Sit",
+    "LieDown",
+    "Sleep",
+    "GetUp"
+   ],
+   "once": [
+    "LieDown",
+    "GetUp"
+   ],
+   "gaits": {
+    "Walk": {
+     "speed": 0.2,
+     "seconds": 0.5
+    },
+    "Fly": {
+     "speed": 2.6,
+     "seconds": 0.5
+    }
+   },
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Head and back",
+     "swatch": 13,
+     "hex": "#B8443B",
+     "with": [
+      5
+     ]
+    },
+    {
+     "part": "Breast",
+     "swatch": 102,
+     "hex": "#C0392B"
+    },
+    {
+     "part": "Wing band",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Flight feathers",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    },
+    {
+     "part": "Bill",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Scarlet",
+     "hex": "#B8443B",
+     "swap": {}
+    },
+    {
+     "name": "Blue and gold",
+     "hex": "#2F5F8F",
+     "swap": {
+      "13": "#2F5F8F",
+      "5": "#2F5F8F",
+      "102": "#E0B83A",
+      "42": "#7FB3C8",
+      "40": "#2B3A55",
+      "33": "#2E2E32"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#6E9A3E",
+     "swap": {
+      "13": "#6E9A3E",
+      "5": "#6E9A3E",
+      "102": "#8FBF3A",
+      "42": "#C0392B",
+      "40": "#2F5F8F",
+      "33": "#2E2E32"
+     }
+    },
+    {
+     "name": "Hyacinth",
+     "hex": "#2E4A7A",
+     "swap": {
+      "13": "#2E4A7A",
+      "5": "#2E4A7A",
+      "102": "#2E4A7A",
+      "42": "#2F5F8F",
+      "40": "#2B3A55",
+      "33": "#2E2E32",
+      "104": "#2E4A7A"
+     },
+     "also": [
+      104
+     ]
+    }
+   ]
+  },
+  {
    "id": "GN_PigeonFlying_01",
    "name": "Pigeon, flying",
    "type": "animals/bird/pigeon",
@@ -6178,6 +6310,133 @@
       "36": "#8A4A2A",
       "80": "#A85C2E"
      }
+    }
+   ]
+  },
+  {
+   "id": "GN_Rabbit_01",
+   "name": "Rabbit",
+   "type": "animals/pet/rabbit",
+   "tags": [
+    "animal",
+    "black",
+    "black-and-white",
+    "brown",
+    "bunny",
+    "ears",
+    "gray",
+    "grey",
+    "hop",
+    "house",
+    "new",
+    "pet",
+    "quadruped",
+    "rabbit",
+    "sand",
+    "white"
+   ],
+   "rigged": true,
+   "interactive": false,
+   "triangles": 2030,
+   "size": [
+    0.153,
+    0.314,
+    0.359
+   ],
+   "glb": "models/GN_Rabbit_01.glb",
+   "thumb": "thumbs/GN_Rabbit_01.png",
+   "parts": {},
+   "clips": [
+    "Idle",
+    "Walk",
+    "Run",
+    "Sit",
+    "LieDown",
+    "Sleep",
+    "GetUp"
+   ],
+   "once": [
+    "LieDown",
+    "GetUp"
+   ],
+   "gaits": {
+    "Walk": {
+     "speed": 0.55,
+     "seconds": 0.5
+    },
+    "Run": {
+     "speed": 3.0,
+     "seconds": 0.35
+    }
+   },
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Coat",
+     "swatch": 80,
+     "hex": "#A9784A"
+    },
+    {
+     "part": "Belly and paws",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown",
+     "hex": "#A9784A",
+     "swap": {}
+    },
+    {
+     "name": "Gray",
+     "hex": "#7C8088",
+     "swap": {
+      "80": "#7C8088",
+      "33": "#E6E2D6"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "80": "#E6E2D6",
+      "33": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#2E2E32",
+     "swap": {
+      "80": "#2E2E32",
+      "33": "#2E2E32",
+      "15": "#7C8088",
+      "104": "#2E2E32"
+     },
+     "also": [
+      15,
+      104
+     ]
+    },
+    {
+     "name": "Sand",
+     "hex": "#C49A5E",
+     "swap": {
+      "80": "#C49A5E",
+      "33": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Black and white",
+     "hex": "#2E2E32",
+     "swap": {
+      "80": "#2E2E32",
+      "33": "#E6E2D6",
+      "15": "#7C8088"
+     },
+     "also": [
+      15
+     ]
     }
    ]
   },

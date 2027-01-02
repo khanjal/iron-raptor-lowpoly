@@ -1326,3 +1326,7 @@ The third set in `catalog_things.py`: `desk_playful.py` (brief `docs/assets/brie
 ## Things for a cat or a dog (2027-01-02)
 
 Seven models (`art/scripts/pet_things.py`, `tools/catalog_pet_things.py`, brief `docs/assets/briefs/pet-things.md`, `tests/test_pet_things.py`), asked for by the game Next Cube Over, whose pets lie down by their owner's chair; the site goes to 2,704. New types `decor/pet/bed` and `decor/pet/supplies`. The test holds how high a pet lies in each bed, because the game puts it there.
+
+## A rabbit and a macaw (2027-01-02)
+
+Two rigged pets (`art/scripts/companion_pets.py`, `tools/catalog_companions.py`, brief `docs/assets/briefs/companion-pets.md`, `tests/test_companion_pets.py`), asked for by Next Cube Over as pets that follow their owner; the site goes to 2,706. They use the aliens' rig (`alien_rig.py`, which can now key a clip that does not loop), not the quadrupeds' or the birds': the clips are worked out by maths and come with the ground speeds in `art/data/gaits.json`. `Fly` lifts the macaw 0.95 m by itself, so a game only has to play it. Not done: a perch, a folded-wing hop between the floor and the air.
