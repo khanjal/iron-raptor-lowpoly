@@ -1,10 +1,10 @@
-"""The worn accessories (art/scripts/worn_hats.py, worn_head.py, worn_body.py, worn_fifties.py, worn_future.py, worn_playful.py; docs/assets/briefs/worn.md): how the models are built, described and painted.
+"""The worn accessories (art/scripts/worn_hats.py, worn_head.py, worn_body.py, worn_fifties.py, worn_future.py, worn_playful.py, worn_everyday.py, worn_explorer.py; docs/assets/briefs/worn.md): how the models are built, described and painted.
 
 Plain data like catalog_holiday.py; catalog.py merges BUILD_WORN, ASSETS_WORN and PAINTS_WORN at its end. The first paint part of every item is its main
 colour: a swatch that nothing else on the item uses, which a game can recolour. WEAR says at which point of art/data/wear_points.json each is worn.
 """
 
-BUILD_WORN = {name: {"script": f"{name}.py", "ids": []} for name in ("worn_hats", "worn_head", "worn_body", "worn_fifties", "worn_future", "worn_playful")}
+BUILD_WORN = {name: {"script": f"{name}.py", "ids": []} for name in ("worn_hats", "worn_head", "worn_body", "worn_fifties", "worn_future", "worn_playful", "worn_everyday", "worn_explorer")}
 ASSETS_WORN, PAINTS_WORN, WEAR = {}, {}, {}
 HEADWEAR, NECKWEAR, BAND = "clothing/headwear/", "clothing/neckwear/", "Band and shells"
 # wear point -> (build group, type path, tags)
@@ -304,3 +304,83 @@ _playful("back", "GW_TurtleShell_01", "Turtle shell", "shell", "turtle tortoise 
 _playful("back", "GW_DragonWings_01", "Dragon wings", "wings", "dragon wings bat fantasy red", "Red", {"Skin": BERRY, "Bones and straps": MAROON, "Claws": "horn_cream"},
          (("Black", ("grey_suit", BLACK, STEEL)), ("Green", (GREEN, "pine", CREAM)), ("Violet", (PURPLE, "grape_purple", GOLD))))
 _playful("back", "GW_Parrot_01", "Parrot on the shoulder", "parrot", "parrot bird pirate pet shoulder red blue", "Red", {"Feathers": RED, "Wings and tail": "label_blue", "Wing tips": YELLOW}, (("Green", (GREEN, "pine", RED)), ("Blue and gold", ("label_blue", YELLOW, NAVY))))
+
+# ---- an ordinary day (art/scripts/worn_everyday.py) ------------------------------------------------------------------------------------
+
+
+def _everyday(point, aid, label, kind, extra, base, parts, presets):
+    _worn(point, aid, label, kind, f"everyday {extra}", base, parts, presets, build="worn_everyday")
+
+
+SKY, TEAL, LINEN = "tile_blue", "trailer_teal", "linen"
+_everyday("hat", "GW_HeadScarf_01", "Head scarf", "head-scarf", "head scarf hijab headscarf cloth faith cover", "Teal", {"Scarf": TEAL, "Pin": GOLD},
+          (("Navy", (NAVY, STEEL)), ("Cream", (LINEN, GOLD)), ("Rose", ("fabric_pink", GOLD)), ("Black", (BLACK, STEEL)), ("Plum", ("grape_purple", GOLD))))
+_everyday("hat", "GW_Turban_01", "Turban", "turban", "turban dastar pagri cloth faith folds", "Orange", {"Turban": "food_orange", "Under cloth": NAVY},
+          (("Navy", (NAVY, "food_orange")), ("White", (LINEN, NAVY)), ("Red", (RED, PALE)), ("Black", (BLACK, MAROON)), ("Green", ("pine", "golden"))))
+_everyday("hat", "GW_HeadWrap_01", "Head wrap", "head-wrap", "head wrap gele headwrap knot pattern cloth", "Red, gold and navy", {"Cloth": BERRY, "Second pattern": "golden", "Third pattern": NAVY},
+          (("Blue, white and sky", ("label_blue", PALE, SKY)), ("Green, gold and maroon", ("pine", "golden", MAROON)), ("Violet and pink", (PURPLE, PINK, "golden"))))
+_everyday("top", "GW_Kippah_01", "Kippah", "kippah", "kippah yarmulke skullcap faith cap", "Navy", {"Cap": NAVY, "Edge": PALE},
+          (("Black", (BLACK, "grey_suit")), ("White", (LINEN, GOLD)), ("Red", (MAROON, GOLD))))
+_everyday("hat", "GW_BikeHelmet_01", "Bike helmet", "bike-helmet", "bike bicycle helmet cycling safety commute blue", "Blue", {"Ribs": SKY, "Lower rim": PALE, "Outside": DARK},
+          (("Red", (RED, PALE, BLACK)), ("Yellow", (YELLOW, BLACK, DARK)), ("White", (PALE, STEEL, BLACK))))
+_everyday("hat", "GW_HardHat_01", "Hard hat", "hard-hat", "hard hat safety helmet construction site yellow", "Yellow", {"Helmet": YELLOW, "Front label": PALE},
+          (("White", (PALE, "label_blue")), ("Orange", ("food_orange", PALE)), ("Blue", ("label_blue", PALE))))
+_everyday("brow", "GW_Sweatband_01", "Sweatband", "sweatband", "sweatband sport gym tennis running", "White", {"Band": PALE, "Lower stripe": BERRY, "Upper stripe": "label_blue"},
+          (("Black", (BLACK, YELLOW, YELLOW)), ("Red", (RED, PALE, PALE)), ("Pink", ("fabric_pink", PURPLE, SKY))))
+_everyday("ears", "GW_HearingAids_01", "Hearing aids", "hearing-aid", "hearing aid deaf hard of hearing ears medical", "Cream", {"Cases": CREAM, "Tubes": PALE},
+          (("Black", (BLACK, STEEL)), ("Brown", ("teddy", CREAM)), ("Red", (RED, PALE)), ("Blue", ("label_blue", SKY))))
+_everyday("ears", "GW_Earbuds_01", "Earbuds", "earbuds", "earbuds earphones music wireless calls white", "White", {"Buds": PALE, "Stem ends": STEEL}, (("Black", (BLACK, DARK)), ("Green", ("pine", GOLD)), ("Pink", ("fabric_pink", PALE))))
+_everyday("ears", "GW_EarPencil_01", "Pencil behind the ear", "pencil", "pencil ear writer carpenter yellow", "Yellow", {"Barrel": YELLOW}, (("Red", (RED,)), ("Green", ("pine",)), ("Blue", ("label_blue",))))
+_everyday("face", "GW_FaceMask_01", "Face mask", "face-mask", "face mask medical health cold blue", "Light blue", {"Front": SKY, "Edges and loops": PALE}, (("White", (PALE, LINEN)), ("Black", (BLACK, DARK)), ("Pink", ("fabric_pink", PALE))))
+_everyday("neck", "GW_TravelPillow_01", "Travel pillow", "pillow", "travel pillow neck nap flight sleep blue", "Blue", {"Pillow": "label_blue", "Bands": PALE, "Cord": DARK},
+          (("Grey", ("fur_grey", DARK, BLACK)), ("Pink", ("fabric_pink", PALE, MAROON)), ("Green", ("pine", YELLOW, BLACK))))
+_everyday("neck", "GW_NeckHeadphones_01", "Headphones round the neck", "neck-headphones", "headphones neck music dj red", "Red", {"Cups": BERRY, "Headband": DARK},
+          (("White", (PALE, STEEL)), ("Black", (BLACK, "grey_suit")), ("Blue", (SKY, NAVY))))
+_everyday("hang", "GW_Stethoscope_01", "Stethoscope", "stethoscope", "stethoscope doctor nurse medical vet teal", "Teal", {"Tube": TEAL, "Ends": STEEL}, (("Black", (BLACK, STEEL)), ("Red", (MAROON, GOLD)), ("Plum", ("grape_purple", STEEL))))
+_everyday("hang", "GW_NeckCamera_01", "Camera on a strap", "camera", "camera strap photo tourist reporter red black", "Red strap", {"Strap": BERRY, "Upper case": STEEL, "Body": BLACK},
+          (("Brown", ("leather_brown", STEEL, "dark_brown")), ("Black", (DARK, "grey_suit", BLACK)), ("Yellow", (YELLOW, STEEL, BLACK))))
+_everyday("hang", "GW_TapeMeasure_01", "Tape measure", "tape-measure", "tape measure tailor sewing yellow", "Yellow", {"Tape": YELLOW, "Ends": STEEL}, (("White", (PALE, GOLD)), ("Pink", ("fabric_pink", STEEL))))
+for _aid, _label, _extra in (("GW_RainbowPin_01", "Rainbow pin", "rainbow"), ("GW_RainbowPin_02", "Trans pride pin", "transgender trans"), ("GW_RainbowPin_03", "Bi pride pin", "bisexual bi")):
+    _everyday("chest", _aid, _label, "pin", f"{_extra} pride flag pin badge stripes", "Gold rim", {"Rim": GOLD}, (("Silver rim", (STEEL,)), ("Black rim", (BLACK,))))
+_everyday("chest", "GW_RibbonPin_01", "Ribbon pin", "pin", "awareness ribbon pin cause support red", "Red", {"Ribbon": BERRY, "Pin": GOLD},
+          (("Pink", ("fabric_pink", GOLD)), ("Yellow", (YELLOW, STEEL)), ("Blue", ("label_blue", STEEL)), ("Lilac", (PURPLE, STEEL)), ("White", (PALE, GOLD))))
+
+
+# ---- far from an office (art/scripts/worn_explorer.py) ---------------------------------------------------------------------------------
+
+
+def _explorer(point, aid, label, kind, extra, base, parts, presets):
+    _worn(point, aid, label, kind, f"explorer adventure {extra}", base, parts, presets, build="worn_explorer")
+
+
+TEDDY, PINE, BARK, FROST, NIGHT = "teddy", "pine", "dark_brown", "office_grey", "metal_dark"
+_explorer("hat", "GW_TrapperHat_01", "Trapper hat", "trapper-hat", "trapper hat winter fur flaps arctic snow warm brown", "Brown", {"Hat": TEDDY, "Fur": CREAM},
+          (("Green", (PINE, "tan")), ("Navy", (NAVY, "grey_cat")), ("Red", (BERRY, BARK))))
+_explorer("hat", "GW_BushHat_01", "Bush hat", "bush-hat", "bush hat wide brim desert jungle safari brown", "Brown", {"Hat": TEDDY, "Band": BARK, "Pin and bead": GOLD},
+          (("Green", ("fabric_green", BARK, GOLD)), ("Sand", ("linen", TEDDY, GOLD)), ("Black", (BLACK, MAROON, STEEL))))
+_explorer("hat", "GW_CaptainCap_01", "Captain's cap", "captain-cap", "captain cap ship sea boat anchor white", "White", {"Top": PALE, "Band": NAVY, "Peak": BLACK, "Cord and anchor": GOLD},
+          (("Navy", (NAVY, BLACK, "rubber", GOLD)), ("Black", (BLACK, MAROON, "rubber", STEEL))))
+_explorer("hat", "GW_SailorCap_01", "Sailor's cap", "sailor-cap", "sailor cap sea boat navy white", "White", {"Brim": PALE, "Crown": "linen", "Edge": NAVY}, (("Blue", ("label_blue", SKY, PALE)), ("Red", (BERRY, MAROON, PALE))))
+_explorer("hat", "GW_RainHat_01", "Rain hat", "rain-hat", "rain hat fisherman storm sea yellow", "Yellow", {"Hat": YELLOW, "Inside": NAVY}, (("Red", (BERRY, BLACK)), ("Green", (PINE, BLACK)), ("Navy", (NAVY, YELLOW))))
+_explorer("hat", "GW_NetHat_01", "Hat with a net", "net-hat", "net hat insects mosquito beekeeper jungle tan", "Tan", {"Hat": "tan", "Band and cord": PINE}, (("White", (PALE, NAVY)), ("Green", ("fabric_green", BARK)), ("Hay", ("straw", MAROON))))
+_explorer("hat", "GW_BubbleHelmet_01", "Glass space helmet", "space-helmet", "space helmet astronaut moon mars bubble glass", "White", {"Ring": PALE, "Sockets": "food_orange", "Catch": BERRY},
+          (("Orange", ("food_orange", PALE, BLACK)), ("Blue", ("label_blue", YELLOW, BERRY)), ("Black", (BLACK, GOLD, BERRY))))
+_explorer("face", "GW_SkiGoggles_01", "Ski goggles", "ski-goggles", "ski goggles snow arctic mountain orange lens", "White with a blue strap", {"Frame": PALE, "Strap": "label_blue", "Lens": "food_orange"},
+          (("Black", (BLACK, BERRY, SKY)), ("Pink", ("fabric_pink", PURPLE, "glow_cyan"))))
+_explorer("face", "GW_GlacierGlasses_01", "Glacier glasses", "glacier-glasses", "glacier glasses sunglasses round leather snow mountain", "Brown leather", {"Shields": "leather_brown", "Frame": STEEL, "Lens": BLACK},
+          (("Black leather", (NIGHT, GOLD, BLACK)), ("White leather", (PALE, STEEL, BLACK))))
+_explorer("back", "GW_TrekPack_01", "Trekking pack", "backpack", "trekking pack backpack hiking camping mat bottle cup green", "Green", {"Bag": PINE, "Lid and pockets": "fabric_green", "Mat": YELLOW, "Cup": BERRY, "Bottle": "food_orange"},
+          (("Blue", (NAVY, "label_blue", "food_orange", YELLOW, STEEL)), ("Red", (MAROON, BERRY, NIGHT, PALE, SKY))))
+_explorer("back", "GW_LifePack_01", "Life-support pack", "life-pack", "life support pack astronaut space oxygen tanks hoses white", "White", {"Box": PALE, "Tanks and straps": FROST, "Tank rings": "food_orange"},
+          (("Orange", ("food_orange", PALE, BLACK)), ("Black", (BLACK, "grey_suit", GOLD))))
+_explorer("back", "GW_BackSnowshoes_01", "Snowshoes on the back", "snowshoes", "snowshoes snow winter arctic wood", "Wood", {"Frames": "tan", "Web": CREAM, "Ties": BARK}, (("Red", (BERRY, PALE, BLACK)), ("Blue", ("label_blue", PALE, NAVY))))
+_explorer("neck", "GW_KnitCollar_01", "Knitted collar", "knit-collar", "knitted collar snood scarf winter warm wool", "Brown and cream", {"Outer rolls": TEDDY, "Middle roll": CREAM},
+          (("White and red", (BERRY, PALE)), ("Navy and grey", (NAVY, "grey_cat")), ("Green and sand", (PINE, "tan"))))
+_explorer("hang", "GW_NeckBinoculars_01", "Binoculars on a strap", "binoculars", "binoculars strap birds watching sea green", "Green", {"Barrels": PINE, "Strap": TEDDY, "Ends": BLACK},
+          (("Black", (NIGHT, BERRY, BLACK)), ("Sand", ("tan", BARK, BLACK)), ("Blue", ("label_blue", YELLOW, BLACK))))
+_explorer("hang", "GW_NeckCompass_01", "Compass on a cord", "compass", "compass cord brass north direction", "Brass", {"Case": GOLD, "Cord": "leather_brown"}, (("Silver", (STEEL, BLACK)), ("Copper", ("copper", NAVY))))
+for _aid, _label, _extra, _edge in (("GW_Patch_01", "Mountain patch", "mountain sun climbing", BERRY), ("GW_Patch_02", "Moon patch", "moon rocket space", PALE), ("GW_Patch_03", "Sailing patch", "sail boat sea waves", YELLOW)):
+    _explorer("chest", _aid, _label, "patch", f"{_extra} patch badge stitched round", "As stitched", {"Rim": _edge}, (("Black rim", (BLACK,)), ("Green rim", ("plant_green",))))
+_explorer("chest", "GW_ChestRadio_01", "Radio on the chest", "radio", "radio walkie talkie chest clip yellow", "Yellow", {"Case": YELLOW, "Front and antenna": BLACK}, (("Orange", ("food_orange", BLACK)), ("Black", (NIGHT, BLACK)), ("Blue", ("label_blue", BLACK))))
+_explorer("wrist", "GW_RopeBracelet_01", "Rope bracelet", "bracelet", "rope bracelet plaited cord orange green", "Orange and green", {"First cord": "food_orange", "Second cord": PINE, "Clasp": BLACK},
+          (("White and blue", ("label_blue", PALE, BLACK)), ("Red and black", (BERRY, BLACK, STEEL)), ("Pink and violet", ("fabric_pink", PURPLE, PALE))))

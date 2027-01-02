@@ -1163,6 +1163,10 @@ Four bodies, `GP_Wardrobe_Man_01`, `_Woman_01`, `_ManBroad_01` and `_WomanBroad_
 
 7 new models that go in a person's hand (`art/scripts/carried.py`, group `carried`, `tools/catalog_carried.py`, brief `docs/assets/briefs/carried.md`); the site goes to 2,107. Made for an office game where people walk in with something. The open and the furled umbrella are two models a game swaps, not one that folds. `tests/test_carried.py` holds the floor, that every part touches the rest, that nothing flickers, the materials and that there is something to hold at the height the brief gives. Not checked: not opened in a game engine other than three.js.
 
+## Parked and working vehicles by era (2027-01-02)
+
+13 things that stand at the curb (hot dog cart, grocer's tricycle, road roller, telephone line truck; cargo bike, delivery moped, bucket truck, small excavator, dock for shared bikes; courier pod, hover bike, repair rig, delivery robot), each with a far version (`art/scripts/curb_fifties.py`, `curb_today.py`, `curb_neon.py` on `curb_kit.py`, listed in `tools/catalog_curb.py`, brief `docs/assets/briefs/curb-vehicles.md`); the site goes to 2,822. For an office game's streets, where only cars stood parked. Held by `tests/test_curb.py`: sizes against the real ones, one piece, on the ground, no flicker, wheels that turn clear, far versions that pass for the near ones. The ends of the chrome bumpers of five older 1950s models (box, stake and tow truck, fire engine, small car) ran into their front tires and are shorter now (`traffic_kit._bumpers`). **Found, not fixed:** tires that reach a few centimeters into the body or the arch on `GV_MotorScooter_Fifties_01` and on older sedans, police cars, vans, ambulances, fire engines and `GV_SchoolBus_03` (see the same test's `inside`). **Not done:** the digger's, the bucket truck's and the rig's arms do not move; the delivery robot's lid does not open; nobody sits on or stands in them; the dock holds no bikes. **Not checked:** in a game engine other than three.js, on a phone.
+
 ## Aircraft by era (2027-01-02)
 
 10 aircraft (propeller airliner, biplane, biplane with a plain banner, blimp; business jet, helicopter, small plane; airship, tiltrotor, shuttle), each with a far version (`art/scripts/aircraft_fifties.py`, `aircraft_today.py`, `aircraft_neon.py` on `aircraft_kit.py`, listed in `tools/catalog_aircraft.py`, brief `docs/assets/briefs/aircraft.md`); the site goes to 2,604. For the sky outside an office game's windows, where one airliner flew in every era. Modeled as they fly, with folding wheels up. Propellers and rotors are parts of kind `spin` in the far versions too, so a game can turn them. `traffic_kit.picture_front` takes `least` to paint a window into a sloping nose. Held by `tests/test_aircraft.py`: sizes against the real ones, one piece, no flicker, green lamp on the right, rotors that turn clear. **Not done:** wheels do not fold out; nobody sits inside. **Not checked:** in a game engine other than three.js, on a phone.
@@ -1299,11 +1303,11 @@ New in `landmark_kit.py`: `shop_floor` (shop windows with street doors between t
 
 ## Street music, squares and river banks (2027-01-02)
 
-Seventeen far pieces asked for by the game Next Cube Over (`art/scripts/street_music.py`, `city_squares.py`, `tools/catalog_squares.py`, briefs `docs/assets/briefs/street-music.md` and `city-squares.md`, `tests/test_squares.py`); the site goes to 2,754. The musicians are the game's own people, who stand, so beside the small drum kit there is a set of drums to stand at. The book stall's origin is on top of the wall it sits on; the pier's back edge is the quay wall, 6 m above the water. What every far set keeps to (sizes as in its brief, light, on the ground, closed, no flicker, nothing loose) is now in `tests/far_set.py`, to mix into a set's own tests. **Not checked:** in the game, at night, FBX.
+Seventeen far pieces asked for by the game Next Cube Over (`art/scripts/street_music.py`, `city_squares.py`, `tools/catalog_squares.py`, briefs `docs/assets/briefs/street-music.md` and `city-squares.md`, `tests/test_squares.py`); the site goes to 2,870. The musicians are the game's own people, who stand, so beside the small drum kit there is a set of drums to stand at. The book stall's origin is on top of the wall it sits on; the pier's back edge is the quay wall, 6 m above the water. What every far set keeps to (sizes as in its brief, light, on the ground, closed, no flicker, nothing loose) is now in `tests/far_set.py`, to mix into a set's own tests. **Not checked:** in the game, at night, FBX.
 
 ## A city park and its trees (2027-01-02)
 
-Twenty far pieces for a park outside an office window (`art/scripts/park_play.py`, `park_sights.py`, `park_trees.py` with `park_kit.py`, `tools/catalog_park.py`, brief `docs/assets/briefs/park.md`); the site goes to 2,737. Most have at most 900 triangles; the ones with a fence or many thin parts have more. The carousel's part `Platform` turns; nothing else moves, and nobody is on them. Trees wear their season as a paint: `tests/test_paints.py` wants every color of an `NT_` model in its paints, so each tree lists its leaves, shade and trunk. `boat_kit.hull` with a rail and much flare lets the inner wall come through the outer one near the deck, so the rowing boat has a hull of its own. **Not checked:** in the game, at night, FBX.
+Twenty far pieces for a park outside an office window (`art/scripts/park_play.py`, `park_sights.py`, `park_trees.py` with `park_kit.py`, `tools/catalog_park.py`, brief `docs/assets/briefs/park.md`); the site goes to 2,853. Most have at most 900 triangles; the ones with a fence or many thin parts have more. The carousel's part `Platform` turns; nothing else moves, and nobody is on them. Trees wear their season as a paint: `tests/test_paints.py` wants every color of an `NT_` model in its paints, so each tree lists its leaves, shade and trunk. `boat_kit.hull` with a rail and much flare lets the inner wall come through the outer one near the deck, so the rowing boat has a hull of its own. **Not checked:** in the game, at night, FBX.
 
 ## A parade, a film crew, a festival, a race, fireworks (2027-01-02)
 
@@ -1334,6 +1338,14 @@ The second set in `catalog_things.py`, for the office game's floors in the style
 ## Playful: 22 things and 19 to wear (2027-01-02)
 
 The third set in `catalog_things.py`: `desk_playful.py` (brief `docs/assets/briefs/playful-things.md`) and `worn_playful.py` (brief `worn.md`, "Costumes and jokes"). The site goes to 2,697. The chicken and the ukulele are two models each, one for the desk and one for a hand. **Not checked:** FBX, another engine, the moving parts in an engine.
+
+## Everyday: 26 things and 20 to wear (2027-01-02)
+
+The fourth set in `catalog_things.py`: `desk_everyday.py` (brief `docs/assets/briefs/everyday-things.md`) and `worn_everyday.py` (brief `worn.md`, "Everyday"). The site goes to 2,752. The head scarf is made for a head without hair (`ON_SKIN` in `tests/test_worn.py`): a game leaves the hair out while it is worn. **Not checked:** FBX, another engine, the moving parts in an engine, and the head scarf, turban and kippah by someone who wears one.
+
+## Explorer: 24 things and 20 to wear (2027-01-02)
+
+The fifth set in `catalog_things.py`: `desk_explorer.py` (brief `docs/assets/briefs/explorer-things.md`) and `worn_explorer.py` (brief `worn.md`, "Explorer"); the anchor and the snowshoe both use are in `explorer_shapes.py`. The site goes to 2,796. **Not checked:** FBX, another engine, the trunk's lid in an engine.
 
 ## Things for a cat or a dog (2027-01-02)
 

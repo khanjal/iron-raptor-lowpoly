@@ -2453,3 +2453,11 @@ BUILD.update(catalog_companions.BUILD_COMPANIONS)
 PAINTS.update(catalog_companions.PAINTS_COMPANIONS)
 for _id, _r in catalog_companions.ASSETS_COMPANIONS.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
+# ===== Parked and working vehicles by era (tools/catalog_curb.py) ======================================================
+import catalog_curb  # noqa: E402
+
+BUILD.update(catalog_curb.BUILD_CURB)
+PAINTS.update(catalog_curb.PAINTS_CURB)
+for _id, _r in catalog_curb.ASSETS_CURB.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
