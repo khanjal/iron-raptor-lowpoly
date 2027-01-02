@@ -9,9 +9,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import era_neon as neon
 import fresh_inlay as inlay
 import fresh_lib as lib
-from aircraft_kit import body, fin, lamps, pod, spun, windows, wing
+from aircraft_kit import body, door, fin, lamp, lamps, pod, spun, windows, wing
 from era_shapes import letter
-from traffic_kit import SIDES, block, pair, picture, picture_front, rod, strip
+from traffic_kit import SIDES, block, pair, picture, picture_front, picture_top, rod, strip
 
 PIECES, _piece = lib.registry()
 SHELL, TRIM, PANE, WHITE, ORANGE = "alien_dark", "metal_dark", "screen", "enamel_white", "basket_orange"
@@ -42,7 +42,7 @@ def airship(p, far):
             neon.far_pod(p, at, 2.3, 1.3) if far else neon.pod(p, f"Pod_{name}{letter(s)}", at, 2.3, 1.3, 70.0)
             rod(p, TRIM, (s * 6.0, y, z - 2.6), (s * 8.15, y, z - 3.2), 0.34, n=4 if far else 6)
     lamps(p, 10.48, 27.6, z + 0.40, 0.35)
-    block(p, "glow_red", (-0.5, half - 0.05, z - 0.25), (0.5, half + 0.12, z + 0.25))
+    block(p, "glow_white", (-0.5, half - 0.05, z - 0.25), (0.5, half + 0.12, z + 0.25))
     block(p, TRIM, (-1.0, -6.0, 0.0), (1.0, 4.0, 0.45))
     if far:
         return p
@@ -75,18 +75,18 @@ def tiltrotor(p, far):
         hub = (x, -2.62, h)
         if far:
             pod(p, far, SHELL, x, h, [(-2.4, 0.26), (-1.7, 0.50), (0.9, 0.50), (1.6, 0.30)])
+            lamp(p, s, x / s + 0.5, 0.0, h, 0.14)
             spun(p, far, f"Rotor_{side}", hub, "y", (3, 3.3, 0.36, TRIM, CYAN, 30, WHITE, 0.24))
         else:
             with p.part(f"Pod_{side}", pivot=(x, 0.0, h), kind="hinge", axis="x", limit=-90.0):
                 pod(p, far, SHELL, x, h, [(-2.4, 0.26), (-1.7, 0.50), (0.9, 0.50), (1.6, 0.30)])
                 pod(p, far, CYAN, x, h, [(1.55, 0.24), (1.66, 0.22)], 8)
+                lamp(p, s, x / s + 0.5, 0.0, h, 0.14)
             spun(p, far, f"Rotor_{side}", hub, "y", (3, 3.3, 0.36, TRIM, CYAN, 30, WHITE, 0.24), on=f"Pod_{side}")
-    lamps(p, 2.5, 7.0, 4.62, 0.10)
     block(p, WARM, (-0.16, -6.66, z - 0.33), (0.16, -6.5, z - 0.20))
     if far:
         return p
-    for y in (-3.45, -2.98):
-        picture(p, WHITE, TRIM, strip(y, y + 0.03, z - 0.08, z + 0.85), outer=True)
+    door(p, (WHITE, CYAN), TRIM, (-3.58, z - 0.62), (-2.96, z + 0.90), 0.03)
     picture_front(p, PANE, WHITE, strip(-0.04, 0.04, z, z + 0.95), 0.15)
     for s in SIDES:                                                             # the covers over the folded wheels
         picture(p, SHELL, TRIM, strip(-0.5, 1.4, 0.0, z - 0.95))
@@ -107,7 +107,7 @@ def shuttle(p, far):
     picture(p, WHITE, PANE, [(-8.1, 1.90), (-6.5, 1.95), (-6.1, 2.45), (-6.9, 2.40)])
     for s in SIDES:
         x = sorted((s * 0.05, s * 0.66))
-        lib.skin(p, PANE, [[(x[0], y, z + d), (x[1], y, z + d)][::1] + [(x[1], y + 1.25, z + 0.415 + d), (x[0], y + 1.25, z + 0.415 + d)] for y, z, d in ((-8.9, 2.117, 0.02), (-8.9, 2.117, -0.06))])
+        lib.skin(p, PANE, [[(x[0], y, z + d), (x[1], y, z + d)] + [(x[1], y + 1.25, z + 0.415 + d), (x[0], y + 1.25, z + 0.415 + d)] for y, z, d in ((-8.9, 2.117, 0.02), (-8.9, 2.117, -0.06))])
     wing(p, far, WHITE, [(1.6, -4.2, 1.02, 13.0, 0.60), (3.6, 1.2, 1.06, 8.2, 0.44), (7.6, 6.6, 1.20, 3.6, 0.22)])
     for s in SIDES:
         fin(p, far, ORANGE, [(1.10, 6.5, 3.9, 0.24), (4.1, 9.2, 2.1, 0.12)], x=s * 7.6, lean=s * 0.28)
@@ -116,16 +116,14 @@ def shuttle(p, far):
     for x, h in ((-1.65, 1.55), (1.65, 1.55), (0.0, 1.95)):
         pod(p, far, TRIM, x, h, [(10.1, 0.50), (10.9, 0.72)])
         pod(p, far, CYAN, x, h, [(10.6, 0.50), (10.93, 0.58)])
-    lamps(p, 8.05, 8.55, 2.60, 0.12)
+    lamps(p, 8.14, 9.20, 2.60, 0.14)
+    for y0 in (-1.4, 2.4):                                                      # the doors of the cargo bay
+        for x0, x1 in ((-1.1, -0.05), (0.05, 1.1)):
+            picture_top(p, WHITE, TRIM, [(x0, y0), (x1, y0), (x1, y0 + 3.5), (x0, y0 + 3.5)])
     block(p, WARM, (-0.20, -11.56, 1.04), (0.20, -11.40, 1.18))
     if far:
         return p
-    for y in (-4.55, -3.75):
-        picture(p, WHITE, TRIM, strip(y, y + 0.04, 1.62, 2.85))
-    for y0 in (-1.4, 2.4):
-        for s in SIDES:
-            x = sorted((s * 0.06, s * 1.0))
-            block(p, TRIM, (x[0], y0, 3.30), (x[1], y0 + 3.3, 3.52 + (0.06 if y0 > 0 else 0.0)))
+    door(p, (WHITE,), TRIM, (-4.55, 1.56), (-3.72, 2.80), 0.04)
     return p
 
 

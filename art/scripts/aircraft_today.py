@@ -7,7 +7,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import fresh_lib as lib
-from aircraft_kit import GLASS, bars, body, fin, lamps, line, pod, spun, wheel, windows, wing
+from aircraft_kit import GLASS, bars, body, door, fin, lamps, line, pod, spun, wheel, windows, wing
 from traffic_kit import SIDES, block, pair, picture, picture_front, rod, strip, sweep
 
 PIECES, _piece = lib.registry()
@@ -37,11 +37,10 @@ def business_jet(p, far):
     lamps(p, 7.19, 2.02, 0.74, 0.07)
     if far:
         return p
-    picture(p, WHITE, METAL, strip(-5.35, -5.32, z - 0.05, z + 0.70), outer=True)   # the door behind the flight deck
-    picture(p, WHITE, METAL, strip(-4.62, -4.59, z - 0.05, z + 0.70), outer=True)
+    door(p, (WHITE, BLUE), DARK, (-5.35, z - 0.50), (-4.60, z + 0.72), 0.03)     # behind the flight deck
     for s in SIDES:
         rod(p, DARK, (s * 6.6, 2.75, 0.58), (s * 6.6, 3.05, 0.57), 0.012, n=3)
-    p.box("label_red", (0, 0.4, z + 0.93), (0.10, 0.22, 0.08))
+    p.box("glow_red", (0, 0.4, z + 0.93), (0.10, 0.22, 0.08))
     return p
 
 
@@ -72,9 +71,8 @@ def helicopter(p, far):
         return p
     for s in SIDES:                                                             # the frame between the front panes, and the doors' edges
         sweep(p, RED, [(0.03 * s, y, z) for y, z in ((-2.96, 1.24), (-2.70, 1.545), (-2.15, 1.885), (-1.35, 2.125))], 0.03, n=3)
-    for y in (-0.47, 0.50):
-        picture(p, RED, DARK, strip(y, y + 0.02, 0.84, 1.96), outer=True)
-    p.box("label_red", (0, 1.15, 2.09), (0.08, 0.10, 0.10))
+    door(p, (RED, WHITE), DARK, (-0.45, 0.84), (0.42, 1.97), 0.02)
+    p.box("glow_red", (0, 1.15, 2.09), (0.08, 0.10, 0.10))
     rod(p, METAL, (0, 2.9, 1.60), (0, 2.9, 1.25), 0.012, n=3)
     return p
 
@@ -88,7 +86,7 @@ def small_plane(p, far):
     for a, b, c in ((-0.98, -0.02, -0.72), (0.08, 0.72, 0.08), (0.82, 1.42, 0.82)):
         picture(p, WHITE, GLASS, [(a, 1.48), (b, 1.48), (b - (0.20 if a > 0.5 else 0.0), 1.96), (c, 1.96)], outer=True)
     wing(p, far, WHITE, [(0.0, -0.95, 2.30, 1.62, 0.22), (2.6, -0.95, 2.33, 1.62, 0.20), (5.2, -0.72, 2.41, 1.12, 0.12), (5.48, -0.52, 2.42, 0.72, 0.06)])
-    bars(p, WHITE, [((0.50, -0.50, 0.98), (2.55, -0.30, 2.28))], 0.05, far)
+    bars(p, WHITE, [((0.34, -0.50, 1.05), (2.55, -0.30, 2.28))], 0.05, far)
     wing(p, far, WHITE, [(0.0, 3.15, 1.62, 1.15, 0.10), (1.72, 3.40, 1.62, 0.80, 0.06)])
     fin(p, far, ORANGE, [(1.56, 2.35, 1.95, 0.10), (1.90, 3.10, 1.30, 0.10), (2.70, 3.72, 0.78, 0.06)])
     spun(p, far, "Prop", (0, -3.50, 1.20), "y", (2, 0.95, 0.16, DARK, WHITE, 70, WHITE, 0.17))
@@ -103,9 +101,8 @@ def small_plane(p, far):
     for s in SIDES:                                                             # covers over the main wheels
         lib.skin(p, WHITE, [[(s * 1.20 + w * k, y, z) for k, z in ((-1, 0.24), (1, 0.24), (0.7, 0.24 + h), (-0.7, 0.24 + h))] for y, w, h in ((-0.10, 0.03, 0.05), (0.12, 0.11, 0.20), (0.50, 0.11, 0.20), (0.92, 0.02, 0.04))])
         p.cyl(BLACK, (s * 0.20, -3.37, 1.26), 0.09, 0.06, n=6, axis="y")
-    for y in (-0.99, 0.02):
-        picture(p, WHITE, METAL, strip(y, y + 0.02, 0.98, 1.47), outer=True)
-    p.box("label_red", (0, 4.02, 2.735), (0.05, 0.09, 0.08))
+    door(p, (WHITE, ORANGE), DARK, (-1.00, 1.00), (0.03, 2.00), 0.02)
+    p.box("glow_red", (0, 4.02, 2.735), (0.05, 0.09, 0.08))
     return p
 
 

@@ -8,7 +8,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import fresh_lib as lib
-from aircraft_kit import GLASS, bars, body, fin, lamps, line, pod, spun, wheel, windows, wing
+from aircraft_kit import GLASS, bars, body, door, fin, lamps, line, pod, spun, wheel, windows, wing
 from traffic_kit import SIDES, pair, picture, picture_front, rod, strip
 
 PIECES, _piece = lib.registry()
@@ -39,12 +39,11 @@ def prop_liner(p, far):
             spun(p, far, f"Prop_{name}{'L' if s > 0 else 'R'}", (s * x, front - 0.22, h), "y", (4, 2.05, 0.30, DARK, "paint_yellow", 45, METAL, 0.24))
     if far:
         return p
-    for ys in ((-12.15, -11.35), (9.3, 10.05)):                                  # the passenger doors: an outline in the surface
-        picture(p, WHITE, METAL, strip(ys[0], ys[0] + 0.05, z + 0.60, z + 1.10), outer=True)
-        picture(p, WHITE, METAL, strip(ys[1] - 0.05, ys[1], z + 0.60, z + 1.10), outer=True)
+    for y in (-12.15, 9.25):                                                    # the passenger doors
+        door(p, (WHITE, RED, METAL), DARK, (y, z - 0.50), (y + 0.85, z + 1.22), 0.05)
     for s in SIDES:
-        for x, lead, h in ((5.1, -3.3, 1.62), (10.0, -2.9, 1.86)):
-            rod(p, DARK, (s * (x + 0.72), lead - 1.6, h - 0.45), (s * (x + 0.80), lead - 0.7, h - 0.45), 0.10, n=5)          # exhausts
+        for x, front, h in ((5.1, -7.3, 1.06), (10.0, -6.5, 1.40)):             # exhausts, along the pods
+            rod(p, DARK, (s * (x + 0.66), front + 1.3, h - 0.26), (s * (x + 0.45), front + 3.5, h - 0.17), 0.09, n=5)
     rod(p, METAL, (0, -9.0, z + 1.6), (0, -8.8, z + 2.3), 0.03, n=3)
     rod(p, METAL, (0, -8.8, z + 2.28), (0, 13.6, z + 4.0), 0.012, n=3)            # the aerial wire to the fin
     return p
@@ -85,9 +84,9 @@ def _biplane(p, far):
     rod(p, DARK, (0, 3.9, 1.58), (0, 4.25, 1.28), 0.035, n=4)                     # the tail wheel's leg
     wheel(p, far, 0.0, 4.28, 0.13, 0.08, z=1.24)
     for y in (-0.35, 0.75):                                                     # the two cockpits: a dark opening with a padded rim, and a screen
-        p.cyl(BLACK, (0, y + 0.12, 2.125), 0.27, 0.11, n=6 if far else 10)
+        p.cyl(BLACK, (0, y + 0.12, 2.09), 0.29, 0.08, n=6 if far else 10)
         if not far:
-            p.cyl("leather_brown", (0, y + 0.12, 2.115), 0.33, 0.08, n=10)
+            lib.lathe(p, "leather_brown", [(2.05, 0.33), (2.17, 0.32), (2.17, 0.26), (2.05, 0.26)], centre=(0, y + 0.12), n=10, wrap=True)
         lib.skin(p, "clear_glass" if not far else GLASS, [[(-0.24, y - 0.34 + d, 2.07), (0.24, y - 0.34 + d, 2.07), (0.17, y - 0.20 + d, 2.36), (-0.17, y - 0.20 + d, 2.36)] for d in (0.0, 0.02)])
     spun(p, far, "Prop", (0, -2.98, 1.55), "y", (2, 1.30, 0.20, "wood_dark", None, 90, METAL, 0.12))
     lib.lathe(p, DARK, [(-2.90, 0.20), (-2.50, 0.26)], centre=(0, 1.55), axis="y", n=8)
@@ -126,7 +125,9 @@ def blimp(p, far):
     z, half = 9.1, 23.0
     share = [(-1.0, 0.06), (-0.965, 0.30), (-0.88, 0.56), (-0.72, 0.80), (-0.50, 0.95), (-0.22, 1.0), (0.10, 0.96), (0.42, 0.80), (0.70, 0.54), (0.90, 0.26), (1.0, 0.05)]
     stations = [(half * t, 5.9 * r, 5.9 * r, z) for t, r in share]
-    body(p, far, stations, lambda band, rise: RED if abs(rise) < 20 and band not in (0, 9) else METAL, (DARK, METAL), sides=16)
+    body(p, far, stations, lambda band, rise: RED if not far and abs(rise) < 20 and band not in (0, 9) else METAL, (DARK, METAL), sides=16)
+    if far:                                                                     # the belt, as high as a side of the near bag
+        line(p, METAL, RED, [(half * t, z - 1.15 * r, z + 1.15 * r) for t, r in share[1:-1]])
     for axis in ("across", "up"):
         rows = [(1.2, 14.2, 7.6, 0.34), (4.9, 16.4, 5.6, 0.26), (5.9, 17.4, 4.3, 0.16)]
         if axis == "across":
@@ -142,7 +143,7 @@ def blimp(p, far):
     for s in SIDES:
         rod(p, METAL, (s * 0.9, -3.6, 2.25), (s * 2.1, -3.5, 2.05), 0.09, n=4)
         rod(p, METAL, (s * 0.9, -3.3, 1.75), (s * 2.1, -3.3, 1.95), 0.06, n=4)
-        pod(p, far, RED, s * 2.25, 2.05, [(-4.4, 0.20), (-4.1, 0.40), (-3.1, 0.40), (-2.6, 0.18)], 8)
+        pod(p, far, METAL, s * 2.25, 2.05, [(-4.4, 0.20), (-4.1, 0.40), (-3.1, 0.40), (-2.6, 0.18)], 8)
         spun(p, far, f"Prop_{'L' if s > 0 else 'R'}", (s * 2.25, -2.50, 2.05), "y", (2, 1.0, 0.17, DARK, None, 20, METAL, 0.12))
     rod(p, DARK, (0, -6.2, 1.2), (0, -6.2, 0.34), 0.09, n=5)
     wheel(p, far, 0.0, -6.2, 0.34, 0.20)
@@ -157,8 +158,7 @@ def blimp(p, far):
         rod(p, DARK, (s * 1.0, -8.0, 1.10), (s * 1.0, -4.0, 1.10), 0.035, n=3)     # the rail to hold it by, on two posts
         for y in (-8.0, -4.0):
             rod(p, DARK, (s * 1.0, y, 1.10), (s * 0.86, y, 1.35), 0.03, n=3)
-    for y in (-3.72, -3.06):                                                    # the door behind the windows
-        picture(p, WHITE, DARK, strip(y, y + 0.03, 1.72, 3.10))
+    door(p, (WHITE,), DARK, (-3.78, 1.75), (-3.02, 3.30))                         # behind the windows
     return p
 
 

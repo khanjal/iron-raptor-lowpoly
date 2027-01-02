@@ -177,6 +177,11 @@ def picture_front(p, ground, colour, outline, least=0.5):
     _paint(p, ground, colour, [Vector((x, 0, z)) for x, z in outline], Vector((0, -1, 0)), least=least)
 
 
+def picture_top(p, ground, colour, outline):
+    """The same on faces that look up; outline = corners (x, y)."""
+    _paint(p, ground, colour, [Vector((x, y, 0)) for x, y in outline], Vector((0, 0, 1)))
+
+
 def _paint(p, ground, colour, corners, facing, outer=False, least=0.5):
     middle = sum(corners, Vector()) / len(corners)
     base, mark = p._bm(ground), p._bm(colour)

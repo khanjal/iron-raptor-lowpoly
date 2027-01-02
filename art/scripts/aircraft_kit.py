@@ -11,7 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import fresh_inlay as inlay
 import fresh_lib as lib
 from fresh_lib import lathe, rod
-from traffic_kit import SIDES, picture
+from traffic_kit import SIDES, picture, strip
 
 GLASS = "glass"
 NEAR_SIDES, FAR_SIDES = 12, 8
@@ -97,8 +97,21 @@ def wheel(p, far, x, y, radius, wide=0.16, z=None, hub="metal_galv"):
 
 def lamps(p, x, y, z, size=0.14):
     """The lamps of way: green on the right, red on the left."""
-    p.box("glow_green", (-x, y, z), (size, size * 2, size))
-    p.box("label_red", (x, y, z), (size, size * 2, size))
+    for s in SIDES:
+        lamp(p, s, x, y, z, size)
+
+
+def lamp(p, s, x, y, z, size=0.14):
+    """One of them: s = 1 for the left."""
+    p.box("glow_red" if s > 0 else "glow_green", (s * x, y, z), (size, size * 2, size))
+
+
+def door(p, walls, colour, low, high, wide=0.035):
+    """The outline of a door on both sides, in the surface. walls = the colors it runs over; low, high = its corners (y, z)."""
+    (y0, z0), (y1, z1) = low, high
+    for box in ((y0, y0 + wide, z0, z1), (y1 - wide, y1, z0, z1), (y0, y1, z0, z0 + wide), (y0, y1, z1 - wide, z1)):
+        for wall in walls:
+            picture(p, wall, colour, strip(*box), outer=True)
 
 
 def windows(p, far, wall, ys, zs, count, wide, glass=GLASS):

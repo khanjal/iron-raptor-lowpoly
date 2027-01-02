@@ -15,7 +15,7 @@ from tests.test_traffic import cuts
 from tools import make_manifest
 from tools.catalog_aircraft import ASSETS_AIRCRAFT, NEAR, far_id
 
-MOST, MOST_FAR = 2700, 1200
+MOST, MOST_FAR = 3200, 1250
 REAL = {"GV_PropLiner_Fifties_01": (38.9, 9.7, 34.2), "GV_Biplane_Fifties_01": (9.8, 2.9, 7.5), "GV_SmallPlane_01": (11.0, 2.7, 8.3),
         "GV_BusinessJet_01": (14.6, 4.3, 17.7)}                                # m, width x height x length; where they come from is in the brief
 SPINNING = {"GV_PropLiner_Fifties": 4, "GV_Biplane_Fifties": 1, "GV_BannerPlane_Fifties": 1, "GV_Blimp_Fifties": 2, "GV_Helicopter": 2, "GV_SmallPlane": 1,
@@ -70,7 +70,7 @@ class Aircraft(unittest.TestCase):
                 points = [p for name, tri in faces(aid) if name == "glow_green" for p in tri]
                 self.assertTrue(points)
                 self.assertLess(max(p[0] for p in points), 0)                   # the front faces +Z, so the right is -X
-                self.assertTrue([1 for name, tri in faces(aid) if name == "label_red" and min(p[0] for p in tri) > 0])
+                self.assertTrue([1 for name, tri in faces(aid) if name == "glow_red" and min(p[0] for p in tri) > 0])
 
     def test_rotors_spin_clear(self):
         for stem, count in SPINNING.items():
