@@ -1257,6 +1257,6 @@ The hover scooter's origin is on the ground although nothing touches it there: i
 
 ## Chicago at its real corners (2027-01-02)
 
-Eleven buildings that stand for real ones at five corners of Chicago (`art/scripts/chicago_river.py`, `chicago_loop.py`, rows in `tools/catalog_buildings.py`, brief `docs/assets/briefs/chicago-corners.md`); the site goes to 2,343. They keep the place, kind and size of the real ones and change the details those are known by, which the game's owner asked for. Each row of the brief says what the real one is like and what differs here.
+Eleven buildings that stand for real ones at five corners of Chicago (`art/scripts/chicago_river.py`, `chicago_loop.py`, rows in `tools/catalog_buildings.py`, brief `docs/assets/briefs/chicago-corners.md`); the site goes to 2,399. They keep the place, kind and size of the real ones and change the details those are known by, which the game's owner asked for. Each row of the brief says what the real one is like and what differs here.
 
 `GB_WhiteOfficeWing_01` has two footbridges 18 m long that reach the back of `GB_ClockTowerOffice_01` when that stands 18 m in front of it. Checked with `tests/test_city_buildings.py` and looked at from the street, close and above in three.js. **Not checked:** in the game, at night, FBX, or by someone who lives there. Plans that no page gives are judged.
