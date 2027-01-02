@@ -16369,6 +16369,809 @@
    ]
   },
   {
+   "id": "GB_CourtyardFlats_01",
+   "name": "Courtyard apartment building",
+   "type": "building/chicago/apartments",
+   "tags": [
+    "1920s",
+    "as-built",
+    "brick",
+    "brown",
+    "building",
+    "chicago",
+    "city",
+    "court",
+    "exterior",
+    "flats",
+    "garden",
+    "home",
+    "new",
+    "red",
+    "shell",
+    "tan",
+    "usa"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2590,
+   "size": [
+    32.16,
+    12.5,
+    34.17
+   ],
+   "glb": "models/GB_CourtyardFlats_01.glb",
+   "thumb": "thumbs/GB_CourtyardFlats_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 94,
+     "hex": "#7B5A3C"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#7B5A3C",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#A8553F",
+     "swap": {
+      "94": "#A8553F"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "94": "#B79A6A"
+     }
+    },
+    {
+     "name": "Brown",
+     "hex": "#7A5A44",
+     "swap": {
+      "94": "#7A5A44"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_GreystoneFlats_01",
+   "name": "Greystone of three flats",
+   "type": "building/chicago/apartments",
+   "tags": [
+    "as-built",
+    "back-porch",
+    "bay-window",
+    "building",
+    "chicago",
+    "city",
+    "cream",
+    "exterior",
+    "gray",
+    "grey",
+    "home",
+    "new",
+    "shell",
+    "stoop",
+    "three-flat",
+    "usa"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2330,
+   "size": [
+    7.218,
+    13.4,
+    21.59
+   ],
+   "glb": "models/GB_GreystoneFlats_01.glb",
+   "thumb": "thumbs/GB_GreystoneFlats_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 93,
+     "hex": "#D9CDB5"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#D9CDB5",
+     "swap": {}
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "93": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Cream",
+     "hex": "#E9DCC0",
+     "swap": {
+      "93": "#E9DCC0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_RoundTower_01",
+   "name": "Round river tower over parking",
+   "type": "building/chicago/apartments",
+   "tags": [
+    "1960s",
+    "as-built",
+    "balconies",
+    "building",
+    "chicago",
+    "city",
+    "corncob",
+    "exterior",
+    "flats",
+    "home",
+    "new",
+    "parking",
+    "round",
+    "shell",
+    "skyscraper",
+    "tan",
+    "usa",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 4896,
+   "size": [
+    38.688,
+    179.3,
+    38.688
+   ],
+   "glb": "models/GB_RoundTower_01.glb",
+   "thumb": "thumbs/GB_RoundTower_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 46,
+     "hex": "#9A9A94"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#9A9A94",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "46": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "46": "#B79A6A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_TurretFlats_01",
+   "name": "Corner flats with turret and shop",
+   "type": "building/chicago/apartments",
+   "tags": [
+    "as-built",
+    "back-porch",
+    "brick",
+    "brown",
+    "building",
+    "chicago",
+    "city",
+    "exterior",
+    "gray",
+    "grey",
+    "home",
+    "new",
+    "shell",
+    "store",
+    "tan",
+    "turret",
+    "usa"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2521,
+   "size": [
+    9.42,
+    17.8,
+    22.65
+   ],
+   "glb": "models/GB_TurretFlats_01.glb",
+   "thumb": "thumbs/GB_TurretFlats_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 67,
+     "hex": "#A8553F"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#A8553F",
+     "swap": {}
+    },
+    {
+     "name": "Brown",
+     "hex": "#7A5A44",
+     "swap": {
+      "67": "#7A5A44"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "67": "#B79A6A"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "67": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_BrickBungalow_01",
+   "name": "Brick bungalow",
+   "type": "building/chicago/house",
+   "tags": [
+    "1920s",
+    "as-built",
+    "brick",
+    "brown",
+    "building",
+    "bungalow",
+    "chicago",
+    "city",
+    "dormer",
+    "exterior",
+    "home",
+    "new",
+    "red",
+    "shell",
+    "tan",
+    "usa"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 732,
+   "size": [
+    8.3,
+    7.9,
+    20.74
+   ],
+   "glb": "models/GB_BrickBungalow_01.glb",
+   "thumb": "thumbs/GB_BrickBungalow_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 4,
+     "hex": "#9A5A3A"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#9A5A3A",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#A8553F",
+     "swap": {
+      "4": "#A8553F"
+     }
+    },
+    {
+     "name": "Brown",
+     "hex": "#7A5A44",
+     "swap": {
+      "4": "#7A5A44"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "4": "#B79A6A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_ChicagoOffice_01",
+   "name": "Early office block with wide windows",
+   "type": "building/chicago/office",
+   "tags": [
+    "1890s",
+    "as-built",
+    "building",
+    "chicago",
+    "chicago-school",
+    "city",
+    "cornice",
+    "exterior",
+    "gray",
+    "grey",
+    "new",
+    "red",
+    "shell",
+    "skyscraper",
+    "tan",
+    "usa",
+    "water-tower"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 3476,
+   "size": [
+    33.4,
+    66.3,
+    27.4
+   ],
+   "glb": "models/GB_ChicagoOffice_01.glb",
+   "thumb": "thumbs/GB_ChicagoOffice_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#7A5A44",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#A8553F",
+     "swap": {
+      "58": "#A8553F"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "58": "#B79A6A"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "58": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_ClockTowerOffice_01",
+   "name": "White office building with clock tower",
+   "type": "building/chicago/office",
+   "tags": [
+    "1920s",
+    "as-built",
+    "building",
+    "chicago",
+    "city",
+    "clock",
+    "cream",
+    "exterior",
+    "gray",
+    "grey",
+    "new",
+    "river",
+    "shell",
+    "skyscraper",
+    "terracotta",
+    "usa"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 4804,
+   "size": [
+    36.2,
+    128.7,
+    28.2
+   ],
+   "glb": "models/GB_ClockTowerOffice_01.glb",
+   "thumb": "thumbs/GB_ClockTowerOffice_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#F2F2EE",
+     "swap": {}
+    },
+    {
+     "name": "Cream",
+     "hex": "#E9DCC0",
+     "swap": {
+      "68": "#E9DCC0"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "68": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_TerracottaOffice_01",
+   "name": "White-tiled office tower with bays",
+   "type": "building/chicago/office",
+   "tags": [
+    "1890s",
+    "as-built",
+    "bay-window",
+    "building",
+    "chicago",
+    "chicago-school",
+    "city",
+    "cream",
+    "exterior",
+    "gray",
+    "grey",
+    "new",
+    "shell",
+    "skyscraper",
+    "terracotta",
+    "usa"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 3470,
+   "size": [
+    19.3,
+    63.45,
+    28.3
+   ],
+   "glb": "models/GB_TerracottaOffice_01.glb",
+   "thumb": "thumbs/GB_TerracottaOffice_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#F2F2EE",
+     "swap": {}
+    },
+    {
+     "name": "Cream",
+     "hex": "#E9DCC0",
+     "swap": {
+      "68": "#E9DCC0"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "68": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_GrandTheater_01",
+   "name": "Movie palace with tall sign",
+   "type": "building/chicago/theater",
+   "tags": [
+    "1920s",
+    "as-built",
+    "building",
+    "chicago",
+    "cinema",
+    "city",
+    "exterior",
+    "lights",
+    "marquee",
+    "movie",
+    "neon",
+    "new",
+    "pink",
+    "shell",
+    "sign",
+    "tan",
+    "usa",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1904,
+   "size": [
+    20.12,
+    29.25,
+    37.52
+   ],
+   "glb": "models/GB_GrandTheater_01.glb",
+   "thumb": "thumbs/GB_GrandTheater_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#E9DCC0",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "33": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "33": "#B79A6A"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#EFB3AC",
+     "swap": {
+      "33": "#EFB3AC"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_BracedTower_01",
+   "name": "Black tower with crossed bracing",
+   "type": "building/chicago/tower",
+   "tags": [
+    "1960s",
+    "antenna",
+    "as-built",
+    "bracing",
+    "bronze",
+    "building",
+    "chicago",
+    "city",
+    "exterior",
+    "gray",
+    "grey",
+    "new",
+    "office",
+    "shell",
+    "skyscraper",
+    "tapered",
+    "usa"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2478,
+   "size": [
+    82.062,
+    456.7,
+    51.568
+   ],
+   "glb": "models/GB_BracedTower_01.glb",
+   "thumb": "thumbs/GB_BracedTower_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#4A525A",
+     "swap": {}
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "3": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Bronze",
+     "hex": "#4A3322",
+     "swap": {
+      "3": "#4A3322"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_BundledTower_01",
+   "name": "Black tower of nine tubes",
+   "type": "building/chicago/tower",
+   "tags": [
+    "1970s",
+    "antenna",
+    "as-built",
+    "bronze",
+    "building",
+    "chicago",
+    "city",
+    "exterior",
+    "gray",
+    "grey",
+    "new",
+    "office",
+    "setback",
+    "shell",
+    "skyscraper",
+    "tallest",
+    "usa"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 3944,
+   "size": [
+    69.2,
+    524.57,
+    69.2
+   ],
+   "glb": "models/GB_BundledTower_01.glb",
+   "thumb": "thumbs/GB_BundledTower_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 130,
+     "hex": "#5C6066"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#5C6066",
+     "swap": {}
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "130": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Bronze",
+     "hex": "#4A3322",
+     "swap": {
+      "130": "#4A3322"
+     }
+    }
+   ]
+  },
+  {
    "id": "GB_GlassFlats_01",
    "name": "Glass apartment tower",
    "type": "building/city/apartments",
@@ -153611,6 +154414,80 @@
    ]
   },
   {
+   "id": "RS_PhoneBoothFar_01",
+   "name": "Phone booth, aluminum, distant",
+   "type": "roadside/phones/booth",
+   "tags": [
+    "1950s",
+    "background",
+    "black",
+    "blue",
+    "booth",
+    "city",
+    "distant",
+    "fifties",
+    "green",
+    "lod",
+    "modern",
+    "new",
+    "phone",
+    "red",
+    "street",
+    "telephone"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 108,
+   "size": [
+    0.962,
+    2.5,
+    0.962
+   ],
+   "glb": "models/RS_PhoneBoothFar_01.glb",
+   "thumb": "thumbs/RS_PhoneBoothFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "RS_PhoneBooth_01",
+    "RS_PhoneBooth_02"
+   ],
+   "paintable": [
+    {
+     "part": "Lower panels",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "40": "#B8443B"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "40": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "40": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
    "id": "RS_PhoneBooth_01",
    "name": "Phone booth, aluminum",
    "type": "roadside/phones/booth",
@@ -153681,7 +154558,8 @@
    },
    "clips": [],
    "variants": [
-    "RS_PhoneBooth_02"
+    "RS_PhoneBooth_02",
+    "RS_PhoneBoothFar_01"
    ],
    "interactions": "models/RS_PhoneBooth_01.interactions.json",
    "lights": 1,
@@ -153834,7 +154712,8 @@
    },
    "clips": [],
    "variants": [
-    "RS_PhoneBooth_01"
+    "RS_PhoneBooth_01",
+    "RS_PhoneBoothFar_01"
    ],
    "interactions": "models/RS_PhoneBooth_02.interactions.json",
    "lights": 1,
@@ -215800,6 +216679,165 @@
    ]
   },
   {
+   "id": "GR_NoodleStandFar_01",
+   "name": "Noodle stand, distant",
+   "type": "street/furniture/food-stand",
+   "tags": [
+    "background",
+    "blue",
+    "city",
+    "counter",
+    "cyberpunk",
+    "distant",
+    "food",
+    "future",
+    "futuristic",
+    "green",
+    "kiosk",
+    "lod",
+    "market",
+    "neon",
+    "new",
+    "night",
+    "noodles",
+    "ramen",
+    "red",
+    "sci-fi",
+    "stall",
+    "stools",
+    "street",
+    "violet"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 408,
+   "size": [
+    2.72,
+    3.22,
+    2.451
+   ],
+   "glb": "models/GR_NoodleStandFar_01.glb",
+   "thumb": "thumbs/GR_NoodleStandFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GR_NoodleStand_01"
+   ],
+   "paintable": [
+    {
+     "part": "Front and awning",
+     "swatch": 13,
+     "hex": "#B8443B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F6F9F",
+     "swap": {
+      "13": "#2F6F9F"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "13": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Violet",
+     "hex": "#6E4FA0",
+     "swap": {
+      "13": "#6E4FA0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_NoodleStand_01",
+   "name": "Noodle stand",
+   "type": "street/furniture/food-stand",
+   "tags": [
+    "blue",
+    "city",
+    "counter",
+    "cyberpunk",
+    "food",
+    "future",
+    "futuristic",
+    "green",
+    "kiosk",
+    "market",
+    "neon",
+    "new",
+    "night",
+    "noodles",
+    "ramen",
+    "red",
+    "sci-fi",
+    "stall",
+    "stools",
+    "street",
+    "violet"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1628,
+   "size": [
+    2.72,
+    3.22,
+    2.47
+   ],
+   "glb": "models/GR_NoodleStand_01.glb",
+   "thumb": "thumbs/GR_NoodleStand_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GR_NoodleStandFar_01"
+   ],
+   "paintable": [
+    {
+     "part": "Front and awning",
+     "swatch": 13,
+     "hex": "#B8443B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F6F9F",
+     "swap": {
+      "13": "#2F6F9F"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "13": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Violet",
+     "hex": "#6E4FA0",
+     "swap": {
+      "13": "#6E4FA0"
+     }
+    }
+   ]
+  },
+  {
    "id": "GR_LitterBin_01",
    "name": "Street litter bin",
    "type": "street/furniture/litter-bin",
@@ -216770,6 +217808,386 @@
    ]
   },
   {
+   "id": "GR_StreetLamp_FiftiesFar_01",
+   "name": "Street lamp, 1950s, distant",
+   "type": "street/lights/lamp-post",
+   "tags": [
+    "1950s",
+    "background",
+    "black",
+    "city",
+    "classic",
+    "distant",
+    "fifties",
+    "gray",
+    "green",
+    "grey",
+    "lamp",
+    "light",
+    "lod",
+    "new",
+    "night",
+    "pole",
+    "post",
+    "retro",
+    "street"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 140,
+   "size": [
+    0.5,
+    7.617,
+    2.079
+   ],
+   "glb": "models/GR_StreetLamp_FiftiesFar_01.glb",
+   "thumb": "thumbs/GR_StreetLamp_FiftiesFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GR_StreetLamp_Fifties_01"
+   ],
+   "paintable": [
+    {
+     "part": "Post",
+     "swatch": 91,
+     "hex": "#3F5F46"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "91": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "91": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_StreetLamp_Fifties_01",
+   "name": "Street lamp, 1950s",
+   "type": "street/lights/lamp-post",
+   "tags": [
+    "1950s",
+    "black",
+    "city",
+    "classic",
+    "fifties",
+    "gray",
+    "green",
+    "grey",
+    "lamp",
+    "light",
+    "new",
+    "night",
+    "pole",
+    "post",
+    "retro",
+    "street"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 468,
+   "size": [
+    0.5,
+    7.629,
+    2.198
+   ],
+   "glb": "models/GR_StreetLamp_Fifties_01.glb",
+   "thumb": "thumbs/GR_StreetLamp_Fifties_01.png",
+   "parts": {
+    "Light": {
+     "kind": "lamp",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "limit": 0,
+     "rest": 0.0,
+     "label": "Light",
+     "short": "Light",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GR_StreetLamp_FiftiesFar_01"
+   ],
+   "interactions": "models/GR_StreetLamp_Fifties_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Post",
+     "swatch": 91,
+     "hex": "#3F5F46"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "91": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "91": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_StreetLamp_NeonFar_01",
+   "name": "Street lamp, strip of light, distant",
+   "type": "street/lights/lamp-post",
+   "tags": [
+    "background",
+    "black",
+    "city",
+    "cyberpunk",
+    "dark",
+    "distant",
+    "future",
+    "futuristic",
+    "gray",
+    "grey",
+    "lamp",
+    "light",
+    "lod",
+    "neon",
+    "new",
+    "night",
+    "pole",
+    "post",
+    "sci-fi",
+    "street"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 84,
+   "size": [
+    0.52,
+    6.939,
+    2.568
+   ],
+   "glb": "models/GR_StreetLamp_NeonFar_01.glb",
+   "thumb": "thumbs/GR_StreetLamp_NeonFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GR_StreetLamp_Neon_01"
+   ],
+   "paintable": [
+    {
+     "part": "Post",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Dark",
+     "hex": "#3A3F4A",
+     "swap": {}
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "84": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "84": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_StreetLamp_Neon_01",
+   "name": "Street lamp, strip of light",
+   "type": "street/lights/lamp-post",
+   "tags": [
+    "black",
+    "city",
+    "cyberpunk",
+    "dark",
+    "future",
+    "futuristic",
+    "gray",
+    "grey",
+    "lamp",
+    "light",
+    "neon",
+    "new",
+    "night",
+    "pole",
+    "post",
+    "sci-fi",
+    "street"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 144,
+   "size": [
+    0.52,
+    6.939,
+    2.568
+   ],
+   "glb": "models/GR_StreetLamp_Neon_01.glb",
+   "thumb": "thumbs/GR_StreetLamp_Neon_01.png",
+   "parts": {
+    "Light": {
+     "kind": "lamp",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "limit": 0,
+     "rest": 0.0,
+     "label": "Light",
+     "short": "Light",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GR_StreetLamp_NeonFar_01"
+   ],
+   "interactions": "models/GR_StreetLamp_Neon_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Post",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Dark",
+     "hex": "#3A3F4A",
+     "swap": {}
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "84": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "84": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_TrafficLightFar_01",
+   "name": "Traffic light, distant",
+   "type": "street/lights/traffic-light",
+   "tags": [
+    "1950s",
+    "background",
+    "black",
+    "city",
+    "distant",
+    "fifties",
+    "green",
+    "junction",
+    "light",
+    "lod",
+    "modern",
+    "new",
+    "signal",
+    "street",
+    "traffic",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 128,
+   "size": [
+    0.36,
+    4.05,
+    0.656
+   ],
+   "glb": "models/GR_TrafficLightFar_01.glb",
+   "thumb": "thumbs/GR_TrafficLightFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GR_TrafficLight_01"
+   ],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "42": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "42": "#3F7D3A"
+     }
+    }
+   ]
+  },
+  {
    "id": "GR_TrafficLight_01",
    "name": "Traffic light",
    "type": "street/lights/traffic-light",
@@ -216798,7 +218216,9 @@
    "thumb": "thumbs/GR_TrafficLight_01.png",
    "parts": {},
    "clips": [],
-   "variants": [],
+   "variants": [
+    "GR_TrafficLightFar_01"
+   ],
    "paintable": [
     {
      "part": "Body",
@@ -217107,6 +218527,333 @@
    ]
   },
   {
+   "id": "GR_ElevatedCorner_01",
+   "name": "Elevated railway, corner",
+   "type": "street/rail/elevated",
+   "tags": [
+    "brown-steel",
+    "chicago",
+    "city",
+    "cream",
+    "curve",
+    "dark",
+    "el",
+    "elevated",
+    "gray",
+    "green",
+    "grey",
+    "modular",
+    "new",
+    "railway",
+    "steel",
+    "track",
+    "transit",
+    "turn",
+    "usa",
+    "viaduct"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 5408,
+   "size": [
+    33.395,
+    7.28,
+    33.395
+   ],
+   "glb": "models/GR_ElevatedCorner_01.glb",
+   "thumb": "thumbs/GR_ElevatedCorner_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Steel frame",
+     "swatch": 47,
+     "hex": "#6B3A28"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown steel",
+     "hex": "#6B3A28",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {
+      "47": "#3F5F46"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "47": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Cream",
+     "hex": "#EBDDB5",
+     "swap": {
+      "47": "#EBDDB5"
+     }
+    },
+    {
+     "name": "Dark",
+     "hex": "#4A525A",
+     "swap": {
+      "47": "#4A525A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_ElevatedCrossing_01",
+   "name": "Elevated railway over a crossing",
+   "type": "street/rail/elevated",
+   "tags": [
+    "bridge",
+    "brown-steel",
+    "chicago",
+    "city",
+    "cream",
+    "dark",
+    "el",
+    "elevated",
+    "girder",
+    "gray",
+    "green",
+    "grey",
+    "modular",
+    "new",
+    "railway",
+    "span",
+    "steel",
+    "track",
+    "transit",
+    "usa",
+    "viaduct"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 3396,
+   "size": [
+    14.7,
+    7.6,
+    36.0
+   ],
+   "glb": "models/GR_ElevatedCrossing_01.glb",
+   "thumb": "thumbs/GR_ElevatedCrossing_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Steel frame",
+     "swatch": 47,
+     "hex": "#6B3A28"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown steel",
+     "hex": "#6B3A28",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {
+      "47": "#3F5F46"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "47": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Cream",
+     "hex": "#EBDDB5",
+     "swap": {
+      "47": "#EBDDB5"
+     }
+    },
+    {
+     "name": "Dark",
+     "hex": "#4A525A",
+     "swap": {
+      "47": "#4A525A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_ElevatedTrackFar_01",
+   "name": "Elevated railway, straight, distant",
+   "type": "street/rail/elevated",
+   "tags": [
+    "background",
+    "brown-steel",
+    "chicago",
+    "city",
+    "cream",
+    "dark",
+    "el",
+    "elevated",
+    "gray",
+    "green",
+    "grey",
+    "lod",
+    "modular",
+    "new",
+    "railway",
+    "steel",
+    "track",
+    "transit",
+    "usa",
+    "viaduct"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 336,
+   "size": [
+    14.6,
+    7.28,
+    12.0
+   ],
+   "glb": "models/GR_ElevatedTrackFar_01.glb",
+   "thumb": "thumbs/GR_ElevatedTrackFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Steel frame",
+     "swatch": 47,
+     "hex": "#6B3A28"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown steel",
+     "hex": "#6B3A28",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {
+      "47": "#3F5F46"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "47": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Cream",
+     "hex": "#EBDDB5",
+     "swap": {
+      "47": "#EBDDB5"
+     }
+    },
+    {
+     "name": "Dark",
+     "hex": "#4A525A",
+     "swap": {
+      "47": "#4A525A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_ElevatedTrack_01",
+   "name": "Elevated railway, straight",
+   "type": "street/rail/elevated",
+   "tags": [
+    "brown-steel",
+    "chicago",
+    "city",
+    "cream",
+    "dark",
+    "el",
+    "elevated",
+    "gray",
+    "green",
+    "grey",
+    "modular",
+    "new",
+    "railway",
+    "steel",
+    "track",
+    "transit",
+    "usa",
+    "viaduct"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1236,
+   "size": [
+    14.7,
+    7.28,
+    12.0
+   ],
+   "glb": "models/GR_ElevatedTrack_01.glb",
+   "thumb": "thumbs/GR_ElevatedTrack_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Steel frame",
+     "swatch": 47,
+     "hex": "#6B3A28"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown steel",
+     "hex": "#6B3A28",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {
+      "47": "#3F5F46"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "47": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Cream",
+     "hex": "#EBDDB5",
+     "swap": {
+      "47": "#EBDDB5"
+     }
+    },
+    {
+     "name": "Dark",
+     "hex": "#4A525A",
+     "swap": {
+      "47": "#4A525A"
+     }
+    }
+   ]
+  },
+  {
    "id": "GR_RailGate_01",
    "name": "Railroad crossing gate",
    "type": "street/rail/gate",
@@ -217190,6 +218937,86 @@
      "swap": {
       "129": "#1B1B1E",
       "2": "#4A525A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_ElevatedStation_01",
+   "name": "Elevated railway station",
+   "type": "street/rail/station",
+   "tags": [
+    "brown-steel",
+    "canopy",
+    "chicago",
+    "city",
+    "cream",
+    "dark",
+    "el",
+    "elevated",
+    "gray",
+    "green",
+    "grey",
+    "new",
+    "platform",
+    "railway",
+    "stairs",
+    "stop",
+    "transit",
+    "usa"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 7772,
+   "size": [
+    24.1,
+    12.35,
+    36.0
+   ],
+   "glb": "models/GR_ElevatedStation_01.glb",
+   "thumb": "thumbs/GR_ElevatedStation_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Steel frame",
+     "swatch": 47,
+     "hex": "#6B3A28"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown steel",
+     "hex": "#6B3A28",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {
+      "47": "#3F5F46"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "47": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Cream",
+     "hex": "#EBDDB5",
+     "swap": {
+      "47": "#EBDDB5"
+     }
+    },
+    {
+     "name": "Dark",
+     "hex": "#4A525A",
+     "swap": {
+      "47": "#4A525A"
      }
     }
    ]
@@ -220968,6 +222795,793 @@
    ]
   },
   {
+   "id": "GV_FlyingBusFar_01",
+   "name": "Flying bus, distant",
+   "type": "vehicles/air/flying-bus",
+   "tags": [
+    "background",
+    "blue",
+    "bus",
+    "city",
+    "cyberpunk",
+    "distant",
+    "flying",
+    "future",
+    "futuristic",
+    "gray",
+    "grey",
+    "hover",
+    "lod",
+    "neon",
+    "new",
+    "public",
+    "red",
+    "sci-fi",
+    "street",
+    "teal",
+    "transit",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 492,
+   "size": [
+    5.75,
+    2.74,
+    10.46
+   ],
+   "glb": "models/GV_FlyingBusFar_01.glb",
+   "thumb": "thumbs/GV_FlyingBusFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_FlyingBus_01"
+   ],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {}
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "129": "#5FA5A0"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "129": "#B8443B"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F6F9F",
+     "swap": {
+      "129": "#2F6F9F"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "129": "#E0B83A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_FlyingBus_01",
+   "name": "Flying bus",
+   "type": "vehicles/air/flying-bus",
+   "tags": [
+    "blue",
+    "bus",
+    "city",
+    "cyberpunk",
+    "flying",
+    "future",
+    "futuristic",
+    "gray",
+    "grey",
+    "hover",
+    "neon",
+    "new",
+    "public",
+    "red",
+    "sci-fi",
+    "street",
+    "teal",
+    "transit",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 2194,
+   "size": [
+    5.998,
+    2.88,
+    10.46
+   ],
+   "glb": "models/GV_FlyingBus_01.glb",
+   "thumb": "thumbs/GV_FlyingBus_01.png",
+   "parts": {
+    "Pod_FL": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      2.4,
+      1.11,
+      2.9
+     ],
+     "limit": 65.0,
+     "rest": 0.0,
+     "label": "Front left pod",
+     "short": "Front left pod",
+     "group": "Other"
+    },
+    "Pod_ML": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      2.4,
+      1.11,
+      -0.0
+     ],
+     "limit": 65.0,
+     "rest": 0.0,
+     "label": "Middle left pod",
+     "short": "Middle left pod",
+     "group": "Other"
+    },
+    "Pod_RL": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      2.4,
+      1.11,
+      -2.9
+     ],
+     "limit": 65.0,
+     "rest": 0.0,
+     "label": "Rear left pod",
+     "short": "Rear left pod",
+     "group": "Other"
+    },
+    "Pod_FR": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -2.4,
+      1.11,
+      2.9
+     ],
+     "limit": 65.0,
+     "rest": 0.0,
+     "label": "Front right pod",
+     "short": "Front right pod",
+     "group": "Other"
+    },
+    "Pod_MR": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -2.4,
+      1.11,
+      -0.0
+     ],
+     "limit": 65.0,
+     "rest": 0.0,
+     "label": "Middle right pod",
+     "short": "Middle right pod",
+     "group": "Other"
+    },
+    "Pod_RR": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -2.4,
+      1.11,
+      -2.9
+     ],
+     "limit": 65.0,
+     "rest": 0.0,
+     "label": "Rear right pod",
+     "short": "Rear right pod",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GV_FlyingBusFar_01"
+   ],
+   "interactions": "models/GV_FlyingBus_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {}
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "129": "#5FA5A0"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "129": "#B8443B"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F6F9F",
+     "swap": {
+      "129": "#2F6F9F"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "129": "#E0B83A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_FlyingCar_CabFar_01",
+   "name": "Flying car, taxi, distant",
+   "type": "vehicles/air/flying-car",
+   "tags": [
+    "background",
+    "black",
+    "cab",
+    "car",
+    "city",
+    "cyberpunk",
+    "distant",
+    "flying",
+    "future",
+    "futuristic",
+    "gray",
+    "grey",
+    "hover",
+    "lod",
+    "neon",
+    "new",
+    "orange",
+    "sci-fi",
+    "street",
+    "taxi",
+    "teal",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 488,
+   "size": [
+    3.352,
+    2.0,
+    4.46
+   ],
+   "glb": "models/GV_FlyingCar_CabFar_01.glb",
+   "thumb": "thumbs/GV_FlyingCar_CabFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_FlyingCar_Coupe_01",
+    "GV_FlyingCar_Cab_01",
+    "GV_FlyingCar_CoupeFar_01"
+   ],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 124,
+     "hex": "#D9702A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {}
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "124": "#E0B83A"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "124": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "124": "#5FA5A0"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "124": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_FlyingCar_Cab_01",
+   "name": "Flying car, taxi",
+   "type": "vehicles/air/flying-car",
+   "tags": [
+    "black",
+    "cab",
+    "car",
+    "city",
+    "cyberpunk",
+    "flying",
+    "future",
+    "futuristic",
+    "gray",
+    "grey",
+    "hover",
+    "neon",
+    "new",
+    "orange",
+    "sci-fi",
+    "street",
+    "taxi",
+    "teal",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1392,
+   "size": [
+    3.356,
+    2.104,
+    4.46
+   ],
+   "glb": "models/GV_FlyingCar_Cab_01.glb",
+   "thumb": "thumbs/GV_FlyingCar_Cab_01.png",
+   "parts": {
+    "Pod_FL": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      1.34,
+      0.66,
+      1.64
+     ],
+     "limit": 70.0,
+     "rest": 0.0,
+     "label": "Front left pod",
+     "short": "Front left pod",
+     "group": "Other"
+    },
+    "Pod_RL": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      1.34,
+      0.66,
+      -1.64
+     ],
+     "limit": 70.0,
+     "rest": 0.0,
+     "label": "Rear left pod",
+     "short": "Rear left pod",
+     "group": "Other"
+    },
+    "Pod_FR": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -1.34,
+      0.66,
+      1.64
+     ],
+     "limit": 70.0,
+     "rest": 0.0,
+     "label": "Front right pod",
+     "short": "Front right pod",
+     "group": "Other"
+    },
+    "Pod_RR": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -1.34,
+      0.66,
+      -1.64
+     ],
+     "limit": 70.0,
+     "rest": 0.0,
+     "label": "Rear right pod",
+     "short": "Rear right pod",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GV_FlyingCar_Coupe_01",
+    "GV_FlyingCar_CoupeFar_01",
+    "GV_FlyingCar_CabFar_01"
+   ],
+   "interactions": "models/GV_FlyingCar_Cab_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 124,
+     "hex": "#D9702A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {}
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "124": "#E0B83A"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "124": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "124": "#5FA5A0"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "124": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_FlyingCar_CoupeFar_01",
+   "name": "Flying car, coupe, distant",
+   "type": "vehicles/air/flying-car",
+   "tags": [
+    "background",
+    "black",
+    "blue",
+    "car",
+    "city",
+    "cyberpunk",
+    "distant",
+    "flying",
+    "future",
+    "futuristic",
+    "gray",
+    "grey",
+    "hover",
+    "lod",
+    "neon",
+    "new",
+    "red",
+    "sci-fi",
+    "street",
+    "two-seater",
+    "violet",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 384,
+   "size": [
+    3.213,
+    1.38,
+    4.73
+   ],
+   "glb": "models/GV_FlyingCar_CoupeFar_01.glb",
+   "thumb": "thumbs/GV_FlyingCar_CoupeFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_FlyingCar_Coupe_01",
+    "GV_FlyingCar_Cab_01",
+    "GV_FlyingCar_CabFar_01"
+   ],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 103,
+     "hex": "#2F6F9F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F6F9F",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "103": "#B8443B"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "103": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "103": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Violet",
+     "hex": "#6E4FA0",
+     "swap": {
+      "103": "#6E4FA0"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "103": "#E0B83A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_FlyingCar_Coupe_01",
+   "name": "Flying car, coupe",
+   "type": "vehicles/air/flying-car",
+   "tags": [
+    "black",
+    "blue",
+    "car",
+    "city",
+    "cyberpunk",
+    "flying",
+    "future",
+    "futuristic",
+    "gray",
+    "grey",
+    "hover",
+    "neon",
+    "new",
+    "red",
+    "sci-fi",
+    "street",
+    "two-seater",
+    "violet",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1224,
+   "size": [
+    3.217,
+    1.38,
+    4.73
+   ],
+   "glb": "models/GV_FlyingCar_Coupe_01.glb",
+   "thumb": "thumbs/GV_FlyingCar_Coupe_01.png",
+   "parts": {
+    "Pod_FL": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      1.28,
+      0.66,
+      1.42
+     ],
+     "limit": 70.0,
+     "rest": 0.0,
+     "label": "Front left pod",
+     "short": "Front left pod",
+     "group": "Other"
+    },
+    "Pod_FR": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -1.28,
+      0.66,
+      1.42
+     ],
+     "limit": 70.0,
+     "rest": 0.0,
+     "label": "Front right pod",
+     "short": "Front right pod",
+     "group": "Other"
+    },
+    "Pod_RL": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      1.28,
+      0.66,
+      -1.48
+     ],
+     "limit": 70.0,
+     "rest": 0.0,
+     "label": "Rear left pod",
+     "short": "Rear left pod",
+     "group": "Other"
+    },
+    "Pod_RR": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -1.28,
+      0.66,
+      -1.48
+     ],
+     "limit": 70.0,
+     "rest": 0.0,
+     "label": "Rear right pod",
+     "short": "Rear right pod",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GV_FlyingCar_Cab_01",
+    "GV_FlyingCar_CoupeFar_01",
+    "GV_FlyingCar_CabFar_01"
+   ],
+   "interactions": "models/GV_FlyingCar_Coupe_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 103,
+     "hex": "#2F6F9F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F6F9F",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "103": "#B8443B"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "103": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "103": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Violet",
+     "hex": "#6E4FA0",
+     "swap": {
+      "103": "#6E4FA0"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "103": "#E0B83A"
+     }
+    }
+   ]
+  },
+  {
    "id": "GV_CityBikeFar_01",
    "name": "City bike, distant",
    "type": "vehicles/cycle/bicycle",
@@ -223129,6 +225743,148 @@
      "hex": "#E6E2D6",
      "swap": {
       "40": "#E6E2D6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_ElevatedCar_01",
+   "name": "Elevated train car with cab",
+   "type": "vehicles/rail/train-car",
+   "tags": [
+    "blue",
+    "chicago",
+    "city",
+    "cream",
+    "el",
+    "elevated",
+    "green",
+    "metro",
+    "new",
+    "railway",
+    "stainless",
+    "stainless-steel",
+    "subway",
+    "train",
+    "transit",
+    "usa"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1388,
+   "size": [
+    2.91,
+    3.81,
+    15.0
+   ],
+   "glb": "models/GV_ElevatedCar_01.glb",
+   "thumb": "thumbs/GV_ElevatedCar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Stainless steel",
+     "hex": "#A9B4BC",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#5E7F5A",
+     "swap": {
+      "2": "#5E7F5A"
+     }
+    },
+    {
+     "name": "Cream",
+     "hex": "#EBDDB5",
+     "swap": {
+      "2": "#EBDDB5"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F6F9F",
+     "swap": {
+      "2": "#2F6F9F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_ElevatedCar_02",
+   "name": "Elevated train car, middle",
+   "type": "vehicles/rail/train-car",
+   "tags": [
+    "blue",
+    "chicago",
+    "city",
+    "cream",
+    "el",
+    "elevated",
+    "green",
+    "metro",
+    "new",
+    "railway",
+    "stainless",
+    "stainless-steel",
+    "subway",
+    "train",
+    "transit",
+    "usa"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1320,
+   "size": [
+    2.91,
+    3.81,
+    15.0
+   ],
+   "glb": "models/GV_ElevatedCar_02.glb",
+   "thumb": "thumbs/GV_ElevatedCar_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Stainless steel",
+     "hex": "#A9B4BC",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#5E7F5A",
+     "swap": {
+      "2": "#5E7F5A"
+     }
+    },
+    {
+     "name": "Cream",
+     "hex": "#EBDDB5",
+     "swap": {
+      "2": "#EBDDB5"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F6F9F",
+     "swap": {
+      "2": "#2F6F9F"
      }
     }
    ]
@@ -225506,6 +228262,466 @@
      "hex": "#3F7D3A",
      "swap": {
       "89": "#3F7D3A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_CityBus_FiftiesFar_01",
+   "name": "City bus, 1950s, distant",
+   "type": "vehicles/road/city-bus",
+   "tags": [
+    "1950s",
+    "background",
+    "blue",
+    "bus",
+    "city",
+    "classic",
+    "distant",
+    "fifties",
+    "green",
+    "lod",
+    "new",
+    "public",
+    "red",
+    "retro",
+    "street",
+    "transit",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 492,
+   "size": [
+    2.5,
+    2.86,
+    10.8
+   ],
+   "glb": "models/GV_CityBus_FiftiesFar_01.glb",
+   "thumb": "thumbs/GV_CityBus_FiftiesFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_CityBus_Fifties_01"
+   ],
+   "paintable": [
+    {
+     "part": "Lower body and ends",
+     "swatch": 91,
+     "hex": "#3F5F46"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "91": "#B8443B"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F6F9F",
+     "swap": {
+      "91": "#2F6F9F"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "91": "#E0B83A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_CityBus_Fifties_01",
+   "name": "City bus, 1950s",
+   "type": "vehicles/road/city-bus",
+   "tags": [
+    "1950s",
+    "blue",
+    "bus",
+    "city",
+    "classic",
+    "fifties",
+    "green",
+    "new",
+    "public",
+    "red",
+    "retro",
+    "street",
+    "transit",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 2320,
+   "size": [
+    2.62,
+    2.86,
+    11.065
+   ],
+   "glb": "models/GV_CityBus_Fifties_01.glb",
+   "thumb": "thumbs/GV_CityBus_Fifties_01.png",
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      1.06,
+      0.49,
+      3.05
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front left wheel",
+     "short": "Front left",
+     "group": "Wheels"
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -1.06,
+      0.49,
+      3.05
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front right wheel",
+     "short": "Front right",
+     "group": "Wheels"
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      1.06,
+      0.49,
+      -2.85
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear left wheel",
+     "short": "Rear left",
+     "group": "Wheels"
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -1.06,
+      0.49,
+      -2.85
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear right wheel",
+     "short": "Rear right",
+     "group": "Wheels"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GV_CityBus_FiftiesFar_01"
+   ],
+   "interactions": "models/GV_CityBus_Fifties_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Lower body and ends",
+     "swatch": 91,
+     "hex": "#3F5F46"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "91": "#B8443B"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F6F9F",
+     "swap": {
+      "91": "#2F6F9F"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "91": "#E0B83A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_GroundCar_NeonFar_01",
+   "name": "Ground car, neon future, distant",
+   "type": "vehicles/road/coupe",
+   "tags": [
+    "background",
+    "black",
+    "blue",
+    "car",
+    "city",
+    "cyberpunk",
+    "distant",
+    "electric",
+    "future",
+    "futuristic",
+    "gray",
+    "grey",
+    "lod",
+    "neon",
+    "new",
+    "red",
+    "sci-fi",
+    "street",
+    "two-door",
+    "wedge",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 324,
+   "size": [
+    1.97,
+    1.29,
+    4.46
+   ],
+   "glb": "models/GV_GroundCar_NeonFar_01.glb",
+   "thumb": "thumbs/GV_GroundCar_NeonFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_GroundCar_Neon_01"
+   ],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 13,
+     "hex": "#B8443B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {}
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "13": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F6F9F",
+     "swap": {
+      "13": "#2F6F9F"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "13": "#1B1B1E"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "13": "#E6E2D6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_GroundCar_Neon_01",
+   "name": "Ground car, neon future",
+   "type": "vehicles/road/coupe",
+   "tags": [
+    "black",
+    "blue",
+    "car",
+    "city",
+    "cyberpunk",
+    "electric",
+    "future",
+    "futuristic",
+    "gray",
+    "grey",
+    "neon",
+    "new",
+    "red",
+    "sci-fi",
+    "street",
+    "two-door",
+    "wedge",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1234,
+   "size": [
+    1.99,
+    1.29,
+    4.46
+   ],
+   "glb": "models/GV_GroundCar_Neon_01.glb",
+   "thumb": "thumbs/GV_GroundCar_Neon_01.png",
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.86,
+      0.33,
+      1.38
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front left wheel",
+     "short": "Front left",
+     "group": "Wheels"
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.86,
+      0.33,
+      1.38
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front right wheel",
+     "short": "Front right",
+     "group": "Wheels"
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.86,
+      0.33,
+      -1.36
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear left wheel",
+     "short": "Rear left",
+     "group": "Wheels"
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.86,
+      0.33,
+      -1.36
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear right wheel",
+     "short": "Rear right",
+     "group": "Wheels"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GV_GroundCar_NeonFar_01"
+   ],
+   "interactions": "models/GV_GroundCar_Neon_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 13,
+     "hex": "#B8443B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {}
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "13": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F6F9F",
+     "swap": {
+      "13": "#2F6F9F"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "13": "#1B1B1E"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "13": "#E6E2D6"
      }
     }
    ]
@@ -228824,6 +232040,261 @@
    ],
    "aliases": [
     "GV_Motorcycle_Red_01"
+   ]
+  },
+  {
+   "id": "GV_Pickup_FiftiesFar_01",
+   "name": "Pickup, 1950s, distant",
+   "type": "vehicles/road/pickup",
+   "tags": [
+    "1950s",
+    "background",
+    "bed",
+    "black",
+    "blue",
+    "city",
+    "classic",
+    "distant",
+    "fifties",
+    "green",
+    "lod",
+    "new",
+    "red",
+    "retro",
+    "side",
+    "step",
+    "street",
+    "teal",
+    "truck",
+    "white",
+    "work"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 468,
+   "size": [
+    1.95,
+    1.88,
+    4.795
+   ],
+   "glb": "models/GV_Pickup_FiftiesFar_01.glb",
+   "thumb": "thumbs/GV_Pickup_FiftiesFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_Pickup_Fifties_01"
+   ],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 13,
+     "hex": "#B8443B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "13": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#8FAEC4",
+     "swap": {
+      "13": "#8FAEC4"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "13": "#5FA5A0"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "13": "#1B1B1E"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "13": "#E6E2D6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_Pickup_Fifties_01",
+   "name": "Pickup, 1950s",
+   "type": "vehicles/road/pickup",
+   "tags": [
+    "1950s",
+    "bed",
+    "black",
+    "blue",
+    "city",
+    "classic",
+    "fifties",
+    "green",
+    "new",
+    "red",
+    "retro",
+    "side",
+    "step",
+    "street",
+    "teal",
+    "truck",
+    "white",
+    "work"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1996,
+   "size": [
+    2.07,
+    1.88,
+    4.931
+   ],
+   "glb": "models/GV_Pickup_Fifties_01.glb",
+   "thumb": "thumbs/GV_Pickup_Fifties_01.png",
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.825,
+      0.365,
+      1.5
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front left wheel",
+     "short": "Front left",
+     "group": "Wheels"
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.825,
+      0.365,
+      1.5
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front right wheel",
+     "short": "Front right",
+     "group": "Wheels"
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.825,
+      0.365,
+      -1.4
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear left wheel",
+     "short": "Rear left",
+     "group": "Wheels"
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.825,
+      0.365,
+      -1.4
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear right wheel",
+     "short": "Rear right",
+     "group": "Wheels"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GV_Pickup_FiftiesFar_01"
+   ],
+   "interactions": "models/GV_Pickup_Fifties_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 13,
+     "hex": "#B8443B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "13": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#8FAEC4",
+     "swap": {
+      "13": "#8FAEC4"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "13": "#5FA5A0"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "13": "#1B1B1E"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "13": "#E6E2D6"
+     }
+    }
    ]
   },
   {
@@ -232283,6 +235754,500 @@
    ]
   },
   {
+   "id": "GV_Sedan_FiftiesFar_01",
+   "name": "Sedan, 1950s, distant",
+   "type": "vehicles/road/sedan",
+   "tags": [
+    "1950s",
+    "background",
+    "black",
+    "blue",
+    "car",
+    "chrome",
+    "city",
+    "civilian",
+    "classic",
+    "cream",
+    "distant",
+    "fifties",
+    "fins",
+    "lod",
+    "new",
+    "pink",
+    "red",
+    "retro",
+    "street",
+    "tail",
+    "teal"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 452,
+   "size": [
+    1.97,
+    1.57,
+    5.3
+   ],
+   "glb": "models/GV_Sedan_FiftiesFar_01.glb",
+   "thumb": "thumbs/GV_Sedan_FiftiesFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_Sedan_Fifties_01"
+   ],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 89,
+     "hex": "#5FA5A0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "89": "#B8443B"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#EFB3AC",
+     "swap": {
+      "89": "#EFB3AC"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#8FAEC4",
+     "swap": {
+      "89": "#8FAEC4"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "89": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Cream",
+     "hex": "#EBDDB5",
+     "swap": {
+      "89": "#EBDDB5"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_Sedan_Fifties_01",
+   "name": "Sedan, 1950s",
+   "type": "vehicles/road/sedan",
+   "tags": [
+    "1950s",
+    "black",
+    "blue",
+    "car",
+    "chrome",
+    "city",
+    "civilian",
+    "classic",
+    "cream",
+    "fifties",
+    "fins",
+    "new",
+    "pink",
+    "red",
+    "retro",
+    "street",
+    "tail",
+    "teal"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 2322,
+   "size": [
+    2.09,
+    1.57,
+    5.46
+   ],
+   "glb": "models/GV_Sedan_Fifties_01.glb",
+   "thumb": "thumbs/GV_Sedan_Fifties_01.png",
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.845,
+      0.355,
+      1.66
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front left wheel",
+     "short": "Front left",
+     "group": "Wheels"
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.845,
+      0.355,
+      1.66
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front right wheel",
+     "short": "Front right",
+     "group": "Wheels"
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.845,
+      0.355,
+      -1.3
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear left wheel",
+     "short": "Rear left",
+     "group": "Wheels"
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.845,
+      0.355,
+      -1.3
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear right wheel",
+     "short": "Rear right",
+     "group": "Wheels"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GV_Sedan_FiftiesFar_01"
+   ],
+   "interactions": "models/GV_Sedan_Fifties_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 89,
+     "hex": "#5FA5A0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "89": "#B8443B"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#EFB3AC",
+     "swap": {
+      "89": "#EFB3AC"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#8FAEC4",
+     "swap": {
+      "89": "#8FAEC4"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "89": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Cream",
+     "hex": "#EBDDB5",
+     "swap": {
+      "89": "#EBDDB5"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_Wagon_FiftiesFar_01",
+   "name": "Station wagon, 1950s, distant",
+   "type": "vehicles/road/station-wagon",
+   "tags": [
+    "1950s",
+    "background",
+    "black",
+    "blue",
+    "car",
+    "city",
+    "classic",
+    "distant",
+    "family",
+    "fifties",
+    "green",
+    "lod",
+    "new",
+    "rack",
+    "red",
+    "retro",
+    "roof",
+    "street",
+    "teal",
+    "wood"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 476,
+   "size": [
+    1.97,
+    1.57,
+    5.3
+   ],
+   "glb": "models/GV_Wagon_FiftiesFar_01.glb",
+   "thumb": "thumbs/GV_Wagon_FiftiesFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_Wagon_Fifties_01"
+   ],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 39,
+     "hex": "#3F7D3A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "39": "#B8443B"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#8FAEC4",
+     "swap": {
+      "39": "#8FAEC4"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "39": "#5FA5A0"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "39": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_Wagon_Fifties_01",
+   "name": "Station wagon, 1950s",
+   "type": "vehicles/road/station-wagon",
+   "tags": [
+    "1950s",
+    "black",
+    "blue",
+    "car",
+    "city",
+    "classic",
+    "family",
+    "fifties",
+    "green",
+    "new",
+    "rack",
+    "red",
+    "retro",
+    "roof",
+    "street",
+    "teal",
+    "wood"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 2322,
+   "size": [
+    2.09,
+    1.634,
+    5.46
+   ],
+   "glb": "models/GV_Wagon_Fifties_01.glb",
+   "thumb": "thumbs/GV_Wagon_Fifties_01.png",
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.845,
+      0.355,
+      1.66
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front left wheel",
+     "short": "Front left",
+     "group": "Wheels"
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.845,
+      0.355,
+      1.66
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front right wheel",
+     "short": "Front right",
+     "group": "Wheels"
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.845,
+      0.355,
+      -1.3
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear left wheel",
+     "short": "Rear left",
+     "group": "Wheels"
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.845,
+      0.355,
+      -1.3
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear right wheel",
+     "short": "Rear right",
+     "group": "Wheels"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GV_Wagon_FiftiesFar_01"
+   ],
+   "interactions": "models/GV_Wagon_Fifties_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 39,
+     "hex": "#3F7D3A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "39": "#B8443B"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#8FAEC4",
+     "swap": {
+      "39": "#8FAEC4"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "39": "#5FA5A0"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "39": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
    "id": "GV_TaxiFar_01",
    "name": "Taxi, distant",
    "type": "vehicles/road/taxi",
@@ -232338,6 +236303,231 @@
      "part": "Checks and trim",
      "swatch": 7,
      "hex": "#1B1B1E"
+    }
+   ]
+  },
+  {
+   "id": "GV_Taxi_FiftiesFar_01",
+   "name": "Taxi, 1950s, distant",
+   "type": "vehicles/road/taxi",
+   "tags": [
+    "1950s",
+    "background",
+    "cab",
+    "car",
+    "checks",
+    "chrome",
+    "city",
+    "classic",
+    "cream",
+    "distant",
+    "fifties",
+    "fins",
+    "green",
+    "lod",
+    "new",
+    "red",
+    "retro",
+    "street",
+    "tail",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 480,
+   "size": [
+    1.97,
+    1.7,
+    5.3
+   ],
+   "glb": "models/GV_Taxi_FiftiesFar_01.glb",
+   "thumb": "thumbs/GV_Taxi_FiftiesFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_Taxi_Fifties_01"
+   ],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "42": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "42": "#B8443B"
+     }
+    },
+    {
+     "name": "Cream",
+     "hex": "#EBDDB5",
+     "swap": {
+      "42": "#EBDDB5"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_Taxi_Fifties_01",
+   "name": "Taxi, 1950s",
+   "type": "vehicles/road/taxi",
+   "tags": [
+    "1950s",
+    "cab",
+    "car",
+    "checks",
+    "chrome",
+    "city",
+    "classic",
+    "cream",
+    "fifties",
+    "fins",
+    "green",
+    "new",
+    "red",
+    "retro",
+    "street",
+    "tail",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 2580,
+   "size": [
+    2.09,
+    1.7,
+    5.46
+   ],
+   "glb": "models/GV_Taxi_Fifties_01.glb",
+   "thumb": "thumbs/GV_Taxi_Fifties_01.png",
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.845,
+      0.355,
+      1.66
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front left wheel",
+     "short": "Front left",
+     "group": "Wheels"
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.845,
+      0.355,
+      1.66
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front right wheel",
+     "short": "Front right",
+     "group": "Wheels"
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.845,
+      0.355,
+      -1.3
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear left wheel",
+     "short": "Rear left",
+     "group": "Wheels"
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.845,
+      0.355,
+      -1.3
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear right wheel",
+     "short": "Rear right",
+     "group": "Wheels"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GV_Taxi_FiftiesFar_01"
+   ],
+   "interactions": "models/GV_Taxi_Fifties_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "42": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "42": "#B8443B"
+     }
+    },
+    {
+     "name": "Cream",
+     "hex": "#EBDDB5",
+     "swap": {
+      "42": "#EBDDB5"
+     }
     }
    ]
   },

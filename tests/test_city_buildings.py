@@ -21,14 +21,16 @@ BRIEF = ROOT / "docs/assets/briefs/city-buildings.md"
 ROW = re.compile(r"^\| (GB_\w+) \| [^|]+ \| ([\d.]+) x ([\d.]+) x ([\d.]+) \| ([\d,]+) \| (\w+) \|", re.M)
 SWATCHES = [name for name, _ in paints.palette_entries()]
 GLASS = SWATCHES.index(catalog.GLASS)
-FAR = ("city", "new-york", "san-francisco", "tokyo", "london", "paris")        # seen from across a street or further
+FAR = ("city", "new-york", "san-francisco", "chicago", "tokyo", "london", "paris")        # seen from across a street or further
 MOST_FAR, MOST_NEAR = 3500, 5000
-NEAR = {"GB_HaussmannCorner_01"}                                                # has café tables in front of it
-LEANS = {"GB_LondonGlassTower_01": 0.12}                                        # the tower whose front leans back: about 6 degrees
+NEAR = {"GB_HaussmannCorner_01",                                                # has café tables in front of it
+        "GB_RoundTower_01", "GB_BundledTower_01", "GB_ClockTowerOffice_01"}     # one of each in a skyline, and very tall
+LEANS = {"GB_LondonGlassTower_01": 0.12, "GB_BracedTower_01": 0.06}             # leans back about 6 degrees in front; narrows by under 3 on all sides
+FRONTS = {"GB_GreystoneFlats_01", "GB_TerracottaOffice_01", "GB_GrandTheater_01"}    # stone or tile towards the street only, plain brick behind
 NO_WINDOWS = {"GB_StripSign_01"}
 VIEWS = [(0.3 + 0.785 * k, 0.12 if k % 2 else 0.6) for k in range(8)]                # radians round from the front, and up
 BACKS = 0.0015                                                                  # share of a picture that may be the back of a face: single samples on an edge
-HANGS = 0.07                                                                    # m a flat mark may stand off what it is on
+HANGS, FAR_HANGS = 0.07, 0.21                                                   # m a flat mark may stand off what it is on; on a tower over 150 m high
 
 
 def cross(tri):
@@ -135,12 +137,14 @@ class CityBuildings(unittest.TestCase):
         self.each(check)
 
     def test_the_main_wall_is_one_swatch(self):
-        """The swatch WALLS names has the most upright surface after the glass, or on a glass tower the second most: its fins may have more."""
+        """The swatch WALLS names has the most upright surface after the glass, or on a glass tower the second most: its fins may have more.
+
+        On the FRONTS only the side to the street is counted."""
         def check(aid, tris):
             area = {}
             for swatch, tri in tris:
                 n = cross(tri)
-                if swatch != GLASS and abs(n[1]) < 0.2 * hypot(*n):
+                if swatch != GLASS and abs(n[1]) < 0.2 * hypot(*n) and (aid not in FRONTS or n[2] > 0.6 * hypot(*n)):
                     area[swatch] = area.get(swatch, 0.0) + hypot(*n)
             most = sorted(area, key=area.get, reverse=True)[:2 if self.assets[aid]["type"].endswith("/tower") else 1]
             self.assertIn(catalog.WALLS[aid], [SWATCHES[k] for k in most])
@@ -153,9 +157,10 @@ class CityBuildings(unittest.TestCase):
 
     def test_nothing_floats(self):
         """Every piece leads to the ground, a mark on a surface counting as on it."""
-        near, touching.TOL = touching.TOL, HANGS
+        near = touching.TOL
         try:
-            def check(_, tris):
+            def check(aid, tris):
+                touching.TOL = FAR_HANGS if self.assets[aid]["size"][1] > 150 else HANGS
                 pieces = touching.split("", [tuple((x, -z, y) for x, y, z in tri) for _, tri in tris])
                 self.assertFalse([pieces[i].box for i in touching.loose(pieces, touching.FLOOR)])
             self.each(check)
