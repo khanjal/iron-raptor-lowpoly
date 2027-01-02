@@ -1163,6 +1163,10 @@ Four bodies, `GP_Wardrobe_Man_01`, `_Woman_01`, `_ManBroad_01` and `_WomanBroad_
 
 7 new models that go in a person's hand (`art/scripts/carried.py`, group `carried`, `tools/catalog_carried.py`, brief `docs/assets/briefs/carried.md`); the site goes to 2,107. Made for an office game where people walk in with something. The open and the furled umbrella are two models a game swaps, not one that folds. `tests/test_carried.py` holds the floor, that every part touches the rest, that nothing flickers, the materials and that there is something to hold at the height the brief gives. Not checked: not opened in a game engine other than three.js.
 
+## Boats by era, and more that flies (2027-01-02)
+
+13 boats (1950s, today, a neon future) and four flying vehicles (police, ambulance, cargo lifter, delivery drone), each with a far version (`art/scripts/boats_fifties.py`, `boats_today.py`, `boats_neon.py` on `boat_kit.py`, and `fliers_neon.py`, listed in `tools/catalog_boats.py`, brief `docs/assets/briefs/boats.md`); the site goes to 2,504. For the river and the sky outside an office game's windows. Held by `tests/test_boats.py`: the waterline at the origin, one piece, no flicker, green lamp on the right, pods that tip clear. `traffic_kit.picture_front` paints a marking into a wall that faces forward. Markings are convex outlines: a plus takes two strips. **Not done:** only the pods move. **Not checked:** in a game engine other than three.js, on a phone.
+
 ## Service vehicles (2027-01-02)
 
 15 vehicles that pass now and then, and a far version of each: fire, police, ambulance, school bus, ice cream, food, towing, sweeping and concrete, for the 1950s, today and a neon future (`art/scripts/service_fifties.py`, `service_today.py`, `service_neon.py` on `service_kit.py` and `traffic_kit.py`, listed in `tools/catalog_traffic.py`, brief `docs/assets/briefs/service-vehicles.md`); the site goes to 2,470. Held by `tests/test_traffic.py`, with a higher budget because a street shows one at a time. **Not done:** only the wheels move. **Not checked:** in a game engine other than three.js, on a phone.
