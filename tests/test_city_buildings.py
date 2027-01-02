@@ -30,7 +30,7 @@ FRONTS = {"GB_GreystoneFlats_01", "GB_TerracottaOffice_01", "GB_GrandTheater_01"
 NO_WINDOWS = {"GB_StripSign_01"}
 VIEWS = [(0.3 + 0.785 * k, 0.12 if k % 2 else 0.6) for k in range(8)]                # radians round from the front, and up
 BACKS = 0.0015                                                                  # share of a picture that may be the back of a face: single samples on an edge
-HANGS, FAR_HANGS = 0.07, 0.21                                                   # m a flat mark may stand off what it is on; on a tower over 150 m high
+HANGS, FAR_HANGS = 0.07, 0.21                                                   # m a flat mark may stand off what it is on; on a building over 40 m high
 
 
 def cross(tri):
@@ -160,7 +160,7 @@ class CityBuildings(unittest.TestCase):
         near = touching.TOL
         try:
             def check(aid, tris):
-                touching.TOL = FAR_HANGS if self.assets[aid]["size"][1] > 150 else HANGS
+                touching.TOL = FAR_HANGS if self.assets[aid]["size"][1] > 40 else HANGS
                 pieces = touching.split("", [tuple((x, -z, y) for x, y, z in tri) for _, tri in tris])
                 self.assertFalse([pieces[i].box for i in touching.loose(pieces, touching.FLOOR)])
             self.each(check)

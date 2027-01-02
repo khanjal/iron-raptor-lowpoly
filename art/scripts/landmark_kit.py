@@ -1,0 +1,118 @@
+"""Walls for tall buildings that follow real ones, at about 2 triangles a window (ny_squares.py, ny_park_midtown.py); built on facade_kit.
+
+Two kinds: `striped`, a wall of piers with a sunk strip between them that holds panes one above the other, and `dotted`, a flat wall with its panes
+a hand's breadth in front. A pane may stand for two or three floors on a tower seen from far away. `gap` is how far a pane stands off what is
+behind it: NEAR on a building up to 150 m, FAR above that, or the two flicker in the distance.
+"""
+
+from math import cos, pi, sin
+
+import facade_kit as kit
+import fresh_lib as lib
+from facade_kit import BLACK, DARK, WARM, Block, bays, rect
+
+NEAR, FAR = 0.15, 0.2
+
+
+def even(low, high, n, share=0.6):
+    """n rows of panes from low to high, each in the middle of its share of the height."""
+    return bays(low, high, n, (high - low) / n * share)
+
+
+def striped(side, colours, up, n, rows, share=0.5, depth=0.5, gap=NEAR, edge=0.8, ends=(0.5, 0.8)):
+    """Piers in the wall's colour and n sunk strips in the spandrels' colour, with panes in them. `ends` is how much of the wall is left whole
+    at the foot and at the head; `edge` the width of the corners."""
+    wall, spandrel = colours
+    low, high = up
+    cols = bays(edge, side.wide - edge, n, (side.wide - 2 * edge) / n * share)
+    side.grid(wall, up, cols, [(low + ends[0], high - ends[1])], depth, fill=lambda i, j: (spandrel,))
+    for across in cols:
+        for row in rows:
+            side.pane(across, row, gap - depth)
+
+
+def dotted(side, wall, up, cols, rows, gap=NEAR, doors=()):
+    """A flat wall with a pane at every meeting of cols and rows, except where one of `doors` = (middle, width, height) covers it."""
+    side.wall(wall, *up)
+    for across in cols:
+        for row in rows:
+            if not any(across[0] < u + wide / 2 and across[1] > u - wide / 2 and row[0] < high for u, wide, high in doors):
+                side.pane(across, row, gap)
+
+
+def columns(side, n, share=0.5, edge=0.8):
+    """n columns of panes across a wall."""
+    return bays(edge, side.wide - edge, n, (side.wide - 2 * edge) / n * share)
+
+
+def tier(p, plan, up, counts, paint, rows, **how):
+    """One step of a stepped building: striped walls with `counts` strips a side (0 is a plain wall), and a flat roof with a low coping."""
+    block = Block(p, plan)
+    for side, n in zip(block.sides, counts):
+        if n:
+            striped(side, paint, up, n, rows, **how)
+        else:
+            side.wall(paint[0], *up)
+    return block
+
+
+def cap(block, colour, z, tall=0.9, roof=kit.ROOF, out=0.25):
+    """The coping of a flat roof at z: a band that stands out, and the roof sunk behind it."""
+    block.ring(colour, [(0.0, z - tall), (out, z - tall), (out, z), (-0.5, z), (-0.5, z - tall * 0.8)])
+    block.lid(roof, z - tall * 0.8, -0.5)
+
+
+def disc(side, colour, u, v, r, out, n=16):
+    side.face(colour, [(u + r * cos(2 * pi * (k + 0.5) / n), v + r * sin(2 * pi * (k + 0.5) / n), out) for k in range(n)])
+
+
+def dial(side, u, v, r, gap=NEAR, face=WARM, rim=DARK, marks=12, out=0.0):
+    """A clock on a wall: rim, dial, marks and hands at ten past ten, each `gap` in front of the last, from `out` off the wall."""
+    disc(side, rim, u, v, r * 1.14, out + gap)
+    disc(side, face, u, v, r, out + gap * 2)
+
+    def stroke(angle, near, far, half, level):
+        du, dv = sin(angle), cos(angle)
+        side.face(BLACK, [(u + du * q + dv * w, v + dv * q - du * w, out + gap * level) for q, w in ((near, -half), (near, half), (far, half), (far, -half))])
+    for k in range(marks):
+        stroke(2 * pi * k / marks, r * 0.76, r * 0.94, r * 0.045, 3)
+    stroke(2 * pi * 10.17 / 12, -r * 0.1, r * 0.5, r * 0.06, 3.5)
+    stroke(2 * pi * 10 / 60, -r * 0.1, r * 0.8, r * 0.045, 4)
+
+
+def doorway(side, u, wide, high, colour=DARK, leaves=2, out=0.25):
+    """A street entrance that stands a little in front of the wall, with a pane in each leaf and one over them."""
+    a, b = u - wide / 2, u + wide / 2
+    side.slab(colour, (a, b), (0.0, high), out, 0.0, "lrt")
+    for across in bays(a + 0.15, b - 0.15, leaves, (wide - 0.3) / leaves - 0.15):
+        side.pane(across, (0.15, 2.4), out + NEAR)
+    if high > 3.6:
+        side.pane((a + 0.25, b - 0.25), (2.7, high - 0.3), out + NEAR)
+
+
+def arched(side, colour, u, half, up, out, n=6, pane=True):
+    """An arched opening painted on a wall in a dark colour, with an upright pane in its straight part."""
+    low, spring = up
+    points = [(u - half, low), (u + half, low)] + [(u + half * cos(pi * k / n), spring + half * sin(pi * k / n)) for k in range(n + 1)]
+    side.face(colour, [(a, b, out) for a, b in points])
+    if pane:
+        side.pane((u - half * 0.8, u + half * 0.8), (low + 0.5, spring), out + NEAR)
+
+
+def spire(p, colour, centre, profile, n=4):
+    """A pointed or stepped top of n sides; for n = 4 its flats face front and sides, and the radii are to the flats."""
+    reach = 1 / cos(pi / n)
+    lib.lathe(p, colour, [(z, r * reach) for z, r in profile], centre=centre, n=n, phase=pi / n)
+
+
+def colonnade(p, colour, centre, z, r, tall, n=8, core=DARK, thick=0.35):
+    """A round temple: a dark core, n square columns round it, a plinth and an entablature."""
+    x, y = centre
+    lib.lathe(p, colour, [(z, r * 1.2), (z + tall * 0.12, r * 1.2)], centre=centre, n=n, phase=pi / n)
+    lib.lathe(p, core, [(z + tall * 0.1, r * 0.62), (z + tall * 0.9, r * 0.62)], centre=centre, n=n, phase=pi / n)
+    lib.lathe(p, colour, [(z + tall * 0.86, r * 1.15), (z + tall, r * 1.2)], centre=centre, n=n, phase=pi / n)
+    for k in range(n):
+        a = 2 * pi * k / n
+        cx, cy = x + r * cos(a), y + r * sin(a)
+        post = Block(p, rect(thick * 2, thick * 2, cx, cy))
+        post.ring(colour, [(0.0, z + tall * 0.1), (0.0, z + tall * 0.88)])

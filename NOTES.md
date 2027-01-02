@@ -1227,3 +1227,11 @@ Checked with `tests/test_streets_abroad.py` (sizes, which way they face, doors o
 ## Holidays around the world (2027-01-02)
 
 Ten models for holidays the set had nothing for (`art/scripts/holiday_world.py`, `tools/catalog_holiday_world.py`, brief `docs/assets/briefs/holiday.md`, "Around the world"): a kinara, a diya, a Ramadan lantern, a dreidel, a sugar skull, a tangerine tree, sprouted wheat for Nowruz, a mooncake, a gingerbread person and a candy cane; the site goes to 2,302. Most sizes are typical ones from memory; the brief says which were looked up. **Not checked:** on a phone, in a game engine other than three.js, or by someone who keeps these holidays.
+
+## New York at its real corners (2027-01-02)
+
+Eighteen buildings after real ones at Times Square, the Flatiron corner, Central Park, the East River and Midtown (`art/scripts/ny_squares.py`, `ny_park_midtown.py`, shared parts in `landmark_kit.py`; rows in `tools/catalog_buildings.py`); the site goes to 2,320. The game's owner wants city layouts that people who live there recognise, "and the buildings at each spot as much as possible". `docs/assets/briefs/new-york-corners.md` says which building each follows, which street its front looks on, the sizes read and the ones judged, and what owners protect: **the Empire State Building's owner holds trademarks on its silhouette**, so ask before `GB_ArtDecoGiant_01` is in anything sold or advertised.
+
+Panes on these stand 15 to 20 cm off a flat wall instead of 6, because at 6 they flickered in the first pictures from across a city; the test allows that on buildings over 40 m high (before: over 150 m). On the towers a pane stands for two to four floors, which keeps each at 3,500 triangles or fewer.
+
+Checked with `tests/test_city_buildings.py` (sizes, holes, hidden and doubled panes, flicker, loose parts) and looked at from the front, back, street and top in three.js. **Not checked:** in the game, at night, FBX, another engine, or by someone who lives there. The plans of `GB_CurvedBalconyFlats_01` and `GB_WhiteSteppedTower_01` and the depth of `GB_WideAvenueBlock_01` are judged, not read.

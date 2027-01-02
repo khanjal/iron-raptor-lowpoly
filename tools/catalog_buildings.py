@@ -1,6 +1,6 @@
 """The buildings of a city street and a main street, as shells (art/scripts/city_blocks.py, town_street.py, city_types.py, city_chicago.py,
-city_abroad.py;
-docs/assets/briefs/city-buildings.md).
+city_abroad.py, ny_squares.py, ny_park_midtown.py;
+docs/assets/briefs/city-buildings.md, new-york-corners.md).
 
 Plain data like catalog.py, which merges BUILD_BUILDINGS, ASSETS_BUILDINGS and PAINTS_BUILDINGS at its end. A row is: id, name, the last step of its
 type, search words, its main wall's swatch (WALLS: the one to change when copies of a building stand in a row) and the other paints it comes in.
@@ -45,6 +45,28 @@ NEW_YORK = (
     ("GB_WedgeBlock_01", "Wedge-shaped office block", "office", "triangle corner brick water-tower 1900s", "brick", ("Tan", "Cream", "Gray")),
     ("GB_NeedleTower_01", "Needle apartment tower", "tower", "modern thin skyscraper condo home", "siding_grey", ("White", "Dark", "Tan")),
     ("GB_MidtownHotel_01", "Brick hotel with roof sign", "hotel", "1920s neon canopy water-tower", "log", ("Red", "Tan", "Gray")),
+)
+NEW_YORK_SQUARES = (                                                   # after real ones: docs/assets/briefs/new-york-corners.md
+    ("GB_SignTower_01", "Thin tower of lit screens", "tower", "times-square billboard screens new-year ball skyscraper", "office_dark", ("Gray", "White")),
+    ("GB_GlobeTower_01", "Stepped tower with clock and globe", "office", "times-square 1920s setback clock globe theater skyscraper", "laminate", ("Brown", "Cream", "Gray")),
+    ("GB_AtriumHotel_01", "Concrete hotel with bridge-like top", "hotel", "times-square 1980s atrium skyscraper screen", "concrete", ("White", "Tan")),
+    ("GB_ProwTower_01", "Blue glass tower with spire", "tower", "times-square 1990s office skyscraper bow", "fabric_blue", ("Gray", "Dark")),
+    ("GB_FlatironOffice_01", "Three-cornered office building", "office", "flatiron triangle wedge 1900s madison-square", "stucco", ("White", "Gray", "Tan")),
+    ("GB_MarbleClockTower_01", "Marble clock tower", "office", "1900s campanile clock skyscraper madison-square lantern", "porcelain", ("Cream", "Gray")),
+    ("GB_SteppedBlock_01", "Massive stepped stone block", "office", "1930s art-deco setback madison-square limestone", "linen", ("White", "Gray", "Tan")),
+    ("GB_WideAvenueBlock_01", "Wide avenue office block", "office", "1900s madison-square cornice arches water-tower", "laminate", ("White", "Tan", "Gray")),
+)
+NEW_YORK_PARK = (                                                      # the same: along Central Park, at the East River, in Midtown
+    ("GB_TwinTowerFlats_01", "Twin-towered apartment house", "apartments", "central-park 1930s temples home skyscraper", "wallpaper", ("White", "Gray", "Tan")),
+    ("GB_GabledFlats_01", "Gabled apartment house round a court", "apartments", "central-park 1880s chateau dormers slate home", "tan_uniform", ("Red", "Cream", "Gray")),
+    ("GB_CurvedBalconyFlats_01", "White flats with curved balconies", "apartments", "central-park 1960s modern corner home", "porcelain", ("Cream", "Tan", "Gray")),
+    ("GB_LimestoneNeedle_01", "Slim limestone apartment tower", "apartments", "central-park 2010s thin skyscraper condo home", "linen", ("White", "Gray", "Tan")),
+    ("GB_TwinGlassTowers_01", "Twin glass towers on one base", "tower", "columbus-circle 2000s office skyscraper curved", "office_dark", ("Gray", "White")),
+    ("GB_WhiteSteppedTower_01", "White stepped office tower", "office", "east-river wall-street 1930s setback wedding-cake skyscraper", "porcelain", ("Cream", "Gray", "Tan")),
+    ("GB_CountingHouses_01", "Row of brick counting houses", "office", "seaport 1810s merchants shops row", "brick", ("Brown", "Tan", "Gray")),
+    ("GB_ArtDecoGiant_01", "Giant stone tower with silver mast", "tower", "midtown 1930s art-deco skyscraper tallest observation", "linen", ("White", "Gray", "Tan")),
+    ("GB_ArtDecoSpire_01", "Steel-crowned tower with needle", "tower", "midtown 1930s art-deco skyscraper chrome arches eagles", "enamel_white", ("Cream", "Gray", "Tan")),
+    ("GB_FacetedTower_01", "Faceted glass tower with spire", "tower", "midtown 2000s office skyscraper crystal", "siding_blue", ("Gray", "White", "Dark")),
 )
 SAN_FRANCISCO = (
     ("GB_PaintedItalianate_01", "Painted house with slanted bay", "house", "victorian italianate painted-lady home steps", "siding_blue", ("White", "Green", "Yellow", "Pink")),
@@ -98,7 +120,7 @@ PARIS = (
     ("GB_ParisModernFlats_01", "Round-cornered white flats", "apartments", "1930s art-deco streamline balcony home", "porcelain", ("Cream", "Tan", "Gray")),
 )
 PLACES = (("city", "city usa", CITY), ("main-street", "town main-street usa", STREET), ("town", "town lod background usa", HOUSES),
-          ("new-york", "city new-york usa", NEW_YORK), ("san-francisco", "city san-francisco usa", SAN_FRANCISCO),
+          ("new-york", "city new-york usa", NEW_YORK), ("new-york", "city new-york usa landmark", NEW_YORK_SQUARES + NEW_YORK_PARK), ("san-francisco", "city san-francisco usa", SAN_FRANCISCO),
           ("las-vegas", "city las-vegas usa desert", LAS_VEGAS), ("chicago", "city chicago usa", CHICAGO), ("tokyo", "city tokyo japan asia", TOKYO), ("london", "city london england europe", LONDON),
           ("paris", "city paris france europe", PARIS))
 
@@ -110,4 +132,5 @@ PAINTS_BUILDINGS = {aid: {"base": "As built", "parts": {"Walls": wall, **({"Wind
                     for _, _, rows in PLACES for aid, _, _, _, wall, tints in rows}
 BUILD_BUILDINGS = {script: {"script": f"{script}.py", "ids": [row[0] for rows in groups for row in rows]}
                    for script, groups in (("city_blocks", (CITY,)), ("town_street", (STREET, HOUSES)),
-                                          ("city_types", (NEW_YORK, SAN_FRANCISCO, LAS_VEGAS)), ("city_chicago", (CHICAGO,)), ("city_abroad", (TOKYO, LONDON, PARIS)))}
+                                          ("city_types", (NEW_YORK, SAN_FRANCISCO, LAS_VEGAS)), ("city_chicago", (CHICAGO,)), ("city_abroad", (TOKYO, LONDON, PARIS)),
+                                          ("ny_squares", (NEW_YORK_SQUARES,)), ("ny_park_midtown", (NEW_YORK_PARK,)))}
