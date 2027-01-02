@@ -14749,7 +14749,7 @@
    "interactive": true,
    "triangles": 6220,
    "size": [
-    1.454,
+    1.456,
     0.915,
     1.132
    ],
@@ -88420,7 +88420,6 @@
     "box",
     "break-room",
     "card",
-    "cupcakes",
     "donuts",
     "empty",
     "new",
@@ -89003,7 +89002,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 604,
+   "triangles": 592,
    "size": [
     0.078,
     0.088,
@@ -89052,7 +89051,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 568,
+   "triangles": 592,
    "size": [
     0.078,
     0.088,

@@ -31,9 +31,22 @@ No other artist's models were looked at.
 | `FD_BakeryBox_01` | Bakery box, open | card tray with paper on its floor; `Lid` hinged at the back, exported open |
 | `GH_ServingTray_01` | Serving tray | shallow dish with a rim and two grips |
 
+The foosball table in detail (meters, x along the table, y across it, z up):
+
+| Part | Size | Where | Fixed to |
+|---|---|---|---|
+| Legs, four | 0.082 square, 0.61 high | 3.5 cm in from the ends, 2.2 cm in from the sides | the cabinet's corners |
+| Walls | 0.036 thick, z 0.620 to 0.875 | round a field of 1.26 x 0.68 | each other |
+| Field | 1.26 x 0.68 | z 0.705 | the walls |
+| Goals | 0.20 wide, 0.08 high | in each end wall | pocket 0.06 deep behind it |
+| Rods, eight | radius 0.0075, 1.0 long | x from -0.525 to 0.525, every 0.15; z 0.790 | bearings in both long walls |
+| Players, 22 | 0.11 high, foot 1.6 cm over the field | 1, 2, 3 or 5 on a rod | the rod |
+| Score beads | radius 0.012 | on a wire 3 cm over each end | two posts |
+
 ## Choices and limits
 
 - A real rod also slides. A part here has one movement, so the rods spin; a game can slide them up to 5 cm each way along their own axis before a player meets a wall.
-- The ball comes out of no door: the pockets behind the goals are closed.
+- A scored ball drops to the floor of the pocket behind the goal, 8 cm below the field; the gap at the back is where a hand takes it out.
+- The bakery box shuts over what is at most 55 mm high: donuts, cookies and bagels. Cupcakes and muffins are taller and belong on the tray.
 - The food has no rotten version.
 - Checked by `tests/test_break_room.py` and by eye.

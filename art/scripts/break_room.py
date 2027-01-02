@@ -68,7 +68,7 @@ def _field(p):
 
 
 def _goal_end(p, s):
-    """One end: the wall round the goal's mouth, the pocket behind it and the cup the ball comes out in."""
+    """One end: the wall round the goal's mouth, and the pocket behind it: a scored ball drops to its floor and is taken out through the gap at the back."""
     inner, outer = LONG, LONG + WALL
     def wall(y0, y1, z0, z1):
         block(p, WOOD, (min(s * inner, s * outer), y0, z0), (max(s * inner, s * outer), y1, z1))
@@ -79,12 +79,13 @@ def _goal_end(p, s):
     def pocket(x0, x1, y0, y1, z0, z1):
         block(p, BLACK, (min(s * x0, s * x1), y0, z0), (max(s * x0, s * x1), y1, z1))
     deep = outer + POCKET
-    pocket(outer - 0.010, deep, -GOAL - 0.008, GOAL + 0.008, GRASS - 0.016, GRASS - 0.0015)
+    low = GRASS - 0.084                                                   # the floor of the pocket, where a scored ball ends up
     pocket(outer - 0.001, deep, -GOAL - 0.008, GOAL + 0.008, MOUTH, MOUTH + 0.010)
-    pocket(deep - 0.008, deep + 0.001, -GOAL - 0.007, GOAL + 0.007, GRASS - 0.100, MOUTH + 0.009)
+    pocket(deep - 0.008, deep + 0.001, -GOAL - 0.0065, GOAL + 0.0065, low + 0.056, MOUTH + 0.009)
     for side in (-1, 1):
-        pocket(outer - 0.001, deep - 0.001, *sorted((side * GOAL, side * (GOAL + 0.007))), GRASS - 0.099, MOUTH + 0.001)
-    pocket(outer - 0.001, deep - 0.001, -GOAL - 0.007, GOAL + 0.007, GRASS - 0.101, GRASS - 0.092)
+        pocket(outer - 0.001, deep + 0.001, *sorted((side * GOAL, side * (GOAL + 0.007))), low + 0.001, MOUTH + 0.001)
+    pocket(outer - 0.001, deep + 0.0005, -GOAL - 0.0065, GOAL + 0.0065, low, low + 0.008)
+    pocket(deep - 0.007, deep + 0.002, -GOAL - 0.006, GOAL + 0.006, low + 0.0015, low + 0.017)
     # the score: ten beads on a wire over the end
     y0, z = 0.155, TOP + 0.030
     for y in (-y0, y0):
@@ -155,7 +156,7 @@ def _cupcake(name, paper, icing):
 def _sprinkle(p, colours, count):
     """Sugar strands, each half sunk in the middle of one of the icing's upward faces."""
     for n in range(count):
-        i, k = (2, 4, 6)[n % 3], (5 * n) % SIDES
+        i, k = (2, 4, 6)[n % 3], (3 * (n // 3) + 5 * (n % 3)) % SIDES        # spread round each tier
         corners = [_icing(a, b) for a in (i, i + 1) for b in (k, k + 1)]
         x, y, z = (sum(c[axis] for c in corners) / 4 for axis in range(3))
         way = 2.1 * n
@@ -176,15 +177,15 @@ def cupcake_cherry():
 def cupcake_chocolate():
     """A chocolate cupcake with colored sprinkles."""
     p = _cupcake("FD_Cupcake_02", AMBER, CHOCOLATE)
-    _sprinkle(p, (WHITE, PINK, AMBER, "trailer_teal"), 15)
+    _sprinkle(p, (WHITE, PINK, "trailer_teal"), 14)
     return p
 
 
 @piece("CupcakeVanilla")
 def cupcake_vanilla():
-    """A vanilla cupcake in a blue paper cup and red and blue sprinkles."""
+    """A vanilla cupcake in a blue paper cup with red and yellow sprinkles."""
     p = _cupcake("FD_Cupcake_03", BLUE, VANILLA)
-    _sprinkle(p, (BLUE, RED), 12)
+    _sprinkle(p, (RED, AMBER), 14)
     return p
 
 
@@ -237,7 +238,8 @@ def bagel():
 # ===== What they come in ============================================================================================
 @piece("BakeryBox")
 def bakery_box():
-    """An open bakery box of pink card with a sheet of paper in it: room for eight donuts or cupcakes. The lid hinges at the back and stands open."""
+    """An open bakery box of pink card with a sheet of paper in it: room for eight donuts. The lid hinges at the back and stands open;
+    it shuts over what is at most 55 mm high, so cupcakes and muffins belong on the tray."""
     p = Prop("FD_BakeryBox_01")
     half, deep, tall, card = 0.220, 0.145, 0.062, 0.0035
     outer = [(-half, -deep), (half, -deep), (half, deep), (-half, deep)]
@@ -251,7 +253,7 @@ def bakery_box():
         for s in (-1, 1):
             x = sorted((s * (half + 0.0010), s * (half + 0.0045)))
             block(p, PINK, (x[0], -deep - 0.0015, tall - 0.0340), (x[1], deep - 0.0150, tall + 0.0010))
-    p.slot("Inside", (0, 0, 0.0052), (0.400, 0.260, 0.080))
+    p.slot("Inside", (0, 0, 0.0052), (0.400, 0.260, 0.055))
     return p
 
 
@@ -266,7 +268,7 @@ def serving_tray():
                         ring(0.0065, 0.030)])
     for s in (-1, 1):
         plate(p, PORCELAIN, (min(s * 0.212, s * 0.246), -0.045, 0.0172), (max(s * 0.212, s * 0.246), 0.045, 0.0228), r=0.012, bev=0.002, axis="z")
-    p.slot("Top", (0, 0, 0.0065), (0.360, 0.220, 0.100))
+    p.slot("Top", (0, 0, 0.0065), (0.360, 0.220, 0.120))
     return p
 
 

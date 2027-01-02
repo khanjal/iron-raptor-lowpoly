@@ -16,7 +16,7 @@ ASSETS_BREAK_ROOM = {
     "FD_Cookie_01": _row("Chocolate chip cookie", "food/bakery/cookie", "cookie biscuit baked dessert chocolate"),
     "FD_Muffin_01": _row("Blueberry muffin", "food/bakery/muffin", "muffin baked breakfast blueberry"),
     "FD_Bagel_01": _row("Bagel", "food/bakery/bagel", "bagel baked breakfast seeds bread"),
-    "FD_BakeryBox_01": _row("Bakery box, open", "food/bakery/box", "box bakery pink card donuts cupcakes empty"),
+    "FD_BakeryBox_01": _row("Bakery box, open", "food/bakery/box", "box bakery pink card donuts empty"),
     "GH_ServingTray_01": _row("Serving tray", "decor/kitchenware/tray", "tray serving plate white party"),
 }
 BUILD_BREAK_ROOM = {"break_room": {"script": "break_room.py", "ids": list(ASSETS_BREAK_ROOM)}}

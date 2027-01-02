@@ -16,11 +16,6 @@ FIELD, INNER, END = 0.705, 0.340, 0.630                             # the field'
 RADIUS = 0.0172                                                     # the ball's
 
 
-def players(points, x):
-    """The points of a rod at x that belong to its players: inside the walls and off the rod itself."""
-    return [p for p in points if abs(p[2]) < INNER - 0.03 and math.hypot(p[0] - x, p[1] - 0.79) > 0.02]
-
-
 class BreakRoom(unittest.TestCase):
     def test_each_stands_on_its_foot_within_the_budget(self):
         for name in ASSETS_BREAK_ROOM:
@@ -44,19 +39,18 @@ class Foosball(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.parts = json.loads((MODELS / f"{TABLE}.interactions.json").read_text(encoding="utf-8"))["parts"]
-        cls.points = [p for _swatch, tri in triangles(MODELS / f"{TABLE}.glb") for p in tri]
         cls.rods = {role: part["pivot"][0] for role, part in cls.parts.items() if role.startswith("Rod")}
-
-    def near(self, x):
-        """What the rod at x carries over the field: nothing else there is higher than the field and that close to it."""
-        return players([p for p in self.points if abs(p[0] - x) < 0.03 and FIELD + 0.002 < p[1] < 0.84], x)
+        every = set(triangles(MODELS / f"{TABLE}.glb"))
+        # A rod's players are what it has more than 2 cm off its own middle: the grip and the end cap are thinner than that.
+        cls.players = {x: [p for _swatch, tri in every - set(triangles(MODELS / f"{TABLE}.glb", {role})) for p in tri if math.hypot(p[0] - x, p[1] - 0.79) > 0.02]
+                       for role, x in cls.rods.items()}
 
     def test_eight_rods_spin(self):
         self.assertEqual(len(self.rods), 8)
         self.assertEqual({self.parts[r]["kind"] for r in self.rods}, {"spin"})
 
     def test_players_spin_clear_of_the_field_the_ends_and_each_other(self):
-        reach = {x: max(math.hypot(p[0] - x, p[1] - 0.79) for p in self.near(x)) for x in self.rods.values()}
+        reach = {x: max(math.hypot(p[0] - x, p[1] - 0.79) for p in points) for x, points in self.players.items()}
         xs = sorted(reach)
         for x in xs:
             with self.subTest(x=x):
@@ -67,9 +61,9 @@ class Foosball(unittest.TestCase):
             self.assertLess(reach[a] + reach[b], b - a)
 
     def test_rods_can_slide(self):
-        for x in self.rods.values():
+        for x, points in self.players.items():
             with self.subTest(x=x):
-                self.assertLess(max(abs(p[2]) for p in self.near(x)) + SLIDE, INNER - 0.004)
+                self.assertLess(max(abs(p[2]) for p in points) + SLIDE, INNER - 0.004)
 
 
 if __name__ == "__main__":
