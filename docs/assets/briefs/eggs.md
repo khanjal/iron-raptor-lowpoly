@@ -14,7 +14,7 @@ Width x height x length in meters.
 
 | Id | What | Size | Triangles | Parts that move |
 |---|---|---|---|---|
-| `GV_TimeCoupe_01` | Flying coupe: bare metal wedge, upright ring of twelve lamps round the tail like a clock face, two copper-wound drums with lit ends | 2.52 x 2.60 x 4.83 | 1,686 | none |
+| `GV_TimeCoupe_01` | Flying coupe: bare metal wedge, upright ring of twelve lamps round the tail like a clock face, two copper-wound drums with lit ends | 2.52 x 2.60 x 4.83 | 1,674 | none |
 | `GV_OddAmbulance_01` | Long 1950s ambulance, cream with a green band and low fins; on its roof a listening horn, gauge box, copper tank, ladder, hose reel, telescope and aerial | 2.09 x 2.93 x 6.21 | 3,482 | Wheel_FL/FR/RL/RR |
 
 **Sizes.** The ambulance's 6.2 m is by eye: longer than the 5.46 m sedan of `era-street.md`, as the long cars ambulances were built on were. The coupe is invented; it is as long as that set's flying cars.

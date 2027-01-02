@@ -69,13 +69,12 @@ def time_coupe():
     for s in SIDES:
         rod(p, STEEL, (s * 0.84, 1.30, 1.17), (s * 1.19, 1.30, 1.17), 0.055, n=6)
         _drum(p, s)
-        p.box("glow_white", (s * 0.44, -2.205, 1.055), (0.30, 0.05, 0.035))
-        p.box(REAR, (s * 0.80, 2.205, 1.31), (0.09, 0.05, 0.10))
+        p.box(REAR, (s * 0.77, 2.205, 1.28), (0.09, 0.05, 0.10))
         for y in (-1.15, 0.45):                                            # lift plates under the belly
             lathe(p, CYAN, [(0.80, 0.17), (0.86, 0.20)], centre=(s * 0.45, y), n=8)
         _skid(p, s)
         sweep(p, COPPER, [(s * DRUM_X, 1.74, 1.37), (s * DRUM_X, 1.80, 1.435), (s * DRUM_X, 2.26, 1.455), (s * DRUM_X, 2.35, 1.36)], 0.030, n=5)      # from the deck over the tail into the drum
-    block(p, BLACK, (-0.24, -2.215, 1.00), (0.24, -2.15, 1.05))
+    p.box("glow_white", (0, -2.205, 1.055), (1.16, 0.05, 0.035))          # one bar of light across the nose
     return p
 
 

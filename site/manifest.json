@@ -221955,8 +221955,11 @@
    "type": "vehicles/air/flying-car",
    "tags": [
     "bare",
+    "blue",
+    "brass",
     "car",
     "clock",
+    "copper",
     "easter",
     "egg",
     "flying",
@@ -221973,7 +221976,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 1686,
+   "triangles": 1662,
    "size": [
     2.52,
     2.6,
@@ -221986,29 +221989,30 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
-     "swatch": 3,
-     "hex": "#4A525A"
-    },
-    {
-     "part": "Metal galv",
-     "swatch": 2,
-     "hex": "#A9B4BC"
-    },
-    {
-     "part": "Screen",
-     "swatch": 61,
-     "hex": "#1E2A33"
-    },
-    {
-     "part": "Office dark",
-     "swatch": 130,
-     "hex": "#5C6066"
-    },
-    {
-     "part": "Copper",
+     "part": "Windings",
      "swatch": 70,
      "hex": "#B06A3B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Copper",
+     "hex": "#B06A3B",
+     "swap": {}
+    },
+    {
+     "name": "Brass",
+     "hex": "#D4AF37",
+     "swap": {
+      "70": "#D4AF37"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F6F9F",
+     "swap": {
+      "70": "#2F6F9F"
+     }
     }
    ]
   },
@@ -226407,7 +226411,6 @@
    "tags": [
     "1950s",
     "ambulance",
-    "black",
     "blue",
     "car",
     "city",
@@ -226419,6 +226422,7 @@
     "green",
     "horn",
     "ladder",
+    "navy",
     "new",
     "rack",
     "retro",
@@ -226534,10 +226538,10 @@
      }
     },
     {
-     "name": "Black",
-     "hex": "#1B1B1E",
+     "name": "Navy",
+     "hex": "#2B3A55",
      "swap": {
-      "91": "#1B1B1E"
+      "91": "#2B3A55"
      }
     }
    ]

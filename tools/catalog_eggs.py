@@ -11,6 +11,8 @@ ASSETS_EGGS = {
 }
 BUILD_EGGS = {"eggs": {"script": "eggs.py", "ids": list(ASSETS_EGGS)}}
 PAINTS_EGGS = {
+    "GV_TimeCoupe_01": {"base": "Copper", "parts": {"Windings": "copper"}, "chip": "changed", "presets": {
+        "Brass": {"set": {"Windings": "gold"}}, "Blue": {"set": {"Windings": "label_blue"}}}},
     "GV_OddAmbulance_01": {"base": "Green", "parts": {"Band": "roof_green"}, "chip": "changed", "presets": {
-        "Blue": {"set": {"Band": "label_blue"}}, "Black": {"set": {"Band": "black"}}}},
+        "Blue": {"set": {"Band": "label_blue"}}, "Navy": {"set": {"Band": "navy"}}}},
 }
