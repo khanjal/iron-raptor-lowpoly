@@ -10,7 +10,7 @@ from pathlib import Path
 from tests import touching
 from tests.glbflicker import flicker
 from tests.shellview import holes
-from tests.test_elevated import CENTRE, EDGE, FLOOR, PIVOT, RADIUS, RAIL, SWATCHES, VIEWS, points
+from tests.test_elevated import CENTRE, EDGE, FLOOR, PIVOT, RADIUS, RAIL, SWATCHES, VIEWS, clipped, points
 from tests.test_flush_marks import triangles
 from tools import catalog_rails as catalog
 
@@ -21,12 +21,18 @@ ROW = re.compile(r"^\| `(GV_\w+)` \| [^|]+ \| ([\d.]+) x ([\d.]+) x ([\d.]+) \| 
 WARM, RED, GLASS, BLACK = (SWATCHES.index(name) for name in ("glow_warm", "glow_red", "curtain_dark", "black"))
 STEEL = SWATCHES.index("metal_dark")
 MOST = 2600
+PANE = 0.06                                                 # m: a pane stands this far off what is behind it at most
 CITY = ("GV_ElevatedCar_Fifties_01", "GV_ElevatedCar_Neon_01")
 WIRED = ("GV_Streetcar_Fifties_01", "GV_Tram_01")
 GLIDERS = ("GV_Glider_Neon_01", "GV_Glider_Neon_02")
 BOTH_WAYS = 0.25                                            # how far from an end a lamp may be, as a share of the length
 SPACING = {"GV_Streamliner_Fifties_01": 20.9, "GV_TrainEngine_01": 24.1, GLIDERS[0]: 24.3}           # from an engine's middle to the next car's
 PAIRS = {"GV_Streamliner_Fifties_01": "GV_StreamlinerCoach_Fifties_01", "GV_TrainEngine_01": "GV_TrainCoach_01", GLIDERS[0]: GLIDERS[1]}
+
+
+def area(tri):
+    (ax, ay, az), (bx, by, bz) = ([q - p for p, q in zip(tri[0], tri[k])] for k in (1, 2))
+    return hypot(ay * bz - az * by, az * bx - ax * bz, ax * by - ay * bx) / 2
 
 
 class Rails(unittest.TestCase):
@@ -77,12 +83,24 @@ class Rails(unittest.TestCase):
         def check(aid, tris):
             long = self.assets[aid]["size"][2] / 2
             warm, red = ([sum(z for _, _, z in tri) / 3 for s, tri in tris if s == swatch] for swatch in (WARM, RED))
-            self.assertTrue(red)
-            self.assertLess(min(red), -long * (1 - BOTH_WAYS))
+            if aid not in GLIDERS:
+                self.assertTrue(red)
+                self.assertLess(min(red), -long * (1 - BOTH_WAYS))
             if "Coach" not in aid:
                 self.assertTrue(any(z > long * (1 - BOTH_WAYS) for z in warm))
             self.assertFalse([z for z in warm if z < -long * (1 - BOTH_WAYS)])
+            if aid == GLIDERS[0]:
+                self.assertTrue(red and min(red) > long * (1 - BOTH_WAYS))
         self.each(lambda aid, tris: check(aid, tris) if aid != GLIDERS[1] else None)
+
+    def test_windows_lie_on_the_body(self):
+        """Behind every corner of a pane there is a wall, a door or a dark band, not air beside a sloping nose."""
+        def check(_, tris):
+            walls = [(tri, [min(c) - PANE for c in zip(*tri)], [max(c) + PANE for c in zip(*tri)]) for s, tri in tris if s != GLASS and area(tri) > 0.03]
+            for corner in points([(s, tri) for s, tri in tris if s == GLASS]):
+                near = [tri for tri, low, high in walls if all(a <= c <= b for a, c, b in zip(low, corner, high))]
+                self.assertTrue(any(clipped(tri, [c - PANE for c in corner], [c + PANE for c in corner]) for tri in near), corner)
+        self.each(check)
 
     def frames(self, aid):
         """Where the dark door frames start low on each side: {side: places along Z}. A model looks along +Z, so its right side is -X."""

@@ -111,6 +111,13 @@ class Flank:
         for (v, o), turn in ((line[0], -1), (line[-1], 1)):
             face(colour, [(a, v, o + out), (b, v, o + out), (b, v, o + back), (a, v, o + back)][::turn])
 
+    def rim(self, colour, y, wide, up, thick=0.045):
+        """A line of light round a door's frame, over it and down both sides."""
+        half = wide / 2 + 0.05
+        for a, b in ((-half - thick, -half), (half, half + thick)):
+            self.leaf(colour, y + a, y + b, (up[0], up[1] + 0.05 + thick), 0.014, 0.0)
+        self.leaf(colour, y - half, y + half, (up[1] + 0.05, up[1] + 0.05 + thick), 0.014, 0.0)
+
     def door(self, colour, y, wide, up, pane, leaves=2):
         """A door of one or two leaves in a dark frame, a pane in each."""
         self.leaf(BLACK, y - wide / 2 - 0.05, y + wide / 2 + 0.05, (up[0], up[1] + 0.05), 0.012, 0.0)

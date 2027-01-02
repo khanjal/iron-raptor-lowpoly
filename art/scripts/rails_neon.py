@@ -39,7 +39,7 @@ def elevated_car():
     light_bar(p, 7.3, 1.1, 1.4, 1, GLOW_RED)
     for flank in kit.flanks(p, body, 7.3):
         for y in (-3.05, 3.05):
-            flank.leaf(CYAN, y - 0.79, y + 0.79, (1.05, 2.84), 0.008, 0.0)
+            flank.rim(CYAN, y, 1.4, (1.1, 2.76))
             flank.door(SHELL, y, 1.4, (1.1, 2.76), (1.9, 2.64))
         for a, b, count in ((-5.8, -4.0, 1), (-2.1, 2.1, 2), (4.0, 6.9, 1)):
             flank.windows(a, b, count, 0.12, (1.95, 2.74))
@@ -80,15 +80,13 @@ def glider():
             return BLACK
         return WHITE if band < 4 and face == 4 else None
     kit.hull(p, body, nose)
-    light_bar(p, -LONG, 0.4, 0.38, -1)
+    light_bar(p, -LONG, 0.4, 0.42, -1)
+    light_bar(p, -LONG, 0.4, 0.26, -1, GLOW_RED)                             # the last car is the same one, turned round
     magnets(p, -9.0, LONG - 0.2)
     for flank in kit.flanks(p, body, LONG):
         flank.windows(-4.9, 9.3, 9, 0.5, (1.98, 2.5))
         flank.door(WHITE, 10.3, 1.0, (0.45, 2.6), (1.5, 2.45), leaves=1)
     kit.gangway(p, LONG, 1, 0.7, 0.5, 2.9, 0.14)
-    for side in SIDES:
-        x = sorted((side * 1.0, side * 1.45))
-        lib.block(p, GLOW_RED, (x[0], LONG - 0.1, 1.15), (x[1], LONG + 0.03, 1.22))
     return p
 
 
@@ -130,7 +128,7 @@ def tram():
         lib.block(p, AMBER, (-0.5, min(way * 5.45, way * 5.62), 2.62), (0.5, max(way * 5.45, way * 5.62), 2.84))
     for flank in kit.flanks(p, body, 6.5):
         for y in (-2.1, 2.1):
-            flank.leaf(CYAN, y - 0.74, y + 0.74, (0.3, 2.5), 0.008, 0.0)
+            flank.rim(CYAN, y, 1.3, (0.36, 2.44))
             flank.door(SHELL, y, 1.3, (0.36, 2.44), (0.95, 2.32))
         flank.window(-1.25, 1.25, (1.05, 2.4))
         for a, b in ((-5.2, -2.95), (2.95, 5.2)):

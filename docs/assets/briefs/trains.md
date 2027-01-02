@@ -24,7 +24,7 @@ Coaches are 85 ft long, which is general knowledge; where doors, trucks and boxe
 - Cars of a train, from the middle of one to the middle of the next: 1950s engine to coach 20.9 m, coach to coach 25.9 m; today 24.1 m and 25.9 m; gliding cars 24.3 m.
 - A wire over a tram's street hangs at 5.5 m. The neon tram needs none.
 - Windows are flat rectangles in `curtain_dark`, as on buildings, so that a game can light them. Windshields in a sloping nose, air openings and the portholes of the engine room are black.
-- Front lamps `glow_warm`, rear lamps `glow_red`. Today's engine has both in front, because it also pushes trains. Nothing flashes.
+- Front lamps `glow_warm`, rear lamps `glow_red`. Today's engine and the gliding train's first car have both in front, because they also push: a gliding train ends with its first car turned round. Coaches have red lamps at both ends, because either end can be the last. Nothing flashes.
 - No railroad, no maker, no number and no writing: lit signs are a plain bar.
 - The gliding train hangs 5 cm over the rail.
 
@@ -41,10 +41,10 @@ Width x height x length in meters.
 | `GV_TrainEngine_01` | Passenger engine | 3.12 x 4.30 x 22.20 | 2,024 |
 | `GV_TrainCoach_01` | Train coach | 3.08 x 4.08 x 25.90 | 1,744 |
 | `GV_Tram_01` | Low-floor tram | 2.54 x 5.50 x 20.16 | 1,728 |
-| `GV_ElevatedCar_Neon_01` | Elevated train car, neon future | 2.92 x 3.72 x 15.00 | 1,420 |
-| `GV_Glider_Neon_01` | Gliding train, first car, neon future | 3.38 x 3.45 x 24.16 | 704 |
+| `GV_ElevatedCar_Neon_01` | Elevated train car, neon future | 2.92 x 3.72 x 15.00 | 1,628 |
+| `GV_Glider_Neon_01` | Gliding train, first car, neon future | 3.38 x 3.45 x 24.16 | 692 |
 | `GV_Glider_Neon_02` | Gliding train, middle car, neon future | 3.38 x 3.45 x 24.28 | 724 |
-| `GV_Tram_Neon_01` | Street tram, neon future | 2.58 x 3.14 x 13.01 | 1,364 |
+| `GV_Tram_Neon_01` | Street tram, neon future | 2.58 x 3.14 x 13.01 | 1,548 |
 
 ## Parts
 

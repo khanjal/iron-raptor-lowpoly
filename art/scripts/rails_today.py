@@ -31,7 +31,7 @@ SHIELD = 3
 def engine_sides(p, body):
     """Cab window, doors with steps and rails, and the louvers."""
     for flank in kit.flanks(p, body, 10.9):
-        flank.window(-9.1, -8.45, (2.62, 3.3))
+        flank.window(-8.4, -7.7, (2.62, 3.3))
         flank.door(WHITE, -6.22, 0.66, (0.8, 3.35), (2.6, 3.2), leaves=1)
         flank.door(WHITE, 9.6, 0.66, (0.8, 3.35), (2.6, 3.2), leaves=1)
         for a, b in ((-5.3, -3.6), (-3.2, -1.5), (3.1, 5.1), (5.5, 7.5)):
