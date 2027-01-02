@@ -2438,6 +2438,14 @@ PAINTS.update(catalog_roofs.PAINTS_ROOFS)
 for _id, _r in catalog_roofs.ASSETS_ROOFS.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
 
+# ===== Rivers and harbors (tools/catalog_river.py) =====================================================================
+import catalog_river  # noqa: E402
+
+BUILD.update(catalog_river.BUILD_RIVER)
+PAINTS.update(catalog_river.PAINTS_RIVER)
+for _id, _r in catalog_river.ASSETS_RIVER.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
 # ===== Aircraft by era (tools/catalog_aircraft.py) =====================================================================
 import catalog_aircraft  # noqa: E402
 

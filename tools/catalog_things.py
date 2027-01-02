@@ -11,6 +11,8 @@ WARM, LIME, HOT, PURPLE, ORANGE = "glow_warm", "glow_green", "glow_red", "alien_
 YELLOW, APPLE, BERRY, PALE, IVORY = "paint_yellow", "apple_green", "berry_red", "paint_white", "cream"
 TAN, SUIT, SOFT, SKY, GRAPE, MAROON, CLAY = "tan", "grey_suit", "fabric_grey", "tile_blue", "grape_purple", "book_red", "terracotta"
 CYAN, VIOLET, AMBER, SLATE = "glow_cyan", "glow_violet", "glow_amber", "alien_dark"
+GREEN_SET, WALNUT_SET, WHITE_RED_SET, BRASS_SET, HANDLE, LINES, COVER = "Green", "Walnut", "White and red", "Brass", "Handle", "Lines", "Cover"       # names that several color sets or parts share
+LINEN, CHARCOAL = "linen", "office_dark"
 
 
 def _row(name, type_, tags):
@@ -194,18 +196,66 @@ WORLD = {
     COCOA: _world("Hot cocoa", "food/drinks/cocoa", "carry hand desk chocolate marshmallow winter mug"),
     BURRITO: _world("Burrito", "food/meals/burrito", "carry hand mexico wrap foil"),
 }
-ASSETS_THINGS = {**FIFTIES, **FUTURE, **PLAYFUL, **EVERYDAY, **EXPLORER, **WORLD}
+
+LAMP = "decor/lighting/desk-lamp"
+
+
+def _lamp(name, tags):
+    return _row(name, LAMP, f"desk lamp light glow {tags}")
+
+
+def _hobby(name, type_, tags):
+    return _row(name, type_, f"desk hobby {tags}")
+
+
+LAMPS = {
+    "GO_Lamp_Gooseneck_01": _lamp("Gooseneck lamp", "1950s fifties vintage reading bend green"),
+    "GO_Lamp_Reading_01": _lamp("Brass reading lamp", "classic library arm reading"),
+    "GO_Lamp_Leaded_01": _lamp("Leaded glass lamp", "stained colored glass flowers classic"),
+    "GO_Lamp_Tripod_01": _lamp("Wooden tripod lamp", "drum shade cloth modern"),
+    "GO_Lamp_Moon_01": _lamp("Moon lamp", "moon space night cradle"),
+    "GO_Lamp_Salt_01": _lamp("Salt crystal lamp", "rock crystal orange calm"),
+    "GO_Lamp_Jellyfish_01": _lamp("Jellyfish lamp", "sea water neon violet"),
+    "GO_Lamp_Bunny_01": _lamp("Bunny night light", "rabbit cute animal night-light"),
+    "GO_Lamp_Rocket_01": _lamp("Rocket lamp", "space launch smoke fire fun"),
+    "GO_Lamp_Lighthouse_01": _lamp("Lighthouse lamp", "sea rock tower stripes harbor"),
+    "GO_Lamp_Fiber_01": _lamp("Fiber optic lamp", "fountain retro neon violet"),
+}
+KITE, ROD, BODYBOARD, ACCORDION = "GD_Kite_01", "GD_FishingRod_01", "GD_Bodyboard_01", "GD_Accordion_01"
+SEWING = "decor/clutter/sewing"
+HOBBIES = {
+    "GD_SewingMachine_01": _hobby("Sewing machine", SEWING, "sew thread needle cloth vintage black gold"),
+    "GD_SewingBox_01": _hobby("Sewing box", SEWING, "sew thread spools buttons pincushion tape"),
+    "GD_Embroidery_01": _hobby("Embroidery on a stand", SEWING, "needle thread hoop flower cloth"),
+    "GD_RecordPlayer_01": _hobby("Record player", "decor/electronics/record-player", "music vinyl record turntable"),
+    "GD_ModelTrain_01": _hobby("Model railway", "decor/clutter/model", "train steam engine track tunnel station"),
+    "GD_StampAlbum_01": _hobby("Stamp album", "decor/clutter/stamps", "stamps collection magnifier tweezers"),
+    "GD_Synthesizer_01": _hobby("Synthesizer", "decor/electronics/synthesizer", "music keys knobs electronic piano"),
+    "GD_ModelPlane_01": _hobby("Half-built model plane", "decor/clutter/model", "airplane kit glue paint parts"),
+    "GD_SlideProjector_01": _hobby("Slide projector", "decor/electronics/projector", "1950s fifties vintage photo slides vacation"),
+    "GD_Watercolors_01": _hobby("Watercolors", "decor/clutter/art", "paint brush picture lake art"),
+    "GO_SolderingBench_01": _hobby("Soldering station", "decor/electronics/soldering", "electronics circuit board iron maker"),
+    KITE: _hobby("Kite", "decor/clutter/kite", "carry hand diamond tail wind fly"),
+    ROD: _hobby("Fishing rod", "decor/clutter/fishing", "carry hand fish reel float line"),
+    BODYBOARD: _hobby("Bodyboard", "decor/clutter/board", "carry arm sea beach surf wave"),
+    ACCORDION: _hobby("Accordion", "decor/clutter/instrument", "carry music bellows keys red"),
+}
+
+ASSETS_THINGS = {**FIFTIES, **FUTURE, **PLAYFUL, **EVERYDAY, **EXPLORER, **WORLD, **LAMPS, **HOBBIES}
 BUILD_THINGS = {"desk_fifties": {"script": "desk_fifties.py", "ids": list(FIFTIES)}, "desk_future": {"script": "desk_future.py", "ids": list(FUTURE)},
                 "desk_playful": {"script": "desk_playful.py", "ids": list(PLAYFUL)},
                 "desk_everyday": {"script": "desk_everyday.py", "ids": list(EVERYDAY)},
                 "desk_explorer": {"script": "desk_explorer.py", "ids": list(EXPLORER)},
-                "desk_world": {"script": "desk_world.py", "ids": list(WORLD)}}
+                "desk_world": {"script": "desk_world.py", "ids": list(WORLD)},
+                "desk_lamps": {"script": "desk_lamps.py", "ids": list(LAMPS)},
+                "desk_hobbies": {"script": "desk_hobbies.py", "ids": list(HOBBIES)}}
 CARRIED = {"GD_PressCamera_01": .08, "GD_Handbag_01": .268, "GD_HatBox_01": .315, "GD_Record_01": None, "FD_Milkshake_01": .09,
            "FD_NoodleBowl_01": None, "FD_GlowDrink_01": .06, "GD_Umbrella_Clear_01": .06, "GD_Umbrella_Clear_02": .85,
            "GD_RubberChicken_02": .35, "GD_FoamFinger_01": .03, "GO_Boombox_01": .265, "GO_Megaphone_01": .232, "FD_BubbleTea_01": .075, "GD_Ukulele_02": .36,
            "GD_GiantPencil_01": .20, "GD_StarWand_01": .06, "GD_FeatherDuster_01": .08,
            YOGA: .31, FOLDERS: None, COFFEES: None, GUITAR: None, GROCERIES: None, CARRIER: .312,
-           NET: .08, STAFF: .83, CONE: .06, MATE: .045, COCOA: .045, BURRITO: .035}
+           NET: .08, STAFF: .83, CONE: .06, MATE: .045, COCOA: .045, BURRITO: .035,
+           KITE: None, ROD: .20, BODYBOARD: None, ACCORDION: None}
 
 
 def _paint(base, parts, **presets):
@@ -217,23 +267,23 @@ def _paint(base, parts, **presets):
 PAINTS_THINGS = {
     "GO_Typewriter_01": _paint("Teal", {CASE: TEAL, KEYS: CREAM}, Black=(BLACK, WHITE), Red=(RED, CREAM), Green=(GREEN, CREAM)),
     "GO_CardWheel_01": _paint("Steel", {"Frame": STEEL, "Knobs": BLACK}, Brass=(BRASS, LEATHER), Black=(DARK, RED)),
-    "GO_AddingMachine_01": _paint("Green", {CASE: GREEN, KEYS: CREAM, "Middle keys": MUSTARD, "Side keys": RED}, Grey=(GREY, WHITE, DARK, RED), Brown=("fabric_brown", CREAM, "tan", "tractor_green")),
+    "GO_AddingMachine_01": _paint(GREEN_SET, {CASE: GREEN, KEYS: CREAM, "Middle keys": MUSTARD, "Side keys": RED}, Grey=(GREY, WHITE, DARK, RED), Brown=("fabric_brown", CREAM, "tan", "tractor_green")),
     "GO_InkSet_01": _paint("Blue ink", {"Pen and ink": NAVY, "Tray": WALNUT, "Nib and bands": BRASS}, Red_ink=(MAROON, OAK), Green_ink=("pine", WALNUT, STEEL)),
-    "GO_Blotter_01": _paint("Green", {"Pad": GREEN, "Side strips": LEATHER, "Ink": NAVY}, Red=(MAROON, BLACK), Blue=("fabric_blue", "dark_brown")),
+    "GO_Blotter_01": _paint(GREEN_SET, {"Pad": GREEN, "Side strips": LEATHER, "Ink": NAVY}, Red=(MAROON, BLACK), Blue=("fabric_blue", "dark_brown")),
     "GD_AlarmClock_01": _paint("Red", {CASE: RED, "Bells": BRASS}, Teal=(TEAL, BRASS), Black=(BLACK, "copper"), Cream=(CREAM, BRASS)),
     "GD_TapeRecorder_01": _paint("Teal", {CASE: TEAL, "Top": CREAM, "Tape and handle": LEATHER}, Red=(RED, WHITE, "dark_brown"), Grey=("grey_suit", GREY, "dark_brown")),
-    "GH_CoffeePot_01": _paint("Steel", {"Pot": STEEL, "Stripe": RED, "Handle": BLACK}, Blue_enamel=("fabric_blue", WHITE), Copper=("copper", "dark_brown")),
+    "GH_CoffeePot_01": _paint("Steel", {"Pot": STEEL, "Stripe": RED, HANDLE: BLACK}, Blue_enamel=("fabric_blue", WHITE), Copper=("copper", "dark_brown")),
     "GD_PressCamera_01": _paint("Black", {"Body": BLACK, "Bellows": "fabric_red"}, Brown=(LEATHER, BLACK), Green=("pine", "dark_brown")),
     "GD_Handbag_01": _paint("Red", {"Bag": RED, "Frame and clasp": BRASS}, Black=(BLACK, BRASS), Navy=(NAVY, STEEL), Cream=(CREAM, BRASS)),
     "GD_HatBox_01": _paint("Pink and white", {"Stripes": PINK, "Box": WHITE, "Cord and lid": BLACK}, Blue=(SKY, WHITE, NAVY), Yellow=(LEMON, WHITE, "dark_brown")),
     "GD_Record_01": _paint("Teal sleeve", {"Sleeve": TEAL, "Sun": MUSTARD, "Sun ring": RED}, Red_sleeve=(MAROON, "paint_yellow", ORANGE), Blue_sleeve=(BLUE, PINK, PURPLE)),
     "FD_Milkshake_01": _paint(BERRIES, {"Shake": PINK, "Straw": RED}, Chocolate=("teddy", RED), Vanilla=("cream", BLUE), Mint=(MINT, RED)),
     "GD_SunburstClock_01": _paint("Walnut and brass", {"Rays": WALNUT, "Rim and balls": BRASS, "Face": CREAM}, Teal=(TEAL, BRASS, WHITE), Black=(BLACK, BRASS, WHITE)),
-    "GO_HoloGlobe_01": _paint("Cyan and green", {"Lines": CYAN, "Land": LIME, "Foot": SLATE}, Amber=(AMBER, WARM), Violet=(VIOLET, CYAN)),
+    "GO_HoloGlobe_01": _paint("Cyan and green", {LINES: CYAN, "Land": LIME, "Foot": SLATE}, Amber=(AMBER, WARM), Violet=(VIOLET, CYAN)),
     "GD_HoloKoi_01": _paint("Amber koi", {"Koi": AMBER, "Ripples": CYAN, "Dish": SLATE}, Violet_koi=(VIOLET,), White_dish=(None, None, WHITE)),
     "GO_HoloKeys_01": _paint("Cyan", {"Keys": CYAN, "Side keys": VIOLET, "Projector": SLATE}, Amber=(AMBER, HOT), Green=(LIME, WARM)),
     "GO_ClearScreen_01": _paint("Cyan", {"Charts": CYAN, "Accents": VIOLET, "Line": LIME, "Frame": SLATE}, Amber=(AMBER, HOT, WARM), White_frame=(None, None, None, WHITE)),
-    "GO_TubeClock_01": _paint("Walnut", {"Base": WALNUT, "Digits": AMBER, "Rings": BRASS}, Black_and_cyan=(BLACK, CYAN, STEEL), Oak=(OAK, AMBER, "copper")),
+    "GO_TubeClock_01": _paint(WALNUT_SET, {"Base": WALNUT, "Digits": AMBER, "Rings": BRASS}, Black_and_cyan=(BLACK, CYAN, STEEL), Oak=(OAK, AMBER, "copper")),
     "GD_PlasmaGlobe_01": _paint("Violet", {"Lightning": VIOLET, "Base": SLATE}, Cyan=(CYAN,), Red=(HOT, BLACK)),
     "GO_DataCrystals_01": _paint("Dark rack", {"Rack": SLATE, "Left core": CYAN, "Middle core": VIOLET, "Right core": AMBER}, White_rack=(WHITE,), Green_cores=(None, LIME, LIME, LIME)),
     "GD_HelperBot_01": _paint("White and blue", {"Shell": WHITE, "Trim": BLUE, "Face": CYAN}, Yellow=("paint_yellow", DARK), Pink=(PINK, PURPLE, "glow_white"), Black=(BLACK, MAROON, AMBER)),
@@ -249,28 +299,28 @@ PAINTS_THINGS = {
     "GD_RubberChicken_02": _paint("Yellow", {"Skin": YELLOW, "Legs and beak": ORANGE, "Comb": BERRY}, White=(WHITE, ORANGE, BERRY), Brown=("teddy", YELLOW, BERRY)),
     "GD_FoamFinger_01": _paint("Blue", {"Hand": BLUE, "Number": PALE}, Red=(BERRY, YELLOW), Green=("pine", BRASS), Black=(BLACK, ORANGE)),
     "GO_Boombox_01": _paint("Dark", {CASE: DARK, "Dial": IVORY, "Speakers": BLACK}, Red=(MAROON, PALE, BLACK), Pink=("fabric_pink", IVORY, PURPLE), Blue=(BLUE, PALE, NAVY)),
-    "GO_Megaphone_01": _paint("White and red", {"Horn": PALE, "Ends": BERRY, "Grip": BLACK}, Yellow_and_black=(YELLOW, BLACK, DARK), Blue_and_white=(BLUE, PALE, NAVY)),
+    "GO_Megaphone_01": _paint(WHITE_RED_SET, {"Horn": PALE, "Ends": BERRY, "Grip": BLACK}, Yellow_and_black=(YELLOW, BLACK, DARK), Blue_and_white=(BLUE, PALE, NAVY)),
     "FD_BubbleTea_01": _paint("Milk tea", {"Tea": "tan", "Straw and band": "pink"}, Strawberry=("fabric_pink", PALE), Green_tea=("grape_green", "plant_green"), Taro=(GRAPE, YELLOW)),
     "GD_Ukulele_01": _paint("Light top", {"Top": OAK, "Back and sides": "teddy", "Neck": WALNUT}, Blue=(SKY, BLUE), Red=(BERRY, MAROON), Green=(APPLE, "plant_green")),
     "GD_Ukulele_02": _paint("Light top", {"Top": OAK, "Back and sides": "teddy", "Neck": WALNUT}, Blue=(SKY, BLUE), Red=(BERRY, MAROON), Green=(APPLE, "plant_green")),
     "GD_GiantPencil_01": _paint("Yellow", {"Barrel": YELLOW, "Lead": DARK}, Red=(BERRY, BERRY), Blue=(BLUE, BLUE), Green=("plant_green", "plant_green")),
     "GD_StarWand_01": _paint("Gold star", {"Star": BRASS, "Star edges": "golden", "First ribbon": "pink", "Second ribbon": PURPLE}, Pink_star=("pink", "fabric_pink", PALE, BLUE), Glowing_star=(CYAN, "glow_white", CYAN, VIOLET)),
-    "GD_FeatherDuster_01": _paint("Pink and violet", {"Outer feathers": "pink", "Middle feathers": PURPLE, "Handle": WALNUT}, Rainbow=(SKY, YELLOW, BERRY), Grey=("fur_grey", PALE, BLACK)),
+    "GD_FeatherDuster_01": _paint("Pink and violet", {"Outer feathers": "pink", "Middle feathers": PURPLE, HANDLE: WALNUT}, Rainbow=(SKY, YELLOW, BERRY), Grey=("fur_grey", PALE, BLACK)),
     "GD_MagicHat_01": _paint("Black hat", {"Hat": BLACK, "Lining and band": BERRY, "Rabbit": PALE}, Violet_hat=(PURPLE, BRASS, PALE), Brown_rabbit=(None, "navy", "teddy")),
     "GD_DiscoBall_01": _paint("Cyan and violet", {"First lights": CYAN, "Second lights": VIOLET, "Foot": BLACK}, Gold=(AMBER, BRASS, WALNUT), Red_and_green=(HOT, LIME, DARK)),
     "GD_ChessSet_01": _paint("Brown and cream", {"Board edge": WALNUT, "Dark squares": LEATHER, "Dark men": BLACK}, Green=("pine", "fabric_green", "dark_brown"), Red_men=(WALNUT, "teddy", MAROON)),
     "GD_CrystalBall_01": _paint("Violet mist", {"Mist": VIOLET, "Globe": "clear_violet", "Star": "glow_white", "Foot": BRASS}, Cyan_mist=(CYAN, "clear_cyan", None, STEEL), Amber_mist=(AMBER, "clear_glass", None, WALNUT), Green_mist=(LIME, "clear_green", None, BLACK)),
     "GD_AnswerBall_01": _paint("Black", {"Ball": BLACK, "Triangle": CYAN, "Foot": BRASS}, Red=(MAROON, AMBER, STEEL), Violet=(PURPLE, "glow_white", STEEL)),
     "GD_MusicBox_01": _paint("Pink", {"Box": "fabric_pink", "Edges": BRASS, "Dress": "pink"}, Blue=("fabric_blue", STEEL, PALE), Cream=(CREAM, BRASS, BERRY), Walnut=(WALNUT, BRASS, PURPLE)),
-    "GD_DeskHoop_01": _paint("White and red", {BOARD: PALE, "Lines": BERRY, "Foot": BLACK}, Blue=(BLUE, PALE, DARK), Black_and_gold=(BLACK, BRASS, WALNUT)),
+    "GD_DeskHoop_01": _paint(WHITE_RED_SET, {BOARD: PALE, LINES: BERRY, "Foot": BLACK}, Blue=(BLUE, PALE, DARK), Black_and_gold=(BLACK, BRASS, WALNUT)),
     "GD_DominoLine_01": _paint("Five colors", {"First": BERRY, "Second": PALE, "Third": BLUE, "Fourth": YELLOW, "Fifth": APPLE}, Black_and_white=(BLACK, PALE, BLACK, PALE, BLACK), Dark=(MAROON, PALE, NAVY, "golden", "pine")),
     "GD_FidgetSpinner_01": _paint("Blue", {"Arms": BLUE, "Bearings": STEEL}, Red=(BERRY, BLACK), Black=(BLACK, BRASS), Glowing=(CYAN, DARK)),
     "GD_MarbleRun_01": _paint("Bright", {"Top track": BERRY, "Middle track": YELLOW, "Bottom track": BLUE, "Posts": OAK}, Plain=("dough", "dough", "dough", WALNUT), Dark=(PURPLE, BLUE, SKY, BLACK)),
     "GD_DeskCatapult_01": _paint("Oak", {"Frame": OAK, "Arm and wheels": WALNUT}, Walnut=(WALNUT, OAK), Red=(BERRY, BLACK)),
     "GO_TabletStand_01": _paint("Silver", {"Stand": STEEL, CASE: DARK}, Gold=(BRASS, SUIT), Black=(BLACK, SUIT), Pink=(PINK, NAVY)),
-    "GO_LaptopStand_01": _paint("Silver stand", {"Stand": STEEL, CASE: SUIT}, Gold_stand=(BRASS, STEEL), White_stand=(PALE, SOFT), Black_stand=("office_dark", SOFT)),
+    "GO_LaptopStand_01": _paint("Silver stand", {"Stand": STEEL, CASE: SUIT}, Gold_stand=(BRASS, STEEL), White_stand=(PALE, SOFT), Black_stand=(CHARCOAL, SOFT)),
     "GO_VRHeadset_01": _paint("White shell", {CASE: PALE, "Strap": SUIT}, Blue=(BLUE, NAVY), Pink=(PINK, GRAPE), Black=(DARK, SOFT)),
-    "GO_EReader_01": _paint("Teal cover", {"Cover": TEAL}, Red_cover=(MAROON,), Brown_cover=(LEATHER,), Navy_cover=(NAVY,)),
+    "GO_EReader_01": _paint("Teal cover", {COVER: TEAL}, Red_cover=(MAROON,), Brown_cover=(LEATHER,), Navy_cover=(NAVY,)),
     "GD_Camera_01": _paint("Grey", {"Body": SUIT, "Top and rings": STEEL}, Brown=(LEATHER, STEEL), Black=(DARK, SOFT), Red=(MAROON, IVORY)),
     "GO_Printer3D_01": _paint("Orange print", {"Print and spool": ORANGE, "Print head": BERRY, "Frame": DARK}, Green_print=(APPLE, BLUE), Pink_print=(PINK, TEAL), White_frame=(BLUE, ORANGE, PALE)),
     "GO_Humidifier_01": _paint("White and oak", {"Body": PALE, "Foot": OAK}, Green=(GREEN, WALNUT), Pink=(PINK, OAK), Navy=(NAVY, WALNUT)),
@@ -280,7 +330,7 @@ PAINTS_THINGS = {
     "GO_TissueBox_01": _paint("Light blue", {"Box": SKY, "Dark diamonds": NAVY}, Pink=(PINK, BERRY), Green=(GREEN, "pine"), Yellow=(MUSTARD, "dark_brown")),
     "GO_DeskShelf_01": _paint("Light boards", {"Boards": OAK, "Back": IVORY}, Dark=(WALNUT, TAN), White=(PALE, SOFT), Green=(GREEN, IVORY)),
     "GO_BookEnds_01": _paint("Teal and pink", {"Arches": TEAL, "Middle arch": "pink"}, Orange_and_cream=(CLAY, TAN), Black_and_white=(BLACK, SOFT), Violet_and_sky=(GRAPE, SKY)),
-    "GH_PlantMister_01": _paint("Brass", {"Bottle": BRASS, "Pump": DARK}, Copper=("copper", BLACK), Green=(GREEN, BRASS), White=(PALE, BRASS)),
+    "GH_PlantMister_01": _paint(BRASS_SET, {"Bottle": BRASS, "Pump": DARK}, Copper=("copper", BLACK), Green=(GREEN, BRASS), White=(PALE, BRASS)),
     "GD_KnittingBasket_01": _paint("Green scarf", {"Scarf": APPLE, "Basket": TAN}, Red_scarf=(MAROON, TAN), Navy_scarf=(NAVY, IVORY), Violet_scarf=(GRAPE, OAK)),
     "FD_BentoBox_01": _paint("Red", {"Box": MAROON}, Navy=(NAVY,), Wood_tone=(OAK,), Green=(GREEN,)),
     "FD_FruitBowl_01": _paint("Dark", {"Bowl": WALNUT}, Light=(OAK,), White=(PALE,), Blue=(SKY,)),
@@ -293,12 +343,12 @@ PAINTS_THINGS = {
     "GH_Carafe_01": _paint("Light stopper", {"Stopper": OAK}, Dark_stopper=(WALNUT,), Black_stopper=(BLACK,)),
     "GD_Jigsaw_01": _paint("Cream board", {BOARD: IVORY}, Dark_board=(WALNUT,), Black_board=(BLACK,)),
     CARRIER: _paint("Teal, ginger cat", {"Lid": TEAL, "Base": IVORY, "Cat": ORANGE}, Pink_and_grey_cat=(PINK, SOFT, "fur_grey"), Red_and_brown_cat=(BERRY, TAN, "teddy"), Navy_and_sand_cat=(NAVY, SOFT, "golden")),
-    "GD_Sextant_01": _paint("Brass", {"Frame": BRASS, "Block": WALNUT, "Arm": STEEL, "Scale marks": "dark_brown"}, Silver=(STEEL, BLACK, BRASS, BLACK), Dark=(DARK, OAK, BRASS, IVORY)),
-    "GD_FieldJournal_01": _paint("Brown cover", {"Cover": LEATHER, "Fern": "pine"}, Navy_cover=(NAVY, "plant_green"), Black_cover=(BLACK, "teddy")),
+    "GD_Sextant_01": _paint(BRASS_SET, {"Frame": BRASS, "Block": WALNUT, "Arm": STEEL, "Scale marks": "dark_brown"}, Silver=(STEEL, BLACK, BRASS, BLACK), Dark=(DARK, OAK, BRASS, IVORY)),
+    "GD_FieldJournal_01": _paint("Brown cover", {COVER: LEATHER, "Fern": "pine"}, Navy_cover=(NAVY, "plant_green"), Black_cover=(BLACK, "teddy")),
     "GD_RockTray_01": _paint("Light wood", {"Tray": OAK}, Dark_wood=(WALNUT,), White=(PALE,)),
     "GD_Ammonite_01": _paint("Sand stone", {"Shell": TAN, "Foot": WALNUT, "Claws": BRASS}, Grey_stone=("rock", BLACK, STEEL), Red_stone=(CLAY, OAK, BRASS)),
     "GD_IceCore_01": _paint("Steel cradle", {"Cradle": STEEL, "Label": YELLOW}, Black=(BLACK, ORANGE), White=(PALE, SKY)),
-    "GO_RadioSet_01": _paint("Green case", {CASE: "pine", "Front": TRAY, "Scale": IVORY}, Blue=(NAVY, STEEL, SKY), Sand=("khaki_dark", "linen", YELLOW), Red=(MAROON, "linen", PALE)),
+    "GO_RadioSet_01": _paint("Green case", {CASE: "pine", "Front": TRAY, "Scale": IVORY}, Blue=(NAVY, STEEL, SKY), Sand=("khaki_dark", LINEN, YELLOW), Red=(MAROON, LINEN, PALE)),
     "GD_MoonRock_01": _paint("Black foot", {"Foot": BLACK, PLATE: BRASS}, Walnut_foot=(WALNUT, BRASS), White_foot=(PALE, STEEL)),
     "GD_PenguinPlush_01": _paint("Navy, yellow scarf", {"Body": NAVY, "Scarf": YELLOW}, Grey_and_red_scarf=(DARK, BERRY), Sky_and_orange_scarf=(SKY, "basket_orange"), Pink_and_teal_scarf=(PINK, TEAL)),
     "GD_SummitFlag_01": _paint("Orange", {"Flag": ORANGE}, Red=(BERRY,), Blue=(BLUE,), Green=(APPLE,), Yellow=(YELLOW,)),
@@ -312,7 +362,7 @@ PAINTS_THINGS = {
     "GD_ShipWheel_01": _paint("Walnut with brass", {"Wheel": WALNUT, "Hub and band": BRASS}, Oak=(OAK, STEEL), White_and_navy=(PALE, NAVY), Teal=(TEAL, BRASS)),
     "GD_LifeRing_01": _paint("Red and white", {"Bands": BERRY, "Ring": PALE, "Rope": TAN}, Orange=("white_b", ORANGE, DARK), Blue_and_white=(BLUE, PALE, TAN), Black_and_white=(DARK, PALE, BRASS)),
     "GD_Snowshoes_01": _paint("Light wood", {"Frames": OAK, "Web": IVORY, "Straps": LEATHER}, Dark_wood=(WALNUT, TAN, BLACK), Red=(BERRY, PALE, BLACK)),
-    "GD_ButterflyCase_01": _paint("Walnut", {"Frame": WALNUT, "Back": IVORY}, Black=(BLACK, SOFT), White=("label_white", TAN), Oak=(OAK, IVORY)),
+    "GD_ButterflyCase_01": _paint(WALNUT_SET, {"Frame": WALNUT, "Back": IVORY}, Black=(BLACK, SOFT), White=("label_white", TAN), Oak=(OAK, IVORY)),
     "GD_TravelTrunk_01": _paint("Navy", {"Trunk": NAVY, "Ribs": OAK, "Corners": BRASS, "Side handles": LEATHER}, Brown=("teddy", WALNUT, BRASS, BLACK), Green=("pine", TAN, STEEL, BLACK), Maroon=(MAROON, OAK, BRASS, BLACK)),
     "GD_Sled_01": _paint("Red and cream", {"Wide stripes": BERRY, "Slats between": IVORY, "Frame": OAK}, Green_and_cream=(GREEN, IVORY, WALNUT), All_wood=("dough", "dough", OAK), Blue_and_white=(BLUE, PALE, OAK)),
     NET: _paint("Red grip", {"Grip": BERRY, "Pole": OAK}, Green_grip=("pine", WALNUT), Yellow_grip=(YELLOW, DARK)),
@@ -340,4 +390,31 @@ PAINTS_THINGS = {
     MATE: _paint("Brown gourd", {"Gourd": SAUCE, "Band": IVORY}, Black_leather=(BLACK, STEEL), Painted=(TEAL, YELLOW)),
     COCOA: _paint("Teal mug", {"Mug": TEAL, "Candy": BERRY}, Red_mug=(BERRY, "pine"), Navy_mug=(NAVY, BERRY)),
     BURRITO: _paint("Foil", {"Wrap": STEEL, "Filling": "dark_brown"}, Paper=("teddy", "dark_brown"), Beans=(STEEL, SAUCE)),
+    "GO_Lamp_Gooseneck_01": _paint(GREEN_SET, {"Shade and foot": "pine", "Neck": BRASS}, Red=(BERRY, STEEL), Cream=(IVORY, BRASS), Black=(BLACK, STEEL)),
+    "GO_Lamp_Reading_01": _paint(BRASS_SET, {"Frame": BRASS, "Knob": BLACK}, Silver=(STEEL, BLACK), Black=(DARK, BRASS), Copper=("copper", "dark_brown")),
+    "GO_Lamp_Leaded_01": _paint("Red flowers", {"Flowers": BERRY, "Flower middles": "golden", "Leaves": "pine", "Background": "lamp_shade"}, Blue_flowers=(BLUE, YELLOW, GREEN, SKY), Violet_flowers=(GRAPE, "golden", APPLE, PINK),
+                                Autumn=(ORANGE, MAROON, "teddy", IVORY)),
+    "GO_Lamp_Tripod_01": _paint("Light legs", {"Legs": OAK, "Shade": "lamp_shade", "Shade bands": TEAL}, Dark_legs=(WALNUT, CREAM, BERRY), Navy_shade=(OAK, NAVY, "golden"), Black_legs=(BLACK, SOFT, STEEL)),
+    "GO_Lamp_Moon_01": _paint("White moon", {"Moon": "glow_white", "Seas": SOFT, "Cradle": WALNUT}, Yellow_moon=(WARM, MUSTARD, OAK), Blue_moon=(CYAN, "fabric_blue", BLACK)),
+    "GO_Lamp_Salt_01": _paint("Dark foot", {"Foot": WALNUT}, Light_foot=(OAK,), Black_foot=(DARK,)),
+    "GO_Lamp_Jellyfish_01": _paint("Dark", {"Foot and lid": SLATE, "Upper jellyfish": VIOLET, "Middle jellyfish": CYAN, "Lower jellyfish": AMBER}, White=(PALE, HOT, AMBER, WARM), Navy=(NAVY, CYAN, LIME, VIOLET)),
+    "GO_Lamp_Bunny_01": _paint("Warm", {"Body": WARM, "Cheeks and ears": "pink"}, White=("glow_white", "fabric_pink"), Violet=(VIOLET, PALE), Green=(LIME, YELLOW)),
+    "GO_Lamp_Rocket_01": _paint(WHITE_RED_SET, {"Rocket": PALE, "Nose and fins": BERRY, "Fire": AMBER}, Blue=(SKY, NAVY, AMBER), Gold=(YELLOW, BLACK, HOT), Green_fire=(SUIT, ORANGE, LIME)),
+    "GO_Lamp_Lighthouse_01": _paint("Red and white", {"Stripes and cap": BERRY, "Stripes between and surf": PALE, "Sea": "fabric_blue"}, Blue_and_white=(NAVY, PALE, TEAL), Black_and_white=(BLACK, PALE, "fabric_blue"), Green_and_cream=("pine", IVORY, SKY)),
+    "GO_Lamp_Fiber_01": _paint("Violet and cyan", {"Foot": SLATE, "First tips": CYAN, "Second tips and ring": VIOLET}, Warm=(WALNUT, AMBER, WARM), Red_and_green=(PALE, LIME, HOT)),
+    "GD_SewingMachine_01": _paint("Black and gold", {"Machine": BLACK, LINES: BRASS, "Foot": WALNUT, "Cloth": SKY, "Thread": BERRY}, Green=("pine", BRASS, OAK, PINK, YELLOW), Cream=(IVORY, MAROON, WALNUT, TEAL, ORANGE), Pink=(PINK, PALE, OAK, TEAL, BLUE)),
+    "GD_SewingBox_01": _paint("Light box", {"Box and reels": OAK, "Lining": LINEN}, Dark_box=(WALNUT, PINK), White_box=(CREAM, SOFT)),
+    "GD_Embroidery_01": _paint("Red and pink flower", {"Petals and thread": BERRY, "Petals between": "pink", "Cloth": LINEN, "Hoop and stand": OAK}, Blue_flower=(BLUE, SKY, LINEN, WALNUT), Yellow_flower=(ORANGE, PALE, SKY, OAK)),
+    "GD_RecordPlayer_01": _paint(WALNUT_SET, {"Box": WALNUT, "Deck": SUIT, "Record label": BERRY, "Knobs": BRASS}, White=(PALE, SOFT, ORANGE, STEEL), Red=(MAROON, IVORY, YELLOW, BRASS), Teal=(TEAL, IVORY, PINK, STEEL)),
+    "GD_ModelTrain_01": _paint("Red engine", {"Engine and roof": BERRY, "First car": YELLOW, "Second car": TEAL, "Board and wood": WALNUT}, Green_engine=(GREEN, ORANGE, MAROON, OAK), Blue_engine=(BLUE, MAROON, ORANGE, WALNUT), Black_engine=(BLACK, "rust", "dark_brown", OAK)),
+    "GD_StampAlbum_01": _paint("Red cover", {COVER: MAROON, "Magnifier grip": WALNUT}, Green_cover=("pine", BLACK), Navy_cover=(NAVY, OAK)),
+    "GD_Synthesizer_01": _paint("Dark with cyan", {CASE: SLATE, "Display": CYAN, "Front knobs": BERRY, "Back knobs": YELLOW, "Cheeks": WALNUT}, White=(SOFT, AMBER, ORANGE, BLUE, OAK), Blue=(NAVY, LIME, PINK, TEAL, OAK), Red=(MAROON, WARM, IVORY, STEEL, BLACK)),
+    "GD_ModelPlane_01": _paint("Grey plane", {"Plane": "siding_grey", "Mat": "pine"}, Green_plane=(GREEN, NAVY), Yellow_plane=("golden", "pine"), Sky_plane=(SKY, MAROON)),
+    "GD_SlideProjector_01": _paint("Teal and cream", {"Lower body": TEAL, "Upper body": IVORY, HANDLE: BRASS}, Grey=(CHARCOAL, SOFT, STEEL), Red=(MAROON, IVORY, BRASS), Brown=(LEATHER, TAN, BRASS)),
+    "GD_Watercolors_01": _paint("Light brush", {"Brush": OAK, "Standing brush": WALNUT}, Red_brush=(MAROON, WALNUT), White_brush=(PALE, TEAL)),
+    "GO_SolderingBench_01": _paint("Navy", {"Station and grip": NAVY, "Board": "plant_green"}, Yellow=(YELLOW, "book_blue"), Green=(GREEN, MAROON), Grey=(CHARCOAL, GRAPE)),
+    KITE: _paint("Four colors", {"Upper left": BERRY, "Upper right": YELLOW, "Lower right": TEAL, "Lower left": BLUE}, Pink_and_violet=(PINK, GRAPE, PINK, GRAPE), Sunset=(ORANGE, YELLOW, MAROON, BERRY), Sea=(SKY, PALE, NAVY, TEAL)),
+    ROD: _paint("Navy", {"Rod": NAVY, "Grips": TAN, "Spool": BRASS}, Green=("pine", TAN, STEEL), Black=(BLACK, SUIT, BERRY)),
+    BODYBOARD: _paint("Teal", {"Deck": TEAL, "Wide stripe": NAVY, "Sun and stripe": YELLOW, "Thin stripe": ORANGE}, Pink=(PINK, GRAPE, YELLOW, SKY), Orange=(ORANGE, MAROON, YELLOW, TEAL), Black=(DARK, BERRY, "golden", SOFT)),
+    ACCORDION: _paint("Red", {"Ends": BERRY, "Bellows and keys": BLACK, "Brass and folds": BRASS}, Black=(CHARCOAL, MAROON, STEEL), Blue=(BLUE, NAVY, BRASS), Green=("pine", "dark_brown", BRASS)),
 }

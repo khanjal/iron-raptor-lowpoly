@@ -1165,7 +1165,7 @@ Four bodies, `GP_Wardrobe_Man_01`, `_Woman_01`, `_ManBroad_01` and `_WomanBroad_
 
 ## City traffic by era (2027-01-02)
 
-17 vehicles that tell the streets of London, Paris, Tokyo and Las Vegas apart (1950s: black cab, double-decker with an open platform, wagon with a wooden frame, Paris taxi, cloth-roofed small car, corrugated van, open-platform bus, Tokyo taxi, three-wheeled truck, bonnet bus, limousine; today: stretch limousine; neon future: black cab, double-decker, garden bus, Tokyo taxi, tiny van), each near and far (`art/scripts/cities_fifties.py`, `cities_today.py`, `cities_neon.py` with `cities_kit.py` on `traffic_kit.py`, listed in `tools/catalog_traffic.py`, brief `docs/assets/briefs/city-traffic.md`); the site goes to 3,014. In an office game these cities drove American vehicles in every time but today. Held by `tests/test_traffic.py`. **Not done:** doors do not open, no interiors, no drivers. **Not checked:** in a game engine other than three.js, on a phone.
+17 vehicles that tell the streets of London, Paris, Tokyo and Las Vegas apart (1950s: black cab, double-decker with an open platform, wagon with a wooden frame, Paris taxi, cloth-roofed small car, corrugated van, open-platform bus, Tokyo taxi, three-wheeled truck, bonnet bus, limousine; today: stretch limousine; neon future: black cab, double-decker, garden bus, Tokyo taxi, tiny van), each near and far (`art/scripts/cities_fifties.py`, `cities_today.py`, `cities_neon.py` with `cities_kit.py` on `traffic_kit.py`, listed in `tools/catalog_traffic.py`, brief `docs/assets/briefs/city-traffic.md`); the site goes to 3,059. In an office game these cities drove American vehicles in every time but today. Held by `tests/test_traffic.py`. **Not done:** doors do not open, no interiors, no drivers. **Not checked:** in a game engine other than three.js, on a phone.
 
 ## Farm, dock and boat-ramp vehicles by era (2027-01-02)
 
@@ -1313,6 +1313,10 @@ Eighteen plain buildings to stand between the known ones (`art/scripts/neighbour
 
 New in `landmark_kit.py`: `shop_floor` (shop windows with street doors between them) and `back_door`. The treads of the two station stairs lie flat on the pavement and get darker, because nothing can go below the ground a model stands on. Checked with `tests/test_city_buildings.py` and `tests/test_streets_abroad.py` and looked at from the street, back, close and above in three.js. **Not checked:** in the game, at night, FBX.
 
+## Rivers and harbors (2027-01-02)
+
+Nine far pieces for the rivers of Paris, London, Tokyo, New York and Chicago (`art/scripts/river_things.py`; brief `docs/assets/briefs/river-things.md`), asked for by the game Next Cube Over, and ten for a harbor (`art/scripts/harbor_things.py`; brief `harbor-things.md`), rows in `tools/catalog_river.py`, tests in `tests/test_river_harbor.py`; the site goes to 3,025. Hulls come from `boat_kit.hull`; `harbor_things.rake` pulls the bow back at the waterline. `tests/far_set.py` takes `grow`: a coarser look for holes on ships of 200 m, which took minutes. No boat is a certain one. **Not checked:** in the game, at night, FBX.
+
 ## Roofs, a building site and road works (2027-01-02)
 
 Seventeen far pieces for a city's flat roofs (`art/scripts/roof_small.py`, `roof_things.py`; brief `docs/assets/briefs/roofs.md`) and ten for a building site and a dug-up street (`art/scripts/building_site.py`; brief `building-site.md`), rows in `tools/catalog_roofs.py`, tests in `tests/test_roofs_sites.py`; with two more heights of the water bus pier the site goes to 2,955. Eight of the roof things have at most 170 triangles, because a game sets hundreds of them in one view. The billboard is blank and the pit in the street is paint in its surface. Nothing moves: a fan or a boom that turns needs its own part first. **Not checked:** in the game, at night, FBX.
@@ -1366,6 +1370,10 @@ The fifth set in `catalog_things.py`: `desk_explorer.py` (brief `docs/assets/bri
 ## World food and jewelry: 23 things and 21 to wear (2027-01-02)
 
 The sixth set in `catalog_things.py`: `desk_world.py` (brief `docs/assets/briefs/world-food.md`), and `worn_jewelry.py` (brief `worn.md`, "Jewelry and watches"). The site goes to 2,915. Pendants and brooches are made a quarter larger than life, or nobody sees them. **Not checked:** FBX, another engine; nobody from the countries the dishes come from has looked at them.
+
+## Desk lamps and hobbies (2027-01-02)
+
+The seventh set in `catalog_things.py`: `desk_lamps.py` (11, brief `docs/assets/briefs/desk-lamps.md`) and `desk_hobbies.py` (15, brief `desk-hobbies.md`), four of them to carry. The site goes to 3,006. The lamps have `Light` markers like the older ones. **Not checked:** FBX, another engine; the record and the train do not move.
 
 ## Twelve more desk chairs (2027-01-02)
 
