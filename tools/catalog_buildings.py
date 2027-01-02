@@ -1,4 +1,5 @@
-"""The buildings of a city street and a main street, as shells (art/scripts/city_blocks.py, town_street.py, city_types.py, city_abroad.py;
+"""The buildings of a city street and a main street, as shells (art/scripts/city_blocks.py, town_street.py, city_types.py, city_chicago.py,
+city_abroad.py;
 docs/assets/briefs/city-buildings.md).
 
 Plain data like catalog.py, which merges BUILD_BUILDINGS, ASSETS_BUILDINGS and PAINTS_BUILDINGS at its end. A row is: id, name, the last step of its
@@ -61,6 +62,19 @@ LAS_VEGAS = (
     ("GB_WeddingChapel_01", "Roadside wedding chapel", "chapel", "church heart neon belfry", "label_white", ("Pink", "Blue")),
     ("GB_StripSign_01", "Casino pylon sign", "sign", "strip neon screen billboard", "gold", ("White", "Dark")),
 )
+CHICAGO = (
+    ("GB_ChicagoOffice_01", "Early office block with wide windows", "office", "1890s chicago-school skyscraper cornice water-tower", "fabric_brown", ("Red", "Tan", "Gray")),
+    ("GB_TerracottaOffice_01", "White-tiled office tower with bays", "office", "1890s chicago-school skyscraper terracotta bay-window", "enamel_white", ("Cream", "Gray")),
+    ("GB_RoundTower_01", "Round river tower over parking", "apartments", "1960s corncob round balconies parking flats skyscraper home", "concrete", ("White", "Tan")),
+    ("GB_BundledTower_01", "Black tower of nine tubes", "tower", "1970s tallest office skyscraper antenna setback", "office_dark", ("Gray", "Bronze")),
+    ("GB_BracedTower_01", "Black tower with crossed bracing", "tower", "1960s tapered office skyscraper antenna bracing", "metal_dark", ("Gray", "Bronze")),
+    ("GB_ClockTowerOffice_01", "White office building with clock tower", "office", "1920s terracotta clock river skyscraper", "enamel_white", ("Cream", "Gray")),
+    ("GB_GreystoneFlats_01", "Greystone of three flats", "apartments", "three-flat stoop bay-window back-porch home", "stucco", ("Gray", "Cream")),
+    ("GB_TurretFlats_01", "Corner flats with turret and shop", "apartments", "store turret back-porch brick home", "brick", ("Brown", "Tan", "Gray")),
+    ("GB_BrickBungalow_01", "Brick bungalow", "house", "1920s bungalow brick dormer home", "rust", ("Red", "Brown", "Tan")),
+    ("GB_CourtyardFlats_01", "Courtyard apartment building", "apartments", "1920s flats garden court brick home", "log", ("Red", "Tan", "Brown")),
+    ("GB_GrandTheater_01", "Movie palace with tall sign", "theater", "1920s cinema movie marquee neon sign lights", "cream", ("White", "Tan", "Pink")),
+)
 TOKYO = (
     ("GB_PencilBuilding_01", "Pencil building with blade signs", "office", "narrow signs bars neon", "office_grey", ("White", "Tan", "Dark")),
     ("GB_TokyoArcade_01", "Station-front building of shops and restaurants", "arcade", "signs screen neon shops restaurants", "porcelain", ("Gray", "Dark")),
@@ -85,7 +99,7 @@ PARIS = (
 )
 PLACES = (("city", "city usa", CITY), ("main-street", "town main-street usa", STREET), ("town", "town lod background usa", HOUSES),
           ("new-york", "city new-york usa", NEW_YORK), ("san-francisco", "city san-francisco usa", SAN_FRANCISCO),
-          ("las-vegas", "city las-vegas usa desert", LAS_VEGAS), ("tokyo", "city tokyo japan asia", TOKYO), ("london", "city london england europe", LONDON),
+          ("las-vegas", "city las-vegas usa desert", LAS_VEGAS), ("chicago", "city chicago usa", CHICAGO), ("tokyo", "city tokyo japan asia", TOKYO), ("london", "city london england europe", LONDON),
           ("paris", "city paris france europe", PARIS))
 
 ASSETS_BUILDINGS = {aid: {"name": name, "type": f"building/{place}/{kind}", "tags": f"new building exterior shell {where} {words}", "group": None}
@@ -96,4 +110,4 @@ PAINTS_BUILDINGS = {aid: {"base": "As built", "parts": {"Walls": wall, **({"Wind
                     for _, _, rows in PLACES for aid, _, _, _, wall, tints in rows}
 BUILD_BUILDINGS = {script: {"script": f"{script}.py", "ids": [row[0] for rows in groups for row in rows]}
                    for script, groups in (("city_blocks", (CITY,)), ("town_street", (STREET, HOUSES)),
-                                          ("city_types", (NEW_YORK, SAN_FRANCISCO, LAS_VEGAS)), ("city_abroad", (TOKYO, LONDON, PARIS)))}
+                                          ("city_types", (NEW_YORK, SAN_FRANCISCO, LAS_VEGAS)), ("city_chicago", (CHICAGO,)), ("city_abroad", (TOKYO, LONDON, PARIS)))}
