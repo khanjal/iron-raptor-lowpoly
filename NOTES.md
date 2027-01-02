@@ -1309,6 +1309,10 @@ Eighteen plain buildings to stand between the known ones (`art/scripts/neighbour
 
 New in `landmark_kit.py`: `shop_floor` (shop windows with street doors between them) and `back_door`. The treads of the two station stairs lie flat on the pavement and get darker, because nothing can go below the ground a model stands on. Checked with `tests/test_city_buildings.py` and `tests/test_streets_abroad.py` and looked at from the street, back, close and above in three.js. **Not checked:** in the game, at night, FBX.
 
+## Rivers and harbors (2027-01-02)
+
+Nine far pieces for the rivers of Paris, London, Tokyo, New York and Chicago (`art/scripts/river_things.py`; brief `docs/assets/briefs/river-things.md`), asked for by the game Next Cube Over, and ten for a harbor (`art/scripts/harbor_things.py`; brief `harbor-things.md`), rows in `tools/catalog_river.py`, tests in `tests/test_river_harbor.py`; the site goes to 3,025. Hulls come from `boat_kit.hull`; `harbor_things.rake` pulls the bow back at the waterline. `tests/far_set.py` takes `grow`: a coarser look for holes on ships of 200 m, which took minutes. No boat is a certain one. **Not checked:** in the game, at night, FBX.
+
 ## Roofs, a building site and road works (2027-01-02)
 
 Seventeen far pieces for a city's flat roofs (`art/scripts/roof_small.py`, `roof_things.py`; brief `docs/assets/briefs/roofs.md`) and ten for a building site and a dug-up street (`art/scripts/building_site.py`; brief `building-site.md`), rows in `tools/catalog_roofs.py`, tests in `tests/test_roofs_sites.py`; with two more heights of the water bus pier the site goes to 2,955. Eight of the roof things have at most 170 triangles, because a game sets hundreds of them in one view. The billboard is blank and the pit in the street is paint in its surface. Nothing moves: a fan or a boom that turns needs its own part first. **Not checked:** in the game, at night, FBX.
@@ -1362,6 +1366,10 @@ The fifth set in `catalog_things.py`: `desk_explorer.py` (brief `docs/assets/bri
 ## World food and jewelry: 23 things and 21 to wear (2027-01-02)
 
 The sixth set in `catalog_things.py`: `desk_world.py` (brief `docs/assets/briefs/world-food.md`), and `worn_jewelry.py` (brief `worn.md`, "Jewelry and watches"). The site goes to 2,915. Pendants and brooches are made a quarter larger than life, or nobody sees them. **Not checked:** FBX, another engine; nobody from the countries the dishes come from has looked at them.
+
+## Desk lamps and hobbies (2027-01-02)
+
+The seventh set in `catalog_things.py`: `desk_lamps.py` (11, brief `docs/assets/briefs/desk-lamps.md`) and `desk_hobbies.py` (15, brief `desk-hobbies.md`), four of them to carry. The site goes to 3,006. The lamps have `Light` markers like the older ones. **Not checked:** FBX, another engine; the record and the train do not move.
 
 ## Twelve more desk chairs (2027-01-02)
 

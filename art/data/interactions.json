@@ -93408,6 +93408,280 @@
     }
    },
    "slots": {}
+  },
+  "GO_Lamp_Gooseneck_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Bulb": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.082,
+      0.228
+     ],
+     "colour": "warm",
+     "range": 3.0,
+     "intensity": 1.0,
+     "flicker": false,
+     "when": "on",
+     "shape": "spot",
+     "aim": [
+      0,
+      -0.44,
+      -0.9
+     ]
+    }
+   },
+   "traits": [
+    "blackout",
+    "power"
+   ]
+  },
+  "GO_Lamp_Reading_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Tube": {
+     "kind": "light",
+     "position": [
+      0.0,
+      -0.11,
+      0.318
+     ],
+     "colour": "warm",
+     "range": 3.0,
+     "intensity": 1.0,
+     "flicker": false,
+     "when": "on",
+     "shape": "spot",
+     "aim": [
+      0,
+      0,
+      -1
+     ]
+    }
+   },
+   "traits": [
+    "blackout",
+    "power"
+   ]
+  },
+  "GO_Lamp_Leaded_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Bulb": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.3
+     ],
+     "colour": "warm",
+     "range": 3.0,
+     "intensity": 1.0,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   },
+   "traits": [
+    "blackout",
+    "power"
+   ]
+  },
+  "GO_Lamp_Tripod_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Bulb": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.3
+     ],
+     "colour": "warm",
+     "range": 3.0,
+     "intensity": 1.0,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   },
+   "traits": [
+    "blackout",
+    "power"
+   ]
+  },
+  "GO_Lamp_Moon_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Moon": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.112
+     ],
+     "colour": "cool",
+     "range": 3.0,
+     "intensity": 1.0,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   },
+   "traits": [
+    "blackout",
+    "power"
+   ]
+  },
+  "GO_Lamp_Salt_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Crystal": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.1
+     ],
+     "colour": "amber",
+     "range": 3.0,
+     "intensity": 1.0,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   },
+   "traits": [
+    "blackout",
+    "power"
+   ]
+  },
+  "GO_Lamp_Jellyfish_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Water": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.18
+     ],
+     "colour": "violet",
+     "range": 3.0,
+     "intensity": 1.0,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   },
+   "traits": [
+    "blackout",
+    "power"
+   ]
+  },
+  "GO_Lamp_Bunny_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Bunny": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.08
+     ],
+     "colour": "warm",
+     "range": 1.5,
+     "intensity": 1.0,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   },
+   "traits": [
+    "blackout",
+    "power"
+   ]
+  },
+  "GO_Lamp_Rocket_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Fire": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.09
+     ],
+     "colour": "amber",
+     "range": 3.0,
+     "intensity": 1.0,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   },
+   "traits": [
+    "blackout",
+    "power"
+   ]
+  },
+  "GO_Lamp_Lighthouse_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Lantern": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.236
+     ],
+     "colour": "warm",
+     "range": 3.0,
+     "intensity": 1.0,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   },
+   "traits": [
+    "blackout",
+    "power"
+   ]
+  },
+  "GO_Lamp_Fiber_01": {
+   "parts": {},
+   "slots": {},
+   "emitters": {
+    "Light_Fibers": {
+     "kind": "light",
+     "position": [
+      0.0,
+      0.0,
+      0.25
+     ],
+     "colour": "violet",
+     "range": 3.0,
+     "intensity": 1.0,
+     "flicker": false,
+     "when": "on",
+     "shape": "point"
+    }
+   },
+   "traits": [
+    "blackout",
+    "power"
+   ]
   }
  }
 }

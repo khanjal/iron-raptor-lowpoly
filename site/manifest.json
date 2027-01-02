@@ -42803,6 +42803,244 @@
    ]
   },
   {
+   "id": "GB_ContainerCraneFar_01",
+   "name": "Container crane, distant",
+   "type": "building/harbor/crane",
+   "tags": [
+    "background",
+    "blue",
+    "distant",
+    "freight",
+    "gantry",
+    "lod",
+    "new",
+    "port",
+    "quay",
+    "red",
+    "ship",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 860,
+   "size": [
+    24.5,
+    61.698,
+    86.6
+   ],
+   "glb": "models/GB_ContainerCraneFar_01.glb",
+   "thumb": "thumbs/GB_ContainerCraneFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Legs and beams",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "40": "#B8443B"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "40": "#F2F2EE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_FishHallFar_01",
+   "name": "Fish hall, distant",
+   "type": "building/harbor/hall",
+   "tags": [
+    "background",
+    "blue-gates",
+    "distant",
+    "fish",
+    "gates",
+    "green-gates",
+    "lod",
+    "market",
+    "new",
+    "port",
+    "quay",
+    "red-gates"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 612,
+   "size": [
+    39.2,
+    9.0,
+    18.6
+   ],
+   "glb": "models/GB_FishHallFar_01.glb",
+   "thumb": "thumbs/GB_FishHallFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Gates",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue gates",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "Green gates",
+     "hex": "#3F7D3A",
+     "swap": {
+      "40": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Red gates",
+     "hex": "#B8443B",
+     "swap": {
+      "40": "#B8443B"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_HarborLightFar_01",
+   "name": "Light of a harbor, distant",
+   "type": "building/harbor/light",
+   "tags": [
+    "background",
+    "breakwater",
+    "distant",
+    "green",
+    "lamp",
+    "lod",
+    "new",
+    "port",
+    "red",
+    "tower",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 532,
+   "size": [
+    4.8,
+    8.53,
+    4.565
+   ],
+   "glb": "models/GB_HarborLightFar_01.glb",
+   "thumb": "thumbs/GB_HarborLightFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Tower",
+     "swatch": 13,
+     "hex": "#B8443B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "13": "#3F7D3A"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "13": "#F2F2EE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_LighthouseFar_01",
+   "name": "Lighthouse, distant",
+   "type": "building/harbor/lighthouse",
+   "tags": [
+    "background",
+    "black-bands",
+    "coast",
+    "dark-blue-bands",
+    "distant",
+    "lamp",
+    "lod",
+    "new",
+    "red-bands",
+    "sea",
+    "tower"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 704,
+   "size": [
+    12.4,
+    26.14,
+    14.2
+   ],
+   "glb": "models/GB_LighthouseFar_01.glb",
+   "thumb": "thumbs/GB_LighthouseFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Bands and roof",
+     "swatch": 13,
+     "hex": "#B8443B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red bands",
+     "hex": "#B8443B",
+     "swap": {}
+    },
+    {
+     "name": "Dark blue bands",
+     "hex": "#2B3A55",
+     "swap": {
+      "13": "#2B3A55"
+     }
+    },
+    {
+     "name": "Black bands",
+     "hex": "#1B1B1E",
+     "swap": {
+      "13": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
    "id": "GK_Door_Exterior_01",
    "name": "Exterior door",
    "type": "building/kit/door",
@@ -88124,6 +88362,72 @@
    ]
   },
   {
+   "id": "GD_Watercolors_01",
+   "name": "Watercolors",
+   "type": "decor/clutter/art",
+   "tags": [
+    "art",
+    "brush",
+    "desk",
+    "hobby",
+    "lake",
+    "light-brush",
+    "new",
+    "paint",
+    "picture",
+    "red-brush",
+    "white-brush"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1283,
+   "size": [
+    0.437,
+    0.152,
+    0.305
+   ],
+   "glb": "models/GD_Watercolors_01.glb",
+   "thumb": "thumbs/GD_Watercolors_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Brush",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Standing brush",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Light brush",
+     "hex": "#C9A06A",
+     "swap": {}
+    },
+    {
+     "name": "Red brush",
+     "hex": "#8A2E2E",
+     "swap": {
+      "0": "#8A2E2E",
+      "1": "#6B4A2E"
+     }
+    },
+    {
+     "name": "White brush",
+     "hex": "#E6E2D6",
+     "swap": {
+      "0": "#E6E2D6",
+      "1": "#5FA5A0"
+     }
+    }
+   ]
+  },
+  {
    "id": "GD_Backpack_01",
    "name": "Backpack",
    "type": "decor/clutter/backpack",
@@ -88161,6 +88465,98 @@
      "part": "Straps",
      "swatch": 7,
      "hex": "#1B1B1E"
+    }
+   ]
+  },
+  {
+   "id": "GD_Bodyboard_01",
+   "name": "Bodyboard",
+   "type": "decor/clutter/board",
+   "tags": [
+    "arm",
+    "beach",
+    "black",
+    "carry",
+    "desk",
+    "hobby",
+    "new",
+    "orange",
+    "pink",
+    "sea",
+    "surf",
+    "teal",
+    "wave"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 636,
+   "size": [
+    0.54,
+    1.015,
+    0.073
+   ],
+   "glb": "models/GD_Bodyboard_01.glb",
+   "thumb": "thumbs/GD_Bodyboard_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Deck",
+     "swatch": 89,
+     "hex": "#5FA5A0"
+    },
+    {
+     "part": "Wide stripe",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    },
+    {
+     "part": "Sun and stripe",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Thin stripe",
+     "swatch": 100,
+     "hex": "#E8922A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {}
+    },
+    {
+     "name": "Pink",
+     "hex": "#D9A0A8",
+     "swap": {
+      "89": "#D9A0A8",
+      "20": "#5A2E6B",
+      "42": "#E0B83A",
+      "100": "#7FB3C8"
+     }
+    },
+    {
+     "name": "Orange",
+     "hex": "#E8922A",
+     "swap": {
+      "89": "#E8922A",
+      "20": "#8A2E2E",
+      "42": "#E0B83A",
+      "100": "#5FA5A0"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#4A525A",
+     "swap": {
+      "89": "#4A525A",
+      "20": "#C8243A",
+      "42": "#D9A441",
+      "100": "#8A8D91"
+     }
     }
    ]
   },
@@ -88769,6 +89165,80 @@
    ]
   },
   {
+   "id": "GD_FishingRod_01",
+   "name": "Fishing rod",
+   "type": "decor/clutter/fishing",
+   "tags": [
+    "black",
+    "carry",
+    "desk",
+    "fish",
+    "float",
+    "green",
+    "hand",
+    "hobby",
+    "line",
+    "navy",
+    "new",
+    "reel"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1544,
+   "size": [
+    0.105,
+    1.484,
+    0.108
+   ],
+   "glb": "models/GD_FishingRod_01.glb",
+   "thumb": "thumbs/GD_FishingRod_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Rod",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    },
+    {
+     "part": "Grips",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    },
+    {
+     "part": "Spool",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Navy",
+     "hex": "#2B3A55",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#2F5A3A",
+     "swap": {
+      "20": "#2F5A3A",
+      "35": "#C49A5E",
+      "27": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "20": "#1B1B1E",
+      "35": "#5A5F66",
+      "27": "#C8243A"
+     }
+    }
+   ]
+  },
+  {
    "id": "GD_Flashlight_01",
    "name": "Flashlight",
    "type": "decor/clutter/flashlight",
@@ -89213,6 +89683,88 @@
    ]
   },
   {
+   "id": "GD_Accordion_01",
+   "name": "Accordion",
+   "type": "decor/clutter/instrument",
+   "tags": [
+    "bellows",
+    "black",
+    "blue",
+    "carry",
+    "desk",
+    "green",
+    "hobby",
+    "keys",
+    "music",
+    "new",
+    "red"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1388,
+   "size": [
+    0.463,
+    0.33,
+    0.242
+   ],
+   "glb": "models/GD_Accordion_01.glb",
+   "thumb": "thumbs/GD_Accordion_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Ends",
+     "swatch": 123,
+     "hex": "#C8243A"
+    },
+    {
+     "part": "Bellows and keys",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Brass and folds",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#C8243A",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#5C6066",
+     "swap": {
+      "123": "#5C6066",
+      "7": "#8A2E2E",
+      "27": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F6F9F",
+     "swap": {
+      "123": "#2F6F9F",
+      "7": "#2B3A55",
+      "27": "#D4AF37"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#2F5A3A",
+     "swap": {
+      "123": "#2F5A3A",
+      "7": "#4A3322",
+      "27": "#D4AF37"
+     }
+    }
+   ]
+  },
+  {
    "id": "GD_IroningBoard_01",
    "name": "Ironing board",
    "type": "decor/clutter/ironing-board",
@@ -89256,6 +89808,98 @@
      "part": "Stripes",
      "swatch": 63,
      "hex": "#56708F"
+    }
+   ]
+  },
+  {
+   "id": "GD_Kite_01",
+   "name": "Kite",
+   "type": "decor/clutter/kite",
+   "tags": [
+    "carry",
+    "desk",
+    "diamond",
+    "fly",
+    "four-colors",
+    "hand",
+    "hobby",
+    "new",
+    "pink-and-violet",
+    "sea",
+    "sunset",
+    "tail",
+    "wind"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 206,
+   "size": [
+    0.579,
+    0.706,
+    0.032
+   ],
+   "glb": "models/GD_Kite_01.glb",
+   "thumb": "thumbs/GD_Kite_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Upper left",
+     "swatch": 123,
+     "hex": "#C8243A"
+    },
+    {
+     "part": "Upper right",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Lower right",
+     "swatch": 89,
+     "hex": "#5FA5A0"
+    },
+    {
+     "part": "Lower left",
+     "swatch": 103,
+     "hex": "#2F6F9F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Four colors",
+     "hex": "#C8243A",
+     "swap": {}
+    },
+    {
+     "name": "Pink and violet",
+     "hex": "#D9A0A8",
+     "swap": {
+      "123": "#D9A0A8",
+      "42": "#5A2E6B",
+      "89": "#D9A0A8",
+      "103": "#5A2E6B"
+     }
+    },
+    {
+     "name": "Sunset",
+     "hex": "#E8922A",
+     "swap": {
+      "123": "#E8922A",
+      "42": "#E0B83A",
+      "89": "#8A2E2E",
+      "103": "#C8243A"
+     }
+    },
+    {
+     "name": "Sea",
+     "hex": "#7FB3C8",
+     "swap": {
+      "123": "#7FB3C8",
+      "42": "#E6E2D6",
+      "89": "#2B3A55",
+      "103": "#5FA5A0"
+     }
     }
    ]
   },
@@ -89441,6 +90085,173 @@
    ]
   },
   {
+   "id": "GD_ModelPlane_01",
+   "name": "Half-built model plane",
+   "type": "decor/clutter/model",
+   "tags": [
+    "airplane",
+    "desk",
+    "glue",
+    "green-plane",
+    "grey-plane",
+    "hobby",
+    "kit",
+    "new",
+    "paint",
+    "parts",
+    "sky-plane",
+    "yellow-plane"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1580,
+   "size": [
+    0.4,
+    0.07,
+    0.312
+   ],
+   "glb": "models/GD_ModelPlane_01.glb",
+   "thumb": "thumbs/GD_ModelPlane_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Plane",
+     "swatch": 88,
+     "hex": "#9EA3A6"
+    },
+    {
+     "part": "Mat",
+     "swatch": 52,
+     "hex": "#2F5A3A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Grey plane",
+     "hex": "#9EA3A6",
+     "swap": {}
+    },
+    {
+     "name": "Green plane",
+     "hex": "#5E7F5A",
+     "swap": {
+      "88": "#5E7F5A",
+      "52": "#2B3A55"
+     }
+    },
+    {
+     "name": "Yellow plane",
+     "hex": "#D9A441",
+     "swap": {
+      "88": "#D9A441",
+      "52": "#2F5A3A"
+     }
+    },
+    {
+     "name": "Sky plane",
+     "hex": "#7FB3C8",
+     "swap": {
+      "88": "#7FB3C8",
+      "52": "#8A2E2E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_ModelTrain_01",
+   "name": "Model railway",
+   "type": "decor/clutter/model",
+   "tags": [
+    "black-engine",
+    "blue-engine",
+    "desk",
+    "engine",
+    "green-engine",
+    "hobby",
+    "new",
+    "red-engine",
+    "station",
+    "steam",
+    "track",
+    "train",
+    "tunnel"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1594,
+   "size": [
+    0.58,
+    0.123,
+    0.37
+   ],
+   "glb": "models/GD_ModelTrain_01.glb",
+   "thumb": "thumbs/GD_ModelTrain_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Engine and roof",
+     "swatch": 123,
+     "hex": "#C8243A"
+    },
+    {
+     "part": "First car",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Second car",
+     "swatch": 89,
+     "hex": "#5FA5A0"
+    },
+    {
+     "part": "Board and wood",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red engine",
+     "hex": "#C8243A",
+     "swap": {}
+    },
+    {
+     "name": "Green engine",
+     "hex": "#5E7F5A",
+     "swap": {
+      "123": "#5E7F5A",
+      "42": "#E8922A",
+      "89": "#8A2E2E",
+      "1": "#C9A06A"
+     }
+    },
+    {
+     "name": "Blue engine",
+     "hex": "#2F6F9F",
+     "swap": {
+      "123": "#2F6F9F",
+      "42": "#8A2E2E",
+      "89": "#E8922A",
+      "1": "#6B4A2E"
+     }
+    },
+    {
+     "name": "Black engine",
+     "hex": "#1B1B1E",
+     "swap": {
+      "123": "#1B1B1E",
+      "42": "#9A5A3A",
+      "89": "#4A3322",
+      "1": "#C9A06A"
+     }
+    }
+   ]
+  },
+  {
    "id": "GD_MopBucket_01",
    "name": "Mop bucket",
    "type": "decor/clutter/mop-bucket",
@@ -89578,6 +90389,254 @@
    ]
   },
   {
+   "id": "GD_Embroidery_01",
+   "name": "Embroidery on a stand",
+   "type": "decor/clutter/sewing",
+   "tags": [
+    "blue-flower",
+    "cloth",
+    "desk",
+    "flower",
+    "hobby",
+    "hoop",
+    "needle",
+    "new",
+    "red-and-pink-flower",
+    "thread",
+    "yellow-flower"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 644,
+   "size": [
+    0.2,
+    0.283,
+    0.102
+   ],
+   "glb": "models/GD_Embroidery_01.glb",
+   "thumb": "thumbs/GD_Embroidery_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Petals and thread",
+     "swatch": 123,
+     "hex": "#C8243A"
+    },
+    {
+     "part": "Petals between",
+     "swatch": 16,
+     "hex": "#EFB3AC"
+    },
+    {
+     "part": "Cloth",
+     "swatch": 62,
+     "hex": "#E6DFCF"
+    },
+    {
+     "part": "Hoop and stand",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red and pink flower",
+     "hex": "#C8243A",
+     "swap": {}
+    },
+    {
+     "name": "Blue flower",
+     "hex": "#2F6F9F",
+     "swap": {
+      "123": "#2F6F9F",
+      "16": "#7FB3C8",
+      "62": "#E6DFCF",
+      "0": "#6B4A2E"
+     }
+    },
+    {
+     "name": "Yellow flower",
+     "hex": "#E8922A",
+     "swap": {
+      "123": "#E8922A",
+      "16": "#E6E2D6",
+      "62": "#7FB3C8",
+      "0": "#C9A06A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_SewingBox_01",
+   "name": "Sewing box",
+   "type": "decor/clutter/sewing",
+   "tags": [
+    "buttons",
+    "dark-box",
+    "desk",
+    "hobby",
+    "light-box",
+    "new",
+    "pincushion",
+    "sew",
+    "spools",
+    "tape",
+    "thread",
+    "white-box"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1506,
+   "size": [
+    0.25,
+    0.081,
+    0.17
+   ],
+   "glb": "models/GD_SewingBox_01.glb",
+   "thumb": "thumbs/GD_SewingBox_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Box and reels",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Lining",
+     "swatch": 62,
+     "hex": "#E6DFCF"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Light box",
+     "hex": "#C9A06A",
+     "swap": {}
+    },
+    {
+     "name": "Dark box",
+     "hex": "#6B4A2E",
+     "swap": {
+      "0": "#6B4A2E",
+      "62": "#D9A0A8"
+     }
+    },
+    {
+     "name": "White box",
+     "hex": "#EBDDB5",
+     "swap": {
+      "0": "#EBDDB5",
+      "62": "#8A8D91"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_SewingMachine_01",
+   "name": "Sewing machine",
+   "type": "decor/clutter/sewing",
+   "tags": [
+    "black",
+    "black-and-gold",
+    "cloth",
+    "cream",
+    "desk",
+    "gold",
+    "green",
+    "hobby",
+    "needle",
+    "new",
+    "pink",
+    "sew",
+    "thread",
+    "vintage"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1126,
+   "size": [
+    0.4,
+    0.293,
+    0.18
+   ],
+   "glb": "models/GD_SewingMachine_01.glb",
+   "thumb": "thumbs/GD_SewingMachine_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Machine",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Lines",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Foot",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    },
+    {
+     "part": "Cloth",
+     "swatch": 71,
+     "hex": "#7FB3C8"
+    },
+    {
+     "part": "Thread",
+     "swatch": 123,
+     "hex": "#C8243A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Black and gold",
+     "hex": "#1B1B1E",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#2F5A3A",
+     "swap": {
+      "7": "#2F5A3A",
+      "27": "#D4AF37",
+      "1": "#C9A06A",
+      "71": "#D9A0A8",
+      "123": "#E0B83A"
+     }
+    },
+    {
+     "name": "Cream",
+     "hex": "#E9DCC0",
+     "swap": {
+      "7": "#E9DCC0",
+      "27": "#8A2E2E",
+      "1": "#6B4A2E",
+      "71": "#5FA5A0",
+      "123": "#E8922A"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#D9A0A8",
+     "swap": {
+      "7": "#D9A0A8",
+      "27": "#E6E2D6",
+      "1": "#C9A06A",
+      "71": "#5FA5A0",
+      "123": "#2F6F9F"
+     }
+    }
+   ]
+  },
+  {
    "id": "GD_Sled_01",
    "name": "Wooden sled",
    "type": "decor/clutter/sled",
@@ -89658,6 +90717,71 @@
       "123": "#2F6F9F",
       "33": "#E6E2D6",
       "0": "#C9A06A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_StampAlbum_01",
+   "name": "Stamp album",
+   "type": "decor/clutter/stamps",
+   "tags": [
+    "collection",
+    "desk",
+    "green-cover",
+    "hobby",
+    "magnifier",
+    "navy-cover",
+    "new",
+    "red-cover",
+    "stamps",
+    "tweezers"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1116,
+   "size": [
+    0.42,
+    0.031,
+    0.322
+   ],
+   "glb": "models/GD_StampAlbum_01.glb",
+   "thumb": "thumbs/GD_StampAlbum_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Cover",
+     "swatch": 74,
+     "hex": "#8A2E2E"
+    },
+    {
+     "part": "Magnifier grip",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red cover",
+     "hex": "#8A2E2E",
+     "swap": {}
+    },
+    {
+     "name": "Green cover",
+     "hex": "#2F5A3A",
+     "swap": {
+      "74": "#2F5A3A",
+      "1": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Navy cover",
+     "hex": "#2B3A55",
+     "swap": {
+      "74": "#2B3A55",
+      "1": "#C9A06A"
      }
     }
    ]
@@ -97599,6 +98723,90 @@
    ]
   },
   {
+   "id": "GD_SlideProjector_01",
+   "name": "Slide projector",
+   "type": "decor/electronics/projector",
+   "tags": [
+    "1950s",
+    "brown",
+    "desk",
+    "fifties",
+    "grey",
+    "hobby",
+    "new",
+    "photo",
+    "red",
+    "slides",
+    "teal-and-cream",
+    "vacation",
+    "vintage"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 876,
+   "size": [
+    0.253,
+    0.18,
+    0.347
+   ],
+   "glb": "models/GD_SlideProjector_01.glb",
+   "thumb": "thumbs/GD_SlideProjector_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Lower body",
+     "swatch": 89,
+     "hex": "#5FA5A0"
+    },
+    {
+     "part": "Upper body",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    },
+    {
+     "part": "Handle",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Teal and cream",
+     "hex": "#5FA5A0",
+     "swap": {}
+    },
+    {
+     "name": "Grey",
+     "hex": "#5C6066",
+     "swap": {
+      "89": "#5C6066",
+      "33": "#8A8D91",
+      "27": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#8A2E2E",
+     "swap": {
+      "89": "#8A2E2E",
+      "33": "#E9DCC0",
+      "27": "#D4AF37"
+     }
+    },
+    {
+     "name": "Brown",
+     "hex": "#9A5530",
+     "swap": {
+      "89": "#9A5530",
+      "33": "#C49A5E",
+      "27": "#D4AF37"
+     }
+    }
+   ]
+  },
+  {
    "id": "GO_Boombox_01",
    "name": "Boombox",
    "type": "decor/electronics/radio",
@@ -97980,6 +99188,96 @@
    ]
   },
   {
+   "id": "GD_RecordPlayer_01",
+   "name": "Record player",
+   "type": "decor/electronics/record-player",
+   "tags": [
+    "desk",
+    "hobby",
+    "music",
+    "new",
+    "record",
+    "red",
+    "teal",
+    "turntable",
+    "vinyl",
+    "walnut",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1352,
+   "size": [
+    0.43,
+    0.386,
+    0.443
+   ],
+   "glb": "models/GD_RecordPlayer_01.glb",
+   "thumb": "thumbs/GD_RecordPlayer_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Box",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    },
+    {
+     "part": "Deck",
+     "swatch": 26,
+     "hex": "#5A5F66"
+    },
+    {
+     "part": "Record label",
+     "swatch": 123,
+     "hex": "#C8243A"
+    },
+    {
+     "part": "Knobs",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Walnut",
+     "hex": "#6B4A2E",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "1": "#E6E2D6",
+      "26": "#8A8D91",
+      "123": "#E8922A",
+      "27": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#8A2E2E",
+     "swap": {
+      "1": "#8A2E2E",
+      "26": "#E9DCC0",
+      "123": "#E0B83A",
+      "27": "#D4AF37"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "1": "#5FA5A0",
+      "26": "#E9DCC0",
+      "123": "#D9A0A8",
+      "27": "#A9B4BC"
+     }
+    }
+   ]
+  },
+  {
    "id": "GD_HelperBot_01",
    "name": "Desk helper robot",
    "type": "decor/electronics/robot",
@@ -98160,6 +99458,81 @@
      "part": "Arm and lens ring",
      "swatch": 3,
      "hex": "#4A525A"
+    }
+   ]
+  },
+  {
+   "id": "GO_SolderingBench_01",
+   "name": "Soldering station",
+   "type": "decor/electronics/soldering",
+   "tags": [
+    "board",
+    "circuit",
+    "desk",
+    "electronics",
+    "green",
+    "grey",
+    "hobby",
+    "iron",
+    "maker",
+    "navy",
+    "new",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1578,
+   "size": [
+    0.37,
+    0.169,
+    0.205
+   ],
+   "glb": "models/GO_SolderingBench_01.glb",
+   "thumb": "thumbs/GO_SolderingBench_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Station and grip",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    },
+    {
+     "part": "Board",
+     "swatch": 78,
+     "hex": "#3F7A3A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Navy",
+     "hex": "#2B3A55",
+     "swap": {}
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "20": "#E0B83A",
+      "78": "#2E4A7A"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#5E7F5A",
+     "swap": {
+      "20": "#5E7F5A",
+      "78": "#8A2E2E"
+     }
+    },
+    {
+     "name": "Grey",
+     "hex": "#5C6066",
+     "swap": {
+      "20": "#5C6066",
+      "78": "#5A2E6B"
+     }
     }
    ]
   },
@@ -98441,6 +99814,105 @@
      "swap": {
       "0": "#5FA5A0",
       "7": "#E8DDBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_Synthesizer_01",
+   "name": "Synthesizer",
+   "type": "decor/electronics/synthesizer",
+   "tags": [
+    "blue",
+    "dark-with-cyan",
+    "desk",
+    "electronic",
+    "hobby",
+    "keys",
+    "knobs",
+    "music",
+    "new",
+    "piano",
+    "red",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 992,
+   "size": [
+    0.44,
+    0.084,
+    0.261
+   ],
+   "glb": "models/GD_Synthesizer_01.glb",
+   "thumb": "thumbs/GD_Synthesizer_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Case",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    },
+    {
+     "part": "Display",
+     "swatch": 14,
+     "hex": "#6FE8E0"
+    },
+    {
+     "part": "Front knobs",
+     "swatch": 123,
+     "hex": "#C8243A"
+    },
+    {
+     "part": "Back knobs",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Cheeks",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Dark with cyan",
+     "hex": "#3A3F4A",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#8A8D91",
+     "swap": {
+      "84": "#8A8D91",
+      "14": "#FFB938",
+      "123": "#E8922A",
+      "42": "#2F6F9F",
+      "1": "#C9A06A"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2B3A55",
+     "swap": {
+      "84": "#2B3A55",
+      "14": "#5DF28A",
+      "123": "#D9A0A8",
+      "42": "#5FA5A0",
+      "1": "#C9A06A"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#8A2E2E",
+     "swap": {
+      "84": "#8A2E2E",
+      "14": "#FFD58A",
+      "123": "#E9DCC0",
+      "42": "#A9B4BC",
+      "1": "#1B1B1E"
      }
     }
    ]
@@ -104933,6 +106405,580 @@
    ]
   },
   {
+   "id": "GO_Lamp_Bunny_01",
+   "name": "Bunny night light",
+   "type": "decor/lighting/desk-lamp",
+   "tags": [
+    "animal",
+    "cute",
+    "desk",
+    "glow",
+    "green",
+    "lamp",
+    "light",
+    "new",
+    "night-light",
+    "rabbit",
+    "violet",
+    "warm",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 930,
+   "size": [
+    0.136,
+    0.24,
+    0.156
+   ],
+   "glb": "models/GO_Lamp_Bunny_01.glb",
+   "thumb": "thumbs/GO_Lamp_Bunny_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GO_Lamp_Bunny_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 159,
+     "hex": "#FFD58A"
+    },
+    {
+     "part": "Cheeks and ears",
+     "swatch": 16,
+     "hex": "#EFB3AC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Warm",
+     "hex": "#FFD58A",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#E6FFFB",
+     "swap": {
+      "159": "#E6FFFB",
+      "16": "#D9A0A8"
+     }
+    },
+    {
+     "name": "Violet",
+     "hex": "#B98CFF",
+     "swap": {
+      "159": "#B98CFF",
+      "16": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#5DF28A",
+     "swap": {
+      "159": "#5DF28A",
+      "16": "#E0B83A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GO_Lamp_Fiber_01",
+   "name": "Fiber optic lamp",
+   "type": "decor/lighting/desk-lamp",
+   "tags": [
+    "desk",
+    "fountain",
+    "glow",
+    "lamp",
+    "light",
+    "neon",
+    "new",
+    "red-and-green",
+    "retro",
+    "violet",
+    "violet-and-cyan",
+    "warm"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1572,
+   "size": [
+    0.277,
+    0.335,
+    0.283
+   ],
+   "glb": "models/GO_Lamp_Fiber_01.glb",
+   "thumb": "thumbs/GO_Lamp_Fiber_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GO_Lamp_Fiber_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Foot",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    },
+    {
+     "part": "First tips",
+     "swatch": 14,
+     "hex": "#6FE8E0"
+    },
+    {
+     "part": "Second tips and ring",
+     "swatch": 152,
+     "hex": "#B98CFF"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Violet and cyan",
+     "hex": "#3A3F4A",
+     "swap": {}
+    },
+    {
+     "name": "Warm",
+     "hex": "#6B4A2E",
+     "swap": {
+      "84": "#6B4A2E",
+      "14": "#FFB938",
+      "152": "#FFD58A"
+     }
+    },
+    {
+     "name": "Red and green",
+     "hex": "#E6E2D6",
+     "swap": {
+      "84": "#E6E2D6",
+      "14": "#5DF28A",
+      "152": "#FF4B3E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GO_Lamp_Gooseneck_01",
+   "name": "Gooseneck lamp",
+   "type": "decor/lighting/desk-lamp",
+   "tags": [
+    "1950s",
+    "bend",
+    "black",
+    "cream",
+    "desk",
+    "fifties",
+    "glow",
+    "green",
+    "lamp",
+    "light",
+    "new",
+    "reading",
+    "red",
+    "vintage"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 980,
+   "size": [
+    0.164,
+    0.327,
+    0.285
+   ],
+   "glb": "models/GO_Lamp_Gooseneck_01.glb",
+   "thumb": "thumbs/GO_Lamp_Gooseneck_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GO_Lamp_Gooseneck_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Shade and foot",
+     "swatch": 52,
+     "hex": "#2F5A3A"
+    },
+    {
+     "part": "Neck",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#2F5A3A",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#C8243A",
+     "swap": {
+      "52": "#C8243A",
+      "27": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Cream",
+     "hex": "#E9DCC0",
+     "swap": {
+      "52": "#E9DCC0",
+      "27": "#D4AF37"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "52": "#1B1B1E",
+      "27": "#A9B4BC"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GO_Lamp_Jellyfish_01",
+   "name": "Jellyfish lamp",
+   "type": "decor/lighting/desk-lamp",
+   "tags": [
+    "dark",
+    "desk",
+    "glow",
+    "lamp",
+    "light",
+    "navy",
+    "neon",
+    "new",
+    "sea",
+    "violet",
+    "water",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1264,
+   "size": [
+    0.126,
+    0.332,
+    0.124
+   ],
+   "glb": "models/GO_Lamp_Jellyfish_01.glb",
+   "thumb": "thumbs/GO_Lamp_Jellyfish_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GO_Lamp_Jellyfish_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Foot and lid",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    },
+    {
+     "part": "Upper jellyfish",
+     "swatch": 152,
+     "hex": "#B98CFF"
+    },
+    {
+     "part": "Middle jellyfish",
+     "swatch": 14,
+     "hex": "#6FE8E0"
+    },
+    {
+     "part": "Lower jellyfish",
+     "swatch": 107,
+     "hex": "#FFB938"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Dark",
+     "hex": "#3A3F4A",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "84": "#E6E2D6",
+      "152": "#FF4B3E",
+      "14": "#FFB938",
+      "107": "#FFD58A"
+     }
+    },
+    {
+     "name": "Navy",
+     "hex": "#2B3A55",
+     "swap": {
+      "84": "#2B3A55",
+      "152": "#6FE8E0",
+      "14": "#5DF28A",
+      "107": "#B98CFF"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GO_Lamp_Leaded_01",
+   "name": "Leaded glass lamp",
+   "type": "decor/lighting/desk-lamp",
+   "tags": [
+    "autumn",
+    "blue-flowers",
+    "classic",
+    "colored",
+    "desk",
+    "flowers",
+    "glass",
+    "glow",
+    "lamp",
+    "light",
+    "new",
+    "red-flowers",
+    "stained",
+    "violet-flowers"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1554,
+   "size": [
+    0.304,
+    0.414,
+    0.303
+   ],
+   "glb": "models/GO_Lamp_Leaded_01.glb",
+   "thumb": "thumbs/GO_Lamp_Leaded_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GO_Lamp_Leaded_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Flowers",
+     "swatch": 123,
+     "hex": "#C8243A"
+    },
+    {
+     "part": "Flower middles",
+     "swatch": 34,
+     "hex": "#D9A441"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 52,
+     "hex": "#2F5A3A"
+    },
+    {
+     "part": "Background",
+     "swatch": 73,
+     "hex": "#E8D9A0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red flowers",
+     "hex": "#C8243A",
+     "swap": {}
+    },
+    {
+     "name": "Blue flowers",
+     "hex": "#2F6F9F",
+     "swap": {
+      "123": "#2F6F9F",
+      "34": "#E0B83A",
+      "52": "#5E7F5A",
+      "73": "#7FB3C8"
+     }
+    },
+    {
+     "name": "Violet flowers",
+     "hex": "#5A2E6B",
+     "swap": {
+      "123": "#5A2E6B",
+      "34": "#D9A441",
+      "52": "#8FBF3A",
+      "73": "#D9A0A8"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#E8922A",
+     "swap": {
+      "123": "#E8922A",
+      "34": "#8A2E2E",
+      "52": "#A9784A",
+      "73": "#E9DCC0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GO_Lamp_Lighthouse_01",
+   "name": "Lighthouse lamp",
+   "type": "decor/lighting/desk-lamp",
+   "tags": [
+    "black-and-white",
+    "blue-and-white",
+    "desk",
+    "glow",
+    "green-and-cream",
+    "harbor",
+    "lamp",
+    "light",
+    "new",
+    "red-and-white",
+    "rock",
+    "sea",
+    "stripes",
+    "tower"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1388,
+   "size": [
+    0.148,
+    0.282,
+    0.144
+   ],
+   "glb": "models/GO_Lamp_Lighthouse_01.glb",
+   "thumb": "thumbs/GO_Lamp_Lighthouse_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GO_Lamp_Lighthouse_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Stripes and cap",
+     "swatch": 123,
+     "hex": "#C8243A"
+    },
+    {
+     "part": "Stripes between and surf",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Sea",
+     "swatch": 63,
+     "hex": "#56708F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red and white",
+     "hex": "#C8243A",
+     "swap": {}
+    },
+    {
+     "name": "Blue and white",
+     "hex": "#2B3A55",
+     "swap": {
+      "123": "#2B3A55",
+      "6": "#E6E2D6",
+      "63": "#5FA5A0"
+     }
+    },
+    {
+     "name": "Black and white",
+     "hex": "#1B1B1E",
+     "swap": {
+      "123": "#1B1B1E",
+      "6": "#E6E2D6",
+      "63": "#56708F"
+     }
+    },
+    {
+     "name": "Green and cream",
+     "hex": "#2F5A3A",
+     "swap": {
+      "123": "#2F5A3A",
+      "6": "#E9DCC0",
+      "63": "#7FB3C8"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GO_Lamp_Moon_01",
+   "name": "Moon lamp",
+   "type": "decor/lighting/desk-lamp",
+   "tags": [
+    "blue-moon",
+    "cradle",
+    "desk",
+    "glow",
+    "lamp",
+    "light",
+    "moon",
+    "new",
+    "night",
+    "space",
+    "white-moon",
+    "yellow-moon"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 934,
+   "size": [
+    0.163,
+    0.194,
+    0.164
+   ],
+   "glb": "models/GO_Lamp_Moon_01.glb",
+   "thumb": "thumbs/GO_Lamp_Moon_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GO_Lamp_Moon_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Moon",
+     "swatch": 151,
+     "hex": "#E6FFFB"
+    },
+    {
+     "part": "Seas",
+     "swatch": 65,
+     "hex": "#8A8D91"
+    },
+    {
+     "part": "Cradle",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White moon",
+     "hex": "#E6FFFB",
+     "swap": {}
+    },
+    {
+     "name": "Yellow moon",
+     "hex": "#FFD58A",
+     "swap": {
+      "151": "#FFD58A",
+      "65": "#C9A43A",
+      "1": "#C9A06A"
+     }
+    },
+    {
+     "name": "Blue moon",
+     "hex": "#6FE8E0",
+     "swap": {
+      "151": "#6FE8E0",
+      "65": "#56708F",
+      "1": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
    "id": "GO_Lamp_Mushroom_01",
    "name": "Mushroom lamp",
    "type": "decor/lighting/desk-lamp",
@@ -105021,6 +107067,319 @@
      "hex": "#B8443B",
      "swap": {
       "100": "#B8443B"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GO_Lamp_Reading_01",
+   "name": "Brass reading lamp",
+   "type": "decor/lighting/desk-lamp",
+   "tags": [
+    "arm",
+    "black",
+    "brass",
+    "classic",
+    "copper",
+    "desk",
+    "glow",
+    "lamp",
+    "library",
+    "light",
+    "new",
+    "reading",
+    "silver"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 676,
+   "size": [
+    0.21,
+    0.424,
+    0.332
+   ],
+   "glb": "models/GO_Lamp_Reading_01.glb",
+   "thumb": "thumbs/GO_Lamp_Reading_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GO_Lamp_Reading_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Frame",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Knob",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brass",
+     "hex": "#D4AF37",
+     "swap": {}
+    },
+    {
+     "name": "Silver",
+     "hex": "#A9B4BC",
+     "swap": {
+      "27": "#A9B4BC",
+      "7": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#4A525A",
+     "swap": {
+      "27": "#4A525A",
+      "7": "#D4AF37"
+     }
+    },
+    {
+     "name": "Copper",
+     "hex": "#B06A3B",
+     "swap": {
+      "27": "#B06A3B",
+      "7": "#4A3322"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GO_Lamp_Rocket_01",
+   "name": "Rocket lamp",
+   "type": "decor/lighting/desk-lamp",
+   "tags": [
+    "blue",
+    "desk",
+    "fire",
+    "fun",
+    "glow",
+    "gold",
+    "green-fire",
+    "lamp",
+    "launch",
+    "light",
+    "new",
+    "smoke",
+    "space",
+    "white-and-red"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1196,
+   "size": [
+    0.156,
+    0.296,
+    0.156
+   ],
+   "glb": "models/GO_Lamp_Rocket_01.glb",
+   "thumb": "thumbs/GO_Lamp_Rocket_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GO_Lamp_Rocket_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Rocket",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Nose and fins",
+     "swatch": 123,
+     "hex": "#C8243A"
+    },
+    {
+     "part": "Fire",
+     "swatch": 107,
+     "hex": "#FFB938"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White and red",
+     "hex": "#E6E2D6",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#7FB3C8",
+     "swap": {
+      "6": "#7FB3C8",
+      "123": "#2B3A55",
+      "107": "#FFB938"
+     }
+    },
+    {
+     "name": "Gold",
+     "hex": "#E0B83A",
+     "swap": {
+      "6": "#E0B83A",
+      "123": "#1B1B1E",
+      "107": "#FF4B3E"
+     }
+    },
+    {
+     "name": "Green fire",
+     "hex": "#5A5F66",
+     "swap": {
+      "6": "#5A5F66",
+      "123": "#E8922A",
+      "107": "#5DF28A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GO_Lamp_Salt_01",
+   "name": "Salt crystal lamp",
+   "type": "decor/lighting/desk-lamp",
+   "tags": [
+    "black-foot",
+    "calm",
+    "crystal",
+    "dark-foot",
+    "desk",
+    "glow",
+    "lamp",
+    "light",
+    "light-foot",
+    "new",
+    "orange",
+    "rock"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 312,
+   "size": [
+    0.132,
+    0.204,
+    0.224
+   ],
+   "glb": "models/GO_Lamp_Salt_01.glb",
+   "thumb": "thumbs/GO_Lamp_Salt_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GO_Lamp_Salt_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Foot",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Dark foot",
+     "hex": "#6B4A2E",
+     "swap": {}
+    },
+    {
+     "name": "Light foot",
+     "hex": "#C9A06A",
+     "swap": {
+      "1": "#C9A06A"
+     }
+    },
+    {
+     "name": "Black foot",
+     "hex": "#4A525A",
+     "swap": {
+      "1": "#4A525A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GO_Lamp_Tripod_01",
+   "name": "Wooden tripod lamp",
+   "type": "decor/lighting/desk-lamp",
+   "tags": [
+    "black-legs",
+    "cloth",
+    "dark-legs",
+    "desk",
+    "drum",
+    "glow",
+    "lamp",
+    "light",
+    "light-legs",
+    "modern",
+    "navy-shade",
+    "new",
+    "shade"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 804,
+   "size": [
+    0.226,
+    0.38,
+    0.226
+   ],
+   "glb": "models/GO_Lamp_Tripod_01.glb",
+   "thumb": "thumbs/GO_Lamp_Tripod_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GO_Lamp_Tripod_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Legs",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Shade",
+     "swatch": 73,
+     "hex": "#E8D9A0"
+    },
+    {
+     "part": "Shade bands",
+     "swatch": 89,
+     "hex": "#5FA5A0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Light legs",
+     "hex": "#C9A06A",
+     "swap": {}
+    },
+    {
+     "name": "Dark legs",
+     "hex": "#6B4A2E",
+     "swap": {
+      "0": "#6B4A2E",
+      "73": "#EBDDB5",
+      "89": "#C8243A"
+     }
+    },
+    {
+     "name": "Navy shade",
+     "hex": "#C9A06A",
+     "swap": {
+      "0": "#C9A06A",
+      "73": "#2B3A55",
+      "89": "#D9A441"
+     }
+    },
+    {
+     "name": "Black legs",
+     "hex": "#1B1B1E",
+     "swap": {
+      "0": "#1B1B1E",
+      "73": "#8A8D91",
+      "89": "#A9B4BC"
      }
     }
    ]
@@ -256269,6 +258628,207 @@
    ]
   },
   {
+   "id": "GR_BreakwaterFar_01",
+   "name": "Breakwater, 30 m, distant",
+   "type": "street/harbor/breakwater",
+   "tags": [
+    "background",
+    "brown-stones",
+    "distant",
+    "gray-stones",
+    "grey-stones",
+    "lod",
+    "mole",
+    "new",
+    "pale-stones",
+    "port",
+    "sea",
+    "stones",
+    "wall"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1128,
+   "size": [
+    30.198,
+    3.6,
+    15.045
+   ],
+   "glb": "models/GR_BreakwaterFar_01.glb",
+   "thumb": "thumbs/GR_BreakwaterFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Plain stones",
+     "swatch": 53,
+     "hex": "#8A8A85"
+    },
+    {
+     "part": "Light stones",
+     "swatch": 88,
+     "hex": "#9EA3A6"
+    },
+    {
+     "part": "Warm stones",
+     "swatch": 38,
+     "hex": "#8B8578"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gray stones",
+     "hex": "#8A8A85",
+     "swap": {}
+    },
+    {
+     "name": "Brown stones",
+     "hex": "#7A5A44",
+     "swap": {
+      "53": "#7A5A44",
+      "88": "#B79A6A",
+      "38": "#5A4630"
+     }
+    },
+    {
+     "name": "Pale stones",
+     "hex": "#D9CDB5",
+     "swap": {
+      "53": "#D9CDB5",
+      "88": "#E6DFCF",
+      "38": "#E9DCC0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_BuoyFar_01",
+   "name": "Buoy, distant",
+   "type": "street/harbor/buoy",
+   "tags": [
+    "background",
+    "distant",
+    "green",
+    "lamp",
+    "lod",
+    "mark",
+    "new",
+    "port",
+    "red",
+    "sea",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 256,
+   "size": [
+    2.6,
+    4.1,
+    2.473
+   ],
+   "glb": "models/GR_BuoyFar_01.glb",
+   "thumb": "thumbs/GR_BuoyFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Float and tower",
+     "swatch": 13,
+     "hex": "#B8443B"
+    },
+    {
+     "part": "Lamp",
+     "swatch": 106,
+     "hex": "#FF4B3E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "13": "#3F7D3A",
+      "106": "#5DF28A"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "13": "#E0B83A",
+      "106": "#FFD58A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_ContainerYardFar_01",
+   "name": "Stacked containers, distant",
+   "type": "street/harbor/containers",
+   "tags": [
+    "background",
+    "blue-ones",
+    "distant",
+    "freight",
+    "lod",
+    "mixed",
+    "new",
+    "port",
+    "quay",
+    "red-ones",
+    "stack",
+    "yard"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 348,
+   "size": [
+    25.06,
+    10.34,
+    15.44
+   ],
+   "glb": "models/GR_ContainerYardFar_01.glb",
+   "thumb": "thumbs/GR_ContainerYardFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Rusty ones",
+     "swatch": 4,
+     "hex": "#9A5A3A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Mixed",
+     "hex": "#9A5A3A",
+     "swap": {}
+    },
+    {
+     "name": "Red ones",
+     "hex": "#B8443B",
+     "swap": {
+      "4": "#B8443B"
+     }
+    },
+    {
+     "name": "Blue ones",
+     "hex": "#2F5F8F",
+     "swap": {
+      "4": "#2F5F8F"
+     }
+    }
+   ]
+  },
+  {
    "id": "GR_CrossingBeaconFar_01",
    "name": "Crossing beacon, distant",
    "type": "street/lights/crossing-beacon",
@@ -259254,6 +261814,121 @@
    ]
   },
   {
+   "id": "GR_MarinaFar_01",
+   "name": "Marina float with six boats, distant",
+   "type": "street/river/marina",
+   "tags": [
+    "background",
+    "brown-float",
+    "distant",
+    "gray-float",
+    "grey-float",
+    "harbor",
+    "lod",
+    "moored",
+    "motorboats",
+    "new",
+    "pontoon",
+    "river"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1100,
+   "size": [
+    15.2,
+    2.75,
+    26.0
+   ],
+   "glb": "models/GR_MarinaFar_01.glb",
+   "thumb": "thumbs/GR_MarinaFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Float",
+     "swatch": 95,
+     "hex": "#C98A4B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown float",
+     "hex": "#C98A4B",
+     "swap": {}
+    },
+    {
+     "name": "Gray float",
+     "hex": "#8B8578",
+     "swap": {
+      "95": "#8B8578"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_FerryPierFar_01",
+   "name": "Pier for fast ferries, quay 7 m, distant",
+   "type": "street/river/pier",
+   "tags": [
+    "background",
+    "bank",
+    "blue-sign",
+    "bridge",
+    "distant",
+    "green-sign",
+    "lod",
+    "london",
+    "new",
+    "pontoon",
+    "red-sign",
+    "river",
+    "rooms",
+    "waiting"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1484,
+   "size": [
+    60.1,
+    9.72,
+    35.2
+   ],
+   "glb": "models/GR_FerryPierFar_01.glb",
+   "thumb": "thumbs/GR_FerryPierFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Sign",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue sign",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "Red sign",
+     "hex": "#B8443B",
+     "swap": {
+      "40": "#B8443B"
+     }
+    },
+    {
+     "name": "Green sign",
+     "hex": "#3F7D3A",
+     "swap": {
+      "40": "#3F7D3A"
+     }
+    }
+   ]
+  },
+  {
    "id": "GR_WaterBusPierFar_01",
    "name": "Water bus pier, quay 6 m, distant",
    "type": "street/river/pier",
@@ -259465,6 +262140,67 @@
      "hex": "#B8BBBE",
      "swap": {
       "40": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_RiverStairsFar_01",
+   "name": "Stairs down a river wall, distant",
+   "type": "street/river/stairs",
+   "tags": [
+    "background",
+    "bank",
+    "brown-stone",
+    "distant",
+    "gray-stone",
+    "grey-stone",
+    "lod",
+    "london",
+    "new",
+    "pale-stone",
+    "river",
+    "stone",
+    "tide"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 572,
+   "size": [
+    12.64,
+    8.03,
+    2.235
+   ],
+   "glb": "models/GR_RiverStairsFar_01.glb",
+   "thumb": "thumbs/GR_RiverStairsFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Upper steps",
+     "swatch": 53,
+     "hex": "#8A8A85"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gray stone",
+     "hex": "#8A8A85",
+     "swap": {}
+    },
+    {
+     "name": "Pale stone",
+     "hex": "#D9CDB5",
+     "swap": {
+      "53": "#D9CDB5"
+     }
+    },
+    {
+     "name": "Brown stone",
+     "hex": "#7A5A44",
+     "swap": {
+      "53": "#7A5A44"
      }
     }
    ]
@@ -303100,6 +305836,289 @@
    ]
   },
   {
+   "id": "GV_ContainerShipFar_01",
+   "name": "Container ship, distant",
+   "type": "vehicles/water/container-ship",
+   "tags": [
+    "background",
+    "black",
+    "cargo",
+    "containers",
+    "dark-blue",
+    "distant",
+    "freight",
+    "green",
+    "harbor",
+    "lod",
+    "new",
+    "port"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1844,
+   "size": [
+    28.4,
+    33.0,
+    170.0
+   ],
+   "glb": "models/GV_ContainerShipFar_01.glb",
+   "thumb": "thumbs/GV_ContainerShipFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Hull and funnel",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Dark blue",
+     "hex": "#2B3A55",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#2F5A3A",
+     "swap": {
+      "20": "#2F5A3A"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "20": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_CruiseShipFar_01",
+   "name": "Cruise ship, distant",
+   "type": "vehicles/water/cruise-ship",
+   "tags": [
+    "background",
+    "balconies",
+    "blue-funnel",
+    "distant",
+    "harbor",
+    "holiday",
+    "lod",
+    "new",
+    "passengers",
+    "port",
+    "red-funnel",
+    "yellow-funnel"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2272,
+   "size": [
+    32.4,
+    45.7,
+    200.0
+   ],
+   "glb": "models/GV_CruiseShipFar_01.glb",
+   "thumb": "thumbs/GV_CruiseShipFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Funnel",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue funnel",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "Red funnel",
+     "hex": "#B8443B",
+     "swap": {
+      "40": "#B8443B"
+     }
+    },
+    {
+     "name": "Yellow funnel",
+     "hex": "#E0B83A",
+     "swap": {
+      "40": "#E0B83A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_LanternBoatFar_01",
+   "name": "Dinner boat with lanterns, distant",
+   "type": "vehicles/water/dinner-boat",
+   "tags": [
+    "background",
+    "distant",
+    "lanterns",
+    "lod",
+    "new",
+    "red-lanterns",
+    "river",
+    "tokyo",
+    "white-lanterns",
+    "wooden"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 692,
+   "size": [
+    3.51,
+    3.2,
+    17.2
+   ],
+   "glb": "models/GV_LanternBoatFar_01.glb",
+   "thumb": "thumbs/GV_LanternBoatFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Lanterns",
+     "swatch": 102,
+     "hex": "#C0392B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red lanterns",
+     "hex": "#C0392B",
+     "swap": {}
+    },
+    {
+     "name": "White lanterns",
+     "hex": "#F0EBDD",
+     "swap": {
+      "102": "#F0EBDD"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_LanternBoatsFar_01",
+   "name": "Four dinner boats at a float, distant",
+   "type": "vehicles/water/dinner-boat",
+   "tags": [
+    "background",
+    "distant",
+    "lanterns",
+    "lod",
+    "moored",
+    "new",
+    "red-lanterns",
+    "river",
+    "row",
+    "tokyo",
+    "white-lanterns",
+    "wooden"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 956,
+   "size": [
+    16.6,
+    2.5,
+    19.4
+   ],
+   "glb": "models/GV_LanternBoatsFar_01.glb",
+   "thumb": "thumbs/GV_LanternBoatsFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Lanterns",
+     "swatch": 102,
+     "hex": "#C0392B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red lanterns",
+     "hex": "#C0392B",
+     "swap": {}
+    },
+    {
+     "name": "White lanterns",
+     "hex": "#F0EBDD",
+     "swap": {
+      "102": "#F0EBDD"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_FastFerryFar_01",
+   "name": "Fast river ferry, distant",
+   "type": "vehicles/water/ferry",
+   "tags": [
+    "background",
+    "blue",
+    "catamaran",
+    "commuter",
+    "distant",
+    "lod",
+    "london",
+    "new",
+    "red",
+    "river",
+    "teal"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 808,
+   "size": [
+    8.9,
+    7.408,
+    38.0
+   ],
+   "glb": "models/GV_FastFerryFar_01.glb",
+   "thumb": "thumbs/GV_FastFerryFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Stripe and seats",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "40": "#B8443B"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "40": "#5FA5A0"
+     }
+    }
+   ]
+  },
+  {
    "id": "GV_FerryFar_01",
    "name": "Harbor ferry, distant",
    "type": "vehicles/water/ferry",
@@ -303460,6 +306479,65 @@
      "hex": "#1B1B1E",
      "swap": {
       "91": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_FishingBoatFar_01",
+   "name": "Fishing boat with a net drum, distant",
+   "type": "vehicles/water/fishing-boat",
+   "tags": [
+    "background",
+    "blue",
+    "distant",
+    "fish",
+    "green",
+    "harbor",
+    "lod",
+    "net",
+    "new",
+    "red",
+    "trawler"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 608,
+   "size": [
+    6.2,
+    10.3,
+    20.0
+   ],
+   "glb": "models/GV_FishingBoatFar_01.glb",
+   "thumb": "thumbs/GV_FishingBoatFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Hull",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "40": "#B8443B"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "40": "#3F7D3A"
      }
     }
    ]
@@ -304256,6 +307334,188 @@
      "hex": "#56708F",
      "swap": {
       "77": "#56708F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_GlassBoatFar_01",
+   "name": "Long glass tour boat, distant",
+   "type": "vehicles/water/tour-boat",
+   "tags": [
+    "background",
+    "dark-blue",
+    "distant",
+    "glass",
+    "green",
+    "lod",
+    "new",
+    "paris",
+    "red",
+    "river",
+    "roof",
+    "sightseeing"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 916,
+   "size": [
+    7.2,
+    3.32,
+    46.0
+   ],
+   "glb": "models/GV_GlassBoatFar_01.glb",
+   "thumb": "thumbs/GV_GlassBoatFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Seats and keel",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Dark blue",
+     "hex": "#2B3A55",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "20": "#B8443B"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#2F5A3A",
+     "swap": {
+      "20": "#2F5A3A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_GlassRiverBusFar_01",
+   "name": "Flat glass river bus, distant",
+   "type": "vehicles/water/tour-boat",
+   "tags": [
+    "background",
+    "blue",
+    "bus",
+    "distant",
+    "glass",
+    "lod",
+    "new",
+    "red",
+    "river",
+    "roof",
+    "teal",
+    "tokyo",
+    "water"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 588,
+   "size": [
+    8.06,
+    3.9,
+    30.0
+   ],
+   "glb": "models/GV_GlassRiverBusFar_01.glb",
+   "thumb": "thumbs/GV_GlassRiverBusFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Stripe",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "40": "#B8443B"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "40": "#5FA5A0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_SightseeingBoatFar_01",
+   "name": "Sightseeing boat with an open deck, distant",
+   "type": "vehicles/water/tour-boat",
+   "tags": [
+    "background",
+    "benches",
+    "dark-blue",
+    "deck",
+    "distant",
+    "green",
+    "lod",
+    "london",
+    "new",
+    "open",
+    "red",
+    "river",
+    "sightseeing"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1124,
+   "size": [
+    6.16,
+    5.0,
+    31.0
+   ],
+   "glb": "models/GV_SightseeingBoatFar_01.glb",
+   "thumb": "thumbs/GV_SightseeingBoatFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Hull",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Dark blue",
+     "hex": "#2B3A55",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#8E2F2A",
+     "swap": {
+      "20": "#8E2F2A"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#2F5A3A",
+     "swap": {
+      "20": "#2F5A3A"
      }
     }
    ]
