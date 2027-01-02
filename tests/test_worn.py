@@ -46,15 +46,16 @@ MARKS = {"GW_NameTag_01": "label_white metal_dark", "GW_Lanyard_01": "teddy meta
          "GW_WizardHat_01": "glow_amber", "GW_Bandana_01": "paint_white", "GW_BunnyEars_01": "pink", "GW_ButterflyWings_01": "paint_white",
          "GW_HairScarf_01": "paint_white", "GW_WristScreen_01": "glow_white glow_violet", "GW_RainbowPin_01": "food_orange paint_yellow", "GW_RainbowPin_02": "pink", "GW_RainbowPin_03": "alien_violet",
          "GW_Cameo_01": "cream", "GW_DiverWatch_01": "glow_green", "GW_DigitalWatch_01": "black", "GW_CalculatorWatch_01": "black", "GW_PocketWatch_01": "navy", "GW_NurseWatch_01": "navy",
+         "GW_DiceEarrings_01": "paint_white", "GW_PigSnout_01": "fabric_red",
          "GW_Patch_01": "paint_yellow navy pine paint_white", "GW_Patch_02": "cream fur_grey berry_red food_orange", "GW_Patch_03": "paint_white berry_red leather_brown label_blue"}
 MIRRORED = ("GW_FlatCap_01", "GW_SunHat_01", "GW_BaseballCap_01", "GW_Fedora_01", "GW_BucketHat_01", "GW_TopHat_01",
             "GW_PillboxHat_01", "GW_Boater_01", "GW_BowlerHat_01",
             "GW_TrapperHat_01", "GW_CaptainCap_01", "GW_SailorCap_01", "GW_RainHat_01", "GW_NetHat_01",
             "GW_Tiara_01", "GW_ButterflyBrooch_01", "GW_BeeBrooch_01")
 
-SETS = [aid for group in ("worn_fifties", "worn_future", "worn_playful", "worn_everyday", "worn_explorer", "worn_jewelry") for aid in catalog_worn.BUILD_WORN[group]["ids"]]
+SETS = [aid for group in ("worn_fifties", "worn_future", "worn_playful", "worn_everyday", "worn_explorer", "worn_jewelry", "worn_earrings", "worn_party") for aid in catalog_worn.BUILD_WORN[group]["ids"]]
 SHOULDER = ("GW_ShoulderDrone_01", "GW_Parrot_01")                  # beside the head, over any chair
-SEPARATE = {"GW_GlowBangles_01", "GW_HearingAids_01", "GW_Earbuds_01"}   # worn as several rings, or one in each ear
+SEPARATE = {"GW_GlowBangles_01", "GW_HearingAids_01", "GW_Earbuds_01", "GW_ButterflyClips_01"}   # worn as several rings or clips, or one in each ear
 ON_SKIN = {"GW_HeadScarf_01"}                                       # worn with the hair left out, so its front lies on the forehead
 
 
@@ -103,8 +104,8 @@ class Worn(unittest.TestCase):
             self.assertTrue(.5 < row["scale"] < 1.5, f"{where} {point}: {row['scale']}")
 
     def test_every_hair_style_top_and_jacket_of_the_wardrobe_has_its_points(self):
-        slots = {"Hair": ON_HAIR, "Top": ON_JACKET | {"neck"}, "Outer": ON_JACKET}
-        wanted = {CLOSET["body"]["mesh"]: ON_HAIR | {"face"}, **{g["mesh"]: slots[g["slot"]] for g in CLOSET["garments"] if g["slot"] in slots}}
+        slots = {"Hair": ON_HAIR | {"lobes"}, "Top": ON_JACKET | {"neck"}, "Outer": ON_JACKET}
+        wanted = {CLOSET["body"]["mesh"]: ON_HAIR | {"face", "lobes"}, **{g["mesh"]: slots[g["slot"]] for g in CLOSET["garments"] if g["slot"] in slots}}
         self.assertEqual(set(WARDROBE), {body["id"] for body in CLOSET["bodies"]})
         for body, meshes in WARDROBE.items():
             self.assertEqual({mesh: set(points) for mesh, points in meshes.items()}, wanted, body)
@@ -171,9 +172,19 @@ class Worn(unittest.TestCase):
                 self.assertAlmostEqual(much, sides[1][swatch], delta=much * .02, msg=f"{aid} {swatch}")
 
     def test_the_sets_hold_together(self):
-        for aid in (a for a in SETS if a not in SEPARATE):
+        for aid in (a for a in SETS if a not in SEPARATE and catalog_worn.WEAR[a] != "lobes"):
             parts = touching.split("", [corners for _swatch, corners in flush.triangles(ROOT / "site" / "models" / f"{aid}.glb")])
             self.assertEqual(len(touching.groups(parts)), 1, aid)
+
+    def test_an_earring_is_on_both_ears_and_holds_together(self):
+        """Each ear's half is one thing, and it reaches from inside the lobe to outside it."""
+        for aid in (a for a, point in catalog_worn.WEAR.items() if point == "lobes"):
+            parts = touching.split("", [corners for _swatch, corners in flush.triangles(ROOT / "site" / "models" / f"{aid}.glb")])
+            halves = touching.groups(parts)
+            self.assertEqual(len(halves), 2, aid)
+            for half in halves:
+                across = [abs(p[0]) for i in half for face in parts[i].faces for p in face.tri if p[1] > -.012]
+                self.assertTrue(min(across) < forms.LOBE_X - .002 and max(across) > forms.LOBE_X + .002, aid)
 
     def test_nothing_in_the_sets_flickers(self):
         for aid in SETS:

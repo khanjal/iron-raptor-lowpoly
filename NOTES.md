@@ -1367,6 +1367,10 @@ The sixth set in `catalog_things.py`: `desk_world.py` (brief `docs/assets/briefs
 
 The seventh set in `catalog_things.py`: `desk_lamps.py` (11, brief `docs/assets/briefs/desk-lamps.md`) and `desk_hobbies.py` (15, brief `desk-hobbies.md`), four of them to carry. The site goes to 3,006. The lamps have `Light` markers like the older ones. **Not checked:** FBX, another engine; the record and the train do not move.
 
+## Earrings and things for a party: 23 to wear (2027-01-02)
+
+`worn_earrings.py` (12 pairs) and `worn_party.py` (11), brief `worn.md`, "Earrings" and "For a party". The site goes to 3,029. Earrings have a wear point of their own, `lobes`, in both tables of `art/data`: a game that wants them reads that row, by hair style on the wardrobe bodies. Tried on five of the nine people who have the point, the four wardrobe bodies and the three robots in Next Cube Over's page. **Not checked:** FBX, another engine; they do not swing.
+
 ## Twelve more desk chairs (2027-01-02)
 
 `art/scripts/desk_chairs.py`, `tools/catalog_chairs.py`, brief `docs/assets/briefs/desk-chairs.md`, `tests/test_desk_chairs.py`. The site goes to 2,967. Tried with three sitting people (slim, wide, robot) in Next Cube Over's page. **Not checked:** FBX, another engine; the swivel is not a moving part, a game turns the whole chair.

@@ -67595,6 +67595,100 @@
    "wear": "back"
   },
   {
+   "id": "GW_FoamSwords_01",
+   "name": "Foam swords",
+   "type": "clothing/back/foam-swords",
+   "tags": [
+    "accessory",
+    "back",
+    "blue",
+    "blue-and-orange",
+    "foam",
+    "green-and-violet",
+    "knight",
+    "new",
+    "orange",
+    "party",
+    "pirate",
+    "play",
+    "silver",
+    "straps",
+    "swords",
+    "toy",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 652,
+   "size": [
+    0.471,
+    0.479,
+    0.435
+   ],
+   "glb": "models/GW_FoamSwords_01.glb",
+   "thumb": "thumbs/GW_FoamSwords_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "First blade",
+     "swatch": 71,
+     "hex": "#7FB3C8"
+    },
+    {
+     "part": "Second blade",
+     "swatch": 100,
+     "hex": "#E8922A"
+    },
+    {
+     "part": "Guards and ends",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Straps",
+     "swatch": 36,
+     "hex": "#4A3322"
+    },
+    {
+     "part": "Grips",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue and orange",
+     "hex": "#7FB3C8",
+     "swap": {}
+    },
+    {
+     "name": "Green and violet",
+     "hex": "#8FBF3A",
+     "swap": {
+      "71": "#8FBF3A",
+      "100": "#6E4FA0",
+      "42": "#E6E2D6",
+      "36": "#1B1B1E",
+      "7": "#4A525A"
+     }
+    },
+    {
+     "name": "Silver",
+     "hex": "#A9B4BC",
+     "swap": {
+      "71": "#A9B4BC",
+      "100": "#8A8D91",
+      "42": "#D4AF37",
+      "36": "#9A5530",
+      "7": "#4A3322"
+     }
+    }
+   ],
+   "wear": "back"
+  },
+  {
    "id": "GW_Jetpack_01",
    "name": "Toy jetpack",
    "type": "clothing/back/jetpack",
@@ -67928,6 +68022,91 @@
    "wear": "back"
   },
   {
+   "id": "GW_SlothPack_01",
+   "name": "Sloth backpack",
+   "type": "clothing/back/sloth-pack",
+   "tags": [
+    "accessory",
+    "animal",
+    "back",
+    "backpack",
+    "brown",
+    "cute",
+    "grey",
+    "hug",
+    "new",
+    "party",
+    "pink",
+    "plush",
+    "sloth",
+    "straps",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 988,
+   "size": [
+    0.493,
+    0.432,
+    0.531
+   ],
+   "glb": "models/GW_SlothPack_01.glb",
+   "thumb": "thumbs/GW_SlothPack_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Fur",
+     "swatch": 80,
+     "hex": "#A9784A"
+    },
+    {
+     "part": "Face and claws",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    },
+    {
+     "part": "Eye patches",
+     "swatch": 36,
+     "hex": "#4A3322"
+    },
+    {
+     "part": "Eyes and nose",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown",
+     "hex": "#A9784A",
+     "swap": {}
+    },
+    {
+     "name": "Grey",
+     "hex": "#7C8088",
+     "swap": {
+      "80": "#7C8088",
+      "33": "#E6E2D6",
+      "36": "#4A525A",
+      "7": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#D9A0A8",
+     "swap": {
+      "80": "#D9A0A8",
+      "33": "#E6E2D6",
+      "36": "#6E4FA0",
+      "7": "#1B1B1E"
+     }
+    }
+   ],
+   "wear": "back"
+  },
+  {
    "id": "GW_BackSnowshoes_01",
    "name": "Snowshoes on the back",
    "type": "clothing/back/snowshoes",
@@ -67999,6 +68178,86 @@
       "35": "#2F6F9F",
       "33": "#E6E2D6",
       "36": "#2B3A55"
+     }
+    }
+   ],
+   "wear": "back"
+  },
+  {
+   "id": "GW_WindUpKey_01",
+   "name": "Wind-up key",
+   "type": "clothing/back/wind-up-key",
+   "tags": [
+    "accessory",
+    "back",
+    "clockwork",
+    "copper",
+    "funny",
+    "gold",
+    "key",
+    "new",
+    "party",
+    "red",
+    "robot",
+    "silver",
+    "straps",
+    "toy",
+    "wearable",
+    "wind-up"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 600,
+   "size": [
+    0.224,
+    0.09,
+    0.118
+   ],
+   "glb": "models/GW_WindUpKey_01.glb",
+   "thumb": "thumbs/GW_WindUpKey_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Key",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Plate",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gold",
+     "hex": "#D4AF37",
+     "swap": {}
+    },
+    {
+     "name": "Silver",
+     "hex": "#A9B4BC",
+     "swap": {
+      "27": "#A9B4BC",
+      "2": "#4A525A"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#C8243A",
+     "swap": {
+      "27": "#C8243A",
+      "2": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Copper",
+     "hex": "#B06A3B",
+     "swap": {
+      "27": "#B06A3B",
+      "2": "#4A3322"
      }
     }
    ],
@@ -68401,6 +68660,1005 @@
     }
    ],
    "wear": "back"
+  },
+  {
+   "id": "GW_CherryEarrings_01",
+   "name": "Cherry earrings",
+   "type": "clothing/earrings/cherries",
+   "tags": [
+    "accessory",
+    "cherries",
+    "cute",
+    "dark",
+    "earrings",
+    "ears",
+    "fruit",
+    "fun",
+    "jewelry",
+    "new",
+    "pair",
+    "red",
+    "summer",
+    "wearable",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 772,
+   "size": [
+    0.28,
+    0.058,
+    0.039
+   ],
+   "glb": "models/GW_CherryEarrings_01.glb",
+   "thumb": "thumbs/GW_CherryEarrings_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Cherries",
+     "swatch": 123,
+     "hex": "#C8243A"
+    },
+    {
+     "part": "Stalks and leaves",
+     "swatch": 78,
+     "hex": "#3F7A3A"
+    },
+    {
+     "part": "Glints",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#C8243A",
+     "swap": {}
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "123": "#E0B83A",
+      "78": "#2F5A3A",
+      "6": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Dark",
+     "hex": "#8A2E2E",
+     "swap": {
+      "123": "#8A2E2E",
+      "78": "#8FBF3A",
+      "6": "#EFB3AC"
+     }
+    }
+   ],
+   "wear": "lobes"
+  },
+  {
+   "id": "GW_ClipEarrings_01",
+   "name": "Round clip-on earrings",
+   "type": "clothing/earrings/clip-ons",
+   "tags": [
+    "1950s",
+    "accessory",
+    "black",
+    "clip-ons",
+    "earrings",
+    "ears",
+    "enamel",
+    "gold",
+    "jewelry",
+    "new",
+    "pair",
+    "red",
+    "red-and-gold",
+    "retro",
+    "round",
+    "turquoise",
+    "wearable",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 848,
+   "size": [
+    0.263,
+    0.033,
+    0.033
+   ],
+   "glb": "models/GW_ClipEarrings_01.glb",
+   "thumb": "thumbs/GW_ClipEarrings_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Enamel",
+     "swatch": 123,
+     "hex": "#C8243A"
+    },
+    {
+     "part": "Rims",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red and gold",
+     "hex": "#C8243A",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "123": "#E6E2D6",
+      "27": "#D4AF37"
+     }
+    },
+    {
+     "name": "Turquoise",
+     "hex": "#5FA5A0",
+     "swap": {
+      "123": "#5FA5A0",
+      "27": "#D4AF37"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "123": "#1B1B1E",
+      "27": "#A9B4BC"
+     }
+    }
+   ],
+   "wear": "lobes"
+  },
+  {
+   "id": "GW_DaisyEarrings_01",
+   "name": "Daisy earrings",
+   "type": "clothing/earrings/daisies",
+   "tags": [
+    "accessory",
+    "blue",
+    "daisies",
+    "earrings",
+    "ears",
+    "enamel",
+    "flowers",
+    "jewelry",
+    "new",
+    "orange",
+    "pair",
+    "pink",
+    "summer",
+    "wearable",
+    "white",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 748,
+   "size": [
+    0.261,
+    0.035,
+    0.037
+   ],
+   "glb": "models/GW_DaisyEarrings_01.glb",
+   "thumb": "thumbs/GW_DaisyEarrings_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Petals",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Middles",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Studs",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {}
+    },
+    {
+     "name": "Pink",
+     "hex": "#D9A0A8",
+     "swap": {
+      "6": "#D9A0A8",
+      "42": "#E0B83A",
+      "27": "#D4AF37"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F6F9F",
+     "swap": {
+      "6": "#2F6F9F",
+      "42": "#E6E2D6",
+      "27": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Orange",
+     "hex": "#E8922A",
+     "swap": {
+      "6": "#E8922A",
+      "42": "#4A3322",
+      "27": "#D4AF37"
+     }
+    }
+   ],
+   "wear": "lobes"
+  },
+  {
+   "id": "GW_DiceEarrings_01",
+   "name": "Dice earrings",
+   "type": "clothing/earrings/dice",
+   "tags": [
+    "accessory",
+    "black",
+    "blue",
+    "dice",
+    "earrings",
+    "ears",
+    "fun",
+    "game",
+    "jewelry",
+    "lucky",
+    "new",
+    "pair",
+    "red",
+    "wearable",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 580,
+   "size": [
+    0.273,
+    0.047,
+    0.026
+   ],
+   "glb": "models/GW_DiceEarrings_01.glb",
+   "thumb": "thumbs/GW_DiceEarrings_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Dice",
+     "swatch": 123,
+     "hex": "#C8243A"
+    },
+    {
+     "part": "Dots",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Chains",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#C8243A",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "123": "#E6E2D6",
+      "6": "#1B1B1E",
+      "2": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F6F9F",
+     "swap": {
+      "123": "#2F6F9F",
+      "6": "#E6E2D6",
+      "2": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "123": "#1B1B1E",
+      "6": "#E6E2D6",
+      "2": "#D4AF37"
+     }
+    }
+   ],
+   "wear": "lobes"
+  },
+  {
+   "id": "GW_DropEarrings_01",
+   "name": "Gem drop earrings",
+   "type": "clothing/earrings/drops",
+   "tags": [
+    "accessory",
+    "blue",
+    "blue-and-silver",
+    "drops",
+    "earrings",
+    "ears",
+    "formal",
+    "gems",
+    "green-and-gold",
+    "jewelry",
+    "new",
+    "pair",
+    "red-and-gold",
+    "silver",
+    "stones",
+    "violet-and-silver",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 444,
+   "size": [
+    0.267,
+    0.058,
+    0.018
+   ],
+   "glb": "models/GW_DropEarrings_01.glb",
+   "thumb": "thumbs/GW_DropEarrings_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Lit facets",
+     "swatch": 71,
+     "hex": "#7FB3C8"
+    },
+    {
+     "part": "Shaded facets",
+     "swatch": 103,
+     "hex": "#2F6F9F"
+    },
+    {
+     "part": "Settings",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Top stones",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue and silver",
+     "hex": "#7FB3C8",
+     "swap": {}
+    },
+    {
+     "name": "Green and gold",
+     "hex": "#8FBF3A",
+     "swap": {
+      "71": "#8FBF3A",
+      "103": "#2F5A3A",
+      "2": "#D4AF37",
+      "6": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Red and gold",
+     "hex": "#9A3A38",
+     "swap": {
+      "71": "#9A3A38",
+      "103": "#8A2E2E",
+      "2": "#D4AF37",
+      "6": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Violet and silver",
+     "hex": "#6E4FA0",
+     "swap": {
+      "71": "#6E4FA0",
+      "103": "#2B3A55",
+      "2": "#A9B4BC",
+      "6": "#E6E2D6"
+     }
+    }
+   ],
+   "wear": "lobes"
+  },
+  {
+   "id": "GW_FeatherEarrings_01",
+   "name": "Feather earrings",
+   "type": "clothing/earrings/feathers",
+   "tags": [
+    "accessory",
+    "bead",
+    "boho",
+    "brown",
+    "earrings",
+    "ears",
+    "feathers",
+    "festival",
+    "jewelry",
+    "new",
+    "pair",
+    "sunset",
+    "teal",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 644,
+   "size": [
+    0.264,
+    0.098,
+    0.026
+   ],
+   "glb": "models/GW_FeatherEarrings_01.glb",
+   "thumb": "thumbs/GW_FeatherEarrings_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Long feathers",
+     "swatch": 89,
+     "hex": "#5FA5A0"
+    },
+    {
+     "part": "Short feathers",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Long tips",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    },
+    {
+     "part": "Beads",
+     "swatch": 123,
+     "hex": "#C8243A"
+    },
+    {
+     "part": "Quills",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {}
+    },
+    {
+     "name": "Brown",
+     "hex": "#9A5530",
+     "swap": {
+      "89": "#9A5530",
+      "6": "#E9DCC0",
+      "20": "#4A3322",
+      "123": "#5FA5A0",
+      "2": "#D4AF37"
+     }
+    },
+    {
+     "name": "Sunset",
+     "hex": "#E8922A",
+     "swap": {
+      "89": "#E8922A",
+      "6": "#E0B83A",
+      "20": "#8A2E2E",
+      "123": "#6E4FA0",
+      "2": "#D4AF37"
+     }
+    }
+   ],
+   "wear": "lobes"
+  },
+  {
+   "id": "GW_HoopEarrings_01",
+   "name": "Hoop earrings",
+   "type": "clothing/earrings/hoops",
+   "tags": [
+    "accessory",
+    "black",
+    "classic",
+    "copper",
+    "earrings",
+    "ears",
+    "gold",
+    "hoops",
+    "jewelry",
+    "new",
+    "pair",
+    "round",
+    "silver",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 612,
+   "size": [
+    0.262,
+    0.061,
+    0.059
+   ],
+   "glb": "models/GW_HoopEarrings_01.glb",
+   "thumb": "thumbs/GW_HoopEarrings_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Hoops",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Studs",
+     "swatch": 34,
+     "hex": "#D9A441"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gold",
+     "hex": "#D4AF37",
+     "swap": {}
+    },
+    {
+     "name": "Silver",
+     "hex": "#A9B4BC",
+     "swap": {
+      "27": "#A9B4BC",
+      "34": "#8A8D91"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "27": "#1B1B1E",
+      "34": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Copper",
+     "hex": "#B06A3B",
+     "swap": {
+      "27": "#B06A3B",
+      "34": "#D4AF37"
+     }
+    }
+   ],
+   "wear": "lobes"
+  },
+  {
+   "id": "GW_LightEarrings_01",
+   "name": "Light bar earrings",
+   "type": "clothing/earrings/light-bars",
+   "tags": [
+    "accessory",
+    "cyan",
+    "cyberpunk",
+    "earrings",
+    "ears",
+    "future",
+    "glow",
+    "green",
+    "jewelry",
+    "light",
+    "neon",
+    "new",
+    "pair",
+    "purple",
+    "red",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 444,
+   "size": [
+    0.26,
+    0.072,
+    0.016
+   ],
+   "glb": "models/GW_LightEarrings_01.glb",
+   "thumb": "thumbs/GW_LightEarrings_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Bars",
+     "swatch": 14,
+     "hex": "#6FE8E0"
+    },
+    {
+     "part": "Frames",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Stud lights",
+     "swatch": 152,
+     "hex": "#B98CFF"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Cyan",
+     "hex": "#6FE8E0",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#5DF28A",
+     "swap": {
+      "14": "#5DF28A",
+      "3": "#1B1B1E",
+      "152": "#E6FFFB"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#FF4B3E",
+     "swap": {
+      "14": "#FF4B3E",
+      "3": "#4A525A",
+      "152": "#FFB938"
+     }
+    },
+    {
+     "name": "Purple",
+     "hex": "#B98CFF",
+     "swap": {
+      "14": "#B98CFF",
+      "3": "#E6E2D6",
+      "152": "#6FE8E0"
+     }
+    }
+   ],
+   "wear": "lobes"
+  },
+  {
+   "id": "GW_StarEarrings_01",
+   "name": "Star earrings",
+   "type": "clothing/earrings/stars",
+   "tags": [
+    "accessory",
+    "blue-and-gold",
+    "chain",
+    "earrings",
+    "ears",
+    "jewelry",
+    "new",
+    "night",
+    "pair",
+    "pink-and-gold",
+    "silver",
+    "stars",
+    "wearable",
+    "yellow",
+    "yellow-and-silver"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 652,
+   "size": [
+    0.267,
+    0.064,
+    0.027
+   ],
+   "glb": "models/GW_StarEarrings_01.glb",
+   "thumb": "thumbs/GW_StarEarrings_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Large stars",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Chains",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Yellow and silver",
+     "hex": "#E0B83A",
+     "swap": {}
+    },
+    {
+     "name": "Silver",
+     "hex": "#E6E2D6",
+     "swap": {
+      "42": "#E6E2D6",
+      "2": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Pink and gold",
+     "hex": "#D9A0A8",
+     "swap": {
+      "42": "#D9A0A8",
+      "2": "#D4AF37"
+     }
+    },
+    {
+     "name": "Blue and gold",
+     "hex": "#2F6F9F",
+     "swap": {
+      "42": "#2F6F9F",
+      "2": "#D4AF37"
+     }
+    }
+   ],
+   "wear": "lobes"
+  },
+  {
+   "id": "GW_PearlEarrings_01",
+   "name": "Pearl earrings",
+   "type": "clothing/earrings/studs",
+   "tags": [
+    "accessory",
+    "black-pearls",
+    "classic",
+    "earrings",
+    "ears",
+    "formal",
+    "gold",
+    "jewelry",
+    "new",
+    "pair",
+    "pearls",
+    "pink-pearls",
+    "studs",
+    "wearable",
+    "white",
+    "white-pearls"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 404,
+   "size": [
+    0.278,
+    0.018,
+    0.019
+   ],
+   "glb": "models/GW_PearlEarrings_01.glb",
+   "thumb": "thumbs/GW_PearlEarrings_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Pearls",
+     "swatch": 59,
+     "hex": "#EDEDE8"
+    },
+    {
+     "part": "Cups",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White pearls",
+     "hex": "#EDEDE8",
+     "swap": {}
+    },
+    {
+     "name": "Pink pearls",
+     "hex": "#EFB3AC",
+     "swap": {
+      "59": "#EFB3AC",
+      "27": "#D4AF37"
+     }
+    },
+    {
+     "name": "Black pearls",
+     "hex": "#5A5F66",
+     "swap": {
+      "59": "#5A5F66",
+      "27": "#A9B4BC"
+     }
+    }
+   ],
+   "wear": "lobes"
+  },
+  {
+   "id": "GW_SunMoonEarrings_01",
+   "name": "Sun and moon earrings",
+   "type": "clothing/earrings/sun-moon",
+   "tags": [
+    "accessory",
+    "blue",
+    "celestial",
+    "copper",
+    "earrings",
+    "ears",
+    "gold",
+    "gold-and-silver",
+    "jewelry",
+    "moon",
+    "new",
+    "odd",
+    "pair",
+    "silver",
+    "star",
+    "sun",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 648,
+   "size": [
+    0.269,
+    0.058,
+    0.029
+   ],
+   "glb": "models/GW_SunMoonEarrings_01.glb",
+   "thumb": "thumbs/GW_SunMoonEarrings_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Sun and star",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Chains",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Moon",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gold and silver",
+     "hex": "#E0B83A",
+     "swap": {}
+    },
+    {
+     "name": "Copper",
+     "hex": "#E8922A",
+     "swap": {
+      "42": "#E8922A",
+      "27": "#B06A3B",
+      "2": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#7FB3C8",
+     "swap": {
+      "42": "#7FB3C8",
+      "27": "#A9B4BC",
+      "2": "#2F6F9F"
+     }
+    }
+   ],
+   "wear": "lobes"
+  },
+  {
+   "id": "GW_TasselEarrings_01",
+   "name": "Tassel earrings",
+   "type": "clothing/earrings/tassels",
+   "tags": [
+    "accessory",
+    "blue",
+    "earrings",
+    "ears",
+    "gold",
+    "green",
+    "jewelry",
+    "new",
+    "pair",
+    "party",
+    "pink",
+    "silk",
+    "tassels",
+    "wearable",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 588,
+   "size": [
+    0.265,
+    0.07,
+    0.02
+   ],
+   "glb": "models/GW_TasselEarrings_01.glb",
+   "thumb": "thumbs/GW_TasselEarrings_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Tassels",
+     "swatch": 66,
+     "hex": "#D9A0A8"
+    },
+    {
+     "part": "Caps",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Pink",
+     "hex": "#D9A0A8",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#2F5A3A",
+     "swap": {
+      "66": "#2F5A3A",
+      "27": "#D4AF37"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F6F9F",
+     "swap": {
+      "66": "#2F6F9F",
+      "27": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "66": "#E0B83A",
+      "27": "#D4AF37"
+     }
+    }
+   ],
+   "wear": "lobes"
   },
   {
    "id": "GW_Disguise_01",
@@ -72100,6 +73358,90 @@
    "wear": "ears"
   },
   {
+   "id": "GW_Fascinator_01",
+   "name": "Cocktail hat with a net",
+   "type": "clothing/headwear/fascinator",
+   "tags": [
+    "1950s",
+    "accessory",
+    "black",
+    "cocktail",
+    "ears",
+    "fascinator",
+    "feather",
+    "formal",
+    "hat",
+    "head",
+    "headwear",
+    "ivory",
+    "net",
+    "new",
+    "party",
+    "teal",
+    "wearable",
+    "wedding",
+    "wine",
+    "wine-red"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 628,
+   "size": [
+    0.278,
+    0.303,
+    0.251
+   ],
+   "glb": "models/GW_Fascinator_01.glb",
+   "thumb": "thumbs/GW_Fascinator_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Hat and feather",
+     "swatch": 64,
+     "hex": "#9A3A38"
+    },
+    {
+     "part": "Net and ribbon",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Wine red",
+     "hex": "#9A3A38",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#2E2E32",
+     "swap": {
+      "64": "#2E2E32",
+      "7": "#C8243A"
+     }
+    },
+    {
+     "name": "Ivory",
+     "hex": "#E9DCC0",
+     "swap": {
+      "64": "#E9DCC0",
+      "7": "#D4AF37"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "64": "#5FA5A0",
+      "7": "#2B3A55"
+     }
+    }
+   ],
+   "wear": "top"
+  },
+  {
    "id": "GW_Fedora_01",
    "name": "Fedora",
    "type": "clothing/headwear/fedora",
@@ -72565,6 +73907,190 @@
      "swap": {
       "123": "#7FB3C8",
       "74": "#2F6F9F"
+     }
+    }
+   ],
+   "wear": "top"
+  },
+  {
+   "id": "GW_ButterflyClips_01",
+   "name": "Butterfly hair clips",
+   "type": "clothing/headwear/hair-clips",
+   "tags": [
+    "accessory",
+    "black-and-gold",
+    "blue",
+    "butterfly",
+    "clips",
+    "cute",
+    "ears",
+    "hair",
+    "head",
+    "headwear",
+    "new",
+    "nineties",
+    "party",
+    "violet",
+    "violet-and-blue",
+    "wearable",
+    "yellow-and-green"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 616,
+   "size": [
+    0.287,
+    0.085,
+    0.066
+   ],
+   "glb": "models/GW_ButterflyClips_01.glb",
+   "thumb": "thumbs/GW_ButterflyClips_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "First wings",
+     "swatch": 81,
+     "hex": "#6E4FA0"
+    },
+    {
+     "part": "Second wings",
+     "swatch": 71,
+     "hex": "#7FB3C8"
+    },
+    {
+     "part": "Lower wings",
+     "swatch": 16,
+     "hex": "#EFB3AC"
+    },
+    {
+     "part": "Clips",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Violet and blue",
+     "hex": "#6E4FA0",
+     "swap": {}
+    },
+    {
+     "name": "Yellow and green",
+     "hex": "#E0B83A",
+     "swap": {
+      "81": "#E0B83A",
+      "71": "#8FBF3A",
+      "16": "#E6E2D6",
+      "2": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Black and gold",
+     "hex": "#1B1B1E",
+     "swap": {
+      "81": "#1B1B1E",
+      "71": "#D4AF37",
+      "16": "#E6E2D6",
+      "2": "#A9B4BC"
+     }
+    }
+   ],
+   "wear": "top"
+  },
+  {
+   "id": "GW_HairFlower_01",
+   "name": "Flower in the hair",
+   "type": "clothing/headwear/hair-flower",
+   "tags": [
+    "accessory",
+    "beach",
+    "clip",
+    "ears",
+    "flower",
+    "hair",
+    "head",
+    "headwear",
+    "hibiscus",
+    "new",
+    "orange",
+    "party",
+    "pink",
+    "summer",
+    "wearable",
+    "white",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 604,
+   "size": [
+    0.079,
+    0.131,
+    0.113
+   ],
+   "glb": "models/GW_HairFlower_01.glb",
+   "thumb": "thumbs/GW_HairFlower_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Petals",
+     "swatch": 66,
+     "hex": "#D9A0A8"
+    },
+    {
+     "part": "Throat",
+     "swatch": 64,
+     "hex": "#9A3A38"
+    },
+    {
+     "part": "Pollen",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 78,
+     "hex": "#3F7A3A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Pink",
+     "hex": "#D9A0A8",
+     "swap": {}
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "66": "#E0B83A",
+      "64": "#C8243A",
+      "42": "#E9DCC0",
+      "78": "#3F7A3A"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "66": "#E6E2D6",
+      "64": "#D9A0A8",
+      "42": "#E0B83A",
+      "78": "#2F5A3A"
+     }
+    },
+    {
+     "name": "Orange",
+     "hex": "#E8922A",
+     "swap": {
+      "66": "#E8922A",
+      "64": "#8A2E2E",
+      "42": "#E0B83A",
+      "78": "#2F5A3A"
      }
     }
    ],
@@ -76922,6 +78448,95 @@
    "wear": "neck"
   },
   {
+   "id": "GW_Ruff_01",
+   "name": "Ruff collar",
+   "type": "clothing/neckwear/ruff",
+   "tags": [
+    "accessory",
+    "black",
+    "blue",
+    "clothing",
+    "clown",
+    "collar",
+    "costume",
+    "folds",
+    "history",
+    "neck",
+    "new",
+    "party",
+    "ruff",
+    "starched",
+    "theater",
+    "wearable",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 888,
+   "size": [
+    0.287,
+    0.055,
+    0.276
+   ],
+   "glb": "models/GW_Ruff_01.glb",
+   "thumb": "thumbs/GW_Ruff_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Folds",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Undersides",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    },
+    {
+     "part": "Collar",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "6": "#1B1B1E",
+      "33": "#4A525A",
+      "27": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#7FB3C8",
+     "swap": {
+      "6": "#7FB3C8",
+      "33": "#E6E2D6",
+      "27": "#2B3A55"
+     }
+    },
+    {
+     "name": "Clown",
+     "hex": "#E0B83A",
+     "swap": {
+      "6": "#E0B83A",
+      "33": "#C8243A",
+      "27": "#2F6F9F"
+     }
+    }
+   ],
+   "wear": "neck"
+  },
+  {
    "id": "GW_Scarf_01",
    "name": "Striped scarf",
    "type": "clothing/neckwear/scarf",
@@ -77300,6 +78915,222 @@
     }
    ],
    "wear": "hang"
+  },
+  {
+   "id": "GW_CarrotNose_01",
+   "name": "Carrot nose",
+   "type": "clothing/noses/carrot",
+   "tags": [
+    "accessory",
+    "carrot",
+    "costume",
+    "face",
+    "funny",
+    "new",
+    "nose",
+    "orange",
+    "party",
+    "purple-carrot",
+    "snowman",
+    "wearable",
+    "white-carrot",
+    "winter"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 172,
+   "size": [
+    0.047,
+    0.047,
+    0.108
+   ],
+   "glb": "models/GW_CarrotNose_01.glb",
+   "thumb": "thumbs/GW_CarrotNose_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Carrot",
+     "swatch": 100,
+     "hex": "#E8922A"
+    },
+    {
+     "part": "Lines",
+     "swatch": 4,
+     "hex": "#9A5A3A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Orange",
+     "hex": "#E8922A",
+     "swap": {}
+    },
+    {
+     "name": "Purple carrot",
+     "hex": "#6E4FA0",
+     "swap": {
+      "100": "#6E4FA0",
+      "4": "#2B3A55"
+     }
+    },
+    {
+     "name": "White carrot",
+     "hex": "#E9DCC0",
+     "swap": {
+      "100": "#E9DCC0",
+      "4": "#A9784A"
+     }
+    }
+   ],
+   "wear": "face"
+  },
+  {
+   "id": "GW_DuckBill_01",
+   "name": "Duck bill",
+   "type": "clothing/noses/duck-bill",
+   "tags": [
+    "accessory",
+    "beak",
+    "bill",
+    "black",
+    "costume",
+    "duck",
+    "face",
+    "funny",
+    "new",
+    "nose",
+    "orange",
+    "party",
+    "wearable",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 224,
+   "size": [
+    0.082,
+    0.072,
+    0.11
+   ],
+   "glb": "models/GW_DuckBill_01.glb",
+   "thumb": "thumbs/GW_DuckBill_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Upper bill",
+     "swatch": 100,
+     "hex": "#E8922A"
+    },
+    {
+     "part": "Lower bill",
+     "swatch": 34,
+     "hex": "#D9A441"
+    },
+    {
+     "part": "Nostrils",
+     "swatch": 36,
+     "hex": "#4A3322"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Orange",
+     "hex": "#E8922A",
+     "swap": {}
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "100": "#E0B83A",
+      "34": "#E8922A",
+      "36": "#4A3322"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#4A525A",
+     "swap": {
+      "100": "#4A525A",
+      "34": "#1B1B1E",
+      "36": "#2E2E32"
+     }
+    }
+   ],
+   "wear": "face"
+  },
+  {
+   "id": "GW_PigSnout_01",
+   "name": "Pig snout",
+   "type": "clothing/noses/pig-snout",
+   "tags": [
+    "accessory",
+    "black",
+    "brown",
+    "costume",
+    "face",
+    "funny",
+    "new",
+    "nose",
+    "party",
+    "pig",
+    "pink",
+    "snout",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 152,
+   "size": [
+    0.066,
+    0.058,
+    0.059
+   ],
+   "glb": "models/GW_PigSnout_01.glb",
+   "thumb": "thumbs/GW_PigSnout_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Snout",
+     "swatch": 16,
+     "hex": "#EFB3AC"
+    },
+    {
+     "part": "Nostrils",
+     "swatch": 64,
+     "hex": "#9A3A38"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Pink",
+     "hex": "#EFB3AC",
+     "swap": {}
+    },
+    {
+     "name": "Brown",
+     "hex": "#9A5530",
+     "swap": {
+      "16": "#9A5530",
+      "64": "#4A3322"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#4A525A",
+     "swap": {
+      "16": "#4A525A",
+      "64": "#1B1B1E"
+     }
+    }
+   ],
+   "wear": "face"
   },
   {
    "id": "GW_HoloBadge_01",
@@ -83151,6 +84982,104 @@
       "100": "#D9A0A8",
       "52": "#6E4FA0",
       "7": "#E6E2D6"
+     }
+    }
+   ],
+   "wear": "wrist"
+  },
+  {
+   "id": "GW_Corsage_01",
+   "name": "Wrist corsage",
+   "type": "clothing/wrist/corsage",
+   "tags": [
+    "accessory",
+    "blue",
+    "corsage",
+    "flower",
+    "formal",
+    "new",
+    "party",
+    "pink",
+    "prom",
+    "red",
+    "ribbon",
+    "rose",
+    "wearable",
+    "wedding",
+    "white",
+    "white-and-blue",
+    "wrist",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 988,
+   "size": [
+    0.058,
+    0.114,
+    0.096
+   ],
+   "glb": "models/GW_Corsage_01.glb",
+   "thumb": "thumbs/GW_Corsage_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Outer petals",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Inner petals",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    },
+    {
+     "part": "Ribbon",
+     "swatch": 71,
+     "hex": "#7FB3C8"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 78,
+     "hex": "#3F7A3A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White and blue",
+     "hex": "#E6E2D6",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#C8243A",
+     "swap": {
+      "6": "#C8243A",
+      "33": "#8A2E2E",
+      "71": "#E6E2D6",
+      "78": "#2F5A3A"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#D9A0A8",
+     "swap": {
+      "6": "#D9A0A8",
+      "33": "#EFB3AC",
+      "71": "#D4AF37",
+      "78": "#2F5A3A"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "6": "#E0B83A",
+      "33": "#E8922A",
+      "71": "#2F6F9F",
+      "78": "#3F7A3A"
      }
     }
    ],
