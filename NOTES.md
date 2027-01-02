@@ -1301,6 +1301,18 @@ Eighteen plain buildings to stand between the known ones (`art/scripts/neighbour
 
 New in `landmark_kit.py`: `shop_floor` (shop windows with street doors between them) and `back_door`. The treads of the two station stairs lie flat on the pavement and get darker, because nothing can go below the ground a model stands on. Checked with `tests/test_city_buildings.py` and `tests/test_streets_abroad.py` and looked at from the street, back, close and above in three.js. **Not checked:** in the game, at night, FBX.
 
+## Street music, squares and river banks (2027-01-02)
+
+Seventeen far pieces asked for by the game Next Cube Over (`art/scripts/street_music.py`, `city_squares.py`, `tools/catalog_squares.py`, briefs `docs/assets/briefs/street-music.md` and `city-squares.md`, `tests/test_squares.py`); the site goes to 2,870. The musicians are the game's own people, who stand, so beside the small drum kit there is a set of drums to stand at. The book stall's origin is on top of the wall it sits on; the pier's back edge is the quay wall, 6 m above the water. What every far set keeps to (sizes as in its brief, light, on the ground, closed, no flicker, nothing loose) is now in `tests/far_set.py`, to mix into a set's own tests. **Not checked:** in the game, at night, FBX.
+
+## A city park and its trees (2027-01-02)
+
+Twenty far pieces for a park outside an office window (`art/scripts/park_play.py`, `park_sights.py`, `park_trees.py` with `park_kit.py`, `tools/catalog_park.py`, brief `docs/assets/briefs/park.md`); the site goes to 2,853. Most have at most 900 triangles; the ones with a fence or many thin parts have more. The carousel's part `Platform` turns; nothing else moves, and nobody is on them. Trees wear their season as a paint: `tests/test_paints.py` wants every color of an `NT_` model in its paints, so each tree lists its leaves, shade and trunk. `boat_kit.hull` with a rail and much flare lets the inner wall come through the outer one near the deck, so the rowing boat has a hull of its own. **Not checked:** in the game, at night, FBX.
+
+## A parade, a film crew, a festival, a race, fireworks (2027-01-02)
+
+Eleven far pieces for rare events outside an office window (`art/scripts/street_events.py`, `tools/catalog_events.py`, brief `docs/assets/briefs/street-events.md`), at most 700 triangles each; the site goes to 2,833. Nobody is on or beside them: a game puts its own people at the whale's lines, the drums and the chairs. Nothing moves and nothing is launched; fireworks in the sky are for the game to draw. Checked with `tests/test_street_events.py` and looked at from the front, back and above in three.js. **Not checked:** in the game, at night, FBX.
+
 ## A 1950s office: 14 things and 11 to wear (2027-01-02)
 
 Asked for by the office game, whose floors can be in the style of the 1950s. `desk_fifties.py` (group `desk_fifties`, `tools/catalog_things.py`, brief `docs/assets/briefs/fifties-things.md`): typewriter, rotary card file, adding machine, tape recorder, pen and ink, blotter, alarm clock, coffee pot, press camera, handbag, hatbox, record, milkshake and a sunburst wall clock. `worn_fifties.py` (group `worn_fifties`, `tools/catalog_worn.py`, brief `worn.md`, "The 1950s"): three hats, a hair scarf, two pairs of glasses, a silk scarf, a bolo tie, a carnation, pens in a pocket and a charm bracelet. The site goes to 2,424. `catalog_things.py` is meant to take more sets like this one.
@@ -1335,6 +1347,10 @@ The fourth set in `catalog_things.py`: `desk_everyday.py` (brief `docs/assets/br
 
 The fifth set in `catalog_things.py`: `desk_explorer.py` (brief `docs/assets/briefs/explorer-things.md`) and `worn_explorer.py` (brief `worn.md`, "Explorer"); the anchor and the snowshoe both use are in `explorer_shapes.py`. The site goes to 2,796. **Not checked:** FBX, another engine, the trunk's lid in an engine.
 
+## World food and jewelry: 23 things and 21 to wear (2027-01-02)
+
+The sixth set in `catalog_things.py`: `desk_world.py` (brief `docs/assets/briefs/world-food.md`), and `worn_jewelry.py` (brief `worn.md`, "Jewelry and watches"). The site goes to 2,915. Pendants and brooches are made a quarter larger than life, or nobody sees them. **Not checked:** FBX, another engine; nobody from the countries the dishes come from has looked at them.
+
 ## Things for a cat or a dog (2027-01-02)
 
 Seven models (`art/scripts/pet_things.py`, `tools/catalog_pet_things.py`, brief `docs/assets/briefs/pet-things.md`, `tests/test_pet_things.py`), asked for by the game Next Cube Over, whose pets lie down by their owner's chair; the site goes to 2,704. New types `decor/pet/bed` and `decor/pet/supplies`. The test holds how high a pet lies in each bed, because the game puts it there.
@@ -1342,3 +1358,5 @@ Seven models (`art/scripts/pet_things.py`, `tools/catalog_pet_things.py`, brief 
 ## A rabbit and a macaw (2027-01-02)
 
 Two rigged pets (`art/scripts/companion_pets.py`, `tools/catalog_companions.py`, brief `docs/assets/briefs/companion-pets.md`, `tests/test_companion_pets.py`), asked for by Next Cube Over as pets that follow their owner; the site goes to 2,706. They use the aliens' rig (`alien_rig.py`, which can now key a clip that does not loop), not the quadrupeds' or the birds': the clips are worked out by maths and come with the ground speeds in `art/data/gaits.json`. `Fly` lifts the macaw 0.95 m by itself, so a game only has to play it. Not done: a perch, a folded-wing hop between the floor and the air.
+
+A tortoise joined them the same day (2,871 with what came in meanwhile). A real one walks at 0.15 m/s, which no owner waits for, so it lies on a skateboard: `Walk` paddles with its feet on the floor, `Roll` goes at 2.2 m/s with the feet up. Its wheels turn with the ground in `Walk`; in `Roll` they turn slower than the ground goes, 27 degrees a key, because a faster wheel seems to go backwards. The head goes in under the front of the shell, whose rim is arched there.

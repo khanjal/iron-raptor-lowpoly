@@ -24,7 +24,8 @@ MARKS = {"GO_Typewriter_01": ("black",), "GO_AddingMachine_01": ("enamel_white",
          "GD_SpacePorthole_01": ("terracotta", "cream", "fabric_grey"), "FD_NoodleBowl_01": ("pink",), "FD_GlowDrink_01": ("cream",),
          "GD_FoamFinger_01": ("paint_white",), "GD_Ukulele_01": ("linen",), "GD_Ukulele_02": ("linen",), "GD_DominoLine_01": ("cream", "black"), "GD_DeskHoop_01": ("berry_red",), "GD_ChessSet_01": ("leather_brown",),
          "GO_TissueBox_01": ("navy",), "GD_YogaMat_01": ("navy",), "GO_FolderStack_01": ("grey_suit",), "GO_EReader_01": ("cream",), "GO_TabletStand_01": ("trailer_teal", "berry_red"), "GD_GroceryBag_01": ("apple_green",),
-         "GD_FieldJournal_01": ("pine", "tile_blue"), "GO_RadioSet_01": ("cream",), "GD_Sextant_01": ("dark_brown",), "GD_MoonRock_01": ("metal_dark",), "GD_HikingStaff_01": ("pine",), "GD_Barometer_01": ("paint_yellow", "navy"), "GD_TravelTrunk_01": ("berry_red", "apple_green", "food_orange")}
+         "GD_FieldJournal_01": ("pine", "tile_blue"), "GO_RadioSet_01": ("cream",), "GD_Sextant_01": ("dark_brown",), "GD_MoonRock_01": ("metal_dark",), "GD_HikingStaff_01": ("pine",), "FD_Pretzel_01": ("tile_blue",), "FD_Pancakes_01": ("crust",),
+         "GD_Barometer_01": ("paint_yellow", "navy"), "GD_TravelTrunk_01": ("berry_red", "apple_green", "food_orange")}
 PROPS = json.loads((ROOT / "art" / "data" / "interactions.json").read_text(encoding="utf-8"))["props"]
 NUMBERS = {name: number for number, (name, _) in enumerate(paints.palette_entries())}
 
