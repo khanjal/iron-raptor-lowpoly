@@ -327,6 +327,28 @@ def build_aliens(g):
     return done
 
 
+def build_companions(g):
+    """The pets that are neither a cat nor a dog (companion_pets.py), drawn and keyed with alien_rig.py."""
+    import alien_rig
+    import companion_pets
+    importlib.reload(companion_pets)
+    done = []
+    for key, aid in g["companions"].items():
+        if ONLY and key not in ONLY:
+            continue
+        common.configure(reset=True, out=str(ROOT / "out"), glb=str(MODELS), formats="glb", only={aid})
+        with SceneGuard():
+            body, clips = companion_pets.MODELS[key]()
+            _, armature, coll = alien_rig.rig(body)
+            for name, move, seconds in clips:
+                alien_rig.key_clip(body, armature, name, move, seconds * alien_rig.FPS, loop=name not in companion_pets.ONCE)
+            common.export_glb(coll, aid)
+            purge_collection(coll)
+        common.configure(reset=True)
+        done.append(aid)
+    return done
+
+
 def build_sea(g):
     """The sea life: sea_life.py builds each animal as one skinned mesh and keys its clips, the shells and corals as plain meshes; one model at a time
     under the build prefix."""
@@ -432,6 +454,6 @@ if __name__ == "__main__":
         g = catalog.BUILD[name]
         kind = g.get("kind", "static")
         with rename_glb.keeping(catalog.KEPT_OLD):
-            ids = {"static": build_static, "people": build_people, "closet": build_closets, "robots": build_robots, "animals": build_animals, "critters": build_critters, "sea": build_sea, "aliens": build_aliens, "hands": build_hands}[kind](g)
+            ids = {"static": build_static, "people": build_people, "closet": build_closets, "robots": build_robots, "animals": build_animals, "critters": build_critters, "sea": build_sea, "aliens": build_aliens, "companions": build_companions, "hands": build_hands}[kind](g)
             ids = rename_glb.rename_group(ids, catalog.SITE_IDS, kept_ids=catalog.KEPT_OLD)  # the generator's name -> the browser's id
         print("built", name, len(ids), "models")
