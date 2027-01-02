@@ -142,7 +142,7 @@ class Squares(FarSet, unittest.TestCase):
     def test_the_rider_is_over_life_size_on_a_block_of_stone(self):
         bronze = [q for q in self.at(RIDER, "fabric_brown") if q[1] > 3.25]
         self.assertTrue(3.2 < max(q[1] for q in bronze) - 3.3 < 3.6)
-        self.assertTrue(max(abs(q[2]) for q in bronze) < 2.35)
+        self.assertLess(max(abs(q[2]) for q in bronze), 2.35)
         self.assertGreater(max(q[2] for q in bronze if q[1] > 5.0), 1.5)         # the horse's head is to the front
 
 
