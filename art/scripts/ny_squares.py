@@ -1,4 +1,4 @@
-"""Buildings round Times Square and at the Flatiron corner of New York, after the real ones in outline and size, as shells for the view from a window.
+"""Buildings round Times Square and at the Flatiron corner of New York, most of them after real ones in outline and size, as shells for the view from a window.
 
 Run:  blender --python art/scripts/ny_squares.py
 Which street each front looks on, sizes, sources and parts are in docs/assets/briefs/new-york-corners.md. No real name, logo or sign text.
@@ -234,13 +234,8 @@ def flatiron_office():
     hut = Block(p, [(4.0, -6.0), (9.0, -6.0), (9.0, 20.0), (-5.0, 20.0)])
     hut.ring(wall, [(0.0, top), (0.0, 81.0)])
     hut.lid(TAR, 81.0)
-    colonnade(p, wall, (10.4, -18.4), top - 0.1, 1.9, 6.5, 8)
-    lib.lathe(p, COPPER, [(top + 6.3, 2.2), (top + 8.4, 1.7), (top + 9.8, 0.5), (top + 12.5, 0.0)], centre=(10.4, -18.4), n=8)
-    shop = Block(p, [(x - 2.2, -y - 5.5), (x + 0.1, -y - 5.5), (x + 0.1, -y + 2.5), (x - 4.2, -y + 2.5)])    # the one-storey shop at the point
-    for side in shop.sides[:2] + shop.sides[3:]:
-        dotted(side, DARK, (0.0, 3.9), columns(side, 1 if side.wide < 4 else 3, 0.86, 0.15), [(0.6, 3.2)])
-    shop.ring(DARK, [(0.0, 3.9), (0.3, 3.9), (0.3, 4.3)])
-    shop.lid(STEEL, 4.3, 0.3)
+    colonnade(p, wall, (10.4, -18.4), top - 0.1, 1.35, 5.4, 8)
+    lib.lathe(p, COPPER, [(top + 5.2, 1.6), (top + 6.9, 1.2), (top + 7.9, 0.4), (top + 10.3, 0.0)], centre=(10.4, -18.4), n=8)
     for side, u in ((body.sides[3], 26.0), (body.sides[5], 28.0)):
         doorway(side, u, 3.4, 4.5, DARK)
     return p

@@ -110,19 +110,16 @@ def terracotta_office():
 
 @piece("RoundTower")
 def round_tower():
-    """One of a pair of round river towers: fourteen floors of parking on a ramp, drawn as dark bands, thirty-six of flats with twelve rounded balconies each, a round pavilion on top."""
+    """One of a pair of round river towers: eight open floors of parking, drawn as dark bands, forty of flats with eight square bays each, like a cogwheel, a square house on top."""
     p = lib.Prop("GB_RoundTower_01")
-    decks, deck, storey, count = 14, 2.9, 3.05, 36
+    decks, deck, storey, count = 8, 2.9, 3.05, 40
     low = decks * deck + 2.6
     top = low + storey * count
     park = Block(p, [(17.4 * cos(2 * pi * k / 24), 17.4 * sin(2 * pi * k / 24)) for k in range(24)])
-    for k, side in enumerate(park.sides):                                    # the ramp climbs one deck in a turn
-        for i in range(decks):
-            z = deck * (i + k / 24) + 0.9
-            z1 = z + deck / 24
-            if z1 < low - 2.2:                                               # the last turn runs out under the roof
-                side.face(BLACK, [(0.0, z, NEAR), (side.wide, z1, NEAR), (side.wide, min(z1 + 1.75, low - 1.75), NEAR), (0.0, min(z + 1.75, low - 1.75), NEAR)])
+    for side in park.sides:
         side.wall(CONCRETE, 0.0, low - 1.6)
+        for i in range(1, decks):
+            side.quad(BLACK, (0.0, side.wide), (deck * i + 1.0, deck * i + 2.5), NEAR)
     ramp, lobby = park.sides[17], park.sides[18]                             # the two in front: the way in for cars, and the one for people
     ramp.face(BLACK, [(0.5, 0.0, NEAR), (ramp.wide - 0.5, 0.0, NEAR), (ramp.wide - 0.5, 2.4, NEAR), (0.5, 2.4, NEAR)])
     ramp.box(AMBER, (0.5, ramp.wide - 0.5), (2.4, 2.65), 0.12, -0.05)
@@ -132,19 +129,18 @@ def round_tower():
     for side in neck.sides:
         side.wall(SLATE, low - 1.6, low)
     points = []
-    for k in range(12):
-        a = 2 * pi * k / 12 - pi / 2
-        for turn, reach in ((-radians(15.0), 15.8), (-radians(8.0), 19.4), (radians(8.0), 19.4)):
+    for k in range(8):
+        a = 2 * pi * k / 8 - pi / 2
+        for turn, reach in ((-radians(15.5), 15.8), (-radians(12.6), 19.4), (radians(12.6), 19.4), (radians(15.5), 15.8)):
             points.append((reach * cos(a + turn), reach * sin(a + turn)))
     body = Block(p, points)
     body.lid(CONCRETE, low, up=False)
     for side in body.sides:
         side.wall(CONCRETE, low, top + 1.0)
-        for k in range(count):
+        for k in range(count) if side.wide > 4.0 else ():
             side.pane((0.2, side.wide - 0.2), (low + storey * k + 1.1, low + storey * (k + 1) - 0.12), NEAR)
     body.lid(ROOF, top + 1.0)
-    lib.lathe(p, SLATE, [(top + 0.9, 8.4), (top + 5.0, 8.4)], n=12)
-    lib.lathe(p, CONCRETE, [(top + 4.9, 10.6), (top + 5.9, 10.6)], n=12)
+    lib.block(p, SLATE, (-8.0, -6.0, top + 0.9), (8.0, 6.0, top + 6.0))
     return p
 
 
@@ -189,24 +185,23 @@ def tube_face(side, wall, low, top):
             side.pane((a, b), (z + 1.5, z + 2 * FLOOR - 0.2), 2 * FAR)
 
 
-BASE, CROWN, TALL = (74.0, 50.0), (46.0, 34.0), 318.0
+BASE, CROWN, TALL = (70.0, 50.0), (52.0, 38.0), 276.0
 
 
 def braces(p, steel, spot, lobby):
-    """The braces on one face of the braced tower: four tall diamonds, a bar between them, and the corner post."""
-    high = (TALL - lobby - 8.0) / 4
-    for k in range(4):
+    """The braces on one face of the braced tower: five pointed braces one over the other, a bar under each, and the corner post."""
+    high = (TALL - lobby - 8.0) / 5
+    for k in range(5):
         a = lobby + high * k
         for way in (-0.97, 0.97):
-            lib.rod(p, steel, spot(0.0, a), spot(way, a + high / 2), 0.55, n=4)
-            lib.rod(p, steel, spot(way, a + high / 2), spot(0.0, a + high), 0.55, n=4)
+            lib.rod(p, steel, spot(way, a), spot(0.0, a + high), 0.55, n=4)
         lib.rod(p, steel, spot(-0.99, a), spot(0.99, a), 0.5, n=4)
     lib.rod(p, steel, spot(-1, 0.1, 0.0), spot(-1, TALL, 0.0), 0.9, n=4)
 
 
 @piece("BracedTower")
 def braced_tower():
-    """A black tower that narrows all the way up, its steel braced by tall diamonds on every face, with one aerial on a stepped roof house."""
+    """A black tower that narrows all the way up, its steel braced by pointed braces on every face, with one aerial on a stepped roof house."""
     p = lib.Prop("GB_BracedTower_01")
     wall, steel = "metal_dark", BLACK
 

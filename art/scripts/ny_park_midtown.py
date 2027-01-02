@@ -343,7 +343,8 @@ def counting_houses():
 @piece("ArtDecoGiant")
 def art_deco_giant():
     """A giant of the 1930s, designed here for the block where the tallest tower of its time stands: a five-storey base over the whole block, two broad
-    shoulders, a shaft of unbroken stone piers with steel between them, and a round lantern under a copper dome, 372 m to the tip."""
+    shoulders, a shaft of unbroken stone piers with steel between them, and a lit top storey under a steep
+    copper roof, 371 m to the tip."""
     p = lib.Prop("GB_ArtDecoGiant_01")
     wall, metal = LIME, GREY
     w, d = 129.2, 57.0
@@ -363,24 +364,31 @@ def art_deco_giant():
             for s in SIDES:
                 for t in SIDES:
                     spire(p, wall, (s * (wide / 2 - 1.7), t * (deep / 2 - 1.7)), [(top + 0.1, 1.4), (top + 5.0, 1.4), (top + 9.0, 0.0)])
-    colonnade(p, wall, (0.0, 0.0), 306.1, 10.0, 22.0, 8, WARM, 1.7)
-    lib.lathe(p, COPPER, [(328.0, 10.8), (335.0, 9.8), (341.0, 7.4), (345.5, 3.6), (346.0, 2.2), (353.0, 1.9), (354.0, 2.7), (358.0, 0.7), (372.0, 0.0)], n=8, phase=pi / 8)
+    house = Block(p, rect(28.0, 23.0))
+    for side in house.sides:
+        side.wall(wall, 306.0, 319.0)
+        for across in columns(side, 5, 0.5, 1.4):                            # upright strips of warm light under the eaves
+            side.quad(WARM, across, (308.5, 316.5), FAR)
+    eaves, ridge = [(x * 14.9, y * 12.4) for x, y in ((-1, -1), (1, -1), (1, 1), (-1, 1))], [(x * 6.0, y * 2.0) for x, y in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+    lib.skin(p, COPPER, [[(x, y, z) for x, y in ring] for ring, z in ((eaves, 318.5), (eaves, 319.6), (ridge, 350.0))])
+    for s in SIDES:                                                          # a chimney-like pier at each end of the ridge, and a mast between them
+        spire(p, wall, (s * 5.0, 0.0), [(345.0, 1.5), (354.0, 1.5), (357.0, 0.0)])
+    spire(p, STEEL, (0.0, 0.0), [(349.8, 0.9), (358.0, 0.7), (371.0, 0.0)], 6)
     return p
 
 
-def crown_gables(p, colour, half, z, glow):
-    """Four steps of steel, each a little narrower, with a pointed gable on every face and a bright zigzag in it."""
-    for k in range(4):
-        r, low = half * (1 - 0.2 * k), z + 9.0 * k
-        eave, peak = low + 5.5, low + 5.5 + r * 1.25
-        for side in Block(p, rect(r * 2, r * 2)).sides:
-            points = [(0.0, low), (r * 2, low), (r * 2, eave), (r, peak), (0.0, eave)]
-            lib.skin(p, colour, [[side.at(a, b, 0.0) for a, b in points], [side.at(a, b, -r) for a, b in points]])
-            for drop in (r * 0.3, r * 0.75):
-                for s in SIDES:
-                    foot, tip = r + s * r * 0.86, peak - drop
-                    corner = [(foot, eave + r * 0.18 - drop), (foot, eave + r * 0.18 - drop + r * 0.2), (r, tip + r * 0.06), (r, tip - r * 0.14)][::s]
-                    side.face(glow, [(a, b, FAR) for a, b in corner])
+def steel_steps(p, colour, z, glow):
+    """A crown of four square steps of steel, each with upright strips of light; returns how high it ends."""
+    for half, tall, n in ((11.2, 11.0, 5), (8.6, 9.0, 4), (6.0, 8.0, 3), (3.4, 7.0, 2)):
+        step = Block(p, rect(half * 2, half * 2))
+        for side in step.sides:
+            side.wall(colour, z, z + tall)
+            for across in columns(side, n, 0.36, 0.5):
+                side.quad(glow, across, (z + 1.2, z + tall - 1.6), FAR)
+        step.ledge(colour, z + tall - 0.9, 0.9, 0.35)
+        step.lid(colour, z + tall)
+        z += tall
+    return z
 
 
 def dark_foot(side, n, gate=()):
@@ -400,8 +408,8 @@ def steel_gate(side, metal):
 
 @piece("ArtDecoSpire")
 def art_deco_spire():
-    """A steel-crowned tower of the 1930s, designed here for the corner where the best known one stands: white and grey brick, a crown of four steps with
-    pointed gables and bright zigzags, and a needle, 305 m."""
+    """A steel-crowned tower of the 1930s, designed here for the corner where the best known one stands: white and grey brick, a crown of four
+    square steps of steel with upright strips of light, and a short needle, 302 m."""
     p = lib.Prop("GB_ArtDecoSpire_01")
     wall, dark, metal = "enamel_white", "fabric_grey", STEEL
     foot = Block(p, rect(61.3, 56.0))
@@ -419,15 +427,12 @@ def art_deco_spire():
         striped(side, (wall, dark), (low, high), 5, even(low + 1.5, high - 2.0, 9, 0.64), share=0.46, depth=0.5, gap=FAR, edge=4.2)
     shaft.ledge(metal, 118.5, 1.2, 0.5)
     cap(shaft, metal, high + 0.9, 1.0, out=0.5)
-    for s in SIDES:
-        for t in SIDES:                                                      # a steel pinnacle on each corner
-            spire(p, metal, (s * 14.9, t * 14.9), [(high + 0.1, 1.2), (high + 5.0, 1.2), (high + 11.0, 0.0)])
     upper = Block(p, rect(25.0, 25.0))
     for side in upper.sides:
         striped(side, (wall, dark), (high, 246.0), 3, even(high + 1.5, 244.5, 1, 0.8), share=0.5, depth=0.5, gap=FAR, edge=3.0, ends=(0.5, 0.5))
     upper.lid(metal, 246.0)
-    crown_gables(p, metal, 11.9, 245.9, BRIGHT)
-    spire(p, metal, (0.0, 0.0), [(282.0, 1.3), (292.0, 0.9), (292.0, 1.5), (293.5, 1.5), (293.5, 0.6), (305.0, 0.0)])
+    high = steel_steps(p, metal, 246.0, BRIGHT)
+    spire(p, metal, (0.0, 0.0), [(high - 0.1, 1.3), (high + 9.0, 1.0), (high + 9.0, 0.5), (high + 21.0, 0.0)])
     return p
 
 

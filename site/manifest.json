@@ -16756,11 +16756,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 3616,
+   "triangles": 1246,
    "size": [
-    38.502,
-    158.9,
-    38.502
+    37.946,
+    153.8,
+    37.946
    ],
    "glb": "models/GB_RoundTower_01.glb",
    "thumb": "thumbs/GB_RoundTower_01.png",
@@ -17249,7 +17249,7 @@
   },
   {
    "id": "GB_BracedTower_01",
-   "name": "Black tower with diamond bracing",
+   "name": "Black tower with pointed bracing",
    "type": "building/chicago/tower",
    "tags": [
     "1960s",
@@ -17272,10 +17272,10 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 2506,
+   "triangles": 2266,
    "size": [
-    75.263,
-    402.7,
+    71.266,
+    360.7,
     51.269
    ],
    "glb": "models/GB_BracedTower_01.glb",
@@ -42590,7 +42590,6 @@
     "building",
     "city",
     "exterior",
-    "flatiron",
     "gray",
     "grey",
     "landmark",
@@ -42606,11 +42605,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 2558,
+   "triangles": 2520,
    "size": [
     28.758,
-    89.0,
-    59.7
+    86.8,
+    54.837
    ],
    "glb": "models/GB_FlatironOffice_01.glb",
    "thumb": "thumbs/GB_FlatironOffice_01.png",
@@ -43123,7 +43122,7 @@
   },
   {
    "id": "GB_ArtDecoGiant_01",
-   "name": "Giant stone tower with copper dome",
+   "name": "Giant stone tower with copper roof",
    "type": "building/new-york/tower",
    "tags": [
     "1930s",
@@ -43138,7 +43137,6 @@
     "midtown",
     "new",
     "new-york",
-    "observation",
     "shell",
     "skyscraper",
     "tallest",
@@ -43148,10 +43146,10 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 3158,
+   "triangles": 3002,
    "size": [
     130.0,
-    372.0,
+    371.0,
     57.8
    ],
    "glb": "models/GB_ArtDecoGiant_01.glb",
@@ -43213,7 +43211,6 @@
     "city",
     "cream",
     "exterior",
-    "gables",
     "gray",
     "grey",
     "landmark",
@@ -43222,16 +43219,16 @@
     "new-york",
     "shell",
     "skyscraper",
+    "steps",
     "tan",
-    "usa",
-    "zigzag"
+    "usa"
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 3052,
+   "triangles": 2868,
    "size": [
     61.8,
-    305.0,
+    302.0,
     57.25
    ],
    "glb": "models/GB_ArtDecoSpire_01.glb",
