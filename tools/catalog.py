@@ -2343,3 +2343,10 @@ BUILD.update(catalog_eggs.BUILD_EGGS)
 PAINTS.update(catalog_eggs.PAINTS_EGGS)
 for _id, _r in catalog_eggs.ASSETS_EGGS.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
+# ===== Holidays around the world (tools/catalog_holiday_world.py) =====================================================
+import catalog_holiday_world  # noqa: E402
+
+BUILD.update(catalog_holiday_world.BUILD_HOLIDAY_WORLD)
+for _id, _r in catalog_holiday_world.ASSETS_HOLIDAY_WORLD.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
