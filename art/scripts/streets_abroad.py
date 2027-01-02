@@ -23,13 +23,14 @@ BACKING = 0.02                                                               # h
 
 def panelled(side, rows):
     """A wall in one plane, row by row from the bottom up: ((v0, v1), colour, cells), a cell = (u0, u1, colour) in that row. A cell ends where
-    the next begins, so nothing floats and no two colours share a place; one plate behind it all shuts the hairlines between the rows."""
+    the next begins, so nothing floats and no two colours share a place (colour None: left open for a door through two rows); one plate behind it all shuts the hairlines between the rows."""
     for up, colour, cells in rows:
         at = 0.0
         for u0, u1, other in sorted(cells):
             if u0 - at > 1e-4:
                 side.quad(colour, (at, u0), up)
-            side.quad(other, (u0, u1), up)
+            if other:
+                side.quad(other, (u0, u1), up)
             at = u1
         if side.wide - at > 1e-4:
             side.quad(colour, (at, side.wide), up)
@@ -38,6 +39,12 @@ def panelled(side, rows):
 
 def painted(cells, colour=PANE):
     return [(a, b, colour) for a, b in cells]
+
+
+def leaves(side, doors, up):
+    """The glass leaves of a bus's doors, each one pane from the step to its head."""
+    for across in doors:
+        side.pane(across, up)
 
 
 def from_front(side, spans):
@@ -70,8 +77,9 @@ def paris_bus():
 
     def wall(side, windows, doors=(), blank=()):
         step = (low + 0.06, sill)
-        panelled(side, [((low, step[0]), MINT, ()), (step, MINT, painted(doors)), ((sill, head), BLACK, painted([*windows, *doors]) + painted(blank, WHITE)),
-                        ((head, high), WHITE, ())])
+        panelled(side, [((low, step[0]), MINT, ()), (step, MINT, painted(doors, None)),
+                        ((sill, head), BLACK, painted(windows) + painted(doors, None) + painted(blank, WHITE)), ((head, high), WHITE, ())])
+        leaves(side, doors, (step[0], head))
     wall(left, from_front(left, ((1.4, 2.7), (2.78, 4.08), (4.16, 5.3), (6.9, 8.1), (8.18, 9.38), (9.46, 10.6))),
          from_front(left, ((0.12, 0.66), (0.7, 1.24), (5.44, 6.06), (6.1, 6.72))), [(0.0, 1.06)])
     wall(right, bays(0.1, right.wide - 1.0, 7, 1.44), blank=[(right.wide - 1.0, right.wide)])
@@ -99,8 +107,9 @@ def double_decker():
     front, near, right, back, left, off = bus_shell(p, (2.52, 11.2, 4.39), low, high, (0.3, 0.24))
 
     def decks(side, lower, above, doors=()):
-        panelled(side, [((low, step), RED, ()), ((step, sill), RED, painted(doors)), ((sill, head), RED, painted([*lower, *doors])),
+        panelled(side, [((low, step), RED, ()), ((step, sill), RED, painted(doors, None)), ((sill, head), RED, painted(lower) + painted(doors, None)),
                         ((head, belt[0]), RED, ()), (belt, CREAM, ()), ((belt[1], upper[0]), RED, ()), (upper, RED, painted(above)), ((upper[1], high), RED, ())])
+        leaves(side, doors, (step, head))
     long = right.wide
     above = bays(0.06, long - 0.1, 7, 1.42)
     decks(right, [(1.42, 2.72), (2.84, 4.14), (6.0, 7.3), (7.42, 8.72)], above, ((0.1, 0.66), (0.7, 1.26), (4.5, 5.1), (5.14, 5.74)))
@@ -109,8 +118,8 @@ def double_decker():
         decks(side, [(0.0, side.wide)], [(0.0, side.wide)])
     w = front.wide
     panelled(front, [((low, 0.62), RED, ()), ((0.62, 0.84), RED, [(0.06, 0.42, LAMP), (w - 0.42, w - 0.06, LAMP)]), ((0.84, sill), RED, ()),
-                     ((sill, head), BLACK, painted([(0.0, w)])), ((head, 2.24), RED, ()), ((2.24, 2.68), RED, [(0.3, w - 0.3, AMBER)]), ((2.68, upper[0]), RED, ()),
-                     (upper, BLACK, painted([(0.0, w / 2 - 0.03), (w / 2 + 0.03, w)])), ((upper[1], high), RED, ())])
+                     ((sill, head), BLACK, painted([(0.03, w - 0.03)])), ((head, 2.24), RED, ()), ((2.24, 2.68), RED, [(0.3, w - 0.3, AMBER)]), ((2.68, upper[0]), RED, ()),
+                     (upper, BLACK, painted([(0.03, w / 2 - 0.03), (w / 2 + 0.03, w - 0.03)])), ((upper[1], high), RED, ())])
     w = back.wide
     panelled(back, [((low, 0.8), RED, ()), ((0.8, 1.25), RED, [(0.08, 0.26, REAR), (w - 0.26, w - 0.08, REAR)]), ((1.25, belt[0]), RED, ()), (belt, CREAM, ()),
                     ((belt[1], upper[0]), RED, ()), (upper, RED, painted([(0.3, w - 0.3)])), ((upper[1], high), RED, ())])

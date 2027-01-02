@@ -40555,7 +40555,7 @@
      "hex": "#C0392B"
     },
     {
-     "part": "Lattice B",
+     "part": "Lattice B and buildings",
      "swatch": 68,
      "hex": "#F2F2EE"
     }
@@ -218116,7 +218116,7 @@
   {
    "id": "GR_PillarBoxFar_01",
    "name": "Pillar box, distant",
-   "type": "street/furniture/mailbox",
+   "type": "street/furniture/mail-box",
    "tags": [
     "background",
     "blue",
@@ -230188,7 +230188,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 436,
+   "triangles": 428,
    "size": [
     2.61,
     3.18,

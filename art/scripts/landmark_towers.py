@@ -169,7 +169,7 @@ def gothic_clock_tower():
     for s, t in CORNERS:                                                     # a pier up each corner, from the ground to the eave
         lib.block(p, STONE, (min(s * 5.0, s * 6.35), min(t * 5.0, t * 6.35), 0.0), (max(s * 5.0, s * 6.35), max(t * 5.0, t * 6.35), clock + 0.5))
     block.ledge("tan_uniform", 4.0, 0.6, 0.5)
-    block.ledge("tan_uniform", 26.4, 0.5, 0.42)
+    block.ledge("tan_uniform", 30.45, 0.5, 0.42)
     stage = Block(p, rect(13.6, 13.6))                                       # the clock stage stands out all round
     stage.ring(STONE, [(-0.9, clock - 1.6), (0.0, clock)])
     for side in stage.sides:

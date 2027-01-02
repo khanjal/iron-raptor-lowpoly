@@ -25,7 +25,7 @@ Front +Z (glTF), origin on the ground in the middle, one mesh, nothing moves. Th
 
 | Id | Width x height x length (m) | Triangles | Parts |
 |---|---|---|---|
-| GV_ParisBusFar_01 | 2.61 x 3.18 x 12.09 | 436 | white over pale green; two double doors, seven windows on the other side, lit board, roof unit, mirrors |
+| GV_ParisBusFar_01 | 2.61 x 3.18 x 12.09 | 428 | white over pale green; two double doors, seven windows on the other side, lit board, roof unit, mirrors |
 | GV_DoubleDeckerFar_01 | 2.58 x 4.39 x 11.29 | 496 | red, cream line between the decks; two double doors, blank panel at the stairs, lit board, mirrors |
 | GV_BlackCabFar_01 | 2.20 x 1.98 x 4.90 | 476 | body, tall cabin, bright grille, round lamps, lit roof sign, mirrors, bumpers |
 | GV_TaxiTokyoFar_01 | 1.72 x 1.82 x 4.37 | 436 | deep blue; tall cabin, mirrors on the front wings, lit roof sign |

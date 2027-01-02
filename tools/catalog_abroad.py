@@ -25,7 +25,7 @@ STREETS = {
     "GR_NewsKioskFar_01": _far("News kiosk", "street/furniture/kiosk", PARIS, "newspaper magazines stand green shop"),
     "GR_PosterColumnFar_01": _far("Poster column", "street/furniture/poster-column", PARIS, "advertising theater green"),
     "GR_StreetLamp_ParisFar_01": _far("Street lamp, cast iron", "street/lights/lamp-post", PARIS, "lantern light"),
-    "GR_PillarBoxFar_01": _far("Pillar box", "street/furniture/mailbox", LONDON, "post letters red mail"),
+    "GR_PillarBoxFar_01": _far("Pillar box", "street/furniture/mail-box", LONDON, "post letters red mail"),
     "RS_PhoneBoxRedFar_01": _far("Red phone box", "roadside/phones/booth", LONDON, "telephone kiosk"),
     "GR_VendingMachinesFar_01": _far("Two drink machines", "street/furniture/vending-machine", TOKYO, "vending soda lit"),
     "GR_UtilityPoleFar_01": _far("Concrete utility pole", "street/utilities/utility-pole", TOKYO, "electric power transformer lamp"),
@@ -63,5 +63,5 @@ PAINTS_ABROAD = {
     "GR_UtilityPoleFar_01": _paint("Concrete", {"Pole": "concrete"}, Wood="bark"),
     "GB_IronTower_01": _paint("Brown", {STEEL: BROWN}, Gray="metal_dark", Gold="gold"),
     "GB_GothicClockTower_01": _paint("Cream stone", {"Shaft": "stucco"}, Gray="office_grey", Brick="brick"),
-    "GB_RedLatticeTower_01": _paint("Red and white", {"Lattice A": RED, "Lattice B": WHITE}, Orange="basket_orange", Blue="truck_blue"),
+    "GB_RedLatticeTower_01": _paint("Red and white", {"Lattice A": RED, "Lattice B and buildings": WHITE}, Orange="basket_orange", Blue="truck_blue"),
 }

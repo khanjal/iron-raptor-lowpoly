@@ -4,6 +4,7 @@ buses' doors on the side their city gets on from, and no holes, flicker or loose
 import json
 import re
 import unittest
+from collections import Counter
 from math import pi
 
 from tests import touching
@@ -18,7 +19,9 @@ ROW = re.compile(r"^\| (\w+_01) \| ([\d.]+) x ([\d.]+) x ([\d.]+) \| ([\d,]+) \|
 STREET_MOST, TOWER_MOST = 500, 2500
 PARIS_BUS, LONDON_BUS = "GV_ParisBusFar_01", "GV_DoubleDeckerFar_01"
 CLOCK, MACHINES, KIOSK, BOX = "GB_GothicClockTower_01", "GR_VendingMachinesFar_01", "GR_NewsKioskFar_01", "RS_PhoneBoxRedFar_01"
+GLAZED = {PARIS_BUS, LONDON_BUS, CLOCK, "GB_RedLatticeTower_01"}
 LAMP, REAR, BRIGHT = (SWATCHES.index(name) for name in ("glow_warm", "glow_red", "glow_white"))
+OFF = {KIOSK: 0.2, "GR_UtilityPoleFar_01": 0.7}                       # m: a counter and a lamp's arm reach out at the front
 BACKS, MARK = 0.0015, 0.03
 CLOSE = {"GB_IronTower_01": 0.1, "GB_RedLatticeTower_01": 0.1, CLOCK: 0.2}     # m: surfaces no further apart touch, on a tower a hundred metres high
 
@@ -57,9 +60,9 @@ class StreetsAbroad(unittest.TestCase):
         def check(aid, tris):
             self.assertLessEqual(len(tris), TOWER_MOST if aid in catalog.TOWERS else STREET_MOST)
             self.assertAlmostEqual(span(tris, 1)[0], 0.0, delta=0.002)
-            if not aid.startswith("GR_"):
-                low, high = span(tris, 0)
-                self.assertAlmostEqual(low + high, 0.0, delta=0.02)
+            for axis in (0, 2):
+                low, high = span(tris, axis)
+                self.assertLess(abs(low + high) / 2, OFF.get(aid, 0.05))
         self.each(check)
 
     def test_vehicles_look_the_right_way(self):
@@ -100,8 +103,12 @@ class StreetsAbroad(unittest.TestCase):
             self.assertAlmostEqual(max(y for _, y, _ in face) - min(y for _, y, _ in face), 6.9, delta=0.2)
 
     def test_panes_are_rectangles(self):
-        def check(_, tris):
+        """Each alone: no edge of one is an edge of another, so that an engine can light them one by one."""
+        def check(aid, tris):
             glass = [tri for swatch, tri in tris if swatch == GLASS]
+            self.assertEqual(bool(glass), aid in GLAZED)
+            sides = Counter(frozenset(tuple(round(c, 3) for c in tri[k - j]) for j in (0, 1)) for tri in glass for k in range(3))
+            self.assertEqual(sum(n == 2 for n in sides.values()) * 2, len(glass))
             for one, two in zip(glass[::2], glass[1::2]):
                 corners = {tuple(round(c, 3) for c in p) for tri in (one, two) for p in tri}
                 self.assertEqual((len(corners), len({y for _, y, _ in corners}), len({(x, z) for x, _, z in corners})), (4, 2, 2))
