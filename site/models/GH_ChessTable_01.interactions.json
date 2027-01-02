@@ -1,0 +1,360 @@
+{
+ "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
+ "id": "GH_ChessTable_01",
+ "space": "blender",
+ "parts": {
+  "WhiteRook1": {
+   "kind": "slide",
+   "axis": "z",
+   "pivot": [
+    -0.1925,
+    -0.1925,
+    0.75
+   ],
+   "limit": 0.1,
+   "rest": 0.0
+  },
+  "WhitePawn1": {
+   "kind": "slide",
+   "axis": "z",
+   "pivot": [
+    -0.1925,
+    -0.1375,
+    0.75
+   ],
+   "limit": 0.1,
+   "rest": 0.0
+  },
+  "WhiteKnight1": {
+   "kind": "slide",
+   "axis": "z",
+   "pivot": [
+    -0.1375,
+    -0.1925,
+    0.75
+   ],
+   "limit": 0.1,
+   "rest": 0.0
+  },
+  "WhitePawn2": {
+   "kind": "slide",
+   "axis": "z",
+   "pivot": [
+    -0.1375,
+    -0.1375,
+    0.75
+   ],
+   "limit": 0.1,
+   "rest": 0.0
+  },
+  "WhiteBishop1": {
+   "kind": "slide",
+   "axis": "z",
+   "pivot": [
+    -0.0825,
+    -0.1925,
+    0.75
+   ],
+   "limit": 0.1,
+   "rest": 0.0
+  },
+  "WhitePawn3": {
+   "kind": "slide",
+   "axis": "z",
+   "pivot": [
+    -0.0825,
+    -0.1375,
+    0.75
+   ],
+   "limit": 0.1,
+   "rest": 0.0
+  },
+  "WhiteQueen": {
+   "kind": "slide",
+   "axis": "z",
+   "pivot": [
+    -0.0275,
+    -0.1925,
+    0.75
+   ],
+   "limit": 0.1,
+   "rest": 0.0
+  },
+  "WhitePawn4": {
+   "kind": "slide",
+   "axis": "z",
+   "pivot": [
+    -0.0275,
+    -0.1375,
+    0.75
+   ],
+   "limit": 0.1,
+   "rest": 0.0
+  },
+  "WhiteKing": {
+   "kind": "slide",
+   "axis": "z",
+   "pivot": [
+    0.0275,
+    -0.1925,
+    0.75
+   ],
+   "limit": 0.1,
+   "rest": 0.0
+  },
+  "WhitePawn5": {
+   "kind": "slide",
+   "axis": "z",
+   "pivot": [
+    0.0275,
+    -0.1375,
+    0.75
+   ],
+   "limit": 0.1,
+   "rest": 0.0
+  },
+  "WhiteBishop2": {
+   "kind": "slide",
+   "axis": "z",
+   "pivot": [
+    0.0825,
+    -0.1925,
+    0.75
+   ],
+   "limit": 0.1,
+   "rest": 0.0
+  },
+  "WhitePawn6": {
+   "kind": "slide",
+   "axis": "z",
+   "pivot": [
+    0.0825,
+    -0.1375,
+    0.75
+   ],
+   "limit": 0.1,
+   "rest": 0.0
+  },
+  "WhiteKnight2": {
+   "kind": "slide",
+   "axis": "z",
+   "pivot": [
+    0.1375,
+    -0.1925,
+    0.75
+   ],
+   "limit": 0.1,
+   "rest": 0.0
+  },
+  "WhitePawn7": {
+   "kind": "slide",
+   "axis": "z",
+   "pivot": [
+    0.1375,
+    -0.1375,
+    0.75
+   ],
+   "limit": 0.1,
+   "rest": 0.0
+  },
+  "WhiteRook2": {
+   "kind": "slide",
+   "axis": "z",
+   "pivot": [
+    0.1925,
+    -0.1925,
+    0.75
+   ],
+   "limit": 0.1,
+   "rest": 0.0
+  },
+  "WhitePawn8": {
+   "kind": "slide",
+   "axis": "z",
+   "pivot": [
+    0.1925,
+    -0.1375,
+    0.75
+   ],
+   "limit": 0.1,
+   "rest": 0.0
+  },
+  "BlackRook1": {
+   "kind": "slide",
+   "axis": "z",
+   "pivot": [
+    -0.1925,
+    0.1925,
+    0.75
+   ],
+   "limit": 0.1,
+   "rest": 0.0
+  },
+  "BlackPawn1": {
+   "kind": "slide",
+   "axis": "z",
+   "pivot": [
+    -0.1925,
+    0.1375,
+    0.75
+   ],
+   "limit": 0.1,
+   "rest": 0.0
+  },
+  "BlackKnight1": {
+   "kind": "slide",
+   "axis": "z",
+   "pivot": [
+    -0.1375,
+    0.1925,
+    0.75
+   ],
+   "limit": 0.1,
+   "rest": 0.0
+  },
+  "BlackPawn2": {
+   "kind": "slide",
+   "axis": "z",
+   "pivot": [
+    -0.1375,
+    0.1375,
+    0.75
+   ],
+   "limit": 0.1,
+   "rest": 0.0
+  },
+  "BlackBishop1": {
+   "kind": "slide",
+   "axis": "z",
+   "pivot": [
+    -0.0825,
+    0.1925,
+    0.75
+   ],
+   "limit": 0.1,
+   "rest": 0.0
+  },
+  "BlackPawn3": {
+   "kind": "slide",
+   "axis": "z",
+   "pivot": [
+    -0.0825,
+    0.1375,
+    0.75
+   ],
+   "limit": 0.1,
+   "rest": 0.0
+  },
+  "BlackQueen": {
+   "kind": "slide",
+   "axis": "z",
+   "pivot": [
+    -0.0275,
+    0.1925,
+    0.75
+   ],
+   "limit": 0.1,
+   "rest": 0.0
+  },
+  "BlackPawn4": {
+   "kind": "slide",
+   "axis": "z",
+   "pivot": [
+    -0.0275,
+    0.1375,
+    0.75
+   ],
+   "limit": 0.1,
+   "rest": 0.0
+  },
+  "BlackKing": {
+   "kind": "slide",
+   "axis": "z",
+   "pivot": [
+    0.0275,
+    0.1925,
+    0.75
+   ],
+   "limit": 0.1,
+   "rest": 0.0
+  },
+  "BlackPawn5": {
+   "kind": "slide",
+   "axis": "z",
+   "pivot": [
+    0.0275,
+    0.1375,
+    0.75
+   ],
+   "limit": 0.1,
+   "rest": 0.0
+  },
+  "BlackBishop2": {
+   "kind": "slide",
+   "axis": "z",
+   "pivot": [
+    0.0825,
+    0.1925,
+    0.75
+   ],
+   "limit": 0.1,
+   "rest": 0.0
+  },
+  "BlackPawn6": {
+   "kind": "slide",
+   "axis": "z",
+   "pivot": [
+    0.0825,
+    0.1375,
+    0.75
+   ],
+   "limit": 0.1,
+   "rest": 0.0
+  },
+  "BlackKnight2": {
+   "kind": "slide",
+   "axis": "z",
+   "pivot": [
+    0.1375,
+    0.1925,
+    0.75
+   ],
+   "limit": 0.1,
+   "rest": 0.0
+  },
+  "BlackPawn7": {
+   "kind": "slide",
+   "axis": "z",
+   "pivot": [
+    0.1375,
+    0.1375,
+    0.75
+   ],
+   "limit": 0.1,
+   "rest": 0.0
+  },
+  "BlackRook2": {
+   "kind": "slide",
+   "axis": "z",
+   "pivot": [
+    0.1925,
+    0.1925,
+    0.75
+   ],
+   "limit": 0.1,
+   "rest": 0.0
+  },
+  "BlackPawn8": {
+   "kind": "slide",
+   "axis": "z",
+   "pivot": [
+    0.1925,
+    0.1375,
+    0.75
+   ],
+   "limit": 0.1,
+   "rest": 0.0
+  }
+ },
+ "slots": {}
+}
