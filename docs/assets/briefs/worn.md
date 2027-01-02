@@ -1,6 +1,6 @@
 # Worn accessories (`GW_`)
 
-54 things a person wears over their clothes: hats, headphones, glasses, neckwear, pins, things for the back and the wrist. Each is one static model that a game hangs on a bone of any of the people; no rig and no clips. Scripts: `art/scripts/worn_hats.py`, `worn_head.py`, `worn_body.py`, with shared shapes in `worn_lib.py` and the fitted ones in `worn_forms.py`. Own designs, no brands. Sizes are typical ones of the real things, scaled to the people's heads, which are larger than life (the room in a hat is 0.28 x 0.32 m, against about 0.16 x 0.20 m for a real head).
+61 things a person wears over their clothes: hats, headphones, glasses, neckwear, pins, things for the back and the wrist. Each is one static model that a game hangs on a bone of any of the people; no rig and no clips. Scripts: `art/scripts/worn_hats.py`, `worn_head.py`, `worn_body.py`, with shared shapes in `worn_lib.py` and the fitted ones in `worn_forms.py`. Own designs, no brands. Sizes are typical ones of the real things, scaled to the people's heads, which are larger than life (the room in a hat is 0.28 x 0.32 m, against about 0.16 x 0.20 m for a real head).
 
 ## Where they go
 
@@ -42,7 +42,7 @@ Limits: about 800 triangles; the materials `GlobalPalette` and `GlobalPaletteGla
 | brow | Visor (no crown), FlowerCrown |
 | ears | Headphones, Headset (one boom microphone on the left), CatHeadphones, Earmuffs |
 | top | CatEars, BunnyEars (one folded) |
-| face | GlassesRound, GlassesSquare, GlassesCatEye, GlassesHeart, GlassesStar, Aviators (drop lenses, double bridge), Sunglasses, Monocle (its chain hooks over the ear), EyePatch, Moustache (handlebar), ClownNose |
+| face | GlassesRound, GlassesSquare, GlassesCatEye, GlassesHeart, GlassesStar, Aviators (drop lenses, double bridge), Sunglasses, Monocle (its chain hooks over the ear), EyePatch, Moustache (handlebar), ClownNose, and seven more moustaches: MoustacheClassic, MoustacheChevron, MoustacheWalrus, MoustacheHorseshoe, MoustachePencil, MoustacheImperial, MoustacheLong |
 | neck | BowTie |
 | hang | Lanyard (ID card), Medal, BeadNecklace, GoldChain (flat links, every second one on its edge; round pendant), FlowerLei, Scarf (wound twice, one fringed end), Bandana (three-cornered, knot at the nape) |
 | chest | NameTag, SmileyBadge, Rosette (pleated, two tails), StarPin |
@@ -50,3 +50,17 @@ Limits: about 800 triangles; the materials `GlobalPalette` and `GlobalPaletteGla
 | wrist | Smartwatch, DressWatch (ten past ten), BeadBracelet |
 
 Left out: a messenger bag (its strap crosses the chest, which differs too much between bodies for one static model), and a party hat, a paper crown and a pumpkin head, which the `GD_` holiday set has.
+
+## Moustaches (2027-01-02)
+
+Seven named styles beside the handlebar, for a game where a moustache goes with any beard and any glasses. The lip of all ten people and the four wardrobe bodies lies within about 2 mm of one curve near the middle when measured from the `face` point, so one model fits everyone: each is a ridge along a path on that curve (`whisker` in `worn_head.py`), its back 3.5 mm under the skin. Sizes are an estimate by eye.
+
+| Model | Half width | Height on the lip | Stands off | What makes it that one |
+| --- | --- | --- | --- | --- |
+| Classic | 57 mm | 23 mm | 11 mm | trimmed, pointed at the corners of the mouth |
+| Chevron | 61 mm | 31 mm | 14 mm | covers the upper lip, ends cut square |
+| Walrus | 69 mm | 44 mm | 20 mm | hides the mouth and droops past it |
+| Horseshoe | 67 mm | 21 mm | 11 mm | two bars down to the jaw |
+| Pencil | 54 mm | 7 mm | 4.5 mm | a thin line, parted under the nose |
+| Imperial | 92 mm | 26 mm | 16 mm | brushed over the cheeks, tips turned up |
+| Long | 62 mm | 15 mm | 10 mm | two thin ends hanging 50 mm below the chin, free of the face |

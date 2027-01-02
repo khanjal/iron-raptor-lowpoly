@@ -2,7 +2,7 @@
  "_about": {
   "what": "The garments in the GP_Wardrobe_* models, for a game that dresses people: show the mesh Body and one mesh of each slot, hide the others.",
   "skin": "Each top brings the bare neck and arms beside it, each bottom the bare legs, each pair of shoes the feet: no skin has to be hidden.",
-  "body": "mesh: the body's own, always shown. Nails are lighter than the skin: a game that repaints the skin gives them a lighter tone of it, or any color.",
+  "body": "mesh: the body's own, always shown. Nails are lighter than the skin: a game that repaints the skin gives them a lighter tone of it, or any color. Stubble is a shade between the skin and the hair.",
   "slots": "none: what wearing nothing in the slot is called; null where one garment must always be shown.",
   "garments": "mesh: its node in every body's GLB. colors: its parts with their place in the palette (row x 16 + column), the main one first. No swatch is used in two slots. without: slots to leave empty with it. A jacket with sleeves has sleeves: true; with it show a top's mesh named in under, in place of its own.",
   "seated": "Every mesh has the shape key Seated, which the Sit clip drives."
@@ -1421,6 +1421,105 @@
    "slot": "Beard",
    "label": "Moustache",
    "mesh": "Beard_Moustache",
+   "colors": [
+    {
+     "part": "Hair",
+     "swatch": 29,
+     "hex": "#1F1A17"
+    }
+   ]
+  },
+  {
+   "slot": "Beard",
+   "label": "Stubble",
+   "mesh": "Beard_Stubble",
+   "colors": [
+    {
+     "part": "Stubble",
+     "swatch": 23,
+     "hex": "#8D5A3B"
+    }
+   ]
+  },
+  {
+   "slot": "Beard",
+   "label": "Soul patch",
+   "mesh": "Beard_SoulPatch",
+   "colors": [
+    {
+     "part": "Hair",
+     "swatch": 29,
+     "hex": "#1F1A17"
+    }
+   ]
+  },
+  {
+   "slot": "Beard",
+   "label": "Chin point",
+   "mesh": "Beard_ChinPoint",
+   "colors": [
+    {
+     "part": "Hair",
+     "swatch": 29,
+     "hex": "#1F1A17"
+    }
+   ]
+  },
+  {
+   "slot": "Beard",
+   "label": "Ducktail",
+   "mesh": "Beard_Ducktail",
+   "colors": [
+    {
+     "part": "Hair",
+     "swatch": 29,
+     "hex": "#1F1A17"
+    },
+    {
+     "part": "Mouth",
+     "swatch": 97,
+     "hex": "#B04848"
+    }
+   ]
+  },
+  {
+   "slot": "Beard",
+   "label": "Braided beard",
+   "mesh": "Beard_BraidedBeard",
+   "colors": [
+    {
+     "part": "Hair",
+     "swatch": 29,
+     "hex": "#1F1A17"
+    },
+    {
+     "part": "Mouth",
+     "swatch": 97,
+     "hex": "#B04848"
+    },
+    {
+     "part": "Beard ring",
+     "swatch": 34,
+     "hex": "#D9A441"
+    }
+   ]
+  },
+  {
+   "slot": "Beard",
+   "label": "Mutton chops",
+   "mesh": "Beard_MuttonChops",
+   "colors": [
+    {
+     "part": "Hair",
+     "swatch": 29,
+     "hex": "#1F1A17"
+    }
+   ]
+  },
+  {
+   "slot": "Beard",
+   "label": "Short sideburns",
+   "mesh": "Beard_ShortSideburns",
    "colors": [
     {
      "part": "Hair",

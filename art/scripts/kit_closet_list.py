@@ -165,6 +165,10 @@ CLOSET = {
     "Beard": [
         beard("Short beard", "short_beard"), beard("Full beard", "bushy_beard"), beard("Long beard", "long_beard"), beard("Goatee", "goatee"),
         hair("Chin curtain", "chin_curtain"), hair("Sideburns", "sideburns"), hair("Moustache", "lip_moustache"),
+        wear("Stubble", "stubble", colour=("Stubble", "skin_dark")), hair("Soul patch", "soul_patch"),
+        hair("Chin point", "chin_point"), beard("Ducktail", "ducktail"),
+        hair("Braided beard", "braided_beard", lips=("Mouth", "meat_red"), tie=("Beard ring", "golden")),
+        hair("Mutton chops", "mutton_chops"), hair("Short sideburns", "short_sideburns"),
     ],
 }
 

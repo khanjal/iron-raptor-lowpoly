@@ -257,7 +257,7 @@ UNDER = "_Under"                    # added to the name of a top's second mesh
 ABOUT = {
     "what": "The garments in the GP_Wardrobe_* models, for a game that dresses people: show the mesh Body and one mesh of each slot, hide the others.",
     "skin": "Each top brings the bare neck and arms beside it, each bottom the bare legs, each pair of shoes the feet: no skin has to be hidden.",
-    "body": "mesh: the body's own, always shown. Nails are lighter than the skin: a game that repaints the skin gives them a lighter tone of it, or any color.",
+    "body": "mesh: the body's own, always shown. Nails are lighter than the skin: a game that repaints the skin gives them a lighter tone of it, or any color. Stubble is a shade between the skin and the hair.",
     "slots": "none: what wearing nothing in the slot is called; null where one garment must always be shown.",
     "garments": "mesh: its node in every body's GLB. colors: its parts with their place in the palette (row x 16 + column), the main one first. "
                 "No swatch is used in two slots. without: slots to leave empty with it. A jacket with sleeves has sleeves: true; with it show a top's mesh "

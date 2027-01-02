@@ -141,6 +141,12 @@ _worn("face", "GW_EyePatch_01", "Eye patch", "face/eye-patch", "eye patch pirate
 _worn("face", "GW_Moustache_01", "Handlebar moustache", "face/moustache", "moustache mustache handlebar disguise costume brown", "Brown",
       {"Hair": "dark_brown"},
       (("Black", ("hair_black",)), ("Ginger", ("orange_cat",)), ("Grey", ("hair_grey",))))
+for _id, _label, _words in (("Classic", "Classic moustache", "trimmed office"), ("Chevron", "Chevron moustache", "thick broad seventies"),
+                            ("Walrus", "Walrus moustache", "bushy big"), ("Horseshoe", "Horseshoe moustache", "biker cowboy"),
+                            ("Pencil", "Pencil moustache", "thin film star"), ("Imperial", "Imperial moustache", "large whiskers fancy"),
+                            ("Long", "Long moustache", "thin hanging wizard")):
+    _worn("face", f"GW_Moustache{_id}_01", _label, "face/moustache", f"moustache mustache facial hair {_words} brown", "Brown", {"Hair": "dark_brown"},
+          (("Black", ("hair_black",)), ("Ginger", ("orange_cat",)), ("Grey", ("hair_grey",))))
 _worn("face", "GW_ClownNose_01", "Clown nose", "face/clown-nose", "clown nose red circus funny costume", "Red",
       {"Nose": "berry_red"},
       (("Blue", ("label_blue",)), ("Yellow", ("paint_yellow",))))

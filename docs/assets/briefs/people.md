@@ -122,7 +122,15 @@ For a first-person office game whose players pick what they wear. Four bodies (m
 | Chin curtain | the edge of the jaw from ear to ear, lip and cheeks bare | 9 mm | no |
 | Sideburns | the cheek in front of the ear, chin bare | 7 mm | no |
 | Moustache | under the nose, drooping past the corners of the mouth | 10 mm at its ridge, sloping to the lip | no |
+| Stubble | as the short beard, in a shade of its own | 1.2 mm, so the face's own mouth stands out of it | no |
+| Soul patch | 26 mm wide under the lower lip, down to 12 mm above the chin | 7.5 mm at its middle | no |
+| Chin point | the chin below the mouth, 24 degrees to either side | 9 mm | 46 mm, 66% narrower at its end |
+| Ducktail | as the full beard | 12 mm | 56 mm, 72% narrower at its end |
+| Braided beard | as the full beard | 14 mm | 24 mm, then one braid of 160 mm with a ring |
+| Mutton chops | the cheek from the ear to 40 degrees from the middle, down to the jaw; chin and lip bare | 14 mm | no |
+| Short sideburns | a strip in front of the ear, to a point at the middle of the cheek | 6 mm | no |
 
-Each is the head's own faces pushed out and cut to a cheek line, which dips below the cheekbone: cut straight across, as on the cast's full beard, it read as a mask. A strip in front of the ear joins the three beards and the chin curtain to the haircut. What hangs below the chin is closed back to the jaw, and leans forward, clear of a collar or a lapel. All take the hair's swatch. Those that close round the mouth have a small mouth of their own on them.
+Each is the head's own faces pushed out and cut to a cheek line, which dips below the cheekbone: cut straight across, as on the cast's full beard, it read as a mask. A strip in front of the ear joins every beard that reaches the ear to the haircut. What hangs below the chin is closed back to the jaw, and leans forward, clear of a collar or a lapel. All take the hair's swatch, but for the stubble, which has one of its own (a game can mix it from hair and skin; in the viewer each skin preset brings its own), and the braid's ring. Those that close round the mouth have a small mouth of their own on them.
+The seven new ones (2027-01-02) are named styles whose sizes are an estimate by eye. Chin point, soul patch, stubble and the whiskers leave the lip bare, so that a game can put any moustache of `worn.md` with them (a chin point with a moustache is a Van Dyke).
 
 **Sitting:** a skirt's back is pressed flat as on the cast, and its front is laid on the thighs, its lining just under it, so that the hands lie on the lap. The clips are measured on a plainly dressed person on the same rig, who is then taken away. The broad man's belly gives way 35 mm to his forearms (`soft_belly`): without that they are pushed aside and his hands miss his thighs.

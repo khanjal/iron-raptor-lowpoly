@@ -17,6 +17,7 @@ from fresh_lib import Prop
 from mathutils import Vector
 
 PIECES, piece = lib.registry()
+WHISKERS = "dark_brown"
 EYE_X, LENS_Y, HINGE_X = .052, -.018, .094
 
 
@@ -248,7 +249,100 @@ def moustache():
     p = Prop("GW_Moustache_01")
     for side in (1, -1):
         path = [(side * x, y, z) for x, y, z in ((-.002, -.010, -.071), (.016, -.014, -.073), (.036, -.008, -.082), (.054, .002, -.084), (.068, .008, -.072), (.070, .008, -.058))]
-        lib.sweep(p, "dark_brown", path, [.008, .0115, .0100, .0068, .0042, .0018], n=6)
+        lib.sweep(p, WHISKERS, path, [.008, .0115, .0100, .0068, .0042, .0018], n=6)
+    return p
+
+
+LIP = ((.0, .0075), (.015, .0092), (.030, .0108), (.045, .0145), (.060, .0230), (.075, .0340), (.095, .0520))      # how far back the face is, by x
+JAW = ((-.160, .0330), (-.130, .0180), (-.115, .0100), (-.095, .0), (.0, .0))                                       # and how much more, by z
+
+
+def read_off(points, at):
+    for (a, u), (b, v) in zip(points, points[1:]):
+        if at <= b:
+            return u + (v - u) * max(0.0, at - a) / (b - a)
+    return points[-1][1]
+
+
+def whisker(p, colour, path, free=0.0):
+    """Hair lying on the face along a path of (x, z, half width, how far it stands out), the same on both sides; a path that starts at x = 0 is one piece.
+    A ridge that slopes to the skin above and below, its back just under the skin. free: below this height it hangs straight down, clear of the face."""
+    def ring(k, side):
+        x, z, half, proud = path[k]
+        (x0, z0), (x1, z1) = path[max(k - 1, 0)][:2], path[min(k + 1, len(path) - 1)][:2]
+        along = Vector((x1 - x0, z1 - z0)) if k else Vector((1.0, 0.0))
+        up = Vector((-along.y, along.x)).normalized() * half
+        points = []
+        for share, out in ((1.0, -.0035), (.45, 1.0), (-.40, .85), (-1.0, -.0035)):
+            a, b = x + up.x * share, z + up.y * share
+            skin = read_off(LIP, abs(a)) + read_off(JAW, max(b, free) if free else b)
+            points.append((side * a, skin - (proud * out if out > 0 else out), b))
+        return points
+
+    last = len(path) - 1
+    if path[0][0] > 0:
+        for side in (1, -1):
+            lib.skin(p, colour, [ring(k, side) for k in range(last + 1)])
+    else:
+        lib.skin(p, colour, [*(ring(k, -1) for k in range(last, 0, -1)), ring(0, 1), *(ring(k, 1) for k in range(1, last + 1))])
+
+
+@piece("MoustacheClassic")
+def moustache_classic():
+    """Trimmed, from under the nose to the corners of the mouth."""
+    p = Prop("GW_MoustacheClassic_01")
+    whisker(p, WHISKERS, ((0, -.080, .0085, .008), (.018, -.080, .0115, .011), (.036, -.084, .0100, .010), (.050, -.092, .0060, .006), (.057, -.099, .0015, .001)))
+    return p
+
+
+@piece("MoustacheChevron")
+def moustache_chevron():
+    """Thick and broad, covering the upper lip, its ends cut off square."""
+    p = Prop("GW_MoustacheChevron_01")
+    whisker(p, WHISKERS, ((0, -.083, .0125, .012), (.020, -.084, .0155, .014), (.040, -.090, .0145, .012), (.056, -.099, .0100, .007)))
+    return p
+
+
+@piece("MoustacheWalrus")
+def moustache_walrus():
+    """Bushy, hanging over the mouth and past its corners."""
+    p = Prop("GW_MoustacheWalrus_01")
+    whisker(p, WHISKERS, ((0, -.0895, .0190, .016), (.020, -.090, .0220, .020), (.040, -.098, .0210, .018), (.056, -.113, .0150, .012), (.064, -.130, .0050, .004)))
+    return p
+
+
+@piece("MoustacheHorseshoe")
+def moustache_horseshoe():
+    """Across the lip and straight down both sides of the mouth to the jaw."""
+    p = Prop("GW_MoustacheHorseshoe_01")
+    whisker(p, WHISKERS, ((0, -.080, .0090, .009), (.022, -.080, .0105, .011), (.044, -.085, .0110, .011), (.057, -.099, .0095, .010), (.058, -.122, .0090, .009),
+                              (.055, -.146, .0080, .007)))
+    return p
+
+
+@piece("MoustachePencil")
+def moustache_pencil():
+    """A thin line above the lip, parted under the nose."""
+    p = Prop("GW_MoustachePencil_01")
+    whisker(p, WHISKERS, ((.004, -.086, .0028, .0035), (.022, -.085, .0036, .0045), (.042, -.090, .0030, .0040), (.054, -.097, .0010, .0010)))
+    return p
+
+
+@piece("MoustacheImperial")
+def moustache_imperial():
+    """Large whiskers brushed out over the cheeks and turned up at the ends."""
+    p = Prop("GW_MoustacheImperial_01")
+    whisker(p, WHISKERS, ((0, -.078, .0080, .010), (.018, -.080, .0120, .014), (.040, -.088, .0130, .016), (.060, -.090, .0105, .016), (.075, -.081, .0080, .016),
+                              (.086, -.066, .0050, .015), (.092, -.045, .0012, .011)))
+    return p
+
+
+@piece("MoustacheLong")
+def moustache_long():
+    """Thin, its two ends hanging far below the chin."""
+    p = Prop("GW_MoustacheLong_01")
+    whisker(p, WHISKERS, ((0, -.079, .0060, .007), (.022, -.080, .0075, .009), (.042, -.087, .0070, .009), (.053, -.103, .0060, .009), (.056, -.135, .0055, .010),
+                              (.055, -.175, .0045, .010), (.053, -.212, .0012, .008)), free=-.115)
     return p
 
 

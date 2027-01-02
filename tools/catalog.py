@@ -711,15 +711,21 @@ CLOTHES = {                                   # name -> (top, bottoms, shoes, th
 }
 # the nails of a body that has them in a swatch of their own, by its skin: a lighter, pinker tone of it
 NAIL_TONES = dict(zip(SKIN_TONES, ("#F6D2BE", "#E7BFA7", "#DBAD90", "#B88E76", "#9A7A6A")))
+# and its stubble: the skin with black hair showing on it
+STUBBLE_TONES = dict(zip(SKIN_TONES, ("#A18676", "#92735F", "#866147", "#63422D", "#452E22")))
 BOTTOMS, FOOTWEAR = ("Pants", "Bodice"), ("Shoes", "Boots")
 AS_DRAWN = "As drawn"                       # the first of a person's presets: their own paint
 
 
-def _person_presets(parts):
-    """{preset name: {"set": {part: colour}}} for a person with these {part name: swatch}."""
+def _person_presets(parts, stubble=None):
+    """{preset name: {"set": {part: colour}}} for a person with these {part name: swatch}. stubble: its swatch, on a body that can have some; only the
+    skin presets change it, because a colour picked for the skin by hand would make it vanish."""
     skin, *nails = (parts["Skin"],) if isinstance(parts["Skin"], str) else parts["Skin"]
-    out = {name: {"set": {"Skin": swatch}, **({"also": dict.fromkeys(nails, NAIL_TONES[name])} if nails else {})}
-           for name, swatch in SKIN_TONES.items() if swatch != skin}
+    out = {name: {"set": {"Skin": swatch}} for name, swatch in SKIN_TONES.items() if swatch != skin}
+    for name, preset in out.items():
+        also = {**dict.fromkeys(nails, NAIL_TONES[name]), **({stubble: STUBBLE_TONES[name]} if stubble else {})}
+        if also:
+            preset["also"] = also
     out.update({name: {"set": {"Hair": swatch}} for name, swatch in HAIR_COLOURS.items() if "Hair" in parts and parts["Hair"] != swatch})
     clothes = [part for part in parts if part not in ("Skin", "Hair")]
     for name, (top, bottoms, shoes, more) in CLOTHES.items():
@@ -2245,7 +2251,7 @@ import paints as _paints  # noqa: E402
 BUILD.update(catalog_wardrobe.BUILD_WARDROBE)
 for _id in catalog_wardrobe.ASSETS_WARDROBE:
     _worn = catalog_wardrobe.parts([_name for _name, _hex in _paints.palette_entries()], _id)
-    PAINTS[_id] = {"base": AS_DRAWN, "parts": _worn, "presets": _person_presets(_worn), "chip": "changed"}
+    PAINTS[_id] = {"base": AS_DRAWN, "parts": _worn, "presets": _person_presets(_worn, "skin_dark"), "chip": "changed"}
 for _id, _r in catalog_wardrobe.ASSETS_WARDROBE.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
 
