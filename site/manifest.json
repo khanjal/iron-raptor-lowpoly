@@ -62539,7 +62539,7 @@
     "1950s",
     "accessory",
     "blue",
-    "blue-and-white",
+    "blue-white-tips",
     "chest",
     "fifties",
     "flight",
@@ -62583,7 +62583,7 @@
    ],
    "paints": [
     {
-     "name": "Blue and white",
+     "name": "Blue, white tips",
      "hex": "#2F6F9F",
      "swap": {}
     },
