@@ -28,18 +28,18 @@ def _paint(base, parts, *presets):
 
 PAINTS_ROBOTS = {
     ROBOTS["tin"]: _paint(
-        "Teal and red", {"Body": "trailer_teal", "Trim": "enamel_cream", "Hands and feet": "label_red", "Metal": "metal_galv", "Bellows": "rubber", "Eyes": "glow_amber"},
+        "Teal and red", {"Body": "trailer_teal", "Trim": "enamel_cream", "Hands, feet and knobs": "label_red", "Metal": "metal_galv", "Rubber": "rubber", "Eyes": "glow_amber"},
         ("Red and cream", ("barn_red", "enamel_cream", "metal_dark", "metal_galv", "rubber", "glow_amber")),
         ("Silver", ("office_grey", "metal_dark", "label_blue", "metal_galv", "rubber", "glow_red")),
         ("Yellow", ("paint_yellow", "enamel_white", "black", "metal_galv", "rubber", "glow_cyan"))),
     ROBOTS["modern"]: _paint(
-        "White and orange", {"Shell": "enamel_white", "Accent": "food_orange", "Joints": "office_dark", "Face": "screen", "Fingertips": "office_grey", "Eyes": "glow_cyan"},
+        "White and orange", {"Shell": "enamel_white", "Accent": "food_orange", "Joints": "office_dark", "Face": "screen", "Fingertips": "office_grey", "Lights": "glow_cyan"},
         ("Black and green", ("rubber", "apple_green", "office_dark", "screen", "office_grey", "glow_green")),
         ("Blue", ("siding_blue", "enamel_white", "navy", "screen", "office_grey", "glow_white")),
         ("Pink", ("fabric_pink", "enamel_white", "fabric_grey", "screen", "office_grey", "glow_warm"))),
     ROBOTS["neon"]: _paint(
         "Violet", {"Plates": "alien_dark", "Edges": "alien_violet", "Seams": "glow_violet", "Joints": "metal_dark", "Under the plates": "black", "Visor": "glow_cyan"},
         ("Red", ("rubber", "book_red", "glow_red", "metal_dark", "black", "glow_amber")),
-        ("Green", ("navy", "book_green", "glow_green", "metal_dark", "black", "glow_white")),
+        ("Green", ("navy", "book_green", "glow_green", "metal_dark", "black", "glow_amber")),
         ("White", ("paint_white", "fabric_grey", "glow_cyan", "metal_dark", "black", "glow_violet"))),
 }

@@ -1,5 +1,6 @@
 """The office robots (docs/assets/briefs/office-robots.md): machines on the people's skeleton, mirrored, on their feet, and ready to be dressed."""
 import json
+import re
 import sys
 import unittest
 from collections import defaultdict
@@ -20,7 +21,8 @@ SOFT = {"pelvis", "spine_01", "spine_02", "spine_03", "neck_01", "Head"}
 TOES = ({"foot_l", "ball_l"}, {"foot_r", "ball_r"})
 WEAR = {"hat", "brow", "ears", "top", "face", "neck", "hang", "chest", "back", "wrist"}
 NUMBERS = {name: number for number, (name, _) in enumerate(paints.palette_entries())}
-LIGHTS = ("Eyes", "Visor", "Seams")
+LIGHTS = ("Eyes", "Lights", "Visor", "Seams")
+MOMENTS = ((None, 0), ("Walk", .25), ("Sit", 0))         # clip, share of its length
 
 
 class Robot:
@@ -73,6 +75,26 @@ class Robots(unittest.TestCase):
             self.assertAlmostEqual(min(y for _x, y, _z in points), 0, delta=.002)
             self.assertAlmostEqual(min(x for x, _y, _z in points), -max(x for x, _y, _z in points), delta=.002)
 
+    def test_every_limb_has_its_mirror_image(self):
+        for aid, robot in self.each():
+            limbs = defaultdict(list)
+            for point, held in zip(robot.points[aid], robot.holds[aid]):
+                limbs[max(held, key=held.get)].append(point)
+            left = [bone for bone in limbs if re.search("_[lL]$", bone)]
+            self.assertGreater(len(left), 10)
+            for bone in left:
+                here, there = limbs[bone], limbs[bone[:-1] + ("R" if bone.endswith("L") else "r")]
+                mirrored = {(round(-x, 3), round(y, 3), round(z, 3)) for x, y, z in there}
+                self.assertEqual(len(here), len(there), bone)
+                self.assertTrue(all(any(abs(a - x) + abs(b - y) + abs(c - z) < .004 for a, b, c in mirrored) for x, y, z in here), bone)
+
+    def test_no_part_is_loose(self):
+        for aid, _robot in self.each():
+            model, seen = glbrig.Model(ROOT / "site" / "models" / f"{aid}.glb"), {}
+            for clip, share in MOMENTS:
+                posed = glbrig.Posed(model, model.pose(clip, share * model.keys(clip) if clip else 0))
+                self.assertEqual([model.names[model.parts[i].bone] for i in glbrig.loose(posed, seen)], [], clip)
+
     def test_what_stands_on_its_head_can_be_hidden(self):
         for aid, robot in self.each():
             crest = f"{aid}_Crest"
@@ -98,6 +120,9 @@ class Robots(unittest.TestCase):
             for part, name in parts.items():
                 self.assertIn(NUMBERS[name], robot.swatches, part)
             self.assertTrue(set(parts) & set(LIGHTS))
+            for preset in catalog_robots.PAINTS_ROBOTS[aid]["presets"].values():
+                self.assertEqual(len(set(preset["set"].values())), len(parts))
+                self.assertNotEqual(preset["set"].get("Visor"), "glow_white")           # the eyes behind it
             self.assertTrue(all(parts[part].startswith("glow_") for part in set(parts) & set(LIGHTS)))
 
 

@@ -30,7 +30,7 @@ TOE = -.113                                                         # where the 
 # each finger: its bones' starts along the arm, and how far across the hand it lies
 FINGERS = {"index": ((.859, .899, .934, .972), .035), "middle": ((.861, .903, .937, .980), .060), "ring": ((.858, .897, .928, .968), .084),
            "pinky": ((.847, .887, .914, .948), .108)}
-THUMB = (Vector((.766, .032, 1.418)), Vector((.800, .014, 1.399)), Vector((.839, -.006, 1.377)), Vector((.880, -.028, 1.355)))
+THUMB = (Vector((.776, .050, 1.430)), Vector((.800, .014, 1.399)), Vector((.839, -.006, 1.377)), Vector((.880, -.028, 1.355)))
 
 Robot = namedtuple("Robot", "id label height draw")
 
@@ -133,6 +133,7 @@ def foot(s, colour, sole, rows, sole_high=.022, n=12):
 
 # ===== Tin: 1950s =====================================================================================================
 ENAMEL, CREAM, STEEL, RED, RUBBER, LAMP = "trailer_teal", "enamel_cream", "metal_galv", "label_red", "rubber", "glow_amber"
+NEEDLE = "berry_red"
 
 
 def tin_trunk(s):
@@ -147,8 +148,8 @@ def tin_trunk(s):
     for x in (-.048, .048):
         s.disc(STEEL, CHEST, (x, -.126, 1.310), .036, .008)
         s.disc("paper", CHEST, (x, -.133, 1.310), .029, .004, edge=.97)
-        s.plate([(x - .003, -.1375, 1.303), (x + .003, -.1375, 1.303), (x + math.copysign(.014, x), -.1375, 1.331)], (0, .003, 0), RED, CHEST)
-    for k, swatch in enumerate((RED, LAMP, "label_blue")):
+        s.plate([(x - .003, -.1375, 1.303), (x + .003, -.1375, 1.303), (x + math.copysign(.014, x), -.1375, 1.331)], (0, .003, 0), NEEDLE, CHEST)
+    for k, swatch in enumerate((NEEDLE, "banana_yellow", "label_blue")):
         s.disc(swatch, CHEST, ((k - 1) * .052, -.126, 1.240), .013, .012, n=8)
     for x in (-.118, .118):
         for z in (1.17, 1.39):
@@ -244,7 +245,7 @@ def modern_limbs(s):
         s.ball(JOINT, hand, other(WRIST, sgn), .026)
         s.tube(SHELL, hand, (sgn * .752, .070, 1.440), (sgn * .864, .070, 1.440), ((0, (.030, .016)), (.3, (.046, .020)), (1, (.052, .015))), 10, .7)
         s.ball(JOINT, thigh, other(HIP, sgn), .046)
-        s.loft([ellipse((sgn * .089, 0, z), a, b, 12, X, Y) for z, a, b in ((.575, .040, .044), (.600, .054, .058), (.800, .068, .074), (.895, .060, .066), (.915, .048, .052))], SHELL, thigh)
+        s.loft([ellipse((sgn * .089, 0, z), a, b, 12, X, Y) for z, a, b in ((.545, .026, .028), (.575, .040, .044), (.600, .054, .058), (.800, .068, .074), (.895, .060, .066), (.915, .048, .052))], SHELL, thigh)
         s.ball(JOINT, calf, other(KNEE, sgn), .048)
         shin = ((.125, .036, .038), (.150, .044, .046), (.390, .056, .062), (.475, .050, .054), (.495, .038, .042))
         s.loft([ellipse((sgn * .089, .036 - .035 * (z - .104) / .428, z), a, b, 12, X, Y) for z, a, b in shin], SHELL, calf)
@@ -303,7 +304,7 @@ def neon_head(s):
 def neon_limbs(s):
     for side, sgn in SIDES:
         up, low, hand, thigh, calf = (f"{bone}_{side}" for bone in ("upperarm", "lowerarm", "hand", "thigh", "calf"))
-        s.ball(UNDER, up, other(SHOULDER, sgn), .050)
+        s.ball(UNDER, up, other(SHOULDER, sgn), .060)
         s.tube(PLATE, up, (sgn * .185, .066, 1.450), (sgn * .330, .068, 1.446), ((0, .040), (.15, (.066, .058)), (.55, (.064, .056)), (1, .042)), 6)
         s.tube(SEAM, up, (sgn * .326, .068, 1.446), (sgn * .340, .068, 1.446), ((0, .036), (1, .036)), 6)
         s.tube(UNDER, up, (sgn * .330, .068, 1.441), (sgn * .450, .070, 1.441), ((0, .030), (1, .028)), 6)
@@ -313,13 +314,13 @@ def neon_limbs(s):
         s.ball(UNDER, hand, other(WRIST, sgn), .026)
         s.tube(PLATE, hand, (sgn * .752, .070, 1.440), (sgn * .864, .070, 1.440), ((0, (.028, .015)), (.35, (.046, .021)), (1, (.051, .014))), 8, .7)
         s.ball(UNDER, thigh, other(HIP, sgn), .046)
-        s.loft([ellipse((sgn * .089, 0, z), a, b, 6, X, Y) for z, a, b in ((.580, .042, .046), (.615, .056, .062), (.810, .076, .082), (.900, .060, .066))], PLATE, thigh)
+        s.loft([ellipse((sgn * .089, 0, z), a, b, 6, X, Y) for z, a, b in ((.548, .026, .028), (.580, .042, .046), (.615, .056, .062), (.810, .076, .082), (.900, .060, .066))], PLATE, thigh)
         s.ball(STRUT, calf, other(KNEE, sgn), .048)
         s.loft([ellipse((sgn * .089, .036 - .035 * (z - .104) / .428, z), a, b, 6, X, Y) for z, a, b in ((.122, .032, .036), (.150, .046, .050), (.400, .060, .070), (.490, .042, .046))], PLATE, calf)
         s.loft([ellipse((sgn * .089, .0263, z), a, a + .006, 6, X, Y) for z, a in ((.215, .0535), (.231, .0545))], SEAM, calf)
-        s.plate([(sgn * .060, -.050, .500), (sgn * .118, -.050, .500), (sgn * .108, -.060, .572), (sgn * .070, -.060, .572)], (0, .030, 0), EDGE, calf)
+        s.plate([(sgn * .060, -.050, .500), (sgn * .118, -.050, .500), (sgn * .108, -.060, .572), (sgn * .070, -.060, .572)], (0, .045, 0), EDGE, calf)
         s.ball(UNDER, f"foot_{side}", other(ANKLE, sgn), .038)
-    fingers(s, STRUT, EDGE, {name: across for name, (_at, across) in FINGERS.items()}, .0100, .0095, 5)
+    fingers(s, STRUT, EDGE, {name: across for name, (_at, across) in FINGERS.items()}, .0100, .0095)
     foot(s, PLATE, SEAM, ((.108, .026, .062), (.085, .042, .092), (-.020, .050, .100), (TOE, .053, .066), (-.190, .044, .048), (-.240, .018, .034)), .016, 10)
 
 

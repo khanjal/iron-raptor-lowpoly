@@ -205939,7 +205939,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 4732,
+   "triangles": 4780,
    "size": [
     0.769,
     1.776,
@@ -206003,7 +206003,7 @@
      "hex": "#B8BBBE"
     },
     {
-     "part": "Eyes",
+     "part": "Lights",
      "swatch": 14,
      "hex": "#6FE8E0"
     }
@@ -206079,7 +206079,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 3568,
+   "triangles": 3712,
    "size": [
     0.797,
     1.87,
@@ -206175,7 +206175,7 @@
       "152": "#5DF28A",
       "3": "#4A525A",
       "7": "#1B1B1E",
-      "14": "#E6FFFB"
+      "14": "#FFB938"
      }
     },
     {
@@ -206270,7 +206270,7 @@
      "hex": "#EBDDB5"
     },
     {
-     "part": "Hands and feet",
+     "part": "Hands, feet and knobs",
      "swatch": 102,
      "hex": "#C0392B"
     },
@@ -206280,7 +206280,7 @@
      "hex": "#A9B4BC"
     },
     {
-     "part": "Bellows",
+     "part": "Rubber",
      "swatch": 15,
      "hex": "#2E2E32"
     },

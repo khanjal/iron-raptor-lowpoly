@@ -14,7 +14,7 @@ What they are drawn from is general: pressed-tin toy robots and enamelled kitche
 
 ## Parts
 
-Left and right are mirrored. Each part follows one bone and keeps its shape.
+Left and right are mirrored. Each part follows one bone and keeps its shape. No part is loose at rest or in a clip (`tests/test_robots.py`).
 
 | Part | Bone | Touches |
 | --- | --- | --- |
@@ -36,5 +36,5 @@ Origin between the feet on the floor, facing -Y in Blender and +Z in the GLB. At
 - Clips: `Idle`, `Walk`, `Sit`, the ones of the wardrobe bodies. Others can be added in `tools/catalog_robots.py`, as the skeleton is the same.
 - The node `<id>_Crest` is an option of its own. Hide it under a hat.
 - `art/data/wear_points.json` has every wear point of all three. Their hat line is lower than a person's, as there is no hair, and glasses rest as far forward as their lamps.
-- Six paint parts each, none of which shares a swatch with another. The lights (`Eyes`, `Visor`, `Seams`) use `glow_` swatches that nothing else uses, so an engine can make only those shine.
+- Six paint parts each, none of which shares a swatch with another. The lights use `glow_` swatches that nothing else on the robot uses, so an engine can make only those shine: `Eyes` on the tin robot, `Lights` on the modern one (eyes, smile and the light on its chest), `Seams` and `Visor` on the neon one. The neon robot's two eyes behind the visor are `glow_white` and no paint part, so a white visor hides them.
 - An eye patch does not suit them: the ends of its cord are made to be hidden by hair.
