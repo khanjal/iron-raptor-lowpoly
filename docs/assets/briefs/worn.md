@@ -1,6 +1,6 @@
 # Worn accessories (`GW_`)
 
-72 things a person wears over their clothes: hats, headphones, glasses, neckwear, pins, things for the back and the wrist. Each is one static model that a game hangs on a bone of any of the people; no rig and no clips. Scripts: `art/scripts/worn_hats.py`, `worn_head.py`, `worn_body.py` and `worn_fifties.py`, with shared shapes in `worn_lib.py` and the fitted ones in `worn_forms.py`. Own designs, no brands. Sizes are typical ones of the real things, scaled to the people's heads, which are larger than life (the room in a hat is 0.28 x 0.32 m, against about 0.16 x 0.20 m for a real head).
+82 things a person wears over their clothes: hats, headphones, glasses, neckwear, pins, things for the back and the wrist. Each is one static model that a game hangs on a bone of any of the people; no rig and no clips. Scripts: `art/scripts/worn_hats.py`, `worn_head.py`, `worn_body.py`, `worn_fifties.py` and `worn_future.py`, with shared shapes in `worn_lib.py` and the fitted ones in `worn_forms.py`. Own designs, no brands. Sizes are typical ones of the real things, scaled to the people's heads, which are larger than life (the room in a hat is 0.28 x 0.32 m, against about 0.16 x 0.20 m for a real head).
 
 ## Where they go
 
@@ -68,6 +68,23 @@ Eleven things for a floor in the style of the 1950s (`worn_fifties.py`), at the 
 | Carnation | chest | three rings of ruffled petals, green cup, stem, one leaf |
 | PocketPens | chest | a white pocket guard with a flap, two pens and a pencil |
 | CharmBracelet | wrist | a link chain with a heart, a star, a coin and a bell |
+
+## The neon future (2027-01-02)
+
+Ten things for a floor in the style of a neon future (`worn_future.py`), at the same wear points and with the same limits. Dark, white and lines of light (`glow_` swatches).
+
+| Item | Point | What makes it that one |
+| --- | --- | --- |
+| GlowVisor | face | a dark band bent round both eyes, a line of light across it |
+| GlassesLightRim | face | plain glasses whose rims are light |
+| AntennaFins | ears | a pod with a swept-back fin over each ear, a thin band over the hair |
+| NeonCollar | neck | a stiff collar, higher at the nape, open at the throat with a clasp, two lines of light |
+| LightTie | hang | a slim tie with a broken line of light down the middle |
+| HoloBadge | chest | a clip that holds up a see-through card with a face, writing and a bar |
+| WristScreen | wrist | a broad cuff with a screen along the arm |
+| GlowBangles | wrist | three thin rings of light |
+| LightWings | back | four see-through panes to each side, edged in light, from a narrow pack |
+| ShoulderDrone | back | a ball with one eye and two ringed rotors that hovers to the left of the head; it touches nothing |
 
 ## Moustaches (2027-01-02)
 
