@@ -79,7 +79,7 @@ class StandingDesks(unittest.TestCase):
                 self.assertGreater(travel, 0.4)
                 feet, lift = points(self.models[aid][""]), points(self.models[aid][LIFT])
                 collar = max(y for _, y, _ in feet)
-                middles = columns([p for p in feet if p[1] == collar])
+                middles = columns([p for p in feet if p[1] > collar - 0.0005])
                 self.assertEqual(len(middles), DESKS[aid][1])
                 for x, z in middles:
                     thin = near([p for p in lift if p[1] < 0.2], x, z)

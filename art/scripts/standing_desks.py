@@ -45,7 +45,7 @@ def _rail(p, a, b, under):
     across = a[1] == b[1]
     back = a[1] if across else a[1] - RAIL / 2
     size = (b[0] - a[0], RAIL, 0.034) if across else (RAIL, back - b[1], 0.034)
-    p.box(STEEL, ((a[0] + b[0]) / 2, (back + b[1]) / 2, under - 0.029), size)
+    p.box(STEEL, ((a[0] + b[0]) / 2, (back + b[1]) / 2, under - 0.016), size)
 
 
 def _switch(p, x, y, under, drop=0.0):
