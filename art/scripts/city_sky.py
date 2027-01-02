@@ -333,8 +333,8 @@ def frond(p, colour, start, turn, line, wide):
     out, across = Vector((cos(turn), sin(turn), 0.0)), Vector((-sin(turn), cos(turn), 0.0))
     mid, tip = (start + out * far + UP * up for far, up in line)
     ring = [mid - across * wide, mid + UP * wide * 0.45, mid + across * wide]
-    middle = (start + mid + tip) / 3
     for end in (start, tip):
+        middle = (end + mid + UP * wide * 0.15) / 2                          # inside the half of the leaf on this side of the ring
         for a, b in zip(ring, ring[1:] + ring[:1]):
             p.poly(colour, [end, a, b], away_from=middle)
 

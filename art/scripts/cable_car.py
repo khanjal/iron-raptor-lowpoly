@@ -26,7 +26,7 @@ ARCH = ((1.17, EAVE), (1.17, 2.66), (0.9, 2.79), (0.5, 2.86))                # h
 
 def running_gear(p):
     """Two trucks of four wheels under a dark frame, a step along each side, and the floor."""
-    lib.block(p, DARK, (-0.72, -3.85, 0.42), (0.72, 3.95, 0.74))
+    lib.block(p, DARK, (-0.46, -3.85, 0.42), (0.46, 3.95, 0.74))
     floor = [*NOSE, (HALF, 4.1), (-HALF, 4.1)]                               # its front follows the dash, a little behind it
     lib.skin(p, WOOD, [[(x * 0.99, y + 0.02, z) for x, y in floor] for z in (0.74, FLOOR)])
     for y in (-2.3, 2.3):
@@ -37,8 +37,8 @@ def running_gear(p):
             lib.block(p, DARK, (-0.5, y + d - 0.05, 0.27), (0.5, y + d + 0.05, 0.45))
     for side in SIDES:
         x = sorted((side * 0.9, side * 1.22))
-        lib.block(p, WOOD, (x[0], -3.5, 0.36), (x[1], 3.2, 0.42))
-        for y in (-3.3, -1.8, -0.4, 1.4, 3.0):                               # brackets from the floor down to the step
+        lib.block(p, WOOD, (x[0], -3.5, 0.36), (x[1], 4.05, 0.42))
+        for y in (-3.3, -1.8, -0.4, 1.4, 3.1):                               # brackets from the floor down to the step
             lib.block(p, DARK, (min(side * 0.92, side * 0.98), y - 0.03, 0.42), (max(side * 0.92, side * 0.98), y + 0.03, 0.74))
 
 
@@ -62,11 +62,11 @@ def open_section(p):
     for side in SIDES:
         def across(a, b, side=side):
             return sorted((side * a, side * b))
-        x = across(0.5, 0.97)
+        x = across(0.38, 0.78)
         lib.block(p, WOOD, (x[0], -3.2, 1.16), (x[1], BULKHEAD, 1.22))
-        x = across(0.46, 0.52)
+        x = across(0.34, 0.4)
         lib.block(p, WOOD, (x[0], -3.2, FLOOR), (x[1], BULKHEAD, 1.72))
-        x = across(0.8, 0.86)
+        x = across(0.62, 0.68)
         lib.block(p, BODY, (x[0], -3.2, FLOOR), (x[1], BULKHEAD, 1.16))
         for y in (-3.15, -2.25, -1.35):
             lib.rod(p, GOLD, (side * 1.07, y, 0.41), (side * 1.07, y, EAVE + 0.03), 0.028, n=4)

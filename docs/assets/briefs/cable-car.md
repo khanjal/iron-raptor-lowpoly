@@ -16,7 +16,7 @@ Read in words only; no picture, plan or model was saved or traced.
 |---|---|---|---|
 | GV_CableCar_01 | 2.44 x 3.15 x 8.24 | at most 1,500 | two trucks of four wheels under a dark frame; floor; a step along each side on brackets; rounded dash with lamp and three panes; two benches with their backs to two levers; three brass poles a side; cabin with five windows a side and a door in each end wall; platform with rail, poles and two red lamps; arched roof, raised middle with six windows a side, bell |
 
-Front +Z (glTF), origin on the street under the middle, one mesh. The step is 0.42 m up and the floor 0.82 m, both as low as the wheels allow.
+Front +Z (glTF), origin on the street under the middle, one mesh. The step is 0.42 m up and runs on to the platform at the back; the floor is 0.82 m up, over the wheels. The benches leave 23 cm of floor for the feet.
 
 - **Kept**: open front and closed back, outward benches, steps, poles, the raised roof. **Faked**: the cabin has no inside, its panes are solid. **Dropped**: the grip under the floor, hand brakes, side lamps, boards with the line's name.
 - **Color**: dark red with cream window frames, ours, with green and blue presets. No number, name or emblem of a real line.

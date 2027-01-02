@@ -30,8 +30,9 @@ class CableCar(unittest.TestCase):
 
     def test_the_front_is_open_and_the_back_is_closed(self):
         """Over the benches' backs only the levers and the poles stand between the two sides; behind, windows fill the same height."""
-        self.assertFalse(inside(self.tris, (0.3, 1.9, 0.5), (1.0, 2.5, 3.2)))
         for side in (-1, 1):
+            low, high = sorted((side * 0.42, side * 1.04))
+            self.assertFalse(inside(self.tris, (low, 1.9, 0.5), (high, 2.5, 3.2)))
             panes = [tri for swatch, tri in self.tris if swatch == GLASS and all(side * x > 0.9 and -3.4 < z < 0.4 and y < 2.6 for x, y, z in tri)]
             self.assertEqual(len(panes), 10)
 
