@@ -16878,6 +16878,159 @@
    ]
   },
   {
+   "id": "GB_ColumnBank_01",
+   "name": "Gray bank with six columns",
+   "type": "building/chicago/bank",
+   "tags": [
+    "1920s",
+    "as-built",
+    "building",
+    "chicago",
+    "city",
+    "classical",
+    "columns",
+    "cream",
+    "exterior",
+    "landmark",
+    "money",
+    "new",
+    "shell",
+    "tan",
+    "usa",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2346,
+   "size": [
+    53.0,
+    78.0,
+    52.9
+   ],
+   "glb": "models/GB_ColumnBank_01.glb",
+   "thumb": "thumbs/GB_ColumnBank_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 46,
+     "hex": "#9A9A94"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#9A9A94",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "46": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Cream",
+     "hex": "#E9DCC0",
+     "swap": {
+      "46": "#E9DCC0"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "46": "#B79A6A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_GrandStore_01",
+   "name": "Department store with corner clock",
+   "type": "building/chicago/department-store",
+   "tags": [
+    "1900s",
+    "as-built",
+    "brown",
+    "building",
+    "chicago",
+    "city",
+    "clock",
+    "columns",
+    "exterior",
+    "granite",
+    "landmark",
+    "new",
+    "shell",
+    "shop",
+    "tan",
+    "usa",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 3034,
+   "size": [
+    55.35,
+    52.2,
+    57.35
+   ],
+   "glb": "models/GB_GrandStore_01.glb",
+   "thumb": "thumbs/GB_GrandStore_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 88,
+     "hex": "#9EA3A6"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#9EA3A6",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "88": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "88": "#B79A6A"
+     }
+    },
+    {
+     "name": "Brown",
+     "hex": "#7A5A44",
+     "swap": {
+      "88": "#7A5A44"
+     }
+    }
+   ]
+  },
+  {
    "id": "GB_BrickBungalow_01",
    "name": "Brick bungalow",
    "type": "building/chicago/house",
@@ -17100,6 +17253,92 @@
    ]
   },
   {
+   "id": "GB_RedCourtBlock_01",
+   "name": "Red office block round a court",
+   "type": "building/chicago/office",
+   "tags": [
+    "1880s",
+    "arches",
+    "as-built",
+    "brick",
+    "brown",
+    "building",
+    "chicago",
+    "city",
+    "court",
+    "exterior",
+    "gray",
+    "grey",
+    "landmark",
+    "new",
+    "red",
+    "shell",
+    "tan",
+    "turret",
+    "usa"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 4970,
+   "size": [
+    54.5,
+    55.8,
+    52.62
+   ],
+   "glb": "models/GB_RedCourtBlock_01.glb",
+   "thumb": "thumbs/GB_RedCourtBlock_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 4,
+     "hex": "#9A5A3A"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#9A5A3A",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#A8553F",
+     "swap": {
+      "4": "#A8553F"
+     }
+    },
+    {
+     "name": "Brown",
+     "hex": "#7A5A44",
+     "swap": {
+      "4": "#7A5A44"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "4": "#B79A6A"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "4": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
    "id": "GB_TerracottaOffice_01",
    "name": "White-tiled office tower with bays",
    "type": "building/chicago/office",
@@ -17131,6 +17370,76 @@
    ],
    "glb": "models/GB_TerracottaOffice_01.glb",
    "thumb": "thumbs/GB_TerracottaOffice_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#F2F2EE",
+     "swap": {}
+    },
+    {
+     "name": "Cream",
+     "hex": "#E9DCC0",
+     "swap": {
+      "68": "#E9DCC0"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "68": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_WhiteOfficeWing_01",
+   "name": "White office building, half of a pair",
+   "type": "building/chicago/office",
+   "tags": [
+    "1920s",
+    "as-built",
+    "bridge",
+    "building",
+    "chicago",
+    "city",
+    "cream",
+    "exterior",
+    "gray",
+    "grey",
+    "landmark",
+    "new",
+    "river",
+    "shell",
+    "skyscraper",
+    "terracotta",
+    "usa"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 3434,
+   "size": [
+    47.2,
+    85.1,
+    54.3
+   ],
+   "glb": "models/GB_WhiteOfficeWing_01.glb",
+   "thumb": "thumbs/GB_WhiteOfficeWing_01.png",
    "parts": {},
    "clips": [],
    "variants": [],
@@ -17242,6 +17551,85 @@
      "hex": "#EFB3AC",
      "swap": {
       "33": "#EFB3AC"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_BoardTower_01",
+   "name": "Stone exchange with copper roof",
+   "type": "building/chicago/tower",
+   "tags": [
+    "1930s",
+    "art-deco",
+    "as-built",
+    "building",
+    "chicago",
+    "city",
+    "clock",
+    "exchange",
+    "exterior",
+    "gray",
+    "grey",
+    "landmark",
+    "limestone",
+    "new",
+    "shell",
+    "skyscraper",
+    "tan",
+    "usa",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2712,
+   "size": [
+    53.5,
+    184.0,
+    60.7
+   ],
+   "glb": "models/GB_BoardTower_01.glb",
+   "thumb": "thumbs/GB_BoardTower_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 93,
+     "hex": "#D9CDB5"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#D9CDB5",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "93": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "93": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "93": "#B79A6A"
      }
     }
    ]
@@ -17382,6 +17770,462 @@
      "hex": "#4A3322",
      "swap": {
       "130": "#4A3322"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_ButtressTower_01",
+   "name": "Stone tower with buttressed crown",
+   "type": "building/chicago/tower",
+   "tags": [
+    "1920s",
+    "as-built",
+    "building",
+    "buttress",
+    "chicago",
+    "city",
+    "crown",
+    "exterior",
+    "gothic",
+    "gray",
+    "grey",
+    "landmark",
+    "limestone",
+    "new",
+    "shell",
+    "skyscraper",
+    "tan",
+    "usa",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1974,
+   "size": [
+    31.1,
+    140.2,
+    42.3
+   ],
+   "glb": "models/GB_ButtressTower_01.glb",
+   "thumb": "thumbs/GB_ButtressTower_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 62,
+     "hex": "#E6DFCF"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#E6DFCF",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "62": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "62": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "62": "#B79A6A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_ChevronTower_01",
+   "name": "Gray tower with gables and spire",
+   "type": "building/chicago/tower",
+   "tags": [
+    "1990s",
+    "as-built",
+    "building",
+    "chevron",
+    "chicago",
+    "city",
+    "dark",
+    "exterior",
+    "landmark",
+    "new",
+    "office",
+    "park",
+    "shell",
+    "skyscraper",
+    "spire",
+    "tan",
+    "usa",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 926,
+   "size": [
+    42.4,
+    303.0,
+    42.8
+   ],
+   "glb": "models/GB_ChevronTower_01.glb",
+   "thumb": "thumbs/GB_ChevronTower_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 88,
+     "hex": "#9EA3A6"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#9EA3A6",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "88": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Dark",
+     "hex": "#5C6066",
+     "swap": {
+      "88": "#5C6066"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "88": "#B79A6A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_GreenGoldTower_01",
+   "name": "Dark green tower with gold top",
+   "type": "building/chicago/tower",
+   "tags": [
+    "1920s",
+    "art-deco",
+    "as-built",
+    "brown",
+    "building",
+    "chicago",
+    "city",
+    "dark",
+    "exterior",
+    "gold",
+    "gray",
+    "green",
+    "grey",
+    "landmark",
+    "new",
+    "shell",
+    "skyscraper",
+    "usa"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1932,
+   "size": [
+    35.7,
+    153.3,
+    30.85
+   ],
+   "glb": "models/GB_GreenGoldTower_01.glb",
+   "thumb": "thumbs/GB_GreenGoldTower_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 91,
+     "hex": "#3F5F46"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#3F5F46",
+     "swap": {}
+    },
+    {
+     "name": "Dark",
+     "hex": "#5C6066",
+     "swap": {
+      "91": "#5C6066"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "91": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Brown",
+     "hex": "#7A5A44",
+     "swap": {
+      "91": "#7A5A44"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_SlantTower_01",
+   "name": "White banded tower with slanting roof",
+   "type": "building/chicago/tower",
+   "tags": [
+    "1980s",
+    "as-built",
+    "building",
+    "chicago",
+    "city",
+    "dark",
+    "diamond",
+    "exterior",
+    "gray",
+    "grey",
+    "landmark",
+    "new",
+    "office",
+    "park",
+    "shell",
+    "skyscraper",
+    "slant",
+    "usa"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1383,
+   "size": [
+    42.8,
+    176.8,
+    42.903
+   ],
+   "glb": "models/GB_SlantTower_01.glb",
+   "thumb": "thumbs/GB_SlantTower_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#E6E2D6",
+     "swap": {}
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "6": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Dark",
+     "hex": "#5C6066",
+     "swap": {
+      "6": "#5C6066"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_TurretTower_01",
+   "name": "Cream tower with turrets and dome",
+   "type": "building/chicago/tower",
+   "tags": [
+    "1920s",
+    "as-built",
+    "building",
+    "chicago",
+    "city",
+    "dome",
+    "exterior",
+    "gray",
+    "grey",
+    "landmark",
+    "new",
+    "river",
+    "shell",
+    "skyscraper",
+    "tan",
+    "terracotta",
+    "turret",
+    "usa",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 3440,
+   "size": [
+    43.4,
+    159.0,
+    51.4
+   ],
+   "glb": "models/GB_TurretTower_01.glb",
+   "thumb": "thumbs/GB_TurretTower_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#E9DCC0",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "33": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Tan",
+     "hex": "#B79A6A",
+     "swap": {
+      "33": "#B79A6A"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "33": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_WhiteShaft_01",
+   "name": "Plain white tower",
+   "type": "building/chicago/tower",
+   "tags": [
+    "1970s",
+    "as-built",
+    "building",
+    "chicago",
+    "city",
+    "cream",
+    "exterior",
+    "gray",
+    "grey",
+    "landmark",
+    "new",
+    "office",
+    "park",
+    "shell",
+    "skyscraper",
+    "stripes",
+    "tall",
+    "usa"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1078,
+   "size": [
+    59.5,
+    338.5,
+    59.8
+   ],
+   "glb": "models/GB_WhiteShaft_01.glb",
+   "thumb": "thumbs/GB_WhiteShaft_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "Windows",
+     "swatch": 157,
+     "hex": "#41576B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As built",
+     "hex": "#F2F2EE",
+     "swap": {}
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "68": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Cream",
+     "hex": "#E9DCC0",
+     "swap": {
+      "68": "#E9DCC0"
      }
     }
    ]
