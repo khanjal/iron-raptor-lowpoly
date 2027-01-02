@@ -212,12 +212,42 @@ PARIS = (
     ("GB_OldParisHouse_01", "Old plaster house with shutters", "house", "1700s narrow shop home chimneys", "egg_white", ("Cream", "Pink", "Yellow")),
     ("GB_ParisModernFlats_01", "Round-cornered white flats", "apartments", "1930s art-deco streamline balcony home", "porcelain", ("Cream", "Tan", "Gray")),
 )
+NEIGHBOURS_TOKYO = (
+    ("GB_SignEdgeBuilding_01", "Narrow building with sign boxes", "office", "restaurants signs mixed-use", "paint_white", ("Gray", "Tan", "Dark")),
+    ("GB_GlassSliver_01", "Narrow glass office building", "office", "modern terrace", "porcelain", ("Gray", "Dark", "Tan")),
+    ("GB_SetbackFlats_01", "Narrow tiled flats that step back", "apartments", "flats balcony parking home", "wallpaper", ("White", "Gray", "Brown")),
+    ("GB_WoodenShopRow_01", "Row of three old wooden shops", "shophouse", "traditional tiled-roof lattice lantern shop row", "fabric_brown", ("Dark", "Tan")),
+)
+NEIGHBOURS_LONDON = (
+    ("GB_BrickOffices_01", "Victorian brick offices with gables", "office", "1880s victorian shops chimneys", "brick", ("Brown", "Tan")),
+    ("GB_StoneCornerOffices_01", "Pale stone offices on a corner", "office", "1900s edwardian shops dome corner", "linen", ("Tan", "Gray")),
+    ("GB_SixtiesOffices_01", "Plain concrete office block", "office", "1960s modernist shops", "concrete", ("White", "Tan")),
+    ("GB_BrickWharf_01", "Old river warehouse", "warehouse", "1870s wharf brick hoist gables", "tan_uniform", ("Gray", "Brown")),
+)
+NEIGHBOURS_PARIS = (
+    ("GB_BowStoneHouse_01", "Stone house with bow windows and shops", "apartments", "1900s shops awning flats balcony home", "stucco", ("White", "Cream")),
+    ("GB_ShutterHouse_01", "Plaster house with gray shutters", "apartments", "1830s shops awning flats shutters home", "egg_white", ("Cream", "Yellow", "Pink")),
+    ("GB_OchreBrickFlats_01", "Ocher brick flats with bays", "apartments", "1930s social-housing shops flats home", "egg_brown", ("Red", "Tan")),
+)
+NEIGHBOURS_LAS_VEGAS = (
+    ("GB_ShopArcade_01", "Two-story shopping arcade", "store", "strip shops arcade terrace tiled-roof towers", "wallpaper", ("White", "Pink", "Cream")),
+    ("GB_CasinoHall_01", "Flat casino hall", "casino", "strip gambling canopy sign roof", "stucco", ("White", "Tan", "Pink")),
+    ("GB_StripSlabHotel_01", "Plain hotel slab", "hotel", "1970s strip rooms canopy sign", "label_white", ("Tan", "Pink", "Cream")),
+)
+NEIGHBOURS_SAN_FRANCISCO = (
+    ("GB_CornerStoreFlats_01", "Corner store with flats above", "apartments", "shop grocery painted wood bay-window home", "siding_green", ("White", "Blue", "Yellow", "Pink")),
+    ("GB_BrickHotelFlats_01", "Brick apartment hotel", "apartments", "1910s hotel bay-window fire-escape sign home", "brick", ("Brown", "Tan", "Gray")),
+)
+NEIGHBOURS_NEW_YORK = (
+    ("GB_SetbackLoft_01", "Loft building with setbacks", "office", "1920s garment workshops setback water-tower", "tan_uniform", ("Red", "Brown", "Gray")),
+    ("GB_TwoStoryShops_01", "Low row of shops", "store", "two-story shops taxpayer row", "fabric_brown", ("Red", "Tan", "Gray")),
+)
 PLACES = (("city", "city usa", CITY), ("main-street", "town main-street usa", STREET), ("town", "town lod background usa", HOUSES),
-          ("new-york", "city new-york usa", NEW_YORK), ("new-york", "city new-york usa landmark", NEW_YORK_SQUARES + NEW_YORK_PARK),
-          ("san-francisco", "city san-francisco usa", SAN_FRANCISCO), ("san-francisco", "city san-francisco usa landmark", SF_CORNERS),
-          ("las-vegas", "city las-vegas usa desert", LAS_VEGAS), ("las-vegas", "city las-vegas usa desert landmark", VEGAS_STRIP + VEGAS_DOWNTOWN),
+          ("new-york", "city new-york usa", NEW_YORK + NEIGHBOURS_NEW_YORK), ("new-york", "city new-york usa landmark", NEW_YORK_SQUARES + NEW_YORK_PARK),
+          ("san-francisco", "city san-francisco usa", SAN_FRANCISCO + NEIGHBOURS_SAN_FRANCISCO), ("san-francisco", "city san-francisco usa landmark", SF_CORNERS),
+          ("las-vegas", "city las-vegas usa desert", LAS_VEGAS + NEIGHBOURS_LAS_VEGAS), ("las-vegas", "city las-vegas usa desert landmark", VEGAS_STRIP + VEGAS_DOWNTOWN),
           ("chicago", "city chicago usa", CHICAGO), ("chicago", "city chicago usa landmark", CHICAGO_RIVER + CHICAGO_LOOP),
-          ("tokyo", "city tokyo japan asia", TOKYO), ("london", "city london england europe", LONDON), ("paris", "city paris france europe", PARIS),
+          ("tokyo", "city tokyo japan asia", TOKYO + NEIGHBOURS_TOKYO), ("london", "city london england europe", LONDON + NEIGHBOURS_LONDON), ("paris", "city paris france europe", PARIS + NEIGHBOURS_PARIS),
           ("paris", "city paris france europe landmark", PARIS_GRAND + PARIS_RIVER),
           ("london", "city london england europe landmark", LONDON_RIVER + LONDON_CITY),
           ("tokyo", "city tokyo japan asia landmark", TOKYO_CROSSINGS + TOKYO_LANDMARKS))
@@ -236,5 +266,7 @@ SCRIPTS = (("city_blocks", (CITY,)), ("town_street", (STREET, HOUSES)), ("city_t
            ("vegas_strip", (tuple(row for row in VEGAS_STRIP if row not in WHEELS),)), ("vegas_downtown", (VEGAS_DOWNTOWN,)), ("big_wheels", (WHEELS,)),
            ("paris_grand", (PARIS_GRAND,)), ("paris_river", (PARIS_RIVER,)),
            ("london_river", (tuple(row for row in LONDON_RIVER if row not in WHEELS),)), ("london_city", (LONDON_CITY,)),
-           ("tokyo_crossings", (TOKYO_CROSSINGS,)), ("tokyo_landmarks", (TOKYO_LANDMARKS,)))
+           ("tokyo_crossings", (TOKYO_CROSSINGS,)), ("tokyo_landmarks", (TOKYO_LANDMARKS,)),
+           ("neighbours_abroad", (NEIGHBOURS_TOKYO, NEIGHBOURS_LONDON, NEIGHBOURS_PARIS)),
+           ("neighbours_usa", (NEIGHBOURS_LAS_VEGAS, NEIGHBOURS_SAN_FRANCISCO, NEIGHBOURS_NEW_YORK)))
 BUILD_BUILDINGS = {script: {"script": f"{script}.py", "ids": [row[0] for rows in groups for row in rows]} for script, groups in SCRIPTS}

@@ -1287,6 +1287,12 @@ Fourteen models for Tokyo (`art/scripts/tokyo_crossings.py`, `tokyo_landmarks.py
 
 Checked with `tests/test_city_buildings.py` and looked at from the street, back, side, close and front in three.js. **Not checked:** in the game, at night, FBX, or by someone who lives there. Sizes the brief calls judged come from the city's list.
 
+## Ordinary neighbours and things on the pavement (2027-01-02)
+
+Eighteen plain buildings to stand between the known ones (`art/scripts/neighbours_abroad.py`, `neighbours_usa.py`, `NEIGHBOURS_...` in `tools/catalog_buildings.py`, brief `docs/assets/briefs/neighbours.md`): Las Vegas 3, Tokyo 4, London 4, Paris 3, San Francisco 2, New York 2. And nine street pieces of at most 500 triangles (`art/scripts/street_corners.py`, `CORNERS` in `tools/catalog_abroad.py`, brief `streets-abroad.md`). The site goes to 2,611. None stands for one real building, and every sign is blank.
+
+New in `landmark_kit.py`: `shop_floor` (shop windows with street doors between them) and `back_door`. The treads of the two station stairs lie flat on the pavement and get darker, because nothing can go below the ground a model stands on. Checked with `tests/test_city_buildings.py` and `tests/test_streets_abroad.py` and looked at from the street, back, close and above in three.js. **Not checked:** in the game, at night, FBX.
+
 ## A 1950s office: 14 things and 11 to wear (2027-01-02)
 
 Asked for by the office game, whose floors can be in the style of the 1950s. `desk_fifties.py` (group `desk_fifties`, `tools/catalog_things.py`, brief `docs/assets/briefs/fifties-things.md`): typewriter, rotary card file, adding machine, tape recorder, pen and ink, blotter, alarm clock, coffee pot, press camera, handbag, hatbox, record, milkshake and a sunburst wall clock. `worn_fifties.py` (group `worn_fifties`, `tools/catalog_worn.py`, brief `worn.md`, "The 1950s"): three hats, a hair scarf, two pairs of glasses, a silk scarf, a bolo tie, a carnation, pens in a pocket and a charm bracelet. The site goes to 2,424. `catalog_things.py` is meant to take more sets like this one.

@@ -4,7 +4,9 @@ Plain data like catalog.py, which merges BUILD_ABROAD, ASSETS_ABROAD and PAINTS_
 """
 
 RED, GREEN, NAVY, WHITE, BLACK, IRON, BROWN = "label_red", "tile_green", "navy", "enamel_white", "black", "pine", "fabric_brown"
+YELLOW = "paint_yellow"
 BODY, LOWER, CASTING, STEEL = "Body", "Lower body", "Cast iron", "Lattice"
+NEW_YORK, AMERICA = "new-york usa", "usa new-york chicago san-francisco"
 PARIS, LONDON, TOKYO = "paris france europe", "london uk england britain europe", "tokyo japan asia"
 
 
@@ -30,14 +32,26 @@ STREETS = {
     "GR_VendingMachinesFar_01": _far("Two drink machines", "street/furniture/vending-machine", TOKYO, "vending soda lit"),
     "GR_UtilityPoleFar_01": _far("Concrete utility pole", "street/utilities/utility-pole", TOKYO, "electric power transformer lamp"),
 }
+CORNERS = {
+    "GR_MetroStairsFar_01": _far("Metro stairs", "street/furniture/station-stairs", PARIS, "subway entrance railing lamps sign"),
+    "GR_SubwayStairsFar_01": _far("Subway stairs", "street/furniture/station-stairs", NEW_YORK, "metro entrance railing globe lamps"),
+    "GR_CafeTerraceFar_01": _far("Café terrace", "street/furniture/cafe-terrace", PARIS, "cafe tables chairs parasol plants"),
+    "GR_FoodCartFar_01": _far("Food cart with umbrella", "street/furniture/food-cart", NEW_YORK, "hot-dog pretzel vendor street food"),
+    "GR_NewsBoxesFar_01": _far("Newspaper boxes", "street/furniture/news-box", AMERICA, "newspaper row coin"),
+    "GR_MarketStallFar_01": _far("Market stall", "street/furniture/market-stall", LONDON, "fruit canvas striped market"),
+    "GR_CrossingBeaconFar_01": _far("Crossing beacon", "street/lights/crossing-beacon", LONDON, "zebra crossing amber globe pole"),
+    "GR_ShopFlagsFar_01": _far("Shop flags", "street/furniture/shop-flag", TOKYO, "banner blank shop row"),
+    "GR_StoneLanternFar_01": _far("Stone lantern", "street/lights/stone-lantern", TOKYO, "temple shrine garden light"),
+}
 TOWERS = {
     "GB_IronTower_01": _tower("Iron lattice tower", "lattice-tower", PARIS, "wrought iron tall arches"),
     "GB_GothicClockTower_01": _tower("Gothic clock tower", "clock-tower", LONDON, "bell belfry stone spire"),
     "GB_RedLatticeTower_01": _tower("Red and white lattice tower", "lattice-tower", TOKYO, "broadcast antenna steel tall observation"),
 }
-ASSETS_ABROAD = {**STREETS, **TOWERS}
+ASSETS_ABROAD = {**STREETS, **CORNERS, **TOWERS}
 BUILD_ABROAD = {
     "streets_abroad": {"script": "streets_abroad.py", "ids": list(STREETS)},
+    "street_corners": {"script": "street_corners.py", "ids": list(CORNERS)},
     "landmark_towers": {"script": "landmark_towers.py", "ids": list(TOWERS)},
 }
 
@@ -52,7 +66,7 @@ PAINTS_ABROAD = {
     "GV_ParisBusFar_01": _paint("Pale green", {LOWER: GREEN, "Upper body": WHITE}, Blue="truck_blue", Teal="trailer_teal"),
     "GV_DoubleDeckerFar_01": _paint("Red", {BODY: RED}, Green="tractor_green", Blue="truck_blue", Cream="enamel_cream"),
     "GV_BlackCabFar_01": _paint("Black", {BODY: BLACK}, Navy=NAVY, Maroon="barn_red", White=WHITE),
-    "GV_TaxiTokyoFar_01": _paint("Navy", {BODY: NAVY}, Black=BLACK, Yellow="paint_yellow", Green="tractor_green"),
+    "GV_TaxiTokyoFar_01": _paint("Navy", {BODY: NAVY}, Black=BLACK, Yellow=YELLOW, Green="tractor_green"),
     "GV_KeiVanFar_01": _paint("White", {BODY: WHITE}, Silver="office_grey", Blue="tile_blue", Black=BLACK),
     "GR_NewsKioskFar_01": _paint("Green", {"Walls and dome": IRON}, Brown="dark_brown", Gray="metal_dark"),
     "GR_PosterColumnFar_01": _paint("Green", {"Foot and dome": IRON}, Brown="dark_brown", Gray="metal_dark"),
@@ -61,6 +75,15 @@ PAINTS_ABROAD = {
     "RS_PhoneBoxRedFar_01": _paint("Red", {"Frame and dome": RED}, Green="tractor_green", Black="metal_dark"),
     "GR_VendingMachinesFar_01": _paint("Red and white", {"First cabinet": RED, "Second cabinet": WHITE}, Blue="truck_blue", Green="tractor_green"),
     "GR_UtilityPoleFar_01": _paint("Concrete", {"Pole": "concrete"}, Wood="bark"),
+    "GR_MetroStairsFar_01": _paint("Green", {"Railing and stems": IRON}, Black=BLACK, Gray="metal_dark"),
+    "GR_SubwayStairsFar_01": _paint("Green", {"Railing": IRON}, Black="metal_dark", Blue="truck_blue"),
+    "GR_CafeTerraceFar_01": _paint("Red", {"Parasols": RED}, Cream="enamel_cream", Green="tractor_green", Blue="truck_blue"),
+    "GR_FoodCartFar_01": _paint("Green and white", {"Umbrella A": "tractor_green", "Umbrella B": WHITE}, Red=RED, Blue="truck_blue"),
+    "GR_NewsBoxesFar_01": _paint("Four colors", {"First box": "truck_blue", "Second box": RED}, White=WHITE, Orange="food_orange"),
+    "GR_MarketStallFar_01": _paint("Green and white", {"Stripes": "roof_green"}, Red=RED, Blue="truck_blue"),
+    "GR_CrossingBeaconFar_01": _paint("Black and white", {"Dark rings": BLACK}, Gray="metal_dark"),
+    "GR_ShopFlagsFar_01": _paint("Red, white and blue", {"First flag": RED, "Third flag": "label_blue"}, Yellow=YELLOW, Green="tractor_green"),
+    "GR_StoneLanternFar_01": _paint("Gray stone", {"Whole lantern": "rock"}, Mossy="fabric_green", Pale="concrete"),
     "GB_IronTower_01": _paint("Brown", {STEEL: BROWN}, Gray="metal_dark", Gold="gold"),
     "GB_GothicClockTower_01": _paint("Cream stone", {"Shaft": "stucco"}, Gray="office_grey", Brick="brick"),
     "GB_RedLatticeTower_01": _paint("Red and white", {"Lattice A": RED, "Lattice B and buildings": WHITE}, Orange="basket_orange", Blue="truck_blue"),
