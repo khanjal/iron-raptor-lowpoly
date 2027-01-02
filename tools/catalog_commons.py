@@ -29,6 +29,7 @@ def _machine(**more):
     return {"base": "Blue", "parts": {"Color": "truck_blue", "Frame": "metal_dark", **more}, "presets": _RED}
 
 
+_WALLS = "Walls and bench"                       # of the photo booth
 PAINTS_COMMONS = {
     "GS_DeskBike_01": _machine(Board="laminate"),
     "GS_DeskTreadmill_01": _machine(Board="laminate"),
@@ -40,7 +41,7 @@ PAINTS_COMMONS = {
     "GH_CueRack_01": {"base": "Dark wood", "parts": {"Board": "wood_dark"}, "presets": {"Light wood": {"set": {"Board": "wood_light"}}}},
     "GH_ChessTable_01": {"base": "Dark wood", "parts": {"Table and dark squares": "wood_dark", "Light squares": "wood_light", "Men at the front": "horn_cream", "Men at the back": "black"},
                          "presets": {"Red men": {"set": {"Men at the back": "barn_red"}}}},
-    "GH_PhotoBooth_01": {"base": "Teal", "parts": {"Walls and bench": "trailer_teal", "Cloth and sign": "cloth_red"},
-                         "presets": {"Yellow": {"set": {"Walls and bench": "paint_yellow"}}, "Gray": {"set": {"Walls and bench": "metal_galv"}}}},
+    "GH_PhotoBooth_01": {"base": "Teal", "parts": {_WALLS: "trailer_teal", "Cloth and sign": "cloth_red"},
+                         "presets": {"Yellow": {"set": {_WALLS: "paint_yellow"}}, "Gray": {"set": {_WALLS: "metal_galv"}}}},
     "GH_PingPong_01": {"base": "Blue", "parts": {"Top": "truck_blue", "Frame": "metal_dark"}, "presets": {"Green": {"set": {"Top": "pine"}}}},
 }
