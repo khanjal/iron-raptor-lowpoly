@@ -40387,6 +40387,202 @@
    ]
   },
   {
+   "id": "GB_GothicClockTower_01",
+   "name": "Gothic clock tower",
+   "type": "building/landmark/clock-tower",
+   "tags": [
+    "belfry",
+    "bell",
+    "brick",
+    "britain",
+    "city",
+    "cream-stone",
+    "england",
+    "europe",
+    "gray",
+    "grey",
+    "landmark",
+    "london",
+    "new",
+    "skyline",
+    "spire",
+    "stone",
+    "uk"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2060,
+   "size": [
+    14.7,
+    96.0,
+    14.7
+   ],
+   "glb": "models/GB_GothicClockTower_01.glb",
+   "thumb": "thumbs/GB_GothicClockTower_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Shaft",
+     "swatch": 93,
+     "hex": "#D9CDB5"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Cream stone",
+     "hex": "#D9CDB5",
+     "swap": {}
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "93": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Brick",
+     "hex": "#A8553F",
+     "swap": {
+      "93": "#A8553F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_IronTower_01",
+   "name": "Iron lattice tower",
+   "type": "building/landmark/lattice-tower",
+   "tags": [
+    "arches",
+    "brown",
+    "city",
+    "europe",
+    "france",
+    "gold",
+    "gray",
+    "grey",
+    "iron",
+    "landmark",
+    "new",
+    "paris",
+    "skyline",
+    "tall",
+    "wrought"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2206,
+   "size": [
+    126.0,
+    330.0,
+    126.0
+   ],
+   "glb": "models/GB_IronTower_01.glb",
+   "thumb": "thumbs/GB_IronTower_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Lattice",
+     "swatch": 58,
+     "hex": "#7A5A44"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown",
+     "hex": "#7A5A44",
+     "swap": {}
+    },
+    {
+     "name": "Gray",
+     "hex": "#4A525A",
+     "swap": {
+      "58": "#4A525A"
+     }
+    },
+    {
+     "name": "Gold",
+     "hex": "#D4AF37",
+     "swap": {
+      "58": "#D4AF37"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_RedLatticeTower_01",
+   "name": "Red and white lattice tower",
+   "type": "building/landmark/lattice-tower",
+   "tags": [
+    "antenna",
+    "asia",
+    "blue",
+    "broadcast",
+    "city",
+    "japan",
+    "landmark",
+    "new",
+    "observation",
+    "orange",
+    "red-and-white",
+    "skyline",
+    "steel",
+    "tall",
+    "tokyo"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2494,
+   "size": [
+    98.0,
+    332.0,
+    98.0
+   ],
+   "glb": "models/GB_RedLatticeTower_01.glb",
+   "thumb": "thumbs/GB_RedLatticeTower_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Lattice A",
+     "swatch": 102,
+     "hex": "#C0392B"
+    },
+    {
+     "part": "Lattice B and buildings",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red and white",
+     "hex": "#C0392B",
+     "swap": {}
+    },
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {
+      "102": "#D9702A"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "102": "#2F5F8F"
+     }
+    }
+   ]
+  },
+  {
    "id": "GB_CasinoCrescent_01",
    "name": "Curved casino resort",
    "type": "building/las-vegas/casino",
@@ -156128,6 +156324,69 @@
    ]
   },
   {
+   "id": "RS_PhoneBoxRedFar_01",
+   "name": "Red phone box, distant",
+   "type": "roadside/phones/booth",
+   "tags": [
+    "background",
+    "black",
+    "britain",
+    "city",
+    "distant",
+    "england",
+    "europe",
+    "green",
+    "kiosk",
+    "lod",
+    "london",
+    "new",
+    "red",
+    "telephone",
+    "uk"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 484,
+   "size": [
+    0.93,
+    2.5,
+    0.93
+   ],
+   "glb": "models/RS_PhoneBoxRedFar_01.glb",
+   "thumb": "thumbs/RS_PhoneBoxRedFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Frame and dome",
+     "swatch": 102,
+     "hex": "#C0392B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#C0392B",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "102": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#4A525A",
+     "swap": {
+      "102": "#4A525A"
+     }
+    }
+   ]
+  },
+  {
    "id": "RS_Payphone_01",
    "name": "Wall payphone",
    "type": "roadside/phones/payphone",
@@ -218168,6 +218427,70 @@
    ]
   },
   {
+   "id": "GR_NewsKioskFar_01",
+   "name": "News kiosk, distant",
+   "type": "street/furniture/kiosk",
+   "tags": [
+    "background",
+    "brown",
+    "city",
+    "distant",
+    "europe",
+    "france",
+    "gray",
+    "green",
+    "grey",
+    "lod",
+    "magazines",
+    "new",
+    "newspaper",
+    "paris",
+    "shop",
+    "stand"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 384,
+   "size": [
+    3.9,
+    4.07,
+    2.6
+   ],
+   "glb": "models/GR_NewsKioskFar_01.glb",
+   "thumb": "thumbs/GR_NewsKioskFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls and dome",
+     "swatch": 52,
+     "hex": "#2F5A3A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#2F5A3A",
+     "swap": {}
+    },
+    {
+     "name": "Brown",
+     "hex": "#4A3322",
+     "swap": {
+      "52": "#4A3322"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#4A525A",
+     "swap": {
+      "52": "#4A525A"
+     }
+    }
+   ]
+  },
+  {
    "id": "GR_LitterBin_01",
    "name": "Street litter bin",
    "type": "street/furniture/litter-bin",
@@ -218342,6 +218665,78 @@
      "hex": "#8A8D91",
      "swap": {
       "40": "#8A8D91"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_PillarBoxFar_01",
+   "name": "Pillar box, distant",
+   "type": "street/furniture/mail-box",
+   "tags": [
+    "background",
+    "blue",
+    "britain",
+    "city",
+    "distant",
+    "england",
+    "europe",
+    "gold",
+    "green",
+    "letters",
+    "lod",
+    "london",
+    "mail",
+    "new",
+    "post",
+    "red",
+    "uk"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 286,
+   "size": [
+    0.541,
+    1.6,
+    0.541
+   ],
+   "glb": "models/GR_PillarBoxFar_01.glb",
+   "thumb": "thumbs/GR_PillarBoxFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Box and cap",
+     "swatch": 102,
+     "hex": "#C0392B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#C0392B",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "102": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "102": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Gold",
+     "hex": "#D4AF37",
+     "swap": {
+      "102": "#D4AF37"
      }
     }
    ]
@@ -218579,6 +218974,68 @@
    ]
   },
   {
+   "id": "GR_PosterColumnFar_01",
+   "name": "Poster column, distant",
+   "type": "street/furniture/poster-column",
+   "tags": [
+    "advertising",
+    "background",
+    "brown",
+    "city",
+    "distant",
+    "europe",
+    "france",
+    "gray",
+    "green",
+    "grey",
+    "lod",
+    "new",
+    "paris",
+    "theater"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 442,
+   "size": [
+    1.9,
+    6.2,
+    1.9
+   ],
+   "glb": "models/GR_PosterColumnFar_01.glb",
+   "thumb": "thumbs/GR_PosterColumnFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Foot and dome",
+     "swatch": 52,
+     "hex": "#2F5A3A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#2F5A3A",
+     "swap": {}
+    },
+    {
+     "name": "Brown",
+     "hex": "#4A3322",
+     "swap": {
+      "52": "#4A3322"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#4A525A",
+     "swap": {
+      "52": "#4A525A"
+     }
+    }
+   ]
+  },
+  {
    "id": "GR_Turnstile_01",
    "name": "Tripod turnstile",
    "type": "street/furniture/turnstile",
@@ -218665,6 +219122,73 @@
      "hex": "#1B1B1E",
      "swap": {
       "129": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_VendingMachinesFar_01",
+   "name": "Two drink machines, distant",
+   "type": "street/furniture/vending-machine",
+   "tags": [
+    "asia",
+    "background",
+    "blue",
+    "city",
+    "distant",
+    "green",
+    "japan",
+    "lit",
+    "lod",
+    "new",
+    "red-and-white",
+    "soda",
+    "tokyo",
+    "vending"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 240,
+   "size": [
+    2.04,
+    1.83,
+    0.73
+   ],
+   "glb": "models/GR_VendingMachinesFar_01.glb",
+   "thumb": "thumbs/GR_VendingMachinesFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "First cabinet",
+     "swatch": 102,
+     "hex": "#C0392B"
+    },
+    {
+     "part": "Second cabinet",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red and white",
+     "hex": "#C0392B",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "102": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "102": "#3F7D3A"
      }
     }
    ]
@@ -219447,6 +219971,59 @@
      "hex": "#1B1B1E",
      "swap": {
       "84": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_StreetLamp_ParisFar_01",
+   "name": "Street lamp, cast iron, distant",
+   "type": "street/lights/lamp-post",
+   "tags": [
+    "background",
+    "black",
+    "city",
+    "distant",
+    "europe",
+    "france",
+    "green",
+    "lantern",
+    "light",
+    "lod",
+    "new",
+    "paris"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 310,
+   "size": [
+    0.72,
+    5.0,
+    0.566
+   ],
+   "glb": "models/GR_StreetLamp_ParisFar_01.glb",
+   "thumb": "thumbs/GR_StreetLamp_ParisFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Cast iron",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#2F5A3A",
+     "swap": {
+      "7": "#2F5A3A"
      }
     }
    ]
@@ -222228,6 +222805,61 @@
      "swap": {
       "13": "#3F7D3A",
       "64": "#3F7D3A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_UtilityPoleFar_01",
+   "name": "Concrete utility pole, distant",
+   "type": "street/utilities/utility-pole",
+   "tags": [
+    "asia",
+    "background",
+    "city",
+    "concrete",
+    "distant",
+    "electric",
+    "japan",
+    "lamp",
+    "lod",
+    "new",
+    "power",
+    "tokyo",
+    "transformer",
+    "wood"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 472,
+   "size": [
+    1.9,
+    12.0,
+    1.698
+   ],
+   "glb": "models/GR_UtilityPoleFar_01.glb",
+   "thumb": "thumbs/GR_UtilityPoleFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Pole",
+     "swatch": 46,
+     "hex": "#9A9A94"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Concrete",
+     "hex": "#9A9A94",
+     "swap": {}
+    },
+    {
+     "name": "Wood",
+     "hex": "#5A4630",
+     "swap": {
+      "46": "#5A4630"
      }
     }
    ]
@@ -230091,6 +230723,73 @@
    ]
   },
   {
+   "id": "GV_ParisBusFar_01",
+   "name": "City bus, white and green, distant",
+   "type": "vehicles/road/city-bus",
+   "tags": [
+    "background",
+    "blue",
+    "bus",
+    "city",
+    "distant",
+    "europe",
+    "france",
+    "lod",
+    "new",
+    "pale-green",
+    "paris",
+    "public",
+    "teal",
+    "transit"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 428,
+   "size": [
+    2.61,
+    3.18,
+    12.09
+   ],
+   "glb": "models/GV_ParisBusFar_01.glb",
+   "thumb": "thumbs/GV_ParisBusFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Lower body",
+     "swatch": 72,
+     "hex": "#7FA98A"
+    },
+    {
+     "part": "Upper body",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Pale green",
+     "hex": "#7FA98A",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "72": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "72": "#5FA5A0"
+     }
+    }
+   ]
+  },
+  {
    "id": "GV_GroundCar_NeonFar_01",
    "name": "Ground car, neon future, distant",
    "type": "vehicles/road/coupe",
@@ -230327,6 +231026,80 @@
      "hex": "#E6E2D6",
      "swap": {
       "13": "#E6E2D6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_DoubleDeckerFar_01",
+   "name": "Double-decker bus, distant",
+   "type": "vehicles/road/double-decker",
+   "tags": [
+    "background",
+    "blue",
+    "britain",
+    "bus",
+    "city",
+    "cream",
+    "distant",
+    "england",
+    "europe",
+    "floors",
+    "green",
+    "lod",
+    "london",
+    "new",
+    "public",
+    "red",
+    "transit",
+    "two",
+    "uk"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 496,
+   "size": [
+    2.58,
+    4.39,
+    11.29
+   ],
+   "glb": "models/GV_DoubleDeckerFar_01.glb",
+   "thumb": "thumbs/GV_DoubleDeckerFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 102,
+     "hex": "#C0392B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#C0392B",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "102": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "102": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Cream",
+     "hex": "#EBDDB5",
+     "swap": {
+      "102": "#EBDDB5"
      }
     }
    ]
@@ -237853,6 +238626,78 @@
    ]
   },
   {
+   "id": "GV_BlackCabFar_01",
+   "name": "Black cab, distant",
+   "type": "vehicles/road/taxi",
+   "tags": [
+    "background",
+    "black",
+    "britain",
+    "car",
+    "city",
+    "distant",
+    "england",
+    "europe",
+    "hackney",
+    "lod",
+    "london",
+    "maroon",
+    "navy",
+    "new",
+    "taxi",
+    "uk",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 476,
+   "size": [
+    2.2,
+    1.98,
+    4.9
+   ],
+   "glb": "models/GV_BlackCabFar_01.glb",
+   "thumb": "thumbs/GV_BlackCabFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {}
+    },
+    {
+     "name": "Navy",
+     "hex": "#2B3A55",
+     "swap": {
+      "7": "#2B3A55"
+     }
+    },
+    {
+     "name": "Maroon",
+     "hex": "#8E2F2A",
+     "swap": {
+      "7": "#8E2F2A"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "7": "#F2F2EE"
+     }
+    }
+   ]
+  },
+  {
    "id": "GV_TaxiFar_01",
    "name": "Taxi, distant",
    "type": "vehicles/road/taxi",
@@ -237908,6 +238753,77 @@
      "part": "Checks and trim",
      "swatch": 7,
      "hex": "#1B1B1E"
+    }
+   ]
+  },
+  {
+   "id": "GV_TaxiTokyoFar_01",
+   "name": "Tall hatchback taxi, distant",
+   "type": "vehicles/road/taxi",
+   "tags": [
+    "asia",
+    "background",
+    "black",
+    "blue",
+    "cab",
+    "car",
+    "city",
+    "distant",
+    "green",
+    "hybrid",
+    "japan",
+    "lod",
+    "navy",
+    "new",
+    "tokyo",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 436,
+   "size": [
+    1.72,
+    1.82,
+    4.37
+   ],
+   "glb": "models/GV_TaxiTokyoFar_01.glb",
+   "thumb": "thumbs/GV_TaxiTokyoFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Navy",
+     "hex": "#2B3A55",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "20": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "20": "#E0B83A"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "20": "#3F7D3A"
+     }
     }
    ]
   },
@@ -238389,6 +239305,76 @@
      "part": "Seats",
      "swatch": 65,
      "hex": "#8A8D91"
+    }
+   ]
+  },
+  {
+   "id": "GV_KeiVanFar_01",
+   "name": "Kei van, distant",
+   "type": "vehicles/road/van",
+   "tags": [
+    "asia",
+    "background",
+    "black",
+    "blue",
+    "city",
+    "delivery",
+    "distant",
+    "japan",
+    "lod",
+    "mini",
+    "new",
+    "silver",
+    "small",
+    "tokyo",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 428,
+   "size": [
+    1.71,
+    1.89,
+    3.4
+   ],
+   "glb": "models/GV_KeiVanFar_01.glb",
+   "thumb": "thumbs/GV_KeiVanFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {}
+    },
+    {
+     "name": "Silver",
+     "hex": "#B8BBBE",
+     "swap": {
+      "68": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#7FB3C8",
+     "swap": {
+      "68": "#7FB3C8"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "68": "#1B1B1E"
+     }
     }
    ]
   },

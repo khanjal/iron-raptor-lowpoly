@@ -2321,6 +2321,14 @@ PAINTS.update(catalog_elevated.PAINTS_ELEVATED)
 for _id, _r in {**catalog_elevated.ASSETS_ELEVATED, **catalog_elevated.ASSETS_CABLE}.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
 
+# ===== Streets and towers of Paris, London and Tokyo (tools/catalog_abroad.py) =========================================
+import catalog_abroad  # noqa: E402
+
+BUILD.update(catalog_abroad.BUILD_ABROAD)
+PAINTS.update(catalog_abroad.PAINTS_ABROAD)
+for _id, _r in catalog_abroad.ASSETS_ABROAD.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
 # ===== The break room (tools/catalog_break_room.py) ===================================================================
 import catalog_break_room  # noqa: E402
 
