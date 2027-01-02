@@ -137,6 +137,31 @@ Twenty pieces of an ordinary day (`worn_everyday.py`), at the same wear points a
 | RainbowPin (3) | chest | a round pin with the stripes of the rainbow, the transgender or the bisexual flag; the rim is the part to recolour; the palette has no deep pink, so the last one has its red |
 | RibbonPin | chest | a folded ribbon; the colour says for which cause |
 
+## Explorer (2027-01-02)
+
+Twenty pieces for places far from an office (`worn_explorer.py`): snow, sea, jungle, desert and space. Same wear points, same limits.
+
+| Item | Point | What makes it that one |
+| --- | --- | --- |
+| TrapperHat | hat | a fur front turned up, flaps that hang over ears and neck, longest at the ears, edged with fur |
+| BushHat | hat | a wide brim pinned up on the wearer's left, a cord under the chin |
+| CaptainCap | hat | a white top wider than its band and higher in front, black peak, gold cord, gold anchor |
+| SailorCap | hat | a round crown in a turned-up brim |
+| RainHat | hat | eight seams, a brim short in front and long behind |
+| NetHat | hat | a round brim with a see-through net down to the shoulders, a cord in its hem |
+| BubbleHelmet | hat | a clear bubble with room for tall hair, on a ring over the shoulders; two hose sockets, a red catch, a light at the left |
+| SkiGoggles | face | one curved lens with a streak of light, soft back, strap 34 mm wide |
+| GlacierGlasses | face | round and black, leather shields at the sides and over the nose |
+| TrekPack | back | lid with two straps, front pocket, a bottle on one side, a cup on the other, a rolled mat below |
+| LifePack | back | a white box, two tanks, three lights and a dial, a hose down each side |
+| BackSnowshoes | back | two snowshoes side by side (`explorer_shapes.py`, also on the wall as `GD_Snowshoes_01`) |
+| KnitCollar | neck | three loose rolls |
+| NeckBinoculars | hang | two barrels with a bridge and a wheel, on a strap |
+| NeckCompass | hang | a round dial with a red and a blue needle, on a cord |
+| Patch (3) | chest | a stitched rim; a mountain, a moon with a rocket, a sail |
+| ChestRadio | chest | antenna, lit window, grille, clip behind |
+| RopeBracelet | wrist | two cords wound round each other, a clasp |
+
 ## Moustaches (2027-01-02)
 
 Seven named styles beside the handlebar, for a game where a moustache goes with any beard and any glasses. The lip of all ten people and the four wardrobe bodies lies within about 2 mm of one curve near the middle when measured from the `face` point, so one model fits everyone: each is a ridge along a path on that curve (`whisker` in `worn_head.py`), its back 3.5 mm under the skin. Sizes are an estimate by eye.

@@ -1327,6 +1327,10 @@ The third set in `catalog_things.py`: `desk_playful.py` (brief `docs/assets/brie
 
 The fourth set in `catalog_things.py`: `desk_everyday.py` (brief `docs/assets/briefs/everyday-things.md`) and `worn_everyday.py` (brief `worn.md`, "Everyday"). The site goes to 2,750. The head scarf is made for a head without hair (`ON_SKIN` in `tests/test_worn.py`): a game leaves the hair out while it is worn. **Not checked:** FBX, another engine, the moving parts in an engine, and the head scarf, turban and kippah by someone who wears one.
 
+## Explorer: 24 things and 20 to wear (2027-01-02)
+
+The fifth set in `catalog_things.py`: `desk_explorer.py` (brief `docs/assets/briefs/explorer-things.md`) and `worn_explorer.py` (brief `worn.md`, "Explorer"); the anchor and the snowshoe both use are in `explorer_shapes.py`. The site goes to 2,794. **Not checked:** FBX, another engine, the trunk's lid in an engine.
+
 ## Things for a cat or a dog (2027-01-02)
 
 Seven models (`art/scripts/pet_things.py`, `tools/catalog_pet_things.py`, brief `docs/assets/briefs/pet-things.md`, `tests/test_pet_things.py`), asked for by the game Next Cube Over, whose pets lie down by their owner's chair; the site goes to 2,704. New types `decor/pet/bed` and `decor/pet/supplies`. The test holds how high a pet lies in each bed, because the game puts it there.

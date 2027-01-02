@@ -10,10 +10,11 @@ from tests.test_flush_marks import LIMIT, MODELS, triangles, worst_mark
 from tools import catalog_things, paints
 
 ROOT = Path(__file__).resolve().parents[1]
-WALL = {"GD_SunburstClock_01", "GD_SpacePorthole_01"}                                     # hang: the origin is the middle of the back
+WALL = {"GD_SunburstClock_01", "GD_SpacePorthole_01", "GD_Barometer_01", "GD_ShipWheel_01", "GD_LifeRing_01", "GD_Snowshoes_01", "GD_ButterflyCase_01"}                                     # hang: the origin is the middle of the back
 TRIANGLES = 1600
 ROOM = (.62, .62, .62)                                               # the most width, height and depth of a thing
-TALL = {"GD_Umbrella_Clear_01", "GD_Umbrella_Clear_02", "GD_GiantPencil_01", "GD_GuitarCase_01"}   # may be larger: an umbrella is, and a joke can be
+TRUNK = "GD_TravelTrunk_01"
+TALL = {"GD_Umbrella_Clear_01", "GD_Umbrella_Clear_02", "GD_GiantPencil_01", "GD_GuitarCase_01", "GD_ButterflyNet_01", "GD_HikingStaff_01", "GD_Sled_01", "GD_Snowshoes_01", TRUNK}   # may be larger: an umbrella is, and a joke can be
 LIGHT = {"GO_HoloGlobe_01": .07, "GD_HoloKoi_01": .05}               # pictures of light, in pieces over this height
 FLOATS = {"GD_HoverBonsai_01"}                                       # one more body, held up by a magnet
 GRIP = .062                                                          # metres from the axis: what a hand can close round, or the near side of a cup or a camera
@@ -22,7 +23,8 @@ MARKS = {"GO_Typewriter_01": ("black",), "GO_AddingMachine_01": ("enamel_white",
          "GD_Record_01": ("fabric_mustard", "cloth_red", "navy"), "GD_TapeRecorder_01": ("office_grey",), "GD_SunburstClock_01": ("black",), "GH_CoffeePot_01": ("cloth_red",),
          "GD_SpacePorthole_01": ("terracotta", "cream", "fabric_grey"), "FD_NoodleBowl_01": ("pink",), "FD_GlowDrink_01": ("cream",),
          "GD_FoamFinger_01": ("paint_white",), "GD_Ukulele_01": ("linen",), "GD_Ukulele_02": ("linen",), "GD_DominoLine_01": ("cream", "black"), "GD_DeskHoop_01": ("berry_red",), "GD_ChessSet_01": ("leather_brown",),
-         "GO_TissueBox_01": ("navy",), "GD_YogaMat_01": ("navy",), "GO_FolderStack_01": ("grey_suit",), "GO_EReader_01": ("cream",), "GO_TabletStand_01": ("trailer_teal", "berry_red"), "GD_GroceryBag_01": ("apple_green",)}
+         "GO_TissueBox_01": ("navy",), "GD_YogaMat_01": ("navy",), "GO_FolderStack_01": ("grey_suit",), "GO_EReader_01": ("cream",), "GO_TabletStand_01": ("trailer_teal", "berry_red"), "GD_GroceryBag_01": ("apple_green",),
+         "GD_FieldJournal_01": ("pine", "tile_blue"), "GO_RadioSet_01": ("cream",), "GD_Sextant_01": ("dark_brown",), "GD_MoonRock_01": ("metal_dark",), "GD_HikingStaff_01": ("pine",), "GD_Barometer_01": ("paint_yellow", "navy"), "GD_TravelTrunk_01": ("berry_red", "apple_green", "food_orange")}
 PROPS = json.loads((ROOT / "art" / "data" / "interactions.json").read_text(encoding="utf-8"))["props"]
 NUMBERS = {name: number for number, (name, _) in enumerate(paints.palette_entries())}
 
@@ -120,6 +122,16 @@ class Things(unittest.TestCase):
         """Not on edge: seen from the front, the one over the top is a band."""
         top = [p for _swatch, tri in self.tris["GO_VRHeadset_01"] for p in tri if p[1] > .112]
         self.assertGreater(max(p[0] for p in top) - min(p[0] for p in top), .02)
+
+    def test_the_trunks_lid_opens_upwards(self):
+        self.assertGreater(min(z for _x, _y, z in moved(TRUNK, "Lid")), .05)
+        self.assertGreater(max(z for _x, _y, z in moved(TRUNK, "Lid")), .55)
+
+    def test_nothing_sticks_through_the_trunks_lining(self):
+        """Corners, ribs and the lock stay in the walls: what is inside, over the floor and under the lid, is lining."""
+        tan = NUMBERS["tan"]
+        inside = [swatch for swatch, tri in self.tris[TRUNK] for x, y, z in tri if abs(x) < .282 and abs(z) < .172 and .032 < y < .355]
+        self.assertEqual(set(inside) - {tan}, set())
 
     def test_there_is_something_to_hold_where_the_hand_goes(self):
         for aid, height in catalog_things.CARRIED.items():

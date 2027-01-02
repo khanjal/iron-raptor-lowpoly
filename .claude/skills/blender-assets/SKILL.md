@@ -133,6 +133,8 @@ Then go through the themes below.
 - **A box is given from its low corner to its high corner.** With one pair swapped its faces look inwards, which no viewer that draws both sides shows (`test_nothing_is_inside_out`, for boxes that share no corner with another, `tests/test_commons_room.py`).
 - **A curtain closes what it hangs in front of.** One panel that slides only moves the gap: use several behind each other, and add up their travel (`test_the_curtains_close_the_doorway`, same file).
 - **A door's sign is tried, not reasoned**: turn the part to its limit through the built GLB (`moved` in `tests/test_things.py`). A cat carrier's door swung in through the cat; what opens also shows a hollow inside, not a cap.
+- **Fittings on a hollow box stay within its wall**: a trunk's brass corners, made as blocks, stood inside it as cubes (`test_nothing_sticks_through_the_trunks_lining`). Look into it with the lid turned open.
+- **A preset keeps the marks readable**: when a frame turns dark, its dark scale turns light with it, so the marks are a paint part of their own.
 - **A strap lies on its broad side.** `holiday_lib.band` is for a path in the XZ plane; along any other path the strap stands on edge, a thin line from the front. Use `worn_lib.ribbon`, which takes the way it faces (`GO_VRHeadset_01`).
 - **A thing worn on a face is measured against the faces**: cast rays at every body from the wear point, nose and beard included, before choosing its depth. A face mask hung 5 cm in front.
 - **A handle meets its cup at both ends**: on a flared cup the lower end starts from a smaller radius (`tests/test_desk_gear.py`).

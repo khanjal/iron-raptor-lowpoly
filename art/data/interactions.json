@@ -92925,6 +92925,22 @@
     }
    },
    "slots": {}
+  },
+  "GD_TravelTrunk_01": {
+   "parts": {
+    "Lid": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.198,
+      0.255
+     ],
+     "limit": -95,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
   }
  }
 }

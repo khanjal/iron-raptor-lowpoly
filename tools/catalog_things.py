@@ -126,15 +126,50 @@ EVERYDAY = {
     GROCERIES: _everyday("Bag of groceries", "decor/clutter/grocery-bag", "carry arm paper bag bread greens milk oranges shopping"),
     CARRIER: _everyday("Cat carrier with a cat", "decor/clutter/cat-carrier", "carry hand cat pet carrier vet ginger"),
 }
-ASSETS_THINGS = {**FIFTIES, **FUTURE, **PLAYFUL, **EVERYDAY}
+NET, STAFF, TRAY = "GD_ButterflyNet_01", "GD_HikingStaff_01", "office_grey"
+
+
+def _explorer(name, type_, tags):
+    return _row(name, type_, f"explorer adventure travel {tags}")
+
+
+EXPLORER = {
+    "GD_Sextant_01": _explorer("Sextant", "decor/collectibles/sextant", "desk sea ship stars navigation brass"),
+    "GD_FieldJournal_01": _explorer("Field journal with a fern", "decor/books/journal", "desk notebook drawing fern notes pencil leather"),
+    "GD_RockTray_01": _explorer("Tray of minerals", "decor/collectibles/minerals", "desk rocks crystals gold amethyst geology"),
+    "GD_Ammonite_01": _explorer("Fossil ammonite", "decor/collectibles/fossil", "desk fossil shell spiral stone stand"),
+    "GD_IceCore_01": _explorer("Ice core", "decor/collectibles/ice-core", "desk ice arctic science layers climate"),
+    "GO_RadioSet_01": _explorer("Shortwave radio set", "decor/electronics/radio", "desk radio microphone aerial hut green"),
+    "GD_MoonRock_01": _explorer("Moon rock under glass", "decor/collectibles/moon-rock", "desk moon space stone dome"),
+    "GD_PenguinPlush_01": _explorer("Plush penguin", "decor/toys/plush", "desk penguin soft toy scarf arctic"),
+    "GD_SummitFlag_01": _explorer("Flag on a summit", "decor/collectibles/summit-flag", "desk mountain snow flag climbing"),
+    "GD_Spyglass_01": _explorer("Spyglass on a stand", "decor/collectibles/spyglass", "desk telescope brass sea ship leather"),
+    "GD_MapRolls_01": _explorer("Tub of rolled maps", "decor/clutter/maps", "floor maps charts rolls tub paper"),
+    "GD_SandBottle_01": _explorer("Bottle of colored sand", "decor/collectibles/sand-bottle", "desk desert sand layers glass cork"),
+    "FD_SpaceFood_01": _explorer("Space meal", "food/meals/space-meal", "desk space food pouches tube astronaut tray"),
+    "FD_Smores_01": _explorer("S'mores", "food/bakery/smores", "desk marshmallow chocolate biscuit campfire camping"),
+    "FD_CoconutDrink_01": _explorer("Coconut drink", "food/drinks/coconut", "desk island beach tropical umbrella straw"),
+    "GD_Barometer_01": _explorer("Wall barometer", "decor/wall/barometer", "wall weather brass dial ship"),
+    "GD_ShipWheel_01": _explorer("Ship's wheel", "decor/wall/ship-wheel", "wall sea boat wheel wood brass"),
+    "GD_LifeRing_01": _explorer("Life ring", "decor/wall/life-ring", "wall sea boat rescue ring rope red white"),
+    "GD_Snowshoes_01": _explorer("Crossed snowshoes", "decor/wall/snowshoes", "wall snow winter cabin wood"),
+    "GD_ButterflyCase_01": _explorer("Butterfly collection", "decor/wall/butterflies", "wall butterflies frame insects museum"),
+    "GD_TravelTrunk_01": _explorer("Travel trunk", "decor/clutter/trunk", "floor trunk chest luggage stickers navy"),
+    "GD_Sled_01": _explorer("Wooden sled", "decor/clutter/sled", "floor sled snow winter wood red"),
+    NET: _explorer("Butterfly net", "decor/clutter/butterfly-net", "carry hand net insects jungle"),
+    STAFF: _explorer("Hiking staff", "decor/clutter/hiking-staff", "carry hand walking stick mountain badges"),
+}
+ASSETS_THINGS = {**FIFTIES, **FUTURE, **PLAYFUL, **EVERYDAY, **EXPLORER}
 BUILD_THINGS = {"desk_fifties": {"script": "desk_fifties.py", "ids": list(FIFTIES)}, "desk_future": {"script": "desk_future.py", "ids": list(FUTURE)},
                 "desk_playful": {"script": "desk_playful.py", "ids": list(PLAYFUL)},
-                "desk_everyday": {"script": "desk_everyday.py", "ids": list(EVERYDAY)}}
+                "desk_everyday": {"script": "desk_everyday.py", "ids": list(EVERYDAY)},
+                "desk_explorer": {"script": "desk_explorer.py", "ids": list(EXPLORER)}}
 CARRIED = {"GD_PressCamera_01": .08, "GD_Handbag_01": .268, "GD_HatBox_01": .315, "GD_Record_01": None, "FD_Milkshake_01": .09,
            "FD_NoodleBowl_01": None, "FD_GlowDrink_01": .06, "GD_Umbrella_Clear_01": .06, "GD_Umbrella_Clear_02": .85,
            "GD_RubberChicken_02": .35, "GD_FoamFinger_01": .03, "GO_Boombox_01": .265, "GO_Megaphone_01": .232, "FD_BubbleTea_01": .075, "GD_Ukulele_02": .36,
            "GD_GiantPencil_01": .20, "GD_StarWand_01": .06, "GD_FeatherDuster_01": .08,
-           YOGA: .31, FOLDERS: None, COFFEES: None, GUITAR: None, GROCERIES: None, CARRIER: .312}
+           YOGA: .31, FOLDERS: None, COFFEES: None, GUITAR: None, GROCERIES: None, CARRIER: .312,
+           NET: .08, STAFF: .83}
 
 
 def _paint(base, parts, **presets):
@@ -222,4 +257,28 @@ PAINTS_THINGS = {
     "GH_Carafe_01": _paint("Light stopper", {"Stopper": OAK}, Dark_stopper=(WALNUT,), Black_stopper=(BLACK,)),
     "GD_Jigsaw_01": _paint("Cream board", {"Board": IVORY}, Dark_board=(WALNUT,), Black_board=(BLACK,)),
     CARRIER: _paint("Teal, ginger cat", {"Lid": TEAL, "Base": IVORY, "Cat": ORANGE}, Pink_and_grey_cat=(PINK, SOFT, "fur_grey"), Red_and_brown_cat=(BERRY, TAN, "teddy"), Navy_and_sand_cat=(NAVY, SOFT, "golden")),
+    "GD_Sextant_01": _paint("Brass", {"Frame": BRASS, "Block": WALNUT, "Arm": STEEL, "Scale marks": "dark_brown"}, Silver=(STEEL, BLACK, BRASS, BLACK), Dark=(DARK, OAK, BRASS, IVORY)),
+    "GD_FieldJournal_01": _paint("Brown cover", {"Cover": LEATHER, "Fern": "pine"}, Navy_cover=(NAVY, "plant_green"), Black_cover=(BLACK, "teddy")),
+    "GD_RockTray_01": _paint("Light wood", {"Tray": OAK}, Dark_wood=(WALNUT,), White=(PALE,)),
+    "GD_Ammonite_01": _paint("Sand stone", {"Shell": TAN, "Foot": WALNUT, "Claws": BRASS}, Grey_stone=("rock", BLACK, STEEL), Red_stone=(CLAY, OAK, BRASS)),
+    "GD_IceCore_01": _paint("Steel cradle", {"Cradle": STEEL, "Label": YELLOW}, Black=(BLACK, ORANGE), White=(PALE, SKY)),
+    "GO_RadioSet_01": _paint("Green case", {CASE: "pine", "Front": TRAY, "Scale": IVORY}, Blue=(NAVY, STEEL, SKY), Sand=("khaki_dark", "linen", YELLOW), Red=(MAROON, "linen", PALE)),
+    "GD_MoonRock_01": _paint("Black foot", {"Foot": BLACK, "Plate": BRASS}, Walnut_foot=(WALNUT, BRASS), White_foot=(PALE, STEEL)),
+    "GD_PenguinPlush_01": _paint("Navy, yellow scarf", {"Body": NAVY, "Scarf": YELLOW}, Grey_and_red_scarf=(DARK, BERRY), Sky_and_orange_scarf=(SKY, "basket_orange"), Pink_and_teal_scarf=(PINK, TEAL)),
+    "GD_SummitFlag_01": _paint("Orange", {"Flag": ORANGE}, Red=(BERRY,), Blue=(BLUE,), Green=(APPLE,), Yellow=(YELLOW,)),
+    "GD_Spyglass_01": _paint("Brown leather", {"Grip": LEATHER, "Tubes": BRASS, "Foot": WALNUT}, Black_leather=(SUIT, STEEL, BLACK), Green_leather=("pine", BRASS, OAK)),
+    "GD_MapRolls_01": _paint("Tan", {"Tub": TAN, "Hoops": LEATHER}, White=(PALE, NAVY), Dark=(WALNUT, BRASS)),
+    "GD_SandBottle_01": _paint("Desert", {"Third layer": ORANGE, "Thin layer": PURPLE, "Bottom layer": BERRY, "Top layer": CLAY}, Sea=(SKY, NAVY, TEAL, BLUE), Forest=(APPLE, "pine", "plant_green", GREEN)),
+    "FD_SpaceFood_01": _paint("Grey tray", {"Tray": TRAY, "Tube": SKY}, Blue_tray=(BLUE, ORANGE), White_tray=("porcelain", BERRY)),
+    "FD_Smores_01": _paint("Oak slab", {"Slab": OAK}, Dark_slab=(WALNUT,), Pale_slab=("dough",)),
+    "FD_CoconutDrink_01": _paint("Pink", {"Drink": "pink", "Umbrella": BERRY, "Umbrella and straw": YELLOW}, Green=(APPLE, TEAL, PALE), Blue=(SKY, NAVY, PALE), Yellow=("lemon", GRAPE, PINK)),
+    "GD_Barometer_01": _paint("Dark wood and brass", {"Face board": WALNUT, "Rim": BRASS}, Oak_and_steel=(OAK, STEEL), Black_and_brass=(BLACK, BRASS), White_and_copper=(PALE, "copper")),
+    "GD_ShipWheel_01": _paint("Walnut with brass", {"Wheel": WALNUT, "Hub and band": BRASS}, Oak=(OAK, STEEL), White_and_navy=(PALE, NAVY), Teal=(TEAL, BRASS)),
+    "GD_LifeRing_01": _paint("Red and white", {"Bands": BERRY, "Ring": PALE, "Rope": TAN}, Orange=("white_b", ORANGE, DARK), Blue_and_white=(BLUE, PALE, TAN), Black_and_white=(DARK, PALE, BRASS)),
+    "GD_Snowshoes_01": _paint("Light wood", {"Frames": OAK, "Web": IVORY, "Straps": LEATHER}, Dark_wood=(WALNUT, TAN, BLACK), Red=(BERRY, PALE, BLACK)),
+    "GD_ButterflyCase_01": _paint("Walnut", {"Frame": WALNUT, "Back": IVORY}, Black=(BLACK, SOFT), White=("label_white", TAN), Oak=(OAK, IVORY)),
+    "GD_TravelTrunk_01": _paint("Navy", {"Trunk": NAVY, "Ribs": OAK, "Corners": BRASS, "Side handles": LEATHER}, Brown=("teddy", WALNUT, BRASS, BLACK), Green=("pine", TAN, STEEL, BLACK), Maroon=(MAROON, OAK, BRASS, BLACK)),
+    "GD_Sled_01": _paint("Red and cream", {"Wide stripes": BERRY, "Slats between": IVORY, "Frame": OAK}, Green_and_cream=(GREEN, IVORY, WALNUT), All_wood=("dough", "dough", OAK), Blue_and_white=(BLUE, PALE, OAK)),
+    NET: _paint("Red grip", {"Grip": BERRY, "Pole": OAK}, Green_grip=("pine", WALNUT), Yellow_grip=(YELLOW, DARK)),
+    STAFF: _paint("Brown", {"Stick": "log", "Grip": LEATHER}, Dark=(WALNUT, BLACK), Pale=("dough", "pine")),
 }

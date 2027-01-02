@@ -65740,6 +65740,101 @@
    "wear": "back"
   },
   {
+   "id": "GW_TrekPack_01",
+   "name": "Trekking pack",
+   "type": "clothing/back/backpack",
+   "tags": [
+    "accessory",
+    "adventure",
+    "back",
+    "backpack",
+    "blue",
+    "bottle",
+    "camping",
+    "cup",
+    "explorer",
+    "green",
+    "hiking",
+    "mat",
+    "new",
+    "pack",
+    "red",
+    "straps",
+    "trekking",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 988,
+   "size": [
+    0.492,
+    0.552,
+    0.532
+   ],
+   "glb": "models/GW_TrekPack_01.glb",
+   "thumb": "thumbs/GW_TrekPack_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Bag",
+     "swatch": 52,
+     "hex": "#2F5A3A"
+    },
+    {
+     "part": "Lid and pockets",
+     "swatch": 56,
+     "hex": "#5E7F5A"
+    },
+    {
+     "part": "Mat",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Cup",
+     "swatch": 123,
+     "hex": "#C8243A"
+    },
+    {
+     "part": "Bottle",
+     "swatch": 100,
+     "hex": "#E8922A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#2F5A3A",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#2B3A55",
+     "swap": {
+      "52": "#2B3A55",
+      "56": "#2F6F9F",
+      "42": "#E8922A",
+      "123": "#E0B83A",
+      "100": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#8A2E2E",
+     "swap": {
+      "52": "#8A2E2E",
+      "56": "#C8243A",
+      "42": "#4A525A",
+      "123": "#E6E2D6",
+      "100": "#7FB3C8"
+     }
+    }
+   ],
+   "wear": "back"
+  },
+  {
    "id": "GW_Cape_01",
    "name": "Hero cape",
    "type": "clothing/back/cape",
@@ -65988,6 +66083,87 @@
    "wear": "back"
   },
   {
+   "id": "GW_LifePack_01",
+   "name": "Life-support pack",
+   "type": "clothing/back/life-pack",
+   "tags": [
+    "accessory",
+    "adventure",
+    "astronaut",
+    "back",
+    "black",
+    "explorer",
+    "hoses",
+    "life",
+    "new",
+    "orange",
+    "oxygen",
+    "pack",
+    "space",
+    "straps",
+    "support",
+    "tanks",
+    "wearable",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 940,
+   "size": [
+    0.492,
+    0.458,
+    0.531
+   ],
+   "glb": "models/GW_LifePack_01.glb",
+   "thumb": "thumbs/GW_LifePack_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Box",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Tanks and straps",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    },
+    {
+     "part": "Tank rings",
+     "swatch": 100,
+     "hex": "#E8922A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {}
+    },
+    {
+     "name": "Orange",
+     "hex": "#E8922A",
+     "swap": {
+      "6": "#E8922A",
+      "129": "#E6E2D6",
+      "100": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "6": "#1B1B1E",
+      "129": "#5A5F66",
+      "100": "#D4AF37"
+     }
+    }
+   ],
+   "wear": "back"
+  },
+  {
    "id": "GW_Parrot_01",
    "name": "Parrot on the shoulder",
    "type": "clothing/back/parrot",
@@ -66149,6 +66325,83 @@
       "78": "#2F6F9F",
       "33": "#E6E2D6",
       "50": "#3A3F4A"
+     }
+    }
+   ],
+   "wear": "back"
+  },
+  {
+   "id": "GW_BackSnowshoes_01",
+   "name": "Snowshoes on the back",
+   "type": "clothing/back/snowshoes",
+   "tags": [
+    "accessory",
+    "adventure",
+    "arctic",
+    "back",
+    "blue",
+    "explorer",
+    "new",
+    "red",
+    "snow",
+    "snowshoes",
+    "straps",
+    "wearable",
+    "winter",
+    "wood"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 976,
+   "size": [
+    0.471,
+    0.547,
+    0.439
+   ],
+   "glb": "models/GW_BackSnowshoes_01.glb",
+   "thumb": "thumbs/GW_BackSnowshoes_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Frames",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    },
+    {
+     "part": "Web",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    },
+    {
+     "part": "Ties",
+     "swatch": 36,
+     "hex": "#4A3322"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Wood",
+     "hex": "#C49A5E",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#C8243A",
+     "swap": {
+      "35": "#C8243A",
+      "33": "#E6E2D6",
+      "36": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F6F9F",
+     "swap": {
+      "35": "#2F6F9F",
+      "33": "#E6E2D6",
+      "36": "#2B3A55"
      }
     }
    ],
@@ -66704,6 +66957,85 @@
      "swap": {
       "71": "#D9A0A8",
       "6": "#E6E2D6"
+     }
+    }
+   ],
+   "wear": "face"
+  },
+  {
+   "id": "GW_GlacierGlasses_01",
+   "name": "Glacier glasses",
+   "type": "clothing/eyewear/glacier-glasses",
+   "tags": [
+    "accessory",
+    "adventure",
+    "black-leather",
+    "brown-leather",
+    "explorer",
+    "face",
+    "glacier",
+    "glasses",
+    "leather",
+    "mountain",
+    "new",
+    "round",
+    "snow",
+    "sunglasses",
+    "wearable",
+    "white-leather"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 640,
+   "size": [
+    0.267,
+    0.073,
+    0.199
+   ],
+   "glb": "models/GW_GlacierGlasses_01.glb",
+   "thumb": "thumbs/GW_GlacierGlasses_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Shields",
+     "swatch": 126,
+     "hex": "#9A5530"
+    },
+    {
+     "part": "Frame",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Lens",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown leather",
+     "hex": "#9A5530",
+     "swap": {}
+    },
+    {
+     "name": "Black leather",
+     "hex": "#4A525A",
+     "swap": {
+      "126": "#4A525A",
+      "2": "#D4AF37",
+      "7": "#1B1B1E"
+     }
+    },
+    {
+     "name": "White leather",
+     "hex": "#E6E2D6",
+     "swap": {
+      "126": "#E6E2D6",
+      "2": "#A9B4BC",
+      "7": "#1B1B1E"
      }
     }
    ],
@@ -67435,6 +67767,85 @@
      "hex": "#1B1B1E",
      "swap": {
       "27": "#1B1B1E"
+     }
+    }
+   ],
+   "wear": "face"
+  },
+  {
+   "id": "GW_SkiGoggles_01",
+   "name": "Ski goggles",
+   "type": "clothing/eyewear/ski-goggles",
+   "tags": [
+    "accessory",
+    "adventure",
+    "arctic",
+    "black",
+    "explorer",
+    "face",
+    "goggles",
+    "lens",
+    "mountain",
+    "new",
+    "orange",
+    "pink",
+    "ski",
+    "snow",
+    "wearable",
+    "white-with-a-blue-strap"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 342,
+   "size": [
+    0.284,
+    0.093,
+    0.326
+   ],
+   "glb": "models/GW_SkiGoggles_01.glb",
+   "thumb": "thumbs/GW_SkiGoggles_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Frame",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Strap",
+     "swatch": 103,
+     "hex": "#2F6F9F"
+    },
+    {
+     "part": "Lens",
+     "swatch": 100,
+     "hex": "#E8922A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White with a blue strap",
+     "hex": "#E6E2D6",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "6": "#1B1B1E",
+      "103": "#C8243A",
+      "100": "#7FB3C8"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#D9A0A8",
+     "swap": {
+      "6": "#D9A0A8",
+      "103": "#6E4FA0",
+      "100": "#6FE8E0"
      }
     }
    ],
@@ -69213,6 +69624,97 @@
    "wear": "top"
   },
   {
+   "id": "GW_BushHat_01",
+   "name": "Bush hat",
+   "type": "clothing/headwear/bush-hat",
+   "tags": [
+    "accessory",
+    "adventure",
+    "black",
+    "brim",
+    "brown",
+    "bush",
+    "clothing",
+    "desert",
+    "explorer",
+    "green",
+    "hat",
+    "head",
+    "headwear",
+    "jungle",
+    "new",
+    "safari",
+    "sand",
+    "wearable",
+    "wide"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 596,
+   "size": [
+    0.403,
+    0.428,
+    0.506
+   ],
+   "glb": "models/GW_BushHat_01.glb",
+   "thumb": "thumbs/GW_BushHat_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Hat",
+     "swatch": 80,
+     "hex": "#A9784A"
+    },
+    {
+     "part": "Band",
+     "swatch": 36,
+     "hex": "#4A3322"
+    },
+    {
+     "part": "Pin and bead",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown",
+     "hex": "#A9784A",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#5E7F5A",
+     "swap": {
+      "80": "#5E7F5A",
+      "36": "#4A3322",
+      "27": "#D4AF37"
+     }
+    },
+    {
+     "name": "Sand",
+     "hex": "#E6DFCF",
+     "swap": {
+      "80": "#E6DFCF",
+      "36": "#A9784A",
+      "27": "#D4AF37"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "80": "#1B1B1E",
+      "36": "#8A2E2E",
+      "27": "#A9B4BC"
+     }
+    }
+   ],
+   "wear": "hat"
+  },
+  {
    "id": "GW_CakeHat_01",
    "name": "Birthday cake hat",
    "type": "clothing/headwear/cake-hat",
@@ -69369,6 +69871,94 @@
       "103": "#1B1B1E",
       "6": "#2E2E32",
       "20": "#1B1B1E"
+     }
+    }
+   ],
+   "wear": "hat"
+  },
+  {
+   "id": "GW_CaptainCap_01",
+   "name": "Captain's cap",
+   "type": "clothing/headwear/captain-cap",
+   "tags": [
+    "accessory",
+    "adventure",
+    "anchor",
+    "black",
+    "boat",
+    "cap",
+    "captain",
+    "clothing",
+    "explorer",
+    "hat",
+    "head",
+    "headwear",
+    "navy",
+    "new",
+    "sea",
+    "ship",
+    "wearable",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 858,
+   "size": [
+    0.364,
+    0.186,
+    0.447
+   ],
+   "glb": "models/GW_CaptainCap_01.glb",
+   "thumb": "thumbs/GW_CaptainCap_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Top",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Band",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    },
+    {
+     "part": "Peak",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Cord and anchor",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {}
+    },
+    {
+     "name": "Navy",
+     "hex": "#2B3A55",
+     "swap": {
+      "6": "#2B3A55",
+      "20": "#1B1B1E",
+      "7": "#2E2E32",
+      "27": "#D4AF37"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "6": "#1B1B1E",
+      "20": "#8A2E2E",
+      "7": "#2E2E32",
+      "27": "#A9B4BC"
      }
     }
    ],
@@ -71642,6 +72232,88 @@
    "wear": "hat"
   },
   {
+   "id": "GW_NetHat_01",
+   "name": "Hat with a net",
+   "type": "clothing/headwear/net-hat",
+   "tags": [
+    "accessory",
+    "adventure",
+    "beekeeper",
+    "clothing",
+    "explorer",
+    "green",
+    "hat",
+    "hay",
+    "head",
+    "headwear",
+    "insects",
+    "jungle",
+    "mosquito",
+    "net",
+    "new",
+    "tan",
+    "wearable",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 976,
+   "size": [
+    0.463,
+    0.389,
+    0.488
+   ],
+   "glb": "models/GW_NetHat_01.glb",
+   "thumb": "thumbs/GW_NetHat_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Hat",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    },
+    {
+     "part": "Band and cord",
+     "swatch": 52,
+     "hex": "#2F5A3A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Tan",
+     "hex": "#C49A5E",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "35": "#E6E2D6",
+      "52": "#2B3A55"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#5E7F5A",
+     "swap": {
+      "35": "#5E7F5A",
+      "52": "#4A3322"
+     }
+    },
+    {
+     "name": "Hay",
+     "hex": "#D9B957",
+     "swap": {
+      "35": "#D9B957",
+      "52": "#8A2E2E"
+     }
+    }
+   ],
+   "wear": "hat"
+  },
+  {
    "id": "GW_EarPencil_01",
    "name": "Pencil behind the ear",
    "type": "clothing/headwear/pencil",
@@ -71966,6 +72638,167 @@
    "wear": "hat"
   },
   {
+   "id": "GW_RainHat_01",
+   "name": "Rain hat",
+   "type": "clothing/headwear/rain-hat",
+   "tags": [
+    "accessory",
+    "adventure",
+    "clothing",
+    "explorer",
+    "fisherman",
+    "green",
+    "hat",
+    "head",
+    "headwear",
+    "navy",
+    "new",
+    "rain",
+    "red",
+    "sea",
+    "storm",
+    "wearable",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 972,
+   "size": [
+    0.402,
+    0.246,
+    0.492
+   ],
+   "glb": "models/GW_RainHat_01.glb",
+   "thumb": "thumbs/GW_RainHat_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Hat",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Inside",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#C8243A",
+     "swap": {
+      "42": "#C8243A",
+      "20": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#2F5A3A",
+     "swap": {
+      "42": "#2F5A3A",
+      "20": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Navy",
+     "hex": "#2B3A55",
+     "swap": {
+      "42": "#2B3A55",
+      "20": "#E0B83A"
+     }
+    }
+   ],
+   "wear": "hat"
+  },
+  {
+   "id": "GW_SailorCap_01",
+   "name": "Sailor's cap",
+   "type": "clothing/headwear/sailor-cap",
+   "tags": [
+    "accessory",
+    "adventure",
+    "blue",
+    "boat",
+    "cap",
+    "clothing",
+    "explorer",
+    "hat",
+    "head",
+    "headwear",
+    "navy",
+    "new",
+    "red",
+    "sailor",
+    "sea",
+    "wearable",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 472,
+   "size": [
+    0.341,
+    0.166,
+    0.379
+   ],
+   "glb": "models/GW_SailorCap_01.glb",
+   "thumb": "thumbs/GW_SailorCap_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Brim",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Crown",
+     "swatch": 62,
+     "hex": "#E6DFCF"
+    },
+    {
+     "part": "Edge",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F6F9F",
+     "swap": {
+      "6": "#2F6F9F",
+      "62": "#7FB3C8",
+      "20": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#C8243A",
+     "swap": {
+      "6": "#C8243A",
+      "62": "#8A2E2E",
+      "20": "#E6E2D6"
+     }
+    }
+   ],
+   "wear": "hat"
+  },
+  {
    "id": "GW_SantaHat_01",
    "name": "Santa hat",
    "type": "clothing/headwear/santa-hat",
@@ -72033,6 +72866,98 @@
      "swap": {
       "13": "#2F6F9F",
       "6": "#E6E2D6"
+     }
+    }
+   ],
+   "wear": "hat"
+  },
+  {
+   "id": "GW_BubbleHelmet_01",
+   "name": "Glass space helmet",
+   "type": "clothing/headwear/space-helmet",
+   "tags": [
+    "accessory",
+    "adventure",
+    "astronaut",
+    "black",
+    "blue",
+    "bubble",
+    "clothing",
+    "explorer",
+    "glass",
+    "hat",
+    "head",
+    "headwear",
+    "helmet",
+    "mars",
+    "moon",
+    "new",
+    "orange",
+    "space",
+    "wearable",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 982,
+   "size": [
+    0.511,
+    0.512,
+    0.477
+   ],
+   "glb": "models/GW_BubbleHelmet_01.glb",
+   "thumb": "thumbs/GW_BubbleHelmet_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Ring",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Sockets",
+     "swatch": 100,
+     "hex": "#E8922A"
+    },
+    {
+     "part": "Catch",
+     "swatch": 123,
+     "hex": "#C8243A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {}
+    },
+    {
+     "name": "Orange",
+     "hex": "#E8922A",
+     "swap": {
+      "6": "#E8922A",
+      "100": "#E6E2D6",
+      "123": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F6F9F",
+     "swap": {
+      "6": "#2F6F9F",
+      "100": "#E0B83A",
+      "123": "#C8243A"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "6": "#1B1B1E",
+      "100": "#D4AF37",
+      "123": "#C8243A"
      }
     }
    ],
@@ -72272,6 +73197,90 @@
      "swap": {
       "7": "#5A2E6B",
       "123": "#D4AF37"
+     }
+    }
+   ],
+   "wear": "hat"
+  },
+  {
+   "id": "GW_TrapperHat_01",
+   "name": "Trapper hat",
+   "type": "clothing/headwear/trapper-hat",
+   "tags": [
+    "accessory",
+    "adventure",
+    "arctic",
+    "brown",
+    "clothing",
+    "explorer",
+    "flaps",
+    "fur",
+    "green",
+    "hat",
+    "head",
+    "headwear",
+    "navy",
+    "new",
+    "red",
+    "snow",
+    "trapper",
+    "warm",
+    "wearable",
+    "winter"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 730,
+   "size": [
+    0.348,
+    0.329,
+    0.403
+   ],
+   "glb": "models/GW_TrapperHat_01.glb",
+   "thumb": "thumbs/GW_TrapperHat_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Hat",
+     "swatch": 80,
+     "hex": "#A9784A"
+    },
+    {
+     "part": "Fur",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown",
+     "hex": "#A9784A",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#2F5A3A",
+     "swap": {
+      "80": "#2F5A3A",
+      "33": "#C49A5E"
+     }
+    },
+    {
+     "name": "Navy",
+     "hex": "#2B3A55",
+     "swap": {
+      "80": "#2B3A55",
+      "33": "#7C8088"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#C8243A",
+     "swap": {
+      "80": "#C8243A",
+      "33": "#4A3322"
      }
     }
    ],
@@ -72659,6 +73668,95 @@
    "wear": "hang"
   },
   {
+   "id": "GW_NeckBinoculars_01",
+   "name": "Binoculars on a strap",
+   "type": "clothing/neckwear/binoculars",
+   "tags": [
+    "accessory",
+    "adventure",
+    "binoculars",
+    "birds",
+    "black",
+    "blue",
+    "chest",
+    "explorer",
+    "green",
+    "hanging",
+    "neck",
+    "new",
+    "sand",
+    "sea",
+    "strap",
+    "watching",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 928,
+   "size": [
+    0.166,
+    0.425,
+    0.328
+   ],
+   "glb": "models/GW_NeckBinoculars_01.glb",
+   "thumb": "thumbs/GW_NeckBinoculars_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Barrels",
+     "swatch": 52,
+     "hex": "#2F5A3A"
+    },
+    {
+     "part": "Strap",
+     "swatch": 80,
+     "hex": "#A9784A"
+    },
+    {
+     "part": "Ends",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#2F5A3A",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#4A525A",
+     "swap": {
+      "52": "#4A525A",
+      "80": "#C8243A",
+      "7": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Sand",
+     "hex": "#C49A5E",
+     "swap": {
+      "52": "#C49A5E",
+      "80": "#4A3322",
+      "7": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F6F9F",
+     "swap": {
+      "52": "#2F6F9F",
+      "80": "#E0B83A",
+      "7": "#1B1B1E"
+     }
+    }
+   ],
+   "wear": "hang"
+  },
+  {
    "id": "GW_BoloTie_01",
    "name": "Bolo tie",
    "type": "clothing/neckwear/bolo-tie",
@@ -72972,6 +74070,159 @@
       "84": "#1B1B1E",
       "14": "#FFB938",
       "152": "#FF4B3E"
+     }
+    }
+   ],
+   "wear": "neck"
+  },
+  {
+   "id": "GW_NeckCompass_01",
+   "name": "Compass on a cord",
+   "type": "clothing/neckwear/compass",
+   "tags": [
+    "accessory",
+    "adventure",
+    "brass",
+    "chest",
+    "compass",
+    "copper",
+    "cord",
+    "direction",
+    "explorer",
+    "hanging",
+    "neck",
+    "new",
+    "north",
+    "silver",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 508,
+   "size": [
+    0.165,
+    0.373,
+    0.266
+   ],
+   "glb": "models/GW_NeckCompass_01.glb",
+   "thumb": "thumbs/GW_NeckCompass_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Case",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Cord",
+     "swatch": 126,
+     "hex": "#9A5530"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brass",
+     "hex": "#D4AF37",
+     "swap": {}
+    },
+    {
+     "name": "Silver",
+     "hex": "#A9B4BC",
+     "swap": {
+      "27": "#A9B4BC",
+      "126": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Copper",
+     "hex": "#B06A3B",
+     "swap": {
+      "27": "#B06A3B",
+      "126": "#2B3A55"
+     }
+    }
+   ],
+   "wear": "hang"
+  },
+  {
+   "id": "GW_KnitCollar_01",
+   "name": "Knitted collar",
+   "type": "clothing/neckwear/knit-collar",
+   "tags": [
+    "accessory",
+    "adventure",
+    "brown-and-cream",
+    "clothing",
+    "collar",
+    "explorer",
+    "green-and-sand",
+    "knitted",
+    "navy-and-grey",
+    "neck",
+    "new",
+    "scarf",
+    "snood",
+    "warm",
+    "wearable",
+    "white-and-red",
+    "winter",
+    "wool"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 672,
+   "size": [
+    0.304,
+    0.129,
+    0.293
+   ],
+   "glb": "models/GW_KnitCollar_01.glb",
+   "thumb": "thumbs/GW_KnitCollar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Outer rolls",
+     "swatch": 80,
+     "hex": "#A9784A"
+    },
+    {
+     "part": "Middle roll",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown and cream",
+     "hex": "#A9784A",
+     "swap": {}
+    },
+    {
+     "name": "White and red",
+     "hex": "#C8243A",
+     "swap": {
+      "80": "#C8243A",
+      "33": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Navy and grey",
+     "hex": "#2B3A55",
+     "swap": {
+      "80": "#2B3A55",
+      "33": "#7C8088"
+     }
+    },
+    {
+     "name": "Green and sand",
+     "hex": "#2F5A3A",
+     "swap": {
+      "80": "#2F5A3A",
+      "33": "#C49A5E"
      }
     }
    ],
@@ -74203,6 +75454,205 @@
    "wear": "chest"
   },
   {
+   "id": "GW_Patch_01",
+   "name": "Mountain patch",
+   "type": "clothing/pins/patch",
+   "tags": [
+    "accessory",
+    "adventure",
+    "as-stitched",
+    "badge",
+    "black-rim",
+    "chest",
+    "climbing",
+    "explorer",
+    "green-rim",
+    "mountain",
+    "new",
+    "patch",
+    "pin",
+    "round",
+    "stitched",
+    "sun",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 261,
+   "size": [
+    0.07,
+    0.069,
+    0.005
+   ],
+   "glb": "models/GW_Patch_01.glb",
+   "thumb": "thumbs/GW_Patch_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Rim",
+     "swatch": 123,
+     "hex": "#C8243A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As stitched",
+     "hex": "#C8243A",
+     "swap": {}
+    },
+    {
+     "name": "Black rim",
+     "hex": "#1B1B1E",
+     "swap": {
+      "123": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Green rim",
+     "hex": "#3F7A3A",
+     "swap": {
+      "123": "#3F7A3A"
+     }
+    }
+   ],
+   "wear": "chest"
+  },
+  {
+   "id": "GW_Patch_02",
+   "name": "Moon patch",
+   "type": "clothing/pins/patch",
+   "tags": [
+    "accessory",
+    "adventure",
+    "as-stitched",
+    "badge",
+    "black-rim",
+    "chest",
+    "explorer",
+    "green-rim",
+    "moon",
+    "new",
+    "patch",
+    "pin",
+    "rocket",
+    "round",
+    "space",
+    "stitched",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 272,
+   "size": [
+    0.07,
+    0.069,
+    0.005
+   ],
+   "glb": "models/GW_Patch_02.glb",
+   "thumb": "thumbs/GW_Patch_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Rim",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As stitched",
+     "hex": "#E6E2D6",
+     "swap": {}
+    },
+    {
+     "name": "Black rim",
+     "hex": "#1B1B1E",
+     "swap": {
+      "6": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Green rim",
+     "hex": "#3F7A3A",
+     "swap": {
+      "6": "#3F7A3A"
+     }
+    }
+   ],
+   "wear": "chest"
+  },
+  {
+   "id": "GW_Patch_03",
+   "name": "Sailing patch",
+   "type": "clothing/pins/patch",
+   "tags": [
+    "accessory",
+    "adventure",
+    "as-stitched",
+    "badge",
+    "black-rim",
+    "boat",
+    "chest",
+    "explorer",
+    "green-rim",
+    "new",
+    "patch",
+    "pin",
+    "round",
+    "sail",
+    "sea",
+    "stitched",
+    "waves",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 253,
+   "size": [
+    0.07,
+    0.069,
+    0.005
+   ],
+   "glb": "models/GW_Patch_03.glb",
+   "thumb": "thumbs/GW_Patch_03.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Rim",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "As stitched",
+     "hex": "#E0B83A",
+     "swap": {}
+    },
+    {
+     "name": "Black rim",
+     "hex": "#1B1B1E",
+     "swap": {
+      "42": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Green rim",
+     "hex": "#3F7A3A",
+     "swap": {
+      "42": "#3F7A3A"
+     }
+    }
+   ],
+   "wear": "chest"
+  },
+  {
    "id": "GW_RainbowPin_01",
    "name": "Rainbow pin",
    "type": "clothing/pins/pin",
@@ -74639,6 +76089,85 @@
       "13": "#1B1B1E",
       "20": "#B8443B",
       "42": "#E8922A"
+     }
+    }
+   ],
+   "wear": "chest"
+  },
+  {
+   "id": "GW_ChestRadio_01",
+   "name": "Radio on the chest",
+   "type": "clothing/pins/radio",
+   "tags": [
+    "accessory",
+    "adventure",
+    "black",
+    "blue",
+    "chest",
+    "clip",
+    "explorer",
+    "new",
+    "orange",
+    "pin",
+    "radio",
+    "talkie",
+    "walkie",
+    "wearable",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 286,
+   "size": [
+    0.052,
+    0.16,
+    0.032
+   ],
+   "glb": "models/GW_ChestRadio_01.glb",
+   "thumb": "thumbs/GW_ChestRadio_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Case",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Front and antenna",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {}
+    },
+    {
+     "name": "Orange",
+     "hex": "#E8922A",
+     "swap": {
+      "42": "#E8922A",
+      "7": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#4A525A",
+     "swap": {
+      "42": "#4A525A",
+      "7": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F6F9F",
+     "swap": {
+      "42": "#2F6F9F",
+      "7": "#1B1B1E"
      }
     }
    ],
@@ -78597,6 +80126,94 @@
       "14": "#5DF28A",
       "152": "#E6FFFB",
       "107": "#FFD58A"
+     }
+    }
+   ],
+   "wear": "wrist"
+  },
+  {
+   "id": "GW_RopeBracelet_01",
+   "name": "Rope bracelet",
+   "type": "clothing/wrist/bracelet",
+   "tags": [
+    "accessory",
+    "adventure",
+    "bracelet",
+    "cord",
+    "explorer",
+    "green",
+    "new",
+    "orange",
+    "orange-and-green",
+    "pink-and-violet",
+    "plaited",
+    "red-and-black",
+    "rope",
+    "wearable",
+    "white-and-blue",
+    "wrist"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 572,
+   "size": [
+    0.025,
+    0.11,
+    0.109
+   ],
+   "glb": "models/GW_RopeBracelet_01.glb",
+   "thumb": "thumbs/GW_RopeBracelet_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "First cord",
+     "swatch": 100,
+     "hex": "#E8922A"
+    },
+    {
+     "part": "Second cord",
+     "swatch": 52,
+     "hex": "#2F5A3A"
+    },
+    {
+     "part": "Clasp",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Orange and green",
+     "hex": "#E8922A",
+     "swap": {}
+    },
+    {
+     "name": "White and blue",
+     "hex": "#2F6F9F",
+     "swap": {
+      "100": "#2F6F9F",
+      "52": "#E6E2D6",
+      "7": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Red and black",
+     "hex": "#C8243A",
+     "swap": {
+      "100": "#C8243A",
+      "52": "#1B1B1E",
+      "7": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Pink and violet",
+     "hex": "#D9A0A8",
+     "swap": {
+      "100": "#D9A0A8",
+      "52": "#6E4FA0",
+      "7": "#E6E2D6"
      }
     }
    ],
@@ -83166,6 +84783,75 @@
    ]
   },
   {
+   "id": "GD_FieldJournal_01",
+   "name": "Field journal with a fern",
+   "type": "decor/books/journal",
+   "tags": [
+    "adventure",
+    "black-cover",
+    "brown-cover",
+    "desk",
+    "drawing",
+    "explorer",
+    "fern",
+    "leather",
+    "navy-cover",
+    "new",
+    "notebook",
+    "notes",
+    "pencil",
+    "travel"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 553,
+   "size": [
+    0.316,
+    0.027,
+    0.247
+   ],
+   "glb": "models/GD_FieldJournal_01.glb",
+   "thumb": "thumbs/GD_FieldJournal_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Cover",
+     "swatch": 126,
+     "hex": "#9A5530"
+    },
+    {
+     "part": "Fern",
+     "swatch": 52,
+     "hex": "#2F5A3A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown cover",
+     "hex": "#9A5530",
+     "swap": {}
+    },
+    {
+     "name": "Navy cover",
+     "hex": "#2B3A55",
+     "swap": {
+      "126": "#2B3A55",
+      "52": "#3F7A3A"
+     }
+    },
+    {
+     "name": "Black cover",
+     "hex": "#1B1B1E",
+     "swap": {
+      "126": "#1B1B1E",
+      "52": "#A9784A"
+     }
+    }
+   ]
+  },
+  {
    "id": "GD_Backpack_01",
    "name": "Backpack",
    "type": "decor/clutter/backpack",
@@ -83362,6 +85048,73 @@
      "part": "Collar",
      "swatch": 1,
      "hex": "#6B4A2E"
+    }
+   ]
+  },
+  {
+   "id": "GD_ButterflyNet_01",
+   "name": "Butterfly net",
+   "type": "decor/clutter/butterfly-net",
+   "tags": [
+    "adventure",
+    "carry",
+    "explorer",
+    "green-grip",
+    "hand",
+    "insects",
+    "jungle",
+    "net",
+    "new",
+    "red-grip",
+    "travel",
+    "yellow-grip"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 756,
+   "size": [
+    0.228,
+    0.814,
+    0.231
+   ],
+   "glb": "models/GD_ButterflyNet_01.glb",
+   "thumb": "thumbs/GD_ButterflyNet_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Grip",
+     "swatch": 123,
+     "hex": "#C8243A"
+    },
+    {
+     "part": "Pole",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red grip",
+     "hex": "#C8243A",
+     "swap": {}
+    },
+    {
+     "name": "Green grip",
+     "hex": "#2F5A3A",
+     "swap": {
+      "123": "#2F5A3A",
+      "0": "#6B4A2E"
+     }
+    },
+    {
+     "name": "Yellow grip",
+     "hex": "#E0B83A",
+     "swap": {
+      "123": "#E0B83A",
+      "0": "#4A525A"
+     }
     }
    ]
   },
@@ -84120,6 +85873,74 @@
    ]
   },
   {
+   "id": "GD_HikingStaff_01",
+   "name": "Hiking staff",
+   "type": "decor/clutter/hiking-staff",
+   "tags": [
+    "adventure",
+    "badges",
+    "brown",
+    "carry",
+    "dark",
+    "explorer",
+    "hand",
+    "mountain",
+    "new",
+    "pale",
+    "stick",
+    "travel",
+    "walking"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 458,
+   "size": [
+    0.066,
+    1.098,
+    0.041
+   ],
+   "glb": "models/GD_HikingStaff_01.glb",
+   "thumb": "thumbs/GD_HikingStaff_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Stick",
+     "swatch": 94,
+     "hex": "#7B5A3C"
+    },
+    {
+     "part": "Grip",
+     "swatch": 126,
+     "hex": "#9A5530"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown",
+     "hex": "#7B5A3C",
+     "swap": {}
+    },
+    {
+     "name": "Dark",
+     "hex": "#6B4A2E",
+     "swap": {
+      "94": "#6B4A2E",
+      "126": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Pale",
+     "hex": "#E8C98A",
+     "swap": {
+      "94": "#E8C98A",
+      "126": "#2F5A3A"
+     }
+    }
+   ]
+  },
+  {
    "id": "GD_IroningBoard_01",
    "name": "Ironing board",
    "type": "decor/clutter/ironing-board",
@@ -84280,6 +86101,74 @@
    ]
   },
   {
+   "id": "GD_MapRolls_01",
+   "name": "Tub of rolled maps",
+   "type": "decor/clutter/maps",
+   "tags": [
+    "adventure",
+    "charts",
+    "dark",
+    "explorer",
+    "floor",
+    "maps",
+    "new",
+    "paper",
+    "rolls",
+    "tan",
+    "travel",
+    "tub",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1040,
+   "size": [
+    0.199,
+    0.456,
+    0.199
+   ],
+   "glb": "models/GD_MapRolls_01.glb",
+   "thumb": "thumbs/GD_MapRolls_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Tub",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    },
+    {
+     "part": "Hoops",
+     "swatch": 126,
+     "hex": "#9A5530"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Tan",
+     "hex": "#C49A5E",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "35": "#E6E2D6",
+      "126": "#2B3A55"
+     }
+    },
+    {
+     "name": "Dark",
+     "hex": "#6B4A2E",
+     "swap": {
+      "35": "#6B4A2E",
+      "126": "#D4AF37"
+     }
+    }
+   ]
+  },
+  {
    "id": "GD_MopBucket_01",
    "name": "Mop bucket",
    "type": "decor/clutter/mop-bucket",
@@ -84413,6 +86302,91 @@
      "part": "Cloth checks",
      "swatch": 6,
      "hex": "#E6E2D6"
+    }
+   ]
+  },
+  {
+   "id": "GD_Sled_01",
+   "name": "Wooden sled",
+   "type": "decor/clutter/sled",
+   "tags": [
+    "adventure",
+    "all-wood",
+    "blue-and-white",
+    "explorer",
+    "floor",
+    "green-and-cream",
+    "new",
+    "red",
+    "red-and-cream",
+    "sled",
+    "snow",
+    "travel",
+    "winter",
+    "wood"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 674,
+   "size": [
+    0.34,
+    0.22,
+    0.919
+   ],
+   "glb": "models/GD_Sled_01.glb",
+   "thumb": "thumbs/GD_Sled_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Wide stripes",
+     "swatch": 123,
+     "hex": "#C8243A"
+    },
+    {
+     "part": "Slats between",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    },
+    {
+     "part": "Frame",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red and cream",
+     "hex": "#C8243A",
+     "swap": {}
+    },
+    {
+     "name": "Green and cream",
+     "hex": "#5E7F5A",
+     "swap": {
+      "123": "#5E7F5A",
+      "33": "#E9DCC0",
+      "0": "#6B4A2E"
+     }
+    },
+    {
+     "name": "All wood",
+     "hex": "#E8C98A",
+     "swap": {
+      "123": "#E8C98A",
+      "33": "#E8C98A",
+      "0": "#C9A06A"
+     }
+    },
+    {
+     "name": "Blue and white",
+     "hex": "#2F6F9F",
+     "swap": {
+      "123": "#2F6F9F",
+      "33": "#E6E2D6",
+      "0": "#C9A06A"
+     }
     }
    ]
   },
@@ -84661,6 +86635,118 @@
      "part": "Bands and ribs",
      "swatch": 3,
      "hex": "#4A525A"
+    }
+   ]
+  },
+  {
+   "id": "GD_TravelTrunk_01",
+   "name": "Travel trunk",
+   "type": "decor/clutter/trunk",
+   "tags": [
+    "adventure",
+    "brown",
+    "chest",
+    "explorer",
+    "floor",
+    "green",
+    "luggage",
+    "maroon",
+    "navy",
+    "new",
+    "stickers",
+    "travel",
+    "trunk"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1106,
+   "size": [
+    0.667,
+    0.383,
+    0.399
+   ],
+   "glb": "models/GD_TravelTrunk_01.glb",
+   "thumb": "thumbs/GD_TravelTrunk_01.png",
+   "parts": {
+    "Lid": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.255,
+      -0.198
+     ],
+     "limit": -95,
+     "rest": 0.0,
+     "label": "Lid",
+     "short": "Lid",
+     "group": "Lids"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GD_TravelTrunk_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Trunk",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    },
+    {
+     "part": "Ribs",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Corners",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Side handles",
+     "swatch": 126,
+     "hex": "#9A5530"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Navy",
+     "hex": "#2B3A55",
+     "swap": {}
+    },
+    {
+     "name": "Brown",
+     "hex": "#A9784A",
+     "swap": {
+      "20": "#A9784A",
+      "0": "#6B4A2E",
+      "27": "#D4AF37",
+      "126": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#2F5A3A",
+     "swap": {
+      "20": "#2F5A3A",
+      "0": "#C49A5E",
+      "27": "#A9B4BC",
+      "126": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Maroon",
+     "hex": "#8A2E2E",
+     "swap": {
+      "20": "#8A2E2E",
+      "0": "#C9A06A",
+      "27": "#D4AF37",
+      "126": "#1B1B1E"
+     }
     }
    ]
   },
@@ -85275,6 +87361,81 @@
    ]
   },
   {
+   "id": "GD_Ammonite_01",
+   "name": "Fossil ammonite",
+   "type": "decor/collectibles/fossil",
+   "tags": [
+    "adventure",
+    "desk",
+    "explorer",
+    "fossil",
+    "grey-stone",
+    "new",
+    "red-stone",
+    "sand-stone",
+    "shell",
+    "spiral",
+    "stand",
+    "stone",
+    "travel"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 880,
+   "size": [
+    0.14,
+    0.167,
+    0.07
+   ],
+   "glb": "models/GD_Ammonite_01.glb",
+   "thumb": "thumbs/GD_Ammonite_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Shell",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    },
+    {
+     "part": "Foot",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    },
+    {
+     "part": "Claws",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Sand stone",
+     "hex": "#C49A5E",
+     "swap": {}
+    },
+    {
+     "name": "Grey stone",
+     "hex": "#8A8A85",
+     "swap": {
+      "35": "#8A8A85",
+      "1": "#1B1B1E",
+      "27": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Red stone",
+     "hex": "#C0643A",
+     "swap": {
+      "35": "#C0643A",
+      "1": "#C9A06A",
+      "27": "#D4AF37"
+     }
+    }
+   ]
+  },
+  {
    "id": "GD_Geode_01",
    "name": "Amethyst geode",
    "type": "decor/collectibles/geode",
@@ -85328,6 +87489,135 @@
      "part": "Cut edge",
      "swatch": 17,
      "hex": "#E8DDBE"
+    }
+   ]
+  },
+  {
+   "id": "GD_IceCore_01",
+   "name": "Ice core",
+   "type": "decor/collectibles/ice-core",
+   "tags": [
+    "adventure",
+    "arctic",
+    "black",
+    "climate",
+    "desk",
+    "explorer",
+    "ice",
+    "layers",
+    "new",
+    "science",
+    "steel-cradle",
+    "travel",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 598,
+   "size": [
+    0.4,
+    0.1,
+    0.098
+   ],
+   "glb": "models/GD_IceCore_01.glb",
+   "thumb": "thumbs/GD_IceCore_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Cradle",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Label",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Steel cradle",
+     "hex": "#A9B4BC",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "2": "#1B1B1E",
+      "42": "#E8922A"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "2": "#E6E2D6",
+      "42": "#7FB3C8"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_RockTray_01",
+   "name": "Tray of minerals",
+   "type": "decor/collectibles/minerals",
+   "tags": [
+    "adventure",
+    "amethyst",
+    "crystals",
+    "dark-wood",
+    "desk",
+    "explorer",
+    "geology",
+    "gold",
+    "light-wood",
+    "new",
+    "rocks",
+    "travel",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 940,
+   "size": [
+    0.3,
+    0.059,
+    0.2
+   ],
+   "glb": "models/GD_RockTray_01.glb",
+   "thumb": "thumbs/GD_RockTray_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Tray",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Light wood",
+     "hex": "#C9A06A",
+     "swap": {}
+    },
+    {
+     "name": "Dark wood",
+     "hex": "#6B4A2E",
+     "swap": {
+      "0": "#6B4A2E"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "0": "#E6E2D6"
+     }
     }
    ]
   },
@@ -85415,6 +87705,73 @@
    ]
   },
   {
+   "id": "GD_MoonRock_01",
+   "name": "Moon rock under glass",
+   "type": "decor/collectibles/moon-rock",
+   "tags": [
+    "adventure",
+    "black-foot",
+    "desk",
+    "dome",
+    "explorer",
+    "moon",
+    "new",
+    "space",
+    "stone",
+    "travel",
+    "walnut-foot",
+    "white-foot"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 678,
+   "size": [
+    0.152,
+    0.191,
+    0.152
+   ],
+   "glb": "models/GD_MoonRock_01.glb",
+   "thumb": "thumbs/GD_MoonRock_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Foot",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Plate",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Black foot",
+     "hex": "#1B1B1E",
+     "swap": {}
+    },
+    {
+     "name": "Walnut foot",
+     "hex": "#6B4A2E",
+     "swap": {
+      "7": "#6B4A2E",
+      "27": "#D4AF37"
+     }
+    },
+    {
+     "name": "White foot",
+     "hex": "#E6E2D6",
+     "swap": {
+      "7": "#E6E2D6",
+      "27": "#A9B4BC"
+     }
+    }
+   ]
+  },
+  {
    "id": "GD_NestingDolls_01",
    "name": "Nesting dolls",
    "type": "decor/collectibles/nesting-dolls",
@@ -85468,6 +87825,168 @@
      "part": "Small apron",
      "swatch": 100,
      "hex": "#E8922A"
+    }
+   ]
+  },
+  {
+   "id": "GD_SandBottle_01",
+   "name": "Bottle of colored sand",
+   "type": "decor/collectibles/sand-bottle",
+   "tags": [
+    "adventure",
+    "cork",
+    "desert",
+    "desk",
+    "explorer",
+    "forest",
+    "glass",
+    "layers",
+    "new",
+    "sand",
+    "sea",
+    "travel"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 520,
+   "size": [
+    0.093,
+    0.18,
+    0.09
+   ],
+   "glb": "models/GD_SandBottle_01.glb",
+   "thumb": "thumbs/GD_SandBottle_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Third layer",
+     "swatch": 100,
+     "hex": "#E8922A"
+    },
+    {
+     "part": "Thin layer",
+     "swatch": 81,
+     "hex": "#6E4FA0"
+    },
+    {
+     "part": "Bottom layer",
+     "swatch": 123,
+     "hex": "#C8243A"
+    },
+    {
+     "part": "Top layer",
+     "swatch": 79,
+     "hex": "#C0643A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Desert",
+     "hex": "#E8922A",
+     "swap": {}
+    },
+    {
+     "name": "Sea",
+     "hex": "#7FB3C8",
+     "swap": {
+      "100": "#7FB3C8",
+      "81": "#2B3A55",
+      "123": "#5FA5A0",
+      "79": "#2F6F9F"
+     }
+    },
+    {
+     "name": "Forest",
+     "hex": "#8FBF3A",
+     "swap": {
+      "100": "#8FBF3A",
+      "81": "#2F5A3A",
+      "123": "#3F7A3A",
+      "79": "#5E7F5A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_Sextant_01",
+   "name": "Sextant",
+   "type": "decor/collectibles/sextant",
+   "tags": [
+    "adventure",
+    "brass",
+    "dark",
+    "desk",
+    "explorer",
+    "navigation",
+    "new",
+    "sea",
+    "ship",
+    "silver",
+    "stars",
+    "travel"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 932,
+   "size": [
+    0.205,
+    0.246,
+    0.09
+   ],
+   "glb": "models/GD_Sextant_01.glb",
+   "thumb": "thumbs/GD_Sextant_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Frame",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Block",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    },
+    {
+     "part": "Arm",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Scale marks",
+     "swatch": 36,
+     "hex": "#4A3322"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brass",
+     "hex": "#D4AF37",
+     "swap": {}
+    },
+    {
+     "name": "Silver",
+     "hex": "#A9B4BC",
+     "swap": {
+      "27": "#A9B4BC",
+      "1": "#1B1B1E",
+      "2": "#D4AF37",
+      "36": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Dark",
+     "hex": "#4A525A",
+     "swap": {
+      "27": "#4A525A",
+      "1": "#C9A06A",
+      "2": "#D4AF37",
+      "36": "#E9DCC0"
+     }
     }
    ]
   },
@@ -85614,6 +88133,157 @@
      "hex": "#6E4FA0",
      "swap": {
       "102": "#6E4FA0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_Spyglass_01",
+   "name": "Spyglass on a stand",
+   "type": "decor/collectibles/spyglass",
+   "tags": [
+    "adventure",
+    "black-leather",
+    "brass",
+    "brown-leather",
+    "desk",
+    "explorer",
+    "green-leather",
+    "leather",
+    "new",
+    "sea",
+    "ship",
+    "telescope",
+    "travel"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 956,
+   "size": [
+    0.12,
+    0.197,
+    0.374
+   ],
+   "glb": "models/GD_Spyglass_01.glb",
+   "thumb": "thumbs/GD_Spyglass_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Grip",
+     "swatch": 126,
+     "hex": "#9A5530"
+    },
+    {
+     "part": "Tubes",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Foot",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown leather",
+     "hex": "#9A5530",
+     "swap": {}
+    },
+    {
+     "name": "Black leather",
+     "hex": "#5A5F66",
+     "swap": {
+      "126": "#5A5F66",
+      "27": "#A9B4BC",
+      "1": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Green leather",
+     "hex": "#2F5A3A",
+     "swap": {
+      "126": "#2F5A3A",
+      "27": "#D4AF37",
+      "1": "#C9A06A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_SummitFlag_01",
+   "name": "Flag on a summit",
+   "type": "decor/collectibles/summit-flag",
+   "tags": [
+    "adventure",
+    "blue",
+    "climbing",
+    "desk",
+    "explorer",
+    "flag",
+    "green",
+    "mountain",
+    "new",
+    "orange",
+    "red",
+    "snow",
+    "travel",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 304,
+   "size": [
+    0.182,
+    0.258,
+    0.14
+   ],
+   "glb": "models/GD_SummitFlag_01.glb",
+   "thumb": "thumbs/GD_SummitFlag_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Flag",
+     "swatch": 100,
+     "hex": "#E8922A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Orange",
+     "hex": "#E8922A",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#C8243A",
+     "swap": {
+      "100": "#C8243A"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F6F9F",
+     "swap": {
+      "100": "#2F6F9F"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#8FBF3A",
+     "swap": {
+      "100": "#8FBF3A"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "100": "#E0B83A"
      }
     }
    ]
@@ -91739,6 +94409,91 @@
       "3": "#2F6F9F",
       "33": "#E6E2D6",
       "7": "#2B3A55"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GO_RadioSet_01",
+   "name": "Shortwave radio set",
+   "type": "decor/electronics/radio",
+   "tags": [
+    "adventure",
+    "aerial",
+    "blue",
+    "desk",
+    "explorer",
+    "green",
+    "green-case",
+    "hut",
+    "microphone",
+    "new",
+    "radio",
+    "red",
+    "sand",
+    "travel"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1450,
+   "size": [
+    0.34,
+    0.477,
+    0.252
+   ],
+   "glb": "models/GO_RadioSet_01.glb",
+   "thumb": "thumbs/GO_RadioSet_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Case",
+     "swatch": 52,
+     "hex": "#2F5A3A"
+    },
+    {
+     "part": "Front",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    },
+    {
+     "part": "Scale",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green case",
+     "hex": "#2F5A3A",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#2B3A55",
+     "swap": {
+      "52": "#2B3A55",
+      "129": "#A9B4BC",
+      "33": "#7FB3C8"
+     }
+    },
+    {
+     "name": "Sand",
+     "hex": "#9F8459",
+     "swap": {
+      "52": "#9F8459",
+      "129": "#E6DFCF",
+      "33": "#E0B83A"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#8A2E2E",
+     "swap": {
+      "52": "#8A2E2E",
+      "129": "#E6DFCF",
+      "33": "#E6E2D6"
      }
     }
    ]
@@ -107799,6 +110554,83 @@
    ]
   },
   {
+   "id": "GD_PenguinPlush_01",
+   "name": "Plush penguin",
+   "type": "decor/toys/plush",
+   "tags": [
+    "adventure",
+    "arctic",
+    "desk",
+    "explorer",
+    "grey-and-red-scarf",
+    "navy-yellow-scarf",
+    "new",
+    "penguin",
+    "pink-and-teal-scarf",
+    "scarf",
+    "sky-and-orange-scarf",
+    "soft",
+    "toy",
+    "travel"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1552,
+   "size": [
+    0.214,
+    0.212,
+    0.166
+   ],
+   "glb": "models/GD_PenguinPlush_01.glb",
+   "thumb": "thumbs/GD_PenguinPlush_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    },
+    {
+     "part": "Scarf",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Navy, yellow scarf",
+     "hex": "#2B3A55",
+     "swap": {}
+    },
+    {
+     "name": "Grey and red scarf",
+     "hex": "#4A525A",
+     "swap": {
+      "20": "#4A525A",
+      "42": "#C8243A"
+     }
+    },
+    {
+     "name": "Sky and orange scarf",
+     "hex": "#7FB3C8",
+     "swap": {
+      "20": "#7FB3C8",
+      "42": "#D9702A"
+     }
+    },
+    {
+     "name": "Pink and teal scarf",
+     "hex": "#D9A0A8",
+     "swap": {
+      "20": "#D9A0A8",
+      "42": "#5FA5A0"
+     }
+    }
+   ]
+  },
+  {
    "id": "GD_PuzzleCube_01",
    "name": "Twist puzzle cube",
    "type": "decor/toys/puzzle-cube",
@@ -108251,6 +111083,82 @@
    ]
   },
   {
+   "id": "GD_Barometer_01",
+   "name": "Wall barometer",
+   "type": "decor/wall/barometer",
+   "tags": [
+    "adventure",
+    "black-and-brass",
+    "brass",
+    "dark-wood-and-brass",
+    "dial",
+    "explorer",
+    "new",
+    "oak-and-steel",
+    "ship",
+    "travel",
+    "wall",
+    "weather",
+    "white-and-copper"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1072,
+   "size": [
+    0.248,
+    0.274,
+    0.046
+   ],
+   "glb": "models/GD_Barometer_01.glb",
+   "thumb": "thumbs/GD_Barometer_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Face board",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    },
+    {
+     "part": "Rim",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Dark wood and brass",
+     "hex": "#6B4A2E",
+     "swap": {}
+    },
+    {
+     "name": "Oak and steel",
+     "hex": "#C9A06A",
+     "swap": {
+      "1": "#C9A06A",
+      "27": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Black and brass",
+     "hex": "#1B1B1E",
+     "swap": {
+      "1": "#1B1B1E",
+      "27": "#D4AF37"
+     }
+    },
+    {
+     "name": "White and copper",
+     "hex": "#E6E2D6",
+     "swap": {
+      "1": "#E6E2D6",
+      "27": "#B06A3B"
+     }
+    }
+   ]
+  },
+  {
    "id": "GD_BulletinBoard_01",
    "name": "Bulletin board",
    "type": "decor/wall/bulletin-board",
@@ -108299,6 +111207,82 @@
      "part": "Square note",
      "swatch": 66,
      "hex": "#D9A0A8"
+    }
+   ]
+  },
+  {
+   "id": "GD_ButterflyCase_01",
+   "name": "Butterfly collection",
+   "type": "decor/wall/butterflies",
+   "tags": [
+    "adventure",
+    "black",
+    "butterflies",
+    "explorer",
+    "frame",
+    "insects",
+    "museum",
+    "new",
+    "oak",
+    "travel",
+    "wall",
+    "walnut",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1572,
+   "size": [
+    0.41,
+    0.31,
+    0.034
+   ],
+   "glb": "models/GD_ButterflyCase_01.glb",
+   "thumb": "thumbs/GD_ButterflyCase_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Frame",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    },
+    {
+     "part": "Back",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Walnut",
+     "hex": "#6B4A2E",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "1": "#1B1B1E",
+      "33": "#8A8D91"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#F0EFE8",
+     "swap": {
+      "1": "#F0EFE8",
+      "33": "#C49A5E"
+     }
+    },
+    {
+     "name": "Oak",
+     "hex": "#C9A06A",
+     "swap": {
+      "1": "#C9A06A",
+      "33": "#E9DCC0"
+     }
     }
    ]
   },
@@ -109523,6 +112507,93 @@
    ]
   },
   {
+   "id": "GD_LifeRing_01",
+   "name": "Life ring",
+   "type": "decor/wall/life-ring",
+   "tags": [
+    "adventure",
+    "black-and-white",
+    "blue-and-white",
+    "boat",
+    "explorer",
+    "new",
+    "orange",
+    "red",
+    "red-and-white",
+    "rescue",
+    "ring",
+    "rope",
+    "sea",
+    "travel",
+    "wall",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1296,
+   "size": [
+    0.45,
+    0.45,
+    0.093
+   ],
+   "glb": "models/GD_LifeRing_01.glb",
+   "thumb": "thumbs/GD_LifeRing_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Bands",
+     "swatch": 123,
+     "hex": "#C8243A"
+    },
+    {
+     "part": "Ring",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Rope",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red and white",
+     "hex": "#C8243A",
+     "swap": {}
+    },
+    {
+     "name": "Orange",
+     "hex": "#E6E2D6",
+     "swap": {
+      "123": "#E6E2D6",
+      "6": "#E8922A",
+      "35": "#4A525A"
+     }
+    },
+    {
+     "name": "Blue and white",
+     "hex": "#2F6F9F",
+     "swap": {
+      "123": "#2F6F9F",
+      "6": "#E6E2D6",
+      "35": "#C49A5E"
+     }
+    },
+    {
+     "name": "Black and white",
+     "hex": "#4A525A",
+     "swap": {
+      "123": "#4A525A",
+      "6": "#E6E2D6",
+      "35": "#D4AF37"
+     }
+    }
+   ]
+  },
+  {
    "id": "GD_Mirror_Wall_01",
    "name": "Mirror, wall",
    "type": "decor/wall/mirror-wall",
@@ -110341,6 +113412,157 @@
       "79": "#6E4FA0",
       "100": "#5A2E6B",
       "159": "#B98CFF"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_ShipWheel_01",
+   "name": "Ship's wheel",
+   "type": "decor/wall/ship-wheel",
+   "tags": [
+    "adventure",
+    "boat",
+    "brass",
+    "explorer",
+    "new",
+    "oak",
+    "sea",
+    "teal",
+    "travel",
+    "wall",
+    "walnut-with-brass",
+    "wheel",
+    "white-and-navy",
+    "wood"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1592,
+   "size": [
+    0.544,
+    0.544,
+    0.05
+   ],
+   "glb": "models/GD_ShipWheel_01.glb",
+   "thumb": "thumbs/GD_ShipWheel_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Wheel",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    },
+    {
+     "part": "Hub and band",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Walnut with brass",
+     "hex": "#6B4A2E",
+     "swap": {}
+    },
+    {
+     "name": "Oak",
+     "hex": "#C9A06A",
+     "swap": {
+      "1": "#C9A06A",
+      "27": "#A9B4BC"
+     }
+    },
+    {
+     "name": "White and navy",
+     "hex": "#E6E2D6",
+     "swap": {
+      "1": "#E6E2D6",
+      "27": "#2B3A55"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "1": "#5FA5A0",
+      "27": "#D4AF37"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_Snowshoes_01",
+   "name": "Crossed snowshoes",
+   "type": "decor/wall/snowshoes",
+   "tags": [
+    "adventure",
+    "cabin",
+    "dark-wood",
+    "explorer",
+    "light-wood",
+    "new",
+    "red",
+    "snow",
+    "travel",
+    "wall",
+    "winter",
+    "wood"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 656,
+   "size": [
+    0.412,
+    0.625,
+    0.073
+   ],
+   "glb": "models/GD_Snowshoes_01.glb",
+   "thumb": "thumbs/GD_Snowshoes_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Frames",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Web",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    },
+    {
+     "part": "Straps",
+     "swatch": 126,
+     "hex": "#9A5530"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Light wood",
+     "hex": "#C9A06A",
+     "swap": {}
+    },
+    {
+     "name": "Dark wood",
+     "hex": "#6B4A2E",
+     "swap": {
+      "0": "#6B4A2E",
+      "33": "#C49A5E",
+      "126": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#C8243A",
+     "swap": {
+      "0": "#C8243A",
+      "33": "#E6E2D6",
+      "126": "#1B1B1E"
      }
     }
    ]
@@ -116018,6 +119240,67 @@
    ]
   },
   {
+   "id": "FD_Smores_01",
+   "name": "S'mores",
+   "type": "food/bakery/smores",
+   "tags": [
+    "adventure",
+    "biscuit",
+    "campfire",
+    "camping",
+    "chocolate",
+    "dark-slab",
+    "desk",
+    "explorer",
+    "marshmallow",
+    "new",
+    "oak-slab",
+    "pale-slab",
+    "travel"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1358,
+   "size": [
+    0.224,
+    0.06,
+    0.224
+   ],
+   "glb": "models/FD_Smores_01.glb",
+   "thumb": "thumbs/FD_Smores_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Slab",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Oak slab",
+     "hex": "#C9A06A",
+     "swap": {}
+    },
+    {
+     "name": "Dark slab",
+     "hex": "#6B4A2E",
+     "swap": {
+      "0": "#6B4A2E"
+     }
+    },
+    {
+     "name": "Pale slab",
+     "hex": "#E8C98A",
+     "swap": {
+      "0": "#E8C98A"
+     }
+    }
+   ]
+  },
+  {
    "id": "FD_CandyBar_01",
    "name": "Candy bar",
    "type": "food/boxed/candy-bar",
@@ -117837,6 +121120,91 @@
    ]
   },
   {
+   "id": "FD_CoconutDrink_01",
+   "name": "Coconut drink",
+   "type": "food/drinks/coconut",
+   "tags": [
+    "adventure",
+    "beach",
+    "blue",
+    "desk",
+    "explorer",
+    "green",
+    "island",
+    "new",
+    "pink",
+    "straw",
+    "travel",
+    "tropical",
+    "umbrella",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 854,
+   "size": [
+    0.136,
+    0.184,
+    0.123
+   ],
+   "glb": "models/FD_CoconutDrink_01.glb",
+   "thumb": "thumbs/FD_CoconutDrink_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Drink",
+     "swatch": 16,
+     "hex": "#EFB3AC"
+    },
+    {
+     "part": "Umbrella",
+     "swatch": 123,
+     "hex": "#C8243A"
+    },
+    {
+     "part": "Umbrella and straw",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Pink",
+     "hex": "#EFB3AC",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#8FBF3A",
+     "swap": {
+      "16": "#8FBF3A",
+      "123": "#5FA5A0",
+      "42": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#7FB3C8",
+     "swap": {
+      "16": "#7FB3C8",
+      "123": "#2B3A55",
+      "42": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#F2DC3C",
+     "swap": {
+      "16": "#F2DC3C",
+      "123": "#5A2E6B",
+      "42": "#D9A0A8"
+     }
+    }
+   ]
+  },
+  {
    "id": "FD_CoffeeCarrier_01",
    "name": "Four coffees in a tray",
    "type": "food/drinks/coffee",
@@ -118765,6 +122133,75 @@
       "123": "#1B1B1E",
       "34": "#9A5A3A",
       "1": "#C9A06A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "FD_SpaceFood_01",
+   "name": "Space meal",
+   "type": "food/meals/space-meal",
+   "tags": [
+    "adventure",
+    "astronaut",
+    "blue-tray",
+    "desk",
+    "explorer",
+    "food",
+    "grey-tray",
+    "new",
+    "pouches",
+    "space",
+    "travel",
+    "tray",
+    "tube",
+    "white-tray"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 812,
+   "size": [
+    0.32,
+    0.045,
+    0.22
+   ],
+   "glb": "models/FD_SpaceFood_01.glb",
+   "thumb": "thumbs/FD_SpaceFood_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Tray",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    },
+    {
+     "part": "Tube",
+     "swatch": 71,
+     "hex": "#7FB3C8"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Grey tray",
+     "hex": "#B8BBBE",
+     "swap": {}
+    },
+    {
+     "name": "Blue tray",
+     "hex": "#2F6F9F",
+     "swap": {
+      "129": "#2F6F9F",
+      "71": "#E8922A"
+     }
+    },
+    {
+     "name": "White tray",
+     "hex": "#EDEDE8",
+     "swap": {
+      "129": "#EDEDE8",
+      "71": "#C8243A"
      }
     }
    ]
