@@ -65723,6 +65723,122 @@
    ]
   },
   {
+   "id": "GO_Workstation_Fifties_01",
+   "name": "Computer, fifties",
+   "type": "decor/electronics/computer",
+   "tags": [
+    "1950s",
+    "atomic",
+    "computer",
+    "cream",
+    "dials",
+    "fifties",
+    "keyboard",
+    "midcentury",
+    "monitor",
+    "new",
+    "office",
+    "retro",
+    "teal",
+    "television",
+    "typewriter"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 2494,
+   "size": [
+    0.66,
+    0.555,
+    0.535
+   ],
+   "glb": "models/GO_Workstation_Fifties_01.glb",
+   "thumb": "thumbs/GO_Workstation_Fifties_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Plinth and keyboard",
+     "swatch": 89,
+     "hex": "#5FA5A0"
+    },
+    {
+     "part": "Monitor housing",
+     "swatch": 69,
+     "hex": "#EBDDB5"
+    },
+    {
+     "part": "Screen",
+     "swatch": 61,
+     "hex": "#1E2A33"
+    },
+    {
+     "part": "Bezel and key stems",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Keys and knobs",
+     "swatch": 144,
+     "hex": "#1B1B1E"
+    }
+   ]
+  },
+  {
+   "id": "GO_Workstation_Future_01",
+   "name": "Computer, neon future",
+   "type": "decor/electronics/computer",
+   "tags": [
+    "computer",
+    "cyberpunk",
+    "dark",
+    "future",
+    "glow",
+    "keyboard",
+    "monitor",
+    "mouse",
+    "neon",
+    "new",
+    "office",
+    "sci-fi"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1180,
+   "size": [
+    0.63,
+    0.54,
+    0.49
+   ],
+   "glb": "models/GO_Workstation_Future_01.glb",
+   "thumb": "thumbs/GO_Workstation_Future_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Housing and keyboard",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    },
+    {
+     "part": "Keys and stand",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Screen",
+     "swatch": 61,
+     "hex": "#1E2A33"
+    },
+    {
+     "part": "Bezel and vents",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ]
+  },
+  {
    "id": "GD_ComputerTower_01",
    "name": "Computer tower",
    "type": "decor/electronics/computer-tower",
@@ -72834,6 +72950,139 @@
    ]
   },
   {
+   "id": "GD_CeilingLamp_Bars_01",
+   "name": "Ceiling light, two bars",
+   "type": "decor/lighting/ceiling-lamp",
+   "tags": [
+    "bar",
+    "ceiling",
+    "cyberpunk",
+    "dark",
+    "future",
+    "glow",
+    "hanging",
+    "lamp",
+    "light",
+    "neon",
+    "new",
+    "office",
+    "sci-fi",
+    "tube"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 252,
+   "size": [
+    1.2,
+    0.207,
+    0.17
+   ],
+   "glb": "models/GD_CeilingLamp_Bars_01.glb",
+   "thumb": "thumbs/GD_CeilingLamp_Bars_01.png",
+   "parts": {
+    "Light": {
+     "kind": "lamp",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "limit": 0,
+     "rest": 0.0,
+     "label": "Light",
+     "short": "Light",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GD_CeilingLamp_Bars_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Troughs",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    },
+    {
+     "part": "Ceiling plate",
+     "swatch": 3,
+     "hex": "#4A525A"
+    }
+   ]
+  },
+  {
+   "id": "GD_CeilingLamp_Saucer_01",
+   "name": "Saucer lamp",
+   "type": "decor/lighting/ceiling-lamp",
+   "tags": [
+    "1950s",
+    "atomic",
+    "ceiling",
+    "fifties",
+    "hanging",
+    "lamp",
+    "light",
+    "midcentury",
+    "new",
+    "office",
+    "pendant",
+    "retro",
+    "saucer"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 544,
+   "size": [
+    0.594,
+    0.44,
+    0.585
+   ],
+   "glb": "models/GD_CeilingLamp_Saucer_01.glb",
+   "thumb": "thumbs/GD_CeilingLamp_Saucer_01.png",
+   "parts": {
+    "Light": {
+     "kind": "lamp",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "limit": 0,
+     "rest": 0.0,
+     "label": "Light",
+     "short": "Light",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GD_CeilingLamp_Saucer_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Rim",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Shade",
+     "swatch": 89,
+     "hex": "#5FA5A0"
+    }
+   ]
+  },
+  {
    "id": "GD_CeilingShade_01",
    "name": "Ceiling shade",
    "type": "decor/lighting/ceiling-shade",
@@ -73691,6 +73940,215 @@
      "part": "Cord and clips",
      "swatch": 7,
      "hex": "#1B1B1E"
+    }
+   ]
+  },
+  {
+   "id": "GD_NeonSign_Fish_01",
+   "name": "Neon carp",
+   "type": "decor/lighting/neon-sign",
+   "tags": [
+    "cyberpunk",
+    "dark",
+    "fish",
+    "future",
+    "glow",
+    "koi",
+    "light",
+    "neon",
+    "new",
+    "office",
+    "sci-fi",
+    "sign",
+    "wall"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 994,
+   "size": [
+    0.56,
+    0.42,
+    0.059
+   ],
+   "glb": "models/GD_NeonSign_Fish_01.glb",
+   "thumb": "thumbs/GD_NeonSign_Fish_01.png",
+   "parts": {
+    "Tubes": {
+     "kind": "lamp",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "limit": 0,
+     "rest": 0.0,
+     "label": "Tubes",
+     "short": "Tubes",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GD_NeonSign_Noodles_01",
+    "GD_NeonSign_Skyline_01"
+   ],
+   "interactions": "models/GD_NeonSign_Fish_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Board",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Clips and standoffs",
+     "swatch": 3,
+     "hex": "#4A525A"
+    }
+   ]
+  },
+  {
+   "id": "GD_NeonSign_Noodles_01",
+   "name": "Neon noodle bowl",
+   "type": "decor/lighting/neon-sign",
+   "tags": [
+    "cyberpunk",
+    "dark",
+    "food",
+    "future",
+    "glow",
+    "light",
+    "neon",
+    "new",
+    "noodles",
+    "office",
+    "ramen",
+    "sci-fi",
+    "sign",
+    "wall"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 922,
+   "size": [
+    0.5,
+    0.46,
+    0.059
+   ],
+   "glb": "models/GD_NeonSign_Noodles_01.glb",
+   "thumb": "thumbs/GD_NeonSign_Noodles_01.png",
+   "parts": {
+    "Tubes": {
+     "kind": "lamp",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "limit": 0,
+     "rest": 0.0,
+     "label": "Tubes",
+     "short": "Tubes",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GD_NeonSign_Skyline_01",
+    "GD_NeonSign_Fish_01"
+   ],
+   "interactions": "models/GD_NeonSign_Noodles_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Board",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Clips and standoffs",
+     "swatch": 3,
+     "hex": "#4A525A"
+    }
+   ]
+  },
+  {
+   "id": "GD_NeonSign_Skyline_01",
+   "name": "Neon skyline",
+   "type": "decor/lighting/neon-sign",
+   "tags": [
+    "city",
+    "cyberpunk",
+    "dark",
+    "future",
+    "glow",
+    "light",
+    "moon",
+    "neon",
+    "new",
+    "office",
+    "sci-fi",
+    "sign",
+    "towers",
+    "wall"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1168,
+   "size": [
+    0.66,
+    0.44,
+    0.059
+   ],
+   "glb": "models/GD_NeonSign_Skyline_01.glb",
+   "thumb": "thumbs/GD_NeonSign_Skyline_01.png",
+   "parts": {
+    "Tubes": {
+     "kind": "lamp",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "limit": 0,
+     "rest": 0.0,
+     "label": "Tubes",
+     "short": "Tubes",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GD_NeonSign_Noodles_01",
+    "GD_NeonSign_Fish_01"
+   ],
+   "interactions": "models/GD_NeonSign_Skyline_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Board",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Clips and standoffs",
+     "swatch": 3,
+     "hex": "#4A525A"
     }
    ]
   },
@@ -77878,6 +78336,136 @@
      "part": "Third stripe",
      "swatch": 111,
      "hex": "#F0CE3C"
+    }
+   ]
+  },
+  {
+   "id": "GD_Frame_Atomic_01",
+   "name": "Framed print, planets",
+   "type": "decor/wall/frame-landscape",
+   "tags": [
+    "1950s",
+    "atomic",
+    "black",
+    "fifties",
+    "frame",
+    "light-oak",
+    "midcentury",
+    "new",
+    "office",
+    "planets",
+    "print",
+    "retro",
+    "starburst",
+    "wall",
+    "walnut"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 711,
+   "size": [
+    0.6,
+    0.45,
+    0.024
+   ],
+   "glb": "models/GD_Frame_Atomic_01.glb",
+   "thumb": "thumbs/GD_Frame_Atomic_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GD_Frame_Atomic_02"
+   ],
+   "paintable": [
+    {
+     "part": "Frame",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Walnut",
+     "hex": "#6B4A2E",
+     "swap": {}
+    },
+    {
+     "name": "Light oak",
+     "hex": "#C9A06A",
+     "swap": {
+      "1": "#C9A06A"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "1": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_Frame_Atomic_02",
+   "name": "Framed print, boomerangs",
+   "type": "decor/wall/frame-landscape",
+   "tags": [
+    "1950s",
+    "atomic",
+    "black",
+    "boomerang",
+    "fifties",
+    "frame",
+    "light-oak",
+    "midcentury",
+    "new",
+    "office",
+    "pattern",
+    "print",
+    "retro",
+    "wall",
+    "walnut"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 352,
+   "size": [
+    0.6,
+    0.45,
+    0.024
+   ],
+   "glb": "models/GD_Frame_Atomic_02.glb",
+   "thumb": "thumbs/GD_Frame_Atomic_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GD_Frame_Atomic_01"
+   ],
+   "paintable": [
+    {
+     "part": "Frame",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Walnut",
+     "hex": "#6B4A2E",
+     "swap": {}
+    },
+    {
+     "name": "Light oak",
+     "hex": "#C9A06A",
+     "swap": {
+      "1": "#C9A06A"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "1": "#1B1B1E"
+     }
     }
    ]
   },
@@ -90170,6 +90758,75 @@
    ]
   },
   {
+   "id": "GO_Cubicle_Panel_Glass_Future_01",
+   "name": "Lit cubicle panel, glass top",
+   "type": "furniture/cubicle/panel",
+   "tags": [
+    "cubicle",
+    "cyberpunk",
+    "dark",
+    "future",
+    "glass",
+    "glow",
+    "light",
+    "modular",
+    "neon",
+    "new",
+    "office",
+    "partition",
+    "sci-fi"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 156,
+   "size": [
+    1.5,
+    1.6,
+    0.34
+   ],
+   "glb": "models/GO_Cubicle_Panel_Glass_Future_01.glb",
+   "thumb": "thumbs/GO_Cubicle_Panel_Glass_Future_01.png",
+   "parts": {
+    "Light": {
+     "kind": "lamp",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "limit": 0,
+     "rest": 0.0,
+     "label": "Light",
+     "short": "Light",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GO_Cubicle_Panel_High_Future_01",
+    "GO_Cubicle_Panel_Low_Future_01"
+   ],
+   "interactions": "models/GO_Cubicle_Panel_Glass_Future_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Panel",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    },
+    {
+     "part": "Frame and feet",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ]
+  },
+  {
    "id": "GO_Cubicle_Panel_High_01",
    "name": "Cubicle panel, high",
    "type": "furniture/cubicle/panel",
@@ -90211,6 +90868,74 @@
    ]
   },
   {
+   "id": "GO_Cubicle_Panel_High_Future_01",
+   "name": "Lit cubicle panel, high",
+   "type": "furniture/cubicle/panel",
+   "tags": [
+    "cubicle",
+    "cyberpunk",
+    "dark",
+    "future",
+    "glow",
+    "light",
+    "modular",
+    "neon",
+    "new",
+    "office",
+    "partition",
+    "sci-fi"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 120,
+   "size": [
+    1.5,
+    1.6,
+    0.34
+   ],
+   "glb": "models/GO_Cubicle_Panel_High_Future_01.glb",
+   "thumb": "thumbs/GO_Cubicle_Panel_High_Future_01.png",
+   "parts": {
+    "Light": {
+     "kind": "lamp",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "limit": 0,
+     "rest": 0.0,
+     "label": "Light",
+     "short": "Light",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GO_Cubicle_Panel_Low_Future_01",
+    "GO_Cubicle_Panel_Glass_Future_01"
+   ],
+   "interactions": "models/GO_Cubicle_Panel_High_Future_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Panel",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    },
+    {
+     "part": "Frame and feet",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ]
+  },
+  {
    "id": "GO_Cubicle_Panel_Low_01",
    "name": "Cubicle panel, low",
    "type": "furniture/cubicle/panel",
@@ -90248,6 +90973,74 @@
      "part": "Frame and feet",
      "swatch": 130,
      "hex": "#5C6066"
+    }
+   ]
+  },
+  {
+   "id": "GO_Cubicle_Panel_Low_Future_01",
+   "name": "Lit cubicle panel, low",
+   "type": "furniture/cubicle/panel",
+   "tags": [
+    "cubicle",
+    "cyberpunk",
+    "dark",
+    "future",
+    "glow",
+    "light",
+    "modular",
+    "neon",
+    "new",
+    "office",
+    "partition",
+    "sci-fi"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 120,
+   "size": [
+    1.5,
+    1.2,
+    0.34
+   ],
+   "glb": "models/GO_Cubicle_Panel_Low_Future_01.glb",
+   "thumb": "thumbs/GO_Cubicle_Panel_Low_Future_01.png",
+   "parts": {
+    "Light": {
+     "kind": "lamp",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "limit": 0,
+     "rest": 0.0,
+     "label": "Light",
+     "short": "Light",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GO_Cubicle_Panel_High_Future_01",
+    "GO_Cubicle_Panel_Glass_Future_01"
+   ],
+   "interactions": "models/GO_Cubicle_Panel_Low_Future_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Panel",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    },
+    {
+     "part": "Frame and feet",
+     "swatch": 7,
+     "hex": "#1B1B1E"
     }
    ]
   },
@@ -90612,6 +91405,111 @@
    ]
   },
   {
+   "id": "GO_Chair_Fifties_01",
+   "name": "Office chair, fifties",
+   "type": "furniture/office/chair",
+   "tags": [
+    "1950s",
+    "atomic",
+    "casters",
+    "chrome",
+    "desk",
+    "fifties",
+    "midcentury",
+    "new",
+    "office",
+    "retro",
+    "seat",
+    "swivel",
+    "teal",
+    "vinyl"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1168,
+   "size": [
+    0.662,
+    0.956,
+    0.571
+   ],
+   "glb": "models/GO_Chair_Fifties_01.glb",
+   "thumb": "thumbs/GO_Chair_Fifties_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Seat and back",
+     "swatch": 89,
+     "hex": "#5FA5A0"
+    },
+    {
+     "part": "Frame",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Mechanism",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Armrests",
+     "swatch": 144,
+     "hex": "#1B1B1E"
+    }
+   ]
+  },
+  {
+   "id": "GO_Chair_Future_01",
+   "name": "Office chair, neon future",
+   "type": "furniture/office/chair",
+   "tags": [
+    "cyberpunk",
+    "dark",
+    "desk",
+    "future",
+    "glow",
+    "headrest",
+    "neon",
+    "new",
+    "office",
+    "sci-fi",
+    "seat",
+    "swivel"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1024,
+   "size": [
+    0.684,
+    1.195,
+    0.691
+   ],
+   "glb": "models/GO_Chair_Future_01.glb",
+   "thumb": "thumbs/GO_Chair_Future_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Shell and armrests",
+     "swatch": 84,
+     "hex": "#3A3F4A"
+    },
+    {
+     "part": "Base and spine",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Padding",
+     "swatch": 65,
+     "hex": "#8A8D91"
+    }
+   ]
+  },
+  {
    "id": "GO_Chair_Gaming_01",
    "name": "Gaming chair",
    "type": "furniture/office/chair",
@@ -90969,6 +91867,70 @@
      "part": "Legs and rails",
      "swatch": 3,
      "hex": "#4A525A"
+    }
+   ]
+  },
+  {
+   "id": "GO_Desk_Future_01",
+   "name": "Desk, neon future",
+   "type": "furniture/office/desk",
+   "tags": [
+    "cyberpunk",
+    "dark",
+    "desk",
+    "future",
+    "glow",
+    "light",
+    "neon",
+    "new",
+    "office",
+    "sci-fi",
+    "table"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 208,
+   "size": [
+    1.6,
+    0.741,
+    0.75
+   ],
+   "glb": "models/GO_Desk_Future_01.glb",
+   "thumb": "thumbs/GO_Desk_Future_01.png",
+   "parts": {
+    "Light": {
+     "kind": "lamp",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "limit": 0,
+     "rest": 0.0,
+     "label": "Light",
+     "short": "Light",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GO_Desk_Future_01.interactions.json",
+   "lights": 1,
+   "paintable": [
+    {
+     "part": "Legs and back",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Top and side panels",
+     "swatch": 84,
+     "hex": "#3A3F4A"
     }
    ]
   },
