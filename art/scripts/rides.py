@@ -353,7 +353,8 @@ def _chair_side(p, s, seat):
                     (x, -0.292, 0.270), (x, -0.292, 0.440), (x, -0.262, seat - 0.022), (x, 0.222, seat - 0.022)], 0.013, n=4)
     rod(p, BLACK, (x, 0.372, 0.9000), (x, 0.272, 0.9137), 0.0180, n=5)
     sweep(p, BLUE, [(x, -0.160, seat - 0.022), (x, -0.160, 0.700), (x, -0.130, 0.724), (x, 0.226, 0.724)], 0.011, n=4)
-    rod(p, STEEL, (s * 0.238, -0.066, 0.445), (s * 0.256, -0.115, 0.605), 0.007, n=3)          # the lever that locks the big wheel
+    lock = [(s * 0.284, -0.079, 0.440), (s * 0.240, -0.078, 0.462), (s * 0.256, -0.115, 0.605)]
+    sweep(p, STEEL, lock, 0.007, n=3)                 # the lever that locks the big wheel, its foot in front of the tyre
     p.box(DARK, (x, 0.030, (seat + 0.712) / 2), (0.006, 0.370, 0.712 - seat))
     block(p, BLACK, (x - 0.026, -0.155, 0.730), (x + 0.026, 0.165, 0.760))
     sweep(p, STEEL, [(x, -0.290, 0.420), (x, -0.345, 0.400), (s * 0.196, -0.430, 0.170), (s * 0.190, -0.452, 0.118)], 0.011, n=4)
@@ -377,7 +378,7 @@ def wheelchair():
             for k in range(3):
                 a = pi / 2 + 2 * pi * k / 3
                 rod(p, STEEL, (s * 0.280, rear[0] + 0.262 * cos(a), rear[1] + 0.262 * sin(a)), (s * 0.312, rear[0] + 0.262 * cos(a), rear[1] + 0.262 * sin(a)), 0.005, n=3)
-        rod(p, STEEL, (s * 0.222, 0.030, 0.212), (-s * 0.222, 0.030 + s * 0.020, seat - 0.024), 0.010, n=4)
+        rod(p, STEEL, (s * 0.222, 0.030, 0.212), (-s * 0.222, 0.030 + s * 0.020, seat - 0.024), 0.010, n=3)
         p.slot(f"Hand_{letter(s)}", (s * 0.226, 0.322, 0.907), GRIP)
         p.slot(f"Foot_{letter(s)}", (s * 0.120, -0.440, 0.119), FOOT)
     block(p, BLACK, (-0.232, -0.235, seat - 0.014), (0.232, 0.212, seat))
