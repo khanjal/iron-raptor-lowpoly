@@ -1,0 +1,30 @@
+{
+ "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
+ "id": "GD_TortoiseTank_01",
+ "space": "blender",
+ "parts": {
+  "Body": {
+   "kind": "slide",
+   "axis": "x",
+   "pivot": [
+    0.016,
+    -0.026,
+    0.04
+   ],
+   "limit": 0.02,
+   "rest": 0.0
+  },
+  "Head": {
+   "kind": "hinge",
+   "axis": "z",
+   "pivot": [
+    0.06,
+    -0.026,
+    0.062
+   ],
+   "limit": 25,
+   "rest": 0.0
+  }
+ },
+ "slots": {}
+}

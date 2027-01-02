@@ -29,6 +29,12 @@ MARKS = (
     ("GV_Ambulance_Neon_01", "glow_green", ((0.8, 1.1), (0.5, 1.3), (1.35, 2.09))),
     ("GV_Police_Neon_01", "glow_violet", ((0.6, 1.0), (-0.5, -0.2), (0.38, 0.62))),
     ("GV_NoodleTruck_Neon_01", "glow_cyan", ((0.8, 1.1), (0.29, 1.31), (1.53, 1.79))),
+    ("GV_TourBoat_01", "trailer_teal", ((2.5, 3.7), (-9.1, 14.7), (0.7, 1.1))),
+    ("GV_PoliceBoat_01", "truck_blue", ((1.1, 1.9), (-3.3, 5.0), (0.4, 0.75))),
+    ("GV_WaterTaxi_01", "black", ((1.4, 1.9), (-3.3, 5.3), (0.7, 1.0))),
+    ("GV_CabinCruiser_01", "navy", ((1.1, 1.9), (-3.7, 5.1), (0.7, 0.9))),
+    ("GV_FlyingPolice_01", "glow_violet", ((0.6, 1.0), (-0.3, 0.1), (0.45, 0.70))),
+    ("GV_FlyingAmbulance_01", "glow_green", ((0.8, 1.0), (0.5, 1.3), (1.45, 2.15))),
     ("GV_Tractor_01", "paint_white", ((0.49, 0.53), (-1.75, -0.55), (1.37, 1.44))),
 )
 HIP = (0.06, 0.095)                                 # m of a hip marker above the cushion under it

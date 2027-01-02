@@ -1163,6 +1163,10 @@ Four bodies, `GP_Wardrobe_Man_01`, `_Woman_01`, `_ManBroad_01` and `_WomanBroad_
 
 7 new models that go in a person's hand (`art/scripts/carried.py`, group `carried`, `tools/catalog_carried.py`, brief `docs/assets/briefs/carried.md`); the site goes to 2,107. Made for an office game where people walk in with something. The open and the furled umbrella are two models a game swaps, not one that folds. `tests/test_carried.py` holds the floor, that every part touches the rest, that nothing flickers, the materials and that there is something to hold at the height the brief gives. Not checked: not opened in a game engine other than three.js.
 
+## Boats by era, and more that flies (2027-01-02)
+
+13 boats (1950s, today, a neon future) and four flying vehicles (police, ambulance, cargo lifter, delivery drone), each with a far version (`art/scripts/boats_fifties.py`, `boats_today.py`, `boats_neon.py` on `boat_kit.py`, and `fliers_neon.py`, listed in `tools/catalog_boats.py`, brief `docs/assets/briefs/boats.md`); the site goes to 2,546. For the river and the sky outside an office game's windows. Held by `tests/test_boats.py`: the waterline at the origin, one piece, no flicker, green lamp on the right, pods that tip clear. `traffic_kit.picture_front` paints a marking into a wall that faces forward. Markings are convex outlines: a plus takes two strips. **Not done:** only the pods move. **Not checked:** in a game engine other than three.js, on a phone.
+
 ## Service vehicles (2027-01-02)
 
 15 vehicles that pass now and then, and a far version of each: fire, police, ambulance, school bus, ice cream, food, towing, sweeping and concrete, for the 1950s, today and a neon future (`art/scripts/service_fifties.py`, `service_today.py`, `service_neon.py` on `service_kit.py` and `traffic_kit.py`, listed in `tools/catalog_traffic.py`, brief `docs/assets/briefs/service-vehicles.md`); the site goes to 2,470. Held by `tests/test_traffic.py`, with a higher budget because a street shows one at a time. **Not done:** only the wheels move. **Not checked:** in a game engine other than three.js, on a phone.
@@ -1271,6 +1275,18 @@ Ten buildings for San Francisco (`art/scripts/sf_corners.py`) and twelve for Las
 
 New in `landmark_kit.py`: `tapered` (walls that lean, with upright panes in their plane), `ribs` (posts on the corners of a round or folded tower; without them the edge of a pane past the corner is seen from behind), `turret`. `GB_DesertWheel_01` is the first building with a part that moves: `Wheel_Front`, a spin about the front-to-back axis. Checked with `tests/test_city_buildings.py` and looked at from the street, back, close and above in three.js. **Not checked:** in the game, at night, FBX, or by someone who lives there. Plans and most heights of the hotels are judged.
 
+## Paris and London at their real corners (2027-01-02)
+
+Ten buildings for Paris (`art/scripts/paris_grand.py`, `paris_river.py`) and fourteen for London (`london_river.py`, `london_city.py`, and the second wheel in `big_wheels.py`), rows in `tools/catalog_buildings.py`, briefs `docs/assets/briefs/paris-corners.md` and `london-corners.md`; with Tokyo, below, the site goes to 2,584. Same rule as for the other cities: place, kind and size of a real one, and another shape or colour for what that one is known by. Some are pieces that repeat: `GB_GothicRiverWing_01` every 60 m and `GB_CastleWall_01` every 40 m. The sign panels of `GB_SignCorner_01` are blank.
+
+New in `landmark_kit.py`: `drum`, `dome` and `dome_ribs`, `mansard`, `arch_wall` (a slab with a round arch cut out) and `arc_lid` (a flat roof over a hollow front; one face with a hollow edge fills across the hollow). `PANELESS` in the catalog lists the models without windows. Checked with `tests/test_city_buildings.py` and looked at from the street, back, side, close and above in three.js. **Not checked:** in the game, at night, FBX, or by someone who lives there. Sizes the briefs call judged come from the city's list.
+
+## Tokyo at its real corners (2027-01-02)
+
+Fourteen models for Tokyo (`art/scripts/tokyo_crossings.py`, `tokyo_landmarks.py`), rows in `tools/catalog_buildings.py`, brief `docs/assets/briefs/tokyo-corners.md`. Same rule as for the other cities. The brick station is built from three pieces that stand side by side (dome, wing, wing, middle, wing, wing, dome: 335 m). The sign panels are blank and the lantern carries no writing. `swept_roof` and `ridge_roof` in `tokyo_landmarks.py` make a tiled roof with turned-up corners.
+
+Checked with `tests/test_city_buildings.py` and looked at from the street, back, side, close and front in three.js. **Not checked:** in the game, at night, FBX, or by someone who lives there. Sizes the brief calls judged come from the city's list.
+
 ## A 1950s office: 14 things and 11 to wear (2027-01-02)
 
 Asked for by the office game, whose floors can be in the style of the 1950s. `desk_fifties.py` (group `desk_fifties`, `tools/catalog_things.py`, brief `docs/assets/briefs/fifties-things.md`): typewriter, rotary card file, adding machine, tape recorder, pen and ink, blotter, alarm clock, coffee pot, press camera, handbag, hatbox, record, milkshake and a sunburst wall clock. `worn_fifties.py` (group `worn_fifties`, `tools/catalog_worn.py`, brief `worn.md`, "The 1950s"): three hats, a hair scarf, two pairs of glasses, a silk scarf, a bolo tie, a carnation, pens in a pocket and a charm bracelet. The site goes to 2,424. `catalog_things.py` is meant to take more sets like this one.
@@ -1284,3 +1300,7 @@ Ten models for the shared rooms of an office (`art/scripts/commons_room.py`, `to
 ## Small animals in tanks (2027-01-02)
 
 Eight tanks that stand on a desk (`art/scripts/desk_tanks.py`, `tools/catalog_tanks.py`, brief `docs/assets/briefs/desk-tanks.md`); the site goes to 2,440. Asked for by the game Next Cube Over, whose players want an animal at their desk. The animals are not rigged: a fish, a head or a pair of legs is a part with its origin where it turns, and the game moves it, so a desk costs a few small meshes. The hinges and slides in the manifest are for trying them in the browser. The glass is drawn at its edges only: whole panes, 40% opaque, turned every animal gray. The animals are the size of young ones, because real adults of several of these outgrow the tank; the brief says which. **Not checked:** the animals' sizes beyond general knowledge, and the tanks in another engine.
+
+A second set of eight the same day (`art/scripts/desk_tanks_more.py`, same brief, catalog rows and tests): an axolotl, two seahorses, a tree frog, a chameleon in a tall cage, a young iguana, a ball python, a tortoise and a hermit crab; the site goes to 2,502. It takes the tank and the ways to make a skin, a shell or a branch from `desk_tanks.py`.
+
+A third set of ten the same day (`art/scripts/desk_tanks_small.py`, same brief, catalog rows and tests): cherry shrimp, a fire-bellied newt, dart frogs, a jumping spider, a giant snail, a stick insect, an ant farm, a gerbil, a mouse in its wheel and a budgie in a cage (new type `decor/pet/cage`); the site goes to 2,512. Nothing here is animated in the GLB: the parts are named for a game to move.

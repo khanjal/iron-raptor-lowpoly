@@ -39,6 +39,19 @@ def faces(aid):
     return [(NAMES[cell], tri) for cell, tri in triangles(MODELS / f"{aid}.glb")]
 
 
+def cuts(aid, role, entry):
+    """Where a part (entry = its row in the manifest) meets a piece of the rest that it does not hang on, as it turns."""
+    every = pieces(aid)
+    moving, still = [p for p in every if p.group == role], [p for p in every if p.group != role]
+    held = {(i, j) for i, a in enumerate(moving) for j, b in enumerate(still) if touching.meet(a.box, b.box) and touching.touching(a, b)}
+    found = []
+    for degrees in (10, 20) if entry["kind"] == "spin" else (15, 40, entry["limit"]):
+        now = [turned(p, entry, degrees) for p in moving]
+        found += [(degrees, [round(v, 2) for v in b.box[0]]) for i, a in enumerate(now) for j, b in enumerate(still)
+                  if (i, j) not in held and touching.meet(a.box, b.box) and touching.touching(a, b)]
+    return found
+
+
 class Traffic(unittest.TestCase):
     def test_budgets_and_lengths(self):
         for aid in NEAR:
@@ -86,27 +99,14 @@ class Traffic(unittest.TestCase):
                     self.assertAlmostEqual(min(p[2] for p in points), 0.0, delta=0.002)
                     self.assertAlmostEqual(max(p[2] for p in points) / 2, part["pivot"][1], delta=0.012)
                     self.assertEqual(part["pivot"][2] > 0, "F" in name)
-                    self.assertEqual(self.cuts(aid, name), [])
+                    self.assertEqual(cuts(aid, name, manifest()[aid]["parts"][name]), [])
 
     def test_pods_tip_clear_of_the_rest(self):
         for aid in FLYING:
             self.assertEqual(len(manifest()[aid]["parts"]), 4)
             for name in manifest()[aid]["parts"]:
                 with self.subTest(aid, pod=name):
-                    self.assertEqual(self.cuts(aid, name), [])
-
-    @staticmethod
-    def cuts(aid, role):
-        """Where a part meets a piece of the rest that it does not hang on, as it turns."""
-        entry, every = manifest()[aid]["parts"][role], pieces(aid)
-        moving, still = [p for p in every if p.group == role], [p for p in every if p.group != role]
-        held = {(i, j) for i, a in enumerate(moving) for j, b in enumerate(still) if touching.meet(a.box, b.box) and touching.touching(a, b)}
-        found = []
-        for degrees in (10, 20) if entry["kind"] == "spin" else (15, 40, entry["limit"]):
-            now = [turned(p, entry, degrees) for p in moving]
-            found += [(degrees, [round(v, 2) for v in b.box[0]]) for i, a in enumerate(now) for j, b in enumerate(still)
-                      if (i, j) not in held and touching.meet(a.box, b.box) and touching.touching(a, b)]
-        return found
+                    self.assertEqual(cuts(aid, name, manifest()[aid]["parts"][name]), [])
 
     def test_windows_have_one_swatch_of_their_own_over_the_belt(self):
         for aid in ASSETS_TRAFFIC:

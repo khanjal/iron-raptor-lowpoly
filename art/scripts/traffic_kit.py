@@ -160,11 +160,11 @@ def _clip(bm, faces, at, way):
     return [f for f in cut if isinstance(f, bmesh.types.BMFace) and (f.calc_center_median() - at).dot(way) > 1e-6]
 
 
-def picture(p, ground, colour, outline, sides=SIDES):
+def picture(p, ground, colour, outline, sides=SIDES, outer=False):
     """Paint an outline on the side walls: what of the color `ground` lies in it becomes `colour`, in the surface itself. outline = the corners
-    (y, z) of a convex shape, in order."""
+    (y, z) of a convex shape, in order. outer = leave out walls that face inward, such as the inside of a rail."""
     for s in sides:
-        _paint(p, ground, colour, [Vector((0, y, z)) for y, z in outline], Vector((s, 0, 0)))
+        _paint(p, ground, colour, [Vector((0, y, z)) for y, z in outline], Vector((s, 0, 0)), outer)
 
 
 def picture_back(p, ground, colour, outline):
@@ -172,11 +172,16 @@ def picture_back(p, ground, colour, outline):
     _paint(p, ground, colour, [Vector((x, 0, z)) for x, z in outline], Vector((0, 1, 0)))
 
 
-def _paint(p, ground, colour, corners, facing):
+def picture_front(p, ground, colour, outline):
+    """The same on walls that face forward; outline = corners (x, z)."""
+    _paint(p, ground, colour, [Vector((x, 0, z)) for x, z in outline], Vector((0, -1, 0)))
+
+
+def _paint(p, ground, colour, corners, facing, outer=False):
     middle = sum(corners, Vector()) / len(corners)
     base, mark = p._bm(ground), p._bm(colour)
     base.normal_update()
-    faces = [f for f in base.faces if f.normal.dot(facing) > 0.5]
+    faces = [f for f in base.faces if f.normal.dot(facing) > 0.5 and not (outer and f.calc_center_median().dot(facing) < 0)]
     for at, to in zip(corners, [*corners[1:], corners[0]]):
         way = (to - at).cross(facing)
         faces = _clip(base, faces, at, way if (middle - at).dot(way) > 0 else -way)
@@ -296,4 +301,4 @@ def frame_rails(p, y0, y1, z, colour=STEEL, half=0.42):
 
 
 __all__ = ["AMBER", "BLACK", "CHROME", "DARK", "END", "GLASS", "LAMP", "PILLAR", "PLAIN", "REAR", "SCREEN", "SIDES", "STEEL", "TYRE", "WHITE", "WINDOW", "Plan",
-           "block", "frame_rails", "half_at", "lib", "pair", "panes", "picture", "picture_back", "rod", "strip", "sweep", "vehicle"]
+           "block", "frame_rails", "half_at", "lib", "pair", "panes", "picture", "picture_back", "picture_front", "rod", "strip", "sweep", "vehicle"]
