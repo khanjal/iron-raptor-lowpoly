@@ -75105,6 +75105,11 @@
      "hex": "#D9A441"
     },
     {
+     "part": "Squares between",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
      "part": "Wick",
      "swatch": 33,
      "hex": "#E9DCC0"
@@ -75113,11 +75118,6 @@
      "part": "Painted squares",
      "swatch": 13,
      "hex": "#B8443B"
-    },
-    {
-     "part": "Squares between",
-     "swatch": 27,
-     "hex": "#D4AF37"
     }
    ]
   },

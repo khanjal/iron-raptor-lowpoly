@@ -69,6 +69,18 @@ class HolidayWorld(unittest.TestCase):
                 self.assertEqual(flicker(triangles(MODELS / f"{name}.glb")), [])
 
 
+class Tree(unittest.TestCase):
+    def test_all_fruit_is_one_color_and_hangs_clear_of_the_envelopes(self):
+        names = [(SWATCHES[s], tri) for s, tri in triangles(MODELS / "GD_TangerineTree_01.glb")]
+        self.assertEqual({n for n, _tri in names if "orange" in n}, {"basket_orange"})
+        fruit = shells([tri for n, tri in names if n == "basket_orange"])
+        red = shells([tri for n, tri in names if n == "label_red" and min(p[1] for p in tri) > 0.3])
+        self.assertGreaterEqual(len(fruit), 20)
+        self.assertGreaterEqual(len(red), 5)
+        for paper in red:
+            self.assertFalse([1 for ball in fruit if _meet(_box(paper), _box(ball)) and touches(paper, ball)])
+
+
 class Lights(unittest.TestCase):
     def test_the_candles_stand_red_black_green_from_the_viewers_left(self):
         """Seen from the front (+Z in the file) the viewer's left is -x."""

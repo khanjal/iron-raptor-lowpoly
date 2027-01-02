@@ -76,7 +76,7 @@ def diya():
     shape = ((0.0, 0.020, 0.0), (0.003, 0.023, 0.001), (0.0145, 0.0355, 0.008), (0.0190, 0.0380, 0.0110), (0.0240, 0.0402, 0.0145), (0.0285, 0.0410, 0.0165),
              (0.0285, 0.0375, 0.0145), (0.016, 0.031, 0.006))
     rows = [[Vector(q) for q in ring(z, r, out)] for z, r, out in shape]
-    hol.surface(p, rows, lambda i, j: (RED, GOLD)[j % 2] if i == 3 else CLAY)      # a painted band of squares
+    hol.surface(p, rows, lambda i, j: (RED, GOLD)[min(j, n - 1 - j) % 2] if i == 3 else CLAY)      # a painted band of squares
     hol.fan(p, CLAY, rows[0], Vector((0, 0, 0)), flip=True)
     skin(p, GOLDEN, [ring(0.017, 0.0325, 0.006), ring(0.0205, 0.0345, 0.0095)])
     spout = -0.041 - 0.016
@@ -167,7 +167,7 @@ def sugar_skull():
     for s in (-1, 1):
         for k in range(8):                                                 # petals round each eye
             a = 2 * pi * k / 8
-            spot("fabric_pink" if s < 0 else ORANGE, s * 0.0195 + 0.0118 * cos(a), 0.0585 + 0.0118 * sin(a), 0.0046, 6)
+            spot("fabric_pink", s * 0.0195 + 0.0118 * cos(a), 0.0585 + 0.0118 * sin(a), 0.0046, 6)
         spot(BLACK, s * 0.0195, 0.0585, 0.0100, 10, level=2)
         spot("tile_blue", s * 0.0285, 0.0335, 0.0032, 6)
         paint(p, None, [("tile_green", [(s * x, z) for x, z in ((0.012, 0.079), (0.020, 0.086), (0.030, 0.084), (0.021, 0.0805))])], **front)
