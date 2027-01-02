@@ -2261,6 +2261,14 @@ PAINTS.update(catalog_city.PAINTS_CITY)
 for _id, _r in catalog_city.ASSETS_CITY.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
 
+# ===== What people on a street ride or push (tools/catalog_rides.py) ====================================================
+import catalog_rides  # noqa: E402
+
+BUILD.update(catalog_rides.BUILD_RIDES)
+PAINTS.update(catalog_rides.PAINTS_RIDES)
+for _id, _r in catalog_rides.ASSETS_RIDES.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
 # ===== Office eras (tools/catalog_eras.py) ==============================================================================
 import catalog_eras  # noqa: E402
 

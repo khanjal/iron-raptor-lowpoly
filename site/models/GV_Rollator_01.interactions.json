@@ -1,0 +1,115 @@
+{
+ "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
+ "id": "GV_Rollator_01",
+ "space": "blender",
+ "parts": {
+  "Caster_L": {
+   "kind": "spin",
+   "axis": "z",
+   "pivot": [
+    0.25,
+    -0.24,
+    0.222
+   ],
+   "limit": 360.0,
+   "rest": 0.0
+  },
+  "Wheel_FL": {
+   "kind": "spin",
+   "axis": "x",
+   "pivot": [
+    0.25,
+    -0.21,
+    0.095
+   ],
+   "limit": 360.0,
+   "rest": 0.0
+  },
+  "Wheel_RL": {
+   "kind": "spin",
+   "axis": "x",
+   "pivot": [
+    0.25,
+    0.222,
+    0.095
+   ],
+   "limit": 360.0,
+   "rest": 0.0
+  },
+  "Caster_R": {
+   "kind": "spin",
+   "axis": "z",
+   "pivot": [
+    -0.25,
+    -0.24,
+    0.222
+   ],
+   "limit": 360.0,
+   "rest": 0.0
+  },
+  "Wheel_FR": {
+   "kind": "spin",
+   "axis": "x",
+   "pivot": [
+    -0.25,
+    -0.21,
+    0.095
+   ],
+   "limit": 360.0,
+   "rest": 0.0
+  },
+  "Wheel_RR": {
+   "kind": "spin",
+   "axis": "x",
+   "pivot": [
+    -0.25,
+    0.222,
+    0.095
+   ],
+   "limit": 360.0,
+   "rest": 0.0
+  }
+ },
+ "slots": {
+  "Hand_L": {
+   "position": [
+    0.25,
+    0.245,
+    0.868
+   ],
+   "size": [
+    0.1,
+    0.1,
+    0.1
+   ],
+   "part": null
+  },
+  "Hand_R": {
+   "position": [
+    -0.25,
+    0.245,
+    0.868
+   ],
+   "size": [
+    0.1,
+    0.1,
+    0.1
+   ],
+   "part": null
+  },
+  "Seat_1": {
+   "position": [
+    0.0,
+    -0.01,
+    0.62
+   ],
+   "size": [
+    0.45,
+    0.4,
+    0.9
+   ],
+   "part": null,
+   "facing": 180
+  }
+ }
+}
