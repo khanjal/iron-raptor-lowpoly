@@ -12,9 +12,10 @@ On the wardrobe bodies (`GP_Wardrobe_*`, `site/wardrobe.json`) the place depends
 | --- | --- |
 | `hat`, `brow`, `ears`, `top` | the hair style that shows (`Hair_*`), or `Body` without one |
 | `face` | `Body` |
-| `neck`, `hang`, `chest`, `back`, `wrist` | the jacket (`Outer_*`), or the top (`Top_*`) without one; never a top's `_Under` mesh |
+| `neck` | the top (`Top_*`), with a jacket on too: its collar is the one that shows |
+| `hang`, `chest`, `back`, `wrist` | the jacket (`Outer_*`), or the top without one |
 
-When the hair, the top or the jacket changes, place the items again. No hair needs hiding under a hat: every style has its own hat size. A bow tie, a scarf and a bandana take the place of the tie; a mustache, that of the beard.
+A top is always looked up by its own mesh, never by its `_Under` one. When the hair, the top or the jacket changes, place the items again. No hair needs hiding under a hat: every style has its own hat size. A bow tie, a scarf and a bandana take the place of the tie; a mustache, that of the beard.
 
 | Point | Origin | Bone | Fits |
 | --- | --- | --- | --- |

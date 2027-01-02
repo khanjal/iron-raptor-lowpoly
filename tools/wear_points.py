@@ -7,8 +7,8 @@ For each body: wear point -> {"bone", "position" [x, y, z], "scale", "turn" [x, 
 pose with its feet at 0. Load the body, leave it in its rest pose, put the item there, hang it on the bone, and then play the clips. A point that is missing is
 one that body cannot wear (a hard hat or dark glasses are part of some bodies). The shapes that are fitted are in art/scripts/worn_forms.py.
 On the wardrobe bodies (site/wardrobe.json) the place depends on what is worn, so their table has a level more: body -> mesh -> wear point. HAIR's points are under
-the hair style that shows, or under the bare body's mesh without one; the face is always under the body's mesh; CLOTHES' points are under the jacket, or under the
-top without one (by the top's own mesh, not its second one for under a jacket). Needs numpy."""
+the hair style that shows, or under the bare body's mesh without one; the face is always under the body's mesh; NECK, whose collar is the
+top's with a jacket on too, is always under the top; OVER's points are under the jacket, or under the top without one (the top's own mesh, not its second one). Needs numpy."""
 
 import functools
 import json
@@ -26,8 +26,7 @@ from tests import glbrig
 
 TABLE = ROOT / "art" / "data" / "wear_points.json"
 WARDROBE, CLOSET = ROOT / "art" / "data" / "wear_points_wardrobe.json", ROOT / "site" / "wardrobe.json"
-HAIR, CLOTHES = ("hat", "brow", "ears", "top"), ("neck", "hang", "chest", "back", "wrist")
-UNDER = "Top_DressShirt"                       # what a jacket is measured over
+HAIR, NECK, OVER = ("hat", "brow", "ears", "top"), ("neck",), ("hang", "chest", "back", "wrist")
 NO_HAT = ("hat", "brow", "ears", "top")               # of a body whose own hat is part of it
 # the bodies, and the points each one has no room for
 BODIES = {"GP_FbiAgentF_01": (), "GP_FbiAgent_01": (), "GP_Mib_01": ("face",), "GP_Worker_01": NO_HAT, "GP_Waitress_01": (), "GP_Deputy_01": (), "GP_FarmerSpouse_01": (),
@@ -65,7 +64,7 @@ class BodyMesh:
     """A person's mesh in its rest pose, or of a wardrobe body the named meshes, with the bone each corner mostly follows."""
 
     def __init__(self, name, meshes=None):
-        self.name = name
+        self.name = " ".join((name, *(meshes or ())))           # for a message
         parts, self.rest = parts_of(name)
         self.points, self.bones, self.faces = joined([parts[mesh] for mesh in meshes or parts])
 
@@ -99,6 +98,13 @@ def cut(triangles, low):
         a, b = a[over], b[over]
         out.append(a + (b - a) * ((low - a[:, 1]) / (b[:, 1] - a[:, 1]))[:, None])
     return np.concatenate(out)
+
+
+def halved(rows):
+    """Rows with the middle of each two between them."""
+    out = np.repeat(rows, 2, axis=0)[:-1]
+    out[1::2] = (rows[:-1] + rows[1:]) / 2
+    return out
 
 
 def glb(point):
@@ -206,9 +212,10 @@ class Trunk:
         scale = self.round()
         return spot("spine_03", (0, self.base, self.collar - forms.NECK_Y * scale), scale)
 
-    def sunk(self, points, ways):
+    def sunk(self, points, ways, skin=None):
         """How deep the worst of these points lies under the body's surface, looking the way each faces; and the middle gap of the rest."""
-        far = [ray(self.around, p, w) for p, w in zip(points, ways)]
+        skin = self.around if skin is None else skin
+        far = [ray(skin, p, w) for p, w in zip(points, ways)]
         deep = [d if d is not None and 0 < d < .09 else 0.0 for d in far]
         gaps = [min(-d, .1) for d in far if d is not None and d < 0]
         return max(deep), float(np.mean(gaps)) if gaps else .1
@@ -217,16 +224,17 @@ class Trunk:
         """A lanyard: turned and moved forward until it lies on the chest and no deeper."""
         scale = self.round()
         scale = (1 + scale) / 2                                        # a small neck still has a whole chest under it
-        strand = np.array([glb(p) for p in forms.STRAND])
-        ways = np.array([glb(w) for w in forms.away(forms.STRAND, (0.0, -.02, -.12))])
+        strand = halved(halved(np.array([glb(p) for p in forms.STRAND])))      # (the middle of a stretch can lie deeper than its ends)
+        ways = halved(halved(np.array([glb(w) for w in forms.away(forms.STRAND, (0.0, -.02, -.12))])))
+        near = self.around[(self.around[:, :, 0].max(1) > 0) & (self.around[:, :, 2].max(1) > -.05)]      # the strand is the left one: the rest only takes time
         best = None
         for angle in np.radians(np.arange(-16, 16.1, 2)):
             turn = about((1, 0, 0), angle)
             points, faces = turned(strand * scale, turn), turned(ways, turn)
             for out in np.arange(-.05, .0301, .004):
                 at = np.array((0, self.base, self.collar - forms.NECK_Y * scale + out))
-                deep, gap = self.sunk(points[2:] + at, faces[2:])
-                score = gap + 8 * max(0, deep - .002)
+                deep, gap = self.sunk(points[8:] + at, faces[8:], near)
+                score = gap + 20 * deep
                 if best is None or score < best[0]:
                     best = (score, at, turn)
         return spot("spine_03", best[1], scale, best[2])
@@ -290,34 +298,35 @@ def reference(name):
 
 def points_of(body, wanted):
     """The rows of a BodyMesh for the wanted points, in the order they are asked for."""
-    head, trunk = Head(body), Trunk(body) if set(wanted) & set(CLOTHES) else None
-    return {point: getattr(trunk if point in CLOTHES else head, point)() for point in wanted}
+    head, trunk = Head(body), Trunk(body) if set(wanted) & {*NECK, *OVER} else None
+    return {point: getattr(head if point in (*HAIR, "face") else trunk, point)() for point in wanted}
 
 
 def whole_table():
-    return {name: points_of(BodyMesh(name), [p for p in (*HAIR, "face", *CLOTHES) if p not in without]) for name, without in BODIES.items()}
+    return {name: points_of(BodyMesh(name), [p for p in (*HAIR, "face", *NECK, *OVER) if p not in without]) for name, without in BODIES.items()}
 
 
 def closet_of(name):
     """A wardrobe body's rows for each hair style, top and jacket, and for the bare body."""
     closet = json.loads(CLOSET.read_text(encoding="utf-8"))
     bare = closet["body"]["mesh"]
-    under = {g["mesh"]: g.get("under", g["mesh"]) for g in closet["garments"]}
+    tops = [g for g in closet["garments"] if g["slot"] == "Top" and "Outer" not in g.get("without", ())]
     rows = {bare: points_of(BodyMesh(name, [bare]), (*HAIR, "face"))}
     for garment in closet["garments"]:
         slot, mesh = garment["slot"], garment["mesh"]
         if slot == "Hair":
             rows[mesh] = points_of(BodyMesh(name, [bare, mesh]), HAIR)
         elif slot == "Top":
-            rows[mesh] = points_of(BodyMesh(name, [bare, mesh]), CLOTHES)
+            rows[mesh] = points_of(BodyMesh(name, [bare, mesh]), (*NECK, *OVER))
         elif slot == "Outer":
-            rows[mesh] = points_of(BodyMesh(name, [bare, under[UNDER] if garment.get("sleeves") else UNDER, mesh]), CLOTHES)
+            under = [top["under" if garment.get("sleeves") else "mesh"] for top in tops]       # over all of them at once, so that what hangs there goes into none
+            rows[mesh] = points_of(BodyMesh(name, [bare, *under, mesh]), OVER)
     return rows
 
 
 def wardrobe_table():
     names = [body["id"] for body in json.loads(CLOSET.read_text(encoding="utf-8"))["bodies"]]
-    with ProcessPoolExecutor() as pool:                                # a body takes about 20 s
+    with ProcessPoolExecutor() as pool:                                # a body takes up to a minute
         return dict(zip(names, pool.map(closet_of, names)))
 
 
@@ -342,5 +351,7 @@ if __name__ == "__main__":
     if "--check" not in sys.argv:
         for path, text in texts().items():
             path.write_text(text, encoding="utf-8", newline="\n")
-    print("wear_points:", "out of date" if wrong else "up to date")
+            print(f"{path.name}: written")
+    elif not wrong:
+        print("wear_points: up to date")
     sys.exit(1 if wrong else 0)

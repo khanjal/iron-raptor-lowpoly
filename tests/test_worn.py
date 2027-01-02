@@ -19,7 +19,7 @@ from tools import paints
 
 TABLE, WARDROBE = (json.loads((ROOT / "art" / "data" / name).read_text(encoding="utf-8")) for name in ("wear_points.json", "wear_points_wardrobe.json"))
 CLOSET = json.loads((ROOT / "site" / "wardrobe.json").read_text(encoding="utf-8"))
-ON_HAIR, ON_CLOTHES = {"hat", "brow", "ears", "top"}, {"neck", "hang", "chest", "back", "wrist"}
+ON_HAIR, ON_JACKET = {"hat", "brow", "ears", "top"}, {"hang", "chest", "back", "wrist"}
 MATERIALS = {"GlobalPalette", "GlobalPaletteGlass"}
 TRIANGLES = 1000
 BACK = (.45, .56, .19)                       # the most that stands out behind a back: width, height, depth
@@ -90,7 +90,7 @@ class Worn(unittest.TestCase):
             self.assertTrue(.5 < row["scale"] < 1.5, f"{where} {point}: {row['scale']}")
 
     def test_every_hair_style_top_and_jacket_of_the_wardrobe_has_its_points(self):
-        slots = {"Hair": ON_HAIR, "Top": ON_CLOTHES, "Outer": ON_CLOTHES}
+        slots = {"Hair": ON_HAIR, "Top": ON_JACKET | {"neck"}, "Outer": ON_JACKET}
         wanted = {CLOSET["body"]["mesh"]: ON_HAIR | {"face"}, **{g["mesh"]: slots[g["slot"]] for g in CLOSET["garments"] if g["slot"] in slots}}
         self.assertEqual(set(WARDROBE), {body["id"] for body in CLOSET["bodies"]})
         for body, meshes in WARDROBE.items():

@@ -75,189 +75,181 @@
     },
     "Top_DressShirt": {
       "neck": {"bone": "spine_03", "position": [0.0, 1.4303, 0.0101], "scale": 0.958, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.4303, -0.0209], "scale": 0.979, "turn": [0.0349, 0.0, 0.0, 0.9994]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.4303, -0.0249], "scale": 0.979, "turn": [0.0175, 0.0, 0.0, 0.9998]},
       "chest": {"bone": "spine_03", "position": [0.068, 1.2403, 0.1356], "scale": 1.0, "turn": [-0.0496, 0.018, 0.0009, 0.9986]},
       "back": {"bone": "spine_03", "position": [0.0, 1.4303, -0.1379], "scale": 0.79, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.6861, 1.346, -0.0626], "scale": 0.685, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Top_RolledSleeves": {
       "neck": {"bone": "spine_03", "position": [0.0, 1.4303, 0.0101], "scale": 0.958, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.4303, -0.0209], "scale": 0.979, "turn": [0.0349, 0.0, 0.0, 0.9994]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.4303, -0.0249], "scale": 0.979, "turn": [0.0175, 0.0, 0.0, 0.9998]},
       "chest": {"bone": "spine_03", "position": [0.068, 1.2403, 0.1356], "scale": 1.0, "turn": [-0.0496, 0.018, 0.0009, 0.9986]},
       "back": {"bone": "spine_03", "position": [0.0, 1.4303, -0.1379], "scale": 0.79, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.6861, 1.346, -0.0626], "scale": 0.685, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Top_FlannelShirt": {
       "neck": {"bone": "spine_03", "position": [0.0, 1.4303, 0.0101], "scale": 0.958, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.4303, -0.0209], "scale": 0.979, "turn": [0.0349, 0.0, 0.0, 0.9994]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.4303, -0.0249], "scale": 0.979, "turn": [0.0175, 0.0, 0.0, 0.9998]},
       "chest": {"bone": "spine_03", "position": [0.068, 1.2403, 0.1356], "scale": 1.0, "turn": [-0.0496, 0.018, 0.0009, 0.9986]},
       "back": {"bone": "spine_03", "position": [0.0, 1.4303, -0.1379], "scale": 0.79, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.6861, 1.346, -0.0626], "scale": 0.685, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Top_Polo": {
       "neck": {"bone": "spine_03", "position": [0.0, 1.4303, 0.0201], "scale": 0.966, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.4303, -0.0108], "scale": 0.983, "turn": [0.0175, 0.0, 0.0, 0.9998]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.4303, -0.0068], "scale": 0.983, "turn": [0.0175, 0.0, 0.0, 0.9998]},
       "chest": {"bone": "spine_03", "position": [0.0714, 1.2403, 0.1534], "scale": 1.0, "turn": [-0.0496, 0.0164, 0.0008, 0.9986]},
       "back": {"bone": "spine_03", "position": [0.0, 1.4303, -0.1557], "scale": 0.87, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.6861, 1.346, -0.0626], "scale": 0.685, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Top_TShirt": {
       "neck": {"bone": "spine_03", "position": [0.0, 1.4303, 0.0201], "scale": 0.966, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.4303, -0.0108], "scale": 0.983, "turn": [0.0175, 0.0, 0.0, 0.9998]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.4303, -0.0068], "scale": 0.983, "turn": [0.0175, 0.0, 0.0, 0.9998]},
       "chest": {"bone": "spine_03", "position": [0.0714, 1.2403, 0.1534], "scale": 1.0, "turn": [-0.0496, 0.0164, 0.0008, 0.9986]},
       "back": {"bone": "spine_03", "position": [0.0, 1.4303, -0.1557], "scale": 0.87, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.6861, 1.346, -0.0626], "scale": 0.685, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Top_StripedJersey": {
       "neck": {"bone": "spine_03", "position": [0.0, 1.4303, 0.0201], "scale": 0.966, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.4303, -0.0108], "scale": 0.983, "turn": [0.0175, 0.0, 0.0, 0.9998]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.4303, -0.0068], "scale": 0.983, "turn": [0.0175, 0.0, 0.0, 0.9998]},
       "chest": {"bone": "spine_03", "position": [0.0714, 1.2403, 0.1534], "scale": 1.0, "turn": [-0.0496, 0.0164, 0.0008, 0.9986]},
       "back": {"bone": "spine_03", "position": [0.0, 1.4303, -0.1557], "scale": 0.87, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.6861, 1.346, -0.0626], "scale": 0.685, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Top_FlowerShirt": {
       "neck": {"bone": "spine_03", "position": [0.0, 1.4303, 0.0201], "scale": 0.966, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.4303, -0.0108], "scale": 0.983, "turn": [0.0175, 0.0, 0.0, 0.9998]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.4303, -0.0068], "scale": 0.983, "turn": [0.0175, 0.0, 0.0, 0.9998]},
       "chest": {"bone": "spine_03", "position": [0.0714, 1.2403, 0.1534], "scale": 1.0, "turn": [-0.0496, 0.0164, 0.0008, 0.9986]},
       "back": {"bone": "spine_03", "position": [0.0, 1.4303, -0.1557], "scale": 0.87, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.6861, 1.346, -0.0626], "scale": 0.685, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Top_Turtleneck": {
       "neck": {"bone": "spine_03", "position": [0.0, 1.4303, 0.0132], "scale": 1.104, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.4303, -0.0102], "scale": 1.052, "turn": [0.0349, 0.0, 0.0, 0.9994]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.4303, -0.0062], "scale": 1.052, "turn": [0.0349, 0.0, 0.0, 0.9994]},
       "chest": {"bone": "spine_03", "position": [0.0714, 1.2403, 0.1534], "scale": 1.0, "turn": [-0.0496, 0.0164, 0.0008, 0.9986]},
       "back": {"bone": "spine_03", "position": [0.0, 1.4303, -0.1557], "scale": 0.87, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.6861, 1.346, -0.0626], "scale": 0.685, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Top_VNeckSweater": {
       "neck": {"bone": "spine_03", "position": [0.0, 1.4303, 0.0201], "scale": 0.966, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.4303, -0.0108], "scale": 0.983, "turn": [0.0175, 0.0, 0.0, 0.9998]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.4303, -0.0068], "scale": 0.983, "turn": [0.0175, 0.0, 0.0, 0.9998]},
       "chest": {"bone": "spine_03", "position": [0.0714, 1.2403, 0.1534], "scale": 1.0, "turn": [-0.0496, 0.0164, 0.0008, 0.9986]},
       "back": {"bone": "spine_03", "position": [0.0, 1.4303, -0.1557], "scale": 0.87, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.6861, 1.346, -0.0626], "scale": 0.685, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Top_ArgyleVest": {
       "neck": {"bone": "spine_03", "position": [0.0, 1.4303, 0.0201], "scale": 0.966, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.4303, -0.0108], "scale": 0.983, "turn": [0.0175, 0.0, 0.0, 0.9998]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.4303, -0.0068], "scale": 0.983, "turn": [0.0175, 0.0, 0.0, 0.9998]},
       "chest": {"bone": "spine_03", "position": [0.0714, 1.2403, 0.1534], "scale": 1.0, "turn": [-0.0496, 0.0164, 0.0008, 0.9986]},
       "back": {"bone": "spine_03", "position": [0.0, 1.4303, -0.1557], "scale": 0.87, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.6861, 1.346, -0.0626], "scale": 0.685, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Top_FestiveSweater": {
       "neck": {"bone": "spine_03", "position": [0.0, 1.4303, 0.0201], "scale": 0.966, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.4303, -0.0108], "scale": 0.983, "turn": [0.0175, 0.0, 0.0, 0.9998]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.4303, -0.0068], "scale": 0.983, "turn": [0.0175, 0.0, 0.0, 0.9998]},
       "chest": {"bone": "spine_03", "position": [0.0714, 1.2403, 0.1534], "scale": 1.0, "turn": [-0.0496, 0.0164, 0.0008, 0.9986]},
       "back": {"bone": "spine_03", "position": [0.0, 1.4303, -0.1557], "scale": 0.87, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.6861, 1.346, -0.0626], "scale": 0.685, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Top_QuarterZip": {
       "neck": {"bone": "spine_03", "position": [0.0, 1.4303, 0.0132], "scale": 1.104, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.4303, -0.0102], "scale": 1.052, "turn": [0.0349, 0.0, 0.0, 0.9994]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.4303, -0.0062], "scale": 1.052, "turn": [0.0349, 0.0, 0.0, 0.9994]},
       "chest": {"bone": "spine_03", "position": [0.0714, 1.2403, 0.1534], "scale": 1.0, "turn": [-0.0496, 0.0164, 0.0008, 0.9986]},
       "back": {"bone": "spine_03", "position": [0.0, 1.4303, -0.1557], "scale": 0.87, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.6861, 1.346, -0.0626], "scale": 0.685, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Top_Hoodie": {
       "neck": {"bone": "spine_03", "position": [0.0, 1.4303, 0.0145], "scale": 1.164, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.4303, -0.0114], "scale": 1.082, "turn": [0.0349, 0.0, 0.0, 0.9994]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.4303, -0.0034], "scale": 1.082, "turn": [0.0523, 0.0, 0.0, 0.9986]},
       "chest": {"bone": "spine_03", "position": [0.0714, 1.2403, 0.1534], "scale": 1.0, "turn": [-0.0496, 0.0164, 0.0008, 0.9986]},
       "back": {"bone": "spine_03", "position": [0.0, 1.4303, -0.1753], "scale": 0.92, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.6861, 1.346, -0.0626], "scale": 0.685, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Top_BowBlouse": {
       "neck": {"bone": "spine_03", "position": [0.0, 1.4303, 0.011], "scale": 1.0, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.4303, -0.027], "scale": 1.0, "turn": [0.0175, 0.0, 0.0, 0.9998]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.4303, -0.023], "scale": 1.0, "turn": [0.0175, 0.0, 0.0, 0.9998]},
       "chest": {"bone": "spine_03", "position": [0.068, 1.2403, 0.1384], "scale": 1.0, "turn": [-0.0496, 0.0177, 0.0009, 0.9986]},
       "back": {"bone": "spine_03", "position": [0.0, 1.4303, -0.1407], "scale": 0.8, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.6861, 1.346, -0.0626], "scale": 0.685, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Top_DayDressTop": {
       "neck": {"bone": "spine_03", "position": [0.0, 1.4303, 0.0103], "scale": 0.968, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.4303, -0.0285], "scale": 0.984, "turn": [0.0175, 0.0, 0.0, 0.9998]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.4303, -0.0245], "scale": 0.984, "turn": [0.0175, 0.0, 0.0, 0.9998]},
       "chest": {"bone": "spine_03", "position": [0.068, 1.2403, 0.1356], "scale": 1.0, "turn": [-0.0496, 0.018, 0.0009, 0.9986]},
       "back": {"bone": "spine_03", "position": [0.0, 1.4303, -0.1379], "scale": 0.79, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.6861, 1.346, -0.0626], "scale": 0.685, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Top_WrapTop": {
       "neck": {"bone": "spine_03", "position": [0.0, 1.4303, 0.0101], "scale": 0.958, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.4303, -0.0209], "scale": 0.979, "turn": [0.0349, 0.0, 0.0, 0.9994]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.4303, -0.0249], "scale": 0.979, "turn": [0.0175, 0.0, 0.0, 0.9998]},
       "chest": {"bone": "spine_03", "position": [0.068, 1.2403, 0.1356], "scale": 1.0, "turn": [-0.0496, 0.018, 0.0009, 0.9986]},
       "back": {"bone": "spine_03", "position": [0.0, 1.4303, -0.1379], "scale": 0.79, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.6861, 1.346, -0.0626], "scale": 0.685, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Top_PajamaTop": {
       "neck": {"bone": "spine_03", "position": [0.0, 1.4303, 0.0201], "scale": 0.966, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.4303, -0.0108], "scale": 0.983, "turn": [0.0175, 0.0, 0.0, 0.9998]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.4303, -0.0068], "scale": 0.983, "turn": [0.0175, 0.0, 0.0, 0.9998]},
       "chest": {"bone": "spine_03", "position": [0.0714, 1.2403, 0.1534], "scale": 1.0, "turn": [-0.0496, 0.0164, 0.0008, 0.9986]},
       "back": {"bone": "spine_03", "position": [0.0, 1.4303, -0.1557], "scale": 0.87, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.6861, 1.346, -0.0626], "scale": 0.685, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Top_CoverallTop": {
       "neck": {"bone": "spine_03", "position": [0.0, 1.4303, 0.0108], "scale": 0.989, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.4303, -0.0195], "scale": 0.994, "turn": [0.0349, 0.0, 0.0, 0.9994]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.4303, -0.0235], "scale": 0.994, "turn": [0.0175, 0.0, 0.0, 0.9998]},
       "chest": {"bone": "spine_03", "position": [0.068, 1.2403, 0.1394], "scale": 1.0, "turn": [-0.0496, 0.0176, 0.0009, 0.9986]},
       "back": {"bone": "spine_03", "position": [0.0, 1.4303, -0.1416], "scale": 0.8, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.6861, 1.346, -0.0626], "scale": 0.685, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Top_CreatureSuitTop": {
       "neck": {"bone": "spine_03", "position": [0.0, 1.4303, 0.0145], "scale": 1.164, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.4303, -0.0114], "scale": 1.082, "turn": [0.0349, 0.0, 0.0, 0.9994]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.4303, -0.0034], "scale": 1.082, "turn": [0.0523, 0.0, 0.0, 0.9986]},
       "chest": {"bone": "spine_03", "position": [0.0714, 1.2403, 0.1534], "scale": 1.0, "turn": [-0.0496, 0.0164, 0.0008, 0.9986]},
       "back": {"bone": "spine_03", "position": [0.0, 1.4303, -0.1753], "scale": 0.92, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.6861, 1.346, -0.0626], "scale": 0.685, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Outer_SuitJacket": {
-      "neck": {"bone": "spine_03", "position": [0.0, 1.4303, 0.0101], "scale": 0.958, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.4303, 0.0311], "scale": 0.979, "turn": [0.1045, 0.0, 0.0, 0.9945]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.4303, 0.0218], "scale": 1.052, "turn": [0.0698, 0.0, 0.0, 0.9976]},
       "chest": {"bone": "spine_03", "position": [0.0777, 1.2403, 0.1712], "scale": 1.0, "turn": [-0.0494, 0.0151, 0.0007, 0.9987]},
       "back": {"bone": "spine_03", "position": [0.0, 1.4303, -0.1734], "scale": 0.97, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.6861, 1.346, -0.0626], "scale": 0.685, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Outer_Blazer": {
-      "neck": {"bone": "spine_03", "position": [0.0, 1.4303, 0.0101], "scale": 0.958, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.4303, 0.0311], "scale": 0.979, "turn": [0.1045, 0.0, 0.0, 0.9945]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.4303, 0.0218], "scale": 1.052, "turn": [0.0698, 0.0, 0.0, 0.9976]},
       "chest": {"bone": "spine_03", "position": [0.0777, 1.2403, 0.1712], "scale": 1.0, "turn": [-0.0494, 0.0151, 0.0007, 0.9987]},
       "back": {"bone": "spine_03", "position": [0.0, 1.4303, -0.1734], "scale": 0.97, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.6861, 1.346, -0.0626], "scale": 0.685, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Outer_Cardigan": {
-      "neck": {"bone": "spine_03", "position": [0.0, 1.4303, 0.0101], "scale": 0.958, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.4303, 0.0311], "scale": 0.979, "turn": [0.1045, 0.0, 0.0, 0.9945]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.4303, 0.0218], "scale": 1.052, "turn": [0.0698, 0.0, 0.0, 0.9976]},
       "chest": {"bone": "spine_03", "position": [0.0777, 1.2403, 0.1712], "scale": 1.0, "turn": [-0.0494, 0.0151, 0.0007, 0.9987]},
       "back": {"bone": "spine_03", "position": [0.0, 1.4303, -0.1734], "scale": 0.97, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.6861, 1.346, -0.0626], "scale": 0.685, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Outer_FleeceVest": {
-      "neck": {"bone": "spine_03", "position": [0.0, 1.4303, 0.0101], "scale": 0.958, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.4303, 0.0311], "scale": 0.979, "turn": [0.1045, 0.0, 0.0, 0.9945]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.4303, 0.0218], "scale": 1.052, "turn": [0.0698, 0.0, 0.0, 0.9976]},
       "chest": {"bone": "spine_03", "position": [0.0777, 1.2403, 0.1712], "scale": 1.0, "turn": [-0.0494, 0.0151, 0.0007, 0.9987]},
       "back": {"bone": "spine_03", "position": [0.0, 1.4303, -0.1734], "scale": 0.97, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.6861, 1.346, -0.0626], "scale": 0.685, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Outer_PufferVest": {
-      "neck": {"bone": "spine_03", "position": [0.0, 1.4303, 0.0101], "scale": 0.958, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.4303, 0.0311], "scale": 0.979, "turn": [0.1045, 0.0, 0.0, 0.9945]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.4303, 0.0218], "scale": 1.052, "turn": [0.0698, 0.0, 0.0, 0.9976]},
       "chest": {"bone": "spine_03", "position": [0.0777, 1.2403, 0.1712], "scale": 1.0, "turn": [-0.0494, 0.0151, 0.0007, 0.9987]},
       "back": {"bone": "spine_03", "position": [0.0, 1.4303, -0.1734], "scale": 0.97, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.6861, 1.346, -0.0626], "scale": 0.685, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Outer_ZipHoodie": {
-      "neck": {"bone": "spine_03", "position": [0.0, 1.4303, 0.0101], "scale": 0.958, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.4303, 0.0311], "scale": 0.979, "turn": [0.1045, 0.0, 0.0, 0.9945]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.4303, 0.0218], "scale": 1.052, "turn": [0.0698, 0.0, 0.0, 0.9976]},
       "chest": {"bone": "spine_03", "position": [0.0777, 1.2403, 0.1712], "scale": 1.0, "turn": [-0.0494, 0.0151, 0.0007, 0.9987]},
       "back": {"bone": "spine_03", "position": [0.0, 1.4303, -0.1753], "scale": 0.98, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.6861, 1.346, -0.0626], "scale": 0.685, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Outer_DenimJacket": {
-      "neck": {"bone": "spine_03", "position": [0.0, 1.4303, 0.0101], "scale": 0.958, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.4303, 0.0311], "scale": 0.979, "turn": [0.1045, 0.0, 0.0, 0.9945]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.4303, 0.0218], "scale": 1.052, "turn": [0.0698, 0.0, 0.0, 0.9976]},
       "chest": {"bone": "spine_03", "position": [0.0777, 1.2403, 0.1712], "scale": 1.0, "turn": [-0.0494, 0.0151, 0.0007, 0.9987]},
       "back": {"bone": "spine_03", "position": [0.0, 1.4303, -0.1734], "scale": 0.97, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.6861, 1.346, -0.0626], "scale": 0.685, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Outer_Windbreaker": {
-      "neck": {"bone": "spine_03", "position": [0.0, 1.4303, 0.0101], "scale": 0.958, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.4303, 0.0311], "scale": 0.979, "turn": [0.1045, 0.0, 0.0, 0.9945]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.4303, 0.0218], "scale": 1.052, "turn": [0.0698, 0.0, 0.0, 0.9976]},
       "chest": {"bone": "spine_03", "position": [0.0777, 1.2403, 0.1712], "scale": 1.0, "turn": [-0.0494, 0.0151, 0.0007, 0.9987]},
       "back": {"bone": "spine_03", "position": [0.0, 1.4303, -0.1734], "scale": 0.97, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.6861, 1.346, -0.0626], "scale": 0.685, "turn": [0.0, 0.0, 0.0, 1.0]}
@@ -339,189 +331,181 @@
     },
     "Top_DressShirt": {
       "neck": {"bone": "spine_03", "position": [0.0, 1.3552, 0.0068], "scale": 0.77, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.3552, -0.049], "scale": 0.885, "turn": [-0.0523, -0.0, -0.0, 0.9986]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.3552, -0.037], "scale": 0.885, "turn": [-0.0349, -0.0, -0.0, 0.9994]},
       "chest": {"bone": "spine_03", "position": [0.068, 1.1652, 0.13], "scale": 1.0, "turn": [0.1183, 0.1741, -0.0211, 0.9774]},
       "back": {"bone": "spine_03", "position": [0.0, 1.3552, -0.1052], "scale": 0.64, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.6488, 1.2734, -0.0592], "scale": 0.535, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Top_RolledSleeves": {
       "neck": {"bone": "spine_03", "position": [0.0, 1.3552, 0.0068], "scale": 0.77, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.3552, -0.049], "scale": 0.885, "turn": [-0.0523, -0.0, -0.0, 0.9986]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.3552, -0.037], "scale": 0.885, "turn": [-0.0349, -0.0, -0.0, 0.9994]},
       "chest": {"bone": "spine_03", "position": [0.068, 1.1652, 0.13], "scale": 1.0, "turn": [0.1183, 0.1741, -0.0211, 0.9774]},
       "back": {"bone": "spine_03", "position": [0.0, 1.3552, -0.1052], "scale": 0.64, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.6488, 1.2734, -0.0592], "scale": 0.535, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Top_FlannelShirt": {
       "neck": {"bone": "spine_03", "position": [0.0, 1.3552, 0.0068], "scale": 0.77, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.3552, -0.049], "scale": 0.885, "turn": [-0.0523, -0.0, -0.0, 0.9986]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.3552, -0.037], "scale": 0.885, "turn": [-0.0349, -0.0, -0.0, 0.9994]},
       "chest": {"bone": "spine_03", "position": [0.068, 1.1652, 0.13], "scale": 1.0, "turn": [0.1183, 0.1741, -0.0211, 0.9774]},
       "back": {"bone": "spine_03", "position": [0.0, 1.3552, -0.1052], "scale": 0.64, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.6488, 1.2734, -0.0592], "scale": 0.535, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Top_Polo": {
       "neck": {"bone": "spine_03", "position": [0.0, 1.3552, 0.0093], "scale": 0.893, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.3552, -0.0394], "scale": 0.946, "turn": [-0.0523, -0.0, -0.0, 0.9986]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.3552, -0.0434], "scale": 0.946, "turn": [-0.0698, -0.0, -0.0, 0.9976]},
       "chest": {"bone": "spine_03", "position": [0.068, 1.1652, 0.147], "scale": 1.0, "turn": [0.1197, 0.0281, -0.0034, 0.9924]},
       "back": {"bone": "spine_03", "position": [0.0, 1.3552, -0.122], "scale": 0.73, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.6488, 1.2734, -0.0592], "scale": 0.535, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Top_TShirt": {
       "neck": {"bone": "spine_03", "position": [0.0, 1.3552, 0.0093], "scale": 0.893, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.3552, -0.0394], "scale": 0.946, "turn": [-0.0523, -0.0, -0.0, 0.9986]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.3552, -0.0434], "scale": 0.946, "turn": [-0.0698, -0.0, -0.0, 0.9976]},
       "chest": {"bone": "spine_03", "position": [0.068, 1.1652, 0.147], "scale": 1.0, "turn": [0.1197, 0.0281, -0.0034, 0.9924]},
       "back": {"bone": "spine_03", "position": [0.0, 1.3552, -0.122], "scale": 0.73, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.6488, 1.2734, -0.0592], "scale": 0.535, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Top_StripedJersey": {
       "neck": {"bone": "spine_03", "position": [0.0, 1.3552, 0.0093], "scale": 0.893, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.3552, -0.0394], "scale": 0.946, "turn": [-0.0523, -0.0, -0.0, 0.9986]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.3552, -0.0434], "scale": 0.946, "turn": [-0.0698, -0.0, -0.0, 0.9976]},
       "chest": {"bone": "spine_03", "position": [0.068, 1.1652, 0.147], "scale": 1.0, "turn": [0.1209, 0.0281, -0.0034, 0.9923]},
       "back": {"bone": "spine_03", "position": [0.0, 1.3552, -0.122], "scale": 0.73, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.6488, 1.2734, -0.0592], "scale": 0.535, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Top_FlowerShirt": {
       "neck": {"bone": "spine_03", "position": [0.0, 1.3552, 0.0093], "scale": 0.893, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.3552, -0.0394], "scale": 0.946, "turn": [-0.0523, -0.0, -0.0, 0.9986]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.3552, -0.0434], "scale": 0.946, "turn": [-0.0698, -0.0, -0.0, 0.9976]},
       "chest": {"bone": "spine_03", "position": [0.068, 1.1652, 0.147], "scale": 1.0, "turn": [0.1197, 0.0281, -0.0034, 0.9924]},
       "back": {"bone": "spine_03", "position": [0.0, 1.3552, -0.122], "scale": 0.73, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.6488, 1.2734, -0.0592], "scale": 0.535, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Top_Turtleneck": {
       "neck": {"bone": "spine_03", "position": [0.0, 1.3552, 0.0097], "scale": 0.911, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.3552, -0.0425], "scale": 0.955, "turn": [-0.0523, -0.0, -0.0, 0.9986]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.3552, -0.0385], "scale": 0.955, "turn": [-0.0523, -0.0, -0.0, 0.9986]},
       "chest": {"bone": "spine_03", "position": [0.068, 1.1652, 0.147], "scale": 1.0, "turn": [0.1197, 0.0281, -0.0034, 0.9924]},
       "back": {"bone": "spine_03", "position": [0.0, 1.3552, -0.122], "scale": 0.73, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.6488, 1.2734, -0.0592], "scale": 0.535, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Top_VNeckSweater": {
       "neck": {"bone": "spine_03", "position": [0.0, 1.3552, 0.0093], "scale": 0.893, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.3552, -0.0394], "scale": 0.946, "turn": [-0.0523, -0.0, -0.0, 0.9986]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.3552, -0.0434], "scale": 0.946, "turn": [-0.0698, -0.0, -0.0, 0.9976]},
       "chest": {"bone": "spine_03", "position": [0.068, 1.1652, 0.147], "scale": 1.0, "turn": [0.1197, 0.0281, -0.0034, 0.9924]},
       "back": {"bone": "spine_03", "position": [0.0, 1.3552, -0.122], "scale": 0.73, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.6488, 1.2734, -0.0592], "scale": 0.535, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Top_ArgyleVest": {
       "neck": {"bone": "spine_03", "position": [0.0, 1.3552, 0.0093], "scale": 0.893, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.3552, -0.0394], "scale": 0.946, "turn": [-0.0523, -0.0, -0.0, 0.9986]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.3552, -0.0434], "scale": 0.946, "turn": [-0.0698, -0.0, -0.0, 0.9976]},
       "chest": {"bone": "spine_03", "position": [0.068, 1.1652, 0.147], "scale": 1.0, "turn": [0.1197, 0.0281, -0.0034, 0.9924]},
       "back": {"bone": "spine_03", "position": [0.0, 1.3552, -0.122], "scale": 0.73, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.6488, 1.2734, -0.0592], "scale": 0.535, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Top_FestiveSweater": {
       "neck": {"bone": "spine_03", "position": [0.0, 1.3552, 0.0093], "scale": 0.893, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.3552, -0.0394], "scale": 0.946, "turn": [-0.0523, -0.0, -0.0, 0.9986]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.3552, -0.0434], "scale": 0.946, "turn": [-0.0698, -0.0, -0.0, 0.9976]},
       "chest": {"bone": "spine_03", "position": [0.068, 1.1652, 0.147], "scale": 1.0, "turn": [0.1197, 0.0281, -0.0034, 0.9924]},
       "back": {"bone": "spine_03", "position": [0.0, 1.3552, -0.122], "scale": 0.73, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.6488, 1.2734, -0.0592], "scale": 0.535, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Top_QuarterZip": {
       "neck": {"bone": "spine_03", "position": [0.0, 1.3552, 0.0097], "scale": 0.911, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.3552, -0.0425], "scale": 0.956, "turn": [-0.0523, -0.0, -0.0, 0.9986]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.3552, -0.0385], "scale": 0.956, "turn": [-0.0523, -0.0, -0.0, 0.9986]},
       "chest": {"bone": "spine_03", "position": [0.068, 1.1652, 0.147], "scale": 1.0, "turn": [0.1197, 0.0281, -0.0034, 0.9924]},
       "back": {"bone": "spine_03", "position": [0.0, 1.3552, -0.122], "scale": 0.73, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.6488, 1.2734, -0.0592], "scale": 0.535, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Top_Hoodie": {
       "neck": {"bone": "spine_03", "position": [0.0, 1.3552, 0.0161], "scale": 0.861, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.3552, -0.0374], "scale": 0.931, "turn": [-0.0523, -0.0, -0.0, 0.9986]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.3552, -0.0334], "scale": 0.931, "turn": [-0.0523, -0.0, -0.0, 0.9986]},
       "chest": {"bone": "spine_03", "position": [0.068, 1.1652, 0.147], "scale": 1.0, "turn": [0.1197, 0.0281, -0.0034, 0.9924]},
       "back": {"bone": "spine_03", "position": [0.0, 1.3552, -0.1399], "scale": 0.78, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.6488, 1.2734, -0.0592], "scale": 0.535, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Top_BowBlouse": {
       "neck": {"bone": "spine_03", "position": [0.0, 1.3552, 0.0077], "scale": 0.816, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.3552, -0.0429], "scale": 0.908, "turn": [-0.0349, -0.0, -0.0, 0.9994]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.3552, -0.0309], "scale": 0.908, "turn": [-0.0175, -0.0, -0.0, 0.9998]},
       "chest": {"bone": "spine_03", "position": [0.068, 1.1652, 0.1327], "scale": 1.0, "turn": [0.1185, 0.1535, -0.0185, 0.9809]},
       "back": {"bone": "spine_03", "position": [0.0, 1.3552, -0.1079], "scale": 0.65, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.6488, 1.2734, -0.0592], "scale": 0.535, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Top_DayDressTop": {
       "neck": {"bone": "spine_03", "position": [0.0, 1.3552, 0.0071], "scale": 0.784, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.3552, -0.0483], "scale": 0.892, "turn": [-0.0523, -0.0, -0.0, 0.9986]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.3552, -0.0363], "scale": 0.892, "turn": [-0.0349, -0.0, -0.0, 0.9994]},
       "chest": {"bone": "spine_03", "position": [0.068, 1.1652, 0.13], "scale": 1.0, "turn": [0.1183, 0.1741, -0.0211, 0.9774]},
       "back": {"bone": "spine_03", "position": [0.0, 1.3552, -0.1052], "scale": 0.64, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.6488, 1.2734, -0.0592], "scale": 0.535, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Top_WrapTop": {
       "neck": {"bone": "spine_03", "position": [0.0, 1.3552, 0.0068], "scale": 0.77, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.3552, -0.049], "scale": 0.885, "turn": [-0.0523, -0.0, -0.0, 0.9986]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.3552, -0.037], "scale": 0.885, "turn": [-0.0349, -0.0, -0.0, 0.9994]},
       "chest": {"bone": "spine_03", "position": [0.068, 1.1652, 0.13], "scale": 1.0, "turn": [0.1183, 0.1741, -0.0211, 0.9774]},
       "back": {"bone": "spine_03", "position": [0.0, 1.3552, -0.1052], "scale": 0.64, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.6488, 1.2734, -0.0592], "scale": 0.535, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Top_PajamaTop": {
       "neck": {"bone": "spine_03", "position": [0.0, 1.3552, 0.0093], "scale": 0.893, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.3552, -0.0394], "scale": 0.946, "turn": [-0.0523, -0.0, -0.0, 0.9986]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.3552, -0.0434], "scale": 0.946, "turn": [-0.0698, -0.0, -0.0, 0.9976]},
       "chest": {"bone": "spine_03", "position": [0.068, 1.1652, 0.147], "scale": 1.0, "turn": [0.1197, 0.0281, -0.0034, 0.9924]},
       "back": {"bone": "spine_03", "position": [0.0, 1.3552, -0.122], "scale": 0.73, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.6488, 1.2734, -0.0592], "scale": 0.535, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Top_CoverallTop": {
       "neck": {"bone": "spine_03", "position": [0.0, 1.3552, 0.0073], "scale": 0.795, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.3552, -0.0478], "scale": 0.898, "turn": [-0.0523, -0.0, -0.0, 0.9986]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.3552, -0.0478], "scale": 0.898, "turn": [-0.0698, -0.0, -0.0, 0.9976]},
       "chest": {"bone": "spine_03", "position": [0.068, 1.1652, 0.1336], "scale": 1.0, "turn": [0.1185, 0.1463, -0.0177, 0.9819]},
       "back": {"bone": "spine_03", "position": [0.0, 1.3552, -0.1087], "scale": 0.65, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.6488, 1.2734, -0.0592], "scale": 0.535, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Top_CreatureSuitTop": {
       "neck": {"bone": "spine_03", "position": [0.0, 1.3552, 0.0161], "scale": 0.861, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.3552, -0.0374], "scale": 0.931, "turn": [-0.0523, -0.0, -0.0, 0.9986]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.3552, -0.0334], "scale": 0.931, "turn": [-0.0523, -0.0, -0.0, 0.9986]},
       "chest": {"bone": "spine_03", "position": [0.068, 1.1652, 0.147], "scale": 1.0, "turn": [0.1197, 0.0281, -0.0034, 0.9924]},
       "back": {"bone": "spine_03", "position": [0.0, 1.3552, -0.1399], "scale": 0.78, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.6488, 1.2734, -0.0592], "scale": 0.535, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Outer_SuitJacket": {
-      "neck": {"bone": "spine_03", "position": [0.0, 1.3552, 0.0068], "scale": 0.77, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.3552, 0.011], "scale": 0.885, "turn": [0.0698, 0.0, 0.0, 0.9976]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.3552, 0.0015], "scale": 0.956, "turn": [0.0349, 0.0, 0.0, 0.9994]},
       "chest": {"bone": "spine_03", "position": [0.068, 1.1652, 0.164], "scale": 1.0, "turn": [0.1207, 0.0175, -0.0021, 0.9925]},
       "back": {"bone": "spine_03", "position": [0.0, 1.3552, -0.1388], "scale": 0.84, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.6488, 1.2734, -0.0592], "scale": 0.535, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Outer_Blazer": {
-      "neck": {"bone": "spine_03", "position": [0.0, 1.3552, 0.0068], "scale": 0.77, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.3552, 0.011], "scale": 0.885, "turn": [0.0698, 0.0, 0.0, 0.9976]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.3552, 0.0015], "scale": 0.956, "turn": [0.0349, 0.0, 0.0, 0.9994]},
       "chest": {"bone": "spine_03", "position": [0.068, 1.1652, 0.164], "scale": 1.0, "turn": [0.1207, 0.0175, -0.0021, 0.9925]},
       "back": {"bone": "spine_03", "position": [0.0, 1.3552, -0.1388], "scale": 0.84, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.6488, 1.2734, -0.0592], "scale": 0.535, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Outer_Cardigan": {
-      "neck": {"bone": "spine_03", "position": [0.0, 1.3552, 0.0068], "scale": 0.77, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.3552, 0.011], "scale": 0.885, "turn": [0.0698, 0.0, 0.0, 0.9976]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.3552, 0.0015], "scale": 0.956, "turn": [0.0349, 0.0, 0.0, 0.9994]},
       "chest": {"bone": "spine_03", "position": [0.068, 1.1652, 0.164], "scale": 1.0, "turn": [0.1207, 0.0175, -0.0021, 0.9925]},
       "back": {"bone": "spine_03", "position": [0.0, 1.3552, -0.1388], "scale": 0.84, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.6488, 1.2734, -0.0592], "scale": 0.535, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Outer_FleeceVest": {
-      "neck": {"bone": "spine_03", "position": [0.0, 1.3552, 0.0068], "scale": 0.77, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.3552, 0.011], "scale": 0.885, "turn": [0.0698, 0.0, 0.0, 0.9976]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.3552, 0.0015], "scale": 0.956, "turn": [0.0349, 0.0, 0.0, 0.9994]},
       "chest": {"bone": "spine_03", "position": [0.068, 1.1652, 0.164], "scale": 1.0, "turn": [0.1207, 0.0175, -0.0021, 0.9925]},
       "back": {"bone": "spine_03", "position": [0.0, 1.3552, -0.1388], "scale": 0.84, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.6488, 1.2734, -0.0592], "scale": 0.535, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Outer_PufferVest": {
-      "neck": {"bone": "spine_03", "position": [0.0, 1.3552, 0.0068], "scale": 0.77, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.3552, 0.011], "scale": 0.885, "turn": [0.0698, 0.0, 0.0, 0.9976]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.3552, 0.0015], "scale": 0.956, "turn": [0.0349, 0.0, 0.0, 0.9994]},
       "chest": {"bone": "spine_03", "position": [0.068, 1.1652, 0.164], "scale": 1.0, "turn": [0.1207, 0.0175, -0.0021, 0.9925]},
       "back": {"bone": "spine_03", "position": [0.0, 1.3552, -0.1388], "scale": 0.84, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.6488, 1.2734, -0.0592], "scale": 0.535, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Outer_ZipHoodie": {
-      "neck": {"bone": "spine_03", "position": [0.0, 1.3552, 0.0068], "scale": 0.77, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.3552, 0.011], "scale": 0.885, "turn": [0.0698, 0.0, 0.0, 0.9976]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.3552, 0.0015], "scale": 0.956, "turn": [0.0349, 0.0, 0.0, 0.9994]},
       "chest": {"bone": "spine_03", "position": [0.068, 1.1652, 0.164], "scale": 1.0, "turn": [0.1207, 0.0175, -0.0021, 0.9925]},
       "back": {"bone": "spine_03", "position": [0.0, 1.3552, -0.1399], "scale": 0.84, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.6488, 1.2734, -0.0592], "scale": 0.535, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Outer_DenimJacket": {
-      "neck": {"bone": "spine_03", "position": [0.0, 1.3552, 0.0068], "scale": 0.77, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.3552, 0.011], "scale": 0.885, "turn": [0.0698, 0.0, 0.0, 0.9976]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.3552, 0.0015], "scale": 0.956, "turn": [0.0349, 0.0, 0.0, 0.9994]},
       "chest": {"bone": "spine_03", "position": [0.068, 1.1652, 0.164], "scale": 1.0, "turn": [0.1207, 0.0175, -0.0021, 0.9925]},
       "back": {"bone": "spine_03", "position": [0.0, 1.3552, -0.1388], "scale": 0.84, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.6488, 1.2734, -0.0592], "scale": 0.535, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Outer_Windbreaker": {
-      "neck": {"bone": "spine_03", "position": [0.0, 1.3552, 0.0068], "scale": 0.77, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.3552, 0.011], "scale": 0.885, "turn": [0.0698, 0.0, 0.0, 0.9976]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.3552, 0.0015], "scale": 0.956, "turn": [0.0349, 0.0, 0.0, 0.9994]},
       "chest": {"bone": "spine_03", "position": [0.068, 1.1652, 0.164], "scale": 1.0, "turn": [0.1207, 0.0175, -0.0021, 0.9925]},
       "back": {"bone": "spine_03", "position": [0.0, 1.3552, -0.1388], "scale": 0.84, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.6488, 1.2734, -0.0592], "scale": 0.535, "turn": [0.0, 0.0, 0.0, 1.0]}
@@ -624,70 +608,70 @@
     },
     "Top_Polo": {
       "neck": {"bone": "spine_03", "position": [0.0, 1.4612, 0.032], "scale": 1.053, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.4612, -0.0167], "scale": 1.026, "turn": [-0.0698, -0.0, -0.0, 0.9976]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.4612, -0.0047], "scale": 1.026, "turn": [-0.0523, -0.0, -0.0, 0.9986]},
       "chest": {"bone": "spine_03", "position": [0.079, 1.2712, 0.1861], "scale": 1.0, "turn": [-0.2083, 0.0151, 0.0032, 0.978]},
       "back": {"bone": "spine_03", "position": [0.0, 1.4612, -0.1835], "scale": 1.04, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.7014, 1.376, -0.064], "scale": 0.768, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Top_TShirt": {
       "neck": {"bone": "spine_03", "position": [0.0, 1.4612, 0.032], "scale": 1.053, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.4612, -0.0167], "scale": 1.026, "turn": [-0.0698, -0.0, -0.0, 0.9976]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.4612, -0.0047], "scale": 1.026, "turn": [-0.0523, -0.0, -0.0, 0.9986]},
       "chest": {"bone": "spine_03", "position": [0.079, 1.2712, 0.1861], "scale": 1.0, "turn": [-0.2083, 0.0151, 0.0032, 0.978]},
       "back": {"bone": "spine_03", "position": [0.0, 1.4612, -0.1835], "scale": 1.04, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.7014, 1.376, -0.064], "scale": 0.768, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Top_StripedJersey": {
       "neck": {"bone": "spine_03", "position": [0.0, 1.4612, 0.032], "scale": 1.053, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.4612, -0.0167], "scale": 1.026, "turn": [-0.0698, -0.0, -0.0, 0.9976]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.4612, -0.0047], "scale": 1.026, "turn": [-0.0523, -0.0, -0.0, 0.9986]},
       "chest": {"bone": "spine_03", "position": [0.079, 1.2712, 0.1861], "scale": 1.0, "turn": [-0.2165, 0.015, 0.0033, 0.9762]},
       "back": {"bone": "spine_03", "position": [0.0, 1.4612, -0.1837], "scale": 1.04, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.7014, 1.376, -0.064], "scale": 0.768, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Top_FlowerShirt": {
       "neck": {"bone": "spine_03", "position": [0.0, 1.4612, 0.032], "scale": 1.053, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.4612, -0.0167], "scale": 1.026, "turn": [-0.0698, -0.0, -0.0, 0.9976]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.4612, -0.0047], "scale": 1.026, "turn": [-0.0523, -0.0, -0.0, 0.9986]},
       "chest": {"bone": "spine_03", "position": [0.079, 1.2712, 0.1861], "scale": 1.0, "turn": [-0.2083, 0.0151, 0.0032, 0.978]},
       "back": {"bone": "spine_03", "position": [0.0, 1.4612, -0.1835], "scale": 1.04, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.7014, 1.376, -0.064], "scale": 0.768, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Top_Turtleneck": {
       "neck": {"bone": "spine_03", "position": [0.0, 1.4612, 0.0178], "scale": 1.336, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.4612, -0.0238], "scale": 1.168, "turn": [-0.0523, -0.0, -0.0, 0.9986]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.4612, -0.0198], "scale": 1.168, "turn": [-0.0523, -0.0, -0.0, 0.9986]},
       "chest": {"bone": "spine_03", "position": [0.079, 1.2712, 0.1861], "scale": 1.0, "turn": [-0.2083, 0.0151, 0.0032, 0.978]},
       "back": {"bone": "spine_03", "position": [0.0, 1.4612, -0.1835], "scale": 1.04, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.7014, 1.376, -0.064], "scale": 0.768, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Top_VNeckSweater": {
       "neck": {"bone": "spine_03", "position": [0.0, 1.4612, 0.032], "scale": 1.053, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.4612, -0.0167], "scale": 1.026, "turn": [-0.0698, -0.0, -0.0, 0.9976]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.4612, -0.0047], "scale": 1.026, "turn": [-0.0523, -0.0, -0.0, 0.9986]},
       "chest": {"bone": "spine_03", "position": [0.079, 1.2712, 0.1861], "scale": 1.0, "turn": [-0.2083, 0.0151, 0.0032, 0.9779]},
       "back": {"bone": "spine_03", "position": [0.0, 1.4612, -0.1835], "scale": 1.04, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.7014, 1.376, -0.064], "scale": 0.768, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Top_ArgyleVest": {
       "neck": {"bone": "spine_03", "position": [0.0, 1.4612, 0.032], "scale": 1.053, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.4612, -0.0167], "scale": 1.026, "turn": [-0.0698, -0.0, -0.0, 0.9976]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.4612, -0.0047], "scale": 1.026, "turn": [-0.0523, -0.0, -0.0, 0.9986]},
       "chest": {"bone": "spine_03", "position": [0.079, 1.2712, 0.1861], "scale": 1.0, "turn": [-0.2083, 0.0151, 0.0032, 0.978]},
       "back": {"bone": "spine_03", "position": [0.0, 1.4612, -0.1835], "scale": 1.04, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.7014, 1.376, -0.064], "scale": 0.768, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Top_FestiveSweater": {
       "neck": {"bone": "spine_03", "position": [0.0, 1.4612, 0.032], "scale": 1.053, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.4612, -0.0167], "scale": 1.026, "turn": [-0.0698, -0.0, -0.0, 0.9976]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.4612, 0.0393], "scale": 1.026, "turn": [0.0175, 0.0, 0.0, 0.9998]},
       "chest": {"bone": "spine_03", "position": [0.079, 1.2712, 0.1861], "scale": 1.0, "turn": [-0.2083, 0.0151, 0.0032, 0.9779]},
       "back": {"bone": "spine_03", "position": [0.0, 1.4612, -0.1835], "scale": 1.04, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.7014, 1.376, -0.064], "scale": 0.768, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Top_QuarterZip": {
       "neck": {"bone": "spine_03", "position": [0.0, 1.4612, 0.0178], "scale": 1.336, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.4612, -0.0238], "scale": 1.168, "turn": [-0.0523, -0.0, -0.0, 0.9986]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.4612, 0.0402], "scale": 1.168, "turn": [0.0523, 0.0, 0.0, 0.9986]},
       "chest": {"bone": "spine_03", "position": [0.079, 1.2712, 0.1861], "scale": 1.0, "turn": [-0.2083, 0.0151, 0.0032, 0.9779]},
       "back": {"bone": "spine_03", "position": [0.0, 1.4612, -0.1835], "scale": 1.04, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.7014, 1.376, -0.064], "scale": 0.768, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Top_Hoodie": {
       "neck": {"bone": "spine_03", "position": [0.0, 1.4612, 0.0178], "scale": 1.336, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.4612, -0.0158], "scale": 1.168, "turn": [-0.0349, -0.0, -0.0, 0.9994]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.4612, -0.0198], "scale": 1.168, "turn": [-0.0523, -0.0, -0.0, 0.9986]},
       "chest": {"bone": "spine_03", "position": [0.079, 1.2712, 0.1861], "scale": 1.0, "turn": [-0.2083, 0.0151, 0.0032, 0.9779]},
       "back": {"bone": "spine_03", "position": [0.0, 1.4612, -0.1883], "scale": 1.06, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.7014, 1.376, -0.064], "scale": 0.768, "turn": [0.0, 0.0, 0.0, 1.0]}
@@ -715,7 +699,7 @@
     },
     "Top_PajamaTop": {
       "neck": {"bone": "spine_03", "position": [0.0, 1.4612, 0.032], "scale": 1.053, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.4612, -0.0167], "scale": 1.026, "turn": [-0.0698, -0.0, -0.0, 0.9976]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.4612, -0.0047], "scale": 1.026, "turn": [-0.0523, -0.0, -0.0, 0.9986]},
       "chest": {"bone": "spine_03", "position": [0.079, 1.2712, 0.1861], "scale": 1.0, "turn": [-0.2083, 0.0151, 0.0032, 0.9779]},
       "back": {"bone": "spine_03", "position": [0.0, 1.4612, -0.1835], "scale": 1.04, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.7014, 1.376, -0.064], "scale": 0.768, "turn": [0.0, 0.0, 0.0, 1.0]}
@@ -729,63 +713,55 @@
     },
     "Top_CreatureSuitTop": {
       "neck": {"bone": "spine_03", "position": [0.0, 1.4612, 0.0178], "scale": 1.336, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.4612, -0.0158], "scale": 1.168, "turn": [-0.0349, -0.0, -0.0, 0.9994]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.4612, -0.0198], "scale": 1.168, "turn": [-0.0523, -0.0, -0.0, 0.9986]},
       "chest": {"bone": "spine_03", "position": [0.079, 1.2712, 0.1861], "scale": 1.0, "turn": [-0.2083, 0.0151, 0.0032, 0.978]},
       "back": {"bone": "spine_03", "position": [0.0, 1.4612, -0.1883], "scale": 1.06, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.7014, 1.376, -0.064], "scale": 0.768, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Outer_SuitJacket": {
-      "neck": {"bone": "spine_03", "position": [0.0, 1.4612, 0.0146], "scale": 1.181, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.4612, 0.0251], "scale": 1.09, "turn": [0.0349, 0.0, 0.0, 0.9994]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.4612, 0.0402], "scale": 1.168, "turn": [0.0523, 0.0, 0.0, 0.9986]},
       "chest": {"bone": "spine_03", "position": [0.0854, 1.2712, 0.2043], "scale": 1.0, "turn": [-0.2082, 0.0139, 0.003, 0.978]},
       "back": {"bone": "spine_03", "position": [0.0, 1.4612, -0.2017], "scale": 1.18, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.7014, 1.376, -0.064], "scale": 0.768, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Outer_Blazer": {
-      "neck": {"bone": "spine_03", "position": [0.0, 1.4612, 0.0146], "scale": 1.181, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.4612, 0.0251], "scale": 1.09, "turn": [0.0349, 0.0, 0.0, 0.9994]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.4612, 0.0402], "scale": 1.168, "turn": [0.0523, 0.0, 0.0, 0.9986]},
       "chest": {"bone": "spine_03", "position": [0.0854, 1.2712, 0.2043], "scale": 1.0, "turn": [-0.2082, 0.0139, 0.003, 0.978]},
       "back": {"bone": "spine_03", "position": [0.0, 1.4612, -0.2017], "scale": 1.18, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.7014, 1.376, -0.064], "scale": 0.768, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Outer_Cardigan": {
-      "neck": {"bone": "spine_03", "position": [0.0, 1.4612, 0.0146], "scale": 1.181, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.4612, 0.0251], "scale": 1.09, "turn": [0.0349, 0.0, 0.0, 0.9994]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.4612, 0.0402], "scale": 1.168, "turn": [0.0523, 0.0, 0.0, 0.9986]},
       "chest": {"bone": "spine_03", "position": [0.0854, 1.2712, 0.2043], "scale": 1.0, "turn": [-0.2082, 0.0139, 0.003, 0.978]},
       "back": {"bone": "spine_03", "position": [0.0, 1.4612, -0.2017], "scale": 1.18, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.7014, 1.376, -0.064], "scale": 0.768, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Outer_FleeceVest": {
-      "neck": {"bone": "spine_03", "position": [0.0, 1.4612, 0.0146], "scale": 1.181, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.4612, 0.0251], "scale": 1.09, "turn": [0.0349, 0.0, 0.0, 0.9994]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.4612, 0.0402], "scale": 1.168, "turn": [0.0523, 0.0, 0.0, 0.9986]},
       "chest": {"bone": "spine_03", "position": [0.0854, 1.2712, 0.2043], "scale": 1.0, "turn": [-0.2082, 0.0139, 0.003, 0.978]},
       "back": {"bone": "spine_03", "position": [0.0, 1.4612, -0.2017], "scale": 1.18, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.7014, 1.376, -0.064], "scale": 0.768, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Outer_PufferVest": {
-      "neck": {"bone": "spine_03", "position": [0.0, 1.4612, 0.0146], "scale": 1.181, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.4612, 0.0251], "scale": 1.09, "turn": [0.0349, 0.0, 0.0, 0.9994]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.4612, 0.0402], "scale": 1.168, "turn": [0.0523, 0.0, 0.0, 0.9986]},
       "chest": {"bone": "spine_03", "position": [0.0854, 1.2712, 0.2043], "scale": 1.0, "turn": [-0.2082, 0.0139, 0.003, 0.978]},
       "back": {"bone": "spine_03", "position": [0.0, 1.4612, -0.2017], "scale": 1.18, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.7014, 1.376, -0.064], "scale": 0.768, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Outer_ZipHoodie": {
-      "neck": {"bone": "spine_03", "position": [0.0, 1.4612, 0.0146], "scale": 1.181, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.4612, 0.0251], "scale": 1.09, "turn": [0.0349, 0.0, 0.0, 0.9994]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.4612, 0.0402], "scale": 1.168, "turn": [0.0523, 0.0, 0.0, 0.9986]},
       "chest": {"bone": "spine_03", "position": [0.0854, 1.2712, 0.2043], "scale": 1.0, "turn": [-0.2082, 0.0139, 0.003, 0.978]},
       "back": {"bone": "spine_03", "position": [0.0, 1.4612, -0.199], "scale": 1.18, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.7014, 1.376, -0.064], "scale": 0.768, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Outer_DenimJacket": {
-      "neck": {"bone": "spine_03", "position": [0.0, 1.4612, 0.0146], "scale": 1.181, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.4612, 0.0251], "scale": 1.09, "turn": [0.0349, 0.0, 0.0, 0.9994]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.4612, 0.0402], "scale": 1.168, "turn": [0.0523, 0.0, 0.0, 0.9986]},
       "chest": {"bone": "spine_03", "position": [0.0854, 1.2712, 0.2043], "scale": 1.0, "turn": [-0.2082, 0.0139, 0.003, 0.978]},
       "back": {"bone": "spine_03", "position": [0.0, 1.4612, -0.2017], "scale": 1.18, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.7014, 1.376, -0.064], "scale": 0.768, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Outer_Windbreaker": {
-      "neck": {"bone": "spine_03", "position": [0.0, 1.4612, 0.0146], "scale": 1.181, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.4612, 0.0251], "scale": 1.09, "turn": [0.0349, 0.0, 0.0, 0.9994]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.4612, 0.0402], "scale": 1.168, "turn": [0.0523, 0.0, 0.0, 0.9986]},
       "chest": {"bone": "spine_03", "position": [0.0854, 1.2712, 0.2043], "scale": 1.0, "turn": [-0.2082, 0.0139, 0.003, 0.978]},
       "back": {"bone": "spine_03", "position": [0.0, 1.4612, -0.2017], "scale": 1.18, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.7014, 1.376, -0.064], "scale": 0.768, "turn": [0.0, 0.0, 0.0, 1.0]}
@@ -867,91 +843,91 @@
     },
     "Top_DressShirt": {
       "neck": {"bone": "spine_03", "position": [0.0, 1.3398, 0.0105], "scale": 0.942, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.3398, -0.041], "scale": 0.971, "turn": [-0.0698, -0.0, -0.0, 0.9976]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.3398, -0.037], "scale": 0.971, "turn": [-0.0698, -0.0, -0.0, 0.9976]},
       "chest": {"bone": "spine_03", "position": [0.068, 1.1498, 0.1612], "scale": 1.0, "turn": [-0.0434, 0.0943, 0.0041, 0.9946]},
       "back": {"bone": "spine_03", "position": [0.0, 1.3398, -0.1268], "scale": 0.76, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.6411, 1.2586, -0.0585], "scale": 0.596, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Top_RolledSleeves": {
       "neck": {"bone": "spine_03", "position": [0.0, 1.3398, 0.0105], "scale": 0.942, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.3398, -0.041], "scale": 0.971, "turn": [-0.0698, -0.0, -0.0, 0.9976]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.3398, -0.037], "scale": 0.971, "turn": [-0.0698, -0.0, -0.0, 0.9976]},
       "chest": {"bone": "spine_03", "position": [0.068, 1.1498, 0.1612], "scale": 1.0, "turn": [-0.0434, 0.0943, 0.0041, 0.9946]},
       "back": {"bone": "spine_03", "position": [0.0, 1.3398, -0.1268], "scale": 0.76, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.6411, 1.2586, -0.0585], "scale": 0.596, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Top_FlannelShirt": {
       "neck": {"bone": "spine_03", "position": [0.0, 1.3398, 0.0105], "scale": 0.942, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.3398, -0.041], "scale": 0.971, "turn": [-0.0698, -0.0, -0.0, 0.9976]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.3398, -0.037], "scale": 0.971, "turn": [-0.0698, -0.0, -0.0, 0.9976]},
       "chest": {"bone": "spine_03", "position": [0.068, 1.1498, 0.1612], "scale": 1.0, "turn": [-0.0434, 0.0943, 0.0041, 0.9946]},
       "back": {"bone": "spine_03", "position": [0.0, 1.3398, -0.1269], "scale": 0.76, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.6411, 1.2586, -0.0585], "scale": 0.596, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Top_Polo": {
       "neck": {"bone": "spine_03", "position": [0.0, 1.3398, 0.0129], "scale": 1.06, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.3398, -0.0236], "scale": 1.03, "turn": [-0.0523, -0.0, -0.0, 0.9986]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.3398, -0.0356], "scale": 1.03, "turn": [-0.0872, -0.0, -0.0, 0.9962]},
       "chest": {"bone": "spine_03", "position": [0.068, 1.1498, 0.178], "scale": 1.0, "turn": [-0.0435, 0.0184, 0.0008, 0.9989]},
       "back": {"bone": "spine_03", "position": [0.0, 1.3398, -0.144], "scale": 0.86, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.6411, 1.2586, -0.0585], "scale": 0.596, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Top_TShirt": {
       "neck": {"bone": "spine_03", "position": [0.0, 1.3398, 0.0129], "scale": 1.06, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.3398, -0.0236], "scale": 1.03, "turn": [-0.0523, -0.0, -0.0, 0.9986]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.3398, -0.0356], "scale": 1.03, "turn": [-0.0872, -0.0, -0.0, 0.9962]},
       "chest": {"bone": "spine_03", "position": [0.068, 1.1498, 0.178], "scale": 1.0, "turn": [-0.0435, 0.0184, 0.0008, 0.9989]},
       "back": {"bone": "spine_03", "position": [0.0, 1.3398, -0.144], "scale": 0.86, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.6411, 1.2586, -0.0585], "scale": 0.596, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Top_StripedJersey": {
       "neck": {"bone": "spine_03", "position": [0.0, 1.3398, 0.0129], "scale": 1.06, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.3398, -0.0236], "scale": 1.03, "turn": [-0.0523, -0.0, -0.0, 0.9986]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.3398, -0.0276], "scale": 1.03, "turn": [-0.0698, -0.0, -0.0, 0.9976]},
       "chest": {"bone": "spine_03", "position": [0.068, 1.1498, 0.1784], "scale": 1.0, "turn": [-0.0601, 0.0186, 0.0011, 0.998]},
       "back": {"bone": "spine_03", "position": [0.0, 1.3398, -0.1444], "scale": 0.86, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.6411, 1.2586, -0.0585], "scale": 0.596, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Top_FlowerShirt": {
       "neck": {"bone": "spine_03", "position": [0.0, 1.3398, 0.0129], "scale": 1.06, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.3398, -0.0236], "scale": 1.03, "turn": [-0.0523, -0.0, -0.0, 0.9986]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.3398, -0.0356], "scale": 1.03, "turn": [-0.0872, -0.0, -0.0, 0.9962]},
       "chest": {"bone": "spine_03", "position": [0.068, 1.1498, 0.178], "scale": 1.0, "turn": [-0.0435, 0.0184, 0.0008, 0.9989]},
       "back": {"bone": "spine_03", "position": [0.0, 1.3398, -0.144], "scale": 0.86, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.6411, 1.2586, -0.0585], "scale": 0.596, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Top_Turtleneck": {
       "neck": {"bone": "spine_03", "position": [0.0, 1.3398, 0.0132], "scale": 1.072, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.3398, -0.019], "scale": 1.036, "turn": [-0.0349, -0.0, -0.0, 0.9994]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.3398, -0.031], "scale": 1.036, "turn": [-0.0698, -0.0, -0.0, 0.9976]},
       "chest": {"bone": "spine_03", "position": [0.068, 1.1498, 0.178], "scale": 1.0, "turn": [-0.0435, 0.0184, 0.0008, 0.9989]},
       "back": {"bone": "spine_03", "position": [0.0, 1.3398, -0.144], "scale": 0.86, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.6411, 1.2586, -0.0585], "scale": 0.596, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Top_VNeckSweater": {
       "neck": {"bone": "spine_03", "position": [0.0, 1.3398, 0.0129], "scale": 1.06, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.3398, -0.0236], "scale": 1.03, "turn": [-0.0523, -0.0, -0.0, 0.9986]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.3398, -0.0356], "scale": 1.03, "turn": [-0.0872, -0.0, -0.0, 0.9962]},
       "chest": {"bone": "spine_03", "position": [0.068, 1.1498, 0.178], "scale": 1.0, "turn": [-0.0435, 0.0184, 0.0008, 0.9989]},
       "back": {"bone": "spine_03", "position": [0.0, 1.3398, -0.144], "scale": 0.86, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.6411, 1.2586, -0.0585], "scale": 0.596, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Top_ArgyleVest": {
       "neck": {"bone": "spine_03", "position": [0.0, 1.3398, 0.0129], "scale": 1.06, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.3398, -0.0236], "scale": 1.03, "turn": [-0.0523, -0.0, -0.0, 0.9986]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.3398, -0.0356], "scale": 1.03, "turn": [-0.0872, -0.0, -0.0, 0.9962]},
       "chest": {"bone": "spine_03", "position": [0.068, 1.1498, 0.178], "scale": 1.0, "turn": [-0.0435, 0.0184, 0.0008, 0.9989]},
       "back": {"bone": "spine_03", "position": [0.0, 1.3398, -0.144], "scale": 0.86, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.6411, 1.2586, -0.0585], "scale": 0.596, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Top_FestiveSweater": {
       "neck": {"bone": "spine_03", "position": [0.0, 1.3398, 0.0129], "scale": 1.06, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.3398, -0.0236], "scale": 1.03, "turn": [-0.0523, -0.0, -0.0, 0.9986]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.3398, -0.0356], "scale": 1.03, "turn": [-0.0872, -0.0, -0.0, 0.9962]},
       "chest": {"bone": "spine_03", "position": [0.068, 1.1498, 0.178], "scale": 1.0, "turn": [-0.0435, 0.0184, 0.0008, 0.9989]},
       "back": {"bone": "spine_03", "position": [0.0, 1.3398, -0.144], "scale": 0.86, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.6411, 1.2586, -0.0585], "scale": 0.596, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Top_QuarterZip": {
       "neck": {"bone": "spine_03", "position": [0.0, 1.3398, 0.0132], "scale": 1.072, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.3398, -0.019], "scale": 1.036, "turn": [-0.0349, -0.0, -0.0, 0.9994]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.3398, -0.031], "scale": 1.036, "turn": [-0.0698, -0.0, -0.0, 0.9976]},
       "chest": {"bone": "spine_03", "position": [0.068, 1.1498, 0.178], "scale": 1.0, "turn": [-0.0435, 0.0184, 0.0008, 0.9989]},
       "back": {"bone": "spine_03", "position": [0.0, 1.3398, -0.144], "scale": 0.86, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.6411, 1.2586, -0.0585], "scale": 0.596, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Top_Hoodie": {
       "neck": {"bone": "spine_03", "position": [0.0, 1.3398, 0.0211], "scale": 0.989, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.3398, -0.0292], "scale": 0.995, "turn": [-0.0698, -0.0, -0.0, 0.9976]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.3398, -0.0252], "scale": 0.995, "turn": [-0.0698, -0.0, -0.0, 0.9976]},
       "chest": {"bone": "spine_03", "position": [0.068, 1.1498, 0.178], "scale": 1.0, "turn": [-0.0435, 0.0184, 0.0008, 0.9989]},
       "back": {"bone": "spine_03", "position": [0.0, 1.3398, -0.1461], "scale": 0.87, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.6411, 1.2586, -0.0585], "scale": 0.596, "turn": [0.0, 0.0, 0.0, 1.0]}
@@ -965,91 +941,83 @@
     },
     "Top_DayDressTop": {
       "neck": {"bone": "spine_03", "position": [0.0, 1.3398, 0.0106], "scale": 0.947, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.3398, -0.0408], "scale": 0.973, "turn": [-0.0698, -0.0, -0.0, 0.9976]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.3398, -0.0368], "scale": 0.973, "turn": [-0.0698, -0.0, -0.0, 0.9976]},
       "chest": {"bone": "spine_03", "position": [0.068, 1.1498, 0.1612], "scale": 1.0, "turn": [-0.0434, 0.0943, 0.0041, 0.9946]},
       "back": {"bone": "spine_03", "position": [0.0, 1.3398, -0.1268], "scale": 0.76, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.6411, 1.2586, -0.0585], "scale": 0.596, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Top_WrapTop": {
       "neck": {"bone": "spine_03", "position": [0.0, 1.3398, 0.0105], "scale": 0.942, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.3398, -0.041], "scale": 0.971, "turn": [-0.0698, -0.0, -0.0, 0.9976]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.3398, -0.037], "scale": 0.971, "turn": [-0.0698, -0.0, -0.0, 0.9976]},
       "chest": {"bone": "spine_03", "position": [0.068, 1.1498, 0.1612], "scale": 1.0, "turn": [-0.0434, 0.0943, 0.0041, 0.9946]},
       "back": {"bone": "spine_03", "position": [0.0, 1.3398, -0.1268], "scale": 0.76, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.6411, 1.2586, -0.0585], "scale": 0.596, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Top_PajamaTop": {
       "neck": {"bone": "spine_03", "position": [0.0, 1.3398, 0.0129], "scale": 1.06, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.3398, -0.0236], "scale": 1.03, "turn": [-0.0523, -0.0, -0.0, 0.9986]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.3398, -0.0356], "scale": 1.03, "turn": [-0.0872, -0.0, -0.0, 0.9962]},
       "chest": {"bone": "spine_03", "position": [0.068, 1.1498, 0.178], "scale": 1.0, "turn": [-0.0435, 0.0184, 0.0008, 0.9989]},
       "back": {"bone": "spine_03", "position": [0.0, 1.3398, -0.144], "scale": 0.86, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.6411, 1.2586, -0.0585], "scale": 0.596, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Top_CoverallTop": {
       "neck": {"bone": "spine_03", "position": [0.0, 1.3398, 0.011], "scale": 0.967, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.3398, -0.0399], "scale": 0.983, "turn": [-0.0698, -0.0, -0.0, 0.9976]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.3398, -0.0359], "scale": 0.983, "turn": [-0.0698, -0.0, -0.0, 0.9976]},
       "chest": {"bone": "spine_03", "position": [0.068, 1.1498, 0.1647], "scale": 1.0, "turn": [-0.0435, 0.0573, 0.0025, 0.9974]},
       "back": {"bone": "spine_03", "position": [0.0, 1.3398, -0.1303], "scale": 0.78, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.6411, 1.2586, -0.0585], "scale": 0.596, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Top_CreatureSuitTop": {
       "neck": {"bone": "spine_03", "position": [0.0, 1.3398, 0.0211], "scale": 0.989, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.3398, -0.0292], "scale": 0.995, "turn": [-0.0698, -0.0, -0.0, 0.9976]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.3398, -0.0252], "scale": 0.995, "turn": [-0.0698, -0.0, -0.0, 0.9976]},
       "chest": {"bone": "spine_03", "position": [0.068, 1.1498, 0.178], "scale": 1.0, "turn": [-0.0435, 0.0184, 0.0008, 0.9989]},
       "back": {"bone": "spine_03", "position": [0.0, 1.3398, -0.1461], "scale": 0.87, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.6411, 1.2586, -0.0585], "scale": 0.596, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Outer_SuitJacket": {
-      "neck": {"bone": "spine_03", "position": [0.0, 1.3398, 0.0105], "scale": 0.942, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.3398, -0.001], "scale": 0.971, "turn": [0.0, 0.0, 0.0, 1.0]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.3398, -0.003], "scale": 1.036, "turn": [-0.0175, -0.0, -0.0, 0.9998]},
       "chest": {"bone": "spine_03", "position": [0.068, 1.1498, 0.1948], "scale": 1.0, "turn": [-0.0428, 0.0165, 0.0007, 0.9989]},
       "back": {"bone": "spine_03", "position": [0.0, 1.3398, -0.1606], "scale": 0.98, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.6411, 1.2586, -0.0585], "scale": 0.596, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Outer_Blazer": {
-      "neck": {"bone": "spine_03", "position": [0.0, 1.3398, 0.0105], "scale": 0.942, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.3398, -0.001], "scale": 0.971, "turn": [0.0, 0.0, 0.0, 1.0]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.3398, -0.003], "scale": 1.036, "turn": [-0.0175, -0.0, -0.0, 0.9998]},
       "chest": {"bone": "spine_03", "position": [0.068, 1.1498, 0.1948], "scale": 1.0, "turn": [-0.0428, 0.0165, 0.0007, 0.9989]},
       "back": {"bone": "spine_03", "position": [0.0, 1.3398, -0.1606], "scale": 0.98, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.6411, 1.2586, -0.0585], "scale": 0.596, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Outer_Cardigan": {
-      "neck": {"bone": "spine_03", "position": [0.0, 1.3398, 0.0105], "scale": 0.942, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.3398, -0.001], "scale": 0.971, "turn": [0.0, 0.0, 0.0, 1.0]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.3398, -0.003], "scale": 1.036, "turn": [-0.0175, -0.0, -0.0, 0.9998]},
       "chest": {"bone": "spine_03", "position": [0.068, 1.1498, 0.1948], "scale": 1.0, "turn": [-0.0428, 0.0165, 0.0007, 0.9989]},
       "back": {"bone": "spine_03", "position": [0.0, 1.3398, -0.1606], "scale": 0.98, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.6411, 1.2586, -0.0585], "scale": 0.596, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Outer_FleeceVest": {
-      "neck": {"bone": "spine_03", "position": [0.0, 1.3398, 0.0105], "scale": 0.942, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.3398, -0.001], "scale": 0.971, "turn": [0.0, 0.0, 0.0, 1.0]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.3398, -0.003], "scale": 1.036, "turn": [-0.0175, -0.0, -0.0, 0.9998]},
       "chest": {"bone": "spine_03", "position": [0.068, 1.1498, 0.1948], "scale": 1.0, "turn": [-0.0428, 0.0165, 0.0007, 0.9989]},
       "back": {"bone": "spine_03", "position": [0.0, 1.3398, -0.1606], "scale": 0.98, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.6411, 1.2586, -0.0585], "scale": 0.596, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Outer_PufferVest": {
-      "neck": {"bone": "spine_03", "position": [0.0, 1.3398, 0.0105], "scale": 0.942, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.3398, -0.001], "scale": 0.971, "turn": [0.0, 0.0, 0.0, 1.0]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.3398, -0.003], "scale": 1.036, "turn": [-0.0175, -0.0, -0.0, 0.9998]},
       "chest": {"bone": "spine_03", "position": [0.068, 1.1498, 0.1948], "scale": 1.0, "turn": [-0.0428, 0.0165, 0.0007, 0.9989]},
       "back": {"bone": "spine_03", "position": [0.0, 1.3398, -0.1606], "scale": 0.98, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.6411, 1.2586, -0.0585], "scale": 0.596, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Outer_ZipHoodie": {
-      "neck": {"bone": "spine_03", "position": [0.0, 1.3398, 0.0105], "scale": 0.942, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.3398, -0.001], "scale": 0.971, "turn": [0.0, 0.0, 0.0, 1.0]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.3398, -0.003], "scale": 1.036, "turn": [-0.0175, -0.0, -0.0, 0.9998]},
       "chest": {"bone": "spine_03", "position": [0.068, 1.1498, 0.1948], "scale": 1.0, "turn": [-0.0428, 0.0165, 0.0007, 0.9989]},
       "back": {"bone": "spine_03", "position": [0.0, 1.3398, -0.1606], "scale": 0.98, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.6411, 1.2586, -0.0585], "scale": 0.596, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Outer_DenimJacket": {
-      "neck": {"bone": "spine_03", "position": [0.0, 1.3398, 0.0105], "scale": 0.942, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.3398, -0.001], "scale": 0.971, "turn": [0.0, 0.0, 0.0, 1.0]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.3398, -0.003], "scale": 1.036, "turn": [-0.0175, -0.0, -0.0, 0.9998]},
       "chest": {"bone": "spine_03", "position": [0.068, 1.1498, 0.1948], "scale": 1.0, "turn": [-0.0428, 0.0165, 0.0007, 0.9989]},
       "back": {"bone": "spine_03", "position": [0.0, 1.3398, -0.1606], "scale": 0.98, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.6411, 1.2586, -0.0585], "scale": 0.596, "turn": [0.0, 0.0, 0.0, 1.0]}
     },
     "Outer_Windbreaker": {
-      "neck": {"bone": "spine_03", "position": [0.0, 1.3398, 0.0105], "scale": 0.942, "turn": [0.0, 0.0, 0.0, 1.0]},
-      "hang": {"bone": "spine_03", "position": [0.0, 1.3398, -0.001], "scale": 0.971, "turn": [0.0, 0.0, 0.0, 1.0]},
+      "hang": {"bone": "spine_03", "position": [0.0, 1.3398, -0.003], "scale": 1.036, "turn": [-0.0175, -0.0, -0.0, 0.9998]},
       "chest": {"bone": "spine_03", "position": [0.068, 1.1498, 0.1948], "scale": 1.0, "turn": [-0.0428, 0.0165, 0.0007, 0.9989]},
       "back": {"bone": "spine_03", "position": [0.0, 1.3398, -0.1606], "scale": 0.98, "turn": [0.0, 0.0, 0.0, 1.0]},
       "wrist": {"bone": "lowerarm_l", "position": [0.6411, 1.2586, -0.0585], "scale": 0.596, "turn": [0.0, 0.0, 0.0, 1.0]}
