@@ -88,7 +88,7 @@ def court_block_wall(side, paint, top, front):
             arched(side, DARK, (a + b) / 2, (b - a) / 2, (z + 0.5, z + 2.3), NEAR, 4)
     for k in range(0, n + 1, 2):
         u = min(max(1.0 + share * k, 0.5), side.wide - 0.5)
-        side.slab(wall, (u - 0.45, u + 0.45), (10.9, top - 0.6), 0.45, 0.0, "lr")
+        side.slab(wall, (u - 0.45, u + 0.45), (10.5, top - 0.6), 0.45, 0.0, "lr")
     for k in range(1, n):
         if not skip or k not in (6, 7, 8):
             side.column(trim, 1.0 + share * k, (0.0, 4.9), 0.42, 0.5, 6, cap=False)
@@ -110,9 +110,10 @@ def red_court_block():
     dotted(back, base, (0.0, 10.5), columns(back, 14, 0.52, 1.0), [(1.2, 4.0), (6.2, 9.0)], NEAR)
     dotted(back, wall, (10.5, top), columns(back, 14, 0.52, 1.0), storeys(10.5, 10, 4.0, 0.9, 2.3), NEAR)
     front = body.sides[0]
+    front.quad(base, (22.2, 29.8), (0.1, 10.0), 0.02)                        # plain stone round the arch
     arched(front, trim, 26.0, 3.5, (0.0, 5.6), 0.3, 8, False)                # the entrance, one wide arch
     arched(front, DARK, 26.0, 2.8, (0.0, 5.6), 0.45, 8, False)
-    doorway(front, 26.0, 4.4, 4.6, GOLD, 3, 0.65)
+    doorway(front, 26.0, 4.4, 4.6, GOLD, 3, 0.5)
     for z, out in ((10.1, 0.6), (26.1, 0.5), (42.1, 0.5)):
         body.ledge(trim, z, 0.6, out)
     body.ledge(wall, top - 0.7, 0.7, 0.7)

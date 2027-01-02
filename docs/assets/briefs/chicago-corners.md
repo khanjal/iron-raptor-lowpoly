@@ -1,6 +1,6 @@
 # Chicago at its real corners
 
-Eleven buildings for five corners of the city: on the river by the Michigan Avenue bridge, State and Lake by the elevated, Michigan and Randolph over the park, the LaSalle Street canyon, and high above the river. They are for someone who lives there and looks out of a window: the place, the kind and the size are the real ones'. Scripts: `art/scripts/chicago_river.py`, `art/scripts/chicago_loop.py`, with the walls of `facade_kit.py` and `landmark_kit.py`. Catalog: `tools/catalog_buildings.py` (`CHICAGO_RIVER`, `CHICAGO_LOOP`). Checks: `tests/test_city_buildings.py`. The rules of `city-buildings.md` hold: no inside, one mesh, a pane is one rectangle in `curtain_dark`, no window on a roof.
+Eleven buildings for five corners of the city: on the river by the Michigan Avenue bridge, State and Lake by the elevated, Michigan and Randolph over the park, the LaSalle Street canyon, and high above the river. They are for someone who lives there and looks out of a window: the place, the kind and the size are the real ones'. Scripts: `art/scripts/chicago_river.py`, `art/scripts/chicago_loop.py`, with the walls of `facade_kit.py` and `landmark_kit.py`. Catalog: `tools/catalog_buildings.py` (`CHICAGO_RIVER`, `CHICAGO_LOOP`). Checks: `tests/test_city_buildings.py`. The rules of `city-buildings.md` hold: no inside, one mesh, a pane is one rectangle in `curtain_dark`, no window on a roof (the dark bands on the slanting roof of `GB_SlantTower_01` are a plain swatch and do not light).
 
 The owner's rule for these from the start: a building may resemble a real one, but the details it is known by are changed and nothing is an exact copy of a protected landmark (see `new-york-corners.md`, "What the owners protect"). No name, logo, sign text or statue.
 
@@ -15,7 +15,7 @@ Front is +Z in the GLB; "left" is the viewer's left when looking at the front.
 | GB_ButtressTower_01 | Tribune Tower | Michigan Avenue (west) | 31.1 x 42.3 x 140.2 | 1,974 |
 | GB_TurretTower_01 | 35 East Wacker | Wacker Drive and the river (north) | 43.4 x 51.4 x 159.0 | 3,440 |
 | GB_GreenGoldTower_01 | Carbide and Carbon Building | Michigan Avenue (east) | 35.7 x 30.9 x 153.3 | 1,932 |
-| GB_RedCourtBlock_01 | Rookery Building | LaSalle Street (west) | 54.5 x 52.6 x 55.8 | 4,968 |
+| GB_RedCourtBlock_01 | Rookery Building | LaSalle Street (west) | 54.5 x 52.6 x 55.8 | 4,970 |
 | GB_ColumnBank_01 | banks of the street in general, such as the Continental Illinois and the Federal Reserve | LaSalle Street; used on both sides | 53.0 x 52.9 x 78.0 | 2,346 |
 | GB_GrandStore_01 | Marshall Field's (now Macy's) on State Street, half of its block | State Street (west); the clock hangs over the left-hand corner, at Randolph Street | 55.4 x 57.4 x 52.2 | 3,034 |
 | GB_SlantTower_01 | 150 North Michigan (Crain Communications Building) | Michigan Avenue and the park (east) | 42.8 x 42.9 x 176.8 | 1,383 |
@@ -37,7 +37,7 @@ Read in words only, on each building's page on en.wikipedia.org in January 2027;
 | GB_GreenGoldTower_01 | 37 floors, 153 m, black granite, dark green tiles with gold, a gilded cap | even steps on all four sides and a cap of three square steps, where the real one is narrow with a tall pointed top |
 | GB_RedCourtBlock_01 | 12 floors, 55 m, two floors of rough granite with red granite columns, brick above, an open court with a glass roof low down | turrets with pointed caps, two rows of arches right round, plain brick instead of carving, no birds |
 | GB_ColumnBank_01 | stone blocks of about 75 m with a few tall columns at the door | not one real bank: six round columns on steps, three bronze doors |
-| GB_GrandStore_01 | 12 floors, granite, wide windows, columns at the door and round the top, a green clock of several tons on the corner | a dark clock under a gilded roof instead of the green one, nine floors and a colonnade, half the block |
+| GB_GrandStore_01 | 12 floors, granite, wide windows, columns at the door and round the top, a green clock of several tons on the corner | a dark clock under a gilded roof instead of the green one, eight floors and a colonnade, half the block |
 | GB_SlantTower_01 | 39 floors, 177 m, a slanting cut top, two halves with a slit between them | one body with a prow to the park instead of two halves with a slit, so that the cut comes out as a diamond; no lit words |
 | GB_ChevronTower_01 | 64 floors, 303 m, stacked chevrons on the north and south sides, a pyramid turned by 45 degrees, a spire of 24 m | one gable a step instead of stacked chevrons, an eight-sided spire instead of the turned pyramid |
 | GB_WhiteShaft_01 | 346 m, a plain white shaft with narrow upright stripes | cut corners, a dark band under the roof, 334 m to the roof |
