@@ -134,7 +134,7 @@ LONDON_CITY = (
     ("GB_QuadrantCorner_01", "Curved shops with columns", "offices", "1920s arches shops slate crossing", "linen", ("White", "Cream", "Gray")),
     ("GB_ColumnTheater_01", "Corner theater with columns", "theater", "1880s playhouse arch urns crossing", "linen", ("White", "Cream", "Gray")),
     ("GB_SignCorner_01", "Round corner with blank signs", "offices", "advertising screens panels shops crossing", "linen", ("White", "Gray")),
-    ("GB_TwelveSideTower_01", "Rounded twelve-sided tower", "tower", "modern office skyscraper", "fabric_blue", ("Gray", "Dark", "Green")),
+    ("GB_TwelveSideTower_01", "Rounded twelve-sided tower", "tower", "office skyscraper modern twelve-sided", "fabric_blue", ("Gray", "Dark", "Green")),
 )
 TOKYO_CROSSINGS = (                                                    # for real corners: docs/assets/briefs/tokyo-corners.md
     ("GB_RoundFashionTower_01", "Fashion store with round tower", "store", "shopping fork crossing signs panels", "porcelain", ("Gray", "Dark", "Pink")),
