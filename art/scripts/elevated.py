@@ -93,7 +93,7 @@ def tracks(line, walk=True):
             line.bar(FRAME, (x - 0.2, x + 0.2), (STEEL_TOP - 0.1, STEEL_TOP))
             line.bar(FRAME, (x - 0.2, x + 0.2), (4.9, 5.0))
             line.bar(RAILS, (x - 0.05, x + 0.05), (TIES[1], RAIL))
-        x = side * (TRACK + 1.18)                                            # the rail the trains take their current from
+        x = side * (TRACK - 1.18)                                            # the rail the trains take their current from
         line.bar(RAILS, (x - 0.06, x + 0.06), (TIES[1] + 0.1, RAIL + 0.08))
         for k in range(1, n, 4):                                             # on a block of insulation every third metre
             s = line.long * (k + 0.5) / n
@@ -149,7 +149,7 @@ def elevated_track_far():
             x = side * TRACK + rail * GAUGE
             strip(line, FRAME, (x - 0.15, x + 0.15), (4.9, TIES[0]), "lrbfk")
             strip(line, RAILS, (x - 0.05, x + 0.05), (TIES[1], RAIL), "lrtfk")
-        x = side * (TRACK + 1.18)
+        x = side * (TRACK - 1.18)
         strip(line, RAILS, (x - 0.06, x + 0.06), (TIES[1], RAIL + 0.08), "lrtfk")
         a, b = sorted(side * x for x in WALK)
         strip(line, BOARDS, (a, b), (5.88, 6.2))
@@ -329,30 +329,40 @@ def station_house(p, at):
 def stairs(p, at, way):
     """A covered stair from the house down to the sidewalk, along the street: `way` is -1 towards the front."""
     x0, x1 = STAIR
-    n, rise = 14, FLOOR / 14
+    n, rise = 42, FLOOR / 42                                                 # 18 cm up and 30 cm on at a step
     run = 12.6 / n
 
     def spot(k):
         return way * (HOUSE + run * k)
     def under(y):
         """The height of the roof's underside over y."""
-        return FLOOR + 2.55 - (abs(y) - HOUSE - 0.2) / (run * n + 0.1) * (FLOOR + 0.1)
-    for k in range(n):                                                       # a tread every half metre, each a slab with the riser behind it
-        y = sorted((spot(k), spot(k + 1) + way * 0.03))
-        box(p, DARK, at, (x0 + 0.06, y[0], FLOOR - rise * (k + 1)), (x1 - 0.06, y[1], FLOOR - rise * (k + 1) + 0.12))
+        return FLOOR + 2.55 - (abs(y) - HOUSE + 0.02) / (run * n + 0.32) * (FLOOR + 0.1)
+
+    def across(y, z):
+        return [(*at(x0, y), z), (*at(x1, y), z)]
+
+    def steps(lower, upper, inside):
+        """A face of the flight over its whole width, turned away from the point `inside` it."""
+        p.poly(DARK, across(*lower) + across(*upper)[::-1], away_from=Vector((*at((x0 + x1) / 2, inside[0]), inside[1])))
+    for k in range(n):                                                       # a riser and the tread it leads down to
+        z = FLOOR - rise * k
+        if k:                                                                # the first one is the wall of the house
+            steps((spot(k), z), (spot(k), z - rise), (spot(k) - way, z - 0.5))
+        if k < n - 1:
+            steps((spot(k), z - rise), (spot(k + 1), z - rise), (spot(k), z - 1.0))
+    steps((spot(0), FLOOR - 0.3), (spot(n * (1 - 0.3 / FLOOR)), 0.0), (spot(n / 2), FLOOR / 2 + 1.0))
     for x in (x0, x1):
-        for up, tall in ((-0.42, 0.34), (0.95, 0.1)):
-            line = [(spot(0), FLOOR + up), (spot(n), up), (spot(n), up + tall), (spot(0), FLOOR + up + tall)]
-            if up < 0:
-                line[1:3] = [(spot(n), 0.0), (spot(n), 0.12)]
-            lib.skin(p, FRAME if up < 0 else BLACK, [[(*at(x + d, y), z) for y, z in line] for d in (-0.05, 0.05)])
-        for k in range(0, n + 1, 2):
+        board = [(spot(0), FLOOR - 0.42), (spot(n * (1 - 0.42 / FLOOR)), 0.0), (spot(n), 0.0), (spot(n), 0.04), (spot(0), FLOOR + 0.04)]
+        rail = [(spot(0), FLOOR + 0.95), (spot(n), 0.95), (spot(n), 1.05), (spot(0), FLOOR + 1.05)]
+        for colour, line in ((FRAME, board), (BLACK, rail)):
+            lib.skin(p, colour, [[(*at(x + d, y), z) for y, z in line] for d in (-0.05, 0.05)])
+        for k in range(0, n + 1, 6):
             y, z = spot(k) - way * 0.04, FLOOR - rise * k
             beam(p, BLACK, at, (x, y, max(0.0, z - 0.2)), (x, y, z + 1.0), 0.03)
-        for k in (4, 9, n):                                                  # posts for the roof, the lowest down to the sidewalk
-            y, z = spot(k) - way * 0.1, FLOOR - rise * k
+        for k in (12, 27, n):                                                # posts for the roof, the lowest down to the sidewalk
+            y = spot(k) - way * 0.1
             beam(p, FRAME, at, (x, y, 0.0), (x, y, under(y) + 0.05), 0.06)
-    roof = [(spot(0) + way * 0.2, FLOOR + 2.55), (spot(n) + way * 0.3, 2.45), (spot(n) + way * 0.3, 2.57), (spot(0) + way * 0.2, FLOOR + 2.67)]
+    roof = [(spot(0) - way * 0.02, FLOOR + 2.55), (spot(n) + way * 0.3, 2.45), (spot(n) + way * 0.3, 2.57), (spot(0) - way * 0.02, FLOOR + 2.67)]
     lib.skin(p, GREEN, [[(*at(x, y), z) for y, z in roof] for x in (x0 - 0.2, x1 + 0.2)])
     sign = sorted((spot(n) + way * 0.3, spot(n) + way * 0.38))
     box(p, "label_blue", at, (x0 - 0.1, sign[0], 2.3), (x1 + 0.1, sign[1], 2.75))
@@ -390,7 +400,7 @@ def ring(y, narrow=1.0):
 
 def truck(p, y):
     """A four-wheeled truck: frames outside the wheels, a beam across."""
-    lib.block(p, DARK, (-0.9, y - 0.3, 0.35), (0.9, y + 0.3, 0.98))
+    lib.block(p, DARK, (-0.94, y - 0.3, 0.35), (0.94, y + 0.3, 0.98))
     for side in SIDES:
         x = sorted((side * 0.92, side * 1.08))
         lib.block(p, DARK, (x[0], y - 1.45, 0.32), (x[1], y + 1.45, 0.6))

@@ -42,7 +42,7 @@ Width x depth x height, as built.
 | GR_ElevatedTrackFar_01 | Elevated railway, straight, distant | 14.6 x 12.0 x 7.3 | 336 | the same outline in plain bars: closed deck with flat ties, no concrete feet |
 | GR_ElevatedCrossing_01 | Elevated railway over a crossing | 14.7 x 36.0 x 7.6 | 3,396 | two pairs of columns near the ends, a 2.8 m deep girder outside each walk, floor beams between them |
 | GR_ElevatedCorner_01 | Elevated railway, corner | 33.7 x 33.7 x 7.3 | 4,576 | a pair of columns near each end, a 30 m girder across the crossing in the middle, everything else bent in eight lengths |
-| GR_ElevatedStation_01 | Elevated railway station | 24.1 x 36.0 x 12.3 | 7,468 | two platforms with yellow edge, two canopies each, benches, name boards, railings; a house on legs each side with a stair each way |
+| GR_ElevatedStation_01 | Elevated railway station | 24.1 x 36.0 x 12.3 | 7,492 | two platforms with yellow edge, two canopies each, benches, name boards, railings; a house on legs each side with a stair each way |
 | GV_ElevatedCar_01 | Elevated train car with cab | 2.9 x 15.0 x 3.8 | 964 | body wider at the windows, two pairs of doors a side, cab mask with two windscreens, lit sign and lamps, trucks, couplers, two roof units |
 | GV_ElevatedCar_02 | Elevated train car, middle | 2.9 x 15.0 x 3.8 | 920 | the same with a plain end door instead of the cab |
 

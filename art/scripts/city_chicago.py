@@ -99,7 +99,7 @@ def terracotta_office():
 
 @piece("RoundTower")
 def round_tower():
-    """One of a pair of round river towers: nineteen open floors of parking on a ramp, thirty-six of flats with sixteen rounded balconies each, a drum on top."""
+    """One of a pair of round river towers: nineteen floors of parking on a ramp, drawn as dark bands, thirty-six of flats with sixteen rounded balconies each, a drum on top."""
     p = lib.Prop("GB_RoundTower_01")
     decks, deck, storey, count = 19, 2.9, 3.05, 36
     low = decks * deck + 2.6
@@ -109,7 +109,8 @@ def round_tower():
         for i in range(decks):
             z = deck * (i + k / 24) + 0.9
             z1 = z + deck / 24
-            side.face(BLACK, [(0.0, z, NEAR), (side.wide, z1, NEAR), (side.wide, z1 + 1.75, NEAR), (0.0, z + 1.75, NEAR)])
+            if z1 < low - 2.2:                                               # the last turn runs out under the roof
+                side.face(BLACK, [(0.0, z, NEAR), (side.wide, z1, NEAR), (side.wide, min(z1 + 1.75, low - 1.75), NEAR), (0.0, min(z + 1.75, low - 1.75), NEAR)])
         side.wall(CONCRETE, 0.0, low - 1.6)
     neck = Block(p, [(12.0 * cos(2 * pi * k / 16), 12.0 * sin(2 * pi * k / 16)) for k in range(16)])
     park.lid(ROOF, low - 1.6)
@@ -291,6 +292,19 @@ def clock_tower_office():
     return p
 
 
+def porch_stair(side, along, up, deep):
+    """One open flight of a back porch, between two decks."""
+    a, b = along
+    low, z = up
+    for out in (deep - 0.5, deep - 1.35):                                # the strings of the stair, and its treads
+        lib.skin(side.p, PORCH, [[side.at(u, v, out + d) for u, v in ((a, low), (a + 0.3, low), (b, z), (b - 0.3, z))] for d in (-0.04, 0.04)])
+    n = 7
+    for i in range(n):
+        t = (i + 0.5) / n
+        u, v = a + 0.15 + (b - a - 0.3) * t, low + (z - low) * t
+        side.slab(PORCH, (u - 0.16, u + 0.16), (v - 0.02, v + 0.04), deep - 0.54, deep - 1.31, "lrtbk")
+
+
 def back_porches(side, across, floors, deep=2.4):
     """The grey wooden back porches of a block of flats: a deck at every floor on tall posts, rails, and a stair from each to the next."""
     u0, u1 = across
@@ -299,22 +313,18 @@ def back_porches(side, across, floors, deep=2.4):
         side.box(PORCH, (u - 0.09, u + 0.09), (0.0, top + 2.6), deep, deep - 0.18)
     side.box(PORCH, across, (top + 2.6, top + 2.8), deep + 0.15, 0.0)
     for k, z in enumerate(floors):
-        side.box(PORCH, across, (z - 0.2, z), deep, 0.0)
+        low = floors[k - 1] if k else 0.0
+        a, b = (u0 + 0.5, u0 + 0.5 + (z - low) * 1.05)
+        hole = max(u0 + 0.2, b - 2.1)                                        # the deck is open over the stair's upper half
+        for (c, d), out, back in ((across, deep - 1.4, 0.0), (across, deep, deep - 0.45), ((u0, hole), deep - 0.45, deep - 1.4), ((b, u1), deep - 0.45, deep - 1.4)):
+            side.box(PORCH, (c, d), (z - 0.2, z), out, back)
         for v in (0.45, 0.95):
             side.box(PORCH, across, (z + v, z + v + 0.08), deep - 0.05, deep - 0.13)
             for u in (u0 + 0.06, u1 - 0.06):
                 side.box(PORCH, (u - 0.04, u + 0.04), (z + v, z + v + 0.08), deep - 0.18, 0.0)
         for u, _ in bays(u0, u1, 9, 0.06):
             side.slab(PORCH, (u, u + 0.06), (z, z + 0.95), deep - 0.07, deep - 0.11, "lrk")
-        low = floors[k - 1] if k else 0.0
-        a, b = (u0 + 0.5, u0 + 0.5 + (z - low) * 1.05)
-        for out in (deep - 0.5, deep - 1.35):                                # the strings of the stair, and its treads
-            lib.skin(side.p, PORCH, [[side.at(u, v, out + d) for u, v in ((a, low), (a + 0.3, low), (b, z - 0.2), (b - 0.3, z - 0.2))] for d in (-0.04, 0.04)])
-        n = 7
-        for i in range(n):
-            t = (i + 0.5) / n
-            u, v = a + 0.15 + (b - a - 0.3) * t, low + (z - 0.2 - low) * t
-            side.slab(PORCH, (u - 0.16, u + 0.16), (v - 0.02, v + 0.04), deep - 0.54, deep - 1.31, "lrtbk")
+        porch_stair(side, (a, b), (low, z), deep)
 
 
 @piece("GreystoneFlats")
@@ -372,7 +382,7 @@ def turret_flats():
     right.grid(wall, (ground, top), bays(2.6, right.wide - 0.4, 6, 1.0), rows, span=(0.0, right.wide), bars=SASH)
     cut.wall(wall, ground, top)
     left.wall(wall, 0.0, top)
-    floors = [0.4 + ground - 0.4, ground + storey]
+    floors = [ground, ground + storey]
     back.grid(wall, (0.0, top), [(1.0, 1.9), (3.6, 4.5), (6.3, 7.2)], [(z + 0.05, z + 2.15) for z in floors], 0.12, fill=lambda i, j: WHITE if i == 1 else None)
     back_porches(back, (0.5, 8.0), floors)
     for side, cols in ((front, [(0.7, 1.75), (2.3, 3.35)]), (right, bays(2.6, right.wide - 0.4, 6, 1.0))):
@@ -509,7 +519,7 @@ def grand_theater():
     lib.block(p, "tan_uniform", (-9.0, 6.0, top - 0.8), (9.0, 17.9, top + 6.0))        # the house over the stage
     lib.block(p, TAR, (-9.2, 5.8, top + 6.0), (9.2, 18.0, top + 6.25))
     big_marquee(front)
-    tall_sign(front, "CHICAGO", 3.4, (8.0, 22.5))
+    tall_sign(front, "STAGE", 3.4, (8.0, 22.5))
     return p
 
 
@@ -518,7 +528,7 @@ def arch_window(side, u, v, half, tall):
     spring = v + tall - half
     def arc(r, out, n=12):
         return [(u + r * cos(pi * k / n), spring + r * sin(pi * k / n), out) for k in range(n + 1)]
-    side.face("gold", [(u + half + 0.5, v - 0.4, 0.12), *arc(half + 0.5, 0.12), (u - half - 0.5, v - 0.4, 0.12)][::1])
+    side.face("gold", [(u + half + 0.5, v - 0.4, 0.12), *arc(half + 0.5, 0.12), (u - half - 0.5, v - 0.4, 0.12)])
     side.face(WHITE, [(u + half, v, 0.16), *arc(half, 0.16), (u - half, v, 0.16)])
     for a, b in bays(u - half, u + half, 5, half * 0.4 - 0.25):
         for low, high in ((v + 0.2, v + 1.6), (v + 1.8, spring - 0.1)):

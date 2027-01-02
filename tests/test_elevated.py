@@ -24,13 +24,34 @@ TRACK, FAR, CROSSING = "GR_ElevatedTrack_01", "GR_ElevatedTrackFar_01", "GR_Elev
 CORNER, STATION, CAB, MIDDLE = "GR_ElevatedCorner_01", "GR_ElevatedStation_01", "GV_ElevatedCar_01", "GV_ElevatedCar_02"
 LENGTHS = {TRACK: 12.0, FAR: 12.0, CROSSING: 36.0, STATION: 36.0}
 MOST = {TRACK: 1250, FAR: 340, CROSSING: 3500, CORNER: 4600, STATION: 7500, CAB: 1000, MIDDLE: 1000}
-RAIL, CLEAR, COLUMN, CENTRE, EDGE, FLOOR = 6.6, 4.6, 7.0, 2.1, 3.62, 7.65              # the sizes agreed with the game that runs the trains
+RAIL, CLEAR, COLUMN, CENTRE, EDGE, FLOOR = 6.6, 4.6, 7.0, 2.1, 3.62, 7.65
+RADIUS, PIVOT = 22.0, 5.13              # the sizes agreed with the game that runs the trains
 VIEWS = [(0.3 + 0.785 * k, 0.12 if k % 2 else 0.6) for k in range(8)]
 BACKS, MARK = 0.0015, 0.07
 
 
 def points(tris):
     return {tuple(round(c, 3) for c in p) for _, tri in tris for p in tri}
+
+
+def clipped(tri, low, high):
+    """What is left of a triangle inside a box: its corners there, and the points where its edges pass through the sides."""
+    poly = list(tri)
+    for axis in range(3):
+        for limit, sign in ((low[axis], 1), (high[axis], -1)):
+            out = []
+            for a, b in zip(poly, poly[1:] + poly[:1]):
+                da, db = sign * (a[axis] - limit), sign * (b[axis] - limit)
+                if da > 0:
+                    out.append(a)
+                if da * db < 0:
+                    out.append(tuple(p + (q - p) * da / (da - db) for p, q in zip(a, b)))
+            poly = out
+    return poly
+
+
+def inside(tris, low, high):
+    return [tuple(round(c, 2) for c in p) for _, tri in tris for p in clipped(tri, low, high)]
 
 
 class Elevated(unittest.TestCase):
@@ -82,8 +103,7 @@ class Elevated(unittest.TestCase):
         """Between the columns nothing hangs lower than CLEAR, but for the knees beside the columns."""
         for aid in (TRACK, FAR, CROSSING, STATION):
             with self.subTest(aid):
-                low = [p for p in self.points[aid] if p[1] < CLEAR - 0.001 and abs(p[0]) < COLUMN - 1.51]
-                self.assertFalse(low)
+                self.assertFalse(inside(self.tris[aid], (1.51 - COLUMN, 0.0, -20.0), (COLUMN - 1.51, CLEAR - 0.001, 20.0)))
                 legs = {round(abs(p[0]), 1) for p in self.points[aid] if 0.5 < p[1] < 3.0 and abs(p[0]) < 10.0}
                 self.assertTrue(all(abs(x - COLUMN) < 0.36 for x in legs), legs)
 
@@ -110,18 +130,25 @@ class Elevated(unittest.TestCase):
             self.assertLess(CENTRE + low, EDGE)
             self.assertAlmostEqual(min(y for _, y, _ in self.points[car]), 0.0, delta=0.02)
             self.assertAlmostEqual(self.assets[car]["size"][2], 15.0, delta=0.01)
-            for aid in (TRACK, FAR, CROSSING, STATION):
-                inside = [p for p in self.points[aid] if p[1] > RAIL + 0.1 and abs(p[0]) < CENTRE + 1.42]
-                self.assertFalse(inside, aid)
+            for aid, long in LENGTHS.items():
+                self.assertFalse(inside(self.tris[aid], (-CENTRE - half, RAIL + 0.1, -long), (CENTRE + half, RAIL + 3.8, long)), aid)
+        self.assertAlmostEqual(min(x for x, y, _ in self.points[STATION] if x > 0 and y == FLOOR), EDGE, delta=0.002)
+
+    def test_there_is_room_under_the_corner(self):
+        """Under the corner both streets and the whole crossing between their columns are free."""
+        for low, high in (((-5.2, 15.0), (5.2, 30.0)), ((15.0, -5.2), (30.0, 5.2)), ((-9.0, -9.0), (9.0, 9.0))):
+            self.assertFalse(inside(self.tris[CORNER], (low[0], 0.0, low[1]), (high[0], CLEAR - 0.001, high[1])))
 
     def test_the_cars_overhang_fits_the_corner(self):
-        """On the 22 m curve a car's middle swings in and its ends swing out; the walk's rail stays clear of both."""
-        pivot, half, wide = 5.13, 7.3, 1.42
-        inner, outer = 22.0 - CENTRE, 22.0 + CENTRE
-        swing_in = inner - (inner ** 2 - pivot ** 2) ** 0.5 + wide
-        axis = (outer ** 2 - pivot ** 2) ** 0.5
-        swing_out = hypot(axis + wide * 0.9, half) - outer
-        self.assertLess(CENTRE + max(swing_in, swing_out), 4.45)
+        """On the curve a car's middle swings in and its ends swing out; what stands beside the tracks is clear of both, and so is the other train."""
+        half = max(abs(x) for x, _, _ in self.points[CAB])
+        long = max(abs(z) for x, _, z in self.points[CAB] if abs(x) > 1.2)
+        inner, outer = ((radius ** 2 - PIVOT ** 2) ** 0.5 for radius in (RADIUS - CENTRE, RADIUS + CENTRE))
+        least, most = inner - half, hypot(outer + half, long)
+        self.assertLess(hypot(inner + half, long), outer - half)
+        beside = [hypot(x - RADIUS, z - RADIUS) for x, y, z in self.points[CORNER] if y > RAIL + 0.1]
+        self.assertTrue(beside)
+        self.assertFalse([r for r in beside if least - 0.05 < r < most + 0.05], (least, most))
 
     def test_windows_are_upright_rectangles(self):
         for aid in (STATION, CAB, MIDDLE):
