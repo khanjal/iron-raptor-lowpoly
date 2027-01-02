@@ -71,6 +71,13 @@ def turned(m, clip, bone, key):
     return (degrees(b - a) + 180.0) % 360.0 - 180.0
 
 
+def rim_crossed(posed, i, shell, faces):
+    """The edges of part i that go through one of these faces of the shell."""
+    low, high = posed.boxes[i]
+    close = [f for f in faces if glbrig.within(posed.triangle(shell, f), low, high)]
+    return [e for e in range(len(posed.parts[i].edges)) if any(posed.crosses(i, e, shell, f) for f in close)]
+
+
 def inside(posed, i, point):
     hits = (glbrig.hit(point, glbrig.RAY, posed.triangle(i, f)) for f in range(len(posed.parts[i].faces)))
     return sum(1 for t in hits if t is not None and t > 0.0) % 2 == 1
@@ -226,7 +233,7 @@ class CompanionPets(unittest.TestCase):
                 for i, part in enumerate(m.parts):
                     bone = m.names[part.bone]
                     if bone in ("Head", "Neck1") or bone.startswith(("Front", "Hind")):
-                        through = [e for e in range(len(part.edges)) if any(posed.crosses(i, e, shell, f) for f in rim)]
+                        through = rim_crossed(posed, i, shell, rim)
                         with self.subTest(f"{clip} {key} {bone}"):
                             self.assertEqual(through, [])
                             if bone == "Head":
