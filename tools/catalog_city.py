@@ -44,6 +44,8 @@ SKY = {
     "GB_RoofMast_01": _roof("Rooftop antenna mast", "mast", "antenna dish radio aerial"),
     "GB_TowerCrane_01": {"name": "Tower crane", "type": "building/site/tower-crane", "tags": "new city skyline construction crane yellow lifting", "group": None},
     "NT_StreetTreeFar_01": {"name": "Street tree, distant", "type": "nature/trees/street-tree", "tags": "new distant lod city park tree green plane", "group": None},
+    "NT_PalmFar_01": {"name": "Fan palm, distant", "type": "nature/trees/palm", "tags": "new distant lod city street desert tree green tropical", "group": "palm-far"},
+    "NT_PalmFar_02": {"name": "Date palm, distant", "type": "nature/trees/palm", "tags": "new distant lod city street desert tree green tropical", "group": "palm-far"},
 }
 PIGEON = {"GN_Pigeon_01": {"name": "Pigeon", "type": "animals/bird/pigeon", "tags": "city street bird dove gray animal", "group": None}}
 ASSETS_CITY = {**FAR, **SKY, **PIGEON}
