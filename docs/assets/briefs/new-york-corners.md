@@ -1,6 +1,6 @@
 # New York at its real corners
 
-Eighteen buildings that each follow one real building in outline and size, so that someone who lives there can tell the corner from a window across the street. The owner asked for city layouts that people who live there recognise, with the right building at each spot. Scripts: `art/scripts/ny_squares.py`, `art/scripts/ny_park_midtown.py`, with the walls of `facade_kit.py` and the towers' parts of `landmark_kit.py`. Catalog: `tools/catalog_buildings.py` (`NEW_YORK_SQUARES`, `NEW_YORK_PARK`). Checks: `tests/test_city_buildings.py`. They keep the rules of `city-buildings.md`: no inside, one mesh, a pane is one rectangle in `curtain_dark`, no window on a roof, up to 3,500 triangles.
+Eighteen buildings for real corners, so that someone who lives there can tell the corner from a window across the street. Fifteen each follow one real building in outline and size; three are our own designs for the place of a building whose owner protects its look. The owner asked for city layouts that people who live there recognise, with the right building at each spot. Scripts: `art/scripts/ny_squares.py`, `art/scripts/ny_park_midtown.py`, with the walls of `facade_kit.py` and the towers' parts of `landmark_kit.py`. Catalog: `tools/catalog_buildings.py` (`NEW_YORK_SQUARES`, `NEW_YORK_PARK`). Checks: `tests/test_city_buildings.py`. They keep the rules of `city-buildings.md`: no inside, one mesh, a pane is one rectangle in `curtain_dark`, no window on a roof, up to 3,500 triangles.
 
 ## Which building, and which way it looks
 
@@ -12,7 +12,7 @@ Front is +Z in the GLB; "left" is the viewer's left when looking at the front.
 | GB_GlobeTower_01 | 1501 Broadway (Paramount Building) | Broadway (east) | 62.0 x 67.0 x 139.0 | 2,529 |
 | GB_AtriumHotel_01 | New York Marriott Marquis | Broadway (east) | 63.9 x 133.8 x 174.9 | 2,484 |
 | GB_ProwTower_01 | 1540 Broadway | Broadway (west); the green part is on the left | 55.5 x 57.8 x 223.0 | 2,051 |
-| GB_FlatironOffice_01 | Flatiron Building | 23rd Street (north), the point; Fifth Avenue is the right-hand side, Broadway the left | 31.3 x 60.7 x 89.0 | 2,564 |
+| GB_FlatironOffice_01 | own design, for the place of the Flatiron Building | 23rd Street (north), the point; Fifth Avenue is the right-hand side, Broadway the left | 28.8 x 59.7 x 89.0 | 2,558 |
 | GB_MarbleClockTower_01 | Metropolitan Life tower, 1 Madison Avenue | Madison Avenue (west) | 25.5 x 28.5 x 213.0 | 2,420 |
 | GB_SteppedBlock_01 | Metropolitan Life North Building, 11 Madison Avenue | Madison Avenue (west) | 60.6 x 130.6 x 141.0 | 2,022 |
 | GB_WideAvenueBlock_01 | 200 Fifth Avenue | Fifth Avenue (east) | 63.6 x 63.6 x 69.7 | 2,670 |
@@ -23,8 +23,8 @@ Front is +Z in the GLB; "left" is the viewer's left when looking at the front.
 | GB_TwinGlassTowers_01 | Deutsche Bank Center, Columbus Circle | the circle (east) | 144.5 x 92.5 x 229.0 | 3,387 |
 | GB_WhiteSteppedTower_01 | 120 Wall Street | South Street and the river (east) | 41.8 x 52.8 x 125.4 | 3,030 |
 | GB_CountingHouses_01 | Schermerhorn Row | Fulton Street (north) | 41.6 x 15.8 x 20.6 | 1,524 |
-| GB_ArtDecoGiant_01 | Empire State Building | 34th Street (north), the long side; Fifth Avenue is the left-hand end | 130.0 x 57.8 x 443.2 | 3,462 |
-| GB_ArtDecoSpire_01 | Chrysler Building | Lexington Avenue (west) | 61.8 x 57.2 x 319.0 | 3,486 |
+| GB_ArtDecoGiant_01 | own design, for the place of the Empire State Building | 34th Street (north), the long side; Fifth Avenue is the left-hand end | 130.0 x 57.8 x 372.0 | 3,158 |
+| GB_ArtDecoSpire_01 | own design, for the place of the Chrysler Building | Lexington Avenue (west) | 61.8 x 57.2 x 305.0 | 3,052 |
 | GB_FacetedTower_01 | Bank of America Tower | 42nd Street (south) | 74.5 x 60.9 x 365.8 | 2,152 |
 
 The box is the built model with ledges, doors and signs, so up to a metre or two more than the plan, and four with the marquee of `GB_GlobeTower_01`.
@@ -58,9 +58,17 @@ Kept: outline, steps, what stands on the roof, rhythm of the windows, the one or
 
 Found in January 2027; not legal advice. In the United States the copyright in a building does not reach pictures of one that can be seen from a public place (17 U.S.C. 120), and the older ones have none. Trademarks are another matter:
 
-- **Empire State Building** (`GB_ArtDecoGiant_01`): a law firm's account says its owner holds 42 registered trademarks, 17 of them for the building's design and silhouette, and opposes others' use (gerbenlaw.com). The owner's site asks for a licence for promotional and advertising use of the name and image (esbnyc.com). Of the eighteen this is the one to ask about before it appears in anything sold or advertised.
-- **Chrysler Building** (`GB_ArtDecoSpire_01`): its former owner filed the name for real estate services, and an image mark for cosmetics in 1998 (trademark.justia.com). Whether they are still in force was not checked.
-- **Flatiron Building** (`GB_FlatironOffice_01`): two companies tried to register its image in 1999 (en.wikipedia.org).
-- The others: nothing found in this search, which is not proof that there is nothing.
+The owner of the game these were asked for set the rule: a building may resemble a real one, but the details it is known by are changed and nothing is an exact copy of a protected landmark. So, in January 2027, these were redrawn, in New York and among the Chicago towers of `city-buildings.md`:
+
+| Real building | What was found | Ours, and what is different |
+|---|---|---|
+| Empire State Building | its owner is said to hold 42 registered trademarks, 17 for design and silhouette, and opposes others' use (gerbenlaw.com) | `GB_ArtDecoGiant_01`: 372 m instead of 443, five steps of other sizes with pinnacles, a round lantern and a copper dome instead of the winged mast and aerial |
+| Chrysler Building | the spire is a registered trademark, No. 1126888 (an article in the Washington University Journal of Law and Policy); left out of a large game in 2020 after talks with its owners failed (goodmans.ca) | `GB_ArtDecoSpire_01`: four pointed gables with zigzags instead of seven arches with triangular windows, no eagles, no striped corners, a short needle, 305 m |
+| Flatiron Building | two companies tried to register its image in 1999 (en.wikipedia.org); a picture agency restricts it (Shutterstock's list of known restrictions) | `GB_FlatironOffice_01`: the lot gives the wedge; two floors fewer, no bays, a low parapet instead of the deep cornice, a round temple at the point |
+| Willis Tower | on the same list | `GB_BundledTower_01`: nine tubes that climb round the middle one like a stair, one aerial, lower |
+| former John Hancock Center | on the same list | `GB_BracedTower_01`: diamonds instead of crosses, one aerial, stepped roof house, other proportions |
+| Marina City | its owners' association claims rights in the image (marinacity.org) | `GB_RoundTower_01`: twelve bays instead of sixteen, fewer parking decks, a flat pavilion instead of the drum |
+
+Left as they are: `GB_ClockTowerOffice_01` follows the Wrigley Building, which is on that list, only freely (a plain oblong plan, other steps and floors, a lantern of our own). For the other fifteen nothing was found, which is not proof that there is nothing. Before any of this is sold, a lawyer should look at the whole list.
 
 Nobody's lighting scheme is copied: the lit parts are plain swatches.

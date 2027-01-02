@@ -64,8 +64,8 @@ NEW_YORK_PARK = (                                                      # the sam
     ("GB_TwinGlassTowers_01", "Twin glass towers on one base", "tower", "columbus-circle 2000s office skyscraper curved", "office_dark", ("Gray", "White")),
     ("GB_WhiteSteppedTower_01", "White stepped office tower", "office", "east-river wall-street 1930s setback wedding-cake skyscraper", "porcelain", ("Cream", "Gray", "Tan")),
     ("GB_CountingHouses_01", "Row of brick counting houses", "office", "seaport 1810s merchants shops row", "brick", ("Brown", "Tan", "Gray")),
-    ("GB_ArtDecoGiant_01", "Giant stone tower with silver mast", "tower", "midtown 1930s art-deco skyscraper tallest observation", "linen", ("White", "Gray", "Tan")),
-    ("GB_ArtDecoSpire_01", "Steel-crowned tower with needle", "tower", "midtown 1930s art-deco skyscraper chrome arches eagles", "enamel_white", ("Cream", "Gray", "Tan")),
+    ("GB_ArtDecoGiant_01", "Giant stone tower with copper dome", "tower", "midtown 1930s art-deco skyscraper tallest observation", "linen", ("White", "Gray", "Tan")),
+    ("GB_ArtDecoSpire_01", "Steel-crowned tower with needle", "tower", "midtown 1930s art-deco skyscraper chrome gables zigzag", "enamel_white", ("Cream", "Gray", "Tan")),
     ("GB_FacetedTower_01", "Faceted glass tower with spire", "tower", "midtown 2000s office skyscraper crystal", "siding_blue", ("Gray", "White", "Dark")),
 )
 SAN_FRANCISCO = (
@@ -89,7 +89,7 @@ CHICAGO = (
     ("GB_TerracottaOffice_01", "White-tiled office tower with bays", "office", "1890s chicago-school skyscraper terracotta bay-window", "enamel_white", ("Cream", "Gray")),
     ("GB_RoundTower_01", "Round river tower over parking", "apartments", "1960s corncob round balconies parking flats skyscraper home", "concrete", ("White", "Tan")),
     ("GB_BundledTower_01", "Black tower of nine tubes", "tower", "1970s tallest office skyscraper antenna setback", "office_dark", ("Gray", "Bronze")),
-    ("GB_BracedTower_01", "Black tower with crossed bracing", "tower", "1960s tapered office skyscraper antenna bracing", "metal_dark", ("Gray", "Bronze")),
+    ("GB_BracedTower_01", "Black tower with diamond bracing", "tower", "1960s tapered office skyscraper antenna bracing", "metal_dark", ("Gray", "Bronze")),
     ("GB_ClockTowerOffice_01", "White office building with clock tower", "office", "1920s terracotta clock river skyscraper", "enamel_white", ("Cream", "Gray")),
     ("GB_GreystoneFlats_01", "Greystone of three flats", "apartments", "three-flat stoop bay-window back-porch home", "stucco", ("Gray", "Cream")),
     ("GB_TurretFlats_01", "Corner flats with turret and shop", "apartments", "store turret back-porch brick home", "brick", ("Brown", "Tan", "Gray")),

@@ -16756,11 +16756,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 4896,
+   "triangles": 3616,
    "size": [
-    38.688,
-    179.3,
-    38.688
+    38.502,
+    158.9,
+    38.502
    ],
    "glb": "models/GB_RoundTower_01.glb",
    "thumb": "thumbs/GB_RoundTower_01.png",
@@ -17249,7 +17249,7 @@
   },
   {
    "id": "GB_BracedTower_01",
-   "name": "Black tower with crossed bracing",
+   "name": "Black tower with diamond bracing",
    "type": "building/chicago/tower",
    "tags": [
     "1960s",
@@ -17272,11 +17272,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 2478,
+   "triangles": 2506,
    "size": [
-    82.062,
-    456.7,
-    51.568
+    75.263,
+    402.7,
+    51.269
    ],
    "glb": "models/GB_BracedTower_01.glb",
    "thumb": "thumbs/GB_BracedTower_01.png",
@@ -17342,10 +17342,10 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 3944,
+   "triangles": 3414,
    "size": [
     69.2,
-    524.57,
+    484.21,
     69.2
    ],
    "glb": "models/GB_BundledTower_01.glb",
@@ -42606,11 +42606,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 2564,
+   "triangles": 2558,
    "size": [
-    31.267,
+    28.758,
     89.0,
-    60.7
+    59.7
    ],
    "glb": "models/GB_FlatironOffice_01.glb",
    "thumb": "thumbs/GB_FlatironOffice_01.png",
@@ -43123,7 +43123,7 @@
   },
   {
    "id": "GB_ArtDecoGiant_01",
-   "name": "Giant stone tower with silver mast",
+   "name": "Giant stone tower with copper dome",
    "type": "building/new-york/tower",
    "tags": [
     "1930s",
@@ -43148,10 +43148,10 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 3462,
+   "triangles": 3158,
    "size": [
     130.0,
-    443.2,
+    372.0,
     57.8
    ],
    "glb": "models/GB_ArtDecoGiant_01.glb",
@@ -43206,15 +43206,14 @@
    "type": "building/new-york/tower",
    "tags": [
     "1930s",
-    "arches",
     "art-deco",
     "as-built",
     "building",
     "chrome",
     "city",
     "cream",
-    "eagles",
     "exterior",
+    "gables",
     "gray",
     "grey",
     "landmark",
@@ -43224,14 +43223,15 @@
     "shell",
     "skyscraper",
     "tan",
-    "usa"
+    "usa",
+    "zigzag"
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 3486,
+   "triangles": 3052,
    "size": [
     61.8,
-    319.0,
+    305.0,
     57.25
    ],
    "glb": "models/GB_ArtDecoSpire_01.glb",

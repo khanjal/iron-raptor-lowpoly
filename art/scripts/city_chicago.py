@@ -1,8 +1,8 @@
-"""Buildings that make a city read as Chicago, as shells: early skyscrapers, three towers after real ones, a theater, and the streets of flats.
+"""Buildings that make a city read as Chicago, as shells: early skyscrapers, three towers that stand for real ones, a theater, and the streets of flats.
 
 Run:  blender --python art/scripts/city_chicago.py
 Sizes and parts are in docs/assets/briefs/city-buildings.md; how a wall is made is in facade_kit.py. The round, the stepped black and the braced tower
-follow real buildings of the city; the rest are its common kinds. The elevated railway for these streets is in elevated.py.
+stand for real buildings of the city, with outlines and details of their own; the rest are its common kinds. The elevated railway for these streets is in elevated.py.
 """
 
 import sys
@@ -110,9 +110,9 @@ def terracotta_office():
 
 @piece("RoundTower")
 def round_tower():
-    """One of a pair of round river towers: nineteen floors of parking on a ramp, drawn as dark bands, thirty-six of flats with sixteen rounded balconies each, a drum on top."""
+    """One of a pair of round river towers: fourteen floors of parking on a ramp, drawn as dark bands, thirty-six of flats with twelve rounded balconies each, a round pavilion on top."""
     p = lib.Prop("GB_RoundTower_01")
-    decks, deck, storey, count = 19, 2.9, 3.05, 36
+    decks, deck, storey, count = 14, 2.9, 3.05, 36
     low = decks * deck + 2.6
     top = low + storey * count
     park = Block(p, [(17.4 * cos(2 * pi * k / 24), 17.4 * sin(2 * pi * k / 24)) for k in range(24)])
@@ -132,9 +132,9 @@ def round_tower():
     for side in neck.sides:
         side.wall(SLATE, low - 1.6, low)
     points = []
-    for k in range(16):
-        a = 2 * pi * k / 16 - pi / 2
-        for turn, reach in ((-radians(11.25), 16.3), (-radians(5.7), 19.4), (radians(5.7), 19.4)):
+    for k in range(12):
+        a = 2 * pi * k / 12 - pi / 2
+        for turn, reach in ((-radians(15.0), 15.8), (-radians(8.0), 19.4), (radians(8.0), 19.4)):
             points.append((reach * cos(a + turn), reach * sin(a + turn)))
     body = Block(p, points)
     body.lid(CONCRETE, low, up=False)
@@ -143,21 +143,18 @@ def round_tower():
         for k in range(count):
             side.pane((0.2, side.wide - 0.2), (low + storey * k + 1.1, low + storey * (k + 1) - 0.12), NEAR)
     body.lid(ROOF, top + 1.0)
-    lib.lathe(p, CONCRETE, [(top + 0.9, 5.2), (top + 11.0, 5.2)], n=16)
-    for k in range(8):
-        a = 2 * pi * k / 8
-        lib.rod(p, DARK, (5.25 * cos(a), 5.25 * sin(a), top + 1.0), (5.25 * cos(a), 5.25 * sin(a), top + 11.0), 0.2, n=4)
-    lib.lathe(p, DARK, [(top + 11.0, 5.5), (top + 11.8, 5.5)], n=16)
+    lib.lathe(p, SLATE, [(top + 0.9, 8.4), (top + 5.0, 8.4)], n=12)
+    lib.lathe(p, CONCRETE, [(top + 4.9, 10.6), (top + 5.9, 10.6)], n=12)
     return p
 
 
 TUBE, FLOOR = 22.9, 4.09
-TUBES = ((50, 90, 66), (108, 108, 90), (66, 90, 50))                         # how many floors each of the nine tubes goes up, row by row from the back
+TUBES = ((52, 62, 72), (42, 104, 82), (32, 96, 90))                          # how many floors each of the nine tubes goes up, row by row from the back
 
 
 @piece("BundledTower")
 def bundled_tower():
-    """A black office tower of nine square tubes side by side that stop at different heights, with dark plant floors and two white aerials."""
+    """A black office tower of nine square tubes side by side that climb round the middle one like a stair, with dark plant floors and one white aerial."""
     p = lib.Prop("GB_BundledTower_01")
     wall = "office_dark"
 
@@ -171,17 +168,16 @@ def bundled_tower():
                 if beside < top:
                     tube_face(side, wall, beside, top)
             tube.lid(TAR, top)
-    for j in (0, 1):
-        x, y, top = (j - 1) * TUBE, 0.0, 108 * FLOOR
-        lib.lathe(p, WHITE, [(top, 2.2), (top + 12.0, 2.0), (top + 12.5, 1.1), (top + 48.0, 0.9), (top + 49.0, 0.45), (top + 82.0, 0.25)], centre=(x, y), n=8)
-        p.box("glow_red", (x, y, top + 82.4), (0.9, 0.9, 0.9))
+    top = TUBES[1][1] * FLOOR
+    lib.lathe(p, WHITE, [(top, 3.2), (top + 9.0, 2.8), (top + 9.5, 1.2), (top + 34.0, 0.9), (top + 35.0, 0.45), (top + 58.0, 0.25)], n=8)
+    p.box("glow_red", (0.0, 0.0, top + 58.4), (0.9, 0.9, 0.9))
     return p
 
 
 def tube_face(side, wall, low, top):
     """One side of a tube from the roof beside it up: a dark wall with a band of glass for every two floors, and black plant floors."""
     side.wall(wall, low, top)
-    plant = [k * FLOOR for k in (29, 65, 89, 105)]
+    plant = [k * FLOOR for k in (23, 47, 71, 101)]
     for u in (0.35, side.wide - 0.35):
         side.slab(BLACK, (u - 0.35, u + 0.35), (low, top), 0.25, 0.0, "lr")
     for k in range(round(low / FLOOR / 2), round(top / FLOOR / 2)):
@@ -193,24 +189,24 @@ def tube_face(side, wall, low, top):
             side.pane((a, b), (z + 1.5, z + 2 * FLOOR - 0.2), 2 * FAR)
 
 
-BASE, CROWN, TALL = (80.8, 50.3), (48.8, 30.5), 344.0
+BASE, CROWN, TALL = (74.0, 50.0), (46.0, 34.0), 318.0
 
 
 def braces(p, steel, spot, lobby):
-    """The braces on one face of the braced tower: five and a half crosses, a bar under each, and the corner post."""
-    high = (TALL - lobby - 8.0) / 5.5
-    for k in range(6):
+    """The braces on one face of the braced tower: four tall diamonds, a bar between them, and the corner post."""
+    high = (TALL - lobby - 8.0) / 4
+    for k in range(4):
         a = lobby + high * k
-        part = min(1.0, (TALL - 8.0 - a) / high)
-        for way in (-1, 1):
-            lib.rod(p, steel, spot(way * 0.97, a), spot(way * 0.97 * (1 - 2 * part), a + high * part), 0.55, n=4)
+        for way in (-0.97, 0.97):
+            lib.rod(p, steel, spot(0.0, a), spot(way, a + high / 2), 0.55, n=4)
+            lib.rod(p, steel, spot(way, a + high / 2), spot(0.0, a + high), 0.55, n=4)
         lib.rod(p, steel, spot(-0.99, a), spot(0.99, a), 0.5, n=4)
     lib.rod(p, steel, spot(-1, 0.1, 0.0), spot(-1, TALL, 0.0), 0.9, n=4)
 
 
 @piece("BracedTower")
 def braced_tower():
-    """A black tower that narrows all the way up, its steel braced by big crosses on every face, with two tall aerials."""
+    """A black tower that narrows all the way up, its steel braced by tall diamonds on every face, with one aerial on a stepped roof house."""
     p = lib.Prop("GB_BracedTower_01")
     wall, steel = "metal_dark", BLACK
 
@@ -239,9 +235,9 @@ def braced_tower():
     roof = Block(p, rect(*CROWN))
     roof.lid(TAR, TALL)
     lib.block(p, DARK, (-16.0, -9.0, TALL - 0.1), (16.0, 9.0, TALL + 6.0))
-    for x in (-10.0, 10.0):
-        lib.lathe(p, WHITE, [(TALL + 6.0, 1.8), (TALL + 30.0, 1.5), (TALL + 31.0, 0.8), (TALL + 75.0, 0.5), (TALL + 76.0, 0.3), (TALL + 112.0, 0.2)], centre=(x, 0.0), n=6)
-        p.box("glow_red", (x, 0.0, TALL + 112.3), (0.8, 0.8, 0.8))
+    lib.block(p, DARK, (-8.0, -6.0, TALL + 5.9), (8.0, 6.0, TALL + 13.0))
+    lib.lathe(p, WHITE, [(TALL + 13.0, 2.4), (TALL + 32.0, 1.9), (TALL + 33.0, 0.9), (TALL + 62.0, 0.5), (TALL + 63.0, 0.3), (TALL + 84.0, 0.2)], n=6)
+    p.box("glow_red", (0.0, 0.0, TALL + 84.3), (0.8, 0.8, 0.8))
     return p
 
 
