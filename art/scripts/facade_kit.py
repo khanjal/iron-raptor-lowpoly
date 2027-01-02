@@ -277,14 +277,16 @@ def brackets(side, colour, n, z, tall, out, wide=0.16, span=None, edges="lrb"):
         side.slab(colour, (a, b), (z, z + tall), out, 0.0, edges)
 
 
-def gable_roof(p, colour, size, z, rise, over=0.4, along="y", thick=0.16, wall=None, centre=(0.0, 0.0)):
-    """A pitched roof on a body w by d: two slabs over the eaves, the ridge along `along`, and the gable ends in `wall`."""
+def gable_roof(p, colour, size, z, rise, over=0.4, along="y", thick=0.16, wall=None, centre=(0.0, 0.0), ends=None):
+    """A pitched roof on a body w by d: two slabs over the eaves, the ridge along `along`, and the gable ends in `wall`.
+
+    `ends` is how far it hangs over the gables, where that is not as far as over the eaves: nothing between party walls."""
     w, d = size if along == "y" else size[::-1]
     cx, cy = centre
 
     def place(u, v, h):
         return Vector((cx + u, cy + v, h)) if along == "y" else Vector((cx - v, cy + u, h))
-    half, far = w / 2, d / 2 + over
+    half, far = w / 2, d / 2 + (over if ends is None else ends)
     drop = rise * over / half
     for s in (-1, 1):
         inner = [(s * (half + over), z - drop), (0.0, z + rise), (0.0, z + rise + thick), (s * (half + over), z - drop + thick)]

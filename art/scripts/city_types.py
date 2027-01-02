@@ -478,6 +478,8 @@ def casino_tri_tower():
         elif wide > 10.0:
             side.wall(wall, low, top)
             side.grid(trim, (low, top), [(5.9, 9.1)], storeys(low, count // 2, storey * 2, 0.5, 4.6), 0.1, span=(5.0, 10.0), out=0.3)
+            for u, a, b in ((5.0, 0.0, 0.3), (10.0, 0.3, 0.0)):              # its two cheeks
+                side.face(trim, [(u, low, a), (u, low, b), (u, top, b), (u, top, a)])
         else:
             side.wall(wall, low, top)
         side.wall(GOLD, top, top + 4.5)

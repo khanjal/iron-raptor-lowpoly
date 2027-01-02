@@ -594,7 +594,7 @@ def house_colonial():
     cols = bays(0.4, 11.2, 5, 0.95)
     p, body = house("GB_HouseColonialFar_01", "siding_yellow", (11.6, 8.6), 5.9, 3.1, [cols[0], cols[1], cols[3], cols[4]], rows=((1.05, 2.5), (3.85, 5.3)), door=(5.8, "book_red"))
     front = body.sides[0]
-    front.quad(PANE, (5.35, 6.25), (3.85, 5.3), 0.04)
+    front.pane((5.35, 6.25), (3.85, 5.3), 0.04, SASH)
     front.frames(WHITE, [(5.35, 6.25)], (3.85, 5.3), 0.1, 0.07)
     front.gable(WHITE, (4.85, 6.75), 2.8, 0.55, 0.5, 0.0)
     for u in (5.0, 6.6):

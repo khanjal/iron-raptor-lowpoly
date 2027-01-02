@@ -24,7 +24,7 @@ GLASS = SWATCHES.index(catalog.GLASS)
 FAR = ("city", "new-york", "san-francisco", "tokyo", "london", "paris")        # seen from across a street or further
 MOST_FAR, MOST_NEAR = 3500, 5000
 NEAR = {"GB_HaussmannCorner_01"}                                                # has café tables in front of it
-LEANS = {"GB_LondonGlassTower_01": 0.12}                                        # the tower whose front leans back: up to 7 degrees
+LEANS = {"GB_LondonGlassTower_01": 0.12}                                        # the tower whose front leans back: about 6 degrees
 NO_WINDOWS = {"GB_StripSign_01"}
 VIEWS = [(0.3 + 0.785 * k, 0.12 if k % 2 else 0.6) for k in range(8)]                # radians round from the front, and up
 BACKS = 0.0015                                                                  # share of a picture that may be the back of a face: single samples on an edge
@@ -128,7 +128,7 @@ class CityBuildings(unittest.TestCase):
         """From eight sides, level and from above, every surface seen is the front of a face: no holes, and nothing with its back left off."""
         def check(aid, tris):
             solid = [tri for _, tri in tris]
-            step = max(self.assets[aid]["size"]) / 110
+            step = min(max(self.assets[aid]["size"]) / 110, 0.5)          # fine enough for one pane of a tower to count
             for turn, tilt in VIEWS:
                 share, where = holes(solid, turn, tilt, step)
                 self.assertLessEqual(share, BACKS, f"{turn:.1f} round, {tilt} up: {where}")

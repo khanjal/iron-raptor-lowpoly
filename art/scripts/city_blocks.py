@@ -36,7 +36,7 @@ def brownstone():
     front.slab(stone, (0.0, 6.0), (parlor - 0.1, parlor + 0.05), 0.08, 0.0, "tblr")
     front.slab(WOOD, (0.0, 6.0), (11.85, 12.45), 0.16)                       # the cornice: a frieze, brackets and a deep crown
     brackets(front, WOOD, 7, 12.0, 0.5, 0.5, 0.2)
-    front.slab(WOOD, (0.0, 6.0), (12.5, 12.95), 0.7)
+    front.slab(WOOD, (0.0, 6.0), (12.5, 12.95), 0.7, -0.3)
     back.grid(stone, (0.0, top), cols, [(0.6, 2.0), (3.0, 4.9), (6.1, 8.0), (9.2, 11.0)], bars=hung)
     for side in (right, left):
         side.wall(stone, 0.0, top)
@@ -66,9 +66,9 @@ def fire_escape(side, across, floors, out=1.15):
             for off in (0.45, 0.95):
                 side.beam(BLACK, (a, z, off), (b, floors[k + 1], off), 0.05)
     for u in (u0 + 0.35, u0 + 0.8):
-        side.beam(BLACK, (u, floors[0] - 1.9, out - 0.1), (u, floors[0] + 0.8, out - 0.1), 0.035)
+        side.beam(BLACK, (u, floors[0] - 1.4, out - 0.1), (u, floors[0] + 0.8, out - 0.1), 0.035)
     for k in range(4):
-        side.beam(BLACK, (u0 + 0.35, floors[0] - 1.7 + 0.5 * k, out - 0.1), (u0 + 0.8, floors[0] - 1.7 + 0.5 * k, out - 0.1), 0.025)
+        side.beam(BLACK, (u0 + 0.35, floors[0] - 1.25 + 0.5 * k, out - 0.1), (u0 + 0.8, floors[0] - 1.25 + 0.5 * k, out - 0.1), 0.025)
 
 
 @piece("Tenement")
@@ -143,7 +143,7 @@ def prewar_apartments():
     wall, trim, storey = BROWN, STONE, 3.05
     base, top = 7.4, 43.9
     low = storeys(base, 12, storey, 0.85, 1.75)
-    front, _, back, _ = body.sides
+    front = body.sides[0]
     pairs = bays(0.5, 19.5, 4, 2.9)
     for side in body.sides:
         side.grid(trim, (0.0, base), pairs, [(1.0, 3.2), (4.6, 6.5)], 0.3, bars=(WHITE, "post"))
@@ -290,7 +290,7 @@ def glass_flats():
     """A glass apartment tower of today: a pale slab edge at every floor, balconies at the corners, a taller top floor with a frame round the roof."""
     p, body = building("GB_GlassFlats_01", rect(21.0, 20.0, 0.0, 0.6))
     edge, storey, count = WHITE, 3.3, 25
-    front, right, back, left = body.sides
+    front = body.sides[0]
     for side, n in zip(body.sides, (4, 4, 4, 4)):
         side.grid(SLATE, (0.0, 5.2), bays(0.2, side.wide - 0.2, n, side.wide / n - 0.5), [(0.2, 4.6)], 0.4)
         share = side.wide / n
@@ -303,7 +303,7 @@ def glass_flats():
             side.slab(STEEL, (u - 0.1, u + 0.1), (5.2, 5.2 + storey * count), 0.08, -0.05, "lr")
     for k in range(count + 1):
         z = 5.2 + storey * k
-        body.ring(edge, [(-0.05, z - 0.16), (0.35, z - 0.16), (0.35, z + 0.14), (-0.05, z + 0.14)])
+        body.ring(edge, [(-0.05, z - 0.16), (0.35, z - 0.16), (0.35, z + 0.14), (-0.05, z + 0.14), *([(-0.05, z - 0.16)] if k == count else [])])
     for k in range(1, count):
         z = 5.2 + storey * k + 0.16
         front.balcony(edge, (-0.3, 5.0), z, 1.7, 0.95)

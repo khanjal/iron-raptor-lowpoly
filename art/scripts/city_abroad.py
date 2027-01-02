@@ -167,6 +167,9 @@ def mansion_flats():
     return p
 
 
+SHOP_STRIPES = ("pink", NAVY)                                                # no chain's colors
+
+
 @piece("CornerKonbini")
 def corner_konbini():
     """A small concrete block with a bright all-night shop on the ground floor under a striped lit sign, and flats with little balconies above."""
@@ -178,8 +181,8 @@ def corner_konbini():
         side.grid(WHITE, (0.0, 3.9), bays(0.15, side.wide - 0.15, n, side.wide / n - 0.25), [(0.15, 2.75)], 0.2,
                   fill=kit.only((WHITE,), (0, 0)) if side is front else None)      # blind behind the drinks machines
         side.box(WHITE, (0.0, side.wide), (2.9, 3.75), 0.35)
-        for k, paint in enumerate(("trailer_teal", "food_orange", "label_blue")):
-            side.quad(paint, (0.0, side.wide), (3.0 + 0.24 * k, 3.16 + 0.24 * k), 0.38)
+        for k, paint in enumerate(SHOP_STRIPES):
+            side.quad(paint, (0.0, side.wide), (3.0 + 0.3 * k, 3.16 + 0.3 * k), 0.38)
     rows = storeys(3.9, count, storey, 0.15, 2.0)
     front.grid(wall, (3.9, top), bays(0.5, 10.5, 3, 2.2), rows, 0.15, bars=(STEEL, "post"))
     for k in range(count):
@@ -193,8 +196,8 @@ def corner_konbini():
     body.parapet(wall, top - 0.6, 0.6, TAR)
     front.box(DARK, (10.6, 10.8), (0.0, 7.0), 1.2, 1.0)                      # a lit sign on a pole at the corner
     front.box(WHITE, (9.9, 11.5), (5.4, 7.2), 1.3, 0.95)
-    for k, paint in enumerate(("trailer_teal", "food_orange", "label_blue")):
-        front.quad(paint, (9.9, 11.5), (5.6 + 0.5 * k, 5.95 + 0.5 * k), 1.33)
+    for k, paint in enumerate(SHOP_STRIPES):
+        front.quad(paint, (9.9, 11.5), (5.75 + 0.6 * k, 6.1 + 0.6 * k), 1.33)
     for x in (-3.4, -2.0):                                                   # two drinks machines by the door
         p.box(RED if x < -3 else WHITE, (x - 1.5, -5.0, 0.93), (1.0, 0.7, 1.85))
         p.box("glow_cyan", (x - 1.5, -5.36, 1.3), (0.8, 0.04, 0.7))
@@ -255,7 +258,7 @@ def tokyo_office():
         top = low + storey * count
         side.grid(wall, (low, top + 1.0), bays(0.6, side.wide - 0.6, n, side.wide / n - 0.3), storeys(low, count, storey, 1.1, 2.2), 0.3,
                   fill=kit.only("", *[(3, j) for j in range(count)]) if side is body.sides[0] else None)
-    front, right, _, _ = body.sides
+    front = body.sides[0]
     front.slab(DARK, (11.6, 16.4), (low, top + 4.0), 0.5, 0.0, "lrtk")        # the lift shaft shows as a dark strip with lit landings
     for k in range(count):
         front.quad(PANE, (12.3, 15.7), (low + storey * k + 1.1, low + storey * k + 3.3), 0.56)
@@ -414,8 +417,8 @@ def victorian_terrace():
     back.grid(wall, (0.0, top), [(0.6, 1.7), (3.4, 4.5)], [(0.9, 2.3), (3.8, 5.2)], 0.12, bars=SASH)
     for side in (right, left):
         side.wall(wall, 0.0, top)
-    kit.gable_roof(p, TAR, (5.4, 9.0), top, 2.9, 0.25, "x", 0.15, wall, (0.0, 0.8))
-    for x in (-2.65, 2.65):                                                  # party walls up through the slates
+    kit.gable_roof(p, TAR, (5.4, 9.0), top, 2.9, 0.25, "x", 0.15, wall, (0.0, 0.8), -0.06)
+    for x in (-2.57, 2.57):                                                  # party walls up through the slates
         lib.skin(p, wall, [[(x + dx, 0.8 + a, z) for a, z in ((-4.6, 6.0), (-4.6, 6.35), (0.0, 9.4), (4.6, 6.35), (4.6, 6.0))] for dx in (-0.12, 0.12)])
     chimney_stack(p, wall, (1.95, 0.2, 8.0), (2.7, 1.5, 10.6), 4)
     front.box(wall, (0.0, 3.6), (0.0, 0.8), 2.3, 2.1)                        # the front garden wall, its coping and gate posts
@@ -549,7 +552,7 @@ def london_mansion_block():
 
 @piece("LondonGlassTower")
 def london_glass_tower():
-    """A City office tower of today: a glass block whose front leans back as it climbs, a steel brace in big crosses on its sides, a stepped plant top."""
+    """A City office tower of today: a glass block whose front leans back as it climbs, a steel brace in big crosses on its sides, a plant room on top."""
     p = lib.Prop("GB_LondonGlassTower_01")
     steel, band, storey, count = WHITE, "siding_blue", 4.0, 32
     low, wide = 8.0, 30.0
@@ -766,7 +769,7 @@ def old_paris_house():
         side.wall(wall, 0.0, top)
     back.grid(wall, (0.0, top), cols, rows, 0.15, bars=CROSS)
     front.slab(trim, (0.0, 6.2), (top - 0.35, top), 0.2)
-    kit.gable_roof(p, "roof_red", (6.2, 10.0), top, 4.0, 0.25, "x", 0.16, wall, (0.0, 0.4))
+    kit.gable_roof(p, "roof_red", (6.2, 10.0), top, 4.0, 0.25, "x", 0.16, wall, (0.0, 0.4), 0.0)
     kit.dormer(front, wall, 3.1, top + 0.55, (1.5, 1.7), 0.45, 2.2, "roof_red", trim, CROSS, 0.6)
     chimney_stack(p, wall, (2.35, -0.6, top), (3.05, 1.8, top + 6.0), 5)
     chimney_stack(p, wall, (-3.05, 0.4, top), (-2.4, 2.0, top + 5.4), 3)
