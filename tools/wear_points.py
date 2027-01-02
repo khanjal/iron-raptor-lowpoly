@@ -21,6 +21,8 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "art" / "scripts"))
+sys.path.insert(0, str(ROOT / "tools"))
+import catalog_robots
 import worn_forms as forms
 from tests import glbrig
 
@@ -31,10 +33,14 @@ NO_HAT = ("hat", "brow", "ears", "top")               # of a body whose own hat 
 # the bodies, and the points each one has no room for
 BODIES = {"GP_FbiAgentF_01": (), "GP_FbiAgent_01": (), "GP_Mib_01": ("face",), "GP_Worker_01": NO_HAT, "GP_Waitress_01": (), "GP_Deputy_01": (), "GP_FarmerSpouse_01": (),
           "GP_Sheriff_01": NO_HAT, "GP_Farmer_01": NO_HAT, "GP_Grandparent_01": (*NO_HAT, "face")}
+# the robots, and the mesh of each that counts: what stands up from the crown comes off under a hat
+ROBOTS = {name: name for name in catalog_robots.ROBOTS.values()}
 HAT, EAR, EYE = .226, .140, .148              # heights over the chin in the people kit's head (kit_body.py), which every body's head is a scaling of
 HEAD_BONE = .0076                             # and its head bone's height over the chin
 TORSO = ("pelvis", "spine_01", "spine_02", "spine_03", "neck_01", "clavicle_l", "clavicle_r")
 FREE = .05                                     # a hair band's ends are this far over its point
+ROBOT_HAT = .195                               # the hat line of a robot, whose head has no hair: lower, where it is still wide
+LAMP = .012                                    # how far a robot's eye may stand out between the rim of a pair of glasses and its lens
 STRAIGHT = (0.0, 0.0, 0.0, 1.0)
 
 
@@ -137,9 +143,17 @@ class Head:
         self.unit = (eye[1] - bone[1]) / (EYE - HEAD_BONE)
         self.chin, self.eye = eye[1] - EYE * self.unit, eye
 
+    @property
+    def robot(self):
+        return self.body.name.split()[0] in ROBOTS
+
+    @property
+    def hat_line(self):
+        return self.chin + (ROBOT_HAT if self.robot else HAT) * self.unit
+
     def hat(self):
         """The middle of the hair at the hat's line, and the least hat that holds all of it. A tail of hair behind is no part of it."""
-        line = self.chin + HAT * self.unit
+        line = self.hat_line
         over = cut(self.skin, line)
         over = over[over[:, 2] > -.16 * self.unit]
         best = min((forms.head_need([(x, mid - z, y - line) for x, y, z in over]), mid) for mid in np.arange(-.03, .0301, .003))
@@ -147,7 +161,7 @@ class Head:
 
     def brow(self):
         """For what is open at the top (a visor, a wreath): as the hat, but fitted to the head only where it lies, and as far from it in front as behind."""
-        line = self.chin + HAT * self.unit
+        line = self.hat_line
         over = np.concatenate([(ring := cut(self.skin, line + up))[ring[:, 1] < line + up + .001] for up in (0, .015, .030)])
         over = over[over[:, 2] > -.16 * self.unit]
         middle = (over[:, 2].max() + over[:, 2].min()) / 2
@@ -181,9 +195,11 @@ class Head:
         return spot("Head", (0, height, ears[2]), scale)
 
     def face(self):
-        """On the skin between the eyes."""
+        """On the skin between the eyes, or as far forward as a robot's lamps."""
         height = self.eye[1]
         front = ray(self.skin, np.array((0.0, height, 0.0)), (0, 0, 1))
+        if self.robot:
+            front = max(front, self.body.of(["Eye_L", "Eye_R"])[:, :, 2].max() - LAMP)
         return spot("Head", (0, height, front), self.eye[0] / reference("eye"))
 
 
@@ -306,7 +322,9 @@ def points_of(body, wanted):
 
 
 def whole_table():
-    return {name: points_of(BodyMesh(name), [p for p in (*HAIR, "face", *NECK, *OVER) if p not in without]) for name, without in BODIES.items()}
+    every = (*HAIR, "face", *NECK, *OVER)
+    people = {name: points_of(BodyMesh(name), [p for p in every if p not in without]) for name, without in BODIES.items()}
+    return people | {name: points_of(BodyMesh(name, [mesh]), every) for name, mesh in ROBOTS.items()}
 
 
 def closet_of(name):
