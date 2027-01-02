@@ -33,7 +33,8 @@ def _worn(point, aid, label, kind, extra, base, parts, presets, build=None):
     WEAR[aid] = point
 
 
-_worn("hat", "GW_BaseballCap_01", "Baseball cap", "cap", "cap trucker peak sport casual blue white", "Blue and white",
+BLUE_WHITE, GREEN_GOLD, VIOLET_PINK = "Blue and white", "Green and gold", "Violet and pink"
+_worn("hat", "GW_BaseballCap_01", "Baseball cap", "cap", "cap trucker peak sport casual blue white", BLUE_WHITE,
       {"Crown": "label_blue", "Front": "paint_white", "Peak and button": "navy"},
       (("Red", ("cloth_red", "paint_white", "book_red")), ("All black", ("black", "rubber", "black_b"))))
 _worn("hat", "GW_PompomBeanie_01", "Pompom beanie", "beanie", "beanie knit wool winter pompom red white", "Red and white",
@@ -166,7 +167,7 @@ _worn("hang", "GW_FlowerLei_01", "Flower lei", "lei", "lei flower garland party 
       (("White", ("paint_white", "cream", "lemon", "leaf_dark")), ("Purple", ("alien_violet", "fabric_pink", "tile_blue", "leaf_dark"))))
 _worn("hang", "GW_Scarf_01", "Striped scarf", "scarf", "scarf knit wool winter stripes red cream", "Red and cream",
       {"Wool": "flannel", "Stripes": "cream"},
-      (("Blue and grey", ("label_blue", "fabric_grey")), ("Green and gold", ("book_green", "gold"))))
+      (("Blue and grey", ("label_blue", "fabric_grey")), (GREEN_GOLD, ("book_green", "gold"))))
 _worn("hang", "GW_Bandana_01", "Bandana", "bandana", "bandana neckerchief dots cowboy red white", "Red",
       {"Cloth": "cloth_red", "Inside": "fabric_red", "Dots": "paint_white"},
       (("Blue", ("denim", "navy", "paint_white")), ("Black", ("black", "rubber", "paint_white"))))
@@ -190,7 +191,7 @@ _worn("back", "GW_AngelWings_01", "Angel wings", "wings", "wings angel feathers 
       (("Black", ("black", "metal_dark", "metal_galv")), ("Pink", ("fabric_pink", "pink", "gold"))))
 _worn("back", "GW_Jetpack_01", "Toy jetpack", "jetpack", "jetpack rocket toy space retro red silver", "Red and silver",
       {"Nose cones and fins": "cloth_red", "Tanks": "metal_galv", "Straps and frame": "metal_dark", "Dial": "paint_yellow"},
-      (("Blue and white", ("label_blue", "enamel_white", "navy", "food_orange")), ("Green and gold", ("tractor_green", "gold", "dark_brown", "paint_white"))))
+      ((BLUE_WHITE, ("label_blue", "enamel_white", "navy", "food_orange")), (GREEN_GOLD, ("tractor_green", "gold", "dark_brown", "paint_white"))))
 _worn("wrist", "GW_DressWatch_01", "Leather strap watch", "watch", "watch dial leather classic formal brown gold", "Brown and gold",
       {"Strap": "leather_brown", "Case": "gold", "Dial": "paper"},
       (("Black and silver", ("rubber", "metal_galv", "paint_white")), ("Blue", ("navy", "metal_galv", "tile_blue"))))
@@ -318,7 +319,7 @@ _everyday("hat", "GW_HeadScarf_01", "Head scarf", "head-scarf", "head scarf hija
 _everyday("hat", "GW_Turban_01", "Turban", "turban", "turban dastar pagri cloth faith folds", "Orange", {"Turban": "food_orange", "Under cloth": NAVY},
           (("Navy", (NAVY, "food_orange")), ("White", (LINEN, NAVY)), ("Red", (RED, PALE)), ("Black", (BLACK, MAROON)), ("Green", ("pine", "golden"))))
 _everyday("hat", "GW_HeadWrap_01", "Head wrap", "head-wrap", "head wrap gele headwrap knot pattern cloth", "Red, gold and navy", {"Cloth": BERRY, "Second pattern": "golden", "Third pattern": NAVY},
-          (("Blue, white and sky", ("label_blue", PALE, SKY)), ("Green, gold and maroon", ("pine", "golden", MAROON)), ("Violet and pink", (PURPLE, PINK, "golden"))))
+          (("Blue, white and sky", ("label_blue", PALE, SKY)), ("Green, gold and maroon", ("pine", "golden", MAROON)), (VIOLET_PINK, (PURPLE, PINK, "golden"))))
 _everyday("top", "GW_Kippah_01", "Kippah", "kippah", "kippah yarmulke skullcap faith cap", "Navy", {"Cap": NAVY, "Edge": PALE},
           (("Black", (BLACK, "grey_suit")), ("White", (LINEN, GOLD)), ("Red", (MAROON, GOLD))))
 _everyday("hat", "GW_BikeHelmet_01", "Bike helmet", "bike-helmet", "bike bicycle helmet cycling safety commute blue", "Blue", {"Ribs": SKY, "Lower rim": PALE, "Outside": DARK},
@@ -399,12 +400,12 @@ IN_SILVER = ("Silver", (STEEL, "fabric_grey"))
 _jewelry("hang", "GW_PearlNecklace_01", "Pearl necklace", NECKLACE, "pearls necklace classic formal white", "White pearls", {PEARLS: PEARL, "Clasp": GOLD}, (("Pink pearls", ("pink", GOLD)), ("Black pearls", ("grey_suit", STEEL))))
 _jewelry("hang", "GW_Locket_01", "Heart locket", "locket", "locket heart chain love gold", "Gold", {"Chain and heart": GOLD, "Flower": PALE}, (("Silver", (STEEL, SKY)), ("Copper", ("copper", "pink"))))
 _jewelry("hang", "GW_GemPendant_01", "Gem on a chain", PENDANT, "gem stone drop chain necklace blue silver", "Blue and silver", {"Chain and setting": STEEL, "Lit facets": SKY, "Shaded facets": "label_blue"},
-         (("Green and gold", (GOLD, APPLE_GREEN, "pine")), ("Red and gold", (GOLD, "fabric_red", MAROON)), ("Violet and silver", (STEEL, "alien_violet", "navy"))))
+         ((GREEN_GOLD, (GOLD, APPLE_GREEN, "pine")), ("Red and gold", (GOLD, "fabric_red", MAROON)), ("Violet and silver", (STEEL, "alien_violet", "navy"))))
 _jewelry("hang", "GW_MoonPendant_01", "Moon and star", PENDANT, "moon star crescent chain necklace night silver gold", "Silver and gold", {"Moon and chain": STEEL, "Star": GOLD}, (("Gold", (GOLD, PALE)), ("Black", (BLACK, STEEL))))
 _jewelry("hang", "GW_KeyNecklace_01", "Old key on a cord", PENDANT, "key cord necklace antique brass secret", "Brass", {"Key": GOLD, "Cord": BLACK}, (("Iron", (NIGHT, "leather_brown")), ("Copper", ("copper", NAVY))))
 _jewelry("chest", "GW_Cameo_01", "Cameo brooch", BROOCH, "cameo brooch portrait profile antique teal", "Teal", {"Ground": "trailer_teal", "Portrait": CREAM, "Frame": GOLD},
          (("Brown", ("leather_brown", CREAM, GOLD)), ("Black", (BLACK, PALE, STEEL)), ("Rose", (LILAC, PALE, GOLD))))
-_jewelry("chest", "GW_ButterflyBrooch_01", "Butterfly brooch", BROOCH, "butterfly brooch enamel violet pink", "Violet and pink", {"Upper wings": PURPLE, "Lower wings": "pink", "Rims": GOLD},
+_jewelry("chest", "GW_ButterflyBrooch_01", "Butterfly brooch", BROOCH, "butterfly brooch enamel violet pink", VIOLET_PINK, {"Upper wings": PURPLE, "Lower wings": "pink", "Rims": GOLD},
          (("Blue", ("label_blue", SKY, STEEL)), ("Orange", ("food_orange", YELLOW, BLACK)), ("Green", ("pine", APPLE_GREEN, GOLD))))
 _jewelry("chest", "GW_BeeBrooch_01", "Bee brooch", BROOCH, "bee brooch insect stripes yellow black", "Yellow and black", {"Light stripes": YELLOW, "Dark stripes": BLACK, "Wings": WING_GLASS, "Rims": GOLD},
          (("Silver", (PALE, NIGHT, WING_GLASS, STEEL)), ("Pink", ("pink", MAROON, PALE, GOLD))))
@@ -423,7 +424,7 @@ _jewelry("chest", "GW_NurseWatch_01", "Nurse's watch", WATCH, "watch nurse hangi
 _jewelry("chest", "GW_PocketWatch_01", "Pocket watch", WATCH, "watch pocket chain antique gold", "Gold", {"Case and chain": GOLD, "Dial": CREAM}, (("Silver", (STEEL, PALE)), ("Copper", ("copper", CREAM))))
 _jewelry("wrist", "GW_GoldCuff_01", "Gold cuff", "bracelet", "cuff bracelet broad gold", "Gold", {"Cuff": GOLD, "Wave": FAIR}, (IN_SILVER, ("Copper and teal", ("copper", "trailer_teal"))))
 _jewelry("wrist", "GW_Bangles_01", "Bangles", "bracelet", "bangles bracelet party red green gold", "Red, green and gold", {"First bangles": BERRY, "Second bangles": "pine", "Metal bangles": GOLD},
-         (("Blue and white", ("label_blue", PALE, STEEL)), ("Violet and pink", (PURPLE, "pink", GOLD))))
+         ((BLUE_WHITE, ("label_blue", PALE, STEEL)), (VIOLET_PINK, (PURPLE, "pink", GOLD))))
 _jewelry("wrist", "GW_PearlBracelet_01", "Pearl bracelet", "bracelet", "pearls bracelet heart white gold", "White pearls", {PEARLS: PEARL, "Beads and heart": GOLD}, (("Pink pearls", ("pink", GOLD)), ("Black pearls", ("grey_suit", STEEL))))
 _jewelry("wrist", "GW_FriendshipBracelet_01", "Friendship bracelet", "bracelet", "friendship woven bracelet colorful camp", "Teal, yellow, red and white",
          {"First thread": "trailer_teal", "Second thread": YELLOW, "Third thread": BERRY, "Fourth thread": PALE}, (("Sunset", ("food_orange", "pink", PURPLE, YELLOW)), ("Sea", (NAVY, SKY, "label_blue", PALE)), ("Forest", ("pine", APPLE_GREEN, BARK, CREAM))))

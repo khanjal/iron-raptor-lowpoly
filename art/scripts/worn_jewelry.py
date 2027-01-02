@@ -424,6 +424,13 @@ def calculator_watch():
     return p
 
 
+def hour_marks(k):
+    """The marks of one hour as (degrees beside it, inner end, width): a double one at twelve, broad ones at three, six and nine."""
+    if k == 0:
+        return [(-8, .0115, .0016), (8, .0115, .0016)]
+    return [(0, .0130, .0013)] if k % 3 else [(0, .0115, .0024)]
+
+
 @piece("NurseWatch")
 def nurse_watch():
     """A watch that hangs from a pin, its dial upside down for others and the right way up for the one who looks down at it."""
@@ -437,12 +444,8 @@ def nurse_watch():
     lib.lathe(p, STEEL, [(at + .0195, .0030), (at + .0240, .0030)], centre=(0, -.0035), n=6)
     face = -.0068
     for k in range(12):
-        if k:
-            marks = [(0, .0024 if k % 3 == 0 else .0013)]
-        else:                                              # twelve is a double mark, at the bottom
-            marks = [(-8, .0016), (8, .0016)]
-        for turn, wide in marks:
-            worn.mark(p, NAVY, spoke(180 + 30 * k + turn, .0130 if k % 3 else .0115, .0155, wide, (0, at)), worn.front(face))
+        for turn, inner, wide in hour_marks(k):
+            worn.mark(p, NAVY, spoke(180 + 30 * k + turn, inner, .0155, wide, (0, at)), worn.front(face))
     for k, (a, long, wide) in enumerate(((180 - 52, .0085, .0028), (180 + 60, .0125, .0020), (180 + 150, .0150, .0009))):    # the red one counts a pulse
         worn.flat(p, RED if k == 2 else BLACK, spoke(a, -.002, long, wide, (0, at)), face - .0003 - .0006 * k, .0009)
     return p
@@ -522,6 +525,16 @@ def pearl_bracelet():
     return p
 
 
+def stitch(p, colour, corners, r, side):
+    """One slanting piece of thread, outside and inside; `side` names the two corners on the edge of the band, if any."""
+    low, high = ([(x, q * sin(t), q * cos(t)) for x, t in corners] for q in (r, r + .0026))
+    hol.facet(p, colour, high[::-1])
+    hol.facet(p, colour, low)
+    if side:
+        a, b = side
+        hol.facet(p, colour, [low[a], low[b], high[b], high[a]])
+
+
 @piece("FriendshipBracelet")
 def friendship_bracelet():
     """A flat woven band with a zigzag of four colors, its ends tied in a knot."""
@@ -532,17 +545,8 @@ def friendship_bracelet():
     for k in range(n):
         for lane in range(4):
             shift = lane if lane < 2 else 3 - lane          # the colors run to a point in the middle
-            corners = []
-            for a, x in ((k, edges[lane]), (k + 1, edges[lane]), (k + 1, edges[lane + 1]), (k, edges[lane + 1])):
-                t = 2 * pi * (a + .55 * (1 - abs(x) / .0090)) / n
-                corners.append((x, t))
-            colour = colours[(k + shift) % 4]
-            low, high = ([(x, q * sin(t), q * cos(t)) for x, t in corners] for q in (r, r + .0026))
-            hol.facet(p, colour, high[::-1])
-            hol.facet(p, colour, low)
-            if lane in (0, 3):
-                side = (0, 1) if lane == 0 else (2, 3)
-                hol.facet(p, colour, [low[side[0]], low[side[1]], high[side[1]], high[side[0]]])
+            steps = ((k, edges[lane]), (k + 1, edges[lane]), (k + 1, edges[lane + 1]), (k, edges[lane + 1]))
+            stitch(p, colours[(k + shift) % 4], [(x, 2 * pi * (a + .55 * (1 - abs(x) / .0090)) / n) for a, x in steps], r, {0: (0, 1), 3: (2, 3)}.get(lane))
     lib.lathe(p, RED, [(-r + .002 - .0060, .0030), (-r - .0060, .0055), (-r - .0090, .0035)][::-1], n=7)
     for x in (.005, -.004):
         lib.sweep(p, TEAL if x > 0 else YELLOW, [(x * .3, 0, -r - .007), (x, -.004, -r - .016), (x * 1.8, -.003, -r - .024)], [.0016, .0016, .0024], n=4)
