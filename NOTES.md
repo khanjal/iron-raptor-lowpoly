@@ -1330,3 +1330,5 @@ Seven models (`art/scripts/pet_things.py`, `tools/catalog_pet_things.py`, brief 
 ## A rabbit and a macaw (2027-01-02)
 
 Two rigged pets (`art/scripts/companion_pets.py`, `tools/catalog_companions.py`, brief `docs/assets/briefs/companion-pets.md`, `tests/test_companion_pets.py`), asked for by Next Cube Over as pets that follow their owner; the site goes to 2,706. They use the aliens' rig (`alien_rig.py`, which can now key a clip that does not loop), not the quadrupeds' or the birds': the clips are worked out by maths and come with the ground speeds in `art/data/gaits.json`. `Fly` lifts the macaw 0.95 m by itself, so a game only has to play it. Not done: a perch, a folded-wing hop between the floor and the air.
+
+A tortoise joined them the same day (2,707). A real one walks at 0.15 m/s, which no owner waits for, so it lies on a skateboard: `Walk` paddles with its feet on the floor, `Roll` goes at 2.2 m/s with the feet up. Its wheels turn with the ground in `Walk`; in `Roll` they turn slower than the ground goes, 27 degrees a key, because a faster wheel seems to go backwards. The head goes in under the front of the shell, whose rim is arched there.

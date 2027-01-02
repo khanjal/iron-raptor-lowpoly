@@ -1,19 +1,24 @@
-"""The rabbit and the macaw (art/scripts/companion_pets.py, docs/assets/briefs/companion-pets.md): their real size, no part adrift or under the floor in any clip,
+"""The rabbit, the macaw and the tortoise (art/scripts/companion_pets.py, docs/assets/briefs/companion-pets.md): their real size, no part adrift or under the floor in any clip,
 loops that close, feet that go back with the ground while they are down, and eyes that shut when they sleep (standard library only)."""
 import json
 import unittest
 from functools import lru_cache
+from math import atan2, degrees, tau
 from pathlib import Path
 
-from tests import glbrig
+from tests import glbrig, glbskin
 
 ROOT = Path(__file__).resolve().parents[1]
-RABBIT, MACAW = "GN_Rabbit_01", "GN_Macaw_01"
-CLIPS = {RABBIT: {"Idle", "Walk", "Run", "Sit", "LieDown", "Sleep", "GetUp"}, MACAW: {"Idle", "Walk", "Fly", "Sit", "LieDown", "Sleep", "GetUp"}}
-SIZE = {RABBIT: ((0.14, 0.17), (0.29, 0.34), (0.33, 0.40)), MACAW: ((0.11, 0.14), (0.35, 0.41), (0.42, 0.50))}           # wide, high, long
+RABBIT, MACAW, TORTOISE = "GN_Rabbit_01", "GN_Macaw_01", "GN_Tortoise_01"
+CLIPS = {RABBIT: {"Idle", "Walk", "Run", "Sit", "LieDown", "Sleep", "GetUp"}, MACAW: {"Idle", "Walk", "Fly", "Sit", "LieDown", "Sleep", "GetUp"},
+         TORTOISE: {"Idle", "Walk", "Roll", "Sit", "LieDown", "Sleep", "GetUp"}}
+SIZE = {RABBIT: ((0.14, 0.17), (0.29, 0.34), (0.33, 0.40)), MACAW: ((0.11, 0.14), (0.35, 0.41), (0.42, 0.50)), TORTOISE: ((0.19, 0.23), (0.16, 0.19), (0.32, 0.37))}           # wide, high, long
 ONCE = ("LieDown", "GetUp")
 TRIANGLES = 3000
 SINK = 0.003                    # metres a point may be under the floor
+WHEEL = 0.017                   # the radius of the tortoise's wheels
+AXLES = ("Wheels_F", "Wheels_B")
+RIM = (29, 114)                 # the swatches of the plates (hair_black, cheese_rind); the openings are of another
 DOWN = 0.0035                   # a foot lower than this stands on it
 PACE = 0.05                     # the share by which a planted foot may miss the ground's way
 SAMPLES = 12                    # poses looked at in each clip where looking at one is slow
@@ -55,6 +60,15 @@ def stands(m, clip, foot, start, duty):
     """How high the foot's lowest point is at each key at which it should be planted."""
     last = m.keys(clip) - 1
     return [min(p[1] for p in corners(m, m.pose(clip, k), foot)) for k in range(last) if 0.0 <= (k / last - start) % 1.0 < duty]
+
+
+def turned(m, clip, bone, key):
+    """Degrees by which a wheel turns forwards from this key to the next."""
+    now, then = (corners(m, m.pose(clip, k), bone) for k in (key, key + 1))
+    high, ahead = ((min(p[k] for p in now) + max(p[k] for p in now)) / 2 for k in (1, 2))
+    far = max(range(len(now)), key=lambda i: (now[i][1] - high) ** 2 + (now[i][2] - ahead) ** 2)
+    a, b = (atan2(p[far][2] - ahead, p[far][1] - high) for p in (now, then))
+    return (degrees(b - a) + 180.0) % 360.0 - 180.0
 
 
 def inside(posed, i, point):
@@ -123,7 +137,8 @@ class CompanionPets(unittest.TestCase):
                         self.assertLess(max(abs(x - y) for x, y in zip(a, b)), 0.0015)
 
     def test_planted_feet_go_with_the_ground(self):
-        for name, clip, feet in ((RABBIT, "Walk", ("FrontFoot_L", "HindFoot_L", "HindFoot_R")), (RABBIT, "Run", ("HindFoot_L",)), (MACAW, "Walk", ("LegFoot_L", "LegFoot_R"))):
+        for name, clip, feet in ((RABBIT, "Walk", ("FrontFoot_L", "HindFoot_L", "HindFoot_R")), (RABBIT, "Run", ("HindFoot_L",)), (MACAW, "Walk", ("LegFoot_L", "LegFoot_R")),
+                                 (TORTOISE, "Walk", ("FrontFoot_L", "HindFoot_R"))):
             m = model(name)
             way = GAITS[name][clip]["speed"] * GAITS[name][clip]["seconds"] / (m.keys(clip) - 1)
             for foot in feet:
@@ -137,6 +152,10 @@ class CompanionPets(unittest.TestCase):
         for clip, side, start, duty in (("Walk", "L", 0.75, 0.28), ("Walk", "R", 0.69, 0.28), ("Run", "L", 0.69, 0.10), ("Run", "R", 0.63, 0.10)):
             with self.subTest(f"{clip} {side}"):
                 self.assertLess(max(stands(m, clip, f"FrontFoot_{side}", start, duty)), 0.006)
+        m = model(TORTOISE)
+        for foot, start in (("FrontFoot_L", 0.0), ("HindFoot_R", 0.0), ("FrontFoot_R", 0.5), ("HindFoot_L", 0.5)):
+            with self.subTest(foot):
+                self.assertLess(max(stands(m, "Walk", foot, start, 0.6)), 0.0015)
 
     def test_head_and_wings_are_joined_deep_enough(self):
         """Parts that only graze each other look apart: count the corners of one that are inside the other."""
@@ -155,6 +174,63 @@ class CompanionPets(unittest.TestCase):
         m = model(MACAW)
         for key in sampled(m, "Fly"):
             self.assertGreater(m.lowest(m.pose("Fly", key)), 0.75)
+
+    def test_the_wheels_turn_with_the_ground(self):
+        """Walking, a wheel turns once in every 2 pi r metres of way. Rolling, it turns slower, forwards, at most 30 degrees a key. It stays on the floor."""
+        m = model(TORTOISE)
+        for clip in ("Walk", "Roll"):
+            gait, last = GAITS[TORTOISE][clip], m.keys(clip) - 1
+            ground = 360.0 * gait["speed"] * gait["seconds"] / (tau * WHEEL) / last              # degrees from one key to the next
+            self.assertAlmostEqual(gait["seconds"], last / 60.0, delta=0.001)
+            for axle in AXLES:
+                for key in range(last):
+                    step = turned(m, clip, axle, key)
+                    with self.subTest(f"{clip} {axle} {key}"):
+                        self.assertGreater(step, 1.0)
+                        self.assertLess(step, 30.5)
+                        if clip == "Walk":
+                            self.assertAlmostEqual(step, ground, delta=0.5)
+                for key in sampled(m, clip):
+                    low = [min(p[1] for p in corners(m, m.pose(clip, key), axle) if p[0] * s > 0) for s in (1, -1)]
+                    self.assertLess(max(abs(y) for y in low), 0.0007, (clip, axle, key))
+
+    def test_the_tortoise_walks_without_a_jerk(self):
+        m = model(TORTOISE)
+        for bone in ("FrontLower_L", "FrontLower_R", "HindLower_L", "HindLower_R"):
+            keys = [corners(m, m.pose("Walk", k), bone) for k in range(m.keys("Walk") - 1)]
+            worst = max(sum((a - 2 * b + c) ** 2 for a, b, c in zip(*p)) for k, now in enumerate(keys) for p in zip(keys[k - 1], now, keys[(k + 1) % len(keys)])) ** 0.5
+            with self.subTest(bone):
+                self.assertLess(worst, 0.006)
+
+    def test_the_shell_is_the_same_on_both_sides(self):
+        m = glbskin.Model(ROOT / "site" / "models" / f"{TORTOISE}.glb")
+        shell = max(m.parts, key=lambda part: max(p[1] for p in part.points))
+        found = [([shell.points[v] for v in face], swatch) for face, swatch in zip(shell.faces, shell.swatches)]
+        heart = (0.0, 0.085, 0.0)
+        for triangle, swatch in found:
+            x, y, z = (sum(c) / 3.0 for c in zip(*triangle))
+            across = [(glbrig.hit(heart, (-x, y - heart[1], z), other), colour) for other, colour in found]
+            with self.subTest(f"{x:.3f} {y:.3f} {z:.3f}"):
+                self.assertIn(swatch, [colour for t, colour in across if t is not None and t > 0.0])
+
+    def test_the_head_goes_in_under_the_rim(self):
+        """The head, the neck and the legs pass through the dark openings of the shell only, and the head stays above the board."""
+        m = glbskin.Model(ROOT / "site" / "models" / f"{TORTOISE}.glb")
+        shell = max(range(len(m.parts)), key=lambda i: max(p[1] for p in m.parts[i].points))
+        rim = [f for f, face in enumerate(m.parts[shell].faces) if sum(m.parts[shell].points[v][1] for v in face) / 3.0 > 0.0 and m.parts[shell].swatches[f] in RIM]
+        self.assertGreater(len(rim), 100)
+        deck = [i for i, part in enumerate(m.parts) if m.names[part.bone] == "Board"]
+        for clip in CLIPS[TORTOISE]:
+            for key in sampled(m, clip):
+                posed = glbrig.Posed(m, m.pose(clip, key))
+                for i, part in enumerate(m.parts):
+                    bone = m.names[part.bone]
+                    if bone in ("Head", "Neck1") or bone.startswith(("Front", "Hind")):
+                        through = [e for e in range(len(part.edges)) if any(posed.crosses(i, e, shell, f) for f in rim)]
+                        with self.subTest(f"{clip} {key} {bone}"):
+                            self.assertEqual(through, [])
+                            if bone == "Head":
+                                self.assertFalse(any(posed.crossing(i, j) or posed.crossing(j, i) for j in deck))
 
     def test_eyes_shut_in_sleep_only(self):
         for name in CLIPS:

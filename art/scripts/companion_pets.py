@@ -1,4 +1,4 @@
-"""Two pets that come along and are neither a cat nor a dog: a rabbit that hops and a macaw that waddles, and flies when it has to hurry
+"""Pets that come along and are neither a cat nor a dog: a rabbit that hops, a macaw that waddles, and flies when it has to hurry, and a tortoise on a skateboard
 (docs/assets/briefs/companion-pets.md, with sizes and parts).
 
 Drawn bone by bone with alien_rig.py (one skinned mesh, the clips worked out by maths): tools/build_site_assets.py, group "companions".
@@ -13,6 +13,9 @@ from mathutils import Euler, Quaternion, Vector
 from alien_rig import Body, _frame, smooth, wave
 from alien_shapes import path
 from decor_shapes import blob
+
+RUBBER, WHITE = "rubber", "label_white"
+SLEEP, LIE, RISE = "Sleep", "LieDown", "GetUp"                                # clip names
 
 HIPS, CHEST, NECK, HEAD, JAW, TAIL_BONE = "Hips", "Chest", "Neck1", "Head", "Jaw", "Tail1"
 X = Vector((1.0, 0.0, 0.0))
@@ -71,7 +74,7 @@ def eye(body, s, at, r, iris, lid, pupil=0):
         shell(p, _dome(at, look, r, EYE), lambda i, _j, _way: "black" if pupil and i >= pupil else iris)
         blob(p, "enamel_white", at + look * (r * 0.30) + Vector((0, -0.22 * r, 0.42 * r)), (r * 0.21,) * 3, n=5, rings=1)
     with body.bone(f"Lid_{side}", HEAD, at) as p:
-        shell(p, _dome(at - _lid_way(look) * r, look, r, LID), lambda i, j, _way: "rubber" if i == LASH and 3 <= j <= 5 else lid)
+        shell(p, _dome(at - _lid_way(look) * r, look, r, LID), lambda i, j, _way: RUBBER if i == LASH and 3 <= j <= 5 else lid)
 
 
 EYE = ((-0.30, 0.90), (0.00, 1.00), (0.24, 0.88), (0.40, 0.62), (0.46, 0.50), (0.50, 0.20))           # (how far out, how wide) of its rings, in eye radii
@@ -188,7 +191,7 @@ def _rabbit_head(body):
         hull(p, R_HEAD, lambda i, way: BELLY if way.z < -0.55 or i == 4 else FUR)
         blob(p, "pink", (0, -0.1965, 0.1600), (0.0065, 0.0040, 0.0045), n=6, rings=1)
         for s in (1, -1):                                                               # the split lip
-            path(p, "rubber", [(0, -0.1985, 0.1555), (0, -0.1975, 0.1490), (s * 0.0060, -0.1925, 0.1455)], [0.0009] * 3, n=4)
+            path(p, RUBBER, [(0, -0.1985, 0.1555), (0, -0.1975, 0.1490), (s * 0.0060, -0.1925, 0.1455)], [0.0009] * 3, n=4)
             blob(p, BELLY, (s * 0.0100, -0.1845, 0.1500), (0.0125, 0.0120, 0.0105), n=8, rings=3)
     for s in (1, -1):
         eye(body, s, (0.0335, -0.148, 0.184), R_EYE, "dark_brown", FUR)
@@ -234,7 +237,7 @@ def rabbit():
         hull(p, R_TRUNK, lambda i, way: BELLY if way.z < -0.6 or i > 4 and way.y < -0.5 and way.z < 0.0 else FUR, n=12)
     body.soft[HIPS] = _rabbit_weights
     with body.bone(TAIL_BONE, HIPS, (0, 0.122, 0.096)) as p:
-        blob(p, "label_white", (0, 0.138, 0.102), (0.0225, 0.0210, 0.0240), n=8)
+        blob(p, WHITE, (0, 0.138, 0.102), (0.0225, 0.0210, 0.0240), n=8)
     _rabbit_head(body)
     legs = _rabbit_legs(body)
     hop = partial(_hop, legs)
@@ -244,9 +247,9 @@ def rabbit():
         ("Walk", lambda pose, t: hop(pose, R_WALK, t), R_WALK["seconds"]),
         ("Run", lambda pose, t: hop(pose, R_RUN, t), R_RUN["seconds"]),
         ("Sit", lambda pose, t: still(pose, R_SIT, t, alive=1.0), 6.0),
-        ("LieDown", lambda pose, t: still(pose, mixed(R_IDLE, R_SLEEP, between(t, 0.0, 1.0)), 0.0), 1.2),
-        ("Sleep", lambda pose, t: still(pose, R_SLEEP, t, asleep=1.0), 4.0),
-        ("GetUp", lambda pose, t: still(pose, mixed(R_SLEEP, R_IDLE, between(t, 0.0, 1.0)), 0.0), 1.0),
+        (LIE, lambda pose, t: still(pose, mixed(R_IDLE, R_SLEEP, between(t, 0.0, 1.0)), 0.0), 1.2),
+        (SLEEP, lambda pose, t: still(pose, R_SLEEP, t, asleep=1.0), 4.0),
+        (RISE, lambda pose, t: still(pose, mixed(R_SLEEP, R_IDLE, between(t, 0.0, 1.0)), 0.0), 1.0),
     ]
 
 
@@ -333,7 +336,7 @@ def _hind_foot(pose, how, names, s, t, up, way):
 
 # ===== the macaw ==================================================================================================
 
-RED, CHEEK, GOLD, BLUE, BREAST, TAIL = "cloth_red", "label_white", "paint_yellow", "truck_blue", "label_red", "barn_red"
+RED, CHEEK, GOLD, BLUE, BREAST, TAIL = "cloth_red", WHITE, "paint_yellow", "truck_blue", "label_red", "barn_red"
 M_EYE = 0.0062
 M_LEG = ((0.026, 0.004, 0.102), (0.031, -0.014, 0.066), (0.028, 0.01, 0.022))
 M_TRUNK = ((0.064, 0.092, 0.014, 0.014, 60), (0.050, 0.110, 0.034, 0.032, 62), (0.026, 0.146, 0.050, 0.047, 64), (0.004, 0.190, 0.056, 0.052, 66),
@@ -429,9 +432,9 @@ def macaw():
         ("Walk", lambda pose, t: _waddle(legs, pose, t), M_WALK["seconds"]),
         ("Fly", lambda pose, t: _fly(legs, pose, t), M_FLY["seconds"]),
         ("Sit", lambda pose, t: still(pose, M_SIT, t, alive=1.0), 6.0),
-        ("LieDown", lambda pose, t: still(pose, mixed(M_IDLE, M_SLEEP, between(t, 0.0, 1.0)), 0.0), 1.4),
-        ("Sleep", lambda pose, t: still(pose, M_SLEEP, t, asleep=1.0), 4.0),
-        ("GetUp", lambda pose, t: still(pose, mixed(M_SLEEP, M_IDLE, between(t, 0.0, 1.0)), 0.0), 1.0),
+        (LIE, lambda pose, t: still(pose, mixed(M_IDLE, M_SLEEP, between(t, 0.0, 1.0)), 0.0), 1.4),
+        (SLEEP, lambda pose, t: still(pose, M_SLEEP, t, asleep=1.0), 4.0),
+        (RISE, lambda pose, t: still(pose, mixed(M_SLEEP, M_IDLE, between(t, 0.0, 1.0)), 0.0), 1.0),
     ]
 
 
@@ -506,5 +509,192 @@ def _spread(pose, s, lift, tip):
     pose.aim(f"Wing2_{side}", tipped(y=-s * tip) @ pose.rot(f"Wing1_{side}"))
 
 
-MODELS = {"rabbit": rabbit, "macaw": macaw}
-ONCE = ("LieDown", "GetUp")
+# ===== the tortoise ===============================================================================================
+
+SHELL, PLATE, SKIN, UNDER, DECK, TYRE = "hair_black", "cheese_rind", "mould", "straw", "wood_light", "apple_green"
+BOARD, AXLES = "Board", ("Wheels_F", "Wheels_B")
+T_EYE = 0.0050
+T_FRONT = ((0.058, -0.070, 0.073), (0.088, -0.078, 0.050), (0.080, -0.079, 0.018))
+T_HIND = ((0.056, 0.070, 0.073), (0.085, 0.082, 0.050), (0.077, 0.080, 0.018))
+T_MIDDLE, T_LONG, T_HALF, T_HIGH = Vector((0, 0, 0.078)), 0.122, 0.092, 0.092       # the shell: the middle of its rim, half its length and width, its height
+T_DOME = ((-0.16, 0.84), (-0.02, 1.00), (0.15, 0.985), (0.19, 0.970), (0.56, 0.80), (0.61, 0.765), (0.89, 0.44), (0.92, 0.385), (1.00, 0.10))
+T_ARCH = (0.014, 0.026, 0.013, 0.013, 0.026, 0.044, 0.044, 0.026, 0.013, 0.013, 0.026, 0.014)          # the rim is arched over the neck, the legs and the tail: metres at each corner
+T_RISE = (0.0, 1.0, 1.0, 1.0, 0.5, 0.5, 0.0, 0.0, 0.0)                              # how much of the arch each ring of the dome takes
+WHEEL = 0.017                                       # the radius of a wheel
+AXLE = 0.092                                        # how far ahead and behind the axles are
+
+
+def _plates(i, j, _way):
+    """The pattern of the shell: a rim of small plates, two rows of large ones and one on top, with dark grooves between."""
+    if i == 0:
+        return UNDER if j in (2, 8) else "shadow"                                       # the openings for the head, the legs and the tail
+    if i in (2, 4, 6):
+        return SHELL
+    if i == 1:
+        return SHELL if j % 2 else PLATE
+    return SHELL if i < 7 and j % 3 == 2 else PLATE
+
+
+def _tortoise_shell(p):
+    rings = [[T_MIDDLE + Vector((T_HALF * wide * sin(tau * (k + 0.5) / 12), T_LONG * wide * cos(tau * (k + 0.5) / 12), T_HIGH * up + T_ARCH[k] * T_RISE[i]))
+              for k in range(12)] for i, (up, wide) in enumerate(T_DOME)]
+    shell(p, rings, _plates)
+
+
+def _tortoise_head(body):
+    with body.bone(NECK, HIPS, body.head(NECK)) as p:
+        path(p, SKIN, [(0, -0.060, 0.084), (0, -0.102, 0.085), (0, -0.142, 0.110)], [0.0150, 0.0170, 0.0150], n=8)
+    with body.bone(HEAD, NECK, body.head(HEAD)) as p:
+        rows = ((-0.126, 0.113, 0.0150, 0.0150, 0), (-0.140, 0.117, 0.0215, 0.0195, 0), (-0.160, 0.117, 0.0210, 0.0180, 0), (-0.176, 0.112, 0.0150, 0.0135, -6), (-0.185, 0.107, 0.0070, 0.0070, -12))
+        hull(p, rows, lambda _i, way: UNDER if way.z < -0.45 and way.y > -0.8 else SKIN, n=10)
+        path(p, "shadow", [(0.0165, -0.158, 0.1085), (0.0135, -0.1755, 0.1050), (0.0045, -0.1857, 0.1040), (-0.0045, -0.1857, 0.1040), (-0.0135, -0.1755, 0.1050), (-0.0165, -0.158, 0.1085)],
+             [0.0010] * 6, n=4)                                                          # the line of its mouth
+    for s in (1, -1):
+        eye(body, s, (0.0196, -0.158, 0.1185), T_EYE, "black", SKIN)
+
+
+def _tortoise_legs(body):
+    """Thick legs with blunt claws: [(side, front names, hind names)]."""
+    legs = []
+    for s in (1, -1):
+        sides = []
+        for name, joints in (("Front", T_FRONT), ("Hind", T_HIND)):
+            names = body.limb(name, s, HIPS, joints)
+            a, b, c = (mirrored(s, q) for q in joints)
+            with body.bone(names[0], HIPS, a) as p:
+                path(p, SKIN, [a + Vector((-s * 0.020, 0, 0.006)), a.lerp(b, 0.5), b], [0.0190, 0.0185, 0.0165], n=8)
+            with body.bone(names[1], names[0], b) as p:
+                blob(p, SKIN, b, (0.0168, 0.0168, 0.0168), n=8, rings=2)
+                path(p, SKIN, [b, b.lerp(c, 0.6), c], [0.0165, 0.0155, 0.0150], n=8)
+            with body.bone(names[2], names[1], c) as p:
+                path(p, SKIN, [c + Vector((0, 0, 0.004)), Vector((c.x, c.y, 0.006)), Vector((c.x, c.y, 0.0005))], [0.0152, 0.0165, 0.0150], n=8)
+                for k in (-1, 0, 1):
+                    x, y = c.x + k * 0.0085, c.y - 0.0125 + abs(k) * 0.003
+                    path(p, UNDER, [(x, y + 0.004, 0.0065), (x, y - 0.0065, 0.0022)], [0.0036, 0.0012], n=5)
+            sides.append(names)
+        legs.append((s, *sides))
+    return legs
+
+
+def _skateboard(body):
+    """A small board on four wheels, its ends turned up, under the belly."""
+    with body.bone(BOARD, "Root", (0, 0, 0.044)) as p:
+        line = ((0, -0.158, 0.064), (0, -0.126, 0.050), (0, 0.126, 0.050), (0, 0.158, 0.064))
+        rings = [[Vector(q) + Vector((x * wide, 0, z)) for x, z in ((-1, 0), (-0.9, 0.0045), (0.9, 0.0045), (1, 0), (0.9, -0.0045), (-0.9, -0.0045))] for q, wide in zip(line, (0.026, 0.050, 0.050, 0.026))]
+        shell(p, rings, lambda _i, j, _way: RUBBER if j == 1 else DECK)
+        blob(p, UNDER, (0, 0, 0.060), (0.060, 0.090, 0.012), n=10, rings=2)                       # the belly's pad, which the shell rests on
+        for y in (-AXLE, AXLE):
+            path(p, "metal_galv", [(0, y, 0.047), (0, y, 0.014)], [0.0120, 0.0070], n=6)
+    for name, y in zip(AXLES, (-AXLE, AXLE)):
+        with body.bone(name, BOARD, (0, y, WHEEL)) as p:
+            path(p, "metal_galv", [(-0.046, y, WHEEL), (0.046, y, WHEEL)], [0.0035, 0.0035], n=6)
+            for s in (1, -1):
+                path(p, TYRE, [(s * 0.026, y, WHEEL), (s * 0.029, y, WHEEL), (s * 0.042, y, WHEEL), (s * 0.045, y, WHEEL)], [WHEEL * 0.86, WHEEL, WHEEL, WHEEL * 0.86], n=12)
+                blob(p, WHITE, (s * 0.045, y + 0.008, WHEEL), (0.0016, 0.0032, 0.0032), n=5, rings=1)   # a dot, so that one sees it turn
+
+
+def tortoise():
+    """A tortoise on a small skateboard: it paddles along on its feet, and draws them up and rolls when it has to hurry."""
+    body = Pet("GN_Tortoise_01", HIPS, (0, 0, 0.078))
+    body.bones[NECK] = (HIPS, Vector((0, -0.092, 0.092)))
+    body.bones[HEAD] = (NECK, Vector((0, -0.136, 0.112)))
+    with body.bone(HIPS, "Root", body.head(HIPS)) as p:
+        _tortoise_shell(p)
+    with body.bone(TAIL_BONE, HIPS, (0, 0.100, 0.076)) as p:
+        path(p, SKIN, [(0, 0.090, 0.084), (0, 0.120, 0.077), (0, 0.140, 0.074)], [0.0110, 0.0075, 0.0015], n=6)
+    _tortoise_head(body)
+    legs = _tortoise_legs(body)
+    _skateboard(body)
+    still = partial(_tortoise_still, legs)
+    return body, [
+        ("Idle", lambda pose, t: still(pose, T_IDLE, t, alive=1.0), 8.0),
+        ("Walk", lambda pose, t: _paddle(legs, pose, t), T_WALK["seconds"]),
+        ("Roll", lambda pose, t: _roll(legs, pose, t), T_ROLL["seconds"]),
+        ("Sit", lambda pose, t: still(pose, T_SIT, t, alive=1.0), 8.0),
+        (LIE, lambda pose, t: still(pose, mixed(T_IDLE, T_SLEEP, between(t, 0.0, 1.0)), 0.0), 1.8),
+        (SLEEP, lambda pose, t: still(pose, T_SLEEP, t, asleep=1.0), 5.0),
+        (RISE, lambda pose, t: still(pose, mixed(T_SLEEP, T_IDLE, between(t, 0.0, 1.0)), 0.0), 1.6),
+    ]
+
+
+# into: how far the head is drawn into the shell; legs: how far the legs are; neck, head: turned down
+T_IDLE = {"into": 0.0, "legs": 0.0, "neck": 0.0, "head": 0.0, "lids": 0.0}
+T_SIT = {"into": 0.014, "legs": 0.0, "neck": 0.0, "head": -3.0, "lids": 0.0}
+T_UNDER = 0.012                                     # drawn in this far, the neck is down where the head goes in under the rim
+T_SLEEP = {"into": 0.070, "legs": 1.0, "neck": 6.0, "head": 4.0, "lids": 1.0}
+
+
+def _tucked(pose, legs, share):
+    """The legs on the floor (0), drawn up against the shell (1) or between."""
+    for s, front, hind in legs:
+        for names, joints, ahead in ((front, T_FRONT, -1), (hind, T_HIND, 1)):
+            pose.shift(names[0], Vector((-s * 0.008, -ahead * 0.022, 0.006)) * share)
+            reach(pose, names, mirrored(s, joints[2]) + Vector((-s * 0.018, -ahead * 0.030, 0.030)) * share, tipped(ahead * -50.0 * share))
+
+
+def _tortoise_still(legs, pose, how, t, alive=0.0, asleep=0.0):
+    """On its board: awake it looks about slowly and stretches its neck; asleep it has drawn everything in."""
+    breath = wave(t, 3) * alive + wave(t, 2) * asleep
+    look = (between(t, 0.08, 0.20) - between(t, 0.34, 0.46)) * alive
+    other = (between(t, 0.52, 0.64) - between(t, 0.82, 0.94)) * alive
+    pose.shift(NECK, (0, how["into"] - 0.004 * look - 0.0012 * breath, -0.022 * smooth(min(1.0, how["into"] / T_UNDER))))
+    pose.turn(NECK, x=how["neck"] - 6.0 * look, z=14.0 * look - 12.0 * other)
+    pose.turn(HEAD, x=how["head"] + 4.0 * look, z=22.0 * look - 20.0 * other)
+    blink = bump(t, 0.49, 0.010) * alive
+    shut(pose, max(how["lids"], blink), T_EYE)
+    pose.turn(TAIL_BONE, x=-5.0 * how["legs"], z=10.0 * bump(t, 0.7, 0.04) * alive)
+    _tucked(pose, legs, how["legs"])
+
+
+TURN = tau * WHEEL                                  # metres in one turn of a wheel: a clip is a whole number of turns long
+
+
+def _wheeled(speed, turns, shown, **more):
+    """A gait of so many turns of the wheels at about this speed, in whole keys; `shown` is how many turns one sees: over 30 degrees a key, a wheel seems to stand still or go backwards."""
+    seconds = round(turns * TURN / speed * 60) / 60
+    return {"speed": turns * TURN / seconds, "seconds": seconds, "shown": shown, **more}
+
+
+T_WALK = _wheeled(0.15, 1, 1, duty=0.60)
+T_ROLL = _wheeled(2.2, 41, 9)
+
+
+def _spin(pose, turns):
+    for name in AXLES:
+        pose.turn(name, x=360.0 * turns)
+
+
+def _paddle(legs, pose, t):
+    """Slow steps on the floor beside the board, one front foot with the hind foot across from it."""
+    _spin(pose, T_WALK["shown"] * t)
+    pose.turn(NECK, x=3.0 * wave(t, 2), z=3.0 * wave(t))
+    pose.turn(HEAD, x=-3.0 * wave(t, 2), z=-3.0 * wave(t))
+    pose.turn(TAIL_BONE, z=8.0 * wave(t))
+    travel = T_WALK["speed"] * T_WALK["seconds"] * T_WALK["duty"]
+    for s, front, hind in legs:
+        for names, joints, start, inward in ((front, T_FRONT, 0.0 if s > 0 else 0.5, 0.006), (hind, T_HIND, 0.5 if s > 0 else 0.0, -0.006)):
+            back, swung = stance(t, start, T_WALK["duty"], travel)
+            lift = sin(pi * swung) ** 2                                              # up and down without a knock
+            reach(pose, names, mirrored(s, joints[2]) + Vector((0, back + inward, 0.016 * lift)), tipped(16.0 * lift))
+
+
+def _roll(legs, pose, t):
+    """Rolling: the neck stretched ahead, the feet up and trailing a little, swaying on the board."""
+    _spin(pose, T_ROLL["shown"] * t)
+    sway = wave(t)
+    pose.turn(BOARD, y=1.2 * sway)
+    for name in AXLES:
+        pose.turn(name, y=-1.2 * sway)                                                   # the wheels stay flat on the floor
+    pose.turn(HIPS, y=2.2 * sway)
+    pose.shift(NECK, (0, -0.008, 0))
+    pose.turn(NECK, x=-8.0 + 2.0 * wave(t, 2), y=-1.5 * sway)
+    pose.turn(HEAD, x=8.0 - 2.0 * wave(t, 2), z=5.0 * sway)
+    pose.turn(TAIL_BONE, x=18.0, z=8.0 * wave(t, 3))
+    for s, front, hind in legs:
+        for names, joints, back in ((front, T_FRONT, 0.030), (hind, T_HIND, 0.034)):
+            flutter = 0.003 * wave(t, 4, 0.25 * s)
+            reach(pose, names, mirrored(s, joints[2]) + Vector((s * 0.008, back, 0.034 + flutter)), tipped(42.0))
+
+
+MODELS = {"rabbit": rabbit, "macaw": macaw, "tortoise": tortoise}
+ONCE = (LIE, RISE)
