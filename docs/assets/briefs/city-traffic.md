@@ -38,18 +38,18 @@ Width x height x length in meters.
 | `GV_WoodWagon_Fifties_01` | Wooden wagon, 1950s | 1.88 x 1.48 x 4.00 | 2,148 / 634 |
 | `GV_TaxiParis_Fifties_01` | Paris taxi, 1950s | 1.70 x 1.62 x 4.47 | 2,076 / 704 |
 | `GV_ClothTop_Fifties_01` | Cloth-roofed small car, 1950s | 1.48 x 1.58 x 3.87 | 2,065 / 712 |
-| `GV_RibbedVan_Fifties_01` | Corrugated van, 1950s | 2.35 x 2.32 x 4.33 | 2,152 / 784 |
+| `GV_RibbedVan_Fifties_01` | Corrugated van, 1950s | 2.35 x 2.32 x 4.33 | 2,172 / 636 |
 | `GV_PlatformBus_Fifties_01` | Open-platform bus, 1950s | 2.35 x 2.86 x 9.60 | 2,061 / 692 |
 | `GV_TaxiTokyo_Fifties_01` | Tokyo taxi, 1950s | 1.50 x 1.61 x 4.08 | 2,096 / 484 |
-| `GV_ThreeWheelTruck_Fifties_01` | Three-wheeled truck, 1950s | 1.95 x 1.88 x 4.29 | 1,642 / 628 |
+| `GV_ThreeWheelTruck_Fifties_01` | Three-wheeled truck, 1950s | 1.95 x 1.88 x 4.29 | 1,762 / 652 |
 | `GV_BonnetBus_Fifties_01` | Bonnet bus, 1950s | 2.48 x 2.82 x 8.04 | 1,936 / 683 |
 | `GV_Limousine_Fifties_01` | Limousine, 1950s | 2.29 x 1.59 x 6.18 | 2,054 / 456 |
 | `GV_Limousine_01` | Stretch limousine | 2.27 x 1.49 x 8.74 | 1,810 / 444 |
 | `GV_BlackCab_Neon_01` | Black cab, neon future | 1.92 x 1.97 x 4.72 | 1,484 / 404 |
-| `GV_DoubleDecker_Neon_01` | Double-decker bus, neon future | 2.48 x 4.18 x 10.28 | 1,614 / 746 |
-| `GV_GardenBus_Neon_01` | Garden bus, neon future | 2.50 x 3.39 x 9.97 | 1,968 / 856 |
+| `GV_DoubleDecker_Neon_01` | Double-decker bus, neon future | 2.48 x 4.18 x 10.28 | 1,614 / 770 |
+| `GV_GardenBus_Neon_01` | Garden bus, neon future | 2.50 x 3.39 x 9.97 | 1,968 / 900 |
 | `GV_TaxiTokyo_Neon_01` | Tokyo taxi, neon future | 1.60 x 2.04 x 3.77 | 1,332 / 420 |
-| `GV_KeiVan_Neon_01` | Tiny van, neon future | 1.48 x 2.17 x 3.43 | 1,502 / 454 |
+| `GV_KeiVan_Neon_01` | Tiny van, neon future | 1.48 x 2.17 x 3.43 | 1,514 / 466 |
 
 ## Parts
 
@@ -59,7 +59,7 @@ Width x height x length in meters.
 - **Wooden wagon**: a frame of planks with cream panels painted into the sides; two wooden doors with windows at the back.
 - **Corrugated van**: nine ribs a side, front mudguards, a flap over two doors.
 - **Open-platform bus**: platform with a low wall, slim posts that carry the roof, a chain across the way in and a step.
-- **Three-wheeled truck**: wheel on a fork under an arch in the nose, wooden bed with boards, baskets and crates.
+- **Three-wheeled truck**: wheel on a fork under an arch in the nose, wooden bed with boards and crates.
 - **Bonnet bus**: hood, folding door in the middle of the left side.
 - **Limousines**: three windows a side in the 1950s, six today.
 - **Neon**: the cab keeps its round lamps and high roof, the double-decker carries solar panels, the garden bus shrubs in a bed on its roof, the Tokyo taxi a lantern, the tiny van parcels on a rack.

@@ -17,8 +17,8 @@ from traffic_kit import (BLACK, CHROME, DARK, END, GLASS, LAMP, PILLAR, PLAIN, R
                          picture_back, picture_front, picture_top, rod, strip, sweep, vehicle)
 
 PIECES, _piece = lib.registry()
-CREAM, RED, TEAL, BLUE, GREEN, MAROON, MINT, GREY = "enamel_cream", "cloth_red", "trailer_teal", "truck_blue", "roof_green", "barn_red", "tile_green", "siding_grey"
-WOOD, CANVAS, NAVY = "wood_light", "office_dark", "navy"
+CREAM, RED, TEAL, BLUE, GREEN, MAROON, GREY = "enamel_cream", "cloth_red", "trailer_teal", "truck_blue", "roof_green", "barn_red", "siding_grey"
+WOOD, CANVAS = "wood_light", "office_dark"
 FIFTIES = {"wheel": PLAIN, "far_hub": (TYRE, WHITE), "round_lamps": True}
 DULL = {**FIFTIES, "wheel": tuple((deep, share, CREAM if hue == WHITE else hue) for deep, share, hue in PLAIN), "far_hub": (TYRE, CREAM)}
 BUS_WHEEL = ((1.0, 0.80, TYRE), (1.0, 1.0, TYRE), (0.06, 1.0, TYRE), (0.0, 0.90, TYRE), (0.04, 0.62, CREAM), (0.30, 0.50, CREAM), (0.05, 0.22, STEEL))
@@ -51,7 +51,7 @@ def _platform_side(p, far):
     picture(p, GLASS, BLACK, strip(-0.67, -0.60, 1.14, 1.69), RIGHT)
     picture(p, GLASS, BLACK, strip(-0.14, -0.05, 1.14, 1.69), RIGHT)
     block(p, STEEL, (0.0, -0.86, 0.30), (0.77, -0.06, 0.38))
-    for x, y, w, d, h, hue in ((0.36, -0.30, 0.56, 0.22, 0.42, "leather_brown"), (0.40, -0.55, 0.44, 0.18, 0.32, MAROON)):
+    for x, y, w, d, h, hue in ((0.36, -0.30, 0.56, 0.22, 0.42, "leather_brown"), (0.40, -0.55, 0.44, 0.18, 0.32, "tan")):
         block(p, hue, (x - w / 2, y - d / 2, 0.37), (x + w / 2, y + d / 2, 0.37 + h), cut=0.0 if far else 0.03)
         if not far:
             block(p, BLACK, (x - 0.07, y - 0.015, 0.36 + h), (x + 0.07, y + 0.015, 0.40 + h))
@@ -71,7 +71,7 @@ def black_cab(p, far):
     lib.skin(p, GLASS, [[(-0.71, y, z), (0.71, y, z), (0.71, y + 0.03, z), (-0.71, y + 0.03, z)] for y, z in ((-0.86, 1.15), (-0.66, 1.70))])
     era.screen_frame(p, BLACK, (-0.85, 0.72, 1.15), (-0.65, 0.70, 1.69), 0.030)
     block(p, BLACK, (-0.735, -0.72, 1.665), (0.735, 0.00, 1.765))
-    slatted(p, far, -2.04, 0.54, 0.50, 1.12)
+    slatted(p, far, -2.04, 0.54, 0.50, 1.12, DARK)
     free_lamps(p, far, ((0.47, 0.86),), -1.90)
     for s in SIDES:
         block(p, BLACK, (s * 0.47 - 0.03, -1.90, 0.70), (s * 0.47 + 0.03, -1.80, 0.86))
@@ -107,13 +107,7 @@ def _half_cab(p, far):
         w = 0.50 / (1 if far else 5)
         block(p, BLACK, (0.14 + w * k + 0.01, -3.915, 0.70), (0.14 + w * (k + 1) - 0.01, -3.89, 1.38))
     path = [*arc(-3.02, 0.50, 0.55, 5, 150, 3 if far else 6), (-2.44, 0.44)]
-    section = ((0.755, 0.0), (1.145, -0.02), (1.145, 0.03), (1.10, 0.06), (0.755, 0.06))
-    rows = []
-    for k, (y, z) in enumerate(path):
-        (y0, z0), (y1, z1) = path[max(0, k - 1)], path[min(len(path) - 1, k + 1)]
-        long = ((y1 - y0) ** 2 + (z1 - z0) ** 2) ** 0.5
-        rows.append([(x, y - (z1 - z0) / long * up, z + (y1 - y0) / long * up) for x, up in section])
-    lib.skin(p, RED, rows)
+    wing(p, RED, 0.755, 1.145, path, 0.06, LEFT)
 
 
 def _rear_platform(p, far):
@@ -147,12 +141,12 @@ def double_decker(p, far):
     block(p, RED, (-0.94, -3.66, 4.20), (0.94, 3.68, 4.38), cut=0.0 if far else 0.16)
     block(p, BLACK, (-0.62, -3.915, 2.63), (0.62, -3.88, 2.88))
     block(p, CREAM, (-0.56, -3.93, 2.67), (0.56, -3.90, 2.84))
-    for x, y, z, r in ((0.94, -3.50, 0.86, 0.10), (-0.94, -3.90, 0.84, 0.10)):
+    for x, y, z, r in ((0.94, -3.44, 1.03, 0.085), (-0.94, -3.90, 0.84, 0.10)):
         if far:
-            p.box(LAMP, (x, y, z), (0.20, 0.12, 0.20))
+            p.box(LAMP, (x, y, z), (2 * r, 0.12, 2 * r))
         else:
             era.round_lamp(p, LAMP, (x, y, z), r, 0.12)
-    block(p, STEEL, (0.74, -3.48, 0.82), (0.98, -3.38, 0.90))
+    block(p, STEEL, (0.74, -3.42, 1.00), (0.96, -3.34, 1.06))
     for x in (-1.0, 0.16):
         p.box(REAR, (x, 3.905, 0.80), (0.11, 0.05, 0.14))
     kit._wheels(p, far, DECKER)
@@ -171,8 +165,8 @@ def wood_wagon(p, far):
                 0.92, (-1.16, 1.03), 0.29, GREEN, doors=(-0.66, 0.24), handles=((0.10, 0.84),), front=((0.50, 0.68, 0.18, 0.17),), rear=((0.66, 0.66, 0.08, 0.12),),
                 grille=(0.56, 0.60, 0.22, CHROME), bumper=(0.38, 0.38, 0.10, CHROME), mirror=(-0.58, 0.95), plates=(0.38, 0.54), tyre=0.14, lean=0.13, cab_in=0.08, **FIFTIES)
     vehicle(p, far, plan)
-    picture(p, GREEN, CREAM, strip(0.28, 1.84, 0.62, 0.97))
-    for a, b, c, d in ((0.28, 0.35, 0.60, 0.98), (0.95, 1.02, 0.60, 0.98), (1.70, 1.80, 0.60, 0.98), (0.28, 1.80, 0.60, 0.67), (0.28, 1.80, 0.90, 0.98)):
+    picture(p, GREEN, CREAM, strip(0.28, 1.72, 0.62, 0.97))
+    for a, b, c, d in ((0.28, 0.35, 0.60, 0.98), (0.95, 1.02, 0.60, 0.98), (1.64, 1.72, 0.60, 0.98), (0.28, 1.72, 0.60, 0.67), (0.28, 1.72, 0.90, 0.98)):
         picture(p, CREAM, WOOD, strip(a, b, c, d))
     picture(p, GREEN, WOOD, strip(0.90, 1.06, 0.97, 1.385))
     picture(p, GREEN, WOOD, strip(1.56, 1.84, 0.97, 1.385))
@@ -207,7 +201,7 @@ def paris_taxi(p, far):
     sign(p, far, WHITE, -0.22, 1.48, 0.34, 0.14, 0.14)
     kit._wheels(p, far, plan)
     if not far:
-        kit._plates(p, replace(plan, plates=(0.45, 0.50)), -2.17, 2.13)
+        kit._plates(p, replace(plan, plates=(0.45, 0.66)), -2.17, 2.11)
         kit._mirrors(p, replace(plan, mirror=(-0.56, 1.02), width=1.52))
     return p
 
@@ -241,9 +235,10 @@ def cloth_top(p, far):
 
 
 def _stripes(p):
-    """The corrugation of the van from far off: darker lines along its sides."""
-    for z, end in ((0.84, 2.00), (1.16, 2.00), (1.46, 1.94), (1.74, 1.94), (2.02, 1.94)):
-        picture(p, GREY, "office_grey", strip(-0.30, end, z, z + 0.05))
+    """The corrugation of the van from far off: a few ribs along its sides, in its own color."""
+    for s in SIDES:
+        for z, x in ((0.90, 0.965), (1.16, 0.955), (1.50, 0.915), (1.80, 0.905)):
+            block(p, GREY, (min(s * x, s * (x + 0.03)), -0.30, z), (max(s * x, s * (x + 0.03)), 1.94, z + 0.05))
 
 
 def _ribs(p, plan):
@@ -261,12 +256,13 @@ def ribbed_van(p, far):
     plan = Plan(2.00, 0.24, 0.80, [(-2.08, 0.50, 1.10, 0.14), (-1.94, 0.62, 1.24, 0.04), (-1.28, 0.96, 1.30, 0), (2.02, 0.98, 1.30, 0), (2.10, 0.96, 1.28, 0.06)],
                 [(-1.34, 1.31, SCREEN), (-1.14, 2.02, WINDOW), (-0.42, 2.20, PILLAR), (-0.24, 2.24, PILLAR), (1.96, 2.32, PILLAR), (2.07, 2.28, END)], 1.26, (-1.42, 1.08), 0.34, GREY,
                 doors=(-1.10, -0.36), handles=((-1.02, 1.08),), front=((0.52, 0.86, 0.20, 0.19),), rear=((0.84, 0.66, 0.09, 0.12),), cab_in=0.07, lean=0.04, tyre=0.17,
-                plates=(0.40, 0.52), mirror=(-1.16, 1.50), **DULL)
+                plates=(0.55, 0.52), mirror=(-1.16, 1.50), **DULL)
     vehicle(p, far, replace(plan, front=()))
     p.box(STEEL, (0, -2.05, 0.66), (0.62, 0.12, 0.50))
     for k in range(1 if far else 4):
         block(p, GREY, (-0.27, -2.13, 0.47 + 0.12 * k), (0.27, -2.10, (0.85 if far else 0.53) + 0.12 * k))
     free_lamps(p, far, ((0.66, 0.90),), -1.92)
+    sweep(p, GREY, [(0, -1.345, 1.28), (0, -1.145, 2.10)], 0.024, n=4)
     for s in SIDES:
         block(p, GREY, (s * 0.62 - 0.07, -1.91, 0.82), (s * 0.62 + 0.07, -1.68, 0.98))
     path = [*arc(-1.42, 0.34, 0.39, 0, 135, 3 if far else 6), (-0.96, 0.34)]
@@ -365,18 +361,24 @@ def _three_wheels(p, far):
         for s in SIDES:
             era.plain_wheel(p, s, (s * half, front, r), r, half * 1.2, TYRE, CREAM)
             era.plain_wheel(p, s, (s * 0.84, back, r), r, TRIKE.tyre, TYRE, CREAM)
-        p.box(STEEL, (0, back, 0.60), (1.40, 0.20, 0.66))
+        p.box(STEEL, (0, back, 0.36), (1.40, 0.14, 0.14))
+        for s in SIDES:
+            p.box(STEEL, (s * 0.50, back, 0.60), (0.08, 0.60, 0.50))
         return
-    side = [(half, r * 0.24, CHROME), (half * 0.8, r * 0.58, CREAM), (half, r * 0.88, TYRE), (half * 0.84, r, TYRE)]
+    side = [(half, r * 0.24, CHROME), (half * 0.9, r * 0.28, CREAM), (half * 0.8, r * 0.62, CREAM), (half, r * 0.90, TYRE), (half * 0.84, r, TYRE)]
     with p.part("Wheel_Front", pivot=(0, front, r), kind="spin", axis="x", limit=360.0):
-        profile = [(half + d, q, c) for d, q, c in side] + [(half - d, q, c) for (d, q, _), c in zip(reversed(side), (TYRE, CREAM, CHROME, CHROME))]
+        profile = [(half + d, q, c) for d, q, c in side] + [(half - d, q, c) for (d, q, _), c in zip(reversed(side), (TYRE, CREAM, CREAM, CHROME, CHROME))]
         era.turned_wheel(p, 1, (half, front, r), profile, 12)
     profile = [(deep * TRIKE.tyre, share * r, colour) for deep, share, colour in TRIKE.wheel]
     for s in SIDES:
         with p.part(f"Wheel_R{era.letter(s)}", pivot=(s * (0.815 - half), back, r), kind="spin", axis="x", limit=360.0):
             era.turned_wheel(p, s, (s * 0.815, back, r), profile, 12)
     lib.lathe(p, STEEL, [(-0.72, 0.045), (0.72, 0.045)], centre=(back, r), axis="x", n=6)
-    p.box(STEEL, (0, back, 0.58), (1.00, 0.50, 0.60))
+    p.box(STEEL, (0, back, 0.36), (0.36, 0.34, 0.30))
+    for s in SIDES:
+        block(p, STEEL, (s * 0.50 - 0.04, back - 0.40, r - 0.03), (s * 0.50 + 0.04, back + 0.40, r + 0.09))                    # a leaf spring and its hangers
+        for y in (back - 0.38, back + 0.34):
+            block(p, STEEL, (s * 0.50 - 0.03, y, r), (s * 0.50 + 0.03, y + 0.05, 0.84))
     lib.lathe(p, STEEL, [(-0.17, 0.03), (0.17, 0.03)], centre=(front, r), axis="x", n=6)
     for s in SIDES:
         rod(p, STEEL, (s * 0.15, front, r), (s * 0.15, front + 0.10, 0.80), 0.030, n=4)
@@ -384,7 +386,7 @@ def _three_wheels(p, far):
 
 @pair(PIECES, "ThreeWheel50s", "GV_ThreeWheelTruck_Fifties")
 def three_wheel_truck(p, far):
-    """A light truck on three wheels: a nose like a boat's bow over the one in front, a wooden bed with baskets and crates."""
+    """A light truck on three wheels: a nose like a boat's bow over the one in front, a wooden bed with crates."""
     hull = TRIKE
     if far:                                                                       # a far body has no arches: its nose stands higher instead
         nose = [(-2.08, 0.34, 0.92, 0.24), (-1.94, 0.50, 1.10, 0.20), (-1.30, 0.80, 1.18, 0.24), (-1.10, 0.88, 1.18, 0.20), (-1.02, 0.91, 1.18, 0)]
@@ -416,7 +418,7 @@ def three_wheel_truck(p, far):
     if not far:
         block(p, WHITE, (-0.15, 2.09, 0.66), (0.15, 2.12, 0.79))
         kit._mirrors(p, replace(TRIKE, mirror=(-0.84, 1.30)))
-        block(p, CHROME, (-0.16, -2.105, 0.66), (0.16, -2.05, 0.84))
+        block(p, WHITE, (-0.15, -2.105, 0.68), (0.15, -2.05, 0.81))
     return p
 
 

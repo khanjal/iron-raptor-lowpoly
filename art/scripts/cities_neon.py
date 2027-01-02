@@ -43,7 +43,7 @@ def double_decker(p, far):
         block(p, RED, (x[0], -4.84, 2.11), (x[1], 5.00, 2.52))
         block(p, CYAN, (x[0] - 0.008, -4.70, 2.32), (x[1] + 0.008, 4.90, 2.36))
     block(p, RED, (-1.235, -5.06, 2.51), (1.235, 5.06, 2.80))
-    storey(p, RED, PANE, posts(-5.05, 5.05, 1 if far else 4, 0.16), 2.78, 3.72, 4.10, 1.225, nose=0.98)
+    storey(p, RED, PANE, posts(-5.05, 5.05, 2 if far else 4, 0.16), 2.78, 3.72, 4.10, 1.225, nose=0.98)
     back_window(p, RED, PANE, 0.80, 2.90, 3.66)
     for y0, y1 in ((-4.66, -3.86), (-0.60, 0.60)):
         for ground in (RED, CYAN, PANE):
@@ -63,7 +63,7 @@ def double_decker(p, far):
 def garden_bus(p, far):
     """A glass bus in pale green with a bed of shrubs along its roof, round at both ends, its doors on the right."""
     plan = neon_plan(2.50, 0.26, 0.90, [(-4.96, 0.74, 0.96, 0.12), (-4.70, 0.94, 1.00, 0.02), (-4.20, 1.0, 1.02, 0), (4.20, 1.0, 1.02, 0), (4.70, 0.94, 1.00, 0.02), (4.96, 0.74, 0.96, 0.12)],
-                     [(-4.82, 1.02, SCREEN), (-4.36, 2.60, WINDOW), *kit.panes(-4.00, 4.10, 2 if far else 6, 2.74, 0.14), (4.12, 2.74, PILLAR), (4.36, 2.60, SCREEN), (4.82, 1.02, END)], 1.00, (-3.00, 3.00), 0.44, MINT,
+                     [(-4.82, 1.02, SCREEN), (-4.36, 2.60, WINDOW), *kit.panes(-4.00, 4.10, 3 if far else 6, 2.74, 0.14), (4.12, 2.74, PILLAR), (4.36, 2.60, SCREEN), (4.82, 1.02, END)], 1.00, (-3.00, 3.00), 0.44, MINT,
                      tyre=0.28, lean=0.05, cab_in=0.07, light=GREEN_LIGHT)
     vehicle(p, far, plan)
     bars(p, (-4.95, 0.70, 1.50), (4.95, 0.78, 1.50))
@@ -109,7 +109,7 @@ def kei_van(p, far):
     if not far:
         block(p, BLACK, (-0.008, 1.55, 0.40), (0.008, 1.69, 0.79))                  # the gap between its two rear doors
         block(p, BLACK, (-0.008, 1.55, 0.97), (0.008, 1.668, 1.20))
-    for y in (-0.30, 0.50, 1.20):
+    for y in (-0.22, 0.28, 0.62, 1.14):
         block(p, SHELL, (-0.56, y - 0.025, 1.84), (0.56, y + 0.025, 1.92))
     for x, y, w, d, h, hue in ((-0.24, 0.02, 0.50, 0.66, 0.26, "tan"), (0.30, 0.20, 0.42, 0.70, 0.18, "basket_orange"), (0.02, 0.86, 0.78, 0.72, 0.24, "tan")):
         block(p, hue, (x - w / 2, y - d / 2, 1.90), (x + w / 2, y + d / 2, 1.91 + h), cut=0.0 if far else 0.02)

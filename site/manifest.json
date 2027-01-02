@@ -277235,692 +277235,6 @@
    ]
   },
   {
-   "id": "GV_DoubleDecker_FiftiesFar_01",
-   "name": "Double-decker bus, 1950s, distant",
-   "type": "vehicles/road/city-bus",
-   "tags": [
-    "1950s",
-    "background",
-    "black",
-    "blue",
-    "bus",
-    "cab",
-    "city",
-    "classic",
-    "distant",
-    "fifties",
-    "gray",
-    "green",
-    "grey",
-    "half",
-    "lod",
-    "london",
-    "maroon",
-    "mint",
-    "new",
-    "open",
-    "pink",
-    "platform",
-    "pole",
-    "red",
-    "retro",
-    "sky-blue",
-    "stairs",
-    "street",
-    "teal",
-    "traffic"
-   ],
-   "rigged": false,
-   "interactive": false,
-   "triangles": 894,
-   "size": [
-    2.32,
-    4.38,
-    7.89
-   ],
-   "glb": "models/GV_DoubleDecker_FiftiesFar_01.glb",
-   "thumb": "thumbs/GV_DoubleDecker_FiftiesFar_01.png",
-   "parts": {},
-   "clips": [],
-   "variants": [
-    "GV_DoubleDecker_Fifties_01"
-   ],
-   "paintable": [
-    {
-     "part": "Body",
-     "swatch": 13,
-     "hex": "#B8443B"
-    }
-   ],
-   "paints": [
-    {
-     "name": "Red",
-     "hex": "#B8443B",
-     "swap": {}
-    },
-    {
-     "name": "Pink",
-     "hex": "#EFB3AC",
-     "swap": {
-      "13": "#EFB3AC"
-     }
-    },
-    {
-     "name": "Green",
-     "hex": "#3F5F46",
-     "swap": {
-      "13": "#3F5F46"
-     }
-    },
-    {
-     "name": "Sky blue",
-     "hex": "#8FAEC4",
-     "swap": {
-      "13": "#8FAEC4"
-     }
-    },
-    {
-     "name": "Maroon",
-     "hex": "#8E2F2A",
-     "swap": {
-      "13": "#8E2F2A"
-     }
-    },
-    {
-     "name": "Teal",
-     "hex": "#5FA5A0",
-     "swap": {
-      "13": "#5FA5A0"
-     }
-    },
-    {
-     "name": "Mint",
-     "hex": "#7FA98A",
-     "swap": {
-      "13": "#7FA98A"
-     }
-    },
-    {
-     "name": "Black",
-     "hex": "#1B1B1E",
-     "swap": {
-      "13": "#1B1B1E"
-     }
-    },
-    {
-     "name": "Gray",
-     "hex": "#9EA3A6",
-     "swap": {
-      "13": "#9EA3A6"
-     }
-    },
-    {
-     "name": "Blue",
-     "hex": "#2F5F8F",
-     "swap": {
-      "13": "#2F5F8F"
-     }
-    }
-   ]
-  },
-  {
-   "id": "GV_DoubleDecker_Fifties_01",
-   "name": "Double-decker bus, 1950s",
-   "type": "vehicles/road/city-bus",
-   "tags": [
-    "1950s",
-    "black",
-    "blue",
-    "bus",
-    "cab",
-    "city",
-    "classic",
-    "fifties",
-    "gray",
-    "green",
-    "grey",
-    "half",
-    "london",
-    "maroon",
-    "mint",
-    "new",
-    "open",
-    "pink",
-    "platform",
-    "pole",
-    "red",
-    "retro",
-    "sky-blue",
-    "stairs",
-    "street",
-    "teal",
-    "traffic"
-   ],
-   "rigged": false,
-   "interactive": true,
-   "triangles": 2187,
-   "size": [
-    2.29,
-    4.38,
-    7.884
-   ],
-   "glb": "models/GV_DoubleDecker_Fifties_01.glb",
-   "thumb": "thumbs/GV_DoubleDecker_Fifties_01.png",
-   "parts": {
-    "Wheel_FL": {
-     "kind": "spin",
-     "axis": [
-      1,
-      0,
-      0
-     ],
-     "pivot": [
-      0.98,
-      0.5,
-      3.02
-     ],
-     "limit": 360.0,
-     "rest": 0.0,
-     "label": "Front left wheel",
-     "short": "Front left",
-     "group": "Wheels"
-    },
-    "Wheel_FR": {
-     "kind": "spin",
-     "axis": [
-      1,
-      0,
-      0
-     ],
-     "pivot": [
-      -0.98,
-      0.5,
-      3.02
-     ],
-     "limit": 360.0,
-     "rest": 0.0,
-     "label": "Front right wheel",
-     "short": "Front right",
-     "group": "Wheels"
-    },
-    "Wheel_RL": {
-     "kind": "spin",
-     "axis": [
-      1,
-      0,
-      0
-     ],
-     "pivot": [
-      0.98,
-      0.5,
-      -1.96
-     ],
-     "limit": 360.0,
-     "rest": 0.0,
-     "label": "Rear left wheel",
-     "short": "Rear left",
-     "group": "Wheels"
-    },
-    "Wheel_RR": {
-     "kind": "spin",
-     "axis": [
-      1,
-      0,
-      0
-     ],
-     "pivot": [
-      -0.98,
-      0.5,
-      -1.96
-     ],
-     "limit": 360.0,
-     "rest": 0.0,
-     "label": "Rear right wheel",
-     "short": "Rear right",
-     "group": "Wheels"
-    }
-   },
-   "clips": [],
-   "variants": [
-    "GV_DoubleDecker_FiftiesFar_01"
-   ],
-   "interactions": "models/GV_DoubleDecker_Fifties_01.interactions.json",
-   "paintable": [
-    {
-     "part": "Body",
-     "swatch": 13,
-     "hex": "#B8443B"
-    }
-   ],
-   "paints": [
-    {
-     "name": "Red",
-     "hex": "#B8443B",
-     "swap": {}
-    },
-    {
-     "name": "Pink",
-     "hex": "#EFB3AC",
-     "swap": {
-      "13": "#EFB3AC"
-     }
-    },
-    {
-     "name": "Green",
-     "hex": "#3F5F46",
-     "swap": {
-      "13": "#3F5F46"
-     }
-    },
-    {
-     "name": "Sky blue",
-     "hex": "#8FAEC4",
-     "swap": {
-      "13": "#8FAEC4"
-     }
-    },
-    {
-     "name": "Maroon",
-     "hex": "#8E2F2A",
-     "swap": {
-      "13": "#8E2F2A"
-     }
-    },
-    {
-     "name": "Teal",
-     "hex": "#5FA5A0",
-     "swap": {
-      "13": "#5FA5A0"
-     }
-    },
-    {
-     "name": "Mint",
-     "hex": "#7FA98A",
-     "swap": {
-      "13": "#7FA98A"
-     }
-    },
-    {
-     "name": "Black",
-     "hex": "#1B1B1E",
-     "swap": {
-      "13": "#1B1B1E"
-     }
-    },
-    {
-     "name": "Gray",
-     "hex": "#9EA3A6",
-     "swap": {
-      "13": "#9EA3A6"
-     }
-    },
-    {
-     "name": "Blue",
-     "hex": "#2F5F8F",
-     "swap": {
-      "13": "#2F5F8F"
-     }
-    }
-   ]
-  },
-  {
-   "id": "GV_DoubleDecker_NeonFar_01",
-   "name": "Double-decker bus, neon future, distant",
-   "type": "vehicles/road/city-bus",
-   "tags": [
-    "background",
-    "black",
-    "blue",
-    "bus",
-    "city",
-    "cyberpunk",
-    "distant",
-    "future",
-    "futuristic",
-    "glass",
-    "gray",
-    "grey",
-    "lime",
-    "lod",
-    "london",
-    "mint",
-    "navy",
-    "neon",
-    "new",
-    "orange",
-    "panels",
-    "red",
-    "sand",
-    "sci-fi",
-    "solar",
-    "street",
-    "traffic",
-    "violet",
-    "white",
-    "yellow"
-   ],
-   "rigged": false,
-   "interactive": false,
-   "triangles": 746,
-   "size": [
-    2.53,
-    4.18,
-    10.28
-   ],
-   "glb": "models/GV_DoubleDecker_NeonFar_01.glb",
-   "thumb": "thumbs/GV_DoubleDecker_NeonFar_01.png",
-   "parts": {},
-   "clips": [],
-   "variants": [
-    "GV_DoubleDecker_Neon_01"
-   ],
-   "paintable": [
-    {
-     "part": "Body",
-     "swatch": 102,
-     "hex": "#C0392B"
-    }
-   ],
-   "paints": [
-    {
-     "name": "Red",
-     "hex": "#C0392B",
-     "swap": {}
-    },
-    {
-     "name": "Lime",
-     "hex": "#7FD36B",
-     "swap": {
-      "102": "#7FD36B"
-     }
-    },
-    {
-     "name": "Yellow",
-     "hex": "#E0B83A",
-     "swap": {
-      "102": "#E0B83A"
-     }
-    },
-    {
-     "name": "Sand",
-     "hex": "#D9CDB5",
-     "swap": {
-      "102": "#D9CDB5"
-     }
-    },
-    {
-     "name": "Blue",
-     "hex": "#2F6F9F",
-     "swap": {
-      "102": "#2F6F9F"
-     }
-    },
-    {
-     "name": "Gray",
-     "hex": "#B8BBBE",
-     "swap": {
-      "102": "#B8BBBE"
-     }
-    },
-    {
-     "name": "Violet",
-     "hex": "#6E4FA0",
-     "swap": {
-      "102": "#6E4FA0"
-     }
-    },
-    {
-     "name": "Orange",
-     "hex": "#D9702A",
-     "swap": {
-      "102": "#D9702A"
-     }
-    },
-    {
-     "name": "Black",
-     "hex": "#1B1B1E",
-     "swap": {
-      "102": "#1B1B1E"
-     }
-    },
-    {
-     "name": "White",
-     "hex": "#F2F2EE",
-     "swap": {
-      "102": "#F2F2EE"
-     }
-    },
-    {
-     "name": "Mint",
-     "hex": "#7FA98A",
-     "swap": {
-      "102": "#7FA98A"
-     }
-    },
-    {
-     "name": "Navy",
-     "hex": "#2B3A55",
-     "swap": {
-      "102": "#2B3A55"
-     }
-    }
-   ]
-  },
-  {
-   "id": "GV_DoubleDecker_Neon_01",
-   "name": "Double-decker bus, neon future",
-   "type": "vehicles/road/city-bus",
-   "tags": [
-    "black",
-    "blue",
-    "bus",
-    "city",
-    "cyberpunk",
-    "future",
-    "futuristic",
-    "glass",
-    "gray",
-    "grey",
-    "lime",
-    "london",
-    "mint",
-    "navy",
-    "neon",
-    "new",
-    "orange",
-    "panels",
-    "red",
-    "sand",
-    "sci-fi",
-    "solar",
-    "street",
-    "traffic",
-    "violet",
-    "white",
-    "yellow"
-   ],
-   "rigged": false,
-   "interactive": true,
-   "triangles": 1614,
-   "size": [
-    2.475,
-    4.18,
-    10.28
-   ],
-   "glb": "models/GV_DoubleDecker_Neon_01.glb",
-   "thumb": "thumbs/GV_DoubleDecker_Neon_01.png",
-   "parts": {
-    "Wheel_FL": {
-     "kind": "spin",
-     "axis": [
-      1,
-      0,
-      0
-     ],
-     "pivot": [
-      1.075,
-      0.47,
-      3.2
-     ],
-     "limit": 360.0,
-     "rest": 0.0,
-     "label": "Front left wheel",
-     "short": "Front left",
-     "group": "Wheels"
-    },
-    "Wheel_FR": {
-     "kind": "spin",
-     "axis": [
-      1,
-      0,
-      0
-     ],
-     "pivot": [
-      -1.075,
-      0.47,
-      3.2
-     ],
-     "limit": 360.0,
-     "rest": 0.0,
-     "label": "Front right wheel",
-     "short": "Front right",
-     "group": "Wheels"
-    },
-    "Wheel_RL": {
-     "kind": "spin",
-     "axis": [
-      1,
-      0,
-      0
-     ],
-     "pivot": [
-      1.075,
-      0.47,
-      -2.9
-     ],
-     "limit": 360.0,
-     "rest": 0.0,
-     "label": "Rear left wheel",
-     "short": "Rear left",
-     "group": "Wheels"
-    },
-    "Wheel_RR": {
-     "kind": "spin",
-     "axis": [
-      1,
-      0,
-      0
-     ],
-     "pivot": [
-      -1.075,
-      0.47,
-      -2.9
-     ],
-     "limit": 360.0,
-     "rest": 0.0,
-     "label": "Rear right wheel",
-     "short": "Rear right",
-     "group": "Wheels"
-    }
-   },
-   "clips": [],
-   "variants": [
-    "GV_DoubleDecker_NeonFar_01"
-   ],
-   "interactions": "models/GV_DoubleDecker_Neon_01.interactions.json",
-   "paintable": [
-    {
-     "part": "Body",
-     "swatch": 102,
-     "hex": "#C0392B"
-    }
-   ],
-   "paints": [
-    {
-     "name": "Red",
-     "hex": "#C0392B",
-     "swap": {}
-    },
-    {
-     "name": "Lime",
-     "hex": "#7FD36B",
-     "swap": {
-      "102": "#7FD36B"
-     }
-    },
-    {
-     "name": "Yellow",
-     "hex": "#E0B83A",
-     "swap": {
-      "102": "#E0B83A"
-     }
-    },
-    {
-     "name": "Sand",
-     "hex": "#D9CDB5",
-     "swap": {
-      "102": "#D9CDB5"
-     }
-    },
-    {
-     "name": "Blue",
-     "hex": "#2F6F9F",
-     "swap": {
-      "102": "#2F6F9F"
-     }
-    },
-    {
-     "name": "Gray",
-     "hex": "#B8BBBE",
-     "swap": {
-      "102": "#B8BBBE"
-     }
-    },
-    {
-     "name": "Violet",
-     "hex": "#6E4FA0",
-     "swap": {
-      "102": "#6E4FA0"
-     }
-    },
-    {
-     "name": "Orange",
-     "hex": "#D9702A",
-     "swap": {
-      "102": "#D9702A"
-     }
-    },
-    {
-     "name": "Black",
-     "hex": "#1B1B1E",
-     "swap": {
-      "102": "#1B1B1E"
-     }
-    },
-    {
-     "name": "White",
-     "hex": "#F2F2EE",
-     "swap": {
-      "102": "#F2F2EE"
-     }
-    },
-    {
-     "name": "Mint",
-     "hex": "#7FA98A",
-     "swap": {
-      "102": "#7FA98A"
-     }
-    },
-    {
-     "name": "Navy",
-     "hex": "#2B3A55",
-     "swap": {
-      "102": "#2B3A55"
-     }
-    }
-   ]
-  },
-  {
    "id": "GV_GardenBus_NeonFar_01",
    "name": "Garden bus, neon future, distant",
    "type": "vehicles/road/city-bus",
@@ -277959,7 +277273,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 856,
+   "triangles": 900,
    "size": [
     2.53,
     3.393,
@@ -279318,7 +278632,6 @@
    "tags": [
     "1950s",
     "background",
-    "black",
     "blue",
     "canvas",
     "car",
@@ -279423,13 +278736,6 @@
      }
     },
     {
-     "name": "Black",
-     "hex": "#1B1B1E",
-     "swap": {
-      "88": "#1B1B1E"
-     }
-    },
-    {
      "name": "Blue",
      "hex": "#2F5F8F",
      "swap": {
@@ -279444,7 +278750,6 @@
    "type": "vehicles/road/city-car",
    "tags": [
     "1950s",
-    "black",
     "blue",
     "canvas",
     "car",
@@ -279618,13 +278923,6 @@
      "hex": "#7FA98A",
      "swap": {
       "88": "#7FA98A"
-     }
-    },
-    {
-     "name": "Black",
-     "hex": "#1B1B1E",
-     "swap": {
-      "88": "#1B1B1E"
      }
     },
     {
@@ -282241,6 +281539,676 @@
      "hex": "#EBDDB5",
      "swap": {
       "102": "#EBDDB5"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_DoubleDecker_FiftiesFar_01",
+   "name": "Double-decker bus, 1950s, distant",
+   "type": "vehicles/road/double-decker",
+   "tags": [
+    "1950s",
+    "background",
+    "black",
+    "blue",
+    "bus",
+    "cab",
+    "city",
+    "classic",
+    "distant",
+    "fifties",
+    "gray",
+    "green",
+    "grey",
+    "half",
+    "lod",
+    "london",
+    "maroon",
+    "mint",
+    "new",
+    "open",
+    "pink",
+    "platform",
+    "pole",
+    "red",
+    "retro",
+    "sky-blue",
+    "stairs",
+    "street",
+    "teal",
+    "traffic"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 894,
+   "size": [
+    2.32,
+    4.38,
+    7.89
+   ],
+   "glb": "models/GV_DoubleDecker_FiftiesFar_01.glb",
+   "thumb": "thumbs/GV_DoubleDecker_FiftiesFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_DoubleDecker_Fifties_01"
+   ],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 13,
+     "hex": "#B8443B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {}
+    },
+    {
+     "name": "Pink",
+     "hex": "#EFB3AC",
+     "swap": {
+      "13": "#EFB3AC"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {
+      "13": "#3F5F46"
+     }
+    },
+    {
+     "name": "Sky blue",
+     "hex": "#8FAEC4",
+     "swap": {
+      "13": "#8FAEC4"
+     }
+    },
+    {
+     "name": "Maroon",
+     "hex": "#8E2F2A",
+     "swap": {
+      "13": "#8E2F2A"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "13": "#5FA5A0"
+     }
+    },
+    {
+     "name": "Mint",
+     "hex": "#7FA98A",
+     "swap": {
+      "13": "#7FA98A"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "13": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#9EA3A6",
+     "swap": {
+      "13": "#9EA3A6"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "13": "#2F5F8F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_DoubleDecker_Fifties_01",
+   "name": "Double-decker bus, 1950s",
+   "type": "vehicles/road/double-decker",
+   "tags": [
+    "1950s",
+    "black",
+    "blue",
+    "bus",
+    "cab",
+    "city",
+    "classic",
+    "fifties",
+    "gray",
+    "green",
+    "grey",
+    "half",
+    "london",
+    "maroon",
+    "mint",
+    "new",
+    "open",
+    "pink",
+    "platform",
+    "pole",
+    "red",
+    "retro",
+    "sky-blue",
+    "stairs",
+    "street",
+    "teal",
+    "traffic"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 2187,
+   "size": [
+    2.29,
+    4.38,
+    7.884
+   ],
+   "glb": "models/GV_DoubleDecker_Fifties_01.glb",
+   "thumb": "thumbs/GV_DoubleDecker_Fifties_01.png",
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.98,
+      0.5,
+      3.02
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front left wheel",
+     "short": "Front left",
+     "group": "Wheels"
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.98,
+      0.5,
+      3.02
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front right wheel",
+     "short": "Front right",
+     "group": "Wheels"
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.98,
+      0.5,
+      -1.96
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear left wheel",
+     "short": "Rear left",
+     "group": "Wheels"
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.98,
+      0.5,
+      -1.96
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear right wheel",
+     "short": "Rear right",
+     "group": "Wheels"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GV_DoubleDecker_FiftiesFar_01"
+   ],
+   "interactions": "models/GV_DoubleDecker_Fifties_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 13,
+     "hex": "#B8443B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {}
+    },
+    {
+     "name": "Pink",
+     "hex": "#EFB3AC",
+     "swap": {
+      "13": "#EFB3AC"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {
+      "13": "#3F5F46"
+     }
+    },
+    {
+     "name": "Sky blue",
+     "hex": "#8FAEC4",
+     "swap": {
+      "13": "#8FAEC4"
+     }
+    },
+    {
+     "name": "Maroon",
+     "hex": "#8E2F2A",
+     "swap": {
+      "13": "#8E2F2A"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "13": "#5FA5A0"
+     }
+    },
+    {
+     "name": "Mint",
+     "hex": "#7FA98A",
+     "swap": {
+      "13": "#7FA98A"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "13": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#9EA3A6",
+     "swap": {
+      "13": "#9EA3A6"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "13": "#2F5F8F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_DoubleDecker_NeonFar_01",
+   "name": "Double-decker bus, neon future, distant",
+   "type": "vehicles/road/double-decker",
+   "tags": [
+    "background",
+    "black",
+    "blue",
+    "bus",
+    "city",
+    "cyberpunk",
+    "distant",
+    "future",
+    "futuristic",
+    "glass",
+    "gray",
+    "grey",
+    "lime",
+    "lod",
+    "london",
+    "mint",
+    "neon",
+    "new",
+    "orange",
+    "panels",
+    "red",
+    "sand",
+    "sci-fi",
+    "solar",
+    "street",
+    "traffic",
+    "violet",
+    "white",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 770,
+   "size": [
+    2.53,
+    4.18,
+    10.28
+   ],
+   "glb": "models/GV_DoubleDecker_NeonFar_01.glb",
+   "thumb": "thumbs/GV_DoubleDecker_NeonFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_DoubleDecker_Neon_01"
+   ],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 102,
+     "hex": "#C0392B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#C0392B",
+     "swap": {}
+    },
+    {
+     "name": "Lime",
+     "hex": "#7FD36B",
+     "swap": {
+      "102": "#7FD36B"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "102": "#E0B83A"
+     }
+    },
+    {
+     "name": "Sand",
+     "hex": "#D9CDB5",
+     "swap": {
+      "102": "#D9CDB5"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F6F9F",
+     "swap": {
+      "102": "#2F6F9F"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "102": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Violet",
+     "hex": "#6E4FA0",
+     "swap": {
+      "102": "#6E4FA0"
+     }
+    },
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {
+      "102": "#D9702A"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "102": "#1B1B1E"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "102": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Mint",
+     "hex": "#7FA98A",
+     "swap": {
+      "102": "#7FA98A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_DoubleDecker_Neon_01",
+   "name": "Double-decker bus, neon future",
+   "type": "vehicles/road/double-decker",
+   "tags": [
+    "black",
+    "blue",
+    "bus",
+    "city",
+    "cyberpunk",
+    "future",
+    "futuristic",
+    "glass",
+    "gray",
+    "grey",
+    "lime",
+    "london",
+    "mint",
+    "neon",
+    "new",
+    "orange",
+    "panels",
+    "red",
+    "sand",
+    "sci-fi",
+    "solar",
+    "street",
+    "traffic",
+    "violet",
+    "white",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1614,
+   "size": [
+    2.475,
+    4.18,
+    10.28
+   ],
+   "glb": "models/GV_DoubleDecker_Neon_01.glb",
+   "thumb": "thumbs/GV_DoubleDecker_Neon_01.png",
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      1.075,
+      0.47,
+      3.2
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front left wheel",
+     "short": "Front left",
+     "group": "Wheels"
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -1.075,
+      0.47,
+      3.2
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front right wheel",
+     "short": "Front right",
+     "group": "Wheels"
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      1.075,
+      0.47,
+      -2.9
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear left wheel",
+     "short": "Rear left",
+     "group": "Wheels"
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -1.075,
+      0.47,
+      -2.9
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear right wheel",
+     "short": "Rear right",
+     "group": "Wheels"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GV_DoubleDecker_NeonFar_01"
+   ],
+   "interactions": "models/GV_DoubleDecker_Neon_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 102,
+     "hex": "#C0392B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#C0392B",
+     "swap": {}
+    },
+    {
+     "name": "Lime",
+     "hex": "#7FD36B",
+     "swap": {
+      "102": "#7FD36B"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "102": "#E0B83A"
+     }
+    },
+    {
+     "name": "Sand",
+     "hex": "#D9CDB5",
+     "swap": {
+      "102": "#D9CDB5"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F6F9F",
+     "swap": {
+      "102": "#2F6F9F"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "102": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Violet",
+     "hex": "#6E4FA0",
+     "swap": {
+      "102": "#6E4FA0"
+     }
+    },
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {
+      "102": "#D9702A"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "102": "#1B1B1E"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "102": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Mint",
+     "hex": "#7FA98A",
+     "swap": {
+      "102": "#7FA98A"
      }
     }
    ]
@@ -287922,77 +287890,77 @@
    "paintable": [
     {
      "part": "Body",
-     "swatch": 68,
-     "hex": "#F2F2EE"
+     "swatch": 6,
+     "hex": "#E6E2D6"
     }
    ],
    "paints": [
     {
      "name": "White",
-     "hex": "#F2F2EE",
+     "hex": "#E6E2D6",
      "swap": {}
     },
     {
      "name": "Red",
      "hex": "#C0392B",
      "swap": {
-      "68": "#C0392B"
+      "6": "#C0392B"
      }
     },
     {
      "name": "Yellow",
      "hex": "#F0CE3C",
      "swap": {
-      "68": "#F0CE3C"
+      "6": "#F0CE3C"
      }
     },
     {
      "name": "Slate blue",
      "hex": "#56708F",
      "swap": {
-      "68": "#56708F"
+      "6": "#56708F"
      }
     },
     {
      "name": "Black",
      "hex": "#1B1B1E",
      "swap": {
-      "68": "#1B1B1E"
+      "6": "#1B1B1E"
      }
     },
     {
      "name": "Gray",
      "hex": "#B8BBBE",
      "swap": {
-      "68": "#B8BBBE"
+      "6": "#B8BBBE"
      }
     },
     {
      "name": "Sand",
      "hex": "#D9CDB5",
      "swap": {
-      "68": "#D9CDB5"
+      "6": "#D9CDB5"
      }
     },
     {
      "name": "Blue",
      "hex": "#2F5F8F",
      "swap": {
-      "68": "#2F5F8F"
+      "6": "#2F5F8F"
      }
     },
     {
      "name": "Green",
      "hex": "#3F7D3A",
      "swap": {
-      "68": "#3F7D3A"
+      "6": "#3F7D3A"
      }
     },
     {
      "name": "Silver",
      "hex": "#9EA3A6",
      "swap": {
-      "68": "#9EA3A6"
+      "6": "#9EA3A6"
      }
     }
    ]
@@ -288117,77 +288085,77 @@
    "paintable": [
     {
      "part": "Body",
-     "swatch": 68,
-     "hex": "#F2F2EE"
+     "swatch": 6,
+     "hex": "#E6E2D6"
     }
    ],
    "paints": [
     {
      "name": "White",
-     "hex": "#F2F2EE",
+     "hex": "#E6E2D6",
      "swap": {}
     },
     {
      "name": "Red",
      "hex": "#C0392B",
      "swap": {
-      "68": "#C0392B"
+      "6": "#C0392B"
      }
     },
     {
      "name": "Yellow",
      "hex": "#F0CE3C",
      "swap": {
-      "68": "#F0CE3C"
+      "6": "#F0CE3C"
      }
     },
     {
      "name": "Slate blue",
      "hex": "#56708F",
      "swap": {
-      "68": "#56708F"
+      "6": "#56708F"
      }
     },
     {
      "name": "Black",
      "hex": "#1B1B1E",
      "swap": {
-      "68": "#1B1B1E"
+      "6": "#1B1B1E"
      }
     },
     {
      "name": "Gray",
      "hex": "#B8BBBE",
      "swap": {
-      "68": "#B8BBBE"
+      "6": "#B8BBBE"
      }
     },
     {
      "name": "Sand",
      "hex": "#D9CDB5",
      "swap": {
-      "68": "#D9CDB5"
+      "6": "#D9CDB5"
      }
     },
     {
      "name": "Blue",
      "hex": "#2F5F8F",
      "swap": {
-      "68": "#2F5F8F"
+      "6": "#2F5F8F"
      }
     },
     {
      "name": "Green",
      "hex": "#3F7D3A",
      "swap": {
-      "68": "#3F7D3A"
+      "6": "#3F7D3A"
      }
     },
     {
      "name": "Silver",
      "hex": "#9EA3A6",
      "swap": {
-      "68": "#9EA3A6"
+      "6": "#9EA3A6"
      }
     }
    ]
@@ -298542,7 +298510,6 @@
     "teal",
     "tiny",
     "traffic",
-    "white",
     "yellow"
    ],
    "rigged": false,
@@ -298637,13 +298604,6 @@
      }
     },
     {
-     "name": "White",
-     "hex": "#F2F2EE",
-     "swap": {
-      "20": "#F2F2EE"
-     }
-    },
-    {
      "name": "Mint",
      "hex": "#7FA98A",
      "swap": {
@@ -298681,7 +298641,6 @@
     "teal",
     "tiny",
     "traffic",
-    "white",
     "yellow"
    ],
    "rigged": false,
@@ -298847,13 +298806,6 @@
      "hex": "#1B1B1E",
      "swap": {
       "20": "#1B1B1E"
-     }
-    },
-    {
-     "name": "White",
-     "hex": "#F2F2EE",
-     "swap": {
-      "20": "#F2F2EE"
      }
     },
     {
@@ -301751,7 +301703,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 628,
+   "triangles": 652,
    "size": [
     1.704,
     1.88,
@@ -301874,7 +301826,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 1642,
+   "triangles": 1762,
    "size": [
     1.95,
     1.88,
@@ -303285,7 +303237,6 @@
     "navy",
     "neon",
     "new",
-    "orange",
     "parcels",
     "red",
     "sand",
@@ -303299,7 +303250,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 454,
+   "triangles": 466,
    "size": [
     1.51,
     2.17,
@@ -303375,13 +303326,6 @@
      }
     },
     {
-     "name": "Orange",
-     "hex": "#D9702A",
-     "swap": {
-      "68": "#D9702A"
-     }
-    },
-    {
      "name": "Black",
      "hex": "#1B1B1E",
      "swap": {
@@ -303425,7 +303369,6 @@
     "navy",
     "neon",
     "new",
-    "orange",
     "parcels",
     "red",
     "sand",
@@ -303439,7 +303382,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 1502,
+   "triangles": 1514,
    "size": [
     1.48,
     2.17,
@@ -303586,13 +303529,6 @@
      "hex": "#B8BBBE",
      "swap": {
       "68": "#B8BBBE"
-     }
-    },
-    {
-     "name": "Orange",
-     "hex": "#D9702A",
-     "swap": {
-      "68": "#D9702A"
      }
     },
     {
@@ -304518,7 +304454,6 @@
    "tags": [
     "1950s",
     "background",
-    "black",
     "blue",
     "city",
     "classic",
@@ -304546,7 +304481,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 784,
+   "triangles": 636,
    "size": [
     2.03,
     2.32,
@@ -304622,13 +304557,6 @@
      }
     },
     {
-     "name": "Black",
-     "hex": "#1B1B1E",
-     "swap": {
-      "88": "#1B1B1E"
-     }
-    },
-    {
      "name": "Blue",
      "hex": "#2F5F8F",
      "swap": {
@@ -304643,7 +304571,6 @@
    "type": "vehicles/road/van",
    "tags": [
     "1950s",
-    "black",
     "blue",
     "city",
     "classic",
@@ -304669,7 +304596,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 2152,
+   "triangles": 2172,
    "size": [
     2.35,
     2.32,
@@ -304816,13 +304743,6 @@
      "hex": "#7FA98A",
      "swap": {
       "88": "#7FA98A"
-     }
-    },
-    {
-     "name": "Black",
-     "hex": "#1B1B1E",
-     "swap": {
-      "88": "#1B1B1E"
      }
     },
     {

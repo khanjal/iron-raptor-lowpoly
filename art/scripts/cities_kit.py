@@ -26,10 +26,10 @@ def _across(path, k):
     return -(z1 - z0) / long, (y1 - y0) / long
 
 
-def wing(p, colour, inner, outer, path, thick=0.07):
-    """A mudguard on both sides, along a path of (y, z) from front to back: a shell with a rounded outer edge, from x = inner to outer."""
+def wing(p, colour, inner, outer, path, thick=0.07, sides=SIDES):
+    """A mudguard on each side, along a path of (y, z) from front to back: a shell with a rounded outer edge, from x = inner to outer."""
     section = ((inner, 0.0), (outer, -0.03), (outer, thick * 0.4), (outer - 0.06, thick), (inner, thick))
-    for s in SIDES:
+    for s in sides:
         rows = []
         for k, (y, z) in enumerate(path):
             dy, dz = _across(path, k)
