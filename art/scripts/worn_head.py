@@ -280,11 +280,11 @@ def whisker(p, colour, path, free=0.0):
         return points
 
     last = len(path) - 1
-    if path[0][0] == 0.0:
-        lib.skin(p, colour, [*(ring(k, -1) for k in range(last, 0, -1)), ring(0, 1), *(ring(k, 1) for k in range(1, last + 1))])
-    else:
+    if path[0][0] > 0:
         for side in (1, -1):
             lib.skin(p, colour, [ring(k, side) for k in range(last + 1)])
+    else:
+        lib.skin(p, colour, [*(ring(k, -1) for k in range(last, 0, -1)), ring(0, 1), *(ring(k, 1) for k in range(1, last + 1))])
 
 
 @piece("MoustacheClassic")
