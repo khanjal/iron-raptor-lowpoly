@@ -62,11 +62,13 @@ def panes_of(tris):
 
 
 class CityBuildings(unittest.TestCase):
+    part = 0                            # of four: every fourth building; the rest are in test_city_buildings_second.py to _fourth.py, so that the runner looks at all four at once
+
     @classmethod
     def setUpClass(cls):
         doc = json.loads((ROOT / "site/manifest.json").read_text(encoding="utf-8"))
         cls.assets = {a["id"]: a for a in doc["assets"] if a["id"] in catalog.ASSETS_BUILDINGS}
-        cls.tris = {aid: triangles(MODELS / f"{aid}.glb") for aid in cls.assets}
+        cls.tris = {aid: triangles(MODELS / f"{aid}.glb") for aid in sorted(cls.assets)[cls.part::4]}
 
     def each(self, check):
         for aid, tris in self.tris.items():

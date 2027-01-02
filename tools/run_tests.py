@@ -47,8 +47,9 @@ SECONDS = {
     "test_mirrored_writing": 11, "test_release_zips": 11, "test_arcade_paths": 10, "test_big_tower_stairs": 10, "test_bushes": 10,
     "test_camp_lookout": 10, "test_collie_coats": 10, "test_camp_cabin": 9, "test_color_names": 9, "test_farm_extras": 9, "test_outdoor_doors": 9,
     "test_people_hands": 9, "test_undefined_names": 9, "test_camping": 8, "test_planets": 8, "test_school_moving": 8,
-    # not listed until 2027-01-02, when two of them in one part ran it into its time limit
-    "test_city_buildings": 225, "test_boats": 87, "test_people_seat_paint": 48, "test_lid_lumps": 22, "test_traffic": 21, "test_people_lie_cloth": 13,
+    # added 2027-01-02
+    "test_city_buildings": 75, "test_city_buildings_second": 75, "test_city_buildings_third": 110, "test_city_buildings_fourth": 90, "test_boats": 87, "test_people_seat_paint": 48, "test_lid_lumps": 22,
+    "test_traffic": 21, "test_people_lie_cloth": 13,
 }
 DEFAULT_SECONDS = 4
 
