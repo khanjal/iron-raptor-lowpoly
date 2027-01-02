@@ -1,6 +1,6 @@
 # The buildings of a city street
 
-A hundred and fifteen buildings as shells, to stand in rows outside a window: ordinary city blocks, a small town's main street, and what makes a place read as New York, San Francisco, Las Vegas, Chicago, Tokyo, London or Paris. Scripts: `art/scripts/city_blocks.py`, `town_street.py`, `city_types.py`, `city_chicago.py`, `city_abroad.py`, `ny_squares.py`, `ny_park_midtown.py`, `chicago_river.py`, `chicago_loop.py`, `sf_corners.py`, `vegas_strip.py`, `vegas_downtown.py`, `big_wheels.py`, with the walls made by `facade_kit.py` and `landmark_kit.py`. Chicago's elevated railway is in `elevated.md`. Catalog: `tools/catalog_buildings.py`. Checks: `tests/test_city_buildings.py`.
+A hundred and fifty-three buildings as shells, to stand in rows outside a window: ordinary city blocks, a small town's main street, and what makes a place read as New York, San Francisco, Las Vegas, Chicago, Tokyo, London or Paris. Scripts: `art/scripts/city_blocks.py`, `town_street.py`, `city_types.py`, `city_chicago.py`, `city_abroad.py`, `ny_squares.py`, `ny_park_midtown.py`, `chicago_river.py`, `chicago_loop.py`, `sf_corners.py`, `vegas_strip.py`, `vegas_downtown.py`, `big_wheels.py`, `paris_grand.py`, `paris_river.py`, `london_river.py`, `london_city.py`, `tokyo_crossings.py`, `tokyo_landmarks.py`, with the walls made by `facade_kit.py` and `landmark_kit.py`. Chicago's elevated railway is in `elevated.md`. Catalog: `tools/catalog_buildings.py`. Checks: `tests/test_city_buildings.py`.
 
 The library already has buildings to walk through (houses, a diner, a school, a hospital, a glass tower of 186,000 triangles). They are too heavy to stand by the dozen, so none of these has an inside. The four `Far` houses are new, lighter houses of the same kinds as the Cape Cod, colonial, foursquare and bungalow, not copies held to their outlines.
 
@@ -160,6 +160,59 @@ Sizes and triangles are those of the built model, with stoops, balconies and sig
 | GB_RedTubeCasino_01 | Red casino front with light tubes | 30.1 x 25.0 x 20.0 | 918 | fabric_red | hall, glass doors, bowed canopy, nine tubes, upright sign with the word SLOTS |
 | GB_SunburstCasino_01 | Teal casino front with lit sun | 30.1 x 25.0 x 17.6 | 850 | trailer_teal | hall, glass doors, bowed canopy, half sun of fifteen rays, upright tubes, two rows of bulbs |
 | GB_DowntownHotel_01 | Downtown hotel with gold piers | 41.0 x 21.7 x 83.0 | 2,230 | stucco | casino front with canopy, slab of eighteen rows between gold piers, lit band with the word HOTEL, roof hut |
+
+### Tokyo, at real corners
+
+| Id | What | Width x depth x height (m) | Triangles | Main wall | Parts |
+|---|---|---|---|---|---|
+| GB_RoundFashionTower_01 | Fashion store with round tower | 36.9 x 31.6 x 45.0 | 1,100 | porcelain | round tower with three doors and a canopy, wedge behind it with two panels and shop windows, back door, roof hut |
+| GB_ScreenBlock_01 | Glass block with blank screen | 32.4 x 26.5 x 42.0 | 702 | porcelain | block with a round corner, shop front with doors and canopy, panel 20 by 15 m, roof hut |
+| GB_StationStore_01 | Station with department store | 81.2 x 44.8 x 45.0 | 1,410 | paint_white | low hall with five sets of doors and a canopy on posts, store above with a panel, roof hut |
+| GB_ClockTurretStore_01 | Stone store with clock turret | 32.0 x 32.0 x 40.0 | 1,908 | linen | corner block, round corner with doors, three ledges, cornice, turret with four dials |
+| GB_PierStore_01 | Department store with white piers | 48.0 x 43.0 x 50.0 | 2,056 | paint_white | block, shop front with canopy, piers, round corner with a door, roof house with a panel |
+| GB_LitFloorBlock_01 | Glass block with lit floors | 25.6 x 25.6 x 56.0 | 944 | office_grey | block, two glass sides, two plain sides, stair tower |
+| GB_BrickStationMiddle_01 | Brick station, middle | 55.0 x 24.9 x 28.4 | 1,072 | brick | body, middle with three arched doors and a gable, four small towers, two at the front and two at the back |
+| GB_BrickStationWing_01 | Brick station, wing, repeats | 50.0 x 19.7 x 21.6 | 846 | brick | body with a door, bands, piers, slate roof with five dormers |
+| GB_BrickStationDome_01 | Brick station, domed end | 40.7 x 24.7 x 37.0 | 1,270 | brick | two short wings, eight-sided hall with an arched door and window, dome, lantern |
+| GB_StationOffices_01 | Office tower on stone base | 52.4 x 52.4 x 180.0 | 2,554 | paint_white | stone base with doors, tower set back, roof house |
+| GB_LanternGate_01 | Red temple gate with lantern | 12.2 x 7.2 x 12.4 | 1,728 | label_red | eight posts on stone feet, two lattice screens, beams, lantern, two-part tiled roof |
+| GB_FiveStoryPagoda_01 | Five-story pagoda | 10.0 x 12.4 x 48.0 | 3,218 | enamel_white | stone platform, five storeys with four balconies, five roofs, spire |
+| GB_TempleHall_01 | Large temple hall | 34.4 x 33.3 x 28.8 | 1,222 | label_red | platform with steps, hall with three doors, posts all round, two-part roof |
+| GB_PaleLatticeTower_01 | Very tall white lattice tower | 65.7 x 73.9 x 634.0 | 4,288 | label_white | six posts on feet, rings and crosses, core, entrance house, three glass rings, mast in three steps |
+
+### London, at real corners
+
+| Id | What | Width x depth x height (m) | Triangles | Main wall | Parts |
+|---|---|---|---|---|---|
+| GB_GothicRiverWing_01 | Gothic palace wing, repeats | 61.0 x 36.4 x 37.0 | 1,728 | wallpaper | long body with a pitched slate roof, buttresses with pinnacles, higher middle with a door, four eight-sided turrets |
+| GB_GothicSquareTower_01 | Tall square Gothic tower | 24.8 x 24.8 x 98.0 | 2,040 | wallpaper | shaft, two tiers of three windows, arch with doors, blind arches on the sides, four turrets, small pinnacles, low slate roof |
+| GB_WhiteKeep_01 | Castle keep with four turrets | 38.7 x 36.0 x 38.6 | 2,861 | paint_white | body with flat buttresses, teeth, three square turrets and a round one, wooden landing and stair with a rail |
+| GB_CastleWall_01 | Castle wall, straight | 40.0 x 4.0 x 9.1 | 466 | paint_white | wall, slits, sloping foot, walk between two rows of teeth |
+| GB_CastleWallTower_01 | Round castle wall tower | 12.2 x 12.2 x 14.7 | 632 | paint_white | round shaft, sloping foot, band, teeth, door at the back |
+| GB_RiverOffices_01 | Riverside offices with curved middle | 213.0 x 41.0 x 54.0 | 3,242 | linen | two wings with dormers and chimneys, hollow middle with columns on a foot of arches, roof, spire |
+| GB_RiverWheel_01 | White river wheel | 118.8 x 37.2 x 134.4 | 3,918 | enamel_white | wheel with rim, cables, hub and cabins; axle, four legs on feet, boarding house with two roof huts |
+| GB_ColumnDomeCathedral_01 | Cathedral with dome on columns | 93.2 x 164.3 x 111.0 | 4,976 | linen | body in two storeys, arms with round porches up four steps, round east end, front with two rows of six columns and steps, two towers, drum with twenty columns, dome, lantern |
+| GB_EightColumnHall_01 | Stone hall with eight columns | 54.9 x 95.7 x 46.0 | 1,831 | linen | hall, steps, eight columns, gable, arches along the sides, clock tower |
+| GB_BlindWallBank_01 | Bank behind a blind wall | 110.8 x 103.5 x 27.0 | 3,251 | linen | outer wall with niches and columns, gate with three doors, inner block with a porch of eight columns and a gable |
+| GB_QuadrantCorner_01 | Curved shops with columns | 46.4 x 18.5 x 28.2 | 1,637 | linen | hollow front with nine arches, eight columns, two ledges, cornice, slate roof with dormers, two chimneys |
+| GB_ColumnTheater_01 | Corner theater with columns | 41.4 x 31.9 x 22.2 | 2,069 | linen | body, columns round three sides, middle bay with arch and gable, canopy over three doors, twelve urns |
+| GB_SignCorner_01 | Round corner with blank signs | 45.5 x 34.4 x 27.2 | 870 | linen | round front with shops, canopy and sign panels, two sides and a back with windows, roof hut |
+| GB_TwelveSideTower_01 | Rounded twelve-sided tower | 54.2 x 54.2 x 180.0 | 2,974 | fabric_blue | foot with four doors, three leaning stages, two drums, flat roofs |
+
+### Paris, at real corners
+
+| Id | What | Width x depth x height (m) | Triangles | Main wall | Parts |
+|---|---|---|---|---|---|
+| GB_OperaPalace_01 | Opera house with copper domes | 72.4 x 156.1 x 55.9 | 3,398 | linen | front of seven arches and windows between columns, two end blocks with small domes, hall with a drum and dome, gabled stage house, offices with a back door |
+| GB_TriumphArch_01 | Large stone triumphal arch | 48.4 x 25.8 x 49.5 | 796 | linen | four piers, two low arches, one high arch, panels, key stones, frieze, two cornices, flat top |
+| GB_TwinTowerCathedral_01 | Cathedral with two towers | 50.2 x 128.5 x 96.0 | 2,501 | linen | two towers, front with three doors and a round window, nave, crossing with two round windows, aisles between buttresses, struts, round choir, spire |
+| GB_GoldRibChurch_01 | Church with gold-ribbed dome | 54.6 x 58.1 x 107.0 | 2,084 | linen | square body, porch with two rows of four columns and a pediment, drum in two steps, ribbed dome, gold lantern |
+| GB_HillBasilica_01 | White church with pointed domes | 37.8 x 87.3 x 84.0 | 2,567 | enamel_white | body, porch of three arches up nine steps, gable, large dome with lantern, four small domes, round choir, bell tower |
+| GB_IslandPalace_01 | Riverside palace with round towers | 118.5 x 39.8 x 43.0 | 1,477 | linen | long body, steep roof with dormers, gate, three round towers, square clock tower |
+| GB_SpireChapel_01 | Slim Gothic chapel | 16.8 x 34.0 x 75.0 | 787 | linen | tall body, buttresses with pinnacles, large windows, round window, two front pinnacles, round end with windows, spire |
+| GB_PalaceWing_01 | Long palace wing | 182.2 x 21.2 x 32.0 | 2,210 | paint_white | two wings with dormers, two end pavilions, middle pavilion |
+| GB_GlassStore_01 | Department store with glass domes | 64.5 x 54.5 x 34.8 | 3,380 | book_green | ground floor with canopy, four floors of glass between posts, four round corners with domes, roof storey |
+| GB_CurvedWing_01 | Curved museum wing | 95.7 x 30.3 x 25.9 | 1,462 | linen | curved body with tall windows, base and cornice, two end blocks with doors |
 
 ### Chicago, at real corners
 

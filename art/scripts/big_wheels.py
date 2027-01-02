@@ -1,7 +1,8 @@
-"""Big observation wheels (so far one) for the view from a window: a wheel that turns as a part of its own, on two plain frames, over a small boarding house.
+"""Big observation wheels for the view from a window: a wheel that turns as a part of its own, on two plain frames, over a small boarding house.
 
 Run:  blender --python art/scripts/big_wheels.py
-The part is called Wheel_Front and turns about the axle, which runs front to back. Brief: docs/assets/briefs/las-vegas-corners.md.
+The part is called Wheel_Front and turns about the axle, which runs front to back. Briefs: las-vegas-corners.md and london-corners.md
+in docs/assets/briefs.
 """
 
 import sys
@@ -104,6 +105,18 @@ def desert_wheel():
     turning(p, w)
     standing(p, w, 6.5)
     boarding_house(p, (44.0, 12.0), 6.2, [(0.5, 5.0)])
+    return p
+
+
+@piece("RiverWheel")
+def river_wheel():
+    """A slim white wheel on a river bank: 24 small cabins outside a thin rim with a cyan line of light, on four straight legs, over a boarding house three
+    floors high."""
+    p = lib.Prop("GB_RiverWheel_01")
+    w = Wheel(axle=75.0, rim=55.0, cabins=24, cabin=2.55, long=6.6, spread=27.0, glow="glow_cyan")
+    turning(p, w)
+    standing(p, w, 6.0)
+    boarding_house(p, (44.0, 11.0), 14.2, [(0.5, 4.0), (5.4, 8.6), (9.8, 13.0)])
     return p
 
 
