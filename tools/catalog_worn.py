@@ -281,7 +281,7 @@ _playful("hat", "GW_FrogHat_01", "Frog hat", "animal-hat", "frog animal green cu
 _playful("hat", "GW_Toadstool_01", "Toadstool hat", "mushroom-hat", "mushroom toadstool spots red white forest", "Red and white", {"Cap": RED, "Spots": PALE, "Underside": CREAM},
          (("Brown", ("teddy", CREAM, "linen")), ("Violet", (PURPLE, "fabric_pink", CREAM))))
 _playful("hat", "GW_CakeHat_01", "Birthday cake hat", "cake-hat", "birthday cake candles icing pink", "Pink icing", {"Icing": PINK, "Cake": "dough", "Filling": PALE},
-         (("Chocolate", ("dark_brown", "teddy", CREAM)), ("Blue icing", ("tile_blue", "dough", BERRY))))
+         (("Chocolate", ("dark_brown", "teddy", CREAM)), ("Lemon icing", ("lemon", "dough", BERRY))))
 _playful("hat", "GW_JesterCap_01", "Jester's cap", "jester-cap", "jester fool joker bells violet green", "Violet and green", {"Left half": PURPLE, "Right half": GREEN, "Back horn": BERRY, "Bells and rim": GOLD},
          (("Red and black", (RED, BLACK, MAROON, GOLD)), ("Blue and yellow", ("label_blue", YELLOW, PALE, STEEL))))
 _playful("top", "GW_UnicornHorn_01", "Unicorn headband", "headband", "unicorn horn ears flowers headband cream gold", "Cream and gold", {"Horn": CREAM, "Spiral": GOLD, "Headband": "fabric_pink", "Outer flowers": PURPLE, "Inner flowers": "lemon"},

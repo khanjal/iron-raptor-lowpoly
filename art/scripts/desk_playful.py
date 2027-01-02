@@ -107,7 +107,7 @@ def boombox():
 
 @piece("Megaphone")
 def megaphone():
-    """A hand megaphone standing on its bell, with a pistol grip at the side and a carrying loop on its end."""
+    """A hand megaphone standing on its bell, with a pistol grip on one side and a carrying loop on the other."""
     p = Prop("GO_Megaphone_01")
     lathe(p, WHITE, [(.006, .108), (.060, .076), (.130, .052), (.200, .042), (.200, .036), (.130, .046), (.060, .070), (.006, .102)], n=18)
     lathe(p, RED, [(0, .104), (0, .114), (.012, .114), (.016, .102), (.010, .098)], n=18, wrap=True)
@@ -116,7 +116,7 @@ def megaphone():
     lathe(p, DARK, [(.100, .010), (.204, .034)], n=10)
     block(p, BLACK, (.044, -.014, .222), (.140, .014, .250), cut=.006)
     block(p, RED, (.066, -.007, .214), (.084, .007, .224))
-    sweep(p, BLACK, [(-.022, 0, .284), (-.030, 0, .320), (-.018, 0, .346), (.018, 0, .346), (.030, 0, .320), (.022, 0, .284)], .0045, n=5)
+    sweep(p, BLACK, [(-.046, 0, .212), (-.072, 0, .204), (-.082, 0, .232), (-.072, 0, .260), (-.046, 0, .254)], .0040, n=5)
     return p
 
 
@@ -132,7 +132,7 @@ def bubble_tea():
             hol.ball(p, BLACK, around(turn, r, z), .0066, n=5)
     lathe(p, GLASS, [(.139, .0450), (.152, .0420), (.166, .0300), (.172, .0100)], n=14)
     lathe(p, PINK, [(.060, .0378), (.060, .0384), (.088, .0410), (.088, .0404)], n=14, wrap=True)
-    rod(p, PINK, (.006, .004, .012), (.016, .004, .232), .0066, n=8)
+    rod(p, PINK, (-.007, 0, .012), (.003, 0, .232), .0066, n=8)
     return p
 
 
@@ -185,7 +185,7 @@ def giant_pencil():
     lathe(p, PINK, [(0, .030), (.006, .034), (.060, .034)], n=12)
     lathe(p, STEEL, [(.056, .0365), (.070, .0365), (.073, .0345), (.080, .0345), (.083, .0365), (.097, .0365), (.100, .0345), (.107, .0345), (.110, .0365), (.126, .0365)], n=12)
     lathe(p, YELLOW, [(.120, .0360), (.800, .0360)], n=6)
-    lathe(p, "wood_light", [(.800, .0350), (.884, .0110)], n=6)
+    lathe(p, OAK, [(.800, .0350), (.884, .0110)], n=6)
     lathe(p, DARK, [(.882, .0112), (.918, .0010)], n=6)
     return p
 
@@ -287,7 +287,7 @@ def chess_set():
     for i in range(8):
         for j in range(8):
             x, y = edge + step * i, edge + step * j
-            hol.facet(p, CREAM if (i + j) % 2 else "leather_brown", [(x, y, .0212), (x + step, y, .0212), (x + step, y + step, .0212), (x, y + step, .0212)])
+            hol.facet(p, CREAM if (i + j) % 2 else "leather_brown", [(x, y, .0208), (x + step, y, .0208), (x + step, y + step, .0208), (x, y + step, .0208)])
     pale = (("king", 6, 0), ("rook", 5, 0), ("queen", 3, 2), ("knight", 2, 2), ("bishop", 4, 3), ("pawn", 5, 1), ("pawn", 6, 1), ("pawn", 7, 2), ("pawn", 3, 3), ("pawn", 0, 1))
     dark = (("king", 6, 7), ("rook", 0, 7), ("queen", 3, 6), ("knight", 5, 5), ("bishop", 1, 5), ("pawn", 5, 6), ("pawn", 6, 5), ("pawn", 7, 6), ("pawn", 3, 4), ("pawn", 0, 6))
     for colour, men in ((CREAM, pale), (BLACK, dark)):
@@ -355,7 +355,7 @@ def music_box():
         hol.ball(p, CREAM, (0, y, .1345), .0058, n=7)
         hol.ball(p, "dark_brown", (0, y + .0020, .1385), .0050, n=7)
     sweep(p, GOLD, [(.073, 0, .038), (.088, 0, .038)], .0026, n=6)
-    prism(p, GOLD, chamfered(0, .038, .0140, .0070, .003), .087, .090, plane="x")
+    prism(p, GOLD, chamfered(.094, .038, .0075, .0120, .003), -.0015, .0015, plane="y")
     return p
 
 
@@ -367,8 +367,11 @@ def desk_hoop():
     block(p, BLACK, (-.070, -.050, 0), (.070, .060, .014), cut=.005)
     rod(p, STEEL, (0, .046, .010), (0, .046, .230), .0060, n=8)
     block(p, WHITE, (-.090, .032, .200), (.090, .040, .320))
-    lib.frame(p, RED, lib.chamfered(0, .260, .0894, .0594, .001), lib.chamfered(0, .260, .083, .053, .001), .0300, .0330, plane="y")
-    lib.frame(p, RED, lib.chamfered(0, .250, .032, .025, .001), lib.chamfered(0, .250, .027, .020, .001), .0305, .0330, plane="y")
+    lines = []
+    for z, across, high, wide in ((.260, .090, .060, .007), (.250, .032, .025, .005)):
+        for side in (1, -1):
+            lines += [chamfered(0, z + side * (high - wide / 2), across, wide / 2, .0002), chamfered(side * (across - wide / 2), z, wide / 2, high - wide, .0002)]
+    paint(p, WHITE, [(RED, line) for line in lines], where=lambda c: c.y < .033)
     ring = [(.045 * cos(2 * pi * k / 14), -.020 + .045 * sin(2 * pi * k / 14), .226) for k in range(14)]
     sweep(p, ORANGE, ring, .0030, n=5, closed=True)
     block(p, ORANGE, (-.012, .022, .222), (.012, .034, .230))
@@ -379,8 +382,8 @@ def desk_hoop():
     at = Vector((.128, -.040, .0290))
     blob(p, ORANGE, at, (.029, .029, .029), n=12, rings=4)
     for turn in (0, pi / 2):
-        sweep(p, BLACK, [at + Vector((.0288 * cos(a) * cos(turn), .0288 * cos(a) * sin(turn), .0288 * sin(a))) for a in (2 * pi * k / 16 for k in range(16))], .0009, n=3, closed=True)
-    sweep(p, BLACK, [at + Vector((.0288 * cos(a), .0288 * sin(a), 0)) for a in (2 * pi * k / 16 for k in range(16))], .0009, n=3, closed=True)
+        sweep(p, DARK, [at + Vector((.0288 * cos(a) * cos(turn), .0288 * cos(a) * sin(turn), .0288 * sin(a))) for a in (2 * pi * k / 16 for k in range(16))], .0009, n=3, closed=True)
+    sweep(p, DARK, [at + Vector((.0288 * cos(a), .0288 * sin(a), 0)) for a in (2 * pi * k / 16 for k in range(16))], .0009, n=3, closed=True)
     return p
 
 
@@ -399,7 +402,7 @@ def domino_line():
         for turn in (1, -1):
             def face(u, z, at=Vector((x, y, 0)) - way * .0040 * turn, side=side * -turn):
                 return at + side * u + Vector((0, 0, z))
-            for outline in (lib.chamfered(0, .0240, .0100, .0008, .0002), lib.circle(6, .0024, 0, .012), lib.circle(6, .0024, 0, .036)):
+            for outline in (chamfered(0, .0240, .0100, .0008, .0002), lib.circle(6, .0024, 0, .012), lib.circle(6, .0024, 0, .036)):
                 worn.mark(p, dot, outline, face)
     return p
 
@@ -426,7 +429,7 @@ def ant_farm():
     p = Prop("GD_AntFarm_01")
     for x in (-.090, .090):
         block(p, GREEN, (x - .022, -.045, 0), (x + .022, .045, .012), cut=.004)
-    outer, inner = lib.chamfered(0, .116, .140, .106, .006), lib.chamfered(0, .116, .128, .094, .004)
+    outer, inner = chamfered(0, .116, .140, .106, .006), chamfered(0, .116, .128, .094, .004)
     lib.frame(p, GREEN, outer, inner, -.014, .014, plane="y")
     sand = [(-.129, .0215), (.129, .0215), (.129, .158), (.080, .164), (.030, .176), (-.030, .168), (-.080, .160), (-.129, .162)]
     prism(p, "straw", sand, -.0070, .0070, plane="y")
@@ -466,7 +469,7 @@ def marble_run():
     for x, high, side, colour in ((-.100, .262, -1, GREEN), (.040, .186, 1, PINK), (-.020, .110, -1, CYAN)):
         fall = .044 / .262
         hol.ball(p, colour, (x, 0, high - fall * (.140 - side * x) + .004 + .0095 * (1 + fall ** 2) ** .5), .0095, n=8)
-    for x, y, colour in ((.130, -.014, YELLOW), (.112, .002, RED), (-.060, -.020, GREEN)):
+    for x, y, colour in ((.130, -.014, PINK), (.112, .002, CYAN), (-.060, -.020, GREEN)):
         hol.ball(p, colour, (x, y, .0235), .0095, n=8)
     return p
 

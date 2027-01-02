@@ -175,9 +175,9 @@ class Worn(unittest.TestCase):
             self.assertEqual(flicker(flush.triangles(ROOT / "site" / "models" / f"{aid}.glb")), [], aid)
 
     def test_what_sits_on_a_shoulder_keeps_clear_of_every_head(self):
-        near = min(p[0] for aid in SHOULDER for p in self.models[aid][0])
-        for who, points in TABLE.items():
-            self.assertGreater(points["back"]["position"][0] + near * points["back"]["scale"], forms.HEAD_X * next(points[name]["scale"] for name in ("hat", "face", "back") if name in points), who)
+        for aid, (who, points) in ((aid, row) for aid in SHOULDER for row in TABLE.items()):
+            near = min(p[0] for p in self.models[aid][0])
+            self.assertGreater(points["back"]["position"][0] + near * points["back"]["scale"], forms.HEAD_X * next(points[name]["scale"] for name in ("hat", "face", "back") if name in points), f"{aid} on {who}")
 
     def test_what_hangs_on_a_back_clears_a_chair(self):
         for aid in (a for a, point in catalog_worn.WEAR.items() if point == "back" and a not in SHOULDER):

@@ -1,6 +1,6 @@
 # Worn accessories (`GW_`)
 
-101 things a person wears over their clothes: hats, headphones, glasses, neckwear, pins, things for the back and the wrist. Each is one static model that a game hangs on a bone of any of the people; no rig and no clips. Scripts: `art/scripts/worn_hats.py`, `worn_head.py`, `worn_body.py`, `worn_fifties.py` and `worn_future.py`, with shared shapes in `worn_lib.py` and the fitted ones in `worn_forms.py`. Own designs, no brands. Sizes are typical ones of the real things, scaled to the people's heads, which are larger than life (the room in a hat is 0.28 x 0.32 m, against about 0.16 x 0.20 m for a real head).
+101 things a person wears over their clothes: hats, headphones, glasses, neckwear, pins, things for the back and the wrist. Each is one static model that a game hangs on a bone of any of the people; no rig and no clips. Scripts: `art/scripts/worn_hats.py`, `worn_head.py`, `worn_body.py`, `worn_fifties.py`, `worn_future.py` and `worn_playful.py`, with shared shapes in `worn_lib.py` and the fitted ones in `worn_forms.py`. Own designs, no brands. Sizes are typical ones of the real things, scaled to the people's heads, which are larger than life (the room in a hat is 0.28 x 0.32 m, against about 0.16 x 0.20 m for a real head).
 
 ## Where they go
 
@@ -92,7 +92,7 @@ Nineteen pieces for a costume day or a joke (`worn_playful.py`), at the same wea
 
 | Item | Point | What makes it that one |
 | --- | --- | --- |
-| PirateHat | hat | the brim turned up at the front and the back, edged in gold, a skull and bones on it |
+| PirateHat | hat | the brim turned up at the front and the back, edged in gold, a skull and bones sewn on as a padded badge |
 | HornedHelmet | hat | a riveted steel cap with a gold band and two curved horns; an opera's viking, not a real one |
 | FrogHat | hat | two big eyes on top, a smile and pink cheeks |
 | Toadstool | hat | a wide red cap with white spots |

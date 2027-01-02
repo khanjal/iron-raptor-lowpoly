@@ -62072,7 +62072,6 @@
    "tags": [
     "accessory",
     "birthday",
-    "blue-icing",
     "cake",
     "candles",
     "chocolate",
@@ -62083,6 +62082,7 @@
     "head",
     "headwear",
     "icing",
+    "lemon-icing",
     "new",
     "party",
     "pink",
@@ -62136,10 +62136,10 @@
      }
     },
     {
-     "name": "Blue icing",
-     "hex": "#7FB3C8",
+     "name": "Lemon icing",
+     "hex": "#F2DC3C",
      "swap": {
-      "16": "#7FB3C8",
+      "16": "#F2DC3C",
       "96": "#E8C98A",
       "6": "#C8243A"
      }
@@ -77932,7 +77932,7 @@
    "interactive": true,
    "triangles": 610,
    "size": [
-    0.167,
+    0.178,
     0.168,
     0.119
    ],
@@ -78669,7 +78669,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 1128,
+   "triangles": 1164,
    "size": [
     0.248,
     0.321,
@@ -81105,10 +81105,10 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 832,
+   "triangles": 822,
    "size": [
     0.254,
-    0.35,
+    0.292,
     0.225
    ],
    "glb": "models/GO_Megaphone_01.glb",
@@ -82012,9 +82012,9 @@
     },
     {
      "name": "Red",
-     "hex": "#C8243A",
+     "hex": "#8A2E2E",
      "swap": {
-      "3": "#C8243A",
+      "3": "#8A2E2E",
       "33": "#E6E2D6",
       "7": "#1B1B1E"
      }
