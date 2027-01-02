@@ -11,7 +11,7 @@ from tests.shellview import holes
 from tests.test_elevated import MODELS, ROOT, SWATCHES, VIEWS
 from tests.test_flush_marks import triangles
 
-ROW = re.compile(r"^\| (\w+_01) \| ([\d.]+) x ([\d.]+) x ([\d.]+) \| ([\d,]+) \|", re.M)
+ROW = re.compile(r"^\| (\w+_0\d) \| ([\d.]+) x ([\d.]+) x ([\d.]+) \| ([\d,]+) \|", re.M)
 BACKS, MARK = 0.0015, 0.03
 
 
@@ -23,6 +23,7 @@ def span(tris, axis):
 class FarSet:
     brief = ""                    # its file in docs/assets/briefs
     ids = ()
+    others = ()                   # what the same brief lists for another class
     most = {}                     # triangles, where more than `limit` are allowed
     limit = 900
     off = {}                      # m the middle may be off the origin along x and z, where more than 5 cm are allowed
@@ -48,7 +49,7 @@ class FarSet:
     def test_the_brief_lists_them_all_with_their_sizes(self):
         text = (ROOT / "docs/assets/briefs" / self.brief).read_text(encoding="utf-8")
         rows = {aid: (*map(float, size), int(count.replace(",", ""))) for aid, *size, count in ROW.findall(text)}
-        self.assertEqual((set(rows), set(self.assets)), (set(self.ids), set(self.ids)))
+        self.assertEqual((set(rows), set(self.assets)), ({*self.ids, *self.others}, set(self.ids)))
 
         def check(aid, tris):
             *size, count = rows[aid]

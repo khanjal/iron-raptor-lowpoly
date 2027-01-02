@@ -2430,6 +2430,14 @@ PAINTS.update(catalog_squares.PAINTS_SQUARES)
 for _id, _r in catalog_squares.ASSETS_SQUARES.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
 
+# ===== On the roofs of a city (tools/catalog_roofs.py) ==================================================================
+import catalog_roofs  # noqa: E402
+
+BUILD.update(catalog_roofs.BUILD_ROOFS)
+PAINTS.update(catalog_roofs.PAINTS_ROOFS)
+for _id, _r in catalog_roofs.ASSETS_ROOFS.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
 # ===== Aircraft by era (tools/catalog_aircraft.py) =====================================================================
 import catalog_aircraft  # noqa: E402
 

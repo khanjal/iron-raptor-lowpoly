@@ -50061,6 +50061,634 @@
    ]
   },
   {
+   "id": "GB_RoofUnitsFar_01",
+   "name": "Two air conditioners, distant",
+   "type": "building/roof/air-conditioning",
+   "tags": [
+    "air",
+    "background",
+    "beige",
+    "city",
+    "conditioner",
+    "distant",
+    "duct",
+    "fan",
+    "gray",
+    "grey",
+    "lod",
+    "new",
+    "roof",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 156,
+   "size": [
+    5.1,
+    1.82,
+    3.0
+   ],
+   "glb": "models/GB_RoofUnitsFar_01.glb",
+   "thumb": "thumbs/GB_RoofUnitsFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Cases",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "129": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Beige",
+     "hex": "#C49A5E",
+     "swap": {
+      "129": "#C49A5E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_RoofBillboardFar_01",
+   "name": "Billboard on a roof, distant",
+   "type": "building/roof/billboard",
+   "tags": [
+    "advertising",
+    "background",
+    "billboard",
+    "black",
+    "blank",
+    "blue",
+    "city",
+    "distant",
+    "lamps",
+    "lod",
+    "new",
+    "red",
+    "roof",
+    "sign",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 508,
+   "size": [
+    14.84,
+    6.59,
+    4.95
+   ],
+   "glb": "models/GB_RoofBillboardFar_01.glb",
+   "thumb": "thumbs/GB_RoofBillboardFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Board",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F0EFE8",
+     "swap": {
+      "7": "#F0EFE8"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "7": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "7": "#B8443B"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_RoofChimneysFar_01",
+   "name": "Chimney with four pots, distant",
+   "type": "building/roof/chimney",
+   "tags": [
+    "background",
+    "brick",
+    "chimney",
+    "city",
+    "clay",
+    "distant",
+    "gray",
+    "grey",
+    "lod",
+    "london",
+    "new",
+    "paris",
+    "plaster",
+    "pots",
+    "roof"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 136,
+   "size": [
+    2.6,
+    2.64,
+    0.9
+   ],
+   "glb": "models/GB_RoofChimneysFar_01.glb",
+   "thumb": "thumbs/GB_RoofChimneysFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Stack",
+     "swatch": 67,
+     "hex": "#A8553F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brick",
+     "hex": "#A8553F",
+     "swap": {}
+    },
+    {
+     "name": "Plaster",
+     "hex": "#D9CDB5",
+     "swap": {
+      "67": "#D9CDB5"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "67": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_RoofHelipadFar_01",
+   "name": "Helicopter deck, distant",
+   "type": "building/roof/helipad",
+   "tags": [
+    "background",
+    "blue",
+    "city",
+    "dark-gray",
+    "dark-grey",
+    "distant",
+    "green",
+    "helicopter",
+    "hospital",
+    "landing",
+    "lod",
+    "new",
+    "pad",
+    "roof",
+    "tower"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 772,
+   "size": [
+    19.809,
+    4.66,
+    21.715
+   ],
+   "glb": "models/GB_RoofHelipadFar_01.glb",
+   "thumb": "thumbs/GB_RoofHelipadFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Deck",
+     "swatch": 130,
+     "hex": "#5C6066"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Dark gray",
+     "hex": "#5C6066",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "130": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "130": "#2F5F8F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_RoofHutFar_01",
+   "name": "Stair hut, distant",
+   "type": "building/roof/hut",
+   "tags": [
+    "background",
+    "brick",
+    "city",
+    "distant",
+    "door",
+    "gray",
+    "grey",
+    "hut",
+    "lod",
+    "new",
+    "plaster",
+    "roof",
+    "stairs",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 92,
+   "size": [
+    3.5,
+    3.35,
+    5.45
+   ],
+   "glb": "models/GB_RoofHutFar_01.glb",
+   "thumb": "thumbs/GB_RoofHutFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 93,
+     "hex": "#D9CDB5"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Plaster",
+     "hex": "#D9CDB5",
+     "swap": {}
+    },
+    {
+     "name": "Brick",
+     "hex": "#A8553F",
+     "swap": {
+      "93": "#A8553F"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "93": "#B8BBBE"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "93": "#F2F2EE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_CoolingTowersFar_01",
+   "name": "Two cooling towers, distant",
+   "type": "building/roof/machine",
+   "tags": [
+    "background",
+    "beige",
+    "city",
+    "cooling",
+    "distant",
+    "fan",
+    "gray",
+    "grey",
+    "ladder",
+    "lod",
+    "new",
+    "pipes",
+    "roof",
+    "tower",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1016,
+   "size": [
+    7.1,
+    4.9,
+    4.223
+   ],
+   "glb": "models/GB_CoolingTowersFar_01.glb",
+   "thumb": "thumbs/GB_CoolingTowersFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Cases",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "129": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Beige",
+     "hex": "#C49A5E",
+     "swap": {
+      "129": "#C49A5E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_RoofDishesFar_01",
+   "name": "Four satellite dishes, distant",
+   "type": "building/roof/machine",
+   "tags": [
+    "antenna",
+    "background",
+    "city",
+    "dark-gray",
+    "dark-grey",
+    "dish",
+    "distant",
+    "gray",
+    "grey",
+    "lod",
+    "new",
+    "roof",
+    "satellite",
+    "television",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 644,
+   "size": [
+    7.791,
+    3.417,
+    4.272
+   ],
+   "glb": "models/GB_RoofDishesFar_01.glb",
+   "thumb": "thumbs/GB_RoofDishesFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Dishes",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {}
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "68": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Dark gray",
+     "hex": "#5C6066",
+     "swap": {
+      "68": "#5C6066"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_RoofSolarFar_01",
+   "name": "Solar panels, distant",
+   "type": "building/roof/machine",
+   "tags": [
+    "background",
+    "black",
+    "city",
+    "dark-blue",
+    "distant",
+    "lod",
+    "new",
+    "panel",
+    "power",
+    "roof",
+    "solar"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 168,
+   "size": [
+    9.0,
+    0.55,
+    8.7
+   ],
+   "glb": "models/GB_RoofSolarFar_01.glb",
+   "thumb": "thumbs/GB_RoofSolarFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Panels",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Dark blue",
+     "hex": "#2B3A55",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "20": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_RoofVentsFar_01",
+   "name": "Vents and pipes, distant",
+   "type": "building/roof/machine",
+   "tags": [
+    "background",
+    "city",
+    "distant",
+    "hatch",
+    "hood",
+    "lod",
+    "new",
+    "pipe",
+    "roof",
+    "rusty",
+    "steel",
+    "vent",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 128,
+   "size": [
+    3.883,
+    1.5,
+    2.411
+   ],
+   "glb": "models/GB_RoofVentsFar_01.glb",
+   "thumb": "thumbs/GB_RoofVentsFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Hooded vents",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Steel",
+     "hex": "#A9B4BC",
+     "swap": {}
+    },
+    {
+     "name": "Rusty",
+     "hex": "#9A5A3A",
+     "swap": {
+      "2": "#9A5A3A"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "2": "#F2F2EE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_RoofAerialsFar_01",
+   "name": "Telephone antennas, distant",
+   "type": "building/roof/mast",
+   "tags": [
+    "antenna",
+    "background",
+    "beige",
+    "city",
+    "distant",
+    "gray",
+    "grey",
+    "lamp",
+    "lod",
+    "mast",
+    "new",
+    "roof",
+    "telephone",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 144,
+   "size": [
+    1.6,
+    6.2,
+    2.3
+   ],
+   "glb": "models/GB_RoofAerialsFar_01.glb",
+   "thumb": "thumbs/GB_RoofAerialsFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Antennas",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {}
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "68": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Beige",
+     "hex": "#C49A5E",
+     "swap": {
+      "68": "#C49A5E"
+     }
+    }
+   ]
+  },
+  {
    "id": "GB_RoofMast_01",
    "name": "Rooftop antenna mast",
    "type": "building/roof/mast",
@@ -50107,6 +50735,446 @@
      "part": "Braces",
      "swatch": 3,
      "hex": "#4A525A"
+    }
+   ]
+  },
+  {
+   "id": "GB_PigeonLoftFar_01",
+   "name": "Pigeon loft, distant",
+   "type": "building/roof/place",
+   "tags": [
+    "background",
+    "birds",
+    "blue",
+    "city",
+    "coop",
+    "distant",
+    "green",
+    "lod",
+    "loft",
+    "new",
+    "pigeon",
+    "red",
+    "roof",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 276,
+   "size": [
+    4.65,
+    2.89,
+    3.05
+   ],
+   "glb": "models/GB_PigeonLoftFar_01.glb",
+   "thumb": "thumbs/GB_PigeonLoftFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "40": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "40": "#B8443B"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "40": "#F2F2EE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_RoofGardenFar_01",
+   "name": "Roof garden, distant",
+   "type": "building/roof/place",
+   "tags": [
+    "background",
+    "brown-wood",
+    "city",
+    "dark-wood",
+    "distant",
+    "garden",
+    "lod",
+    "new",
+    "pale-wood",
+    "pergola",
+    "plants",
+    "roof",
+    "table",
+    "terrace"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1060,
+   "size": [
+    9.2,
+    2.9,
+    7.2
+   ],
+   "glb": "models/GB_RoofGardenFar_01.glb",
+   "thumb": "thumbs/GB_RoofGardenFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Floor",
+     "swatch": 95,
+     "hex": "#C98A4B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown wood",
+     "hex": "#C98A4B",
+     "swap": {}
+    },
+    {
+     "name": "Pale wood",
+     "hex": "#C49A5E",
+     "swap": {
+      "95": "#C49A5E"
+     }
+    },
+    {
+     "name": "Dark wood",
+     "hex": "#4A3322",
+     "swap": {
+      "95": "#4A3322"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_RoofGreenhouseFar_01",
+   "name": "Roof greenhouse, distant",
+   "type": "building/roof/place",
+   "tags": [
+    "background",
+    "city",
+    "dark-gray",
+    "dark-grey",
+    "distant",
+    "farm",
+    "glass",
+    "green",
+    "greenhouse",
+    "lod",
+    "new",
+    "roof",
+    "vegetables",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 766,
+   "size": [
+    9.196,
+    4.163,
+    12.21
+   ],
+   "glb": "models/GB_RoofGreenhouseFar_01.glb",
+   "thumb": "thumbs/GB_RoofGreenhouseFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Frame",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {}
+    },
+    {
+     "name": "Dark gray",
+     "hex": "#5C6066",
+     "swap": {
+      "68": "#5C6066"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#2F5A3A",
+     "swap": {
+      "68": "#2F5A3A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_RoofLaundryFar_01",
+   "name": "Laundry on a roof, distant",
+   "type": "building/roof/place",
+   "tags": [
+    "background",
+    "city",
+    "distant",
+    "gray",
+    "green",
+    "grey",
+    "laundry",
+    "line",
+    "lod",
+    "new",
+    "roof",
+    "rusty",
+    "sheets",
+    "washing"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 308,
+   "size": [
+    6.8,
+    2.12,
+    2.832
+   ],
+   "glb": "models/GB_RoofLaundryFar_01.glb",
+   "thumb": "thumbs/GB_RoofLaundryFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Frames",
+     "swatch": 129,
+     "hex": "#B8BBBE"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "129": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Rusty",
+     "hex": "#9A5A3A",
+     "swap": {
+      "129": "#9A5A3A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_RoofPoolFar_01",
+   "name": "Roof pool, distant",
+   "type": "building/roof/place",
+   "tags": [
+    "background",
+    "bar",
+    "brown-wood",
+    "city",
+    "dark-wood",
+    "distant",
+    "hotel",
+    "lod",
+    "new",
+    "pale-wood",
+    "pool",
+    "roof",
+    "sunshade",
+    "terrace"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 604,
+   "size": [
+    16.08,
+    3.62,
+    11.24
+   ],
+   "glb": "models/GB_RoofPoolFar_01.glb",
+   "thumb": "thumbs/GB_RoofPoolFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Deck",
+     "swatch": 95,
+     "hex": "#C98A4B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown wood",
+     "hex": "#C98A4B",
+     "swap": {}
+    },
+    {
+     "name": "Pale wood",
+     "hex": "#C49A5E",
+     "swap": {
+      "95": "#C49A5E"
+     }
+    },
+    {
+     "name": "Dark wood",
+     "hex": "#4A3322",
+     "swap": {
+      "95": "#4A3322"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_RoofSkylightsFar_01",
+   "name": "Three skylights, distant",
+   "type": "building/roof/skylight",
+   "tags": [
+    "background",
+    "city",
+    "dark-gray",
+    "dark-grey",
+    "distant",
+    "glass",
+    "green",
+    "lod",
+    "new",
+    "pyramid",
+    "roof",
+    "skylight",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 168,
+   "size": [
+    6.8,
+    1.101,
+    2.0
+   ],
+   "glb": "models/GB_RoofSkylightsFar_01.glb",
+   "thumb": "thumbs/GB_RoofSkylightsFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Frames",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {}
+    },
+    {
+     "name": "Dark gray",
+     "hex": "#5C6066",
+     "swap": {
+      "68": "#5C6066"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#2F5A3A",
+     "swap": {
+      "68": "#2F5A3A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_RoofTankFar_01",
+   "name": "Wooden water tank, distant",
+   "type": "building/roof/water-tower",
+   "tags": [
+    "background",
+    "brown-wood",
+    "city",
+    "dark-wood",
+    "distant",
+    "gray-wood",
+    "grey-wood",
+    "legs",
+    "lod",
+    "new",
+    "roof",
+    "tank",
+    "water",
+    "wood"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 112,
+   "size": [
+    3.36,
+    6.5,
+    3.36
+   ],
+   "glb": "models/GB_RoofTankFar_01.glb",
+   "thumb": "thumbs/GB_RoofTankFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Tank",
+     "swatch": 38,
+     "hex": "#8B8578"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gray wood",
+     "hex": "#8B8578",
+     "swap": {}
+    },
+    {
+     "name": "Brown wood",
+     "hex": "#C98A4B",
+     "swap": {
+      "38": "#C98A4B"
+     }
+    },
+    {
+     "name": "Dark wood",
+     "hex": "#4A3322",
+     "swap": {
+      "38": "#4A3322"
+     }
     }
    ]
   },
@@ -51524,6 +52592,142 @@
      "hex": "#E9DCC0",
      "swap": {
       "68": "#E9DCC0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_SiteFrameFar_01",
+   "name": "Building going up, distant",
+   "type": "building/site/frame",
+   "tags": [
+    "background",
+    "building",
+    "city",
+    "columns",
+    "concrete",
+    "construction",
+    "distant",
+    "floors",
+    "gray",
+    "grey",
+    "hoist",
+    "light-concrete",
+    "lod",
+    "new",
+    "site",
+    "works"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1638,
+   "size": [
+    22.32,
+    22.2,
+    15.0
+   ],
+   "glb": "models/GB_SiteFrameFar_01.glb",
+   "thumb": "thumbs/GB_SiteFrameFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Floors and columns",
+     "swatch": 46,
+     "hex": "#9A9A94"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Concrete",
+     "hex": "#9A9A94",
+     "swap": {}
+    },
+    {
+     "name": "Light concrete",
+     "hex": "#D9CDB5",
+     "swap": {
+      "46": "#D9CDB5"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "46": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GB_ScaffoldFar_01",
+   "name": "Scaffolding with netting, distant",
+   "type": "building/site/scaffold",
+   "tags": [
+    "background",
+    "blue-net",
+    "building",
+    "city",
+    "construction",
+    "distant",
+    "green-net",
+    "ladders",
+    "lod",
+    "net",
+    "new",
+    "orange-net",
+    "planks",
+    "scaffold",
+    "site",
+    "white-net",
+    "works"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1156,
+   "size": [
+    14.7,
+    11.1,
+    1.5
+   ],
+   "glb": "models/GB_ScaffoldFar_01.glb",
+   "thumb": "thumbs/GB_ScaffoldFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Netting",
+     "swatch": 39,
+     "hex": "#3F7D3A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green net",
+     "hex": "#3F7D3A",
+     "swap": {}
+    },
+    {
+     "name": "Blue net",
+     "hex": "#2F5F8F",
+     "swap": {
+      "39": "#2F5F8F"
+     }
+    },
+    {
+     "name": "White net",
+     "hex": "#F2F2EE",
+     "swap": {
+      "39": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Orange net",
+     "hex": "#E8922A",
+     "swap": {
+      "39": "#E8922A"
      }
     }
    ]
@@ -256751,7 +257955,7 @@
   },
   {
    "id": "GR_WaterBusPierFar_01",
-   "name": "Water bus pier, distant",
+   "name": "Water bus pier, quay 6 m, distant",
    "type": "street/river/pier",
    "tags": [
     "background",
@@ -256782,6 +257986,150 @@
    ],
    "glb": "models/GR_WaterBusPierFar_01.glb",
    "thumb": "thumbs/GR_WaterBusPierFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Roofs and sign",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "40": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "40": "#B8443B"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "40": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_WaterBusPierFar_02",
+   "name": "Water bus pier, quay 7 m, distant",
+   "type": "street/river/pier",
+   "tags": [
+    "background",
+    "bank",
+    "blue",
+    "distant",
+    "ferry",
+    "gray",
+    "green",
+    "grey",
+    "hut",
+    "lod",
+    "new",
+    "pontoon",
+    "red",
+    "river",
+    "shelter",
+    "ticket",
+    "walkway"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1860,
+   "size": [
+    30.0,
+    8.076,
+    8.12
+   ],
+   "glb": "models/GR_WaterBusPierFar_02.glb",
+   "thumb": "thumbs/GR_WaterBusPierFar_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Roofs and sign",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "40": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "40": "#B8443B"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "40": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_WaterBusPierFar_03",
+   "name": "Water bus pier, quay 4.5 m, distant",
+   "type": "street/river/pier",
+   "tags": [
+    "background",
+    "bank",
+    "blue",
+    "distant",
+    "ferry",
+    "gray",
+    "green",
+    "grey",
+    "hut",
+    "lod",
+    "new",
+    "pontoon",
+    "red",
+    "river",
+    "shelter",
+    "ticket",
+    "walkway"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1860,
+   "size": [
+    30.0,
+    5.576,
+    8.12
+   ],
+   "glb": "models/GR_WaterBusPierFar_03.glb",
+   "thumb": "thumbs/GR_WaterBusPierFar_03.png",
    "parts": {},
    "clips": [],
    "variants": [],
@@ -258621,6 +259969,414 @@
      "hex": "#3F7D3A",
      "swap": {
       "129": "#3F7D3A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_SiteFenceFar_01",
+   "name": "Site fence with a gate, distant",
+   "type": "street/site/fence",
+   "tags": [
+    "background",
+    "blue",
+    "board",
+    "building",
+    "city",
+    "construction",
+    "distant",
+    "fence",
+    "gate",
+    "green",
+    "hoarding",
+    "lod",
+    "new",
+    "orange",
+    "site",
+    "white",
+    "works"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 520,
+   "size": [
+    12.4,
+    2.64,
+    2.655
+   ],
+   "glb": "models/GR_SiteFenceFar_01.glb",
+   "thumb": "thumbs/GR_SiteFenceFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Boards",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "40": "#3F7D3A"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#F0EFE8",
+     "swap": {
+      "40": "#F0EFE8"
+     }
+    },
+    {
+     "name": "Orange",
+     "hex": "#E8922A",
+     "swap": {
+      "40": "#E8922A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_MaterialsFar_01",
+   "name": "Building materials, distant",
+   "type": "street/site/materials",
+   "tags": [
+    "background",
+    "boards",
+    "brick",
+    "bricks",
+    "building",
+    "cement",
+    "city",
+    "construction",
+    "distant",
+    "gray-bricks",
+    "grey-bricks",
+    "light-bricks",
+    "lod",
+    "new",
+    "pipes",
+    "sand",
+    "site",
+    "works"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 702,
+   "size": [
+    7.4,
+    1.537,
+    3.497
+   ],
+   "glb": "models/GR_MaterialsFar_01.glb",
+   "thumb": "thumbs/GR_MaterialsFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Bricks",
+     "swatch": 67,
+     "hex": "#A8553F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brick",
+     "hex": "#A8553F",
+     "swap": {}
+    },
+    {
+     "name": "Light bricks",
+     "hex": "#C49A5E",
+     "swap": {
+      "67": "#C49A5E"
+     }
+    },
+    {
+     "name": "Gray bricks",
+     "hex": "#8A8D91",
+     "swap": {
+      "67": "#8A8D91"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_SiteOfficesFar_01",
+   "name": "Two site offices, distant",
+   "type": "street/site/office",
+   "tags": [
+    "background",
+    "building",
+    "cabin",
+    "city",
+    "construction",
+    "container",
+    "distant",
+    "gray-and-orange",
+    "grey-and-orange",
+    "lod",
+    "new",
+    "office",
+    "site",
+    "stairs",
+    "white-and-blue",
+    "white-and-green",
+    "works"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 504,
+   "size": [
+    6.24,
+    5.33,
+    3.65
+   ],
+   "glb": "models/GR_SiteOfficesFar_01.glb",
+   "thumb": "thumbs/GR_SiteOfficesFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Lower office",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "Upper office",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White and blue",
+     "hex": "#F2F2EE",
+     "swap": {}
+    },
+    {
+     "name": "White and green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "40": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Gray and orange",
+     "hex": "#B8BBBE",
+     "swap": {
+      "68": "#B8BBBE",
+      "40": "#E8922A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_RoadDigFar_01",
+   "name": "Dug-up street, distant",
+   "type": "street/site/road-works",
+   "tags": [
+    "background",
+    "barrier",
+    "blue-pipe",
+    "building",
+    "city",
+    "compressor",
+    "construction",
+    "distant",
+    "green-pipe",
+    "lod",
+    "new",
+    "pipe",
+    "pit",
+    "road",
+    "site",
+    "works",
+    "yellow-pipe"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 734,
+   "size": [
+    8.8,
+    1.25,
+    4.06
+   ],
+   "glb": "models/GR_RoadDigFar_01.glb",
+   "thumb": "thumbs/GR_RoadDigFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Pipe",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue pipe",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "Yellow pipe",
+     "hex": "#E0B83A",
+     "swap": {
+      "40": "#E0B83A"
+     }
+    },
+    {
+     "name": "Green pipe",
+     "hex": "#3F7D3A",
+     "swap": {
+      "40": "#3F7D3A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_SkipFar_01",
+   "name": "Skip with rubble, distant",
+   "type": "street/site/skip",
+   "tags": [
+    "background",
+    "blue",
+    "building",
+    "city",
+    "construction",
+    "distant",
+    "dumpster",
+    "green",
+    "lod",
+    "new",
+    "red",
+    "rubble",
+    "site",
+    "skip",
+    "works",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 244,
+   "size": [
+    3.6,
+    1.897,
+    1.98
+   ],
+   "glb": "models/GR_SkipFar_01.glb",
+   "thumb": "thumbs/GR_SkipFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Skip",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "42": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "42": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "42": "#B8443B"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_SiteToiletsFar_01",
+   "name": "Two toilet cabins, distant",
+   "type": "street/site/toilet",
+   "tags": [
+    "background",
+    "blue",
+    "building",
+    "city",
+    "construction",
+    "distant",
+    "festival",
+    "green",
+    "lod",
+    "new",
+    "portable",
+    "red",
+    "site",
+    "toilet",
+    "works"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 160,
+   "size": [
+    2.46,
+    2.6,
+    1.24
+   ],
+   "glb": "models/GR_SiteToiletsFar_01.glb",
+   "thumb": "thumbs/GR_SiteToiletsFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Walls",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "40": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "40": "#B8443B"
      }
     }
    ]
@@ -274220,6 +275976,69 @@
      "hex": "#1B1B1E",
      "swap": {
       "86": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_ExcavatorFar_01",
+   "name": "Excavator, distant",
+   "type": "vehicles/road/construction",
+   "tags": [
+    "background",
+    "blue",
+    "bucket",
+    "building",
+    "city",
+    "construction",
+    "digger",
+    "distant",
+    "lod",
+    "new",
+    "orange",
+    "site",
+    "tracks",
+    "works",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 624,
+   "size": [
+    3.06,
+    4.5,
+    8.95
+   ],
+   "glb": "models/GV_ExcavatorFar_01.glb",
+   "thumb": "thumbs/GV_ExcavatorFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Body and arm",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {}
+    },
+    {
+     "name": "Orange",
+     "hex": "#E8922A",
+     "swap": {
+      "42": "#E8922A"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "42": "#2F5F8F"
      }
     }
    ]
@@ -291590,6 +293409,76 @@
      "hex": "#9EA3A6",
      "swap": {
       "40": "#9EA3A6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_DumpTruckFar_01",
+   "name": "Dump truck, distant",
+   "type": "vehicles/road/truck",
+   "tags": [
+    "background",
+    "building",
+    "city",
+    "construction",
+    "distant",
+    "earth",
+    "lod",
+    "lorry",
+    "new",
+    "red-cab",
+    "site",
+    "tipper",
+    "white-cab",
+    "works",
+    "yellow-cab"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 740,
+   "size": [
+    2.9,
+    2.92,
+    8.23
+   ],
+   "glb": "models/GV_DumpTruckFar_01.glb",
+   "thumb": "thumbs/GV_DumpTruckFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Cab",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "Bed",
+     "swatch": 100,
+     "hex": "#E8922A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White cab",
+     "hex": "#F2F2EE",
+     "swap": {}
+    },
+    {
+     "name": "Red cab",
+     "hex": "#B8443B",
+     "swap": {
+      "68": "#B8443B",
+      "100": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Yellow cab",
+     "hex": "#E0B83A",
+     "swap": {
+      "68": "#E0B83A",
+      "100": "#5C6066"
      }
     }
    ]
