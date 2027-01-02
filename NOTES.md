@@ -1174,4 +1174,6 @@ Fifty-three buildings as shells for the view out of a window (`art/scripts/city_
 
 4 models for people who sit away from a computer (`art/scripts/reading_things.py`, `tools/catalog_reading.py`, brief `docs/assets/briefs/reading-things.md`): an open newspaper, an open magazine, a tablet and a see-through tablet, to go with the office eras. The papers' halves and loose leaf turn about the fold; the leaf repeats the page under it on purpose, so a game can turn it again and again. `cube_lib.Picture` can now also draw on a face seen from below; nothing else uses that yet.
 
+Known: the leaf opened alone stops 24 degrees short of the left half, so that "Open all" does not push it through the lifted half; a game can turn it the whole way.
+
 **Not checked:** on a phone, or in a game engine other than three.js. The newspaper and its leaf are flat boards: they do not bend.

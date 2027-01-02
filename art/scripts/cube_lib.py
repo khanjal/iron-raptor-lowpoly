@@ -37,7 +37,7 @@ class Prop(lib.Prop):
 
     def _inlay(self, axis, at, marks):
         """Lay the outlines over the faces in one plane, later over earlier, and make those faces anew, each in the color that is on top."""
-        facing = Vector((0, -1, 0)) if axis == 1 else Vector((0, 0, 1 if axis > 0 else -1))
+        facing = Vector({1: (0, -1, 0), 2: (0, 0, 1), -2: (0, 0, -1)}[axis])
         axis = abs(axis)
         sides = (0, 2) if axis == 1 else (0, 1)
         shapes = self._take_plane(axis, at, sides, facing)        # (colour, which outline bounds it, outline)

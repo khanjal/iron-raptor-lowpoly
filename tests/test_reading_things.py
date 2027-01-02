@@ -20,7 +20,7 @@ EVERY = tuple(catalog_reading.ASSETS_READING)
 PAPERS = ("GD_Newspaper_Open_01", "GD_Magazine_Open_01")
 HOLO = "GD_Tablet_Holo_01"
 SIZES = {PAPERS[0]: (0.560, 0.004, 0.380), PAPERS[1]: (0.420, 0.005, 0.275), "GD_Tablet_01": (0.270, 0.007, 0.176),
-         HOLO: (0.340, 0.018, 0.204)}
+         HOLO: (0.340, 0.017, 0.204)}
 MOST = {PAPERS[0]: 4000, PAPERS[1]: 2500, "GD_Tablet_01": 1000, HOLO: 1000}
 HALF, PAGE = "LeftHalf", "Page"
 LYING = 0.002                            # a loose leaf has air under it
@@ -90,14 +90,15 @@ class ReadingThings(unittest.TestCase):
                 self.assertLess(max(turned_by), min(lean[0]), (aid, k))
 
     def test_the_title_is_behind_the_left_half(self):
-        """The biggest letters under the newspaper are left of the fold, and read from below: the C of CITY is nearest the fold."""
+        """The biggest letters under the newspaper are left of the fold, and read from below: the T of TOWN is nearest the fold."""
         ink = {name: k for k, (name, _) in enumerate(paints.palette_entries())}["black"]
         letters = [turned(tri) for swatch, tri in painted(MODELS / f"{PAPERS[0]}.glb") if swatch == ink]
         title = [tri for tri in letters if all(abs(z) < 0.0002 and y > 0.136 for _, y, z in tri)]
         self.assertTrue(title)
         self.assertLess(max(x for tri in title for x, _, _ in tri), 0.0)
-        first = [tri for tri in title if max(x for x, _, _ in tri) > max(x for t in title for x, _, _ in t) - 0.003]
-        self.assertTrue(any(max(y for _, y, _ in tri) - min(y for _, y, _ in tri) > 0.02 for tri in first), "the C's back is an upright stroke")
+        spots = [spot for tri in title for spot in tri]
+        edge, top = max(x for x, _, _ in spots), max(y for _, y, _ in spots)
+        self.assertTrue(all(y > top - 0.008 for x, y, _ in spots if x > edge - 0.003), "only the T's top bar reaches that far, not the R of PAPER")
 
     def test_nothing_floats(self):
         for aid in EVERY:

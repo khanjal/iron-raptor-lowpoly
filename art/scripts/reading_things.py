@@ -76,10 +76,10 @@ def _news_right(art, w, h):
 
 def _news_front(art, w, h):
     top = h / 2
-    art.word(INK, "CITY NEWS", 0, top - 0.032, 0.032, 0.8)
+    art.word(INK, "TOWN PAPER", 0, top - 0.032, 0.031)
     for z in (0.058, 0.064):
         art.draw(INK, turned(0, top - z, w - 0.028, 0.002))
-    art.word(INK, "NEW PARK OPEN", 0, top - 0.087, 0.022)
+    art.word(INK, "PARK OPENS", 0, top - 0.087, 0.022)
     _skyline(art, 0, top - 0.172, w - 0.036, 0.120, NEWS)
     for k in range(3):
         _lines(art, GREY, -0.082 + 0.082 * k, top - 0.245, 0.070, 7)
@@ -88,7 +88,7 @@ def _news_front(art, w, h):
 def _news_back(art, w, h):
     top = h / 2
     _skyline(art, 0, top - 0.090, w - 0.036, 0.140, NEWS, (0.3, 0.5, 0.95, 0.6, 0.35))
-    art.word(INK, "IN THE PARK", 0, top - 0.184, 0.020)
+    art.word(INK, "THE PARK", 0, top - 0.184, 0.020)
     for k in range(2):
         _lines(art, GREY, -0.061 + 0.122 * k, top - 0.208, 0.108, 9)
 
@@ -122,7 +122,7 @@ def _mag_left(art, w, h):
 
 def _mag_right(art, w, h):
     top = h / 2
-    art.word(NAVY, "SIT DOWN", 0, top - 0.028, 0.022)
+    art.word(NAVY, "ARMCHAIR", 0, top - 0.028, 0.022)
     _lines(art, GREY, -0.050, top - 0.052, 0.080, 12)
     art.draw(TEAL, turned(0.048, top - 0.100, 0.088, 0.096))
     _lounge(art, 0.034, top - 0.113, 0.046)
@@ -131,7 +131,7 @@ def _mag_right(art, w, h):
 
 def _mag_front(art, w, h):
     art.fill(TEAL)
-    art.word(CREAM, "HOME", 0, h / 2 - 0.040, 0.042, 0.9)
+    art.word(CREAM, "HOME", 0, h / 2 - 0.040, 0.044)
     art.disc(MUSTARD, -0.045, 0.040, 0.026)
     art.draw("wood_light", turned(0, -h / 2 + 0.030, w, 0.060))
     _lounge(art, -0.018, -0.040, 0.096)
@@ -241,7 +241,7 @@ def tablet_holo():
     with p.part(LIGHT, pivot=(0, 0, 0), kind=LAMP, limit=0):
         for s in (-1, 1):
             p.box(CYAN, (s * (w / 2 - grip - 0.0008), 0, deep / 2), (0.0036, h * 0.58, deep * 0.62))
-            p.box(CYAN, (0, s * h / 2, deep / 2), (pane, 0.0036, 0.0046))
+            p.box(CYAN, (0, s * h / 2, deep / 2), (pane - 0.002, 0.0036, 0.0046))
     with p.part(PICTURE, pivot=(0, 0, 0), kind=LAMP, limit=0):
         def lit(colour, outline):
             flat(p, colour, outline, high - 0.0006, high + 0.0006)

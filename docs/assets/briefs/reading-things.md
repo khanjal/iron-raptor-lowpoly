@@ -9,7 +9,7 @@ Our own designs: no brand, no real title, no copied picture. They lie face up wi
 | `GD_Newspaper_Open_01` | 0.560 x 0.380 m, 4 mm | tabloid pages: 280 x 430 mm in the United States, 260 x 368 mm in Canada (papersizes.org). Two US pages wide and about as high as a Canadian one, so that a reader's face shows over it | big headlines, gray pictures, three columns of bars; the front page has the title | 4,000 |
 | `GD_Magazine_Open_01` | 0.420 x 0.275 m, 5 mm | two pages a little smaller than US letter; by eye | one whole-page picture against a page of text; a teal cover with an armchair, an advert on the back | 2,500 |
 | `GD_Tablet_01` | 0.270 x 0.176 x 0.007 m | a 12.4-inch tablet is 285 x 185 x 5.6 mm with a 16:10 picture (GSMArena's page of the Galaxy Tab S10+); this is a size down | thin gray body, black rim, a lit picture with two rows of apps and a dock | 1,000 |
-| `GD_Tablet_Holo_01` | 0.340 x 0.204 x 0.018 m | none; sized to be held in two hands like a handheld game console | clear pane between two dark grips, edges of light, a drawing of light in the pane | 1,000 |
+| `GD_Tablet_Holo_01` | 0.340 x 0.204 x 0.017 m | none; sized to be held in two hands like a handheld game console | clear pane between two dark grips, edges of light, a drawing of light in the pane | 1,000 |
 
 Published low-poly newspapers and magazines were looked for, but only names of paid models came up, so none was looked at.
 
