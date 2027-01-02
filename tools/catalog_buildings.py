@@ -87,7 +87,7 @@ LAS_VEGAS = (
 CHICAGO = (
     ("GB_ChicagoOffice_01", "Early office block with wide windows", "office", "1890s chicago-school skyscraper cornice water-tower", "fabric_brown", ("Red", "Tan", "Gray")),
     ("GB_TerracottaOffice_01", "White-tiled office tower with bays", "office", "1890s chicago-school skyscraper terracotta bay-window", "enamel_white", ("Cream", "Gray")),
-    ("GB_RoundTower_01", "Round river tower over parking", "apartments", "1960s corncob round balconies parking flats skyscraper home", "concrete", ("White", "Tan")),
+    ("GB_RoundTower_01", "Round river tower over parking", "apartments", "1960s round bays parking flats skyscraper home", "concrete", ("White", "Tan")),
     ("GB_BundledTower_01", "Black tower of nine tubes", "tower", "1970s tallest office skyscraper antenna setback", "office_dark", ("Gray", "Bronze")),
     ("GB_BracedTower_01", "Black tower with pointed bracing", "tower", "1960s tapered office skyscraper antenna bracing", "metal_dark", ("Gray", "Bronze")),
     ("GB_ClockTowerOffice_01", "White office building with clock tower", "office", "1920s terracotta clock river skyscraper", "enamel_white", ("Cream", "Gray")),

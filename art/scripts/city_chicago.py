@@ -196,6 +196,7 @@ def braces(p, steel, spot, lobby):
         for way in (-0.97, 0.97):
             lib.rod(p, steel, spot(way, a), spot(0.0, a + high), 0.55, n=4)
         lib.rod(p, steel, spot(-0.99, a), spot(0.99, a), 0.5, n=4)
+    lib.rod(p, steel, spot(-0.99, TALL - 8.0), spot(0.99, TALL - 8.0), 0.5, n=4)
     lib.rod(p, steel, spot(-1, 0.1, 0.0), spot(-1, TALL, 0.0), 0.9, n=4)
 
 

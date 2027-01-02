@@ -52,7 +52,7 @@ Read in words only, mostly on each building's page on en.wikipedia.org; no pictu
 - **Chrysler Building**: a lot of about 61 x 56 m, setbacks at floors 16, 18, 23, 28 and 31, seven arches of steel with triangular windows on each side, eagles at floor 61, 319 m.
 - **Bank of America Tower**: a glass tower with slanting cuts, roofs at 288 and 258 m, spire at 366 m. The model is the tower and the eastern 74 m of its base; the rest of the block is a low part that other buildings can stand for.
 
-Kept: outline, steps, what stands on the roof, rhythm of the windows, the one or two parts each is known by. Drawn simpler: on towers a pane stands for two to four floors. Dropped: carving, names, logos, sign text.
+Kept in the fifteen that follow a real building: outline, steps, what stands on the roof, rhythm of the windows, the one or two parts each is known by. Drawn simpler: on towers a pane stands for two to four floors. Dropped: carving, names, logos, sign text.
 
 ## What the owners protect
 
@@ -66,7 +66,7 @@ The owner of the game these were asked for set the rule: a building may resemble
 | Chrysler Building | the spire is a registered trademark, No. 1126888 (an article in the Washington University Journal of Law and Policy); left out of a large game in 2020 after talks with its owners failed (goodmans.ca) | `GB_ArtDecoSpire_01`: four square steps with upright strips of light instead of seven arches with triangular windows, no eagles, no striped corners, a short needle, 302 m |
 | Flatiron Building | two companies tried to register its image in 1999 (en.wikipedia.org); a picture agency restricts it (Shutterstock's list of known restrictions) | `GB_FlatironOffice_01`: the lot gives the wedge; two floors fewer, no bays, a low parapet instead of the deep cornice, a round temple on the roof at the point, no shop in front of it |
 | Willis Tower | on the same list | `GB_BundledTower_01`: nine tubes that climb round the middle one like a stair, one aerial, lower |
-| former John Hancock Center | on the same list | `GB_BracedTower_01`: pointed braces instead of crosses, broader and lower, one aerial, stepped roof house |
+| former John Hancock Center | on the same list | `GB_BracedTower_01`: pointed braces instead of crosses, less taper, stockier and lower, one aerial, stepped roof house |
 | Marina City | its owners' association claims rights in the image (marinacity.org) | `GB_RoundTower_01`: eight square bays with slots between them instead of sixteen round ones, eight level parking decks instead of a tall ramp, a square house instead of the drum |
 
 Left as they are: `GB_ClockTowerOffice_01` follows the Wrigley Building, which is on that list, only freely (a plain oblong plan, other steps and floors, a lantern of our own). For the other fifteen nothing was found, which is not proof that there is nothing. Before any of this is sold, a lawyer should look at the whole list.

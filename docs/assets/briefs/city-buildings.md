@@ -136,7 +136,7 @@ Sizes and triangles are those of the built model, with stoops, balconies and sig
 | GB_TerracottaOffice_01 | White-tiled office tower with bays | 19.3 x 28.3 x 63.5 | 3,470 | enamel_white | slanted bays from the third floor up on two streets, plain sides, thin flat cornice |
 | GB_RoundTower_01 | Round river tower over parking | 37.9 x 37.9 x 153.8 | 1,246 | concrete | round foot of open parking decks, flats in eight square bays a floor with deep slots between them, square house on top |
 | GB_BundledTower_01 | Black tower of nine tubes | 69.2 x 69.2 x 484.2 | 3,414 | office_dark | nine tubes that climb round the middle one like a stair, black plant floors, one white aerial |
-| GB_BracedTower_01 | Black tower with pointed bracing | 71.3 x 51.3 x 360.7 | 2,266 | metal_dark | narrows a little to the top, five pointed braces a side with a bar under each, stepped roof house, one aerial |
+| GB_BracedTower_01 | Black tower with pointed bracing | 71.3 x 51.3 x 360.7 | 2,314 | metal_dark | narrows a little to the top, five pointed braces a side with a bar under each, stepped roof house, one aerial |
 | GB_ClockTowerOffice_01 | White office building with clock tower | 36.2 x 28.2 x 128.7 | 4,804 | enamel_white | broad block, tower with a clock on each side, two small stages and a lantern |
 | GB_GreystoneFlats_01 | Greystone of three flats | 7.2 x 21.6 x 13.4 | 2,330 | stucco | stone bow of windows, stoop, porch with balcony, wooden back porches with stairs |
 | GB_TurretFlats_01 | Corner flats with turret and shop | 9.4 x 22.6 x 17.8 | 2,521 | brick | shop with awning and cut corner, round turret with pointed roof, wooden back porches |
