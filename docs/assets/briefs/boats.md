@@ -10,7 +10,7 @@ The library already had three boats for far off (`GV_FerryFar_01`, `GV_TugFar_01
 - At most 2,400 triangles near and 680 far.
 - The lamps every boat carries: green on its right (starboard), red on its left (port). `glow_warm` and `glow_red` are only for front and rear lamps of the neon vehicles, and for lit cabins.
 - No lamp flashes. Police vehicles have a steady bar or panel.
-- Windows are `glass` (1950s, today) or `screen` (neon). Markings are color in the surface.
+- Windows are `glass` (1950s, today), or `screen` and the lit `glow_warm` of the junk (neon). Markings are color in the surface.
 - No real line, town, maker or brand, no writing. The ambulance has a plain green plus: the red cross and the star of life are protected signs.
 
 ## Real sizes looked up
@@ -33,26 +33,26 @@ Width x height x length in meters, height over the water.
 
 | Id | What | Size | Triangles near / far | Paint |
 |---|---|---|---|---|
-| `GV_SteamTug_Fifties_01` | Steam tugboat, 1950s | 7.14 x 10.40 x 24.37 | 2,282 / 566 | Deckhouse: red |
-| `GV_SteamFerry_Fifties_01` | Steam ferry, 1950s | 11.60 x 13.60 x 38.00 | 1,924 / 676 | Hull and roofs: green |
+| `GV_SteamTug_Fifties_01` | Steam tugboat, 1950s | 7.14 x 10.40 x 24.37 | 2,370 / 566 | Deckhouse: red |
+| `GV_SteamFerry_Fifties_01` | Steam ferry, 1950s | 11.60 x 13.60 x 38.00 | 1,808 / 644 | Hull and roofs: green |
 | `GV_Runabout_Fifties_01` | Wooden runabout, 1950s | 2.16 x 1.12 x 6.37 | 488 / 364 | Benches: red |
-| `GV_SandBarge_Fifties_01` | Sand barge, 1950s | 10.00 x 5.20 x 36.00 | 512 / 352 | Hull: rust |
+| `GV_SandBarge_Fifties_01` | Sand barge, 1950s | 10.00 x 5.20 x 36.00 | 524 / 352 | Hull: rust |
 
 ### Today
 
 | Id | What | Size | Triangles near / far | Paint |
 |---|---|---|---|---|
-| `GV_TourBoat_01` | River tour boat | 7.20 x 6.70 x 30.00 | 1,574 / 536 | Stripe and roof: teal |
-| `GV_PoliceBoat_01` | Police boat | 4.08 x 5.30 x 11.48 | 948 / 528 | Stripe and roof: blue |
+| `GV_TourBoat_01` | River tour boat | 7.20 x 6.70 x 30.00 | 1,674 / 570 | Stripe and roof: teal |
+| `GV_PoliceBoat_01` | Police boat | 4.08 x 5.30 x 11.48 | 950 / 531 | Stripe and roof: blue |
 | `GV_WaterTaxi_01` | Water taxi | 4.18 x 2.95 x 12.40 | 940 / 464 | Hull: yellow |
-| `GV_CabinCruiser_01` | Cabin cruiser | 3.64 x 4.49 x 11.90 | 744 / 400 | Stripe and keel: navy |
+| `GV_CabinCruiser_01` | Cabin cruiser | 3.64 x 4.49 x 11.90 | 776 / 476 | Stripe and keel: navy |
 | `GV_ContainerBarge_01` | Container barge | 10.40 x 6.88 x 48.00 | 576 / 392 | Hull: navy |
 
 ### Neon future
 
 | Id | What | Size | Triangles near / far | Paint |
 |---|---|---|---|---|
-| `GV_FoilFerry_Neon_01` | Foil ferry, neon future | 5.70 x 5.53 x 21.51 | 560 / 328 | Body: white |
+| `GV_FoilFerry_Neon_01` | Foil ferry, neon future | 5.70 x 5.53 x 21.51 | 572 / 328 | Body: white |
 | `GV_Barge_Neon_01` | Crewless barge, neon future | 10.16 x 7.70 x 44.06 | 1,296 / 608 | Hull: gray |
 | `GV_Junk_Neon_01` | Junk with lit sails, neon future | 6.15 x 13.12 x 21.06 | 1,404 / 600 | Sails and roof: red |
 | `GV_WaterTaxi_Neon_01` | Water taxi, neon future | 3.70 x 2.32 x 7.65 | 432 / 296 | Body: yellow |
@@ -70,7 +70,7 @@ Width x height x length in meters, height over the water.
 
 - **Hulls** (`boat_kit.hull`): bottom paint, sides that lean out, a deck, and a rail with an inside. The bow is at -Y.
 - **Steam tug**: a long house on the deck, the wheelhouse on its front end, a funnel on a casing, a rope fender round the bow, three tires a side, two bitts with a bar behind for the tow.
-- **Steam ferry**: the same at both ends: an open car lane under the cabin, a wheelhouse, a gallery. The rail runs round the whole gallery. The dark wall in the middle of the lane hides that one cannot look through.
+- **Steam ferry**: the same at both ends: an open car lane under the cabin, a wheelhouse, a gallery. The rail runs round the whole gallery; the stairs up to it are inside the cabins. The dark wall in the middle of the lane hides that one cannot look through.
 - **Runabout**: a deck in three parts round two cockpits, two benches, a split windscreen, a wheel.
 - **Barges**: no engine in the 1950s and today: a tug has to go with them. The neon one has two engine pods and a mast of sensors.
 - **Junk**: three sails, each a fan between lines of light, a cabin with lit windows, tables and lanterns on the deck: a restaurant.

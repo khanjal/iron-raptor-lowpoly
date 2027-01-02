@@ -135,6 +135,7 @@ def cabin_cruiser(p, far):
     lib.skin(p, "glass", [[(-1.20, y, 3.40), (1.20, y, 3.40), (1.05, y + 0.22, 3.82), (-1.05, y + 0.22, 3.82)] for y in (-0.92, -0.88)])
     block(p, "fabric_blue", (-1.05, 0.5, 2.84), (1.05, 1.0, 3.30))
     slanted_pane(p, (1.08, -2.72, 1.90), (0.92, -1.45, 2.61), "glass")
+    picture_back(p, WHITE, "glass", strip(-0.55, 0.55, 1.28, 2.60))
     for s in SIDES:                                                             # the cockpit's sides and back, with a gate
         block(p, WHITE, (min(s * 1.50, s * 1.64), 2.30, 1.10), (max(s * 1.50, s * 1.64), 5.05, 1.68))
     block(p, WHITE, (-1.52, 4.93, 1.10), (0.75, 5.05, 1.68))
@@ -147,7 +148,6 @@ def cabin_cruiser(p, far):
         return p
     railing(p, far, GALV, both_sides([(0.05, -5.70, 1.82), (0.86, -4.8, 1.70), (1.45, -3.2, 1.50), (1.70, -1.0, 1.34)]), 0.55, 1.5)
     block(p, "fabric_blue", (-1.05, 0.92, 3.28), (1.05, 1.0, 3.62))
-    picture_back(p, WHITE, "glass", strip(-0.55, 0.55, 1.28, 2.60))
     for x in (0.80, 1.16):                                                      # the ladder to the roof
         rod(p, GALV, (x, 3.95, 1.18), (x, 3.56, 3.35), 0.025, n=3)
     for k in range(1, 6):

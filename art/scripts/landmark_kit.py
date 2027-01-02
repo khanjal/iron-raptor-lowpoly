@@ -8,8 +8,10 @@ behind it, or the two flicker in the distance: NEAR as a rule, FAR on the walls 
 from math import cos, pi, sin
 
 import facade_kit as kit
+import fresh_inlay as inlay
 import fresh_lib as lib
 from facade_kit import BLACK, DARK, WARM, Block, bays, rect
+from mathutils import Vector
 
 NEAR, FAR = 0.15, 0.2
 
@@ -82,14 +84,14 @@ def dial(side, u, v, r, gap=NEAR, face=WARM, rim=DARK, marks=12, out=0.0):
     stroke(2 * pi * 10 / 60, -r * 0.1, r * 0.8, r * 0.045, 4)
 
 
-def doorway(side, u, wide, high, colour=DARK, leaves=2, out=0.25, foot=0.0):
+def doorway(side, u, wide, high, colour=DARK, leaves=2, out=0.25, foot=0.0, gap=NEAR):
     """A street entrance that stands a little in front of the wall, from `foot` up to `high`, with a pane in each leaf and one over them."""
     a, b = u - wide / 2, u + wide / 2
     side.slab(colour, (a, b), (foot, high), out, 0.0, "lrt")
     for across in bays(a + 0.15, b - 0.15, leaves, (wide - 0.3) / leaves - 0.15):
-        side.pane(across, (foot + 0.15, foot + 2.4), out + NEAR)
+        side.pane(across, (foot + 0.15, foot + 2.4), out + gap)
     if high - foot > 3.6:
-        side.pane((a + 0.25, b - 0.25), (foot + 2.7, high - 0.3), out + NEAR)
+        side.pane((a + 0.25, b - 0.25), (foot + 2.7, high - 0.3), out + gap)
 
 
 def arched(side, colour, u, half, up, out, n=6, pane=True):
@@ -118,3 +120,55 @@ def colonnade(p, colour, centre, z, r, tall, n=8, core=DARK, thick=0.35):
         cx, cy = x + r * cos(a), y + r * sin(a)
         post = Block(p, rect(thick * 2, thick * 2, cx, cy))
         post.ring(colour, [(0.0, z + tall * 0.1), (0.0, z + tall * 0.88)])
+
+
+def circle(r, n, cx=0.0, cy=0.0, turn=0.0):
+    """A footprint of n corners on a circle; for turn 0 a flat looks to the front."""
+    return [(cx + r * cos(2 * pi * (k + 0.5) / n - pi / 2 + turn), cy + r * sin(2 * pi * (k + 0.5) / n - pi / 2 + turn)) for k in range(n)]
+
+
+def tapered(p, wall, plans, up, rows, n, share=0.7, gap=FAR, panes=True):
+    """A stage whose walls lean: from the footprint plans[0] at up[0] to plans[1] at up[1], both with the same number of corners, and n upright panes
+    a side in each of `rows`, all in the plane of the wall."""
+    (foot, head), (low, high) = plans, up
+    count = len(foot)
+    for k in range(count):
+        a, b = (Vector((*foot[j % count], low)) for j in (k, k + 1))
+        d, c = (Vector((*head[j % count], high)) for j in (k, k + 1))
+        inlay.face(p, wall, [a, b, c, d])
+        if not panes:
+            continue
+        along, out = (b - a).normalized(), (b - a).cross(d - a).normalized() * gap
+        for v0, v1 in rows:
+            ends = [((a + b) / 2 + ((d + c) / 2 - (a + b) / 2) * ((v - low) / (high - low)), (b - a).length + ((c - d).length - (b - a).length) * ((v - low) / (high - low)))
+                    for v in (v0, v1)]
+            wide = min(size for _, size in ends)
+            for u0, u1 in bays(-wide / 2, wide / 2, n, wide / n * share):
+                (m0, _), (m1, _) = ends
+                inlay.face(p, kit.PANE, [m0 + along * u0 + out, m0 + along * u1 + out, m1 + along * u1 + out, m1 + along * u0 + out])
+
+
+def ribs(p, colour, plans, up, wide=0.45, out=0.4):
+    """A slim upright rib over every corner of a stage of `tapered`, so that no pane is seen from behind past the corner."""
+    (foot, head), (low, high) = plans, up
+    count = len(foot)
+    for k in range(count):
+        ends = []
+        for plan, z in ((foot, low), (head, high)):
+            before, at, after = (Vector((*plan[j % count], z)) for j in (k - 1, k, k + 1))
+            if (at - before).cross(after - at).z <= 0.0:                     # an inner corner hides nothing
+                break
+            a, b = (before - at).normalized(), (after - at).normalized()
+            ends.append((at + a * wide, at - (a + b).normalized() * out, at + b * wide))
+        if len(ends) < 2:
+            continue
+        (a0, m0, b0), (a1, m1, b1) = ends
+        inlay.face(p, colour, [a0, m0, m1, a1])
+        inlay.face(p, colour, [m0, b0, b1, m1])
+
+
+def turret(p, wall, cap_colour, at, up, r, tall, n=8):
+    """A round turret with a pointed cap."""
+    low, high = up
+    lib.lathe(p, wall, [(low, r), (high, r)], centre=at, n=n, phase=pi / n)
+    lib.lathe(p, cap_colour, [(high - 0.05, r * 1.18), (high + 0.35, r * 1.18), (high + tall, 0.0)], centre=at, n=n, phase=pi / n)

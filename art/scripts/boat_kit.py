@@ -116,7 +116,7 @@ def both_sides(path):
 def hoop(p, colour, at, radius, thick):
     """A ring that hangs flat against a side: a tire, a life ring."""
     x, y, z = at
-    lib.sweep(p, colour, [(x, y + b, z + c) for b, c in disc(8, radius - thick, (0.0, 0.0))], thick, n=4, closed=True)
+    lib.sweep(p, colour, [(x, y + b, z + c) for b, c in disc(7, radius - thick, (0.0, 0.0))], thick, n=3, closed=True)
 
 
 def tires(p, far, x, ys, z, radius=0.42):
