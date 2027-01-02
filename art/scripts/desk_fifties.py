@@ -218,7 +218,7 @@ def blotter():
 
 @piece("AlarmClock")
 def alarm_clock():
-    """A wind-up alarm clock: a round face at ten past ten, two bells with a hammer between them, two legs, and keys at the back."""
+    """A wind-up alarm clock: a round face at ten past ten, two bells with a hammer between them, four short legs, and keys at the back."""
     p = Prop("GD_AlarmClock_01")
     mid = .062
     lathe(p, RED, [(-.026, .046), (-.029, .049), (-.022, .050), (.022, .050), (.028, .044)], centre=(0, mid), axis="y", n=20)
@@ -242,8 +242,9 @@ def alarm_clock():
                  for h, r in ((.010, .0200), (.014, .0205), (.022, .0160), (.027, .0060))]
         rod(p, STEEL, foot, foot + lean * .013, .0030)
         skin(p, BRASS, rings)
-        rod(p, STEEL, (side * .026, 0, mid - .040), (side * .036, 0, .0035), .0038, n=6)
-        hol.ball(p, STEEL, (side * .036, 0, .0045), .0050)
+        for y in (-.018, .018):
+            rod(p, STEEL, (side * .025, y, mid - .039), (side * .034, y * 1.3, .0035), .0034, n=6)
+            hol.ball(p, STEEL, (side * .034, y * 1.3, .0045), .0050)
     rod(p, STEEL, (0, 0, mid + .049), (0, 0, mid + .070), .0018, n=5)
     lathe(p, STEEL, [(-.006, .0045), (.006, .0045)], centre=(0, mid + .070), axis="x", n=7)
     sweep(p, STEEL, [(-.0330, 0, mid + .068), (-.027, 0, mid + .086), (0, 0, mid + .094), (.027, 0, mid + .086), (.0330, 0, mid + .068)], .0026, n=6)
@@ -257,11 +258,14 @@ def alarm_clock():
 def coffee_pot():
     """A stovetop percolator: a polished pot with a spout, a glass knob on the lid and a black handle."""
     p = Prop("GH_CoffeePot_01")
-    lathe(p, STEEL, [(0, .060), (.004, .063), (.060, .060), (.130, .050), (.150, .049), (.152, .052), (.158, .052)], n=14)
+    wall = ((0, .060), (.004, .063), (.020, .0621), (.031, .0615), (.060, .060), (.130, .050), (.150, .049), (.152, .052), (.158, .052))
+    rings = [[Vector((r * cos(2 * pi * k / 14), r * sin(2 * pi * k / 14), z)) for k in range(14)] for z, r in wall]
+    hol.surface(p, rings, lambda i, _j: RED if i == 2 else STEEL)                                         # the stripe is enamel in the wall
+    hol.fan(p, STEEL, rings[0], Vector((0, 0, 0)), flip=True)
+    hol.fan(p, STEEL, rings[-1], Vector((0, 0, .158)))
     lathe(p, STEEL, [(.157, .050), (.168, .040), (.174, .018), (.178, .014)], n=14)
     lathe(p, "clear_glass", [(.176, .012), (.182, .016), (.194, .015), (.200, .008)], n=8)
     lathe(p, LEATHER, [(.177, .008), (.190, .008)], n=6)
-    lathe(p, RED, [(.020, .0628), (.021, .0642), (.030, .0638), (.031, .0620)], n=14)
     spout = [((-.050, .078), .016), ((-.074, .100), .013), ((-.088, .132), .010), ((-.100, .146), .008)]
     skin(p, STEEL, [[(x + r * cos(2 * pi * k / 8) * .75, r * sin(2 * pi * k / 8), z + r * cos(2 * pi * k / 8) * .65) for k in range(8)] for (x, z), r in spout])
     sweep(p, BLACK, [(.046, 0, .138), (.078, 0, .144), (.098, 0, .128), (.100, 0, .090), (.090, 0, .058), (.056, 0, .046)], [.007, .009, .010, .010, .009, .007], n=6)
@@ -320,7 +324,7 @@ def hat_box():
     p = Prop("GD_HatBox_01")
     n, r, tall = 24, .150, .165
     rings = [[(r * cos(2 * pi * k / n), r * sin(2 * pi * k / n), z) for k in range(n)] for z in (0, tall)]
-    hol.surface(p, [[Vector(q) for q in ring] for ring in rings], lambda _i, j: PINK if j // 2 % 2 else WHITE)
+    hol.surface(p, [[Vector(q) for q in ring] for ring in rings], lambda _i, j: PINK if (j + 1) // 2 % 2 else WHITE)
     hol.fan(p, WHITE, [Vector(q) for q in rings[0]], Vector((0, 0, 0)), flip=True)
     lathe(p, BLACK, [(tall - .022, r - .002), (tall - .021, r + .005), (tall + .012, r + .005), (tall + .014, r + .002)], n=n)
     lathe(p, PINK, [(tall + .0135, r - .006), (tall + .0150, r - .008)], n=n)

@@ -15,7 +15,7 @@ ROOM = (.62, .62, .62)                                               # the most 
 GRIP = .062                                                          # metres from the axis: what a hand can close round, or the near side of a cup or a camera
 MATERIALS = {"GlobalPalette", "GlobalPaletteGlass"}
 MARKS = {"GO_Typewriter_01": ("black",), "GO_AddingMachine_01": ("enamel_white",), "GD_AlarmClock_01": ("black",), "GO_Blotter_01": ("navy",),
-         "GD_Record_01": ("fabric_mustard", "cloth_red", "navy"), "GD_TapeRecorder_01": ("office_grey",)}
+         "GD_Record_01": ("fabric_mustard", "cloth_red", "navy"), "GD_TapeRecorder_01": ("office_grey",), "GD_SunburstClock_01": ("black",), "GH_CoffeePot_01": ("cloth_red",)}
 NUMBERS = {name: number for number, (name, _) in enumerate(paints.palette_entries())}
 
 

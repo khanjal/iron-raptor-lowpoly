@@ -73381,7 +73381,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 978,
+   "triangles": 1106,
    "size": [
     0.1,
     0.159,
@@ -81887,11 +81887,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 616,
+   "triangles": 568,
    "size": [
     0.216,
     0.2,
-    0.125
+    0.123
    ],
    "glb": "models/GH_CoffeePot_01.glb",
    "thumb": "thumbs/GH_CoffeePot_01.png",
