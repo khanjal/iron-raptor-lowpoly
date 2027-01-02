@@ -50,7 +50,7 @@ def white_office_wing():
     body.ledge(wall, base - 0.2, 0.5, 0.35)
     body.cornice(wall, top - 0.1, 1.0, 1.1)
     body.parapet(wall, top, 1.0, over=0.0)
-    for up in ((10.0, 13.6), (47.3, 51.4)):
+    for up in ((9.8, 13.6), (47.3, 51.4)):
         glazed_bridge(p, wall, -17.5, up)
     house = Block(p, rect(17.0, 13.0))
     for side, n in zip(house.sides, (5, 4, 5, 4)):

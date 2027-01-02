@@ -12,12 +12,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import fresh_inlay as inlay
 import fresh_lib as lib
 import facade_kit as kit
-from facade_kit import DARK, GOLD, GREEN, ROOF, STEEL, STONE, TAR, Block, bays, rect, storeys
+from facade_kit import DARK, GOLD, ROOF, STEEL, STONE, TAR, Block, bays, rect, storeys
 from landmark_kit import FAR, NEAR, arched, cap, columns, dial, doorway, dotted, even, spire, tier
 
 PIECES, piece = lib.registry()
-COPPER, LIME, GLASSY = "siding_green", "linen", "office_dark"
-SIDES = (-1, 1)
+COPPER, GLASSY = "siding_green", "office_dark"
 
 
 # ===== The canyon of the banks ====================================================================================
@@ -93,7 +92,7 @@ def court_block_wall(side, paint, top, front):
     for k in range(1, n):
         if not skip or k not in (6, 7, 8):
             side.column(trim, 1.0 + share * k, (0.0, 4.9), 0.42, 0.5, 6, cap=False)
-    for span in ((0.3, 18.0), (34.0, side.wide - 0.3)) if front else ((0.3, side.wide - 0.3),):
+    for span in ((0.3, 19.6), (32.4, side.wide - 0.3)) if front else ((0.3, side.wide - 0.3),):
         side.slab(trim, span, (4.9, 5.4), 0.95, 0.0)
     side.wall(wall, 50.5, top)
 
@@ -117,9 +116,9 @@ def red_court_block():
     for z, out in ((10.1, 0.6), (26.1, 0.5), (42.1, 0.5)):
         body.ledge(trim, z, 0.6, out)
     body.ledge(wall, top - 0.7, 0.7, 0.7)
-    for x, y in ((-25.6, -24.6), (25.6, -24.6), (-5.4, -25.0), (5.4, -25.0), (-25.6, 24.6), (25.6, 24.6)):
-        lib.lathe(p, wall, [(43.5, 0.2), (46.0, 1.3), (52.6, 1.3)], centre=(x, y), n=8)
-        lib.lathe(p, trim, [(52.5, 1.65), (53.0, 1.65), (55.8, 0.0)], centre=(x, y), n=8)
+    for x, y, r in ((-25.6, -24.6, 1.3), (25.6, -24.6, 1.3), (-7.14, -25.2, 0.82), (7.14, -25.2, 0.82), (-25.6, 24.6, 1.3), (25.6, 24.6, 1.3)):
+        lib.lathe(p, wall, [(43.5, 0.2), (46.0, r), (52.6, r)], centre=(x, y), n=8)
+        lib.lathe(p, trim, [(52.5, r + 0.35), (53.0, r + 0.35), (55.8, 0.0)], centre=(x, y), n=8)
     court = Block(p, rect(well * 2, well * 2))
     for k in range(4):                                                       # the court: white-tiled walls that look inward
         inner = kit.Side(p, court.points[(k + 1) % 4], court.points[k])
@@ -133,7 +132,7 @@ def red_court_block():
 
 @piece("ColumnBank")
 def column_bank():
-    """A grey stone bank of the 1920s: six tall columns across its front over a few steps, twelve plain floors, a low top storey under a deep cornice."""
+    """A grey stone bank of the 1920s: six tall columns across its front over a few steps, eleven plain floors, a low top storey under a deep cornice."""
     p = lib.Prop("GB_ColumnBank_01")
     wall, dark = "concrete", "fabric_grey"
     body = Block(p, rect(50.0, 46.0, 0.0, 2.0))
@@ -155,7 +154,7 @@ def column_bank():
     front.box(wall, (4.2, 45.8), (17.6, 20.6), 3.7, -0.1)
     front.box(wall, (3.8, 46.2), (20.6, 21.4), 4.1, -0.1)
     for across in spots[1:4]:
-        doorway(front, sum(across) / 2, 3.0, 6.4, GOLD, 2, 0.1)
+        doorway(front, sum(across) / 2, 3.0, 6.4, GOLD, 2, 0.1, 0.8)
     for z, out in ((low + 0.4, 0.5), (high - 0.3, 0.7)):
         for side in body.sides if z > 40 else body.sides[1:]:
             side.slab(wall, (0.0, side.wide), (z, z + 0.9), out, 0.0)
@@ -168,24 +167,24 @@ def column_bank():
 # ===== State Street ===============================================================================================
 
 def corner_clock(p, at, z):
-    """A big green clock with four faces that hangs from the corner of a building on a bracket."""
+    """A big dark clock with four faces and a gilded roof that hangs from the corner of a building on a bracket."""
     x, y = at
     case = Block(p, rect(2.9, 2.9, x, y))
     for side in case.sides:
-        side.wall(GREEN, z, z + 3.3)
+        side.wall(DARK, z, z + 3.3)
         dial(side, 1.45, z + 1.65, 1.15, 0.05, marks=4)
-    case.lid(GREEN, z, up=False)
-    case.ring(GREEN, [(0.0, z + 3.3), (0.3, z + 3.3), (0.3, z + 3.6), (-1.0, z + 4.6)])
-    case.lid(GREEN, z + 4.6, -1.0)
-    spire(p, GREEN, at, [(z - 1.5, 0.05), (z + 0.05, 0.7)])
+    case.lid(DARK, z, up=False)
+    case.ring(GOLD, [(0.0, z + 3.3), (0.3, z + 3.3), (0.3, z + 3.6), (-1.0, z + 4.6)])
+    case.lid(GOLD, z + 4.6, -1.0)
+    spire(p, DARK, at, [(z - 1.5, 0.05), (z + 0.05, 0.7)])
     for h in (z + 0.6, z + 2.8):
-        lib.rod(p, GREEN, (x, y, h), (x + 2.9, y + 2.9, h), 0.16, n=4)
+        lib.rod(p, DARK, (x, y, h), (x + 2.9, y + 2.9, h), 0.16, n=4)
 
 
 @piece("GrandStore")
 def grand_store():
     """A great department store of the 1900s: show windows under three floors of granite, wide windows above, a row of columns round the top, four columns
-    at the door, and a green clock out over the corner."""
+    at the door, and a clock out over the corner."""
     p = lib.Prop("GB_GrandStore_01")
     wall, trim = "siding_grey", STONE
     body = Block(p, rect(50.0, 52.0))
@@ -198,13 +197,13 @@ def grand_store():
         side.grid(wall, (low, high), wide, storeys(low, 5, 4.0, 0.9, 2.5), 0.45, bars=(DARK, "post"))
         side.grid(trim, (high, top), columns(side, n * 2, 0.6, 1.2), [(high + 1.0, high + 7.2)], 0.9)
     front = body.sides[0]
-    front.slab(trim, (16.6, 33.4), (0.0, 0.3), 3.0, 0.0, "lrt")
-    for u in (18.0, 22.4, 27.6, 32.0):
+    front.slab(trim, (15.8, 34.2), (0.0, 0.3), 3.0, 0.0, "lrt")
+    for u in (17.07, 22.36, 27.64, 32.93):
         front.column(trim, u, (0.3, 13.9), 0.75, 1.7, 8)
-    front.box(trim, (16.8, 33.2), (13.9, 15.6), 2.8, -0.1)
+    front.box(trim, (15.9, 34.1), (13.9, 15.6), 2.8, -0.1)
     doorway(front, 25.0, 3.7, 4.9, DARK, 2, 0.25)
     for side in body.sides:
-        spans = ((0.0, 16.8), (33.2, side.wide)) if side is front else ((0.0, side.wide),)
+        spans = ((0.0, 15.9), (34.1, side.wide)) if side is front else ((0.0, side.wide),)
         for span in spans:
             side.slab(wall, span, (low - 0.5, low + 0.3), 0.5, 0.0)
         side.slab(trim, (0.0, side.wide), (high - 0.3, high + 0.4), 0.6, 0.0)
@@ -236,7 +235,8 @@ def striped_wall(side, wall, low):
             edge = (v1 + 1.0 - slope(ya)) / (slope(yb) - slope(ya)) * side.wide
             a, b = (edge, b) if yb > ya else (a, edge)
         if b - a > 1.5:
-            for across in bays(a, b, n, (b - a) / n - 0.25):
+            fit = max(1, round((b - a) / side.wide * n))
+            for across in bays(a, b, fit, (b - a) / fit - 0.25):
                 side.pane(across, (v0, v1), NEAR)
 
 
@@ -275,7 +275,7 @@ def chevron_tower():
     for wide, deep, z, top, first, n, rows in steps:
         block = Block(p, rect(wide, deep))
         for k, side in enumerate(block.sides):
-            dotted(side, wall, (z, top), columns(side, n, 0.62, 1.6), even(z + first, top - 2.0, rows, 0.8), FAR)
+            dotted(side, wall, (z, top), columns(side, n, 0.62, 1.6), even(z + (2.0 if k % 2 and z > 1.0 else first), top - 2.0, rows + (k % 2 if z > 1.0 else 0), 0.8), FAR)
             if k % 2 == 0:
                 side.gable(trim, (0.0, side.wide), top, wide * 0.42, 0.25, -3.5)
         block.lid(ROOF, top)

@@ -98,7 +98,7 @@ CHICAGO = (
     ("GB_GrandTheater_01", "Movie palace with tall sign", "theater", "1920s cinema movie marquee neon sign lights", "cream", ("White", "Tan", "Pink")),
 )
 CHICAGO_RIVER = (                                                      # for real corners: docs/assets/briefs/chicago-corners.md
-    ("GB_WhiteOfficeWing_01", "White office building with footbridges", "office", "1920s terracotta river skyscraper bridge", "enamel_white", ("Cream", "Gray")),
+    ("GB_WhiteOfficeWing_01", "White office building, half of a pair", "office", "1920s terracotta river skyscraper bridge", "enamel_white", ("Cream", "Gray")),
     ("GB_ButtressTower_01", "Stone tower with buttressed crown", "tower", "1920s gothic buttress crown skyscraper limestone", "linen", ("White", "Gray", "Tan")),
     ("GB_TurretTower_01", "Cream tower with turrets and dome", "tower", "1920s terracotta turret dome river skyscraper", "cream", ("White", "Tan", "Gray")),
     ("GB_GreenGoldTower_01", "Dark green tower with gold top", "tower", "1920s art-deco gold green skyscraper", "roof_green", ("Dark", "Gray", "Brown")),

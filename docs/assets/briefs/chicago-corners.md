@@ -15,14 +15,14 @@ Front is +Z in the GLB; "left" is the viewer's left when looking at the front.
 | GB_ButtressTower_01 | Tribune Tower | Michigan Avenue (west) | 31.1 x 42.3 x 140.2 | 1,974 |
 | GB_TurretTower_01 | 35 East Wacker | Wacker Drive and the river (north) | 43.4 x 51.4 x 159.0 | 3,440 |
 | GB_GreenGoldTower_01 | Carbide and Carbon Building | Michigan Avenue (east) | 35.7 x 30.9 x 153.3 | 1,932 |
-| GB_RedCourtBlock_01 | Rookery Building | LaSalle Street (west) | 54.5 x 52.9 x 55.8 | 4,968 |
+| GB_RedCourtBlock_01 | Rookery Building | LaSalle Street (west) | 54.5 x 52.6 x 55.8 | 4,968 |
 | GB_ColumnBank_01 | banks of the street in general, such as the Continental Illinois and the Federal Reserve | LaSalle Street; used on both sides | 53.0 x 52.9 x 78.0 | 2,346 |
 | GB_GrandStore_01 | Marshall Field's (now Macy's) on State Street, half of its block | State Street (west); the clock hangs over the left-hand corner, at Randolph Street | 55.4 x 57.4 x 52.2 | 3,034 |
-| GB_SlantTower_01 | 150 North Michigan (Crain Communications Building) | Michigan Avenue and the park (east) | 42.8 x 42.9 x 176.8 | 1,451 |
-| GB_ChevronTower_01 | Two Prudential Plaza | the park (east) | 42.4 x 42.8 x 303.0 | 890 |
+| GB_SlantTower_01 | 150 North Michigan (Crain Communications Building) | Michigan Avenue and the park (east) | 42.8 x 42.9 x 176.8 | 1,383 |
+| GB_ChevronTower_01 | Two Prudential Plaza | the park (south) | 42.4 x 42.8 x 303.0 | 926 |
 | GB_WhiteShaft_01 | Aon Center | Randolph Street (south) | 59.5 x 59.8 x 338.5 | 1,078 |
 
-The box is the built model with ledges, columns, steps and clock. The origin is in the middle of the walls' plan: `GB_WhiteOfficeWing_01` is 45 x 35 m and its bridges reach 18 m further in front; `GB_GrandStore_01` is 50 x 52 m and its clock hangs 3.7 m out to the front and the left. `GB_ClockTowerOffice_01` can stand 18 m in front of the wing as its taller half: each bridge then covers one window in the middle of its back.
+The box is the built model with ledges, columns, steps and clock. The origin is in the middle of the walls' plan: `GB_WhiteOfficeWing_01` is 45 x 35 m and its two bridges reach 18 m further in front, and are meant to end at a neighbour (on their own they end in the air); `GB_GrandStore_01` is 50 x 52 m and its clock hangs 3.7 m out to the front and the left. `GB_ClockTowerOffice_01` can stand 18 m in front of the wing as its taller half: each bridge then covers one window in the middle of its back.
 
 ## The real ones, and what was changed
 
@@ -37,12 +37,12 @@ Read in words only, on each building's page on en.wikipedia.org in January 2027;
 | GB_GreenGoldTower_01 | 37 floors, 153 m, black granite, dark green tiles with gold, a gilded cap | even steps on all four sides and a cap of three square steps, where the real one is narrow with a tall pointed top |
 | GB_RedCourtBlock_01 | 12 floors, 55 m, two floors of rough granite with red granite columns, brick above, an open court with a glass roof low down | turrets with pointed caps, two rows of arches right round, plain brick instead of carving, no birds |
 | GB_ColumnBank_01 | stone blocks of about 75 m with a few tall columns at the door | not one real bank: six round columns on steps, three bronze doors |
-| GB_GrandStore_01 | 12 floors, granite, wide windows, columns at the door and round the top, a green clock of several tons on the corner | a square clock with four faces under a little roof, nine floors and a colonnade, half the block |
+| GB_GrandStore_01 | 12 floors, granite, wide windows, columns at the door and round the top, a green clock of several tons on the corner | a dark clock under a gilded roof instead of the green one, nine floors and a colonnade, half the block |
 | GB_SlantTower_01 | 39 floors, 177 m, a slanting cut top, two halves with a slit between them | one body with a prow to the park instead of two halves with a slit, so that the cut comes out as a diamond; no lit words |
 | GB_ChevronTower_01 | 64 floors, 303 m, stacked chevrons on the north and south sides, a pyramid turned by 45 degrees, a spire of 24 m | one gable a step instead of stacked chevrons, an eight-sided spire instead of the turned pyramid |
 | GB_WhiteShaft_01 | 346 m, a plain white shaft with narrow upright stripes | cut corners, a dark band under the roof, 334 m to the roof |
 
-Rights: the picture agency's list named in `new-york-corners.md` has the Board of Trade and the Wrigley Building of these. The Tribune's sign is claimed by the newspaper; there is none here. Nothing was found for the others, which is not proof that there is nothing. A lawyer's look is still open.
+Rights: the picture agency's list named in `new-york-corners.md` has the Board of Trade and the Wrigley Building of these. The Tribune's sign is claimed by the newspaper; there is none here. The store's corner clock may be a mark of its owner; that was not looked up. Nothing was found for the others, which is not proof that there is nothing. A lawyer's look is still open.
 
 Faked: on the towers a pane stands for one to eight floors. Dropped: carving, names, lit words, everything behind the glass.
 

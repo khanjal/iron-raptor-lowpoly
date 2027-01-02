@@ -149,15 +149,15 @@ Sizes and triangles are those of the built model, with stoops, balconies and sig
 | Id | What | Width x depth x height (m) | Triangles | Main wall | Parts |
 |---|---|---|---|---|---|
 | GB_BoardTower_01 | Stone exchange with copper roof | 53.5 x 60.7 x 184.0 | 2,712 | stucco | foot with three arched windows and a door under each, two wings with a notch between them, clock stone, tower in two steps, copper roof cut off under a lantern |
-| GB_WhiteOfficeWing_01 | White office building with footbridges | 47.2 x 54.3 x 85.1 | 3,434 | enamel_white | tall base, eighteen floors of even windows, bracketed cornice, roof pavilion, two closed footbridges 18 m long |
+| GB_WhiteOfficeWing_01 | White office building, half of a pair | 47.2 x 54.3 x 85.1 | 3,434 | enamel_white | tall base, eighteen floors of even windows, bracketed cornice, roof pavilion, two closed footbridges 18 m long |
 | GB_ButtressTower_01 | Stone tower with buttressed crown | 31.1 x 42.3 x 140.2 | 1,974 | linen | arched door, slim piers with ribs, corner pinnacles, eight-sided lantern with eight piers and two struts to each, low slate roof |
 | GB_TurretTower_01 | Cream tower with turrets and dome | 43.4 x 51.4 x 159.0 | 3,440 | cream | stone foot with tall windows, tiled body, four open turrets with pointed caps, tower, round temple, copper dome |
 | GB_GreenGoldTower_01 | Dark green tower with gold top | 35.7 x 30.9 x 153.3 | 1,932 | roof_green | black foot with a gold door, green shaft in three steps with gold bands, three gold steps, steel point |
-| GB_RedCourtBlock_01 | Red office block round a court | 54.5 x 52.9 x 55.8 | 4,968 | rust | two stone floors behind round columns, wide arched door, brick floors in groups that end in arches, slim piers, six turrets, court with pale walls and a glass roof |
+| GB_RedCourtBlock_01 | Red office block round a court | 54.5 x 52.6 x 55.8 | 4,968 | rust | two stone floors behind round columns, wide arched door, brick floors in groups that end in arches, slim piers, six turrets, court with pale walls and a glass roof |
 | GB_ColumnBank_01 | Gray bank with six columns | 53.0 x 52.9 x 78.0 | 2,346 | concrete | six columns under a plain entablature, steps, three doors, eleven plain floors, low top storey, deep cornice, roof hut |
-| GB_GrandStore_01 | Department store with corner clock | 55.4 x 57.4 x 52.2 | 3,034 | siding_grey | show windows, four columns at the door, five floors of wide windows, colonnade round the top, cornice, roof tank, green clock on a bracket |
-| GB_SlantTower_01 | White banded tower with slanting roof | 42.8 x 42.9 x 176.8 | 1,451 | paint_white | glass lobby with two doors, white and glass bands, prow, slanting roof with bands |
-| GB_ChevronTower_01 | Gray tower with gables and spire | 42.4 x 42.8 x 303.0 | 890 | siding_grey | square shaft, two narrower steps, a gable on the front and back of each, eight-sided spire, mast |
+| GB_GrandStore_01 | Department store with corner clock | 55.4 x 57.4 x 52.2 | 3,034 | siding_grey | show windows, four columns at the door, five floors of wide windows, colonnade round the top, cornice, roof tank, dark clock with a gilded roof on a bracket |
+| GB_SlantTower_01 | White banded tower with slanting roof | 42.8 x 42.9 x 176.8 | 1,383 | paint_white | glass lobby with two doors, white and glass bands, prow, slanting roof with bands |
+| GB_ChevronTower_01 | Gray tower with gables and spire | 42.4 x 42.8 x 303.0 | 926 | siding_grey | square shaft, two narrower steps, a gable on the front and back of each, eight-sided spire, mast |
 | GB_WhiteShaft_01 | Plain white tower | 59.5 x 59.8 x 338.5 | 1,078 | enamel_white | tall lobby windows, upright windows in nine lengths, cut corners, dark band, roof house |
 
 ### Tokyo

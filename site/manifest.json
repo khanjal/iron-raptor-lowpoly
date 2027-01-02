@@ -17283,7 +17283,7 @@
    "size": [
     54.5,
     55.8,
-    52.9
+    52.62
    ],
    "glb": "models/GB_RedCourtBlock_01.glb",
    "thumb": "thumbs/GB_RedCourtBlock_01.png",
@@ -17409,7 +17409,7 @@
   },
   {
    "id": "GB_WhiteOfficeWing_01",
-   "name": "White office building with footbridges",
+   "name": "White office building, half of a pair",
    "type": "building/chicago/office",
    "tags": [
     "1920s",
@@ -17879,7 +17879,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 890,
+   "triangles": 926,
    "size": [
     42.4,
     303.0,
@@ -18035,7 +18035,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 1451,
+   "triangles": 1383,
    "size": [
     42.8,
     176.8,
