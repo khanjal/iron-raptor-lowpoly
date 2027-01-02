@@ -19,7 +19,7 @@ TRIANGLES = 5500
 # the bones between which something soft is shared; every other part keeps its shape
 SOFT = {"pelvis", "spine_01", "spine_02", "spine_03", "neck_01", "Head"}
 TOES = ({"foot_l", "ball_l"}, {"foot_r", "ball_r"})
-WEAR = {"hat", "brow", "ears", "top", "face", "neck", "hang", "chest", "back", "wrist"}
+WEAR = {"hat", "brow", "ears", "top", "lobes", "face", "neck", "hang", "chest", "back", "wrist"}
 NUMBERS = {name: number for number, (name, _) in enumerate(paints.palette_entries())}
 LIGHTS = ("Eyes", "Lights", "Visor", "Seams")
 MOMENTS = ((None, 0), ("Walk", .25), ("Sit", 0))         # clip, share of its length
