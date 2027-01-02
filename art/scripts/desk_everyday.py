@@ -316,8 +316,8 @@ def tissue_box():
     """A box of tissues with a pattern of diamonds, one tissue pulled up."""
     p = Prop("GO_TissueBox_01")
     block(p, SKY, (-.060, -.060, 0), (.060, .060, .125), cut=.003)
-    diamonds = [(c, [(x, z - .016), (x + .009, z), (x, z + .016), (x - .009, z)]) for x, z, c in (((-.036, .030, WHITE), (0, .030, NAVY), (.036, .030, WHITE), (-.018, .062, NAVY), (.018, .062, WHITE),
-                                                                                                         (-.036, .094, WHITE), (0, .094, NAVY), (.036, .094, WHITE)))]
+    diamonds = [(c, [(x, z - .016), (x + .009, z), (x, z + .016), (x - .009, z)]) for x, z, c in ((-.036, .030, WHITE), (0, .030, NAVY), (.036, .030, WHITE), (-.018, .062, NAVY), (.018, .062, WHITE),
+                                                                                                         (-.036, .094, WHITE), (0, .094, NAVY), (.036, .094, WHITE))]
     for view in ((0, -1, 0), (1, 0, 0), (-1, 0, 0), (0, 1, 0)):
         paint(p, SKY, diamonds, view=view, where=lambda c, v=view: c.x * v[0] + c.y * v[1] > .0595)
     paint(p, SKY, [(NAVY, lib.oval(12, .040, .018))], view=UP, where=lambda c: c.z > .1245)

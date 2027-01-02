@@ -305,9 +305,9 @@ def tape_measure():
         ways = [Vector((q.x, q.y - .02, max(q.z, 0) * 2)) for q in path]
         worn.ribbon(p, YELLOW, path, ways, .020, .0022)
         for k in range(3, count - 1):
-            for share in (.2, .5, .8):
+            for share, long in ((.2, .012), (.5, .020), (.8, .012)):
                 a, b = path[k].lerp(path[k + 1], share - .045), path[k].lerp(path[k + 1], share + .045)
-                worn.ribbon(p, BLACK, [a, b], [ways[k]] * 2, .020 if share == .5 else .012, .0030)
+                worn.ribbon(p, BLACK, [a, b], [ways[k]] * 2, long, .0030)
         end, run = path[-1], (path[-1] - path[-2]).normalized()
         worn.ribbon(p, STEEL, [end - run * .004, end + run * .008], [ways[-1]] * 2, .0220, .0036)
     return p
