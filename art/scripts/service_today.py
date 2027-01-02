@@ -116,26 +116,29 @@ def street_sweeper(p, far):
 @pair(PIECES, "CementMixer", "GV_CementMixer")
 def cement_mixer(p, far):
     """A cement mixer: a drum with painted bands, leaning forward between two stands, a funnel over its mouth and a chute below it."""
-    plan = _cab_over(WHITE, -4.20, 1.16, axles=(-3.30, 1.86), radius=0.50, rear_roof=1.02, rear=((0.92, 0.84, 0.16, 0.16),), tail=3.80, plates=(0.62, 0.74), tyre=0.40)
+    plan = _cab_over(WHITE, -3.60, 1.10, axles=(-2.70, 1.52), radius=0.48, rear_roof=0.98, rear=((0.92, 0.84, 0.16, 0.16),), tail=3.22, plates=(0.62, 0.74), tyre=0.38)
     vehicle(p, far, plan)
-    frame_rails(p, -2.80, 3.78, 1.10)
-    block(p, STEEL, (-1.08, 3.58, 0.66), (1.08, 3.80, 1.10))
-    bands = [(0.0, 0.52, BLUE), (0.16, 0.92, WHITE), (0.27, 1.12, BLUE), (0.38, 1.17, WHITE), (0.52, 1.17, BLUE), (0.66, 1.05, WHITE), (0.84, 0.74, BLUE), (1.0, 0.50, STEEL)]
-    leaning_drum(p, (0, -2.16, 2.02), (0, 3.20, 2.86), bands, 9 if far else 14)
-    lib.prism(p, STEEL, [(-2.46, 1.00), (-2.46, 2.10), (-2.12, 2.20), (-1.80, 1.00)], -0.50, 0.50, plane="x")           # the stand with the motor
+    frame_rails(p, -2.20, 3.18, 1.08)
+    block(p, STEEL, (-1.08, 3.00, 0.66), (1.08, 3.22, 1.08))
+    bands = [(0.0, 0.46, BLUE), (0.16, 0.82, WHITE), (0.27, 1.00, BLUE), (0.38, 1.05, WHITE), (0.52, 1.05, BLUE), (0.66, 0.94, WHITE), (0.84, 0.66, BLUE), (1.0, 0.44, STEEL)]
+    leaning_drum(p, (0, -1.62, 1.90), (0, 2.66, 2.62), bands, 9 if far else 14)
+    lib.prism(p, STEEL, [(-1.92, 0.98), (-1.92, 1.96), (-1.58, 2.06), (-1.28, 0.98)], -0.48, 0.48, plane="x")           # the stand with the motor
     for s in SIDES:
-        rod(p, STEEL, (s * 0.44, 2.70, 1.04), (s * 0.44, 2.90, 2.48), 0.07, n=4)
-        rod(p, STEEL, (s * 0.46, 3.66, 1.04), (s * 0.34, 3.34, 3.20), 0.05, n=4)
-    lib.skin(p, STEEL, [[(-0.26, 3.12, 2.96), (0.26, 3.12, 2.96), (0.26, 3.42, 2.96), (-0.26, 3.42, 2.96)], [(-0.42, 2.98, 3.52), (0.42, 2.98, 3.52), (0.42, 3.66, 3.52), (-0.42, 3.66, 3.52)]])
-    lib.skin(p, STEEL, [[(-0.34, 3.26, 2.34), (0.34, 3.26, 2.34), (0.34, 3.26, 2.58), (-0.34, 3.26, 2.58)], [(-0.22, 3.98, 1.50), (0.22, 3.98, 1.50), (0.22, 4.06, 1.60), (-0.22, 4.06, 1.60)]])
-    beacon(p, far, AMBER, 0.0, -3.10, 2.67)
+        rod(p, STEEL, (s * 0.40, 2.26, 1.02), (s * 0.40, 2.38, 2.28), 0.07, n=4)
+        rod(p, STEEL, (s * 0.44, 3.08, 1.02), (s * 0.32, 2.80, 2.94), 0.05, n=4)
+    rod(p, STEEL, (-0.42, 2.91, 2.18), (0.42, 2.91, 2.18), 0.04, n=4)           # a bar between the rear posts that the chute hangs on
+    lib.skin(p, STEEL, [[(-0.24, 2.60, 2.70), (0.24, 2.60, 2.70), (0.24, 2.90, 2.70), (-0.24, 2.90, 2.70)], [(-0.40, 2.46, 3.26), (0.40, 2.46, 3.26), (0.40, 3.14, 3.26), (-0.40, 3.14, 3.26)]])
+    lib.skin(p, STEEL, [[(-0.32, 2.74, 2.08), (0.32, 2.74, 2.08), (0.32, 2.74, 2.32), (-0.32, 2.74, 2.32)], [(-0.20, 3.46, 1.36), (0.20, 3.46, 1.36), (0.20, 3.54, 1.46), (-0.20, 3.54, 1.46)]])
+    beacon(p, far, AMBER, 0.0, -2.50, 2.57)
     if far:
         return p
     for s in SIDES:
-        block(p, WHITE, (*sorted((s * 1.16, s * 0.40))[:1], 1.24, 1.05), (sorted((s * 1.16, s * 0.40))[1], 2.48, 1.10))               # mudguards
-        rod(p, CHROME, (s * 0.80, 3.60, 1.00), (s * 0.80, 3.60, 3.10), 0.022, n=4)
-        rod(p, CHROME, (s * 0.80, 3.60, 3.08), (s * 0.38, 3.42, 3.08), 0.022, n=4)
-    lib.lathe(p, SILVER, [(0.90, 0.24), (1.60, 0.24)], centre=(-0.86, -2.46), n=8)                                       # the water tank
+        x = sorted((s * 1.16, s * 0.40))
+        block(p, WHITE, (x[0], 0.92, 1.03), (x[1], 2.12, 1.08))                 # mudguards
+        rod(p, CHROME, (s * 0.80, 3.06, 1.00), (s * 0.80, 3.06, 2.86), 0.022, n=4)
+        rod(p, CHROME, (s * 0.80, 3.06, 2.84), (s * 0.34, 2.84, 2.84), 0.022, n=4)
+    block(p, STEEL, (-1.06, -1.16, 0.88), (-0.40, -0.66, 0.98))                 # the water tank stands on a shelf on the frame
+    lib.lathe(p, SILVER, [(0.96, 0.22), (1.50, 0.22)], centre=(-0.84, -0.91), n=8)
     return p
 
 
@@ -154,7 +157,7 @@ def tow_flatbed(p, far):
         block(p, STEEL, (-1.06, -2.10, z - 0.04), (1.06, -2.02, z + 0.04))
     for x in (-1.02, 0.0, 1.02):
         block(p, STEEL, (x - 0.04, -2.11, 1.08), (x + 0.04, -2.01, 1.98))
-    light_bar(p, (AMBER, AMBER), -3.00, 2.46)
+    light_bar(p, (AMBER, AMBER), -3.00, 2.53)
     if far:
         return p
     lib.lathe(p, STEEL, [(-0.30, 0.13), (0.30, 0.13)], centre=(-1.76, 1.24), axis="x", n=8)

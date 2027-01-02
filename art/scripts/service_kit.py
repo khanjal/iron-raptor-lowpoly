@@ -10,7 +10,7 @@ import fresh_inlay as inlay
 import fresh_lib as lib
 from fresh_lib import block, rod
 from mathutils import Vector
-from traffic_kit import BLACK, SIDES, STEEL, WHITE, picture, strip
+from traffic_kit import SIDES, STEEL, WHITE, picture, strip
 
 RIGHT = (-1,)                         # the side of the sidewalk
 
@@ -22,7 +22,7 @@ def beacon(p, far, colour, x, y, z, radius=0.11):
 
 def light_bar(p, colours, y, z, half=0.60):
     """A bar of lamps across a roof, a color for each half."""
-    block(p, BLACK, (-half * 0.25, y - 0.09, z - 0.03), (half * 0.25, y + 0.09, z + 0.09))
+    block(p, "office_dark", (-half * 0.25, y - 0.09, z - 0.03), (half * 0.25, y + 0.09, z + 0.09))
     for s, colour in zip(SIDES, colours):
         x = sorted((s * half * 0.24, s * half))
         block(p, colour, (x[0], y - 0.11, z - 0.03), (x[1], y + 0.11, z + 0.11))

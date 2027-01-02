@@ -125,6 +125,13 @@ class Traffic(unittest.TestCase):
                 self.assertGreater(max(p[2] for name, tri in faces(aid) if name == LAMPS for p in tri), long * 0.60)
                 self.assertLess(max(p[2] for name, tri in faces(aid) if name == REARS for p in tri), -long * 0.60)
 
+    def test_no_head_or_rear_lamp_on_a_roof(self):
+        for aid in ASSETS_TRAFFIC:
+            if aid in SERVICE or aid.replace("Far_01", "_01") in SERVICE:
+                with self.subTest(aid):
+                    top = max(p[1] for _, tri in faces(aid) for p in tri)
+                    self.assertLess(max(p[1] for name, tri in faces(aid) if name in (LAMPS, REARS) for p in tri), top * 0.60)
+
     def test_open_car_has_places_for_four_the_driver_on_the_left(self):
         doc = json.loads((ROOT / "art" / "data" / "interactions.json").read_text(encoding="utf-8"))["props"][OPEN]["slots"]
         self.assertEqual(sorted(doc), ["Seat_1", "Seat_2", "Seat_3", "Seat_4"])

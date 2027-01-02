@@ -72,19 +72,29 @@ def school_bus(p, far):
     for y0, y1 in ((-2.28, -2.22),) if far else ((-2.66, -2.61), (-2.28, -2.22), (-1.89, -1.84)):
         picture(p, YELLOW, BLACK, strip(y0, y1, 1.04, 1.46), RIGHT)
         picture(p, "glass", BLACK, strip(y0, y1, 1.44, 2.36), RIGHT)
-    picture(p, "glass", BLACK, strip(-2.66, -1.84, 2.30, 2.36), RIGHT)
+    if not far:
+        picture(p, "glass", BLACK, strip(-2.66, -1.84, 2.30, 2.36), RIGHT)
     for y0, y1 in ((-2.61, -2.28), (-2.22, -1.89)):
         picture(p, BLACK, YELLOW, strip(y0, y1, 0.63, 1.02), RIGHT)
     for s in SIDES:                                                             # lamps over the roof's front and back edge
         for y in (-2.50, 4.02):
-            p.box(AMBER, (s * 0.72, y, 2.52), (0.20, 0.12, 0.13))
+            p.box(LAMP_RED, (s * 0.72, y, 2.52), (0.20, 0.12, 0.13))
     lib.lathe(p, LAMP_RED, [(1.14, 0.20), (1.20, 0.20)], centre=(-2.20, 1.26), axis="x", n=8, phase=pi / 8)                # the stop sign, folded in
     for y in () if far else (-1.00, 1.10, 3.10):
         block(p, YELLOW, (-0.84, y - 0.035, 2.50), (0.84, y + 0.035, 2.585))
-    if not far:
+    if far:
+        picture_back(p, YELLOW, "glass", strip(-0.86, 0.86, 1.80, 2.16))
+    else:
+        for y0, y1, z0, z1 in ((-0.38, -0.35, 1.45, 2.34), (0.35, 0.38, 1.45, 2.34), (-0.35, 0.35, 2.31, 2.34)):       # the emergency door's outline
+            picture_back(p, YELLOW, BLACK, strip(y0, y1, z0, z1))
+        for x0, x1 in ((-0.38, -0.35), (0.35, 0.38)):                           # and below the belt
+            picture_back(p, YELLOW, BLACK, strip(x0, x1, 0.60, 1.45))
+        picture_back(p, YELLOW, BLACK, strip(-0.28, 0.28, 1.74, 2.20))
+        picture_back(p, BLACK, "glass", strip(-0.24, 0.24, 1.78, 2.16))
+        p.box(BLACK, (-0.24, 4.26, 1.60), (0.16, 0.09, 0.04))                   # its handle
         for s in SIDES:
-            picture_back(p, YELLOW, BLACK, strip(*sorted((s * 0.08, s * 0.56)), 1.74, 2.20))                     # rear windows in black rubber
-            picture_back(p, BLACK, "glass", strip(*sorted((s * 0.12, s * 0.52)), 1.78, 2.16))
+            picture_back(p, YELLOW, BLACK, strip(*sorted((s * 0.46, s * 0.90)), 1.74, 2.20))                     # rear windows in black rubber
+            picture_back(p, BLACK, "glass", strip(*sorted((s * 0.50, s * 0.86)), 1.78, 2.16))
     return p
 
 

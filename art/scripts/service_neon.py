@@ -9,8 +9,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import fresh_lib as lib
-from service_kit import RIGHT, awning, counter, hatch, ladder, light_bar, shield
-from traffic_kit import AMBER, BLACK, END, LAMP, PILLAR, SCREEN, SIDES, STEEL, WHITE, WINDOW, block, frame_rails, pair, picture, picture_back, rod, strip, sweep, vehicle
+from service_kit import awning, counter, hatch, ladder, light_bar, shield
+from traffic_kit import AMBER, BLACK, END, PILLAR, SCREEN, SIDES, STEEL, WHITE, WINDOW, block, pair, picture, picture_back, rod, strip, sweep, vehicle
 from traffic_neon import CYAN, GREEN_LIGHT, GREY, LIME, ORANGE, RED, SHELL, VIOLET, bars, neon_plan
 
 PIECES, _piece = lib.registry()
@@ -123,9 +123,8 @@ def sweeper(p, far):
         return p
     for s in SIDES:
         lib.lathe(p, CYAN, [(0.175, 0.15), (0.195, 0.13)], centre=(s * 0.56, -1.66), n=8)
-        p.box(SHELL, (s * 0.70, 0.66, 1.52), (0.04, 0.62, 0.20))
+    picture(p, LIME, SHELL, strip(0.35, 0.97, 1.42, 1.62))
     block(p, SHELL, (-0.30, 0.40, 1.84), (0.30, 0.92, 1.91))                     # the lid of the tank
-    p.box(LAMP, (0.0, -0.98, 1.90), (0.50, 0.10, 0.07))
     return p
 
 
