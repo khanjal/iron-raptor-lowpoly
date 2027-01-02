@@ -1307,7 +1307,7 @@ New in `landmark_kit.py`: `shop_floor` (shop windows with street doors between t
 
 ## Roofs, a building site and road works (2027-01-02)
 
-Seventeen far pieces for a city's flat roofs (`art/scripts/roof_small.py`, `roof_things.py`; brief `docs/assets/briefs/roofs.md`) and ten for a building site and a dug-up street (`art/scripts/building_site.py`; brief `building-site.md`), rows in `tools/catalog_roofs.py`, tests in `tests/test_roofs_sites.py`; with two more heights of the water bus pier the site goes to 2,944. Eight of the roof things have at most 170 triangles, because a game sets hundreds of them in one view. The billboard is blank and the pit in the street is paint in its surface. Nothing moves: a fan or a boom that turns needs its own part first. **Not checked:** in the game, at night, FBX.
+Seventeen far pieces for a city's flat roofs (`art/scripts/roof_small.py`, `roof_things.py`; brief `docs/assets/briefs/roofs.md`) and ten for a building site and a dug-up street (`art/scripts/building_site.py`; brief `building-site.md`), rows in `tools/catalog_roofs.py`, tests in `tests/test_roofs_sites.py`; with two more heights of the water bus pier the site goes to 2,955. Eight of the roof things have at most 170 triangles, because a game sets hundreds of them in one view. The billboard is blank and the pit in the street is paint in its surface. Nothing moves: a fan or a boom that turns needs its own part first. **Not checked:** in the game, at night, FBX.
 
 ## Street music, squares and river banks (2027-01-02)
 
@@ -1361,7 +1361,7 @@ The sixth set in `catalog_things.py`: `desk_world.py` (brief `docs/assets/briefs
 
 ## Twelve more desk chairs (2027-01-02)
 
-`art/scripts/desk_chairs.py`, `tools/catalog_chairs.py`, brief `docs/assets/briefs/desk-chairs.md`, `tests/test_desk_chairs.py`. The site goes to 2,927. Tried with three sitting people (slim, wide, robot) in Next Cube Over's page. **Not checked:** FBX, another engine; the swivel is not a moving part, a game turns the whole chair.
+`art/scripts/desk_chairs.py`, `tools/catalog_chairs.py`, brief `docs/assets/briefs/desk-chairs.md`, `tests/test_desk_chairs.py`. The site goes to 2,967. Tried with three sitting people (slim, wide, robot) in Next Cube Over's page. **Not checked:** FBX, another engine; the swivel is not a moving part, a game turns the whole chair.
 
 ## Things for a cat or a dog (2027-01-02)
 
