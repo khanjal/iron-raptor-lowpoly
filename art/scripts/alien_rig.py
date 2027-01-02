@@ -263,8 +263,8 @@ def _channels(pose, bones, rest):
     return out
 
 
-def key_clip(body, armature, name, move, frames):
-    """One looping action (its last key equals its first) on every bone, parked on the rig as the clip `name`. `frames` is its length at
+def key_clip(body, armature, name, move, frames, loop=True):
+    """One looping action (its last key equals its first; without `loop` it ends where `move` ends) on every bone, parked on the rig as the clip `name`. `frames` is its length at
     FPS; it is keyed at the file's own rate, so that no key of the file is guessed between two poses (a fast foot would dip)."""
     keys = round(frames * common.GLB_FPS / FPS)
     rest = {b.name: b.matrix_local.copy() for b in armature.data.bones}
@@ -274,7 +274,7 @@ def key_clip(body, armature, name, move, frames):
     last = {}
     for frame in range(1, keys + 2):
         pose = Pose(body.bones)
-        move(pose, ((frame - 1) % keys) / keys)
+        move(pose, ((frame - 1) % keys if loop else frame - 1) / keys)
         for bone, (quat, loc) in _channels(pose, body.bones, rest).items():
             if bone in last and last[bone].dot(quat) < 0.0:
                 quat.negate()
