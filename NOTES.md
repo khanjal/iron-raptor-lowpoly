@@ -1304,3 +1304,7 @@ Eight tanks that stand on a desk (`art/scripts/desk_tanks.py`, `tools/catalog_ta
 A second set of eight the same day (`art/scripts/desk_tanks_more.py`, same brief, catalog rows and tests): an axolotl, two seahorses, a tree frog, a chameleon in a tall cage, a young iguana, a ball python, a tortoise and a hermit crab; the site goes to 2,502. It takes the tank and the ways to make a skin, a shell or a branch from `desk_tanks.py`.
 
 A third set of ten the same day (`art/scripts/desk_tanks_small.py`, same brief, catalog rows and tests): cherry shrimp, a fire-bellied newt, dart frogs, a jumping spider, a giant snail, a stick insect, an ant farm, a gerbil, a mouse in its wheel and a budgie in a cage (new type `decor/pet/cage`); the site goes to 2,512. Nothing here is animated in the GLB: the parts are named for a game to move.
+
+## Things for a cat or a dog (2027-01-02)
+
+Seven models (`art/scripts/pet_things.py`, `tools/catalog_pet_things.py`, brief `docs/assets/briefs/pet-things.md`, `tests/test_pet_things.py`), asked for by the game Next Cube Over, whose pets lie down by their owner's chair; the site goes to 2,591. New types `decor/pet/bed` and `decor/pet/supplies`. The test holds how high a pet lies in each bed, because the game puts it there.
