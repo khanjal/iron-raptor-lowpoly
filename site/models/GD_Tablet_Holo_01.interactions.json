@@ -1,0 +1,68 @@
+{
+ "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
+ "id": "GD_Tablet_Holo_01",
+ "space": "blender",
+ "parts": {
+  "Light": {
+   "kind": "lamp",
+   "axis": "z",
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "limit": 0,
+   "rest": 0.0
+  },
+  "Picture": {
+   "kind": "lamp",
+   "axis": "z",
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "limit": 0,
+   "rest": 0.0
+  }
+ },
+ "slots": {},
+ "emitters": {
+  "Light_Light": {
+   "kind": "light",
+   "position": [
+    0.0,
+    0.1,
+    0.008
+   ],
+   "colour": "cool",
+   "range": 0.8,
+   "intensity": 0.05,
+   "flicker": false,
+   "when": "on",
+   "shape": "point",
+   "part": "Light",
+   "shine": 1.0
+  },
+  "Light_Picture": {
+   "kind": "light",
+   "position": [
+    0.0,
+    0.0,
+    0.008
+   ],
+   "colour": "cool",
+   "range": 0.8,
+   "intensity": 0.05,
+   "flicker": false,
+   "when": "on",
+   "shape": "point",
+   "part": "Picture",
+   "shine": 1.0
+  }
+ },
+ "traits": [
+  "blackout",
+  "power"
+ ]
+}

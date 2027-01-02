@@ -2276,3 +2276,11 @@ BUILD.update(catalog_buildings.BUILD_BUILDINGS)
 PAINTS.update(catalog_buildings.PAINTS_BUILDINGS)
 for _id, _r in catalog_buildings.ASSETS_BUILDINGS.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
+# ===== Things to hold and read (tools/catalog_reading.py) =============================================================
+import catalog_reading  # noqa: E402
+
+BUILD.update(catalog_reading.BUILD_READING)
+PAINTS.update(catalog_reading.PAINTS_READING)
+for _id, _r in catalog_reading.ASSETS_READING.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])

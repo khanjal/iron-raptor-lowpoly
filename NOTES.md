@@ -1165,3 +1165,9 @@ Four bodies, `GP_Wardrobe_Man_01`, `_Woman_01`, `_ManBroad_01` and `_WomanBroad_
 ## Buildings of a city street (2027-01-01)
 
 Fifty-three buildings as shells for the view out of a window (`art/scripts/city_blocks.py`, `town_street.py`, `city_types.py`, `city_abroad.py`, walls by `facade_kit.py`; catalog `tools/catalog_buildings.py`, brief `docs/assets/briefs/city-buildings.md`); the site goes to 2,197. The owner asked for cities of other countries, so Tokyo, London and Paris are in although `asset-brief` keeps the library American. Every window pane is its own two-triangle rectangle in `curtain_dark`, used for nothing else on them, so an engine can light windows one by one; the glass tower of `GB_Skyscraper_01` uses that swatch for its floor bands. Walls are strips and bands overlapping in one plane and one color, which needs no cut round each window. First versions had cornices that ended in the plane of the side wall and flickered (`Side.slab` now makes them 2 cm wider), and a folded tower of 8,174 triangles, rebuilt at about 3,400. Checked with `tests/test_city_buildings.py` and looked at from the front, street, side, back and above, in three.js, not in Blender's window. Not done: other countries, damaged versions, far versions held to the walk-in houses.
+
+## Things to hold and read (2027-01-02)
+
+4 models for people who sit away from a computer (`art/scripts/reading_things.py`, `tools/catalog_reading.py`, brief `docs/assets/briefs/reading-things.md`): an open newspaper, an open magazine, a tablet and a see-through tablet, to go with the office eras. The papers' halves and loose leaf turn about the fold; the leaf repeats the page under it on purpose, so a game can turn it again and again. `cube_lib.Picture` can now also draw on a face seen from below; nothing else uses that yet.
+
+**Not checked:** on a phone, or in a game engine other than three.js. The newspaper and its leaf are flat boards: they do not bend.

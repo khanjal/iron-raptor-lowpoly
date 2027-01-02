@@ -26,7 +26,7 @@ class Prop(lib.Prop):
 
     def __init__(self, name):
         super().__init__(name)
-        self.planes = {}                        # (the part, axis, where the plane is) -> [(colour, outline, the picture's corners)], lowest first
+        self.planes = {}                        # (the part, axis, where the plane is) -> [(colour, outline, the picture's corners)], lowest first; axis -2: seen from below
 
     def finish(self, collection_name=None):
         for (role, axis, at), marks in self.planes.items():
@@ -37,8 +37,9 @@ class Prop(lib.Prop):
 
     def _inlay(self, axis, at, marks):
         """Lay the outlines over the faces in one plane, later over earlier, and make those faces anew, each in the color that is on top."""
+        facing = Vector((0, -1, 0)) if axis == 1 else Vector((0, 0, 1 if axis > 0 else -1))
+        axis = abs(axis)
         sides = (0, 2) if axis == 1 else (0, 1)
-        facing = Vector((0, -1, 0)) if axis == 1 else Vector((0, 0, 1))
         shapes = self._take_plane(axis, at, sides, facing)        # (colour, which outline bounds it, outline)
         ground = len(shapes)
         bounds = {}
@@ -133,19 +134,21 @@ def _merged(corners, cells, kept):
 
 
 class Picture:
-    """A w x h picture in the plane y = face (or z = face, seen from above, with view=(0, 0, 1)), centred on `centre`: what is drawn past
-    its edge is cut off there. Shapes are in metres from the picture's middle, later ones over earlier ones."""
+    """A w x h picture in the plane y = face (or z = face, seen from above or from below, with view=(0, 0, 1) or (0, 0, -1)), centred on `centre`: what is drawn past
+    its edge is cut off there. Shapes are in metres from the picture's middle, later ones over earlier ones, to the right as its viewer has it."""
 
     def __init__(self, p, w, h, face, centre=(0.0, 0.0), view=(0, -1, 0)):
         self.w, self.h, self.centre = w, h, centre
         self.corners = tuple((x + centre[0], z + centre[1]) for x, z in turned(0, 0, w, h))
         role = next((name for name, group in p.groups.items() if group is p._cur), None)
-        self.marks = p.planes.setdefault((role, 1 if abs(view[1]) > 0.5 else 2, face), [])
+        level = 2 if view[2] > 0 else -2
+        self.way = 1 if abs(view[1]) > 0.5 or view[2] > 0 else -1            # who looks from below has the model's left on the right
+        self.marks = p.planes.setdefault((role, 1 if abs(view[1]) > 0.5 else level, face), [])
 
     def draw(self, colour, *shapes):
         """Fill each outline (it may be concave) with a colour."""
         cx, cz = self.centre
-        self.marks += [(colour, [(x + cx, z + cz) for x, z in shape], self.corners) for shape in shapes]
+        self.marks += [(colour, [(self.way * x + cx, z + cz) for x, z in shape], self.corners) for shape in shapes]
 
     def fill(self, colour):
         self.draw(colour, turned(0, 0, self.w, self.h))
