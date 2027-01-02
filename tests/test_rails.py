@@ -89,7 +89,7 @@ class Rails(unittest.TestCase):
         out = {-1: set(), 1: set()}
         for s, tri in self.tris[aid]:
             low = min(y for _, y, _ in tri)
-            if s == BLACK and low < 0.5 and all(abs(x) > 1.0 for x, _, _ in tri):
+            if s == BLACK and low < 0.5 and all(abs(x) > 1.0 and abs(z) < 9.0 for x, _, z in tri):
                 out[1 if tri[0][0] > 0 else -1].add(round(sum(z for _, _, z in tri) / 3, 1))
         return out
 
@@ -126,7 +126,7 @@ class Rails(unittest.TestCase):
             one, two = self.assets[first]["size"], self.assets[second]["size"]
             self.assertAlmostEqual(one[0], two[0], delta=0.15)
             self.assertAlmostEqual(one[1], two[1], delta=0.5)
-            folds = [[y for s, tri in self.tris[aid] if s == BLACK for x, y, z in tri if z < min(p[2] for p in self.points[aid]) + 0.3 and y > 0.95 - 0.5 * (aid in GLIDERS)]
+            folds = [[y for s, tri in self.tris[aid] if s == BLACK for x, y, z in tri if z < min(p[2] for p in self.points[aid]) + 0.3 and y > 0.9 - 0.5 * (aid in GLIDERS)]
                      for aid in (first, second)]
             self.assertAlmostEqual(min(folds[0]), min(folds[1]), delta=0.01)
             back, ahead = -min(z for _, _, z in self.points[first]), max(z for _, _, z in self.points[second])
