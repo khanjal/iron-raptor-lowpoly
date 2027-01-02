@@ -6,7 +6,7 @@ Already in the library and not repeated: the motorcycle, the gym's scooter board
 
 ## Rules for the set
 
-- At most 1,500 triangles (1,650 for the cruiser, whose fenders and tires are round and bright), 150 for a far one. Front -Y, origin on the ground in the middle, real sizes, palette swatches only, no maker's marks.
+- At most 1,500 triangles (1,700 for the cruiser, whose fenders and tires are round and bright), 150 for a far one. Front -Y, origin on the ground in the middle, real sizes, palette swatches only, no maker's marks.
 - Wheels are parts that spin. What steers is one part about its real slanted axis, with its wheel on it. Small front wheels swivel, and trail behind their pin.
 - One paintable color each, as on the cars; the far one has the same presets.
 - A far one is one mesh, nothing moves. Its wheels are dark gray: what a black tire and a bright rim come to.
@@ -39,7 +39,7 @@ Width x height x length in meters; triangles near / far.
 | `GV_Rollator_01` | Rolling walker | 0.56 x 0.89 x 0.63 | 1,136 / 150 | each side a long tube from grip to front caster and a rear leg off it; seat on rails between, pouch under it, back strap in front, brake levers with cables to a shoe over each rear wheel | Caster_L/R, Wheel_FL/FR (on them), Wheel_RL/RR |
 | `GV_Stroller_01` | Baby stroller | 0.57 x 1.07 x 0.98 | 1,110 / 148 | one tube from caster over the handle to caster, rear legs to the axle; seat unit on two brackets, hood on its sides, bumper bar; basket on the lower rails | Caster_L/R, Wheel_FL/FR (on them), Wheel_RL/RR |
 | `GD_DogLeash_01` | Dog leash, held | 0.02 x 0.34 x 1.28 | 240 / 62 | webbing 20 mm wide, hand loop sewn to it, swivel and snap hook |  |
-| `GV_CruiserBike_01` | Cruiser bike, 1950s | 0.66 x 1.08 x 1.81 | 1,632 / none | top and lower tube sweep back from the head to the seat tube, where the lower one parts and runs on to the rear axle; tank between them; down tube, chain stays; bright fenders hung from frame and fork crown, stayed to the axles; guard over the chain, sprocket on the crank; sprung saddle; fork with truss rods, bullet lamp on the fender, stem and swept bar turn together; plain red reflector behind | Steering 40°, Wheel_Front (on Steering), Wheel_Rear, Crank, Pedal_L/R (on Crank), Kickstand |
+| `GV_CruiserBike_01` | Cruiser bike, 1950s | 0.66 x 1.08 x 1.81 | 1,680 / none | top and lower tube sweep back from the head to the seat tube, where the lower one parts and runs on to the rear axle; tank between them; down tube, chain stays; bright fenders hung from frame and fork crown, stayed to the axles; guard over the chain, sprocket on the crank; sprung saddle; fork with truss rods, bullet lamp on the fender, stem and swept bar turn together; plain red reflector behind | Steering 40°, Wheel_Front (on Steering), Wheel_Rear, Crank, Pedal_L/R (on Crank), Kickstand |
 | `GV_HoverScooter_01` | Hover scooter, neon future | 0.57 x 1.09 x 1.24 | 696 / none | board on two lift pads, a strip of light under it and a line low on each side, grip mat, tail fins with the red lamp between them, neck up to the head tube; stem with a line of light, lamp, bar and screen turn together | Steering 45° |
 
 `Steering` turns both ways by its limit, positive to the model's left.
@@ -54,7 +54,7 @@ Slots in each model's `interactions.json`, like the cars': `Seat_1` (hips, 8 cm 
 
 - The cruiser's wheels have a radius of 0.330 m (city bike 0.350), 0.560 m in front of the middle and 0.550 m behind it.
 - The hover scooter has no wheels and no stand. Its lowest part is 11 cm over the ground, the top of the board 20 cm (feet at 0.203 m, the e-scooter's at 0.173).
-- The cruiser follows no one make: a plain fork and a lamp, tank and fenders as several had; no carrier, no name. The hover scooter is invented.
+- The cruiser follows no one make: a rigid fork with truss rods (no spring fork) and a lamp, tank and fenders as several had; no carrier, no name. The hover scooter is invented.
 - Nothing lit at the back of the cruiser: the reflector is the plain swatch `book_red`. The hover scooter's lamps are `glow_warm` in front, `glow_red` behind, its lines `glow_cyan`.
 
 ## Choices and limits

@@ -91,7 +91,7 @@ def _cruiser_saddle(p, seat_top):
     rod(p, CHROME, seat_top, (0.0, 0.258, 0.886), 0.0125, n=5)
     sweep(p, STEEL, [(0.058, 0.352, 0.822), (0.0, 0.246, 0.836), (-0.058, 0.352, 0.822)], 0.0075, n=3)
     for s in SIDES:
-        lathe(p, CHROME, [(0.812, 0.018), (0.884, 0.018)], centre=(s * 0.056, 0.350), n=4)
+        lathe(p, CHROME, [(0.812, 0.011), (0.830, 0.022), (0.848, 0.012), (0.866, 0.022), (0.884, 0.011)], centre=(s * 0.056, 0.350), n=4)
 
 
 def _cruiser_front(p, pivot, axis, axle):

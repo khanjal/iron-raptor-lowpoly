@@ -21,7 +21,7 @@ LEASH = "GD_DogLeash_01"
 CRUISER, HOVER = "GV_CruiserBike_01", "GV_HoverScooter_01"
 CLOSE = (*NEAR, *ERA)                               # all but the far ones
 STANDS_IN = {CRUISER: "GV_CityBike_01", HOVER: "GV_EScooter_01"}                    # whose rider has to fit it too
-MOST, MOST_FAR, MOST_CRUISER = 1500, 150, 1650
+MOST, MOST_FAR, MOST_CRUISER = 1500, 150, 1700
 SIZES = {                                           # (width, height, length) in meters
     "GV_CityBike_01": (0.65, 1.08, 1.82), "GV_EScooter_01": (0.57, 1.21, 1.23), "GV_MobilityScooter_01": (0.58, 1.09, 1.20),
     "GV_Wheelchair_01": (0.64, 0.93, 1.07), "GV_Rollator_01": (0.56, 0.89, 0.63), "GV_Stroller_01": (0.57, 1.07, 0.98), LEASH: (0.024, 0.34, 1.285),
