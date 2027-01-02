@@ -126,7 +126,7 @@ SIGN_ROWS = {
 }
 FURNITURE_ROWS = {
     "GR_StreetLamp_01": _row("Lantern street lamp", LAMP_TYPE, "new lamp post lantern street light victorian cast iron"),
-    "GR_TrafficLight_01": _row("Traffic light", SIGNAL_TYPE, "new traffic light signal road crossing"),
+    "GR_TrafficLight_01": _row("Traffic light", SIGNAL_TYPE, "new traffic light signal road crossing", "traffic-light"),
     "GR_ParkingMeter_01": _row("Parking meter", FURNITURE_TYPE + "parking-meter", "new parking meter coin kerb"),
     "GR_ParkBench_01": _row("Park bench", FURNITURE_TYPE + "bench", "new bench park seat slats cast iron"),
 }
