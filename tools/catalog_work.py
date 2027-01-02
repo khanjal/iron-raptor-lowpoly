@@ -3,14 +3,14 @@
 Plain data like catalog.py, which merges BUILD_WORK, ASSETS_WORK and PAINTS_WORK at its end.
 """
 
-OLD_WORDS, NOW_WORDS, NEON_WORDS = "1950s fifties retro classic", "modern today", "future futuristic neon sci-fi driverless robot"
+OLD_WORDS, NOW_WORDS, NEON_WORDS = "1950s fifties retro classic", "modern today", "future futuristic neon sci-fi"
 TRACTOR, WAGON, HARVESTER = "vehicles/farm/tractor", "vehicles/farm/wagon", "vehicles/farm/harvester"
 LIFTER, BOAT = "vehicles/road/container-handler", "vehicles/road/boat-trailer"
 RED, BLUE, GREEN, TEAL, NAVY, YELLOW, ORANGE, GREY, WHITE = ("barn_red", "truck_blue", "tractor_green", "trailer_teal", "navy", "paint_yellow", "basket_orange", "office_grey", "paint_white")
-HAY_WORDS, GRAIN_WORDS, BOAT_WORDS = "hay straw bales harvest", "combine grain wheat harvest reel", "boat motorboat trailer lake ramp"
+HAY_WORDS, GRAIN_WORDS, BOAT_WORDS = "farm hay straw bales harvest", "farm combine grain wheat harvest reel", "boat motorboat trailer lake ramp"
 # id: (name, type, tags, what is painted, its own color by name, its swatch, other colors)
 FIFTIES = {
-    "GV_Tractor_Fifties_01": ("Tractor, 1950s", TRACTOR, "row crop open seat", "Body", "Teal", TEAL, {"Red": RED, "Orange": ORANGE, "Green": GREEN}),
+    "GV_Tractor_Fifties_01": ("Tractor, 1950s", TRACTOR, "farm row crop open seat", "Body", "Teal", TEAL, {"Red": RED, "Orange": ORANGE, "Green": GREEN}),
     "GV_HayWagon_Fifties_01": ("Hay wagon, 1950s", WAGON, f"wooden {HAY_WORDS}", "Wheels", "Red", RED, {"Green": GREEN, "Yellow": YELLOW}),
     "GV_Combine_Fifties_01": ("Harvester, 1950s", HARVESTER, f"umbrella open platform {GRAIN_WORDS}", "Machine parts", "Orange", ORANGE, {"Red": RED, "Green": GREEN}),
     "GV_Forklift_Fifties_01": ("Forklift, 1950s", "vehicles/road/forklift", "dock warehouse crates pallet", "Body", "Yellow", YELLOW, {"Orange": ORANGE, "Green": GREEN}),
@@ -23,9 +23,9 @@ TODAY = {
     "GV_BoatTrailer_01": ("Boat on a trailer", BOAT, f"fishing roof {BOAT_WORDS}", "Boat", "Blue", BLUE, {"Green": GREEN, "Red": RED}),
 }
 FUTURE = {
-    "GV_FieldRobot_Neon_01": ("Field robot, neon future", TRACTOR, "sowing seeder", "Body", "Orange", ORANGE, {"Green": GREEN, "Teal": TEAL}),
+    "GV_FieldRobot_Neon_01": ("Field robot, neon future", TRACTOR, "farm driverless robot sowing seeder", "Body", "Orange", ORANGE, {"Green": GREEN, "Teal": TEAL}),
     "GV_Harvester_Neon_01": ("Harvester, neon future", HARVESTER, f"tracks {GRAIN_WORDS}", "Side panels", "Teal", TEAL, {"Orange": ORANGE, "Green": GREEN}),
-    "GV_ContainerCarrier_Neon_01": ("Container carrier, neon future", LIFTER, "port harbor dock flat", "Container", "Teal", TEAL, {"Red": RED, "Blue": BLUE, "White": WHITE}),
+    "GV_ContainerCarrier_Neon_01": ("Container carrier, neon future", LIFTER, "driverless robot port harbor dock flat", "Container", "Teal", TEAL, {"Red": RED, "Blue": BLUE, "White": WHITE}),
     "GV_BoatTrailer_Neon_01": ("Boat on a hovering trailer, neon future", BOAT, f"hover lift {BOAT_WORDS}", "Boat", "Navy", NAVY, {"Red": RED, "Gray": GREY}),
 }
 SETS = {"work_fifties": (FIFTIES, OLD_WORDS), "work_today": (TODAY, NOW_WORDS), "work_neon": (FUTURE, NEON_WORDS)}

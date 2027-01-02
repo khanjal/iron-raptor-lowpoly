@@ -72,10 +72,8 @@ def tractor():
 # ===== Hay wagon ====================================================================================================
 def _bales(p):
     """Square bales in five layers: two across, then three turned the other way over the joint, and so on."""
-    for layer, (rows, cols) in enumerate(((5, 2), (4, 3), (5, 2), (4, 3), (3, 1))):
-        z, long, deep = 1.05 + 0.42 * layer, 0.70 if cols == 3 else 1.05, 4.9 / rows - 0.03
-        if rows == 3:
-            deep = 1.1
+    for layer, (rows, cols) in enumerate(((6, 2), (4, 3), (6, 2), (4, 3), (3, 1))):
+        z, long, deep = 1.05 + 0.42 * layer, *((1.20, 0.80) if cols == 2 else (0.80, 1.20))
         for i in range(rows):
             for j in range(cols):
                 x, y = (j - (cols - 1) / 2) * (long + 0.03), (i - (rows - 1) / 2) * (deep + 0.03) + 0.1 * (layer % 2)
@@ -245,7 +243,7 @@ def boat_trailer():
         block(p, RED, (-0.70, y - 0.20, 0.78), (0.70, y + 0.22, 1.00), cut=0.03)
         block(p, RED, (-0.70, y + 0.14, 0.98), (0.70, y + 0.26, 1.30), cut=0.03)
     lib.skin(p, "clear_white", [[(x, y + d, z) for x, y, z in ((-0.70, -0.62, 1.22), (0.0, -0.84, 1.26), (0.70, -0.62, 1.22), (0.60, -0.46, 1.52), (0.0, -0.68, 1.55), (-0.60, -0.46, 1.52))] for d in (0.0, 0.025)])
-    helm(p, (0.36, -0.24, 1.30), (0.36, -0.62, 1.12), 0.15, 0.9)
+    helm(p, (-0.36, -0.24, 1.30), (-0.36, -0.62, 1.12), 0.15, 0.9)
     kit.outboard(p, (0.0, 2.20, 1.16), RED, 0.80)
     rod(p, CHROME, (0.0, -1.80, 1.29), (0.0, -1.80, 1.37), 0.025, n=5)
     return p

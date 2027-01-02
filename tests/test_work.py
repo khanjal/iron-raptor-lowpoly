@@ -1,10 +1,10 @@
 """Farm, dock and boat-ramp vehicles of three times (docs/assets/briefs/work-vehicles.md): on the ground, closed, in one piece, wheels that are round
-and turn free, lamps at the right ends, and loads that rest on what carries them."""
+and turn free, lamps at the right ends, and nothing that floats."""
 
 import json
 import re
 import unittest
-from math import hypot, pi
+from math import cos, hypot, pi, sin
 from pathlib import Path
 
 from tests import touching
@@ -60,7 +60,7 @@ class Work(unittest.TestCase):
         for piece in self.pieces[aid]:
             low, high = piece.box
             wide, deep, tall = (b - a for a, b in zip(low, high))
-            if abs(low[2]) < 0.02 and 0.5 < tall and abs(deep - tall) < 0.06 and wide < tall:
+            if abs(low[2]) < 0.02 and 0.4 < tall and abs(deep - tall) < 0.06 and wide < tall:
                 out.append(piece)
         return out
 
@@ -75,17 +75,30 @@ class Work(unittest.TestCase):
                 places = sorted((round((low[0] + high[0]) / 2, 2), round((low[1] + high[1]) / 2, 2)) for low, high in (w.box for w in wheels))
                 self.assertEqual(places, sorted((round(-x, 2) + 0.0, y) for x, y in places))
 
+    @staticmethod
+    def turned(p, y, z, angle):
+        a, b = p[1] - y, p[2] - z
+        return p[0], y + a * cos(angle) - b * sin(angle), z + a * sin(angle) + b * cos(angle)
+
+    def test_tracks_are_clear_of_the_body(self):
+        pieces = self.pieces["GV_Harvester_Neon_01"]
+        belts = [p for p in pieces if abs(p.box[0][2]) < 0.02 and p.box[1][2] > 1.0]
+        self.assertEqual(len(belts), 4)
+        body = max(pieces, key=lambda p: p.box[1][1] - p.box[0][1])
+        self.assertFalse([b.box for b in belts if touching.touching(b, body)])
+
     def test_no_wheel_runs_in_something(self):
-        """Nothing reaches the tread or the outer side wall of a wheel, which would stop it from turning."""
+        """Nothing reaches the tread or the outer side wall of a wheel, at rest and turned by parts of a lug."""
         for aid in self.assets:
             for wheel in self.wheels(aid):
                 low, high = wheel.box
                 y, z, radius = (low[1] + high[1]) / 2, (low[2] + high[2]) / 2, (high[2] - low[2]) / 2
                 rim = [f for f in wheel.faces if all(hypot(p[1] - y, p[2] - z) > 0.78 * radius for p in f.tri)]
                 self.assertTrue(rim)
+                turns = [[touching.Face([self.turned(p, y, z, a) for p in f.tri]) for f in rim] for a in (0.0, 0.1, 0.2, 0.3, 0.4)]
                 for other in self.pieces[aid]:
                     if other is not wheel and touching.meet(other.box, wheel.box):
-                        hits = [f.box for f in other.faces if any(touching.meet(f.box, r.box) and touching.faces_touch(f, r) for r in rim)]
+                        hits = [f.box for f in other.faces if any(touching.meet(f.box, r.box) and touching.faces_touch(f, r) for turn in turns for r in turn)]
                         self.assertEqual(hits, [], (aid, wheel.box))
 
     def test_reels_turn_clear_of_the_auger(self):
@@ -102,7 +115,7 @@ class Work(unittest.TestCase):
                     self.assertGreater(hypot((low[1] + high[1]) / 2 - cy, (low[2] + high[2]) / 2 - cz), reach + (high[2] - low[2]) / 2)
 
     def test_lamps_are_at_the_right_ends(self):
-        """Warm light in the front half (+Z) and red at the back; what is pulled has none in front."""
+        """Warm light ahead of the middle (a tractor's stand just behind it) and red at the back; what is pulled has none in front."""
         def check(aid, tris):
             warm, red = ([sum(z for _, _, z in tri) / 3 for s, tri in tris if s == swatch] for swatch in (WARM, RED))
             middle = (min(z for _, _, z in self.points[aid]) + max(z for _, _, z in self.points[aid])) / 2

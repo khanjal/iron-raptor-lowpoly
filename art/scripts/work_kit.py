@@ -43,7 +43,7 @@ def field_wheel(p, at, radius, width, hub, lugs=12):
         turn = [2 * pi * (k + skew) / n for k in range(n)]
         return [(x + d * width, y + radius * tall * (cut if k % 2 else 1.0) * sin(a), z + radius * tall * (cut if k % 2 else 1.0) * cos(a)) for k, a in enumerate(turn)]
     side = [(0.30, 0.18, hub), (0.24, 0.50, hub), (0.46, 0.62, TYRE), (0.50, 0.86, TYRE)]
-    rings = [ring(d, r) for d, r, _ in side] + [ring(0.44, 1.0, 0.0, 0.90), ring(0.0, 1.0, 0.9, 0.90), ring(-0.44, 1.0, 0.0, 0.90)]
+    rings = [ring(d, r) for d, r, _ in side] + [ring(0.44, 1.0, 0.0, 0.90), ring(0.0, 1.0, -0.9, 0.90), ring(-0.44, 1.0, 0.0, 0.90)]
     rings += [ring(-d, r) for d, r, _ in side[::-1]]
     hues = [hub, hub, TYRE, TYRE, TYRE, TYRE, TYRE, TYRE, hub, hub]
     inlay.shell(p, [r[::-1] for r in rings][::-1], lambda band, k: hues[band], (hub, hub))
@@ -53,11 +53,14 @@ def axle(p, y, z, half, radius=0.06):
     rod(p, STEEL, (-half, y, z), (half, y, z), radius, n=6)
 
 
-def mudguard(p, colour, xs, at, radius, turn, thick=0.03, n=7):
-    """A curved plate over a wheel, from one angle to another: 0 is straight back, 0.5 is on top, 1 is straight ahead (in half turns)."""
+def mudguard(p, colour, xs, at, radius, turn, thick=0.03, n=7, ahead=0.0):
+    """A curved plate over a wheel, from one angle to another: 0 is straight back, 0.5 is on top, 1 is straight ahead (in half turns).
+    ahead = how far before it a second wheel stands that the same plate covers, flat between the two."""
     (y, z), (a0, a1) = at, turn
-    angles = [pi * (a0 + (a1 - a0) * k / n) for k in range(n + 1)]
-    lib.skin(p, colour, [[(x, y + r * cos(a), z + r * sin(a)) for x, r in ((xs[0], radius), (xs[1], radius), (xs[1], radius + thick), (xs[0], radius + thick))] for a in angles])
+    angles = [(pi * (a0 + (a1 - a0) * k / n), y) for k in range(n + 1)]
+    if ahead:
+        angles = [(a, y) for a, _ in angles if a <= pi / 2 + 1e-6] + [(a, y - ahead) for a, _ in angles if a >= pi / 2 - 1e-6]
+    lib.skin(p, colour, [[(x, mid + r * cos(a), z + r * sin(a)) for x, r in ((xs[0], radius), (xs[1], radius), (xs[1], radius + thick), (xs[0], radius + thick))] for a, mid in angles])
 
 
 # ===== On board =====================================================================================================
@@ -82,13 +85,16 @@ def rail(p, points, tall, colour):
         rod(p, colour, (x, y, z - 0.03), (x, y, z + tall), 0.020, n=4)
 
 
-def steps(p, x0, x1, y, zs, count, colour=STEEL):
-    """An upright ladder: flat steps between rails at x0 and x1, from zs[0] up to zs[1]."""
+def steps(p, x0, x1, y, zs, count, along="x"):
+    """An upright ladder: flat steps between rails at x0 and x1, from zs[0] up to zs[1]. along="y": climbed from the side, x0 and x1 are then
+    places along the vehicle and y is how far out it stands."""
+    def at(u, v, z):
+        return (u, v, z) if along == "x" else (v, u, z)
     for x in (x0, x1):
-        rod(p, colour, (x, y, zs[0]), (x, y, zs[1]), 0.022, n=4)
+        rod(p, STEEL, at(x, y, zs[0]), at(x, y, zs[1]), 0.022, n=4)
     for k in range(count):
         z = zs[0] + 0.05 + (zs[1] - zs[0] - 0.25) * k / (count - 1)
-        block(p, colour, (x0, y - 0.09, z), (x1, y + 0.09, z + 0.035))
+        block(p, STEEL, at(x0, y - 0.09, z), at(x1, y + 0.09, z + 0.035))
 
 
 def glass_cab(p, half, ys, zs, colour, roof, lean=0.10):
@@ -222,10 +228,10 @@ def trailer(p, colour, long, axles, wheels, guards, tail, beds, bow):
         rod(p, "fabric_grey", (s * 0.40, split + 0.35, beds), (s * 0.40, back - 0.06, beds), 0.060, n=4)
         for y in (split + 0.5, back - 0.35):
             rod(p, colour, (s * 0.40, y, 0.47), (s * 0.40, y, beds), 0.030, n=4)
+        mudguard(p, guards, sorted((s * (x - width * 0.62), s * (x + width * 0.62))), (axles[-1], radius), radius + 0.07, (0.04, 0.96), n=6, ahead=axles[-1] - axles[0])
         for y in axles:
             wheel(p, (s * x, y, radius), radius, width, CHROME, n=12)
         for y in axles:
-            mudguard(p, guards, sorted((s * (x - width * 0.62), s * (x + width * 0.62))), (y, radius), radius + 0.07, (0.04, 0.96), n=6)
             rod(p, colour, (s * 0.55, y, 0.46), (s * x, y, radius * 2 + 0.085), 0.025, n=4)
         p.box(REAR, (s * (tail - 0.12), back + 0.055, 0.50), (0.22, 0.05, 0.11))
     for y in (split, back - 0.35, split + 0.5):

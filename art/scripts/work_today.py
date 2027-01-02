@@ -12,7 +12,7 @@ import work_kit as kit
 from work_kit import AMBER, BLACK, CHROME, LAMP, REAR, SIDES, STEEL, WHITE, block, field_wheel, lib, mudguard, picture, picture_back, ram, rod, strip, sweep, wheel
 
 PIECES, piece = lib.registry()
-GREEN, STRAW, HAY, YELLOW, RED, GREY, BLUE = "tractor_green", "straw", "hay", "paint_yellow", "cloth_red", "office_grey", "truck_blue"
+GREEN, STRAW, HAY, YELLOW, GREY, BLUE = "tractor_green", "straw", "hay", "paint_yellow", "office_grey", "truck_blue"
 
 
 # ===== Round bales ==================================================================================================
@@ -94,7 +94,8 @@ def combine():
     _big_body(p)
     _big_wheels(p)
     kit.glass_cab(p, 0.92, (-2.42, -0.86), (1.96, 3.66), GREEN, GREEN, 0.16)
-    block(p, STEEL, (-0.95, -2.40, 1.84), (1.42, -0.80, 1.98))
+    block(p, STEEL, (-0.95, -2.40, 1.84), (0.95, -0.80, 1.98))
+    block(p, STEEL, (0.90, -2.40, 1.85), (1.42, -1.56, 1.97))
     for s in SIDES:
         for x in (0.30, 0.62):
             p.box(LAMP, (s * x, -2.69, 3.70), (0.20, 0.06, 0.09))
@@ -140,8 +141,8 @@ def _stacker_frame(p):
         rod(p, STEEL, (s * 0.95, 3.20, 0.80), (s * 1.52, 3.20, 0.80), 0.12, n=6)
         p.box(LAMP, (s * 0.84, -3.905, 1.30), (0.20, 0.05, 0.14))
         p.box(REAR, (s * 0.88, 4.395, 0.92), (0.26, 0.05, 0.12))
-        kit.steps(p, *sorted((s * 1.68, s * 2.10)), 2.12, (0.42, 1.54), 4)
-        kit.rail(p, [(s * 1.96, 1.90, 1.56), (s * 1.96, 0.60, 1.56), (s * 1.96, -0.80, 1.56)], 0.95, BLACK)
+        kit.steps(p, 1.66, 2.02, s * 2.012, (0.42, 1.56), 4, along="y")
+        kit.rail(p, [(s * 1.96, 1.58, 1.56), (s * 1.96, 0.40, 1.56), (s * 1.96, -0.80, 1.56)], 0.95, BLACK)
     rod(p, STEEL, (-1.82, -2.95, 0.80), (1.82, -2.95, 0.80), 0.16, n=8)
     rod(p, CHROME, (-0.66, BOOM[0][0], BOOM[0][1]), (0.66, BOOM[0][0], BOOM[0][1]), 0.12, n=8)
     block(p, BLACK, (-0.80, 2.10, 1.44), (-0.60, 2.50, 2.60), cut=0.03)                                                # exhaust
