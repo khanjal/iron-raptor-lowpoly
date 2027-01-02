@@ -17,17 +17,17 @@ Front is +Z in the GLB; "left" is the viewer's left when looking at the front.
 | GB_SteppedBlock_01 | Metropolitan Life North Building, 11 Madison Avenue | Madison Avenue (west) | 60.6 x 130.6 x 141.0 | 2,022 |
 | GB_WideAvenueBlock_01 | 200 Fifth Avenue | Fifth Avenue (east) | 63.6 x 63.6 x 69.7 | 2,670 |
 | GB_TwinTowerFlats_01 | San Remo | Central Park West (east) | 63.0 x 48.8 x 122.0 | 3,438 |
-| GB_GabledFlats_01 | The Dakota | 72nd Street (south) | 62.6 x 62.6 x 55.5 | 2,234 |
+| GB_GabledFlats_01 | The Dakota | 72nd Street (south) | 62.6 x 62.6 x 53.0 | 2,234 |
 | GB_CurvedBalconyFlats_01 | 200 Central Park South | Central Park South (north); the curve, at Seventh Avenue, is on the left | 45.8 x 53.8 x 109.0 | 2,843 |
 | GB_LimestoneNeedle_01 | 220 Central Park South | Central Park South (north) | 23.5 x 62.7 x 291.5 | 2,828 |
 | GB_TwinGlassTowers_01 | Deutsche Bank Center, Columbus Circle | the circle (east) | 144.5 x 92.5 x 229.0 | 3,387 |
 | GB_WhiteSteppedTower_01 | 120 Wall Street | South Street and the river (east) | 41.8 x 52.8 x 125.4 | 3,030 |
-| GB_CountingHouses_01 | Schermerhorn Row | Fulton Street (north) | 41.6 x 15.8 x 20.6 | 1,512 |
+| GB_CountingHouses_01 | Schermerhorn Row | Fulton Street (north) | 41.6 x 15.8 x 20.6 | 1,524 |
 | GB_ArtDecoGiant_01 | Empire State Building | 34th Street (north), the long side; Fifth Avenue is the left-hand end | 130.0 x 57.8 x 443.2 | 3,462 |
 | GB_ArtDecoSpire_01 | Chrysler Building | Lexington Avenue (west) | 61.8 x 57.2 x 319.0 | 3,486 |
 | GB_FacetedTower_01 | Bank of America Tower | 42nd Street (south) | 74.5 x 60.9 x 365.8 | 2,152 |
 
-The box is the built model with ledges, doors and signs, so up to a metre or two more than the plan.
+The box is the built model with ledges, doors and signs, so up to a metre or two more than the plan, and four with the marquee of `GB_GlobeTower_01`.
 
 ## What the real ones are like
 
@@ -42,7 +42,7 @@ Read in words only, mostly on each building's page on en.wikipedia.org; no pictu
 - **Metropolitan Life North Building**: the block of 130 x 60 m, 30 floors, 137 m, many shallow steps, vaulted entrances three floors high in the corners.
 - **200 Fifth Avenue**: 1909, 16 floors, a court open to the back; the frontage of 60 m and the depth are judged.
 - **San Remo**: 62.3 m along the park, a base of 17 floors with setbacks at the top, two towers of ten floors with round temples and copper lanterns, 122 m; stone for three floors, pale brick above.
-- **The Dakota**: about 61 m square round a court, seven floors and a steep roof, 56 m to the top, an arch of 4.9 x 6.1 m, gables two floors high at the corners and over the entrance, buff brick with brown stone.
+- **The Dakota**: about 61 m square round a court, seven floors and a steep roof, 56 m to the top (53 here), an arch of 4.9 x 6.1 m, gables two floors high at the corners and over the entrance, buff brick with brown stone.
 - **200 Central Park South**: 34 floors, a base of 21 with one curved corner ringed with balconies and a plain tower set back on it. Plan judged.
 - **220 Central Park South**: a tower of 16.2 x 39 m and 290 m behind a house of 18 floors with a front of 23 m, both in limestone.
 - **Columbus Circle's twin towers**: 229 m each, on a base whose front follows the circle, lit glass tops of 18 m. The base is about 145 x 92 m here; the real lot is deeper.

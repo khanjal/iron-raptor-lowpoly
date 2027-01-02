@@ -42151,7 +42151,7 @@
    "triangles": 2234,
    "size": [
     62.6,
-    55.5,
+    53.0,
     62.6
    ],
    "glb": "models/GB_GabledFlats_01.glb",
@@ -42528,7 +42528,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 1512,
+   "triangles": 1524,
    "size": [
     41.6,
     20.6,

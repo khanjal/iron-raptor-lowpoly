@@ -2,7 +2,7 @@
 
 Two kinds: `striped`, a wall of piers with a sunk strip between them that holds panes one above the other, and `dotted`, a flat wall with its panes
 a hand's breadth in front. A pane may stand for two or three floors on a tower seen from far away. `gap` is how far a pane stands off what is
-behind it: NEAR on a building up to 150 m, FAR above that, or the two flicker in the distance.
+behind it, or the two flicker in the distance: NEAR as a rule, FAR on the walls of towers that are seen across a city.
 """
 
 from math import cos, pi, sin
@@ -57,9 +57,11 @@ def tier(p, plan, up, counts, paint, rows, **how):
 
 
 def cap(block, colour, z, tall=0.9, roof=kit.ROOF, out=0.25):
-    """The coping of a flat roof at z: a band that stands out, and the roof sunk behind it."""
-    block.ring(colour, [(0.0, z - tall), (out, z - tall), (out, z), (-0.5, z), (-0.5, z - tall * 0.8)])
-    block.lid(roof, z - tall * 0.8, -0.5)
+    """The coping of a flat roof at z: a band that stands out, and the roof sunk at most 0.72 behind it, so that what stands on it at z - 0.9
+    or z - 0.8 goes into it."""
+    floor = z - min(tall, 0.9) * 0.8
+    block.ring(colour, [(0.0, z - tall), (out, z - tall), (out, z), (-0.5, z), (-0.5, floor)])
+    block.lid(roof, floor, -0.5)
 
 
 def disc(side, colour, u, v, r, out, n=16):

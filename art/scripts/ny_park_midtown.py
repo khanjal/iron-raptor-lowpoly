@@ -99,7 +99,7 @@ def gabled_front(side, paint, half, heights, arch):
     for u in (half - 15.5, half - 9.5, half + 9.5, half + 15.5):
         slope_dormer(side, trim, u, eave)
     for u in (half - 18.5, half + 18.5):
-        side.box(BRICK, (u - 1.1, u + 1.1), (eave + 6.0, ridge + 7.5), -8.5, -10.5)
+        side.box(trim, (u - 1.0, u + 1.0), (eave + 6.0, ridge + 5.0), -8.5, -10.5)
 
 
 @piece("GabledFlats")
@@ -327,9 +327,11 @@ def counting_houses():
             back.pane((a, a + 1.3), (1.2, 2.9), 0.06)
         sash_windows(front, u)
         sash_windows(back, u)
-        lib.block(p, wall, (u - n * wide / 2 + 0.05, -1.6, eave), (u - n * wide / 2 + 0.75, 1.6, eave + 7.6))
         if k % 2:
             kit.dormer(front, LIME, u + wide / 2, eave + 1.0, (1.7, 2.0), 1.3, 2.4, TAR, peak=0.9)
+    for k in range(n + 1):                                                   # a chimney on every party wall and on both ends
+        x = min(max(wide * k - 0.35, 0.05), n * wide - 0.75) - n * wide / 2
+        lib.block(p, wall, (x, -1.6, eave), (x + 0.7, 1.6, eave + 7.6))
     front.slab(LIME, (0.0, front.wide), (3.5, 3.9), 0.2, -0.05)
     front.slab(LIME, (0.0, front.wide), (eave - 0.35, eave), 0.35, 0.0)
     kit.gable_roof(p, TAR, (n * wide, deep), eave, 5.6, 0.4, "x", 0.2, wall, ends=0.1)
@@ -349,8 +351,8 @@ def art_deco_giant():
     for side, n in zip(base.sides, (13, 7, 13, 7)):
         striped(side, (wall, DARK), (0.0, 24.0), n, [(0.9, 6.0), (8.0, 21.5)], share=0.5, depth=0.7, gap=FAR, edge=1.6)
     cap(base, wall, 25.0, 1.1)
-    doorway(base.sides[0], w / 2, 9.0, 11.0, DARK, 2, 0.4)
-    doorway(base.sides[3], d / 2, 7.0, 11.0, DARK, 2, 0.4)                   # the avenue's entrance, on the left-hand end
+    doorway(base.sides[0], w / 2, 7.0, 11.0, DARK, 2, 0.4)
+    doorway(base.sides[3], d / 2, 9.0, 11.0, DARK, 2, 0.4)                   # the avenue's entrance, on the left-hand end
     steps = ((101.0, 41.0, 24.0, 84.0, (10, 4), 6), (89.0, 41.0, 84.0, 98.0, (9, 4), 2), (77.0, 41.0, 98.0, 117.0, (8, 4), 2),
              (57.0, 41.0, 117.0, 284.0, (6, 4), 11), (51.0, 36.5, 284.0, 306.0, (5, 4), 2), (45.0, 32.0, 306.0, 320.0, (5, 3), 1))
     for wide, deep, z, top, (n, m), rows in steps:

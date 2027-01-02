@@ -27,10 +27,11 @@ NEAR = {"GB_HaussmannCorner_01",                                                
         "GB_RoundTower_01", "GB_BundledTower_01", "GB_ClockTowerOffice_01"}     # one of each in a skyline, and very tall
 LEANS = {"GB_LondonGlassTower_01": 0.12, "GB_BracedTower_01": 0.06}             # leans back about 6 degrees in front; narrows by under 3 on all sides
 FRONTS = {"GB_GreystoneFlats_01", "GB_TerracottaOffice_01", "GB_GrandTheater_01"}    # stone or tile towards the street only, plain brick behind
+CORNERS = {row[0] for row in catalog.NEW_YORK_SQUARES + catalog.NEW_YORK_PARK}         # their panes stand further off, against flicker
 NO_WINDOWS = {"GB_StripSign_01"}
 VIEWS = [(0.3 + 0.785 * k, 0.12 if k % 2 else 0.6) for k in range(8)]                # radians round from the front, and up
 BACKS = 0.0015                                                                  # share of a picture that may be the back of a face: single samples on an edge
-HANGS, FAR_HANGS = 0.07, 0.21                                                   # m a flat mark may stand off what it is on; on a building over 40 m high
+HANGS, FAR_HANGS = 0.07, 0.21                                                   # m a flat mark may stand off what it is on; on a tower over 150 m high (CORNERS: over 40)
 
 
 def cross(tri):
@@ -160,7 +161,7 @@ class CityBuildings(unittest.TestCase):
         near = touching.TOL
         try:
             def check(aid, tris):
-                touching.TOL = FAR_HANGS if self.assets[aid]["size"][1] > 40 else HANGS
+                touching.TOL = FAR_HANGS if self.assets[aid]["size"][1] > (40 if aid in CORNERS else 150) else HANGS
                 pieces = touching.split("", [tuple((x, -z, y) for x, y, z in tri) for _, tri in tris])
                 self.assertFalse([pieces[i].box for i in touching.loose(pieces, touching.FLOOR)])
             self.each(check)

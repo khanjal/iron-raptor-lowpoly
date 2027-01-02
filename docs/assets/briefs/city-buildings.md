@@ -96,12 +96,12 @@ Sizes and triangles are those of the built model, with stoops, balconies and sig
 | GB_SteppedBlock_01 | Massive stepped stone block | 60.6 x 130.6 x 141.0 | 2,022 | linen | broad block with cut corners and four steps, high vaulted doorway in each corner |
 | GB_WideAvenueBlock_01 | Wide avenue office block | 63.6 x 63.6 x 69.7 | 2,670 | laminate | stone base with two-storey windows, plain shaft, arched top floor, deep cornice, light court open to the back |
 | GB_TwinTowerFlats_01 | Twin-towered apartment house | 63.0 x 48.8 x 122.0 | 3,438 | wallpaper | stone foot, court open to the back, three terraces, two towers with round temples and copper lanterns, roof tank |
-| GB_GabledFlats_01 | Gabled apartment house round a court | 62.6 x 62.6 x 55.5 | 2,234 | tan_uniform | closed court, archway for carriages, stone bands, twelve gables, sixteen dormers, steep slate roof, chimneys |
+| GB_GabledFlats_01 | Gabled apartment house round a court | 62.6 x 62.6 x 53.0 | 2,234 | tan_uniform | closed court, archway for carriages, stone bands, twelve gables, sixteen dormers, steep slate roof, chimneys |
 | GB_CurvedBalconyFlats_01 | White flats with curved balconies | 45.8 x 53.8 x 109.0 | 2,843 | porcelain | corner as one wide curve with a balcony at every floor, plain tower set back on top |
 | GB_LimestoneNeedle_01 | Slim limestone apartment tower | 23.5 x 62.7 x 291.5 | 2,828 | linen | slim shaft that narrows twice, two-stage crown, lower stepped house in front on the park |
 | GB_TwinGlassTowers_01 | Twin glass towers on one base | 144.5 x 92.5 x 229.0 | 3,387 | office_dark | base with a hollow curved front, two towers with slanted plans in two stages, lit glass lanterns |
 | GB_WhiteSteppedTower_01 | White stepped office tower | 41.8 x 52.8 x 125.4 | 3,030 | porcelain | stone foot with a red band, white shaft, seven even steps on three sides, back almost straight |
-| GB_CountingHouses_01 | Row of brick counting houses | 41.6 x 15.8 x 20.6 | 1,512 | brick | six houses in a row, iron shopfronts with a door each, three floors of sash windows, one steep roof with chimneys and dormers |
+| GB_CountingHouses_01 | Row of brick counting houses | 41.6 x 15.8 x 20.6 | 1,524 | brick | six houses in a row, iron shopfronts with a door each, three floors of sash windows, one steep roof with chimneys and dormers |
 | GB_ArtDecoGiant_01 | Giant stone tower with silver mast | 130.0 x 57.8 x 443.2 | 3,462 | linen | five-storey base, four shoulders, shaft of unbroken piers, stepped top, winged mast, aerial |
 | GB_ArtDecoSpire_01 | Steel-crowned tower with needle | 61.8 x 57.2 x 319.0 | 3,486 | enamel_white | dark stone foot, three steps, striped corners, eagles, seven arches with triangular windows on each face, needle |
 | GB_FacetedTower_01 | Faceted glass tower with spire | 74.5 x 60.9 x 365.8 | 2,152 | siding_blue | glass base, two joined towers whose corners are sliced by long slanting planes, roof at two heights, spire |

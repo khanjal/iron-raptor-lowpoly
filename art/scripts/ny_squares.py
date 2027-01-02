@@ -174,7 +174,7 @@ def prow_tower():
             u = 0.4 + (side.wide - 0.8) * k / n
             side.slab(STEEL, (u - 0.2, u + 0.2), (18.0, top), 0.5, 0.0, "lr")
     cap(body, STEEL, top + 0.9)
-    wing = Block(p, rect(13.9, 40.0, -19.0, 3.0))
+    wing = Block(p, rect(14.1, 40.0, -18.9, 3.0))
     for side, n in zip(wing.sides, (2, 0, 2, 6)):
         if n:
             dotted(side, green, (18.0, 112.0), columns(side, n, 0.84, 0.4), even(19.0, 110.0, 12, 0.7))
@@ -187,7 +187,7 @@ def prow_tower():
         ring = [(x + (tip[0] - x) * k, y + (tip[1] - y) * k, top + (tip[2] - top) * k) for x, y in feet]
         for a, b in zip(ring, ring[1:] + ring[:1]):
             lib.rod(p, STEEL, a, b, 0.25, n=3)
-    lib.lathe(p, STEEL, [(188.0, 0.5), (223.0, 0.15)], centre=(tip[0], tip[1]), n=4)
+    lib.lathe(p, STEEL, [(top, 0.55), (223.0, 0.15)], centre=(tip[0], tip[1]), n=4)
     lib.rod(p, STEEL, (3.0, -19.0, 188.3), (3.0, -5.9, 187.0), 0.3, n=3)
     return p
 
