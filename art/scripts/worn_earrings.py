@@ -249,12 +249,11 @@ def sun_moon_earrings():
 def dice_earrings():
     """A die on each ear, its chain in the middle of the one."""
     p = Prop("GW_DiceEarrings_01")
-    half = .0098
+    half, mid = .0098, -.0330
     for side in SIDES:
         ear = Ear(side, turn=38)
         stud(p, STEEL, side, .0042)
         chain(p, STEEL, ear, -.0015, -.0235)
-        mid = -.0330
         ear.slab(p, RED, lib.chamfered(0, mid, half, half, .0016), -half, half, bevel=.0014)
         pips = {"front": ((-.5, -.5), (0, 0), (.5, .5)), "side": ((-.5, -.5), (.5, .5), (-.5, .5), (.5, -.5), (0, 0)), "back": ((-.5, -.5), (.5, .5), (-.5, .5), (.5, -.5))}
         faces = {"front": lambda u, v, ear=ear: ear(u, mid + v, half), "back": lambda u, v, ear=ear: ear(-u, mid + v, -half), "side": lambda u, v, ear=ear: ear(half, mid + v, -u)}
