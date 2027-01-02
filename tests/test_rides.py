@@ -25,8 +25,7 @@ SIZES = {                                           # (width, height, length) in
 WHEELS = {"GV_CityBike_01": 2, "GV_EScooter_01": 2, "GV_MobilityScooter_01": 3, "GV_Wheelchair_01": 4, "GV_Rollator_01": 4, "GV_Stroller_01": 4, LEASH: 0}
 CASTERS = ("GV_Wheelchair_01", "GV_Rollator_01", "GV_Stroller_01")
 STEERED = {"GV_CityBike_01": 0.74, "GV_EScooter_01": 0.29, "GV_MobilityScooter_01": 0.29}     # the foot of the head tube: what steers may touch the frame there, not below
-SEATS = ("GV_CityBike_01", "GV_MobilityScooter_01", "GV_Wheelchair_01", "GV_Rollator_01")
-HIP = (0.06, 0.095)
+SEATS = {"GV_CityBike_01": 0.08, "GV_MobilityScooter_01": 0.08, "GV_Wheelchair_01": 0.08, "GV_Rollator_01": 0.08, "GV_Stroller_01": 0.05}     # m from the cushion to the hips
 HAND = 0.03                                         # m from the middle of a closed hand to what it holds
 LIKE = {"colour": 0.20, "area": 0.20}               # thin tubes are two pixels wide at farlod's 30 m, so looser than the cars' 5%
 OVERLAP = 0.60
@@ -107,6 +106,21 @@ def gap(point, tris):
     return min(touching.test_attached.distance(point, tri) for tri in tris)
 
 
+def drop(point, tris):
+    """How far under a point the first surface is."""
+    x, y, z = point
+    best = float("inf")
+    for a, b, c in tris:
+        area = (b[0] - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (b[1] - a[1])
+        if abs(area) > 1e-9:
+            v = ((x - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (y - a[1])) / area
+            w = ((b[0] - a[0]) * (y - a[1]) - (x - a[0]) * (b[1] - a[1])) / area
+            if min(v, w, 1 - v - w) >= 0:
+                below = z - (a[2] + v * (b[2] - a[2]) + w * (c[2] - a[2]))
+                best = min(best, below) if below > -0.002 else best
+    return best
+
+
 class Rides(unittest.TestCase):
     def test_sizes_and_budgets(self):
         self.assertEqual(set(manifest()), set(ASSETS_RIDES))
@@ -130,9 +144,8 @@ class Rides(unittest.TestCase):
     def test_nothing_floats(self):
         for aid in manifest():
             with self.subTest(aid):
-                every = pieces(aid)
-                off = adrift(every) if "Leash" in aid else touching.loose(every, touching.FLOOR)      # the leash hangs: all of it holds to its strap
-                self.assertEqual([(every[i].group, every[i].box) for i in off], [])
+                every = pieces(aid)                 # all of it must hold together: a wheel on the ground is not held by the ground
+                self.assertEqual([(every[i].group, every[i].box) for i in adrift(every)], [])
 
     def test_right_side_out(self):
         for aid in manifest():
@@ -181,9 +194,18 @@ class Rides(unittest.TestCase):
                 with self.subTest(aid, slot=name):
                     if name.startswith("Hand"):
                         self.assertLessEqual(gap(slot["position"], tris), HAND if aid != LEASH else 0.06)
-                    elif name == "Seat_1" and aid in SEATS:
-                        under = gap(slot["position"], tris)
-                        self.assertTrue(HIP[0] <= under <= HIP[1], under)
+                    elif name.startswith("Foot"):
+                        self.assertAlmostEqual(drop(slot["position"], tris), 0.0, delta=0.003)
+                    elif name == "Seat_1":
+                        self.assertAlmostEqual(drop(slot["position"], tris), SEATS[aid], delta=0.015)
+                        self.assertEqual(slot.get("facing", 0), 180 if "Rollator" in aid else 0)
+
+    def test_two_feet_do_not_stand_in_each_other(self):
+        for aid in NEAR:
+            feet = [slot for name, slot in slots(aid).items() if name.startswith("Foot")]
+            if feet:
+                (one, two), size = [foot["position"] for foot in feet], feet[0]["size"]
+                self.assertTrue(any(abs(one[k] - two[k]) >= size[k] - 0.001 for k in (0, 1)), aid)
 
     def test_the_far_ones_pass_for_the_near_ones(self):
         for aid in NEAR:

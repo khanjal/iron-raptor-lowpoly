@@ -20,14 +20,16 @@ WHEEL = "office_dark"                 # what a black tire and a bright rim or hu
 PIECES, piece = lib.registry()
 
 
-def bar(p, colour, a, b, radius):
-    """A three-sided bar whose ends are inside other parts, so they are left open."""
+def bar(p, colour, a, b, radius, closed=False):
+    """A three-sided bar whose ends are inside other parts, so they are left open; `closed` shuts the end at b when that one is in sight."""
     a, b = Vector(a), Vector(b)
     run = (b - a).normalized()
     side = run.cross(Vector((0, 0, 1)) if abs(run.z) < 0.9 else Vector((1, 0, 0))).normalized()
     other = run.cross(side)
     rings = [[q + (side * cos(2 * pi * k / 3) + other * sin(2 * pi * k / 3)) * radius for k in range(3)] for q in (a, b)]
     inlay.shell(p, rings, lambda band, k: colour)
+    if closed:
+        inlay.face(p, colour, rings[1])
 
 
 def hoop(p, at, radius, half, deep, n=10):
@@ -55,15 +57,15 @@ def lens(p, at, radius, width, n=8):
         inlay.face(p, WHEEL, [(x - width / 2, y, z), rim[(k + 1) % n], rim[k]])
 
 
-def plate(p, side, edge, outline, half, edges=None):
-    """An outline (y, z) pulled across to both sides, its two faces in one color and its edges in another (`edges`: {number: color})."""
+def plate(p, side, edge, outline, half):
+    """An outline (y, z) pulled across to both sides, its two faces in one color and its edges in another."""
     pts = lib.counter_clockwise(outline)
     right, left = [[(x, y, z) for y, z in pts] for x in (-half, half)]
     inlay.face(p, side, left)
     inlay.face(p, side, right[::-1])
     for k in range(len(pts)):
         j = (k + 1) % len(pts)
-        inlay.face(p, (edges or {}).get(k, edge), [right[k], right[j], left[j], left[k]])
+        inlay.face(p, edge, [right[k], right[j], left[j], left[k]])
 
 
 @piece("CityBikeFar")
@@ -73,7 +75,10 @@ def city_bike():
         hoop(p, (0.0, y, 0.350), 0.350, 0.016, 0.068)
     bar(p, TEAL, (0, -0.300, 0.865), (0, 0.079, 0.300), 0.040)
     bar(p, TEAL, (0, 0.079, 0.290), (0, 0.245, 0.885), 0.020)
-    bar(p, TEAL, (0, -0.545, 0.350), (0, -0.240, 1.045), 0.024)
+    tip = Vector((0, -0.545, 0.350))
+    top = [Vector((0, -0.240, 1.045)) + Vector(d) for d in ((0.022, -0.012, 0.004), (-0.022, -0.012, 0.004), (0, 0.024, -0.008))]
+    for k in range(3):                # the fork and stem, pointed at the axle, where nothing would hide an open end
+        inlay.face(p, TEAL, [tip, top[k], top[(k + 1) % 3]])
     bar(p, TEAL, (0, 0.205, 0.740), (0, 0.545, 0.350), 0.018)
     plate(p, TEAL, TEAL, [(-0.040, 0.270), (0.070, 0.405), (0.545, 0.335)], 0.030)
     sweep(p, LEATHER, [(-0.318, -0.070, 1.055), (0.0, -0.235, 1.040), (0.318, -0.070, 1.055)], 0.015, n=3)
@@ -119,12 +124,13 @@ def wheelchair():
     p = Prop("GV_WheelchairFar_01")
     for s in SIDES:
         hoop(p, (s * 0.290, 0.215, 0.305), 0.305, 0.014, 0.055, n=8)
-        lens(p, (s * 0.226, -0.228, 0.098), 0.098, 0.050)
+        lens(p, (s * 0.226, -0.228, 0.098), 0.098, 0.050, n=6)
         bar(p, BLUE, (s * 0.226, -0.245, 0.120), (s * 0.226, -0.275, 0.480), 0.020)
-        bar(p, STEEL, (s * 0.215, -0.280, 0.450), (s * 0.130, -0.490, 0.110), 0.026)
+        bar(p, STEEL, (s * 0.215, -0.280, 0.450), (s * 0.130, -0.490, 0.110), 0.026, closed=True)
         for way in SIDES:
             outline = [(s * 0.224 + way * s * 0.002, y, z) for y, z in ((-0.165, 0.480), (0.225, 0.480), (0.225, 0.755), (-0.165, 0.755))]
             inlay.face(p, DARK, outline[::way * s])
+    bar(p, DARK, (-0.290, 0.232, 0.570), (0.290, 0.232, 0.570), 0.018)            # inside the back; its ends hold the wheels
     plate(p, BLACK, BLACK, [(-0.290, 0.455), (-0.290, 0.490), (0.215, 0.490), (0.222, 0.905), (0.250, 0.905), (0.245, 0.455)], 0.230)
     return p
 
@@ -138,7 +144,7 @@ def rollator():
             lens(p, (x, y, 0.095), 0.095, 0.050)
         bar(p, GREEN, (x, -0.235, 0.130), (x, 0.110, 0.868), 0.019)
         bar(p, GREEN, (x, -0.030, 0.620), (x, 0.222, 0.110), 0.018)
-        bar(p, BLACK, (x, 0.090, 0.866), (x, 0.305, 0.868), 0.022)
+        bar(p, BLACK, (x, 0.090, 0.866), (x, 0.305, 0.868), 0.022, closed=True)
         bar(p, STEEL, (x, 0.060, 0.750), (s * 0.160, -0.155, 0.774), 0.011)
     p.box(BLACK, (0.0, -0.020, 0.520), (0.484, 0.280, 0.040))
     p.box(GREY, (0.0, -0.035, 0.405), (0.375, 0.185, 0.200))
