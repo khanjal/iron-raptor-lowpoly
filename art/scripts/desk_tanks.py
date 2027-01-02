@@ -48,11 +48,30 @@ def hide(p, path, wide, high, paint, n=8, flat=1.0):
         middle = (pts[i] + pts[i + 1]) / 2
         for k in range(n):
             m = (k + 1) % n
-            for corners in ((a[k], a[m], b[m]), (a[k], b[m], b[k])):
-                _outward(p, paint(i, k), corners, middle)
+            _patch(p, paint(i, k), (a[k], a[m], b[m], b[k]), middle)
+    first = lambda colour: colour if isinstance(colour, str) else colour[0]  # noqa: E731
     for ring, here, toward, i in ((rings[0], pts[0], pts[1], 0), (rings[-1], pts[-1], pts[-2], len(pts) - 2)):
         for k in range(n):
-            _outward(p, paint(i, k), (here, ring[k], ring[(k + 1) % n]), toward)
+            _outward(p, first(paint(i, k)), (here, ring[k], ring[(k + 1) % n]), toward)
+
+
+def _patch(p, colour, corners, middle):
+    """Four corners in one colour, or in (coat, spot): an eight-sided spot in the surface, clear of the edges, so that it does not follow the mesh."""
+    if isinstance(colour, str):
+        for three in (corners[:3], (corners[0], corners[2], corners[3])):
+            _outward(p, colour, three, middle)
+        return
+    coat, spot = colour
+    mid = sum(corners, Vector()) / 4
+    edge, ring = [], []
+    for here, after in zip(corners, corners[1:] + corners[:1]):
+        edge += [here, (here + after) / 2]
+        ring += [mid.lerp(here, 0.62), mid.lerp((here + after) / 2, 0.84)]
+    for k in range(8):
+        m = (k + 1) % 8
+        _outward(p, coat, (edge[k], edge[m], ring[m]), middle)
+        _outward(p, coat, (edge[k], ring[m], ring[k]), middle)
+        _outward(p, spot, (ring[k], ring[m], mid), middle)
 
 
 def _outward(p, colour, corners, middle):
@@ -204,10 +223,18 @@ def stones(p, spots, z):
         shapes.blob(p, colour, (x, y, z + r * 0.3), (r, r * 0.85, r * 0.7), n=7, rings=2)
 
 
+def lead(p, x, y, z, back=DEEP / 2):
+    """A cord from (x, y, z) over the back rim and down to the desk."""
+    edge, over = back + 0.0018, TALL + 0.0015
+    path = smooth([(x, y, z), (x + 0.004, (y + back) / 2, max(z, over) + 0.006), (x + 0.010, back - 0.004, over), (x + 0.012, edge, over - 0.012)], 2)
+    lib.sweep(p, "rubber", [*path, (x + 0.014, edge, 0.0015)], 0.0015, n=4)
+
+
 def lamp(p, x, size=(WIDE, DEEP, TALL)):
-    """A heat lamp: a small dome that stands on the lid."""
+    """A heat lamp: a small dome that stands on the lid, and its cord."""
     z = size[2]
     lib.lathe(p, FRAME, [(z - 0.004, 0.034), (z + 0.008, 0.034), (z + 0.030, 0.020), (z + 0.044, 0.012)], centre=(x, 0.01), n=10)
+    lead(p, x, 0.01, z + 0.042)
     lib.lathe(p, "glow_warm", [(z - 0.0055, 0.026), (z - 0.0035, 0.026)], centre=(x, 0.01), n=10)
 
 
@@ -245,7 +272,7 @@ def neon(band, side):
 
 @piece("Aquarium")
 def aquarium():
-    """Three neon tetras and two platies over white gravel, with plants and driftwood. No filter or cables."""
+    """Three neon tetras and two platies over white gravel, with plants, driftwood and a small filter in the back corner."""
     p = Prop("GD_Aquarium_01")
     size = (WIDE, DEEP, TALL)
     tank(p, size, "enamel_cream", 0.038, deep_blue(size), water=0.232)
@@ -256,6 +283,11 @@ def aquarium():
     log(p, (-0.085, 0.060, bed + 0.008), (0.035, 0.030, bed + 0.030), 0.011, "fabric_brown")
     lib.sweep(p, "fabric_brown", [(-0.02, 0.048, bed + 0.022), (0.0, 0.055, bed + 0.055), (-0.015, 0.06, bed + 0.085)], [0.006, 0.0045, 0.002], n=5)
     stones(p, ((-0.150, -0.055, 0.014, ROCK), (-0.126, -0.066, 0.009, "concrete"), (0.110, -0.050, 0.017, ROCK), (0.136, -0.064, 0.010, "fabric_grey"), (0.020, -0.070, 0.008, ROCK)), bed)
+    lib.block(p, "rubber", (0.120, 0.070, 0.120), (0.158, 0.096, 0.224), cut=0.004)                          # the filter: its grille, and the spout at the water line
+    for k in range(4):
+        lib.block(p, "metal_dark", (0.124, 0.0688, 0.130 + 0.012 * k), (0.154, 0.0712, 0.135 + 0.012 * k))
+    lib.sweep(p, "rubber", [(0.139, 0.072, 0.216), (0.139, 0.056, 0.212)], [0.006, 0.005], n=6)
+    lead(p, 0.139, 0.084, 0.222)
     for k, at in enumerate(((-0.07, -0.030, 0.165), (-0.01, -0.012, 0.185), (0.02, -0.040, 0.148))):
         fish(p, f"Fish{k + 1}", at, 0.036, neon, "paint_white", tall=0.20, thick=0.12)
     platy = lambda band, side: "food_orange" if band < 4 else "orange_cat"  # noqa: E731
@@ -285,7 +317,7 @@ def betta_tank():
         eyes(p, (x + 0.019, y, z + 0.002), 0.0019, spread=0.0036)
         fin(p, "cloth_red", [(x + 0.004, y, z + 0.007), (x - 0.006, y, z + 0.026), (x - 0.024, y, z + 0.022), (x - 0.020, y, z + 0.005)])                 # back fin
         fin(p, "cloth_red", [(x + 0.008, y, z - 0.007), (x - 0.018, y, z - 0.004), (x - 0.030, y, z - 0.026), (x - 0.008, y, z - 0.022)])                # belly fin
-        fin(p, "label_red", [(x + 0.012, y, z - 0.006), (x + 0.008, y, z - 0.006), (x + 0.002, y, z - 0.026)])
+        fin(p, "cloth_red", [(x + 0.012, y, z - 0.006), (x + 0.008, y, z - 0.006), (x + 0.002, y, z - 0.026)])
     with p.part(TAIL, pivot=(x - 0.022, y, z), kind="hinge", axis="z", limit=35, on=BODY):
         root = Vector((x - 0.022, y, z))
         rays = [(root + Vector((-cos(a), 0, sin(a))) * (0.0385 if k % 2 == 0 else 0.0325)) for k, a in enumerate(radians(-78 + 156 * k / 12) for k in range(13))]
@@ -369,7 +401,7 @@ def turtle_tank():
     for side, left in ((1, "L"), (-1, "R")):
         for name, sx, back in (("Front", 0.024, -0.010), ("Hind", -0.026, -0.014)):
             root = (x + sx, y + side * 0.024, z - 0.004)
-            with p.part(f"Leg{name}_{left}", pivot=root, kind="hinge", axis="y", limit=35, on=BODY):
+            with p.part(f"Leg{name}_{left}", pivot=root, kind="hinge", axis="z", limit=side * 30, on=BODY):
                 hide(p, [root, (x + sx + 0.004, y + side * 0.036, z - 0.007), (x + sx + back, y + side * 0.050, z - 0.010)], [0.005, 0.0062, 0.0055], [0.0045, 0.0035, 0.0012],
                      lambda band, k: line if k in (0, 7) and band else skin)
     return p
@@ -447,8 +479,8 @@ def gecko_tank():
     def skin(band, side):
         if side in (3, 4):
             return pale
-        return spot if (band * 2 + side * 3) % 5 == 1 and side in (0, 1, 2, 5, 6, 7) else coat
-    spine = smooth([(-0.062, 0.004, z - 0.001), (-0.030, -0.014, z), (0.004, -0.016, z + 0.001), (0.034, -0.008, z + 0.003)], 6)
+        return (coat, spot) if (band * 2 + side * 3) % 5 in (1, 3) else coat
+    spine = smooth([(-0.062, 0.004, z - 0.001), (-0.030, -0.014, z), (0.004, -0.016, z + 0.001), (0.034, -0.008, z + 0.003)], 4)
     with p.part(BODY, pivot=(0.0, -0.014, top), kind="slide", axis="x", limit=0.01):
         hide(p, spine, along([0.0075, 0.0115, 0.0145, 0.0140, 0.0110, 0.0080], len(spine)), along([0.0070, 0.0095, 0.0112, 0.0108, 0.0090, 0.0072], len(spine)), skin, flat=0.95)
         lizard_legs(p, coat, ((0.026, -0.003, z - 0.002, 1, 1), (0.024, -0.016, z - 0.002, -1, 1), (-0.046, 0.002, z - 0.003, 1, -1), (-0.050, -0.010, z - 0.003, -1, -1)), top)
@@ -470,18 +502,19 @@ def dragon_tank():
     """A young bearded dragon basking on a branch under its lamp: a wide head, a spiny beard and sides, and a long tail."""
     p = Prop("GD_DragonTank_01")
     size = (WIDE, DEEP, TALL)
-    tank(p, size, "hay", 0.036, desert(size), mesh=True)
+    sky = ("siding_blue", hills(size, (("dough", size[2] * 0.44, 1.5, 0.5), ("siding_yellow", size[2] * 0.28, 1.0, 2))))
+    tank(p, size, "hay", 0.036, sky, mesh=True)
     lamp(p, 0.070)
     bed = 0.036
     log(p, (-0.178, 0.030, bed + 0.014), (0.110, -0.010, 0.100), 0.019, "wood_grey", "tan")
     lib.sweep(p, "wood_grey", [(0.060, -0.004, 0.084), (0.110, 0.050, 0.120), (0.158, 0.066, 0.172)], [0.014, 0.010, 0.006], n=6)
-    lib.prism(p, "crust", [(0.060, -0.060), (0.170, -0.070), (0.190, 0.000), (0.150, 0.060), (0.070, 0.046)], bed - 0.004, 0.084, bevel=0.008)
+    lib.prism(p, "stucco", [(0.060, -0.060), (0.170, -0.070), (0.190, 0.000), (0.150, 0.060), (0.070, 0.046)], bed - 0.004, 0.084, bevel=0.008)
     lib.lathe(p, "brick", [(bed - 0.003, 0.026), (bed + 0.010, 0.030), (bed + 0.010, 0.025), (bed + 0.004, 0.022)], centre=(-0.070, -0.064), n=10)
     for k, (x, y, c) in enumerate(((-0.078, -0.060, LEAF), (-0.062, -0.070, "corn_leaf"), (-0.066, -0.056, "food_orange"))):
         shapes.blob(p, c, (x, y, bed + 0.010), (0.011, 0.009, 0.006), n=6, rings=1)
     weed(p, -0.150, 0.072, bed, 0.090, 6, "tile_green", 0.030)
     stones(p, ((-0.160, -0.060, 0.016, "crust"), (-0.130, -0.070, 0.010, "stucco")), bed)
-    coat, dark, pale = "crust", "rust", "dough"
+    coat, dark, pale = "orange_cat", "rust", "cream"
     a, b = Vector((-0.178, 0.030, bed + 0.014)), Vector((0.110, -0.010, 0.100))
     way = (b - a).normalized()
     top = lambda t, lift: a.lerp(b, t) + Vector((0, 0, 0.0185 + lift))  # noqa: E731  on the branch
@@ -557,7 +590,7 @@ def snake_tank():
             return "cream"
         step = band % 6
         if side in (0, 7):
-            return "label_red" if step in (1, 2, 3) else ("food_orange" if step == 5 else "orange_cat")
+            return "label_red" if step in (1, 2, 3) else "orange_cat"
         return BLACK if step in (1, 3) and side in (1, 6) else ("label_red" if step == 2 and side in (1, 6) else "orange_cat")
     girth = [0.0012, 0.0045, 0.0070, r, r, r, r, r, r * 0.9, r * 0.72, r * 0.62]
     hide(p, spine, along(girth, count), along(girth, count), skin, n=8)
@@ -569,7 +602,7 @@ def snake_tank():
         for side in (-1, 1):
             shapes.blob(p, BLACK, tuple(neck + Vector((-0.019, side * 0.0066, 0.0045))), (0.0018, 0.0018, 0.0018), n=6, rings=1)
         tip = neck + Vector((-0.030, 0, -0.0006))
-        with p.part("Tongue", pivot=tuple(tip), kind="slide", axis="x", limit=-0.010, on=HEAD):
+        with p.part("Tongue", pivot=tuple(tip), kind="slide", axis="x", limit=0.014, on=HEAD):
             lib.sweep(p, "book_red", [tip, tip + Vector((-0.011, 0, 0))], 0.0005, n=3)
             for side in (-1, 1):
                 lib.sweep(p, "book_red", [tip + Vector((-0.0105, 0, 0)), tip + Vector((-0.016, side * 0.0025, 0))], [0.0005, 0.0002], n=3)

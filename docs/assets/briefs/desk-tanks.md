@@ -31,7 +31,7 @@ The animals' sizes were not looked up beyond search listings. **A real keeper ne
 
 ## Parts
 
-Every tank: foot and rim of black plastic (14 mm high); glass, 4 mm inside them, drawn only at its edges and as two bands of light, because a whole see-through pane laid a gray film over the animal; a printed sheet on the back pane, black from behind; a bed of sand or soil, 3.4 to 4.6 cm deep, that fills the glass. Water shows at its edge only, as in the fish bowl. Terrariums have a wire lid; a lamp stands on the lid, or over the turtle on two rails across the rim.
+Every tank: foot and rim of black plastic (14 mm high); glass, 4 mm inside them, drawn only at its edges and as two bands of light, because a whole see-through pane laid a gray film over the animal; a printed sheet on the back pane, black from behind; a bed of sand or soil, 3.4 to 4.6 cm deep, that fills the glass. Water shows at its edge only, as in the fish bowl. Terrariums have a wire lid; a lamp stands on the lid, or over the turtle on two rails across the rim. Lamps and the filter have a cord over the back rim down to the desk; the betta and the unheated terrariums have no appliances.
 
 What moves (glTF node names; the pivot is the node's origin):
 
@@ -46,7 +46,7 @@ What moves (glTF node names; the pivot is the node's origin):
 | GD_SnakeTank_01 | `Head`, `Tongue` on it | looking, flicking the tongue |
 | GD_TarantulaTank_01 | `Body`, `FrontLegs` on it | settling, lifting the front legs |
 
-Budget: 2,200 triangles each. No rigs and no clips: a game moves the parts.
+Budget: 2,700 triangles each. No rigs and no clips: a game moves the parts.
 
 ## Missing from the family
 

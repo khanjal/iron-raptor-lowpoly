@@ -27,46 +27,46 @@
   },
   "LegFront_L": {
    "kind": "hinge",
-   "axis": "y",
+   "axis": "z",
    "pivot": [
     -0.026,
     0.002,
     0.1
    ],
-   "limit": 35,
+   "limit": 30,
    "rest": 0.0
   },
   "LegHind_L": {
    "kind": "hinge",
-   "axis": "y",
+   "axis": "z",
    "pivot": [
     -0.076,
     0.002,
     0.1
    ],
-   "limit": 35,
+   "limit": 30,
    "rest": 0.0
   },
   "LegFront_R": {
    "kind": "hinge",
-   "axis": "y",
+   "axis": "z",
    "pivot": [
     -0.026,
     -0.046,
     0.1
    ],
-   "limit": 35,
+   "limit": -30,
    "rest": 0.0
   },
   "LegHind_R": {
    "kind": "hinge",
-   "axis": "y",
+   "axis": "z",
    "pivot": [
     -0.076,
     -0.046,
     0.1
    ],
-   "limit": 35,
+   "limit": -30,
    "rest": 0.0
   }
  },

@@ -7,7 +7,7 @@ from tests.glbflicker import flicker
 from tests.test_flush_marks import MODELS, triangles
 from tools.catalog_tanks import ASSETS_TANKS, PAINTS_TANKS
 
-WIDE, TALL, DEEP, TRIANGLES = 0.41, 0.31, 0.21, 2200
+WIDE, TALL, DEEP, TRIANGLES = 0.41, 0.315, 0.21, 2700
 GLASS = 0.004                                            # metres from the rims to the glass
 MOVES = {
     "GD_Aquarium_01": {f"Fish{k}" for k in range(1, 6)},
