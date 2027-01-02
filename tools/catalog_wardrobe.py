@@ -28,7 +28,7 @@ ASSETS_WARDROBE = {
 
 def parts(swatch_names, body):
     """{part: its swatches} of a body's colour boxes: the main colour of every garment of a slot together, so that a box paints whichever is worn. The
-    garment the body starts in comes first: its colour is the one the box shows. The nails and the stubble go with the skin, in that order."""
+    garment the body starts in comes first: its colour is the one the box shows. The nails go with the skin."""
     listing = json.loads(LIST.read_text(encoding="utf-8"))
     named = {row["part"]: swatch_names[row["swatch"]] for row in listing["body"]["colors"]}
 
@@ -39,5 +39,4 @@ def parts(swatch_names, body):
         garments = sorted((g for g in listing["garments"] if g["slot"] == slot), key=lambda g: g["mesh"] not in worn)
         return tuple(dict.fromkeys(swatch_names[g["colors"][0]["swatch"]] for g in garments))
 
-    stubble = next(swatch_names[g["colors"][0]["swatch"]] for g in listing["garments"] if g["label"] == "Stubble")
-    return {"Top": mains("Top"), "Jacket": mains("Outer"), "Pants": mains("Bottom"), "Shoes": mains("Shoes"), "Skin": (named["Skin"], named["Nails"], stubble), "Hair": named["Hair"]}
+    return {"Top": mains("Top"), "Jacket": mains("Outer"), "Pants": mains("Bottom"), "Shoes": mains("Shoes"), "Skin": (named["Skin"], named["Nails"]), "Hair": named["Hair"]}

@@ -254,7 +254,7 @@ def mutton_chops(colour="hair_black"):
 
 @piece
 def short_sideburns(colour="hair_black"):
-    """A narrow strip in front of each ear, cut straight across at the middle of it."""
+    """A narrow strip in front of each ear, ending in a point at the middle of it."""
     def draw(f, head):
         whiskers(f, head, colour, .112, .006, closed=True)
 
