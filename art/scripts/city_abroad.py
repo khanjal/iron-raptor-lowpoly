@@ -769,7 +769,7 @@ def old_paris_house():
         side.wall(wall, 0.0, top)
     back.grid(wall, (0.0, top), cols, rows, 0.15, bars=CROSS)
     front.slab(trim, (0.0, 6.2), (top - 0.35, top), 0.2)
-    kit.gable_roof(p, "roof_red", (6.2, 10.0), top, 4.0, 0.25, "x", 0.16, wall, (0.0, 0.4), 0.0)
+    kit.gable_roof(p, "roof_red", (6.2, 10.0), top, 4.0, 0.25, "x", 0.16, wall, (0.0, 0.4), -0.02)
     kit.dormer(front, wall, 3.1, top + 0.55, (1.5, 1.7), 0.45, 2.2, "roof_red", trim, CROSS, 0.6)
     chimney_stack(p, wall, (2.35, -0.6, top), (3.05, 1.8, top + 6.0), 5)
     chimney_stack(p, wall, (-3.05, 0.4, top), (-2.4, 2.0, top + 5.4), 3)

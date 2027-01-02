@@ -10,11 +10,11 @@ The library already has buildings to walk through (houses, a diner, a school, a 
 
 - One mesh, origin on the ground in the middle of the footprint, front -Y, real metres. No inside, ground or trees.
 - **Every window pane is its own flat rectangle of two triangles, joined to nothing, in `curtain_dark`, which these models use for nothing else.** An engine finds the panes by that swatch and lights them after dark. Shop windows and the glass of doors are panes too. No curtains or lights are painted on.
-- **No windows on roofs**, and no pane lies over another. On `GB_LondonGlassTower_01` the front leans back by 7 degrees, so its panes do too, and those at its slanting edges are not quite rectangles.
+- **No windows on roofs**, and no pane lies over another. On `GB_LondonGlassTower_01` the front leans back by about 6 degrees, so its panes do too, and those at its slanting edges are not quite rectangles.
 - The main wall is one swatch (the table's "Main wall"; `WALLS` in the catalog), so copies in a row can be given other colors. The browser's paints do the same.
 - All sides are finished. A house that stands in a row has blank side walls where its neighbours join.
-- Triangles: up to 3,500 for a building seen from a distance; up to 5,000 for those a player stands across the street from (the main streets, the town, Las Vegas and the rounded Paris corner). Nothing round is under 10 cm apart from rails and wires.
-- Each is a *kind* of building, designed here. No landmark, real hotel, shop, company or sign. The only words are HOTEL, CASINO, SLOTS, MOTEL, CINEMA and a parking P; the Tokyo signs are bars and squares.
+- Triangles: up to 3,500 for a building seen from a distance; up to 5,000 for those a player stands across the street from (the main streets, the town, Las Vegas and the Paris corner with the café). Nothing round is under 10 cm apart from rails and wires.
+- Each is a *kind* of building, designed here. No landmark, real hotel, shop, company or sign. The only words are HOTEL, CASINO, SLOTS, MOTEL, CINEMA, a parking P and the H of a landing pad; the Tokyo signs are bars and squares.
 - Lamps, tubes and lit signs are the glowing swatches.
 
 ## What the real ones are like
@@ -41,14 +41,14 @@ Sizes and triangles are those of the built model, with stoops, balconies and sig
 
 | Id | What | Width x depth x height (m) | Triangles | Main wall | Parts |
 |---|---|---|---|---|---|
-| GB_Brownstone_01 | Brownstone rowhouse | 6.1 x 14.2 x 14.7 | 826 | fabric_brown | high stoop to the parlor floor, hooded windows, bracketed cornice, iron rails, blank party walls, roof hut and chimney |
+| GB_Brownstone_01 | Brownstone rowhouse | 6.1 x 14.2 x 14.7 | 828 | fabric_brown | high stoop to the parlor floor, hooded windows, bracketed cornice, iron rails, blank party walls, roof hut and chimney |
 | GB_Tenement_01 | Tenement with fire escape | 8.1 x 20.6 x 20.1 | 1,588 | brick | two shops under five floors, stone lintels, iron fire escape down the front, pressed-metal cornice |
 | GB_CastIronLoft_01 | Cast-iron loft | 15.1 x 25.1 x 29.7 | 1,830 | cream | five bays between iron columns on every floor, ledges, bracketed cornice, roof tank |
 | GB_PrewarApartments_01 | Prewar apartment house | 22.2 x 24.5 x 53.8 | 3,338 | fabric_brown | stone base, brick shaft, stone top, roof tank on its hut, entrance canopy |
 | GB_SteppedTower_01 | Stepped tower | 30.7 x 30.7 x 110.0 | 3,494 | wallpaper | upright piers, four setbacks, stone crown and spire |
 | GB_WhiteBrickFlats_01 | White-brick apartment house | 25.1 x 19.9 x 58.8 | 2,348 | porcelain | glazed white brick, rows of balconies with panel fronts, ground-floor lobby and canopy |
 | GB_GlassSlab_01 | Glass office slab | 30.5 x 25.5 x 121.0 | 3,092 | office_dark | open ground floor on columns round a glass lobby, mullions to the top, louvred plant floor |
-| GB_GlassFlats_01 | Glass apartment tower | 21.7 x 23.4 x 91.2 | 2,950 | paint_white | slab edge at every floor, balconies at the front corners, open frame round the roof |
+| GB_GlassFlats_01 | Glass apartment tower | 21.7 x 23.4 x 91.2 | 2,958 | paint_white | slab edge at every floor, balconies at the front corners, open frame round the roof |
 | GB_CornerBank_01 | Stone corner bank | 20.2 x 21.3 x 16.2 | 1,814 | stucco | giant columns on two streets, entablature, parapet, steps to bronze doors |
 | GB_ParkingGarage_01 | Parking garage | 30.5 x 21.5 x 15.6 | 892 | horn_cream | four open decks behind concrete rails, brick stair tower, height bar, bays painted on the roof |
 
@@ -70,7 +70,7 @@ Sizes and triangles are those of the built model, with stoops, balconies and sig
 | Id | What | Width x depth x height (m) | Triangles | Main wall | Parts |
 |---|---|---|---|---|---|
 | GB_HouseCapeFar_01 | Cape Cod house, distant | 11.8 x 9.6 x 9.0 | 892 | siding_grey | one storey, steep roof, two dormers, middle chimney |
-| GB_HouseColonialFar_01 | Colonial house, distant | 12.4 x 10.1 x 10.3 | 1,304 | siding_yellow | two storeys, five windows across, pedimented door, two chimneys |
+| GB_HouseColonialFar_01 | Colonial house, distant | 12.4 x 10.1 x 10.3 | 1,306 | siding_yellow | two storeys, five windows across, pedimented door, two chimneys |
 | GB_HouseFoursquareFar_01 | Foursquare house, distant | 10.4 x 13.0 x 9.9 | 1,314 | siding_green | hipped cube, dormer, porch across the front |
 | GB_HouseBungalowFar_01 | Bungalow, distant | 9.8 x 15.9 x 6.0 | 824 | siding_blue | low front gable, deep porch on brick piers, outside chimney |
 
@@ -98,7 +98,7 @@ Sizes and triangles are those of the built model, with stoops, balconies and sig
 | Id | What | Width x depth x height (m) | Triangles | Main wall | Parts |
 |---|---|---|---|---|---|
 | GB_CasinoCrescent_01 | Curved casino resort | 74.5 x 52.4 x 123.4 | 4,628 | label_white | curved tower in bands over a low casino, drive-up canopy with lamps |
-| GB_CasinoTriTower_01 | Three-winged casino hotel | 63.9 x 58.4 x 102.1 | 4,617 | wallpaper | three wings round a core, colonnade, gold crown with HOTEL |
+| GB_CasinoTriTower_01 | Three-winged casino hotel | 63.9 x 58.4 x 102.1 | 4,629 | wallpaper | three wings round a core, colonnade, gold crown with HOTEL |
 | GB_NeonCasino_01 | Downtown neon casino | 22.4 x 29.4 x 27.3 | 1,946 | flannel | neon tubes and rows of bulbs, bulb canopy, upright sign with a star |
 | GB_DesertMotel_01 | Desert motel with sign | 33.8 x 17.5 x 12.6 | 1,364 | tile_blue | open galleries of doors, slanting office roof, roadside sign with an arrow |
 | GB_WeddingChapel_01 | Roadside wedding chapel | 9.1 x 13.4 x 11.8 | 980 | label_white | steep roof, belfry with bell, heart and neon edge, picket fence |
@@ -111,7 +111,7 @@ Sizes and triangles are those of the built model, with stoops, balconies and sig
 | GB_PencilBuilding_01 | Pencil building with blade signs | 5.7 x 14.2 x 33.1 | 1,310 | office_grey | one room a floor, a lit sign a floor edge-on to the street, billboard, outside stair |
 | GB_TokyoArcade_01 | Station-front building of shops and restaurants | 14.1 x 17.8 x 35.3 | 1,632 | porcelain | panel signs, screen, glass stair hall, blade signs, outside stair, round tank |
 | GB_MansionFlats_01 | Tiled apartment block with long balconies | 19.1 x 14.8 x 35.4 | 1,376 | egg_brown | balcony at every floor with dividing walls, gallery and stair tower at the back |
-| GB_CornerKonbini_01 | Convenience store with flats above | 11.6 x 12.6 x 13.2 | 856 | siding_grey | lit striped fascia, balconies over it, pole sign, two vending machines |
+| GB_CornerKonbini_01 | Convenience store with flats above | 11.6 x 12.6 x 13.2 | 850 | siding_grey | lit striped fascia, balconies over it, pole sign, two vending machines |
 | GB_WoodenShophouse_01 | Wooden shophouse with tiled roof | 8.9 x 11.6 x 8.8 | 902 | fabric_brown | lattice fronts, cloth over the door, two tiled roofs, paper lantern |
 | GB_TokyoOffice_01 | Office tower with helipad | 28.1 x 22.6 x 99.2 | 2,214 | linen | bands of glass, dark lift strip, louvred plant floor, helipad with lamps |
 
@@ -121,7 +121,7 @@ Sizes and triangles are those of the built model, with stoops, balconies and sig
 |---|---|---|---|---|---|
 | GB_GeorgianTerrace_01 | Georgian terrace house | 6.5 x 12.7 x 16.8 | 882 | tan_uniform | white ground floor, tall first-floor windows with a balcony, parapet, party-wall chimney |
 | GB_StuccoTerrace_01 | White stucco terrace house | 7.5 x 15.8 x 20.1 | 1,438 | label_white | porch on two columns, balcony, framed windows, deep cornice, attic |
-| GB_VictorianTerrace_01 | Victorian terrace house | 5.9 x 11.6 x 11.2 | 524 | brick | stone-trimmed bay, slate roof between party walls, garden wall |
+| GB_VictorianTerrace_01 | Victorian terrace house | 5.4 x 11.6 x 11.2 | 524 | brick | stone-trimmed bay, slate roof between party walls, garden wall |
 | GB_CornerPub_01 | Corner pub | 11.7 x 12.6 x 16.1 | 2,261 | fabric_red | glazed green ground floor with pillars, hanging sign, flower baskets, corner turret |
 | GB_LondonMansionBlock_01 | Red-brick mansion block | 20.4 x 15.4 x 23.9 | 2,534 | flannel | two bays with gables, stone bands, balconies over the doorway, tiled roof |
 | GB_LondonGlassTower_01 | Leaning glass office tower | 30.7 x 26.5 x 142.0 | 2,442 | paint_white | front that leans back, steel crosses on the sides, plant top |
@@ -132,7 +132,7 @@ Sizes and triangles are those of the built model, with stoops, balconies and sig
 |---|---|---|---|---|---|
 | GB_HaussmannBlock_01 | Stone apartment house with zinc roof | 16.0 x 14.8 x 25.6 | 2,760 | stucco | shops and entresol, balconies on the second and fifth floors, slate and zinc roof with dormers, party walls with pots |
 | GB_HaussmannCorner_01 | Corner apartment house with dome and café | 19.5 x 19.5 x 29.7 | 4,755 | stucco | the same on two streets round a cut corner with a dome, café awning and tables |
-| GB_OldParisHouse_01 | Old plaster house with shutters | 6.7 x 11.2 x 21.6 | 822 | egg_white | wooden café front, shutters, tiled roof with one dormer, lamp on a bracket |
+| GB_OldParisHouse_01 | Old plaster house with shutters | 6.2 x 11.2 x 21.6 | 822 | egg_white | wooden café front, shutters, tiled roof with one dormer, lamp on a bracket |
 | GB_ParisModernFlats_01 | Round-cornered white flats | 16.5 x 13.8 x 24.8 | 3,400 | porcelain | rounded corners, ribbon windows, long balconies, set-back top floor |
 
 ## How a wall is made
