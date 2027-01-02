@@ -150012,6 +150012,305 @@
    ]
   },
   {
+   "id": "NT_BareTreeFar_01",
+   "name": "Bare tree, distant",
+   "type": "nature/trees/bare",
+   "tags": [
+    "background",
+    "bare",
+    "branches",
+    "brown",
+    "city",
+    "distant",
+    "gray",
+    "grey",
+    "leafless",
+    "lod",
+    "new",
+    "park",
+    "snowy",
+    "winter"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 566,
+   "size": [
+    7.452,
+    10.537,
+    5.198
+   ],
+   "glb": "models/NT_BareTreeFar_01.glb",
+   "thumb": "thumbs/NT_BareTreeFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Trunk and branches",
+     "swatch": 51,
+     "hex": "#5A4630"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown",
+     "hex": "#5A4630",
+     "swap": {}
+    },
+    {
+     "name": "Gray",
+     "hex": "#8B8578",
+     "swap": {
+      "51": "#8B8578"
+     }
+    },
+    {
+     "name": "Snowy",
+     "hex": "#EDEDE8",
+     "swap": {
+      "51": "#EDEDE8"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_CherryBlossomFar_01",
+   "name": "Cherry in blossom, distant",
+   "type": "nature/trees/cherry",
+   "tags": [
+    "autumn",
+    "background",
+    "blossom",
+    "cherry",
+    "city",
+    "distant",
+    "japan",
+    "lod",
+    "new",
+    "park",
+    "pink",
+    "sakura",
+    "spring",
+    "summer",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 468,
+   "size": [
+    10.27,
+    9.175,
+    10.067
+   ],
+   "glb": "models/NT_CherryBlossomFar_01.glb",
+   "thumb": "thumbs/NT_CherryBlossomFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Light leaves",
+     "swatch": 16,
+     "hex": "#EFB3AC"
+    },
+    {
+     "part": "Shaded leaves",
+     "swatch": 66,
+     "hex": "#D9A0A8"
+    },
+    {
+     "part": "Trunk and branches",
+     "swatch": 36,
+     "hex": "#4A3322"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Pink",
+     "hex": "#EFB3AC",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#EDEDE8",
+     "swap": {
+      "16": "#EDEDE8",
+      "66": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Summer",
+     "hex": "#5E8C4A",
+     "swap": {
+      "16": "#5E8C4A",
+      "66": "#4F7A32"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#E8922A",
+     "swap": {
+      "16": "#E8922A",
+      "66": "#C0643A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_GinkgoFar_01",
+   "name": "Ginkgo in autumn, distant",
+   "type": "nature/trees/ginkgo",
+   "tags": [
+    "autumn",
+    "avenue",
+    "background",
+    "city",
+    "distant",
+    "fall",
+    "ginkgo",
+    "japan",
+    "lod",
+    "new",
+    "park",
+    "summer",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 350,
+   "size": [
+    5.834,
+    14.0,
+    5.277
+   ],
+   "glb": "models/NT_GinkgoFar_01.glb",
+   "thumb": "thumbs/NT_GinkgoFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Light leaves",
+     "swatch": 111,
+     "hex": "#F0CE3C"
+    },
+    {
+     "part": "Shaded leaves",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Trunk and branches",
+     "swatch": 38,
+     "hex": "#8B8578"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Yellow",
+     "hex": "#F0CE3C",
+     "swap": {}
+    },
+    {
+     "name": "Summer",
+     "hex": "#5E8C4A",
+     "swap": {
+      "111": "#5E8C4A",
+      "42": "#4F7A32"
+     }
+    }
+   ]
+  },
+  {
+   "id": "NT_MapleAutumnFar_01",
+   "name": "Maple in autumn, distant",
+   "type": "nature/trees/maple",
+   "tags": [
+    "autumn",
+    "background",
+    "city",
+    "distant",
+    "fall",
+    "lod",
+    "maple",
+    "new",
+    "orange",
+    "park",
+    "red",
+    "summer",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 306,
+   "size": [
+    7.66,
+    10.4,
+    8.07
+   ],
+   "glb": "models/NT_MapleAutumnFar_01.glb",
+   "thumb": "thumbs/NT_MapleAutumnFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Light leaves",
+     "swatch": 100,
+     "hex": "#E8922A"
+    },
+    {
+     "part": "Leaves",
+     "swatch": 124,
+     "hex": "#D9702A"
+    },
+    {
+     "part": "Shaded leaves",
+     "swatch": 79,
+     "hex": "#C0643A"
+    },
+    {
+     "part": "Trunk and branches",
+     "swatch": 51,
+     "hex": "#5A4630"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Orange",
+     "hex": "#E8922A",
+     "swap": {}
+    },
+    {
+     "name": "Yellow",
+     "hex": "#F0CE3C",
+     "swap": {
+      "100": "#F0CE3C",
+      "124": "#E0B83A",
+      "79": "#D9A441"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#C0392B",
+     "swap": {
+      "100": "#C0392B",
+      "124": "#B8443B",
+      "79": "#9A3A38"
+     }
+    },
+    {
+     "name": "Summer",
+     "hex": "#5E8C4A",
+     "swap": {
+      "100": "#5E8C4A",
+      "79": "#4F7A32",
+      "124": "#3F7A3A"
+     }
+    }
+   ]
+  },
+  {
    "id": "FM_TreeOak_01",
    "name": "Oak tree",
    "type": "nature/trees/oak",
@@ -150212,6 +150511,77 @@
    ]
   },
   {
+   "id": "NT_PoplarFar_01",
+   "name": "Poplar, distant",
+   "type": "nature/trees/poplar",
+   "tags": [
+    "autumn",
+    "avenue",
+    "background",
+    "city",
+    "distant",
+    "green",
+    "lod",
+    "narrow",
+    "new",
+    "park",
+    "poplar",
+    "river",
+    "tall"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 186,
+   "size": [
+    3.758,
+    18.0,
+    3.258
+   ],
+   "glb": "models/NT_PoplarFar_01.glb",
+   "thumb": "thumbs/NT_PoplarFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Leaves",
+     "swatch": 78,
+     "hex": "#3F7A3A"
+    },
+    {
+     "part": "Light leaves",
+     "swatch": 8,
+     "hex": "#5E8C4A"
+    },
+    {
+     "part": "Shaded leaves",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    },
+    {
+     "part": "Trunk and branches",
+     "swatch": 51,
+     "hex": "#5A4630"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#3F7A3A",
+     "swap": {}
+    },
+    {
+     "name": "Autumn",
+     "hex": "#E0B83A",
+     "swap": {
+      "78": "#E0B83A",
+      "8": "#F0CE3C",
+      "50": "#D9A441"
+     }
+    }
+   ]
+  },
+  {
    "id": "NT_ConiferFar_01",
    "name": "Spruce, distant",
    "type": "nature/trees/spruce",
@@ -150404,6 +150774,78 @@
      "part": "Trunk",
      "swatch": 51,
      "hex": "#5A4630"
+    }
+   ]
+  },
+  {
+   "id": "NT_WillowFar_01",
+   "name": "Weeping willow, distant",
+   "type": "nature/trees/willow",
+   "tags": [
+    "autumn",
+    "background",
+    "city",
+    "distant",
+    "green",
+    "lod",
+    "new",
+    "park",
+    "spring",
+    "water",
+    "weeping",
+    "willow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 802,
+   "size": [
+    12.293,
+    11.6,
+    12.484
+   ],
+   "glb": "models/NT_WillowFar_01.glb",
+   "thumb": "thumbs/NT_WillowFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Light leaves",
+     "swatch": 49,
+     "hex": "#8DB752"
+    },
+    {
+     "part": "Shaded leaves",
+     "swatch": 48,
+     "hex": "#6E9A3E"
+    },
+    {
+     "part": "Trunk and branches",
+     "swatch": 51,
+     "hex": "#5A4630"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#8DB752",
+     "swap": {}
+    },
+    {
+     "name": "Spring",
+     "hex": "#B5C24A",
+     "swap": {
+      "49": "#B5C24A",
+      "48": "#8FBF3A"
+     }
+    },
+    {
+     "name": "Autumn",
+     "hex": "#E0B83A",
+     "swap": {
+      "49": "#E0B83A",
+      "48": "#D9A441"
+     }
     }
    ]
   },
@@ -239507,6 +239949,552 @@
    ]
   },
   {
+   "id": "GR_CameraCraneFar_01",
+   "name": "Camera crane on a track, distant",
+   "type": "street/events/film-set",
+   "tags": [
+    "background",
+    "blue",
+    "city",
+    "crew",
+    "dark",
+    "distant",
+    "dolly",
+    "event",
+    "film",
+    "jib",
+    "lod",
+    "movie",
+    "new",
+    "rails",
+    "set",
+    "shoot",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 296,
+   "size": [
+    4.4,
+    3.05,
+    5.4
+   ],
+   "glb": "models/GR_CameraCraneFar_01.glb",
+   "thumb": "thumbs/GR_CameraCraneFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Cart and pivot",
+     "swatch": 3,
+     "hex": "#4A525A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Dark",
+     "hex": "#4A525A",
+     "swap": {}
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "3": "#E0B83A"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "3": "#2F5F8F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_CrewTentFar_01",
+   "name": "Crew tent with screens, distant",
+   "type": "street/events/film-set",
+   "tags": [
+    "background",
+    "black",
+    "blue",
+    "canopy",
+    "chairs",
+    "city",
+    "crew",
+    "distant",
+    "event",
+    "film",
+    "lod",
+    "monitors",
+    "movie",
+    "new",
+    "red",
+    "set",
+    "shoot",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 396,
+   "size": [
+    3.0,
+    3.2,
+    3.0
+   ],
+   "glb": "models/GR_CrewTentFar_01.glb",
+   "thumb": "thumbs/GR_CrewTentFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Canopy",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "40": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#C0392B",
+     "swap": {
+      "40": "#C0392B"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "40": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_FilmLightFar_01",
+   "name": "Film lamp on a stand, distant",
+   "type": "street/events/film-set",
+   "tags": [
+    "background",
+    "blue",
+    "city",
+    "crew",
+    "distant",
+    "event",
+    "film",
+    "light",
+    "lod",
+    "movie",
+    "new",
+    "red",
+    "set",
+    "shoot",
+    "spotlight",
+    "tan"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 268,
+   "size": [
+    1.792,
+    4.966,
+    1.979
+   ],
+   "glb": "models/GR_FilmLightFar_01.glb",
+   "thumb": "thumbs/GR_FilmLightFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Sandbags",
+     "swatch": 57,
+     "hex": "#C9A43A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Tan",
+     "hex": "#C9A43A",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "57": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#C0392B",
+     "swap": {
+      "57": "#C0392B"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_FilmScreenFar_01",
+   "name": "Film sun screen, distant",
+   "type": "street/events/film-set",
+   "tags": [
+    "background",
+    "blue",
+    "city",
+    "cloth",
+    "crew",
+    "diffusion",
+    "distant",
+    "event",
+    "film",
+    "frame",
+    "lod",
+    "movie",
+    "new",
+    "red",
+    "set",
+    "shoot",
+    "tan"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 228,
+   "size": [
+    5.832,
+    4.738,
+    1.818
+   ],
+   "glb": "models/GR_FilmScreenFar_01.glb",
+   "thumb": "thumbs/GR_FilmScreenFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Sandbags",
+     "swatch": 57,
+     "hex": "#C9A43A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Tan",
+     "hex": "#C9A43A",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "57": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#C0392B",
+     "swap": {
+      "57": "#C0392B"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_ParadeWhaleFar_01",
+   "name": "Giant whale balloon, distant",
+   "type": "street/events/parade-balloon",
+   "tags": [
+    "animal",
+    "background",
+    "blue",
+    "city",
+    "distant",
+    "event",
+    "gray",
+    "green",
+    "grey",
+    "helium",
+    "holiday",
+    "inflatable",
+    "lod",
+    "new",
+    "parade",
+    "pink",
+    "procession"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 626,
+   "size": [
+    10.1,
+    12.85,
+    15.5
+   ],
+   "glb": "models/GR_ParadeWhaleFar_01.glb",
+   "thumb": "thumbs/GR_ParadeWhaleFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Back and fins",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "40": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#EFB3AC",
+     "swap": {
+      "40": "#EFB3AC"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "40": "#3F7D3A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_RaceArchFar_01",
+   "name": "Inflatable race arch, distant",
+   "type": "street/events/race-arch",
+   "tags": [
+    "background",
+    "blue",
+    "city",
+    "distant",
+    "event",
+    "finish",
+    "green",
+    "inflatable",
+    "lod",
+    "marathon",
+    "new",
+    "red",
+    "run",
+    "start",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 220,
+   "size": [
+    11.0,
+    4.927,
+    1.81
+   ],
+   "glb": "models/GR_RaceArchFar_01.glb",
+   "thumb": "thumbs/GR_RaceArchFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Tube",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#C0392B",
+     "swap": {
+      "40": "#C0392B"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "40": "#E0B83A"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "40": "#3F7D3A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_StreetStageFar_01",
+   "name": "Small festival stage, distant",
+   "type": "street/events/stage",
+   "tags": [
+    "background",
+    "band",
+    "black",
+    "blue",
+    "city",
+    "concert",
+    "distant",
+    "drums",
+    "event",
+    "festival",
+    "lod",
+    "music",
+    "new",
+    "party",
+    "red",
+    "speakers",
+    "street",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 648,
+   "size": [
+    9.0,
+    5.85,
+    7.77
+   ],
+   "glb": "models/GR_StreetStageFar_01.glb",
+   "thumb": "thumbs/GR_StreetStageFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Roof",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "6": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#C0392B",
+     "swap": {
+      "6": "#C0392B"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "6": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_FestivalLightsFar_01",
+   "name": "Lights and flags over a street, distant",
+   "type": "street/events/street-lights",
+   "tags": [
+    "background",
+    "bulbs",
+    "bunting",
+    "city",
+    "distant",
+    "event",
+    "festival",
+    "four-colors",
+    "lod",
+    "new",
+    "orange",
+    "party",
+    "pennants",
+    "street",
+    "string",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 496,
+   "size": [
+    15.2,
+    6.4,
+    0.8
+   ],
+   "glb": "models/GR_FestivalLightsFar_01.glb",
+   "thumb": "thumbs/GR_FestivalLightsFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "First flags",
+     "swatch": 13,
+     "hex": "#B8443B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Four colors",
+     "hex": "#B8443B",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "13": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Orange",
+     "hex": "#E8922A",
+     "swap": {
+      "13": "#E8922A"
+     }
+    }
+   ]
+  },
+  {
    "id": "GR_Fence_ChainLink_01",
    "name": "Chain link fence",
    "type": "street/fences/chain-link",
@@ -242926,6 +243914,873 @@
      "hex": "#3F7D3A",
      "swap": {
       "42": "#3F7D3A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_BandstandFar_01",
+   "name": "Bandstand, distant",
+   "type": "street/park/bandstand",
+   "tags": [
+    "background",
+    "bandstand",
+    "blue-roof",
+    "city",
+    "distant",
+    "gazebo",
+    "gray-roof",
+    "green-roof",
+    "grey-roof",
+    "lod",
+    "music",
+    "new",
+    "park",
+    "pavilion",
+    "red-roof"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1056,
+   "size": [
+    8.315,
+    7.8,
+    9.409
+   ],
+   "glb": "models/GR_BandstandFar_01.glb",
+   "thumb": "thumbs/GR_BandstandFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Roof",
+     "swatch": 91,
+     "hex": "#3F5F46"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green roof",
+     "hex": "#3F5F46",
+     "swap": {}
+    },
+    {
+     "name": "Red roof",
+     "hex": "#8A3A2E",
+     "swap": {
+      "91": "#8A3A2E"
+     }
+    },
+    {
+     "name": "Blue roof",
+     "hex": "#2F5F8F",
+     "swap": {
+      "91": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Gray roof",
+     "hex": "#5B5F66",
+     "swap": {
+      "91": "#5B5F66"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_BoatLandingFar_01",
+   "name": "Boat landing, distant",
+   "type": "street/park/boat-landing",
+   "tags": [
+    "background",
+    "brown",
+    "city",
+    "dark",
+    "distant",
+    "dock",
+    "gray",
+    "grey",
+    "jetty",
+    "lake",
+    "lod",
+    "new",
+    "park",
+    "pier",
+    "wood"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 532,
+   "size": [
+    10.0,
+    2.11,
+    10.1
+   ],
+   "glb": "models/GR_BoatLandingFar_01.glb",
+   "thumb": "thumbs/GR_BoatLandingFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Woodwork",
+     "swatch": 95,
+     "hex": "#C98A4B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown",
+     "hex": "#C98A4B",
+     "swap": {}
+    },
+    {
+     "name": "Gray",
+     "hex": "#8B8578",
+     "swap": {
+      "95": "#8B8578"
+     }
+    },
+    {
+     "name": "Dark",
+     "hex": "#4A3322",
+     "swap": {
+      "95": "#4A3322"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_CarouselFar_01",
+   "name": "Carousel, distant",
+   "type": "street/park/carousel",
+   "tags": [
+    "background",
+    "blue",
+    "carousel",
+    "city",
+    "distant",
+    "fair",
+    "green",
+    "horses",
+    "lod",
+    "merry-go-round",
+    "new",
+    "park",
+    "red",
+    "ride",
+    "teal",
+    "turning"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1620,
+   "size": [
+    11.12,
+    7.9,
+    11.12
+   ],
+   "glb": "models/GR_CarouselFar_01.glb",
+   "thumb": "thumbs/GR_CarouselFar_01.png",
+   "parts": {
+    "Platform": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Platform",
+     "short": "Platform",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GR_CarouselFar_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Roof and trim",
+     "swatch": 13,
+     "hex": "#B8443B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "13": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "13": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "13": "#5FA5A0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_BasketballCourtFar_01",
+   "name": "Basketball court, distant",
+   "type": "street/park/court",
+   "tags": [
+    "background",
+    "basketball",
+    "blue",
+    "city",
+    "distant",
+    "fence",
+    "gray",
+    "green",
+    "grey",
+    "hoop",
+    "lod",
+    "new",
+    "park",
+    "sports"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1716,
+   "size": [
+    17.2,
+    4.0,
+    30.2
+   ],
+   "glb": "models/GR_BasketballCourtFar_01.glb",
+   "thumb": "thumbs/GR_BasketballCourtFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Court",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "40": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#5C6066",
+     "swap": {
+      "40": "#5C6066"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_TennisCourtFar_01",
+   "name": "Tennis court, distant",
+   "type": "street/park/court",
+   "tags": [
+    "background",
+    "blue",
+    "city",
+    "distant",
+    "fence",
+    "green",
+    "lod",
+    "net",
+    "new",
+    "park",
+    "red-clay",
+    "sports",
+    "tennis"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1136,
+   "size": [
+    18.2,
+    3.64,
+    36.4
+   ],
+   "glb": "models/GR_TennisCourtFar_01.glb",
+   "thumb": "thumbs/GR_TennisCourtFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Court",
+     "swatch": 39,
+     "hex": "#3F7D3A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "39": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Red clay",
+     "hex": "#C0643A",
+     "swap": {
+      "39": "#C0643A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_DogRunFar_01",
+   "name": "Dog run, distant",
+   "type": "street/park/dog-run",
+   "tags": [
+    "agility",
+    "background",
+    "city",
+    "distant",
+    "dog",
+    "fence",
+    "gray-ground",
+    "green-ground",
+    "grey-ground",
+    "lod",
+    "new",
+    "park",
+    "pet",
+    "tunnel",
+    "wood-chips"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1220,
+   "size": [
+    18.2,
+    1.58,
+    12.2
+   ],
+   "glb": "models/GR_DogRunFar_01.glb",
+   "thumb": "thumbs/GR_DogRunFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Ground",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Wood chips",
+     "hex": "#C49A5E",
+     "swap": {}
+    },
+    {
+     "name": "Green ground",
+     "hex": "#3F7D3A",
+     "swap": {
+      "35": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Gray ground",
+     "hex": "#B8BBBE",
+     "swap": {
+      "35": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_ParkFountainFar_01",
+   "name": "Park fountain, distant",
+   "type": "street/park/fountain",
+   "tags": [
+    "background",
+    "city",
+    "dark",
+    "distant",
+    "fountain",
+    "gray",
+    "grey",
+    "jets",
+    "light-stone",
+    "lod",
+    "new",
+    "park",
+    "plaza",
+    "stone",
+    "water"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 964,
+   "size": [
+    8.0,
+    4.05,
+    8.0
+   ],
+   "glb": "models/GR_ParkFountainFar_01.glb",
+   "thumb": "thumbs/GR_ParkFountainFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Basin and bowls",
+     "swatch": 93,
+     "hex": "#D9CDB5"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Light stone",
+     "hex": "#D9CDB5",
+     "swap": {}
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "93": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Dark",
+     "hex": "#5C6066",
+     "swap": {
+      "93": "#5C6066"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_ParkGateFar_01",
+   "name": "Park gate, distant",
+   "type": "street/park/gate",
+   "tags": [
+    "background",
+    "black",
+    "city",
+    "dark-gray",
+    "dark-grey",
+    "distant",
+    "entrance",
+    "gate",
+    "green",
+    "iron",
+    "lod",
+    "new",
+    "park",
+    "railing",
+    "stone"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 652,
+   "size": [
+    12.4,
+    3.86,
+    3.132
+   ],
+   "glb": "models/GR_ParkGateFar_01.glb",
+   "thumb": "thumbs/GR_ParkGateFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Gate and railing",
+     "swatch": 52,
+     "hex": "#2F5A3A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#2F5A3A",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "52": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Dark gray",
+     "hex": "#4A525A",
+     "swap": {
+      "52": "#4A525A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_PlayCornerFar_01",
+   "name": "Play corner for small children, distant",
+   "type": "street/park/playground",
+   "tags": [
+    "background",
+    "blue-ground",
+    "children",
+    "city",
+    "distant",
+    "green-ground",
+    "lod",
+    "new",
+    "park",
+    "play",
+    "playground",
+    "rider",
+    "roundabout",
+    "sandbox",
+    "seesaw",
+    "spring",
+    "wood-chips"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 514,
+   "size": [
+    9.2,
+    1.09,
+    7.8
+   ],
+   "glb": "models/GR_PlayCornerFar_01.glb",
+   "thumb": "thumbs/GR_PlayCornerFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Ground",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Wood chips",
+     "hex": "#C49A5E",
+     "swap": {}
+    },
+    {
+     "name": "Blue ground",
+     "hex": "#56708F",
+     "swap": {
+      "35": "#56708F"
+     }
+    },
+    {
+     "name": "Green ground",
+     "hex": "#3F7D3A",
+     "swap": {
+      "35": "#3F7D3A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_PlayTowerFar_01",
+   "name": "Climbing tower with slide, distant",
+   "type": "street/park/playground",
+   "tags": [
+    "background",
+    "blue-ground",
+    "bridge",
+    "children",
+    "city",
+    "climbing",
+    "distant",
+    "green-ground",
+    "lod",
+    "new",
+    "park",
+    "play",
+    "playground",
+    "red-ground",
+    "sand",
+    "slide"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 708,
+   "size": [
+    10.8,
+    4.1,
+    10.4
+   ],
+   "glb": "models/GR_PlayTowerFar_01.glb",
+   "thumb": "thumbs/GR_PlayTowerFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Mat",
+     "swatch": 63,
+     "hex": "#56708F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue ground",
+     "hex": "#56708F",
+     "swap": {}
+    },
+    {
+     "name": "Green ground",
+     "hex": "#3F7D3A",
+     "swap": {
+      "63": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Red ground",
+     "hex": "#8A3A2E",
+     "swap": {
+      "63": "#8A3A2E"
+     }
+    },
+    {
+     "name": "Sand",
+     "hex": "#C49A5E",
+     "swap": {
+      "63": "#C49A5E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_SwingSetFar_01",
+   "name": "Four swings, distant",
+   "type": "street/park/playground",
+   "tags": [
+    "background",
+    "blue-ground",
+    "children",
+    "city",
+    "distant",
+    "green-ground",
+    "lod",
+    "new",
+    "park",
+    "play",
+    "playground",
+    "red-ground",
+    "sand",
+    "swing"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 332,
+   "size": [
+    8.0,
+    2.507,
+    8.8
+   ],
+   "glb": "models/GR_SwingSetFar_01.glb",
+   "thumb": "thumbs/GR_SwingSetFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Mat",
+     "swatch": 63,
+     "hex": "#56708F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue ground",
+     "hex": "#56708F",
+     "swap": {}
+    },
+    {
+     "name": "Green ground",
+     "hex": "#3F7D3A",
+     "swap": {
+      "63": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Red ground",
+     "hex": "#8A3A2E",
+     "swap": {
+      "63": "#8A3A2E"
+     }
+    },
+    {
+     "name": "Sand",
+     "hex": "#C49A5E",
+     "swap": {
+      "63": "#C49A5E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_BoatPondFar_01",
+   "name": "Pond with model boats, distant",
+   "type": "street/park/pond",
+   "tags": [
+    "background",
+    "brick",
+    "city",
+    "distant",
+    "gray",
+    "grey",
+    "light-stone",
+    "lod",
+    "model",
+    "new",
+    "park",
+    "pond",
+    "sailboat",
+    "toy",
+    "water"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 692,
+   "size": [
+    22.96,
+    1.76,
+    13.28
+   ],
+   "glb": "models/GR_BoatPondFar_01.glb",
+   "thumb": "thumbs/GR_BoatPondFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Edge",
+     "swatch": 93,
+     "hex": "#D9CDB5"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Light stone",
+     "hex": "#D9CDB5",
+     "swap": {}
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "93": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Brick",
+     "hex": "#A8553F",
+     "swap": {
+      "93": "#A8553F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_ChessTablesFar_01",
+   "name": "Chess tables, distant",
+   "type": "street/park/table",
+   "tags": [
+    "background",
+    "board",
+    "chess",
+    "city",
+    "dark",
+    "distant",
+    "game",
+    "gray",
+    "grey",
+    "light-stone",
+    "lod",
+    "new",
+    "park",
+    "stone",
+    "stools"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 948,
+   "size": [
+    5.2,
+    0.77,
+    2.8
+   ],
+   "glb": "models/GR_ChessTablesFar_01.glb",
+   "thumb": "thumbs/GR_ChessTablesFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Tables and stools",
+     "swatch": 93,
+     "hex": "#D9CDB5"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Light stone",
+     "hex": "#D9CDB5",
+     "swap": {}
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "93": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Dark",
+     "hex": "#5C6066",
+     "swap": {
+      "93": "#5C6066"
      }
     }
    ]
@@ -257497,6 +259352,80 @@
    ]
   },
   {
+   "id": "GV_FilmTruckFar_01",
+   "name": "Film crew truck, open, distant",
+   "type": "vehicles/road/box-truck",
+   "tags": [
+    "background",
+    "black",
+    "blue",
+    "cases",
+    "city",
+    "crew",
+    "distant",
+    "equipment",
+    "event",
+    "film",
+    "gray",
+    "grey",
+    "lod",
+    "movie",
+    "new",
+    "set",
+    "shoot",
+    "tail-lift",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 640,
+   "size": [
+    2.48,
+    3.38,
+    9.06
+   ],
+   "glb": "models/GV_FilmTruckFar_01.glb",
+   "thumb": "thumbs/GV_FilmTruckFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Cab and box",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {}
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "6": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "6": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "6": "#2F5F8F"
+     }
+    }
+   ]
+  },
+  {
    "id": "GV_Bus_NeonFar_01",
    "name": "Ground bus, neon future, distant",
    "type": "vehicles/road/city-bus",
@@ -266690,6 +268619,76 @@
    ],
    "aliases": [
     "GV_Motorcycle_Red_01"
+   ]
+  },
+  {
+   "id": "GV_ParadeFloatFar_01",
+   "name": "Parade float with flowers, distant",
+   "type": "vehicles/road/parade-float",
+   "tags": [
+    "background",
+    "blue",
+    "city",
+    "distant",
+    "event",
+    "garland",
+    "green",
+    "holiday",
+    "lod",
+    "new",
+    "parade",
+    "pink",
+    "procession",
+    "sun",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 652,
+   "size": [
+    3.289,
+    4.273,
+    9.36
+   ],
+   "glb": "models/GV_ParadeFloatFar_01.glb",
+   "thumb": "thumbs/GV_ParadeFloatFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Skirt and a step",
+     "swatch": 16,
+     "hex": "#EFB3AC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Pink",
+     "hex": "#EFB3AC",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "16": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "16": "#3F7D3A"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "16": "#F2F2EE"
+     }
+    }
    ]
   },
   {
@@ -281774,6 +283773,77 @@
    ]
   },
   {
+   "id": "GV_FireworksBargeFar_01",
+   "name": "Fireworks barge, distant",
+   "type": "vehicles/water/barge",
+   "tags": [
+    "background",
+    "black",
+    "blue",
+    "boat",
+    "celebration",
+    "city",
+    "distant",
+    "event",
+    "fireworks",
+    "green",
+    "lod",
+    "mortar",
+    "new",
+    "red",
+    "river",
+    "show"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 674,
+   "size": [
+    10.0,
+    6.64,
+    36.0
+   ],
+   "glb": "models/GV_FireworksBargeFar_01.glb",
+   "thumb": "thumbs/GV_FireworksBargeFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Hull",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "40": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "40": "#3F7D3A"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#8E2F2A",
+     "swap": {
+      "40": "#8E2F2A"
+     }
+    }
+   ]
+  },
+  {
    "id": "GV_SandBarge_FiftiesFar_01",
    "name": "Sand barge, 1950s, distant",
    "type": "vehicles/water/barge",
@@ -282728,6 +284798,76 @@
      "hex": "#8E2F2A",
      "swap": {
       "40": "#8E2F2A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_RowboatFar_01",
+   "name": "Rowing boat, distant",
+   "type": "vehicles/water/rowboat",
+   "tags": [
+    "background",
+    "blue",
+    "boat",
+    "city",
+    "distant",
+    "green",
+    "hire",
+    "lake",
+    "lod",
+    "new",
+    "oars",
+    "park",
+    "red",
+    "row",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 204,
+   "size": [
+    1.36,
+    0.56,
+    4.25
+   ],
+   "glb": "models/GV_RowboatFar_01.glb",
+   "thumb": "thumbs/GV_RowboatFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Hull",
+     "swatch": 40,
+     "hex": "#2F5F8F"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "40": "#B8443B"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7D3A",
+     "swap": {
+      "40": "#3F7D3A"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "40": "#F2F2EE"
      }
     }
    ]

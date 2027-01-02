@@ -132,6 +132,8 @@ Then go through the themes below.
 - **A tray or shelf reaches both ledges**, bearing on each runner by at least 5 mm (`tests/test_school.py`, `Fits`).
 - **A box is given from its low corner to its high corner.** With one pair swapped its faces look inwards, which no viewer that draws both sides shows (`test_nothing_is_inside_out`, for boxes that share no corner with another, `tests/test_commons_room.py`).
 - **A curtain closes what it hangs in front of.** One panel that slides only moves the gap: use several behind each other, and add up their travel (`test_the_curtains_close_the_doorway`, same file).
+- **A shared bench stands on what is under it, and faces something.** A helper that builds from the ground up puts a bench inside a deck or a raised plate, and its back to the water: give it the height it stands at and the side its back is on (`tests/test_park.py`, `test_benches_stand_up_and_face_what_there_is_to_see`).
+- **What is open can close.** The leaves of an open gate are together as long as the opening, and a tail lift reaches the sill (`test_the_park_gate_can_close`, same file; `test_the_tail_lift_meets_the_truck`, `tests/test_street_events.py`).
 - **A handle meets its cup at both ends**: on a flared cup the lower end starts from a smaller radius (`tests/test_desk_gear.py`).
 - **A spring or coil shows** its loops, clear of what it hangs beside, and tapers into both ends.
 - **A size is measured from vertices, and an FBX is read back.** A turned mesh's own box reaches past the mesh (17 sizes were up to 11 cm too big), and Blender's FBX exporter displaces a part hung on another part (`tests/test_model_sizes.py`; `tests/test_fbx_export.py`, needs `bpy`).
