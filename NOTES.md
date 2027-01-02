@@ -1163,6 +1163,10 @@ Four bodies, `GP_Wardrobe_Man_01`, `_Woman_01`, `_ManBroad_01` and `_WomanBroad_
 
 7 new models that go in a person's hand (`art/scripts/carried.py`, group `carried`, `tools/catalog_carried.py`, brief `docs/assets/briefs/carried.md`); the site goes to 2,107. Made for an office game where people walk in with something. The open and the furled umbrella are two models a game swaps, not one that folds. `tests/test_carried.py` holds the floor, that every part touches the rest, that nothing flickers, the materials and that there is something to hold at the height the brief gives. Not checked: not opened in a game engine other than three.js.
 
+## Service vehicles (2027-01-02)
+
+15 vehicles that pass now and then, and a far version of each: fire, police, ambulance, school bus, ice cream, food, towing, sweeping and concrete, for the 1950s, today and a neon future (`art/scripts/service_fifties.py`, `service_today.py`, `service_neon.py` on `service_kit.py` and `traffic_kit.py`, listed in `tools/catalog_traffic.py`, brief `docs/assets/briefs/service-vehicles.md`); the site goes to 2,429. Held by `tests/test_traffic.py`, with a higher budget because a street shows one at a time. **Not done:** only the wheels move. **Not checked:** in a game engine other than three.js, on a phone.
+
 ## More street traffic (2027-01-02)
 
 28 new vehicles and a far version of each (`art/scripts/traffic_fifties.py`, `traffic_today.py`, `traffic_neon.py` on `traffic_kit.py`, `tools/catalog_traffic.py`, brief `docs/assets/briefs/street-traffic.md`); the site goes to 2,388. Asked for by the owner for an office game's street, where the traffic looked copied. Panes are in a swatch of their own, so the game can draw people behind them. `tests/test_traffic.py` holds budgets, one piece each, wheels and pods that turn clear, the panes, and the far ones against the near ones. **Not checked:** in a game engine other than three.js, on a phone.

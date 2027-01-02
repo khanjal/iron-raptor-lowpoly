@@ -163,17 +163,26 @@ def _clip(bm, faces, at, way):
 def picture(p, ground, colour, outline, sides=SIDES):
     """Paint an outline on the side walls: what of the color `ground` lies in it becomes `colour`, in the surface itself. outline = the corners
     (y, z) of a convex shape, in order."""
-    middle = Vector((0, sum(y for y, _ in outline) / len(outline), sum(z for _, z in outline) / len(outline)))
-    base, mark = p._bm(ground), p._bm(colour)
     for s in sides:
-        base.normal_update()
-        faces = [f for f in base.faces if f.normal.x * s > 0.5]
-        for (y0, z0), (y1, z1) in zip(outline, [*outline[1:], outline[0]]):
-            at, way = Vector((0, y0, z0)), Vector((0, z0 - z1, y1 - y0))
-            faces = _clip(base, faces, at, way if (middle - at).dot(way) > 0 else -way)
-        for f in faces:
-            mark.faces.new([mark.verts.new(v.co) for v in f.verts]).normal_update()
-        bmesh.ops.delete(base, geom=faces, context="FACES")
+        _paint(p, ground, colour, [Vector((0, y, z)) for y, z in outline], Vector((s, 0, 0)))
+
+
+def picture_back(p, ground, colour, outline):
+    """The same on the rear wall; outline = corners (x, z)."""
+    _paint(p, ground, colour, [Vector((x, 0, z)) for x, z in outline], Vector((0, 1, 0)))
+
+
+def _paint(p, ground, colour, corners, facing):
+    middle = sum(corners, Vector()) / len(corners)
+    base, mark = p._bm(ground), p._bm(colour)
+    base.normal_update()
+    faces = [f for f in base.faces if f.normal.dot(facing) > 0.5]
+    for at, to in zip(corners, [*corners[1:], corners[0]]):
+        way = (to - at).cross(facing)
+        faces = _clip(base, faces, at, way if (middle - at).dot(way) > 0 else -way)
+    for f in faces:
+        mark.faces.new([mark.verts.new(v.co) for v in f.verts]).normal_update()
+    bmesh.ops.delete(base, geom=faces, context="FACES")
 
 
 def strip(y0, y1, z0, z1):
@@ -287,4 +296,4 @@ def frame_rails(p, y0, y1, z, colour=STEEL, half=0.42):
 
 
 __all__ = ["AMBER", "BLACK", "CHROME", "DARK", "END", "GLASS", "LAMP", "PILLAR", "PLAIN", "REAR", "SCREEN", "SIDES", "STEEL", "TYRE", "WHITE", "WINDOW", "Plan",
-           "block", "frame_rails", "half_at", "lib", "pair", "panes", "picture", "rod", "strip", "sweep", "vehicle"]
+           "block", "frame_rails", "half_at", "lib", "pair", "panes", "picture", "picture_back", "rod", "strip", "sweep", "vehicle"]

@@ -15,9 +15,11 @@ from tests import test_nature as nature
 from tests.test_camping import height_at
 from tests.test_flush_marks import patches, triangles
 from tools import catalog_school, paints
+from tools.catalog_traffic import ASSETS_TRAFFIC
 
 MODELS = nature.ROOT / "site" / "models"
-SCHOOL = nature.assets("school/") + nature.assets("vehicles/road/school-bus")
+# the buses of street traffic are held by test_traffic
+SCHOOL = nature.assets("school/") + [a for a in nature.assets("vehicles/road/school-bus") if a["id"] not in ASSETS_TRAFFIC]
 
 # width, depth, height in metres, from the brief (or its real-numbers table); None where it gives no number
 SIZES = {
