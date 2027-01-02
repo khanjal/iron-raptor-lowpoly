@@ -65,10 +65,11 @@ def _playful(name, type_, tags):
     return _row(name, type_, f"playful fun toy joke {tags}")
 
 
+TOY = "decor/desk/toy"
 PLAYFUL = {
-    "GD_RubberChicken_01": _playful("Rubber chicken", "decor/desk/toy", "desk chicken yellow gag prank"),
-    "GD_RubberChicken_02": _playful("Rubber chicken, held up", "decor/desk/toy", "carry hand chicken yellow gag prank"),
-    "GD_FoamFinger_01": _playful("Foam finger", "decor/desk/toy", "carry hand fan sport number one cheer"),
+    "GD_RubberChicken_01": _playful("Rubber chicken", TOY, "desk chicken yellow gag prank"),
+    "GD_RubberChicken_02": _playful("Rubber chicken, held up", TOY, "carry hand chicken yellow gag prank"),
+    "GD_FoamFinger_01": _playful("Foam finger", TOY, "carry hand fan sport number one cheer"),
     "GO_Boombox_01": _playful("Boombox", "decor/electronics/radio", "desk carry music stereo cassette radio 1980s"),
     "GO_Megaphone_01": _playful("Megaphone", "decor/electronics/megaphone", "desk carry loud speaker coach"),
     "FD_BubbleTea_01": _playful("Bubble tea", "food/drinks/tea", "carry drink milk tea pearls straw cup"),
@@ -77,18 +78,18 @@ PLAYFUL = {
     "GD_GiantPencil_01": _playful("Giant pencil", "decor/clutter/giant-pencil", "carry hand big huge yellow eraser"),
     "GD_StarWand_01": _playful("Star wand", "decor/clutter/wand", "carry hand magic fairy star ribbon"),
     "GD_FeatherDuster_01": _playful("Feather duster", "decor/clutter/duster", "carry hand cleaning feathers pink"),
-    "GD_MagicHat_01": _playful("Rabbit in a top hat", "decor/desk/toy", "desk magic magician rabbit hat wand show"),
+    "GD_MagicHat_01": _playful("Rabbit in a top hat", TOY, "desk magic magician rabbit hat wand show"),
     "GD_DiscoBall_01": _playful("Disco ball on a stand", "decor/desk/disco-ball", "desk party mirror ball dance lights"),
     "GD_ChessSet_01": _playful("Chess game", "decor/desk/board-game", "desk chess board game pieces"),
     "GD_CrystalBall_01": _playful("Crystal ball", "decor/desk/crystal-ball", "desk fortune teller magic glass future"),
-    "GD_AnswerBall_01": _playful("Answer ball", "decor/desk/toy", "desk fortune question answer ball black"),
+    "GD_AnswerBall_01": _playful("Answer ball", TOY, "desk fortune question answer ball black"),
     "GD_MusicBox_01": _playful("Music box with a dancer", "decor/desk/music-box", "desk music ballerina dancer mirror pink"),
-    "GD_DeskHoop_01": _playful("Desk basketball hoop", "decor/desk/toy", "desk basketball hoop net sport ball"),
-    "GD_DominoLine_01": _playful("Line of dominoes", "decor/desk/toy", "desk dominoes game row colorful"),
-    "GD_FidgetSpinner_01": _playful("Fidget spinner", "decor/desk/toy", "desk spin spinner fidget blue"),
+    "GD_DeskHoop_01": _playful("Desk basketball hoop", TOY, "desk basketball hoop net sport ball"),
+    "GD_DominoLine_01": _playful("Line of dominoes", TOY, "desk dominoes game row colorful"),
+    "GD_FidgetSpinner_01": _playful("Fidget spinner", TOY, "desk spin spinner fidget blue"),
     "GD_AntFarm_01": _playful("Ant farm", "decor/desk/ant-farm", "desk ants insects tunnels sand science"),
-    "GD_MarbleRun_01": _playful("Marble run", "decor/desk/toy", "desk marbles track wooden balls"),
-    "GD_DeskCatapult_01": _playful("Desk catapult", "decor/desk/toy", "desk catapult wooden paper ball throw"),
+    "GD_MarbleRun_01": _playful("Marble run", TOY, "desk marbles track wooden balls"),
+    "GD_DeskCatapult_01": _playful("Desk catapult", TOY, "desk catapult wooden paper ball throw"),
 }
 ASSETS_THINGS = {**FIFTIES, **FUTURE, **PLAYFUL}
 BUILD_THINGS = {"desk_fifties": {"script": "desk_fifties.py", "ids": list(FIFTIES)}, "desk_future": {"script": "desk_future.py", "ids": list(FUTURE)},

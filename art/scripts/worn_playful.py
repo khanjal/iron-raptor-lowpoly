@@ -35,6 +35,21 @@ def crown(p, rows, paint, lining, top):
 
 # ---- hats ----------------------------------------------------------------------------------------------------------------------------
 
+def skull(p):
+    """The badge on the pirate's hat: a skull over two crossed bones, a padded piece sewn on."""
+    y = -.172 - .18 * .062 - .004
+    for a, b in (((-.036, .034), (.036, .078)), ((.036, .034), (-.036, .078))):
+        lib.rod(p, WHITE, (a[0], y + .004, a[1]), (b[0], y - .003, b[1]), .0055, n=6)
+        for x, z in (a, b):
+            for off in (-.006, .006):
+                hol.ball(p, WHITE, (x + off * .7, y + (.003 if z < .05 else -.003), z + off * (-1 if x * (z - .05) > 0 else 1)), .0072, n=6)
+    lib.prism(p, WHITE, [(-.018, .052), (.018, .052), (.026, .066), (.024, .086), (.012, .096), (-.012, .096), (-.024, .086), (-.026, .066)], y - .012, y + .004, plane="y")
+    lib.prism(p, WHITE, [(-.012, .042), (.012, .042), (.013, .054), (-.013, .054)], y - .010, y + .004, plane="y")
+    for side in (1, -1):
+        worn.mark(p, BLACK, [(side * .0105 + u, .072 + v) for u, v in lib.oval(6, .0068, .0072)], worn.front(y - .012))
+    worn.mark(p, BLACK, [(-.004, .057), (.004, .057), (0, .064)], worn.front(y - .012))
+
+
 @piece("PirateHat")
 def pirate_hat():
     """A captain's hat: the brim turned up at the front and the back, edged in gold, with a skull and bones in front."""
@@ -48,17 +63,7 @@ def pirate_hat():
             bend = (abs(x) / .222) ** 2
             return Vector((-side * x, side * (.172 + .18 * max(z, 0) * (1 - bend) - .165 * bend - y), z))
         worn.bordered(p, outline, worn.shrunk(outline, .90), GOLD, BLACK, place, thick=.008)
-    y = -.172 - .18 * .062 - .004
-    for a, b in (((-.036, .034), (.036, .078)), ((.036, .034), (-.036, .078))):
-        lib.rod(p, WHITE, (a[0], y + .004, a[1]), (b[0], y - .003, b[1]), .0055, n=6)
-        for x, z in (a, b):
-            for off in (-.006, .006):
-                hol.ball(p, WHITE, (x + off * .7, y + (.003 if z < .05 else -.003), z + off * (-1 if (x > 0) == (z > .05) else 1)), .0072, n=6)
-    lib.prism(p, WHITE, [(-.018, .052), (.018, .052), (.026, .066), (.024, .086), (.012, .096), (-.012, .096), (-.024, .086), (-.026, .066)], y - .012, y + .004, plane="y")
-    lib.prism(p, WHITE, [(-.012, .042), (.012, .042), (.013, .054), (-.013, .054)], y - .010, y + .004, plane="y")
-    for side in (1, -1):
-        worn.mark(p, BLACK, [(side * .0105 + u, .072 + v) for u, v in lib.oval(6, .0068, .0072)], worn.front(y - .012))
-    worn.mark(p, BLACK, [(-.004, .057), (.004, .057), (0, .064)], worn.front(y - .012))
+    skull(p)
     return p
 
 
@@ -94,8 +99,8 @@ def frog_hat():
         lib.lathe(p, WHITE, [(-.092, .030), (-.1005, .027)], centre=(side * .070, .146), axis="y", n=12)
         lib.lathe(p, BLACK, [(-.100, .0155), (-.1030, .0135)], centre=(side * .068, .146), axis="y", n=10)
         low, high = ([Vector(q) for q in worn.ring(1.07, z)] for z in (.010, .050))
-        k = min(range(16), key=lambda j: abs(low[j].x + low[(j + 1) % 16].x - side * .156) + (low[j].y > 0))
-        spot(p, PINK, (low[k], low[(k + 1) % 16], high[(k + 1) % 16], high[k]), .015)
+        k = 1 if side > 0 else 14                          # the places of the ring that hold the cheeks
+        spot(p, PINK, (low[k], low[k + 1], high[k + 1], high[k]), .015)
     lib.sweep(p, LEAF, [(.058 * u, -.1700 + .010 * abs(u) ** 2.5, .046 - .020 * cos(pi * u / 2)) for u in (-1, -.66, -.33, 0, .33, .66, 1)], .0042, n=5)
     return p
 
@@ -142,7 +147,7 @@ def cake_hat():
 def jester_cap():
     """A fool's cap in two colours: three horns that bend over, a bell on each."""
     p = Prop("GW_JesterCap_01")
-    crown(p, ((1.05, -.012), (1.07, .022), (1.06, .050), (.90, .095), (.62, .120)), lambda i, j: GOLD if i == 0 else (VIOLET if j < 8 else GREEN), MAROON, (0, 0, .128))
+    crown(p, ((1.05, -.012), (1.07, .022), (1.06, .050), (.90, .095), (.62, .120)), lambda i, j: (VIOLET, GREEN)[j // 8] if i else GOLD, MAROON, (0, 0, .128))
     left = [(.130, 0, .070), (.154, 0, .086), (.184, -.003, .126), (.222, -.006, .122), (.238, -.008, .050)]
     for path, tone in ((left, VIOLET), (worn.mirror(left), GREEN), ([(0, .010, .110), (0, .020, .170), (0, .086, .214), (0, .150, .186), (0, .164, .146)], BERRY)):
         lib.sweep(p, tone, path, [.044, .046, .034, .022, .006], n=8)

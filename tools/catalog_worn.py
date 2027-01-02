@@ -234,6 +234,8 @@ _fifties("wrist", "GW_CharmBracelet_01", "Charm bracelet", "bracelet", "bracelet
 
 # ---- the neon future (art/scripts/worn_future.py) --------------------------------------------------------------------------------------
 
+CYAN_LIGHT = "Cyan light"
+
 
 def _future(point, aid, label, kind, extra, base, parts, presets):
     _worn(point, aid, label, kind, f"future futuristic neon cyberpunk glow {extra}", base, parts, presets, build="worn_future")
@@ -242,10 +244,10 @@ def _future(point, aid, label, kind, extra, base, parts, presets):
 BLACK, HOT, LIT, WARM, DARK = "black", "glow_red", "glow_white", "glow_warm", "metal_dark"
 BOTH = "Cyan and violet"
 SLATE, CYAN, VIOLET, AMBER, WHITE = "alien_dark", "glow_cyan", "glow_violet", "glow_amber", "enamel_white"
-_future("face", "GW_GlowVisor_01", "Light visor", "visor", "visor glasses wraparound robot cyan", "Cyan light", {"Light": CYAN, "Visor": SLATE},
+_future("face", "GW_GlowVisor_01", "Light visor", "visor", "visor glasses wraparound robot cyan", CYAN_LIGHT, {"Light": CYAN, "Visor": SLATE},
         (("Red light", (HOT, BLACK)), ("Violet light", (VIOLET, WHITE))))
 _future("face", "GW_GlassesLightRim_01", "Light-rim glasses", "glasses", "glasses spectacles rims light violet", "Violet light", {"Rims": VIOLET, "Arms": SLATE},
-        (("Cyan light", (CYAN, WHITE)), ("Amber light", (AMBER, BLACK))))
+        ((CYAN_LIGHT, (CYAN, WHITE)), ("Amber light", (AMBER, BLACK))))
 _future("ears", "GW_AntennaFins_01", "Antenna ear fins", "ear-fins", "antenna fins android robot headband white cyan", "White and cyan", {"Shell": WHITE, "Light": CYAN, "Headband": SLATE},
         (("Black and violet", ("rubber", VIOLET, BLACK)), ("Red and amber", ("cloth_red", AMBER, DARK))))
 _future("neck", "GW_NeonCollar_01", "Neon collar", "collar", "collar high stiff cyan violet", BOTH, {"Collar": SLATE, "Lower light": CYAN, "Upper light": VIOLET},
@@ -287,7 +289,7 @@ _playful("hat", "GW_JesterCap_01", "Jester's cap", "jester-cap", "jester fool jo
 _playful("top", "GW_UnicornHorn_01", "Unicorn headband", "headband", "unicorn horn ears flowers headband cream gold", "Cream and gold", {"Horn": CREAM, "Spiral": GOLD, "Headband": "fabric_pink", "Outer flowers": PURPLE, "Inner flowers": "lemon"},
          (("Silver", (PALE, STEEL, "tile_blue", "label_blue", PINK)), ("Night", (BLACK, CYAN, PURPLE, VIOLET, PINK))))
 _playful("top", "GW_DevilHorns_01", "Devil horns", "headband", "devil horns headband red", "Red", {"Horns": BERRY, "Headband": BLACK}, (("Black", (BLACK, MAROON)), ("Glowing", (HOT, BLACK))))
-_playful("top", "GW_Halo_01", "Halo", "headband", "halo angel ring light headband", "Warm light", {"Ring": WARM, "Headband": PALE, "Wire": STEEL}, (("White light", (LIT, PALE, STEEL)), ("Cyan light", (CYAN, SLATE, DARK))))
+_playful("top", "GW_Halo_01", "Halo", "headband", "halo angel ring light headband", "Warm light", {"Ring": WARM, "Headband": PALE, "Wire": STEEL}, (("White light", (LIT, PALE, STEEL)), (CYAN_LIGHT, (CYAN, SLATE, DARK))))
 _playful("top", "GW_StarBoppers_01", "Star boppers", "headband", "stars springs antenna headband yellow", "Yellow", {"Stars": YELLOW, "Star edges": "golden", "Headband": PURPLE, "Springs": STEEL},
          (("Pink", ("fabric_pink", PINK, BLACK, STEEL)), ("Green", (GREEN, "plant_green", BLACK, STEEL))))
 _playful("top", "GW_BigBow_01", "Big hair bow", "hair-bow", "bow ribbon hair satin red", "Red", {"Bow": BERRY, "Knot and tails": MAROON}, (("Pink", ("fabric_pink", "pink")), ("Black", (BLACK, "grey_suit")), ("Blue", ("tile_blue", "label_blue"))))
