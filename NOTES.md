@@ -1279,15 +1279,15 @@ The clocks' hands are paint and do not run. **Not checked:** FBX, another engine
 
 ## The gym and the game room of an office (2027-01-02)
 
-Eight models for the shared rooms of an office (`art/scripts/commons_room.py`, `tools/catalog_commons.py`, brief `docs/assets/briefs/commons-room.md`); the site goes to 2,432. A game moves the parts: the bike's crank with its pedals and flywheel, the marks on the treadmill's belt, which slide by their own distance and start again, and the bats and balls of the two tables. **Not checked:** on a phone, or in a game engine other than three.js.
+Ten models for the shared rooms of an office (`art/scripts/commons_room.py`, `tools/catalog_commons.py`, brief `docs/assets/briefs/commons-room.md`); the site goes to 2,494. A game moves the parts: the bike's crank with its pedals and flywheel, the marks on the treadmill's belt, which slide by their own distance and start again, and the bats and balls of the two tables. Each of the 32 men of the chess table is a part of its own, with the name of who it is (`WhiteKing`, `BlackPawn3`). **Not checked:** on a phone, or in a game engine other than three.js.
 
 ## Small animals in tanks (2027-01-02)
 
 Eight tanks that stand on a desk (`art/scripts/desk_tanks.py`, `tools/catalog_tanks.py`, brief `docs/assets/briefs/desk-tanks.md`); the site goes to 2,440. Asked for by the game Next Cube Over, whose players want an animal at their desk. The animals are not rigged: a fish, a head or a pair of legs is a part with its origin where it turns, and the game moves it, so a desk costs a few small meshes. The hinges and slides in the manifest are for trying them in the browser. The glass is drawn at its edges only: whole panes, 40% opaque, turned every animal gray. The animals are the size of young ones, because real adults of several of these outgrow the tank; the brief says which. **Not checked:** the animals' sizes beyond general knowledge, and the tanks in another engine.
 ## A neon future: 15 things and 10 to wear (2027-01-02)
 
-The second set in `catalog_things.py`, for the office game's floors in the style of a neon future: `desk_future.py` (brief `docs/assets/briefs/future-things.md`) and `worn_future.py` (brief `worn.md`, "The neon future"). The site goes to 2,517. A globe, two koi and a bonsai hang in the air on purpose (`LIGHT` and `FLOATS` in `tests/test_things.py`), as does the drone by the shoulder. **Not checked:** FBX, another engine, the spinning parts and the robot's head moving in an engine.
+The second set in `catalog_things.py`, for the office game's floors in the style of a neon future: `desk_future.py` (brief `docs/assets/briefs/future-things.md`) and `worn_future.py` (brief `worn.md`, "The neon future"). The site goes to 2,519. A globe, two koi and a bonsai hang in the air on purpose (`LIGHT` and `FLOATS` in `tests/test_things.py`), as does the drone by the shoulder. **Not checked:** FBX, another engine, the spinning parts and the robot's head moving in an engine.
 
-## Playful: 23 things and 19 to wear (2027-01-02)
+## Playful: 22 things and 19 to wear (2027-01-02)
 
-The third set in `catalog_things.py`: `desk_playful.py` (brief `docs/assets/briefs/playful-things.md`) and `worn_playful.py` (brief `worn.md`, "Costumes and jokes"). The site goes to 2,559. The chicken and the ukulele are two models each, one for the desk and one for a hand. **Not checked:** FBX, another engine, the moving parts in an engine.
+The third set in `catalog_things.py`: `desk_playful.py` (brief `docs/assets/briefs/playful-things.md`) and `worn_playful.py` (brief `worn.md`, "Costumes and jokes"). The site goes to 2,560. The chicken and the ukulele are two models each, one for the desk and one for a hand. **Not checked:** FBX, another engine, the moving parts in an engine.

@@ -20,7 +20,7 @@ MATERIALS = {"GlobalPalette", "GlobalPaletteGlass"}
 MARKS = {"GO_Typewriter_01": ("black",), "GO_AddingMachine_01": ("enamel_white",), "GD_AlarmClock_01": ("black",), "GO_Blotter_01": ("navy",),
          "GD_Record_01": ("fabric_mustard", "cloth_red", "navy"), "GD_TapeRecorder_01": ("office_grey",), "GD_SunburstClock_01": ("black",), "GH_CoffeePot_01": ("cloth_red",),
          "GD_SpacePorthole_01": ("terracotta", "cream", "fabric_grey"), "FD_NoodleBowl_01": ("pink",), "FD_GlowDrink_01": ("cream",),
-         "GD_FoamFinger_01": ("paint_white",), "GD_Ukulele_01": ("linen",), "GD_Ukulele_02": ("linen",), "GD_AntFarm_01": ("teddy",), "GD_DominoLine_01": ("cream", "black"), "GD_DeskHoop_01": ("berry_red",), "GD_ChessSet_01": ("leather_brown",)}
+         "GD_FoamFinger_01": ("paint_white",), "GD_Ukulele_01": ("linen",), "GD_Ukulele_02": ("linen",), "GD_DominoLine_01": ("cream", "black"), "GD_DeskHoop_01": ("berry_red",), "GD_ChessSet_01": ("leather_brown",)}
 NUMBERS = {name: number for number, (name, _) in enumerate(paints.palette_entries())}
 
 

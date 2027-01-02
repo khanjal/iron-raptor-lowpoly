@@ -1,6 +1,6 @@
 """Toys and jokes for a desk or a hand (docs/assets/briefs/playful-things.md, with each one's parts and sizes): a rubber chicken, a foam finger, a boombox, a
 megaphone, bubble tea, a ukulele, a giant pencil, a star wand, a magician's hat, a feather duster, a disco ball, a chess set, a crystal ball, an answer ball,
-a desk basketball hoop, a music box, a line of dominoes, a fidget spinner, an ant farm, a marble run and a desk catapult.
+a desk basketball hoop, a music box, a line of dominoes, a fidget spinner, a marble run and a desk catapult.
 
 Run through tools/build_site_assets.py, group "desk_playful". The user sits at -Y and the front of each faces -Y.
 """
@@ -420,33 +420,6 @@ def fidget_spinner():
             lathe(p, BLUE, [(.003, .0080), (.003, .0145), (.012, .0145), (.012, .0080)], centre=(at.x, at.y), n=12, wrap=True)
             lathe(p, STEEL, [(.0026, .0082), (.0124, .0082)], centre=(at.x, at.y), n=12)
             lathe(p, BLACK, [(.0020, .0035), (.0128, .0035)], centre=(at.x, at.y), n=8)
-    return p
-
-
-@piece("AntFarm")
-def ant_farm():
-    """Ants between two panes: sand with tunnels and rooms in it, a green hill on top and a few ants on the way."""
-    p = Prop("GD_AntFarm_01")
-    for x in (-.090, .090):
-        block(p, GREEN, (x - .022, -.045, 0), (x + .022, .045, .012), cut=.004)
-    outer, inner = chamfered(0, .116, .140, .106, .006), chamfered(0, .116, .128, .094, .004)
-    lib.frame(p, GREEN, outer, inner, -.014, .014, plane="y")
-    sand = [(-.129, .0215), (.129, .0215), (.129, .158), (.080, .164), (.030, .176), (-.030, .168), (-.080, .160), (-.129, .162)]
-    prism(p, "straw", sand, -.0070, .0070, plane="y")
-    tunnels = []
-    for path in ([(-.060, .160), (-.066, .130), (-.040, .100), (-.060, .066)], [(-.066, .130), (-.096, .110)], [(-.040, .100), (.020, .092), (.060, .112)], [(.020, .092), (.030, .056), (.076, .046)]):
-        tunnels += worn.stroke(path, .0100)
-    tunnels += [[(x + u, z + v) for u, v in lib.oval(10, w, h)] for x, z, w, h in ((-.062, .056, .026, .013), (.080, .116, .026, .014), (.086, .044, .024, .012), (-.096, .110, .018, .010))]
-    for view in ((0, -1, 0), (0, 1, 0)):
-        paint(p, "straw", [("teddy", [(x * -view[1], z) for x, z in outline]) for outline in tunnels], view=view)
-    for x, z, turn in ((-.050, .112, 2.2), (.000, .0945, .1), (.026, .070, 1.3), (.084, .114, .3), (-.066, .056, 3.0), (.020, .1785, .1), (.094, .042, 2.9)):
-        way = Vector((cos(turn), 0, sin(turn)))
-        for off, size in ((-.0078, .0050), (0, .0036), (.0068, .0042)):
-            hol.ball(p, BLACK, Vector((x, -.0062, z)) + way * off, size, n=5)
-    blob(p, "plant_green", (.096, 0, .164), (.026, .0068, .012), n=8, rings=2)
-    sweep(p, "plant_green", [(-.100, 0, .158), (-.098, 0, .180), (-.106, 0, .196)], [.0025, .0020, .0008], n=4)
-    block(p, GLASS, (-.129, -.0125, .021), (.129, -.0110, .211))
-    block(p, GLASS, (-.129, .0110, .021), (.129, .0125, .211))
     return p
 
 

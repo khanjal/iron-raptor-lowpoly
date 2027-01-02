@@ -87,7 +87,6 @@ PLAYFUL = {
     "GD_DeskHoop_01": _playful("Desk basketball hoop", TOY, "desk basketball hoop net sport ball"),
     "GD_DominoLine_01": _playful("Line of dominoes", TOY, "desk dominoes game row colorful"),
     "GD_FidgetSpinner_01": _playful("Fidget spinner", TOY, "desk spin spinner fidget blue"),
-    "GD_AntFarm_01": _playful("Ant farm", "decor/desk/ant-farm", "desk ants insects tunnels sand science"),
     "GD_MarbleRun_01": _playful("Marble run", TOY, "desk marbles track wooden balls"),
     "GD_DeskCatapult_01": _playful("Desk catapult", TOY, "desk catapult wooden paper ball throw"),
 }
@@ -157,7 +156,6 @@ PAINTS_THINGS = {
     "GD_DeskHoop_01": _paint("White and red", {"Board": PALE, "Lines": BERRY, "Foot": BLACK}, Blue=(BLUE, PALE, DARK), Black_and_gold=(BLACK, BRASS, WALNUT)),
     "GD_DominoLine_01": _paint("Five colors", {"First": BERRY, "Second": PALE, "Third": BLUE, "Fourth": YELLOW, "Fifth": APPLE}, Black_and_white=(BLACK, PALE, BLACK, PALE, BLACK), Dark=("book_red", PALE, NAVY, "golden", "pine")),
     "GD_FidgetSpinner_01": _paint("Blue", {"Arms": BLUE, "Bearings": STEEL}, Red=(BERRY, BLACK), Black=(BLACK, BRASS), Glowing=(CYAN, DARK)),
-    "GD_AntFarm_01": _paint("Green", {"Frame": APPLE, "Ground": "straw", "Tunnels": "teddy"}, Blue=(BLUE, PALE, "tile_blue"), Walnut=(WALNUT, "dough", "dead_wood")),
     "GD_MarbleRun_01": _paint("Bright", {"Top track": BERRY, "Middle track": YELLOW, "Bottom track": BLUE, "Posts": OAK}, Plain=("dough", "dough", "dough", WALNUT), Dark=(PURPLE, BLUE, "tile_blue", BLACK)),
     "GD_DeskCatapult_01": _paint("Oak", {"Frame": OAK, "Arm and wheels": WALNUT}, Walnut=(WALNUT, OAK), Red=(BERRY, BLACK)),
 }

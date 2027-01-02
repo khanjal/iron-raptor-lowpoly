@@ -16,6 +16,8 @@ _ROWS = (
     ("GH_PingPong_01", "Table tennis table", "appliances/service/table-tennis", f"{_GAME} ping-pong table-tennis net bat paddle ball"),
     ("GH_PoolTable_01", "Pool table", "appliances/service/pool-table", f"{_GAME} pool billiards balls cue cloth pockets"),
     ("GH_CueRack_01", "Rack of cues", "appliances/service/cue-rack", f"{_GAME} pool billiards cue rack wall triangle"),
+    ("GH_ChessTable_01", "Chess table", "appliances/service/chess-table", f"{_GAME} chess board men king queen knight"),
+    ("GH_PhotoBooth_01", "Photo booth", "appliances/service/photo-booth", "indoor office lobby photo booth pictures camera curtain bench portrait"),
 )
 
 BUILD_COMMONS = {"commons_room": {"script": "commons_room.py", "ids": [row[0] for row in _ROWS]}}
@@ -27,6 +29,7 @@ def _machine(**more):
     return {"base": "Blue", "parts": {"Color": "truck_blue", "Frame": "metal_dark", **more}, "presets": _RED}
 
 
+_WALLS = "Walls and bench"                       # of the photo booth
 PAINTS_COMMONS = {
     "GS_DeskBike_01": _machine(Board="laminate"),
     "GS_DeskTreadmill_01": _machine(Board="laminate"),
@@ -36,5 +39,9 @@ PAINTS_COMMONS = {
     "GH_PoolTable_01": {"base": "Green cloth", "parts": {"Cloth": "tractor_green", "Rails and legs": "wood_dark"},
                         "presets": {"Teal cloth": {"set": {"Cloth": "trailer_teal"}}, "Gray cloth": {"set": {"Cloth": "metal_dark"}}}},
     "GH_CueRack_01": {"base": "Dark wood", "parts": {"Board": "wood_dark"}, "presets": {"Light wood": {"set": {"Board": "wood_light"}}}},
+    "GH_ChessTable_01": {"base": "Dark wood", "parts": {"Table and dark squares": "wood_dark", "Light squares": "wood_light", "Men at the front": "horn_cream", "Men at the back": "black"},
+                         "presets": {"Red men": {"set": {"Men at the back": "barn_red"}}}},
+    "GH_PhotoBooth_01": {"base": "Teal", "parts": {_WALLS: "trailer_teal", "Cloth and sign": "cloth_red"},
+                         "presets": {"Yellow": {"set": {_WALLS: "paint_yellow"}}, "Gray": {"set": {_WALLS: "metal_galv"}}}},
     "GH_PingPong_01": {"base": "Blue", "parts": {"Top": "truck_blue", "Frame": "metal_dark"}, "presets": {"Green": {"set": {"Top": "pine"}}}},
 }

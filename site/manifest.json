@@ -14368,6 +14368,655 @@
    ]
   },
   {
+   "id": "GH_ChessTable_01",
+   "name": "Chess table",
+   "type": "appliances/service/chess-table",
+   "tags": [
+    "board",
+    "break-room",
+    "chess",
+    "dark-wood",
+    "game",
+    "game-room",
+    "indoor",
+    "king",
+    "knight",
+    "men",
+    "new",
+    "office",
+    "queen",
+    "red-men",
+    "table"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 4440,
+   "size": [
+    0.76,
+    0.85,
+    0.76
+   ],
+   "glb": "models/GH_ChessTable_01.glb",
+   "thumb": "thumbs/GH_ChessTable_01.png",
+   "parts": {
+    "WhiteRook1": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.1925,
+      0.75,
+      0.1925
+     ],
+     "limit": 0.1,
+     "rest": 0.0,
+     "label": "White rook 1",
+     "short": "White rook 1",
+     "group": "Other"
+    },
+    "WhitePawn1": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.1925,
+      0.75,
+      0.1375
+     ],
+     "limit": 0.1,
+     "rest": 0.0,
+     "label": "White pawn 1",
+     "short": "White pawn 1",
+     "group": "Other"
+    },
+    "WhiteKnight1": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.1375,
+      0.75,
+      0.1925
+     ],
+     "limit": 0.1,
+     "rest": 0.0,
+     "label": "White knight 1",
+     "short": "White knight 1",
+     "group": "Other"
+    },
+    "WhitePawn2": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.1375,
+      0.75,
+      0.1375
+     ],
+     "limit": 0.1,
+     "rest": 0.0,
+     "label": "White pawn 2",
+     "short": "White pawn 2",
+     "group": "Other"
+    },
+    "WhiteBishop1": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.0825,
+      0.75,
+      0.1925
+     ],
+     "limit": 0.1,
+     "rest": 0.0,
+     "label": "White bishop 1",
+     "short": "White bishop 1",
+     "group": "Other"
+    },
+    "WhitePawn3": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.0825,
+      0.75,
+      0.1375
+     ],
+     "limit": 0.1,
+     "rest": 0.0,
+     "label": "White pawn 3",
+     "short": "White pawn 3",
+     "group": "Other"
+    },
+    "WhiteQueen": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.0275,
+      0.75,
+      0.1925
+     ],
+     "limit": 0.1,
+     "rest": 0.0,
+     "label": "White queen",
+     "short": "White queen",
+     "group": "Other"
+    },
+    "WhitePawn4": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.0275,
+      0.75,
+      0.1375
+     ],
+     "limit": 0.1,
+     "rest": 0.0,
+     "label": "White pawn 4",
+     "short": "White pawn 4",
+     "group": "Other"
+    },
+    "WhiteKing": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0275,
+      0.75,
+      0.1925
+     ],
+     "limit": 0.1,
+     "rest": 0.0,
+     "label": "White king",
+     "short": "White king",
+     "group": "Other"
+    },
+    "WhitePawn5": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0275,
+      0.75,
+      0.1375
+     ],
+     "limit": 0.1,
+     "rest": 0.0,
+     "label": "White pawn 5",
+     "short": "White pawn 5",
+     "group": "Other"
+    },
+    "WhiteBishop2": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0825,
+      0.75,
+      0.1925
+     ],
+     "limit": 0.1,
+     "rest": 0.0,
+     "label": "White bishop 2",
+     "short": "White bishop 2",
+     "group": "Other"
+    },
+    "WhitePawn6": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0825,
+      0.75,
+      0.1375
+     ],
+     "limit": 0.1,
+     "rest": 0.0,
+     "label": "White pawn 6",
+     "short": "White pawn 6",
+     "group": "Other"
+    },
+    "WhiteKnight2": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.1375,
+      0.75,
+      0.1925
+     ],
+     "limit": 0.1,
+     "rest": 0.0,
+     "label": "White knight 2",
+     "short": "White knight 2",
+     "group": "Other"
+    },
+    "WhitePawn7": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.1375,
+      0.75,
+      0.1375
+     ],
+     "limit": 0.1,
+     "rest": 0.0,
+     "label": "White pawn 7",
+     "short": "White pawn 7",
+     "group": "Other"
+    },
+    "WhiteRook2": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.1925,
+      0.75,
+      0.1925
+     ],
+     "limit": 0.1,
+     "rest": 0.0,
+     "label": "White rook 2",
+     "short": "White rook 2",
+     "group": "Other"
+    },
+    "WhitePawn8": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.1925,
+      0.75,
+      0.1375
+     ],
+     "limit": 0.1,
+     "rest": 0.0,
+     "label": "White pawn 8",
+     "short": "White pawn 8",
+     "group": "Other"
+    },
+    "BlackRook1": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.1925,
+      0.75,
+      -0.1925
+     ],
+     "limit": 0.1,
+     "rest": 0.0,
+     "label": "Black rook 1",
+     "short": "Black rook 1",
+     "group": "Other"
+    },
+    "BlackPawn1": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.1925,
+      0.75,
+      -0.1375
+     ],
+     "limit": 0.1,
+     "rest": 0.0,
+     "label": "Black pawn 1",
+     "short": "Black pawn 1",
+     "group": "Other"
+    },
+    "BlackKnight1": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.1375,
+      0.75,
+      -0.1925
+     ],
+     "limit": 0.1,
+     "rest": 0.0,
+     "label": "Black knight 1",
+     "short": "Black knight 1",
+     "group": "Other"
+    },
+    "BlackPawn2": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.1375,
+      0.75,
+      -0.1375
+     ],
+     "limit": 0.1,
+     "rest": 0.0,
+     "label": "Black pawn 2",
+     "short": "Black pawn 2",
+     "group": "Other"
+    },
+    "BlackBishop1": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.0825,
+      0.75,
+      -0.1925
+     ],
+     "limit": 0.1,
+     "rest": 0.0,
+     "label": "Black bishop 1",
+     "short": "Black bishop 1",
+     "group": "Other"
+    },
+    "BlackPawn3": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.0825,
+      0.75,
+      -0.1375
+     ],
+     "limit": 0.1,
+     "rest": 0.0,
+     "label": "Black pawn 3",
+     "short": "Black pawn 3",
+     "group": "Other"
+    },
+    "BlackQueen": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.0275,
+      0.75,
+      -0.1925
+     ],
+     "limit": 0.1,
+     "rest": 0.0,
+     "label": "Black queen",
+     "short": "Black queen",
+     "group": "Other"
+    },
+    "BlackPawn4": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.0275,
+      0.75,
+      -0.1375
+     ],
+     "limit": 0.1,
+     "rest": 0.0,
+     "label": "Black pawn 4",
+     "short": "Black pawn 4",
+     "group": "Other"
+    },
+    "BlackKing": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0275,
+      0.75,
+      -0.1925
+     ],
+     "limit": 0.1,
+     "rest": 0.0,
+     "label": "Black king",
+     "short": "Black king",
+     "group": "Other"
+    },
+    "BlackPawn5": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0275,
+      0.75,
+      -0.1375
+     ],
+     "limit": 0.1,
+     "rest": 0.0,
+     "label": "Black pawn 5",
+     "short": "Black pawn 5",
+     "group": "Other"
+    },
+    "BlackBishop2": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0825,
+      0.75,
+      -0.1925
+     ],
+     "limit": 0.1,
+     "rest": 0.0,
+     "label": "Black bishop 2",
+     "short": "Black bishop 2",
+     "group": "Other"
+    },
+    "BlackPawn6": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0825,
+      0.75,
+      -0.1375
+     ],
+     "limit": 0.1,
+     "rest": 0.0,
+     "label": "Black pawn 6",
+     "short": "Black pawn 6",
+     "group": "Other"
+    },
+    "BlackKnight2": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.1375,
+      0.75,
+      -0.1925
+     ],
+     "limit": 0.1,
+     "rest": 0.0,
+     "label": "Black knight 2",
+     "short": "Black knight 2",
+     "group": "Other"
+    },
+    "BlackPawn7": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.1375,
+      0.75,
+      -0.1375
+     ],
+     "limit": 0.1,
+     "rest": 0.0,
+     "label": "Black pawn 7",
+     "short": "Black pawn 7",
+     "group": "Other"
+    },
+    "BlackRook2": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.1925,
+      0.75,
+      -0.1925
+     ],
+     "limit": 0.1,
+     "rest": 0.0,
+     "label": "Black rook 2",
+     "short": "Black rook 2",
+     "group": "Other"
+    },
+    "BlackPawn8": {
+     "kind": "slide",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.1925,
+      0.75,
+      -0.1375
+     ],
+     "limit": 0.1,
+     "rest": 0.0,
+     "label": "Black pawn 8",
+     "short": "Black pawn 8",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GH_ChessTable_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Table and dark squares",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    },
+    {
+     "part": "Light squares",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Men at the front",
+     "swatch": 17,
+     "hex": "#E8DDBE"
+    },
+    {
+     "part": "Men at the back",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Dark wood",
+     "hex": "#6B4A2E",
+     "swap": {}
+    },
+    {
+     "name": "Red men",
+     "hex": "#6B4A2E",
+     "swap": {
+      "7": "#8E2F2A"
+     }
+    }
+   ]
+  },
+  {
    "id": "GH_ClawMachine_01",
    "name": "Claw machine",
    "type": "appliances/service/claw-machine",
@@ -15051,6 +15700,112 @@
      "part": "Window backing",
      "swatch": 3,
      "hex": "#4A525A"
+    }
+   ]
+  },
+  {
+   "id": "GH_PhotoBooth_01",
+   "name": "Photo booth",
+   "type": "appliances/service/photo-booth",
+   "tags": [
+    "bench",
+    "booth",
+    "camera",
+    "curtain",
+    "gray",
+    "grey",
+    "indoor",
+    "lobby",
+    "new",
+    "office",
+    "photo",
+    "pictures",
+    "portrait",
+    "teal",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 2312,
+   "size": [
+    2.03,
+    2.1,
+    1.196
+   ],
+   "glb": "models/GH_PhotoBooth_01.glb",
+   "thumb": "thumbs/GH_PhotoBooth_01.png",
+   "parts": {
+    "Curtain1": {
+     "kind": "slide",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.93,
+      1.842,
+      0.491
+     ],
+     "limit": -0.43,
+     "rest": 0.0,
+     "label": "Curtain 1",
+     "short": "Curtain 1",
+     "group": "Other"
+    },
+    "Curtain2": {
+     "kind": "slide",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.93,
+      1.842,
+      0.463
+     ],
+     "limit": -0.86,
+     "rest": 0.0,
+     "label": "Curtain 2",
+     "short": "Curtain 2",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GH_PhotoBooth_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Walls and bench",
+     "swatch": 89,
+     "hex": "#5FA5A0"
+    },
+    {
+     "part": "Cloth and sign",
+     "swatch": 13,
+     "hex": "#B8443B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {}
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "89": "#E0B83A"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#A9B4BC",
+     "swap": {
+      "89": "#A9B4BC"
+     }
     }
    ]
   },
@@ -78925,82 +79680,6 @@
       "69": "#EBDDB5",
       "57": "#C49A5E",
       "13": "#3F7D3A"
-     }
-    }
-   ]
-  },
-  {
-   "id": "GD_AntFarm_01",
-   "name": "Ant farm",
-   "type": "decor/desk/ant-farm",
-   "tags": [
-    "ants",
-    "blue",
-    "desk",
-    "fun",
-    "green",
-    "insects",
-    "joke",
-    "new",
-    "playful",
-    "sand",
-    "science",
-    "toy",
-    "tunnels",
-    "walnut"
-   ],
-   "rigged": false,
-   "interactive": false,
-   "triangles": 1532,
-   "size": [
-    0.28,
-    0.222,
-    0.09
-   ],
-   "glb": "models/GD_AntFarm_01.glb",
-   "thumb": "thumbs/GD_AntFarm_01.png",
-   "parts": {},
-   "clips": [],
-   "variants": [],
-   "paintable": [
-    {
-     "part": "Frame",
-     "swatch": 116,
-     "hex": "#8FBF3A"
-    },
-    {
-     "part": "Ground",
-     "swatch": 10,
-     "hex": "#D9B957"
-    },
-    {
-     "part": "Tunnels",
-     "swatch": 80,
-     "hex": "#A9784A"
-    }
-   ],
-   "paints": [
-    {
-     "name": "Green",
-     "hex": "#8FBF3A",
-     "swap": {}
-    },
-    {
-     "name": "Blue",
-     "hex": "#2F6F9F",
-     "swap": {
-      "116": "#2F6F9F",
-      "10": "#E6E2D6",
-      "80": "#7FB3C8"
-     }
-    },
-    {
-     "name": "Walnut",
-     "hex": "#6B4A2E",
-     "swap": {
-      "116": "#6B4A2E",
-      "10": "#E8C98A",
-      "80": "#7A7064"
      }
     }
    ]

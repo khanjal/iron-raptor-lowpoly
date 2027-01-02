@@ -32,7 +32,6 @@ As in `future-things.md`: at most 1,600 triangles, origin on the floor under the
 | `GD_DeskHoop_01` | 248 x 129 x 321 | board, ring and net | foot, pole, board with its lines, ring on a bracket, net of crossed cords, ball with seams beside it |
 | `GD_DominoLine_01` | 402 x 134 x 48 | a row set up in a bend | fourteen dominoes in five colors, a line and two dots on each side |
 | `GD_FidgetSpinner_01` | 76 x 70 x 15 | three round arms | two caps; `Arms` (spin about Z): hub, three rings with bearings |
-| `GD_AntFarm_01` | 280 x 90 x 222 | tunnels behind glass | frame on two feet, sand, four rooms and the tunnels to them, seven ants, bush and grass, two panes |
 | `GD_MarbleRun_01` | 320 x 100 x 300 | three tracks that zigzag | tray with a rim, two posts, three sloping tracks with a stop at the high end, three marbles on them and three in the tray |
 | `GD_DeskCatapult_01` | 179 x 209 x 126 | an arm with a spoon | frame on four wheels, two uprights with braces, roller; `Arm` (hinge about X, 54 degrees, to the bar between the uprights): arm, spoon, ball of paper; two more balls beside it |
 
