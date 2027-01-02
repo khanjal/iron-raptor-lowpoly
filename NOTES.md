@@ -1311,7 +1311,7 @@ New in `landmark_kit.py`: `shop_floor` (shop windows with street doors between t
 
 ## Rivers and harbors (2027-01-02)
 
-Nine far pieces for the rivers of Paris, London, Tokyo, New York and Chicago (`art/scripts/river_things.py`; brief `docs/assets/briefs/river-things.md`), asked for by the game Next Cube Over, and ten for a harbor (`art/scripts/harbor_things.py`; brief `harbor-things.md`), rows in `tools/catalog_river.py`, tests in `tests/test_river_harbor.py`; the site goes to 2,999. Hulls come from `boat_kit.hull`; `harbor_things.rake` pulls the bow back at the waterline. `tests/far_set.py` takes `grow`: a coarser look for holes on ships of 200 m, which took minutes. No boat is a certain one. **Not checked:** in the game, at night, FBX.
+Nine far pieces for the rivers of Paris, London, Tokyo, New York and Chicago (`art/scripts/river_things.py`; brief `docs/assets/briefs/river-things.md`), asked for by the game Next Cube Over, and ten for a harbor (`art/scripts/harbor_things.py`; brief `harbor-things.md`), rows in `tools/catalog_river.py`, tests in `tests/test_river_harbor.py`; the site goes to 3,025. Hulls come from `boat_kit.hull`; `harbor_things.rake` pulls the bow back at the waterline. `tests/far_set.py` takes `grow`: a coarser look for holes on ships of 200 m, which took minutes. No boat is a certain one. **Not checked:** in the game, at night, FBX.
 
 ## Roofs, a building site and road works (2027-01-02)
 
