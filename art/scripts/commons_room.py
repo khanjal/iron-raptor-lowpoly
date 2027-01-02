@@ -221,42 +221,56 @@ def _paddle(p, x, y, z, side, colour):
     lib.block(p, "wood_light", (min(x - side * 0.060, x + side * 0.052), y - 0.0135, z + 0.0001), (max(x - side * 0.060, x + side * 0.052), y + 0.0135, z + 0.0225), cut=0.004)
 
 
-@piece("PingPong")
-def ping_pong():
-    """A blue table in two halves on folding frames with casters, a net, two bats and a ball. It is played along X."""
-    p = Prop("GH_PingPong_01")
-    for s in (-1, 1):
-        x0, x1 = (0.002, LONG / 2) if s > 0 else (-LONG / 2, -0.002)
-        end = (x1 - 0.02, x1) if s > 0 else (x0, x0 + 0.02)
-        inner = (x0, x1 - 0.02) if s > 0 else (x0 + 0.02, x1)
-        lines = [(WHITE, _rect(end[0], -WIDE / 2, end[1], WIDE / 2)), (WHITE, _rect(inner[0], -0.004, inner[1], 0.004))]
-        lines += [(WHITE, _rect(inner[0], t * WIDE / 2 - (0.02 if t > 0 else 0), inner[1], t * WIDE / 2 + (0 if t > 0 else 0.02))) for t in (-1, 1)]
-        painted(p, ACCENT, _rect(x0, -WIDE / 2, x1, WIDE / 2), lines, lambda u, v: (u, v, TOP), (0, 0, 1), depth=(0, 0, -0.022))
-        # a steel band under the edge, and a frame with two legs near the end and two near the net
-        for t in (-1, 1):
-            lib.block(p, DARK, (x0 + 0.03, min(t * 0.705, t * 0.735), TOP - 0.062), (x1 - 0.03, max(t * 0.705, t * 0.735), TOP - 0.021), cut=0.004)
-        for x in (s * 0.135, s * 1.10, s * 1.325):
-            lib.block(p, DARK, (x - 0.015, -0.706, TOP - 0.062), (x + 0.015, 0.706, TOP - 0.021), cut=0.004)
-        for t in (-1, 1):
-            _bar(p, DARK, (s * 1.10, t * 0.58, 0.02), (s * 1.10, t * 0.58, TOP - 0.03), 0.019)
-            _disc(p, RUBBER, "z", 0.013, 0.027, 0.013, n=8, centre=(s * 1.10, t * 0.58))
-            _bar(p, DARK, (s * 0.135, t * 0.58, 0.095), (s * 0.135, t * 0.58, TOP - 0.03), 0.019)
-        _bar(p, DARK, (s * 1.10, -0.58, 0.30), (s * 1.10, 0.58, 0.30), 0.014)
-        _bar(p, DARK, (s * 0.135, -0.58, 0.40), (s * 0.135, 0.58, 0.40), 0.014)
-        _bar(p, STEEL, (s * 0.135, 0, 0.40), (s * 1.10, 0, 0.30), 0.011, n=6)
-        for t in (-1, 1):
-            lib.block(p, STEEL, (s * 0.135 - 0.018, t * 0.58 - 0.030, 0.075), (s * 0.135 + 0.018, t * 0.58 + 0.030, 0.105), cut=0.004)
-            for k in (-1, 1):
-                _disc(p, RUBBER, "y", t * 0.58 + k * 0.024, 0.048, 0.010, n=12, centre=(s * 0.135, 0.048))
-            _bar(p, STEEL, (s * 0.135, t * 0.58 - 0.036, 0.048), (s * 0.135, t * 0.58 + 0.036, 0.048), 0.008, n=6)
-            lib.block(p, STEEL, (s * 0.135 - 0.010, t * 0.58 - 0.012, 0.045), (s * 0.135 + 0.010, t * 0.58 + 0.012, 0.085), cut=0.003)
-    # the net: a dark sheet under a white tape, and a post with a clamp at each side
+def _half_table(p, s):
+    """One half of the top with its lines, a steel band under its edge and the bars across. s: 1 for the half at +X."""
+    x0, x1 = (0.002, LONG / 2) if s > 0 else (-LONG / 2, -0.002)
+    end = (x1 - 0.02, x1) if s > 0 else (x0, x0 + 0.02)
+    inner = (x0, x1 - 0.02) if s > 0 else (x0 + 0.02, x1)
+    lines = [(WHITE, _rect(end[0], -WIDE / 2, end[1], WIDE / 2)), (WHITE, _rect(inner[0], -0.004, inner[1], 0.004))]
+    lines += [(WHITE, _rect(inner[0], t * WIDE / 2 - (0.02 if t > 0 else 0), inner[1], t * WIDE / 2 + (0 if t > 0 else 0.02))) for t in (-1, 1)]
+    painted(p, ACCENT, _rect(x0, -WIDE / 2, x1, WIDE / 2), lines, lambda u, v: (u, v, TOP), (0, 0, 1), depth=(0, 0, -0.022))
+    # a steel band under the edge, and a frame with two legs near the end and two near the net
+    for t in (-1, 1):
+        lib.block(p, DARK, (x0 + 0.03, min(t * 0.705, t * 0.735), TOP - 0.062), (x1 - 0.03, max(t * 0.705, t * 0.735), TOP - 0.021), cut=0.004)
+    for x in (s * 0.135, s * 1.10, s * 1.325):
+        lib.block(p, DARK, (x - 0.015, -0.706, TOP - 0.062), (x + 0.015, 0.706, TOP - 0.021), cut=0.004)
+
+
+def _table_legs(p, s):
+    """The frame under one half: two legs near the end, and two with casters near the net."""
+    for t in (-1, 1):
+        _bar(p, DARK, (s * 1.10, t * 0.58, 0.02), (s * 1.10, t * 0.58, TOP - 0.03), 0.019)
+        _disc(p, RUBBER, "z", 0.013, 0.027, 0.013, n=8, centre=(s * 1.10, t * 0.58))
+        _bar(p, DARK, (s * 0.135, t * 0.58, 0.095), (s * 0.135, t * 0.58, TOP - 0.03), 0.019)
+    _bar(p, DARK, (s * 1.10, -0.58, 0.30), (s * 1.10, 0.58, 0.30), 0.014)
+    _bar(p, DARK, (s * 0.135, -0.58, 0.40), (s * 0.135, 0.58, 0.40), 0.014)
+    _bar(p, STEEL, (s * 0.135, 0, 0.40), (s * 1.10, 0, 0.30), 0.011, n=6)
+    for t in (-1, 1):
+        lib.block(p, STEEL, (s * 0.135 - 0.018, t * 0.58 - 0.030, 0.075), (s * 0.135 + 0.018, t * 0.58 + 0.030, 0.105), cut=0.004)
+        for k in (-1, 1):
+            _disc(p, RUBBER, "y", t * 0.58 + k * 0.024, 0.048, 0.010, n=12, centre=(s * 0.135, 0.048))
+        _bar(p, STEEL, (s * 0.135, t * 0.58 - 0.036, 0.048), (s * 0.135, t * 0.58 + 0.036, 0.048), 0.008, n=6)
+        lib.block(p, STEEL, (s * 0.135 - 0.010, t * 0.58 - 0.012, 0.045), (s * 0.135 + 0.010, t * 0.58 + 0.012, 0.085), cut=0.003)
+
+
+def _net(p):
+    """A dark sheet under a white tape, and a post with a clamp at each side."""
     post = WIDE / 2 + 0.135
     p.box(DARK, (0, 0, TOP + 0.071), (0.0030, post * 2, 0.138))
     p.box(WHITE, (0, 0, TOP + 0.145), (0.0120, post * 2, 0.0150))
     for t in (-1, 1):
         _bar(p, DARK, (0, t * (post + 0.008), TOP - 0.045), (0, t * (post + 0.008), TOP + 0.158), 0.011)
         lib.block(p, DARK, (-0.022, min(t * 0.700, t * (post + 0.016)), TOP - 0.045), (0.022, max(t * 0.700, t * (post + 0.016)), TOP - 0.022), cut=0.004)
+
+
+@piece("PingPong")
+def ping_pong():
+    """A blue table in two halves on folding frames with casters, a net, two bats and a ball. It is played along X."""
+    p = Prop("GH_PingPong_01")
+    for s in (-1, 1):
+        _half_table(p, s)
+        _table_legs(p, s)
+    _net(p)
     for role, x, y, colour in PADDLES:
         with p.part(role, pivot=(x, y, TOP + 0.0112), kind="slide", axis="x", limit=0.1):
             _paddle(p, x, y, TOP, -1 if x < 0 else 1, colour)
