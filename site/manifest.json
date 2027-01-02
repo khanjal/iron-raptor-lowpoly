@@ -58229,6 +58229,78 @@
    "wear": "back"
   },
   {
+   "id": "GW_GlassesBrowline_01",
+   "name": "Browline glasses",
+   "type": "clothing/eyewear/glasses",
+   "tags": [
+    "1950s",
+    "accessory",
+    "black",
+    "browline",
+    "face",
+    "fifties",
+    "glasses",
+    "half-rim",
+    "new",
+    "professor",
+    "red",
+    "silver",
+    "spectacles",
+    "tortoise",
+    "vintage",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 380,
+   "size": [
+    0.271,
+    0.058,
+    0.198
+   ],
+   "glb": "models/GW_GlassesBrowline_01.glb",
+   "thumb": "thumbs/GW_GlassesBrowline_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Brow bar",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Wire",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {}
+    },
+    {
+     "name": "Tortoise",
+     "hex": "#7A4A2E",
+     "swap": {
+      "7": "#7A4A2E",
+      "2": "#D4AF37"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#8A2E2E",
+     "swap": {
+      "7": "#8A2E2E",
+      "2": "#A9B4BC"
+     }
+    }
+   ],
+   "wear": "face"
+  },
+  {
    "id": "GW_GlassesCatEye_01",
    "name": "Cat-eye glasses",
    "type": "clothing/eyewear/glasses",
@@ -58344,6 +58416,70 @@
      "hex": "#E6E2D6",
      "swap": {
       "123": "#E6E2D6"
+     }
+    }
+   ],
+   "wear": "face"
+  },
+  {
+   "id": "GW_GlassesReading_01",
+   "name": "Half-moon reading glasses",
+   "type": "clothing/eyewear/glasses",
+   "tags": [
+    "1950s",
+    "accessory",
+    "black",
+    "face",
+    "fifties",
+    "glasses",
+    "gold",
+    "half-moon",
+    "librarian",
+    "new",
+    "reading",
+    "red",
+    "spectacles",
+    "vintage",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 260,
+   "size": [
+    0.266,
+    0.04,
+    0.193
+   ],
+   "glb": "models/GW_GlassesReading_01.glb",
+   "thumb": "thumbs/GW_GlassesReading_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Frame",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gold",
+     "hex": "#D4AF37",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "27": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#C8243A",
+     "swap": {
+      "27": "#C8243A"
      }
     }
    ],
@@ -59735,6 +59871,168 @@
    "wear": "hat"
   },
   {
+   "id": "GW_Boater_01",
+   "name": "Straw boater",
+   "type": "clothing/headwear/boater",
+   "tags": [
+    "1950s",
+    "accessory",
+    "black-ribbon",
+    "boater",
+    "clothing",
+    "fifties",
+    "green-ribbon",
+    "hat",
+    "head",
+    "headwear",
+    "navy-and-red-ribbon",
+    "new",
+    "ribbon",
+    "straw",
+    "striped",
+    "summer",
+    "vintage",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 544,
+   "size": [
+    0.429,
+    0.143,
+    0.471
+   ],
+   "glb": "models/GW_Boater_01.glb",
+   "thumb": "thumbs/GW_Boater_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Straw",
+     "swatch": 10,
+     "hex": "#D9B957"
+    },
+    {
+     "part": "Underside",
+     "swatch": 45,
+     "hex": "#D8BE6A"
+    },
+    {
+     "part": "Ribbon",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    },
+    {
+     "part": "Ribbon stripe",
+     "swatch": 13,
+     "hex": "#B8443B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Navy and red ribbon",
+     "hex": "#D9B957",
+     "swap": {}
+    },
+    {
+     "name": "Green ribbon",
+     "hex": "#D9B957",
+     "swap": {
+      "10": "#D9B957",
+      "45": "#D8BE6A",
+      "20": "#2F5A3A",
+      "13": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Black ribbon",
+     "hex": "#E6DFCF",
+     "swap": {
+      "10": "#E6DFCF",
+      "45": "#D8BE6A",
+      "20": "#1B1B1E",
+      "13": "#2E2E32"
+     }
+    }
+   ],
+   "wear": "hat"
+  },
+  {
+   "id": "GW_BowlerHat_01",
+   "name": "Bowler hat",
+   "type": "clothing/headwear/bowler-hat",
+   "tags": [
+    "1950s",
+    "accessory",
+    "black",
+    "bowler",
+    "brown",
+    "clothing",
+    "derby",
+    "felt",
+    "fifties",
+    "formal",
+    "gentleman",
+    "grey",
+    "hat",
+    "head",
+    "headwear",
+    "new",
+    "vintage",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 480,
+   "size": [
+    0.4,
+    0.18,
+    0.441
+   ],
+   "glb": "models/GW_BowlerHat_01.glb",
+   "thumb": "thumbs/GW_BowlerHat_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Felt",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Band",
+     "swatch": 26,
+     "hex": "#5A5F66"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {}
+    },
+    {
+     "name": "Brown",
+     "hex": "#7A5A44",
+     "swap": {
+      "7": "#7A5A44",
+      "26": "#4A3322"
+     }
+    },
+    {
+     "name": "Grey",
+     "hex": "#8A8D91",
+     "swap": {
+      "7": "#8A8D91",
+      "26": "#1B1B1E"
+     }
+    }
+   ],
+   "wear": "hat"
+  },
+  {
    "id": "GW_BucketHat_01",
    "name": "Bucket hat",
    "type": "clothing/headwear/bucket-hat",
@@ -60640,6 +60938,81 @@
    "wear": "hat"
   },
   {
+   "id": "GW_HairScarf_01",
+   "name": "Dotted hair scarf",
+   "type": "clothing/headwear/hair-scarf",
+   "tags": [
+    "1950s",
+    "accessory",
+    "blue",
+    "dots",
+    "ears",
+    "fifties",
+    "hair",
+    "head",
+    "headband",
+    "headwear",
+    "knot",
+    "new",
+    "red",
+    "scarf",
+    "vintage",
+    "wearable",
+    "white",
+    "workshop",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 272,
+   "size": [
+    0.277,
+    0.177,
+    0.06
+   ],
+   "glb": "models/GW_HairScarf_01.glb",
+   "thumb": "thumbs/GW_HairScarf_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Scarf",
+     "swatch": 13,
+     "hex": "#B8443B"
+    },
+    {
+     "part": "Dots",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#3F5F8C",
+     "swap": {
+      "13": "#3F5F8C",
+      "6": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "13": "#E0B83A",
+      "6": "#1B1B1E"
+     }
+    }
+   ],
+   "wear": "top"
+  },
+  {
    "id": "GW_CatHeadphones_01",
    "name": "Cat ear headphones",
    "type": "clothing/headwear/headphones",
@@ -60870,6 +61243,79 @@
     }
    ],
    "wear": "ears"
+  },
+  {
+   "id": "GW_PillboxHat_01",
+   "name": "Pillbox hat",
+   "type": "clothing/headwear/pillbox-hat",
+   "tags": [
+    "1950s",
+    "accessory",
+    "bow",
+    "clothing",
+    "fifties",
+    "formal",
+    "hat",
+    "head",
+    "headwear",
+    "navy",
+    "new",
+    "pillbox",
+    "pink-and-black",
+    "teal",
+    "teal-and-white",
+    "vintage",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 348,
+   "size": [
+    0.305,
+    0.146,
+    0.356
+   ],
+   "glb": "models/GW_PillboxHat_01.glb",
+   "thumb": "thumbs/GW_PillboxHat_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Hat",
+     "swatch": 89,
+     "hex": "#5FA5A0"
+    },
+    {
+     "part": "Bow",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Teal and white",
+     "hex": "#5FA5A0",
+     "swap": {}
+    },
+    {
+     "name": "Pink and black",
+     "hex": "#D9A0A8",
+     "swap": {
+      "89": "#D9A0A8",
+      "6": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Navy",
+     "hex": "#2B3A55",
+     "swap": {
+      "89": "#2B3A55",
+      "6": "#8A8D91"
+     }
+    }
+   ],
+   "wear": "hat"
   },
   {
    "id": "GW_PropellerCap_01",
@@ -61474,6 +61920,87 @@
    "wear": "hang"
   },
   {
+   "id": "GW_BoloTie_01",
+   "name": "Bolo tie",
+   "type": "clothing/neckwear/bolo-tie",
+   "tags": [
+    "1950s",
+    "accessory",
+    "black-and-turquoise",
+    "bolo",
+    "brown-and-red",
+    "chest",
+    "cord",
+    "fifties",
+    "hanging",
+    "neck",
+    "new",
+    "silver",
+    "tie",
+    "turquoise",
+    "vintage",
+    "wearable",
+    "western",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 368,
+   "size": [
+    0.163,
+    0.369,
+    0.263
+   ],
+   "glb": "models/GW_BoloTie_01.glb",
+   "thumb": "thumbs/GW_BoloTie_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Cord",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Stone",
+     "swatch": 89,
+     "hex": "#5FA5A0"
+    },
+    {
+     "part": "Clasp and tips",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Black and turquoise",
+     "hex": "#1B1B1E",
+     "swap": {}
+    },
+    {
+     "name": "Brown and red",
+     "hex": "#9A5530",
+     "swap": {
+      "7": "#9A5530",
+      "89": "#C8243A",
+      "2": "#D4AF37"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#E6DFCF",
+     "swap": {
+      "7": "#E6DFCF",
+      "89": "#2B3A55",
+      "2": "#A9B4BC"
+     }
+    }
+   ],
+   "wear": "hang"
+  },
+  {
    "id": "GW_BowTie_01",
    "name": "Bow tie",
    "type": "clothing/neckwear/bow-tie",
@@ -62005,6 +62532,81 @@
    "wear": "hang"
   },
   {
+   "id": "GW_SilkScarf_01",
+   "name": "Silk neck scarf",
+   "type": "clothing/neckwear/scarf",
+   "tags": [
+    "1950s",
+    "accessory",
+    "blue",
+    "blue-and-white",
+    "chest",
+    "fifties",
+    "flight",
+    "gold",
+    "hanging",
+    "knot",
+    "neck",
+    "neckerchief",
+    "new",
+    "red",
+    "scarf",
+    "silk",
+    "vintage",
+    "wearable",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 288,
+   "size": [
+    0.226,
+    0.151,
+    0.226
+   ],
+   "glb": "models/GW_SilkScarf_01.glb",
+   "thumb": "thumbs/GW_SilkScarf_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Silk",
+     "swatch": 103,
+     "hex": "#2F6F9F"
+    },
+    {
+     "part": "Tips",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue and white",
+     "hex": "#2F6F9F",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#C8243A",
+     "swap": {
+      "103": "#C8243A",
+      "6": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Gold",
+     "hex": "#C9A43A",
+     "swap": {
+      "103": "#C9A43A",
+      "6": "#2B3A55"
+     }
+    }
+   ],
+   "wear": "hang"
+  },
+  {
    "id": "GW_SmileyBadge_01",
    "name": "Smiley badge",
    "type": "clothing/pins/badge",
@@ -62068,6 +62670,79 @@
      "swap": {
       "42": "#7FD36B",
       "7": "#1B1B1E"
+     }
+    }
+   ],
+   "wear": "chest"
+  },
+  {
+   "id": "GW_Carnation_01",
+   "name": "Buttonhole carnation",
+   "type": "clothing/pins/buttonhole-flower",
+   "tags": [
+    "1950s",
+    "accessory",
+    "boutonniere",
+    "buttonhole",
+    "carnation",
+    "chest",
+    "fifties",
+    "flower",
+    "new",
+    "party",
+    "pin",
+    "pink",
+    "red",
+    "vintage",
+    "wearable",
+    "wedding",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 200,
+   "size": [
+    0.061,
+    0.077,
+    0.026
+   ],
+   "glb": "models/GW_Carnation_01.glb",
+   "thumb": "thumbs/GW_Carnation_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Petals",
+     "swatch": 13,
+     "hex": "#B8443B"
+    },
+    {
+     "part": "Inner petals",
+     "swatch": 123,
+     "hex": "#C8243A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "13": "#E6E2D6",
+      "123": "#E9DCC0"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#D9A0A8",
+     "swap": {
+      "13": "#D9A0A8",
+      "123": "#EFB3AC"
      }
     }
    ],
@@ -62206,6 +62881,94 @@
      "swap": {
       "27": "#B8443B",
       "34": "#8A2E2E"
+     }
+    }
+   ],
+   "wear": "chest"
+  },
+  {
+   "id": "GW_PocketPens_01",
+   "name": "Pocket full of pens",
+   "type": "clothing/pins/pocket-pens",
+   "tags": [
+    "1950s",
+    "accessory",
+    "black",
+    "blue",
+    "chest",
+    "clerk",
+    "engineer",
+    "fifties",
+    "new",
+    "office",
+    "pencil",
+    "pens",
+    "pin",
+    "pocket",
+    "protector",
+    "vintage",
+    "wearable",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 232,
+   "size": [
+    0.06,
+    0.102,
+    0.021
+   ],
+   "glb": "models/GW_PocketPens_01.glb",
+   "thumb": "thumbs/GW_PocketPens_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Pocket guard",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "First pen",
+     "swatch": 13,
+     "hex": "#B8443B"
+    },
+    {
+     "part": "Second pen",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    },
+    {
+     "part": "Pencil",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "68": "#1B1B1E",
+      "13": "#2F6F9F",
+      "20": "#3F7D3A",
+      "42": "#E0B83A"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F6F9F",
+     "swap": {
+      "68": "#2F6F9F",
+      "13": "#1B1B1E",
+      "20": "#B8443B",
+      "42": "#E8922A"
      }
     }
    ],
@@ -65998,6 +66761,92 @@
       "81": "#C8243A",
       "71": "#F2DC3C",
       "27": "#2F6F9F"
+     }
+    }
+   ],
+   "wear": "wrist"
+  },
+  {
+   "id": "GW_CharmBracelet_01",
+   "name": "Charm bracelet",
+   "type": "clothing/wrist/bracelet",
+   "tags": [
+    "1950s",
+    "accessory",
+    "bracelet",
+    "chain",
+    "charms",
+    "copper",
+    "fifties",
+    "gold",
+    "heart",
+    "jewelry",
+    "new",
+    "silver",
+    "star",
+    "vintage",
+    "wearable",
+    "wrist"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 332,
+   "size": [
+    0.018,
+    0.107,
+    0.108
+   ],
+   "glb": "models/GW_CharmBracelet_01.glb",
+   "thumb": "thumbs/GW_CharmBracelet_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Chain",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Heart",
+     "swatch": 123,
+     "hex": "#C8243A"
+    },
+    {
+     "part": "Star and bell",
+     "swatch": 34,
+     "hex": "#D9A441"
+    },
+    {
+     "part": "Coin",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gold",
+     "hex": "#D4AF37",
+     "swap": {}
+    },
+    {
+     "name": "Silver",
+     "hex": "#A9B4BC",
+     "swap": {
+      "27": "#A9B4BC",
+      "123": "#D9A0A8",
+      "34": "#8A8D91",
+      "2": "#D4AF37"
+     }
+    },
+    {
+     "name": "Copper",
+     "hex": "#B06A3B",
+     "swap": {
+      "27": "#B06A3B",
+      "123": "#2E6A4A",
+      "34": "#B97C4B",
+      "2": "#A9B4BC"
      }
     }
    ],
@@ -70893,6 +71742,160 @@
    ]
   },
   {
+   "id": "GD_Handbag_01",
+   "name": "Handbag",
+   "type": "decor/clutter/handbag",
+   "tags": [
+    "1950s",
+    "bag",
+    "black",
+    "carry",
+    "clasp",
+    "cream",
+    "fifties",
+    "hand",
+    "navy",
+    "new",
+    "purse",
+    "red",
+    "retro",
+    "vintage"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 444,
+   "size": [
+    0.252,
+    0.275,
+    0.112
+   ],
+   "glb": "models/GD_Handbag_01.glb",
+   "thumb": "thumbs/GD_Handbag_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Leather",
+     "swatch": 13,
+     "hex": "#B8443B"
+    },
+    {
+     "part": "Metal",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "13": "#1B1B1E",
+      "27": "#D4AF37"
+     }
+    },
+    {
+     "name": "Navy",
+     "hex": "#2B3A55",
+     "swap": {
+      "13": "#2B3A55",
+      "27": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Cream",
+     "hex": "#EBDDB5",
+     "swap": {
+      "13": "#EBDDB5",
+      "27": "#D4AF37"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_HatBox_01",
+   "name": "Striped hatbox",
+   "type": "decor/clutter/hat-box",
+   "tags": [
+    "1950s",
+    "blue",
+    "box",
+    "carry",
+    "fifties",
+    "hand",
+    "hat",
+    "new",
+    "pink-and-white",
+    "retro",
+    "round",
+    "shopping",
+    "stripes",
+    "vintage",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 500,
+   "size": [
+    0.332,
+    0.319,
+    0.31
+   ],
+   "glb": "models/GD_HatBox_01.glb",
+   "thumb": "thumbs/GD_HatBox_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Stripes",
+     "swatch": 66,
+     "hex": "#D9A0A8"
+    },
+    {
+     "part": "Box",
+     "swatch": 68,
+     "hex": "#F2F2EE"
+    },
+    {
+     "part": "Cord and lid",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Pink and white",
+     "hex": "#D9A0A8",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#7FB3C8",
+     "swap": {
+      "66": "#7FB3C8",
+      "68": "#F2F2EE",
+      "7": "#2B3A55"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#F2DC3C",
+     "swap": {
+      "66": "#F2DC3C",
+      "68": "#F2F2EE",
+      "7": "#4A3322"
+     }
+    }
+   ]
+  },
+  {
    "id": "GD_IroningBoard_01",
    "name": "Ironing board",
    "type": "decor/clutter/ironing-board",
@@ -72084,6 +73087,198 @@
    ]
   },
   {
+   "id": "GO_AddingMachine_01",
+   "name": "Adding machine",
+   "type": "decor/desk/adding-machine",
+   "tags": [
+    "1950s",
+    "accounting",
+    "brown",
+    "calculator",
+    "crank",
+    "desk",
+    "fifties",
+    "green",
+    "grey",
+    "new",
+    "numbers",
+    "office",
+    "retro",
+    "vintage"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 901,
+   "size": [
+    0.241,
+    0.232,
+    0.283
+   ],
+   "glb": "models/GO_AddingMachine_01.glb",
+   "thumb": "thumbs/GO_AddingMachine_01.png",
+   "parts": {
+    "Crank": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.095,
+      0.085,
+      -0.04
+     ],
+     "limit": -70,
+     "rest": 0.0,
+     "label": "Crank",
+     "short": "Crank",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GO_AddingMachine_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Case",
+     "swatch": 56,
+     "hex": "#5E7F5A"
+    },
+    {
+     "part": "Keys",
+     "swatch": 69,
+     "hex": "#EBDDB5"
+    },
+    {
+     "part": "Middle keys",
+     "swatch": 57,
+     "hex": "#C9A43A"
+    },
+    {
+     "part": "Side keys",
+     "swatch": 13,
+     "hex": "#B8443B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#5E7F5A",
+     "swap": {}
+    },
+    {
+     "name": "Grey",
+     "hex": "#B8BBBE",
+     "swap": {
+      "56": "#B8BBBE",
+      "69": "#F2F2EE",
+      "57": "#4A525A",
+      "13": "#B8443B"
+     }
+    },
+    {
+     "name": "Brown",
+     "hex": "#7A5A44",
+     "swap": {
+      "56": "#7A5A44",
+      "69": "#EBDDB5",
+      "57": "#C49A5E",
+      "13": "#3F7D3A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GO_CardWheel_01",
+   "name": "Rotary card file",
+   "type": "decor/desk/card-file",
+   "tags": [
+    "1950s",
+    "addresses",
+    "black",
+    "brass",
+    "cards",
+    "contacts",
+    "desk",
+    "fifties",
+    "index",
+    "new",
+    "office",
+    "retro",
+    "steel",
+    "vintage"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 604,
+   "size": [
+    0.18,
+    0.134,
+    0.126
+   ],
+   "glb": "models/GO_CardWheel_01.glb",
+   "thumb": "thumbs/GO_CardWheel_01.png",
+   "parts": {
+    "Cards": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.072,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Cards",
+     "short": "Cards",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GO_CardWheel_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Frame",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Knobs",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Steel",
+     "hex": "#A9B4BC",
+     "swap": {}
+    },
+    {
+     "name": "Brass",
+     "hex": "#D4AF37",
+     "swap": {
+      "2": "#D4AF37",
+      "7": "#9A5530"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#4A525A",
+     "swap": {
+      "2": "#4A525A",
+      "7": "#B8443B"
+     }
+    }
+   ]
+  },
+  {
    "id": "GO_CardHolder_01",
    "name": "Business card holder",
    "type": "decor/desk/card-holder",
@@ -72160,6 +73355,83 @@
      "swap": {
       "2": "#6B4A2E",
       "40": "#5E7F5A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_AlarmClock_01",
+   "name": "Twin bell alarm clock",
+   "type": "decor/desk/clock",
+   "tags": [
+    "1950s",
+    "alarm",
+    "bells",
+    "black",
+    "clock",
+    "cream",
+    "desk",
+    "fifties",
+    "new",
+    "red",
+    "retro",
+    "teal",
+    "time",
+    "vintage"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 978,
+   "size": [
+    0.1,
+    0.159,
+    0.068
+   ],
+   "glb": "models/GD_AlarmClock_01.glb",
+   "thumb": "thumbs/GD_AlarmClock_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Case",
+     "swatch": 13,
+     "hex": "#B8443B"
+    },
+    {
+     "part": "Bells",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {}
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "13": "#5FA5A0",
+      "27": "#D4AF37"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "13": "#1B1B1E",
+      "27": "#B06A3B"
+     }
+    },
+    {
+     "name": "Cream",
+     "hex": "#EBDDB5",
+     "swap": {
+      "13": "#EBDDB5",
+      "27": "#D4AF37"
      }
     }
    ]
@@ -72724,6 +73996,81 @@
    ]
   },
   {
+   "id": "GO_InkSet_01",
+   "name": "Fountain pen and ink",
+   "type": "decor/desk/pen-stand",
+   "tags": [
+    "1950s",
+    "blue-ink",
+    "bottle",
+    "desk",
+    "fifties",
+    "green-ink",
+    "ink",
+    "new",
+    "office",
+    "pen",
+    "red-ink",
+    "retro",
+    "vintage",
+    "writing"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 464,
+   "size": [
+    0.22,
+    0.069,
+    0.1
+   ],
+   "glb": "models/GO_InkSet_01.glb",
+   "thumb": "thumbs/GO_InkSet_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Pen and ink",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    },
+    {
+     "part": "Tray",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    },
+    {
+     "part": "Metal",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue ink",
+     "hex": "#2B3A55",
+     "swap": {}
+    },
+    {
+     "name": "Red ink",
+     "hex": "#8A2E2E",
+     "swap": {
+      "20": "#8A2E2E",
+      "1": "#C9A06A"
+     }
+    },
+    {
+     "name": "Green ink",
+     "hex": "#2F5A3A",
+     "swap": {
+      "20": "#2F5A3A",
+      "1": "#6B4A2E",
+      "27": "#A9B4BC"
+     }
+    }
+   ]
+  },
+  {
    "id": "GO_PenStand_01",
    "name": "Pen on a desk base",
    "type": "decor/desk/pen-stand",
@@ -72953,6 +74300,104 @@
    ]
   },
   {
+   "id": "GO_Typewriter_01",
+   "name": "Typewriter",
+   "type": "decor/desk/typewriter",
+   "tags": [
+    "1950s",
+    "black",
+    "desk",
+    "fifties",
+    "green",
+    "keys",
+    "new",
+    "novel",
+    "office",
+    "paper",
+    "red",
+    "retro",
+    "teal",
+    "vintage",
+    "writing"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1496,
+   "size": [
+    0.356,
+    0.3,
+    0.295
+   ],
+   "glb": "models/GO_Typewriter_01.glb",
+   "thumb": "thumbs/GO_Typewriter_01.png",
+   "parts": {
+    "Carriage": {
+     "kind": "slide",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.12,
+      -0.072
+     ],
+     "limit": 0.09,
+     "rest": 0.0,
+     "label": "Carriage",
+     "short": "Carriage",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GO_Typewriter_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Case",
+     "swatch": 89,
+     "hex": "#5FA5A0"
+    },
+    {
+     "part": "Keys",
+     "swatch": 69,
+     "hex": "#EBDDB5"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "89": "#1B1B1E",
+      "69": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "89": "#B8443B",
+      "69": "#EBDDB5"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#5E7F5A",
+     "swap": {
+      "89": "#5E7F5A",
+      "69": "#EBDDB5"
+     }
+    }
+   ]
+  },
+  {
    "id": "GO_Webcam_01",
    "name": "Webcam on a tripod",
    "type": "decor/desk/webcam",
@@ -73027,6 +74472,76 @@
      "hex": "#2F5F8F",
      "swap": {
       "7": "#2F5F8F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_PressCamera_01",
+   "name": "Press camera with flash",
+   "type": "decor/electronics/camera",
+   "tags": [
+    "1950s",
+    "bellows",
+    "black",
+    "brown",
+    "camera",
+    "carry",
+    "desk",
+    "fifties",
+    "flash",
+    "green",
+    "new",
+    "news",
+    "photo",
+    "retro",
+    "vintage"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 848,
+   "size": [
+    0.221,
+    0.244,
+    0.132
+   ],
+   "glb": "models/GD_PressCamera_01.glb",
+   "thumb": "thumbs/GD_PressCamera_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Leather",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Bellows",
+     "swatch": 64,
+     "hex": "#9A3A38"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {}
+    },
+    {
+     "name": "Brown",
+     "hex": "#9A5530",
+     "swap": {
+      "7": "#9A5530",
+      "64": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#2F5A3A",
+     "swap": {
+      "7": "#2F5A3A",
+      "64": "#4A3322"
      }
     }
    ]
@@ -73232,6 +74747,80 @@
      "part": "Slots and vents",
      "swatch": 3,
      "hex": "#4A525A"
+    }
+   ]
+  },
+  {
+   "id": "GO_Blotter_01",
+   "name": "Desk blotter with a letter",
+   "type": "decor/electronics/desk-mat",
+   "tags": [
+    "1950s",
+    "blue",
+    "desk",
+    "fifties",
+    "green",
+    "leather",
+    "letter",
+    "new",
+    "office",
+    "pad",
+    "red",
+    "retro",
+    "vintage",
+    "writing"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 216,
+   "size": [
+    0.606,
+    0.01,
+    0.416
+   ],
+   "glb": "models/GO_Blotter_01.glb",
+   "thumb": "thumbs/GO_Blotter_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Pad",
+     "swatch": 56,
+     "hex": "#5E7F5A"
+    },
+    {
+     "part": "Leather",
+     "swatch": 126,
+     "hex": "#9A5530"
+    },
+    {
+     "part": "Ink",
+     "swatch": 20,
+     "hex": "#2B3A55"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#5E7F5A",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#8A2E2E",
+     "swap": {
+      "56": "#8A2E2E",
+      "126": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#56708F",
+     "swap": {
+      "56": "#56708F",
+      "126": "#4A3322"
+     }
     }
    ]
   },
@@ -74934,6 +76523,82 @@
    ]
   },
   {
+   "id": "GD_Record_01",
+   "name": "Record in its sleeve",
+   "type": "decor/electronics/record",
+   "tags": [
+    "1950s",
+    "album",
+    "blue-sleeve",
+    "carry",
+    "desk",
+    "fifties",
+    "music",
+    "new",
+    "record",
+    "red-sleeve",
+    "retro",
+    "teal-sleeve",
+    "vintage",
+    "vinyl"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 304,
+   "size": [
+    0.382,
+    0.005,
+    0.314
+   ],
+   "glb": "models/GD_Record_01.glb",
+   "thumb": "thumbs/GD_Record_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Sleeve",
+     "swatch": 89,
+     "hex": "#5FA5A0"
+    },
+    {
+     "part": "Sun",
+     "swatch": 57,
+     "hex": "#C9A43A"
+    },
+    {
+     "part": "Sun ring",
+     "swatch": 13,
+     "hex": "#B8443B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Teal sleeve",
+     "hex": "#5FA5A0",
+     "swap": {}
+    },
+    {
+     "name": "Red sleeve",
+     "hex": "#8A2E2E",
+     "swap": {
+      "89": "#8A2E2E",
+      "57": "#E0B83A",
+      "13": "#E8922A"
+     }
+    },
+    {
+     "name": "Blue sleeve",
+     "hex": "#2F6F9F",
+     "swap": {
+      "89": "#2F6F9F",
+      "57": "#D9A0A8",
+      "13": "#6E4FA0"
+     }
+    }
+   ]
+  },
+  {
    "id": "GD_RotaryPhone_01",
    "name": "Rotary phone",
    "type": "decor/electronics/rotary-phone",
@@ -75439,6 +77104,119 @@
      "part": "Grips",
      "swatch": 84,
      "hex": "#3A3F4A"
+    }
+   ]
+  },
+  {
+   "id": "GD_TapeRecorder_01",
+   "name": "Reel tape recorder",
+   "type": "decor/electronics/tape-recorder",
+   "tags": [
+    "1950s",
+    "audio",
+    "desk",
+    "fifties",
+    "grey",
+    "music",
+    "new",
+    "red",
+    "reels",
+    "retro",
+    "tape",
+    "teal",
+    "vintage"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1077,
+   "size": [
+    0.31,
+    0.115,
+    0.326
+   ],
+   "glb": "models/GD_TapeRecorder_01.glb",
+   "thumb": "thumbs/GD_TapeRecorder_01.png",
+   "parts": {
+    "Reel_L": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      -0.072,
+      0.094,
+      -0.036
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Left reel",
+     "short": "Left reel",
+     "group": "Other"
+    },
+    "Reel_R": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.072,
+      0.094,
+      -0.036
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Right reel",
+     "short": "Right reel",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GD_TapeRecorder_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Case",
+     "swatch": 89,
+     "hex": "#5FA5A0"
+    },
+    {
+     "part": "Top",
+     "swatch": 69,
+     "hex": "#EBDDB5"
+    },
+    {
+     "part": "Tape and handle",
+     "swatch": 126,
+     "hex": "#9A5530"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "89": "#B8443B",
+      "69": "#F2F2EE",
+      "126": "#4A3322"
+     }
+    },
+    {
+     "name": "Grey",
+     "hex": "#5A5F66",
+     "swap": {
+      "89": "#5A5F66",
+      "69": "#B8BBBE",
+      "126": "#4A3322"
+     }
     }
    ]
   },
@@ -80086,6 +81864,78 @@
      "part": "Bow",
      "swatch": 27,
      "hex": "#D4AF37"
+    }
+   ]
+  },
+  {
+   "id": "GH_CoffeePot_01",
+   "name": "Stovetop coffee pot",
+   "type": "decor/kitchenware/coffee-pot",
+   "tags": [
+    "1950s",
+    "blue-enamel",
+    "coffee",
+    "copper",
+    "drink",
+    "fifties",
+    "kitchen",
+    "new",
+    "percolator",
+    "retro",
+    "steel",
+    "vintage"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 616,
+   "size": [
+    0.216,
+    0.2,
+    0.125
+   ],
+   "glb": "models/GH_CoffeePot_01.glb",
+   "thumb": "thumbs/GH_CoffeePot_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Pot",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Stripe",
+     "swatch": 13,
+     "hex": "#B8443B"
+    },
+    {
+     "part": "Handle",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Steel",
+     "hex": "#A9B4BC",
+     "swap": {}
+    },
+    {
+     "name": "Blue enamel",
+     "hex": "#56708F",
+     "swap": {
+      "2": "#56708F",
+      "13": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Copper",
+     "hex": "#B06A3B",
+     "swap": {
+      "2": "#B06A3B",
+      "13": "#4A3322"
+     }
     }
    ]
   },
@@ -86491,6 +88341,82 @@
      "part": "Face",
      "swatch": 6,
      "hex": "#E6E2D6"
+    }
+   ]
+  },
+  {
+   "id": "GD_SunburstClock_01",
+   "name": "Sunburst wall clock",
+   "type": "decor/wall/clock",
+   "tags": [
+    "1950s",
+    "atomic",
+    "black",
+    "brass",
+    "clock",
+    "fifties",
+    "new",
+    "rays",
+    "retro",
+    "teal",
+    "time",
+    "vintage",
+    "wall",
+    "walnut-and-brass"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1558,
+   "size": [
+    0.53,
+    0.53,
+    0.033
+   ],
+   "glb": "models/GD_SunburstClock_01.glb",
+   "thumb": "thumbs/GD_SunburstClock_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Rays",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    },
+    {
+     "part": "Metal",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Face",
+     "swatch": 69,
+     "hex": "#EBDDB5"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Walnut and brass",
+     "hex": "#6B4A2E",
+     "swap": {}
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "1": "#5FA5A0",
+      "27": "#D4AF37",
+      "69": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "1": "#1B1B1E",
+      "27": "#D4AF37",
+      "69": "#F2F2EE"
+     }
     }
    ]
   },
@@ -95912,6 +97838,86 @@
      "swap": {
       "100": "#5A2E6B",
       "42": "#A8384C"
+     }
+    }
+   ]
+  },
+  {
+   "id": "FD_Milkshake_01",
+   "name": "Strawberry milkshake",
+   "type": "food/drinks/milkshake",
+   "tags": [
+    "1950s",
+    "carry",
+    "cherry",
+    "chocolate",
+    "cream",
+    "dessert",
+    "diner",
+    "drink",
+    "fifties",
+    "ice",
+    "mint",
+    "new",
+    "retro",
+    "straw",
+    "strawberry",
+    "vanilla",
+    "vintage"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 672,
+   "size": [
+    0.082,
+    0.253,
+    0.082
+   ],
+   "glb": "models/FD_Milkshake_01.glb",
+   "thumb": "thumbs/FD_Milkshake_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Shake",
+     "swatch": 66,
+     "hex": "#D9A0A8"
+    },
+    {
+     "part": "Straw",
+     "swatch": 13,
+     "hex": "#B8443B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Strawberry",
+     "hex": "#D9A0A8",
+     "swap": {}
+    },
+    {
+     "name": "Chocolate",
+     "hex": "#A9784A",
+     "swap": {
+      "66": "#A9784A",
+      "13": "#B8443B"
+     }
+    },
+    {
+     "name": "Vanilla",
+     "hex": "#E9DCC0",
+     "swap": {
+      "66": "#E9DCC0",
+      "13": "#2F6F9F"
+     }
+    },
+    {
+     "name": "Mint",
+     "hex": "#7FA98A",
+     "swap": {
+      "66": "#7FA98A",
+      "13": "#B8443B"
      }
     }
    ]

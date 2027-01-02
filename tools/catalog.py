@@ -2364,3 +2364,11 @@ BUILD.update(catalog_standing.BUILD_STANDING)
 PAINTS.update(catalog_standing.PAINTS_STANDING)
 for _id, _r in catalog_standing.ASSETS_STANDING.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
+# ===== Things in the style of one time or mood (tools/catalog_things.py) ================================================
+import catalog_things  # noqa: E402
+
+BUILD.update(catalog_things.BUILD_THINGS)
+PAINTS.update(catalog_things.PAINTS_THINGS)
+for _id, _r in catalog_things.ASSETS_THINGS.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])

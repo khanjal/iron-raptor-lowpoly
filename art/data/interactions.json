@@ -88081,6 +88081,81 @@
      "part": null
     }
    }
+  },
+  "GO_Typewriter_01": {
+   "parts": {
+    "Carriage": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.072,
+      0.12
+     ],
+     "limit": 0.09,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GO_CardWheel_01": {
+   "parts": {
+    "Cards": {
+     "kind": "spin",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.0,
+      0.072
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GO_AddingMachine_01": {
+   "parts": {
+    "Crank": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.095,
+      0.04,
+      0.085
+     ],
+     "limit": -70,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GD_TapeRecorder_01": {
+   "parts": {
+    "Reel_L": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      -0.072,
+      0.036,
+      0.094
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Reel_R": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.072,
+      0.036,
+      0.094
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
   }
  }
 }

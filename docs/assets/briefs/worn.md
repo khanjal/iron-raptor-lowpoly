@@ -1,6 +1,6 @@
 # Worn accessories (`GW_`)
 
-61 things a person wears over their clothes: hats, headphones, glasses, neckwear, pins, things for the back and the wrist. Each is one static model that a game hangs on a bone of any of the people; no rig and no clips. Scripts: `art/scripts/worn_hats.py`, `worn_head.py`, `worn_body.py`, with shared shapes in `worn_lib.py` and the fitted ones in `worn_forms.py`. Own designs, no brands. Sizes are typical ones of the real things, scaled to the people's heads, which are larger than life (the room in a hat is 0.28 x 0.32 m, against about 0.16 x 0.20 m for a real head).
+72 things a person wears over their clothes: hats, headphones, glasses, neckwear, pins, things for the back and the wrist. Each is one static model that a game hangs on a bone of any of the people; no rig and no clips. Scripts: `art/scripts/worn_hats.py`, `worn_head.py`, `worn_body.py` and `worn_fifties.py`, with shared shapes in `worn_lib.py` and the fitted ones in `worn_forms.py`. Own designs, no brands. Sizes are typical ones of the real things, scaled to the people's heads, which are larger than life (the room in a hat is 0.28 x 0.32 m, against about 0.16 x 0.20 m for a real head).
 
 ## Where they go
 
@@ -50,6 +50,24 @@ Limits: about 800 triangles; the materials `GlobalPalette` and `GlobalPaletteGla
 | wrist | Smartwatch, DressWatch (ten past ten), BeadBracelet |
 
 Left out: a messenger bag (its strap crosses the chest, which differs too much between bodies for one static model), and a party hat, a paper crown and a pumpkin head, which the `GD_` holiday set has.
+
+## The 1950s (2027-01-02)
+
+Eleven things for a floor in the style of the 1950s (`worn_fifties.py`), at the same wear points and with the same limits. Sizes by eye, scaled to the people's heads.
+
+| Item | Point | What makes it that one |
+| --- | --- | --- |
+| PillboxHat | hat | straight sides, flat top, no brim, a flat bow in front; taller than a real one, because it has to hold the hair |
+| Boater | hat | flat brim, flat crown, a ribbon in three stripes |
+| BowlerHat | hat | round hard crown, a narrow brim rolled up at the sides |
+| HairScarf | top | a dotted band over the hair, its knot and two ends standing up |
+| GlassesBrowline | face | a heavy dark bar along the brow, wire below |
+| GlassesReading | face | half lenses, flat on top, low on the nose |
+| SilkScarf | hang | a thin roll round the neck, knotted at the wearer's left, two pointed ends with pale tips |
+| BoloTie | hang | two thin cords through an oval clasp with a stone, tipped ends |
+| Carnation | chest | three rings of ruffled petals, green cup, stem, one leaf |
+| PocketPens | chest | a white pocket guard with a flap, two pens and a pencil |
+| CharmBracelet | wrist | a link chain with a heart, a star, a coin and a bell |
 
 ## Moustaches (2027-01-02)
 
