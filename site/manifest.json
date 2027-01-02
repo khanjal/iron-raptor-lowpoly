@@ -127223,7 +127223,7 @@
      "hex": "#8B8578"
     },
     {
-     "part": "Dead leaves",
+     "part": "Leaf bases",
      "swatch": 21,
      "hex": "#B79A6A"
     }
@@ -225462,11 +225462,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 1298,
+   "triangles": 1286,
    "size": [
     2.44,
     3.15,
-    8.24
+    8.38
    ],
    "glb": "models/GV_CableCar_01.glb",
    "thumb": "thumbs/GV_CableCar_01.png",

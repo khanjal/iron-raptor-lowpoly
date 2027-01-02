@@ -2958,7 +2958,7 @@
   "$main": "Outer leaves",
   "grass": "Top leaves",
   "leaf_dark": "Lower leaves",
-  "tan_uniform": "Dead leaves",
+  "tan_uniform": "Leaf bases",
   "wood_grey": "Trunk"
  },
  "NT_StreetTreeFar_01": {

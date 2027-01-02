@@ -86,18 +86,17 @@ def cabin(p):
     for side in (front, back):
         side.grid(TRIM, (FLOOR, EAVE), [(0.14, 0.58), (0.68, 1.36), (1.46, 1.9)], [(SILL + 0.1, EAVE - 0.16)], 0.05)
         side.slab(WOOD, (0.64, 1.4), (FLOOR, SILL + 0.04), 0.02)
+    lib.block(p, BODY, (-0.98, 3.985, FLOOR - 0.02), (0.98, 4.06, SILL))    # right across the back: people get on from the sides
     for side in SIDES:
         x = side * 0.95
         lib.rod(p, GOLD, (x, 4.02, FLOOR - 0.02), (x, 4.02, EAVE + 0.03), 0.028, n=4)
-        low = sorted((side * 0.3, side * 0.98))
-        lib.block(p, BODY, (low[0], 3.985, FLOOR - 0.02), (low[1], 4.06, SILL))
         lib.block(p, RED, (x - 0.07, 4.05, 1.2), (x + 0.07, 4.09, 1.34))
 
 
 def roof(p):
     """A low arched roof over everything, and along its middle the raised part with little windows; a bell in front."""
     section = [*ARCH, *[(-x, z) for x, z in ARCH[::-1]]]
-    lib.skin(p, ROOF, [[(x, y, z) for x, z in section] for y in (-4.1, 4.14)])
+    lib.skin(p, ROOF, [[(x, y, z) for x, z in section] for y in (-4.17, 4.21)])
     lib.block(p, BODY, (-0.46, -3.4, 2.84), (0.46, 3.5, 3.08))
     lib.block(p, ROOF, (-0.55, -3.5, 3.08), (0.55, 3.6, 3.15))
     for side in (Side(p, (0.46, -3.4), (0.46, 3.5)), Side(p, (-0.46, 3.5), (-0.46, -3.4))):

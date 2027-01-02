@@ -328,6 +328,9 @@ CROWN = ((-1.5, 0.6, 5.3, 1.9, 1.5, "leaf_dark"), (1.5, 0.7, 5.5, 1.8, 1.6, "lea
 
 # ===== Palms ======================================================================================================
 
+PALM_TRUNK, PALM_LEAVES = "wood_grey", ("grass", "plant_green", "leaf_dark")
+
+
 def frond(p, colour, start, turn, line, wide):
     """A leaf as a closed sliver of six faces: from `start` out along `turn`, through line[0] to line[1], each (how far out, how much up)."""
     out, across = Vector((cos(turn), sin(turn), 0.0)), Vector((-sin(turn), cos(turn), 0.0))
@@ -358,15 +361,12 @@ def date_palm():
     """A date palm far off: a stout trunk and a wide crown of long arching leaves, 7 m tall."""
     p = Prop("NT_PalmFar_02")
     lib.sweep(p, PALM_TRUNK, [(0, 0, 0), (0, 0, 2.4), (0, 0, 4.9)], [0.34, 0.26, 0.25], n=5)
-    lib.lathe(p, "tan_uniform", [(4.3, 0.27), (4.95, 0.44)], n=5)
+    lib.lathe(p, "tan_uniform", [(4.3, 0.34), (4.95, 0.46)], n=5)
     top = Vector((0.0, 0.0, 4.85))
     for k, (rise, drop, reach, n) in enumerate(((1.95, 2.15, 0.9, 5), (1.15, 0.75, 1.45, 7), (0.25, -0.95, 1.4, 6))):
         for i in range(n):
             frond(p, PALM_LEAVES[k], top, 2 * pi * (i + k * 0.5) / n + k * 0.2, ((reach, rise), (reach * 2.0, drop)), 0.3)
     return p
-
-
-PALM_TRUNK, PALM_LEAVES = "wood_grey", ("grass", "plant_green", "leaf_dark")
 
 
 if __name__ == "__main__":

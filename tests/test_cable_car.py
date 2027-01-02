@@ -8,11 +8,12 @@ from math import pi
 from tests import touching
 from tests.glbflicker import flicker
 from tests.shellview import holes
-from tests.test_elevated import GLASS, MODELS, ROOT, VIEWS, inside
+from tests.test_elevated import GLASS, MODELS, ROOT, SWATCHES, VIEWS, inside
 from tests.test_flush_marks import triangles
 
+DARK, BLACK = SWATCHES.index("metal_dark"), SWATCHES.index("black")
 CAR = "GV_CableCar_01"
-SIZE, MOST = (2.44, 3.15, 8.24), 1500
+SIZE, MOST = (2.44, 3.15, 8.38), 1500
 
 
 class CableCar(unittest.TestCase):
@@ -35,6 +36,23 @@ class CableCar(unittest.TestCase):
             self.assertFalse(inside(self.tris, (low, 1.9, 0.5), (high, 2.5, 3.2)))
             panes = [tri for swatch, tri in self.tris if swatch == GLASS and all(side * x > 0.9 and -3.4 < z < 0.4 and y < 2.6 for x, y, z in tri)]
             self.assertEqual(len(panes), 10)
+
+    def test_a_passenger_can_sit_and_get_on(self):
+        """There is floor in front of each bench, a step beside it and beside the platform at the back, and a rail across the platform's end."""
+        for side in (-1, 1):
+            def span(a, b, side=side):
+                return sorted((side * a, side * b))
+            low, high = span(0.79, 1.0)
+            self.assertFalse(inside(self.tris, (low, 0.83, 0.5), (high, 2.5, 3.1)))
+            low, high = span(0.95, 1.2)
+            for near, far in ((0.5, 3.1), (-3.9, -3.4)):
+                self.assertTrue(inside(self.tris, (low, 0.35, near), (high, 0.45, far)))
+        self.assertTrue(inside(self.tris, (-0.1, 0.9, -4.1), (0.1, 1.45, -3.95)))
+
+    def test_wheels_stand_beside_the_frame(self):
+        frame = [x for swatch, tri in self.tris for x, y, _ in tri if swatch == DARK and 0.5 < y < 0.8 and abs(x) < 0.8]
+        wheels = [abs(x) for swatch, tri in self.tris for x, _, _ in tri if swatch == BLACK]
+        self.assertLess(max(frame), min(wheels))
 
     def test_panes_are_rectangles(self):
         glass = [tri for swatch, tri in self.tris if swatch == GLASS]
