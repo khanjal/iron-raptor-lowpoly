@@ -91022,50 +91022,434 @@
    },
    "slots": {}
   },
-  "GV_DeliveryDrone_01": {
+  "GH_ChessTable_01": {
+   "parts": {
+    "WhiteRook1": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      -0.1925,
+      -0.1925,
+      0.75
+     ],
+     "limit": 0.1,
+     "rest": 0.0
+    },
+    "WhitePawn1": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      -0.1925,
+      -0.1375,
+      0.75
+     ],
+     "limit": 0.1,
+     "rest": 0.0
+    },
+    "WhiteKnight1": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      -0.1375,
+      -0.1925,
+      0.75
+     ],
+     "limit": 0.1,
+     "rest": 0.0
+    },
+    "WhitePawn2": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      -0.1375,
+      -0.1375,
+      0.75
+     ],
+     "limit": 0.1,
+     "rest": 0.0
+    },
+    "WhiteBishop1": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      -0.0825,
+      -0.1925,
+      0.75
+     ],
+     "limit": 0.1,
+     "rest": 0.0
+    },
+    "WhitePawn3": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      -0.0825,
+      -0.1375,
+      0.75
+     ],
+     "limit": 0.1,
+     "rest": 0.0
+    },
+    "WhiteQueen": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      -0.0275,
+      -0.1925,
+      0.75
+     ],
+     "limit": 0.1,
+     "rest": 0.0
+    },
+    "WhitePawn4": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      -0.0275,
+      -0.1375,
+      0.75
+     ],
+     "limit": 0.1,
+     "rest": 0.0
+    },
+    "WhiteKing": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.0275,
+      -0.1925,
+      0.75
+     ],
+     "limit": 0.1,
+     "rest": 0.0
+    },
+    "WhitePawn5": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.0275,
+      -0.1375,
+      0.75
+     ],
+     "limit": 0.1,
+     "rest": 0.0
+    },
+    "WhiteBishop2": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.0825,
+      -0.1925,
+      0.75
+     ],
+     "limit": 0.1,
+     "rest": 0.0
+    },
+    "WhitePawn6": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.0825,
+      -0.1375,
+      0.75
+     ],
+     "limit": 0.1,
+     "rest": 0.0
+    },
+    "WhiteKnight2": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.1375,
+      -0.1925,
+      0.75
+     ],
+     "limit": 0.1,
+     "rest": 0.0
+    },
+    "WhitePawn7": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.1375,
+      -0.1375,
+      0.75
+     ],
+     "limit": 0.1,
+     "rest": 0.0
+    },
+    "WhiteRook2": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.1925,
+      -0.1925,
+      0.75
+     ],
+     "limit": 0.1,
+     "rest": 0.0
+    },
+    "WhitePawn8": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.1925,
+      -0.1375,
+      0.75
+     ],
+     "limit": 0.1,
+     "rest": 0.0
+    },
+    "BlackRook1": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      -0.1925,
+      0.1925,
+      0.75
+     ],
+     "limit": 0.1,
+     "rest": 0.0
+    },
+    "BlackPawn1": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      -0.1925,
+      0.1375,
+      0.75
+     ],
+     "limit": 0.1,
+     "rest": 0.0
+    },
+    "BlackKnight1": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      -0.1375,
+      0.1925,
+      0.75
+     ],
+     "limit": 0.1,
+     "rest": 0.0
+    },
+    "BlackPawn2": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      -0.1375,
+      0.1375,
+      0.75
+     ],
+     "limit": 0.1,
+     "rest": 0.0
+    },
+    "BlackBishop1": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      -0.0825,
+      0.1925,
+      0.75
+     ],
+     "limit": 0.1,
+     "rest": 0.0
+    },
+    "BlackPawn3": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      -0.0825,
+      0.1375,
+      0.75
+     ],
+     "limit": 0.1,
+     "rest": 0.0
+    },
+    "BlackQueen": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      -0.0275,
+      0.1925,
+      0.75
+     ],
+     "limit": 0.1,
+     "rest": 0.0
+    },
+    "BlackPawn4": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      -0.0275,
+      0.1375,
+      0.75
+     ],
+     "limit": 0.1,
+     "rest": 0.0
+    },
+    "BlackKing": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.0275,
+      0.1925,
+      0.75
+     ],
+     "limit": 0.1,
+     "rest": 0.0
+    },
+    "BlackPawn5": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.0275,
+      0.1375,
+      0.75
+     ],
+     "limit": 0.1,
+     "rest": 0.0
+    },
+    "BlackBishop2": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.0825,
+      0.1925,
+      0.75
+     ],
+     "limit": 0.1,
+     "rest": 0.0
+    },
+    "BlackPawn6": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.0825,
+      0.1375,
+      0.75
+     ],
+     "limit": 0.1,
+     "rest": 0.0
+    },
+    "BlackKnight2": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.1375,
+      0.1925,
+      0.75
+     ],
+     "limit": 0.1,
+     "rest": 0.0
+    },
+    "BlackPawn7": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.1375,
+      0.1375,
+      0.75
+     ],
+     "limit": 0.1,
+     "rest": 0.0
+    },
+    "BlackRook2": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.1925,
+      0.1925,
+      0.75
+     ],
+     "limit": 0.1,
+     "rest": 0.0
+    },
+    "BlackPawn8": {
+     "kind": "slide",
+     "axis": "z",
+     "pivot": [
+      0.1925,
+      0.1375,
+      0.75
+     ],
+     "limit": 0.1,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GH_PhotoBooth_01": {
+   "parts": {
+    "Curtain1": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      0.93,
+      -0.491,
+      1.842
+     ],
+     "limit": -0.43,
+     "rest": 0.0
+    },
+    "Curtain2": {
+     "kind": "slide",
+     "axis": "x",
+     "pivot": [
+      0.93,
+      -0.463,
+      1.842
+     ],
+     "limit": -0.86,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GV_FlyingPolice_01": {
    "parts": {
     "Pod_FL": {
      "kind": "hinge",
      "axis": "x",
      "pivot": [
-      1.05,
-      -0.95,
-      1.12
+      1.5,
+      -1.55,
+      0.72
      ],
-     "limit": 60.0,
+     "limit": 70.0,
      "rest": 0.0
     },
     "Pod_FR": {
      "kind": "hinge",
      "axis": "x",
      "pivot": [
-      -1.05,
-      -0.95,
-      1.12
+      -1.5,
+      -1.55,
+      0.72
      ],
-     "limit": 60.0,
+     "limit": 70.0,
      "rest": 0.0
     },
     "Pod_RL": {
      "kind": "hinge",
      "axis": "x",
      "pivot": [
-      1.05,
-      0.95,
-      1.12
+      1.52,
+      1.62,
+      0.76
      ],
-     "limit": 60.0,
+     "limit": 70.0,
      "rest": 0.0
     },
     "Pod_RR": {
      "kind": "hinge",
      "axis": "x",
      "pivot": [
-      -1.05,
-      0.95,
-      1.12
+      -1.52,
+      1.62,
+      0.76
      ],
-     "limit": 60.0,
+     "limit": 70.0,
      "rest": 0.0
     }
    },
@@ -91191,50 +91575,50 @@
    },
    "slots": {}
   },
-  "GV_FlyingPolice_01": {
+  "GV_DeliveryDrone_01": {
    "parts": {
     "Pod_FL": {
      "kind": "hinge",
      "axis": "x",
      "pivot": [
-      1.5,
-      -1.55,
-      0.72
+      1.05,
+      -0.95,
+      1.12
      ],
-     "limit": 70.0,
+     "limit": 60.0,
      "rest": 0.0
     },
     "Pod_FR": {
      "kind": "hinge",
      "axis": "x",
      "pivot": [
-      -1.5,
-      -1.55,
-      0.72
+      -1.05,
+      -0.95,
+      1.12
      ],
-     "limit": 70.0,
+     "limit": 60.0,
      "rest": 0.0
     },
     "Pod_RL": {
      "kind": "hinge",
      "axis": "x",
      "pivot": [
-      1.52,
-      1.62,
-      0.76
+      1.05,
+      0.95,
+      1.12
      ],
-     "limit": 70.0,
+     "limit": 60.0,
      "rest": 0.0
     },
     "Pod_RR": {
      "kind": "hinge",
      "axis": "x",
      "pivot": [
-      -1.52,
-      1.62,
-      0.76
+      -1.05,
+      0.95,
+      1.12
      ],
-     "limit": 70.0,
+     "limit": 60.0,
      "rest": 0.0
     }
    },

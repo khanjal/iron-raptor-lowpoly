@@ -1165,7 +1165,7 @@ Four bodies, `GP_Wardrobe_Man_01`, `_Woman_01`, `_ManBroad_01` and `_WomanBroad_
 
 ## Boats by era, and more that flies (2027-01-02)
 
-13 boats (1950s, today, a neon future) and four flying vehicles (police, ambulance, cargo lifter, delivery drone), each with a far version (`art/scripts/boats_fifties.py`, `boats_today.py`, `boats_neon.py` on `boat_kit.py`, and `fliers_neon.py`, listed in `tools/catalog_boats.py`, brief `docs/assets/briefs/boats.md`); the site goes to 2,526. For the river and the sky outside an office game's windows. Held by `tests/test_boats.py`: the waterline at the origin, one piece, no flicker, green lamp on the right, pods that tip clear. `traffic_kit.picture_front` paints a marking into a wall that faces forward. Markings are convex outlines: a plus takes two strips. **Not done:** only the pods move. **Not checked:** in a game engine other than three.js, on a phone.
+13 boats (1950s, today, a neon future) and four flying vehicles (police, ambulance, cargo lifter, delivery drone), each with a far version (`art/scripts/boats_fifties.py`, `boats_today.py`, `boats_neon.py` on `boat_kit.py`, and `fliers_neon.py`, listed in `tools/catalog_boats.py`, brief `docs/assets/briefs/boats.md`); the site goes to 2,528. For the river and the sky outside an office game's windows. Held by `tests/test_boats.py`: the waterline at the origin, one piece, no flicker, green lamp on the right, pods that tip clear. `traffic_kit.picture_front` paints a marking into a wall that faces forward. Markings are convex outlines: a plus takes two strips. **Not done:** only the pods move. **Not checked:** in a game engine other than three.js, on a phone.
 
 ## Service vehicles (2027-01-02)
 
@@ -1283,7 +1283,7 @@ The clocks' hands are paint and do not run. **Not checked:** FBX, another engine
 
 ## The gym and the game room of an office (2027-01-02)
 
-Eight models for the shared rooms of an office (`art/scripts/commons_room.py`, `tools/catalog_commons.py`, brief `docs/assets/briefs/commons-room.md`); the site goes to 2,432. A game moves the parts: the bike's crank with its pedals and flywheel, the marks on the treadmill's belt, which slide by their own distance and start again, and the bats and balls of the two tables. **Not checked:** on a phone, or in a game engine other than three.js.
+Ten models for the shared rooms of an office (`art/scripts/commons_room.py`, `tools/catalog_commons.py`, brief `docs/assets/briefs/commons-room.md`); the site goes to 2,494. A game moves the parts: the bike's crank with its pedals and flywheel, the marks on the treadmill's belt, which slide by their own distance and start again, and the bats and balls of the two tables. Each of the 32 men of the chess table is a part of its own, with the name of who it is (`WhiteKing`, `BlackPawn3`). **Not checked:** on a phone, or in a game engine other than three.js.
 
 ## Small animals in tanks (2027-01-02)
 
