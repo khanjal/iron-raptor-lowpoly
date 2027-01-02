@@ -196,10 +196,10 @@ def plasma_globe():
         way = Vector((cos(a) * cos(b), sin(a) * cos(b), sin(b)))
         side = way.cross(Vector((0, 0, 1)) if lean < 70 else Vector((1, 0, 0))).normalized()
         lift = side.cross(way)
-        kink = [(.012, 0, 0), (.030, .006, .003), (.046, -.005, .006), (.062, .007, -.003), (.086, 0, 0)]
+        kink = [(.012, 0, 0), (.030, .006, .003), (.046, -.005, .006), (.062, .007, -.003), (.083, 0, 0)]
         path = [Vector((0, 0, mid)) + way * d + (side * u + lift * v) * (1 if k % 2 else -1) for d, u, v in kink]
         sweep(p, VIOLET, path, [.0026, .0021, .0018, .0016, .0024], n=4)
-        sweep(p, VIOLET, [path[2], path[2].lerp(path[4], .5) + side * .013, Vector((0, 0, mid)) + (way + side * .32).normalized() * .086], .0011, n=3)
+        sweep(p, VIOLET, [path[2], path[2].lerp(path[4], .5) + side * .013, Vector((0, 0, mid)) + (way + side * .32).normalized() * .083], .0011, n=3)
     return p
 
 
@@ -228,8 +228,7 @@ def helper_bot():
     with p.part("Head", pivot=(0, 0, .130), kind="hinge", axis="z", limit=35):
         prism(p, SHELL, chamfered(0, .172, .056, .038, .016), -.036, .036, bevel=.006, plane="y")
         prism(p, SCREEN, chamfered(0, .172, .044, .027, .011), -.0385, -.030, plane="y")
-        face = [(CYAN, lib.oval(8, .0070, .0100)), ]
-        marks = [(colour, [(side * .019 + u, .176 + v) for u, v in outline]) for side in (1, -1) for colour, outline in face]
+        marks = [(CYAN, [(side * .019 + u, .176 + v) for u, v in lib.oval(8, .0070, .0100)]) for side in (1, -1)]
         marks += [(CYAN, stretch) for stretch in worn.stroke([(-.010, .160), (-.004, .1565), (.004, .1565), (.010, .160)], .0028)]
         paint(p, SCREEN, marks, where=lambda c: c.y < -.038)
         for side in (1, -1):
@@ -318,7 +317,7 @@ def space_porthole():
                                                                            (.112, -.100, .0028), (-.120, -.096, .0024), (.030, -.150, .0034), (-.040, .090, .0022), (.136, -.046, .0022))]
     marks.append(("fabric_grey", lib.circle(12, .024, .094, .050)))
     paint(p, BLACK, marks, where=lambda c: c.y < -.016)
-    band = [(-.108, .010, .000, "food_orange"), (-.108, -.034, -.020, "cream"), (-.108, -.072, -.056, "food_orange")]
+    band = [(-.108, .010, .000, "food_orange"), (-.108, -.034, -.020, CREAM), (-.108, -.072, -.056, "food_orange")]
     for left, z0, z1, colour in band:
         low, high = sorted((z0 - .004, z1 + .004))
         paint(p, "terracotta", [(colour, [(left, low), (.050, low), (.050, high), (left, high)])], where=lambda c: c.y < -.016)
@@ -330,7 +329,7 @@ def space_porthole():
         loop.append((-.030 + u * cos(tilt) - v * sin(tilt), y, -.024 + u * sin(tilt) + v * cos(tilt)))
     front = [q for k, q in enumerate(loop) if k >= 12 or k == 0]
     sweep(p, WARM, [*front[1:], front[0]], .0032, n=4)
-    for stretch in (loop[1:4][::-1] and loop[0:4], loop[9:13]):
+    for stretch in (loop[0:4], loop[9:13]):
         sweep(p, WARM, stretch, .0030, n=4)
     return p
 
@@ -349,9 +348,9 @@ def noodle_bowl():
         sweep(p, "dough", [(x + size * cos(2 * pi * s / 9 + k), y + size * .8 * sin(2 * pi * s / 9 + k), .0625 + .0035 * sin(2 * pi * s / 4.5 + k)) for s in range(9)], .0034, n=4, closed=True)
     blob(p, "egg_white", (-.036, -.030, .066), (.024, .019, .0075), n=10, rings=2)
     blob(p, "glow_amber", (-.036, -.030, .0722), (.0105, .0100, .0045), n=8, rings=2)
-    lathe(p, "enamel_white", [(.062, .0190), (.0725, .0190)], centre=(.030, -.040), n=14, phase=.1)
+    lathe(p, SHELL, [(.062, .0190), (.0725, .0190)], centre=(.030, -.040), n=14, phase=.1)
     swirl = [(.030 + r * cos(a), -.040 + r * sin(a)) for a, r in ((radians(50 * k), .0135 - .0016 * k) for k in range(8))]
-    paint(p, "enamel_white", [(PINK, s) for s in worn.stroke(swirl, .0036)], view=UP, where=lambda c: c.z > .072)
+    paint(p, SHELL, [(PINK, s) for s in worn.stroke(swirl, .0036)], view=UP, where=lambda c: c.z > .072)
     for x, lean in ((-.030, 0), (-.004, .006)):
         skin(p, "pine", [[(x + u, .058 + lean + d + .012 * up, .056 + .052 * up) for u, d in ((-.018, -.0010), (.018, -.0010), (.018, .0010), (-.018, .0010))] for up in (0, 1)])
     for k in range(6):
@@ -374,10 +373,10 @@ def glow_drink():
         c, s = cos(lean) * .0105, sin(lean) * .0105
         prism(p, "clear_tint", [(x + c - s, y + s + c), (x - c - s, y - s + c), (x - c + s, y - s - c), (x + c + s, y + s - c)], z - .006, z + .012)
     lathe(p, "lemon", [(-.0030, .0210), (.0030, .0210)], centre=(.036, .122), axis="y", n=14)
-    lathe(p, "cream", [(-.0034, .0175), (.0034, .0175)], centre=(.036, .122), axis="y", n=14)
+    lathe(p, CREAM, [(-.0034, .0175), (.0034, .0175)], centre=(.036, .122), axis="y", n=14)
     wedges = [("lemon", [(.036 * side + r * cos(a), .122 + r * sin(a)) for a, r in ((pi * k / 3 - .38, .0155), (pi * k / 3, .0035), (pi * k / 3 + .38, .0155))]) for side in (1, -1) for k in range(6)]
     for side in (1, -1):                                                                                # seen from behind, left and right change places
-        paint(p, "cream", wedges[:6] if side > 0 else wedges[6:], view=(0, -side, 0))
+        paint(p, CREAM, wedges[:6] if side > 0 else wedges[6:], view=(0, -side, 0))
     sweep(p, BLACK, [(.006, .004, .060), (-.018, .012, .176)], .0036, n=6)
     return p
 
@@ -385,10 +384,11 @@ def glow_drink():
 RIBS = 8
 
 
-def crook(p, low):
-    """A dark grip with a lit ring, from its foot at height low."""
-    lathe(p, CASE, [(low, .0120), (low + .006, .0150), (low + .120, .0135), (low + .128, .0100)], n=8)
-    lathe(p, CYAN, [(low + .098, .0146), (low + .106, .0146)], n=8)
+def grip(p, foot, end):
+    """A dark grip round the shaft from its foot to its free end, with a lit ring near the shaft."""
+    way = 1 if end > foot else -1
+    lathe(p, CASE, [(foot, .0100), (foot + way * .008, .0135), (end - way * .006, .0150), (end, .0120)], n=8)
+    lathe(p, CYAN, [(foot + way * .022, .0148), (foot + way * .030, .0148)], n=8)
 
 
 @piece("UmbrellaClear")
@@ -396,7 +396,7 @@ def umbrella_clear():
     """A clear dome umbrella whose shaft is a tube of light, its rim edged in light; for rain on a neon street."""
     p = Prop("GD_Umbrella_Clear_01")
     top = .880
-    crook(p, 0)
+    grip(p, .128, 0)
     rod(p, CYAN, (0, 0, .126), (0, 0, top), .0070, n=8)
     dome = [(.014, top), (.170, .862), (.310, .800), (.400, .700), (.440, .580)]
     n = RIBS * 2
@@ -424,8 +424,10 @@ def umbrella_clear_furled():
     rolled = [(.060, .014), (.140, .030), (.360, .040), (.560, .036), (.660, .016)]
     skin(p, GLASS, [[around(2 * pi * k / n + z * 2, r * (1 - .18 * (k % 2)), z) for k in range(n)] for z, r in rolled])
     lathe(p, CYAN, [(.498, .0400), (.508, .0400)], n=12)
-    lathe(p, CASE, [(.782, .0100), (.790, .0135), (.904, .0150), (.910, .0120)], n=8)
-    lathe(p, CYAN, [(.806, .0150), (.814, .0150)], n=8)
+    for k in range(RIBS):                                                                               # the ribs lie along the folds
+        sweep(p, STEEL, [around(2 * pi * k / RIBS + z * 2, r + .0005, z) for z, r in rolled], .0022, n=3)
+    lathe(p, CASE, [(.640, .0100), (.648, .0190), (.676, .0170), (.684, .0100)], n=8)
+    grip(p, .782, .910)
     return p
 
 

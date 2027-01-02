@@ -59192,7 +59192,7 @@
    "size": [
     0.471,
     0.466,
-    0.474
+    0.466
    ],
    "glb": "models/GW_LightWings_01.glb",
    "thumb": "thumbs/GW_LightWings_01.png",
@@ -74349,11 +74349,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 360,
+   "triangles": 628,
    "size": [
-    0.08,
+    0.085,
     0.91,
-    0.08
+    0.084
    ],
    "glb": "models/GD_Umbrella_Clear_02.glb",
    "thumb": "thumbs/GD_Umbrella_Clear_02.png",

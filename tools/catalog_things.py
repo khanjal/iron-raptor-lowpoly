@@ -7,6 +7,7 @@ above its foot the hand closes round each, in metres (None: both hands hold it, 
 WHITE, CREAM, BLACK, RED, NAVY, TEAL, GREEN, PINK = "enamel_white", "enamel_cream", "black", "cloth_red", "navy", "trailer_teal", "fabric_green", "fabric_pink"
 STEEL, BRASS, WALNUT, LEATHER, MUSTARD, BLUE, GREY = "metal_galv", "gold", "wood_dark", "leather_brown", "fabric_mustard", "label_blue", "office_grey"
 DARK, PAPER, OAK, KEYS, CASE = "metal_dark", "paper", "wood_light", "Keys", "Case"
+WARM, LIME, HOT, PURPLE, ORANGE = "glow_warm", "glow_green", "glow_red", "alien_violet", "food_orange"
 CYAN, VIOLET, AMBER, SLATE = "glow_cyan", "glow_violet", "glow_amber", "alien_dark"
 
 
@@ -81,23 +82,23 @@ PAINTS_THINGS = {
     "GD_PressCamera_01": _paint("Black", {"Leather": BLACK, "Bellows": "fabric_red"}, Brown=(LEATHER, BLACK), Green=("pine", "dark_brown")),
     "GD_Handbag_01": _paint("Red", {"Leather": RED, "Metal": BRASS}, Black=(BLACK, BRASS), Navy=(NAVY, STEEL), Cream=(CREAM, BRASS)),
     "GD_HatBox_01": _paint("Pink and white", {"Stripes": PINK, "Box": WHITE, "Cord and lid": BLACK}, Blue=("tile_blue", WHITE, NAVY), Yellow=("lemon", WHITE, "dark_brown")),
-    "GD_Record_01": _paint("Teal sleeve", {"Sleeve": TEAL, "Sun": MUSTARD, "Sun ring": RED}, Red_sleeve=("book_red", "paint_yellow", "food_orange"), Blue_sleeve=(BLUE, PINK, "alien_violet")),
+    "GD_Record_01": _paint("Teal sleeve", {"Sleeve": TEAL, "Sun": MUSTARD, "Sun ring": RED}, Red_sleeve=("book_red", "paint_yellow", ORANGE), Blue_sleeve=(BLUE, PINK, PURPLE)),
     "FD_Milkshake_01": _paint("Strawberry", {"Shake": PINK, "Straw": RED}, Chocolate=("teddy", RED), Vanilla=("cream", BLUE), Mint=("tile_green", RED)),
     "GD_SunburstClock_01": _paint("Walnut and brass", {"Rays": WALNUT, "Metal": BRASS, "Face": CREAM}, Teal=(TEAL, BRASS, WHITE), Black=(BLACK, BRASS, WHITE)),
-    "GO_HoloGlobe_01": _paint("Cyan and green", {"Lines": CYAN, "Land": "glow_green", "Foot": SLATE}, Amber=(AMBER, "glow_warm"), Violet=(VIOLET, CYAN)),
+    "GO_HoloGlobe_01": _paint("Cyan and green", {"Lines": CYAN, "Land": LIME, "Foot": SLATE}, Amber=(AMBER, WARM), Violet=(VIOLET, CYAN)),
     "GD_HoloKoi_01": _paint("Amber koi", {"Koi": AMBER, "Ripples": CYAN, "Dish": SLATE}, Violet_koi=(VIOLET,), White_dish=(None, None, WHITE)),
-    "GO_HoloKeys_01": _paint("Cyan", {"Keys": CYAN, "Side keys": VIOLET, "Projector": SLATE}, Amber=(AMBER, "glow_red"), Green=("glow_green", "glow_warm")),
-    "GO_ClearScreen_01": _paint("Cyan", {"Charts": CYAN, "Accents": VIOLET, "Line": "glow_green", "Frame": SLATE}, Amber=(AMBER, "glow_red", "glow_warm"), White_frame=(None, None, None, WHITE)),
+    "GO_HoloKeys_01": _paint("Cyan", {"Keys": CYAN, "Side keys": VIOLET, "Projector": SLATE}, Amber=(AMBER, HOT), Green=(LIME, WARM)),
+    "GO_ClearScreen_01": _paint("Cyan", {"Charts": CYAN, "Accents": VIOLET, "Line": LIME, "Frame": SLATE}, Amber=(AMBER, HOT, WARM), White_frame=(None, None, None, WHITE)),
     "GO_TubeClock_01": _paint("Walnut", {"Wood": WALNUT, "Digits": AMBER, "Rings": BRASS}, Black_and_cyan=(BLACK, CYAN, STEEL), Oak=(OAK, AMBER, "copper")),
-    "GD_PlasmaGlobe_01": _paint("Violet", {"Lightning": VIOLET, "Base": SLATE}, Cyan=(CYAN,), Red=("glow_red", BLACK)),
-    "GO_DataCrystals_01": _paint("Dark rack", {"Rack": SLATE, "Left core": CYAN, "Middle core": VIOLET, "Right core": AMBER}, White_rack=(WHITE,), Green_cores=(None, "glow_green", "glow_green", "glow_green")),
-    "GD_HelperBot_01": _paint("White and blue", {"Shell": WHITE, "Trim": BLUE, "Face": CYAN}, Yellow=("paint_yellow", DARK), Pink=(PINK, "alien_violet", "glow_white"), Black=(BLACK, "book_red", AMBER)),
-    "GD_HoverBonsai_01": _paint("Dark bowl", {"Bowl": SLATE, "Leaves": "leaf_dark", "Foot": WALNUT}, Cherry_blossom=(None, "pink"), White_bowl=(WHITE, None, OAK), Autumn=(None, "food_orange")),
-    "GD_TinyCity_01": _paint("Dark base", {"Base": SLATE, "First lights": CYAN, "Second lights": VIOLET}, Walnut_base=(WALNUT,), Warm_lights=(None, AMBER, "glow_warm")),
-    "GD_SpacePorthole_01": _paint("Orange planet", {"Rim": STEEL, "Planet": "terracotta", "Clouds": "food_orange", "Ring": "glow_warm"}, Blue_planet=(DARK, "fabric_blue", "tile_blue", CYAN),
-                                  Violet_planet=(BRASS, "alien_violet", "grape_purple", VIOLET)),
+    "GD_PlasmaGlobe_01": _paint("Violet", {"Lightning": VIOLET, "Base": SLATE}, Cyan=(CYAN,), Red=(HOT, BLACK)),
+    "GO_DataCrystals_01": _paint("Dark rack", {"Rack": SLATE, "Left core": CYAN, "Middle core": VIOLET, "Right core": AMBER}, White_rack=(WHITE,), Green_cores=(None, LIME, LIME, LIME)),
+    "GD_HelperBot_01": _paint("White and blue", {"Shell": WHITE, "Trim": BLUE, "Face": CYAN}, Yellow=("paint_yellow", DARK), Pink=(PINK, PURPLE, "glow_white"), Black=(BLACK, "book_red", AMBER)),
+    "GD_HoverBonsai_01": _paint("Dark bowl", {"Bowl": SLATE, "Leaves": "leaf_dark", "Foot": WALNUT}, Cherry_blossom=(None, "pink"), White_bowl=(WHITE, None, OAK), Autumn=(None, ORANGE)),
+    "GD_TinyCity_01": _paint("Dark base", {"Base": SLATE, "First lights": CYAN, "Second lights": VIOLET}, Walnut_base=(WALNUT,), Warm_lights=(None, AMBER, WARM)),
+    "GD_SpacePorthole_01": _paint("Orange planet", {"Rim": STEEL, "Planet": "terracotta", "Clouds": ORANGE, "Ring": WARM}, Blue_planet=(DARK, "fabric_blue", "tile_blue", CYAN),
+                                  Violet_planet=(BRASS, PURPLE, "grape_purple", VIOLET)),
     "FD_NoodleBowl_01": _paint("Red bowl", {"Bowl": "berry_red", "Broth": "golden", "Chopsticks": WALNUT}, Blue_bowl=("book_blue",), Spicy=(BLACK, "rust", OAK)),
-    "FD_GlowDrink_01": _paint("Violet and cyan", {"Bottom": VIOLET, "Middle": "alien_violet", "Top": CYAN}, Sunset=("glow_red", "food_orange", "glow_warm"), Green=("glow_green", "plant_green", "glow_white")),
+    "FD_GlowDrink_01": _paint("Violet and cyan", {"Bottom": VIOLET, "Middle": PURPLE, "Top": CYAN}, Sunset=(HOT, ORANGE, WARM), Green=(LIME, "plant_green", "glow_white")),
     "GD_Umbrella_Clear_01": _paint("Cyan light", {"Light": CYAN, "Grip": SLATE}, Violet_light=(VIOLET,), Amber_light=(AMBER, WALNUT)),
     "GD_Umbrella_Clear_02": _paint("Cyan light", {"Light": CYAN, "Grip": SLATE}, Violet_light=(VIOLET,), Amber_light=(AMBER, WALNUT)),
 }

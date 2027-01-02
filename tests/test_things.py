@@ -13,7 +13,7 @@ WALL = {"GD_SunburstClock_01", "GD_SpacePorthole_01"}                           
 TRIANGLES = 1600
 ROOM = (.62, .62, .62)                                               # the most width, height and depth of a thing
 TALL = {"GD_Umbrella_Clear_01", "GD_Umbrella_Clear_02"}            # may be larger: an umbrella is
-HOVER = {"GO_HoloGlobe_01", "GD_HoloKoi_01", "GD_HoverBonsai_01"}    # have a part of light, or held up by a magnet, in the air
+HOVER = {"GO_HoloGlobe_01": .07, "GD_HoloKoi_01": .05, "GD_HoverBonsai_01": .06}      # light, or held up by a magnet: what touches nothing is over this height
 GRIP = .062                                                          # metres from the axis: what a hand can close round, or the near side of a cup or a camera
 MATERIALS = {"GlobalPalette", "GlobalPaletteGlass"}
 MARKS = {"GO_Typewriter_01": ("black",), "GO_AddingMachine_01": ("enamel_white",), "GD_AlarmClock_01": ("black",), "GO_Blotter_01": ("navy",),
@@ -54,9 +54,10 @@ class Things(unittest.TestCase):
             self.assertLessEqual({m["name"] for m in doc["materials"]}, MATERIALS)
 
     def test_nothing_floats(self):
-        for aid in self.assets.keys() - HOVER:
+        for aid, _ in self.each():
             pieces = touching.split("", [tuple((x, -z, y) for x, y, z in tri) for _swatch, tri in self.tris[aid]])
-            self.assertEqual(len(touching.loose(pieces, touching.WALL if aid in WALL else touching.FLOOR)), 0, aid)
+            loose = [pieces[k].box[0][2] for k in touching.loose(pieces, touching.WALL if aid in WALL else touching.FLOOR)]
+            self.assertEqual([low for low in loose if low < HOVER.get(aid, 9)], [])
 
     def test_nothing_flickers(self):
         for aid, _ in self.each():
